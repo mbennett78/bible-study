@@ -1,8 +1,8 @@
 # Family Bible App: status
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
-**Last updated:** Fri Nov 27, 2026, 10:43 PM Central
-**Current version:** v410 (live at bible.breakoutroom.net; open apps update on their own)
+**Last updated:** Sat Nov 28, 2026, 8:39 PM Central
+**Current version:** v411 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
