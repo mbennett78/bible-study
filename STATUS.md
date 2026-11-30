@@ -1,12 +1,50 @@
 # Family Bible App: status
 
+## WHERE WE LEFT OFF (paused Sun Nov 29, 2026, 10:30 PM Central)
+
+**Bible Study is on pause while Melissa focuses on math.** Nothing is lost. The app is live and working at bible.breakoutroom.net (v411), and everyone's notes, journals and places are safe.
+
+**While paused**
+- The 4x-daily check-ins are paused until Melissa says she's back. (No check-in schedule was still running; the last one was Sat Nov 28 at 8:39 PM.)
+- The Saturday night update schedule is turned off too, so nothing new ships on its own.
+- If the live app breaks (a glitch someone runs into), it still gets fixed right away. Just say what happened.
+- **All dates are on hold**: the family try-out (was Mon Nov 30), the final ratings (B-29, was Wed Dec 2) and the release (B-49, was Fri Dec 4). New dates will be set together when Melissa returns. The dates further down this page are the old plan.
+
+**What's done**
+- The app itself: reading (NASB first, plus KJV, NIV and others), study notes for every chapter with history, Greek and Hebrew word studies, maps then and now, and fair "scholars and views" explainers, all with sources.
+- Every family try-out fix from Melissa's list (B-76 to B-95, B-97 to B-99), plus Grandma's Chapel and Lighthouse looks (B-100), the one-page My Notes (B-101) and Papa's Classic 4 look (B-92, the evening lake).
+- Buddy, Bible Spin and the games, the Journal, printing, the kids' storybook pictures, the seasonal looks.
+- The gift packet, Quick guide, large-print guide and siblings' starter kit, rebuilt and fully tested for v410 (Sat Nov 28). All tests passed.
+
+**What's in progress**
+- The family try-out: Melissa's own feedback is all fixed; feedback from other family members hasn't started.
+- The final quality ratings (B-29): first pass done; the last pass waits on the try-out.
+- Release (B-49): not started; waits on the two items above.
+- More note box styles (B-96): not started, planned for after release.
+
+**Waiting on Melissa, in order**
+1. **Merge pull request #3** on GitHub (https://github.com/mbennett78/bible-study/pull/3). It puts the new guide wording (Chapel, Lighthouse, one-page My Notes) into the app's Settings so it matches the printed guides. About one minute.
+2. **Close pull request #1** (https://github.com/mbennett78/bible-study/pull/1). It's old and everything in it is already live. Or just say "close it."
+3. **Decide where STATUS.md and private build notes should live** (pull request #2 and the "Polish build notes for developers" thread). The app's GitHub repository is public, so anyone can read this page. The suggestion was to move STATUS.md and family details to a private repository.
+4. **Check whether the one Supabase update for Buddy got done** (supabase-final-update.md, about 10 minutes). It turns on Buddy's answers, family duels and "Looks in use."
+5. **Pick family testers and send them the try-out sheet** (https://claude.ai/artifact/MYTB2dxb2uM2ABceERkKh8), about 20 minutes each, once new dates are set.
+6. Optional, any time: paste the ESV key into Family organizer tools when it arrives.
+7. Tidy-up: the "Find free art for husband's Classic look" thread can be closed, since Papa chose the evening lake painting.
+
+**First 3 steps when Melissa returns**
+1. Say "I'm back." Check-ins and the Saturday updates turn back on, and new dates are set for the try-out, ratings and release.
+2. Merge pull request #3 and close #1 (items 1 and 2 above), so the app and the printed guides match.
+3. Send the try-out sheet to the family testers; their feedback gets turned into fixes, then the final ratings, then release.
+
+---
+
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Sat Nov 28, 2026, 8:39 PM Central
 **Current version:** v411 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
-This page is updated with every publish and at each daily check-in (9:00 AM, 1:30 PM, 6:30 PM and 10:00 PM).
+This page is updated with every publish. The daily check-ins (9:00 AM, 1:30 PM, 6:30 PM and 10:00 PM) are paused until Melissa says she is back.
 
 ## Since last update
 
