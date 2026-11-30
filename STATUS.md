@@ -1,40 +1,56 @@
 # Family Bible App: status
 
-## WHERE WE LEFT OFF (paused Sun Nov 29, 2026, 10:30 PM Central)
+## WHERE WE LEFT OFF: remember where you left off
 
-**Bible Study is on pause while Melissa focuses on math.** Nothing is lost. The app is live and working at bible.breakoutroom.net (v411), and everyone's notes, journals and places are safe.
+Paused by Melissa on Sun Nov 29, 2026 (about 10:30 PM Central) to focus on the math curriculum projects. The app itself is waiting on you; nothing is broken.
 
 **While paused**
-- The 4x-daily check-ins are paused until Melissa says she's back. (No check-in schedule was still running; the last one was Sat Nov 28 at 8:39 PM.)
-- The Saturday night update schedule is turned off too, so nothing new ships on its own.
-- If the live app breaks (a glitch someone runs into), it still gets fixed right away. Just say what happened.
-- **All dates are on hold**: the family try-out (was Mon Nov 30), the final ratings (B-29, was Wed Dec 2) and the release (B-49, was Fri Dec 4). New dates will be set together when Melissa returns. The dates further down this page are the old plan.
+- The 4x-daily check-ins are paused until Melissa says she's back. The Saturday night update schedule is turned off too, so nothing new ships on its own.
+- If the live app has a glitch, it still gets fixed right away. Just say what happened.
+- All dates are on hold: the family try-out (was Mon Nov 30), the final ratings (B-29, was Wed Dec 2) and the release (B-49, was Fri Dec 4). New dates get set when Melissa is back. Dates further down this page are the old plan.
 
-**What's done**
-- The app itself: reading (NASB first, plus KJV, NIV and others), study notes for every chapter with history, Greek and Hebrew word studies, maps then and now, and fair "scholars and views" explainers, all with sources.
-- Every family try-out fix from Melissa's list (B-76 to B-95, B-97 to B-99), plus Grandma's Chapel and Lighthouse looks (B-100), the one-page My Notes (B-101) and Papa's Classic 4 look (B-92, the evening lake).
-- Buddy, Bible Spin and the games, the Journal, printing, the kids' storybook pictures, the seasonal looks.
-- The gift packet, Quick guide, large-print guide and siblings' starter kit, rebuilt and fully tested for v410 (Sat Nov 28). All tests passed.
+### Where the app stands
+- Live version: **v411** at bible.breakoutroom.net, last updated Sat Nov 28, 8:39 PM Central.
+- Every planned feature is built. Every chapter has study notes and deeper notes. All 51 kids' storybook pictures are done. There are 16 looks, including Grandma's Chapel and Lighthouse and Papa's Classic 4.
+- Every fix from Melissa's own try-out list is in (B-76 to B-101). Feedback from other family members hasn't started yet.
+- The final gift packet (8 pages), Quick guide (3 pages), large-print user guide (5 pages) and siblings' starter kit were rebuilt for v410 on Nov 28 (B-47, B-48).
+- Full test pass on Nov 28: 73 unit tests and 41 end-to-end suites (771 checks), on all 16 looks, on phone and iPad.
 
-**What's in progress**
-- The family try-out: Melissa's own feedback is all fixed; feedback from other family members hasn't started.
-- The final quality ratings (B-29): first pass done; the last pass waits on the try-out.
-- Release (B-49): not started; waits on the two items above.
-- More note box styles (B-96): not started, planned for after release.
+### What's waiting on you (in order)
+1. **Family try-out.** Pick five family testers and send them the try-out sheet: https://claude.ai/artifact/MYTB2dxb2uM2ABceERkKh8 (about 20 minutes each). Pass back what they find. This is what earns the 9 to 10 rating.
+2. **Merge pull request #3** on GitHub: https://github.com/mbennett78/bible-study/pull/3. It puts the new guide wording (Chapel, Lighthouse, one-page My Notes) into the app's Settings, so it matches the printed guides. About one minute.
+3. **One Supabase update**, once Buddy is how you want him: follow supabase-final-update.md (about 10 minutes). It turns on Buddy's newest replies, the organizer tools and family duels. (STATUS noted on Nov 26 that you'd started it; if it's already done, skip this.)
+4. Close pull request #1 on GitHub. It's just tidying up, because everything in it is already live. Or say "close it."
+5. **Decide where STATUS.md and private build notes should live** (pull request #2, the "Polish build notes for developers" thread). The app's GitHub repository is public, so anyone can read this page. The suggestion was a private repository for STATUS.md and family details.
+6. Optional: paste the ESV key into Family organizer tools when it arrives.
+7. Optional: redeploy family-admin-function.ts to turn on "Looks in use."
+8. Tidy-up: the "Find free art for husband's Classic look" thread can be closed, since Papa chose the evening lake painting.
 
-**Waiting on Melissa, in order**
-1. **Merge pull request #3** on GitHub (https://github.com/mbennett78/bible-study/pull/3). It puts the new guide wording (Chapel, Lighthouse, one-page My Notes) into the app's Settings so it matches the printed guides. About one minute.
-2. **Close pull request #1** (https://github.com/mbennett78/bible-study/pull/1). It's old and everything in it is already live. Or just say "close it."
-3. **Decide where STATUS.md and private build notes should live** (pull request #2 and the "Polish build notes for developers" thread). The app's GitHub repository is public, so anyone can read this page. The suggestion was to move STATUS.md and family details to a private repository.
-4. **Check whether the one Supabase update for Buddy got done** (supabase-final-update.md, about 10 minutes). It turns on Buddy's answers, family duels and "Looks in use."
-5. **Pick family testers and send them the try-out sheet** (https://claude.ai/artifact/MYTB2dxb2uM2ABceERkKh8), about 20 minutes each, once new dates are set.
-6. Optional, any time: paste the ESV key into Family organizer tools when it arrives.
-7. Tidy-up: the "Find free art for husband's Classic look" thread can be closed, since Papa chose the evening lake painting.
+### What the builder does after the try-out
+- Fixes from the try-out feedback, then the final ratings (B-29).
+- A rebuild of the packet and kit only if the try-out brings changes.
+- Release (B-49). The original target was Fri Dec 4, so pick a new date when you're back.
+- More note box styles (B-96), planned for the day after release.
 
-**First 3 steps when Melissa returns**
-1. Say "I'm back." Check-ins and the Saturday updates turn back on, and new dates are set for the try-out, ratings and release.
-2. Merge pull request #3 and close #1 (items 1 and 2 above), so the app and the printed guides match.
-3. Send the try-out sheet to the family testers; their feedback gets turned into fixes, then the final ratings, then release.
+### First 3 steps when you're back
+1. Say you're back (paste the message below). Check-ins and the Saturday updates turn back on, and new dates get set.
+2. Merge pull request #3, so the app's guide matches the printed guides.
+3. Send the try-out sheet to five testers; their feedback becomes fixes, then the final ratings, then release.
+
+### Your standing rules (still in force; full list at the bottom of this page)
+- The app never sells anything. No family reading plan, no tracking each other's reading, no notification reminders.
+- Scholars' views are fair and sourced, with no denomination labels.
+- Only improve favorite features; never downgrade them.
+- Looks change only after their season ends, or when a non-seasonal look is never used. Never change the look someone is using.
+- Kids' pictures are fun and modern with gentle motion only, hold still when motion is off, and stay lightweight (no video).
+- Updates: frequent until release, then every Saturday through February, then the last Saturday of each month. Glitch fixes ship right away. (Paused for now, except glitch fixes.)
+
+### When you're ready to come back
+Paste this into the Bible Study project:
+
+```
+I'm back. Please read STATUS.md, restart your 4x-daily check-ins, and post a fresh STATUS.md update. Next is the family try-out: I'm sending the try-out sheet to five testers now. When feedback comes in, fix it, do the final ratings (B-29), rebuild the packet and kit only if needed, and propose a new release date (B-49).
+```
 
 ---
 
