@@ -61,6 +61,7 @@ export async function onSignedOut(fn) {
 
 function friendly(error) {
   const m = String(error?.message || error || "");
+  if (/error sending|sending .*email|smtp/i.test(m)) return "We couldn't send the email just now. Please tell whoever set up the app (the email sender needs a fix), then try again later.";
   if (/invalid login|invalid credentials/i.test(m)) return "That email and password don't match. Check them and try again.";
   if (/email not confirmed/i.test(m)) return "This account isn't confirmed yet. Ask whoever set up the app to confirm it in Supabase.";
   if (/signups? not allowed|not found|user not/i.test(m)) return "That email isn't on the family list yet. Ask whoever set up the app to add it.";
