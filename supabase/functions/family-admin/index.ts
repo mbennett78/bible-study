@@ -7,6 +7,13 @@
 //   - add a family member with a temporary password (they choose their own at first sign-in)
 //   - give someone a new temporary password if they forget theirs
 //   - remove someone from the family
+//   - make a recovery code for someone (to write down or print for them)
+//
+// It also lets each family member get back in on their own, with no email needed:
+//   - "my-code" (signed in): make my own recovery code, shown once, to write down or print
+//   - "recover" (signed out): my email + my recovery code + a new password
+// Only a fingerprint (hash) of the code is kept, in app_metadata, which people can't change
+// from the app. After 5 wrong codes that account waits 15 minutes before trying again.
 //
 // Safety:
 //   - Every request is checked: the caller must be signed in AND be the organizer. Anyone
@@ -48,15 +55,32 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return reply(405, { error: "method" });
 
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  const { data: who, error: whoErr } = await admin.auth.getUser(token);
-  if (whoErr || !who.user) return reply(401, { error: "signin" });
-  if (who.user.app_metadata?.role !== "organizer") return reply(403, { error: "not_allowed" });
-  const me = who.user.id;
-
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { /* empty */ }
   const action = String(body.action || "list");
+
+  // Forgot my password, and email isn't working: sign-in isn't needed for this one.
+  if (action === "recover") {
+    try { return await recover(admin, body); } catch (e) {
+      console.error("family-admin recover", says(e));
+      return reply(500, { error: "busy" });
+    }
+  }
+
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: who, error: whoErr } = await admin.auth.getUser(token);
+  if (whoErr || !who.user) return reply(401, { error: "signin" });
+  const me = who.user.id;
+
+  // Any family member can make their own recovery code.
+  if (action === "my-code") {
+    try { return reply(200, { ok: true, code: await newCode(admin, me) }); } catch (e) {
+      console.error("family-admin my-code", says(e));
+      return reply(500, { error: "busy" });
+    }
+  }
+
+  if (who.user.app_metadata?.role !== "organizer") return reply(403, { error: "not_allowed" });
 
   try {
     if (action === "list") {
@@ -84,6 +108,7 @@ Deno.serve(async (req) => {
         organizer: u.app_metadata?.role === "organizer",
         lastSignIn: u.last_sign_in_at || null,
         tempPassword: Boolean(u.user_metadata?.temp_password),
+        hasCode: Boolean(u.app_metadata?.recovery?.hash),
         asked: usage ? asked[u.id] || 0 : null,
       })).sort((a, b) => Number(b.organizer) - Number(a.organizer) || String(a.email).localeCompare(String(b.email)));
       const used = (usage || []).length;
@@ -128,6 +153,9 @@ Deno.serve(async (req) => {
       return reply(200, { ok: true });
     }
 
+    // A recovery code for someone, so the organizer can write it down or print it for them.
+    if (action === "code-for") return reply(200, { ok: true, code: await newCode(admin, id) });
+
     // A new email for someone (say Mom gets a new address). Same account, so their notes,
     // journal and reading place stay with them; they sign in with the new email from now on.
     if (action === "email") {
@@ -166,3 +194,64 @@ Deno.serve(async (req) => {
     return reply(500, { error: "busy", detail: `${action}: ${says(e)}`.slice(0, 200) });
   }
 });
+
+// ---------- Recovery codes ----------
+// 12 letters and numbers, easy to read aloud and copy by hand (no 0/O, 1/I/L): about 59 bits.
+const CODE_ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const cleanCode = (v: unknown) => String(v || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+async function fingerprint(salt: string, code: string) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${code}`));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function sameText(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+// deno-lint-ignore no-explicit-any
+type Admin = any;
+async function newCode(admin: Admin, id: string) {
+  const pick = crypto.getRandomValues(new Uint8Array(12));
+  const code = [...pick].map((b) => CODE_ABC[b % CODE_ABC.length]).join("");
+  const salt = crypto.randomUUID();
+  const { data: u, error: gErr } = await admin.auth.admin.getUserById(id);
+  if (gErr || !u.user) throw gErr || new Error("who");
+  const { error } = await admin.auth.admin.updateUserById(id, {
+    app_metadata: { ...(u.user.app_metadata || {}), recovery: { salt, hash: await fingerprint(salt, code), made: new Date().toISOString(), fails: 0 } },
+  });
+  if (error) throw error;
+  return `${code.slice(0, 4)}-${code.slice(4, 8)}-${code.slice(8)}`;
+}
+async function recover(admin: Admin, body: Record<string, unknown>) {
+  const email = String(body.email || "").trim().toLowerCase();
+  const code = cleanCode(body.code);
+  if (!EMAIL.test(email)) return reply(400, { error: "email" });
+  if (code.length !== 12) return reply(400, { error: "nomatch" });
+  if (!goodPassword(body.password)) return reply(400, { error: "password" });
+  let user = null;
+  for (let page = 1; page <= 10 && !user; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+    if (error) throw error;
+    user = data.users.find((u: { email?: string }) => (u.email || "").toLowerCase() === email) || null;
+    if (data.users.length < 200) break;
+  }
+  const rec = user?.app_metadata?.recovery;
+  // The same answer whether the email or the code is wrong, so nobody can test emails.
+  if (!user || !rec?.hash) return reply(400, { error: "nomatch" });
+  if (rec.lockUntil && Date.parse(rec.lockUntil) > Date.now()) return reply(429, { error: "locked" });
+  if (!sameText(await fingerprint(rec.salt, code), rec.hash)) {
+    const fails = (Number(rec.fails) || 0) + 1;
+    const lock = fails >= 5 ? { fails: 0, lockUntil: new Date(Date.now() + 15 * 60 * 1000).toISOString() } : { fails };
+    await admin.auth.admin.updateUserById(user.id, { app_metadata: { ...user.app_metadata, recovery: { ...rec, ...lock } } });
+    return reply(fails >= 5 ? 429 : 400, { error: fails >= 5 ? "locked" : "nomatch" });
+  }
+  // The code keeps working (like a spare key) until they make a new one.
+  const { error } = await admin.auth.admin.updateUserById(user.id, {
+    password: String(body.password),
+    user_metadata: { ...(user.user_metadata || {}), temp_password: false, own_password: true },
+    app_metadata: { ...user.app_metadata, recovery: { ...rec, fails: 0, lockUntil: null, used: new Date().toISOString() } },
+  });
+  if (error) throw error;
+  return reply(200, { ok: true });
+}

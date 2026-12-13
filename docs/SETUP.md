@@ -68,6 +68,13 @@ Google account's password is changed, or when 2-Step Verification is turned off.
 app password (step 1) and paste it into SMTP Settings (step 2). Supabase, Authentication,
 Logs shows the exact reason.
 
+**Recovery codes (no email needed).** Each person can make a recovery code in Settings, You
+and your account, "My recovery code", or the organizer can make one for them in the family
+panel ("Recovery code") and print it. If they forget their password they type their email,
+tap "Use my recovery code", type the code and choose a new password. This needs the newest
+`family-admin` function: paste `supabase/functions/family-admin/index.ts` into Edge
+Functions, family-admin, and tap Deploy.
+
 Free Supabase projects pause after about a week with no use. The `keep-awake` workflow in
 `.github/workflows` asks the database one small question twice a week so that doesn't happen.
 GitHub turns scheduled workflows off after 60 days with no changes to the repository and

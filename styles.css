@@ -3628,8 +3628,9 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 .study-btns button span { font-size: 1.45rem; line-height: 1; }
 .study-btns button:active { background: var(--accent-soft); }
 @media (max-width: 360px) { .study-btns { grid-template-columns: repeat(2, 1fr); } .study-btns button { min-height: 60px; } }
-.jump-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 10px 14px; border: 1.5px dashed var(--accent); border-radius: 14px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.jump-btn > span:first-child { font-size: 1.4rem; color: var(--accent); }
+.jump-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 10px 14px; border: 1.5px solid var(--accent); border-radius: 14px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.jump-btn > span:first-child { font-size: 1.4rem; color: var(--accent); display: inline-flex; }
+.jump-mark { display: block; }
 .jump-btn strong { display: block; font-size: 1rem; }
 .jump-btn small { display: block; color: var(--muted); font-size: .84rem; }
 body.plain-reading .study-btns { display: none; }
@@ -3949,3 +3950,13 @@ dialog.quest .q-howto h2 { text-align: center; }
 .np-acts button { font: inherit; font-size: .95rem; padding: 8px 14px; min-height: 44px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
 .np-acts .np-del { color: #9b3b2e; }
 .np-acts .np-del[data-sure="1"] { background: #9b3b2e; color: #fff; border-color: #9b3b2e; }
+
+/* ---------- Button color choice (Settings, Bible Appearance) ---------- */
+.btn-colors button { display: inline-flex; align-items: center; gap: 6px; }
+.btn-sw { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .15); }
+.btn-colors button[aria-pressed="true"] .btn-sw { border-color: var(--bg); }
+
+/* ---------- Recovery codes ---------- */
+.rec-code { margin: 10px 0; padding: 12px 14px; border: 1.5px solid var(--gold, #c9a86a); border-radius: 12px; background: var(--surface); }
+.rec-code-big { margin: 6px 0; font: 700 1.5rem/1.3 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-align: center; user-select: all; -webkit-user-select: all; }
+.fam-acts { flex-wrap: wrap; }

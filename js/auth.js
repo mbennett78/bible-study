@@ -61,7 +61,7 @@ export async function onSignedOut(fn) {
 
 function friendly(error) {
   const m = String(error?.message || error || "");
-  if (/error sending|sending .*email|smtp/i.test(m)) return "We couldn't send the email just now. Please tell whoever set up the app (the email sender needs a fix), then try again later.";
+  if (/error sending|sending .*email|smtp/i.test(m)) return "We couldn't send the email just now. Tap \"Use my recovery code\" if you have one, or ask whoever set up the app to give you a new password.";
   if (/invalid login|invalid credentials/i.test(m)) return "That email and password don't match. Check them and try again.";
   if (/email not confirmed/i.test(m)) return "This account isn't confirmed yet. Ask whoever set up the app to confirm it in Supabase.";
   if (/signups? not allowed|not found|user not/i.test(m)) return "That email isn't on the family list yet. Ask whoever set up the app to add it.";
@@ -96,6 +96,25 @@ export async function verifyEmailCode(email, code) {
   const { data, error } = await c.auth.verifyOtp({ email, token: code, type: "email" });
   if (error) throw new Error(friendly(error));
   return data.user;
+}
+
+// Forgot the password and email isn't working: the recovery code they wrote down (or that
+// the organizer printed for them) lets them choose a new password, then signs them in.
+export async function recoverWithCode(email, code, password) {
+  const r = await familyAdmin("recover", { email, code, password });
+  if (!r?.ok) {
+    const say = {
+      nomatch: "That email and recovery code don't match. Check both and try again. (The code is 12 letters and numbers.)",
+      locked: "Too many tries with the wrong code. Please wait 15 minutes, then try again.",
+      password: "Please use a longer password (at least 6 characters).",
+      email: "That doesn't look like an email address. Check it and try again.",
+      offline: "Couldn't connect. Check your internet and try again.",
+      action: "Recovery codes aren't switched on yet. Ask whoever set up the app to update the family-admin function in Supabase.",
+      setup: "Recovery codes aren't switched on yet. Ask whoever set up the app to update the family-admin function in Supabase.",
+    };
+    throw new Error(say[r?.error] || "Something went wrong. Please try again in a minute.");
+  }
+  return signIn(email, password);
 }
 
 // Saves a new password. Also notes on the account that the person has their own password,

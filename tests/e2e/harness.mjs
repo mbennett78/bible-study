@@ -113,8 +113,19 @@ export function fakeSupabase(people) {
       return json(200, duelRows.filter((x) => [x.from_id, x.to_id].includes(id)).sort((a, b) => b.created_at.localeCompare(a.created_at)));
     }
     if (url.pathname === "/functions/v1/family-admin") {
+      // Recovery codes: "recover" needs no sign-in; "my-code" is for anyone signed in.
+      if (body.action === "recover") {
+        const r = people.find((x) => x.email === body.email);
+        const code = String(body.code || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+        if (!r || !r.recCode || r.recCode !== code) return json(400, { error: "nomatch" });
+        if (String(body.password || "").length < 6) return json(400, { error: "password" });
+        r.password = body.password; r.meta = { ...(r.meta || {}), own_password: true, temp_password: false };
+        return json(200, { ok: true });
+      }
       const p = people.find((x) => x.id === bearer(req));
+      if (body.action === "my-code" && p) { p.recCode = "K7M2Q9RT4WXP"; return json(200, { ok: true, code: "K7M2-Q9RT-4WXP" }); }
       if (!p || p.app?.role !== "organizer") return json(403, { error: "not_allowed" });
+      if (body.action === "code-for") return json(200, { ok: true, code: "H3N8-V6YB-2CDE" });
       if (body.action === "list") return json(200, { people: people.map((x) => ({ id: `0000000${x.id}`.padEnd(36, "0"), email: x.email, name: x.meta?.name || "", organizer: x.app?.role === "organizer", lastSignIn: null, tempPassword: false, asked: 3 })), helper: { used: 40, limit: 12000, left: 11960, cents: 12, centsLimit: 900, pct: 1, perPerson: 100, resets: "2026-12-01T00:00:00Z" } });
       if (body.action === "looks") return json(200, { looks: { christmas: 3, classic: 1, sage: 1 }, counted: 5, simple: 1 });
       return json(200, { ok: true });
