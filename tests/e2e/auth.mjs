@@ -177,29 +177,6 @@ try {
     check("no page errors (shared tablet)", !page.errors.length, page.errors.join(" | "));
     await ctx.close();
   }
-  // 7. Forgot the password and email is down: the recovery code gets them back in.
-  {
-    const seed = { setup: { done: true }, tourSeen: true };
-    const { ctx, page } = await signInPage(browser, site.url, fake, { seed });
-    await page.goto(site.url); await page.waitForTimeout(800);
-    await signIn(page, "dad@example.com", "olive-tree-7");
-    await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click()); await page.waitForTimeout(600);
-    await page.evaluate(() => { const d = document.querySelector("#makeRecCode").closest("details"); d.closest("details.set-group").open = true; d.open = true; }); await page.waitForTimeout(100);
-    await page.click("#makeRecCode"); await page.waitForTimeout(500);
-    check("a person can make their own recovery code in Settings", /K7M2-Q9RT-4WXP/.test(await text(page, "#recCodeOut")), await text(page, "#recCodeOut"));
-    await page.click("#acctBtn"); await page.waitForTimeout(200); await page.click("#acctOut"); await page.waitForTimeout(1200);
-    await page.click("#gateUseCode"); await page.waitForTimeout(100);
-    check("the recovery code asks for the email first", /Type your email first/.test(await text(page, "#gateErr")));
-    await page.fill("#gateEmail", "dad@example.com"); await page.click("#gateUseCode"); await page.waitForTimeout(100);
-    check("the recovery code form opens", await visible(page, "#gateRecoverForm") && !(await visible(page, "#gateForm")));
-    await page.fill("#gateRecCode", "AAAA-BBBB-CCCC"); await page.fill("#gateRecPw", "mustard-seed"); await page.click("#gateRecoverForm button[type=submit]"); await page.waitForTimeout(700);
-    check("a wrong recovery code gives a plain message", /don't match/.test(await text(page, "#gateErr")), await text(page, "#gateErr"));
-    await page.fill("#gateRecCode", "k7m2 q9rt 4wxp"); await page.click("#gateRecoverForm button[type=submit]"); await page.waitForTimeout(1200);
-    check("the right recovery code (any spacing or capitals) sets the new password and signs in", !(await visible(page, "#gate")), await text(page, "#gateErr"));
-    check("the new password works", people[1].password === "mustard-seed");
-    check("no page errors (recovery code)", !page.errors.length, page.errors.join(" | "));
-    await ctx.close();
-  }
 } catch (e) {
   stopped = e;
 } finally {

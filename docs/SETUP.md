@@ -47,8 +47,9 @@ edited. To send to family members:
 
 1. Create an app password for the sending mailbox (for Gmail: Google Account, Security,
    2-Step Verification, App passwords). Never use the mailbox's real password.
-2. Authentication, Emails, SMTP Settings: turn on custom SMTP. For Gmail: host
-   `smtp.gmail.com`, port `465`, the Gmail address as username and sender, the app password.
+2. Authentication, Emails, SMTP Settings: turn on custom SMTP. For Gmail or a Google
+   Workspace address on your own domain: host `smtp.gmail.com`, port `465`, the full address
+   as username and sender email, `Bible Study` as sender name, and the app password.
 3. Authentication, Emails, Templates, **Magic Link**: subject `Your Bible Study sign-in code`,
    body:
 
@@ -67,13 +68,6 @@ always means the app password stopped working: Google deletes every app password
 Google account's password is changed, or when 2-Step Verification is turned off. Make a new
 app password (step 1) and paste it into SMTP Settings (step 2). Supabase, Authentication,
 Logs shows the exact reason.
-
-**Recovery codes (no email needed).** Each person can make a recovery code in Settings, You
-and your account, "My recovery code", or the organizer can make one for them in the family
-panel ("Recovery code") and print it. If they forget their password they type their email,
-tap "Use my recovery code", type the code and choose a new password. This needs the newest
-`family-admin` function: paste `supabase/functions/family-admin/index.ts` into Edge
-Functions, family-admin, and tap Deploy.
 
 Free Supabase projects pause after about a week with no use. The `keep-awake` workflow in
 `.github/workflows` asks the database one small question twice a week so that doesn't happen.

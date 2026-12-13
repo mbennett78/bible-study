@@ -26,7 +26,7 @@ import { nextPrompt } from "./prompts.js";
 import { openVersePic } from "./versepic.js";
 import { openHeart, onThisDay } from "./heart.js";
 import { openInk, inkSvg, inkPng } from "./ink.js";
-import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, emailSignInLink, verifyEmailCode, recoverWithCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels } from "./auth.js";
+import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels } from "./auth.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -5205,34 +5205,6 @@ function showGate(note = "") {
       catch (x) { err.textContent = x.message; }
       busy(btn, false, "Sign in with the code");
     };
-    // Forgot the password and email isn't working: the recovery code they wrote down.
-    const recForm = $("#gateRecoverForm");
-    $("#gateUseCode").onclick = () => {
-      const email = $("#gateEmail").value.trim();
-      if (!email || !$("#gateEmail").checkValidity()) { err.textContent = "Type your email first, then tap Use my recovery code."; $("#gateEmail").focus(); return; }
-      err.textContent = ""; form.hidden = true; recForm.hidden = false;
-      msg.innerHTML = `Type the recovery code for <strong>${esc(email)}</strong> (12 letters and numbers, from Settings or from your family organizer), then choose a new password.`;
-      $("#gateRecCode").focus();
-    };
-    recForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const email = $("#gateEmail").value.trim().toLowerCase(), code = $("#gateRecCode").value, pw = $("#gateRecPw").value.trim();
-      if (code.replace(/[^0-9a-z]/gi, "").length !== 12) { err.textContent = "The recovery code is 12 letters and numbers. Please check it and type all of them."; return; }
-      if (pw.length < 6) { err.textContent = "Please use a longer password (at least 6 characters)."; return; }
-      if (pw.toLowerCase() === STARTER_PASSWORD) { err.textContent = "Please choose a password of your own, not the starter one."; return; }
-      err.textContent = ""; const btn = recForm.querySelector("button[type=submit]"); busy(btn, true, "Saving…");
-      try {
-        const user = await recoverWithCode(email, code, pw);
-        flag(STARTER_KEY, false); flag(RESET_KEY, false);
-        $("#gateRecCode").value = $("#gateRecPw").value = "";
-        done(user);
-      } catch (x) { err.textContent = x.message; }
-      busy(btn, false, "Save it and sign in");
-    };
-    $("#gateRecBack").onclick = () => {
-      recForm.hidden = true; form.hidden = false; err.textContent = "";
-      msg.textContent = "Sign in with the email your family added. The first time, use the starter password you were given. You'll make your own right after.";
-    };
     $("#gateBack").onclick = () => {
       codeForm.hidden = true; form.hidden = false; err.textContent = "";
       msg.textContent = "Sign in with the email your family added. The first time, use the starter password you were given. You'll make your own right after.";
@@ -5287,25 +5259,12 @@ function renderAccount() {
        <details class="share-key"><summary>Change my password</summary>
          <label class="field">New password<span class="pw-wrap"><input id="newPassword" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="At least 6 letters or numbers"><button type="button" class="pw-show" data-show="newPassword" aria-label="Hide password" aria-pressed="true">Hide</button></span></label>
          <button class="small" id="savePassword">Save new password</button><p class="small-print" id="pwMsg"></p></details>
-       <details class="share-key"><summary>My recovery code</summary>
-         <p class="muted small-print">A spare key for your account. If you ever forget your password, tap "Use my recovery code" on the sign-in screen, type this code, and choose a new password. No email needed. Write it down or print it, and keep it somewhere safe at home.</p>
-         <button class="small" id="makeRecCode">Make my recovery code</button><div id="recCodeOut"></div></details>
        <details class="share-key"><summary>Change my email</summary>
          <label class="field">New email<input id="newEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></label>
          <button class="small" id="saveEmail">Send confirmation</button><p class="small-print" id="emailMsg">We'll email a link to confirm it. Until you tap it, keep signing in with ${esc(signedInUser.email || "your current email")}.</p></details>
        <button class="small" id="signOutBtn">Sign out</button>`
     : `<p class="muted small-print">Not signed in.</p>`;
   $("#keepSignedIn")?.addEventListener("change", (e) => setKeepSignedIn(e.target.checked));
-  $("#makeRecCode")?.addEventListener("click", async () => {
-    const out = $("#recCodeOut"), btn = $("#makeRecCode");
-    btn.disabled = true; out.innerHTML = `<p class="small-print">Making your code…</p>`;
-    const r = await familyAdmin("my-code");
-    btn.disabled = false;
-    if (!r?.code) { out.innerHTML = `<p class="small-print">${esc(r?.error === "action" || r?.error === "not_allowed" ? "Recovery codes aren't switched on yet. Ask whoever set up the app to update the family-admin function in Supabase." : adminSays(r))}</p>`; return; }
-    btn.textContent = "Make a new code (the old one stops working)";
-    out.innerHTML = recCodeHtml(signedInUser?.email || "", r.code);
-    wireRecCode(out);
-  });
   showBackupStatus();
   $("#mergeBackup")?.addEventListener("click", async () => {
     const out = $("#mergeMsg"); out.textContent = "Checking…";
@@ -5401,25 +5360,6 @@ async function renderFamilyLooks() {
     <p class="muted small-print">Counted ${r.counted} ${r.counted === 1 ? "person" : "people"} with a saved backup.${r.simple ? ` ${r.simple} use${r.simple === 1 ? "s" : ""} simple pictures.` : ""}${unused.length ? ` Not in use right now: ${esc(unused.join(", "))}.` : ""}</p>`
     : `<p class="muted small-print">No one has a saved backup yet, so there's nothing to count.</p>`;
 }
-// A recovery code, shown once, big and easy to copy by hand, with a Print button.
-function recCodeHtml(email, code) {
-  return `<div class="rec-code"><p class="small-print">Recovery code for <strong>${esc(email)}</strong></p>
-    <p class="rec-code-big">${esc(code)}</p>
-    <p class="muted small-print">Write it down now: it is shown only this once. It keeps working until a new one is made.</p>
-    <button class="small" data-rec-print>Print it</button></div>`;
-}
-function wireRecCode(host) {
-  host.querySelector("[data-rec-print]")?.addEventListener("click", () => {
-    const box = host.querySelector(".rec-code"), w = window.open("", "_blank");
-    if (!w) return;
-    w.document.write(`<!doctype html><title>Bible Study recovery code</title><body style="font-family:Georgia,serif;padding:40px;max-width:560px">
-      <h1>Bible Study: recovery code</h1>${box.querySelector("p").outerHTML}
-      <p style="font:700 34px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;border:2px solid #333;border-radius:10px;padding:16px;text-align:center">${esc(box.querySelector(".rec-code-big").textContent)}</p>
-      <p>Forgot your password? On the sign-in screen, type your email, tap <b>Use my recovery code</b>, type this code, and choose a new password.</p>
-      <p>Keep this paper somewhere safe at home.</p></body>`);
-    w.document.close(); w.focus(); w.print();
-  });
-}
 // The organizer's family panel: who's in the family, the Bible helper allowance this month,
 // and add / new temporary password / remove.
 const ADMIN_SAYS = {
@@ -5433,8 +5373,6 @@ const ADMIN_SAYS = {
   password: "Temporary passwords need at least 6 characters.",
   exists: "Someone with that email is already in the family.",
   self: "You can't remove your own account here.",
-  nomatch: "That email and recovery code don't match.",
-  locked: "Too many wrong codes. Please wait 15 minutes.",
   action: "This needs the newest family-admin function. In Supabase, open Edge Functions, family-admin, and paste in the new code from the project folder (family-admin-function.ts), then Deploy.",
 };
 const adminSays = (r) => ADMIN_SAYS[r?.error] || "Something went wrong. Please try again in a minute.";
@@ -5453,11 +5391,11 @@ async function renderFamilyPanel() {
       <p class="muted small-print">Everyone is guaranteed ${h.perPerson} questions a month. It all starts fresh on ${esc(when(h.resets))}.</p></div>`
     : `<p class="muted small-print">Bible helper use can't be counted yet${r.usageProblem ? ` (${esc(r.usageProblem)})` : ""}. The family list below still works.</p>`}
     <h3>Family members (${people.length})</h3>
-    <p class="muted small-print">Someone forgot their password? They can tap "Forgot your password?" (email) or "Use my recovery code" on the sign-in screen. Or tap New password here and tell them a temporary one. Recovery code makes a code to print for them, so they can always get back in on their own.</p>
+    <p class="muted small-print">Someone forgot their password? They can tap "Forgot your password?" on the sign-in screen and we email them a link and code. Or tap New password here and tell them a temporary one.</p>
     <ul class="fam-list">${people.map((p) => `<li data-id="${p.id}">
       <div class="fam-who"><strong>${esc(p.name || String(p.email || "").split("@")[0])}</strong>${p.organizer ? ` <span class="pc-badge">Organizer</span>` : ""}
         <small>${esc(p.email)} · last signed in ${esc(when(p.lastSignIn))}${typeof p.asked === "number" ? ` · ${p.asked} helper question${p.asked === 1 ? "" : "s"} this month` : ""}${p.tempPassword ? " · has a temporary password" : ""}</small></div>
-      <div class="fam-acts"><button class="small" data-fam-pw>New password</button><button class="small" data-fam-code>${p.hasCode ? "New recovery code" : "Recovery code"}</button><button class="small" data-fam-email>New email</button>${p.organizer ? "" : `<button class="small danger" data-fam-rm>Remove</button>`}</div>
+      <div class="fam-acts"><button class="small" data-fam-pw>New password</button><button class="small" data-fam-email>New email</button>${p.organizer ? "" : `<button class="small danger" data-fam-rm>Remove</button>`}</div>
       <div class="fam-form" hidden></div></li>`).join("")}</ul>
     <details class="fam-add"><summary>Add a family member</summary>
       <label class="field">Name<input id="famName" type="text" autocomplete="off" maxlength="40"></label>
@@ -5477,16 +5415,6 @@ async function renderFamilyPanel() {
       const res = await familyAdmin("password", { id: li.dataset.id, password: f.querySelector(".fam-newpw").value });
       out.textContent = res?.ok ? "Saved ✓ Tell them this password. They'll choose their own when they sign in." : adminSays(res);
     };
-  }));
-  body.querySelectorAll("[data-fam-code]").forEach((b) => b.addEventListener("click", async () => {
-    const li = b.closest("li"), f = li.querySelector(".fam-form");
-    f.hidden = false; f.innerHTML = `<p class="small-print">Making a code…</p>`;
-    const res = await familyAdmin("code-for", { id: li.dataset.id });
-    if (!res?.code) { f.innerHTML = `<p class="small-print">${esc(adminSays(res))}</p>`; return; }
-    f.innerHTML = recCodeHtml(li.querySelector(".fam-who small").textContent.split(" · ")[0], res.code) + `<button class="quiet-link" data-cancel>Done</button>`;
-    wireRecCode(f);
-    f.querySelector("[data-cancel]").onclick = () => { f.hidden = true; };
-    b.textContent = "New recovery code";
   }));
   body.querySelectorAll("[data-fam-email]").forEach((b) => b.addEventListener("click", () => {
     const li = b.closest("li"), f = li.querySelector(".fam-form");
