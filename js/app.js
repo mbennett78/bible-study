@@ -48,6 +48,26 @@ function applyContrast() {
   const [t, mu, li] = dark ? ["#ffffff", "#e6e6e6", "#9a9a9a"] : ["#000000", "#1f1f1f", "#6b6b6b"];
   root.style.setProperty("--text", t); root.style.setProperty("--muted", mu); root.style.setProperty("--line", li); root.style.setProperty("--verse", mu);
 }
+// The big buttons' color (Continue My Bible, Read aloud, ...): the look's own, the header's
+// color, or one of a few calm colors. All are dark enough for white words on them.
+const BUTTON_COLORS = [
+  ["", "The look's own", ""],
+  ["header", "Same as the top bar", "var(--page)"],
+  ["sage", "Sage green", "#5f7a5a"],
+  ["navy", "Navy", "#2f3f5c"],
+  ["teal", "Teal", "#2f6468"],
+  ["plum", "Plum", "#6a4a6e"],
+  ["rust", "Rust", "#9a4f2e"],
+  ["brown", "Brown", "#7a4a34"],
+];
+function applyButtonColor() {
+  const root = document.documentElement, c = (BUTTON_COLORS.find(([v]) => v && v === store.get("buttonColor")) || [])[2];
+  root.style.removeProperty("--accent"); root.style.removeProperty("--accent-soft");
+  root.style.setProperty("--look-accent", getComputedStyle(root).getPropertyValue("--accent").trim()); // for the "look's own" swatch
+  if (!c) return;
+  root.style.setProperty("--accent", c);
+  root.style.setProperty("--accent-soft", `color-mix(in srgb, ${c} 12%, #fffdf8)`);
+}
 function applyAppearance() {
   const theme = store.get("theme");
   if (theme === "auto") delete document.documentElement.dataset.theme;
@@ -69,6 +89,7 @@ function applyAppearance() {
   const page = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
   if (page) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = page; });
   applyContrast();
+  applyButtonColor();
   if (typeof updateMascot === "function") updateMascot();
 }
 
@@ -3671,6 +3692,9 @@ function renderLookCard() {
   $("#lookGraphics").innerHTML = GRAPHICS.map(([v, l]) => `<button data-set-gfx="${v}" aria-pressed="${g === v}">${l}</button>`).join("");
   $("#lookGraphicsNote").textContent = GRAPHICS.find(([v]) => v === g)[2];
   $("#lookGraphics").querySelectorAll("[data-set-gfx]").forEach((b) => b.addEventListener("click", () => { store.set("graphics", b.dataset.setGfx); applyAppearance(); renderLookCard(); }));
+  const bc = store.get("buttonColor") || "";
+  $("#lookButtons").innerHTML = BUTTON_COLORS.map(([v, l, c]) => `<button data-set-btn="${v}" aria-pressed="${bc === v}"><i class="btn-sw" style="background:${c || "var(--look-accent, var(--accent))"}" aria-hidden="true"></i>${esc(l)}</button>`).join("");
+  $("#lookButtons").querySelectorAll("[data-set-btn]").forEach((b) => b.addEventListener("click", () => { store.set("buttonColor", b.dataset.setBtn); applyAppearance(); renderLookCard(); }));
 }
 const GRAPHICS = [["full", "Lively", "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks."], ["simple", "Still", "The same scenes, maps and borders, drawn still and elegant: no cartoon faces, no motion and no confetti. A good fit for anyone who'd rather not have cartoons."], ["none", "Text only", "Just the Bible text and tools, no pictures."]];
 const QM_GROUPS = [
@@ -5367,6 +5391,7 @@ async function renderFamilyPanel() {
       <p class="muted small-print">Everyone is guaranteed ${h.perPerson} questions a month. It all starts fresh on ${esc(when(h.resets))}.</p></div>`
     : `<p class="muted small-print">Bible helper use can't be counted yet${r.usageProblem ? ` (${esc(r.usageProblem)})` : ""}. The family list below still works.</p>`}
     <h3>Family members (${people.length})</h3>
+    <p class="muted small-print">Someone forgot their password? They can tap "Forgot your password?" on the sign-in screen and we email them a link and code. Or tap New password here and tell them a temporary one.</p>
     <ul class="fam-list">${people.map((p) => `<li data-id="${p.id}">
       <div class="fam-who"><strong>${esc(p.name || String(p.email || "").split("@")[0])}</strong>${p.organizer ? ` <span class="pc-badge">Organizer</span>` : ""}
         <small>${esc(p.email)} · last signed in ${esc(when(p.lastSignIn))}${typeof p.asked === "number" ? ` · ${p.asked} helper question${p.asked === 1 ? "" : "s"} this month` : ""}${p.tempPassword ? " · has a temporary password" : ""}</small></div>
