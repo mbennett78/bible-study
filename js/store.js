@@ -301,6 +301,18 @@ export const store = {
   // A shared tablet: each person's reading, notes and journal are kept apart. When someone
   // different signs in, the last person's data is set aside on this device (it is also in
   // their account backup) and the new person's own comes back. Returns true if it switched.
+  // Takes the Bible keys off this device completely: from here, the safety copy, and anyone's
+  // place kept on a shared tablet.
+  forgetKeys() {
+    state.apiBibleKey = ""; state.esvKey = ""; save();
+    try {
+      for (const k of Object.keys(localStorage)) {
+        if (k !== `${KEY}:safety` && !k.startsWith(`${KEY}:person:`)) continue;
+        const kept = JSON.parse(localStorage.getItem(k));
+        if (kept?.apiBibleKey || kept?.esvKey) localStorage.setItem(k, JSON.stringify({ ...kept, apiBibleKey: "", esvKey: "" }));
+      }
+    } catch { /* storage blocked */ }
+  },
   switchPerson(userId) {
     if (!userId || state.owner === userId) return false;
     if (!state.owner) { state.owner = userId; save(); return false; } // saved before accounts were tracked

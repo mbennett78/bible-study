@@ -11,16 +11,20 @@ that matters is enforced on the server.
 | Supabase URL and publishable (anon) key | `js/config.js`, public | Grants nothing on its own; row-level security decides access |
 | Supabase `service_role` key | Nowhere in this repository | Never needed by the app. Never paste it into `config.js` |
 | `ANTHROPIC_API_KEY` | Supabase Edge Function secrets only | The client never sees it; it calls the Edge Function instead |
-| API.Bible and ESV keys | Typed into Settings by the organizer | Stored on the device and, if shared, in `family_settings` |
+| API.Bible and ESV keys | Typed into Settings by the organizer | Stored on the organizer's own devices and, if shared, in `family_settings`. Family members' devices never receive them |
+| Family code | Supabase (`family_join`) | Chosen by the organizer in the app; checked only inside the `family-admin` function. Wrong tries are limited (15 an hour from one place, 60 altogether) and it can only create a new, ordinary account |
 | Starter password | `js/config.js` | Not shown on the sign-in screen; must be replaced at first sign-in and is rejected as a new password |
 | SMTP password | Supabase, Authentication, SMTP settings | Use an app password, never an account password |
 
 ## Accounts
 
-- **Invite-only.** Family members are added by the organizer under Supabase, Authentication,
-  Users. **Public sign-ups must stay off** (Authentication, Providers, Email, "Allow new
-  users to sign up"), because every signed-in person can read `family_settings`. The app
-  also passes `shouldCreateUser: false` when sending sign-in codes.
+- **Invite-only.** People join with the family code, or the organizer adds them. **Public
+  sign-ups must stay off** (Authentication, Providers, Email, "Allow new users to sign up"),
+  because every signed-in person can use the family's Bible reads and the helper's budget.
+  The code is checked inside the `family-admin` function, which needs "Verify JWT" off so a
+  person without an account can reach it. A joined account's email isn't confirmed by an
+  email first, so a mistyped address can't receive a reset; the organizer can correct it.
+  The app also passes `shouldCreateUser: false` when sending sign-in codes.
 - **Passwords.** At least 6 characters (Supabase's default minimum), typed twice, and not the starter password. A person
   still on the starter password, or arriving from a reset email, is asked for a new one
   before anything else. `own_password` in the user's metadata records that it was changed,
@@ -42,7 +46,7 @@ every table.
 
 | Table | Who can read | Who can write |
 | --- | --- | --- |
-| `family_settings` (one row) | Any signed-in member | Only the organizer (`app_metadata.role = "organizer"`, row `id = 1` only) |
+| `family_settings` (one row) | Only the organizer; members see just the version names, through `family_text()` | Only the organizer (`app_metadata.role = "organizer"`, row `id = 1` only) |
 | `user_backups` | Only the owner (`user_id = auth.uid()`) | Only the owner |
 | `ai_usage` | Only the owner's own rows | Nobody directly; only through the two functions below |
 
@@ -51,11 +55,10 @@ every table.
 lock so two people asking at once can't both slip past the monthly limit, and
 `ai_record_turn()` can only fill in a row that belongs to the caller and hasn't been filled.
 
-**Trade-off:** the family's Bible keys are readable by any signed-in member, by design (one
-key for the whole family). The app shows them only inside "Family organizer tools", which only the organizer's account
-sees (tools/organizer.sql sets the mark; only Supabase admins can), but a
-technically minded member could read them from the database. That is acceptable for a
-family, and it is why sign-ups must be off.
+**Bible keys.** Family members' devices never receive the keys. Their app asks the
+`family-admin` function for text (action `bible`); the function checks their sign-in, adds the
+key and passes along only a short list of read-only requests. This also keeps to API.Bible's
+terms, which don't allow giving a key to anyone else.
 
 ## The built-in helper (Edge Function)
 

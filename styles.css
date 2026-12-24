@@ -3957,3 +3957,10 @@ dialog.quest .q-howto h2 { text-align: center; }
 .btn-colors button[aria-pressed="true"] .btn-sw { border-color: var(--bg); }
 
 .fam-acts { flex-wrap: wrap; }
+
+/* ---------- The family code: joining, and the organizer's card ---------- */
+.gate-new { display: block; width: 100%; margin: 4px 0 16px; padding: 12px 14px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--accent-soft); color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+.gate-new strong, .gate-new small { display: block; }
+.gate-new small { margin-top: 2px; color: var(--muted); }
+.gate-new[hidden] { display: none; }
+.fam-code { margin: 8px 0 12px; font-size: 1.5rem; font-weight: 700; letter-spacing: .04em; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }

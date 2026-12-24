@@ -1,14 +1,16 @@
 # Family Bible App: status
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
-**Last updated:** Sat Nov 28, 2026, 8:39 PM Central
-**Current version:** v411 (live at bible.breakoutroom.net; open apps update on their own)
+**Last updated:** Thu Dec 24, 2026, evening Central
+**Current version:** v412 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
 This page is updated with every publish and at each daily check-in (9:00 AM, 1:30 PM, 6:30 PM and 10:00 PM).
 
 ## Since last update
+
+- Thu Dec 24, evening CT: The family code. Someone new taps "New here? Start with the family code", types the code, and makes an account with their own email and password. The organizer sets, sends, changes or turns off the code in Settings, Family organizer tools. Bible keys now stay inside Supabase: family members' devices never receive them. The app always opens on the secure (https) address. Also in: button colors, the bookmark on Jump to another passage, a clearer message when a reset email can't be sent, and a twice-a-week check that keeps Supabase awake. Needs supabase-setup.sql run and family-admin-function.ts deployed.
 
 - Sat Nov 28, 11:05 AM CT: Final gift packet, printed guides and starter kit rebuilt for v410. The gift packet (8 pages) now has a "Pick a look you love" page with Chapel, Lighthouse, Classic 4 and Purple Flowers, and its notes picture shows the one-page My Notes with ✏️ Change, 🗑 Delete and 🖨 Print. The user guide and Quick guide (in Settings and on paper) now explain the one-page My Notes and ＋ Add a note, and name Chapel and Lighthouse among the looks. Files: gift-packet.pdf, quick-guide.pdf (3 pages), user-guide-large-print.pdf (5 pages) and family-bible-study-starter-kit.tar.gz. Full end-to-end test of v410: lint, 73 unit tests and all 41 end-to-end suites (771 checks) pass, plus every one of the 16 looks on phone and iPad with no page errors. Two small code-tidiness errors the linter found were fixed; nothing a person would see.
 - Fri Nov 27, 10:42 PM CT: The Chapel look is in Bible Appearance, approved by Melissa: a painted chapel by a blue river at sunrise, in navy, sage, rust and candlelight gold. Both of Grandma's looks (B-100) are done.

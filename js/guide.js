@@ -7,9 +7,10 @@ export const SITE = "bible.breakoutroom.net";
 export const GUIDE = [
   { id: "start", icon: "👋", title: "Getting started", tips: [
     `Open ${SITE || "your family's Bible Study web address"} in Safari on an iPhone or iPad, or any browser on a computer.`,
-    "Sign in with the email and starter password from the person who gave you the app, then choose your own password.",
+    "The first time, tap New here? Start with the family code. Type the code from the person who gave you the app, then use your own email and pick your own password. After that, just sign in with your email and password.",
+    "Forgot your password? Type your email on the sign-in screen and tap Forgot your password? We email you a way back in, and you pick a new one.",
     "To keep it like an app: tap the Share button, then Add to Home Screen.",
-    "You never need to type a Bible key. Your family sign-in brings them to every device.",
+    "You never need a Bible key. Your family sign-in brings the Bible versions to every device.",
   ] },
   { id: "around", icon: "🧭", title: "Getting around", tips: [
     "The buttons along the bottom go to Home, Read, My Bible, Journal, Bible study and Settings. Tap ☰ at the top left for the side menu, with My notes, Journal and Games. On an iPad or computer, Notes and Games are down the side too.",
@@ -80,7 +81,8 @@ export const GUIDE = [
 export const QUICK_GUIDE = [
   { icon: "🔑", title: "Getting in", tips: [
     `On your iPhone or iPad, open Safari and go to ${SITE || "your family's Bible Study web address"}.`,
-    "Sign in with your email and the starter password you were given. Then pick your own password.",
+    "The first time, tap New here? Start with the family code. Type the code you were given, then use your own email and pick a password. After that, just sign in.",
+    "Forgot your password? Type your email, then tap Forgot your password? We email you a way back in.",
     "Keep it like an app: tap the Share button (the square with an arrow), then Add to Home Screen.",
   ] },
   { icon: "📖", title: "Reading", tips: [

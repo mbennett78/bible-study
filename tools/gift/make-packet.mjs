@@ -138,14 +138,14 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
   <h1>Setting up, in five minutes</h1>
   <ol class="steps">
     <li>On an iPhone or iPad, open <b>Safari</b>. On a computer, open any web browser. Go to ${SITE ? `<b>${esc(SITE)}</b>` : `<span class="blank"></span>`}</li>
-    <li>Sign in with your email and the starter password below. The app then asks you to choose your own password.
-      <p style="margin:.12in 0 0">Email: <span class="blank"></span></p>
-      <p style="margin:.1in 0 0">Starter password: <span class="blank"></span></p></li>
+    <li>Tap <b>New here? Start with the family code</b> and type this code:
+      <p style="margin:.12in 0 0">Family code: <span class="blank"></span></p>
+      <p style="margin:.1in 0 0">Then type your name and your own email, and pick your own password. Next time, just sign in with your email and password.</p></li>
     <li>Make it an app on your Home Screen: tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
     <li>A short welcome walks you through picking a look and a study. You can skip it, and change anything later in Settings, where the user guide sits right at the top.</li>
     <li>The first time you tap a 🎤 microphone button, your device asks to use the microphone. Tap <b>Allow</b>. It asks only once, and it's the only permission the app ever asks for.</li>
   </ol>
-  <div class="note"><b>Good to know.</b> You never need to type a Bible key; your family sign-in brings everything with it. Sign in on another phone, iPad or computer and your reading, journal and notes follow you. Forgot your password? Tap “Forgot your password?” on the sign-in screen and a code comes to your email.</div>
+  <div class="note"><b>Good to know.</b> You never need a Bible key; your family sign-in brings everything with it. Sign in on another phone, iPad or computer and your reading, journal and notes follow you. Forgot your password? On the sign-in screen, type your email and tap “Forgot your password?” We email you a way back in, and you pick a new one.</div>
   <div class="note"><b>Your study buddy.</b> Tap the little stick figure at the side of the screen and ask him anything: a Bible question, a word in Hebrew or Greek, or everyday things like homework or a recipe. He answers in full and keeps it family-friendly.</div>
   <div class="note"><b>No signal?</b> Chapters you read recently stay on your device, and your notes and journal save right away. They catch up on their own when the signal comes back.</div>
   <div class="note"><b>Nothing to buy, ever.</b> The app never sells anything and never asks for a card.</div>

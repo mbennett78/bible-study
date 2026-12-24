@@ -47,7 +47,8 @@ export function finish(error) {
 
 // A pretend Supabase that keeps a list of family members and records what the app asked for.
 export const SUPA = "https://family-test.supabase.co"; // matches the app's content security policy
-export function fakeSupabase(people) {
+// family: { code, ready } turns on the family code and the shared Bible text.
+export function fakeSupabase(people, family = {}) {
   const calls = [];
   const backups = {};
   const duelPlayers = [], duelRows = []; // family duels
@@ -112,11 +113,24 @@ export function fakeSupabase(people) {
       if (m === "DELETE") { if (d && [d.from_id, d.to_id].includes(id)) duelRows.splice(duelRows.indexOf(d), 1); return json(200, []); }
       return json(200, duelRows.filter((x) => [x.from_id, x.to_id].includes(id)).sort((a, b) => b.created_at.localeCompare(a.created_at)));
     }
+    if (url.pathname === "/rest/v1/rpc/family_text") return json(200, family.ready ? { ready: true, esv: false, nasb_bible_id: "nasb-1", nasb_label: "NASB 2020", extra_bibles: [{ id: "kjv-1", label: "KJV" }], updated_at: "2026-12-24T00:00:00Z" } : {});
+    if (url.pathname === "/functions/v1/family-admin" && body.action === "join") {
+      if (family.old) return json(401, { error: "signin" }); // the function from before the family code
+      if (String(body.code).toUpperCase().replace(/[^A-Z0-9]/g, "") !== family.code) return json(403, { error: "code_wrong" });
+      if (people.some((x) => x.email === body.email)) return json(400, { error: "joined" });
+      people.push({ id: body.name.toLowerCase(), email: body.email, password: body.password, meta: { name: body.name, own_password: true, temp_password: false } });
+      return json(200, { ok: true });
+    }
+    if (url.pathname === "/functions/v1/family-admin" && body.action === "bible") {
+      if (!people.some((x) => x.id === bearer(req))) return json(401, { error: "signin" });
+      return json(200, { status: 200, data: { data: { content: '<p><span class="v">1</span>In the beginning was the Word, from the family.</p>' } } });
+    }
     if (url.pathname === "/functions/v1/family-admin") {
       const p = people.find((x) => x.id === bearer(req));
       if (!p || p.app?.role !== "organizer") return json(403, { error: "not_allowed" });
       if (body.action === "list") return json(200, { people: people.map((x) => ({ id: `0000000${x.id}`.padEnd(36, "0"), email: x.email, name: x.meta?.name || "", organizer: x.app?.role === "organizer", lastSignIn: null, tempPassword: false, asked: 3 })), helper: { used: 40, limit: 12000, left: 11960, cents: 12, centsLimit: 900, pct: 1, perPerson: 100, resets: "2026-12-01T00:00:00Z" } });
       if (body.action === "looks") return json(200, { looks: { christmas: 3, classic: 1, sage: 1 }, counted: 5, simple: 1 });
+      if (body.action === "code") { if (body.code !== undefined) family.code = String(body.code).toUpperCase().replace(/[^A-Z0-9]/g, ""); return json(200, { code: family.code || "" }); }
       return json(200, { ok: true });
     }
     if (url.pathname.startsWith("/functions/v1/")) return json(200, { status: { ok: true, warn: false, pct: 5, mine: 0, per_person: 100 } });

@@ -1,5 +1,5 @@
-// Family sign-in with Supabase: email + password. Only people added in the Supabase
-// dashboard can sign in (new sign-ups are turned off there). A forgotten password can be
+// Family sign-in with Supabase: email + password. Only people the organizer added, or who
+// joined with the family code, can sign in (public sign-ups are turned off in Supabase). A forgotten password can be
 // replaced by emailing a one-time sign-in link, then choosing a new password in Settings.
 const cfg = window.BIBLE_CONFIG || {};
 export const authEnabled = Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
@@ -153,17 +153,42 @@ export async function isOrganizer() {
     return role === "organizer";
   } catch { return false; }
 }
-// The family's shared Bible key, kept in the family's own Supabase (table family_settings,
-// readable and writable only by signed-in family members). Lets everyone read on one key
-// without invite links.
+// The family's shared Bible versions (table family_settings). Only the organizer's account can
+// read the keys. Everyone else is told which versions there are (family_text), and their k and
+// e say "family": the app then asks for the text through familyBible, and the key never leaves
+// Supabase. Before the database has family_text, it falls back to the older way.
 export async function getFamilyKey() {
   if (!authEnabled) return null;
   try {
     const c = await sb();
+    const { data: info, error: infoErr } = await c.rpc("family_text");
     const { data, error } = await c.from("family_settings").select("*").eq("id", 1).maybeSingle();
-    if (error || !data?.api_bible_key) return null;
-    return { k: data.api_bible_key, b: data.nasb_bible_id || "", l: data.nasb_label || "", x: Array.isArray(data.extra_bibles) ? data.extra_bibles : [], e: data.esv_key || "", u: data.updated_at || "" };
+    if (!error && data?.api_bible_key) return { k: data.api_bible_key, b: data.nasb_bible_id || "", l: data.nasb_label || "", x: Array.isArray(data.extra_bibles) ? data.extra_bibles : [], e: data.esv_key || "", u: data.updated_at || "" };
+    if (infoErr || !info?.ready) return null;
+    return { k: "family", b: info.nasb_bible_id || "", l: info.nasb_label || "", x: Array.isArray(info.extra_bibles) ? info.extra_bibles : [], e: info.esv ? "family" : "", u: info.updated_at || "" };
   } catch { return null; }
+}
+// Bible text for a family member, fetched by Supabase with the family's key.
+// Answers { status, data }; status 0 means it couldn't connect.
+export async function familyBible(source, path) {
+  const r = await familyAdmin("bible", { source, path });
+  if (typeof r?.status === "number") return r;
+  return { status: r?.error === "offline" ? 0 : r?.error === "signin" || r?.error === "not_allowed" || r?.error === "gate" || r?.error === "setup" ? 401 : 500, data: null };
+}
+// Someone new, with the family code: makes their account. Throws a plain message if it can't.
+const JOIN_SAYS = {
+  code_wrong: "That family code isn't right. Check it with the person who gave you the app.",
+  code_wait: "Too many wrong codes just now. Please wait an hour, or ask the person who gave you the app for help.",
+  code_full: "The family list is full. Please ask the person who gave you the app to make room.",
+  code_off: "Joining with a code is turned off right now. Please ask the person who gave you the app.",
+  joined: "That email already has an account. Go back and sign in, or tap Forgot your password?",
+  email: "That doesn't look like an email address. Check it and try again.",
+  password: "Please choose a different password, at least 6 letters or numbers.",
+  offline: "Couldn't connect. Check your internet and try again.",
+};
+export async function joinFamily({ code, name, email, password }) {
+  const r = await familyAdmin("join", { code, name, email, password });
+  if (!r?.ok) throw new Error(JOIN_SAYS[r?.error] || "Joining isn't ready yet. Please ask the person who gave you the app.");
 }
 // Each person's own backup of their reading, notes and journal (table user_backups,
 // readable and writable only by that person). Bible keys are never included.
@@ -189,6 +214,7 @@ export async function loadBackup() {
 }
 
 export async function setFamilyKey({ k, b = "", l = "", x = [], e = "" }) {
+  if (k === "family" || e === "family") throw new Error("Open the app again while you're online, then try once more."); // a stand-in, not a real key
   const c = await sb();
   const row = { id: 1, api_bible_key: k, nasb_bible_id: b, nasb_label: l, updated_at: new Date().toISOString() };
   let { error } = await c.from("family_settings").upsert({ ...row, extra_bibles: x, esv_key: e });
@@ -219,9 +245,10 @@ export async function askHelper({ messages, ref, version, name, style, status, b
   } catch { return { error: "offline" }; }
 }
 
-// The organizer's panel (Edge Function "family-admin"): list the family, add someone, give a
-// new temporary password, or remove someone. The function itself checks that the caller is
-// the organizer, so this does nothing for anyone else.
+// The Edge Function "family-admin". Mostly the organizer's panel: list the family, add someone,
+// give a new temporary password, remove someone, or set the family code. The function itself
+// checks that the caller is the organizer. Everyone can use two of its actions: join (with the
+// family code) and bible (once signed in).
 export async function familyAdmin(action, data = {}) {
   if (!authEnabled) return { error: "signin" };
   try {

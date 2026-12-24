@@ -38,7 +38,9 @@ device, with no sign-in, backup or built-in helper.
 2. Authentication, URL Configuration: set **Site URL** to your site's address and add the
    same address under **Redirect URLs**.
 3. Authentication, Users, "Add user": add each family member with their email and the
-   starter password, and tick "Auto confirm".
+   starter password, and tick "Auto confirm". Or skip this and use the family code: run
+   `tools/supabase-setup.sql`, deploy `family-admin` (with "Verify JWT" off), then sign in as
+   the organizer and save a code in Settings, Family organizer tools, Family code.
 
 ## 5. Email (so password resets reach everyone)
 
@@ -123,7 +125,8 @@ secrets: Supabase gives Edge Functions their own admin access, which never leave
 4. **Every family uses its own key.** API.Bible's terms don't allow sharing a key, so an
    invite link from another family's app ("Invite a brother or sister" in Family organizer
    tools) sets up a name and a look only; it never carries a key. Getting your own free key
-   takes about 5 minutes, and the app shows the steps.
+   takes about 5 minutes, and the app shows the steps. Within your own family, members read
+   through your Supabase, so the key is never given to them.
 
 ## 8. Releasing changes
 

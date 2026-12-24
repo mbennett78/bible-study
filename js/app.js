@@ -4,7 +4,7 @@ import { findTopics } from "./topics.js";
 import { OUTLINES } from "./outlines.js";
 import { STICKERS, STICKER_GROUPS, stickerSvg, BOOK_ART } from "./stickers.js";
 import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./bookstats.js";
-import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead } from "./text.js";
+import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./text.js";
 import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./paths.js";
 import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
 import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying } from "./speech.js";
@@ -26,7 +26,7 @@ import { nextPrompt } from "./prompts.js";
 import { openVersePic } from "./versepic.js";
 import { openHeart, onThisDay } from "./heart.js";
 import { openInk, inkSvg, inkPng } from "./ink.js";
-import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels } from "./auth.js";
+import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -414,6 +414,9 @@ function versionList() {
 let planCheck = null;
 function checkPlanVersions(force = false) {
   if (!store.get("apiBibleKey") || !navigator.onLine) return Promise.resolve(false);
+  // A family member's versions are the ones the organizer shared, already checked. Checking again
+  // on every device would use up the family's monthly reads.
+  if (store.get("apiBibleKey") === FAMILY) return Promise.resolve(false);
   const last = Date.parse(store.get("planCheckedAt") || "") || 0;
   if (!force && Date.now() - last < 7 * 864e5 && (store.get("extraBibles") || []).length) return Promise.resolve(false);
   planCheck ??= (async () => {
@@ -3315,8 +3318,8 @@ function initSettings() {
   $("#modeDrive").addEventListener("change", (e) => setDrive(e.target.checked));
   $("#modeVoice").addEventListener("change", (e) => store.setMode("voiceCommands", e.target.checked));
   $("#voiceRate").addEventListener("input", (e) => setRate(Number(e.target.value)));
-  apiKey.value = store.get("apiBibleKey");
-  esvKey.value = store.get("esvKey");
+  apiKey.value = store.get("apiBibleKey") === FAMILY ? "" : store.get("apiBibleKey");
+  esvKey.value = store.get("esvKey") === FAMILY ? "" : store.get("esvKey");
   size.value = store.get("textSize");
   theme.value = store.get("theme");
   if (store.get("nasbBibleId")) {
@@ -5158,6 +5161,7 @@ document.addEventListener("click", (e) => {
   const input = document.getElementById(b.dataset.show), on = input.type === "password";
   input.type = on ? "text" : "password"; b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Hide password" : "Show password");
 });
+const GATE_HELLO = "Welcome back! Sign in with your email and password.";
 function showGate(note = "") {
   return new Promise((resolve) => {
     const gate = $("#gate"), form = $("#gateForm"), codeForm = $("#gateCodeForm"), err = $("#gateErr"), msg = $("#gateMsg");
@@ -5184,6 +5188,32 @@ function showGate(note = "") {
       } catch (x) { err.textContent = x.message; }
       busy(btn, false, "Sign in");
     };
+    // New here: the family code, their own email and their own password make the account.
+    const joinForm = $("#gateJoinForm"), joinBtn = $("#gateJoin");
+    const showJoin = (on) => {
+      joinForm.hidden = !on; form.hidden = on; joinBtn.hidden = on; err.textContent = "";
+      msg.textContent = on ? "Welcome! Type the family code you were given, then make your own account." : GATE_HELLO;
+      if (on) $("#joinCode").focus();
+    };
+    joinBtn.onclick = () => showJoin(true);
+    $("#joinBack").onclick = () => showJoin(false);
+    joinForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const email = $("#joinEmail").value.trim().toLowerCase(), password = $("#joinPassword").value, name = $("#joinName").value.trim();
+      const problem = passwordProblem(password);
+      if (problem) { err.textContent = problem; $("#joinPassword").focus(); return; }
+      err.textContent = ""; const btn = joinForm.querySelector("button[type=submit]"); busy(btn, true, "Setting up your account…");
+      try {
+        await joinFamily({ code: $("#joinCode").value, name, email, password });
+        $("#gateEmail").value = email; // if signing in hiccups, they only need their new password
+        try {
+          const user = await signIn(email, password);
+          flag(STARTER_KEY, false); $("#joinPassword").value = $("#joinCode").value = "";
+          done(user);
+        } catch { showJoin(false); msg.textContent = "Your account is ready. Sign in with your email and the password you just picked."; }
+      } catch (x) { err.textContent = x.message; }
+      busy(btn, false, "Join the family");
+    };
     $("#gateForgot").onclick = async () => {
       const email = $("#gateEmail").value.trim().toLowerCase();
       if (!email || !$("#gateEmail").checkValidity()) { err.textContent = "Type your email first, then tap Forgot your password."; $("#gateEmail").focus(); return; }
@@ -5192,7 +5222,7 @@ function showGate(note = "") {
         await emailSignInLink(email);
         flag(RESET_KEY, true);
         msg.innerHTML = `We emailed <strong>${esc(email)}</strong>. Tap <strong>Sign in</strong> in that email: it opens Bible Study and asks you for a new password. Then come back here and sign in with it. If the email shows a 6-digit code instead, type it below. (It can take a minute to arrive. Check the junk folder too.)`;
-        form.hidden = true; codeForm.hidden = false; $("#gateCode").focus();
+        form.hidden = true; joinBtn.hidden = true; codeForm.hidden = false; $("#gateCode").focus();
       } catch (x) { err.textContent = x.message; }
       busy(btn, false, "Forgot your password?");
     };
@@ -5206,8 +5236,8 @@ function showGate(note = "") {
       busy(btn, false, "Sign in with the code");
     };
     $("#gateBack").onclick = () => {
-      codeForm.hidden = true; form.hidden = false; err.textContent = "";
-      msg.textContent = "Sign in with the email your family added. The first time, use the starter password you were given. You'll make your own right after.";
+      codeForm.hidden = true; form.hidden = false; joinBtn.hidden = false; err.textContent = "";
+      msg.textContent = GATE_HELLO;
     };
   });
 }
@@ -5300,7 +5330,7 @@ function renderAccount() {
 // so there's no separate "share" step. Family members never see the key itself.
 let organizerHere = false;
 async function saveForFamily() {
-  if (!authEnabled || !organizerHere || !store.get("apiBibleKey")) return "";
+  if (!authEnabled || !organizerHere || !store.get("apiBibleKey") || store.get("apiBibleKey") === FAMILY) return "";
   try {
     const shared = await setFamilyKey({ k: store.get("apiBibleKey"), b: store.get("nasbBibleId") || "", l: store.get("nasbLabel") || "", x: store.get("extraBibles") || [], e: store.get("esvKey") || "" });
     store.set("familySyncedAt", new Date().toISOString());
@@ -5321,6 +5351,9 @@ async function organizerGate(org) {
       <p class="muted small-print">Whenever you tap Save above, or turn a version on or off, it's saved to your family account automatically. Nothing is sent to anyone: family members never see the key. Their app picks it up by itself when they sign in, and gets it back if a device ever forgets it. Everyone's reading counts toward your 5,000 a month.</p>
       <p class="small-print" id="familyKeyMsg">${store.get("familySyncedAt") ? "Saved for the whole family ✓" : ""}</p>
       <button class="small" id="shareFamilyKey">Save for the family again</button></div>
+      <div class="card inner" id="familyCode"><h2>Family code</h2>
+        <p class="muted small-print">Give this code to anyone you want in the family. On the sign-in screen they tap "New here? Start with the family code", then use their own email and pick their own password. Your Bible key stays private: they never see it, and it is never sent to their phone.</p>
+        <div id="familyCodeBody"><p class="muted small-print">Loading…</p></div></div>
       <div class="card inner" id="familyPanel"><h2>My family</h2><div id="familyPanelBody"><p class="muted small-print">Loading…</p></div></div>
       <div class="card inner" id="familyLooks"><h2>Looks in use</h2>
         <p class="muted small-print">How many in the family use each look, so you know which ones to improve. Counts only: it never shows who uses which look.</p>
@@ -5329,7 +5362,7 @@ async function organizerGate(org) {
     org.prepend($("#bibleTextCard"));
     $("#bibleTextCard").hidden = false;
     $("#organizerBox").hidden = false;
-    $("#organizerBox").addEventListener("toggle", () => { if ($("#organizerBox").open) { renderFamilyPanel(); loadPlanVersionsOnce(); } });
+    $("#organizerBox").addEventListener("toggle", () => { if ($("#organizerBox").open) { renderFamilyCode(); renderFamilyPanel(); loadPlanVersionsOnce(); } });
     if (!$("#view-settings").hidden) loadPlanVersionsOnce();
   }
   $("#familyLooksGo").addEventListener("click", renderFamilyLooks);
@@ -5373,8 +5406,45 @@ const ADMIN_SAYS = {
   password: "Temporary passwords need at least 6 characters.",
   exists: "Someone with that email is already in the family.",
   self: "You can't remove your own account here.",
+  joinsetup: "The family code isn't switched on yet. In Supabase, open SQL Editor and run the newest supabase-setup.sql, then tap Try again.",
+  code_short: "Please use at least 8 letters and numbers, so it can't be guessed.",
   action: "This needs the newest family-admin function. In Supabase, open Edge Functions, family-admin, and paste in the new code from the project folder (family-admin-function.ts), then Deploy.",
 };
+// The family code: see it, send it, change it, or turn it off.
+const CODE_WORDS = ["LAMP", "OLIVE", "PSALM", "MANNA", "SHEEP", "BREAD", "RIVER", "CEDAR", "GRACE", "ANGEL", "STARS", "WHEAT", "LILY", "ROCK", "DOVE", "HARP"];
+function newFamilyCode() {
+  const n = crypto.getRandomValues(new Uint32Array(3));
+  return `${CODE_WORDS[n[0] % CODE_WORDS.length]}-${String(n[1] % 10000).padStart(4, "0")}-${CODE_WORDS[n[2] % CODE_WORDS.length]}`;
+}
+// Saved without dashes; shown with one wherever letters and numbers meet, so it's easy to copy.
+const showCode = (c) => String(c || "").replace(/([A-Z])(?=\d)|(\d)(?=[A-Z])/g, "$&-");
+async function renderFamilyCode(res) {
+  const body = $("#familyCodeBody");
+  if (!body) return;
+  const r = res || await familyAdmin("code");
+  if (!r || r.error) { body.innerHTML = `<p class="small-print">${esc(adminSays(r))}</p><button class="small" id="codeRetry">Try again</button>`; $("#codeRetry").onclick = () => renderFamilyCode(); return; }
+  const url = `${location.origin}${location.pathname}`;
+  body.innerHTML = `${r.code ? `<p class="fam-code" id="famCodeNow">${esc(showCode(r.code))}</p>
+      <button class="small" id="codeSend">${navigator.share ? "Send it to someone" : "Copy a message with the code"}</button>` : `<p class="small-print">No code yet, so nobody new can join.</p>`}
+    <label class="field">${r.code ? "Change the code" : "Your family code"}<input id="codeNew" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" value="${r.code ? "" : newFamilyCode()}" placeholder="At least 8 letters and numbers"></label>
+    <div class="row"><button class="small" id="codeSave">Save this code</button>${r.code ? `<button class="small quiet-link" id="codeOff">Turn the code off</button>` : ""}</div>
+    <p class="small-print" id="codeMsg" role="status"></p>
+    <p class="muted small-print">Changing the code or turning it off doesn't affect anyone who already joined.</p>`;
+  const save = async (code) => {
+    const out = $("#codeMsg"); out.textContent = "Saving…";
+    const said = await familyAdmin("code", { code });
+    if (said?.error) { out.textContent = adminSays(said); return; }
+    await renderFamilyCode(said);
+    $("#codeMsg").textContent = said.code ? "Saved ✓ This is the code to give your family." : "The code is off ✓ Nobody new can join.";
+  };
+  $("#codeSave").onclick = () => { const v = $("#codeNew").value.trim(); if (v) save(v); else $("#codeMsg").textContent = "Type the new code first."; };
+  $("#codeOff")?.addEventListener("click", () => save(""));
+  $("#codeSend")?.addEventListener("click", async (e) => {
+    const text = `Here is our family Bible study app: ${url}\nTap "New here? Start with the family code" and type ${showCode(r.code)}. Then use your own email and pick a password.`;
+    if (navigator.share) { try { await navigator.share({ text }); } catch { /* cancelled */ } return; }
+    try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied ✓"; } catch { $("#codeMsg").textContent = text; }
+  });
+}
 const adminSays = (r) => ADMIN_SAYS[r?.error] || "Something went wrong. Please try again in a minute.";
 const when = (iso) => iso ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "never";
 async function renderFamilyPanel() {
@@ -5507,7 +5577,7 @@ function applyInvite(d) {
   if (d.look && !(store.get("setup") || {}).look) {
     store.set("style", d.look);
   }
-  const ki = $("#apiBibleKey"); if (ki && d.k) ki.value = d.k;
+  const ki = $("#apiBibleKey"); if (ki && d.k && d.k !== FAMILY) ki.value = d.k;
 }
 let joinedFrom = null;
 { // Opened from an invite link?
@@ -5612,7 +5682,11 @@ if (authEnabled) {
   if ((store.get("setup") || {}).password) SETUP_STEPS = SETUP_STEPS.filter((st) => st.id !== "password");
   // No key on this device yet? Use the family's shared key.
   // Also picks up extra Bible versions the organizer shared.
+  setFamilyFetch(familyBible);
   const fk = await getFamilyKey();
+  // A real key is only ever kept on the organizer's own devices. Anyone else's, or a shared tablet
+  // someone else just signed in to, uses the family's key inside Supabase instead.
+  if (fk && fk.k !== store.get("apiBibleKey") && (fk.k === FAMILY || store.get("apiBibleKey") === FAMILY)) store.forgetKeys();
   if (fk && !store.get("apiBibleKey")) { applyInvite({ ...fk, look: "" }); store.set("familySyncedAt", fk.u || ""); }
   else if (fk) {
     // The organizer shared new versions since this device last looked? Bring them in, so
