@@ -89,7 +89,7 @@
         <button type="button" data-sheet="xref"><span aria-hidden="true">🔗</span>Cross-<wbr>references</button>
         <button type="button" data-sheet="where"><span aria-hidden="true">🧭</span>When and where</button>
       </div>
-      <button type="button" class="jump-btn" id="jumpBtn"><span aria-hidden="true">↪</span><span><strong>Jump to another passage</strong><small>Your place here is kept. Come back any time.</small></span></button>
+      <button type="button" class="jump-btn" id="jumpBtn"><span aria-hidden="true"><svg class="jump-mark" viewBox="0 0 24 24" width="26" height="26"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg></span><span><strong>Jump to another passage</strong><small>Your place here is kept. Come back any time.</small></span></button>
       <div class="listen-bar is-folded" id="listenBar">
         <button class="listen-play" id="playBtn" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -311,6 +311,9 @@
         <h3 class="qm-h">Pictures</h3>
         <div class="qm-chips" id="lookGraphics"></div>
         <p class="muted small-print" id="lookGraphicsNote"></p>
+        <h3 class="qm-h">Button color</h3>
+        <div class="qm-chips btn-colors" id="lookButtons"></div>
+        <p class="muted small-print">The color of the big buttons, like Continue My Bible and Read aloud.</p>
       </div>
 
       <h2 class="settings-group" id="sg-reading" tabindex="-1">Reading and listening</h2>

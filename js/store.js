@@ -45,6 +45,7 @@ const defaults = {
   pageWidth: "medium",      // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100,             // 100 | 112 | 125: bigger labels and buttons
   contrast: false,          // high contrast words
+  buttonColor: "",          // "" (the look's own) | "header" | a color name from BUTTON_COLORS in app.js
   wordTap: true,            // tap a word in the Bible text for its meaning
   helperSpeak: false,       // the study buddy reads his answers aloud
   buddyDid: {},             // how often this person asked Buddy to do each action (stays on this device and in their own backup)
