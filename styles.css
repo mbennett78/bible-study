@@ -1462,7 +1462,7 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 .help-tips li { margin-bottom: 8px; }
 /* Book tiles, like a study Bible app: colored by section, Old then New Testament */
 .book-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; margin-bottom: 8px; }
-@media (min-width: 700px) { .book-tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } }
+@media (min-width: 600px) { .book-tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } }
 .book-tile { aspect-ratio: 1; border: 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; text-align: center; color: var(--text); background: color-mix(in srgb, var(--tile) 24%, var(--surface)); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tile) 55%, transparent); hyphens: manual; }
 .book-tile .bt-name { font-weight: 700; font-size: .95rem; line-height: 1.15; overflow-wrap: anywhere; }
 .book-tile small { font-size: .75rem; color: var(--muted); }
@@ -3825,6 +3825,32 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
   .qm-nav button { font-size: .8rem; }
 }
 
+/* ---------- Folding phones (iPhone Duo) and other short or in-between screens ---------- */
+/* The Menu window's Close button stays in its corner, clear of the title. */
+.picker-head #menuClose { grid-column: 3; justify-self: end; width: auto; margin: 0; }
+/* Opened flat: a wide but short screen. A tighter side menu leaves Buddy room to sit below it. */
+@media (min-width: 700px) and (min-height: 500px) and (max-height: 680px) {
+  .tabbar { gap: 2px; padding-top: calc(8px + env(safe-area-inset-top)); }
+  .tabbar button { padding: 5px 2px 4px; gap: 2px; }
+  .tabbar svg { width: 24px; height: 24px; }
+}
+/* Closed and turned sideways: the book button shares one line, leaving room for the words. */
+@media (max-width: 699.98px) and (max-height: 499.98px) {
+  .topbar { flex-wrap: nowrap; padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
+  .top-ref { order: 1; flex: 1 1 0; min-width: 0; }
+  .top-actions { order: 2; flex: 0 1 auto; }
+}
+/* When the phone keeps its own controls down one side, nothing tappable sits under them. */
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  .tabbar { padding-left: max(2px, env(safe-area-inset-left)); padding-right: max(2px, env(safe-area-inset-right)); }
+}
+.buddy.on-right { margin-right: env(safe-area-inset-right); }
+dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
+:where(dialog) { max-width: calc(100vw - 2em - 6px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+.word-sheet { max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+.chat-sheet.side { padding-right: calc(14px + env(safe-area-inset-right)); }
+.q-top, .q-body { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+
 /* ---------- Classic 4: deep blue, with a calm evening landscape (B-92) ---------- */
 :root[data-style="classic4"] {
   --page: #0f192d; --page-deep: #0a1220; --on-page: #eef2f8; --on-page-muted: #b8c4d8;
@@ -4211,7 +4237,7 @@ body.ref-folded #view-read .ref-print, body.ref-folded #view-read .ref-head p { 
 /* Phones: slim named tabs in the page's side borders, so they never cover the Bible text. */
 :where(body:not(.hide-pathmargin):is([data-view="read"], [data-view="path"])) #booksTab,
 :where(body[data-view="read"]:not(.ref-side):not(.plain-reading)) #refEdge { display: flex; position: fixed; z-index: 5; top: 30dvh; }
-#booksTab { left: 0; } #refEdge { right: 0; }
+#booksTab { left: env(safe-area-inset-left); } #refEdge { right: env(safe-area-inset-right); }
 @media not ((min-width: 700px) and (min-height: 500px)) {
   .pull-out:not(.is-out) { width: 25px; min-height: 0; padding: 8px 0 10px; gap: 4px; border-width: 1px; border-color: var(--gold, var(--line)); background: var(--surface); color: var(--text); } /* light, to stand out on the dark border */
   .pull-out:not(.is-out)::after { content: ""; position: absolute; inset: 0; } /* a wider spot for a finger, still short of the words */

@@ -241,7 +241,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     if (fresh && !saved && !drag) { wanderY = null; place(); } // a new screen: start from the bottom corner
     if (fresh && !say.hidden && document.body.dataset.view === "read") { clearTimeout(visitTimer); holdUntil = 0; goBack(); }
     if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail) return;
-    const b = bounds(), w = el.offsetWidth, h = el.offsetHeight, x = el.classList.contains("on-right") ? innerWidth - w - 4 : b.left + 4;
+    const b = bounds(), w = el.offsetWidth, h = el.offsetHeight, x = el.classList.contains("on-right") ? el.offsetLeft : b.left + 4;
     const spots = [];
     for (const t of document.querySelectorAll(".view:not([hidden]) :is(button, a[href], input, select, summary)")) {
       const r = t.getBoundingClientRect();
