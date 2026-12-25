@@ -181,6 +181,12 @@ const bubbles = (n, width, top, bottom) => Array.from({ length: n }, (_, i) => {
 
 const grass = (x, h, bottom) => `<path class="sea-grass" style="--gd:${3 + (x % 3)}s" d="M${x} ${bottom} C ${x - 4} ${bottom - h / 3}, ${x + 4} ${bottom - (2 * h) / 3}, ${x} ${bottom - h}"/>`;
 
+// The header at the top of a page. On iPads and computers the whole picture shows, and a soft,
+// blurred copy of it, stretched so the horizon lines up, fills the sides (styles.css, "Whole header pictures"). Phones show only the picture.
+export function headerScene(style) {
+  const own = style === "nativity" || style === "seasons" || style === "golden"; // these fit wide screens their own way
+  return own ? seaScene(style) : `<div class="scene-band">${seaScene(style)}<div class="scene-fill" aria-hidden="true">${seaScene(style).replace("xMidYMid slice", "none").replace(/ role="img"| aria-label="[^"]*"/g, "")}</div></div>`;
+}
 // The wide banner for Home and the study pages, in each look's colors.
 export function seaScene(style, { height = 170 } = {}) {
   if (style === "classic3") return paintingScene({ height });
