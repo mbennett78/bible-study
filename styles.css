@@ -3988,3 +3988,18 @@ dialog.quest .q-howto h2 { text-align: center; }
 
 /* The Journal button: just the journal. My reading (books, history, saved) opens from Bible study. */
 body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { display: none; }
+
+/* Read page: three areas above the text (open passages, study buttons, read aloud), each in
+   its own box with the same clear border in the look's color. */
+.pass-bar, .study-btns, .listen-bar, .listen-bar.is-folded { margin: 0 0 14px; padding: 10px 12px 12px; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); }
+.listen-bar.is-folded { padding: 8px 12px; }
+.study-btns .pt-label { grid-column: 1 / -1; margin: 0; }
+.study-btns button, .pt, .listen-more { border-color: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.pt.is-on { border-color: var(--accent); }
+@media (max-width: 600px) {
+  .pass-bar, .study-btns { padding: 8px 10px 10px; }
+  .pass-bar .pass-tabs { margin-bottom: 8px; }
+  .study-btns { gap: 6px 8px; }
+  .study-btns button { min-height: 56px; padding: 6px 2px; gap: 2px; font-size: min(.88rem, 3.55vw); }
+}
+@media (max-width: 360px) { .study-btns button { font-size: min(.88rem, 4.4vw); } } /* the longer names wrap here, so the words can stay bigger */
