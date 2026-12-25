@@ -133,10 +133,16 @@ const DEVICE_KEYS = ["apiBibleKey", "esvKey", "nasbBibleId", "nasbLabel", "extra
 const markRemoved = (k) => { state.removed = { ...(state.removed || {}), [k]: new Date().toISOString() }; };
 const unremove = (k) => { if (state.removed?.[k]) { const r = { ...state.removed }; delete r[k]; state.removed = r; } };
 
+// A look someone picked always wins. Picks from before lookPicked was kept show as any look but the usual one.
+const pickedLook = (d) => Boolean(d.lookPicked || (d.style && d.style !== defaults.style));
+// Brand new: not through first-time setup yet, or greeted with the Christmas card at their first sign-in.
+// Accounts from before Christmas week are neither, so they stay on the look they had.
+const startsOnNativity = () => NATIVITY_WEEK && !pickedLook(state) && Boolean(state.merryChristmas || !(state.setup?.shown || state.setup?.done || state.setup?.skipped));
+
 export const store = {
-  // Nobody picked a look? During Christmas week they see Nativity, and afterward the usual one.
-  // The saved look isn't touched, so there is nothing to undo.
-  get: (k) => (k === "style" && NATIVITY_WEEK && !state.lookPicked && state.style === defaults.style ? "nativity" : state[k]),
+  // A brand-new person starts on Nativity during Christmas week, until they pick a look. The
+  // saved look isn't touched, so there is nothing to undo.
+  get: (k) => (k === "style" && startsOnNativity() ? "nativity" : state[k]),
   set(k, v) { state[k] = v; if (k === "style") state.lookPicked = true; save(); },
   isRead: (book, ch) => Boolean(state.read[`${book}.${ch}`]),
   setRead(book, ch, on) {
@@ -306,6 +312,9 @@ export const store = {
     state.archives = [...state.archives, ...(data.archives || []).filter((a) => !ids.has(a.id))];
     if ((data.trivia?.answered || 0) > (state.trivia?.answered || 0)) state.trivia = data.trivia;
     if (data.merryChristmas) state.merryChristmas = true;
+    // Picked a look on another device but not on this one? Use it here too. A look picked on this device stays.
+    const newLook = pickedLook(data) && !pickedLook(state);
+    if (newLook) { state.style = data.style; state.lookPicked = true; }
     if (!state.activePath && data.activePath) state.activePath = data.activePath;
     state.highlights = byNewer(state.highlights, data.highlights);
     if (data.place && (data.place.at || "") > (state.place?.at || "")) state.place = data.place;
@@ -317,8 +326,8 @@ export const store = {
     drop(state.read, "read:"); drop(state.favorites, "fav:");
     for (const [pid, m] of Object.entries(state.pathRead)) { const c = { ...m }; drop(c, `path:${pid}:`); state.pathRead[pid] = c; }
     const changed = before !== JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath, state.place]);
-    if (changed) save();
-    return changed;
+    if (changed || newLook) save();
+    return changed || newLook;
   },
   // A shared tablet: each person's reading, notes and journal are kept apart. When someone
   // different signs in, the last person's data is set aside on this device (it is also in
