@@ -36,6 +36,11 @@ try {
     check(`${label}: the app opens on Home with no message in the way`, await page.evaluate(() => document.body.dataset.view === "home" && !document.querySelector("dialog[open]")));
     await go("read"); t = await top();
     check(`${label}: still there after closing the app`, t.ref === "Leviticus 7" && Math.abs(t.v - saved) <= 1, JSON.stringify(t));
+    // Opening and closing a folding phone (iPhone Duo sizes), or turning the device, keeps the verse.
+    const before = (await top()).v, folds = [], buddy = [];
+    for (const [width, height] of [[951, 585], [382, 580], [669, 867], [594, 368], [951, 585], [viewport.width, viewport.height]]) { await page.setViewportSize({ width, height }); await page.waitForTimeout(700); folds.push((await top()).v); buddy.push(await page.$eval(".buddy:not(.buddy-inline)", (b) => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; })); }
+    check(`${label}: opening, closing and turning the device keeps the verse`, folds.every((v) => Math.abs(v - before) <= 1), JSON.stringify({ before, folds }));
+    check(`${label}: and Buddy stays on the screen`, buddy.every(Boolean), buddy.join());
     // Another device: the newest place wins, an older one doesn't.
     const merged = await page.evaluate(async () => {
       const { store } = await import(new URL("js/store.js", location.href));

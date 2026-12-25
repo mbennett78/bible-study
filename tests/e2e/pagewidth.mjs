@@ -23,6 +23,17 @@ try {
   check("Narrow is narrower and Wide is wider than Medium", n < m && w > m, `${n} ${m} ${w}`);
   await page.reload(); await page.waitForTimeout(800);
   check("the choice is kept", await page.evaluate(() => document.documentElement.dataset.pageWidth) === "wide" && await page.$eval("#pageWidth", (s) => s.value) === "wide");
+  // iPhone Duo: opened flat (wide but short), opened upright, and closed and turned sideways.
+  await page.evaluate(() => { document.querySelector("#pageWidth").value = "medium"; });
+  await page.setViewportSize({ width: 951, height: 585 }); await page.waitForTimeout(400);
+  check("opened flat, the side menu leaves room for Buddy below it", await page.evaluate(() => innerHeight - [...document.querySelectorAll(".tabbar button")].pop().getBoundingClientRect().bottom >= 116));
+  await page.setViewportSize({ width: 669, height: 867 }); await page.evaluate(() => document.querySelector("#refButton").click()); await page.waitForTimeout(400);
+  const tile = await page.evaluate(() => Math.min(...[...document.querySelectorAll("#pickerBody .book-tile")].map((t) => t.getBoundingClientRect().width)));
+  check("opened upright, the book tiles are wide enough for the long names", tile >= 96, String(tile));
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
+  await page.setViewportSize({ width: 594, height: 368 }); await page.waitForTimeout(400);
+  const barH = await page.$eval(".topbar", (b) => b.getBoundingClientRect().height);
+  check("closed and sideways, the top bar is one line", barH < 70, String(barH));
   check("no page errors", !errors.length, errors.join("; "));
 } catch (e) { stopped = e; }
 await browser.close(); site.close(); finish(stopped);
