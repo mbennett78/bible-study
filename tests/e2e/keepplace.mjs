@@ -63,6 +63,10 @@ try {
       check(`${label}: the Bible text gets the room`, (await box("#reader")).w > wide + 100, `${wide} to ${(await box("#reader")).w}`);
       const t = await box("#refTab"); check(`${label}: the tab stays on the screen at finger size`, t.r <= viewport.width && t.w >= 44, JSON.stringify(t));
     }
+    check(`${label}: the Bible text fills the page, side to side`, Math.abs((await box("#reader")).w - (await box(".pass-bar")).w) < 2, `${(await box("#reader")).w} / ${(await box(".pass-bar")).w}`);
+    const px = () => page.$eval("#reader", (r) => parseFloat(getComputedStyle(r).fontSize)), before = await px(), at0 = await top();
+    await tap("#textMore"); check(`${label}: A+ makes the words larger, on the same verse`, await px() > before && Math.abs(await top() - at0) <= 1, `${before} to ${await px()}`); await tap("#textLess");
+    check(`${label}: the read-aloud bar fits`, await page.$eval("#listenBar", (b) => b.scrollWidth <= b.clientWidth + 1 && new Set([...b.children].filter((c) => c.offsetWidth).map((c) => Math.round((c.getBoundingClientRect().top + c.getBoundingClientRect().bottom) / 8))).size === 1));
     check(`${label}: the same verse stays at the top`, Math.abs(await top() - v) <= 1, `${v} to ${await top()}`);
     check(`${label}: nothing hangs off the side`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await shot("3-folded");

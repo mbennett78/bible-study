@@ -4446,6 +4446,15 @@ function syncListenFold() {
   $("#listenMore")?.setAttribute("aria-expanded", String(open));
   if ($("#listenMore")) $("#listenMore").innerHTML = open ? `Fewer <span aria-hidden="true">▴</span>` : `More <span aria-hidden="true">▾</span><span class="sr-only"> read-aloud choices: volume, speed, sleep timer, repeat, read to me</span>`;
 }
+// A− and A+: the size of the Bible words, the same setting as in Settings, under Reading.
+function stepText(by) {
+  const n = Math.max(15, Math.min(36, store.get("textSize") + by));
+  keepingVerse(() => { store.set("textSize", n); applyAppearance(); });
+  if ($("#textSize")) $("#textSize").value = n;
+  $("#textLess").disabled = n <= 15; $("#textMore").disabled = n >= 36;
+}
+$("#textLess").addEventListener("click", () => stepText(-2));
+$("#textMore").addEventListener("click", () => stepText(2));
 $("#listenMore")?.addEventListener("click", () => { store.set("listenOpen", store.get("listenOpen") !== true); syncListenFold(); });
 syncListenFold();
 document.querySelectorAll("[data-sheet]").forEach((b) => b.addEventListener("click", () => openStudySheet(b.dataset.sheet)));
@@ -6029,7 +6038,7 @@ function revealSetting(el) {
 }
 const HELP = {
   home: ["Home", ["Read the Bible opens the book tiles: tap a book, then a chapter.", "The verse of the day is new each day. Tap \"Choose what shows\" to add a psalm and proverb, a question or a prayer.", "Tap Read in the menu to go back to where you left off.", "Bible study in the menu has the four studies. Journal, Notes and Games are there too.", "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu."]],
-  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "The tab on the left edge pulls out the book list, and the one on the right pulls out Reference & resources. Tap a tab again to put it away and have more room to read.", "Reference & resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
+  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "The tab on the left edge pulls out the book list, and the one on the right pulls out Reference & resources. Tap a tab again to put it away and have more room to read.", "Reference & resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
   books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
   path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies at the top any time. Each one keeps its own place."]],
   settings: ["Settings", ["The User guide at the top explains every part of the app, and can be printed.", "Settings is sorted into groups. Tap a group to open it; Help and guide is first.", "Account: change your password or sign out.", "Journal passcode: leave your journal open, or lock it with a passcode.", "Reading: bigger words, bigger buttons, high contrast, tap-a-word, and how the Bible helper answers.", "Look: change the colors and pictures."]],
