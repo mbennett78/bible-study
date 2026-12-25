@@ -1,5 +1,4 @@
-"""Two original painted banners: "Purple Flowers" (yellow and white wildflowers
-under a deep purple evening) and
+"""Two original painted banners: "Purple Flowers" (a wildflower meadow at sunset) and
 "Mountains" (mountain ridges at dusk with a lone hiker and map contour lines).
 Everything is drawn here. Run: python3 tools/paint-looks.py golden|summit out.jpg"""
 import sys, math
@@ -72,7 +71,7 @@ def layer(a, ridge_y, c_top, c_bot, tex_seed, bottom=H):
 
 if which == "golden":
     HZ = 560
-    a = gradient([(0, "#100a2b"), (.2, "#281a63"), (.3, "#5f4a9c"), (.38, "#dcbfae"), (.46, "#fbd97a"), (.62, "#fff0c2"), (1, "#fff0c2")])
+    a = gradient([(0, "#a996cf"), (.28, "#d7a9c4"), (.5, "#f6c3a4"), (.62, "#fde2b4"), (1, "#fde2b4")])
     sun = np.exp(-(((xx - .62) / .2) ** 2 + ((yy - .6) / .2) ** 2))
     a = lerp(a, col("#fff1cf"), (sun * .8)[..., None])
     disk = np.clip(1 - ((((xx - .62) * W) ** 2 + ((yy - .58) * H) ** 2) ** .5 - 70) / 6, 0, 1)
@@ -81,12 +80,12 @@ if which == "golden":
     cn = noise2(W, H, 480, 6, 3)
     band = .9 * np.exp(-((yy - .2) / .08) ** 2) + .7 * np.exp(-((yy - .36) / .05) ** 2)
     cl = np.clip((cn - .47) * 3, 0, 1) * band
-    a = lerp(a, lerp(col("#6f569c"), col("#fff0c8"), np.clip(sun * 1.5, 0, 1)[..., None]), (cl * .7)[..., None])
-    # Hills in deep purple, the far one hazier.
-    a = layer(a, HZ - 40 - 70 * noise1(W, 700, 5, 11), "#3d2c7c", "#4c3a8c", 21)
-    a = layer(a, HZ + 10 - 60 * noise1(W, 500, 5, 12), "#1d1249", "#261a5a", 22)
-    # The meadow: soft green into a deep evening green.
-    a = layer(a, HZ + 60 - 30 * noise1(W, 300, 5, 13), "#7f8a5c", "#2f3b2c", 23)
+    a = lerp(a, lerp(col("#c79bbf"), col("#ffd9b8"), np.clip(sun * 1.5, 0, 1)[..., None]), (cl * .7)[..., None])
+    # Far hills in dusty mauve, a nearer hill in rose.
+    a = layer(a, HZ - 40 - 70 * noise1(W, 700, 5, 11), "#c7a0b4", "#d7aeb8", 21)
+    a = layer(a, HZ + 10 - 60 * noise1(W, 500, 5, 12), "#b48aa0", "#c79aa6", 22)
+    # The meadow: warm sage into plum.
+    a = layer(a, HZ + 60 - 30 * noise1(W, 300, 5, 13), "#a49a8a", "#5a4656", 23)
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(im, "RGBA")
     # Grasses.
@@ -95,7 +94,7 @@ if which == "golden":
         bend = rng.uniform(-18, 18)
         c = (96 + rng.integers(0, 30), 104 + rng.integers(0, 24), 84 + rng.integers(0, 20), 150)
         d.line([(x, base), (x + bend * .5, base - h * .5), (x + bend, base - h)], fill=c, width=2)
-    # Wildflowers: yellow and white, a few deep purple, and a sprinkle of light purple. The near ones are bigger.
+    # Wildflowers: cosmos in pink and blush, small daisies, with the near ones bigger.
     def cosmos(x, y, r, c, center=(230, 170, 70, 255)):
         d.line([(x, y + r), (x + rng.uniform(-10, 10), y + r * 6)], fill=(70, 70, 60, 220), width=max(1, int(r / 6)))
         for k in range(8):
@@ -103,15 +102,19 @@ if which == "golden":
             px, py = x + math.cos(t) * r * .62, y + math.sin(t) * r * .62 * .8
             d.ellipse([px - r * .42, py - r * .3, px + r * .42, py + r * .3], fill=c)
         d.ellipse([x - r * .2, y - r * .17, x + r * .2, y + r * .17], fill=center)
-    yellow, white, deep, light = (255, 210, 60, 245), (255, 252, 243, 240), (50, 30, 116, 245), (196, 178, 226, 240)
-    kinds = [yellow] * 8 + [white] * 8 + [deep] * 3 + [light] * 1
-    centers = {yellow: (150, 88, 30, 255), white: (236, 180, 50, 255), deep: (250, 214, 96, 255), light: (250, 214, 96, 255)}
+    pinks = [(242, 168, 190, 235), (250, 205, 215, 235), (228, 140, 176, 235), (255, 236, 240, 235), (214, 170, 222, 235)]
     pts = sorted([(rng.uniform(0, W), rng.uniform(HZ + 80, H + 10)) for _ in range(170)], key=lambda p: p[1])
     for x, y in pts:
         s = (y - HZ) / (H - HZ)
-        c = kinds[rng.integers(0, len(kinds))]
-        cosmos(x, y, 4 + s * s * 34, c, centers[c])
-    finish(np.asarray(im, float), warm="#fff6e0", warmth=.08, vig=.18)
+        cosmos(x, y, 4 + s * s * 34, pinks[rng.integers(0, len(pinks))])
+    # Light in the air: soft gold bokeh and drifting seeds.
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(glow)
+    for _ in range(60):
+        x, y, r = rng.normal(W * .62, 260), rng.normal(H * .6, 110), rng.uniform(2, 9)
+        g.ellipse([x - r, y - r, x + r, y + r], fill=(255, 246, 215, int(rng.uniform(90, 200))))
+    glow = glow.filter(ImageFilter.GaussianBlur(2.2))
+    im = Image.alpha_composite(im.convert("RGBA"), glow).convert("RGB")
+    finish(np.asarray(im, float), warm="#fff0e6", warmth=.1, vig=.18)
 
 else:  # summit
     HZ = 520
