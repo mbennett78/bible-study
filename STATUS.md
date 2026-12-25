@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Thu Dec 24, 2026, evening Central
-**Current version:** v415 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v416 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, morning CT: v416. Purple Flowers is deep plum, butter yellow and cream, with olive leaves, a touch of wisteria and a repainted meadow (tools/paint-looks.py), from colors Melissa picked.
 - Thu Dec 24, evening CT: v415, from Melissa's notes, on the Read page. The four study buttons are slim, with small pictures beside the words, so the Bible text starts higher on phones. The Open passages box has a thicker, darker outline in each look's color. App updates never announce themselves; What's new is only in Settings. The For kids lamb and donkey only talk when tapped. Every look now mixes dark and light: the top bar, menu, Open passages and the Today heading are dark, and the Bible text and cards are dark words on light panels, in dark mode too. Dark mode (Sage, Animated and For kids) is a neutral warm charcoal with gray outlines and muted sage only on buttons and links, and Classic 1's frame is a neutral charcoal instead of green-gray.
 - Thu Dec 24, evening CT: v414, from Melissa's notes. Home is only Read the Bible and the verse of the day (studies, games, search and past walks are in the menus; "Choose what shows" adds a psalm, question or prayer). Phones: bottom menu is Home, Read, Journal, Bible study, Notes, Games; Settings is the gear at the top. Open passages box always shows on Read. Journal opens on the journal. "What's new" shows only in Settings. Buddy introduces himself once, then stays quiet unless "says hi" is turned on. A soft neutral sage replaces brown for buttons in Chapel, Classic 1 and Classic 3 (every other look's buttons use its own colors); Bible Spin is midnight navy; blue borders are darker in Classic 2, Classic 4, Lighthouse and Nativity.
 - Thu Dec 24, evening CT: v413, from Melissa's notes. Home opens straight to the app: no "Good morning" line, and Buddy doesn't greet people by name when they open it. He waves and introduces himself once, the first time someone lands on Home, in a bubble that goes away by itself. He's bigger, and people can drag him anywhere on the screen; he stays where they put him. On phones he steps off buttons until someone picks a place for him.
