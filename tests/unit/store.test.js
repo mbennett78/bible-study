@@ -21,10 +21,21 @@ test("old saved data is migrated without losing progress", async () => {
 });
 
 test("a new person starts with the Classic look and the defaults", async () => {
+  globalThis.__today = "2026-11-30T12:00:00"; // an ordinary day
   const { store } = await import(`../../js/store.js?n=${Date.now()}`);
   assert.equal(store.get("style"), "classic");
   assert.equal(store.get("wordTap"), true);
   assert.ok(store.isEmpty());
+});
+
+test("Christmas week shows Nativity until someone picks a look, and saves nothing", async () => {
+  globalThis.__today = "2026-12-28T12:00:00";
+  const { store } = await import(`../../js/store.js?xmas=${Date.now()}`);
+  globalThis.__today = "2026-11-30T12:00:00";
+  assert.equal(store.get("style"), "nativity");
+  assert.equal(store.snapshot().style, "classic");
+  store.set("style", "classic");
+  assert.equal(store.get("style"), "classic");
 });
 
 test("a backup snapshot never includes Bible keys and restores cleanly", async () => {

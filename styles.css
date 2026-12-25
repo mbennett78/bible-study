@@ -4040,3 +4040,26 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .pass-bar { border-color: #a8a39a; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
 }
+
+/* ---------- The one-time Merry Christmas (js/christmas.js) ---------- */
+/* deep red sky, forest green hills, star gold: the Nativity look's scene in Christmas colors */
+#merryChristmas { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #5c0f1a; color: #fbf1d6; }
+#merryChristmas::backdrop { background: #5c0f1a; }
+.mx { position: relative; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; overflow-y: auto; background: radial-gradient(ellipse 90% 60% at 50% 34%, #8a1a29 0%, #6d1220 48%, #430a13 100%); }
+.mx-sky { position: absolute; inset: 0; }
+.mx-sky svg { position: absolute; width: 6px; height: 6px; overflow: visible; }
+.mx-garland { position: relative; flex: none; display: block; width: 100%; height: clamp(32px, 4vw, 84px); margin-top: env(safe-area-inset-top, 0px); }
+.mx-mid { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.2vh, 22px); padding: 6px 16px 14px; text-align: center; }
+.mx-star { width: clamp(76px, 15vh, 170px); height: clamp(76px, 15vh, 170px); margin-bottom: -2vh; overflow: visible; }
+.mx-words { display: block; width: min(94vw, 760px, 60vh); height: auto; overflow: visible; }
+.mx-shade { fill: #143021; } .mx-face { fill: url(#mxGold); }
+.mx-verse { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: clamp(1.1rem, 2.6vh, 1.5rem); font-style: italic; color: #fbf1d6; }
+.mx-verse small { display: block; margin-top: 2px; font-style: normal; font-size: .85em; color: #ecd6a4; }
+.mx-go { min-height: 52px; padding: 12px 30px; border: 2px solid #e3bd6a; border-radius: 999px; background: #1f3a2e; color: #fff6d8; font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.mx-go:focus-visible { outline: 3px solid #fff6d8; outline-offset: 3px; }
+.mx-land { position: relative; flex: none; height: clamp(104px, 22vh, 270px); }
+.mx-hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mx-hill { fill: #1f3a2e; } .mx-hill.far { fill: #2b4f3c; }
+.mx-nativity { position: absolute; left: 50%; bottom: max(4px, env(safe-area-inset-bottom, 0px)); height: 96%; max-width: 100%; transform: translateX(-50%); }
+/* A phone turned sideways: the words and button matter most, so only the hills show, behind them. */
+@media (max-height: 480px) { .mx-star, .mx-nativity { display: none; } .mx-words { width: min(94vw, 100vh); } .mx-land { position: absolute; inset: auto 0 0; height: 90px; } .mx-mid { gap: 6px; } }
