@@ -68,7 +68,7 @@ const LOOK_SHOTS = [
   ["chapel", "Chapel", "A painted chapel by a blue river at sunrise. Navy, sage and candlelight gold."],
   ["lighthouse", "Lighthouse", "A painted lighthouse aglow over the waves, with a cozy cottage."],
   ["classic4", "Classic 4", "Deep blue, with snowy mountains, dark pines and a still lake at evening."],
-  ["golden", "Purple Flowers", "Plum, blush and gold, with a meadow of wildflowers at sunset."],
+  ["golden", "Purple Flowers", "Deep purple, yellow and white, with a meadow of wildflowers."],
 ];
 for (const [style] of LOOK_SHOTS) {
   await page.evaluate((st) => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.style = st; localStorage.setItem("bible-study:v1", JSON.stringify(s)); }, style);

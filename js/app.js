@@ -292,7 +292,6 @@ async function openChapter(book, chapter, { scroll = true } = {}) {
   resetChat();
   friendWhich = friendWhich === "lamb" ? "donkey" : "lamb";
   if (store.get("style") === "animated") $("#friendSlot").innerHTML = friend(friendWhich);
-  mascotSay(mascotLineFor(book, chapter));
   reader.stop();
   $("#listenBtn").setAttribute("aria-pressed", "false");
   syncPlayBtn(false);
@@ -416,9 +415,8 @@ function toggleRead() {
   if (on && store.readCount(book) === BOOK_BY_ID[book].chapters) {
     $("#triviaHint").textContent = `You finished ${BOOK_BY_ID[book].name}! Take a quick check on ${BOOK_BY_ID[book].name}`;
     $("#triviaBtn").classList.add("glow");
-    mascotSay(`You finished ${BOOK_BY_ID[book].name}! Want a quick check? For bigger games, tap 🎲 Games.`);
     buddy.celebrate(`You finished ${BOOK_BY_ID[book].name}! I'm SO proud of you! 🎉`);
-  } else if (on) mascotSay(pick(["Well done today.", "Another chapter hidden in your heart.", "Keep going, you're doing great."]));
+  }
   if (on) celebrate(store.readCount(book) === BOOK_BY_ID[book].chapters ? "big" : "small");
 }
 $("#markRead").addEventListener("click", toggleRead);
@@ -3159,7 +3157,6 @@ function startTrivia() {
     $("#playAgain").addEventListener("click", startTrivia);
     body.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => { triviaDlg.close(); jumpTo(JSON.parse(b.dataset.read)); }));
     celebrate(great ? "big" : "small");
-    mascotSay(great ? "Hooray! That was wonderful!" : "Nice try! Let's keep learning together.");
   }
   showQ();
   if (!triviaDlg.open) triviaDlg.showModal();
@@ -3254,20 +3251,12 @@ function updateMascot() {
   document.querySelectorAll(".art-slot").forEach((el) => { el.innerHTML = el.dataset.art === "scene" ? seaScene(store.get("style")) : fishStrip(store.get("style")); });
   if (!$("#view-home").hidden) renderHome();
 }
+// The lamb and donkey only talk when tapped, or to answer something just tapped (like "nothing to print yet").
 function mascotSay(text) {
   if (store.get("style") !== "animated" || !text) return;
   $("#mascotSay").textContent = text;
   clearTimeout(mascotTimer);
   mascotTimer = setTimeout(() => { $("#mascotSay").textContent = ""; }, 6000);
-}
-function mascotLineFor(book, chapter) {
-  const path = store.get("activePath");
-  const i = path ? pathIndex(path, book, chapter) : -1;
-  const stage = i >= 0 ? PATH_BY_ID[path].stages[pathChapters(path)[i].stage].title : null;
-  return pick([
-    stage ? `We're in "${stage}" today.` : `${BOOK_BY_ID[book].name} ${chapter}. Let's read!`,
-    "Take your time. I'll be right here.",
-  ]);
 }
 $("#mascot").addEventListener("click", () => mascotSay(friendWhich === "donkey"
   ? pick(["Hee-haw! Keep going!", "Jesus rode a donkey into Jerusalem (John 12:14).", "Slow and steady wins the race."])
@@ -3684,7 +3673,7 @@ const LOOKS = [
   ["classic3", "Classic 3", "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.", ["#4a3b2c", "#efe6d6", "#8aa0b0"]],
   ["classic4", "Classic 4", "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Nothing moves.", ["#16233b", "#f4f6fa", "#c9a86a"]],
   ["summit", "Mountains", "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Nothing moves.", ["#1c2230", "#f6ebe4", "#c8622e"]],
-  ["golden", "Purple Flowers", "Plum, blush and gold, with a meadow of wildflowers at sunset. Nothing moves.", ["#5a4064", "#f8eaf1", "#e2b77a"]],
+  ["golden", "Purple Flowers", "Deep purple, yellow and white, with a meadow of wildflowers in the evening light. Nothing moves.", ["#1e1147", "#ffffff", "#f0be2c"]],
   ["chapel", "Chapel", "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. Nothing moves.", ["#3c4a5e", "#f3ede2", "#d9a75a"]],
   ["lighthouse", "Lighthouse", "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. Nothing moves.", ["#2f4f64", "#e8f0f4", "#e0b070"]],
   ["sage", "Sage", "A spring garden with olive trees, blossoms, doves and three crosses. Doves fly and petals fall in Lively pictures.", ["#46604f", "#fbfaf6", "#f2c9cf"]],
@@ -4209,8 +4198,6 @@ async function openPassageTab(book, chapter, verse = 0) {
   showView("read");
   await openChapter(book, chapter);
   if (verse > 1) setTimeout(() => goToVerse(verse), 300);
-  const back = t.list[t.at - 1] || t.list[t.at + 1];
-  if (back) mascotSay(`Your place in ${refName(back)} is kept in the tabs at the top.`);
 }
 async function switchPassageTab(i) {
   const t = passTabs();
@@ -5841,7 +5828,7 @@ $("#guideList").innerHTML = GUIDE.map((g) => `<details class="guide-topic" data-
 $("#quickGuideList").innerHTML = QUICK_GUIDE.map((g) => `<details class="guide-topic"><summary><span aria-hidden="true">${g.icon}</span> ${esc(g.title)}</summary><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`).join("");
 $("#printQuickGuide").addEventListener("click", () => printPages(quickGuideHtml(esc), "guide", "Quick Guide"));
 $("#printGuide").addEventListener("click", () => printPages(guideHtml(esc), "guide", "User Guide"));
-// What's new: every note so far, and a switch for the short note on Home after updates.
+// What's new: a list in Settings, for anyone who goes looking. Updates never announce themselves.
 $("#newsList").innerHTML = recentNews().length ? "" : `<p class="muted small-print">No updates in the last 30 days.</p>`;
 $("#newsList").innerHTML += recentNews().map((n) => `<details class="guide-topic"><summary><span aria-hidden="true">✨</span> ${esc(n.title)} <small class="muted">(${esc(new Date(`${n.id}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }))})</small></summary><ul>${n.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`).join("");
 // Settings stays short: each group folds into one row with a line saying what's inside, and

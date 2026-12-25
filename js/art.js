@@ -483,7 +483,7 @@ export function paintingStrip(id) {
 // [file, title, where to center a thin strip (0 top, 1 bottom), fill color while it loads]
 export const LANDSCAPES = {
   classic4: ["img/classic4-evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
-  golden: ["img/look-golden-hour.jpg", "A wildflower meadow at golden hour", .6, "#d9a9b8"],
+  golden: ["img/look-purple-flowers.jpg", "Yellow and white wildflowers under a deep purple evening sky", .6, "#6a5492"],
   summit: ["img/look-summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
   // Grandma's looks, painted like warm oil paintings (tools/paint-grandma-looks.py).
   chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],

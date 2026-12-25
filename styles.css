@@ -3620,7 +3620,7 @@ body.plain-reading .study-btns { display: none; }
 .pt button { border: 0; background: none; color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; }
 .pt-go { padding: 8px 4px 8px 12px; font-weight: 600; }
 .pt-go:last-child { padding-right: 14px; }
-.pt-x { padding: 8px 12px 8px 8px; color: var(--muted) !important; min-width: 36px; }
+.pt .pt-x { padding: 8px 12px 8px 8px; color: var(--muted); min-width: 36px; }
 .listen-more { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .9rem; cursor: pointer; margin-left: auto; }
 .listen-bar.is-folded { padding: 8px 10px; }
 .listen-bar.is-folded > :not(.listen-play):not(.listen-more):not(#sleepNote) { display: none !important; }
@@ -3843,17 +3843,17 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
   :root[data-style="classic4"]:not([data-theme="light"]) { --bg: #fbfcfe; --surface: #ffffff; --text: #1a2333; --muted: #586377; --line: #dde3ed; --accent: #1f3355; --accent-soft: #e9eef6; --page: #0f192c; --page-deep: #0a1322; color-scheme: light; }
 }
 
-/* ---------- Purple Flowers (B-97): plum, blush and gold, with a wildflower meadow at sunset ---------- */
+/* ---------- Purple Flowers (B-97): deep purple, yellow and white, with a wildflower meadow at evening ---------- */
 :root[data-style="golden"] {
-  --page: #5a4064; --page-deep: #47314f; --on-page: #fbf3f6; --on-page-muted: #dcc6d8;
-  --bg: #fffafb; --surface: #ffffff; --text: #2e2230; --muted: #6f6070; --line: #efdfe7;
-  --accent: #7d4670; --accent-soft: #f8eaf1; --warm: #b0705a; --gold: #e2b77a; --verse: #a58a9e;
-  --sky-top: #d9cde9; --sky-low: #fbe9df; --far-hill: #c7a0b4;
+  --page: #1e1147; --page-deep: #130a31; --on-page: #fffbea; --on-page-muted: #dacdee;
+  --bg: #fffdf5; --surface: #ffffff; --text: #261c38; --muted: #62597a; --line: #e6dff0;
+  --accent: #2f1d6b; --accent-soft: #fdf0be; --warm: #a8641f; --gold: #f0be2c; --verse: #7d7494;
+  --sky-top: #251659; --sky-low: #fff0c2; --far-hill: #6a5492;
   color-scheme: light;
 }
-:root[data-style="golden"] .vine { opacity: .4; } :root[data-style="golden"] .vine .leaf { fill: #b996b6; }
-:root[data-style="golden"] .cl-cross rect { fill: #7d4670; }
-:root[data-style="golden"] .cl-leaf { fill: #b9a2b8; stroke: #94799a; }
+:root[data-style="golden"] .vine { opacity: .45; } :root[data-style="golden"] .vine .leaf { fill: #c9b8e4; }
+:root[data-style="golden"] .cl-cross rect { fill: #2f1d6b; }
+:root[data-style="golden"] .cl-leaf { fill: #c9b8e4; stroke: #8f7bb8; }
 :root[data-style="golden"] .pc-featured, :root[data-style="golden"] .notes-card { border-color: var(--gold); }
 
 /* ---------- Mountains (B-98): slate and ember orange, with mountain ridges at dusk ---------- */
@@ -3869,7 +3869,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 :root[data-style="summit"] .cl-leaf { fill: #7d8494; stroke: #5a6172; }
 :root[data-style="summit"] .pc-featured, :root[data-style="summit"] .notes-card { border-color: var(--gold); }
 @media (prefers-color-scheme: dark) {
-  :root[data-style="golden"]:not([data-theme="light"]) { --bg: #fffafb; --surface: #ffffff; --text: #2e2230; --muted: #6f6070; --line: #efdfe7; --accent: #7d4670; --accent-soft: #f8eaf1; color-scheme: light; }
+  :root[data-style="golden"]:not([data-theme="light"]) { --bg: #fffdf5; --surface: #ffffff; --text: #261c38; --muted: #62597a; --line: #e6dff0; --accent: #2f1d6b; --accent-soft: #fdf0be; color-scheme: light; }
   :root[data-style="summit"]:not([data-theme="light"]) { --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea; --accent: #a94f22; --accent-soft: #f6ebe4; color-scheme: light; }
 }
 
@@ -4012,3 +4012,31 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
   .study-btns button span { font-size: min(.95rem, 3.6vw); }
 }
 @media (max-width: 360px) { .study-btns button { font-size: min(.88rem, 4.4vw); } .study-btns button span { display: none; } } /* the words need the room */
+
+/* ---------- Dark and light together ----------
+   Each screen mixes the look's dark color with light panels, so nothing is nearly all white or
+   all dark: Open passages and the Today heading are dark, and the Bible text is always dark
+   words on a light panel. */
+.view { background: color-mix(in srgb, var(--page) 11%, var(--bg)); }
+.pass-bar {
+  background: var(--page); border-color: var(--page-deep); color: var(--on-page);
+  --surface: var(--page); --text: var(--on-page); --muted: var(--on-page-muted); --box: var(--on-page-muted);
+}
+.pass-bar .pt.is-on, .pass-bar .jump-btn { background: var(--on-page); border-color: var(--on-page); color: var(--page-deep); }
+.pass-bar .pt.is-on button, .pass-bar .pt.is-on .pt-x, .pass-bar .jump-btn :is(strong, span) { color: var(--page-deep); }
+.reader { --verse: var(--muted); background: var(--surface); padding: 16px 13px 6px; border: 1px solid var(--line); border-radius: 18px; }
+.daily-card { background: var(--surface); border-color: var(--page); }
+.daily-card .dy-head { background: var(--page); border-bottom-color: var(--page-deep); color: var(--on-page); --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
+.daily-card .dy-head :is(h2, span, button) { color: var(--on-page); }
+.end-nav .go-next, .end-nav .go-next small, .notes-by button[aria-pressed="true"] { color: var(--surface); } /* dark words where the button is pale */
+/* Dark mode: the frame, menus and page stay charcoal, and what people read sits on light panels. */
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .set-group, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view { background: #3a3835; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .pass-bar { border-color: #a8a39a; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
+@media (prefers-color-scheme: dark) {
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .set-group, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view { background: #3a3835; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .pass-bar { border-color: #a8a39a; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
+}

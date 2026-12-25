@@ -66,11 +66,28 @@ try {
   check("after 15 quiet minutes it switches to the new version", !(await still()));
   await page.waitForTimeout(800);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")));
+  check("and nothing announces the update", !(await page.$("dialog[open]")) && !/what's new|new version|updated/i.test(await page.evaluate(() => document.querySelector("main .view:not([hidden])").innerText + (document.querySelector("#mascot")?.innerText || ""))));
   check("their place is kept", saved.last.book === "ROM" && saved.last.chapter === 8);
   check("their journal is kept", JSON.stringify(saved).includes("Nothing can separate us from the love of God."));
   check("they can pick up where they left off", /Romans 8/.test(await page.textContent("#refLabel")));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
+
+  // For kids: the lamb and donkey keep quiet until someone taps them.
+  const kids = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await kids.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
+  await kids.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: `<p><span class="v" data-number="1">1</span>Words.</p>` } } }));
+  await kids.addInitScript(() => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, style: "animated", last: { book: "ROM", chapter: 8 } })));
+  const kid = await kids.newPage();
+  await kid.goto(site.url); await kid.waitForTimeout(700);
+  await kid.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await kid.waitForTimeout(700);
+  await kid.evaluate(() => { document.querySelector("#nextCh2").click(); }); await kid.waitForTimeout(500);
+  await kid.evaluate(() => { document.querySelector("#markRead").click(); }); await kid.waitForTimeout(300);
+  const said = () => kid.textContent("#mascotSay");
+  check("the kids' corner friend is there but quiet", await kid.isVisible("#mascot") && (await said()) === "", await said());
+  await kid.evaluate(() => document.querySelector("#mascot").click()); await kid.waitForTimeout(150);
+  check("it still talks when tapped", (await said()).length > 5);
+  await kids.close();
 } catch (e) { stopped = e; } finally {
   await browser.close();
   site.close();
