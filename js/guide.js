@@ -76,7 +76,7 @@ export const GUIDE = [
     "The first time you tap a microphone button, your device asks to use the microphone. Tap Allow. It asks only once.",
     "Reading aloud and Buddy's voice need no permission. The app never asks for your location, contacts, camera or notifications.",
     "Settings opens with this guide at the top. Everything else sits in groups below it.",
-    "Bigger words, bigger buttons and high contrast are under Reading and listening in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look under Buddy and Bible Appearance: Classic 1 to 4, Mountains, Purple Flowers, Chapel, Lighthouse, Sage and more. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
+    "Bigger words, bigger buttons and high contrast are under Reading and listening in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look under Buddy and Bible Appearance: Chapel, Classic 1 to 4, Lighthouse, Mountains, Purple Flowers, Sage and more. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
     "There is nothing to buy, ever. The app never sells anything.",
   ] },
 ];
@@ -115,7 +115,7 @@ export const QUICK_GUIDE = [
     "Not sure how? Tap ❓ How to play on the Bible Spin screen.",
   ] },
   { icon: "⚙️", title: "Make it yours", tips: [
-    "Settings, Bible Appearance: pick a look (Classic, Chapel, Lighthouse, Mountains, Purple Flowers and more).",
+    "Settings, Bible Appearance: pick a look (Chapel, Classic, Lighthouse, Mountains, Purple Flowers and more).",
     "Settings, Reading and listening: bigger words, bigger buttons and high contrast.",
   ] },
   { icon: "❓", title: "When you're stuck", tips: [
