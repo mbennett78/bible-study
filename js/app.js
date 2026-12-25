@@ -15,7 +15,7 @@ import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
 import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
 import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
-import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
+import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
 import { notesFor, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
 import { eraFor, regionOf, TRIBES, tribeName } from "./history.js";
 import { glossFor, stem } from "./glossary.js";
@@ -997,7 +997,7 @@ function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
-    view.innerHTML = `${seaScene(store.get("style"))}<h1>Choose your study path</h1>
+    view.innerHTML = `${headerScene(store.get("style"))}<h1>Choose your study path</h1>
       <p class="muted">Each path takes you through the whole Bible, all 66 books and 1,189 chapters, in a different order. You can switch any time, and each path keeps its own progress.</p>
       ${myBibleCardHtml()}${pathCardsHtml()}${archiveHtml()}`;
     wireMyBibleCard();
@@ -1019,7 +1019,7 @@ function renderPath() {
     const d = store.pathReadCount(id), t = pathChapters(id).length;
     return `<button class="ps-row${id === active ? " is-active" : ""}" data-switch="${id}" aria-pressed="${id === active}"><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
-  view.innerHTML = `${seaScene(store.get("style"))}${switcher}${myBibleCardHtml()}<div class="path-head">
+  view.innerHTML = `${headerScene(store.get("style"))}${switcher}${myBibleCardHtml()}<div class="path-head">
       
       <p class="muted small-print">Your study path</p>
       <h1>${esc(p.name)}</h1>
@@ -1190,7 +1190,7 @@ function showArchive(id) {
   const journals = store.allJournal().filter((j) => inRange(j.updated)).length;
   const rounds = store.get("trivia").sessions.filter((t) => inRange(t.at));
   const view = $("#pathView");
-  view.innerHTML = `${seaScene(store.get("style"))}
+  view.innerHTML = `${headerScene(store.get("style"))}
     <button class="quiet-link" id="archiveBack">‹ Back to my path</button>
     <h1>${esc(p.name)} path</h1>
     <p class="readonly-note">A past walk from ${fmtDate(a.started)} to ${fmtDate(a.ended)}: ${Object.keys(a.reads).length} of ${list.length} chapters read${journals ? `, ${journals} journal entr${journals === 1 ? "y" : "ies"} written` : ""}${rounds.length ? `, ${rounds.length} trivia round${rounds.length === 1 ? "" : "s"} played` : ""}. Tap any chapter to read it again.</p>
@@ -3247,9 +3247,9 @@ function updateMascot() {
   if (store.get("last")) renderPassageArt(store.get("last").book, store.get("last").chapter);
   $("#friendSlot").innerHTML = friend(friendWhich);
   $("#flourish").innerHTML = isStill() || THEME_LOOKS.includes(store.get("style")) ? classicFlourish() : fishFlourish();
-  $("#studyScene").innerHTML = seaScene(store.get("style"));
+  $("#studyScene").innerHTML = headerScene(store.get("style"));
   $("#vines").innerHTML = edgeVines();
-  document.querySelectorAll(".art-slot").forEach((el) => { el.innerHTML = el.dataset.art === "scene" ? seaScene(store.get("style")) : fishStrip(store.get("style")); });
+  document.querySelectorAll(".art-slot").forEach((el) => { el.innerHTML = el.dataset.art === "scene" ? headerScene(store.get("style")) : fishStrip(store.get("style")); });
   if (!$("#view-home").hidden) renderHome();
 }
 // The lamb and donkey only talk when tapped, or to answer something just tapped (like "nothing to print yet").
@@ -4799,7 +4799,7 @@ function wirePathCards(root) {
 // the journal, notes and "where I left off" are all one tap away in the menu.
 function renderHome() {
   const view = $("#homeView");
-  view.innerHTML = `${seaScene(store.get("style"))}
+  view.innerHTML = `${headerScene(store.get("style"))}
     <button class="mybible-go open-bible" id="homeBooks"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Read the Bible</strong><small>Tap here to pick any book and chapter</small></span><svg class="ob-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     ${seasonPrayerHtml()}
     ${setupState() === "started" ? `<div class="card setup-resume" id="homeSetup"><h2>Finish setting up</h2>
@@ -4850,7 +4850,9 @@ function verseFromHtml(html, v) {
   range.setStartAfter(start);
   if (stop) range.setEndBefore(stop); else range.setEndAfter(tpl.content.lastChild);
   const frag = range.cloneContents();
-  frag.querySelectorAll("sup, .footnote, .crossref, h3, h2").forEach((n) => n.remove());
+  // The section title after a verse ("Parable of the Ten Minas") isn't part of the verse.
+  frag.querySelectorAll("sup, .footnote, .crossref, h1, h2, h3, h4, " + ["s", "s1", "s2", "s3", "ms", "ms1", "ms2", "mr", "sr", "r", "sp", "qa", "d", "cl", "cd"].map((c) => `p.${c}, div.${c}`).join(", ")).forEach((n) => n.remove());
+  frag.querySelectorAll("p, div, br").forEach((n) => n.after(" ")); // keeps lines of poetry from running together
   return frag.textContent.replace(/\s+/g, " ").trim();
 }
 function wireDaily(root) {

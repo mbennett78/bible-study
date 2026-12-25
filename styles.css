@@ -4125,3 +4125,22 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 @media (max-width: 600px) and (max-aspect-ratio: 5/4) { .mx-land { width: 118vw; } .mx-mid { padding-bottom: 38vw; } }
 /* A phone turned sideways. */
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) { .mx-mid { gap: 6px; padding: 24px 20px; } .mx-words { width: min(60vw, 92vh); } .mx-verse { font-size: 1rem; } .mx-go { min-height: 46px; padding: 8px 28px; } }
+
+/* ---------- Whole header pictures ----------
+   Phones: just the picture. iPads and computers: the whole picture, as tall as fits, with a
+   blurred copy of itself filling the sides when the page is wider than the picture. */
+.scene-band { display: contents; }
+.scene-fill { display: none; }
+@media (min-width: 700px) {
+  .scene-band { display: block; position: relative; overflow: hidden; container-type: size; width: calc(100% + 36px); margin: -22px -18px 16px; border-radius: 24px 24px 0 0; aspect-ratio: 360 / 170; max-height: max(300px, 46vh); }
+  .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) { position: relative; z-index: 1; width: auto; height: 100%; max-height: none; aspect-ratio: 360 / 170; margin: 0 auto; border-radius: 0; }
+  .scene-fill { display: block; position: absolute; inset: -26px -60px; filter: blur(26px); }
+  .view .scene-fill > .scene:not(.look-preview .scene):not(.print-book .scene) { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; margin: 0; border-radius: 0; }
+  .scene-fill * { animation: none !important; }
+  @container (min-aspect-ratio: 9 / 4) {
+    .scene-band > .scene { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  }
+}
+:root[data-graphics="none"] .scene-band { display: none; }
+/* Purple Flowers fills the width, so on wide screens it slides down to keep the sunset in view. */
+@media (min-width: 1000px) and (min-aspect-ratio: 13 / 10) { :root[data-style="golden"] .view .landscape-scene image { transform: translateY(32px); } }

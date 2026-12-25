@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v421 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v423 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v423. On iPads and computers every look's header shows its whole picture (headerScene in js/art.js), with a soft blurred copy filling the sides on wide screens; phones are unchanged. The verse of the day no longer picks up the section title after the verse. (v422 is left for the folding-phone update.)
 - Fri Dec 25, CT: v421. The Nativity look's header is Melissa's own artwork, in the same layers as the card: the star sparkles and the stable and inn glow. The caravan, inn, stable and star all show at every width. A thin navy, gold, crimson and evergreen border frames it, and on phones a slim matching edge replaces the olive branches at the sides.
 - Fri Dec 25, CT: v420. The one-time Merry Christmas is a Christmas card made from Melissa's own Nativity artwork (cut into layers by tools/paint-nativity.py, never redrawn): the big star sparkles, the stable and inn glow, and a thin navy, gold, crimson and evergreen border goes around it. On phones the caravan, inn and stable come closer together so all of them show. Still when motion is turned down.
 - Fri Dec 25, CT: v419, from Melissa's notes. Christmas week (Dec 25 to 31, 2026, by each person's own clock): anyone who hasn't picked a look sees Nativity, and Classic 1 comes back by itself on January 1; a look someone picked stays. The first time someone signs in that week, one big "Merry Christmas" (deep red, forest green and star gold) shows on top of setup. Once per person, then never again. People who already use the app don't see it.
