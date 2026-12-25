@@ -2031,6 +2031,9 @@ dialog.quest.still *, dialog.quest.still *::before { animation: none !important;
 .keypad button { width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 1.7rem; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .keypad button:active { background: var(--accent-soft); }
 .keypad [data-kp="✓"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+#lockChange[hidden] { display: none; }
+.kp-forgot { min-height: 44px; padding: 0 12px; font-size: 1.05rem; }
+.proof-sheet .proof-help { font-size: .95rem; margin-top: 10px; }
 .kp-msg { min-height: 1.4em; color: #b3402e; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) { .keypad-wrap.shake .kp-dots { animation: kp-shake .4s; } }
 @keyframes kp-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }

@@ -82,6 +82,27 @@ export async function signIn(email, password) {
   return data.user;
 }
 
+// Is this the signed-in person's own app password? (For a forgotten journal passcode.) It's
+// tried on a separate, throwaway sign-in kept only in memory, so a wrong password, or no
+// signal, never touches the sign-in this device is using. Answers "ok", "wrong", "wait",
+// "offline" or "busy".
+export async function checkPassword(password) {
+  try {
+    const c = await sb();
+    const { data } = await c.auth.getUser(); // fresh, in case their email was changed
+    const email = (data?.user || (await currentUser()))?.email;
+    if (!email) return "busy";
+    const spare = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: `${AUTH_KEY}-check` },
+    });
+    const { error } = await spare.auth.signInWithPassword({ email, password });
+    if (!error) { spare.auth.signOut({ scope: "local" }).catch(() => {}); return "ok"; }
+    if (error.status === 429) return "wait";
+    if (/invalid login|invalid credentials/i.test(`${error.message} ${error.code || ""}`.replace(/_/g, " "))) return "wrong";
+    return navigator.onLine === false || !error.status ? "offline" : "busy";
+  } catch { return "offline"; }
+}
+
 // Forgotten password: email a one-time sign-in link back to this app's address.
 export async function emailSignInLink(email) {
   const c = await sb();

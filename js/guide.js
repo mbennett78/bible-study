@@ -44,7 +44,7 @@ export const GUIDE = [
     "He tries hard to be accurate but can make mistakes. Check what he says against the Bible.",
   ] },
   { id: "journal", icon: "✍️", title: "Journal and notes", tips: [
-    "✎ Journal is for personal reflections: your days, prayers and things you're thankful for. It's in the menu, and you can lock it with a passcode.",
+    "✎ Journal is for personal reflections: your days, prayers and things you're thankful for. Tap Journal entry or Church notes to start writing. It's in the menu, and you can lock it with a passcode.",
     "📝 Notes are for study: comments, research and verses on a passage. Write them under any chapter, or in My notes in the menu. Notes are never locked.",
     "My notes shows every note in full on one page, the way it looks printed: by date, by study or by passage. Tap ＋ Add a note at the top, pick My notes, Church, Bible class or Study path, and write right there on the page.",
     "Tap a note and it lights up with ✏️ Change, 🗑 Delete (tap it twice to be sure) and 🖨 Print. Change opens it right where it is.",
@@ -55,7 +55,7 @@ export const GUIDE = [
     "Tap 📋 Use a guide for SOAP (Scripture, Observation, Application, Prayer) or ACTS prayer headings to write under. 🔍 Search my journal finds any old entry.",
     "Your words save as you type, even without a signal.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
-    "Want privacy? Set a journal passcode in Settings.",
+    "Want privacy? Set a journal passcode in Settings, under You and your account. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
     "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My reading there for what you've read, your history and your saved verses.",

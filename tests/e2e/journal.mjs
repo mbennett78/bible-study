@@ -20,13 +20,36 @@ try {
   };
   await openJournal();
   check("the journal is called My Journey", /My Journey/.test(await page.textContent("#diaryToday")) && /A journal by Mel/.test(await page.textContent("#diaryToday")));
-  check("big Add buttons for a journal entry, prayer, thanks, Bible thoughts and Church notes", (await page.$$("#diaryToday .add-entry")).length === 5);
-  await page.click('#diaryToday [data-add="prayer"]'); await page.waitForTimeout(300);
+  const texts = (sel) => page.$$eval(sel, (els) => els.map((el) => el.textContent.trim()));
+  check("only two Add buttons: Journal entry and Church notes", (await texts("#diaryToday .add-entry b")).join() === "＋ Journal entry,＋ Church notes");
+  check("nothing written: no prayer, thanks or Bible thoughts in the filters or print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal entry,Church notes" && (await texts("#bookWhat option")).join() === "everything,my days,church notes");
+  await page.click('#diaryToday [data-add="day"]'); await page.waitForTimeout(300);
   check("a new entry shows today's date and time", /🕒/.test(await page.textContent(".entry-editor")) && /\d:\d\d/.test(await page.textContent(".ee-when")));
   await page.fill("#entryRich", "For Grandma's surgery on Friday.");
   await page.click("#entrySave"); await page.waitForTimeout(300);
   check("Save says it's saved", /Saved ✓/.test(await page.textContent("#entryEditor")));
-  check("the entry is listed to read again", /Grandma's surgery/.test(await page.textContent("#journalList")) && /Prayer/.test(await page.textContent("#journalList")));
+  check("the entry is listed to read again", /Grandma's surgery/.test(await page.textContent("#journalList")) && /My Day/.test(await page.textContent("#journalList")));
+  // Prayers, thanks and Bible thoughts written before those buttons went away are all still here.
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("bible-study:v1")), at = "2026-11-20T15:00:00.000Z";
+    s.entries.p1 = { kind: "prayer", text: "For Grandpa's new job.", created: at, updated: at };
+    s.entries.g1 = { kind: "gratitude", text: "Thankful for warm bread.", created: at, updated: at };
+    s.entries.b1 = { kind: "bible", ref: "JHN.3", text: "Nicodemus came at night.", created: at, updated: at };
+    localStorage.setItem("bible-study:v1", JSON.stringify(s));
+  });
+  await page.reload(); await page.waitForTimeout(800); await openJournal();
+  check("earlier entries of the three past kinds are still listed", await page.$eval("#journalList", (l) => ["Grandpa's new job", "warm bread", "Nicodemus came"].every((t) => l.textContent.includes(t))));
+  check("and can still be picked in the filters and print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal entry,Prayer,Gratitude,Bible thoughts,Church notes" && (await page.$$("#bookWhat option")).length === 6);
+  check("but their Add buttons stay gone", (await page.$$("#diaryToday .add-entry")).length === 2);
+  await page.click('#journalList [data-jf="prayer"]');
+  check("the Prayer filter shows only prayers", /Grandpa/.test(await page.textContent("#journalList")) && !/warm bread/.test(await page.textContent("#journalList")));
+  await page.click('#journalList [data-jf="all"]');
+  for (const [id, words] of [["g1", "Thankful for warm bread."], ["b1", "Nicodemus came at night."]]) {
+    await page.click(`#journalList [data-entry="${id}"]`); await page.waitForTimeout(200);
+    check(`an earlier entry opens to read or change (${id})`, (await page.inputValue("#entryText")) === words);
+    await page.fill("#entryRich", `${words} Changed.`); await page.click("#entrySave"); await page.waitForTimeout(300);
+  }
+  check("changes to them are saved, as the same kind", await page.evaluate(() => { const e = JSON.parse(localStorage.getItem("bible-study:v1")).entries; return e.g1.kind === "gratitude" && /Changed/.test(e.g1.text) && e.b1.kind === "bible" && /Changed/.test(e.b1.text); }));
   // Typing is kept even without tapping Save.
   await page.click('#diaryToday [data-add="day"]'); await page.waitForTimeout(200);
   await page.fill("#entryRich", "We decorated the tree."); await page.waitForTimeout(1200);
@@ -60,7 +83,7 @@ try {
   check("the entry keeps its opening words, thanks and chosen date", saved.opener === "This Week" && saved.gratitude === "Family at the table." && !saved.prayer && new Date(saved.created).getDate() === Number(yday.slice(8)));
   check("the list shows the opening words and the thanks", /This Week/.test(await page.textContent("#journalList")) && /Thankful for: Family at the table/.test(await page.textContent("#journalList")));
   // Tapping an entry opens it; it can be changed and saved.
-  await page.click('#journalList [data-entry]:has-text("Grandma")'); await page.waitForTimeout(300);
+  await page.click('#journalList [data-entry]:has-text("Grandpa")'); await page.waitForTimeout(300);
   await page.check("#entryAnswered"); await page.click("#entrySave"); await page.waitForTimeout(300);
   check("a prayer can be marked answered", /answered ✓/.test(await page.textContent("#journalList")));
   // Notes on a chapter: never locked, separate from the journal.
@@ -100,7 +123,12 @@ try {
   await page.click(".send-sheet [data-how=print]"); await page.waitForTimeout(600);
   const book = await page.textContent("#printBook");
   check("book: titled My Journey, a journal by Mel", /My Journey/.test(book) && /a journal by Mel/.test(book));
-  check("book: entries by day, with the verse of the day", /Grandma's surgery/.test(book) && /The verse for/.test(book) && await page.evaluate(() => window.__printed === true));
+  check("book: entries by day, with the verse of the day", ["Grandma's surgery", "Grandpa's new job", "warm bread", "Nicodemus came"].every((t) => book.includes(t)) && /The verse for/.test(book) && await page.evaluate(() => window.__printed === true));
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint"))); await page.waitForTimeout(300);
+  await page.selectOption("#bookWhat", "gratitude"); await page.click("#makeBook"); await page.waitForTimeout(300);
+  await page.click(".send-sheet [data-how=print]"); await page.waitForTimeout(600);
+  const thanks = await page.textContent("#printBook");
+  check("book: earlier thanks can be printed on their own", /warm bread/.test(thanks) && /Family at the table/.test(thanks) && !/Grandpa/.test(thanks));
   check("book: has the picture header", Boolean(await page.$("#printBook .pb-art svg")));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();

@@ -27,7 +27,7 @@ import { nextPrompt } from "./prompts.js";
 import { openVersePic } from "./versepic.js";
 import { openHeart, onThisDay } from "./heart.js";
 import { openInk, inkSvg, inkPng } from "./ink.js";
-import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
+import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -109,7 +109,13 @@ function loadPlanVersionsOnce() {
 // Journal has its own button in the menu: it opens My reading on its Journal page. My reading
 // itself (books, history, saved) opens from the Bible study page.
 let segment = "progress";
+// In Settings, the journal passcode can be seen, changed or removed only after they've typed it
+// (or their app password). Leaving Settings, or the app, closes that again.
+let lockProven = false, paintLock = () => {};
+function closeLockCard() { if (lockProven) { lockProven = false; paintLock(); } }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") closeLockCard(); });
 function showView(name) {
+  if (name !== "settings") closeLockCard();
   savePlace();
   setRefDrawer(false);
   setBarsAway(false);
@@ -1389,7 +1395,9 @@ function unlockForm(onDone) {
   wrap.innerHTML = `<p class="kp-title">🔒 Your journal is locked</p><p class="muted small-print">Tap your passcode.</p>
     <div class="kp-dots" aria-live="polite"></div>
     <div class="keypad">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "✓"].map((k) => `<button type="button" data-kp="${k}" aria-label="${k === "⌫" ? "Delete" : k === "✓" ? "Unlock" : k}">${k}</button>`).join("")}</div>
-    <p class="kp-msg" role="alert"></p>`;
+    <p class="kp-msg" role="alert"></p>
+    ${canProve() ? `<button type="button" class="quiet-link kp-forgot">Forgot passcode?</button>` : ""}`;
+  wrap.querySelector(".kp-forgot")?.addEventListener("click", () => askProof({ forgot: true, onDone }));
   let code = "";
   const dots = wrap.querySelector(".kp-dots"), msg = wrap.querySelector(".kp-msg");
   const show = () => { dots.innerHTML = Array.from({ length: Math.max(4, code.length) }, (_, i) => `<i class="${i < code.length ? "on" : ""}"></i>`).join(""); };
@@ -1409,12 +1417,84 @@ function unlockForm(onDone) {
   // A keyboard still works too, for anyone who has one.
   wrap.tabIndex = -1;
   wrap.addEventListener("keydown", (e) => {
+    if (e.target.closest?.(".kp-forgot")) return;
     if (/^\d$/.test(e.key) && code.length < 8) { code += e.key; show(); tryIt(code.length === 8); }
     else if (e.key === "Backspace") { code = code.slice(0, -1); show(); }
     else if (e.key === "Enter") tryIt(true);
   });
   show();
   return wrap;
+}
+// Their app password can stand in for the journal passcode, so a forgotten passcode never needs
+// anything new to remember. Only with a family sign-in; a copy without one has no app password.
+const canProve = () => Boolean(authEnabled && signedInUser);
+const PROOF_SAYS = {
+  wrong: "That isn't the password you sign in with. Try again.",
+  wait: "Too many tries just now. Please wait a minute and try again.",
+  offline: "This needs the internet, and we couldn't connect. Your journal is safe. Try again when you're back online.",
+  busy: "That didn't work just now. Please try again in a minute.",
+};
+const goodCode = (code) => /^\d{4,8}$/.test(code);
+async function saveJournalCode(code) {
+  store.set("journalLock", code ? await hashCode(code) : "");
+  store.set("journalCode", code); // so they can look it up in Settings (Show)
+}
+const proofSheet = document.createElement("dialog");
+proofSheet.className = "welcome-back pw-sheet proof-sheet"; proofSheet.setAttribute("aria-label", "Journal passcode");
+document.body.append(proofSheet);
+// forgot: from the lock screen, app password only, then pick a new passcode (or none).
+// Otherwise from Settings: the passcode or the app password opens the passcode card.
+function askProof({ forgot = false, onDone }) {
+  proofSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🔒</div>
+    <h2>${forgot ? "Forgot your passcode?" : "Is it you?"}</h2>
+    <p class="muted">${forgot ? "Type the password you use to sign in to this app. Then you can pick a new passcode. Everything in your journal stays just as it is." : "Type your journal passcode, or the password you use to sign in to this app."}</p>
+    <form id="proofForm">
+      <input type="email" autocomplete="username" value="${esc(signedInUser?.email || "")}" hidden readonly>
+      <label class="field">${forgot ? "App password" : "Passcode or app password"}<span class="pw-wrap"><input id="proofPw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pw-show" data-show="proofPw" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+      <button type="submit" class="big-btn" id="proofGo">Continue</button>
+    </form>
+    <p class="setup-key-status" id="proofMsg" role="alert"></p>
+    <p class="muted small-print proof-help">Forgot your app password too? Sign out, then tap Forgot your password? on the sign-in screen and we'll email you.</p>
+    <button type="button" class="wb-new" data-close>Cancel</button>`;
+  proofSheet.querySelector("[data-close]").onclick = () => proofSheet.close();
+  $("#proofForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const v = $("#proofPw").value, out = $("#proofMsg"), go = $("#proofGo");
+    if (!v) { out.textContent = "Type it in the box first."; return; }
+    if (!forgot && goodCode(v) && await hashCode(v) === store.get("journalLock")) { proofSheet.close(); onDone(); return; }
+    go.disabled = true; out.textContent = "Checking…";
+    const said = await checkPassword(v);
+    if (!proofSheet.open || !go.isConnected) return; // they closed it while it was checking
+    go.disabled = false;
+    if (said !== "ok") {
+      out.textContent = forgot || said === "wait" || said === "busy" ? PROOF_SAYS[said] : said === "wrong" ? "That isn't your passcode or your app password. Try again." : "That isn't your passcode. Checking your app password needs the internet, and we couldn't connect.";
+      return;
+    }
+    if (forgot) newCodeStep(onDone); else { proofSheet.close(); onDone(); }
+  };
+  proofSheet.showModal();
+  $("#proofPw").focus();
+}
+// The old passcode stays until they've chosen, so closing this early changes nothing.
+function newCodeStep(onDone) {
+  proofSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🔑</div>
+    <h2>Pick a new passcode</h2>
+    <p class="muted">Choose 4 to 8 numbers for your journal.</p>
+    <form id="newCodeForm">
+      <label class="field">New passcode<input id="newCode" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4 to 8 numbers"></label>
+      <button type="submit" class="big-btn">Save new passcode</button>
+    </form>
+    <p class="setup-key-status" id="newCodeMsg" role="alert"></p>
+    <button type="button" class="wb-new" id="noCode">Leave my journal unlocked</button>`;
+  const finish = async (code) => { await saveJournalCode(code); journalUnlocked = true; paintLock(); proofSheet.close(); onDone(); };
+  $("#newCodeForm").onsubmit = (e) => {
+    e.preventDefault();
+    const code = $("#newCode").value.trim();
+    if (!goodCode(code)) { $("#newCodeMsg").textContent = "Use 4 to 8 numbers."; return; }
+    finish(code);
+  };
+  $("#noCode").onclick = () => finish("");
+  $("#newCode").focus();
 }
 const JOURNAL_BOXES = [
   { field: "text", label: "Thoughts", icon: "✎", ph: (ref) => `What is ${ref} saying to you today? How does it make you feel?` },
@@ -2113,15 +2193,16 @@ const DIARY_BOXES = [
   { field: "gratitude", label: "Gratitude", icon: "❀", ph: "What are you thankful for today?" },
 ];
 /* ---------- My Journey: the journal ----------
-   A notes-style journal: tap "Add" for My day, a prayer, something you're thankful for, or
-   thoughts on the chapter you're reading. Each entry is dated and timed, saved with a big
+   A notes-style journal: tap "Add" for a journal entry or church notes. Each entry is dated and timed, saved with a big
    Save button, and listed below to read again. "Make my journal book" prints them all as a
    keepsake titled "My Journey". */
+// "past" kinds no longer have an Add button (Dec 25, 2026). Entries people already wrote with
+// them still open, change, search and print like any other.
 const ENTRY_KINDS = [
   { kind: "day", label: "Journal entry", add: "Journal entry", icon: "✎", ph: "What's going on in your life today? What would you want your family to know someday?" },
-  { kind: "prayer", label: "Prayer", add: "A prayer", icon: "🙏", ph: "Who and what are you praying for?" },
-  { kind: "gratitude", label: "Gratitude", add: "Thankful for", icon: "❀", ph: "What are you thankful for today?" },
-  { kind: "bible", label: "Bible thoughts", add: "Bible thoughts", icon: "📖", ph: "What is this chapter saying to you? How does it make you feel?" },
+  { kind: "prayer", label: "Prayer", add: "A prayer", icon: "🙏", ph: "Who and what are you praying for?", past: true },
+  { kind: "gratitude", label: "Gratitude", add: "Thankful for", icon: "❀", ph: "What are you thankful for today?", past: true },
+  { kind: "bible", label: "Bible thoughts", add: "Bible thoughts", icon: "📖", ph: "What is this chapter saying to you? How does it make you feel?", past: true },
   { kind: "church", label: "Church notes", add: "Church notes", icon: "⛪", ph: "Main points from the lesson, verses mentioned, and one thing to remember this week..." },
   { kind: "class", label: "Bible Class Notes", add: "Bible Class Notes", icon: "🏫", ph: "Your outline or notes for the class: main points, verses to read, questions to ask. Type a verse like John 3:16 and it becomes a link.", notesOnly: true },
   { kind: "study", label: "My Study Path", add: "My Study Path", icon: "🧭", ph: "What you're learning on this study path. Type a verse like John 3:16 and it becomes a link.", notesOnly: true },
@@ -2164,7 +2245,7 @@ function renderDiaryToday() {
   const card = Object.assign(document.createElement("div"), { className: "diary-card journey" });
   card.innerHTML = `<p class="diary-date">${esc(dayLabel(todayKey()))}</p>
     <h2>My Journey</h2><p class="muted small-print">${name ? `A journal by ${esc(name)}. ` : ""}Tap what you'd like to write. Each entry is dated and saved, and you can read them all below.</p>
-    <div class="add-entries">${ENTRY_KINDS.filter((k) => !k.notesOnly).map((k) => `<button class="add-entry ae-${k.kind}" data-add="${k.kind}"><span aria-hidden="true">${k.icon}</span><b>＋ ${esc(k.add)}</b></button>`).join("")}</div>
+    <div class="add-entries">${ENTRY_KINDS.filter((k) => !k.notesOnly && !k.past).map((k) => `<button class="add-entry ae-${k.kind}" data-add="${k.kind}"><span aria-hidden="true">${k.icon}</span><b>＋ ${esc(k.add)}</b></button>`).join("")}</div>
     <div id="entryEditor"></div>`;
   card.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => openEntry({ kind: b.dataset.add })));
   el.append(card);
@@ -2782,6 +2863,8 @@ const BOOK_KINDS = {
   all: ["My Journey", "a journal"], prayer: ["My Prayers", "prayers"], day: ["My Days", "a daily journal"],
   gratitude: ["Thankful", "a gratitude journal"], bible: ["Bible Thoughts", "a Bible journal"], church: ["Church Notes", "Sunday notes"],
 };
+// The choices beside "Print my book".
+const PRINT_WHAT = { day: "my days", prayer: "prayers", gratitude: "thankful for", bible: "Bible thoughts", church: "church notes" };
 async function makeJournalBook() {
   if (journalLocked()) { mascotSay("Unlock your journal first."); return; }
   const only = $("#bookWhat")?.value || "all";
@@ -2884,12 +2967,20 @@ function renderJournalList(justSaved = null) {
   if (journalLocked()) { el.innerHTML = ""; el.append(unlockForm(() => { renderJournalList(); renderDiaryToday(); })); return; }
   const lockRow = store.get("journalLock") ? lockNowButton(renderJournalList) : null;
   const snip = (t) => `${esc(t.slice(0, 160))}${t.length > 160 ? "…" : ""}`;
-  const items = [
+  const everything = [
     ...store.allEntries().filter((e) => !KIND[e.kind]?.notesOnly).map((e) => ({ type: "entry", at: e.created, kinds: [e.kind, ...(e.prayer?.trim() ? ["prayer"] : []), ...(e.gratitude?.trim() ? ["gratitude"] : [])], e })),
     ...store.allDiary().map((d) => ({ type: "diary", at: d.updated, kinds: ["day", ...(d.prayer?.trim() ? ["prayer"] : []), ...(d.gratitude?.trim() ? ["gratitude"] : [])], d })),
     ...store.allJournal().map((j) => ({ type: "chapter", at: j.updated, kinds: ["bible", ...(j.prayer?.trim() ? ["prayer"] : []), ...(j.gratitude?.trim() ? ["gratitude"] : [])], j })),
-  ].filter((it) => (journalFilter === "all" || it.kinds.includes(journalFilter)) && found(it)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
-  const filters = [["all", "All"], ...ENTRY_KINDS.filter((k) => !k.notesOnly).map((k) => [k.kind, k.label])];
+  ];
+  // Prayer, Gratitude and Bible thoughts are offered only to someone who has written some.
+  const written = new Set(everything.flatMap((it) => it.kinds));
+  const kinds = ENTRY_KINDS.filter((k) => !k.notesOnly && (!k.past || written.has(k.kind)));
+  if (journalFilter !== "all" && !kinds.some((k) => k.kind === journalFilter)) journalFilter = "all";
+  const items = everything.filter((it) => (journalFilter === "all" || it.kinds.includes(journalFilter)) && found(it)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const filters = [["all", "All"], ...kinds.map((k) => [k.kind, k.label])];
+  const what = $("#bookWhat"), picked = what.value;
+  what.innerHTML = [["all", "everything"], ...kinds.map((k) => [k.kind, PRINT_WHAT[k.kind]])].map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+  what.value = [...what.options].some((o) => o.value === picked) ? picked : "all";
   const row = (it) => {
     if (it.type === "entry") {
       const e = it.e, k = KIND[e.kind] || KIND.day;
@@ -3371,15 +3462,21 @@ function initSettings() {
   // The saved passcode shows as dots (with Show to see it), so it's clear one is saved.
   const lockStatus = (saved = false) => {
     const has = Boolean(store.get("journalLock"));
+    // With a family sign-in, a saved passcode stays out of sight until they show it's them.
+    const shut = has && canProve() && !lockProven;
+    $("#lockFields").hidden = shut; $("#lockChange").hidden = !shut;
+    $("#lockCode").type = "password"; $("#lockShow").textContent = "Show"; $("#lockShow").setAttribute("aria-pressed", "false");
     $("#lockStatus").textContent = has ? `${saved ? "Saved ✓ " : "✓ "}Your journal has a passcode.` : "No passcode yet. Your journal is open to anyone using this device.";
     $("#lockStatus").classList.toggle("ok", has);
     $("#lockLabel").textContent = has ? "Your passcode" : "New passcode";
-    $("#lockCode").value = has ? store.get("journalCode") || "" : "";
+    $("#lockCode").value = has && !shut ? store.get("journalCode") || "" : "";
     $("#lockCode").placeholder = has ? "Saved (type a new one to change it)" : "4 to 8 digits";
     $("#lockShow").hidden = has && !store.get("journalCode") && !$("#lockCode").value;
     $("#lockSet").textContent = has ? "Save new passcode" : "Save passcode";
   };
   lockStatus();
+  paintLock = lockStatus;
+  $("#lockChange").addEventListener("click", () => askProof({ onDone: () => { lockProven = true; lockStatus(); } }));
   $("#lockCode").addEventListener("input", () => { $("#lockShow").hidden = false; });
   $("#lockShow").addEventListener("click", () => {
     const show = $("#lockCode").type === "password";
@@ -3389,14 +3486,13 @@ function initSettings() {
   });
   $("#lockSet").addEventListener("click", async () => {
     const code = $("#lockCode").value.trim();
-    if (!/^\d{4,8}$/.test(code)) { $("#lockStatus").textContent = "Use 4 to 8 digits (numbers only)."; $("#lockStatus").classList.remove("ok"); return; }
-    store.set("journalLock", await hashCode(code));
-    store.set("journalCode", code); // kept on this device only, so they can look it up
-    journalUnlocked = false; lockStatus(true); renderJournal();
+    if (!goodCode(code)) { $("#lockStatus").textContent = "Use 4 to 8 digits (numbers only)."; $("#lockStatus").classList.remove("ok"); return; }
+    await saveJournalCode(code);
+    journalUnlocked = false; lockProven = false; lockStatus(true); renderJournal();
   });
-  $("#lockClear").addEventListener("click", () => {
-    if (journalLocked()) { $("#lockStatus").textContent = "Unlock your journal first (open it under any chapter), then remove the passcode."; return; }
-    store.set("journalLock", ""); store.set("journalCode", ""); lockStatus(); $("#lockStatus").textContent = "Passcode removed. Your journal is open."; renderJournal();
+  $("#lockClear").addEventListener("click", async () => {
+    if (journalLocked() && !lockProven) { $("#lockStatus").textContent = "Unlock your journal first (open it under any chapter), then remove the passcode."; return; }
+    await saveJournalCode(""); lockProven = false; lockStatus(); $("#lockStatus").textContent = "Passcode removed. Your journal is open."; renderJournal();
   });
   const modes = store.get("modes");
   $("#modeDrive").checked = modes.drive;
