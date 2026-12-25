@@ -3608,7 +3608,7 @@ body.plain-reading .study-btns { display: none; }
 /* Several passages open at once: always there above the text, so it's easy to find. */
 .pass-bar { margin: 0 0 12px; padding: 10px 12px 12px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); }
 .pass-bar .pass-tabs { margin: 0 0 10px; }
-.pass-bar .jump-btn { margin: 0; padding: 8px 12px; min-height: 44px; gap: 8px; border-style: dashed; }
+.pass-bar .jump-btn { margin: 0; padding: 8px 12px; min-height: 44px; gap: 8px; }
 .pass-bar .jump-btn > span:first-child { font-size: 1.2rem; font-weight: 700; }
 /* Phones: Settings is the gear at the top. Wider screens have it in the side menu. */
 .gear-btn { color: var(--on-page); }
