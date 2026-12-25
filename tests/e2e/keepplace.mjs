@@ -1,5 +1,6 @@
 // Going to another passage from any menu keeps the place you left, at the same verse, and
-// Reference & resources folds away and comes back, on phones, iPads and computers.
+// the two pull-out tabs on the right edge (Reference & Resources, with My Bible under it) come
+// out and go away, on phones, iPads and computers.
 // Run: node tests/e2e/keepplace.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
@@ -42,7 +43,7 @@ try {
     check(`${label}: the big button on Home keeps your place too`, (await tabs()).some((x) => x.startsWith("Exodus 2")) && (await ref()) === "Ruth 1", String(await tabs()));
     if (label === "computer") {
       await tap('.margin-book[data-b="LEV"]'); await page.waitForTimeout(500);
-      check(`${label}: so does the book list on the left`, (await ref()) === "Leviticus 1" && (await tabs()).some((x) => x.startsWith("Ruth 1")), String(await tabs()));
+      check(`${label}: so does the My Bible book list`, (await ref()) === "Leviticus 1" && (await tabs()).some((x) => x.startsWith("Ruth 1")), String(await tabs()));
     }
     // Seven passages: Genesis was looked at again, so the one unopened the longest goes.
     for (const p of ["Psalms 23", "Mark 4", "Luke 2", "John 3"].slice(label === "computer" ? 1 : 0)) await pick(p);
@@ -50,13 +51,17 @@ try {
     await page.reload(); await page.waitForTimeout(800); await tap(".tabbar [data-view=read]"); await page.waitForTimeout(400);
     check(`${label}: they are all still there after closing the app`, (await tabs()).length === 6, String(await tabs()));
 
-    // Reference & resources
+    // Reference & Resources: beside the text where there's room, sliding over it where there isn't
     const box = (s) => page.$eval(s, (e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, r: r.right, l: r.left }; });
-    const handle = side ? "#refTab" : "#refFold";
-    check(`${label}: one way to put the panel away`, await page.isVisible(handle) && !(await page.isVisible(side ? "#refFold" : "#refTab")));
+    const handle = side ? "#refTab" : "#refEdge";
+    check(`${label}: one tab for it, with both words capitalized`, await page.isVisible(handle) && !(await page.isVisible(side ? "#refEdge" : "#refTab")) && (await page.textContent(`${handle} .po-words`)) === "Reference & Resources" && (await page.textContent(".ref-head h2")) === "Reference & Resources");
+    check(`${label}: it isn't under the Bible text`, side || (await page.evaluate(() => !document.querySelector("#view-read #studyNotes"))));
+    if (!side) await tap(handle);
+    check(`${label}: Print and the squares are in the panel`, await page.isVisible("[data-print-notes]") && await page.isVisible(".ref-tiles"));
+    if (!side) await tap(handle);
     await toVerse(9); await shot("2-open");
     const wide = (await box("#reader")).w, v = await top();
-    if (side) await page.click(handle); else await tap(handle);
+    if (side) await page.click(handle);
     await page.waitForTimeout(400);
     check(`${label}: it folds away`, !(await page.isVisible(".ref-tiles")) && await page.isVisible(handle));
     if (side) {
@@ -70,41 +75,48 @@ try {
     check(`${label}: the same verse stays at the top`, Math.abs(await top() - v) <= 1, `${v} to ${await top()}`);
     check(`${label}: nothing hangs off the side`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await shot("3-folded");
-    if (!side) { await page.$eval("#studyNotes", (e) => e.scrollIntoView({ block: "center" })); await page.waitForTimeout(400); await shot("4-folded-heading"); }
     await page.reload(); await page.waitForTimeout(800); await tap(".tabbar [data-view=read]"); await page.waitForTimeout(400);
     check(`${label}: it stays away next time`, !(await page.isVisible(".ref-tiles")));
-    if (side) { // drag it out like a real tab
-      const b = await page.locator("#refTab").boundingBox();
+    { // drag it out like a real tab
+      const b = await page.locator(handle).boundingBox();
       await page.mouse.move(b.x + 10, b.y + 40); await page.mouse.down(); await page.mouse.move(b.x - 80, b.y + 40, { steps: 4 }); await page.mouse.up();
-    } else await tap(handle);
+    }
     await page.waitForTimeout(400);
     check(`${label}: and pulls back out`, await page.isVisible(".ref-tiles"));
-    // The book list on the left, and on small screens the panel sliding over from the right.
+    if (!side) await tap(handle);
+    // My Bible under it, and on small screens the panel sliding over the page.
     {
       if (await page.isVisible("#margin")) await page.click("#booksTab");
       await page.waitForTimeout(400);
       if (side) { await page.click("#refTab"); await page.waitForTimeout(300); }
-      check(`${label}: with the book list away, its tab is named and finger size`, !(await page.isVisible("#margin")) && /Books of the Bible/.test(await page.innerText("#booksTab")) && (await box("#booksTab")).w >= (label === "phone" ? 24 : 44));
-      check(`${label}: it doesn't cover the page`, (await box("#booksTab")).r <= (await box(".pass-bar")).l, `${(await box("#booksTab")).r} / ${(await box(".pass-bar")).l}`);
+      check(`${label}: with the book list away, its tab is named and finger size`, !(await page.isVisible("#margin")) && /^My Bible$/m.test(await page.innerText("#booksTab")) && (await box("#booksTab")).w >= (label === "phone" ? 24 : 44));
+      check(`${label}: it's on the right edge, not over the page`, (await box("#booksTab")).r === viewport.width && (await box("#booksTab")).l >= (await box(".pass-bar")).r, `${(await box("#booksTab")).l} / ${(await box(".pass-bar")).r}`);
+      const at2 = await page.evaluate((h) => { const a = document.querySelector(h).getBoundingClientRect(), b = document.querySelector("#booksTab").getBoundingClientRect(), t = document.querySelector(".topbar").getBoundingClientRect(), n = document.querySelector(".tabbar").getBoundingClientRect(); return { gap: b.top - a.bottom, top: a.top - t.bottom, end: (n.width > innerWidth / 2 ? n.top : innerHeight) - b.bottom }; }, handle);
+      check(`${label}: just under Reference & Resources, both clear of the menus`, at2.gap >= 0 && at2.gap <= 20 && at2.top >= 0 && at2.end >= 0, JSON.stringify(at2));
       if (!side) {
-        check(`${label}: nor does the one on the right`, (await box("#refEdge")).l >= (await box(".pass-bar")).r, `${(await box("#refEdge")).l} / ${(await box(".pass-bar")).r}`);
+        check(`${label}: nor does the one above it`, (await box("#refEdge")).l >= (await box(".pass-bar")).r, `${(await box("#refEdge")).l} / ${(await box(".pass-bar")).r}`);
         await toVerse(8); const y = await page.evaluate(() => scrollY);
         await shot("5-both-away");
-        await tap(handle); await page.evaluate((v) => scrollTo(0, v), y); // folded under the text, it still slides out whole
         await page.click("#refEdge"); await page.waitForTimeout(400);
         const d = await box("#refDrawer");
         check(`${label}: it slides out over the page with its squares`, await page.isVisible("#refDrawer .ref-tile") && d.r === viewport.width && d.l > 0);
         if (label === "phone") check("phone: and leaves the bottom menu showing", await page.evaluate(() => document.querySelector("#refDrawer").getBoundingClientRect().bottom <= document.querySelector(".tabbar").getBoundingClientRect().top + 1));
         await tap('#refDrawer [data-tab="verses"]'); await page.waitForTimeout(300); await shot("7-resources-out");
+        await page.click("#booksTab"); await page.waitForTimeout(300);
+        check(`${label}: with it out, one tap swaps to My Bible`, await page.isVisible("#margin") && !(await page.isVisible("#refDrawer")));
         await page.click("#refEdge"); await page.waitForTimeout(300);
-        check(`${label}: and goes back with the page where it was`, !(await page.isVisible("#refDrawer")) && Math.abs(await page.evaluate(() => scrollY) - y) < 3 && await page.evaluate(() => document.querySelector("#studyNotes").parentElement.id === "view-read"));
+        check(`${label}: and one tap swaps back`, !(await page.isVisible("#margin")) && await page.isVisible("#refDrawer"));
+        await page.click("#refEdge"); await page.waitForTimeout(300);
+        check(`${label}: and goes back with the page where it was`, !(await page.isVisible("#refDrawer")) && Math.abs(await page.evaluate(() => scrollY) - y) < 3);
         await tap("#refEdge"); await tap("#refDrawer [data-verse]"); await page.waitForTimeout(500);
         check(`${label}: tapping a verse in it goes to the verse`, !(await page.isVisible("#refDrawer")));
-        await tap(handle);
+        await toVerse(3); await page.waitForTimeout(300); await tap('[data-fl="all"]'); await page.waitForTimeout(300);
+        check(`${label}: “All verse notes” pulls it out`, await page.isVisible('#refDrawer .ref-tile[data-tab="verses"][aria-selected="true"]'));
+        await page.click("#refEdge"); await page.waitForTimeout(300);
       } else await shot("5-both-away");
       await toVerse(8); const at = await top();
       const b = await page.locator("#booksTab").boundingBox(); // drag it out
-      await page.mouse.move(b.x + 10, b.y + 40); await page.mouse.down(); await page.mouse.move(b.x + 100, b.y + 40, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(400);
+      await page.mouse.move(b.x + 10, b.y + 40); await page.mouse.down(); await page.mouse.move(b.x - 80, b.y + 40, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(400);
       check(`${label}: it pulls out with what's done, started and not yet`, await page.isVisible(".margin-key") && await page.isVisible('.margin-book[data-b="GEN"]'));
       check(`${label}: and the verse stays put`, Math.abs(await top() - at) <= 1, `${at} to ${await top()}`);
       await shot("6-books-out");
@@ -117,7 +129,8 @@ try {
       check(`${label}: its tab puts it away again`, !(await page.isVisible("#margin")));
       if (side) { await page.click("#refTab"); await page.waitForTimeout(300); }
     }
-    await tap(handle); await tap('[data-sheet="history"]'); await page.waitForTimeout(300);
+    if (side) await tap(handle);
+    await tap('[data-sheet="history"]'); await page.waitForTimeout(300);
     await tap("[data-deeper]"); await page.waitForTimeout(400);
     check(`${label}: a link into it opens it`, await page.isVisible(".ref-tiles"));
     check(`${label}: no page errors`, !errors.length, errors.join(" | "));

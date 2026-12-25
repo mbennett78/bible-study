@@ -333,13 +333,13 @@ body.drive-open { overflow: hidden; }
 
 /* Learning path margin: a drawer on phones, a sidebar on wide screens */
 .margin {
-  position: fixed; z-index: 15; top: 0; bottom: 0; left: 0; width: min(320px, 86vw);
+  position: fixed; z-index: 15; top: 0; bottom: 0; right: 0; width: min(320px, 86vw);
   background: var(--bg); color: var(--text); overflow-y: auto;
-  padding: calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
-  box-shadow: 8px 0 30px rgb(0 0 0 / .25);
+  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 16px;
+  box-shadow: -8px 0 30px rgb(0 0 0 / .25);
   animation: slideIn .25s ease;
 }
-@keyframes slideIn { from { transform: translateX(-100%); } }
+@keyframes slideIn { from { transform: translateX(100%); } }
 .margin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .margin-head strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
 .margin-key { font-size: .75rem; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
@@ -357,9 +357,8 @@ body.drive-open { overflow: hidden; }
 .margin-book.is-here { font-weight: 600; }
 .margin-book small { margin-left: auto; color: var(--muted); font-size: .75rem; }
 @media (min-width: 1000px) {
-  .margin { top: 0; width: 300px; box-shadow: none; border-right: 1px solid var(--line); animation: none; }
-  body.margin-open main, body.margin-open .topbar { margin-left: 300px; }
-  body.margin-open .topbar { padding-left: 16px; }
+  .margin { top: 0; width: 300px; box-shadow: none; border-left: 1px solid var(--line); animation: none; }
+  body.margin-open main, body.margin-open .topbar { margin-right: 300px; }
   #marginClose { display: none; }
 }
 .margin-scrim { position: fixed; inset: 0; z-index: 14; background: rgb(0 0 0 / .3); }
@@ -457,7 +456,6 @@ details.tool-card summary::-webkit-details-marker { display: none; }
 .today-card { background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; margin: 10px 0; color: var(--accent); font-size: .92rem; }
 .today-card strong { display: block; font-size: 1rem; }
 .tool-card.glow { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
-@media (min-width: 1000px) { body.margin-open .tabbar { margin-left: 300px; } }
 .st.part { background: linear-gradient(90deg, var(--accent) 50%, var(--accent-soft) 50%); color: transparent; }
 .mascot .bubble { flex: 0 1 auto; }
 
@@ -2076,7 +2074,6 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
   .tabbar button { flex: none; max-width: none; width: 100%; padding: 10px 2px 8px; font-size: .8rem; border-radius: 14px; gap: 4px; }
   .tabbar svg { width: 28px; height: 28px; }
   .tabbar button[aria-current="page"] { background: color-mix(in srgb, var(--on-page) 14%, transparent); }
-  .margin { left: calc(var(--rail-w) + env(safe-area-inset-left)); }
   .update-bar { left: calc(50% + var(--rail-w) / 2); }
 }
 /* ---------- The page always fits the screen: no sideways sliding, no stuck zoom ---------- */
@@ -2097,18 +2094,17 @@ html { touch-action: pan-y; }
 .read-mode { display: flex; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 999px; background: var(--accent-soft); }
 .read-mode button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 1rem; font-weight: 700; }
 .read-mode button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
-body.plain-reading #passageArt, body.plain-reading #bookIntro, body.plain-reading #studyNotes, body.plain-reading .study-tools,
+body.plain-reading #passageArt, body.plain-reading #bookIntro, body.plain-reading #studyNotes:not(.ref-drawer:not([hidden]) > *), body.plain-reading .study-tools,
 body.plain-reading #flourish, body.plain-reading .visit-line, body.plain-reading .word-tip { display: none !important; }
 .read-mode button { white-space: nowrap; }
 @media (max-width: 600px) { .read-mode button { font-size: .92rem; } }
 @media not ((min-width: 700px) and (min-height: 500px)) { .tabbar button span { white-space: nowrap; font-size: .66rem; } .tabbar { padding-left: 2px; padding-right: 2px; } }
-@media (min-width: 700px) and (min-height: 500px) { body.margin-open .tabbar { margin-left: 0; } }
 /* The study path list beside the page belongs with reading and Bible study, not Home or Settings. */
 @media (min-width: 1000px) {
   body.margin-open:not([data-view="read"]):not([data-view="path"]) .margin { display: none; }
   body.margin-open:not([data-view="read"]):not([data-view="path"]) main,
-  body.margin-open:not([data-view="read"]):not([data-view="path"]) .topbar { margin-left: auto; }
-  body.margin-open:not([data-view="read"]):not([data-view="path"]) .topbar { margin-left: 0; }
+  body.margin-open:not([data-view="read"]):not([data-view="path"]) .topbar { margin-right: auto; }
+  body.margin-open:not([data-view="read"]):not([data-view="path"]) .topbar { margin-right: 0; }
 }
 
 /* iPad: the page fills the screen beside the menu, with just a slim edge. */
@@ -4218,66 +4214,63 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .continue-btn[data-study] { background: var(--st); color: #fff; }
 @container (max-width: 345px) { #pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) auto; } #pathView#pathView .ps-row[data-study] .bar { display: none; } }
 
-/* ---------- Reference & resources: a pull-out panel (v426) ---------- */
-/* Under the text (phones, upright iPads): Hide and Show in its heading. */
-body.ref-folded #view-read > #studyNotes > :not(.ref-head) { display: none; }
-body.ref-folded #view-read > #studyNotes > .ref-head { margin-bottom: 0; }
-body.ref-folded #view-read > #studyNotes > .ref-head > div { flex-basis: 0; }
-body.ref-folded #view-read > #studyNotes { padding-bottom: 14px; }
-body.ref-folded #view-read .ref-print, body.ref-folded #view-read .ref-head p { display: none; }
-.ref-fold { min-height: 44px; white-space: nowrap; }
+/* ---------- Pull-out tabs on the right edge: Reference & Resources, and My Bible (v427) ---------- */
 /* The tabs themselves: a slim handle on the panel when it's out, a named tab when it's away. */
-.pull-out { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 28px; min-height: 132px; padding: 12px 0;
+.pull-out { position: relative; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 28px; min-height: 132px; padding: 12px 0;
   border: 2px solid var(--box, var(--accent)); background: var(--accent); color: var(--surface); font: inherit; font-weight: 700; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .pull-out:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-.pull-out.from-left { border-left: 0; border-radius: 0 14px 14px 0; }
-.pull-out.from-right { border-right: 0; border-radius: 14px 0 0 14px; }
-.pull-out:not(.is-out) { width: 44px; min-height: 250px; }
+.pull-out { border-right: 0; border-radius: 14px 0 0 14px; }
+.pull-out:not(.is-out) { width: 44px; }
+#refTab, #refEdge { min-height: 250px; }
 .po-arrow::before { content: "›"; font-size: 1.7rem; line-height: 1; }
-.from-left.is-out .po-arrow::before, .from-right:not(.is-out) .po-arrow::before { content: "‹"; }
+.pull-out:not(.is-out) .po-arrow::before { content: "‹"; }
 .po-words { writing-mode: vertical-rl; font-size: .95rem; letter-spacing: .02em; white-space: nowrap; }
-.pull-out.is-out .po-words { display: none; }
-/* Phones: slim named tabs in the page's side borders, so they never cover the Bible text. */
+.pull-out.is-out .po-words { visibility: hidden; } /* it keeps its height, so the tabs never jump */
+/* One above the other on the right edge. Phones: slim, in the page's side border, so they never cover the Bible text. */
+.pull-tabs { position: fixed; z-index: 5; right: env(safe-area-inset-right); top: max(114px + env(safe-area-inset-top), min(30dvh, 100dvh - var(--tabbar-total) - 424px)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.pull-tabs > * { pointer-events: auto; }
 :where(body:not(.hide-pathmargin):is([data-view="read"], [data-view="path"])) #booksTab,
-:where(body[data-view="read"]:not(.ref-side):not(.plain-reading)) #refEdge { display: flex; position: fixed; z-index: 5; top: 30dvh; }
-#booksTab { left: env(safe-area-inset-left); } #refEdge { right: env(safe-area-inset-right); }
+:where(body[data-view="read"]:not(.plain-reading)) #refEdge { display: flex; }
+body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is the real one: this only holds its place */
 @media not ((min-width: 700px) and (min-height: 500px)) {
-  .pull-out:not(.is-out) { width: 25px; min-height: 0; padding: 8px 0 10px; gap: 4px; border-width: 1px; border-color: var(--gold, var(--line)); background: var(--surface); color: var(--text); } /* light, to stand out on the dark border */
-  .pull-out:not(.is-out)::after { content: ""; position: absolute; inset: 0; } /* a wider spot for a finger, still short of the words */
-  .from-left:not(.is-out)::after { right: -17px; } .from-right:not(.is-out)::after { left: -17px; }
-  .pull-out:not(.is-out) .po-words { font-size: .8rem; }
-  .pull-out:not(.is-out) .po-arrow::before { font-size: 1.3rem; }
+  #refTab, #refEdge, #booksTab { min-height: 0; padding: 8px 0 10px; gap: 4px; }
+  .pull-out:not(.is-out) { width: 25px; border-width: 1px; border-color: var(--gold, var(--line)); background: var(--surface); color: var(--text); } /* light, to stand out on the dark border */
+  .pull-out:not(.is-out)::after { content: ""; position: absolute; inset: 0 0 0 -17px; } /* a wider spot for a finger, still short of the words */
+  .pull-out .po-words { font-size: .8rem; }
+  .pull-out .po-arrow::before { font-size: 1.3rem; }
   .margin, .margin-scrim { bottom: var(--tabbar-total); }
   .margin { width: min(320px, 100vw - 44px); }
 }
-body #booksTab.is-out { z-index: 15; left: min(320px, 100vw - 44px); }
-body #refEdge.is-out { z-index: 15; right: min(440px, 100vw - 44px); }
+@media (max-height: 430px) { /* phones held sideways */
+  .pull-tabs { gap: 4px; top: calc(64px + env(safe-area-inset-top)); }
+  #refTab, #refEdge, #booksTab { padding: 6px 0; }
+  .pull-out .po-words { font-size: .7rem; letter-spacing: 0; }
+  .pull-out:not(.is-out) .po-arrow { display: none; }
+}
+/* While a panel is out, both tabs ride on its edge, so one tap swaps to the other. */
+body.margin-open:is([data-view="read"], [data-view="path"]) .pull-tabs { z-index: 15; right: min(320px, 100vw - 44px); }
+body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 .ref-drawer { position: fixed; z-index: 15; top: 0; right: 0; bottom: 0; width: min(440px, 100vw - 44px); background: var(--surface); color: var(--text); overflow-y: auto; overscroll-behavior: contain; box-shadow: -8px 0 30px rgb(0 0 0 / .25); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) 0; animation: refOut .22s ease-out; }
 .ref-drawer[hidden], .ref-scrim[hidden] { display: none; }
 .ref-drawer > #studyNotes { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
-.ref-drawer .ref-fold { display: none; }
 @media not ((min-width: 700px) and (min-height: 500px)) { .ref-drawer { bottom: var(--tabbar-total); } }
 @media (min-width: 1000px) { .ref-scrim:not([hidden]) { display: block; } }
 @media (prefers-reduced-motion: reduce) { .ref-drawer { animation: none; } }
-/* The book list, on iPads and computers: its tab sits beside the side menu. */
+/* iPads and computers: the tabs start just under the top bar, in a strip kept clear for them. */
 @media (min-width: 700px) and (min-height: 500px) {
-  #booksTab { z-index: 7; top: calc(104px + env(safe-area-inset-top)); left: calc(var(--rail-w) + env(safe-area-inset-left)); }
-  #refEdge { top: calc(104px + env(safe-area-inset-top)); }
-  body #booksTab.is-out { z-index: 15; left: calc(var(--rail-w) + env(safe-area-inset-left) + 320px); }
-  body:not(.hide-pathmargin) :is(#view-read, #view-path).view { padding-left: 40px; }
+  .pull-tabs { top: calc(104px + env(safe-area-inset-top)); }
+  :is(#view-read, #view-path).view { padding-right: 40px; }
 }
-@media (min-width: 1000px) and (min-height: 500px) { body #booksTab.is-out { z-index: 7; left: calc(var(--rail-w) + env(safe-area-inset-left) + 300px); } }
-@media (min-width: 700px) and (min-height: 500px) { @container (max-width: 959.98px) { #view-read.view { padding-right: 40px; } } }
-/* Reference & resources beside the text. */
+@media (min-width: 1000px) and (min-height: 500px) { body.margin-open:is([data-view="read"], [data-view="path"]) .pull-tabs { z-index: 7; right: 300px; } }
+/* Reference & Resources beside the text. */
 @container (min-width: 960px) {
   body:not(.plain-reading) #view-read:not([hidden]) { column-gap: 38px; }
   body:not(.plain-reading) #view-read > #refTab { display: flex; grid-column: 2; grid-row: 1 / span 30; justify-self: start; position: sticky; z-index: 3; top: calc(104px + env(safe-area-inset-top)); margin: 14px 0 0 -28px; }
-  .ref-fold { display: none; }
   body:not(.ref-folded) #view-read > #studyNotes { animation: refOut .22s ease-out; }
   /* Put away: the tab stays on the edge of the page, and the Bible text takes the room. */
   body.ref-folded #view-read:not([hidden]), html[data-page-width] body.ref-folded #view-read:not([hidden]), body.ref-folded:not(.plain-reading) #view-read:not([hidden]) { grid-template-columns: minmax(0, 1fr) 10px; column-gap: 10px; }
   body.ref-folded #view-read > #studyNotes { display: none; }
-  body.ref-folded:not(.plain-reading) #view-read > #refTab { justify-self: end; margin: 14px calc(-40px - env(safe-area-inset-right)) 0 0; }
+  body.ref-folded:not(.plain-reading) #view-read > #refTab { justify-self: end; margin: 14px calc(-52px - env(safe-area-inset-right)) 0 0; }
   body:not(.ref-folded):not(.plain-reading) #view-read .reader { --col: 60cqi; }
 }
 /* The words grow with the space they fill, up to almost half again as large, so wide lines stay easy to follow. */
@@ -4290,4 +4283,4 @@ body #refEdge.is-out { z-index: 15; right: min(440px, 100vw - 44px); }
 @media (max-width: 430px) { .listen-bar.is-folded { gap: 6px; padding: 8px; } .listen-bar.is-folded .listen-play { padding-left: 10px; padding-right: 12px; gap: 6px; font-size: .92rem; white-space: nowrap; } .listen-bar.is-folded .listen-more { padding: 8px 9px; white-space: nowrap; } .text-btns { gap: 4px; } .text-btns button { min-width: 36px; padding: 0 4px; } }
 @keyframes refOut { from { translate: 40px 0; opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { #view-read > #studyNotes { animation: none !important; } }
-@media print { .pull-out, .ref-fold { display: none !important; } }
+@media print { .pull-tabs, .pull-out { display: none !important; } }

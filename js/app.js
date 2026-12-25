@@ -706,7 +706,7 @@ function applyVerseMarks(book, chapter) {
 // A 📝 note above the passage when you've written about it: tap to see those notes.
 function showMyNotesHere(book, chapter) {
   let chip = $("#myNotesHere");
-  if (!chip) { chip = Object.assign(document.createElement("button"), { type: "button", id: "myNotesHere", className: "my-notes-here" }); $("#visitLine")?.after(chip); chip.addEventListener("click", () => { const { book: b, chapter: c } = store.get("last"); foldRef(false); notesTab = "mine"; renderNotes(b, c); $("#studyNotes")?.scrollIntoView({ block: "start", behavior: "smooth" }); }); }
+  if (!chip) { chip = Object.assign(document.createElement("button"), { type: "button", id: "myNotesHere", className: "my-notes-here" }); $("#visitLine")?.after(chip); chip.addEventListener("click", () => { const { book: b, chapter: c } = store.get("last"); showRef(); notesTab = "mine"; renderNotes(b, c); $("#studyNotes")?.scrollIntoView({ block: "start", behavior: "smooth" }); }); }
   const key = `${book}.${chapter}`;
   const n = store.allEntries().filter((e) => e.ref === key || (e.quotes || []).some((q) => String(q.ref).startsWith(`${key}.`)) || scanRefs(`${e.passage || ""} ${e.text || ""}`).some((r) => r.book === book && r.chapter === chapter)).length;
   chip.hidden = !n;
@@ -763,7 +763,7 @@ function updateFollow() {
     <div class="fl-body"${followOpen ? "" : " hidden"}><p>${esc(it.text)}</p><div class="fl-acts"><button type="button" class="small" data-fl="all">All verse notes</button><button type="button" class="small" data-fl="note">Add to my notes</button><button type="button" class="small quiet-link" data-fl="off">Hide these</button></div></div>`;
   follow.querySelector(".fl-bar").addEventListener("click", () => { followOpen = !followOpen; followKey = ""; updateFollow(); });
   follow.querySelectorAll("[data-fl]").forEach((b) => b.addEventListener("click", () => {
-    if (b.dataset.fl === "all") { foldRef(false); notesTab = "verses"; renderNotes(book, chapter); $("#refPanel")?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    if (b.dataset.fl === "all") { showRef(); notesTab = "verses"; renderNotes(book, chapter); $("#refPanel")?.scrollIntoView({ block: "start", behavior: "smooth" }); }
     if (b.dataset.fl === "note") openVerseSheet(it.start);
     if (b.dataset.fl === "off") { store.set("followNotes", false); follow.hidden = true; mascotSay("Okay. Turn follow-along notes back on in Settings."); }
   }));
@@ -809,7 +809,7 @@ function openVerseSheet(v) {
   verseSheet.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", async () => {
     const act = b.dataset.act;
     if (act === "bookmark") { store.setVerseMark(book, chapter, v, { bookmark: !m.bookmark }); applyVerseMarks(book, chapter); verseSheet.close(); }
-    else if (act === "notes") { verseSheet.close(); notesTab = "verses"; renderNotes(book, chapter); $("#refPanel")?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    else if (act === "notes") { verseSheet.close(); showRef(); notesTab = "verses"; renderNotes(book, chapter); $("#refPanel")?.scrollIntoView({ block: "start", behavior: "smooth" }); }
     else if (act === "note") {
       const quote = { ref: `${book}.${chapter}.${v}`, text, ver };
       // Writing church notes (or any entry) right now? Offer to add it there.
@@ -821,7 +821,7 @@ function openVerseSheet(v) {
         if (!$("#chapterEntryHost")) { showView("notes"); openEntry({ kind: "note", ref: `${book}.${chapter}`, addQuote: quote }, $("#notesEditor")); return; }
         if (where === "open") { openEntry({ id: open.id, kind: open.kind, ref: open.ref, addQuote: quote }, entryHost); return; }
         if (where === "church") { showView("journal"); setTimeout(() => openEntry({ id: today.id, addQuote: quote }), 150); return; }
-        foldRef(false); notesTab = "mine"; renderNotes(book, chapter);
+        showRef(); notesTab = "mine"; renderNotes(book, chapter);
         $("#refPanel")?.scrollIntoView({ block: "start", behavior: "smooth" });
         openEntry({ kind: "note", ref: `${book}.${chapter}`, addQuote: quote }, $("#chapterEntryHost"));
       };
@@ -1276,10 +1276,10 @@ function describeRun(chs) {
   return groups.map((g) => `${BOOK_BY_ID[g.book].name} ${g.from}${g.to > g.from ? `–${g.to}` : ""}`).join(", ");
 }
 
-/* ---------- Pull-out tabs: the book list on the left, Reference & resources on the right ---------- */
-// Click a tab, or drag it like a real one. pull is the direction that brings its panel out.
-function pullTab(id, words, pull, isOut, setOut) {
-  const el = Object.assign(document.createElement("button"), { type: "button", id, className: `pull-out ${pull > 0 ? "from-left" : "from-right"}`, innerHTML: `<span class="po-arrow" aria-hidden="true"></span><span class="po-words">${words}</span>` });
+/* ---------- Pull-out tabs on the right edge: Reference & Resources, and My Bible under it ---------- */
+// Click a tab, or drag it like a real one: to the left brings its panel out.
+function pullTab(id, words, isOut, setOut) {
+  const el = Object.assign(document.createElement("button"), { type: "button", id, className: "pull-out", innerHTML: `<span class="po-arrow" aria-hidden="true"></span><span class="po-words">${words}</span>` });
   let from = null, dragged = false;
   el.addEventListener("pointerdown", (e) => { from = e.clientX; dragged = false; el.setPointerCapture?.(e.pointerId); });
   el.addEventListener("pointercancel", () => { from = null; });
@@ -1289,7 +1289,7 @@ function pullTab(id, words, pull, isOut, setOut) {
     if (Math.abs(dx) < 24) return; // a tap: the click does it
     dragged = true;
     setTimeout(() => { dragged = false; }, 50);
-    setOut(dx * pull > 0);
+    setOut(dx < 0);
   });
   el.addEventListener("click", () => { if (!dragged) setOut(!isOut()); });
   return el;
@@ -1310,9 +1310,12 @@ function keepingVerse(change) {
 }
 
 /* ---------- Learning path margin ---------- */
-const booksTab = pullTab("booksTab", "", 1, () => !$("#margin").hidden, (out) => { if (out === $("#margin").hidden) keepingVerse(() => setMargin(out)); });
-$("#margin").after(booksTab);
-const syncBooksTab = () => nameTab(booksTab, !$("#margin").hidden, PATH_BY_ID[store.get("activePath")]?.name || "Books of the Bible");
+const booksTab = pullTab("booksTab", "", () => !$("#margin").hidden, (out) => { if (out === $("#margin").hidden) keepingVerse(() => setMargin(out)); });
+// Both tabs sit here, one under the other, and ride on the edge of whichever panel is out.
+const pullTabs = Object.assign(document.createElement("div"), { id: "pullTabs", className: "pull-tabs" });
+pullTabs.append(booksTab);
+$("#margin").after(pullTabs);
+const syncBooksTab = () => nameTab(booksTab, !$("#margin").hidden, "My Bible");
 function setMargin(open) {
   if (open) setRefDrawer(false); // one at a time on small screens
   store.set("margin", open);
@@ -1859,7 +1862,8 @@ function buddyOutLoud(text) {
 // He keeps to himself until someone taps him. Hellos, check-ins, tricks and holiday surprises
 // are for people who turn on "says hi now and then".
 function buddyChatty() { return (store.get("show") || {}).buddyvisits === true; }
-const buddy = createBuddy({ onTap: openBuddyChat, defaultSide: () => ($("#mascot") && !$("#mascot").hidden ? "left" : "right"), sayOutLoud: (t) => buddyOutLoud(t), sleepy: () => (store.get("show") || {}).buddysleepy === true, chatty: buddyChatty, userName: () => store.get("name") || "", userBirthday: () => store.get("birthday") || "" });
+// On short screens (a closed iPhone Duo, a phone held sideways) the pull-out tabs need the right side.
+const buddy = createBuddy({ onTap: openBuddyChat, defaultSide: () => (($("#mascot") && !$("#mascot").hidden) || window.innerHeight < 620 ? "left" : "right"), sayOutLoud: (t) => buddyOutLoud(t), sleepy: () => (store.get("show") || {}).buddysleepy === true, chatty: buddyChatty, userName: () => store.get("name") || "", userBirthday: () => store.get("birthday") || "" });
 // Scholarly things (Strong's, Greek and Hebrew, the scholars, sources): on go his nerd glasses,
 // now and then, never more than once every couple of minutes.
 let nerdAt = 0;
@@ -2999,7 +3003,7 @@ function renderJournalList(justSaved = null) {
   el.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => showDiaryDay(b.dataset.day)));
   el.querySelectorAll("[data-jf]").forEach((b) => b.addEventListener("click", () => { journalFilter = b.dataset.jf; renderJournalList(); }));
   el.querySelectorAll("[data-key]").forEach((b) => b.addEventListener("click", () => {
-    const r = keyRef(b.dataset.key); goPassage(r.book, r.chapter); $("#journalBox").open = true; if (notesTab === "mine") foldRef(false);
+    const r = keyRef(b.dataset.key); goPassage(r.book, r.chapter); $("#journalBox").open = true; if (notesTab === "mine") showRef();
   }));
   if (lockRow) el.prepend(lockRow);
 }
@@ -3829,7 +3833,7 @@ const FEATURES = [
   { id: "buddyvisits", label: "Study buddy says hi now and then", hint: "Off unless you turn it on. He waves, does little tricks, and asks if you're wondering anything, a few times a day at most", off: true },
   { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the Animated look" },
   { id: "vines", label: "Olive branches on the edges", hint: "The branches down both sides" },
-  { id: "pathmargin", label: "Learning path button", hint: "The ☰ button for the path list" },
+  { id: "pathmargin", label: "My Bible tab", hint: "The pull-out list of Bible books and what you've read, and its ☰ button" },
   { id: "visits", label: "My visits to a chapter", hint: "How often and when you've opened each chapter, under the chapter title" },
 ];
 // [value, name, short description, swatch colors]. The saved values "masculine" and "animated"
@@ -4394,6 +4398,7 @@ function openTabAt({ book, chapter, v }) {
   return opened;
 }
 async function openPassageTab(book, chapter, verse = 0) {
+  setRefDrawer(false);
   savePlace();
   const x = addTab(book, chapter, verse);
   await openTabAt(verse ? { book, chapter, v: 1 } : x);
@@ -4489,14 +4494,14 @@ function goDeeper(n, skip, sheets = []) {
   const links = sheets.map((k) => `<button type="button" class="big-link" data-sheet-go="${k}">${SHEET_LINKS[k][0]} ${esc(SHEET_LINKS[k][1])} ›</button>`).join("");
   const opts = [["verses", "📖", "Verse by verse"], ["words", "✍️", "Key words in the Hebrew or Greek"], ["views", "🎓", "Scholars and views"], ["strongs", "א", "Strong's concordance"], ["sources", "📚", "Sources"]]
     .filter(([id]) => id !== skip && (id === "strongs" || (id === "sources" ? Object.keys(n?.sources || {}).length : id === "words" ? n?.sections.some((x) => x.lang) : n?.sections.some((x) => x.id === id))));
-  return (links ? `<div class="ss-links">${links}</div>` : "") + (opts.length ? `<div class="ss-deeper"><h3>Want to go deeper?</h3><p class="muted small-print">These are below the Bible text too.</p>${opts.map(([id, ic, l]) => `<button type="button" class="small" data-deeper="${id}">${ic} ${esc(l)}</button>`).join(" ")}</div>` : "");
+  return (links ? `<div class="ss-links">${links}</div>` : "") + (opts.length ? `<div class="ss-deeper"><h3>Want to go deeper?</h3><p class="muted small-print">These are in the Reference &amp; Resources tab too.</p>${opts.map(([id, ic, l]) => `<button type="button" class="small" data-deeper="${id}">${ic} ${esc(l)}</button>`).join(" ")}</div>` : "");
 }
 function wireDeeper(body) {
   body.querySelectorAll("[data-sheet-go]").forEach((b) => b.addEventListener("click", () => openStudySheet(b.dataset.sheetGo)));
   body.querySelectorAll("[data-deeper]").forEach((b) => b.addEventListener("click", () => {
     studySheet.close();
     const { book, chapter } = store.get("last");
-    foldRef(false);
+    showRef();
     notesTab = b.dataset.deeper; renderNotes(book, chapter);
     $("#studyNotes")?.scrollIntoView({ block: "start", behavior: "smooth" });
   }));
@@ -4767,7 +4772,7 @@ function wireOpenIn(el) {
   });
 }
 
-// The Reference section under the Scripture: square tiles to pick from (no skinny tabs),
+// The Reference section: square tiles to pick from (no skinny tabs),
 // and the one picked opens underneath. "My notes" brings this chapter's journal in here too.
 const REF_TILES = {
   verses: ["📖", "Verse by verse"], strongs: ["א", "Strong's concordance"], map: ["🗺️", "Map"],
@@ -4775,21 +4780,22 @@ const REF_TILES = {
   views: ["🎓", "Scholars and views"], xref: ["🔗", "Cross-references"], where: ["🧭", "When and where"], search: ["🔍", "Find a verse"],
   sources: ["📚", "Sources"], mine: ["📝", "My notes"],
 };
-// Reference & resources is a pull-out panel. Beside the text (wide screens) a tab on its edge
-// pushes it away, giving the Bible text the room, and pulls it back out. Under the text (phones)
-// its heading folds it. It stays how it was left.
-const refTab = pullTab("refTab", "Reference &amp; resources", -1, () => !store.get("refFolded"), (out) => foldRef(!out));
+// Reference & Resources is a pull-out panel, never under the Bible text. Beside the text (wide
+// screens) a tab on its edge pushes it away, giving the text the room, and pulls it back out. It
+// stays how it was left.
+const refTab = pullTab("refTab", "Reference &amp; Resources", () => !store.get("refFolded"), (out) => foldRef(!out));
 $("#studyNotes").before(refTab);
 // Small screens (phones, upright iPads): there's no room beside the text, so a tab on the right
-// edge slides the panel over the page and back, without leaving the verse. It sits outside the
-// page while it's out, and goes back under the text when it's away.
+// edge slides the panel over the page and back, without leaving the verse.
 const refDrawer = Object.assign(document.createElement("aside"), { id: "refDrawer", className: "ref-drawer", hidden: true });
-refDrawer.setAttribute("aria-label", "Reference and resources");
-const refEdge = pullTab("refEdge", "", -1, () => !refDrawer.hidden, (out) => setRefDrawer(out));
+refDrawer.setAttribute("aria-label", "Reference and Resources");
+const refEdge = pullTab("refEdge", "", () => !refDrawer.hidden, (out) => setRefDrawer(out));
 const refScrim = Object.assign(document.createElement("div"), { className: "margin-scrim ref-scrim", hidden: true });
 refScrim.addEventListener("click", () => setRefDrawer(false));
-document.body.append(refScrim, refDrawer, refEdge);
-nameTab(refEdge, false, "Reference & resources");
+document.body.append(refScrim, refDrawer);
+pullTabs.prepend(refEdge);
+refDrawer.append($("#studyNotes"));
+nameTab(refEdge, false, "Reference & Resources");
 let drawerFrom = 0;
 function setRefDrawer(out) {
   if (out !== refDrawer.hidden) return;
@@ -4801,14 +4807,14 @@ function setRefDrawer(out) {
     }
     setBarsAway(false);
     drawerFrom = window.scrollY;
-    refDrawer.append($("#studyNotes"));
-  } else refTab.after($("#studyNotes"));
+  }
   refDrawer.hidden = refScrim.hidden = !out;
-  nameTab(refEdge, out, "Reference & resources");
+  document.body.classList.toggle("ref-drawer-out", out);
+  nameTab(refEdge, out, "Reference & Resources");
   if (!out && !$("#view-read").hidden) { window.scrollTo(0, drawerFrom); lastY = window.scrollY; }
 }
 // Going to a verse or a passage from the panel: put it away first, so the text can be seen.
-refDrawer.addEventListener("click", (e) => { if (e.target.closest("[data-verse], [data-go]")) setRefDrawer(false); }, true);
+refDrawer.addEventListener("click", (e) => { if (e.target.closest("[data-verse], [data-go], [data-ch], .sc-v, .sc-ref, [data-ask]")) setRefDrawer(false); }, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setRefDrawer(false); });
 // Is there room beside the text? (The page's own width decides, as in styles.css.)
 function checkRefSide() {
@@ -4816,21 +4822,22 @@ function checkRefSide() {
   const side = getComputedStyle($("#view-read")).display === "grid";
   document.body.classList.toggle("ref-side", side);
   if (side) setRefDrawer(false);
+  const notes = $("#studyNotes");
+  if (side !== (notes.parentElement !== refDrawer)) { if (side) refTab.after(notes); else refDrawer.append(notes); }
   return side;
 }
 new ResizeObserver(checkRefSide).observe($("#view-read"));
 function syncRefFold() {
   const folded = Boolean(store.get("refFolded"));
   document.body.classList.toggle("ref-folded", folded);
-  nameTab(refTab, !folded, "Reference & resources");
-  const b = $("#refFold");
-  if (b) { b.textContent = folded ? "Show ▾" : "Hide ▴"; b.setAttribute("aria-expanded", String(!folded)); }
+  nameTab(refTab, !folded, "Reference & Resources");
 }
 function foldRef(folded) {
   if (Boolean(store.get("refFolded")) === folded) return;
   keepingVerse(() => { store.set("refFolded", folded); syncRefFold(); });
 }
-$("#studyNotes").addEventListener("click", (e) => { if (e.target.closest("#refFold")) foldRef(!store.get("refFolded")); });
+// Bring it out, wherever it lives on this screen (a link or a button somewhere else leads into it).
+function showRef() { if (checkRefSide()) foldRef(false); else setRefDrawer(true); }
 function journalHome() {
   // Put the chapter journal back in its own box before the Reference section is redrawn.
   const ji = $("#journalInner"), jb = $("#journalBox");
@@ -4843,11 +4850,11 @@ function myNotesCount(book, chapter) {
   return store.allEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length + (old && JOURNAL_BOXES.some((b) => (old[b.field] || "").trim()) ? 1 : 0);
 }
 function refTilesHtml(tiles, subs = {}) {
-  return `<div class="ref-tiles" role="tablist" aria-label="Reference and resources">${tiles.map((id) => `<button class="ref-tile" role="tab" data-tab="${id}" aria-selected="${id === notesTab}">
+  return `<div class="ref-tiles" role="tablist" aria-label="Reference and Resources">${tiles.map((id) => `<button class="ref-tile" role="tab" data-tab="${id}" aria-selected="${id === notesTab}">
     <span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</button>`).join("")}</div>`;
 }
 function refHead(book, chapter) {
-  return `<div class="ref-head"><span class="ref-icon" aria-hidden="true">📚</span><div><h2>Reference &amp; resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}. Tap a square to open it.</p></div><button type="button" class="small ref-print" data-print-notes>🖨 Print</button><button type="button" class="small ref-fold" id="refFold" aria-controls="studyNotes"></button></div>`;
+  return `<div class="ref-head"><span class="ref-icon" aria-hidden="true">📚</span><div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}. Tap a square to open it.</p></div><button type="button" class="small ref-print" data-print-notes>🖨 Print</button></div>`;
 }
 function wireRef(el, book, chapter) {
   syncRefFold();
@@ -6013,7 +6020,7 @@ const TOUR = [
   { view: "home", at: ".tabbar", icon: "🧭", title: "Getting around", text: "These buttons at the bottom take you anywhere. Home brings you back to the start." },
   { view: "path", at: ".path-cards.four, .path-switch", icon: "📖", title: "Your studies", text: "Traditional Study reads straight through, Genesis to Revelation. The other three go through the whole Bible a different way. Each keeps your place." },
   { view: "read", at: "#reader", icon: "👆", title: "Read and tap", text: "Here's the Bible text. Tap any word to see what it means, with the Hebrew or Greek behind it." },
-  { view: "read", at: "#studyNotes", before: () => foldRef(false), icon: "🔎", title: "Study notes", text: "Below each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible." },
+  { view: "read", get at() { return checkRefSide() ? "#refTab" : "#refEdge"; }, icon: "🔎", title: "Reference & Resources", text: "Pull out this tab for study helps on each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible." },
   { view: "read", at: "#partnerBox", icon: TALK_ICON, title: "Ask anything", text: "Your Bible helper answers questions about any chapter, right here. Or tap the little stick-figure friend on the side." },
   { view: "home", at: "#helpBtn", icon: "❓", title: "Help any time", text: "Not sure about something? Tap ❓ at the top of any screen for help with that screen, or to take this tour again." },
 ];
@@ -6166,7 +6173,7 @@ function revealSetting(el) {
 }
 const HELP = {
   home: ["Home", ["Read the Bible opens the book tiles: tap a book, then a chapter.", "The verse of the day is new each day. Tap \"Choose what shows\" to add a psalm and proverb, a question or a prayer.", "Tap Read in the menu to go back to where you left off.", "Bible study in the menu has the four studies. Journal, Notes and Games are there too.", "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu."]],
-  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "The tab on the left edge pulls out the book list, and the one on the right pulls out Reference & resources. Tap a tab again to put it away and have more room to read.", "Reference & resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
+  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "Two tabs on the right edge pull out: Reference & Resources, and My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab again to put it away and have more room to read.", "Reference & Resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
   books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
   path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies at the top any time. Each one keeps its own place."]],
   settings: ["Settings", ["The User guide at the top explains every part of the app, and can be printed.", "Settings is sorted into groups. Tap a group to open it; Help and guide is first.", "Account: change your password or sign out.", "Journal passcode: leave your journal open, or lock it with a passcode.", "Reading: bigger words, bigger buttons, high contrast, tap-a-word, and how the Bible helper answers.", "Look: change the colors and pictures."]],
