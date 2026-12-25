@@ -58,6 +58,12 @@ try {
   await page.click("#proofGo"); await page.waitForTimeout(700);
   check("the app password opens Pick a new passcode", /Pick a new passcode/.test(await text(".proof-sheet")), await text(".proof-sheet"));
   await shot("new-passcode");
+  const lockWas = (await saved()).journalLock;
+  await page.click(".proof-sheet .dlg-x"); await page.waitForTimeout(200);
+  check("✕ closes it there too, and the old passcode stays", !(await page.$(".proof-sheet[open]")) && (await saved()).journalLock === lockWas && Boolean(await page.$("#journalList .keypad")));
+  await page.click("#journalList .kp-forgot"); await page.waitForTimeout(200);
+  check("the first step has an ✕ as well", await page.isVisible(".proof-sheet .dlg-x"));
+  await page.fill("#proofPw", "olive-tree-7"); await page.click("#proofGo"); await page.waitForTimeout(700);
   await page.fill("#newCode", "12"); await page.click("#newCodeForm button");
   check("a short passcode is caught", /4 to 8 numbers/.test(await text("#newCodeMsg")));
   await page.fill("#newCode", "7777"); await page.click("#newCodeForm button"); await page.waitForTimeout(400);
