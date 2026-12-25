@@ -202,7 +202,7 @@
       <div data-seg-panel="favorites" hidden><div id="verseMarksList"></div><div id="favList"></div></div>
       <div data-seg-panel="journal" hidden>
         <div id="diaryToday"></div>
-        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="prayer">prayers</option><option value="day">my days</option><option value="gratitude">thankful for</option><option value="bible">Bible thoughts</option><option value="church">church notes</option></select></label><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
+        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
         <label class="notes-find journal-find"><span class="sr-only">Search my journal</span><input id="journalSearch" type="search" placeholder="🔍 Search my journal" autocomplete="off"></label>
         <div id="journalList"></div>
       </div>
@@ -220,7 +220,6 @@
         <p class="np-plus" aria-hidden="true"><span>＋ Add a note</span></p>
         <div class="np-kinds notes-new" role="group" aria-label="Add a note">
           <button type="button" class="np-kind" data-new-note="note"><span aria-hidden="true">📝</span> My notes</button>
-          <button type="button" class="np-kind" data-new-note="church"><span aria-hidden="true">⛪</span> Church</button>
           <button type="button" class="np-kind" data-new-note="class"><span aria-hidden="true">🏫</span> Bible class</button>
           <button type="button" class="np-kind" data-new-note="study"><span aria-hidden="true">🧭</span> Study path</button>
         </div>
@@ -295,12 +294,15 @@
       <div class="card" id="lockCard">
         <h2>Journal passcode</h2>
         <p class="small-print lock-status" id="lockStatus" role="status"></p>
+        <button type="button" class="small" id="lockChange" hidden>See, change or remove passcode</button>
+        <div id="lockFields">
         <label class="field"><span id="lockLabel">New passcode</span>
           <span class="key-row"><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" placeholder="4 to 8 digits" maxlength="8"><button type="button" class="small" id="lockShow" aria-pressed="false">Show</button></span>
         </label>
         <div class="row">
           <button class="small" id="lockSet">Save passcode</button>
           <button class="small" id="lockClear">Remove passcode</button>
+        </div>
         </div>
         <p class="muted small-print">The passcode hides your journal on screen. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
       </div>

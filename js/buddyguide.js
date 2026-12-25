@@ -13,6 +13,7 @@ export const APP_GUIDE = [
   { keys: /read (it )?(aloud|out loud)|listen|hear (it|the bible|the chapter)|audio/, say: "On any chapter, tap the ▶ Read aloud button near the top. The part being read lights up as it goes.", go: ["read", "#playBtn"], label: "Show me" },
   { keys: /reading speed|read (faster|slower)|voice|talks? too (fast|slow)/, say: "Reader voice and reading speed are in Settings, under Modes.", go: ["settings", "#voiceRate"], label: "Show me" },
   { keys: /version|translation|\bnasb\b|\bkjv\b|\bniv\b|\besv\b|\bnkjv\b|\bcsb\b/, say: "Tap the version button at the top of any chapter to switch. To change your everyday version, it's in Settings, under You.", go: ["settings", "#myVersion"], label: "Show me" },
+  { keys: /(forg[oe]t|lost|reset|can't remember|don't remember).*passcode|passcode.*(forg[oe]t|lost|reset)/, say: "No problem! Open your Journal and tap Forgot passcode? under the number pad. Type the password you sign in with, then pick a new passcode. Nothing in your journal is lost.", go: ["journal", null], label: "Open my journal" },
   { keys: /passcode|lock (my )?journal|journal (lock|password|private)|keep (my )?journal private/, say: "You can lock your journal with a passcode in Settings, under Journal passcode. Notes are never locked.", go: ["settings", "#lockCard"], label: "Show me" },
   { keys: /journal|reflection|diary|prayer list/, say: "✎ Journal is for your own reflections and prayers. It's in the menu, and you can lock it.", go: ["journal", null], label: "Open my journal" },
   { keys: /verse card|callout|call out|quote a verse|paste a verse|copy (a |the )?(verse|scripture)/, say: "In your notes, paste a verse or tap Quote a verse, and it becomes a verse card. Then add your thoughts in a callout box if you like.", go: ["notes", null], label: "Open my notes" },
@@ -35,7 +36,7 @@ export const APP_GUIDE = [
 ];
 
 // Only questions about the app itself (not "where is Bethlehem?").
-const APP_Q = /\b(where|how (do|can|to|would)|can i|can you|could i|is there|i want to|i'd like to|help me|how come|turn (on|off)|change|make|find|show me|open|set up|use)\b/i;
+const APP_Q = /\b(where|how (do|can|to|would)|can i|can you|could i|is there|i want to|i'd like to|help me|how come|turn (on|off)|change|make|find|show me|open|set up|use|passcode)\b/i;
 const NOT_APP = /\b(bethlehem|jerusalem|egypt|israel|jesus|god|lord|moses|paul|david|abraham|heaven|sin|baptism|church|verse mean|bible say)\b/i;
 
 export function guideAnswer(q) {
