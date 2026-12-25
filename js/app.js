@@ -111,6 +111,7 @@ function loadPlanVersionsOnce() {
 let segment = "progress";
 function showView(name) {
   savePlace();
+  setRefDrawer(false);
   setBarsAway(false);
   // The Journal button opens straight onto the journal, without the rest of My reading above it.
   if (name === "journal") { segment = "journal"; showView("books"); markNav("journal"); document.body.classList.add("journal-only"); $("#topTitle").textContent = "Journal"; return; }
@@ -1237,21 +1238,59 @@ function describeRun(chs) {
   return groups.map((g) => `${BOOK_BY_ID[g.book].name} ${g.from}${g.to > g.from ? `–${g.to}` : ""}`).join(", ");
 }
 
+/* ---------- Pull-out tabs: the book list on the left, Reference & resources on the right ---------- */
+// Click a tab, or drag it like a real one. pull is the direction that brings its panel out.
+function pullTab(id, words, pull, isOut, setOut) {
+  const el = Object.assign(document.createElement("button"), { type: "button", id, className: `pull-out ${pull > 0 ? "from-left" : "from-right"}`, innerHTML: `<span class="po-arrow" aria-hidden="true"></span><span class="po-words">${words}</span>` });
+  let from = null, dragged = false;
+  el.addEventListener("pointerdown", (e) => { from = e.clientX; dragged = false; el.setPointerCapture?.(e.pointerId); });
+  el.addEventListener("pointercancel", () => { from = null; });
+  el.addEventListener("pointerup", (e) => {
+    const dx = from === null ? 0 : e.clientX - from;
+    from = null;
+    if (Math.abs(dx) < 24) return; // a tap: the click does it
+    dragged = true;
+    setTimeout(() => { dragged = false; }, 50);
+    setOut(dx * pull > 0);
+  });
+  el.addEventListener("click", () => { if (!dragged) setOut(!isOut()); });
+  return el;
+}
+function nameTab(el, out, name) {
+  el.querySelector(".po-words").textContent = name;
+  el.classList.toggle("is-out", out);
+  el.setAttribute("aria-expanded", String(out));
+  el.setAttribute("aria-label", `${out ? "Put away" : "Pull out"} ${name}`);
+}
+// The lines re-wrap when the page gets wider or narrower: keep the same verse at the same height.
+function keepingVerse(change) {
+  const line = $(".topbar")?.getBoundingClientRect().bottom || 0;
+  const mark = readingNow() && window.scrollY > 80 ? verseMarkEls().find((m) => m.getBoundingClientRect().top >= line) : null;
+  const was = mark?.getBoundingClientRect().top;
+  change();
+  if (mark && was < window.innerHeight) { window.scrollBy(0, mark.getBoundingClientRect().top - was); lastY = window.scrollY; }
+}
+
 /* ---------- Learning path margin ---------- */
+const booksTab = pullTab("booksTab", "", 1, () => !$("#margin").hidden, (out) => { if (out === $("#margin").hidden) keepingVerse(() => setMargin(out)); });
+$("#margin").after(booksTab);
+const syncBooksTab = () => nameTab(booksTab, !$("#margin").hidden, PATH_BY_ID[store.get("activePath")]?.name || "Books of the Bible");
 function setMargin(open) {
+  if (open) setRefDrawer(false); // one at a time on small screens
   store.set("margin", open);
   $("#margin").hidden = !open;
   document.body.classList.toggle("margin-open", open);
   $("#marginBtn").setAttribute("aria-expanded", String(open));
-  document.querySelector(".margin-scrim")?.remove();
+  document.querySelector(".margin-scrim:not(.ref-scrim)")?.remove();
   if (open && window.innerWidth < 1000) {
+    setBarsAway(false); // the bottom menu stays below the list
     const scrim = Object.assign(document.createElement("div"), { className: "margin-scrim" });
     scrim.addEventListener("click", () => setMargin(false));
     document.body.append(scrim);
   }
-  if (open) renderMargin();
+  renderMargin();
 }
-$("#marginBtn").addEventListener("click", () => setMargin($("#margin").hidden));
+$("#marginBtn").addEventListener("click", () => keepingVerse(() => setMargin($("#margin").hidden)));
 $("#marginClose").addEventListener("click", () => setMargin(false));
 function statusIcon(done, total) {
   if (done === total) return `<span class="st done" aria-label="Done">✓</span>`;
@@ -1259,6 +1298,7 @@ function statusIcon(done, total) {
   return `<span class="st none" aria-label="Not started">○</span>`;
 }
 function renderMargin() {
+  syncBooksTab();
   if ($("#margin").hidden) return;
   const active = store.get("activePath");
   const here = store.get("last");
@@ -4601,39 +4641,52 @@ const REF_TILES = {
 // Reference & resources is a pull-out panel. Beside the text (wide screens) a tab on its edge
 // pushes it away, giving the Bible text the room, and pulls it back out. Under the text (phones)
 // its heading folds it. It stays how it was left.
-const refTab = Object.assign(document.createElement("button"), { type: "button", id: "refTab", className: "ref-tab", innerHTML: `<span class="rtb-arrow" aria-hidden="true"></span><span class="rtb-words">Reference &amp; resources</span>` });
+const refTab = pullTab("refTab", "Reference &amp; resources", -1, () => !store.get("refFolded"), (out) => foldRef(!out));
 $("#studyNotes").before(refTab);
+// Small screens (phones, upright iPads): there's no room beside the text, so a tab on the right
+// edge slides the panel over the page and back, without leaving the verse. It sits outside the
+// page while it's out, and goes back under the text when it's away.
+const refDrawer = Object.assign(document.createElement("aside"), { id: "refDrawer", className: "ref-drawer", hidden: true });
+refDrawer.setAttribute("aria-label", "Reference and resources");
+const refEdge = pullTab("refEdge", "", -1, () => !refDrawer.hidden, (out) => setRefDrawer(out));
+const refScrim = Object.assign(document.createElement("div"), { className: "margin-scrim ref-scrim", hidden: true });
+refScrim.addEventListener("click", () => setRefDrawer(false));
+document.body.append(refScrim, refDrawer, refEdge);
+nameTab(refEdge, false, "Reference & resources");
+let drawerFrom = 0;
+function setRefDrawer(out) {
+  if (out !== refDrawer.hidden) return;
+  if (out) {
+    if (!$("#margin").hidden) setMargin(false);
+    setBarsAway(false);
+    drawerFrom = window.scrollY;
+    refDrawer.append($("#studyNotes"));
+  } else refTab.after($("#studyNotes"));
+  refDrawer.hidden = refScrim.hidden = !out;
+  nameTab(refEdge, out, "Reference & resources");
+  if (!out && !$("#view-read").hidden) { window.scrollTo(0, drawerFrom); lastY = window.scrollY; }
+}
+// Going to a verse or a passage from the panel: put it away first, so the text can be seen.
+refDrawer.addEventListener("click", (e) => { if (e.target.closest("[data-verse], [data-go]")) setRefDrawer(false); }, true);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setRefDrawer(false); });
+// Is there room beside the text? (The page's own width decides, as in styles.css.)
+new ResizeObserver(() => {
+  if ($("#view-read").hidden) return;
+  const side = getComputedStyle($("#view-read")).display === "grid";
+  document.body.classList.toggle("ref-side", side);
+  if (side) setRefDrawer(false);
+}).observe($("#view-read"));
 function syncRefFold() {
   const folded = Boolean(store.get("refFolded"));
   document.body.classList.toggle("ref-folded", folded);
-  refTab.setAttribute("aria-expanded", String(!folded));
-  refTab.setAttribute("aria-label", `${folded ? "Pull out" : "Put away"} Reference and resources`);
+  nameTab(refTab, !folded, "Reference & resources");
   const b = $("#refFold");
   if (b) { b.textContent = folded ? "Show ▾" : "Hide ▴"; b.setAttribute("aria-expanded", String(!folded)); }
 }
 function foldRef(folded) {
   if (Boolean(store.get("refFolded")) === folded) return;
-  // The lines re-wrap at the new width: keep the same verse at the same height on the screen.
-  const line = $(".topbar")?.getBoundingClientRect().bottom || 0;
-  const mark = readingNow() && window.scrollY > 80 ? verseMarkEls().find((m) => m.getBoundingClientRect().top >= line) : null;
-  const was = mark?.getBoundingClientRect().top;
-  store.set("refFolded", folded);
-  syncRefFold();
-  if (mark && was < window.innerHeight) { window.scrollBy(0, mark.getBoundingClientRect().top - was); lastY = window.scrollY; }
+  keepingVerse(() => { store.set("refFolded", folded); syncRefFold(); });
 }
-// Click it, or drag it toward or away from the edge like a real tab.
-let tabDragX = null, tabDragged = false;
-refTab.addEventListener("pointerdown", (e) => { tabDragX = e.clientX; tabDragged = false; refTab.setPointerCapture?.(e.pointerId); });
-refTab.addEventListener("pointerup", (e) => {
-  const dx = tabDragX === null ? 0 : e.clientX - tabDragX;
-  tabDragX = null;
-  if (Math.abs(dx) < 24) return;
-  tabDragged = true;
-  setTimeout(() => { tabDragged = false; }, 50);
-  foldRef(dx > 0);
-});
-refTab.addEventListener("pointercancel", () => { tabDragX = null; });
-refTab.addEventListener("click", () => { if (!tabDragged) foldRef(!store.get("refFolded")); });
 $("#studyNotes").addEventListener("click", (e) => { if (e.target.closest("#refFold")) foldRef(!store.get("refFolded")); });
 function journalHome() {
   // Put the chapter journal back in its own box before the Reference section is redrawn.
@@ -5970,7 +6023,7 @@ function revealSetting(el) {
 }
 const HELP = {
   home: ["Home", ["Read the Bible opens the book tiles: tap a book, then a chapter.", "The verse of the day is new each day. Tap \"Choose what shows\" to add a psalm and proverb, a question or a prayer.", "Tap Read in the menu to go back to where you left off.", "Bible study in the menu has the four studies. Journal, Notes and Games are there too.", "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu."]],
-  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "On a wide screen, the tab on the edge of Reference & resources puts it away or pulls it back out. On a phone, tap Hide or Show.", "Reference & resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
+  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "The tab on the left edge pulls out the book list, and the one on the right pulls out Reference & resources. Tap a tab again to put it away and have more room to read.", "Reference & resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
   books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
   path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies at the top any time. Each one keeps its own place."]],
   settings: ["Settings", ["The User guide at the top explains every part of the app, and can be printed.", "Settings is sorted into groups. Tap a group to open it; Help and guide is first.", "Account: change your password or sign out.", "Journal passcode: leave your journal open, or lock it with a passcode.", "Reading: bigger words, bigger buttons, high contrast, tap-a-word, and how the Bible helper answers.", "Look: change the colors and pictures."]],
