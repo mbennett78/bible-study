@@ -14,7 +14,7 @@ import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnF
 import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
 import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
-import { merryChristmasHtml } from "./christmas.js";
+import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
 import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
 import { notesFor, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
 import { eraFor, regionOf, TRIBES, tribeName } from "./history.js";
@@ -5130,6 +5130,7 @@ function showGate(note = "") {
     $("#gateArt").innerHTML = seaScene(store.get("style"));
     if (note) err.textContent = note;
     gate.hidden = false;
+    if (christmasWeek()) preloadChristmas();
     const done = (user) => {
       setKeepSignedIn($("#gateKeep").checked);
       gate.hidden = true;
