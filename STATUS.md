@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v426 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v427 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v427. Both pull-out tabs are on the right edge: Reference & Resources, with My Bible (the book list) just under it (#pullTabs). Reference & Resources is no longer under the chapter: it is beside the text on wide screens (#refTab) and slides over the page on the rest (#refDrawer); showRef in js/app.js brings it out from anywhere. While a panel is out, the tabs ride on its edge, so one tap swaps. On screens under 620px tall Buddy starts on the left, clear of the tabs.
 - Fri Dec 25, CT: v426. Your place is kept however you leave it: the book name at the top, the book list, Home, history and saved verses all open a passage beside the one you were in (goPassage in js/app.js), saved to the verse. Next and previous chapter just turn the page. At six open, a new one replaces the one not opened for the longest. The book list (left) and Reference & resources (right) are pull-out tabs on every screen (pullTab in js/app.js): beside the text where there's room, sliding over it on phones and upright iPads, where the closed tabs sit in the page's side border. They stay how they were left. The Bible text fills the page, its words grow on wide screens, and A− and A+ beside Read aloud change their size. (v425 is the iPhone Duo work.)
 - Fri Dec 25, CT: v425, fits Apple's folding iPhone Duo. Opening, closing or turning the phone (or an iPad) keeps the verse you were reading. Opened flat, the side menu is tighter so Buddy fits below it. Opened upright, long book names stay whole on their tiles. Closed and sideways, the top bar is one line. On every device, the Menu window's Close button no longer covers its title, and Help opens at the top. Tested at Apple's published Safari sizes, not on a real Duo.
 - Fri Dec 25, CT: v424. Each of the four Bible studies has its own color, chosen to match each look (--s1 to --s4 in styles.css), on the Bible study page and in setup.

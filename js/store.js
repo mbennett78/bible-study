@@ -38,7 +38,7 @@ const defaults = {
   theme: "auto",            // "auto" | "light" | "dark"
   last: { book: "JHN", chapter: 1 },
   passTabs: null,           // { list: [{ book, chapter, v, used }], at }: the passages open on this device
-  refFolded: false,         // Reference & resources put away, giving the Bible text its room
+  refFolded: false,         // Reference & Resources put away, giving the Bible text its room
   buddyMet: false,          // Buddy has introduced himself (once ever)
   place: null,              // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
   read: {},                 // { "JHN.3": "2026-11-22T16:00:00.000Z" }

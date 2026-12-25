@@ -19,8 +19,10 @@ try {
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(1200);
 
   // Reference section
-  check("a clearly marked Reference section under the Scripture", /Reference & resources/.test(await page.textContent("#studyNotes")) && await page.evaluate(() => document.querySelector("#reader").compareDocumentPosition(document.querySelector("#studyNotes")) & Node.DOCUMENT_POSITION_FOLLOWING));
+  await page.click("#refEdge"); await page.waitForTimeout(300);
+  check("a clearly marked Reference & Resources panel, in its pull-out tab", /Reference & Resources/.test(await page.textContent("#studyNotes")) && await page.isVisible("#refDrawer #studyNotes"));
   const tiles = await page.$$eval(".ref-tile", (a) => a.map((t) => [t.dataset.tab, t.getBoundingClientRect().width, t.getBoundingClientRect().height]));
+  await page.click("#refEdge"); await page.waitForTimeout(300);
   check("square tiles, three across on iPad", tiles.length >= 6 && new Set(tiles.slice(0, 3).map((t) => Math.round(t[1]))).size === 1 && tiles[0][2] >= 90, JSON.stringify(tiles.slice(0, 4)));
   check("no Science tile", !tiles.some((t) => t[0] === "science"));
   // Map: two colors and a key, with Eden marked
