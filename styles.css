@@ -4298,7 +4298,6 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 @media (prefers-reduced-motion: reduce) { #view-read > #studyNotes { animation: none !important; } }
 @media print { .pull-tabs, .pull-out { display: none !important; } }
 
-<<<<<<< HEAD
 /* Everything I've written: a table of contents of journal entries and notes */
 .written-go { display: block; width: 100%; min-height: 52px; margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
 .written-sheet { height: 92vh; height: 92dvh; max-height: 92dvh; }
@@ -4324,7 +4323,7 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 .wr-undo { display: flex; align-items: center; gap: 10px; margin: 6px 0; padding: 6px 6px 6px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--text); }
 .wr-undo button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; }
 .wr-undo [data-undo-x] { margin-left: auto; }
-=======
+
 /* ---------- Every popup's Close button: easy to see, and always on the screen ---------- */
 /* One look everywhere: a soft round ✕, or "✕ Close" where there's room for the word. */
 .quiet-link.close-x { min-height: 44px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 1rem; font-weight: 700; white-space: nowrap; flex: none; }
@@ -4358,4 +4357,3 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 .invite-toast > .dlg-x { position: static; float: right; margin: -4px -6px 4px 8px; }
 @media (max-width: 360px) { .chat-sheet-head small { display: none; } }
 @media (max-width: 400px), (max-height: 480px) { .word-sheet .ws-head h2 { font-size: 1.4rem; } .picker-head { column-gap: 8px; } }
->>>>>>> origin/main
