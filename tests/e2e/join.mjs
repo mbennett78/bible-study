@@ -39,6 +39,7 @@ try {
     await join(page, "lamp 4827 dove", "Ann", "Ann@Example.com", "grace-2026");
     check("the right code, typed any way, joins and signs in", !(await visible(page, "#gate")), await text(page, "#gateErr"));
     check("setup doesn't ask for a password again", !(await page.evaluate(() => localStorage.getItem("bible-study:pw-starter"))));
+    check("the first sign-in opens setup, with their name already there", await page.$eval("#setup", (d) => d.open) && await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).name === "Ann"));
     for (let i = 0; i < 8 && (await page.$eval("#setup", (d) => d.open)); i++) { check(`setup step ${i + 1} doesn't ask for a key or password`, !(await page.$("#setupKey")) && !(await page.$("#setupPw"))); await page.click("#setupNext"); await page.waitForTimeout(150); }
     direct.length = 0; // start the count once they're in
     await page.evaluate(() => { document.querySelector(".tour-skip")?.click(); document.querySelector(".tabbar [data-view=read]").click(); }); await page.waitForTimeout(900);
@@ -50,7 +51,21 @@ try {
     check("no page errors", !page.errors.length, page.errors.join("; "));
     await page.reload(); await page.waitForTimeout(900);
     check("still signed in after closing and opening", !(await visible(page, "#gate")));
+    // Setup and Buddy's hello happen once: not after signing out and in, and not on another device.
+    const quiet = async (p) => { let said = ""; for (let i = 0; i < 12; i++) { await p.waitForTimeout(500); said += await p.$eval(".buddy-say", (s) => (s.hidden ? "" : s.textContent)).catch(() => ""); } return !said && !(await p.$("dialog[open]")) && !(await p.$("#homeSetup")); };
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("bible-study:v1")).buddyMet === true, null, { timeout: 20000 }).catch(() => {});
+    check("Buddy has said hello once", await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).buddyMet === true));
+    await page.waitForTimeout(9000); // the backup goes out a few seconds after the last change
+    check("the backup knows setup is done and Buddy has been met", (() => { const d = Object.values(fake.backups)[0]?.data; return d?.setup?.done === true && d?.buddyMet === true; })(), JSON.stringify(Object.values(fake.backups).map((b) => [b.data?.setup, b.data?.buddyMet])));
+    await page.click("#acctBtn"); await page.waitForTimeout(200); await page.click("#acctOut"); await page.waitForTimeout(1200);
+    const back = async (p) => { await p.fill("#gateEmail", "ann@example.com"); await p.fill("#gatePassword", "grace-2026"); await p.click("#gateForm button[type=submit]"); await p.waitForTimeout(1200); };
+    await back(page);
+    check("signing out and in: no setup and no hello again", !(await visible(page, "#gate")) && await quiet(page));
     await ctx.close();
+    const two = await signInPage(browser, site.url, fake);
+    await two.page.goto(site.url); await two.page.waitForTimeout(800); await back(two.page);
+    check("a second device: no setup and no hello again", !(await visible(two.page, "#gate")) && await quiet(two.page));
+    await two.ctx.close();
   }
   {
     const { ctx, page } = await signInPage(browser, site.url, fake, { seed: { setup: { done: true }, tourSeen: true } });

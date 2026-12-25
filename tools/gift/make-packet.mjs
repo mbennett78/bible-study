@@ -143,7 +143,7 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
       <p style="margin:.12in 0 0">Family code: <span class="blank"></span></p>
       <p style="margin:.1in 0 0">Then type your name and your own email, and pick your own password. Next time, just sign in with your email and password.</p></li>
     <li>Make it an app on your Home Screen: tap the <b>three lines ☰</b> (or <b>three dots •••</b>) beside the web address at the bottom of Safari, then <b>Share</b>, then <b>View More</b>, then <b>Add to Home Screen</b>, then <b>Add</b>. If you already see a <b>Share</b> button (a square with an arrow), start there. On an iPad, Share is at the top.</li>
-    <li>Home opens. Tap <b>Read the Bible</b> to start. The <b>Finish setting up</b> card helps you pick a look and a Bible version, or tap <b>Not now</b>. Change anything later in Settings (the ⚙️ at the top on a phone), where the user guide sits right at the top.</li>
+    <li>A short welcome helps you pick a look and a Bible version. It only happens once. Then tap <b>Read the Bible</b> on Home to start. Change anything later in Settings (the ⚙️ at the top on a phone), where the user guide sits right at the top.</li>
     <li>The first time you tap a 🎤 microphone button, your device asks to use the microphone. Tap <b>Allow</b>. It asks only once, and it's the only permission the app ever asks for.</li>
   </ol>
   <div class="note"><b>Good to know.</b> You never need a Bible key; your family sign-in brings everything with it. Sign in on another phone, iPad or computer and your reading, journal and notes follow you. Forgot your password? On the sign-in screen, type your email and tap “Forgot your password?” We email you a way back in, and you pick a new one.</div>

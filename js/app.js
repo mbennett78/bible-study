@@ -3536,6 +3536,7 @@ function keyGuideHtml(inSettings = false) {
 }
 function openSetup(at = 0) {
   setupAt = at;
+  if (!(store.get("setup") || {}).shown) setupSet({ shown: true });
   renderSetup();
   if (!$("#setup").open) $("#setup").showModal();
 }
@@ -5682,6 +5683,8 @@ if (authEnabled) {
     const finished = (d) => Boolean(d?.setup?.done || d?.setup?.skipped);
     if (b?.data && (!store.isEmpty(b.data) || (finished(b.data) && !finished({ setup: store.get("setup") })))) { store.restore(b.data); applyAppearance(); }
   }
+  // The name they typed when they joined with the family code.
+  if (!store.get("name").trim() && signedInUser.user_metadata?.name) store.set("name", String(signedInUser.user_metadata.name).trim());
   // From here on, back up a few seconds after each change, and when the app is put away.
   let backupTimer = null;
   onSave(() => { clearTimeout(backupTimer); backupTimer = setTimeout(backupNow, 8000); });
@@ -5710,9 +5713,9 @@ openChapter(start.book, start.chapter);
 updateMascot();
 setMargin(store.get("margin") && window.innerWidth >= 1000);
 showView("home"); // the app always opens on Home, where the study paths are
-// The very first open goes straight into setup. Once someone has started it, the app never
-// jumps into it again by itself: Home shows a "Finish setting up" card they can tap when ready.
-if (setupState() === "new") openSetup(0); else if (setupState() === "done") maybeStartTour();
+// The first time someone signs in goes straight into setup, once. After that the app never jumps
+// into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
+if (setupState() === "new" || (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)) openSetup(0); else if (setupState() === "done") maybeStartTour();
 // Came in from a "Forgot your password?" email, or still on the starter password: ask for a
 // new one. (During first-time setup the password step does this instead.)
 if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {

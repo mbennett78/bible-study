@@ -682,12 +682,12 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     const theirs = userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`;
     dress(sp);
     if (theirs && !sp) el.classList.add("party-hat");
-    if (!chatty()) return false; // dressed for the day, without the party
     // Their birthday (if they told the app): a party, and "I love you", once that day.
     if (theirs && fromOpen && !el.hidden && !still() && !drag && say.hidden && !busy() && !el.classList.contains("sleeping")) {
       const k = `${t.key}:theirs`;
       if (!done(k)) { mark(k); const who = userName()?.trim(); party(`Happy birthday${who ? `, ${who}` : ""}! 🎂 I love you! 💛`, 8000); return true; }
     }
+    if (!chatty()) return false; // dressed for the day; the only surprise is their own birthday, if they told him
     if (!sp || el.hidden || still() || drag || !say.hidden || busy() || el.classList.contains("sleeping")) return false;
     const once = (x) => { const k = `${t.key}:${x}`; if (done(k)) return false; mark(k); return true; };
     const who = userName()?.trim();

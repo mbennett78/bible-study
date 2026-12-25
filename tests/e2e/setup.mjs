@@ -31,6 +31,7 @@ try {
   check("Home stays", Boolean(await page.$("#homeView #homeBooks")));
   check("a card offers Continue to setup or keep reading", /Continue to setup/.test(await page.textContent("#homeSetup")) && /keep reading/.test(await page.textContent("#homeSetup")));
   await page.click("#homeSetupGo"); await page.waitForTimeout(300);
+  check("nothing covers Finish later", await page.evaluate(() => { const b = document.querySelector("#setupLater"), r = b.getBoundingClientRect(); return [r.left + 2, r.left + r.width / 2, r.right - 2].every((x) => document.elementFromPoint(x, r.top + r.height / 2) === b); }));
   check("tapping it opens setup at the next unfinished step", await page.$eval("#setup", (d) => d.open) && !(await page.$("#setupName")));
   await page.click("#setupLater"); await page.waitForTimeout(300);
   check("Finish later puts it away", !(await page.$eval("#setup", (d) => d.open)) && !(await page.$("#homeSetup")));

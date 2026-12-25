@@ -934,7 +934,7 @@ body.hide-journal.hide-diary .segments [data-seg="journal"] { display: none; }
 html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 #setup::backdrop { background: color-mix(in srgb, var(--page) 85%, #000); }
 #setup .scene { width: 100%; margin: 6px 0 12px; border-radius: 16px; }
-.setup-top { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted); }
+.setup-top { display: flex; justify-content: space-between; padding-right: 52px; min-height: 44px; align-items: center; font-size: .8rem; color: var(--muted); }
 .setup-dots { display: flex; gap: 6px; margin: 8px 0 10px; }
 .setup-dots span { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
 .setup-dots span.done { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
