@@ -70,10 +70,10 @@ try {
     check("and a look they picked stays", (await look(page)) === "chapel");
     await ctx.close();
     ({ ctx, page } = await open(fakeSupabase(ann(), { ready: true }), CHRISTMAS, { seed: { ...done, style: "classic" } })); await signIn(page);
-    check("someone still on the usual look sees Nativity", (await look(page)) === "nativity");
+    check("someone who was on Classic 1 already stays there", (await look(page)) === "classic");
     await page.evaluate(() => { document.querySelector(".tabbar [data-view=settings]").click(); for (let d = document.querySelector("#lookSelect"); d; d = d.parentElement?.closest("details")) d.open = true; });
     await page.selectOption("#lookSelect", "classic"); await page.waitForTimeout(200);
-    check("they can pick Classic 1 anyway", (await look(page)) === "classic");
+    check("they can pick Classic 1", (await look(page)) === "classic");
     await page.reload(); await page.waitForTimeout(700);
     check("and it stays", (await look(page)) === "classic");
     await ctx.close();
