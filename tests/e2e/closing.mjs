@@ -29,6 +29,7 @@ const POPUPS = [
   ["⋮ menu", (p) => tap(p, "#menuBtn"), "#quickMenu"],
   ["help", (p) => tap(p, "#helpBtn"), ".help-sheet"],
   ["my account", (p) => tap(p, "#acctBtn"), ".acct-sheet"],
+  ["everything I've written", async (p) => { await view(p, "notes"); await tap(p, "#view-notes [data-written]"); }, ".written-sheet"],
   ["find a verse", (p) => tap(p, "#findTop"), ".find-sheet"],
   ["Buddy's chat", async (p) => { await p.focus(".buddy:not(.buddy-inline)"); await p.keyboard.press("Enter"); await p.waitForTimeout(600); }, "#chatSheet"],
   ["quick check", async (p) => { await view(p, "read"); await tap(p, "#triviaBtn"); }, "#trivia"],

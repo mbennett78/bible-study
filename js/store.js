@@ -205,20 +205,20 @@ export const store = {
   journalFor: (book, ch) => state.journal[`${book}.${ch}`]?.text || "",
   setJournal(book, ch, text) { this.setJournalField(book, ch, "text", text); },
   // Each chapter's journal has three boxes: thoughts (text), prayers and gratitude.
-  journalEntry: (book, ch) => state.journal[`${book}.${ch}`] || null,
+  journalEntry: (book, ch) => { const e = state.journal[`${book}.${ch}`]; return e && !e.deleted ? e : null; },
   setJournalField(book, ch, field, value) {
     const k = `${book}.${ch}`;
     const now = new Date().toISOString();
-    const e = { text: "", prayer: "", gratitude: "", created: now, ...(state.journal[k] || {}), [field]: value, updated: now };
+    const e = { text: "", prayer: "", gratitude: "", created: now, ...(state.journal[k] || {}), [field]: value, deleted: false, updated: now };
     const j = { ...state.journal };
     if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) j[k] = e; else delete j[k];
     state.journal = j;
     save();
   },
-  diaryEntry: (day) => state.diary?.[day] || null,
+  diaryEntry: (day) => { const e = state.diary?.[day]; return e && !e.deleted ? e : null; },
   setDiaryField(day, field, value) {
     const now = new Date().toISOString();
-    const e = { text: "", prayer: "", gratitude: "", created: now, ...(state.diary?.[day] || {}), [field]: value, updated: now };
+    const e = { text: "", prayer: "", gratitude: "", created: now, ...(state.diary?.[day] || {}), [field]: value, deleted: false, updated: now };
     const d = { ...(state.diary || {}) };
     if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) d[day] = e; else delete d[day];
     state.diary = d;
@@ -237,9 +237,18 @@ export const store = {
     state.entries = { ...(state.entries || {}), [id]: { deleted: true, updated: new Date().toISOString() } };
     save();
   },
+  // Deletes one thing they wrote, wherever it's kept ("entries", "diary" or "journal"), and
+  // answers with a way to put it back exactly as it was.
+  removeWritten(where, key) {
+    const was = state[where]?.[key];
+    if (!was || was.deleted) return () => {};
+    const put = (v) => { state[where] = { ...(state[where] || {}), [key]: { ...v, updated: new Date().toISOString() } }; save(); };
+    put({ deleted: true });
+    return () => put(was);
+  },
   allEntries: () => Object.entries(state.entries || {}).filter(([, v]) => !v.deleted && ((v.text || "").trim() || (v.title || "").trim() || (v.prayer || "").trim() || (v.gratitude || "").trim() || v.quotes?.length || v.pics?.length)).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.created.localeCompare(a.created)),
-  allDiary: () => Object.entries(state.diary || {}).map(([day, v]) => ({ day, ...v })).sort((a, b) => b.day.localeCompare(a.day)),
-  allJournal: () => Object.entries(state.journal).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => b.updated.localeCompare(a.updated)),
+  allDiary: () => Object.entries(state.diary || {}).filter(([, v]) => !v.deleted).map(([day, v]) => ({ day, ...v })).sort((a, b) => b.day.localeCompare(a.day)),
+  allJournal: () => Object.entries(state.journal).filter(([, v]) => !v.deleted).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => b.updated.localeCompare(a.updated)),
   // Which questions were asked is always kept, so rounds stay fresh. The score history (the
   // "Bible knowledge" record) is kept only when they've chosen to keep it.
   recordTrivia(results, label, keepRecord = true) {
