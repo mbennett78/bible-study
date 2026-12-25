@@ -4086,3 +4086,132 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .pass-bar { border-color: #a8a39a; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
 }
+
+/* ---------- Melissa's Nativity artwork (tools/paint-nativity.py): pieces shared by the card and the look ---------- */
+/* The big star: a soft breath of light, with a second, turned copy that flashes in and out like a sparkle. */
+.nat-bigstar { position: relative; aspect-ratio: 340 / 380; pointer-events: none; }
+.nat-bigstar img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 45%; }
+.nat-bigstar .flare { opacity: 0; transform: rotate(45deg) scale(.5); }
+/* Warm light over the stable and the inn. */
+.nat-glow { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(255 205 110 / .75), rgb(255 180 80 / .28) 55%, transparent); mix-blend-mode: screen; opacity: .35; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-graphics="full"] .nat-bigstar img { animation: nat-shine 5s ease-in-out infinite; }
+  :root[data-graphics="full"] .nat-bigstar .flare { animation: nat-flare 5s ease-in-out infinite; }
+  :root[data-graphics="full"] .nat-glow { animation: nat-glow 6s ease-in-out infinite; }
+  :root[data-graphics="full"] .nat-glow.inn { animation-delay: -2.5s; }
+}
+.mx-sky, .nat-sky { position: absolute; inset: 0; }
+:is(.mx-sky, .nat-sky) svg { position: absolute; fill: #fff3cf; opacity: .85; }
+@media (prefers-reduced-motion: no-preference) { :root[data-graphics="full"] :is(.mx-sky, .nat-sky) svg { animation: skyTwinkle var(--tw) ease-in-out var(--td) infinite; } }
+@keyframes nat-shine { 0%, 100% { opacity: .88; transform: scale(.95); } 40% { opacity: 1; transform: scale(1.05); } 55% { opacity: .93; transform: scale(.99); } 72% { opacity: 1; transform: scale(1.03); } }
+@keyframes nat-flare { 0%, 18%, 58%, 100% { opacity: 0; transform: rotate(38deg) scale(.42); } 40% { opacity: .9; transform: rotate(50deg) scale(.72); } 72% { opacity: .55; transform: rotate(42deg) scale(.58); } 86% { opacity: 0; } }
+@keyframes nat-glow { 0%, 100% { opacity: .18; } 50% { opacity: .8; } }
+
+/* The Nativity look's header. It measures its own width, so the small preview in Settings and the
+   band across a computer each get the right arrangement, with nothing important cut off. */
+.nat-scene { position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 360 / 214; background: linear-gradient(#000a1d, #000f29 40%, #011736 75%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.nat-land { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 953 / 376; background: url(img/nativity-land-home.webp) center bottom / 100% 100% no-repeat; }
+.nat-land .stable { left: 68%; top: 62%; width: 34%; height: 62%; } .nat-land .inn { left: 46.8%; top: 61%; width: 16%; height: 26%; }
+.nat-scene .nat-bigstar { position: absolute; left: 68%; top: 3%; width: 30%; margin-left: -15%; }
+.nat-scene::after { content: ""; position: absolute; inset: 0; border: 24px solid transparent; border-image: url(img/nativity-border.svg) 27 round; pointer-events: none; }
+@container (min-width: 600px) {
+  .nat-land { aspect-ratio: 1859 / 376; background-image: url(img/nativity-land.webp); }
+  .nat-land .stable { left: 83.6%; width: 17%; } .nat-land .inn { left: 72.7%; width: 8%; }
+  .nat-scene .nat-bigstar { left: 79.4%; top: 5%; width: 14%; margin-left: -7%; }
+}
+@media (min-width: 700px) { .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3 / 1; max-height: none; } }
+@media (min-width: 1000px) { .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3.6 / 1; } }
+/* The thin border down both sides of the app, in place of the olive branches. */
+:root[data-style="nativity"] .vine { opacity: 1; background: url(img/nativity-edge.svg) 6px 0 / 14px 72px repeat-y; } :root[data-style="nativity"] .vine > * { display: none; }
+
+/* ---------- The one-time Merry Christmas card (js/christmas.js) ---------- */
+#merryChristmas { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #000a1d; color: #fbf1d6; }
+#merryChristmas::backdrop { background: #000a1d; }
+.mx { position: relative; box-sizing: border-box; height: 100%; overflow: hidden auto; background: linear-gradient(#000a1d, #000d24 30%, #00102a 45%, #001434 60%, #011736 100%); }
+/* The land keeps the artwork's own shape, so the glow stays on the stable and the inn. */
+.mx-land { position: absolute; bottom: 0; left: 0; width: 100%; aspect-ratio: 1859 / 376; }
+.mx-land img { display: block; width: 100%; height: 100%; }
+.mx-land .stable { left: 83.6%; top: 62%; width: 17%; height: 62%; } .mx-land .inn { left: 72.7%; top: 61%; width: 8%; height: 26%; }
+.mx-mid { position: relative; z-index: 1; box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2vh, 20px); padding: 26px 20px 12vw; text-align: center; }
+.mx-mid .nat-bigstar { position: absolute; left: 79.4%; bottom: min(36.2vw, 72vh); width: 18.3vw; transform: translate(-50%, 45%); }
+.mx-words { display: block; width: min(86vw, 760px, 60vh); height: auto; overflow: visible; }
+.mx-shade { fill: #7c1626; } .mx-face { fill: url(#mxGold); }
+.mx-verse { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: clamp(1.1rem, 2.6vh, 1.5rem); font-style: italic; color: #fbf1d6; }
+.mx-verse small { display: block; margin-top: 2px; font-style: normal; font-size: .85em; color: #ecd6a4; }
+.mx-go { min-height: 52px; padding: 12px 34px; border: 2px solid #d8b05a; border-radius: 999px; background: #17402c; color: #fff6d8; font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgb(0 0 0 / .35); }
+.mx-go:focus-visible { outline: 3px solid #fff6d8; outline-offset: 3px; }
+.mx-frame { position: absolute; z-index: 2; inset: env(safe-area-inset-top, 0px) 0 0; pointer-events: none; border: clamp(30px, 4.4vmin, 46px) solid transparent; border-image: url(img/nativity-border.svg) 27 round; }
+/* Tall screens (phones, iPad upright): the star shines above the words, and the caravan, inn and stable come close together below. */
+@media (max-aspect-ratio: 5/4) {
+  .mx-land { aspect-ratio: 903 / 376; }
+  .mx-land .stable { left: 66.3%; top: 62%; width: 36%; height: 62%; } .mx-land .inn { left: 43.9%; top: 61%; width: 17%; height: 26%; }
+  .mx-mid { padding-bottom: 33vw; }
+  .mx-mid .nat-bigstar { position: relative; left: auto; bottom: auto; width: clamp(104px, 24vh, 300px); transform: none; margin: 0 0 -4vh; }
+}
+@media (max-width: 600px) and (max-aspect-ratio: 5/4) { .mx-land { width: 118vw; } .mx-mid { padding-bottom: 38vw; } }
+/* A phone turned sideways. */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) { .mx-mid { gap: 6px; padding: 24px 20px; } .mx-words { width: min(60vw, 92vh); } .mx-verse { font-size: 1rem; } .mx-go { min-height: 46px; padding: 8px 28px; } }
+
+/* ---------- Whole header pictures ----------
+   Phones: just the picture. iPads and computers: the whole picture, as tall as fits, with a
+   blurred copy of itself filling the sides when the page is wider than the picture. */
+.scene-band { display: contents; }
+.scene-fill { display: none; }
+@media (min-width: 700px) {
+  .scene-band { display: block; position: relative; overflow: hidden; container-type: size; width: calc(100% + 36px); margin: -22px -18px 16px; border-radius: 24px 24px 0 0; aspect-ratio: 360 / 170; max-height: max(300px, 46vh); }
+  .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) { position: relative; z-index: 1; width: auto; height: 100%; max-height: none; aspect-ratio: 360 / 170; margin: 0 auto; border-radius: 0; }
+  .scene-fill { display: block; position: absolute; inset: -26px -60px; filter: blur(26px); }
+  .view .scene-fill > .scene:not(.look-preview .scene):not(.print-book .scene) { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; margin: 0; border-radius: 0; }
+  .scene-fill * { animation: none !important; }
+  @container (min-aspect-ratio: 9 / 4) {
+    .scene-band > .scene { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  }
+}
+:root[data-graphics="none"] .scene-band { display: none; }
+/* Purple Flowers fills the width, so on wide screens it slides down to keep the sunset in view. */
+@media (min-width: 1000px) and (min-aspect-ratio: 13 / 10) { :root[data-style="golden"] .view .landscape-scene image { transform: translateY(32px); } }
+
+/* ---------- A color for each Bible study ----------
+   In order: Traditional, Chronological, by Theme, by Audience/Type. Each look has its own four,
+   from its picture and frame, all dark enough for white words. */
+:root { --s1: #41604c; --s2: #3f677c; --s3: #8c4a62; --s4: #6b6428; }
+:root[data-style="classic"] { --s1: #4a4a47; --s2: #4a5d70; --s3: #5c6a52; --s4: #6b5063; }
+:root[data-style="classic2"] { --s1: #1f3a63; --s2: #3a6684; --s3: #5b6544; --s4: #4a382c; }
+:root[data-style="classic3"] { --s1: #4b392c; --s2: #4a6275; --s3: #5f6440; --s4: #70404a; }
+:root[data-style="classic4"] { --s1: #1f3a66; --s2: #2c6069; --s3: #584a74; --s4: #75601f; }
+:root[data-style="seasons"] { --s1: #22345c; --s2: #2f5a48; --s3: #7a2f3d; --s4: #7a5c14; }
+:root[data-style="summit"] { --s1: #3a4660; --s2: #a84a1c; --s3: #3f5a4a; --s4: #5a4c6c; }
+:root[data-style="golden"] { --s1: #3c132d; --s2: #63507c; --s3: #75591a; --s4: #35464d; }
+:root[data-style="chapel"] { --s1: #34435a; --s2: #3f6a7c; --s3: #59654d; --s4: #6e3340; }
+:root[data-style="lighthouse"] { --s1: #285268; --s2: #943c33; --s3: #4d6642; --s4: #7a5f22; }
+:root[data-style="nativity"] { --s1: #2b4372; --s2: #6d2f3d; --s3: #2f5f66; --s4: #7a5c14; }
+:root[data-style="easter"] { --s1: #5f5380; --s2: #3d6884; --s3: #4f6b47; --s4: #934a62; }
+:root[data-style="fall"] { --s1: #8a3038; --s2: #5c6334; --s3: #7d5c14; --s4: #5b3a5e; }
+:root[data-style="christmas"] { --s1: #1f4a35; --s2: #8c2626; --s3: #274a66; --s4: #785a14; }
+:root[data-style="masculine"] { --s1: #4a3527; --s2: #3c5f62; --s3: #45566a; --s4: #5f6136; }
+:root[data-style="animated"] { --s1: #2f6fb0; --s2: #2f7d4f; --s3: #b3500f; --s4: #8a4bab; }
+[data-study="general"] { --st: var(--s1); }
+[data-study="chronological"] { --st: var(--s2); }
+[data-study="themes"] { --st: var(--s3); }
+[data-study="audience"] { --st: var(--s4); }
+#pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) clamp(36px, 30%, 260px) auto; background: var(--st); border: 2px solid var(--st); color: #fff; font-weight: 600; min-height: 54px; }
+#pathView#pathView .ps-row .pc-icon { width: 30px; height: 30px; display: grid; place-items: center; }
+#pathView#pathView .ps-row .pc-icon svg { width: 26px; height: 26px; }
+#pathView#pathView .ps-row[data-study] .ps-pct { color: #fff; }
+#pathView#pathView .ps-row[data-study] .bar { background: rgb(255 255 255 / .3); }
+#pathView#pathView .ps-row[data-study] .bar span { background: #fff; }
+/* The one you're in has a light ring inside its color. */
+#pathView#pathView .ps-row[data-study].is-active { border-color: var(--st); box-shadow: inset 0 0 0 2.5px #fff; font-weight: 700; }
+.path-card[data-study] { border-color: var(--st); overflow: hidden; padding-top: 0; }
+.path-card[data-study] .pc-top { background: var(--st); color: #fff; margin: 0 -16px 6px; padding: 12px 16px; }
+.path-card[data-study] .pc-top :is(h3, .pc-kind, .pc-badge) { color: #fff; }
+.path-card[data-study] .pc-icon { background: rgb(255 255 255 / .18); color: #fff; }
+.path-card[data-study].is-active { box-shadow: 0 0 0 3px color-mix(in srgb, var(--st) 35%, transparent); }
+.path-card[data-study] button.small { background: var(--st); border-color: var(--st); color: #fff; }
+.setup-path[data-study] { border-color: var(--st); }
+.setup-path[data-study] .pc-icon { background: var(--st); color: #fff; }
+.setup-path[data-study][aria-pressed="true"] { background: var(--st); border-color: var(--st); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--st) 35%, transparent); }
+.setup-path[data-study][aria-pressed="true"] small { color: #fff; }
+:is(.path-card, .path-head)[data-study] .bar span { background: var(--st); }
+.continue-btn[data-study] { background: var(--st); color: #fff; }
+@container (max-width: 345px) { #pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) auto; } #pathView#pathView .ps-row[data-study] .bar { display: none; } }

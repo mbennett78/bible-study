@@ -14,6 +14,14 @@ function migrate(s) {
   return s;
 }
 
+// Christmas week, when the app was given as a gift: December 25 to 31, 2026, by the clock on the
+// person's own device. Tests set __today.
+export function christmasWeek(now = new Date(globalThis.__today || Date.now())) {
+  return now >= new Date(2026, 11, 25) && now < new Date(2027, 0, 1);
+}
+// Settled once per open, so the look can't change halfway through a visit.
+const NATIVITY_WEEK = christmasWeek();
+
 const defaults = {
   dataVersion: DATA_VERSION,
   savedAt: "",
@@ -58,6 +66,8 @@ const defaults = {
   buddyTogether: 0,         // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
   buddyMemory: [],          // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
   style: "classic",         // the default look for new people. classic | classic2 | sage | nativity | easter | fall | christmas | masculine ("Animated") | animated ("For kids")
+  lookPicked: false,        // they chose a look themselves, so the Christmas week look leaves it alone
+  merryChristmas: false,    // the one-time Merry Christmas has been shown
   margin: true,             // learning path margin open
   yearPace: true,           // suggest a daily reading to finish a path in a year
   journal: {},              // { "JHN.3": { text, prayer, gratitude, answered, created, updated } }
@@ -122,8 +132,10 @@ const markRemoved = (k) => { state.removed = { ...(state.removed || {}), [k]: ne
 const unremove = (k) => { if (state.removed?.[k]) { const r = { ...state.removed }; delete r[k]; state.removed = r; } };
 
 export const store = {
-  get: (k) => state[k],
-  set(k, v) { state[k] = v; save(); },
+  // Nobody picked a look? During Christmas week they see Nativity, and afterward the usual one.
+  // The saved look isn't touched, so there is nothing to undo.
+  get: (k) => (k === "style" && NATIVITY_WEEK && !state.lookPicked && state.style === defaults.style ? "nativity" : state[k]),
+  set(k, v) { state[k] = v; if (k === "style") state.lookPicked = true; save(); },
   isRead: (book, ch) => Boolean(state.read[`${book}.${ch}`]),
   setRead(book, ch, on) {
     const k = `${book}.${ch}`;
@@ -282,6 +294,7 @@ export const store = {
     const ids = new Set(state.archives.map((a) => a.id));
     state.archives = [...state.archives, ...(data.archives || []).filter((a) => !ids.has(a.id))];
     if ((data.trivia?.answered || 0) > (state.trivia?.answered || 0)) state.trivia = data.trivia;
+    if (data.merryChristmas) state.merryChristmas = true;
     if (!state.activePath && data.activePath) state.activePath = data.activePath;
     state.highlights = byNewer(state.highlights, data.highlights);
     if (data.place && (data.place.at || "") > (state.place?.at || "")) state.place = data.place;

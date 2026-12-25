@@ -8,13 +8,14 @@ import { createRequire } from "node:module";
 
 const pw = createRequire(import.meta.url)("playwright");
 // Buddy's mood changes with the day and hour; tests keep him in a happy mood so they don't
-// depend on today's date (buddydays.mjs tests the moods themselves).
+// depend on today's date (buddydays.mjs tests the moods themselves). For the same reason the
+// Christmas week look and greeting see an ordinary day (christmas.mjs tests those).
 export const chromium = {
   ...pw.chromium,
   launch: async (...a) => {
     const browser = await pw.chromium.launch(...a);
     const newContext = browser.newContext.bind(browser);
-    browser.newContext = async (...o) => { const ctx = await newContext(...o); await ctx.addInitScript(() => { window.__buddyMood ??= "happy"; }); return ctx; };
+    browser.newContext = async (...o) => { const ctx = await newContext(...o); await ctx.addInitScript(() => { window.__buddyMood ??= "happy"; window.__today ??= "2026-11-30T12:00:00"; }); return ctx; };
     return browser;
   },
 };
