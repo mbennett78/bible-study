@@ -756,13 +756,13 @@ function updateFollow() {
   if (key === followKey) return;
   followKey = key;
   const ref = it.end > it.start ? `${chapter}:${it.start}-${it.end}` : `${chapter}:${it.start}`;
-  follow.innerHTML = `<button type="button" class="fl-bar" aria-expanded="${followOpen}"><span class="fl-ref">${esc(ref)}</span><span class="fl-head">${esc(it.head)}</span><span class="fl-more" aria-hidden="true">${followOpen ? "▾" : "▸"}</span></button>
+  follow.innerHTML = `<button type="button" class="fl-x" data-fl="off" aria-label="Close these study notes">✕</button><button type="button" class="fl-bar" aria-expanded="${followOpen}"><span class="fl-ref">${esc(ref)}</span><span class="fl-head">${esc(it.head)}</span><span class="fl-more" aria-hidden="true">${followOpen ? "▾" : "▸"}</span></button>
     <div class="fl-body"${followOpen ? "" : " hidden"}><p>${esc(it.text)}</p><div class="fl-acts"><button type="button" class="small" data-fl="all">All verse notes</button><button type="button" class="small" data-fl="note">Add to my notes</button><button type="button" class="small quiet-link" data-fl="off">Hide these</button></div></div>`;
   follow.querySelector(".fl-bar").addEventListener("click", () => { followOpen = !followOpen; followKey = ""; updateFollow(); });
   follow.querySelectorAll("[data-fl]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.fl === "all") { showRef(); notesTab = "verses"; renderNotes(book, chapter); $("#refPanel")?.scrollIntoView({ block: "start", behavior: "smooth" }); }
     if (b.dataset.fl === "note") openVerseSheet(it.start);
-    if (b.dataset.fl === "off") { store.set("followNotes", false); follow.hidden = true; mascotSay("Okay. Turn follow-along notes back on in Settings."); }
+    if (b.dataset.fl === "off") { store.set("followNotes", false); follow.hidden = true; savedNote("Hidden. Settings, under Reading, brings them back.", 4000); }
   }));
 }
 let followTick = 0;
@@ -1803,7 +1803,7 @@ document.addEventListener("input", (e) => {
 // It's the same chat as under each chapter (moved into the sheet while it's open).
 const chatSheet = document.createElement("dialog");
 chatSheet.className = "chat-sheet"; chatSheet.id = "chatSheet"; chatSheet.setAttribute("aria-label", "Ask my Bible helper");
-chatSheet.innerHTML = `<div class="chat-sheet-head"><span class="buddy buddy-inline" aria-hidden="true"></span><h2>Ask ${esc(buddyName())} anything!<small>Meaning, history, culture, people, places, words in Hebrew and Greek, or how to live it out. A gift for the family from the app's developer.</small></h2><button type="button" class="close-x" id="chatSheetClose" aria-label="Close">×</button></div>`;
+chatSheet.innerHTML = `<div class="chat-sheet-head"><span class="buddy buddy-inline" aria-hidden="true"></span><h2>Ask ${esc(buddyName())} anything!<small>Meaning, history, culture, people, places, words in Hebrew and Greek, or how to live it out. A gift for the family from the app's developer.</small></h2><button type="button" class="close-x" id="chatSheetClose" aria-label="Close">✕</button></div>`;
 document.body.append(chatSheet);
 chatSheet.querySelector(".buddy-inline").innerHTML = BUDDY_SVG;
 $("#chatSheetClose").addEventListener("click", () => chatSheet.close());
@@ -3717,8 +3717,8 @@ function renderSetup() {
         <p class="muted small-print">For now everything is saved on this device. Tap Finish to start reading.</p>`;
   }
 }
-$("#setupNext").addEventListener("click", () => { if (setupAt < SETUP_STEPS.length - 1) { setupAt += 1; renderSetup(); } else closeSetup(true); });
-$("#setupBack").addEventListener("click", () => { if (setupAt) { setupAt -= 1; renderSetup(); } });
+$("#setupNext").addEventListener("click", () => { if (setupAt < SETUP_STEPS.length - 1) { setupAt += 1; renderSetup(); $("#setup").scrollTop = 0; } else closeSetup(true); });
+$("#setupBack").addEventListener("click", () => { if (setupAt) { setupAt -= 1; renderSetup(); $("#setup").scrollTop = 0; } });
 $("#setupLater").addEventListener("click", () => closeSetup(false));
 $("#setup").addEventListener("cancel", (e) => { e.preventDefault(); closeSetup(false); });
 function renderSetupCard() {
@@ -4726,6 +4726,9 @@ refDrawer.setAttribute("aria-label", "Reference and Resources");
 const refEdge = pullTab("refEdge", "", () => !refDrawer.hidden, (out) => setRefDrawer(out));
 const refScrim = Object.assign(document.createElement("div"), { className: "margin-scrim ref-scrim", hidden: true });
 refScrim.addEventListener("click", () => setRefDrawer(false));
+// Its own title and Close button, always at the top of the panel however far down someone reads.
+refDrawer.innerHTML = `<div class="ref-top"><strong>Reference &amp; Resources</strong><button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
+refDrawer.querySelector("#refClose").addEventListener("click", () => setRefDrawer(false));
 document.body.append(refScrim, refDrawer);
 pullTabs.prepend(refEdge);
 refDrawer.append($("#studyNotes"));
@@ -4749,7 +4752,7 @@ function setRefDrawer(out) {
 }
 // Going to a verse or a passage from the panel: put it away first, so the text can be seen.
 refDrawer.addEventListener("click", (e) => { if (e.target.closest("[data-verse], [data-go], [data-ch], .sc-v, .sc-ref, [data-ask]")) setRefDrawer(false); }, true);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setRefDrawer(false); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape" || document.querySelector("dialog[open]")) return; setRefDrawer(false); if (document.querySelector(".margin-scrim:not(.ref-scrim)")) setMargin(false); });
 // Is there room beside the text? (The page's own width decides, as in styles.css.)
 function checkRefSide() {
   if ($("#view-read").hidden) return false;
@@ -5768,6 +5771,13 @@ let joinedFrom = null;
     }
   }
 }
+function showInvite(el) {
+  const x = Object.assign(document.createElement("button"), { type: "button", className: "dlg-x", textContent: "✕" });
+  x.setAttribute("aria-label", "Close");
+  x.addEventListener("click", () => el.remove());
+  el.prepend(x);
+  ($("#setup").open ? $("#setup") : document.body).append(el);
+}
 function inviteWelcome() {
   if (!joinedFrom) return;
   const standaloneNow = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -5777,7 +5787,7 @@ function inviteWelcome() {
     el.innerHTML = `<p><strong>Welcome${joinedFrom.to ? `, ${esc(joinedFrom.to)}` : ""}!</strong> ${joinedFrom.from ? `${esc(joinedFrom.from)} invited you to this Bible study app.` : "You've been invited to this Bible study app."}</p>
       ${hasKey ? "" : `<p class="small-print">One step left: get your own free Bible key from API.Bible. It takes about 5 minutes, and the steps are right below. (Each person has their own key: API.Bible's rules don't allow sharing one.)</p>`}
       <button class="small" id="inviteOk">${hasKey ? "OK" : "Show me the steps"}</button>`;
-    ($("#setup").open ? $("#setup") : document.body).append(el);
+    showInvite(el);
     el.querySelector("#inviteOk").addEventListener("click", () => {
       el.remove();
       if (hasKey) return;
@@ -5791,7 +5801,7 @@ function inviteWelcome() {
   el.innerHTML = `<p><strong>You're all set${joinedFrom.to ? `, ${esc(joinedFrom.to)}` : ""}.</strong> ${joinedFrom.from ? esc(joinedFrom.from) + " shared" : "This invite shared"} a Bible key with you, so the Bible text is ready to read.</p>
     ${standaloneNow ? "" : `<p class="small-print">To keep it as an app: tap the Share button, then <strong>Add to Home Screen</strong>. If the Home Screen app asks for a key, paste this invite code into the key box: <button class="small" id="copyInvite">Copy invite code</button></p>`}
     <button class="small" id="inviteOk">OK</button>`;
-  ($("#setup").open ? $("#setup") : document.body).append(el);
+  showInvite(el);
   el.querySelector("#inviteOk").addEventListener("click", () => el.remove());
   el.querySelector("#copyInvite")?.addEventListener("click", async (e) => { try { await navigator.clipboard.writeText(joinedFrom.code); e.target.textContent = "Copied ✓"; } catch { e.target.textContent = joinedFrom.code; } });
 }
@@ -5825,10 +5835,23 @@ HTMLDialogElement.prototype.showModal = function showModalWithX(...args) {
     const x = Object.assign(document.createElement("button"), { type: "button", className: "dlg-x", textContent: "✕" });
     x.setAttribute("aria-label", "Close");
     x.addEventListener("click", () => { const ev = new Event("cancel", { cancelable: true }); this.dispatchEvent(ev); if (!ev.defaultPrevented && this.open) this.close(); });
-    this.append(x);
+    // The holder takes no room and stays at the top, so the ✕ never scrolls out of sight.
+    const holder = Object.assign(document.createElement("div"), { className: "dlg-x-hold" });
+    holder.append(x); this.prepend(holder);
   }
   return showModalOriginal.apply(this, args);
 };
+// A tap on the dimmed page outside a popup closes it. Not where that could lose something: setup,
+// a new password, a drawing, or a quiz in progress. (Buddy's chat has its own rule, above.)
+const KEEP_OPEN = "#setup, .pw-sheet, .ink-sheet, .chat-sheet, .quest, #merryChristmas";
+const outsideOf = (d, e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+let pressedOutside = null;
+document.addEventListener("pointerdown", (e) => { pressedOutside = e.target.matches?.("dialog[open]") && outsideOf(e.target, e) ? e.target : null; }, true);
+document.addEventListener("click", (e) => {
+  const d = e.target;
+  if (d !== pressedOutside || !d.open || !outsideOf(d, e) || d.matches(KEEP_OPEN) || d.querySelector(".g-play")) return;
+  d.close();
+});
 
 /* ---------- Merry Christmas, once ---------- */
 // Only for someone signing in for the first time during Christmas week. It opens on top of
@@ -5838,7 +5861,7 @@ function merryChristmas() {
   store.set("merryChristmas", true);
   const d = Object.assign(document.createElement("dialog"), { id: "merryChristmas", innerHTML: merryChristmasHtml() });
   d.setAttribute("aria-label", "Merry Christmas");
-  d.querySelector(".mx-go").addEventListener("click", () => d.close());
+  d.querySelectorAll(".mx-go, .mx-x").forEach((b) => b.addEventListener("click", () => d.close()));
   d.addEventListener("close", () => d.remove());
   document.body.append(d);
   d.showModal();
@@ -5964,7 +5987,7 @@ const tourEl = document.createElement("div");
 tourEl.className = "tour"; tourEl.hidden = true;
 tourEl.innerHTML = `<div class="tour-ring" aria-hidden="true"></div>
   <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-    <div class="tour-top"><span class="tour-icon" id="tourIcon" aria-hidden="true"></span><span class="tour-count" id="tourCount"></span><button type="button" class="tour-skip" id="tourSkip">Skip tour</button></div>
+    <div class="tour-top"><span class="tour-icon" id="tourIcon" aria-hidden="true"></span><span class="tour-count" id="tourCount"></span><button type="button" class="tour-skip" id="tourSkip">✕ Skip tour</button></div>
     <h2 id="tourTitle"></h2>
     <p id="tourText"></p>
     <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
@@ -6093,11 +6116,11 @@ document.querySelectorAll("#view-settings h2.settings-group").forEach((h) => {
 });
 document.querySelector("#view-settings .settings-jump")?.remove();
 // "Saved ✓": a short note each time a setting changes, so it feels done.
-function savedNote(text = "Saved ✓") {
+function savedNote(text = "Saved ✓", ms = 1600) {
   let el = document.querySelector(".saved-note");
   if (!el) { el = Object.assign(document.createElement("div"), { className: "saved-note" }); el.setAttribute("role", "status"); document.body.append(el); }
   el.textContent = text; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
-  clearTimeout(savedNote.t); savedNote.t = setTimeout(() => el.classList.remove("show"), 1600);
+  clearTimeout(savedNote.t); savedNote.t = setTimeout(() => el.classList.remove("show"), ms);
 }
 $("#view-settings").addEventListener("change", (e) => { if (e.target.matches("input:not([type=file]):not([type=password]), select, textarea")) savedNote(); });
 // Opens whichever Settings group holds this spot (for links that take you to a setting).

@@ -299,6 +299,8 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
   dlg.setAttribute("aria-label", "Bible games");
   document.body.append(dlg);
   dlg.addEventListener("close", stopTimer);
+  // Escape in the middle of a round asks first, just like the ✕.
+  dlg.addEventListener("cancel", (e) => { if (dlg.querySelector(".g-play")) { e.preventDefault(); dlg.querySelector("[data-close]")?.click(); } });
 
   const saved = () => { const g = { players: [], board: {}, seen: [], sound: true, last: {}, ...(store.get("game") || {}) }; g.mine = { ...emptyProgress(), ...(g.mine || {}) }; return g; };
   const save = (patch) => store.set("game", { ...saved(), ...patch });
