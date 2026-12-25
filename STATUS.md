@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v425 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v426 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v426. Your place is kept however you leave it: the book name at the top, the book list, Home, history and saved verses all open a passage beside the one you were in (goPassage in js/app.js), saved to the verse. Next and previous chapter just turn the page. At six open, a new one replaces the one not opened for the longest. The book list (left) and Reference & resources (right) are pull-out tabs on every screen (pullTab in js/app.js): beside the text where there's room, sliding over it on phones and upright iPads, where the closed tabs sit in the page's side border. They stay how they were left. The Bible text fills the page, its words grow on wide screens, and A− and A+ beside Read aloud change their size. (v425 is the iPhone Duo work.)
 - Fri Dec 25, CT: v425, fits Apple's folding iPhone Duo. Opening, closing or turning the phone (or an iPad) keeps the verse you were reading. Opened flat, the side menu is tighter so Buddy fits below it. Opened upright, long book names stay whole on their tiles. Closed and sideways, the top bar is one line. On every device, the Menu window's Close button no longer covers its title, and Help opens at the top. Tested at Apple's published Safari sizes, not on a real Duo.
 - Fri Dec 25, CT: v424. Each of the four Bible studies has its own color, chosen to match each look (--s1 to --s4 in styles.css), on the Bible study page and in setup.
 - Fri Dec 25, CT: v423. On iPads and computers every look's header shows its whole picture (headerScene in js/art.js), with a soft blurred copy filling the sides on wide screens; phones are unchanged. The verse of the day no longer picks up the section title after the verse. (v422 is left for the folding-phone update.)
