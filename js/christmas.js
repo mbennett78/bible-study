@@ -23,6 +23,7 @@ export function preloadChristmas() {
 
 export function merryChristmasHtml() {
   return `<div class="mx">
+    <button type="button" class="mx-x" aria-label="Close">✕</button>
     <div class="mx-sky" aria-hidden="true">${DOTS.map(twinkle).join("")}</div>
     <div class="mx-land" role="img" aria-label="Wise men on camels crossing the desert to the stable in Bethlehem, where Mary and Joseph kneel beside baby Jesus">
       <picture><source media="(max-aspect-ratio: 5/4)" srcset="img/nativity-land-near.webp"><img src="img/nativity-land.webp" alt=""></picture>

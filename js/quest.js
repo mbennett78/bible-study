@@ -286,7 +286,8 @@ export function createQuest({ store, esc, lively, lookColors, myName, practice, 
   const stop = () => { clearInterval(tick); tick = 0; waits.forEach(clearTimeout); waits = []; };
   dlg.addEventListener("close", stop);
   // Escape closes it too: stop Buddy and the candle at once, before any timer can fire.
-  dlg.addEventListener("cancel", () => { stop(); game = null; });
+  // In the middle of a game it asks first, just like the ✕.
+  dlg.addEventListener("cancel", (e) => { if (game && !game.over) { e.preventDefault(); dlg.querySelector("[data-close]")?.click(); return; } stop(); game = null; });
 
   function paint(html) {
     dlg.classList.toggle("still", reduce());
