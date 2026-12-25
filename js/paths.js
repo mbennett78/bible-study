@@ -74,8 +74,8 @@ export const PATHS = [
   },
   {
     id: "general",
-    name: "My Bible",
-    short: "My Bible",
+    name: "Traditional Study",
+    short: "Traditional",
     blurb: "Your Bible, straight through in the order it's printed, Genesis to Revelation, one section at a time.",
     note: "This is the order of the 66 books in Protestant Bibles. Catholic and Orthodox Bibles include a few more books, which aren't part of this plan.",
     stages: [
@@ -107,7 +107,7 @@ export const AUDIENCE_NOTES = {
     src: ["John E. Hartley, The Book of Job, NICOT (Eerdmans, 1988)", "Tremper Longman III and Raymond B. Dillard, An Introduction to the Old Testament, 2nd ed. (Zondervan, 2006)"] },
 };
 
-export const PATH_ORDER = ["general", "chronological", "themes", "audience"]; // My Bible (id "general") first, then the three self-guided studies
+export const PATH_ORDER = ["general", "chronological", "themes", "audience"]; // Traditional Study (id "general", once called My Bible) first, then the other three
 export const PATH_BY_ID = Object.fromEntries(PATHS.map((p) => [p.id, p]));
 
 // "PSA 42-72" -> [{book:"PSA", chapter:42}, ...]

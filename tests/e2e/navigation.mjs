@@ -18,7 +18,11 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(900);
   check("Home shows even when a path has no start date", (await page.$$("#homeView .resume-card")).length > 0);
-  check("Home shows My Bible and the three studies as four equal boxes", (await page.$$("#homeView .path-cards.four .path-card")).length === 4 && Boolean(await page.$("#homeView .path-cards.four .my-bible")));
+  check("Home shows Traditional Study and the three studies as four equal boxes", (await page.$$("#homeView .path-cards.four .path-card")).length === 4 && Boolean(await page.$("#homeView .path-cards.four .my-bible")));
+  check("the studies are named, in order", (await page.$$eval("#homeView .path-card h3", (h) => h.map((x) => x.textContent).join())) === "Traditional Study,Chronological Study,Study by Theme,Study by Audience/Type");
+  await page.click("#homeBooks"); await page.waitForTimeout(200);
+  check("the big Read the Bible button on Home opens the book tiles", await page.$eval("#picker", (d) => d.open) && (await page.$$("#picker .book-tiles button")).length === 66);
+  await page.click("#pickerClose");
   check("no shopping links anywhere", !(await page.$("#view-shop")) && !(await page.$("#homeShop")) && !/amazon/i.test(await page.content()));
   check("the bottom menu sits on the very bottom", await page.evaluate(() => { const r = document.querySelector(".tabbar").getBoundingClientRect(); return Math.abs(r.bottom - innerHeight) < 2; }));
   await page.click("#dailyCustom"); await page.waitForTimeout(150);

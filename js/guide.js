@@ -13,7 +13,9 @@ export const GUIDE = [
     "You never need a Bible key. Your family sign-in brings the Bible versions to every device.",
   ] },
   { id: "around", icon: "🧭", title: "Getting around", tips: [
-    "The buttons along the bottom go to Home, Read, My Bible, Journal, Bible study and Settings. Tap ☰ at the top left for the side menu, with My notes, Journal and Games. On an iPad or computer, Notes and Games are down the side too.",
+    "The buttons along the bottom go to Home, Read, Journal, Bible study and Settings. Tap ☰ at the top left for the side menu, with My notes, Journal and Games. On an iPad or computer, Notes and Games are down the side too.",
+    "On Home, tap Read the Bible to pick any book and chapter. On a phone, the wide Books button at the top of every screen does the same.",
+    "Read takes you back to the verse where you left off.",
     "Home's top card takes you back to where you left off.",
     "Tap ❓ at the top of any screen for help with that screen, or take the tour.",
   ] },
@@ -54,7 +56,7 @@ export const GUIDE = [
     "Want privacy? Set a journal passcode in Settings.",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
-    "My Bible reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way.",
+    "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My reading there for what you've read, your history and your saved verses.",
     "Each study keeps its own place, so you can switch any time.",
     "✅ Quick check: after you read a chapter, a few questions on it, right under the chapter.",
     "🎲 Games: Bible Spin and the other games are behind the Games button. Bible Spin plays like a game show, with a lamp to fill, jewels to win and a bonus round. Open the daily treasure chest, try the three daily missions, and level up from Seeker to Wise elder. Your scores are only yours.",
@@ -86,7 +88,7 @@ export const QUICK_GUIDE = [
     "Keep it like an app: tap the Share button (the square with an arrow), then Add to Home Screen.",
   ] },
   { icon: "📖", title: "Reading", tips: [
-    "Tap Read at the bottom. To pick a book and chapter, tap the name at the top (like Genesis 12). The arrows beside it go to the next or last chapter.",
+    "Tap Read at the bottom. It opens right where you left off. To pick a book and chapter, tap Read the Bible on Home, or the wide Books button at the top (on an iPad, the name at the top, like Genesis 12). The arrows beside it go to the next or last chapter.",
     "The app always remembers your place. Close it any time; it opens right where you left off.",
     "Bible only shows just the words. Study Bible adds four buttons above the passage: Setting the stage, Background, Cross-references, and When and where (with maps).",
     "Jump to another passage opens a second passage in a tab, so your place stays one tap away.",

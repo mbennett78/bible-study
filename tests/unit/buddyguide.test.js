@@ -2,7 +2,7 @@
 // helper, seasons fall on the right days, and the welcome and study nudges read naturally.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { APP_GUIDE, guideAnswer, seasonNow, welcomeLine, sessionNudge, sessionWords, timeAnswer } from "../../js/buddyguide.js";
+import { APP_GUIDE, guideAnswer, seasonNow, sessionNudge, sessionWords, timeAnswer } from "../../js/buddyguide.js";
 
 test("app questions point to the right place", () => {
   const where = (q) => guideAnswer(q)?.go;
@@ -47,14 +47,6 @@ test("seasons fall on the right days", () => {
   assert.equal(seasonNow(new Date(2026, 3, 3), easter26)?.key, "goodfriday");
   assert.equal(seasonNow(new Date(2026, 2, 29), easter26)?.key, "palmsunday");
   assert.equal(seasonNow(new Date(2026, 6, 14), easter26), null);
-});
-
-test("welcome back remembers their place", () => {
-  assert.equal(welcomeLine({ name: "Ruth", place: "John 3", away: 864e5 }), "Welcome back, Ruth! Last time you were in John 3. Want to pick up there?");
-  assert.match(welcomeLine({ place: "Genesis 12", study: "Chronological", away: 3 * 864e5 }), /It's been 3 days\. You were in Genesis 12, in your Chronological study\./);
-  assert.match(welcomeLine({ away: 20 * 864e5 }), /I missed you/);
-  assert.match(welcomeLine({ name: "Mel", hello: "Good morning", place: "John 1" }), /^Good morning, Mel! Welcome back\. Last time/);
-  assert.match(welcomeLine({ place: "Luke 2", season: { line: "It's Advent! 🕯️" } }), /^It's Advent!/);
 });
 
 test("study time nudges come at 30 and 90 minutes, once each", () => {

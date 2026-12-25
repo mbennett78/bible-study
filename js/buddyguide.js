@@ -1,5 +1,4 @@
-// Buddy's own know-how, with no internet and no AI: where things are in the app, a warm
-// "welcome back" that remembers where they left off, what day and season it is, and how long
+// Buddy's own know-how, with no internet and no AI: where things are in the app, what day and season it is, and how long
 // they've been studying. Everything here is plain words and simple rules, so it always works.
 
 // "Where do I change the text size?" -> a short answer and the place to show them.
@@ -21,7 +20,7 @@ export const APP_GUIDE = [
   { keys: /photo|camera|add a picture|attach/, say: "In Notes or Journal, tap 📷 Photo under the writing box. It opens your photos or your camera.", go: ["notes", null], label: "Open my notes" },
   { keys: /game|bible spin|trivia|quiz|play/, say: "Games is where Bible Spin lives. Spin the wheel, answer questions, and collect all seven jewels!", go: "games", label: "Let's play" },
   { keys: /bible stud(y|ies)|reading plan|chronological|\bstudies\b|\bpath\b/, say: "Bible study has self-guided studies: through the Bible in time order, by theme, and more.", go: ["path", null], label: "Open Bible study" },
-  { keys: /left off|leave off|where (was|am) i|keep reading|last (chapter|time)|my bible/, say: "Home's top card and My Bible both take you right back to where you left off.", go: ["books", "#myBibleGo"], label: "Take me there" },
+  { keys: /left off|leave off|where (was|am) i|keep reading|last (chapter|time)|my bible|my reading/, say: "The Read button and My reading both take you right back to where you left off.", go: ["books", "#myBibleGo"], label: "Take me there" },
   { keys: /word (meaning|means)|tap a word|hebrew|greek|original language|strong'?s/, say: "Tap any word in the Bible to see what it means, with the Hebrew or Greek behind it. You can turn that on or off in Settings.", go: ["settings", "#wordTap"], label: "Show me" },
   { keys: /study notes|commentary|history|maps?|cross.?ref/, say: "Scroll below any chapter for its study notes: history, maps, word studies, what scholars say, and cross-references.", go: ["read", null], label: "Go to my chapter" },
   { keys: /rename (you|buddy)|your name|call you|hide (you|buddy)|turn (you|buddy) off|quiet|too chatty|be quiet|move (you|buddy)/, say: "You can rename me, make me quieter, or hide me in Settings, under My study buddy. You can also drag me up or down the edge. I won't mind! 😊", go: ["settings", "#buddyCard"], label: "Show me" },
@@ -80,19 +79,6 @@ export function seasonNow(now = new Date(), easter = null) {
 }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-
-// "Welcome back! Last time you were in John 3." Once a day, on Home, never over the Bible.
-// away: milliseconds since they last opened the app (0 if this is the first time).
-// hello: "Good morning" or "Good evening" when it's that time of day (it stands in for his
-// separate time-of-day hello, so he says one thing, not two).
-export function welcomeLine({ name = "", place = "", study = "", away = 0, season = null, hello = "" } = {}) {
-  const hi = hello ? `${hello}${name ? `, ${name}` : ""}! Welcome back.` : `Welcome back${name ? `, ${name}` : ""}!`;
-  const days = Math.round(away / 864e5);
-  const gap = days >= 14 ? " I missed you! 💛" : days >= 2 ? ` It's been ${plural(days, "day")}.` : "";
-  const where = study && place ? ` You were in ${place}, in your ${study} study.` : place ? ` Last time you were in ${place}.` : "";
-  const ask = place ? " Want to pick up there?" : "";
-  return `${season ? `${season.line} ` : ""}${hi}${gap}${where}${ask}`.trim();
-}
 
 // "How long have I been studying?" in plain words.
 export function sessionWords(ms) {

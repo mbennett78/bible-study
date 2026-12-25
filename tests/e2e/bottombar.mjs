@@ -64,8 +64,9 @@ try {
     // The Journal button, and the two ways to read.
     await page.evaluate(() => document.querySelector(".tabbar [data-view=journal]").click()); await page.waitForTimeout(300);
     check(`${dev}: the Journal button opens My Journey`, /My Journey/.test(await page.textContent("#diaryToday")) && await page.$eval(".tabbar [data-view=journal]", (b) => b.getAttribute("aria-current") === "page"));
-    await page.evaluate(() => document.querySelector(".tabbar [data-view=books]").click()); await page.waitForTimeout(200);
-    check(`${dev}: My Bible goes back to the books`, await page.$eval('[data-seg="progress"]', (b) => b.getAttribute("aria-selected") === "true"));
+    await page.evaluate(() => { document.querySelector(".tabbar [data-view=path]").click(); document.querySelector("#toMyBible").click(); }); await page.waitForTimeout(200);
+    check(`${dev}: My reading is under Bible study, not in the menu`, !(await page.$(".tabbar [data-view=books]")) && await page.$eval(".tabbar [data-view=path]", (b) => b.getAttribute("aria-current") === "page"));
+    check(`${dev}: My reading goes back to the books`, await page.$eval('[data-seg="progress"]', (b) => b.getAttribute("aria-selected") === "true"));
     await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(300);
     await page.click('[data-readmode="plain"]');
     check(`${dev}: "Bible only" hides the study notes and tools`, await page.$eval("#studyNotes", (n) => getComputedStyle(n).display === "none") && await page.$eval(".study-tools", (n) => getComputedStyle(n).display === "none") && await page.$eval("#reader", (n) => getComputedStyle(n).display !== "none"));
@@ -75,6 +76,26 @@ try {
     check(`${dev}: pinch zoom allowed, page starts at the screen's size`, ((v) => /initial-scale=1/.test(v) && !/maximum-scale|user-scalable=no/.test(v))(await page.getAttribute('meta[name="viewport"]', "content")));
     check(`${dev}: the tab says Bible study`, /Bible study/.test(await page.textContent(".tabbar")) && !/My path/.test(await page.textContent(".tabbar")));
     check(`${dev}: no page errors`, !errors.length, errors.join(" | "));
+    await ctx.close();
+  }
+  // The book and chapter button: easy to see and tap on every phone, even beside a version list
+  // with long names (the iPhone makes that list as wide as its longest name) and larger text.
+  for (const [width, uiScale, book, chapter] of [[320, 100, "1TH", 5], [320, 125, "SNG", 8], [375, 100, "LEV", 3], [390, 125, "SNG", 8], [430, 100, "PSA", 119], [820, 100, "SNG", 8]]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
+    await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Words.</p>" } } }));
+    await ctx.addInitScript(([uiScale, book, chapter]) => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", uiScale, last: { book, chapter } })), [uiScale, book, chapter]);
+    const page = await ctx.newPage();
+    await page.goto(site.url); await page.waitForTimeout(700);
+    await page.evaluate(() => { document.querySelector("#acctBtn").hidden = false; const v = document.querySelector(".version-switch"); v.hidden = false; v.innerHTML = "<select><option>NASB</option><option>New American Standard Bible 1995</option></select>"; });
+    for (const view of ["home", "read"]) {
+      await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view); await page.waitForTimeout(300);
+      const m = await page.evaluate(() => { const box = (s) => document.querySelector(s).getBoundingClientRect(), b = box("#refButton"), l = document.querySelector("#refLabel"); return { w: Math.round(b.width), h: Math.round(b.height), cut: l.scrollWidth - l.clientWidth, bar: Math.round(box(".topbar").height), menu: Math.round(box("#menuBtn").right), wide: document.documentElement.scrollWidth - innerWidth, hit: Boolean(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest("#refButton")) }; });
+      if (width < 700) check(`${width}px, text ${uiScale}%, ${view}: the book button is big, and its whole name shows`, m.h >= 44 && m.w >= width * .55 && m.cut <= 0 && m.hit && m.menu <= width && m.wide <= 0, JSON.stringify(m));
+      else check(`iPad, ${view}: the top bar stays on one line`, m.bar < 70 && m.hit, JSON.stringify(m));
+    }
+    await page.click("#refButton"); await page.waitForTimeout(300);
+    check(`${width}px: it opens the book list, with Close in the corner`, await page.evaluate(() => { const p = document.querySelector("#picker"), c = document.querySelector("#pickerClose").getBoundingClientRect(); return p.open && p.getBoundingClientRect().right - c.right < 40; }));
     await ctx.close();
   }
 } catch (e) { stopped = e; } finally {

@@ -25,20 +25,14 @@ try {
   await page.goto(site.url); await page.waitForTimeout(900);
   const bubble = () => page.$eval(".buddy-say", (el) => (el.hidden ? "" : el.textContent));
 
-  for (let i = 0; i < 4 && !(await bubble()); i++) await page.clock.runFor(10000);
-  await page.clock.runFor(1500);
-  const hi = await bubble();
-  check("he welcomes them back on Home", /Welcome back, Mel!/.test(hi), hi);
-  check("he remembers where they were and their study", /Genesis 12/.test(hi) && /Chronological/.test(hi), hi);
-  check("he knows it's been a few days", /It's been 3 days/.test(hi), hi);
-  check("he knows the season (Thanksgiving week)", /Thanksgiving week/.test(hi), hi);
-  await page.$eval(".buddy-say .bs-yes", (b) => b.click()); await page.waitForTimeout(600);
+  // Coming back after days away: no "Welcome back" window, and Buddy doesn't say it either.
+  let said = "";
+  for (let i = 0; i < 6; i++) { await page.clock.runFor(10000); said += ` ${await bubble()}`; }
+  check("no welcome back message when they return", !/welcome back/i.test(said) && !(await page.$("dialog[open]")), said);
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(500);
   const at = await page.evaluate(() => ({ view: document.body.dataset.view, last: JSON.parse(localStorage.getItem("bible-study:v1")).last }));
-  check("Keep reading takes them right back to Genesis 12", at.view === "read" && at.last.book === "GEN" && at.last.chapter === 12, JSON.stringify(at));
-
+  check("Read takes them right back to Genesis 12", at.view === "read" && at.last.book === "GEN" && at.last.chapter === 12, JSON.stringify(at));
   await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click()); await page.waitForTimeout(300);
-  await page.clock.runFor(4 * 60e3);
-  check("he only welcomes them once a day", !/Welcome back/.test(await bubble()));
 
   // App questions: answered right away, with a button to the spot.
   await page.tap(".buddy"); await page.waitForTimeout(500);

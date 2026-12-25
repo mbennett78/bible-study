@@ -13,7 +13,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 - **Reading**: NASB by default (API.Bible), with the ESV (api.esv.org) and up to six more
   versions from the same API.Bible plan (KJV, NKJV where licensed, BSB, WEB and others). Switching
   versions mid-chapter keeps your verse. Tile-based book, chapter and verse picker.
-- **Study paths**: My Bible (canonical order) and three self-guided studies (chronological,
+- **Study paths**: Traditional Study (canonical order) and three self-guided studies (chronological,
   by audience, by theme), each with its own progress, a one-year pace, and "Back to my place".
 - **Study section under every chapter**: Strong's concordance for every Hebrew and Greek
   word, tap-a-word meanings, book introductions, maps, history, science, scholarly views

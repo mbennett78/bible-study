@@ -32,6 +32,7 @@
     <button class="step-btn" id="topPrev" aria-label="Previous chapter">‹</button>
     <button class="ref-button" id="refButton" aria-label="Choose book and chapter">
       <span id="refLabel">John 1</span>
+      <span class="ref-hint" aria-hidden="true">Books</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <button class="step-btn" id="topNext" aria-label="Next chapter">›</button>
@@ -86,7 +87,7 @@
       <div class="study-btns" id="studyBtns" role="group" aria-label="Study this passage">
         <button type="button" data-sheet="stage"><span aria-hidden="true">📜</span>Setting the stage</button>
         <button type="button" data-sheet="history"><span aria-hidden="true">🏛️</span>Background</button>
-        <button type="button" data-sheet="xref"><span aria-hidden="true">🔗</span>Cross-<wbr>references</button>
+        <button type="button" data-sheet="xref"><span aria-hidden="true">🔗</span>Cross-references</button>
         <button type="button" data-sheet="where"><span aria-hidden="true">🧭</span>When and where</button>
       </div>
       <button type="button" class="jump-btn" id="jumpBtn"><span aria-hidden="true"><svg class="jump-mark" viewBox="0 0 24 24" width="26" height="26"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg></span><span><strong>Jump to another passage</strong><small>Your place here is kept. Come back any time.</small></span></button>
@@ -171,7 +172,7 @@
     <!-- Books / tracker -->
     <section id="view-books" class="view" aria-label="Books" hidden>
       <div id="studyScene"></div>
-      <h1>My Bible</h1>
+      <h1>My reading</h1>
       <p class="muted mybible-sub">Tap any book, then a chapter, to read it. Chapters you finish are checked off here.</p>
       <button class="mybible-go" id="myBibleGo"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Keep reading</strong><small id="myBibleGoRef">John 1</small></span><span aria-hidden="true">›</span></button>
       <button class="mybible-go find-go" id="findGo"><span class="mbg-icon" aria-hidden="true">🔍</span><span><strong>Find a verse</strong><small>By what it's about, or the words you remember</small></span><span aria-hidden="true">›</span></button>
@@ -339,7 +340,7 @@
         <label class="switch-row"><span>High contrast<small>Darker, bolder words that are easier to see</small></span><input type="checkbox" role="switch" id="contrastHigh"></label>
         <label class="switch-row"><span>Full screen while reading on a phone<small>The menus slide out of the way as you scroll down. Scroll up a little, or tap the Menu tab, to bring them back.</small></span><input type="checkbox" role="switch" id="focusRead"></label>
         <label class="switch-row"><span>Recorded narrator for the ESV<small>With an ESV key, the ESV is read by a real person's recorded voice. Other versions, and times without a signal, use this device's voice.</small></span><input type="checkbox" role="switch" id="humanVoice"></label>
-        <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in My Bible. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
+        <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in Bible study under My reading. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
         <button type="button" class="small" id="clearKnowledge">Clear my knowledge record</button>
         <label class="switch-row"><span>Follow-along study notes<small>While you read, the study note for the verse you're on shows at the bottom of the page.</small></span><input type="checkbox" role="switch" id="followNotes"></label>
         <label class="switch-row"><span>Tap a word for its meaning<small>Only when you tap. Shows a plain meaning and the Hebrew or Greek.</small></span><input type="checkbox" role="switch" id="wordTap"></label>
@@ -539,10 +540,6 @@
     <button data-view="read">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
       <span>Read</span>
-    </button>
-    <button data-view="books">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>My Bible</span>
     </button>
     <button data-view="journal">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z M6 18a2 2 0 0 1 2-2h10 M10 8h5M10 11h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

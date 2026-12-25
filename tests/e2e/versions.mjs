@@ -74,6 +74,7 @@ try {
 
   // ESV: one-chapter books and the Song of Solomon.
   await page.selectOption(".version-switch select", "ESV"); await page.waitForTimeout(600);
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click()); await page.waitForTimeout(200); // leaving Read saves the place
   for (const [book, ch, want] of [["JUD", 1, "Jude 1:1-25"], ["OBA", 1, "Obadiah 1:1-21"], ["3JN", 1, "3 John 1:1-15"], ["SNG", 2, "Song of Solomon 2"], ["PSA", 119, "Psalms 119"]]) {
     await page.evaluate(([b, c]) => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.last = { book: b, chapter: c }; localStorage.setItem("bible-study:v1", JSON.stringify(s)); }, [book, ch]);
     esvAsked.length = 0;

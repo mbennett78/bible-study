@@ -15,7 +15,7 @@ try {
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(800);
-  await page.evaluate(() => document.querySelector(".tabbar [data-view=books]").click()); await page.waitForTimeout(200);
+  await page.evaluate(() => { document.querySelector(".tabbar [data-view=path]").click(); document.querySelector("#toMyBible").click(); }); await page.waitForTimeout(200);
   await page.evaluate(() => document.querySelector('[data-seg="journal"]').click()); await page.waitForTimeout(300);
   await page.click('#diaryToday [data-add="day"]'); await page.waitForTimeout(200);
 
