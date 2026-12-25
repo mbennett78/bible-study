@@ -2623,7 +2623,7 @@ body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
 .vs-xwords { margin: 0 0 8px; font-family: var(--serif); line-height: 1.55; }
 
 /* ---------- My Notes ---------- */
-@media (max-width: 699.98px), (max-height: 499.98px) { .tabbar .rail-extra { display: none; } }
+@media (max-width: 699.98px), (max-height: 499.98px) { .tabbar .rail-only { display: none; } }
 .notes-new { margin: 14px 0; }
 .notes-find { display: block; margin: 16px 0 8px; }
 .notes-find input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); min-height: 48px; }
@@ -2762,7 +2762,7 @@ textarea.nf-big { font-size: 1.25rem; }
 .buddy.teary .buddy-tear, .buddy.teary .buddy-frown, .buddy.teary .buddy-brow { display: inline; }
 
 /* Quick links at the top of the side margin */
-.margin-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 10px; }
+.margin-quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 0 0 10px; }
 .margin-quick button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 1.15rem; cursor: pointer; min-height: 44px; }
 .margin-quick button span { font-size: .72rem; font-weight: 600; }
 .margin-quick button:hover { border-color: currentColor; }
@@ -2875,11 +2875,6 @@ textarea.nf-big { font-size: 1.25rem; }
 }
 
 /* What's new: a short note on Home after updates (js/whatsnew.js) */
-.news-card { border-left: 5px solid var(--accent, #c9a35a); touch-action: pan-y; transition: opacity .2s; }
-.news-card h2 { margin: 0 0 6px; font-size: 1.1rem; } .news-card ul { margin: 0 0 10px; padding-left: 1.1em; } .news-card li { margin: 4px 0; }
-.news-btns { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-.news-off { background: none; border: 0; padding: 6px 2px; font: inherit; font-size: .9rem; color: inherit; opacity: .75; text-decoration: underline; cursor: pointer; }
-.news-more { margin: -4px 0 10px; } .news-more summary { cursor: pointer; font-size: .92rem; opacity: .8; } .news-more ul { margin: 6px 0 0; }
 
 /* Buddy shows you a spot in the app: a soft glow for a moment, nothing more. */
 .buddy-point { outline: 3px solid var(--accent, #3d8bb0); outline-offset: 4px; border-radius: 10px; animation: buddy-point 1s ease-in-out 3; }
@@ -3610,13 +3605,21 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 .jump-btn strong { display: block; font-size: 1rem; }
 .jump-btn small { display: block; color: var(--muted); font-size: .84rem; }
 body.plain-reading .study-btns { display: none; }
-.pass-tabs { margin: 0 0 12px; }
+/* Several passages open at once: always there above the text, so it's easy to find. */
+.pass-bar { margin: 0 0 12px; padding: 10px 12px 12px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); }
+.pass-bar .pass-tabs { margin: 0 0 10px; }
+.pass-bar .jump-btn { margin: 0; padding: 8px 12px; min-height: 44px; gap: 8px; border-style: dashed; }
+.pass-bar .jump-btn > span:first-child { font-size: 1.2rem; font-weight: 700; }
+/* Phones: Settings is the gear at the top. Wider screens have it in the side menu. */
+.gear-btn { color: var(--on-page); }
+@media (min-width: 700px) and (min-height: 500px) { .gear-btn { display: none; } }
 .pt-label { margin: 0 0 6px; font-size: .84rem; font-weight: 600; }
 .pt-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .pt { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); overflow: hidden; }
 .pt.is-on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
 .pt button { border: 0; background: none; color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; }
 .pt-go { padding: 8px 4px 8px 12px; font-weight: 600; }
+.pt-go:last-child { padding-right: 14px; }
 .pt-x { padding: 8px 12px 8px 8px; color: var(--muted) !important; min-width: 36px; }
 .listen-more { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .9rem; cursor: pointer; margin-left: auto; }
 .listen-bar.is-folded { padding: 8px 10px; }
@@ -3982,3 +3985,6 @@ dialog.quest .q-howto h2 { text-align: center; }
 .gate-new small { margin-top: 2px; color: var(--muted); }
 .gate-new[hidden] { display: none; }
 .fam-code { margin: 8px 0 12px; font-size: 1.5rem; font-weight: 700; letter-spacing: .04em; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+/* The Journal button: just the journal. My reading (books, history, saved) opens from Bible study. */
+body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { display: none; }

@@ -31,7 +31,7 @@ export const APP_GUIDE = [
   { keys: /what'?s new|new things|updates?/, say: "What's new is at the top of Settings, with a short list of everything that changed.", go: ["settings", ".news-settings"], label: "Show me" },
   { keys: /tour|show me around/, say: "The tour is at the top of Settings, under New here? It's short, and you can stop any time.", go: ["settings", ".tour-card-settings"], label: "Show me" },
   { keys: /user guide|guide|instructions|manual|how (does|do) (this|the) app/, say: "The user guide is at the very top of Settings, and you can print it.", go: ["settings", "#guideCard"], label: "Show me" },
-  { keys: /settings|options/, say: "Settings is the ⚙️ button in the menu. It's sorted into groups, with Help at the top.", go: ["settings", "#sg-help"], label: "Show me" },
+  { keys: /settings|options/, say: "Settings is the ⚙️ at the top on a phone, or in the side menu on an iPad. It's sorted into groups, with Help at the top.", go: ["settings", "#sg-help"], label: "Show me" },
 ];
 
 // Only questions about the app itself (not "where is Bethlehem?").

@@ -53,11 +53,8 @@ const defaults = {
   buddyDid: {},             // how often this person asked Buddy to do each action (stays on this device and in their own backup)
   micExplained: false,      // the "why the microphone?" note has been shown
   helperStyle: "",          // "" | "simple" | "deep": how the Bible helper answers
-  daily: {},                // which parts of Today show on Home: { verse, readings, devotion } (all on by default)
+  daily: {},                // which parts of Today show on Home: { verse, readings, question, prayer } (only the verse by default)
   tourSeen: false,          // the welcome tour has been shown (it can always be replayed)
-  newsSeen: "",             // the last "What's new" note put away (js/whatsnew.js)
-  newsSeenAt: "",           // when it was put away: at most one note a month
-  newsOff: false,           // no "What's new" notes on Home
   buddyTogether: 0,         // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
   buddyMemory: [],          // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
   style: "classic",         // the default look for new people. classic | classic2 | sage | nativity | easter | fall | christmas | masculine ("Animated") | animated ("For kids")

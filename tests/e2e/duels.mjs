@@ -22,7 +22,7 @@ async function open(name, email, password) {
   await page.click("#gateForm button[type=submit]"); await page.waitForTimeout(1200);
   return { ctx, page };
 }
-async function spin(page) { await page.click("#homeGames"); await page.waitForTimeout(500); }
+async function spin(page) { await page.click(".tabbar [data-open-games]"); await page.waitForTimeout(500); }
 // Answer all 10: right (or wrong) on purpose, and remember which questions came up.
 async function playAll(page, right) {
   const seen = [];

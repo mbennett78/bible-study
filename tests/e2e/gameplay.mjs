@@ -55,7 +55,7 @@ try {
     }
     return { ended: false, steps, unknown, stuck: "too many steps" };
   }
-  const open = async () => { if (!(await page.$eval("dialog.quest", (d) => d.open).catch(() => false))) { await page.click("#homeGames"); await page.clock.runFor(300); } };
+  const open = async () => { if (!(await page.$eval("dialog.quest", (d) => d.open).catch(() => false))) { await page.click(".tabbar [data-open-games]"); await page.clock.runFor(300); } };
   const home = async () => { if (await has("[data-home]")) { await tap("[data-home]"); await page.clock.runFor(300); } };
 
   // Solo: a strong player (should win all jewels sometimes) and a weak one (runs out of hearts).

@@ -1,7 +1,5 @@
-// "What's new this week": a short, friendly note on Home after an update. It never pops up
-// over anything, never starts a tour, and never changes anyone's look or place. Tap "Got it"
-// to put it away until the next note, or turn these notes off in Settings (Help and guide).
-// Newest first. Each note's id must be new so it shows once.
+// Recent updates, listed in Settings under Help and guide. Nothing here shows on Home or pops
+// up (Melissa, Dec 24, 2026). Newest first.
 export const NEWS = [
   {
     id: "2026-11-25",
@@ -32,23 +30,8 @@ export const NEWS = [
   },
 ];
 
-// The note to show on Home now, or null.
 // Every note from the last 30 days, newest first, for Settings.
 export function recentNews(now = new Date()) {
   const since = new Date(now); since.setDate(since.getDate() - 30);
   return NEWS.filter((n) => new Date(`${n.id}T12:00:00`) >= since);
 }
-// At most one note a month, so no one is overwhelmed; the rest wait in Settings, under Recent updates.
-export function newsToShow({ seen = "", off = false, setupDone = true, lastAt = "", now = new Date() } = {}) {
-  if (off || !setupDone) return null;
-  if (lastAt && now - new Date(lastAt) < 30 * 864e5) return null;
-  const top = NEWS[0];
-  return top && top.id !== seen ? top : null;
-}
-
-export const newsHtml = (n, esc) => `<div class="card news-card" id="newsCard" role="region" aria-label="${esc(n.title)}">
-  <h2>✨ ${esc(n.title)}</h2>
-  <ul>${n.items.slice(0, 3).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-  ${n.items.length > 3 ? `<details class="news-more"><summary>${n.items.length - 3} more</summary><ul>${n.items.slice(3).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}
-  <div class="news-btns"><button type="button" class="small" id="newsOk">Got it</button><button type="button" class="news-off" id="newsOff">Don't show these</button></div>
-</div>`;

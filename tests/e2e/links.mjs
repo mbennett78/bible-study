@@ -43,15 +43,15 @@ try {
     await closeAll();
 
     // Every Games button.
-    const gameBtns = await page.$$eval("[data-open-games], #homeGames", (bs) => bs.length);
+    const gameBtns = await page.$$eval("[data-open-games]", (bs) => bs.length);
     let gamesOk = 0;
     for (let i = 0; i < gameBtns; i++) {
       await page.$eval('nav.tabbar [data-view="home"]', (b) => b.click()); await page.waitForTimeout(200);
-      await page.evaluate((i) => document.querySelectorAll("[data-open-games], #homeGames")[i].click(), i); await page.waitForTimeout(300);
+      await page.evaluate((i) => document.querySelectorAll("[data-open-games]")[i].click(), i); await page.waitForTimeout(300);
       if (await open("dialog.quest")) gamesOk++;
       await closeAll();
     }
-    check(`${label}: all ${gameBtns} Games buttons open Bible Spin`, gameBtns >= 3 && gamesOk === gameBtns, `${gamesOk}/${gameBtns}`);
+    check(`${label}: all ${gameBtns} Games buttons open Bible Spin`, gameBtns >= 2 && gamesOk === gameBtns, `${gamesOk}/${gameBtns}`);
     await page.$eval("[data-open-games]", (b) => b.click()); await page.waitForTimeout(300);
     await click("dialog.quest [data-practice]"); await page.waitForTimeout(300);
     check(`${label}: Bible Spin > practice opens the practice quiz`, await open("dialog.game"));
@@ -62,7 +62,7 @@ try {
 
     // The side margin's quick links.
     const marginBad = [];
-    for (const [v, expect] of [["notes", "view-notes"], ["journal", "view-books"]]) {
+    for (const [v, expect] of [["notes", "view-notes"], ["journal", "view-books"], ["settings", "view-settings"]]) {
       await page.evaluate(() => { const m = document.querySelector("#margin"); if (m.hidden) document.querySelector("#marginBtn").click(); });
       await page.waitForTimeout(200);
       await click(`#margin [data-margin-go="${v}"]`); await page.waitForTimeout(300);
@@ -82,9 +82,9 @@ try {
     await page.$eval("#tourSkip", (b) => b.click()); await page.waitForTimeout(200);
 
     // Home study cards open a study.
-    await page.$eval('nav.tabbar [data-view="home"]', (b) => b.click()); await page.waitForTimeout(300);
-    const cards = await page.$$eval(".path-cards [data-path], .path-cards button", (bs) => bs.length);
-    check(`${label}: home shows the study cards`, cards >= 4, String(cards));
+    await page.$eval('nav.tabbar [data-view="path"]', (b) => b.click()); await page.waitForTimeout(300);
+    const cards = await page.$$eval(".path-cards button, .path-switch button", (bs) => bs.length);
+    check(`${label}: Bible study shows the four studies`, cards >= 4, String(cards));
 
     // Settings jumps.
     await page.$eval('nav.tabbar [data-view="settings"]', (b) => b.click()); await page.waitForTimeout(300);

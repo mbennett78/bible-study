@@ -88,7 +88,7 @@ try {
   await setup(c2);
   const p2 = await c2.newPage();
   await p2.goto(site.url); await p2.waitForTimeout(900);
-  check("phone bar doesn't crowd in extra buttons", !(await p2.isVisible(".tabbar [data-view=notes]")));
+  check("Notes is on the phone's bottom menu", await p2.isVisible(".tabbar [data-view=notes]"));
   await p2.click("#menuBtn"); await p2.waitForTimeout(300);
   await p2.click("[data-go-view=notes]"); await p2.waitForTimeout(400);
   check("phone: Notes opens from the menu", await p2.isVisible("#view-notes"));

@@ -64,9 +64,10 @@ try {
     // The Journal button, and the two ways to read.
     await page.evaluate(() => document.querySelector(".tabbar [data-view=journal]").click()); await page.waitForTimeout(300);
     check(`${dev}: the Journal button opens My Journey`, /My Journey/.test(await page.textContent("#diaryToday")) && await page.$eval(".tabbar [data-view=journal]", (b) => b.getAttribute("aria-current") === "page"));
+    check(`${dev}: and only the journal, with nothing above it to scroll past`, !(await page.isVisible("#myBibleGo")) && !(await page.isVisible("#view-books .segments")));
     await page.evaluate(() => { document.querySelector(".tabbar [data-view=path]").click(); document.querySelector("#toMyBible").click(); }); await page.waitForTimeout(200);
     check(`${dev}: My reading is under Bible study, not in the menu`, !(await page.$(".tabbar [data-view=books]")) && await page.$eval(".tabbar [data-view=path]", (b) => b.getAttribute("aria-current") === "page"));
-    check(`${dev}: My reading goes back to the books`, await page.$eval('[data-seg="progress"]', (b) => b.getAttribute("aria-selected") === "true"));
+    check(`${dev}: My reading goes back to the books`, await page.isVisible("#myBibleGo") && await page.$eval('[data-seg="progress"]', (b) => b.getAttribute("aria-selected") === "true"));
     await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(300);
     await page.click('[data-readmode="plain"]');
     check(`${dev}: "Bible only" hides the study notes and tools`, await page.$eval("#studyNotes", (n) => getComputedStyle(n).display === "none") && await page.$eval(".study-tools", (n) => getComputedStyle(n).display === "none") && await page.$eval("#reader", (n) => getComputedStyle(n).display !== "none"));

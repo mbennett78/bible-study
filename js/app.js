@@ -21,7 +21,7 @@ import { glossFor, stem } from "./glossary.js";
 import { INTROS } from "./intros.js";
 import { dailyToday } from "./daily.js";
 import { GUIDE, guideHtml, QUICK_GUIDE, quickGuideHtml } from "./guide.js";
-import { NEWS, newsToShow, newsHtml, recentNews } from "./whatsnew.js";
+import { recentNews } from "./whatsnew.js";
 import { nextPrompt } from "./prompts.js";
 import { openVersePic } from "./versepic.js";
 import { openHeart, onThisDay } from "./heart.js";
@@ -111,7 +111,9 @@ let segment = "progress";
 function showView(name) {
   savePlace();
   setBarsAway(false);
-  if (name === "journal") { segment = "journal"; showView("books"); markNav("journal"); return; }
+  // The Journal button opens straight onto the journal, without the rest of My reading above it.
+  if (name === "journal") { segment = "journal"; showView("books"); markNav("journal"); document.body.classList.add("journal-only"); $("#topTitle").textContent = "Journal"; return; }
+  document.body.classList.remove("journal-only");
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== `view-${name}`; });
   markNav(name);
   document.body.dataset.view = name;
@@ -129,12 +131,13 @@ function showView(name) {
 }
 function markNav(name) {
   if (name === "books") name = "path"; // My reading lives under Bible study
-  document.querySelectorAll(".tabbar button").forEach((b) => {
+  document.querySelectorAll(".tabbar button, #gearBtn").forEach((b) => {
     if (b.dataset.view === name) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
 }
 document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.addEventListener("click", () => (b.dataset.view === "read" ? goToPlace() : showView(b.dataset.view))));
+$("#gearBtn").addEventListener("click", () => showView("settings"));
 // On iPad and other wide screens the menu is a rail down the left side instead of a bar.
 const railMedia = matchMedia("(min-width: 700px) and (min-height: 500px)");
 const railMode = () => railMedia.matches;
@@ -4239,9 +4242,7 @@ function renderPassTabs() {
   const el = $("#passTabs");
   if (!el) return;
   const t = passTabs();
-  el.hidden = t.list.length < 2;
-  if (el.hidden) { el.innerHTML = ""; return; }
-  el.innerHTML = `<p class="pt-label">Open passages <span class="muted">· tap one to go back to it</span></p><div class="pt-row">${t.list.map((x, i) => `<span class="pt${i === t.at ? " is-on" : ""}"><button type="button" class="pt-go" data-pt="${i}"${i === t.at ? ` aria-current="page"` : ""}>📖 ${esc(refName(x))}</button><button type="button" class="pt-x" data-ptx="${i}" aria-label="Close ${esc(refName(x))}">✕</button></span>`).join("")}</div>`;
+  el.innerHTML = `<p class="pt-label">Open passages <span class="muted">${t.list.length > 1 ? "· tap one to go back to it" : "· keep up to 6 open"}</span></p><div class="pt-row">${t.list.map((x, i) => `<span class="pt${i === t.at ? " is-on" : ""}"><button type="button" class="pt-go" data-pt="${i}"${i === t.at ? ` aria-current="page"` : ""}>📖 ${esc(refName(x))}</button>${t.list.length > 1 ? `<button type="button" class="pt-x" data-ptx="${i}" aria-label="Close ${esc(refName(x))}">✕</button>` : ""}</span>`).join("")}</div>`;
   el.querySelectorAll("[data-pt]").forEach((b) => b.addEventListener("click", () => switchPassageTab(Number(b.dataset.pt))));
   el.querySelectorAll("[data-ptx]").forEach((b) => b.addEventListener("click", () => closePassageTab(Number(b.dataset.ptx))));
 }
@@ -4803,66 +4804,30 @@ function wirePathCards(root) {
   }));
   root.querySelectorAll("[data-stages]").forEach((b) => b.addEventListener("click", () => showView("path")));
 }
+// Home is short on purpose: a way into the Bible, and the verse of the day. Studies, games,
+// the journal, notes and "where I left off" are all one tap away in the menu.
 function renderHome() {
   const view = $("#homeView");
-  // A brand-new person starts with nothing to catch up on: only notes after they join show.
-  if (setupState() !== "done" && store.get("newsSeen") !== NEWS[0].id) store.set("newsSeen", NEWS[0].id);
-  const news = newsToShow({ seen: store.get("newsSeen"), off: store.get("newsOff"), setupDone: setupState() === "done", lastAt: store.get("newsSeenAt") });
-  const last = store.get("last");
-  const active = store.get("activePath");
-  const next = active ? nextUnread(active) : null;
-  const plan = active && store.get("yearPace") ? todayPlan(active) : null;
-  const resume = next
-    ? { title: `Continue ${PATH_BY_ID[active].name}`, sub: `${BOOK_BY_ID[next.book].name} ${next.chapter}${plan && plan.left ? ` · Today: ${plan.label}` : ""}`, go: next }
-    : { title: "Pick up where you left off", sub: `${BOOK_BY_ID[last.book].name} ${last.chapter}`, go: last };
   view.innerHTML = `${seaScene(store.get("style"))}
     <button class="mybible-go open-bible" id="homeBooks"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Read the Bible</strong><small>Tap here to pick any book and chapter</small></span><svg class="ob-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     ${seasonPrayerHtml()}
-    ${news ? newsHtml(news, esc) : ""}
-    ${setupState() === "started" ? `<div class="card setup-resume" id="homeSetup"><h2>Welcome back${store.get("name").trim() ? `, ${esc(store.get("name").trim())}` : ""}!</h2>
+    ${setupState() === "started" ? `<div class="card setup-resume" id="homeSetup"><h2>Finish setting up</h2>
       <p class="muted">Setup isn't finished yet: ${SETUP_STEPS.filter((st) => !st.done()).length || 1} quick step${SETUP_STEPS.filter((st) => !st.done()).length === 1 ? "" : "s"} left.</p>
       <div class="setup-resume-btns"><button class="big-btn" id="homeSetupGo">Continue to setup</button><button class="wb-new" id="homeSetupLater">Not now, keep reading</button></div></div>` : ""}
-    <button class="resume-card" id="resumeBtn"><span><strong>${esc(resume.title)}</strong><small>${esc(resume.sub)}</small></span><span class="go" aria-hidden="true">›</span></button>
-    ${pathCardsHtml()}
-    <button class="resume-card games-entry" id="homeGames"><span><strong>🎲 Bible Spin</strong><small>Spin, answer, win jewels: solo, with family, or against Buddy</small></span><span class="go" aria-hidden="true">›</span></button>
-    <div class="jump-card">
-      <h2>Go anywhere in the Bible</h2>
-      <div class="jump-row"><input id="homeJump" type="search" placeholder="Type a book, like Psalm 23" autocomplete="off" aria-label="Find a book and chapter"><button class="small" id="homeBrowse">Browse books</button></div>
-      <div class="jump-results" id="homeJumpResults"><span class="hint">Reading outside your path is fine. Your path keeps its place.</span></div>
-    </div>
-    ${archiveHtml()}
+    ${dailyHtml()}
     <div class="home-end"></div>${cornerSprig()}${cornerSprig(true)}`;
-  $("#resumeBtn").addEventListener("click", () => { if (!next) { goToPlace(); return; } showView("read"); openChapter(resume.go.book, resume.go.chapter); });
-  $("#resumeBtn").insertAdjacentHTML("afterend", dailyHtml());
   wireDaily(view);
-  wirePathCards(view);
-  wireArchive(view);
-  $("#homeBrowse").addEventListener("click", openPicker);
   $("#homeBooks").addEventListener("click", openPicker);
-  $("#homeGames").addEventListener("click", () => quest.open());
-  const putAway = () => { store.set("newsSeen", news.id); store.set("newsSeenAt", new Date().toISOString()); $("#newsCard")?.remove(); };
-  $("#newsOk")?.addEventListener("click", putAway);
-  // Or swipe it away to the side.
-  const card = $("#newsCard");
-  if (card) {
-    let x0 = null, dx = 0;
-    card.addEventListener("pointerdown", (e) => { if (e.target.closest("button, a, summary")) return; x0 = e.clientX; dx = 0; });
-    card.addEventListener("pointermove", (e) => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 8) { card.style.transform = `translateX(${dx}px)`; card.style.opacity = String(Math.max(.2, 1 - Math.abs(dx) / 300)); } });
-    const letGo = () => { if (x0 === null) return; x0 = null; if (Math.abs(dx) > 90) putAway(); else { card.style.transform = ""; card.style.opacity = ""; } };
-    card.addEventListener("pointerup", letGo); card.addEventListener("pointercancel", letGo);
-  }
-  $("#newsOff")?.addEventListener("click", () => { store.set("newsSeen", news.id); store.set("newsSeenAt", new Date().toISOString()); store.set("newsOff", true); $("#newsCard").innerHTML = `<p class="muted small-print">What's new notes are off. You can turn them back on in Settings, under Help and guide.</p>`; syncNewsSetting(); });
   $("#homeSetupGo")?.addEventListener("click", () => openSetup(Math.max(0, SETUP_STEPS.findIndex((st) => !st.done()))));
   // Continue: put setup away for now (it stays in Settings, under Set up app) and go back to reading.
   $("#homeSetupLater")?.addEventListener("click", () => { setupSet({ skipped: true }); const l = store.get("last"); showView("read"); openChapter(l.book, l.chapter); });
-  wireJump($("#homeJump"), $("#homeJumpResults"), (r) => { showView("read"); openChapter(r.book, r.chapter); });
 }
 
 
 /* ---------- Today: verse of the day, psalm and proverb, a question and a prayer ---------- */
 const DAILY_PARTS = [["verse", "Verse of the day"], ["readings", "Psalm and Proverb of the day"], ["question", "Think about (a question)"], ["prayer", "Prayer"]];
-// "devotion" was once one switch for both; an old "off" still turns both off.
-const dailyOn = (k) => { const d = store.get("daily") || {}; return d[k] ?? ((k === "question" || k === "prayer") ? d.devotion !== false : true) ; };
+// Only the verse shows until someone turns the others on under "Choose what shows".
+const dailyOn = (k) => { const d = store.get("daily") || {}; return d[k] ?? k === "verse"; };
 function dailyHtml() {
   const t = dailyToday();
   const v = t.verse, name = BOOK_BY_ID[v.book].name;
@@ -4953,7 +4918,7 @@ const SEASON_PRAYERS = {
 };
 function seasonPrayerHtml() {
   const s = SEASON_PRAYERS[store.get("style")];
-  if (!s) return "";
+  if (!s || !dailyOn("prayer")) return "";
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   const [text, ref] = s.list[day % s.list.length];
   return `<div class="season-prayer"><h2>${esc(s.title)}</h2><p>${esc(text)}</p><small>${esc(ref)}</small></div>`;
@@ -5001,26 +4966,6 @@ function findRefs(text) {
   if (!books.length && q.length >= 3) books = BOOKS.filter((b) => norm(b.name).includes(q));
   const verse = m[3] ? Number(m[3]) : 0;
   return books.slice(0, 6).map((b) => ({ book: b.id, chapter: ch ? Math.min(Math.max(ch, 1), b.chapters) : null, verse, name: b.name }));
-}
-function wireJump(input, out, go) {
-  const hint = out.innerHTML;
-  const show = () => {
-    const refs = findRefs(input.value);
-    if (!input.value.trim()) { out.innerHTML = hint; return; }
-    if (!refs.length) { out.innerHTML = `<span class="hint">No book matches "${esc(input.value)}".</span>`; return; }
-    out.innerHTML = refs.map((r, i) => `<button data-i="${i}">${esc(r.name)}${r.chapter ? ` ${r.chapter}` : ""}</button>`).join("");
-    out.querySelectorAll("[data-i]").forEach((b) => b.addEventListener("click", () => {
-      const r = refs[Number(b.dataset.i)];
-      if (r.chapter || BOOK_BY_ID[r.book].chapters === 1) go({ book: r.book, chapter: r.chapter || 1 });
-      else { openPicker(); pickerChapters(r.book); }
-    }));
-  };
-  input.addEventListener("input", show);
-  input.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter") return;
-    const r = findRefs(input.value)[0];
-    if (r) { e.preventDefault(); input.blur(); go({ book: r.book, chapter: r.chapter || 1 }); }
-  });
 }
 function openPicker() {
   $("#pickerSearch").value = "";
@@ -5188,7 +5133,7 @@ document.addEventListener("click", (e) => {
   const input = document.getElementById(b.dataset.show), on = input.type === "password";
   input.type = on ? "text" : "password"; b.textContent = on ? "Hide" : "Show"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Hide password" : "Show password");
 });
-const GATE_HELLO = "Welcome back! Sign in with your email and password.";
+const GATE_HELLO = "Sign in with your email and password.";
 function showGate(note = "") {
   return new Promise((resolve) => {
     const gate = $("#gate"), form = $("#gateForm"), codeForm = $("#gateCodeForm"), err = $("#gateErr"), msg = $("#gateMsg");
@@ -5786,7 +5731,7 @@ inviteWelcome();
 // Short on purpose: six stops. Everything else is in ❓ help on each screen.
 const TOUR = [
   { view: "home", at: ".tabbar", icon: "🧭", title: "Getting around", text: "These buttons at the bottom take you anywhere. Home brings you back to the start." },
-  { view: "home", at: ".path-cards.four", icon: "📖", title: "Your studies", text: "Traditional Study reads straight through, Genesis to Revelation. The other three go through the whole Bible a different way. Each keeps your place." },
+  { view: "path", at: ".path-cards.four, .path-switch", icon: "📖", title: "Your studies", text: "Traditional Study reads straight through, Genesis to Revelation. The other three go through the whole Bible a different way. Each keeps your place." },
   { view: "read", at: "#reader", icon: "👆", title: "Read and tap", text: "Here's the Bible text. Tap any word to see what it means, with the Hebrew or Greek behind it." },
   { view: "read", at: "#studyNotes", icon: "🔎", title: "Study notes", text: "Below each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible." },
   { view: "read", at: "#partnerBox", icon: TALK_ICON, title: "Ask anything", text: "Your Bible helper answers questions about any chapter, right here. Or tap the little stick-figure friend on the side." },
@@ -5895,9 +5840,6 @@ $("#printGuide").addEventListener("click", () => printPages(guideHtml(esc), "gui
 // What's new: every note so far, and a switch for the short note on Home after updates.
 $("#newsList").innerHTML = recentNews().length ? "" : `<p class="muted small-print">No updates in the last 30 days.</p>`;
 $("#newsList").innerHTML += recentNews().map((n) => `<details class="guide-topic"><summary><span aria-hidden="true">✨</span> ${esc(n.title)} <small class="muted">(${esc(new Date(`${n.id}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }))})</small></summary><ul>${n.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`).join("");
-function syncNewsSetting() { $("#newsShow").checked = !store.get("newsOff"); }
-syncNewsSetting();
-$("#newsShow").addEventListener("change", (e) => { store.set("newsOff", !e.target.checked); if (!$("#view-home").hidden) renderHome(); });
 // Settings stays short: each group folds into one row with a line saying what's inside, and
 // only one group is open at a time. Help and guide (with the user guide) starts open.
 const SET_HINTS = {
@@ -5943,10 +5885,10 @@ function revealSetting(el) {
   return el;
 }
 const HELP = {
-  home: ["Home", ["Tap the top card to pick up where you left off.", "Today has a verse, a psalm, a proverb, a question and a prayer for each day. Tap \"Choose what shows\" to pick what you see.", "Read the Bible opens the book tiles: tap a book, then a chapter.", "Under Studies, Traditional Study reads the whole Bible in order. The other three each go a different way, with your progress shown on each.", "Go anywhere in the Bible: type a book or tap Browse books. Your study keeps its place."]],
-  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Jump to another passage keeps your place in a tab at the top.", "Scroll down for Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
+  home: ["Home", ["Read the Bible opens the book tiles: tap a book, then a chapter.", "The verse of the day is new each day. Tap \"Choose what shows\" to add a psalm and proverb, a question or a prayer.", "Tap Read in the menu to go back to where you left off.", "Bible study in the menu has the four studies. Journal, Notes and Games are there too.", "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu."]],
+  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, keeps several passages open. Tap Jump to another passage to add one, and tap a name to go back and forth.", "Scroll down for Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
   books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
-  path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies from Home any time. Each one keeps its own place."]],
+  path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies at the top any time. Each one keeps its own place."]],
   settings: ["Settings", ["The User guide at the top explains every part of the app, and can be printed.", "Settings is sorted into groups. Tap a group to open it; Help and guide is first.", "Account: change your password or sign out.", "Journal passcode: leave your journal open, or lock it with a passcode.", "Reading: bigger words, bigger buttons, high contrast, tap-a-word, and how the Bible helper answers.", "Look: change the colors and pictures."]],
 };
 const helpSheet = document.createElement("dialog");

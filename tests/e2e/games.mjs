@@ -24,7 +24,7 @@ try {
   const pickText = (text, right) => page.$$eval("dialog.game [data-pick]", (bs, [t, r]) => { const b = bs.find((x) => (x.querySelector(".g-choice").textContent === t) === r); b.click(); }, [text, right]);
 
   // Solo: Gospels, 5 questions, every answer right.
-  await page.click("#homeGames"); await page.waitForTimeout(200);
+  await page.click(".tabbar [data-open-games]"); await page.waitForTimeout(200);
   await page.click("dialog.quest [data-practice]"); await page.waitForTimeout(200);
   check("the practice quiz opens from Bible Spin", await page.$eval("dialog.game", (d) => d.open));
   await page.click('dialog.game [data-scope="gospels"]');
@@ -110,7 +110,7 @@ try {
   await page.click("#gChange"); await page.waitForTimeout(100);
   check("leaderboard saved", /Ava/.test(await txt(".g-board")) && /Grandpa/.test(await txt(".g-board")));
   await page.reload(); await page.waitForTimeout(700);
-  await page.click("#homeGames"); await page.waitForTimeout(100);
+  await page.click(".tabbar [data-open-games]"); await page.waitForTimeout(100);
   await page.click("dialog.quest [data-practice]"); await page.waitForTimeout(100);
   check("players are remembered for next time", (await page.$$("dialog.game .g-player")).length === 3);
   await page.click('dialog.game [data-drop="0"]');
@@ -119,7 +119,7 @@ try {
   check("no more than 20 players", (await page.$$("dialog.game .g-player")).length === 20 && /Up to 20/.test(await txt("#gErr")));
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.show = { games: false }; localStorage.setItem("bible-study:v1", JSON.stringify(s)); });
   await page.reload(); await page.waitForTimeout(700);
-  check("hidden when turned off in the ⋮ menu", !(await page.$eval("#homeGames", (b) => getComputedStyle(b).display !== "none")));
+  check("hidden when turned off in the ⋮ menu", !(await page.$eval(".tabbar [data-open-games]", (b) => getComputedStyle(b).display !== "none")));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
 } catch (e) { stopped = e; } finally {

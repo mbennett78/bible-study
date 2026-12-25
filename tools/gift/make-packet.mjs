@@ -28,7 +28,7 @@ const PASSAGE = '<p><span class="v" data-number="16">16</span>For God so loved t
 
 // Which screen illustrates each guide section.
 const SHOW = {
-  start: { view: "home", cap: "Home: pick up where you left off." },
+  start: { view: "home", cap: "Home: open your Bible, with the verse of the day." },
   around: { view: "read", click: "#refButton", cap: "Tap the book name to go anywhere." },
   read: { view: "read", cap: "Read aloud, word meanings and study notes." },
   buddy: { view: "home", chat: true, cap: "Ask your buddy anything." },
@@ -122,6 +122,7 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
 .looks .lead { margin: 0 0 .2in; color: #4c4335; }
 .lgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: .2in; }
 .lgrid figure { margin: 0; break-inside: avoid; }
+.setup .note { padding: .1in .15in; margin-top: .1in; } .setup ol.steps li { padding-top: .07in; padding-bottom: .07in; }
 .lgrid img { width: 100%; border-radius: 12px; border: 1px solid #ccc; display: block; }
 .lgrid b { display: block; margin-top: .08in; font-size: 12.5pt; }
 .lgrid span { display: block; font-size: 9.5pt; line-height: 1.35; color: #6b5d48; }
@@ -137,12 +138,12 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
   <p class="kicker">Start here</p>
   <h1>Setting up, in five minutes</h1>
   <ol class="steps">
-    <li>On an iPhone or iPad, open <b>Safari</b>. On a computer, open any web browser. Go to ${SITE ? `<b>${esc(SITE)}</b>` : `<span class="blank"></span>`}</li>
+    <li>On an iPhone or iPad, open <b>Safari</b>. On a computer, open any web browser. Go to ${SITE ? `<b>https://${esc(SITE)}</b>` : `<span class="blank"></span>`}</li>
     <li>Tap <b>New here? Start with the family code</b> and type this code:
       <p style="margin:.12in 0 0">Family code: <span class="blank"></span></p>
       <p style="margin:.1in 0 0">Then type your name and your own email, and pick your own password. Next time, just sign in with your email and password.</p></li>
-    <li>Make it an app on your Home Screen: tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-    <li>A short welcome walks you through picking a look and a study. You can skip it, and change anything later in Settings, where the user guide sits right at the top.</li>
+    <li>Make it an app on your Home Screen: tap the <b>three lines ☰</b> (or <b>three dots •••</b>) beside the web address at the bottom of Safari, then <b>Share</b>, then <b>View More</b>, then <b>Add to Home Screen</b>, then <b>Add</b>. If you already see a <b>Share</b> button (a square with an arrow), start there. On an iPad, Share is at the top.</li>
+    <li>Home opens. Tap <b>Read the Bible</b> to start. The <b>Finish setting up</b> card helps you pick a look and a Bible version, or tap <b>Not now</b>. Change anything later in Settings (the ⚙️ at the top on a phone), where the user guide sits right at the top.</li>
     <li>The first time you tap a 🎤 microphone button, your device asks to use the microphone. Tap <b>Allow</b>. It asks only once, and it's the only permission the app ever asks for.</li>
   </ol>
   <div class="note"><b>Good to know.</b> You never need a Bible key; your family sign-in brings everything with it. Sign in on another phone, iPad or computer and your reading, journal and notes follow you. Forgot your password? On the sign-in screen, type your email and tap “Forgot your password?” We email you a way back in, and you pick a new one.</div>
