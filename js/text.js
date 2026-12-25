@@ -1,5 +1,6 @@
 // Fetches chapter text from API.Bible (NASB) or the ESV API.
-// Keys come from Settings and are stored on this device only.
+// Keys come from Settings and are stored on this device only. Family members have no key:
+// theirs says FAMILY, and the text comes through the family's Supabase, which adds the key there.
 import { store } from "./store.js";
 import { BOOK_BY_ID } from "./books.js";
 
@@ -79,13 +80,24 @@ export class TextError extends Error {
   constructor(message, kind) { super(message); this.kind = kind; }
 }
 
+// Stands in for a key on a family member's device: "ask through the family's Supabase".
+export const FAMILY = "family";
+let familyFetch = null; // (source, path) => { status, data }; set by the app when sign-in is on
+export function setFamilyFetch(fn) { familyFetch = fn; }
+// The same shape as fetch's answer, so both ways are read alike. Throws when it can't connect.
+async function viaFamily(source, path) {
+  const r = familyFetch ? await familyFetch(source, path) : { status: 0 };
+  if (!r?.status) throw new Error("offline");
+  return { status: r.status, ok: r.status >= 200 && r.status < 300, json: async () => r.data };
+}
+
 async function apiBible(path) {
   const key = store.get("apiBibleKey");
   if (!key) throw new TextError("Add your API.Bible key in Settings to read the NASB.", "nokey");
   let lastErr;
-  for (const host of API_BIBLE_HOSTS) {
+  for (const host of key === FAMILY ? [""] : API_BIBLE_HOSTS) {
     try {
-      const res = await fetch(host + path, { headers: { "api-key": key } });
+      const res = key === FAMILY ? await viaFamily("bible", path) : await fetch(host + path, { headers: { "api-key": key } });
       if (res.status === 401 || res.status === 403) {
         throw new TextError("API.Bible didn't accept the key, or this version isn't enabled on your plan.", "auth");
       }
@@ -197,7 +209,7 @@ async function esvChapter(book, ch) {
   });
   let res;
   try {
-    res = await fetch(`https://api.esv.org/v3/passage/html/?${q}`, { headers: { Authorization: `Token ${key}` } });
+    res = key === FAMILY ? await viaFamily("esv", String(q)) : await fetch(`https://api.esv.org/v3/passage/html/?${q}`, { headers: { Authorization: `Token ${key}` } });
   } catch {
     throw new TextError("Couldn't reach the ESV API. Check your connection.", "network");
   }
@@ -254,7 +266,7 @@ export function bibleGatewayUrl(version, book, ch) {
 // from memory. Resolves to null when there's no key or the recording can't be reached.
 export async function esvAudioUrl(book, ch) {
   const key = store.get("esvKey");
-  if (!key) return null;
+  if (!key || key === FAMILY) return null; // family members hear the device's own voice
   const q = new URLSearchParams({ q: esvQuery(book, ch) });
   const res = await fetch(`https://api.esv.org/v3/passage/audio/?${q}`, { headers: { Authorization: `Token ${key}` } });
   if (!res.ok) return null;

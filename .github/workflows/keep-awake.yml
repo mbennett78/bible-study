@@ -1,0 +1,31 @@
+# Keeps the family's free Supabase project from pausing. Supabase pauses a free project after
+# about a week with no activity, and then nobody can sign in until it is restored by hand.
+# Twice a week this asks the database one tiny question, which counts as activity.
+# It uses only the public address and publishable key that are already in js/config.js
+# (no secret keys). Run it by hand any time from the Actions tab: "keep-awake", "Run workflow".
+name: keep-awake
+on:
+  schedule:
+    - cron: "17 14 * * 1,4" # Mondays and Thursdays, morning in the US
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: js/config.js
+          sparse-checkout-cone-mode: false
+      - name: Ask Supabase one small question
+        run: |
+          url=$(grep -oE 'supabaseUrl: *"[^"]+"' js/config.js | sed -E 's/.*"([^"]+)"/\1/')
+          key=$(grep -oE 'supabaseAnonKey: *"[^"]+"' js/config.js | sed -E 's/.*"([^"]+)"/\1/')
+          if [ -z "$url" ] || [ -z "$key" ]; then echo "Sign-in isn't set up in js/config.js; nothing to keep awake."; exit 0; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 \
+            -H "apikey: $key" \
+            "$url/rest/v1/family_settings?select=id&limit=1")
+          echo "Supabase answered with $code"
+          # 540 means the project is already paused: restore it in the Supabase dashboard.
+          case "$code" in 2*|401|404) ;; *) echo "::error::Supabase didn't answer normally ($code). If it is paused, restore it in the Supabase dashboard."; exit 1;; esac

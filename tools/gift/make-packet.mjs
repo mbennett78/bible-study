@@ -15,7 +15,7 @@ mkdirSync(SHOTS, { recursive: true });
 const iso = (d, h) => `2026-12-${String(d).padStart(2, "0")}T${String(h).padStart(2, "0")}:00:00`;
 const SEED = {
   // Sage: the calm, light look, which prints well. Setup is finished so no checklist shows.
-  apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, name: "Grandma", style: "sage",
+  apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, buddyMet: true, name: "Grandma", style: "sage",
   last: { book: "JHN", chapter: 3 },
   entries: {
     a: { kind: "church", title: "Joy to the world", speaker: "Christmas Sunday", passage: "Luke 2:8-20", text: "The shepherds went with haste. Do I hurry to Jesus like that?", created: iso(6, 11), updated: iso(6, 11) },
@@ -28,11 +28,11 @@ const PASSAGE = '<p><span class="v" data-number="16">16</span>For God so loved t
 
 // Which screen illustrates each guide section.
 const SHOW = {
-  start: { view: "home", cap: "Home: pick up where you left off." },
+  start: { view: "home", cap: "Home: open your Bible, with the verse of the day." },
   around: { view: "read", click: "#refButton", cap: "Tap the book name to go anywhere." },
   read: { view: "read", cap: "Read aloud, word meanings and study notes." },
   buddy: { view: "home", chat: true, cap: "Ask your buddy anything." },
-  journal: { view: "notes", open: '[data-note="c"]', focus: "#notesEditor #eeQuotes", cap: "A note with a verse card and a sticky-note callout." },
+  journal: { view: "notes", open: '[data-note="c"]', end: '[data-entry-id="c"] .np-acts', cap: "My notes: every note on one page, the way it prints. Tap one to change, delete or print it." },
   study: { view: "path", cap: "Four ways through the Bible." },
   offline: { view: "journal", scroll: ".seg-journal, #diaryToday, #journalList", cap: "Your journal saves even with no signal." },
   devices: { view: "settings", scroll: "#view-settings .settings-jump, #view-settings details.set-group", cap: "Settings: the user guide is right at the top." },
@@ -40,7 +40,7 @@ const SHOW = {
 
 const site = await serve();
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, hasTouch: true });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 640 }, deviceScaleFactor: 2, hasTouch: true });
 await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
 await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: PASSAGE } } }));
 await ctx.addInitScript((s) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("bible-study:v1", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } }, SEED);
@@ -55,12 +55,27 @@ for (const [id, s] of Object.entries(SHOW)) {
   if (s.click) { await page.click(s.click); await page.waitForTimeout(700); }
   if (s.open) { await page.click(s.open); await page.waitForTimeout(700); }
   if (s.focus) await page.evaluate((q) => { const el = document.querySelector(q); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90); }, s.focus);
+  if (s.end) await page.evaluate((q) => { const el = document.querySelector(q); if (el) window.scrollTo(0, el.getBoundingClientRect().bottom + scrollY - innerHeight + 80); }, s.end);
   if (s.chat) {
     await page.tap(".buddy"); await page.waitForTimeout(500);
     await page.fill("#partnerQ", "Where is text size?"); await page.click("#partnerGo"); await page.waitForTimeout(600);
   }
   await page.screenshot({ path: `${SHOTS}/${id}.png` });
   if (s.chat) await page.$eval("#chatSheetClose", (b) => b.click());
+}
+// A page of looks to choose from, led by Grandma's two painted looks.
+const LOOK_SHOTS = [
+  ["chapel", "Chapel", "A painted chapel by a blue river at sunrise. Navy, sage and candlelight gold."],
+  ["lighthouse", "Lighthouse", "A painted lighthouse aglow over the waves, with a cozy cottage."],
+  ["classic4", "Classic 4", "Deep blue, with snowy mountains, dark pines and a still lake at evening."],
+  ["golden", "Purple Flowers", "Plum, blush and gold, with a meadow of wildflowers at sunset."],
+];
+for (const [style] of LOOK_SHOTS) {
+  await page.evaluate((st) => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.style = st; localStorage.setItem("bible-study:v1", JSON.stringify(s)); }, style);
+  await page.reload(); await page.waitForTimeout(1600);
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
+  await go("home"); await page.waitForTimeout(900); await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${SHOTS}/look-${style}.png` });
 }
 await ctx.close();
 
@@ -94,13 +109,23 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
 .steps b { font-family: Arial, sans-serif; }
 .blank { display: inline-block; min-width: 3in; border-bottom: 1px solid #555; }
 .note { margin-top: .16in; padding: .12in .16in; background: #f6f0e4; border-radius: 8px; font-size: 11.5pt; }
-.sec { display: grid; grid-template-columns: 2.05in 1fr; gap: .32in; align-items: start; break-inside: avoid; page-break-inside: avoid; margin-bottom: .3in; }
-.sec figure { margin: 0; }
-.sec img { width: 2.05in; border-radius: 14px; border: 1px solid #ccc; display: block; }
+.sec { display: grid; grid-template-columns: 1.85in 1fr; gap: .28in; align-items: start; margin-bottom: .24in; }
+.sec figure { margin: 0; break-inside: avoid; page-break-inside: avoid; }
+.sec h2, .sec li { break-inside: avoid; page-break-inside: avoid; }
+.sec h2 { break-after: avoid; page-break-after: avoid; }
+.sec img { width: 1.85in; border-radius: 14px; border: 1px solid #ccc; display: block; }
 .sec figcaption { font-size: 9.5pt; color: #6b5d48; text-align: center; margin-top: .05in; font-style: italic; }
 .sec h2 { font-size: 18pt; margin: 0 0 .06in; }
 .sec ul { margin: 0; padding-left: .2in; }
-.sec li { margin: 0 0 .05in; font-size: 11pt; line-height: 1.42; }
+.sec li { margin: 0 0 .04in; font-size: 10.8pt; line-height: 1.38; }
+.looks h1 { font-size: 24pt; margin: .04in 0 .06in; }
+.looks .lead { margin: 0 0 .2in; color: #4c4335; }
+.lgrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: .2in; }
+.lgrid figure { margin: 0; break-inside: avoid; }
+.setup .note { padding: .1in .15in; margin-top: .1in; } .setup ol.steps li { padding-top: .07in; padding-bottom: .07in; }
+.lgrid img { width: 100%; border-radius: 12px; border: 1px solid #ccc; display: block; }
+.lgrid b { display: block; margin-top: .08in; font-size: 12.5pt; }
+.lgrid span { display: block; font-size: 9.5pt; line-height: 1.35; color: #6b5d48; }
 </style></head><body>
 <section class="page cover">
   <div class="orn">❦</div>
@@ -113,22 +138,28 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; margin: 0; }
   <p class="kicker">Start here</p>
   <h1>Setting up, in five minutes</h1>
   <ol class="steps">
-    <li>On an iPhone or iPad, open <b>Safari</b>. On a computer, open any web browser. Go to ${SITE ? `<b>${esc(SITE)}</b>` : `<span class="blank"></span>`}</li>
-    <li>Sign in with your email and the starter password below. The app then asks you to choose your own password.
-      <p style="margin:.12in 0 0">Email: <span class="blank"></span></p>
-      <p style="margin:.1in 0 0">Starter password: <span class="blank"></span></p></li>
-    <li>Make it an app on your Home Screen: tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-    <li>A short welcome walks you through picking a look and a study. You can skip it, and change anything later in Settings, where the user guide sits right at the top.</li>
+    <li>On an iPhone or iPad, open <b>Safari</b>. On a computer, open any web browser. Go to ${SITE ? `<b>https://${esc(SITE)}</b>` : `<span class="blank"></span>`}</li>
+    <li>Tap <b>New here? Start with the family code</b> and type this code:
+      <p style="margin:.12in 0 0">Family code: <span class="blank"></span></p>
+      <p style="margin:.1in 0 0">Then type your name and your own email, and pick your own password. Next time, just sign in with your email and password.</p></li>
+    <li>Make it an app on your Home Screen: tap the <b>three lines ☰</b> (or <b>three dots •••</b>) beside the web address at the bottom of Safari, then <b>Share</b>, then <b>View More</b>, then <b>Add to Home Screen</b>, then <b>Add</b>. If you already see a <b>Share</b> button (a square with an arrow), start there. On an iPad, Share is at the top.</li>
+    <li>A short welcome helps you pick a look and a Bible version. It only happens once. Then tap <b>Read the Bible</b> on Home to start. Change anything later in Settings (the ⚙️ at the top on a phone), where the user guide sits right at the top.</li>
     <li>The first time you tap a 🎤 microphone button, your device asks to use the microphone. Tap <b>Allow</b>. It asks only once, and it's the only permission the app ever asks for.</li>
   </ol>
-  <div class="note"><b>Good to know.</b> You never need to type a Bible key; your family sign-in brings everything with it. Sign in on another phone, iPad or computer and your reading, journal and notes follow you. Forgot your password? Tap “Forgot your password?” on the sign-in screen and a code comes to your email.</div>
-  <div class="note"><b>Your study buddy.</b> Tap the little stick figure at the side of the screen and ask him anything: a Bible question, a word in Hebrew or Greek, or everyday things like homework or a recipe. He answers in full and keeps it family-friendly.</div>
+  <div class="note"><b>Good to know.</b> You never need a Bible key; your family sign-in brings everything with it. Sign in on another phone, iPad or computer and your reading, journal and notes follow you. Forgot your password? On the sign-in screen, type your email and tap “Forgot your password?” We email you a way back in, and you pick a new one.</div>
+  <div class="note"><b>Your study buddy.</b> Tap the little stick figure at the side of the screen and ask him anything: a Bible question, a word in Hebrew or Greek, or everyday things like homework or a recipe. He answers in full and keeps it family-friendly. Drag him anywhere on the screen, and he stays there.</div>
   <div class="note"><b>No signal?</b> Chapters you read recently stay on your device, and your notes and journal save right away. They catch up on their own when the signal comes back.</div>
   <div class="note"><b>Nothing to buy, ever.</b> The app never sells anything and never asks for a card.</div>
 </section>
 <section class="page guide"><p class="kicker">The user guide</p>
 ${GUIDE.map((g) => `<div class="sec"><figure>${img(g.id)}<figcaption>${esc(SHOW[g.id].cap)}</figcaption></figure>
   <div><h2>${g.icon} ${esc(g.title)}</h2><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>`).join("")}
+</section>
+<section class="page looks"><p class="kicker">Make it yours</p>
+  <h1>Pick a look you love</h1>
+  <p class="lead">In Settings, under <b>Buddy and Bible Appearance</b>, tap a look and the whole app changes. Change it as often as you like; your reading and notes stay just as they are. Here are four of the calm ones, and there are more.</p>
+  <div class="lgrid">${LOOK_SHOTS.map(([st, name, d]) => `<figure><img src="file://${SHOTS}/look-${st}.png" alt=""><b>${esc(name)}</b><span>${esc(d)}</span></figure>`).join("")}</div>
+  <div class="note"><b>Also in the list:</b> Classic 1, 2 and 3, Mountains, Sage, Nativity, Easter, Thanksgiving, Christmas, Seasonal changes (painted scenes that change through the year, only if you pick it), Animated, and For kids with storybook pictures.</div>
 </section>
 </body></html>`;
 writeFileSync(`${HERE}gift-packet.html`, html);

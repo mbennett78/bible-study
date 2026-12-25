@@ -29,6 +29,8 @@ const defaults = {
   textSize: 19,
   theme: "auto",            // "auto" | "light" | "dark"
   last: { book: "JHN", chapter: 1 },
+  buddyMet: false,          // Buddy has introduced himself (once ever)
+  place: null,              // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
   read: {},                 // { "JHN.3": "2026-11-22T16:00:00.000Z" }
   visits: {},               // { "JHN.3": { count: 4, last: iso, dates: [iso, ...] } }
   favorites: {},            // { "JHN.3": iso }
@@ -45,20 +47,16 @@ const defaults = {
   pageWidth: "medium",      // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100,             // 100 | 112 | 125: bigger labels and buttons
   contrast: false,          // high contrast words
+  buttonColor: "",          // "" (the look's own) | "header" | a color name from BUTTON_COLORS in app.js
   wordTap: true,            // tap a word in the Bible text for its meaning
   helperSpeak: false,       // the study buddy reads his answers aloud
   buddyDid: {},             // how often this person asked Buddy to do each action (stays on this device and in their own backup)
   micExplained: false,      // the "why the microphone?" note has been shown
   helperStyle: "",          // "" | "simple" | "deep": how the Bible helper answers
-  daily: {},                // which parts of Today show on Home: { verse, readings, devotion } (all on by default)
+  daily: {},                // which parts of Today show on Home: { verse, readings, question, prayer } (only the verse by default)
   tourSeen: false,          // the welcome tour has been shown (it can always be replayed)
-  newsSeen: "",             // the last "What's new" note put away (js/whatsnew.js)
-  newsSeenAt: "",           // when it was put away: at most one note a month
-  newsOff: false,           // no "What's new" notes on Home
   buddyTogether: 0,         // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
   buddyMemory: [],          // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
-  lastOpenAt: 0,            // when the app was last opened (for Buddy's "welcome back")
-  buddyWelcomeDay: "",      // the day Buddy last said "welcome back" (once a day at most)
   style: "classic",         // the default look for new people. classic | classic2 | sage | nativity | easter | fall | christmas | masculine ("Animated") | animated ("For kids")
   margin: true,             // learning path margin open
   yearPace: true,           // suggest a daily reading to finish a path in a year
@@ -266,7 +264,7 @@ export const store = {
   // visits, path progress and archives are combined; for a journal entry the newer one is kept.
   mergeFrom(data) {
     if (!data) return false;
-    const before = JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath]);
+    const before = JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath, state.place]);
     const newer = (a, b) => (!a ? b : !b ? a : (b.updated || "") > (a.updated || "") ? b : a);
     const byNewer = (mine = {}, theirs = {}) => { const out = { ...mine }; for (const [k, v] of Object.entries(theirs)) out[k] = newer(out[k], v); return out; };
     state.read = { ...(data.read || {}), ...state.read };
@@ -286,6 +284,7 @@ export const store = {
     if ((data.trivia?.answered || 0) > (state.trivia?.answered || 0)) state.trivia = data.trivia;
     if (!state.activePath && data.activePath) state.activePath = data.activePath;
     state.highlights = byNewer(state.highlights, data.highlights);
+    if (data.place && (data.place.at || "") > (state.place?.at || "")) state.place = data.place;
     // Un-marked on one device: stays un-marked everywhere, unless it was marked again later.
     const removed = { ...(data.removed || {}) };
     for (const [k, at] of Object.entries(state.removed || {})) if (!removed[k] || at > removed[k]) removed[k] = at;
@@ -293,13 +292,25 @@ export const store = {
     const drop = (obj, prefix) => { for (const k of Object.keys(obj)) { const at = removed[`${prefix}${k}`]; if (at && at >= obj[k]) delete obj[k]; } };
     drop(state.read, "read:"); drop(state.favorites, "fav:");
     for (const [pid, m] of Object.entries(state.pathRead)) { const c = { ...m }; drop(c, `path:${pid}:`); state.pathRead[pid] = c; }
-    const changed = before !== JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath]);
+    const changed = before !== JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath, state.place]);
     if (changed) save();
     return changed;
   },
   // A shared tablet: each person's reading, notes and journal are kept apart. When someone
   // different signs in, the last person's data is set aside on this device (it is also in
   // their account backup) and the new person's own comes back. Returns true if it switched.
+  // Takes the Bible keys off this device completely: from here, the safety copy, and anyone's
+  // place kept on a shared tablet.
+  forgetKeys() {
+    state.apiBibleKey = ""; state.esvKey = ""; save();
+    try {
+      for (const k of Object.keys(localStorage)) {
+        if (k !== `${KEY}:safety` && !k.startsWith(`${KEY}:person:`)) continue;
+        const kept = JSON.parse(localStorage.getItem(k));
+        if (kept?.apiBibleKey || kept?.esvKey) localStorage.setItem(k, JSON.stringify({ ...kept, apiBibleKey: "", esvKey: "" }));
+      }
+    } catch { /* storage blocked */ }
+  },
   switchPerson(userId) {
     if (!userId || state.owner === userId) return false;
     if (!state.owner) { state.owner = userId; save(); return false; } // saved before accounts were tracked

@@ -68,7 +68,7 @@ try {
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")));
   check("their place is kept", saved.last.book === "ROM" && saved.last.chapter === 8);
   check("their journal is kept", JSON.stringify(saved).includes("Nothing can separate us from the love of God."));
-  check("they can pick up where they left off", /Romans 8/.test(await page.textContent("#homeView")));
+  check("they can pick up where they left off", /Romans 8/.test(await page.textContent("#refLabel")));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
 } catch (e) { stopped = e; } finally {

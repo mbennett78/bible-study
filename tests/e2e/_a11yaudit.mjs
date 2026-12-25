@@ -4,7 +4,7 @@ const site = await serve();
 const browser = await chromium.launch();
 const scheme = process.env.THEME === "dark" ? "dark" : "light";
 const LOOKS = process.env.LOOKS ? process.env.LOOKS.split(",") : ["seasons","classic","classic2","classic3","classic4","sage","nativity","easter","fall","christmas","masculine","animated"];
-const VIEWS = ["home","read","books","path","notes","journal","settings"];
+const VIEWS = ["home","read","path","books","notes","journal","settings"];
 const out = {};
 for (const look of LOOKS) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme });
@@ -15,7 +15,7 @@ for (const look of LOOKS) {
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(900);
   for (const v of VIEWS) {
-    await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), v); await page.waitForTimeout(500);
+    await page.evaluate((v) => document.querySelector(v === "books" ? "#toMyBible" : `.tabbar [data-view=${v}]`).click(), v); await page.waitForTimeout(500);
     const r = await page.evaluate(() => {
       const vis = (e) => { const s = getComputedStyle(e); const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && s.visibility !== "hidden" && s.display !== "none" && !e.closest("[hidden],[aria-hidden=true]"); };
       const name = (e) => (e.getAttribute("aria-label") || e.getAttribute("title") || e.textContent || e.value || (e.id && document.querySelector(`label[for="${e.id}"]`)?.textContent) || e.closest("label")?.textContent || e.getAttribute("placeholder") || "").trim();

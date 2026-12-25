@@ -9,5 +9,8 @@ window.BIBLE_CONFIG = {
   // right after their first sign-in and never accepts it as a new password.
   starterPassword: "biblestudy",
 };
+// Always use the private (https) address, so Safari never shows "Not Secure" and nobody types a
+// password on an open page. (A copy running on your own computer is left alone.)
+if (location.protocol === "http:" && location.hostname.includes(".") && !/^[\d.]+$/.test(location.hostname)) location.replace(`https:${location.href.slice(5)}`);
 // With sign-in on, hide the app until someone is signed in (no flash of the app first).
 if (window.BIBLE_CONFIG.supabaseUrl && window.BIBLE_CONFIG.supabaseAnonKey) document.documentElement.classList.add("auth-wait");

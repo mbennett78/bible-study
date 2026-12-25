@@ -38,7 +38,9 @@ device, with no sign-in, backup or built-in helper.
 2. Authentication, URL Configuration: set **Site URL** to your site's address and add the
    same address under **Redirect URLs**.
 3. Authentication, Users, "Add user": add each family member with their email and the
-   starter password, and tick "Auto confirm".
+   starter password, and tick "Auto confirm". Or skip this and use the family code: run
+   `tools/supabase-setup.sql`, deploy `family-admin` (with "Verify JWT" off), then sign in as
+   the organizer and save a code in Settings, Family organizer tools, Family code.
 
 ## 5. Email (so password resets reach everyone)
 
@@ -47,8 +49,9 @@ edited. To send to family members:
 
 1. Create an app password for the sending mailbox (for Gmail: Google Account, Security,
    2-Step Verification, App passwords). Never use the mailbox's real password.
-2. Authentication, Emails, SMTP Settings: turn on custom SMTP. For Gmail: host
-   `smtp.gmail.com`, port `465`, the Gmail address as username and sender, the app password.
+2. Authentication, Emails, SMTP Settings: turn on custom SMTP. For Gmail or a Google
+   Workspace address on your own domain: host `smtp.gmail.com`, port `465`, the full address
+   as username and sender email, `Bible Study` as sender name, and the app password.
 3. Authentication, Emails, Templates, **Magic Link**: subject `Your Bible Study sign-in code`,
    body:
 
@@ -60,6 +63,19 @@ edited. To send to family members:
    ```
 
 4. Test it: on the sign-in screen tap "Forgot your password?" with a family member's email.
+
+If the app (or the Supabase dashboard) says "Error sending recovery email" or "Error sending
+magic link email", Supabase reached the mailbox but the mailbox refused. For Gmail that almost
+always means the app password stopped working: Google deletes every app password when the
+Google account's password is changed, or when 2-Step Verification is turned off. Make a new
+app password (step 1) and paste it into SMTP Settings (step 2). Supabase, Authentication,
+Logs shows the exact reason.
+
+Free Supabase projects pause after about a week with no use. The `keep-awake` workflow in
+`.github/workflows` asks the database one small question twice a week so that doesn't happen.
+GitHub turns scheduled workflows off after 60 days with no changes to the repository and
+emails the owner first; one click on that email (or "Enable workflow" in the Actions tab)
+turns it back on.
 
 ## 6. The built-in Bible helper (optional)
 
@@ -109,7 +125,8 @@ secrets: Supabase gives Edge Functions their own admin access, which never leave
 4. **Every family uses its own key.** API.Bible's terms don't allow sharing a key, so an
    invite link from another family's app ("Invite a brother or sister" in Family organizer
    tools) sets up a name and a look only; it never carries a key. Getting your own free key
-   takes about 5 minutes, and the app shows the steps.
+   takes about 5 minutes, and the app shows the steps. Within your own family, members read
+   through your Supabase, so the key is never given to them.
 
 ## 8. Releasing changes
 

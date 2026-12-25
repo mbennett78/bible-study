@@ -14,7 +14,7 @@ try {
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>In the beginning was the Word.</p>' } } }));
     await ctx.addInitScript(() => {
-      if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Buddy" }));
+      if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy" }));
       Math.random = () => 0.6; // his visit asks if they're wondering anything (not a game or a check-in)
       // Pretend speech so read-aloud can be checked.
       window.__said = [];
@@ -35,11 +35,11 @@ try {
     const railR = await page.$eval(".tabbar", (t) => t.getBoundingClientRect().right);
     check(`${tag}: buddy never sits on the menu buttons`, tag === "phone" ? b.b <= tabTop : b.t >= lastBtn && b.b <= 1180, `${JSON.stringify(b)} vs ${tabTop}`);
     if (tag === "iPad") check("iPad: he rests in the side menu, off the page", b.r <= railR + 1, `${JSON.stringify(b)} rail ${railR}`);
-    check(`${tag}: buddy is easy to see but not in the way`, tag === "phone" ? b.r - b.l <= 64 && b.r - b.l >= 56 : b.r - b.l <= 84 && b.r - b.l >= 76, `${b.r - b.l}`);
+    check(`${tag}: buddy is easy to see but not in the way`, tag === "phone" ? b.r - b.l <= 100 && b.b - b.t >= 108 : b.r - b.l <= 90 && b.b - b.t >= 100, `${b.r - b.l}`);
     // While reading he shrinks into the corner, so the Bible text keeps the whole width.
     await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(400);
     const small = await box();
-    check(`${tag}: while reading he stays out of the text`, tag === "phone" ? small.r - small.l <= 52 : small.r <= railR + 1, JSON.stringify(small));
+    check(`${tag}: while reading he stays out of the text`, tag === "phone" ? small.r - small.l <= 66 : small.r <= railR + 1, JSON.stringify(small));
     await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click()); await page.waitForTimeout(400);
     check(`${tag}: he sits quietly until someone talks to him`, await page.$eval(".buddy", (el) => el.classList.contains("sitting")));
     // Now and then he walks over to say hi.
@@ -57,18 +57,18 @@ try {
     check(`${tag}: he stands up while chatting`, await page.$eval(".buddy", (el) => !el.classList.contains("sitting")));
     await page.$eval("#chatSheetClose", (b) => b.click()); await page.waitForTimeout(300);
     check(`${tag}: closing puts the chat back under the chapter`, Boolean(await page.$("#partnerBox #partnerQ")));
-    // Drag him to the left side; he stays there after reopening.
+    // Drag him anywhere; he floats right there, and stays there after reopening.
     const s = await box();
     await page.mouse.move(s.l + 20, s.t + 30); await page.mouse.down();
-    // Phone: to the left edge. iPad: out of the menu onto the page's left edge.
     const railRight = tag === "phone" ? 0 : railR;
-    await page.mouse.move(railRight + 60, s.t - 150, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(400);
+    await page.mouse.move(railRight + 140, s.t - 170, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(400);
     b = await box();
-    check(`${tag}: dragged to the left edge of the page`, b.l >= railRight && b.l < railRight + 20, `left ${b.l}`);
+    const put = { l: railRight + 120, t: s.t - 200 };
+    check(`${tag}: he floats exactly where he's put, even mid-page`, Math.abs(b.l - put.l) < 4 && Math.abs(b.t - put.t) < 4, JSON.stringify({ b, put }));
     check(`${tag}: dragging doesn't open anything`, !(await page.$("dialog[open]")));
     await page.reload(); await page.waitForTimeout(900);
     b = await box();
-    check(`${tag}: remembers where he was put`, b.l < railRight + 20 && Math.abs(b.t - (s.t - 150)) < 60, `left ${b.l} top ${b.t}`);
+    check(`${tag}: remembers where he was put`, Math.abs(b.l - put.l) < 6 && Math.abs(b.t - put.t) < 6, JSON.stringify({ b, put }));
     // Ask something: he gets excited.
     await page.clock.runFor(1000);
     await page.tap(".buddy"); await page.waitForTimeout(500);
@@ -120,26 +120,41 @@ try {
     check(`${tag}: no page errors`, !errors.length, errors.join(" | "));
     await ctx.close();
   }
-  // Set up before he could be named: his first visit asks what to call him.
+  // The first time on Home he waves and says who he is: once ever, in his bubble, no window.
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel" })); });
+    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Grandma", buddyName: "Pip" })); });
     const page = await ctx.newPage();
-    await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
+    await page.clock.install({ time: new Date("2026-10-20T08:00:00") });
     await page.goto(site.url); await page.waitForTimeout(900);
-    for (let i = 0; i < 300 && !(await page.$("dialog.buddy-name-dialog[open]")); i++) await page.clock.runFor(2000);
-    check("naming: his first visit asks what to call him, in a big window", /What would you like to call me/.test(await page.textContent(".buddy-name-dialog")));
-    const nb = await page.$eval(".buddy-name-dialog", (d) => { const r = d.getBoundingClientRect(), i = d.querySelector("input").getBoundingClientRect(); return { top: r.top, w: r.width, ih: i.height, ib: i.bottom }; });
-    check("naming: the window sits near the top (above any keyboard), roomy, with a big box", nb.top < 80 && nb.w >= 340 && nb.ih >= 56 && nb.ib < 844 * 0.45, JSON.stringify(nb));
-    check("naming: the box is ready to type in", await page.evaluate(() => document.activeElement?.closest(".buddy-name-dialog") !== null));
-    await page.clock.runFor(60000);
-    check("naming: it stays until they answer", Boolean(await page.$("dialog.buddy-name-dialog[open]")));
-    await page.fill(".buddy-name-dialog input", "Pip");
-    await page.click(".buddy-name-dialog .bnd-save"); await page.clock.runFor(1500);
-    check("naming: he loves his new name, and it's saved", /I'm Pip now/.test(await page.textContent(".buddy-say")) && await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).buddyName === "Pip"));
-    check("naming: the chat says his name", /Ask Pip anything/.test(await page.textContent("#chatSheet h2")));
+    check("opening: Home has no good morning, just the app", !/good (morning|afternoon|evening)|grandma/i.test(await page.textContent("#homeView")));
+    let waved = false;
+    for (let i = 0; i < 20 && await page.$eval(".buddy-say", (el) => el.hidden); i++) { await page.clock.runFor(500); waved ||= await page.$eval(".buddy", (b) => b.classList.contains("waving")); }
+    check("meeting: he waves and says who he is", waved && /I'm Pip, your study buddy/.test(await page.textContent(".buddy-say")), await page.textContent(".buddy-say"));
+    const m = await page.$eval(".buddy-say", (el) => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top }; });
+    check("meeting: just a bubble, whole on the screen, nothing blocked", !(await page.$("dialog[open]")) && m.l >= 0 && m.r <= 390 && m.t >= 0, JSON.stringify(m));
+    const clear = () => page.evaluate(() => { const b = document.querySelector(".buddy").getBoundingClientRect(); return [...document.querySelectorAll("#homeBooks strong, #homeBooks small, #homeBooks svg, #resumeBtn strong, #resumeBtn small")].every((t) => { const r = t.getBoundingClientRect(); return r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom; }); });
+    check("phone: he isn't on top of Home's big buttons", await clear());
+    await page.clock.runFor(14000);
+    check("meeting: the bubble goes away by itself", await page.$eval(".buddy-say", (el) => el.hidden));
+    await page.reload(); await page.waitForTimeout(500);
+    let again = "";
+    for (let i = 0; i < 60; i++) { await page.clock.runFor(1000); again += await page.$eval(".buddy-say", (el) => (el.hidden ? "" : el.textContent)); }
+    check("meeting: once ever, and no hello by name when they come back", !/study buddy|good morning/i.test(again), again);
+    await ctx.close();
+  }
+  // They go to the Bible while he's still saying hello: his bubble gets out of the way.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
+    await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
+    await ctx.addInitScript(() => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true })));
+    const page = await ctx.newPage();
+    await page.goto(site.url); await page.waitForSelector(".buddy-say:not([hidden])", { timeout: 9000 });
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(700);
+    check("meeting: never over the Bible text", await page.$eval(".buddy-say", (el) => el.hidden));
     await ctx.close();
   }
   // Sometimes he asks them to play Bible Spin with him.
@@ -147,7 +162,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Pip" })); });
+    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Pip" })); });
     const page = await ctx.newPage();
     await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
     await page.goto(site.url); await page.waitForTimeout(900);
@@ -162,7 +177,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Buddy", buddyVisitLog: { day: new Date().toISOString().slice(0, 10), n: 9 } })); });
+    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy", buddyVisitLog: { day: new Date().toISOString().slice(0, 10), n: 9 } })); });
     const page = await ctx.newPage();
     const errs = []; page.on("pageerror", (e) => errs.push(e.message));
     await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
@@ -186,7 +201,7 @@ try {
   }
   // Time of day, check-ins, moods over his head, thank-yous and celebrations.
   {
-    const setupStore = (extra = {}) => JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Buddy", last: { book: "JHN", chapter: 11 }, ...extra });
+    const setupStore = (extra = {}) => JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy", last: { book: "JHN", chapter: 11 }, ...extra });
     const open = async (time, extra, html = '<p><span class="v" data-number="1">1</span>Jesus wept. They mourned with sorrow and tears and grief, weeping at the death.</p>') => {
       const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 } });
       await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
@@ -199,8 +214,9 @@ try {
       return { ctx, page, errs };
     };
     let { ctx, page, errs } = await open("2026-10-20T08:00:00");
-    for (let i = 0; i < 30 && await page.$eval(".buddy-say", (el) => el.hidden); i++) await page.clock.runFor(2000);
-    check("time: he says good morning", /Good morning, Mel/.test(await page.textContent(".buddy-say")), await page.textContent(".buddy-say"));
+    let sun = "";
+    for (let i = 0; i < 30 && !/☀️/.test(sun); i++) { await page.clock.runFor(2000); sun += await page.textContent(".buddy-pop"); }
+    check("time: a little sun in the morning, and no words", /☀️/.test(sun) && await page.$eval(".buddy-say", (el) => el.hidden), sun);
     // A sad chapter: a little cloud over his head.
     await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
     await page.clock.runFor(3500);
@@ -214,14 +230,12 @@ try {
     await ctx.close();
     ({ ctx, page, errs } = await open("2026-10-20T22:30:00"));
     await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
-    for (let i = 0; i < 30 && await page.$eval(".buddy-say", (el) => el.hidden); i++) await page.clock.runFor(2000);
-    check("time: late at night he says it's time for bed", /bed|Goodnight/.test(await page.textContent(".buddy-say")), await page.textContent(".buddy-say"));
     await page.clock.runFor(30000);
     for (let i = 0; i < 12 && !(await page.$eval(".buddy", (b) => b.classList.contains("sleeping"))); i++) await page.clock.runFor(10000);
     check("time: late at night he falls asleep quickly", await page.$eval(".buddy", (b) => b.classList.contains("sleeping")));
     await ctx.close();
     // A check-in, with his own answers.
-    ({ ctx, page, errs } = await open("2026-10-20T14:00:00", { show: { games: false } }, "<p>Text</p>"));
+    ({ ctx, page, errs } = await open("2026-10-20T14:00:00", { show: { games: false, buddyvisits: true } }, "<p>Text</p>"));
     await page.evaluate(() => { Math.random = () => 0.05; });
     await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
     for (let i = 0; i < 300 && await page.$eval(".buddy-say", (el) => el.hidden); i++) await page.clock.runFor(2000);
@@ -235,7 +249,7 @@ try {
     check("check-ins: no page errors", !errs.length, errs.join(" | "));
     await ctx.close();
     // Near Christmas he asks if they'd like the Christmas look, and takes "no" for an answer.
-    ({ ctx, page, errs } = await open("2026-12-08T14:00:00", { show: { games: false } }, "<p>Text</p>"));
+    ({ ctx, page, errs } = await open("2026-12-08T14:00:00", { show: { games: false, buddyvisits: true } }, "<p>Text</p>"));
     await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
     for (let i = 0; i < 300 && await page.$eval(".buddy-say", (el) => el.hidden); i++) await page.clock.runFor(2000);
     check("season: near Christmas he offers the Christmas look", /Christmas/.test(await page.textContent(".buddy-say .bs-words")) && /No thanks/.test(await page.textContent(".bs-no")));
@@ -249,7 +263,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Buddy" })); });
+    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy" })); });
     const page = await ctx.newPage();
     await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
     await page.goto(site.url); await page.waitForTimeout(900);

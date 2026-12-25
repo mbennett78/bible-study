@@ -13,7 +13,7 @@ try {
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>It seemed good to Darius to appoint satraps.</p>' } } }));
   await ctx.addInitScript(() => {
     if (!sessionStorage.getItem("seeded")) {
-      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Mel", buddyName: "Buddy", last: { book: "DAN", chapter: 6 } }));
+      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, show: { buddyvisits: true }, newsOff: true, name: "Mel", buddyName: "Buddy", last: { book: "DAN", chapter: 6 } }));
       sessionStorage.setItem("seeded", "1");
     }
   });

@@ -32,6 +32,7 @@
     <button class="step-btn" id="topPrev" aria-label="Previous chapter">‹</button>
     <button class="ref-button" id="refButton" aria-label="Choose book and chapter">
       <span id="refLabel">John 1</span>
+      <span class="ref-hint" aria-hidden="true">Books</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <button class="step-btn" id="topNext" aria-label="Next chapter">›</button>
@@ -49,6 +50,9 @@
     </div>
     <button class="help-btn" id="helpBtn" aria-label="Help with this screen">?</button>
     <button class="acct-btn" id="acctBtn" aria-label="My account: sign in or out" hidden><span id="acctInitial">👤</span></button>
+    <button class="icon-btn gear-btn" id="gearBtn" data-view="settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 5.6L10.6 2.9L13.4 2.9L13.7 5.6L15.3 6.3L17.4 4.6L19.4 6.6L17.7 8.7L18.4 10.3L21.1 10.6L21.1 13.4L18.4 13.7L17.7 15.3L19.4 17.4L17.4 19.4L15.3 17.7L13.7 18.4L13.4 21.1L10.6 21.1L10.3 18.4L8.7 17.7L6.6 19.4L4.6 17.4L6.3 15.3L5.6 13.7L2.9 13.4L2.9 10.6L5.6 10.3L6.3 8.7L4.6 6.6L6.6 4.6L8.7 6.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu: look, graphics and features">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>
     </button>
@@ -64,6 +68,7 @@
       <button type="button" data-margin-go="notes">📝<span>My notes</span></button>
       <button type="button" data-margin-go="journal">📔<span>Journal</span></button>
       <button type="button" data-open-games data-margin-go="">🎡<span>Games</span></button>
+      <button type="button" data-margin-go="settings">⚙️<span>Settings</span></button>
     </div>
     <div class="margin-key"><span class="st done">✓</span> Done <span class="st part">◐</span> Started <span class="st none">○</span> Not yet</div>
     <div id="marginBody"></div>
@@ -81,15 +86,18 @@
         <button type="button" data-readmode="plain" aria-pressed="false">📖 Bible only</button>
         <button type="button" data-readmode="study" aria-pressed="true">🎓 Study Bible</button>
       </div>
-      <div class="pass-tabs" id="passTabs" hidden></div>
+      <div class="pass-bar" role="group" aria-label="Open passages">
+        <div class="pass-tabs" id="passTabs"></div>
+        <button type="button" class="jump-btn" id="jumpBtn"><span aria-hidden="true"><svg class="jump-mark" viewBox="0 0 24 24" width="22" height="22"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg></span><strong>Jump to another passage</strong></button>
+      </div>
       <div class="path-banner" id="pathBanner" hidden></div>
       <div class="study-btns" id="studyBtns" role="group" aria-label="Study this passage">
+        <p class="pt-label" aria-hidden="true">Study this passage</p>
         <button type="button" data-sheet="stage"><span aria-hidden="true">📜</span>Setting the stage</button>
         <button type="button" data-sheet="history"><span aria-hidden="true">🏛️</span>Background</button>
-        <button type="button" data-sheet="xref"><span aria-hidden="true">🔗</span>Cross-<wbr>references</button>
+        <button type="button" data-sheet="xref"><span aria-hidden="true">🔗</span>Cross-references</button>
         <button type="button" data-sheet="where"><span aria-hidden="true">🧭</span>When and where</button>
       </div>
-      <button type="button" class="jump-btn" id="jumpBtn"><span aria-hidden="true">↪</span><span><strong>Jump to another passage</strong><small>Your place here is kept. Come back any time.</small></span></button>
       <div class="listen-bar is-folded" id="listenBar">
         <button class="listen-play" id="playBtn" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -171,7 +179,7 @@
     <!-- Books / tracker -->
     <section id="view-books" class="view" aria-label="Books" hidden>
       <div id="studyScene"></div>
-      <h1>My Bible</h1>
+      <h1>My reading</h1>
       <p class="muted mybible-sub">Tap any book, then a chapter, to read it. Chapters you finish are checked off here.</p>
       <button class="mybible-go" id="myBibleGo"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Keep reading</strong><small id="myBibleGoRef">John 1</small></span><span aria-hidden="true">›</span></button>
       <button class="mybible-go find-go" id="findGo"><span class="mbg-icon" aria-hidden="true">🔍</span><span><strong>Find a verse</strong><small>By what it's about, or the words you remember</small></span><span aria-hidden="true">›</span></button>
@@ -252,7 +260,6 @@
 
       <div class="card news-settings">
         <h2>✨ What's new</h2>
-        <label class="switch-row"><span>Show what's new<small>One short note on Home, at most once a month. Swipe it away or turn it off.</small></span><input type="checkbox" role="switch" id="newsShow" checked></label>
         <p class="ee-label">📰 Recent updates (last 30 days)</p>
         <div id="newsList"></div>
       </div>
@@ -300,7 +307,7 @@
       <h2 class="settings-group" id="sg-buddy" tabindex="-1">Buddy and Bible Appearance</h2>
       <div class="card" id="buddyCard">
         <h2>My study buddy</h2>
-        <p class="muted small-print">The little stick-figure friend at the side of the screen. Tap him any time to ask the Bible helper anything. Drag him up or down either edge to move him out of the way.</p>
+        <p class="muted small-print">The little stick-figure friend at the side of the screen. Tap him any time to ask the Bible helper anything. Drag him anywhere you like, and he stays there.</p>
         <div id="buddyToggles"></div>
       </div>
 
@@ -311,6 +318,9 @@
         <h3 class="qm-h">Pictures</h3>
         <div class="qm-chips" id="lookGraphics"></div>
         <p class="muted small-print" id="lookGraphicsNote"></p>
+        <h3 class="qm-h">Button color</h3>
+        <div class="qm-chips btn-colors" id="lookButtons"></div>
+        <p class="muted small-print">The color of the big buttons, like Continue and Read aloud.</p>
       </div>
 
       <h2 class="settings-group" id="sg-reading" tabindex="-1">Reading and listening</h2>
@@ -336,7 +346,7 @@
         <label class="switch-row"><span>High contrast<small>Darker, bolder words that are easier to see</small></span><input type="checkbox" role="switch" id="contrastHigh"></label>
         <label class="switch-row"><span>Full screen while reading on a phone<small>The menus slide out of the way as you scroll down. Scroll up a little, or tap the Menu tab, to bring them back.</small></span><input type="checkbox" role="switch" id="focusRead"></label>
         <label class="switch-row"><span>Recorded narrator for the ESV<small>With an ESV key, the ESV is read by a real person's recorded voice. Other versions, and times without a signal, use this device's voice.</small></span><input type="checkbox" role="switch" id="humanVoice"></label>
-        <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in My Bible. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
+        <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in Bible study under My reading. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
         <button type="button" class="small" id="clearKnowledge">Clear my knowledge record</button>
         <label class="switch-row"><span>Follow-along study notes<small>While you read, the study note for the verse you're on shows at the bottom of the page.</small></span><input type="checkbox" role="switch" id="followNotes"></label>
         <label class="switch-row"><span>Tap a word for its meaning<small>Only when you tap. Shows a plain meaning and the Hebrew or Greek.</small></span><input type="checkbox" role="switch" id="wordTap"></label>
@@ -393,6 +403,7 @@
         <p class="muted small-print">Signed in as the family organizer, tapping Save shares the ESV key with the whole family. Family members never see it, and keys are never put in backups. Until an ESV key is saved, everyone reads the NASB and the other versions as usual, and the ESV simply doesn't appear in the version switch.</p>
         <details class="share-key" id="shareKeyBox">
           <summary>Invite a brother or sister</summary>
+          <p class="small-print"><strong>To add someone to your family, use the Family code below instead.</strong></p>
           <p class="muted small-print">This makes an invite link for their own phone or iPad. It sets up the app with their name and the look you pick. Your Bible key is never in the link: each person gets their own free key from API.Bible (API.Bible's rules don't allow sharing one), and the app shows them how, step by step, in about 5 minutes. Send it by text or email.</p>
           <label class="field">Their name <span class="muted">(optional)</span><input id="shareName" type="text" autocomplete="off" placeholder="Their first name"></label>
           <label class="field">Start them in this look
@@ -536,10 +547,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
       <span>Read</span>
     </button>
-    <button data-view="books">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M10 19V5M15 19v-7M20 19V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>My Bible</span>
-    </button>
     <button data-view="journal">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z M6 18a2 2 0 0 1 2-2h10 M10 8h5M10 11h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Journal</span>
@@ -548,15 +555,15 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3-6 11-2 14-14M5 19a1.5 1.5 0 1 0 0-.01M19 5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <span>Bible study</span>
     </button>
-    <button data-view="notes" class="rail-extra">
+    <button data-view="notes">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7z M14 4v4h4 M10 12h5M10 15h5M10 18h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <span>Notes</span>
     </button>
-    <button type="button" class="rail-extra" data-open-games>
+    <button type="button" class="games-entry" data-open-games>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/></svg>
       <span>Games</span>
     </button>
-    <button data-view="settings">
+    <button data-view="settings" class="rail-only">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <span>Settings</span>
     </button>
@@ -566,7 +573,8 @@
     <div class="gate-card">
       <div class="gate-art" id="gateArt"></div>
       <h1>Bible Study</h1>
-      <p class="muted" id="gateMsg">Sign in with the email your family added. The first time, use the starter password you were given. You'll make your own right after.</p>
+      <p class="muted" id="gateMsg">Sign in with your email and password.</p>
+      <button class="gate-new" type="button" id="gateJoin"><strong>New here? Start with the family code</strong><small>Use your own email and pick your own password.</small></button>
       <form id="gateForm" class="gate-form">
         <label class="field">Email<input id="gateEmail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
         <label class="field">Password<span class="pw-wrap"><input id="gatePassword" type="password" autocomplete="current-password" required><button type="button" class="pw-show" data-show="gatePassword" aria-label="Show password" aria-pressed="false">Show</button></span></label>
@@ -578,6 +586,15 @@
         <label class="field">6-digit code (if the email has one)<input id="gateCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></label>
         <button class="primary" type="submit">Sign in with the code</button>
         <button class="quiet-link" type="button" id="gateBack">Back to sign in with a password</button>
+      </form>
+      <form id="gateJoinForm" class="gate-form" hidden>
+        <label class="field">Family code<input id="joinCode" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="60" required></label>
+        <label class="field">Your first name<input id="joinName" type="text" autocomplete="given-name" maxlength="40" required></label>
+        <label class="field">Your email<input id="joinEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+        <p class="muted small-print">Check the spelling: if you ever forget your password, we email you there.</p>
+        <label class="field">Pick a password<span class="pw-wrap"><input id="joinPassword" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="At least 6 letters or numbers" required><button type="button" class="pw-show" data-show="joinPassword" aria-label="Hide password" aria-pressed="true">Hide</button></span></label>
+        <button class="primary" type="submit">Join the family</button>
+        <button class="quiet-link" type="button" id="joinBack">I already have an account</button>
       </form>
       <p class="gate-err" id="gateErr" role="alert"></p>
     </div>

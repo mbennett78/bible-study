@@ -1,6 +1,7 @@
 -- Run once in Supabase: SQL Editor -> New query -> paste -> Run.
 -- A one-row table that holds the family's shared API.Bible key.
--- Signed-in family members can read it; only the family organizer can change it.
+-- Only the family organizer's account can read or change it. Everyone else reads the Bible
+-- through the family-admin function, so the keys never leave Supabase (see family_text below).
 create table if not exists public.family_settings (
   id int primary key default 1 check (id = 1),
   api_bible_key text,
@@ -12,9 +13,11 @@ create table if not exists public.family_settings (
 );
 alter table public.family_settings enable row level security;
 drop policy if exists "family can read" on public.family_settings;
+drop policy if exists "organizer can read" on public.family_settings;
 drop policy if exists "family can add" on public.family_settings;
 drop policy if exists "family can change" on public.family_settings;
-create policy "family can read" on public.family_settings for select to authenticated using (true);
+create policy "organizer can read" on public.family_settings for select to authenticated
+  using (coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'organizer');
 -- Only the family organizer (see tools/organizer.sql) can save or change the shared settings.
 drop policy if exists "organizer can add" on public.family_settings;
 drop policy if exists "organizer can change" on public.family_settings;
@@ -27,6 +30,66 @@ create policy "organizer can change" on public.family_settings for update to aut
 -- Added later: extra Bible versions shared with the family (safe to run again).
 alter table public.family_settings add column if not exists extra_bibles jsonb default '[]'::jsonb;
 alter table public.family_settings add column if not exists esv_key text;
+
+-- What a family member's app needs to know about the family's Bible versions: which ones there
+-- are, and whether a key is saved. Never the keys themselves.
+create or replace function public.family_text()
+returns json language sql stable security definer set search_path = '' as $$
+  select json_build_object(
+    'ready', coalesce(api_bible_key, '') <> '', 'esv', coalesce(esv_key, '') <> '',
+    'nasb_bible_id', nasb_bible_id, 'nasb_label', nasb_label,
+    'extra_bibles', extra_bibles, 'updated_at', updated_at)
+  from public.family_settings where id = 1
+$$;
+revoke all on function public.family_text() from public, anon;
+grant execute on function public.family_text() to authenticated;
+
+-- The family code (safe to run again). Someone new types the code and makes their own account
+-- with their own email and password; public sign-ups stay off. The code itself is chosen in the
+-- app (Settings, Family organizer tools) and is never in this file or in the app's own files.
+-- Nobody can read these tables from the app: only the family-admin function can use them.
+create table if not exists public.family_join (
+  id int primary key default 1 check (id = 1),
+  code text not null default '',
+  updated_at timestamptz not null default now()
+);
+create table if not exists public.family_join_tries (
+  id bigint generated always as identity primary key,
+  at timestamptz not null default now(),
+  who text not null default ''
+);
+create index if not exists family_join_tries_at on public.family_join_tries (at);
+alter table public.family_join enable row level security;
+alter table public.family_join_tries enable row level security;
+revoke all on public.family_join, public.family_join_tries from public, anon, authenticated;
+grant all on public.family_join, public.family_join_tries to service_role;
+
+-- Checks a typed code, one at a time so guesses can't race past the limits:
+--   * 15 wrong codes from one place, or 60 altogether, in an hour: everyone waits.
+--   * No more than max_people accounts in the family.
+-- Answers ok, wrong, wait, full, or off (no code has been set).
+create or replace function public.family_join_check(typed text, from_where text, max_people int)
+returns text language plpgsql security definer set search_path = '' as $$
+declare
+  real_code text;
+begin
+  perform pg_advisory_xact_lock(7317);
+  delete from public.family_join_tries where at < now() - interval '1 day';
+  select code into real_code from public.family_join where id = 1;
+  if coalesce(real_code, '') = '' then return 'off'; end if;
+  if (select count(*) from public.family_join_tries where at > now() - interval '1 hour') >= 60
+     or (select count(*) from public.family_join_tries where at > now() - interval '1 hour' and who = from_where) >= 15 then
+    return 'wait';
+  end if;
+  if typed is distinct from real_code then
+    insert into public.family_join_tries (who) values (left(coalesce(from_where, ''), 80));
+    return 'wrong';
+  end if;
+  if (select count(*) from auth.users) >= max_people then return 'full'; end if;
+  return 'ok';
+end $$;
+revoke all on function public.family_join_check(text, text, int) from public, anon, authenticated;
+grant execute on function public.family_join_check(text, text, int) to service_role;
 
 -- Added later: each person's own backup of their reading, notes and journal (safe to run again).
 -- Only that signed-in person can read or change their row. Bible keys are never stored here.

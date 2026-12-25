@@ -11,7 +11,7 @@ const OUT = process.argv[2] || `${HERE}quick-guide.pdf`;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // Fresh pictures of the app, in the calm Sage look, which prints well.
-const SEED = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, wordTipSeen: true, name: "Grandma", style: "sage", last: { book: "JHN", chapter: 3 } };
+const SEED = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, buddyMet: true, wordTipSeen: true, name: "Grandma", style: "sage", last: { book: "JHN", chapter: 3 } };
 const PASSAGE = '<p><span class="v" data-number="16">16</span>For God so loved the world, that He gave His only begotten Son, that whoever believes in Him shall not perish, but have eternal life.</p>';
 const site = await serve();
 const browser = await chromium.launch();
@@ -42,7 +42,7 @@ h1 { font-weight: normal; font-size: 28pt; margin: 0 0 .04in; }
 section { display: flex; gap: .25in; align-items: flex-start; margin: 0 0 .16in; }
 li { break-inside: avoid; }
 section > div { flex: 1; }
-h2 { font-weight: normal; font-size: 19pt; margin: .1in 0 .05in; border-bottom: 1px solid #d9c9a8; padding-bottom: .03in; }
+h2 { break-after: avoid; font-weight: normal; font-size: 19pt; margin: .1in 0 .05in; border-bottom: 1px solid #d9c9a8; padding-bottom: .03in; }
 ul { margin: 0; padding-left: .28in; }
 li { margin: 0 0 .06in; }
 img { width: 1.9in; border: 1px solid #d9c9a8; border-radius: 10px; flex: none; }

@@ -45,8 +45,9 @@
    (`auth-wait`) until the sign-in gate decides. `store.js` loads `bible-study:v1` from
    `localStorage`, merges it over `defaults` and runs any pending migrations.
 2. **Sign-in (optional).** `auth.js` restores the Supabase session. `store.switchPerson()`
-   keeps each signed-in person's data separate on a shared device. The family's Bible keys
-   are pulled from `family_settings` if this device has none, and the account backup is
+   keeps each signed-in person's data separate on a shared device. The organizer's
+   Bible keys come from `family_settings`; everyone else's key says `family`, and `text.js`
+   then asks the `family-admin` function for the text. Then the account backup is
    restored if this device has no progress.
 3. **Reading.** `text.js` fetches a chapter from the chosen version, sanitises it
    (`sanitize()` in `app.js` keeps only harmless tags and four attributes) and caches it on

@@ -13,7 +13,7 @@ const open = async (iso, extra = {}, more = {}) => {
   await ctx.addInitScript(([t, x, mo]) => {
     window.__buddyNow = Date.parse(t);
     if (!sessionStorage.getItem("seeded")) {
-      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Mel", buddyName: "Buddy", last: { book: "GEN", chapter: 1 }, ...mo }));
+      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, show: { buddyvisits: true }, newsOff: true, name: "Mel", buddyName: "Buddy", last: { book: "GEN", chapter: 1 }, ...mo }));
       for (const [k, v] of Object.entries(x)) localStorage.setItem(k, v);
       sessionStorage.setItem("seeded", "1");
     }

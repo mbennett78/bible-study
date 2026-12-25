@@ -16,7 +16,7 @@ for (const [dev, vp] of Object.entries(sizes)) {
   let n = 0; const shot = async (name) => { await page.screenshot({ path: `${out}/${look}-${mode}-${dev}-${String(++n).padStart(2, "0")}-${name}.jpg`, type: "jpeg", quality: 60 }); };
   const has = (sel) => page.$(`dialog.quest ${sel}`).then(Boolean);
   const tap = (sel) => page.$eval(`dialog.quest ${sel}`, (b) => b.click());
-  await page.click("#homeGames"); await page.waitForTimeout(500); await shot("menu");
+  await page.click(".tabbar [data-open-games]"); await page.waitForTimeout(500); await shot("menu");
   await tap(`[data-mode="${mode}"]`); await page.waitForTimeout(600); await shot(`${mode}-setup`);
   if (mode === "buddy") { await tap('[data-lv]'); await page.waitForTimeout(600); }
   if (mode === "family") { await tap("[data-add]"); await page.waitForTimeout(200); await page.fill('dialog.quest [data-name="1"]', "Grandpa Joe"); await shot("family-names"); await tap("[data-go]"); await page.waitForTimeout(600); await shot("family-pass"); }

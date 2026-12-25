@@ -30,7 +30,7 @@ try {
     btn.click();
   }, right);
 
-  await page.click("#homeGames"); await page.clock.runFor(300);
+  await page.click(".tabbar [data-open-games]"); await page.clock.runFor(300);
   check("Bible games opens Bible Spin", await page.$eval("dialog.quest", (d) => d.open));
   check("three big ways to play", (await page.$$("dialog.quest [data-mode]")).length === 3);
   await tap("[data-snd]"); await page.clock.runFor(100);
@@ -91,7 +91,7 @@ try {
   check("closing mid-game shuts Bible Spin", !(await page.$eval("dialog.quest", (d) => d.open)));
 
   // Family
-  await page.click("#homeGames"); await page.clock.runFor(300);
+  await page.click(".tabbar [data-open-games]"); await page.clock.runFor(300);
   await tap('[data-mode="family"]'); await page.clock.runFor(200);
   await tap("[data-add]"); await page.fill('[data-name="1"]', "Grandpa"); await page.clock.runFor(100);
   check("family: the players' names can be read (dark on white)", await page.$eval('[data-name="1"]', (i) => { const s = getComputedStyle(i); return s.webkitTextFillColor !== s.backgroundColor && s.color !== s.backgroundColor; }));
@@ -107,7 +107,7 @@ try {
   await page.$eval("[data-close]", (b) => b.click()); await page.clock.runFor(300);
 
   // Practice quiz is still there.
-  await page.click("#homeGames"); await page.clock.runFor(300);
+  await page.click(".tabbar [data-open-games]"); await page.clock.runFor(300);
   await tap("[data-practice]"); await page.clock.runFor(300);
   check("'Practice one part of the Bible' opens the practice quiz", await page.$eval("dialog.game", (d) => d.open));
   check("no page errors", !errors.length, errors.join(" | "));
