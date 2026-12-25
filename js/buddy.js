@@ -174,7 +174,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   say.className = "buddy-say";
   say.setAttribute("role", "status");
   say.hidden = true;
-  say.innerHTML = `<button type="button" class="bs-words"></button><span class="bs-acts"><button type="button" class="bs-yes">Yes, I have a question</button><button type="button" class="bs-no">Not now</button></span>
+  say.innerHTML = `<button type="button" class="bs-x" aria-label="Close">✕</button><button type="button" class="bs-words"></button><span class="bs-acts"><button type="button" class="bs-yes">Yes, I have a question</button><button type="button" class="bs-no">Not now</button></span>
 `;
   const words = say.querySelector(".bs-words"), acts = say.querySelector(".bs-acts");
   document.body.append(say);
@@ -318,6 +318,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   // Keyboard and screen readers: Enter or Space opens the chat (the pointer handlers cover taps).
   el.addEventListener("click", (e) => { if (e.detail === 0) tapped(); });
   words.addEventListener("click", () => tapped());
+  say.querySelector(".bs-x").addEventListener("click", () => { onAnswer = null; endVisit(); });
   // "Yes": he's thrilled, then the chat opens.
   const yesBtn = say.querySelector(".bs-yes");
   let onYes = null;
