@@ -1,7 +1,6 @@
 // The one-time "Merry Christmas" (Melissa, Dec 25, 2026). The app is a Christmas gift, so someone
 // signing in for the first time that week sees this once, on top of first-time setup. Closing it
-// leaves setup right there. It never comes back, and nobody who already uses the app sees it.
-import { XMAS_ART } from "./art.js";
+// leaves setup right there. The picture is her own Nativity artwork (tools/paint-nativity.py). It never comes back, and nobody who already uses the app sees it.
 
 // "Merry" and "Christmas" as drawn shapes, so they look the same on every phone. From the
 // typeface Berkshire Swash by Astigmatic (SIL Open Font License 1.1).
@@ -12,23 +11,29 @@ const letters = `<svg class="mx-words" viewBox="-6 -2 428 236" role="img" aria-l
   <defs><linearGradient id="mxGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#f3d48a"/><stop offset="1" stop-color="#d8a94e"/></linearGradient></defs>
   ${[["mx-shade", 3.2], ["mx-face", 0]].map(([c, d]) => `<g class="${c}" transform="translate(${d} ${d})"><path transform="translate(56 106) scale(1.14)" d="${MERRY}"/><path transform="translate(0 214)" d="${CHRISTMAS}"/></g>`).join("")}</svg>`;
 
-// Little stars, scattered by hand (percent across, percent down), clear of the words.
-const DOTS = [[7, 14], [18, 27], [29, 11], [38, 21], [62, 12], [71, 24], [84, 13], [94, 26], [4, 40], [90, 42], [13, 52], [96, 57], [24, 38], [79, 36], [6, 68], [87, 70]];
+// Little stars, scattered by hand (percent across, percent down), like the artwork's own sky.
+const DOTS = [[8, 9, 5], [21, 5, 8], [33, 14, 5], [44, 4, 5], [58, 8, 7], [69, 15, 5], [83, 6, 6], [92, 17, 8], [6, 27, 8], [15, 41, 5], [24, 21, 5], [90, 35, 5], [95, 48, 7], [4, 55, 6], [12, 66, 5], [22, 73, 4], [80, 72, 5], [88, 61, 6]];
+const dot = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
+
+// The pictures are asked for while they sign in, so the card opens all at once.
+export function preloadChristmas() {
+  const near = matchMedia("(max-aspect-ratio: 5/4)").matches;
+  for (const f of ["star", near ? "land-near" : "land"]) new Image().src = `img/nativity-${f}.webp`;
+}
 
 export function merryChristmasHtml() {
-  const { star, garland, holly, nativityBig, sheep, ox, donkey2 } = XMAS_ART;
-  return `<div class="mx theme-christmas">
-    <div class="mx-sky" aria-hidden="true">${DOTS.map(([x, y], i) => `<svg viewBox="-2 -2 4 4" style="left:${x}%;top:${y}%"><circle class="sky-dot" r="${i % 3 ? 1 : 1.6}" style="--tw:${3 + (i % 4)}s;--td:${-i * 0.9}s"/></svg>`).join("")}</div>
-    <svg class="mx-garland" viewBox="0 0 1080 30" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${[0, 360, 720].map((x) => `<g transform="translate(${x})">${garland(360)}</g>`).join("")}</svg>
+  return `<div class="mx">
+    <div class="mx-sky" aria-hidden="true">${DOTS.map(dot).join("")}</div>
+    <div class="mx-land" role="img" aria-label="Wise men on camels crossing the desert to the stable in Bethlehem, where Mary and Joseph kneel beside baby Jesus">
+      <picture><source media="(max-aspect-ratio: 5/4)" srcset="img/nativity-land-near.webp"><img src="img/nativity-land.webp" alt=""></picture>
+      <i class="nat-glow stable"></i><i class="nat-glow inn"></i>
+    </div>
     <div class="mx-mid">
-      <svg class="mx-star" viewBox="-40 -40 80 80" aria-hidden="true">${star(0, 0, 13)}</svg>
+      <div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>
       ${letters}
       <p class="mx-verse">“Glory to God in the highest”<small>Luke 2:14</small></p>
       <button type="button" class="mx-go" data-close autofocus>Let's begin</button>
     </div>
-    <div class="mx-land" aria-hidden="true">
-      <svg class="mx-hills" viewBox="0 0 360 100" preserveAspectRatio="none"><path class="mx-hill far" d="M0 42 C 60 18, 120 30, 180 34 C 240 24, 300 16, 360 40 L 360 100 L 0 100 Z"/><path class="mx-hill" d="M0 78 C 80 62, 280 62, 360 78 L 360 100 L 0 100 Z"/></svg>
-      <svg class="mx-nativity" viewBox="0 0 360 116">${nativityBig(180, 106, 1)}${ox(106, 107, 1)}${donkey2(258, 107, 1)}${sheep(68, 110, 1.1)}${sheep(304, 110, 1, true)}${holly(12, 108, 1.5)}${holly(348, 108, 1.5, true)}</svg>
-    </div>
+    <div class="mx-frame" aria-hidden="true"></div>
   </div>`;
 }

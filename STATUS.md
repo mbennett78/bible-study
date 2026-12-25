@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v419 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v420 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v420. The one-time Merry Christmas is a Christmas card made from Melissa's own Nativity artwork (cut into layers by tools/paint-nativity.py, never redrawn): the big star sparkles, the stable and inn glow, and a thin navy, gold, crimson and evergreen border goes around it. On phones the caravan, inn and stable come closer together so all of them show. Still when motion is turned down.
 - Fri Dec 25, CT: v419, from Melissa's notes. Christmas week (Dec 25 to 31, 2026, by each person's own clock): anyone who hasn't picked a look sees Nativity, and Classic 1 comes back by itself on January 1; a look someone picked stays. The first time someone signs in that week, one big "Merry Christmas" (deep red, forest green and star gold) shows on top of setup. Once per person, then never again. People who already use the app don't see it.
 - Fri Dec 25, morning CT: v418. Purple Flowers uses Melissa's own meadow artwork (img/look-purple-flowers.webp; not made by tools/paint-looks.py) as the header and softly behind each page, inside a black plum #24101F velvet border, with butter yellow, ivory and thin gold lines.
 - Thu Dec 24, evening CT: v415, from Melissa's notes, on the Read page. The four study buttons are slim, with small pictures beside the words, so the Bible text starts higher on phones. The Open passages box has a thicker, darker outline in each look's color. App updates never announce themselves; What's new is only in Settings. The For kids lamb and donkey only talk when tapped. Every look now mixes dark and light: the top bar, menu, Open passages and the Today heading are dark, and the Bible text and cards are dark words on light panels, in dark mode too. Dark mode (Sage, Animated and For kids) is a neutral warm charcoal with gray outlines and muted sage only on buttons and links, and Classic 1's frame is a neutral charcoal instead of green-gray.

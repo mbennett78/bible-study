@@ -622,9 +622,6 @@ const garland = (W) => `<path class="garland" d="M-4 4 Q 45 26, 90 6 Q 135 26, 1
   ${[90, 180, 270].map((x) => `<g transform="translate(${x} 7)"><path class="bow" d="M0 0 C -8 -6, -12 2, -2 2 Z M 0 0 C 8 -6, 12 2, 2 2 Z M -1 1 L -5 10 M 1 1 L 5 10" stroke-width="1.6"/><circle class="bow" r="2"/></g>`).join("")}
   ${[30, 60, 120, 150, 210, 240, 300, 330].map((x, i) => `<circle class="holly-berry" cx="${x}" cy="${14 + (i % 2) * 2}" r="2.2"/>`).join("")}`;
 
-// The pieces the one-time Merry Christmas screen is drawn from (js/christmas.js).
-export const XMAS_ART = { star, garland, holly, nativityBig, sheep, ox, donkey2 };
-
 const SCENE_LABELS = {
   sage: "A spring garden with olive trees, doves and three crosses on a hill",
   nativity: "Wise men crossing the desert toward the star over Bethlehem",
