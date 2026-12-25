@@ -33,7 +33,7 @@ try {
   await page.click("#notesBy [data-by=passage]"); await page.waitForTimeout(200);
   check("by passage, in Bible order", JSON.stringify(await heads()) === JSON.stringify(["📖 Genesis 12", "📖 Romans 8"]), JSON.stringify(await heads()));
   await page.click("#notesBy [data-by=study]"); await page.waitForTimeout(200);
-  check("by Bible study", (await heads()).some((h) => /Chronological/.test(h)) && (await heads()).some((h) => /Church/.test(h)), JSON.stringify(await heads()));
+  check("by Bible study", (await heads()).some((h) => /Chronological/.test(h)) && (await heads()).some((h) => /Notes/.test(h)), JSON.stringify(await heads()));
   await page.evaluate(() => { window.print = () => { window.__printed = document.querySelector("#printBook").innerHTML; window.__cls = document.querySelector("#printBook").className; }; });
   await page.check("#printWithJournal");
   await page.click("#printNotes"); await page.waitForTimeout(200);

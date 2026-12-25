@@ -44,9 +44,9 @@ export const GUIDE = [
     "He tries hard to be accurate but can make mistakes. Check what he says against the Bible.",
   ] },
   { id: "journal", icon: "✍️", title: "Journal and notes", tips: [
-    "✎ Journal is for personal reflections: your days, prayers and things you're thankful for. Tap Journal entry or Church notes to start writing. It's in the menu, and you can lock it with a passcode.",
+    "✎ Journal is for personal reflections: your days, prayers and things you're thankful for. Tap Journal or Notes to start writing. Anything you write with Notes is also on the Notes page, which is never locked. It's in the menu, and you can lock it with a passcode.",
     "📝 Notes are for study: comments, research and verses on a passage. Write them under any chapter, or in My notes in the menu. Notes are never locked.",
-    "My notes shows every note in full on one page, the way it looks printed: by date, by study or by passage. Tap ＋ Add a note at the top, pick My notes, Church, Bible class or Study path, and write right there on the page.",
+    "My notes shows every note in full on one page, the way it looks printed: by date, by study or by passage. Tap ＋ Add a note at the top, pick My notes, Bible class or Study path, and write right there on the page.",
     "Tap a note and it lights up with ✏️ Change, 🗑 Delete (tap it twice to be sure) and 🖨 Print. Change opens it right where it is.",
     "Quote a verse, or paste one, and it becomes a verse card. Add your comment in an optional callout box: Classic, Parchment, Sticky note, Bubble or Floral.",
     "Add verses, pictures, arrows, shaded boxes, maps, charts and tables with the buttons under the writing box.",
@@ -98,7 +98,7 @@ export const QUICK_GUIDE = [
     "🔍 at the top finds a verse: type a few words you remember, or a reference like John 3:16.",
   ] },
   { icon: "📝", title: "Notes and journal", tips: [
-    "Tap Notes at the bottom. All your notes are on that one page, the way they look printed. Tap ＋ Add a note at the top and pick My notes, Church, Bible class or Study path. Journal at the bottom is for your day, prayers and thanks.",
+    "Tap Notes at the bottom. All your notes are on that one page, the way they look printed. Tap ＋ Add a note at the top and pick My notes, Bible class or Study path. Journal at the bottom is for your day, prayers and thanks.",
     "The bar at the top of the writing box has B (bold), I, U, 🖍 highlight, H (heading) and lists. ＋ Add puts in pictures, boxes and drawings where your cursor is.",
     "Tap 💾 Save when you're done. ⌨︎ Done puts the keyboard away.",
     "On iPad, if the keyboard shrinks to a small floating one, spread two fingers on it to make it full size again.",

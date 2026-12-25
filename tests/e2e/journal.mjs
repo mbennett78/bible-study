@@ -21,8 +21,8 @@ try {
   await openJournal();
   check("the journal is called My Journey", /My Journey/.test(await page.textContent("#diaryToday")) && /A journal by Mel/.test(await page.textContent("#diaryToday")));
   const texts = (sel) => page.$$eval(sel, (els) => els.map((el) => el.textContent.trim()));
-  check("only two Add buttons: Journal entry and Church notes", (await texts("#diaryToday .add-entry b")).join() === "＋ Journal entry,＋ Church notes");
-  check("nothing written: no prayer, thanks or Bible thoughts in the filters or print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal entry,Church notes" && (await texts("#bookWhat option")).join() === "everything,my days,church notes");
+  check("only two Add buttons: Journal and Notes", (await texts("#diaryToday .add-entry b")).join() === "＋ Journal,＋ Notes");
+  check("nothing written: no prayer, thanks or Bible thoughts in the filters or print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal,Notes" && (await texts("#bookWhat option")).join() === "everything,journal,notes");
   await page.click('#diaryToday [data-add="day"]'); await page.waitForTimeout(300);
   check("a new entry shows today's date and time", /🕒/.test(await page.textContent(".entry-editor")) && /\d:\d\d/.test(await page.textContent(".ee-when")));
   await page.fill("#entryRich", "For Grandma's surgery on Friday.");
@@ -39,7 +39,7 @@ try {
   });
   await page.reload(); await page.waitForTimeout(800); await openJournal();
   check("earlier entries of the three past kinds are still listed", await page.$eval("#journalList", (l) => ["Grandpa's new job", "warm bread", "Nicodemus came"].every((t) => l.textContent.includes(t))));
-  check("and can still be picked in the filters and print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal entry,Prayer,Gratitude,Bible thoughts,Church notes" && (await page.$$("#bookWhat option")).length === 6);
+  check("and can still be picked in the filters and print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal,Prayer,Gratitude,Bible thoughts,Notes" && (await page.$$("#bookWhat option")).length === 6);
   check("but their Add buttons stay gone", (await page.$$("#diaryToday .add-entry")).length === 2);
   await page.click('#journalList [data-jf="prayer"]');
   check("the Prayer filter shows only prayers", /Grandpa/.test(await page.textContent("#journalList")) && !/warm bread/.test(await page.textContent("#journalList")));

@@ -141,8 +141,8 @@ export function fakeSupabase(people, family = {}) {
 }
 
 // A browser page with sign-in turned on and pretend Bible text.
-export async function signInPage(browser, base, fake, { seed, viewport = { width: 390, height: 900 }, state } = {}) {
-  const ctx = await browser.newContext({ viewport, storageState: state });
+export async function signInPage(browser, base, fake, { seed, viewport = { width: 390, height: 900 }, state, scale = 1 } = {}) {
+  const ctx = await browser.newContext({ viewport, storageState: state, deviceScaleFactor: scale });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: `window.BIBLE_CONFIG={supabaseUrl:"${SUPA}",supabaseAnonKey:"anon",starterPassword:"biblestudy"};document.documentElement.classList.add("auth-wait");` }));
   await ctx.route(/api\.bible|api\.esv\.org/, (r) => r.fulfill({ json: { data: { content: '<p><span class="v">1</span>In the beginning was the Word.</p>' } } }));
   await ctx.route((u) => u.href.startsWith(SUPA), fake.handle);

@@ -815,7 +815,7 @@ function openVerseSheet(v) {
       // Writing church notes (or any entry) right now? Offer to add it there.
       const open = editing && entryHost?.isConnected && entryHost.querySelector(".entry-editor") ? editing : null;
       const today = store.allEntries().find((x) => x.kind === "church" && dayOf(x.created) === todayKey());
-      const choices = [open && ["open", "The note I'm writing"], today && (!open || open.id !== today.id) && ["church", `Today's church notes${today.title ? `: ${today.title}` : ""}`], ["new", `A new note on ${BOOK_BY_ID[book].name} ${chapter}`]].filter(Boolean);
+      const choices = [open && ["open", "The note I'm writing"], today && (!open || open.id !== today.id) && ["church", `Today's notes${today.title ? `: ${today.title}` : ""}`], ["new", `A new note on ${BOOK_BY_ID[book].name} ${chapter}`]].filter(Boolean);
       const go = (where) => {
         verseSheet.close();
         if (!$("#chapterEntryHost")) { showView("notes"); openEntry({ kind: "note", ref: `${book}.${chapter}`, addQuote: quote }, $("#notesEditor")); return; }
@@ -2197,27 +2197,28 @@ const DIARY_BOXES = [
   { field: "gratitude", label: "Gratitude", icon: "❀", ph: "What are you thankful for today?" },
 ];
 /* ---------- My Journey: the journal ----------
-   A notes-style journal: tap "Add" for a journal entry or church notes. Each entry is dated and timed, saved with a big
+   A notes-style journal: tap "Add" for Journal or Notes. Each entry is dated and timed, saved with a big
    Save button, and listed below to read again. "Make my journal book" prints them all as a
    keepsake titled "My Journey". */
 // "past" kinds no longer have an Add button (Dec 25, 2026). Entries people already wrote with
 // them still open, change, search and print like any other.
 const ENTRY_KINDS = [
-  { kind: "day", label: "Journal entry", add: "Journal entry", icon: "✎", ph: "What's going on in your life today? What would you want your family to know someday?" },
+  { kind: "day", label: "Journal", add: "Journal", icon: "✎", ph: "What's going on in your life today? What would you want your family to know someday?" },
   { kind: "prayer", label: "Prayer", add: "A prayer", icon: "🙏", ph: "Who and what are you praying for?", past: true },
   { kind: "gratitude", label: "Gratitude", add: "Thankful for", icon: "❀", ph: "What are you thankful for today?", past: true },
   { kind: "bible", label: "Bible thoughts", add: "Bible thoughts", icon: "📖", ph: "What is this chapter saying to you? How does it make you feel?", past: true },
-  { kind: "church", label: "Church notes", add: "Church notes", icon: "⛪", ph: "Main points from the lesson, verses mentioned, and one thing to remember this week..." },
+  // Called Church notes until Dec 25, 2026; the saved kind keeps its old name.
+  { kind: "church", label: "Notes", add: "Notes", icon: "📝", ph: "Anything you want to remember: main points, verses, ideas. Type a verse like John 3:16 and it becomes a link." },
   { kind: "class", label: "Bible Class Notes", add: "Bible Class Notes", icon: "🏫", ph: "Your outline or notes for the class: main points, verses to read, questions to ask. Type a verse like John 3:16 and it becomes a link.", notesOnly: true },
   { kind: "study", label: "My Study Path", add: "My Study Path", icon: "🧭", ph: "What you're learning on this study path. Type a verse like John 3:16 and it becomes a link.", notesOnly: true },
-  { kind: "note", label: "General Notes", add: "General Notes", icon: "📝", ph: "Anything you want to keep: a class outline, a list, ideas. Type a verse like Romans 8:28 and it becomes a link.", notesOnly: true },
+  { kind: "note", label: "Notes", add: "Notes", icon: "📝", ph: "Anything you want to keep: a class outline, a list, ideas. Type a verse like Romans 8:28 and it becomes a link.", notesOnly: true },
 ];
-// Notes (church, reading, study path and general) live on their own page and are always open.
+// Notes (from the Journal page, reading, study path and general) live on their own page and are always open.
 // The journal's passcode locks only the private journal: days, prayers and thanks.
 const NOTE_KINDS = ["class", "church", "note", "study", "bible"];
-const NOTE_LABEL = { class: "Bible Class Notes", church: "Church Notes", note: "General Notes", bible: "General Notes", study: "My Study Path" };
-const NOTE_FILTERS = ["class", "church", "note", "study"];
-const noteGroup = (k) => (k === "bible" ? "note" : k); // notes written on a chapter count as General Notes
+const NOTE_LABEL = { class: "Bible Class Notes", church: "Notes", note: "Notes", bible: "Notes", study: "My Study Path" };
+const NOTE_FILTERS = ["note", "class", "study"];
+const noteGroup = (k) => (k === "bible" || k === "church" ? "note" : k); // notes on a chapter, or from the Journal page, are all just Notes
 const BOX_TONES = [["key", "🔑", "Key point"], ["remember", "💡", "Remember"], ["question", "❓", "Question"], ["prayer", "🙏", "Prayer"]];
 const NOTE_FONTS = [["classic", "Classic"], ["clean", "Clean"], ["hand", "Handwritten"], ["big", "Big print"]];
 const KIND = Object.fromEntries(ENTRY_KINDS.map((k) => [k.kind, k]));
@@ -2258,7 +2259,7 @@ function renderDiaryToday() {
 // The writing box for a new entry, or for one they tapped to read or change.
 let entryHost = null;
 // The writing page for an entry. Besides the words, an entry can hold quoted verses (each with
-// a comment, thought or question), stickers, photos, maps and simple charts. Church notes add
+// a comment, thought or question), stickers, photos, maps and simple charts. The Notes kind adds
 // the lesson title, the teacher and the passage.
 const QUOTE_TAGS = [["comment", "💬", "Comment"], ["thought", "💭", "Thought"], ["question", "❓", "Question"]];
 const entryHasContent = (f) => Boolean((f.text || "").trim() || f.title?.trim() || f.prayer?.trim() || f.gratitude?.trim() || f.quotes?.length || f.pics?.length);
@@ -2374,8 +2375,8 @@ function openEntry({ id = null, kind = "day", ref = null, addQuote = null } = {}
       <p class="ee-head"><span aria-hidden="true">${k.icon}</span> <b id="eeKindLabel">${esc(noteKind ? NOTE_LABEL[kind] : isDay ? draft.opener : k.label)}</b>${path && PATH_BY_ID[path] ? ` <span class="muted">· ${esc(PATH_BY_ID[path].name || "")}</span>` : ""}${ref && !church ? ` <span class="muted">· ${esc(keyRef(ref).name)}</span>` : ""}</p>
       <div class="ee-when-row"><p class="ee-when">🕒 ${esc(when)}</p><label class="ee-date">📅 Date <input type="date" id="eeDate" value="${dayOf(wroteAt.toISOString())}" max="${todayKey()}"></label></div>
       ${isDay ? `<div class="ee-openers" role="group" aria-label="How this entry starts"><span class="muted small-print">Start with:</span> ${OPENERS.map((o) => `<button type="button" data-opener="${o}" aria-pressed="${draft.opener === o}">${o}</button>`).join("")}</div>` : ""}
-      ${church ? `<div class="ee-church"><label class="field">${kind === "class" ? "Lesson title" : "Lesson or sermon title"}<input id="eeTitle" type="text" autocomplete="off" value="${esc(e?.title || "")}" placeholder="For example: The Good Shepherd"></label>
-        <label class="field">${kind === "class" ? "Teacher (or me, if I'm teaching)" : "Teacher or preacher"}<input id="eeSpeaker" type="text" autocomplete="off" value="${esc(e?.speaker || "")}"></label>
+      ${church ? `<div class="ee-church"><label class="field">${kind === "class" ? "Lesson title" : "Title"}<input id="eeTitle" type="text" autocomplete="off" value="${esc(e?.title || "")}" placeholder="For example: The Good Shepherd"></label>
+        <label class="field">${kind === "class" ? "Teacher (or me, if I'm teaching)" : "Speaker or teacher (if there is one)"}<input id="eeSpeaker" type="text" autocomplete="off" value="${esc(e?.speaker || "")}"></label>
         <label class="field">Passage<input id="eePassage" type="text" autocomplete="off" value="${esc(e?.passage || "")}" placeholder="For example: John 10:1-18"></label></div>`
         : noteKind ? `<label class="field ee-heading">Heading<input id="eeTitle" type="text" autocomplete="off" value="${esc(e?.title || "")}" placeholder="${esc(defaultHeading({ kind, ref }))}"></label>` : ""}
       <div class="ee-quotes" id="eeQuotes"></div>
@@ -2865,10 +2866,10 @@ function printNow(html, kind) {
 }
 const BOOK_KINDS = {
   all: ["My Journey", "a journal"], prayer: ["My Prayers", "prayers"], day: ["My Days", "a daily journal"],
-  gratitude: ["Thankful", "a gratitude journal"], bible: ["Bible Thoughts", "a Bible journal"], church: ["Church Notes", "Sunday notes"],
+  gratitude: ["Thankful", "a gratitude journal"], bible: ["Bible Thoughts", "a Bible journal"], church: ["My Notes", "notes"],
 };
 // The choices beside "Print my book".
-const PRINT_WHAT = { day: "my days", prayer: "prayers", gratitude: "thankful for", bible: "Bible thoughts", church: "church notes" };
+const PRINT_WHAT = { day: "journal", prayer: "prayers", gratitude: "thankful for", bible: "Bible thoughts", church: "notes" };
 async function makeJournalBook() {
   if (journalLocked()) { mascotSay("Unlock your journal first."); return; }
   const only = $("#bookWhat")?.value || "all";
@@ -3008,7 +3009,7 @@ function renderJournalList(justSaved = null) {
   if (lockRow) el.prepend(lockRow);
 }
 
-/* ---------- My Notes: church, reading, study path and general notes ---------- */
+/* ---------- My Notes: from the Journal page, reading, study path and general notes ---------- */
 // Scripture references written in plain text ("John 3:16", "1 Cor 13:4-7", "Ps 23") are found
 // so they can open the passage right there.
 const REF_ABBR = { gen: "GEN", ex: "EXO", exod: "EXO", lev: "LEV", num: "NUM", deut: "DEU", dt: "DEU", josh: "JOS", judg: "JDG", sam: "SA", kgs: "KI", kings: "KI", chr: "CH", chron: "CH", neh: "NEH", esth: "EST", ps: "PSA", psa: "PSA", psalm: "PSA", psalms: "PSA", prov: "PRO", pr: "PRO", eccl: "ECC", eccles: "ECC", song: "SNG", isa: "ISA", jer: "JER", lam: "LAM", ezek: "EZK", dan: "DAN", hos: "HOS", obad: "OBA", mic: "MIC", nah: "NAM", hab: "HAB", zeph: "ZEP", hag: "HAG", zech: "ZEC", mal: "MAL", matt: "MAT", mt: "MAT", mk: "MRK", lk: "LUK", luk: "LUK", jn: "JHN", jhn: "JHN", rom: "ROM", ro: "ROM", cor: "CO", gal: "GAL", eph: "EPH", phil: "PHP", php: "PHP", col: "COL", thess: "TH", thes: "TH", tim: "TI", tit: "TIT", phlm: "PHM", heb: "HEB", jas: "JAS", pet: "PE", pt: "PE", jud: "JUD", rev: "REV", revelation: "REV", revelations: "REV" };
@@ -3092,7 +3093,7 @@ document.addEventListener("click", (e) => {
   refPeek(b.dataset.peek);
 }, true);
 function defaultHeading(e) {
-  if (e.kind === "church") return "Church notes";
+  if (e.kind === "church") return "Notes";
   if (e.kind === "class") return "Bible class";
   if (e.kind === "study" && e.path && PATH_BY_ID[e.path]) return `${PATH_BY_ID[e.path].name}${e.ref ? `: ${keyRef(e.ref).name}` : ""}`;
   if (e.ref) return `Notes on ${keyRef(e.ref).name}`;

@@ -8,10 +8,10 @@ const site = await serve();
 const browser = await chromium.launch();
 const fake = fakeSupabase([{ id: "dad", email: "dad@example.com", password: "olive-tree-7", meta: { own_password: true } }]);
 const at = "2026-11-20T15:00:00.000Z";
-const seed = { setup: { done: true, password: true }, tourSeen: true, merryChristmas: true, name: "Dad", owner: "dad", last: { book: "JHN", chapter: 3 }, entries: { e1: { kind: "day", text: "The day we planted the oak.", created: at, updated: at } } };
+const seed = { ...(process.env.SHOTS ? { style: "nativity", lookPicked: true } : {}), setup: { done: true, password: true }, tourSeen: true, merryChristmas: true, name: "Dad", owner: "dad", last: { book: "JHN", chapter: 3 }, entries: { e1: { kind: "day", text: "The day we planted the oak.", created: at, updated: at } } };
 let stopped = null;
 try {
-  const { ctx, page } = await signInPage(browser, site.url, fake, { seed, viewport: { width: 390, height: 844 } });
+  const { ctx, page } = await signInPage(browser, site.url, fake, { seed, viewport: { width: 390, height: 844 }, ...(process.env.SHOTS ? { scale: 2 } : {}) });
   const text = (sel) => page.$eval(sel, (el) => el.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
   const shot = async (name) => { if (process.env.SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: `${process.env.SHOTS}/${name}.png` }); } };
   const go = async (view) => { await page.evaluate((v) => document.querySelector(`[data-view=${v}]`).click(), view); await page.waitForTimeout(400); };
@@ -36,8 +36,10 @@ try {
   await go("journal");
   check("locked: Forgot passcode? is under the number pad", await page.isVisible("#journalList .kp-forgot"));
   await page.$eval("#journalList .kp-forgot", (b) => b.scrollIntoView({ block: "end" })); await page.evaluate(() => window.scrollBy(0, 160));
+  check("locked: search and print are put away too", !(await page.isVisible("#journalSearch")) && !(await page.isVisible("#makeBook")));
   await shot("lock-screen");
   await page.click("#journalList .kp-forgot"); await page.waitForTimeout(200);
+  await shot("forgot-passcode");
   const before = await session();
   await page.fill("#proofPw", "2580"); await page.click("#proofGo"); await page.waitForTimeout(500);
   check("only the app password works there", /isn't the password you sign in with/.test(await text("#proofMsg")), await text("#proofMsg"));
@@ -53,8 +55,7 @@ try {
   await page.click("#proofGo"); await page.waitForTimeout(500);
   check("too many tries: asks them to wait", /wait a minute/.test(await text("#proofMsg")), await text("#proofMsg"));
   await page.unroute(/family-test\.supabase\.co/, busy);
-  await page.fill("#proofPw", ""); await shot("forgot-passcode");
-  await page.fill("#proofPw", "olive-tree-7"); await page.click("#proofGo"); await page.waitForTimeout(700);
+  await page.click("#proofGo"); await page.waitForTimeout(700);
   check("the app password opens Pick a new passcode", /Pick a new passcode/.test(await text(".proof-sheet")), await text(".proof-sheet"));
   await shot("new-passcode");
   await page.fill("#newCode", "12"); await page.click("#newCodeForm button");
@@ -69,9 +70,9 @@ try {
 
   // Settings: the passcode or the app password, then see, change or remove.
   await lockCard(); await page.click("#lockChange"); await page.waitForTimeout(200);
+  await shot("settings-ask");
   await page.fill("#proofPw", "1234"); await page.click("#proofGo"); await page.waitForTimeout(500);
   check("Settings: a wrong guess is refused", /isn't your passcode or your app password/.test(await text("#proofMsg")) && !(await page.isVisible("#lockCode")));
-  await shot("settings-ask");
   await page.context().setOffline(true);
   await page.fill("#proofPw", "7777"); await page.click("#proofGo"); await page.waitForTimeout(300);
   check("Settings: the passcode itself works with no signal", await page.isVisible("#lockCode") && (await page.inputValue("#lockCode")) === "7777");
