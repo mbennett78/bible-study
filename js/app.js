@@ -264,6 +264,38 @@ function restorePlace() {
   lastY = window.scrollY; // the app moved the page, not the reader: keep the menus showing
 }
 
+// Opening or closing a folding phone, or turning any device, re-wraps every line, so the same
+// scroll position lands on different verses. Remember what was at the top of the screen, and
+// put it back there once the page has its new width.
+let holdSpot = null, holdWidth = window.innerWidth, holdTimer = 0, settleTimer = 0;
+const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0);
+function noteSpot() {
+  clearTimeout(holdTimer);
+  if (window.innerWidth !== holdWidth) return; // the page is changing size: this isn't where they were
+  holdSpot = null;
+  if (!readingNow() || window.scrollY < 80) return;
+  const line = holdLine();
+  // A verse in the text or, past the last verse, a paragraph of the study notes.
+  const el = [...verseMarkEls(), ...document.querySelectorAll("#studyNotes :is(h2, h3, h4, p, li, summary)")]
+    .find((x) => { const r = x.getBoundingClientRect(); return r.width && r.top >= line - 4; });
+  if (el) holdSpot = { el, gap: Math.min(el.getBoundingClientRect().top - line, window.innerHeight / 2) };
+}
+function backToSpot() {
+  if (railMode()) setBarsAway(false); // the side menu never slides away
+  if (!holdSpot?.el.isConnected || !readingNow()) return;
+  const r = holdSpot.el.getBoundingClientRect();
+  if (!r.width) return;
+  window.scrollTo(0, window.scrollY + r.top - holdLine() - holdSpot.gap);
+  lastY = window.scrollY; // the app moved the page, not the reader
+}
+window.addEventListener("scroll", () => { clearTimeout(holdTimer); holdTimer = setTimeout(noteSpot, 120); }, { passive: true });
+window.addEventListener("resize", () => {
+  if (window.innerWidth === holdWidth) return; // the keyboard or the address bar, not a new shape
+  clearTimeout(settleTimer);
+  backToSpot();
+  settleTimer = setTimeout(() => { backToSpot(); holdWidth = window.innerWidth; noteSpot(); buddy?.place(); }, 350); // once more when the menus have finished moving
+});
+
 let loadToken = 0;
 let autoplayNext = false;
 let readArmed = false; // "Read to me" is reading in this visit (never starts by itself when the app opens)
@@ -548,7 +580,7 @@ const BOOK_GROUPS = [
 ];
 const bookIndex = (id) => BOOKS.findIndex((b) => b.id === id);
 const groupOf = (id) => BOOK_GROUPS.find(([, , a, z]) => bookIndex(id) >= bookIndex(a) && bookIndex(id) <= bookIndex(z));
-const SHORT_NAMES = { "Song of Songs": "Song", Lamentations: "Lament&shy;ations", Ecclesiastes: "Eccle&shy;siastes", Deuteronomy: "Deuter&shy;onomy", Thessalonians: "Thess" };
+const SHORT_NAMES = { "Song of Songs": "Song", Lamentations: "Lament&shy;ations", Ecclesiastes: "Eccle&shy;siastes", Deuteronomy: "Deuter&shy;onomy", Thessalonians: "Thess", Chronicles: "Chron&shy;icles", Nehemiah: "Nehe&shy;miah", Habakkuk: "Habak&shy;kuk", Zephaniah: "Zepha&shy;niah", Zechariah: "Zecha&shy;riah", Corinthians: "Corin&shy;thians", Ephesians: "Ephe&shy;sians", Philippians: "Philip&shy;pians", Colossians: "Colos&shy;sians", Revelation: "Reve&shy;lation" };
 function tileName(name) {
   const m = name.match(/^(\d) (.+)$/);
   if (m) return `${m[1]} ${SHORT_NAMES[m[2]] || esc(m[2])}`;
@@ -5912,6 +5944,7 @@ function openHelp() {
     <button type="button" class="wb-new" id="helpClose">Close</button>
     <p class="muted small-print">Still stuck? Ask the person who gave you the app, or ask the Bible helper under any chapter.</p>`;
   helpSheet.showModal();
+  helpSheet.scrollTop = 0; // on a short screen, start at the top, not at the first button
   $("#helpClose").addEventListener("click", () => helpSheet.close());
   $("#helpTour").addEventListener("click", () => { helpSheet.close(); startTour(); });
 }
