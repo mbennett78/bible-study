@@ -4074,17 +4074,34 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
   :root[data-graphics="full"] .nat-glow { animation: nat-glow 6s ease-in-out infinite; }
   :root[data-graphics="full"] .nat-glow.inn { animation-delay: -2.5s; }
 }
+.mx-sky, .nat-sky { position: absolute; inset: 0; }
+:is(.mx-sky, .nat-sky) svg { position: absolute; fill: #fff3cf; opacity: .85; }
+@media (prefers-reduced-motion: no-preference) { :root[data-graphics="full"] :is(.mx-sky, .nat-sky) svg { animation: skyTwinkle var(--tw) ease-in-out var(--td) infinite; } }
 @keyframes nat-shine { 0%, 100% { opacity: .88; transform: scale(.95); } 40% { opacity: 1; transform: scale(1.05); } 55% { opacity: .93; transform: scale(.99); } 72% { opacity: 1; transform: scale(1.03); } }
 @keyframes nat-flare { 0%, 18%, 58%, 100% { opacity: 0; transform: rotate(38deg) scale(.42); } 40% { opacity: .9; transform: rotate(50deg) scale(.72); } 72% { opacity: .55; transform: rotate(42deg) scale(.58); } 86% { opacity: 0; } }
 @keyframes nat-glow { 0%, 100% { opacity: .18; } 50% { opacity: .8; } }
+
+/* The Nativity look's header. It measures its own width, so the small preview in Settings and the
+   band across a computer each get the right arrangement, with nothing important cut off. */
+.nat-scene { position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 360 / 214; background: linear-gradient(#000a1d, #000f29 40%, #011736 75%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.nat-land { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 953 / 376; background: url(img/nativity-land-home.webp) center bottom / 100% 100% no-repeat; }
+.nat-land .stable { left: 68%; top: 62%; width: 34%; height: 62%; } .nat-land .inn { left: 46.8%; top: 61%; width: 16%; height: 26%; }
+.nat-scene .nat-bigstar { position: absolute; left: 68%; top: 3%; width: 30%; margin-left: -15%; }
+.nat-scene::after { content: ""; position: absolute; inset: 0; border: 24px solid transparent; border-image: url(img/nativity-border.svg) 27 round; pointer-events: none; }
+@container (min-width: 600px) {
+  .nat-land { aspect-ratio: 1859 / 376; background-image: url(img/nativity-land.webp); }
+  .nat-land .stable { left: 83.6%; width: 17%; } .nat-land .inn { left: 72.7%; width: 8%; }
+  .nat-scene .nat-bigstar { left: 79.4%; top: 5%; width: 14%; margin-left: -7%; }
+}
+@media (min-width: 700px) { .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3 / 1; max-height: none; } }
+@media (min-width: 1000px) { .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3.6 / 1; } }
+/* The thin border down both sides of the app, in place of the olive branches. */
+:root[data-style="nativity"] .vine { opacity: 1; background: url(img/nativity-edge.svg) 6px 0 / 14px 72px repeat-y; } :root[data-style="nativity"] .vine > * { display: none; }
 
 /* ---------- The one-time Merry Christmas card (js/christmas.js) ---------- */
 #merryChristmas { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #000a1d; color: #fbf1d6; }
 #merryChristmas::backdrop { background: #000a1d; }
 .mx { position: relative; box-sizing: border-box; height: 100%; overflow: hidden auto; background: linear-gradient(#000a1d, #000d24 30%, #00102a 45%, #001434 60%, #011736 100%); }
-.mx-sky { position: absolute; inset: 0; }
-.mx-sky svg { position: absolute; fill: #fff3cf; opacity: .85; }
-@media (prefers-reduced-motion: no-preference) { :root[data-graphics="full"] .mx-sky svg { animation: skyTwinkle var(--tw) ease-in-out var(--td) infinite; } }
 /* The land keeps the artwork's own shape, so the glow stays on the stable and the inn. */
 .mx-land { position: absolute; bottom: 0; left: 0; width: 100%; aspect-ratio: 1859 / 376; }
 .mx-land img { display: block; width: 100%; height: 100%; }

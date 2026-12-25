@@ -546,8 +546,6 @@ const stable = (x, y, s = 1, glow = true) => `<g transform="translate(${x} ${y})
   <g class="holy-family"><path d="M-12 0 C -13 -8, -11 -14, -8 -15 C -5 -14, -4 -8, -4 0 Z"/><circle cx="-8" cy="-17.5" r="2.6"/>
   <path d="M9 0 C 8 -12, 10 -20, 13 -21 C 16 -20, 17 -12, 17 0 Z"/><circle cx="13" cy="-23.5" r="2.8"/><path d="M18 -18 L 20 0" stroke-width="1.2" fill="none" class="staff-line"/>
   <path class="manger" d="M-3 -3 L 5 -3 L 4 0 L -2 0 Z"/><ellipse class="baby" cx="1" cy="-4" rx="3" ry="1.6"/></g></g>`;
-const palm2 = (x, y, s = 1) => `<g class="palm2" transform="translate(${x} ${y}) scale(${s})"><path class="palm-trunk" d="M0 0 C 2 -14, 0 -28, 4 -42" fill="none" stroke-width="3.2"/>
-  ${[-70, -35, 0, 35, 70, 105].map((r) => `<path class="palm-frond" d="M4 -42 C 10 -46, 20 -44, 26 -38 C 18 -40, 10 -40, 4 -42 Z" transform="rotate(${r - 20} 4 -42)"/>`).join("")}</g>`;
 const lily = (x, y, s = 1) => `<g class="lily" transform="translate(${x} ${y}) scale(${s})"><path class="lily-stem" d="M0 0 C 1 -8, -1 -16, 1 -24" fill="none" stroke-width="1.4"/>
   <path class="lily-leaf" d="M0 -6 C -8 -10, -10 -16, -9 -20 C -5 -16, -2 -12, 0 -8 Z"/>
   <path class="lily-flower" d="M1 -24 C -6 -26, -9 -32, -8 -36 C -5 -33, -2 -31, 1 -31 C 4 -31, 7 -33, 10 -36 C 11 -32, 8 -26, 1 -24 Z"/>
@@ -624,12 +622,22 @@ const garland = (W) => `<path class="garland" d="M-4 4 Q 45 26, 90 6 Q 135 26, 1
 
 const SCENE_LABELS = {
   sage: "A spring garden with olive trees, doves and three crosses on a hill",
-  nativity: "Wise men crossing the desert toward the star over Bethlehem",
+  nativity: "Wise men on camels crossing the desert to the inn and the stable, under the star over Bethlehem",
   easter: "The empty tomb at sunrise, with lilies",
   fall: "The Lord's Supper in the upper room: bread and cup by lamplight",
   christmas: "The nativity in Bethlehem under the star",
 };
+// Melissa's Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
+// land, and the big star, which sparkles. The Merry Christmas card (js/christmas.js) uses them too.
+export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
+export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
+const NAT_DOTS = [[8, 13, 4], [18, 30, 6], [29, 12, 4], [37, 34, 4], [45, 16, 5], [54, 40, 4], [90, 14, 5], [95, 38, 4], [11, 46, 4], [61, 11, 4]];
+function nativityScene() {
+  return `<div class="scene nat-scene" role="img" aria-label="${SCENE_LABELS.nativity}"><div class="nat-sky">${NAT_DOTS.map(twinkle).join("")}</div>
+    <div class="nat-land"><i class="nat-glow stable"></i><i class="nat-glow inn"></i></div>${natStar}</div>`;
+}
 export function themeScene(theme, { height = 170 } = {}) {
+  if (theme === "nativity") return nativityScene();
   const W = 360, H = height, id = ++uid, g = H - 30;
   const grad = (stops) => `<linearGradient id="tg${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
   let defs = "", art = "";
@@ -656,16 +664,6 @@ export function themeScene(theme, { height = 170 } = {}) {
       ${kneelShepherd(46, g + 8, 1.1)}
       ${holly(10, H - 6, 1.6)}${holly(W - 10, H - 6, 1.6, true)}
       ${breeze(garland(W), 0, "m-garland")}`;
-  } else if (theme === "nativity") {
-    defs = grad([[0, "#16213b"], [.45, "#2d3f66"], [.8, "#d8a94e"], [1, "#f4dd9c"]]);
-    art = `${sky(22)}
-      <path class="star-beam" d="M262 36 L 250 ${g - 40} L 286 ${g - 40} Z"/>
-      ${star(262, 34, 8)}
-      <path class="dune far" d="M0 ${g - 14} C 60 ${g - 30}, 120 ${g - 22}, 190 ${g - 18} C 250 ${g - 28}, 310 ${g - 22}, 360 ${g - 16} L 360 ${H} L 0 ${H} Z"/>
-      <path class="dune" d="M0 ${g + 2} C 70 ${g - 14}, 150 ${g - 6}, 210 ${g - 2} C 270 ${g - 10}, 320 ${g - 6}, 360 ${g} L 360 ${H} L 0 ${H} Z"/>
-      ${breeze(camel(70, g - 6, .62), 0, "m-plod")}${breeze(camel(104, g - 8, .58), .6, "m-plod")}${breeze(camel(136, g - 9, .54), 1.2, "m-plod")}${stable(282, g + 2, .95)}${breeze(palm2(330, g + 6, .9), 1)}
-      <path class="ground" d="M0 ${g + 10} C 100 ${g + 2}, 260 ${g + 4}, 360 ${g + 8} L 360 ${H} L 0 ${H} Z"/>
-      ${breeze(palm2(26, g + 12, 1.05), 3)}`;
   } else if (theme === "easter") {
     defs = grad([[0, "#d9d3ea"], [.55, "#f5d9c4"], [1, "#fbefc9"]]);
     art = `<circle class="sunrise m-glow" cx="250" cy="${g - 22}" r="26"/>

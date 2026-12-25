@@ -1,6 +1,7 @@
 // The one-time "Merry Christmas" (Melissa, Dec 25, 2026). The app is a Christmas gift, so someone
 // signing in for the first time that week sees this once, on top of first-time setup. Closing it
 // leaves setup right there. The picture is her own Nativity artwork (tools/paint-nativity.py). It never comes back, and nobody who already uses the app sees it.
+import { twinkle, natStar } from "./art.js";
 
 // "Merry" and "Christmas" as drawn shapes, so they look the same on every phone. From the
 // typeface Berkshire Swash by Astigmatic (SIL Open Font License 1.1).
@@ -13,7 +14,6 @@ const letters = `<svg class="mx-words" viewBox="-6 -2 428 236" role="img" aria-l
 
 // Little stars, scattered by hand (percent across, percent down), like the artwork's own sky.
 const DOTS = [[8, 9, 5], [21, 5, 8], [33, 14, 5], [44, 4, 5], [58, 8, 7], [69, 15, 5], [83, 6, 6], [92, 17, 8], [6, 27, 8], [15, 41, 5], [24, 21, 5], [90, 35, 5], [95, 48, 7], [4, 55, 6], [12, 66, 5], [22, 73, 4], [80, 72, 5], [88, 61, 6]];
-const dot = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
 
 // The pictures are asked for while they sign in, so the card opens all at once.
 export function preloadChristmas() {
@@ -23,13 +23,13 @@ export function preloadChristmas() {
 
 export function merryChristmasHtml() {
   return `<div class="mx">
-    <div class="mx-sky" aria-hidden="true">${DOTS.map(dot).join("")}</div>
+    <div class="mx-sky" aria-hidden="true">${DOTS.map(twinkle).join("")}</div>
     <div class="mx-land" role="img" aria-label="Wise men on camels crossing the desert to the stable in Bethlehem, where Mary and Joseph kneel beside baby Jesus">
       <picture><source media="(max-aspect-ratio: 5/4)" srcset="img/nativity-land-near.webp"><img src="img/nativity-land.webp" alt=""></picture>
       <i class="nat-glow stable"></i><i class="nat-glow inn"></i>
     </div>
     <div class="mx-mid">
-      <div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>
+      ${natStar}
       ${letters}
       <p class="mx-verse">“Glory to God in the highest”<small>Luke 2:14</small></p>
       <button type="button" class="mx-go" data-close autofocus>Let's begin</button>

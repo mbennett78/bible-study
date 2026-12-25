@@ -1,4 +1,4 @@
-"""Cuts Melissa's Nativity artwork (img/nativity.webp, Dec 25, 2026) into the layers the app uses.
+"""Cuts Melissa's Nativity artwork (Dec 25, 2026) into the layers the app uses.
 
 The artwork itself is never redrawn. A phone is tall and the artwork is very wide, so the pieces
 are only moved closer together: the empty desert between the caravan and the inn is folded away,
@@ -6,11 +6,10 @@ and the big star is lifted off the sky so it can sparkle.
 
   python3 tools/paint-nativity.py path/to/artwork.png
 
-  img/nativity.webp         the whole artwork (wide screens)
-  img/nativity-near.webp    caravan, inn and stable close together, with the sky and star above (phones)
-  img/nativity-land.webp    the land from the whole artwork, its sky faded out (welcome card, wide)
-  img/nativity-land-near.webp  the same, close together (welcome card, phones and iPad)
-  img/nativity-star.webp    the star alone, see-through around it
+  img/nativity-land.webp       the land, its sky faded out (wide screens)
+  img/nativity-land-near.webp  the same, with the caravan, inn and stable close together (the card on phones, iPad)
+  img/nativity-land-home.webp  that one with a little more room behind the caravan (header on phones)
+  img/nativity-star.webp       the star alone, see-through around it
 """
 import sys
 import numpy as np
@@ -40,15 +39,14 @@ edge = np.clip((1 - np.hypot((xx - 170) / 165, (yy - 190) / 188)) * 9, 0, 1)[...
 c = np.clip((s - sky * (1 - a)) / np.maximum(a, 1e-3), 0, 255)
 save(np.dstack([c, a * edge * 255]).astype(np.uint8), "nativity-star", 90)
 
-# The two halves, brought together. Both sand hills meet at the same height, blended over a stretch of plain sand.
-L0, L1, R0, R1, blend, dy = 236, 580, 1200, 1859, 100, 12
-left = np.roll(A, -dy, axis=0)[:, L0:L1].astype(np.float32)
-left[-dy:] = left[-dy - 1]
-right = A[:, R0:R1].astype(np.float32)
-t = ramp(blend)[None, :, None]
-near = np.concatenate([left[:, :-blend], left[:, -blend:] * (1 - t) + right[:, :blend] * t, right[:, blend:]], axis=1).astype(np.uint8)
-print("near", near.shape, "stable x", 1435 - R0 + (L1 - L0 - blend), "star x", 1477 - R0 + (L1 - L0 - blend))
-save(near, "nativity-near")
+# The two halves, brought together. Both sand hills meet at the same height, blended over a stretch
+# of plain sand. L0 is how much desert is left behind the caravan.
+def closer(L0, L1=580, R0=1200, blend=100, dy=12):
+    left = np.roll(A, -dy, axis=0)[:, L0:L1].astype(np.float32)
+    left[-dy:] = left[-dy - 1]
+    right = A[:, R0:].astype(np.float32)
+    t = ramp(blend)[None, :, None]
+    return np.concatenate([left[:, :-blend], left[:, -blend:] * (1 - t) + right[:, :blend] * t, right[:, blend:]], axis=1).astype(np.uint8)
 
 
 def land(px, name):
@@ -59,6 +57,6 @@ def land(px, name):
     save(np.dstack([p, al.astype(np.uint8)]), name)
 
 
-land(near, "nativity-land-near")
+land(closer(236), "nativity-land-near")
+land(closer(186), "nativity-land-home")
 land(A, "nativity-land")
-save(A, "nativity")
