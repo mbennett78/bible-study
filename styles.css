@@ -31,16 +31,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --page: #1f2b24; --page-deep: #18221c; --on-page: #e6ebe4; --on-page-muted: #9fb0a3;
-    --bg: #242a26; --surface: #2b322d; --text: #e7ebe4; --muted: #a9b2aa;
-    --line: #3a443d; --accent: #9cc0a8; --accent-soft: #2f3d34; --verse: #7f8a81;
+    --page: #232220; --page-deep: #1b1a19; --on-page: #eeebe5; --on-page-muted: #b5b0a7;
+    --bg: #2a2927; --surface: #33312f; --text: #eeebe5; --muted: #b8b3aa;
+    --line: #484541; --accent: #b4b9a4; --accent-soft: #3d3b37; --verse: #99948b; --box: #a8a39a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --page: #1f2b24; --page-deep: #18221c; --on-page: #e6ebe4; --on-page-muted: #9fb0a3;
-  --bg: #242a26; --surface: #2b322d; --text: #e7ebe4; --muted: #a9b2aa;
-  --line: #3a443d; --accent: #9cc0a8; --accent-soft: #2f3d34; --verse: #7f8a81;
+  --page: #232220; --page-deep: #1b1a19; --on-page: #eeebe5; --on-page-muted: #b5b0a7;
+  --bg: #2a2927; --surface: #33312f; --text: #eeebe5; --muted: #b8b3aa;
+  --line: #484541; --accent: #b4b9a4; --accent-soft: #3d3b37; --verse: #99948b; --box: #a8a39a;
   color-scheme: dark;
 }
 
@@ -508,12 +508,12 @@ details.tool-card summary::-webkit-details-marker { display: none; }
 :root[data-style="animated"] .scene .hill { fill: #c6dcb8; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .scene .sky { fill: #2c3530; }
-  :root:not([data-theme="light"]) .scene .hill { fill: #3b4a40; }
+  :root:not([data-theme="light"]) .scene .sky { fill: #33312f; }
+  :root:not([data-theme="light"]) .scene .hill { fill: #494641; }
   :root:not([data-theme="light"]) .scene .sun { fill: #8f7f58; }
 }
-:root[data-theme="dark"] .scene .sky { fill: #2c3530; }
-:root[data-theme="dark"] .scene .hill { fill: #3b4a40; }
+:root[data-theme="dark"] .scene .sky { fill: #33312f; }
+:root[data-theme="dark"] .scene .hill { fill: #494641; }
 :root[data-theme="dark"] .scene .sun { fill: #8f7f58; }
 
 /* Gentle motion: olive branches sway in Feminine, the boat rocks in Masculine, friends move in Animated */
@@ -995,7 +995,7 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 
 /* ---------- Classic look: dark brown-gray desk, white pages, olive and cross, nothing moves ---------- */
 :root[data-style="classic"] {
-  --page: #3c413a; --page-deep: #2e322c; --on-page: #f3f1ed; --on-page-muted: #c2bab1;
+  --page: #403e3b; --page-deep: #312f2d; --on-page: #f3f1ed; --on-page-muted: #c2bab1;
   --bg: #ffffff; --surface: #ffffff; --text: #24201d; --muted: #67615a; --line: #e3dfda;
   --accent: #616b57; --accent-soft: #eff0e8; --warm: #8c6e54; --gold: #a8957a; --verse: #9b948d;
   --sky-top: #e9e7e3; --sky-low: #fbfaf8; --far-hill: #c9c3bb;
@@ -1047,7 +1047,7 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 :root[data-still] .notes-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); }
 @media (prefers-color-scheme: dark) {
   :root[data-style="classic2"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #1c2433; --muted: #596475; --line: #dde3ec; --accent: #2c3e5c; --accent-soft: #e8edf5; --page: #172136; --page-deep: #101828; color-scheme: light; }
-  :root[data-style="classic"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #24201d; --muted: #67615a; --line: #e3dfda; --accent: #616b57; --accent-soft: #eff0e8; --page: #2e322c; --page-deep: #242822; color-scheme: light; }
+  :root[data-style="classic"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #24201d; --muted: #67615a; --line: #e3dfda; --accent: #616b57; --accent-soft: #eff0e8; --page: #312f2d; --page-deep: #272523; color-scheme: light; }
 }
 .pc-featured { grid-column: 1 / -1; border: 2px solid var(--accent); }
 .pc-featured h3 { font-size: 1.3rem; }
@@ -3620,7 +3620,7 @@ body.plain-reading .study-btns { display: none; }
 .pt button { border: 0; background: none; color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; }
 .pt-go { padding: 8px 4px 8px 12px; font-weight: 600; }
 .pt-go:last-child { padding-right: 14px; }
-.pt-x { padding: 8px 12px 8px 8px; color: var(--muted) !important; min-width: 36px; }
+.pt .pt-x { padding: 8px 12px 8px 8px; color: var(--muted); min-width: 36px; }
 .listen-more { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .9rem; cursor: pointer; margin-left: auto; }
 .listen-bar.is-folded { padding: 8px 10px; }
 .listen-bar.is-folded > :not(.listen-play):not(.listen-more):not(#sleepNote) { display: none !important; }
@@ -3990,16 +3990,53 @@ dialog.quest .q-howto h2 { text-align: center; }
 body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { display: none; }
 
 /* Read page: three areas above the text (open passages, study buttons, read aloud), each in
-   its own box with the same clear border in the look's color. */
-.pass-bar, .study-btns, .listen-bar, .listen-bar.is-folded { margin: 0 0 14px; padding: 10px 12px 12px; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); }
+   its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
+.pass-bar, .study-btns, .listen-bar, .listen-bar.is-folded { margin: 0 0 14px; padding: 10px 12px 12px; border: 2px solid var(--box, var(--accent)); border-radius: 16px; background: var(--surface); }
+/* Dark mode only darkens Sage, Animated and For kids (gray outlines there); every other look keeps its own color. */
+:root[data-style]:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
+.pass-bar { border-width: 4px; border-color: color-mix(in srgb, var(--box, var(--accent)) 65%, var(--text)); }
 .listen-bar.is-folded { padding: 8px 12px; }
-.study-btns .pt-label { grid-column: 1 / -1; margin: 0; }
-.study-btns button, .pt, .listen-more { border-color: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
-.pt.is-on { border-color: var(--accent); }
+.study-btns button, .pt, .listen-more { border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface)); }
+.pt.is-on, .jump-btn { border-color: var(--box, var(--accent)); }
+/* The study buttons are slim: a small picture beside the words, one row where there's room. */
+.study-btns { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+.study-btns .pt-label { flex: 1 0 100%; margin: 0; }
+.study-btns button { flex: 1 1 auto; flex-direction: row; justify-content: center; gap: 4px; min-height: 40px; padding: 4px; border-radius: 12px; font-size: .78rem; }
+.study-btns button span { font-size: .95rem; }
 @media (max-width: 600px) {
-  .pass-bar, .study-btns { padding: 8px 10px 10px; }
+  .pass-bar { padding: 7px 7px 8px; }
   .pass-bar .pass-tabs { margin-bottom: 8px; }
-  .study-btns { gap: 6px 8px; }
-  .study-btns button { min-height: 56px; padding: 6px 2px; gap: 2px; font-size: min(.88rem, 3.55vw); }
+  .study-btns { display: grid; gap: 6px; padding: 6px; }
+  .study-btns .pt-label { display: none; } /* the four names say it, and the Bible text starts higher */
+  .study-btns button { gap: 3px; padding: 3px 1px; font-size: min(.84rem, 3.3vw); }
+  .study-btns button span { font-size: min(.95rem, 3.6vw); }
 }
-@media (max-width: 360px) { .study-btns button { font-size: min(.88rem, 4.4vw); } } /* the longer names wrap here, so the words can stay bigger */
+@media (max-width: 360px) { .study-btns button { font-size: min(.88rem, 4.4vw); } .study-btns button span { display: none; } } /* the words need the room */
+
+/* ---------- Dark and light together ----------
+   Each screen mixes the look's dark color with light panels, so nothing is nearly all white or
+   all dark: Open passages and the Today heading are dark, and the Bible text is always dark
+   words on a light panel. */
+.view { background: color-mix(in srgb, var(--page) 11%, var(--bg)); }
+.pass-bar {
+  background: var(--page); border-color: var(--page-deep); color: var(--on-page);
+  --surface: var(--page); --text: var(--on-page); --muted: var(--on-page-muted); --box: var(--on-page-muted);
+}
+.pass-bar .pt.is-on, .pass-bar .jump-btn { background: var(--on-page); border-color: var(--on-page); color: var(--page-deep); }
+.pass-bar .pt.is-on button, .pass-bar .pt.is-on .pt-x, .pass-bar .jump-btn :is(strong, span) { color: var(--page-deep); }
+.reader { --verse: var(--muted); background: var(--surface); padding: 16px 13px 6px; border: 1px solid var(--line); border-radius: 18px; }
+.daily-card { background: var(--surface); border-color: var(--page); }
+.daily-card .dy-head { background: var(--page); border-bottom-color: var(--page-deep); color: var(--on-page); --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
+.daily-card .dy-head :is(h2, span, button) { color: var(--on-page); }
+.end-nav .go-next, .end-nav .go-next small, .notes-by button[aria-pressed="true"] { color: var(--surface); } /* dark words where the button is pale */
+/* Dark mode: the frame, menus and page stay charcoal, and what people read sits on light panels. */
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .set-group, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view { background: #3a3835; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .pass-bar { border-color: #a8a39a; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
+@media (prefers-color-scheme: dark) {
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .set-group, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view { background: #3a3835; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .pass-bar { border-color: #a8a39a; }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
+}
