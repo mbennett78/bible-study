@@ -27,7 +27,7 @@
 }
 :root[data-style="masculine"] {
   --page: #3b2b20; --page-deep: #2e2119; --on-page: #f7f1e7; --on-page-muted: #d6c3a5;
-  --bg: #fffdf9; --accent: #5a3e2b; --accent-soft: #efe3d0; --line: #e7dccb; --text: #2a1f18; --muted: #6d5d50; --warm: #b8875a; --gold: #c9a978;
+  --bg: #fffdf9; --accent: #46342a; --accent-soft: #efe3d0; --line: #e7dccb; --text: #2a1f18; --muted: #6d5d50; --warm: #b8875a; --gold: #c9a978;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -995,9 +995,9 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 
 /* ---------- Classic look: dark brown-gray desk, white pages, olive and cross, nothing moves ---------- */
 :root[data-style="classic"] {
-  --page: #3a3430; --page-deep: #2c2724; --on-page: #f3f1ed; --on-page-muted: #c2bab1;
+  --page: #3c413a; --page-deep: #2e322c; --on-page: #f3f1ed; --on-page-muted: #c2bab1;
   --bg: #ffffff; --surface: #ffffff; --text: #24201d; --muted: #67615a; --line: #e3dfda;
-  --accent: #4a413a; --accent-soft: #efece8; --warm: #8c6e54; --gold: #a8957a; --verse: #9b948d;
+  --accent: #616b57; --accent-soft: #eff0e8; --warm: #8c6e54; --gold: #a8957a; --verse: #9b948d;
   --sky-top: #e9e7e3; --sky-low: #fbfaf8; --far-hill: #c9c3bb;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
@@ -1020,7 +1020,7 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 .cl-cloud ellipse { fill: #ffffff; opacity: .85; }
 /* Classic 2: navy, blues and warm browns, otherwise just like Classic 1. */
 :root[data-style="classic2"] {
-  --page: #1f2b42; --page-deep: #172034; --on-page: #eef2f8; --on-page-muted: #aeb9cc;
+  --page: #172136; --page-deep: #101828; --on-page: #eef2f8; --on-page-muted: #aeb9cc;
   --bg: #ffffff; --surface: #ffffff; --text: #1c2433; --muted: #596475; --line: #dde3ec;
   --accent: #2c3e5c; --accent-soft: #e8edf5; --warm: #7a5a40; --gold: #a88a64; --verse: #8a95a8;
   --sky-top: #dfe7f1; --sky-low: #f6f8fb; --far-hill: #9fb0c6;
@@ -1046,8 +1046,8 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 :root[data-still] .notes-card { border-top: 3px solid var(--accent); }
 :root[data-still] .notes-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); }
 @media (prefers-color-scheme: dark) {
-  :root[data-style="classic2"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #1c2433; --muted: #596475; --line: #dde3ec; --accent: #2c3e5c; --accent-soft: #e8edf5; --page: #1a2438; --page-deep: #131b2b; color-scheme: light; }
-  :root[data-style="classic"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #24201d; --muted: #67615a; --line: #e3dfda; --accent: #4a413a; --accent-soft: #efece8; --page: #2c2724; --page-deep: #221e1b; color-scheme: light; }
+  :root[data-style="classic2"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #1c2433; --muted: #596475; --line: #dde3ec; --accent: #2c3e5c; --accent-soft: #e8edf5; --page: #172136; --page-deep: #101828; color-scheme: light; }
+  :root[data-style="classic"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #24201d; --muted: #67615a; --line: #e3dfda; --accent: #616b57; --accent-soft: #eff0e8; --page: #2e322c; --page-deep: #242822; color-scheme: light; }
 }
 .pc-featured { grid-column: 1 / -1; border: 2px solid var(--accent); }
 .pc-featured h3 { font-size: 1.3rem; }
@@ -1087,13 +1087,13 @@ main { container-type: inline-size; }
   /* matched to the photo: slate-blue sky, weathered gray-brown wood, golden horizon */
   --page: #3d4659; --page-deep: #2f3747; --on-page: #f3f4f8; --on-page-muted: #c2c8d6;
   --bg: #ffffff; --surface: #ffffff; --text: #23262e; --muted: #6b6f7c; --line: #e1e3ea;
-  --accent: #6b5243; --accent-soft: #eef0f5; --warm: #b9855a; --gold: #c9a25a; --verse: #9a9eab;
+  --accent: #3d4659; --accent-soft: #eef0f5; --warm: #b9855a; --gold: #c9a25a; --verse: #9a9eab;
   --sky-top: #e3e7f2; --sky-low: #f7f3ea; --far-hill: #c9ccd6;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-style="wood"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #23262e; --muted: #6b6f7c; --line: #e1e3ea; --accent: #6b5243; --accent-soft: #eef0f5; --page: #2f3747; --page-deep: #252b38; color-scheme: light; }
+  :root[data-style="wood"]:not([data-theme="light"]) { --bg: #ffffff; --surface: #ffffff; --text: #23262e; --muted: #6b6f7c; --line: #e1e3ea; --accent: #3d4659; --accent-soft: #eef0f5; --page: #2f3747; --page-deep: #252b38; color-scheme: light; }
 }
 :root[data-style="wood"] .cl-cross rect { fill: #6b5243; }
 :root[data-style="wood"] .cl-band { fill: #eef0f5; stroke: #e1e3ea; }
@@ -1140,7 +1140,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 /* ---------- Still and seasonal looks: Sage, Nativity, Easter, Thanksgiving, Christmas ---------- */
 :root[data-style="nativity"] {
   /* navy night, desert beige, stable brown, palm green, star gold */
-  --page: #1c2742; --page-deep: #141c31; --on-page: #f6f1e4; --on-page-muted: #c7c2b2;
+  --page: #141d34; --page-deep: #0e1526; --on-page: #f6f1e4; --on-page-muted: #c7c2b2;
   --bg: #fffdf8; --surface: #ffffff; --text: #1f2230; --muted: #666359; --line: #e8e1d2;
   --accent: #2b3a5c; --accent-soft: #f3ecdc; --warm: #8a5a3a; --gold: #d8a94e; --verse: #a39a86;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -1158,7 +1158,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
   /* rust, harvest gold, bark brown, cream, deep green */
   --page: #5a3220; --page-deep: #472718; --on-page: #fbf4e6; --on-page-muted: #e1c9a8;
   --bg: #fffcf5; --surface: #ffffff; --text: #2e2218; --muted: #705f4f; --line: #ecdfcb;
-  --accent: #8a4a26; --accent-soft: #f6ead6; --warm: #b5652e; --gold: #d9a441; --verse: #ab9a85;
+  --accent: #4a2f22; --accent-soft: #f6ead6; --warm: #b5652e; --gold: #d9a441; --verse: #ab9a85;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
@@ -1173,7 +1173,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 @media (prefers-color-scheme: dark) {
   :root[data-style="nativity"]:not([data-theme="light"]) { --bg: #fffdf8; --surface: #ffffff; --text: #1f2230; --muted: #666359; --line: #e8e1d2; --accent: #2b3a5c; --accent-soft: #f3ecdc; --page: #141c31; --page-deep: #0f1526; color-scheme: light; }
   :root[data-style="easter"]:not([data-theme="light"]) { --bg: #fffdf9; --surface: #ffffff; --text: #2b2733; --muted: #6a6471; --line: #ebe5ee; --accent: #5e5578; --accent-soft: #f1ecf4; --page: #3f3953; --page-deep: #322d43; color-scheme: light; }
-  :root[data-style="fall"]:not([data-theme="light"]) { --bg: #fffcf5; --surface: #ffffff; --text: #2e2218; --muted: #705f4f; --line: #ecdfcb; --accent: #8a4a26; --accent-soft: #f6ead6; --page: #3f2417; --page-deep: #321c11; color-scheme: light; }
+  :root[data-style="fall"]:not([data-theme="light"]) { --bg: #fffcf5; --surface: #ffffff; --text: #2e2218; --muted: #705f4f; --line: #ecdfcb; --accent: #4a2f22; --accent-soft: #f6ead6; --page: #3f2417; --page-deep: #321c11; color-scheme: light; }
   :root[data-style="christmas"]:not([data-theme="light"]) { --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4; --accent: #8c2a2a; --accent-soft: #f6ece2; --page: #172d23; --page-deep: #11231b; color-scheme: light; }
 }
 :root[data-style="nativity"] .reader, :root[data-style="christmas"] .reader { font-family: var(--serif); }
@@ -1828,8 +1828,8 @@ dialog.game.still *, dialog.game.still *::after { animation: none !important; tr
 /* ---------- Bible Quest: the main game ---------- */
 /* A bright, simple game screen: one big thing at a time, big buttons, gentle bounce. */
 dialog.quest { position: fixed; inset: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0;
-  color: #fff; background: radial-gradient(120% 80% at 50% 0%, #3c5aa8 0%, #283b7a 45%, #1a2550 100%); font-size: 1.05rem; overflow: hidden; }
-dialog.quest::backdrop { background: #1a2550; }
+  color: #fff; background: radial-gradient(120% 80% at 50% 0%, #1b2745 0%, #111a33 45%, #0a1022 100%); font-size: 1.05rem; overflow: hidden; }
+dialog.quest::backdrop { background: #0a1022; }
 /* Soft sparkles drifting behind everything. */
 dialog.quest::before { content: ""; position: absolute; inset: -50% 0 0; pointer-events: none; opacity: .55;
   background-image: radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 12%, #fff 50%, transparent 51%), radial-gradient(2.5px 2.5px at 42% 36%, #ffe58a 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 48%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 22% 64%, #ffe58a 50%, transparent 51%), radial-gradient(1.5px 1.5px at 62% 78%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 8% 88%, #fff 50%, transparent 51%);
@@ -2464,7 +2464,7 @@ html[data-page-width="wide"] { --reader-max: 56em; }
 :root[data-style="classic3"] {
   --page: #4a3b2c; --page-deep: #3a2e22; --on-page: #f5ecdc; --on-page-muted: #cdbfa6;
   --bg: #fffdf8; --surface: #ffffff; --text: #2b241c; --muted: #6a5e50; --line: #e6dccb;
-  --accent: #6b5238; --accent-soft: #f3ebdd; --warm: #a0784c; --gold: #c2a06a; --verse: #9a8b76;
+  --accent: #616b57; --accent-soft: #eff0e8; --warm: #a0784c; --gold: #c2a06a; --verse: #9a8b76;
   --sky-top: #dfe5ea; --sky-low: #f6f1e8; --far-hill: #b7a88f;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
@@ -2475,7 +2475,7 @@ html[data-page-width="wide"] { --reader-max: 56em; }
 :root[data-style="classic3"] .pc-featured, :root[data-style="classic3"] .notes-card { border-color: var(--gold); }
 .painting-scene image, .painting-strip image { filter: saturate(1.05) contrast(1.02); }
 @media (prefers-color-scheme: dark) {
-  :root[data-style="classic3"]:not([data-theme="light"]) { --bg: #fffdf8; --surface: #ffffff; --text: #2b241c; --muted: #6a5e50; --line: #e6dccb; --accent: #6b5238; --accent-soft: #f3ebdd; --page: #3a2e22; --page-deep: #2e241a; color-scheme: light; }
+  :root[data-style="classic3"]:not([data-theme="light"]) { --bg: #fffdf8; --surface: #ffffff; --text: #2b241c; --muted: #6a5e50; --line: #e6dccb; --accent: #616b57; --accent-soft: #eff0e8; --page: #3a2e22; --page-deep: #2e241a; color-scheme: light; }
 }
 
 /* ---------- Seasonal changes: warm painted scenes that follow the year (opt-in only) ---------- */
@@ -3828,7 +3828,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 
 /* ---------- Classic 4: deep blue, with a calm evening landscape (B-92) ---------- */
 :root[data-style="classic4"] {
-  --page: #16233b; --page-deep: #0f192c; --on-page: #eef2f8; --on-page-muted: #b8c4d8;
+  --page: #0f192d; --page-deep: #0a1220; --on-page: #eef2f8; --on-page-muted: #b8c4d8;
   --bg: #fbfcfe; --surface: #ffffff; --text: #1a2333; --muted: #586377; --line: #dde3ed;
   --accent: #1f3355; --accent-soft: #e9eef6; --warm: #8a6a3e; --gold: #c9a86a; --verse: #7d8aa0;
   --sky-top: #c9d3e4; --sky-low: #f1f4f9; --far-hill: #8796b0;
@@ -3914,14 +3914,14 @@ dialog.quest .q-howto h2 { text-align: center; }
 :root[data-style="chapel"] {
   --page: #3c4a5e; --page-deep: #2f3b4c; --on-page: #f8f3ea; --on-page-muted: #cfd3c8;
   --bg: #fcfaf5; --surface: #ffffff; --text: #2a2a28; --muted: #5f6358; --line: #e6e0d2;
-  --accent: #7a4a34; --accent-soft: #f3ede2; --warm: #b07a4a; --gold: #d9a75a; --verse: #8a8f7a;
+  --accent: #616b57; --accent-soft: #eff0e8; --warm: #b07a4a; --gold: #d9a75a; --verse: #8a8f7a;
   --sky-top: #c9d0d8; --sky-low: #f4dcae; --far-hill: #7b8a9a;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
 /* ---------- Lighthouse (Grandma): sea blue, lighthouse red and sunset gold ---------- */
 :root[data-style="lighthouse"] {
-  --page: #2f4f64; --page-deep: #243f51; --on-page: #f3f7fa; --on-page-muted: #bfd0dc;
+  --page: #223d50; --page-deep: #192f3f; --on-page: #f3f7fa; --on-page-muted: #bfd0dc;
   --bg: #fbfcfd; --surface: #ffffff; --text: #1e2b33; --muted: #566670; --line: #dde6ec;
   --accent: #2a5268; --accent-soft: #e8f0f4; --warm: #b2403a; --gold: #e0b070; --verse: #7f95a3;
   --sky-top: #d3d6e8; --sky-low: #fde3c4; --far-hill: #9a90aa;
@@ -3932,7 +3932,7 @@ dialog.quest .q-howto h2 { text-align: center; }
 :root[data-style="lighthouse"] .vine { opacity: .3; } :root[data-style="lighthouse"] .vine .leaf { fill: #7f95a3; }
 :root[data-style="chapel"] .pc-featured, :root[data-style="chapel"] .notes-card, :root[data-style="lighthouse"] .pc-featured, :root[data-style="lighthouse"] .notes-card { border-color: var(--gold); }
 @media (prefers-color-scheme: dark) {
-  :root[data-style="chapel"]:not([data-theme="light"]) { --bg: #fcfaf5; --surface: #ffffff; --text: #2a2a28; --muted: #5f6358; --line: #e6e0d2; --accent: #7a4a34; --accent-soft: #f3ede2; color-scheme: light; }
+  :root[data-style="chapel"]:not([data-theme="light"]) { --bg: #fcfaf5; --surface: #ffffff; --text: #2a2a28; --muted: #5f6358; --line: #e6e0d2; --accent: #616b57; --accent-soft: #eff0e8; color-scheme: light; }
   :root[data-style="lighthouse"]:not([data-theme="light"]) { --bg: #fbfcfd; --surface: #ffffff; --text: #1e2b33; --muted: #566670; --line: #dde6ec; --accent: #2a5268; --accent-soft: #e8f0f4; color-scheme: light; }
 }
 

@@ -58,7 +58,7 @@ const BUTTON_COLORS = [
   ["teal", "Teal", "#2f6468"],
   ["plum", "Plum", "#6a4a6e"],
   ["rust", "Rust", "#9a4f2e"],
-  ["brown", "Brown", "#7a4a34"],
+  ["brown", "Dark chocolate", "#46342a"],
 ];
 function applyButtonColor() {
   const root = document.documentElement, c = (BUTTON_COLORS.find(([v]) => v && v === store.get("buttonColor")) || [])[2];
@@ -1706,7 +1706,10 @@ function buddyOutLoud(text) {
   const plain = String(text).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, "").trim();
   if (plain) sayAloud(plain, { voiceName: store.get("voiceName") || "", rate: Math.min(1.15, (store.get("voiceRate") || 1) * 1.05), pitch: 1.35 });
 }
-const buddy = createBuddy({ onTap: openBuddyChat, defaultSide: () => ($("#mascot") && !$("#mascot").hidden ? "left" : "right"), sayOutLoud: (t) => buddyOutLoud(t), sleepy: () => (store.get("show") || {}).buddysleepy === true, userName: () => store.get("name") || "", userBirthday: () => store.get("birthday") || "" });
+// He keeps to himself until someone taps him. Hellos, check-ins, tricks and holiday surprises
+// are for people who turn on "says hi now and then".
+function buddyChatty() { return (store.get("show") || {}).buddyvisits === true; }
+const buddy = createBuddy({ onTap: openBuddyChat, defaultSide: () => ($("#mascot") && !$("#mascot").hidden ? "left" : "right"), sayOutLoud: (t) => buddyOutLoud(t), sleepy: () => (store.get("show") || {}).buddysleepy === true, chatty: buddyChatty, userName: () => store.get("name") || "", userBirthday: () => store.get("birthday") || "" });
 // Scholarly things (Strong's, Greek and Hebrew, the scholars, sources): on go his nerd glasses,
 // now and then, never more than once every couple of minutes.
 let nerdAt = 0;
@@ -1903,7 +1906,7 @@ function buddyStudyNudge() {
 }
 let buddyWaveAt = Date.now() + 90e3 + Math.random() * 90e3;
 setInterval(() => {
-  if (document.hidden || (store.get("show") || {}).buddy === false || (store.get("show") || {}).buddyvisits === false) return;
+  if (document.hidden || (store.get("show") || {}).buddy === false || !buddyChatty()) return;
   if (reader.playing || document.querySelector("dialog[open]") || document.documentElement.classList.contains("touring")) return;
   // Now and then a little wave from where he sits (no walking, no words).
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
@@ -3261,10 +3264,8 @@ function mascotLineFor(book, chapter) {
   const path = store.get("activePath");
   const i = path ? pathIndex(path, book, chapter) : -1;
   const stage = i >= 0 ? PATH_BY_ID[path].stages[pathChapters(path)[i].stage].title : null;
-  const name = store.get("name").trim();
   return pick([
     stage ? `We're in "${stage}" today.` : `${BOOK_BY_ID[book].name} ${chapter}. Let's read!`,
-    name ? `Hi ${name}! Ready to read?` : "Hi! Ready to read?",
     "Take your time. I'll be right here.",
   ]);
 }
@@ -3667,7 +3668,7 @@ const FEATURES = [
   { id: "journal", label: "Chapter journal", hint: "Thoughts, prayers and gratitude under each chapter" },
   { id: "diary", label: "Daily life journal", hint: "A dated page for each day, and the keepsake journal book, in Journal" },
   { id: "buddy", label: "Study buddy", hint: "The little stick-figure friend at the side. Tap him to ask anything. Drag him anywhere you like" },
-  { id: "buddyvisits", label: "Study buddy says hi now and then", hint: "Once in a while he walks over to ask if you're wondering anything. A few times a day at most" },
+  { id: "buddyvisits", label: "Study buddy says hi now and then", hint: "Off unless you turn it on. He waves, does little tricks, and asks if you're wondering anything, a few times a day at most", off: true },
   { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the Animated look" },
   { id: "vines", label: "Olive branches on the edges", hint: "The branches down both sides" },
   { id: "pathmargin", label: "Learning path button", hint: "The ☰ button for the path list" },
@@ -3676,7 +3677,7 @@ const FEATURES = [
 // [value, name, short description, swatch colors]. The saved values "masculine" and "animated"
 // are kept so nobody's choice changes; only their names did.
 const LOOKS = [
-  ["classic", "Classic 1", "Brown, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#3a3430", "#ffffff", "#7d8a6e"]],
+  ["classic", "Classic 1", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#3c413a", "#ffffff", "#616b57"]],
   ["classic2", "Classic 2", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
   ["seasons", "Seasonal changes", "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent.", ["#3a2a20", "#fffaf2", "#e0a85a"]],
   ["classic3", "Classic 3", "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.", ["#4a3b2c", "#efe6d6", "#8aa0b0"]],
@@ -3733,12 +3734,13 @@ const QM_GROUPS = [
 ];
 function renderQuickMenu() {
   const shown = store.get("show") || {};
+  const featOn = (f) => (f.off ? shown[f.id] === true : shown[f.id] !== false);
   // Three short folded groups instead of one long list of switches.
-  const row = (f) => `<label class="switch-row"><span>${esc(f.label)}<small>${esc(f.hint)}</small></span><input type="checkbox" role="switch" data-qm-feat="${f.id}" ${shown[f.id] === false ? "" : "checked"}></label>`;
+  const row = (f) => `<label class="switch-row"><span>${esc(f.label)}<small>${esc(f.hint)}</small></span><input type="checkbox" role="switch" data-qm-feat="${f.id}" ${featOn(f) ? "checked" : ""}></label>`;
   const open = new Set([...document.querySelectorAll("#qmToggles details[open]")].map((d) => d.dataset.qmGroup));
   $("#qmToggles").innerHTML = QM_GROUPS.map(([id, title, ids]) => {
     const fs = FEATURES.filter((f) => ids.includes(f.id));
-    const on = fs.filter((f) => shown[f.id] !== false).length;
+    const on = fs.filter(featOn).length;
     return `<details class="qm-group" data-qm-group="${id}" ${open.has(id) ? "open" : ""}><summary>${esc(title)}<small>${on} of ${fs.length} showing</small></summary>${fs.map(row).join("")}</details>`;
   }).join("");
   $("#qmToggles").querySelectorAll("[data-qm-feat]").forEach((i) => i.addEventListener("change", () => {
@@ -3759,8 +3761,8 @@ function setBuddyName(v) {
 }
 function renderBuddyToggles() {
   const shown = store.get("show") || {};
-  const on = (id) => (id === "buddyvoice" || id === "buddysleepy" ? shown[id] === true : shown[id] !== false);
-  $("#buddyToggles").innerHTML = `<label class="field buddy-name-field">His name<input id="buddyNameInput" type="text" autocomplete="off" maxlength="16" value="${esc(buddyName())}"></label>` + [["buddy", "Show my study buddy"], ["buddyvisits", "He says hi now and then"], ["buddysleepy", "He naps more and plays less (quieter)"], ...(canSpeak ? [["buddyvoice", "He talks out loud (uses the read-aloud voice)"]] : [])].map(([id, l]) => `<label class="switch-row"><span>${l}</span><input type="checkbox" role="switch" data-buddy-feat="${id}" ${on(id) ? "checked" : ""}></label>`).join("");
+  const on = (id) => (id === "buddyvoice" || id === "buddyvisits" || id === "buddysleepy" ? shown[id] === true : shown[id] !== false);
+  $("#buddyToggles").innerHTML = `<label class="field buddy-name-field">His name<input id="buddyNameInput" type="text" autocomplete="off" maxlength="16" value="${esc(buddyName())}"></label>` + [["buddy", "Show my study buddy"], ["buddyvisits", "He says hi, does tricks and celebrates holidays now and then"], ["buddysleepy", "He naps more and plays less (quieter)"], ...(canSpeak ? [["buddyvoice", "He talks out loud (uses the read-aloud voice)"]] : [])].map(([id, l]) => `<label class="switch-row"><span>${l}</span><input type="checkbox" role="switch" data-buddy-feat="${id}" ${on(id) ? "checked" : ""}></label>`).join("");
   $("#buddyNameInput").addEventListener("input", (e) => setBuddyName(e.target.value));
   $("#buddyToggles").querySelectorAll("[data-buddy-feat]").forEach((i) => i.addEventListener("change", () => {
     store.set("show", { ...(store.get("show") || {}), [i.dataset.buddyFeat]: i.checked });
@@ -4949,7 +4951,6 @@ function seasonOffer() {
 function setStyle(v) {
   store.set("style", v);
   applyAppearance();
-  mascotSay("Hello! I'm here to cheer you on.");
 }
 
 /* ---------- Finding a passage by typing ---------- */

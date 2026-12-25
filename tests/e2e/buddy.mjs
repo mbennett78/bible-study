@@ -14,7 +14,7 @@ try {
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>In the beginning was the Word.</p>' } } }));
     await ctx.addInitScript(() => {
-      if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, buddyName: "Buddy" }));
+      if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy" }));
       Math.random = () => 0.6; // his visit asks if they're wondering anything (not a game or a check-in)
       // Pretend speech so read-aloud can be checked.
       window.__said = [];
@@ -162,7 +162,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, buddyName: "Pip" })); });
+    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Pip" })); });
     const page = await ctx.newPage();
     await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
     await page.goto(site.url); await page.waitForTimeout(900);
@@ -177,7 +177,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, buddyName: "Buddy", buddyVisitLog: { day: new Date().toISOString().slice(0, 10), n: 9 } })); });
+    await ctx.addInitScript(() => { Math.random = () => 0.1; if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy", buddyVisitLog: { day: new Date().toISOString().slice(0, 10), n: 9 } })); });
     const page = await ctx.newPage();
     const errs = []; page.on("pageerror", (e) => errs.push(e.message));
     await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
@@ -201,7 +201,7 @@ try {
   }
   // Time of day, check-ins, moods over his head, thank-yous and celebrations.
   {
-    const setupStore = (extra = {}) => JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, buddyName: "Buddy", last: { book: "JHN", chapter: 11 }, ...extra });
+    const setupStore = (extra = {}) => JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy", last: { book: "JHN", chapter: 11 }, ...extra });
     const open = async (time, extra, html = '<p><span class="v" data-number="1">1</span>Jesus wept. They mourned with sorrow and tears and grief, weeping at the death.</p>') => {
       const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 } });
       await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
@@ -235,7 +235,7 @@ try {
     check("time: late at night he falls asleep quickly", await page.$eval(".buddy", (b) => b.classList.contains("sleeping")));
     await ctx.close();
     // A check-in, with his own answers.
-    ({ ctx, page, errs } = await open("2026-10-20T14:00:00", { show: { games: false } }, "<p>Text</p>"));
+    ({ ctx, page, errs } = await open("2026-10-20T14:00:00", { show: { games: false, buddyvisits: true } }, "<p>Text</p>"));
     await page.evaluate(() => { Math.random = () => 0.05; });
     await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
     for (let i = 0; i < 300 && await page.$eval(".buddy-say", (el) => el.hidden); i++) await page.clock.runFor(2000);
@@ -249,7 +249,7 @@ try {
     check("check-ins: no page errors", !errs.length, errs.join(" | "));
     await ctx.close();
     // Near Christmas he asks if they'd like the Christmas look, and takes "no" for an answer.
-    ({ ctx, page, errs } = await open("2026-12-08T14:00:00", { show: { games: false } }, "<p>Text</p>"));
+    ({ ctx, page, errs } = await open("2026-12-08T14:00:00", { show: { games: false, buddyvisits: true } }, "<p>Text</p>"));
     await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
     for (let i = 0; i < 300 && await page.$eval(".buddy-say", (el) => el.hidden); i++) await page.clock.runFor(2000);
     check("season: near Christmas he offers the Christmas look", /Christmas/.test(await page.textContent(".buddy-say .bs-words")) && /No thanks/.test(await page.textContent(".bs-no")));
@@ -263,7 +263,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, buddyName: "Buddy" })); });
+    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyMet: true, show: { buddyvisits: true }, buddyName: "Buddy" })); });
     const page = await ctx.newPage();
     await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
     await page.goto(site.url); await page.waitForTimeout(900);

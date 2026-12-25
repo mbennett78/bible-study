@@ -42,7 +42,7 @@ h1 { font-weight: normal; font-size: 28pt; margin: 0 0 .04in; }
 section { display: flex; gap: .25in; align-items: flex-start; margin: 0 0 .16in; }
 li { break-inside: avoid; }
 section > div { flex: 1; }
-h2 { font-weight: normal; font-size: 19pt; margin: .1in 0 .05in; border-bottom: 1px solid #d9c9a8; padding-bottom: .03in; }
+h2 { break-after: avoid; font-weight: normal; font-size: 19pt; margin: .1in 0 .05in; border-bottom: 1px solid #d9c9a8; padding-bottom: .03in; }
 ul { margin: 0; padding-left: .28in; }
 li { margin: 0 0 .06in; }
 img { width: 1.9in; border: 1px solid #d9c9a8; border-radius: 10px; flex: none; }

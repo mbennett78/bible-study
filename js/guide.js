@@ -35,10 +35,10 @@ export const GUIDE = [
     "Tap the little stick-figure friend and ask him anything. Bible questions are his favorite, but he fully answers any question, like homework, a recipe or how to use your phone, and always keeps it family-friendly.",
     "Ask him simple things too, like \"jump rope,\" \"dance\" or \"do a cartwheel.\"",
     "Ask him where things are, like \"Where is text size?\" or \"How do I lock my journal?\" He answers right away, even with no signal, and can show you the spot.",
-    "He remembers where you left off and your study, knows the season (like Advent), and after a long study time he may suggest a stretch.",
+    "He stays quiet until you tap him. If you'd like him to say hi, do tricks and celebrate holidays, turn that on in Settings.",
     "Teach him things, like \"My favorite verse is John 3:16\" or \"Remember that I love horses.\" Ask \"What do you remember about me?\" any time, or say \"forget that.\" Only you can see what you teach him.",
     "In scary stories (like the lions' den) he gets a little scared. Ask \"Are you okay?\" and he feels better. The more time you spend with him, the more story props he finds, like Zacchaeus' tree.",
-    "In the way? Drag him anywhere you like, and he stays there. In Settings, under Buddy and Bible Appearance, you can rename him, make him quieter, or hide him.",
+    "In the way? Drag him anywhere you like, and he stays there. In Settings, under Buddy and Bible Appearance, you can rename him or hide him.",
     "He tries hard to be accurate but can make mistakes. Check what he says against the Bible.",
   ] },
   { id: "journal", icon: "✍️", title: "Journal and notes", tips: [
@@ -105,7 +105,7 @@ export const QUICK_GUIDE = [
   ] },
   { icon: "🙂", title: "Your study buddy", tips: [
     "The little stick figure is your study buddy. Tap him to ask any Bible question in your own words.",
-    "If he's too chatty, quiet him or turn him off in Settings, under Buddy and Bible Appearance.",
+    "He stays quiet until you tap him. You can rename or hide him in Settings, under Buddy and Bible Appearance.",
   ] },
   { icon: "🎲", title: "Games", tips: [
     "Tap Games at the bottom for Bible Spin. Play alone, with family on one device, or against your buddy.",

@@ -160,7 +160,7 @@ export function seat(x, where, ms) {
   x._seatT = setTimeout(() => { if (x.classList.contains("chair")) { x.classList.remove("chair", "desk"); x.classList.add("sitting"); } }, ms);
 }
 
-export function createBuddy({ onTap, label = "Open my study buddy chat", defaultSide = () => "right", sayOutLoud = null, sleepy = () => false, userName = () => "", userBirthday = () => "" }) {
+export function createBuddy({ onTap, label = "Open my study buddy chat", defaultSide = () => "right", sayOutLoud = null, sleepy = () => false, chatty = () => true, userName = () => "", userBirthday = () => "" }) {
   const el = document.createElement("button");
   el.type = "button";
   el.className = "buddy";
@@ -252,10 +252,11 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
       while (walk.nextNode()) if (walk.currentNode.data.trim().length > 1) { range.selectNodeContents(walk.currentNode); for (const q of range.getClientRects()) spots.push([q, 1]); }
     }
     const covered = (y) => { const top = b.top + y * (b.bottom - b.top - h); return spots.reduce((n, [r, much]) => n + much * Math.max(0, Math.min(r.right, x + w) - Math.max(r.left, x)) * Math.max(0, Math.min(r.bottom, top + h) - Math.max(r.top, top)), 0); };
-    // As low as he can be with next to nothing under him; if there's no such place, the clearest one.
+    // As low as he can be with next to nothing under him, always in the lower half of the screen;
+    // if there's no such place, the clearest one.
     const fine = w * h * 0.02;
     let best = wanderY ?? 1, least = covered(best);
-    if (least > fine) for (let y = 1; y >= 0 && least > fine; y -= 0.04) { const c = covered(y); if (c < least) { least = c; best = y; } }
+    if (least > fine) for (let y = 1; y >= 0.5 && least > fine; y -= 0.04) { const c = covered(y); if (c < least) { least = c; best = y; } }
     if (best !== (wanderY ?? 1)) { wanderY = best; place(); }
   }
 
@@ -478,6 +479,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   setInterval(() => {
     if (still()) return;
     if (Date.now() - lastActive > (lateNow() || sleepy() || moodNow === "sleepy" || moodNow === "grumpy" ? LATE_NAP_MS : NAP_AFTER_MS)) { nap(); return; }
+    if (!chatty()) return; // he sits quietly until someone taps him
     if (lateNow() && Math.random() < 0.3) { if (!busy()) mood("sleepy", 2600); return; }
     if (moodNow === "grumpy" && Math.random() < 0.25) { if (!busy()) popUp(pick(["😤", "😒", "😮‍💨"]), 2400); return; }
     if (moodNow === "sleepy" && Math.random() < 0.3) { if (!busy()) mood("sleepy", 2600); return; }
@@ -553,7 +555,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
             // Landed! He stands up first, holds the fish up high, and then he cheers.
             el.classList.add("landed"); face("excited", 3200); popUp(pick(["🐟!", "🎉🐟", "🐟"]), 2600);
             play("cheering", 1800);
-            if (Math.random() < .4 && say.hidden) { speak(pick(["I got one! 🐟", "Look, I caught one! 🐟", "Woohoo, a fish! 🎣"]), false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 3000); }
+            if (chatty() && Math.random() < .4 && say.hidden) { speak(pick(["I got one! 🐟", "Look, I caught one! 🐟", "Woohoo, a fish! 🎣"]), false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 3000); }
             // Into the bucket it goes, and he sits back down: a tail pokes out for the rest of his fishing.
             setTimeout(() => { el.classList.remove("reeling", "landed"); el.classList.add("bucketfish", "settling", "sitting"); setTimeout(() => el.classList.remove("settling"), 500); }, 3000);
           }
@@ -680,6 +682,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     const theirs = userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`;
     dress(sp);
     if (theirs && !sp) el.classList.add("party-hat");
+    if (!chatty()) return false; // dressed for the day, without the party
     // Their birthday (if they told the app): a party, and "I love you", once that day.
     if (theirs && fromOpen && !el.hidden && !still() && !drag && say.hidden && !busy() && !el.classList.contains("sleeping")) {
       const k = `${t.key}:theirs`;
@@ -749,7 +752,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   }
   const seen = () => { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch { return 0; } };
   const markSeen = () => { try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch { /* private mode */ } };
-  const back = () => { const was = seen(), gone = Date.now() - was; markSeen(); setTimeout(() => specialDay(true), 4000); if (was && gone > AWAY_MS && !special()) setTimeout(() => life(), 2500); else if (was && gone > 2 * 60 * 1000) setTimeout(() => { if (!el.hidden && !still() && !drag && say.hidden && !document.hidden && !el.classList.contains("visiting")) { el.classList.remove("tucked"); play("waving", 1600); sitSoon(3500); } }, 2000); };
+  const back = () => { const was = seen(), gone = Date.now() - was; markSeen(); setTimeout(() => specialDay(true), 4000); if (!chatty()) return; if (was && gone > AWAY_MS && !special()) setTimeout(() => life(), 2500); else if (was && gone > 2 * 60 * 1000) setTimeout(() => { if (!el.hidden && !still() && !drag && say.hidden && !document.hidden && !el.classList.contains("visiting")) { el.classList.remove("tucked"); play("waving", 1600); sitSoon(3500); } }, 2000); };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") back(); else markSeen(); });
   addEventListener("pagehide", markSeen);
   setInterval(() => { if (document.visibilityState === "visible") markSeen(); }, 60000);
