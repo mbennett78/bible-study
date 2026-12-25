@@ -20,7 +20,9 @@ try {
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(800);
   check("a first-time tip says any word can be tapped", /Tap any word/.test(await page.textContent("#reader .word-tip").catch(() => "")));
 
-  // The organized concordance.
+  // The organized concordance, in the Reference & Resources tab.
+  const drawer = async (out) => { if (await page.isVisible("#refDrawer") !== out) { await page.click("#refEdge"); await page.waitForTimeout(300); } };
+  await drawer(true);
   await page.waitForSelector("#strongsPanel .sc-group");
   const groups = await page.$$eval("#strongsPanel .sc-group", (gs) => gs.map((g) => [g.dataset.group, g.open, g.querySelectorAll(".sc-word").length]));
   check("words are sorted into groups, names of God and key words open", groups.map((g) => g[0]).join() === "god,key,names,common,small" && groups[0][1] && groups[1][1] && !groups[4][1], JSON.stringify(groups));
@@ -35,7 +37,7 @@ try {
   await page.$eval('#strongsPanel .sc-word[data-n="G3056"] summary', (s) => s.click()); await page.waitForTimeout(400);
   check("opening a word shows Strong's definition", /Divine Expression/.test(await page.textContent('#strongsPanel .sc-word[data-n="G3056"] .sc-def')));
   await page.$eval('#strongsPanel .sc-word[data-n="G3056"] .sc-v[data-v="1"]', (b) => b.click()); await page.waitForTimeout(100);
-  check("its verse buttons jump to the verse", await page.$eval('#reader .v[data-number="1"]', (v) => v.classList.contains("verse-flash")));
+  check("its verse buttons put the panel away and jump to the verse", !(await page.isVisible("#refDrawer")) && await page.$eval('#reader .v[data-number="1"]', (v) => v.classList.contains("verse-flash")));
 
   // Tap a word in the reading.
   const tapWord = async (w) => {
@@ -56,13 +58,14 @@ try {
   check("“comprehend” finds katalambanō through the King James renderings", /In the Greek[\s\S]*G2638/.test(await page.textContent(".word-sheet[aria-label='Word meaning'] .ws-lang")));
   await page.click(".word-sheet[aria-label='Word meaning'] .ws-done").catch(() => {}); await page.waitForTimeout(200);
   // The full concordance: every place in the Bible a word is used, by book, and a tap goes there.
+  await drawer(true);
   const light = '#strongsPanel .sc-word[data-n="G5457"]';
   await page.$eval(light, (d) => { const rest = d.closest(".sc-rest"); if (rest) rest.hidden = false; d.open = true; }); await page.waitForTimeout(700);
   check("a word's entry has its root words as taps", (await page.$$(light + " .sc-link")).length >= 2);
   await page.click(light + " .sc-all"); await page.waitForTimeout(800);
   check("See every place lists the verses by book", (await page.$$(light + " .sc-ref")).length > 50 && /verses<\/strong> in \d+ books/.test(await page.$eval(light + " .sc-conc-sum", (e) => e.innerHTML)));
   await page.click(light + ' .sc-ref[data-b="MAT"]'); await page.waitForTimeout(1200);
-  check("tapping a verse there opens that chapter", (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last.book)) === "MAT");
+  check("tapping a verse there puts the panel away and opens that chapter", !(await page.isVisible("#refDrawer")) && (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last.book)) === "MAT");
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
 } catch (e) { stopped = e; } finally {
