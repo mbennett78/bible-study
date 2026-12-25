@@ -1,7 +1,7 @@
 // Ratings audit: Largest text + biggest reading size on small phones, every screen.
 import { chromium, serve } from "./harness.mjs";
 const site = await serve(); const browser = await chromium.launch();
-const VIEWS = ["home","read","books","path","notes","journal","settings"];
+const VIEWS = ["home","read","path","books","notes","journal","settings"];
 for (const width of [320, 390]) for (const look of ["sage","classic","animated","christmas"]) {
   const ctx = await browser.newContext({ viewport: { width, height: 740 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
@@ -10,7 +10,7 @@ for (const width of [320, 390]) for (const look of ["sage","classic","animated",
   const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(900);
   for (const v of VIEWS) {
-    await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), v); await page.waitForTimeout(500);
+    await page.evaluate((v) => document.querySelector(v === "books" ? "#toMyBible" : `.tabbar [data-view=${v}]`).click(), v); await page.waitForTimeout(500);
     if (v === "settings") await page.evaluate(() => document.querySelectorAll("#view-settings details.set-group").forEach((d) => d.open = true));
     const r = await page.evaluate(() => {
       const vis = (e) => { const s = getComputedStyle(e); const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && s.visibility !== "hidden" && !e.closest("[hidden]"); };

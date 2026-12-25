@@ -9,7 +9,7 @@ import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDI
 import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
 import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying } from "./speech.js";
 import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy.js";
-import { guideAnswer, seasonNow, welcomeLine, sessionNudge, timeAnswer } from "./buddyguide.js";
+import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.js";
 import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddygrow.js";
 import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
@@ -84,18 +84,19 @@ function loadPlanVersionsOnce() {
   $("#loadVersions").dataset.quiet = "1";
   $("#loadVersions").click();
 }
-// Journal has its own button in the menu: it opens My Bible on the Journal page.
+// Journal has its own button in the menu: it opens My reading on its Journal page. My reading
+// itself (books, history, saved) opens from the Bible study page.
 let segment = "progress";
 function showView(name) {
+  savePlace();
   setBarsAway(false);
-  if (name === "journal") { segment = "journal"; navFromMenu = false; showView("books"); markNav("journal"); return; }
-  if (name === "books" && segment === "journal" && navFromMenu) segment = "progress"; // the My Bible button shows the books
+  if (name === "journal") { segment = "journal"; showView("books"); markNav("journal"); return; }
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== `view-${name}`; });
   markNav(name);
   document.body.dataset.view = name;
   // Buddy keeps you company: journaling while you journal, reading while you read.
   setTimeout(() => { try { if (document.body.dataset.view === name) buddy.mirror(name === "books" && segment === "journal" ? "journal" : name); } catch { /* he isn't here yet */ } }, 1800);
-  $("#topTitle").textContent = { home: "Home", books: "My Bible", path: "Bible study", settings: "Settings", notes: "My Notes" }[name] || "";
+  $("#topTitle").textContent = { home: "Home", books: "My reading", path: "Bible study", settings: "Settings", notes: "My Notes" }[name] || "";
   if (name === "notes") renderNotesList();
   if (name === "read") showPassageMood();
   if (name === "home") renderHome();
@@ -105,13 +106,13 @@ function showView(name) {
   window.scrollTo(0, 0);
 }
 function markNav(name) {
+  if (name === "books") name = "path"; // My reading lives under Bible study
   document.querySelectorAll(".tabbar button").forEach((b) => {
     if (b.dataset.view === name) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
 }
-let navFromMenu = false;
-document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.addEventListener("click", () => { navFromMenu = true; showView(b.dataset.view); navFromMenu = false; }));
+document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.addEventListener("click", () => (b.dataset.view === "read" ? goToPlace() : showView(b.dataset.view))));
 // On iPad and other wide screens the menu is a rail down the left side instead of a bar.
 const railMedia = matchMedia("(min-width: 700px) and (min-height: 500px)");
 const railMode = () => railMedia.matches;
@@ -187,11 +188,62 @@ function neighbors(book, ch) {
 }
 const refName = (r) => `${BOOK_BY_ID[r.book].name} ${r.chapter}`;
 
+/* ---------- Your place: the chapter and verse you were last reading ---------- */
+// Saved as you scroll, and shared between a person's devices (the newest one wins), so Read
+// opens right where you left off, even after closing the app.
+let placeSeen = "";   // the place this device last saved or opened, so an old one never counts as new
+let placeVerse = 0;   // a verse to scroll to once the chapter's text is here
+const placeKey = (p) => `${p.book}.${p.chapter}.${p.v || 1}`;
+function setPlace(book, chapter, v) {
+  const p = { book, chapter, v, at: new Date().toISOString() };
+  if (placeKey(p) === placeSeen) return;
+  placeSeen = placeKey(p);
+  store.set("place", p);
+}
+function placeOpened(book, chapter) {
+  const p = store.get("place");
+  if (p && p.book === book && p.chapter === chapter) { placeSeen = placeKey(p); return; }
+  placeVerse = 0;
+  setPlace(book, chapter, 1);
+}
+function savePlace() {
+  clearTimeout(placeTimer);
+  if (placeVerse || !readingNow()) return;
+  const top = ($(".topbar")?.offsetHeight || 0) + 8, marks = verseMarkEls();
+  const m = marks.find((x) => x.getBoundingClientRect().top >= top) || marks.at(-1); // past the last verse, in the notes: the last verse
+  const { book, chapter } = store.get("last");
+  if (m) setPlace(book, chapter, markNum(m) || 1);
+}
+let placeTimer = 0;
+window.addEventListener("scroll", () => { clearTimeout(placeTimer); placeTimer = setTimeout(savePlace, 700); }, { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") savePlace(); });
+// The Read button, and every "keep reading": back to the chapter and verse.
+function goToPlace() {
+  if (!$("#view-read").hidden) { setBarsAway(false); return; } // already reading: stay put
+  const last = store.get("last"), p = store.get("place") || last;
+  showView("read");
+  placeVerse = p.v || 1;
+  if (p.book !== last.book || p.chapter !== last.chapter) { openChapter(p.book, p.chapter); return; }
+  placeSeen = placeKey(p);
+  restorePlace();
+}
+function restorePlace() {
+  if (!placeVerse || !readingNow()) return;
+  const v = placeVerse;
+  placeVerse = 0;
+  if (v < 2) return;
+  const m = verseMarkEls().find((x) => markNum(x) === v);
+  if (!m) return;
+  window.scrollTo(0, window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - 12);
+  lastY = window.scrollY; // the app moved the page, not the reader: keep the menus showing
+}
+
 let loadToken = 0;
 let autoplayNext = false;
 let readArmed = false; // "Read to me" is reading in this visit (never starts by itself when the app opens)
 async function openChapter(book, chapter, { scroll = true } = {}) {
   store.set("last", { book, chapter });
+  placeOpened(book, chapter);
   tabFollows(book, chapter);
   // This book's chapter notes load the first time; show them as soon as they arrive.
   if (!bookNotesReady(book)) loadBookNotes(book).then(() => {
@@ -268,6 +320,7 @@ async function openChapter(book, chapter, { scroll = true } = {}) {
     reader.audioFor = version === "ESV" && store.get("humanVoice") !== false && !result.offline ? () => esvAudioUrl(book, chapter) : null;
     syncNarrator(null);
     applyVerseMarks(book, chapter);
+    restorePlace();
     followKey = ""; setTimeout(updateFollow, 60);
     markStudyWords(readerEl, book, chapter, token);
     // Save the next two chapters (on their path, if they're following one) for reading with no signal.
@@ -678,7 +731,7 @@ function openVerseSheet(v) {
       <button type="button" class="vs-act" data-act="share"><span aria-hidden="true">↗</span>Share</button>
     </div>
     <p class="vs-msg muted small-print" role="status"></p>
-    <p class="muted small-print">Highlights and bookmarks are saved to your account and show on all your devices. Find them in My Bible, under Saved.</p>`;
+    <p class="muted small-print">Highlights and bookmarks are saved to your account and show on all your devices. Find them in Bible study, under My reading, Saved.</p>`;
   const msg = verseSheet.querySelector(".vs-msg");
   verseSheet.querySelector(".ws-close").addEventListener("click", () => verseSheet.close());
   verseSheet.querySelectorAll("[data-color]").forEach((b) => b.addEventListener("click", () => {
@@ -800,7 +853,7 @@ $("#reader").addEventListener("click", (e) => {
   const v = markNum(m);
   if (v) openVerseSheet(v);
 });
-// Every verse someone has highlighted or bookmarked, newest first (My Bible, Saved).
+// Every verse someone has highlighted or bookmarked, newest first (My reading, Saved).
 function renderVerseMarks() {
   const el = $("#verseMarksList");
   if (!el) return;
@@ -848,9 +901,9 @@ function renderProgress() {
   }));
 }
 
-/* ---------- My Bible: history & favorites ---------- */
+/* ---------- My reading: history & favorites ---------- */
 document.querySelectorAll(".segments button").forEach((b) => b.addEventListener("click", () => { segment = b.dataset.seg; renderMyStudy(); }));
-$("#myBibleGo").addEventListener("click", () => { const { book, chapter } = store.get("last"); showView("read"); openChapter(book, chapter); });
+$("#myBibleGo").addEventListener("click", () => goToPlace());
 function renderMyStudy() {
   { const { book, chapter } = store.get("last"); $("#myBibleGoRef").textContent = `${BOOK_BY_ID[book]?.name || "John"} ${chapter || 1}`; }
   document.querySelectorAll(".segments button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.seg === segment)));
@@ -910,13 +963,17 @@ function updatePathBits() {
     back.onclick = () => openChapter(place.book, place.chapter);
   }
 }
+// The way into My reading: every book with what's been read, the history, and saved verses.
+const myBibleCardHtml = () => `<button class="mybible-go to-mybible" id="toMyBible"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>My reading</strong><small>What you've read, your history, and your saved verses</small></span><span aria-hidden="true">›</span></button>`;
+const wireMyBibleCard = () => $("#toMyBible").addEventListener("click", () => { segment = "progress"; showView("books"); });
 function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
     view.innerHTML = `${seaScene(store.get("style"))}<p class="greeting">${esc(greeting())}</p><h1>Choose your study path</h1>
       <p class="muted">Each path takes you through the whole Bible, all 66 books and 1,189 chapters, in a different order. You can switch any time, and each path keeps its own progress.</p>
-      ${pathCardsHtml()}${archiveHtml()}`;
+      ${myBibleCardHtml()}${pathCardsHtml()}${archiveHtml()}`;
+    wireMyBibleCard();
     wirePathCards(view);
     wireArchive(view);
     return;
@@ -935,7 +992,7 @@ function renderPath() {
     const d = store.pathReadCount(id), t = pathChapters(id).length;
     return `<button class="ps-row${id === active ? " is-active" : ""}" data-switch="${id}" aria-pressed="${id === active}"><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
-  view.innerHTML = `${seaScene(store.get("style"))}${switcher}<div class="path-head">
+  view.innerHTML = `${seaScene(store.get("style"))}${switcher}${myBibleCardHtml()}<div class="path-head">
       <p class="greeting">${esc(greeting())}</p>
       <p class="muted small-print">Your study path</p>
       <h1>${esc(p.name)}</h1>
@@ -962,6 +1019,7 @@ function renderPath() {
     </div>
     <div id="walkConfirm"></div>
     ${archiveHtml()}`;
+  wireMyBibleCard();
   wireArchive(view);
   $("#walkAgain").addEventListener("click", () => {
     $("#walkConfirm").innerHTML = `<div class="confirm-box">This saves your current walk (${done} of ${list.length} chapters, started ${fmtDate(started)}) to your archive and starts the ${esc(p.name)} path fresh. Your journal, favorites and history stay as they are.
@@ -1811,30 +1869,6 @@ const buddyStartedAt = Date.now();
 let studyMs = 0, studyTick = Date.now();
 const nudgesSaid = [];
 setInterval(() => { const t = Date.now(); if (!document.hidden && t - studyTick < 60e3) studyMs += t - studyTick; studyTick = t; }, 10e3);
-const awayMs = (() => { const was = store.get("lastOpenAt") || 0; store.set("lastOpenAt", Date.now()); return was ? Date.now() - was : 0; })();
-// "Welcome back! Last time you were in John 3. Want to pick up there?" Once a day, on Home only.
-function buddyWelcome() {
-  const today = new Date().toDateString();
-  if (!awayMs || !(store.get("setup") || {}).done || store.get("buddyWelcomeDay") === today || document.body.dataset.view !== "home") return false;
-  const { book, chapter } = store.get("last");
-  const visited = Object.keys(store.get("visits") || {}).length > 0;
-  const path = store.get("activePath");
-  const study = path && path !== "general" && PATH_BY_ID[path] ? (PATH_BY_ID[path].short || PATH_BY_ID[path].name || "") : "";
-  const place = visited && BOOK_BY_ID[book] ? `${BOOK_BY_ID[book].name} ${chapter}` : "";
-  const season = seasonNow(new Date(), easterOf(new Date().getFullYear()));
-  const hello = { morning: "Good morning", evening: "Good evening" }[timeOfDay()] || "";
-  const warm = ["", "", " I missed studying with you.", " You're my favorite study buddy. 💛", " Studying with you is the best part of my day. 💛"][warmthLevel(store.get("buddyTogether") || 0)];
-  const text = welcomeLine({ name: store.get("name")?.trim() || "", place, study, away: awayMs, season, hello }) + warm;
-  const ok = place ? buddy.ask(text, { label: "Keep reading", go: () => { showView("read"); openChapter(book, chapter); } }, { label: "Not now", line: "Okie! It'll be right here when you're ready. 😊" }) : buddy.visit(text, 8000, false);
-  if (ok) {
-    store.set("buddyWelcomeDay", today);
-    markActive(); // he said it, so no "Welcome back" window on top of him
-    // He already said hello, so no separate "good morning" right after.
-    const when = timeOfDay(), log = store.get("buddyHello") || {};
-    if (when) store.set("buddyHello", { day: today, said: [...(log.day === today ? log.said || [] : []), when] });
-  }
-  return ok;
-}
 // After a long stretch: "We've been studying for 30 minutes! Maybe stretch?" Not over the Bible.
 function buddyStudyNudge() {
   const n = sessionNudge(studyMs, nudgesSaid);
@@ -1848,7 +1882,6 @@ setInterval(() => {
   if (reader.playing || document.querySelector("dialog[open]") || document.documentElement.classList.contains("touring")) return;
   // Now and then a little wave from where he sits (no walking, no words).
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
-  if (!typing && Date.now() - buddyStartedAt > 15e3 && buddyWelcome()) return;
   if (!typing && Date.now() - buddyStartedAt > 15e3 && buddyTimeHello()) return;
   if (!typing && buddyStudyNudge()) return;
   if (Date.now() >= buddyWaveAt && Date.now() < buddyVisitAt - 60e3) { if (buddy.wave()) buddyWaveAt = Date.now() + 5 * 60e3 + Math.random() * 5 * 60e3; return; }
@@ -3100,7 +3133,7 @@ function startTrivia() {
       <p class="big">${score}/${results.length}</p>
       <p>${great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
       <p class="muted small-print">${fresh === qs.length ? "All new questions this round." : `${fresh} new question${fresh === 1 ? "" : "s"} and ${qs.length - fresh} review.`}</p>
-      ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in My Bible.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
+      ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My reading.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
       ${missedHtml(results)}
       <button class="trivia-next" id="playAgain">Play again with new questions</button></div>`;
     $("#playAgain").addEventListener("click", startTrivia);
@@ -3719,7 +3752,7 @@ $("#menuBtn").addEventListener("click", () => { renderQuickMenu(); $("#quickMenu
 $("#menuClose").addEventListener("click", () => $("#quickMenu").close());
 $("#qmGames").addEventListener("click", () => { $("#quickMenu").close(); quest.open(); });
 $("#quickMenu").addEventListener("click", (e) => { if (e.target.id === "quickMenu") $("#quickMenu").close(); });
-document.querySelectorAll("[data-go-view]").forEach((b) => b.addEventListener("click", () => { $("#quickMenu").close(); showView(b.dataset.goView); }));
+document.querySelectorAll("[data-go-view]").forEach((b) => b.addEventListener("click", () => { $("#quickMenu").close(); if (b.dataset.goView === "read") goToPlace(); else showView(b.dataset.goView); }));
 
 /* ---------- Art that fits the passage ---------- */
 function renderPassageArt(book, chapter) {
@@ -4697,7 +4730,7 @@ function wireWordSearch(root) {
     lastSearch = { q, html: out.innerHTML };
   });
 }
-// The same finder in its own window, from My Bible (and anywhere else that wants it).
+// The same finder in its own window, from My reading (and anywhere else that wants it).
 const findSheet = document.createElement("dialog");
 findSheet.className = "word-sheet find-sheet"; findSheet.setAttribute("aria-label", "Find a verse");
 findSheet.addEventListener("click", (e) => { if (e.target === findSheet) findSheet.close(); });
@@ -4725,7 +4758,7 @@ function pathCardsHtml() {
     const p = PATH_BY_ID[id];
     const done = store.pathReadCount(id), total = pathChapters(id).length;
     const isActive = id === active;
-    const label = featured ? (done ? "Keep reading" : "Open my Bible") : isActive ? "Continue" : done ? "Pick up again" : "Start this path";
+    const label = featured ? (done ? "Keep reading" : "Start reading") : isActive ? "Continue" : done ? "Pick up again" : "Start this path";
     return `<div class="path-card${isActive ? " is-active" : ""}${featured ? " my-bible" : ""}">
       <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><h3>${esc(p.name)}</h3>${featured ? "" : `<span class="pc-kind">Self-guided study</span>`}${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
       <p>${esc(p.blurb)}</p>
@@ -4734,7 +4767,7 @@ function pathCardsHtml() {
       <div class="pc-actions"><button class="small" data-start="${id}"${featured ? ` data-read-now="1"` : ""}>${label}</button>${isActive ? `<button class="quiet-link" data-stages="${id}">See ${featured ? "sections" : "stages"}</button>` : ""}</div>
     </div>`;
   };
-  // My Bible first, then the three self-guided studies, as four equal boxes. Every one has the same study
+  // Traditional Study first, then the three self-guided studies, as four equal boxes. Every one has the same study
   // section, questions, journal and read-aloud under each chapter.
   const [mine, ...studies] = PATH_ORDER;
   return `<section class="studies-box" aria-label="Studies"><div class="sb-head"><span class="sb-icon" aria-hidden="true">📚</span><div><h2 class="home-h">Studies</h2>
@@ -4768,6 +4801,7 @@ function renderHome() {
   view.innerHTML = `${seaScene(store.get("style"))}
     <p class="home-hello">${esc(greeting())}</p>
     <p class="home-sub">How would you like to walk through the Bible today?</p>
+    <button class="mybible-go open-bible" id="homeBooks"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Read the Bible</strong><small>Tap here to pick any book and chapter</small></span><svg class="ob-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     ${seasonPrayerHtml()}
     ${news ? newsHtml(news, esc) : ""}
     ${setupState() === "started" ? `<div class="card setup-resume" id="homeSetup"><h2>Welcome back${store.get("name").trim() ? `, ${esc(store.get("name").trim())}` : ""}!</h2>
@@ -4783,12 +4817,13 @@ function renderHome() {
     </div>
     ${archiveHtml()}
     <div class="home-end"></div>${cornerSprig()}${cornerSprig(true)}`;
-  $("#resumeBtn").addEventListener("click", () => { showView("read"); openChapter(resume.go.book, resume.go.chapter); });
+  $("#resumeBtn").addEventListener("click", () => { if (!next) { goToPlace(); return; } showView("read"); openChapter(resume.go.book, resume.go.chapter); });
   $("#resumeBtn").insertAdjacentHTML("afterend", dailyHtml());
   wireDaily(view);
   wirePathCards(view);
   wireArchive(view);
   $("#homeBrowse").addEventListener("click", openPicker);
+  $("#homeBooks").addEventListener("click", openPicker);
   $("#homeGames").addEventListener("click", () => quest.open());
   const putAway = () => { store.set("newsSeen", news.id); store.set("newsSeenAt", new Date().toISOString()); $("#newsCard")?.remove(); };
   $("#newsOk")?.addEventListener("click", putAway);
@@ -5108,8 +5143,12 @@ async function backupNow() {
 // Show what just arrived from another device, without interrupting anything.
 function afterSync() {
   try {
+    // Read further on another device: have that chapter ready, unless they're reading here now.
+    const place = store.get("place"), here = store.get("last");
+    if (place && $("#view-read").hidden && !reader.playing && (place.book !== here.book || place.chapter !== here.chapter)) openChapter(place.book, place.chapter, { scroll: false });
     updatePathBits();
     if (!$("#view-home").hidden) renderHome();
+    if (!$("#view-books").hidden) renderMyStudy();
     const { book, chapter } = store.get("last");
     if (!$("#view-read").hidden) { applyVerseMarks(book, chapter); if (!document.activeElement?.matches?.("textarea, input")) renderJournal(); }
   } catch { /* the next screen change shows it */ }
@@ -5631,6 +5670,8 @@ initSettings();
 setRate(store.get("voiceRate"));
 $("#driveQuick").checked = driveOn();
 const start = store.get("last");
+// Saved before places were kept: start from the last chapter, dated by its last visit.
+if (!store.get("place")) store.set("place", { ...start, v: 1, at: store.visit(start.book, start.chapter)?.last || "" });
 openChapter(start.book, start.chapter);
 
 updateMascot();
@@ -5646,7 +5687,7 @@ if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
   if ($("#setup").open && i >= 0) { if (flag(RESET_KEY)) { setupAt = i; renderSetup(); } } // the setup steps include it
   else askNewPassword(flag(RESET_KEY) ? "reset" : "starter");
 }
-setTimeout(cameBack, 900); // opened again after a while: offer to go back to where they were
+setTimeout(cameBack, 900); // opened again after a while: a good moment for a waiting update
 wireShareKey();
 setupAccountButton();
 inviteWelcome();
@@ -5658,7 +5699,7 @@ inviteWelcome();
 // Short on purpose: six stops. Everything else is in ❓ help on each screen.
 const TOUR = [
   { view: "home", at: ".tabbar", icon: "🧭", title: "Getting around", text: "These buttons at the bottom take you anywhere. Home brings you back to the start." },
-  { view: "home", at: ".path-cards.four", icon: "📖", title: "Your studies", text: "My Bible reads straight through, Genesis to Revelation. The other three go through the whole Bible a different way. Each keeps your place." },
+  { view: "home", at: ".path-cards.four", icon: "📖", title: "Your studies", text: "Traditional Study reads straight through, Genesis to Revelation. The other three go through the whole Bible a different way. Each keeps your place." },
   { view: "read", at: "#reader", icon: "👆", title: "Read and tap", text: "Here's the Bible text. Tap any word to see what it means, with the Hebrew or Greek behind it." },
   { view: "read", at: "#studyNotes", icon: "🔎", title: "Study notes", text: "Below each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible." },
   { view: "read", at: "#partnerBox", icon: TALK_ICON, title: "Ask anything", text: "Your Bible helper answers questions about any chapter, right here. Or tap the little stick-figure friend on the side." },
@@ -5715,7 +5756,7 @@ function showTourStep(i) {
   if (el) {
     const r = el.getBoundingClientRect();
     // Tall things: bring their top into view under the top bar, with the tour card below.
-    if (r.height > window.innerHeight * 0.4) { if (r.top < 70 || r.top > window.innerHeight * 0.3) { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -80); } }
+    if (r.height > window.innerHeight * 0.4) { if (r.top < 70 || r.top > window.innerHeight * 0.3) { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -(($(".topbar")?.offsetHeight || 62) + 18)); } }
     else if (r.top < 70 || r.bottom > window.innerHeight - 120) el.scrollIntoView({ block: "center" });
   }
   placeTour();
@@ -5815,10 +5856,10 @@ function revealSetting(el) {
   return el;
 }
 const HELP = {
-  home: ["Home", ["Tap the top card to pick up where you left off.", "Today has a verse, a psalm, a proverb, a question and a prayer for each day. Tap \"Choose what shows\" to pick what you see.", "My Bible reads the whole Bible in order. The three self-guided studies below each go a different way, with your progress shown on each.", "Go anywhere in the Bible: type a book or tap Browse books. Your study keeps its place."]],
+  home: ["Home", ["Tap the top card to pick up where you left off.", "Today has a verse, a psalm, a proverb, a question and a prayer for each day. Tap \"Choose what shows\" to pick what you see.", "Read the Bible opens the book tiles: tap a book, then a chapter.", "Under Studies, Traditional Study reads the whole Bible in order. The other three each go a different way, with your progress shown on each.", "Go anywhere in the Bible: type a book or tap Browse books. Your study keeps its place."]],
   read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Jump to another passage keeps your place in a tab at the top.", "Scroll down for Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
-  books: ["My Bible", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
-  path: ["Bible study", ["Your current study, section by section. Tap a chapter to read it.", "Switch studies from Home any time. Each one keeps its own place."]],
+  books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
+  path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies from Home any time. Each one keeps its own place."]],
   settings: ["Settings", ["The User guide at the top explains every part of the app, and can be printed.", "Settings is sorted into groups. Tap a group to open it; Help and guide is first.", "Account: change your password or sign out.", "Journal passcode: leave your journal open, or lock it with a passcode.", "Reading: bigger words, bigger buttons, high contrast, tap-a-word, and how the Bible helper answers.", "Look: change the colors and pictures."]],
 };
 const helpSheet = document.createElement("dialog");
@@ -5838,9 +5879,9 @@ function openHelp() {
 }
 $("#helpBtn").addEventListener("click", openHelp);
 
-/* ---------- Coming back after a break: Home, with "pick up where you left off" ---------- */
-// After 15 minutes away (or with the app closed), people land on Home and are asked
-// whether to go back to where they were or start something new. Never while reading aloud.
+/* ---------- Coming back after a break ---------- */
+// No "Welcome back" message on purpose: it got in the way. People stay right where they were, and
+// Read opens their place. After 15 minutes away, a waiting update slips in. Never while reading aloud.
 const AWAY_MS = 15 * 60 * 1000, ACTIVE_KEY = "bible-study:last-active";
 let updateReady = false; // a new version is installed and waiting for a quiet moment (see Updates, below)
 let lastActive = Number(localStorage.getItem(ACTIVE_KEY)) || 0;
@@ -5851,9 +5892,6 @@ function markActive() {
   try { localStorage.setItem(ACTIVE_KEY, String(now)); } catch { /* private mode */ }
 }
 ["pointerdown", "keydown", "touchstart", "wheel"].forEach((t) => window.addEventListener(t, markActive, { passive: true }));
-const welcomeBack = document.createElement("dialog");
-welcomeBack.className = "welcome-back"; welcomeBack.setAttribute("aria-label", "Welcome back");
-document.body.append(welcomeBack);
 function cameBack() {
   const away = Date.now() - lastActive;
   const writing = document.activeElement?.matches?.("input, textarea, select, [contenteditable]");
@@ -5861,26 +5899,12 @@ function cameBack() {
   // A new version is waiting and nobody is in the middle of anything: switch to it now. The
   // reloaded app opens on Home with "Pick up where you left off", just as a fresh open would.
   if (updateReady) { updateReady = false; location.reload(); return; }
-  lastActive = 0; markActive();
-  const last = store.get("last");
-  const where = `${BOOK_BY_ID[last.book].name} ${last.chapter}`;
-  const path = store.get("activePath"), study = path && path !== "general" && PATH_BY_ID[path] ? PATH_BY_ID[path].short || "" : "";
-  const season = seasonNow(new Date(), easterOf(new Date().getFullYear()));
-  store.set("buddyWelcomeDay", new Date().toDateString()); // Buddy won't say it again today
-  showView("home");
-  welcomeBack.innerHTML = `<div class="wb-icon" aria-hidden="true">👋</div>
-    <h2>Welcome back${store.get("name") ? `, ${esc(store.get("name"))}` : ""}!</h2>
-    <p>You were reading <strong>${esc(where)}</strong>${study ? ` in your ${esc(study)} study` : ""}.</p>${season ? `<p class="wb-season">${esc(season.line)}</p>` : ""}
-    <button type="button" class="big-btn" id="wbResume">Go back to ${esc(where)}</button>
-    <button type="button" class="wb-new" id="wbNew">Start something new</button>`;
-  welcomeBack.showModal();
-  $("#wbResume").addEventListener("click", () => { welcomeBack.close(); showView("read"); openChapter(last.book, last.chapter); });
-  $("#wbNew").addEventListener("click", () => welcomeBack.close());
+  markActive();
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") cameBack(); else if (!reader.playing) { lastActive = Date.now(); try { localStorage.setItem(ACTIVE_KEY, String(lastActive)); } catch { /* */ } } });
 window.addEventListener("pageshow", (e) => { if (e.persisted) cameBack(); });
-// While the app sits open and untouched for 15 minutes, go Home quietly; the question waits for their return.
-setInterval(() => { if (document.visibilityState === "visible" && lastActive && Date.now() - lastActive >= AWAY_MS && !reader.playing && !welcomeBack.open) cameBack(); }, 60000);
+// The same check while the app sits open and untouched for 15 minutes.
+setInterval(() => { if (document.visibilityState === "visible" && lastActive && Date.now() - lastActive >= AWAY_MS && !reader.playing) cameBack(); }, 60000);
 
 /* ---------- Lively pictures: now and then, a little more ---------- */
 // Something small is always moving; every half minute or so a flock of birds passes over the

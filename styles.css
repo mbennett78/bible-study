@@ -192,8 +192,10 @@ dialog::backdrop { background: rgb(0 0 0 / .3); }
   position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   padding: 14px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
 }
-.picker-head h2 { margin: 0; text-align: center; }
-.picker-head #pickerClose { justify-self: end; }
+.picker-head h2 { grid-column: 2; margin: 0; text-align: center; }
+.picker-head #pickerClose { grid-column: 3; justify-self: end; }
+.picker-head #pickerBack { grid-column: 1; grid-row: 1; justify-self: start; }
+#pickerSearch { display: block; width: calc(100% - 32px); margin: 12px 16px 4px; }
 #pickerBody { padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); }
 .picker-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 16px; }
 .picker-books button {
@@ -2902,7 +2904,6 @@ textarea.nf-big { font-size: 1.25rem; }
 @keyframes buddy-point { 50% { outline-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .buddy-point { animation: none; } }
 .chat-show { margin-top: .5em; }
-.welcome-back .wb-season { font-size: 1.05rem; color: var(--accent); }
 /* Organizer: family-level look counts. */
 .looks-count { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
 .looks-count li { display: grid; grid-template-columns: minmax(7em, 1fr) 2fr auto; gap: 8px; align-items: center; }
@@ -3627,7 +3628,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 .study-btns button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-height: 74px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; }
 .study-btns button span { font-size: 1.45rem; line-height: 1; }
 .study-btns button:active { background: var(--accent-soft); }
-@media (max-width: 360px) { .study-btns { grid-template-columns: repeat(2, 1fr); } .study-btns button { min-height: 60px; } }
 .jump-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 10px 14px; border: 1.5px dashed var(--accent); border-radius: 14px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .jump-btn > span:first-child { font-size: 1.4rem; color: var(--accent); }
 .jump-btn strong { display: block; font-size: 1rem; }
@@ -3676,7 +3676,6 @@ body.plain-reading .study-btns { display: none; }
   .topbar .step-btn { padding: 4px 3px; }
 }
 .study-btns button { overflow-wrap: normal; word-break: normal; hyphens: manual; padding: 10px 2px 8px; font-size: .78rem; }
-@media (max-width: 400px) { .topbar:has(.version-switch:not([hidden])) .top-ref .step-btn { display: none; } }
 
 /* ---------- B-85 to B-87: the writing area shows the note as it looks; tools inside it ---------- */
 .ee-bar { position: sticky; top: calc(58px + env(safe-area-inset-top)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 0; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: 0 2px 6px rgb(0 0 0 / .06); }
@@ -3803,6 +3802,49 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 .my-notes-here { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #e3c77a; border-radius: 12px; background: #fff7dc; color: #3d3215; font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
 .my-notes-here[hidden] { display: none; }
 :root[data-theme="dark"] .my-notes-here { background: #3a321c; color: #f3e6bf; border-color: #6d5a26; }
+
+/* ---------- Phones: the book and chapter button gets its own full-width line in the top bar ---------- */
+/* Sharing one line with the version list and the round buttons squeezed it out of sight. */
+.ref-hint { display: none; }
+.to-mybible { margin: 12px 0; }
+.open-bible { margin: 12px 0 14px; } .ob-arrow { flex: none; width: 28px; height: 28px; }
+@media (max-width: 699.98px) {
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .top-left { display: contents; }
+  .top-actions { order: 1; flex: 1 1 0; min-width: 0; justify-content: flex-end; }
+  .top-actions > * { flex: none; }
+  .top-actions .version-switch { flex: 0 1 auto; min-width: 0; }
+  .version-switch select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+  .top-ref { order: 2; flex: 1 0 100%; gap: 6px; container-type: inline-size; }
+  .topbar .top-ref .ref-button, body:not([data-view="read"]) .topbar .top-ref .ref-button {
+    flex: 1 1 0; min-width: 0; min-height: 44px; margin: 0; padding: 6px 14px; gap: 6px; border-radius: 999px;
+    background: var(--surface); color: var(--text);
+  }
+  .top-ref .ref-button::before { content: "📖"; font-size: .95em; }
+  body:not([data-view="read"]) .top-ref .ref-button::before { margin-right: 0; }
+  #refLabel { flex: 1 1 auto; min-width: 0; text-align: left; font-weight: 700; }
+  .ref-hint { display: inline; flex: none; font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .topbar .ref-button svg { flex: none; width: 20px; height: 20px; color: var(--text); }
+  .topbar .top-ref .step-btn { flex: none; min-width: 40px; min-height: 44px; font-size: 1.7rem; color: var(--on-page); }
+  /* Long book names win over the hint on small phones and with larger text. */
+  @container (max-width: 21rem) { .ref-hint, .top-ref .ref-button::before { display: none !important; } #refLabel { font-size: .92em; } }
+  #refPanel, .settings-group, details.set-group > summary .settings-group { scroll-margin-top: 130px; }
+  /* The four study buttons, two by two, so every word fits inside its button. */
+  .study-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .study-btns button { justify-content: center; min-height: 64px; padding: 8px 4px; font-size: .88rem; }
+  .study-btns button span { font-size: 1.35rem; }
+  /* Small phones and larger text: words wrap or shrink a little instead of spilling out. */
+  .read-mode button, .np-kinds .np-kind, .qm-nav button, .q-chest > * { min-width: 0; white-space: normal; }
+  .ref-tile { padding-left: 4px; padding-right: 4px; }
+  .rt-label { font-size: min(.95rem, 4.1vw); }
+  .qm-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .np-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ee-bar { top: calc(108px + env(safe-area-inset-top)); }
+}
+@media (max-width: 360px) {
+  .read-mode button { padding: 4px 6px; font-size: .85rem; }
+  .qm-nav button { font-size: .8rem; }
+}
 
 /* ---------- Classic 4: deep blue, with a calm evening landscape (B-92) ---------- */
 :root[data-style="classic4"] {

@@ -77,9 +77,9 @@ try {
   check("My notes tile counts it", /1 note/.test(await page.textContent('.ref-tile[data-tab="mine"]')));
 
   // Find a verse
-  await page.evaluate(() => document.querySelector(".tabbar [data-view=books]").click()); await page.waitForTimeout(300);
+  await page.evaluate(() => { document.querySelector(".tabbar [data-view=path]").click(); document.querySelector("#toMyBible").click(); }); await page.waitForTimeout(300);
   await page.$eval('[data-seg="favorites"]', (b) => b.click()); await page.waitForTimeout(200);
-  check("saved verses are listed in My Bible", /Genesis 2:2/.test(await page.textContent("#verseMarksList")) && /Genesis 2:3/.test(await page.textContent("#verseMarksList")));
+  check("saved verses are listed in My reading", /Genesis 2:2/.test(await page.textContent("#verseMarksList")) && /Genesis 2:3/.test(await page.textContent("#verseMarksList")));
   await page.$eval("#findGo", (b) => b.click()); await page.waitForTimeout(200);
   await page.fill(".find-sheet #wsInput", "the one about the lost sheep");
   await page.$eval(".find-sheet #wsForm button", (b) => b.click()); await page.waitForTimeout(600);
