@@ -454,7 +454,6 @@ details.tool-card summary::-webkit-details-marker { display: none; }
 }
 
 /* Greeting and today's reading */
-.greeting { color: var(--muted); margin: 0 0 4px; }
 .today-card { background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; margin: 10px 0; color: var(--accent); font-size: .92rem; }
 .today-card strong { display: block; font-size: 1rem; }
 .tool-card.glow { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
@@ -642,7 +641,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 .corner-sprig.flip { right: auto; left: 10px; transform: scaleX(-1); }
 
 /* ---------- Home ---------- */
-.home-hello { font-family: var(--serif); font-size: 1.5rem; margin: 0 0 2px; }
 .home-sub { color: var(--muted); margin: 0 0 16px; }
 .resume-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--accent); color: var(--bg); border: 0; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
 .resume-card strong { display: block; font-size: 1.05rem; }
@@ -1505,7 +1503,7 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 .pw-sheet input { font-size: 1.15rem; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, #ccc); background: var(--bg); color: var(--text); }
 
 /* ---------- Study buddy: a little stick figure who opens the chat ---------- */
-.buddy { position: fixed; z-index: 6; width: 80px; height: 94px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 0 1.5px var(--surface)) drop-shadow(0 0 1.5px var(--surface)) drop-shadow(0 2px 3px rgb(0 0 0 / .2)); }
+.buddy { position: fixed; z-index: 6; width: 112px; height: 132px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 0 1.5px var(--surface)) drop-shadow(0 0 1.5px var(--surface)) drop-shadow(0 2px 3px rgb(0 0 0 / .2)); }
 .buddy[hidden] { display: none; }
 .buddy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
 .buddy.dragging { cursor: grabbing; transition: none; }
@@ -1519,16 +1517,13 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 /* A little tail pointing down to him, so it's clear the words are his. */
 .buddy-say::after { content: ""; position: absolute; bottom: -9px; left: 14px; width: 14px; height: 14px; background: var(--surface); border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg) skew(8deg, 8deg); }
 .buddy-say.on-right::after { left: auto; right: 14px; }
+.buddy-say.below::after { display: none; }
 .buddy-say[hidden] { display: none; }
 .buddy-say { cursor: default; }
 .buddy-name-field input[type="text"] { font-size: 1.25rem; min-height: 52px; }
 .bs-words { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
 .bs-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.bs-acts[hidden], .bs-name[hidden] { display: none; }
-.buddy-say:has(.bs-name:not([hidden])) { max-width: min(330px, 86vw); width: min(330px, 86vw); }
-.bs-name { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.bs-name input { width: 100%; min-height: 52px; font-size: 1.25rem !important; padding: 6px 12px; border: 2px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
-.bs-name button { min-height: 40px; padding: 4px 12px; border: 0; border-radius: 999px; background: var(--accent); color: var(--surface); font: inherit; font-weight: 700; }
+.bs-acts[hidden] { display: none; }
 .bs-acts button { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .bs-acts .bs-yes { background: var(--accent); color: var(--surface); }
 /* Caring face: soft brows and a gentle mouth when someone asks about something sad. */
@@ -2047,11 +2042,11 @@ dialog.quest.still *, dialog.quest.still *::before { animation: none !important;
 :root { --buddy-gutter: 96px; }
 @media (max-width: 600px) {
   :root { --buddy-gutter: 64px; }
-  .buddy { width: 58px; height: 68px; }
+  .buddy { width: 96px; height: 113px; }
 }
 /* While reading, the Bible text gets the whole width: Buddy shrinks into the corner, a
    little see-through, and never speaks over the words (his little pictures still show). */
-body[data-view="read"] .buddy:not(.buddy-inline):not(.dragging) { width: 50px; height: 60px; opacity: .75; }
+body[data-view="read"] .buddy:not(.buddy-inline):not(.dragging) { width: 64px; height: 76px; opacity: .75; }
 body[data-view="read"] .buddy.tucked { opacity: .45; }
 /* Reading his own little Bible as he strolls along his margin. */
 .buddy-book { display: none; }
@@ -2063,19 +2058,6 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
 .buddy.reading .buddy-head, .buddy.reading .buddy-eye, .buddy.reading .buddy-smile { transform: translateY(1.5px); transform-box: view-box; }
 @media (prefers-reduced-motion: no-preference) { .buddy.reading { transition: top 6s ease-in-out, opacity .3s ease; } }
 .buddy-pop { font-size: 1.25rem; }
-/* Naming him: a big, calm window near the top, above the keyboard. */
-.buddy-name-dialog { position: fixed; top: calc(env(safe-area-inset-top) + 4vh); margin: 0 auto; width: min(520px, calc(100vw - 32px)); max-height: none; padding: 22px 22px 20px; border: 0; border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 18px 48px rgb(0 0 0 / .3); }
-.buddy-name-dialog::backdrop { background: rgb(0 0 0 / .35); }
-.bnd-form { display: grid; gap: 14px; text-align: center; }
-.bnd-face { display: block; width: 64px; height: 76px; margin: 0 auto -4px; }
-.bnd-face .buddy-svg { width: 100%; height: 100%; }
-.bnd-face .buddy-bubble, .bnd-face .buddy-mouth, .bnd-face .buddy-frown, .bnd-face .buddy-brow, .bnd-face .buddy-shut, .bnd-face .buddy-legs-sit, .bnd-face .buddy-book { display: none; }
-.bnd-q { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
-.bnd-label { display: grid; gap: 6px; text-align: left; font-weight: 600; color: var(--muted); }
-.bnd-label input { width: 100%; min-height: 60px; padding: 8px 16px; font-size: 1.5rem; border: 2px solid var(--accent); border-radius: 14px; background: var(--bg); color: var(--text); }
-.bnd-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.bnd-acts button { min-height: 52px; padding: 8px 22px; border-radius: 999px; font-size: 1.1rem; font-weight: 700; border: 2px solid var(--accent); background: var(--surface); color: var(--text); }
-.bnd-acts .bnd-save { background: var(--accent); color: var(--surface); }
 
 /* ---------- iPad and wide screens: the menu is a rail down the left side ---------- */
 @media (min-width: 700px) and (min-height: 500px) {
@@ -2142,7 +2124,8 @@ body.plain-reading #flourish, body.plain-reading .visit-line, body.plain-reading
 .buddy-say { z-index: 10; }
 .buddy.in-rail { --surface: var(--page); --accent: var(--on-page); --accent-soft: color-mix(in srgb, var(--on-page) 18%, transparent); }
 .buddy.in-rail.visiting { transform: translateX(6px); }
-body[data-view="read"] .buddy.in-rail:not(.dragging) { width: 64px; height: 76px; opacity: .9; }
+.buddy.in-rail:not(.dragging) { width: 88px; height: 104px; }
+body[data-view="read"] .buddy.in-rail:not(.dragging) { width: 76px; height: 90px; opacity: .9; }
 /* Home: "Today" (changes every day) and "Studies" (your reading plans) are two clearly
    different boxes, each with its own color band and heading. */
 .daily-card { border: 2px solid color-mix(in srgb, var(--gold) 70%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--surface)); padding: 0 18px 16px; overflow: hidden; }
@@ -2777,7 +2760,6 @@ textarea.nf-big { font-size: 1.25rem; }
 .buddy.pouting .buddy-smile, .buddy.teary .buddy-smile { display: none; }
 .buddy-tear { fill: #6fb3e8; }
 .buddy.teary .buddy-tear, .buddy.teary .buddy-frown, .buddy.teary .buddy-brow { display: inline; }
-.bnd-face .buddy-glasses, .bnd-face .buddy-paper, .bnd-face .buddy-mad, .bnd-face .buddy-tear { display: none; }
 
 /* Quick links at the top of the side margin */
 .margin-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 10px; }
@@ -3092,7 +3074,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 @keyframes buddy-juggle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 @keyframes buddy-dribble { from { transform: translateY(0); } to { transform: translateY(12px); } }
 @keyframes buddy-swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-.bnd-face .buddy-pack, .bnd-face .buddy-table, .bnd-face .buddy-trash, .bnd-face .buddy-crumple, .bnd-face .buddy-cap, .bnd-face .buddy-pole, .bnd-face .buddy-utensils, .bnd-face .buddy-balls, .bnd-face .buddy-bball { display: none; }
 
 /* ---------- Learn a verse by heart ---------- */
 .heart-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 10px; }
@@ -3140,7 +3121,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 }
 @keyframes buddy-offer { from { transform: translateX(0); } to { transform: translateX(2px) rotate(3deg); } }
 @keyframes buddy-read-nod { 0%, 100% { transform: translateY(1.5px); } 50% { transform: translateY(2.5px) rotate(-3deg); } }
-.bnd-face .buddy-chair, .bnd-face .buddy-legs-chair, .bnd-face .buddy-desk { display: none; }
 /* In the chat he's big enough to see what he's doing. */
 .chat-sheet-head .buddy.buddy-inline { width: 60px; height: 70px; }
 
@@ -3194,7 +3174,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 @keyframes buddy-bowl-roll { 0%, 35% { transform: translate(0, 0); opacity: 1; } 45% { transform: translate(2px, 20px); } 70% { transform: translate(19px, 20px); opacity: 1; } 78% { transform: translate(26px, 20px); opacity: 0; } 100% { opacity: 0; } }
 @keyframes buddy-pin-fall { 0%, 68% { transform: rotate(0); } 78%, 92% { transform: rotate(80deg); } 100% { transform: rotate(0); } }
 @keyframes buddy-pin-fall2 { 0%, 70% { transform: rotate(0); } 80%, 92% { transform: rotate(-80deg); } 100% { transform: rotate(0); } }
-.bnd-face .buddy-baseball, .bnd-face .buddy-football, .bnd-face .buddy-bowl, .bnd-face .buddy-pins, .bnd-face .buddy-pillow { display: none; }
 
 /* ---------- Buddy holds his book, turns the pages, and has quieter faces ----------
    Reading: both hands hold the book at its edges (no arms sticking out), the book rises and
@@ -3226,7 +3205,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 }
 @keyframes buddy-book-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.4px; } }
 @keyframes buddy-page-turn { 0%, 70% { transform: scaleX(1); opacity: 0; } 72% { opacity: 1; } 86% { transform: scaleX(-1); opacity: 1; } 90%, 100% { transform: scaleX(-1); opacity: 0; } }
-.bnd-face .buddy-readhold, .bnd-face .buddy-thumbs, .bnd-face .buddy-book-flip { display: none; }
 
 /* ---------- Fishing as a little story, and quiet waiting ----------
    Heading off: pole over his shoulder, he walks out past the edge and comes back sitting by the
@@ -3266,7 +3244,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 @keyframes buddy-reel-crank { 0% { transform: rotate(0); } 50% { transform: rotate(-24deg); } 100% { transform: rotate(0); } }
 @keyframes buddy-glance { 0%, 30%, 100% { translate: 0 0; } 40%, 55% { translate: -1.4px 0; } 65%, 80% { translate: 1.4px 0; } }
 @keyframes buddy-walk-legs { from { rotate: -6deg; } to { rotate: 6deg; } }
-.bnd-face .buddy-carrypole, .bnd-face .buddy-catch { display: none; }
 
 /* ---------- Buddy watches what he's doing ----------
    His eyes (and a little tilt of his head) follow the thing he's playing with: the baseball up
@@ -3474,7 +3451,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 @keyframes buddy-cast-arm { 0% { transform: rotate(-12deg); } 35% { transform: rotate(-150deg); } 55% { transform: rotate(-30deg); } 100% { transform: rotate(-12deg); } }
 @keyframes buddy-cast { 0% { transform: rotate(0); } 35% { transform: rotate(-125deg); } 55% { transform: rotate(10deg); } 100% { transform: rotate(0); } }
 @keyframes buddy-gaze-cast { 0% { translate: 1px 0; } 30%, 38% { translate: -2px -3px; } 58% { translate: 2.6px -2.6px; } 100% { translate: 3px 2.4px; } }
-.bnd-face :is(.buddy-sky, .buddy-pond, .buddy-fw, .buddy-confetti, .buddy-gift, .buddy-cake, .buddy-santa, .buddy-partyhat, .buddy-packpole, .buddy-tangle) { display: none !important; }
 
 .bday-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; } .bday-row select { flex: 1 1 8em; }
 
@@ -3522,7 +3498,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 @keyframes buddy-reel-spin { to { transform: rotate(360deg); } }
 @keyframes buddy-fish-wiggle { from { rotate: -24deg; } to { rotate: 24deg; } }
 @keyframes buddy-fish-hop { 0%, 70%, 100% { rotate: 0deg; } 78% { rotate: -18deg; } 86% { rotate: 14deg; } }
-.bnd-face :is(.buddy-bucket, .buddy-fishhat, .buddy-splash) { display: none !important; }
 .buddy.fishing .buddy-bubble { display: none; }
 /* Bible Spin: level bar, daily chest, daily missions, report a question */
 .q-me { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 30em; margin: 4px auto; padding: 10px 14px; border-radius: 18px; background: rgb(255 255 255 / .12); text-align: left; }

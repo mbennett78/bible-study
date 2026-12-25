@@ -29,6 +29,7 @@ const defaults = {
   textSize: 19,
   theme: "auto",            // "auto" | "light" | "dark"
   last: { book: "JHN", chapter: 1 },
+  buddyMet: false,          // Buddy has introduced himself (once ever)
   place: null,              // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
   read: {},                 // { "JHN.3": "2026-11-22T16:00:00.000Z" }
   visits: {},               // { "JHN.3": { count: 4, last: iso, dates: [iso, ...] } }

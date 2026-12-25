@@ -18,7 +18,7 @@ Melissa's plan for keeping the app growing without wearing the family out.
 
 ## Buddy as a companion
 
-Buddy grows in abilities, not size. Over time, and faster the more someone includes him, he unlocks:
+Buddy grows in abilities (he got one size bigger in v413, at Melissa's request). Over time, and faster the more someone includes him, he unlocks:
 - New emojis, emotions and little behaviors: a hobby like tossing a ball with a little mitt, rolling on
   the floor laughing, a tree he climbs beside the Zacchaeus story, getting scared at the lions' den.
 - Feelings that respond to care: if someone checks on him when he's scared or sad, he is comforted.

@@ -115,6 +115,7 @@ function showView(name) {
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.id !== `view-${name}`; });
   markNav(name);
   document.body.dataset.view = name;
+  setTimeout(() => { try { buddy.stepAside(true); } catch { /* he isn't here yet */ } }, 350);
   // Buddy keeps you company: journaling while you journal, reading while you read.
   setTimeout(() => { try { if (document.body.dataset.view === name) buddy.mirror(name === "books" && segment === "journal" ? "journal" : name); } catch { /* he isn't here yet */ } }, 1800);
   $("#topTitle").textContent = { home: "Home", books: "My reading", path: "Bible study", settings: "Settings", notes: "My Notes" }[name] || "";
@@ -994,7 +995,7 @@ function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
-    view.innerHTML = `${seaScene(store.get("style"))}<p class="greeting">${esc(greeting())}</p><h1>Choose your study path</h1>
+    view.innerHTML = `${seaScene(store.get("style"))}<h1>Choose your study path</h1>
       <p class="muted">Each path takes you through the whole Bible, all 66 books and 1,189 chapters, in a different order. You can switch any time, and each path keeps its own progress.</p>
       ${myBibleCardHtml()}${pathCardsHtml()}${archiveHtml()}`;
     wireMyBibleCard();
@@ -1017,7 +1018,7 @@ function renderPath() {
     return `<button class="ps-row${id === active ? " is-active" : ""}" data-switch="${id}" aria-pressed="${id === active}"><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
   view.innerHTML = `${seaScene(store.get("style"))}${switcher}${myBibleCardHtml()}<div class="path-head">
-      <p class="greeting">${esc(greeting())}</p>
+      
       <p class="muted small-print">Your study path</p>
       <h1>${esc(p.name)}</h1>
       <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
@@ -1204,12 +1205,6 @@ function showArchive(id) {
 
 /* ---------- Greeting & one-year pace ---------- */
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-function greeting() {
-  const h = new Date().getHours();
-  const part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-  const name = store.get("name").trim();
-  return name ? `${part}, ${name}` : part;
-}
 const DAY = 86400000;
 const isToday = (iso) => iso && new Date(iso).toDateString() === new Date().toDateString();
 // Spreads the chapters still unread over the days left in the year. If you fall
@@ -1868,25 +1863,28 @@ function showPassageMood() {
     if (p) setTimeout(() => { if (here()) buddy.mood(p.icon, 6000); }, 8000);
   }, 2500);
 }
-// Good morning, good evening, and "time for bed?" once each, at the right time of day.
+// A little sun in the morning or moon at night over his head, once each. No words: nobody is
+// greeted by name every time they open the app.
 function timeOfDay(h = new Date().getHours()) { return h >= 5 && h < 11 ? "morning" : h >= 17 && h < 21 ? "evening" : h >= 21 || h < 5 ? "late" : ""; }
 function buddyTimeHello() {
   const when = timeOfDay();
   if (!when) return false;
   const today = new Date().toDateString(), log = store.get("buddyHello") || {};
   const said = log.day === today ? log.said || [] : [];
-  if (said.includes(when)) return false;
-  const n = store.get("name")?.trim() || "";
-  const text = {
-    morning: pickOne([`Good morning${n ? `, ${n}` : ""}! ☀️ I'm so glad you're here.`, `Good morning${n ? `, ${n}` : ""}! ☀️ This is the day the Lord has made!`]),
-    evening: pickOne([`Good evening${n ? `, ${n}` : ""}! 🌆 How was your day?`, `Evening${n ? `, ${n}` : ""}! I hope today was a good one. 💛`]),
-    late: pickOne([`It's getting late${n ? `, ${n}` : ""}. 🌙 Time for bed soon? Goodnight, sleep well!`, `Yawn... 🥱 it's late! Don't stay up too long${n ? `, ${n}` : ""}. Goodnight! 🌙`]),
-  }[when];
-  // While reading, no words over the Bible: just a little sun or moon over his head.
-  const ok = document.body.dataset.view === "read" ? buddy.mood(when === "morning" ? "morning" : "night", 5000) : buddy.visit(text, 8000, false);
-  if (ok) store.set("buddyHello", { day: today, said: [...said, when] });
-  return ok;
+  if (said.includes(when) || !buddy.mood(when === "morning" ? "morning" : "night", 5000)) return false;
+  store.set("buddyHello", { day: today, said: [...said, when] });
+  return true;
 }
+// The first time someone lands on Home, he waves and says who he is. Once ever, and never a
+// window in the way: just his bubble, which goes away by itself.
+function buddyMeet() {
+  if (store.get("buddyMet") || setupState() !== "done" || document.body.dataset.view !== "home" || !$("#gate").hidden) return false;
+  if (document.querySelector("dialog[open]") || document.documentElement.classList.contains("touring")) return false;
+  if (!buddy.visit(`Hi! I'm ${buddyName()}, your study buddy. 👋 Tap me to ask anything. You can drag me anywhere you like.`, 11000, false)) return false;
+  store.set("buddyMet", true);
+  return true;
+}
+setInterval(() => { if (!document.hidden && !store.get("buddyMet") && (store.get("show") || {}).buddy !== false) buddyMeet(); }, 2000);
 let buddyVisitAt = Date.now() + 4 * 60e3 + Math.random() * 3 * 60e3;
 const buddyStartedAt = Date.now();
 // How long they've been here this time (only while the app is on screen).
@@ -1918,14 +1916,6 @@ setInterval(() => {
   const today = new Date().toDateString(), log = store.get("buddyVisitLog") || {};
   if (log.day === today && log.n >= 2) return; // quiet by default: at most twice a day
   const { book, chapter } = store.get("last");
-  // Never named yet (set up before he could be): his first visit asks what to call him.
-  if (!store.get("buddyName") && (store.get("setup") || {}).done) {
-    if (buddy.askName(`Hi${store.get("name")?.trim() ? ` ${store.get("name").trim()}` : ""}! 👋 I'm your study buddy, and I don't have a name yet. What would you like to call me?`, (n) => setBuddyName(n))) {
-      store.set("buddyVisitLog", { day: today, n: log.day === today ? log.n + 1 : 1 });
-      buddyVisitAt = Date.now() + 12 * 60e3 + Math.random() * 10 * 60e3;
-    }
-    return;
-  }
   // Near Christmas, Easter or Thanksgiving: would they like the Bible to look like the season?
   const season = seasonOffer();
   if (season) {
@@ -3673,7 +3663,7 @@ const FEATURES = [
   { id: "games", label: "Bible games", hint: "Quiz yourself or play together, on Home and in this menu" },
   { id: "journal", label: "Chapter journal", hint: "Thoughts, prayers and gratitude under each chapter" },
   { id: "diary", label: "Daily life journal", hint: "A dated page for each day, and the keepsake journal book, in Journal" },
-  { id: "buddy", label: "Study buddy", hint: "The little stick-figure friend at the side. Tap him to ask anything. Drag him anywhere along the edge" },
+  { id: "buddy", label: "Study buddy", hint: "The little stick-figure friend at the side. Tap him to ask anything. Drag him anywhere you like" },
   { id: "buddyvisits", label: "Study buddy says hi now and then", hint: "Once in a while he walks over to ask if you're wondering anything. A few times a day at most" },
   { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the Animated look" },
   { id: "vines", label: "Olive branches on the edges", hint: "The branches down both sides" },
@@ -4826,8 +4816,6 @@ function renderHome() {
     ? { title: `Continue ${PATH_BY_ID[active].name}`, sub: `${BOOK_BY_ID[next.book].name} ${next.chapter}${plan && plan.left ? ` · Today: ${plan.label}` : ""}`, go: next }
     : { title: "Pick up where you left off", sub: `${BOOK_BY_ID[last.book].name} ${last.chapter}`, go: last };
   view.innerHTML = `${seaScene(store.get("style"))}
-    <p class="home-hello">${esc(greeting())}</p>
-    <p class="home-sub">How would you like to walk through the Bible today?</p>
     <button class="mybible-go open-bible" id="homeBooks"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Read the Bible</strong><small>Tap here to pick any book and chapter</small></span><svg class="ob-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     ${seasonPrayerHtml()}
     ${news ? newsHtml(news, esc) : ""}

@@ -11,7 +11,7 @@ const OUT = process.argv[2] || `${HERE}quick-guide.pdf`;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // Fresh pictures of the app, in the calm Sage look, which prints well.
-const SEED = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, wordTipSeen: true, name: "Grandma", style: "sage", last: { book: "JHN", chapter: 3 } };
+const SEED = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, buddyMet: true, wordTipSeen: true, name: "Grandma", style: "sage", last: { book: "JHN", chapter: 3 } };
 const PASSAGE = '<p><span class="v" data-number="16">16</span>For God so loved the world, that He gave His only begotten Son, that whoever believes in Him shall not perish, but have eternal life.</p>';
 const site = await serve();
 const browser = await chromium.launch();

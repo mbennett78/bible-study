@@ -178,32 +178,9 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
 `;
   const words = say.querySelector(".bs-words"), acts = say.querySelector(".bs-acts");
   document.body.append(say);
-  // Asking for his name (people who set up the app before he could be named): a big, calm
-  // window near the top of the screen, so the keyboard never covers what they're typing, and
-  // it stays until they answer.
-  const nameDlg = document.createElement("dialog");
-  nameDlg.className = "buddy-name-dialog";
-  nameDlg.setAttribute("aria-label", "Name your study buddy");
-  nameDlg.innerHTML = `<form class="bnd-form"><span class="bnd-face" aria-hidden="true">${BUDDY_SVG}</span><p class="bnd-q"></p>
-    <label class="bnd-label">My name will be<input type="text" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="Buddy"></label>
-    <div class="bnd-acts"><button type="submit" class="bnd-save">That's your name!</button><button type="button" class="bnd-later">Maybe later</button></div></form>`;
-  document.body.append(nameDlg);
-  const nameInput = nameDlg.querySelector("input");
-  let onName = null;
-  nameDlg.querySelector("form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const v = nameInput.value.trim().slice(0, 16) || "Buddy";
-    nameInput.blur(); nameDlg.close();
-    onName?.(v); onName = null;
-    setTimeout(() => { visit(`I love it! I'm ${v} now. 😊 Tap me any time you want to talk.`, 5000, false); setTimeout(() => play("excited", 1400), 1000); }, 350);
-  });
-  nameDlg.querySelector(".bnd-later").addEventListener("click", () => {
-    nameInput.blur(); nameDlg.close(); onName = null;
-    setTimeout(() => visit("Okie! You can name me any time in Settings. 😊", 4000, false), 350);
-  });
-
-  // Where he stands: which edge, and how far down (0 = top of the free space, 1 = bottom).
-  // Until someone moves him, he takes the side the app suggests (away from the corner friend).
+  // Where he stands. Until someone moves him: the side the app suggests (away from the corner
+  // friend), and how far down (0 = top of the free space, 1 = bottom). Once they've dragged him,
+  // he floats exactly where they put him: { side: "free", x, y }, each 0 to 1 of the free space.
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(SPOT_KEY)); } catch { /* first time */ }
   let spot = saved || { side: defaultSide(), y: 1 };
@@ -233,25 +210,53 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
       el.style.top = `${b.rail.top + clamp(spot.y, 0, 1) * span}px`;
       el.style.left = `${Math.max(2, (b.rail.right - el.offsetWidth) / 2)}px`;
       el.style.right = "";
+    } else if (side === "free") {
+      el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
+      el.style.left = `${b.left + clamp(spot.x, 0, 1) * (innerWidth - b.left - el.offsetWidth)}px`;
+      el.style.right = "";
     } else {
       el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
       el.style.left = side === "left" ? `${b.left + 4}px` : "";
       el.style.right = side === "right" ? "4px" : "";
     }
     el.classList.toggle("in-rail", side === "rail");
-    el.classList.toggle("on-right", side === "right");
-    document.body.classList.toggle("buddy-right", !el.hidden && spot.side === "right");
-    document.body.classList.toggle("buddy-left", !el.hidden && spot.side === "left");
+    el.classList.toggle("on-right", side === "right" || (side === "free" && spot.x > 0.5));
     placeSay();
   }
   function placeSay() {
     if (say.hidden) return;
     const r = el.getBoundingClientRect();
-    say.style.top = `${Math.max(8, r.top - say.offsetHeight + 10)}px`;
+    // Above him; under him when he's been put near the top. Always whole on the screen.
+    const above = r.top - say.offsetHeight + 10, below = above < 8, room = innerWidth - say.offsetWidth - 8;
+    say.style.top = `${below ? r.bottom + 6 : above}px`;
     const right = el.classList.contains("on-right");
-    say.style.left = !right ? `${Math.max(6, r.right - 6)}px` : "";
-    say.style.right = right ? `${Math.max(6, innerWidth - r.left - 6)}px` : "";
+    say.style.left = !right ? `${clamp(r.right - 6, 6, Math.max(6, room))}px` : "";
+    say.style.right = right ? `${clamp(innerWidth - r.left - 6, 6, Math.max(6, room))}px` : "";
     say.classList.toggle("on-right", right);
+    say.classList.toggle("below", below);
+  }
+  // On a phone he rests over the page's edge. Until someone picks a place for him, he steps up
+  // or down when he'd be sitting on a small button or on a button's words.
+  function stepAside(fresh = false) {
+    if (fresh && !saved && !drag) { wanderY = null; place(); } // a new screen: start from the bottom corner
+    if (fresh && !say.hidden && document.body.dataset.view === "read") { clearTimeout(visitTimer); holdUntil = 0; goBack(); }
+    if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail) return;
+    const b = bounds(), w = el.offsetWidth, h = el.offsetHeight, x = el.classList.contains("on-right") ? innerWidth - w - 4 : b.left + 4;
+    const spots = [];
+    for (const t of document.querySelectorAll(".view:not([hidden]) :is(button, a[href], input, select, summary)")) {
+      const r = t.getBoundingClientRect();
+      if (!r.width || r.bottom < b.top || r.top > b.bottom) continue;
+      if (r.width < innerWidth / 2 || t.matches("input, select")) { spots.push([r, 1]); continue; }
+      spots.push([r, 0.2]); // the empty part of a wide button matters less than its words
+      const range = document.createRange(), walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) if (walk.currentNode.data.trim().length > 1) { range.selectNodeContents(walk.currentNode); for (const q of range.getClientRects()) spots.push([q, 1]); }
+    }
+    const covered = (y) => { const top = b.top + y * (b.bottom - b.top - h); return spots.reduce((n, [r, much]) => n + much * Math.max(0, Math.min(r.right, x + w) - Math.max(r.left, x)) * Math.max(0, Math.min(r.bottom, top + h) - Math.max(r.top, top)), 0); };
+    // As low as he can be with next to nothing under him; if there's no such place, the clearest one.
+    const fine = w * h * 0.02;
+    let best = wanderY ?? 1, least = covered(best);
+    if (least > fine) for (let y = 1; y >= 0 && least > fine; y -= 0.04) { const c = covered(y); if (c < least) { least = c; best = y; } }
+    if (best !== (wanderY ?? 1)) { wanderY = best; place(); }
   }
 
   // He stands while he's busy (chatting, visiting, cheering), then sits back down.
@@ -274,10 +279,11 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     setTimeout(() => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }, wait);
   };
 
-  // Drag him along the edges; a tap (no real movement) opens the chat.
+  // Drag him anywhere; a tap (no real movement) opens the chat.
   let drag = null;
   el.addEventListener("pointerdown", (e) => {
-    drag = { x: e.clientX, y: e.clientY, top: el.getBoundingClientRect().top, moved: false };
+    const r = el.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, top: r.top, left: r.left, moved: false };
     el.setPointerCapture(e.pointerId);
   });
   el.addEventListener("pointermove", (e) => {
@@ -287,19 +293,21 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     el.classList.add("dragging");
     const b = bounds();
     el.style.top = `${clamp(drag.top + e.clientY - drag.y, b.rail ? 0 : b.top, (b.rail ? innerHeight : b.bottom) - el.offsetHeight)}px`;
-    el.style.left = `${clamp(e.clientX - el.offsetWidth / 2, 0, innerWidth - el.offsetWidth)}px`;
+    el.style.left = `${clamp(drag.left + e.clientX - drag.x, 0, innerWidth - el.offsetWidth)}px`;
     el.style.right = "";
   });
   const drop = (e) => {
     if (!drag) return;
-    const was = drag; drag = null;
+    const was = drag, r = el.getBoundingClientRect(); drag = null;
     el.classList.remove("dragging");
     if (!was.moved) { if (e.type === "pointerup") tapped(); return; }
-    const b = bounds(), r = el.getBoundingClientRect();
-    const mid = r.left + r.width / 2;
-    spot = b.rail && mid < b.rail.right + 20
-      ? { side: "rail", y: clamp((r.top - b.rail.top) / Math.max(1, b.rail.bottom - b.rail.top - r.height), 0, 1) }
-      : { side: mid < (b.left + innerWidth) / 2 ? "left" : "right", y: clamp((r.top - b.top) / Math.max(1, b.bottom - b.top - r.height), 0, 1) };
+    const b = bounds(), part = (at, from, to) => clamp((at - from) / Math.max(1, to - from), 0, 1);
+    // Dropped on the iPad's side menu, he rests there again; anywhere else, he stays put.
+    if (b.rail && r.left + r.width / 2 < b.rail.right) spot = { side: "rail", y: part(r.top, b.rail.top, b.rail.bottom - el.offsetHeight) };
+    else {
+      el.classList.remove("in-rail"); // his size out here, not his size in the menu
+      spot = { side: "free", x: part(r.left, b.left, innerWidth - el.offsetWidth), y: part(r.top, b.top, b.bottom - el.offsetHeight) };
+    }
     saved = spot;
     try { localStorage.setItem(SPOT_KEY, JSON.stringify(spot)); } catch { /* not saved */ }
     place();
@@ -360,18 +368,6 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     sitSoon(4000);
   }
   const goBack = () => { say.hidden = true; el.classList.add("walking"); el.classList.remove("visiting"); setTimeout(endVisit, 900); };
-  // A visit where he asks what they'd like to call him; onPicked(name) saves it.
-  function askName(text, onPicked) {
-    if (el.hidden || drag || !say.hidden || document.querySelector("dialog[open]")) return false;
-    rouse();
-    nameDlg.querySelector(".bnd-q").textContent = text;
-    nameInput.value = "Buddy";
-    onName = onPicked;
-    nameDlg.showModal();
-    play("waving", 1600);
-    setTimeout(() => { nameInput.focus(); nameInput.select(); }, 120);
-    return true;
-  }
   // A friendly question with his own two answers, like "Have you gotten outside today?"
   // yes/no: { label, line (what he says back), go (optional, runs after) }.
   function ask(text, yes, no) {
@@ -400,6 +396,7 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     hold(ms + 1500);
     setTimeout(() => {
       el.classList.remove("walking");
+      if (document.body.dataset.view === "read") { clearTimeout(visitTimer); holdUntil = 0; goBack(); return; } // they went to the Bible: not a word
       play("waving", 1200);
       speak(text, ask);
     }, 900);
@@ -762,14 +759,18 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   // While someone scrolls through the reading he sits and fades a little, so he never
   // distracts from the words. He's still there to tap.
   const tuck = (on) => { el.classList.toggle("tucked", on); if (on && !keepStanding) el.classList.add("sitting"); };
+  let restTimer = 0;
   addEventListener("scroll", () => {
+    clearTimeout(restTimer);
+    // Done scrolling: he's himself again (on the Bible text he stays faded).
+    restTimer = setTimeout(() => { if (document.body.dataset.view !== "read") { tuck(false); stepAside(); } }, 900);
     if (!say.hidden && Date.now() - sayShownAt > 1500) { clearTimeout(visitTimer); goBack(); }
     if (!drag && Date.now() > holdUntil) tuck(true);
   }, { passive: true });
   // Someone starts typing somewhere: his bubble gets out of the way at once.
   document.addEventListener("focusin", (e) => {
     const t = e.target;
-    if (say.hidden || say.contains(t) || nameDlg.contains(t) || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (say.hidden || say.contains(t) || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     clearTimeout(visitTimer); goBack();
   });
   requestAnimationFrame(place);
@@ -777,9 +778,9 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   return {
     el,
     place,
+    stepAside,
     show(on) { el.hidden = !on; if (!on) endVisit(); place(); },
     visit,
-    askName,
     invite,
     ask,
     mood,

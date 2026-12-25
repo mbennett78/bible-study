@@ -28,7 +28,7 @@ try {
   ({ ctx, page, errors } = await open({ name: "Mel", apiBibleKey: "k", nasbBibleId: "x", setup: { done: false, skipped: false, look: true } }));
   await page.waitForTimeout(1500);
   check("coming back mid-setup doesn't jump into setup", !(await page.$eval("#setup", (d) => d.open)));
-  check("Home stays, with the greeting", /Mel/.test(await page.textContent("#homeView .home-hello")));
+  check("Home stays", Boolean(await page.$("#homeView #homeBooks")));
   check("a card offers Continue to setup or keep reading", /Continue to setup/.test(await page.textContent("#homeSetup")) && /keep reading/.test(await page.textContent("#homeSetup")));
   await page.click("#homeSetupGo"); await page.waitForTimeout(300);
   check("tapping it opens setup at the next unfinished step", await page.$eval("#setup", (d) => d.open) && !(await page.$("#setupName")));
