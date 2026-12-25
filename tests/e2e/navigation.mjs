@@ -60,8 +60,8 @@ try {
   await page.evaluate(() => [...document.querySelectorAll("#setupCard [data-s-open]")].find((b) => /Look|Appearance/.test(b.textContent)).click()); await page.waitForTimeout(400);
   check("setup's look step can be opened again from Settings", await page.$eval("#setup", (d) => d.open) && Boolean(await page.$("#setupLook")));
   check("the page behind setup is hidden, so nothing shows through", await page.$eval("main, #app, body > :not(dialog)", (el) => getComputedStyle(el).visibility === "hidden"));
-  await page.selectOption("#setupLook", "easter"); await page.waitForTimeout(300);
-  check("the setup drop-down shows the chosen look too", /empty tomb/.test(await page.textContent("#setup .look-preview")));
+  await page.click("#setupLook [data-look=easter]"); await page.waitForTimeout(300);
+  check("setup shows the chosen look's picture too", /empty tomb/.test(await page.textContent("#setup .look-preview")));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
 } catch (e) { stopped = e; } finally {
