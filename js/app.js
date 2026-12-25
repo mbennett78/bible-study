@@ -69,6 +69,9 @@ function applyButtonColor() {
   root.style.setProperty("--accent", c);
   root.style.setProperty("--accent-soft", `color-mix(in srgb, ${c} 12%, #fffdf8)`);
 }
+// The look whose colors are on the page right now. The pictures at the top of each page use this,
+// so they can never show one look's picture with another look's colors.
+const shownLook = () => document.documentElement.dataset.style || "sage";
 function applyAppearance() {
   const theme = store.get("theme");
   if (theme === "auto") delete document.documentElement.dataset.theme;
@@ -1030,7 +1033,7 @@ function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
-    view.innerHTML = `${headerScene(store.get("style"))}<h1>Choose your study path</h1>
+    view.innerHTML = `${headerScene(shownLook())}<h1>Choose your study path</h1>
       <p class="muted">Each path takes you through the whole Bible, all 66 books and 1,189 chapters, in a different order. You can switch any time, and each path keeps its own progress.</p>
       ${myBibleCardHtml()}${pathCardsHtml()}${archiveHtml()}`;
     wireMyBibleCard();
@@ -1052,7 +1055,7 @@ function renderPath() {
     const d = store.pathReadCount(id), t = pathChapters(id).length;
     return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
-  view.innerHTML = `${headerScene(store.get("style"))}${switcher}${myBibleCardHtml()}<div class="path-head" data-study="${active}">
+  view.innerHTML = `${headerScene(shownLook())}${switcher}${myBibleCardHtml()}<div class="path-head" data-study="${active}">
       <p class="muted small-print">Your study path</p>
       <h1>${esc(p.name)}</h1>
       <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
@@ -1222,7 +1225,7 @@ function showArchive(id) {
   const journals = store.allJournal().filter((j) => inRange(j.updated)).length;
   const rounds = store.get("trivia").sessions.filter((t) => inRange(t.at));
   const view = $("#pathView");
-  view.innerHTML = `${headerScene(store.get("style"))}
+  view.innerHTML = `${headerScene(shownLook())}
     <button class="quiet-link" id="archiveBack">‹ Back to my path</button>
     <h1>${esc(p.name)} path</h1>
     <p class="readonly-note">A past walk from ${fmtDate(a.started)} to ${fmtDate(a.ended)}: ${Object.keys(a.reads).length} of ${list.length} chapters read${journals ? `, ${journals} journal entr${journals === 1 ? "y" : "ies"} written` : ""}${rounds.length ? `, ${rounds.length} trivia round${rounds.length === 1 ? "" : "s"} played` : ""}. Tap any chapter to read it again.</p>
@@ -3322,9 +3325,9 @@ function updateMascot() {
   if (store.get("last")) renderPassageArt(store.get("last").book, store.get("last").chapter);
   $("#friendSlot").innerHTML = friend(friendWhich);
   $("#flourish").innerHTML = isStill() || THEME_LOOKS.includes(store.get("style")) ? classicFlourish() : fishFlourish();
-  $("#studyScene").innerHTML = headerScene(store.get("style"));
+  $("#studyScene").innerHTML = headerScene(shownLook());
   $("#vines").innerHTML = edgeVines();
-  document.querySelectorAll(".art-slot").forEach((el) => { el.innerHTML = el.dataset.art === "scene" ? headerScene(store.get("style")) : fishStrip(store.get("style")); });
+  document.querySelectorAll(".art-slot").forEach((el) => { el.innerHTML = el.dataset.art === "scene" ? headerScene(shownLook()) : fishStrip(store.get("style")); });
   if (!$("#view-home").hidden) renderHome();
 }
 // The lamb and donkey only talk when tapped, or to answer something just tapped (like "nothing to print yet").
@@ -4987,7 +4990,7 @@ function wirePathCards(root) {
 // the journal, notes and "where I left off" are all one tap away in the menu.
 function renderHome() {
   const view = $("#homeView");
-  view.innerHTML = `${headerScene(store.get("style"))}
+  view.innerHTML = `${headerScene(shownLook())}
     <button class="mybible-go open-bible" id="homeBooks"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Read the Bible</strong><small>Tap here to pick any book and chapter</small></span><svg class="ob-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     ${seasonPrayerHtml()}
     ${setupState() === "started" ? `<div class="card setup-resume" id="homeSetup"><h2>Finish setting up</h2>
@@ -5279,6 +5282,7 @@ async function backupNow() {
 // Show what just arrived from another device, without interrupting anything.
 function afterSync() {
   try {
+    if ((document.documentElement.dataset.style || "sage") !== store.get("style")) applyAppearance(); // a look picked on another device
     // Read further on another device: have that chapter ready, unless they're reading here now.
     const place = store.get("place"), here = store.get("last");
     if (place && $("#view-read").hidden && !reader.playing && (place.book !== here.book || place.chapter !== here.chapter)) { keepOldTab(place); openChapter(place.book, place.chapter, { scroll: false }); }
@@ -5854,7 +5858,7 @@ if (authEnabled) {
   // Signed out while the app is open (on this device, or the sign-in was ended): sign in again.
   onSignedOut(() => { if ($("#gate").hidden) location.reload(); });
   // A shared tablet: keep each person's reading and journal apart.
-  store.switchPerson(signedInUser.id);
+  if (store.switchPerson(signedInUser.id)) applyAppearance(); // and their own look
   // Already has their own password (set on another device, or signed in with it)? Don't ask again.
   if (signedInUser.user_metadata?.own_password && !signedInUser.user_metadata?.temp_password && !flag(RESET_KEY)) { flag(STARTER_KEY, false); setupSet({ password: true }); }
   // The organizer gave them a temporary password: they choose their own first.

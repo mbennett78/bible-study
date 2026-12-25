@@ -77,7 +77,7 @@ const ann = () => [{ id: "ann", email: "ann@example.com", password: "grace-2026"
 
 let stopped = null;
 try {
-  for (const [size, viewport, more] of SIZES) {
+  await Promise.all(SIZES.map(async ([size, viewport, more]) => { // all sizes at once
     const { ctx, page } = await signInPage(browser, site.url, fakeSupabase(ann()), { seed: { ...base, ...more }, viewport });
     await ctx.route(/api\.bible|api\.esv\.org/, (r) => r.fulfill({ json: { data: { content: TEXT } } }));
     await page.goto(site.url); await page.waitForTimeout(500);
@@ -110,7 +110,7 @@ try {
     }
     check(`${size}: no page errors`, !page.errors.length, page.errors.join("; "));
     await ctx.close();
-  }
+  }));
   if (!ONLY) {
     // The small ones, on a small phone: Buddy's bubble, the note that follows along, an invite, Merry Christmas, and quizzes in progress.
     const viewport = { width: 320, height: 568 };
