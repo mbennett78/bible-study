@@ -4357,3 +4357,48 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 .invite-toast > .dlg-x { position: static; float: right; margin: -4px -6px 4px 8px; }
 @media (max-width: 360px) { .chat-sheet-head small { display: none; } }
 @media (max-width: 400px), (max-height: 480px) { .word-sheet .ws-head h2 { font-size: 1.4rem; } .picker-head { column-gap: 8px; } }
+
+/* ---------- Split screen: the Bible text with verse-by-verse notes below or beside it ---------- */
+.split-mark { display: inline-block; width: 1.05em; height: .95em; vertical-align: -.1em; border: 2px solid currentColor; border-radius: 4px; background: linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; }
+.split-pane { position: fixed; z-index: 5; display: flex; flex-direction: column; background: var(--surface); color: var(--text); font-family: var(--sans); box-shadow: 0 -4px 18px rgb(0 0 0 / .16);
+  left: var(--split-left, 0); right: 0; bottom: var(--tabbar-total); height: var(--split); transition: bottom .28s ease; }
+.split-pane[hidden], body:not([data-view="read"]) .split-pane { display: none; }
+body.bars-away .split-pane { bottom: 0; }
+.split-pane.is-closing { opacity: .5; }
+/* The bar: slim to look at, wide enough for a finger. */
+.sp-bar { position: absolute; z-index: 2; top: -14px; left: 0; right: 0; height: 28px; display: grid; place-items: center; cursor: row-resize; touch-action: none; }
+.sp-bar::before { content: ""; position: absolute; inset: 12px 0; background: var(--box, var(--accent)); }
+.sp-bar span { position: relative; width: 56px; height: 14px; border-radius: 999px; background: var(--box, var(--accent)); border: 2px solid var(--surface); }
+.sp-bar:focus-visible { outline: 3px solid var(--text); outline-offset: -8px; }
+.sp-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 8px 4px 16px; }
+.sp-title { flex: 1; min-width: 0; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
+.sp-follow { flex: none; min-height: 44px; padding: 4px 14px; border: 0; border-radius: 999px; background: var(--accent); color: var(--surface); font: inherit; font-size: .92rem; font-weight: 700; }
+.sp-follow[hidden] { display: none; }
+.sp-x.sp-x { width: 44px; height: 44px; }
+.sp-body { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 14px calc(24px + env(safe-area-inset-bottom)); }
+.sp-note { padding: 8px 12px 10px; margin: 0 0 6px; border-radius: 12px; border-left: 4px solid transparent; }
+.sp-note.is-now { border-left-color: #3f8f8a; background: color-mix(in srgb, #3f8f8a 10%, var(--surface)); }
+.sp-note h3 { margin: 0 0 4px; font-size: 1.06rem; line-height: 1.35; }
+.sp-ref { min-height: 36px; margin-right: 4px; padding: 2px 12px; border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: .95rem; font-weight: 700; }
+.sp-body p { margin: 0 0 8px; font-size: max(1.02rem, calc(var(--reading-size) * .88)); line-height: 1.55; }
+.sp-body summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; cursor: pointer; }
+.sp-body summary::before { content: "▸"; margin-right: 8px; }
+.sp-body details[open] > summary::before { content: "▾"; }
+.sp-sources { margin: 14px 12px 0; border-top: 1px solid var(--line); }
+/* The page around it: only the Bible words, with room to scroll the last verse clear of the notes. */
+body.split-on .pull-tabs, body.split-on #pullTab, body.split-on #marginBtn { display: none; }
+body.split-on #view-read#view-read:not([hidden]) { display: block; padding-right: 0; }
+body.split-on[data-view="read"]:not(.split-side) main { padding-bottom: calc(var(--split) + 24px); }
+body.split-side .split-pane { left: auto; top: var(--split-top); height: auto; width: var(--split); padding-right: env(safe-area-inset-right); transition: none; box-shadow: -4px 0 18px rgb(0 0 0 / .14); }
+body.split-side.bars-away .split-pane { top: 0; }
+body.split-side .sp-bar { top: 0; bottom: 0; left: -14px; right: auto; width: 28px; height: auto; cursor: col-resize; }
+body.split-side .sp-bar::before { inset: 0 12px; }
+body.split-side .sp-bar span { width: 14px; height: 56px; }
+body.split-side[data-view="read"] main { max-width: none; margin-right: var(--split); padding-right: 28px; }
+/* The My Bible list steps aside for the notes, and comes back when they close. */
+@media (min-width: 1000px) { body.split-on[data-view="read"] .margin { display: none; } body.split-on[data-view="read"] .topbar { margin-right: 0; } body.split-on[data-view="read"]:not(.split-side) main { margin-right: auto; } }
+/* Phones: Buddy would sit on top of the words, so he waits until the notes are closed. */
+@media not ((min-width: 700px) and (min-height: 500px)) { body.split-on[data-view="read"] :is(.buddy, .buddy-say) { display: none; } }
+@media (max-width: 480px) { .read-mode button { padding: 4px 2px; font-size: .9rem; white-space: nowrap; } .split-mark, .rm-pic { display: none; } }
+@media (prefers-reduced-motion: reduce) { .split-pane { transition: none; } }
+@media print { .split-pane { display: none !important; } }

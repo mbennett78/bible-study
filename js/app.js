@@ -17,6 +17,8 @@ import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
 import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
 import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
 import { notesFor, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
+import { createSplit, splitContent } from "./split.js";
+import { OLD_BOOKS, VERSE_NOTES } from "./verse-notes.js";
 import { eraFor, regionOf, TRIBES, tribeName } from "./history.js";
 import { glossFor, stem } from "./glossary.js";
 import { INTROS } from "./intros.js";
@@ -314,11 +316,12 @@ async function openChapter(book, chapter, { scroll = true } = {}) {
   store.set("last", { book, chapter });
   placeOpened(book, chapter);
   tabFollows(book, chapter);
+  split.render();
   // This book's chapter notes load the first time; show them as soon as they arrive.
   if (!bookNotesReady(book)) loadBookNotes(book).then(() => {
     const here = store.get("last");
     if (here.book !== book || !bookNotesReady(book)) return;
-    renderNotes(here.book, here.chapter); renderBookIntro(here.book, here.chapter); updateFollow();
+    renderNotes(here.book, here.chapter); renderBookIntro(here.book, here.chapter); updateFollow(); split.render();
   });
   const version = store.get("version");
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
@@ -390,6 +393,7 @@ async function openChapter(book, chapter, { scroll = true } = {}) {
     applyVerseMarks(book, chapter);
     restorePlace();
     followKey = ""; setTimeout(updateFollow, 60);
+    split.render(); // the text is in place now, so the notes can find the verse
     markStudyWords(readerEl, book, chapter, token);
     // Save the next two chapters (on their path, if they're following one) for reading with no signal.
     if (!result.offline) setTimeout(() => {
@@ -464,17 +468,43 @@ function toggleRead() {
   if (on) celebrate(store.readCount(book) === BOOK_BY_ID[book].chapters ? "big" : "small");
 }
 $("#markRead").addEventListener("click", toggleRead);
-// Two ways to read: "Just the Bible" (the words, read-aloud and Mark read, nothing else) or
-// "Study Bible" (study notes, the book introduction, pictures, trivia, journal and helper).
+// Three ways to read: "Bible only" (the words, read-aloud and Mark read, nothing else),
+// "Study Bible" (study notes, the book introduction, pictures, trivia, journal and helper), or
+// "Split screen" (the words, with verse-by-verse notes beside or below them; see split.js).
 function syncStudyWords() { document.body.classList.toggle("no-study-words", store.get("studyWords") === false || store.get("wordTap") === false); }
 syncStudyWords();
 function setReadMode(mode) {
   store.set("readMode", mode);
-  document.body.classList.toggle("plain-reading", mode === "plain");
+  document.body.classList.toggle("plain-reading", mode !== "study");
   document.querySelectorAll("[data-readmode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
 }
-document.querySelectorAll("[data-readmode]").forEach((b) => b.addEventListener("click", () => setReadMode(b.dataset.readmode)));
-setReadMode(store.get("readMode") === "plain" ? "plain" : "study");
+let beforeSplit = "study"; // where ✕ goes back to
+const split = createSplit({
+  reader: () => $("#reader"),
+  top: () => $(".topbar").getBoundingClientRect().bottom,
+  left: () => (railMode() ? $(".tabbar").getBoundingClientRect().right : 0),
+  size: (v) => { if (v) store.set("splitSize", v); return store.get("splitSize"); },
+  onClose: () => pickReadMode(beforeSplit),
+  content: () => {
+    const { book, chapter } = store.get("last"), full = VERSE_NOTES[`${book}.${chapter}`];
+    if (!full && !bookNotesReady(book)) return null;
+    return splitContent({ title: `Notes on ${refName({ book, chapter })}`, chapter, full, books: OLD_BOOKS, usual: notesFor(book, chapter)?.sections?.find((x) => x.id === "verses")?.items });
+  },
+});
+function pickReadMode(mode) {
+  const was = store.get("readMode");
+  if (mode === was) return;
+  if (mode === "split") {
+    beforeSplit = was === "plain" ? "plain" : "study";
+    setRefDrawer(false);
+    if (!$("#margin").hidden && window.innerWidth < 1000) setMargin(false); // beside the text, it comes back with ✕
+  }
+  keepingVerse(() => { setReadMode(mode); split.setOpen(mode === "split"); });
+  updateFollow();
+}
+document.querySelectorAll("[data-readmode]").forEach((b) => b.addEventListener("click", () => pickReadMode(b.dataset.readmode)));
+setReadMode(["plain", "split"].includes(store.get("readMode")) ? store.get("readMode") : "study");
+split.setOpen(store.get("readMode") === "split");
 
 /* ---------- Favorites & visit history ---------- */
 const fmtDate = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
@@ -739,7 +769,7 @@ follow.setAttribute("role", "region"); follow.setAttribute("aria-label", "Study 
 let followKey = "", followOpen = false;
 function updateFollow() {
   const view = $("#view-read");
-  if (!view || view.hidden || !$("#reader")) { follow.hidden = true; return; }
+  if (!view || view.hidden || !$("#reader") || split.isOpen()) { follow.hidden = true; return; }
   if (!follow.isConnected) $("#reader").after(follow);
   const { book, chapter } = store.get("last");
   const notes = notesFor(book, chapter);
