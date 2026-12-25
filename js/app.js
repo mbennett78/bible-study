@@ -3850,11 +3850,13 @@ function renderSetup() {
     wireBirthday("setupBday", () => { $("#userBirthday").innerHTML = birthdayPicker("setBday"); wireBirthday("setBday"); });
   } else if (step.id === "look") {
     body.innerHTML = `<h2 class="setup-h">How should it look?</h2>
-      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? "Nativity is on for Christmas week. After that, yours changes to Classic 1. Pick another now if you like, and it stays." : "Classic 1 is chosen for you. Pick another if you like."} You can change it any time in Settings, under Bible Appearance.</p>
-      <div class="look-grid">${lookPickerHtml("setupLook")}</div>
-      <p class="muted small-print" style="margin-top:14px">Pictures</p>${chips(GRAPHICS, store.get("graphics") || "full", "data-s-gfx")}
+      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? "Nativity is on for Christmas week. After that, yours changes to Classic 1. Pick another now if you like, and it stays." : store.get("lookPicked") ? "Your pick is saved." : "Classic 1 is chosen for you. Pick another if you like."} You can change it any time in Settings, under Bible Appearance.</p>
+      <h3 class="look-group">Look</h3>
+      <p class="look-count"><strong>Tap the look you like.</strong> There are ${LOOKS.length}, so scroll down to see them all.</p>
+      <div class="look-grid" id="setupLook">${lookTilesHtml()}</div>
+      <h3 class="look-group">Moving pictures</h3>${chips(GRAPHICS, store.get("graphics") || "full", "data-s-gfx")}
       <p class="muted small-print">${esc(GRAPHICS.find(([v]) => v === (store.get("graphics") || "full"))[2])}</p>`;
-    wireLookPicker(body, "setupLook", () => { setupSet({ look: true }); renderSetup(); });
+    wireLookTiles(body, () => { setupSet({ look: true }); renderSetup(); });
     body.querySelectorAll("[data-s-gfx]").forEach((b) => b.addEventListener("click", () => { store.set("graphics", b.dataset.sGfx); applyAppearance(); setupSet({ look: true }); renderSetup(); }));
   } else if (step.id === "key") {
     const has = Boolean(store.get("apiBibleKey"));
@@ -3974,15 +3976,24 @@ const LOOKS = [
   ["masculine", "Animated", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
   ["animated", "For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
+// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): A to Z, then the
+// seasonal ones together at the end, A to Z too. Classic 1, first in LOOKS, is the fallback.
+const SEASONAL = ["seasons", "nativity", "easter", "fall", "christmas"];
+const byName = (a, b) => a[1].localeCompare(b[1], "en", { numeric: true });
+const LOOK_GROUPS = [
+  ["All year", LOOKS.filter(([v]) => !SEASONAL.includes(v)).sort(byName)],
+  ["Seasonal", LOOKS.filter(([v]) => SEASONAL.includes(v)).sort(byName)],
+];
+const lookOptions = (cur) => LOOK_GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([v, l]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
 // Calm looks: no cartoons and no confetti, and motion only with Lively pictures (birds, breeze, candles). Nativity and Christmas follow the Pictures setting,
 // so their star twinkles with Lively pictures and stays put with Still pictures.
 function isStill(style = store.get("style")) { return ["classic", "classic2", "classic3", "classic4", "golden", "summit", "chapel", "lighthouse", "seasons", "sage", "easter", "fall"].includes(style); }
 // A drop-down of looks with a live picture of the chosen one right beside it, so people can
-// see what they're picking (used in first-time setup and in Settings).
+// see what they're picking (used in Settings).
 function lookPickerHtml(id) {
   const cur = store.get("style");
   const [, , d, sw] = LOOKS.find(([v]) => v === cur) || LOOKS[0];
-  return `<label class="field look-pick">Look<select id="${id}">${LOOKS.map(([v, l]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+  return `<label class="field look-pick">Look<select id="${id}">${lookOptions(cur)}</select></label>
     <div class="look-preview" aria-live="polite">${seaScene(cur)}<p><span class="look-sw" aria-hidden="true">${sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span>${esc(d)}</p></div>`;
 }
 function wireLookPicker(host, id, after) {
@@ -3992,6 +4003,22 @@ function wireLookPicker(host, id, after) {
     after();
     if (keep) document.getElementById(id)?.focus();
   });
+}
+// First-time setup shows every look at once as a button, so nobody has to find a closed list.
+function lookTilesHtml() {
+  const cur = store.get("style");
+  const [, name, d] = LOOKS.find(([v]) => v === cur) || LOOKS[0];
+  return `<div class="look-preview" aria-live="polite">${seaScene(cur)}<p><span><strong>${esc(name)}.</strong> ${esc(d)}</span></p></div>
+    ${LOOK_GROUPS.map(([g, list]) => `<h3 class="look-group">${g}</h3><div class="look-tiles" role="group" aria-label="${g} looks">${list.map(([v, l, , sw]) => `<button class="look-opt" data-look="${v}" aria-pressed="${cur === v}"><span class="look-sw" aria-hidden="true">${sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span><strong>${esc(l)}</strong></button>`).join("")}</div>`).join("")}`;
+}
+function wireLookTiles(host, after) {
+  host.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => {
+    const dlg = host.closest("dialog"), at = dlg.scrollTop, was = b.getBoundingClientRect().top;
+    setStyle(b.dataset.look); after();
+    // The page is drawn again: keep the button under the finger where it was.
+    const now = document.querySelector(`#setupBody [data-look="${b.dataset.look}"]`);
+    now.focus({ preventScroll: true }); dlg.scrollTop = at; dlg.scrollTop += now.getBoundingClientRect().top - was;
+  }));
 }
 function renderLookCard() {
   const grid = $("#lookGrid");
@@ -5982,7 +6009,7 @@ function inviteWelcome() {
 function wireShareKey() {
   $("#keyHelpSteps").innerHTML = keyGuideHtml(true);
   // Every look can be picked for them, in the same order as Bible Appearance.
-  $("#shareLook").innerHTML = `<option value="">Let them choose</option>${LOOKS.map(([v, name]) => `<option value="${v}">${esc(name)}</option>`).join("")}`;
+  $("#shareLook").innerHTML = `<option value="">Let them choose</option>${lookOptions("")}`;
   $("#shareKeyBtn").addEventListener("click", async () => {
     const out = $("#shareKeyOut");
     const to = $("#shareName").value.trim();
