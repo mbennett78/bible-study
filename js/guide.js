@@ -53,6 +53,7 @@ export const GUIDE = [
     "📷 Photo opens your photo library or camera. You can also paste a picture or words from another app.",
     "Not sure what to write? Tap 💭 Need an idea? for a gentle prompt. On a date you wrote something in an earlier year, \"On this day\" shows it at the top.",
     "Tap 📋 Use a guide for SOAP (Scripture, Observation, Application, Prayer) or ACTS prayer headings to write under. 🔍 Search my journal finds any old entry.",
+    "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it, print it or delete it. Deleted something by mistake? Tap Undo.",
     "Your words save as you type, even without a signal.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
     "Want privacy? Set a journal passcode in Settings, under You and your account. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
