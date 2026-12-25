@@ -4657,7 +4657,11 @@ let drawerFrom = 0;
 function setRefDrawer(out) {
   if (out !== refDrawer.hidden) return;
   if (out) {
-    if (!$("#margin").hidden) setMargin(false);
+    if (!$("#margin").hidden) {
+      keepingVerse(() => setMargin(false));
+      // iPad sideways: putting the book list away makes room for it beside the text.
+      if (checkRefSide()) { foldRef(false); return; }
+    }
     setBarsAway(false);
     drawerFrom = window.scrollY;
     refDrawer.append($("#studyNotes"));
@@ -4670,12 +4674,14 @@ function setRefDrawer(out) {
 refDrawer.addEventListener("click", (e) => { if (e.target.closest("[data-verse], [data-go]")) setRefDrawer(false); }, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setRefDrawer(false); });
 // Is there room beside the text? (The page's own width decides, as in styles.css.)
-new ResizeObserver(() => {
-  if ($("#view-read").hidden) return;
+function checkRefSide() {
+  if ($("#view-read").hidden) return false;
   const side = getComputedStyle($("#view-read")).display === "grid";
   document.body.classList.toggle("ref-side", side);
   if (side) setRefDrawer(false);
-}).observe($("#view-read"));
+  return side;
+}
+new ResizeObserver(checkRefSide).observe($("#view-read"));
 function syncRefFold() {
   const folded = Boolean(store.get("refFolded"));
   document.body.classList.toggle("ref-folded", folded);

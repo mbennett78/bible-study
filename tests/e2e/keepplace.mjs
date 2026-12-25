@@ -104,6 +104,11 @@ try {
       check(`${label}: it pulls out with what's done, started and not yet`, await page.isVisible(".margin-key") && await page.isVisible('.margin-book[data-b="GEN"]'));
       check(`${label}: and the verse stays put`, Math.abs(await top() - at) <= 1, `${at} to ${await top()}`);
       await shot("6-books-out");
+      if (label === "iPad sideways") { // only room for one: the resources take the book list's place
+        await page.click("#refEdge"); await page.waitForTimeout(400);
+        check(`${label}: pulling out the resources puts the book list away and shows them beside the text`, await page.isVisible("#view-read .ref-tiles") && await page.isVisible("#refTab") && !(await page.isVisible("#margin")));
+        await page.click("#refTab"); await page.click("#booksTab"); await page.waitForTimeout(300);
+      }
       await page.click("#booksTab"); await page.waitForTimeout(300);
       check(`${label}: its tab puts it away again`, !(await page.isVisible("#margin")));
       if (side) { await page.click("#refTab"); await page.waitForTimeout(300); }
