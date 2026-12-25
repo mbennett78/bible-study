@@ -36,7 +36,8 @@ try {
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(500);
   check("the open passages bar is always there above the text", await page.isVisible("#jumpBtn") && (await page.$$("#passTabs .pt")).length === 1);
   check("Jump has a bookmark and a solid border", Boolean(await page.$("#jumpBtn svg.jump-mark")) && await page.$eval("#jumpBtn", (b) => getComputedStyle(b).borderTopStyle === "solid"));
-  check("open passages, study buttons and read aloud are three boxes with the same clear border", await page.evaluate(() => { const b = [".pass-bar", ".study-btns", ".listen-bar"].map((q) => { const c = getComputedStyle(document.querySelector(q)); return [c.borderTopWidth, c.borderTopStyle, c.borderTopColor, c.borderRadius].join(); }); return b[0].startsWith("2px,solid") && b.every((x) => x === b[0]); }));
+  check("open passages, study buttons and read aloud each have a clear border, and open passages has the thickest", await page.evaluate(() => { const [pass, study, listen] = [".pass-bar", ".study-btns", ".listen-bar"].map((q) => getComputedStyle(document.querySelector(q))); return [pass, study, listen].every((c) => c.borderTopStyle === "solid") && study.borderTopColor === listen.borderTopColor && study.borderTopWidth === "2px" && pass.borderTopWidth === "4px"; }));
+  check("the study buttons take little room on a phone", await page.evaluate(() => document.querySelector(".study-btns").offsetHeight <= 110), String(await page.evaluate(() => document.querySelector(".study-btns").offsetHeight)));
   check("reading off the path offers a way back", /Back to my place: Genesis 3/.test(await page.textContent("#backToPlace")));
   await page.click("#backToPlace"); await page.waitForTimeout(500);
   check("one tap goes back to your place", (await page.textContent("#refLabel")) === "Genesis 3");

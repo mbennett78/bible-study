@@ -3990,16 +3990,23 @@ dialog.quest .q-howto h2 { text-align: center; }
 body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { display: none; }
 
 /* Read page: three areas above the text (open passages, study buttons, read aloud), each in
-   its own box with the same clear border in the look's color. */
+   its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
 .pass-bar, .study-btns, .listen-bar, .listen-bar.is-folded { margin: 0 0 14px; padding: 10px 12px 12px; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); }
+.pass-bar { border-width: 4px; border-color: color-mix(in srgb, var(--accent) 65%, var(--text)); }
 .listen-bar.is-folded { padding: 8px 12px; }
-.study-btns .pt-label { grid-column: 1 / -1; margin: 0; }
 .study-btns button, .pt, .listen-more { border-color: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
 .pt.is-on { border-color: var(--accent); }
+/* The study buttons are slim: a small picture beside the words, one row where there's room. */
+.study-btns { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+.study-btns .pt-label { flex: 1 0 100%; margin: 0; }
+.study-btns button { flex: 1 1 auto; flex-direction: row; justify-content: center; gap: 4px; min-height: 40px; padding: 4px; border-radius: 12px; font-size: .78rem; }
+.study-btns button span { font-size: .95rem; }
 @media (max-width: 600px) {
-  .pass-bar, .study-btns { padding: 8px 10px 10px; }
+  .pass-bar { padding: 7px 7px 8px; }
   .pass-bar .pass-tabs { margin-bottom: 8px; }
-  .study-btns { gap: 6px 8px; }
-  .study-btns button { min-height: 56px; padding: 6px 2px; gap: 2px; font-size: min(.88rem, 3.55vw); }
+  .study-btns { display: grid; gap: 6px; padding: 6px; }
+  .study-btns .pt-label { display: none; } /* the four names say it, and the Bible text starts higher */
+  .study-btns button { gap: 3px; padding: 3px 1px; font-size: min(.84rem, 3.3vw); }
+  .study-btns button span { font-size: min(.95rem, 3.6vw); }
 }
-@media (max-width: 360px) { .study-btns button { font-size: min(.88rem, 4.4vw); } } /* the longer names wrap here, so the words can stay bigger */
+@media (max-width: 360px) { .study-btns button { font-size: min(.88rem, 4.4vw); } .study-btns button span { display: none; } } /* the words need the room */
