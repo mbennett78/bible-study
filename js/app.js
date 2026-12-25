@@ -1,5 +1,5 @@
 import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "./books.js";
-import { store, onSave } from "./store.js";
+import { store, christmasWeek, onSave } from "./store.js";
 import { findTopics } from "./topics.js";
 import { OUTLINES } from "./outlines.js";
 import { STICKERS, STICKER_GROUPS, stickerSvg, BOOK_ART } from "./stickers.js";
@@ -14,6 +14,7 @@ import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnF
 import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
 import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
+import { merryChristmasHtml } from "./christmas.js";
 import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
 import { notesFor, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
 import { eraFor, regionOf, TRIBES, tribeName } from "./history.js";
@@ -3560,7 +3561,7 @@ function renderSetup() {
     wireBirthday("setupBday", () => { $("#userBirthday").innerHTML = birthdayPicker("setBday"); wireBirthday("setBday"); });
   } else if (step.id === "look") {
     body.innerHTML = `<h2 class="setup-h">How should it look?</h2>
-      <p class="muted small-print">Classic 1 is chosen for you. Pick another if you like. You can change it any time in Settings, under Bible Appearance.</p>
+      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? "Nativity is on for Christmas week. After that, yours changes to Classic 1. Pick another now if you like, and it stays." : "Classic 1 is chosen for you. Pick another if you like."} You can change it any time in Settings, under Bible Appearance.</p>
       <div class="look-grid">${lookPickerHtml("setupLook")}</div>
       <p class="muted small-print" style="margin-top:14px">Pictures</p>${chips(GRAPHICS, store.get("graphics") || "full", "data-s-gfx")}
       <p class="muted small-print">${esc(GRAPHICS.find(([v]) => v === (store.get("graphics") || "full"))[2])}</p>`;
@@ -5614,6 +5615,20 @@ HTMLDialogElement.prototype.showModal = function showModalWithX(...args) {
   return showModalOriginal.apply(this, args);
 };
 
+/* ---------- Merry Christmas, once ---------- */
+// Only for someone signing in for the first time during Christmas week. It opens on top of
+// first-time setup, so closing it (the button or Escape) leaves them right where setup starts.
+function merryChristmas() {
+  if (!signedInUser || !christmasWeek() || store.get("merryChristmas")) return;
+  store.set("merryChristmas", true);
+  const d = Object.assign(document.createElement("dialog"), { id: "merryChristmas", innerHTML: merryChristmasHtml() });
+  d.setAttribute("aria-label", "Merry Christmas");
+  d.querySelector(".mx-go").addEventListener("click", () => d.close());
+  d.addEventListener("close", () => d.remove());
+  document.body.append(d);
+  d.showModal();
+}
+
 /* ---------- Start ---------- */
 applyAppearance();
 if (authEnabled) {
@@ -5669,6 +5684,7 @@ if (authEnabled) {
     // choices just made on this device, and a new device skips setup it doesn't need.
     const finished = (d) => Boolean(d?.setup?.done || d?.setup?.skipped);
     if (b?.data && (!store.isEmpty(b.data) || (finished(b.data) && !finished({ setup: store.get("setup") })))) { store.restore(b.data); applyAppearance(); }
+    else if (b?.data?.merryChristmas) store.set("merryChristmas", true); // already greeted on another device
   }
   // The name they typed when they joined with the family code.
   if (!store.get("name").trim() && signedInUser.user_metadata?.name) store.set("name", String(signedInUser.user_metadata.name).trim());
@@ -5702,7 +5718,7 @@ setMargin(store.get("margin") && window.innerWidth >= 1000);
 showView("home"); // the app always opens on Home, where the study paths are
 // The first time someone signs in goes straight into setup, once. After that the app never jumps
 // into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
-if (setupState() === "new" || (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)) openSetup(0); else if (setupState() === "done") maybeStartTour();
+if (setupState() === "new" || (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)) { openSetup(0); merryChristmas(); } else if (setupState() === "done") maybeStartTour();
 // Came in from a "Forgot your password?" email, or still on the starter password: ask for a
 // new one. (During first-time setup the password step does this instead.)
 if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
