@@ -939,7 +939,7 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 .setup-dots span.on { background: var(--accent); }
 .setup-h { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 6px 0 6px; }
 .setup-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-.setup-next { min-width: 120px; padding: 12px 20px; font-size: 1rem; }
+.setup-next, .small.setup-next { min-width: 120px; padding: 12px 20px; font-size: 1rem; font-weight: 700; background: var(--accent); color: var(--surface); border-color: var(--accent); }
 .setup-key-status { color: var(--accent); font-weight: 600; font-size: .85rem; min-height: 1.2em; margin: 0; }
 .setup-paths { display: grid; gap: 8px; }
 .setup-path { display: flex; gap: 12px; align-items: flex-start; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px; }
@@ -1243,6 +1243,17 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 .look-opt strong { display: block; font-size: .98rem; }
 .look-opt small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.3; margin-top: 2px; }
 .look-opt[aria-pressed="true"] { border: 2px solid var(--accent); padding: 9px 11px; background: var(--accent-soft); }
+.look-count { margin: 0; }
+.look-group { margin: 16px 0 8px; font-size: .95rem; font-weight: 700; color: var(--text); }
+.look-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.look-tiles .look-opt { align-items: center; min-height: 52px; min-width: 0; padding: 8px 10px; }
+.look-tiles .look-opt[aria-pressed="true"] { padding: 7px 9px; }
+.look-tiles .look-opt strong { min-width: 0; line-height: 1.2; }
+.look-tiles .look-sw { margin-top: 0; }
+@media (max-width: 480px) { .look-tiles .look-opt { flex-direction: column; align-items: flex-start; gap: 6px; } .look-tiles .look-opt strong { font-size: .92rem; } }
+#setup:has(.look-tiles) { scroll-padding-bottom: 90px; }
+#setup .look-preview .scene { margin: 0; border-radius: 0; }
+#setup:has(.look-tiles) .setup-nav { position: sticky; bottom: -18px; margin: 16px -18px -18px; padding: 10px 18px 14px; background: var(--bg); border-top: 1px solid var(--line); }
 .look-sw { display: flex; flex-shrink: 0; margin-top: 2px; }
 .look-sw i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--surface); box-shadow: 0 0 0 1px var(--line); margin-left: -5px; }
 .look-sw i:first-child { margin-left: 0; }
@@ -4108,7 +4119,7 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .nat-land { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 953 / 376; background: url(img/nativity-land-home.webp) center bottom / 100% 100% no-repeat; }
 .nat-land .stable { left: 68%; top: 62%; width: 34%; height: 62%; } .nat-land .inn { left: 46.8%; top: 61%; width: 16%; height: 26%; }
 .nat-scene .nat-bigstar { position: absolute; left: 68%; top: 3%; width: 30%; margin-left: -15%; }
-.nat-scene::after { content: ""; position: absolute; inset: 0; border: 24px solid transparent; border-image: url(img/nativity-border.svg) 27 round; pointer-events: none; }
+.nat-scene::after { content: ""; position: absolute; inset: 0; border: 24px solid transparent; border-image: url(img/nativity-border.svg) 27 round; background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01)); /* Safari skips a border image over moving pictures unless the box paints something */ pointer-events: none; }
 @container (min-width: 600px) {
   .nat-land { aspect-ratio: 1859 / 376; background-image: url(img/nativity-land.webp); }
   .nat-land .stable { left: 83.6%; width: 17%; } .nat-land .inn { left: 72.7%; width: 8%; }
@@ -4135,7 +4146,7 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .mx-verse small { display: block; margin-top: 2px; font-style: normal; font-size: .85em; color: #ecd6a4; }
 .mx-go { min-height: 52px; padding: 12px 34px; border: 2px solid #d8b05a; border-radius: 999px; background: #17402c; color: #fff6d8; font: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgb(0 0 0 / .35); }
 .mx-go:focus-visible { outline: 3px solid #fff6d8; outline-offset: 3px; }
-.mx-frame { position: absolute; z-index: 2; inset: env(safe-area-inset-top, 0px) 0 0; pointer-events: none; border: clamp(30px, 4.4vmin, 46px) solid transparent; border-image: url(img/nativity-border.svg) 27 round; }
+.mx-frame { position: absolute; z-index: 2; inset: env(safe-area-inset-top, 0px) 0 0; pointer-events: none; border: clamp(30px, 4.4vmin, 46px) solid transparent; border-image: url(img/nativity-border.svg) 27 round; background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01)); }
 /* Tall screens (phones, iPad upright): the star shines above the words, and the caravan, inn and stable come close together below. */
 @media (max-aspect-ratio: 5/4) {
   .mx-land { aspect-ratio: 903 / 376; }
