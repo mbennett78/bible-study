@@ -3717,8 +3717,8 @@ function renderSetup() {
         <p class="muted small-print">For now everything is saved on this device. Tap Finish to start reading.</p>`;
   }
 }
-$("#setupNext").addEventListener("click", () => { if (setupAt < SETUP_STEPS.length - 1) { setupAt += 1; renderSetup(); } else closeSetup(true); });
-$("#setupBack").addEventListener("click", () => { if (setupAt) { setupAt -= 1; renderSetup(); } });
+$("#setupNext").addEventListener("click", () => { if (setupAt < SETUP_STEPS.length - 1) { setupAt += 1; renderSetup(); $("#setup").scrollTop = 0; } else closeSetup(true); });
+$("#setupBack").addEventListener("click", () => { if (setupAt) { setupAt -= 1; renderSetup(); $("#setup").scrollTop = 0; } });
 $("#setupLater").addEventListener("click", () => closeSetup(false));
 $("#setup").addEventListener("cancel", (e) => { e.preventDefault(); closeSetup(false); });
 function renderSetupCard() {
