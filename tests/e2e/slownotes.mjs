@@ -59,7 +59,10 @@ try {
   page = await open(/js\/verses\/jer\.js/, (r) => (++asked < 2 ? r.abort() : r.continue()));
   await page.waitForSelector(versesButton, { timeout: 15000 });
   await page.click(versesButton);
-  check("a missed file of verse notes is asked for again", (await page.locator(".full-note .sp-sources").count()) === 1);
+  check(
+    "a missed file of verse notes is asked for again",
+    (await page.locator(".full-note .sp-sources").count()) === 1,
+  );
 } catch (e) {
   check("no crash", false, e.message);
 }
