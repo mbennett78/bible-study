@@ -35,7 +35,7 @@ export default {
         share: "Christians agree that this was a real gift from God, that the Holy Spirit lives in every believer, and that love matters more than any gift.",
         views: [
           { say: "This gift did its job in those days", why: "It showed that the apostles' message was from God while the New Testament was being written. The Spirit works now through the Bible and in changed lives.", old: [["mcgacts", "He sees it as showing \"a divine power present with these men.\""]] },
-          { say: "God still gives it", why: "Pentecostal, charismatic and many other Christians believe that the Spirit gives all His gifts today, and that some people pray in tongues.", old: [] },
+          { say: "God still gives it", why: "Many Christians believe that the Spirit gives all His gifts today, and that some people pray in tongues.", old: [] },
         ] },
       old: [
         ["moody", "\"The story of grace was told in the language of every nation under heaven.\""],
@@ -438,7 +438,7 @@ export default {
         share: "Christians agree that the good news was for the whole family, that baptism matters, and that children are precious to God.",
         views: [
           { say: "Those who had heard and believed", why: "Paul spoke the word to everyone in the house and they all rejoiced, so these were people old enough to believe.", old: [["mcgacts", "The jailer was \"ready to receive as God's truth\" what he heard."]] },
-          { say: "The whole family, children too", why: "Catholic, Orthodox, Lutheran, Presbyterian and Methodist Christians, among others, see God welcoming whole households, as He did with Abraham.", old: [] },
+          { say: "The whole family, children too", why: "Many churches see God welcoming whole households, as He did with Abraham.", old: [] },
         ] },
       old: [
         ["johnson", "\"Never before had such sounds at midnight been heard from that inner dungeon.\""],
