@@ -495,7 +495,11 @@ function notesFor(book, chapter) {
       verses: c.items.map((x, i) => ({ ref: x.ref, head: x.head, text: rows[i].text, html: x.html })),
       views: c.views.map((x, i) => ({ ref: x.ref, head: x.head, html: x.html, text: `What they share: ${ways[i].sides.share} Where they differ: ${ways[i].sides.views.map((w) => w.say).join(" ")}` })),
     };
-    return { ...n, sections: n.sections.map((s) => (items[s.id]?.length ? { ...s, items: items[s.id], foot: c.foot } : s)) };
+    // The chapter's own views stay, unless a fuller note takes up the same question (`replaces`).
+    if (!ways.some((r) => r.sides.replaces)) items.views.unshift(...(n.sections.find((s) => s.id === "views")?.items || []));
+    const sections = [...n.sections];
+    if (ways.length && !sections.some((s) => s.id === "views")) sections.push({ id: "views", title: "Scholars and views", items: [] });
+    return { ...n, sections: sections.map((s) => (items[s.id]?.length ? { ...s, items: items[s.id], foot: c.foot } : s)) };
   })();
 }
 let beforeSplit = "study"; // where ✕ goes back to
