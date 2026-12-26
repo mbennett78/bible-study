@@ -8,31 +8,55 @@ import { QUICK_GUIDE, SITE } from "../../js/content/guide.js";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const OUT = process.argv[2] || `${HERE}quick-guide.pdf`;
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (t) =>
+  String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // Fresh pictures of the app, in the calm Sage look, which prints well.
-const SEED = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true, look: true, version: true, password: true }, tourSeen: true, newsOff: true, buddyMet: true, wordTipSeen: true, name: "Grandma", style: "sage", last: { book: "JHN", chapter: 3 } };
-const PASSAGE = '<p><span class="v" data-number="16">16</span>For God so loved the world, that He gave His only begotten Son, that whoever believes in Him shall not perish, but have eternal life.</p>';
+const SEED = {
+  apiBibleKey: "k",
+  nasbBibleId: "x",
+  setup: { done: true, look: true, version: true, password: true },
+  tourSeen: true,
+  newsOff: true,
+  buddyMet: true,
+  wordTipSeen: true,
+  name: "Grandma",
+  style: "sage",
+  last: { book: "JHN", chapter: 3 },
+};
+const PASSAGE =
+  '<p><span class="v" data-number="16">16</span>For God so loved the world, that He gave His only begotten Son, that whoever believes in Him shall not perish, but have eternal life.</p>';
 const site = await serve();
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 700 }, deviceScaleFactor: 2 });
-await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
+await ctx.route(/js\/config\.js/, (r) =>
+  r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+);
 await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: PASSAGE } } }));
-await ctx.addInitScript((seed) => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify(seed)); }, SEED);
+await ctx.addInitScript((seed) => {
+  if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify(seed));
+}, SEED);
 const page = await ctx.newPage();
-await page.goto(site.url); await page.waitForTimeout(1200);
+await page.goto(site.url);
+await page.waitForTimeout(1200);
 const shot = async () => `data:image/png;base64,${(await page.screenshot()).toString("base64")}`;
 const pics = {};
 pics["Getting in"] = await shot();
-await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(1200);
+await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
+await page.waitForTimeout(1200);
 pics.Reading = await shot();
-await page.evaluate(() => document.querySelector(".tabbar [data-view=notes]")?.click()); await page.waitForTimeout(500);
-await page.click("[data-new-note=note]"); await page.waitForTimeout(400);
+await page.evaluate(() => document.querySelector(".tabbar [data-view=notes]")?.click());
+await page.waitForTimeout(500);
+await page.click("[data-new-note=note]");
+await page.waitForTimeout(400);
 await page.fill("#eeTitle", "God so loved the world");
-await page.click("#entryRich"); await page.keyboard.type("Whoever means anyone.");
-await page.evaluate(() => document.querySelector(".entry-editor").scrollIntoView({ block: "start" })); await page.waitForTimeout(300);
+await page.click("#entryRich");
+await page.keyboard.type("Whoever means anyone.");
+await page.evaluate(() => document.querySelector(".entry-editor").scrollIntoView({ block: "start" }));
+await page.waitForTimeout(300);
 pics["Notes and journal"] = await shot();
-await browser.close(); site.close();
+await browser.close();
+site.close();
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>Family Bible Study: Quick Guide</title><style>
 @page { size: Letter; margin: 0.6in 0.7in; }
@@ -55,7 +79,8 @@ ${QUICK_GUIDE.map((g) => `<section><div><h2>${g.icon} ${esc(g.title)}</h2><ul>${
 </body></html>`;
 const b2 = await chromium.launch();
 const p2 = await b2.newPage();
-await p2.setContent(html); await p2.waitForTimeout(300);
+await p2.setContent(html);
+await p2.waitForTimeout(300);
 await p2.pdf({ path: OUT, format: "Letter", printBackground: true });
 await b2.close();
 console.log(`Saved ${OUT}`, readFileSync(OUT).length);

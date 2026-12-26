@@ -57,7 +57,7 @@ export function eraFor(book, chapter) {
 }
 
 // Regions of the Bible world, as rough boxes: [Bible-times name, today, lat range, lon range].
-export const REGIONS = [
+const REGIONS = [
   ["Galilee", "Northern Israel", [32.55, 33.3], [35.05, 35.68]],
   ["Samaria", "Central West Bank and northern Israel", [32.05, 32.55], [34.9, 35.58]],
   ["Judea", "Jerusalem and the hills around it", [31.2, 32.05], [34.85, 35.5]],

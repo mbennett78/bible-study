@@ -8,7 +8,6 @@ import { notesFor } from "./reader.js";
 import { renderNotes, setNotesTab, showRef } from "./resources.js";
 import { openVerseSheet, verseNoteFor } from "./verse-tools.js";
 
-/* ---------- Follow along: the study note for the verse you're reading travels with you ---------- */
 // On a phone or portrait iPad, a small card rides at the bottom of the Scripture and changes as you
 // scroll. With the notes beside the text (wide iPad), the notes column scrolls to the same verse.
 const follow = document.createElement("div");
@@ -82,7 +81,6 @@ export const setFollowKey = (value) => {
   followKey = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initFollowAlong() {
   follow.id = "follow";
   follow.className = "follow";

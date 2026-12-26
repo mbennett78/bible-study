@@ -270,7 +270,6 @@ function readWritten(where, key) {
     .forEach((b) => b.addEventListener("click", () => doIt[b.dataset.wr]()));
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initEverythingWritten() {
   writtenSheet.className = "word-sheet written-sheet";
   writtenSheet.setAttribute("aria-label", "Everything I've written");

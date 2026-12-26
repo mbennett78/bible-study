@@ -1,7 +1,7 @@
 // Notices when nobody has used the app for a while. Tapping, scrolling, typing or talking to
 // the microphone starts the clock again. A chapter being read aloud counts as use too.
-export const UPDATE_AFTER = 15 * 60e3; // quiet long enough for a waiting update to slip in
-export const HOME_AFTER = 60 * 60e3; // quiet long enough to go back to Home
+const UPDATE_AFTER = 15 * 60e3; // quiet long enough for a waiting update to slip in
+const HOME_AFTER = 60 * 60e3; // quiet long enough to go back to Home
 
 // inUse(): true while the app is busy for someone who isn't touching it.
 // onQuiet(): asked again each minute from 15 minutes on. onHome(): once for each quiet hour.

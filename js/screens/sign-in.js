@@ -216,7 +216,6 @@ export function passwordProblem(a, b) {
   return "";
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initSignIn() {
   // Everyone stays signed in until they tap Sign out. There used to be a
   // "Keep me signed in" switch; its old setting is cleared so nobody is asked every time.

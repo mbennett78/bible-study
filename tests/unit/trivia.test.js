@@ -15,11 +15,15 @@ const current = { book: "JOB", chapter: 2 };
 await loadChecks("JOB");
 
 test("asking for new questions never brings back the same ones", () => {
-  let asked = [], rounds = 0;
+  let asked = [],
+    rounds = 0;
   for (;;) {
     const { qs } = planRound({ current, isRead: none, asked });
     if (!qs.length) break;
-    assert.ok(qs.every((q) => !asked.includes(q.id)), "a question came back");
+    assert.ok(
+      qs.every((q) => !asked.includes(q.id)),
+      "a question came back",
+    );
     asked = [...qs.map((q) => q.id), ...asked];
     rounds += 1;
   }
@@ -55,23 +59,34 @@ test("the right answer still matches after shuffling", () => {
 });
 
 test("every finished book has at least six different questions on every chapter", async () => {
-  assert.deepEqual(readdirSync(new URL("../../js/checks", import.meta.url)).map((f) => f.replace(".js", "").toUpperCase()).sort(), [...CHECK_BOOKS].sort());
+  assert.deepEqual(
+    readdirSync(new URL("../../js/checks", import.meta.url))
+      .map((f) => f.replace(".js", "").toUpperCase())
+      .sort(),
+    [...CHECK_BOOKS].sort(),
+  );
   const ids = new Set();
   for (const id of CHECK_BOOKS) {
     await loadChecks(id);
     const book = BOOKS.find((b) => b.id === id);
     const raw = (await import(`../../js/checks/${id.toLowerCase()}.js`)).default;
-    assert.deepEqual(Object.keys(raw).map(Number), Array.from({ length: book.chapters }, (_, i) => i + 1), id);
+    assert.deepEqual(
+      Object.keys(raw).map(Number),
+      Array.from({ length: book.chapters }, (_, i) => i + 1),
+      id,
+    );
     for (const [ch, rows] of Object.entries(raw)) {
       const at = `${id} ${ch}`;
       assert.ok(rows.length >= 6, `${at}: only ${rows.length}`);
-      for (const r of rows) if (typeof r !== "string") {
-        assert.equal(r.length, 6, `${at}: ${r[0]}`);
-        assert.match(r[5], /^\d+(-\d+)?(, \d+(-\d+)?)*(; see \d+:\d+)?$/, `${at}: ${r[0]}`);
-      }
+      for (const r of rows)
+        if (typeof r !== "string") {
+          assert.equal(r.length, 6, `${at}: ${r[0]}`);
+          assert.match(r[5], /^\d+(-\d+)?(, \d+(-\d+)?)*(; see \d+:\d+)?$/, `${at}: ${r[0]}`);
+        }
       for (const q of CHECKS[`${id}.${ch}`]) {
         assert.ok(q, `${at}: an id that isn't in the question bank`);
-        assert.ok(!ids.has(q.id), `${at}: twice: ${q.q}`); ids.add(q.id);
+        assert.ok(!ids.has(q.id), `${at}: twice: ${q.q}`);
+        ids.add(q.id);
         assert.deepEqual(q.refs, [`${id}.${ch}`], at);
         assert.equal(new Set(q.choices).size, 4, `${at}: repeated choice: ${q.q}`);
       }

@@ -11,6 +11,7 @@ and the big star is lifted off the sky so it can sparkle.
   img/nativity-land-home.webp  that one with a little more room behind the caravan (header on phones)
   img/nativity-star.webp       the star alone, see-through around it
 """
+
 import sys
 import numpy as np
 from PIL import Image
@@ -34,10 +35,13 @@ x0, x1, y0, y1 = 1307, 1647, 4, 384
 s = A[y0:y1, x0:x1].astype(np.float32)
 sky = np.repeat(np.median(s[:, :12], axis=1, keepdims=True), x1 - x0, axis=1)  # the plain sky beside it
 a = np.clip(((s - sky - 3) / (255 - sky)).max(axis=2, keepdims=True), 0, 1)
-yy, xx = np.mgrid[0:y1 - y0, 0:x1 - x0]
-edge = np.clip((1 - np.hypot((xx - 170) / 165, (yy - 190) / 188)) * 9, 0, 1)[..., None]  # round, so no neighbor stars come along
+yy, xx = np.mgrid[0 : y1 - y0, 0 : x1 - x0]
+edge = np.clip((1 - np.hypot((xx - 170) / 165, (yy - 190) / 188)) * 9, 0, 1)[
+    ..., None
+]  # round, so no neighbor stars come along
 c = np.clip((s - sky * (1 - a)) / np.maximum(a, 1e-3), 0, 255)
 save(np.dstack([c, a * edge * 255]).astype(np.uint8), "nativity-star", 90)
+
 
 # The two halves, brought together. Both sand hills meet at the same height, blended over a stretch
 # of plain sand. L0 is how much desert is left behind the caravan.
@@ -46,7 +50,9 @@ def closer(L0, L1=580, R0=1200, blend=100, dy=12):
     left[-dy:] = left[-dy - 1]
     right = A[:, R0:].astype(np.float32)
     t = ramp(blend)[None, :, None]
-    return np.concatenate([left[:, :-blend], left[:, -blend:] * (1 - t) + right[:, :blend] * t, right[:, blend:]], axis=1).astype(np.uint8)
+    return np.concatenate(
+        [left[:, :-blend], left[:, -blend:] * (1 - t) + right[:, :blend] * t, right[:, blend:]], axis=1
+    ).astype(np.uint8)
 
 
 def land(px, name):

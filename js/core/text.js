@@ -103,7 +103,7 @@ export function reportFums(token) {
   img.src = `https://fums.api.bible/f3?t=${encodeURIComponent(token)}&dId=${device}&sId=${fumsVisit}`;
 }
 
-export class TextError extends Error {
+class TextError extends Error {
   constructor(message, kind) {
     super(message);
     this.kind = kind;

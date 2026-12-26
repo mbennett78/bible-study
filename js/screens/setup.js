@@ -315,7 +315,6 @@ export const setSetupAt = (value) => {
   setupAt = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initSetup() {
   // With accounts, the Bible key comes from the family account (the organizer sets it in
   // Settings), so nobody is asked about keys during setup.

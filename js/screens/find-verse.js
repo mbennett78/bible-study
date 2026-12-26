@@ -8,7 +8,6 @@ import { openBuddyChat, sendChat } from "./buddy-chat.js";
 import { openPassageTab } from "./open-passages.js";
 import { showXref, studySheet } from "./study-sheet.js";
 
-/* ---------- Find a verse: by what it's about, by the words, or by asking the helper ---------- */
 let lastSearch = null;
 export const refKeyName = (k) => {
   const [b, c, v] = k.split(".");
@@ -124,7 +123,6 @@ function openFind() {
   setTimeout(() => findSheet.querySelector("#wsInput")?.focus(), 60);
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initFindVerse() {
   findSheet.className = "word-sheet find-sheet";
   findSheet.setAttribute("aria-label", "Find a verse");

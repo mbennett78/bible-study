@@ -5,7 +5,6 @@ import { store } from "../core/store.js";
 import { goToVerse, jumpTo } from "./passage-picker.js";
 import { refName } from "./reader.js";
 
-/* ---------- Strong's concordance for every chapter ---------- */
 const strongsCache = {},
   lexCache = {};
 export function loadStrongs(book, chapter) {

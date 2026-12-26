@@ -93,7 +93,7 @@ function head(o) {
     <path d="M-.4 -77 Q 1.4 -75.4 -.2 -74.4" stroke="#b9785a" stroke-width="1.1" fill="none" stroke-linecap="round"/>${beard}`;
 }
 const wings = () => [1, -1].map((d) => `<g transform="scale(${d} 1)"><g class="sb-wing" style="transform-origin:8px -62px"><path d="M8 -62 C 26 -80, 46 -78, 50 -64 C 44 -62, 46 -54, 38 -52 C 36 -44, 26 -42, 20 -44 C 16 -50, 12 -56, 8 -62 Z" fill="#fffdf6" ${L}/><path d="M18 -64 C 28 -70, 38 -70, 44 -66 M 18 -56 C 26 -60, 34 -60, 38 -56" stroke="#d9d2c2" stroke-width="1.2" fill="none"/></g></g>`).join("");
-export function curled(o) {
+function curled(o) {
   const robe = o.robe || "#5b8fb9";
   return `<path d="M-20 0 C -26 -16, -24 -38, -12 -46 L 4 -44 C -2 -34, -6 -18, -4 0 Z" fill="${o.mantle || robe}" ${L}/>
     <path d="M-12 0 C -14 -14, -4 -28, 8 -28 C 18 -28, 22 -14, 20 0 Z" fill="${robe}" ${L}/><path d="M2 -26 C 10 -26, 16 -18, 16 -8" stroke="#000" stroke-width="3" opacity=".1" fill="none"/>
@@ -185,7 +185,7 @@ const manger = () => `<path d="M-30 0 L -20 -22 M 30 0 L 20 -22 M -24 0 L -30 -2
 const starBig = (id) => `<circle r="28" fill="#fff3c4" opacity=".55" filter="url(#soft${id})"/><g class="sb-twinkle"><path d="M0 -24 C 2 -8, 4 -5, 18 -4 C 5 -2, 3 2, 0 20 C -3 2, -5 -2, -18 -4 C -4 -5, -2 -8, 0 -24 Z" fill="#ffe27a" ${L2}/><path d="M0 -24 C 2 -8, 4 -5, 18 -4 L 0 -4 Z" fill="#fff6c4"/></g>`;
 const smallStars = (list) => list.map(([x, y, r], i) => `<g class="sb-twinkle" style="--sd:${2 + (i % 4) * .7}s;--sdl:${-i * .6}s;transform-origin:${x}px ${y}px"><path d="M${x} ${y - r} L ${x + r * .3} ${y - r * .3} L ${x + r} ${y} L ${x + r * .3} ${y + r * .3} L ${x} ${y + r} L ${x - r * .3} ${y + r * .3} L ${x - r} ${y} L ${x - r * .3} ${y - r * .3} Z" fill="#fff3c4"/></g>`).join("");
 const flower = (x, y, c) => `<g transform="translate(${x} ${y})"><g class="sb-sway" style="--sdl:${-(x % 7) * .4}s"><path d="M0 0 C 1 -5, -1 -9, 0 -12" stroke="#5e8a3a" stroke-width="1.6" fill="none"/>${[0, 72, 144, 216, 288].map((r) => `<ellipse cx="0" cy="-16" rx="2.6" ry="3.8" fill="${c}" ${L2} transform="rotate(${r} 0 -13)"/>`).join("")}<circle cy="-13" r="2" fill="#f6c14e" ${L2}/></g></g>`;
-export const grassTuft = (x, y, s = 1) => g(x, y, s, `<g class="sb-sway" style="--sdl:${-(x % 5) * .5}s"><path d="M-10 0 C -9 -8, -12 -14, -14 -18 C -8 -14, -5 -8, -4 0 C -4 -10, -2 -18, 0 -22 C 2 -16, 3 -8, 3 0 C 5 -8, 9 -14, 14 -17 C 10 -12, 8 -6, 9 0 Z" fill="#7cb85a" ${L2}/></g>`);
+const grassTuft = (x, y, s = 1) => g(x, y, s, `<g class="sb-sway" style="--sdl:${-(x % 5) * .5}s"><path d="M-10 0 C -9 -8, -12 -14, -14 -18 C -8 -14, -5 -8, -4 0 C -4 -10, -2 -18, 0 -22 C 2 -16, 3 -8, 3 0 C 5 -8, 9 -14, 14 -17 C 10 -12, 8 -6, 9 0 Z" fill="#7cb85a" ${L2}/></g>`);
 
 const spear = (x, top) => `<path d="M${x} 2 L ${x} ${top}" stroke="${INK}" stroke-width="5.4" stroke-linecap="round"/><path d="M${x} 2 L ${x} ${top}" stroke="#9a6438" stroke-width="3" stroke-linecap="round"/><path d="M${x} ${top - 16} L ${x + 5} ${top - 2} L ${x} ${top + 2} L ${x - 5} ${top - 2} Z" fill="#c9d0d6" ${L2}/>`;
 const shield = () => `<ellipse cx="0" cy="0" rx="17" ry="21" fill="#c79a3e" ${L}/><ellipse cx="0" cy="0" rx="11" ry="14" fill="none" stroke="#a37a2a" stroke-width="2"/><circle r="4" fill="#e6c766" ${L2}/>`;
@@ -833,8 +833,6 @@ export const STORYBOOK = {
       ${g(92, 197, 0.54, person({ robe: "#5fa88f", hair: "#4a2f1d", sash: "#e1b04a", mood: "joy", arms: ["up", "up"] }))}`)}
     ${[[22, 192, "#f08ab0"], [42, 197, "#fff"], [318, 194, "#f2c94c"], [342, 190, "#f08ab0"], [150, 198, "#fff"], [208, 198, "#f2c94c"]].map(([x, y, c]) => flower(x, y, c)).join("")}` },
 };
-// Little flowers to brighten scenes that are outdoors in the day.
-export const sprinkle = (list) => list.map(([x, y, c]) => flower(x, y, c)).join("");
 
 export function storybookSvg(name, uidN) {
   const sb = STORYBOOK[name];

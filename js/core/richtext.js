@@ -7,7 +7,7 @@
 //
 // The editor shows all of it as it will look (WYSIWYG) and turns it back into this text.
 
-export const PIC_LABELS = {
+const PIC_LABELS = {
   sticker: "🎨 Picture",
   box: "▭ Box",
   table: "▦ Table",
@@ -15,7 +15,7 @@ export const PIC_LABELS = {
   photo: "📷 Photo",
   map: "🗺️ Map",
 };
-export const picLabel = (p) =>
+const picLabel = (p) =>
   p.t === "ink" ? (p.page ? "📄 Page" : "✏️ Drawing") : PIC_LABELS[p.t] || "🎨 Picture";
 export const picTag = (p) => `[${picLabel(p)} ${p.n}]`;
 const LABELS = ["✏️ Drawing", "📄 Page", ...Object.values(PIC_LABELS)];
@@ -27,7 +27,6 @@ const esc = (s) =>
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // One line that is only a picture's place: [label n]
 export const TAG_LINE = new RegExp(`^\\[(${LABELS.map(escRe).join("|")}) (\\d+)\\]$`);
-export const TAG_SPLIT = new RegExp(`^\\[(?:${LABELS.map(escRe).join("|")}) \\d+\\]$`, "m");
 export const findPic = (pics, label, n) =>
   (pics || []).find((p) => picLabel(p) === label && String(p.n) === String(n));
 export const placed = (text, p) => p.n != null && new RegExp(`^${escRe(picTag(p))}$`, "m").test(text || "");

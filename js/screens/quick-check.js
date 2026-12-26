@@ -8,7 +8,6 @@ import { celebrate } from "./celebrations.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
 
-/* ---------- Trivia ---------- */
 const triviaDlg = $("#trivia");
 // Every question they've been asked, newest first.
 const askedBefore = () => {
@@ -237,7 +236,6 @@ export function renderKnowledge() {
     ${growthHtml(t)}`;
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initQuickCheck() {
   $("#triviaBtn").addEventListener("click", () => startTrivia());
   $("#triviaClose").addEventListener("click", () => triviaDlg.close());

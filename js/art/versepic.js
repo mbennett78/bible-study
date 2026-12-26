@@ -19,7 +19,7 @@ export function wrapLines(text, width, measure) {
   return lines;
 }
 
-export function drawVersePic(canvas, { text, ref, ver = "", style = PIC_STYLES[0] }) {
+function drawVersePic(canvas, { text, ref, ver = "", style = PIC_STYLES[0] }) {
   const S = 1080;
   canvas.width = S; canvas.height = S;
   const g = canvas.getContext("2d");

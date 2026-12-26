@@ -103,7 +103,6 @@ export const setSplitPick = (value) => {
   splitPick = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initReadModes() {
   split = createSplit({
     reader: () => $("#reader"),

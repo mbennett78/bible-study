@@ -142,7 +142,6 @@ export function renderMargin() {
     );
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initDrawers() {
   booksTab = pullTab(
     "booksTab",

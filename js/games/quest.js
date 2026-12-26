@@ -105,7 +105,7 @@ export const CATEGORIES = [
   },
 ];
 export const NEED_PER_JEWEL = 2; // right answers in a category to win its jewel
-export const CANDLE_SECS = 20;
+const CANDLE_SECS = 20;
 export const HEARTS = 3;
 export const MAX_ROUNDS = 40; // a family game always ends
 export const BUDDY_LEVELS = [
@@ -123,11 +123,11 @@ export const BONUS_EVERY = 6,
   BONUS_QS = 3,
   BONUS_SECS = 10,
   BONUS_COINS = 20;
-export const HELPS = {
+const HELPS = {
   half: { cost: 30, label: "Take away 2", icon: "✂️" },
   time: { cost: 20, label: "+10 seconds", icon: "🕯️" },
 };
-export const QUEST_BADGES = [
+const QUEST_BADGES = [
   ["firstJewel", "First jewel", "💎", "Win your first jewel"],
   ["firstWin", "Winner", "🏆", "Win a game"],
   ["breastplate", "The full breastplate", "🛡️", "Collect every jewel in one game"],
@@ -159,16 +159,7 @@ export function pickQuestion(catId, seen = [], rand = Math.random, reported = []
 
 // Levels: every right answer counts. Level n needs 10 × (1 + 2 + … + (n − 1)) right answers,
 // so early levels come quickly and later ones take real play.
-export const LEVEL_TITLES = [
-  "Seeker",
-  "Learner",
-  "Reader",
-  "Scribe",
-  "Teacher",
-  "Scholar",
-  "Sage",
-  "Wise elder",
-];
+const LEVEL_TITLES = ["Seeker", "Learner", "Reader", "Scribe", "Teacher", "Scholar", "Sage", "Wise elder"];
 export function levelOf(right = 0) {
   let n = 1;
   while (right >= 5 * n * (n + 1)) n++;
@@ -194,7 +185,7 @@ export const MISSIONS = [
   { id: "buddy", goal: 1, text: "Beat Buddy at any level" },
   ...CATEGORIES.map((c) => ({ id: `cat-${c.id}`, goal: 3, text: `Get 3 right in ${c.name} with ${c.who}` })),
 ];
-export const MISSION_COINS = 30;
+const MISSION_COINS = 30;
 export function missionsFor(day) {
   let h = 7;
   for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -385,7 +376,7 @@ const MOUTH = {
   happy: '<path d="M39 70 Q50 88 61 70 Z" fill="#1d2550"/><path d="M44 78 Q50 83 56 78" fill="#ff7aa8"/>',
   sad: '<path d="M42 79 Q50 71 58 79" fill="none" stroke="#1d2550" stroke-width="3" stroke-linecap="round"/><path class="qcr-tear" d="M30 64 Q27 70 30 73 Q33 70 30 64Z" fill="#8fd3ff"/>',
 };
-export const critter = (
+const critter = (
   c,
   cls = "",
   i = 0,

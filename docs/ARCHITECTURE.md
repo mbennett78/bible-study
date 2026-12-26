@@ -20,7 +20,10 @@
 | `index.html` | The whole app shell: every view and dialog, plus the Content Security Policy |
 | `styles/` | One style file per feature. `base.css` sets the color variables, `looks.css` holds the looks (themes), and `layout.css` loads last because it adjusts the others |
 | `js/config.js` | Deploy settings (`window.BIBLE_CONFIG`), loaded before everything else |
-| `js/app.js` | Screen code: views, reader, pickers, settings, setup, sign-in gate, sync |
+| `js/app.js` | Starts the app: signs the person in, sets up each screen in order, opens the last chapter |
+| `js/screens/` | One file per page or feature. Each file's first line says what it does, and its `init…()` function connects its buttons |
+| `js/core/dom.js`, `js/core/icons.js`, `js/core/richtext.js` | Small shared helpers: finding elements, icons, formatted notes |
+| `js/core/away.js` | When the app has been left alone long enough to go back to Home |
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
 | `js/core/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
 | `js/core/text.js` | Fetching Scripture from API.Bible and the ESV API, with a 14-day device cache |
@@ -28,7 +31,7 @@
 | `js/buddy/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
 | `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds, confetti |
 | `js/games/quest.js` | Bible Spin, with family duels |
-| `js/games/trivia.js`, `js/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
+| `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
 | `js/screens/split.js` | The split screen beside the Bible text |
@@ -55,7 +58,7 @@
    then asks the `family-admin` function for the text. Then the account backup is
    restored if this device has no progress.
 3. **Reading.** `text.js` fetches a chapter from the chosen version, sanitises it
-   (`sanitize()` in `app.js` keeps only harmless tags and four attributes) and caches it on
+   (`sanitize()` in `js/screens/reader.js` keeps only harmless tags and four attributes) and caches it on
    the device. Strong's data for the chapter loads lazily when the study section opens.
 4. **Saving.** `store.set()` writes to `localStorage` immediately. When signed in, a backup
    to `user_backups` follows a few seconds later and again when the app is put away.
@@ -91,10 +94,12 @@ Device-only values (Bible keys, chosen voice, theme) are listed in `DEVICE_KEYS`
 
 ## Known trade-offs and next steps
 
-- `js/app.js` (about 6,700 lines) holds all screen code. It is organised in labelled
-  sections, but splitting it into per-view modules (reader, home, settings, setup, gate) is
-  the natural next refactor. The other modules already have no DOM dependencies where
-  possible, which is what makes them unit-testable.
+- The files in `js/screens` import from each other, sometimes in both directions, because they were
+  split out of one large file. Importing a screen only creates its empty pop-up windows; everything else waits for `app.js` to
+  call its `init…()` function, so the order is safe.
+  Moving shared state out of the screens and into `js/core` is the next step.
+- A value that several screens change is exported with a small setter (`setSetupAt()`), because an
+  imported `let` can only be changed by the file that owns it.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
 - Verse-by-verse notes are added a book at a time (`js/verses`), and each book loads only when

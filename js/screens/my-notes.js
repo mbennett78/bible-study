@@ -313,7 +313,6 @@ export const setNotesFilter = (value) => {
   notesFilter = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initMyNotes() {
   $("#notesBy")
     ?.querySelectorAll("[data-by]")

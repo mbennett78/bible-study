@@ -12,7 +12,14 @@ globalThis.localStorage = {
 beforeEach(() => mem.clear());
 
 test("old saved data is migrated without losing progress", async () => {
-  mem.set("bible-study:v1", JSON.stringify({ style: "feminine", read: { "JHN.3": "2026-01-01T00:00:00.000Z" }, journal: { "JHN.3": { text: "Born again" } } }));
+  mem.set(
+    "bible-study:v1",
+    JSON.stringify({
+      style: "feminine",
+      read: { "JHN.3": "2026-01-01T00:00:00.000Z" },
+      journal: { "JHN.3": { text: "Born again" } },
+    }),
+  );
   const { store } = await import(`../../js/core/store.js?m=${Date.now()}`);
   assert.equal(store.get("style"), "sage");
   assert.ok(store.isRead("JHN", 3));
@@ -40,7 +47,8 @@ test("Christmas week shows Nativity until someone picks a look, and saves nothin
 
 test("a backup snapshot never includes Bible keys and restores cleanly", async () => {
   const { store } = await import(`../../js/core/store.js?s=${Date.now()}`);
-  store.set("apiBibleKey", "SECRET"); store.set("esvKey", "SECRET2");
+  store.set("apiBibleKey", "SECRET");
+  store.set("esvKey", "SECRET2");
   store.setRead("GEN", 1, true);
   const snap = store.snapshot();
   assert.ok(!JSON.stringify(snap).includes("SECRET"));
@@ -63,7 +71,10 @@ test("devices stay in step: un-marking sticks, highlights and bookmarks sync, ne
   assert.ok(!store.isFavorite("JHN", 3));
   assert.equal(store.verseMark("JHN", 3, 16).color, "yellow");
   // The other device highlights a verse and bookmarks another: both arrive.
-  const theirs = { ...store.snapshot(), highlights: { "PSA.23.1": { color: "green", bookmark: true, updated: "2099-01-01T00:00:00.000Z" } } };
+  const theirs = {
+    ...store.snapshot(),
+    highlights: { "PSA.23.1": { color: "green", bookmark: true, updated: "2099-01-01T00:00:00.000Z" } },
+  };
   assert.equal(store.mergeFrom(theirs), true);
   assert.equal(store.verseMark("PSA", 23, 1).color, "green");
   assert.ok(store.verseMark("PSA", 23, 1).bookmark);

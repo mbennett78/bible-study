@@ -69,7 +69,7 @@ const defaults = {
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
   contrast: false, // high contrast words
-  buttonColor: "", // "" (the look's own) | "header" | a color name from BUTTON_COLORS in app.js
+  buttonColor: "", // "" (the look's own) | "header" | a color name from BUTTON_COLORS in js/screens/appearance.js
   wordTap: true, // tap a word in the Bible text for its meaning
   helperSpeak: false, // the study buddy reads his answers aloud
   buddyDid: {}, // how often this person asked Buddy to do each action (stays on this device and in their own backup)
@@ -79,7 +79,7 @@ const defaults = {
   tourSeen: false, // the welcome tour has been shown (it can always be replayed)
   buddyTogether: 0, // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
   buddyMemory: [], // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
-  style: "classic", // the default look for new people. classic | classic2 | sage | nativity | easter | fall | christmas | masculine | animated (their names are in LOOKS, js/app.js)
+  style: "classic", // the default look for new people; every look is listed in js/screens/looks.js
   lookPicked: false, // they chose a look themselves, so the Christmas week look leaves it alone
   merryChristmas: false, // the one-time Merry Christmas has been shown
   margin: true, // learning path margin open
