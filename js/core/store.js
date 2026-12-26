@@ -6,10 +6,20 @@ const KEY = "bible-study:v1";
 const DATA_VERSION = 2;
 const MIGRATIONS = {
   // 1 → 2: retired looks (Feminine became Sage, the Wooden Cross photo became Classic).
-  2: (s) => { if (s.style === "feminine") s.style = "sage"; if (s.style === "wood") s.style = "classic"; },
+  2: (s) => {
+    if (s.style === "feminine") s.style = "sage";
+    if (s.style === "wood") s.style = "classic";
+  },
 };
+
 function migrate(s) {
-  for (let v = (s.dataVersion || 1) + 1; v <= DATA_VERSION; v++) { try { MIGRATIONS[v]?.(s); } catch { /* keep going */ } }
+  for (let v = (s.dataVersion || 1) + 1; v <= DATA_VERSION; v++) {
+    try {
+      MIGRATIONS[v]?.(s);
+    } catch {
+      /* keep going */
+    }
+  }
   s.dataVersion = DATA_VERSION;
   return s;
 }
@@ -19,71 +29,72 @@ function migrate(s) {
 export function christmasWeek(now = new Date(globalThis.__today || Date.now())) {
   return now >= new Date(2026, 11, 25) && now < new Date(2027, 0, 1);
 }
+
 // Settled once per open, so the look can't change halfway through a visit.
 const NATIVITY_WEEK = christmasWeek();
 
 const defaults = {
   dataVersion: DATA_VERSION,
   savedAt: "",
-  version: "NASB",          // "NASB" | "ESV" | "B:<API.Bible id>" for an extra version
+  version: "NASB", // "NASB" | "ESV" | "B:<API.Bible id>" for an extra version
   extraBibles: [],
   voiceName: "",
-  aiPartner: "",            // no longer used (the Bible helper is built in); kept so older saved data loads
+  aiPartner: "", // no longer used (the Bible helper is built in); kept so older saved data loads
   apiBibleKey: "",
   esvKey: "",
-  nasbBibleId: "",          // API.Bible id for the chosen NASB edition
+  nasbBibleId: "", // API.Bible id for the chosen NASB edition
   nasbLabel: "",
-  familySyncedAt: "",       // when this device last took the family's shared versions
+  familySyncedAt: "", // when this device last took the family's shared versions
   textSize: 19,
-  theme: "auto",            // "auto" | "light" | "dark"
+  theme: "auto", // "auto" | "light" | "dark"
   last: { book: "JHN", chapter: 1 },
-  passTabs: null,           // { list: [{ book, chapter, v, used }], at }: the passages open on this device
-  splitSize: null,          // the split screen's notes, as shares of the screen: { tall, wide }
-  refFolded: false,         // Reference & Resources put away, giving the Bible text its room
-  buddyMet: false,          // Buddy has introduced himself (once ever)
-  place: null,              // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
-  read: {},                 // { "JHN.3": "2026-11-22T16:00:00.000Z" }
-  visits: {},               // { "JHN.3": { count: 4, last: iso, dates: [iso, ...] } }
-  favorites: {},            // { "JHN.3": iso }
-  highlights: {},           // verse marks: { "JHN.3.16": { color: "yellow" | "" (cleared), bookmark: bool, updated: iso } }
-  removed: {},              // when something was un-marked, so another device's copy doesn't bring it back: { "read:JHN.3": iso }
+  passTabs: null, // { list: [{ book, chapter, v, used }], at }: the passages open on this device
+  splitSize: null, // the split screen's notes, as shares of the screen: { tall, wide }
+  refFolded: false, // Reference & Resources put away, giving the Bible text its room
+  buddyMet: false, // Buddy has introduced himself (once ever)
+  place: null, // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
+  read: {}, // { "JHN.3": "2026-11-22T16:00:00.000Z" }
+  visits: {}, // { "JHN.3": { count: 4, last: iso, dates: [iso, ...] } }
+  favorites: {}, // { "JHN.3": iso }
+  highlights: {}, // verse marks: { "JHN.3.16": { color: "yellow" | "" (cleared), bookmark: bool, updated: iso } }
+  removed: {}, // when something was un-marked, so another device's copy doesn't bring it back: { "read:JHN.3": iso }
   modes: { drive: false, voiceCommands: true },
   voiceRate: 1,
   voiceVolume: 1,
-  activePath: "",           // "chronological" | "audience" | "themes"
-  pathStarted: {},          // { chronological: iso }
+  activePath: "", // "chronological" | "audience" | "themes"
+  pathStarted: {}, // { chronological: iso }
   pathRead: {},
-  name: "",                 // shown in greetings
-  birthday: "",             // "MM-DD" (no year), optional: Buddy wishes them a happy birthday
-  pageWidth: "medium",      // narrow | medium | wide: how wide the Bible text runs on bigger screens
-  uiScale: 100,             // 100 | 112 | 125: bigger labels and buttons
-  contrast: false,          // high contrast words
-  buttonColor: "",          // "" (the look's own) | "header" | a color name from BUTTON_COLORS in app.js
-  wordTap: true,            // tap a word in the Bible text for its meaning
-  helperSpeak: false,       // the study buddy reads his answers aloud
-  buddyDid: {},             // how often this person asked Buddy to do each action (stays on this device and in their own backup)
-  micExplained: false,      // the "why the microphone?" note has been shown
-  helperStyle: "",          // "" | "simple" | "deep": how the Bible helper answers
-  daily: {},                // which parts of Today show on Home: { verse, readings, question, prayer } (only the verse by default)
-  tourSeen: false,          // the welcome tour has been shown (it can always be replayed)
-  buddyTogether: 0,         // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
-  buddyMemory: [],          // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
-  style: "classic",         // the default look for new people. classic | classic2 | sage | nativity | easter | fall | christmas | masculine | animated (their names are in LOOKS, js/app.js)
-  lookPicked: false,        // they chose a look themselves, so the Christmas week look leaves it alone
-  merryChristmas: false,    // the one-time Merry Christmas has been shown
-  margin: true,             // learning path margin open
-  yearPace: true,           // suggest a daily reading to finish a path in a year
-  journal: {},              // { "JHN.3": { text, prayer, gratitude, answered, created, updated } }
-  entries: {},              // journal entries: { id: { kind, text, ref, answered, created, updated, deleted } }
-  diary: {},                // daily life journal by date: { "2026-11-22": { text, prayer, gratitude, created, updated } }
-  journalLock: "",          // SHA-256 of the passcode, or ""
-  journalCode: "",          // the passcode itself, so its owner can look it up (Show)
+  name: "", // shown in greetings
+  birthday: "", // "MM-DD" (no year), optional: Buddy wishes them a happy birthday
+  pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
+  uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
+  contrast: false, // high contrast words
+  buttonColor: "", // "" (the look's own) | "header" | a color name from BUTTON_COLORS in app.js
+  wordTap: true, // tap a word in the Bible text for its meaning
+  helperSpeak: false, // the study buddy reads his answers aloud
+  buddyDid: {}, // how often this person asked Buddy to do each action (stays on this device and in their own backup)
+  micExplained: false, // the "why the microphone?" note has been shown
+  helperStyle: "", // "" | "simple" | "deep": how the Bible helper answers
+  daily: {}, // which parts of Today show on Home: { verse, readings, question, prayer } (only the verse by default)
+  tourSeen: false, // the welcome tour has been shown (it can always be replayed)
+  buddyTogether: 0, // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
+  buddyMemory: [], // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
+  style: "classic", // the default look for new people. classic | classic2 | sage | nativity | easter | fall | christmas | masculine | animated (their names are in LOOKS, js/app.js)
+  lookPicked: false, // they chose a look themselves, so the Christmas week look leaves it alone
+  merryChristmas: false, // the one-time Merry Christmas has been shown
+  margin: true, // learning path margin open
+  yearPace: true, // suggest a daily reading to finish a path in a year
+  journal: {}, // { "JHN.3": { text, prayer, gratitude, answered, created, updated } }
+  entries: {}, // journal entries: { id: { kind, text, ref, answered, created, updated, deleted } }
+  diary: {}, // daily life journal by date: { "2026-11-22": { text, prayer, gratitude, created, updated } }
+  journalLock: "", // SHA-256 of the passcode, or ""
+  journalCode: "", // the passcode itself, so its owner can look it up (Show)
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
-  graphics: "full",         // "full" | "simple" (no cartoon faces or characters) | "none"
-  show: {},                 // features someone has switched off, e.g. { trivia: false }
-  owner: "",                // the signed-in account this saved data belongs to
-  archives: [],             // past walks: { id, pathId, started, ended, reads, finished }             // { chronological: { "GEN.1": iso } } kept per path, so each journey has its own progress
+  graphics: "full", // "full" | "simple" (no cartoon faces or characters) | "none"
+  show: {}, // features someone has switched off, e.g. { trivia: false }
+  owner: "", // the signed-in account this saved data belongs to
+  archives: [], // past walks: { id, pathId, started, ended, reads, finished }             // { chronological: { "GEN.1": iso } } kept per path, so each journey has its own progress
 };
 
 const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as the same visit
@@ -95,7 +106,8 @@ let state = load();
 function fromSaved(saved, keep = {}) {
   const merged = { ...structuredClone(defaults), ...saved, ...keep };
   for (const [k, v] of Object.entries(defaults)) {
-    if (v && typeof v === "object" && !Array.isArray(v) && saved[k] && typeof saved[k] === "object") merged[k] = { ...v, ...saved[k] };
+    if (v && typeof v === "object" && !Array.isArray(v) && saved[k] && typeof saved[k] === "object")
+      merged[k] = { ...v, ...saved[k] };
   }
   merged.dataVersion = saved.dataVersion || 1;
   return migrate(merged);
@@ -108,48 +120,100 @@ function load() {
     const raw = localStorage.getItem(KEY);
     return raw ? fromSaved(JSON.parse(raw)) : structuredClone(defaults);
   } catch {
-    try { const safe = localStorage.getItem(`${KEY}:safety`); if (safe) return fromSaved(JSON.parse(safe)); } catch { /* fall through */ }
+    try {
+      const safe = localStorage.getItem(`${KEY}:safety`);
+      if (safe) return fromSaved(JSON.parse(safe));
+    } catch {
+      /* fall through */
+    }
     return structuredClone(defaults);
   }
 }
+
 // Ask the browser not to clear this app's storage when the device is low on space.
-try { navigator.storage?.persist?.(); } catch { /* not supported */ }
+try {
+  navigator.storage?.persist?.();
+} catch {
+  /* not supported */
+}
 
 let saveListener = null;
-export function onSave(fn) { saveListener = fn; }
+export function onSave(fn) {
+  saveListener = fn;
+}
+
 function save() {
   state.savedAt = new Date().toISOString();
-  try { saveListener?.(); } catch { /* backup is best effort */ }
+  try {
+    saveListener?.();
+  } catch {
+    /* backup is best effort */
+  }
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
     // A second copy, refreshed at most once a day, as a safety net.
     const day = new Date().toDateString();
-    if (localStorage.getItem(`${KEY}:safety-day`) !== day) { localStorage.setItem(`${KEY}:safety`, JSON.stringify(state)); localStorage.setItem(`${KEY}:safety-day`, day); }
-  } catch { /* storage full or blocked */ }
+    if (localStorage.getItem(`${KEY}:safety-day`) !== day) {
+      localStorage.setItem(`${KEY}:safety`, JSON.stringify(state));
+      localStorage.setItem(`${KEY}:safety-day`, day);
+    }
+  } catch {
+    /* storage full or blocked */
+  }
 }
 
 // Settings that belong to the device, not the person: kept when someone else signs in.
-const DEVICE_KEYS = ["apiBibleKey", "esvKey", "nasbBibleId", "nasbLabel", "extraBibles", "versionsDefaulted", "familySyncedAt", "voiceName", "theme"];
+const DEVICE_KEYS = [
+  "apiBibleKey",
+  "esvKey",
+  "nasbBibleId",
+  "nasbLabel",
+  "extraBibles",
+  "versionsDefaulted",
+  "familySyncedAt",
+  "voiceName",
+  "theme",
+];
 
-const markRemoved = (k) => { state.removed = { ...(state.removed || {}), [k]: new Date().toISOString() }; };
-const unremove = (k) => { if (state.removed?.[k]) { const r = { ...state.removed }; delete r[k]; state.removed = r; } };
+const markRemoved = (k) => {
+  state.removed = { ...(state.removed || {}), [k]: new Date().toISOString() };
+};
+const unremove = (k) => {
+  if (state.removed?.[k]) {
+    const r = { ...state.removed };
+    delete r[k];
+    state.removed = r;
+  }
+};
 
 // A look someone picked always wins. Picks from before lookPicked was kept show as any look but the usual one.
 const pickedLook = (d) => Boolean(d.lookPicked || (d.style && d.style !== defaults.style));
 // Brand new: not through first-time setup yet, or greeted with the Christmas card at their first sign-in.
 // Accounts from before Christmas week are neither, so they stay on the look they had.
-const startsOnNativity = () => NATIVITY_WEEK && !pickedLook(state) && Boolean(state.merryChristmas || !(state.setup?.shown || state.setup?.done || state.setup?.skipped));
+const startsOnNativity = () =>
+  NATIVITY_WEEK &&
+  !pickedLook(state) &&
+  Boolean(state.merryChristmas || !(state.setup?.shown || state.setup?.done || state.setup?.skipped));
 
 export const store = {
   // A brand-new person starts on Nativity during Christmas week, until they pick a look. The
   // saved look isn't touched, so there is nothing to undo.
   get: (k) => (k === "style" && startsOnNativity() ? "nativity" : state[k]),
-  set(k, v) { state[k] = v; if (k === "style") state.lookPicked = true; save(); },
+  set(k, v) {
+    state[k] = v;
+    if (k === "style") state.lookPicked = true;
+    save();
+  },
   isRead: (book, ch) => Boolean(state.read[`${book}.${ch}`]),
   setRead(book, ch, on) {
     const k = `${book}.${ch}`;
-    if (on) { state.read[k] = new Date().toISOString(); unremove(`read:${k}`); }
-    else { delete state.read[k]; markRemoved(`read:${k}`); }
+    if (on) {
+      state.read[k] = new Date().toISOString();
+      unremove(`read:${k}`);
+    } else {
+      delete state.read[k];
+      markRemoved(`read:${k}`);
+    }
     save();
   },
   readCount(book) {
@@ -161,77 +225,153 @@ export const store = {
     const k = `${book}.${ch}`;
     const now = new Date();
     const v = state.visits[k] || { count: 0, last: null, dates: [] };
-    if (v.last && now - new Date(v.last) < REVISIT_GAP_MS) { v.last = now.toISOString(); }
-    else { v.count += 1; v.last = now.toISOString(); v.dates = [now.toISOString(), ...v.dates].slice(0, 50); }
+    if (v.last && now - new Date(v.last) < REVISIT_GAP_MS) {
+      v.last = now.toISOString();
+    } else {
+      v.count += 1;
+      v.last = now.toISOString();
+      v.dates = [now.toISOString(), ...v.dates].slice(0, 50);
+    }
     state.visits[k] = v;
     save();
   },
   visit: (book, ch) => state.visits[`${book}.${ch}`] || null,
-  allVisits: () => Object.entries(state.visits).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => b.last.localeCompare(a.last)),
+  allVisits: () =>
+    Object.entries(state.visits)
+      .map(([k, v]) => ({ key: k, ...v }))
+      .sort((a, b) => b.last.localeCompare(a.last)),
   isFavorite: (book, ch) => Boolean(state.favorites[`${book}.${ch}`]),
   toggleFavorite(book, ch) {
     const k = `${book}.${ch}`;
-    if (state.favorites[k]) { delete state.favorites[k]; markRemoved(`fav:${k}`); } else { state.favorites[k] = new Date().toISOString(); unremove(`fav:${k}`); }
+    if (state.favorites[k]) {
+      delete state.favorites[k];
+      markRemoved(`fav:${k}`);
+    } else {
+      state.favorites[k] = new Date().toISOString();
+      unremove(`fav:${k}`);
+    }
     save();
     return Boolean(state.favorites[k]);
   },
-  allFavorites: () => Object.entries(state.favorites).map(([k, at]) => ({ key: k, at })).sort((a, b) => b.at.localeCompare(a.at)),
+  allFavorites: () =>
+    Object.entries(state.favorites)
+      .map(([k, at]) => ({ key: k, at }))
+      .sort((a, b) => b.at.localeCompare(a.at)),
   isPathRead: (pathId, book, ch) => Boolean(state.pathRead[pathId]?.[`${book}.${ch}`]),
   setPathRead(pathId, book, ch, on) {
     const k = `${book}.${ch}`;
     const m = { ...(state.pathRead[pathId] || {}) };
-    if (on) { m[k] = new Date().toISOString(); unremove(`path:${pathId}:${k}`); } else { delete m[k]; markRemoved(`path:${pathId}:${k}`); }
+    if (on) {
+      m[k] = new Date().toISOString();
+      unremove(`path:${pathId}:${k}`);
+    } else {
+      delete m[k];
+      markRemoved(`path:${pathId}:${k}`);
+    }
     state.pathRead = { ...state.pathRead, [pathId]: m };
     save();
   },
   pathReadCount: (pathId) => Object.keys(state.pathRead[pathId] || {}).length,
   startPath(pathId) {
     state.activePath = pathId;
-    if (!state.pathStarted[pathId]) state.pathStarted = { ...state.pathStarted, [pathId]: new Date().toISOString() };
+    if (!state.pathStarted[pathId])
+      state.pathStarted = { ...state.pathStarted, [pathId]: new Date().toISOString() };
     save();
   },
   // Verse highlights and bookmarks. A cleared mark stays as a dated marker so it syncs.
-  verseMark: (book, ch, v) => { const m = state.highlights?.[`${book}.${ch}.${v}`]; return m && (m.color || m.bookmark) ? m : null; },
+  verseMark: (book, ch, v) => {
+    const m = state.highlights?.[`${book}.${ch}.${v}`];
+    return m && (m.color || m.bookmark) ? m : null;
+  },
   chapterMarks(book, ch) {
-    const pre = `${book}.${ch}.`, out = {};
-    for (const [k, m] of Object.entries(state.highlights || {})) if (k.startsWith(pre) && (m.color || m.bookmark)) out[Number(k.slice(pre.length))] = m;
+    const pre = `${book}.${ch}.`,
+      out = {};
+    for (const [k, m] of Object.entries(state.highlights || {}))
+      if (k.startsWith(pre) && (m.color || m.bookmark)) out[Number(k.slice(pre.length))] = m;
     return out;
   },
   setVerseMark(book, ch, v, fields) {
     const k = `${book}.${ch}.${v}`;
-    state.highlights = { ...(state.highlights || {}), [k]: { color: "", bookmark: false, ...(state.highlights?.[k] || {}), ...fields, updated: new Date().toISOString() } };
+    state.highlights = {
+      ...(state.highlights || {}),
+      [k]: {
+        color: "",
+        bookmark: false,
+        ...(state.highlights?.[k] || {}),
+        ...fields,
+        updated: new Date().toISOString(),
+      },
+    };
     save();
   },
-  allVerseMarks: () => Object.entries(state.highlights || {}).filter(([, m]) => m.color || m.bookmark).map(([k, m]) => ({ key: k, ...m })).sort((a, b) => b.updated.localeCompare(a.updated)),
+  allVerseMarks: () =>
+    Object.entries(state.highlights || {})
+      .filter(([, m]) => m.color || m.bookmark)
+      .map(([k, m]) => ({ key: k, ...m }))
+      .sort((a, b) => b.updated.localeCompare(a.updated)),
   journalFor: (book, ch) => state.journal[`${book}.${ch}`]?.text || "",
-  setJournal(book, ch, text) { this.setJournalField(book, ch, "text", text); },
+  setJournal(book, ch, text) {
+    this.setJournalField(book, ch, "text", text);
+  },
   // Each chapter's journal has three boxes: thoughts (text), prayers and gratitude.
-  journalEntry: (book, ch) => { const e = state.journal[`${book}.${ch}`]; return e && !e.deleted ? e : null; },
+  journalEntry: (book, ch) => {
+    const e = state.journal[`${book}.${ch}`];
+    return e && !e.deleted ? e : null;
+  },
   setJournalField(book, ch, field, value) {
     const k = `${book}.${ch}`;
     const now = new Date().toISOString();
-    const e = { text: "", prayer: "", gratitude: "", created: now, ...(state.journal[k] || {}), [field]: value, deleted: false, updated: now };
+    const e = {
+      text: "",
+      prayer: "",
+      gratitude: "",
+      created: now,
+      ...(state.journal[k] || {}),
+      [field]: value,
+      deleted: false,
+      updated: now,
+    };
     const j = { ...state.journal };
-    if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) j[k] = e; else delete j[k];
+    if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) j[k] = e;
+    else delete j[k];
     state.journal = j;
     save();
   },
-  diaryEntry: (day) => { const e = state.diary?.[day]; return e && !e.deleted ? e : null; },
+  diaryEntry: (day) => {
+    const e = state.diary?.[day];
+    return e && !e.deleted ? e : null;
+  },
   setDiaryField(day, field, value) {
     const now = new Date().toISOString();
-    const e = { text: "", prayer: "", gratitude: "", created: now, ...(state.diary?.[day] || {}), [field]: value, deleted: false, updated: now };
+    const e = {
+      text: "",
+      prayer: "",
+      gratitude: "",
+      created: now,
+      ...(state.diary?.[day] || {}),
+      [field]: value,
+      deleted: false,
+      updated: now,
+    };
     const d = { ...(state.diary || {}) };
-    if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) d[day] = e; else delete d[day];
+    if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) d[day] = e;
+    else delete d[day];
     state.diary = d;
     save();
   },
   // Journal entries, one per "Add entry": My day, Prayer, Gratitude or Bible thoughts.
   // A deleted entry is kept as a marker so another device's copy doesn't bring it back.
-  entry: (id) => { const e = state.entries?.[id]; return e && !e.deleted ? { id, ...e } : null; },
+  entry: (id) => {
+    const e = state.entries?.[id];
+    return e && !e.deleted ? { id, ...e } : null;
+  },
   saveEntry(id, fields) {
     const now = new Date().toISOString();
     const was = state.entries?.[id] || {};
-    state.entries = { ...(state.entries || {}), [id]: { kind: "day", text: "", created: now, ...was, ...fields, deleted: false, updated: now } };
+    state.entries = {
+      ...(state.entries || {}),
+      [id]: { kind: "day", text: "", created: now, ...was, ...fields, deleted: false, updated: now },
+    };
     save();
   },
   deleteEntry(id) {
@@ -243,18 +383,46 @@ export const store = {
   removeWritten(where, key) {
     const was = state[where]?.[key];
     if (!was || was.deleted) return () => {};
-    const put = (v) => { state[where] = { ...(state[where] || {}), [key]: { ...v, updated: new Date().toISOString() } }; save(); };
+    const put = (v) => {
+      state[where] = { ...(state[where] || {}), [key]: { ...v, updated: new Date().toISOString() } };
+      save();
+    };
     put({ deleted: true });
     return () => put(was);
   },
-  allEntries: () => Object.entries(state.entries || {}).filter(([, v]) => !v.deleted && ((v.text || "").trim() || (v.title || "").trim() || (v.prayer || "").trim() || (v.gratitude || "").trim() || v.quotes?.length || v.pics?.length)).map(([id, v]) => ({ id, ...v })).sort((a, b) => b.created.localeCompare(a.created)),
-  allDiary: () => Object.entries(state.diary || {}).filter(([, v]) => !v.deleted).map(([day, v]) => ({ day, ...v })).sort((a, b) => b.day.localeCompare(a.day)),
-  allJournal: () => Object.entries(state.journal).filter(([, v]) => !v.deleted).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => b.updated.localeCompare(a.updated)),
+  allEntries: () =>
+    Object.entries(state.entries || {})
+      .filter(
+        ([, v]) =>
+          !v.deleted &&
+          ((v.text || "").trim() ||
+            (v.title || "").trim() ||
+            (v.prayer || "").trim() ||
+            (v.gratitude || "").trim() ||
+            v.quotes?.length ||
+            v.pics?.length),
+      )
+      .map(([id, v]) => ({ id, ...v }))
+      .sort((a, b) => b.created.localeCompare(a.created)),
+  allDiary: () =>
+    Object.entries(state.diary || {})
+      .filter(([, v]) => !v.deleted)
+      .map(([day, v]) => ({ day, ...v }))
+      .sort((a, b) => b.day.localeCompare(a.day)),
+  allJournal: () =>
+    Object.entries(state.journal)
+      .filter(([, v]) => !v.deleted)
+      .map(([k, v]) => ({ key: k, ...v }))
+      .sort((a, b) => b.updated.localeCompare(a.updated)),
   // Which questions were asked is always kept, so rounds stay fresh. The score history (the
   // "Bible knowledge" record) is kept only when they've chosen to keep it.
   askedQuestion(id) {
     const t = state.trivia;
-    state.trivia = { ...t, recent: [id, ...t.recent.filter((x) => x !== id)].slice(0, 150), seen: { ...(t.seen || {}), [id]: (t.seen?.[id] || 0) + 1 } };
+    state.trivia = {
+      ...t,
+      recent: [id, ...t.recent.filter((x) => x !== id)].slice(0, 150),
+      seen: { ...(t.seen || {}), [id]: (t.seen?.[id] || 0) + 1 },
+    };
     save();
   },
   recordTrivia(results, label, keepRecord = true) {
@@ -263,7 +431,12 @@ export const store = {
     state.trivia = {
       answered: keepRecord ? t.answered + results.length : t.answered,
       correct: keepRecord ? t.correct + correct : t.correct,
-      sessions: keepRecord ? [{ at: new Date().toISOString(), score: correct, total: results.length, label }, ...t.sessions].slice(0, 200) : t.sessions,
+      sessions: keepRecord
+        ? [
+            { at: new Date().toISOString(), score: correct, total: results.length, label },
+            ...t.sessions,
+          ].slice(0, 200)
+        : t.sessions,
       recent: t.recent,
       seen: t.seen || {},
     };
@@ -276,34 +449,70 @@ export const store = {
   // Saves the current walk through a path to the archive and starts it fresh.
   archivePath(pathId) {
     const reads = state.pathRead[pathId] || {};
-    const entry = { id: `${pathId}-${Date.now()}`, pathId, started: state.pathStarted[pathId] || new Date().toISOString(), ended: new Date().toISOString(), reads };
+    const entry = {
+      id: `${pathId}-${Date.now()}`,
+      pathId,
+      started: state.pathStarted[pathId] || new Date().toISOString(),
+      ended: new Date().toISOString(),
+      reads,
+    };
     state.archives = [entry, ...state.archives];
     state.pathRead = { ...state.pathRead, [pathId]: {} };
     state.pathStarted = { ...state.pathStarted, [pathId]: new Date().toISOString() };
     save();
     return entry;
   },
-  setMode(name, on) { state.modes = { ...state.modes, [name]: on }; save(); },
+  setMode(name, on) {
+    state.modes = { ...state.modes, [name]: on };
+    save();
+  },
   exportJSON: () => JSON.stringify({ ...state, apiBibleKey: "", esvKey: "" }, null, 2),
   // Account backup: everything except Bible keys.
   snapshot: () => ({ ...structuredClone(state), apiBibleKey: "", esvKey: "" }),
   // No reading, notes or journal yet (in this device's data, or in a backup's).
-  isEmpty: (d = state) => !Object.keys(d.read || {}).length && !Object.keys(d.journal || {}).length && !Object.keys(d.diary || {}).length && !Object.keys(d.entries || {}).length
-    && !Object.keys(d.visits || {}).length && !Object.keys(d.favorites || {}).length && !Object.values(d.pathRead || {}).some((m) => Object.keys(m || {}).length),
+  isEmpty: (d = state) =>
+    !Object.keys(d.read || {}).length &&
+    !Object.keys(d.journal || {}).length &&
+    !Object.keys(d.diary || {}).length &&
+    !Object.keys(d.entries || {}).length &&
+    !Object.keys(d.visits || {}).length &&
+    !Object.keys(d.favorites || {}).length &&
+    !Object.values(d.pathRead || {}).some((m) => Object.keys(m || {}).length),
   restore(data) {
-    state = fromSaved(data, { apiBibleKey: state.apiBibleKey, esvKey: state.esvKey, owner: state.owner }); save();
+    state = fromSaved(data, { apiBibleKey: state.apiBibleKey, esvKey: state.esvKey, owner: state.owner });
+    save();
   },
   // Brings in progress from another device without losing anything here: read marks, favorites,
   // visits, path progress and archives are combined; for a journal entry the newer one is kept.
   mergeFrom(data) {
     if (!data) return false;
-    const before = JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath, state.place]);
+    const before = JSON.stringify([
+      state.read,
+      state.favorites,
+      state.visits,
+      state.pathRead,
+      state.pathStarted,
+      state.journal,
+      state.diary,
+      state.entries,
+      state.highlights,
+      state.removed,
+      state.archives.length,
+      state.trivia,
+      state.activePath,
+      state.place,
+    ]);
     const newer = (a, b) => (!a ? b : !b ? a : (b.updated || "") > (a.updated || "") ? b : a);
-    const byNewer = (mine = {}, theirs = {}) => { const out = { ...mine }; for (const [k, v] of Object.entries(theirs)) out[k] = newer(out[k], v); return out; };
+    const byNewer = (mine = {}, theirs = {}) => {
+      const out = { ...mine };
+      for (const [k, v] of Object.entries(theirs)) out[k] = newer(out[k], v);
+      return out;
+    };
     state.read = { ...(data.read || {}), ...state.read };
     state.favorites = { ...(data.favorites || {}), ...state.favorites };
     const visits = { ...state.visits };
-    for (const [k, v] of Object.entries(data.visits || {})) if (!visits[k] || (v.count || 0) > (visits[k].count || 0)) visits[k] = v;
+    for (const [k, v] of Object.entries(data.visits || {}))
+      if (!visits[k] || (v.count || 0) > (visits[k].count || 0)) visits[k] = v;
     state.visits = visits;
     const pr = { ...state.pathRead };
     for (const [p, m] of Object.entries(data.pathRead || {})) pr[p] = { ...(m || {}), ...(pr[p] || {}) };
@@ -318,18 +527,49 @@ export const store = {
     if (data.merryChristmas) state.merryChristmas = true;
     // Picked a look on another device but not on this one? Use it here too. A look picked on this device stays.
     const newLook = pickedLook(data) && !pickedLook(state);
-    if (newLook) { state.style = data.style; state.lookPicked = true; }
+    if (newLook) {
+      state.style = data.style;
+      state.lookPicked = true;
+    }
     if (!state.activePath && data.activePath) state.activePath = data.activePath;
     state.highlights = byNewer(state.highlights, data.highlights);
     if (data.place && (data.place.at || "") > (state.place?.at || "")) state.place = data.place;
     // Un-marked on one device: stays un-marked everywhere, unless it was marked again later.
     const removed = { ...(data.removed || {}) };
-    for (const [k, at] of Object.entries(state.removed || {})) if (!removed[k] || at > removed[k]) removed[k] = at;
+    for (const [k, at] of Object.entries(state.removed || {}))
+      if (!removed[k] || at > removed[k]) removed[k] = at;
     state.removed = removed;
-    const drop = (obj, prefix) => { for (const k of Object.keys(obj)) { const at = removed[`${prefix}${k}`]; if (at && at >= obj[k]) delete obj[k]; } };
-    drop(state.read, "read:"); drop(state.favorites, "fav:");
-    for (const [pid, m] of Object.entries(state.pathRead)) { const c = { ...m }; drop(c, `path:${pid}:`); state.pathRead[pid] = c; }
-    const changed = before !== JSON.stringify([state.read, state.favorites, state.visits, state.pathRead, state.pathStarted, state.journal, state.diary, state.entries, state.highlights, state.removed, state.archives.length, state.trivia, state.activePath, state.place]);
+    const drop = (obj, prefix) => {
+      for (const k of Object.keys(obj)) {
+        const at = removed[`${prefix}${k}`];
+        if (at && at >= obj[k]) delete obj[k];
+      }
+    };
+    drop(state.read, "read:");
+    drop(state.favorites, "fav:");
+    for (const [pid, m] of Object.entries(state.pathRead)) {
+      const c = { ...m };
+      drop(c, `path:${pid}:`);
+      state.pathRead[pid] = c;
+    }
+    const changed =
+      before !==
+      JSON.stringify([
+        state.read,
+        state.favorites,
+        state.visits,
+        state.pathRead,
+        state.pathStarted,
+        state.journal,
+        state.diary,
+        state.entries,
+        state.highlights,
+        state.removed,
+        state.archives.length,
+        state.trivia,
+        state.activePath,
+        state.place,
+      ]);
     if (changed || newLook) save();
     return changed || newLook;
   },
@@ -339,22 +579,40 @@ export const store = {
   // Takes the Bible keys off this device completely: from here, the safety copy, and anyone's
   // place kept on a shared tablet.
   forgetKeys() {
-    state.apiBibleKey = ""; state.esvKey = ""; save();
+    state.apiBibleKey = "";
+    state.esvKey = "";
+    save();
     try {
       for (const k of Object.keys(localStorage)) {
         if (k !== `${KEY}:safety` && !k.startsWith(`${KEY}:person:`)) continue;
         const kept = JSON.parse(localStorage.getItem(k));
-        if (kept?.apiBibleKey || kept?.esvKey) localStorage.setItem(k, JSON.stringify({ ...kept, apiBibleKey: "", esvKey: "" }));
+        if (kept?.apiBibleKey || kept?.esvKey)
+          localStorage.setItem(k, JSON.stringify({ ...kept, apiBibleKey: "", esvKey: "" }));
       }
-    } catch { /* storage blocked */ }
+    } catch {
+      /* storage blocked */
+    }
   },
   switchPerson(userId) {
     if (!userId || state.owner === userId) return false;
-    if (!state.owner) { state.owner = userId; save(); return false; } // saved before accounts were tracked
+    if (!state.owner) {
+      state.owner = userId;
+      save();
+      return false;
+    } // saved before accounts were tracked
     const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
-    try { localStorage.setItem(`${KEY}:person:${state.owner}`, JSON.stringify(state)); } catch { /* full: their account backup still has it */ }
+    try {
+      localStorage.setItem(`${KEY}:person:${state.owner}`, JSON.stringify(state));
+    } catch {
+      /* full: their account backup still has it */
+    }
     let theirs = null;
-    try { theirs = JSON.parse(localStorage.getItem(`${KEY}:person:${userId}`)); localStorage.removeItem(`${KEY}:person:${userId}`); } catch { /* none */ }
+    try {
+      theirs = JSON.parse(localStorage.getItem(`${KEY}:person:${userId}`));
+      localStorage.removeItem(`${KEY}:person:${userId}`);
+    } catch {
+      /* none */
+    }
     state = fromSaved(theirs || { dataVersion: DATA_VERSION }, { ...device, owner: userId });
     save();
     return true;

@@ -1,0 +1,257 @@
+// The four Bible studies: progress, the next reading and the one-year pace.
+import { headerScene } from "../art/art.js";
+import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "../core/books.js";
+import { $, esc } from "../core/dom.js";
+import { PATH_BY_ID, PATH_ORDER, expandReading, pathChapters, readingLabel } from "../core/paths.js";
+import { store } from "../core/store.js";
+import { shownLook } from "./appearance.js";
+import { celebrate } from "./celebrations.js";
+import { renderMargin } from "./drawers.js";
+import { PATH_ICONS, pathCardsHtml, wirePathCards } from "./home.js";
+import { archiveHtml, fmtDate, setSegment, wireArchive } from "./my-reading.js";
+import { showView } from "./navigation.js";
+import { goPassage } from "./open-passages.js";
+import { chapterButtons } from "./passage-picker.js";
+import { openChapter } from "./reader.js";
+import { audienceNoteHtml } from "./study-sheet.js";
+
+/* ---------- Progress tracker ---------- */
+export function renderProgress() {
+  const total = store.totalRead();
+  $("#overallCount").textContent = `${total} of ${TOTAL_CHAPTERS} chapters`;
+  $("#overallBar").style.width = `${(total / TOTAL_CHAPTERS) * 100}%`;
+  const section = (t, label) =>
+    `<p class="testament-title">${label}</p>${BOOKS.filter((b) => b.testament === t)
+      .map((b) => {
+        const n = store.readCount(b.id);
+        return `<details class="book-row" data-book="${b.id}"><summary><span>${esc(b.name)}</span><span class="count">${n}/${b.chapters}</span><div class="bar"><span style="width:${(n / b.chapters) * 100}%"></span></div></summary><div class="chapter-grid"></div></details>`;
+      })
+      .join("")}`;
+  const list = $("#bookList");
+  list.innerHTML = section("OT", "Old Testament") + section("NT", "New Testament");
+  list.querySelectorAll("details").forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (!d.open) return;
+      const b = BOOK_BY_ID[d.dataset.book];
+      const grid = d.querySelector(".chapter-grid");
+      grid.innerHTML = chapterButtons(b);
+      grid.querySelectorAll("[data-ch]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          goPassage(b.id, Number(btn.dataset.ch));
+        }),
+      );
+    }),
+  );
+}
+
+/* ---------- Study paths ---------- */
+export function pathIndex(pathId, book, chapter) {
+  return pathChapters(pathId).findIndex((c) => c.book === book && c.chapter === chapter);
+}
+
+export function nextUnread(pathId) {
+  return pathChapters(pathId).find((c) => !store.isPathRead(pathId, c.book, c.chapter)) || null;
+}
+
+export function updatePathBits() {
+  const pathId = store.get("activePath");
+  const { book, chapter } = store.get("last");
+  const banner = $("#pathBanner"),
+    btn = $("#nextInPath");
+  if (!pathId) {
+    banner.hidden = true;
+    btn.hidden = true;
+    return;
+  }
+  const list = pathChapters(pathId);
+  const i = pathIndex(pathId, book, chapter);
+  const p = PATH_BY_ID[pathId];
+  banner.hidden = false;
+  banner.textContent = `${p.name} · Part ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length.toLocaleString("en-US")} chapters`;
+  const next = list[i + 1];
+  btn.hidden = !next;
+  if (next) {
+    btn.textContent = `Next on your ${p.short} path: ${BOOK_BY_ID[next.book].name} ${next.chapter} ›`;
+    btn.onclick = () => openChapter(next.book, next.chapter);
+  }
+  // Wandered off to read something else? One tap goes back to your place on the path.
+  let back = $("#backToPlace");
+  if (!back) {
+    back = Object.assign(document.createElement("button"), {
+      id: "backToPlace",
+      className: "next-in-path back-to-place",
+    });
+    btn.after(back);
+  }
+  const place = nextUnread(pathId);
+  const away =
+    place &&
+    !(place.book === book && place.chapter === chapter) &&
+    !(next && place.book === next.book && place.chapter === next.chapter);
+  back.hidden = !away;
+  if (away) {
+    back.textContent = `↩ Back to my place: ${BOOK_BY_ID[place.book].name} ${place.chapter}`;
+    back.onclick = () => goPassage(place.book, place.chapter);
+  }
+}
+
+// The way into My reading: every book with what's been read, the history, and saved verses.
+const myBibleCardHtml = () =>
+  `<button class="mybible-go to-mybible" id="toMyBible"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>My reading</strong><small>What you've read, your history, and your saved verses</small></span><span aria-hidden="true">›</span></button>`;
+const wireMyBibleCard = () =>
+  $("#toMyBible").addEventListener("click", () => {
+    setSegment("progress");
+    showView("books");
+  });
+export function renderPath() {
+  const view = $("#pathView");
+  const active = store.get("activePath");
+  if (!active) {
+    view.innerHTML = `${headerScene(shownLook())}<h1>Bible study</h1>
+      <p class="muted">Four ways through the whole Bible. Pick one to start. You can switch any time, and each one keeps your place.</p>
+      ${pathCardsHtml()}${myBibleCardHtml()}${archiveHtml()}`;
+    wireMyBibleCard();
+    wirePathCards(view);
+    wireArchive(view);
+    return;
+  }
+  const p = PATH_BY_ID[active];
+  const list = pathChapters(active);
+  const done = store.pathReadCount(active);
+  const next = nextUnread(active);
+  if (Number.isNaN(new Date((store.get("pathStarted") || {})[active]).getTime()))
+    store.set("pathStarted", { ...(store.get("pathStarted") || {}), [active]: new Date().toISOString() }); // brought in without a start date
+  const plan = store.get("yearPace") ? todayPlan(active) : null;
+  const started = store.get("pathStarted")[active];
+  const days = Math.floor((Date.now() - new Date(started)) / 86400000); // whole days since starting
+  const yearPace = Math.floor((days / 365) * list.length);
+  const paceText =
+    done >= yearPace
+      ? "You're on pace to finish within a year."
+      : `${yearPace - done} chapters behind a one-year pace. No pressure: go at your own pace.`;
+  const switcher = `<div class="path-switch" aria-label="All my studies">${PATH_ORDER.map((id) => {
+    const d = store.pathReadCount(id),
+      t = pathChapters(id).length;
+    return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
+  }).join("")}</div>`;
+  const chapters = (n) => n.toLocaleString("en-US");
+  // The study they're on comes first, with one big button. Then the four studies, then this study's
+  // chapters, folded so only the part being read is open.
+  view.innerHTML = `${headerScene(shownLook())}
+    <section class="study-now" data-study="${active}" aria-label="The study you're on">
+      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${Math.round((done / list.length) * 100)}%</span></div>
+      <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
+      ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
+      ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong><span>${esc(plan.note)}</span></p>` : `<p class="sn-today"><span>${paceText}</span></p>`}
+      <p class="muted small-print">${chapters(done)} of ${chapters(list.length)} chapters read · started ${fmtDate(started)}</p>
+    </section>
+    <h2 class="study-h">My four studies</h2>
+    ${switcher}
+    ${myBibleCardHtml()}
+    <h2 class="study-h">Everything in this study</h2>
+    <div id="stageList" data-study="${active}">${p.stages
+      .map((s, si) => {
+        const chs = list.filter((c) => c.stage === si);
+        const n = chs.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
+        return `<details class="stage${n === chs.length ? " is-done" : ""}" ${next && next.stage === si ? "open" : ""}>
+        <summary><span class="stage-n" aria-hidden="true">${n === chs.length ? "✓" : si + 1}</span><strong>${esc(s.title)}</strong><span class="count">${n} of ${chs.length}</span><span class="about">${esc(s.about)}</span></summary>
+        ${s.readings
+          .map((r) => {
+            const rc = expandReading(r),
+              rn = rc.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
+            const here = next && rc.some((c) => c.book === next.book && c.chapter === next.chapter);
+            return `<details class="reading" ${here ? "open" : ""}><summary><strong>${esc(readingLabel(r))}</strong><span class="count">${rn === rc.length ? "✓ Read" : `${rn} of ${rc.length}`}</span></summary>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}<div class="chapter-grid">${rc
+              .map((c) => {
+                const read = store.isPathRead(active, c.book, c.chapter);
+                const cls = [
+                  read && "is-read",
+                  next && next.book === c.book && next.chapter === c.chapter && "is-here",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+                return `<button class="${cls}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}${read ? ", read" : ""}">${c.chapter}</button>`;
+              })
+              .join("")}</div></details>`;
+          })
+          .join("")}
+      </details>`;
+      })
+      .join("")}</div>
+    <p class="path-note">${esc(p.note)}</p>
+    <div class="walk-again"><button class="small" id="walkAgain">Start this study over</button></div>
+    <div id="walkConfirm"></div>
+    ${archiveHtml()}`;
+  wireMyBibleCard();
+  wireArchive(view);
+  $("#walkAgain").addEventListener("click", () => {
+    $("#walkConfirm").innerHTML =
+      `<div class="confirm-box">This saves what you've read so far (${chapters(done)} chapters) under My past walks and starts ${esc(p.name)} from the beginning. Your journal, notes and saved verses stay as they are.
+      <div class="row"><button class="small" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
+    $("#walkYes").addEventListener("click", () => {
+      store.archivePath(active);
+      renderPath();
+      updatePathBits();
+      celebrate();
+    });
+    $("#walkNo").addEventListener("click", () => {
+      $("#walkConfirm").innerHTML = "";
+    });
+  });
+  $("#continuePath")?.addEventListener("click", () => {
+    goPassage(next.book, next.chapter);
+  });
+  view.querySelectorAll("[data-b]").forEach((b) =>
+    b.addEventListener("click", () => {
+      goPassage(b.dataset.b, Number(b.dataset.c));
+    }),
+  );
+  view.querySelectorAll("[data-switch]").forEach((b) =>
+    b.addEventListener("click", () => {
+      store.startPath(b.dataset.switch);
+      updatePathBits();
+      renderMargin();
+      renderPath();
+    }),
+  );
+}
+
+const DAY = 86400000;
+const isToday = (iso) => iso && new Date(iso).toDateString() === new Date().toDateString();
+// Spreads the chapters still unread over the days left in the year. If you fall
+// behind, the daily amount grows a little; if you read ahead, it shrinks.
+export function todayPlan(pathId) {
+  const list = pathChapters(pathId);
+  const reads = store.get("pathRead")[pathId] || {};
+  // A path brought in from another device may have no start date yet: count from today.
+  let started = new Date((store.get("pathStarted") || {})[pathId]).getTime();
+  if (!Number.isFinite(started)) {
+    started = Date.now();
+    store.set("pathStarted", { ...(store.get("pathStarted") || {}), [pathId]: new Date().toISOString() });
+  }
+  const end = started + 365 * DAY;
+  const daysLeft = Math.max(1, Math.ceil((end - Date.now()) / DAY));
+  const readToday = Object.values(reads).filter(isToday).length;
+  const unread = list.filter((c) => !reads[`${c.book}.${c.chapter}`]);
+  const remainingAtStart = unread.length + readToday;
+  const perDay = Math.max(1, Math.ceil(remainingAtStart / daysLeft));
+  const left = Math.max(0, perDay - readToday);
+  const chunk = unread.slice(0, left);
+  const label = chunk.length ? describeRun(chunk) : "";
+  const note =
+    Date.now() > end
+      ? ` Your year is up, and that's fine: ${unread.length} chapters to go.`
+      : ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this study by ${fmtDate(new Date(end).toISOString())}.`;
+  return { left, label, note, perDay };
+}
+
+function describeRun(chs) {
+  const groups = [];
+  for (const c of chs) {
+    const g = groups[groups.length - 1];
+    if (g && g.book === c.book && g.to === c.chapter - 1) g.to = c.chapter;
+    else groups.push({ book: c.book, from: c.chapter, to: c.chapter });
+  }
+  return groups
+    .map((g) => `${BOOK_BY_ID[g.book].name} ${g.from}${g.to > g.from ? `–${g.to}` : ""}`)
+    .join(", ");
+}

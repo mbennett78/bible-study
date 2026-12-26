@@ -6,7 +6,8 @@ import { SPEAKER_ON } from "../core/icons.js";
 const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
 const speech = () => import("../core/speech.js");
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const STEPS = [
   ["Read it", "Read it out loud two or three times."],
   ["Every other word", "Say the whole verse. Tap a blank to peek."],
@@ -16,11 +17,14 @@ const STEPS = [
 
 // Split into words and the spaces and punctuation around them.
 export function heartWords(text) {
-  return String(text).split(/(\s+)/).filter(Boolean).map((t) => {
-    if (/^\s+$/.test(t)) return { space: t };
-    const m = t.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}'’-]+)([^\p{L}\p{N}]*)$/u);
-    return m ? { pre: m[1], word: m[2], post: m[3] } : { pre: t, word: "", post: "" };
-  });
+  return String(text)
+    .split(/(\s+)/)
+    .filter(Boolean)
+    .map((t) => {
+      if (/^\s+$/.test(t)) return { space: t };
+      const m = t.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}'’-]+)([^\p{L}\p{N}]*)$/u);
+      return m ? { pre: m[1], word: m[2], post: m[3] } : { pre: t, word: "", post: "" };
+    });
 }
 
 // How a word shows at a step (0 to 3); i is its place among the words.
@@ -36,17 +40,22 @@ export function openHeart({ ref, text, ver = "" }) {
   dlg.className = "word-sheet heart-sheet";
   dlg.setAttribute("aria-label", `Learn ${ref} by heart`);
   const words = heartWords(text);
-  let step = 0, showAll = false;
+  let step = 0,
+    showAll = false;
   const paint = () => {
     let n = -1;
-    const body = words.map((w) => {
-      if (w.space) return w.space;
-      if (!w.word) return esc(w.pre);
-      n++;
-      const s = shown(w.word, n, showAll ? 0 : step);
-      const inner = s.hidden ? `<button type="button" class="hw-blank" data-word="${esc(w.word)}" aria-label="Hidden word, tap to peek">${esc(s.text)}<span aria-hidden="true">${"_".repeat(Math.max(2, Math.min(8, w.word.length - (s.hint ? 1 : 0))))}</span></button>` : esc(s.text);
-      return `${esc(w.pre)}${inner}${esc(w.post)}`;
-    }).join("");
+    const body = words
+      .map((w) => {
+        if (w.space) return w.space;
+        if (!w.word) return esc(w.pre);
+        n++;
+        const s = shown(w.word, n, showAll ? 0 : step);
+        const inner = s.hidden
+          ? `<button type="button" class="hw-blank" data-word="${esc(w.word)}" aria-label="Hidden word, tap to peek">${esc(s.text)}<span aria-hidden="true">${"_".repeat(Math.max(2, Math.min(8, w.word.length - (s.hint ? 1 : 0))))}</span></button>`
+          : esc(s.text);
+        return `${esc(w.pre)}${inner}${esc(w.post)}`;
+      })
+      .join("");
     const [name, how] = STEPS[step];
     dlg.innerHTML = `<div class="ws-head"><h2>🧠 Learn ${esc(ref)} by heart</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
       <ol class="heart-steps" aria-label="Steps">${STEPS.map(([s], i) => `<li class="${i === step ? "on" : i < step ? "done" : ""}">${i < step ? "✓ " : ""}${esc(s)}</li>`).join("")}</ol>
@@ -62,23 +71,47 @@ export function openHeart({ ref, text, ver = "" }) {
       <p class="heart-cheer" role="status"></p>`;
   };
   dlg.addEventListener("click", (e) => {
-    if (e.target === dlg) { dlg.close(); return; }
+    if (e.target === dlg) {
+      dlg.close();
+      return;
+    }
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.classList.contains("ws-close")) { dlg.close(); return; }
-    if (b.classList.contains("hw-blank")) { b.classList.add("peek"); b.textContent = b.dataset.word; return; }
+    if (b.classList.contains("ws-close")) {
+      dlg.close();
+      return;
+    }
+    if (b.classList.contains("hw-blank")) {
+      b.classList.add("peek");
+      b.textContent = b.dataset.word;
+      return;
+    }
     const h = b.dataset.h;
-    if (h === "hear") { speech().then(({ sayAloud, stopSaying }) => { stopSaying(); sayAloud(`${text}. ${ref}.`, { rate: 0.9 }); }); return; }
-    if (h === "next") { step = Math.min(3, step + 1); showAll = false; }
-    else if (h === "back") { step = Math.max(0, step - 1); showAll = false; }
-    else if (h === "show") showAll = !showAll;
+    if (h === "hear") {
+      speech().then(({ sayAloud, stopSaying }) => {
+        stopSaying();
+        sayAloud(`${text}. ${ref}.`, { rate: 0.9 });
+      });
+      return;
+    }
+    if (h === "next") {
+      step = Math.min(3, step + 1);
+      showAll = false;
+    } else if (h === "back") {
+      step = Math.max(0, step - 1);
+      showAll = false;
+    } else if (h === "show") showAll = !showAll;
     else if (h === "done") {
-      dlg.querySelector(".heart-cheer").textContent = `Well done! "Your word I have treasured in my heart" (Psalm 119:11). Come back tomorrow and say it again.`;
+      dlg.querySelector(".heart-cheer").textContent =
+        `Well done! "Your word I have treasured in my heart" (Psalm 119:11). Come back tomorrow and say it again.`;
       return;
     }
     paint();
   });
-  dlg.addEventListener("close", () => { if (canSpeak) speechSynthesis.cancel(); dlg.remove(); });
+  dlg.addEventListener("close", () => {
+    if (canSpeak) speechSynthesis.cancel();
+    dlg.remove();
+  });
   paint();
   document.body.append(dlg);
   dlg.showModal();
@@ -96,7 +129,8 @@ export function onThisDay(items, when, now = new Date()) {
     if (Number.isNaN(d.getTime())) continue;
     const years = now.getFullYear() - d.getFullYear();
     if (years < 1) continue;
-    if (`${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` === md) out.push({ item, years });
+    if (`${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` === md)
+      out.push({ item, years });
   }
   return out.sort((a, b) => a.years - b.years);
 }

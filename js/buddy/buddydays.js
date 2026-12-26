@@ -8,8 +8,20 @@ export const BIRTHDAY = { m: 8, d: 3 };
 
 // Now, on Central time. Tests (and the preview) can set window.__buddyNow to a time in ms.
 export function ctNow(ms = globalThis.__buddyNow ?? Date.now()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
-    .formatToParts(new Date(ms)).filter((p) => p.type !== "literal").map((p) => [p.type, Number(p.value)]));
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ,
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date(ms))
+      .filter((p) => p.type !== "literal")
+      .map((p) => [p.type, Number(p.value)]),
+  );
   const { year: y, month: m, day: d, hour: h, minute: min } = parts;
   const key = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   return { y, m, d, h, min, key };
@@ -19,7 +31,8 @@ export const ageIn = (y) => y - BORN;
 
 // Days until Christmas (0 on Christmas Day), or -1 after it.
 function toChristmas(t) {
-  const a = Date.UTC(t.y, t.m - 1, t.d), b = Date.UTC(t.y, 11, 25);
+  const a = Date.UTC(t.y, t.m - 1, t.d),
+    b = Date.UTC(t.y, 11, 25);
   return a > b ? -1 : Math.round((b - a) / 864e5);
 }
 
@@ -35,7 +48,14 @@ export function special(t = ctNow()) {
   if (md === "12-24") return { kind: "christmaseve" };
   const left = toChristmas(t);
   if (left > 0 && left <= 25) return { kind: "countdown", days: left };
-  if (t.m === BIRTHDAY.m && t.d === BIRTHDAY.d) return { kind: "birthday", age: ageIn(t.y), gift: "lure", evening: t.h >= 18, cakeTime: t.h > 19 || (t.h === 19 && t.min >= 30) };
+  if (t.m === BIRTHDAY.m && t.d === BIRTHDAY.d)
+    return {
+      kind: "birthday",
+      age: ageIn(t.y),
+      gift: "lure",
+      evening: t.h >= 18,
+      cakeTime: t.h > 19 || (t.h === 19 && t.min >= 30),
+    };
   if (md === "7-4") return { kind: "july4" };
   return null;
 }
@@ -58,4 +78,5 @@ export function dayMood(t = ctNow(), cheered = false) {
   const [happy, calm, grumpy] = offDay ? [0.3, 0.6, 0.85] : [0.6, 0.9, 0.95];
   return r < happy ? "happy" : r < calm ? "calm" : r < grumpy ? "grumpy" : "sleepy";
 }
+
 export const moodBlock = (t = ctNow()) => `${t.key}:${Math.floor(t.h / 3)}`;
