@@ -709,7 +709,7 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 /* Split screen, at the far right of the row. While it is on, its little picture becomes an ✕. */
 .pass-bar .split-btn { padding: 4px 14px 4px 12px; }
 .pass-bar .split-mark { display: inline-block; font-size: .95rem; color: var(--page-deep); }
-.pass-bar .split-btn[aria-pressed="true"] .split-mark { width: auto; height: auto; border: 0; background: none; }
+.pass-bar .split-btn[aria-pressed="true"] .split-mark { width: auto; height: auto; border: 0; background: none; line-height: 1; }
 .pass-bar .split-btn[aria-pressed="true"] .split-mark::before { content: "✕"; font-weight: 700; }
 @media (max-width: 899.98px) { .jump-more { display: none; } } /* more room for the open passages */
 @media (max-width: 599.98px) { .split-more { display: none; } .pass-bar { gap: 6px; } }
