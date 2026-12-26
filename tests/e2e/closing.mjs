@@ -52,7 +52,7 @@ const POPUPS = [
   ["Bible Spin", (p) => tap(p, ".tabbar [data-open-games]"), "dialog.quest", { outside: false }], // fills the screen
   ["practice quiz", async (p) => { await tap(p, ".tabbar [data-open-games]"); await p.$eval("[data-practice]", (b) => b.click()); }, "dialog.game"],
   ["My Bible tab", async (p) => { await view(p, "read"); await tap(p, "#booksTab"); }, "#margin", { panel: true }],
-  ["Reference & Resources tab", async (p) => { await view(p, "read"); await tap(p, "#refEdge"); }, "#refDrawer", { panel: true }],
+  ["Reference & Resources tab", async (p) => { await view(p, "read"); await tap(p, "#refEdge"); }, "#studyNotes", { panel: true }],
   ["the tour", async (p) => { await view(p, "settings"); await tap(p, "#view-settings [data-tour]"); }, ".tour-card", { outside: false }], // people tap the things it points at
 ];
 // Can someone see and press a Close button right now?

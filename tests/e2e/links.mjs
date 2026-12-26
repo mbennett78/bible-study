@@ -89,7 +89,7 @@ try {
     // Settings jumps.
     await page.$eval('nav.tabbar [data-view="settings"]', (b) => b.click()); await page.waitForTimeout(300);
     const groups = await page.$$eval("#view-settings details.set-group", (ds) => ds.map((d) => d.querySelectorAll(".card").length));
-    check(`${label}: every Settings group opens to something`, groups.length === 6 && groups.every((n) => n > 0), JSON.stringify(groups));
+    check(`${label}: every Settings group opens to something`, groups.length === 7 && groups.every((n) => n > 0), JSON.stringify(groups));
 
     // Web links: https, open in a new tab, safe.
     const links = await page.$$eval("a[href]", (as) => as.map((a) => ({ href: a.getAttribute("href"), target: a.target, rel: a.rel })));
