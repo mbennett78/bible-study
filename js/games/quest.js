@@ -27,8 +27,8 @@ import { TRIVIA } from "./trivia-bank.js";
 import { gameQuestions, loadGameQuestions } from "./question-pool.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
 import { loadSeasonQuestions, pickSeasonQuestions, seasonQuestions, sourceLink } from "./season-questions.js";
-import { holidayPeek } from "./season-art.js";
-import { crewTrim, seasonHero } from "./season-scenes.js";
+import { crewTrim } from "./crew-trims.js";
+import { seasonHero, seasonPeek } from "./season-art.js";
 import { dressForSeason, gameSeason, seasonBanner } from "./seasons.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
@@ -1105,7 +1105,7 @@ export function createQuest({
     const order = q.choices.map((_, k) => k).sort(() => Math.random() - 0.5);
     const title = `<div class="q-cat">${season ? `${season.icon} ${season.name}` : "⭐ Bonus"} ${n + 1} of ${of}<small>${esc(cat.name)} · +${BONUS_COINS} 🪙</small></div>`;
     paint(`<div class="q-ask q-bonus" style="--cc:${cat.color}">
-      ${season ? holidayPeek(season.id, title) : title}
+      ${season ? seasonPeek(season.id, title) : title}
       <div class="q-row">${candle()}<div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
       <div class="q-choices">${order.map((k, i) => `<button class="q-choice" data-k="${k}" style="--d:${0.15 + i * 0.06}s"><span class="q-letter">${"ABCD"[i]}</span>${esc(q.choices[k])}</button>`).join("")}</div></div>`);
     const total = round.secs * 1000,
