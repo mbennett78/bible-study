@@ -2,6 +2,8 @@
 
 These are the family's rules for every study note in the app: history, geography, science, original-language words, the main Christian views, and scholars. Anyone adding notes follows them.
 
+**Bible quotes** in the notes, titles, quizzes and games are the exact words of the Berean Standard Bible, which is in the public domain. Quotes from a named writer and labelled comparisons of versions stay as they are.
+
 ## Why this app exists
 To help the family grow in faith together: to love the Lord our God with all our heart and to love others (Matthew 22:37-39), to understand God's grace through Jesus, forgiveness and the hope of salvation, and to live it out every day. It is a gift for every age, from grandchildren to great-grandparents.
 - The Bible, Jesus and our faith stay at the center.

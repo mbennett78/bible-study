@@ -126,7 +126,7 @@ export default {
       today: [{ who: "F. Furman Kearley", say: "The leaders in Babylon were sitting at Ezekiel's house. Some people think that meetings like this were how synagogues began.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [7, 18], head: "Behind the wall",
-      text: "God shows him what people are doing in secret. Leaders burn incense to pictures of animals. Others bow to the sun. They say, \"The LORD seeth us not.\"",
+      text: "God shows him what people are doing in secret. Leaders burn incense to pictures of animals. Others bow to the sun. They say, \"The LORD does not see us.\"",
       old: [
         ["gill", "God's glory was \"In the temple, between the cherubim\""],
         ["wesley", "\"It is the upright heart which God regards, and not the loud voice\""],
@@ -289,7 +289,7 @@ export default {
       today: [{ who: "Bob Utley", say: "Trusting God is something for every day. It isn't only for worship time.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [21, 32], head: "Turn and live",
-      text: "If a person who's done wrong turns around, God won't hold the past against them. He asks, \"Why will ye die?\" He isn't happy when anyone dies.",
+      text: "If a person who's done wrong turns around, God won't hold the past against them. He asks, \"Why should you die.\" He isn't happy when anyone dies.",
       old: [
         ["gill", "his sins \"shall not be charged upon his conscience\""],
       ],
@@ -339,7 +339,7 @@ export default {
       today: [{ who: "Bob Utley", say: "The people still in Jerusalem didn't believe that this could really happen to them.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [18, 32], head: "Which road?",
-      text: "The king of Babylon comes to a fork in the road, and he'll take the one to Jerusalem. The crown comes off the king of Judah, \"until he come whose right it is.\" Many Christians believe that this means Jesus.",
+      text: "The king of Babylon comes to a fork in the road, and he'll take the one to Jerusalem. The crown comes off the king of Judah, \"until the arrival of Him to whom it belongs.\" Many Christians believe that this means Jesus.",
       old: [
         ["wesley", "\"in due time he shall have the possession of it\""],
       ],
@@ -528,7 +528,7 @@ export default {
       ],
     },
     { v: [10, 20], head: "Turn back",
-      text: "The people feel that there's no hope left. God says that He doesn't want anyone to die, and He begs them, \"Turn ye, turn ye.\" Anyone can turn around.",
+      text: "The people feel that there's no hope left. God says that He doesn't want anyone to die, and He begs them, \"Turn! Turn from your evil ways!\" Anyone can turn around.",
       old: [
         ["gill", "\"as for God, his way and methods, both of providence and grace, were right and good\""],
         ["wesley", "they were saying, \"'tis too late to hope\""],
@@ -572,7 +572,7 @@ export default {
       today: [{ who: "Bob Utley", say: "In the prophets, Edom often stands for everyone who fights against God.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [10, 15], head: "The LORD was there",
-      text: "Edom said, \"These two nations and these two lands will be mine.\" But God was there, and He heard every word.",
+      text: "Edom said, \"These two nations and countries will be ours.\" But God was there, and He heard every word.",
       old: [
         ["spurgeon", "\"We are constantly opposed, and yet perpetually preserved!\""],
         ["gill", "they thought \"that their land was theirs, which gave them great joy\""],

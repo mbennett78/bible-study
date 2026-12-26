@@ -167,7 +167,7 @@ export default {
         ["spurgeon", "\"Let the lion spring upon us, if Jehovah steps between we need no better defence.\""],
         ["moody", "\"Death, man's awakening.\""],
       ],
-      today: [{ who: "Bob Utley", say: "The \"apple of the eye\" is a picture of tender care for someone very dear.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Bob Utley", say: "The \"apple of Your eye\" is a picture of tender care for someone very dear.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   18: [
@@ -462,7 +462,7 @@ export default {
   ],
   42: [
     { v: [1, 11], head: "As thirsty as a deer",
-      text: "The writer is far from God's house, and he misses it. He talks to himself: \"Why are you in despair, O my soul?\" Then he answers, \"Hope in God.\"",
+      text: "The writer is far from God's house, and he misses it. He talks to himself: \"Why are you downcast, O my soul?\" Then he answers, \"Hope in God.\"",
       old: [
         ["spurgeon", "\"David talks like a sick child to its mother, and we should learn to imitate him.\""],
         ["rotherham", "\"To thirst for God as a living God, we must first know him to be such\""],

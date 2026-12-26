@@ -199,7 +199,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "God had warned them many times through the prophets.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
     },
     { v: [13, 21], head: "Nobody turns back",
-      text: "Even after trouble, the people don't turn to God. Their leaders lead them the wrong way, and in the end they fight each other. \"His hand is stretched out still\" is said over and over.",
+      text: "Even after trouble, the people don't turn to God. Their leaders lead them the wrong way, and in the end they fight each other. \"His hand is still upraised\" is said over and over.",
       old: [],
       today: [{ who: "Paul T. Butler", say: "Wrongdoing spreads like fire through dry grass, and it doesn't stop at rich or poor.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
     },
@@ -297,7 +297,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "When a cruel power falls, the whole world can rest a little.", url: "https://www.abiblecommentary.com/commentaryonisaiah14.pdf" }],
     },
     { v: [12, 23], head: "Fallen from heaven",
-      text: "The king said in his heart, \"I will be like the most High.\" Instead, he's brought down to the grave like anyone else.",
+      text: "The king said in his heart, \"I will make myself like the Most High.\" Instead, he's brought down to the grave like anyone else.",
       old: [
         ["gill", "this \"shows the pride and haughtiness that were in his heart\""],
       ],
@@ -320,7 +320,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Moab's people were distant family to Israel, through Abraham's nephew Lot.", url: "https://www.abiblecommentary.com/commentaryonisaiah15.pdf" }],
     },
     { v: [5, 9], head: "Isaiah's heart hurts",
-      text: "Isaiah says, \"My heart shall cry out for Moab.\" He's sad for people who weren't on his side. Families run away, carrying what they can.",
+      text: "Isaiah says, \"My heart cries out over Moab.\" He's sad for people who weren't on his side. Families run away, carrying what they can.",
       old: [],
       today: [{ who: "Paul T. Butler", say: "Isaiah was a tender man. He didn't enjoy seeing his neighbors suffer.", url: "https://www.abiblecommentary.com/commentaryonisaiah15.pdf" }],
     },
@@ -420,7 +420,7 @@ export default {
   ],
   21: [
     { v: [1, 10], head: "Babylon is fallen",
-      text: "Isaiah sees Babylon attacked while its leaders are eating and drinking. The vision makes him feel sick. A watchman calls out, \"Babylon is fallen, is fallen.\"",
+      text: "Isaiah sees Babylon attacked while its leaders are eating and drinking. The vision makes him feel sick. A watchman calls out, \"Fallen, fallen is Babylon!\"",
       old: [
         ["wesley", "these messages were written for God's people, \"for their use and comfort\""],
       ],
@@ -550,7 +550,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "God's justice can seem slow when you're the one waiting.", url: "https://www.abiblecommentary.com/commentaryonisaiah26.pdf" }],
     },
     { v: [19, 21], head: "The dead will live",
-      text: "\"Thy dead men shall live.\" Isaiah tells the people in the dust to wake up and sing. For a little while they should stay inside, until the trouble passes.",
+      text: "\"Your dead will live.\" Isaiah tells the people in the dust to wake up and sing. For a little while they should stay inside, until the trouble passes.",
       old: [],
       today: [{ who: "Paul T. Butler", say: "Readers don't agree on whether this is about people rising from the dead or the nation coming back to life. Either way, God brings life where there was none.", url: "https://www.abiblecommentary.com/commentaryonisaiah26.pdf" }],
     },
@@ -638,7 +638,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Isaiah wrote it all down, so that later people could learn from it.", url: "https://www.abiblecommentary.com/commentaryonisaiah30.pdf" }],
     },
     { v: [15, 18], head: "Quiet and trust",
-      text: "God says, \"In quietness and in confidence shall be your strength.\" They want fast horses instead. Still, God waits to be kind to them.",
+      text: "God says, \"Your strength would lie in quiet confidence.\" They want fast horses instead. Still, God waits to be kind to them.",
       old: [
         ["gill", "God \"waits that time to show grace and mercy to his people\""],
         ["spurgeon", "\"Our Father has reasons peculiar to Himself for thus keeping us waiting.\""],
@@ -646,7 +646,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Isaiah kept calling God \"the Holy One of Israel,\" the very name that they were tired of hearing.", url: "https://www.abiblecommentary.com/commentaryonisaiah30.pdf" }],
     },
     { v: [19, 26], head: "This is the way",
-      text: "God will hear them as soon as they cry out. They'll hear a voice behind them saying, \"This is the way, walk ye in it.\" He'll send rain for the crops and heal their hurts.",
+      text: "God will hear them as soon as they cry out. They'll hear a voice behind them saying, \"This is the way. Walk in it.\" He'll send rain for the crops and heal their hurts.",
       old: [],
       today: [{ who: "Paul T. Butler", say: "The bright pictures in these verses show how good it is to come back to God.", url: "https://www.abiblecommentary.com/commentaryonisaiah30.pdf" }],
     },
@@ -704,7 +704,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Almost every city in Judah had been taken except Jerusalem.", url: "https://www.abiblecommentary.com/commentaryonisaiah33.pdf" }],
     },
     { v: [7, 12], head: "Now I will rise",
-      text: "The roads are empty, and the messengers of peace are crying. Then God says, \"Now will I rise.\"",
+      text: "The roads are empty, and the messengers of peace are crying. Then God says, \"Now I will arise.\"",
       old: [],
       today: [{ who: "Paul T. Butler", say: "Things looked as bad as they could, and that was when God stepped in.", url: "https://www.abiblecommentary.com/commentaryonisaiah33.pdf" }],
     },
@@ -740,7 +740,7 @@ export default {
   ],
   35: [
     { v: [1, 4], head: "The desert blooms",
-      text: "The dry desert bursts into flowers. Isaiah tells scared people, \"Be strong, fear not,\" because God is coming to save them.",
+      text: "The dry desert bursts into flowers. Isaiah tells scared people, \"Be strong, do not fear!\" because God is coming to save them.",
       old: [
         ["wesley", "\"He will shortly come in the flesh\""],
       ],
@@ -763,7 +763,7 @@ export default {
   ],
   36: [
     { v: [1, 10], head: "Who do you trust?",
-      text: "Now the book tells a true story from 701 BC. Assyria has taken Judah's strong cities. An officer called the Rabshakeh stands outside Jerusalem and asks, \"On whom dost thou trust?\"",
+      text: "Now the book tells a true story from 701 BC. Assyria has taken Judah's strong cities. An officer called the Rabshakeh stands outside Jerusalem and asks, \"In whom are you now trusting.\"",
       old: [
         ["spurgeon", "\"Reader, this is an important question.\""],
       ],
@@ -891,7 +891,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Nations around the sea really did shake with fear at the armies of Persia.", url: "https://www.abiblecommentary.com/commentaryonisaiah41.pdf" }],
     },
     { v: [8, 13], head: "I am with you",
-      text: "\"Fear thou not; for I am with thee.\" God chose Israel, and He won't throw them away. He'll hold them by the hand.",
+      text: "\"Do not fear, for I am with you.\" God chose Israel, and He won't throw them away. He'll hold them by the hand.",
       old: [
         ["moody", "\"Fear and despair are high points of atheism.\""],
         ["gill", "God will help with \"every mercy, temporal and spiritual\""],
@@ -940,7 +940,7 @@ export default {
   ],
   43: [
     { v: [1, 7], head: "You are mine",
-      text: "God says, \"I have called thee by thy name; thou art mine.\" When they go through deep water or fire, He'll be with them.",
+      text: "God says, \"I have called you by your name; you are Mine!\" When they go through deep water or fire, He'll be with them.",
       old: [
         ["moody", "Jonathan Edwards said as he was dying, \"I know He will be with me.\""],
         ["spurgeon", "\"Love invites you, the promises secure you success\""],
@@ -999,7 +999,7 @@ export default {
   ],
   45: [
     { v: [1, 8], head: "The king who didn't know God",
-      text: "God takes Cyrus by the hand and opens doors for him, even though Cyrus doesn't know Him. In verse 7, \"evil\" means trouble or disaster.",
+      text: "God takes Cyrus by the hand and opens doors for him, even though Cyrus doesn't know Him. In verse 7, \"calamity\" means trouble or disaster.",
       old: [
         ["moody", "this is \"not sin, but the punishment thereof\""],
         ["gill", "\"spiritual peace of conscience comes from God\""],
@@ -1021,9 +1021,9 @@ export default {
       today: [{ who: "Paul T. Butler", say: "We can't understand everything about God, but we can know what He has shown us.", url: "https://www.abiblecommentary.com/commentaryonisaiah45.pdf" }],
     },
     { v: [20, 25], head: "Look to me",
-      text: "\"Look unto me, and be ye saved, all the ends of the earth.\" God's invitation is for everyone. Philippians 2 uses these words about Jesus.",
+      text: "\"Turn to Me and be saved, all the ends of the earth.\" God's invitation is for everyone. Philippians 2 uses these words about Jesus.",
       old: [],
-      today: [{ who: "Paul T. Butler", say: "The word \"look\" means to turn your face toward someone.", url: "https://www.abiblecommentary.com/commentaryonisaiah45.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "The word for \"Turn\" means to turn your face toward someone.", url: "https://www.abiblecommentary.com/commentaryonisaiah45.pdf" }],
     },
   ],
   46: [
@@ -1140,7 +1140,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "What God saves will last, even when the sky and the earth don't.", url: "https://www.abiblecommentary.com/commentaryonisaiah51.pdf" }],
     },
     { v: [9, 16], head: "Wake up, arm of the Lord",
-      text: "The people ask God to act as He did at the Red Sea. He answers, \"I am he that comforteth you.\" Why be so scared of people that you forget the one who made you?",
+      text: "The people ask God to act as He did at the Red Sea. He answers, \"Even I, am He who comforts you.\" Why be so scared of people that you forget the one who made you?",
       old: [
         ["gill", "\"when the fear of man prevails God is forgotten\""],
       ],
@@ -1161,7 +1161,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Nobody could make God do this, and nobody had to pay Him.", url: "https://www.abiblecommentary.com/commentaryonisaiah52.pdf" }],
     },
     { v: [7, 12], head: "Beautiful feet",
-      text: "A messenger comes running over the hills with good news: \"Thy God reigneth!\" The guards on the walls start singing. God will go in front of His people and behind them too.",
+      text: "A messenger comes running over the hills with good news: \"Your God reigns!\" The guards on the walls start singing. God will go in front of His people and behind them too.",
       old: [
         ["gill", "the news is of \"good things in the heart of God for his people\""],
         ["wesley", "they'll \"sing forth the praises of God for this glorious day\""],
@@ -1339,7 +1339,7 @@ export default {
   ],
   60: [
     { v: [1, 7], head: "Arise, shine",
-      text: "\"Arise, shine; for thy light is come.\" It's dark all around, but God's light is on Jerusalem. People and kings come to it from far away, bringing gold and incense.",
+      text: "\"Arise, shine, for your light has come.\" It's dark all around, but God's light is on Jerusalem. People and kings come to it from far away, bringing gold and incense.",
       old: [
         ["wesley", "\"God shall become glorious\" in this worship"],
       ],
@@ -1428,7 +1428,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "Looking back at what God had done made them long for Him again.", url: "https://www.abiblecommentary.com/commentaryonisaiah63.pdf" }],
     },
     { v: [15, 19], head: "Look down from heaven",
-      text: "Isaiah prays. \"Doubtless thou art our father.\" He tells God that they feel as if they had never belonged to Him.",
+      text: "Isaiah prays. \"Yet You are our Father.\" He tells God that they feel as if they had never belonged to Him.",
       old: [
         ["wesley", "it's a prayer for God \"to look upon them\""],
       ],
@@ -1452,7 +1452,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "At last the people tell God the truth about themselves.", url: "https://www.abiblecommentary.com/commentaryonisaiah64.pdf" }],
     },
     { v: [8, 12], head: "We are the clay",
-      text: "\"We are the clay, and thou our potter.\" They ask God not to stay angry, because Jerusalem and the temple are in ruins.",
+      text: "\"We are the clay, and You are the potter.\" They ask God not to stay angry, because Jerusalem and the temple are in ruins.",
       old: [],
       today: [{ who: "Paul T. Butler", say: "They give God a reason to help: He made them, and they're His.", url: "https://www.abiblecommentary.com/commentaryonisaiah64.pdf" }],
     },
@@ -1497,7 +1497,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "God let people have what they chose, even though He had called them again and again.", url: "https://www.abiblecommentary.com/commentaryonisaiah66.pdf" }],
     },
     { v: [7, 14], head: "Like a mother",
-      text: "A whole nation is born in one day. God says, \"As one whom his mother comforteth, so will I comfort you.\"",
+      text: "A whole nation is born in one day. God says, \"As a mother comforts her son, so will I comfort you.\"",
       old: [
         ["wesley", "this is about \"the coming of Christ, and the sudden propagation of the gospel\""],
       ],

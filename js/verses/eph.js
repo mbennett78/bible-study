@@ -32,12 +32,12 @@ export default {
   ],
   2: [
     { v: [1, 3], head: "Where we all started",
-      text: "We were dead inside, going along with the crowd and our own wants. Paul says \"we too,\" so he puts himself on the list.",
+      text: "We were dead inside, going along with the crowd and our own wants. Paul says \"All of us,\" so he puts himself on the list.",
       old: [
         ["johnson", "\"By their trespasses and sins they were separated from God.\""],
       ],
     },
-    { v: [4, 10], head: "But God",
+    { v: [4, 10], head: "God",
       text: "Those two words change everything. God is rich in mercy, and He made us alive with Christ. We are saved by grace, through faith, and it is a gift. We don't do good works to be saved. We were made new so that we can do them.",
       old: [
         ["gill", "God is rich in mercy \"because he is free and liberal in dispensing it.\""],
@@ -133,7 +133,7 @@ export default {
       ],
     },
     { v: [21, 33], head: "Love like Jesus loved",
-      text: "Paul starts with \"be subject to one another.\" Then he talks to wives and husbands. Husbands are told to love the way Jesus loved the church, and He gave up His life for her. Nothing here ever makes it all right to hurt someone. Background tells about household rules in Paul's day.",
+      text: "Paul starts with \"submit to one another.\" Then he talks to wives and husbands. Husbands are told to love the way Jesus loved the church, and He gave up His life for her. Nothing here ever makes it all right to hurt someone. Background tells about household rules in Paul's day.",
       sides: { ask: "How do husbands and wives live this out?",
         share: "Christians agree that both are equal in worth before God, that husbands must love the way Jesus did, and that this never excuses harm or bullying.",
         views: [
