@@ -158,6 +158,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["12:26-27", "What does this rite mean?", "Passover is built for children's questions. Jewish families still answer them at the Seder."],
       ["12:46", "Not a bone broken", "John 19:36 applies this to Jesus on the cross."],
     ],
+    bg: [
+      ["Bread in a hurry", "Bread dough needs time to rise. Israel left Egypt so fast that the dough had no time, so they baked flat bread without yeast (12:39). Jewish families still eat flat bread, called matzah, at Passover to remember that night.", "strong", ["stuart", "cole"]],
+      ["Hyssop, a little paintbrush", "The people dipped a bunch of hyssop to put the blood on their doorframes (12:22). It was probably a small, bushy plant like marjoram that grows in the cracks of walls. Its hairy leaves hold liquid well, so a bunch of it works like a brush.", "good", ["stuart", "durham"]],
+    ],
     w: [["פֶּסַח", "pesach", "H6453", "Passover", "From the verb pasach, to pass or leap over, or possibly to hover over in protection.", ["halot", "durham"]]],
     why: "Exodus 12:37 counts about 600,000 men on foot, which would mean two million people or more. Scholars discuss how to read the Hebrew word for \"thousand.\"",
     views: [
