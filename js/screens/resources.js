@@ -1,6 +1,7 @@
 // The Reference & Resources panel.
 import { eraFor } from "../content/history.js";
 import { ABOUT, EVIDENCE, sourceText, sourceUrl } from "../content/notes.js";
+import { LIBRARY, watchUrl } from "../content/teachers.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -61,6 +62,7 @@ const REF_TILES = {
   geography: ["⛰️", "Geography"],
   words: ["✍️", "Key words"],
   views: ["🎓", "Scholars and views"],
+  watch: ["🎬", "Video library"],
   xref: ["🔗", "Cross-references"],
   where: ["🗺️", "Maps: When and where"],
   search: ["🔍", "Find a verse"],
@@ -163,6 +165,14 @@ export function showRef() {
   else setRefDrawer(true);
 }
 
+// Opens the panel at its list for the chapter being read, such as from the Bible study page.
+export function showRefList() {
+  notesTab = "";
+  const { book, chapter } = store.get("last");
+  renderNotes(book, chapter);
+  showRef();
+}
+
 // Puts the notes box back where it lives before the panel is drawn again, so typing isn't lost.
 function journalHome() {
   // Put the chapter journal back in its own box before the Reference section is redrawn.
@@ -186,12 +196,8 @@ function myNotesCount(book, chapter) {
 const REF_MAIN = ["history", "where", "stage"];
 
 const REF_GROUPS = [
-  [
-    "Study the verses",
-    "What the words mean",
-    ["verses", "views", "xref", "words", "strongs", "geography"],
-    4,
-  ],
+  ["Study the verses", "What the words mean", ["verses", "xref", "words", "strongs", "geography"], 4],
+  ["Learn from others", "Teachers and scholars", ["views", "watch"], 3],
   ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2],
 ];
 
@@ -209,13 +215,13 @@ function refListHtml(has, subs) {
     `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
   return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
 ${REF_GROUPS.map(
-  ([name, about, ids, tone], i) =>
+  ([name, about, ids, tone]) =>
     `<section class="ref-box" data-tone="${tone}" aria-label="${name}"><h3 class="ref-group">${name} <small>${about}</small></h3><div class="ref-more">${ids
       .filter(has)
       .map((id) => tile(id))
       .join(
         "",
-      )}${i ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`,
+      )}${ids.includes("mine") ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`,
 ).join("")}</nav>`;
 }
 
@@ -241,6 +247,13 @@ function wireRef(el, book, chapter) {
       (refDrawer.contains(el) ? refDrawer : el).scrollTop = 0;
       // Keyboards and screen readers carry on from here: the way back, or the button they came from.
       el.querySelector(from ? `.ref-tile[data-tab="${from}"]` : ".ref-all")?.focus({ preventScroll: true });
+    }),
+  );
+  el.querySelectorAll("[data-reach]").forEach((b) =>
+    b.addEventListener("click", () => {
+      libraryReach = b.dataset.reach;
+      renderNotes(book, chapter);
+      el.querySelector(`[data-reach="${libraryReach}"]`)?.focus({ preventScroll: true });
     }),
   );
   el.querySelector("#refClose").addEventListener("click", () => {
@@ -282,6 +295,43 @@ function mineHtml(book, chapter) {
   return `<p class="muted small-print">Your study notes on ${esc(refName({ book, chapter }))}. All your notes are in Notes, in the menu.</p><div id="refJournalSlot" class="ref-journal"></div>`;
 }
 
+// How wide the video library looks: this "chapter", the whole "book", or "all" of a teacher's videos.
+let libraryReach = "chapter";
+
+// The video library: a few shelves of teachers, all listed the same plain way. Each row opens that
+// teacher's own channel.
+//   1. The choices at the top set what every row searches for, so a teacher with nothing on this
+//      chapter can still be searched for the whole book, or opened at their front page.
+//   2. Then come the shelves. A book overview always searches for the book.
+function libraryHtml(book, chapter) {
+  const passage = refName({ book, chapter }),
+    name = BOOK_BY_ID[book].name;
+  // 1. What to look for
+  const reaches = [
+    ["chapter", passage],
+    ["book", `All of ${name}`],
+    ["all", "All their videos"],
+  ].filter(([id]) => id !== "book" || BOOK_BY_ID[book].chapters > 1);
+  const reach = reaches.some(([id]) => id === libraryReach) ? libraryReach : "chapter";
+  const choices = reaches.map(
+    ([id, label]) =>
+      `<button type="button" data-reach="${id}" aria-pressed="${id === reach}">${esc(label)}</button>`,
+  );
+  // 2. The shelves
+  const shelves = LIBRARY.map(({ title, whole, people }) => {
+    const topic = reach === "all" ? "" : whole || reach === "book" ? name : passage;
+    const rows = people.map(
+      ({ name: teacher, who, channel }) =>
+        `<li><a href="${esc(watchUrl(channel, topic && whole ? `${topic} overview` : topic))}" target="_blank" rel="noopener"><span><strong>${esc(teacher)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${esc(topic || "Videos")} ↗</span></a></li>`,
+    );
+    return `<section class="ref-box" data-tone="${REF_TONE.watch}"><h3 class="ref-group">${esc(title)}</h3><ul class="lib-shelf">${rows.join("")}</ul></section>`;
+  });
+  return `<div class="lib-reach" role="group" aria-label="What to look for">${choices.join("")}</div>
+    <p class="muted small-print lib-note">Not every teacher covers every chapter. If nothing comes up, ${reaches.length > 2 ? `try All of ${esc(name)}` : "try All their videos"}.</p>
+    ${shelves.join("")}
+    <p class="muted small-print lib-note">Listed A to Z. These teachers come from different churches and don't agree on everything. What you watch is up to you.</p>`;
+}
+
 // What the panel says while a book's notes are on their way, or if they couldn't be had.
 function waitingHtml(book) {
   const name = esc(BOOK_BY_ID[book].name);
@@ -303,7 +353,9 @@ export function renderNotes(book, chapter) {
   const sec = (id) => n?.sections.find((x) => x.id === id);
   const secFor = (id) => (id === "words" ? n?.sections.find((x) => x.lang) : sec(id));
   const has = (id) =>
-    SHEETS[id] || ["strongs", "search", "mine"].includes(id) || Boolean(id === "sources" ? n : secFor(id));
+    SHEETS[id] ||
+    ["strongs", "search", "mine", "watch"].includes(id) ||
+    Boolean(id === "sources" ? n : secFor(id));
   // Notes still on their way keep the open page; it fills in when they arrive.
   const waiting = notesTab && !n && !has(notesTab);
   if (notesTab && !waiting && !has(notesTab)) notesTab = "";
@@ -320,9 +372,7 @@ export function renderNotes(book, chapter) {
       stage: "Who wrote it, when and for whom",
       mine: mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
     };
-    el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${
-      n ? "" : waitingHtml(book)
-    }
+    el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${n ? "" : waitingHtml(book)}
       ${openInHtml(book, chapter)}`;
     wireRef(el, book, chapter);
     return;
@@ -342,6 +392,7 @@ export function renderNotes(book, chapter) {
         strongs: () =>
           `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`,
         mine: () => mineHtml(book, chapter),
+        watch: () => libraryHtml(book, chapter),
         search: wordSearchHtml,
       }[notesTab];
   if (plain) {

@@ -21,6 +21,7 @@ export const ABOUT = {
   geography: "Geography: the land itself, and how it shapes the story.",
   words: "Key words: important words in the original language, what they mean, and how they're used elsewhere in the Bible.",
   views: "These are different perspectives and interpretations of this passage.", // stands on its own line
+  watch: "Free videos. Each one opens on YouTube, outside the app.",
   xref: "Cross-references: other passages on the same subject. Scripture is the best explainer of Scripture.",
   search: "Find a verse: type what it's about (a story, or a topic like baptism or worry) or the words you remember. You'll get a list of passages, and your Bible helper can find the rest.",
   sources: "Sources: the commentaries, lexicons and studies behind these notes. Tap Look it up to open the source, or to find the book in a library.",
