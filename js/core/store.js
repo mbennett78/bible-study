@@ -69,6 +69,7 @@ const defaults = {
   pathStarted: {}, // { chronological: iso }
   pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
+  myChurch: "", // the id of the church they keep at the top of Sunday sermons
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
   contrast: false, // high contrast words

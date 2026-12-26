@@ -58,6 +58,7 @@
 | `supabase/functions/family-admin` | Edge Function for the family code, the organizer's tools and fetching Bible text |
 | `supabase/functions/study-partner` | Edge Function that calls Claude for the built-in helper |
 | `supabase/sql/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
+| `supabase/sql/family-churches.sql` | The private list for Sunday sermons |
 | `supabase/sql/organizer.sql` | Marks one account as the family organizer |
 | `tools/build-strongs.py` | Rebuilds `data/` from STEPBible and Open Scriptures sources |
 

@@ -11,6 +11,7 @@ import { goToPlace, savePlace } from "./place.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
 import { renderPath } from "./study-paths.js";
+import { renderSermons } from "./sunday-sermons.js";
 
 // Shows one of the main pages. Step by step:
 //   1. Put away anything open, and save the reading place.
@@ -54,14 +55,20 @@ export function showView(name) {
     }
   }, 1800);
   $("#topTitle").textContent =
-    { home: "Home", books: "My reading", path: "Bible study", settings: "Settings", notes: "My Notes" }[
-      name
-    ] || "";
+    {
+      home: "Home",
+      books: "My reading",
+      path: "Bible study",
+      settings: "Settings",
+      notes: "My Notes",
+      sermons: "Sunday sermons",
+    }[name] || "";
   if (name === "notes") renderNotesList();
   if (name === "read") showPassageMood();
   if (name === "home") renderHome();
   if (name === "books") renderMyStudy();
   if (name === "path") renderPath();
+  if (name === "sermons") renderSermons();
   if (name === "settings") {
     renderSetupCard();
     loadPlanVersionsOnce();
