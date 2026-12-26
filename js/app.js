@@ -4524,7 +4524,7 @@ function renderBookIntro(book, chapter) {
   box.innerHTML = `<summary>${BOOK_ART[book] ? `<span class="bi-art" aria-hidden="true">${bookThumb(book)}</span>` : `<span class="bi-icon" aria-hidden="true">📜</span>`}<span><strong>Setting the stage: ${esc(name)}${ch ? ` ${chapter}` : ""}</strong><small>${esc(teaser)}</small></span></summary>
     <div class="bi-body">
       ${ch ? `<p class="bi-chapter"><strong>In chapter ${chapter}:</strong> ${esc(ch)}</p>` : ""}
-      ${b ? `<p class="bi-about">${esc(b.about)}</p>
+      ${b ? `${shortParas(b.about).map((x) => `<p class="bi-about">${esc(x)}</p>`).join("")}
       <dl class="bi-facts">${row("Written by", b.who)}${row("When", b.when)}${row("First readers", b.to)}${row("Setting", b.setting)}${row("Key verse", b.key)}</dl>
       ${b.views ? `<p class="bi-views"><strong>Where views differ:</strong> ${esc(b.views)}</p>` : ""}${audienceNoteHtml(book, true)}` : ""}
       ${b ? bookNumbersHtml(book) : ""}
@@ -4685,11 +4685,27 @@ function sheetShell(icon, title, about, body) {
   studySheet.querySelector(".ss-body").scrollTop = 0;
   return studySheet.querySelector(".ss-body");
 }
+// Study notes read in short paragraphs (only the Bible runs long): a long one is broken between
+// sentences, never after an initial or a shortened word such as "St." or "ch."
+function shortParas(text, most = 230) {
+  const out = [];
+  for (const para of String(text || "").split("\n\n")) {
+    let part = "";
+    for (const sentence of para.split(/(?<=(?<!\b(?:[A-Za-z]|St|Dr|Mr|Mrs|vs|cf|ca|ch|v|vv|No|Gen|Ex|Matt|Jr))[.?!]["”’)]*)\s+(?=["“‘(]?[A-Z])/)) {
+      if (part && part.length + sentence.length > most && sentence.length > 40) { out.push(part); part = sentence; }
+      else part = part ? `${part} ${sentence}` : sentence;
+    }
+    if (part) out.push(part);
+  }
+  return out;
+}
+// Where a note comes from, folded into one small line until someone wants it.
+const sourcesFold = (links) => `<details class="read-more"><summary>${links.length === 1 ? "Source" : `Sources (${links.length})`}</summary>${links.join("")}</details>`;
 const evTag = (k) => (k && EVIDENCE[k] ? `<span class="ev ev-${k}" title="${esc(EVIDENCE[k].tip)}">${esc(EVIDENCE[k].label)}</span>` : "");
 function noteItemsHtml(n, items) {
   const srcKeys = Object.keys(n.sources || {});
-  const more = (ids) => (ids?.length ? `<p class="read-more"><span>Sources:</span> ${ids.filter((k) => n.sources[k]).map((k) => `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(sourceText(n.sources[k]).split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""))} ↗</a>`).join(" · ")}</p>` : "");
-  return items.map((it) => `<div class="note-item"><div class="note-head">${it.ref ? `<span class="vref">${esc(it.ref)}</span>` : ""}<strong>${esc(it.head || "")}</strong>${evTag(it.ev)}</div>${String(it.text || "").split("\n\n").map((x) => `<p>${linkRefs(esc(x))}</p>`).join("")}${more(it.src)}</div>`).join("") + (srcKeys.length ? "" : "");
+  const more = (ids) => (ids?.some((k) => n.sources[k]) ? sourcesFold(ids.filter((k) => n.sources[k]).map((k) => `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(sourceText(n.sources[k]).split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""))} ↗</a>`)) : "");
+  return items.map((it) => `<div class="note-item"><div class="note-head">${it.ref ? `<span class="vref">${esc(it.ref)}</span>` : ""}<strong>${esc(it.head || "")}</strong>${evTag(it.ev)}</div>${shortParas(it.text).map((x) => `<p>${linkRefs(esc(x))}</p>`).join("")}${more(it.src)}</div>`).join("") + (srcKeys.length ? "" : "");
 }
 function goDeeper(n, skip, sheets = []) {
   const SHEET_LINKS = { history: ["🏛️", "More detail: Background"], where: ["🧭", "Maps: When and where"] };
@@ -5068,12 +5084,13 @@ function myNotesCount(book, chapter) {
 }
 // The list: the story behind the chapter first, in three wide buttons, then everything else.
 const REF_MAIN = ["history", "where", "stage"];
-const REF_MORE = ["verses", "views", "xref", "words", "strongs", "geography", "mine", "search", "sources"];
+const REF_GROUPS = [["Study the verses", ["verses", "views", "xref", "words", "strongs", "geography"]], ["Notes and tools", ["mine", "search", "sources"]]];
+// Each part's color, from the look's four study colors: the same on its button and on its page.
+const REF_TONE = { history: 1, where: 2, stage: 3, ...Object.fromEntries(REF_GROUPS[0][1].map((id) => [id, 4])) };
 function refListHtml(has, subs) {
-  const tile = (id, main) => `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
+  const tile = (id, main) => `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
   return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
-    <h3 class="ref-group">More study helps</h3>
-    <div class="ref-more">${REF_MORE.filter(has).map((id) => tile(id)).join("")}<button type="button" class="ref-tile" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button></div></nav>`;
+${REF_GROUPS.map(([name, ids], i) => `<h3 class="ref-group">${name}</h3><div class="ref-more">${ids.filter(has).map((id) => tile(id)).join("")}${i ? `<button type="button" class="ref-tile" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div>`).join("")}</nav>`;
 }
 // Always at the top of the panel, however far down someone reads: the way back to the list, and Close.
 function refHead(book, chapter) {
@@ -5128,7 +5145,7 @@ function renderNotes(book, chapter) {
     return;
   }
   const panel = (about, body) => `${refHead(book, chapter)}
-    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${about ? `<p class="notes-about">${esc(about)}</p>` : ""}${body}</div>`;
+    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>`;
   // These are the same for every chapter, with or without full study notes.
   const plain = SHEETS[notesTab] ? () => studyPart(notesTab, book, chapter)
     : { strongs: () => `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`, mine: () => mineHtml(book, chapter), search: wordSearchHtml }[notesTab];
@@ -5140,8 +5157,8 @@ function renderNotes(book, chapter) {
   const srcKeys = Object.keys(n.sources);
   const cite = (ids) => ids?.length ? ` <button class="cite" data-cite="${ids[0]}">[${ids.map((k) => srcKeys.indexOf(k) + 1).join(", ")}]</button>` : "";
   // "Read more" links straight to each source (its own page, or a library search).
-  const readMore = (ids) => ids?.length ? `<p class="read-more"><span>Read more:</span> ${ids.map((k) => { const t = sourceText(n.sources[k]); const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""); return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`; }).join(" · ")}</p>` : "";
-  const paras = (t) => String(t).split("\n\n").map((x) => `<p>${esc(x)}</p>`);
+  const readMore = (ids) => ids?.length ? sourcesFold(ids.map((k) => { const t = sourceText(n.sources[k]); const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""); return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`; })) : "";
+  const paras = (t) => shortParas(t).map((x) => `<p>${esc(x)}</p>`);
   const ev = (k) => k ? `<span class="ev ev-${k}" title="${esc(EVIDENCE[k].tip)}">${esc(EVIDENCE[k].label)}</span>` : "";
   let body = "";
   if (notesTab === "sources") {
@@ -5150,11 +5167,11 @@ function renderNotes(book, chapter) {
   } else {
     const s2 = secFor(notesTab);
     const itemHtml = (it) => it.ref
-      ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${it.html ? `<div class="full-note">${it.html}</div>` : `<p>${esc(it.text)}${cite(it.src)}</p>`}</div>`
+      ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${it.html ? `<div class="full-note">${it.html}</div>` : `${paras(it.text).join("").replace(/<\/p>$/, "")}${cite(it.src)}</p>`}</div>`
       : it.word
       ? `<div class="note-item word-item"><div class="word-line"><span class="orig" lang="${s2.lang === "Hebrew" ? "he" : "el"}" dir="${s2.lang === "Hebrew" ? "rtl" : "ltr"}">${esc(it.word)}</span><span class="say">${esc(it.say)}</span><span class="means">“${esc(it.means)}”</span>${ev(it.ev)}</div>
         ${it.strongs ? `<p class="strongs"><span class="strongs-num">Strong's ${esc(it.strongs)}</span>${it.count ? ` Used ${esc(it.count)} in the ${s2.lang === "Hebrew" ? "Hebrew Old Testament" : "Greek New Testament"}.` : ""}</p>` : ""}
-        <p>${esc(it.text)}${cite(it.src)}</p></div>`
+        ${paras(it.text).join("").replace(/<\/p>$/, "")}${cite(it.src)}</p></div>`
       : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
     // Christian views come first. Readings from other faiths (other: true) sit in their own part below.
     const list = (items) => items.map(itemHtml).join(""), other = s2.items.filter((it) => it.other);
