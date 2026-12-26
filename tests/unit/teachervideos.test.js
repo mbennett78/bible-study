@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BOOKS } from "../../js/core/books.js";
-import { LIBRARY, readVideos } from "../../js/content/teachers.js";
+import { APOLOGETICS, LIBRARY, readVideos } from "../../js/content/teachers.js";
 import { VIDEOS } from "../../js/content/teacher-videos.js";
 
 const people = LIBRARY.flatMap((shelf) => shelf.people);
@@ -32,4 +32,11 @@ test("verses are read as the right chapters", () => {
   assert.deepEqual([b.from, b.to], [4, 5]);
   assert.deepEqual([c.from, c.to, c.overview], [1, 11, true]);
   assert.deepEqual([d.from, d.to, d.topic], [3, 3, "A topic"]);
+});
+
+test("the apologetics classes each have a YouTube address and a topic", () => {
+  for (const { name, videos } of APOLOGETICS) {
+    assert.equal(new Set(videos.map(([code]) => code)).size, videos.length, name);
+    for (const [code, topic] of videos) assert.ok(/^[\w-]{11}$/.test(code) && topic, name);
+  }
 });
