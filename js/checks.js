@@ -12,7 +12,7 @@
 import { TRIVIA } from "./trivia-bank.js";
 import { BOOK_BY_ID } from "./books.js";
 
-export const CHECK_BOOKS = new Set(["JOB"]);
+export const CHECK_BOOKS = new Set(["GEN", "JHN", "JOB", "LUK", "MAT", "MRK"]);
 export const CHECKS = {}; // "JOB.3" -> its questions, once the book is loaded
 
 // A question keeps its id for as long as its wording stays the same, wherever it sits in the list.
