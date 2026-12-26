@@ -32,6 +32,14 @@ try {
     check(`${id} opens from the list, and goes back`, words.test(await page.textContent("#refPanel")) && !(await page.$(".ref-tiles")) && (await page.locator("#refDrawer .ref-all").boundingBox()).y < 40 && (await page.locator("#refClose").boundingBox()).y < 40);
     await page.click("#refDrawer .ref-all"); await page.waitForTimeout(100);
   }
+  await page.click('.ref-tile[data-tab="words"]'); await page.waitForTimeout(200);
+  const back = await page.locator("#refDrawer .ref-all").evaluate((b) => [b.offsetHeight, getComputedStyle(b).backgroundColor, getComputedStyle(b.parentElement).backgroundColor]);
+  check("the way back is a filled, finger-size button", back[0] >= 48 && back[1] !== back[2] && back[1] !== "rgba(0, 0, 0, 0)", back.join(" "));
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 48, topMax: 48 } });
+  check("on an iPad's Home Screen it sits below the blurred status bar", (await page.locator("#refDrawer .ref-all").boundingBox()).y >= 82);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: {} });
+  await page.click("#refDrawer .ref-back"); await page.waitForTimeout(100);
   check("the list comes back, on the button that was tapped", await page.evaluate(() => document.activeElement.dataset.tab) === "words" && (await page.$$(".ref-tile")).length === tiles.length);
   await page.click('.ref-tile[data-tab="where"]'); await page.waitForTimeout(400);
   await page.locator("#refDrawer .map-place.is-eden").first().dispatchEvent("click");

@@ -61,6 +61,10 @@ h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
 .muted { color: var(--muted); }
 .small-print { font-size: .85rem; }
 
+/* Opened from the Home Screen, iPads blur a band that reaches below the status bar. Side panels keep their buttons clear of it. */
+:root { --top-clear: env(safe-area-inset-top, 0px); }
+@media (min-width: 700px) and (min-height: 500px) { :root { --top-clear: calc(env(safe-area-inset-top, 0px) + min(28px, env(safe-area-inset-top, 0px))); } }
+
 /* Top bar */
 .topbar {
   position: sticky; top: 0; z-index: 5;
@@ -2100,7 +2104,7 @@ html { touch-action: pan-y; }
 /* ---------- Buddy's chat as a side panel on iPad: the page moves over to make room ---------- */
 :root { --chat-w: min(440px, 92vw); }
 .chat-sheet.side { position: fixed; inset: 0 0 auto auto; margin: 0; width: var(--chat-w); height: 100dvh; max-height: none; border-radius: 0; z-index: 20;
-  display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: -8px 0 28px rgb(0 0 0 / .22); border-left: 1px solid var(--line); }
+  display: flex; flex-direction: column; padding: calc(12px + var(--top-clear)) 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: -8px 0 28px rgb(0 0 0 / .22); border-left: 1px solid var(--line); }
 .chat-sheet.side .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .chat-sheet.side .chat-log { flex: 1; max-height: none; min-height: 0; overflow-y: auto; }
 .chat-sheet.side::backdrop { background: rgb(0 0 0 / .18); }
@@ -2158,11 +2162,13 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 /* ---------- Reference & resources: a clearly marked section under the Scripture ---------- */
 .ref-section { border-top: 4px solid var(--accent); padding-top: 14px; }
 .ref-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -14px -16px 12px; padding: 10px 16px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.ref-drawer .ref-head { padding-top: calc(10px + env(safe-area-inset-top)); }
+.ref-drawer .ref-head { padding-top: calc(10px + var(--top-clear)); }
 #view-read > #studyNotes .ref-head { top: -14px; } /* beside the text, the panel itself scrolls: sit over its padding */
 .ref-head h2 { margin: 0; font-size: 1.1rem; white-space: nowrap; }
 .ref-head p { margin: 2px 0 0; }
-.ref-all { min-height: 44px; padding: 6px 14px 6px 0; font-size: 1.05rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.ref-all, .ref-back { min-height: 48px; padding: 8px 18px 8px 14px; border: 0; border-radius: 999px; background: var(--s1); color: #fff; font: inherit; font-size: 1.1rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.ref-back { display: block; width: 100%; margin: 20px 0 6px; border-radius: 14px; }
+:is(.ref-all, .ref-back):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 /* The list: three wide buttons for the story behind the chapter, then the rest, two across. */
 .ref-main { display: grid; gap: 8px; }
 .ref-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -4357,7 +4363,7 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 #quickMenu > .picker-head { margin: 0 -18px; padding: 12px 18px; }
 .margin { padding-top: 0; }
 .margin-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: inherit; }
-.margin-head { margin: 0 -16px 8px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; }
+.margin-head { margin: 0 -16px 8px; padding: calc(10px + var(--top-clear)) 16px 8px; }
 .ref-drawer { padding-top: 0; }
 .tour-card { box-sizing: border-box; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; }
 .tour-top { position: sticky; top: -18px; z-index: 1; margin-top: -8px; padding-top: 8px; background: var(--surface); }
