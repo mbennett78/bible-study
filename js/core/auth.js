@@ -536,7 +536,7 @@ async function tableCall(fn) {
   }
 }
 
-// The family's churches for Sermons (table family_churches): { list } or { error }.
+// The family's churches for Sunday sermons (table family_churches): { list } or { error }.
 export async function churchList() {
   const { data, error } = await tableCall((c) =>
     c.from("family_churches").select("list").eq("id", 1).maybeSingle(),

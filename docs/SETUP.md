@@ -118,15 +118,11 @@ Or in the dashboard: Edge Functions, Deploy a new function, Via Editor, name it 
 `family-admin`, paste `supabase/functions/family-admin/index.ts`, Deploy. It needs no new
 secrets: Supabase gives Edge Functions their own admin access, which never leaves Supabase.
 
-## 6c. Sermons (optional)
+## 6c. Sunday sermons (optional)
 
 Run `supabase/sql/family-churches.sql` once in the Supabase SQL Editor. Then, signed in as the
 organizer, open Sermons on the main bar, and add each church under "Add or remove a church". The
 list is private: only people signed in to the family can see it.
-
-A church plays inside the app when its link is a channel ID (`youtube.com/channel/UC…`, or just the
-ID). It starts with the newest live or full service. Add `"first": "sermons"` to a church in the
-table to start with its newest sermon instead.
 
 ## 7. Bible versions
 

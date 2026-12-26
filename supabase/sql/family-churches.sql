@@ -1,7 +1,7 @@
--- The family's list for Sermons. Run once in Supabase:
+-- The family's list for Sunday sermons. Run once in Supabase:
 -- SQL Editor -> New query -> paste -> Run. Safe to run again.
 --
--- One row holds the whole list: [{ "id", "name", "link", "when", "first" }, ...]. The churches themselves are
+-- One row holds the whole list: [{ "id", "name", "link", "when" }, ...]. The churches themselves are
 -- added in the app by the organizer, and are never written in this file.
 create table if not exists public.family_churches (
   id int primary key default 1 check (id = 1),

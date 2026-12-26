@@ -365,10 +365,7 @@ export function createBuddy({
     const tabs = document.querySelector(".tabbar");
     const tr = tabs && getComputedStyle(tabs).display !== "none" ? tabs.getBoundingClientRect() : null;
     // A side rail (iPad) doesn't take the bottom of the screen; a bottom bar does.
-    // A sermon playing along the bottom of a phone counts as part of it.
-    const film = document.querySelector("body:not([data-view=sermons]) #sermonPlayer")?.getBoundingClientRect();
-    const strip = film?.width >= innerWidth - 1 ? film.top : innerHeight;
-    const bottom = Math.min(tr && tr.height < innerHeight * 0.5 ? tr.top : innerHeight, strip) - 8;
+    const bottom = (tr && tr.height < innerHeight * 0.5 ? tr.top : innerHeight) - 8;
     const isRail = Boolean(tr && tr.height >= innerHeight * 0.5);
     const left = isRail ? tr.right : 0; // beside the iPad side menu
     // In the side menu he rests in the empty space below the last button.

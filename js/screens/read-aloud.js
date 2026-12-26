@@ -6,7 +6,6 @@ import { Commands, Reader, canListen, canSpeak, listVoices } from "../core/speec
 import { store } from "../core/store.js";
 import { showView } from "./navigation.js";
 import { neighbors, openChapter, setAutoplayNext, setReadArmed, toggleRead } from "./reader.js";
-import { pauseSermon } from "./sermon-player.js";
 import { pathIndex } from "./study-paths.js";
 
 /* ---------- Read aloud & drive mode ---------- */
@@ -185,7 +184,6 @@ export function initReadAloud() {
       syncNarrator(src);
     },
     onState(state) {
-      if (state === "playing" || state === "loading") pauseSermon(); // one voice at a time
       $("#listenBtn").setAttribute("aria-pressed", String(state === "playing" || state === "loading"));
       syncPlayBtn(state === "playing" || state === "loading", state === "loading");
       updateDrive(state);
