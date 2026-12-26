@@ -119,7 +119,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
   6: {
     intro: "Believers are taking each other to court in front of unbelievers. Paul asks, isn't there one wise person among you who can settle it? Better to be wronged than to shame Christ's name. He reminds them that the unrighteous will not inherit God's kingdom, \"such were some of you; but you were washed, but you were sanctified, but you were justified in the name of the Lord Jesus Christ and in the Spirit of our God.\" Their bodies belong to the Lord. \"Flee immorality.\" \"Your body is a temple of the Holy Spirit... you are not your own. For you have been bought with a price: therefore glorify God in your body.\"",
     v: [
-      ["6:7", "Why not rather be wronged?", "Believers were suing each other in pagan courts. Paul says it would be better to accept a loss than shame Christ before outsiders."],
+      ["6:7", "Why not rather be wronged?", "Believers were suing each other in the city courts. Paul says it would be better to accept a loss than shame Christ before outsiders."],
       ["6:11", "Such were some of you; but you were washed", "Paul lists serious sins (6:9-10), then says some of them used to live that way. Washed, made holy, made right with God: the gospel changes people."],
       ["6:12", "All things are lawful for me, but not all things are profitable", "\"All things are lawful\" may have been a Corinthian slogan. Paul answers: but not everything is helpful, and I will not be mastered by anything."],
       ["6:18", "Flee immorality", "Some temptations are to be resisted; this one is to be run from, as Joseph ran from Potiphar's wife (Genesis 39:12)."],
@@ -172,7 +172,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["9:16", "Woe is me if I do not preach the gospel", "Preaching was not a hobby Paul chose; it was a calling he could not walk away from."],
       ["9:22", "I have become all things to all men, so that I may by all means save some", "Paul does not change the message, but he sets aside his own preferences to reach people where they are."],
       ["9:24", "Run in such a way that you may win", "Corinth hosted the Isthmian Games, second only to the Olympics. Paul tells them to run the Christian race to win."],
-      ["9:25", "They do it to receive a perishable wreath, but we an imperishable", "Winners at the Isthmian Games received a wreath of pine or celery that soon withered. The believer's crown never fades."],
+      ["9:25", "They then do it to receive a perishable wreath, but we an imperishable", "Winners at the Isthmian Games received a wreath of pine or celery that soon withered. The believer's crown never fades."],
     ],
     bg: [
       ["The Isthmian Games", "Corinth hosted the Isthmian Games every two years, second only to the Olympics. Winners received a wreath of pine or dried celery. Paul's readers knew all about training, racing and boxing.", "strong", ["murphy", "garland"]],
@@ -233,7 +233,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
     refs: [["ROM.12", "Romans 12:4-8", "Gifts that differ"], ["EPH.4", "Ephesians 4:11-16", "Equipped to build up the body"], ["1CO.13", "1 Corinthians 13", "The way of love"]],
   },
   14: {
-    intro: "\"Pursue love, yet desire earnestly spiritual gifts, but especially that you may prophesy.\" Speaking in a tongue no one understands builds up the speaker, but clear speech builds up the church. \"I would rather speak five words with my mind so that I may instruct others also, than ten thousand words in a tongue.\" If outsiders come in and everyone speaks in tongues, they will think you are mad; but clear words can bring them to worship God. Worship should be orderly: each one with a psalm, a teaching or a revelation, all for building up, \"for God is not a God of confusion but of peace.\"",
+    intro: "\"Pursue love, yet desire earnestly spiritual gifts, but especially that you may prophesy.\" Speaking in a tongue no one understands builds up the speaker, but clear speech builds up the church. \"I desire to speak five words with my mind so that I may instruct others also, rather than ten thousand words in a tongue.\" If outsiders come in and everyone speaks in tongues, they will think you are mad; but clear words can bring them to worship God. Worship should be orderly: each one with a psalm, a teaching or a revelation, all for building up, \"for God is not a God of confusion but of peace.\"",
     v: [
       ["14:1", "Pursue love, yet desire earnestly spiritual gifts", "Chapter 13 comes first for a reason. Gifts are good, but love is the way to use them."],
       ["14:12", "Seek to abound for the edification of the church", "The Corinthians were eager for spiritual gifts. Paul turns that eagerness toward one goal: building up the whole church."],
@@ -243,7 +243,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["14:33", "God is not a God of confusion but of peace", "How a church worships reflects the God it worships. He is a God of peace, not chaos."],
       ["14:40", "All things must be done properly and in an orderly manner", "Paul's closing rule for worship: everything done in a fitting, orderly way, so everyone can take part and be helped."],
     ],
-    views: [["\"Let the women keep silent\" (14:34-35)", "Some readers take this as a general rule that women should not speak or teach in the gathered church. Others read it as a narrower instruction, such as not interrupting or judging prophecies, since 11:5 assumes women prayed and prophesied. A few scholars question whether the verses were in Paul's original text. All agree that worship must be orderly and that men and women are equally valued in Christ.", ["feeC", "garland", "thiselton"]]],
+    views: [["\"The women are to keep silent\" (14:34-35)", "Some readers take this as a general rule that women should not speak or teach in the gathered church. Others read it as a narrower instruction, such as not interrupting or judging prophecies, since 11:5 assumes women prayed and prophesied. A few scholars question whether the verses were in Paul's original text. All agree that worship must be orderly and that men and women are equally valued in Christ.", ["feeC", "garland", "thiselton"]]],
     bg: [
       ["Worship in a house", "The church in Corinth met in homes, such as that of Gaius, who hosted \"the whole church\" (Romans 16:23). A large house might hold forty or fifty people, so many voices at once could quickly become confusing. That is part of why Paul asks for order (14:33, 40).", "good", ["murphy", "garland"]],
       ["Speaking so everyone understands", "Corinth was a port with sailors, traders and settlers from many places, so several languages could be heard in the street. Paul himself knew Greek, Hebrew and Aramaic. In a meeting he would rather speak five words that help people than ten thousand they can't follow (14:19).", "good", ["cam_1co_14"]],

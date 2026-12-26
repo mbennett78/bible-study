@@ -55,7 +55,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] },
       ["2:29", "Circumcision is that which is of the heart, by the Spirit", "Being God's people is not about an outward mark. It is a heart changed by the Spirit, and that praise comes from God, not people."],
     ],
     bg: [
-      ["Paul argues with an imagined listener", "Teachers of the time often argued with an imagined partner, asking his questions and answering them. Paul does this here (\"you, O man, who judge,\" 2:1). It helps readers hear the objections he expected and how he answers them.", "good", ["mooR", "schreinerR"]],
+      ["Paul argues with an imagined listener", "Teachers of the time often argued with an imagined partner, asking his questions and answering them. Paul does this here (\"everyone of you who passes judgment,\" 2:1). It helps readers hear the objections he expected and how he answers them.", "good", ["mooR", "schreinerR"]],
       ["Jews and Gentiles in one church", "The believers in Rome came from two very different backgrounds. Jewish believers had grown up with the Scriptures, the Sabbath and circumcision. Gentile believers had not. Paul speaks to both groups in turn and says that God shows no partiality (2:11). Everyone in the room needed the same grace.", "good", ["cam_rom_2"]],
     ],
     w: [["κρίνω", "krinō", "G2919", "to judge", "To decide, condemn or pass sentence. Paul warns that when we judge others for what we also do, we condemn ourselves (2:1). God alone judges with perfect fairness (2:11).", ["bdag", "cranfield"]]],

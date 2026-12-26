@@ -28,11 +28,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "hubbardD"]
     refs: [["EXO.10", "Exodus 10:12-15", "The locust plague"], ["DEU.28", "Deuteronomy 28:38", "The locust will consume it"]],
   },
   2: {
-    intro: "The day of the LORD comes like an army of locusts, darkening the sun. \"Yet even now,\" declares the LORD, \"return to Me with all your heart... rend your heart and not your garments.\" God is gracious and compassionate. He promises: \"I will make up to you for the years that the swarming locust has eaten.\" \"And it will come about after this that I will pour out My Spirit on all mankind; and your sons and daughters will prophesy.\" \"Whoever calls on the name of the LORD will be delivered.\"",
+    intro: "The day of the LORD comes like an army of locusts, darkening the sun. \"Yet even now,\" declares the LORD, \"return to Me with all your heart... rend your heart and not your garments.\" God is gracious and compassionate. He promises: \"I will make up to you for the years that the swarming locust has eaten.\" \"It will come about after this that I will pour out My Spirit on all mankind; and your sons and daughters will prophesy.\" \"Whoever calls on the name of the LORD will be delivered.\"",
     v: [
       ["2:12", "Return to Me with all your heart", "Even now, God says, return to Me with all your heart, with fasting, weeping and mourning. It is not too late."],
       ["2:13", "Rend your heart and not your garments", "Inner repentance, not just outward show."],
-      ["2:25", "I will make up to you for the years that the locust has eaten", "God promises to repay the years the locusts ate. He can restore what seemed lost forever."],
+      ["2:25", "The years that the swarming locust has eaten", "God promises to repay the years the locusts ate. He can restore what seemed lost forever."],
       ["2:28", "I will pour out My Spirit on all mankind", "God will pour out His Spirit on all people: sons and daughters, young and old, servants. Peter said this happened at Pentecost (Acts 2:16-18)."],
       ["2:32", "Whoever calls on the name of the LORD will be delivered", "Everyone who calls on the name of the LORD will be saved. Peter quotes it in Acts 2:21 and Paul in Romans 10:13."],
     ],

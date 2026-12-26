@@ -93,7 +93,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["5:9", "Gilgal, rolling", "The name sounds like the Hebrew for \"roll away.\""],
       ["5:12", "The manna ceased", "God's provision changes form but does not stop."],
       ["5:13-14", "Are you for us or for our adversaries?", "\"No; rather I indeed come now as captain of the host of the LORD.\" The question is not whether God is on our side, but whether we are on His."],
-      ["5:15", "Remove your sandal", "The commander of the LORD's army tells Joshua to take off his sandals, because the ground is holy, as Moses heard at the burning bush (Exodus 3:5)."],
+      ["5:15", "Remove your sandals from your feet", "The commander of the LORD's army tells Joshua to take off his sandals, because the ground is holy, as Moses heard at the burning bush (Exodus 3:5)."],
     ],
     bg: [
       ["New beginnings at Gilgal", "At Gilgal the men born in the wilderness were circumcised, Israel kept the Passover, and the next day the manna stopped (5:2-12). Then Joshua met the commander of the LORD's army and was told, \"Remove your sandals,\" as Moses was at the burning bush (5:15).", "good", ["howard", "hess"]],
@@ -124,7 +124,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     v: [
       ["7:1", "Israel acted unfaithfully", "Achan secretly took things devoted to God from Jericho, and the writer says Israel acted unfaithfully. One man's sin affected the whole people."],
       ["7:11", "They have sinned", "God tells Joshua to stop lying on his face and deal with the sin."],
-      ["7:21", "I saw... coveted... took... hid", "Achan confesses: I saw, I coveted, I took, I hid. Sin follows the same steps as Eve's in Genesis 3:6."],
+      ["7:21", "I coveted them and took them", "Achan confesses: I saw, I coveted, I took, I hid. Sin follows the same steps as Eve's in Genesis 3:6."],
       ["7:26", "The Valley of Achor", "\"Trouble.\" Hosea 2:15 promises God will make it \"a door of hope.\""],
     ],
     bg: [
@@ -138,7 +138,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     intro: "Encouraged by God, Israel takes Ai using an ambush. Then Joshua builds an altar on Mount Ebal, writes a copy of the law on stones, and reads all of it to the people, with half on Gerizim and half on Ebal, as Moses commanded.",
     v: [
       ["8:1", "Do not fear", "After the defeat at Ai and Achan's sin dealt with, God says: do not fear or be discouraged. He renews His promise after failure."],
-      ["8:2", "Take its spoil", "Here God allows what He had forbidden at Jericho. Achan only had to wait."],
+      ["8:2", "Take only its spoil", "Here God allows what He had forbidden at Jericho. Achan only had to wait."],
       ["8:35", "Not a word which Joshua did not read", "Joshua read every word of Moses' law to the whole assembly, including women, children and the foreigners living among them."],
     ],
     bg: [
@@ -150,7 +150,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
   9: {
     intro: "The people of Gibeon, a nearby city, pretend to have come from far away, with old sacks, patched sandals and moldy bread. Israel's leaders make a peace treaty with them without asking the LORD. When the truth comes out, Israel keeps its oath, and the Gibeonites become woodcutters and water carriers for the altar.",
     v: [
-      ["9:14", "They did not ask for the counsel of the LORD", "The Gibeonites tricked Israel with worn-out clothes and moldy bread. Israel's leaders examined the evidence but did not ask the LORD."],
+      ["9:14", "Did not ask for the counsel of the LORD", "The Gibeonites tricked Israel with worn-out clothes and moldy bread. Israel's leaders examined the evidence but did not ask the LORD."],
       ["9:19", "We have sworn to them", "Israel keeps its word even when tricked."],
       ["9:27", "For the altar of the LORD", "The Gibeonites end up serving at God's house."],
     ],
@@ -215,7 +215,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     refs: [["NUM.32", "Numbers 32", "The eastern tribes"], ["NUM.18", "Numbers 18:20", "I am your portion"]],
   },
   14: {
-    intro: "The land west of the Jordan is divided by lot. Caleb, now 85, reminds Joshua of God's promise and asks for the hill country of Hebron, still held by giants: \"Give me this mountain.\" Joshua blesses him, and Hebron becomes his.",
+    intro: "The land west of the Jordan is divided by lot. Caleb, now 85, reminds Joshua of God's promise and asks for the hill country of Hebron, still held by giants: \"Give me this hill country.\" Joshua blesses him, and Hebron becomes his.",
     v: [
       ["14:2", "By lot", "The lot put the choice in God's hands (Proverbs 16:33)."],
       ["14:8", "I followed the LORD my God fully", "Caleb's testimony after forty-five years."],
@@ -232,7 +232,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     v: [
       ["15:14", "Caleb drove out the three sons of Anak", "The giants who frightened the ten spies."],
       ["15:19", "Give me a blessing", "Achsah boldly asks her father for springs."],
-      ["15:63", "They could not drive them out", "Jerusalem stayed Jebusite until David took it (2 Samuel 5:6-7)."],
+      ["15:63", "Could not drive them out", "Jerusalem stayed Jebusite until David took it (2 Samuel 5:6-7)."],
     ],
     bg: [
       ["Achsah asks for springs", "Caleb's daughter Achsah, given land in the dry Negev, asked her father for springs of water, and he gave her the upper and lower springs (15:18-19). A bold, practical request in a land where water meant life.", "good", ["howard", "hess"]],
@@ -276,7 +276,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
   19: {
     intro: "The lands for Simeon (within Judah), Zebulun, Issachar, Asher, Naphtali and Dan are assigned. Dan later moves north to Leshem. Finally Israel gives Joshua the town he asks for, Timnath-serah in Ephraim.",
     v: [
-      ["19:1", "Within the inheritance of Judah", "Simeon is absorbed into Judah, as Jacob foretold (Genesis 49:7)."],
+      ["19:1", "In the midst of the inheritance of the sons of Judah", "Simeon is absorbed into Judah, as Jacob foretold (Genesis 49:7)."],
       ["19:47", "Dan took Leshem", "The tribe of Dan lost its land and moved north to capture Leshem, renaming it Dan. Judges 18 tells the story more fully."],
       ["19:49-50", "Joshua last", "The leader takes his own land after everyone else."],
     ],
@@ -288,7 +288,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     v: [
       ["20:3", "Without premeditation", "The law protected the innocent from revenge."],
       ["20:4", "He shall stand at the entrance of the gate of the city", "The elders at the gate heard his case first. Refuge was for the innocent, not a hiding place for murderers."],
-      ["20:6", "Until the death of the high priest", "Someone who killed a person by accident could flee to a city of refuge and stay there until the high priest died. Then he could go home safely."],
+      ["20:6", "Until the death of the one who is high priest", "Someone who killed a person by accident could flee to a city of refuge and stay there until the high priest died. Then he could go home safely."],
     ],
     bg: [
       ["Never too far to run", "The six cities were spread across the land, three on each side of the Jordan, so a person in danger was never far from one. Later Jewish teaching says the roads to them were kept in good repair and marked with signs reading \"Refuge.\"", "good", ["howard", "hess"]],
@@ -302,7 +302,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     v: [
       ["21:41", "Forty-eight cities", "The Levites lived among all the tribes to teach God's law."],
       ["21:44", "The LORD gave them rest", "The LORD gave Israel rest on every side, as He had sworn to their ancestors. Not one of His good promises failed (21:45)."],
-      ["21:45", "Not one promise failed", "One of the great summaries of God's faithfulness."],
+      ["21:45", "Not one of the good promises... failed", "One of the great summaries of God's faithfulness."],
     ],
     bg: [["Cities for the Levites", "The Levites received no tribal territory, but forty-eight cities with pasture lands spread among all the tribes (21:41). That way, teachers of God's law lived throughout Israel.", "good", ["howard", "woudstra"]]],
     refs: [["1KI.8", "1 Kings 8:56", "Not one word has failed"], ["2CO.1", "2 Corinthians 1:20", "All the promises of God are yes in Him"]],
@@ -310,7 +310,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
   22: {
     intro: "Joshua sends the eastern tribes home with his blessing. They build a large altar by the Jordan, and the other tribes, fearing rebellion, prepare for war. Phinehas leads a delegation, and the eastern tribes explain: it is a witness, not for sacrifice, so that future generations will know they too belong to the LORD. War is avoided.",
     v: [
-      ["22:5", "Love the LORD your God, walk in His ways", "As the eastern tribes go home, Joshua charges them: love the LORD your God, walk in His ways, keep His commands, hold fast to Him and serve Him with all your heart."],
+      ["22:5", "Love the LORD your God and walk in all His ways", "As the eastern tribes go home, Joshua charges them: love the LORD your God, walk in His ways, keep His commands, hold fast to Him and serve Him with all your heart."],
       ["22:22", "The Mighty One, God, the LORD! He knows", "Accused of building a rival altar, the eastern tribes call on God as witness: the Mighty One, God, the LORD knows our hearts. The altar was a reminder, not a rival."],
       ["22:30-31", "It pleased them", "Listening before acting prevented a civil war."],
     ],

@@ -2,7 +2,7 @@
 export default {
   1: [
     { v: [1, 9], head: "A gift for God",
-      text: "God tells the people how to come close to Him. They bring an animal from their own herd and lay a hand on its head, as a way of saying, \"This is for me.\"",
+      text: "God tells the people how to come close to Him. They bring an animal from their own herd and lay a hand on its head, to show that the gift is for them.",
       old: [
         ["moody", "\"What shall I bring? Myself.\""],
       ],

@@ -342,7 +342,7 @@ export default {
       today: [{ who: "David Guzik", say: "Children loved being near Jesus, and He loved having them there. That tells us a lot about what He is like.", url: "https://enduringword.com/bible-commentary/mark-10/" }],
     },
     { v: [17, 22], head: "Jesus loved him",
-      text: "A rich man runs up and kneels. Only Mark tells us that Jesus looked at him \"and loved him.\" The hard thing Jesus asked came from love. The man had many things, or they had him.",
+      text: "A rich man runs up and kneels. Only Mark tells us that Jesus looked at him and \"felt a love for him.\" The hard thing Jesus asked came from love. The man had many things, or they had him.",
       old: [
         ["moody", "\"Jesus's first look was one of love.\""],
       ],

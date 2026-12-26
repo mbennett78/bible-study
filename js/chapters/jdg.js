@@ -48,7 +48,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     refs: [["JOS.15", "Joshua 15:13-19", "Caleb, Othniel and Achsah"], ["NUM.33", "Numbers 33:55", "Thorns in your sides"]],
   },
   2: {
-    intro: "The angel of the LORD rebukes Israel for making covenants with the Canaanites. After Joshua's generation dies, \"another generation arose who did not know the LORD.\" The book's cycle is explained: Israel does evil, God gives them to enemies, they cry out, God raises up a judge to save them, then they turn back to sin, even worse.",
+    intro: "The angel of the LORD rebukes Israel for making covenants with the Canaanites. After Joshua's generation dies, \"there arose another generation after them who did not know the LORD.\" The book's cycle is explained: Israel does evil, God gives them to enemies, they cry out, God raises up a judge to save them, then they turn back to sin, even worse.",
     v: [
       ["2:10", "Who did not know the LORD", "Faith was not passed on to the next generation."],
       ["2:16", "The LORD raised up judges", "Judges were deliverers and leaders more than courtroom judges."],
@@ -81,7 +81,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
       ["4:4", "Deborah, a prophetess", "A woman who led Israel with wisdom and courage."],
       ["4:8", "If you will go with me", "Barak hesitates; Hebrews 11:32 still lists him among the faithful."],
       ["4:9", "The hands of a woman", "The honor would go to a woman, and Jael is the surprise."],
-      ["4:14", "Has not the LORD gone out before you?", "Deborah tells Barak: get up, for this is the day the LORD has given Sisera into your hand. Has not the LORD gone out before you?"],
+      ["4:14", "The LORD has gone out before you?", "Deborah tells Barak: get up, for this is the day the LORD has given Sisera into your hand. Has not the LORD gone out before you?"],
     ],
     bg: [
       ["Deborah and Hazor", "Deborah judged Israel under a palm tree in the hill country (4:5). The enemy was Jabin, king of Hazor, the largest city in Canaan. Excavations at Hazor found a great city destroyed by fire. Jael's tent peg fulfilled Deborah's word that a woman would get the honor (4:9).", "good", ["block", "kitchen"]],
@@ -106,7 +106,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     intro: "Midianite raiders strip Israel's land for seven years. The angel of the LORD finds Gideon threshing wheat in a winepress to hide it and calls him \"valiant warrior.\" Gideon tears down his father's altar to Baal at night. Before battle he asks for signs with a fleece, wet and then dry, and God patiently gives them.",
     v: [
       ["6:12", "The LORD is with you, O valiant warrior", "Gideon was threshing wheat in a winepress, hiding from the Midianites, when the angel greeted him: the LORD is with you, mighty warrior. God called him what He would make him."],
-      ["6:15", "The least in my father's house", "Gideon protests that his clan is the weakest in Manasseh and he is the least in his family. God often chooses the weak (1 Corinthians 1:27)."],
+      ["6:15", "Least in Manasseh, and I am the youngest in my father's house", "Gideon protests that his clan is the weakest in Manasseh and he is the least in his family. God often chooses the weak (1 Corinthians 1:27)."],
       ["6:24", "The LORD is Peace", "Gideon built an altar and named it Yahweh Shalom, \"the LORD is peace,\" after God told him not to be afraid."],
       ["6:36-40", "The fleece", "Gideon already had God's word. God was patient with his weak faith, though the passage does not present fleeces as the normal way to learn God's will."],
     ],
@@ -118,7 +118,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     refs: [["1CO.1", "1 Corinthians 1:26-29", "Not many mighty"], ["HEB.11", "Hebrews 11:32", "Gideon"]],
   },
   7: {
-    intro: "Gideon gathers 32,000 men, but God says it is too many, \"lest Israel boast.\" After sending home the afraid and testing how men drink, only 300 remain. Encouraged by a Midianite's dream, Gideon's men surround the camp at night with trumpets and torches in jars, shout \"A sword for the LORD and for Gideon!\" and the enemy panics and flees.",
+    intro: "Gideon gathers 32,000 men, but God says it is too many, \"for Israel would become boastful.\" After sending home the afraid and testing how men drink, only 300 remain. Encouraged by a Midianite's dream, Gideon's men surround the camp at night with trumpets and torches in jars, shout \"A sword for the LORD and for Gideon!\" and the enemy panics and flees.",
     v: [
       ["7:2", "Too many", "God reduces the army so that the glory is clearly His."],
       ["7:5-7", "Those who lapped", "The test simply separated a small group. God's power, not their skill, wins."],
@@ -135,7 +135,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     v: [
       ["8:23", "The LORD shall rule over you", "The people asked Gideon to rule over them. He said: I will not rule over you, nor will my son; the LORD will rule over you."],
       ["8:27", "All Israel played the harlot with it", "Gideon made an ephod from the gold earrings taken in battle. All Israel worshiped it, and it became a trap for Gideon and his family."],
-      ["8:34", "They did not remember the LORD", "After Gideon died, the Israelites did not remember the LORD who had rescued them from all their enemies. Forgetting is at the root of the cycle."],
+      ["8:34", "The sons of Israel did not remember the LORD their God", "After Gideon died, the Israelites did not remember the LORD who had rescued them from all their enemies. Forgetting is at the root of the cycle."],
     ],
     bg: [
       ["Gideon's ephod", "After his victory Gideon refused to be king, saying, \"The LORD shall rule over you\" (8:23). But he made a gold ephod from the plunder, and \"all Israel played the harlot with it there, so that it became a snare to Gideon and his household\" (8:27).", "good", ["block", "webb"]],
@@ -160,7 +160,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     intro: "Two minor judges, Tola and Jair, lead Israel. Then Israel serves the gods of seven nations, and the Philistines and Ammonites oppress them. When Israel cries out, God says, \"Go and cry out to the gods which you have chosen.\" They put away their foreign gods, and \"He could bear the misery of Israel no longer.\"",
     v: [
       ["10:13-14", "I will no longer deliver you", "God's rebuke tests whether their repentance is real."],
-      ["10:16", "He could bear the misery no longer", "Literally, \"His soul was shortened.\" God feels His people's pain."],
+      ["10:16", "He could bear the misery of Israel no longer", "Literally, \"His soul was shortened.\" God feels His people's pain."],
       ["10:4", "Thirty sons who rode on thirty donkeys", "Riding donkeys was a mark of wealth and rank (Judges 5:10). Jair's family was important in Gilead."],
       ["10:6", "The gods of Aram, the gods of Sidon, the gods of Moab", "Seven kinds of gods are listed: a people who will worship anything except the LORD."],
     ],
@@ -245,7 +245,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
   16: {
     intro: "Samson falls in love with Delilah, and Philistine lords pay her to learn the secret of his strength. Three times he lies; the fourth time he tells her about his uncut hair. She shaves his head, his strength leaves, and the Philistines blind him. In the temple of Dagon, his hair growing again, Samson prays and pushes down the pillars, killing more in his death than in his life.",
     v: [
-      ["16:17", "No razor has come on my head", "Worn down by Delilah's nagging, Samson told her everything: no razor has touched my head. He gave away the last sign of his vow."],
+      ["16:17", "A razor has never come on my head", "Worn down by Delilah's nagging, Samson told her everything: no razor has touched my head. He gave away the last sign of his vow."],
       ["16:20", "He did not know that the LORD had departed", "Samson woke and thought he would shake free as before, but he did not know the LORD had left him. One of the saddest lines in Scripture."],
       ["16:22", "His hair began to grow again", "Blinded and grinding grain in prison, Samson's hair began to grow back. A quiet note of hope."],
       ["16:28", "O Lord GOD, please remember me", "Samson prayed: Lord GOD, remember me and strengthen me just once more. God heard even this broken man."],
@@ -259,9 +259,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
   17: {
     intro: "A man named Micah steals silver from his mother, returns it, and she uses some to make an idol. Micah builds a shrine, makes his son a priest, then hires a traveling Levite as his own priest: \"Now I know that the LORD will prosper me.\"",
     v: [
-      ["17:3", "Dedicated to the LORD... to make a graven image", "Micah's mother dedicated silver to the LORD and then used it to make an idol. They mixed God's name with idolatry."],
-      ["17:6", "Everyone did what was right in his own eyes", "The refrain of the book's final chapters."],
-      ["17:13", "Now I know the LORD will prosper me", "Micah hired a wandering Levite as his priest and said: now I know the LORD will be good to me. He thought religion could buy blessing."],
+      ["17:3", "I wholly dedicate the silver... to make a graven image", "Micah's mother dedicated silver to the LORD and then used it to make an idol. They mixed God's name with idolatry."],
+      ["17:6", "Every man did what was right in his own eyes", "The refrain of the book's final chapters."],
+      ["17:13", "Now I know that the LORD will prosper me", "Micah hired a wandering Levite as his priest and said: now I know the LORD will be good to me. He thought religion could buy blessing."],
     ],
     bg: [
       ["\"Everyone did what was right in his own eyes\"", "Micah set up his own shrine with an idol and hired a Levite as his priest. The writer explains: \"In those days there was no king in Israel; every man did what was right in his own eyes\" (17:6; 21:25). The last chapters of Judges show how dark things became.", "strong", ["block", "webb"]],
@@ -272,7 +272,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
   18: {
     intro: "The tribe of Dan, looking for land, sends spies who pass Micah's house. Later 600 Danites steal Micah's idol and priest and attack the peaceful town of Laish, renaming it Dan. They set up the idol, served by a grandson of Moses.",
     v: [
-      ["18:19", "Is it better to be a priest to one man or to a tribe?", "The Danites ask the Levite: would you rather be priest for one man or a whole tribe? He gladly takes Micah's idols and goes with them."],
+      ["18:19", "Is it better for you to be a priest to the house of one man, or to be priest to a tribe?", "The Danites ask the Levite: would you rather be priest for one man or a whole tribe? He gladly takes Micah's idols and goes with them."],
       ["18:24", "You have taken away my gods", "Micah chases them, crying: you have taken my gods that I made. Gods that can be stolen are no gods at all."],
       ["18:30", "Jonathan, the son of Gershom, the son of Moses", "Moses' own grandson led idol worship. Some Hebrew copies changed \"Moses\" to \"Manasseh\" out of shame."],
     ],
@@ -308,7 +308,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
   21: {
     intro: "Israel grieves that a whole tribe is almost gone. Having sworn not to give their daughters to Benjamin, they find wives for the survivors by attacking Jabesh-gilead and by letting them carry off girls dancing at Shiloh. The book ends: \"In those days there was no king in Israel; everyone did what was right in his own eyes.\"",
     v: [
-      ["21:3", "Why has this come about?", "They ask God why, but the answer is their own choices."],
+      ["21:3", "Why, O LORD, God of Israel, has this come about in Israel?", "They ask God why, but the answer is their own choices."],
       ["21:25", "Everyone did what was right in his own eyes", "The book's last word sets up 1 Samuel and the need for a faithful king."],
       ["21:8-12", "Jabesh-gilead", "No one from Jabesh-gilead came to the assembly at Mizpah, so the city was punished. Years later Saul, from the tribe of Benjamin, rescued Jabesh-gilead (1 Samuel 11), perhaps because of family ties from this very story."],
       ["21:19", "The feast of the LORD from year to year in Shiloh", "The tabernacle stood at Shiloh in these years (Joshua 18:1). Hannah later came there to pray for a son (1 Samuel 1)."],

@@ -22,7 +22,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
     v: [
       ["1:4", "I sat down and wept and mourned for days", "When Nehemiah heard that Jerusalem's walls were broken down, he sat down and wept, mourned, fasted and prayed for days. The burden came before the building."],
       ["1:6", "I and my father's house have sinned", "Nehemiah confesses Israel's sins and includes himself: I and my father's family have sinned against You."],
-      ["1:8-9", "Remember the word which You commanded Moses", "He prays God's own promises back to Him."],
+      ["1:8-9", "Remember the word which You commanded Your servant Moses", "He prays God's own promises back to Him."],
       ["1:11", "I was the cupbearer to the king", "Nehemiah was cupbearer to King Artaxerxes, a trusted servant who tasted the king's wine and stood close to him."],
     ],
     bg: [
@@ -93,9 +93,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
     refs: [["1CO.15", "1 Corinthians 15:58", "Be steadfast, immovable"], ["GAL.6", "Galatians 6:9", "Let us not lose heart in doing good"]],
   },
   7: {
-    intro: "With the wall finished, Nehemiah appoints gatekeepers, singers and Levites, and puts his brother Hanani and Hananiah, \"a faithful man who feared God more than many,\" in charge. The city is large but has few people. Nehemiah finds the record of those who first returned and repeats the list found in Ezra 2.",
+    intro: "With the wall finished, Nehemiah appoints gatekeepers, singers and Levites, and puts his brother Hanani and Hananiah, \"a faithful man and feared God more than many,\" in charge. The city is large but has few people. Nehemiah finds the record of those who first returned and repeats the list found in Ezra 2.",
     v: [
-      ["7:2", "A faithful man who feared God more than many", "Nehemiah put his brother Hanani and Hananiah in charge of Jerusalem, because Hananiah was faithful and feared God more than most. Character mattered most."],
+      ["7:2", "A faithful man and feared God more than many", "Nehemiah put his brother Hanani and Hananiah in charge of Jerusalem, because Hananiah was faithful and feared God more than most. Character mattered most."],
       ["7:4", "The city was large and spacious, but the people in it were few", "The city was large and spacious, but there were few people and the houses had not been rebuilt. Walls alone do not make a city."],
       ["7:5", "My God put it into my heart", "My God put it into my heart to gather the people and register them by families. God guided the next step."],
     ],
@@ -135,7 +135,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
     intro: "Nehemiah, the priests, Levites and leaders sign a sealed covenant, and all the people join it with an oath to walk in God's law. They promise specific things: not to marry those who worship other gods, to keep the Sabbath, to give a third of a shekel yearly for the temple, to bring wood, firstfruits, firstborn and tithes. \"We will not neglect the house of our God.\"",
     v: [
       ["10:29", "Taking on themselves a curse and an oath", "The people bound themselves with a curse and an oath to follow God's law given through Moses. It was a serious, public commitment."],
-      ["10:31", "We will not buy on the Sabbath", "They promised not to buy from traders who brought goods on the Sabbath. Faith reached into everyday business."],
+      ["10:31", "We will not buy from them on the sabbath", "They promised not to buy from traders who brought goods on the Sabbath. Faith reached into everyday business."],
       ["10:39", "We will not neglect the house of our God", "The covenant ends with one summary promise: we will not neglect the house of our God."],
     ],
     bg: [["A signed promise", "The leaders, Levites and priests put their seals on a written agreement to keep God's law: not to marry those who worshiped other gods, to keep the Sabbath and the seventh year, and to support the temple (10:28-39). \"We will not neglect the house of our God.\"", "good", ["williamsonEN", "breneman"]]],
@@ -167,7 +167,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
     v: [
       ["13:8", "I threw all of Tobiah's household goods out", "The high priest had given Nehemiah's enemy Tobiah a room in the temple. Nehemiah threw all his belongings out and had the rooms cleansed."],
       ["13:11", "Why is the house of God forsaken?", "The same promise from 10:39, now broken."],
-      ["13:26", "Did not Solomon sin regarding these things?", "Nehemiah warns against marrying foreign wives who worship other gods: was it not because of such marriages that even Solomon sinned?"],
+      ["13:26", "Did not Solomon king of Israel sin regarding these things?", "Nehemiah warns against marrying foreign wives who worship other gods: was it not because of such marriages that even Solomon sinned?"],
       ["13:31", "Remember me, O my God, for good", "The book's last words are a prayer: remember me, my God, for good."],
     ],
     why: "The book ends not in triumph but with the people falling back into the same sins. Scholars discuss what the ending is meant to teach.",

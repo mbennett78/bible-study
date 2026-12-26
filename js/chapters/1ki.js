@@ -49,11 +49,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     refs: [["1CH.23", "1 Chronicles 23:1", "David made Solomon king"], ["2SA.7", "2 Samuel 7:12", "I will raise up your descendant"]],
   },
   2: {
-    intro: "David charges Solomon: \"Be strong and show yourself a man. Keep the charge of the LORD.\" David dies after reigning forty years. Solomon secures the throne, dealing with Adonijah, Abiathar, Joab and Shimei.",
+    intro: "David charges Solomon: \"Be strong, therefore, and show yourself a man. Keep the charge of the LORD your God.\" David dies after reigning forty years. Solomon secures the throne, dealing with Adonijah, Abiathar, Joab and Shimei.",
     v: [
       ["2:2-3", "Keep the charge of the LORD", "David's last advice is to walk in God's ways."],
       ["2:10", "David slept with his fathers", "Buried in the City of David. Acts 2:29 notes his tomb was still known."],
-      ["2:27", "Removed Abiathar from being priest", "Fulfilling God's word against Eli's house (1 Samuel 2:31-35)."],
+      ["2:27", "Dismissed Abiathar from being priest", "Fulfilling God's word against Eli's house (1 Samuel 2:31-35)."],
       ["2:46", "The kingdom was established in the hands of Solomon", "The chapter ends: the kingdom was now firmly established in Solomon's hands. Old threats to David's throne had been dealt with."],
     ],
     bg: [["Clinging to the altar", "Joab fled to the tent of the LORD and took hold of the horns of the altar, hoping for sanctuary (2:28). The Law said that refuge did not cover someone who murdered on purpose (Exodus 21:14), and Joab had killed Abner and Amasa.", "good", ["house", "wiseman"]]],
@@ -146,7 +146,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "God appears to Solomon a second time: if he walks with integrity, his throne will last; if Israel turns away, the temple will become a heap of ruins. Solomon builds cities, uses forced labor, and builds a fleet with Hiram to sail to Ophir for gold.",
     v: [
       ["9:4", "In integrity of heart and uprightness", "God tells Solomon: if you walk before Me with integrity of heart and uprightness, as David your father did, I will establish your throne forever."],
-      ["9:6-7", "If you turn away", "But if you or your sons turn away to serve other gods, I will cut Israel off from the land and reject this temple. This warning later came true (2 Kings 25)."],
+      ["9:6-7", "If you or your sons indeed turn away", "But if you or your sons turn away to serve other gods, I will cut Israel off from the land and reject this temple. This warning later came true (2 Kings 25)."],
       ["9:15", "Hazor, Megiddo and Gezer", "Archaeologists have found similar six-chambered gates at all three, often linked to Solomon's building.", "debated", ["kitchen"]],
     ],
     bg: [["Hazor, Megiddo and Gezer", "Solomon fortified Hazor, Megiddo and Gezer (9:15). Archaeologists found large city gates with six chambers at all three cities, very similar in design. Many date them to Solomon's time, though some scholars date them a little later.", "strong", ["kitchen", "house"]]],
@@ -155,7 +155,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   10: {
     intro: "The queen of Sheba comes with hard questions and great gifts. Solomon answers everything, and she is breathless: \"The half was not told me.\" She blesses the LORD. Solomon's wealth grows: gold shields, an ivory throne, ships of Tarshish, horses and chariots from Egypt.",
     v: [
-      ["10:1", "Because of the name of the LORD", "The queen of Sheba heard of Solomon's fame connected with the name of the LORD, and came to test him with hard questions."],
+      ["10:1", "The fame of Solomon concerning the name of the LORD", "The queen of Sheba heard of Solomon's fame connected with the name of the LORD, and came to test him with hard questions."],
       ["10:9", "Blessed be the LORD your God", "After seeing Solomon's wisdom, the foreign queen praises Israel's God: blessed be the LORD your God, who delighted in you."],
       ["10:26-29", "Horses from Egypt", "Deuteronomy 17:16 warned kings against this."],
     ],
@@ -208,7 +208,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     v: [
       ["14:6", "Why do you pretend?", "Jeroboam's wife came disguised to the blind prophet Ahijah, but God had told him. He greets her: why do you pretend to be someone else?"],
       ["14:13", "Something good was found toward the LORD", "God sees the one good child in a bad house."],
-      ["14:25-26", "Shishak king of Egypt", "Rehoboam replaces the gold shields with bronze, a sad picture of decline."],
+      ["14:25-26", "Shishak the king of Egypt", "Rehoboam replaces the gold shields with bronze, a sad picture of decline."],
     ],
     bg: [
       ["Shishak's invasion", "Pharaoh Sheshonq I recorded a campaign into Canaan, about 925 BC, on the wall of the temple of Karnak in Egypt, listing towns he captured. A fragment of his victory monument was found at Megiddo.", "strong", ["kitchen", "anet"]],
@@ -221,7 +221,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     v: [
       ["15:4", "For David's sake", "Abijam did evil, yet for David's sake the LORD gave him a lamp in Jerusalem, keeping David's line alive."],
       ["15:11", "Asa did what was right", "King Asa did what was right in the LORD's eyes, as David his father had, and removed idols from the land."],
-      ["15:13", "He also removed Maacah his grandmother from being queen mother", "Faithfulness reached into his own family."],
+      ["15:13", "He also removed Maacah his mother from being queen mother", "Faithfulness reached into his own family."],
       ["15:23", "In the time of his old age he was diseased in his feet", "Chronicles adds that he sought physicians, not the LORD (2 Chronicles 16:12)."],
       ["15:29", "According to the word of the LORD", "God's words through the prophets come true."],
     ],
@@ -232,7 +232,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "Kings rise and fall quickly in Israel: Baasha, Elah, Zimri (seven days), then Omri, who builds Samaria as his capital. Omri's son Ahab does more evil than all before him. He marries Jezebel of Sidon and builds a temple for Baal in Samaria.",
     v: [
       ["16:24", "Samaria", "Omri buys the hill and builds a strong capital."],
-      ["16:30", "More evil than all who were before him", "Ahab did more evil in the LORD's sight than all who came before him. He married Jezebel and served Baal. His reign is a low point for Israel."],
+      ["16:30", "More wickedly than all who were before him", "Ahab did more evil in the LORD's sight than all who came before him. He married Jezebel and served Baal. His reign is a low point for Israel."],
       ["16:31", "Jezebel", "A Phoenician princess who promotes Baal worship."],
       ["16:34", "Hiel rebuilt Jericho", "At the cost of his sons, as Joshua foretold (Joshua 6:26)."],
     ],
@@ -245,7 +245,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   17: {
     intro: "Elijah the Tishbite tells Ahab there will be no rain except at his word. God feeds Elijah by ravens at the brook Cherith, then sends him to a widow in Zarephath of Sidon. Her flour and oil do not run out. When her son dies, Elijah prays, and God brings the boy back to life.",
     v: [
-      ["17:1", "As the LORD lives, before whom I stand", "Elijah's name means \"My God is the LORD.\" Baal was worshiped as the rain god; the drought shows who rules the rain."],
+      ["17:1", "As the LORD, the God of Israel lives, before whom I stand", "Elijah's name means \"My God is the LORD.\" Baal was worshiped as the rain god; the drought shows who rules the rain."],
       ["17:6", "The ravens brought him bread", "During the drought, ravens brought Elijah bread and meat morning and evening, and he drank from the brook. God provides in unexpected ways."],
       ["17:16", "The bowl of flour was not exhausted", "Jesus mentions this widow in Luke 4:25-26."],
       ["17:24", "Now I know that you are a man of God", "When Elijah brought her son back to life, the widow of Zarephath said: now I know you are a man of God and the LORD's word in your mouth is truth."],
@@ -274,7 +274,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   19: {
     intro: "Jezebel threatens Elijah's life, and he runs into the wilderness, asking to die. An angel feeds him twice, and he travels forty days to Horeb. There God passes by: not in the wind, earthquake or fire, but in \"a sound of a gentle blowing.\" God gives Elijah new work and tells him 7,000 in Israel have not bowed to Baal. Elijah calls Elisha.",
     v: [
-      ["19:4", "It is enough; take my life", "After his greatest victory, Elijah's lowest moment."],
+      ["19:4", "It is enough; now, O LORD, take my life", "After his greatest victory, Elijah's lowest moment."],
       ["19:5-7", "Arise, eat", "God first cares for Elijah's body with sleep and food."],
       ["19:12", "A gentle blowing", "God was not in the wind, earthquake or fire, but in a gentle whisper. Older Bibles call it a still small voice. God met His worn-out prophet quietly."],
       ["19:18", "Seven thousand", "Elijah was not alone after all (Romans 11:4)."],
@@ -289,7 +289,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "Ben-hadad of Aram besieges Samaria. A prophet promises Ahab victory so he will know the LORD, and Israel wins twice. But Ahab lets Ben-hadad go with a treaty, and a prophet rebukes him with an acted-out parable.",
     v: [
       ["20:11", "Let not him who girds on his armor boast", "When the king of Aram boasted, Ahab answered with a proverb: the one putting on his armor should not boast like the one taking it off."],
-      ["20:28", "The LORD is a god of the hills", "The Arameans think God's power has limits; God proves them wrong."],
+      ["20:28", "The LORD is a god of the mountains", "The Arameans think God's power has limits; God proves them wrong."],
       ["20:42", "Your life shall go for his life", "Ahab let Ben-hadad go after God had given him into his hand. A prophet tells Ahab his life will be taken in place of the man he spared."],
     ],
     bg: [

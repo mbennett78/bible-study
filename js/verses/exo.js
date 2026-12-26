@@ -75,7 +75,7 @@ export default {
         ["moody", "\"We are not told to be successful, but to be obedient.\""],
       ],
     },
-    { v: [10, 17], head: "\"Please send someone else\"",
+    { v: [10, 17], head: "Moses asks God to send someone else",
       text: "Moses says he isn't a good speaker. God made his mouth and will help him talk. God is upset, but He sends Aaron to help him too.",
       old: [
         ["gill", "God \"did not reject him from his service as he might have done\""],
@@ -606,7 +606,7 @@ export default {
       text: "Moses sees the calf and smashes the stone tablets. This is a hard story, and many people die. It shows how serious it was to break the promise they had just made.",
       old: [],
     },
-    { v: [30, 35], head: "\"Take my name out\"",
+    { v: [30, 35], head: "\"Please blot me out from Your book\"",
       text: "Moses loves the people so much that he offers to lose his own place with God for them. God tells him to keep leading.",
       old: [],
     },
