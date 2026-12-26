@@ -879,7 +879,7 @@ export default {
       old: [
         ["moody", "\"I never could understand the order\" of these words, he said, until he saw a man riding a bicycle. Going slowly is the hard part."],
       ],
-      today: [{ who: "Paul T. Butler", say: "All strength comes from God, and He's glad to share it.", url: "https://www.abiblecommentary.com/commentaryonisaiah40.pdf" }],
+      today: [{ who: "Max Lucado", say: "He admits that waiting is hard for him. A day of rest reminds us that the world keeps going without our work.", url: "https://maxlucado.com/listen/wait-on-the-lord/" }, { who: "Paul T. Butler", say: "All strength comes from God, and He's glad to share it.", url: "https://www.abiblecommentary.com/commentaryonisaiah40.pdf" }],
     },
   ],
   41: [
@@ -896,7 +896,7 @@ export default {
         ["moody", "\"Fear and despair are high points of atheism.\""],
         ["gill", "God will help with \"every mercy, temporal and spiritual\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "God chose them to serve Him, so that one day the whole world could be blessed.", url: "https://www.abiblecommentary.com/commentaryonisaiah41.pdf" }],
+      today: [{ who: "David Jeremiah", say: "God promises three things here to people who are afraid. He is with them, He will make them strong, and He will hold them up.", url: "https://www.davidjeremiah.org/magazine/article/overcoming-fear-and-worry-264" }, { who: "Paul T. Butler", say: "God chose them to serve Him, so that one day the whole world could be blessed.", url: "https://www.abiblecommentary.com/commentaryonisaiah41.pdf" }],
     },
     { v: [14, 20], head: "Small but helped",
       text: "God calls them a little worm, because they feel tiny and weak. He'll make them strong, and He'll make rivers in the desert for thirsty people.",

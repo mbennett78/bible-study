@@ -7,7 +7,7 @@ export default {
         ["spurgeon", "\"Our worst things are often our best things.\""],
         ["rotherham", "\"He is like a well-planted tree\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik suggests asking what makes us happy and excited. It's a good way to see what matters to us.", url: "https://enduringword.com/bible-commentary/psalm-1/" }],
+      today: [{ who: "Alistair Begg", say: "Reading a verse is a good start. Thinking about it all through the day is what feeds the soul.", url: "https://www.truthforlife.org/devotionals/alistair-begg/9/8/2025/" }, { who: "David Guzik", say: "Guzik suggests asking what makes us happy and excited. It's a good way to see what matters to us.", url: "https://enduringword.com/bible-commentary/psalm-1/" }],
     },
   ],
   2: [
@@ -117,7 +117,7 @@ export default {
         ["spurgeon", "\"Nothing moves a father like the cries of his children\""],
         ["moody", "\"Double heart.\""],
       ],
-      today: [{ who: "Bob Utley", say: "People should listen carefully every day and ask which messages are true.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "David didn't expect a quick fix. With so much wrong around him, he prayed.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/24/2023/" }, { who: "Bob Utley", say: "People should listen carefully every day and ask which messages are true.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   13: [
@@ -247,7 +247,7 @@ export default {
         ["rotherham", "\"Still he is with me, my companion as well as my guide.\""],
         ["moody", "\"All God's children have two footmen, goodness and mercy\""],
       ],
-      today: [{ who: "Mark Copeland", say: "A dark valley is where sheep most need their shepherd, so this verse is for hard days in life as well as for funerals.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_02.htm" }],
+      today: [{ who: "Max Lucado", say: "Rest was God's idea from the start. What Jesus finished gives us a place where our souls can lie down.", url: "https://maxlucado.com/listen/pasture-for-the-soul/" }, { who: "Mark Copeland", say: "A dark valley is where sheep most need their shepherd, so this verse is for hard days in life as well as for funerals.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_02.htm" }],
     },
   ],
   24: [
@@ -287,6 +287,7 @@ export default {
         ["spurgeon", "\"Salvation finds us in the dark, but it does not leave us there\""],
         ["moody", "\"A man must have both feet firmly planted on the Rock\""],
       ],
+      today: [{ who: "David Jeremiah", say: "When the Lord is our light, fear doesn't get to be in charge.", url: "https://www.davidjeremiah.org/magazine/article/overcoming-fear-and-worry-264" }],
     },
     { v: [7, 14], head: "Wait for God",
       text: "Even if his mother and father left him, God would take care of him. He tells himself to be brave and wait.",
@@ -1324,6 +1325,7 @@ export default {
       old: [
         ["spurgeon", "\"we follow his way when he teaches us\""],
       ],
+      today: [{ who: "Alistair Begg", say: "New believers need God to teach them, and so do people who are confused or forgetful. We all need to hear it again.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/21/2025/" }],
     },
     { v: [49, 72], head: "It was good for me",
       text: "He got into trouble, and he learned something from it. He gets up in the middle of the night to thank God.",

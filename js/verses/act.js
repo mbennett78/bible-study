@@ -6,6 +6,7 @@ export default {
       old: [
         ["moody", "\"Tarry at a promise till God meets you there.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Jesus told His friends to wait. When God seems quiet, waiting can be part of His plan too.", url: "https://maxlucado.com/listen/respond-gods-promptings/" }],
     },
     { v: [6, 11], head: "You shall be My witnesses",
       text: "They ask about dates. Jesus gives them a job and the power to do it, starting at home and going on to the ends of the earth. Then He goes up into heaven, and angels promise that He will come back.",
@@ -106,6 +107,7 @@ export default {
         ["johnson", "\"They had a Divine message, and must tell it.\""],
         ["gill", "They noticed \"with what courage and intrepidity they stood before them.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Peter and John couldn't keep quiet about what they had seen and heard for themselves.", url: "https://www.davidjeremiah.org/magazine/article/the-courage-of-ones-own-convictions-finding-your-roar-377" }],
     },
     { v: [23, 31], head: "They prayed for courage",
       text: "They don't ask God to make it safe. They ask Him to make them brave, and the room shakes.",
@@ -138,6 +140,7 @@ export default {
         ["mcgacts", "They \"candidly and fearlessly respond.\""],
         ["gill", "Peter was \"very bold and zealous.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "The apostles were witnesses. When they had to choose, they obeyed God.", url: "https://www.davidjeremiah.org/magazine/article/the-courage-of-ones-own-convictions-finding-your-roar-377" }],
     },
     { v: [33, 42], head: "If it is from God",
       text: "Gamaliel gives wise advice. If this is only a human idea, it will fall apart, and if it is from God, no one can stop it. The apostles are beaten, and they go home glad.",

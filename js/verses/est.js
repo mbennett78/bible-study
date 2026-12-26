@@ -45,7 +45,7 @@ export default {
         ["wesley", "\"We should every one of us consider, for what end God has put us in the place where we are?\""],
         ["gill", "\"prayer was the principal thing, fasting only an accessory to it\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Mordecai wasn't thinking about what people could do. He was sure about what God would do.", url: "https://www.abiblecommentary.com/biblecommentaryesther4.pdf" }],
+      today: [{ who: "Max Lucado", say: "Lucado says God may have put you where you are for a reason, so look at His power more than at the problem.", url: "https://maxlucado.com/listen/relief-comes/" }, { who: "Paul T. Butler", say: "Mordecai wasn't thinking about what people could do. He was sure about what God would do.", url: "https://www.abiblecommentary.com/biblecommentaryesther4.pdf" }],
     },
   ],
   5: [

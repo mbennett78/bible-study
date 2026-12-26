@@ -226,7 +226,7 @@ export default {
       old: [
         ["johnson", "\"Not all the dead, but those dead who die in the Lord.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "After the frightening beasts of chapter 13, these scenes seem meant to comfort believers and help them stay faithful.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_14.htm" }],
+      today: [{ who: "David Jeremiah", say: "The good that people do for the Lord goes on after them.", url: "https://www.davidjeremiah.org/magazine/article/your-mark-356" }, { who: "Mark Copeland", say: "After the frightening beasts of chapter 13, these scenes seem meant to comfort believers and help them stay faithful.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_14.htm" }],
     },
     { v: [14, 20], head: "Harvest time",
       text: "Harvest is a picture of the day when God sorts out right from wrong.",

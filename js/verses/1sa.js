@@ -171,6 +171,7 @@ export default {
       old: [
         ["moody", "\"Stand and listen.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Many of our troubles start when we forget to remember. Israel forgot God, and He was still faithful and kind to them.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/14/2025/" }],
     },
     { v: [16, 25], head: "I will keep praying",
       text: "The people see that they were wrong to ask for a king. Samuel tells them not to be afraid, because God won't leave them. He will never stop praying for them.",
@@ -266,6 +267,7 @@ export default {
       old: [
         ["gill", "God \"can save as well without them as with them\""],
       ],
+      today: [{ who: "Max Lucado", say: "David says little about Goliath and a lot about God. By his count it's nine thoughts about God to two about the giant.", url: "https://maxlucado.com/listen/first-and-most/" }],
     },
   ],
   18: [

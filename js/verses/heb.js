@@ -7,6 +7,7 @@ export default {
         ["johnson", "\"While God spoke through them, the prophets were only men.\""],
         ["moody", "\"Sin is met by Atonement\""],
       ],
+      today: [{ who: "Alistair Begg", say: "The prophets spoke for God, but Jesus is God's last and greatest word to us. He shows us what God is like.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/2/2025/" }],
     },
     { v: [5, 14], head: "Greater than the angels",
       text: "Angels are wonderful, but they are helpers. Jesus is the Son. The writer lines up seven Old Testament quotes to show it.",
@@ -77,6 +78,7 @@ export default {
         ["gill", "The throne is there \"to encourage distressed souls to come unto him\""],
         ["moody", "When you send good wishes to a friend, \"send them via the throne of grace\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Jesus understands how weak we feel. He was tempted too, and He never sinned.", url: "https://www.davidjeremiah.org/magazine/article/no-stone-unturned-388" }],
     },
   ],
   5: [

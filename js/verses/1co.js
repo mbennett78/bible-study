@@ -329,6 +329,7 @@ export default {
         ["gill", "A loving person \"is ready to forgive.\""],
         ["mcgarvey", "These are \"beautifully exemplified in the life of our Lord.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Nobody loves this well except Jesus. He reads these verses first as a picture of how God loves us.", url: "https://maxlucado.com/listen/mount-everest-love-writings/" }],
     },
     { v: [8, 13], head: "Love never ends",
       text: "Now it is like looking in a cloudy mirror. One day we will see Him face to face. Faith, hope and love last, and love is the greatest.",
@@ -407,6 +408,7 @@ export default {
         ["mcgarvey", "This chapter has been read \"at millions of funerals.\""],
         ["johnson", "\"The hope of immortality hath sure foundations.\""],
       ],
+      today: [{ who: "Voddie Baucham", say: "Because Jesus rose, our bodies matter, we have hope, and work done for Him is never wasted.", url: "https://www.thegospelcoalition.org/article/voddie-baucham-resurrection/" }],
     },
   ],
   16: [

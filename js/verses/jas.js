@@ -16,10 +16,12 @@ export default {
         ["johnson", "\"All gifts that truly bless us are God's gifts.\""],
         ["moody", "\"Sin is like a river, which begins in a quiet spring and ends in a stormy sea.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Temptation starts inside us, with what we want. So it helps to look honestly at our wants each day and ask Christ for strength.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/9/2026/" }],
     },
     { v: [19, 27], head: "Listen, then do it",
       text: "Be quick to listen and slow to get angry. Don't only hear God's word. Do what it says, and take care of people who need help.",
       old: [],
+      today: [{ who: "Alistair Begg", say: "Holding on to what we know is wrong makes it hard to listen. A humble heart has room for God's word.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/19/2025/" }],
     },
   ],
   2: [

@@ -34,6 +34,7 @@ export default {
         ["moody", "\"The Christian's death is when he dies to sin.\""],
         ["gill", "\"Christ is an example to his people\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God judges fairly, so we don't have to get even. Jesus shows us how to bless and pray for people who hurt us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/12/2026/" }],
     },
   ],
   3: [
