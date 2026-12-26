@@ -41,9 +41,11 @@ const runs = {
     check("a brand-new person starts on Nativity", (await look(page)) === "nativity");
     await page.click(".mx-go");
     for (let i = 0; i < 8 && !(await page.$("#setupLook")); i++) { await page.click("#setupNext"); await page.waitForTimeout(150); }
-    const AZ = "Animated, Chapel, Classic 1, Classic 2, Classic 3, Classic 4, For kids, Lighthouse, Mountains, Purple Flowers, Sage, Christmas, Easter, Nativity, Seasonal changes, Thanksgiving";
+    const AZ = "Animated, Chapel, Classic 1, Classic 2, Classic 3, Classic 4, For kids, Lighthouse, Mountains, Purple Flowers, Sage, Seasonal changes, Easter, Thanksgiving, Nativity, Christmas";
     const names = (sel) => page.$$eval(sel, (o) => o.filter((x) => x.dataset.look || x.value).map((x) => x.textContent).join(", "));
-    check("setup shows every look as a button, A to Z with the seasonal ones last", (await names("#setupLook [data-look]")) === AZ, await names("#setupLook [data-look]"));
+    check("setup shows every look as a button, A to Z, then the seasonal ones in the order they come", (await names("#setupLook [data-look]")) === AZ, await names("#setupLook [data-look]"));
+    const tops = await page.$$eval("#setupLook [data-look]", (b) => b.map((x) => x.getBoundingClientRect().top));
+    check("in one column, so the order reads straight down", tops.every((t, i) => !i || t > tops[i - 1]));
     check("Settings and invites list them in the same order", (await names("#lookSelect option")) === AZ && (await names("#shareLook option")) === AZ);
     for (const width of [320, 390, 820]) {
       await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });

@@ -4009,12 +4009,13 @@ const LOOKS = [
   ["animated", "For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
 // The order people see everywhere they choose a look (Melissa, Dec 25, 2026): A to Z, then the
-// seasonal ones together at the end, A to Z too. Classic 1, first in LOOKS, is the fallback.
-const SEASONAL = ["seasons", "nativity", "easter", "fall", "christmas"];
+// seasonal ones together at the end, in the order they come in the year (Seasonal changes, which
+// runs all year, first). Classic 1, first in LOOKS, is the fallback.
+const SEASONAL = ["seasons", "easter", "fall", "nativity", "christmas"];
 const byName = (a, b) => a[1].localeCompare(b[1], "en", { numeric: true });
 const LOOK_GROUPS = [
   ["All year", LOOKS.filter(([v]) => !SEASONAL.includes(v)).sort(byName)],
-  ["Seasonal", LOOKS.filter(([v]) => SEASONAL.includes(v)).sort(byName)],
+  ["Seasonal", SEASONAL.map((id) => LOOKS.find(([v]) => v === id))],
 ];
 const lookOptions = (cur) => LOOK_GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([v, l]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
 // Calm looks: no cartoons and no confetti, and motion only with Lively pictures (birds, breeze, candles). Nativity and Christmas follow the Pictures setting,
@@ -5811,7 +5812,7 @@ async function renderFamilyLooks() {
   const rows = Object.entries(r.looks).sort((a, b) => b[1] - a[1]);
   const top = Math.max(1, ...rows.map(([, n]) => n));
   const name = (v) => (LOOKS.find(([k]) => k === v) || [v, v])[1];
-  const unused = LOOKS.filter(([k]) => !r.looks[k]).map(([, l]) => l);
+  const unused = LOOK_GROUPS.flatMap(([, list]) => list).filter(([k]) => !r.looks[k]).map(([, l]) => l);
   out.innerHTML = rows.length ? `<ul class="looks-count">${rows.map(([k, n]) => `<li><span>${esc(name(k))}</span><span class="bar"><span style="width:${Math.round((n / top) * 100)}%"></span></span><strong>${n}</strong></li>`).join("")}</ul>
     <p class="muted small-print">Counted ${r.counted} ${r.counted === 1 ? "person" : "people"} with a saved backup.${r.simple ? ` ${r.simple} use${r.simple === 1 ? "s" : ""} simple pictures.` : ""}${unused.length ? ` Not in use right now: ${esc(unused.join(", "))}.` : ""}</p>`
     : `<p class="muted small-print">No one has a saved backup yet, so there's nothing to count.</p>`;
