@@ -1,0 +1,100 @@
+// 1 John: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 4], head: "We touched Him",
+      text: "John heard Jesus, saw Him and touched Him. He writes so that we can be friends with God too.",
+      old: [
+        ["johnson", "\"This assurance of the divine fellowship is given in order that your joy may be full.\""],
+      ],
+    },
+    { v: [5, 10], head: "God is light",
+      text: "Nobody is perfect, and we don't have to pretend. When we tell God what we did wrong, He forgives us.",
+      old: [
+        ["johnson", "\"Light represents truth, knowledge and holiness.\""],
+        ["gill", "\"he is faithful to his word of promise\""],
+        ["moody", "\"Unconfessed sin in the soul is like a bullet in the body.\""],
+      ],
+    },
+  ],
+  2: [
+    { v: [1, 6], head: "Someone on our side",
+      text: "John doesn't want us to sin. If we do, Jesus speaks up for us.",
+      old: [
+        ["johnson", "\"Christ is our mercy seat, where God meets us in mercy and forgiveness.\""],
+        ["spurgeon", "\"though we sin, we have Him still\""],
+        ["moody", "\"A saint is not free from sin — that is his burden; but he is not free to sin — that is his blessing.\""],
+      ],
+    },
+    { v: [7, 17], head: "Love is the light",
+      text: "If you hate someone, it's like walking around in the dark. Things in this world don't last, but doing what God wants does.",
+      old: [],
+    },
+    { v: [18, 29], head: "Stay with Him",
+      text: "Some people had left and were teaching that Jesus isn't the Christ. John tells his friends to stay with what they first heard.",
+      old: [],
+    },
+  ],
+  3: [
+    { v: [1, 3], head: "God's children",
+      text: "God calls us His children, and that is what we are. One day we will be like Jesus.",
+      old: [
+        ["gill", "\"what an instance of matchless love\""],
+        ["johnson", "\"What greater glory than to be acknowledged as sons of the King of Kings!\""],
+        ["moody", "\"Hope is too pure a plant to grow or flourish in an impure soul.\""],
+      ],
+    },
+    { v: [4, 12], head: "A changed life",
+      text: "People who belong to God don't make a habit of doing wrong. John isn't saying that they never slip, because he has just told us what to do when we sin.",
+      old: [
+        ["johnson", "\"Whosoever sinneth, that is, sins habitually\""],
+      ],
+    },
+    { v: [13, 24], head: "Love that does something",
+      text: "Jesus gave His life for us. So don't only say that you love people. Help them.",
+      old: [],
+    },
+  ],
+  4: [
+    { v: [1, 6], head: "Check what you hear",
+      text: "Not everyone who says they speak for God really does. The test is what they say about Jesus.",
+      old: [
+        ["johnson", "\"Test the spirit that moves teachers and see whether it be of God.\""],
+      ],
+    },
+    { v: [7, 12], head: "God is love",
+      text: "We didn't love God first. He loved us and sent His Son, so we can love each other.",
+      old: [
+        ["gill", "It is \"love that cannot be matched\""],
+      ],
+      today: [{ who: "David Guzik", say: "We don't love people to earn God's love. We love because He already loves us.", url: "https://enduringword.com/bible-commentary/1-john-4/" }],
+    },
+    { v: [13, 21], head: "Nothing to be afraid of",
+      text: "Love like God's pushes fear away. If we love God, we will love the people we can see too.",
+      old: [
+        ["gill", "\"God's love to us is prior to our love to him\""],
+        ["spurgeon", "\"There is no light in the planet but that which proceedeth from the sun\""],
+      ],
+    },
+  ],
+  5: [
+    { v: [1, 5], head: "Faith wins",
+      text: "Loving God means doing what He says, and His ways aren't a heavy load.",
+      old: [
+        ["gill", "\"Keeping of the commandments of God is an evidence of love to God\""],
+        ["johnson", "\"As faith gains in strength the world loses its power.\""],
+      ],
+    },
+    { v: [6, 12], head: "God's own word about Jesus",
+      text: "The Spirit, the water and the blood all point to Jesus. Whoever has Him has life.",
+      old: [
+        ["johnson", "\"He hath the witness in his changed heart and life.\""],
+      ],
+    },
+    { v: [13, 21], head: "So that you may know",
+      text: "John wants us to be sure that we have life with God forever. We can ask Him for things, and He hears us.",
+      old: [
+        ["moody", "\"Promise — prayer — performance — are three links in the chain of blessing.\""],
+      ],
+    },
+  ],
+};

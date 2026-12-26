@@ -181,7 +181,7 @@ test("deeper notes add to the most-read chapters without repeating a verse note"
 
 // A note may end on a verse that the oldest copies leave out, such as Matthew 17:21.
 // Chapters whose last verses the word data leaves out, with the verse the chapter really ends on.
-const LONGER = { "JHN.7": 53, "MRK.16": 20, "ROM.16": 27, "2CO.13": 14 };
+const LONGER = { "3JN.1": 15, "JHN.7": 53, "MRK.16": 20, "ROM.16": 27, "2CO.13": 14 };
 test("fuller notes cover every verse in order, stay short, and name the books they use", async () => {
   for (const b of FULL_BOOKS) await loadVerseNotes(b);
   assert.ok(VERSE_NOTES["ROM.8"]);

@@ -2,6 +2,7 @@
 // (see deepen() in make.js): more verse notes, history, Greek words and cross-references.
 // Same rules as every note: plain words, fair to every careful view, sources named.
 const sources = {
+  web_2macc7: { text: "2 Maccabees 7, New American Bible, United States Conference of Catholic Bishops", url: "https://bible.usccb.org/bible/2maccabees/7" },
   arnold: "Clinton E. Arnold, Ephesians, Zondervan Exegetical Commentary on the New Testament (Zondervan, 2010).",
   barnett: "Paul Barnett, The Second Epistle to the Corinthians, New International Commentary on the New Testament (Eerdmans, 1997).",
   bauckham: "Richard Bauckham, Jesus and the Eyewitnesses, 2nd ed. (Eerdmans, 2017).",
@@ -137,7 +138,8 @@ const chapters = {
       ["11:24-26", "By faith Moses... refused to be called the son of Pharaoh's daughter", "Moses chose suffering with God's people over the treasures of Egypt, \"considering the reproach of Christ greater riches.\"", "scripture", ["bruceH"]],
       ["11:39-40", "God had provided something better for us, so that apart from us they would not be made perfect", "The faithful of the past and believers today will be completed together.", "scripture", ["lane"]],
     ],
-    bg: [["A Hall of Faith", "Ancient Jewish writers liked lists of heroes (see Sirach 44-50). Hebrews makes faith the common thread, and includes surprising people: Rahab, Samson and Jephthah. God honors imperfect people who trust Him.", "good", ["lane", "guthrieH"]]],
+    bg: [["A Hall of Faith", "Ancient Jewish writers liked lists of heroes (see Sirach 44-50). Hebrews makes faith the common thread, and includes surprising people: Rahab, Samson and Jephthah. God honors imperfect people who trust Him.", "good", ["lane", "guthrieH"]],
+      ["A family who would not give in", "Hebrews 11:35 speaks of people who were tortured and hoped for \"a better resurrection.\" Many readers think of a story in 2 Maccabees 7, from about 160 years before Jesus was born. A cruel king tried to make a mother and her seven sons break God's law. They refused, and they told him that God would raise them up again. Catholic and Orthodox Bibles include 2 Maccabees. Other Christians read it as history from the time between the Testaments.", "good", ["web_2macc7", "lane"]]],
     w: [["hypostasis", "hoo-POS-tah-sis", "G5287", "assurance, substance", "In 11:1 it can mean firm confidence or the reality underneath. Faith gives solid substance to what we hope for.", ["bdag", "ellingworth"]],
       ["elenchos", "EL-eng-khos", "G1650", "conviction, proof", "Evidence that convinces. Faith is being sure of what cannot yet be seen.", ["bdag"]]],
   },
