@@ -1246,6 +1246,12 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 .look-opt small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.3; margin-top: 2px; }
 .look-opt[aria-pressed="true"] { border: 2px solid var(--accent); padding: 9px 11px; background: var(--accent-soft); }
 .look-count { margin: 0; }
+.look-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+.look-jump button { min-height: 44px; border: 0; border-radius: 12px; background: var(--accent); color: var(--surface); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.look-jump small { font-weight: 600; opacity: .85; }
+@media (min-width: 480px) { .look-jump { grid-template-columns: repeat(4, 1fr); } .look-jump button { padding: 0 4px; font-size: .88rem; } }
+.look-group small { font-weight: 400; color: var(--muted); }
+.look-group { scroll-margin-top: 14px; }
 .look-group { margin: 16px 0 8px; font-size: .95rem; font-weight: 700; color: var(--text); }
 /* One column on purpose: in two, reading down a column looked out of order (Melissa, Dec 25, 2026). */
 .look-tiles { display: grid; gap: 6px; }
@@ -4456,3 +4462,30 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 #stageList .chapter-grid button.is-read { background: var(--st); color: #fff; }
 #stageList .chapter-grid button.is-here { outline-color: var(--st); outline-width: 3px; }
 @media (prefers-reduced-motion: reduce) { #stageList .stage > summary::after, .reading > summary::after { transition: none; } }
+/* Microphone and speaker: line icons in the button's own color, big enough for older eyes and
+   fingers, with a gentle ring while listening. */
+.ico { width: 1.35em; height: 1.35em; vertical-align: -.32em; flex: none; }
+.chat-send, .chat-mic, .chat-speak { width: 52px; height: 52px; }
+.chat-bar { flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; border-radius: 28px; padding: 8px; }
+.chat-bar textarea { flex: 1 1 100%; padding: 8px 10px 4px; }
+.chat-sheet:not(.side) .chat-log { max-height: max(150px, min(340px, calc(100dvh - 480px))); }
+.chat-mic .ico, .chat-speak .ico { width: 28px; height: 28px; }
+.chat-mic.on, .chat-mic.on[aria-pressed="true"] { background: #b3261e; color: #fff; }
+.mic-btn, .heart-acts .small { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+.mic-btn { font-size: 1.05rem; padding: 8px 18px; }
+.mic-btn .ico { width: 24px; height: 24px; }
+.g-snd, .q-snd { display: inline-grid; place-items: center; }
+.g-snd .ico, .q-snd .ico { width: 24px; height: 24px; }
+.mic-round { display: grid; place-items: center; width: 72px; height: 72px; margin-inline: auto; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.mic-round .ico { width: 40px; height: 40px; }
+.chat-mic.on, .mic-btn.on { animation: micOn 1.8s ease-out infinite; }
+@keyframes micOn { from { box-shadow: 0 0 0 0 rgb(179 38 30 / .5); } to { box-shadow: 0 0 0 14px rgb(179 38 30 / 0); } }
+@media (prefers-reduced-motion: reduce) { .chat-mic.on, .mic-btn.on { animation: none; box-shadow: 0 0 0 4px rgb(179 38 30 / .3); } }
+.kbd-mic { white-space: normal; font-size: 1.2rem; line-height: 1.45; }
+.kbd-mic p { margin: 0 0 8px; }
+.kbd-mic ol { margin: 0 0 12px; padding-left: 1.4em; }
+.kbd-mic .big-btn { width: 100%; font-size: 1.15rem; min-height: 54px; }
+.chat-row.mic-help .chat-face { display: none; }
+.chat-row.mic-help .chat-bubble { max-width: 100%; width: 100%; }
+.mic-btn + div .kbd-mic { margin-top: 10px; padding: 14px 16px; border: 1px dashed var(--accent); border-radius: 16px; background: var(--surface); color: var(--text); }
+.chat-sheet.side .chat-log { align-content: start; }

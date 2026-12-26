@@ -34,7 +34,7 @@ try {
   check("Bible games opens Bible Spin", await page.$eval("dialog.quest", (d) => d.open));
   check("three big ways to play", (await page.$$("dialog.quest [data-mode]")).length === 3);
   await tap("[data-snd]"); await page.clock.runFor(100);
-  check("a sound switch sits at the top of the game", (await text("dialog.quest [data-snd]")) === "🔊" && await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).quest.sound === true));
+  check("a sound switch sits at the top of the game", Boolean(await page.$("dialog.quest [data-snd] svg.ico")) && (await page.getAttribute("dialog.quest [data-snd]", "aria-label")) === "Sound effects on" && await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).quest.sound === true));
   await tap("[data-snd]"); await page.clock.runFor(100);
   await tap("[data-howto]"); await page.clock.runFor(100);
   const how = await text("dialog.quest .q-howto");
