@@ -8,6 +8,10 @@ const sources = {
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   baker2: "David W. Baker, Nahum, Habakkuk and Zephaniah, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_zep_1: { text: "Cambridge Bible for Schools and Colleges on Zephaniah 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zephaniah/1.htm" },
+  pul_zep_2: { text: "Pulpit Commentary on Zephaniah 2, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/zephaniah/2.htm" },
+  web_ekron: { text: "Ekron Royal Dedicatory Inscription, Wikipedia", url: "https://en.wikipedia.org/wiki/Ekron_Royal_Dedicatory_Inscription" },
+  cam_zep_3: { text: "Cambridge Bible for Schools and Colleges on Zephaniah 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zephaniah/3.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] }, {
@@ -20,7 +24,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["1:14", "Near is the great day of the LORD", "The great day of the LORD is near and coming fast. This is the central theme of Zephaniah."],
       ["1:18", "Neither their silver nor their gold will be able to deliver them", "Neither their silver nor their gold will be able to save them on the day of the LORD's anger."],
     ],
-    bg: [["Dies irae", "Zephaniah 1:15 (\"a day of wrath\") gave its Latin name, Dies irae, to a famous medieval hymn about the final judgment, later set to music by Mozart and Verdi.", "strong", ["robertson"]]],
+    bg: [
+      ["Dies irae", "Zephaniah 1:15 (\"a day of wrath\") gave its Latin name, Dies irae, to a famous medieval hymn about the final judgment, later set to music by Mozart and Verdi.", "strong", ["robertson"]],
+      ["Before the great cleanup", "Zephaniah preached under King Josiah, who ruled from about 640 to 609 BC, probably before the king began to clear out the idols. People then bowed to the stars on their rooftops (1:5) and wore foreign fashions (1:8). The Fish Gate and the other places in 1:10-11 were busy trading areas of Jerusalem.", "good", ["cam_zep_1"]],
+    ],
     refs: [["2KI.22", "2 Kings 22-23", "Josiah's reform"], ["JOL.2", "Joel 2:1-2", "The day of the LORD is near"], ["AMO.5", "Amos 5:18-20", "Darkness, not light"], ["MAT.6", "Matthew 6:24", "No one can serve two masters"]],
   },
   2: {
@@ -31,7 +38,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["2:11", "All the coastlands of the nations will bow down to Him", "God will bring down the gods of the earth, and people from every coastland will worship Him, each in their own land."],
       ["2:15", "I am, and there is no one besides me", "Proud Nineveh said, I am, and there is no one else. Pride talks as if it were God."],
     ],
-    bg: [["Seek the LORD, you humble", "\"Seek the LORD, all you humble of the earth... Perhaps you will be hidden in the day of the LORD's anger\" (2:3). Zephaniah also foretold that Nineveh would become a desolation where flocks lie down (2:13-15); it fell in 612 BC.", "good", ["robertson", "smithR"]]],
+    bg: [
+      ["Seek the LORD, you humble", "\"Seek the LORD, all you humble of the earth... Perhaps you will be hidden in the day of the LORD's anger\" (2:3). Zephaniah also foretold that Nineveh would become a desolation where flocks lie down (2:13-15); it fell in 612 BC.", "good", ["robertson", "smithR"]],
+      ["The Philistine cities", "Zephaniah names four of the five Philistine cities (2:4). Gath is missing, and may have lost its importance by then. An inscription from Ekron in these same years shows a rich town with its own king and temple. Babylon destroyed Ekron and Ashkelon about 604 BC, within one lifetime of this warning.", "strong", ["pul_zep_2", "web_ekron"]],
+    ],
     refs: [["AMO.5", "Amos 5:4-6", "Seek Me and live"], ["NAM.3", "Nahum 3", "Nineveh's fall"], ["ISA.47", "Isaiah 47:8", "I am, and there is no one besides me"]],
   },
   3: {
@@ -43,7 +53,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["3:17", "He will rejoice over you with shouts of joy", "The LORD your God is with you, a mighty Savior. He delights in you, quiets you with His love, and rejoices over you with singing."],
       ["3:20", "I will give you renown and praise among all the peoples", "God will bring His people home and give them honor and praise among all the peoples of the earth."],
     ],
-    bg: [["From beyond the rivers of Ethiopia", "\"Ethiopia\" here is Cush, the land south of Egypt along the Nile, in today's Sudan. For people in Jerusalem it was very far away. Zephaniah says that worshipers will come to God even from there (3:10). In Acts 8 a man from that same part of the world comes to worship and learns about Jesus.", "good", ["dict_cush", "com_zephaniah_3_10"]]],
+    bg: [
+      ["From beyond the rivers of Ethiopia", "\"Ethiopia\" here is Cush, the land south of Egypt along the Nile, in today's Sudan. For people in Jerusalem it was very far away. Zephaniah says that worshipers will come to God even from there (3:10). In Acts 8 a man from that same part of the world comes to worship and learns about Jesus.", "good", ["dict_cush", "com_zephaniah_3_10"]],
+      ["A singing God", "The first part of the chapter is about Jerusalem's own leaders: officials like lions, judges like wolves, prophets who couldn't be trusted (3:3-4). Then it turns. In that world people sang to their gods to keep them happy. Here it is God who sings for joy over His people (3:17).", "strong", ["cam_zep_3"]],
+    ],
     w: [["רָנַן", "ranan", "H7442", "to sing, shout for joy", "Used of a joyful ringing cry. In 3:14 Zion sings; in 3:17 God Himself sings over her.", ["halot", "robertson"]]],
     refs: [["GEN.11", "Genesis 11:1-9", "Babel"], ["ACT.2", "Acts 2", "Many languages praise God"], ["ISA.62", "Isaiah 62:5", "God rejoices over you"], ["LUK.15", "Luke 15:7", "Joy in heaven"]],
   },

@@ -8,6 +8,14 @@ const sources = {
   hubbardD: "David A. Hubbard, Hosea and Joel and Amos, Tyndale Old Testament Commentaries (InterVarsity Press, 1989).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_amo_1: { text: "Cambridge Bible for Schools and Colleges on Amos 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/1.htm" },
+  cam_amo_2: { text: "Cambridge Bible for Schools and Colleges on Amos 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/2.htm" },
+  cam_amo_3: { text: "Cambridge Bible for Schools and Colleges on Amos 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/3.htm" },
+  cam_amo_4: { text: "Cambridge Bible for Schools and Colleges on Amos 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/4.htm" },
+  cam_amo_5: { text: "Cambridge Bible for Schools and Colleges on Amos 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/5.htm" },
+  cam_amo_7: { text: "Cambridge Bible for Schools and Colleges on Amos 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/7.htm" },
+  cam_amo_8: { text: "Cambridge Bible for Schools and Colleges on Amos 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/8.htm" },
+  cam_amo_9: { text: "Cambridge Bible for Schools and Colleges on Amos 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/amos/9.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }, {
@@ -19,7 +27,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["1:3", "For three transgressions and for four", "\"For three sins, even four\" is a Hebrew way of saying sin piled on sin, more than enough. Amos repeats it for eight nations."],
       ["1:13", "They ripped open the pregnant women", "Ammon ripped open pregnant women to grab more land. God judges cruelty in war, even among nations without His written law."],
     ],
-    bg: [["The great earthquake", "Excavations at Hazor and other sites show destruction from a major earthquake around 760 BC. It was remembered for centuries (Zechariah 14:5).", "strong", ["kitchen", "smithB"]]],
+    bg: [
+      ["The great earthquake", "Excavations at Hazor and other sites show destruction from a major earthquake around 760 BC. It was remembered for centuries (Zechariah 14:5).", "strong", ["kitchen", "smithB"]],
+      ["From a sheep town in Judah", "Amos came from Tekoa, a town on the edge of the desert, about twelve miles south of Jerusalem. He raised sheep and tended fig trees. About 760 BC God sent him north to Israel, to a richer country with its own king and its own temple at Bethel. He was an outsider with a hard message and no training as a prophet.", "strong", ["cam_amo_1"]],
+    ],
     refs: [["ZEC.14", "Zechariah 14:5", "The earthquake in Uzziah's days"], ["2KI.14", "2 Kings 14:23-27", "Jeroboam II"]],
   },
   2: {
@@ -30,7 +41,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["2:7", "These who pant after the very dust on the heads of the helpless", "They trample the heads of the poor into the dust and push the afflicted out of the way."],
       ["2:12", "You commanded the prophets saying, You shall not prophesy!", "God raised up prophets, but Israel told them to stop prophesying. They tried to silence God's voice."],
     ],
-    bg: [["The circle closes on Israel", "Amos announced judgment on Israel's neighbors one by one, Damascus, Gaza, Tyre, Edom, Ammon, Moab, and his listeners must have agreed. Then he turned on Judah, and finally on Israel itself (2:6). Their sin: selling the righteous for money and the needy for a pair of sandals.", "good", ["stuartM", "smithB"]]],
+    bg: [
+      ["The circle closes on Israel", "Amos announced judgment on Israel's neighbors one by one, Damascus, Gaza, Tyre, Edom, Ammon, Moab, and his listeners must have agreed. Then he turned on Judah, and finally on Israel itself (2:6). Their sin: selling the righteous for money and the needy for a pair of sandals.", "good", ["stuartM", "smithB"]],
+      ["A poor man's coat again", "The law said that a cloak taken as a promise for a loan must be given back by sunset, because it was the owner's blanket (Exodus 22:26). In Amos's day people lay down on those very cloaks beside the altars (2:8). They also sold people into slavery for debts as small as the price of sandals (2:6).", "strong", ["cam_amo_2"]],
+    ],
     w: [["פֶּשַׁע", "pesha", "H6588", "transgression, rebellion", "Not just a mistake but rebellion against an authority. \"For three transgressions and for four\" means sin piled on sin.", ["halot", "garrettH"]]],
     refs: [["EXO.22", "Exodus 22:26-27", "Return the cloak by sunset"], ["JAS.5", "James 5:1-6", "Woe to the rich who oppress"]],
   },
@@ -42,7 +56,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["3:7", "He reveals His secret counsel to His servants the prophets", "The Lord does nothing without first revealing His plan to His servants the prophets. He warns before He acts."],
       ["3:8", "The Lord GOD has spoken! Who can but prophesy?", "When a lion roars, who is not afraid? When the Lord GOD speaks, who can keep from prophesying?"],
     ],
-    bg: [["Ivory houses", "Excavations at Samaria found over 500 carved ivory pieces from furniture and wall panels from Amos's era, matching his words about \"houses of ivory\" (3:15).", "strong", ["kitchen", "smithB"]]],
+    bg: [
+      ["Ivory houses", "Excavations at Samaria found over 500 carved ivory pieces from furniture and wall panels from Amos's era, matching his words about \"houses of ivory\" (3:15).", "strong", ["kitchen", "smithB"]],
+      ["A lion's roar in the hills", "Shepherds in Judah's desert knew lions well. If a sheep was killed, the shepherd had to bring back a piece of it to show that he hadn't stolen it (3:12; Exodus 22:13). Amos had done this work himself. That's how little, he says, would be left of the rich houses of Samaria.", "strong", ["cam_amo_3"]],
+    ],
     refs: [["LUK.12", "Luke 12:48", "To whom much is given"], ["1KI.22", "1 Kings 22:39", "Ahab's ivory house"]],
   },
   4: {
@@ -53,7 +70,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["4:12", "Prepare to meet your God", "Because they would not return, Amos warns: prepare to meet your God, O Israel."],
       ["4:13", "He who forms mountains and creates the wind", "The One they will meet forms the mountains, creates the wind and walks on the heights of the earth. The LORD God of hosts is His name."],
     ],
-    bg: [["Cows of Bashan", "Bashan, east of the Sea of Galilee, was famous for its rich pastures and fat cattle. Amos calls the wealthy women of Samaria \"cows of Bashan\" who oppress the poor and say to their husbands, \"Bring now, that we may drink!\" (4:1).", "good", ["stuartM", "hubbardD"]]],
+    bg: [
+      ["Cows of Bashan", "Bashan, east of the Sea of Galilee, was famous for its rich pastures and fat cattle. Amos calls the wealthy women of Samaria \"cows of Bashan\" who oppress the poor and say to their husbands, \"Bring now, that we may drink!\" (4:1).", "good", ["stuartM", "hubbardD"]],
+      ["Rain on one town and not the next", "Rain in Israel falls in patches, and one valley may be soaked while the next stays dry. Amos lists hunger, drought, mildew, locusts, sickness and war (4:6-11). After each one God says the same sad words: \"Yet you have not returned to Me.\" The troubles were meant to bring them home.", "strong", ["cam_amo_4"]],
+    ],
     refs: [["LEV.26", "Leviticus 26:14-39", "Warnings if they do not listen"], ["HAG.2", "Haggai 2:17", "Yet you did not come back to Me"]],
   },
   5: {
@@ -65,7 +85,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["5:21", "I hate, I reject your festivals", "God hates their festivals and will not accept their offerings or listen to their songs, because their lives are full of injustice."],
       ["5:24", "Let justice roll down like waters", "Instead, let justice roll on like a river and righteousness like a stream that never dries up. Dr. Martin Luther King Jr. often quoted this verse."],
     ],
-    bg: [["\"Let justice roll down\"", "\"Let justice roll down like waters and righteousness like an ever-flowing stream\" (5:24). Many streams in Israel dry up in summer; God wants justice that never runs dry. Martin Luther King Jr. quoted this verse in his \"I Have a Dream\" speech in 1963.", "strong", ["stuartM", "smithB"]]],
+    bg: [
+      ["\"Let justice roll down\"", "\"Let justice roll down like waters and righteousness like an ever-flowing stream\" (5:24). Many streams in Israel dry up in summer; God wants justice that never runs dry. Martin Luther King Jr. quoted this verse in his \"I Have a Dream\" speech in 1963.", "strong", ["stuartM", "smithB"]],
+      ["A funeral song for the living", "Amos starts to sing a funeral song, with the slow beat used for the dead, for a country that was still rich and healthy (5:1-2). It would have been a shock. The town gate was the court where the poor could ask for help. There the judges were taking bribes (5:12). God wanted fairness there more than songs in worship.", "strong", ["cam_amo_5"]],
+    ],
     w: [["נַחַל", "nachal", "H5158", "stream, wadi", "A stream bed that flows in the rainy season and often dries up. God asks for righteousness that is \"ever-flowing.\"", ["halot", "garrettH"]]],
     refs: [["ISA.1", "Isaiah 1:11-17", "Your worthless offerings"], ["MIC.6", "Micah 6:6-8", "What the LORD requires"], ["ACT.7", "Acts 7:42-43", "Stephen quotes Amos 5"]],
   },
@@ -87,7 +110,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["7:8", "I am about to put a plumb line", "A plumb line is a weight on a string used to check whether a wall is straight. God measures His people by His standard, and they are crooked."],
       ["7:14-15", "The LORD took me from following the flock", "Told to go home and prophesy somewhere else, Amos answers that he was a herdsman and tree farmer until the LORD took him from the flock."],
     ],
-    bg: [["A farmer called to prophesy", "When Amaziah, the priest of Bethel, told Amos to go home, Amos answered that he was no professional prophet, but \"a herdsman and a grower of sycamore figs\" whom the LORD took from following the flock (7:14-15). Growers notched sycamore figs to help them ripen.", "good", ["stuartM", "smithB"]]],
+    bg: [
+      ["A farmer called to prophesy", "When Amaziah, the priest of Bethel, told Amos to go home, Amos answered that he was no professional prophet, but \"a herdsman and a grower of sycamore figs\" whom the LORD took from following the flock (7:14-15). Growers notched sycamore figs to help them ripen.", "good", ["stuartM", "smithB"]],
+      ["Sent away from the king's temple", "Bethel was the royal temple of the north, close to the border with Judah. Its priest, Amaziah, reported Amos to King Jeroboam and told him to go home and earn his bread there (7:12). A plumb line (7:7-8) is a string with a weight that shows whether a wall is straight. God was checking Israel's wall.", "strong", ["cam_amo_7"]],
+    ],
     w: [["אֲנָךְ", "anak", "H594", "plumb line", "A weight on a string used to check that a wall is straight. Found only in 7:7-8: God measures His people by His standard.", ["halot", "garrettH"]]],
     refs: [["EXO.32", "Exodus 32:11-14", "Moses intercedes"], ["1CO.1", "1 Corinthians 1:27", "God chose the foolish things"]],
   },
@@ -98,7 +124,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["8:5", "To make the bushel smaller and the shekel bigger", "Merchants could not wait for the Sabbath to end so they could cheat again, with smaller measures, heavier prices and rigged scales."],
       ["8:11", "A famine for hearing the words of the LORD", "God warns of a famine worse than hunger for bread: a famine of hearing the words of the LORD."],
     ],
-    bg: [["A basket of summer fruit", "God showed Amos a basket of summer fruit, qayits, and said, \"The end (qets) has come for My people Israel\" (8:2). The two words sound alike in Hebrew, a wordplay that made the message hard to forget.", "strong", ["stuartM", "hubbardD"]]],
+    bg: [
+      ["A basket of summer fruit", "God showed Amos a basket of summer fruit, qayits, and said, \"The end (qets) has come for My people Israel\" (8:2). The two words sound alike in Hebrew, a wordplay that made the message hard to forget.", "strong", ["stuartM", "hubbardD"]],
+      ["Waiting for the Sabbath to end", "The merchants kept the Sabbath, but they couldn't wait for it to be over so that they could sell again (8:5). They used a small measure for grain, a heavy weight for the buyer's silver, and scales that lied. They even mixed in the sweepings. The law of Moses had named each of these tricks and forbidden it (Leviticus 19:35-36).", "strong", ["cam_amo_8"]],
+    ],
     w: [["קֵץ", "qets", "H7093", "end", "The end of a time. Israel's harvest season was over; judgment was ripe.", ["halot", "smithB"]]],
     refs: [["PRO.11", "Proverbs 11:1", "A false balance"], ["MAT.4", "Matthew 4:4", "Man shall not live by bread alone"]],
   },
@@ -110,7 +139,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["9:13", "The plowman will overtake the reaper", "The book ends with hope. Harvests will be so huge that the plowman catches up with the reaper, and the mountains drip sweet wine."],
       ["9:15", "They will not again be rooted out", "God will plant His people in their land, never again to be uprooted from the land He gave them."],
     ],
-    bg: [["Rebuilding David's booth", "Amos ends with hope: \"In that day I will raise up the fallen booth of David\" (9:11). At the Jerusalem council, James quoted this to show that God always meant to bring Gentiles in (Acts 15:16-17).", "strong", ["stuartM", "smithB"]]],
+    bg: [
+      ["Rebuilding David's booth", "Amos ends with hope: \"In that day I will raise up the fallen booth of David\" (9:11). At the Jerusalem council, James quoted this to show that God always meant to bring Gentiles in (Acts 15:16-17).", "strong", ["stuartM", "smithB"]],
+      ["No place to hide", "Amos sees God standing by the altar, probably at Bethel, as the pillars shake (9:1). Caphtor is likely Crete, the old home of the Philistines (9:7). The last verses look past the ruin to a time so fruitful that the plowman catches up with the reaper, and people live in the towns they rebuild (9:13-15).", "good", ["cam_amo_9"]],
+    ],
     w: [["סֻכָּה", "sukkah", "H5521", "booth, shelter", "A temporary hut, like the ones Israel lived in during the Feast of Booths. David's royal house had fallen to the state of a broken-down shelter.", ["halot", "garrettH"]]],
     refs: [["ACT.15", "Acts 15:15-17", "James quotes Amos 9"], ["PSA.139", "Psalm 139:7-10", "Where can I flee?"]],
   },

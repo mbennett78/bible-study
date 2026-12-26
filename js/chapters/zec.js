@@ -11,6 +11,17 @@ const sources = {
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_zec_1: { text: "Cambridge Bible for Schools and Colleges on Zechariah 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/1.htm" },
+  cam_zec_2: { text: "Cambridge Bible for Schools and Colleges on Zechariah 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/2.htm" },
+  cam_zec_3: { text: "Cambridge Bible for Schools and Colleges on Zechariah 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/3.htm" },
+  cam_zec_4: { text: "Cambridge Bible for Schools and Colleges on Zechariah 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/4.htm" },
+  pul_zec_5: { text: "Pulpit Commentary on Zechariah 5, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/zechariah/5.htm" },
+  cam_zec_5: { text: "Cambridge Bible for Schools and Colleges on Zechariah 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/5.htm" },
+  bar_zec_7: { text: "Barnes' Notes on Zechariah 7, Bible Hub", url: "https://biblehub.com/commentaries/barnes/zechariah/7.htm" },
+  bar_zec_8: { text: "Barnes' Notes on Zechariah 8, Bible Hub", url: "https://biblehub.com/commentaries/barnes/zechariah/8.htm" },
+  cam_zec_8: { text: "Cambridge Bible for Schools and Colleges on Zechariah 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/8.htm" },
+  cam_zec_9: { text: "Cambridge Bible for Schools and Colleges on Zechariah 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/9.htm" },
+  cam_zec_14: { text: "Cambridge Bible for Schools and Colleges on Zechariah 14, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/zechariah/14.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
@@ -23,7 +34,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["1:16", "I will return to Jerusalem with compassion; My house will be built in it", "God answers with comfort: He will return to Jerusalem with mercy, and His house will be rebuilt there. It encouraged the people rebuilding the temple."],
       ["1:21", "These have come to terrify them, to throw down the horns", "God answers every power that harms His people."],
     ],
-    bg: [["Prophet and priest", "Zechariah came from a priestly family that returned from Babylon (Nehemiah 12:16). Ezra 5:1 says he and Haggai together urged the people to rebuild the temple.", "strong", ["baldwin", "kitchen"]]],
+    bg: [
+      ["Prophet and priest", "Zechariah came from a priestly family that returned from Babylon (Nehemiah 12:16). Ezra 5:1 says he and Haggai together urged the people to rebuild the temple.", "strong", ["baldwin", "kitchen"]],
+      ["Riders on patrol", "Persian kings had riders on fast horses who carried news and kept watch on the empire. Zechariah sees God's own riders bring in their report (1:10-11).  The world was quiet, but Jerusalem was still mostly ruins, almost seventy years after it was burned.", "strong", ["cam_zec_1"]],
+    ],
     refs: [["MAL.3", "Malachi 3:7", "Return to Me"], ["HAG.1", "Haggai 1", "The call to rebuild"], ["EZR.5", "Ezra 5:1", "Haggai and Zechariah"], ["REV.6", "Revelation 6:1-8", "Colored horses"]],
   },
   2: {
@@ -35,7 +49,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["2:11", "Many nations will join themselves to the LORD in that day", "Many nations will join themselves to the LORD in that day and become His people too."],
       ["2:13", "Be silent, all flesh, before the LORD", "Be silent before the LORD, all people, for He has roused Himself from His holy dwelling."],
     ],
-    bg: [["A city without walls", "A man goes out with a measuring line to measure Jerusalem, but an angel says it will be a city without walls because of all its people, and God Himself will be \"a wall of fire around her\" (2:4-5).", "good", ["boda", "baldwin"]]],
+    bg: [
+      ["A city without walls", "A man goes out with a measuring line to measure Jerusalem, but an angel says it will be a city without walls because of all its people, and God Himself will be \"a wall of fire around her\" (2:4-5).", "good", ["boda", "baldwin"]],
+      ["Room to grow", "Only a small part of the exiles had come home, and the city had few people and broken walls. Most still lived in Babylon, and Zechariah calls to them to come (2:6-7). A surveyor with a measuring line meant that building was about to start. God promises that the city will outgrow any wall they could build.", "good", ["cam_zec_2"]],
+    ],
     refs: [["DEU.32", "Deuteronomy 32:10", "The apple of His eye"], ["REV.21", "Revelation 21:3", "God dwells with them"], ["HAB.2", "Habakkuk 2:20", "Let all the earth be silent"]],
   },
   3: {
@@ -50,6 +67,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     bg: [
       ["What a high priest wore", "The high priest wore special clothes, with a gold plate on his turban that said, \"Holy to the LORD\" (Exodus 28:36). So it was shocking to see Joshua in filthy clothes. When God has a clean turban put on his head (3:5), it means that he is forgiven and can serve again.", "good", ["com_zechariah_3_5"]],
       ["The real Joshua", "This Joshua is not the one who marched around Jericho. He came home from Babylon with the first group, and he helped rebuild the altar and the temple (Ezra 3:2; Haggai 1:1). In Ezra his name is spelled Jeshua.", "strong", ["bible3"]],
+      ["In the courtroom of heaven", "The scene is a trial. \"Satan\" here means \"the accuser,\" the one who stands at the right side to bring charges (3:1). Joshua was the high priest who had come back with Zerubbabel (Ezra 3:2). A burning stick pulled from the fire (3:2) is a picture of people who had barely come through the exile alive.", "strong", ["cam_zec_3"]],
     ],
     w: [["שָּׂטָן", "satan", "H7854", "adversary, accuser", "With \"the\" in front, as here and in Job 1-2, it names the accuser who opposes God's people in His court.", ["halot", "boda"]]],
     refs: [["JOB.1", "Job 1:6-12", "The accuser in God's court"], ["JUD.1", "Jude 9", "The Lord rebuke you"], ["REV.12", "Revelation 12:10", "The accuser thrown down"], ["ISA.61", "Isaiah 61:10", "Garments of salvation"], ["JER.23", "Jeremiah 23:5", "A righteous Branch"]],
@@ -63,7 +81,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["4:10", "Who has despised the day of small things?", "Some looked down on the small new temple. God says: do not despise the day of small beginnings."],
       ["4:14", "These are the two anointed ones", "Probably Zerubbabel and Joshua, king's line and priest."],
     ],
-    bg: [["Not by might", "Zerubbabel, the governor, faced a huge task rebuilding the temple with few resources. God's word to him: \"Not by might nor by power, but by My Spirit\" (4:6). \"Who has despised the day of small things?\" (4:10).", "good", ["boda", "baldwin"]]],
+    bg: [
+      ["Not by might", "Zerubbabel, the governor, faced a huge task rebuilding the temple with few resources. God's word to him: \"Not by might nor by power, but by My Spirit\" (4:6). \"Who has despised the day of small things?\" (4:10).", "good", ["boda", "baldwin"]],
+      ["A lamp that never runs out", "The priests had to refill and trim the temple lamps every day. This lampstand is fed straight from two olive trees, so no one has to fill it (4:2-3, 12). The two trees seem to stand for Joshua the priest and Zerubbabel the governor. Zerubbabel did finish the temple, in 516 BC, just as 4:9 said.", "strong", ["cam_zec_4"]],
+    ],
     refs: [["EXO.25", "Exodus 25:31-40", "The tabernacle lampstand"], ["REV.11", "Revelation 11:4", "Two olive trees and two lampstands"], ["EZR.6", "Ezra 6:15", "The temple finished"], ["MAT.17", "Matthew 17:20", "Faith moves mountains"]],
   },
   5: {
@@ -74,7 +95,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["5:8", "This is Wickedness!", "Inside a basket is a woman called Wickedness. She is shut in and carried away to Babylon (5:11). God will remove evil from His people."],
       ["5:11", "To build a temple for her in the land of Shinar", "Wickedness sent back to where it belongs."],
     ],
-    bg: [["The flying scroll", "Zechariah sees a flying scroll twenty cubits long and ten wide (5:2), about 30 by 15 feet, the same size as the porch of Solomon's temple (1 Kings 6:3). It carries God's curse against theft and lying across the land.", "good", ["boda", "baldwin"]]],
+    bg: [
+      ["The flying scroll", "Zechariah sees a flying scroll twenty cubits long and ten wide (5:2), about 30 by 15 feet, the same size as the porch of Solomon's temple (1 Kings 6:3). It carries God's curse against theft and lying across the land.", "good", ["boda", "baldwin"]],
+      ["A woman in a basket", "The basket is an ephah, the measure used for grain, holding about six or seven gallons. Wickedness is shut inside it under a heavy lead lid and flown away to Shinar, the old name for Babylon (5:7-11). Sin is packed up and sent off to the place that stood for it. The land is left clean.", "strong", ["pul_zec_5", "cam_zec_5"]],
+    ],
     refs: [["EXO.20", "Exodus 20:7, 15", "Do not steal, do not swear falsely"], ["GEN.11", "Genesis 11:2", "The land of Shinar"], ["REV.18", "Revelation 18:2", "Babylon, home of every unclean thing"]],
   },
   6: {
@@ -104,7 +128,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["7:10", "Do not oppress the widow or the orphan, the stranger or the poor", "Do not oppress the widow, the orphan, the foreigner or the poor, and do not plot evil against each other."],
       ["7:12", "They made their hearts like flint", "Their ancestors made their hearts as hard as flint so they would not hear God's word through the prophets."],
     ],
-    bg: [["Should we still fast?", "People asked whether they should keep fasting in the fifth month, mourning the temple's destruction (7:3). God asked whether their fasts had really been for Him, and called for justice, kindness and care for widows, orphans and strangers (7:9-10).", "good", ["boda", "baldwin"]]],
+    bg: [
+      ["Should we still fast?", "People asked whether they should keep fasting in the fifth month, mourning the temple's destruction (7:3). God asked whether their fasts had really been for Him, and called for justice, kindness and care for widows, orphans and strangers (7:9-10).", "good", ["boda", "baldwin"]],
+      ["A question from Bethel", "People came to ask about a fast on a sad anniversary. Four such days were kept, for the start of the siege, the break in the wall, the burning of the temple and the murder of Gedaliah (8:19). It was December 518 BC, and the new temple was half built (7:1). They wanted to know if it was time to stop mourning.", "strong", ["bar_zec_7", "bar_zec_8"]],
+    ],
     refs: [["ISA.58", "Isaiah 58:3-7", "The fast God chooses"], ["MIC.6", "Micah 6:8", "Do justice, love kindness"], ["MAT.6", "Matthew 6:16-18", "Fasting in secret"], ["JAS.1", "James 1:27", "Pure religion"]],
   },
   8: {
@@ -117,7 +144,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["8:19", "The fasts... will become joy, gladness and cheerful feasts", "The fasts that mourned Jerusalem's fall will become joyful feasts for Judah. So love truth and peace."],
       ["8:23", "Let us go with you, for we have heard that God is with you", "In those days ten people from every nation will grab the robe of one Jew and say: let us go with you, for we have heard God is with you."],
     ],
-    bg: [["Old people and children in the streets", "\"Old men and old women will again sit in the streets of Jerusalem... and the streets of the city will be filled with boys and girls playing\" (8:4-5). A city at peace is a city where the old can rest and the young can play.", "good", ["boda", "baldwin"]]],
+    bg: [
+      ["Old people and children in the streets", "\"Old men and old women will again sit in the streets of Jerusalem... and the streets of the city will be filled with boys and girls playing\" (8:4-5). A city at peace is a city where the old can rest and the young can play.", "good", ["boda", "baldwin"]],
+      ["Ten men holding on to one robe", "To take hold of the edge of a person's robe was to ask for help or to join them. Zechariah sees ten people from different nations hold on to one Jew and say, \"Let us go with you, for we have heard that God is with you\" (8:23). It's a surprising picture for a small, poor community with few friends.", "strong", ["cam_zec_8"]],
+    ],
     refs: [["JER.32", "Jeremiah 32:17, 27", "Is anything too hard for Me?"], ["EPH.4", "Ephesians 4:25", "Speak truth with your neighbor"], ["ISA.2", "Isaiah 2:3", "Let us go up to the mountain"]],
   },
   9: {
@@ -129,7 +159,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["9:12", "Return to the stronghold, O prisoners who have the hope", "Return to your fortress, you prisoners of hope. God promises to restore twice as much as was lost."],
       ["9:16", "The LORD their God will save them... like the jewels of a crown", "On that day the LORD will save His people like a shepherd saves his flock. They will sparkle in His land like jewels in a crown."],
     ],
-    bg: [["A king on a donkey", "Conquering kings rode war horses. A donkey was the mount of peace and of David's royal family (1 Kings 1:33). Jesus chose a young donkey for His entry into Jerusalem, and all four Gospels tell it.", "strong", ["baldwin", "boda"]]],
+    bg: [
+      ["A king on a donkey", "Conquering kings rode war horses. A donkey was the mount of peace and of David's royal family (1 Kings 1:33). Jesus chose a young donkey for His entry into Jerusalem, and all four Gospels tell it.", "strong", ["baldwin", "boda"]],
+      ["Tyre, Gaza and a great army", "Tyre had built itself a fortress and heaped up silver \"like dust\" (9:3). In 332 BC, Alexander the Great took Tyre and then Gaza, in the same order as they appear here, and Josephus says he left Jerusalem unharmed. Many readers connect 9:1-8 with him. Then comes a very different king, riding on a donkey (9:9).", "good", ["cam_zec_9"]],
+    ],
     refs: [["MAT.21", "Matthew 21:1-11", "Jesus enters Jerusalem"], ["JHN.12", "John 12:14-16", "Fulfilled"], ["1KI.1", "1 Kings 1:33", "Solomon rides David's mule"], ["MRK.14", "Mark 14:24", "Blood of the covenant"]],
   },
   10: {
@@ -202,7 +235,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["A picture of God's final victory", "Others read the battle, the split mountain and the flowing waters as rich prophetic pictures, drawn from earlier Scripture, of God's complete victory and the new creation described in Revelation 21-22.", ["baldwin", "boda"]],
     ],
     common: "All agree the chapter promises that the LORD will defeat every enemy, reign over all the earth and make everything holy.",
-    bg: [["Holy to the LORD", "In Zechariah's final picture, even the bells on the horses and the cooking pots in Jerusalem will be inscribed \"Holy to the LORD\" (14:20-21), words once engraved only on the high priest's turban (Exodus 28:36). Everything ordinary will be set apart for God.", "good", ["boda", "baldwin"]]],
+    bg: [
+      ["Holy to the LORD", "In Zechariah's final picture, even the bells on the horses and the cooking pots in Jerusalem will be inscribed \"Holy to the LORD\" (14:20-21), words once engraved only on the high priest's turban (Exodus 28:36). Everything ordinary will be set apart for God.", "good", ["boda", "baldwin"]],
+      ["The Feast of Booths", "Every fall families built small shelters of branches to remember how God cared for them in the wilderness and to thank Him for the harvest. It was also the time to pray for winter rain. Here all nations come to keep it together (14:16-17). The Mount of Olives (14:4) faces the temple across a deep valley.", "strong", ["cam_zec_14"]],
+    ],
     refs: [["ACT.1", "Acts 1:11-12", "He will come back the same way"], ["EZK.47", "Ezekiel 47:1-12", "The river from the temple"], ["REV.22", "Revelation 22:1-5", "No night there; the river of life"], ["EXO.28", "Exodus 28:36", "Holy to the LORD"], ["DEU.6", "Deuteronomy 6:4", "The LORD is one"]],
   },
 });
