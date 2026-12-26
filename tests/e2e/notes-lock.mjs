@@ -146,6 +146,13 @@ try {
     );
     says("Reference & Resources says Locked, with no count", !NOTE_WORDS.test(await body()));
 
+    await page.evaluate(() => document.querySelector("#exportBtn").click());
+    says("saving a backup file asks for the passcode", await page.isVisible(".proof-sheet #proofPw"));
+    const file = page.waitForEvent("download", { timeout: 5000 }).catch(() => null);
+    await page.fill("#proofPw", "2580");
+    await page.click("#proofGo");
+    says("and then saves it", Boolean(await file));
+
     // 4. Printing a chapter leaves the notes out.
     await page.evaluate(() => {
       window.print = () => {};

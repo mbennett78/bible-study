@@ -248,9 +248,10 @@ function initQuickCheckRecord() {
 
 /* ---------- This device: a backup file ---------- */
 
-// Save everything to a file, or bring a saved file back in.
+// Save everything to a file, or bring a saved file back in. The file holds the journal and the
+// notes in plain words, so while either is locked, saving it takes the passcode first.
 function initBackupFile() {
-  $("#exportBtn").addEventListener("click", () => {
+  const saveFile = () => {
     const blob = new Blob([store.exportJSON()], { type: "application/json" });
     const a = Object.assign(document.createElement("a"), {
       href: URL.createObjectURL(blob),
@@ -258,6 +259,10 @@ function initBackupFile() {
     });
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("#exportBtn").addEventListener("click", () => {
+    if (journalLocked() || notesLocked()) askProof({ onDone: saveFile });
+    else saveFile();
   });
 
   $("#importFile").addEventListener("change", async (e) => {
