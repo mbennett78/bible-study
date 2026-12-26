@@ -67,6 +67,18 @@ try {
     "the map shows the chapter's places",
     names.some((n) => /Sychar/.test(n)) && names.some((n) => /Jerusalem/.test(n)),
   );
+  const across = await page.evaluate(() => document.querySelector(".notes-map").clientWidth);
+  await page.click("#mapBigger");
+  check(
+    "the map can be made bigger, and swiped",
+    await page.evaluate(
+      (w) =>
+        document.querySelector(".notes-map").clientWidth > w * 1.5 &&
+        document.querySelector("#mapHere").scrollWidth > document.querySelector("#mapHere").clientWidth,
+      across,
+    ),
+  );
+  await page.click("#mapBigger");
   await page.evaluate(() =>
     [...document.querySelectorAll("#wherePlaces .map-place")]
       .find((g) => /Capernaum/.test(g.getAttribute("aria-label")))
@@ -124,6 +136,35 @@ try {
     "dates scholars debate are marked as debated",
     await page.evaluate(() => window.__era.debated && /1446/.test(window.__era.dates)),
   );
+  // Every chapter's maps draw, and reach as far as Rome.
+  const maps = await page.evaluate(async () => {
+    const [{ BOOKS }, places, maps] = await Promise.all(
+      ["core/books", "screens/places", "screens/maps"].map((f) => import(`/js/${f}.js`)),
+    );
+    await maps.loadMapShapes();
+    const d = await (await fetch("data/places.json")).json();
+    const broken = [];
+    let count = 0;
+    for (const b of BOOKS)
+      for (let c = 1; c <= b.chapters; c++) {
+        const { views } = places.chapterMaps(b.id, c, d, null);
+        if (views.length) count++;
+        for (const v of views)
+          if (/NaN|undefined/.test(maps.mapSvg(v, 330))) broken.push(`${b.id}.${c} ${v.label}`);
+      }
+    const names = (book, c) =>
+      places
+        .chapterMaps(book, c, d, null)
+        .views.map((v) => maps.mapSvg(v, 330))
+        .join("");
+    return { broken, count, rome: names("ACT", 28), philippi: names("ACT", 16), city: names("JHN", 19) };
+  });
+  check("every chapter's maps draw", !maps.broken.length && maps.count > 1000, maps.broken.join());
+  check(
+    "the maps reach Greece and Rome, with the way Paul went",
+    /Rome, today/.test(maps.rome) && /Philippi, today/.test(maps.philippi) && /map-route/.test(maps.philippi),
+  );
+  check("Jerusalem has a map of its own", /Golgotha/.test(maps.city) && /map-temple/.test(maps.city));
   // Christmas pictures change from chapter to chapter.
   const caps = await page.evaluate(async () => {
     const { christmasStrip } = await import("/js/art/art.js");

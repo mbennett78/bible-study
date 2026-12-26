@@ -176,7 +176,7 @@ try {
   await page.locator("#refDrawer .map-place.is-eden").first().dispatchEvent("click");
   check(
     "a place on the panel's map explains itself",
-    /Eden/.test(await page.textContent("#refDrawer #ssMapNote")),
+    /Eden/.test(await page.textContent("#refDrawer #whereNote")),
   );
   await page.click("#refDrawer .ref-all");
   await page.click('.ref-tile[data-tab="xref"]');
@@ -230,7 +230,7 @@ try {
   check("likely sites of Eden are marked", (await page.$$(".map-place.is-eden")).length >= 2);
   await page.$eval(".map-place.is-eden", (g) => g.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await page.waitForTimeout(100);
-  check("tapping a place explains it", /Eden/.test(await page.textContent("#ssMapNote")));
+  check("tapping a place explains it", /Eden/.test(await page.textContent("#whereNote")));
   await page.keyboard.press("Escape");
   await page.waitForTimeout(200);
   // Setting the stage is the overview; it leads to Background (more detail) and the maps.

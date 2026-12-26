@@ -17,7 +17,7 @@ import { keepingVerse } from "./drawers.js";
 import { verseFromHtml } from "./home.js";
 import { keyRef } from "./my-reading.js";
 import { goPassage, openPassageTab } from "./open-passages.js";
-import { fillWhere, mapSvg, whereHtml } from "./places.js";
+import { fillWhere, whereHtml } from "./places.js";
 import { notesFor, refName } from "./reader.js";
 import { renderNotes, setNotesTab, showRef } from "./resources.js";
 import { linkRefs } from "./scripture-links.js";
@@ -306,7 +306,7 @@ export function studyPart(kind, book, chapter) {
     }
       <section class="xr-box"><h3>Verse by verse <small>Tap a group to open it</small></h3><div id="ssXverse"><p class="muted small-print">Loading…</p></div></section>
       <p class="muted small-print">Verse cross-references are from OpenBible.info (CC BY), ranked by how many readers found them helpful.</p>`;
-  return `${n?.map ? `<h3 class="ss-h">🗺️ Map: then and now</h3><div class="map-scroll">${mapSvg(n.map)}</div><p class="map-note" id="ssMapNote">Tap a place on the map to read about it.</p><p class="muted small-print">${esc(n.map.caption)} Brown names are what places were called in Bible times; blue names are what they're called today. Simplified from standard Bible atlases.</p>` : ""}${whereHtml(book, chapter)}`;
+  return whereHtml(book, chapter);
 }
 
 // Cross-references sorted into Old and New Testament, each under its own small label.
@@ -392,23 +392,6 @@ export function wireStudyPart(kind, body, book, chapter, again, leave) {
         .forEach((b) => b.addEventListener("click", () => showXref(parseXref(b.dataset.xs), again)));
     });
   } else if (kind === "where") {
-    const n = notesFor(book, chapter);
-    if (n?.map)
-      body.querySelectorAll("[data-place]").forEach((g) => {
-        const show = () => {
-          const p = n.map.places[Number(g.dataset.place)];
-          body.querySelectorAll(".map-place").forEach((y) => y.classList.toggle("is-on", y === g));
-          body.querySelector("#ssMapNote").innerHTML =
-            `<strong class="nm-then">${esc(p.then)}</strong>${p.now !== p.then ? ` <span class="nm-now">· today: ${esc(p.now)}</span>` : ""}<br>${esc(p.note)}`;
-        };
-        g.addEventListener("click", show);
-        g.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            show();
-          }
-        });
-      });
     fillWhere(body, book, chapter);
   }
 }

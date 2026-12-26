@@ -44,123 +44,6 @@ export const EVIDENCE = {
   silent: { label: "Scripture is silent", tip: "The Bible doesn't say. Anything here is a suggestion, labeled as one." },
 };
 
-// Simplified outlines for the maps, as [latitude, longitude]. Not survey accurate.
-const GALILEE = {
-  bounds: { lat: [32.69, 32.935], lon: [35.49, 35.68] },
-  water: [[[32.873, 35.548], [32.881, 35.572], [32.887, 35.594], [32.889, 35.613], [32.88, 35.63], [32.862, 35.64], [32.83, 35.648], [32.79, 35.642], [32.75, 35.632], [32.72, 35.612], [32.707, 35.588], [32.712, 35.568], [32.735, 35.556], [32.77, 35.548], [32.795, 35.54], [32.815, 35.525], [32.835, 35.518], [32.85, 35.522], [32.862, 35.533]]],
-  rivers: [[[32.935, 35.627], [32.905, 35.62], [32.889, 35.613]], [[32.707, 35.588], [32.69, 35.574]]],
-  riverLabels: [{ lat: 32.93, lon: 35.632, text: "Jordan River" }, { lat: 32.697, lon: 35.592, text: "Jordan River" }],
-  waterLabel: { lat: 32.755, lon: 35.6, text: "Sea of Galilee" },
-};
-
-
-// Coastlines and rivers traced from standard atlases (simplified). Rivers carry their Bible
-// name and today's name, so the map can show both.
-const NEAR_EAST = {
-  bounds: { lat: [24.5, 39.4], lon: [28.5, 52] },
-  water: [
-    // Mediterranean (the Great Sea)
-    [[31.0, 28.5], [31.1, 29.5], [31.2, 29.9], [31.47, 30.4], [31.55, 31.0], [31.52, 31.85], [31.27, 32.3], [31.1, 32.8], [31.13, 33.8], [31.3, 34.24], [31.5, 34.45], [31.67, 34.55], [32.05, 34.75], [32.5, 34.89], [32.83, 34.95], [32.8, 35.05], [32.92, 35.07], [33.27, 35.2], [33.56, 35.37], [33.9, 35.47], [34.12, 35.64], [34.45, 35.82], [34.89, 35.88], [35.2, 35.92], [35.52, 35.77], [35.85, 35.83], [36.08, 35.93], [36.59, 36.17], [36.8, 36.2], [36.77, 35.79], [36.57, 35.37], [36.8, 34.63], [36.5, 34.2], [36.3, 33.95], [36.1, 33.4], [36.02, 32.8], [36.3, 32.3], [36.55, 32.0], [36.85, 31.0], [36.88, 30.7], [36.6, 30.56], [36.2, 30.4], [36.2, 29.6], [36.62, 29.1], [36.7, 28.5]],
-    // Red Sea with the Gulf of Suez and the Gulf of Aqaba
-    [[29.97, 32.55], [29.0, 32.7], [28.2, 33.2], [27.2, 33.85], [26.1, 34.3], [25.0, 34.95], [24.5, 35.2], [24.5, 37.6], [25.0, 37.2], [26.2, 36.4], [27.4, 35.4], [28.0, 34.62], [29.0, 34.75], [29.53, 35.0], [29.4, 34.88], [28.5, 34.5], [28.0, 34.43], [27.73, 34.25], [28.3, 33.6], [29.0, 32.95], [29.6, 32.72], [29.97, 32.58]],
-    // Persian Gulf
-    [[29.95, 48.6], [29.6, 48.3], [29.35, 48.05], [28.6, 48.4], [27.9, 48.85], [27.0, 49.6], [26.4, 50.1], [25.9, 50.15], [25.5, 50.45], [25.0, 50.75], [25.5, 50.85], [26.15, 51.25], [25.6, 51.55], [25.0, 51.6], [24.5, 51.65], [24.5, 52.0], [27.8, 52.0], [28.5, 51.2], [28.95, 50.8], [29.6, 50.3], [30.1, 49.6], [30.2, 49.0]],
-    // Caspian Sea (southwest corner)
-    [[39.4, 49.3], [38.4, 48.88], [37.5, 49.1], [37.3, 49.6], [37.1, 50.3], [36.8, 51.0], [36.65, 51.6], [36.7, 52.0], [39.4, 52.0]],
-    // Dead Sea, Lake Van, Lake Urmia
-    [[31.78, 35.57], [31.5, 35.48], [31.1, 35.4], [31.05, 35.45], [31.5, 35.58]],
-    [[38.95, 42.9], [38.8, 43.6], [38.4, 43.3], [38.5, 42.5], [38.75, 42.3]],
-    [[38.2, 45.6], [37.7, 45.9], [37.2, 45.6], [37.6, 45.2], [38.0, 45.3]],
-  ],
-  rivers: [
-    // Nile
-    [[31.4, 31.0], [30.05, 31.25], [28.1, 30.75], [27.2, 31.2], [26.15, 32.7], [25.7, 32.65], [24.5, 32.9]],
-    // Jordan
-    [[33.2, 35.62], [32.85, 35.6], [32.7, 35.57], [32.2, 35.55], [31.78, 35.56]],
-    // Euphrates
-    [[39.4, 40.0], [38.8, 39.0], [38.0, 38.6], [37.0, 38.0], [36.5, 38.2], [35.95, 39.0], [35.33, 40.14], [34.45, 40.95], [34.13, 42.2], [33.42, 43.3], [33.3, 43.8], [32.55, 44.35], [32.0, 44.6], [31.3, 45.3], [31.04, 46.26], [31.0, 47.43]],
-    // Tigris
-    [[38.5, 39.4], [37.9, 40.2], [37.33, 42.19], [36.34, 43.13], [35.46, 43.3], [34.6, 43.68], [34.2, 43.9], [33.3, 44.4], [32.5, 45.82], [31.84, 47.15], [31.0, 47.43]],
-    // Shatt al-Arab, where the two flow together to the Gulf
-    [[31.0, 47.43], [30.5, 47.81], [29.95, 48.6]],
-    // Karun (some say the Gihon)
-    [[32.6, 50.3], [32.05, 48.85], [31.32, 48.67], [30.43, 48.17]],
-  ],
-  dryRivers: [
-    // Wadi al-Batin, a dry riverbed across Arabia (some say the Pishon)
-    [[24.8, 40.2], [25.6, 42.0], [26.3, 43.9], [27.4, 45.2], [28.5, 46.5], [29.6, 47.4]],
-  ],
-  islands: [[[35.05, 32.28], [35.18, 32.55], [35.15, 32.85], [35.3, 33.05], [35.35, 33.45], [35.42, 33.9], [35.55, 34.3], [35.69, 34.59], [35.45, 34.2], [35.3, 34.0], [35.12, 33.94], [34.96, 34.08], [34.92, 33.65], [34.68, 33.1], [34.56, 33.03], [34.66, 32.75], [34.75, 32.41], [34.9, 32.3]]],
-  riverLabels: [
-    { lat: 27.4, lon: 31.6, then: "Nile", now: "Nile" },
-    { lat: 34.9, lon: 39.6, then: "Perath", now: "Euphrates", angle: -30 },
-    { lat: 37.0, lon: 40.0, then: "Hiddekel", now: "Tigris", angle: 0 },
-    { lat: 32.7, lon: 49.0, then: "Gihon?", now: "Karun" },
-    { lat: 26.9, lon: 42.3, then: "Pishon?", now: "Wadi al-Batin (dry)", angle: 25 },
-  ],
-  waterLabels: [
-    { lat: 33.7, lon: 31.6, then: "The Great Sea", now: "Mediterranean Sea" },
-    { lat: 26.6, lon: 35.0, then: "Red Sea", now: "Red Sea", angle: -55 },
-    { lat: 27.5, lon: 50.0, then: "", now: "Persian Gulf", angle: -40 },
-    { lat: 37.9, lon: 49.9, then: "", now: "Caspian Sea" },
-  ],
-};
-
-// Egypt's eastern delta and the Sinai, for the exodus (simplified from standard atlases).
-const SINAI = {
-  bounds: { lat: [27.6, 31.95], lon: [30.9, 35.62] },
-  water: [
-    // Mediterranean coast from the Nile mouths to Gaza
-    [[31.95, 30.9], [31.55, 30.9], [31.5, 31.5], [31.42, 31.81], [31.3, 32.1], [31.26, 32.3], [31.1, 32.6], [31.1, 33.0], [31.13, 33.8], [31.28, 34.24], [31.52, 34.45], [31.95, 34.7]],
-    // Gulf of Suez, the Red Sea and the Gulf of Aqaba
-    [[29.97, 32.55], [29.6, 32.35], [29.0, 32.62], [28.3, 33.05], [27.6, 33.75], [27.6, 35.5], [27.95, 35.2], [28.1, 34.82], [29.0, 34.86], [29.53, 35.0], [29.4, 34.9], [28.97, 34.68], [28.5, 34.52], [27.92, 34.32], [27.73, 34.25], [28.2, 33.62], [28.7, 33.2], [29.2, 32.9], [29.7, 32.7], [29.97, 32.58]],
-    // Lake Timsah, the Bitter Lakes, Lake Manzala, Lake Bardawil, the Dead Sea
-    [[30.6, 32.25], [30.59, 32.33], [30.55, 32.31], [30.56, 32.24]],
-    [[30.44, 32.3], [30.36, 32.45], [30.2, 32.5], [30.25, 32.36]],
-    [[31.42, 31.85], [31.25, 32.25], [31.14, 32.15], [31.3, 31.8]],
-    [[31.18, 32.85], [31.18, 33.3], [31.08, 33.25], [31.07, 32.9]],
-    [[31.78, 35.57], [31.5, 35.48], [31.1, 35.4], [31.05, 35.45], [31.5, 35.58]],
-  ],
-  rivers: [
-    [[27.6, 30.93], [28.3, 30.92], [29.07, 31.1], [29.6, 31.25], [30.05, 31.23], [30.2, 31.15], [30.6, 31.3], [31.0, 31.6], [31.42, 31.81]],
-    [[30.2, 31.15], [30.6, 30.97], [30.9, 30.9]],
-  ],
-  riverLabels: [{ lat: 28.55, lon: 31.2, then: "", now: "Nile", angle: -78 }],
-  waterLabels: [
-    { lat: 31.7, lon: 32.9, then: "The Great Sea", now: "Mediterranean Sea" },
-    { lat: 28.75, lon: 32.75, then: "", now: "Gulf of Suez", angle: -52 },
-    { lat: 28.5, lon: 34.93, then: "", now: "Gulf of Aqaba", angle: -76 },
-    { lat: 27.78, lon: 34.95, then: "Red Sea", now: "Red Sea" },
-  ],
-};
-
-// Mountain ranges and deserts, for shading the land (simplified from standard atlases).
-const RANGES = [
-  [[31.25, 35.1], [31.55, 35.15], [31.9, 35.22], [32.25, 35.25], [32.5, 35.2]], // the hill country of Judah and Ephraim
-  [[32.7, 35.3], [32.95, 35.4], [33.1, 35.45]], // the hills of Galilee
-  [[32.73, 35.02], [32.6, 35.12]], // Mount Carmel
-  [[33.35, 35.55], [33.8, 35.8], [34.3, 36.1]], // Lebanon
-  [[33.3, 35.8], [33.6, 36.0], [34.0, 36.4]], // Hermon and the Anti-Lebanon
-  [[32.6, 35.85], [32.1, 35.8], [31.6, 35.75], [31.0, 35.65], [30.4, 35.5], [29.8, 35.45]], // Gilead, Moab and Edom
-  [[28.9, 33.6], [28.55, 33.95], [28.3, 34.15]], // the mountains of Sinai
-  [[36.9, 32.3], [37.1, 33.5], [37.3, 34.8], [37.6, 36.3], [38.0, 37.8], [38.4, 39.5], [38.6, 41.5], [38.9, 43.0], [39.2, 44.2]], // the Taurus and the mountains of Ararat
-  [[37.3, 44.4], [36.6, 45.2], [35.6, 46.0], [34.5, 46.6], [33.4, 47.4], [32.3, 48.6], [31.0, 50.0], [29.6, 51.6]], // the Zagros
-  [[36.4, 49.4], [36.2, 51.6]], // the Elburz
-  [[32.86, 35.665], [32.72, 35.675]], // the Golan heights above the lake
-  [[32.81, 35.493], [32.835, 35.508]], // the cliffs of Arbel
-];
-
-
-const DESERTS = [
-  [[33.5, 36.9], [32.4, 38.5], [31.5, 40.5], [30.5, 43], [29.3, 45.5], [28, 47.5], [26.5, 48.8], [24.5, 47], [24.5, 38.2], [27.5, 36.3], [29.4, 36.2], [31, 36.6]], // the Syrian and Arabian deserts
-  [[31.0, 34.3], [30.8, 33.2], [30.3, 32.75], [29.6, 32.9], [28.9, 33.5], [28.7, 34.2], [29.5, 34.85], [30.6, 35.2], [31.2, 35.3]], // the Sinai and the Negev
-  [[30.0, 28.5], [30.0, 29.5], [29.5, 30.6], [27.5, 30.6], [25.5, 32.2], [24.5, 32.5], [24.5, 28.5]], // Egypt's Western Desert
-  [[29.5, 32.4], [27.5, 33.5], [25.5, 34.2], [24.5, 34.7], [24.5, 33.2], [26, 32.9], [28, 31.3], [29.3, 31.4]], // Egypt's Eastern Desert
-];
-
-// The coastlines and rivers, for the When and where map of any chapter.
-export const MAP_OUTLINES = { NEAR_EAST, SINAI, GALILEE, RANGES, DESERTS };
-
 export const NOTES = {
   "LUK.2": {
     crossRefs: [
@@ -400,16 +283,17 @@ export const NOTES = {
     ],
     intro: "Genesis 1 tells how God made the heavens and the earth in six days and filled them with life, with people made in His image as the high point.",
     map: {
-      outline: NEAR_EAST,
+      bounds: { lat: [27.8, 40], lon: [29.5, 51] },
+      eden: true,
       caption: "Genesis 1 names no places. The map shows the two most likely areas for Eden (Genesis 2), and the cities where the creation stories of Israel's neighbors were written down, so you can see what Genesis was speaking into.",
       places: [
-        { lat: 30.4, lon: 47.9, kind: "eden", side: "left", dy: 14, then: "Eden? (southern view)", now: "Near Basra, Iraq", note: "One of the two leading suggestions. The Tigris and Euphrates join here and flow to the Persian Gulf, and the Karun and a dry Arabian riverbed (Wadi al-Batin) once flowed in nearby. Some think the garden's land now lies under the shallow Gulf. Genesis 2:10-14 names the rivers but not the exact spot." },
-        { lat: 38.6, lon: 40.6, kind: "eden", side: "left", dy: -4, then: "Eden? (northern view)", now: "Highlands of eastern Turkey", note: "The other leading suggestion. The Tigris and Euphrates both begin in these mountains, and Genesis says the river flowed out of Eden and then divided (2:10), which sounds like a place upstream, where rivers begin." },
-        { lat: 31.78, lon: 35.23, side: "left", then: "Jerusalem", now: "Jerusalem", note: "Where Israel's Scriptures were kept and read in the temple." },
-        { lat: 32.54, lon: 44.42, side: "left", then: "Babylon", now: "Ruins near Hillah, Iraq", note: "Home of the creation epic Enuma Elish, where the god Marduk builds the world from a defeated sea goddess." },
-        { lat: 36.36, lon: 43.15, side: "right", then: "Nineveh", now: "Mosul, Iraq", note: "Tablets of Enuma Elish were found here in King Ashurbanipal's library in the 1840s and 1850s." },
-        { lat: 29.85, lon: 31.25, side: "right", then: "Memphis", now: "Near Cairo, Egypt", note: "An Egyptian text (the Shabaka Stone) says the god Ptah made things by thought and word." },
-        { lat: 35.6, lon: 35.78, side: "right", dy: -2, then: "Ugarit", now: "Ras Shamra, Syria", note: "Its Baal stories describe a storm god fighting Yam, the sea." },
+        { lat: 30.4, lon: 47.9, kind: "eden", then: "Eden? (southern view)", now: "Near Basra, Iraq", note: "One of the two leading suggestions. The Tigris and Euphrates join here and flow to the Persian Gulf, and the Karun and a dry Arabian riverbed (Wadi al-Batin) once flowed in nearby. Some think the garden's land now lies under the shallow Gulf. Genesis 2:10-14 names the rivers but not the exact spot." },
+        { lat: 38.6, lon: 40.6, kind: "eden", then: "Eden? (northern view)", now: "Highlands of eastern Turkey", note: "The other leading suggestion. The Tigris and Euphrates both begin in these mountains, and Genesis says the river flowed out of Eden and then divided (2:10), which sounds like a place upstream, where rivers begin." },
+        { lat: 31.78, lon: 35.23, then: "Jerusalem", now: "Jerusalem", note: "Where Israel's Scriptures were kept and read in the temple." },
+        { lat: 32.54, lon: 44.42, then: "Babylon", now: "Ruins near Hillah, Iraq", note: "Home of the creation epic Enuma Elish, where the god Marduk builds the world from a defeated sea goddess." },
+        { lat: 36.36, lon: 43.15, then: "Nineveh", now: "Mosul, Iraq", note: "Tablets of Enuma Elish were found here in King Ashurbanipal's library in the 1840s and 1850s." },
+        { lat: 29.85, lon: 31.25, then: "Memphis", now: "Near Cairo, Egypt", note: "An Egyptian text (the Shabaka Stone) says the god Ptah made things by thought and word." },
+        { lat: 35.6, lon: 35.78, then: "Ugarit", now: "Ras Shamra, Syria", note: "Its Baal stories describe a storm god fighting Yam, the sea." },
       ],
     },
     sections: [
@@ -490,15 +374,16 @@ export const NOTES = {
     ],
     intro: "God rests on the seventh day. Then the story draws close: the LORD God forms the man from the dust, breathes life into him, plants a garden in Eden with a river and two trees in its middle, and makes the woman as the partner who fits him.",
     map: {
-      outline: NEAR_EAST,
+      bounds: { lat: [27.8, 40], lon: [29.5, 51] },
+      eden: true,
       caption: "Genesis 2:10-14 names four rivers. Two are known today, the Tigris and the Euphrates. The Pishon and the Gihon are uncertain, so the two most likely areas for Eden are marked with a question mark. The Bible doesn't give the exact spot.",
       places: [
-        { lat: 30.4, lon: 47.9, kind: "eden", side: "left", dy: 14, then: "Eden? (southern view)", now: "Near Basra, Iraq", note: "One of the two leading suggestions. The Tigris and Euphrates join here and flow to the Persian Gulf, and the Karun and a dry Arabian riverbed (Wadi al-Batin) once flowed in nearby. Some think the garden's land now lies under the shallow Gulf. Genesis 2:10-14 names the rivers but not the exact spot." },
-        { lat: 38.6, lon: 40.6, kind: "eden", side: "left", dy: -4, then: "Eden? (northern view)", now: "Highlands of eastern Turkey", note: "The other leading suggestion. The Tigris and Euphrates both begin in these mountains, and Genesis says the river flowed out of Eden and then divided (2:10), which sounds like a place upstream, where rivers begin." },
-        { lat: 31.0, lon: 47.43, side: "right", dy: -10, then: "Where the rivers join", now: "Al-Qurnah, Iraq", note: "The Tigris and Euphrates meet here and flow on together as the Shatt al-Arab. A local tradition even points out an \"Adam's tree\" in the town." },
-        { lat: 38.08, lon: 46.29, side: "left", dy: 4, then: "Eden? (a newer suggestion)", now: "Near Tabriz, Iran", note: "Historian David Rohl suggested a valley here, east of Lake Urmia, and matched the Gihon with the Aras River. Few scholars follow him, but it shows how people try to fit the four rivers." },
-        { lat: 32.54, lon: 44.42, side: "left", dy: -6, then: "Babylon", now: "Ruins near Hillah, Iraq", note: "Shinar, the plain of Babylon, is where people moved \"east\" after the flood (11:2). Eden was also \"toward the east\" (2:8)." },
-        { lat: 31.78, lon: 35.23, side: "left", then: "Jerusalem", now: "Jerusalem", note: "Israel's temple, decorated with cherubim, palm trees and flowers, recalled the garden where God once walked with people (1 Kings 6:29)." },
+        { lat: 30.4, lon: 47.9, kind: "eden", then: "Eden? (southern view)", now: "Near Basra, Iraq", note: "One of the two leading suggestions. The Tigris and Euphrates join here and flow to the Persian Gulf, and the Karun and a dry Arabian riverbed (Wadi al-Batin) once flowed in nearby. Some think the garden's land now lies under the shallow Gulf. Genesis 2:10-14 names the rivers but not the exact spot." },
+        { lat: 38.6, lon: 40.6, kind: "eden", then: "Eden? (northern view)", now: "Highlands of eastern Turkey", note: "The other leading suggestion. The Tigris and Euphrates both begin in these mountains, and Genesis says the river flowed out of Eden and then divided (2:10), which sounds like a place upstream, where rivers begin." },
+        { lat: 31.0, lon: 47.43, then: "Where the rivers join", now: "Al-Qurnah, Iraq", note: "The Tigris and Euphrates meet here and flow on together as the Shatt al-Arab. A local tradition even points out an \"Adam's tree\" in the town." },
+        { lat: 38.08, lon: 46.29, then: "Eden? (a newer suggestion)", now: "Near Tabriz, Iran", note: "Historian David Rohl suggested a valley here, east of Lake Urmia, and matched the Gihon with the Aras River. Few scholars follow him, but it shows how people try to fit the four rivers." },
+        { lat: 32.54, lon: 44.42, then: "Babylon", now: "Ruins near Hillah, Iraq", note: "Shinar, the plain of Babylon, is where people moved \"east\" after the flood (11:2). Eden was also \"toward the east\" (2:8)." },
+        { lat: 31.78, lon: 35.23, then: "Jerusalem", now: "Jerusalem", note: "Israel's temple, decorated with cherubim, palm trees and flowers, recalled the garden where God once walked with people (1 Kings 6:29)." },
       ],
     },
     sections: [
@@ -564,14 +449,14 @@ export const NOTES = {
     ],
     intro: "Jesus teaches from Simon's boat, fills the nets with fish, and calls fishermen to follow Him. Then He heals a leper and a paralyzed man and calls Levi the tax collector.",
     map: {
-      outline: GALILEE,
+      bounds: { lat: [32.68, 32.94], lon: [35.46, 35.7] },
       caption: "Luke calls it the Lake of Gennesaret. John calls it the Sea of Tiberias (John 6:1). Today in Israel it is Lake Kinneret.",
       places: [
         { lat: 32.881, lon: 35.575, then: "Capernaum", now: "Capernaum National Park", note: "Jesus' base in Galilee and home of Simon Peter. Visitors see a later synagogue built over an older one, and a house that early Christians honored as Peter's." },
         { lat: 32.846, lon: 35.522, then: "Plain of Gennesaret", now: "Kibbutz Ginosar: the Galilee Boat museum", note: "The fertile plain that gave the lake one of its names. The 2,000-year-old fishing boat found in 1986 is shown here." },
         { lat: 32.825, lon: 35.516, then: "Magdala (Taricheae)", now: "Migdal", note: "A fishing town known for salting fish, which is what its Greek name means. Home of Mary Magdalene." },
         { lat: 32.794, lon: 35.531, then: "Tiberias (founded about AD 20)", now: "Tiberias", note: "Herod Antipas built it as his new capital and named it for Emperor Tiberius." },
-        { lat: 32.873, lon: 35.549, side: "left", then: "Seven springs", now: "Tabgha", note: "Warm springs flow into the lake here, and in winter fish gather in the warm water near shore." },
+        { lat: 32.873, lon: 35.549, then: "Seven springs", now: "Tabgha", note: "Warm springs flow into the lake here, and in winter fish gather in the warm water near shore." },
         { lat: 32.91, lon: 35.63, then: "Bethsaida", now: "et-Tell or el-Araj (site debated)", note: "Hometown of Peter, Andrew and Philip (John 1:44). Archaeologists still debate which site it was." },
       ],
     },
@@ -696,16 +581,17 @@ export const NOTES = {
     ],
     intro: "Trapped between the sea and Pharaoh's chariots, Israel panics. Moses answers, \"The LORD will fight for you while you keep silent.\" An east wind blows all night, the waters part, and a nation of former slaves walks through on dry ground. It is the Old Testament's great picture of rescue.",
     map: {
-      outline: SINAI,
+      bounds: { lat: [28.1, 31.9], lon: [31.1, 35.6] },
+      era: "P",
       maybe: "Possible crossing site",
       caption: "The exact crossing point is not known, and scholars suggest several. The main proposals are marked. Exodus gives names (Pi-hahiroth, Migdol, Baal-zephon) that have not been located for certain.",
       places: [
-        { lat: 30.8, lon: 31.83, side: "left", then: "Rameses", now: "Qantir, Egypt", note: "Israel set out from Rameses (12:37). Excavations at Qantir found the great city Pi-Ramesses, built under Ramesses II in the 1200s BC." },
-        { lat: 30.55, lon: 32.1, side: "left", dy: 12, then: "Succoth", now: "Tell el-Maskhuta", note: "The first stop (12:37). Many identify it with the region of Tjeku in the Wadi Tumilat, a natural route east out of Egypt." },
-        { lat: 30.4, lon: 32.38, kind: "eden", side: "right", dy: -8, then: "Crossing? (lakes view)", now: "Lake Timsah / Bitter Lakes", note: "Many scholars, including James Hoffmeier, favor the lakes and marshes along today's Suez Canal. Yam suph can mean \"Sea of Reeds,\" and reeds grow in fresh or brackish water like these." },
-        { lat: 29.9, lon: 32.6, kind: "eden", side: "right", dy: 4, then: "Crossing? (Gulf of Suez)", now: "Head of the Gulf of Suez", note: "Others place the crossing at the northern tip of the Red Sea's western arm, deep water that fits \"the waters were a wall to them.\"" },
-        { lat: 28.97, lon: 34.65, kind: "eden", side: "left", then: "Crossing? (Gulf of Aqaba)", now: "Nuweiba, Egypt", note: "A smaller group places it across the Gulf of Aqaba, with Mount Sinai in Arabia. Most archaeologists find little support for this view." },
-        { lat: 28.54, lon: 33.97, side: "left", then: "Mount Sinai?", now: "Jebel Musa", note: "The traditional Mount Sinai, honored since at least the 300s AD, where St. Catherine's Monastery stands today." },
+        { lat: 30.8, lon: 31.83, then: "Rameses", now: "Qantir, Egypt", note: "Israel set out from Rameses (12:37). Excavations at Qantir found the great city Pi-Ramesses, built under Ramesses II in the 1200s BC." },
+        { lat: 30.55, lon: 32.1, then: "Succoth", now: "Tell el-Maskhuta", note: "The first stop (12:37). Many identify it with the region of Tjeku in the Wadi Tumilat, a natural route east out of Egypt." },
+        { lat: 30.4, lon: 32.38, kind: "eden", then: "Crossing? (lakes view)", now: "Lake Timsah / Bitter Lakes", note: "Many scholars, including James Hoffmeier, favor the lakes and marshes along today's Suez Canal. Yam suph can mean \"Sea of Reeds,\" and reeds grow in fresh or brackish water like these." },
+        { lat: 29.9, lon: 32.6, kind: "eden", then: "Crossing? (Gulf of Suez)", now: "Head of the Gulf of Suez", note: "Others place the crossing at the northern tip of the Red Sea's western arm, deep water that fits \"the waters were a wall to them.\"" },
+        { lat: 28.97, lon: 34.65, kind: "eden", then: "Crossing? (Gulf of Aqaba)", now: "Nuweiba, Egypt", note: "A smaller group places it across the Gulf of Aqaba, with Mount Sinai in Arabia. Most archaeologists find little support for this view." },
+        { lat: 28.54, lon: 33.97, then: "Mount Sinai?", now: "Jebel Musa", note: "The traditional Mount Sinai, honored since at least the 300s AD, where St. Catherine's Monastery stands today." },
       ],
     },
     sections: [
