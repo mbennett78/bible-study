@@ -30,6 +30,7 @@ export default {
         ["johnson", "\"As Paul prepared Timothy to preach the gospel, so he is to prepare other men.\""],
         ["gill", "\"Christ is the Captain of salvation.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "A soldier, an athlete and a farmer each show something Timothy will need: endurance, faithfulness and hard work.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_02.htm" }],
     },
     { v: [8, 13], head: "God's word isn't chained",
       text: "Paul is locked up, but the good news isn't. He ends with lines that may come from an early song. Even when we aren't faithful, Jesus is.",
@@ -72,6 +73,7 @@ export default {
         ["moody", "\"Scripture knowledge is the candle without which faith cannot see to do its work.\""],
         ["johnson", "\"Unless the Scriptures lead to Christ, there is no salvation.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "When times are confusing, Paul tells Timothy to stay with what he learned as a child from the Scriptures.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_03.htm" }],
     },
   ],
   4: [
@@ -88,6 +90,7 @@ export default {
         ["gill", "\"His last sands were dropping.\""],
         ["moody", "He thought of eggshells left behind when the chicks hatch: \"They had accomplished their work.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul knew that his life was nearly over, and he was at peace. He had finished his race and was looking forward to the Lord's welcome.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_04.htm" }],
     },
     { v: [9, 18], head: "Please come soon",
       text: "Paul is cold and lonely. He asks for his coat, his books and his friends, and he wants Mark to come. People had left him, but the Lord stood by him. Background tells about the cloak and the books.",

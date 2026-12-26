@@ -15,6 +15,7 @@ export default {
         ["johnson", "\"Their earnestness was such that they were worthy of imitation.\""],
         ["moody", "\"At His first coming, Christ was a babe.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The Thessalonians copied Paul, and then other people copied them. News of their faith traveled so far that Paul did not need to tell it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1th/1th_01.htm" }],
     },
   ],
   2: [
@@ -99,6 +100,7 @@ export default {
         ["mcgarvey", "\"There was no need, therefore, that their spiritual faculties should be asleep.\""],
         ["johnson", "\"Whether we are alive, or sleep in death, we shall live together with Christ.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "No one knows when the Lord will come, so Paul talks about being ready. Faith, love and hope are the armor for people who live in the daylight.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1th/1th_05.htm" }],
     },
     { v: [12, 22], head: "Little ways to live every day",
       text: "Be patient with everyone. Help people who are weak or scared. Be joyful, keep praying, and say thank you in every kind of day. Check what you hear, and keep what is good.",

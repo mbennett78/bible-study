@@ -16,6 +16,7 @@ export default {
         ["spurgeon", "\"In him is Zion's best safeguard\""],
         ["rotherham", "\"he has already installed his King on Zion his holy mountain!\""],
       ],
+      today: [{ who: "Bob Utley", say: "The New Testament uses this psalm of Jesus, so its promise reaches out to every nation.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   3: [
@@ -25,6 +26,7 @@ export default {
         ["spurgeon", "\"We need not fear a frowning world while we rejoice in a prayer-hearing God.\""],
         ["rotherham", "\"He can by faith behold Jehovah about him as a shield.\""],
       ],
+      today: [{ who: "Bob Utley", say: "He would use psalms like this to build up trust in God, and not as an attack on people who disagree with him.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   4: [
@@ -43,6 +45,7 @@ export default {
         ["spurgeon", "\"Let us give to God the mornings of our days and the morning of our lives.\""],
         ["rotherham", "\"The danger prompting the prayer was evidently most serious.\""],
       ],
+      today: [{ who: "Bob Utley", say: "This is a morning prayer. The writer planned his day around time with God and expected an answer.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   6: [
@@ -52,6 +55,7 @@ export default {
         ["spurgeon", "\"Is it not sweet to believe that our tears are understood even when words fail!\""],
         ["rotherham", "\"Somehow, the petitioner knows in a moment that he is heard.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Believers trust God and not how things look. They may still cry out and ask Him why.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   7: [
@@ -70,6 +74,7 @@ export default {
         ["spurgeon", "\"How often will children tell us of a God whom we have forgotten!\""],
         ["gill", "It shows the \"kindness of God to men, as well as his wisdom, power, truth\""],
       ],
+      today: [{ who: "Bob Utley", say: "He says he loves this psalm. He reads all of creation as a stage where God and people can meet.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   9: [
@@ -79,6 +84,7 @@ export default {
         ["spurgeon", "\"Between praising and praying he divided all his time.\""],
         ["moody", "\"The unforgetting God.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Hope rests on God's character, which doesn't change.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   10: [
@@ -88,6 +94,7 @@ export default {
         ["spurgeon", "\"We are never safe, save when the Lord is with us.\""],
         ["gill", "\"this prayer for the humble is a prayer of faith\""],
       ],
+      today: [{ who: "Bob Utley", say: "Faithful people in a hard world have always asked why God seems far away. The feeling is real, even when He is near.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   11: [
@@ -97,6 +104,7 @@ export default {
         ["spurgeon", "\"The God of the believer is never far from him\""],
         ["gill", "It will \"encourage the saints' trust and confidence in him\""],
       ],
+      today: [{ who: "Bob Utley", say: "When everything shakes, what a person has left is God Himself: He is real, and He is there.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   12: [
@@ -106,6 +114,7 @@ export default {
         ["spurgeon", "\"Nothing moves a father like the cries of his children\""],
         ["moody", "\"Double heart.\""],
       ],
+      today: [{ who: "Bob Utley", say: "People should listen carefully every day and ask which messages are true.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   13: [
@@ -115,6 +124,7 @@ export default {
         ["spurgeon", "\"Above all, can Jehovah's heart forget his own beloved child?\""],
         ["rotherham", "\"he is letting his heart ascend to the altitude of joy\""],
       ],
+      today: [{ who: "Bob Utley", say: "The writer is so sure God will help that he speaks as if it has already happened.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   14: [
@@ -133,6 +143,7 @@ export default {
         ["spurgeon", "\"God's house is a hive for workers, not a nest for drones.\""],
         ["moody", "\"in word, act, and thought\""],
       ],
+      today: [{ who: "Bob Utley", say: "Every line here is about how a godly person lives and treats other people.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   16: [
@@ -142,6 +153,7 @@ export default {
         ["spurgeon", "\"Faith gives us living joy, and bestows dying rest.\""],
         ["rotherham", "\"Jehovah is his portion and in his portion he delights\""],
       ],
+      today: [{ who: "Bob Utley", say: "The \"cup\" stands for what a person's life holds. This writer's cup is God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   17: [
@@ -151,6 +163,7 @@ export default {
         ["spurgeon", "\"Let the lion spring upon us, if Jehovah steps between we need no better defence.\""],
         ["moody", "\"Death, man's awakening.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The \"apple of the eye\" is a picture of tender care for someone very dear.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   18: [
@@ -159,6 +172,7 @@ export default {
       old: [
         ["spurgeon", "\"Surely in the Lord Jehovah alone can we find rest and refuge.\""],
       ],
+      today: [{ who: "Bob Utley", say: "This is nearly the same song as 2 Samuel 22. It ends by thanking God for who He is as well as what He did.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [25, 50], head: "God made me strong",
       text: "David says that he can run fast and jump over walls because of God. Everything good he did came from Him.",
@@ -190,6 +204,7 @@ export default {
       old: [
         ["spurgeon", "\"We may have our own will when our will is God's will.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God is pictured here as a high, strong fort where people are safe.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   21: [
@@ -199,6 +214,7 @@ export default {
         ["spurgeon", "\"Joy should always flow in the channel of praise.\""],
         ["rotherham", "\"Through the type, we catch glimpses of the Antitype.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The king's strength and joy come only from God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   22: [
@@ -208,6 +224,7 @@ export default {
         ["spurgeon", "\"We have followed him through the gloom, let us attend him in the returning light.\""],
         ["rotherham", "\"The Sufferer feels himself to be forsaken\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Jesus prayed this psalm's first words on the cross. Psalms can give us words when we hurt too much to find our own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }, { who: "Bob Utley", say: "He sees Jesus' death in this psalm, but he is careful not to push small details further than the New Testament does.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [22, 31], head: "The sad song turns happy",
       text: "God did hear him! He tells everyone, and people all over the world will praise God.",
@@ -225,6 +242,7 @@ export default {
         ["rotherham", "\"Still he is with me, my companion as well as my guide.\""],
         ["moody", "\"All God's children have two footmen, goodness and mercy\""],
       ],
+      today: [{ who: "Mark Copeland", say: "A dark valley is where sheep most need their shepherd, so this verse is for hard days in life as well as for funerals.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_02.htm" }],
     },
   ],
   24: [
@@ -234,6 +252,7 @@ export default {
         ["spurgeon", "\"Oh for a heart to sing his praises!\""],
         ["rotherham", "\"the God of grace, is at the same time the God of nature\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The second line says the first line again in new words. Hebrew poems rhyme ideas instead of sounds.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_02.htm" }],
     },
   ],
   25: [
@@ -243,6 +262,7 @@ export default {
         ["spurgeon", "\"If we make our will God's will, God will let us have our will.\""],
         ["moody", "\"The latter prayed to escape the punishment; the former, the cause of it.\""],
       ],
+      today: [{ who: "Bob Utley", say: "He is afraid of being put to shame, and in the middle of that fear he says he trusts God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   26: [
@@ -252,6 +272,7 @@ export default {
         ["spurgeon", "\"We were sad children if we did not love our Father's dwelling-place.\""],
         ["gill", "It \"encourages faith and hope\""],
       ],
+      today: [{ who: "Bob Utley", say: "The writer says he is innocent, but he also knows that only God is perfectly pure.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   27: [
@@ -268,6 +289,7 @@ export default {
         ["spurgeon", "\"If the Lord had meant to leave us, why did he begin with us?\""],
         ["rotherham", "\"his thoughts flow with ease\""],
       ],
+      today: [{ who: "Bob Utley", say: "To seek God's \"face\" means to want to be close to Him.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   28: [
@@ -287,6 +309,7 @@ export default {
         ["spurgeon", "\"If his voice be thus mighty, what must his hand be!\""],
         ["rotherham", "\"The thunder of the tempest is his voice.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The psalm is full of storm pictures. He points out that Jesus also had power over wind and waves.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   30: [
@@ -296,6 +319,7 @@ export default {
         ["spurgeon", "\"Let us never forget to pray, and let us never doubt the success of prayer.\""],
         ["gill", "\"it invigorates faith, encourages hope\""],
       ],
+      today: [{ who: "Bob Utley", say: "The point is in the contrast: anger for a moment, favor for a lifetime.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   31: [
@@ -305,6 +329,7 @@ export default {
         ["spurgeon", "\"When faith led David to his God, she set him singing at once.\""],
         ["gill", "God acts \"for the honour of his free grace and mercy\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Jesus prayed these words as He died. We can borrow words from the psalms for our own prayers too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }, { who: "Bob Utley", say: "The writer feels alone, but he believes that God hears him and will act.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [9, 24], head: "My days are Yours",
       text: "He is worn out, and even his friends stay away. He says that his whole life is in God's hands.",
@@ -322,6 +347,7 @@ export default {
         ["moody", "\"Seven steps to blessedness of forgiven sin\""],
         ["gill", "Faith is \"looking to Christ for pardon and righteousness\""],
       ],
+      today: [{ who: "Mark Copeland", say: "This psalm teaches how good it is to tell God what we did wrong and be forgiven.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }, { who: "Bob Utley", say: "God's eye on us is a picture of His personal care.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   33: [
@@ -330,6 +356,7 @@ export default {
       old: [
         ["spurgeon", "\"He deserves the best that we have.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Peace comes from trusting God's kind and steady character.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   34: [
@@ -340,6 +367,7 @@ export default {
         ["rotherham", "\"was given to devout meditation\""],
         ["moody", "\"Men must taste of God's grace here\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Peter used this psalm to teach Christians how to treat one another.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }],
     },
   ],
   35: [
@@ -349,6 +377,7 @@ export default {
         ["spurgeon", "\"A father will not long endure to see his child abused.\""],
         ["rotherham", "\"the enormous wrong they have done him is revolting\""],
       ],
+      today: [{ who: "Bob Utley", say: "A smooth road pictures a good life, and a dark, slippery one pictures trouble.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   36: [
@@ -358,6 +387,7 @@ export default {
         ["spurgeon", "\"When we can measure the heavens, then shall we bound the mercy of the Lord.\""],
         ["gill", "God \"showed mercy and favour to them, which encouraged them to trust in him\""],
       ],
+      today: [{ who: "Mark Copeland", say: "These lines show how to praise God in prayer: name His love, His faithfulness and His fairness.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }],
     },
   ],
   37: [
@@ -367,6 +397,7 @@ export default {
         ["spurgeon", "\"Patience has his good things last, and they last for ever.\""],
         ["gill", "People should \"trust in his grace and mercy\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Jesus drew on this psalm when He said that the gentle will inherit the earth.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }],
     },
     { v: [23, 40], head: "God holds your hand",
       text: "David is old now. If someone who loves God falls, God has hold of their hand.",
@@ -382,6 +413,7 @@ export default {
         ["spurgeon", "\"A man is near to the end of his trouble when he comes to an end with his sins.\""],
         ["gill", "It was \"a godly sorrow, a sorrow for sin\""],
       ],
+      today: [{ who: "Bob Utley", say: "The writer feels sick and hurt, and he still hopes in God's mercy.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   39: [
@@ -391,6 +423,7 @@ export default {
         ["spurgeon", "\"In his great perplexity his greatest fear was lest he should sin\""],
         ["rotherham", "\"He already knew the ordinary brevity of human life\""],
       ],
+      today: [{ who: "Bob Utley", say: "He chose to keep quiet. Then, by faith, he chose to trust, hope and wait.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   40: [
@@ -400,6 +433,7 @@ export default {
         ["spurgeon", "\"Impatience never lingered in his heart, much less escaped his lips.\""],
         ["moody", "\"Pit — rock — song\""],
       ],
+      today: [{ who: "Bob Utley", say: "The gift God wanted most was the writer himself.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [11, 17], head: "Please hurry",
       text: "There's new trouble. He is poor and needs help, but the Lord thinks about him.",
@@ -416,6 +450,7 @@ export default {
         ["spurgeon", "\"No physician like the Lord, no tonic like his promise, no wine like his love.\""],
         ["rotherham", "\"Before Jehovah, he lies in the dust crying for mercy.\""],
       ],
+      today: [{ who: "Bob Utley", say: "\"Amen\" is a way to say that something is true and can be trusted. Jesus often used it to begin an important saying.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   42: [
@@ -426,6 +461,7 @@ export default {
         ["rotherham", "\"To thirst for God as a living God, we must first know him to be such\""],
         ["moody", "\"Hope is like the sun, which, as we travel toward it, casts the shadows behind us.\""],
       ],
+      today: [{ who: "Bob Utley", say: "All day long people mock the writer, and he holds on to songs about God's mercy.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   43: [
@@ -435,6 +471,7 @@ export default {
         ["spurgeon", "\"One good word from God outweighs ten thousand railing speeches of men.\""],
         ["gill", "God \"was the strength of his heart, life and salvation\""],
       ],
+      today: [{ who: "Bob Utley", say: "People can know that God is their hope and safe place, even when the trouble around them hasn't stopped.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   44: [
@@ -444,6 +481,7 @@ export default {
         ["spurgeon", "\"Those who are true to God shall never find him false to them.\""],
         ["rotherham", "\"If his God failed him, no general could save him.\""],
       ],
+      today: [{ who: "Bob Utley", say: "People often prayed standing up, with their hands lifted and their eyes open.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   45: [
@@ -453,6 +491,7 @@ export default {
         ["spurgeon", "\"We should imitate him both in his love and hate\""],
         ["rotherham", "\"the King, with the Queen placed at his right hand\""],
       ],
+      today: [{ who: "Bob Utley", say: "The psalm is about a king of David's family, and the New Testament gives some of its words a fuller meaning.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   46: [
@@ -462,6 +501,7 @@ export default {
         ["spurgeon", "\"We are slow to meet him, but he is never tardy in helping us.\""],
         ["rotherham", "\"The God of the mighty sea is also the God of the springs\""],
       ],
+      today: [{ who: "Bob Utley", say: "This psalm was behind Martin Luther's hymn \"A Mighty Fortress Is Our God.\"", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   47: [
@@ -471,6 +511,7 @@ export default {
         ["spurgeon", "\"He never ceases to be good, let us never cease to be grateful.\""],
         ["rotherham", "\"Jehovah is their overlord\""],
       ],
+      today: [{ who: "Bob Utley", say: "The whole world is invited here to praise its Maker.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   48: [
@@ -480,6 +521,7 @@ export default {
         ["spurgeon", "\"Where God is most seen he is best loved.\""],
         ["rotherham", "\"after the shrieks of anguish comes the voice of praise\""],
       ],
+      today: [{ who: "Bob Utley", say: "The Bible keeps using a city as a picture of being near God, all the way into the New Testament.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   49: [
@@ -490,6 +532,7 @@ export default {
         ["rotherham", "\"the poet counsels others to be equally bold\""],
         ["moody", "\"God himself redeems the soul\""],
       ],
+      today: [{ who: "Bob Utley", say: "People who trust in money have to leave all of it behind.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   50: [
@@ -499,6 +542,7 @@ export default {
         ["spurgeon", "\"Even if God cared for these things, he could supply himself.\""],
         ["rotherham", "\"What he desires is men's gratitude\""],
       ],
+      today: [{ who: "Bob Utley", say: "In nearby lands people thought the gods ate their offerings. Israel's God says He isn't hungry.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [16, 23], head: "Saying it and doing it",
       text: "Some people talk about God's rules and then steal and lie. God says that He won't stay quiet about it.",
@@ -515,6 +559,7 @@ export default {
         ["rotherham", "\"His need is for a heart — mind, inner man — that is pure\""],
         ["gill", "\"it is love that sets mercy to work\""],
       ],
+      today: [{ who: "Mark Copeland", say: "This is a prayer to use when we need to tell God we are sorry.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }, { who: "Bob Utley", say: "Only God can make a heart clean, but the person has to come and ask.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   52: [
@@ -525,6 +570,7 @@ export default {
         ["rotherham", "\"He entered and told Saul, before he openly proclaimed it.\""],
         ["moody", "\"The righteous rooted in the house of God.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "David wrote this after a man named Doeg betrayed him. It shows how empty it is to brag about doing wrong.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }],
     },
   ],
   53: [
@@ -542,6 +588,7 @@ export default {
         ["spurgeon", "\"Praise is good in itself, good to us, and good to all around us.\""],
         ["rotherham", "\"As for these officious Ziphites, we know too little of them to say much.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The writer is under attack from people who should have been on his side. The psalm ends sure of God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   55: [
@@ -552,6 +599,7 @@ export default {
         ["rotherham", "\"Months of suffering and shame have wrought havoc on his personal condition.\""],
         ["moody", "\"We could not pick up the heavy ones and cast them.\""],
       ],
+      today: [{ who: "Bob Utley", say: "This psalm is about being hurt by a friend, and about praying through the nights that follow.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   56: [
@@ -562,6 +610,7 @@ export default {
         ["rotherham", "\"He takes up his harp\""],
         ["moody", "\"Fear should lead to faith.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The attacks keep coming, but he is sure that God is for him.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   57: [
@@ -571,6 +620,7 @@ export default {
         ["spurgeon", "\"When we are under the divine shadow, the passing over of trouble cannot harm us\""],
         ["rotherham", "\"He is not in a fighting mood\""],
       ],
+      today: [{ who: "Bob Utley", say: "God is pictured as a mother bird, and he can hide there until the trouble passes.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   58: [
@@ -580,6 +630,7 @@ export default {
         ["spurgeon", "\"He who starts early in the morning will go far before night.\""],
         ["rotherham", "\"The tempest will clear the air, and bring about health and peace.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Many readers are bothered by prayers like this one. He reads it as a cry for justice, and not for getting even.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   59: [
@@ -589,6 +640,7 @@ export default {
         ["spurgeon", "\"When Jehovah leads the way victory follows at his heels.\""],
         ["gill", "\"all the grace and mercy in the heart of God, in his Son\""],
       ],
+      today: [{ who: "Bob Utley", say: "The psalm ends by gathering up names for God: strength, stronghold and a God of kindness.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   60: [
@@ -597,6 +649,7 @@ export default {
       old: [
         ["spurgeon", "\"God with us is better than strong battalions\""],
       ],
+      today: [{ who: "Bob Utley", say: "No army can win without God's help.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   61: [
@@ -606,6 +659,7 @@ export default {
         ["spurgeon", "\"Our heavenly Father is not hardened against the cries of his own children.\""],
         ["rotherham", "\"He recalls past mercies, and the memory of them emboldens his present requests.\""],
       ],
+      today: [{ who: "Bob Utley", say: "He feels far from home. God is a rock, a tower, and wings to hide under.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   62: [
@@ -616,6 +670,7 @@ export default {
         ["moody", "\"most frequently the millions own the man\""],
         ["rotherham", "\"he learns that he has not a true friend left\""],
       ],
+      today: [{ who: "Bob Utley", say: "God is a safe place for one person, and for a whole people too.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   63: [
@@ -625,6 +680,7 @@ export default {
         ["spurgeon", "\"He had a feast in the night, and a song in the night.\""],
         ["rotherham", "\"God's kindness has been seen in his life\""],
       ],
+      today: [{ who: "Bob Utley", say: "He believes that right and truth will last in the end, because of who God is.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   64: [
@@ -634,6 +690,7 @@ export default {
         ["spurgeon", "\"However, in all cases, let us fly to the Lord for help.\""],
         ["rotherham", "\"until, by God, they are suddenly exploded\""],
       ],
+      today: [{ who: "Bob Utley", say: "The best part of prayer is the time spent with God. We can pray about anything that worries us.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   65: [
@@ -643,6 +700,7 @@ export default {
         ["spurgeon", "\"When the fair morning blushes with the rosy dawn we rejoice\""],
         ["gill", "God gives \"the riches of grace and glory\""],
       ],
+      today: [{ who: "Bob Utley", say: "God is the hope of people at the far ends of the earth. The door is open wide.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   66: [
@@ -653,6 +711,7 @@ export default {
         ["rotherham", "\"With high praise under my tongue\""],
         ["moody", "\"Come and see.\" Then \"Come and hear.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God's care for us from one moment to the next is the gift of life itself.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   67: [
@@ -662,6 +721,7 @@ export default {
         ["spurgeon", "\"We are blessed for the sake of others as well as ourselves.\""],
         ["rotherham", "\"His way is seen in his dealings with the nation of Israel\""],
       ],
+      today: [{ who: "Bob Utley", say: "This psalm is about God wanting every nation to know Him.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   68: [
@@ -670,6 +730,7 @@ export default {
       old: [
         ["spurgeon", "\"O happy day, when all believers shall be one around the ark of the Lord\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul used this verse when he wrote about Jesus going up to heaven.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_06.htm" }],
     },
     { v: [19, 35], head: "He carries us every day",
       text: "Singers, drummers and leaders from all the tribes walk in the parade together. God carries what is heavy for us, every day.",
@@ -685,6 +746,7 @@ export default {
         ["spurgeon", "\"Prayer is never out of season, it stands us in good stead in every evil day.\""],
         ["gill", "\"humble believers now see him by faith, crowned with glory and honour\""],
       ],
+      today: [{ who: "Bob Utley", say: "The New Testament uses this psalm and Psalm 22 to tell about Jesus on the cross.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [19, 36], head: "Nobody was sorry for me",
       text: "They gave him vinegar to drink. He is so angry that he asks God to punish them. Then he sings, because God listens to people who need Him.",
@@ -700,6 +762,7 @@ export default {
       old: [
         ["spurgeon", "\"our weakness is our strength\""],
       ],
+      today: [{ who: "Bob Utley", say: "The psalm turns things around: the harm his enemies planned comes back on them.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   71: [
@@ -709,6 +772,7 @@ export default {
         ["spurgeon", "\"The more intimate we are with the Lord, the firmer will our trust be.\""],
         ["moody", "\"Continual hope.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Faith wants the next generation to know God too.", url: "https://archive.org/details/Psalms1150" }, { who: "Mark Copeland", say: "This is a good prayer when we need to ask God for strength.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }],
     },
   ],
   72: [
@@ -718,6 +782,7 @@ export default {
         ["spurgeon", "\"A child's cry touches a father's heart, and our King is the Father of his people.\""],
         ["rotherham", "\"Not by doings of power, but by deeds of love\""],
       ],
+      today: [{ who: "Mark Copeland", say: "These words teach us to pray for God's glory to fill the whole earth.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }],
     },
   ],
   73: [
@@ -734,6 +799,7 @@ export default {
         ["spurgeon", "\"Our former mistakes are a blessing, when they drive us to this.\""],
         ["rotherham", "\"Perfect love to a perfect God gives the victory\""],
       ],
+      today: [{ who: "Bob Utley", say: "The writer nearly lost his faith. The turning point comes when he goes into the place of worship.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   74: [
@@ -743,6 +809,7 @@ export default {
         ["spurgeon", "\"Our faith as to the present is revived by glad memories of the past.\""],
         ["gill", "God \"gives both the light of grace and glory to his people\""],
       ],
+      today: [{ who: "Bob Utley", say: "With the temple in ruins, he looks back at the great things God has done and made.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   75: [
@@ -752,6 +819,7 @@ export default {
         ["spurgeon", "\"How calm is he, how quiet are his words, yet how divine the rebuke.\""],
         ["rotherham", "\"he has adjusted the pillars of the social structure\""],
       ],
+      today: [{ who: "Bob Utley", say: "The people didn't understand why life was so hard when God was in charge. This psalm says He will judge fairly.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   76: [
@@ -760,6 +828,7 @@ export default {
       old: [
         ["spurgeon", "\"He who saves his people is the same God who overthrew their enemies\""],
       ],
+      today: [{ who: "Bob Utley", say: "God protects His city, and He cares for the humble of the earth.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   77: [
@@ -770,6 +839,7 @@ export default {
         ["rotherham", "\"He can at least ask questions\""],
         ["gill", "It is there \"for the support and encouragement of faith\""],
       ],
+      today: [{ who: "Bob Utley", say: "He remembers better days, and today feels very different. He takes that struggle to God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   78: [
@@ -780,6 +850,7 @@ export default {
         ["rotherham", "\"sometimes his rising displeasure is checked\""],
         ["moody", "\"Manna to eat, not to analyze.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God gave His people food, and they still had trouble trusting Him for tomorrow.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [40, 72], head: "From Egypt to David",
       text: "They forgot the plagues, and they forgot the sea. God still brought them to their land. At last He took David away from his sheep to lead the people.",
@@ -796,6 +867,7 @@ export default {
         ["spurgeon", "\"A lamb shall live between the lion's jaws if the Lord wills it\""],
         ["gill", "\"only the grace and mercy of God can raise them up\""],
       ],
+      today: [{ who: "Bob Utley", say: "In the middle of the ruins, he can still picture a day when people will praise God again.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   80: [
@@ -805,6 +877,7 @@ export default {
         ["spurgeon", "\"Men can do little with their arm, but God can do all things with a glance.\""],
         ["gill", "Help \"must be effected by the grace of God\""],
       ],
+      today: [{ who: "Bob Utley", say: "The vine is a picture of God's people.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   81: [
@@ -814,6 +887,7 @@ export default {
         ["spurgeon", "\"They could never overthrow us if we did not first overthrow ourselves.\""],
         ["rotherham", "\"win back the wanderers by singing to them this song\""],
       ],
+      today: [{ who: "Bob Utley", say: "This looks back to the heavy work God's people did as slaves, and to how He gave them food and water in the desert.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   82: [
@@ -832,6 +906,7 @@ export default {
         ["spurgeon", "\"When God wills it, a brook can be as deadly as a sea.\""],
         ["moody", "\"In his quiver, ready for use.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The old stories remind the people that God helped them before, when enemies planned to take their land.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   84: [
@@ -842,6 +917,7 @@ export default {
         ["rotherham", "He \"spent a happy day in Jehovah's service\""],
         ["moody", "\"The soul of man depends on God to keep it in its true orbit\""],
       ],
+      today: [{ who: "Bob Utley", say: "He would rather stand at the edge of God's house than live in comfort with people who do wrong.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   85: [
@@ -852,6 +928,7 @@ export default {
         ["rotherham", "\"We seem to have reached a land of Beulah\""],
         ["gill", "\"peace with God is made by Christ the peacemaker\""],
       ],
+      today: [{ who: "Bob Utley", say: "God promises good for His people, and asks them not to turn back to foolish ways.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   86: [
@@ -862,6 +939,7 @@ export default {
         ["gill", "David wants \"a single and a sincere heart\""],
         ["moody", "\"let thy heart be 'without the words, rather than thy words without the heart\""],
       ],
+      today: [{ who: "Bob Utley", say: "A heart that isn't divided is one that belongs to God completely.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   87: [
@@ -871,6 +949,7 @@ export default {
         ["spurgeon", "\"they are each one precious in his sight\""],
         ["rotherham", "\"He is the Son of God as well as the Son of David\""],
       ],
+      today: [{ who: "Bob Utley", say: "People from other nations are written down here as if they were born in God's city.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   88: [
@@ -880,6 +959,7 @@ export default {
         ["spurgeon", "\"A true-born child of God may be known by his continuing to cry\""],
         ["rotherham", "\"He still clings to him\""],
       ],
+      today: [{ who: "Bob Utley", say: "He prays day and night and gets no answer yet. He feels cut off from his friends, and he keeps on praying.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   89: [
@@ -895,6 +975,7 @@ export default {
         ["spurgeon", "\"When his ways are beyond our judgment we will not be so foolish as to judge\""],
         ["gill", "\"he is highly exalted, made Lord and Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "The best guess is that this was written when a king of David's family was taken away to another land.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   90: [
@@ -905,6 +986,7 @@ export default {
         ["rotherham", "\"A sense of being at home with God\""],
         ["moody", "\"any good I can do, any help I can give, let me do it now\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Verses 1 and 2 are a good way to begin a prayer: first remember who God is.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }, { who: "Bob Utley", say: "The last part asks for as many glad years as there have been hard ones.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   91: [
@@ -915,6 +997,7 @@ export default {
         ["moody", "\"The feathers of God's wings are his tender mercies.\""],
         ["gill", "\"having the grace of love wrought in his heart by him\""],
       ],
+      today: [{ who: "Bob Utley", say: "These are wonderful promises of care. Satan quoted them to Jesus, and Jesus showed that they aren't for testing God.", url: "https://archive.org/details/Psalms1150" }, { who: "Mark Copeland", say: "The first line here matches the fourth, and the second matches the third. It's a pattern that Hebrew poets enjoyed.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_02.htm" }],
     },
   ],
   92: [
@@ -924,6 +1007,7 @@ export default {
         ["spurgeon", "\"He is a friend without fault, a helper without fail.\""],
         ["moody", "\"The righteous flourish for fruit.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God changes the people who follow Him, and they grow.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   93: [
@@ -933,6 +1017,7 @@ export default {
         ["spurgeon", "\"our faith is grounded upon the eternal truth of the Most High\""],
         ["gill", "God keeps His people \"by his power, through faith, unto salvation\""],
       ],
+      today: [{ who: "Bob Utley", say: "Trouble can look as if it's in charge, but it doesn't last. God is King.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   94: [
@@ -943,6 +1028,7 @@ export default {
         ["gill", "God \"teaches many lessons of faith, patience, humility\""],
         ["moody", "\"Grace withereth without adversity.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The courts should have been fair, and they weren't. God Himself is the safe place.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   95: [
@@ -952,6 +1038,7 @@ export default {
         ["spurgeon", "\"Steady faith is due to one who is so constantly kind.\""],
         ["gill", "Sing with \"grace in the heart, with psalms, hymns\""],
       ],
+      today: [{ who: "Bob Utley", say: "The people had seen God's wonders in the desert, so not trusting Him was all the more serious.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   96: [
@@ -961,6 +1048,7 @@ export default {
         ["spurgeon", "\"All the earth Jehovah made, and all the earth must sing to him.\""],
         ["gill", "We see His glory \"especially in the work of redemption\""],
       ],
+      today: [{ who: "Bob Utley", say: "Again and again this psalm says \"all the earth.\" The good news is for everyone.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   97: [
@@ -971,6 +1059,7 @@ export default {
         ["moody", "\"God's government is often mysterious, yet always righteous.\""],
         ["gill", "\"the glory of God in the face of Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "Faith sees now what everyone will see one day: God is King.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   98: [
@@ -980,6 +1069,7 @@ export default {
         ["spurgeon", "\"Do we sing enough unto the Lord?\""],
         ["gill", "\"This was done by him alone, by his right hand of power\""],
       ],
+      today: [{ who: "Bob Utley", say: "A \"new song\" is what people sing after God has rescued and forgiven them.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   99: [
@@ -989,6 +1079,7 @@ export default {
         ["spurgeon", "\"he has revealed his mind to us, let us then pour out our hearts before him\""],
         ["gill", "It is there \"to encourage the people of God, in all ages, to pray unto him\""],
       ],
+      today: [{ who: "Bob Utley", say: "Moses, Aaron and Samuel are remembered here for praying for other people.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   100: [
@@ -998,6 +1089,7 @@ export default {
         ["spurgeon", "\"Our happy God should be worshipped by a happy people\""],
         ["rotherham", "\"He made us, and His are we\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Read it slowly, as if you were singing it, and make its thanks your own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_04.htm" }],
     },
   ],
   101: [
@@ -1023,6 +1115,7 @@ export default {
         ["spurgeon", "\"We may lose our dearest earthly friends, but not our heavenly Friend.\""],
         ["rotherham", "\"Jehovah, meanwhile, is not indifferent\""],
       ],
+      today: [{ who: "Bob Utley", say: "The writer's love for Jerusalem reminds him of how people feel today at the Western Wall.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   103: [
@@ -1033,6 +1126,7 @@ export default {
         ["moody", "\"Fatherly pity — filial fear.\""],
         ["gill", "God gives \"spiritual joy and comfort\""],
       ],
+      today: [{ who: "Bob Utley", say: "God's love is pictured as a father's love for his children.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   104: [
@@ -1042,6 +1136,7 @@ export default {
         ["spurgeon", "\"When we magnify the Lord, let us do it heartily\""],
         ["rotherham", "\"light is the mantle in which he enwraps himself\""],
       ],
+      today: [{ who: "Bob Utley", say: "God looks after the animals too.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [19, 35], head: "Lions and whales",
       text: "Lions hunt at night, and people work in the daytime. The sea is full of big animals and little ones, and all of them wait for God to feed them.",
@@ -1059,6 +1154,7 @@ export default {
         ["rotherham", "\"A sense of the value of these historical psalms grows upon us\""],
         ["moody", "\"Wealthy and healthy.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God gave food for just one day at a time, so the people would learn to trust Him.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   106: [
@@ -1068,6 +1164,7 @@ export default {
         ["spurgeon", "\"Let us never be slow to return unto the Lord our praise\""],
         ["gill", "\"there is an abundance of grace in his heart\""],
       ],
+      today: [{ who: "Mark Copeland", say: "This is one of the history psalms. It goes back over God's dealings with His people.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_03.htm" }],
     },
   ],
   107: [
@@ -1078,6 +1175,7 @@ export default {
         ["rotherham", "\"In no case are we debarred from recognising his hand\""],
         ["moody", "\"Till the end of the creature is reached, men will not seek the Creator.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Israel's story here can be anyone's story: trouble, a cry for help, and a rescue.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [23, 43], head: "In a storm at sea",
       text: "Sailors were so scared that they shook. God made the storm quiet and brought them safely home.",
@@ -1093,6 +1191,7 @@ export default {
       old: [
         ["spurgeon", "\"When the help of man is vain, we shall not find it vain to seek the help of God.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Good plans and strong armies aren't enough. The people need God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   109: [
@@ -1102,6 +1201,7 @@ export default {
         ["spurgeon", "\"We leave it till our heavenly Father is pleased to give us further instruction.\""],
         ["rotherham", "\"he may well pray for rescue\""],
       ],
+      today: [{ who: "Bob Utley", say: "Some readers think the harsh words here are what his enemies were saying about him.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   110: [
@@ -1112,6 +1212,7 @@ export default {
         ["rotherham", "It is \"to be exalted to the right hand of Jehovah in heaven\""],
         ["gill", "It is \"expressive of the honour done to Christ\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Peter used this psalm to teach that Jesus rose and now rules with God.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_06.htm" }],
     },
   ],
   111: [
@@ -1121,6 +1222,7 @@ export default {
         ["spurgeon", "\"Even if others refuse, take care that ye have always a song for your God.\""],
         ["gill", "It speaks of \"the covenant of grace made with Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "Faith is something to believe, and it's also a way to live.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   112: [
@@ -1130,6 +1232,7 @@ export default {
         ["spurgeon", "\"He is not a rolling stone, but a pillar in the house of the Lord.\""],
         ["gill", "\"his heart is established in the exercise of grace\""],
       ],
+      today: [{ who: "Bob Utley", say: "How people treat the poor says a lot about how close they are to God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   113: [
@@ -1138,6 +1241,7 @@ export default {
       old: [
         ["spurgeon", "\"When no hand but his can help he interposes, and the work is done.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God is so high, and He still stoops down to care for people who have no power.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   114: [
@@ -1156,6 +1260,7 @@ export default {
         ["spurgeon", "\"How strange that a man should think that he can make a god!\""],
         ["gill", "God \"liberally supplies their wants, both in providence and grace\""],
       ],
+      today: [{ who: "Bob Utley", say: "People become like whatever they worship.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   116: [
@@ -1165,6 +1270,7 @@ export default {
         ["spurgeon", "\"When a man's prayers are answered, love is the natural result.\""],
         ["moody", "\"Freedom under Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "He was close to death and God saved him. Now he wants to serve God gladly.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   117: [
@@ -1189,6 +1295,7 @@ export default {
       old: [
         ["gill", "It is about \"his grace and lovingkindness displayed in Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "By Jesus' time, people sang this to welcome visitors coming to Jerusalem for Passover.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   119: [
@@ -1199,6 +1306,7 @@ export default {
         ["gill", "He obeys \"from love to God, in the faith and name of Christ\""],
         ["moody", "\"The best law for Bible study is perseverance, sticking-to.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "These verses are for young people who want to live a clean life: keep God's words in your heart.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }],
     },
     { v: [25, 48], head: "Help me understand",
       text: "He's tired and sad, and he asks God to teach him. Then he can talk about it, even to kings.",
@@ -1224,6 +1332,7 @@ export default {
         ["moody", "It is a light \"to walk by\""],
         ["gill", "God has \"the love and grace, the power and strength, the truth and faithfulness\""],
       ],
+      today: [{ who: "Bob Utley", say: "Believers don't understand everything God has said, but they trust Him.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [121, 144], head: "I love it more than gold",
       text: "He cries because people don't keep God's word. Even a child can learn from it.",
@@ -1245,6 +1354,7 @@ export default {
       old: [
         ["spurgeon", "\"Silence to man and prayer to God are the best cures for the evil of slander.\""],
       ],
+      today: [{ who: "Bob Utley", say: "When trouble squeezes in, faithful people pray, and God hears.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   121: [
@@ -1255,6 +1365,7 @@ export default {
         ["rotherham", "The first friend \"renews his assurances of Jehovah's help\""],
         ["moody", "\"day and night, in and out, forever\""],
       ],
+      today: [{ who: "Bob Utley", say: "Sun and moon, going out and coming in: the poet uses opposites to mean \"all the time.\"", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   122: [
@@ -1263,6 +1374,7 @@ export default {
       old: [
         ["spurgeon", "\"He may have been sad before, but this happy suggestion cheered him up\""],
       ],
+      today: [{ who: "Bob Utley", say: "He believes the New Testament opens Israel's promises to all people. Other teachers still see a special promise for Israel.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   123: [
@@ -1272,6 +1384,7 @@ export default {
         ["spurgeon", "\"If we cannot see God, at least we will look towards him.\""],
         ["rotherham", "It is a picture that is \"homely, beautiful and suggestive\""],
       ],
+      today: [{ who: "Bob Utley", say: "Life is often unfair. This psalm asks for patient prayer.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   124: [
@@ -1281,6 +1394,7 @@ export default {
         ["spurgeon", "\"When we worship the Creator let us increase our trust in our Comforter.\""],
         ["gill", "They got free \"through the power of divine grace\""],
       ],
+      today: [{ who: "Bob Utley", say: "The psalm was probably sung out loud together, to celebrate a rescue.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   125: [
@@ -1290,6 +1404,7 @@ export default {
         ["spurgeon", "\"He who has peace with God may enjoy peace concerning all things.\""],
         ["moody", "\"the Lord encircles his people like a mountain\""],
       ],
+      today: [{ who: "Bob Utley", say: "The way people live shows whether they trust God.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   126: [
@@ -1299,6 +1414,7 @@ export default {
         ["spurgeon", "\"when he fills us with grace we are filled with gratitude\""],
         ["gill", "They \"could scarcely believe it for joy\""],
       ],
+      today: [{ who: "Bob Utley", say: "The dry streams filling with water picture a big harvest and a fresh start.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   127: [
@@ -1308,6 +1424,7 @@ export default {
         ["spurgeon", "\"He gives children, not as a penalty nor as a burden, but as a favour.\""],
         ["rotherham", "\"Therefore, trust thou in Him — and rest.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The gate of a town was where people met, did business and settled arguments.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   128: [
@@ -1317,6 +1434,7 @@ export default {
         ["spurgeon", "\"God's ways will be our ways if we have a sincere reverence for him\""],
         ["rotherham", "\"On such homes, worshippers implore benedictions from Jehovah\""],
       ],
+      today: [{ who: "Bob Utley", say: "To see your children's children is a picture of long, quiet, peaceful years.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   129: [
@@ -1335,6 +1453,7 @@ export default {
         ["spurgeon", "\"None fear the Lord like those who have experienced his forgiving love.\""],
         ["rotherham", "\"He has experience — he has faith — he has inspiration.\""],
       ],
+      today: [{ who: "Bob Utley", say: "People who trust God choose to wait and hope, even when their feelings are shouting at them to do something else.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   131: [
@@ -1344,6 +1463,7 @@ export default {
         ["spurgeon", "\"Lord, make us lowly, keep us lowly, fix us for ever in lowliness.\""],
         ["rotherham", "\"He had had to smooth and soothe his ruffled soul\""],
       ],
+      today: [{ who: "Bob Utley", say: "A quiet, humble heart is pictured here as a small child.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   132: [
@@ -1361,6 +1481,7 @@ export default {
       old: [
         ["spurgeon", "\"Where love reigns God reigns.\""],
       ],
+      today: [{ who: "Bob Utley", say: "The dew on Mount Hermon was very heavy, so it came to mean \"plenty.\"", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   134: [
@@ -1370,6 +1491,7 @@ export default {
         ["spurgeon", "\"Let us then bless the Lord ourselves.\""],
         ["gill", "It was \"given to encourage faith in him\""],
       ],
+      today: [{ who: "Bob Utley", say: "These are the workers who served in the temple at night.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   135: [
@@ -1378,6 +1500,7 @@ export default {
       old: [
         ["spurgeon", "\"He is so good that all good is found in him, flows from him\""],
       ],
+      today: [{ who: "Bob Utley", say: "People who make idols and worship them end up like them.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   136: [
@@ -1387,6 +1510,7 @@ export default {
         ["spurgeon", "\"We thank our parents, let us praise our heavenly Father\""],
         ["gill", "\"he is ever mindful of his covenant of grace and mercy\""],
       ],
+      today: [{ who: "Bob Utley", say: "The psalm thanks God for what He did for Israel, and for feeding everything that lives.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   137: [
@@ -1396,6 +1520,7 @@ export default {
         ["spurgeon", "\"Better be dumb than be forced to please an enemy with forced song.\""],
         ["rotherham", "\"not wailings by the water-side, was the kind of song requested\""],
       ],
+      today: [{ who: "Bob Utley", say: "These singers must have wondered if God would ever love them again.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [7, 9], head: "Words that are hard to read",
       text: "The last lines are full of pain and anger, because awful things were done to their own children. The Bible lets us hear it. It doesn't tell us to do it, and Jesus teaches us to love our enemies.",
@@ -1409,6 +1534,7 @@ export default {
         ["spurgeon", "\"When God revives us, trouble will never harm us.\""],
         ["moody", "\"Pride never prepares a man for Paradise\""],
       ],
+      today: [{ who: "Bob Utley", say: "\"The work of Your hands\" means the people God has made.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   139: [
@@ -1418,6 +1544,7 @@ export default {
         ["spurgeon", "\"He is intimately at home with us.\""],
         ["rotherham", "\"We are not going too far when we individualise\""],
       ],
+      today: [{ who: "Bob Utley", say: "High and low, dark and light: the psalm uses opposites to say that God is everywhere and knows everything.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [13, 24], head: "God made me",
       text: "God put each of us together before we were born. He thinks about us more times than there are grains of sand. David asks God to look inside him and lead him.",
@@ -1433,6 +1560,7 @@ export default {
       old: [
         ["spurgeon", "\"because he is our God he will hear us\""],
       ],
+      today: [{ who: "Bob Utley", say: "This is a prayer for fairness for people who have been hurt by liars and bullies.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   141: [
@@ -1442,6 +1570,7 @@ export default {
         ["spurgeon", "\"My friend must love me well if he will tell me of my faults\""],
         ["rotherham", "\"Like Daniel, at a later time, David feels that he must needs be circumspect even in his prayers\""],
       ],
+      today: [{ who: "Bob Utley", say: "Being corrected by a good person is a gift.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   142: [
@@ -1450,6 +1579,7 @@ export default {
       old: [
         ["spurgeon", "\"How pleased were his enemies to see the friend of God without a friend!\""],
       ],
+      today: [{ who: "Bob Utley", say: "Why hard things happen is often a mystery. God still knows the way we are walking.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   143: [
@@ -1460,6 +1590,7 @@ export default {
         ["rotherham", "\"At times his courage forsakes him\""],
         ["moody", "\"Full of prayers\""],
       ],
+      today: [{ who: "Bob Utley", say: "Remembering what God has done gives hope for today.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   144: [
@@ -1469,6 +1600,7 @@ export default {
         ["spurgeon", "\"he never fails us, and we feel boundless confidence in him\""],
         ["gill", "David \"depended on him for all supplies of grace and strength\""],
       ],
+      today: [{ who: "Mark Copeland", say: "It's all right to pray for things we need, like healthy families and full barns.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_05.htm" }],
     },
   ],
   145: [
@@ -1479,6 +1611,7 @@ export default {
         ["rotherham", "\"Jehovah is righteous as well as kind.\""],
         ["moody", "\"Lifting up.\" Then \"Looking up.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Parents and grandparents pass on their faith by telling children what God has done.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   146: [
@@ -1488,6 +1621,7 @@ export default {
         ["spurgeon", "\"He who made the eye can open it, and when he does so it is to his glory.\""],
         ["gill", "\"There is help in Christ\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The last five psalms all begin and end with \"Praise the LORD!\"", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_04.htm" }, { who: "Bob Utley", say: "The psalm lists what God does with His power: He helps the hungry, the blind and the stranger.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   147: [
@@ -1497,6 +1631,7 @@ export default {
         ["spurgeon", "\"All that he does is gracious, every movement of his hand is goodness\""],
         ["gill", "God's heart is \"full of love, pity\""],
       ],
+      today: [{ who: "Bob Utley", say: "God is kind, and He feeds even the young ravens.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   148: [
@@ -1506,6 +1641,7 @@ export default {
         ["spurgeon", "\"Old men should by their experience teach children to praise\""],
         ["rotherham", "\"As we voice their joys, they share our sorrows.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Everyone is called to praise: kings and children, young and old.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   149: [
@@ -1515,6 +1651,7 @@ export default {
         ["spurgeon", "\"If our joy be pleasing to him let us make it full.\""],
         ["rotherham", "\"Nevertheless, we can learn much from it.\""],
       ],
+      today: [{ who: "Bob Utley", say: "God's \"godly ones\" aren't perfect. They trust Him, and they come back when they do wrong.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   150: [

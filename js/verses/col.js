@@ -20,6 +20,7 @@ export default {
         ["gill", "\"He is before them in existence, as he must needs be, since they are all made by him.\""],
         ["johnson", "\"He came in order to reveal the Father in his own person.\""],
       ],
+      today: [{ who: "Wilbur Fields", say: "This letter keeps its eyes on Christ from start to finish. These verses list many reasons why He comes first in everything.", url: "https://archive.org/details/BibleStudyTextbookSeriesPhilippiansColossiansPhilemon" }],
     },
     { v: [21, 23], head: "You used to be far away",
       text: "God has made us His friends through the death of Jesus. So stay steady, and hold on to the hope you heard about.",
@@ -63,6 +64,7 @@ export default {
       old: [
         ["johnson", "\"The risen Christ ascended; let your aspirations ascend also.\""],
       ],
+      today: [{ who: "Wilbur Fields", say: "Setting our minds on things above isn't meant to be a cold duty. It may take some practice at first, but love is what keeps it going.", url: "https://archive.org/details/BibleStudyTextbookSeriesPhilippiansColossiansPhilemon" }],
     },
     { v: [5, 11], head: "Let the old things go",
       text: "Greed, anger, lying and hurtful talk belong to the old life. In the new one, it doesn't matter where you come from. Christ is in all of us. Background tells who the Scythians were.",

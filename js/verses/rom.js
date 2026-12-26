@@ -240,7 +240,9 @@ export default {
         ["ironside", "\"Peace with God is now the abiding state into which every believer enters.\""],
         ["mcgarvey", "\"God no longer regards us as enemies.\""],
         ["johnson", "Christ is our way in, and \"a living faith in him\" is how we come."],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "Being made right with God brings a whole list of gifts: peace, a place to stand in grace, hope even in hard times, and God's love shown at the cross.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_05.htm" }],
+    },
     { v: [3, 5], head: "Hope that grows in hard times", text: "Paul does not say that pain is good. He says God does not waste it. Trouble teaches us to keep going, that builds a tested character, and that grows into hope. This is not wishful thinking, because God's love has already been poured into our hearts.",
       old: [
         ["mcgarvey", "Trouble can teach a steadiness \"which endures without flinching.\""],
@@ -317,7 +319,9 @@ export default {
       },
       old: [
         ["wesley", "He says Paul is \"alluding to the ancient manner of baptizing by immersion.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "Paul points back to baptism as the turning point. A person shares in Christ's death and burial, then rises to walk in a new life, so grace is never an excuse to keep sinning.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_06.htm" }],
+    },
     { v: [6, 7], head: "The old self", text: "\"Our old self\" is the person we were without Christ. Paul says that person was nailed to the cross with Him, so sin is no longer the boss. We may still hear its voice, but we do not have to do what it says.",
       old: [
         ["spurgeon", "If you have fallen, \"turn thee to Jesus anew; He has not forgotten His love to thee.\""],
@@ -402,7 +406,9 @@ export default {
         ["ironside", "\"He alone is the Deliverer from Sin's power, as well as the Saviour from the penalty of guilt.\""],
         ["johnson", "\"Through him the deliverance comes.\""],
         ["mcgarvey", "God \"provides for the change of man's nature.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "Paul pictures someone who wants to do right and keeps losing the fight. The cry for help has an answer, and chapter 8 will explain how God gives it through Jesus.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_07.htm" }],
+    },
   ],
   8: [
     { v: [1, 1], head: "No condemnation", text: "\"Condemnation\" is a courtroom word: the sentence that follows a guilty verdict. Chapter 7 ended with a cry for rescue (7:24). \"Therefore\" brings the answer. For those who are \"in Christ Jesus,\" joined to Him, no sentence is left to carry out. Some Bibles, such as the King James, add a line here about walking by the Spirit. The oldest copies have that line only in verse 4.",
@@ -633,7 +639,9 @@ export default {
       old: [
         ["johnson", "\"The children of God are not the children of the flesh,\" but \"the children of the promise.\""],
         ["ironside", "It was God's purpose that through Jacob \"the promised Seed, our Lord Jesus Christ, should come into the world.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "God had not broken His promises to Israel. Paul explains that belonging to God's people was never only a matter of family descent.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_09.htm" }],
+    },
     { v: [14, 18], head: "Mercy is a gift", text: "Is that fair? Paul goes to Exodus 33. Israel had just worshiped a golden calf, and God chose to show mercy. No one there had earned it. Then he turns to Pharaoh. In Exodus, Pharaoh hardened his own heart again and again, and the story also says that God hardened it.",
       sides: {
         replaces: true,
@@ -698,7 +706,9 @@ export default {
         ["johnson", "\"To openly confess Christ in those days of persecution was a trial of faith of the severest kind.\""],
         ["gill", "He speaks of a \"sincere, and hearty confession\" that Christ is the Lord \"whom he desires to serve, and to be saved by.\""],
         ["ironside", "These words have brought \"assurance to thousands of precious souls.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "God does not ask for some impossible feat, like climbing up to heaven. What He offers rests on faith in Christ, and it is open to everyone.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_10.htm" }],
+    },
     { v: [11, 13], head: "Everyone who calls", text: "This is one of the widest promises in the Bible. The same Lord is Lord of all, and He is generous to everyone who calls on Him. Paul is quoting Isaiah 28:16 and Joel 2:32.",
       old: [
         ["ironside", "\"'Whosoever' includes the whole world.\""],
@@ -733,7 +743,9 @@ export default {
       old: [
         ["ironside", "Jew and Gentile, \"believing together,\" share the richness of the same tree."],
         ["mcgarvey", "\"In a sense it is one continuous tree.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "Paul warns the grafted branches not to be proud. They stand by faith, and those who were broken off can be grafted back in.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_11.htm" }],
+    },
     { v: [25, 32], head: "All Israel will be saved", text: "Paul calls this a \"mystery,\" something God had kept hidden and now shows. God's gifts and His calling do not get taken back. He loves the Jewish people still. In the end Paul sees mercy reaching out to everyone.",
       sides: {
         replaces: true,
@@ -762,7 +774,9 @@ export default {
         ["johnson", "Paul asks it \"in the name of that mercy\" they had already found."],
         ["ironside", "As we fill our minds with Christ, \"we become like Him who has won our hearts.\""],
         ["spurgeon", "Small things matter: \"Little thorns make great blisters.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "After eleven chapters about what God has done, Paul asks for a response: a whole life offered to God and a mind that is being made new.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_12.htm" }],
+    },
     { v: [3, 8], head: "One body, many gifts", text: "Think honestly about yourself, Paul says, not too highly. A body needs hands and feet and eyes, and no part can do everything. Some people teach. Some give. Some cheer others on. Some are good at being kind to people who hurt. Whatever God gave you, use it.",
       old: [
         ["ironside", "\"Believers, though many, together constitute one Body in Christ.\""],
@@ -803,7 +817,9 @@ export default {
         ["johnson", "\"God requires nothing which is not comprehended in this word.\""],
         ["ironside", "We are \"to let love flow out freely to all.\""],
         ["mcgarvey", "Love is a debt we must be \"ever paying, and yet ever owing.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "The one debt a Christian never finishes paying is love. Where love is really shown, what the Law asked for is being done.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_13.htm" }],
+    },
     { v: [11, 14], head: "Time to wake up", text: "Paul pictures the hour just before sunrise. The night is nearly over, so it is time to get up and get dressed for the day. What do we put on? The Lord Jesus. Around AD 386, a young man named Augustine read these very lines in a garden, and they changed his life.",
       old: [
         ["ironside", "Augustine saw that \"the power for victory was not in himself.\""],
@@ -832,7 +848,9 @@ export default {
       old: [
         ["johnson", "\"It is kinder to give up the meat than to risk his destruction.\""],
         ["ironside", "Someone who is free should \"not flaunt that liberty before the weak.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "People with strong opinions should not look down on others, and people with tender consciences should not judge. Peace and building each other up matter more than getting our own way.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_14.htm" }],
+    },
     { v: [19, 23], head: "Build each other up", text: "Look for what makes peace and helps others grow. And do not push anyone to go against their conscience, or go against your own. If you are not sure something is right, it is wise to wait.",
       old: [
         ["johnson", "\"Deny yourself rather than offend a brother.\""],
@@ -845,7 +863,9 @@ export default {
         ["johnson", "Paul does not pray \"that they may be of the same opinion, but that there be harmony of feeling.\""],
         ["mcgarvey", "\"Beautiful picture!\" The whole church is like \"a harmonious choir.\""],
         ["gill", "The Old Testament was written \"to instruct in the knowledge of Christ.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "The strong are called to carry the weak, not to please themselves. Christ is the pattern, because He welcomed both Jews and Gentiles.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_15.htm" }],
+    },
     { v: [7, 13], head: "As Christ welcomed you", text: "This is what the whole letter has been moving toward: Jews and Gentiles praising God side by side. Paul shows it in every part of the Hebrew Bible, the Law, the Prophets and the Psalms. Then he prays one of the loveliest blessings in the Bible, asking the God of hope to fill them with joy and peace.",
       old: [
         ["ironside", "If Christ could take us in, \"surely we can be cordial and Christ-like in our fellowship one with another.\""],
@@ -879,7 +899,9 @@ export default {
         ["ironside", "\"We feel we are drawn very close to these early believers.\""],
         ["johnson", "Many could be \"cultured\" slaves of great Roman houses. \"Thousands of the early Christians were gathered from these.\""],
         ["mcgarvey", "In Rufus's home Paul \"had received motherly care.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Copeland", say: "These greetings show how many ordinary people helped the first churches grow. Priscilla and Aquila are a good example, because they opened their home and worked beside Paul.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_16.htm" }],
+    },
     { v: [17, 20], head: "Watch out for people who divide", text: "After so many warm greetings comes one warning. Some people use smooth words to split a church and get what they want. Paul says to keep away from that, and to be wise about what is good. He promises that the God of peace will win, with an echo of the first promise in Genesis 3:15.",
       old: [
         ["ironside", "He adds a caution of his own: \"Let us be exceedingly careful how we charge true servants of Christ\" with this."],

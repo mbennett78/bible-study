@@ -33,6 +33,7 @@ export default {
         ["spurgeon", "He remembered when he first loved Jesus: \"It was spring time in the soul\""],
         ["moody", "\"not he that sets out, but he that holds out\""],
       ],
+      today: [{ who: "Mark Copeland", say: "This church stood firm for the truth, but it had let its first love go. Each letter ends by calling everyone to listen, so all seven are for us too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_02.htm" }],
     },
     { v: [8, 11], head: "Smyrna: be faithful",
       text: "These Christians were poor and in danger, and Jesus has nothing bad to say to them. Background tells about a brave man from this church.",
@@ -58,6 +59,7 @@ export default {
       old: [
         ["johnson", "\"The open door means great opportunities\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The church in Philadelphia had little strength, but it kept Jesus' word. He set in front of them a door that no one could shut.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_03.htm" }],
     },
     { v: [14, 22], head: "Laodicea: a knock at the door",
       text: "This rich church thought it didn't need anything. Jesus stands at the door and knocks, because He loves them.",
@@ -84,6 +86,7 @@ export default {
         ["moody", "Heaven will keep \"the sweet recollection of its forgiveness\""],
         ["johnson", "\"He only, to whom all power in heaven and earth has been given, can control the events of earth.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Chapter 4 says that God is on His throne. Chapter 5 adds that the Lamb is worthy. John hears about a lion, then turns and sees a Lamb.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_05.htm" }],
     },
     { v: [8, 14], head: "Everyone sings",
       text: "People from every nation are there, and all of creation joins in.",
@@ -119,6 +122,7 @@ export default {
         ["gill", "\"they were brought through them, and out of them, by the grace and power of God\""],
         ["johnson", "\"God and the Lamb shall bestow upon them every blessing and remove every sorrow.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Chapter 6 ended by asking who can stand. These two visions may be the answer: God knows His people, and a crowd from every nation stands before Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_07.htm" }],
     },
   ],
   8: [
@@ -222,6 +226,7 @@ export default {
       old: [
         ["johnson", "\"Not all the dead, but those dead who die in the Lord.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "After the frightening beasts of chapter 13, these scenes seem meant to comfort believers and help them stay faithful.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_14.htm" }],
     },
     { v: [14, 20], head: "Harvest time",
       text: "Harvest is a picture of the day when God sorts out right from wrong.",
@@ -313,6 +318,7 @@ export default {
       old: [
         ["moody", "\"The devil entered at the beginning of the Bible, and is now cast out.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "He reads the thousand years as a picture of a long time, with those who died for their faith reigning with Christ in heaven. Other teachers read it differently.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_20.htm" }],
     },
     { v: [11, 15], head: "The books are opened",
       text: "Everyone stands in front of God, and He is fair to each person. Those who belong to Jesus have their names in the book of life.",
@@ -328,6 +334,7 @@ export default {
         ["johnson", "\"The new Jerusalem will be painless, tearless, deathless, because it will be a sinless city.\""],
         ["gill", "\"nor will they die a natural death any more\""],
       ],
+      today: [{ who: "Mark Copeland", say: "New heavens and a new earth are described in a way that gives hope. The best part is that God lives with His people and comforts them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_21.htm" }],
     },
     { v: [9, 27], head: "A shining city",
       text: "The city is huge and beautiful, and the gates are never shut. It has gates on every side.",
@@ -346,6 +353,7 @@ export default {
         ["gill", "The people there \"will always do the will of God\""],
         ["johnson", "\"Even the leaves are for the healing of the nations.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The river and the tree of life show that God provides for His people. Best of all, they will see His face.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_22.htm" }],
     },
     { v: [6, 21], head: "Come",
       text: "Jesus says that He is coming soon. Anyone who is thirsty is invited, and it's free.",

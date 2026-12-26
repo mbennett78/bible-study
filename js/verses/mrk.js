@@ -34,6 +34,7 @@ export default {
         ["fourfold", "\"Jesus being in all things like men,\" except without sin, \"must have found prayer a real necessity.\""],
         ["gill", "He got up early \"notwithstanding the fatigue of the former day.\""],
       ],
+      today: [{ who: "David Guzik", say: "A busy day is a reason to pray, not a reason to skip it. Jesus shows us that by getting up early to be alone with His Father.", url: "https://enduringword.com/bible-commentary/mark-1/" }],
     },
     { v: [40, 45], head: "I am willing",
       text: "A man with leprosy says, \"If You are willing, You can make me clean.\" He is sure of Jesus' power and not of His kindness. Jesus is moved, touches him, and answers the real question: \"I am willing.\"",
@@ -49,6 +50,7 @@ export default {
         ["moody", "\"Four men thought it worth while to bring one man to Christ.\""],
         ["fourfold", "To these friends \"it seemed a case of now or never.\""],
       ],
+      today: [{ who: "David Guzik", say: "Everyone could see that the man couldn't walk. Jesus also saw what he needed most, and gave him that first.", url: "https://enduringword.com/bible-commentary/mark-2/" }],
     },
     { v: [6, 12], head: "Which is easier?",
       text: "Only God can forgive sins, the teachers think, and they are right. Jesus knows what they are thinking. He heals the man so that everyone can see what they can't see: He has the right to forgive.",
@@ -78,6 +80,7 @@ export default {
         ["fourfold", "\"Righteous anger rises from the love of God and man.\""],
         ["moody", "\"Stand forth\" is a confession of need, and \"stretch forth\" is a confession of faith."],
       ],
+      today: [{ who: "David Guzik", say: "Jesus asked the man to do the one thing he couldn't do, and then gave him the power to do it.", url: "https://enduringword.com/bible-commentary/mark-3/" }],
     },
     { v: [7, 12], head: "A boat standing by",
       text: "People come from every direction, some of them from places outside Israel. The crowd is so large that Jesus keeps a boat ready so He won't be crushed.",
@@ -142,6 +145,7 @@ export default {
         ["gill", "\"Faith they had, but it was very small.\""],
         ["fourfold", "\"They had some faith, else they would not have appealed to Jesus.\""],
       ],
+      today: [{ who: "David Guzik", say: "The wind and waves didn't trouble Jesus. What troubled Him was that His friends found it so hard to trust Him.", url: "https://enduringword.com/bible-commentary/mark-4/" }],
     },
   ],
   5: [
@@ -162,6 +166,7 @@ export default {
       old: [
         ["moody", "He calls it \"a short prayer, and to the point.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Jairus was an important man, but he didn't bargain or make excuses. He simply begged for his little girl, and Jesus honored his honest heart.", url: "https://maxlucado.com/listen/desperate-dads/" }],
     },
     { v: [25, 34], head: "Who touched Me?",
       text: "For twelve years she had spent all she had on doctors and only got worse. She hopes to touch His cloak and slip away. Jesus stops, not to shame her, but so that everyone knows she is well. He calls her \"Daughter.\"",
@@ -174,6 +179,7 @@ export default {
       old: [
         ["johnson", "Talitha cumi are \"words from Aramaic, the common language of the people.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Terrible news had just come, and Jesus asked Jairus to keep believing. Heaven sees it when we trust.", url: "https://maxlucado.com/listen/seeing-the-unseen/" }],
     },
   ],
   6: [
@@ -211,6 +217,7 @@ export default {
       old: [
         ["moody", "\"Christ uses us and our resources.\""],
       ],
+      today: [{ who: "David Guzik", say: "Jesus gave more than enough for everyone, and still He had the leftovers picked up. He is generous, and He isn't wasteful.", url: "https://enduringword.com/bible-commentary/mark-6/" }],
     },
     { v: [45, 52], head: "He saw them straining",
       text: "Jesus is praying on the hill, and He sees them fighting the wind. He comes to them across the water. They think He is a ghost, and He says, \"Take courage; it is I, do not be afraid.\"",
@@ -241,6 +248,7 @@ export default {
       old: [
         ["moody", "She \"did what the lawyers and scribes could not do\" in talking with Jesus."],
       ],
+      today: [{ who: "David Guzik", say: "This mother made her daughter's need her own. She is a picture of what it means to pray for someone else.", url: "https://enduringword.com/bible-commentary/mark-7/" }],
     },
     { v: [31, 37], head: "Be opened",
       text: "Jesus takes a deaf man away from the noisy crowd. He touches his ears and his tongue so the man can understand what is about to happen. Then He sighs, looks up, and says one word: \"Ephphatha.\"",
@@ -254,6 +262,7 @@ export default {
     { v: [1, 10], head: "Bread for four thousand",
       text: "This time the crowd has been with Him three days, probably in an area where many weren't Jewish. He worries about them fainting on the way home. Seven loaves are enough.",
       old: [],
+      today: [{ who: "David Guzik", say: "This time Jesus asked the disciples to give up their own food. They handed Him the little they had, and He fed the crowd with it.", url: "https://enduringword.com/bible-commentary/mark-8/" }],
     },
     { v: [11, 21], head: "Do you not yet understand?",
       text: "The Pharisees want a sign, and Jesus sighs deeply. In the boat His friends are fretting that they have only one loaf. He reminds them of the baskets left over. We can forget very quickly too.",
@@ -300,6 +309,7 @@ export default {
         ["fourfold", "\"He confessed his faith,\" and \"therefore asked for more faith.\""],
         ["gill", "He speaks of the father \"grieved at the present weakness of his faith.\""],
       ],
+      today: [{ who: "David Guzik", say: "Asking for help with our doubts is already a kind of faith. Only someone who believes a little would think to ask Jesus.", url: "https://enduringword.com/bible-commentary/mark-9/" }],
     },
     { v: [30, 37], head: "The greatest and the least",
       text: "Jesus is talking about His death, and His friends are arguing about which of them is most important. He sits down, puts His arms around a child, and says that to welcome a little one is to welcome Him.",
@@ -329,6 +339,7 @@ export default {
         ["fourfold", "God's kingdom is for \"such as are childlike in their nature.\""],
         ["gill", "The disciples \"ought first, to have known their master's will.\""],
       ],
+      today: [{ who: "David Guzik", say: "Children loved being near Jesus, and He loved having them there. That tells us a lot about what He is like.", url: "https://enduringword.com/bible-commentary/mark-10/" }],
     },
     { v: [17, 22], head: "Jesus loved him",
       text: "A rich man runs up and kneels. Only Mark tells us that Jesus looked at him \"and loved him.\" The hard thing Jesus asked came from love. The man had many things, or they had him.",
@@ -429,6 +440,7 @@ export default {
       old: [
         ["fourfold", "\"This is the third time Jesus has given this promise.\""],
       ],
+      today: [{ who: "David Guzik", say: "Jesus didn't promise an easy road. He did promise that when His friends were put on the spot, the Holy Spirit would give them words.", url: "https://enduringword.com/bible-commentary/mark-13/" }],
     },
     { v: [14, 23], head: "Get away quickly",
       text: "In that day people should leave the city without going back for a coat. Jesus thinks of pregnant women and nursing mothers, and of how hard it would be in winter. Background tells about those who did leave.",
@@ -460,6 +472,7 @@ export default {
         ["fourfold", "She wanted \"to cheer me with the evidence of love and gratitude,\" as it pictures Jesus saying."],
         ["moody", "\"It is God's way, to magnify any good point He sees in us.\""],
       ],
+      today: [{ who: "David Guzik", say: "It is easy to find fault with someone who shows more love than we do. Jesus called what this woman did beautiful.", url: "https://enduringword.com/bible-commentary/mark-14/" }],
     },
     { v: [10, 11], head: "Judas goes to them",
       text: "Right next to her gift Mark puts Judas, who goes to see what he can get. One gave all she could for Jesus, and the other sold Him.",
@@ -484,6 +497,7 @@ export default {
       old: [
         ["gill", "He hears in it Jesus' \"strong confidence in God, as his Father, amidst his distress.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Jesus faced His deepest fear by praying. He told the truth, He kept it simple, and He asked His friends to pray too. We can do the same.", url: "https://maxlucado.com/listen/your-worst-fears/" }],
     },
     { v: [43, 52], head: "Everyone left Him",
       text: "Judas comes with a crowd and a kiss. In the confusion a young man runs off without his clothes. Many have wondered if that was Mark himself. Background tells more.",
@@ -514,6 +528,7 @@ export default {
       old: [
         ["moody", "He says the cross of Christ is a burden \"as wings to a bird or sails to a ship.\""],
       ],
+      today: [{ who: "David Guzik", say: "Simon didn't choose to carry the cross that day. Sometimes a thing we are made to do turns out to be a blessing.", url: "https://enduringword.com/bible-commentary/mark-15/" }],
     },
     { v: [33, 39], head: "Truly this man was the Son of God",
       text: "At noon it goes dark. Jesus cries out the first words of Psalm 22, and then He dies. The temple curtain tears from top to bottom. Mark's book began by calling Jesus the Son of God, and here the first person to say it is a Roman officer. Matthew 27 has more on Jesus' cry.",
