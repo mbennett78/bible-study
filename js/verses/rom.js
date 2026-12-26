@@ -290,6 +290,7 @@ export default {
       old: [
         ["johnson", "There is \"a free pardon to all who have broken law if they will come to God through Christ.\""],
         ["ironside", "\"Now grace is on the throne.\""],
+        ["gill", "\"Where sin has abounded in particular persons to a very great height, grace has exceeded it.\""],
       ] },
   ],
   6: [
@@ -695,6 +696,7 @@ export default {
       },
       old: [
         ["johnson", "\"To openly confess Christ in those days of persecution was a trial of faith of the severest kind.\""],
+        ["gill", "He speaks of a \"sincere, and hearty confession\" that Christ is the Lord \"whom he desires to serve, and to be saved by.\""],
         ["ironside", "These words have brought \"assurance to thousands of precious souls.\""],
       ] },
     { v: [11, 13], head: "Everyone who calls", text: "This is one of the widest promises in the Bible. The same Lord is Lord of all, and He is generous to everyone who calls on Him. Paul is quoting Isaiah 28:16 and Joel 2:32.",
@@ -793,6 +795,7 @@ export default {
     { v: [6, 7], head: "Paying what we owe", text: "Taxes were a sore subject in Rome just then, as the Background notes explain. Paul says to pay them honestly, and to give people the respect they are due. It sounds like what Jesus said about Caesar's coin (Matthew 22:21).",
       old: [
         ["johnson", "\"Every obligation must be discharged\" (on 13:8)."],
+        ["gill", "We are \"to discharge all sorts of debts\" (on 13:8)."],
         ["ironside", "We pay our taxes \"honorably.\""],
       ] },
     { v: [8, 10], head: "The debt that never ends", text: "Pay what you owe, except for one debt that is never finished: love. If we truly love someone, we will not lie to them, steal from them, or hurt them. That is why loving your neighbor sums up the commandments (Leviticus 19:18).",
@@ -841,7 +844,7 @@ export default {
       old: [
         ["johnson", "Paul does not pray \"that they may be of the same opinion, but that there be harmony of feeling.\""],
         ["mcgarvey", "\"Beautiful picture!\" The whole church is like \"a harmonious choir.\""],
-        ["ironside", "\"In this Christ is the great example.\""],
+        ["gill", "The Old Testament was written \"to instruct in the knowledge of Christ.\""],
       ] },
     { v: [7, 13], head: "As Christ welcomed you", text: "This is what the whole letter has been moving toward: Jews and Gentiles praising God side by side. Paul shows it in every part of the Hebrew Bible, the Law, the Prophets and the Psalms. Then he prays one of the loveliest blessings in the Bible, asking the God of hope to fill them with joy and peace.",
       old: [
@@ -888,6 +891,7 @@ export default {
       ] },
     { v: [25, 27], head: "To God be the glory", text: "The letter ends where it began, with good news promised long ago and now made known to every nation. After all the hard questions and all the friends, Paul's last word is praise to \"the only wise God, through Jesus Christ.\"",
       old: [
+        ["gill", "God's wisdom shows \"in the works of creation and providence, in redemption and salvation by Christ.\""],
         ["johnson", "\"The mystery of the gospel, and especially of the salvation of the Gentiles,\" is now made known."],
       ] },
   ],

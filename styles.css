@@ -4430,3 +4430,31 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 @media (max-width: 480px) { .read-mode button { padding: 4px 2px; font-size: .9rem; white-space: nowrap; } .split-mark, .rm-pic { display: none; } }
 @media (prefers-reduced-motion: reduce) { .split-pane { transition: none; } }
 @media print { .split-pane { display: none !important; } }
+
+/* Microphone and speaker: line icons in the button's own color, big enough for older eyes and
+   fingers, with a gentle ring while listening. */
+.ico { width: 1.35em; height: 1.35em; vertical-align: -.32em; flex: none; }
+.chat-send, .chat-mic, .chat-speak { width: 52px; height: 52px; }
+.chat-bar { flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; border-radius: 28px; padding: 8px; }
+.chat-bar textarea { flex: 1 1 100%; padding: 8px 10px 4px; }
+.chat-sheet:not(.side) .chat-log { max-height: max(150px, min(340px, calc(100dvh - 480px))); }
+.chat-mic .ico, .chat-speak .ico { width: 28px; height: 28px; }
+.chat-mic.on, .chat-mic.on[aria-pressed="true"] { background: #b3261e; color: #fff; }
+.mic-btn, .heart-acts .small { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+.mic-btn { font-size: 1.05rem; padding: 8px 18px; }
+.mic-btn .ico { width: 24px; height: 24px; }
+.g-snd, .q-snd { display: inline-grid; place-items: center; }
+.g-snd .ico, .q-snd .ico { width: 24px; height: 24px; }
+.mic-round { display: grid; place-items: center; width: 72px; height: 72px; margin-inline: auto; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.mic-round .ico { width: 40px; height: 40px; }
+.chat-mic.on, .mic-btn.on { animation: micOn 1.8s ease-out infinite; }
+@keyframes micOn { from { box-shadow: 0 0 0 0 rgb(179 38 30 / .5); } to { box-shadow: 0 0 0 14px rgb(179 38 30 / 0); } }
+@media (prefers-reduced-motion: reduce) { .chat-mic.on, .mic-btn.on { animation: none; box-shadow: 0 0 0 4px rgb(179 38 30 / .3); } }
+.kbd-mic { white-space: normal; font-size: 1.2rem; line-height: 1.45; }
+.kbd-mic p { margin: 0 0 8px; }
+.kbd-mic ol { margin: 0 0 12px; padding-left: 1.4em; }
+.kbd-mic .big-btn { width: 100%; font-size: 1.15rem; min-height: 54px; }
+.chat-row.mic-help .chat-face { display: none; }
+.chat-row.mic-help .chat-bubble { max-width: 100%; width: 100%; }
+.mic-btn + div .kbd-mic { margin-top: 10px; padding: 14px 16px; border: 1px dashed var(--accent); border-radius: 16px; background: var(--surface); color: var(--text); }
+.chat-sheet.side .chat-log { align-content: start; }
