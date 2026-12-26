@@ -617,8 +617,13 @@ function syncVersionSwitch() {
   const cur = store.get("version");
   const el = document.querySelector(".version-switch");
   el.hidden = list.length < 2;
+  // On phones the pill shows a short name ("NASB" for "NASB 2020") so it is never cut off; the list
+  // still has the full names. Two versions that would look the same keep their full names.
+  const shorten = (l) => l.replace(/\s*\(?(19|20)\d\d\)?$/, "") || l;
+  const full = (list.find(([v]) => v === cur) || ["", ""])[1], short = shorten(full);
+  const vsShort = list.filter(([, l]) => shorten(l) === short).length > 1 ? full : short;
   el.innerHTML = list.length > 1
-    ? `<select aria-label="Bible version">${list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
+    ? `<span class="vs-short" aria-hidden="true">${esc(vsShort)}</span><select aria-label="Bible version">${list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
     : list.map(([v, l]) => `<button data-version="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("");
   const pick = async (v) => {
     // Switching versions mid-chapter keeps you on the verse you were reading.
@@ -1154,7 +1159,12 @@ function renderPath() {
   $("#continuePath")?.addEventListener("click", () => { goPassage(next.book, next.chapter); });
   view.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => { goPassage(b.dataset.b, Number(b.dataset.c)); }));
   view.querySelectorAll("[data-switch]").forEach((b) => b.addEventListener("click", () => { store.startPath(b.dataset.switch); updatePathBits(); renderMargin(); renderPath(); }));
-  $("#switchPath").addEventListener("click", () => showView("home"));
+  // The four studies are at the top of this page.
+  $("#switchPath").addEventListener("click", () => {
+    const first = view.querySelector("[data-switch]");
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    first?.focus({ preventScroll: true });
+  });
 }
 
 /* ---------- Read aloud & drive mode ---------- */
@@ -3938,7 +3948,7 @@ function openSetup(at = 0) {
   if (!$("#setup").open) $("#setup").showModal();
 }
 function closeSetup(finished) {
-  if (finished) setupSet({ done: true }); else setupSet({ skipped: true });
+  if (finished) setupSet({ done: true, look: true }); else setupSet({ skipped: true });
   $("#setup").close();
   renderSetupCard();
   showView("home");
@@ -3955,7 +3965,7 @@ function renderSetup() {
   const body = $("#setupBody");
   const chips = (list, cur, attr) => `<div class="qm-chips">${list.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
   if (step.id === "welcome") {
-    body.innerHTML = `${seaScene(store.get("style"))}<h2 class="setup-h">Welcome to your Bible study</h2>
+    body.innerHTML = `${seaScene(shownLook())}<h2 class="setup-h">Welcome to your Bible study</h2>
       <p class="muted">A few quick steps make the app yours. This only happens the first time. You can change any of it later in Settings.</p>
       <label class="field">What should the app call you?<input id="setupName" type="text" autocomplete="given-name" value="${esc(store.get("name"))}" placeholder="Your first name"></label>
       <div class="setup-buddy"><span class="buddy buddy-inline" aria-hidden="true">${BUDDY_SVG}</span>
@@ -6286,7 +6296,7 @@ openChapter(start.book, start.chapter);
 
 updateMascot();
 setMargin(store.get("margin") && window.innerWidth >= 1000);
-showView("home"); // the app always opens on Home, where the study paths are
+showView("home"); // the app always opens on Home
 // The first time someone signs in goes straight into setup, once. After that the app never jumps
 // into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
 if (setupState() === "new" || (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)) { openSetup(0); merryChristmas(); } else if (setupState() === "done") maybeStartTour();
