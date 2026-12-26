@@ -1,3 +1,4 @@
+import { loadVerseNotes } from "./verse-notes.js";
 import { BOOKS } from "./books.js";
 // Study notes for each chapter: a map with Bible-times and present-day names, history and
 // culture, geography, original-language words, scholars' views, and sources.
@@ -1251,7 +1252,7 @@ export const CHAPTER_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", 
 const bookLoads = {}, bookReady = new Set();
 export const bookNotesReady = (book) => !CHAPTER_BOOKS.has(book) || bookReady.has(book);
 export const loadBookNotes = (book) => (bookLoads[book] ??= !CHAPTER_BOOKS.has(book) ? Promise.resolve()
-  : Promise.all([import(`./chapters/${book.toLowerCase()}.js`), import(`./chapters/deeper-${NT_BOOKS.has(book) ? "nt" : "ot"}.js`).catch(() => null), import("./chapters/make.js")]).then(([m, d, { deepen }]) => {
+  : Promise.all([import(`./chapters/${book.toLowerCase()}.js`), import(`./chapters/deeper-${NT_BOOKS.has(book) ? "nt" : "ot"}.js`).catch(() => null), import("./chapters/make.js"), loadVerseNotes(book)]).then(([m, d, { deepen }]) => {
     for (const [ch, n] of Object.entries(m.default)) {
       const key = `${book}.${ch}`;
       if (NOTES[key]) continue;
