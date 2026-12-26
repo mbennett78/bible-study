@@ -34,6 +34,7 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["2:17", "The one who does the will of God lives forever", "The world and its desires are passing away. Only a life that does God's will lasts forever."],
       ["2:28", "Abide in Him, so that when He appears, we may have confidence", "Abiding, staying close to Jesus day by day, means we will be glad, not ashamed, to see Him when He comes."],
     ],
+    bg: [["\"My little children\"", "John calls his readers \"little children\" again and again. Early Christian writers say that he lived to be very old and cared for the churches around Ephesus, in today's Turkey. He sounds like a loving grandfather writing to a family that he has known for a long time.", "good", ["yarbrough", "marshallJ"]]],
     w: [["Advocate", "paraklētos", "G3875", "advocate, helper, one called alongside", "A friend who stands beside you in court to speak for you. Jesus calls the Holy Spirit by this name too (John 14:16).", ["bdag", "kruseJ"]]],
     refs: [["JHN.14", "John 14:16", "Another Helper"], ["JHN.13", "John 13:34", "Love one another"], ["ROM.12", "Romans 12:2", "Do not be conformed"]],
   },
@@ -62,6 +63,7 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["4:18", "Perfect love casts out fear", "The more we know God's complete love, the less we fear His judgment. Love and terror cannot live together."],
       ["4:19", "We love, because He first loved us", "Why we love. \"God is love\" (4:8) and \"We love, because He first loved us\" (4:19) are short enough for the youngest in the family to memorize."],
     ],
+    bg: [["Teachers who said Jesus wasn't really human", "Some teachers of that time thought that bodies were bad, so they said that God's Son only seemed to be a man. An early writer, Irenaeus, tells about one named Cerinthus who lived in John's part of the world. We can't be sure he is the one John had in mind. John had heard, seen and touched Jesus (1:1), so he knew.", "debated", ["kruseJ", "yarbrough"]]],
     refs: [["JHN.3", "John 3:16", "God so loved the world"], ["DEU.13", "Deuteronomy 13:1-4", "Testing prophets"], ["ROM.5", "Romans 5:8", "While we were sinners"]],
   },
   5: {

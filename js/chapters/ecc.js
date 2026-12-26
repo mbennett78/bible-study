@@ -18,6 +18,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
       ["1:9", "There is nothing new under the sun", "What has been will be again; there is nothing new under the sun. Human life goes in circles like the sun, wind and streams (1:5-7)."],
       ["1:18", "In much wisdom there is much grief", "The Teacher searched out wisdom and found that the more you know, the more sorrow you see."],
     ],
+    bg: [["\"I have been king\"", "Kings of the ancient world often had their stories carved in stone: who they were, what they built and how great they had become. The Preacher starts in the same way, \"I, the Preacher, have been king over Israel in Jerusalem\" (1:12). Then he surprises us. He says that all of it, without God, was like chasing the wind.", "good", ["longmanE", "eaton"]]],
     w: [["הֶבֶל", "hevel", "H1892", "vapor, breath, vanity", "Literally a breath or mist: something that vanishes quickly and cannot be grasped. It appears 38 times in the book. Translations use \"vanity,\" \"meaningless,\" or \"fleeting.\"", ["halot", "longmanE"]]],
     why: "Ecclesiastes is called the words of \"the Preacher\" (Qoheleth), \"son of David, king in Jerusalem,\" but never names Solomon. Scholars discuss who wrote it.",
     views: [

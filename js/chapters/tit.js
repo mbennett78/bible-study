@@ -34,6 +34,7 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["2:13", "Looking for the blessed hope and the appearing of the glory of our great God and Savior, Christ Jesus", "Believers wait for the blessed hope: the glorious appearing of Jesus Christ, whom Paul calls our great God and Savior."],
       ["2:14", "Zealous for good deeds", "Jesus gave Himself to rescue us from sin and make us His own people, eager to do what is good."],
     ],
+    bg: [["Everyone under one roof", "A household then often held grandparents, parents, children, servants and workers together. Paul has a word for nearly all of them: older men, older women, young women, young men and servants (2:2-10). There were no Sunday school classes, so faith was passed along at home, from the older ones to the younger.", "good", ["towner", "mounce"]]],
     w: [["adorn", "kosmeō", "G2885", "to decorate, make attractive", "Our word \"cosmetic\" comes from it. A faithful life makes the gospel look beautiful to others.", ["bdag"]]],
     refs: [["1TI.5", "1 Timothy 5:1-2", "Treat each age as family"], ["PRO.31", "Proverbs 31", "A woman of strength"], ["1PE.2", "1 Peter 2:9", "A people for God's own possession"]],
   },

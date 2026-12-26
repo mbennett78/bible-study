@@ -4404,7 +4404,7 @@ async function fillWhere(el, book, chapter) {
   const far = spots.filter((p) => !inside.some((q) => q.slug === p.slug));
   whereMap = inside.map((p) => ({ ...p, then: p.name, now: p.modern && !/^(another name|near|possibly|probably)/i.test(p.modern) ? p.modern : p.name }));
   const credit = `<p class="muted small-print">Places: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY), from scholars' and archaeologists' identifications. Coastlines simplified from standard atlases.</p>`;
-  if (!all.length) { box.innerHTML = `<h4>🧭 The places</h4><p class="muted small-print">This chapter doesn't name a place on the map.</p>${credit}`; return; }
+  if (!all.length) { box.innerHTML = `<h4>🧭 The places</h4><p class="muted small-print">This chapter doesn't name a place on the map.</p>${INTROS[book]?.setting ? `<p><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(INTROS[book].setting)}</p>` : ""}`; return; }
   const chip = (p) => `<a class="where-chip" href="https://www.openbible.info/geo/ancient/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">${esc(p.name)}${p.modern ? ` <span class="muted">· ${esc(shortNow(p.modern))}</span>` : ""}</a>`;
   box.innerHTML = `<h4>🧭 The places</h4>
     ${regions.length || regionsNamed.length ? `<p class="where-regions"><span class="muted">Regions:</span> ${[...regions.map(([then, now]) => `<span class="where-region"><strong>${esc(then)}</strong> <span class="muted">· today ${esc(now)}</span></span>`), ...regionsNamed.filter((r) => !regions.some(([t]) => t.startsWith(r.name))).map((r) => `<span class="where-region"><strong>${esc(r.name)}</strong></span>`)].join("")}</p>` : ""}
@@ -4793,7 +4793,7 @@ function openStudySheet(kind) {
     const lead = intro?.setting ? `<p class="ss-lead"><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(intro.setting)}</p>` : "";
     const era = eraFor(book, chapter);
     const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about,
-      `${lead}${sec ? noteItemsHtml(n, sec.items) : `<p class="ss-lead"><strong>The world around it.</strong> ${esc(era.world)}</p><p class="muted small-print">There's no separate background note for this chapter yet. Setting the stage, and When and where, have more.</p>`}${goDeeper(n, "", ["where"])}`);
+      `${lead}${sec ? noteItemsHtml(n, sec.items) : `<p class="ss-lead"><strong>The world around it.</strong> ${esc(era.world)}</p>`}${goDeeper(n, "", ["where"])}`);
     wireDeeper(body);
   } else if (kind === "xref") {
     const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about, `${n?.crossRefs?.length ? `<h3 class="ss-h">Key passages for this chapter</h3><div class="xrefs">${n.crossRefs.map(([k, ref, why]) => `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`).join("")}</div>` : ""}

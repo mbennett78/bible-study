@@ -20,6 +20,7 @@ export default makeBook({ lang: "Greek", sources, use: ["schreinerP", "green2P"]
       ["1:16", "We were eyewitnesses of His majesty", "Peter was there on the mountain when Jesus was transfigured (Matthew 17). The gospel is not a clever myth."],
       ["1:21", "Men moved by the Holy Spirit spoke from God", "Scripture did not come from human ideas. The writers were carried along by the Holy Spirit, like a ship by the wind."],
     ],
+    bg: [["Taking down the tent", "Peter calls his body an \"earthly dwelling,\" using a word for a tent, and says that he will soon lay it aside (1:13-14). Jesus had told him how he would die (John 21:18-19). Early Christians remembered that Peter died in Rome while Nero was emperor. He wasn't afraid. He was making sure that they would remember Jesus when he was gone.", "good", ["schreinerP", "green2P"]]],
     w: [["moved", "pherō", "G5342", "to carry, bear along", "The same word Luke uses for a ship driven along by the wind (Acts 27:15, 17). The prophets were carried along by the Spirit as they spoke.", ["bdag", "green2P"]]],
     refs: [["MAT.17", "Matthew 17:1-8", "The transfiguration"], ["JHN.21", "John 21:18-19", "Jesus foretells Peter's death"], ["2TI.3", "2 Timothy 3:16", "God-breathed Scripture"]],
   },
