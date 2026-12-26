@@ -10,8 +10,8 @@ const ground = (color, y = 150) => `<path d="M-10 ${y} C 90 ${y - 8}, 260 ${y - 
 const soft = (x, y, s) => part(null, puff(x, y, s, "#fff"), { "0": [-10], "50": [16], "100": [-10] });
 
 /* ---------- Isaac is born, Genesis 21:1-7 ---------- */
-// Abraham is a hundred years old. Sarah has the son God promised, and says, "God has made
-// laughter for me; everyone who hears will laugh with me." Isaac means "he laughs".
+// Abraham is a hundred years old, and Sarah has the son God promised. She is so happy that she
+// laughs, and says that others will laugh with her. Isaac means "he laughs".
 const baby = (x, y, s) => g(x, y, s, `<path d="M-15 5 C -18 -5, 8 -10, 14 -4 C 18 3, 8 9, -4 9 C -11 9, -14 8, -15 5 Z" fill="#fbf5e6" ${L}/><path d="M-8 -3 C -4 2, 0 5, 6 7" stroke="#d8cbb0" stroke-width="1.3" fill="none"/><circle cx="12" cy="-2" r="7" fill="${SKIN}" ${L}/><path d="M6.5 -5 C 8 -11, 16 -11, 18 -5 C 14 -7, 10 -7, 6.5 -5 Z" fill="#7a4a2a"/><path d="M8.6 -1.6 Q 10 -.4 11.4 -1.6 M 13.4 -1.6 Q 14.8 -.4 16.2 -1.6 M 10.6 1.8 Q 12.4 3.4 14.2 1.8" stroke="#2b1d14" stroke-width="1" fill="none" stroke-linecap="round"/>`);
 const ABRAHAM = { robe: "#8a6a48", mantle: "#d9b27a", cloth: "#efe6d2", beard: "#f4f1ea", sash: "#5b7fa6" };
 const SARAH = { robe: "#5b7fb0", mantle: "#b9cbe0", veil: "#8fb0d6", sash: "#e1b04a", brow: "#9a948c" };
