@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v491";
+const VERSION = "bible-study-shell-v492";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -33,7 +33,7 @@ const SHELL = [
     "buddy", "buddydays", "buddygrow", "buddyguide",
   ]),
   ...inFolder("js/games", [
-    "checks", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
+    "checks", "question-pool", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
   ]),
   ...inFolder("js/content", [
     "bookstats", "daily", "glossary", "guide", "history", "intros", "notes", "notes-more", "outlines",

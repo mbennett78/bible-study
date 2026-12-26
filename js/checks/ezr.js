@@ -8,6 +8,7 @@ export default {
     ["What did neighbors give the people who were going?", "Silver, gold, goods and animals", "Nothing", "Only advice", "Maps", "4, 6"],
     ["What did King Cyrus bring out for the people going home?", "The dishes from the LORD's house", "The ark", "New swords", "A golden calf", "7"],
     ["Who had taken the temple dishes from Jerusalem?", "Nebuchadnezzar", "Pharaoh", "Sennacherib", "Darius", "7"],
+    ["Which line best sums up Ezra 1?", "Cyrus lets the Jews go home to rebuild the temple", "Building starts again, and a letter goes to Darius", "Ezra prays in sorrow over the people's marriages", "Ezra's group fasts and travels safely to Jerusalem", "1-11"],
   ],
   2: [
     ["What is this chapter mostly?", "A list of the people who came back", "A song", "A battle", "A dream", "1-2"],
@@ -16,6 +17,7 @@ export default {
     ["About how many people came back in the whole group?", "42,360", "300", "5,000", "600,000", "64"],
     ["What did some leaders give when they came to Jerusalem?", "Freewill offerings", "Horses", "Letters", "Nothing", "68"],
     ["Where did the people live?", "In their own towns", "In tents by the sea", "In Babylon", "In the temple", "70"],
+    ["Which line best sums up Ezra 2?", "A list of the first people who came back", "Enemies stop the building with a letter", "Cyrus lets the Jews go home to rebuild the temple", "The king sends Ezra to teach God's law", "1-70"],
   ],
   3: [
     "x-ezr3",
@@ -25,6 +27,7 @@ export default {
     ["What did the people lay in the second year?", "The foundation of the temple", "A road", "The palace floor", "The city gate", "8, 10"],
     ["What did the priests hold as they praised God?", "Trumpets", "Swords", "Lamps", "Scrolls", "10"],
     ["What did the people sing about the LORD?", "He is good; His love lasts forever", "He is far away", "He is a king like others", "He is silent", "11"],
+    ["Which line best sums up Ezra 3?", "The altar is rebuilt, and the temple foundation is laid", "The people confess and agree to make things right", "Nehemiah stops the rich from charging the poor", "Building starts again, and a letter goes to Darius", "1-13"],
   ],
   4: [
     ["Who offered to help build?", "The enemies of Judah", "The king of Egypt", "The priests of Baal", "The Greeks", "1-2"],
@@ -33,6 +36,7 @@ export default {
     ["To whom did the enemies write a letter?", "King Artaxerxes", "Pharaoh", "Daniel", "Cyrus", "7-11"],
     ["What did the letter call Jerusalem?", "A rebellious city", "A golden city", "A quiet town", "A holy place", "12"],
     ["What happened to the building of the temple?", "It stopped", "It was finished", "It went faster", "It was moved", "24"],
+    ["Which line best sums up Ezra 4?", "Enemies stop the building with a letter", "The leaders sign a promise to keep God's law", "Esther tells the king about Haman's plot", "A long prayer that retells Israel's story", "1-24"],
   ],
   5: [
     ["Which two prophets encouraged the builders?", "Haggai and Zechariah", "Elijah and Elisha", "Isaiah and Micah", "Amos and Hosea", "1"],
@@ -41,6 +45,7 @@ export default {
     ["What did the governor ask?", "Who gave you the order to build?", "Where is your king?", "How much is this?", "Who is Ezra?", "3"],
     ["What did the builders call themselves?", "Servants of the God of heaven and earth", "Servants of Persia", "Free men", "Kings of Judah", "11"],
     ["To whom did the governor write?", "King Darius", "King David", "Pharaoh", "King Cyrus", "6-7"],
+    ["Which line best sums up Ezra 5?", "Building starts again, and a letter goes to Darius", "Esther becomes queen, and Mordecai uncovers a plot", "Nehemiah corrects the people when he comes back", "Ezra's group fasts and travels safely to Jerusalem", "1-17"],
   ],
   6: [
     "y-ezr6",
@@ -50,6 +55,7 @@ export default {
     ["What were the priests to do for the king?", "Pray for his life", "Sing at his feast", "Build his palace", "Teach his sons", "10"],
     ["How did the people feel when they dedicated the temple?", "Joyful", "Afraid", "Angry", "Tired", "16"],
     ["Which feast did the people keep after dedicating the temple?", "Passover", "Purim", "Booths", "Weeks", "19"],
+    ["Which line best sums up Ezra 6?", "Darius finds Cyrus's order, and the temple is finished", "Ezra reads the law, and the people celebrate", "Families each repair a part of the wall", "Guards are set, and those who came back are counted", "1-22"],
   ],
   7: [
     ["What was Ezra skilled in?", "The law of Moses", "Building", "Farming", "Music", "6"],
@@ -58,6 +64,7 @@ export default {
     ["What was on Ezra?", "The good hand of his God", "A royal crown", "A heavy cloak", "A golden chain", "9"],
     ["What was Ezra to choose for the people?", "Judges", "Kings", "Soldiers", "Singers only", "25"],
     ["What did Ezra do at the end of the chapter?", "Blessed the LORD", "Went home", "Wept", "Asked for gold", "27"],
+    ["Which line best sums up Ezra 7?", "The king sends Ezra to teach God's law", "The wall is dedicated with two choirs", "The Jews win, and the feast of Purim begins", "Haman must honor Mordecai in the city square", "1-28"],
   ],
   8: [
     ["Whom did Ezra find missing when he looked over the people?", "Levites", "Children", "Women", "Farmers", "15"],
@@ -66,6 +73,7 @@ export default {
     ["What did Ezra give the priests to carry?", "Silver, gold and dishes for the temple", "Bread and water", "Swords", "The ark", "24-26"],
     ["Who kept them safe on the way?", "God", "The king's army", "The Levites", "A guide", "31"],
     ["How long did they rest in Jerusalem?", "Three days", "Forty days", "One hour", "Seven weeks", "32"],
+    ["Which line best sums up Ezra 8?", "Ezra's group fasts and travels safely to Jerusalem", "The altar is rebuilt, and the temple foundation is laid", "Nehemiah hears about the broken wall and prays", "The people confess and agree to make things right", "1-36"],
   ],
   9: [
     ["What did Ezra do when he heard the people's sin?", "Tore his clothes and pulled his hair", "Laughed", "Left the city", "Wrote a letter", "3"],
@@ -74,6 +82,7 @@ export default {
     ["How did Ezra pray?", "On his knees with his hands spread out", "Standing on a wall", "With a trumpet", "In bed", "5"],
     ["How did Ezra feel as he prayed?", "Ashamed", "Proud", "Happy", "Bored", "6"],
     ["What does Ezra call the LORD at the end?", "Righteous, or just", "Distant", "New", "Quiet", "15"],
+    ["Which line best sums up Ezra 9?", "Ezra prays in sorrow over the people's marriages", "Darius finds Cyrus's order, and the temple is finished", "Enemies stop the building with a letter", "The leaders sign a promise to keep God's law", "1-15"],
   ],
   10: [
     ["Who gathered around Ezra as he wept?", "Men, women and children", "Only priests", "Soldiers", "Merchants", "1"],
@@ -82,5 +91,6 @@ export default {
     ["How many days did the people have to come to Jerusalem?", "Three", "Forty", "Seven", "Ten", "7-8"],
     ["What was the weather like?", "Heavy rain", "Hot sun", "Snow", "Strong wind", "9, 13"],
     ["What did the people answer?", "We must do as you say", "We will not", "Ask us later", "Who are you?", "12"],
+    ["Which line best sums up Ezra 10?", "The people confess and agree to make things right", "The altar is rebuilt, and the temple foundation is laid", "Building starts again, and a letter goes to Darius", "Nehemiah stops the rich from charging the poor", "1-44"],
   ],
 };

@@ -8,7 +8,8 @@
 //                                            verse is "7" or "3-5"; the game shuffles the choices
 // Every question is about the chapter itself, with one right answer in its words, true in both
 // the NASB and the ESV, and none on a point where churches differ. At least six to a chapter, so
-// two rounds in a row are always different (tests/unit/trivia.test.js).
+// two rounds in a row are always different (tests/unit/trivia.test.js). Each set ends with one
+// question on what the whole chapter is about; its wrong answers describe other chapters.
 import { TRIVIA } from "./trivia-bank.js";
 import { BOOK_BY_ID } from "../core/books.js";
 
@@ -92,6 +93,7 @@ const inBank = new Map(TRIVIA.map((q) => [q.id, q]));
 
 function readChecks(book, chapters) {
   const out = {};
+  const name = book === "PSA" ? "Psalm" : BOOK_BY_ID[book].name;
   for (const [ch, rows] of Object.entries(chapters)) {
     const ref = `${book}.${ch}`;
     out[ref] = rows.map((row) => {
@@ -100,11 +102,12 @@ function readChecks(book, chapters) {
       return {
         id: idFor(ref, q),
         refs: [ref],
+        from: `${name} ${ch}`,
         kind: "fact",
         q,
         choices: [right, w1, w2, w3],
         a: 0,
-        why: `${BOOK_BY_ID[book].name} ${ch}:${verse}`,
+        why: `${name} ${ch}:${verse}`,
       };
     });
   }

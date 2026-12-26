@@ -8,6 +8,7 @@ export default {
     ["What is the eye never satisfied with?", "Seeing", "Sleeping", "Crying", "Closing", "8"],
     ["What did the Preacher try to do with wisdom?", "Study all that is done under heaven", "Build a tower", "Win a war", "Sail the sea", "13"],
     ["What does more wisdom bring, the Preacher says?", "More grief", "More gold", "More sleep", "More friends", "18"],
+    ["Which line best sums up Ecclesiastes 1?", "Everything repeats, and nothing is new under the sun", "Enjoy life now, for death comes to everyone", "Keep your promises to God, and riches never satisfy", "Give freely and work, for you cannot know the future", "1-18"],
   ],
   2: [
     ["What did the Preacher test first?", "Pleasure", "Fasting", "Silence", "War", "1"],
@@ -16,6 +17,7 @@ export default {
     ["What did the Preacher find when he looked at all his work?", "It was like chasing wind", "It was perfect", "It was finished", "It was too small", "11"],
     ["What is wisdom better than?", "Foolishness, as light is better than darkness", "Gold", "Friends", "Rest", "13"],
     ["From whose hand do food and joy in work come?", "God's", "The king's", "The farmer's", "Our own", "24"],
+    ["Which line best sums up Ecclesiastes 2?", "Pleasure, work and riches do not satisfy the Preacher", "A little foolishness spoils much wisdom", "A warning against being unfaithful in marriage", "The words of King Lemuel's mother and a woman of worth", "1-26"],
   ],
   3: [
     "x-ecc3",
@@ -25,6 +27,7 @@ export default {
     ["How has God made everything?", "Beautiful, or fitting, in its time", "Very small", "Hard to see", "All the same", "11"],
     ["What has God put in people's hearts?", "Eternity", "Gold", "Fear", "Songs", "11"],
     ["How long does what God does last?", "Forever", "A day", "A year", "A season", "14"],
+    ["Which line best sums up Ecclesiastes 3?", "There is a time for everything", "A little foolishness spoils much wisdom", "Remember your Creator while you are young", "A warning against being unfaithful in marriage", "1-22"],
   ],
   4: [
     ["What did the Preacher see that no one gave the oppressed?", "Comfort", "Gold", "Work", "Songs", "1"],
@@ -33,6 +36,7 @@ export default {
     ["How can two people keep warm?", "By lying down together", "By running", "By shouting", "By fasting", "11"],
     ["What is not quickly broken?", "A cord of three strands", "A clay cup", "A dry branch", "A thin thread", "12"],
     ["Who is better than an old foolish king?", "A poor wise youth", "A rich man", "A strong soldier", "A loud singer", "13"],
+    ["Which line best sums up Ecclesiastes 4?", "Two are better than one", "There is a time for everything", "Enjoy life now, for death comes to everyone", "Learn from the ant, and seven things God hates", "1-16"],
   ],
   5: [
     ["How should you go to the house of God?", "Ready to listen", "In a hurry to talk", "With loud music", "Only at night", "1"],
@@ -41,6 +45,7 @@ export default {
     ["Who is never satisfied with money?", "The one who loves money", "The worker", "The child", "The poor man", "10"],
     ["Whose sleep is pleasant?", "The working person's", "The rich man's", "The king's", "The thief's", "12"],
     ["What do we take with us from this life?", "Nothing", "Our gold", "Our house", "Our land", "15"],
+    ["Which line best sums up Ecclesiastes 5?", "Keep your promises to God, and riches never satisfy", "Learn from the ant, and seven things God hates", "Two invitations to a meal: one from Wisdom, one from Folly", "A warning against being unfaithful in marriage", "1-20"],
   ],
   6: [
     ["What trouble did the Preacher see?", "A man with riches who could not enjoy them", "A man with no name", "A flood", "A broken wall", "2"],
@@ -49,6 +54,7 @@ export default {
     ["What do many words bring?", "More emptiness", "More wisdom", "More friends", "Riches", "11"],
     ["With whom can a person not argue?", "One stronger than he is", "A child", "A servant", "A friend", "10"],
     ["What does the Preacher compare our days to?", "A shadow", "A mountain", "A river", "A tree", "12"],
+    ["Which line best sums up Ecclesiastes 6?", "A person can have everything and still not enjoy it", "Give freely and work, for you cannot know the future", "The words of King Lemuel's mother and a woman of worth", "A little foolishness spoils much wisdom", "1-12"],
   ],
   7: [
     ["What is better than good perfume?", "A good name", "Gold", "Wine", "New clothes", "1"],
@@ -57,6 +63,7 @@ export default {
     ["Where does anger rest?", "In the heart of fools", "In the house of kings", "In the sea", "In the wise", "9"],
     ["Who never sins, according to the Preacher?", "No one on earth", "The king", "The wise", "The rich", "20"],
     ["How did God make people?", "Upright", "Perfectly wise", "Very rich", "All the same height", "29"],
+    ["Which line best sums up Ecclesiastes 7?", "Wise sayings on sorrow, patience and good and bad days", "Keep your promises to God, and riches never satisfy", "Obey the king, though no one knows what is coming", "A father says to guard your heart and stay on the right path", "1-29"],
   ],
   8: [
     ["What makes a person's face shine?", "Wisdom", "Gold", "Wine", "Youth", "1"],
@@ -65,6 +72,7 @@ export default {
     ["With whom will it go well?", "Those who fear God", "Those who are rich", "Those who hurry", "Those who hide", "12"],
     ["What did the Preacher praise?", "Enjoyment, or joy", "Anger", "Long speeches", "War", "15"],
     ["What can no one fully find out?", "The work of God", "The way home", "A neighbor's name", "The price of grain", "17"],
+    ["Which line best sums up Ecclesiastes 8?", "Obey the king, though no one knows what is coming", "Pleasure, work and riches do not satisfy the Preacher", "Remember your Creator while you are young", "Everything repeats, and nothing is new under the sun", "1-17"],
   ],
   9: [
     ["In whose hand are the righteous and the wise?", "God's", "The king's", "Their own", "Their enemy's", "1"],
@@ -73,6 +81,7 @@ export default {
     ["Who does not always win the race?", "The swift", "The slow", "The old", "The young", "11"],
     ["Who saved the small city?", "A poor wise man", "A great king", "An army", "A giant", "14-15"],
     ["What is better than weapons of war?", "Wisdom", "Speed", "Walls", "Horses", "18"],
+    ["Which line best sums up Ecclesiastes 9?", "Enjoy life now, for death comes to everyone", "Search for wisdom as if it were hidden treasure", "A young man is led away by smooth words", "Learn from the ant, and seven things God hates", "1-18"],
   ],
   10: [
     ["What spoils good perfume?", "Dead flies", "Rain", "Sunshine", "Salt", "1"],
@@ -82,6 +91,7 @@ export default {
     ["What are the words of a wise person?", "Gracious", "Loud", "Many", "Harsh", "12"],
     ["What sinks in because of laziness?", "The roof beams", "The boat", "The road", "The well", "18"],
     ["What may carry your secret words?", "A bird of the sky", "A fish", "The wind of the sea", "A camel", "20"],
+    ["Which line best sums up Ecclesiastes 10?", "A little foolishness spoils much wisdom", "Two are better than one", "Give freely and work, for you cannot know the future", "Enjoy life now, for death comes to everyone", "1-20"],
   ],
   11: [
     ["Where should you cast your bread?", "On the waters", "On the fire", "On the road", "On the roof", "1"],
@@ -90,6 +100,7 @@ export default {
     ["What do we not know, says the Preacher?", "How God, who makes all things, works", "Our own names", "Where the sun is", "What bread is", "5"],
     ["When should you sow your seed?", "In the morning, and do not rest at evening", "Only at noon", "Never", "Only in winter", "6"],
     ["What is sweet and pleasant for the eyes?", "Light, the sun", "Darkness", "Snow", "Gold", "7"],
+    ["Which line best sums up Ecclesiastes 11?", "Give freely and work, for you cannot know the future", "A person can have everything and still not enjoy it", "Wisdom calls out and was there when God made the world", "Keep your promises to God, and riches never satisfy", "1-10"],
   ],
   12: [
     "x-ecc12", "poe14",
@@ -100,5 +111,6 @@ export default {
     ["What are the words of the wise like?", "Goads and firm nails", "Soft pillows", "Broken cups", "Empty jars", "11"],
     ["What is there no end of making?", "Books", "Bread", "Roads", "Laws", "12"],
     ["What will God bring into judgment?", "Every act, even hidden ones", "Only wars", "Only kings' acts", "Nothing", "14"],
+    ["Which line best sums up Ecclesiastes 12?", "Remember your Creator while you are young", "Trust in the LORD with all your heart", "A little foolishness spoils much wisdom", "Obey the king, though no one knows what is coming", "1-14"],
   ],
 };

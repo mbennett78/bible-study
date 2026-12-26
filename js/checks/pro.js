@@ -7,6 +7,7 @@ export default {
     ["What should you do if sinners try to lead you along?", "Do not go with them", "Go only once", "Ask them why", "Follow from far off", "10, 15"],
     ["Where does Wisdom call out?", "In the streets and city gates", "In a cave", "On a ship", "Only in the temple", "20-21"],
     ["What will the one who listens to Wisdom have?", "Safety, with no dread of evil", "Many servants", "A long journey", "Silver", "33"],
+    ["Which line best sums up Proverbs 1?", "The purpose of the proverbs, and a warning about bad company", "The sayings of Agur: four things, and neither poor nor rich", "Everything repeats, and nothing is new under the sun", "A father says to guard your heart and stay on the right path", "1-33"],
   ],
   2: [
     ["How should we search for wisdom?", "Like hidden treasure", "Like a lost coat", "Slowly and rarely", "Only at night", "4"],
@@ -15,6 +16,7 @@ export default {
     ["What will guard you and watch over you?", "Discretion and understanding", "A high wall", "Many friends", "Your sword", "11"],
     ["What do evil people leave behind?", "The paths of uprightness", "Their houses", "Their gold", "Their maps", "13"],
     ["Who will live in the land?", "The upright", "The richest", "The strongest", "The travelers", "21"],
+    ["Which line best sums up Proverbs 2?", "Search for wisdom as if it were hidden treasure", "Obey the king, though no one knows what is coming", "A person can have everything and still not enjoy it", "Remember your Creator while you are young", "1-22"],
   ],
   3: [
     "poe10",
@@ -25,6 +27,7 @@ export default {
     ["What is wisdom more precious than?", "Jewels", "Bread", "Sleep", "Water", "15"],
     ["What should you not say to a neighbor who needs help now?", "Come back tomorrow", "Take this", "Sit and rest", "How can I help?", "28"],
     ["What did the LORD use to found the earth?", "Wisdom", "Stone", "Fire", "Many helpers", "19"],
+    ["Which line best sums up Proverbs 3?", "Trust in the LORD with all your heart", "A young man is led away by smooth words", "There is a time for everything", "Enjoy life now, for death comes to everyone", "1-35"],
   ],
   4: [
     "y-pro4",
@@ -34,6 +37,7 @@ export default {
     ["What is the way of the wicked like?", "Darkness", "A garden", "A mountain top", "A quiet stream", "19"],
     ["Where should your eyes look?", "Straight ahead", "Behind you", "At the ground", "At others' riches", "25"],
     ["What should you put far from you?", "Crooked, lying speech", "Your parents' words", "Hard work", "Your memories", "24"],
+    ["Which line best sums up Proverbs 4?", "A father says to guard your heart and stay on the right path", "The purpose of the proverbs, and a warning about bad company", "Two invitations to a meal: one from Wisdom, one from Folly", "Everything repeats, and nothing is new under the sun", "1-27"],
   ],
   5: [
     ["What does the writer want his son to pay attention to?", "His wisdom", "His flocks", "The weather", "The market", "1"],
@@ -43,6 +47,7 @@ export default {
     ["With whom should a man rejoice?", "The wife of his youth", "Strangers", "His servants", "His rivals", "18"],
     ["What does the LORD see?", "All the ways of a person", "Only good deeds", "Only kings", "Nothing in the dark", "21"],
     ["What catches the wicked and holds him?", "His own sins", "A fisherman's net", "The king's men", "A thorn bush", "22"],
+    ["Which line best sums up Proverbs 5?", "A warning against being unfaithful in marriage", "Search for wisdom as if it were hidden treasure", "Wise sayings on sorrow, patience and good and bad days", "Remember your Creator while you are young", "1-23"],
   ],
   6: [
     "poe11",
@@ -52,6 +57,7 @@ export default {
     ["How many things does the LORD hate, in this chapter's list?", "Six, even seven", "Two", "Ten", "Twelve", "16"],
     ["Which of these is on the list of things the LORD hates?", "A lying tongue", "A quiet voice", "A poor man's coat", "A long prayer", "17"],
     ["What is the commandment called?", "A lamp", "A wall", "A burden", "A river", "23"],
+    ["Which line best sums up Proverbs 6?", "Learn from the ant, and seven things God hates", "Search for wisdom as if it were hidden treasure", "Give freely and work, for you cannot know the future", "Remember your Creator while you are young", "1-35"],
   ],
   7: [
     ["How should the son keep his father's teaching?", "As the apple of his eye", "In a locked box", "As a secret", "On the top shelf", "2"],
@@ -60,6 +66,7 @@ export default {
     ["What was the young man on the street lacking?", "Good sense", "Money", "Shoes", "A friend", "7"],
     ["What time was it when he walked by her house?", "Evening, as it grew dark", "Early morning", "Noon", "Midday on the Sabbath", "9"],
     ["What was he like as he followed her?", "An ox going to the slaughter", "A lion hunting", "A sheep going home", "A bird singing", "22"],
+    ["Which line best sums up Proverbs 7?", "A young man is led away by smooth words", "Two are better than one", "Obey the king, though no one knows what is coming", "Pleasure, work and riches do not satisfy the Preacher", "1-27"],
   ],
   8: [
     ["Who is speaking in this chapter?", "Wisdom", "A queen", "Solomon's son", "An angel", "1, 12"],
@@ -69,6 +76,7 @@ export default {
     ["Who will find Wisdom?", "Those who diligently seek her", "Those who wait", "Only the rich", "Only kings", "17"],
     ["Where was Wisdom when God made the heavens?", "She was there", "She was asleep", "She was in the city", "She was not yet known", "27"],
     ["What does the person who finds Wisdom find?", "Life", "Silver", "A palace", "A new name", "35"],
+    ["Which line best sums up Proverbs 8?", "Wisdom calls out and was there when God made the world", "The purpose of the proverbs, and a warning about bad company", "The words of King Lemuel's mother and a woman of worth", "A person can have everything and still not enjoy it", "1-36"],
   ],
   9: [
     ["What has Wisdom built?", "Her house", "A ship", "A tower", "A bridge", "1"],
@@ -77,6 +85,7 @@ export default {
     ["What does a wise person do when corrected?", "Loves you for it", "Hates you", "Walks away", "Laughs", "8"],
     ["What is the beginning of wisdom?", "The fear of the LORD", "Many books", "Old age", "Good food", "10"],
     ["Which other woman calls out to people passing by?", "The woman of folly", "The queen of the south", "The weaver", "The widow", "13-15"],
+    ["Which line best sums up Proverbs 9?", "Two invitations to a meal: one from Wisdom, one from Folly", "The sayings of Agur: four things, and neither poor nor rich", "A warning against being unfaithful in marriage", "A father says to guard your heart and stay on the right path", "1-18"],
   ],
   10: [
     ["What does a wise son do for his father?", "Makes him glad", "Makes him rich", "Makes him tired", "Makes him famous", "1"],
@@ -86,6 +95,7 @@ export default {
     ["What do the words of the righteous do for many?", "Feed them", "Confuse them", "Put them to sleep", "Send them away", "21"],
     ["What is a lazy worker like to the one who sends him?", "Vinegar to the teeth and smoke to the eyes", "Honey on the tongue", "Rain in summer", "A lamp in the dark", "26"],
     ["What adds length to life?", "The fear of the LORD", "Much sleep", "Gold", "Travel", "27"],
+    ["Why is it wise to use fewer words?", "Much talking often leads to sin", "Talking makes a person tired", "Kings do not like long talks", "Quiet people always get rich", "19"],
   ],
   11: [
     ["What does the LORD think of dishonest scales?", "He hates them", "He does not notice", "He allows them", "He is amused", "1"],
@@ -95,6 +105,7 @@ export default {
     ["What is a beautiful woman without good sense like?", "A gold ring in a pig's snout", "A rose in winter", "A lamp with no oil", "A ship with no sail", "22"],
     ["What happens to the one who gives generously?", "He ends up with more", "He becomes poor", "He is forgotten", "He grows tired", "24-25"],
     ["What happens to the one who trusts in riches?", "He will fall", "He will rise", "He will rest", "He will rule", "28"],
+    ["What does this proverb teach: \"The one who waters will himself be watered\"?", "Generous people are helped too", "Farmers should plant near rivers", "Water is worth more than gold", "Always look after yourself first", "25"],
   ],
   12: [
     ["What does the person who loves knowledge also love?", "Discipline", "Praise", "Sleep", "Silver", "1"],
@@ -104,6 +115,7 @@ export default {
     ["What does a wise person listen to?", "Advice", "Only himself", "Gossip", "Music", "15"],
     ["What can a good word do for a worried heart?", "Make it glad", "Make it heavy", "Make it sleep", "Make it proud", "25"],
     ["What do the words of the wise bring?", "Healing", "Fear", "Riches", "Silence", "18"],
+    ["How are a fool and a wise person different when they are insulted?", "The wise one lets the insult go", "The wise one shouts even louder", "The fool walks quietly away", "The fool forgives right away", "16"],
   ],
   13: [
     ["What does the one who guards his mouth keep safe?", "His life", "His food", "His house", "His sheep", "3"],
@@ -113,6 +125,7 @@ export default {
     ["What happens to the friend of fools?", "He suffers harm", "He becomes king", "He laughs last", "He learns much", "20"],
     ["What happens to wealth that is gathered little by little?", "It grows", "It disappears", "It turns to dust", "It is stolen", "11"],
     ["What does a parent who loves a child do?", "Disciplines him", "Ignores his mistakes", "Gives him everything", "Sends him away", "24"],
+    ["Why do the friends you choose matter so much?", "You become like those you walk with", "Friends will pay all of your debts", "More friends means more honor", "Friends can do your work for you", "20"],
   ],
   14: [
     ["What does a wise woman do with her house?", "Builds it", "Sells it", "Leaves it", "Paints it", "1"],
@@ -122,6 +135,7 @@ export default {
     ["What does being kind to the poor do?", "It honors God", "It wastes money", "It brings shame", "It changes nothing", "31"],
     ["What makes a nation great?", "Righteousness", "A large army", "Tall buildings", "Many ships", "34"],
     ["What does a calm heart give the body?", "Life", "Sleep", "Strength to fight", "Gray hair", "30"],
+    ["Why should you be careful about a way that seems right?", "It may still end in death", "It may take too long", "It may cost too much", "It may be too crowded", "12"],
   ],
   15: [
     "x-pro15",
@@ -132,6 +146,7 @@ export default {
     ["What is better than a rich feast with hatred?", "A dish of vegetables with love", "Bread and wine alone", "Honey from the rock", "Nothing at all", "17"],
     ["What helps plans succeed?", "Many advisers", "Good weather", "Much silver", "Keeping them secret", "22"],
     ["What comes before honor?", "Humility", "Riches", "Strength", "Age", "33"],
+    ["How should you answer someone who is angry?", "With a gentle answer", "With a louder voice", "With a quick joke", "With a long speech", "1"],
   ],
   16: [
     "y-pro16",
@@ -141,6 +156,7 @@ export default {
     ["What is a gray head called?", "A crown of glory", "A sign of sorrow", "A soft pillow", "A silver bell", "31"],
     ["Who is better than the one who captures a city?", "The one who rules his own spirit", "The one who builds a wall", "The one who owns land", "The one who runs fast", "32"],
     ["What is better to get than gold?", "Wisdom", "Silver", "Armor", "Horses", "16"],
+    ["What does this chapter teach about making plans?", "Give your work to the LORD, who directs your steps", "Never make plans, because they always fail", "Trust your own plans above anything else", "Keep your plans hidden from the king", "3, 9"],
   ],
   17: [
     "y-pro17",
@@ -150,6 +166,7 @@ export default {
     ["When does a friend love?", "At all times", "On feast days", "When you are rich", "When it is easy", "17"],
     ["What is starting a quarrel like?", "Letting out water", "Lighting a lamp", "Planting a seed", "Closing a door", "14"],
     ["What does a fool seem to be when he keeps silent?", "Wise", "Angry", "Asleep", "Rich", "28"],
+    ["Why is it wise to stop a quarrel before it starts?", "Once it starts, it is hard to hold back", "The king will punish both of the people", "The loser has to pay the winner", "Quarrels are allowed only at the gate", "14"],
   ],
   18: [
     "y-pro18",
@@ -159,6 +176,7 @@ export default {
     ["What does the man who finds a wife find?", "A good thing", "A hard task", "A new name", "A crown of gold", "22"],
     ["How close can a true friend be?", "Closer than a brother", "As close as a neighbor", "As close as a servant", "Not very close", "24"],
     ["What does the rich man imagine his wealth is like?", "A high wall", "A deep river", "A soft bed", "A swift horse", "11"],
+    ["What is wrong with answering before you listen?", "It is foolish and brings shame", "It makes the speaker tired", "It is against the king's law", "It shows too much kindness", "13"],
   ],
   19: [
     ["What is better than being a fool with lying lips?", "Being poor and honest", "Being rich and proud", "Being strong", "Being silent", "1"],
@@ -168,6 +186,7 @@ export default {
     ["What will stand, whatever plans people have?", "The LORD's counsel", "The city walls", "The strongest army", "The king's word", "21"],
     ["What is a king's anger like?", "A lion's roar", "A gentle rain", "A buzzing bee", "A closed door", "12"],
     ["What is so lazy a person will not do it, even at the table?", "Lift his hand from the dish to his mouth", "Pour the water", "Wash his cup", "Thank the cook", "24"],
+    ["What does giving to a poor person have to do with the LORD?", "It is like lending to the LORD", "It takes the place of prayer", "It is a debt the poor must pay", "It has nothing to do with Him", "17"],
   ],
   20: [
     ["What is wine called in this chapter?", "A mocker", "A friend", "A medicine", "A gift", "1"],
@@ -177,6 +196,7 @@ export default {
     ["What did the LORD make?", "The hearing ear and the seeing eye", "The gold and the crown", "The wall and the gate", "The sword and the shield", "12"],
     ["What should you do instead of paying back evil?", "Wait for the LORD", "Tell everyone", "Move away", "Plan carefully", "22"],
     ["What is the glory of young men?", "Their strength", "Their gray hair", "Their gold", "Their speeches", "29"],
+    ["What does this chapter say to do when someone wrongs you?", "Wait for the LORD, not revenge", "Pay it back the same day", "Tell all of your neighbors", "Leave the city for good", "22"],
   ],
   21: [
     ["What is a king's heart like in the LORD's hand?", "Channels of water", "A block of stone", "A burning coal", "A closed book", "1"],
@@ -185,6 +205,7 @@ export default {
     ["What happens to someone who shuts his ears to the poor?", "He will cry and not be answered", "He will grow rich", "He will sleep well", "He will be made king", "13"],
     ["What does the one who guards his mouth keep himself from?", "Troubles", "Friends", "Hunger", "Work", "23"],
     ["The horse is made ready for battle, but to whom does victory belong?", "The LORD", "The fastest rider", "The king", "The largest army", "31"],
+    ["What matters more to the LORD than sacrifices?", "Living in a right and fair way", "Giving the largest animals", "Coming to the temple first", "Saying very long prayers", "3"],
   ],
   22: [
     "x-pro22",
@@ -194,6 +215,7 @@ export default {
     ["What is the borrower to the lender?", "A servant", "A friend", "A brother", "A teacher", "7"],
     ["What excuse does the lazy person give?", "There is a lion outside!", "It is raining!", "I am too old!", "The road is closed!", "13"],
     ["With what kind of person should you not be friends?", "One who is quick to anger", "One who is poor", "One who is quiet", "One who is young", "24"],
+    ["Why is a good name worth more than riches?", "Being respected is better than silver and gold", "A good name is the only way to become king", "Riches always belong to someone else", "A name can be sold for a high price", "1"],
   ],
   23: [
     ["What should you not wear yourself out to get?", "Riches", "Wisdom", "Bread", "Friends", "4"],
@@ -202,6 +224,7 @@ export default {
     ["What should you not do to your mother when she is old?", "Despise her", "Visit her", "Listen to her", "Feed her", "22"],
     ["Whom should your heart not envy?", "Sinners", "Birds", "Children", "The wise", "17"],
     ["What does wine do in the end?", "Bites like a snake", "Shines like gold", "Heals like oil", "Sings like a bird", "31-32"],
+    ["Why does this chapter say not to wear yourself out to get rich?", "Riches can be gone in a moment", "Rich people cannot sleep at night", "The king takes all the money", "Work is only for servants", "4-5"],
   ],
   24: [
     ["How is a house built?", "By wisdom", "By chance", "By shouting", "By night", "3"],
@@ -210,6 +233,7 @@ export default {
     ["What should you not do when your enemy falls?", "Be glad", "Pray", "Help him", "Be quiet", "17"],
     ["What sweet food is wisdom compared to?", "Honey", "Figs", "Grapes", "Dates", "13-14"],
     ["What did the writer see in the lazy man's field?", "Thorns and weeds, and a broken wall", "Tall wheat", "A herd of goats", "A new house", "30-31"],
+    ["What lesson does the writer learn from the lazy man's field?", "Too much rest can lead to being poor", "Thorns make a very good fence", "Fields should be sold when you are old", "Vineyards grow best when left alone", "30-34"],
   ],
   25: [
     ["Whose men copied these proverbs of Solomon?", "Hezekiah's", "David's", "Pharaoh's", "Josiah's", "1"],
@@ -218,6 +242,7 @@ export default {
     ["What is good news from a distant land like?", "Cold water to a thirsty soul", "A warm coat", "A loud trumpet", "A burning fire", "25"],
     ["What can happen if you eat too much honey?", "You will be sick", "You will sleep well", "You will grow strong", "You will want salt", "16"],
     ["What is a person without self-control like?", "A city with broken walls", "A lion in a cage", "A ship in port", "A tree in bloom", "28"],
+    ["How does this chapter say to treat an enemy who is hungry or thirsty?", "Give him food and drink", "Send him to the judge", "Leave him where he is", "Ask him to pay you first", "21"],
   ],
   26: [
     ["Honor for a fool is as out of place as what in summer?", "Snow", "Sunshine", "Fruit", "Grass", "1"],
@@ -226,6 +251,7 @@ export default {
     ["What happens to a fire with no wood?", "It goes out", "It grows", "It turns blue", "It smokes forever", "20"],
     ["What stops when there is no gossip?", "Quarreling", "Working", "Singing", "Eating", "20"],
     ["What happens to the one who digs a pit for others?", "He falls into it", "He finds gold", "He is thanked", "He grows strong", "27"],
+    ["What does this chapter teach about gossip?", "Without it, quarrels die down", "It helps friends stay close", "It is harmless if it is true", "Only fools listen to it", "20"],
   ],
   27: [
     "x-pro27",
@@ -235,6 +261,7 @@ export default {
     ["What does water do that shows how hearts are known?", "It reflects a face", "It runs downhill", "It turns to ice", "It washes clean", "19"],
     ["What tests a person, as fire tests gold?", "The praise he receives", "The food he eats", "The house he builds", "The road he takes", "21"],
     ["What should a farmer know well?", "The condition of his flocks", "The names of the stars", "The king's plans", "The price of gold", "23"],
+    ["What does \"iron sharpens iron\" say about people?", "People can help each other grow", "Strong people should live alone", "Workers need better tools", "Soldiers make the best friends", "17"],
   ],
   28: [
     ["How bold are the righteous?", "As a lion", "As an eagle", "As a bull", "As a king", "1"],
@@ -243,6 +270,7 @@ export default {
     ["What does the one who admits and leaves his sins find?", "Mercy", "Trouble", "Gold", "Silence", "13"],
     ["What is a poor person with integrity better than?", "A rich person who is crooked", "A king", "A farmer", "A prophet", "6"],
     ["What happens to the one who gives to the poor?", "He will not lack", "He will be poor", "He will be cursed", "He will regret it", "27"],
+    ["What does this chapter say to do about your sins?", "Admit them and leave them behind", "Hide them so no one knows", "Blame them on your parents", "Forget them and say nothing", "13"],
   ],
   29: [
     ["What do people do when the righteous rule?", "Rejoice", "Groan", "Hide", "Fight", "2"],
@@ -252,6 +280,7 @@ export default {
     ["What does the fear of man bring?", "A snare", "A reward", "A friend", "A crown", "25"],
     ["Who will be safe?", "The one who trusts in the LORD", "The one with a sword", "The one who hides", "The one who flatters", "25"],
     ["What kind of speech is worse than a fool's?", "Speaking too quickly", "Speaking softly", "Speaking kindly", "Speaking the truth", "20"],
+    ["What does this chapter say about being afraid of people?", "It is a trap, but trusting the LORD is safe", "It is wise, because people are strong", "It is good, because it keeps you quiet", "It is rare, and happens only to kings", "25"],
   ],
   30: [
     ["Whose words are in this chapter?", "Agur's", "Solomon's", "Lemuel's", "David's", "1"],
@@ -261,6 +290,7 @@ export default {
     ["Which creatures have no king, yet march in ranks?", "Locusts", "Lions", "Ravens", "Goats", "27"],
     ["Which animal is mighty and turns back from nothing?", "The lion", "The bear", "The ox", "The wolf", "30"],
     ["Which was too wonderful for him to understand?", "The way of an eagle in the sky", "The way of a farmer in a field", "The sound of a bell", "The size of a camel", "18-19"],
+    ["Which line best sums up Proverbs 30?", "The sayings of Agur: four things, and neither poor nor rich", "The purpose of the proverbs, and a warning about bad company", "Two invitations to a meal: one from Wisdom, one from Folly", "A father says to guard your heart and stay on the right path", "1-33"],
   ],
   31: [
     "y-pro31", "ar36",
@@ -270,5 +300,6 @@ export default {
     ["To whom does she reach out her hands?", "The poor and needy", "The queen", "The merchants only", "The soldiers", "20"],
     ["What do her children do?", "Rise up and call her blessed", "Run away", "Ask for more", "Forget her", "28"],
     ["What kind of woman will be praised?", "One who fears the LORD", "One who is rich", "One who is beautiful", "One who is famous", "30"],
+    ["Which line best sums up Proverbs 31?", "The words of King Lemuel's mother and a woman of worth", "Learn from the ant, and seven things God hates", "Keep your promises to God, and riches never satisfy", "The purpose of the proverbs, and a warning about bad company", "1-31"],
   ],
 };

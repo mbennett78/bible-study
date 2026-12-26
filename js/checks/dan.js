@@ -8,6 +8,7 @@ export default {
     ["How did Daniel and his friends look at the end of the test?", "Healthier than the others", "Weak and thin", "The same as before", "Tired", "15"],
     ["What did God give the four young men?", "Knowledge and skill", "Gold", "Horses", "New homes", "17"],
     ["How much better did the king find them than his magicians?", "Ten times", "Twice", "Three times", "A hundred times", "20"],
+    ["Which line best sums up Daniel 1?", "Daniel and his friends eat vegetables and stay healthy", "A shining messenger comes after three weeks of fasting", "Nebuchadnezzar loses his mind until he honors God", "Many who sleep in the dust will awake", "1-21"],
   ],
   2: [
     "y-dan2", "y-dan2b",
@@ -18,6 +19,7 @@ export default {
     ["What was the statue's head made of?", "Gold", "Silver", "Clay", "Iron", "32"],
     ["Whom did the gold head stand for?", "Nebuchadnezzar", "Daniel", "Cyrus", "Solomon", "37-38"],
     ["What will never be destroyed?", "The kingdom God sets up", "The statue", "Babylon", "The king's palace", "44"],
+    ["Which line best sums up Daniel 2?", "Daniel tells the king his dream of a great statue", "Three friends are kept safe in a fiery furnace", "A hand writes on the wall at a feast", "Daniel is thrown to the lions for praying", "1-49"],
   ],
   3: [
     "pro12", "pro13",
@@ -27,6 +29,7 @@ export default {
     ["How much hotter did the king have the furnace made?", "Seven times", "Twice", "Ten times", "Three times", "19"],
     ["What was missing from the three men when they came out?", "Even the smell of fire", "Their shoes", "Their names", "Their hats", "27"],
     ["What did the king do for the three men afterward?", "Gave them success in Babylon", "Sent them to Egypt", "Put them in prison", "Made them soldiers", "30"],
+    ["Which line best sums up Daniel 3?", "Three friends are kept safe in a fiery furnace", "Daniel is thrown to the lions for praying", "Daniel tells the king his dream of a great statue", "Nebuchadnezzar loses his mind until he honors God", "1-30"],
   ],
   4: [
     "y-dan4",
@@ -37,6 +40,7 @@ export default {
     ["What did Daniel tell the king to do?", "Stop sinning and be kind to the poor", "Plant a new tree", "Go to war", "Build a wall", "27"],
     ["What was the king boasting about on the palace roof?", "Babylon, the city he had built", "His sons", "His horses", "His gardens in Egypt", "29-30"],
     ["What did the king do when his reason returned?", "Praised the Most High", "Left Babylon", "Forgot everything", "Punished Daniel", "34"],
+    ["Which line best sums up Daniel 4?", "Nebuchadnezzar loses his mind until he honors God", "Three friends are kept safe in a fiery furnace", "Many who sleep in the dust will awake", "Daniel prays for his people, and Gabriel comes", "1-37"],
   ],
   5: [
     "pro14",
@@ -47,6 +51,7 @@ export default {
     ["What did MENE mean?", "God has numbered your kingdom", "The king is great", "A feast is coming", "Build a wall", "26"],
     ["What did TEKEL mean?", "You have been weighed and found lacking", "You will live forever", "You are rich", "You must travel", "27"],
     ["Who took the kingdom after that night?", "Darius the Mede", "Nebuchadnezzar", "Daniel", "Pharaoh", "30-31"],
+    ["Which line best sums up Daniel 5?", "A hand writes on the wall at a feast", "A vision of a ram and a goat", "Many who sleep in the dust will awake", "A shining messenger comes after three weeks of fasting", "1-31"],
   ],
   6: [
     "pro15", "pro16",
@@ -56,6 +61,7 @@ export default {
     ["How did the king spend that night?", "Without food or sleep", "At a feast", "Hunting", "Reading laws", "18"],
     ["What did the king ask at the den?", "Has your God been able to rescue you?", "Are the lions hungry?", "Who are you?", "Where are the guards?", "20"],
     ["Why was Daniel not hurt?", "He had trusted in his God", "The lions were old", "He had a sword", "He climbed out", "23"],
+    ["Which line best sums up Daniel 6?", "Daniel is thrown to the lions for praying", "Daniel dreams of four beasts from the sea", "Daniel and his friends eat vegetables and stay healthy", "Nebuchadnezzar loses his mind until he honors God", "1-28"],
   ],
   7: [
     "y-dan7",
@@ -66,6 +72,7 @@ export default {
     ["How long will the kingdom of the one like a Son of Man last?", "Forever", "Seventy years", "Forty days", "A thousand days", "14"],
     ["What do the four beasts stand for?", "Four kings", "Four rivers", "Four seasons", "Four cities", "17"],
     ["Who will receive the kingdom?", "The holy people of the Most High", "The beasts", "The wise men of Babylon", "The sailors", "18"],
+    ["Which line best sums up Daniel 7?", "Daniel dreams of four beasts from the sea", "A hand writes on the wall at a feast", "Daniel and his friends eat vegetables and stay healthy", "Many who sleep in the dust will awake", "1-28"],
   ],
   8: [
     ["Which two animals fought in Daniel's vision?", "A ram and a goat", "A lion and a bear", "A bull and a dog", "Two eagles", "3-7"],
@@ -74,6 +81,7 @@ export default {
     ["Which kings does the two-horned ram stand for?", "The kings of Media and Persia", "The kings of Egypt", "The kings of Israel and Judah", "The kings of Rome", "20"],
     ["Which kingdom does the goat stand for?", "Greece", "Babylon", "Egypt", "Judah", "21"],
     ["What happened to Daniel after the vision?", "He was sick for days", "He danced", "He went to Jerusalem", "He forgot it", "27"],
+    ["Which line best sums up Daniel 8?", "A vision of a ram and a goat", "A hand writes on the wall at a feast", "Nebuchadnezzar loses his mind until he honors God", "Daniel and his friends eat vegetables and stay healthy", "1-27"],
   ],
   9: [
     ["Which prophet's writings was Daniel reading?", "Jeremiah's", "Jonah's", "Amos's", "Samuel's", "2"],
@@ -83,6 +91,7 @@ export default {
     ["Why did Daniel ask God to listen?", "Because of God's great mercy", "Because the people were good", "Because he was old", "Because the king asked", "18"],
     ["Who came while Daniel was still praying?", "Gabriel", "Michael", "Darius", "Meshach", "21"],
     ["What did Gabriel tell Daniel about himself?", "You are greatly loved", "You are too late", "You must be silent", "You will be king", "23"],
+    ["Which line best sums up Daniel 9?", "Daniel prays for his people, and Gabriel comes", "Three friends are kept safe in a fiery furnace", "Nebuchadnezzar loses his mind until he honors God", "Daniel dreams of four beasts from the sea", "1-27"],
   ],
   10: [
     ["How long had Daniel been mourning?", "Three weeks", "One day", "Forty days", "A year", "2"],
@@ -92,6 +101,7 @@ export default {
     ["What was Daniel told not to do?", "Be afraid", "Eat", "Write", "Stand", "12"],
     ["Which chief prince came to help the messenger?", "Michael", "Gabriel", "Darius", "Belteshazzar", "13"],
     ["What did Daniel receive when he was touched?", "Strength", "Gold", "A sword", "A new name", "18-19"],
+    ["Which line best sums up Daniel 10?", "A shining messenger comes after three weeks of fasting", "Daniel and his friends eat vegetables and stay healthy", "Nebuchadnezzar loses his mind until he honors God", "Daniel is thrown to the lions for praying", "1-21"],
   ],
   11: [
     ["How many more kings were to rise in Persia?", "Three, and then a fourth", "Ten", "Seven", "None", "2"],
@@ -100,6 +110,7 @@ export default {
     ["What will the people who know their God do?", "Be strong and take action", "Run away", "Fall asleep", "Give up", "32"],
     ["What will the wise among the people do for many?", "Help them understand", "Give them gold", "Lead them to war", "Send them away", "33"],
     ["What does the proud king do in verse 36?", "Lifts himself above every god", "Prays to the God of heaven", "Helps the poor", "Gives up his throne", "36"],
+    ["Which line best sums up Daniel 11?", "Kings of the north and south fight", "Daniel is thrown to the lions for praying", "A hand writes on the wall at a feast", "A vision of a ram and a goat", "1-45"],
   ],
   12: [
     ["Who will stand up for Daniel's people?", "Michael", "Gabriel", "Cyrus", "Darius", "1"],
@@ -108,5 +119,6 @@ export default {
     ["What was Daniel told to do with the book?", "Seal it", "Burn it", "Read it to the king", "Throw it in the river", "4"],
     ["What was the man in linen standing above?", "The waters of the river", "The city wall", "The temple", "A mountain", "6-7"],
     ["What was Daniel told he would do at the end?", "Rest, and rise to receive his share", "Become king", "Return to Jerusalem at once", "Write another book", "13"],
+    ["Which line best sums up Daniel 12?", "Many who sleep in the dust will awake", "Kings of the north and south fight", "A vision of a ram and a goat", "Daniel dreams of four beasts from the sea", "1-13"],
   ],
 };

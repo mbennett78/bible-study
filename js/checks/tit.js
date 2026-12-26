@@ -8,6 +8,7 @@ export default {
     ["What must an overseer hold firmly to?", "The faithful word", "His money", "His sword", "His house", "9"],
     ["To whom are all things pure?", "The pure", "The rich", "The strong", "The famous", "15"],
     ["What do some people profess, but deny by what they do?", "That they know God", "That they are poor", "That they are Greek", "That they love music", "16"],
+    ["Which line best sums up Titus 1?", "Titus is to appoint elders in Crete", "What to teach older and younger people", "Be ready for good work, saved by mercy", "Run the race with your eyes on Jesus", "1-16"],
   ],
   2: [
     ["What was Titus to teach?", "Things that fit sound teaching", "How to farm", "The history of Crete", "How to be rich", "1"],
@@ -16,6 +17,7 @@ export default {
     ["Of what was Titus to be an example?", "Good deeds", "Great speeches", "Fast running", "Fine clothes", "7"],
     ["What has appeared, bringing salvation?", "The grace of God", "A new star", "A Roman king", "A great army", "11"],
     ["What are we waiting for?", "The blessed hope, the appearing of Christ", "A better house", "A new letter", "The harvest", "13"],
+    ["Which line best sums up Titus 2?", "What to teach older and younger people", "Titus is to appoint elders in Crete", "Do not stop meeting together, and hold on", "Melchizedek, the priest who was also a king", "1-15"],
   ],
   3: [
     ["To whom should believers be subject?", "Rulers and authorities", "No one", "Only their friends", "Only the wise", "1"],
@@ -24,5 +26,6 @@ export default {
     ["What should Titus avoid?", "Foolish arguments", "Good works", "Helping others", "Prayer", "9"],
     ["How many warnings should a person who causes divisions be given?", "One or two", "Ten", "None", "Seventy", "10"],
     ["Where did Paul plan to spend the winter?", "Nicopolis", "Crete", "Rome", "Ephesus", "12"],
+    ["Which line best sums up Titus 3?", "Be ready for good work, saved by mercy", "Titus is to appoint elders in Crete", "What to teach older and younger people", "A better covenant with better promises", "1-15"],
   ],
 };

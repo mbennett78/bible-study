@@ -9,5 +9,6 @@ export default {
     ["To what does Jude compare them?", "Clouds without water", "Strong towers", "Bright lamps", "Good shepherds", "12"],
     ["Who prophesied that the Lord would come with thousands of His holy ones?", "Enoch", "Noah", "Balaam", "Korah", "14"],
     ["How should we treat those who doubt?", "With mercy", "With anger", "With silence", "With jokes", "22"],
+    ["Which line best sums up Jude?", "Fight for the faith, and beware of ungodly people who slip in", "Fan your gift into flame, and do not be ashamed", "A good soldier, an athlete and a farmer", "Hard times will come, but Scripture is God-breathed", "1-25"],
   ],
 };

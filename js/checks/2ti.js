@@ -8,6 +8,7 @@ export default {
     ["Of what should Timothy not be ashamed?", "The testimony about our Lord", "His age", "His clothes", "His hometown", "8"],
     ["What did Paul know?", "Whom he had believed", "When he would go home", "How to build a ship", "The name of every star", "12"],
     ["Who often refreshed Paul and searched for him in Rome?", "Onesiphorus", "Demas", "Phygelus", "Hermogenes", "16-17"],
+    ["Which line best sums up 2 Timothy 1?", "Fan your gift into flame, and do not be ashamed", "Welcome strangers, and Jesus is always the same", "Jesus became like His brothers to help them", "Hard times will come, but Scripture is God-breathed", "1-18"],
   ],
   2: [
     ["What should Timothy do with what he heard from Paul?", "Teach it to faithful people", "Keep it secret", "Forget it", "Sell it", "2"],
@@ -17,6 +18,7 @@ export default {
     ["How should a good worker handle the word of truth?", "Accurately, or rightly", "Quickly", "Secretly", "Carelessly", "15"],
     ["What should Timothy pursue?", "Righteousness, faith, love and peace", "Riches", "Arguments", "Fame", "22"],
     ["What must the Lord's servant not be?", "Quarrelsome", "Kind", "Patient", "Able to teach", "24"],
+    ["Which line best sums up 2 Timothy 2?", "A good soldier, an athlete and a farmer", "Paul asks that Onesimus be welcomed as a brother", "Fan your gift into flame, and do not be ashamed", "Melchizedek, the priest who was also a king", "1-26"],
   ],
   3: [
     "bv24",
@@ -26,6 +28,7 @@ export default {
     ["What will happen to all who want to live godly lives in Christ?", "They will be persecuted", "They will be rich", "They will be famous", "They will never be sad", "12"],
     ["Since when had Timothy known the Scriptures?", "Since childhood", "Since last year", "Since he met Titus", "Since he became old", "15"],
     ["What does Scripture equip God's servant for?", "Every good work", "Long journeys", "Great wealth", "Winning wars", "17"],
+    ["Which line best sums up 2 Timothy 3?", "Hard times will come, but Scripture is God-breathed", "Jesus the high priest, and milk instead of solid food", "Paul asks that Onesimus be welcomed as a brother", "Fan your gift into flame, and do not be ashamed", "1-17"],
   ],
   4: [
     "y-2ti4",
@@ -36,5 +39,6 @@ export default {
     ["Who alone was still with Paul?", "Luke", "Titus", "Demas", "Crescens", "11"],
     ["What did Paul ask Timothy to bring?", "His cloak and the books", "Bread and fish", "A sword", "Gold", "13"],
     ["Who stood with Paul when everyone left him?", "The Lord", "The governor", "Alexander", "The soldiers", "16-17"],
+    ["Which line best sums up 2 Timothy 4?", "Preach the word: I have finished the race", "A better covenant with better promises", "Paul asks that Onesimus be welcomed as a brother", "The Son is greater than the angels", "1-22"],
   ],
 };

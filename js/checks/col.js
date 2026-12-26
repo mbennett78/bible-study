@@ -8,6 +8,7 @@ export default {
     ["What does Christ do for all things?", "Holds them together", "Hides them", "Counts them", "Sells them", "17"],
     ["What is the mystery now shown to God's people?", "Christ in you, the hope of glory", "The number of the stars", "The way to Rome", "The age of the earth", "27"],
     ["How did Christ make peace?", "Through the blood of His cross", "With an army", "With gold", "By a letter", "20"],
+    ["Which line best sums up Colossians 1?", "Christ is over all creation", "How to care for widows and elders", "The tongue is small but powerful", "Do not be fooled by rules and empty ideas", "1-29"],
   ],
   2: [
     ["What is hidden in Christ?", "All the treasures of wisdom and knowledge", "The gold of kings", "The city's keys", "Old scrolls", "3"],
@@ -16,6 +17,7 @@ export default {
     ["What lives in Christ in bodily form?", "The fullness of God", "A small part of God", "The wisdom of Greece", "The strength of Rome", "9"],
     ["What did God do with the record of debt against us?", "Nailed it to the cross", "Kept it", "Read it aloud", "Sent it to Rome", "14"],
     ["What are food rules and festivals compared to?", "A shadow of things to come", "A bright lamp", "A strong wall", "A full cup", "16-17"],
+    ["Which line best sums up Colossians 2?", "Do not be fooled by rules and empty ideas", "Pray, speak with grace, and greetings", "What overseers and deacons should be like", "Timothy must train himself and set an example", "1-23"],
   ],
   3: [
     "x-col3",
@@ -25,6 +27,7 @@ export default {
     ["How should we forgive?", "As the Lord forgave us", "Only our friends", "Only once", "When we feel like it", "13"],
     ["What are children told to do?", "Obey their parents", "Teach their parents", "Leave home", "Stay silent", "20"],
     ["In whose name should we do everything?", "The Lord Jesus", "Our own", "The king", "Paul", "17"],
+    ["Which line best sums up Colossians 3?", "Set your minds on things above", "How to care for widows and elders", "What overseers and deacons should be like", "Pray for everyone, and instructions for worship", "1-25"],
   ],
   4: [
     "y-col4",
@@ -35,5 +38,6 @@ export default {
     ["Which faithful brother came with Tychicus?", "Onesimus", "Apollos", "Gaius", "Silas", "9"],
     ["Who was always struggling in prayer for them?", "Epaphras", "Demas", "Archippus", "Nympha", "12"],
     ["What did Paul ask them to remember?", "His chains", "His birthday", "His old home", "His shoes", "18"],
+    ["Which line best sums up Colossians 4?", "Pray, speak with grace, and greetings", "Do not be fooled by rules and empty ideas", "The love of money, and fighting the good fight", "Set your minds on things above", "1-18"],
   ],
 };

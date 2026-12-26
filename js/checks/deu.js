@@ -8,6 +8,7 @@ export default {
     ["How were judges to treat the small and the great?", "Listen to both alike", "Favor the great", "Favor the small", "Send both away", "17"],
     ["How did God carry Israel in the wilderness?", "As a man carries his son", "Like a bag of grain", "On a ship", "Like a lamb in a net", "31"],
     ["Which man would see the good land because he followed the LORD fully?", "Caleb", "Korah", "Aaron", "Balaam", "36"],
+    ["Which line best sums up Deuteronomy 1?", "Moses retells how Israel refused to enter the land", "Clean and unclean food, and giving a tenth", "Leave some of the harvest for the poor", "New tablets, and a call to fear, love and serve God", "1-46"],
   ],
   2: [
     ["Whose family lived in Seir?", "Esau's", "Lot's", "Ishmael's", "Pharaoh's", "4"],
@@ -16,6 +17,7 @@ export default {
     ["To whom had God given the land of Moab?", "The children of Lot", "The children of Esau", "Israel", "Egypt", "9"],
     ["Which king would not let Israel pass?", "Sihon", "Og", "Balak", "Pharaoh", "30"],
     ["What kind of words did Moses first send to Sihon?", "Words of peace", "Words of war", "A song", "A joke", "26"],
+    ["Which line best sums up Deuteronomy 2?", "Moses retells the walk past Edom, Moab and Ammon", "Joshua will lead, and the law is to be read aloud", "Honest weights, and marrying a brother's widow", "Bring the first fruits and remember Egypt", "1-37"],
   ],
   3: [
     ["Which king of Bashan fought Israel?", "Og", "Sihon", "Balak", "Eglon", "1"],
@@ -24,6 +26,7 @@ export default {
     ["What did Moses beg God to let him do?", "Cross over and see the good land", "Go back to Egypt", "Be a king", "Rest at home", "25"],
     ["From where did Moses see the land?", "The top of Pisgah", "The walls of Jericho", "A boat", "Mount Sinai", "27"],
     ["Whom was Moses to encourage?", "Joshua", "Og", "Aaron", "Korah", "28"],
+    ["Which line best sums up Deuteronomy 3?", "Og is defeated, and Moses may only see the land from afar", "Remember the wilderness, when God fed and humbled you", "An unsolved death, family rights and other laws", "God chose Israel because He loved them, not for their size", "1-29"],
   ],
   4: [
     ["What were the people not to do to God's word?", "Add to it or take from it", "Read it", "Teach it", "Sing it", "2"],
@@ -32,6 +35,7 @@ export default {
     ["How would they find God if they turned to Him?", "By seeking with all their heart", "By climbing a tower", "By paying gold", "By traveling far", "29"],
     ["How does Moses describe God in verse 31?", "Compassionate", "Forgetful", "Weary", "Distant", "31"],
     ["How many other gods are there beside the LORD?", "None", "One", "Seven", "Many", "35, 39"],
+    ["Which line best sums up Deuteronomy 4?", "Do not forget what you saw, and do not make idols", "Every seventh year, cancel debts and free servants", "Honest weights, and marrying a brother's widow", "A choice between a blessing and a curse", "1-49"],
   ],
   5: [
     ["What does this chapter repeat?", "The Ten Commandments", "A list of tribes", "The story of Noah", "A song of David", "6-21"],
@@ -40,6 +44,7 @@ export default {
     ["What were the people told to remember on the Sabbath?", "They were slaves in Egypt", "They were kings", "They were rich", "They were shepherds", "15"],
     ["What did God write the commands on?", "Two stone tablets", "A scroll", "A wall", "A gold plate", "22"],
     ["What were the people afraid of?", "Hearing God's voice and the great fire", "The river", "Giants", "The dark road", "25"],
+    ["Which line best sums up Deuteronomy 5?", "Moses repeats the Ten Commandments", "Worship at the one place God chooses", "Rules for judges and for a future king", "Lost animals, roof railings and marriage laws", "1-33"],
   ],
   6: [
     "x-deu6b", "law16",
@@ -49,6 +54,7 @@ export default {
     ["Where were they to write the words?", "On their doorposts and gates", "On their shoes", "On the trees", "On coins", "9"],
     ["What might people forget when they are full?", "The LORD", "Their names", "Their houses", "How to farm", "11-12"],
     ["What were parents to tell children who ask?", "How the LORD brought us out of Egypt", "Nothing", "Ask a priest", "Wait until you are older", "20-21"],
+    ["Which line best sums up Deuteronomy 6?", "Love the LORD with all your heart, and teach your children", "Moses retells the walk past Edom, Moab and Ammon", "Joshua will lead, and the law is to be read aloud", "Og is defeated, and Moses may only see the land from afar", "1-25"],
   ],
   7: [
     ["What were the people to do with the altars of idols?", "Break them down", "Use them", "Paint them", "Sell them", "5"],
@@ -57,6 +63,7 @@ export default {
     ["For how many generations does God keep His covenant?", "A thousand", "Two", "Seven", "Forty", "9"],
     ["How would God clear out the nations?", "Little by little", "In one hour", "With a flood", "By a letter", "22"],
     ["What were they not to bring into their houses?", "An idol", "Bread", "A lamp", "Children", "26"],
+    ["Which line best sums up Deuteronomy 7?", "God chose Israel because He loved them, not for their size", "Stones on Mount Ebal, and curses read aloud", "Moses retells how Israel refused to enter the land", "Safe cities, and rules for honest witnesses", "1-26"],
   ],
   8: [
     "y-deu8",
@@ -66,6 +73,7 @@ export default {
     ["What kind of land was God bringing them to?", "A good land with streams and springs", "A dry desert", "An island", "A frozen land", "7"],
     ["What were they to do when they had eaten?", "Bless the LORD", "Sleep", "Complain", "Go to war", "10"],
     ["Who gives the power to get wealth?", "The LORD", "The king", "The strong", "The land", "18"],
+    ["Which line best sums up Deuteronomy 8?", "Remember the wilderness, when God fed and humbled you", "A long list of blessings and curses", "Every seventh year, cancel debts and free servants", "Who may join the assembly, and keeping the camp clean", "1-20"],
   ],
   9: [
     ["What did Moses call the people?", "Stubborn, or stiff-necked", "Perfect", "Tiny", "Clever", "6"],
@@ -74,6 +82,7 @@ export default {
     ["What had the people made while Moses was away?", "A metal calf", "A tower", "A boat", "A wall", "12, 16"],
     ["What did Moses do with the two tablets?", "Broke them", "Hid them", "Sold them", "Gave them to Aaron", "17"],
     ["What did Moses do for the people?", "Prayed for them", "Left them", "Fought them", "Forgot them", "18-19, 26"],
+    ["Which line best sums up Deuteronomy 9?", "The land is not a reward: remember the golden calf", "Do not follow anyone who leads you to other gods", "Moses retells the walk past Edom, Moab and Ammon", "Every seventh year, cancel debts and free servants", "1-29"],
   ],
   10: [
     "y-deu10",
@@ -83,6 +92,7 @@ export default {
     ["What does the LORD ask of Israel?", "To fear, love and serve Him", "To build a palace", "To be rich", "To stay in the desert", "12"],
     ["Whom does God love and give food and clothing?", "The stranger", "Only kings", "Only the strong", "Only priests", "18"],
     ["How many people went down to Egypt?", "Seventy", "Twelve", "A thousand", "Two", "22"],
+    ["Which line best sums up Deuteronomy 10?", "New tablets, and a call to fear, love and serve God", "Lost animals, roof railings and marriage laws", "Safe cities, and rules for honest witnesses", "Og is defeated, and Moses may only see the land from afar", "1-22"],
   ],
   11: [
     ["What were the people to love?", "The LORD their God", "Gold", "The hills", "War", "1"],
@@ -91,6 +101,7 @@ export default {
     ["What did Moses set before the people?", "A blessing and a curse", "Bread and water", "Two kings", "Two roads to Egypt", "26"],
     ["What would bring the blessing?", "Listening to God's commands", "Being strong", "Having many sheep", "Living near a river", "27"],
     ["On which mountain was the blessing to be placed?", "Gerizim", "Ebal", "Sinai", "Nebo", "29"],
+    ["Which line best sums up Deuteronomy 11?", "A choice between a blessing and a curse", "The song of Moses about God, the Rock", "Leave some of the harvest for the poor", "Clean and unclean food, and giving a tenth", "1-32"],
   ],
   12: [
     ["What were the people to destroy?", "The places where idols were served", "Their own houses", "The rivers", "The fields", "2"],
@@ -99,6 +110,7 @@ export default {
     ["What were they not to eat?", "Blood", "Bread", "Fruit", "Honey", "16"],
     ["Whom were they not to forget?", "The Levite", "The Egyptian king", "The spies", "The giants", "19"],
     ["What were they not to do to God's commands?", "Add or take away", "Learn them", "Write them", "Keep them", "32"],
+    ["Which line best sums up Deuteronomy 12?", "Worship at the one place God chooses", "Israel renews the covenant in Moab", "God will raise up a prophet like Moses", "Three feasts to keep each year", "1-32"],
   ],
   13: [
     ["Whom should the people not follow?", "Someone who says to serve other gods", "Moses", "A priest", "Their parents", "1-3"],
@@ -107,6 +119,7 @@ export default {
     ["Who might secretly try to lead someone away?", "Even a close relative or friend", "Only strangers", "Only kings", "Only enemies", "6"],
     ["What should they do when they heard a city had turned to idols?", "Look into it carefully", "Believe it at once", "Join in", "Ignore it", "14"],
     ["What were they to do in the LORD's eyes?", "What is right", "What is easy", "Whatever they wished", "Nothing", "18"],
+    ["Which line best sums up Deuteronomy 13?", "Do not follow anyone who leads you to other gods", "Moses blesses each tribe before he dies", "The land is not a reward: remember the golden calf", "Lost animals, roof railings and marriage laws", "1-18"],
   ],
   14: [
     ["What does Moses call the people?", "Children of the LORD", "Kings of the earth", "Servants of Moses", "Strangers", "1"],
@@ -115,6 +128,7 @@ export default {
     ["What were they to set aside each year?", "A tenth of what the field gave", "Half their animals", "All their gold", "One coin", "22"],
     ["What could people do who lived too far to carry the tithe?", "Turn it into money and take that", "Keep it", "Throw it away", "Give it to a king", "24-25"],
     ["Every three years, who shared the tithe?", "The Levite, stranger, orphan and widow", "Only the king", "Only soldiers", "No one", "28-29"],
+    ["Which line best sums up Deuteronomy 14?", "Clean and unclean food, and giving a tenth", "Moses sees the land and dies on Mount Nebo", "Moses repeats the Ten Commandments", "An unsolved death, family rights and other laws", "1-29"],
   ],
   15: [
     ["Every how many years were debts let go?", "Seven", "Three", "Fifty", "Ten", "1"],
@@ -123,6 +137,7 @@ export default {
     ["When did a Hebrew servant go free?", "The seventh year", "The first year", "Never", "The fortieth year", "12"],
     ["How was the servant to be sent away?", "With generous gifts", "With nothing", "At night", "With a bill", "13-14"],
     ["Which animals were set apart for the LORD?", "Firstborn males of the herd and flock", "All donkeys", "The oldest sheep", "Only birds", "19"],
+    ["Which line best sums up Deuteronomy 15?", "Every seventh year, cancel debts and free servants", "Stones on Mount Ebal, and curses read aloud", "Moses retells how Israel refused to enter the land", "An unsolved death, family rights and other laws", "1-23"],
   ],
   16: [
     ["Which feast reminded them of leaving Egypt?", "Passover", "Weeks", "Trumpets", "Purim", "1"],
@@ -131,6 +146,7 @@ export default {
     ["After what did they keep the Feast of Booths?", "Gathering in the harvest", "A battle", "A wedding", "Planting", "13"],
     ["How many times a year did the men appear before the LORD?", "Three", "Once", "Seven", "Twelve", "16"],
     ["What were judges not to take?", "A bribe", "A rest", "A seat", "A wife", "19"],
+    ["Which line best sums up Deuteronomy 16?", "Three feasts to keep each year", "Israel renews the covenant in Moab", "Moses repeats the Ten Commandments", "A long list of blessings and curses", "1-22"],
   ],
   17: [
     ["How many witnesses were needed before someone could be put to death?", "Two or three", "One", "Seven", "None", "6"],
@@ -139,6 +155,7 @@ export default {
     ["What was the king not to gather for himself?", "Many horses, wives, and much gold", "Books", "Friends", "Bread", "16-17"],
     ["What was the king to write for himself?", "A copy of the law", "A list of enemies", "A song", "A map", "18"],
     ["How often was the king to read the law?", "All the days of his life", "Once a year", "Once", "On feast days only", "19"],
+    ["Which line best sums up Deuteronomy 17?", "Rules for judges and for a future king", "Leave some of the harvest for the poor", "A long list of blessings and curses", "Clean and unclean food, and giving a tenth", "1-20"],
   ],
   18: [
     ["What was the Levites' inheritance?", "The LORD", "A great field", "A city of gold", "A river", "2"],
@@ -147,6 +164,7 @@ export default {
     ["Whom would God raise up like Moses?", "A prophet", "A king of Egypt", "A giant", "A builder", "15"],
     ["Where would God put His words?", "In the prophet's mouth", "In a box", "In a river", "On a tree", "18"],
     ["How would they know a prophet's word was not from the LORD?", "It did not come true", "It was short", "It was spoken softly", "It was hard", "22"],
+    ["Which line best sums up Deuteronomy 18?", "God will raise up a prophet like Moses", "The song of Moses about God, the Rock", "A choice between a blessing and a curse", "Stones on Mount Ebal, and curses read aloud", "1-22"],
   ],
   19: [
     ["How many cities were they first to set apart?", "Three", "One", "Seven", "Twelve", "2"],
@@ -155,6 +173,7 @@ export default {
     ["What were they not to move?", "A neighbor's boundary stone", "Their tent", "A well", "A tree", "14"],
     ["How many witnesses were needed to decide a matter?", "Two or three", "One", "Ten", "None", "15"],
     ["What happened to a false witness?", "What he planned for the other was done to him", "Nothing", "He was paid", "He became a judge", "18-19"],
+    ["Which line best sums up Deuteronomy 19?", "Safe cities, and rules for honest witnesses", "Bring the first fruits and remember Egypt", "Worship at the one place God chooses", "Stones on Mount Ebal, and curses read aloud", "1-21"],
   ],
   20: [
     ["Why should they not fear a big army?", "The LORD is with them", "They are bigger", "They can hide", "They have more horses", "1"],
@@ -163,6 +182,7 @@ export default {
     ["Why was a fearful man sent home?", "So others would not lose heart too", "So he could cook", "So he could be king", "Because he was old", "8"],
     ["What were they to offer a city first?", "Peace", "Gold", "A race", "A feast", "10"],
     ["What were they not to cut down?", "Fruit trees", "Thorns", "Tents", "Reeds", "19"],
+    ["Which line best sums up Deuteronomy 20?", "Rules for going to war", "Three feasts to keep each year", "Choose life: God's word is near you", "Worship at the one place God chooses", "1-20"],
   ],
   21: [
     ["What did elders measure when someone was found dead in a field?", "The distance to the nearest cities", "The river", "The tree", "The road to Egypt", "2"],
@@ -171,6 +191,7 @@ export default {
     ["Who judged a son who would not obey?", "The elders of the city", "The soldiers", "The children", "The king of Moab", "19"],
     ["When was a man hung on a tree to be buried?", "The same day", "After a week", "After a month", "Never", "23"],
     ["What was the land that must not be made unclean?", "The land God gave them", "Egypt", "The desert", "Babylon", "23"],
+    ["Which line best sums up Deuteronomy 21?", "An unsolved death, family rights and other laws", "God will raise up a prophet like Moses", "Honest weights, and marrying a brother's widow", "Moses retells the walk past Edom, Moab and Ammon", "1-23"],
   ],
   22: [
     "stem10",
@@ -180,6 +201,7 @@ export default {
     ["What were you to do with a mother bird on a nest?", "Let her go", "Catch her", "Cage her", "Feed her bread", "6-7"],
     ["Which two animals were not to plow together?", "An ox and a donkey", "Two oxen", "Two horses", "A sheep and a goat", "10"],
     ["What were they to make on the corners of their cloaks?", "Tassels", "Pockets", "Bells", "Buttons", "12"],
+    ["Which line best sums up Deuteronomy 22?", "Lost animals, roof railings and marriage laws", "The land is not a reward: remember the golden calf", "Rules for judges and for a future king", "Choose life: God's word is near you", "1-30"],
   ],
   23: [
     ["Why were the Ammonites and Moabites kept out?", "They did not bring Israel bread and water", "They were too tall", "They lived too far", "They were poor", "3-4"],
@@ -188,6 +210,7 @@ export default {
     ["What were they to do with a slave who ran to them?", "Let him live with them", "Send him back", "Sell him", "Hide from him", "15-16"],
     ["What were they not to charge a brother?", "Interest", "Rent", "A tax", "A toll", "19"],
     ["What could you do in a neighbor's vineyard?", "Eat grapes, but not fill a basket", "Take all you can carry", "Cut the vines", "Nothing", "24"],
+    ["Which line best sums up Deuteronomy 23?", "Who may join the assembly, and keeping the camp clean", "New tablets, and a call to fear, love and serve God", "Do not forget what you saw, and do not make idols", "Remember the wilderness, when God fed and humbled you", "1-25"],
   ],
   24: [
     ["How long did a newly married man stay home?", "One year", "One week", "Forty days", "Seven years", "5"],
@@ -196,6 +219,7 @@ export default {
     ["When was a poor worker to be paid?", "The same day", "Once a year", "When he asked twice", "Never", "14-15"],
     ["Who was to be punished for a sin?", "The person who did it", "His children", "His father", "His neighbor", "16"],
     ["What were they to leave in the field?", "Forgotten grain for the poor", "Their tools", "Their animals", "Stones", "19"],
+    ["Which line best sums up Deuteronomy 24?", "Leave some of the harvest for the poor", "Rules for judges and for a future king", "A choice between a blessing and a curse", "God will raise up a prophet like Moses", "1-22"],
   ],
   25: [
     ["What were judges to do in court?", "Clear the innocent and condemn the guilty", "Help the rich", "Let everyone go", "Take gifts", "1"],
@@ -204,6 +228,7 @@ export default {
     ["What did the widow take off a brother who refused?", "His sandal", "His cloak", "His ring", "His hat", "9"],
     ["What kind of weights were they to have?", "Full and honest", "Light and heavy", "Hidden", "Gold", "15"],
     ["Which nation attacked the weak ones at the back?", "Amalek", "Egypt", "Edom", "Moab", "17-18"],
+    ["Which line best sums up Deuteronomy 25?", "Honest weights, and marrying a brother's widow", "Joshua will lead, and the law is to be read aloud", "Love the LORD with all your heart, and teach your children", "Moses retells the walk past Edom, Moab and Ammon", "1-19"],
   ],
   26: [
     ["What did the people bring to the priest in a basket?", "The first of the land's fruit", "Bread for soldiers", "Gold rings", "Letters", "2-4"],
@@ -212,6 +237,7 @@ export default {
     ["With whom were they to rejoice?", "The Levite and the stranger", "Only their family", "Only the king", "No one", "11"],
     ["Who was given the tithe in the third year?", "The Levite, stranger, orphan and widow", "The army", "The judge", "The merchants", "12"],
     ["What did God say Israel was?", "His treasured people", "His smallest worry", "A lost nation", "A nation of kings", "18"],
+    ["Which line best sums up Deuteronomy 26?", "Bring the first fruits and remember Egypt", "Rules for going to war", "The song of Moses about God, the Rock", "New tablets, and a call to fear, love and serve God", "1-19"],
   ],
   27: [
     ["What were they to set up after crossing the Jordan?", "Large stones covered with plaster", "A palace", "A golden statue", "Tents of silk", "2"],
@@ -220,6 +246,7 @@ export default {
     ["What kind of stones made the altar?", "Whole stones not cut with iron", "Bricks", "Gold blocks", "Carved stones", "5-6"],
     ["On which mountain did tribes stand to bless?", "Gerizim", "Ebal", "Sinai", "Nebo", "12"],
     ["What did the people answer after each curse?", "Amen", "No", "Never", "Hallelujah", "15"],
+    ["Which line best sums up Deuteronomy 27?", "Stones on Mount Ebal, and curses read aloud", "Safe cities, and rules for honest witnesses", "Clean and unclean food, and giving a tenth", "Do not follow anyone who leads you to other gods", "1-26"],
   ],
   28: [
     ["What would come if they obeyed God?", "Blessings", "A flood", "A long war", "A new law", "1-2"],
@@ -228,6 +255,7 @@ export default {
     ["What would they be to other nations if blessed?", "Lenders, not borrowers", "Servants", "Strangers", "Enemies of all", "12"],
     ["What would come if they did not obey?", "Curses", "More rain", "New friends", "Great riches", "15"],
     ["Where would the LORD scatter them?", "Among all peoples", "Only to Egypt", "Only to the sea", "To the mountains", "64"],
+    ["Which line best sums up Deuteronomy 28?", "A long list of blessings and curses", "Rules for going to war", "The song of Moses about God, the Rock", "Worship at the one place God chooses", "1-68"],
   ],
   29: [
     ["Where was the covenant in this chapter made?", "In the land of Moab", "At Jericho", "In Egypt", "In Bethlehem", "1"],
@@ -236,6 +264,7 @@ export default {
     ["Who else was the covenant for?", "People not there that day", "Only kings", "The Egyptians", "No one else", "14-15"],
     ["What would the nations ask?", "Why has the LORD done this to this land?", "Where is Moses?", "How tall are they?", "What is their song?", "24"],
     ["To whom do the secret things belong?", "The LORD", "The king", "The wise", "The priests", "29"],
+    ["Which line best sums up Deuteronomy 29?", "Israel renews the covenant in Moab", "Leave some of the harvest for the poor", "Rules for going to war", "Honest weights, and marrying a brother's widow", "1-29"],
   ],
   30: [
     "y-deu30",
@@ -245,6 +274,7 @@ export default {
     ["Where is the word?", "In your mouth and in your heart", "Across the ocean", "On the moon", "In a locked box", "14"],
     ["What did Moses set before them?", "Life and death", "Gold and silver", "Two kings", "Two doors", "15, 19"],
     ["Whom were they to love and hold on to?", "The LORD", "Moses", "Joshua", "The land", "20"],
+    ["Which line best sums up Deuteronomy 30?", "Choose life: God's word is near you", "Rules for judges and for a future king", "Moses repeats the Ten Commandments", "Moses blesses each tribe before he dies", "1-20"],
   ],
   31: [
     "x-deu31",
@@ -254,6 +284,7 @@ export default {
     ["How often was the law to be read to everyone?", "Every seven years", "Every day", "Once only", "Every fifty years", "10-11"],
     ["What did God tell Moses to write?", "A song", "A letter to Egypt", "A list of kings", "A map", "19"],
     ["Where was the book of the law placed?", "Beside the ark", "In the river", "In Moses' tent", "On a mountain", "26"],
+    ["Which line best sums up Deuteronomy 31?", "Joshua will lead, and the law is to be read aloud", "Do not forget what you saw, and do not make idols", "The land is not a reward: remember the golden calf", "Honest weights, and marrying a brother's widow", "1-30"],
   ],
   32: [
     ["What is most of this chapter?", "A song", "A list of laws", "A battle", "A letter", "1, 44"],
@@ -262,6 +293,7 @@ export default {
     ["What did Israel forget?", "The Rock who gave them birth", "Their tents", "Their names", "The road", "18"],
     ["What did Moses say God's words were to them?", "Their life", "A small thing", "A riddle", "A burden", "47"],
     ["What did God let Moses do from the mountain?", "See the land", "Enter the land", "Return to Egypt", "Build an altar", "49, 52"],
+    ["Which line best sums up Deuteronomy 32?", "The song of Moses about God, the Rock", "A choice between a blessing and a curse", "A long list of blessings and curses", "Who may join the assembly, and keeping the camp clean", "1-52"],
   ],
   33: [
     ["What did Moses do in this chapter?", "Blessed the tribes", "Counted the people", "Fought a king", "Built a wall", "1"],
@@ -270,6 +302,7 @@ export default {
     ["Whom did Moses call the beloved of the LORD?", "Benjamin", "Reuben", "Judah", "Zebulun", "12"],
     ["Which tribe did he compare to a lion's cub?", "Dan", "Levi", "Asher", "Joseph", "22"],
     ["What are underneath God's people?", "The everlasting arms", "Deep waters", "Hard stones", "Green fields", "27"],
+    ["Which line best sums up Deuteronomy 33?", "Moses blesses each tribe before he dies", "Do not forget what you saw, and do not make idols", "Safe cities, and rules for honest witnesses", "Leave some of the harvest for the poor", "1-29"],
   ],
   34: [
     "law17",
@@ -279,5 +312,6 @@ export default {
     ["How were Moses' eyes when he died?", "Still strong", "Blind", "Weak", "Closed for years", "7"],
     ["How long did the people mourn for Moses?", "Thirty days", "Seven days", "One day", "A year", "8"],
     ["Who led the people after Moses?", "Joshua", "Caleb", "Eleazar", "Aaron", "9"],
+    ["Which line best sums up Deuteronomy 34?", "Moses sees the land and dies on Mount Nebo", "Who may join the assembly, and keeping the camp clean", "Lost animals, roof railings and marriage laws", "Bring the first fruits and remember Egypt", "1-12"],
   ],
 };

@@ -9,5 +9,6 @@ export default {
     ["Edom hurt his brother. Who was that brother?", "Jacob", "Moab", "Saul", "Ammon", "10"],
     ["What will happen to Edom?", "As he has done, it will be done to him", "He will be king", "Nothing", "He will be rich", "15"],
     ["To whom will the kingdom belong?", "The LORD", "Edom", "Babylon", "Esau", "21"],
+    ["Which line best sums up Obadiah?", "Edom will fall because it did not help its brother", "Jonah is angry about mercy and a plant", "Nineveh listens and turns from evil", "The new temple's glory will be greater", "1-21"],
   ],
 };

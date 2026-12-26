@@ -7,6 +7,7 @@ export default {
     ["What else did God promise to give?", "Riches and honor", "A long beard", "A new land", "Many sons", "12"],
     ["What became as common as stones in Jerusalem?", "Silver and gold", "Bread", "Figs", "Books", "15"],
     ["From where did Solomon get horses?", "Egypt", "Greece", "Moab", "Persia", "16"],
+    ["Which line best sums up 2 Chronicles 1?", "Solomon asks for wisdom at Gibeon", "Micaiah warns Ahab, who dies in battle", "Hezekiah opens and cleans the temple", "Asa relies on Aram instead of the LORD", "1-17"],
   ],
   2: [
     ["What did Solomon decide to build?", "A house for the LORD and a palace", "A bridge", "A ship", "A wall in Egypt", "1"],
@@ -15,6 +16,7 @@ export default {
     ["What can the highest heaven not do?", "Contain God", "Rain", "Shine", "Move", "6"],
     ["What did Huram say showed God's love for His people?", "He made Solomon king", "He sent rain", "He gave them gold", "He gave them ships", "11"],
     ["How did the wood come to Joppa?", "On rafts by sea", "On camels", "On a bridge", "By river from Egypt", "16"],
+    ["Which line best sums up 2 Chronicles 2?", "Solomon asks Huram for workers and wood", "Abijah trusts God and defeats Jeroboam", "Jehoiada crowns Joash, and Athaliah falls", "Azariah encourages Asa to remove the idols", "1-18"],
   ],
   3: [
     "pl6",
@@ -24,6 +26,7 @@ export default {
     ["What two figures stood in the most holy place?", "Cherubim", "Lions", "Kings", "Bulls", "10"],
     ["What was the veil made of?", "Blue, purple and crimson, with fine linen", "Animal skin", "Black wool", "Paper", "14"],
     ["How many pillars stood in front?", "Two", "Seven", "Twelve", "Forty", "15"],
+    ["Which line best sums up 2 Chronicles 3?", "Solomon begins to build on Mount Moriah", "Jehoshaphat sends teachers through Judah", "Josiah's Passover, and his death in battle", "Asa prays, and God defeats the Cushites", "1-17"],
   ],
   4: [
     ["What was the altar made of?", "Bronze", "Wood", "Clay", "Glass", "1"],
@@ -32,6 +35,7 @@ export default {
     ["How many golden lampstands were there?", "Ten", "One", "Seven", "Three", "7"],
     ["How many tables were made?", "Ten", "One", "Two", "Twelve", "8"],
     ["Who made the pots, shovels and bowls?", "Huram", "Solomon's son", "Joab", "Nathan", "11"],
+    ["Which line best sums up 2 Chronicles 4?", "The bronze altar, the great basin and the lampstands", "Jerusalem falls, and Cyrus lets the people go home", "Athaliah takes the throne, and baby Joash is hidden", "Rehoboam makes Judah strong, and the Levites come to him", "1-22"],
   ],
   5: [
     ["What did Solomon bring into the temple?", "The things his father David had set apart", "Idols", "His horses", "Weapons", "1"],
@@ -40,6 +44,7 @@ export default {
     ["How did the singers and trumpeters sound?", "Like one voice", "Very sad", "Too loud", "Far away", "13"],
     ["What did the singers say about the LORD?", "He is good; His love lasts forever", "He is asleep", "He is new", "He is lost", "13"],
     ["What filled the house?", "A cloud", "Smoke of a fire", "Water", "Birds", "13-14"],
+    ["Which line best sums up 2 Chronicles 5?", "The ark is brought in, and a cloud fills the temple", "Jehoshaphat appoints judges and is corrected", "Jotham becomes strong because he follows God", "Athaliah takes the throne, and baby Joash is hidden", "1-14"],
   ],
   6: [
     ["What did Solomon say he had built?", "A house for God to live in", "A home for David", "A market", "A fort", "2"],
@@ -48,6 +53,7 @@ export default {
     ["What did Solomon ask God to do when people pray?", "Hear from heaven and forgive", "Stay silent", "Send gold", "Speak loudly", "21"],
     ["Who alone knows people's hearts?", "God", "The king", "The priest", "The prophet", "30"],
     ["Who else did Solomon pray for?", "The foreigner from far away", "Only his sons", "No one else", "The kings of Egypt only", "32-33"],
+    ["Which line best sums up 2 Chronicles 6?", "Solomon's prayer to dedicate the temple", "Jehoram kills his brothers and rules badly", "Abijah trusts God and defeats Jeroboam", "Azariah encourages Asa to remove the idols", "1-42"],
   ],
   7: [
     ["What came down when Solomon finished praying?", "Fire from heaven", "Snow", "A dove", "An army", "1"],
@@ -56,6 +62,7 @@ export default {
     ["When did the LORD appear to Solomon?", "At night", "At noon", "At breakfast", "During a battle", "12"],
     ["What does God ask His people to do in verse 14?", "Humble themselves, pray and turn from evil", "Build more", "Sing louder", "Travel far", "14"],
     ["What does God promise if His people humble themselves and pray?", "Forgive and heal their land", "Make them kings", "Give them gold", "Send them away", "14"],
+    ["Which line best sums up 2 Chronicles 7?", "Fire falls, and God answers Solomon's prayer", "Jehoshaphat appoints judges and is corrected", "Uzziah grows proud and burns incense in the temple", "God saves Jerusalem from Sennacherib", "1-22"],
   ],
   8: [
     ["How long did Solomon's building take?", "Twenty years", "Seven days", "Forty years", "Two years", "1"],
@@ -64,6 +71,7 @@ export default {
     ["What did Solomon offer on the altar?", "Burnt offerings", "Nothing", "Gold cups", "Books", "12"],
     ["Whose order did Solomon follow for the priests?", "His father David's", "Hiram's", "Pharaoh's", "Joab's", "14"],
     ["What did Solomon's men bring back from Ophir?", "Gold", "Fish", "Wood only", "Wool", "18"],
+    ["Which line best sums up 2 Chronicles 8?", "Solomon builds cities and sets the priests' duties", "Josiah hears the book of the law and renews the covenant", "Uzziah grows proud and burns incense in the temple", "Singers go before the army, and God wins the battle", "1-18"],
   ],
   9: [
     ["Why did the queen of Sheba come?", "To test Solomon with hard questions", "To buy a house", "To fight", "To rest", "1"],
@@ -72,6 +80,7 @@ export default {
     ["What was Solomon's great throne made of?", "Ivory covered with gold", "Wood and stone", "Silver", "Bronze", "17"],
     ["How many lions stood on the six steps?", "Twelve", "Two", "Six", "Seven", "19"],
     ["For how many years did Solomon rule?", "Forty", "Seven", "Twenty", "Seventy", "30"],
+    ["Which line best sums up 2 Chronicles 9?", "The queen of Sheba's visit, and Solomon's wealth", "Ahaz closes the temple, and prisoners are sent home", "Amaziah wins, then worships Edom's gods", "Josiah's Passover, and his death in battle", "1-31"],
   ],
   10: [
     ["Where did Rehoboam go to be made king?", "Shechem", "Jerusalem", "Bethel", "Hebron", "1"],
@@ -80,6 +89,7 @@ export default {
     ["How long did Rehoboam take to answer?", "Three days", "One hour", "Seven weeks", "A year", "5"],
     ["What did the older men tell Rehoboam?", "Be kind and speak good words", "Be harsh", "Run away", "Say nothing", "7"],
     ["What did Rehoboam do in the end?", "Answered the people harshly", "Thanked them", "Gave them gold", "Wept", "13-14"],
+    ["Which line best sums up 2 Chronicles 10?", "Rehoboam answers harshly, and the tribes leave", "The bronze altar, the great basin and the lampstands", "Jehoiada crowns Joash, and Athaliah falls", "Jotham becomes strong because he follows God", "1-19"],
   ],
   11: [
     ["Whom did Rehoboam want to fight?", "Israel", "Egypt", "Moab", "Syria", "1"],
@@ -88,6 +98,7 @@ export default {
     ["What did Rehoboam build in Judah?", "Strong cities", "Ships", "Idols of gold", "Gardens", "5"],
     ["Why did the priests and Levites come to Judah?", "Jeroboam would not let them serve the LORD", "They were hungry", "They wanted to see the king", "There was a flood", "13-14"],
     ["What did Jeroboam set up?", "Idols of goats and calves", "A school", "A hospital", "A bridge", "15"],
+    ["Which line best sums up 2 Chronicles 11?", "Rehoboam makes Judah strong, and the Levites come to him", "The ark is brought in, and a cloud fills the temple", "Josiah hears the book of the law and renews the covenant", "The bronze altar, the great basin and the lampstands", "1-23"],
   ],
   12: [
     ["What did Rehoboam do when he was strong?", "Left the LORD's law", "Gave thanks", "Built an altar to God", "Freed the people", "1"],
@@ -96,6 +107,7 @@ export default {
     ["What did the leaders do when they heard Shemaiah's words?", "Humbled themselves", "Laughed", "Fought the prophet", "Hid gold", "6"],
     ["What did Shishak take?", "The gold shields", "The ark of Noah", "The city gates", "The well", "9"],
     ["With what did Rehoboam replace the shields?", "Bronze ones", "Wooden ones", "Silver ones", "Nothing", "10"],
+    ["Which line best sums up 2 Chronicles 12?", "Shishak of Egypt attacks Jerusalem", "Hezekiah opens and cleans the temple", "Solomon asks for wisdom at Gibeon", "Asa relies on Aram instead of the LORD", "1-16"],
   ],
   13: [
     ["Which two kings fought in this chapter?", "Abijah and Jeroboam", "David and Saul", "Asa and Baasha", "Ahab and Jehu", "2-3"],
@@ -104,6 +116,7 @@ export default {
     ["What did Judah do when surrounded?", "Cried to the LORD", "Gave up", "Ran to the sea", "Sang to Baal", "14"],
     ["Who gave Judah the victory?", "God", "Egypt", "The Syrians", "A storm", "15-16"],
     ["Why did Judah win?", "They trusted in the LORD", "They had more men", "They had better swords", "They tricked them", "18"],
+    ["Which line best sums up 2 Chronicles 13?", "Abijah trusts God and defeats Jeroboam", "Jehoram kills his brothers and rules badly", "Solomon asks Huram for workers and wood", "Solomon's prayer to dedicate the temple", "1-22"],
   ],
   14: [
     ["What kind of king was Asa?", "One who did good and right", "One who loved idols", "One who was cruel", "One who ran away", "2"],
@@ -112,6 +125,7 @@ export default {
     ["Who came against Asa?", "Zerah the Ethiopian, or Cushite", "Pharaoh Neco", "Goliath", "Sennacherib", "9"],
     ["What did Asa pray?", "Help us, for we trust in You", "We are strong enough", "Send us gold", "Let us go home", "11"],
     ["Who struck down the enemy?", "The LORD", "Asa alone", "Egypt", "A lion", "12"],
+    ["Which line best sums up 2 Chronicles 14?", "Asa prays, and God defeats the Cushites", "Fire falls, and God answers Solomon's prayer", "Manasseh does evil, then humbles himself", "Solomon begins to build on Mount Moriah", "1-15"],
   ],
   15: [
     ["Upon whom did the Spirit of God come?", "Azariah son of Oded", "Asa's cook", "Jeroboam", "Zerah", "1"],
@@ -120,6 +134,7 @@ export default {
     ["What did Asa repair?", "The altar of the LORD", "A boat", "His palace", "A bridge", "8"],
     ["What did the people promise?", "To seek the LORD with all their heart", "To serve Asa forever", "To build a wall", "To pay a tax", "12"],
     ["How did Judah feel about the promise?", "Glad", "Angry", "Afraid", "Bored", "15"],
+    ["Which line best sums up 2 Chronicles 15?", "Azariah encourages Asa to remove the idols", "Rehoboam answers harshly, and the tribes leave", "Solomon asks Huram for workers and wood", "Solomon begins to build on Mount Moriah", "1-19"],
   ],
   16: [
     ["Which king of Israel came against Judah?", "Baasha", "Ahab", "Omri", "Jehu", "1"],
@@ -128,6 +143,7 @@ export default {
     ["What do the eyes of the LORD do?", "Move over the whole earth", "Stay closed", "Watch only kings", "Look at gold", "9"],
     ["What did Asa do to the seer?", "Put him in prison", "Thanked him", "Made him king", "Gave him a horse", "10"],
     ["What part of Asa was sick?", "His feet", "His eyes", "His hands", "His ears", "12"],
+    ["Which line best sums up 2 Chronicles 16?", "Asa relies on Aram instead of the LORD", "Shishak of Egypt attacks Jerusalem", "The queen of Sheba's visit, and Solomon's wealth", "God saves Jerusalem from Sennacherib", "1-14"],
   ],
   17: [
     ["Who became king after Asa?", "Jehoshaphat", "Joash", "Ahab", "Uzziah", "1"],
@@ -136,6 +152,7 @@ export default {
     ["What did Jehoshaphat's men teach in all the cities?", "The book of the law", "Music", "Farming", "Fighting", "9"],
     ["How did other kingdoms feel about Judah?", "Afraid of the LORD, so they did not fight", "Ready for war", "Jealous and loud", "Unaware", "10"],
     ["What did the Arabians bring Jehoshaphat?", "Flocks", "Ships", "Books", "Pearls", "11"],
+    ["Which line best sums up 2 Chronicles 17?", "Jehoshaphat sends teachers through Judah", "Amaziah wins, then worships Edom's gods", "Solomon's prayer to dedicate the temple", "Rehoboam answers harshly, and the tribes leave", "1-19"],
   ],
   18: [
     ["With whom did Jehoshaphat join by marriage?", "Ahab", "Hiram", "Pharaoh", "Asa", "1"],
@@ -144,6 +161,7 @@ export default {
     ["What did Micaiah say he must speak?", "What my God says", "What the king wants", "Nothing", "What the others said", "13"],
     ["What did Jehoshaphat do in the battle?", "Cried out, and the LORD helped him", "Ran to Egypt", "Changed clothes", "Shot an arrow", "31"],
     ["How did Ahab die?", "An arrow struck him", "He was ill", "He fell from a wall", "He drowned", "33-34"],
+    ["Which line best sums up 2 Chronicles 18?", "Micaiah warns Ahab, who dies in battle", "Solomon builds cities and sets the priests' duties", "Shishak of Egypt attacks Jerusalem", "Solomon asks for wisdom at Gibeon", "1-34"],
   ],
   19: [
     ["Who met Jehoshaphat when he came home?", "Jehu son of Hanani", "Elijah", "Ahab", "Micaiah", "1-2"],
@@ -152,6 +170,7 @@ export default {
     ["Whom did Jehoshaphat appoint in the cities?", "Judges", "Singers", "Cooks", "Kings", "5"],
     ["For whom were the judges to judge?", "The LORD, not man", "The king", "The rich", "Themselves", "6"],
     ["What did Jehoshaphat tell the judges God does not do?", "Take bribes or favor people", "Hear prayers", "See evil", "Speak", "7"],
+    ["Which line best sums up 2 Chronicles 19?", "Jehoshaphat appoints judges and is corrected", "Fire falls, and God answers Solomon's prayer", "Asa prays, and God defeats the Cushites", "Jotham becomes strong because he follows God", "1-11"],
   ],
   20: [
     "x-2ch20",
@@ -162,6 +181,7 @@ export default {
     ["What did God say about the battle?", "The battle is not yours but God's", "Fight harder", "You will lose", "Wait a year", "15"],
     ["What did Judah find when they looked?", "The enemy lay dead", "A feast", "An empty city", "A flood", "24"],
     ["What did the people name the valley?", "Beracah, meaning blessing", "Achor", "Eshcol", "Hinnom", "26"],
+    ["Which line best sums up 2 Chronicles 20?", "Singers go before the army, and God wins the battle", "The ark is brought in, and a cloud fills the temple", "The queen of Sheba's visit, and Solomon's wealth", "The people bring gifts to support the priests", "1-37"],
   ],
   21: [
     ["Who became king after Jehoshaphat?", "Jehoram", "Asa", "Ahaziah", "Joash", "1"],
@@ -170,6 +190,7 @@ export default {
     ["Why did God not destroy David's family?", "He had made a covenant with David", "They were strong", "They paid gold", "They ran away", "7"],
     ["Who sent Jehoram a letter?", "Elijah", "Elisha", "Isaiah", "Pharaoh", "12"],
     ["How did people feel when Jehoram died?", "No one was sorry", "All wept", "They fasted", "They built a tomb of gold", "20"],
+    ["Which line best sums up 2 Chronicles 21?", "Jehoram kills his brothers and rules badly", "Josiah's Passover, and his death in battle", "Solomon begins to build on Mount Moriah", "Ahaz closes the temple, and prisoners are sent home", "1-20"],
   ],
   22: [
     ["Who became king after Jehoram?", "Ahaziah", "Asa", "Uzziah", "Hezekiah", "1"],
@@ -178,6 +199,7 @@ export default {
     ["Who tried to destroy the royal family?", "Athaliah", "Jezebel", "Jehu", "Hazael", "10"],
     ["Who hid the baby Joash?", "Jehoshabeath", "Athaliah", "Huldah", "Miriam", "11"],
     ["Where was Joash hidden?", "In the house of God", "In a river", "In Egypt", "On a ship", "12"],
+    ["Which line best sums up 2 Chronicles 22?", "Athaliah takes the throne, and baby Joash is hidden", "The bronze altar, the great basin and the lampstands", "Uzziah grows proud and burns incense in the temple", "The queen of Sheba's visit, and Solomon's wealth", "1-12"],
   ],
   23: [
     ["Who planned to make Joash king?", "Jehoiada the priest", "Athaliah", "Elisha", "Jehu", "1, 3"],
@@ -186,6 +208,7 @@ export default {
     ["What did Athaliah shout?", "Treason!", "Welcome!", "Long live the king!", "Help me sing!", "13"],
     ["What did the people promise to be?", "The LORD's people", "Athaliah's people", "Rich", "Free of kings", "16"],
     ["How was the city after Joash was crowned?", "Quiet", "Full of war", "Empty", "Flooded", "21"],
+    ["Which line best sums up 2 Chronicles 23?", "Jehoiada crowns Joash, and Athaliah falls", "Micaiah warns Ahab, who dies in battle", "Asa prays, and God defeats the Cushites", "Rehoboam answers harshly, and the tribes leave", "1-21"],
   ],
   24: [
     ["How old was Joash when he became king?", "Seven", "Twelve", "Thirty", "Two", "1"],
@@ -195,6 +218,7 @@ export default {
     ["How old was Jehoiada when he died?", "130", "70", "120", "40", "15"],
     ["What did Joash do after Jehoiada died?", "Listened to bad leaders", "Became a priest", "Kept following God", "Went to Egypt", "17-18"],
     ["What happened to Zechariah when he spoke for God?", "He was stoned", "He was crowned", "He was thanked", "He was sent home", "20-21"],
+    ["Which line best sums up 2 Chronicles 24?", "Joash repairs the temple but later turns away", "Jehoshaphat appoints judges and is corrected", "Fire falls, and God answers Solomon's prayer", "Hezekiah invites all Israel to a great Passover", "1-27"],
   ],
   25: [
     ["How did Amaziah serve God?", "Not with a whole heart", "With all his heart", "Not at all", "Only by night", "2"],
@@ -203,6 +227,7 @@ export default {
     ["What could the LORD give Amaziah?", "Much more than the silver", "Nothing", "Only advice", "Horses", "9"],
     ["What did Amaziah bring home from Seir?", "Their gods", "Their songs", "Their children", "Their grain", "14"],
     ["Who defeated Amaziah?", "Joash, king of Israel", "Pharaoh", "Uzziah", "The Philistines", "21-22"],
+    ["Which line best sums up 2 Chronicles 25?", "Amaziah wins, then worships Edom's gods", "Solomon's prayer to dedicate the temple", "Solomon asks Huram for workers and wood", "Abijah trusts God and defeats Jeroboam", "1-28"],
   ],
   26: [
     "y-2ch26",
@@ -212,6 +237,7 @@ export default {
     ["What did Uzziah's clever machines do?", "Shot arrows and great stones", "Ground grain", "Told time", "Made cloth", "15"],
     ["What made Uzziah's heart go wrong?", "Pride", "Fear", "Hunger", "Sadness", "16"],
     ["Who tried to stop Uzziah in the temple?", "Azariah and eighty priests", "The army", "His wife", "Isaiah", "17-18"],
+    ["Which line best sums up 2 Chronicles 26?", "Uzziah grows proud and burns incense in the temple", "Athaliah takes the throne, and baby Joash is hidden", "Jehoram kills his brothers and rules badly", "Josiah hears the book of the law and renews the covenant", "1-23"],
   ],
   27: [
     ["How old was Jotham when he became king?", "Twenty-five", "Seven", "Twelve", "Sixty", "1"],
@@ -220,6 +246,7 @@ export default {
     ["Whom did Jotham defeat?", "The Ammonites", "The Egyptians", "The Romans", "The Babylonians", "5"],
     ["Why did Jotham become mighty?", "He ordered his ways before the LORD", "He had many wives", "He was tall", "He found gold", "6"],
     ["Who became king after Jotham?", "Ahaz", "Hezekiah", "Uzziah", "Asa", "9"],
+    ["Which line best sums up 2 Chronicles 27?", "Jotham becomes strong because he follows God", "Joash repairs the temple but later turns away", "Manasseh does evil, then humbles himself", "Azariah encourages Asa to remove the idols", "1-9"],
   ],
   28: [
     ["What did King Ahaz make?", "Idols for the Baals", "A new road", "Peace", "A school", "2"],
@@ -228,6 +255,7 @@ export default {
     ["What did the men of Israel give the captives?", "Clothes, food and drink", "Nothing", "Swords", "Gold", "15"],
     ["Whom did Ahaz ask for help?", "The kings of Assyria", "The LORD", "Oded", "Hezekiah", "16"],
     ["What did Ahaz do to the LORD's house?", "Shut its doors", "Repaired it", "Painted it", "Filled it with flowers", "24"],
+    ["Which line best sums up 2 Chronicles 28?", "Ahaz closes the temple, and prisoners are sent home", "Solomon builds cities and sets the priests' duties", "Athaliah takes the throne, and baby Joash is hidden", "Singers go before the army, and God wins the battle", "1-27"],
   ],
   29: [
     ["What did Hezekiah do first?", "Opened and repaired the temple doors", "Went to war", "Built a palace", "Closed the city", "3"],
@@ -236,6 +264,7 @@ export default {
     ["How many days did the Levites work on the temple?", "Sixteen", "Three", "Forty", "One hundred", "17"],
     ["What did the Levites hold as they praised?", "Cymbals, harps and lyres", "Swords", "Lamps", "Ropes", "25"],
     ["How did the people feel when the temple was ready?", "Joyful, because it was done quickly", "Tired and angry", "Afraid", "Bored", "36"],
+    ["Which line best sums up 2 Chronicles 29?", "Hezekiah opens and cleans the temple", "Micaiah warns Ahab, who dies in battle", "Asa relies on Aram instead of the LORD", "Solomon asks for wisdom at Gibeon", "1-36"],
   ],
   30: [
     ["What feast did Hezekiah invite people to keep?", "Passover", "Purim", "Booths", "Trumpets", "1"],
@@ -244,6 +273,7 @@ export default {
     ["What did God give the people of Judah?", "One heart to obey", "New houses", "More land", "Rain", "12"],
     ["What did Hezekiah do for those who were not clean?", "Prayed for them", "Sent them home", "Punished them", "Ignored them", "18-19"],
     ["What did the people decide to do after seven days?", "Keep the feast seven more days", "Go home at once", "Go to war", "Build a wall", "23"],
+    ["Which line best sums up 2 Chronicles 30?", "Hezekiah invites all Israel to a great Passover", "Jehoiada crowns Joash, and Athaliah falls", "Jehoshaphat appoints judges and is corrected", "Singers go before the army, and God wins the battle", "1-27"],
   ],
   31: [
     ["What did the people break after the feast?", "The idols and high places", "Their cups", "The city gates", "Their promises", "1"],
@@ -252,6 +282,7 @@ export default {
     ["What did the chief priest say?", "We have had enough to eat, with plenty left", "We are hungry", "Bring more gold", "Stop singing", "10"],
     ["What did Hezekiah prepare in the LORD's house?", "Storerooms", "Bedrooms", "A garden", "A stable", "11"],
     ["How did Hezekiah do his work for God?", "With all his heart", "Slowly", "In secret", "For money", "21"],
+    ["Which line best sums up 2 Chronicles 31?", "The people bring gifts to support the priests", "Joash repairs the temple but later turns away", "Jotham becomes strong because he follows God", "The queen of Sheba's visit, and Solomon's wealth", "1-21"],
   ],
   32: [
     ["Who came to attack Judah?", "Sennacherib of Assyria", "Pharaoh", "Cyrus", "Goliath", "1"],
@@ -260,6 +291,7 @@ export default {
     ["Who prayed with Hezekiah?", "Isaiah", "Jonah", "Elijah", "Micah", "20"],
     ["Whom did the LORD send to the enemy camp?", "An angel", "A lion", "A flood", "A prophet", "21"],
     ["What did Hezekiah have trouble with after he was healed?", "Pride", "His eyes", "Sleep", "His brothers", "24-26"],
+    ["Which line best sums up 2 Chronicles 32?", "God saves Jerusalem from Sennacherib", "Asa relies on Aram instead of the LORD", "Solomon begins to build on Mount Moriah", "Solomon asks Huram for workers and wood", "1-33"],
   ],
   33: [
     ["How long did Manasseh rule?", "Fifty-five years", "Seven years", "Forty years", "Two years", "1"],
@@ -268,6 +300,7 @@ export default {
     ["What did Manasseh do in his trouble?", "Humbled himself and prayed", "Laughed", "Fought", "Slept", "12"],
     ["What did God do when Manasseh prayed?", "Heard him and brought him back", "Ignored him", "Sent him farther", "Made him a priest", "13"],
     ["What did Manasseh do after he came home?", "Took away the idols", "Built more idols", "Left Judah", "Shut the temple", "15"],
+    ["Which line best sums up 2 Chronicles 33?", "Manasseh does evil, then humbles himself", "Abijah trusts God and defeats Jeroboam", "Jehoram kills his brothers and rules badly", "Micaiah warns Ahab, who dies in battle", "1-25"],
   ],
   34: [
     ["How old was Josiah when he became king?", "Eight", "Sixteen", "Twenty", "Forty", "1"],
@@ -276,6 +309,7 @@ export default {
     ["What did Josiah do when he heard the law?", "Tore his clothes", "Laughed", "Slept", "Left the city", "19"],
     ["Which prophetess spoke God's word?", "Huldah", "Miriam", "Deborah", "Anna", "22"],
     ["To whom did Josiah read the book?", "All the people, great and small", "Only priests", "Only soldiers", "No one", "30"],
+    ["Which line best sums up 2 Chronicles 34?", "Josiah hears the book of the law and renews the covenant", "Rehoboam makes Judah strong, and the Levites come to him", "Ahaz closes the temple, and prisoners are sent home", "Athaliah takes the throne, and baby Joash is hidden", "1-33"],
   ],
   35: [
     ["Which feast did Josiah keep?", "Passover", "Purim", "Booths", "Trumpets", "1"],
@@ -284,6 +318,7 @@ export default {
     ["Since whose days had there been no Passover like it?", "Samuel the prophet's", "Noah's", "Ahab's", "Jonah's", "18"],
     ["Which king did Josiah go out to fight?", "Neco of Egypt", "Cyrus", "Sennacherib", "Hiram", "20"],
     ["Which prophet sang a sad song for Josiah?", "Jeremiah", "Isaiah", "Jonah", "Hosea", "25"],
+    ["Which line best sums up 2 Chronicles 35?", "Josiah's Passover, and his death in battle", "Amaziah wins, then worships Edom's gods", "Jehoshaphat sends teachers through Judah", "Rehoboam answers harshly, and the tribes leave", "1-27"],
   ],
   36: [
     ["Who changed Eliakim's name to Jehoiakim?", "The king of Egypt", "Jeremiah", "The king of Persia", "Josiah", "4"],
@@ -292,5 +327,6 @@ export default {
     ["How did the people treat God's messengers?", "Mocked them", "Honored them", "Paid them", "Followed them", "16"],
     ["What happened to the house of God?", "It was burned", "It was made larger", "It was moved", "It was sold", "19"],
     ["Which king let the people go home to build?", "Cyrus of Persia", "Neco", "Nebuchadnezzar", "Zedekiah", "22-23"],
+    ["Which line best sums up 2 Chronicles 36?", "Jerusalem falls, and Cyrus lets the people go home", "Azariah encourages Asa to remove the idols", "Rehoboam makes Judah strong, and the Levites come to him", "Uzziah grows proud and burns incense in the temple", "1-23"],
   ],
 };

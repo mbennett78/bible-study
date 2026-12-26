@@ -8,6 +8,7 @@ export default {
     ["What did David sing?", "A song of sorrow for Saul and Jonathan", "A song about sheep", "A wedding song", "A song of victory", "17"],
     ["To what did David compare Saul and Jonathan?", "Eagles and lions", "Sheep and goats", "Stars and moon", "Rivers and seas", "23"],
     ["What did David say about Jonathan's love?", "It was wonderful", "It was small", "It was forgotten", "It was new", "26"],
+    ["Which line best sums up 2 Samuel 1?", "David mourns for Saul and Jonathan", "Absalom is caught in a tree and killed", "Sheba revolts, and a wise woman saves her city", "Hushai's advice gives David time to escape", "1-27"],
   ],
   2: [
     ["To which city did the LORD send David?", "Hebron", "Jericho", "Gath", "Shiloh", "1"],
@@ -16,6 +17,7 @@ export default {
     ["Who made Saul's son king over the rest of Israel?", "Abner", "Joab", "David", "Samuel", "8-9"],
     ["What was the name of Saul's son who became king?", "Ish-bosheth", "Jonathan", "Absalom", "Mephibosheth", "8"],
     ["How fast was Asahel?", "Like a gazelle", "Like a lion", "Like a turtle", "Like a horse of iron", "18"],
+    ["Which line best sums up 2 Samuel 2?", "David becomes king of Judah, and a civil war begins", "Sheba revolts, and a wise woman saves her city", "David sins with Bathsheba and has Uriah killed", "Saul's wrong to the Gibeonites, and battles with giants", "1-32"],
   ],
   3: [
     ["Whose side grew stronger and stronger?", "David's", "Saul's family's", "Abner's", "The Philistines'", "1"],
@@ -24,6 +26,7 @@ export default {
     ["Who killed Abner?", "Joab", "David", "Ish-bosheth", "Absalom", "27"],
     ["What did David do at Abner's funeral?", "Walked behind the body and wept", "Stayed at home", "Held a feast", "Sang for joy", "31-32"],
     ["What did the people understand that day?", "The king had not wanted Abner killed", "Joab was king", "Abner was alive", "The war was won", "37"],
+    ["Which line best sums up 2 Samuel 3?", "Abner joins David, but Joab kills him", "A list of David's victories and officials", "Hushai's advice gives David time to escape", "Shimei curses David on the road", "1-39"],
   ],
   4: [
     ["Whose son was lame because his nurse dropped him?", "Jonathan's", "David's", "Abner's", "Joab's", "4"],
@@ -32,6 +35,7 @@ export default {
     ["What did Rechab and Baanah do?", "Killed Ish-bosheth in his house", "Built a palace", "Helped a widow", "Found the ark", "5-7"],
     ["What did Rechab and Baanah think David would do?", "Be pleased with them", "Run away", "Weep for joy", "Make them priests", "8"],
     ["What did David think of what Rechab and Baanah had done?", "It was wicked", "It was wise", "It was brave", "It was funny", "11"],
+    ["Which line best sums up 2 Samuel 4?", "Two men murder Ish-bosheth and expect a reward", "A wise woman persuades David to bring Absalom home", "Nathan's story of a lamb shows David his sin", "Ammon shames David's messengers, and a war follows", "1-12"],
   ],
   5: [
     "y-2sa5",
@@ -41,6 +45,7 @@ export default {
     ["Which king sent cedar wood and builders to David?", "Hiram of Tyre", "Pharaoh", "Achish", "Nahash", "11"],
     ["What did David do before fighting the Philistines?", "Asked the LORD", "Counted his men only", "Asked Hiram", "Built a wall", "19, 23"],
     ["What sound was David to listen for in the trees?", "Marching", "Singing birds", "Rain", "Bells", "24"],
+    ["Which line best sums up 2 Samuel 5?", "David becomes king of all Israel and takes Jerusalem", "A wise woman persuades David to bring Absalom home", "David counts the people and buys a threshing floor", "Saul's wrong to the Gibeonites, and battles with giants", "1-25"],
   ],
   6: [
     "x-2sa6",
@@ -50,6 +55,7 @@ export default {
     ["What did the LORD do for Obed-edom's family?", "Blessed them", "Sent them away", "Tested them", "Forgot them", "11"],
     ["What did David wear as he danced?", "A linen ephod", "Armor", "A purple robe", "Sackcloth", "14"],
     ["How did Michal feel about David's dancing?", "She despised him", "She joined him", "She was proud", "She did not see it", "16"],
+    ["Which line best sums up 2 Samuel 6?", "The ark comes to Jerusalem, and David dances", "Absalom rebels, and David leaves Jerusalem", "David sins with Bathsheba and has Uriah killed", "Ammon shames David's messengers, and a war follows", "1-23"],
   ],
   7: [
     "y-2sa7",
@@ -59,6 +65,7 @@ export default {
     ["Who would build a house for God's name?", "David's son", "David", "Nathan", "Joab", "12-13"],
     ["From where had God taken David?", "From following the sheep", "From a palace", "From a ship", "From the army of Egypt", "8"],
     ["What did David say when he prayed?", "Who am I, that You have brought me this far?", "I deserve this", "Make me richer", "Send me home", "18"],
+    ["Which line best sums up 2 Samuel 7?", "God promises that David's house will last forever", "Absalom is caught in a tree and killed", "Two men murder Ish-bosheth and expect a reward", "David becomes king of Judah, and a civil war begins", "1-29"],
   ],
   8: [
     ["Which people did David defeat first in this chapter?", "The Philistines", "The Egyptians", "The Romans", "The Greeks", "1"],
@@ -67,6 +74,7 @@ export default {
     ["Which king sent his son with gifts to David?", "Toi of Hamath", "Achish of Gath", "Agag", "Pharaoh", "9-10"],
     ["How did David rule his people?", "With justice and righteousness", "With fear", "From far away", "Through his sons only", "15"],
     ["Who was over David's army?", "Joab", "Zadok", "Nathan", "Jonathan", "16"],
+    ["Which line best sums up 2 Samuel 8?", "A list of David's victories and officials", "Absalom is caught in a tree and killed", "David mourns for Saul and Jonathan", "Nathan's story of a lamb shows David his sin", "1-18"],
   ],
   9: [
     "x-2sa9",
@@ -76,6 +84,7 @@ export default {
     ["Who was to farm the land for Mephibosheth?", "Ziba and his sons", "Joab", "The Philistines", "The priests", "10"],
     ["Where did Mephibosheth eat from then on?", "At the king's table", "In the field", "In a cave", "At the city gate", "11"],
     ["How did Mephibosheth describe himself to David?", "As a dead dog", "As a prince", "As a lion", "As a friend", "8"],
+    ["Which line best sums up 2 Samuel 9?", "David shows kindness to Mephibosheth", "David's last words and his mighty men", "David comes back over the Jordan as king", "Sheba revolts, and a wise woman saves her city", "1-13"],
   ],
   10: [
     ["To which people did David want to show kindness?", "The Ammonites", "The Egyptians", "The Jebusites", "The Amalekites", "1-2"],
@@ -84,6 +93,7 @@ export default {
     ["Where did David tell the men to stay until their beards grew?", "Jericho", "Jerusalem", "Gath", "Hebron", "5"],
     ["Whom did the Ammonites hire to help them?", "The Syrians, or Arameans", "The Egyptians", "The Greeks", "The Philistines", "6"],
     ["What did Joab say before the battle?", "Be strong for our people; the LORD will do what is good", "Run for your lives", "We cannot win", "Wait for rain", "12"],
+    ["Which line best sums up 2 Samuel 10?", "Ammon shames David's messengers, and a war follows", "God promises that David's house will last forever", "Saul's wrong to the Gibeonites, and battles with giants", "Two men murder Ish-bosheth and expect a reward", "1-19"],
   ],
   11: [
     ["What time of year did kings go out to battle?", "Spring", "Winter", "The rainy season", "Harvest's end", "1"],
@@ -92,6 +102,7 @@ export default {
     ["Where did Uriah sleep when he came to Jerusalem?", "At the door of the king's house", "At his own house", "In the temple", "At an inn", "9"],
     ["Who carried the letter to Joab?", "Uriah", "David", "Nathan", "Bathsheba", "14"],
     ["What did the LORD think of what David had done?", "It was evil", "It was wise", "It was brave", "It was nothing", "27"],
+    ["Which line best sums up 2 Samuel 11?", "David sins with Bathsheba and has Uriah killed", "Two men murder Ish-bosheth and expect a reward", "A list of David's victories and officials", "Saul's wrong to the Gibeonites, and battles with giants", "1-27"],
   ],
   12: [
     "his16",
@@ -101,6 +112,7 @@ export default {
     ["What did David do while his child was sick?", "Fasted and prayed", "Went to war", "Held a feast", "Built a house", "16"],
     ["What was the name of David and Bathsheba's next son?", "Solomon", "Absalom", "Amnon", "Adonijah", "24"],
     ["What other name did Nathan give Solomon?", "Jedidiah", "Emmanuel", "Israel", "Peter", "25"],
+    ["Which line best sums up 2 Samuel 12?", "Nathan's story of a lamb shows David his sin", "The ark comes to Jerusalem, and David dances", "Hushai's advice gives David time to escape", "Absalom is caught in a tree and killed", "1-31"],
   ],
   13: [
     ["Which son of David did a great wrong to his sister Tamar?", "Amnon", "Solomon", "Absalom", "Adonijah", "1, 14"],
@@ -109,6 +121,7 @@ export default {
     ["For how long did Absalom wait before he took revenge?", "Two years", "One day", "Ten years", "A week", "23"],
     ["What event did Absalom invite the king's sons to?", "Sheepshearing", "A wedding", "Passover", "A race", "23-24"],
     ["How long did Absalom stay away in Geshur?", "Three years", "Three days", "Forty years", "One month", "38"],
+    ["Which line best sums up 2 Samuel 13?", "Amnon wrongs Tamar, and Absalom kills him", "The ark comes to Jerusalem, and David dances", "David shows kindness to Mephibosheth", "David's song: the LORD is my rock", "1-39"],
   ],
   14: [
     ["Who wanted Absalom brought home?", "Joab", "Nathan", "Uriah", "Hushai", "1-3"],
@@ -117,6 +130,7 @@ export default {
     ["What did David not let Absalom do when he came back?", "See his face", "Eat", "Sleep", "Have a house", "24"],
     ["What was Absalom known for?", "His good looks and thick hair", "His singing", "His wisdom", "His kindness", "25-26"],
     ["What did Absalom do to make Joab come to him?", "Set his barley field on fire", "Sent him gold", "Blew a trumpet", "Wrote a letter", "30"],
+    ["Which line best sums up 2 Samuel 14?", "A wise woman persuades David to bring Absalom home", "Ammon shames David's messengers, and a war follows", "David counts the people and buys a threshing floor", "God promises that David's house will last forever", "1-33"],
   ],
   15: [
     ["Where did Absalom stand to meet people?", "By the way to the gate", "In the temple", "On a mountain", "By the sea", "2"],
@@ -126,6 +140,7 @@ export default {
     ["Which man from Gath stayed loyal to David?", "Ittai", "Goliath", "Achish", "Shimei", "19-21"],
     ["How did David climb the Mount of Olives?", "Barefoot and weeping", "On a white horse", "Singing", "In a chariot", "30"],
     ["Whom did David send back to work against Ahithophel's advice?", "Hushai", "Zadok", "Joab", "Ziba", "32-34"],
+    ["Which line best sums up 2 Samuel 15?", "Absalom rebels, and David leaves Jerusalem", "Abner joins David, but Joab kills him", "A list of David's victories and officials", "David becomes king of Judah, and a civil war begins", "1-37"],
   ],
   16: [
     ["Who met David with donkeys and food?", "Ziba", "Shimei", "Absalom", "Nathan", "1"],
@@ -134,6 +149,7 @@ export default {
     ["What did David say about Shimei's cursing?", "Let him alone", "Chase him", "Bring him to me", "Throw stones back", "11"],
     ["Who came to Absalom while still David's friend?", "Hushai", "Abishai", "Uriah", "Nathan", "16"],
     ["Whose advice was treated like the word of God?", "Ahithophel's", "Shimei's", "Ziba's", "Absalom's", "23"],
+    ["Which line best sums up 2 Samuel 16?", "Shimei curses David on the road", "David's song: the LORD is my rock", "Abner joins David, but Joab kills him", "Nathan's story of a lamb shows David his sin", "1-23"],
   ],
   17: [
     ["When did Ahithophel want to attack David?", "That very night", "The next year", "In the spring", "Never", "1"],
@@ -143,6 +159,7 @@ export default {
     ["What did the woman spread over the well?", "A covering with grain on it", "A net", "Branches", "Snow", "19"],
     ["Which river did David's people cross by morning?", "The Jordan", "The Nile", "The Kishon", "The Euphrates", "22"],
     ["What did friends bring David in the wilderness?", "Beds and food", "Swords only", "A new crown", "Letters", "27-29"],
+    ["Which line best sums up 2 Samuel 17?", "Hushai's advice gives David time to escape", "David sins with Bathsheba and has Uriah killed", "David shows kindness to Mephibosheth", "A list of David's victories and officials", "1-29"],
   ],
   18: [
     ["What did David ask his commanders to do?", "Deal gently with Absalom", "Bring back gold", "Burn the forest", "Go home", "5"],
@@ -151,6 +168,7 @@ export default {
     ["Who struck Absalom, against the king's order?", "Joab", "Ahimaaz", "Hushai", "Abishai", "14"],
     ["What did David ask the messengers?", "Is it well with the young man Absalom?", "How much gold did we win?", "Where is Joab?", "Is it raining?", "29, 32"],
     ["What did David cry?", "O my son Absalom!", "We have won!", "Where is my crown?", "Bring me a sword!", "33"],
+    ["Which line best sums up 2 Samuel 18?", "Absalom is caught in a tree and killed", "David mourns for Saul and Jonathan", "David's last words and his mighty men", "David shows kindness to Mephibosheth", "1-33"],
   ],
   19: [
     ["What did the victory turn into that day?", "Mourning", "A long feast", "A new war", "A race", "2"],
@@ -159,6 +177,7 @@ export default {
     ["What did David promise Shimei?", "You shall not die", "You will be king", "You must leave", "You will be rich", "23"],
     ["What had Mephibosheth not done since the king left?", "Cared for his feet or washed his clothes", "Slept", "Spoken", "Eaten bread", "24"],
     ["How old was Barzillai?", "Eighty", "Forty", "One hundred twenty", "Sixty", "32"],
+    ["Which line best sums up 2 Samuel 19?", "David comes back over the Jordan as king", "Nathan's story of a lamb shows David his sin", "David's song: the LORD is my rock", "David counts the people and buys a threshing floor", "1-43"],
   ],
   20: [
     ["Who led a new rebellion?", "Sheba", "Absalom", "Shimei", "Amasa", "1-2"],
@@ -167,6 +186,7 @@ export default {
     ["Who killed Amasa?", "Joab", "Sheba", "David", "Hushai", "9-10"],
     ["Who saved the city of Abel from being destroyed?", "A wise woman", "A young boy", "A priest", "A king", "16-22"],
     ["What did the wise woman say about the city of Abel?", "It was peaceful and faithful", "It was empty", "It was rich in gold", "It belonged to Egypt", "19"],
+    ["Which line best sums up 2 Samuel 20?", "Sheba revolts, and a wise woman saves her city", "David sins with Bathsheba and has Uriah killed", "Two men murder Ish-bosheth and expect a reward", "Shimei curses David on the road", "1-26"],
   ],
   21: [
     ["How long was the famine?", "Three years", "Seven years", "One year", "Forty years", "1"],
@@ -175,6 +195,7 @@ export default {
     ["Which mother watched over the bodies day and night?", "Rizpah", "Bathsheba", "Michal", "Abigail", "10"],
     ["What did David do with the bones of Saul and Jonathan?", "Buried them in the tomb of Kish", "Left them", "Sent them to Gath", "Put them in the temple", "12-14"],
     ["What did David's men call him?", "The lamp of Israel", "The lion of Gath", "The star of Moab", "The rock of Edom", "17"],
+    ["Which line best sums up 2 Samuel 21?", "Saul's wrong to the Gibeonites, and battles with giants", "A wise woman persuades David to bring Absalom home", "The ark comes to Jerusalem, and David dances", "David counts the people and buys a threshing floor", "1-22"],
   ],
   22: [
     ["What did David do when God saved him from his enemies?", "Sang a song to the LORD", "Built a ship", "Went hunting", "Rested for a year", "1"],
@@ -183,6 +204,7 @@ export default {
     ["Out of what did God draw David?", "Many waters", "A dark cave", "A burning house", "A deep forest", "17"],
     ["What does David say the LORD is to him in the dark?", "His lamp", "His sword", "His song", "His tent", "29"],
     ["How does David say God's way is?", "Perfect, or blameless", "Hard to see", "Short", "New", "31"],
+    ["Which line best sums up 2 Samuel 22?", "David's song: the LORD is my rock", "Absalom rebels, and David leaves Jerusalem", "Shimei curses David on the road", "Abner joins David, but Joab kills him", "1-51"],
   ],
   23: [
     ["What are David's words in this chapter called?", "The last words of David", "The first words of Saul", "The song of Moses", "The law of kings", "1"],
@@ -192,6 +214,7 @@ export default {
     ["From where did three men bring David water?", "The well at Bethlehem", "The Nile", "The Red Sea", "The pool of Siloam", "15-16"],
     ["What did David do with the water?", "Poured it out to the LORD", "Drank it all", "Gave it to his horse", "Washed his hands", "16"],
     ["What did Benaiah kill on a snowy day?", "A lion", "A bear", "A wolf", "A bull", "20"],
+    ["Which line best sums up 2 Samuel 23?", "David's last words and his mighty men", "David comes back over the Jordan as king", "Absalom is caught in a tree and killed", "Sheba revolts, and a wise woman saves her city", "1-39"],
   ],
   24: [
     ["What did David order Joab to do?", "Count the people", "Build a temple", "Burn a city", "Find the ark", "2"],
@@ -201,5 +224,6 @@ export default {
     ["Into whose hands did David want to fall?", "The LORD's", "His enemies'", "Joab's", "Saul's", "14"],
     ["What did David buy from Araunah?", "A threshing floor and oxen", "A vineyard", "A ship", "A house", "24"],
     ["Why did David insist on paying?", "He would not offer God something that cost him nothing", "He was rich", "Araunah was poor", "It was the law of kings", "24"],
+    ["Which line best sums up 2 Samuel 24?", "David counts the people and buys a threshing floor", "A wise woman persuades David to bring Absalom home", "Saul's wrong to the Gibeonites, and battles with giants", "Ammon shames David's messengers, and a war follows", "1-25"],
   ],
 };

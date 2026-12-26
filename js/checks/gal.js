@@ -7,6 +7,7 @@ export default {
     ["How did Paul receive the gospel he preached?", "By a revelation of Jesus Christ", "From a book in Rome", "From his father", "From Barnabas", "12"],
     ["What had Paul done to the church before?", "Persecuted it", "Built it", "Fed it", "Led it", "13"],
     ["What did people do when they heard Paul now preached the faith?", "Glorified God", "Ran away", "Laughed", "Sent him to prison", "23-24"],
+    ["Which line best sums up Galatians 1?", "Paul is surprised they are turning to a different gospel", "No longer slaves but children, and Hagar and Sarah", "Live by the Spirit, and the Spirit's fruit", "Paul corrects Peter at Antioch", "1-24"],
   ],
   2: [
     "y-gal2",
@@ -16,6 +17,7 @@ export default {
     ["Whom did Paul oppose to his face in Antioch?", "Cephas, who is Peter", "James", "John", "Titus", "11"],
     ["What had Peter stopped doing?", "Eating with the Gentiles", "Praying", "Fishing", "Traveling", "12"],
     ["By what is a person justified?", "Faith in Jesus Christ", "Works of the law", "Good family", "Wealth", "16"],
+    ["Which line best sums up Galatians 2?", "Paul corrects Peter at Antioch", "Carry each other's burdens", "Live by the Spirit, and the Spirit's fruit", "Paul is surprised they are turning to a different gospel", "1-21"],
   ],
   3: [
     "y-gal3",
@@ -25,6 +27,7 @@ export default {
     ["From what did Christ redeem us?", "The curse of the law", "The city of Rome", "A deep well", "A long journey", "13"],
     ["What was the law like until Christ came?", "A guardian", "A ship", "A stranger", "A crown", "24"],
     ["What are we all through faith in Christ Jesus?", "Children of God", "Kings of Rome", "Teachers of the law", "Strangers", "26"],
+    ["Which line best sums up Galatians 3?", "The law was a guardian until Christ came", "Paul corrects Peter at Antioch", "Carry each other's burdens", "Paul is surprised they are turning to a different gospel", "1-29"],
   ],
   4: [
     ["When did God send His Son?", "When the fullness of time had come", "In the time of Noah", "After the temple fell", "In the days of David", "4"],
@@ -33,6 +36,7 @@ export default {
     ["Why did Paul first preach to the Galatians?", "Because of an illness", "Because of a storm", "Because of a wedding", "Because of a famine", "13"],
     ["How had they first received Paul?", "As an angel of God", "As an enemy", "As a stranger", "As a king", "14"],
     ["How many sons did Abraham have in Paul's example?", "Two", "Twelve", "Seven", "One", "22"],
+    ["Which line best sums up Galatians 4?", "No longer slaves but children, and Hagar and Sarah", "Paul corrects Peter at Antioch", "Carry each other's burdens", "Live by the Spirit, and the Spirit's fruit", "1-31"],
   ],
   5: [
     "x-gal5",
@@ -43,6 +47,7 @@ export default {
     ["In what one word is the whole law fulfilled?", "You shall love your neighbor as yourself", "You shall not steal", "Honor the king", "Keep silent", "14"],
     ["What is the first fruit of the Spirit in the list?", "Love", "Peace", "Patience", "Joy", "22"],
     ["What have those who belong to Christ done with the flesh?", "Crucified it", "Fed it", "Hidden it", "Praised it", "24"],
+    ["Which line best sums up Galatians 5?", "Live by the Spirit, and the Spirit's fruit", "No longer slaves but children, and Hagar and Sarah", "The law was a guardian until Christ came", "Paul corrects Peter at Antioch", "1-26"],
   ],
   6: [
     "x-gal6",
@@ -52,5 +57,6 @@ export default {
     ["To whom should we do good?", "Everyone, especially fellow believers", "Only our family", "Only the rich", "Only our friends", "10"],
     ["With what kind of letters did Paul write?", "Large letters", "Tiny letters", "Red letters", "Golden letters", "11"],
     ["In what alone did Paul boast?", "The cross of our Lord Jesus Christ", "His schooling", "His travels", "His strength", "14"],
+    ["Which line best sums up Galatians 6?", "Carry each other's burdens", "Paul corrects Peter at Antioch", "The law was a guardian until Christ came", "Paul is surprised they are turning to a different gospel", "1-18"],
   ],
 };

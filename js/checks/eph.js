@@ -7,6 +7,7 @@ export default {
     ["What did Paul not stop doing for the Ephesians?", "Giving thanks for them", "Building houses", "Sending money", "Visiting each day", "16"],
     ["What did Paul pray would be opened, or enlightened?", "The eyes of their hearts", "The city gates", "The scrolls", "The prison doors", "18"],
     ["What is Christ to the church?", "The head", "The gate", "The lamp", "The wall", "22"],
+    ["Which line best sums up Ephesians 1?", "Every spiritual blessing in Christ", "One body, and putting on the new self", "The armor of God", "Saved by grace, and made one people", "1-23"],
   ],
   2: [
     "y-eph2",
@@ -16,6 +17,7 @@ export default {
     ["Who is our peace?", "Christ", "Caesar", "Moses", "Paul", "14"],
     ["What did Christ break down?", "The dividing wall", "The temple gate", "The city of Rome", "The altar", "14"],
     ["Who is the cornerstone of God's house?", "Christ Jesus", "Peter", "Paul", "Abraham", "20"],
+    ["Which line best sums up Ephesians 2?", "Saved by grace, and made one people", "The armor of God", "Every spiritual blessing in Christ", "One body, and putting on the new self", "1-22"],
   ],
   3: [
     ["What did Paul call himself for the Gentiles' sake?", "The prisoner of Christ Jesus", "The king of Ephesus", "The oldest apostle", "The builder of Rome", "1"],
@@ -24,6 +26,7 @@ export default {
     ["In what position did Paul pray to the Father?", "On his knees", "Standing on a wall", "Lying down", "Walking", "14"],
     ["What did Paul want them to know that is beyond knowledge?", "The love of Christ", "The number of stars", "The date of the feast", "The depth of the sea", "19"],
     ["What is God able to do?", "Far more than all we ask or think", "Only what we ask", "Only small things", "Nothing without us", "20"],
+    ["Which line best sums up Ephesians 3?", "The mystery made known, and Paul's prayer", "Walk in love, and how husbands and wives should live", "One body, and putting on the new self", "The armor of God", "1-21"],
   ],
   4: [
     "y-eph4",
@@ -33,6 +36,7 @@ export default {
     ["What should the one who stole do now?", "Work with his hands and share", "Hide", "Leave the city", "Become a judge", "28"],
     ["What kind of words should come from our mouths?", "Words that build others up", "Words that tear down", "No words at all", "Only long words", "29"],
     ["How should we forgive one another?", "As God in Christ forgave us", "Only once", "Only if they pay", "After a year", "32"],
+    ["Which line best sums up Ephesians 4?", "One body, and putting on the new self", "The mystery made known, and Paul's prayer", "The armor of God", "Walk in love, and how husbands and wives should live", "1-32"],
   ],
   5: [
     ["Whom should we imitate?", "God", "The richest people", "The rulers", "The crowd", "1"],
@@ -41,6 +45,7 @@ export default {
     ["With what should we be filled?", "The Spirit", "Wine", "Pride", "Worry", "18"],
     ["How should husbands love their wives?", "As Christ loved the church", "As kings love gold", "As friends love games", "Only on feast days", "25"],
     ["For what should we give thanks to God?", "Everything", "Only good weather", "Only food", "Nothing", "20"],
+    ["Which line best sums up Ephesians 5?", "Walk in love, and how husbands and wives should live", "Saved by grace, and made one people", "One body, and putting on the new self", "Every spiritual blessing in Christ", "1-33"],
   ],
   6: [
     "act20", "act21",
@@ -51,5 +56,6 @@ export default {
     ["What is the piece of armor worn around the waist?", "The belt of truth", "The belt of gold", "The belt of joy", "The belt of war", "14"],
     ["What is the helmet called?", "The helmet of salvation", "The helmet of wisdom", "The helmet of peace", "The helmet of light", "17"],
     ["What does Paul ask them to do at all times?", "Pray in the Spirit", "Fight one another", "Travel", "Fast", "18"],
+    ["Which line best sums up Ephesians 6?", "The armor of God", "Saved by grace, and made one people", "One body, and putting on the new self", "Every spiritual blessing in Christ", "1-24"],
   ],
 };
