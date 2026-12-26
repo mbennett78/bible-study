@@ -37,7 +37,7 @@ export default {
     { v: [1, 22], head: "King Og",
       text: "Og was known for his size, and even his bed was huge. Moses tells Joshua not to be afraid.",
       old: [
-        ["gill", "\"for the Lord your God he shall fight for you\""],
+        ["gill", "\"in all their battles it was he that gave them success and victory\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Big or small, it's all the same to God. When we look at Him, our troubles look smaller.", url: "https://www.abiblecommentary.com/commentaryondeuteronomythree.pdf" }],
     },
@@ -194,7 +194,7 @@ export default {
     { v: [1, 21], head: "Different for God",
       text: "These are the food rules again. They helped Israel to remember that they belonged to God. Christians believe that these rules have done their job (Mark 7:19).",
       old: [
-        ["gill", "Israel was to be \"a peculiar people unto himself\""],
+        ["gill", "They were God's children \"by national adoption\""],
       ],
     },
     { v: [22, 29], head: "A party with God",
@@ -219,29 +219,26 @@ export default {
     { v: [1, 17], head: "Three trips a year",
       text: "Everyone gathers for Passover, the Feast of Weeks and the Feast of Booths. Servants, strangers, widows and children without a father are all invited.",
       old: [
+        ["gill", "A family's helpers and guests \"were all to come with him to Jerusalem at this feast\""],
         ["moody", "The feasts helped \"keep afoot the remembrance of the benefits already received.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "We can be thankful that Jesus' perfect gift makes up for all the ways we aren't perfect.", url: "https://www.abiblecommentary.com/commentaryondeuteronomythirteen.pdf" }],
     },
     { v: [18, 22], head: "Be fair",
       text: "\"Justice, and only justice, you shall pursue.\" A judge can't take a gift to change his mind.",
-      old: [
-        ["gill", "They should do this \"that thou mayest live and inherit the land\""],
-      ],
+      old: [],
     },
   ],
   17: [
     { v: [1, 13], head: "Two or three witnesses",
       text: "Nobody can be punished because of just one person's word. Hard cases go to the priests and the judge.",
-      old: [
-        ["gill", "\"at the mouth of one witness he shall not be put to death\""],
-      ],
+      old: [],
       today: [{ who: "Bruce Oberst", say: "A person who accused someone had to be sure enough to stand behind it.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyfourteen.pdf" }],
     },
     { v: [14, 20], head: "A different kind of king",
       text: "A king mustn't have too many horses, wives or piles of gold. He has to write out God's law and read it every day, so he doesn't think he's better than anyone.",
       old: [
-        ["gill", "A king reads it so \"that he may learn to fear the Lord his God\""],
+        ["gill", "A king should \"meditate on it night and day, as a good man does\""],
       ],
     },
   ],
@@ -268,6 +265,7 @@ export default {
     { v: [1, 13], head: "Safe places",
       text: "Someone who kills by accident can run to a safe city. Someone who did it on purpose can't hide there.",
       old: [
+        ["gill", "On the road to safety, \"every obstruction was removed out of the way\""],
         ["moody", "\"God's strict justice\" and mercy meet in laws like this."],
       ],
     },
@@ -280,7 +278,7 @@ export default {
     { v: [1, 9], head: "Who can go home",
       text: "A priest tells the soldiers not to be afraid. Anyone with a new house, a new vineyard or someone to marry can go home, and so can anyone who is scared.",
       old: [
-        ["gill", "\"for the Lord thy God is with thee\""],
+        ["gill", "\"they have nothing to fear from enemies, though ever so many and mighty\""],
       ],
       today: [{ who: "Bruce Oberst", say: "One person's fear can spread to everybody, so it was better to let him go home.", url: "https://www.abiblecommentary.com/commentaryondeuteronomysixteen.pdf" }],
     },
@@ -298,7 +296,6 @@ export default {
       text: "The oldest son is treated fairly, even if his mother isn't the favorite wife. The law about a rebel son needs the whole town's leaders, so an angry parent can't decide alone. Paul uses the last verse to talk about the cross (Galatians 3:13).",
       old: [
         ["moody", "He thought here of \"the King of Glory.\""],
-        ["gill", "\"for he that is hanged is accursed of God\""],
       ],
       today: [{ who: "Bruce Oberst", say: "One person's punishment was meant to teach everyone.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyseventeen.pdf" }],
     },
@@ -430,7 +427,7 @@ export default {
     { v: [1, 13], head: "Be strong",
       text: "Moses is 120. He tells the people and Joshua that God will never leave them. Every seven years everyone, even the children, will hear the law read out loud.",
       old: [
-        ["gill", "\"he will not fail thee, nor forsake thee\""],
+        ["gill", "God would \"give him counsel and direction, to afford him strength, and to fill him with courage\""],
       ],
       today: [{ who: "Bruce Oberst", say: "At 120 years old, Moses called everyone together to give them courage.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentythree.pdf" }],
     },

@@ -5,7 +5,6 @@ export default {
       text: "Paul is a prisoner, and he is happy when he thinks about these friends. God started something good in them, and Paul is sure that He will finish it.",
       old: [
         ["johnson", "\"Their faithfulness had engraven them on his heart.\""],
-        ["gill", "\"He which hath begun a good work in you, will perform it.\""],
       ],
     },
     { v: [12, 18], head: "Good came out of it",

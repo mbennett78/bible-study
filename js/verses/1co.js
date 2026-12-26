@@ -351,7 +351,6 @@ export default {
       text: "Everyone has something to share, and they should take turns. God is a God of peace. Christians understand verses 34-35 in different ways, and Scholars and views explains them.",
       old: [
         ["gill", "God is \"the author of peace, harmony, unity, and concord.\""],
-        ["johnson", "\"Let all things be done unto edifying.\""],
       ],
       today: [{ who: "David Guzik", say: "We come together to build each other up. Taking turns helps everybody to do that.", url: "https://enduringword.com/bible-commentary/1-corinthians-14/" }],
     },

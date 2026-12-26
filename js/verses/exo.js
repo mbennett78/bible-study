@@ -217,7 +217,7 @@ export default {
     { v: [1, 10], head: "One last warning",
       text: "God says that one more plague is coming, the saddest one of all. After it, Pharaoh will let the people go. Moses is angry when he leaves, because Pharaoh won't listen.",
       old: [
-        ["gill", "\"the Lord doth put a difference between the Egyptians and Israel\""],
+        ["gill", "Moses spoke to Pharaoh \"with so much confidence and assurance\""],
       ],
       today: [{ who: "Wilbur Fields", say: "God told Moses ahead of time that only one more plague was left.", url: "https://www.abiblecommentary.com/biblecommentaryexoduseleven.pdf" }],
     },
@@ -667,7 +667,7 @@ export default {
     { v: [1, 7], head: "Too many gifts!",
       text: "The people give so much that Moses has to tell them to stop.",
       old: [
-        ["gill", "\"the people bring much more than enough\""],
+        ["gill", "The workers \"agree as one man to let Moses know how the state of things was\""],
       ],
     },
     { v: [8, 38], head: "Building the tent",

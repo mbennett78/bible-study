@@ -56,9 +56,7 @@ export default {
     },
     { v: [8, 11], head: "Skip the silly fights",
       text: "Put your energy into doing good. Arguments that go nowhere don't help anybody.",
-      old: [
-        ["johnson", "\"These things are good and profitable unto men.\""],
-      ],
+      old: [],
     },
     { v: [12, 15], head: "Help them on their way",
       text: "Paul makes his winter plans, and he asks Titus to be sure that two travelers have what they need.",

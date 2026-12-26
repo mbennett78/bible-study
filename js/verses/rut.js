@@ -8,7 +8,7 @@ export default {
     { v: [6, 15], head: "Go back home",
       text: "Naomi hears that there is food at home again. She tells her sons' wives to stay with their own families, and she prays for God to be kind to them.",
       old: [
-        ["gill", "\"the Lord deal kindly with you, as ye have dealt with the dead, and with me\""],
+        ["gill", "It was hard \"to think they must part, and never see one another more\""],
         ["spurgeon", "It is one thing to love God's ways \"when all is fair, and quite another to cleave to them under all discouragements\""],
       ],
     },

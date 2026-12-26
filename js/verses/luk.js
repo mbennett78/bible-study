@@ -1,4 +1,4 @@
-// Luke, verse by verse. The format is described in js/content/verse-notes.js.
+// Luke, verse by verse. The format is described in js/verse-notes.js.
 export default {
   1: [
     { v: [1, 4], head: "So you can be sure",
@@ -225,7 +225,6 @@ export default {
       text: "Anyone can love people who love them back. Jesus asks for more: do good, bless, pray, lend. The reason is that God is like that. He is kind even to people who never say thank you.",
       old: [
         ["fourfold", "\"God is our model.\""],
-        ["gill", "He is \"good to all, and his tender mercies are over all his works.\""],
       ],
     },
     { v: [37, 42], head: "The log and the speck",
@@ -836,9 +835,7 @@ export default {
     },
     { v: [50, 56], head: "A new tomb",
       text: "Joseph is on the council, and he hadn't agreed with them. He asks for Jesus' body and buries it with care. The women see where. Then they rest on the Sabbath, and wait.",
-      old: [
-        ["gill", "Joseph \"was a good man.\""],
-      ],
+      old: [],
     },
   ],
   24: [
