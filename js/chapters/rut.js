@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_shavuot: { text: "Why We Read the Book of Ruth on Shavuot, My Jewish Learning", url: "https://www.myjewishlearning.com/article/why-do-we-read-the-book-of-ruth-on-shavuot/" },
   dict_gleaning: { text: "Bible dictionaries on \"Gleaning\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/g/gleaning.htm" },
   dict_ephah: { text: "Bible dictionaries on \"Ephah\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/e/ephah.htm" },
   com_ruth_2_17: { text: "Commentaries on Ruth 2:17, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ruth/2-17.htm" },
@@ -21,6 +22,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
       ["1:22", "At the beginning of barley harvest", "Naomi comes home empty and bitter, but it is the beginning of barley harvest. The timing hints that God's provision is near."],
     ],
     refs: [["MAT.1", "Matthew 1:5", "Boaz the father of Obed by Ruth"], ["JDG.21", "Judges 21:25", "The days of the judges"]],
+    views: [["Ruth's promise (1:16-17)", "Many Jewish communities read the book of Ruth each year at Shavuot, a feast that comes at harvest time and celebrates God giving the law. In Jewish tradition, Ruth is honored as a woman who chose the God of Israel and His people as her own.", ["web_shavuot"], true]],
   },
   2: {
     intro: "Ruth gleans barley behind the reapers and \"happens\" to come to the field of Boaz, a relative of Elimelech. Boaz is kind to her, protects her and gives her extra grain, because he has heard of her loyalty to Naomi. Naomi tells Ruth that Boaz is one of their close relatives, a kinsman-redeemer.",

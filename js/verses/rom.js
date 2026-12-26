@@ -1,4 +1,4 @@
-// Romans: a note on every verse. What each part means is explained in ../verse-notes.js.
+// Romans: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 1], head: "Who is writing", text: "Letters in Paul's day began with the writer's name. Paul calls himself a bond-servant, someone who belongs completely to his master, and an apostle, someone sent out with authority. Once he had fought against followers of Jesus (Acts 9). Now his whole life is set apart for the good news.",
