@@ -37,6 +37,7 @@ export default {
         ["moody", "\"Grace hath appeared.\" Then: \"Glory shall appear.\""],
         ["johnson", "\"The Lord who will appear gave the greatest of all things, himself, for us.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Grace does more than forgive. It also teaches us how to live now, while we look forward to seeing Jesus.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ti/ti_02.htm" }],
     },
   ],
   3: [
@@ -53,6 +54,7 @@ export default {
         ["moody", "He told of a mother who would \"never speak ill of any one.\""],
         ["johnson", "\"Not by our righteousness, but by his mercy.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul asks for gentleness toward everyone, and gives the reason. We needed mercy too, and God saved us because He is kind, not because we had earned it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ti/ti_03.htm" }],
     },
     { v: [8, 11], head: "Skip the silly fights",
       text: "Put your energy into doing good. Arguments that go nowhere don't help anybody.",
