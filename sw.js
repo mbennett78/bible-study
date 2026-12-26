@@ -34,8 +34,10 @@ const SHELL = [
     "buddy", "buddydays", "buddygrow", "buddyguide",
   ]),
   ...inFolder("js/games", [
-    "checks", "question-pool", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
+    "checks", "question-pool", "game", "quest", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
+    "trivia-bank3", "trivia-bank4",
   ]),
+  ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
     "bookstats", "daily", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
     "prompts", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",

@@ -2,6 +2,7 @@
 // scenes (in the spirit of cottage-light landscape painting, not copying any painter's work).
 // Each scene is drawn as SVG, then given a painterly finish (brushy edges, a soft glow and
 // canvas grain) and saved as a light JPEG in img/season/.
+// Two more, "love" and "freedom", are only for the seasonal rounds in the Bible games.
 // Run: node tools/build-seasons.mjs [ids...]   (needs the pre-installed Playwright)
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -392,7 +393,105 @@ function donkey(x, y, s, dir = 1) {
   return `<g transform="translate(${f(x)} ${f(y)}) scale(${dir * s} ${s})"><path d="M-30 0 v-30 M-18 0 v-30 M18 0 v-30 M28 0 v-30" stroke="#4a4440" stroke-width="6"/><ellipse cx="0" cy="-44" rx="38" ry="20" fill="#8a847c"/><path d="M30 -52 L 50 -80 L 64 -74 L 46 -46 Z" fill="#8a847c"/><ellipse cx="62" cy="-78" rx="12" ry="9" fill="#9a948a"/><path d="M52 -86 l -4 -20 l 8 16 M60 -88 l 2 -20 l 4 18" stroke="#6a645c" stroke-width="5"/><circle cx="64" cy="-80" r="2.2" fill="#1a1008"/><ellipse cx="70" cy="-74" rx="5" ry="4" fill="#d8d0c4"/></g>`;
 }
 
-/* ---------- the 13 scenes ---------- */
+// A cherub as old paintings show them: a small, curly-haired child in a white tunic, with little
+// wings. dir 1 faces right, with one arm held out that way.
+function cherub(x, y, s, dir, defs, { skin = "#f6cdb0", hair = ["#c98a45", "#d9a05a", "#b97a3a"] } = {}) {
+  const at = (a, b) => `${f(x + dir * a * s)} ${f(y + b * s)}`;
+  const spot = (a, b, r, fill, more = "") =>
+    `<circle cx="${f(x + dir * a * s)}" cy="${f(y + b * s)}" r="${f(r * s)}" fill="${fill}"${more}/>`;
+  let wings = "";
+  for (let i = 0; i < 9; i++) {
+    const L = 58 + 52 * Math.sin((i / 8) * Math.PI * 0.85);
+    const feather = `M${at(-20, -58 + i * 6)} Q ${at(-34 - L * 0.5, -96 + i * 9)}, ${at(-24 - L, -100 + i * 15)}`;
+    wings += `<path d="${feather}" stroke="#e58aa6" stroke-width="${f(17 * s)}" fill="none" stroke-linecap="round" opacity=".55"/><path d="${feather}" stroke="${i % 2 ? "#ffffff" : "#fff3dc"}" stroke-width="${f(12 * s)}" fill="none" stroke-linecap="round"/>`;
+  }
+  const curls = [
+    [-26, -112],
+    [-22, -128],
+    [-10, -139],
+    [5, -142],
+    [19, -136],
+    [27, -124],
+    [-28, -98],
+  ]
+    .map(([a, b]) => spot(a, b, 12, pick(hair)))
+    .join("");
+  return `${glow(x, y - 70 * s, 190 * s, "#fff3e0", 0.75, defs)}${wings}
+    <path d="M${at(-12, -4)} L ${at(-26, 34)}" stroke="${skin}" stroke-width="${f(17 * s)}" stroke-linecap="round"/><path d="M${at(10, -4)} L ${at(6, 38)}" stroke="${skin}" stroke-width="${f(17 * s)}" stroke-linecap="round"/>
+    <path d="M${at(-20, -76)} C ${at(-34, -40)}, ${at(-38, -14)}, ${at(-36, 8)} Q ${at(0, 20)}, ${at(32, 6)} C ${at(32, -20)}, ${at(28, -46)}, ${at(18, -76)} Z" fill="#fffaf2"/><path d="M${at(-14, -40)} Q ${at(-18, -10)}, ${at(-16, 8)} M${at(8, -44)} Q ${at(12, -12)}, ${at(12, 8)}" stroke="#ecd2cf" stroke-width="${f(3 * s)}" fill="none"/><path d="M${at(-30, -34)} Q ${at(0, -22)}, ${at(28, -36)}" stroke="#ec8fa6" stroke-width="${f(7 * s)}" fill="none"/>
+    <path d="M${at(12, -64)} Q ${at(36, -60)}, ${at(56, -74)}" stroke="${skin}" stroke-width="${f(14 * s)}" fill="none" stroke-linecap="round"/>
+    ${spot(0, -108, 27, skin)}${curls}
+    ${spot(5, -108, 3.2, "#4a2c20")}${spot(18, -108, 3.2, "#4a2c20")}${spot(-1, -99, 6, "#f09a94", ' opacity=".6"')}${spot(22, -99, 5, "#f09a94", ' opacity=".6"')}<path d="M${at(6, -95)} Q ${at(12, -90)}, ${at(18, -95)}" stroke="#a04a42" stroke-width="${f(2.6 * s)}" fill="none" stroke-linecap="round"/>`;
+}
+const heart = (x, y, s, fill, op = 1) =>
+  `<path transform="translate(${f(x)} ${f(y)}) scale(${s})" d="M0 34 C -60 -6, -40 -46, -16 -40 C -6 -38, 0 -28, 0 -22 C 0 -28, 6 -38, 16 -40 C 40 -46, 60 -6, 0 34 Z" fill="${fill}" opacity="${op}"/>`;
+function rose(x, y, r, c) {
+  return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${shade(c, -0.18)}"/>${[0, 1, 2, 3, 4]
+    .map((i) => {
+      const a = (i / 5) * Math.PI * 2 + x;
+      return `<circle cx="${f(x + Math.cos(a) * r * 0.5)}" cy="${f(y + Math.sin(a) * r * 0.5)}" r="${f(r * 0.6)}" fill="${shade(c, 0.08 + i * 0.05)}"/>`;
+    })
+    .join(
+      "",
+    )}<path d="M${f(x - r * 0.35)} ${f(y)} a ${f(r * 0.35)} ${f(r * 0.35)} 0 1 1 ${f(r * 0.5)} ${f(r * 0.3)}" stroke="${shade(c, -0.35)}" stroke-width="${f(r * 0.13)}" fill="none"/>`;
+}
+// A white dove in flight, with an olive sprig. dir 1 flies right.
+function dove(x, y, s, dir = 1, sprig = true) {
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${dir * s} ${s})"><path d="M-6 -6 C -30 -60, -10 -110, 44 -132 C 30 -96, 36 -50, 26 -8 Z" fill="#f4f2f0"/><path d="M-96 26 L -66 -4 C -40 -14, 10 -22, 44 -14 C 54 -28, 76 -28, 84 -12 L 98 -6 L 84 0 C 70 28, 10 38, -40 20 Z" fill="#ffffff"/><path d="M-2 -4 C -44 -40, -58 -84, -40 -128 C -12 -100, 24 -70, 32 -8 Z" fill="#ffffff"/><path d="M-30 -100 C -20 -70, -4 -40, 14 -16 M-42 -72 C -30 -50, -16 -30, 2 -12" stroke="#d8dce6" stroke-width="4" fill="none"/><circle cx="72" cy="-12" r="3.4" fill="#3a3a44"/><path d="M84 -10 L 100 -6 L 84 -2 Z" fill="#e0a040"/>${
+    sprig
+      ? `<path d="M96 -6 q 22 6 34 26" stroke="#5a7a3a" stroke-width="4" fill="none"/>${[
+          [108, -6],
+          [120, 4],
+          [108, 12],
+          [132, 16],
+          [122, 26],
+        ]
+          .map(
+            ([a, b]) =>
+              `<ellipse cx="${a}" cy="${b}" rx="11" ry="5" transform="rotate(${b * 3} ${a} ${b})" fill="#6f9448"/>`,
+          )
+          .join("")}`
+      : ""
+  }</g>`;
+}
+// A great bronze bell hanging from its wooden beam.
+function bell(x, y, s, defs) {
+  const g = lin(
+    defs,
+    [
+      [0, "#6a4a26"],
+      [0.3, "#d8a85a"],
+      [0.45, "#f4d694"],
+      [0.7, "#a87436"],
+      [1, "#5a3c1e"],
+    ],
+    1,
+    0,
+  );
+  return `<path d="M${f(x - 210 * s)} ${f(y + 330 * s)} L ${f(x - 190 * s)} ${f(y - 60 * s)} M${f(x + 210 * s)} ${f(y + 330 * s)} L ${f(x + 190 * s)} ${f(y - 60 * s)}" stroke="#5a3d26" stroke-width="${f(30 * s)}"/><path d="M${f(x - 240 * s)} ${f(y - 62 * s)} Q ${f(x)} ${f(y - 120 * s)}, ${f(x + 240 * s)} ${f(y - 62 * s)} L ${f(x + 240 * s)} ${f(y - 24 * s)} Q ${f(x)} ${f(y - 60 * s)}, ${f(x - 240 * s)} ${f(y - 24 * s)} Z" fill="#7a5434"/>
+    <rect x="${f(x - 20 * s)}" y="${f(y - 60 * s)}" width="${f(40 * s)}" height="${f(50 * s)}" fill="#4a4038"/><circle cx="${f(x)}" cy="${f(y + 236 * s)}" r="${f(24 * s)}" fill="#3e3228"/>
+    <path d="M${f(x - 62 * s)} ${f(y)} Q ${f(x)} ${f(y - 34 * s)}, ${f(x + 62 * s)} ${f(y)} C ${f(x + 84 * s)} ${f(y + 90 * s)}, ${f(x + 92 * s)} ${f(y + 160 * s)}, ${f(x + 150 * s)} ${f(y + 214 * s)} Q ${f(x)} ${f(y + 250 * s)}, ${f(x - 150 * s)} ${f(y + 214 * s)} C ${f(x - 92 * s)} ${f(y + 160 * s)}, ${f(x - 84 * s)} ${f(y + 90 * s)}, ${f(x - 62 * s)} ${f(y)} Z" fill="${g}"/>
+    ${[
+      [30, 72],
+      [44, 74],
+      [176, 112],
+      [192, 126],
+    ]
+      .map(
+        ([a, w]) =>
+          `<path d="M${f(x - w * s)} ${f(y + a * s)} Q ${f(x)} ${f(y + (a + 20) * s)}, ${f(x + w * s)} ${f(y + a * s)}" stroke="#7a5228" stroke-width="${f(4 * s)}" fill="none" opacity=".75"/>`,
+      )
+      .join("")}`;
+}
+// A chain lying open on the ground, its middle link broken.
+function brokenChain(x, y, s) {
+  const link = (a, b, turn) =>
+    `<ellipse cx="${f(x + a * s)}" cy="${f(y + b * s)}" rx="${f(27 * s)}" ry="${f(15 * s)}" transform="rotate(${turn} ${f(x + a * s)} ${f(y + b * s)})" fill="none" stroke="#4a4a52" stroke-width="${f(9 * s)}"/>`;
+  return `${link(-190, 6, 12)}${link(-150, 12, -10)}${link(-108, 8, 14)}${link(108, 10, -12)}${link(150, 14, 10)}${link(192, 6, -14)}
+    <path d="M${f(x - 74 * s)} ${f(y - 6 * s)} q ${f(28 * s)} ${f(-14 * s)} ${f(44 * s)} ${f(2 * s)} M${f(x - 76 * s)} ${f(y + 14 * s)} q ${f(18 * s)} ${f(12 * s)} ${f(34 * s)} ${f(6 * s)} M${f(x + 74 * s)} ${f(y - 4 * s)} q ${f(-26 * s)} ${f(-16 * s)} ${f(-42 * s)} 0 M${f(x + 76 * s)} ${f(y + 16 * s)} q ${f(-20 * s)} ${f(12 * s)} ${f(-36 * s)} ${f(4 * s)}" stroke="#5a5a64" stroke-width="${f(9 * s)}" fill="none" stroke-linecap="round"/>`;
+}
+
+/* ---------- the 13 scenes, and two for the games ---------- */
 const SCENES = {
   // Dec 31 to Jan 6: fireworks of light over a fresh dawn, and a hill town waking up.
   "new-year"(d) {
@@ -811,6 +910,60 @@ const SCENES = {
       ${candle(500, 892, 90, "#a01e2c", d)}${candle(640, 880, 104, "#b0242e", d)}${candle(960, 880, 104, "#b0242e", d)}${candle(1100, 892, 90, "#a01e2c", d)}${candle(800, 874, 130, "#fbf6ea", d, 1.1)}
       ${frame(["#0c1a14", "#12241c", "#1a3024"], ["#c8d8f0", "#ffffff"], { y: 920 })}`;
   },
+  // For the games, Martin Luther King Jr. Day to Valentine's Day: two cherubs holding a garland of
+  // roses under a heart of light, with doves, blossom and a rose garden.
+  love(d) {
+    const garland = Array.from({ length: 17 }, (_, i) => {
+      const t = i / 16;
+      return rose(
+        575 + t * 450,
+        348 + Math.sin(t * Math.PI) * 120,
+        i % 2 ? 19 : 25,
+        ["#d92f4b", "#ffffff", "#f285a4", "#ffd3de"][i % 4],
+      );
+    }).join("");
+    return `<rect width="${W}" height="${H}" fill="${lin(d, [
+      [0, "#b14a78"],
+      [0.32, "#ee8fae"],
+      [0.58, "#ffc9cf"],
+      [0.74, "#fff0dc"],
+    ])}"/>
+      ${glow(800, 270, 700, "#fff0ea", 0.95, d)}${heart(800, 215, 3.5, "#ffffff", 0.34)}${heart(800, 215, 2.7, "#fff6f2", 0.6)}${heart(800, 215, 1.8, "#e8405f", 0.88)}
+      ${clouds(330, 190, 330, 40, ["#ffd3e0", "#ffffff", "#f6a9c2"], 80)}${clouds(1290, 180, 330, 40, ["#ffd3e0", "#ffffff", "#f6a9c2"], 80)}
+      ${dabs(800, 300, 780, 280, 70, ["#fff6e0", "#ffffff", "#ffd0dc"], { r1: 1.5, r2: 4, op: [0.5, 1], stretch: 1 })}
+      ${garland}${cherub(480, 470, 1.65, 1, d)}${cherub(1120, 470, 1.65, -1, d, { skin: "#b97b56", hair: ["#3e2a20", "#523a2c", "#2f2019"] })}
+      ${clouds(450, 560, 330, 40, ["#ffffff", "#ffe8ee", "#fbd0dc"], 110)}${clouds(1150, 560, 330, 40, ["#ffffff", "#ffe8ee", "#fbd0dc"], 110)}
+      ${dove(130, 330, 0.62, 1, false)}${dove(1470, 310, 0.62, -1, false)}
+      ${ridge(650, 26, "#c58aa6", { seed: 201, rim: "#ffe6e0" })}${ridge(705, 24, "#94708c", { seed: 203, rim: "#ffd0d0" })}
+      ${blossomTree(130, 850, 1.7, ["#ffffff", "#ffdbe6", "#f8a9c2", "#f285a4"], "#6a4048")}${blossomTree(1470, 850, 1.7, ["#ffffff", "#ffdbe6", "#f8a9c2", "#f285a4"], "#6a4048")}
+      ${dabs(800, 830, 840, 90, 360, ["#4a7046", "#5f8a55", "#3a5a3a", "#7aa068"], { box: true, r1: 6, r2: 14 })}
+      ${Array.from({ length: 64 }, () => rose(rr(20, W - 20), rr(775, 885), rr(13, 26), pick(["#d02a46", "#e8506c", "#ffffff", "#f6a0b8", "#b81f3c"]))).join("")}`;
+  },
+  // For the games, June 15 to July 4: a bell in the sunrise, a dove, a broken chain, a white
+  // country church, and a meadow of red, white and blue flowers.
+  freedom(d) {
+    return `<rect width="${W}" height="${H}" fill="${lin(d, [
+      [0, "#2f568f"],
+      [0.36, "#86aed4"],
+      [0.6, "#ffe0b4"],
+      [0.72, "#fff3d6"],
+    ])}"/>
+      ${glow(620, 540, 760, "#ffdc94", 0.95, d)}${glow(620, 540, 170, "#fffbe8", 1, d)}
+      ${Array.from({ length: 20 }, (_, i) => {
+        const a = Math.PI + ((i + 0.5) * Math.PI) / 20;
+        return `<path d="M620 540 L ${f(620 + Math.cos(a) * 1600 - 40)} ${f(540 + Math.sin(a) * 1600)} L ${f(620 + Math.cos(a) * 1600 + 40)} ${f(540 + Math.sin(a) * 1600)} Z" fill="#fff6dc" opacity=".1"/>`;
+      }).join("")}
+      ${clouds(330, 170, 330, 36, ["#ffffff", "#f4e6e0", "#dfe8f4"], 80)}${clouds(1330, 120, 260, 28, ["#ffffff", "#f6ece6"])}
+      ${ridge(575, 32, "#8fa3b8", { seed: 211, rim: "#ffeccc" })}${ridge(635, 28, "#7f9c74", { seed: 213, rim: "#ffe9b4" })}
+      <path d="M215 640 L 215 560 L 262 520 L 309 560 L 309 640 Z" fill="#ffffff"/><path d="M203 564 L 262 512 L 321 564 L 309 566 L 262 528 L 215 566 Z" fill="#8a4a44"/><rect x="246" y="468" width="32" height="54" fill="#fbf8f0"/><path d="M242 470 L 262 404 L 282 470 Z" fill="#8a4a44"/><path d="M262 408 V 376 M253 386 H 271" stroke="#fff6dc" stroke-width="5"/><path d="M250 640 V 602 Q 262 586, 274 602 V 640 Z" fill="#8a5a3a"/><rect x="225" y="582" width="13" height="28" rx="6" fill="#ffd27a"/><rect x="286" y="582" width="13" height="28" rx="6" fill="#ffd27a"/>
+      ${oliveTree(110, 660, 0.9, { leaf: ["#5f7f4c", "#7e9a62", "#9ab87a", "#4f6d3f"] })}${oliveTree(420, 650, 0.6, { leaf: ["#5f7f4c", "#7e9a62", "#9ab87a", "#4f6d3f"] })}
+      ${ridge(715, 24, "#66894f", { seed: 215, rim: "#f4e6a0" })}
+      ${glow(1130, 470, 420, "#fff0c8", 0.6, d)}${bell(1130, 350, 1.12, d)}
+      ${dove(610, 320, 1.25, 1)}
+      ${dabs(800, 800, 840, 100, 420, ["#567c42", "#6f9852", "#466a38", "#8cb064"], { box: true, r1: 6, r2: 14 })}
+      ${dabs(800, 830, 820, 60, 260, ["#d8303a", "#ffffff", "#3f6cc4", "#ffffff", "#b8222e", "#5f8ae0"], { box: true, r1: 6, r2: 10, stretch: 1 })}
+      ${dabs(640, 760, 260, 20, 50, ["#b8a878", "#c8ba8c"], { r1: 8, r2: 16, op: [0.6, 0.9], stretch: 2.4 })}${brokenChain(640, 752, 1.15)}`;
+  },
 };
 
 // A painterly finish: brushy edges, a soft glow over the light, warm vignette and canvas grain.
@@ -836,7 +989,10 @@ function wrap(key) {
 }
 
 const keys = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SCENES);
+// The paintings made only for the games have their own folder.
+const FOLDERS = { love: "games", freedom: "games" };
 mkdirSync("img/season", { recursive: true });
+mkdirSync("img/games", { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 for (const k of keys) {
@@ -845,7 +1001,7 @@ for (const k of keys) {
   await page.setContent(`<html><body style="margin:0;background:#000">${svg}</body></html>`);
   await page.waitForTimeout(100);
   await page.screenshot({
-    path: `img/season/${k}.jpg`,
+    path: `img/${FOLDERS[k] || "season"}/${k}.jpg`,
     type: "jpeg",
     quality: 78,
     clip: { x: 0, y: 0, width: W, height: H },

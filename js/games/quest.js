@@ -16,6 +16,8 @@
 //   - Streaks: 3, 5 and 10 right in a row earn bonus coins.
 //   - Bonus round: every sixth question, three quick questions for extra coins (no hearts lost).
 //   - The wheel's friends react: each one has something to say, and they cheer your jewels.
+//   - Seasons: at Christmas, Easter and other times of year (seasons.js) the game is decorated,
+//     bonus rounds are about the season, and there is a longer round to play by itself.
 //
 // Coins (saved per person) buy small helps in Solo and Challenge Buddy: take away two wrong
 // answers, or more time. Family games have no helps, so they stay fair.
@@ -24,6 +26,8 @@ import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { TRIVIA } from "./trivia-bank.js";
 import { gameQuestions, loadGameQuestions } from "./question-pool.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
+import { loadSeasonQuestions, pickSeasonQuestions, seasonQuestions, sourceLink } from "./season-questions.js";
+import { dressForSeason, gameSeason, seasonBanner } from "./seasons.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
 // Each category has its own character: an original, playful cast with a name and a personality.
@@ -133,6 +137,8 @@ export const BONUS_EVERY = 6,
   BONUS_QS = 3,
   BONUS_SECS = 10,
   BONUS_COINS = 20;
+
+const SEASON_QS = 10; // questions in a season's own round
 
 const HELPS = {
   half: { cost: 30, label: "Take away 2", icon: "✂️" },
@@ -403,7 +409,7 @@ function wheelSvg() {
   )}<circle cx="110" cy="110" r="${r}" fill="url(#qShade)"/><circle cx="110" cy="110" r="101" fill="none" stroke="#fff" stroke-width="4"/></g>
   ${lights}
   <path d="M30 92 A82 82 0 0 1 190 92 Q110 70 30 92 Z" fill="url(#qShine)" pointer-events="none"/>
-  <circle cx="110" cy="110" r="24" fill="url(#qGold)" stroke="#fff" stroke-width="4"/><text x="110" y="111" text-anchor="middle" dominant-baseline="central" font-size="20" fill="#fff" class="q-hub-star">★</text>
+  <circle cx="110" cy="110" r="24" fill="url(#qGold)" stroke="#fff" stroke-width="4"/><text x="110" y="111" text-anchor="middle" dominant-baseline="central" font-size="20" fill="#fff" class="q-hub-star">${gameSeason()?.icon || "★"}</text>
   <path d="M110 2 L98 -14 H122 Z" class="q-pointer" transform="translate(0 16)"/></svg>`;
 }
 
@@ -484,7 +490,7 @@ const lampHtml = (p) =>
 //   1. home and setupMode: choose how to play.
 //   2. board and spin: the jewels and the wheel.
 //   3. ask and feedback: a question, then how it went.
-//   4. bonusIntro, bonusQ and bonusEnd: a quick extra round.
+//   4. bonusIntro, bonusQ and bonusEnd: a quick extra round. seasonRound: a season's own round.
 //   5. duelHome to duelResult: playing someone in the family.
 //   6. end: who won, and what was earned.
 export function createQuest({
@@ -623,6 +629,7 @@ export function createQuest({
   // Puts a screen in the window, with the coins and Close at the top.
   function paint(html) {
     dlg.classList.toggle("still", reduce());
+    dressForSeason(dlg);
     dlg.innerHTML = `<div class="q-top"><span class="q-coins" aria-label="${mine().coins} coins">🪙 <b>${mine().coins.toLocaleString()}</b></span><span class="q-title">Bible Spin</span>${sndBtn()}<button type="button" class="q-x" data-close aria-label="Close">×</button></div><div class="q-body">${html}</div>`;
     wireSnd();
     dlg.querySelector("[data-close]").onclick = () => {
@@ -647,7 +654,9 @@ export function createQuest({
       ${chestReady ? `<button class="q-chest" data-chest><span class="q-chest-box" aria-hidden="true">🎁</span><b>Daily treasure chest</b><small>Tap to open it</small></button>` : ""}
       <details class="q-missions"${list.some((x) => x.have < x.goal) ? " open" : ""}><summary>🎯 Today's missions <span>${list.filter((x) => x.have >= x.goal).length} of 3 done</span></summary>
         <ul>${list.map((x) => `<li class="${x.have >= x.goal ? "done" : ""}"><span>${x.have >= x.goal ? "✅" : "⬜"} ${esc(missionText(x.id))}</span><small>${x.have >= x.goal ? `+${MISSION_COINS} 🪙` : `${x.have}/${x.goal}`}</small></li>`).join("")}</ul></details>`;
+    const season = gameSeason();
     paint(`<div class="q-home">
+      ${season ? seasonBanner(season, `<button class="q-btn" data-season-round>Play ${SEASON_QS} questions</button>`) : ""}
       <div class="q-hero">${wheelSvg()}</div>
       <div class="q-crew">${CATEGORIES.map((c, i) => critter(c, "", i)).join("")}</div>
       <details class="q-meet"><summary>Meet the crew</summary><ul>${CATEGORIES.map((c, i) => `<li>${critter(c, "", i, "happy")}<span><b>${esc(c.who)}</b> · ${esc(c.name)}<small>${esc(c.who)} ${esc(c.about)}.</small></span></li>`).join("")}</ul></details>
@@ -662,6 +671,7 @@ export function createQuest({
       ${practice ? `<button class="q-link" data-practice>📖 Practice one part of the Bible</button>` : ""}
       <label class="q-link"><input type="checkbox" data-sound ${m.sound ? "checked" : ""}> Sounds</label></div></div>`);
     dlg.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => setupMode(b.dataset.mode)));
+    dlg.querySelector("[data-season-round]")?.addEventListener("click", seasonRound);
     dlg.querySelector("[data-duel]")?.addEventListener("click", duelHome);
     if (duels) refreshDuelCount();
     dlg.querySelector("[data-badges]").onclick = badges;
@@ -707,6 +717,7 @@ export function createQuest({
       <ul><li><b>The lamp:</b> every right answer adds oil. When it's full (${LAMP_FULL} right), you choose any jewel you still need and get one question for it.</li>
       <li><b>Streaks:</b> ${STREAK_REWARDS.map(([n, , c]) => `${n} in a row earns ${c}`).join(", ")} extra coins.</li>
       <li><b>Bonus round:</b> every ${BONUS_EVERY}th question, ${BONUS_QS} quick questions for ${BONUS_COINS} coins each. You can't lose a heart there.</li>
+      <li><b>Seasons:</b> around Christmas, Valentine's Day, Easter, July 4 and Thanksgiving, bonus rounds are about the season, and it has its own round on the first screen.</li>
       <li><b>Coins buy helps</b> in solo and against ${BH()}: ✂️ take away 2 wrong answers (${HELPS.half.cost} coins) or 🕯️ 10 more seconds (${HELPS.time.cost} coins). Family games have no helps, so they stay fair.</li>
       <li><b>Every day:</b> open the 🎁 treasure chest for coins (more for days in a row) and try the 3 🎯 missions for ${MISSION_COINS} coins each.</li></ul>
       <h3>📈 How to get better</h3>
@@ -1018,7 +1029,7 @@ export function createQuest({
         <div class="q-crew q-crew-cheer">${CATEGORIES.map((c, i) => critter(c, p.jewels[c.id] ? "cheer" : "", i, p.jewels[c.id] ? "happy" : "")).join("")}</div>`
           : ""
       }
-      <div class="q-why"><p>${right ? `✓ <b>${esc(q.choices[q.a])}</b>. ` : `The answer: <b>${esc(q.choices[q.a])}</b>. `}${esc(q.why || "")}</p>
+      <div class="q-why"><p>${right ? `✓ <b>${esc(q.choices[q.a])}</b>. ` : `The answer: <b>${esc(q.choices[q.a])}</b>. `}${esc(q.why || "")}${sourceLink(q, esc)}</p>
         ${p.kind === "person" ? `<button type="button" class="q-report" data-report>⚑ Something wrong with this question?</button>` : ""}</div>
       <button class="q-btn" data-next>${r.over ? "See how it ended" : right || game.mode === "solo" ? (p.kind === "buddy" ? `${BH()} spins again` : "Keep going") : game.mode === "buddy" ? (p.kind === "buddy" ? "My turn!" : `${BH()}'s turn`) : "Next player"}</button></div>`);
     if (r.jewel && lively()) confetti(dlg, [cat.color, "#f4d35e", ...lookColors()], 90);
@@ -1039,38 +1050,64 @@ export function createQuest({
       proceed();
     };
     dlg.querySelector("[data-next]").onclick = next;
-    // A question that looks wrong or confusing: set it aside so it never comes up again here,
-    // and keep a note of it (in the backup) so it can be checked and fixed.
-    dlg.querySelector("[data-report]")?.addEventListener("click", (e) => {
-      const m2 = mine();
-      save({ reported: [...new Set([...(m2.reported || []), q.id])].slice(-300) });
-      e.currentTarget.outerHTML = `<p class="q-report-done" role="status">Thanks! That question is set aside and won't come up again.</p>`;
-    });
+    wireReport(q);
     if (p.kind === "buddy") later(next, 2600);
   }
+  // A question that looks wrong or confusing: set it aside so it never comes up again here,
+  // and keep a note of it (in the backup) so it can be checked and fixed.
+  function wireReport(q) {
+    dlg.querySelector("[data-report]")?.addEventListener("click", (e) => {
+      const m = mine();
+      save({ reported: [...new Set([...(m.reported || []), q.id])].slice(-300) });
+      e.currentTarget.outerHTML = `<p class="q-report-done" role="status">Thanks! That question is set aside and won't come up again.</p>`;
+    });
+  }
 
-  /* Bonus round: three quick questions for extra coins. Nothing to lose. */
+  /* Bonus round: three quick questions for extra coins. Nothing to lose. During a season they are
+     about the season, and take their time: the verse or source shows after each answer. */
   function bonusIntro(p, then) {
-    paint(`<div class="q-bonus-intro"><p class="q-bonus-star" aria-hidden="true">⭐</p><h2>Bonus round!</h2>
-      <p class="q-tag">${game.mode === "family" ? `${esc(p.name)}, ` : ""}${BONUS_QS} quick questions, ${BONUS_SECS} seconds each. +${BONUS_COINS} 🪙 for every right answer, and no hearts to lose!</p>
+    const season = seasonQuestions().length ? gameSeason() : null;
+    const round = { p, season, then, of: BONUS_QS, secs: season ? CANDLE_SECS : BONUS_SECS };
+    paint(`<div class="q-bonus-intro"><p class="q-bonus-star" aria-hidden="true">${season?.icon || "⭐"}</p><h2>${season ? `${season.name} bonus round!` : "Bonus round!"}</h2>
+      <p class="q-tag">${game.mode === "family" ? `${esc(p.name)}, ` : ""}${round.of} ${season ? "" : "quick "}questions, ${round.secs} seconds each. +${BONUS_COINS} 🪙 for every right answer, and no hearts to lose!</p>
       <div class="q-crew">${CATEGORIES.map((c, i) => critter(c, "cheer", i, "happy")).join("")}</div>
       <button class="q-btn" data-next>Let's go!</button></div>`);
     sound("streak");
     if (p.kind === "person") progress("bonus");
-    dlg.querySelector("[data-next]").onclick = () => bonusQ(p, 0, 0, then);
+    dlg.querySelector("[data-next]").onclick = () => bonusQ(startRound(round), 0, 0);
   }
-  // One bonus question.
-  function bonusQ(p, n, got, then) {
+  // Deals a season's questions for a round. Other bonus questions are picked one at a time.
+  function startRound(round) {
+    const m = mine();
+    return { ...round, deck: round.season ? pickSeasonQuestions(round.of, m.seen, m.reported) : [] };
+  }
+  // A season's own round, from the first screen: ten questions on its theme.
+  async function seasonRound() {
+    const season = gameSeason();
+    await loadSeasonQuestions();
+    if (!dlg.open || game) return; // they moved on while it loaded
+    if (!seasonQuestions().length) {
+      const note = `<p class="q-small" role="status">This round needs the internet the first time. Try again when you're connected.</p>`;
+      dlg.querySelector("[data-season-round]")?.insertAdjacentHTML("afterend", note);
+      return;
+    }
+    game = { mode: "season", over: false };
+    const round = { p: newPlayer(myName()), season, then: home, of: SEASON_QS, secs: CANDLE_SECS };
+    bonusQ(startRound(round), 0, 0);
+  }
+  // One bonus question: the nth of the round, with `got` right so far.
+  function bonusQ(round, n, got) {
+    const { p, season, of } = round;
     const m = mine(),
-      cat = pick(CATEGORIES),
-      q = pickQuestion(cat.id, m.seen, Math.random, m.reported || []);
+      cat = season ? categoryOf(round.deck[n]) : pick(CATEGORIES),
+      q = season ? round.deck[n] : pickQuestion(cat.id, m.seen, Math.random, m.reported || []);
     save({ seen: [...m.seen.filter((id) => id !== q.id), q.id].slice(-SEEN_KEPT) });
     const order = q.choices.map((_, k) => k).sort(() => Math.random() - 0.5);
     paint(`<div class="q-ask q-bonus" style="--cc:${cat.color}">
-      <div class="q-cat">⭐ Bonus ${n + 1} of ${BONUS_QS}<small>${esc(cat.name)} · +${BONUS_COINS} 🪙</small></div>
+      <div class="q-cat">${season ? `${season.icon} ${season.name}` : "⭐ Bonus"} ${n + 1} of ${of}<small>${esc(cat.name)} · +${BONUS_COINS} 🪙</small></div>
       <div class="q-row">${candle()}<div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
       <div class="q-choices">${order.map((k, i) => `<button class="q-choice" data-k="${k}" style="--d:${0.15 + i * 0.06}s"><span class="q-letter">${"ABCD"[i]}</span>${esc(q.choices[k])}</button>`).join("")}</div></div>`);
-    const total = BONUS_SECS * 1000,
+    const total = round.secs * 1000,
       deadline = Date.now() + total;
     let done = false;
     const wax = dlg.querySelector(".qc-wax"),
@@ -1085,21 +1122,20 @@ export function createQuest({
         if (+b.dataset.k === q.a) b.classList.add("right");
         else if (+b.dataset.k === k) b.classList.add("wrong");
       });
+      if (game.mode === "season") progress("answer10");
       if (right) {
         p.coins += BONUS_COINS;
         if (game.mode !== "family") {
           save({ coins: mine().coins + BONUS_COINS, earned: mine().earned + BONUS_COINS });
           addRight();
         }
+        if (game.mode === "season") progress("right8");
       }
       sound(right ? "right" : "wrong");
-      later(
-        () =>
-          n + 1 < BONUS_QS
-            ? bonusQ(p, n + 1, got + (right ? 1 : 0), then)
-            : bonusEnd(got + (right ? 1 : 0), then),
-        1100,
-      );
+      const score = got + (right ? 1 : 0);
+      const next = () => (n + 1 < of ? bonusQ(round, n + 1, score) : bonusEnd(round, score));
+      if (season) bonusWhy(q, right, n + 1 < of ? "Next question" : "See how it went", next);
+      else later(next, 1100);
     };
     const burn = () => {
       const left = Math.max(0, deadline - Date.now()),
@@ -1114,14 +1150,36 @@ export function createQuest({
     burn();
     dlg.querySelectorAll(".q-choice").forEach((b) => (b.onclick = () => done1(+b.dataset.k)));
   }
+  // After a season question: the verse or source, and a button to go on when ready.
+  function bonusWhy(q, right, label, next) {
+    dlg.querySelector(".q-ask").insertAdjacentHTML(
+      "beforeend",
+      `<div class="q-why" role="status"><p>${right ? "✓" : "The answer:"} <b>${esc(q.choices[q.a])}</b>. ${esc(q.why)}${sourceLink(q, esc)}</p>
+        <button type="button" class="q-report" data-report>⚑ Something wrong with this question?</button></div>
+      <button class="q-btn" data-next>${label}</button>`,
+    );
+    wireReport(q);
+    const go = dlg.querySelector("[data-next]");
+    go.onclick = next;
+    const body = dlg.querySelector(".q-body");
+    body.scrollTo({ top: body.scrollHeight, behavior: reduce() ? "auto" : "smooth" });
+  }
   // How the bonus round went.
-  function bonusEnd(got, then) {
-    paint(`<div class="q-bonus-intro"><h2>${got === BONUS_QS ? "Perfect bonus round!" : got ? `${got} of ${BONUS_QS} right!` : "Nice try!"}</h2>
-      ${got ? `<p class="q-gain">+${got * BONUS_COINS} 🪙</p>` : `<p class="q-tag">No coins this time, but no hearts lost either.</p>`}
+  function bonusEnd({ of, season, then }, got) {
+    const own = game.mode === "season"; // a season's own round, not part of a game
+    if (own) game.over = true;
+    paint(`<div class="q-bonus-intro">${season ? `<p class="q-bonus-star" aria-hidden="true">${season.icon}</p>` : ""}<h2>${got === of ? `Perfect ${season ? season.name : "bonus"} round!` : got ? `${got} of ${of} right!` : "Nice try!"}</h2>
+      ${got ? `<p class="q-gain">+${got * BONUS_COINS} 🪙</p>` : `<p class="q-tag">No coins this time, but no hearts lost either.</p>`}${own ? notes() : ""}
       <div class="q-crew q-crew-cheer">${CATEGORIES.map((c, i) => critter(c, got ? "cheer" : "", i, got ? "happy" : "")).join("")}</div>
-      <button class="q-btn" data-next>Back to the game</button></div>`);
-    if (got === BONUS_QS && lively()) confetti(dlg, ["#f4d35e", "#ffe27a", ...lookColors()], 70);
+      ${own ? `<button class="q-btn" data-again>Play again with new questions</button>` : ""}
+      <button class="${own ? "q-link" : "q-btn"}" data-next>${own ? "Back to Bible Spin" : "Back to the game"}</button></div>`);
+    if (got >= of * 0.8 && lively()) confetti(dlg, ["#f4d35e", "#ffe27a", ...lookColors()], 70);
+    if (own) sound(got >= of * 0.8 ? "fanfare" : "done");
     dlg.querySelector("[data-next]").onclick = then;
+    dlg.querySelector("[data-again]")?.addEventListener("click", () => {
+      game = null;
+      seasonRound();
+    });
   }
 
   /* Family duels: challenge someone in the family to the same 10 questions on their own device */
@@ -1484,12 +1542,14 @@ export function createQuest({
   return {
     open() {
       loadGameQuestions();
+      loadSeasonQuestions();
       home();
       if (!dlg.open) dlg.showModal();
     },
     // Straight to "How tough should Buddy be?" (Buddy asked them to play).
     challenge() {
       loadGameQuestions();
+      loadSeasonQuestions();
       setupMode("buddy");
       if (!dlg.open) dlg.showModal();
     },

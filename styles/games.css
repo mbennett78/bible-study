@@ -1469,3 +1469,52 @@ dialog.quest .q-howto h2 { text-align: center; }
 }
 .q-howto .q-levels-list span { opacity: .8; font-size: .9rem; }
 .q-howto .q-btn { margin-top: 18px; }
+
+/* ---------- The games through the year ---------- */
+/* js/games/seasons.js sets data-season on a game's window, with these values:
+   --sky, --sky-edge (colors behind the game), --falling and --garland (pictures). */
+dialog.quest[data-season] { background: var(--sky); overflow: clip; } /* the falling pieces reach past the edge */
+dialog.quest[data-season]::backdrop { background: #0a1022; }
+
+/* The season's pieces take the place of the sparkles, and fall as slowly. */
+dialog.quest[data-season]::before {
+  inset: -320px 0 0;
+  opacity: .2;
+  background-image: var(--falling);
+  background-size: 320px 320px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.quest[data-season]:not(.still)::before { animation: season-fall 40s linear infinite; }
+}
+@keyframes season-fall { to { transform: translateY(320px); } }
+
+/* The garland hangs under the title. */
+dialog.quest[data-season] .q-top::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 30px;
+  background: var(--garland) center top / 95px 30px repeat-x;
+  pointer-events: none;
+}
+dialog.quest[data-season] .q-body { margin-top: 30px; height: calc(100dvh - 94px - env(safe-area-inset-top)); }
+
+/* The painting with the name of the round on it */
+.season-card {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  background: #1b1420;
+  color: #fff;
+  text-align: center;
+}
+.season-card img { display: block; border-radius: 20px 20px 0 0; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.season-words { display: grid; justify-items: center; gap: 4px; padding: 10px 14px 14px; }
+.season-words b { font-family: var(--serif); font-size: 1.3rem; }
+.season-words small { font-size: .95rem; }
+.season-words .q-btn, .season-words .g-chip { margin-top: 8px; }
+dialog.quest .season-card { box-shadow: 0 6px 0 rgb(0 0 0 / .25); }
+dialog.quest .season-card img, dialog.game .season-card img { aspect-ratio: 5 / 2; }
+
+/* Where a history question comes from */
+.g-source { display: inline-block; padding: 4px 0; color: inherit; font-size: .92em; text-decoration: underline; }
