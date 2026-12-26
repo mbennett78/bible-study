@@ -68,8 +68,6 @@ Saved-data rules (never dropping progress across updates) are in
 | `bible-study:auth` | The Supabase session (managed by supabase-js) |
 | `bible-study:buddy-spot` | Where the study buddy was moved to |
 | `bible-study:pw-reset`, `bible-study:pw-starter` | Whether a new password must be chosen |
-| `bible-study:sign-out-on-close` | Set when "Keep me signed in" is off |
-| `bible-study:open` (sessionStorage) | Tells a reload apart from a fresh open |
 | `bible-study:last-active` | When the app was last used, for the "welcome back" question |
 | `bible-study:recent` | Cached chapters (at most 14 days old, under API.Bible's limits) |
 
