@@ -177,6 +177,7 @@ async function startAccount() {
   });
   // A shared tablet: keep each person's reading and journal apart.
   if (store.switchPerson(signedInUser.id)) applyAppearance(); // and their own look
+  store.setOwnerEmail(signedInUser.email);
   // Already has their own password (set on another device, or signed in with it)? Don't ask again.
   if (
     signedInUser.user_metadata?.own_password &&
