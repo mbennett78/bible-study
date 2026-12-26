@@ -731,6 +731,44 @@ export const STORYBOOK = {
       ${g(76, 178, 1.05, lion({ shut: true }))}${g(284, 178, 1.05, flip(lion({ shut: true })))}
       ${g(180, 190, .98, person({ robe: "#5b7fa6", mantle: "#7a4a8a", hair: "#4a2f1d", sash: "#e1b04a", mood: "worried", lookUp: true, arms: ["pray", "pray"] }))}`)}
     ${scrub(26, 198, .8)}${scrub(338, 198, .9)}` },
+  jobfriends: { caption: "Three friends come to sit with Job in his sadness", draw: (id) => `${sky(id, "#c3cfe2", "#f3dfc4")}${cloud(id, 90, 34, 1.1, "#eef0f6")}${cloud(id, 268, 26, .9, "#eef0f6")}
+    ${hills(id, "#cdb98c", "#b9a478")}${stoneHouse(12, 122, 26, 18)}${stoneHouse(150, 112, 20, 14)}${g(0, 0, 1, terebinth(328, 146, 1.05))}
+    ${wash(id, `<path d="M0 166 C 70 158, 150 164, 210 160 C 270 158, 320 164, 360 160 L 360 200 L 0 200 Z" fill="#d6c193"/>`)}
+    ${stick(id, `<path d="M112 192 C 118 176, 138 168, 158 166 C 172 160, 192 160, 206 167 C 224 170, 240 180, 246 192 Z" fill="#a9a49c" ${L}/><path d="M132 182 l 10 -3 M 160 175 l 12 -2 M 206 176 l 11 3 M 224 186 l 9 1 M 150 187 l 8 0 M 190 184 l 10 0" stroke="#86817a" stroke-width="1.6" stroke-linecap="round"/>`)}
+    ${stick(id, `${g(184, 172, 1.12, person({ robe: "#a08a68", hair: "#8d857b", beard: "#b9b1a5", brow: "#7d756b", sash: "#7f6a4c", kneel: true, mood: "sad", arms: ["down", "down"] }))}
+      ${g(66, 188, 1.1, person({ robe: "#5b7fa6", mantle: "#8a5a7a", cloth: "#efe6d2", band: "#8a5a7a", beard: "#f4f1ea", sash: "#e1b04a", kneel: true, mood: "worried", arms: ["down", "out"] }))}
+      ${g(122, 197, 1.06, person({ robe: "#7f9a5a", mantle: "#c08a3e", cloth: "#f4efe4", band: "#7f9a5a", beard: "#5a3a24", sash: "#b4613f", kneel: true, mood: "worried", arms: ["pray", "pray"] }))}
+      ${g(272, 192, 1.1, flip(person({ robe: "#b4613f", mantle: "#4f8a8a", cloth: "#efe6d2", band: "#4f8a8a", beard: "#3a2a1f", sash: "#e1b04a", kneel: true, mood: "sad", arms: ["down", "out"] })))}`)}
+    ${rocks(322, 194, .9)}${scrub(30, 196, .9)}` },
+  jobstorm: { caption: "God speaks to Job out of the storm", draw: (id) => `${sky(id, "#39466e", "#d9b98c")}
+    <ellipse cx="196" cy="58" rx="120" ry="60" fill="#ffe7a3" opacity=".5" filter="url(#soft${id})"/>
+    ${hills(id, "#9c8f78", "#a8936a")}
+    <g class="sb-glow"><ellipse cx="212" cy="66" rx="70" ry="46" fill="#fff6d2" opacity=".95" filter="url(#soft${id})"/></g>
+    <path d="M190 70 L 70 198 L 190 198 L 236 70 Z" fill="#fff3c4" opacity=".28"/>
+    ${stick(id, `<g fill="none" stroke-linecap="round">${[[62, 20, 0], [54, 32, 4], [45, 44, -3], [36, 56, 3], [28, 67, -2], [20, 77, 2], [13, 86, 0]].map(([rx, y, dx], i) => `<path d="M${212 + dx - rx} ${y} C ${212 + dx - rx * .8} ${y + 13}, ${212 + dx + rx * .8} ${y + 13}, ${212 + dx + rx} ${y - 2}" stroke="${INK}" stroke-width="${12.6 - i * .9}"/><path d="M${212 + dx - rx} ${y} C ${212 + dx - rx * .8} ${y + 13}, ${212 + dx + rx * .8} ${y + 13}, ${212 + dx + rx} ${y - 2}" stroke="${["#8d9ac0", "#aab6d6", "#c4cee6", "#dfe6f3", "#f4efdc", "#fff3c4", "#ffe7a3"][i]}" stroke-width="${9.6 - i * .9}"/>`).join("")}</g>`)}
+    ${stick(id, [[62, 22, 1.25, 0], [330, 24, 1.2, 1], [146, 8, 1.1, 1], [274, 6, 1.1, 0]].map(([x, y, k, c]) => g(x, y, k, `<path d="M-46 12 C -60 8, -56 -10, -40 -8 C -36 -24, -12 -26, -6 -14 C 6 -28, 30 -20, 28 -6 C 46 -10, 54 8, 40 12 Z" fill="${c ? "#7b88b0" : "#65719c"}" ${L}/><path d="M-34 4 C -26 -2, -18 0, -14 4 M 4 2 C 12 -4, 22 -2, 26 4" stroke="#a9b4d4" stroke-width="2" fill="none" stroke-linecap="round"/>`)).join(""))}
+    ${swirl(16, 78, .9, 1)}${swirl(294, 98, .9, 3)}
+    ${wash(id, `<path d="M0 168 C 70 160, 150 168, 210 164 C 270 160, 320 168, 360 164 L 360 200 L 0 200 Z" fill="#c2a878"/>`)}
+    ${stick(id, g(104, 196, 1.2, person({ robe: "#a08a68", hair: "#8d857b", beard: "#b9b1a5", brow: "#7d756b", sash: "#7f6a4c", kneel: true, mood: "calm", lookUp: true, arms: ["pray", "pray"] })))}
+    ${scrub(238, 190, 1.1)}${grassTuft(270, 194, .9)}${grassTuft(46, 194, .8)}${rocks(322, 192, 1.1)}
+    ${[[226, 150, -18], [256, 128, -30], [300, 142, -12], [40, 132, -24], [150, 120, -20]].map(([x, y, r]) => `<g class="sb-drift" style="--sd:9s"><path transform="translate(${x} ${y}) rotate(${r})" d="M-6 0 C -2 -4, 4 -4, 7 0 C 4 3, -2 3, -6 0 Z" fill="#8db866" ${L2}/></g>`).join("")}` },
+  jobhappy: { caption: "God blesses Job, and his home is full of joy", draw: (id) => `${sky(id, "#a9d8f0", "#fdf3d8")}${cloud(id, 96, 28, .9)}${cloud(id, 236, 22, .8)}${sunW(id, 330, 34, 15)}
+    ${hills(id, "#b9d08a", "#a3c26e")}
+    ${g(64, 116, .34, sheep())}${g(88, 122, .36, sheep())}${g(276, 124, .34, sheep())}${camel(334, 154, .7, "#d6ad74")}${ox(24, 154, .68)}${donkey(24, 122, .5)}
+    ${stick(id, `<g transform="translate(182 148) scale(1.3)"><rect x="-44" y="-68" width="88" height="68" fill="#e3cd9f" ${L}/><rect x="-48" y="-73" width="96" height="8" rx="2" fill="#c4a873" ${L}/><path d="M-13 0 L -13 -28 C -13 -42, 13 -42, 13 -28 L 13 0 Z" fill="#8a5d3b" ${L}/><rect x="-14" y="-61" width="9" height="11" rx="4" fill="#6b5236" ${L2}/><rect x="5" y="-61" width="9" height="11" rx="4" fill="#6b5236" ${L2}/></g>`)}
+    ${wash(id, `<path d="M0 162 C 70 154, 150 160, 210 157 C 270 155, 320 160, 360 157 L 360 200 L 0 200 Z" fill="#8fbb5e"/>`)}
+    ${stick(id, `${g(74, 170, 0.72, person({ robe: "#c08a3e", hair: "#4a2f1d", sash: "#5b7fa6", mood: "joy", arms: ["up", "down"] }))}
+      ${g(110, 166, 0.76, person({ robe: "#5b8fb9", hair: "#5a3a24", beard: "#5a3a24", mood: "joy", arms: ["down", "down"] }))}
+      ${g(146, 164, 0.76, person({ robe: "#a63f35", cloth: "#f4efe4", mood: "calm", arms: ["down", "down"] }))}
+      ${g(218, 164, 0.76, person({ robe: "#6aa06a", hair: "#3a2a1f", beard: "#3a2a1f", mood: "calm", arms: ["down", "down"] }))}
+      ${g(254, 166, 0.76, person({ robe: "#7f6cc8", cloth: "#efe6d2", mood: "joy", arms: ["down", "down"] }))}
+      ${g(290, 170, 0.72, person({ robe: "#4f8a8a", hair: "#6b4528", sash: "#e1b04a", mood: "joy", arms: ["down", "up"] }))}`)}
+    ${stick(id, `${g(182, 195, 1.02, person({ robe: "#4f7fc0", mantle: "#a63f35", cloth: "#f4efe4", band: "#a63f35", beard: "#f4f1ea", sash: "#e1b04a", mood: "joy", arms: ["out", "out"] }))}
+      ${g(128, 196, 0.62, person({ robe: "#f08ab0", veil: "#fbe3ec", sash: "#c23a6a", mood: "joy", arms: ["down", "out"] }))}
+      ${g(236, 196, 0.62, person({ robe: "#8a6cc0", veil: "#ece2fa", sash: "#e1b04a", mood: "joy", arms: ["out", "down"] }))}
+      ${g(272, 197, 0.6, person({ robe: "#e59a3c", veil: "#fdeccb", sash: "#b4613f", mood: "joy", arms: ["down", "down"] }))}
+      ${g(92, 197, 0.54, person({ robe: "#5fa88f", hair: "#4a2f1d", sash: "#e1b04a", mood: "joy", arms: ["up", "up"] }))}`)}
+    ${[[22, 192, "#f08ab0"], [42, 197, "#fff"], [318, 194, "#f2c94c"], [342, 190, "#f08ab0"], [150, 198, "#fff"], [208, 198, "#f2c94c"]].map(([x, y, c]) => flower(x, y, c)).join("")}` },
 };
 // Little flowers to brighten scenes that are outdoors in the day.
 export const sprinkle = (list) => list.map(([x, y, c]) => flower(x, y, c)).join("");
