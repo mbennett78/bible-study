@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v441 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v442 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,7 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
-- Fri Dec 25, CT: v441, asked for by Melissa. The microphone and speaker are clean line drawings instead of stickers everywhere (js/icons.js): Buddy's chat, the journal and notes, Learn by heart and the games. They take each look's color. Buddy's buttons are bigger, on their own row under the typing box. If the microphone can't hear, a card in large words shows how to use the keyboard's microphone, with one big button that opens the keyboard.
+- Fri Dec 25, CT: v442, asked for by Melissa. The microphone and speaker are clean line drawings instead of stickers everywhere (js/icons.js): Buddy's chat, the journal and notes, Learn by heart and the games. They take each look's color. Buddy's buttons are bigger, on their own row under the typing box. If the microphone can't hear, a card in large words shows how to use the keyboard's microphone, with one big button that opens the keyboard.
 - Fri Dec 25, CT: v441. Study pages filled in, from Melissa's notes: in Job some study buttons said there was no note yet. All 1,189 chapters were opened in the For kids look and every tab and button tapped. 84 chapters had no Background note (six in Job); each now has one or two, in simple, gentle words with sources, and they show in every look. Genesis 1 and Luke 5 now have Verse by verse. When a chapter names no place, When and where gives the book's setting. A unit test keeps every chapter filled.
 - Fri Dec 25, CT: v440. Quick check, from Melissa's notes: asking for new questions kept bringing the same two. A round could only use chapters marked as read, and most chapters had two questions or fewer, so it repeated without saying so. Now (planRound in js/trivia.js) a new round only ever has questions not yet asked, an answered one stays answered if you close partway, and when a chapter has no more it says so and offers other chapters or going over it again. All 42 chapters of Job have at least six questions of their own, in js/checks/job.js, loaded only when a check on that book is opened. The card is left out on chapters with no questions yet. Next: the most-read chapters, then the rest, a book at a time.
 - Fri Dec 25, CT: v439, a glitch fix from Melissa. Buddy's microphone could start on an iPhone or iPad and then hear nothing, with no error, so it stayed red and seemed frozen (a known Apple problem, mostly from the Home Screen: WebKit bugs 225298 and 321436). Now it lets go by itself after a few seconds, says so, and points to the keyboard's own microphone (dictateInto in js/speech.js; the journal and notes 🎤 use it too). In Buddy's chat, words show while they're said. The chat's speaker button now reads his newest message right away and says what it does; before, nothing seemed to happen until the next answer. Not tried on a real iPhone yet.
