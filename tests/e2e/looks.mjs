@@ -41,7 +41,7 @@ const runs = {
     check("a brand-new person starts on Nativity", (await look(page)) === "nativity");
     await page.click(".mx-go");
     for (let i = 0; i < 8 && !(await page.$("#setupLook")); i++) { await page.click("#setupNext"); await page.waitForTimeout(150); }
-    const AZ = "Animated, Chapel, Classic 1, Classic 2, Classic 3, Classic 4, For kids, Lighthouse, Mountains, Purple Flowers, Sage, Seasonal changes, Easter, Thanksgiving, Nativity, Christmas";
+    const AZ = "Animated: Crosses, Animated: Fish Basket, Animated: Fishing Boat, Animated: For kids, Animated: Spring Garden, Classic: Chapel, Classic: Lighthouse, Portrait: Holy Land, Portrait: Mountain Lake, Portrait: Mountains, Portrait: Purple Flowers, Seasonal Changes, Easter, Thanksgiving, Nativity, Christmas";
     const names = (sel) => page.$$eval(sel, (o) => o.filter((x) => x.dataset.look || x.value).map((x) => x.textContent).join(", "));
     check("setup shows every look as a button, A to Z, then the seasonal ones in the order they come", (await names("#setupLook [data-look]")) === AZ, await names("#setupLook [data-look]"));
     const tops = await page.$$eval("#setupLook [data-look]", (b) => b.map((x) => x.getBoundingClientRect().top));

@@ -3902,7 +3902,7 @@ function renderSetup() {
     wireBirthday("setupBday", () => { $("#userBirthday").innerHTML = birthdayPicker("setBday"); wireBirthday("setBday"); });
   } else if (step.id === "look") {
     body.innerHTML = `<h2 class="setup-h">How should it look?</h2>
-      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? "Nativity is on for Christmas week. After that, yours changes to Classic 1. Pick another now if you like, and it stays." : store.get("lookPicked") ? "Your pick is saved." : "Classic 1 is chosen for you. Pick another if you like."} You can change it any time in Settings, under Bible Appearance.</p>
+      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? "Nativity is on for Christmas week. After that, yours changes to ${esc(LOOKS[0][1])}. Pick another now if you like, and it stays." : store.get("lookPicked") ? "Your pick is saved." : `${esc(LOOKS[0][1])} is chosen for you. Pick another if you like.`} You can change it any time in Settings, under Bible Appearance.</p>
       <h3 class="look-group">Look</h3>
       <p class="look-count"><strong>Tap the look you like.</strong> There are ${LOOKS.length}, so scroll down to see them all.</p>
       <div class="look-grid" id="setupLook">${lookTilesHtml()}</div>
@@ -4003,38 +4003,39 @@ const FEATURES = [
   { id: "diary", label: "Daily life journal", hint: "A dated page for each day, and the keepsake journal book, in Journal" },
   { id: "buddy", label: "Study buddy", hint: "The little stick-figure friend at the side. Tap him to ask anything. Drag him anywhere you like" },
   { id: "buddyvisits", label: "Study buddy says hi now and then", hint: "Off unless you turn it on. He waves, does little tricks, and asks if you're wondering anything, a few times a day at most", off: true },
-  { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the Animated look" },
+  { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the For kids look" },
   { id: "vines", label: "Olive branches on the edges", hint: "The branches down both sides" },
   { id: "pathmargin", label: "My Bible tab", hint: "The pull-out list of Bible books and what you've read, and its ☰ button" },
   { id: "visits", label: "My visits to a chapter", hint: "How often and when you've opened each chapter, under the chapter title" },
 ];
-// [value, name, short description, swatch colors]. The saved values "masculine" and "animated"
-// are kept so nobody's choice changes; only their names did.
+// [value, name, short description, swatch colors]. The saved values ("classic", "masculine"...) are
+// kept so nobody's choice changes; only the names do. Names say the kind first (Melissa, Dec 25,
+// 2026): Animated for moving scenes, Portrait for still pictures, Classic for in between.
 const LOOKS = [
-  ["classic", "Classic 1", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#403e3b", "#ffffff", "#616b57"]],
-  ["classic2", "Classic 2", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
-  ["seasons", "Seasonal changes", "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent.", ["#3a2a20", "#fffaf2", "#e0a85a"]],
-  ["classic3", "Classic 3", "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.", ["#4a3b2c", "#efe6d6", "#8aa0b0"]],
-  ["classic4", "Classic 4", "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Nothing moves.", ["#16233b", "#f4f6fa", "#c9a86a"]],
-  ["summit", "Mountains", "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Nothing moves.", ["#1c2230", "#f6ebe4", "#c8622e"]],
-  ["golden", "Purple Flowers", "A flower meadow at sunset in a black plum velvet border, with butter yellow and ivory. Nothing moves.", ["#24101f", "#f8f1e0", "#c9b06c"]],
-  ["chapel", "Chapel", "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. Nothing moves.", ["#3c4a5e", "#f3ede2", "#d9a75a"]],
-  ["lighthouse", "Lighthouse", "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. Nothing moves.", ["#2f4f64", "#e8f0f4", "#e0b070"]],
-  ["sage", "Sage", "A spring garden with olive trees, blossoms, doves and three crosses. Doves fly and petals fall in Lively pictures.", ["#46604f", "#fbfaf6", "#f2c9cf"]],
+  ["classic", "Animated: Crosses", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#403e3b", "#ffffff", "#616b57"]],
+  ["classic2", "Animated: Fish Basket", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
+  ["seasons", "Seasonal Changes", "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent.", ["#3a2a20", "#fffaf2", "#e0a85a"]],
+  ["classic3", "Portrait: Holy Land", "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.", ["#4a3b2c", "#efe6d6", "#8aa0b0"]],
+  ["classic4", "Portrait: Mountain Lake", "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Nothing moves.", ["#16233b", "#f4f6fa", "#c9a86a"]],
+  ["summit", "Portrait: Mountains", "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Nothing moves.", ["#1c2230", "#f6ebe4", "#c8622e"]],
+  ["golden", "Portrait: Purple Flowers", "A flower meadow at sunset in a black plum velvet border, with butter yellow and ivory. Nothing moves.", ["#24101f", "#f8f1e0", "#c9b06c"]],
+  ["chapel", "Classic: Chapel", "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. Nothing moves.", ["#3c4a5e", "#f3ede2", "#d9a75a"]],
+  ["lighthouse", "Classic: Lighthouse", "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. Nothing moves.", ["#2f4f64", "#e8f0f4", "#e0b070"]],
+  ["sage", "Animated: Spring Garden", "A spring garden with olive trees, blossoms, doves and three crosses. Doves fly and petals fall in Lively pictures.", ["#46604f", "#fbfaf6", "#f2c9cf"]],
   ["nativity", "Nativity", "Navy night sky, desert browns and a star over Bethlehem. Good all year.", ["#1c2742", "#d8a94e", "#5b4636"]],
   ["easter", "Easter", "Sunrise colors, lilies and the empty tomb. Birds fly at sunrise in Lively pictures.", ["#5e5578", "#f3d9b9", "#8a9a6e"]],
   ["fall", "Thanksgiving", "The Lord's Supper in the upper room, with harvest wheat and prayers of thanks. Oil lamps flicker and birds fly past the windows in Lively pictures.", ["#6e3b22", "#d9a441", "#f4ecdc"]],
   ["christmas", "Christmas", "A big nativity in red, green and gold, under the star.", ["#1f3a2e", "#8c2a2a", "#d4b062"]],
-  ["masculine", "Animated", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
-  ["animated", "For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
+  ["masculine", "Animated: Fishing Boat", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
+  ["animated", "Animated: For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
-// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): A to Z, then the
+// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): by kind, A to Z, then the
 // seasonal ones together at the end, in the order they come in the year (Seasonal changes, which
-// runs all year, first). Classic 1, first in LOOKS, is the fallback.
+// runs all year, first). Crosses, first in LOOKS, is the fallback.
 const SEASONAL = ["seasons", "easter", "fall", "nativity", "christmas"];
 const byName = (a, b) => a[1].localeCompare(b[1], "en", { numeric: true });
 const LOOK_GROUPS = [
-  ["All year", LOOKS.filter(([v]) => !SEASONAL.includes(v)).sort(byName)],
+  ...["Animated", "Classic", "Portrait"].map((kind) => [kind, LOOKS.filter(([, name]) => name.startsWith(`${kind}: `)).sort(byName)]),
   ["Seasonal", SEASONAL.map((id) => LOOKS.find(([v]) => v === id))],
 ];
 const lookOptions = (cur) => LOOK_GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([v, l]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
