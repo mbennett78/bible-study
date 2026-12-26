@@ -53,6 +53,7 @@ const sources = {
   web_treaty: { text: "The covenant at Shechem compared with other ancient treaties, ESV Global Study Bible", url: "https://www.esv.org/resources/esv-global-study-bible/chart-06-05" },
   cam_lev_27: { text: "Cambridge Bible for Schools and Colleges on Leviticus 27, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/27.htm" },
   ell_lev_27: { text: "Ellicott's Commentary on Leviticus 27, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/27.htm" },
+  web_engedi: { text: "W. B. Seales and others, \"From damage to discovery via virtual unwrapping: Reading the scroll from En-Gedi,\" Science Advances (2016)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5031465" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
@@ -67,6 +68,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     bg: [
       ["God was not hungry", "In Babylon and the lands around it, priests set out meals every day for the statues of their gods. Israel's God is different. He says, \"If I were hungry I would not tell you, for the world is Mine\" (Psalm 50:12). The offerings were for the people's sake, so they could come near to Him.", "strong", ["web_fedgods", "bible1"]],
       ["A gift that cost something", "A bull or a sheep was one of the most valuable things a family owned. In the burnt offering the whole animal was given to God, and nothing was kept back to eat. It was a way of saying, \"Everything I have is Yours.\"", "good", ["com_leviticus_1_9"]],
+      ["A recent find: reading a burned scroll", "In 1970 a scroll burned to a lump of charcoal was found in an ancient synagogue at En-Gedi, by the Dead Sea. No one could open it. In 2016 scientists used scans and a computer to unroll it on a screen, and saw the beginning of Leviticus. The letters match the Hebrew text used in Bibles today.", "strong", ["web_engedi"]],
     ],
     w: [["כָּפַר", "kaphar", "H3722", "to make atonement, to ransom, to cover", "Atonement in Leviticus means removing sin and its guilt by a ransom paid, so the worshiper can be at peace with God.", ["halot", "milgrom"]]],
     refs: [["EPH.5", "Ephesians 5:2", "A fragrant aroma"], ["HEB.10", "Hebrews 10:1-10", "Sacrifices could not take away sins; Christ came"], ["ROM.12", "Romans 12:1", "Present your bodies a living sacrifice"]],
