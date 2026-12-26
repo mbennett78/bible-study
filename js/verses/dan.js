@@ -6,7 +6,7 @@ export default {
       old: [
         ["gill", "they were picked for \"strength of mind, courage\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel couldn't do anything about his new name, so he put up with it. It didn't change who he was with God.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel couldn't do anything about his new name, so he put up with it. It didn't change who he was with God.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [8, 16], head: "A brave and polite no",
       text: "Daniel decides not to eat the king's food. He asks nicely, and he offers a ten-day test with vegetables and water. After ten days, he and his friends look healthier than anyone.",
@@ -21,7 +21,7 @@ export default {
       old: [
         ["wesley", "\"And thus did God pour contempt upon the pride of the Chaldeans\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Being wise was a gift from God, and the four friends worked hard at their lessons too.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Being wise was a gift from God, and the four friends worked hard at their lessons too.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   2: [
@@ -30,7 +30,7 @@ export default {
       old: [
         ["gill", "Daniel was \"superior in wisdom\" to all the king's wise men"],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel would have gone through the right people to speak to the king.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel would have gone through the right people to speak to the king.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [17, 30], head: "Daniel prays first",
       text: "Daniel asks his friends to pray with him. God shows him the dream that night, and he says thank you before he does anything else. He tells the king that the answer came from God.",
@@ -38,7 +38,7 @@ export default {
         ["gill", "Daniel had \"strength of faith in prayer to God\""],
         ["wesley", "\"Daniel here attributes that to God, which Heathens attributed to nature, or chance\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel trusted his friends to pray, because they loved God the same way that he did.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel trusted his friends to pray, because they loved God the same way that he did.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [31, 45], head: "The statue and the stone",
       text: "The king saw a huge statue made of gold, silver, bronze, iron and clay. A stone hit its feet, and it fell. The stone grew until it filled the earth. Kingdoms come and go, but God's kingdom lasts forever.",
@@ -52,7 +52,7 @@ export default {
       old: [
         ["wesley", "\"And the king being instructed of Daniel, gives God all the glory in the next words\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The king was honoring Daniel's God, but he hadn't stopped believing in his own.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "The king was honoring Daniel's God, but he hadn't stopped believing in his own.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   3: [
@@ -61,7 +61,7 @@ export default {
       old: [
         ["gill", "the king made it \"in the pride of his heart\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The king probably wasn't trying to hurt anyone for their faith. He wanted everyone to honor Babylon's god.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "The king probably wasn't trying to hurt anyone for their faith. He wanted everyone to honor Babylon's god.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [13, 18], head: "But if not",
       text: "The king is furious. The three friends tell him that God can save them. \"But if not,\" they still won't bow. They'll trust God either way.",
@@ -76,7 +76,7 @@ export default {
       old: [
         ["gill", "because of this, \"faith is strengthened, hope is encouraged\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The king saw a miracle, and he also saw how these men trusted God with their whole hearts.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "The king saw a miracle, and he also saw how these men trusted God with their whole hearts.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   4: [
@@ -92,7 +92,7 @@ export default {
       old: [
         ["wesley", "\"With what wisdom and tenderness does he speak\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "People who love God can disagree with a ruler and still care about him, cry for him and pray for him.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "People who love God can disagree with a ruler and still care about him, cry for him and pray for him.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [28, 37], head: "The king who acted like an animal",
       text: "A year later the king is bragging about his city. Right then he loses his mind and lives outside like an animal. When he looks up to heaven, he gets well, and he praises God.",
@@ -100,7 +100,7 @@ export default {
         ["wesley", "\"This doxology proceeds from his heart\" (A doxology is a song of praise.)"],
         ["gill", "God can \"stain the pride of all glory\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Writing from Babylon tells about the great buildings that this king was so proud of.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Writing from Babylon tells about the great buildings that this king was so proud of.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   5: [
@@ -109,7 +109,7 @@ export default {
       old: [
         ["gill", "Daniel had \"A superior spirit to all the wise men in Babylon\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Belshazzar ruled together with his father Nabonidus. Old records from Babylon tell about both of them.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Belshazzar ruled together with his father Nabonidus. Old records from Babylon tell about both of them.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [13, 31], head: "Weighed on a scale",
       text: "Daniel doesn't want the king's gifts. He reads the words: God has counted your days, you've been weighed and found too light, and your kingdom will be given away. It happens that very night.",
@@ -117,7 +117,7 @@ export default {
         ["wesley", "\"thou hast made light of God, and the Lord makes light of thee\""],
         ["spurgeon", "\"It is well frequently to weigh ourselves in the scale of God's Word.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel turned the gifts down first. He wanted it to be clear that he'd tell the truth no matter what.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel turned the gifts down first. He wanted it to be clear that he'd tell the truth no matter what.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   6: [
@@ -133,7 +133,7 @@ export default {
       old: [
         ["gill", "\"kneeling is a prayer gesture, a token of reverence and humility\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel wasn't looking for trouble. But if he'd hidden, it would have looked as if he only trusted God when it was easy.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel wasn't looking for trouble. But if he'd hidden, it would have looked as if he only trusted God when it was easy.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [18, 28], head: "Shut mouths",
       text: "The king doesn't sleep all night. In the morning he runs to the den. Daniel calls out that God sent an angel to shut the lions' mouths. There isn't a scratch on him.",
@@ -141,7 +141,7 @@ export default {
         ["gill", "\"he trusted the Lord, he committed himself to his power and providence\""],
         ["wesley", "\"See the care God takes of his faithful servants\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel stayed polite to the king, even when he called out from the den.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel stayed polite to the king, even when he called out from the den.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   7: [
@@ -153,7 +153,7 @@ export default {
     { v: [9, 14], head: "One like a son of man",
       text: "God sits on a throne of fire. Someone \"like the Son of man\" comes with the clouds, and God gives Him a kingdom that never ends. Jesus used this name for Himself.",
       old: [],
-      today: [{ who: "Paul T. Butler", say: "\"Son of man\" shows that the king is one of us, and coming on the clouds shows that He's God. This may be why Jesus used the name so often.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "\"Son of man\" shows that the king is one of us, and coming on the clouds shows that He's God. This may be why Jesus used the name so often.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [15, 28], head: "God's people win",
       text: "Daniel feels troubled, and he asks what it means. One ruler will be very cruel for a while. In the end, God's people will share in the kingdom forever.",
@@ -176,7 +176,7 @@ export default {
       old: [
         ["wesley", "\"The power of spirits is incomparably greater than that of the strongest of men\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Antiochus thought that he was equal to God, and he put statues of himself in the temple.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Antiochus thought that he was equal to God, and he put statues of himself in the temple.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   9: [
@@ -186,7 +186,7 @@ export default {
         ["gill", "they were \"throwing themselves upon the abundant grace and mercy of God in Christ\""],
         ["spurgeon", "\"Admire the grace which saves thee--the mercy which spares thee--the love which pardons thee!\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "What Daniel cared about most in this prayer was God's good name.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "What Daniel cared about most in this prayer was God's good name.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [20, 27], head: "An answer before he finished",
       text: "Gabriel comes while Daniel is still praying. He says, \"Thou art greatly beloved.\" Then he gives a mysterious message about seventy weeks and about the Messiah, who will be cut off. Christians have understood the weeks in several ways.",
@@ -194,7 +194,7 @@ export default {
         ["spurgeon", "\"Herein is love, which led the Redeemer to lay down His life for His enemies!\""],
         ["wesley", "Daniel's prayer was heard because of Christ, \"in virtue of that sacrifice\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "God had already sent the answer when Daniel started to pray.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "God had already sent the answer when Daniel started to pray.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   10: [
@@ -203,7 +203,7 @@ export default {
       old: [
         ["gill", "His voice \"is a voice of love, grace\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "God had one more message for Daniel in his old age.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "God had one more message for Daniel in his old age.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [10, 21], head: "Greatly loved",
       text: "A hand touches him and helps him up. \"O man greatly beloved, fear not.\" God had heard his very first prayer. The angel had been held up by a battle that people couldn't see.",
@@ -220,7 +220,7 @@ export default {
       old: [
         ["wesley", "\"There were more kings of Persia besides those four, but they had no concern with the people of God\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "He says that this was told so exactly that only God could have shown it to Daniel.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "He says that this was told so exactly that only God could have shown it to Daniel.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [21, 35], head: "A cruel king",
       text: "A king who lies and flatters takes over, and he makes people stop worshiping at the temple. But \"the people that do know their God shall be strong.\"",
@@ -248,14 +248,14 @@ export default {
       old: [
         ["gill", "they'll shine because they have \"the glory of God and Christ upon them\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The angel told Daniel this to give hope to people who were going to have a hard time.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "The angel told Daniel this to give hope to people who were going to have a hard time.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [5, 13], head: "Go your way, Daniel",
       text: "Daniel asks how it will all end, and he's told that he doesn't have to know. He can go on with his life and rest, and God will keep a place for him.",
       old: [
         ["gill", "these things bring \"great joy and comfort of the saints\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel's answer was to go back to the work he had to do and to trust God.", url: "http://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Paul T. Butler", say: "Daniel's answer was to go back to the work he had to do and to trust God.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
 };
