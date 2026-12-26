@@ -25,6 +25,6 @@ for l in open("ancient.jsonl"):
         if k not in seen: seen.add(k); chap[k].append(i)
 out={"places":places,"chapters":chap}
 js=json.dumps(out,separators=(",",":"),ensure_ascii=False)
-open("/home/user/bible-study/data/places.json","w").write(js)
+open("data/places.json","w").write(js)
 print(len(places), len(chap), len(js))
 print(sorted(set(p[5] for p in places)))

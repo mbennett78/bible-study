@@ -1,37 +1,37 @@
-import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "./books.js";
-import { store, christmasWeek, onSave } from "./store.js";
-import { findTopics } from "./topics.js";
-import { OUTLINES } from "./outlines.js";
-import { STICKERS, STICKER_GROUPS, stickerSvg, BOOK_ART } from "./stickers.js";
-import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./bookstats.js";
-import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./text.js";
-import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./paths.js";
-import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
-import { MIC, SPEAKER, SPEAKER_ON } from "./icons.js";
-import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying, readyVoice } from "./speech.js";
-import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy.js";
-import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.js";
-import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddygrow.js";
-import { createQuest } from "./quest.js";
-import { createGame } from "./game.js";
-import { planRound, knowledgeRating } from "./trivia.js";
-import { CHECK_BOOKS, loadChecks } from "./checks.js";
-import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
-import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
-import { notesFor as shortNotes, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
-import { createSplit, splitContent } from "./split.js";
-import { OLD_BOOKS, VERSE_NOTES } from "./verse-notes.js";
-import { eraFor, regionOf, TRIBES, tribeName } from "./history.js";
-import { glossFor, stem } from "./glossary.js";
-import { INTROS } from "./intros.js";
-import { dailyToday } from "./daily.js";
-import { GUIDE, guideHtml, QUICK_GUIDE, quickGuideHtml } from "./guide.js";
-import { recentNews } from "./whatsnew.js";
-import { nextPrompt } from "./prompts.js";
-import { openVersePic } from "./versepic.js";
-import { openHeart, onThisDay } from "./heart.js";
-import { openInk, inkSvg, inkPng } from "./ink.js";
-import { authEnabled, isOrganizer, familyAdmin, currentUser, soon, keepSaved, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
+import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "./core/books.js";
+import { store, christmasWeek, onSave } from "./core/store.js";
+import { findTopics } from "./content/topics.js";
+import { OUTLINES } from "./content/outlines.js";
+import { STICKERS, STICKER_GROUPS, stickerSvg, BOOK_ART } from "./art/stickers.js";
+import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./content/bookstats.js";
+import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./core/text.js";
+import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./core/paths.js";
+import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./core/richtext.js";
+import { MIC, SPEAKER, SPEAKER_ON } from "./core/icons.js";
+import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying, readyVoice } from "./core/speech.js";
+import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy/buddy.js";
+import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddy/buddyguide.js";
+import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddy/buddygrow.js";
+import { createQuest } from "./games/quest.js";
+import { createGame } from "./games/game.js";
+import { planRound, knowledgeRating } from "./games/trivia.js";
+import { CHECK_BOOKS, loadChecks } from "./games/checks.js";
+import { merryChristmasHtml, preloadChristmas } from "./art/christmas.js";
+import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art/art.js";
+import { notesFor as shortNotes, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./content/notes.js";
+import { createSplit, splitContent } from "./screens/split.js";
+import { OLD_BOOKS, VERSE_NOTES } from "./content/verse-notes.js";
+import { eraFor, regionOf, TRIBES, tribeName } from "./content/history.js";
+import { glossFor, stem } from "./content/glossary.js";
+import { INTROS } from "./content/intros.js";
+import { dailyToday } from "./content/daily.js";
+import { GUIDE, guideHtml, QUICK_GUIDE, quickGuideHtml } from "./content/guide.js";
+import { recentNews } from "./content/whatsnew.js";
+import { nextPrompt } from "./content/prompts.js";
+import { openVersePic } from "./art/versepic.js";
+import { openHeart, onThisDay } from "./screens/heart.js";
+import { openInk, inkSvg, inkPng } from "./screens/ink.js";
+import { authEnabled, isOrganizer, familyAdmin, currentUser, soon, keepSaved, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./core/auth.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -489,7 +489,7 @@ function setReadMode(mode) {
   document.body.classList.toggle("plain-reading", mode !== "study");
   document.querySelectorAll("[data-readmode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
 }
-// Chapters with a note on every verse (js/verse-notes.js) use that one set everywhere: Verse by
+// Chapters with a note on every verse (js/content/verse-notes.js) use that one set everywhere: Verse by
 // verse, Scholars and views, the follow-along card, the split screen and printing.
 function fullNotes(book, chapter) {
   const full = VERSE_NOTES[`${book}.${chapter}`], sources = shortNotes(book, chapter)?.sources || {};

@@ -42,4 +42,4 @@ export const OLD_BOOKS = {
 export const FULL_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
 export const VERSE_NOTES = {};
 export const loadVerseNotes = (book) => (!FULL_BOOKS.has(book) ? Promise.resolve()
-  : import(`./verses/${book.toLowerCase()}.js`).then((m) => { for (const [ch, rows] of Object.entries(m.default)) VERSE_NOTES[`${book}.${ch}`] = rows; }, () => {}));
+  : import(`../verses/${book.toLowerCase()}.js`).then((m) => { for (const [ch, rows] of Object.entries(m.default)) VERSE_NOTES[`${book}.${ch}`] = rows; }, () => {}));

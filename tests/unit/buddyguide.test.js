@@ -2,7 +2,7 @@
 // helper, seasons fall on the right days, and the welcome and study nudges read naturally.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { APP_GUIDE, guideAnswer, seasonNow, sessionNudge, sessionWords, timeAnswer } from "../../js/buddyguide.js";
+import { APP_GUIDE, guideAnswer, seasonNow, sessionNudge, sessionWords, timeAnswer } from "../../js/buddy/buddyguide.js";
 
 test("app questions point to the right place", () => {
   const where = (q) => guideAnswer(q)?.go;

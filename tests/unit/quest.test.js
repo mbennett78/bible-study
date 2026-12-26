@@ -2,7 +2,7 @@
 // solo ends at three misses, coins reward speed, and Buddy plays fair (beatable, not perfect).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CATEGORIES, NEED_PER_JEWEL, HEARTS, MAX_ROUNDS, BUDDY_LEVELS, LAMP_FULL, STREAK_REWARDS, BONUS_EVERY, questionsFor, pickQuestion, coinsFor, buddyTurn, newPlayer, answer, jewelCount, leader, missingJewels, bonusDue } from "../../js/quest.js";
+import { CATEGORIES, NEED_PER_JEWEL, HEARTS, MAX_ROUNDS, BUDDY_LEVELS, LAMP_FULL, STREAK_REWARDS, BONUS_EVERY, questionsFor, pickQuestion, coinsFor, buddyTurn, newPlayer, answer, jewelCount, leader, missingJewels, bonusDue } from "../../js/games/quest.js";
 
 test("every wedge of the wheel has plenty of questions, each with one right answer", () => {
   for (const c of CATEGORIES) {
@@ -104,18 +104,18 @@ test("a bonus round comes after every sixth question, for people only", () => {
 });
 
 test("finish-the-verse questions go to Books & Verses in Bible Spin", async () => {
-  const { categoryOf } = await import("../../js/quest.js");
+  const { categoryOf } = await import("../../js/games/quest.js");
   assert.equal(categoryOf({ q: "\"With the Lord one day is like a ___ years.\"", choices: ["Thousand", "Hundred"], a: 0 }).id, "books");
   assert.equal(categoryOf({ q: "Which angel told Mary she would have a son?", choices: ["Gabriel", "Michael"], a: 0 }).id, "stories");
 });
 
 test("no question appears twice in the bank", async () => {
-  const { TRIVIA } = await import("../../js/trivia-bank.js");
+  const { TRIVIA } = await import("../../js/games/trivia-bank.js");
   assert.equal(new Set(TRIVIA.map((q) => q.q)).size, TRIVIA.length);
 });
 
 test("levels, daily missions, the chest and reported questions", async () => {
-  const { levelOf, missionsFor, chestCoins, MISSIONS, pickQuestion: pick, questionsFor: qf } = await import("../../js/quest.js");
+  const { levelOf, missionsFor, chestCoins, MISSIONS, pickQuestion: pick, questionsFor: qf } = await import("../../js/games/quest.js");
   assert.deepEqual([levelOf(0).n, levelOf(9).n, levelOf(10).n, levelOf(30).n], [1, 1, 2, 3]);
   const L = levelOf(12); assert.equal(L.into, 2); assert.equal(L.need, 20); assert.equal(levelOf(9999).title, "Wise elder");
   const a = missionsFor("2026-12-01"), b = missionsFor("2026-12-01");
@@ -128,8 +128,8 @@ test("levels, daily missions, the chest and reported questions", async () => {
 });
 
 test("family duels: fair questions, points and who won", async () => {
-  const { duelQuestions, duelPoints, duelView, DUEL_QS, categoryOf: cat } = await import("../../js/quest.js");
-  const { TRIVIA } = await import("../../js/trivia-bank.js");
+  const { duelQuestions, duelPoints, duelView, DUEL_QS, categoryOf: cat } = await import("../../js/games/quest.js");
+  const { TRIVIA } = await import("../../js/games/trivia-bank.js");
   let s = 1; const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const ids = duelQuestions(rand);
   assert.equal(ids.length, DUEL_QS); assert.equal(new Set(ids).size, DUEL_QS);

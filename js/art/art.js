@@ -1,5 +1,5 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
-import { BOOK_BY_ID } from "./books.js";
+import { BOOK_BY_ID } from "../core/books.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
 // Hand-drawn style illustrations as inline SVG. Colors come from CSS classes
@@ -634,7 +634,7 @@ const SCENE_LABELS = {
   christmas: "The nativity in Bethlehem under the star",
 };
 // The Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
-// land, and the big star, which sparkles. The Merry Christmas card (js/christmas.js) uses them too.
+// land, and the big star, which sparkles. The Merry Christmas card (js/art/christmas.js) uses them too.
 export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
 export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
 const NAT_DOTS = [[8, 13, 4], [18, 30, 6], [29, 12, 4], [37, 34, 4], [45, 16, 5], [54, 40, 4], [90, 14, 5], [95, 38, 4], [11, 46, 4], [61, 11, 4]];
@@ -1249,7 +1249,7 @@ function bookScene(book) {
 export function kidsStory(book, chapter) {
   const key = `${book}.${chapter}`;
   const name = Object.keys(STORIES).find((k) => STORIES[k].includes(key));
-  // The best-known stories have a big storybook picture (js/storybook.js).
+  // The best-known stories have a big storybook picture (js/art/storybook.js).
   if (name && STORYBOOK[name]) return { kind: name, caption: STORYBOOK[name].caption, svg: storybookSvg(name, ++uid) };
   const [caption, draw, [a, b]] = name ? STORY_ART[name] : bookScene(book);
   const id = ++uid;
@@ -1258,7 +1258,7 @@ export function kidsStory(book, chapter) {
 
 
 /* ---------- Seasonal changes: 13 painted backgrounds through the year (opt-in only) ---------- */
-// Warm, glowing painted scenes, drawn for this app by scripts/build-seasons.mjs.
+// Warm, glowing painted scenes, drawn for this app by tools/build-seasons.mjs.
 // [title, where to center a thin strip (0 top, 1 bottom)]
 export const SEASONS = {
   "new-year": ["New Year: a fresh dawn and fireworks of light", .62],

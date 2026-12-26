@@ -1,7 +1,7 @@
 # Builds data/conc/: for every Strong's number, every chapter and verse where that Hebrew or
 # Greek word appears, from the per-chapter word lists in data/strongs/. Files are grouped by
 # hundreds (like data/lex), e.g. data/conc/G7.json holds G700-G799.
-# Run from the repository root: python3 scripts/build-conc.py
+# Run from the repository root: python3 tools/build-conc.py
 import json, glob, os, collections
 ids = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split()
 order = {b: i for i, b in enumerate(ids)}

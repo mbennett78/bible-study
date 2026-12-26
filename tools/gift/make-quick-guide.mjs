@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium, serve } from "../../tests/e2e/harness.mjs";
-import { QUICK_GUIDE, SITE } from "../../js/guide.js";
+import { QUICK_GUIDE, SITE } from "../../js/content/guide.js";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const OUT = process.argv[2] || `${HERE}quick-guide.pdf`;

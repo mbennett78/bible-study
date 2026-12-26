@@ -2,7 +2,7 @@
 // section is used up, scores and ties are ranked fairly, and the leaderboard adds up.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SCOPES, questionsIn, dealQuestions, standings, recordGame, MAX_PLAYERS } from "../../js/game.js";
+import { SCOPES, questionsIn, dealQuestions, standings, recordGame, MAX_PLAYERS } from "../../js/games/game.js";
 
 test("every part of the Bible has questions, and they stay in that part", () => {
   for (const [id] of SCOPES) {
@@ -43,7 +43,7 @@ test("the leaderboard adds games, right answers, wins and best scores", () => {
 });
 
 test("quiz myself: progress, personal bests, streak shouts and a weekly goal", async () => {
-  const { recordSolo, scopeProgress, weekStart, thisWeek, emptyProgress, streakShout } = await import("../../js/game.js");
+  const { recordSolo, scopeProgress, weekStart, thisWeek, emptyProgress, streakShout } = await import("../../js/games/game.js");
   const mon = new Date(2026, 10, 23, 9), sun = new Date(2026, 10, 29, 22), nextMon = new Date(2026, 10, 30, 8);
   assert.equal(weekStart(mon), "2026-11-23");
   assert.equal(weekStart(sun), "2026-11-23", "Sunday belongs to the week that began on Monday");
@@ -65,14 +65,14 @@ test("quiz myself: progress, personal bests, streak shouts and a weekly goal", a
 });
 
 test("stars reward quick answers, generously without a timer", async () => {
-  const { starsFor } = await import("../../js/game.js");
+  const { starsFor } = await import("../../js/games/game.js");
   assert.equal(starsFor(false, 1000), 0, "no stars for a miss");
   assert.equal(starsFor(true, 5000), 3); assert.equal(starsFor(true, 12000), 2); assert.equal(starsFor(true, 60000), 1);
   assert.equal(starsFor(true, 5000, 30), 3); assert.equal(starsFor(true, 15000, 30), 2); assert.equal(starsFor(true, 28000, 30), 1);
 });
 
 test("levels climb with stars, and badges are earned once", async () => {
-  const { levelFor, LEVELS, recordSolo, emptyProgress, BADGES, TOPICS, topicOf } = await import("../../js/game.js");
+  const { levelFor, LEVELS, recordSolo, emptyProgress, BADGES, TOPICS, topicOf } = await import("../../js/games/game.js");
   assert.equal(levelFor(0).name, "Seedling"); assert.equal(levelFor(0).next.name, "Sprout");
   assert.equal(levelFor(LEVELS[5][0]).name, "Bible Scholar");
   assert.equal(levelFor(99999).next, null, "the top level has nothing after it");

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { onThisDay, heartWords, shown } from "../../js/heart.js";
+import { onThisDay, heartWords, shown } from "../../js/screens/heart.js";
 
 const now = new Date(2027, 11, 25, 9, 0); // Dec 25, 2027
 const when = (x) => x.at;

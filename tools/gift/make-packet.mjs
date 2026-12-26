@@ -1,11 +1,11 @@
 // Builds the Christmas gift packet: a printable setup page and an illustrated user guide.
-// The words come from js/guide.js (the same guide that's in Settings), so paper and screen
+// The words come from js/content/guide.js (the same guide that's in Settings), so paper and screen
 // always agree. The pictures are fresh screenshots of the app.
 // Run: node tools/gift/make-packet.mjs [out.pdf]
 import { writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium, serve } from "../../tests/e2e/harness.mjs";
-import { GUIDE, SITE } from "../../js/guide.js";
+import { GUIDE, SITE } from "../../js/content/guide.js";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const OUT = process.argv[2] || `${HERE}gift-packet.pdf`;

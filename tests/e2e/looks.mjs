@@ -9,7 +9,7 @@ const NOW = "2026-12-25T13:00:00", AFTER = "2027-01-02T09:00:00";
 const look = (page) => page.evaluate(() => document.documentElement.dataset.style || "sage");
 // The colors, and the pictures at the top of every page, must be the same look.
 const headers = (page) => page.evaluate(async () => {
-  const { headerScene } = await import("./js/art.js");
+  const { headerScene } = await import("./js/art/art.js");
   const kind = (html) => { const d = document.createElement("div"); d.innerHTML = html; const s = d.querySelector(".scene"); return `${s.getAttribute("class")} ${s.getAttribute("aria-label")}`; };
   const want = kind(headerScene(document.documentElement.dataset.style || "sage")), wrong = [];
   for (const [tab, view] of [["home", "home"], ["path", "path"], ["settings", "settings"], ["home", "home"]]) {
