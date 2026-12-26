@@ -6,6 +6,7 @@ export default {
       old: [
         ["gill", "\"David's strength was impaired\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Adonijah knew how to look like a king and how to win people over.", url: "https://enduringword.com/bible-commentary/1-kings-1/" }],
     },
     { v: [11, 37], head: "Nathan and Bathsheba speak up",
       text: "Nathan and Bathsheba remind David that he promised the throne to Solomon. David keeps his word.",
@@ -26,6 +27,7 @@ export default {
       old: [
         ["gill", "\"the Lord can give thee wisdom and counsel, assistance and strength\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik sums up David's advice this way: put God first, and He will take care of the rest.", url: "https://enduringword.com/bible-commentary/1-kings-2/" }],
     },
     { v: [13, 46], head: "A hard beginning",
       text: "Solomon deals with the men who could take the kingdom away. Some lose their jobs, and some lose their lives. It was a rough time, and the Bible doesn't hide it.",
@@ -56,6 +58,7 @@ export default {
       old: [
         ["gill", "They were \"in the highest posts of honour and trust\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that this was not a heavy load. Each of the twelve districts gave one month's food a year.", url: "https://enduringword.com/bible-commentary/1-kings-4/" }],
     },
     { v: [21, 34], head: "Peace and wise words",
       text: "Families sit safely under their own vines and fig trees. Solomon writes songs and wise sayings, and he knows about plants and animals.",
@@ -70,6 +73,7 @@ export default {
       old: [
         ["gill", "God's promise \"was no small encouragement to Solomon to go about this work\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Solomon wanted the best materials there were for the temple.", url: "https://enduringword.com/bible-commentary/1-kings-5/" }],
     },
     { v: [13, 18], head: "Many workers",
       text: "Thousands of men cut wood and stone. Solomon made people do this work, and later they were unhappy about it.",
@@ -99,6 +103,7 @@ export default {
       old: [
         ["gill", "The names of the pillars say that in God \"are righteousness and strength\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik points out that the best craftsman around was half Israelite and half Gentile, and he was given this holy work.", url: "https://enduringword.com/bible-commentary/1-kings-7/" }],
     },
   ],
   8: [
@@ -128,6 +133,7 @@ export default {
       old: [
         ["gill", "\"his eyes of Providence should be upon it, to watch over it\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik reads this as a call to a faithful heart. God wasn't asking Solomon to be perfect.", url: "https://enduringword.com/bible-commentary/1-kings-9/" }],
     },
     { v: [10, 28], head: "Towns, workers and ships",
       text: "Solomon gives Hiram some towns that he doesn't like. He builds cities and sends ships to bring back gold.",
@@ -141,6 +147,7 @@ export default {
         ["gill", "She heard \"what he had done for his honour and glory\""],
         ["moody", "\"Jesus ought to be honored by the words and conduct of Christians.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik places Sheba in southern Arabia, where Yemen is today.", url: "https://enduringword.com/bible-commentary/1-kings-10/" }],
     },
     { v: [14, 29], head: "So much gold",
       text: "Solomon gets richer and richer. God had warned kings not to collect gold and horses (Deuteronomy 17), so this is a warning sign too.",
@@ -183,6 +190,7 @@ export default {
       old: [
         ["gill", "The altar broke \"by an invisible hand, by the power of God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik draws a careful line here. Wanting help from God isn't the same as turning back to Him.", url: "https://enduringword.com/bible-commentary/1-kings-13/" }],
     },
     { v: [11, 34], head: "A lie from an old prophet",
       text: "God had told the man not to stop to eat. An old prophet lies to him, and he stops, and a lion kills him. It's a strange, sad story about sticking with what God said.",
@@ -225,6 +233,7 @@ export default {
       old: [
         ["gill", "Baasha had become king \"by his overruling providence\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes how patient God had been, since He is slow to anger.", url: "https://enduringword.com/bible-commentary/1-kings-16/" }],
     },
     { v: [21, 34], head: "Ahab and Jezebel",
       text: "Omri builds the city of Samaria. His son Ahab marries Jezebel, builds a temple for Baal, and does more wrong than any king before him.",
@@ -238,6 +247,7 @@ export default {
         ["meyer", "\"God's servants must learn to take one step at a time\""],
         ["gill", "This \"shows the power and providence of God in it\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notices that God led Elijah one step at a time.", url: "https://enduringword.com/bible-commentary/1-kings-17/" }],
     },
     { v: [8, 16], head: "The jar that never ran out",
       text: "A poor widow has enough for one last meal. She shares it with Elijah, and the flour and oil last until the rain comes.",
@@ -259,6 +269,7 @@ export default {
       old: [
         ["gill", "Elijah \"was in no fear of delivering the message\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Elijah was kind and wise in the way he answered Obadiah's fears.", url: "https://enduringword.com/bible-commentary/1-kings-18/" }],
     },
     { v: [20, 40], head: "Fire from heaven",
       text: "The prophets of Baal shout all day, and nothing happens. Elijah pours water on everything and says a short prayer, and God sends fire. Then the false prophets are killed, which is hard to read.",
@@ -280,6 +291,7 @@ export default {
         ["meyer", "\"What a mercy it is that God does not answer all our prayers!\""],
         ["spurgeon", "\"He gave Elias something better than that which he asked for\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik hears Elijah saying, in other words, that he can't do this anymore.", url: "https://enduringword.com/bible-commentary/1-kings-19/" }],
     },
     { v: [9, 18], head: "A quiet voice",
       text: "God isn't in the wind, the earthquake or the fire. He comes in a quiet voice. He tells Elijah that he isn't alone, because seven thousand others are faithful.",
@@ -287,6 +299,7 @@ export default {
         ["moody", "\"Elijah indulged in three capital\""],
         ["meyer", "\"though forsaken by man, you are not forgotten of God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God already knew the answer. It was good for Elijah to speak freely and unburden his heart.", url: "https://enduringword.com/bible-commentary/1-kings-19/" }],
     },
     { v: [19, 21], head: "Elisha",
       text: "Elijah puts his coat on a farmer named Elisha. Elisha throws a goodbye party for his family and goes with him.",
@@ -300,6 +313,7 @@ export default {
         ["gill", "The enemy came \"in such a mean and humble manner\""],
         ["wesley", "\"The God of Israel is a merciful God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that God chose to win through the unlikely people Ahab already had.", url: "https://enduringword.com/bible-commentary/1-kings-20/" }],
     },
     { v: [35, 43], head: "A message in disguise",
       text: "A prophet dresses up as a hurt soldier to show Ahab that he was wrong. Ahab goes home in a bad mood.",
@@ -321,6 +335,7 @@ export default {
         ["gill", "\"this may be an encouragement to those who are truly humbled for their sins\""],
         ["wesley", "\"It teaches us to take notice of that which is good, even in the worst of men\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says that, for all the wrong he had done, Ahab took this warning exactly as he should have.", url: "https://enduringword.com/bible-commentary/1-kings-21/" }],
     },
   ],
   22: [

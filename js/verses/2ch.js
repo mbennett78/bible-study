@@ -17,6 +17,7 @@ export default {
       old: [
         ["gill", "The worker was sent \"to help and assist them in what they can\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Solomon was building for the living God, not just for a name.", url: "https://enduringword.com/bible-commentary/2-chronicles-2/" }],
     },
   ],
   3: [
@@ -67,6 +68,7 @@ export default {
       old: [
         ["moody", "\"It brings heaven within speaking-distance.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Solomon could put up a building, but only God's presence could make it holy.", url: "https://enduringword.com/bible-commentary/2-chronicles-7/" }],
     },
   ],
   8: [
@@ -100,6 +102,7 @@ export default {
     { v: [1, 17], head: "Don't fight your brothers",
       text: "Rehoboam gets ready for war, but God says no, and he listens. Priests from the north move to Judah so that they can worship God.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says these faithful people from the north were the true strength of Judah.", url: "https://enduringword.com/bible-commentary/2-chronicles-11/" }],
     },
     { v: [18, 23], head: "A big family",
       text: "Rehoboam gives his sons jobs in different cities.",
@@ -133,6 +136,7 @@ export default {
         ["gill", "\"nothing can hinder from helping, his power being superior to all others\""],
         ["moody", "\"Confession of weakness. Confidence in His help.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that a king could give the command, but he couldn't make anyone seek the LORD from the heart.", url: "https://enduringword.com/bible-commentary/2-chronicles-14/" }],
     },
   ],
   15: [
@@ -159,6 +163,7 @@ export default {
       old: [
         ["gill", "\"he walked in them with great pleasure and cheerfulness\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God lifted Jehoshaphat up because he trusted God.", url: "https://enduringword.com/bible-commentary/2-chronicles-17/" }],
     },
   ],
   18: [
@@ -167,6 +172,7 @@ export default {
       old: [
         ["moody", "\"No man is so corrupt, but he will find some one who preaches to suit him.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that Micaiah promised one thing only: to repeat what God told him.", url: "https://enduringword.com/bible-commentary/2-chronicles-18/" }],
     },
   ],
   19: [
@@ -175,6 +181,7 @@ export default {
       old: [
         ["gill", "His heart was set \"to seek his honour and glory\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God didn't want this rebuke to crush Jehoshaphat, so He added a word of encouragement.", url: "https://enduringword.com/bible-commentary/2-chronicles-19/" }],
     },
   ],
   20: [
@@ -253,6 +260,7 @@ export default {
     { v: [16, 23], head: "Then he got proud",
       text: "When he is strong, he thinks that he can do the priests' job. He gets a skin disease and has to live alone.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik sees Uzziah as an example of someone who handled hard times better than success.", url: "https://enduringword.com/bible-commentary/2-chronicles-26/" }],
     },
   ],
   27: [
@@ -261,6 +269,7 @@ export default {
       old: [
         ["gill", "He \"walked as in the sight of God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls it a relief to read of a king whose story doesn't end in disappointment.", url: "https://enduringword.com/bible-commentary/2-chronicles-27/" }],
     },
   ],
   28: [
@@ -282,6 +291,7 @@ export default {
       old: [
         ["wesley", "\"Those that begin with God, begin at the right end of their work\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says it takes a wise and godly person to admit that things have gone wrong and then act on it.", url: "https://enduringword.com/bible-commentary/2-chronicles-29/" }],
     },
     { v: [20, 36], head: "Singing again",
       text: "They worship with music and offerings, and everyone is glad, because it happened so fast.",
@@ -310,6 +320,7 @@ export default {
         ["spurgeon", "\"let it be done with all your heart\""],
         ["gill", "He worked \"as in the presence of the omniscient God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Hezekiah didn't let the great Passover be a one-time event.", url: "https://enduringword.com/bible-commentary/2-chronicles-31/" }],
     },
   ],
   32: [
@@ -318,6 +329,7 @@ export default {
       old: [
         ["gill", "\"though not in number, yet in power and might\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Hezekiah knew walls and water supplies could only do so much. Courage and trust in the LORD mattered too.", url: "https://enduringword.com/bible-commentary/2-chronicles-32/" }],
     },
     { v: [24, 33], head: "A proud heart",
       text: "Hezekiah gets well and gets proud. Then he is sorry. God lets him see what is in his own heart.",
@@ -357,6 +369,7 @@ export default {
     { v: [1, 19], head: "A Passover to remember",
       text: "Josiah gives thousands of animals so that everyone can take part. There hadn't been a Passover like it since Samuel.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik calls Josiah's gift staggering generosity.", url: "https://enduringword.com/bible-commentary/2-chronicles-35/" }],
     },
     { v: [20, 27], head: "Josiah doesn't listen",
       text: "He goes into a battle that wasn't his, and he dies. Jeremiah writes sad songs for him.",

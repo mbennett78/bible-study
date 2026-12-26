@@ -27,6 +27,7 @@ export default {
         ["gill", "They hoped that God would \"help them against their enemies\""],
         ["wesley", "\"Apprehension of dangers should quicken us in our duty\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik learns from this that a great work begins with doing first what we can.", url: "https://enduringword.com/bible-commentary/ezra-3/" }],
     },
     { v: [8, 13], head: "Laughing and crying",
       text: "When the bottom of the temple is laid, young people shout for joy. Old people cry, because they remember the first one. Nobody can tell the two sounds apart.",
