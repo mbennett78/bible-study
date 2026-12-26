@@ -156,7 +156,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /password|sign (out|in)|log ?(out|in)|account/,
-    say: "Your account and password are in Settings, under Account.",
+    say: "Your account is in Settings, under Account. You can change your password or email there, or delete your account.",
     go: ["settings", "#accountCard"],
     label: "Show me",
   },

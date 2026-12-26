@@ -64,6 +64,11 @@ edited. To send to family members:
 
 4. Test it: on the sign-in screen tap "Forgot your password?" with a family member's email.
 
+5. Authentication, Providers, Email: turn **off** "Secure email change". People change their own
+   email in Settings by typing their password and tapping a link sent to the new address. With the
+   switch on, the old inbox has to agree too, so someone whose old email was hacked or closed
+   couldn't change it.
+
 If the app (or the Supabase dashboard) says "Error sending recovery email" or "Error sending
 magic link email", Supabase reached the mailbox but the mailbox refused. For Gmail that almost
 always means the app password stopped working: Google deletes every app password when the
@@ -109,6 +114,9 @@ use (it checks the organizer mark from `supabase/sql/organizer.sql` on every req
 ```sh
 supabase functions deploy family-admin --no-verify-jwt
 ```
+
+The same function lets people delete their own account, after it checks their password. The
+organizer's account can't be deleted that way.
 
 (`--no-verify-jwt` lets someone who has no account yet join with the family code. The function checks
 the sign-in or the code itself on every request.) If you haven't yet, put your own sign-in email in

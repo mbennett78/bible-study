@@ -9,10 +9,13 @@
 //   - remove someone from the family
 //   - see or change the family code
 //
-// It also does two things for people who aren't the organizer:
+// It also does four things for people who aren't the organizer:
 //   - join: someone new types the family code and makes their own account (email + password)
 //   - bible: a signed-in family member's app gets Bible text through here, so the family's
 //     API.Bible and ESV keys stay in Supabase and are never sent to anyone's device
+//   - delete_me: a signed-in person deletes their own account, after typing their password again
+//   - gone: a phone or tablet asks whether an account saved on it was deleted by its owner, so it
+//     can clear that person's writing there too
 //
 // Safety:
 //   - Every organizer request is checked: the caller must be signed in AND be the organizer.
@@ -21,18 +24,23 @@
 //     codes are counted and limited in the database (family_join_check), and joining can only
 //     make a new, ordinary account: it never changes or signs in to one that exists.
 //   - "bible" needs a sign-in and only passes along a short list of read-only requests.
+//   - "delete_me" can only delete the account that is asking, and only with its password. A
+//     sign-in alone isn't enough, so a borrowed, unlocked phone can't erase anything.
+//   - "gone" works without a sign-in, because the account asking about has none any more. It says yes
+//     only for an account its owner deleted. One the organizer removed, or that only signed out,
+//     never counts, so nobody loses their writing by surprise.
 //   - The admin key (SUPABASE_SERVICE_ROLE_KEY) is provided to Edge Functions by Supabase
 //     itself. It never leaves Supabase and is never in the app.
 //   - The organizer can't remove their own account or strip their own organizer mark here.
 //
 // How this file is laid out:
 //   1. Settings and small helpers
-//   2. Actions for people who aren't the organizer: join, bible
+//   2. Actions for people who aren't the organizer: join, bible, delete_me, gone
 //   3. Actions only the organizer can use: code, list, add, password, email, looks, remove
 //   4. The front door, which checks who is asking and then picks the action
 // It stays in one file so it can be pasted into the Supabase dashboard as it is.
 
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient, type User } from "npm:@supabase/supabase-js@2";
 
 type Admin = SupabaseClient; // the database, with full access
 type Body = Record<string, unknown>;
@@ -169,6 +177,61 @@ async function bible(admin: Admin, body: Body) {
     }
   }
   return last ? await passOn(last) : reply(200, { status: 0, data: null });
+}
+
+// Someone deletes their own account, and everything saved to it goes too (every table with a
+// person's things is set to "on delete cascade").
+//   1. The organizer's account can't be deleted here: the whole family depends on it.
+//   2. Check their password, on a separate connection so the admin one stays the admin.
+//   3. Leave a note that this account was deleted by its owner, for "gone" below.
+//   4. Delete the account that asked. No id is read from the request.
+// "everywhere" tells the app whether the note was kept, so it promises only what will happen.
+async function deleteMe(admin: Admin, req: Request, body: Body, me: User) {
+  if (me.app_metadata?.role === "organizer") return reply(403, { error: "organizer" });
+  const password = String(body.password || "");
+  if (!password || !me.email) return reply(403, { error: "wrong" });
+
+  const publicKey = Deno.env.get("SUPABASE_ANON_KEY") || req.headers.get("apikey") || "";
+  const door = createClient(Deno.env.get("SUPABASE_URL")!, publicKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await door.auth.signInWithPassword({ email: me.email, password });
+  if (error?.status === 429) return reply(429, { error: "wait" });
+  if (error && error.code !== "invalid_credentials") throw error;
+  if (error || data.user?.id !== me.id) return reply(403, { error: "wrong" });
+
+  const everywhere = await noteDeleted(admin, me.id);
+  const { error: deleteError } = await admin.auth.admin.deleteUser(me.id);
+  if (deleteError) throw deleteError;
+  return reply(200, { ok: true, everywhere });
+}
+
+// The notes are tiny files in a private storage folder, each named by an account's id and nothing
+// else: no name, no email. The folder is made the first time it's needed.
+const DELETED = "deleted-accounts";
+
+async function noteDeleted(admin: Admin, id: string) {
+  await admin.storage.createBucket(DELETED, { public: false }); // already there? That's fine
+  const { error } = await admin.storage.from(DELETED).upload(id, "deleted", { upsert: true });
+  if (error) console.error("family-admin note", says(error));
+  return !error;
+}
+
+// Which of these accounts did their owners delete? It takes both signs: the note, and Supabase
+// saying clearly that there is no such account. Any doubt counts as no.
+async function gone(admin: Admin, body: Body) {
+  const ids = (Array.isArray(body.ids) ? body.ids : [])
+    .map(String)
+    .filter((id) => USER_ID.test(id))
+    .slice(0, 10);
+  const deleted: string[] = [];
+  for (const id of ids) {
+    const { data: note } = await admin.storage.from(DELETED).download(id);
+    if (!note) continue;
+    const { error } = await admin.auth.admin.getUserById(id);
+    if (error?.code === "user_not_found") deleted.push(id);
+  }
+  return reply(200, { gone: deleted });
 }
 
 /* ---------- 3. Actions only the organizer can use ---------- */
@@ -362,8 +425,8 @@ async function organizerAction(admin: Admin, action: string, body: Body, me: str
 
 // Every request comes in here.
 //   1. Answer the browser's own "may I?" check, and refuse anything that isn't a POST.
-//   2. "join" is the one action that works without a sign-in.
-//   3. Everything else needs a sign-in. "bible" is open to the whole family.
+//   2. "join" and "gone" are the only actions that work without a sign-in.
+//   3. Everything else needs a sign-in. "bible" and "delete_me" are open to the whole family.
 //   4. The rest is only for the organizer.
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -395,11 +458,13 @@ Deno.serve(async (req) => {
   };
 
   if (action === "join") return await run(() => join(admin, req, body));
+  if (action === "gone") return await run(() => gone(admin, body));
 
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: who, error: whoError } = await admin.auth.getUser(token);
   if (whoError || !who.user) return reply(401, { error: "signin" });
   if (action === "bible") return await run(() => bible(admin, body));
+  if (action === "delete_me") return await run(() => deleteMe(admin, req, body, who.user));
 
   if (who.user.app_metadata?.role !== "organizer") return reply(403, { error: "not_allowed" });
   // Only the organizer sees the details of a problem.

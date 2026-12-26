@@ -107,6 +107,7 @@ const defaults = {
 const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as the same visit
 
 let state = load();
+let closed = false; // true once this person's things were taken off the device
 
 // Fills in any settings added since the data was saved (nested objects too), then upgrades
 // it. Data saved before versioning has no dataVersion, so it starts at 1.
@@ -177,6 +178,7 @@ function write(text) {
 
 // Writes everything to this device, and lets the account backup know there's something new.
 function save() {
+  if (closed) return;
   state.savedAt = new Date().toISOString();
   try {
     saveListener?.();
@@ -220,6 +222,21 @@ if (typeof window !== "undefined") {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") takeInOtherTab();
   });
+}
+
+// Whose device it is after an account was deleted: nobody's, until the next person signs in.
+const NOBODY = "nobody";
+
+// Copies set aside under an account the same person had before (same email) go too, or joining again
+// would bring them back. Only copies older than the deleted one: a newer one is a fresh start they
+// made afterwards, and is theirs to keep.
+function forgetOlderAccounts(gone) {
+  if (!gone?.ownerEmail) return;
+  for (const k of Object.keys(localStorage)) {
+    if (!k.startsWith(`${KEY}:person:`)) continue;
+    const copy = JSON.parse(localStorage.getItem(k));
+    if (copy?.ownerEmail === gone.ownerEmail && !(copy.savedAt > gone.savedAt)) localStorage.removeItem(k);
+  }
 }
 
 // Settings that belong to the device, not the person: kept when someone else signs in.
@@ -708,7 +725,7 @@ export const store = {
     } // saved before accounts were tracked
     const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
     try {
-      localStorage.setItem(`${KEY}:person:${state.owner}`, JSON.stringify(state));
+      if (state.owner !== NOBODY) localStorage.setItem(`${KEY}:person:${state.owner}`, JSON.stringify(state));
     } catch {
       /* full: their account backup still has it */
     }
@@ -722,6 +739,40 @@ export const store = {
     state = fromSaved(theirs || { dataVersion: DATA_VERSION }, { ...device, owner: userId });
     save();
     return true;
+  },
+  // Everyone whose things are on this device: the last person here, and any set aside on a shared
+  // tablet.
+  people() {
+    const aside = `${KEY}:person:`;
+    try {
+      const ids = Object.keys(localStorage)
+        .filter((k) => k.startsWith(aside))
+        .map((k) => k.slice(aside.length));
+      return [...new Set([state.owner, ...ids])].filter((id) => id && id !== NOBODY);
+    } catch {
+      return [];
+    }
+  },
+  // Someone's account was deleted: takes their reading, notes and journal off this device, safety
+  // copy included. Anyone else who shares the device keeps theirs. "closing" is for when their
+  // screens are still open: nothing more is saved until the app opens again, so a note on the
+  // screen can't be written back.
+  forgetPerson(id, { closing = false } = {}) {
+    const mine = `${KEY}:person:${id}`;
+    try {
+      const gone = state.owner === id ? state : JSON.parse(localStorage.getItem(mine));
+      localStorage.removeItem(mine);
+      forgetOlderAccounts(gone);
+      if (state.owner !== id) return;
+      const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
+      state = fromSaved({ dataVersion: DATA_VERSION }, { ...device, owner: NOBODY });
+      closed = closing;
+      localStorage.removeItem(`${KEY}:safety`);
+      localStorage.removeItem(`${KEY}:safety-day`);
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      /* storage blocked */
+    }
   },
   // Remembers the email of whoever is signed in here.
   setOwnerEmail(email) {

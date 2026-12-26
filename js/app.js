@@ -23,6 +23,7 @@ import {
   setupAccountButton,
   signedInUser,
 } from "./screens/account.js";
+import { afterSignIn, clearDeletedPeople, initAccountChanges } from "./screens/account-changes.js";
 import { applyAppearance } from "./screens/appearance.js";
 import {
   MAX_EXTRA_BIBLES,
@@ -111,6 +112,7 @@ initFindVerse();
 initPassagePicker();
 initSignIn();
 initAccount();
+initAccountChanges();
 initInvite();
 initPopups();
 
@@ -152,6 +154,7 @@ initUpdates();
 initSermonPlayer({ whenPlaying: () => reader.playing && reader.pause() });
 initInstall();
 initLively();
+afterSignIn();
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.
 async function startAccount() {
@@ -160,6 +163,7 @@ async function startAccount() {
   // Someone already signed in here isn't kept waiting on a slow connection; someone who just signed
   // in gets longer, because this device has nothing of theirs yet.
   const wait = !signedInUser ? 15000 : navigator.onLine === false ? 300 : 2500;
+  clearDeletedPeople(); // anyone who deleted their account on another device
   if (!signedInUser) {
     setSignedInUser(
       await showGate(
