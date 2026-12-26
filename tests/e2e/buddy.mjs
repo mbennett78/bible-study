@@ -323,7 +323,10 @@ try {
     check(`${tag} mic: red while listening`, await red());
     await page.evaluate(() => window.__recs.at(-1).onstart()); await page.clock.runFor(8500);
     check(`${tag} mic: hears nothing, so it lets go by itself`, !(await red()) && /abort/.test(await calls()), await calls());
-    check(`${tag} mic: says so kindly, with the keyboard's microphone as another way`, /didn't hear anything.*keyboard/s.test(await page.textContent("#chatLog .notice")));
+    check(`${tag} mic: says so kindly, with the keyboard's microphone as another way`, /couldn't hear you.*microphone.*on the keyboard/s.test(await page.textContent("#chatLog .notice")));
+    if (process.env.SHOT) { await page.waitForTimeout(200); await page.screenshot({ path: `${process.env.SHOT}/${tag}-help.png` }); }
+    await page.click("#chatLog .kbd-open");
+    check(`${tag} mic: one big button puts them in the typing box`, await page.evaluate(() => document.activeElement.id === "partnerQ"));
     await page.fill("#partnerQ", "typed"); check(`${tag} mic: typing still works after that`, (await q()) === "typed");
     await page.click("#partnerMic"); await page.clock.runFor(15500);
     check(`${tag} mic: never even starts, and still lets go`, !(await red()));

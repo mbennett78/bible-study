@@ -2,6 +2,7 @@
 // read it (and hear it), then every other word hidden, then only first letters, then say it
 // with all the words hidden. Any hidden word can be tapped to peek. Nothing is scored or kept.
 // Speech loads only when the page opens a verse (so these helpers also run in tests).
+import { SPEAKER_ON } from "./icons.js";
 const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
 const speech = () => import("./speech.js");
 
@@ -53,7 +54,7 @@ export function openHeart({ ref, text, ver = "" }) {
       <p class="heart-verse">${body}</p>
       <p class="muted small-print">${esc(ref)}${ver ? ` (${esc(ver)})` : ""}</p>
       <div class="heart-acts">
-        ${canSpeak ? `<button type="button" class="small" data-h="hear">🔊 Hear it</button>` : ""}
+        ${canSpeak ? `<button type="button" class="small" data-h="hear">${SPEAKER_ON}<span>Hear it</span></button>` : ""}
         ${step === 3 ? `<button type="button" class="small" data-h="show" aria-pressed="${showAll}">${showAll ? "Hide it again" : "Show it to check"}</button>` : ""}
         ${step > 0 ? `<button type="button" class="small" data-h="back">‹ Back</button>` : ""}
         ${step < 3 ? `<button type="button" class="heart-go" data-h="next">Next step ›</button>` : `<button type="button" class="heart-go" data-h="done">I said it! ✓</button>`}

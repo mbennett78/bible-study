@@ -19,6 +19,7 @@
 //
 // Coins (saved per person) buy small helps in Solo and Challenge Buddy: take away two wrong
 // answers, or more time. Family games have no helps, so they stay fair.
+import { SPEAKER_ON, SPEAKER_OFF } from "./icons.js";
 import { TRIVIA } from "./trivia-bank.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
 import { BUDDY_SVG } from "./buddy.js";
@@ -278,7 +279,7 @@ export function createQuest({ store, esc, lively, lookColors, myName, practice, 
       + (lv ? `<p class="q-levelup">⬆️ Level up! <b>Level ${lv}</b> · ${esc(levelOf(mine().rightTotal || 0).title)}</p>` : "");
   };
   // A sound switch at the top of every Bible Spin screen.
-  const sndBtn = () => `<button type="button" class="q-snd" data-snd aria-pressed="${mine().sound}" aria-label="Sound effects ${mine().sound ? "on" : "off"}">${mine().sound ? "🔊" : "🔇"}</button>`;
+  const sndBtn = () => `<button type="button" class="q-snd" data-snd aria-pressed="${mine().sound}" aria-label="Sound effects ${mine().sound ? "on" : "off"}">${mine().sound ? SPEAKER_ON : SPEAKER_OFF}</button>`;
   const wireSnd = () => dlg.querySelector("[data-snd]")?.addEventListener("click", (e) => { save({ sound: !mine().sound }); e.currentTarget.outerHTML = sndBtn(); wireSnd(); const c = dlg.querySelector("[data-sound]"); if (c) c.checked = mine().sound; });
   const reduce = () => !lively() || matchMedia("(prefers-reduced-motion: reduce)").matches;
   let game = null, tick = 0, waits = [];

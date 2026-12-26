@@ -7,6 +7,7 @@ import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./bookstats.js";
 import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./text.js";
 import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./paths.js";
 import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
+import { MIC, SPEAKER, SPEAKER_ON } from "./icons.js";
 import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying, readyVoice } from "./speech.js";
 import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy.js";
 import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.js";
@@ -1611,13 +1612,23 @@ function renderJournal() {
   inner.append(old);
 }
 // What to say when talking didn't work. Typing always does, and so does the keyboard's own microphone.
-const KEYBOARD_MIC = "tap the 🎤 on your keyboard. It types what you say.";
 const MIC_SAYS = {
-  silent: `I didn't hear anything, so I stopped listening. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
-  other: `The microphone didn't start this time. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+  silent: "I couldn't hear you that time.",
+  other: "The microphone didn't start that time.",
   nomic: "I couldn't find a microphone on this device. You can type instead.",
-  denied: `The microphone is off for Bible Study. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+  denied: "The microphone is off for Bible Study.",
 };
+// The other way to talk: every iPhone, iPad and Android keyboard has its own microphone.
+// Big, plain steps, and one large button that opens the keyboard (it has to be a tap: Apple
+// won't let an app open the keyboard by itself).
+function keyboardMicHelp(kind) {
+  const card = Object.assign(document.createElement("div"), { className: "kbd-mic" });
+  card.innerHTML = kind === "nomic" ? `<p>${MIC_SAYS.nomic}</p>` : `<p><strong>${MIC_SAYS[kind] || MIC_SAYS.other}</strong></p>
+    <p>You can still talk:</p>
+    <ol><li>Tap <strong>Open the keyboard</strong>.</li><li>Tap the small microphone ${MIC} on the keyboard.</li><li>Say it out loud.</li></ol>
+    <button type="button" class="big-btn kbd-open">Open the keyboard</button>`;
+  return card;
+}
 // Anything reading aloud goes quiet, so the microphone doesn't hear it.
 function hush() {
   if (reader.playing) { reader.pause(); syncPlayBtn(false); }
@@ -1626,16 +1637,17 @@ function hush() {
 // A microphone button beside a text box: talk instead of type (where the browser allows it).
 function addMic(wrap, ta) {
   if (!canListen) return;
-  const b = Object.assign(document.createElement("button"), { type: "button", className: "mic-btn", textContent: "🎤 Talk" });
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "mic-btn", innerHTML: `${MIC}<span>Talk</span>` });
   b.setAttribute("aria-label", "Talk instead of type"); b.setAttribute("aria-pressed", "false");
-  const note = Object.assign(document.createElement("p"), { className: "muted small-print", hidden: true });
+  const note = Object.assign(document.createElement("div"), { hidden: true });
   note.setAttribute("role", "status");
+  note.addEventListener("click", (e) => { if (e.target.closest(".kbd-open")) { note.hidden = true; ta.focus(); } });
   wrap.append(b, note);
   // Notes are written slowly: a long quiet spell is fine once it has heard something.
   dictateInto(ta, b, {
     limits: { hear: 12e3, speech: 30e3, quiet: 60e3 },
     onStart: () => { note.hidden = true; hush(); },
-    onError: (kind) => { note.textContent = MIC_SAYS[kind] || MIC_SAYS.other; note.hidden = false; },
+    onError: (kind) => { note.replaceChildren(keyboardMicHelp(kind)); note.hidden = false; note.scrollIntoView({ block: "nearest" }); },
   });
 }
 
@@ -2232,10 +2244,10 @@ document.body.append(micSheet);
 function explainMic() {
   if (store.get("micExplained")) return Promise.resolve(true);
   return new Promise((done) => {
-    micSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🎤</div>
+    micSheet.innerHTML = `<div class="wb-icon mic-round" aria-hidden="true">${MIC}</div>
       <h2>Ask by talking</h2>
       <p>Your ${/iPad/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) ? "iPad" : /iPhone/.test(navigator.userAgent) ? "iPhone" : "device"} will ask if Bible Study may use the microphone. Tap <strong>Allow</strong> so I can hear your question and type it for you.</p>
-      <p class="muted small-print">I only listen while the 🎤 button is red. Tap it again to stop.</p>
+      <p class="muted small-print">I only listen while the ${MIC} button is red. Tap it again to stop.</p>
       <button type="button" class="big-btn" id="micOk">OK, let's talk</button>
       <button type="button" class="wb-new" id="micNo">I'll type instead</button>`;
     micSheet.showModal();
@@ -2256,30 +2268,37 @@ function readAnswersAloud(on) {
   if (!on) { stopSaying(); buddy.talking(false); chatNotice("Okay, I'll stop reading my answers out loud."); return; }
   partnerDictation?.stop();
   const newest = [...document.querySelectorAll("#chatLog .chat-row.them:not(.notice):not(.typing) .chat-bubble")].pop();
-  chatNotice("I'll read my answers out loud. Tap 🔊 to stop. Can't hear me? Turn up the volume, and check that your phone isn't on silent.");
+  chatNotice("I'll read my answers out loud. Tap the speaker again to stop. Can't hear me? Turn up the volume, and check that your phone isn't on silent.");
   if (newest) buddySpeak(newest.textContent);
 }
 function micTrouble(kind) {
   if (kind === "denied") {
-    micSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🎤</div>
+    micSheet.innerHTML = `<div class="wb-icon mic-round" aria-hidden="true">${MIC}</div>
       <h2>The microphone is off for Bible Study</h2>
       <p>No problem, you can still type. To talk instead:</p>
       <ol><li>On an iPhone or iPad, open the <strong>Settings</strong> app, tap <strong>Apps</strong> (or scroll down), then <strong>Safari</strong>, then <strong>Microphone</strong>, and choose <strong>Ask</strong> or <strong>Allow</strong>.</li>
       <li>Or, in Safari, tap the <strong>aA</strong> or page menu beside the address, then <strong>Website Settings</strong>, then <strong>Microphone: Allow</strong>.</li>
-      <li>Or tap the 🎤 on your keyboard. It types what you say without any setting.</li></ol>
+      <li>Or tap the ${MIC} on your keyboard. It types what you say without any setting.</li></ol>
       <button type="button" class="big-btn" id="micOk">OK</button>`;
     micSheet.showModal();
     $("#micOk").onclick = () => micSheet.close();
-  } else chatNotice(MIC_SAYS[kind] || MIC_SAYS.other);
+  } else {
+    chatNotice("");
+    lastNotice.classList.add("mic-help");
+    lastNotice.querySelector(".chat-bubble").replaceChildren(keyboardMicHelp(kind));
+    lastNotice.querySelector(".kbd-open")?.addEventListener("click", () => $("#partnerQ").focus());
+    lastNotice.scrollIntoView({ block: "nearest" });
+  }
 }
 
 if ($("#partnerBox")) {
   renderPartnerPicks();
   resetChat();
+  $("#partnerMic").innerHTML = MIC;
   if (canListen) { $("#partnerMic").hidden = false; partnerDictation = dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onStart: hush, onError: micTrouble, live: true }); }
   if (canSpeak) {
     const sp = $("#partnerSpeak");
-    const sync = () => { const on = Boolean(store.get("helperSpeak")); sp.setAttribute("aria-pressed", String(on)); sp.textContent = on ? "🔊" : "🔈"; sp.setAttribute("aria-label", on ? "Reading answers aloud: on" : "Read answers aloud"); };
+    const sync = () => { const on = Boolean(store.get("helperSpeak")); sp.setAttribute("aria-pressed", String(on)); sp.innerHTML = on ? SPEAKER_ON : SPEAKER; sp.setAttribute("aria-label", on ? "Reading answers aloud: on" : "Read answers aloud"); };
     sp.hidden = false; sync();
     sp.addEventListener("click", () => { readAnswersAloud(!store.get("helperSpeak")); sync(); });
   }
@@ -3968,9 +3987,10 @@ function renderSetup() {
     wireBirthday("setupBday", () => { $("#userBirthday").innerHTML = birthdayPicker("setBday"); wireBirthday("setBday"); });
   } else if (step.id === "look") {
     body.innerHTML = `<h2 class="setup-h">How should it look?</h2>
-      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? "Nativity is on for Christmas week. After that, yours changes to Classic 1. Pick another now if you like, and it stays." : store.get("lookPicked") ? "Your pick is saved." : "Classic 1 is chosen for you. Pick another if you like."} You can change it any time in Settings, under Bible Appearance.</p>
+      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? `Nativity is on for Christmas week. After that, yours changes to ${esc(LOOKS[0][1])}. Pick another now if you like, and it stays.` : store.get("lookPicked") ? "Your pick is saved." : `${esc(LOOKS[0][1])} is chosen for you. Pick another if you like.`} You can change it any time in Settings, under Bible Appearance.</p>
       <h3 class="look-group">Look</h3>
-      <p class="look-count"><strong>Tap the look you like.</strong> There are ${LOOKS.length}, so scroll down to see them all.</p>
+      <p class="look-count"><strong>Tap the look you like.</strong> There are ${LOOKS.length}, in ${LOOK_GROUPS.length} groups:</p>
+      <div class="look-jump">${LOOK_GROUPS.map(([g, list]) => `<button data-look-jump="${g}">${g} <small>${list.length}</small></button>`).join("")}</div>
       <div class="look-grid" id="setupLook">${lookTilesHtml()}</div>
       <h3 class="look-group">Moving pictures</h3>${chips(GRAPHICS, store.get("graphics") || "full", "data-s-gfx")}
       <p class="muted small-print">${esc(GRAPHICS.find(([v]) => v === (store.get("graphics") || "full"))[2])}</p>`;
@@ -4069,38 +4089,40 @@ const FEATURES = [
   { id: "diary", label: "Daily life journal", hint: "A dated page for each day, and the keepsake journal book, in Journal" },
   { id: "buddy", label: "Study buddy", hint: "The little stick-figure friend at the side. Tap him to ask anything. Drag him anywhere you like" },
   { id: "buddyvisits", label: "Study buddy says hi now and then", hint: "Off unless you turn it on. He waves, does little tricks, and asks if you're wondering anything, a few times a day at most", off: true },
-  { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the Animated look" },
+  { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the For kids look" },
   { id: "vines", label: "Olive branches on the edges", hint: "The branches down both sides" },
   { id: "pathmargin", label: "My Bible tab", hint: "The pull-out list of Bible books and what you've read, and its ☰ button" },
   { id: "visits", label: "My visits to a chapter", hint: "How often and when you've opened each chapter, under the chapter title" },
 ];
-// [value, name, short description, swatch colors]. The saved values "masculine" and "animated"
-// are kept so nobody's choice changes; only their names did.
+// [value, name, short description, swatch colors]. The saved values ("classic", "masculine"...) are
+// kept so nobody's choice changes; only the names do. Names say the kind first (Melissa, Dec 25,
+// 2026): Animated for moving scenes, Portrait for still pictures, Classic for in between.
 const LOOKS = [
-  ["classic", "Classic 1", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#403e3b", "#ffffff", "#616b57"]],
-  ["classic2", "Classic 2", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
-  ["seasons", "Seasonal changes", "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent.", ["#3a2a20", "#fffaf2", "#e0a85a"]],
-  ["classic3", "Classic 3", "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.", ["#4a3b2c", "#efe6d6", "#8aa0b0"]],
-  ["classic4", "Classic 4", "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Nothing moves.", ["#16233b", "#f4f6fa", "#c9a86a"]],
-  ["summit", "Mountains", "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Nothing moves.", ["#1c2230", "#f6ebe4", "#c8622e"]],
-  ["golden", "Purple Flowers", "A flower meadow at sunset in a black plum velvet border, with butter yellow and ivory. Nothing moves.", ["#24101f", "#f8f1e0", "#c9b06c"]],
-  ["chapel", "Chapel", "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. Nothing moves.", ["#3c4a5e", "#f3ede2", "#d9a75a"]],
-  ["lighthouse", "Lighthouse", "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. Nothing moves.", ["#2f4f64", "#e8f0f4", "#e0b070"]],
-  ["sage", "Sage", "A spring garden with olive trees, blossoms, doves and three crosses. Doves fly and petals fall in Lively pictures.", ["#46604f", "#fbfaf6", "#f2c9cf"]],
+  ["classic", "Animated: Crosses", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#403e3b", "#ffffff", "#616b57"]],
+  ["classic2", "Animated: Fish Basket", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
+  ["seasons", "Seasonal Changes", "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent.", ["#3a2a20", "#fffaf2", "#e0a85a"]],
+  ["classic3", "Portrait: Holy Land", "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.", ["#4a3b2c", "#efe6d6", "#8aa0b0"]],
+  ["classic4", "Portrait: Mountain Lake", "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Nothing moves.", ["#16233b", "#f4f6fa", "#c9a86a"]],
+  ["summit", "Portrait: Mountains", "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Nothing moves.", ["#1c2230", "#f6ebe4", "#c8622e"]],
+  ["golden", "Portrait: Purple Flowers", "A flower meadow at sunset in a black plum velvet border, with butter yellow and ivory. Nothing moves.", ["#24101f", "#f8f1e0", "#c9b06c"]],
+  ["chapel", "Classic: Chapel", "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. Nothing moves.", ["#3c4a5e", "#f3ede2", "#d9a75a"]],
+  ["lighthouse", "Classic: Lighthouse", "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. Nothing moves.", ["#2f4f64", "#e8f0f4", "#e0b070"]],
+  ["sage", "Animated: Spring Garden", "A spring garden with olive trees, blossoms, doves and three crosses. Doves fly and petals fall in Lively pictures.", ["#46604f", "#fbfaf6", "#f2c9cf"]],
   ["nativity", "Nativity", "Navy night sky, desert browns and a star over Bethlehem. Good all year.", ["#1c2742", "#d8a94e", "#5b4636"]],
   ["easter", "Easter", "Sunrise colors, lilies and the empty tomb. Birds fly at sunrise in Lively pictures.", ["#5e5578", "#f3d9b9", "#8a9a6e"]],
   ["fall", "Thanksgiving", "The Lord's Supper in the upper room, with harvest wheat and prayers of thanks. Oil lamps flicker and birds fly past the windows in Lively pictures.", ["#6e3b22", "#d9a441", "#f4ecdc"]],
   ["christmas", "Christmas", "A big nativity in red, green and gold, under the star.", ["#1f3a2e", "#8c2a2a", "#d4b062"]],
-  ["masculine", "Animated", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
-  ["animated", "For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
+  ["masculine", "Animated: Fishing Boat", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
+  ["animated", "Animated: For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
-// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): A to Z, then the
+// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): by kind, A to Z, then the
 // seasonal ones together at the end, in the order they come in the year (Seasonal changes, which
-// runs all year, first). Classic 1, first in LOOKS, is the fallback.
+// runs all year, first). Crosses, first in LOOKS, is the fallback.
 const SEASONAL = ["seasons", "easter", "fall", "nativity", "christmas"];
 const byName = (a, b) => a[1].localeCompare(b[1], "en", { numeric: true });
+const KINDS = { Animated: "moving scenes", Classic: "a little of both", Portrait: "still pictures", Seasonal: "through the year" };
 const LOOK_GROUPS = [
-  ["All year", LOOKS.filter(([v]) => !SEASONAL.includes(v)).sort(byName)],
+  ...["Animated", "Classic", "Portrait"].map((kind) => [kind, LOOKS.filter(([, name]) => name.startsWith(`${kind}: `)).sort(byName)]),
   ["Seasonal", SEASONAL.map((id) => LOOKS.find(([v]) => v === id))],
 ];
 const lookOptions = (cur) => LOOK_GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([v, l]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`).join("");
@@ -4128,9 +4150,10 @@ function lookTilesHtml() {
   const cur = store.get("style");
   const [, name, d] = LOOKS.find(([v]) => v === cur) || LOOKS[0];
   return `<div class="look-preview" aria-live="polite">${seaScene(cur)}<p><span><strong>${esc(name)}.</strong> ${esc(d)}</span></p></div>
-    ${LOOK_GROUPS.map(([g, list]) => `<h3 class="look-group">${g}</h3><div class="look-tiles" role="group" aria-label="${g} looks">${list.map(([v, l, , sw]) => `<button class="look-opt" data-look="${v}" aria-pressed="${cur === v}"><span class="look-sw" aria-hidden="true">${sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span><strong>${esc(l)}</strong></button>`).join("")}</div>`).join("")}`;
+    ${LOOK_GROUPS.map(([g, list]) => `<h3 class="look-group" data-group="${g}">${g} <small>${KINDS[g]}</small></h3><div class="look-tiles" role="group" aria-label="${g} looks">${list.map(([v, l, , sw]) => `<button class="look-opt" data-look="${v}" aria-pressed="${cur === v}"><span class="look-sw" aria-hidden="true">${sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span><strong>${esc(l)}</strong></button>`).join("")}</div>`).join("")}`;
 }
 function wireLookTiles(host, after) {
+  host.querySelectorAll("[data-look-jump]").forEach((b) => b.addEventListener("click", () => host.querySelector(`[data-group="${b.dataset.lookJump}"]`).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
   host.querySelectorAll("[data-look]").forEach((b) => b.addEventListener("click", () => {
     const dlg = host.closest("dialog"), at = dlg.scrollTop, was = b.getBoundingClientRect().top;
     setStyle(b.dataset.look); after();
@@ -5562,7 +5585,7 @@ function syncNarrator(src) {
   const el = $("#narrator");
   if (!el) return;
   el.hidden = !src;
-  el.textContent = src === "recorded" ? "🎙 Read by a recorded narrator. ESV audio © Crossway." : src === "device" ? "Read by this device's voice." : "";
+  el.textContent = src === "recorded" ? "Read by a recorded narrator. ESV audio © Crossway." : src === "device" ? "Read by this device's voice." : "";
 }
 function syncPlayBtn(playing, loading = false) {
   const btn = $("#playBtn");
