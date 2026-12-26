@@ -8,6 +8,7 @@ export default {
     ["What is the one who doubts like?", "A wave of the sea", "A tall tree", "A rock", "A lamp", "6"],
     ["Where does every good gift come from?", "Above, from the Father of lights", "The king", "Our own hands", "The earth", "17"],
     ["What is pure religion?", "Helping orphans and widows in their trouble", "Making long speeches", "Building tall towers", "Wearing fine robes", "27"],
+    ["Which line best sums up James 1?", "Trials bring patience: do what the word says", "The Son is greater than the angels", "People who lived by faith, from Abel to Rahab", "Paul asks that Onesimus be welcomed as a brother", "1-27"],
   ],
   2: [
     "y-jas2",
@@ -18,6 +19,7 @@ export default {
     ["Who else believes that God is one, and shudders?", "The demons", "The birds", "The kings", "The rich", "19"],
     ["What was Abraham called?", "The friend of God", "The king of Egypt", "The father of Moses", "The builder", "23"],
     ["What did Rahab do?", "Welcomed the messengers and sent them another way", "Built a wall", "Hid gold", "Led an army", "25"],
+    ["Which line best sums up James 2?", "No favorites, and faith shown by what we do", "A rest for God's people, and a living word", "The tongue is small but powerful", "Warnings to the rich, patience, and prayer for the sick", "1-26"],
   ],
   3: [
     ["Why should not many become teachers?", "They will be judged more strictly", "They will be poor", "They must travel", "They must be old", "1"],
@@ -27,6 +29,7 @@ export default {
     ["What comes out of the same mouth but should not?", "Blessing and cursing", "Songs and stories", "Hot and cold", "Yes and please", "10"],
     ["What is wisdom from above first of all?", "Pure", "Loud", "Rich", "Old", "17"],
     ["What do those who make peace sow in peace?", "A harvest of righteousness", "Wheat", "Gold", "Trouble", "18"],
+    ["Which line best sums up James 3?", "The tongue is small but powerful", "Trials bring patience: do what the word says", "A better covenant with better promises", "The Son is greater than the angels", "1-18"],
   ],
   4: [
     "y-jas4",
@@ -37,6 +40,7 @@ export default {
     ["What is our life like?", "A mist that soon vanishes", "A mountain", "A long river", "A strong tower", "14"],
     ["What should we say about tomorrow?", "If the Lord wills", "I know what will happen", "Tomorrow never comes", "I will surely be rich", "15"],
     ["What is it when we know the right thing to do and do not do it?", "Sin", "Wisdom", "Rest", "Luck", "17"],
+    ["Which line best sums up James 4?", "Draw near to God, and do not boast about tomorrow", "Warnings to the rich, patience, and prayer for the sick", "Melchizedek, the priest who was also a king", "Welcome strangers, and Jesus is always the same", "1-17"],
   ],
   5: [
     ["Whose riches have rotted?", "The rich who cheated their workers", "The farmers", "The prophets", "The children", "1-4"],
@@ -46,5 +50,6 @@ export default {
     ["What should a cheerful person do?", "Sing praises", "Sleep", "Work alone", "Tell jokes", "13"],
     ["What should a sick person ask the elders to do?", "Pray over them", "Bring gold", "Leave them alone", "Build a house", "14"],
     ["Whose prayer stopped the rain?", "Elijah's", "Jonah's", "David's", "Aaron's", "17"],
+    ["Which line best sums up James 5?", "Warnings to the rich, patience, and prayer for the sick", "Draw near to God, and do not boast about tomorrow", "Jesus the high priest, and milk instead of solid food", "Paul asks that Onesimus be welcomed as a brother", "1-20"],
   ],
 };

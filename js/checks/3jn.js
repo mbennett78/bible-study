@@ -8,5 +8,6 @@ export default {
     ["Who loved to be first?", "Diotrephes", "Demetrius", "Gaius", "John", "9"],
     ["What should we imitate?", "What is good", "What is evil", "What is popular", "What is new", "11"],
     ["Who had a good report from everyone?", "Demetrius", "Diotrephes", "Demas", "Cain", "12"],
+    ["Which line best sums up 3 John?", "Gaius is praised, and Diotrephes likes to be first", "No favorites, and faith shown by what we do", "The old tent, and Christ's offering made once", "Jesus the high priest, and milk instead of solid food", "1-14"],
   ],
 };

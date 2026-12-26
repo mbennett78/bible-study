@@ -7,6 +7,7 @@ export default {
     ["What would Samaria become?", "A heap of ruins", "A palace", "A harbor", "A forest", "6"],
     ["How did Micah show his sorrow?", "Went barefoot and cried", "Danced", "Built a wall", "Wrote a song of joy", "8"],
     ["What were the people to do to show sorrow for their children?", "Shave their heads", "Wear crowns", "Ring bells", "Light lamps", "16"],
+    ["Which line best sums up Micah 1?", "God comes down against Samaria and Jerusalem", "Leaders and prophets who work only for money", "What God wants: justice, kindness and a humble walk", "A ruler will come from little Bethlehem", "1-16"],
   ],
   2: [
     ["When do the wicked plan evil?", "On their beds", "At the feast", "In the river", "On the road", "1"],
@@ -15,6 +16,7 @@ export default {
     ["Whom did the people drive from their homes?", "The women", "The kings", "The soldiers", "The priests", "9"],
     ["Whom will God gather like sheep?", "The remnant of Israel", "The kings", "The merchants", "The eagles", "12"],
     ["Who will go before the people?", "The LORD at their head", "A lion", "A false prophet", "The king of Egypt", "13"],
+    ["Which line best sums up Micah 2?", "Trouble for those who steal fields and houses", "Swords become plowshares, and nations come to Zion", "Micah waits for God, who throws sins into the sea", "God comes down against Samaria and Jerusalem", "1-13"],
   ],
   3: [
     ["What should Israel's leaders know?", "Justice", "Music", "Farming", "Sailing", "1"],
@@ -23,6 +25,7 @@ export default {
     ["What do the prophets cry when they are fed?", "Peace", "War", "Fire", "Help", "5"],
     ["With what was Micah filled?", "Power and the Spirit of the LORD", "Fear", "Bread", "Anger at the poor", "8"],
     ["For what did the prophets tell the future?", "Money", "Love", "Friendship", "Nothing", "11"],
+    ["Which line best sums up Micah 3?", "Leaders and prophets who work only for money", "Trouble for those who steal fields and houses", "Micah waits for God, who throws sins into the sea", "What God wants: justice, kindness and a humble walk", "1-12"],
   ],
   4: [
     "y-mic4",
@@ -32,6 +35,7 @@ export default {
     ["What will nations no longer learn?", "War", "Songs", "Farming", "Reading", "3"],
     ["In whose name will God's people walk?", "The LORD their God's", "The king's", "Baal's", "Micah's", "5"],
     ["Who will rule in Mount Zion?", "The LORD", "Babylon", "Assyria", "Edom", "7"],
+    ["Which line best sums up Micah 4?", "Swords become plowshares, and nations come to Zion", "Leaders and prophets who work only for money", "Micah waits for God, who throws sins into the sea", "What God wants: justice, kindness and a humble walk", "1-13"],
   ],
   5: [
     "pro19",
@@ -41,6 +45,7 @@ export default {
     ["What will the ruler be?", "Our peace", "Our merchant", "Our stranger", "Our cook", "5"],
     ["What will Jacob's remnant be like among many peoples?", "Dew from the LORD", "Dust", "Smoke", "Thorns", "7"],
     ["What will God take away from the people?", "Idols and witchcraft", "Their children", "Their food", "Their songs", "12-13"],
+    ["Which line best sums up Micah 5?", "A ruler will come from little Bethlehem", "Trouble for those who steal fields and houses", "Leaders and prophets who work only for money", "God comes down against Samaria and Jerusalem", "1-15"],
   ],
   6: [
     "pro20",
@@ -50,6 +55,7 @@ export default {
     ["What does God say He has shown us?", "What is good", "A map", "A treasure", "A new star", "8"],
     ["What did the merchants use?", "False weights", "Honest scales", "Gold cups", "Long ropes", "11"],
     ["What would happen when the people ate?", "They would not be satisfied", "They would sing", "They would grow tall", "They would sleep", "14"],
+    ["Which line best sums up Micah 6?", "What God wants: justice, kindness and a humble walk", "Trouble for those who steal fields and houses", "Swords become plowshares, and nations come to Zion", "God comes down against Samaria and Jerusalem", "1-16"],
   ],
   7: [
     ["What does Micah say he cannot find?", "Ripe fruit to eat", "Water", "A sword", "His house", "1"],
@@ -58,5 +64,6 @@ export default {
     ["What does Micah say will happen when he falls?", "He will rise", "He will stay down", "He will run", "He will forget", "8"],
     ["What does God delight in?", "Mercy, or steadfast love", "Gold", "Anger", "War", "18"],
     ["Where will God throw our sins?", "Into the depths of the sea", "On a mountain", "Into a fire", "Over a wall", "19"],
+    ["Which line best sums up Micah 7?", "Micah waits for God, who throws sins into the sea", "What God wants: justice, kindness and a humble walk", "Trouble for those who steal fields and houses", "A ruler will come from little Bethlehem", "1-20"],
   ],
 };

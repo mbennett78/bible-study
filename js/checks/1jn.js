@@ -8,6 +8,7 @@ export default {
     ["What is not in God at all?", "Darkness", "Love", "Truth", "Life", "5"],
     ["What cleanses us from all sin?", "The blood of Jesus", "Water from the Jordan", "Our own work", "Oil", "7"],
     ["What do we do if we say we have no sin?", "Deceive ourselves", "Please God", "Help others", "Grow strong", "8"],
+    ["Which line best sums up 1 John 1?", "God is light: walk in the light", "God is love: test the spirits", "Faith overcomes the world, and we can know we have life", "A better covenant with better promises", "1-10"],
   ],
   2: [
     ["Who is our Advocate with the Father?", "Jesus Christ the righteous", "Moses", "John", "An angel", "1"],
@@ -16,6 +17,7 @@ export default {
     ["What should we not love?", "The world and its things", "Our brothers", "The truth", "The light", "15"],
     ["Who lives forever?", "The one who does the will of God", "The one who is rich", "The one who is strong", "The one who is wise", "17"],
     ["What is the promise He made to us?", "Eternal life", "A new house", "Long journeys", "Great power on earth", "25"],
+    ["Which line best sums up 1 John 2?", "An advocate with the Father, and do not love the world", "Warnings to the rich, patience, and prayer for the sick", "People who lived by faith, from Abel to Rahab", "Keep growing in faith: hope is an anchor for the soul", "1-29"],
   ],
   3: [
     "y-1jn3",
@@ -25,6 +27,7 @@ export default {
     ["How do we know what love is?", "Jesus laid down His life for us", "We feel happy", "We read poems", "We have friends", "16"],
     ["How should we love?", "In deed and truth, not just words", "Only in words", "Only from far away", "Only on feast days", "18"],
     ["What two things does God command?", "Believe in His Son and love one another", "Fast and travel", "Give and rest", "Build and plant", "23"],
+    ["Which line best sums up 1 John 3?", "Children of God love one another in actions", "God is light: walk in the light", "Draw near to God, and do not boast about tomorrow", "A better covenant with better promises", "1-24"],
   ],
   4: [
     "x-1jn4", "y-1jn4",
@@ -34,6 +37,7 @@ export default {
     ["How did God show His love?", "He sent His only Son", "He sent gold", "He built a temple", "He made us kings", "9"],
     ["Why do we love?", "He first loved us", "We are good", "We were told to by Rome", "It is easy", "19"],
     ["What should the one who loves God also do?", "Love his brother", "Live alone", "Travel far", "Be silent", "21"],
+    ["Which line best sums up 1 John 4?", "God is love: test the spirits", "God is light: walk in the light", "Trials bring patience: do what the word says", "The tongue is small but powerful", "1-21"],
   ],
   5: [
     ["What are God's commandments not?", "Burdensome", "True", "Good", "Written", "3"],
@@ -43,5 +47,6 @@ export default {
     ["Why did John write to them?", "So they may know they have eternal life", "So they may be rich", "So they may visit him", "So they may build a church", "13"],
     ["What does God do when we ask according to His will?", "Hears us", "Turns away", "Sends us home", "Waits a year", "14"],
     ["From what should they guard themselves?", "Idols", "Strangers", "Bread", "Books", "21"],
+    ["Which line best sums up 1 John 5?", "Faith overcomes the world, and we can know we have life", "God is light: walk in the light", "Warnings to the rich, patience, and prayer for the sick", "Draw near to God, and do not boast about tomorrow", "1-21"],
   ],
 };

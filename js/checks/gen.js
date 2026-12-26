@@ -7,6 +7,7 @@ export default {
     ["What did God make on the fifth day?", "Sea creatures and birds", "The sun and moon", "Trees and plants", "Man and woman", "20-23"],
     ["What did God think of all that He had made?", "It was very good", "It was too large", "It was not finished", "It was too quiet", "31"],
     ["What did God tell people to do with the earth?", "Fill it and rule over it", "Leave it alone", "Build a tower on it", "Divide it into nations", "28"],
+    ["Which line best sums up Genesis 1?", "God makes the heavens, the earth, living things and people", "Jacob goes back to Bethel, and Rachel dies having Benjamin", "Jacob works for Laban and is tricked into marrying Leah first", "Noah's family and the animals enter the ark as the flood comes", "1-31"],
   ],
   2: [
     "gen2a", "gen2b", "gen2c",
@@ -15,6 +16,7 @@ export default {
     ["What did God say was not good?", "For the man to be alone", "For the garden to be empty", "For the rain to fall", "For the animals to have names", "18"],
     ["Who gave names to the animals?", "The man", "God", "The woman", "The serpent", "19-20"],
     ["What flowed out of Eden to water the garden?", "A river", "A spring of honey", "A sea", "A waterfall of light", "10"],
+    ["Which line best sums up Genesis 2?", "God plants a garden and makes a partner for Adam", "Isaac is born, and Hagar and Ishmael are sent away", "Three visitors promise that Sarah will have a son", "Esau trades his birthright for a bowl of stew", "1-25"],
   ],
   3: [
     "gen3a", "gen3b",
@@ -24,6 +26,7 @@ export default {
     ["What did God make for Adam and his wife to wear?", "Garments of skin", "Robes of linen", "Coats of leaves", "Woolen cloaks", "21"],
     ["What question did God call out to the man?", "Where are you?", "Who made you?", "Why are you sad?", "What is your name?", "9"],
     ["What did the man name his wife?", "Eve", "Sarah", "Naamah", "Adah", "20"],
+    ["Which line best sums up Genesis 3?", "Adam and Eve eat the forbidden fruit and must leave Eden", "God promises with a rainbow never to flood the earth again", "Joseph explains the dreams of the cupbearer and the baker", "Abraham tells King Abimelech that Sarah is his sister", "1-24"],
   ],
   4: [
     "gen4a", "gen4b", "gen4c",
@@ -31,6 +34,7 @@ export default {
     ["How did Cain feel when his offering was not accepted?", "Very angry", "Relieved", "Sleepy", "Proud", "5"],
     ["What did Cain answer when God asked where Abel was?", "Am I my brother's keeper?", "He is in the garden", "He ran away", "Ask our father", "9"],
     ["What did God put on Cain so that no one would kill him?", "A mark", "A crown", "Armor", "A new name", "15"],
+    ["Which line best sums up Genesis 4?", "Cain is angry and kills his brother Abel", "Jacob and his whole family move to Egypt", "The water goes down and Noah leaves the ark", "Jacob dreams of a ladder reaching to heaven", "1-26"],
   ],
   5: [
     "gen5a", "gen5b",
@@ -39,6 +43,7 @@ export default {
     ["Who was the father of Noah?", "Lamech", "Enoch", "Seth", "Kenan", "28-29"],
     ["What did Noah's father hope his son would bring?", "Comfort from their hard work", "A great kingdom", "Rain", "Gold", "29"],
     ["What were the names of Noah's three sons?", "Shem, Ham and Japheth", "Cain, Abel and Seth", "Abraham, Isaac and Jacob", "Gad, Dan and Asher", "32"],
+    ["Which line best sums up Genesis 5?", "The family line from Adam down to Noah", "The brothers return to Egypt with Benjamin", "Jacob and Esau meet again in peace", "A servant finds Rebekah to be Isaac's wife", "1-32"],
   ],
   6: [
     "gen6a", "stem2",
@@ -47,6 +52,7 @@ export default {
     ["How many decks was the ark to have?", "Three", "One", "Two", "Seven", "16"],
     ["How is Noah described?", "A righteous man who walked with God", "A mighty hunter", "A rich king", "A keeper of vineyards", "9"],
     ["What did Noah do about God's instructions?", "He did all that God commanded", "He argued", "He waited a hundred years", "He asked for help", "22"],
+    ["Which line best sums up Genesis 6?", "God sees great evil and tells Noah to build an ark", "Joseph buys the land for Pharaoh during the famine", "Isaac digs wells again and makes peace with Abimelech", "Abram rescues Lot, and Melchizedek blesses him", "1-22"],
   ],
   7: [
     "gen7a",
@@ -56,6 +62,7 @@ export default {
     ["What did the water cover?", "All the high mountains", "Only the valleys", "Half the land", "Only the cities", "19"],
     ["Where did the water come from?", "The deep below and the sky above", "One great river", "Melting snow", "The Red Sea", "11"],
     ["How long did the water stay over the earth?", "150 days", "40 hours", "7 days", "3 years", "24"],
+    ["Which line best sums up Genesis 7?", "Noah's family and the animals enter the ark as the flood comes", "Joseph explains Pharaoh's dreams and is put in charge of Egypt", "A silver cup is found in Benjamin's sack, and Judah pleads for him", "God gives Abraham a new name and the sign of circumcision", "1-24"],
   ],
   8: [
     "gen8a", "gen8b",
@@ -64,6 +71,7 @@ export default {
     ["What happened the last time Noah sent out the dove?", "She did not return", "She brought a fish", "She came back wet", "She brought another dove", "12"],
     ["What did Noah do after he left the ark?", "He built an altar to the LORD", "He built a tower", "He planted a forest", "He went back to his old house", "20"],
     ["What did God promise would not stop while the earth remains?", "Planting and harvest, day and night", "The rain", "The rivers", "The songs of birds", "22"],
+    ["Which line best sums up Genesis 8?", "The water goes down and Noah leaves the ark", "Jacob tricks his father to get Esau's blessing", "Cain is angry and kills his brother Abel", "Jacob's family and flocks grow large", "1-22"],
   ],
   9: [
     "gen9a",
@@ -73,6 +81,7 @@ export default {
     ["What did Noah plant?", "A vineyard", "A wheat field", "An olive grove", "A fig tree", "20"],
     ["Who covered their father respectfully?", "Shem and Japheth", "Ham and Canaan", "Cain and Abel", "Only Ham", "23"],
     ["With whom did God make this covenant?", "Noah, his family and every living creature", "Noah alone", "The kings of the earth", "Only the animals", "9-10"],
+    ["Which line best sums up Genesis 9?", "God promises with a rainbow never to flood the earth again", "God tests Abraham, then provides a ram in place of Isaac", "Jacob goes back to Bethel, and Rachel dies having Benjamin", "Jacob is buried, and Joseph says God meant it for good", "1-29"],
   ],
   10: [
     "y-gen10",
@@ -82,6 +91,7 @@ export default {
     ["Whose son was Canaan?", "Ham's", "Shem's", "Japheth's", "Nimrod's", "6"],
     ["What happened in the days of Peleg?", "The earth was divided", "The flood began", "The tower was finished", "A famine started", "25"],
     ["How were the families of Noah's sons spread out?", "By their lands, languages and nations", "By their age", "By their work", "By their wealth", "5, 32"],
+    ["Which line best sums up Genesis 10?", "The families of Noah's sons spread out into nations", "God plants a garden and makes a partner for Adam", "Hagar runs away, and God sees her and helps her", "Jacob leaves Laban in secret, and they make an agreement", "1-32"],
   ],
   11: [
     "gen11a", "gen11b", "stem12",
@@ -89,6 +99,7 @@ export default {
     ["Why did the people want to build a city and tower?", "To make a name for themselves", "To see the stars", "To hide from animals", "To store grain", "4"],
     ["How did the LORD stop the building?", "He confused their language", "He sent a flood", "He sent an army", "He broke their tools", "7-8"],
     ["What was sad about Sarai at this time?", "She had no child", "She was blind", "She had lost her home", "She was very ill", "30"],
+    ["Which line best sums up Genesis 11?", "People build a tall tower and God mixes up their languages", "Joseph does right in Potiphar's house but is put in prison", "Adam and Eve eat the forbidden fruit and must leave Eden", "Jacob works for Laban and is tricked into marrying Leah first", "1-32"],
   ],
   12: [
     "gen12a",
@@ -98,6 +109,7 @@ export default {
     ["What did Abram build when the LORD appeared to him?", "An altar", "A house", "A well", "A wall", "7"],
     ["Why did Abram go to Egypt?", "There was a famine", "He was invited by Pharaoh", "He wanted to see the river", "He was running from Lot", "10"],
     ["What did Abram ask Sarai to say in Egypt?", "That she was his sister", "That she was a queen", "That she was ill", "That she was from Egypt", "13"],
+    ["Which line best sums up Genesis 12?", "God calls Abram to leave home and promises to bless him", "Joseph explains the dreams of the cupbearer and the baker", "Jacob speaks a last word over each of his twelve sons", "Jacob is buried, and Joseph says God meant it for good", "1-20"],
   ],
   13: [
     "x-gen13",
@@ -107,6 +119,7 @@ export default {
     ["What did God say Abram's descendants would be like?", "The dust of the earth", "The leaves of a tree", "The birds of the air", "The fish of the sea", "16"],
     ["By whose trees did Abram settle at Hebron?", "Mamre's", "Lot's", "Pharaoh's", "Terah's", "18"],
     ["What was Abram rich in?", "Livestock, silver and gold", "Ships", "Books", "Vineyards only", "2"],
+    ["Which line best sums up Genesis 13?", "Abram and Lot part ways so their flocks have room", "Jacob blesses Joseph's two sons, Ephraim and Manasseh", "Isaac is born, and Hagar and Ishmael are sent away", "Joseph's brothers come to buy grain and do not know him", "1-18"],
   ],
   14: [
     "gen14a",
@@ -116,6 +129,7 @@ export default {
     ["What did Abram give Melchizedek?", "A tenth of everything", "His best camel", "Nothing", "Half his men", "20"],
     ["What did Abram refuse to take from the king of Sodom?", "Even a thread or a sandal strap", "A cup of water", "A kind word", "His people", "22-23"],
     ["When did Abram attack to rescue the captives?", "At night", "At noon", "At sunrise", "During a storm", "15"],
+    ["Which line best sums up Genesis 14?", "Abram rescues Lot, and Melchizedek blesses him", "God sees great evil and tells Noah to build an ark", "God plants a garden and makes a partner for Adam", "Joseph buys the land for Pharaoh during the famine", "1-24"],
   ],
   15: [
     "gen15a", "x-gen15",
@@ -124,6 +138,7 @@ export default {
     ["How long did God say Abram's descendants would be oppressed in a strange land?", "Four hundred years", "Forty years", "Seventy years", "Seven years", "13"],
     ["What passed between the pieces of the offering?", "A smoking oven and a flaming torch", "A lion", "A flock of birds", "A river", "17"],
     ["What came down on the offering that Abram drove away?", "Birds of prey", "Bees", "Wolves", "Rain", "11"],
+    ["Which line best sums up Genesis 15?", "God promises Abram as many children as the stars", "Esau trades his birthright for a bowl of stew", "Jacob wrestles all night and is named Israel", "Adam and Eve eat the forbidden fruit and must leave Eden", "1-21"],
   ],
   16: [
     "gen16a",
@@ -133,6 +148,7 @@ export default {
     ["What did the angel tell Hagar to do?", "Go back to Sarai", "Go home to Egypt", "Hide in a cave", "Find Lot", "9"],
     ["What does this chapter say God does?", "He sees", "He sleeps", "He forgets", "He hides", "13"],
     ["How old was Abram when Hagar's son was born?", "Eighty-six", "Forty", "Sixty", "One hundred", "16"],
+    ["Which line best sums up Genesis 16?", "Hagar runs away, and God sees her and helps her", "Joseph tells his brothers who he is and forgives them", "Jacob tricks his father to get Esau's blessing", "God makes the heavens, the earth, living things and people", "1-16"],
   ],
   17: [
     "gen17a",
@@ -142,6 +158,7 @@ export default {
     ["What was the son to be named?", "Isaac", "Ishmael", "Jacob", "Seth", "19"],
     ["What was the sign of this covenant?", "Circumcision", "A rainbow", "A stone pillar", "A ring", "10-11"],
     ["What did God promise about Ishmael?", "He would become a great nation", "He would be king of Canaan", "He would build a temple", "He would live forever", "20"],
+    ["Which line best sums up Genesis 17?", "God gives Abraham a new name and the sign of circumcision", "God promises with a rainbow never to flood the earth again", "Joseph tells his brothers who he is and forgives them", "Joseph explains the dreams of the cupbearer and the baker", "1-27"],
   ],
   18: [
     "gen18a", "x-gen18b",
@@ -150,6 +167,7 @@ export default {
     ["When would Sarah have a son?", "About the same time next year", "In ten years", "That same night", "After the harvest feast", "10, 14"],
     ["For which city did Abraham plead with the LORD?", "Sodom", "Jerusalem", "Nineveh", "Hebron", "26"],
     ["What was the smallest number of righteous people Abraham asked about?", "Ten", "One", "Fifty", "Twenty", "32"],
+    ["Which line best sums up Genesis 18?", "Three visitors promise that Sarah will have a son", "The family line of Esau, who is Edom", "Jacob dreams of a ladder reaching to heaven", "Joseph buys the land for Pharaoh during the famine", "1-33"],
   ],
   19: [
     "gen19a",
@@ -159,6 +177,7 @@ export default {
     ["What did the angels tell Lot's family not to do?", "Look behind them", "Take any food", "Speak to one another", "Go to the hills", "17"],
     ["What did the LORD rain down on the cities?", "Fire and brimstone", "Hail", "Snow", "Ashes and water", "24"],
     ["To which small town did Lot ask to go?", "Zoar", "Bethel", "Salem", "Shechem", "20-22"],
+    ["Which line best sums up Genesis 19?", "Lot is rescued as Sodom is destroyed", "Joseph's jealous brothers sell him", "The family line of Esau, who is Edom", "Isaac digs wells again and makes peace with Abimelech", "1-38"],
   ],
   20: [
     "y-gen20",
@@ -168,6 +187,7 @@ export default {
     ["What did the king do when he learned the truth?", "He gave Sarah back", "He put Abraham in prison", "He went to war", "He left his land", "14"],
     ["What did Abraham do for the king and his household?", "He prayed for them", "He built them a house", "He taught them to farm", "He gave them a well", "17"],
     ["Why had Abraham not told the truth at first?", "He was afraid he would be killed", "He forgot", "He was playing a joke", "Sarah told him to be silent", "11"],
+    ["Which line best sums up Genesis 20?", "Abraham tells King Abimelech that Sarah is his sister", "Jacob speaks a last word over each of his twelve sons", "The family line from Adam down to Noah", "Abram rescues Lot, and Melchizedek blesses him", "1-18"],
   ],
   21: [
     "x-gen21",
@@ -177,6 +197,7 @@ export default {
     ["What did Ishmael become when he grew up?", "An archer", "A fisherman", "A king", "A priest", "20"],
     ["What did Abraham and Abimelech make an oath about?", "A well", "A city", "A crown", "A field of wheat", "25-31"],
     ["What did Abraham plant at Beersheba?", "A tamarisk tree", "A vineyard", "An olive tree", "A rose garden", "33"],
+    ["Which line best sums up Genesis 21?", "Isaac is born, and Hagar and Ishmael are sent away", "Cain is angry and kills his brother Abel", "People build a tall tower and God mixes up their languages", "Jacob tricks his father to get Esau's blessing", "1-34"],
   ],
   22: [
     "gen22a", "gen22b", "x-gen22b",
@@ -185,6 +206,7 @@ export default {
     ["How long did they travel before Abraham saw the place?", "Three days", "One hour", "Seven days", "A month", "4"],
     ["Who called out to stop Abraham?", "The angel of the LORD", "Sarah", "A servant", "Isaac", "11-12"],
     ["What did God promise through Abraham's seed?", "All nations of the earth would be blessed", "The mountain would be his", "He would never be sad", "He would rule Egypt", "18"],
+    ["Which line best sums up Genesis 22?", "God tests Abraham, then provides a ram in place of Isaac", "Noah's family and the animals enter the ark as the flood comes", "Adam and Eve eat the forbidden fruit and must leave Eden", "Jacob is buried, and Joseph says God meant it for good", "1-24"],
   ],
   23: [
     "x-gen23",
@@ -194,6 +216,7 @@ export default {
     ["How much silver did Abraham pay for the field and cave?", "Four hundred shekels", "Thirty shekels", "Ten shekels", "One thousand shekels", "15-16"],
     ["What did the people of the land call Abraham?", "A mighty prince", "A poor stranger", "A wise judge", "A brave soldier", "6"],
     ["What was at first offered to Abraham for free?", "The field and the cave", "A herd of cattle", "A house in the city", "A well", "11"],
+    ["Which line best sums up Genesis 23?", "Abraham buys a cave to bury Sarah", "Jacob and Esau meet again in peace", "Joseph's jealous brothers sell him", "Jacob's family and flocks grow large", "1-20"],
   ],
   24: [
     "gen24a",
@@ -203,6 +226,7 @@ export default {
     ["Who was Rebekah's brother?", "Laban", "Bethuel", "Nahor", "Esau", "29"],
     ["What did Rebekah answer when asked if she would go?", "I will go", "Not yet", "Ask my mother", "Send my sister", "58"],
     ["What was Isaac doing when he saw the camels coming?", "Walking in the field in the evening", "Sleeping in his tent", "Digging a well", "Shearing sheep", "63"],
+    ["Which line best sums up Genesis 24?", "A servant finds Rebekah to be Isaac's wife", "God promises Abram as many children as the stars", "Jacob and his whole family move to Egypt", "God plants a garden and makes a partner for Adam", "1-67"],
   ],
   25: [
     "gen25a",
@@ -212,6 +236,7 @@ export default {
     ["What was Jacob holding when he was born?", "Esau's heel", "A red thread", "His mother's ring", "A stone", "26"],
     ["What did Esau become?", "A skillful hunter", "A potter", "A quiet man of the tents", "A fisherman", "27"],
     ["What did God say about the two boys?", "The older would serve the younger", "They would never part", "Both would be kings of Egypt", "The younger would serve the older", "23"],
+    ["Which line best sums up Genesis 25?", "Esau trades his birthright for a bowl of stew", "The water goes down and Noah leaves the ark", "God promises Abram as many children as the stars", "Jacob dreams of a ladder reaching to heaven", "1-34"],
   ],
   26: [
     "y-gen26",
@@ -221,6 +246,7 @@ export default {
     ["What had the Philistines done to Abraham's wells?", "Filled them with dirt", "Dug them deeper", "Sold them", "Built houses over them", "15"],
     ["What did the men of Gerar keep arguing with Isaac's herdsmen over?", "Water wells", "Sheep", "Gold", "Tents", "20-21"],
     ["What did God tell Isaac at Beersheba?", "Do not fear, for I am with you", "Go back to Egypt", "Build a wall", "Find your brother", "24"],
+    ["Which line best sums up Genesis 26?", "Isaac digs wells again and makes peace with Abimelech", "Jacob blesses Joseph's two sons, Ephraim and Manasseh", "Noah's family and the animals enter the ark as the flood comes", "God calls Abram to leave home and promises to bless him", "1-35"],
   ],
   27: [
     "x-gen27",
@@ -230,6 +256,7 @@ export default {
     ["What did Isaac say about Jacob's voice and hands?", "The voice is Jacob's, but the hands are Esau's", "Both are Esau's", "Both are Jacob's", "The voice is too quiet", "22"],
     ["How did Esau feel when he learned what had happened?", "He cried out bitterly", "He laughed", "He was glad", "He did not care", "34"],
     ["To whom did Rebekah send Jacob for safety?", "Her brother Laban", "Ishmael", "Pharaoh", "Abimelech", "43"],
+    ["Which line best sums up Genesis 27?", "Jacob tricks his father to get Esau's blessing", "Abraham buys a cave to bury Sarah", "God promises Abram as many children as the stars", "God plants a garden and makes a partner for Adam", "1-46"],
   ],
   28: [
     "gen28a", "gen28b",
@@ -238,6 +265,7 @@ export default {
     ["What did Jacob say when he woke up?", "Surely the LORD is in this place", "It was only a dream", "I must go home", "Where is my brother?", "16"],
     ["What did Jacob pour on the stone?", "Oil", "Water", "Wine", "Milk", "18"],
     ["What did Jacob promise to give back to God?", "A tenth of all God gave him", "All his sheep", "His first son", "Nothing", "22"],
+    ["Which line best sums up Genesis 28?", "Jacob dreams of a ladder reaching to heaven", "God sees great evil and tells Noah to build an ark", "The brothers return to Egypt with Benjamin", "God promises Abram as many children as the stars", "1-22"],
   ],
   29: [
     "gen29a", "x-gen29",
@@ -246,6 +274,7 @@ export default {
     ["What did Jacob do with the stone on the well?", "He rolled it away", "He sat on it", "He broke it", "He wrote on it", "10"],
     ["How did seven years seem to Jacob because he loved Rachel?", "Like only a few days", "Like a hundred years", "Like a long night", "Like a hard winter", "20"],
     ["Which of these was one of Leah's first sons?", "Reuben", "Joseph", "Benjamin", "Dan", "32"],
+    ["Which line best sums up Genesis 29?", "Jacob works for Laban and is tricked into marrying Leah first", "Joseph explains Pharaoh's dreams and is put in charge of Egypt", "People build a tall tower and God mixes up their languages", "Hagar runs away, and God sees her and helps her", "1-35"],
   ],
   30: [
     "y-gen30",
@@ -255,6 +284,7 @@ export default {
     ["What was the name of Jacob's daughter?", "Dinah", "Deborah", "Miriam", "Tamar", "21"],
     ["Why did Laban want Jacob to stay?", "The LORD had blessed him because of Jacob", "He was lonely", "He was afraid of Esau", "He could not count", "27"],
     ["What did Jacob put in front of the flocks at the water?", "Peeled branches", "Salt", "Grain", "Bright cloths", "37-38"],
+    ["Which line best sums up Genesis 30?", "Jacob's family and flocks grow large", "Abraham buys a cave to bury Sarah", "Cain is angry and kills his brother Abel", "Esau trades his birthright for a bowl of stew", "1-43"],
   ],
   31: [
     "y-gen31",
@@ -264,6 +294,7 @@ export default {
     ["Where did Rachel hide what she had stolen?", "In the camel's saddle", "In a well", "Under a tree", "In a grain sack", "34"],
     ["What did Jacob and Laban make as a sign of their agreement?", "A heap of stones", "A golden ring", "A written scroll", "A wooden cross", "45-46"],
     ["What did they ask the LORD to do while they were apart?", "Watch between them", "Bring rain", "Give them sons", "Close the road", "49"],
+    ["Which line best sums up Genesis 31?", "Jacob leaves Laban in secret, and they make an agreement", "God makes the heavens, the earth, living things and people", "God calls Abram to leave home and promises to bless him", "The families of Noah's sons spread out into nations", "1-55"],
   ],
   32: [
     "gen32a",
@@ -273,6 +304,7 @@ export default {
     ["What did Jacob ask for before he would let the man go?", "A blessing", "His name", "A gift of land", "Water", "26"],
     ["Which part of Jacob's body was hurt in the struggle?", "His hip", "His arm", "His eye", "His foot", "25, 31"],
     ["What did Jacob name the place, because he saw God face to face?", "Peniel", "Bethel", "Beersheba", "Hebron", "30"],
+    ["Which line best sums up Genesis 32?", "Jacob wrestles all night and is named Israel", "The family line from Adam down to Noah", "Three visitors promise that Sarah will have a son", "Isaac digs wells again and makes peace with Abimelech", "1-32"],
   ],
   33: [
     "x-gen33",
@@ -282,6 +314,7 @@ export default {
     ["What did Jacob say seeing Esau's face was like?", "Seeing the face of God", "Seeing the sunrise", "Seeing an enemy", "Seeing their mother", "10"],
     ["Why did Jacob want to travel slowly?", "The children and young animals were tired", "He was lost", "He wanted to hide", "The river was high", "13-14"],
     ["Where did Jacob buy a piece of land?", "Shechem", "Sodom", "Egypt", "Haran", "18-19"],
+    ["Which line best sums up Genesis 33?", "Jacob and Esau meet again in peace", "The family line from Adam down to Noah", "Abraham buys a cave to bury Sarah", "Abram rescues Lot, and Melchizedek blesses him", "1-20"],
   ],
   34: [
     ["Whose daughter was Dinah?", "Leah's and Jacob's", "Rachel's and Jacob's", "Rebekah's and Isaac's", "Sarah's and Abraham's", "1"],
@@ -290,6 +323,7 @@ export default {
     ["How did Jacob's sons feel when they heard what had happened to their sister?", "Grieved and very angry", "Calm", "Confused but happy", "They did not hear of it", "7"],
     ["Which two brothers attacked the city?", "Simeon and Levi", "Judah and Reuben", "Joseph and Benjamin", "Dan and Gad", "25"],
     ["What was Jacob afraid would happen because of the attack?", "The people of the land would join against him", "His sons would leave him", "A famine would come", "Esau would return", "30"],
+    ["Which line best sums up Genesis 34?", "Dinah is wronged, and her brothers take revenge on Shechem", "A silver cup is found in Benjamin's sack, and Judah pleads for him", "God calls Abram to leave home and promises to bless him", "God gives Abraham a new name and the sign of circumcision", "1-31"],
   ],
   35: [
     "x-gen35",
@@ -299,6 +333,7 @@ export default {
     ["What did Jacob set over Rachel's grave?", "A pillar", "A lamp", "A tree", "A wall", "20"],
     ["Near which town was Rachel buried?", "Bethlehem", "Jericho", "Shechem", "Beersheba", "19"],
     ["Who buried Isaac?", "Esau and Jacob", "Jacob alone", "Joseph", "Ishmael", "29"],
+    ["Which line best sums up Genesis 35?", "Jacob goes back to Bethel, and Rachel dies having Benjamin", "Adam and Eve eat the forbidden fruit and must leave Eden", "God sees great evil and tells Noah to build an ark", "God promises with a rainbow never to flood the earth again", "1-29"],
   ],
   36: [
     ["Whose family does this chapter list?", "Esau's", "Jacob's", "Laban's", "Lot's", "1"],
@@ -307,6 +342,7 @@ export default {
     ["In which hill country did Esau live?", "Seir", "Ephraim", "Sinai", "Carmel", "8"],
     ["What did Edom have before Israel had one?", "Kings", "Wells", "Sheep", "Tents", "31"],
     ["Where did Esau find his wives?", "Among the daughters of Canaan", "In Egypt only", "In Haran", "In Babylon", "2"],
+    ["Which line best sums up Genesis 36?", "The family line of Esau, who is Edom", "Abram and Lot part ways so their flocks have room", "The water goes down and Noah leaves the ark", "A servant finds Rebekah to be Isaac's wife", "1-43"],
   ],
   37: [
     "gen37a", "gen37b", "x-gen37b",
@@ -315,6 +351,7 @@ export default {
     ["Which brother planned to rescue Joseph from the pit?", "Reuben", "Simeon", "Levi", "Dan", "21-22"],
     ["What did the brothers dip in blood to trick their father?", "Joseph's tunic", "A lamb's wool", "Joseph's sandals", "A tent cloth", "31-32"],
     ["What did Jacob think had happened to Joseph?", "A wild animal had killed him", "He had run away", "He was lost", "He had gone to Laban", "33"],
+    ["Which line best sums up Genesis 37?", "Joseph's jealous brothers sell him", "Abraham buys a cave to bury Sarah", "A servant finds Rebekah to be Isaac's wife", "Esau trades his birthright for a bowl of stew", "1-36"],
   ],
   38: [
     ["Which son of Jacob is this chapter about?", "Judah", "Joseph", "Reuben", "Levi", "1"],
@@ -323,6 +360,7 @@ export default {
     ["What did Tamar have that belonged to Judah?", "His seal, cord and staff", "His coat and sandals", "His ring and bowl", "His sword and shield", "18, 25"],
     ["What did Judah admit about Tamar?", "She was more righteous than he", "She was a stranger", "She had stolen from him", "She was wiser than a king", "26"],
     ["What were Tamar's twin sons named?", "Perez and Zerah", "Jacob and Esau", "Er and Onan", "Ephraim and Manasseh", "29-30"],
+    ["Which line best sums up Genesis 38?", "Judah wrongs Tamar and admits she was more in the right", "Abraham tells King Abimelech that Sarah is his sister", "Jacob leaves Laban in secret, and they make an agreement", "Jacob wrestles all night and is named Israel", "1-30"],
   ],
   39: [
     "x-gen39",
@@ -332,6 +370,7 @@ export default {
     ["What did Joseph leave behind when he ran away?", "His garment", "His sandals", "His ring", "His cup", "12"],
     ["Why was Joseph put in prison?", "Potiphar's wife lied about him", "He stole a cup", "He tried to run home", "He would not work", "17-20"],
     ["What did the chief jailer do for Joseph?", "He put him in charge of the prisoners", "He let him go", "He sold him", "He locked him alone", "22"],
+    ["Which line best sums up Genesis 39?", "Joseph does right in Potiphar's house but is put in prison", "God gives Abraham a new name and the sign of circumcision", "Abram and Lot part ways so their flocks have room", "Jacob goes back to Bethel, and Rachel dies having Benjamin", "1-23"],
   ],
   40: [
     "x-gen40",
@@ -341,6 +380,7 @@ export default {
     ["What did Joseph ask the cupbearer to do?", "Remember him to Pharaoh", "Bring him food", "Send for his father", "Pay him", "14"],
     ["What special day was it when the dreams came true?", "Pharaoh's birthday", "The Sabbath", "The harvest feast", "New Year's Day", "20"],
     ["What did the cupbearer do about Joseph?", "He forgot him", "He freed him", "He wrote to him", "He visited him", "23"],
+    ["Which line best sums up Genesis 40?", "Joseph explains the dreams of the cupbearer and the baker", "God tests Abraham, then provides a ram in place of Isaac", "Jacob works for Laban and is tricked into marrying Leah first", "God gives Abraham a new name and the sign of circumcision", "1-23"],
   ],
   41: [
     "gen41a", "gen41b", "y-gen41",
@@ -349,6 +389,7 @@ export default {
     ["What did Joseph tell Pharaoh to do in the good years?", "Store up grain", "Build a tower", "Plant vineyards", "Sell the cattle", "34-36"],
     ["What were the names of Joseph's two sons?", "Manasseh and Ephraim", "Perez and Zerah", "Gad and Asher", "Eldad and Medad", "51-52"],
     ["How old was Joseph when he stood before Pharaoh?", "Thirty", "Seventeen", "Forty", "Twelve", "46"],
+    ["Which line best sums up Genesis 41?", "Joseph explains Pharaoh's dreams and is put in charge of Egypt", "A silver cup is found in Benjamin's sack, and Judah pleads for him", "Noah's family and the animals enter the ark as the flood comes", "Jacob leaves Laban in secret, and they make an agreement", "1-57"],
   ],
   42: [
     "x-gen42",
@@ -358,6 +399,7 @@ export default {
     ["Which brother was kept in Egypt?", "Simeon", "Levi", "Dan", "Judah", "24"],
     ["What did the brothers find in their sacks?", "Their money", "A letter", "Joseph's ring", "Stones", "27-28, 35"],
     ["What did Joseph do when he heard his brothers talk about what they had done?", "He turned away and wept", "He shouted", "He laughed", "He told them who he was", "21-24"],
+    ["Which line best sums up Genesis 42?", "Joseph's brothers come to buy grain and do not know him", "Abraham tells King Abimelech that Sarah is his sister", "The families of Noah's sons spread out into nations", "God gives Abraham a new name and the sign of circumcision", "1-38"],
   ],
   43: [
     "y-gen43",
@@ -367,6 +409,7 @@ export default {
     ["What did Joseph do when he saw Benjamin?", "He went to another room and wept", "He put him in prison", "He told him the truth at once", "He gave him a horse", "29-30"],
     ["Why were the brothers amazed at the table?", "They were seated in order of age", "The food was strange", "There were no chairs", "Pharaoh was there", "33"],
     ["What did Joseph ask his brothers about?", "Their old father", "Their sheep", "The weather", "The road home", "27"],
+    ["Which line best sums up Genesis 43?", "The brothers return to Egypt with Benjamin", "Jacob dreams of a ladder reaching to heaven", "The family line of Esau, who is Edom", "Jacob wrestles all night and is named Israel", "1-34"],
   ],
   44: [
     "x-gen44",
@@ -376,6 +419,7 @@ export default {
     ["What did Judah say would happen to their father without Benjamin?", "He would die of sorrow", "He would come to Egypt", "He would forget him", "He would be angry at Pharaoh", "30-31"],
     ["What did Judah offer to do?", "Stay as a slave in Benjamin's place", "Pay with gold", "Fight for him", "Bring another brother", "33"],
     ["Who did Joseph say would have to stay as his slave?", "The one who had the cup", "All of the brothers", "The oldest brother", "Judah", "17"],
+    ["Which line best sums up Genesis 44?", "A silver cup is found in Benjamin's sack, and Judah pleads for him", "Jacob works for Laban and is tricked into marrying Leah first", "God tests Abraham, then provides a ram in place of Isaac", "Noah's family and the animals enter the ark as the flood comes", "1-34"],
   ],
   45: [
     ["What did Joseph tell his brothers?", "I am Joseph!", "You are free to go", "You must pay double", "Your father is here", "3"],
@@ -385,6 +429,7 @@ export default {
     ["How many years of famine were still to come?", "Five", "Two", "Seven", "Ten", "6"],
     ["What did Pharaoh send to bring the family?", "Wagons", "Ships", "Soldiers", "Horses only", "19"],
     ["What did Jacob say when he believed the news?", "I will go and see him before I die", "It is too far", "Bring him to me", "I must ask Esau", "28"],
+    ["Which line best sums up Genesis 45?", "Joseph tells his brothers who he is and forgives them", "God calls Abram to leave home and promises to bless him", "Isaac digs wells again and makes peace with Abimelech", "Joseph does right in Potiphar's house but is put in prison", "1-28"],
   ],
   46: [
     "x-gen46",
@@ -394,6 +439,7 @@ export default {
     ["What did Joseph do when he met his father?", "He wept on his neck a long time", "He bowed from far away", "He gave a speech", "He sent a servant", "29"],
     ["What was the work of Joseph's family?", "They kept livestock", "They built ships", "They made pottery", "They were bakers", "32"],
     ["What did Egyptians think of shepherds?", "They looked down on them", "They made them kings", "They feared them", "They were all shepherds too", "34"],
+    ["Which line best sums up Genesis 46?", "Jacob and his whole family move to Egypt", "Cain is angry and kills his brother Abel", "Hagar runs away, and God sees her and helps her", "Abram rescues Lot, and Melchizedek blesses him", "1-34"],
   ],
   47: [
     ["How old was Jacob when he met Pharaoh?", "130", "100", "75", "147", "9"],
@@ -402,6 +448,7 @@ export default {
     ["What did the people trade for food when their money was gone?", "Their livestock", "Their children", "Their boats", "Their tools", "16-17"],
     ["How much of the harvest was to go to Pharaoh?", "One fifth", "Half", "One tenth", "All of it", "24"],
     ["Where did Jacob ask to be buried?", "With his fathers, not in Egypt", "In Goshen", "Beside the Nile", "In a pyramid", "29-30"],
+    ["Which line best sums up Genesis 47?", "Joseph buys the land for Pharaoh during the famine", "Isaac is born, and Hagar and Ishmael are sent away", "Abraham tells King Abimelech that Sarah is his sister", "The water goes down and Noah leaves the ark", "1-31"],
   ],
   48: [
     ["Whom did Joseph bring to see his sick father?", "His two sons", "Pharaoh", "Benjamin", "A doctor", "1"],
@@ -410,6 +457,7 @@ export default {
     ["What did Joseph try to do when he saw his father's hands?", "Move them", "Hold them", "Wash them", "Kiss them", "17"],
     ["What did Jacob call God in his blessing?", "The God who has been my shepherd all my life", "The God of the river", "The God of Egypt", "The God who is far away", "15"],
     ["What did Jacob say about the younger brother?", "He would be greater", "He would be a priest", "He would go back alone", "He would forget Egypt", "19"],
+    ["Which line best sums up Genesis 48?", "Jacob blesses Joseph's two sons, Ephraim and Manasseh", "God promises Abram as many children as the stars", "A silver cup is found in Benjamin's sack, and Judah pleads for him", "Adam and Eve eat the forbidden fruit and must leave Eden", "1-22"],
   ],
   49: [
     "x-gen49",
@@ -419,6 +467,7 @@ export default {
     ["What did Jacob compare Joseph to?", "A fruitful branch by a spring", "A serpent by the road", "A strong tower", "A ship at sea", "22"],
     ["What animal did Jacob compare Benjamin to?", "A wolf", "A lamb", "A lion", "An eagle", "27"],
     ["In which cave did Jacob ask to be buried?", "The cave in the field of Machpelah", "A cave at Sinai", "A cave by the Nile", "The cave of Adullam", "29-30"],
+    ["Which line best sums up Genesis 49?", "Jacob speaks a last word over each of his twelve sons", "God promises with a rainbow never to flood the earth again", "Joseph's brothers come to buy grain and do not know him", "Joseph explains Pharaoh's dreams and is put in charge of Egypt", "1-33"],
   ],
   50: [
     "gen50a",
@@ -428,5 +477,6 @@ export default {
     ["What did Joseph promise his brothers?", "To take care of them and their little ones", "To send them home", "To make them kings", "To give back their silver", "21"],
     ["How old was Joseph when he died?", "110", "75", "147", "90", "26"],
     ["What did Joseph make the sons of Israel swear to do?", "Carry his bones up from Egypt", "Never leave Egypt", "Build him a statue", "Serve Pharaoh", "25"],
+    ["Which line best sums up Genesis 50?", "Jacob is buried, and Joseph says God meant it for good", "Hagar runs away, and God sees her and helps her", "God plants a garden and makes a partner for Adam", "Joseph's brothers come to buy grain and do not know him", "1-26"],
   ],
 };

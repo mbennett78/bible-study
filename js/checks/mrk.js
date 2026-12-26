@@ -9,6 +9,7 @@ export default {
     ["What did James and John leave behind in the boat?", "Their father Zebedee", "Their cloaks", "Their lamp", "Their brother Andrew", "20"],
     ["When did Jesus get up to go and pray alone?", "Early in the morning while it was dark", "At noon", "After supper", "At midnight on the Sabbath", "35"],
     ["What did the leper say to Jesus?", "If You are willing, You can make me clean", "Do not come near me", "Who are You?", "Give me money", "40"],
+    ["Which line best sums up Mark 1?", "Jesus is baptized and begins to preach and heal", "The parable of the sower, and a storm calmed", "Pilate gives in, and Jesus dies on the cross", "Hard questions in the temple, and a widow's two coins", "1-45"],
   ],
   2: [
     "x-mrk2",
@@ -19,6 +20,7 @@ export default {
     ["Whom did Jesus say He came to call?", "Sinners", "Kings", "Only the well", "Teachers", "17"],
     ["What does no one put into old wineskins?", "New wine", "Water", "Oil", "Milk", "22"],
     ["What did Jesus say the Sabbath was made for?", "People", "Kings", "Priests only", "Animals", "27"],
+    ["Which line best sums up Mark 2?", "A man is lowered through a roof to be healed", "A woman pours perfume, and Jesus is arrested", "John the Baptist dies, and five thousand are fed", "Hard questions in the temple, and a widow's two coins", "1-28"],
   ],
   3: [
     "num1",
@@ -28,6 +30,7 @@ export default {
     ["What did Jesus say about a house divided against itself?", "It cannot stand", "It grows larger", "It can be mended", "It has two doors", "25"],
     ["Who came and stood outside looking for Jesus?", "His mother and brothers", "The high priest", "Roman soldiers", "John the Baptist", "31"],
     ["Whom did Jesus call His brother, sister and mother?", "Whoever does the will of God", "Only the twelve", "Everyone in Galilee", "The teachers of the law", "35"],
+    ["Which line best sums up Mark 3?", "Jesus chooses twelve and is asked about His family", "Hard questions in the temple, and a widow's two coins", "John the Baptist dies, and five thousand are fed", "Jesus welcomes children and heals blind Bartimaeus", "1-35"],
   ],
   4: [
     "gos13", "x-mrk4",
@@ -37,6 +40,7 @@ export default {
     ["Where was Jesus sleeping during the storm?", "In the stern, on a cushion", "On the shore", "In a cave", "On the deck in the rain", "38"],
     ["What did the disciples ask each other after the storm stopped?", "Who is this, that even the wind and sea obey Him?", "Where is the shore?", "Who has the oars?", "Why did we leave?", "41"],
     ["Where should a lamp be put?", "On a lampstand", "Under a basket", "Under a bed", "Outside the door", "21"],
+    ["Which line best sums up Mark 4?", "The parable of the sower, and a storm calmed", "Jesus is baptized and begins to preach and heal", "Pilate gives in, and Jesus dies on the cross", "A woman pours perfume, and Jesus is arrested", "1-41"],
   ],
   5: [
     "gos14", "x-mrk5",
@@ -47,6 +51,7 @@ export default {
     ["How long had the woman been bleeding?", "Twelve years", "Three days", "Seven years", "Forty years", "25"],
     ["What did Jesus say about Jairus's daughter?", "She is asleep, not dead", "She should be buried", "She needs a doctor", "She must wash in the river", "39"],
     ["What did Jesus say to give the girl after she got up?", "Something to eat", "A new robe", "A coin", "A lamp", "43"],
+    ["Which line best sums up Mark 5?", "A man with many spirits, and Jairus's daughter", "Jesus enters Jerusalem, and a fig tree withers", "Stay awake: Jesus speaks of what is to come", "Hard questions in the temple, and a widow's two coins", "1-43"],
   ],
   6: [
     "y-mrk6",
@@ -56,6 +61,7 @@ export default {
     ["What did Jesus feel when He saw the large crowd?", "Compassion, for they were like sheep without a shepherd", "Fear that they would follow", "Anger that they were late", "Sleepiness", "34"],
     ["How were the people told to sit before they ate?", "In groups on the green grass", "In boats", "On benches", "Around a fire", "39-40"],
     ["What did the disciples think Jesus was when He walked on the sea?", "A ghost", "A fisherman", "An angel", "A wave", "49"],
+    ["Which line best sums up Mark 6?", "John the Baptist dies, and five thousand are fed", "A man is lowered through a roof to be healed", "Jesus enters Jerusalem, and a fig tree withers", "Hard questions in the temple, and a widow's two coins", "1-56"],
   ],
   7: [
     ["What did the Pharisees say the disciples had not done before eating?", "Washed their hands", "Paid for the bread", "Said a psalm", "Sat down", "2, 5"],
@@ -65,6 +71,7 @@ export default {
     ["What did she say the dogs under the table eat?", "The children's crumbs", "Fish bones", "Meat", "Nothing", "28"],
     ["What did \"Ephphatha\" mean?", "Be opened", "Get up", "Be still", "Come out", "34"],
     ["What could the man do after Jesus healed him?", "Hear and speak plainly", "Walk", "See", "Use his hand", "32, 35"],
+    ["Which line best sums up Mark 7?", "Clean hands and clean hearts, and a mother's faith", "Jesus chooses twelve and is asked about His family", "Jesus is baptized and begins to preach and heal", "Women find the tomb empty", "1-37"],
   ],
   8: [
     ["How many loaves did they have for the four thousand?", "Seven", "Five", "Two", "Twelve", "5"],
@@ -73,6 +80,7 @@ export default {
     ["Who said to Jesus, \"You are the Christ\"?", "Peter", "John", "Andrew", "Thomas", "29"],
     ["What did Jesus begin to teach the disciples would happen to Him?", "He would suffer, be killed, and rise after three days", "He would become king in Rome", "He would go to Egypt", "He would stop teaching", "31"],
     ["What does it not help a person to gain, if he loses his soul?", "The whole world", "A good name", "Many friends", "A long life", "36"],
+    ["Which line best sums up Mark 8?", "Four thousand are fed, and Peter calls Jesus the Christ", "The parable of the sower, and a storm calmed", "A man is lowered through a roof to be healed", "A woman pours perfume, and Jesus is arrested", "1-38"],
   ],
   9: [
     "y-mrk9",
@@ -82,6 +90,7 @@ export default {
     ["What had the disciples argued about on the road?", "Which of them was the greatest", "Where to sleep", "Who had the bread", "Which way to go", "33-34"],
     ["What did Jesus say a person must be to be first?", "Last of all and servant of all", "The strongest", "The oldest", "The best teacher", "35"],
     ["What small gift did Jesus say would be rewarded?", "A cup of water", "A piece of bread", "A coat", "A flower", "41"],
+    ["Which line best sums up Mark 9?", "Jesus shines on a mountain and heals a boy", "The parable of the sower, and a storm calmed", "Women find the tomb empty", "John the Baptist dies, and five thousand are fed", "1-50"],
   ],
   10: [
     "gos15", "y-mrk10",
@@ -91,6 +100,7 @@ export default {
     ["What did James and John ask for?", "To sit beside Jesus in His glory", "More bread", "To go home", "To see heaven open", "35-37"],
     ["Why did the Son of Man come?", "To serve and give His life as a ransom for many", "To be served", "To fight Rome", "To build a temple", "45"],
     ["What did the blind beggar throw aside when Jesus called him?", "His cloak", "His cup", "His staff", "His sandals", "50"],
+    ["Which line best sums up Mark 10?", "Jesus welcomes children and heals blind Bartimaeus", "The parable of the sower, and a storm calmed", "A man with many spirits, and Jairus's daughter", "Pilate gives in, and Jesus dies on the cross", "1-52"],
   ],
   11: [
     ["What did Jesus send two disciples to bring?", "A colt", "A sheep", "A cart", "A sword", "2"],
@@ -100,6 +110,7 @@ export default {
     ["What did Jesus say to do when you stand praying?", "Forgive", "Speak loudly", "Close the door", "Face the sea", "25"],
     ["Whose baptism did Jesus ask the leaders about?", "John's", "Peter's", "Herod's", "His own", "30"],
     ["How did the leaders answer Jesus' question?", "We do not know", "From heaven", "Ask the people", "It was from men", "33"],
+    ["Which line best sums up Mark 11?", "Jesus enters Jerusalem, and a fig tree withers", "Jesus is baptized and begins to preach and heal", "A man with many spirits, and Jairus's daughter", "Clean hands and clean hearts, and a mother's faith", "1-33"],
   ],
   12: [
     "gos16",
@@ -109,6 +120,7 @@ export default {
     ["What is the second commandment Jesus named?", "Love your neighbor as yourself", "Do not covet", "Give to the poor", "Pray every day", "31"],
     ["What did Jesus say to the scribe who answered wisely?", "You are not far from the kingdom of God", "Go and sin no more", "Follow Me to Galilee", "Sell all you have", "34"],
     ["What did Jesus say the scribes liked?", "Long robes and the best seats", "Quiet places", "Hard work", "Simple food", "38-39"],
+    ["Which line best sums up Mark 12?", "Hard questions in the temple, and a widow's two coins", "Jesus shines on a mountain and heals a boy", "Four thousand are fed, and Peter calls Jesus the Christ", "Clean hands and clean hearts, and a mother's faith", "1-44"],
   ],
   13: [
     ["What did a disciple point out to Jesus?", "The great stones and buildings of the temple", "A ship at sea", "A new road", "The Roman soldiers", "1"],
@@ -117,6 +129,7 @@ export default {
     ["What did Jesus say the disciples need not worry about when arrested?", "What to say", "What to wear", "Where to sleep", "Who would pay", "11"],
     ["Who knows the day or hour, according to Jesus?", "The Father alone", "The angels", "The prophets", "The wise men", "32"],
     ["What did Jesus tell everyone to do?", "Stay alert", "Leave Galilee", "Store food", "Count the days", "33, 37"],
+    ["Which line best sums up Mark 13?", "Stay awake: Jesus speaks of what is to come", "Clean hands and clean hearts, and a mother's faith", "A man is lowered through a roof to be healed", "John the Baptist dies, and five thousand are fed", "1-37"],
   ],
   14: [
     "y-mrk14",
@@ -126,6 +139,7 @@ export default {
     ["What did Jesus find Peter, James and John doing in Gethsemane?", "Sleeping", "Praying", "Fighting", "Eating", "37"],
     ["What did the disciples do when Jesus was arrested?", "They left Him and fled", "They stood around Him", "They went to Pilate", "They sang", "50"],
     ["What did Jesus answer when the high priest asked if He was the Christ?", "I am", "Ask Peter", "Who told you?", "Not yet", "61-62"],
+    ["Which line best sums up Mark 14?", "A woman pours perfume, and Jesus is arrested", "Jesus shines on a mountain and heals a boy", "The parable of the sower, and a storm calmed", "Jesus enters Jerusalem, and a fig tree withers", "1-72"],
   ],
   15: [
     "y-mrk15",
@@ -135,6 +149,7 @@ export default {
     ["What did Jesus cry out at the ninth hour?", "My God, My God, why have You forsaken Me?", "Where is Peter?", "Give Me water", "Send the angels", "34"],
     ["What did the centurion say when he saw how Jesus died?", "Truly this man was the Son of God", "The storm is over", "He was a brave soldier", "Let us go home", "39"],
     ["What did Joseph roll against the entrance of the tomb?", "A stone", "A log", "A cart", "A barrel", "46"],
+    ["Which line best sums up Mark 15?", "Pilate gives in, and Jesus dies on the cross", "Jesus welcomes children and heals blind Bartimaeus", "The parable of the sower, and a storm calmed", "Jesus chooses twelve and is asked about His family", "1-47"],
   ],
   16: [
     "x-mrk16",
@@ -144,5 +159,6 @@ export default {
     ["Which disciple did the young man name in his message?", "Peter", "John", "Thomas", "Andrew", "7"],
     ["Where would the disciples see Jesus?", "In Galilee", "In Egypt", "In Rome", "In Jericho", "7"],
     ["How did the women leave the tomb?", "Trembling and amazed", "Slowly and sadly", "Laughing", "Singing", "8"],
+    ["Which line best sums up Mark 16?", "Women find the tomb empty", "Jesus shines on a mountain and heals a boy", "A man with many spirits, and Jairus's daughter", "Jesus chooses twelve and is asked about His family", "1-20"],
   ],
 };

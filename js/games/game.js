@@ -5,7 +5,7 @@
 import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { BOOKS } from "../core/books.js";
-import { TRIVIA } from "./trivia-bank.js";
+import { gameQuestions, loadGameQuestions } from "./question-pool.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
 export const MAX_PLAYERS = 20;
@@ -83,17 +83,29 @@ export function topicOf(q) {
 // optionally of one kind.
 export function questionsIn(scopeId, topic = "any") {
   const inScope = (SCOPES.find(([id]) => id === scopeId) || SCOPES[0])[2];
-  return TRIVIA.filter(
+  return gameQuestions().filter(
     (q) => q.refs.every((r) => inScope(r.split(".")[0])) && (topic === "any" || topicOf(q) === topic),
   );
 }
 
-// Picks `need` questions, unseen ones first, each with its choices shuffled.
+// Takes turns between two lists, then uses up whichever is longer.
+const alternate = (a, b) =>
+  Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]])
+    .flat()
+    .filter(Boolean);
+
+// Picks `need` questions, unseen ones first, each with its choices shuffled. Half come from the
+// bank and half from the chapters, so well-known stories stay in the mix with less-known ones.
 export function dealQuestions(scopeId, need, seen = [], topic = "any") {
   const pool = questionsIn(scopeId, topic);
-  const fresh = shuffle(pool.filter((q) => !seen.includes(q.id)));
-  const reuse = shuffle(pool.filter((q) => seen.includes(q.id)));
-  return [...fresh, ...reuse].slice(0, need).map((q) => {
+  const had = new Set(seen);
+  const fresh = shuffle(pool.filter((q) => !had.has(q.id)));
+  const mixed = alternate(
+    fresh.filter((q) => !q.from),
+    fresh.filter((q) => q.from),
+  );
+  const reuse = shuffle(pool.filter((q) => had.has(q.id)));
+  return shuffle([...mixed, ...reuse].slice(0, need)).map((q) => {
     const order = shuffle(q.choices.map((_, i) => i));
     return { ...q, choices: order.map((i) => q.choices[i]), a: order.indexOf(q.a) };
   });
@@ -542,6 +554,18 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     if (!TOPICS.some(([id]) => id === setup.topic)) setup.topic = "any";
     renderSetup();
     if (!dlg.open) dlg.showModal();
+    // The chapter questions arrive a moment later; show the new count if a game hasn't started.
+    loadGameQuestions().then(() => {
+      const count = dlg.querySelector("#gAvail");
+      if (dlg.open && count) count.textContent = availText();
+    });
+  }
+
+  // How many questions there are for the choices made so far.
+  function availText() {
+    const n = questionsIn(setup.scope, setup.topic).length;
+    if (!n) return "No questions of this kind in this part yet. Try the Whole Bible or Any kind.";
+    return `${n.toLocaleString()} question${n === 1 ? "" : "s"} here.${n < 30 ? " More are being added." : ""}`;
   }
 
   // A row of choices to tap.
@@ -596,7 +620,6 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     const s = saved();
     const together = setup.mode === "group";
     const known = s.players.filter((n) => !setup.players.includes(n));
-    const avail = questionsIn(setup.scope, setup.topic).length;
     const board = Object.entries(s.board)
       .map(([name, b]) => ({ name, stars: 0, ...b }))
       .sort((a, b) => b.right - a.right || b.best - a.best)
@@ -623,7 +646,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
           "data-scope",
         )}</div></section>
         <section class="g-sec"><h3>What kind of questions?</h3><div class="g-chips g-topics">${chips(TOPICS, setup.topic, "data-topic")}</div>
-          <p class="muted small-print" id="gAvail">${avail ? `${avail} question${avail === 1 ? "" : "s"} here.${avail < 30 ? " More are being added." : ""}` : "No questions of this kind in this part yet. Try the Whole Bible or Any kind."}</p></section>
+          <p class="muted small-print" id="gAvail">${availText()}</p></section>
         <section class="g-sec"><h3>${together ? "Questions for each player" : "How many questions?"}</h3><div class="g-chips">${chips(
           (together ? [3, 5, 10] : [5, 10, 15, 20]).map((n) => [n, String(n)]),
           setup.count,
@@ -756,7 +779,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
         err.textContent = "Add at least two players or teams, or choose Quiz myself.";
         return;
       }
-      if (!avail) {
+      if (!questionsIn(setup.scope, setup.topic).length) {
         err.textContent = "There are no questions of that kind in this part of the Bible yet. Pick another.";
         return;
       }
@@ -816,7 +839,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
           <span class="g-speed" title="Answer quickly for more stars">${starRow(3)}</span></div>
         ${setup.timer ? `<div class="g-timer" aria-hidden="true"><i></i></div>` : ""}
         ${golden ? `<p class="g-golden-tag">✨ Golden question: double stars!</p>` : ""}
-        <div class="g-card${golden ? " is-golden" : ""}"><span class="g-topic" aria-hidden="true">${topicIcon}</span><p class="g-q">${esc(q.q)}</p></div>
+        <div class="g-card${golden ? " is-golden" : ""}"><span class="g-topic" aria-hidden="true">${topicIcon}</span>${q.from ? `<small class="g-from">${q.from}</small>` : ""}<p class="g-q">${esc(q.q)}</p></div>
         <div class="g-helps" role="group" aria-label="Helpers, one of each per game">
           <button type="button" class="g-help" data-help="fifty" ${who.fifty ? "" : "disabled"}>✂️ 50:50<small>${who.fifty ? "Take away two" : "Used"}</small></button>
           <button type="button" class="g-help" data-help="hint" ${who.hint ? "" : "disabled"}>${miniBuddy("sitting")} Ask Pip<small>${who.hint ? "Where to look" : "Used"}</small></button>
@@ -862,7 +885,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
               ),
             ].join(" or ");
             // When the question already names the chapter, Pip gives the answer's first letter instead.
-            const named = q.refs.some((r) => q.q.includes(BOOK_NAME[r.split(".")[0]]));
+            const named = q.from || q.refs.some((r) => q.q.includes(BOOK_NAME[r.split(".")[0]]));
             const first = String(q.choices[q.a]).replace(/^[^A-Za-z0-9]+/, "")[0] || "";
             dlg.querySelector(".g-why").innerHTML =
               `<strong>Pip says:</strong> <span>${named ? `The answer starts with "${esc(first.toUpperCase())}".` : `Think about ${esc(where)}.`}</span>`;

@@ -8,6 +8,7 @@ export default {
     ["What does God tell the people to learn?", "To do good", "To sail", "To fight", "To sing louder", "17"],
     ["Whom should the people defend?", "The orphan and the widow", "The rich", "The proud", "The king of Egypt", "17"],
     ["What will Zion be redeemed with?", "Justice", "Gold", "War", "Horses", "27"],
+    ["Which line best sums up Isaiah 1?", "God's people have turned away, but their sins can be white as snow", "Drunken leaders are warned, and God lays a cornerstone", "A song of trust: God keeps the steady mind in peace", "Ariel is surrounded, and people honor God only with lips", "1-31"],
   ],
   2: [
     "y-isa2",
@@ -17,6 +18,7 @@ export default {
     ["In what does Isaiah ask Jacob to walk?", "The light of the LORD", "The dark", "The river", "The king's road", "5"],
     ["Who alone will be lifted up on that day?", "The LORD", "The proud", "The rich", "The king", "11, 17"],
     ["Where will people throw their idols?", "To the moles and bats", "To the lions", "Into a palace", "To the kings", "20"],
+    ["Which line best sums up Isaiah 2?", "Nations stream to God's mountain and give up war", "Good news for the poor and freedom for captives", "The servant suffers for the sins of others", "Those who do right will see the King in His beauty", "1-22"],
   ],
   3: [
     ["What will the Lord take away from Jerusalem?", "Bread and water", "Its hills", "The sun", "Its name", "1"],
@@ -25,6 +27,7 @@ export default {
     ["Whose goods were in the leaders' houses?", "The poor people's", "The king of Egypt's", "The angels'", "Isaiah's", "14"],
     ["How did the daughters of Zion walk?", "Proudly", "Sadly", "Slowly in prayer", "With heavy loads", "16"],
     ["What would come in place of sweet perfume?", "A bad smell", "Flowers", "Honey", "Fresh air", "24"],
+    ["Which line best sums up Isaiah 3?", "God takes away Judah's leaders and its proud finery", "Heaven is God's throne, and He comforts like a mother", "God lives with the humble, but idols cannot save", "A message to the land beyond the rivers of Cush", "1-26"],
   ],
   4: [
     ["What will be beautiful on that day?", "The Branch of the LORD", "A new crown", "The desert", "A gold gate", "2"],
@@ -33,6 +36,7 @@ export default {
     ["What will be over Mount Zion by day?", "A cloud", "A net", "A flag", "Snow", "5"],
     ["What will be over Mount Zion at night?", "A flaming fire", "A dark cloud", "Rain", "Silence", "5"],
     ["What will there be a shelter from?", "Heat, storm and rain", "Songs", "Lions", "Kings", "6"],
+    ["Which line best sums up Isaiah 4?", "A cloud and fire will shelter Zion", "Proud Babylon will sit in the dust", "Hezekiah is given fifteen more years", "King Ahaz is offered a sign, Immanuel", "1-6"],
   ],
   5: [
     ["What is Isaiah's song about?", "A vineyard", "A ship", "A battle", "A wedding", "1"],
@@ -41,6 +45,7 @@ export default {
     ["What did God look for in His people?", "Justice", "Gold", "Horses", "Songs", "7"],
     ["What do some people call evil?", "Good", "Bad", "Old", "New", "20"],
     ["What do some people put in place of light?", "Darkness", "A lamp", "Gold", "Water", "20"],
+    ["Which line best sums up Isaiah 5?", "The song of a vineyard that gave bad grapes", "Isaiah walks barefoot as a sign about Egypt", "A watchman reports that Babylon has fallen", "A child is born who will rule with peace", "1-30"],
   ],
   6: [
     "y-isa6", "x-isa6",
@@ -50,6 +55,7 @@ export default {
     ["What did Isaiah say about his lips?", "They were unclean", "They were dry", "They were wise", "They were closed", "5"],
     ["What happened when the coal touched Isaiah's lips?", "His sin was taken away", "He became silent", "He fell asleep", "He became king", "7"],
     ["What did the Lord ask?", "Whom shall I send?", "Where is Uzziah?", "Who built this?", "What is your name?", "8"],
+    ["Which line best sums up Isaiah 6?", "Isaiah sees the Lord on a throne and says, Send me", "God cannot forget Zion: her name is on His palms", "Arise and shine: nations will come to your light", "Assyria's officer shouts threats at Jerusalem's wall", "1-13"],
   ],
   7: [
     "x-isa7",
@@ -59,6 +65,7 @@ export default {
     ["What did Isaiah tell Ahaz?", "Be calm and do not fear", "Run away", "Fight at once", "Build a ship", "4"],
     ["What did the LORD tell Ahaz to ask for?", "A sign", "Gold", "An army", "A crown", "11"],
     ["What did Ahaz say about a sign?", "I will not ask", "Give me two", "Make it rain", "Show it at night", "12"],
+    ["Which line best sums up Isaiah 7?", "King Ahaz is offered a sign, Immanuel", "A cloud and fire will shelter Zion", "Visitors from Babylon see Hezekiah's treasures", "A message about Tyre, the rich trading city", "1-25"],
   ],
   8: [
     ["What was Isaiah told to write on?", "A large tablet", "A wall", "A leaf", "A coin", "1"],
@@ -67,6 +74,7 @@ export default {
     ["Whom should the people honor as holy?", "The LORD of hosts", "The king", "Egypt", "Isaiah", "13"],
     ["What did Isaiah say he would do?", "Wait for the LORD", "Leave the land", "Fight Assyria", "Hide the scroll", "17"],
     ["Where should the people look for guidance?", "To God's teaching", "To mediums", "To the stars", "To the dead", "19-20"],
+    ["Which line best sums up Isaiah 8?", "Assyria will come like a flood", "God's judgment on Edom", "Proud Babylon will sit in the dust", "Horses and chariots from Egypt cannot save", "1-22"],
   ],
   9: [
     "pro3", "x-isa9",
@@ -76,6 +84,7 @@ export default {
     ["Of what will there be no end?", "His government and peace", "The rain", "The night", "The war", "7"],
     ["On whose throne will the promised child rule?", "David's", "Pharaoh's", "Saul's", "Ahaz's", "7"],
     ["What will make the promised child's kingdom happen?", "The zeal of the LORD", "A great army", "The kings", "Gold", "7"],
+    ["Which line best sums up Isaiah 9?", "A child is born who will rule with peace", "Good news comes to Zion: Your God reigns", "Do not run to Egypt: rest and trust in God", "The song of a vineyard that gave bad grapes", "1-21"],
   ],
   10: [
     ["Who is warned at the start?", "Those who make unfair laws", "Farmers", "Children", "Shepherds", "1"],
@@ -84,6 +93,7 @@ export default {
     ["What did the king of Assyria think?", "He did it by his own strength", "God helped him", "He was weak", "He was sorry", "13"],
     ["Does an axe boast over the one who uses it?", "It should not", "Yes, always", "Only at night", "Only in war", "15"],
     ["What will return to the mighty God?", "A remnant", "The whole earth", "The army of Egypt", "A lost ship", "21"],
+    ["Which line best sums up Isaiah 10?", "Assyria is God's rod but will be punished for pride", "The fast God wants: free the oppressed and feed the hungry", "The servant listens to God and does not hide from shame", "Drunken leaders are warned, and God lays a cornerstone", "1-34"],
   ],
   11: [
     "x-isa11",
@@ -93,6 +103,7 @@ export default {
     ["Which animal will live with the lamb?", "The wolf", "The camel", "The eagle", "The ox", "6"],
     ["Who will lead the animals?", "A little child", "A great king", "A shepherd from Egypt", "An angel", "6"],
     ["With what will the earth be full?", "The knowledge of the LORD", "Gold", "Snow", "Silence", "9"],
+    ["Which line best sums up Isaiah 11?", "A shoot from Jesse will rule, and wolf and lamb live together", "Hezekiah spreads a letter before God, and the city is saved", "One comes from Edom in red, and Isaiah recalls God's kindness", "The servant listens to God and does not hide from shame", "1-16"],
   ],
   12: [
     ["What do the people do in this chapter?", "Give thanks and praise God", "Go to war", "Build a wall", "Count sheep", "1"],
@@ -101,6 +112,7 @@ export default {
     ["From what will the people draw water?", "The wells of salvation", "The Nile", "A broken jar", "The sea", "3"],
     ["What will the people make known?", "God's deeds", "Their gold", "Their names", "Their secrets", "4"],
     ["Who is great among the people of Zion?", "The Holy One of Israel", "The prophet", "The army", "The merchant", "6"],
+    ["Which line best sums up Isaiah 12?", "A short song of thanks: God is my salvation", "Moab's pride brings an end to its vineyards", "Come, everyone who is thirsty, without money", "The deserted woman will have many children", "1-6"],
   ],
   13: [
     ["About which city is the message in Isaiah 13?", "Babylon", "Jerusalem", "Nineveh", "Tyre", "1"],
@@ -109,6 +121,7 @@ export default {
     ["What will grow dark?", "The sun, moon and stars", "The river", "The city lamps", "The temple", "10"],
     ["Whom did God stir up against Babylon?", "The Medes", "The Greeks", "The Romans", "The Edomites", "17"],
     ["What will live in Babylon's ruins?", "Wild animals", "Kings", "Shepherds", "Merchants", "20-21"],
+    ["Which line best sums up Isaiah 13?", "A message against Babylon and the day of the LORD", "Foreigners are welcome in God's house of prayer", "Good news for the poor and freedom for captives", "Assyria's officer shouts threats at Jerusalem's wall", "1-22"],
   ],
   14: [
     ["Whom will the LORD choose again?", "Israel", "Babylon", "Assyria", "Moab", "1"],
@@ -117,6 +130,7 @@ export default {
     ["What had the proud king said in his heart?", "I will go up to heaven", "I will serve God", "I will rest", "I will help the poor", "13"],
     ["Where was the proud king brought down?", "To Sheol, the pit", "To Egypt", "To the sea", "To a garden", "15"],
     ["Who founded Zion?", "The LORD", "Babylon", "Isaiah", "Ahaz", "32"],
+    ["Which line best sums up Isaiah 14?", "A song about the fall of Babylon's proud king", "Look to Abraham: God's salvation lasts forever", "The desert blooms and the lame leap like deer", "Horses and chariots from Egypt cannot save", "1-32"],
   ],
   15: [
     ["About which country is the message in Isaiah 15?", "Moab", "Egypt", "Tyre", "Greece", "1"],
@@ -125,6 +139,7 @@ export default {
     ["How does Isaiah feel for Moab?", "His heart cries out", "He is glad", "He does not care", "He laughs", "5"],
     ["What had dried up?", "The waters of Nimrim", "The sea", "The Nile", "The well of Jacob", "6"],
     ["How far does the cry go?", "All around Moab's border", "To one house", "To Rome", "Nowhere", "8"],
+    ["Which line best sums up Isaiah 15?", "Weeping over the ruin of Moab", "Assyria will come like a flood", "God chooses Cyrus to set His people free", "A cloud and fire will shelter Zion", "1-9"],
   ],
   16: [
     ["What was Moab told to send?", "Lambs", "Gold", "Ships", "Books", "1"],
@@ -133,6 +148,7 @@ export default {
     ["What was Moab known for?", "Pride", "Kindness", "Wisdom", "Songs", "6"],
     ["For what does Isaiah weep?", "The vines of Sibmah", "The ships of Tyre", "The gates of Zion", "The horses of Egypt", "9"],
     ["What is gone from the fields?", "Gladness and joy", "Stones", "Birds", "Weeds", "10"],
+    ["Which line best sums up Isaiah 16?", "Moab's pride brings an end to its vineyards", "A short song of thanks: God is my salvation", "A message against Babylon and the day of the LORD", "A man burns half a log and worships the other half", "1-14"],
   ],
   17: [
     ["About which city is the message in Isaiah 17?", "Damascus", "Bethlehem", "Babylon", "Rome", "1"],
@@ -141,6 +157,7 @@ export default {
     ["What will people not look to?", "The altars their hands made", "The hills", "The Holy One", "The sun", "8"],
     ["What had the people forgotten?", "The God of their salvation", "How to plant", "Their names", "Their songs", "10"],
     ["What do the nations roar like?", "Many waters", "Lions in a cage", "Bells", "One small brook", "12"],
+    ["Which line best sums up Isaiah 17?", "A message about Damascus, soon a heap of ruins", "Isaiah sees the Lord on a throne and says, Send me", "A good king will rule, and the Spirit will bring peace", "Foreigners are welcome in God's house of prayer", "1-14"],
   ],
   18: [
     ["What land lies beyond the rivers in this message?", "Cush, or Ethiopia", "Greece", "Persia", "Moab", "1"],
@@ -149,6 +166,7 @@ export default {
     ["What should people do when a trumpet is blown?", "Listen", "Sleep", "Run away", "Sing", "3"],
     ["What does God say He will do from His place?", "Look on quietly", "Shout", "Leave", "Sleep", "4"],
     ["What will this people bring to the LORD?", "A gift", "A complaint", "An army", "A question", "7"],
+    ["Which line best sums up Isaiah 18?", "A message to the land beyond the rivers of Cush", "Assyria is God's rod but will be punished for pride", "A song about the fall of Babylon's proud king", "The servant suffers for the sins of others", "1-7"],
   ],
   19: [
     ["About which country is the message in Isaiah 19?", "Egypt", "Edom", "Assyria", "Tyre", "1"],
@@ -157,6 +175,7 @@ export default {
     ["Who will be sad when the river dries up?", "The fishermen", "The shepherds", "The singers", "The builders of Rome", "8"],
     ["What will be in the middle of Egypt?", "An altar to the LORD", "A new pyramid", "A lion", "A golden calf", "19"],
     ["What does the LORD call Egypt at the end?", "My people", "My enemy", "A lost land", "A stranger", "25"],
+    ["Which line best sums up Isaiah 19?", "Egypt will be troubled but will come to know the LORD", "God's gentle servant brings justice to the nations", "Jerusalem feasts when it should weep, and Shebna is replaced", "A song of trust: God keeps the steady mind in peace", "1-25"],
   ],
   20: [
     ["What did Isaiah take off as a sign?", "His outer clothes and sandals", "His ring", "His crown", "His beard", "2"],
@@ -165,6 +184,7 @@ export default {
     ["Who would lead away Egypt's people?", "The king of Assyria", "The king of Judah", "The queen of Sheba", "Cyrus", "4"],
     ["How would those who trusted Egypt feel?", "Ashamed", "Proud", "Rich", "Safe", "5"],
     ["Which city did the Assyrian commander take?", "Ashdod", "Jerusalem", "Damascus", "Rome", "1"],
+    ["Which line best sums up Isaiah 20?", "Isaiah walks barefoot as a sign about Egypt", "God will make new heavens and a new earth", "God is with Israel through water and fire", "Come, everyone who is thirsty, without money", "1-6"],
   ],
   21: [
     ["What is this message like, coming from the desert?", "A windstorm", "A soft rain", "A bird", "A river", "1"],
@@ -173,6 +193,7 @@ export default {
     ["What news did the rider bring?", "Babylon has fallen", "The king is born", "The rain has come", "The war is won by Egypt", "9"],
     ["What was the watchman asked?", "What is left of the night?", "Where is the king?", "Who are you?", "What time is dinner?", "11"],
     ["What did the watchman say was coming?", "Morning, and also night", "A ship", "Winter", "A feast", "12"],
+    ["Which line best sums up Isaiah 21?", "A watchman reports that Babylon has fallen", "Zion gets a new name, like a bride", "A message about Damascus, soon a heap of ruins", "Idols must be carried, but God carries His people", "1-17"],
   ],
   22: [
     ["What valley is this message about?", "The valley of vision", "The valley of salt", "The valley of kings", "The valley of palms", "1"],
@@ -181,6 +202,7 @@ export default {
     ["Which steward would lose his place?", "Shebna", "Eliakim", "Hilkiah", "Asaph", "15, 19"],
     ["Who would take the steward's place?", "Eliakim", "Shebna", "Isaiah", "Ahaz", "20-21"],
     ["What would be put on Eliakim's shoulder?", "The key of David's house", "A yoke", "A lamb", "A sword", "22"],
+    ["Which line best sums up Isaiah 22?", "Jerusalem feasts when it should weep, and Shebna is replaced", "A shoot from Jesse will rule, and wolf and lamb live together", "One comes from Edom in red, and Isaiah recalls God's kindness", "The fast God wants: free the oppressed and feed the hungry", "1-25"],
   ],
   23: [
     ["About which city is the message in Isaiah 23?", "Tyre", "Jericho", "Samaria", "Rome", "1"],
@@ -189,6 +211,7 @@ export default {
     ["Who planned the fall of Tyre?", "The LORD of hosts", "Egypt", "Isaiah", "The sea", "9"],
     ["How many years will Tyre be forgotten?", "Seventy", "Seven", "Forty", "Twelve", "15"],
     ["To whom will Tyre's profits be set apart?", "The LORD", "The king of Egypt", "Pirates", "Babylon", "18"],
+    ["Which line best sums up Isaiah 23?", "A message about Tyre, the rich trading city", "God takes away Judah's leaders and its proud finery", "Look to Abraham: God's salvation lasts forever", "God cannot forget Zion: her name is on His palms", "1-18"],
   ],
   24: [
     ["What does the LORD do to the earth here?", "Lays it waste", "Paints it", "Makes it larger", "Plants gardens", "1"],
@@ -197,6 +220,7 @@ export default {
     ["What is the city like?", "Broken and shut up", "Full of music", "Newly built", "Covered in gold", "10"],
     ["What do some people do from the west?", "Shout for joy to the LORD", "Go to war", "Hide", "Sell grain", "14"],
     ["Where will the LORD reign?", "On Mount Zion", "In Egypt", "On the sea", "In Babylon", "23"],
+    ["Which line best sums up Isaiah 24?", "The whole earth is laid waste", "Weeping over the ruin of Moab", "Hezekiah is given fifteen more years", "God's judgment on Edom", "1-23"],
   ],
   25: [
     ["Why does Isaiah praise God?", "He has done wonderful things", "He gave gold", "He built a ship", "He sent snow", "1"],
@@ -205,6 +229,7 @@ export default {
     ["What will God swallow up forever?", "Death", "The sea", "The hills", "Bread", "8"],
     ["What will God wipe away?", "Tears", "Songs", "Names", "Roads", "8"],
     ["What will the people say on that day?", "This is our God; we have waited for Him", "Where is our king?", "We are strong", "Let us go home", "9"],
+    ["Which line best sums up Isaiah 25?", "God will make a feast and swallow up death forever", "Those who do right will see the King in His beauty", "Heaven is God's throne, and He comforts like a mother", "A message to the land beyond the rivers of Cush", "1-12"],
   ],
   26: [
     "y-isa26",
@@ -214,6 +239,7 @@ export default {
     ["What is the path of the righteous like?", "Smooth, or level", "Full of holes", "Very dark", "Very steep", "7"],
     ["When does Isaiah long for God?", "In the night", "Only at feasts", "Never", "Only in summer", "9"],
     ["What will the dead do?", "Rise and shout for joy", "Build walls", "Stay unknown", "Fight", "19"],
+    ["Which line best sums up Isaiah 26?", "A song of trust: God keeps the steady mind in peace", "God's gentle servant brings justice to the nations", "Good news comes to Zion: Your God reigns", "God takes away Judah's leaders and its proud finery", "1-21"],
   ],
   27: [
     ["What sea creature will the LORD punish?", "Leviathan", "A whale", "A crab", "A shark", "1"],
@@ -222,6 +248,7 @@ export default {
     ["How will God gather Israel?", "One by one", "All in a net", "By ship", "At night", "12"],
     ["What will be blown?", "A great trumpet", "A small flute", "A horn of oil", "Dust", "13"],
     ["Where will the people worship the LORD?", "On the holy mountain at Jerusalem", "In Assyria", "By the Nile", "In a cave", "13"],
+    ["Which line best sums up Isaiah 27?", "God tends His vineyard and gathers His people one by one", "God lives with the humble, but idols cannot save", "A message about Damascus, soon a heap of ruins", "God refines stubborn Israel and calls them out of Babylon", "1-13"],
   ],
   28: [
     ["What will the LORD be to those who are left?", "A beautiful crown", "A heavy chain", "A storm", "A closed door", "5"],
@@ -230,6 +257,7 @@ export default {
     ["What does God lay in Zion?", "A tested cornerstone", "A trap", "A gold floor", "A tree", "16"],
     ["What will God use as a measuring line?", "Justice", "A rope of gold", "A river", "A sword", "17"],
     ["Who teaches the farmer how to work?", "God", "The king", "His neighbor", "The ox", "26, 29"],
+    ["Which line best sums up Isaiah 28?", "Drunken leaders are warned, and God lays a cornerstone", "Isaiah sees the Lord on a throne and says, Send me", "The servant listens to God and does not hide from shame", "The desert blooms and the lame leap like deer", "1-29"],
   ],
   29: [
     ["What name is Jerusalem given here?", "Ariel", "Samaria", "Tarshish", "Eden", "1"],
@@ -238,6 +266,7 @@ export default {
     ["What does the clay say to the potter, in Isaiah's picture?", "You did not make me", "Thank you", "Make me larger", "I am finished", "16"],
     ["What will the deaf do on that day?", "Hear the words of a book", "Run", "Build", "Sing in Egypt", "18"],
     ["Who will rejoice in the Holy One?", "The needy", "The proud", "The scoffer", "The cruel", "19"],
+    ["Which line best sums up Isaiah 29?", "Ariel is surrounded, and people honor God only with lips", "A shoot from Jesse will rule, and wolf and lamb live together", "Comfort My people: those who wait on God get new strength", "Nations stream to God's mountain and give up war", "1-24"],
   ],
   30: [
     ["To which country did the people go for help?", "Egypt", "Assyria", "Tyre", "Greece", "2"],
@@ -246,6 +275,7 @@ export default {
     ["In what would the people be saved and strong?", "Returning, rest, quietness and trust", "Fast horses", "High walls", "Much gold", "15"],
     ["Why does the LORD wait?", "To be gracious to you", "To test His strength", "To rest", "To hide", "18"],
     ["What will a voice behind you say?", "This is the way; walk in it", "Go back", "Run faster", "Be silent", "21"],
+    ["Which line best sums up Isaiah 30?", "Do not run to Egypt: rest and trust in God", "A watchman reports that Babylon has fallen", "Moab's pride brings an end to its vineyards", "A child is born who will rule with peace", "1-33"],
   ],
   31: [
     ["Who is warned at the start?", "Those who go to Egypt for help", "Those who pray", "Those who farm", "Those who sing", "1"],
@@ -254,6 +284,7 @@ export default {
     ["Like what will God protect Jerusalem?", "Birds flying over", "A closed gate", "A wall of iron", "A deep river", "5"],
     ["What does God ask Israel to do?", "Return to Him", "Run away", "Buy horses", "Build ships", "6"],
     ["Which nation will fall, but not by man's sword?", "Assyria", "Judah", "Moab", "Edom", "8"],
+    ["Which line best sums up Isaiah 31?", "Horses and chariots from Egypt cannot save", "A message about Tyre, the rich trading city", "The song of a vineyard that gave bad grapes", "God will make a feast and swallow up death forever", "1-9"],
   ],
   32: [
     ["How will the king reign?", "In righteousness", "In secret", "In anger", "From Egypt", "1"],
@@ -262,6 +293,7 @@ export default {
     ["Whom does Isaiah call to listen?", "The women at ease", "The soldiers", "The kings of Tyre", "The fishermen", "9"],
     ["What will be poured out from on high?", "The Spirit", "Gold", "Fire only", "Honey", "15"],
     ["What will the work of righteousness be?", "Peace", "War", "Hunger", "Noise", "17"],
+    ["Which line best sums up Isaiah 32?", "A good king will rule, and the Spirit will bring peace", "Oh, that You would tear open the heavens and come down", "Drunken leaders are warned, and God lays a cornerstone", "Assyria is God's rod but will be punished for pride", "1-20"],
   ],
   33: [
     ["What will happen to the destroyer when he stops?", "He will be destroyed", "He will be thanked", "He will be king", "He will rest", "1"],
@@ -270,6 +302,7 @@ export default {
     ["Who can live safely on high?", "One who does right and speaks truth", "One who is rich", "One who is strong", "One who is loud", "15-16"],
     ["What will the eyes see?", "The King in His beauty", "A dark cloud", "An empty city", "A lion", "17"],
     ["What is the LORD to His people?", "Judge, lawgiver and king", "A stranger", "A merchant", "A soldier of Egypt", "22"],
+    ["Which line best sums up Isaiah 33?", "Those who do right will see the King in His beauty", "A message against Babylon and the day of the LORD", "Isaiah walks barefoot as a sign about Egypt", "God will make a feast and swallow up death forever", "1-24"],
   ],
   34: [
     ["Who is told to come near and hear?", "The nations", "Only Judah", "The birds", "The angels", "1"],
@@ -278,6 +311,7 @@ export default {
     ["What will grow in Edom's palaces?", "Thorns", "Grapes", "Lilies", "Wheat", "13"],
     ["Which birds will gather in Edom?", "Kites, or hawks", "Doves", "Robins", "Geese", "15"],
     ["Where should people read these things?", "In the book of the LORD", "On a wall", "In the stars", "In a letter from Egypt", "16"],
+    ["Which line best sums up Isaiah 34?", "God's judgment on Edom", "Do not fear, for I am with you", "King Ahaz is offered a sign, Immanuel", "Zion gets a new name, like a bride", "1-17"],
   ],
   35: [
     "y-isa35",
@@ -287,6 +321,7 @@ export default {
     ["What will break out in the wilderness?", "Waters", "War", "Fire", "Wind", "6"],
     ["What will the road be called?", "The Way of Holiness", "The King's Highway", "The Road to Egypt", "The Long Way", "8"],
     ["What will run away?", "Sorrow and sighing", "Joy", "The deer", "The rain", "10"],
+    ["Which line best sums up Isaiah 35?", "The desert blooms and the lame leap like deer", "A song about the fall of Babylon's proud king", "Do not run to Egypt: rest and trust in God", "God chooses Cyrus to set His people free", "1-10"],
   ],
   36: [
     ["Which king attacked Judah's cities?", "Sennacherib", "Cyrus", "Pharaoh", "Ben-hadad", "1"],
@@ -295,6 +330,7 @@ export default {
     ["What did the Assyrian officer call Egypt?", "A broken reed", "A strong tower", "A gold cup", "A bright star", "6"],
     ["In what language did the Assyrian officer shout to the people?", "The language of Judah", "Greek", "Latin", "Egyptian", "13"],
     ["How did the people answer the officer?", "They were silent", "They shouted", "They sang", "They threw stones", "21"],
+    ["Which line best sums up Isaiah 36?", "Assyria's officer shouts threats at Jerusalem's wall", "Isaiah sees the Lord on a throne and says, Send me", "A short song of thanks: God is my salvation", "Oh, that You would tear open the heavens and come down", "1-22"],
   ],
   37: [
     ["What did Hezekiah do when he heard the news?", "Tore his clothes and went to God's house", "Ran away", "Laughed", "Sent gold", "1"],
@@ -303,6 +339,7 @@ export default {
     ["What did Hezekiah ask that all kingdoms would know?", "That the LORD alone is God", "That he was rich", "That Assyria was strong", "That Egypt was near", "20"],
     ["Who went out and struck the enemy camp?", "The angel of the LORD", "Hezekiah", "Egypt's army", "Isaiah", "36"],
     ["Where did Sennacherib return?", "Nineveh", "Jerusalem", "Egypt", "Damascus", "37"],
+    ["Which line best sums up Isaiah 37?", "Hezekiah spreads a letter before God, and the city is saved", "Comfort My people: those who wait on God get new strength", "The fast God wants: free the oppressed and feed the hungry", "A shoot from Jesse will rule, and wolf and lamb live together", "1-38"],
   ],
   38: [
     ["What was wrong with Hezekiah?", "He was very sick", "He was lost", "He was poor", "He was blind", "1"],
@@ -311,6 +348,7 @@ export default {
     ["What sign did God give?", "The shadow went back ten steps", "A rainbow", "Fire on a hill", "A loud voice", "8"],
     ["What did Hezekiah write?", "A song about his sickness", "A law", "A letter to Assyria", "A map", "9"],
     ["What did God do with Hezekiah's sins?", "Put them behind His back", "Wrote them down", "Counted them", "Told them to all", "17"],
+    ["Which line best sums up Isaiah 38?", "Hezekiah is given fifteen more years", "The whole earth is laid waste", "God is with Israel through water and fire", "Weeping over the ruin of Moab", "1-22"],
   ],
   39: [
     ["Which king sent letters and a gift?", "The king of Babylon", "The king of Egypt", "The king of Moab", "The king of Tyre", "1"],
@@ -319,6 +357,7 @@ export default {
     ["Who asked Hezekiah about the visitors?", "Isaiah", "Shebna", "His son", "A priest", "3"],
     ["Where would the treasures be taken one day?", "Babylon", "Egypt", "Assyria", "Rome", "6"],
     ["What did Hezekiah say about God's word?", "It is good", "It is hard", "It is new", "It is not true", "8"],
+    ["Which line best sums up Isaiah 39?", "Visitors from Babylon see Hezekiah's treasures", "A man burns half a log and worships the other half", "God tends His vineyard and gathers His people one by one", "Sins cut people off, but a Redeemer will come", "1-8"],
   ],
   40: [
     "x-isa40", "x-isa40b",
@@ -328,6 +367,7 @@ export default {
     ["What are the nations like to God?", "A drop from a bucket", "A great sea", "A high wall", "A heavy stone", "15"],
     ["Who calls the stars by name?", "God", "The angels", "Isaiah", "The kings", "26"],
     ["What does God never become?", "Tired", "Kind", "Near", "Strong", "28"],
+    ["Which line best sums up Isaiah 40?", "Comfort My people: those who wait on God get new strength", "Ariel is surrounded, and people honor God only with lips", "A song of trust: God keeps the steady mind in peace", "One comes from Edom in red, and Isaiah recalls God's kindness", "1-31"],
   ],
   41: [
     "x-isa41",
@@ -337,6 +377,7 @@ export default {
     ["What will the poor and needy be looking for?", "Water", "Gold", "A road", "A king", "17"],
     ["What will God make in the wilderness?", "A pool of water", "A palace", "A wall", "A road of gold", "18"],
     ["What are the idols worth?", "Nothing", "Much gold", "A kingdom", "Seven talents", "24, 29"],
+    ["Which line best sums up Isaiah 41?", "Do not fear, for I am with you", "Hezekiah is given fifteen more years", "The whole earth is laid waste", "The song of a vineyard that gave bad grapes", "1-29"],
   ],
   42: [
     ["Whom does God speak of at the start?", "My servant", "My enemy", "My city", "My prophet's son", "1"],
@@ -345,6 +386,7 @@ export default {
     ["What will the servant be to the nations?", "A light", "A wall", "A shadow", "A storm", "6"],
     ["What does God not give to idols?", "His praise", "His name to children", "His rain", "His land", "8"],
     ["What kind of song should people sing?", "A new song", "An old song", "A sad song", "A short song", "10"],
+    ["Which line best sums up Isaiah 42?", "God's gentle servant brings justice to the nations", "God takes away Judah's leaders and its proud finery", "Jerusalem feasts when it should weep, and Shebna is replaced", "Visitors from Babylon see Hezekiah's treasures", "1-25"],
   ],
   43: [
     "y-isa43",
@@ -354,6 +396,7 @@ export default {
     ["What does God call the people?", "My witnesses", "My soldiers", "My strangers", "My builders", "10"],
     ["What will God make in the desert?", "A road and rivers", "A tower", "A market", "A garden wall", "19"],
     ["What does God say about sins?", "He will not remember them", "He counts them", "He writes them on a wall", "He forgets to look", "25"],
+    ["Which line best sums up Isaiah 43?", "God is with Israel through water and fire", "A child is born who will rule with peace", "A message about Tyre, the rich trading city", "A short song of thanks: God is my salvation", "1-28"],
   ],
   44: [
     ["What will God pour on the thirsty land?", "Water", "Sand", "Oil", "Milk", "3"],
@@ -362,6 +405,7 @@ export default {
     ["What does the man do with half of the wood?", "Burns it to cook and keep warm", "Builds a ship", "Sells it", "Buries it", "16-17"],
     ["What does the man make with the rest of the wood?", "A god", "A chair", "A door", "A bow", "17"],
     ["Whom does God call My shepherd?", "Cyrus", "Isaiah", "Jacob", "Pharaoh", "28"],
+    ["Which line best sums up Isaiah 44?", "A man burns half a log and worships the other half", "A message about Damascus, soon a heap of ruins", "Assyria is God's rod but will be punished for pride", "Good news for the poor and freedom for captives", "1-28"],
   ],
   45: [
     ["Whom did God call by name to open doors before?", "Cyrus", "Moses", "Solomon", "Ahaz", "1, 4"],
@@ -370,6 +414,7 @@ export default {
     ["Why did God form the earth?", "To be lived in", "To be empty", "To be hidden", "To be sold", "18"],
     ["What does God tell all the ends of the earth?", "Turn to Me and be saved", "Go home", "Bring gold", "Be silent", "22"],
     ["What will every knee do?", "Bow to God", "Break", "Run", "Rest", "23"],
+    ["Which line best sums up Isaiah 45?", "God chooses Cyrus to set His people free", "A watchman reports that Babylon has fallen", "Good news comes to Zion: Your God reigns", "Foreigners are welcome in God's house of prayer", "1-25"],
   ],
   46: [
     ["Who are Bel and Nebo?", "Idols of Babylon", "Kings of Judah", "Brothers of Isaiah", "Two rivers", "1"],
@@ -378,6 +423,7 @@ export default {
     ["How long will God carry His people?", "Even to old age", "Until they walk", "For a day", "Until noon", "4"],
     ["What can an idol do when someone cries to it?", "Nothing; it cannot answer", "Send rain", "Speak softly", "Walk", "7"],
     ["What does God declare from the beginning?", "The end", "A riddle", "A price", "A song", "10"],
+    ["Which line best sums up Isaiah 46?", "Idols must be carried, but God carries His people", "Nations stream to God's mountain and give up war", "A message against Babylon and the day of the LORD", "God tends His vineyard and gathers His people one by one", "1-13"],
   ],
   47: [
     ["Which city is told to sit in the dust?", "Babylon", "Jerusalem", "Tyre", "Bethlehem", "1"],
@@ -386,6 +432,7 @@ export default {
     ["In what did Babylon trust?", "Her wickedness", "The LORD", "Israel", "The poor", "10"],
     ["Who could not save Babylon?", "Those who study the stars", "The LORD", "A friend", "A shepherd", "13"],
     ["What are the star watchers like?", "Straw in a fire", "Strong trees", "Deep wells", "Gold", "14"],
+    ["Which line best sums up Isaiah 47?", "Proud Babylon will sit in the dust", "King Ahaz is offered a sign, Immanuel", "God will make new heavens and a new earth", "Weeping over the ruin of Moab", "1-15"],
   ],
   48: [
     ["What is Israel's neck like?", "Iron", "Wax", "Gold", "A reed", "4"],
@@ -394,6 +441,7 @@ export default {
     ["What would the people's peace have been like if they listened?", "A river", "A stone", "A cloud", "A shadow", "18"],
     ["From where are the people told to go out?", "Babylon", "Jerusalem", "Zion", "Bethlehem", "20"],
     ["For whom is there no peace?", "The wicked", "The poor", "The young", "The servant", "22"],
+    ["Which line best sums up Isaiah 48?", "God refines stubborn Israel and calls them out of Babylon", "God tends His vineyard and gathers His people one by one", "Ariel is surrounded, and people honor God only with lips", "The fast God wants: free the oppressed and feed the hungry", "1-22"],
   ],
   49: [
     ["When did the LORD call the servant?", "Before he was born", "When he was old", "After a war", "At a feast", "1"],
@@ -402,6 +450,7 @@ export default {
     ["What did Zion say?", "The LORD has forgotten me", "I am rich", "I am strong", "The king is here", "14"],
     ["Can a mother forget her baby?", "Even if she could, God will not forget", "Yes, and God will too", "Only at night", "Only in war", "15"],
     ["Where has God written Zion's name?", "On the palms of His hands", "On a wall", "On a stone", "In the sand", "16"],
+    ["Which line best sums up Isaiah 49?", "God cannot forget Zion: her name is on His palms", "Do not run to Egypt: rest and trust in God", "The song of a vineyard that gave bad grapes", "Assyria's officer shouts threats at Jerusalem's wall", "1-26"],
   ],
   50: [
     ["What does God say is not too short?", "His hand", "A day", "A rope", "The road", "2"],
@@ -410,6 +459,7 @@ export default {
     ["What did the servant do when he was struck?", "Did not hide his face", "Ran away", "Struck back", "Shouted", "6"],
     ["What was the servant's face set like?", "Flint", "Gold", "Water", "Clay", "7"],
     ["What should someone do who walks in darkness?", "Trust in the LORD's name", "Light his own fire", "Sit down", "Turn back", "10"],
+    ["Which line best sums up Isaiah 50?", "The servant listens to God and does not hide from shame", "A good king will rule, and the Spirit will bring peace", "Hezekiah spreads a letter before God, and the city is saved", "Idols must be carried, but God carries His people", "1-11"],
   ],
   51: [
     ["To whom should people look?", "Abraham and Sarah", "The king of Babylon", "The stars", "The sea", "2"],
@@ -418,6 +468,7 @@ export default {
     ["How long will God's salvation last?", "Forever", "A year", "A day", "Until winter", "6, 8"],
     ["Whom should people not fear?", "Mere humans who die", "God", "Their Maker", "The Holy One", "12"],
     ["What is Jerusalem told to do?", "Wake up and stand", "Sleep", "Hide", "Leave", "17"],
+    ["Which line best sums up Isaiah 51?", "Look to Abraham: God's salvation lasts forever", "Visitors from Babylon see Hezekiah's treasures", "Horses and chariots from Egypt cannot save", "A message to the land beyond the rivers of Cush", "1-23"],
   ],
   52: [
     ["What is Zion told to put on?", "Strength and beautiful clothes", "Sackcloth", "Armor", "A yoke", "1"],
@@ -426,6 +477,7 @@ export default {
     ["What does the messenger say to Zion?", "Your God reigns", "Your king is lost", "Run away", "Bring gold", "7"],
     ["How will the people leave?", "Not in a hurry", "In great fear", "By night", "By ship", "12"],
     ["What will God's servant be?", "Lifted up", "Forgotten", "Hidden forever", "Made rich", "13"],
+    ["Which line best sums up Isaiah 52?", "Good news comes to Zion: Your God reigns", "God lives with the humble, but idols cannot save", "God chooses Cyrus to set His people free", "The desert blooms and the lame leap like deer", "1-15"],
   ],
   53: [
     "pro5",
@@ -436,6 +488,7 @@ export default {
     ["What did the servant do when he was hurt?", "He did not open his mouth", "He shouted", "He ran", "He fought", "7"],
     ["What animal led to be killed was the servant like?", "A lamb", "A bull", "A dove", "A goat", "7"],
     ["With whom was the servant's grave?", "A rich man", "A king of Babylon", "His brothers", "A prophet", "9"],
+    ["Which line best sums up Isaiah 53?", "The servant suffers for the sins of others", "God is with Israel through water and fire", "Isaiah walks barefoot as a sign about Egypt", "Arise and shine: nations will come to your light", "1-12"],
   ],
   54: [
     ["What is the woman with no children told to do?", "Shout for joy", "Weep", "Leave", "Hide", "1"],
@@ -444,6 +497,7 @@ export default {
     ["Whose waters does God compare His promise to?", "Noah's", "Moses'", "Jonah's", "Jordan's", "9"],
     ["What may move, though God's love will not?", "The mountains", "The temple", "The stars", "The sea", "10"],
     ["Who will teach Zion's children?", "The LORD", "The king", "The merchants", "Babylon", "13"],
+    ["Which line best sums up Isaiah 54?", "The deserted woman will have many children", "Moab's pride brings an end to its vineyards", "Do not run to Egypt: rest and trust in God", "Look to Abraham: God's salvation lasts forever", "1-17"],
   ],
   55: [
     "x-isa55",
@@ -453,6 +507,7 @@ export default {
     ["How much higher are God's ways than ours?", "As the heavens are higher than the earth", "A little", "Not at all", "As a hill is higher than a road", "9"],
     ["What does God say His word is like?", "Rain and snow that water the earth", "A dry wind", "A stone", "A shadow", "10-11"],
     ["What will the trees of the field do?", "Clap their hands", "Fall down", "Turn to gold", "Walk away", "12"],
+    ["Which line best sums up Isaiah 55?", "Come, everyone who is thirsty, without money", "A song about the fall of Babylon's proud king", "Horses and chariots from Egypt cannot save", "A message to the land beyond the rivers of Cush", "1-13"],
   ],
   56: [
     ["What does God tell people to keep?", "Justice", "Gold", "Secrets", "Weapons", "1"],
@@ -461,6 +516,7 @@ export default {
     ["What will God's house be called?", "A house of prayer for all peoples", "A house of gold", "A house of war", "A house of kings", "7"],
     ["Whom does God gather?", "The outcasts of Israel", "Only the strong", "Only the rich", "The proud", "8"],
     ["What are the careless watchmen like?", "Dogs that cannot bark", "Brave lions", "Wise owls", "Fast horses", "10"],
+    ["Which line best sums up Isaiah 56?", "Foreigners are welcome in God's house of prayer", "Egypt will be troubled but will come to know the LORD", "Good news for the poor and freedom for captives", "A message about Damascus, soon a heap of ruins", "1-12"],
   ],
   57: [
     ["Who dies while no one thinks about it?", "The righteous", "The king", "The merchant", "The thief", "1"],
@@ -469,6 +525,7 @@ export default {
     ["With whom does the high and holy God live?", "The humble and sorry in heart", "Only the angels", "The proud", "The rich", "15"],
     ["What are the wicked like?", "The tossing sea", "A calm lake", "A strong tree", "A soft wind", "20"],
     ["What do the wicked not have?", "Peace", "Water", "Horses", "Words", "21"],
+    ["Which line best sums up Isaiah 57?", "God lives with the humble, but idols cannot save", "God's gentle servant brings justice to the nations", "A man burns half a log and worships the other half", "A short song of thanks: God is my salvation", "1-21"],
   ],
   58: [
     ["What was wrong with the people's fast?", "They quarreled and did as they pleased", "It was too short", "They ate bread", "They were too quiet", "3-4"],
@@ -477,6 +534,7 @@ export default {
     ["What will break out like the dawn?", "Your light", "A war", "A storm", "A fire", "8"],
     ["What will God's people be like?", "A watered garden", "A dry field", "A locked house", "A broken wall", "11"],
     ["What should people call the Sabbath?", "A delight", "A burden", "A waste", "A secret", "13"],
+    ["Which line best sums up Isaiah 58?", "The fast God wants: free the oppressed and feed the hungry", "Those who do right will see the King in His beauty", "Drunken leaders are warned, and God lays a cornerstone", "A shoot from Jesse will rule, and wolf and lamb live together", "1-14"],
   ],
   59: [
     ["What is not too short to save?", "The LORD's hand", "A rope", "A ladder", "A bridge", "1"],
@@ -485,6 +543,7 @@ export default {
     ["What does God put on like armor?", "Righteousness", "Iron", "Leather", "Gold", "17"],
     ["What is on God's head?", "A helmet of salvation", "A crown of thorns", "A turban", "Nothing", "17"],
     ["Who will come to Zion?", "A Redeemer", "A robber", "A merchant", "A stranger", "20"],
+    ["Which line best sums up Isaiah 59?", "Sins cut people off, but a Redeemer will come", "The deserted woman will have many children", "A song about the fall of Babylon's proud king", "Comfort My people: those who wait on God get new strength", "1-21"],
   ],
   60: [
     ["What is Zion told to do?", "Arise and shine", "Sleep", "Hide", "Weep", "1"],
@@ -493,6 +552,7 @@ export default {
     ["What will be open all the time?", "The city's gates", "The sea", "The king's box", "The prison", "11"],
     ["What will Zion's walls be called?", "Salvation", "Fear", "Stone", "Babylon", "18"],
     ["What will be Zion's everlasting light?", "The LORD", "The sun", "A lamp", "The moon", "19-20"],
+    ["Which line best sums up Isaiah 60?", "Arise and shine: nations will come to your light", "The desert blooms and the lame leap like deer", "The servant suffers for the sins of others", "Jerusalem feasts when it should weep, and Shebna is replaced", "1-22"],
   ],
   61: [
     "y-isa61",
@@ -502,6 +562,7 @@ export default {
     ["What will be given in place of ashes?", "A beautiful headdress, or garland", "More ashes", "A sword", "A scroll", "3"],
     ["What will God's people be called?", "Oaks of righteousness", "Stones of fire", "Kings of Egypt", "Birds of the air", "3"],
     ["What does the LORD love?", "Justice", "Robbery", "Noise", "Gold", "8"],
+    ["Which line best sums up Isaiah 61?", "Good news for the poor and freedom for captives", "Come, everyone who is thirsty, without money", "A message about Tyre, the rich trading city", "God cannot forget Zion: her name is on His palms", "1-11"],
   ],
   62: [
     ["For whose sake will the speaker not keep silent?", "Zion's", "Egypt's", "Babylon's", "Edom's", "1"],
@@ -510,6 +571,7 @@ export default {
     ["What will the land no longer be called?", "Forsaken", "Married", "Holy", "Happy", "4"],
     ["How does God rejoice over His people?", "As a groom over his bride", "As a king over gold", "As a soldier in war", "As a boy with a toy", "5"],
     ["What has God set on Jerusalem's walls?", "Watchmen", "Lamps", "Lions", "Flags", "6"],
+    ["Which line best sums up Isaiah 62?", "Zion gets a new name, like a bride", "Proud Babylon will sit in the dust", "Do not fear, for I am with you", "God's judgment on Edom", "1-12"],
   ],
   63: [
     ["From where does the one in red clothes come?", "Edom", "Egypt", "Zion", "Tyre", "1"],
@@ -518,6 +580,7 @@ export default {
     ["What did the people do to God's Holy Spirit?", "Grieved Him", "Thanked Him", "Paid Him", "Sang to Him", "10"],
     ["Who divided the waters before Israel?", "God", "Moses alone", "The wind only", "An army", "12"],
     ["What does Isaiah call the LORD in verse 16?", "Our Father", "Our stranger", "Our brother", "Our guest", "16"],
+    ["Which line best sums up Isaiah 63?", "One comes from Edom in red, and Isaiah recalls God's kindness", "Jerusalem feasts when it should weep, and Shebna is replaced", "Assyria's officer shouts threats at Jerusalem's wall", "A shoot from Jesse will rule, and wolf and lamb live together", "1-19"],
   ],
   64: [
     "z-ar47",
@@ -527,6 +590,7 @@ export default {
     ["What are our good deeds like?", "A dirty garment", "A new robe", "Gold", "A crown", "6"],
     ["What do we wither like?", "A leaf", "A stone", "A river", "A star", "6"],
     ["What does Isaiah ask God not to remember forever?", "Sin", "Zion", "His people", "The temple", "9"],
+    ["Which line best sums up Isaiah 64?", "Oh, that You would tear open the heavens and come down", "God refines stubborn Israel and calls them out of Babylon", "A good king will rule, and the Spirit will bring peace", "The servant listens to God and does not hide from shame", "1-12"],
   ],
   65: [
     ["What did God say to a nation that did not call on Him?", "Here I am", "Go away", "Who are you?", "Be silent", "1"],
@@ -535,6 +599,7 @@ export default {
     ["What will not be heard in Jerusalem?", "Weeping", "Singing", "Prayer", "Laughing", "19"],
     ["When will God answer His people?", "Before they call", "After a year", "Never", "Only at night", "24"],
     ["What will the lion eat?", "Straw, like the ox", "The lamb", "Fish", "Bread", "25"],
+    ["Which line best sums up Isaiah 65?", "God will make new heavens and a new earth", "A watchman reports that Babylon has fallen", "King Ahaz is offered a sign, Immanuel", "Foreigners are welcome in God's house of prayer", "1-25"],
   ],
   66: [
     ["What does God call heaven?", "My throne", "My door", "My garden", "My shadow", "1"],
@@ -543,5 +608,6 @@ export default {
     ["How will God comfort His people?", "As a mother comforts her child", "As a king gives gold", "As a judge speaks", "As rain falls", "13"],
     ["What will God declare among the nations?", "His glory", "A war", "A secret", "A price", "18-19"],
     ["Who will come to worship before the LORD?", "All people", "Only kings", "Only priests", "No one", "23"],
+    ["Which line best sums up Isaiah 66?", "Heaven is God's throne, and He comforts like a mother", "God takes away Judah's leaders and its proud finery", "Ariel is surrounded, and people honor God only with lips", "God will make a feast and swallow up death forever", "1-24"],
   ],
 };

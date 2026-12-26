@@ -9,6 +9,7 @@ export default {
     ["Who brought his brother Simon to Jesus?", "Andrew", "Philip", "James", "Nathanael", "40-42"],
     ["What new name did Jesus give Simon?", "Cephas, which means Peter", "Barnabas", "Israel", "Paul", "42"],
     ["Where did Jesus say He had seen Nathanael?", "Under a fig tree", "By the lake", "In the temple", "On a rooftop", "48"],
+    ["Which line best sums up John 1?", "The Word became flesh, and the first disciples follow", "Jesus teaches at the Feast of Booths, and people disagree", "Jesus talks with a Samaritan woman at a well", "Jesus promises the Helper, and sorrow turned to joy", "1-51"],
   ],
   2: [
     "jhn2a", "jhn2g", "z-hi18",
@@ -18,6 +19,7 @@ export default {
     ["What did the headwaiter say about the new wine?", "The good wine had been kept until last", "It tasted like water", "There was not enough", "It should be sold", "9-10"],
     ["Why did Jesus drive the sellers out of the temple?", "They had made His Father's house a place of business", "They were making too much noise", "They had come on the wrong day", "They would not share their food", "14-16"],
     ["Jesus said, \"Destroy this temple, and in three days I will raise it up.\" What temple did He mean?", "His body", "Solomon's temple", "A new temple in Galilee", "The synagogue", "19-21"],
+    ["Which line best sums up John 2?", "Jesus turns water into wine", "Jesus says He is the true vine", "Jesus is arrested and brought to Pilate", "Jesus says He is the light of the world", "1-25"],
   ],
   3: [
     "jhn3a",
@@ -28,6 +30,7 @@ export default {
     ["What did people love instead of the Light?", "Darkness", "Money", "Music", "Bread", "19"],
     ["What did John the Baptist say about himself and Jesus?", "He must increase, but I must decrease", "We are equal", "I must go before kings", "He must wait until I am done", "30"],
     ["John the Baptist said he was like whom at a wedding?", "The friend of the bridegroom", "The bride's father", "A guest who came late", "The cook", "29"],
+    ["Which line best sums up John 3?", "Jesus tells Nicodemus he must be born again", "Jesus prays for Himself and His followers", "Jesus is crucified and says, It is finished", "Jesus raises Lazarus from the dead", "1-36"],
   ],
   4: [
     "jhn4a", "jhn4h",
@@ -38,6 +41,7 @@ export default {
     ["What did the woman leave behind when she went back to the city?", "Her waterpot", "Her sandals", "Her cloak", "Her basket", "28"],
     ["What did Jesus say His food was?", "To do the will of the One who sent Him", "Bread and fish", "Honey from the wilderness", "The fruit of the vine", "34"],
     ["Whose son did Jesus heal without going to the house?", "A royal official's", "A fisherman's", "Jacob's", "A priest's", "46-50"],
+    ["Which line best sums up John 4?", "Jesus talks with a Samaritan woman at a well", "Jesus promises the Helper, and sorrow turned to joy", "Jesus is crucified and says, It is finished", "Jesus gives sight to a man born blind", "1-54"],
   ],
   5: [
     "jhn5a", "y-jhn5",
@@ -48,6 +52,7 @@ export default {
     ["Where did Jesus find the man again later?", "In the temple", "By the lake", "At his house", "In a boat", "14"],
     ["What did Jesus say the Scriptures do?", "Speak about Him", "Speak only about the past", "Tell the future of Rome", "List all the kings", "39"],
     ["Whose writings did Jesus say were about Him?", "Moses'", "Caesar's", "Herod's", "Nicodemus's", "46"],
+    ["Which line best sums up John 5?", "Jesus heals a man who was sick for thirty-eight years", "The Word became flesh, and the first disciples follow", "Mary Magdalene sees Jesus, and Thomas believes", "Jesus promises the Helper, and sorrow turned to joy", "1-47"],
   ],
   6: [
     "jhn6a", "x-jhn6",
@@ -58,6 +63,7 @@ export default {
     ["What did Jesus say when the disciples were frightened?", "It is I; do not be afraid", "Why did you leave?", "Row faster", "Go back to the shore", "20"],
     ["What had the people's ancestors eaten in the wilderness?", "Manna", "Barley loaves", "Figs", "Fish", "31"],
     ["When many left, what did Peter say?", "Lord, to whom shall we go?", "I will leave too", "I am going fishing", "Let us call them back", "66-68"],
+    ["Which line best sums up John 6?", "Jesus feeds five thousand and says He is the bread of life", "Jesus makes breakfast and asks if Peter loves Him", "Jesus promises the Helper, and sorrow turned to joy", "Mary anoints Jesus, and He enters Jerusalem", "1-71"],
   ],
   7: [
     ["Which feast was near in this chapter?", "The Feast of Booths", "Passover", "Purim", "The Feast of Weeks", "2"],
@@ -68,6 +74,7 @@ export default {
     ["What did Jesus mean by rivers of living water?", "The Spirit", "The Jordan River", "The rain", "The sea", "38-39"],
     ["Why did the officers come back without arresting Jesus?", "No one had ever spoken as He did", "They could not find Him", "The gates were closed", "They were afraid of the dark", "45-46"],
     ["Who spoke up to say Jesus should be heard first?", "Nicodemus", "Pilate", "Caiaphas", "Andrew", "50-51"],
+    ["Which line best sums up John 7?", "Jesus teaches at the Feast of Booths, and people disagree", "Jesus makes breakfast and asks if Peter loves Him", "Jesus tells Nicodemus he must be born again", "Jesus talks with a Samaritan woman at a well", "1-53"],
   ],
   8: [
     "jhn8a",
@@ -78,6 +85,7 @@ export default {
     ["What did Jesus say will make people free?", "The truth", "Money", "A strong army", "Hard work", "32"],
     ["Jesus said everyone who sins is what?", "A slave of sin", "A friend of kings", "A stranger to Moses", "A lost coin", "34"],
     ["\"Before Abraham was born, ___.\"", "I am", "the world was dark", "Moses wrote", "the temple stood", "58"],
+    ["Which line best sums up John 8?", "Jesus says He is the light of the world", "Mary anoints Jesus, and He enters Jerusalem", "Jesus is arrested and brought to Pilate", "Jesus raises Lazarus from the dead", "1-59"],
   ],
   9: [
     "jhn9a",
@@ -88,6 +96,7 @@ export default {
     ["What was the one thing the man said he knew?", "He had been blind, but now he could see", "Jesus came from Rome", "The pool was deep", "His parents were right", "25"],
     ["What did the leaders do with the man?", "They put him out", "They gave him a robe", "They made him a teacher", "They took him home", "34"],
     ["What did the man do when Jesus told him who He was?", "He believed and worshiped Him", "He ran away", "He asked for money", "He went back to the pool", "35-38"],
+    ["Which line best sums up John 9?", "Jesus gives sight to a man born blind", "Jesus turns water into wine", "Jesus says He is the way, the truth and the life", "Jesus talks with a Samaritan woman at a well", "1-41"],
   ],
   10: [
     "jhn10a",
@@ -99,6 +108,7 @@ export default {
     ["What did Jesus say about His sheep and His hand?", "No one will snatch them out of it", "It is too full", "It holds a staff of gold", "They come to it only at night", "28"],
     ["Where was Jesus walking when the leaders gathered around Him?", "In Solomon's portico", "In the garden", "On the city wall", "By the Jordan", "23"],
     ["What did Jesus call Himself, besides the good shepherd?", "The door of the sheep", "The staff", "The well", "The field", "7"],
+    ["Which line best sums up John 10?", "Jesus says He is the good shepherd", "Jesus washes His disciples' feet", "Jesus turns water into wine", "Jesus is arrested and brought to Pilate", "1-42"],
   ],
   11: [
     "pl23",
@@ -110,6 +120,7 @@ export default {
     ["What did Jesus tell Martha He is?", "The resurrection and the life", "The son of David", "The light of the city", "The bread of heaven", "25"],
     ["What did Jesus do when He saw the people weeping?", "He wept", "He sent them home", "He sang", "He left the village", "33-35"],
     ["What was still wrapped around Lazarus when he came out?", "Grave cloths", "A royal robe", "Fishing nets", "Palm branches", "44"],
+    ["Which line best sums up John 11?", "Jesus raises Lazarus from the dead", "Jesus says He is the true vine", "Jesus tells Nicodemus he must be born again", "Jesus turns water into wine", "1-57"],
   ],
   12: [
     "y-jhn12",
@@ -120,6 +131,7 @@ export default {
     ["What did Jesus ride into Jerusalem?", "A young donkey", "A white horse", "A camel", "A chariot", "14"],
     ["What must happen to a grain of wheat for it to bear much fruit?", "It must fall into the earth and die", "It must be kept safe in a jar", "It must be ground into flour", "It must be washed", "24"],
     ["Who asked Philip if they could see Jesus?", "Some Greeks", "Some Roman soldiers", "His mother", "Some shepherds", "20-21"],
+    ["Which line best sums up John 12?", "Mary anoints Jesus, and He enters Jerusalem", "Jesus is crucified and says, It is finished", "Jesus talks with a Samaritan woman at a well", "Jesus feeds five thousand and says He is the bread of life", "1-50"],
   ],
   13: [
     "jhn13a",
@@ -130,6 +142,7 @@ export default {
     ["What time was it when Judas went out?", "Night", "Noon", "Sunrise", "Midmorning", "30"],
     ["What new commandment did Jesus give?", "Love one another as He loved them", "Fast twice a week", "Tell no one about Him", "Build a new temple", "34"],
     ["What did Jesus say Peter would do before a rooster crowed?", "Deny Him three times", "Fall asleep", "Cut off a man's ear", "Leave the city", "38"],
+    ["Which line best sums up John 13?", "Jesus washes His disciples' feet", "Jesus says He is the good shepherd", "Jesus gives sight to a man born blind", "Jesus is arrested and brought to Pilate", "1-38"],
   ],
   14: [
     "jhn14a", "jhn14b",
@@ -140,6 +153,7 @@ export default {
     ["How did Jesus say people show they love Him?", "They keep His commandments", "They stay in Jerusalem", "They speak many languages", "They wear white robes", "15"],
     ["What did Jesus leave with His disciples?", "His peace", "His sandals", "A scroll", "A bag of money", "27"],
     ["Whom did Jesus say the Father would send in His name?", "The Holy Spirit", "Elijah", "An angel with a trumpet", "Moses", "26"],
+    ["Which line best sums up John 14?", "Jesus says He is the way, the truth and the life", "Jesus heals a man who was sick for thirty-eight years", "The Word became flesh, and the first disciples follow", "Jesus teaches at the Feast of Booths, and people disagree", "1-31"],
   ],
   15: [
     "x-jhn15",
@@ -150,6 +164,7 @@ export default {
     ["What is the greatest love, in Jesus' words?", "To lay down your life for your friends", "To give away your coat", "To teach your children", "To pray all night", "13"],
     ["Jesus said, \"You did not choose Me but I ___.\"", "chose you", "called Moses", "found Peter", "waited", "16"],
     ["Why did Jesus say the world would hate them?", "It hated Him first", "They were poor", "They came from Galilee", "They would not pay taxes", "18-19"],
+    ["Which line best sums up John 15?", "Jesus says He is the true vine", "Jesus says He is the good shepherd", "Jesus raises Lazarus from the dead", "Mary Magdalene sees Jesus, and Thomas believes", "1-27"],
   ],
   16: [
     ["Whom did Jesus promise to send when He went away?", "The Helper", "John the Baptist", "A new king", "Twelve angels", "7"],
@@ -159,6 +174,7 @@ export default {
     ["Jesus told them to ask the Father in what way?", "In His name", "Only in the temple", "With loud voices", "Three times a day", "23-24"],
     ["What did Jesus say the disciples would soon do?", "Be scattered and leave Him alone", "Build a synagogue", "Go to Egypt", "Choose a new leader", "32"],
     ["Why did Jesus tell them to take courage?", "He had overcome the world", "The soldiers had gone", "They had many swords", "The feast was near", "33"],
+    ["Which line best sums up John 16?", "Jesus promises the Helper, and sorrow turned to joy", "Jesus feeds five thousand and says He is the bread of life", "The Word became flesh, and the first disciples follow", "Jesus teaches at the Feast of Booths, and people disagree", "1-33"],
   ],
   17: [
     ["What is Jesus doing in this whole chapter?", "Praying", "Teaching a crowd", "Walking on the sea", "Standing before Pilate", "1"],
@@ -168,6 +184,7 @@ export default {
     ["What did Jesus say God's word is?", "Truth", "A secret", "A song", "A seed", "17"],
     ["Besides the disciples, for whom did Jesus pray?", "Those who would believe through their word", "Only the people of Galilee", "The kings of the earth", "The angels", "20"],
     ["What did Jesus want all His followers to be?", "One", "Famous", "Rich", "Many nations", "21"],
+    ["Which line best sums up John 17?", "Jesus prays for Himself and His followers", "Jesus tells Nicodemus he must be born again", "Mary anoints Jesus, and He enters Jerusalem", "Jesus washes His disciples' feet", "1-26"],
   ],
   18: [
     "jhn18a", "y-jhn18",
@@ -178,6 +195,7 @@ export default {
     ["What happened right after Peter denied Jesus the third time?", "A rooster crowed", "The sun set", "Soldiers arrested him", "The ground shook", "27"],
     ["What did Jesus tell Pilate about His kingdom?", "It is not of this world", "It is in Galilee", "It is as large as Rome", "It has not begun", "36"],
     ["Whom did the crowd ask Pilate to release?", "Barabbas", "Jesus", "Malchus", "Peter", "40"],
+    ["Which line best sums up John 18?", "Jesus is arrested and brought to Pilate", "Jesus says He is the good shepherd", "Jesus feeds five thousand and says He is the bread of life", "Jesus raises Lazarus from the dead", "1-40"],
   ],
   19: [
     "jhn19a", "pl10", "x-jhn19",
@@ -188,6 +206,7 @@ export default {
     ["What was given to Jesus when He said He was thirsty?", "Sour wine on a sponge", "A cup of water", "Milk", "Honey", "28-29"],
     ["Who asked Pilate for the body of Jesus?", "Joseph of Arimathea", "Peter", "Lazarus", "Simon of Cyrene", "38"],
     ["Who brought about a hundred pounds of myrrh and aloes?", "Nicodemus", "Mary Magdalene", "Caiaphas", "Thomas", "39"],
+    ["Which line best sums up John 19?", "Jesus is crucified and says, It is finished", "Jesus says He is the way, the truth and the life", "Jesus says He is the light of the world", "Jesus heals a man who was sick for thirty-eight years", "1-42"],
   ],
   20: [
     "jhn20a", "jhn20b", "pp17",
@@ -197,6 +216,7 @@ export default {
     ["When did Mary know it was Jesus speaking to her?", "When He said her name", "When He showed His hands", "When He broke bread", "When He pointed to the tomb", "16"],
     ["What did Jesus say when He came to the disciples in the locked room?", "Peace be with you", "Why did you run?", "Where is Thomas?", "Follow Me", "19"],
     ["What did Thomas say when he saw Jesus?", "My Lord and my God!", "Where have You been?", "Are You the gardener?", "Lord, save me!", "28"],
+    ["Which line best sums up John 20?", "Mary Magdalene sees Jesus, and Thomas believes", "Jesus gives sight to a man born blind", "Jesus says He is the light of the world", "The Word became flesh, and the first disciples follow", "1-31"],
   ],
   21: [
     "jhn21a", "num10",
@@ -206,5 +226,6 @@ export default {
     ["What did Jesus have ready for the disciples on the shore?", "Fish and bread on a charcoal fire", "A new boat", "Dry clothes", "Wine and figs", "9"],
     ["What did Jesus tell Peter to do each time Peter said he loved Him?", "Care for His sheep", "Go back to fishing", "Build a house", "Return to Jerusalem", "15-17"],
     ["How does John's Gospel end?", "With the many other things Jesus did, too many for books to hold", "With a list of kings", "With a storm at sea", "With a letter to Rome", "25"],
+    ["Which line best sums up John 21?", "Jesus makes breakfast and asks if Peter loves Him", "Jesus says He is the way, the truth and the life", "Jesus teaches at the Feast of Booths, and people disagree", "Jesus heals a man who was sick for thirty-eight years", "1-25"],
   ],
 };

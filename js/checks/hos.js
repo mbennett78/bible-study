@@ -7,6 +7,7 @@ export default {
     ["What does the daughter's name, Lo-ruhamah, mean?", "She has not received mercy", "Joy", "Star", "Gift of God", "6"],
     ["What does the name Lo-ammi mean?", "Not My people", "God is near", "Son of peace", "Strong one", "9"],
     ["What did God say Israel would be as many as?", "The sand of the sea", "The leaves of a tree", "The drops of rain", "The birds", "10"],
+    ["Which line best sums up Hosea 1?", "Hosea's marriage and the names of his children", "Return to the LORD, and He will love you freely", "Ephraim is like a half-baked cake and a silly dove", "Those who sow the wind reap the whirlwind", "1-11"],
   ],
   2: [
     ["What does God say He will do with the vines of unfaithful Israel?", "Lay them waste", "Sell them", "Paint them", "Give them to Egypt", "12"],
@@ -15,6 +16,7 @@ export default {
     ["With whom will God make a covenant for Israel's safety?", "The animals and birds", "The kings of Egypt", "The giants", "The sea", "18"],
     ["How long does God say He will be joined to His people?", "Forever", "One year", "Forty years", "A season", "19"],
     ["What will God say to those who were not His people?", "You are My people", "Go away", "I do not know you", "Wait longer", "23"],
+    ["Which line best sums up Hosea 2?", "God will win back unfaithful Israel in the wilderness", "Israel and Judah look to Assyria instead of God", "Israel is a spreading vine with a divided heart", "God loved Israel like a child He taught to walk", "1-23"],
   ],
   3: [
     ["Whom did God tell Hosea to love?", "A woman who had been unfaithful", "A queen", "A stranger from Tyre", "A prophetess", "1"],
@@ -23,6 +25,7 @@ export default {
     ["With what did Hosea pay?", "Silver and barley", "Gold and wine", "Sheep", "Horses", "2"],
     ["What would Israel live without for many days?", "A king or prince", "Rain", "Children", "Songs", "4"],
     ["Whom will Israel seek afterward?", "The LORD their God", "Egypt", "Baal", "Hosea", "5"],
+    ["Which line best sums up Hosea 3?", "Hosea buys his wife back", "Those who sow the wind reap the whirlwind", "God wants mercy, not sacrifice", "Israel forgot the only Savior when it was full", "1-5"],
   ],
   4: [
     ["What did God say was missing in the land?", "Truth, kindness and knowledge of God", "Gold and silver", "Kings and soldiers", "Trees and rivers", "1"],
@@ -31,6 +34,7 @@ export default {
     ["From what did the people ask advice?", "A wooden idol", "A wise king", "The stars of heaven", "Hosea", "12"],
     ["What is stubborn Israel compared to?", "A stubborn cow", "A lost bird", "A tall tree", "A sleeping lion", "16"],
     ["To what is Ephraim joined?", "Idols", "Wisdom", "Judah", "Peace", "17"],
+    ["Which line best sums up Hosea 4?", "There is no knowledge of God in the land", "Jacob's story, and a call to return to God", "Hosea's marriage and the names of his children", "Israel should not rejoice, for exile is coming", "1-19"],
   ],
   5: [
     ["Who is told to listen in this chapter?", "Priests, Israel and the king's house", "Only children", "The Egyptians", "Only farmers", "1"],
@@ -39,6 +43,7 @@ export default {
     ["Judah's leaders were like people who move what?", "A boundary marker", "A mountain", "A tent", "A river", "10"],
     ["To whom did Ephraim go for help?", "Assyria", "God", "Hosea", "Moab", "13"],
     ["What does God say He will be like to Ephraim?", "A lion", "A lamb", "A dove", "A shield", "14"],
+    ["Which line best sums up Hosea 5?", "Israel and Judah look to Assyria instead of God", "God will win back unfaithful Israel in the wilderness", "Israel should not rejoice, for exile is coming", "Hosea's marriage and the names of his children", "1-15"],
   ],
   6: [
     ["What do the people say to one another?", "Come, let us return to the LORD", "Let us run away", "Let us build a tower", "Let us rest", "1"],
@@ -47,6 +52,7 @@ export default {
     ["What is the people's love like?", "A morning cloud", "A mountain", "A deep well", "Iron", "4"],
     ["What does God want more than sacrifice?", "Mercy, or loyalty", "Gold", "Music", "Fasting", "6"],
     ["What does God want more than burnt offerings?", "Knowing Him", "Tall buildings", "Long prayers", "Many sheep", "6"],
+    ["Which line best sums up Hosea 6?", "God wants mercy, not sacrifice", "Hosea buys his wife back", "Jacob's story, and a call to return to God", "Israel is a spreading vine with a divided heart", "1-11"],
   ],
   7: [
     ["What did the people forget that God remembers?", "All their evil", "Their names", "Their songs", "Their gold", "2"],
@@ -55,6 +61,7 @@ export default {
     ["What bird is Ephraim compared to?", "A silly dove", "A wise owl", "A strong eagle", "A black raven", "11"],
     ["Where did Ephraim fly for help?", "Egypt and Assyria", "Heaven", "Bethlehem", "The sea", "11"],
     ["What are the people like at the end?", "A faulty bow", "A sharp sword", "A bright lamp", "A strong rope", "16"],
+    ["Which line best sums up Hosea 7?", "Ephraim is like a half-baked cake and a silly dove", "Hosea's marriage and the names of his children", "God will win back unfaithful Israel in the wilderness", "Return to the LORD, and He will love you freely", "1-16"],
   ],
   8: [
     ["What does God say to put to your lips?", "A trumpet", "A cup", "A finger", "Honey", "1"],
@@ -63,6 +70,7 @@ export default {
     ["Those who sow the wind will reap what?", "The whirlwind", "Gold", "Good wheat", "Rain", "7"],
     ["What is Israel like, alone among the nations?", "A wild donkey", "A lost sheep", "A lion", "A fish", "9"],
     ["What had Israel forgotten?", "Its Maker", "Its songs", "Its kings", "Its farms", "14"],
+    ["Which line best sums up Hosea 8?", "Those who sow the wind reap the whirlwind", "There is no knowledge of God in the land", "Hosea buys his wife back", "Jacob's story, and a call to return to God", "1-14"],
   ],
   9: [
     ["What does God tell Israel not to do?", "Rejoice like the nations", "Pray", "Plant seeds", "Tell stories", "1"],
@@ -71,6 +79,7 @@ export default {
     ["What did God find Israel to be like long ago?", "Grapes in the wilderness", "Stones in a field", "A lost coin", "A broken cup", "10"],
     ["How would Ephraim's glory leave?", "Fly away like a bird", "Sink like a ship", "Burn like straw", "Melt like ice", "11"],
     ["Why would God send them away?", "They did not listen to Him", "They were too many", "They asked to leave", "They had no food", "17"],
+    ["Which line best sums up Hosea 9?", "Israel should not rejoice, for exile is coming", "Israel forgot the only Savior when it was full", "Israel and Judah look to Assyria instead of God", "Hosea's marriage and the names of his children", "1-17"],
   ],
   10: [
     ["What plant is Israel compared to?", "A vine", "A thorn bush", "A palm tree", "A lily", "1"],
@@ -79,6 +88,7 @@ export default {
     ["Where would Samaria's calf be carried?", "Assyria", "Egypt", "Judah", "Tyre", "5-6"],
     ["What does God tell the people to sow?", "Righteousness", "Thorns", "Wheat", "Trouble", "12"],
     ["What is it time to do?", "Seek the LORD", "Go to war", "Build a palace", "Sleep", "12"],
+    ["Which line best sums up Hosea 10?", "Israel is a spreading vine with a divided heart", "Return to the LORD, and He will love you freely", "Ephraim is like a half-baked cake and a silly dove", "God wants mercy, not sacrifice", "1-15"],
   ],
   11: [
     "y-hos11",
@@ -88,6 +98,7 @@ export default {
     ["How does God feel about giving Ephraim up?", "His heart turns with compassion", "He is glad", "He does not care", "He is bored", "8"],
     ["Why will God not destroy Ephraim again?", "He is God and not man", "He is tired", "They paid Him", "They ran away", "9"],
     ["Like what animal will the LORD roar?", "A lion", "A bear", "A bull", "A wolf", "10"],
+    ["Which line best sums up Hosea 11?", "God loved Israel like a child He taught to walk", "Those who sow the wind reap the whirlwind", "There is no knowledge of God in the land", "God will win back unfaithful Israel in the wilderness", "1-12"],
   ],
   12: [
     ["What does Ephraim feed on?", "The wind", "Bread", "Honey", "Grass", "1"],
@@ -96,6 +107,7 @@ export default {
     ["What does God tell the people to keep?", "Love and justice", "Gold and silver", "Horses", "Secrets", "6"],
     ["What did the merchant hold in his hands?", "False scales", "A lamp", "A true weight", "Bread", "7"],
     ["By whom did the LORD bring Israel out of Egypt?", "A prophet", "A king", "A merchant", "An army", "13"],
+    ["Which line best sums up Hosea 12?", "Jacob's story, and a call to return to God", "Israel should not rejoice, for exile is coming", "Ephraim is like a half-baked cake and a silly dove", "Hosea's marriage and the names of his children", "1-14"],
   ],
   13: [
     ["What do the people make for themselves?", "Silver idols", "Warm coats", "Books", "Bridges", "2"],
@@ -104,6 +116,7 @@ export default {
     ["What did the people do when they were full?", "Forgot God", "Gave thanks", "Shared bread", "Slept", "6"],
     ["Like what will God be to them on the road?", "A leopard", "A lamb", "A tree", "A friend", "7"],
     ["What does God say about giving Israel a king?", "He gave one in anger", "He never gave one", "He gave one as a joke", "He gave twelve", "11"],
+    ["Which line best sums up Hosea 13?", "Israel forgot the only Savior when it was full", "Israel and Judah look to Assyria instead of God", "Hosea buys his wife back", "Israel is a spreading vine with a divided heart", "1-16"],
   ],
   14: [
     ["What does God ask Israel to do?", "Return to Him", "Leave the land", "Build a wall", "Count its people", "1"],
@@ -112,5 +125,6 @@ export default {
     ["How does God say He will love them?", "Freely", "A little", "Only once", "From far away", "4"],
     ["What will God be like to Israel?", "The dew", "A storm", "A desert", "A wall", "5"],
     ["Who walks in the ways of the LORD?", "The righteous", "The proud", "The loud", "The rich", "9"],
+    ["Which line best sums up Hosea 14?", "Return to the LORD, and He will love you freely", "There is no knowledge of God in the land", "Those who sow the wind reap the whirlwind", "God loved Israel like a child He taught to walk", "1-9"],
   ],
 };

@@ -124,6 +124,7 @@ export default {
         ["moody", "\"He is not a poor man that hath but little, but he is a poor man that wants much.\""],
         ["johnson", "\"Not the money itself, which if used as by a steward of God is a blessing.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Godliness together with contentment is real wealth. Paul warns about chasing riches and points Timothy toward better things to pursue.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1ti/1ti_06.htm" }],
     },
     { v: [11, 16], head: "Run after the good things",
       text: "Go after faith, love, patience and gentleness. Hold on tight to the life God gives. He is the King of kings.",

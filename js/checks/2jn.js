@@ -8,5 +8,6 @@ export default {
     ["What is love, according to this letter?", "Walking by God's commandments", "Feeling happy", "Giving gold", "Speaking well", "6"],
     ["What do the deceivers not confess?", "Jesus Christ came in the flesh", "The earth is round", "John is old", "Rome is great", "7"],
     ["How did the writer hope to talk with them?", "Face to face", "By letter only", "In a dream", "Through a servant", "12"],
+    ["Which line best sums up 2 John?", "Walk in truth and love, and do not welcome deceivers", "Hard times will come, but Scripture is God-breathed", "Preach the word: I have finished the race", "Warnings to the rich, patience, and prayer for the sick", "1-13"],
   ],
 };

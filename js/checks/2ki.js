@@ -7,6 +7,7 @@ export default {
     ["What did Elijah wear?", "A garment of hair and a leather belt", "A royal robe", "White linen", "Armor", "8"],
     ["What did the third captain do?", "Fell on his knees and begged", "Attacked", "Ran home", "Hid", "13"],
     ["What happened to Ahaziah?", "He died, as the LORD had said", "He got better", "He moved away", "He became a prophet", "17"],
+    ["Which line best sums up 2 Kings 1?", "King Ahaziah asks the god of Ekron if he will get well", "A widow's oil, a boy raised and other wonders by Elisha", "An ax head floats, and blinded soldiers are led away", "Four men with leprosy find the enemy camp empty", "1-18"],
   ],
   2: [
     "his23", "x-2ki2b",
@@ -16,6 +17,7 @@ export default {
     ["What did Elisha pick up?", "Elijah's cloak", "Elijah's staff", "A stone", "A scroll", "13"],
     ["How many men searched for Elijah?", "Fifty", "Two", "Twelve", "Seven", "17"],
     ["What did Elisha throw into the bad water at Jericho?", "Salt", "Honey", "A stick", "Gold", "20-21"],
+    ["Which line best sums up 2 Kings 2?", "Elijah is taken up in a whirlwind", "Jehu is anointed, and Jezebel dies", "The northern kingdom falls to Assyria", "Manasseh leads Judah into great evil", "1-25"],
   ],
   3: [
     "ar34",
@@ -25,6 +27,7 @@ export default {
     ["Because of which king did Elisha agree to help?", "Jehoshaphat", "Ahab", "Jehoram", "Mesha", "14"],
     ["What did Elisha tell them to dig?", "Ditches", "A well", "A tunnel", "A grave", "16"],
     ["What did the water look like to the Moabites?", "Blood", "Gold", "Milk", "Glass", "22"],
+    ["Which line best sums up 2 Kings 3?", "Elisha helps three kings against Moab", "Jerusalem and the temple are burned", "Josiah hears the lost book of the law read", "The northern kingdom falls to Assyria", "1-27"],
   ],
   4: [
     "x-2ki4",
@@ -35,6 +38,7 @@ export default {
     ["What did the boy do when he came back to life?", "Sneezed seven times", "Sang", "Ran away", "Asked for water", "35"],
     ["What did Elisha put in the bad stew?", "Flour, or meal", "Salt", "Honey", "Oil", "41"],
     ["How many men ate from twenty loaves?", "A hundred", "Twelve", "Forty", "Seven", "42-44"],
+    ["Which line best sums up 2 Kings 4?", "A widow's oil, a boy raised and other wonders by Elisha", "Amaziah of Judah proudly challenges Israel and loses", "Josiah tears down idols and keeps the Passover", "Assyria threatens Jerusalem while Hezekiah is king", "1-44"],
   ],
   5: [
     "y-2ki5", "y-2ki5b",
@@ -45,6 +49,7 @@ export default {
     ["What was Naaman's skin like afterward?", "Like a little child's", "Like gold", "Like snow", "Like leather", "14"],
     ["What did Elisha take from Naaman as a gift?", "Nothing", "Silver", "Clothes", "A horse", "15-16"],
     ["Who secretly ran after Naaman for gifts?", "Gehazi", "Elisha", "Obadiah", "The servant girl", "20-21"],
+    ["Which line best sums up 2 Kings 5?", "Naaman is healed after washing in the Jordan", "Elijah is taken up in a whirlwind", "Hezekiah prays, and an angel saves Jerusalem", "Jerusalem and the temple are burned", "1-27"],
   ],
   6: [
     "x-2ki6", "x-2ki6b",
@@ -54,6 +59,7 @@ export default {
     ["What happened to the Syrian soldiers when Elisha prayed?", "They could not see", "They fell asleep", "They turned to stone", "They ran", "18"],
     ["What did Elisha tell the king to do with the captured Syrians?", "Give them food and drink", "Send them to prison", "Make them slaves", "Take their shoes", "22"],
     ["What came to Samaria afterward?", "A great famine", "A great feast", "Much rain", "A new king", "25"],
+    ["Which line best sums up 2 Kings 6?", "An ax head floats, and blinded soldiers are led away", "Jehu tricks and destroys the worshipers of Baal", "Josiah hears the lost book of the law read", "Amaziah of Judah proudly challenges Israel and loses", "1-33"],
   ],
   7: [
     ["What did Elisha say would be cheap the next day?", "Flour and barley", "Gold", "Horses", "Wool", "1"],
@@ -62,6 +68,7 @@ export default {
     ["What did the men find in the Syrian camp?", "No one was there", "A sleeping army", "A feast with the king", "A trap", "5"],
     ["What had the Syrians heard?", "The sound of a great army", "A song", "A lion", "A trumpet of peace", "6"],
     ["What did the four men decide to do?", "Tell the good news to the city", "Keep quiet forever", "Leave the country", "Burn the camp", "9"],
+    ["Which line best sums up 2 Kings 7?", "Four men with leprosy find the enemy camp empty", "Jehu tricks and destroys the worshipers of Baal", "Hezekiah is healed and shows off his treasures", "Josiah tears down idols and keeps the Passover", "1-20"],
   ],
   8: [
     ["How long was the famine to last?", "Seven years", "Three days", "Forty years", "One year", "1"],
@@ -70,6 +77,7 @@ export default {
     ["What did the king give back to the woman?", "Her house and land", "Her son", "Her sheep only", "A crown", "6"],
     ["Why did Elisha weep?", "He knew the harm Hazael would do", "He was sick", "He was hungry", "He missed Elijah", "11-12"],
     ["Who became king of Syria?", "Hazael", "Naaman", "Ben-hadad's son", "Gehazi", "15"],
+    ["Which line best sums up 2 Kings 8?", "The woman of Shunem gets her land back", "Joash repairs the temple", "Ahaz copies a foreign altar", "Naaman is healed after washing in the Jordan", "1-29"],
   ],
   9: [
     "y-2ki9",
@@ -79,6 +87,7 @@ export default {
     ["What did Jehu's men blow?", "A trumpet", "A flute", "A whistle", "A horn of oil", "13"],
     ["In whose field was King Joram's body thrown?", "Naboth's", "Ahab's", "Jehu's", "Elisha's", "25"],
     ["What did Jezebel do before Jehu came?", "Painted her eyes and fixed her hair", "Ran away", "Prayed", "Put on armor", "30"],
+    ["Which line best sums up 2 Kings 9?", "Jehu is anointed, and Jezebel dies", "Ahaz copies a foreign altar", "The northern kingdom falls to Assyria", "Joash repairs the temple", "1-37"],
   ],
   10: [
     ["Whose family did Jehu bring to an end?", "Ahab's", "David's", "Elisha's", "Naaman's", "11, 17"],
@@ -87,6 +96,7 @@ export default {
     ["What false god did Jehu remove from Israel?", "Baal", "Dagon", "Chemosh", "Marduk", "28"],
     ["What did Jehu not stop worshiping?", "The golden calves", "The sun", "The river", "The stars", "29"],
     ["For how many years was Jehu king?", "Twenty-eight", "Seven", "Forty", "Two", "36"],
+    ["Which line best sums up 2 Kings 10?", "Jehu tricks and destroys the worshipers of Baal", "Hezekiah prays, and an angel saves Jerusalem", "A widow's oil, a boy raised and other wonders by Elisha", "Four men with leprosy find the enemy camp empty", "1-36"],
   ],
   11: [
     "x-2ki11",
@@ -96,6 +106,7 @@ export default {
     ["Which priest helped make Joash king?", "Jehoiada", "Zadok", "Abiathar", "Eli", "4, 9-12"],
     ["What did the people do when he was crowned?", "Clapped and shouted, Long live the king!", "Ran away", "Were silent", "Wept", "12"],
     ["What temple did the people tear down?", "The temple of Baal", "The temple of the LORD", "The temple of Dagon", "The king's house", "18"],
+    ["Which line best sums up 2 Kings 11?", "Baby Joash is hidden, then crowned king", "Manasseh leads Judah into great evil", "Elijah is taken up in a whirlwind", "Naaman is healed after washing in the Jordan", "1-21"],
   ],
   12: [
     ["Who taught King Joash?", "Jehoiada the priest", "Elisha", "His mother", "Athaliah", "2"],
@@ -104,6 +115,7 @@ export default {
     ["Who was paid with the money?", "The builders and workers", "The soldiers", "The singers", "The king's sons", "11-12"],
     ["How did the workers handle the money?", "Honestly", "Badly", "In secret", "Slowly", "15"],
     ["What did Joash send to Hazael to make him go away?", "Gold and sacred things", "Horses", "A letter", "Soldiers", "18"],
+    ["Which line best sums up 2 Kings 12?", "Joash repairs the temple", "The woman of Shunem gets her land back", "Jehu is anointed, and Jezebel dies", "Naaman is healed after washing in the Jordan", "1-21"],
   ],
   13: [
     ["Whom did Jehoahaz ask for help when Syria was too strong?", "The LORD", "Egypt", "Baal", "Elisha's servant", "4"],
@@ -112,6 +124,7 @@ export default {
     ["How many times did the king strike the ground?", "Three", "Once", "Seven", "Ten", "18"],
     ["Why was Elisha angry?", "The king should have struck more times", "The king was late", "The king laughed", "The window was shut", "19"],
     ["What happened when a dead man touched Elisha's bones?", "He came to life", "Nothing", "The tomb closed", "It thundered", "21"],
+    ["Which line best sums up 2 Kings 13?", "Elisha dies, and his bones bring a man to life", "Hezekiah is healed and shows off his treasures", "An ax head floats, and blinded soldiers are led away", "Four men with leprosy find the enemy camp empty", "1-25"],
   ],
   14: [
     ["Whose son was King Amaziah of Judah?", "Joash's", "Ahab's", "Jehu's", "Hazael's", "1"],
@@ -120,6 +133,7 @@ export default {
     ["What plant sent a message to the cedar in the king's story?", "A thistle", "A rose", "A vine", "A fig tree", "9"],
     ["What did Israel's army break down in Jerusalem?", "Part of the wall", "The temple", "The bridge", "The king's throne", "13"],
     ["Which prophet is named in the days of Jeroboam II?", "Jonah", "Elijah", "Nathan", "Samuel", "25"],
+    ["Which line best sums up 2 Kings 14?", "Amaziah of Judah proudly challenges Israel and loses", "A widow's oil, a boy raised and other wonders by Elisha", "King Ahaziah asks the god of Ekron if he will get well", "An ax head floats, and blinded soldiers are led away", "1-29"],
   ],
   15: [
     ["What sickness did King Azariah of Judah have?", "Leprosy", "Blindness", "A fever", "A broken arm", "5"],
@@ -128,6 +142,7 @@ export default {
     ["To which king did Menahem pay silver?", "The king of Assyria", "The king of Egypt", "The king of Tyre", "The king of Moab", "19"],
     ["What did King Jotham build?", "The upper gate of the LORD's house", "A ship", "A palace in Samaria", "A new altar to Baal", "32, 35"],
     ["Where did the Assyrian king take the people he captured?", "To Assyria", "To Egypt", "To Jerusalem", "To Greece", "29"],
+    ["Which line best sums up 2 Kings 15?", "Many kings of Israel rule and fall in a short time", "Josiah tears down idols and keeps the Passover", "Hezekiah is healed and shows off his treasures", "King Ahaziah asks the god of Ekron if he will get well", "1-38"],
   ],
   16: [
     ["What kind of king was Ahaz?", "One who did not do what was right", "One like David", "One who loved the law", "One who built the temple", "2"],
@@ -136,6 +151,7 @@ export default {
     ["What did Ahaz send as a gift?", "Silver and gold from the temple", "Sheep", "A letter only", "Horses", "8"],
     ["What did Ahaz see in Damascus and want to copy?", "An altar", "A palace", "A garden", "A gate", "10"],
     ["Who became king after Ahaz?", "His son Hezekiah", "Jotham", "Josiah", "Hoshea", "20"],
+    ["Which line best sums up 2 Kings 16?", "Ahaz copies a foreign altar", "Joash repairs the temple", "Elisha dies, and his bones bring a man to life", "The woman of Shunem gets her land back", "1-20"],
   ],
   17: [
     "y-2ki17",
@@ -145,6 +161,7 @@ export default {
     ["Whom did God send to warn them?", "Prophets", "Soldiers only", "Merchants", "Kings of Egypt", "13"],
     ["What animals troubled the new people in the land?", "Lions", "Wolves", "Snakes", "Bears", "25"],
     ["How did the new people worship?", "They feared the LORD but served their own gods too", "Only the LORD", "No god at all", "Only the king", "33"],
+    ["Which line best sums up 2 Kings 17?", "The northern kingdom falls to Assyria", "Elisha dies, and his bones bring a man to life", "Jerusalem and the temple are burned", "Baby Joash is hidden, then crowned king", "1-41"],
   ],
   18: [
     ["How did Hezekiah do in the LORD's eyes?", "He did what was right", "He did evil", "He did nothing", "He forgot the LORD", "3"],
@@ -153,6 +170,7 @@ export default {
     ["Which king attacked the cities of Judah?", "Sennacherib of Assyria", "Pharaoh Neco", "Cyrus", "Ben-hadad", "13"],
     ["What did the Assyrian officer call Egypt?", "A broken reed", "A strong tower", "A golden cup", "A sharp sword", "21"],
     ["How did the people answer the officer?", "They kept silent", "They shouted back", "They opened the gate", "They threw stones", "36"],
+    ["Which line best sums up 2 Kings 18?", "Assyria threatens Jerusalem while Hezekiah is king", "Many kings of Israel rule and fall in a short time", "A widow's oil, a boy raised and other wonders by Elisha", "Four men with leprosy find the enemy camp empty", "1-37"],
   ],
   19: [
     "y-2ki19",
@@ -162,6 +180,7 @@ export default {
     ["What did God say the king of Assyria would not do?", "Come into the city", "Go home", "Eat", "Write letters", "32"],
     ["For whose sake did God defend the city?", "His own and David's", "Isaiah's", "Egypt's", "The king of Assyria's", "34"],
     ["Where did Sennacherib go afterward?", "Home to Nineveh", "To Egypt", "To Jerusalem", "To Damascus", "36"],
+    ["Which line best sums up 2 Kings 19?", "Hezekiah prays, and an angel saves Jerusalem", "Babylon takes King Jehoiachin and many people away", "Naaman is healed after washing in the Jordan", "Jehu is anointed, and Jezebel dies", "1-37"],
   ],
   20: [
     "x-2ki20", "x-2ki20b",
@@ -171,6 +190,7 @@ export default {
     ["From which country did visitors come with a gift?", "Babylon", "Egypt", "Greece", "Moab", "12"],
     ["What did Hezekiah show the visitors?", "All his treasures", "Only the temple", "Nothing", "His garden", "13"],
     ["What did Isaiah say would happen to the treasures?", "They would be carried to Babylon", "They would grow", "They would be buried", "They would be given to the poor", "17"],
+    ["Which line best sums up 2 Kings 20?", "Hezekiah is healed and shows off his treasures", "Jehu tricks and destroys the worshipers of Baal", "Elisha helps three kings against Moab", "Many kings of Israel rule and fall in a short time", "1-21"],
   ],
   21: [
     ["How old was Manasseh when he became king?", "Twelve", "Eight", "Thirty", "Fifty", "1"],
@@ -179,6 +199,7 @@ export default {
     ["What did God say He would wipe like a dish?", "Jerusalem", "Nineveh", "Egypt", "The palace floor", "13"],
     ["Who became king after Manasseh?", "Amon", "Hezekiah", "Ahaz", "Jotham", "18"],
     ["Whom did the people make king after Amon?", "Josiah", "Zedekiah", "Ahab", "Joash", "24"],
+    ["Which line best sums up 2 Kings 21?", "Manasseh leads Judah into great evil", "Baby Joash is hidden, then crowned king", "The northern kingdom falls to Assyria", "The woman of Shunem gets her land back", "1-26"],
   ],
   22: [
     "his25", "his26",
@@ -188,6 +209,7 @@ export default {
     ["What did Josiah do when he heard the words?", "Tore his clothes", "Laughed", "Fell asleep", "Sent it away", "11"],
     ["Which prophetess did they ask about the book?", "Huldah", "Deborah", "Anna", "Miriam", "14"],
     ["What was Josiah's heart like, according to God?", "Tender and humble", "Hard", "Proud", "Cold", "19"],
+    ["Which line best sums up 2 Kings 22?", "Josiah hears the lost book of the law read", "Hezekiah prays, and an angel saves Jerusalem", "Jehu is anointed, and Jezebel dies", "The woman of Shunem gets her land back", "1-20"],
   ],
   23: [
     ["What did Josiah read to all the people?", "The book of the covenant", "A letter from Egypt", "A list of kings", "A song", "2"],
@@ -196,6 +218,7 @@ export default {
     ["Which feast did Josiah tell the people to keep?", "Passover", "Purim", "Booths", "Weeks", "21"],
     ["What is said about Josiah?", "No king before him turned to the LORD so fully", "He was the richest king", "He ruled the longest", "He was the tallest", "25"],
     ["Which king of Egypt killed Josiah?", "Pharaoh Neco", "Shishak", "Ramses", "So", "29"],
+    ["Which line best sums up 2 Kings 23?", "Josiah tears down idols and keeps the Passover", "King Ahaziah asks the god of Ekron if he will get well", "An ax head floats, and blinded soldiers are led away", "Hezekiah is healed and shows off his treasures", "1-37"],
   ],
   24: [
     ["Which king did Jehoiakim serve for three years?", "Nebuchadnezzar", "Pharaoh", "Cyrus", "Hiram", "1"],
@@ -204,6 +227,7 @@ export default {
     ["Whom did the Babylonians leave behind?", "The poorest people", "The soldiers", "The craftsmen", "The king's sons", "14"],
     ["Where was Jehoiachin taken?", "Babylon", "Egypt", "Nineveh", "Rome", "15"],
     ["Whom did the king of Babylon make king?", "Zedekiah", "Josiah", "Gedaliah", "Daniel", "17"],
+    ["Which line best sums up 2 Kings 24?", "Babylon takes King Jehoiachin and many people away", "Elisha dies, and his bones bring a man to life", "King Ahaziah asks the god of Ekron if he will get well", "Amaziah of Judah proudly challenges Israel and loses", "1-20"],
   ],
   25: [
     "his27",
@@ -213,5 +237,6 @@ export default {
     ["What did the army break down?", "The walls of Jerusalem", "The walls of Babylon", "The gates of Egypt", "A bridge", "10"],
     ["Who was put in charge of the people left in the land?", "Gedaliah", "Zedekiah", "Jehoiachin", "Jeremiah", "22"],
     ["What happened to Jehoiachin at the end?", "He was let out of prison and ate at the king's table", "He escaped to Egypt", "He became king again", "He went home", "27-29"],
+    ["Which line best sums up 2 Kings 25?", "Jerusalem and the temple are burned", "Josiah hears the lost book of the law read", "Ahaz copies a foreign altar", "Jehu is anointed, and Jezebel dies", "1-30"],
   ],
 };

@@ -8,6 +8,7 @@ export default {
     ["What did the Egyptians make the Israelites do?", "Hard work as slaves", "Teach their children", "Guard the palace", "Sail ships", "11-14"],
     ["What happened the more the Israelites were treated badly?", "They grew in number", "They ran away", "They became fewer", "They fought back", "12"],
     ["What did the midwives do with the baby boys?", "Let them live", "Took them to the king", "Hid them in the desert", "Sent them to Midian", "17"],
+    ["Which line best sums up Exodus 1?", "A new Pharaoh makes the Israelites slaves", "God chooses Bezalel and Oholiab as craftsmen", "Moses and Miriam sing after the sea crossing", "Plans for the ark, the table and the lampstand", "1-22"],
   ],
   2: [
     "law1", "x-exo2",
@@ -17,6 +18,7 @@ export default {
     ["Why did Moses run away from Egypt?", "He had killed an Egyptian, and Pharaoh wanted to kill him", "There was a famine", "He wanted to see the sea", "His sister told him to", "12, 15"],
     ["Where did Moses sit down in Midian?", "By a well", "Under a tree", "In a cave", "On a mountain", "15"],
     ["What did God remember when He heard Israel's cry?", "His covenant with Abraham, Isaac and Jacob", "The flood", "The tower", "Pharaoh's dream", "24"],
+    ["Which line best sums up Exodus 2?", "Baby Moses is saved from the river, and later flees to Midian", "Bezalel makes the altar and basin, and the metal is counted", "The craftsmen make the curtains and frames, with gifts to spare", "Aaron's staff becomes a snake, and the Nile turns to blood", "1-25"],
   ],
   3: [
     "law2", "law3", "x-exo3",
@@ -25,6 +27,7 @@ export default {
     ["What did Moses do when he heard God speak?", "Hid his face", "Ran away", "Laughed", "Fell asleep", "6"],
     ["What did God say the promised land was flowing with?", "Milk and honey", "Oil and wine", "Gold and silver", "Water and salt", "8"],
     ["What did God promise when Moses asked, Who am I?", "I will be with you", "You will be king", "You will be rich", "You may go home", "12"],
+    ["Which line best sums up Exodus 3?", "God speaks to Moses from a burning bush", "Plans for the bronze altar and the courtyard", "God gives the Ten Commandments", "God chooses Bezalel and Oholiab as craftsmen", "1-22"],
   ],
   4: [
     "law4", "x-exo4",
@@ -34,6 +37,7 @@ export default {
     ["What did God call Israel?", "My firstborn son", "My servant's son", "My youngest child", "My strong army", "22"],
     ["What did Moses take with him to Egypt?", "The staff of God", "A golden cup", "A sword", "A tent", "20"],
     ["What did the people do when they heard God cared about them?", "Bowed and worshiped", "Ran away", "Argued", "Went to Pharaoh", "31"],
+    ["Which line best sums up Exodus 4?", "God gives Moses signs and sends Aaron to speak for him", "Plans for the incense altar, the basin and the holy oil", "Bezalel makes the ark, the table and the lampstand", "Israel camps at Mount Sinai, and God comes down in fire", "1-31"],
   ],
   5: [
     "y-exo5",
@@ -43,6 +47,7 @@ export default {
     ["What did Pharaoh call the Israelites?", "Lazy", "Wise", "Strong", "Kind", "17"],
     ["Who was beaten when the work was not finished?", "The Israelite foremen", "The Egyptian soldiers", "Moses", "Pharaoh's sons", "14"],
     ["What did Moses ask the LORD?", "Why did You ever send me?", "Where is the sea?", "Who is my brother?", "How old am I?", "22"],
+    ["Which line best sums up Exodus 5?", "Pharaoh makes the slaves gather their own straw", "Plans for the tabernacle's curtains, boards and veil", "Laws about stealing, damage and caring for the poor", "Locusts eat the crops, and darkness covers Egypt", "1-23"],
   ],
   6: [
     ["With what would Pharaoh be made to let them go?", "A strong hand", "A kind word", "A large gift", "A long letter", "1"],
@@ -51,6 +56,7 @@ export default {
     ["Why did the people not listen to Moses?", "Their spirits were broken by hard work", "They were at a feast", "They were too rich", "They could not hear", "9"],
     ["Who were the parents of Moses and Aaron?", "Amram and Jochebed", "Isaac and Rebekah", "Boaz and Ruth", "Elkanah and Hannah", "20"],
     ["From which tribe did Moses and Aaron come?", "Levi", "Judah", "Dan", "Benjamin", "16-20"],
+    ["Which line best sums up Exodus 6?", "God repeats His promise to free Israel", "The tabernacle is set up, and God's glory fills it", "Plans for the bronze altar and the courtyard", "God gives the Ten Commandments", "1-30"],
   ],
   7: [
     "x-exo7",
@@ -60,6 +66,7 @@ export default {
     ["What happened to the fish in the river?", "They died", "They grew", "They jumped out", "They turned to stone", "21"],
     ["How did the Egyptians find water to drink?", "They dug around the Nile", "They bought it", "They waited for rain", "They used the sea", "24"],
     ["What was Pharaoh's heart like?", "Hard", "Soft", "Kind", "Broken", "13, 22"],
+    ["Which line best sums up Exodus 7?", "Aaron's staff becomes a snake, and the Nile turns to blood", "Bezalel makes the altar and basin, and the metal is counted", "Plans for the tabernacle's curtains, boards and veil", "God opens the sea, and Israel crosses on dry ground", "1-25"],
   ],
   8: [
     "y-exo8",
@@ -69,6 +76,7 @@ export default {
     ["Where were there no swarms of flies?", "Goshen, where Israel lived", "Pharaoh's palace", "The magicians' houses", "Nowhere", "22"],
     ["What did Pharaoh do each time the trouble ended?", "Hardened his heart", "Let the people go", "Left Egypt", "Thanked Moses", "15, 32"],
     ["Who asked the LORD to take the frogs away?", "Moses", "The magicians", "Miriam", "The queen", "12"],
+    ["Which line best sums up Exodus 8?", "Frogs, gnats and flies cover Egypt", "Plans for the ark, the table and the lampstand", "God speaks to Moses from a burning bush", "A new Pharaoh makes the Israelites slaves", "1-32"],
   ],
   9: [
     ["What happened to the livestock of Egypt?", "They died of a disease", "They ran away", "They were stolen", "They were sold", "3-6"],
@@ -78,6 +86,7 @@ export default {
     ["What fell from the sky with fire?", "Hail", "Frogs", "Stones of gold", "Snow", "23-24"],
     ["Where did no hail fall?", "In Goshen", "On the palace", "In the fields", "By the Nile", "26"],
     ["What did Pharaoh say when the hail fell?", "I have sinned this time", "I am not afraid", "Bring more", "Who is Moses?", "27"],
+    ["Which line best sums up Exodus 9?", "Livestock die, boils break out and hail falls", "Pharaoh makes the slaves gather their own straw", "The people bring gifts to build the tabernacle", "Laws about fairness, rest and three yearly feasts", "1-35"],
   ],
   10: [
     "x-exo10",
@@ -87,6 +96,7 @@ export default {
     ["What did the insects leave behind?", "Nothing green", "Many flowers", "Full barns", "Fresh water", "15"],
     ["Who had light while Egypt was dark?", "The Israelites", "Pharaoh", "The magicians", "No one", "23"],
     ["What did Pharaoh tell Moses at the end?", "Never see my face again", "Stay for dinner", "You are my friend", "Take my chariot", "28"],
+    ["Which line best sums up Exodus 10?", "Locusts eat the crops, and darkness covers Egypt", "Bezalel makes the ark, the table and the lampstand", "Laws about stealing, damage and caring for the poor", "Water comes from a rock, and Israel defeats Amalek", "1-29"],
   ],
   11: [
     ["How many more plagues did the LORD say He would bring?", "One", "Three", "Seven", "Ten", "1"],
@@ -95,6 +105,7 @@ export default {
     ["At what time would the LORD go through Egypt?", "About midnight", "At noon", "At sunrise", "At sunset", "4"],
     ["Who would die in the last plague?", "The firstborn of Egypt", "The soldiers", "The magicians only", "The Israelites", "5"],
     ["How did Moses leave Pharaoh?", "In great anger", "Laughing", "In tears", "Asleep", "8"],
+    ["Which line best sums up Exodus 11?", "Moses warns Pharaoh about the last plague", "Aaron and his sons are set apart as priests", "Jethro tells Moses to share the work of judging", "God feeds the people with manna and quail", "1-10"],
   ],
   12: [
     "law5", "law6",
@@ -104,6 +115,7 @@ export default {
     ["What did Pharaoh tell Moses that night?", "Get up and leave", "Come back tomorrow", "Stay one more year", "Bring more frogs", "31"],
     ["How long had Israel lived in Egypt?", "430 years", "40 years", "100 years", "12 years", "40"],
     ["What must not be broken?", "The lamb's bones", "The door", "The bread", "The staff", "46"],
+    ["Which line best sums up Exodus 12?", "Israel keeps the first Passover and leaves Egypt", "God writes new tablets and tells Moses His name", "Plans for the ark, the table and the lampstand", "The tabernacle is set up, and God's glory fills it", "1-51"],
   ],
   13: [
     "x-exo13",
@@ -113,6 +125,7 @@ export default {
     ["Why did God not lead them by the shorter way?", "They might see war and turn back", "It had no water", "It was too beautiful", "Pharaoh owned it", "17"],
     ["Whose bones did Moses take along?", "Joseph's", "Jacob's", "Abraham's", "Levi's", "19"],
     ["When did the pillar leave the people?", "Never, by day or night", "Every night", "At the sea", "On the Sabbath", "22"],
+    ["Which line best sums up Exodus 13?", "A pillar of cloud and fire leads the people", "Special clothes are made for Aaron the priest", "God chooses Bezalel and Oholiab as craftsmen", "Livestock die, boils break out and hail falls", "1-22"],
   ],
   14: [
     "y-exo14",
@@ -122,6 +135,7 @@ export default {
     ["How did the Israelites cross?", "On dry ground, with walls of water beside them", "In boats", "Over a bridge", "By swimming", "22"],
     ["What happened to the Egyptian chariots?", "Their wheels jammed, and the sea covered them", "They won the race", "They turned to gold", "They went home", "25, 28"],
     ["What did Israel do after seeing God's great power?", "Feared the LORD and believed Him", "Went back to Egypt", "Made an idol", "Fell asleep", "31"],
+    ["Which line best sums up Exodus 14?", "God opens the sea, and Israel crosses on dry ground", "Laws about fairness, rest and three yearly feasts", "Plans for the incense altar, the basin and the holy oil", "Bezalel makes the ark, the table and the lampstand", "1-31"],
   ],
   15: [
     "x-exo15", "ar4",
@@ -130,6 +144,7 @@ export default {
     ["What did Moses throw in to make the water sweet?", "A tree, or piece of wood", "Honey", "Salt", "A stone", "25"],
     ["How long had they walked in the wilderness without finding water?", "Three days", "Forty days", "One day", "A month", "22"],
     ["What did they find at Elim?", "Twelve springs and seventy palm trees", "A great city", "A golden calf", "Pharaoh's army", "27"],
+    ["Which line best sums up Exodus 15?", "Moses and Miriam sing after the sea crossing", "Plans for the bronze altar and the courtyard", "Laws about servants and about people who hurt others", "Livestock die, boils break out and hail falls", "1-27"],
   ],
   16: [
     "law8", "z-st7",
@@ -139,6 +154,7 @@ export default {
     ["How much did they gather on the sixth day?", "Twice as much", "None", "Half as much", "The same", "22"],
     ["Why was none to be found on the seventh day?", "It was the Sabbath", "It rained", "The people ate too much", "The wind blew it away", "25-26"],
     ["For how long did the Israelites eat manna?", "Forty years", "Forty days", "Seven years", "One month", "35"],
+    ["Which line best sums up Exodus 16?", "God feeds the people with manna and quail", "God repeats His promise to free Israel", "Moses warns Pharaoh about the last plague", "Aaron and his sons are set apart as priests", "1-36"],
   ],
   17: [
     "x-exo17",
@@ -148,6 +164,7 @@ export default {
     ["Who led the fighting men?", "Joshua", "Aaron", "Hur", "Jethro", "9-10"],
     ["What happened when Moses held up his hand?", "Israel was winning", "It began to rain", "The sun stood still", "The enemy grew stronger", "11"],
     ["What did Moses build after the battle?", "An altar", "A tower", "A house", "A wall", "15"],
+    ["Which line best sums up Exodus 17?", "Water comes from a rock, and Israel defeats Amalek", "Plans for the tabernacle's curtains, boards and veil", "God opens the sea, and Israel crosses on dry ground", "Laws about stealing, damage and caring for the poor", "1-16"],
   ],
   18: [
     "x-exo18",
@@ -157,6 +174,7 @@ export default {
     ["What was Moses doing from morning until evening?", "Judging the people's disputes", "Hunting", "Writing songs", "Building the tabernacle", "13"],
     ["What was the problem with what Moses was doing?", "He would wear himself out", "He was too slow at building", "No one came", "It was too cold", "17-18"],
     ["What kind of men was Moses told to choose?", "Able men who fear God and hate bribes", "The richest men", "The tallest men", "Only his brothers", "21"],
+    ["Which line best sums up Exodus 18?", "Jethro tells Moses to share the work of judging", "Moses goes up the mountain into the cloud for forty days", "Plans for the ark, the table and the lampstand", "Israel keeps the first Passover and leaves Egypt", "1-27"],
   ],
   19: [
     "pl4",
@@ -166,6 +184,7 @@ export default {
     ["On which day would the LORD come down?", "The third day", "The seventh day", "The first day", "The tenth day", "11"],
     ["What were the people not to touch?", "The mountain", "The water", "The bread", "The staff", "12"],
     ["What was on the mountain that morning?", "Thunder, lightning and a thick cloud", "Snow", "A rainbow", "A golden throne", "16"],
+    ["Which line best sums up Exodus 19?", "Israel camps at Mount Sinai, and God comes down in fire", "Baby Moses is saved from the river, and later flees to Midian", "Bezalel makes the altar and basin, and the metal is counted", "The craftsmen make the curtains and frames, with gifts to spare", "1-25"],
   ],
   20: [
     "law20",
@@ -176,6 +195,7 @@ export default {
     ["What are we told not to covet?", "Anything that belongs to our neighbor", "Bread", "Wisdom", "Rest", "17"],
     ["How did the people act when they saw the thunder and smoke?", "They trembled and stood far off", "They climbed up", "They sang", "They went to sleep", "18"],
     ["To whom did the people ask to listen?", "Moses, not God directly", "Aaron's sons", "Jethro", "Pharaoh", "19"],
+    ["Which line best sums up Exodus 20?", "God gives the Ten Commandments", "Frogs, gnats and flies cover Egypt", "Pharaoh makes the slaves gather their own straw", "A pillar of cloud and fire leads the people", "1-26"],
   ],
   21: [
     "hs20",
@@ -185,6 +205,7 @@ export default {
     ["What was a servant given if a master knocked out his tooth?", "His freedom", "A silver coin", "A new coat", "Nothing", "27"],
     ["What does the law say about punishment for harm?", "Eye for eye, tooth for tooth", "Ten times as much", "Nothing at all", "A life for a coat", "24"],
     ["What must someone do if an animal falls into the pit he left open?", "Pay for it", "Hide it", "Close his eyes", "Dig another", "33-34"],
+    ["Which line best sums up Exodus 21?", "Laws about servants and about people who hurt others", "God gives Moses signs and sends Aaron to speak for him", "The priests' clothes are finished, and Moses blesses the work", "Water comes from a rock, and Israel defeats Amalek", "1-36"],
   ],
   22: [
     ["How many oxen must a thief pay back for one he stole and sold?", "Five", "One", "Two", "Ten", "1"],
@@ -193,6 +214,7 @@ export default {
     ["Why should they be kind to foreigners?", "They had been foreigners in Egypt", "Foreigners were rich", "The king said so", "Foreigners had horses", "21"],
     ["Which other people were they told not to hurt?", "Widows and orphans", "Merchants", "Judges", "Singers", "22"],
     ["When must a poor neighbor's cloak be given back?", "By sunset", "After a year", "Never", "In seven days", "26"],
+    ["Which line best sums up Exodus 22?", "Laws about stealing, damage and caring for the poor", "God gives Moses signs and sends Aaron to speak for him", "God writes new tablets and tells Moses His name", "God opens the sea, and Israel crosses on dry ground", "1-31"],
   ],
   23: [
     ["What must they not spread?", "A false report", "A blanket", "Seed", "A net", "1"],
@@ -202,6 +224,7 @@ export default {
     ["How many times a year were they to keep a feast to the LORD?", "Three", "One", "Seven", "Twelve", "14"],
     ["Whom would God send ahead of Israel?", "An angel", "A lion", "An Egyptian guide", "A king", "20"],
     ["How would God drive out the nations?", "Little by little", "In one day", "With a flood", "By ship", "29-30"],
+    ["Which line best sums up Exodus 23?", "Laws about fairness, rest and three yearly feasts", "Special clothes are made for Aaron the priest", "A new Pharaoh makes the Israelites slaves", "Plans for the incense altar, the basin and the holy oil", "1-33"],
   ],
   24: [
     ["What did Moses write down?", "All the words of the LORD", "The names of the kings", "A song about Egypt", "A list of gold", "4"],
@@ -210,6 +233,7 @@ export default {
     ["What was under God's feet?", "Something like a pavement of sapphire", "A river", "Green grass", "Dark stone", "10"],
     ["What did the glory of the LORD look like from below?", "A consuming fire", "A small lamp", "A white bird", "A rainbow", "17"],
     ["How long was Moses on the mountain?", "Forty days and forty nights", "Three days", "Seven days", "One night", "18"],
+    ["Which line best sums up Exodus 24?", "Moses goes up the mountain into the cloud for forty days", "The craftsmen make the curtains and frames, with gifts to spare", "Baby Moses is saved from the river, and later flees to Midian", "Pharaoh makes the slaves gather their own straw", "1-18"],
   ],
   25: [
     "x-exo25", "z-ar15",
@@ -219,6 +243,7 @@ export default {
     ["How was the ark to be carried?", "With poles through rings", "On a horse", "On a cart", "In a boat", "14"],
     ["What was to be kept on the gold table?", "The bread of the Presence", "A sword", "The staff of Aaron", "A bowl of figs", "30"],
     ["What was Moses to follow when making these things?", "The pattern shown to him on the mountain", "His own ideas", "An Egyptian plan", "Aaron's drawing", "40"],
+    ["Which line best sums up Exodus 25?", "Plans for the ark, the table and the lampstand", "A pillar of cloud and fire leads the people", "God feeds the people with manna and quail", "Israel keeps the first Passover and leaves Egypt", "1-40"],
   ],
   26: [
     "z-ar16",
@@ -228,6 +253,7 @@ export default {
     ["What did the veil separate?", "The Holy Place and the Most Holy Place", "The men and the women", "The tent and the river", "The priests and the kings", "33"],
     ["What was put behind the veil?", "The ark of the testimony", "The lampstand", "The bronze basin", "The tables of food", "33"],
     ["Where did Moses see the plan for the tabernacle?", "On the mountain", "In Egypt", "In a cave", "By the sea", "30"],
+    ["Which line best sums up Exodus 26?", "Plans for the tabernacle's curtains, boards and veil", "The people worship a golden calf, and Moses breaks the tablets", "Aaron's staff becomes a snake, and the Nile turns to blood", "Moses warns Pharaoh about the last plague", "1-37"],
   ],
   27: [
     ["What was at each corner of the altar?", "A horn", "A lamp", "A bell", "A wheel", "2"],
@@ -236,6 +262,7 @@ export default {
     ["What was around the tabernacle?", "A courtyard with linen hangings", "A stone wall", "A river", "A ring of trees", "9"],
     ["What kind of oil was used for the lamp?", "Pure oil of beaten olives", "Fish oil", "Oil of roses", "Almond oil", "20"],
     ["Who was to keep the lamp burning?", "Aaron and his sons", "Moses' wife", "The soldiers", "The children", "21"],
+    ["Which line best sums up Exodus 27?", "Plans for the bronze altar and the courtyard", "Moses and Miriam sing after the sea crossing", "Moses asks to see God's glory", "Locusts eat the crops, and darkness covers Egypt", "1-21"],
   ],
   28: [
     "ar26",
@@ -246,6 +273,7 @@ export default {
     ["What did the gold plate on the turban say?", "Holy to the LORD", "King of Israel", "Aaron the priest", "Peace to all", "36"],
     ["What color was the robe of the ephod?", "Blue", "Red", "White", "Black", "31"],
     ["What made a sound when Aaron went in and out?", "Golden bells", "His sandals", "A trumpet", "The curtains", "33-35"],
+    ["Which line best sums up Exodus 28?", "Special clothes are made for Aaron the priest", "A pillar of cloud and fire leads the people", "Jethro tells Moses to share the work of judging", "God feeds the people with manna and quail", "1-43"],
   ],
   29: [
     ["What was done to Aaron and his sons first?", "They were washed with water", "They were given swords", "They were sent home", "They were tested", "4"],
@@ -254,6 +282,7 @@ export default {
     ["How many days did the ordination last?", "Seven", "One", "Three", "Forty", "35"],
     ["When were the daily lambs offered?", "In the morning and at twilight", "At noon only", "At midnight", "Once a week", "38-39"],
     ["What did God promise to do among Israel?", "Dwell with them and be their God", "Give them a king", "Take them back to Egypt", "Hide from them", "45"],
+    ["Which line best sums up Exodus 29?", "Aaron and his sons are set apart as priests", "God writes new tablets and tells Moses His name", "The people bring gifts to build the tabernacle", "Moses and Miriam sing after the sea crossing", "1-46"],
   ],
   30: [
     ["What was burned on the small gold altar?", "Incense", "Bread", "Wood chips only", "Wool", "1, 7"],
@@ -262,6 +291,7 @@ export default {
     ["What was the bronze basin for?", "Washing hands and feet", "Cooking", "Holding oil", "Catching rain", "18-19"],
     ["What was made from spices and olive oil?", "Holy anointing oil", "Soup", "Paint", "Lamp wicks", "23-25"],
     ["What were they not to do with the holy oil and incense?", "Make the same for themselves", "Use it in the tabernacle", "Put it on Aaron", "Mix it with spices", "32, 37"],
+    ["Which line best sums up Exodus 30?", "Plans for the incense altar, the basin and the holy oil", "Moses goes up the mountain into the cloud for forty days", "Locusts eat the crops, and darkness covers Egypt", "Israel camps at Mount Sinai, and God comes down in fire", "1-38"],
   ],
   31: [
     "y-exo31", "law9",
@@ -270,6 +300,7 @@ export default {
     ["What is the Sabbath between God and Israel?", "A sign", "A wall", "A secret", "A debt", "13, 17"],
     ["What did God do on the seventh day?", "Rested and was refreshed", "Made the sun", "Made the animals", "Spoke to Noah", "17"],
     ["With what were the two tablets written?", "The finger of God", "A golden pen", "Moses' knife", "A burning coal", "18"],
+    ["Which line best sums up Exodus 31?", "God chooses Bezalel and Oholiab as craftsmen", "Livestock die, boils break out and hail falls", "Frogs, gnats and flies cover Egypt", "Moses warns Pharaoh about the last plague", "1-18"],
   ],
   32: [
     "law10",
@@ -279,6 +310,7 @@ export default {
     ["What did Moses do with the calf?", "Burned it and ground it to powder", "Kept it", "Sold it", "Buried it whole", "20"],
     ["Who came to Moses when he asked who was for the LORD?", "The sons of Levi", "The sons of Dan", "The Egyptians", "No one", "26"],
     ["What did Moses ask God to do for the people?", "Forgive their sin", "Send them to Egypt", "Give them gold", "Make him king", "31-32"],
+    ["Which line best sums up Exodus 32?", "The people worship a golden calf, and Moses breaks the tablets", "Baby Moses is saved from the river, and later flees to Midian", "The craftsmen make the curtains and frames, with gifts to spare", "Bezalel makes the altar and basin, and the metal is counted", "1-35"],
   ],
   33: [
     ["What did the people take off when they heard the sad news?", "Their ornaments, or jewelry", "Their shoes", "Their tents", "Their belts", "4-6"],
@@ -288,6 +320,7 @@ export default {
     ["Which young man stayed at the tent?", "Joshua", "Caleb", "Hur", "Eleazar", "11"],
     ["What did Moses ask to see?", "God's glory", "Egypt again", "The promised land's gold", "His mother", "18"],
     ["Where did God put Moses while His glory passed by?", "In the cleft of a rock", "Under a tree", "In the tent", "Behind a wall", "22"],
+    ["Which line best sums up Exodus 33?", "Moses asks to see God's glory", "God gives the Ten Commandments", "Special clothes are made for Aaron the priest", "God repeats His promise to free Israel", "1-23"],
   ],
   34: [
     "x-exo34",
@@ -297,6 +330,7 @@ export default {
     ["What did Moses not do for forty days and nights?", "Eat bread or drink water", "Pray", "Listen", "Stand", "28"],
     ["How did the people feel when they saw Moses' face?", "Afraid to come near", "Amused", "Bored", "Angry", "30"],
     ["What did Moses put over his face?", "A veil", "A mask of gold", "His hands", "A helmet", "33"],
+    ["Which line best sums up Exodus 34?", "God writes new tablets and tells Moses His name", "Bezalel makes the ark, the table and the lampstand", "Laws about stealing, damage and caring for the poor", "Water comes from a rock, and Israel defeats Amalek", "1-35"],
   ],
   35: [
     ["What were the people not to do on the Sabbath?", "Light a fire", "Pray", "Sing", "Sleep", "3"],
@@ -305,6 +339,7 @@ export default {
     ["What did the leaders bring?", "Onyx stones, spices and oil", "Horses", "Swords", "Bricks", "27-28"],
     ["What kind of offering did the Israelites bring?", "A freewill offering", "A tax", "A loan", "A trade", "29"],
     ["What else did God put in Bezalel's heart?", "The ability to teach others", "The wish to leave", "A song about Egypt", "The desire to be king", "34"],
+    ["Which line best sums up Exodus 35?", "The people bring gifts to build the tabernacle", "Laws about servants and about people who hurt others", "Livestock die, boils break out and hail falls", "Israel keeps the first Passover and leaves Egypt", "1-35"],
   ],
   36: [
     ["Who did the work on the sanctuary?", "Bezalel, Oholiab and every skilled person", "Moses alone", "Egyptian builders", "Joshua's soldiers", "1"],
@@ -313,6 +348,7 @@ export default {
     ["What did Moses tell the people?", "Stop bringing gifts", "Bring twice as much", "Take it all back", "Go home to Egypt", "6"],
     ["What were the curtains joined together with?", "Gold clasps", "Rope", "Wooden nails", "Wax", "13"],
     ["What figures were worked into the veil?", "Cherubim", "Lions", "Ships", "Stars", "35"],
+    ["Which line best sums up Exodus 36?", "The craftsmen make the curtains and frames, with gifts to spare", "Aaron's staff becomes a snake, and the Nile turns to blood", "The people worship a golden calf, and Moses breaks the tablets", "Laws about fairness, rest and three yearly feasts", "1-38"],
   ],
   37: [
     "z-ar17",
@@ -322,6 +358,7 @@ export default {
     ["What was the lampstand made of?", "Pure hammered gold", "Bronze", "Olive wood", "Clay", "17"],
     ["How many lamps did he make for it?", "Seven", "Three", "Ten", "Twelve", "23"],
     ["What did Bezalel make last in this chapter?", "Holy oil and fragrant incense", "A crown", "The tent pegs", "A sword", "29"],
+    ["Which line best sums up Exodus 37?", "Bezalel makes the ark, the table and the lampstand", "The tabernacle is set up, and God's glory fills it", "Israel camps at Mount Sinai, and God comes down in fire", "God gives Moses signs and sends Aaron to speak for him", "1-29"],
   ],
   38: [
     "ar9",
@@ -331,6 +368,7 @@ export default {
     ["Who led the counting of the materials?", "Ithamar, son of Aaron", "Joshua", "Caleb", "Eleazar", "21"],
     ["Where did the silver come from?", "The people who were counted", "The king of Egypt", "A mine", "The Midianites", "25-26"],
     ["What were the sockets for the sanctuary cast from?", "Silver", "Iron", "Clay", "Lead", "27"],
+    ["Which line best sums up Exodus 38?", "Bezalel makes the altar and basin, and the metal is counted", "Israel camps at Mount Sinai, and God comes down in fire", "The people worship a golden calf, and Moses breaks the tablets", "Aaron's staff becomes a snake, and the Nile turns to blood", "1-31"],
   ],
   39: [
     ["For whom were the holy garments made?", "Aaron", "Moses", "Bezalel", "Joshua", "1"],
@@ -339,6 +377,7 @@ export default {
     ["How many names were on the stones?", "Twelve", "Ten", "Seven", "Seventy", "14"],
     ["How did the workers do everything?", "Just as the LORD commanded Moses", "As fast as they could", "As the Egyptians did", "In their own way", "32, 42"],
     ["What did Moses do when he saw the finished work?", "Blessed them", "Started over", "Wept", "Sent it away", "43"],
+    ["Which line best sums up Exodus 39?", "The priests' clothes are finished, and Moses blesses the work", "Moses goes up the mountain into the cloud for forty days", "Baby Moses is saved from the river, and later flees to Midian", "The craftsmen make the curtains and frames, with gifts to spare", "1-43"],
   ],
   40: [
     "y-exo40",
@@ -348,5 +387,6 @@ export default {
     ["Why could Moses not go into the tent?", "The cloud rested on it and God's glory filled it", "The door was locked", "He was too tired", "It was not finished", "35"],
     ["When did the Israelites set out on their journey?", "When the cloud was lifted up", "Every seventh day", "When Aaron blew a horn", "At the new moon", "36"],
     ["What was in the cloud at night?", "Fire", "Stars", "Rain", "A voice", "38"],
+    ["Which line best sums up Exodus 40?", "The tabernacle is set up, and God's glory fills it", "Laws about servants and about people who hurt others", "God chooses Bezalel and Oholiab as craftsmen", "Pharaoh makes the slaves gather their own straw", "1-38"],
   ],
 };

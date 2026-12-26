@@ -7,6 +7,7 @@ export default {
     ["What did Nehemiah confess?", "The sins of Israel, and his own", "That he was tired", "That he was rich", "Nothing", "6"],
     ["Which words did Nehemiah ask God to remember?", "God's words to Moses", "The king's words", "David's songs", "His father's", "8"],
     ["What job did Nehemiah have?", "Cupbearer to the king", "Builder", "Priest", "Soldier", "11"],
+    ["Which line best sums up Nehemiah 1?", "Nehemiah hears about the broken wall and prays", "Builders work with tools in one hand and weapons near", "Ezra reads the law, and the people celebrate", "Guards are set, and those who came back are counted", "1-11"],
   ],
   2: [
     "y-neh2",
@@ -16,6 +17,7 @@ export default {
     ["When did Nehemiah look at the walls?", "At night", "At noon", "On a feast day", "During a storm", "12-13"],
     ["What did the people say?", "Let us rise up and build", "Go home", "It is too hard", "Who will pay?", "18"],
     ["Who laughed at the people for wanting to build?", "Sanballat, Tobiah and Geshem", "The king and queen", "Ezra and Hanani", "The priests", "19"],
+    ["Which line best sums up Nehemiah 2?", "The king lets Nehemiah go to Jerusalem", "The leaders sign a promise to keep God's law", "The wall is dedicated with two choirs", "People are chosen by lot to live in Jerusalem", "1-20"],
   ],
   3: [
     ["Who began the work at the Sheep Gate?", "Eliashib the high priest", "Nehemiah", "Ezra", "Tobiah", "1"],
@@ -24,6 +26,7 @@ export default {
     ["Who helped Shallum with the repairs?", "His daughters", "His sons-in-law", "His servants from Egypt", "His soldiers", "12"],
     ["Who would not bend down to do the work?", "The nobles of Tekoa", "The priests", "The goldsmiths", "The merchants", "5"],
     ["Where did many priests make repairs?", "Each in front of his own house", "Outside the city", "In Bethlehem", "On the roof", "28"],
+    ["Which line best sums up Nehemiah 3?", "Families each repair a part of the wall", "A long prayer that retells Israel's story", "Ezra reads the law, and the people celebrate", "People are chosen by lot to live in Jerusalem", "1-32"],
   ],
   4: [
     "x-neh4",
@@ -33,6 +36,7 @@ export default {
     ["What did Nehemiah tell the people to remember?", "The Lord, who is great and awesome", "The king", "Their gold", "Egypt", "14"],
     ["What stayed beside Nehemiah?", "The man with the trumpet", "A lion", "A scribe", "His horse", "18"],
     ["How long did the builders work each day?", "From dawn until the stars came out", "One hour", "Until noon", "Only at night", "21"],
+    ["Which line best sums up Nehemiah 4?", "Builders work with tools in one hand and weapons near", "The leaders sign a promise to keep God's law", "Nehemiah hears about the broken wall and prays", "A long prayer that retells Israel's story", "1-23"],
   ],
   5: [
     ["Why did the poor people cry out?", "They were hungry and in debt", "They were cold", "They were lost", "They wanted a king", "1-5"],
@@ -41,6 +45,7 @@ export default {
     ["What did Nehemiah shake out to make his point?", "The fold of his robe", "A rug", "A bag of coins", "A tree", "13"],
     ["What did Nehemiah not take as governor?", "The governor's food allowance", "Any rest", "Any advice", "A house", "14"],
     ["Why did Nehemiah not take the governor's food allowance?", "He feared God", "He was ill", "He was rich", "He forgot", "15"],
+    ["Which line best sums up Nehemiah 5?", "Nehemiah stops the rich from charging the poor", "A long prayer that retells Israel's story", "Ezra reads the law, and the people celebrate", "People are chosen by lot to live in Jerusalem", "1-19"],
   ],
   6: [
     "x-neh6",
@@ -50,6 +55,7 @@ export default {
     ["What did Nehemiah pray for?", "Strong hands", "Riches", "Rain", "A new king", "9"],
     ["Where did Shemaiah want Nehemiah to hide?", "In the temple", "In a cave", "In a well", "On a ship", "10"],
     ["What did the enemies understand when the wall was done?", "The work was done with God's help", "The wall was weak", "They had won", "Nehemiah was gone", "16"],
+    ["Which line best sums up Nehemiah 6?", "The wall is finished in fifty-two days", "Nehemiah corrects the people when he comes back", "A long prayer that retells Israel's story", "People are chosen by lot to live in Jerusalem", "1-19"],
   ],
   7: [
     ["Who was put in charge of Jerusalem?", "Hanani and Hananiah", "Tobiah and Sanballat", "Ezra and Joshua", "Shallum and Baruch", "2"],
@@ -58,6 +64,7 @@ export default {
     ["What book did Nehemiah find?", "A list of the first families to return", "A book of songs", "The book of kings", "A book of maps", "5"],
     ["How many people were in the whole group?", "42,360", "300", "1,000", "600,000", "66"],
     ["Who gave to the work?", "The governor, the leaders and the people", "Only the king", "No one", "Only the priests", "70-72"],
+    ["Which line best sums up Nehemiah 7?", "Guards are set, and those who came back are counted", "Builders work with tools in one hand and weapons near", "Families each repair a part of the wall", "The leaders sign a promise to keep God's law", "1-73"],
   ],
   8: [
     "x-neh8", "y-neh8",
@@ -67,6 +74,7 @@ export default {
     ["What did the people answer when Ezra blessed the LORD?", "Amen, Amen", "Never", "Hallelujah to the king", "Be quiet", "6"],
     ["What did the Levites do for the people?", "Helped them understand the law", "Gave them money", "Built their houses", "Sold them bread", "7-8"],
     ["What did the people make from branches?", "Booths", "Boats", "Baskets", "Brooms", "14-16"],
+    ["Which line best sums up Nehemiah 8?", "Ezra reads the law, and the people celebrate", "Families each repair a part of the wall", "Nehemiah stops the rich from charging the poor", "Builders work with tools in one hand and weapons near", "1-18"],
   ],
   9: [
     ["What did the people wear as they fasted?", "Sackcloth", "White robes", "Armor", "New clothes", "1"],
@@ -76,6 +84,7 @@ export default {
     ["What did God give the people from heaven?", "Bread", "Gold", "Fire only", "Books", "15"],
     ["How did the people describe God?", "Ready to forgive, gracious and compassionate", "Quick to anger", "Far away", "Forgetful", "17"],
     ["What did the people do at the end of the prayer?", "Made a written agreement", "Built a tower", "Went to war", "Chose a king", "38"],
+    ["Which line best sums up Nehemiah 9?", "A long prayer that retells Israel's story", "The wall is finished in fifty-two days", "Nehemiah stops the rich from charging the poor", "Builders work with tools in one hand and weapons near", "1-38"],
   ],
   10: [
     ["Whose name was first on the sealed agreement?", "Nehemiah's", "Ezra's", "Eliashib's", "Tobiah's", "1"],
@@ -84,6 +93,7 @@ export default {
     ["What did the people promise to give each year for God's house?", "A third of a shekel", "A gold crown", "Ten sheep each", "Nothing", "32"],
     ["What did the people promise to bring to God?", "The first of their crops", "Their oldest animals", "Leftover bread", "Stones", "35"],
     ["What did they promise about God's house?", "We will not neglect it", "We will move it", "We will close it", "We will sell it", "39"],
+    ["Which line best sums up Nehemiah 10?", "The leaders sign a promise to keep God's law", "The king lets Nehemiah go to Jerusalem", "The wall is finished in fifty-two days", "Guards are set, and those who came back are counted", "1-39"],
   ],
   11: [
     ["Where did the leaders live?", "Jerusalem", "Babylon", "Jericho", "Bethlehem", "1"],
@@ -92,6 +102,7 @@ export default {
     ["Whom did the people bless?", "Those who offered to live in Jerusalem", "Those who left", "The enemies", "The merchants", "2"],
     ["Who led the thanksgiving in prayer?", "Mattaniah", "Tobiah", "Sanballat", "Geshem", "17"],
     ["Where did most of the people live?", "In their own towns", "In tents", "In the temple", "By the sea", "3, 20"],
+    ["Which line best sums up Nehemiah 11?", "People are chosen by lot to live in Jerusalem", "Nehemiah hears about the broken wall and prays", "Guards are set, and those who came back are counted", "Ezra reads the law, and the people celebrate", "1-36"],
   ],
   12: [
     ["Who are listed at the start of this chapter?", "Priests and Levites", "Kings of Egypt", "Soldiers", "Merchants", "1"],
@@ -100,6 +111,7 @@ export default {
     ["Where did the two choirs walk?", "On top of the wall", "In the river", "Around Jericho", "Through the desert", "31, 38"],
     ["How far away was the joy of Jerusalem heard?", "Far away", "Only in one house", "Nowhere", "Only at the gate", "43"],
     ["Who else rejoiced with the men?", "The women and children", "The enemies", "The Egyptians", "No one", "43"],
+    ["Which line best sums up Nehemiah 12?", "The wall is dedicated with two choirs", "The king lets Nehemiah go to Jerusalem", "Builders work with tools in one hand and weapons near", "A long prayer that retells Israel's story", "1-47"],
   ],
   13: [
     ["What had Eliashib given Tobiah?", "A large room in God's house", "A field", "A crown", "A ship", "4-5"],
@@ -108,5 +120,6 @@ export default {
     ["What were people doing on the Sabbath?", "Working and selling", "Praying all day", "Resting", "Fasting", "15-16"],
     ["What did Nehemiah do before the Sabbath began?", "Had the gates shut", "Rang a bell", "Lit a fire", "Left the city", "19"],
     ["What did Nehemiah ask of God at the end?", "Remember me for good", "Give me gold", "Make me king", "Send me home", "31"],
+    ["Which line best sums up Nehemiah 13?", "Nehemiah corrects the people when he comes back", "The wall is finished in fifty-two days", "The leaders sign a promise to keep God's law", "Builders work with tools in one hand and weapons near", "1-31"],
   ],
 };

@@ -7,6 +7,7 @@ export default {
     ["Among what trees did the man stand?", "Myrtle trees", "Oaks", "Palms", "Figs", "8"],
     ["What kind of words did the LORD speak to the angel?", "Kind and comforting words", "Angry words", "Riddles", "No words", "13"],
     ["How many horns did Zechariah see?", "Four", "Seven", "Ten", "Two", "18"],
+    ["Which line best sums up Zechariah 1?", "A man among myrtle trees, and four horns", "Is fasting for God, or for yourselves?", "A flying scroll and a woman in a basket", "Old people and children will fill Jerusalem's streets", "1-21"],
   ],
   2: [
     ["What did the man have in his hand?", "A measuring line", "A sword", "A lamp", "A scroll", "1"],
@@ -15,6 +16,7 @@ export default {
     ["What will the LORD be around the city?", "A wall of fire", "A river", "A forest", "A fence", "5"],
     ["What are God's people to Him?", "The apple of His eye", "A heavy load", "Grains of sand", "Strangers", "8"],
     ["What does God tell Zion to do?", "Sing for joy", "Hide", "Be sad", "Leave", "10"],
+    ["Which line best sums up Zechariah 2?", "Jerusalem will need no walls", "A king comes humble, riding on a donkey", "God will gather His people like a flock", "Two staffs, and thirty pieces of silver", "1-13"],
   ],
   3: [
     ["Who stood before the angel of the LORD?", "Joshua the high priest", "David", "Haggai", "Darius", "1"],
@@ -23,6 +25,7 @@ export default {
     ["What was given to Joshua?", "Clean, rich robes", "A sword", "A horse", "A house", "4"],
     ["What was put on Joshua's head?", "A clean turban", "A gold crown", "A helmet", "Oil", "5"],
     ["What does God say He will bring?", "My servant the Branch", "A great army", "A new sea", "A golden ship", "8"],
+    ["Which line best sums up Zechariah 3?", "Joshua the high priest gets clean clothes", "The LORD will be king over all the earth", "God will gather His people like a flock", "A fountain to wash away sin, and a shepherd struck", "1-10"],
   ],
   4: [
     "x-zec4",
@@ -32,6 +35,7 @@ export default {
     ["What would the great mountain become before Zerubbabel?", "A plain", "A river", "A tower", "A garden", "7"],
     ["Whose hands would finish the temple?", "Zerubbabel's", "Joshua's", "Darius's", "The angel's", "9"],
     ["What should no one despise?", "The day of small things", "The rain", "Old songs", "Hard work", "10"],
+    ["Which line best sums up Zechariah 4?", "A gold lampstand and two olive trees", "Jerusalem will mourn for the one they pierced", "A king comes humble, riding on a donkey", "God will gather His people like a flock", "1-14"],
   ],
   5: [
     ["What did Zechariah see flying?", "A scroll", "An eagle", "A lamp", "A horse", "1"],
@@ -40,6 +44,7 @@ export default {
     ["What did Zechariah see next?", "A basket, or ephah", "A ship", "A door", "A well", "6"],
     ["Who was sitting inside the basket?", "A woman", "A king", "A lion", "A child", "7"],
     ["Where was the basket being taken?", "The land of Shinar", "Egypt", "Bethlehem", "Rome", "11"],
+    ["Which line best sums up Zechariah 5?", "A flying scroll and a woman in a basket", "A man among myrtle trees, and four horns", "Jerusalem will need no walls", "Two staffs, and thirty pieces of silver", "1-11"],
   ],
   6: [
     ["How many chariots did Zechariah see?", "Four", "Two", "Seven", "Twelve", "1"],
@@ -48,6 +53,7 @@ export default {
     ["What did the chariots stand for?", "Four spirits, or winds, of heaven", "Four kings", "Four rivers", "Four cities", "5"],
     ["What was placed on Joshua's head?", "A crown", "A basket", "A helmet", "A stone", "11"],
     ["What will the man named Branch build?", "The temple of the LORD", "A ship", "A road", "A wall in Babylon", "12"],
+    ["Which line best sums up Zechariah 6?", "Four chariots, and a crown for Joshua", "Jerusalem will need no walls", "God will gather His people like a flock", "A king comes humble, riding on a donkey", "1-15"],
   ],
   7: [
     ["What did the men of Bethel ask about?", "Whether to keep weeping and fasting", "How to build a ship", "Where to buy grain", "Who was king", "2-3"],
@@ -56,6 +62,7 @@ export default {
     ["Whom must people not hurt?", "The widow, orphan, stranger and poor", "Only kings", "Only friends", "Only priests", "10"],
     ["How did the people make their hearts?", "Hard like flint", "Soft like wax", "Light like air", "Warm like fire", "12"],
     ["What happened when God's people cried out?", "God did not listen, since they had not listened", "It rained", "An army helped", "The king answered", "13"],
+    ["Which line best sums up Zechariah 7?", "Is fasting for God, or for yourselves?", "A gold lampstand and two olive trees", "Joshua the high priest gets clean clothes", "Two staffs, and thirty pieces of silver", "1-14"],
   ],
   8: [
     ["What will Jerusalem be called?", "The City of Truth, or faithful city", "The City of Gold", "The Lost City", "The Little City", "3"],
@@ -64,6 +71,7 @@ export default {
     ["What are the people to speak to each other?", "The truth", "Riddles", "Secrets", "Nothing", "16"],
     ["What will the fasts become?", "Joyful feasts", "Battles", "Races", "Sad days", "19"],
     ["What will people from the nations say?", "Let us go with you, for God is with you", "Go away", "Give us gold", "Who are you?", "23"],
+    ["Which line best sums up Zechariah 8?", "Old people and children will fill Jerusalem's streets", "Joshua the high priest gets clean clothes", "The LORD will be king over all the earth", "A fountain to wash away sin, and a shepherd struck", "1-23"],
   ],
   9: [
     ["Which rich city would lose its wealth?", "Tyre", "Bethlehem", "Hebron", "Nineveh", "3-4"],
@@ -72,6 +80,7 @@ export default {
     ["What will the king speak to the nations?", "Peace", "War", "Riddles", "Nothing", "10"],
     ["What are the prisoners called?", "Prisoners of hope", "Prisoners of war", "Lost sheep", "Slaves of Tyre", "12"],
     ["What will God's people be like?", "Jewels in a crown", "Dust", "Broken cups", "Dry grass", "16"],
+    ["Which line best sums up Zechariah 9?", "A king comes humble, riding on a donkey", "A flying scroll and a woman in a basket", "A man among myrtle trees, and four horns", "Joshua the high priest gets clean clothes", "1-17"],
   ],
   10: [
     ["From whom should people ask for rain?", "The LORD", "Idols", "The king", "The clouds", "1"],
@@ -80,6 +89,7 @@ export default {
     ["How will God make the house of Judah strong?", "Like a royal horse in battle", "Like a sleeping cat", "Like a small bird", "Like a reed", "3"],
     ["How will God call His people?", "He will whistle for them", "He will write to them", "He will ring a bell", "He will send ravens", "8"],
     ["In what will God make His people strong?", "In the LORD", "In gold", "In walls", "In horses", "12"],
+    ["Which line best sums up Zechariah 10?", "God will gather His people like a flock", "Four chariots, and a crown for Joshua", "A gold lampstand and two olive trees", "The LORD will be king over all the earth", "1-12"],
   ],
   11: [
     ["Which land is told to open its doors?", "Lebanon", "Egypt", "Edom", "Greece", "1"],
@@ -88,6 +98,7 @@ export default {
     ["What was the shepherd's pay?", "Thirty pieces of silver", "A gold crown", "A sheep", "Ten loaves", "12"],
     ["Where was the money thrown?", "To the potter in the LORD's house", "Into the sea", "Over a wall", "Into a fire", "13"],
     ["What does the worthless shepherd do?", "Leaves the flock", "Feeds the flock", "Heals the sheep", "Counts the lambs", "17"],
+    ["Which line best sums up Zechariah 11?", "Two staffs, and thirty pieces of silver", "Four chariots, and a crown for Joshua", "Old people and children will fill Jerusalem's streets", "Is fasting for God, or for yourselves?", "1-17"],
   ],
   12: [
     ["What did the LORD stretch out?", "The heavens", "A rope", "A net", "A road", "1"],
@@ -96,6 +107,7 @@ export default {
     ["What will the weakest be like on that day?", "David", "A child", "A lamb", "Goliath", "8"],
     ["What will God pour out?", "The Spirit of grace and prayer", "Gold", "Honey", "Sand", "10"],
     ["Whom will the people look on and mourn for?", "The one they pierced", "A lost king of Egypt", "A soldier", "A stranger", "10"],
+    ["Which line best sums up Zechariah 12?", "Jerusalem will mourn for the one they pierced", "Four chariots, and a crown for Joshua", "Old people and children will fill Jerusalem's streets", "A gold lampstand and two olive trees", "1-14"],
   ],
   13: [
     ["What will be opened for David's house?", "A fountain", "A gate", "A treasure box", "A tomb", "1"],
@@ -104,6 +116,7 @@ export default {
     ["What will false prophets say they are?", "Farmers", "Kings", "Angels", "Priests", "5"],
     ["What happens when the shepherd is struck?", "The sheep are scattered", "The sheep fight", "The sheep sleep", "The sheep sing", "7"],
     ["What metals does God say He will test people like?", "Silver and gold", "Iron and lead", "Bronze and tin", "Copper", "9"],
+    ["Which line best sums up Zechariah 13?", "A fountain to wash away sin, and a shepherd struck", "Joshua the high priest gets clean clothes", "Is fasting for God, or for yourselves?", "Old people and children will fill Jerusalem's streets", "1-9"],
   ],
   14: [
     ["What will happen to the Mount of Olives?", "It will split in two", "It will sink in the sea", "It will catch fire", "It will turn to gold", "4"],
@@ -112,5 +125,6 @@ export default {
     ["Which feast will the nations keep?", "The Feast of Booths", "Passover", "Purim", "Weeks", "16"],
     ["What will those lack who do not go up to worship?", "Rain", "Gold", "Songs", "Horses", "17"],
     ["What will be written on the horses' bells?", "Holy to the LORD", "Made in Egypt", "King David", "Peace to all", "20"],
+    ["Which line best sums up Zechariah 14?", "The LORD will be king over all the earth", "A flying scroll and a woman in a basket", "Four chariots, and a crown for Joshua", "Old people and children will fill Jerusalem's streets", "1-21"],
   ],
 };

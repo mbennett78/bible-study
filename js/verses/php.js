@@ -12,6 +12,7 @@ export default {
       old: [
         ["johnson", "\"As a prisoner he preached and defended the gospel.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul was under guard, yet he saw good news in it. His chains made people curious, and even the palace guard heard about Christ.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_05.htm" }],
     },
     { v: [19, 26], head: "To live is Christ",
       text: "Paul may live or he may die, and he isn't afraid of either one. If he lives, he gets to help them. If he dies, he gets to be with Jesus.",
@@ -41,6 +42,7 @@ export default {
         ["gill", "\"Though he took that which he had not before, he lost nothing of what he had.\""],
         ["johnson", "\"The divine glory was exchanged for human lowliness.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The mind of Christ shows itself in humility, obedience and sacrifice. He did not cling to His own glory.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_09.htm" }],
     },
     { v: [12, 18], head: "God is working in you",
       text: "We have a part to do, and God is the one working inside us so that we can do it. Do it without grumbling, and you will shine like stars.",
@@ -80,6 +82,7 @@ export default {
         ["moody", "\"Grace teaches men to live like God.\""],
         ["johnson", "\"There our Lord dwells, and from thence he will come.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul asks to be copied only as far as he copies Christ. It helps to notice people who live well, and to become a good example ourselves.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_13.htm" }],
     },
   ],
   4: [
@@ -96,6 +99,7 @@ export default {
         ["moody", "\"Our great matters are little to His power; our little matters are great to His love.\""],
         ["gill", "\"There are many things that saints are to be careful for,\" such as their health and their families."],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul's answer to worry is to pray about everything and to say thank you as we ask. The peace that follows is a gift from God.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_17.htm" }],
     },
     { v: [10, 13], head: "The secret of being content",
       text: "Paul has been hungry, and he has been full. He learned how to be all right either way, because Christ gives him strength.",

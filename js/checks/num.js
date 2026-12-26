@@ -7,6 +7,7 @@ export default {
     ["Who helped Moses count?", "Aaron and a man from each tribe", "Pharaoh's men", "Only Joshua", "The children", "3-4"],
     ["What was the total number of men?", "603,550", "12,000", "1,000", "300", "46"],
     ["Which tribe was not counted with the others?", "Levi", "Judah", "Dan", "Reuben", "47-49"],
+    ["Which line best sums up Numbers 1?", "Moses counts the men who can go to war", "The Nazirite vow and the priests' blessing", "Balaam's donkey sees an angel in the road", "Aaron's staff grows buds and almonds", "1-54"],
   ],
   2: [
     ["What did each family camp beside?", "Its flag, or standard", "A well", "A tree", "A tower", "2"],
@@ -15,6 +16,7 @@ export default {
     ["Which tribe's camp was on the south?", "Reuben", "Dan", "Judah", "Ephraim", "10"],
     ["Which tribe's camp was on the west?", "Ephraim", "Judah", "Reuben", "Dan", "18"],
     ["Which camp set out last?", "Dan", "Judah", "Reuben", "Levi", "31"],
+    ["Which line best sums up Numbers 2?", "Where each tribe camps around the tabernacle", "Offerings for the feasts of the seventh month", "Tribal leaders bring twelve days of gifts", "Balaam speaks of a star that will come from Jacob", "1-34"],
   ],
   3: [
     ["Whom did the LORD give to help Aaron?", "The Levites", "The soldiers", "The tribe of Dan", "The Egyptians", "6-9"],
@@ -23,6 +25,7 @@ export default {
     ["What were Levi's three sons called?", "Gershon, Kohath and Merari", "Shem, Ham and Japheth", "Peter, James and John", "Saul, David and Solomon", "17"],
     ["What did Kohath's family take care of?", "The ark, table and lampstand", "The tents of the soldiers", "The animals", "The roads", "31"],
     ["Who camped on the east side of the tabernacle?", "Moses, Aaron and his sons", "The people of Dan", "The strangers", "The women", "38"],
+    ["Which line best sums up Numbers 3?", "The Levites are counted and given their work", "Reuben and Gad ask to live east of the Jordan", "Water with ashes of a red heifer makes people clean", "The people refuse to go in and must wander forty years", "1-51"],
   ],
   4: [
     ["How old were the Levites who worked at the tent of meeting?", "Thirty to fifty years old", "Ten to twenty", "Sixty and older", "Any age", "3"],
@@ -31,6 +34,7 @@ export default {
     ["What must Kohath's family not do?", "Touch the holy things", "Walk", "Speak", "Eat", "15"],
     ["What did Gershon's family carry?", "The curtains of the tabernacle", "The ark", "The boards only", "The food", "24-25"],
     ["What did Merari's family carry?", "The boards, bars and pillars", "The lampstand", "The curtains", "The altar of gold", "29-31"],
+    ["Which line best sums up Numbers 4?", "What each Levite family carries when the camp moves", "Offerings for the new land, and tassels as reminders", "The people want meat, and seventy elders share the load", "A second counting of the people, forty years later", "1-49"],
   ],
   5: [
     ["Where were unclean people to stay for a time?", "Outside the camp", "In the holy place", "With the king", "In Egypt", "2-3"],
@@ -39,6 +43,7 @@ export default {
     ["How much extra did a guilty person pay?", "A fifth", "Half", "Double", "Nothing", "7"],
     ["To whom did a troubled husband bring his wife?", "The priest", "The king", "His father", "The elders of Egypt", "15"],
     ["What was mixed with the holy water?", "Dust from the tabernacle floor", "Honey", "Salt", "Oil", "17"],
+    ["Which line best sums up Numbers 5?", "Making wrongs right, and a test for a jealous husband", "Cities for Levites, and safe cities for accidental deaths", "A bronze snake is lifted up for those who were bitten", "Offerings for each day, week, month and feast", "1-31"],
   ],
   6: [
     "x-num6",
@@ -48,6 +53,7 @@ export default {
     ["When was a Nazirite's hair shaved off?", "When the vow was finished", "Every day", "At birth", "Never", "18"],
     ["Who was to bless the people?", "Aaron and his sons", "Joshua", "The soldiers", "The children", "23"],
     ["What does the blessing ask the LORD to give?", "Peace", "Gold", "Rain", "Victory", "26"],
+    ["Which line best sums up Numbers 6?", "The Nazirite vow and the priests' blessing", "A list of the camps from Egypt to the Jordan", "Twelve spies explore the land of Canaan", "Balaam's donkey sees an angel in the road", "1-27"],
   ],
   7: [
     ["What did the leaders bring for the tabernacle?", "Six covered wagons and twelve oxen", "A gold boat", "Forty camels", "Horses", "3"],
@@ -56,6 +62,7 @@ export default {
     ["For how many days did the leaders bring offerings?", "Twelve", "Seven", "Forty", "Three", "11, 78"],
     ["Which tribe's leader brought his offering first?", "Judah's", "Dan's", "Levi's", "Reuben's", "12"],
     ["From where did God speak to Moses?", "Above the mercy seat", "From the river", "From a tree", "From a tower", "89"],
+    ["Which line best sums up Numbers 7?", "Tribal leaders bring twelve days of gifts", "The borders of the land are drawn", "Balaam's donkey sees an angel in the road", "Moses counts the men who can go to war", "1-89"],
   ],
   8: [
     ["How many lamps were on the lampstand?", "Seven", "Three", "Twelve", "One", "2"],
@@ -64,6 +71,7 @@ export default {
     ["What did the Levites do with their clothes?", "Washed them", "Burned them", "Tore them", "Gave them away", "7"],
     ["Who laid hands on the Levites?", "The people of Israel", "Pharaoh", "The strangers", "Joshua only", "10"],
     ["At what age did a Levite retire from the work?", "Fifty", "Thirty", "Twenty", "Eighty", "25"],
+    ["Which line best sums up Numbers 8?", "The Levites are washed and set apart to serve", "Where each tribe camps around the tabernacle", "Making wrongs right, and a test for a jealous husband", "Reuben and Gad ask to live east of the Jordan", "1-26"],
   ],
   9: [
     ["What feast did the people keep in the wilderness?", "Passover", "Purim", "A wedding feast", "Harvest of grapes", "2"],
@@ -72,6 +80,7 @@ export default {
     ["What covered the tabernacle by day?", "A cloud", "A net", "Snow", "Leaves", "15"],
     ["What did the cloud look like at night?", "Fire", "Water", "Snow", "Gold dust", "15"],
     ["When did the people move their camp?", "When the cloud lifted", "Every morning", "When Aaron was tired", "When it rained", "17"],
+    ["Which line best sums up Numbers 9?", "A second Passover, and the cloud that guides the camp", "Making wrongs right, and a test for a jealous husband", "Women who inherit land marry within their own tribe", "Cities for Levites, and safe cities for accidental deaths", "1-23"],
   ],
   10: [
     "ar29",
@@ -81,6 +90,7 @@ export default {
     ["Whom did Moses ask to come with them?", "Hobab", "Pharaoh", "Balaam", "Korah", "29"],
     ["What went ahead to find a resting place?", "The ark of the covenant", "A lion", "An army", "A herd", "33"],
     ["What did Moses say when the ark set out?", "Rise up, O LORD", "Sit down", "Good night", "Be careful", "35"],
+    ["Which line best sums up Numbers 10?", "Two silver trumpets, and Israel leaves Sinai", "Water with ashes of a red heifer makes people clean", "Some of Israel join in worshiping Baal at Peor", "Tribal leaders bring twelve days of gifts", "1-36"],
   ],
   11: [
     "y-num11",
@@ -90,6 +100,7 @@ export default {
     ["What did Moses tell God?", "The people are too heavy a load for me", "I want to be king", "I want to go to Egypt", "I am not tired", "14"],
     ["How many elders were chosen to help Moses?", "Seventy", "Seven", "Twelve", "Two", "16"],
     ["Who kept prophesying in the camp?", "Eldad and Medad", "Nadab and Abihu", "Dathan and Abiram", "Joshua and Caleb", "26"],
+    ["Which line best sums up Numbers 11?", "The people want meat, and seventy elders share the load", "Cities for Levites, and safe cities for accidental deaths", "The people refuse to go in and must wander forty years", "The Nazirite vow and the priests' blessing", "1-35"],
   ],
   12: [
     "y-num12",
@@ -99,6 +110,7 @@ export default {
     ["How did God say He speaks with Moses?", "Mouth to mouth, clearly", "Only in dreams", "By letter", "Through a raven", "8"],
     ["Who prayed for Miriam to be healed?", "Moses", "Joshua", "A priest of Egypt", "No one", "13"],
     ["How long was Miriam outside the camp?", "Seven days", "One day", "Forty days", "One year", "15"],
+    ["Which line best sums up Numbers 12?", "Miriam and Aaron speak against Moses", "The Levites are counted and given their work", "The borders of the land are drawn", "Rules about keeping vows", "1-16"],
   ],
   13: [
     "x-num13", "x-num13b",
@@ -108,6 +120,7 @@ export default {
     ["What did they say the land flowed with?", "Milk and honey", "Oil and wine", "Gold and silver", "Rivers of fish", "27"],
     ["Who said, \"We are well able to take it\"?", "Caleb", "Aaron", "Miriam", "Korah", "30"],
     ["What did the spies say they felt like beside the giants?", "Grasshoppers", "Lions", "Trees", "Eagles", "33"],
+    ["Which line best sums up Numbers 13?", "Twelve spies explore the land of Canaan", "The Levites are washed and set apart to serve", "Offerings for the feasts of the seventh month", "Two silver trumpets, and Israel leaves Sinai", "1-33"],
   ],
   14: [
     "law13", "law19",
@@ -117,6 +130,7 @@ export default {
     ["What did Moses ask God to do?", "Forgive the people", "Leave them", "Send them home", "Give him a crown", "19"],
     ["How is God described in this chapter?", "Slow to anger and full of love", "Quick to anger", "Far away", "Tired", "18"],
     ["How did the battle go when people went without God?", "They were beaten", "They won", "No one came", "They made peace", "44-45"],
+    ["Which line best sums up Numbers 14?", "The people refuse to go in and must wander forty years", "What each Levite family carries when the camp moves", "The people want meat, and seventy elders share the load", "Making wrongs right, and a test for a jealous husband", "1-45"],
   ],
   15: [
     ["What were the people to bring with their offerings?", "Flour, oil and wine", "Gold and silver", "Fish and bread", "Wool", "4-5"],
@@ -125,6 +139,7 @@ export default {
     ["What was a man caught doing on the Sabbath?", "Gathering sticks", "Fishing", "Sleeping", "Singing", "32"],
     ["What did the people put on the corners of their clothes?", "Tassels", "Bells", "Buttons", "Shells", "38"],
     ["What were the tassels to help them do?", "Remember God's commands", "Walk faster", "Stay warm", "Look rich", "39"],
+    ["Which line best sums up Numbers 15?", "Offerings for the new land, and tassels as reminders", "A second Passover, and the cloud that guides the camp", "Making wrongs right, and a test for a jealous husband", "Some of Israel join in worshiping Baal at Peor", "1-41"],
   ],
   16: [
     "y-num16",
@@ -134,6 +149,7 @@ export default {
     ["Who would not come when Moses called?", "Dathan and Abiram", "Joshua and Caleb", "Eldad and Medad", "Eleazar and Ithamar", "12"],
     ["What was made from the censers?", "A covering for the altar", "Swords", "Cups", "A crown", "38-39"],
     ["Who stood between the dead and the living?", "Aaron", "Korah", "Joshua", "Miriam", "47-48"],
+    ["Which line best sums up Numbers 16?", "Korah leads a revolt against Moses and Aaron", "The Levites are washed and set apart to serve", "A list of the camps from Egypt to the Jordan", "Offerings for the feasts of the seventh month", "1-50"],
   ],
   17: [
     "x-num17",
@@ -143,6 +159,7 @@ export default {
     ["Where did Moses put the rods?", "In the tent, before the LORD", "In the river", "On a hill", "In his own tent", "7"],
     ["What was God trying to stop?", "The people's grumbling", "The rain", "A war with Moab", "The manna", "5"],
     ["Where was Aaron's rod kept afterward?", "Before the testimony, as a sign", "In Egypt", "In a river", "In Korah's tent", "10"],
+    ["Which line best sums up Numbers 17?", "Aaron's staff grows buds and almonds", "The borders of the land are drawn", "Moses counts the men who can go to war", "Rules about keeping vows", "1-13"],
   ],
   18: [
     ["Who were to help Aaron at the tent?", "The Levites", "The soldiers", "The strangers", "The tribe of Judah", "2-4"],
@@ -151,6 +168,7 @@ export default {
     ["What did God give the Levites?", "The tithe, or tenth", "A city of gold", "Horses", "A great field", "21"],
     ["What did the Levites give from their tithe?", "A tenth of it", "All of it", "Nothing", "Half of it", "26"],
     ["Which part were they to give the LORD?", "The best part", "The oldest part", "The smallest part", "The broken part", "29"],
+    ["Which line best sums up Numbers 18?", "What the priests and Levites do and what they receive", "A second Passover, and the cloud that guides the camp", "The people refuse to go in and must wander forty years", "The people want meat, and seventy elders share the load", "1-32"],
   ],
   19: [
     ["What color was the cow in this chapter?", "Red", "White", "Black", "Spotted", "2"],
@@ -159,6 +177,7 @@ export default {
     ["What was done with the cow's ashes?", "They were kept for the cleansing water", "They were thrown in the sea", "They were sold", "They were eaten", "9"],
     ["How long was a person unclean after touching a dead body?", "Seven days", "One hour", "A year", "Forty days", "11"],
     ["What was used to sprinkle the water?", "Hyssop", "A cup", "A spoon", "A feather", "18"],
+    ["Which line best sums up Numbers 19?", "Water with ashes of a red heifer makes people clean", "Zelophehad's daughters ask for land, and Joshua is chosen", "A second counting of the people, forty years later", "What each Levite family carries when the camp moves", "1-22"],
   ],
   20: [
     "x-num20",
@@ -169,6 +188,7 @@ export default {
     ["Which king would not let Israel pass through his land?", "The king of Edom", "The king of Egypt", "The king of Babylon", "The king of Tyre", "14, 18"],
     ["On which mountain did Aaron die?", "Mount Hor", "Mount Sinai", "Mount Nebo", "Mount Carmel", "25, 28"],
     ["Who became priest after Aaron?", "His son Eleazar", "Joshua", "Moses", "Korah", "26, 28"],
+    ["Which line best sums up Numbers 20?", "Moses strikes the rock, and Aaron dies", "Where each tribe camps around the tabernacle", "Reuben and Gad ask to live east of the Jordan", "The Nazirite vow and the priests' blessing", "1-29"],
   ],
   21: [
     "law15",
@@ -178,6 +198,7 @@ export default {
     ["What did Israel sing to?", "A well", "A mountain", "The moon", "A tree", "17"],
     ["Which king of the Amorites fought Israel?", "Sihon", "Balak", "Pharaoh", "Eglon", "21-23"],
     ["Which king of Bashan fought Israel?", "Og", "Saul", "Hiram", "Balak", "33"],
+    ["Which line best sums up Numbers 21?", "A bronze snake is lifted up for those who were bitten", "Offerings for each day, week, month and feast", "A second Passover, and the cloud that guides the camp", "What the priests and Levites do and what they receive", "1-35"],
   ],
   22: [
     "law14",
@@ -187,6 +208,7 @@ export default {
     ["Who stood in the road with a sword?", "The angel of the LORD", "Balak", "A robber", "Joshua", "22-23"],
     ["How many times did Balaam strike the donkey?", "Three", "Once", "Seven", "Ten", "28"],
     ["What could Balaam say?", "Only the word God put in his mouth", "Anything he liked", "Nothing at all", "Only what Balak wrote", "38"],
+    ["Which line best sums up Numbers 22?", "Balaam's donkey sees an angel in the road", "Korah leads a revolt against Moses and Aaron", "The Levites are washed and set apart to serve", "Twelve spies explore the land of Canaan", "1-41"],
   ],
   23: [
     ["How many altars did Balaam ask Balak to build?", "Seven", "One", "Three", "Twelve", "1"],
@@ -195,6 +217,7 @@ export default {
     ["What did Balaam say about God's blessing?", "I cannot take it back", "It is small", "It is for Moab", "It will soon end", "20"],
     ["What did Balaam compare Israel to?", "A lion", "A mouse", "A sheep", "A fish", "24"],
     ["What did Balak ask Balaam at last?", "Neither curse them nor bless them", "Curse yourself", "Go to Egypt", "Bless me", "25"],
+    ["Which line best sums up Numbers 23?", "Balaam is asked to curse Israel but blesses them twice", "Women who inherit land marry within their own tribe", "Korah leads a revolt against Moses and Aaron", "The people want meat, and seventy elders share the load", "1-30"],
   ],
   24: [
     ["Who came upon Balaam?", "The Spirit of God", "An army", "A great fear", "The king", "2"],
@@ -203,6 +226,7 @@ export default {
     ["What did Balak tell Balaam to do?", "Go home", "Stay for a feast", "Try again tomorrow", "Join the army", "11"],
     ["What would Balaam not go against, even for a house of gold?", "The command of the LORD", "His donkey", "Balak's wish", "His family", "13"],
     ["What did Balaam say would come out of Jacob?", "A star", "A river", "A tree", "A ship", "17"],
+    ["Which line best sums up Numbers 24?", "Balaam speaks of a star that will come from Jacob", "Offerings for the new land, and tassels as reminders", "Aaron's staff grows buds and almonds", "Israel fights Midian and shares what was taken", "1-25"],
   ],
   25: [
     ["Where was Israel staying?", "Shittim", "Jericho", "Egypt", "Hebron", "1"],
@@ -211,6 +235,7 @@ export default {
     ["Who acted to stop the sin?", "Phinehas", "Korah", "Balaam", "Caleb", "7"],
     ["Whose grandson was Phinehas?", "Aaron's", "Moses'", "Joshua's", "Balak's", "7, 11"],
     ["What did God promise Phinehas?", "A covenant of peace", "A palace", "A crown", "A long journey", "12"],
+    ["Which line best sums up Numbers 25?", "Some of Israel join in worshiping Baal at Peor", "A list of the camps from Egypt to the Jordan", "Twelve spies explore the land of Canaan", "Water with ashes of a red heifer makes people clean", "1-18"],
   ],
   26: [
     ["What did God tell Moses and Eleazar to do?", "Count the people again", "Build a wall", "Go back to Egypt", "Make trumpets", "1-2"],
@@ -219,6 +244,7 @@ export default {
     ["How was the land to be divided?", "By lot", "By a race", "By age", "By the king", "55"],
     ["Which tribe was counted by itself?", "Levi", "Judah", "Dan", "Asher", "57, 62"],
     ["Which two men were left from the first count?", "Caleb and Joshua", "Moses and Aaron", "Korah and Dathan", "Eldad and Medad", "65"],
+    ["Which line best sums up Numbers 26?", "A second counting of the people, forty years later", "Where each tribe camps around the tabernacle", "Tribal leaders bring twelve days of gifts", "Offerings for the new land, and tassels as reminders", "1-65"],
   ],
   27: [
     ["How many daughters did Zelophehad have?", "Five", "One", "Seven", "Twelve", "1"],
@@ -227,6 +253,7 @@ export default {
     ["What did Moses ask God to give the people?", "A new leader", "More manna", "A king from Egypt", "A ship", "16-17"],
     ["Whom did God choose to follow Moses?", "Joshua", "Caleb", "Eleazar", "Korah", "18"],
     ["What did Moses do to Joshua in front of everyone?", "Laid his hands on him", "Gave him a crown", "Cut his hair", "Gave him a horse", "22-23"],
+    ["Which line best sums up Numbers 27?", "Zelophehad's daughters ask for land, and Joshua is chosen", "A bronze snake is lifted up for those who were bitten", "Cities for Levites, and safe cities for accidental deaths", "A second Passover, and the cloud that guides the camp", "1-23"],
   ],
   28: [
     ["What is this chapter about?", "Offerings for each day and feast", "A battle", "A journey", "A list of kings", "2"],
@@ -235,6 +262,7 @@ export default {
     ["On which day were two more lambs added?", "The Sabbath", "The day before a battle", "The king's birthday", "The first day of the week", "9"],
     ["When else was there a special burnt offering?", "The beginning of each month", "When it rained", "When a baby was born", "Every hour", "11"],
     ["Which feast began on the fourteenth day of the first month?", "Passover", "Booths", "Purim", "Trumpets", "16"],
+    ["Which line best sums up Numbers 28?", "Offerings for each day, week, month and feast", "Balaam speaks of a star that will come from Jacob", "A list of the camps from Egypt to the Jordan", "Moses strikes the rock, and Aaron dies", "1-31"],
   ],
   29: [
     ["What day was the first of the seventh month?", "A day for blowing trumpets", "A day for planting", "A day of war", "A wedding day", "1"],
@@ -243,6 +271,7 @@ export default {
     ["How long was the feast that began on the fifteenth day?", "Seven days", "One day", "Three days", "Forty days", "12"],
     ["How many bulls were offered on the first day of the seven-day feast?", "Thirteen", "One", "Seven", "Forty", "13"],
     ["What was held on the eighth day?", "A solemn assembly", "A race", "A market", "A battle", "35"],
+    ["Which line best sums up Numbers 29?", "Offerings for the feasts of the seventh month", "Balaam speaks of a star that will come from Jacob", "Korah leads a revolt against Moses and Aaron", "Reuben and Gad ask to live east of the Jordan", "1-40"],
   ],
   30: [
     ["What is this chapter about?", "Keeping promises made to the LORD", "Counting people", "Dividing land", "Building altars", "2"],
@@ -251,6 +280,7 @@ export default {
     ["When could the father cancel the vow?", "On the day he heard it", "After ten years", "Never", "Only on the Sabbath", "5"],
     ["Whose vow always stood?", "A widow's", "A child's", "A stranger's", "A soldier's", "9"],
     ["To whom did Moses speak these words?", "The heads of the tribes", "Pharaoh", "The strangers", "The children", "1"],
+    ["Which line best sums up Numbers 30?", "Rules about keeping vows", "Aaron's staff grows buds and almonds", "The Levites are counted and given their work", "The borders of the land are drawn", "1-16"],
   ],
   31: [
     ["Which people did Israel fight?", "Midian", "Egypt", "Babylon", "Edom", "2-3"],
@@ -259,6 +289,7 @@ export default {
     ["How was metal from the battle made clean?", "It passed through fire", "It was painted", "It was buried", "It was sold", "22-23"],
     ["Who shared what was brought back?", "The soldiers and the rest of the people", "Only Moses", "Only the priests", "No one", "27"],
     ["How many of the soldiers were missing?", "None", "One hundred", "Half", "Twelve", "49"],
+    ["Which line best sums up Numbers 31?", "Israel fights Midian and shares what was taken", "Zelophehad's daughters ask for land, and Joshua is chosen", "Offerings for each day, week, month and feast", "A second counting of the people, forty years later", "1-54"],
   ],
   32: [
     "y-num32",
@@ -268,6 +299,7 @@ export default {
     ["What did Reuben and Gad promise to do?", "Fight beside the others first", "Pay gold", "Go back to Egypt", "Build a temple", "17-18"],
     ["What did Moses warn Reuben and Gad?", "Your sin will find you out", "Your sheep will run away", "The river will rise", "Winter is near", "23"],
     ["Which half tribe received land with Reuben and Gad?", "Manasseh", "Ephraim", "Judah", "Benjamin", "33"],
+    ["Which line best sums up Numbers 32?", "Reuben and Gad ask to live east of the Jordan", "Two silver trumpets, and Israel leaves Sinai", "The Levites are washed and set apart to serve", "Offerings for the feasts of the seventh month", "1-42"],
   ],
   33: [
     ["What is this chapter mostly?", "A list of Israel's camps", "A song", "A list of kings", "A dream", "1-2"],
@@ -276,6 +308,7 @@ export default {
     ["What was at Elim?", "Twelve springs and seventy palm trees", "A great wall", "A golden altar", "A palace", "9"],
     ["How old was Aaron when he died?", "123", "40", "80", "70", "39"],
     ["What were the people to destroy in Canaan?", "The idols and high places", "The trees", "The rivers", "The roads", "52"],
+    ["Which line best sums up Numbers 33?", "A list of the camps from Egypt to the Jordan", "Balaam's donkey sees an angel in the road", "Moses counts the men who can go to war", "The Levites are washed and set apart to serve", "1-56"],
   ],
   34: [
     ["What does this chapter describe?", "The borders of the land", "A feast", "A battle", "The ark", "2"],
@@ -284,6 +317,7 @@ export default {
     ["How many tribes would share this land?", "Nine and a half", "Twelve", "Two", "Seven", "13"],
     ["Which two men would divide the land?", "Eleazar and Joshua", "Moses and Aaron", "Korah and Dathan", "Balak and Balaam", "17"],
     ["Who was the leader named from Judah?", "Caleb", "Joshua", "Eleazar", "Phinehas", "19"],
+    ["Which line best sums up Numbers 34?", "The borders of the land are drawn", "Miriam and Aaron speak against Moses", "Israel fights Midian and shares what was taken", "Offerings for each day, week, month and feast", "1-29"],
   ],
   35: [
     "y-num35",
@@ -294,6 +328,7 @@ export default {
     ["Who could use a city of refuge?", "Israelites and strangers", "Only priests", "Only kings", "Only children", "15"],
     ["How long did the person stay in the city?", "Until the high priest died", "One day", "Forty days", "A week", "25"],
     ["How many witnesses were needed in a trial for murder?", "More than one", "None", "One", "One hundred", "30"],
+    ["Which line best sums up Numbers 35?", "Cities for Levites, and safe cities for accidental deaths", "A bronze snake is lifted up for those who were bitten", "Zelophehad's daughters ask for land, and Joshua is chosen", "Water with ashes of a red heifer makes people clean", "1-34"],
   ],
   36: [
     ["Whose land was this chapter about?", "Zelophehad's daughters'", "Caleb's", "Joshua's", "Aaron's", "2"],
@@ -302,5 +337,6 @@ export default {
     ["Where was each tribe's land to stay?", "In that tribe", "With the king", "With the Levites", "With strangers", "7, 9"],
     ["Did the daughters obey?", "Yes", "No", "Only one did", "Only for a year", "10"],
     ["Where were the people when God gave these commands?", "In the plains of Moab by the Jordan", "In Egypt", "In Jerusalem", "On Mount Sinai", "13"],
+    ["Which line best sums up Numbers 36?", "Women who inherit land marry within their own tribe", "Balaam is asked to curse Israel but blesses them twice", "A second counting of the people, forty years later", "What the priests and Levites do and what they receive", "1-13"],
   ],
 };

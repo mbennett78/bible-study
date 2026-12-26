@@ -8,6 +8,7 @@ export default {
     ["Whom is the Son much greater than, in this chapter?", "The angels", "No one", "Only the kings", "Only the priests", "4"],
     ["What are the angels told to do to the Son?", "Worship Him", "Teach Him", "Hide Him", "Guard His tomb", "6"],
     ["What are angels?", "Spirits sent to serve", "Kings of the earth", "People who have died", "Stars", "14"],
+    ["Which line best sums up Hebrews 1?", "The Son is greater than the angels", "Run the race with your eyes on Jesus", "People who lived by faith, from Abel to Rahab", "Keep growing in faith: hope is an anchor for the soul", "1-14"],
   ],
   2: [
     ["What must we do so we do not drift away?", "Pay close attention to what we heard", "Row harder", "Stay silent", "Build a wall", "1"],
@@ -16,6 +17,7 @@ export default {
     ["What does Jesus call those He makes holy?", "His brothers", "His soldiers", "His guests", "His teachers", "11"],
     ["Why did Jesus share in flesh and blood?", "To destroy the devil's power by His death", "To rule Israel", "To learn a trade", "To see the earth", "14"],
     ["Why can Jesus help those who are tempted?", "He Himself was tempted and suffered", "He never felt pain", "He lives far away", "He sends money", "18"],
+    ["Which line best sums up Hebrews 2?", "Jesus became like His brothers to help them", "The old tent, and Christ's offering made once", "Do not stop meeting together, and hold on", "Keep growing in faith: hope is an anchor for the soul", "1-18"],
   ],
   3: [
     ["Whom are we told to think about?", "Jesus", "Pharaoh", "Solomon", "Esau", "1"],
@@ -25,6 +27,7 @@ export default {
     ["How long did the fathers see God's works in the wilderness?", "Forty years", "Seven days", "Ten years", "One night", "9"],
     ["How often should we encourage one another?", "Every day", "Once a year", "Never", "Only on feast days", "13"],
     ["Why could they not enter God's rest?", "Unbelief", "The heat", "The river", "The walls", "19"],
+    ["Which line best sums up Hebrews 3?", "Jesus is greater than Moses: do not harden your hearts", "Keep growing in faith: hope is an anchor for the soul", "The old tent, and Christ's offering made once", "People who lived by faith, from Abel to Rahab", "1-19"],
   ],
   4: [
     "y-heb4",
@@ -34,6 +37,7 @@ export default {
     ["Who is our great high priest?", "Jesus, the Son of God", "Aaron", "Joshua", "Melchizedek", "14"],
     ["How is Jesus different from us, though tempted as we are?", "He was without sin", "He was never tired", "He was never sad", "He was never tempted", "15"],
     ["How may we come to the throne of grace?", "With confidence", "With gold", "With fear only", "With a sword", "16"],
+    ["Which line best sums up Hebrews 4?", "A rest for God's people, and a living word", "The old tent, and Christ's offering made once", "Welcome strangers, and Jesus is always the same", "Do not stop meeting together, and hold on", "1-16"],
   ],
   5: [
     ["From among whom was every high priest chosen?", "People", "Angels", "Kings only", "Soldiers", "1"],
@@ -42,6 +46,7 @@ export default {
     ["What did Jesus offer up with loud cries and tears?", "Prayers", "Gold", "Bread", "Songs", "7"],
     ["What did Jesus learn from what He suffered?", "Obedience", "A trade", "Greek", "War", "8"],
     ["What did the readers still need?", "Milk, not solid food", "Meat", "Honey", "Wine", "12"],
+    ["Which line best sums up Hebrews 5?", "Jesus the high priest, and milk instead of solid food", "Welcome strangers, and Jesus is always the same", "Run the race with your eyes on Jesus", "Jesus became like His brothers to help them", "1-14"],
   ],
   6: [
     ["What are we told to press on to?", "Maturity", "Riches", "Rome", "Rest", "1"],
@@ -50,6 +55,7 @@ export default {
     ["By whom did God swear when He made His promise to Abraham?", "Himself", "An angel", "Moses", "The heavens", "13"],
     ["What is it impossible for God to do?", "Lie", "Forgive", "Speak", "Create", "18"],
     ["What is our hope like?", "An anchor for the soul", "A candle in the wind", "A closed door", "A heavy load", "19"],
+    ["Which line best sums up Hebrews 6?", "Keep growing in faith: hope is an anchor for the soul", "Jesus is greater than Moses: do not harden your hearts", "Jesus became like His brothers to help them", "People who lived by faith, from Abel to Rahab", "1-20"],
   ],
   7: [
     ["Of what city was Melchizedek king?", "Salem", "Rome", "Babylon", "Sodom", "1"],
@@ -58,6 +64,7 @@ export default {
     ["Why does Jesus' priesthood last?", "He lives forever", "He is from Levi", "He was chosen by Rome", "He wrote the law", "24"],
     ["What does Jesus always live to do?", "Intercede, or pray, for us", "Rest", "Build", "Travel", "25"],
     ["How often did Jesus offer Himself?", "Once for all", "Every day", "Every year", "Seven times", "27"],
+    ["Which line best sums up Hebrews 7?", "Melchizedek, the priest who was also a king", "Do not stop meeting together, and hold on", "Welcome strangers, and Jesus is always the same", "A rest for God's people, and a living word", "1-28"],
   ],
   8: [
     ["Where is our high priest seated?", "At the right hand of the throne in heaven", "In Jerusalem", "On Mount Sinai", "In the tabernacle", "1"],
@@ -67,6 +74,7 @@ export default {
     ["Who will know the Lord in the new covenant?", "All, from least to greatest", "Only priests", "Only kings", "Only teachers", "11"],
     ["What will God not remember any more?", "Their sins", "Their names", "Their prayers", "Their tears", "12"],
     ["What has the first covenant become?", "Old", "Stronger", "Larger", "Hidden", "13"],
+    ["Which line best sums up Hebrews 8?", "A better covenant with better promises", "Run the race with your eyes on Jesus", "A rest for God's people, and a living word", "Welcome strangers, and Jesus is always the same", "1-13"],
   ],
   9: [
     ["What was in the first part of the tabernacle?", "The lampstand, the table and the bread", "The ark", "The bronze altar", "A well", "2"],
@@ -76,6 +84,7 @@ export default {
     ["What did Christ obtain for us?", "Eternal redemption", "A new city", "Long life on earth", "A gold crown", "12"],
     ["Without the shedding of blood, what is there not?", "Forgiveness", "Rain", "Light", "Music", "22"],
     ["What will Christ do for those who wait for Him?", "Appear a second time", "Send a letter", "Build an altar", "Forget them", "28"],
+    ["Which line best sums up Hebrews 9?", "The old tent, and Christ's offering made once", "Keep growing in faith: hope is an anchor for the soul", "Jesus the high priest, and milk instead of solid food", "Run the race with your eyes on Jesus", "1-28"],
   ],
   10: [
     ["What did the law have of good things to come?", "Only a shadow", "The full picture", "The end", "Nothing written", "1"],
@@ -85,6 +94,7 @@ export default {
     ["What should we stir one another up to do?", "Love and good deeds", "Argue", "Rest", "Travel", "24"],
     ["What should we not give up doing?", "Meeting together", "Sleeping", "Buying", "Waiting", "25"],
     ["By what will God's righteous one live?", "Faith", "Bread", "Strength", "Gold", "38"],
+    ["Which line best sums up Hebrews 10?", "Do not stop meeting together, and hold on", "The Son is greater than the angels", "Jesus became like His brothers to help them", "Jesus the high priest, and milk instead of solid food", "1-39"],
   ],
   11: [
     "act27", "y-heb11", "y-heb11b",
@@ -95,6 +105,7 @@ export default {
     ["What did Moses refuse to be called?", "The son of Pharaoh's daughter", "A servant of God", "A shepherd", "A Hebrew", "24"],
     ["What fell after being circled for seven days?", "The walls of Jericho", "The tower of Babel", "The temple", "The gates of Egypt", "30"],
     ["Which woman welcomed the spies in peace?", "Rahab", "Sarah", "Ruth", "Deborah", "31"],
+    ["Which line best sums up Hebrews 11?", "People who lived by faith, from Abel to Rahab", "Jesus the high priest, and milk instead of solid food", "Keep growing in faith: hope is an anchor for the soul", "Jesus became like His brothers to help them", "1-40"],
   ],
   12: [
     "x-heb12",
@@ -105,6 +116,7 @@ export default {
     ["What did Esau sell for one meal?", "His birthright", "His house", "His flock", "His bow", "16"],
     ["What are we receiving that cannot be shaken?", "A kingdom", "A mountain", "A tower", "A tree", "28"],
     ["What is our God?", "A consuming fire", "A quiet stream", "A far star", "A small light", "29"],
+    ["Which line best sums up Hebrews 12?", "Run the race with your eyes on Jesus", "Melchizedek, the priest who was also a king", "Jesus is greater than Moses: do not harden your hearts", "The old tent, and Christ's offering made once", "1-29"],
   ],
   13: [
     "act28", "y-heb13",
@@ -115,5 +127,6 @@ export default {
     ["Where did Jesus suffer?", "Outside the gate", "In the palace", "In the Most Holy Place", "On a ship", "12"],
     ["What sacrifice should we offer to God?", "Praise", "A bull", "Gold", "Grain", "15"],
     ["What does the writer call the Lord Jesus?", "The great Shepherd of the sheep", "The great King of Rome", "The great Builder of ships", "The great Farmer", "20"],
+    ["Which line best sums up Hebrews 13?", "Welcome strangers, and Jesus is always the same", "Jesus is greater than Moses: do not harden your hearts", "Melchizedek, the priest who was also a king", "The old tent, and Christ's offering made once", "1-25"],
   ],
 };

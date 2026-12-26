@@ -7,6 +7,7 @@ export default {
     ["To whom did they become an example?", "All the believers in Macedonia and Achaia", "The kings of Egypt", "The soldiers of Rome", "The sailors of Crete", "7"],
     ["From what did they turn to God?", "Idols", "Farming", "Reading", "Music", "9"],
     ["For whom were they waiting?", "God's Son from heaven", "A new king", "Titus", "A Roman ship", "10"],
+    ["Which line best sums up 1 Thessalonians 1?", "Paul thanks God for their faith and example", "The day of the Lord comes like a thief", "How to live, and hope for those who have died", "Draw near to God, and do not boast about tomorrow", "1-10"],
   ],
   2: [
     ["In which city had Paul been badly treated before?", "Philippi", "Corinth", "Ephesus", "Antioch", "2"],
@@ -15,6 +16,7 @@ export default {
     ["What did Paul share with them besides the gospel?", "His own life", "His gold", "His house", "His ship", "8"],
     ["How did Paul work so as not to be a burden?", "Night and day", "One hour a day", "Only on feast days", "Not at all", "9"],
     ["How did they accept the word Paul preached?", "As the word of God", "As a song", "As a story", "As a law of Rome", "13"],
+    ["Which line best sums up 1 Thessalonians 2?", "Paul remembers his work among them", "How to care for widows and elders", "Timothy must train himself and set an example", "No favorites, and faith shown by what we do", "1-20"],
   ],
   3: [
     ["Whom did Paul send to strengthen them?", "Timothy", "Titus", "Barnabas", "Mark", "2"],
@@ -23,6 +25,7 @@ export default {
     ["What did Paul pray for night and day?", "To see their face again", "To go home", "To be rich", "To rest", "10"],
     ["What did Paul pray would increase?", "Their love for one another and for all", "Their land", "Their numbers in the army", "Their fame", "12"],
     ["What did Paul want their hearts to be?", "Blameless in holiness", "Full of worry", "Quiet and cold", "Proud", "13"],
+    ["Which line best sums up 1 Thessalonians 3?", "Timothy brings good news about them", "Paul thanks God for their faith and example", "How to care for widows and elders", "The tongue is small but powerful", "1-13"],
   ],
   4: [
     "x-1th4",
@@ -32,6 +35,7 @@ export default {
     ["How should they not grieve?", "Like those who have no hope", "With tears", "With friends", "In prayer", "13"],
     ["With what will the Lord come down from heaven?", "A shout and the trumpet of God", "A gentle rain", "A great flood", "A silent wind", "16"],
     ["What should they do with these words?", "Encourage one another", "Keep them secret", "Sell them", "Forget them", "18"],
+    ["Which line best sums up 1 Thessalonians 4?", "How to live, and hope for those who have died", "Paul thanks God for their faith and example", "Pray for everyone, and instructions for worship", "A warning about false teachers, and mercy shown to Paul", "1-18"],
   ],
   5: [
     "x-1th5", "y-1th5",
@@ -41,5 +45,6 @@ export default {
     ["What should they do for one another?", "Encourage and build each other up", "Compete", "Keep apart", "Judge", "11"],
     ["What should they not repay?", "Evil for evil", "A debt", "A kindness", "A gift", "15"],
     ["What should they do with everything?", "Test it, and hold on to what is good", "Throw it away", "Believe it at once", "Hide it", "21"],
+    ["Which line best sums up 1 Thessalonians 5?", "The day of the Lord comes like a thief", "Timothy brings good news about them", "Warnings to the rich, patience, and prayer for the sick", "How to care for widows and elders", "1-28"],
   ],
 };

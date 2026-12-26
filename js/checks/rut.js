@@ -8,6 +8,7 @@ export default {
     ["What did Orpah do?", "Kissed Naomi and went back", "Went on to Bethlehem", "Ran to the fields", "Married Boaz", "14-15"],
     ["What name did Naomi ask people to call her?", "Mara", "Sarah", "Ruth", "Deborah", "20"],
     ["What time of year was it when they came to Bethlehem?", "The start of the barley harvest", "The middle of winter", "The time of planting", "The Feast of Passover", "22"],
+    ["Which line best sums up Ruth 1?", "Ruth stays with Naomi instead of going home", "The Jews win, and the feast of Purim begins", "A new order lets the Jews defend themselves", "Esther becomes queen, and Mordecai uncovers a plot", "1-22"],
   ],
   2: [
     "x-rut2",
@@ -18,6 +19,7 @@ export default {
     ["Under whose wings did Boaz say Ruth had come for refuge?", "The God of Israel's", "An eagle's", "The angel's", "The king's", "12"],
     ["What did Boaz tell his workers to do for Ruth?", "Leave some stalks for her on purpose", "Send her away", "Make her work harder", "Watch her closely", "15-16"],
     ["How much barley did Ruth gather that day?", "About an ephah", "One handful", "Ten baskets", "None", "17"],
+    ["Which line best sums up Ruth 2?", "Ruth gathers grain in the field of kind Boaz", "Esther invites the king and Haman to a banquet", "Mordecai asks Esther to speak to the king", "Mordecai becomes second to the king", "1-23"],
   ],
   3: [
     ["What did Naomi want to find for Ruth?", "A home where it would go well with her", "A job in the palace", "A ship to Moab", "A field to plow", "1"],
@@ -26,6 +28,7 @@ export default {
     ["What did Boaz say everyone in the town knew about Ruth?", "She was a woman of excellence", "She was very rich", "She was a stranger", "She was a good singer", "11"],
     ["Why could Boaz not promise to marry Ruth right away?", "There was a closer relative", "He was going on a trip", "He had no land", "Naomi said no", "12"],
     ["What did Boaz give Ruth to take home?", "Six measures of barley", "A gold ring", "A lamb", "Two loaves of bread", "15"],
+    ["Which line best sums up Ruth 3?", "Ruth asks Boaz to be her family's redeemer", "Queen Vashti refuses to come to the king's feast", "Haman must honor Mordecai in the city square", "Haman plans to destroy the Jews", "1-18"],
   ],
   4: [
     "his10",
@@ -35,5 +38,6 @@ export default {
     ["What was the name of Ruth and Boaz's son?", "Obed", "Jesse", "Samuel", "Perez", "17"],
     ["Who cared for the baby?", "Naomi", "Orpah", "Deborah", "Hannah", "16"],
     ["The women said Ruth was better to Naomi than how many sons?", "Seven", "Two", "Ten", "Twelve", "15"],
+    ["Which line best sums up Ruth 4?", "Boaz marries Ruth, and Obed is born", "Mordecai becomes second to the king", "Mordecai asks Esther to speak to the king", "Haman plans to destroy the Jews", "1-22"],
   ],
 };

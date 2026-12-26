@@ -8,6 +8,7 @@ export default {
         ["moody", "He made a list of the things Peter calls precious, and \"Trial of faith\" was first."],
         ["spurgeon", "He said of faith: \"tempests are her trainers\""],
       ],
+      today: [{ who: "Mark Copeland", say: "This hope is \"living\" because Jesus is alive. It rests on God's mercy, and what He has promised is kept safe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_03.htm" }],
     },
     { v: [13, 25], head: "Live like God's family",
       text: "God is good all the way through, and His children learn to be like Him. We were bought with something worth far more than gold.",
@@ -21,6 +22,7 @@ export default {
         ["johnson", "\"Every Christian can offer up spiritual sacrifices.\""],
         ["gill", "Christians \"are compared to stones\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The same stone can be a cornerstone to build on or something people trip over. Peter invites us to build our lives on Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_10.htm" }],
     },
     { v: [11, 17], head: "Good neighbors",
       text: "Some people told lies about Christians. Peter says that the best answer is to do good and to show respect to everyone.",
@@ -46,6 +48,7 @@ export default {
       old: [
         ["moody", "A man was told that God didn't want his learning. He said, \"nor your ignorance either.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Peter lists what believers owe one another: sympathy, love and a kind, humble heart. Living this way brings good days and open prayers.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_16.htm" }],
     },
     { v: [18, 22], head: "Noah, the water and Jesus",
       text: "Jesus died for us, the good for the bad, to bring us to God. Peter compares baptism to the way Noah's family came through the water.",
@@ -70,6 +73,7 @@ export default {
       old: [
         ["gill", "\"one man has one gift, and another has another\""],
       ],
+      today: [{ who: "Mark Copeland", say: "If time is short, what matters most? Peter's answer is prayer, love, an open home and using our gifts to serve.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_21.htm" }],
     },
     { v: [12, 19], head: "Don't be surprised",
       text: "Being hurt for following Jesus isn't strange. He went through it too, and He will keep you.",

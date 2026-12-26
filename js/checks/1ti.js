@@ -7,6 +7,7 @@ export default {
     ["Why did Christ Jesus come into the world?", "To save sinners", "To rule Rome", "To build a temple", "To write books", "15"],
     ["What had Paul been before?", "One who persecuted believers", "A king", "A fisherman", "A tax collector", "13"],
     ["What does Paul call God in his praise?", "The King eternal", "The King of Rome", "The King of the sea", "The King of Greece", "17"],
+    ["Which line best sums up 1 Timothy 1?", "A warning about false teachers, and mercy shown to Paul", "Pray for everyone, and instructions for worship", "Timothy must train himself and set an example", "What overseers and deacons should be like", "1-20"],
   ],
   2: [
     "y-1ti2",
@@ -16,6 +17,7 @@ export default {
     ["What did Christ Jesus give as a ransom for all?", "Himself", "Gold", "A lamb", "A kingdom", "6"],
     ["What was Paul appointed to be?", "A preacher and apostle", "A governor", "A judge", "A soldier", "7"],
     ["What should people lift up when they pray?", "Holy hands", "Heavy stones", "Bright lamps", "Loud voices", "8"],
+    ["Which line best sums up 1 Timothy 2?", "Pray for everyone, and instructions for worship", "A warning about false teachers, and mercy shown to Paul", "Timothy must train himself and set an example", "The love of money, and fighting the good fight", "1-15"],
   ],
   3: [
     ["What does a person want who hopes to be an overseer?", "A good work", "An easy life", "A great house", "A long trip", "1"],
@@ -24,6 +26,7 @@ export default {
     ["Why should an overseer not be a new believer?", "He might become proud", "He might be too old", "He might move away", "He might be too quiet", "6"],
     ["What must happen to deacons before they serve?", "They must be tested", "They must be paid", "They must travel", "They must fast forty days", "10"],
     ["What does Paul call the church?", "The pillar and support of the truth", "The gate of the city", "The house of kings", "The school of Rome", "15"],
+    ["Which line best sums up 1 Timothy 3?", "What overseers and deacons should be like", "A warning about false teachers, and mercy shown to Paul", "Pray for everyone, and instructions for worship", "Timothy must train himself and set an example", "1-16"],
   ],
   4: [
     "x-1ti4",
@@ -33,6 +36,7 @@ export default {
     ["What has a little value, compared with godliness?", "Bodily training", "Kindness", "Prayer", "Truth", "8"],
     ["In what should Timothy be an example?", "Speech, conduct, love, faith and purity", "Riches and clothes", "Building and farming", "Running and swimming", "12"],
     ["What was Timothy to give his attention to until Paul came?", "Reading Scripture, encouraging and teaching", "Fixing the roof", "Counting the money", "Planting a garden", "13"],
+    ["Which line best sums up 1 Timothy 4?", "Timothy must train himself and set an example", "What overseers and deacons should be like", "Pray for everyone, and instructions for worship", "A warning about false teachers, and mercy shown to Paul", "1-16"],
   ],
   5: [
     ["How should Timothy speak to an older man?", "As he would to a father", "As he would to a servant", "As he would to a stranger", "As he would to a child", "1"],
@@ -41,6 +45,7 @@ export default {
     ["Of what is the worker worthy?", "His wages", "A crown", "A long rest", "A new name", "18"],
     ["How many witnesses are needed to accuse an elder?", "Two or three", "One", "Seven", "Ten", "19"],
     ["How should Timothy treat the younger men?", "As brothers", "As servants", "As strangers", "As soldiers", "1"],
+    ["Which line best sums up 1 Timothy 5?", "How to care for widows and elders", "The love of money, and fighting the good fight", "What overseers and deacons should be like", "Pray for everyone, and instructions for worship", "1-25"],
   ],
   6: [
     "x-1ti6",
@@ -51,5 +56,6 @@ export default {
     ["What title does Paul give the Lord in verse 15?", "King of kings and Lord of lords", "Prince of Rome", "Captain of ships", "Judge of Greece", "15"],
     ["In whom should the rich put their hope?", "God", "Their riches", "Their friends", "The king", "17"],
     ["What was Timothy to guard?", "What had been entrusted to him", "The city gate", "Paul's coat", "The prison", "20"],
+    ["Which line best sums up 1 Timothy 6?", "The love of money, and fighting the good fight", "What overseers and deacons should be like", "Pray for everyone, and instructions for worship", "How to care for widows and elders", "1-21"],
   ],
 };
