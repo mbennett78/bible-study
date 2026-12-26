@@ -83,6 +83,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "fensham"] },
       ["7:10", "Set his heart to study, to practice, and to teach", "The pattern of a faithful teacher: learn it, live it, then teach it."],
       ["7:27", "Who has put such a thing as this in the king's heart", "Ezra praises the LORD, who put it into the king's heart to honor His house in Jerusalem. He gives God the credit."],
     ],
+    bg: [
+      ["A four-month walk", "Ezra's group left Babylon on the first day of the first month and reached Jerusalem on the first day of the fifth month (7:9). They could not go straight across the desert. They followed the rivers north and then came down through Syria, about 900 miles, with children, animals and treasure.", "strong", ["kidner", "fensham"]],
+      ["The king's letter", "The letter from Artaxerxes is written in Aramaic, the language the Persian empire used for its business, while the story around it is in Hebrew (7:12-26). Other letters from Persian kings and officials show that they did take an interest in how people worshiped in the lands they ruled.", "strong", ["williamsonEN", "kitchen"]],
+    ],
     w: [["סֹפֵר", "sopher", "H5608", "scribe", "Once a royal secretary, the word came to mean an expert in God's law who copied, studied and explained it. Ezra is the model scribe.", ["halot", "williamsonEN"]]],
     why: "Ezra 7 dates Ezra's arrival to \"the seventh year of Artaxerxes,\" but there were two kings named Artaxerxes, so scholars discuss which one is meant and how Ezra's work relates to Nehemiah's.",
     views: [

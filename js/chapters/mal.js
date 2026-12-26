@@ -31,6 +31,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["2:16", "I hate divorce, says the LORD", "The Hebrew is hard to translate; many versions read \"I hate divorce.\" Either way, God condemns treachery against a faithful wife and calls husbands to guard their hearts."],
       ["2:17", "Where is the God of justice?", "The people wearied God by saying that evildoers please Him, or asking: where is the God of justice?"],
     ],
+    bg: [
+      ["Priests were teachers too", "Most families did not own a Bible scroll. They learned God's word by hearing the priests read and explain it (Leviticus 10:11; Nehemiah 8:7-8). So when the priests taught it wrongly, a whole town could lose its way. That is why Malachi speaks so firmly to them.", "good", ["verhoef", "baldwin"]],
+      ["The same trouble in Ezra and Nehemiah", "Ezra and Nehemiah lived close to Malachi's time and saw the same problem: men were marrying women who worshiped other gods (Ezra 9:1-2; Nehemiah 13:23-27). The worry was not where the wives came from. Ruth came from Moab and was welcomed. The worry was that their families would turn away from the LORD.", "good", ["verhoef", "baldwin"]],
+    ],
     w: [["בָּגַד", "bagad", "H898", "to deal treacherously, break faith", "Used five times in this chapter for betraying a trust, whether with God, a neighbor or a spouse.", ["halot", "verhoef"]]],
     refs: [["GEN.2", "Genesis 2:24", "The two become one flesh"], ["MAT.19", "Matthew 19:3-9", "Jesus on marriage"], ["JAS.3", "James 3:1", "Teachers judged more strictly"]],
   },
