@@ -25,6 +25,7 @@ export default {
       old: [
         ["gill", "God knew \"every step they took\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik describes these years as a time of getting by, with little progress made.", url: "https://enduringword.com/bible-commentary/deuteronomy-2/" }],
     },
     { v: [24, 37], head: "The first battle",
       text: "Moses offers peace to King Sihon first. The king says no, and Israel wins the battle that follows.",
@@ -142,6 +143,7 @@ export default {
     { v: [7, 29], head: "Remember the calf",
       text: "Moses reminds them of the golden calf and other times they turned away. He prayed for them for forty days.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says God wanted them to remember this so they would see their own weakness and trust in Him.", url: "https://enduringword.com/bible-commentary/deuteronomy-9/" }],
     },
   ],
   10: [
@@ -154,6 +156,7 @@ export default {
       old: [
         ["gill", "He describes a stranger as far \"from his native land, and destitute of friends\""],
       ],
+      today: [{ who: "Bruce Oberst", say: "Oberst calls this one of the most moving passages in the book. God wanted people's hearts, not just habits.", url: "https://archive.org/details/BibleStudyTextbookSeriesDeuteronomy" }],
     },
   ],
   11: [
@@ -166,6 +169,7 @@ export default {
     { v: [18, 32], head: "A choice",
       text: "Moses says to keep God's words close and teach them to the children. There is a blessing and a curse, and they can choose.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik suggests a good question for today: how much is God's word part of our everyday talk?", url: "https://enduringword.com/bible-commentary/deuteronomy-11/" }],
     },
   ],
   12: [
@@ -196,6 +200,7 @@ export default {
       old: [
         ["gill", "They were God's children \"by national adoption\""],
       ],
+      today: [{ who: "Bruce Oberst", say: "Oberst explains that nearby nations seem to have cut themselves and shaved their heads when someone died. Israel was to be different.", url: "https://archive.org/details/BibleStudyTextbookSeriesDeuteronomy" }],
     },
     { v: [22, 29], head: "A party with God",
       text: "Part of each harvest paid for a big meal with God. Every third year the food went to people in need.",
@@ -272,6 +277,7 @@ export default {
     { v: [14, 21], head: "Tell the truth in court",
       text: "If a person lies to get someone in trouble, he gets the punishment that he wanted for the other person.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik explains that moving a neighbor's boundary stone was a way of stealing the neighbor's land.", url: "https://enduringword.com/bible-commentary/deuteronomy-19/" }],
     },
   ],
   20: [
@@ -358,6 +364,7 @@ export default {
       old: [
         ["gill", "The person speaks \"not to the priest, but to the Lord himself\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says receiving from God and giving back to Him should both bring joy.", url: "https://enduringword.com/bible-commentary/deuteronomy-26/" }],
     },
     { v: [12, 19], head: "God's treasure",
       text: "Every third year they share with people in need. Then God and the people promise themselves to each other.",
@@ -468,6 +475,7 @@ export default {
         ["gill", "\"God is eternal, from everlasting to everlasting\""],
         ["moody", "\"Arms\" mean \"Rest.\""],
       ],
+      today: [{ who: "Bruce Oberst", say: "Oberst calls this ending a beautiful song of praise, full of the assurance of God's blessing.", url: "https://archive.org/details/BibleStudyTextbookSeriesDeuteronomy" }],
     },
   ],
   34: [

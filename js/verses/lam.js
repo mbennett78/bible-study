@@ -23,6 +23,7 @@ export default {
         ["wesley", "\"All these are expressions of great affliction and sorrow\""],
         ["gill", "what God honors \"ought to be treated by men with honour and respect\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik explains that the wall was the city's safety. Once it fell, anyone could come in.", url: "https://enduringword.com/bible-commentary/lamentations-2/" }],
     },
     { v: [11, 22], head: "Pour out your heart",
       text: "The writer has cried until he can't cry anymore. Children are hungry in the streets. He tells the city to pour out her heart to God like water, for the sake of the children.",
@@ -43,6 +44,7 @@ export default {
         ["gill", "\"there is an abundance of mercy, grace\" in God"],
         ["wesley", "\"Hence judgment is called God's strange work\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says each new day brings hope, because God's mercies are fresh every morning.", url: "https://enduringword.com/bible-commentary/lamentations-3/" }],
     },
     { v: [40, 54], head: "Let's go back to God",
       text: "He asks everyone to look at how they've lived and to turn back to God. They should lift up their hearts along with their hands.",
@@ -93,6 +95,7 @@ export default {
         ["gill", "\"first they pray for repentance\""],
         ["gill", "God is the same \"in his power and faithfulness\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says the people understandably felt that God had forgotten them.", url: "https://enduringword.com/bible-commentary/lamentations-5/" }],
     },
   ],
 };
