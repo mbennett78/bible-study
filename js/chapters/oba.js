@@ -9,6 +9,7 @@ const sources = {
   baker: "David W. Baker, T. Desmond Alexander and Bruce K. Waltke, Obadiah, Jonah and Micah, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_oba_1: { text: "Cambridge Bible for Schools and Colleges on Obadiah 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/obadiah/1.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["baker", "smithB"] }, {
@@ -22,7 +23,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "smithB"] }, {
       ["1:15", "As you have done, it will be done to you", "The day of the LORD is near for all nations. As you have done, it will be done to you."],
       ["1:21", "The kingdom will be the LORD's", "The shortest book in the Old Testament ends with hope: deliverers will go up to Mount Zion, and the kingdom will be the LORD's."],
     ],
-    bg: [["Petra and Edom", "Edom's land south of the Dead Sea is full of red sandstone cliffs. Later the Nabataeans carved the famous city of Petra there. Edom as a nation vanished from history by the time of the Romans.", "strong", ["baker", "smithB"]]],
+    bg: [
+      ["Petra and Edom", "Edom's land south of the Dead Sea is full of red sandstone cliffs. Later the Nabataeans carved the famous city of Petra there. Edom as a nation vanished from history by the time of the Romans.", "strong", ["baker", "smithB"]],
+      ["Brothers who became enemies", "Edom's people came from Esau, Jacob's twin brother, so they were Israel's cousins. They lived high in rocky hills with narrow passes, and thought no one could reach them (v. 3-4). When Jerusalem fell, they cheered, took things from the houses and caught people who were running away (v. 11-14).", "strong", ["cam_oba_1"]],
+    ],
     refs: [["GEN.27", "Genesis 27:41", "Esau hates Jacob"], ["PSA.137", "Psalm 137:7", "Remember the sons of Edom"], ["JER.49", "Jeremiah 49:7-22", "A similar prophecy"]],
   },
 });

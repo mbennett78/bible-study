@@ -9,6 +9,11 @@ const sources = {
   baldwin: "Joyce G. Baldwin, Haggai, Zechariah, Malachi, Tyndale Old Testament Commentaries (InterVarsity Press, 1972).",
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_mal_1: { text: "Cambridge Bible for Schools and Colleges on Malachi 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/malachi/1.htm" },
+  pul_mal_1: { text: "Pulpit Commentary on Malachi 1, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/malachi/1.htm" },
+  cam_mal_2: { text: "Cambridge Bible for Schools and Colleges on Malachi 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/malachi/2.htm" },
+  cam_mal_3: { text: "Cambridge Bible for Schools and Colleges on Malachi 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/malachi/3.htm" },
+  cam_mal_4: { text: "Cambridge Bible for Schools and Colleges on Malachi 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/malachi/4.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }, {
@@ -21,7 +26,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["1:11", "My name will be great among the nations", "From sunrise to sunset, God's name will be great among the nations, and pure offerings will be brought to Him everywhere."],
       ["1:13", "My, how tiresome it is!", "The priests sniffed at their duties and said, What a burden! They had grown bored with worshiping God."],
     ],
-    bg: [["The dispute style", "Malachi uses a pattern of statement, question and answer: God says something, the people object, and God explains. Scholars count six such exchanges in the book.", "strong", ["verhoef", "baldwin"]]],
+    bg: [
+      ["The dispute style", "Malachi uses a pattern of statement, question and answer: God says something, the people object, and God explains. Scholars count six such exchanges in the book.", "strong", ["verhoef", "baldwin"]],
+      ["Edom's empty land", "Malachi wrote after the temple was rebuilt, probably in the 400s BC, when Judah had a Persian governor (1:8). By then Edom had been ruined, and it never got its strength back (1:3-4). People were bringing blind and lame animals as offerings. Malachi says, try giving that to your governor!", "good", ["cam_mal_1", "pul_mal_1"]],
+    ],
     refs: [["ROM.9", "Romans 9:13", "Jacob I loved"], ["LEV.22", "Leviticus 22:20-22", "No blemished offerings"], ["ROM.12", "Romans 12:1", "A living sacrifice"]],
   },
   2: {
@@ -37,6 +45,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
     bg: [
       ["Priests were teachers too", "People learned God's word by hearing the priests read and explain it (Leviticus 10:11; Nehemiah 8:7-8). So when the priests taught it wrongly, a whole town could lose its way. That is why Malachi speaks so firmly to them.", "good", ["bible2", "com_malachi_2_7"]],
       ["The same trouble in Ezra and Nehemiah", "Ezra and Nehemiah lived close to Malachi's time and saw the same problem: men were marrying women who worshiped other gods (Ezra 9:1-2; Nehemiah 13:23-27). The worry was not where the wives came from. Ruth came from Moab and was welcomed. The worry was that their families would turn away from the LORD.", "good", ["bible2", "com_malachi_2_11"]],
+      ["Marriage after the exile", "Some men were leaving the wives they had married when they were young, perhaps to marry into richer foreign families with land and influence (2:11-16). A wife sent away had few ways to live. Malachi says that God Himself was a witness at the wedding. Ezra and Nehemiah faced the same troubles in the same years.", "good", ["cam_mal_2"]],
     ],
     w: [["בָּגַד", "bagad", "H898", "to deal treacherously, break faith", "Used five times in this chapter for betraying a trust, whether with God, a neighbor or a spouse.", ["halot", "verhoef"]]],
     refs: [["GEN.2", "Genesis 2:24", "The two become one flesh"], ["MAT.19", "Matthew 19:3-9", "Jesus on marriage"], ["JAS.3", "James 3:1", "Teachers judged more strictly"]],
@@ -51,7 +60,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["3:10", "Test Me now in this... if I will not open for you the windows of heaven", "God invites the people to bring the full tithe to the storehouse and see if He will not pour out blessing. Trust Him with your giving."],
       ["3:16", "A book of remembrance was written before Him", "Those who feared the LORD talked with each other, and the LORD listened. A book of remembrance was written of those who honored His name."],
     ],
-    bg: [["\"I am sending My messenger\"", "\"Behold, I am going to send My messenger, and he will clear the way before Me\" (3:1). Mark's Gospel opens with this verse about John the Baptist (Mark 1:2). Malachi's own name means \"my messenger.\"", "strong", ["verhoef", "baldwin"]]],
+    bg: [
+      ["\"I am sending My messenger\"", "\"Behold, I am going to send My messenger, and he will clear the way before Me\" (3:1). Mark's Gospel opens with this verse about John the Baptist (Mark 1:2). Malachi's own name means \"my messenger.\"", "strong", ["verhoef", "baldwin"]],
+      ["Storehouses and refiners", "Tithes were grain, oil and wine kept in storerooms at the temple to feed the Levites and help the poor. When people stopped giving, the Levites had to go back to farming (3:10; Nehemiah 13:10). A refiner melted silver over a hot fire and skimmed off the dirt, watching it closely the whole time (3:2-3).", "strong", ["cam_mal_3"]],
+    ],
     w: [["מַלְאָךְ", "mal'ak", "H4397", "messenger, angel", "The same word means a human messenger or an angel, depending on the context.", ["halot", "smithR"]]],
     refs: [["MRK.1", "Mark 1:2", "The messenger fulfilled"], ["MAT.11", "Matthew 11:10", "Jesus on John the Baptist"], ["JAS.1", "James 1:17", "No variation or shifting shadow"], ["2CO.9", "2 Corinthians 9:6-8", "God loves a cheerful giver"]],
   },
@@ -64,7 +76,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["4:5", "I am going to send you Elijah the prophet", "God will send Elijah before the great day of the LORD. Jesus said John the Baptist came in the spirit of Elijah (Matthew 11:14; 17:12)."],
       ["4:6", "He will restore the hearts of the fathers to their children", "He will turn the hearts of parents to their children and children to their parents. The Old Testament ends with a promise of families restored."],
     ],
-    bg: [["Three chapters or four", "In Hebrew Bibles, chapter 4 is counted as part of chapter 3 (3:19-24). English Bibles, following the Greek and Latin, split it out.", "strong", ["verhoef"]]],
+    bg: [
+      ["Three chapters or four", "In Hebrew Bibles, chapter 4 is counted as part of chapter 3 (3:19-24). English Bibles, following the Greek and Latin, split it out.", "strong", ["verhoef"]],
+      ["The last page before a long wait", "Malachi is the last book of the prophets. After him came about four hundred years with no new book in the Hebrew Bible, while Persia, Greece and then Rome ruled the land. The promise of Elijah (4:5) stayed in people's minds. Jewish families still set a cup for Elijah at Passover. Jesus said that John the Baptist was the one (Matthew 11:14).", "good", ["cam_mal_4"]],
+    ],
     refs: [["LUK.1", "Luke 1:17", "In the spirit and power of Elijah"], ["MAT.17", "Matthew 17:10-13", "Elijah has already come"], ["MAT.17", "Matthew 17:3", "Moses and Elijah at the Transfiguration"]],
   },
 });
