@@ -1,0 +1,120 @@
+// 1 Thessalonians: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 5], head: "We remember you",
+      text: "Paul thanks God for them every time he prays. He remembers their faith, their love and their hope, and how those things showed in what they did.",
+      old: [
+        ["mcgarvey", "\"Silas is mentioned before Timothy because he is older, both in years and in service.\""],
+        ["gill", "\"They bore them on their minds at other times also.\""],
+        ["johnson", "\"Almost all Paul's letters begin with thanksgiving.\""],
+      ],
+    },
+    { v: [6, 10], head: "Everybody has heard about you",
+      text: "They believed the good news when it was hard to believe it, and they had joy anyway. People all over were talking about how they had turned from idols to the living God, and how they were waiting for Jesus.",
+      old: [
+        ["johnson", "\"Their earnestness was such that they were worthy of imitation.\""],
+        ["moody", "\"At His first coming, Christ was a babe.\""],
+      ],
+    },
+  ],
+  2: [
+    { v: [1, 12], head: "Like a mother and a father",
+      text: "Paul wasn't trying to trick anyone or get their money. He was as gentle as a mother with her baby, and he cheered them on like a good father. He worked with his own hands so that he wouldn't be a burden.",
+      old: [
+        ["johnson", "\"Instead, they worked at Thessalonica with their own hands for a support.\""],
+        ["gill", "They were \"harmless and modest, and disinterested.\""],
+      ],
+      today: [{ who: "David Guzik", say: "Paul was like a nursing mother, who only wants to give to her child. He wasn't there to get anything from them.", url: "https://enduringword.com/bible-commentary/1-thessalonians-2/" }],
+    },
+    { v: [13, 16], head: "They kept believing when it got hard",
+      text: "Their own neighbors were being cruel to them, just as had happened to the churches in Judea. Paul was Jewish, and so were Jesus and the first believers. He is upset with certain people who were stopping the good news. He isn't talking about all Jewish people, and he loved them deeply (Romans 9:1-5).",
+      old: [
+        ["johnson", "\"The word, received into the heart, is the good seed of the kingdom.\""],
+      ],
+    },
+    { v: [17, 20], head: "We miss you",
+      text: "Paul tried more than once to come back. They are his joy, and he can't wait to see them.",
+      old: [
+        ["johnson", "\"Forced away from them, his heart remained with them.\""],
+      ],
+    },
+  ],
+  3: [
+    { v: [1, 5], head: "Paul couldn't stand not knowing",
+      text: "He was so worried about them that he sent Timothy, even though it left him alone in Athens. He wanted someone there to help them stay strong.",
+      old: [
+        ["johnson", "\"Timothy had been sent to strengthen the new church at Thessalonica.\""],
+      ],
+    },
+    { v: [6, 10], head: "Good news at last",
+      text: "Timothy came back and said that they were doing well and that they missed Paul too. It was as if Paul could breathe again.",
+      old: [
+        ["gill", "\"It was like life from the dead unto them.\""],
+        ["johnson", "\"The good tidings of the faithfulness of the saints filled him with joy.\""],
+      ],
+      today: [{ who: "David Guzik", say: "Believers will go through trouble, and Paul had told them so. It made him feel so much better to hear that they were holding on.", url: "https://enduringword.com/bible-commentary/1-thessalonians-3/" }],
+    },
+    { v: [11, 13], head: "May your love overflow",
+      text: "Paul prays that he can visit, that their love will grow for each other and for everyone, and that God will make their hearts strong.",
+      old: [
+        ["mcgarvey", "\"The love which Paul here asks for is Christian love.\""],
+        ["johnson", "\"Love shed abroad in their hearts would have this effect.\""],
+      ],
+    },
+  ],
+  4: [
+    { v: [1, 8], head: "Live to please God",
+      text: "God wants us to be holy, and that means our bodies too. Paul asks them to be faithful and to treat each other with honor. God gives us His Spirit to help.",
+      old: [
+        ["mcgarvey", "\"In all his Epistles to the Gentile churches Paul introduces exhortations to purity of life.\""],
+        ["johnson", "\"The temple of the Holy Spirit must be holy.\""],
+      ],
+    },
+    { v: [9, 12], head: "A quiet life",
+      text: "They were already good at loving each other, and Paul says to do it even more. Live quietly, take care of your own work, and people will respect you.",
+      old: [
+        ["mcgarvey", "\"These Thessalonians were mostly of the laboring class.\""],
+        ["johnson", "\"As Christ loved the brethren, so must you if you follow him.\""],
+      ],
+    },
+    { v: [13, 18], head: "We will see them again",
+      text: "Some of their friends had died, and they were afraid that those friends would miss out. Paul says no. They will be raised first, and we will all be with the Lord forever. We can be sad when someone dies, and we still have hope. Background tells about the word \"meet.\"",
+      sides: { replaces: true, ask: "When will believers be caught up?",
+        share: "Christians agree that Jesus is coming back, that the dead in Christ will rise, and that we will always be with Him. They agree that Paul wrote this to comfort people.",
+        views: [
+          { say: "Before a time of great trouble", why: "Jesus gathers His people first, and then a time of great tribulation comes on the earth. After that, He comes back for everyone to see.", old: [] },
+          { say: "When Jesus comes back for all to see", why: "This is one coming, at the end of the troubles or the end of history. Believers rise to meet Him, the way people went out to welcome a king, and they come back with Him.", src: ["weima", "green", "fee12"], old: [["johnson", "\"All the church, the saints of past ages, and the saints of the last age, shall ascend together to meet the Lord.\""]] },
+        ] },
+      old: [
+        ["gill", "\"Their souls are with him.\""],
+        ["johnson", "\"What we call death is only falling asleep in the arms of our Lord.\""],
+      ],
+      today: [{ who: "David Guzik", say: "He believes this happens before the time of trouble. He also says that believers who see the timing another way hold their view from the Bible too, and that it shouldn't split us up.", url: "https://enduringword.com/bible-commentary/1-thessalonians-4/" }],
+    },
+  ],
+  5: [
+    { v: [1, 11], head: "Awake and ready",
+      text: "Nobody knows when Jesus will come. That doesn't have to scare us, because we belong to the day. Keep each other going.",
+      old: [
+        ["mcgarvey", "\"There was no need, therefore, that their spiritual faculties should be asleep.\""],
+        ["johnson", "\"Whether we are alive, or sleep in death, we shall live together with Christ.\""],
+      ],
+    },
+    { v: [12, 22], head: "Little ways to live every day",
+      text: "Be patient with everyone. Help people who are weak or scared. Be joyful, keep praying, and say thank you in every kind of day. Check what you hear, and keep what is good.",
+      old: [
+        ["mcgarvey", "\"Confidence in the good providence of God made such joy possible.\""],
+        ["johnson", "\"Always be thankful for God's benefits, and always express your thanks.\""],
+        ["gill", "Thank Him \"for food and raiment, and all the mercies of life.\""],
+      ],
+    },
+    { v: [23, 28], head: "He will do it",
+      text: "God Himself will finish making you holy. He called you, and He keeps His word.",
+      old: [
+        ["johnson", "\"He who has called you is faithful.\""],
+        ["mcgarvey", "\"We feel that we obey Paul when we shake hands with holiness.\""],
+        ["moody", "\"The outer court is the body. The holy place is the soul.\""],
+      ],
+    },
+  ],
+};

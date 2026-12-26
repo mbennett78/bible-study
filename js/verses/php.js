@@ -1,0 +1,116 @@
+// Philippians: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 11], head: "I thank God for you",
+      text: "Paul is a prisoner, and he is happy when he thinks about these friends. God started something good in them, and Paul is sure that He will finish it.",
+      old: [
+        ["johnson", "\"Their faithfulness had engraven them on his heart.\""],
+        ["gill", "\"He which hath begun a good work in you, will perform it.\""],
+      ],
+    },
+    { v: [12, 18], head: "Good came out of it",
+      text: "Being locked up didn't stop the good news. The guards heard it. Some preachers were jealous of Paul, and he was still glad, because people were hearing about Jesus.",
+      old: [
+        ["johnson", "\"As a prisoner he preached and defended the gospel.\""],
+      ],
+    },
+    { v: [19, 26], head: "To live is Christ",
+      text: "Paul may live or he may die, and he isn't afraid of either one. If he lives, he gets to help them. If he dies, he gets to be with Jesus.",
+      old: [
+        ["gill", "\"Christ was his life.\""],
+        ["moody", "He kept a martyr's words: \"You take a life from me that I cannot keep.\""],
+        ["johnson", "\"The brethren need him in the flesh.\""],
+      ],
+    },
+    { v: [27, 30], head: "Stand together",
+      text: "Live in a way that fits the good news. Don't be scared of the people who are against you. You aren't the only ones going through it.",
+      old: [
+        ["johnson", "\"Whether absent, or present, he wishes to know that they are perfectly united.\""],
+      ],
+    },
+  ],
+  2: [
+    { v: [1, 4], head: "Look out for each other",
+      text: "Don't do things just to win or to look good. Think about what the other person needs too.",
+      old: [
+        ["johnson", "\"Instead of exalting himself, each is to exalt others in his esteem.\""],
+      ],
+    },
+    { v: [5, 11], head: "How low Jesus came",
+      text: "Jesus had everything, and He came down to serve us, all the way to the cross. Then God lifted Him up higher than anyone. Background tells why some people think this was an early song.",
+      old: [
+        ["gill", "\"Though he took that which he had not before, he lost nothing of what he had.\""],
+        ["johnson", "\"The divine glory was exchanged for human lowliness.\""],
+      ],
+    },
+    { v: [12, 18], head: "God is working in you",
+      text: "We have a part to do, and God is the one working inside us so that we can do it. Do it without grumbling, and you will shine like stars.",
+      old: [
+        ["moody", "\"Unless God has first worked it into you, you cannot work it out.\""],
+        ["johnson", "\"God works in the converted person by his word and Spirit.\""],
+        ["gill", "Some are \"always finding fault.\""],
+      ],
+    },
+    { v: [19, 30], head: "Two good friends",
+      text: "Timothy truly cares about people. Epaphroditus got so sick that he almost died, and he was worried because his friends had heard about it. Paul wants everyone to thank people like these.",
+      old: [
+        ["johnson", "\"God in his mercy spared him.\""],
+        ["johnson", "\"Timothy was his convert, and showed him a tender reverence.\""],
+      ],
+    },
+  ],
+  3: [
+    { v: [1, 11], head: "What is really worth having",
+      text: "Paul had a lot to brag about. He would trade every bit of it to know Jesus. Being right with God isn't something he earned. It comes through faith.",
+      old: [
+        ["johnson", "\"The one word Christ in itself embraces every real blessing.\""],
+        ["moody", "Our own goodness \"will never make a covering for mine.\""],
+      ],
+    },
+    { v: [12, 16], head: "Keep going",
+      text: "Paul says that he isn't there yet. He leaves the past behind him and keeps running toward Jesus, like a runner who has his eyes on the finish line.",
+      old: [
+        ["johnson", "\"His eye is upon the goal and he presses through every difficulty to reach it.\""],
+        ["gill", "\"He had not attained to perfect knowledge.\""],
+      ],
+    },
+    { v: [17, 21], head: "Our home is in heaven",
+      text: "Paul cries about people who have turned away from the cross. Then he looks up. We are citizens of heaven, and Jesus will make our weak bodies like His. Background tells why \"citizen\" meant so much in this town.",
+      old: [
+        ["gill", "\"Heaven is the saints' city.\""],
+        ["moody", "\"Grace teaches men to live like God.\""],
+        ["johnson", "\"There our Lord dwells, and from thence he will come.\""],
+      ],
+    },
+  ],
+  4: [
+    { v: [1, 3], head: "Two friends who weren't getting along",
+      text: "Euodia and Syntyche had worked hard beside Paul. He doesn't take sides. He asks them to agree in the Lord, and he asks a friend to help.",
+      old: [
+        ["johnson", "\"They had zealously aided his labors at Philippi.\""],
+      ],
+    },
+    { v: [4, 9], head: "Pray instead of worrying",
+      text: "Be glad in the Lord. When something worries you, tell God about it and thank Him. His peace will stand guard over your heart. Fill your mind with what is good and true.",
+      old: [
+        ["johnson", "\"Lay the case before God, and trust him to do all things well.\""],
+        ["moody", "\"Our great matters are little to His power; our little matters are great to His love.\""],
+        ["gill", "\"There are many things that saints are to be careful for,\" such as their health and their families."],
+      ],
+    },
+    { v: [10, 13], head: "The secret of being content",
+      text: "Paul has been hungry, and he has been full. He learned how to be all right either way, because Christ gives him strength.",
+      old: [
+        ["gill", "\"He could be content in every state.\""],
+        ["johnson", "\"He had Christ, and to him Christ was all in all.\""],
+        ["moody", "\"Let your riches consist, not in the largeness of your possessions, but in the fewness of your wants.\""],
+      ],
+    },
+    { v: [14, 23], head: "Thank you for your gift",
+      text: "They were the only church that helped him at first. Paul calls their gift a sweet smell to God, and he tells them that God will take care of what they need.",
+      old: [
+        ["johnson", "\"Those who sustained him were partners of his labors.\""],
+      ],
+    },
+  ],
+};

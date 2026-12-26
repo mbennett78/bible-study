@@ -1,0 +1,143 @@
+// 1 Timothy: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 11], head: "Teach what leads to love",
+      text: "Timothy stays in Ephesus to help a church where some people are arguing over made-up stories. Good teaching has a goal, and the goal is love.",
+      old: [
+        ["johnson", "\"Instead of teaching foolish fables they must inculcate love.\""],
+      ],
+    },
+    { v: [12, 17], head: "The worst of sinners",
+      text: "Paul had hurt Christians, and he never forgot that God was kind to him anyway. If God could save him, He can save anyone.",
+      old: [
+        ["gill", "This is \"the sum and substance of the Gospel.\""],
+        ["johnson", "\"He forgave, saved and blessed the bitter enemy.\""],
+      ],
+      today: [{ who: "David Guzik", say: "We never have to feel that our past makes us no use to God. What God did for Paul leaves the door open for the rest of us.", url: "https://enduringword.com/bible-commentary/1-timothy-1/" }],
+    },
+    { v: [18, 20], head: "Hold on to your faith",
+      text: "Paul cheers Timothy on. He is sad about two men who had wrecked their faith. He puts them out of the church for a while so that they will learn, and he hopes that they will come back.",
+      old: [
+        ["johnson", "\"Timothy was selected for the ministry by divine direction.\""],
+      ],
+    },
+  ],
+  2: [
+    { v: [1, 7], head: "Pray for everyone",
+      text: "Pray for all kinds of people, and for the ones in charge too. The emperor then was probably Nero, and Paul still said to pray for him. God wants people to be saved, and Jesus gave Himself for us all.",
+      old: [
+        ["johnson", "\"Our prayers should be as comprehensive as the will of God to save.\""],
+        ["gill", "Paul's subject is \"public worship,\" which means \"the ministry of the word and prayer.\""],
+      ],
+      today: [{ who: "David Guzik", say: "When Paul says to do this first, he means that it matters most. We can pray for everyone, even for people who are against us.", url: "https://enduringword.com/bible-commentary/1-timothy-2/" }],
+    },
+    { v: [8, 15], head: "Men and women at worship",
+      text: "Paul asks the men to pray without fighting. He asks the women to care more about doing good than about showing off gold and fancy clothes. He also says that women should learn, and in that world not everyone thought so. The rest of this part is hard, and Christians who love the Bible read it in different ways.",
+      sides: { replaces: true, ask: "What does Paul say about women teaching?",
+        share: "Christians agree that women and men are equally loved, saved and gifted, and that many women worked right beside Paul.",
+        views: [
+          { say: "Some roles are for men", why: "Paul keeps the role of pastor or elder, and teaching with that authority over the church, for qualified men. He gives a reason from how God made Adam and Eve. Women serve and teach in many other ways.", src: ["knight", "mounce"], old: [["johnson", "He called this \"a work confined to presbyters.\""]] },
+          { say: "Paul was solving a problem in Ephesus", why: "False teaching was going around there, and some of the women had been misled by it. They needed to learn first. In other places women prayed, prophesied and helped to teach (Acts 18:26, 1 Corinthians 11:5).", src: ["towner"], old: [] },
+        ] },
+      old: [
+        ["johnson", "\"Let their lives be adorned by kindly, helpful deeds.\""],
+      ],
+    },
+  ],
+  3: [
+    { v: [1, 7], head: "What a leader should be like",
+      text: "Most of this list is about what kind of person someone is. A leader should be kind, honest and not a bully, and people outside the church should be able to trust him.",
+      old: [
+        ["johnson", "\"Elders or presbyters, and bishops were only different designations for the same office.\""],
+        ["gill", "It can't \"be expected that such an one should be entirely free from sin.\""],
+      ],
+      today: [{ who: "David Guzik", say: "God looks for good character in a leader more than for talent. The list gives us goals to reach for. Nobody does all of it perfectly.", url: "https://enduringword.com/bible-commentary/1-timothy-3/" }],
+    },
+    { v: [8, 13], head: "People who serve",
+      text: "Deacons are helpers in the church. They should be honest and faithful too. Verse 11 can mean the deacons' wives or women who served as deacons.",
+      old: [
+        ["johnson", "\"Either deaconesses are meant, or the wives of bishops and deacons.\""],
+      ],
+    },
+    { v: [14, 16], head: "God's household",
+      text: "The church is God's family. Then Paul quotes what may be an early Christian song about Jesus, from His birth to His going up to heaven. Background tells about churches that met in homes.",
+      old: [
+        ["johnson", "\"The angels were at the open tomb.\""],
+        ["gill", "It leads to \"powerful and practical godliness.\""],
+      ],
+    },
+  ],
+  4: [
+    { v: [1, 5], head: "God's gifts are good",
+      text: "Some teachers were saying that people shouldn't marry or eat certain foods. Paul says that what God made is good, and we can enjoy it and thank Him. Christians who fast, or who stay single for God, do it for love of Him, and Paul was single himself (1 Corinthians 7:7-8).",
+      old: [
+        ["johnson", "\"Everything God had created is good and has its proper use.\""],
+      ],
+    },
+    { v: [6, 10], head: "Exercise your faith",
+      text: "Exercise is good for your body. Practice in living God's way is good for you now and forever.",
+      old: [
+        ["johnson", "\"Let Christians display the same assiduity in training for godliness.\""],
+      ],
+    },
+    { v: [11, 16], head: "You're not too young",
+      text: "Don't let anyone look down on you for being young. Show them how it's done by how you talk, love and live. Read the Bible out loud to people, and don't let your gift go to waste.",
+      old: [
+        ["gill", "\"Young men are sometimes honoured by God with great gifts, for usefulness both in church and state.\""],
+        ["johnson", "\"The preacher must be heart and soul in his work.\""],
+      ],
+      today: [{ who: "David Guzik", say: "Paul tells Timothy to keep an eye on two things, how he lives and what he teaches.", url: "https://enduringword.com/bible-commentary/1-timothy-4/" }],
+    },
+  ],
+  5: [
+    { v: [1, 2], head: "Treat them like family",
+      text: "Talk to an older man the way you would talk to your dad, and to an older woman like your mom. Everyone else is a brother or a sister.",
+      old: [],
+    },
+    { v: [3, 16], head: "Taking care of widows",
+      text: "A widow with no family could end up with nothing. Families should take care of their own, and the church helps the ones who are all alone. Background tells more about this.",
+      old: [
+        ["gill", "\"The tie of nature obliges him to take care of them.\""],
+        ["johnson", "\"Children and grandchildren must support their aged parents.\""],
+      ],
+      today: [{ who: "David Guzik", say: "There was no government help in those days, so honoring a widow meant helping her with money and food.", url: "https://enduringword.com/bible-commentary/1-timothy-5/" }],
+    },
+    { v: [17, 25], head: "Be fair to leaders",
+      text: "Take care of the ones who work hard at teaching. Don't believe a charge against a leader unless there are witnesses. If it is true, deal with it openly, and don't play favorites. Paul also worries about Timothy's stomach.",
+      old: [
+        ["johnson", "\"The prescription is not of a beverage, but of a remedy for an invalid.\""],
+        ["johnson", "\"The good deeds of others will not be fully revealed until judgment.\""],
+      ],
+    },
+  ],
+  6: [
+    { v: [1, 2], head: "A hard place to live",
+      text: "Many believers were slaves, and Paul tells them how to live for God in the place where they were. It isn't God's dream for anyone. In this same letter he puts people who kidnap and sell others on his list of terrible sins (1:10).",
+      old: [
+        ["johnson", "\"The slaves were as numerous as the free population.\""],
+      ],
+    },
+    { v: [3, 10], head: "Being content",
+      text: "We came into the world with nothing, and we can't take anything with us. Money isn't the problem. Loving it is.",
+      old: [
+        ["gill", "\"A man possessed of true godliness is a gaining, thriving, man.\""],
+        ["moody", "\"He is not a poor man that hath but little, but he is a poor man that wants much.\""],
+        ["johnson", "\"Not the money itself, which if used as by a steward of God is a blessing.\""],
+      ],
+    },
+    { v: [11, 16], head: "Run after the good things",
+      text: "Go after faith, love, patience and gentleness. Hold on tight to the life God gives. He is the King of kings.",
+      old: [
+        ["johnson", "\"Oppose hurtful earthful lusts, but seize upon eternal life.\""],
+      ],
+    },
+    { v: [17, 21], head: "If you have a lot",
+      text: "People with money can do a lot of good with it. Be generous, be ready to share, and put your hope in God.",
+      old: [
+        ["moody", "\"Not riches, but trust in riches.\""],
+        ["johnson", "\"Their trust must be in God, rather than in uncertain riches.\""],
+        ["gill", "\"Some are rich in both worlds.\""],
+      ],
+    },
+  ],
+};
