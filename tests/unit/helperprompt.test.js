@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 // The Bible helper's instructions live in the Supabase function. Buddy's pretend helpers
-// (js/buddy.js) can't be imported here without a page, so read the action names from the file.
+// (js/buddy/buddy.js) can't be imported here without a page, so read the action names from the file.
 const fn = readFileSync(new URL("../../supabase/functions/study-partner/index.ts", import.meta.url), "utf8");
-const buddy = readFileSync(new URL("../../js/buddy.js", import.meta.url), "utf8");
+const buddy = readFileSync(new URL("../../js/buddy/buddy.js", import.meta.url), "utf8");
 const actions = buddy.slice(buddy.indexOf("export const BUDDY_ACTIONS"), buddy.indexOf("\n};", buddy.indexOf("export const BUDDY_ACTIONS")));
 const known = new Set([...actions.matchAll(/^\s{2}(\w+): \{/gm)].map((m) => m[1]));
 

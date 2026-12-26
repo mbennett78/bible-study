@@ -19,7 +19,7 @@ Keys are always typed into the app or into Supabase, never into a file, an email
 ## Checklist
 
 - [ ] **1. Copy the app.** Put this folder in a new GitHub repository (SETUP step 1).
-- [ ] **2. Publish it.** Turn on GitHub Pages, and put your site's address in `js/guide.js` as `SITE`. Open the site and check it loads (step 2).
+- [ ] **2. Publish it.** Turn on GitHub Pages, and put your site's address in `js/content/guide.js` as `SITE`. Open the site and check it loads (step 2).
 - [ ] *Optional:* **3. Sign-in and backups.** Create the Supabase project and run `tools/supabase-setup.sql`. Put the Project URL and the publishable key in `js/config.js`, and choose a starter password (step 3).
 - [ ] *Optional:* **4. Lock down sign-in.** Turn off new sign-ups, set the site address, and add each family member (step 4).
 - [ ] *Optional:* **5. Password-reset email.** Set up an app password and custom SMTP so reset codes reach everyone (step 5).

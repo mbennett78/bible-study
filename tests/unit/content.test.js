@@ -3,13 +3,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "../../js/books.js";
-import { PATHS, PATH_ORDER, pathChapters, checkPaths } from "../../js/paths.js";
-import { INTROS } from "../../js/intros.js";
-import { DAILY_VERSES, DEVOTIONS, dailyToday } from "../../js/daily.js";
-import { GLOSSARY, glossFor } from "../../js/glossary.js";
-import { NOTES, EVIDENCE } from "../../js/notes.js";
-import { FULL_BOOKS, OLD_BOOKS, VERSE_NOTES, loadVerseNotes } from "../../js/verse-notes.js";
+import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "../../js/core/books.js";
+import { PATHS, PATH_ORDER, pathChapters, checkPaths } from "../../js/core/paths.js";
+import { INTROS } from "../../js/content/intros.js";
+import { DAILY_VERSES, DEVOTIONS, dailyToday } from "../../js/content/daily.js";
+import { GLOSSARY, glossFor } from "../../js/content/glossary.js";
+import { NOTES, EVIDENCE } from "../../js/content/notes.js";
+import { FULL_BOOKS, OLD_BOOKS, VERSE_NOTES, loadVerseNotes } from "../../js/content/verse-notes.js";
 
 const verseExists = (book, chapter, verse) => {
   const f = new URL(`../../data/strongs/${book}.${chapter}.json`, import.meta.url);
@@ -82,16 +82,16 @@ test("study notes use known evidence labels and sources", () => {
 
 test("every one-chapter book is asked for by its whole verse range in the ESV", async () => {
   globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
-  const { esvQuery } = await import("../../js/text.js");
-  const { BOOKS } = await import("../../js/books.js");
+  const { esvQuery } = await import("../../js/core/text.js");
+  const { BOOKS } = await import("../../js/core/books.js");
   for (const b of BOOKS.filter((x) => x.chapters === 1)) assert.match(esvQuery(b.id, 1), /1:1-\d+$/, b.id);
   assert.equal(esvQuery("JHN", 3), "John 3");
   assert.equal(esvQuery("SNG", 2), "Song of Solomon 2");
 });
 
 test("every trivia question points at real chapters and has four different choices", async () => {
-  const { TRIVIA } = await import("../../js/trivia-bank.js");
-  const { BOOK_BY_ID } = await import("../../js/books.js");
+  const { TRIVIA } = await import("../../js/games/trivia-bank.js");
+  const { BOOK_BY_ID } = await import("../../js/core/books.js");
   const ids = new Set();
   for (const q of TRIVIA) {
     assert.ok(!ids.has(q.id), `duplicate id ${q.id}`); ids.add(q.id);
@@ -113,8 +113,8 @@ test("study notes have no science tab and don't say which churches hold which vi
 });
 
 test("the topic finder points at real chapters and finds stories by what they're about", async () => {
-  const { TOPICS, STORIES, findTopics } = await import("../../js/topics.js");
-  const { OUTLINES } = await import("../../js/outlines.js");
+  const { TOPICS, STORIES, findTopics } = await import("../../js/content/topics.js");
+  const { OUTLINES } = await import("../../js/content/outlines.js");
   const keys = [...STORIES.map(([, r]) => r[0]), ...Object.values(TOPICS).flatMap((t) => t.refs.map((r) => r[0]))];
   for (const k of keys) { const [b, c, v] = k.split("."); assert.ok(BOOK_BY_ID[b] && Number(c) <= BOOK_BY_ID[b].chapters && /^\d+(-\d+)?$/.test(v), k); }
   assert.equal(findTopics("the one about the lost sheep")[0].title, "The lost sheep");
@@ -123,7 +123,7 @@ test("the topic finder points at real chapters and finds stories by what they're
 });
 
 test("debated and unknown audiences explain why, with at least two sources", async () => {
-  const { AUDIENCE_NOTES, PATH_BY_ID } = await import("../../js/paths.js");
+  const { AUDIENCE_NOTES, PATH_BY_ID } = await import("../../js/core/paths.js");
   const onPath = new Set(PATH_BY_ID.audience.stages.flatMap((st) => st.readings.map((r) => r.split(" ")[0])));
   for (const [b, a] of Object.entries(AUDIENCE_NOTES)) {
     assert.ok(onPath.has(b) && ["debated", "unknown"].includes(a.status) && a.text.length > 120 && a.src.length >= 2, b);
@@ -131,7 +131,7 @@ test("debated and unknown audiences explain why, with at least two sources", asy
 });
 
 test("chapter notes load for every listed book, cite listed sources and are cached offline", async () => {
-  const { CHAPTER_BOOKS, loadBookNotes, NOTES: ALL, EVIDENCE: EV } = await import("../../js/notes.js");
+  const { CHAPTER_BOOKS, loadBookNotes, NOTES: ALL, EVIDENCE: EV } = await import("../../js/content/notes.js");
   const { readFileSync, existsSync } = await import("node:fs");
   const sw = readFileSync(new URL("../../sw.js", import.meta.url), "utf8");
   for (const b of CHAPTER_BOOKS) {
@@ -157,7 +157,7 @@ test("chapter notes load for every listed book, cite listed sources and are cach
 });
 
 test("deeper notes add to the most-read chapters without repeating a verse note", async () => {
-  const { loadBookNotes, NOTES: ALL } = await import("../../js/notes.js");
+  const { loadBookNotes, NOTES: ALL } = await import("../../js/content/notes.js");
   for (const f of ["ot", "nt"]) {
     const { existsSync } = await import("node:fs");
     if (!existsSync(new URL(`../../js/chapters/deeper-${f}.js`, import.meta.url))) continue;
@@ -206,7 +206,7 @@ test("fuller notes cover every verse in order, stay short, and name the books th
 });
 
 test("every chapter has Verse by verse and Background notes, so no study button opens empty", async () => {
-  const { loadBookNotes, notesFor } = await import("../../js/notes.js");
+  const { loadBookNotes, notesFor } = await import("../../js/content/notes.js");
   for (const b of BOOKS) {
     await loadBookNotes(b.id);
     for (let c = 1; c <= b.chapters; c++) {

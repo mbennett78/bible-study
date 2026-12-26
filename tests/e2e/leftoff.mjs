@@ -43,7 +43,7 @@ try {
     check(`${label}: and Buddy stays on the screen`, buddy.every(Boolean), buddy.join());
     // Another device: the newest place wins, an older one doesn't.
     const merged = await page.evaluate(async () => {
-      const { store } = await import(new URL("js/store.js", location.href));
+      const { store } = await import(new URL("js/core/store.js", location.href));
       const other = (book, at) => { const d = store.snapshot(); d.place = { book, chapter: 3, v: 12, at }; return d; };
       store.mergeFrom(other("RUT", "2020-01-01T00:00:00.000Z")); const old = store.get("place").book;
       store.mergeFrom(other("MRK", new Date(Date.now() + 1000).toISOString())); return [old, store.get("place").book];

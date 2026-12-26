@@ -1,7 +1,7 @@
 // The Seasonal changes look shows the right painting for each time of year.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { seasonOf, easterOf, SEASONS } from "../../js/art.js";
+import { seasonOf, easterOf, SEASONS } from "../../js/art/art.js";
 
 const on = (s) => seasonOf(new Date(`${s}T12:00:00`));
 test("Easter dates", () => {

@@ -1,4 +1,4 @@
-// Mark, verse by verse. The format is described in js/verse-notes.js.
+// Mark, verse by verse. The format is described in js/content/verse-notes.js.
 export default {
   1: [
     { v: [1, 8], head: "The good news begins",

@@ -21,29 +21,28 @@
 | `styles.css` | All styling, organised by section; each look (theme) is a set of CSS variables |
 | `js/config.js` | Deploy settings (`window.BIBLE_CONFIG`), loaded before everything else |
 | `js/app.js` | Screen code: views, reader, pickers, settings, setup, sign-in gate, sync |
-| `js/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
-| `js/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
-| `js/text.js` | Fetching Scripture from API.Bible and the ESV API, with a 14-day device cache |
-| `js/speech.js` | Read aloud (speech synthesis with highlighting) and dictation (speech recognition) |
-| `js/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
-| `js/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds, confetti |
-| `js/quest.js` | Bible Spin, with family duels |
-| `js/trivia.js`, `js/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
-| `js/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
-| `js/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
-| `js/split.js` | The split screen beside the Bible text |
-| `js/guide.js`, `js/buddyguide.js`, `js/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
-| `js/books.js` | The 66 books: USFM id, name, chapter count |
-| `js/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
-| `js/intros.js`, `js/notes.js`, `js/glossary.js`, `js/daily.js` | Study content |
-| `js/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
+| `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
+| `js/core/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
+| `js/core/text.js` | Fetching Scripture from API.Bible and the ESV API, with a 14-day device cache |
+| `js/core/speech.js` | Read aloud (speech synthesis with highlighting) and dictation (speech recognition) |
+| `js/buddy/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
+| `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds, confetti |
+| `js/games/quest.js` | Bible Spin, with family duels |
+| `js/games/trivia.js`, `js/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
+| `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
+| `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
+| `js/screens/split.js` | The split screen beside the Bible text |
+| `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
+| `js/core/books.js` | The 66 books: USFM id, name, chapter count |
+| `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
+| `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
+| `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
 | `sw.js` | Service worker: caches the app shell for offline use, never touches saved data |
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
 | `supabase/functions/family-admin` | Edge Function for the family code, the organizer's tools and fetching Bible text |
 | `supabase/functions/study-partner` | Edge Function that calls Claude for the built-in helper |
 | `tools/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
 | `tools/build-strongs.py` | Rebuilds `data/` from STEPBible and Open Scriptures sources |
-| `tools/build-preview.py` | Bundles the app into one HTML file for a quick shareable preview |
 
 ## Data flow
 

@@ -17,7 +17,7 @@ device, with no sign-in, backup or built-in helper.
 1. Repository Settings, Pages: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
 2. Optional custom domain: put it in `CNAME`, add a `CNAME` DNS record pointing to
    `<your-user>.github.io`, then tick "Enforce HTTPS".
-3. Put your site's address in `js/guide.js` as `SITE` (for example `"bible.example.com"`).
+3. Put your site's address in `js/content/guide.js` as `SITE` (for example `"bible.example.com"`).
    The user guide in Settings and the printed setup page both show it. Left empty, they
    say "your family's Bible Study web address" and the printed page has a line to write it on.
 4. Open the site. It should load and ask for a Bible key in Settings.

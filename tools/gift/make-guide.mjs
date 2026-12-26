@@ -4,7 +4,7 @@
 // Run: node tools/gift/make-guide.mjs [out.pdf]
 import { fileURLToPath } from "node:url";
 import { chromium } from "../../tests/e2e/harness.mjs";
-import { GUIDE, SITE } from "../../js/guide.js";
+import { GUIDE, SITE } from "../../js/content/guide.js";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const OUT = process.argv[2] || `${HERE}user-guide.pdf`;

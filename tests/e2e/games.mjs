@@ -3,7 +3,7 @@
 // remembered, and a great score brings confetti and a cheering buddy.
 // Run: node tests/e2e/games.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
-import { TRIVIA } from "../../js/trivia-bank.js";
+import { TRIVIA } from "../../js/games/trivia-bank.js";
 
 const rightAnswer = (qText) => { const q = TRIVIA.find((t) => t.q === qText); return q && q.choices[q.a]; };
 const site = await serve();

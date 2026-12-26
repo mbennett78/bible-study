@@ -33,10 +33,10 @@ try {
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(1200);
   await page.click('#studyBtns [data-sheet="where"]'); await page.waitForTimeout(1000);
   check("the tribes stay out of chapters that aren't about them", !(await page.$("#whereTribes .tribe")) && /The life of Jesus/.test(await page.textContent(".study-sheet .ss-body")));
-  await page.evaluate(async () => { const m = await import("/js/history.js"); window.__era = m.eraFor("EXO", 14); });
+  await page.evaluate(async () => { const m = await import("/js/content/history.js"); window.__era = m.eraFor("EXO", 14); });
   check("dates scholars debate are marked as debated", await page.evaluate(() => window.__era.debated && /1446/.test(window.__era.dates)));
   // Christmas pictures change from chapter to chapter.
-  const caps = await page.evaluate(async () => { const { christmasStrip } = await import("/js/art.js"); return new Set(Array.from({ length: 20 }, (_, i) => christmasStrip("LUK", i + 1).caption)).size; });
+  const caps = await page.evaluate(async () => { const { christmasStrip } = await import("/js/art/art.js"); return new Set(Array.from({ length: 20 }, (_, i) => christmasStrip("LUK", i + 1).caption)).size; });
   check("the Christmas pictures rotate", caps >= 6);
   check("no page errors", errors.length === 0, errors.join("; "));
 } finally {

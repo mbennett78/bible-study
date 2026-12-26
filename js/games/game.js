@@ -2,10 +2,10 @@
 // Pick any part of the Bible, how many questions and a timer. Questions are shuffled and
 // fresh each game (nothing repeats until a section's questions have all been used), names
 // are remembered for the leaderboard, and a great score gets a celebration with sound.
-import { SPEAKER_ON, SPEAKER_OFF } from "./icons.js";
-import { BOOKS } from "./books.js";
+import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
+import { BOOKS } from "../core/books.js";
 import { TRIVIA } from "./trivia-bank.js";
-import { BUDDY_SVG } from "./buddy.js";
+import { BUDDY_SVG } from "../buddy/buddy.js";
 
 export const MAX_PLAYERS = 20;
 const BOOK_NAME = Object.fromEntries(BOOKS.map((b) => [b.id, b.name]));

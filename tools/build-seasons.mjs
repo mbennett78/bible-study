@@ -2,8 +2,7 @@
 // scenes (in the spirit of cottage-light landscape painting, not copying any painter's work).
 // Each scene is drawn as SVG, then given a painterly finish (brushy edges, a soft glow and
 // canvas grain) and saved as a light JPEG in img/season/.
-// Run: node scripts/build-seasons.mjs [ids...]   (needs the pre-installed Playwright)
-/* global process, console */
+// Run: node tools/build-seasons.mjs [ids...]   (needs the pre-installed Playwright)
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 

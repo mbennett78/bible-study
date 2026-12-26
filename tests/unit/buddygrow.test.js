@@ -2,7 +2,7 @@
 // with time together, and private memories of what each person teaches him.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isScary, checkingOn, comfortLine, PROPS, PROP_STEPS, propsUnlocked, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, memoryLine, recallLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL } from "../../js/buddygrow.js";
+import { isScary, checkingOn, comfortLine, PROPS, PROP_STEPS, propsUnlocked, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, memoryLine, recallLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL } from "../../js/buddy/buddygrow.js";
 
 test("scary stories make him a little scared", () => {
   assert.equal(isScary("DAN.6"), "the lions");
