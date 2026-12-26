@@ -156,6 +156,7 @@ function endTour() {
   showView("home");
 }
 
+// Builds the tour's card and buttons. Runs once, when the app starts.
 export function initTour() {
   tourEl.className = "tour";
   tourEl.hidden = true;
