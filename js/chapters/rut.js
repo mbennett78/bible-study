@@ -10,6 +10,8 @@ const sources = {
   hubbard: "Robert L. Hubbard Jr., The Book of Ruth, New International Commentary on the Old Testament (Eerdmans, 1988).",
   younger: "K. Lawson Younger Jr., Judges and Ruth, NIV Application Commentary (Zondervan, 2002).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_rut_3: { text: "Cambridge Bible for Schools and Colleges on Ruth 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ruth/3.htm" },
+  cam_rut_4: { text: "Cambridge Bible for Schools and Colleges on Ruth 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ruth/4.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, {
@@ -45,7 +47,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
       ["3:10", "This last kindness", "Ruth's loyalty to Naomi's family is hesed."],
       ["3:11", "A woman of excellence", "Boaz says the whole town knows Ruth is a woman of noble character, the same phrase used in Proverbs 31:10."],
     ],
-    bg: [["\"Spread your covering over me\"", "Grain was threshed and winnowed on an open threshing floor, and the owner slept there at night to guard it. Ruth asked Boaz to \"spread your covering over your maid\" (3:9), a way of asking him to marry her and protect her (compare Ezekiel 16:8).", "good", ["block", "hubbard"]]],
+    bg: [
+      ["\"Spread your covering over me\"", "Grain was threshed and winnowed on an open threshing floor, and the owner slept there at night to guard it. Ruth asked Boaz to \"spread your covering over your maid\" (3:9), a way of asking him to marry her and protect her (compare Ezekiel 16:8).", "good", ["block", "hubbard"]],
+      ["At the threshing floor", "Threshing floors were flat, open places where the wind could blow away the chaff. The evening breeze was best, so men worked into the night and slept beside the grain to guard it. Naomi's plan was bold, but Ruth and Boaz both acted with honor. Boaz calls her \"a woman of excellence\" (3:11).", "strong", ["cam_rut_3"]],
+    ],
     w: [["גֹּאֵל", "go'el", "H1350", "kinsman-redeemer", "A close relative with the duty to buy back family land, rescue a relative from slavery, or carry on a dead man's name. Boaz chose to be Ruth's redeemer, a picture of Christ redeeming His people.", ["halot", "younger"]]],
     refs: [["EZK.16", "Ezekiel 16:8", "I spread My skirt over you"], ["PRO.31", "Proverbs 31:10", "An excellent wife"]],
   },
@@ -62,7 +67,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
       ["After the exile", "Others suggest a later date, when Israel was debating marriages with foreigners (Ezra 9-10), as a gentle reminder of Ruth.", ["younger"]],
     ],
     common: "All agree that Ruth shows God's quiet care through ordinary faithfulness, and that His family has always had room for those from other nations who trust Him.",
-    bg: [["A deal at the city gate", "Legal matters were settled at the town gate before the elders (4:1-2). To confirm the deal, the nearer relative took off his sandal and gave it to Boaz (4:7-8). The book ends with a family line leading to David (4:17-22), and Matthew 1:5 names Ruth in Jesus' line.", "good", ["block", "hubbard"]]],
+    bg: [
+      ["A deal at the city gate", "Legal matters were settled at the town gate before the elders (4:1-2). To confirm the deal, the nearer relative took off his sandal and gave it to Boaz (4:7-8). The book ends with a family line leading to David (4:17-22), and Matthew 1:5 names Ruth in Jesus' line.", "good", ["block", "hubbard"]],
+      ["What a family redeemer did", "If a man died without sons or had to sell his land, a near relative could buy the land back and marry the widow, so that the family name would go on. It cost money, and the land would go to the child. That's why the first man said no (4:6). Boaz was willing to pay for someone else's future.", "strong", ["cam_rut_4"]],
+    ],
     w: [["נַעַל", "na'al", "H5274", "sandal", "Walking on land showed ownership, so handing over a sandal could seal a transfer of rights. The custom had faded by the time Ruth was written, so the writer explains it.", ["halot", "younger"]]],
     refs: [["MAT.1", "Matthew 1:5-6", "Ruth in Jesus' family line"], ["DEU.25", "Deuteronomy 25:5-10", "The brother-in-law's duty"]],
   },
