@@ -6,6 +6,13 @@ import { chromium, serve, check, finish } from "./harness.mjs";
 const LOOKS = [
   "classic",
   "classic2",
+  "seasons",
+  "classic3",
+  "classic4",
+  "summit",
+  "golden",
+  "chapel",
+  "lighthouse",
   "sage",
   "nativity",
   "easter",
@@ -108,7 +115,7 @@ try {
     check("Thanksgiving: candles flicker", flames >= 4, String(flames));
     await ctx.close();
   }
-  for (const style of ["classic", "sage", "animated"]) {
+  for (const style of ["classic", "sage", "animated", "seasons", "classic3", "chapel", "golden"]) {
     const calm = await moving({ style, graphics: "full", reduce: true });
     check(`${style}: a device set to reduce motion stays still`, calm.n === 0, String(calm.n));
   }
