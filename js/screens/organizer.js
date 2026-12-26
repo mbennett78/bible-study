@@ -123,7 +123,7 @@ const ADMIN_SAYS = {
     "The family code isn't switched on yet. In Supabase, open SQL Editor and run the newest supabase-setup.sql, then tap Try again.",
   code_short: "Please use at least 8 letters and numbers, so it can't be guessed.",
   action:
-    "This needs the newest family-admin function. In Supabase, open Edge Functions, family-admin, and paste in the new code from the project folder (family-admin-function.ts), then Deploy.",
+    "This needs the newest family-admin function. In Supabase, open Edge Functions, family-admin, and paste in the new code from supabase/functions/family-admin/index.ts, then Deploy.",
 };
 // The family code: see it, send it, change it, or turn it off.
 const CODE_WORDS = [

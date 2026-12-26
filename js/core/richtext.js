@@ -6,6 +6,7 @@
 //   a line like "[🎨 Picture 2]" is where that picture, box, table, drawing or map sits
 //
 // The editor shows all of it as it will look (WYSIWYG) and turns it back into this text.
+import { esc } from "./dom.js";
 
 const PIC_LABELS = {
   sticker: "🎨 Picture",
@@ -19,11 +20,6 @@ const picLabel = (p) =>
   p.t === "ink" ? (p.page ? "📄 Page" : "✏️ Drawing") : PIC_LABELS[p.t] || "🎨 Picture";
 export const picTag = (p) => `[${picLabel(p)} ${p.n}]`;
 const LABELS = ["✏️ Drawing", "📄 Page", ...Object.values(PIC_LABELS)];
-const esc = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-  );
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // One line that is only a picture's place: [label n]
 export const TAG_LINE = new RegExp(`^\\[(${LABELS.map(escRe).join("|")}) (\\d+)\\]$`);

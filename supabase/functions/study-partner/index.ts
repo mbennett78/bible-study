@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
   const { data: who } = await db.auth.getUser(auth.replace(/^Bearer\s+/i, ""));
   if (!who?.user) return reply(401, { error: "signin" });
 
-  let body: { messages?: unknown; ref?: unknown; version?: unknown; name?: unknown; style?: unknown; status?: unknown; buddy?: unknown };
+  let body: { messages?: unknown; ref?: unknown; version?: unknown; name?: unknown; style?: unknown; status?: unknown; buddy?: unknown; mood?: unknown; day?: unknown };
   try { body = await req.json(); } catch { return reply(400, { error: "bad" }); }
   const rules = { monthly_limit: MONTHLY_LIMIT, monthly_cents: MONTHLY_CENTS, per_person: PER_PERSON, warn_pct: WARN_PCT };
 

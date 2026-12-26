@@ -10,7 +10,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 
 ## Features
 
-- **Reading**: NASB by default (API.Bible), with the ESV (api.esv.org) and up to six more
+- **Reading**: NASB by default (API.Bible), with the ESV (api.esv.org) and up to eight more
   versions from the same API.Bible plan (KJV, NKJV where licensed, BSB, WEB and others). Switching
   versions mid-chapter keeps your verse. Tile-based book, chapter and verse picker.
 - **Study paths**: Traditional Study (canonical order) and three self-guided studies (chronological,
@@ -72,8 +72,17 @@ npm install          # dev tools only: ESLint, Prettier and Playwright (the app 
 npm start            # python3 -m http.server 8000, then open http://localhost:8000
 ```
 
-Any static file server works. Without a Supabase project in `js/config.js` the app runs in
-single-device mode: everything works except sign-in, account backup and the built-in helper.
+Any static file server works. The committed `js/config.js` belongs to the live site, so a local copy
+opens on its sign-in screen. To try the app without an account, copy the example settings over it
+(and leave that change out of your commits):
+
+```sh
+cp js/config.example.js js/config.js
+```
+
+Without a Supabase project the app runs in single-device mode: everything works except sign-in,
+account backup and the built-in helper. The Bible text needs your own API.Bible key, typed in
+Settings.
 
 ## Configuration
 
@@ -103,7 +112,8 @@ npm run format       # Prettier
 The browser tests cover sign-in (first sign-in, password rules, reset by code or link,
 expired links, offline sessions, sign-out scope, shared devices), Bible versions, the study
 buddy, games, read-aloud and navigation, at phone and iPad sizes. They need Chromium for
-Playwright (`npx playwright install chromium`). CI runs lint and unit tests on every push.
+Playwright (`npx playwright install chromium`). CI runs lint and unit tests on every pull
+request and on `main`.
 
 The content tests check that all 66 books and 1,189 chapters are present, every study path
 covers every chapter, every book has an introduction, and every trivia question and daily
@@ -128,7 +138,8 @@ touched by an update ([docs/DATA-SAFETY.md](docs/DATA-SAFETY.md)).
 - **Bible text** is fetched at reading time and not stored in this repository:
   NASB® via API.Bible (© The Lockman Foundation), ESV® via api.esv.org (© Crossway), and
   other versions under their publishers' terms. Copyright notices are shown under each chapter.
-  Chapters are cached on the device for at most 14 days, within API.Bible's caching rules.
+  Chapters are cached on the device: refreshed after 14 days, and thrown away after 30 (sooner for
+  the ESV), within the publishers' caching rules.
 - **Strong's data** (`data/strongs`, `data/lex`) is built by `tools/build-strongs.py` from
   STEPBible TAHOT and TAGNT (Tyndale House, Cambridge, CC BY 4.0) and the Open Scriptures
   Strong's dictionaries (CC BY-SA; Strong's definitions are public domain).

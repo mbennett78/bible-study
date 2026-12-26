@@ -130,7 +130,7 @@ export function picHtml(p, i, editable = true) {
     : "";
   if (p.t === "sticker") return `<div class="ee-pic is-sticker">${stickerSvg(p.id)}${x}</div>`;
   if (p.t === "photo")
-    return `<div class="ee-pic is-photo"><img src="${p.src}" alt="${esc(p.alt || "Photo")}">${x}</div>`;
+    return `<div class="ee-pic is-photo"><img src="${esc(p.src)}" alt="${esc(p.alt || "Photo")}">${x}</div>`;
   if (p.t === "map") {
     const n = notesFor(...p.key.split(".").map((v, k) => (k ? Number(v) : v)));
     return n?.map

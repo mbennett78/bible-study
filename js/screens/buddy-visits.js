@@ -3,10 +3,10 @@ import { createBuddy } from "../buddy/buddy.js";
 import { isScary, propFor, recallLine } from "../buddy/buddygrow.js";
 import { sessionNudge } from "../buddy/buddyguide.js";
 import { BOOK_BY_ID } from "../core/books.js";
-import { $ } from "../core/dom.js";
+import { $, pick } from "../core/dom.js";
 import { canSpeak, sayAloud } from "../core/speech.js";
 import { store } from "../core/store.js";
-import { openBuddyChat, pickOne, setScaredAt, setScaredOf } from "./buddy-chat.js";
+import { openBuddyChat, setScaredAt, setScaredOf } from "./buddy-chat.js";
 import { openEntry } from "./entry-editor.js";
 import { quest } from "./games.js";
 import { showView } from "./navigation.js";
@@ -345,7 +345,7 @@ export function initBuddyVisits() {
       return;
     }
     if (Date.now() - (store.get("buddyLoveAt") || 0) > 3 * 864e5 && Math.random() > 0.88) {
-      if (buddy.visit(pickOne(BUDDY_LOVE)(store.get("name")?.trim() || ""), 7000, false)) {
+      if (buddy.visit(pick(BUDDY_LOVE)(store.get("name")?.trim() || ""), 7000, false)) {
         store.set("buddyLoveAt", Date.now());
         store.set("buddyVisitLog", { day: today, n: log.day === today ? log.n + 1 : 1 });
         buddyVisitAt = Date.now() + 12 * 60e3 + Math.random() * 10 * 60e3;
@@ -379,12 +379,12 @@ export function initBuddyVisits() {
     const roll = Math.random();
     let went;
     if (roll < 0.3) {
-      const [q, yes, no] = pickOne(BUDDY_CHECKINS)();
+      const [q, yes, no] = pick(BUDDY_CHECKINS)();
       went = buddy.ask(q, yes, no);
-    } else if (roll < 0.55) went = buddy.visit(pickOne(BUDDY_CHAT), 8000, false);
+    } else if (roll < 0.55) went = buddy.visit(pick(BUDDY_CHAT), 8000, false);
     else
       went = buddy.visit(
-        pickOne(BUDDY_LINES)(store.get("name")?.trim() || "", `${BOOK_BY_ID[book].name} ${chapter}`),
+        pick(BUDDY_LINES)(store.get("name")?.trim() || "", `${BOOK_BY_ID[book].name} ${chapter}`),
       );
     if (went) {
       store.set("buddyVisitLog", { day: today, n: log.day === today ? log.n + 1 : 1 });

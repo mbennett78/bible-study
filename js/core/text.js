@@ -1,6 +1,7 @@
 // Fetches chapter text from API.Bible (NASB) or the ESV API.
-// Keys come from Settings and are stored on this device only. Family members have no key:
-// theirs says FAMILY, and the text comes through the family's Supabase, which adds the key there.
+// The organizer types the keys in Settings; they stay on that device and in the family's Supabase.
+// Family members have no key: theirs says FAMILY, and the text comes through the family's Supabase,
+// which adds the key there.
 import { store } from "./store.js";
 import { BOOK_BY_ID } from "./books.js";
 

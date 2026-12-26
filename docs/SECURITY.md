@@ -88,7 +88,10 @@ terms, which don't allow giving a key to anyone else.
   escaping) or `textContent`.
 - **Invites** carry the Bible key in the URL fragment (after `#`), which browsers never send
   to a server, and the fragment is cleared from the address bar once read.
-- **Exports and backups** never include Bible keys (`DEVICE_KEYS` in `store.js`).
+- **Exports and backups** never include Bible keys (`snapshot()` and `exportJSON()` in `store.js` blank them).
+- **The journal passcode** keeps a shared tablet private; it is not encryption. The code itself is
+  saved with the person's own data, so they can look it up in Settings, and it is part of their
+  account backup and export.
 - **No third-party scripts, analytics or trackers.** supabase-js is vendored at a pinned
   version. Cross-origin requests send only the origin as the referrer.
 

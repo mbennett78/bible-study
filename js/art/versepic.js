@@ -1,5 +1,6 @@
 // Verse pictures: a verse on a soft square card, to share with family or save to photos.
 // Drawn on a canvas in the device (no upload), in one of a few calm color styles.
+import { esc } from "../core/dom.js";
 export const PIC_STYLES = [
   { id: "dawn", label: "Dawn", bg: ["#fbe3c4", "#f1b38a"], ink: "#3b2414", soft: "#7a4b2c" },
   { id: "sea", label: "Sea", bg: ["#d7ecef", "#7fb3c4"], ink: "#11313d", soft: "#2f5d6c" },
@@ -50,7 +51,6 @@ function drawVersePic(canvas, { text, ref, ver = "", style = PIC_STYLES[0] }) {
   return canvas;
 }
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 // The picture maker: a preview, color styles, then Share (or Save where sharing files isn't offered).
 export function openVersePic({ text, ref, ver = "" }) {

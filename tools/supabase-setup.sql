@@ -65,7 +65,7 @@ revoke all on public.family_join, public.family_join_tries from public, anon, au
 grant all on public.family_join, public.family_join_tries to service_role;
 
 -- Checks a typed code, one at a time so guesses can't race past the limits:
---   * 15 wrong codes from one place, or 60 altogether, in an hour: everyone waits.
+--   * In an hour, 15 wrong codes from one place make that place wait; 60 altogether make everyone wait.
 --   * No more than max_people accounts in the family.
 -- Answers ok, wrong, wait, full, or off (no code has been set).
 create or replace function public.family_join_check(typed text, from_where text, max_people int)

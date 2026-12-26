@@ -16,7 +16,7 @@ import {
 import { guideAnswer, seasonNow, timeAnswer } from "../buddy/buddyguide.js";
 import { askHelper, helperStatus } from "../core/auth.js";
 import { BOOK_BY_ID } from "../core/books.js";
-import { $, esc } from "../core/dom.js";
+import { $, esc, pick } from "../core/dom.js";
 import { MIC, SPEAKER, SPEAKER_ON, TALK_ICON } from "../core/icons.js";
 import { canListen, canSpeak, dictateInto, readyVoice, stopSaying } from "../core/speech.js";
 import { store } from "../core/store.js";
@@ -29,10 +29,9 @@ import { railMode, showView } from "./navigation.js";
 import { openChapter } from "./reader.js";
 import { easterOf } from "./seasonal-prayers.js";
 
-// Only the family's shared Bible helper; nobody is sent off to other AI sites.
-// "" is the built-in helper: it answers right here in the chat, paid for by the family's
-// prepaid AI credits with daily and monthly limits (supabase/functions/study-partner).
-const PARTNERS = [["", "Bible helper", TALK_ICON, null]];
+// The chat uses only the family's shared Bible helper, paid for by the family's prepaid AI credits
+// with a monthly limit (supabase/functions/study-partner). Nobody is sent off to other AI sites.
+
 // A couple of playful ones too, so people find out he can really do things.
 const BUDDY_FUN = [
   "Do a trick!",
@@ -54,19 +53,16 @@ const CHAT_IDEAS = [
   "How can I live this out this week?",
   "How would I explain this to a friend who isn't a believer?",
 ];
-const currentPartner = () => PARTNERS[0];
-const builtIn = (p) => p && p[0] === "";
 function renderPartnerPicks() {
   if ($("#partnerHint")) $("#partnerHint").textContent = "Ask questions and get answers right here";
 }
 
 function chatBubble(who, text, extra = "") {
-  const p = currentPartner();
   const row = Object.assign(document.createElement("div"), { className: `chat-row ${who} ${extra}`.trim() });
   row.innerHTML =
     who === "me"
       ? `<div class="chat-bubble">${esc(text)}</div><span class="chat-face" aria-hidden="true">🙂</span>`
-      : `<span class="chat-face" aria-hidden="true">${p ? p[2] : "📖"}</span><div class="chat-bubble">${esc(text)}</div>`;
+      : `<span class="chat-face" aria-hidden="true">${TALK_ICON}</span><div class="chat-bubble">${esc(text)}</div>`;
   $("#chatLog").append(row);
   row.scrollIntoView({ block: "nearest" });
   return row;
@@ -92,7 +88,7 @@ async function askBuiltIn(q) {
   chatTurns.push({ role: "user", content: q });
   chatBusy = true;
   $("#partnerGo").disabled = true;
-  const wait = chatBubble("them", pickOne(sadAsk(q) ? CARE_WAIT : HAPPY_WAIT), "typing");
+  const wait = chatBubble("them", pick(sadAsk(q) ? CARE_WAIT : HAPPY_WAIT), "typing");
   buddy.thinking(true);
   clearTimeout(lookT);
   document.querySelectorAll(".buddy.lookup").forEach((x) => x.classList.remove("lookup"));
@@ -175,7 +171,7 @@ export function resetChat() {
     ref = `${BOOK_BY_ID[book].name} ${chapter}`;
   chatBubble(
     "them",
-    pickOne([
+    pick([
       `${hi} Ask me about anything! 😊`,
       `${hi} Want help with ${ref}? I'd love to dig in with you.`,
       `${hi} Get to know me! Ask me anything about me, or about ${ref}.`,
@@ -197,7 +193,6 @@ export function resetChat() {
 }
 
 // Buddy's heart: excited to help, and gentle when the question is about something sad.
-export const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
 const SAD_WORDS =
   /\b(died|dies|dying|death|dead|passed away|funeral|grie(f|ving)|mourn\w*|sad|sadness|cry|crying|lonely|alone|depress\w*|anxious|anxiety|afraid|scared|fear|worried|worry|sick|cancer|hospital|illness|divorce|hurt\w*|pain|suffer\w*|lost (my|a|our)|miss (my|him|her|them)|heartbroken|broken|hopeless|ashamed|guilt\w*|forgive me)\b/i;
 const sadAsk = (q) => SAD_WORDS.test(q);
@@ -238,7 +233,7 @@ function chatPose(kind, ms) {
   if (!f || calmChat()) return;
   f.classList.remove(...POSES, "talking");
   if (kind === "look") {
-    seat(f, pickOne(["chair", "desk", "ground"]), ms);
+    seat(f, pick(["chair", "desk", "ground"]), ms);
     f.classList.add(f.classList.contains("desk") ? "writing" : "reading");
   } else if (kind === "read") {
     seat(f, "chair", ms);
@@ -249,7 +244,7 @@ function chatPose(kind, ms) {
   } else f.classList.add(kind);
   // Not always the big grin: sometimes a softer smile, sometimes a serious, thinking look.
   f.classList.remove("mood-soft", "mood-focus");
-  if (kind === "swing" && Math.random() < 0.5) f.classList.add(pickOne(["mood-soft", "mood-focus"]));
+  if (kind === "swing" && Math.random() < 0.5) f.classList.add(pick(["mood-soft", "mood-focus"]));
   clearTimeout(f._poseT);
   f._poseT = setTimeout(() => {
     f.classList.remove(...POSES, "mood-soft", "mood-focus");
@@ -321,11 +316,7 @@ export async function sendChat() {
     buddy.love();
     chatBubble(
       "them",
-      pickOne([
-        "You're so welcome! 💕",
-        "Anytime, friend! 😊",
-        "Aww, you're welcome! I love helping you. 💕",
-      ]),
+      pick(["You're so welcome! 💕", "Anytime, friend! 😊", "Aww, you're welcome! I love helping you. 💕"]),
     );
     return;
   }
@@ -348,7 +339,7 @@ export async function sendChat() {
     }
     const did = buddyAct(cmd);
     const line = did
-      ? pickOne(BUDDY_ACTIONS[did].say)
+      ? pick(BUDDY_ACTIONS[did].say)
       : "I'd love to, but I'm turned off right now. You can turn me back on in Settings. 😊";
     chatBubble("them", line);
     if (did && !chatSheet.open) buddy.says(line, Math.max(4000, BUDDY_ACTIONS[did].ms + 1500));
@@ -541,7 +532,7 @@ export function initBuddyChat() {
   });
   setInterval(() => {
     if (!chatSheet.open || chatBusy || document.hidden || Math.random() < 0.5) return;
-    chatPose(pickOne(["read", "read", "swing", "waving"]), 6000);
+    chatPose(pick(["read", "read", "swing", "waving"]), 6000);
   }, 15000);
   chatSheet.className = "chat-sheet";
   chatSheet.id = "chatSheet";
@@ -614,7 +605,7 @@ export function initBuddyChat() {
     }
     $("#partnerGo").addEventListener("click", sendChat);
     $("#partnerBox").addEventListener("toggle", () => {
-      if ($("#partnerBox").open && builtIn(currentPartner())) checkHelperStanding();
+      if ($("#partnerBox").open) checkHelperStanding();
     });
     $("#partnerQ").addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {

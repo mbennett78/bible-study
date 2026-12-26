@@ -7,5 +7,4 @@ export const esc = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 
-/* ---------- Greeting & one-year pace ---------- */
 export const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
