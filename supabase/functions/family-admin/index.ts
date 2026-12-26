@@ -85,6 +85,9 @@ const says = (e: unknown) => {
   return String(o?.message || o?.msg || o?.error_description || o?.code || JSON.stringify(e));
 };
 
+// Raised with each change to this file, so it's easy to check which one Supabase is running.
+const VERSION = 2;
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USER_ID = /^[0-9a-f-]{36}$/i;
 const goodPassword = (p: unknown) => typeof p === "string" && p.length >= 6 && p.length <= 72;
@@ -237,7 +240,7 @@ async function gone(admin: Admin, body: Body) {
     const { error } = await admin.auth.admin.getUserById(id);
     if (error?.code === "user_not_found") deleted.push(id);
   }
-  return reply(200, { gone: deleted });
+  return reply(200, { gone: deleted, version: VERSION });
 }
 
 /* ---------- 3. Actions for running the family ---------- */
