@@ -22,7 +22,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "baker"] }, {
       ["1:2", "Hear, O peoples, all of you", "Micah opens like a court case: all peoples and the whole earth are called to listen as the Lord testifies."],
       ["1:3", "The LORD is coming forth from His place", "The LORD comes down from His holy place and walks on the heights of the earth, and the mountains melt beneath Him."],
       ["1:6", "I will make Samaria a heap of ruins", "Fulfilled when Assyria took Samaria in 722 BC."],
-      ["1:9", "Her wound is incurable... it has reached the gate of my people, to Jerusalem", "Samaria's sin is like an incurable wound, and it has spread south to Judah, right up to Jerusalem's gate."],
+      ["1:9", "Her wound is incurable, for it has... reached the gate of my people, even to Jerusalem", "Samaria's sin is like an incurable wound, and it has spread south to Judah, right up to Jerusalem's gate."],
     ],
     bg: [
       ["Moresheth and the Shephelah", "Micah's hometown, Moresheth-gath, sat in the low hills southwest of Jerusalem. Many towns he names here, like Lachish, lay on the road Assyria's army took in 701 BC. Assyrian wall carvings of the siege of Lachish survive in the British Museum.", "strong", ["kitchen", "waltke"]],
@@ -61,13 +61,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "baker"] }, {
     refs: [["EZK.34", "Ezekiel 34:2-4", "Shepherds who feed themselves"], ["JER.26", "Jeremiah 26:18-19", "Hezekiah heeded Micah"], ["ACT.1", "Acts 1:8", "You will receive power when the Spirit comes"]],
   },
   4: {
-    intro: "In the last days, the mountain of the LORD's house will be raised above the hills, and nations will stream to it, saying, \"Come, let us go up... that He may teach us His ways.\" They will beat swords into plowshares and spears into pruning hooks, and each will sit under his own vine and fig tree with no one to make them afraid. The lame and outcast will be gathered. Daughter Zion will go to Babylon, and there she will be rescued.",
+    intro: "In the last days, the mountain of the LORD's house will be raised above the hills, and nations will stream to it, saying, \"Come, let us go up... that He may teach us about His ways.\" They will beat swords into plowshares and spears into pruning hooks, and each will sit under his own vine and fig tree with no one to make them afraid. The lame and outcast will be gathered. Daughter Zion will go to Babylon, and there she will be rescued.",
     v: [
       ["4:2", "That He may teach us about His ways and that we may walk in His paths", "Many nations will say: let us go up to the LORD's mountain, so He can teach us His ways. Isaiah 2:2-4 has the same vision."],
       ["4:3", "They will hammer their swords into plowshares", "God will judge between nations, and they will hammer swords into plows and spears into pruning hooks."],
       ["4:4", "Each of them will sit under his vine and under his fig tree", "Everyone will sit under their own vine and fig tree, with no one to make them afraid. A picture of peace and safety at home."],
       ["4:5", "We will walk in the name of the LORD our God forever", "Other peoples may walk in the name of their gods, but we will walk in the name of the LORD our God forever."],
-      ["4:10", "You will go to Babylon. There you will be rescued", "Zion will go to Babylon, and there the LORD will rescue her. Micah spoke this more than a century before the exile."],
+      ["4:10", "Go to Babylon. There you will be rescued", "Zion will go to Babylon, and there the LORD will rescue her. Micah spoke this more than a century before the exile."],
     ],
     why: "Micah 4:1-3 is nearly word for word the same as Isaiah 2:2-4.",
     views: [
@@ -82,7 +82,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "baker"] }, {
     refs: [["ISA.2", "Isaiah 2:2-4", "The same prophecy"], ["JOL.3", "Joel 3:10", "The reverse: plowshares into swords"], ["ZEC.3", "Zechariah 3:10", "Under his vine and fig tree"]],
   },
   6: {
-    intro: "The LORD brings His case against Israel, calling the mountains as witnesses: \"My people, what have I done to you? How have I wearied you? Answer Me.\" He reminds them that He brought them out of Egypt and sent Moses, Aaron and Miriam. The worshiper asks what to bring: burnt offerings, thousands of rams, even a firstborn child? Micah answers: \"He has told you, O man, what is good: to do justice, to love kindness and to walk humbly with your God.\" Then God names Jerusalem's cheating scales and violence.",
+    intro: "The LORD brings His case against Israel, calling the mountains as witnesses: \"My people, what have I done to you, and how have I wearied you? Answer Me.\" He reminds them that He brought them out of Egypt and sent Moses, Aaron and Miriam. The worshiper asks what to bring: burnt offerings, thousands of rams, even a firstborn child? Micah answers: \"He has told you, O man, what is good... to do justice, to love kindness and to walk humbly with your God.\" Then God names Jerusalem's cheating scales and violence.",
     v: [
       ["6:3", "My people, what have I done to you?", "God speaks like a hurt parent: My people, what have I done to you? How have I burdened you? Answer Me."],
       ["6:4", "I brought you up from the land of Egypt", "God reminds them of what He did: brought them out of Egypt, redeemed them from slavery, and sent Moses, Aaron and Miriam to lead them."],

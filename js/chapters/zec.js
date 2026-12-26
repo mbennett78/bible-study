@@ -29,10 +29,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     intro: "In 520 BC, two months after Haggai began, Zechariah son of Berechiah calls the returned exiles: \"Return to Me, and I will return to you.\" Their fathers ignored the prophets, and God's word overtook them. Then come eight night visions. In the first, a man on a red horse stands among myrtle trees; patrol riders report that the earth is at rest, yet Jerusalem lies in ruins. God answers with comforting words: \"I will return to Jerusalem with compassion; My house will be built in it.\" A second vision shows four horns, the powers that scattered Judah, and four craftsmen who come to throw them down.",
     v: [
       ["1:3", "Return to Me... that I may return to you", "Zechariah, a prophet to the returned exiles, opens with God's call: return to Me, and I will return to you."],
-      ["1:6", "Did they not overtake your fathers?", "Their ancestors ignored the prophets, but God's words still caught up with them. What God says comes true."],
+      ["1:6", "Did not My words and My statutes... overtake your fathers?", "Their ancestors ignored the prophets, but God's words still caught up with them. What God says comes true."],
       ["1:12", "How long will You have no compassion for Jerusalem?", "In a vision, the angel of the LORD asks how long God will withhold mercy from Jerusalem, now seventy years after its fall."],
       ["1:16", "I will return to Jerusalem with compassion; My house will be built in it", "God answers with comfort: He will return to Jerusalem with mercy, and His house will be rebuilt there. It encouraged the people rebuilding the temple."],
-      ["1:21", "These have come to terrify them, to throw down the horns", "God answers every power that harms His people."],
+      ["1:21", "These craftsmen have come to terrify them, to throw down the horns", "God answers every power that harms His people."],
     ],
     bg: [
       ["Prophet and priest", "Zechariah came from a priestly family that returned from Babylon (Nehemiah 12:16). Ezra 5:1 says he and Haggai together urged the people to rebuild the temple.", "strong", ["baldwin", "kitchen"]],
@@ -41,10 +41,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     refs: [["MAL.3", "Malachi 3:7", "Return to Me"], ["HAG.1", "Haggai 1", "The call to rebuild"], ["EZR.5", "Ezra 5:1", "Haggai and Zechariah"], ["REV.6", "Revelation 6:1-8", "Colored horses"]],
   },
   2: {
-    intro: "In the third vision, a young man goes to measure Jerusalem, but is told the city will have no walls: it will overflow with people and animals, and \"I will be a wall of fire around her, and I will be the glory in her midst.\" Exiles still in Babylon are urged to come home, for \"he who touches you touches the apple of His eye.\" \"Sing for joy... for behold I am coming and I will dwell in your midst.\" Many nations will join themselves to the LORD.",
+    intro: "In the third vision, a young man goes to measure Jerusalem, but is told the city will have no walls: it will overflow with people and animals, and \"I... will be a wall of fire around her, and I will be the glory in her midst.\" Exiles still in Babylon are urged to come home, for \"he who touches you touches the apple of His eye.\" \"Sing for joy... for behold I am coming and I will dwell in your midst.\" Many nations will join themselves to the LORD.",
     v: [
       ["2:4", "Jerusalem will be inhabited without walls", "A young man with a measuring line is told Jerusalem will be a city without walls, because it will be too full of people and animals to fit."],
-      ["2:5", "I will be a wall of fire around her", "Jerusalem will not need stone walls. The LORD Himself will be a wall of fire around her and the glory in her midst."],
+      ["2:5", "A wall of fire around her", "Jerusalem will not need stone walls. The LORD Himself will be a wall of fire around her and the glory in her midst."],
       ["2:8", "He who touches you touches the apple of His eye", "Whoever touches God's people touches the apple of His eye, the most sensitive and protected part."],
       ["2:11", "Many nations will join themselves to the LORD in that day", "Many nations will join themselves to the LORD in that day and become His people too."],
       ["2:13", "Be silent, all flesh, before the LORD", "Be silent before the LORD, all people, for He has roused Himself from His holy dwelling."],
@@ -120,7 +120,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     refs: [["REV.6", "Revelation 6:1-8", "Four horses"], ["PSA.110", "Psalm 110:4", "A priest forever"], ["HEB.7", "Hebrews 7", "King and priest"], ["JER.33", "Jeremiah 33:15", "The righteous Branch"]],
   },
   7: {
-    intro: "Two years later, in 518 BC, people from Bethel ask whether they should keep fasting in the fifth month, as they had for seventy years in memory of the temple's destruction. God asks, \"When you fasted... was it actually for Me?\" He reminds them of what the earlier prophets said: \"Dispense true justice and practice kindness and compassion each to his brother; do not oppress the widow, the orphan, the stranger or the poor.\" Their fathers made their hearts like flint, and so they were scattered.",
+    intro: "Two years later, in 518 BC, people from Bethel ask whether they should keep fasting in the fifth month, as they had for seventy years in memory of the temple's destruction. God asks, \"When you fasted... was it actually for Me?\" He reminds them of what the earlier prophets said: \"Dispense true justice and practice kindness and compassion each to his brother; and do not oppress the widow or the orphan, the stranger or the poor.\" Their fathers made their hearts like flint, and so they were scattered.",
     v: [
       ["7:3", "Shall I weep in the fifth month and abstain?", "People from Bethel ask whether they should keep fasting in the fifth month, mourning the temple's destruction, now that it is being rebuilt."],
       ["7:5", "Was it actually for Me that you fasted?", "God asks: during all those years of fasting, was it really for Me that you fasted?"],
@@ -151,7 +151,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     refs: [["JER.32", "Jeremiah 32:17, 27", "Is anything too hard for Me?"], ["EPH.4", "Ephesians 4:25", "Speak truth with your neighbor"], ["ISA.2", "Isaiah 2:3", "Let us go up to the mountain"]],
   },
   9: {
-    intro: "The second part of the book begins with an \"oracle.\" God's judgment falls on Judah's neighbors, from Syria to Tyre and Philistia. Then comes a famous promise: \"Rejoice greatly, O daughter of Zion! Behold, your king is coming to you; He is just and endowed with salvation, humble, and mounted on a donkey, even on a colt.\" He will speak peace to the nations, and His rule will reach to the ends of the earth. Because of the blood of the covenant, God will free the prisoners: \"Return to the stronghold, O prisoners who have the hope.\"",
+    intro: "The second part of the book begins with an \"oracle.\" God's judgment falls on Judah's neighbors, from Syria to Tyre and Philistia. Then comes a famous promise: \"Rejoice greatly, O daughter of Zion!... Behold, your king is coming to you; He is just and endowed with salvation, humble, and mounted on a donkey, even on a colt.\" He will speak peace to the nations, and His rule will reach to the ends of the earth. Because of the blood of the covenant, God will free the prisoners: \"Return to the stronghold, O prisoners who have the hope.\"",
     v: [
       ["9:9", "Your king is coming to you... humble, and mounted on a donkey", "Rejoice, daughter of Zion! Your king comes, righteous and victorious, yet humble and riding on a donkey. Jesus rode into Jerusalem this way (Matthew 21:5)."],
       ["9:10", "He will speak peace to the nations", "This King will take away the chariots and war horses. He will speak peace to the nations, and His rule will reach to the ends of the earth."],
@@ -169,7 +169,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     intro: "\"Ask rain from the LORD at the time of the spring rain.\" Household idols speak nonsense, and so the people wander like sheep without a shepherd. God is angry with the bad shepherds but will care for His flock and make them like His majestic horse. From Judah will come the cornerstone, the tent peg and the battle bow. God will strengthen Judah, save Joseph and whistle to gather the scattered people home from Egypt and Assyria.",
     v: [
       ["10:1", "Ask rain from the LORD", "Ask the LORD for rain in the spring. He sends the storm clouds and gives showers, not the idols."],
-      ["10:2", "They wander like sheep, they are afflicted, because there is no shepherd", "Idols and fortune-tellers give false comfort, so the people wander like sheep without a shepherd."],
+      ["10:2", "They... wander like sheep, they are afflicted, because there is no shepherd", "Idols and fortune-tellers give false comfort, so the people wander like sheep without a shepherd."],
       ["10:4", "From them will come the cornerstone", "From Judah will come the cornerstone, the tent peg, the battle bow and every ruler. Many see the Messiah here."],
       ["10:6", "They will be as though I had not rejected them", "God will strengthen Judah and save Joseph's people. They will be as if He had never rejected them, because He is the LORD their God."],
       ["10:8", "I will whistle for them to gather them together", "God will whistle for His scattered people and gather them in, because He has redeemed them."],
@@ -197,9 +197,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
   12: {
     intro: "Another oracle: God, who stretched out the heavens and formed the human spirit, will make Jerusalem a heavy stone for all nations who come against her. He will protect the house of David. Then a surprising turn: \"I will pour out on the house of David and on the inhabitants of Jerusalem the Spirit of grace and of supplication, so that they will look on Me whom they have pierced; and they will mourn for Him, as one mourns for an only son.\" Every family will mourn by itself.",
     v: [
-      ["12:1", "Who forms the spirit of man within him", "The message comes from the LORD, who stretches out the heavens, lays the earth's foundation and forms the human spirit within us."],
+      ["12:1", "Forms the spirit of man within him", "The message comes from the LORD, who stretches out the heavens, lays the earth's foundation and forms the human spirit within us."],
       ["12:3", "I will make Jerusalem a heavy stone for all the peoples", "On that day God will make Jerusalem a heavy stone for the nations. All who try to lift it will hurt themselves."],
-      ["12:8", "The feeble among them will be like David", "God will protect Jerusalem so well that the weakest among them will be like David, and David's house like God, like the angel of the LORD."],
+      ["12:8", "The one who is feeble among them in that day will be like David", "God will protect Jerusalem so well that the weakest among them will be like David, and David's house like God, like the angel of the LORD."],
       ["12:10", "They will look on Me whom they have pierced", "God will pour out a spirit of grace and prayer, and they will look on Me, the One they pierced, and mourn. John 19:37 applies this to Jesus on the cross."],
       ["12:12", "The land will mourn, every family by itself", "The whole land will mourn, family by family, each one on its own. Repentance will be deep and personal."],
     ],

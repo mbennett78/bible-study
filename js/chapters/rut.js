@@ -31,7 +31,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
     v: [
       ["2:3", "She happened to come", "The writer smiles: what looks like chance is God's guiding hand."],
       ["2:12", "Under whose wings you have come to seek refuge", "Boaz blesses Ruth: may the LORD, under whose wings you have come for refuge, reward you. Later Boaz himself becomes the answer to that prayer (3:9)."],
-      ["2:20", "One of our redeemers", "A redeemer was a close relative with the right to buy back family land and care for a widow. Naomi's hope comes back to life."],
+      ["2:20", "One of our closest relatives", "A redeemer was a close relative with the right to buy back family land and care for a widow. Naomi's hope comes back to life."],
     ],
     bg: [
       ["Leaving some for the hungry", "God told farmers not to pick their fields completely clean. What was left at the edges and what fell on the ground was for the poor, the stranger, the orphan and the widow (Leviticus 19:9-10; Deuteronomy 24:19). Ruth was poor, a stranger and a widow. She was doing just what God's law allowed.", "strong", ["dict_gleaning"]],
@@ -44,11 +44,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
     intro: "Naomi sends Ruth to the threshing floor at night. Ruth lies at Boaz's feet and asks him to spread his garment over her, a request for marriage. Boaz praises her and agrees, but explains there is a closer relative who must first be asked. He sends her home with six measures of barley.",
     v: [
       ["3:9", "Spread your covering over your maid", "The same word as \"wings\" in 2:12. Ruth asks Boaz to be the answer to his own prayer. Ezekiel 16:8 uses the same picture of God and Israel."],
-      ["3:10", "This last kindness", "Ruth's loyalty to Naomi's family is hesed."],
+      ["3:10", "Your last kindness", "Ruth's loyalty to Naomi's family is hesed."],
       ["3:11", "A woman of excellence", "Boaz says the whole town knows Ruth is a woman of noble character, the same phrase used in Proverbs 31:10."],
     ],
     bg: [
-      ["\"Spread your covering over me\"", "Grain was threshed and winnowed on an open threshing floor, and the owner slept there at night to guard it. Ruth asked Boaz to \"spread your covering over your maid\" (3:9), a way of asking him to marry her and protect her (compare Ezekiel 16:8).", "good", ["block", "hubbard"]],
+      ["\"Spread your covering over your maid\"", "Grain was threshed and winnowed on an open threshing floor, and the owner slept there at night to guard it. Ruth asked Boaz to \"spread your covering over your maid\" (3:9), a way of asking him to marry her and protect her (compare Ezekiel 16:8).", "good", ["block", "hubbard"]],
       ["At the threshing floor", "Threshing floors were flat, open places where the wind could blow away the chaff. The evening breeze was best, so men worked into the night and slept beside the grain to guard it. Naomi's plan was bold, but Ruth and Boaz both acted with honor. Boaz calls her \"a woman of excellence\" (3:11).", "strong", ["cam_rut_3"]],
     ],
     w: [["גֹּאֵל", "go'el", "H1350", "kinsman-redeemer", "A close relative with the duty to buy back family land, rescue a relative from slavery, or carry on a dead man's name. Boaz chose to be Ruth's redeemer, a picture of Christ redeeming His people.", ["halot", "younger"]]],

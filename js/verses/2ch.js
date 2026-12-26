@@ -160,7 +160,7 @@ export default {
   17: [
     { v: [1, 19], head: "Teachers on the road",
       text: "Jehoshaphat sends teachers from town to town with the book of God's law.",
-      old: [
+      old: [["truettq", "\"Amasiah put God's cause as the first thing in his life.\""], 
         ["gill", "\"he walked in them with great pleasure and cheerfulness\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says God lifted Jehoshaphat up because he trusted God.", url: "https://enduringword.com/bible-commentary/2-chronicles-17/" }],

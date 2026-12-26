@@ -32,7 +32,7 @@ export default {
     },
     { v: [35, 42], head: "Come, and you will see",
       text: "Two men follow Jesus, and He asks what they are looking for. They stay all day. Then Andrew runs to get his brother, and that is how Peter meets Jesus.",
-      old: [
+      old: [["truettq", "\"The bringing of a soul to Jesus is the highest achievement possible to a human life.\""], 
         ["moody", "\"Christ's first words to his disciples\" were \"What seek ye?\" and His last were \"Follow me.\""],
         ["gill", "Andrew showed \"great affection to his brother.\""],
       ],
@@ -446,7 +446,7 @@ export default {
         ["moody", "Those who look for heaven \"will live as though they were already in heaven.\""],
         ["johnson", "\"Without him there would be no Way revealed.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Jesus is the way because He shows us the Father and opens the door to Him. He does more than point out the road.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn14_6.htm" }],
+      today: [{ who: "Ray Comfort", say: "Jesus promises that there is plenty of room in His Father's house, and that He is getting a place ready.", url: "https://livingwaters.com/the-meaning-of-home/" }, { who: "Mark Copeland", say: "Jesus is the way because He shows us the Father and opens the door to Him. He does more than point out the road.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn14_6.htm" }],
     },
     { v: [8, 14], head: "Show us the Father",
       text: "Philip wants to see God. Jesus tells him that he has been looking at Him all along. If you want to know what God is like, watch Jesus.",

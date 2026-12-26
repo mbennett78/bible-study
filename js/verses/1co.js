@@ -18,7 +18,7 @@ export default {
     { v: [18, 25], head: "The cross looks foolish",
       text: "A Savior who died on a cross sounded silly to clever people and weak to strong people. It is how God saves us.",
       old: [
-        ["johnson", "\"To the unsaved, the cross is a pillar of cloud; to the saved, a pillar of light.\""],
+        ["johnson", "Paul preached \"Not merely Christ, but Christ Crucified; a Crucified Savior.\""],
         ["gill", "It is \"the doctrine of peace and reconciliation by the blood of his cross.\""],
       ],
     },
@@ -217,7 +217,7 @@ export default {
         ["johnson", "He did it \"while steadfastly keeping Christ's law.\""],
         ["gill", "Paul \"consulted the peace and edification of these weak brethren.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul had real rights as an apostle, and he set them aside on purpose. He wanted nothing to get in the way of helping people hear the good news.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_09.htm" }],
+      today: [{ who: "Wes McAdams", say: "Paul gave up his own rights to reach people. He didn't give up living the way Christ wants.", url: "https://www.radicallychristian.com/p/should-we-become-all-things-to-all-men" }, { who: "Mark Copeland", say: "Paul had real rights as an apostle, and he set them aside on purpose. He wanted nothing to get in the way of helping people hear the good news.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_09.htm" }],
     },
     { v: [24, 27], head: "Run to win",
       text: "Corinth had famous games, and the winner got a wreath that dried up in a few days. Ours lasts forever. Background tells about the games.",
@@ -300,7 +300,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "The gifts are different, but they come from one Spirit and are meant to help everyone. Like parts of a body, no one is unneeded.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_12.htm" }],
     },
     { v: [21, 26], head: "We hurt together",
-      text: "No one can say, \"I don't need you.\" When one of us hurts, everyone hurts, and when something good happens to one of us, we are all glad.",
+      text: "No one can say, \"I have no need of you.\" When one of us hurts, everyone hurts, and when something good happens to one of us, we are all glad.",
       old: [
         ["mcgarvey", "\"The parts suffer or rejoice as a whole.\""],
         ["gill", "We should \"weep with them that weep, and bear a part with them in their sorrows.\""],

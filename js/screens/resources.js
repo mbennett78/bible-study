@@ -347,6 +347,9 @@ function teacherRow(book, { name, who }, videos) {
   return `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${count(videos.length)}</span></summary>${inside}</details></li>`;
 }
 
+// Whether a teacher is on more than one shelf.
+const onTwoShelves = (id) => LIBRARY.filter((shelf) => shelf.people.some((p) => p.id === id)).length > 1;
+
 // The video library: a few shelves of teachers, all listed the same plain way.
 //   1. The choices at the top set how wide to look: this chapter, the whole book, or everything.
 //   2. For a chapter or a book, only teachers who really have a video on it are shown, and a shelf
@@ -380,8 +383,8 @@ function libraryHtml(book, chapter) {
       const videos = readVideos(teacherVideos[person.id]?.[book.toLowerCase()]).filter(
         (v) =>
           (reach === "book" || (v.from <= chapter && v.to >= chapter)) &&
-          // World Video Bible School is on two shelves: its book lessons on one, the rest on the other.
-          (person.id !== "wvbs" || v.overview === !!whole),
+          // Someone on two shelves has the whole-book videos on one and the rest on the other.
+          (!onTwoShelves(person.id) || v.overview === !!whole),
       );
       onTopic += videos.filter((v) => !v.overview).length;
       return videos.length ? teacherRow(book, person, videos) : "";
@@ -527,7 +530,7 @@ export function renderNotes(book, chapter) {
     body =
       s2.id !== "views"
         ? list(s2.items)
-        : `${other.length < s2.items.length ? `<h4 class="views-part">Different Christian views</h4>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h4 class="views-part">Other religious perspectives</h4>${list(other)}` : ""}`;
+        : `${other.length < s2.items.length ? `<h3 class="views-part">Different Christian views</h3>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h3 class="views-part">Other religious perspectives</h3>${list(other)}` : ""}`;
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang)
       body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;

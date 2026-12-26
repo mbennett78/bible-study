@@ -14,6 +14,7 @@ export const LIBRARY = [
     whole: true, // the videos on this shelf cover many chapters at once
     people: [
       { id: "bibleproject", name: "BibleProject", who: "Short animated overviews", channel: "@bibleproject" },
+      { id: "swindoll", name: "Chuck Swindoll", who: "A sermon on each book", channel: "@pastorchuckswindoll" },
       { id: "wvbs", name: "World Video Bible School", who: "Half-hour lessons", channel: "worldvbs" },
     ],
   },
@@ -21,8 +22,10 @@ export const LIBRARY = [
     title: "Classes and questions",
     people: [
       { id: "knechtle", name: "Cliffe Knechtle", who: "Pastor who answers students' questions", channel: "@givemeananswer" },
+      { id: "guzik", name: "David Guzik", who: "Pastor, author of Enduring Word", channel: "@davidguzikenduringword" },
       { id: "comfort", name: "Ray Comfort", who: "Evangelist and author, Living Waters", channel: "@livingwaters" },
       { id: "redpen", name: "Red Pen Logic", who: "Tim Barnett answers online claims", channel: "@RedPenLogic" },
+      { id: "mcadams", name: "Wes McAdams", who: "Minister and podcast host", channel: "@radicallychristian" },
       { id: "wvbs", name: "World Video Bible School", who: "Bible classes, book by book", channel: "worldvbs" },
       { id: "wretched", name: "Wretched", who: "Todd Friel, pastor and show host", channel: "@WretchedNetwork" },
     ],
@@ -30,6 +33,7 @@ export const LIBRARY = [
   {
     title: "Sermons",
     people: [
+      { id: "swindoll", name: "Chuck Swindoll", who: "Pastor and author, Texas", channel: "@pastorchuckswindoll" },
       { id: "jeremiah", name: "David Jeremiah", who: "Pastor and broadcaster, California", channel: "@drdavidjeremiah" },
       { id: "macarthur", name: "John MacArthur", who: "Pastor and author, 1939–2025", channel: "@gracetoyou" },
       { id: "howerton", name: "Josh Howerton", who: "Pastor, Dallas area", channel: "@LakepointeChurch" },
@@ -40,6 +44,7 @@ export const LIBRARY = [
         channel: "channel/UCT3U9oOg6LbOieYIvOct0HQ",
       },
       { id: "lucado", name: "Max Lucado", who: "Minister and author, San Antonio", channel: "@MaxLucadoOfficial" },
+      { id: "evans", name: "Tony Evans", who: "Pastor and author, Dallas", channel: "@drtonyevans" },
       { id: "baucham", name: "Voddie Baucham", who: "Pastor and author, 1969–2025", channel: "@voddiebauchamministries" },
     ],
   },

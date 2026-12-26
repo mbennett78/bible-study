@@ -26,16 +26,16 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "Solomon worships at Gibeon, where the old tabernacle stood. God appears and says, \"Ask what I shall give you.\" Solomon asks for wisdom and knowledge to lead God's people, and God gives that and riches and honor besides.",
     v: [
       ["1:10", "Wisdom and knowledge", "For the good of the people, not himself."],
-      ["1:12", "Riches, wealth and honor", "Solomon asked only for wisdom, and God gave him riches, wealth and honor as well. God gives more generously than we ask (Ephesians 3:20)."],
-      ["1:15", "Silver and gold as plentiful as stones", "Silver and gold were as common as stones, and cedar as common as sycamore trees. It is a picture of Solomon's golden age."],
+      ["1:12", "Riches and wealth and honor", "Solomon asked only for wisdom, and God gave him riches, wealth and honor as well. God gives more generously than we ask (Ephesians 3:20)."],
+      ["1:15", "Silver and gold as plentiful in Jerusalem as stones", "Silver and gold were as common as stones, and cedar as common as sycamore trees. It is a picture of Solomon's golden age."],
     ],
     bg: [["Horses from Egypt and Kue", "Solomon's traders bought horses from Egypt and from Kue, in Cilicia (southern Turkey), and sold chariots and horses to the Hittite and Aramean kings (1:16-17). The Law had warned kings not to multiply horses from Egypt (Deuteronomy 17:16).", "good", ["selman", "kitchen"]]],
     refs: [["1KI.3", "1 Kings 3:4-15", "The same dream"], ["JAS.1", "James 1:5", "Ask God for wisdom"]],
   },
   2: {
-    intro: "Solomon prepares to build the temple and asks Hiram king of Tyre for cedar and for a skilled craftsman. He writes, \"The house I am about to build will be great, for greater is our God than all the gods. But who is able to build a house for Him, for the heavens cannot contain Him?\"",
+    intro: "Solomon prepares to build the temple and asks Hiram king of Tyre for cedar and for a skilled craftsman. He writes, \"The house which I am about to build will be great, for greater is our God than all the gods. But who is able to build a house for Him, for the heavens and the highest heavens cannot contain Him?\"",
     v: [
-      ["2:5", "Greater is our God than all the gods", "Solomon wants a great temple because \"our God is greater than all the gods.\" Yet he knows even heaven cannot contain God (2:6)."],
+      ["2:5", "Greater is our God than all the gods", "Solomon wants a great temple because \"greater is our God than all the gods.\" Yet he knows even heaven cannot contain God (2:6)."],
       ["2:6", "The highest heavens cannot contain Him", "No building can hold God; the temple is a place to worship Him."],
       ["2:12", "Blessed be the LORD", "Huram (Hiram), the foreign king of Tyre, blesses the LORD who made heaven and earth. God's greatness is seen even by outsiders."],
     ],
@@ -52,7 +52,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["3:14", "The veil", "The veil, woven in blue, purple and crimson with cherubim, closed off the Most Holy Place. In the later temple such a curtain was torn in two when Jesus died (Matthew 27:51)."],
       ["3:17", "Jachin and Boaz", "\"He establishes\" and \"In Him is strength.\""],
     ],
-    bg: [["Mount Moriah", "Solomon built the temple \"on Mount Moriah\" (3:1). That links it with Genesis 22:2, where Abraham was told to offer Isaac \"in the land of Moriah,\" and God provided a ram instead. The place of sacrifice became the place of worship.", "strong", ["selman", "williamson"]]],
+    bg: [["Mount Moriah", "Solomon built the temple \"on Mount Moriah\" (3:1). That links it with Genesis 22:2, where Abraham was told to offer Isaac in \"the land of Moriah,\" and God provided a ram instead. The place of sacrifice became the place of worship.", "strong", ["selman", "williamson"]]],
     refs: [["GEN.22", "Genesis 22:2, 14", "On the mount of the LORD it will be provided"], ["MAT.27", "Matthew 27:51", "The veil torn"]],
   },
   4: {
@@ -60,8 +60,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["4:2-4", "The sea on twelve oxen", "Three facing each direction, perhaps picturing the tribes."],
       ["4:6", "For the priests to wash in", "Ten basins were for rinsing the offerings, and the great bronze \"sea\" was for the priests to wash in. Those who served God had to be clean."],
-      ["4:7", "Ten lampstands", "The tabernacle had one golden lampstand; Solomon's temple had ten. God's house was to be filled with light."],
-      ["4:17", "In the plain of the Jordan the king cast them, in the clay ground", "The thick clay near Succoth was good for making casting molds."],
+      ["4:7", "Ten golden lampstands", "The tabernacle had one golden lampstand; Solomon's temple had ten. God's house was to be filled with light."],
+      ["4:17", "On the plain of the Jordan the king cast them in the clay ground", "The thick clay near Succoth was good for making casting molds."],
     ],
     bg: [["How much did the Sea hold?", "The bronze Sea was about 15 feet across. 2 Chronicles 4:5 says it held 3,000 baths, while 1 Kings 7:26 says 2,000. Some suggest one gives its full capacity and the other its usual level; others think a number was miscopied. It held many thousands of gallons either way.", "debated", ["selman", "thompson"]]],
     refs: [["1KI.7", "1 Kings 7:23-51", "The furnishings"]],
@@ -70,7 +70,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "The ark is brought into the most holy place. As the priests and Levite musicians praise God together, with 120 trumpeters, singing \"He indeed is good, for His lovingkindness is everlasting,\" the house is filled with a cloud, the glory of the LORD.",
     v: [
       ["5:10", "Nothing in the ark except the two tablets", "By Solomon's day nothing was in the ark except the two stone tablets of the covenant Moses received at Horeb. God's covenant word was at the center of His house."],
-      ["5:13", "In unison", "The trumpeters and singers joined \"as one, to make one sound\" in praising God. Unity in worship came just before God's glory filled the house."],
+      ["5:13", "In unison", "The trumpeters and singers joined \"with one voice to praise and to glorify the LORD\". Unity in worship came just before God's glory filled the house."],
       ["5:14", "The glory of the LORD filled the house of God", "The cloud of God's glory filled the temple so that the priests could not stand to minister. God answered His people's worship with His presence."],
     ],
     bg: [["The poles of the ark", "The ark's carrying poles were so long that their ends could be seen from the holy place, \"and they are there to this day\" (5:9). They stayed in place because the ark was never to be carried by any other way (Exodus 25:15).", "good", ["selman", "thompson"]]],
@@ -88,13 +88,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     refs: [["1KI.8", "1 Kings 8:22-53", "The same prayer"], ["PSA.132", "Psalm 132:8-10", "Arise, O LORD"], ["JHN.1", "John 1:14", "The Word dwelt among us"]],
   },
   7: {
-    intro: "Fire falls from heaven to consume the offerings, and the glory of the LORD fills the house. The people bow and praise: \"He is good; His lovingkindness is everlasting.\" Later God appears to Solomon at night: \"If My people who are called by My name humble themselves and pray and seek My face and turn from their wicked ways, then I will hear from heaven, will forgive their sin and will heal their land.\"",
+    intro: "Fire falls from heaven to consume the offerings, and the glory of the LORD fills the house. The people bow and praise: \"Truly He is good, truly His lovingkindness is everlasting.\" Later God appears to Solomon at night: \"If... My people who are called by My name humble themselves and pray and seek My face and turn from their wicked ways, then I will hear from heaven, will forgive their sin and will heal their land.\"",
     v: [
       ["7:1", "Fire came down from heaven", "God accepts the temple, as at the tabernacle (Leviticus 9:24)."],
-      ["7:14", "If My people... humble themselves", "One of the best-known promises in the Old Testament, given to Israel about the temple and the land. Christians apply its call to humility, prayer and repentance today."],
+      ["7:14", "My people... humble themselves and pray", "One of the best-known promises in the Old Testament, given to Israel about the temple and the land. Christians apply its call to humility, prayer and repentance today."],
       ["7:16", "My eyes and My heart will be there perpetually", "God chose this house and promised that His eyes and His heart would be there always. He commits Himself to His people's place of worship."],
     ],
-    bg: [["\"If My people\"", "God answered Solomon's prayer at night: \"If My people who are called by My name humble themselves and pray and seek My face and turn from their wicked ways, then I will hear from heaven, will forgive their sin and will heal their land\" (7:14). It sums up the message of Chronicles.", "good", ["selman", "thompson"]]],
+    bg: [["\"If My people\"", "God answered Solomon's prayer at night: \"If... My people who are called by My name humble themselves and pray and seek My face and turn from their wicked ways, then I will hear from heaven, will forgive their sin and will heal their land\" (7:14). It sums up the message of Chronicles.", "good", ["selman", "thompson"]]],
     refs: [["LEV.9", "Leviticus 9:24", "Fire from the LORD"], ["1KI.9", "1 Kings 9:1-9", "God's answer"], ["JAS.4", "James 4:10", "Humble yourselves before the Lord"]],
   },
   8: {
@@ -111,10 +111,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "The queen of Sheba visits and is overwhelmed by Solomon's wisdom and his worship: \"Blessed be the LORD your God who delighted in you.\" Solomon's great wealth and fame are described. He reigns forty years and dies.",
     v: [
       ["9:6", "The half of the greatness of your wisdom was not told me", "The queen of Sheba says she had not been told even half of Solomon's wisdom. The reality was greater than the reports. Jesus says one greater than Solomon has come (Matthew 12:42)."],
-      ["9:8", "To set you on His throne as king for the LORD your God", "Chronicles stresses that it is God's throne."],
+      ["9:8", "Setting you on His throne as king for the LORD your God", "Chronicles stresses that it is God's throne."],
       ["9:23", "To hear his wisdom which God had put in his heart", "Kings came from all over the earth to hear the wisdom that God had put in Solomon's heart. His wisdom was God's gift, not his own achievement."],
     ],
-    bg: [["The queen of Sheba", "Sheba was a kingdom in southern Arabia, in today's Yemen, rich from the trade in frankincense and spices carried north by camel. Its queen brought \"spices in great abundance\" (9:9) and praised Solomon's God.", "good", ["selman", "kitchen"]]],
+    bg: [["The queen of Sheba", "Sheba was a kingdom in southern Arabia, in today's Yemen, rich from the trade in frankincense and spices carried north by camel. Its queen brought \"a very great amount of spices\" (9:9) and praised Solomon's God.", "good", ["selman", "kitchen"]]],
     refs: [["1KI.10", "1 Kings 10", "The same visit"], ["MAT.12", "Matthew 12:42", "Something greater than Solomon"]],
   },
   10: {
@@ -124,7 +124,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["10:7", "If you will be kind to this people", "The older advisers told Rehoboam that if he was kind and spoke good words to the people, they would serve him forever. It was wise advice that he ignored."],
       ["10:15", "A turn of events from God", "Rehoboam's foolish choice was also \"a turn of events from God,\" fulfilling what the prophet Ahijah had said (1 Kings 11:29-39)."],
       ["10:16", "Every man to your tents, O Israel", "\"Every man to your tents, O Israel!\" The northern tribes walk away from David's family, and the kingdom divides in two."],
-      ["10:18", "They stoned Hadoram", "Rehoboam sends the very man in charge of forced labor, and the people stone him."],
+      ["10:18", "Stoned him to death", "Rehoboam sends the very man in charge of forced labor, and the people stone him."],
     ],
     bg: [
       ["Shechem", "Rehoboam went to Shechem to be made king. It was the old heart of the northern tribes, where Joshua had renewed the covenant (Joshua 24). Choosing harsh words there cost him ten tribes.", "good", ["selman", "thompson"]],
@@ -135,7 +135,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   11: {
     intro: "God forbids Rehoboam to fight the north. Rehoboam fortifies Judah's cities. Priests and Levites, and all who set their hearts to seek the LORD, leave the north and come to Judah, strengthening the kingdom for three years.",
     v: [
-      ["11:4", "You shall not fight against your relatives", "Through the prophet Shemaiah, God tells Rehoboam not to fight his own relatives in the north. This time Rehoboam listens."],
+      ["11:4", "You shall not go up or fight against your relatives", "Through the prophet Shemaiah, God tells Rehoboam not to fight his own relatives in the north. This time Rehoboam listens."],
       ["11:16", "Those who set their hearts on seeking the LORD", "Priests, Levites and others who set their hearts on seeking the LORD left the north and came to Jerusalem to worship. Faithfulness cost them their homes."],
       ["11:17", "They walked in the way of David and Solomon for three years", "For three years Judah walked in the ways of David and Solomon and grew strong. It was a good beginning."],
     ],
@@ -143,9 +143,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     refs: [["1KI.12", "1 Kings 12:21-24", "Do not fight"]],
   },
   12: {
-    intro: "Once strong, Rehoboam forsakes God's law, and Shishak of Egypt invades. The prophet Shemaiah says, \"You have forsaken Me, so I have forsaken you.\" The leaders humble themselves, and God grants some deliverance, but Shishak takes the temple treasures.",
+    intro: "Once strong, Rehoboam forsakes God's law, and Shishak of Egypt invades. The prophet Shemaiah says, \"You have forsaken Me, so I also have forsaken you to Shishak.\" The leaders humble themselves, and God grants some deliverance, but Shishak takes the temple treasures.",
     v: [
-      ["12:1", "When the kingdom was established and strong", "Once Rehoboam's kingdom was strong, he and all Israel abandoned God's law. Success can make us forget God (Deuteronomy 8:11-14)."],
+      ["12:1", "When the kingdom of Rehoboam was established and strong", "Once Rehoboam's kingdom was strong, he and all Israel abandoned God's law. Success can make us forget God (Deuteronomy 8:11-14)."],
       ["12:6-7", "They humbled themselves", "When King Shishak of Egypt invaded, the leaders humbled themselves and said, \"The LORD is righteous.\" So God said, \"I will not destroy them.\" Shishak's own list of conquered towns is carved on a temple wall at Karnak in Egypt."],
       ["12:8", "That they may learn the difference", "Between serving God and serving earthly kings."],
     ],
@@ -167,8 +167,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "Asa does good: he removes foreign altars and idols and commands Judah to seek the LORD. When Zerah the Cushite attacks with a vast army, Asa prays, \"LORD, there is no one besides You to help in the battle between the powerful and those who have no strength,\" and God gives victory.",
     v: [
       ["14:4", "Seek the LORD God of their fathers", "King Asa told Judah to seek the LORD and obey His law. \"Seek\" is one of the key words in Chronicles."],
-      ["14:7", "Because we have sought the LORD", "\"Because we have sought the LORD our God, He has given us rest on every side.\" Seeking God and enjoying peace go together in Chronicles."],
-      ["14:11", "In Your name we have come", "Facing a huge army, Asa prays, \"Help us, O LORD our God, for we trust in You, and in Your name have come.\" It is a great prayer for anyone who feels weak."],
+      ["14:7", "Because we have sought the LORD", "\"Because we have sought the LORD our God; we have sought Him, and He has given us rest on every side.\" Seeking God and enjoying peace go together in Chronicles."],
+      ["14:11", "In Your name have come against this multitude", "Facing a huge army, Asa prays, \"Help us, O LORD our God, for we trust in You, and in Your name have come.\" It is a great prayer for anyone who feels weak."],
     ],
     bg: [
       ["Zerah the Cushite", "Zerah, from Cush (the region of Ethiopia and Sudan), came against Judah with a huge army and three hundred chariots (14:9). Asa prayed, \"Help us, O LORD our God, for we trust in You\" (14:11), and Judah won.", "good", ["selman", "thompson"]],
@@ -177,9 +177,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     refs: [["1KI.15", "1 Kings 15:9-15", "Asa's reign"], ["PSA.20", "Psalm 20:7", "We will boast in the name of the LORD"]],
   },
   15: {
-    intro: "The Spirit of God comes on the prophet Azariah, who tells Asa: \"The LORD is with you when you are with Him. If you seek Him, He will let you find Him.\" Asa takes courage, removes idols, repairs the altar, and leads the people in a covenant to seek God with all their heart. He even removes his grandmother as queen mother for her idol.",
+    intro: "The Spirit of God comes on the prophet Azariah, who tells Asa: \"The LORD is with you when you are with Him. And if you seek Him, He will let you find Him.\" Asa takes courage, removes idols, repairs the altar, and leads the people in a covenant to seek God with all their heart. He even removes his grandmother as queen mother for her idol.",
     v: [
-      ["15:2", "The LORD is with you when you are with Him", "The prophet Azariah says, \"The LORD is with you when you are with Him. If you seek Him, He will let you find Him.\" It sums up the message of Chronicles."],
+      ["15:2", "The LORD is with you when you are with Him", "The prophet Azariah says, \"The LORD is with you when you are with Him. And if you seek Him, He will let you find Him.\" It sums up the message of Chronicles."],
       ["15:7", "Be strong and do not lose courage", "\"Be strong and do not lose courage, for there is reward for your work.\" Paul gives the same encouragement in 1 Corinthians 15:58."],
       ["15:15", "They had sought Him earnestly", "The people sought God with their whole desire, and He let them find Him and gave them rest."],
     ],
@@ -189,7 +189,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   16: {
     intro: "Late in his reign, threatened by Baasha of Israel, Asa pays the king of Aram for help instead of relying on God. The seer Hanani rebukes him: \"The eyes of the LORD move to and fro throughout the earth that He may strongly support those whose heart is completely His.\" Asa jails the prophet and, when ill, seeks only physicians, not the LORD.",
     v: [
-      ["16:7", "You relied on the king of Aram", "Late in his reign Asa paid the king of Aram for help instead of trusting God, a sad change from his prayer in 14:11. The prophet Hanani reminds him that God's eyes look for hearts fully His (16:9)."],
+      ["16:7", "You have relied on the king of Aram", "Late in his reign Asa paid the king of Aram for help instead of trusting God, a sad change from his prayer in 14:11. The prophet Hanani reminds him that God's eyes look for hearts fully His (16:9)."],
       ["16:9", "The eyes of the LORD move to and fro", "God looks for hearts fully devoted to Him."],
       ["16:12", "He did not seek the LORD, but the physicians", "Medicine is good; leaving God out is the problem."],
     ],
@@ -224,15 +224,15 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["19:2", "Should you help the wicked?", "The prophet Jehu asks Jehoshaphat, \"Should you help the wicked and love those who hate the LORD?\" His alliance with Ahab was wrong."],
       ["19:3", "There is some good in you", "Yet God also tells him, \"There is some good in you,\" because he removed idols and set his heart to seek God. God notices the good as well as the bad."],
-      ["19:7", "No injustice or partiality or bribery", "Jehoshaphat tells his judges to judge without injustice, favoritism or bribes, because the LORD our God has none of these."],
+      ["19:7", "No part in unrighteousness or partiality or the taking of a bribe", "Jehoshaphat tells his judges to judge without injustice, favoritism or bribes, because the LORD our God has none of these."],
     ],
-    bg: [["Judges in every city", "Jehoshaphat appointed judges in all the fortified cities of Judah and a high court in Jerusalem of Levites, priests and family heads (19:5, 8). \"Deal courageously, and the LORD be with the upright\" (19:11).", "good", ["selman", "williamson"]]],
+    bg: [["Judges in every city", "Jehoshaphat appointed judges in all the fortified cities of Judah and a high court in Jerusalem of Levites, priests and family heads (19:5, 8). \"Act resolutely, and the LORD be with the upright\" (19:11).", "good", ["selman", "williamson"]]],
     refs: [["DEU.16", "Deuteronomy 16:18-20", "Appoint judges"], ["2CO.6", "2 Corinthians 6:14", "Do not be bound together with unbelievers"]],
   },
   20: {
-    intro: "A vast army of Moabites, Ammonites and others comes against Judah. Jehoshaphat proclaims a fast and prays: \"We are powerless before this great multitude; nor do we know what to do, but our eyes are on You.\" A Levite prophesies, \"The battle is not yours but God's.\" Singers go out in front of the army praising God, and the enemies destroy each other. Judah names the place the Valley of Beracah, \"blessing.\"",
+    intro: "A vast army of Moabites, Ammonites and others comes against Judah. Jehoshaphat proclaims a fast and prays: \"We are powerless before this great multitude... nor do we know what to do, but our eyes are on You.\" A Levite prophesies, \"The battle is not yours but God's.\" Singers go out in front of the army praising God, and the enemies destroy each other. Judah names the place the Valley of Beracah, \"blessing.\"",
     v: [
-      ["20:12", "Our eyes are on You", "\"We do not know what to do, but our eyes are on You.\" Jehoshaphat's prayer joins honest helplessness with faith."],
+      ["20:12", "Our eyes are on You", "\"Nor do we know what to do, but our eyes are on You.\" Jehoshaphat's prayer joins honest helplessness with faith."],
       ["20:15", "The battle is not yours but God's", "As David said to Goliath (1 Samuel 17:47)."],
       ["20:21", "Give thanks to the LORD", "Singers went out ahead of the army praising, \"Give thanks to the LORD, for His lovingkindness is everlasting.\" Praise led the way into battle."],
       ["20:22", "When they began singing and praising", "When they began singing and praising, the LORD set ambushes, and the enemy armies turned on each other. Judah never had to fight."],
@@ -246,8 +246,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   21: {
     intro: "Jehoram, Jehoshaphat's son, kills his brothers and walks in the ways of Ahab's house, having married Ahab's daughter. Edom and Libnah revolt, a letter from Elijah announces judgment, and Jehoram dies of a painful disease, \"with no one's regret.\"",
     v: [
-      ["21:6", "The daughter of Ahab was his wife", "A bad marriage alliance bears bitter fruit."],
-      ["21:7", "Because of the covenant with David", "God still keeps a lamp for David's line."],
+      ["21:6", "Ahab's daughter was his wife", "A bad marriage alliance bears bitter fruit."],
+      ["21:7", "Because of the covenant which He had made with David", "God still keeps a lamp for David's line."],
       ["21:20", "He departed with no one's regret", "King Jehoram \"departed with no one's regret\" and was not buried in the tombs of the kings. It is one of the saddest epitaphs in the Bible."],
     ],
     bg: [["A letter from Elijah", "A letter from the prophet Elijah came to King Jehoram, warning of judgment because he had led Judah into the ways of Ahab's house (21:12-15). It is the only mention of Elijah in Chronicles.", "good", ["selman", "japhet"]]],
@@ -258,7 +258,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["22:2", "His mother's name was Athaliah, the granddaughter of Omri", "Athaliah came from Ahab's royal house in the north, through a marriage alliance that pulled Judah toward Baal worship."],
       ["22:3", "His mother was his counselor to do wickedly", "King Ahaziah's mother, Athaliah, from Ahab's family, counseled him to do evil. The people closest to us shape us, for good or ill."],
-      ["22:7", "His downfall was from God", "Ahaziah was visiting the king of Israel when Jehu's revolt swept them both away."],
+      ["22:7", "The destruction of Ahaziah was from God", "Ahaziah was visiting the king of Israel when Jehu's revolt swept them both away."],
       ["22:11", "Jehoshabeath hid him", "The line of David, and of the Messiah, survives by one courageous woman."],
     ],
     bg: [["The Tel Dan inscription", "Pieces of a stone found at Tel Dan in 1993-94 record an Aramean king, probably Hazael, boasting that he killed the king of Israel and a king of \"the house of David\" in these very years. The names on the broken stone are partly restored, and who really killed the two kings is debated (the Bible credits Jehu). But it is the earliest mention of David's royal line outside the Bible.", "strong", ["thompson", "kitchen"]]],
@@ -316,7 +316,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["27:5", "The Ammonites gave him a hundred talents of silver", "Tribute for three years: a sign of God's blessing on a faithful king."],
       ["27:6", "He ordered his ways before the LORD", "Jotham became mighty \"because he ordered his ways before the LORD.\" Steady faithfulness bears fruit."],
     ],
-    bg: [["Jotham's times", "Jotham first ruled alongside his father Uzziah, who had leprosy (2 Chronicles 26:21). Isaiah, Hosea and Micah were all preaching in his day (Isaiah 1:1). Assyria was rising under Tiglath-pileser III, and the people, the writer notes, \"still followed corrupt practices\" (27:2) even under a good king.", "good", ["selman", "thompson"]]],
+    bg: [["Jotham's times", "Jotham first ruled alongside his father Uzziah, who had leprosy (2 Chronicles 26:21). Isaiah, Hosea and Micah were all preaching in his day (Isaiah 1:1). Assyria was rising under Tiglath-pileser III, and the people, the writer notes, \"continued acting corruptly\" (27:2) even under a good king.", "good", ["selman", "thompson"]]],
     refs: [["ISA.1", "Isaiah 1:1", "Isaiah prophesied in Jotham's days"], ["2KI.15", "2 Kings 15:32-38", "Jotham's reign"]],
   },
   28: {
@@ -324,7 +324,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["28:9-11", "Oded", "When Israel carried off 200,000 people from Judah, the prophet Oded told them to send their relatives home. They clothed, fed and anointed the captives and brought them to Jericho (28:15), a scene some compare to the good Samaritan."],
       ["28:15", "They clothed all their naked", "A kindness that may lie behind Jesus' story of the good Samaritan, near Jericho."],
-      ["28:22", "In the time of his distress he became yet more unfaithful", "Trouble hardens Ahaz instead of humbling him."],
+      ["28:22", "In the time of his distress... became yet more unfaithful to the LORD", "Trouble hardens Ahaz instead of humbling him."],
     ],
     bg: [
       ["Ahaz shuts the temple doors", "Ahaz sacrificed to the gods of Damascus, cut up the temple vessels and shut the doors of the house of the LORD (28:23-24). \"In the time of his distress this same King Ahaz became yet more unfaithful\" (28:22).", "good", ["selman", "williamson"]],
@@ -335,7 +335,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   29: {
     intro: "In his very first month, Hezekiah opens the temple doors and repairs them. He gathers the priests and Levites to cleanse the temple, which takes sixteen days. Then sin offerings and burnt offerings are made for all Israel, with singing and trumpets, and everyone rejoices \"because the thing came about suddenly.\"",
     v: [
-      ["29:3", "In the first year, in the first month", "In the first month of his first year, Hezekiah opened the temple doors that his father Ahaz had shut (28:24). He did not delay in turning back to God."],
+      ["29:3", "In the first year of his reign, in the first month", "In the first month of his first year, Hezekiah opened the temple doors that his father Ahaz had shut (28:24). He did not delay in turning back to God."],
       ["29:11", "My sons, do not be negligent now", "\"My sons, do not be negligent now, for the LORD has chosen you.\" Hezekiah reminds the Levites that serving God is a high calling."],
       ["29:27", "The song to the LORD also began", "When the offering began, the music began."],
       ["29:36", "God had prepared for the people", "Hezekiah and the people rejoiced over what God had prepared for them, because it had all come about so quickly."],
@@ -346,7 +346,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   30: {
     intro: "Hezekiah invites all Israel, including the remaining northern tribes, to Jerusalem for Passover. Many mock the messengers, but some humble themselves and come. Many are not ceremonially clean, and Hezekiah prays, \"May the good LORD pardon everyone who prepares his heart to seek God.\" God hears and heals, and there is great joy, like nothing since Solomon.",
     v: [
-      ["30:9", "The LORD your God is gracious and compassionate", "\"He will not turn His face away from you if you return to Him.\""],
+      ["30:9", "The LORD your God is gracious and compassionate", "God \"will not turn His face away from you if you return to Him.\""],
       ["30:10", "They laughed them to scorn", "Hezekiah's messengers invited the northern tribes to the Passover, and many laughed and mocked them. Yet some humbled themselves and came (30:11)."],
       ["30:18-19", "Who prepares his heart to seek God", "Many who came had not been purified by the rules. Hezekiah prayed for everyone who prepared his heart to seek God, and the LORD heard and healed the people (30:20). The heart mattered more than the ritual."],
       ["30:26", "There was great joy in Jerusalem", "The first united Passover since the split."],
@@ -358,11 +358,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     refs: [["EXO.12", "Exodus 12", "The first Passover"], ["1SA.16", "1 Samuel 16:7", "The LORD looks at the heart"]],
   },
   31: {
-    intro: "After Passover the people go out and destroy idols throughout the land. Hezekiah reorganizes the priests and Levites, and the people give their tithes and firstfruits so generously that heaps pile up for four months. \"He did it with all his heart and prospered.\"",
+    intro: "After Passover the people go out and destroy idols throughout the land. Hezekiah reorganizes the priests and Levites, and the people give their tithes and firstfruits so generously that heaps pile up for four months. \"He did with all his heart and prospered.\"",
     v: [
       ["31:5", "In abundance", "After worship was renewed, the people brought firstfruits and tithes in abundance. Heaps piled up for four months (31:7)."],
       ["31:10", "We have had enough to eat with plenty left over", "The chief priest reports, \"We have had enough to eat with plenty left over, for the LORD has blessed His people.\""],
-      ["31:21", "He did it with all his heart", "In everything he began for God's house, the law and the commandments, Hezekiah sought God and worked with all his heart, and he prospered."],
+      ["31:21", "He did with all his heart", "In everything he began for God's house, the law and the commandments, Hezekiah sought God and worked with all his heart, and he prospered."],
     ],
     bg: [["Heaps of gifts", "The people brought so much grain, oil, honey and tithes that it lay in heaps from the third month to the seventh (31:5-7). Hezekiah had storerooms prepared in the temple to hold it all (31:11).", "good", ["selman", "thompson"]]],
     refs: [["MAL.3", "Malachi 3:10", "Bring the whole tithe"], ["2CO.9", "2 Corinthians 9:6-8", "God is able to make all grace abound"]],
@@ -372,7 +372,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["32:7-8", "An arm of flesh", "The difference between human and divine strength."],
       ["32:20", "Hezekiah and Isaiah prayed", "When the Assyrian king mocked God, King Hezekiah and the prophet Isaiah prayed and cried out to heaven. God sent an angel who destroyed the Assyrian army (32:21)."],
-      ["32:30", "Hezekiah stopped the upper outlet of the waters of Gihon", "Hezekiah blocked the upper spring of Gihon and brought its water by tunnel to the west side of the city. His tunnel, about a third of a mile long, can still be walked today, and an inscription carved by its diggers was found there in 1880."],
+      ["32:30", "Hezekiah who stopped the upper outlet of the waters of Gihon", "Hezekiah blocked the upper spring of Gihon and brought its water by tunnel to the west side of the city. His tunnel, about a third of a mile long, can still be walked today, and an inscription carved by its diggers was found there in 1880."],
       ["32:31", "God left him alone only to test him", "When envoys came from Babylon, God left Hezekiah to himself to test him, so that all that was in his heart would be known."],
     ],
     bg: [
@@ -407,7 +407,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["34:3", "While he was still a youth", "At sixteen, in the eighth year of his reign, Josiah began to seek God. At twenty he began clearing idols from the land."],
       ["34:14", "The book of the law of the LORD given by Moses", "While the temple was being repaired, Hilkiah the priest found the book of the law given by Moses. God's word was recovered after years of neglect."],
       ["34:27", "Because your heart was tender", "Through the prophetess Huldah, God tells Josiah that because his heart was tender and he humbled himself, God has heard him."],
-      ["34:31", "With all his heart and all his soul", "Josiah stood in his place and made a covenant to follow the LORD with all his heart and soul, and he led the people to do the same."],
+      ["34:31", "With all his heart and with all his soul", "Josiah stood in his place and made a covenant to follow the LORD with all his heart and soul, and he led the people to do the same."],
     ],
     bg: [["Huldah the prophetess", "When the book of the law was found, Josiah's officials went to Huldah the prophetess, who lived in the Second Quarter of Jerusalem (34:22). She gave God's word plainly, and the king believed it.", "good", ["selman", "williamson"]]],
     refs: [["2KI.22", "2 Kings 22-23", "Josiah's reforms"], ["1TI.4", "1 Timothy 4:12", "Let no one look down on your youthfulness"]],
@@ -417,13 +417,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["35:3", "Serve the LORD your God and His people Israel", "Josiah tells the Levites to put the ark in the temple. They no longer need to carry it, so now they should serve the LORD and His people."],
       ["35:18", "There had not been celebrated a Passover like it", "No Passover like it had been kept since the days of Samuel the prophet. It was a high point of worship."],
-      ["35:22", "He did not listen to the words of Neco from the mouth of God", "Pharaoh Neco warned Josiah to stay out of his way, and Chronicles says the warning was from God. Josiah would not listen and died in battle at Megiddo in 609 BC. Even a good king can fail to listen."],
+      ["35:22", "Nor did he listen to the words of Neco from the mouth of God", "Pharaoh Neco warned Josiah to stay out of his way, and Chronicles says the warning was from God. Josiah would not listen and died in battle at Megiddo in 609 BC. Even a good king can fail to listen."],
     ],
     bg: [["Jeremiah mourns Josiah", "When Josiah died at Megiddo in 609 BC, \"Jeremiah chanted a lament for Josiah,\" and singers remembered him in their laments for generations (35:25). The death of Judah's last good king was a national grief.", "good", ["selman", "thompson"]]],
     refs: [["2KI.23", "2 Kings 23:21-30", "Passover and Josiah's death"], ["ZEC.12", "Zechariah 12:11", "The mourning in the plain of Megiddo"]],
   },
   36: {
-    intro: "Judah's last kings fall to Egypt and Babylon. \"The LORD sent word to them again and again by His messengers, because He had compassion on His people,\" but they mocked the prophets until there was no remedy. Babylon burns the temple and takes the survivors into exile \"to fulfill the word of the LORD by the mouth of Jeremiah,\" seventy years. The book ends with Cyrus of Persia's decree: let God's people go up and build His house.",
+    intro: "Judah's last kings fall to Egypt and Babylon. \"The LORD, the God of their fathers, sent word to them again and again by His messengers, because He had compassion on His people,\" but they mocked the prophets until there was no remedy. Babylon burns the temple and takes the survivors into exile \"to fulfill the word of the LORD by the mouth of Jeremiah,\" seventy years. The book ends with Cyrus of Persia's decree: let God's people go up and build His house.",
     v: [
       ["36:15", "Again and again", "God sent His messengers again and again, because He had compassion on His people and His dwelling place."],
       ["36:16", "Until there was no remedy", "They mocked God's messengers and scorned His words until there was no remedy. Refusing God's word again and again has an end point."],

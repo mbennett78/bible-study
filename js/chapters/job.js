@@ -88,7 +88,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["2:6", "Only spare his life", "Satan can go only as far as God allows. Even in Job's suffering, God sets the limit."],
       ["2:9", "Curse God and die", "Job's wife has lost all ten children too. Her bitter words come out of her own deep grief."],
       ["2:10", "In all this Job did not sin with his lips", "Twice tested, Job still does not sin with his words. His faith bends but holds."],
-      ["2:13", "No one spoke a word to him", "The friends' best moment was their silent presence."],
+      ["2:13", "No one speaking a word to him", "The friends' best moment was their silent presence."],
     ],
     bg: [
       ["Seven days of silence", "Job's three friends came from far away, tore their robes and sat with him on the ground seven days and seven nights without a word, \"for they saw that his pain was very great\" (2:13). Sitting in silence with someone who grieves is still a Jewish mourning custom. Many readers think this was the best thing the friends did.", "good", ["hartley", "andersen"]],
@@ -119,17 +119,17 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     refs: [["JHN.9", "John 9:1-3", "Who sinned, this man or his parents?"], ["LUK.13", "Luke 13:1-5", "Do you suppose they were worse sinners?"]],
   },
   5: {
-    intro: "Eliphaz continues: man is born for trouble as sparks fly upward. If he were Job, he would seek God. \"Blessed is the man whom God reproves, so do not despise the discipline of the Almighty.\" God wounds and binds up. Eliphaz promises that if Job accepts correction, he will be safe and prosper.",
+    intro: "Eliphaz continues: man is born for trouble as sparks fly upward. If he were Job, he would seek God. \"Behold, how happy is the man whom God reproves, so do not despise the discipline of the Almighty.\" God wounds and binds up. Eliphaz promises that if Job accepts correction, he will be safe and prosper.",
     v: [
       ["5:7", "Man is born for trouble, as sparks fly upward", "Sparks fly up from a fire as surely as trouble comes in life. Eliphaz is right that trouble is part of every human life."],
       ["5:13", "He captures the wise by their own shrewdness", "Paul quotes this verse in 1 Corinthians 3:19."],
-      ["5:17", "Blessed is the man whom God reproves", "True in its place, but Job is not being disciplined for sin."],
+      ["5:17", "How happy is the man whom God reproves", "True in its place, but Job is not being disciplined for sin."],
     ],
-    bg: [["Job quoted in the New Testament", "Eliphaz says God \"catches the wise in their own craftiness\" (5:13). Paul quotes these words in 1 Corinthians 3:19, the only direct quotation of Job in the New Testament. A speaker can say true things and still apply them wrongly, as Eliphaz did to Job.", "strong", ["hartley", "alden"]]],
+    bg: [["Job quoted in the New Testament", "Eliphaz says God \"captures the wise by their own shrewdness\" (5:13). Paul quotes these words in 1 Corinthians 3:19, the only direct quotation of Job in the New Testament. A speaker can say true things and still apply them wrongly, as Eliphaz did to Job.", "strong", ["hartley", "alden"]]],
     refs: [["1CO.3", "1 Corinthians 3:19", "Paul quotes Eliphaz"], ["HEB.12", "Hebrews 12:5-11", "God disciplines those He loves"], ["PRO.3", "Proverbs 3:11-12", "Do not reject the discipline of the LORD"]],
   },
   6: {
-    intro: "Job answers that his grief, if weighed, would be heavier than the sand of the seas. He longs for God to crush him. His friends are like a desert stream that dries up when travelers need it most. \"Teach me, and I will be silent; show me how I have erred.\"",
+    intro: "Job answers that his grief, if weighed, would be heavier than the sand of the seas. He longs for God to crush him. His friends are like a desert stream that dries up when travelers need it most. \"Teach me, and I will be silent; and show me how I have erred.\"",
     v: [
       ["6:2", "Oh that my grief were actually weighed", "Job wishes his grief could be weighed on scales. It would be heavier than all the sand of the sea (6:3)."],
       ["6:10", "I have not denied the words of the Holy One", "Job's one comfort is that he has not denied the words of the Holy One. He has stayed faithful."],
@@ -150,7 +150,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["7:17", "What is man that You magnify him?", "Psalm 8:4 marvels that God cares for man. Job turns the same words into a complaint: why won't God leave him alone?"],
     ],
     bg: [
-      ["Psalm 8 turned upside down", "\"What is man that You magnify him, that You are concerned about him?\" (7:17). Psalm 8:4 asks almost the same question in wonder. Job asks it in pain: why does God pay such close attention to a man He seems to be crushing?", "good", ["clines", "hartley"]],
+      ["Psalm 8 turned upside down", "\"What is man that You magnify him, and that You are concerned about him?\" (7:17). Psalm 8:4 asks almost the same question in wonder. Job asks it in pain: why does God pay such close attention to a man He seems to be crushing?", "good", ["clines", "hartley"]],
       ["Working for the shade", "A hired worker was paid at the end of each day, and he watched for the evening shadow that meant he could stop (7:2). Job also says that his days are faster than a weaver's shuttle (7:6). That is the small tool that carries the thread back and forth on a loom. It moves so fast that you can hardly see it.", "good", ["cam_job_7", "pul_job_7"]],
     ],
     refs: [["PSA.8", "Psalm 8:4", "What is man that You take thought of him?"], ["PSA.39", "Psalm 39:4-5", "Let me know how transient I am"]],
@@ -190,7 +190,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["10:8", "Your hands fashioned and made me altogether", "God's own hands shaped Job in the womb. Surely, Job pleads, God will not destroy what He made with such care."],
       ["10:12", "Your care has preserved my spirit", "Even in protest, Job remembers God's kindness."],
     ],
-    bg: [["Knit together by God", "\"Your hands fashioned and made me altogether... You clothed me with skin and flesh, and knit me together with bones and sinews\" (10:8-11). Like Psalm 139:13, Job pictures God carefully forming a child in the womb. Job cannot understand why the God who made him so carefully would now destroy him.", "good", ["hartley", "clines"]]],
+    bg: [["Knit together by God", "\"Your hands fashioned and made me altogether... Clothe me with skin and flesh, and knit me together with bones and sinews\" (10:8-11). Like Psalm 139:13, Job pictures God carefully forming a child in the womb. Job cannot understand why the God who made him so carefully would now destroy him.", "good", ["hartley", "clines"]]],
     refs: [["PSA.139", "Psalm 139:13-16", "You wove me in my mother's womb"], ["ISA.64", "Isaiah 64:8", "We are the clay, You our potter"]],
   },
   11: {
@@ -206,7 +206,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
   12: {
     intro: "Job answers with sarcasm: \"Truly then you are the people, and with you wisdom will die!\" He knows these things as well as they do. Ask the animals: they know the LORD has done this. Wisdom and power belong to God, who overturns kings and priests.",
     v: [
-      ["12:2", "With you wisdom will die", "Job mocks his friends: \"No doubt you are the people, and wisdom will die with you!\" They are far too sure of themselves."],
+      ["12:2", "With you wisdom will die", "Job mocks his friends: \"Truly then you are the people, and with you wisdom will die!\" They are far too sure of themselves."],
       ["12:9-10", "In whose hand is the life of every living thing", "The life of every creature and the breath of every person is in God's hand. Job knows that as well as they do."],
       ["12:13", "With Him are wisdom and might", "Job agrees God is in control, which is the problem."],
     ],
@@ -253,7 +253,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
   16: {
     intro: "\"Sorry comforters are you all.\" Job says he too could talk as they do if they were in his place. He describes God as attacking him. Yet in the middle of it he says, \"Even now, behold, my witness is in heaven, and my advocate is on high.\"",
     v: [
-      ["16:2", "Sorry comforters are you all", "\"Miserable comforters are you all!\" Their speeches only add to Job's pain."],
+      ["16:2", "Sorry comforters are you all", "\"Sorry comforters are you all.\" Their speeches only add to Job's pain."],
       ["16:5", "I could strengthen you with my mouth", "If they were the ones suffering, Job says, he would strengthen them with his words. He describes what real comfort looks like."],
       ["16:19", "My witness is in heaven", "Job believes someone in heaven will speak for him."],
       ["16:21", "O that a man might plead with God", "Again Job longs for someone to plead his case with God, the way a person pleads for a friend. Christians see this longing met in Christ (1 Timothy 2:5)."],
@@ -280,16 +280,16 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["18:17", "Memory of him perishes", "Bildad says the wicked man's name will be forgotten. Having lost his children, Job now hears his legacy attacked too."],
     ],
     bg: [
-      ["The king of terrors", "Bildad's second speech paints the end of the wicked: trapped, uprooted, forgotten, marched off \"to the king of terrors\" (18:14). The phrase pictures death as a ruler. Bildad means it as a warning to Job.", "good", ["hartley", "alden"]],
+      ["The king of terrors", "Bildad's second speech paints the end of the wicked: trapped, uprooted, forgotten, marched off \"before the king of terrors\" (18:14). The phrase pictures death as a ruler. Bildad means it as a warning to Job.", "good", ["hartley", "alden"]],
       ["Six kinds of traps", "Bildad uses six different words for traps in three verses: a net, a webbing, a snare, a trap, a noose and a trap on the path (18:8-10). Hunters dug pits and hid them under grass and leaves, and set snares that sprang shut on a neck or a foot. He means that a bad man can't get away. But Job had done no such wrong.", "good", ["bar_job_18", "ell_job_18"]],
     ],
     refs: [["PRO.13", "Proverbs 13:9", "The lamp of the wicked goes out"]],
   },
   19: {
-    intro: "Job asks how long they will torment him. God has walled up his way; his family and friends have turned away; even his breath is strange to his wife. \"Have pity on me, O you my friends.\" Then he rises to his greatest statement of faith: \"I know that my Redeemer lives, and at the last He will take His stand on the earth... yet from my flesh I shall see God.\"",
+    intro: "Job asks how long they will torment him. God has walled up his way; his family and friends have turned away; even his breath is strange to his wife. \"Pity me, pity me, O you my friends.\" Then he rises to his greatest statement of faith: \"I know that my Redeemer lives, and at the last He will take His stand on the earth... yet from my flesh I shall see God.\"",
     v: [
       ["19:14", "My relatives have failed", "Job's relatives and close friends have failed him. Even his servants treat him as a stranger (19:15-16)."],
-      ["19:21", "Pity me, pity me, O you my friends", "\"Have pity on me, O you my friends.\" Job begs for compassion instead of blame."],
+      ["19:21", "Pity me, pity me, O you my friends", "\"Pity me, pity me, O you my friends.\" Job begs for compassion instead of blame."],
       ["19:25", "I know that my Redeemer lives", "\"I know that my Redeemer lives.\" A redeemer was a close relative who stood up for a family member in need. In his darkest hour Job's faith shines brightest."],
       ["19:26-27", "From my flesh I shall see God", "Job is sure that even after his skin is destroyed he will see God with his own eyes. It is one of the clearest Old Testament hopes of life beyond death."],
     ],
@@ -332,7 +332,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     intro: "Eliphaz now accuses Job of specific sins he has no evidence for: taking pledges from the poor, stripping the naked, refusing water to the thirsty and bread to the hungry, and sending widows away empty. He urges Job to return to the Almighty, and then God will hear his prayers.",
     v: [
       ["22:5", "Is not your wickedness great?", "Eliphaz now accuses Job of great wickedness and lists sins Job never committed (22:6-9). It is accusation without proof."],
-      ["22:6-9", "You have stripped the naked of their clothing", "Every charge is false, as chapter 29 shows."],
+      ["22:6-9", "Stripped men naked", "Every charge is false, as chapter 29 shows."],
       ["22:21", "Yield now and be at peace with Him", "\"Yield now and be at peace with Him.\" These are good words, but aimed at the wrong man."],
     ],
     bg: [
@@ -375,10 +375,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     refs: [["PSA.8", "Psalm 8:5", "You crowned him with glory and majesty"], ["ROM.3", "Romans 3:23-26", "God declares sinners righteous through faith"]],
   },
   26: {
-    intro: "Job answers Bildad's weak comfort with a hymn to God's power. God stretches out the north over empty space and \"hangs the earth on nothing.\" He binds water in clouds, sets the horizon, and stills the sea. \"These are the fringes of His ways; how faint a word we hear of Him!\"",
+    intro: "Job answers Bildad's weak comfort with a hymn to God's power. God stretches out the north over empty space and \"hangs the earth on nothing.\" He binds water in clouds, sets the horizon, and stills the sea. \"These are the fringes of His ways; and how faint a word we hear of Him!\"",
     v: [
       ["26:2", "What a help you are to the weak!", "\"What a help you are to the weak!\" Job answers Bildad with sarcasm again."],
-      ["26:7", "He hangs the earth on nothing", "A striking poetic picture of the earth in space."],
+      ["26:7", "Hangs the earth on nothing", "A striking poetic picture of the earth in space."],
       ["26:14", "These are the fringes of His ways", "All the wonders of creation are only the edges of God's ways, a whisper of His power. We see just a little of Him."],
     ],
     bg: [["He hangs the earth on nothing", "\"He stretches out the north over empty space and hangs the earth on nothing\" (26:7). Some readers see an insight ahead of its time; others read it as poetry about God's power, since the same book speaks of the pillars of the earth (9:6). All agree on Job's point: these are only \"the fringes of His ways\" (26:14).", "good", ["walton", "hartley"]]],
@@ -450,8 +450,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
   32: {
     intro: "The three friends stop answering. A younger man, Elihu, who has waited because of his age, becomes angry at Job for justifying himself rather than God, and at the friends for condemning Job without an answer. He says the spirit in man gives understanding, not just age, and he is bursting to speak.",
     v: [
-      ["32:2", "Elihu... burned with anger", "Elihu, a younger man, has listened quietly. Now he burns with anger at Job and the three friends."],
-      ["32:8", "It is the spirit in man... that gives him understanding", "Elihu says understanding comes from God's breath in a person, not only from age. Wisdom is not only for the old."],
+      ["32:2", "The anger of Elihu... burned", "Elihu, a younger man, has listened quietly. Now he burns with anger at Job and the three friends."],
+      ["32:8", "It is a spirit in man", "Elihu says understanding comes from God's breath in a person, not only from age. Wisdom is not only for the old."],
       ["32:19", "My belly is like unvented wine", "Elihu feels like new wine in a sealed wineskin, ready to burst. He cannot hold his words in."],
     ],
     why: "Elihu speaks for six chapters, but God neither praises nor rebukes him at the end. Scholars discuss how to evaluate him.",
@@ -502,11 +502,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     intro: "Elihu speaks for God. God is mighty yet despises no one. He opens people's ears through affliction. \"Behold, God is exalted in His power; who is a teacher like Him?\" Elihu begins to describe God's power in the storm: He draws up drops of water and pours rain from the clouds.",
     v: [
       ["36:5", "God is mighty but does not despise any", "God is mighty, yet He despises no one. Great power and great kindness go together in Him."],
-      ["36:15", "He delivers the afflicted by their affliction", "God uses suffering to rescue the suffering and opens their ears through hard times. Pain can be where we learn to hear Him."],
+      ["36:15", "He delivers the afflicted in their affliction", "God uses suffering to rescue the suffering and opens their ears through hard times. Pain can be where we learn to hear Him."],
       ["36:22", "Who is a teacher like Him?", "\"Who is a teacher like Him?\" God teaches through everything, even through trouble."],
       ["36:26", "God is exalted, and we do not know Him", "God is so great that we cannot fully know Him, and His years cannot be counted. He is beyond our understanding."],
     ],
-    bg: [["Taught through affliction", "Elihu adds a new thought: God \"delivers the afflicted by their affliction, and opens their ear in time of oppression\" (36:15). Suffering can be a way God teaches, not only a punishment. Hebrews 12:10-11 makes a similar point.", "good", ["andersen", "hartley"]]],
+    bg: [["Taught through affliction", "Elihu adds a new thought: God \"delivers the afflicted in their affliction, and opens their ear in time of oppression\" (36:15). Suffering can be a way God teaches, not only a punishment. Hebrews 12:10-11 makes a similar point.", "good", ["andersen", "hartley"]]],
     refs: [["HEB.12", "Hebrews 12:10-11", "Discipline yields the fruit of righteousness"], ["2CO.4", "2 Corinthians 4:17", "Light affliction producing glory"]],
   },
   37: {
