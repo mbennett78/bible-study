@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_pliny: { text: "Letters of Pliny, letters 103 and 105 to Sabinianus (9.21 and 9.24), Project Gutenberg", url: "https://www.gutenberg.org/ebooks/2811" },
   mooC: "Douglas J. Moo, The Letters to the Colossians and to Philemon, Pillar New Testament Commentary (Eerdmans, 2008).",
   wrightC: "N. T. Wright, Colossians and Philemon, Tyndale New Testament Commentaries (InterVarsity Press, 1986).",
   bruceC: "F. F. Bruce, The Epistles to the Colossians, to Philemon, and to the Ephesians, New International Commentary on the New Testament (Eerdmans, 1984).",
@@ -20,7 +21,8 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["1:18", "If he has wronged you in any way or owes you anything, charge that to my account", "Paul pays the debt. Paul offers to pay Onesimus's debt himself, a small picture of what Christ did for us: \"charge that to my account.\""],
       ["1:21", "Knowing that you will do even more than what I say", "Paul does not order Philemon. He trusts that he will do even more than asked, and many read this as a hint to set Onesimus free."],
     ],
-    bg: [["Onesimus means \"useful\"", "The name Onesimus was common for slaves and means \"useful\" or \"profitable.\" Paul jokes that the formerly useless man is now truly useful. Many early Christian writers believed this same Onesimus later became a leader of the church in Ephesus.", "debated", ["mooC", "bruceC"]]],
+    bg: [["Onesimus means \"useful\"", "The name Onesimus was common for slaves and means \"useful\" or \"profitable.\" Paul jokes that the formerly useless man is now truly useful. Many early Christian writers believed this same Onesimus later became a leader of the church in Ephesus.", "debated", ["mooC", "bruceC"]],
+      ["Another letter like this one", "About fifty years later a Roman named Pliny wrote to his friend Sabinianus. A man who used to be Sabinianus's slave had made him angry, and he came to Pliny in tears for help. Pliny asked his friend to forgive him, and he did. Paul asks for something bigger. He calls Onesimus his own child, offers to pay what he owes, and asks Philemon to welcome him as a brother (10, 16-19).", "strong", ["web_pliny"]]],
     refs: [["COL.4", "Colossians 4:7-9", "Onesimus returns with Tychicus"], ["GAL.3", "Galatians 3:28", "Neither slave nor free"], ["2CO.5", "2 Corinthians 5:19-21", "Not counting trespasses"]],
   },
 });
