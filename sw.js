@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v473";
+const VERSION = "bible-study-shell-v474";
 
 const inFolder = (folder, names) => names.map((name) => `${folder}/${name}.js`);
 
@@ -45,7 +45,7 @@ const SHELL = [
   ]),
   ...inFolder("js/verses", [
     "gen", "exo", "lev", "num", "deu", "jos", "jdg", "rut", "1sa", "2sa", "1ki", "2ki", "1ch", "2ch",
-    "ezr", "neh", "est", "mat", "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php",
+    "ezr", "neh", "est", "job", "mat", "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php",
     "col", "1th", "2th", "1ti", "2ti", "tit", "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn",
     "jud", "rev",
   ]),
