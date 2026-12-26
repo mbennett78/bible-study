@@ -2,6 +2,9 @@
 // (see deepen() in make.js): more verse notes, history, Hebrew words and cross-references.
 // Same rules as every note: plain words, fair to every careful view, sources named.
 const sources = {
+  web_herodotus: { text: "Herodotus on mummification (Histories 2.86-88), Livius", url: "https://www.livius.org/sources/content/herodotus/mummification/" },
+  web_akedah: { text: "The Akedah in Jewish Tradition, Bible Odyssey", url: "https://www.bibleodyssey.org/passages/related-articles/the-akedah-in-jewish-tradition/" },
+  web_eid: { text: "Eid al-Adha, National Library of Israel", url: "https://www.nli.org.il/en/discover/islam/holidays/eid-aladha" },
   kidner: "Derek Kidner, Psalms, 2 vols., Tyndale Old Testament Commentaries (InterVarsity Press, 1973-75).",
   vangemeren: "Willem A. VanGemeren, Psalms, Expositor's Bible Commentary 5, rev. ed. (Zondervan, 2008).",
   craigie: "Peter C. Craigie, Psalms 1-50, Word Biblical Commentary 19 (Word, 1983).",
@@ -197,7 +200,8 @@ const chapters = {
       ["50:21", "I will provide for you and your little ones", "Joseph goes beyond forgiving: he promises to care for the very people who sold him. \"He comforted them and spoke kindly to them.\"", "scripture", ["wenham2"]],
       ["50:26", "Joseph died at the age of one hundred and ten years", "Genesis ends with a coffin in Egypt, but also with a promise: God will bring them up to the land.", "scripture", ["waltkeG"]],
     ],
-    bg: [["One hundred and ten years", "In Egyptian writings, 110 years was the ideal length of a full and blessed life. Joseph, an Egyptian official, reaches exactly that. Joshua dies at 110 too (Joshua 24:29).", "good", ["kitchen", "wenham2"]]],
+    bg: [["One hundred and ten years", "In Egyptian writings, 110 years was the ideal length of a full and blessed life. Joseph, an Egyptian official, reaches exactly that. Joshua dies at 110 too (Joshua 24:29).", "good", ["kitchen", "wenham2"]],
+      ["Seventy days of crying", "Genesis 50:3 says that the doctors took forty days to prepare Jacob's body and that Egypt cried for him for seventy days. Long after Joseph, a Greek traveler named Herodotus visited Egypt and wrote down how it was done there. He gives the same number, seventy days. Jacob was a shepherd, and Egypt gave him a goodbye fit for someone important.", "good", ["web_herodotus"]]],
     w: [["chashav", "khah-SHAV", "H2803", "to plan, intend, mean", "Used twice in 50:20: the brothers \"planned\" evil, and God \"planned\" it for good. The same event had two designers, and God's plan won.", ["halot", "waltkeG"]]],
     refs: [["GEN.45", "Genesis 45:5-8", "God sent me before you"], ["EXO.13", "Exodus 13:19", "Moses carries Joseph's bones"]],
   },
@@ -287,6 +291,8 @@ const chapters = {
     w: [["'emunah", "eh-moo-NAH", "H530", "faithfulness", "Steady reliability, like a firm support. \"Great is Your faithfulness\" (3:23).", ["halot"]]],
   },
   "GEN.22": {
+    views: [["The binding of Isaac", "Jewish people call this story the Akedah, which means \"the binding.\" Many synagogues read it at Rosh Hashanah, the Jewish New Year. A ram's horn, called a shofar, is blown then, and it calls to mind the ram that took Isaac's place. Jewish tradition honors Abraham for his trust in God.", ["web_akedah"], true],
+      ["Abraham's son in Islam", "Muslims remember this story each year at a holiday called Eid al-Adha. The Quran tells it in chapter 37 without naming the son. Most Muslims understand him to be Ishmael, and they honor Abraham for being willing to obey God.", ["web_eid"], true]],
     v: [
       ["22:2", "Take now your son, your only son, whom you love, Isaac", "The first time the word \"love\" appears in the Bible. Each phrase makes the test harder. Christians hear an echo in John 3:16.", "scripture", ["wenham2", "waltkeG"]],
       ["22:6", "Abraham took the wood of the burnt offering and laid it on Isaac his son", "Isaac carries the wood up the mountain, as Jesus later carried His cross.", "good", ["kidnerG"]],
