@@ -78,6 +78,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["5:22", "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness", "The fruit of the Spirit. Kids can memorize the fruit of the Spirit as a list of nine, and families can pick one each week to practice together."],
       ["5:25", "If we live by the Spirit, let us also walk by the Spirit", "The word walk here means to march in line. The Spirit gave us life, so we keep in step with Him."],
     ],
+    bg: [["Bought to be set free", "At Delphi, not far from Corinth, about 1,300 stone carvings tell how slaves were set free. The slave's price was paid at the temple as if the god had bought him, and from then on no one was allowed to make him a slave again. Some scholars hear an echo of this in Paul's words, \"for freedom that Christ set us free\" (5:1). Whether or not Paul had it in mind, his readers knew what freedom was worth.", "debated"]],
     w: [["fruit", "karpos", "G2590", "fruit", "Singular: one fruit with nine flavors. Fruit grows naturally from a healthy tree; the Spirit grows these qualities in a believer's life over time.", ["bdag", "stottG"]]],
     refs: [["JHN.15", "John 15:1-8", "Abide and bear fruit"], ["ROM.8", "Romans 8:4-14", "Walking by the Spirit"], ["LEV.19", "Leviticus 19:18", "Love your neighbor"]],
   },
