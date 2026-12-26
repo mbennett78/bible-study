@@ -51,6 +51,12 @@ try {
     await page.reload(); await page.waitForTimeout(800); await tap(".tabbar [data-view=read]"); await page.waitForTimeout(400);
     check(`${label}: they are all still there after closing the app`, (await tabs()).length === 6, String(await tabs()));
 
+    // Open passages stays in view while reading, like frozen rows.
+    await toVerse(12); await toVerse(20); await page.waitForTimeout(400);
+    const row = await page.evaluate(() => { const r = document.querySelector("#passBar").getBoundingClientRect(), on = document.querySelector("#passTabs .is-on").getBoundingClientRect(), j = document.querySelector("#jumpBtn").getBoundingClientRect(), h = document.elementFromPoint(j.left + 20, j.top + 20); return { top: r.top, bottom: r.bottom, h: r.height, on: on.left >= 0 && on.right <= innerWidth + 1, hit: Boolean(h?.closest("#jumpBtn")), y: scrollY }; });
+    check(`${label}: scrolled down, Jump and the open passages are still at the top`, row.y > 300 && row.top >= -1 && row.bottom <= 130 && row.h <= 56 && row.on && row.hit, JSON.stringify(row));
+    if (label === "phone") check("phone: only that one slim row stays, so the text has the room", row.bottom <= 56, String(row.bottom));
+
     // Reference & Resources: beside the text where there's room, sliding over it where there isn't
     const box = (s) => page.$eval(s, (e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, r: r.right, l: r.left }; });
     const handle = side ? "#refTab" : "#refEdge";
@@ -68,7 +74,7 @@ try {
       check(`${label}: the Bible text gets the room`, (await box("#reader")).w > wide + 100, `${wide} to ${(await box("#reader")).w}`);
       const t = await box("#refTab"); check(`${label}: the tab stays on the screen at finger size`, t.r <= viewport.width && t.w >= 44, JSON.stringify(t));
     }
-    check(`${label}: the Bible text fills the page, side to side`, Math.abs((await box("#reader")).w - (await box(".pass-bar")).w) < 2, `${(await box("#reader")).w} / ${(await box(".pass-bar")).w}`);
+    check(`${label}: the Bible text fills the page, side to side`, Math.abs((await box("#reader")).w - (await box(".listen-bar")).w) < 2, `${(await box("#reader")).w} / ${(await box(".listen-bar")).w}`);
     const px = () => page.$eval("#reader", (r) => parseFloat(getComputedStyle(r).fontSize)), before = await px(), at0 = await top();
     await tap("#textMore"); check(`${label}: A+ makes the words larger, on the same verse`, await px() > before && Math.abs(await top() - at0) <= 1, `${before} to ${await px()}`); await tap("#textLess");
     check(`${label}: the read-aloud bar fits`, await page.$eval("#listenBar", (b) => b.scrollWidth <= b.clientWidth + 1 && new Set([...b.children].filter((c) => c.offsetWidth).map((c) => Math.round((c.getBoundingClientRect().top + c.getBoundingClientRect().bottom) / 8))).size === 1));
@@ -90,11 +96,11 @@ try {
       await page.waitForTimeout(400);
       if (side) { await page.click("#refTab"); await page.waitForTimeout(300); }
       check(`${label}: with the book list away, its tab is named and finger size`, !(await page.isVisible("#margin")) && /^My Bible$/m.test(await page.innerText("#booksTab")) && (await box("#booksTab")).w >= (label === "phone" ? 24 : 44));
-      check(`${label}: it's on the right edge, not over the page`, (await box("#booksTab")).r === viewport.width && (await box("#booksTab")).l >= (await box(".pass-bar")).r, `${(await box("#booksTab")).l} / ${(await box(".pass-bar")).r}`);
+      check(`${label}: it's on the right edge, not over the page`, (await box("#booksTab")).r === viewport.width && (await box("#booksTab")).l >= (await box(".listen-bar")).r, `${(await box("#booksTab")).l} / ${(await box(".listen-bar")).r}`);
       const at2 = await page.evaluate((h) => { const a = document.querySelector(h).getBoundingClientRect(), b = document.querySelector("#booksTab").getBoundingClientRect(), t = document.querySelector(".topbar").getBoundingClientRect(), n = document.querySelector(".tabbar").getBoundingClientRect(); return { gap: b.top - a.bottom, top: a.top - t.bottom, end: (n.width > innerWidth / 2 ? n.top : innerHeight) - b.bottom }; }, handle);
       check(`${label}: just under Reference & Resources, both clear of the menus`, at2.gap >= 0 && at2.gap <= 20 && at2.top >= 0 && at2.end >= 0, JSON.stringify(at2));
       if (!side) {
-        check(`${label}: nor does the one above it`, (await box("#refEdge")).l >= (await box(".pass-bar")).r, `${(await box("#refEdge")).l} / ${(await box(".pass-bar")).r}`);
+        check(`${label}: nor does the one above it`, (await box("#refEdge")).l >= (await box(".listen-bar")).r, `${(await box("#refEdge")).l} / ${(await box(".listen-bar")).r}`);
         await toVerse(8); const y = await page.evaluate(() => scrollY);
         await shot("5-both-away");
         await page.click("#refEdge"); await page.waitForTimeout(400);
@@ -143,7 +149,7 @@ try {
   await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true })); });
   const page = await ctx.newPage(); await page.goto(site.url); await page.waitForTimeout(700);
   await page.click("#homeBooks"); await page.fill("#pickerSearch", "Genesis 1"); await page.press("#pickerSearch", "Enter"); await page.waitForTimeout(500);
-  check("someone new sees only the passage they picked", (await page.$$eval("#passTabs .pt-go", (a) => a.map((b) => b.textContent).join())) === "📖 Genesis 1");
+  check("someone new sees only the passage they picked", (await page.$$eval("#passTabs .pt-go", (a) => a.map((b) => b.textContent).join())) === "Genesis 1");
 } catch (e) { stopped = e; } finally {
   await browser.close();
   site.close();
