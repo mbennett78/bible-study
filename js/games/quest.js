@@ -1405,6 +1405,7 @@ export function createQuest({
       setupMode("buddy");
       if (!dlg.open) dlg.showModal();
     },
+    playing: () => dlg.open && Boolean(game && !game.over), // a game that would be lost by leaving
     el: dlg,
   };
 }

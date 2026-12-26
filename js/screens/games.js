@@ -13,6 +13,8 @@ import { LOOKS } from "./looks.js";
 let game;
 // Bible Spin is the main game; the older quiz stays as "Practice one part of the Bible".
 export let quest;
+// In the middle of a game that would be lost by leaving.
+export const gamePlaying = () => game.playing() || quest.playing();
 
 // Sets up this part of the page when the app opens. app.js calls these in order.
 export function initGames() {
