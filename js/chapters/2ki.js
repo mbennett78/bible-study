@@ -39,6 +39,8 @@ const sources = {
   cam_2ki_24: { text: "Cambridge Bible for Schools and Colleges on 2 Kings 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_kings/24.htm" },
   cam_2ki_25: { text: "Cambridge Bible for Schools and Colleges on 2 Kings 25, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_kings/25.htm" },
   ell_2ki_25: { text: "Ellicott's Commentary on 2 Kings 25, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/2_kings/25.htm" },
+  web_siloamdam: { text: "Weizmann Institute of Science, on the dam at Jerusalem's Pool of Siloam (2025)", url: "https://wis-wander.weizmann.ac.il/node/12286" },
+  web_hezseal: { text: "Hebrew University of Jerusalem, on King Hezekiah's seal impression, ScienceDaily (2015)", url: "https://www.sciencedaily.com/releases/2015/12/151202132519.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
@@ -195,6 +197,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     bg: [
       ["A chest with a hole in the lid", "Money for temple repairs kept disappearing, so Jehoiada bored a hole in the lid of a chest and set it beside the altar (12:9). The money was counted openly and paid to the workmen, \"for they dealt faithfully\" (12:15).", "good", ["house", "wiseman"]],
       ["Paying to save the city", "Joash gave the temple's treasures to Hazael of Aram so that he would leave Jerusalem alone (12:17-18). Several kings of Judah did the same. A small country had few choices when a big army came: fight, pay, or find a stronger friend. Each choice had a price.", "good", ["cam_2ki_12"]],
+      ["A recent find: a great dam", "In 2025 scientists reported dating a huge stone dam beside Jerusalem's Pool of Siloam. Bits of straw and twig in its mortar point to about 805 to 795 BC, the time of King Joash or his son Amaziah. It held water for the city through dry years. This is the same pool named in John 9, some 800 years later.", "strong", ["web_siloamdam"]],
     ],
     refs: [["2CH.24", "2 Chronicles 24", "Joash's reign and fall"], ["2CO.8", "2 Corinthians 8:20-21", "Honest handling of gifts"]],
   },
@@ -276,6 +279,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     bg: [
       ["Hezekiah's tunnel and Sennacherib's prism", "Hezekiah's water tunnel under Jerusalem (2 Kings 20:20) can still be walked today, and its ancient inscription was found in 1880. Sennacherib's own record says he shut Hezekiah up in Jerusalem \"like a bird in a cage,\" but does not claim to have captured it.", "strong", ["kitchen", "anet"]],
       ["Talking so everyone could hear", "The Assyrian officer spoke in Hebrew on purpose, so the people on the wall would hear and be afraid (18:26-28). Aramaic was the language that officials used between countries. He used every kind of pressure: threats, mockery, promises, and even the claim that God had sent him.", "strong", ["cam_2ki_18"]],
+      ["A recent find: Hezekiah's seal", "In 2015 archaeologists announced a bit of clay, about the size of a fingernail, stamped by King Hezekiah's own seal. It says, \"Belonging to Hezekiah [son of] Ahaz king of Judah.\" It was found near the Temple Mount in Jerusalem, and the picture on it is a sun with two wings.", "strong", ["web_hezseal"]],
     ],
     refs: [["NUM.21", "Numbers 21:8-9", "The bronze serpent"], ["ISA.36", "Isaiah 36", "The same account"], ["2CH.32", "2 Chronicles 32", "Hezekiah and Sennacherib"]],
   },

@@ -28,6 +28,7 @@ const sources = {
   cam_1sa_28: { text: "Cambridge Bible for Schools and Colleges on 1 Samuel 28, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_samuel/28.htm" },
   cam_1sa_30: { text: "Cambridge Bible for Schools and Colleges on 1 Samuel 30, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_samuel/30.htm" },
   cam_1sa_31: { text: "Cambridge Bible for Schools and Colleges on 1 Samuel 31, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_samuel/31.htm" },
+  web_philistine: { text: "M. Feldman and others, a study of ancient DNA from Ashkelon, Science Advances (2019)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6609216" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] }, {
@@ -85,6 +86,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     bg: [
       ["Shiloh destroyed", "Excavations at Shiloh show a destruction around the 1000s BC. Jeremiah 7:12 says God made Shiloh an example of judgment.", "good", ["kitchen", "tsumura"]],
       ["Taking a god to war", "The Philistines carried images of their gods with them to war (2 Samuel 5:21). Israel now treated the ark in much the same way, as if it would work by itself. The Philistines had heard of the plagues in Egypt (4:8), so the story had traveled. A messenger with torn clothes and dirt on his head meant bad news before he spoke.", "strong", ["cam_1sa_4", "cam_2sa_5"]],
+      ["A recent find: where the Philistines came from", "In 2019 scientists studied DNA from ancient burials at Ashkelon, a Philistine city. People buried there in the 1100s BC had some ancestors from Europe. Within about two centuries that trace had faded as families mixed. Amos 9:7 says the Philistines came from Caphtor, which many scholars connect with Crete.", "good", ["web_philistine"]],
     ],
     refs: [["JER.7", "Jeremiah 7:12-14", "What I did to Shiloh"], ["PSA.78", "Psalm 78:60-64", "He abandoned the dwelling place at Shiloh"]],
   },
