@@ -482,7 +482,6 @@ export function openEntry(
       const first = ta.value.indexOf(":", had.length) + 1;
       ta.focus();
       ta.setSelectionRange(first + 1, first + 1);
-      void first;
       ta.dispatchEvent(new Event("input", { bubbles: true }));
       $("#eeGuides").hidden = true;
       $("#eeGuide").setAttribute("aria-expanded", "false");
@@ -617,10 +616,6 @@ export function openEntry(
     msg("Added ✓ It's in your writing where the cursor was.");
   };
   // Handwriting or a drawing goes where the cursor was in the words.
-  let caret = null;
-  ta.addEventListener("blur", () => {
-    caret = ta.selectionStart;
-  });
   async function drawInk(page, editAt = -1) {
     const old = editAt >= 0 ? draft.pics[editAt] : null;
     const n =
@@ -649,7 +644,6 @@ export function openEntry(
     placeTag(picTag(out));
     keep();
     msg("Added ✓ It's in your writing where the cursor was.");
-    void caret;
   }
   const closePanel = () => {
     panel.hidden = true;
@@ -1136,6 +1130,7 @@ export function openEntry(
       btn.textContent = "Tap again to delete";
       return;
     }
+    clearTimeout(t); // or words typed a moment ago would bring it back
     store.deleteEntry(id);
     setEditing(null);
     box.innerHTML = `<p class="ee-saved" role="status">Deleted.</p>`;

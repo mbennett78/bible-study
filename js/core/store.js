@@ -1,4 +1,5 @@
-// Everything personal (keys, progress, place) is kept on this device only.
+// Everything personal (progress, notes, journal, settings), saved on this device first. When someone
+// is signed in, account.js also backs it up to their account, without the Bible keys.
 const KEY = "bible-study:v1";
 
 // Bump DATA_VERSION and add a step to MIGRATIONS whenever saved data changes shape.
@@ -63,7 +64,7 @@ const defaults = {
   voiceVolume: 1,
   activePath: "", // "chronological" | "audience" | "themes"
   pathStarted: {}, // { chronological: iso }
-  pathRead: {},
+  pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
   birthday: "", // "MM-DD" (no year), optional: Buddy wishes them a happy birthday
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
@@ -94,7 +95,7 @@ const defaults = {
   graphics: "full", // "full" | "simple" (no cartoon faces or characters) | "none"
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
-  archives: [], // past walks: { id, pathId, started, ended, reads, finished }             // { chronological: { "GEN.1": iso } } kept per path, so each journey has its own progress
+  archives: [], // past walks: { id, pathId, started, ended, reads, finished }
 };
 
 const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as the same visit
@@ -141,6 +142,27 @@ let saveListener = null;
 export function onSave(fn) {
   saveListener = fn;
 }
+// Called when the device has no room left for what was just written.
+let fullListener = null;
+export function onStorageFull(fn) {
+  fullListener = fn;
+}
+
+// Writes the main copy. If there's no room, the safety copy makes way for it.
+function write(text) {
+  try {
+    localStorage.setItem(KEY, text);
+    return true;
+  } catch {
+    try {
+      localStorage.removeItem(`${KEY}:safety`);
+      localStorage.setItem(KEY, text);
+      return true;
+    } catch {
+      return false; // storage full or blocked
+    }
+  }
+}
 
 function save() {
   state.savedAt = new Date().toISOString();
@@ -149,17 +171,42 @@ function save() {
   } catch {
     /* backup is best effort */
   }
+  const text = JSON.stringify(state);
+  if (!write(text)) {
+    fullListener?.();
+    return;
+  }
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
     // A second copy, refreshed at most once a day, as a safety net.
     const day = new Date().toDateString();
     if (localStorage.getItem(`${KEY}:safety-day`) !== day) {
-      localStorage.setItem(`${KEY}:safety`, JSON.stringify(state));
       localStorage.setItem(`${KEY}:safety-day`, day);
+      localStorage.setItem(`${KEY}:safety`, text);
     }
   } catch {
-    /* storage full or blocked */
+    /* no room for a second copy */
   }
+}
+
+// The app open in two tabs or windows: each takes in what the other saved, so neither writes over
+// it. The passages open in this tab stay as they are.
+function takeInOtherTab() {
+  try {
+    const theirs = JSON.parse(localStorage.getItem(KEY));
+    if (!theirs || theirs.owner !== state.owner || !(theirs.savedAt > state.savedAt)) return;
+    state = fromSaved(theirs, { last: state.last, passTabs: state.passTabs });
+  } catch {
+    /* keep what this tab has */
+  }
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY) takeInOtherTab();
+  });
+  // A tab that was asleep may have missed the news.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") takeInOtherTab();
+  });
 }
 
 // Settings that belong to the device, not the person: kept when someone else signs in.
@@ -173,6 +220,30 @@ const DEVICE_KEYS = [
   "familySyncedAt",
   "voiceName",
   "theme",
+];
+
+// Combined piece by piece in mergeFrom, or true only of this device.
+const SYNCED_APART = [
+  "dataVersion",
+  "savedAt",
+  "last",
+  "passTabs",
+  "style",
+  "lookPicked",
+  "owner",
+  "read",
+  "favorites",
+  "visits",
+  "pathRead",
+  "pathStarted",
+  "journal",
+  "diary",
+  "entries",
+  "highlights",
+  "removed",
+  "archives",
+  "trivia",
+  "place",
 ];
 
 const markRemoved = (k) => {
@@ -310,9 +381,6 @@ export const store = {
       .map(([k, m]) => ({ key: k, ...m }))
       .sort((a, b) => b.updated.localeCompare(a.updated)),
   journalFor: (book, ch) => state.journal[`${book}.${ch}`]?.text || "",
-  setJournal(book, ch, text) {
-    this.setJournalField(book, ch, "text", text);
-  },
   // Each chapter's journal has three boxes: thoughts (text), prayers and gratitude.
   journalEntry: (book, ch) => {
     const e = state.journal[`${book}.${ch}`];
@@ -333,31 +401,13 @@ export const store = {
     };
     const j = { ...state.journal };
     if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) j[k] = e;
-    else delete j[k];
+    else if (j[k]) j[k] = { deleted: true, updated: now }; // a marker, so another device doesn't bring it back
     state.journal = j;
     save();
   },
   diaryEntry: (day) => {
     const e = state.diary?.[day];
     return e && !e.deleted ? e : null;
-  },
-  setDiaryField(day, field, value) {
-    const now = new Date().toISOString();
-    const e = {
-      text: "",
-      prayer: "",
-      gratitude: "",
-      created: now,
-      ...(state.diary?.[day] || {}),
-      [field]: value,
-      deleted: false,
-      updated: now,
-    };
-    const d = { ...(state.diary || {}) };
-    if ((e.text || "").trim() || (e.prayer || "").trim() || (e.gratitude || "").trim()) d[day] = e;
-    else delete d[day];
-    state.diary = d;
-    save();
   },
   // Journal entries, one per "Add entry": My day, Prayer, Gratitude or Bible thoughts.
   // A deleted entry is kept as a marker so another device's copy doesn't bring it back.
@@ -429,6 +479,7 @@ export const store = {
     const t = state.trivia;
     const correct = results.filter((r) => r.right).length;
     state.trivia = {
+      ...t,
       answered: keepRecord ? t.answered + results.length : t.answered,
       correct: keepRecord ? t.correct + correct : t.correct,
       sessions: keepRecord
@@ -443,7 +494,13 @@ export const store = {
     save();
   },
   clearKnowledge() {
-    state.trivia = { ...state.trivia, answered: 0, correct: 0, sessions: [] };
+    state.trivia = {
+      ...state.trivia,
+      answered: 0,
+      correct: 0,
+      sessions: [],
+      cleared: new Date().toISOString(),
+    };
     save();
   },
   // Saves the current walk through a path to the archive and starts it fresh.
@@ -458,6 +515,9 @@ export const store = {
     };
     state.archives = [entry, ...state.archives];
     state.pathRead = { ...state.pathRead, [pathId]: {} };
+    // Un-marked everywhere, or the next backup would bring this walk back.
+    const removed = Object.keys(reads).map((k) => [`path:${pathId}:${k}`, entry.ended]);
+    state.removed = { ...(state.removed || {}), ...Object.fromEntries(removed) };
     state.pathStarted = { ...state.pathStarted, [pathId]: new Date().toISOString() };
     save();
     return entry;
@@ -484,8 +544,20 @@ export const store = {
   },
   // Brings in progress from another device without losing anything here: read marks, favorites,
   // visits, path progress and archives are combined; for a journal entry the newer one is kept.
-  mergeFrom(data) {
+  // With settings: true (a new device whose backup came late), choices still at their
+  // starting value here are taken from the backup too.
+  mergeFrom(data, { settings = false } = {}) {
     if (!data) return false;
+    let took = false;
+    if (settings) {
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      for (const [k, start] of Object.entries(defaults)) {
+        if (DEVICE_KEYS.includes(k) || SYNCED_APART.includes(k) || data[k] === undefined) continue;
+        if (!same(state[k], start) || same(data[k], start)) continue;
+        state[k] = structuredClone(data[k]);
+        took = true;
+      }
+    }
     const before = JSON.stringify([
       state.read,
       state.favorites,
@@ -523,7 +595,14 @@ export const store = {
     state.entries = byNewer(state.entries, data.entries);
     const ids = new Set(state.archives.map((a) => a.id));
     state.archives = [...state.archives, ...(data.archives || []).filter((a) => !ids.has(a.id))];
-    if ((data.trivia?.answered || 0) > (state.trivia?.answered || 0)) state.trivia = data.trivia;
+    // The fuller knowledge record wins, unless it's from before one of them was cleared.
+    const cleared = (t) => t?.cleared || "";
+    if (
+      cleared(data.trivia) > cleared(state.trivia) ||
+      (cleared(data.trivia) === cleared(state.trivia) &&
+        (data.trivia?.answered || 0) > (state.trivia?.answered || 0))
+    )
+      state.trivia = data.trivia;
     if (data.merryChristmas) state.merryChristmas = true;
     // Picked a look on another device but not on this one? Use it here too. A look picked on this device stays.
     const newLook = pickedLook(data) && !pickedLook(state);
@@ -570,12 +649,9 @@ export const store = {
         state.activePath,
         state.place,
       ]);
-    if (changed || newLook) save();
-    return changed || newLook;
+    if (changed || newLook || took) save();
+    return changed || newLook || took;
   },
-  // A shared tablet: each person's reading, notes and journal are kept apart. When someone
-  // different signs in, the last person's data is set aside on this device (it is also in
-  // their account backup) and the new person's own comes back. Returns true if it switched.
   // Takes the Bible keys off this device completely: from here, the safety copy, and anyone's
   // place kept on a shared tablet.
   forgetKeys() {
@@ -593,6 +669,9 @@ export const store = {
       /* storage blocked */
     }
   },
+  // A shared tablet: each person's reading, notes and journal are kept apart. When someone
+  // different signs in, the last person's data is set aside on this device (it is also in
+  // their account backup) and the new person's own comes back. Returns true if it switched.
   switchPerson(userId) {
     if (!userId || state.owner === userId) return false;
     if (!state.owner) {

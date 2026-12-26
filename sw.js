@@ -56,11 +56,36 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(VERSION)
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting()),
+  );
 });
+// Study data and pictures are kept as they're opened, apart from the app's own files, so a new
+// release doesn't throw them away.
+const OPENED = "bible-study-opened";
+const isOpened = (url) => /\/(data|img|js\/checks)\//.test(new URL(url).pathname);
+
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil(
+    (async () => {
+      const opened = await caches.open(OPENED);
+      for (const name of await caches.keys()) {
+        if (name === VERSION || name === OPENED) continue;
+        try {
+          const old = await caches.open(name);
+          for (const req of await old.keys())
+            if (isOpened(req.url)) await opened.put(req, await old.match(req));
+        } catch {
+          /* no room: they're fetched again when needed */
+        }
+        await caches.delete(name);
+      }
+      await self.clients.claim();
+    })(),
+  );
 });
 // Network first for the app's own files, so updates show up; fall back to cache offline.
 self.addEventListener("fetch", (e) => {
@@ -69,9 +94,14 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     // "no-cache" asks the website every time instead of using the browser's 10-minute copy,
     // so a new version shows up on the very next open.
-    fetch(e.request, { cache: "no-cache" }).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
-      return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    fetch(e.request, { cache: "no-cache" })
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(isOpened(url) ? OPENED : VERSION).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true })),
   );
 });

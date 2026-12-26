@@ -84,3 +84,63 @@ test("devices stay in step: un-marking sticks, highlights and bookmarks sync, ne
   store.mergeFrom(other);
   assert.ok(store.isRead("JHN", 3));
 });
+
+test("starting a study over, clearing the knowledge record and emptying a note stay done after a backup", async () => {
+  const { store } = await import(`../../js/core/store.js?over=${Date.now()}`);
+  store.setPathRead("chronological", "GEN", 1, true);
+  store.recordTrivia([{ right: true }], "Genesis");
+  store.setJournalField("GEN", 1, "text", "In the beginning");
+  const account = store.snapshot(); // what the account still holds
+  await new Promise((r) => setTimeout(r, 5));
+  store.archivePath("chronological");
+  store.clearKnowledge();
+  store.setJournalField("GEN", 1, "text", "");
+  store.mergeFrom(account);
+  assert.equal(store.pathReadCount("chronological"), 0);
+  assert.equal(store.get("trivia").answered, 0);
+  assert.equal(store.journalEntry("GEN", 1), null);
+  // Reading it again in the new walk counts, and so does a new record.
+  await new Promise((r) => setTimeout(r, 5));
+  store.setPathRead("chronological", "GEN", 1, true);
+  store.recordTrivia([{ right: true }], "Genesis");
+  store.mergeFrom(account);
+  assert.equal(store.pathReadCount("chronological"), 1);
+  assert.equal(store.get("trivia").answered, 1);
+});
+
+test("a backup that comes late brings back choices, without undoing ones just made here", async () => {
+  const { store } = await import(`../../js/core/store.js?late=${Date.now()}`);
+  store.set("textSize", 30); // chosen here a moment ago
+  const account = { ...store.snapshot(), name: "Ann", textSize: 22, contrast: true };
+  store.mergeFrom(account);
+  assert.equal(store.get("name"), "", "an ordinary sync leaves settings alone");
+  assert.equal(store.mergeFrom(account, { settings: true }), true);
+  assert.equal(store.get("name"), "Ann");
+  assert.equal(store.get("contrast"), true);
+  assert.equal(store.get("textSize"), 30);
+});
+
+test("when the device is full, the safety copy makes way, then the person is told", async () => {
+  const { store, onStorageFull } = await import(`../../js/core/store.js?full=${Date.now()}`);
+  const setItem = globalThis.localStorage.setItem;
+  const room = 60000;
+  globalThis.localStorage.setItem = (k, v) => {
+    const others = [...mem].reduce((n, [key, x]) => n + (key === k ? 0 : x.length), 0);
+    if (others + String(v).length > room) throw new Error("QuotaExceededError");
+    mem.set(k, String(v));
+  };
+  let told = 0;
+  onStorageFull(() => told++);
+  try {
+    store.saveEntry("a", { text: "x".repeat(25000) });
+    assert.ok(mem.has("bible-study:v1:safety"));
+    store.saveEntry("b", { text: "y".repeat(20000) });
+    assert.ok(JSON.parse(mem.get("bible-study:v1")).entries.b, "saved in the safety copy's room");
+    assert.equal(told, 0);
+    store.saveEntry("c", { text: "z".repeat(20000) });
+    assert.equal(told, 1);
+    assert.ok(JSON.parse(mem.get("bible-study:v1")).entries.a, "what was saved before is still there");
+  } finally {
+    globalThis.localStorage.setItem = setItem;
+  }
+});

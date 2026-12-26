@@ -12,9 +12,10 @@ import {
   soon,
 } from "./core/auth.js";
 import { $ } from "./core/dom.js";
-import { onSave, store } from "./core/store.js";
+import { onSave, onStorageFull, store } from "./core/store.js";
 import { FAMILY, setFamilyFetch } from "./core/text.js";
 import {
+  backupIsLate,
   backupNow,
   initAccount,
   renderAccount,
@@ -37,7 +38,7 @@ import { initEverythingWritten } from "./screens/everything-written.js";
 import { initFindVerse } from "./screens/find-verse.js";
 import { initFollowAlong } from "./screens/follow-along.js";
 import { initGames } from "./screens/games.js";
-import { initHelp } from "./screens/help.js";
+import { initHelp, savedNote } from "./screens/help.js";
 import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
 import { initJournalLock } from "./screens/journal-lock.js";
@@ -111,6 +112,15 @@ initAccount();
 initInvite();
 initPopups();
 
+let toldFull = 0;
+onStorageFull(() => {
+  if (Date.now() - toldFull < 60000) return;
+  toldFull = Date.now();
+  savedNote(
+    "This device is out of room, so new writing can't be kept here. Free up some space, or remove a photo from an entry.",
+    12000,
+  );
+});
 applyAppearance();
 if (authEnabled) await startAccount();
 renderAccount();
@@ -218,7 +228,16 @@ async function useFamilyKey(wait) {
 
 // New device, or the browser cleared this one? Bring back this person's own saved progress.
 async function restoreBackup(wait) {
-  const b = await soon(loadBackup(), wait, null);
+  const unread = {};
+  const b = await soon(
+    loadBackup().catch(() => unread),
+    wait,
+    unread,
+  );
+  if (b === unread) {
+    backupIsLate(true); // the next backup that can be read brings everything back
+    return;
+  }
   // Only a backup with real progress, or one made after first-time setup when this device
   // hasn't done it, replaces what's here. So an early, nearly empty backup can't undo
   // choices just made on this device, and a new device skips setup it doesn't need.
