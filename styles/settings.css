@@ -580,6 +580,10 @@ details.set-group[open] > summary { margin-bottom: 12px; }
 .kg-btn { fill: var(--accent); }
 .kg-t { font: 600 5.2px system-ui, sans-serif; text-anchor: middle; fill: var(--text); }
 .kg-on { fill: #fff; }
+.kg-line { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.kg-dots { fill: #fff; }
+.icon-steps li { grid-template-columns: 64px 1fr; }
+.icon-steps svg { width: 64px; }
 .kg-big { font-size: 16px; text-anchor: middle; }
 
 /* ---------- The family code: joining, and the organizer's card ---------- */
