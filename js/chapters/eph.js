@@ -2,6 +2,9 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/ephesians/3.htm" },
+  com_ephesians_3_14: { text: "Commentaries on Ephesians 3:14, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ephesians/3-14.htm" },
+  com_ephesians_3_1: { text: "Commentaries on Ephesians 3:1, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ephesians/3-1.htm" },
   arnold: "Clinton E. Arnold, Ephesians, Zondervan Exegetical Commentary on the New Testament (Zondervan, 2010).",
   hoehner: "Harold W. Hoehner, Ephesians: An Exegetical Commentary (Baker Academic, 2002).",
   stottE: "John Stott, The Message of Ephesians, The Bible Speaks Today (InterVarsity Press, 1979).",
@@ -35,8 +38,8 @@ export default makeBook({ lang: "Greek", sources, use: ["arnold", "hoehner"] }, 
       ["3:20", "Able to do far more abundantly beyond all that we ask or think", "God can do far more than we ask, or even imagine. Paul ends his prayer by giving Him glory (3:21)."],
     ],
     bg: [
-      ["Kneeling to pray", "Jewish people often stood up to pray (Mark 11:25; Luke 18:11). Kneeling was for times of deep feeling, as when Jesus prayed in Gethsemane (Luke 22:41). When Paul writes, \"I bow my knees before the Father\" (3:14), we can tell how much he loved these people.", "good", ["arnold", "hoehner"]],
-      ["Writing as a prisoner", "Paul calls himself \"the prisoner of Christ Jesus\" (3:1). Many think that he was in Rome, staying in a rented house with a soldier guarding him (Acts 28:16, 30). He had been arrested after people accused him of bringing a non-Jewish man from Ephesus into the temple (Acts 21:28-29). He was a prisoner because he wanted everyone to belong.", "good", ["hoehner", "arnold"]],
+      ["Kneeling to pray", "Jewish people often stood up to pray (Mark 11:25; Luke 18:11). They knelt too, as Jesus did in Gethsemane (Luke 22:41). When Paul writes, \"I bow my knees before the Father\" (3:14), we can tell how much he loved these people.", "good", ["bible3", "com_ephesians_3_14"]],
+      ["Writing as a prisoner", "Paul calls himself \"the prisoner of Christ Jesus\" (3:1). Many think that he was in Rome, staying in a rented house with a soldier guarding him (Acts 28:16, 30). He had been arrested after people accused him of bringing a non-Jewish man from Ephesus into the temple (Acts 21:28-29). He was a prisoner because he wanted everyone to belong.", "good", ["bible3", "com_ephesians_3_1"]],
     ],
     w: [["mystery", "mystērion", "G3466", "a secret now revealed", "Not a puzzle, but something God kept hidden in the past and has now made known. Here it is that Jews and Gentiles become one people in Christ.", ["bdag", "hoehner"]]],
     refs: [["EPH.2", "Ephesians 2:11-22", "One new people"], ["COL.1", "Colossians 1:26-27", "Christ in you"], ["GAL.3", "Galatians 3:28-29", "Heirs of the promise"]],

@@ -2,6 +2,9 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_acts_6_5: { text: "Commentaries on Acts 6:5, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/acts/6-5.htm" },
+  web_theod: { text: "Theodotos inscription, Wikipedia", url: "https://en.wikipedia.org/wiki/Theodotos_inscription" },
+  com_acts_6_9: { text: "Commentaries on Acts 6:9, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/acts/6-9.htm" },
   bockA: "Darrell L. Bock, Acts, Baker Exegetical Commentary on the New Testament (Baker Academic, 2007).",
   bruce: "F. F. Bruce, The Book of the Acts, rev. ed., New International Commentary on the New Testament (Eerdmans, 1988).",
   keenerA: "Craig S. Keener, Acts: An Exegetical Commentary, 4 vols. (Baker Academic, 2012-2015).",
@@ -71,8 +74,8 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["6:15", "His face like the face of an angel", "Falsely accused before the council, Stephen's face looked like an angel's, calm and shining with God's presence."],
     ],
     bg: [
-      ["Two languages, one church", "Some Jewish believers had grown up in Israel speaking Aramaic. Others came from faraway cities and spoke Greek. It was easy for the Greek-speaking widows to be missed. All seven men who were chosen have Greek names (6:5), so the church may have picked helpers from the very group that was being left out.", "good", ["bruce", "keenerA"]],
-      ["A synagogue sign from Jerusalem", "Stephen talked with people from \"the Synagogue of the Freedmen\" (6:9), former slaves and their families. A stone sign in Greek, found in Jerusalem, tells about a man named Theodotus who built a synagogue with rooms for visitors from other lands. It shows that Greek-speaking synagogues like Stephen's were there.", "strong", ["bruce", "hemer"]],
+      ["Two languages, one church", "Some Jewish believers had grown up in Israel speaking Aramaic. Others came from faraway cities and spoke Greek. The Greek-speaking widows were being missed. All seven men who were chosen have Greek names (6:5), so the church may have picked helpers from the very group that was being left out.", "good", ["com_acts_6_5"]],
+      ["A synagogue sign from Jerusalem", "Stephen talked with people from \"the Synagogue of the Freedmen\" (6:9), former slaves and their families. A stone sign in Greek, found in Jerusalem, tells about a man named Theodotus who built a synagogue with rooms for visitors from other lands. It was probably made before AD 70, so there were synagogues like that in Jerusalem around Stephen's time.", "strong", ["web_theod", "com_acts_6_9"]],
     ],
     w: [["διακονία", "diakonia", "G1248", "service, ministry", "Used both for serving tables (6:1) and for the ministry of the word (6:4). All service for Christ matters.", ["bdag", "bockA"]]],
     refs: [["1TI.3", "1 Timothy 3:8-13", "Qualities of deacons"], ["EXO.18", "Exodus 18:13-26", "Moses shares the load"], ["ACT.8", "Acts 8:5", "Philip preaches"]],
@@ -216,7 +219,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["17:28", "In Him we live and move and exist", "Paul quotes Greek poets the Athenians knew: \"In Him we live and move and exist\" and \"we also are His children.\""],
       ["17:31", "Having furnished proof to all men by raising Him from the dead", "God has set a day to judge the world through Jesus, and He gave proof to everyone by raising Him from the dead."],
     ],
-    bg: [["Paul quotes Greek poets", "At the Areopagus, Athens' council hill, Paul quotes the Greek poet Aratus: \"For we also are His offspring\" (17:28). The line \"in Him we live and move and exist\" is often traced to the poet Epimenides. Paul starts where his listeners are and leads them to Christ.", "strong", ["bruce", "keenerA"]]],
+    bg: [["Paul quotes Greek poets", "At the Areopagus, Athens' council hill, Paul quotes the Greek poet Aratus: \"For we also are His offspring\" (17:28). The line \"in Him we live and move and exist\" is often traced to the poet Epimenides. Paul starts where his listeners are and leads them to Christ.", "strong", ["bruce", "keenerA"]], ["The right word for the city officials", "Luke calls the officials of Thessalonica \"politarchs\" in Greek (17:6). It is a rare word, used mostly in Macedonia. More than sixty old inscriptions with it have been found, and many come from Thessalonica itself. One from a city gate, listing six of these officials, is now in the British Museum. Luke knew what they were called there.", "strong", ["hemer", "bruce"]]],
     w: [["ἄγνωστος", "agnōstos", "G57", "unknown", "Paul saw an altar inscribed \"To an unknown god.\" Ancient writers mention such altars around Athens. Paul says, \"What you worship in ignorance, this I proclaim to you\" (17:23).", ["bdag", "marshallA"]]],
     refs: [["ROM.1", "Romans 1:19-23", "Creation reveals God"], ["1TH.1", "1 Thessalonians 1", "Paul's letter to Thessalonica"], ["ISA.40", "Isaiah 40:18-26", "To whom will you compare God?"], ["PSA.139", "Psalm 139", "God is near"]],
   },
@@ -355,7 +358,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["Ending on purpose", "Others think Luke wrote later but chose to end on the note of the gospel preached \"unhindered\" in the empire's capital, fulfilling Acts 1:8.", ["keenerA", "bockA"]],
     ],
     common: "Either way, the book's goal is reached: the good news has gone from Jerusalem to Rome, and the story continues with every believer.",
-    bg: [["The road to Rome", "From the port of Puteoli, Paul walked north on the Appian Way, Rome's great paved road. Believers came out to meet him at the Market of Appius and Three Inns, about 40 and 30 miles from Rome (28:15). He then lived two years under guard in his own rented house, preaching freely.", "strong", ["hemer", "bruce"]]],
+    bg: [["The road to Rome", "From the port of Puteoli, Paul walked north on the Appian Way, Rome's great paved road. Believers came out to meet him at the Market of Appius and Three Inns, about 40 and 30 miles from Rome (28:15). He then lived two years under guard in his own rented house, preaching freely.", "strong", ["hemer", "bruce"]], ["The leading man of the island", "Luke calls Publius \"the leading man of the island\" (28:7). A Greek inscription found on Malta gives another Roman, Prudens, the same kind of title: \"first of the Maltese.\" It seems to have been a real title there, and Luke got it right.", "strong", ["hemer", "bruce"]]],
     refs: [["ACT.1", "Acts 1:8", "To the remotest part of the earth"], ["MRK.16", "Mark 16:18", "Serpents will not harm them"], ["PHP.1", "Philippians 1:12-14", "Paul's chains advanced the gospel"], ["2TI.4", "2 Timothy 4:6-8", "Paul's last letter"]],
   },
 });

@@ -2,6 +2,14 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_1_corinthians_5_7: { text: "Commentaries on 1 Corinthians 5:7, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/5-7.htm" },
+  web_hametz: { text: "The Search for Leaven, My Jewish Learning", url: "https://www.myjewishlearning.com/article/bedikat-hametz-the-search-for-leaven-before-passover/" },
+  com_1_corinthians_5_9: { text: "Commentaries on 1 Corinthians 5:9, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/5-9.htm" },
+  web_cup: { text: "Cup of Benediction, Jewish Encyclopedia", url: "https://jewishencyclopedia.com/articles/4806-cup-of-benediction" },
+  com_1_corinthians_10_16: { text: "Commentaries on 1 Corinthians 10:16, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/10-16.htm" },
+  com_1_corinthians_10_25: { text: "Commentaries on 1 Corinthians 10:25, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/10-25.htm" },
+  com_1_corinthians_16_17: { text: "Commentaries on 1 Corinthians 16:17, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/16-17.htm" },
+  com_1_corinthians_16_21: { text: "Commentaries on 1 Corinthians 16:21, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/16-21.htm" },
   feeC: "Gordon D. Fee, The First Epistle to the Corinthians, rev. ed., New International Commentary on the New Testament (Eerdmans, 2014).",
   thiselton: "Anthony C. Thiselton, The First Epistle to the Corinthians, New International Greek Testament Commentary (Eerdmans, 2000).",
   garland: "David E. Garland, 1 Corinthians, Baker Exegetical Commentary on the New Testament (Baker Academic, 2003).",
@@ -77,8 +85,8 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["5:12", "Do you not judge those who are within the church?", "God judges those outside. The church is responsible to care for, and when needed correct, those inside."],
     ],
     bg: [
-      ["Looking for yeast", "Before Passover, Jewish families searched every corner of the house and threw out the old yeast. Jewish families still do this, and children often help, sometimes by candlelight. Paul uses the picture for the church: sweep out what is wrong, because our Passover Lamb, Jesus, has already come (5:7).", "strong", ["feeC", "garland"]],
-      ["A letter we don't have", "Paul says, \"I wrote you in my letter\" (5:9). So he had already written to Corinth before our First Corinthians. That earlier letter was not kept, and the Bible doesn't tell us more about it.", "strong", ["feeC", "thiselton"]],
+      ["Looking for yeast", "Before Passover, Jewish families search every corner of the house for old yeast, often by candlelight, and throw it out. Paul uses the picture for the church: sweep out what is wrong, because our Passover Lamb, Jesus, has already come (5:7).", "strong", ["com_1_corinthians_5_7", "web_hametz"]],
+      ["A letter we don't have", "Paul says, \"I wrote you in my letter\" (5:9). So he had already written to Corinth before our First Corinthians. That earlier letter was not kept, and the Bible doesn't tell us more about it.", "strong", ["com_1_corinthians_5_9"]],
     ],
     w: [["leaven", "zymē", "G2219", "yeast", "A small piece of old dough with yeast in it made a whole batch rise. At Passover, Israel cleared all leaven from the house, a picture of starting fresh.", ["bdag"]]],
     refs: [["EXO.12", "Exodus 12:15-20", "No leaven at Passover"], ["MAT.18", "Matthew 18:15-17", "Steps of church discipline"], ["2CO.2", "2 Corinthians 2:5-8", "Forgive and comfort him"]],
@@ -146,8 +154,8 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["10:31", "Do all to the glory of God", "Even eating and drinking can honor God. No part of life is too ordinary to be done for His glory."],
     ],
     bg: [
-      ["The cup of blessing", "At a Jewish meal someone held up a cup of wine and thanked God for it. That was \"the cup of blessing\" (10:16). Jesus did this at the Last Supper, on the night He was betrayed. Christians have kept sharing the bread and the cup ever since.", "strong", ["feeC", "thiselton"]],
-      ["Shopping at the meat market", "Paul says to eat whatever is sold in the meat market without worrying about it (10:25). Some of that meat had come from animals offered at a temple, and there was often no way to tell. Paul's rule is a gentle one: you are free, but if it would trouble someone else, leave it for their sake (10:28-29).", "good", ["garland", "murphy"]],
+      ["The cup of blessing", "At the end of a Jewish feast people thanked God over a cup of wine. That was \"the cup of blessing\" (10:16). Jesus did this at the Last Supper, on the night He was betrayed. Christians have kept sharing the bread and the cup ever since.", "strong", ["web_cup", "com_1_corinthians_10_16"]],
+      ["Shopping at the meat market", "Paul says to eat whatever is sold in the meat market without worrying about it (10:25). Some of that meat had come from animals offered at a temple, and there was often no way to tell. Paul's rule is a gentle one: you are free, but if it would trouble someone else, leave it for their sake (10:28-29).", "good", ["com_1_corinthians_10_25"]],
     ],
     w: [["sharing", "koinōnia", "G2842", "fellowship, participation, sharing", "Having something in common with others. At the Lord's table, believers share together in Christ and with one another.", ["bdag", "thiselton"]]],
     refs: [["EXO.17", "Exodus 17:6", "Water from the rock"], ["NUM.25", "Numbers 25:1-9", "Israel's fall at Peor"], ["JAS.1", "James 1:13-14", "God tempts no one"]],
@@ -209,6 +217,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["15:58", "Your toil is not in vain in the Lord", "Because the resurrection is real, nothing done for the Lord is wasted. So stand firm and keep working."],
     ],
     bg: [["A very early creed", "Paul says he \"received\" and \"delivered\" verses 3-7, the language of handing on fixed teaching. Most scholars, including many skeptical ones, date this summary to within a few years of the crucifixion, making it one of the earliest Christian statements about the resurrection.", "strong", ["thiselton", "feeC"]]],
+    views: [
+      ["Who was baptized for the dead (15:29)?", "Paul mentions this only once and doesn't explain it, and nobody is certain what he meant. Some Christians think that people were baptized because they longed to see believers they loved who had died. Others think that a few people in Corinth were being baptized on behalf of the dead, and that Paul mentions it without approving of it. All agree on his point: it would make no sense if the dead were not going to rise.", ["feeC", "garland", "thiselton"]],
+      ["Baptism for family who have died (15:29)", "Members of the Church of Jesus Christ of Latter-day Saints understand this verse as a practice of the first Christians. In their temples, living members are baptized on behalf of relatives who have died. They believe that each person is free to accept it or not. They also draw on their own scripture, Doctrine and Covenants 128.", [], true],
+    ],
     w: [["first fruits", "aparchē", "G536", "first fruits, the first part of a harvest", "The first sheaf of the harvest was given to God as a promise that the rest was coming. Jesus' resurrection is the first; ours will follow.", ["bdag"]]],
     refs: [["ISA.53", "Isaiah 53:5-12", "He bore our sins"], ["LEV.23", "Leviticus 23:10-11", "The first fruits offering"], ["HOS.13", "Hosea 13:14", "O death, where are your thorns?"], ["1TH.4", "1 Thessalonians 4:16-17", "The trumpet and the rising"]],
   },
@@ -223,8 +235,8 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["16:22", "Maranatha", "Maranatha is Aramaic, the language Jesus spoke, meaning \"Our Lord, come!\" Even Greek-speaking churches kept this prayer in Aramaic."],
     ],
     bg: [
-      ["How a letter traveled", "There was no mail service for ordinary people, so friends carried letters by hand. Paul was in Ephesus, in today's Turkey, and Corinth was across the sea in Greece. Three men from Corinth, Stephanas, Fortunatus and Achaicus, had come to visit him (16:17), and they may have carried this letter home.", "good", ["feeC", "garland"]],
-      ["Signing it himself", "Paul usually spoke his letters out loud while a helper wrote them down. At the end he took the pen and wrote a few words himself (16:21). It showed that the letter was truly from him, and it was a warm, personal goodbye.", "strong", ["thiselton", "feeC"]],
+      ["How a letter traveled", "There was no mail service for ordinary people, so friends carried letters by hand. Paul was in Ephesus, in today's Turkey, and Corinth was across the sea in Greece. Three men from Corinth, Stephanas, Fortunatus and Achaicus, had come to visit him (16:17), and they may have carried this letter home.", "good", ["com_1_corinthians_16_17"]],
+      ["Signing it himself", "Paul usually spoke his letters out loud while a helper wrote them down. At the end he took the pen and wrote a few words himself (16:21). It showed that the letter was truly from him, and it was a warm, personal goodbye.", "strong", ["com_1_corinthians_16_21"]],
     ],
     w: [["Maranatha", "marana tha", "G3134", "Our Lord, come!", "An Aramaic prayer kept in the Greek letter, showing that the earliest Aramaic-speaking believers called Jesus \"Lord\" and prayed for His return.", ["bdag", "thiselton"]]],
     refs: [["ACT.20", "Acts 20:7", "The first day of the week"], ["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["REV.22", "Revelation 22:20", "Come, Lord Jesus"]],

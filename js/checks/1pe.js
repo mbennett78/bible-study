@@ -1,0 +1,48 @@
+// 1 Peter: Quick check questions, chapter by chapter. The shape is explained in ../checks.js.
+export default {
+  1: [
+    ["What kind of hope has God given us?", "A living hope", "A small hope", "A lost hope", "A hidden hope", "3"],
+    ["How did God give us a living hope?", "Through the resurrection of Jesus Christ", "Through the kings of Israel", "Through the prophets' writings alone", "Through gold", "3"],
+    ["What is more precious than gold?", "Tested faith", "Silver", "Fine clothes", "A great name", "7"],
+    ["How should we be, since God is holy?", "Holy too", "Afraid of others", "Silent", "Rich", "15-16"],
+    ["With what were we redeemed?", "The precious blood of Christ", "Silver", "Gold", "Good deeds", "18-19"],
+    ["What happens to the grass and the flower?", "They wither and fall", "They last forever", "They turn to gold", "They grow taller", "24"],
+    ["What stands forever?", "The word of the Lord", "The city of Rome", "The mountains", "The temple", "25"],
+  ],
+  2: [
+    "y-1pe2",
+    ["What should we long for like newborn babies?", "Pure spiritual milk", "Sleep", "Honey", "Toys", "2"],
+    ["What is Jesus called, though people rejected Him?", "A living stone", "A broken wall", "A closed gate", "A dry well", "4"],
+    ["Out of what did God call us?", "Darkness", "Egypt", "Rome", "The sea", "9"],
+    ["What are we told to do for everyone?", "Honor them", "Judge them", "Teach them", "Follow them", "17"],
+    ["What did Jesus do when people insulted Him?", "He did not insult them back", "He ran away", "He called soldiers", "He laughed", "23"],
+    ["What were we like before we returned to our Shepherd?", "Straying sheep", "Lost coins", "Fallen leaves", "Broken jars", "25"],
+  ],
+  3: [
+    "y-1pe3",
+    ["What kind of beauty lasts?", "A gentle and quiet spirit", "Gold jewelry", "Braided hair", "Fine clothes", "3-4"],
+    ["What should we give instead of insults?", "A blessing", "Silence only", "Money", "A warning", "9"],
+    ["What should we turn away from?", "Evil", "Work", "Peace", "Friends", "11"],
+    ["How should we answer people about our hope?", "With gentleness and respect", "With shouting", "With jokes", "With anger", "15"],
+    ["How many people were brought safely through the water in the ark?", "Eight", "Two", "Seven", "Forty", "20"],
+    ["Where is Jesus now?", "At the right hand of God", "On Mount Sinai", "In Jerusalem", "In the ark", "22"],
+  ],
+  4: [
+    ["What does love cover?", "Many sins", "The table", "The mountains", "Lost gold", "8"],
+    ["How should we show hospitality?", "Without complaining", "Only to the rich", "Once a year", "For payment", "9"],
+    ["What should we do with the gift we have received?", "Serve one another", "Hide it", "Sell it", "Boast about it", "10"],
+    ["By whose strength should we serve?", "The strength God gives", "Our own only", "The king's", "An army's", "11"],
+    ["What should not surprise us?", "Fiery trials", "Good food", "Friendly neighbors", "Rain", "12"],
+    ["How should we feel when we share Christ's sufferings?", "Glad", "Ashamed", "Bored", "Angry", "13"],
+    ["For what name should a believer not be ashamed to suffer?", "Christian", "Roman", "Thief", "Stranger", "16"],
+  ],
+  5: [
+    "x-1pe5", "x-1pe5b",
+    ["What are the elders told to do?", "Shepherd God's flock", "Build a palace", "Collect gold", "Rule by force", "2"],
+    ["What will the elders receive when the Chief Shepherd appears?", "A crown of glory that does not fade", "A new flock", "A house in Rome", "A long rest", "4"],
+    ["With what should we clothe ourselves toward each other?", "Humility", "Gold", "Armor", "Purple", "5"],
+    ["How should we stand against the devil?", "Firm in the faith", "With swords", "By hiding", "Alone in the dark", "9"],
+    ["What will God do after we have suffered a little while?", "Restore and strengthen us", "Leave us", "Send us away", "Forget us", "10"],
+    ["Who helped Peter write this letter?", "Silvanus", "Luke", "Titus", "Timothy", "12"],
+  ],
+};

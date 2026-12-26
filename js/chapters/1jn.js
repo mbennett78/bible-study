@@ -2,6 +2,10 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_1_john_2_1: { text: "Commentaries on 1 John 2:1, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_john/2-1.htm" },
+  dict_john: { text: "Bible dictionaries on \"John\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/j/john.htm" },
+  com_1_john_4_2: { text: "Commentaries on 1 John 4:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_john/4-2.htm" },
+  web_cerin: { text: "Cerinthus, Wikipedia", url: "https://en.wikipedia.org/wiki/Cerinthus" },
   yarbrough: "Robert W. Yarbrough, 1-3 John, Baker Exegetical Commentary on the New Testament (Baker Academic, 2008).",
   kruseJ: "Colin G. Kruse, The Letters of John, 2nd ed., Pillar New Testament Commentary (Eerdmans, 2020).",
   marshallJ: "I. Howard Marshall, The Epistles of John, New International Commentary on the New Testament (Eerdmans, 1978).",
@@ -34,7 +38,7 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["2:17", "The one who does the will of God lives forever", "The world and its desires are passing away. Only a life that does God's will lasts forever."],
       ["2:28", "Abide in Him, so that when He appears, we may have confidence", "Abiding, staying close to Jesus day by day, means we will be glad, not ashamed, to see Him when He comes."],
     ],
-    bg: [["\"My little children\"", "John calls his readers \"little children\" again and again. Early Christian writers say that he lived to be very old and cared for the churches around Ephesus, in today's Turkey. He sounds like a loving grandfather writing to a family that he has known for a long time.", "good", ["yarbrough", "marshallJ"]]],
+    bg: [["\"My little children\"", "John calls his readers \"little children\" again and again. Early Christian writers say that he lived to be very old and cared for the churches around Ephesus, in today's Turkey. He sounds like a loving grandfather writing to a family that he has known for a long time.", "good", ["com_1_john_2_1", "dict_john"]]],
     w: [["Advocate", "paraklētos", "G3875", "advocate, helper, one called alongside", "A friend who stands beside you in court to speak for you. Jesus calls the Holy Spirit by this name too (John 14:16).", ["bdag", "kruseJ"]]],
     refs: [["JHN.14", "John 14:16", "Another Helper"], ["JHN.13", "John 13:34", "Love one another"], ["ROM.12", "Romans 12:2", "Do not be conformed"]],
   },
@@ -63,7 +67,7 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["4:18", "Perfect love casts out fear", "The more we know God's complete love, the less we fear His judgment. Love and terror cannot live together."],
       ["4:19", "We love, because He first loved us", "Why we love. \"God is love\" (4:8) and \"We love, because He first loved us\" (4:19) are short enough for the youngest in the family to memorize."],
     ],
-    bg: [["Teachers who said Jesus wasn't really human", "Some teachers of that time thought that bodies were bad, so they said that God's Son only seemed to be a man. An early writer, Irenaeus, tells about one named Cerinthus who lived in John's part of the world. We can't be sure he is the one John had in mind. John had heard, seen and touched Jesus (1:1), so he knew.", "debated", ["kruseJ", "yarbrough"]]],
+    bg: [["Teachers who had the wrong idea about Jesus", "Some teachers said that God's Son only seemed to be a man. Another, named Cerinthus, said that Jesus was only a man, and that Christ came down on Him at His baptism and left before the cross. An early writer, Irenaeus, says that John knew of Cerinthus in Ephesus. We can't be sure which teachers John had in mind. John had heard, seen and touched Jesus (1:1), so he knew.", "debated", ["com_1_john_4_2", "web_cerin"]]],
     refs: [["JHN.3", "John 3:16", "God so loved the world"], ["DEU.13", "Deuteronomy 13:1-4", "Testing prophets"], ["ROM.5", "Romans 5:8", "While we were sinners"]],
   },
   5: {

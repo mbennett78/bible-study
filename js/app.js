@@ -671,8 +671,13 @@ function syncVersionSwitch() {
   const cur = store.get("version");
   const el = document.querySelector(".version-switch");
   el.hidden = list.length < 2;
+  // On phones the pill shows a short name ("NASB" for "NASB 2020") so it is never cut off; the list
+  // still has the full names. Two versions that would look the same keep their full names.
+  const shorten = (l) => l.replace(/\s*\(?(19|20)\d\d\)?$/, "") || l;
+  const full = (list.find(([v]) => v === cur) || ["", ""])[1], short = shorten(full);
+  const vsShort = list.filter(([, l]) => shorten(l) === short).length > 1 ? full : short;
   el.innerHTML = list.length > 1
-    ? `<select aria-label="Bible version">${list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
+    ? `<span class="vs-short" aria-hidden="true">${esc(vsShort)}</span><select aria-label="Bible version">${list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
     : list.map(([v, l]) => `<button data-version="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("");
   const pick = async (v) => {
     // Switching versions mid-chapter keeps you on the verse you were reading.
@@ -1124,7 +1129,7 @@ function updatePathBits() {
   const i = pathIndex(pathId, book, chapter);
   const p = PATH_BY_ID[pathId];
   banner.hidden = false;
-  banner.textContent = `${p.name} · Stage ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length} chapters`;
+  banner.textContent = `${p.name} · Part ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length.toLocaleString("en-US")} chapters`;
   const next = list[i + 1];
   btn.hidden = !next;
   if (next) {
@@ -1149,9 +1154,9 @@ function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
-    view.innerHTML = `${headerScene(shownLook())}<h1>Choose your study path</h1>
-      <p class="muted">Each path takes you through the whole Bible, all 66 books and 1,189 chapters, in a different order. You can switch any time, and each path keeps its own progress.</p>
-      ${myBibleCardHtml()}${pathCardsHtml()}${archiveHtml()}`;
+    view.innerHTML = `${headerScene(shownLook())}<h1>Bible study</h1>
+      <p class="muted">Four ways through the whole Bible. Pick one to start. You can switch any time, and each one keeps your place.</p>
+      ${pathCardsHtml()}${myBibleCardHtml()}${archiveHtml()}`;
     wireMyBibleCard();
     wirePathCards(view);
     wireArchive(view);
@@ -1171,44 +1176,52 @@ function renderPath() {
     const d = store.pathReadCount(id), t = pathChapters(id).length;
     return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
-  view.innerHTML = `${headerScene(shownLook())}${switcher}${myBibleCardHtml()}<div class="path-head" data-study="${active}">
-      <p class="muted small-print">Your study path</p>
-      <h1>${esc(p.name)}</h1>
+  const chapters = (n) => n.toLocaleString("en-US");
+  // The study they're on comes first, with one big button. Then the four studies, then this study's
+  // chapters, folded so only the part being read is open.
+  view.innerHTML = `${headerScene(shownLook())}
+    <section class="study-now" data-study="${active}" aria-label="The study you're on">
+      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${Math.round((done / list.length) * 100)}%</span></div>
       <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
-      <p class="muted small-print">${done} of ${list.length} chapters · started ${fmtDate(started)}${store.get("yearPace") ? "" : ` · ${paceText}`}</p>
-    </div>
-    ${plan ? `<div class="today-card"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong>${esc(plan.note)}</div>` : ""}
-    ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Stage ${next.stage + 1} · ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="card">You've finished the whole Bible on this path. 🎉</p>`}
-    <div id="stageList">${p.stages.map((s, si) => {
+      ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
+      ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong><span>${esc(plan.note)}</span></p>` : `<p class="sn-today"><span>${paceText}</span></p>`}
+      <p class="muted small-print">${chapters(done)} of ${chapters(list.length)} chapters read · started ${fmtDate(started)}</p>
+    </section>
+    <h2 class="study-h">My four studies</h2>
+    ${switcher}
+    ${myBibleCardHtml()}
+    <h2 class="study-h">Everything in this study</h2>
+    <div id="stageList" data-study="${active}">${p.stages.map((s, si) => {
       const chs = list.filter((c) => c.stage === si);
       const n = chs.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
       return `<details class="stage${n === chs.length ? " is-done" : ""}" ${next && next.stage === si ? "open" : ""}>
-        <summary><strong>${si + 1}. ${esc(s.title)}</strong><span class="count">${n}/${chs.length}</span><span class="about">${esc(s.about)}</span><div class="bar"><span style="width:${(n / chs.length) * 100}%"></span></div></summary>
-        ${s.readings.map((r) => `<p class="reading-label">${esc(readingLabel(r))}</p>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}<div class="chapter-grid">${expandReading(r).map((c) => {
-          const cls = [store.isPathRead(active, c.book, c.chapter) && "is-read", next && next.book === c.book && next.chapter === c.chapter && "is-here"].filter(Boolean).join(" ");
-          return `<button class="${cls}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}">${c.chapter}</button>`;
-        }).join("")}</div>`).join("")}
+        <summary><span class="stage-n" aria-hidden="true">${n === chs.length ? "✓" : si + 1}</span><strong>${esc(s.title)}</strong><span class="count">${n} of ${chs.length}</span><span class="about">${esc(s.about)}</span></summary>
+        ${s.readings.map((r) => {
+          const rc = expandReading(r), rn = rc.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
+          const here = next && rc.some((c) => c.book === next.book && c.chapter === next.chapter);
+          return `<details class="reading" ${here ? "open" : ""}><summary><strong>${esc(readingLabel(r))}</strong><span class="count">${rn === rc.length ? "✓ Read" : `${rn} of ${rc.length}`}</span></summary>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}<div class="chapter-grid">${rc.map((c) => {
+            const read = store.isPathRead(active, c.book, c.chapter);
+            const cls = [read && "is-read", next && next.book === c.book && next.chapter === c.chapter && "is-here"].filter(Boolean).join(" ");
+            return `<button class="${cls}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}${read ? ", read" : ""}">${c.chapter}</button>`;
+          }).join("")}</div></details>`;
+        }).join("")}
       </details>`;
     }).join("")}</div>
     <p class="path-note">${esc(p.note)}</p>
-    <div class="walk-again">
-      <button class="small" id="walkAgain">Walk this path again</button>
-      <button class="quiet-link" id="switchPath">Switch to a different path</button>
-    </div>
+    <div class="walk-again"><button class="small" id="walkAgain">Start this study over</button></div>
     <div id="walkConfirm"></div>
     ${archiveHtml()}`;
   wireMyBibleCard();
   wireArchive(view);
   $("#walkAgain").addEventListener("click", () => {
-    $("#walkConfirm").innerHTML = `<div class="confirm-box">This saves your current walk (${done} of ${list.length} chapters, started ${fmtDate(started)}) to your archive and starts the ${esc(p.name)} path fresh. Your journal, favorites and history stay as they are.
-      <div class="row"><button class="small" id="walkYes">Archive and start again</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
+    $("#walkConfirm").innerHTML = `<div class="confirm-box">This saves what you've read so far (${chapters(done)} chapters) under My past walks and starts ${esc(p.name)} from the beginning. Your journal, notes and saved verses stay as they are.
+      <div class="row"><button class="small" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
     $("#walkYes").addEventListener("click", () => { store.archivePath(active); renderPath(); updatePathBits(); celebrate(); });
     $("#walkNo").addEventListener("click", () => { $("#walkConfirm").innerHTML = ""; });
   });
   $("#continuePath")?.addEventListener("click", () => { goPassage(next.book, next.chapter); });
   view.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => { goPassage(b.dataset.b, Number(b.dataset.c)); }));
   view.querySelectorAll("[data-switch]").forEach((b) => b.addEventListener("click", () => { store.startPath(b.dataset.switch); updatePathBits(); renderMargin(); renderPath(); }));
-  $("#switchPath").addEventListener("click", () => showView("home"));
 }
 
 /* ---------- Read aloud & drive mode ---------- */
@@ -1377,7 +1390,7 @@ function todayPlan(pathId) {
   const left = Math.max(0, perDay - readToday);
   const chunk = unread.slice(0, left);
   const label = chunk.length ? describeRun(chunk) : "";
-  const note = Date.now() > end ? ` Your year is up, and that's fine: ${unread.length} chapters to go.` : ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this path by ${fmtDate(new Date(end).toISOString())}.`;
+  const note = Date.now() > end ? ` Your year is up, and that's fine: ${unread.length} chapters to go.` : ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this study by ${fmtDate(new Date(end).toISOString())}.`;
   return { left, label, note, perDay };
 }
 function describeRun(chs) {
@@ -4010,7 +4023,7 @@ function openSetup(at = 0) {
   if (!$("#setup").open) $("#setup").showModal();
 }
 function closeSetup(finished) {
-  if (finished) setupSet({ done: true }); else setupSet({ skipped: true });
+  if (finished) setupSet({ done: true, look: true }); else setupSet({ skipped: true });
   $("#setup").close();
   renderSetupCard();
   showView("home");
@@ -4027,7 +4040,7 @@ function renderSetup() {
   const body = $("#setupBody");
   const chips = (list, cur, attr) => `<div class="qm-chips">${list.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
   if (step.id === "welcome") {
-    body.innerHTML = `${seaScene(store.get("style"))}<h2 class="setup-h">Welcome to your Bible study</h2>
+    body.innerHTML = `${seaScene(shownLook())}<h2 class="setup-h">Welcome to your Bible study</h2>
       <p class="muted">A few quick steps make the app yours. This only happens the first time. You can change any of it later in Settings.</p>
       <label class="field">What should the app call you?<input id="setupName" type="text" autocomplete="given-name" value="${esc(store.get("name"))}" placeholder="Your first name"></label>
       <div class="setup-buddy"><span class="buddy buddy-inline" aria-hidden="true">${BUDDY_SVG}</span>
@@ -4040,7 +4053,7 @@ function renderSetup() {
     wireBirthday("setupBday", () => { $("#userBirthday").innerHTML = birthdayPicker("setBday"); wireBirthday("setBday"); });
   } else if (step.id === "look") {
     body.innerHTML = `<h2 class="setup-h">How should it look?</h2>
-      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? `Nativity is on for Christmas week. After that, yours changes to ${esc(LOOKS[0][1])}. Pick another now if you like, and it stays.` : store.get("lookPicked") ? "Your pick is saved." : `${esc(LOOKS[0][1])} is chosen for you. Pick another if you like.`} You can change it any time in Settings, under Bible Appearance.</p>
+      <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? `Nativity is on for Christmas week. After that, yours changes to ${esc(LOOKS[0][1])}. Pick another now if you like, and it stays.` : store.get("lookPicked") ? "Your pick is saved." : `${esc(LOOKS[0][1])} is chosen for you. Pick another if you like.`} You can change it any time in Settings, under Appearance.</p>
       <h3 class="look-group">Look</h3>
       <p class="look-count"><strong>Tap the look you like.</strong> There are ${LOOKS.length}, in ${LOOK_GROUPS.length} groups:</p>
       <div class="look-jump">${LOOK_GROUPS.map(([g, list]) => `<button data-look-jump="${g}">${g} <small>${list.length}</small></button>`).join("")}</div>
@@ -4164,7 +4177,7 @@ const LOOKS = [
   ["nativity", "Nativity", "Navy night sky, desert browns and a star over Bethlehem. Good all year.", ["#1c2742", "#d8a94e", "#5b4636"]],
   ["easter", "Easter", "Sunrise colors, lilies and the empty tomb. Birds fly at sunrise in Lively pictures.", ["#5e5578", "#f3d9b9", "#8a9a6e"]],
   ["fall", "Thanksgiving", "The Lord's Supper in the upper room, with harvest wheat and prayers of thanks. Oil lamps flicker and birds fly past the windows in Lively pictures.", ["#6e3b22", "#d9a441", "#f4ecdc"]],
-  ["christmas", "Christmas", "A big nativity in red, green and gold, under the star.", ["#1f3a2e", "#8c2a2a", "#d4b062"]],
+  ["christmas", "Christmas", "A big nativity in red, green and gold, under the star.", ["#1f3a2e", "#7a3636", "#d4b062"]],
   ["masculine", "Animated: Fishing Boat", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
   ["animated", "Animated: For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
@@ -4290,7 +4303,7 @@ function renderPassageArt(book, chapter) {
 }
 
 /* ---------- Study notes: map, history, science, words, views, sources ---------- */
-let notesTab = "strongs";
+let notesTab = ""; // which part of Reference & Resources is open; "" is its list
 // Every name is shown twice when it changed: brown for its name in Bible times, blue for
 // today's. A key under the map says which is which.
 const shortNow = (t) => String(t || "").split(/[:(]/)[0].trim();
@@ -4662,7 +4675,7 @@ function renderBookIntro(book, chapter) {
   box.innerHTML = `<summary>${BOOK_ART[book] ? `<span class="bi-art" aria-hidden="true">${bookThumb(book)}</span>` : `<span class="bi-icon" aria-hidden="true">📜</span>`}<span><strong>Setting the stage: ${esc(name)}${ch ? ` ${chapter}` : ""}</strong><small>${esc(teaser)}</small></span></summary>
     <div class="bi-body">
       ${ch ? `<p class="bi-chapter"><strong>In chapter ${chapter}:</strong> ${esc(ch)}</p>` : ""}
-      ${b ? `<p class="bi-about">${esc(b.about)}</p>
+      ${b ? `${shortParas(b.about).map((x) => `<p class="bi-about">${esc(x)}</p>`).join("")}
       <dl class="bi-facts">${row("Written by", b.who)}${row("When", b.when)}${row("First readers", b.to)}${row("Setting", b.setting)}${row("Key verse", b.key)}</dl>
       ${b.views ? `<p class="bi-views"><strong>Where views differ:</strong> ${esc(b.views)}</p>` : ""}${audienceNoteHtml(book, true)}` : ""}
       ${b ? bookNumbersHtml(book) : ""}
@@ -4831,11 +4844,27 @@ function sheetShell(icon, title, about, body) {
   studySheet.querySelector(".ss-body").scrollTop = 0;
   return studySheet.querySelector(".ss-body");
 }
+// Study notes read in short paragraphs (only the Bible runs long): a long one is broken between
+// sentences, never after an initial or a shortened word such as "St." or "ch."
+function shortParas(text, most = 230) {
+  const out = [];
+  for (const para of String(text || "").split("\n\n")) {
+    let part = "";
+    for (const sentence of para.split(/(?<=(?<!\b(?:[A-Za-z]|St|Dr|Mr|Mrs|vs|cf|ca|ch|v|vv|No|Gen|Ex|Matt|Jr))[.?!]["”’)]*)\s+(?=["“‘(]?[A-Z])/)) {
+      if (part && part.length + sentence.length > most && sentence.length > 40) { out.push(part); part = sentence; }
+      else part = part ? `${part} ${sentence}` : sentence;
+    }
+    if (part) out.push(part);
+  }
+  return out;
+}
+// Where a note comes from, folded into one small line until someone wants it.
+const sourcesFold = (links) => `<details class="read-more"><summary>${links.length === 1 ? "Source" : `Sources (${links.length})`}</summary>${links.join("")}</details>`;
 const evTag = (k) => (k && EVIDENCE[k] ? `<span class="ev ev-${k}" title="${esc(EVIDENCE[k].tip)}">${esc(EVIDENCE[k].label)}</span>` : "");
 function noteItemsHtml(n, items) {
   const srcKeys = Object.keys(n.sources || {});
-  const more = (ids) => (ids?.length ? `<p class="read-more"><span>Sources:</span> ${ids.filter((k) => n.sources[k]).map((k) => `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(sourceText(n.sources[k]).split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""))} ↗</a>`).join(" · ")}</p>` : "");
-  return items.map((it) => `<div class="note-item"><div class="note-head">${it.ref ? `<span class="vref">${esc(it.ref)}</span>` : ""}<strong>${esc(it.head || "")}</strong>${evTag(it.ev)}</div>${String(it.text || "").split("\n\n").map((x) => `<p>${linkRefs(esc(x))}</p>`).join("")}${more(it.src)}</div>`).join("") + (srcKeys.length ? "" : "");
+  const more = (ids) => (ids?.some((k) => n.sources[k]) ? sourcesFold(ids.filter((k) => n.sources[k]).map((k) => `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(sourceText(n.sources[k]).split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""))} ↗</a>`)) : "");
+  return items.map((it) => `<div class="note-item"><div class="note-head">${it.ref ? `<span class="vref">${esc(it.ref)}</span>` : ""}<strong>${esc(it.head || "")}</strong>${evTag(it.ev)}</div>${shortParas(it.text).map((x) => `<p>${linkRefs(esc(x))}</p>`).join("")}${more(it.src)}</div>`).join("") + (srcKeys.length ? "" : "");
 }
 function goDeeper(n, skip, sheets = []) {
   const SHEET_LINKS = { history: ["🏛️", "More detail: Background"], where: ["🧭", "Maps: When and where"] };
@@ -4853,33 +4882,33 @@ function wireDeeper(body) {
     notesTab = b.dataset.deeper; renderNotes(book, chapter);
     $("#studyNotes")?.scrollIntoView({ block: "start", behavior: "smooth" });
   }));
-  body.querySelectorAll(".ref-link[data-peek]").forEach((b) => b.addEventListener("click", () => { const [bk, c, v, end] = b.dataset.peek.split("."); showXref({ book: bk, chapter: Number(c), verse: Number(v) || 1, endC: Number(c), endV: Number(end) || Number(v) || 1, name: b.textContent.replace(/^📖\s*/, "") }, () => openStudySheet(studySheet.dataset.kind)); }));
 }
-function openStudySheet(kind) {
-  const { book, chapter } = store.get("last");
-  const [icon, title, about] = SHEETS[kind];
-  const n = notesFor(book, chapter), intro = INTROS[book];
-  studySheet.dataset.kind = kind;
-  sheetBack = null;
+function wirePeeks(body, again) {
+  body.querySelectorAll(".ref-link[data-peek]").forEach((b) => b.addEventListener("click", () => { const [bk, c, v, end] = b.dataset.peek.split("."); showXref({ book: bk, chapter: Number(c), verse: Number(v) || 1, endC: Number(c), endV: Number(end) || Number(v) || 1, name: b.textContent.replace(/^📖\s*/, "") }, again); }));
+}
+// The four studies themselves, shown in the window above and in Reference & Resources.
+function studyPart(kind, book, chapter) {
+  const n = notesFor(book, chapter);
   if (kind === "stage") {
     renderBookIntro(book, chapter);
-    const src = $("#bookIntro .bi-body");
-    const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about, src ? src.innerHTML : `<p>There's no introduction for ${esc(BOOK_BY_ID[book].name)} yet.</p>`);
-    body.querySelectorAll("[data-bi-ch]").forEach((x) => x.addEventListener("click", () => { studySheet.close(); goPassage(book, Number(x.dataset.biCh)); }));
-    body.insertAdjacentHTML("beforeend", goDeeper(n, "", ["history", "where"]));
-    wireDeeper(body);
-  } else if (kind === "history") {
-    const sec = n?.sections.find((x) => x.id === "history");
+    return $("#bookIntro .bi-body")?.innerHTML || `<p>There's no introduction for ${esc(BOOK_BY_ID[book].name)} yet.</p>`;
+  }
+  if (kind === "history") {
+    const sec = n?.sections.find((x) => x.id === "history"), intro = INTROS[book], era = eraFor(book, chapter);
     const lead = intro?.setting ? `<p class="ss-lead"><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(intro.setting)}</p>` : "";
-    const era = eraFor(book, chapter);
-    const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about,
-      `${lead}${sec ? noteItemsHtml(n, sec.items) : `<p class="ss-lead"><strong>The world around it.</strong> ${esc(era.world)}</p>`}${goDeeper(n, "", ["where"])}`);
-    wireDeeper(body);
-  } else if (kind === "xref") {
-    const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about, `${n?.crossRefs?.length ? `<h3 class="ss-h">Key passages for this chapter</h3><div class="xrefs">${n.crossRefs.map(([k, ref, why]) => `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`).join("")}</div>` : ""}
+    return `${lead}${sec ? noteItemsHtml(n, sec.items) : `<p class="ss-lead"><strong>The world around it.</strong> ${esc(era.world)}</p>`}`;
+  }
+  if (kind === "xref") return `${n?.crossRefs?.length ? `<h3 class="ss-h">Key passages for this chapter</h3><div class="xrefs">${n.crossRefs.map(([k, ref, why]) => `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`).join("")}</div>` : ""}
       <h3 class="ss-h">Verse by verse</h3><div id="ssXverse"><p class="muted small-print">Loading…</p></div>
-      <p class="muted small-print">Verse cross-references are from OpenBible.info (CC BY), ranked by how many readers found them helpful.</p>`);
-    const again = () => openStudySheet("xref");
+      <p class="muted small-print">Verse cross-references are from OpenBible.info (CC BY), ranked by how many readers found them helpful.</p>`;
+  return `${n?.map ? `<h3 class="ss-h">🗺️ Map: then and now</h3><div class="map-scroll">${mapSvg(n.map)}</div><p class="map-note" id="ssMapNote">Tap a place on the map to read about it.</p><p class="muted small-print">${esc(n.map.caption)} Brown names are what places were called in Bible times; blue names are what they're called today. Simplified from standard Bible atlases.</p>` : ""}${whereHtml(book, chapter)}`;
+}
+// again: what "‹ Back" on a cross-reference returns to. leave: puts this panel or window away.
+function wireStudyPart(kind, body, book, chapter, again, leave) {
+  wirePeeks(body, again);
+  if (kind === "stage") {
+    body.querySelectorAll("[data-bi-ch]").forEach((x) => x.addEventListener("click", () => { leave(); goPassage(book, Number(x.dataset.biCh)); }));
+  } else if (kind === "xref") {
     body.querySelectorAll("[data-xk]").forEach((b) => b.addEventListener("click", () => { const r = keyRef(b.dataset.xk); showXref({ book: r.book, chapter: r.chapter, verse: r.verse || 1, endC: r.chapter, endV: r.end || (r.verse ? r.verse : 3), name: b.dataset.xname }, again); }));
     loadXref(book, chapter).then((x) => {
       const box = body.querySelector("#ssXverse");
@@ -4890,7 +4919,7 @@ function openStudySheet(kind) {
       box.querySelectorAll("[data-xs]").forEach((b) => b.addEventListener("click", () => showXref(parseXref(b.dataset.xs), again)));
     });
   } else if (kind === "where") {
-    const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about, `${n?.map ? `<h3 class="ss-h">🗺️ Map: then and now</h3><div class="map-scroll">${mapSvg(n.map)}</div><p class="map-note" id="ssMapNote">Tap a place on the map to read about it.</p><p class="muted small-print">${esc(n.map.caption)} Brown names are what places were called in Bible times; blue names are what they're called today. Simplified from standard Bible atlases.</p>` : ""}${whereHtml(book, chapter)}`);
+    const n = notesFor(book, chapter);
     if (n?.map) body.querySelectorAll("[data-place]").forEach((g) => {
       const show = () => { const p = n.map.places[Number(g.dataset.place)]; body.querySelectorAll(".map-place").forEach((y) => y.classList.toggle("is-on", y === g)); body.querySelector("#ssMapNote").innerHTML = `<strong class="nm-then">${esc(p.then)}</strong>${p.now !== p.then ? ` <span class="nm-now">· today: ${esc(p.now)}</span>` : ""}<br>${esc(p.note)}`; };
       g.addEventListener("click", show);
@@ -4898,6 +4927,16 @@ function openStudySheet(kind) {
     });
     fillWhere(body, book, chapter);
   }
+}
+function openStudySheet(kind) {
+  const { book, chapter } = store.get("last");
+  const [icon, title, about] = SHEETS[kind];
+  studySheet.dataset.kind = kind;
+  sheetBack = null;
+  const next = { stage: ["history", "where"], history: ["where"] }[kind];
+  const body = sheetShell(icon, `${title}: ${refName({ book, chapter })}`, about, studyPart(kind, book, chapter) + (next ? goDeeper(notesFor(book, chapter), "", next) : ""));
+  wireStudyPart(kind, body, book, chapter, () => openStudySheet(kind), () => studySheet.close());
+  if (next) wireDeeper(body);
   if (["history", "where"].includes(kind)) buddyNerd();
   if (!studySheet.open) studySheet.showModal();
 }
@@ -4927,7 +4966,7 @@ function syncListenFold() {
   $("#listenMore")?.setAttribute("aria-expanded", String(open));
   if ($("#listenMore")) $("#listenMore").innerHTML = open ? `Fewer <span aria-hidden="true">▴</span>` : `More <span aria-hidden="true">▾</span><span class="sr-only"> read-aloud choices: volume, speed, sleep timer, repeat, read to me</span>`;
 }
-// A− and A+: the size of the Bible words, the same setting as in Settings, under Reading.
+// A− and A+: the size of the Bible words, the same setting as in Settings, under Appearance.
 function stepText(by) {
   const n = Math.max(15, Math.min(36, store.get("textSize") + by));
   keepingVerse(() => { store.set("textSize", n); applyAppearance(); });
@@ -5120,12 +5159,12 @@ function wireOpenIn(el) {
   });
 }
 
-// The Reference section: square tiles to pick from (no skinny tabs),
-// and the one picked opens underneath. "My notes" brings this chapter's journal in here too.
+// The Reference section: a list of buttons, and the one tapped opens in its place, with
+// "‹ All resources" to go back. "My notes" brings this chapter's journal in here too.
 const REF_TILES = {
-  verses: ["📖", "Verse by verse"], strongs: ["א", "Strong's concordance"], map: ["🗺️", "Map"],
-  history: ["🏛️", "Background"], geography: ["⛰️", "Geography"], words: ["✍️", "Key words"],
-  views: ["🎓", "Scholars and views"], xref: ["🔗", "Cross-references"], where: ["🧭", "When and where"], search: ["🔍", "Find a verse"],
+  verses: ["📖", "Verse by verse"], strongs: ["א", "Strong's concordance"],
+  stage: ["📜", "Setting the stage"], history: ["🏛️", "Background and history"], geography: ["⛰️", "Geography"], words: ["✍️", "Key words"],
+  views: ["🎓", "Scholars and views"], xref: ["🔗", "Cross-references"], where: ["🗺️", "Maps: When and where"], search: ["🔍", "Find a verse"],
   sources: ["📚", "Sources"], mine: ["📝", "My notes"],
 };
 // Reference & Resources is a pull-out panel, never under the Bible text. Beside the text (wide
@@ -5140,17 +5179,15 @@ refDrawer.setAttribute("aria-label", "Reference and Resources");
 const refEdge = pullTab("refEdge", "", () => !refDrawer.hidden, (out) => setRefDrawer(out));
 const refScrim = Object.assign(document.createElement("div"), { className: "margin-scrim ref-scrim", hidden: true });
 refScrim.addEventListener("click", () => setRefDrawer(false));
-// Its own title and Close button, always at the top of the panel however far down someone reads.
-refDrawer.innerHTML = `<div class="ref-top"><strong>Reference &amp; Resources</strong><button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
-refDrawer.querySelector("#refClose").addEventListener("click", () => setRefDrawer(false));
 document.body.append(refScrim, refDrawer);
 pullTabs.prepend(refEdge);
 refDrawer.append($("#studyNotes"));
 nameTab(refEdge, false, "Reference & Resources");
-let drawerFrom = 0;
+let drawerFrom = 0, refAt = ""; // the chapter it was put away on
 function setRefDrawer(out) {
   if (out !== refDrawer.hidden) return;
   if (out) {
+    if (checkRefSide()) { foldRef(false); return; }
     if (!$("#margin").hidden) {
       keepingVerse(() => setMargin(false));
       // iPad sideways: putting the book list away makes room for it beside the text.
@@ -5159,6 +5196,10 @@ function setRefDrawer(out) {
     setBarsAway(false);
     drawerFrom = window.scrollY;
   }
+  // Back on the same chapter it opens where they were in it; on another chapter, at its list.
+  const { book, chapter } = store.get("last"), here = `${book}.${chapter}`;
+  if (!out) refAt = here;
+  else if (refAt !== here && notesTab) { notesTab = ""; renderNotes(book, chapter); }
   refDrawer.hidden = refScrim.hidden = !out;
   document.body.classList.toggle("ref-drawer-out", out);
   nameTab(refEdge, out, "Reference & Resources");
@@ -5200,12 +5241,19 @@ function myNotesCount(book, chapter) {
   const old = store.journalEntry(book, chapter);
   return store.allEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length + (old && JOURNAL_BOXES.some((b) => (old[b.field] || "").trim()) ? 1 : 0);
 }
-function refTilesHtml(tiles, subs = {}) {
-  return `<div class="ref-tiles" role="tablist" aria-label="Reference and Resources">${tiles.map((id) => `<button class="ref-tile" role="tab" data-tab="${id}" aria-selected="${id === notesTab}">
-    <span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</button>`).join("")}</div>`;
+// The list: the story behind the chapter first, in three wide buttons, then everything else.
+const REF_MAIN = ["history", "where", "stage"];
+const REF_GROUPS = [["Study the verses", ["verses", "views", "xref", "words", "strongs", "geography"]], ["Notes and tools", ["mine", "search", "sources"]]];
+// Each part's color, from the look's four study colors: the same on its button and on its page.
+const REF_TONE = { history: 1, where: 2, stage: 3, ...Object.fromEntries(REF_GROUPS[0][1].map((id) => [id, 4])) };
+function refListHtml(has, subs) {
+  const tile = (id, main) => `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
+  return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
+${REF_GROUPS.map(([name, ids], i) => `<h3 class="ref-group">${name}</h3><div class="ref-more">${ids.filter(has).map((id) => tile(id)).join("")}${i ? `<button type="button" class="ref-tile" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div>`).join("")}</nav>`;
 }
+// Always at the top of the panel, however far down someone reads: the way back to the list, and Close.
 function refHead(book, chapter) {
-  return `<div class="ref-head"><span class="ref-icon" aria-hidden="true">📚</span><div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}. Tap a square to open it.</p></div><button type="button" class="small ref-print" data-print-notes>🖨 Print</button></div>`;
+  return `<div class="ref-head">${notesTab ? `<button type="button" class="quiet-link ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
 }
 function wireRef(el, book, chapter) {
   syncRefFold();
@@ -5213,14 +5261,18 @@ function wireRef(el, book, chapter) {
   el.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
     notesTab = b.dataset.tab;
     if (["strongs", "words", "views", "sources", "history", "where"].includes(notesTab)) buddyNerd();
+    const from = b.closest(".ref-head") && el.dataset.at;
     renderNotes(book, chapter);
-    $("#refPanel")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    (refDrawer.contains(el) ? refDrawer : el).scrollTop = 0;
+    // Keyboards and screen readers carry on from here: the way back, or the button they came from.
+    el.querySelector(from ? `.ref-tile[data-tab="${from}"]` : ".ref-all")?.focus({ preventScroll: true });
   }));
+  el.querySelector("#refClose").addEventListener("click", () => { if (refDrawer.contains(el)) setRefDrawer(false); else foldRef(true); });
+  if (SHEETS[notesTab]) wireStudyPart(notesTab, el, book, chapter, () => studySheet.close(), () => setRefDrawer(false));
   el.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { const r = keyRef(b.dataset.go); openPassageTab(r.book, r.chapter, r.verse || 0); }));
   wireWordSearch(el);
   wireOpenIn(el);
   fillStrongs(el, book, chapter);
-  fillWhere(el, book, chapter);
   const slot = el.querySelector("#refJournalSlot");
   if (slot) {
     const ji = $("#journalInner"), jb = $("#journalBox");
@@ -5235,59 +5287,50 @@ function renderNotes(book, chapter) {
   journalHome();
   const n = notesFor(book, chapter);
   const mineN = myNotesCount(book, chapter);
-  const mineSub = mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "Write one";
   el.className = "notes-card ref-section";
-  if (!n) {
-    const tiles = ["strongs", "search", "mine"];
-    if (!tiles.includes(notesTab)) notesTab = "strongs";
-    el.innerHTML = `${refHead(book, chapter)}${refTilesHtml(tiles, { mine: mineSub, where: "Time, places, tribes" })}
-      <div class="notes-panel" id="refPanel"><p class="notes-about">${esc(ABOUT[notesTab])}</p>${notesTab === "strongs" ? `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>` : notesTab === "mine" ? mineHtml(book, chapter) : notesTab === "where" ? whereHtml(book, chapter) : wordSearchHtml()}</div>
+  const sec = (id) => n?.sections.find((x) => x.id === id);
+  const secFor = (id) => id === "words" ? n?.sections.find((x) => x.lang) : sec(id);
+  const has = (id) => SHEETS[id] || ["strongs", "search", "mine"].includes(id) || Boolean(id === "sources" ? n : secFor(id));
+  if (notesTab && !has(notesTab)) notesTab = "";
+  el.dataset.at = notesTab;
+  if (!notesTab) {
+    const era = eraFor(book, chapter), past = sec("history")?.items || [];
+    const subs = { history: past.length ? `${past[0].head}${past.length > 1 ? `, and ${past.length - 1} more` : ""}` : "What was going on at the time", where: [era.title, era.dates].filter(Boolean).join(" · "), stage: "Who wrote it, when and for whom", mine: mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "" };
+    el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${n ? "" : `
       <p class="muted small-print" style="margin-top:14px">Full study notes (verse by verse, background, maps, key words, scholars' views and sources) are written for these chapters so far, with more on the way:</p>
-      <div class="row">${sampleChapters().map((k) => { const r = keyRef(k); return `<button class="small" data-go="${k}">${esc(r.name)}</button>`; }).join("")}</div>
+      <div class="row">${sampleChapters().map((k) => { const r = keyRef(k); return `<button class="small" data-go="${k}">${esc(r.name)}</button>`; }).join("")}</div>`}
       ${openInHtml(book, chapter)}`;
     wireRef(el, book, chapter);
     return;
   }
+  const panel = (about, body) => `${refHead(book, chapter)}
+    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>`;
+  // These are the same for every chapter, with or without full study notes.
+  const plain = SHEETS[notesTab] ? () => studyPart(notesTab, book, chapter)
+    : { strongs: () => `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`, mine: () => mineHtml(book, chapter), search: wordSearchHtml }[notesTab];
+  if (plain) {
+    el.innerHTML = panel(SHEETS[notesTab]?.[2] || ABOUT[notesTab], plain());
+    wireRef(el, book, chapter);
+    return;
+  }
   const srcKeys = Object.keys(n.sources);
-  const about = (id) => ABOUT[id] ? `<p class="notes-about">${esc(ABOUT[id])}</p>` : "";
   const cite = (ids) => ids?.length ? ` <button class="cite" data-cite="${ids[0]}">[${ids.map((k) => srcKeys.indexOf(k) + 1).join(", ")}]</button>` : "";
   // "Read more" links straight to each source (its own page, or a library search).
-  const readMore = (ids) => ids?.length ? `<p class="read-more"><span>Read more:</span> ${ids.map((k) => { const t = sourceText(n.sources[k]); const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""); return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`; }).join(" · ")}</p>` : "";
-  const paras = (t) => String(t).split("\n\n").map((x) => `<p>${esc(x)}</p>`);
+  const readMore = (ids) => ids?.length ? sourcesFold(ids.map((k) => { const t = sourceText(n.sources[k]); const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""); return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`; })) : "";
+  const paras = (t) => shortParas(t).map((x) => `<p>${esc(x)}</p>`);
   const ev = (k) => k ? `<span class="ev ev-${k}" title="${esc(EVIDENCE[k].tip)}">${esc(EVIDENCE[k].label)}</span>` : "";
-  const sec = (id) => n.sections.find((x) => x.id === id);
-  // Background, Cross-references, When and where (with the map) are the buttons above the passage.
-  const tiles = [...(sec("verses") ? ["verses"] : []), "strongs", ...n.sections.filter((x) => x.id !== "verses" && x.id !== "history").map((x) => x.lang ? "words" : x.id).filter((id) => REF_TILES[id]), "search", "sources", "mine"];
-  const secFor = (id) => id === "words" ? n.sections.find((x) => x.lang) : sec(id);
-  const subs = { mine: mineSub, where: "Time, places, tribes", sources: `${srcKeys.length} sources` };
-  for (const id of tiles) { const x = secFor(id); if (x) { const c = id === "views" ? x.items.filter((it) => it.who !== "Common ground" && !it.extra).length : x.items.length; subs[id] = `${c} ${id !== "views" ? "note" : x.foot ? "question" : "view"}${c === 1 ? "" : "s"}`; } }
-  if (n.map) subs.map = `${n.map.places.length} places`;
-  if (n.crossRefs) subs.xref = `${n.crossRefs.length} passages`;
-  if (!tiles.includes(notesTab)) notesTab = tiles[0];
   let body = "";
-  if (notesTab === "strongs") {
-    body = `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`;
-  } else if (notesTab === "mine") {
-    body = mineHtml(book, chapter);
-  } else if (notesTab === "map") {
-    body = `<div class="map-scroll">${mapSvg(n.map)}</div><p class="map-swipe muted small-print">Swipe sideways to see the whole map.</p><p class="map-note" id="mapNote">Tap a place on the map to read about it.</p><p class="muted small-print">${esc(n.map.caption)} Simplified from standard Bible atlases; not drawn to survey scale.</p>`;
-  } else if (notesTab === "where") {
-    body = whereHtml(book, chapter);
-  } else if (notesTab === "xref") {
-    body = `<div class="xrefs">${n.crossRefs.map(([k, ref, why]) => `<button class="xref" data-go="${k}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`).join("")}</div>`;
-  } else if (notesTab === "search") {
-    body = wordSearchHtml();
-  } else if (notesTab === "sources") {
+  if (notesTab === "sources") {
     body = `<ol class="sources">${srcKeys.map((k) => `<li id="src-${k}">${esc(sourceText(n.sources[k]))} <a class="src-link" href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">Look it up ↗</a></li>`).join("")}</ol>
       <div class="ev-key">${Object.keys(EVIDENCE).map((k) => `<p>${ev(k)} ${esc(EVIDENCE[k].tip)}</p>`).join("")}</div>`;
   } else {
     const s2 = secFor(notesTab);
     const itemHtml = (it) => it.ref
-      ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${it.html ? `<div class="full-note">${it.html}</div>` : `<p>${esc(it.text)}${cite(it.src)}</p>`}</div>`
+      ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${it.html ? `<div class="full-note">${it.html}</div>` : `${paras(it.text).join("").replace(/<\/p>$/, "")}${cite(it.src)}</p>`}</div>`
       : it.word
       ? `<div class="note-item word-item"><div class="word-line"><span class="orig" lang="${s2.lang === "Hebrew" ? "he" : "el"}" dir="${s2.lang === "Hebrew" ? "rtl" : "ltr"}">${esc(it.word)}</span><span class="say">${esc(it.say)}</span><span class="means">“${esc(it.means)}”</span>${ev(it.ev)}</div>
         ${it.strongs ? `<p class="strongs"><span class="strongs-num">Strong's ${esc(it.strongs)}</span>${it.count ? ` Used ${esc(it.count)} in the ${s2.lang === "Hebrew" ? "Hebrew Old Testament" : "Greek New Testament"}.` : ""}</p>` : ""}
-        <p>${esc(it.text)}${cite(it.src)}</p></div>`
+        ${paras(it.text).join("").replace(/<\/p>$/, "")}${cite(it.src)}</p></div>`
       : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
     // Christian views come first. Readings from other faiths (other: true) sit in their own part below.
     const list = (items) => items.map(itemHtml).join(""), other = s2.items.filter((it) => it.other);
@@ -5295,21 +5338,10 @@ function renderNotes(book, chapter) {
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang) body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
   }
-  el.innerHTML = `${refHead(book, chapter)}<p class="notes-intro">${esc(n.intro)}</p>
-    ${refTilesHtml(tiles, subs)}
-    <div class="notes-panel" id="refPanel"><h3 class="ref-panel-title"><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> ${esc(REF_TILES[notesTab][1])}</h3>${notesTab === "verses" && sec("verses").foot ? `<p class="notes-about">A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches.</p>` : about(notesTab)}${body}</div>${openInHtml(book, chapter)}`;
+  el.innerHTML = panel(notesTab === "verses" && sec("verses").foot ? "A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches." : ABOUT[notesTab], body);
   el.querySelectorAll("[data-verse]").forEach((b) => b.addEventListener("click", () => { const v = parseInt(String(b.dataset.verse).split(":")[1], 10); if (v) goToVerse(v); }));
   wireRef(el, book, chapter);
   el.querySelectorAll("[data-cite]").forEach((b) => b.addEventListener("click", () => { notesTab = "sources"; renderNotes(book, chapter); $(`#src-${b.dataset.cite}`)?.classList.add("hi"); }));
-  if (notesTab === "map") el.querySelectorAll("[data-place]").forEach((g) => {
-    const show = () => {
-      const p = n.map.places[Number(g.dataset.place)];
-      el.querySelectorAll(".map-place").forEach((x) => x.classList.toggle("is-on", x === g));
-      $("#mapNote").innerHTML = `<strong class="nm-then">${esc(p.then)}</strong>${p.now !== p.then ? ` <span class="nm-now">· today: ${esc(p.now)}</span>` : ""}<br>${esc(p.note)}`;
-    };
-    g.addEventListener("click", show);
-    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
-  });
 }
 
 /* ---------- Find a verse: by what it's about, by the words, or by asking the helper ---------- */
@@ -5402,21 +5434,18 @@ function pathCardsHtml() {
     const p = PATH_BY_ID[id];
     const done = store.pathReadCount(id), total = pathChapters(id).length;
     const isActive = id === active;
-    const label = featured ? (done ? "Keep reading" : "Start reading") : isActive ? "Continue" : done ? "Pick up again" : "Start this path";
+    const label = featured ? (done ? "Keep reading" : "Start reading") : isActive ? "Continue" : done ? "Pick up again" : "Start this study";
     return `<div class="path-card${isActive ? " is-active" : ""}${featured ? " my-bible" : ""}" data-study="${id}">
-      <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><h3>${esc(p.name)}</h3>${featured ? "" : `<span class="pc-kind">Self-guided study</span>`}${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
+      <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><h3>${esc(p.name)}</h3>${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
       <p>${esc(p.blurb)}</p>
-      <div class="bar"><span style="width:${(done / total) * 100}%"></span></div>
-      <span class="pc-meta">${done} of ${total} chapters · ${p.stages.length} sections</span>
+      ${done ? `<div class="bar"><span style="width:${(done / total) * 100}%"></span></div><span class="pc-meta">${done} of ${total.toLocaleString("en-US")} chapters read</span>` : ""}
       <div class="pc-actions"><button class="small" data-start="${id}"${featured ? ` data-read-now="1"` : ""}>${label}</button>${isActive ? `<button class="quiet-link" data-stages="${id}">See ${featured ? "sections" : "stages"}</button>` : ""}</div>
     </div>`;
   };
   // Traditional Study first, then the three self-guided studies, as four equal boxes. Every one has the same study
   // section, questions, journal and read-aloud under each chapter.
   const [mine, ...studies] = PATH_ORDER;
-  return `<section class="studies-box" aria-label="Studies"><div class="sb-head"><span class="sb-icon" aria-hidden="true">📚</span><div><h2 class="home-h">Studies</h2>
-    <p class="home-sub small">Four ways through the whole Bible. The study notes, Bible helper, journal and read-aloud are with you in every one.</p></div></div>
-    <div class="path-cards four">${card(mine, true)}${studies.map((id) => card(id)).join("")}</div></section>`;
+  return `<div class="path-cards four">${card(mine, true)}${studies.map((id) => card(id)).join("")}</div>`;
 }
 function wirePathCards(root) {
   root.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => {
@@ -6385,7 +6414,7 @@ openChapter(start.book, start.chapter);
 
 updateMascot();
 setMargin(store.get("margin") && window.innerWidth >= 1000);
-showView("home"); // the app always opens on Home, where the study paths are
+showView("home"); // the app always opens on Home
 // The first time someone signs in goes straight into setup, once. After that the app never jumps
 // into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
 if (setupState() === "new" || (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)) { openSetup(0); merryChristmas(); } else if (setupState() === "done") maybeStartTour();
@@ -6518,35 +6547,39 @@ $("#printGuide").addEventListener("click", () => printPages(guideHtml(esc), "gui
 $("#newsList").innerHTML = recentNews().length ? "" : `<p class="muted small-print">No updates in the last 30 days.</p>`;
 $("#newsList").innerHTML += recentNews().map((n) => `<details class="guide-topic"><summary><span aria-hidden="true">✨</span> ${esc(n.title)} <small class="muted">(${esc(new Date(`${n.id}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }))})</small></summary><ul>${n.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`).join("");
 // Settings stays short: each group folds into one row with a line saying what's inside, and
-// only one group is open at a time. Help and guide (with the user guide) starts open.
+// only one group is open at a time. All start folded, so every one can be seen at a glance.
+// Each has an icon and one of the look's four study colors.
 const SET_HINTS = {
-  "sg-help": "User guide, what's new, the tour",
-  "sg-you": "Your name, account, Bible version, journal passcode",
-  "sg-buddy": "Your study buddy, colors and pictures",
-  "sg-reading": "Text size, light or dark, read aloud, study helps, Bible keys",
-  "sg-device": "Home screen, backup",
-  "sg-about": "About this app, family organizer tools",
+  "sg-look": ["🎨", "Looks, text size, light or dark"],
+  "sg-reading": ["📖", "Read aloud, study helps"],
+  "sg-you": ["👤", "Password, Bible version"],
+  "sg-buddy": ["🙂", "His name and answers"],
+  "sg-help": ["⭐", "Guides, the tour, what's new"],
+  "sg-device": ["📱", "Home screen, backup"],
+  "sg-about": ["ℹ️", "About, family organizer"],
 };
-document.querySelectorAll("#view-settings h2.settings-group").forEach((h) => {
+function foldOthers(box) { document.querySelectorAll("#view-settings details.set-group[open]").forEach((d) => { if (d !== box) d.open = false; }); }
+document.querySelectorAll("#view-settings h2.settings-group").forEach((h, i) => {
   const items = [];
   for (let n = h.nextElementSibling; n && !n.matches("h2.settings-group"); n = n.nextElementSibling) items.push(n);
-  const box = Object.assign(document.createElement("details"), { className: "set-group", open: h.id === "sg-help" });
+  const box = Object.assign(document.createElement("details"), { className: "set-group" });
   box.dataset.group = h.id;
+  box.dataset.tone = (i % 4) + 1;
   const sum = document.createElement("summary");
   h.before(box);
-  sum.append(h);
-  sum.insertAdjacentHTML("beforeend", `<small>${esc(SET_HINTS[h.id] || "")}</small>`);
+  sum.innerHTML = `<span class="sg-icon" aria-hidden="true">${SET_HINTS[h.id][0]}</span><span class="sg-words"><small>${esc(SET_HINTS[h.id][1])}</small></span>`;
+  sum.lastElementChild.prepend(h);
   box.append(sum, ...items);
   // A Done button at the end of each group, so changes feel finished (they are kept as they're made).
   box.insertAdjacentHTML("beforeend", `<div class="set-done"><button type="button" class="big-btn set-done-btn">✓ Done</button><small>Changes are saved the moment you make them.</small></div>`);
   box.querySelector(".set-done-btn").addEventListener("click", () => { box.open = false; savedNote("All changes saved ✓"); sum.scrollIntoView({ block: "nearest" }); sum.focus?.(); });
   box.addEventListener("toggle", () => {
     if (!box.open) return;
-    document.querySelectorAll("#view-settings details.set-group[open]").forEach((d) => { if (d !== box) d.open = false; });
+    foldOthers(box);
+    if (box.dataset.sought) { delete box.dataset.sought; return; } // a link is taking them to one spot in it
     if (box.getBoundingClientRect().top < 60) box.scrollIntoView({ block: "start" });
   });
 });
-document.querySelector("#view-settings .settings-jump")?.remove();
 // "Saved ✓": a short note each time a setting changes, so it feels done.
 function savedNote(text = "Saved ✓", ms = 1600) {
   let el = document.querySelector(".saved-note");
@@ -6558,15 +6591,15 @@ $("#view-settings").addEventListener("change", (e) => { if (e.target.matches("in
 // Opens whichever Settings group holds this spot (for links that take you to a setting).
 function revealSetting(el) {
   const d = el?.closest?.("details.set-group");
-  if (d && !d.open) d.open = true;
+  if (d && !d.open) { foldOthers(d); d.dataset.sought = "1"; d.open = true; }
   return el;
 }
 const HELP = {
   home: ["Home", ["Read the Bible opens the book tiles: tap a book, then a chapter.", "The verse of the day is new each day. Tap \"Choose what shows\" to add a psalm and proverb, a question or a prayer.", "Tap Read in the menu to go back to where you left off.", "Bible study in the menu has the four studies. Journal, Notes and Games are there too.", "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu."]],
-  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "The row under the header stays in view while you read: Jump, and your open passages. Your spot is saved whenever you go to another passage. Tap a name to go back to the same verse.", "Split screen opens on Verse by verse. Tap that name to read another open passage there instead, so you see both at once.", "Two tabs on the right edge pull out: Reference & Resources, and My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab again to put it away and have more room to read.", "Reference & Resources has Verse by verse, Strong's, Key words, Scholars and views, Sources, and your notes."]],
+  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "The row under the header stays in view while you read: Jump, and your open passages. Your spot is saved whenever you go to another passage. Tap a name to go back to the same verse.", "Split screen opens on Verse by verse. Tap that name to read another open passage there instead, so you see both at once.", "Two tabs on the right edge pull out: Reference & Resources, and My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab again to put it away and have more room to read.", "Reference & Resources starts with Background and history, the maps, and Setting the stage. Under them are Verse by verse, Scholars and views, Cross-references, Key words, Strong's, your notes, Find a verse, Sources and Print. ‹ All resources, at the top, always takes you back to the list."]],
   books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
   path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies at the top any time. Each one keeps its own place."]],
-  settings: ["Settings", ["The User guide at the top explains every part of the app, and can be printed.", "Settings is sorted into groups. Tap a group to open it; Help and guide is first.", "Account: change your password or sign out.", "Journal passcode: leave your journal open, or lock it with a passcode.", "Reading: bigger words, bigger buttons, high contrast, tap-a-word, and how the Bible helper answers.", "Look: change the colors and pictures."]],
+  settings: ["Settings", ["Settings is sorted into color buttons. Tap one to open it.", "Appearance: change the look, make the words or buttons bigger, and pick a light or dark screen.", "Reading and listening: read aloud, tap-a-word, and the Bible keys.", "You and your account: your Bible version, password and journal passcode.", "Study buddy: rename him, hide him, and choose how he answers.", "Help and guide: the user guide, which can be printed, and the tour."]],
 };
 const helpSheet = document.createElement("dialog");
 helpSheet.className = "welcome-back help-sheet"; helpSheet.setAttribute("aria-label", "Help");

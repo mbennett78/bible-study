@@ -42,7 +42,7 @@ export const GUIDE = [
     "He stays quiet until you tap him. If you'd like him to say hi, do tricks and celebrate holidays, turn that on in Settings.",
     "Teach him things, like \"My favorite verse is John 3:16\" or \"Remember that I love horses.\" Ask \"What do you remember about me?\" any time, or say \"forget that.\" Only you can see what you teach him.",
     "In scary stories (like the lions' den) he gets a little scared. Ask \"Are you okay?\" and he feels better. The more time you spend with him, the more story props he finds, like Zacchaeus' tree.",
-    "In the way? Drag him anywhere you like, and he stays there. In Settings, under Buddy and Bible Appearance, you can rename him or hide him.",
+    "In the way? Drag him anywhere you like, and he stays there. In Settings, under Study buddy, you can rename him or hide him.",
     "He tries hard to be accurate but can make mistakes. Check what he says against the Bible.",
   ] },
   { id: "journal", icon: "✍️", title: "Journal and notes", tips: [
@@ -78,7 +78,7 @@ export const GUIDE = [
     "The first time you tap a microphone button, your device asks to use the microphone. Tap Allow. It asks only once.",
     "Reading aloud and Buddy's voice need no permission. The app never asks for your location, contacts, camera or notifications.",
     "Settings opens with this guide at the top. Everything else sits in groups below it.",
-    "Bigger words, bigger buttons and high contrast are under Reading and listening in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look under Buddy and Bible Appearance: they come in groups, Animated (moving scenes), Classic, Portrait (still pictures) and Seasonal. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
+    "Bigger words, bigger buttons and high contrast are under Appearance in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look there too: they come in groups, Animated (moving scenes), Classic, Portrait (still pictures) and Seasonal. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
     "There is nothing to buy, ever. The app never sells anything.",
   ] },
 ];
@@ -110,14 +110,14 @@ export const QUICK_GUIDE = [
   ] },
   { icon: "🙂", title: "Your study buddy", tips: [
     "The little stick figure is your study buddy. Tap him to ask any Bible question in your own words.",
-    "He stays quiet until you tap him. You can rename or hide him in Settings, under Buddy and Bible Appearance.",
+    "He stays quiet until you tap him. You can rename or hide him in Settings, under Study buddy.",
   ] },
   { icon: "🎲", title: "Games", tips: [
     "Tap Games at the bottom for Bible Spin. Play alone, with family on one device, or against your buddy.",
     "Not sure how? Tap ❓ How to play on the Bible Spin screen.",
   ] },
   { icon: "⚙️", title: "Make it yours", tips: [
-    "Settings, Bible Appearance: pick a look (Animated, Classic, Portrait or Seasonal).",
+    "Settings, Appearance: pick a look (Animated, Classic, Portrait or Seasonal).",
     "Settings, Reading and listening: bigger words, bigger buttons and high contrast.",
   ] },
   { icon: "❓", title: "When you're stuck", tips: [

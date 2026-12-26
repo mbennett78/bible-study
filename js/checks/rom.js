@@ -140,7 +140,7 @@ export default {
   16: [
     "y-rom16",
     ["Who risked their lives for Paul?", "Prisca and Aquila", "Peter and John", "Ananias and Sapphira", "Mary and Martha", "3-4"],
-    ["Where did the church meet?", "In their house", "In the palace", "On a ship", "In the temple", "5"],
+    ["Where did a church in Rome meet?", "In the house of Prisca and Aquila", "In the palace", "On a ship", "In the temple", "5"],
     ["Who was the first convert to Christ from Asia?", "Epaenetus", "Timothy", "Gaius", "Erastus", "5"],
     ["Whom did Paul warn them to watch out for?", "People who cause divisions", "Travelers", "Tax collectors", "Tentmakers", "17"],
     ["Who wrote down this letter for Paul?", "Tertius", "Luke", "Silas", "Titus", "22"],

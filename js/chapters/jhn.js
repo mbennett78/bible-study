@@ -2,12 +2,18 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_john_19_39: { text: "Commentaries on John 19:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/john/19-39.htm" },
+  dict_burial: { text: "Bible dictionaries on \"Burial\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/burial.htm" },
+  dict_myrrh: { text: "Bible dictionaries on \"Myrrh\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/m/myrrh.htm" },
+  com_john_19_20: { text: "Commentaries on John 19:20, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/john/19-20.htm" },
   carsonJ: "D. A. Carson, The Gospel According to John, Pillar New Testament Commentary (Eerdmans, 1991).",
   keenerJ: "Craig S. Keener, The Gospel of John: A Commentary, 2 vols. (Hendrickson, 2003).",
   morrisJ: "Leon Morris, The Gospel According to John, rev. ed., New International Commentary on the New Testament (Eerdmans, 1995).",
   kostenberger: "Andreas J. Köstenberger, John, Baker Exegetical Commentary on the New Testament (Baker Academic, 2004).",
   metzger: "Bruce M. Metzger, A Textual Commentary on the Greek New Testament, 2nd ed. (Deutsche Bibelgesellschaft, 1994).",
   bauckham: "Richard Bauckham, Jesus and the Eyewitnesses, 2nd ed. (Eerdmans, 2017).",
+  josephus: "Josephus, The Jewish War 5.210 (about AD 75).",
+  roberts: "C. H. Roberts, An Unpublished Fragment of the Fourth Gospel in the John Rylands Library (Manchester University Press, 1935).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
 };
 
@@ -122,7 +128,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["10:28", "No one will snatch them out of My hand", "Jesus gives His sheep eternal life, and no one can snatch them from His hand, or from His Father's hand (10:29)."],
       ["10:30", "I and the Father are one", "The word one is neuter in Greek: one in nature, not one person. The listeners understood He was claiming to be God (10:33)."],
     ],
-    bg: [["Shepherd as the door", "Shepherds often penned sheep at night in a stone enclosure with one opening and slept across the gap, becoming the door themselves.", "good", ["keenerJ", "morrisJ"]]],
+    bg: [["Shepherd as the door", "Shepherds often penned sheep at night in a stone enclosure with one opening and slept across the gap, becoming the door themselves.", "good", ["keenerJ", "morrisJ"]], ["The Feast of Dedication", "This winter feast (10:22) is Hanukkah. It remembers how the Jewish people won back their temple from a cruel foreign king in 164 BC, cleaned it and gave it to God again. Jesus was there, walking in the temple, when He said that no one could snatch His sheep out of His hand.", "strong", ["carsonJ", "keenerJ"]]],
     refs: [["PSA.23", "Psalm 23", "The LORD is my shepherd"], ["EZK.34", "Ezekiel 34", "God the shepherd"], ["LUK.15", "Luke 15:3-7", "The lost sheep"], ["HEB.13", "Hebrews 13:20", "The great Shepherd"]],
   },
   12: {
@@ -163,6 +169,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["15:15", "I have called you friends", "A servant does not know his master's plans. Jesus calls His disciples friends because He has told them everything from the Father."],
       ["15:16", "You did not choose Me but I chose you", "The disciples did not pick Jesus as students picked a rabbi. He chose them, to go and bear fruit that lasts."],
     ],
+    bg: [["The golden vine at the temple", "Over the entrance of the temple in Jerusalem hung a great vine made of gold. Josephus says its clusters of grapes were as tall as a man. The vine was a picture of Israel (Psalm 80:8), so everyone listening would have known it when Jesus said, \"I am the true vine.\"", "strong", ["josephus", "carsonJ"]]],
     w: [["μένω", "menō", "G3306", "to remain, abide, stay", "A favorite word of John's, used eleven times in verses 4-10: staying close and living in Jesus' love.", ["bdag", "carsonJ"]]],
     refs: [["PSA.80", "Psalm 80:8-16", "Israel as God's vine"], ["ISA.5", "Isaiah 5:1-7", "The vineyard"], ["GAL.5", "Galatians 5:22-23", "Fruit of the Spirit"]],
   },
@@ -200,7 +207,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["18:36", "My kingdom is not of this world", "Jesus' kingdom does not come from this world or advance by armies. That is why His servants did not fight to free Him."],
       ["18:38", "What is truth?", "Pilate asks what truth is, then walks away without waiting for an answer. The Truth (14:6) was standing in front of him."],
     ],
-    bg: [["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]]],
+    bg: [["A scrap of John 18", "One of the oldest pieces of the New Testament ever found, and maybe the very oldest, is a scrap of John 18. It is about the size of a credit card, with parts of verses 31-33 on one side and 37-38 on the other: Jesus and Pilate talking about truth. It was copied in Egypt, most likely between AD 100 and 200, and it is kept in a library in Manchester, England.", "strong", ["roberts", "metzger"]], ["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]]],
     refs: [["MAT.26", "Matthew 26:47-75", "Arrest and denial"], ["JHN.21", "John 21:9-17", "Another charcoal fire, and restoration"], ["LUK.23", "Luke 23:1-25", "Before Pilate"]],
   },
   19: {
@@ -214,8 +221,8 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["19:41", "In the garden a new tomb", "Jesus was buried in a new tomb in a garden near the cross, where no one had ever been laid. Joseph and Nicodemus buried Him with honor."],
     ],
     bg: [
-      ["Buried like a king", "Nicodemus brought about a hundred pounds of myrrh and aloes (19:39), sweet-smelling spices that were folded in with the linen cloths. In our weight it was about 75 pounds, much more than people normally used. It was the kind of gift given at a king's burial (2 Chronicles 16:14).", "good", ["carsonJ", "kostenberger"]],
-      ["A sign in three languages", "Pilate's sign was in Hebrew (or Aramaic), Latin and Greek (19:20). Those were the language of the Jewish people, the language of Rome, and the language that people from many countries shared. Pilate didn't mean it kindly, but he told the whole world who Jesus is.", "strong", ["carsonJ", "keenerJ"]],
+      ["Buried like a king", "Nicodemus brought about a hundred pounds of myrrh and aloes (19:39), sweet-smelling spices that were folded in with the linen cloths. In our weight it was about 75 pounds, a huge amount. It reminds readers of the spices at King Asa's burial (2 Chronicles 16:14).", "good", ["com_john_19_39", "dict_burial", "dict_myrrh"]],
+      ["A sign in three languages", "Pilate's sign was in Hebrew (or Aramaic), Latin and Greek (19:20). Those were the language of the Jewish people, the language of Rome, and the language that people from many countries shared. Pilate didn't mean it kindly, but he told the whole world who Jesus is.", "strong", ["com_john_19_20"]],
     ],
     w: [["τετέλεσται", "tetelestai", "G5055", "it is finished, completed", "From a verb meaning to bring to its goal. The work He came to do was done.", ["bdag", "carsonJ"]]],
     refs: [["PSA.22", "Psalm 22:18", "They cast lots for my clothing"], ["EXO.12", "Exodus 12:46", "Not a bone broken"], ["ZEC.12", "Zechariah 12:10", "They will look on Him whom they pierced"], ["HEB.10", "Hebrews 10:12-14", "One sacrifice for all time"]],
