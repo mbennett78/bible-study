@@ -21,7 +21,7 @@ import { fillWhere, mapSvg, whereHtml } from "./places.js";
 import { notesFor, refName } from "./reader.js";
 import { renderNotes, setNotesTab, showRef } from "./resources.js";
 import { linkRefs } from "./scripture-links.js";
-import { loadXref, parseXref } from "./verse-tools.js";
+import { loadXref, parseXref, verseText } from "./verse-tools.js";
 
 /* ---------- Setting the stage: book introduction (and this chapter, where written) ---------- */
 // Open on a book's first chapter; a tap away on every other chapter.
@@ -282,10 +282,36 @@ export function studyPart(kind, book, chapter) {
     return `${lead}${sec ? noteItemsHtml(n, sec.items) : `<p class="ss-lead"><strong>The world around it.</strong> ${esc(era.world)}</p>`}`;
   }
   if (kind === "xref")
-    return `${n?.crossRefs?.length ? `<h3 class="ss-h">Key passages for this chapter</h3><div class="xrefs">${n.crossRefs.map(([k, ref, why]) => `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`).join("")}</div>` : ""}
-      <h3 class="ss-h">Verse by verse</h3><div id="ssXverse"><p class="muted small-print">Loading…</p></div>
+    return `${
+      n?.crossRefs?.length
+        ? `<section class="xr-box"><h3>Key passages <small>The best places to start</small></h3>${byTestament(
+            n.crossRefs,
+            ([k]) => keyRef(k).book,
+            ([k, ref, why]) =>
+              `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`,
+            "xrefs",
+          )}</section>`
+        : ""
+    }
+      <section class="xr-box"><h3>Verse by verse <small>Tap a group to open it</small></h3><div id="ssXverse"><p class="muted small-print">Loading…</p></div></section>
       <p class="muted small-print">Verse cross-references are from OpenBible.info (CC BY), ranked by how many readers found them helpful.</p>`;
   return `${n?.map ? `<h3 class="ss-h">🗺️ Map: then and now</h3><div class="map-scroll">${mapSvg(n.map)}</div><p class="map-note" id="ssMapNote">Tap a place on the map to read about it.</p><p class="muted small-print">${esc(n.map.caption)} Brown names are what places were called in Bible times; blue names are what they're called today. Simplified from standard Bible atlases.</p>` : ""}${whereHtml(book, chapter)}`;
+}
+
+// Cross-references sorted into Old and New Testament, each under its own small label.
+function byTestament(list, bookOf, html, cls) {
+  const parts = [
+    ["OT", "Old Testament"],
+    ["NT", "New Testament"],
+  ];
+  return parts
+    .map(([t, name]) => {
+      const some = list.filter((x) => BOOK_BY_ID[bookOf(x)]?.testament === t);
+      return some.length
+        ? `<div class="xr-part"><h4>${name}</h4><div class="${cls}">${some.map(html).join("")}</div></div>`
+        : "";
+    })
+    .join("");
 }
 
 // again: what "‹ Back" on a cross-reference returns to. leave: puts this panel or window away.
@@ -326,16 +352,28 @@ export function wireStudyPart(kind, body, book, chapter, again, leave) {
         box.innerHTML = `<p class="muted small-print">No verse cross-references for this chapter.</p>`;
         return;
       }
-      box.innerHTML = vs
+      // Ten verses to a group, only the first one open; each verse starts with its own first words.
+      const last = store.get("last"),
+        here = last.book === book && last.chapter === chapter;
+      const row = (v) => {
+        const words = here ? verseText(v).split(" ") : [];
+        const start =
+          words
+            .slice(0, 8)
+            .join(" ")
+            .replace(/[,;:.]$/, "") + (words.length > 8 ? "…" : "");
+        const links = x[v].slice(0, 4).map((key) => ({ key, ...parseXref(key) }));
+        const link = (r) =>
+          `<button type="button" class="ref-link" data-xs="${esc(r.key)}">${esc(r.name)}</button>`;
+        return `<div class="ss-xv"><p><span class="ss-vn">Verse ${v}</span>${words.length > 1 ? ` <span class="ss-vw">${esc(start)}</span>` : ""}</p>${byTestament(links, (r) => r.book, link, "xr-links")}</div>`;
+      };
+      const groups = [];
+      for (const v of vs) (groups[Math.floor((v - 1) / 10)] ||= []).push(v);
+      box.innerHTML = groups
+        .filter(Boolean)
         .map(
-          (v) =>
-            `<div class="ss-xv"><span class="ss-vn">Verse ${v}</span>${x[v]
-              .slice(0, 4)
-              .map((s) => {
-                const r = parseXref(s);
-                return `<button type="button" class="ref-link" data-xs="${esc(s)}">${esc(r.name)}</button>`;
-              })
-              .join(" ")}</div>`,
+          (g, i) =>
+            `<details class="xr-fold"${i ? "" : " open"}><summary>${g.length > 1 ? `Verses ${g[0]} to ${g.at(-1)}` : `Verse ${g[0]}`}</summary>${g.map(row).join("")}</details>`,
         )
         .join("");
       box
