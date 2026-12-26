@@ -4419,3 +4419,40 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
   .version-switch:has(select:focus-visible) .vs-short { outline: 3px solid var(--gold); outline-offset: 2px; }
 }
 @media (max-width: 350px) { .version-switch .vs-short { padding: 0 6px; background-image: none; font-size: 12.5px; } }
+
+/* ---------- Bible study page: the study you're on first, the rest folded ---------- */
+.study-h { margin: 22px 0 8px; font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
+.study-now { margin: 14px 0 0; padding: 0 16px 14px; border: 2px solid var(--st); border-radius: 20px; background: var(--surface); overflow: hidden; }
+.sn-top { display: flex; align-items: center; gap: 12px; margin: 0 -16px 12px; padding: 12px 16px; background: var(--st); color: #fff; }
+.sn-top > div { flex: 1; min-width: 0; }
+.sn-top small { display: block; font-size: .88rem; color: #fff; }
+.study-now .sn-top h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; color: #fff; }
+.sn-top .pc-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgb(255 255 255 / .18); }
+.sn-top .pc-icon svg { width: 26px; height: 26px; }
+.sn-pct { flex: none; font-weight: 700; }
+.study-now .bar { height: 8px; }
+.study-now .bar span { background: var(--st); }
+.study-now .continue-btn { margin: 14px 0 12px; font-size: 1.15rem; font-weight: 700; }
+.study-now .continue-btn small { font-size: .92rem; font-weight: 500; opacity: 1; }
+.sn-today { display: grid; gap: 2px; margin: 0 0 8px; }
+.sn-today span { color: var(--muted); font-size: .95rem; }
+.study-now > .small-print { margin: 0; }
+#stageList { display: grid; gap: 8px; }
+#stageList .stage { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+#stageList .stage > summary { grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 2px 12px; min-height: 60px; padding: 10px 14px; }
+#stageList .stage > summary::after, .reading > summary::after { content: "›"; font-size: 1.5rem; line-height: 1; color: var(--muted); transition: transform .2s; }
+#stageList .stage > summary::after { grid-row: 1; grid-column: 4; }
+#stageList .stage[open] > summary::after, .reading[open] > summary::after { transform: rotate(90deg); }
+#stageList .stage.is-done > summary strong::after { content: none; }
+.stage-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--st); color: #fff; font-weight: 700; }
+#stageList .stage > summary .about { grid-column: 2 / -1; font-size: .92rem; }
+#stageList .count { font-size: .9rem; white-space: nowrap; }
+.reading { border-top: 1px solid var(--line); padding: 0 14px; }
+.reading > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; list-style: none; cursor: pointer; }
+.stage .reading > summary { padding: 6px 0; }
+.reading > summary::-webkit-details-marker { display: none; }
+.reading > summary .count { margin-left: auto; }
+#stageList .chapter-grid button { min-height: 44px; font-size: 1rem; }
+#stageList .chapter-grid button.is-read { background: var(--st); color: #fff; }
+#stageList .chapter-grid button.is-here { outline-color: var(--st); outline-width: 3px; }
+@media (prefers-reduced-motion: reduce) { #stageList .stage > summary::after, .reading > summary::after { transition: none; } }
