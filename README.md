@@ -132,6 +132,8 @@ touched by an update ([docs/DATA-SAFETY.md](docs/DATA-SAFETY.md)).
 - **Strong's data** (`data/strongs`, `data/lex`) is built by `tools/build-strongs.py` from
   STEPBible TAHOT and TAGNT (Tyndale House, Cambridge, CC BY 4.0) and the Open Scriptures
   Strong's dictionaries (CC BY-SA; Strong's definitions are public domain).
+- **Cross-references** (`data/xref`) and **place locations** (`data/places.json`) come from
+  OpenBible.info (CC BY).
 - **Study notes, introductions, glossary, devotions and trivia** are original to this
   project, with scholarly sources cited in the notes.
 - **supabase-js** 2.117.3 (MIT) is vendored in `js/vendor`.
