@@ -1105,6 +1105,7 @@ const STORIES = {
   baptism: ["MAT.3", "MRK.1", "LUK.3"], cana: ["JHN.2"], lazarus: ["JHN.11"], palms: ["MAT.21", "MRK.11", "JHN.12"], supper: ["MAT.26", "MRK.14", "LUK.22", "JHN.13"], damascus: ["ACT.9"],
   esther: ["EST.2", "EST.4", "EST.5", "EST.7", "EST.8"], samson: ["JDG.13", "JDG.14", "JDG.15", "JDG.16"], elisha: ["2KI.2"], naaman: ["2KI.5"], wall: ["NEH.2", "NEH.3", "NEH.4", "NEH.6"],
   sermon: ["MAT.5", "MAT.6", "MAT.7", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45", "GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
+  annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], solomon: ["1KI.3"],
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
 };
 
@@ -1248,9 +1249,14 @@ function bookScene(book) {
 // The story picture for a chapter; chapters without a story get their book's sticker scene.
 export function kidsStory(book, chapter) {
   const key = `${book}.${chapter}`;
-  const name = Object.keys(STORIES).find((k) => STORIES[k].includes(key));
+  const names = Object.keys(STORIES).filter((k) => STORIES[k].includes(key));
+  const name = names[0];
   // The best-known stories have a big storybook picture (js/art/storybook.js).
-  if (name && STORYBOOK[name]) return { kind: name, caption: STORYBOOK[name].caption, svg: storybookSvg(name, ++uid) };
+  // A chapter with two stories shows both, in order, each picture above its own caption.
+  if (names.length && names.every((n) => STORYBOOK[n])) {
+    const svg = names.map((n) => storybookSvg(n, ++uid)).reduce((all, next, i) => `${all}<p class="passage-caption">${STORYBOOK[names[i - 1]].caption}</p>${next}`);
+    return { kind: name, caption: STORYBOOK[names.at(-1)].caption, svg };
+  }
   const [caption, draw, [a, b]] = name ? STORY_ART[name] : bookScene(book);
   const id = ++uid;
   return { kind: name || "book", caption, svg: `<svg class="fish-strip passage-art kids-story" viewBox="0 0 360 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${caption.replace(/"/g, "&quot;")}">${skyG(id, a, b)}<g clip-path="url(#kc${id})"><rect width="360" height="90" fill="url(#kg${id})"/><g class="kids-ink">${draw()}</g>${name ? (KIDS_FX[name]?.() || "") : ""}</g></svg>` };
