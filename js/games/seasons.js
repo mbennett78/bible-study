@@ -9,6 +9,7 @@
 //
 // The dates are worked out from the calendar, so they are right every year.
 import { easterOf } from "../art/art.js";
+import { seasonScene } from "./season-scenes.js";
 
 // The nth of a weekday in a month: the 3rd Monday (1) of January (0) is Martin Luther King Jr. Day.
 export function nthWeekday(year, month, weekday, nth) {
@@ -18,8 +19,7 @@ export function nthWeekday(year, month, weekday, nth) {
 
 const daysFrom = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
-// For each season: its first and last day in a given year, its words, its painting in img,
-// and its colors. `shape` is what the confetti and the falling pieces look like.
+// For each season: its first and last day in a given year, its words and its colors. `shape` is what the confetti and the falling pieces look like.
 export const GAME_SEASONS = [
   {
     id: "love",
@@ -27,7 +27,6 @@ export const GAME_SEASONS = [
     icon: "💗",
     about: "Love, marriage and friendship in the Bible",
     until: "through Valentine's Day",
-    painting: "games/love",
     days: (y) => [nthWeekday(y, 0, 1, 3), new Date(y, 1, 14)],
     sky: ["#a83a66", "#741f45", "#43112a"],
     colors: ["#ff8fab", "#ffffff", "#e63956", "#ffc2d1", "#ffd97a"],
@@ -39,7 +38,6 @@ export const GAME_SEASONS = [
     icon: "🌷",
     about: "The cross, the empty tomb and the risen Lord",
     until: "through the week after Easter",
-    painting: "season/easter",
     days: (y) => [daysFrom(easterOf(y), -14), daysFrom(easterOf(y), 7)],
     sky: ["#7a5a9e", "#4b3777", "#281d4a"],
     colors: ["#ffffff", "#f7d774", "#c9a7eb", "#f6b3c8", "#a8d8a0"],
@@ -51,7 +49,6 @@ export const GAME_SEASONS = [
     icon: "🔔",
     about: "Freedom in Christ, and faith in American history",
     until: "through July 4",
-    painting: "games/freedom",
     days: (y) => [new Date(y, 5, 15), new Date(y, 6, 4)],
     sky: ["#2a4f8f", "#1b3468", "#0e1c3d"],
     colors: ["#e0404a", "#ffffff", "#5b8def", "#ffffff", "#ffd66b"],
@@ -63,7 +60,6 @@ export const GAME_SEASONS = [
     icon: "🌾",
     about: "Feasts, prayer and gratitude",
     until: "through Thanksgiving Day",
-    painting: "season/harvest",
     days: (y) => [new Date(y, 10, 1), nthWeekday(y, 10, 4, 4)],
     sky: ["#7d3a22", "#4e2119", "#2a1210"],
     colors: ["#f2a03a", "#d9552b", "#f6cf5a", "#a8324a", "#c9b458"],
@@ -76,7 +72,6 @@ export const GAME_SEASONS = [
     icon: "🌟",
     about: "The birth of Jesus, the star, the wise men and the carols",
     until: "through January 6",
-    painting: "season/advent",
     days: (y, month) =>
       month === 0 ? [new Date(y, 0, 1), new Date(y, 0, 6)] : [new Date(y, 11, 1), new Date(y, 11, 31)],
     sky: ["#1d4a43", "#12294a", "#0a1430"],
@@ -240,7 +235,7 @@ export function dressForSeason(dlg, season = gameSeason()) {
   for (const [name, value] of Object.entries(look)) dlg.style.setProperty(name, value);
 }
 
-// The season's painting with its name on it, for the top of a game's first screen.
+// The season's moving picture with its name under it, for the top of a game's first screen.
 export const seasonBanner = (season, inside = "") =>
-  `<div class="season-card"><img src="img/${season.painting}.jpg" alt="" width="1600" height="900">
+  `<div class="season-card">${seasonScene(season.id)}
     <div class="season-words"><b>${season.icon} ${season.name} round</b><small>${season.about}</small>${inside}</div></div>`;

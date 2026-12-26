@@ -27,6 +27,7 @@ import { TRIVIA } from "./trivia-bank.js";
 import { gameQuestions, loadGameQuestions } from "./question-pool.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
 import { loadSeasonQuestions, pickSeasonQuestions, seasonQuestions, sourceLink } from "./season-questions.js";
+import { crewTrim, seasonHero } from "./season-scenes.js";
 import { dressForSeason, gameSeason, seasonBanner } from "./seasons.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
@@ -438,21 +439,19 @@ const MOUTH = {
   sad: '<path d="M42 79 Q50 71 58 79" fill="none" stroke="#1d2550" stroke-width="3" stroke-linecap="round"/><path class="qcr-tear" d="M30 64 Q27 70 30 73 Q33 70 30 64Z" fill="#8fd3ff"/>',
 };
 
-// Draws the friend who goes with a kind of question.
-const critter = (
-  c,
-  cls = "",
-  i = 0,
-  mood = "",
-) => `<span class="q-critter ${cls}" style="--cc:${c.color};--i:${i}" aria-hidden="true">
-  <svg viewBox="0 0 100 100"><g class="qcr-body">${CRITTER_BODY[c.id] || CRITTER_BODY.people}</g>
+// Draws the friend who goes with a kind of question, dressed for the season if there is one.
+const critter = (c, cls = "", i = 0, mood = "") => {
+  const [behind, front] = crewTrim(gameSeason()?.id);
+  return `<span class="q-critter ${cls}" style="--cc:${c.color};--i:${i}" aria-hidden="true">
+  <svg viewBox="0 0 100 100">${behind}<g class="qcr-body">${CRITTER_BODY[c.id] || CRITTER_BODY.people}</g>
     <ellipse cx="38" cy="42" rx="10" ry="5" fill="#fff" opacity=".35"/>
     <ellipse class="qcr-eye" cx="39" cy="58" rx="7" ry="8.5"/><ellipse class="qcr-eye" cx="61" cy="58" rx="7" ry="8.5"/>
     <circle cx="41" cy="60" r="3.6" fill="#1d2550"/><circle cx="63" cy="60" r="3.6" fill="#1d2550"/>
     <circle cx="42.4" cy="58.3" r="1.3" fill="#fff"/><circle cx="64.4" cy="58.3" r="1.3" fill="#fff"/>
     <ellipse cx="29" cy="70" rx="5" ry="3" fill="#ff7aa8" opacity=".55"/><ellipse cx="71" cy="70" rx="5" ry="3" fill="#ff7aa8" opacity=".55"/>
-    ${MOUTH[mood] || MOUTH[""]}</svg>
+    ${MOUTH[mood] || MOUTH[""]}${front}</svg>
   <b class="qcr-hat">${c.icon}</b></span>`;
+};
 
 // The study buddy, small, for playing against.
 const buddyFace = (cls = "") =>
@@ -1068,7 +1067,7 @@ export function createQuest({
   function bonusIntro(p, then) {
     const season = seasonQuestions().length ? gameSeason() : null;
     const round = { p, season, then, of: BONUS_QS, secs: season ? CANDLE_SECS : BONUS_SECS };
-    paint(`<div class="q-bonus-intro"><p class="q-bonus-star" aria-hidden="true">${season?.icon || "⭐"}</p><h2>${season ? `${season.name} bonus round!` : "Bonus round!"}</h2>
+    paint(`<div class="q-bonus-intro">${season ? seasonHero(season.id) : `<p class="q-bonus-star" aria-hidden="true">⭐</p>`}<h2>${season ? `${season.name} bonus round!` : "Bonus round!"}</h2>
       <p class="q-tag">${game.mode === "family" ? `${esc(p.name)}, ` : ""}${round.of} ${season ? "" : "quick "}questions, ${round.secs} seconds each. +${BONUS_COINS} 🪙 for every right answer, and no hearts to lose!</p>
       <div class="q-crew">${CATEGORIES.map((c, i) => critter(c, "cheer", i, "happy")).join("")}</div>
       <button class="q-btn" data-next>Let's go!</button></div>`);
@@ -1168,7 +1167,7 @@ export function createQuest({
   function bonusEnd({ of, season, then }, got) {
     const own = game.mode === "season"; // a season's own round, not part of a game
     if (own) game.over = true;
-    paint(`<div class="q-bonus-intro">${season ? `<p class="q-bonus-star" aria-hidden="true">${season.icon}</p>` : ""}<h2>${got === of ? `Perfect ${season ? season.name : "bonus"} round!` : got ? `${got} of ${of} right!` : "Nice try!"}</h2>
+    paint(`<div class="q-bonus-intro">${season ? seasonHero(season.id) : ""}<h2>${got === of ? `Perfect ${season ? season.name : "bonus"} round!` : got ? `${got} of ${of} right!` : "Nice try!"}</h2>
       ${got ? `<p class="q-gain">+${got * BONUS_COINS} 🪙</p>` : `<p class="q-tag">No coins this time, but no hearts lost either.</p>`}${own ? notes() : ""}
       <div class="q-crew q-crew-cheer">${CATEGORIES.map((c, i) => critter(c, got ? "cheer" : "", i, got ? "happy" : "")).join("")}</div>
       ${own ? `<button class="q-btn" data-again>Play again with new questions</button>` : ""}

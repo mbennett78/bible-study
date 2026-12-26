@@ -60,12 +60,19 @@ try {
         `${id}: the game is dressed for it`,
         (await page.getAttribute("dialog.quest", "data-season")) === id,
       );
-      const painted = await page.$eval(".season-card img", (img) =>
-        img.decode().then(() => img.naturalWidth > 0),
+      const painted = await page.$eval(
+        ".season-scene",
+        (svg) => svg.clientHeight > 100 && svg.childElementCount > 5,
       );
-      check(`${id}: its painting shows, and all fits a small phone`, painted && (await fits(page)));
-      const moving = await page.$eval("dialog.quest", (d) => getComputedStyle(d, "::before").animationName);
-      check(`${id}: nothing falls with reduced motion`, moving === "none");
+      check(`${id}: its picture shows, and all fits a small phone`, painted && (await fits(page)));
+      const still = await page.$eval("dialog.quest", (d) => {
+        const styles = [
+          getComputedStyle(d, "::before"),
+          ...[...d.querySelectorAll("*")].map((el) => getComputedStyle(el)),
+        ];
+        return styles.every(({ animationName }) => animationName === "none");
+      });
+      check(`${id}: nothing moves with reduced motion`, still);
       await page.click("[data-season-round]");
       for (let n = 1; n <= 10; n++) {
         await page.waitForFunction(

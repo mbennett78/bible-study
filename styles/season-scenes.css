@@ -1,0 +1,73 @@
+/* The moving cartoon pictures in the games' seasons (js/games/season-scenes.js).
+   Everything here only slides, turns, grows or fades, so it stays light on phones. */
+.season-scene { display: block; width: 100%; height: auto; aspect-ratio: 9 / 4; border-radius: 20px 20px 0 0; }
+.season-hero { width: 128px; height: 116px; overflow: visible; }
+
+/* Where each piece turns or grows from: its own middle, unless it hangs, stands or is joined on. */
+.season-scene [class^="ss-"], .season-hero [class^="ss-"], .q-critter [class^="ss-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.season-scene .ss-hop, .season-hero .ss-hop, .season-scene .ss-sway, .season-hero .ss-sway,
+.season-scene .ss-nod, .season-hero .ss-nod { transform-origin: 50% 100%; }
+.season-scene .ss-swing { transform-origin: 50% 0; }
+:is(.season-scene, .season-hero, .q-critter) .ss-flap-left { transform-origin: 100% 65%; }
+:is(.season-scene, .season-hero, .q-critter) .ss-flap-right { transform-origin: 0 65%; }
+:is(.season-scene, .season-hero) .ss-flap-up { transform-origin: 20% 100%; }
+:is(.season-scene, .season-hero) .ss-wave { transform-origin: 0 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-float { animation: ss-float 3s ease-in-out infinite alternate; }
+  .ss-hop { animation: ss-hop 1.7s ease-in-out infinite; }
+  .ss-nod { animation: ss-nod 2.4s ease-in-out infinite alternate; }
+  .ss-sway { animation: ss-sway 2.6s ease-in-out infinite alternate; }
+  .ss-swing { animation: ss-swing 1.3s ease-in-out infinite alternate; }
+  .ss-wave { animation: ss-sway .9s ease-in-out infinite alternate; }
+  .ss-flap-left { animation: ss-flap .55s ease-in-out infinite alternate; }
+  .ss-flap-right { animation: ss-flap .55s ease-in-out infinite alternate; --turn: -1; }
+  .ss-flap-up { animation: ss-flap-up .4s ease-in-out infinite alternate; }
+  .ss-flutter { animation: ss-flutter .35s ease-in-out infinite alternate; }
+  .ss-blink { animation: ss-blink 4.2s linear infinite; }
+  .ss-beat { animation: ss-beat 1.5s ease-in-out infinite; }
+  .ss-twinkle { animation: ss-twinkle 1.6s ease-in-out infinite alternate; }
+  .ss-drift { animation: ss-drift 9s ease-in-out infinite alternate; }
+  .ss-spin { animation: ss-spin 60s linear infinite; }
+  .ss-rise { animation: ss-rise 4.5s ease-in infinite; }
+  .ss-burst { animation: ss-burst 2.8s ease-out infinite; }
+  .ss-snow { animation: ss-snow 8s linear infinite; }
+  .ss-leaf { animation: ss-leaf 7s ease-in-out infinite; }
+}
+@keyframes ss-float { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+@keyframes ss-hop {
+  0%, 50%, 100% { transform: none; }
+  8% { transform: scale(1.06, .92); }
+  24% { transform: translateY(-9px) scale(.97, 1.04); }
+  42% { transform: scale(1.05, .94); }
+}
+@keyframes ss-nod { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes ss-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes ss-swing { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes ss-flap {
+  from { transform: rotate(calc(var(--turn, 1) * 14deg)); }
+  to { transform: rotate(calc(var(--turn, 1) * -16deg)); }
+}
+@keyframes ss-flap-up { from { transform: scaleY(1); } to { transform: scaleY(.35) rotate(10deg); } }
+@keyframes ss-flutter { from { transform: scaleX(1); } to { transform: scaleX(.4); } }
+@keyframes ss-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes ss-beat { 0%, 40%, 100% { transform: none; } 12% { transform: scale(1.12); } 24% { transform: scale(1.02); } 32% { transform: scale(1.09); } }
+@keyframes ss-twinkle { from { transform: scale(.86) rotate(-6deg); } to { transform: scale(1.12) rotate(6deg); } }
+@keyframes ss-drift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+@keyframes ss-spin { to { transform: rotate(360deg); } }
+@keyframes ss-rise {
+  0% { transform: translateY(10px) scale(.4); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-90px) translateX(10px) scale(1.1); opacity: 0; }
+}
+@keyframes ss-burst { 0% { transform: scale(.1); opacity: 0; } 15% { opacity: 1; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes ss-snow { 0% { transform: translateY(-25px); opacity: 0; } 12%, 85% { opacity: 1; } 100% { transform: translate(12px, 95px); opacity: 0; } }
+@keyframes ss-leaf {
+  0% { transform: translateY(-30px) rotate(-30deg); opacity: 0; }
+  12%, 85% { opacity: 1; }
+  50% { transform: translate(16px, 40px) rotate(60deg); }
+  100% { transform: translate(-6px, 115px) rotate(160deg); opacity: 0; }
+}
