@@ -347,6 +347,9 @@ function teacherRow(book, { name, who }, videos) {
   return `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${count(videos.length)}</span></summary>${inside}</details></li>`;
 }
 
+// Whether a teacher is on more than one shelf.
+const onTwoShelves = (id) => LIBRARY.filter((shelf) => shelf.people.some((p) => p.id === id)).length > 1;
+
 // The video library: a few shelves of teachers, all listed the same plain way.
 //   1. The choices at the top set how wide to look: this chapter, the whole book, or everything.
 //   2. For a chapter or a book, only teachers who really have a video on it are shown, and a shelf
@@ -380,8 +383,8 @@ function libraryHtml(book, chapter) {
       const videos = readVideos(teacherVideos[person.id]?.[book.toLowerCase()]).filter(
         (v) =>
           (reach === "book" || (v.from <= chapter && v.to >= chapter)) &&
-          // World Video Bible School is on two shelves: its book lessons on one, the rest on the other.
-          (person.id !== "wvbs" || v.overview === !!whole),
+          // Someone on two shelves has the whole-book videos on one and the rest on the other.
+          (!onTwoShelves(person.id) || v.overview === !!whole),
       );
       onTopic += videos.filter((v) => !v.overview).length;
       return videos.length ? teacherRow(book, person, videos) : "";
