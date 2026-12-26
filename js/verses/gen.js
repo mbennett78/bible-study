@@ -344,6 +344,12 @@ export default {
     },
     { v: [9, 19], head: "God provides",
       text: "Just in time, an angel calls out, and Abraham sees a ram caught in a bush. God never wanted children to be sacrificed. Christians also think here of God, who gave His own Son.",
+      sides: { ask: "What do Christians see in this story?",
+        share: "Christians agree that Abraham trusted God with the one he loved most, that God stopped him in time, and that God gave the ram. Many see both of these things in it.",
+        views: [
+          { say: "A picture of Jesus", why: "A father, a beloved son and a ram that dies in his place make many readers think of the cross. God gave His own Son for us.", old: [["gill", "The ram \"was a type of our Lord Jesus\""]] },
+          { say: "A lesson about trust", why: "Hebrews 11 and James 2 both look back to this day to show what real faith does. Abraham believed that God would keep His promise, even when he couldn't see how.", old: [["gill", "God wanted \"to prove him, and to know his faith in him\""]] },
+        ] },
       old: [
         ["moody", "\"The lamb was there, although they did not see it.\""],
         ["gill", "God \"out of his great love to men gave\" His Son."],
@@ -351,12 +357,6 @@ export default {
     },
     { v: [20, 24], head: "News from home",
       text: "Abraham hears about his brother's family. One of the names is Rebekah, who will marry Isaac.",
-      sides: { ask: "What do Christians see in this story?",
-        share: "Christians agree that Abraham trusted God with the one he loved most, that God stopped him in time, and that God gave the ram. Many see both of these things in it.",
-        views: [
-          { say: "A picture of Jesus", why: "A father, a beloved son and a ram that dies in his place make many readers think of the cross. God gave His own Son for us.", old: [["gill", "The ram \"was a type of our Lord Jesus\""]] },
-          { say: "A lesson about trust", why: "Hebrews 11 and James 2 both look back to this day to show what real faith does. Abraham believed that God would keep His promise, even when he couldn't see how.", old: [["gill", "God wanted \"to prove him, and to know his faith in him\""]] },
-        ] },
       old: [],
     },
   ],
