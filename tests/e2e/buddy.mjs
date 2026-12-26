@@ -297,6 +297,65 @@ try {
     check("mic: refused shows how to turn it on, and that typing works", /Website Settings/.test(await page.textContent(".mic-sheet")) && await page.$eval(".mic-sheet", (d) => d.open));
     await ctx.close();
   }
+  // Microphone: whatever the device does, it never stays stuck, and the words show up.
+  for (const [w, h, tag] of [[390, 844, "phone"], [820, 1180, "iPad"]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true });
+    await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
+    await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
+    await ctx.addInitScript(() => {
+      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, micExplained: true, name: "Mel", buddyName: "Buddy" }));
+      window.__recs = []; window.__said = [];
+      window.SpeechRecognition = window.webkitSpeechRecognition = function () { this.calls = []; this.start = () => this.calls.push("start"); this.stop = () => this.calls.push("stop"); this.abort = () => this.calls.push("abort"); window.__recs.push(this); };
+      Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { speak: (u) => { window.__said.push(u.text); setTimeout(() => u.onend && u.onend(), 50); }, cancel() {}, getVoices: () => [], addEventListener() {} } });
+      window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+      window.__hear = (...lines) => window.__recs.at(-1).onresult({ results: lines.map((t) => [{ transcript: t }]) });
+    });
+    const page = await ctx.newPage();
+    await page.clock.install({ time: new Date("2026-10-20T14:00:00") });
+    const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+    await page.goto(site.url); await page.waitForTimeout(800);
+    await page.tap(".buddy"); await page.waitForTimeout(600); await page.clock.runFor(600);
+    const red = () => page.$eval("#partnerMic", (b) => b.classList.contains("on"));
+    const q = () => page.inputValue("#partnerQ");
+    const calls = () => page.evaluate(() => window.__recs.at(-1).calls.join());
+    // Starts, then nothing ever comes: no words, no error, no end (iPhone, from the Home Screen).
+    await page.click("#partnerMic");
+    check(`${tag} mic: red while listening`, await red());
+    await page.evaluate(() => window.__recs.at(-1).onstart()); await page.clock.runFor(8500);
+    check(`${tag} mic: hears nothing, so it lets go by itself`, !(await red()) && /abort/.test(await calls()), await calls());
+    check(`${tag} mic: says so kindly, with the keyboard's microphone as another way`, /didn't hear anything.*keyboard/s.test(await page.textContent("#chatLog .notice")));
+    await page.fill("#partnerQ", "typed"); check(`${tag} mic: typing still works after that`, (await q()) === "typed");
+    await page.click("#partnerMic"); await page.clock.runFor(15500);
+    check(`${tag} mic: never even starts, and still lets go`, !(await red()));
+    check(`${tag} mic: only one note about it, not a pile`, (await page.$$("#chatLog .notice")).length === 1);
+    // It works: words show as they're said, typing in the middle is kept, and it ends well.
+    await page.fill("#partnerQ", ""); await page.click("#partnerMic");
+    await page.evaluate(() => { window.__recs.at(-1).onstart(); window.__hear("who"); window.__hear("who was"); });
+    check(`${tag} mic: words show while they're said, once each`, (await q()) === "who was", await q());
+    await page.fill("#partnerQ", "Who was King"); await page.evaluate(() => window.__hear("who was", "David"));
+    check(`${tag} mic: typing in the middle is kept`, (await q()) === "Who was King David", await q());
+    await page.click("#partnerMic"); await page.evaluate(() => window.__hear("who was", "David's son"));
+    check(`${tag} mic: stopping keeps the last words`, !(await red()) && (await q()) === "Who was King David's son", await q());
+    await page.clock.runFor(3000);
+    check(`${tag} mic: and the microphone is let go even if the device never says it ended`, /stop,abort/.test(await calls()), await calls());
+    // Sending while it listens.
+    await page.fill("#partnerQ", ""); await page.click("#partnerMic"); await page.evaluate(() => window.__hear("thank you"));
+    await page.click("#partnerGo"); await page.evaluate(() => window.__hear("thank you", "again"));
+    check(`${tag} mic: sending stops it, and late words don't refill the box`, !(await red()) && (await q()) === "", await q());
+    // The speaker button does something you can hear and see.
+    await page.evaluate(() => { window.__said = []; });
+    const newest = await page.$$eval("#chatLog .chat-row.them:not(.notice) .chat-bubble", (r) => r.at(-1).textContent);
+    await page.click("#partnerSpeak");
+    check(`${tag} speaker: reads his newest message right away`, (await page.evaluate(() => window.__said.join())) === newest, await page.evaluate(() => window.__said.join()));
+    check(`${tag} speaker: and says what it does`, /read my answers out loud/.test(await page.textContent("#chatLog .notice")));
+    if (process.env.SHOT) { await page.clock.runFor(800); await page.screenshot({ path: `${process.env.SHOT}/${tag}.png` }); }
+    await page.click("#partnerMic");
+    check(`${tag} mic: works with read aloud on`, await red());
+    await page.click("#chatSheetClose"); await page.waitForTimeout(200);
+    check(`${tag} mic: closing the chat stops it`, !(await red()));
+    check(`${tag} mic: no page errors`, !errs.length, errs.join(" | "));
+    await ctx.close();
+  }
 } catch (e) { stopped = e; } finally {
   await browser.close();
   site.close();
