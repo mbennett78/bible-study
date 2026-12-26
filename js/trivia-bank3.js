@@ -67,7 +67,7 @@ export const TRIVIA3 = [
   t("y-neh2", "NEH.2", "What did Nehemiah do before answering the king's question?", ["He prayed to the God of heaven", "He asked his friends", "He wept", "He bowed seven times"], "Nehemiah 2:4"),
   t("y-neh8", "NEH.8", "Who read the law to all the people from a wooden platform?", ["Ezra", "Nehemiah", "Haggai", "Zerubbabel"], "Nehemiah 8:4-5"),
   t("y-est1", "EST.1", "Which queen refused to come at King Ahasuerus's command?", ["Vashti", "Esther", "Zeresh", "Jezebel"], "Esther 1:12"),
-  t("y-est5", "EST.5", "How did Esther show she was welcome before the king?", ["He held out the golden scepter", "He stood up", "He gave her a ring", "He called her name"], "Esther 5:2"),
+  t("y-est5", "EST.5", "How did the king show Esther she was welcome?", ["He held out the golden scepter", "He stood up", "He gave her a ring", "He called her name"], "Esther 5:2"),
   t("y-est6", "EST.6", "On the night the king could not sleep, what did he have read to him?", ["The book of records (chronicles)", "The law of Moses", "A letter from Haman", "Psalms"], "Esther 6:1"),
   // Wisdom and poetry
   t("y-job38", "JOB.38", "God asked Job, \"Where were you when I laid the foundation of the ___?\"", ["Earth", "Heavens", "Temple", "Sea"], "Job 38:4"),
@@ -171,7 +171,7 @@ export const TRIVIA3 = [
   t("y-act19", "ACT.19", "Who led a riot in Ephesus to defend the goddess Artemis?", ["Demetrius the silversmith", "Alexander the coppersmith", "Gallio", "Sceva"], "Acts 19:24-29"),
   t("y-act26", "ACT.26", "Which king said, \"In a short time you will persuade me to become a Christian\"?", ["Agrippa", "Herod Antipas", "Felix", "Festus"], "Acts 26:28"),
   t("y-rom1", "ROM.1", "\"I am not ashamed of the ___, for it is the power of God for salvation.\"", ["Gospel", "Church", "Law", "Cross"], "Romans 1:16"),
-  t("y-rom5", "ROM.5", "\"God demonstrates His own love toward us, in that while we were yet ___, Christ died for us.\"", ["Sinners", "Children", "Strangers", "Weak"], "Romans 5:8"),
+  t("y-rom5", "ROM.5", "\"God demonstrates His own love toward us, in that while we were yet ___, Christ died for us.\"", ["Sinners", "Children", "Strangers", "Young"], "Romans 5:8"),
   t("y-rom8", "ROM.8", "\"God causes all things to work together for good to those who ___ God.\"", ["Love", "Fear", "Serve", "Know"], "Romans 8:28"),
   t("y-rom12", "ROM.12", "\"Do not be overcome by evil, but overcome evil with ___.\"", ["Good", "Strength", "Silence", "Prayer"], "Romans 12:21"),
   t("y-rom16", "ROM.16", "Which woman, a servant of the church at Cenchrea, did Paul commend?", ["Phoebe", "Lydia", "Dorcas", "Chloe"], "Romans 16:1"),
