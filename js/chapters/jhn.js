@@ -12,6 +12,8 @@ const sources = {
   kostenberger: "Andreas J. Köstenberger, John, Baker Exegetical Commentary on the New Testament (Baker Academic, 2004).",
   metzger: "Bruce M. Metzger, A Textual Commentary on the Greek New Testament, 2nd ed. (Deutsche Bibelgesellschaft, 1994).",
   bauckham: "Richard Bauckham, Jesus and the Eyewitnesses, 2nd ed. (Eerdmans, 2017).",
+  josephus: "Josephus, The Jewish War 5.210 (about AD 75).",
+  roberts: "C. H. Roberts, An Unpublished Fragment of the Fourth Gospel in the John Rylands Library (Manchester University Press, 1935).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
 };
 
@@ -126,7 +128,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["10:28", "No one will snatch them out of My hand", "Jesus gives His sheep eternal life, and no one can snatch them from His hand, or from His Father's hand (10:29)."],
       ["10:30", "I and the Father are one", "The word one is neuter in Greek: one in nature, not one person. The listeners understood He was claiming to be God (10:33)."],
     ],
-    bg: [["Shepherd as the door", "Shepherds often penned sheep at night in a stone enclosure with one opening and slept across the gap, becoming the door themselves.", "good", ["keenerJ", "morrisJ"]]],
+    bg: [["Shepherd as the door", "Shepherds often penned sheep at night in a stone enclosure with one opening and slept across the gap, becoming the door themselves.", "good", ["keenerJ", "morrisJ"]], ["The Feast of Dedication", "This winter feast (10:22) is Hanukkah. It remembers how the Jewish people won back their temple from a cruel foreign king in 164 BC, cleaned it and gave it to God again. Jesus was there, walking in the temple, when He said that no one could snatch His sheep out of His hand.", "strong", ["carsonJ", "keenerJ"]]],
     refs: [["PSA.23", "Psalm 23", "The LORD is my shepherd"], ["EZK.34", "Ezekiel 34", "God the shepherd"], ["LUK.15", "Luke 15:3-7", "The lost sheep"], ["HEB.13", "Hebrews 13:20", "The great Shepherd"]],
   },
   12: {
@@ -167,6 +169,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["15:15", "I have called you friends", "A servant does not know his master's plans. Jesus calls His disciples friends because He has told them everything from the Father."],
       ["15:16", "You did not choose Me but I chose you", "The disciples did not pick Jesus as students picked a rabbi. He chose them, to go and bear fruit that lasts."],
     ],
+    bg: [["The golden vine at the temple", "Over the entrance of the temple in Jerusalem hung a great vine made of gold. Josephus says its clusters of grapes were as tall as a man. The vine was a picture of Israel (Psalm 80:8), so everyone listening would have known it when Jesus said, \"I am the true vine.\"", "strong", ["josephus", "carsonJ"]]],
     w: [["μένω", "menō", "G3306", "to remain, abide, stay", "A favorite word of John's, used eleven times in verses 4-10: staying close and living in Jesus' love.", ["bdag", "carsonJ"]]],
     refs: [["PSA.80", "Psalm 80:8-16", "Israel as God's vine"], ["ISA.5", "Isaiah 5:1-7", "The vineyard"], ["GAL.5", "Galatians 5:22-23", "Fruit of the Spirit"]],
   },
@@ -204,7 +207,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["18:36", "My kingdom is not of this world", "Jesus' kingdom does not come from this world or advance by armies. That is why His servants did not fight to free Him."],
       ["18:38", "What is truth?", "Pilate asks what truth is, then walks away without waiting for an answer. The Truth (14:6) was standing in front of him."],
     ],
-    bg: [["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]]],
+    bg: [["A scrap of John 18", "One of the oldest pieces of the New Testament ever found, and maybe the very oldest, is a scrap of John 18. It is about the size of a credit card, with parts of verses 31-33 on one side and 37-38 on the other: Jesus and Pilate talking about truth. It was copied in Egypt, most likely between AD 100 and 200, and it is kept in a library in Manchester, England.", "strong", ["roberts", "metzger"]], ["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]]],
     refs: [["MAT.26", "Matthew 26:47-75", "Arrest and denial"], ["JHN.21", "John 21:9-17", "Another charcoal fire, and restoration"], ["LUK.23", "Luke 23:1-25", "Before Pilate"]],
   },
   19: {
