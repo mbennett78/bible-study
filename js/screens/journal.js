@@ -6,7 +6,14 @@ import { store } from "../core/store.js";
 import { entryHost, openEntry } from "./entry-editor.js";
 import { refKeyName } from "./find-verse.js";
 import { onThisDay } from "./heart.js";
-import { journalLocked, lockNowButton, unlockForm } from "./journal-lock.js";
+import {
+  journalLocked,
+  lockNowButton,
+  notesLocked,
+  openEntries,
+  unlockForm,
+  whatLocks,
+} from "./journal-lock.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
@@ -41,22 +48,36 @@ export function renderJournal() {
   const { book, chapter } = store.get("last");
   const key = `${book}.${chapter}`;
   const inner = $("#journalInner");
-  const entry = store.journalEntry(book, chapter);
-  const mine = store.allEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind));
+  const locked = notesLocked();
+  // The oldest chapter notes also hold prayers and thanks, so either lock keeps them in.
+  const entry = locked || journalLocked() ? null : store.journalEntry(book, chapter);
+  const mine = openEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind));
   const oldFilled = entry ? JOURNAL_BOXES.filter((b) => (entry[b.field] || "").trim()) : [];
   const count = mine.length + (oldFilled.length ? 1 : 0);
   const mineTile = $('.ref-tile[data-tab="mine"] .rt-sub');
-  if (mineTile) mineTile.textContent = count ? `${count} note${count === 1 ? "" : "s"}` : "Write one";
-  $("#journalHint").textContent = count
-    ? `${count} note${count === 1 ? "" : "s"} on this chapter. Tap to read or add more.`
-    : "Study comments, research and verse cards";
+  if (mineTile)
+    mineTile.textContent = locked ? "Locked" : count ? `${count} note${count === 1 ? "" : "s"}` : "Write one";
+  $("#journalHint").textContent = locked
+    ? "Locked. Tap to open with your passcode."
+    : count
+      ? `${count} note${count === 1 ? "" : "s"} on this chapter. Tap to read or add more.`
+      : "Study comments, research and verse cards";
   inner.innerHTML = "";
-  // Notes are never locked. Personal reflections (the Journal) live in the side menu.
+  if (locked) {
+    // The empty spot is where "Add to notes" on a verse asks for the passcode.
+    const spot = Object.assign(document.createElement("div"), {
+      className: "entry-host",
+      id: "chapterEntryHost",
+    });
+    inner.append(unlockButton("notes"), spot);
+    return;
+  }
+  // Notes are for study. Personal reflections (the Journal) live in the side menu.
   const top = document.createElement("div");
   top.innerHTML = `<div class="add-entries"><button class="add-entry ae-note" data-add="note"><span aria-hidden="true">📝</span><b>＋ A note on ${esc(refName({ book, chapter }))}</b></button></div>
     <div class="entry-host" id="chapterEntryHost"></div>
     ${mine.length ? `<div class="chapter-entries">${mine.map((e) => `<button class="log-row entry-row er-${e.kind}" data-entry="${e.id}"><strong>${KIND[e.kind]?.icon || ""} ${esc(e.title || KIND[e.kind]?.label || "")}${e.answered ? " · answered ✓" : ""}</strong><small>${esc(stampNow(new Date(e.created)))}</small><span class="log-dates">${entrySnippet(e)}</span></button>`).join("")}</div>` : ""}
-    <p class="muted small-print">📝 Notes are for study: comments, research and verses. They're never locked, and they're all in Notes in the menu. Personal reflections and prayers go in your <button type="button" class="quiet-link" data-to-journal>✎ Journal</button>.</p>`;
+    <p class="muted small-print">📝 Notes are for study: comments, research and verses. They're all in Notes in the menu. Personal reflections and prayers go in your <button type="button" class="quiet-link" data-to-journal>✎ Journal</button>.</p>`;
   inner.append(top);
   top.querySelector("[data-to-journal]")?.addEventListener("click", () => showView("journal"));
   top
@@ -196,7 +217,7 @@ const ENTRY_KINDS = [
 ];
 
 // Notes (from the Journal page, reading, study path and general) live on their own page and are always open.
-// The journal's passcode locks only the private journal: days, prayers and thanks.
+// These kinds are notes; every other kind is a journal entry. The passcode can lock either one.
 export const NOTE_KINDS = ["class", "church", "note", "study", "bible"];
 
 export const NOTE_LABEL = {
@@ -309,6 +330,17 @@ export function renderDiaryToday() {
   if (editing && (!entryHost || entryHost.id === "entryEditor")) openEntry(editing);
 }
 
+// "Your notes are locked": one button that opens the number pad in its place.
+export function unlockButton(what) {
+  const b = Object.assign(document.createElement("button"), {
+    type: "button",
+    className: "wr-locked",
+    textContent: `🔒 Your ${what} ${what === "journal" ? "is" : "are"} locked. Tap to unlock.`,
+  });
+  b.addEventListener("click", () => b.replaceWith(unlockForm(what)));
+  return b;
+}
+
 // A short line for an entry in a list: its words, or its first verse, plus what's attached.
 function entrySnippet(e) {
   const t =
@@ -372,20 +404,14 @@ export function renderJournalList(justSaved = null) {
   // Locked: show the keypad instead of the entries.
   if (journalLocked()) {
     el.innerHTML = "";
-    el.append(
-      unlockForm(() => {
-        renderJournalList();
-        renderDiaryToday();
-      }),
-    );
+    el.append(unlockForm("journal"));
     return;
   }
-  const lockRow = store.get("journalLock") ? lockNowButton(renderJournalList) : null;
+  const lockRow = notesLocked() ? unlockButton("notes") : whatLocks() ? lockNowButton() : null;
   // Gather entries, older daily pages and chapter journals into one list.
   const snip = (t) => `${esc(t.slice(0, 160))}${t.length > 160 ? "…" : ""}`;
   const everything = [
-    ...store
-      .allEntries()
+    ...openEntries()
       .filter((e) => !KIND[e.kind]?.notesOnly)
       .map((e) => ({
         type: "entry",

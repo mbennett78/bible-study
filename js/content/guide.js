@@ -50,8 +50,8 @@ export const GUIDE = [
     "He tries hard to be accurate but can make mistakes. Check what he says against the Bible.",
   ] },
   { id: "journal", icon: "✍️", title: "Journal and notes", tips: [
-    "✎ Journal is for personal reflections: your days, prayers and things you're thankful for. Tap Journal or Notes to start writing. Anything you write with Notes is also on the Notes page, which is never locked. It's in the menu, and you can lock it with a passcode.",
-    "📝 Notes are for study: comments, research and verses on a passage. Write them under any chapter, or in My notes in the menu. Notes are never locked.",
+    "✎ Journal is for personal reflections: your days, prayers and things you're thankful for. Tap Journal or Notes to start writing. Anything you write with Notes is also on the Notes page. It's in the menu, and you can lock it with a passcode.",
+    "📝 Notes are for study: comments, research and verses on a passage. Write them under any chapter, or in My notes in the menu. You can lock them with a passcode too.",
     "My notes shows every note in full on one page, the way it looks printed: by date, by study or by passage. Tap ＋ Add a note at the top, pick My notes, Bible class or Study path, and write right there on the page.",
     "Tap a note and it lights up with ✏️ Change, 🗑 Delete (tap it twice to be sure) and 🖨 Print. Change opens it right where it is.",
     "Quote a verse, or paste one, and it becomes a verse card. Add your comment in an optional callout box: Classic, Parchment, Sticky note, Bubble or Floral.",
@@ -62,7 +62,7 @@ export const GUIDE = [
     "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it, print it or delete it. Deleted something by mistake? Tap Undo.",
     "Your words save as you type, even without a signal.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
-    "Want privacy? Set a journal passcode in Settings, under Account. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
+    "Want privacy? Set a passcode in Settings, under Account, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
     "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My reading there for what you've read, your history and your saved verses.",

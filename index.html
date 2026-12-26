@@ -228,7 +228,7 @@
       </div>
     </section>
 
-    <!-- My Notes: always open, even when the journal is locked -->
+    <!-- Sunday sermons -->
     <section id="view-sermons" class="view" aria-label="Sunday sermons" hidden>
       <h1>Sunday sermons</h1>
       <p class="muted">Watch church from home. Each one opens on the church's own page, outside the app.</p>
@@ -237,7 +237,8 @@
 
     <section id="view-notes" class="view" aria-label="My Notes" hidden>
       <h1>My Notes</h1>
-      <p class="muted mybible-sub">All your notes on one page, like they look printed. Tap ＋ to write a new one right on the page. Tap a note to change it, delete it or print it. Type a verse like John 3:16 and it becomes a link. Notes stay open even if your journal has a passcode.</p>
+      <p class="muted mybible-sub">All your notes on one page, like they look printed. Tap ＋ to write a new one right on the page. Tap a note to change it, delete it or print it. Type a verse like John 3:16 and it becomes a link.</p>
+      <div id="notesLockSlot"></div>
       <button type="button" class="written-go" data-written>📑 Everything I've written</button>
       <label class="notes-find"><span class="sr-only">Search my notes</span><input id="notesSearch" type="search" placeholder="🔍 Search my notes" autocomplete="off"></label>
       <div class="journal-filter notes-filter" id="notesFilter" role="group" aria-label="Show"></div>
@@ -339,19 +340,22 @@
       </details>
 
       <details class="card set-part" id="lockCard">
-        <summary><h2>Journal passcode</h2><small data-now="lock">Keep your journal private</small></summary>
+        <summary><h2>Privacy and passcode</h2><small data-now="lock">Lock your journal or notes</small></summary>
         <p class="small-print lock-status" id="lockStatus" role="status"></p>
         <button type="button" class="small" id="lockChange" hidden>See, change or remove passcode</button>
         <div id="lockFields">
         <label class="field"><span id="lockLabel">New passcode</span>
           <span class="key-row"><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" placeholder="4 to 8 digits" maxlength="8"><button type="button" class="small" id="lockShow" aria-pressed="false">Show</button></span>
         </label>
+        <p class="lock-what">What it locks</p>
+        <label class="switch-row"><span>Lock my journal<small>Your days, prayers and thanks</small></span><input type="checkbox" role="switch" id="lockJournal"></label>
+        <label class="switch-row"><span>Lock my notes<small>Your study notes, class notes and notes on chapters</small></span><input type="checkbox" role="switch" id="lockNotes"></label>
         <div class="row">
           <button class="small" id="lockSet">Save passcode</button>
           <button class="small" id="lockClear">Remove passcode</button>
         </div>
         </div>
-        <p class="muted small-print">The passcode hides your journal on screen. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
+        <p class="muted small-print">The passcode hides what you lock on screen, so nobody else using this device can read, change or delete it here. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
       </details>
 
       <details class="card set-part" id="organizerBox" hidden>

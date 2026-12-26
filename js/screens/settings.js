@@ -15,13 +15,14 @@ import {
   canProve,
   goodCode,
   journalLocked,
+  lockNow,
+  notesLocked,
   lockProven,
   saveJournalCode,
-  setJournalUnlocked,
   setLockProven,
   setPaintLock,
+  whatLocks,
 } from "./journal-lock.js";
-import { renderJournal } from "./journal.js";
 import { renderLookCard } from "./looks.js";
 import { setBarsAway, showView } from "./navigation.js";
 import { keepingRecord, renderKnowledge } from "./quick-check.js";
@@ -75,7 +76,7 @@ function initSizeAndColor() {
   });
 }
 
-/* ---------- Account: name and journal passcode ---------- */
+/* ---------- Account: name, and the privacy passcode ---------- */
 
 // The person's name, saved here and with their account.
 function initName() {
@@ -90,12 +91,13 @@ function initName() {
   $("#saveUserName").addEventListener("click", saveName);
 }
 
-// The journal passcode.
+// The passcode, and what it locks.
 //   1. Show whether there is one.
 //   2. Change: ask them to show it's really them first.
 //   3. Show or hide the digits.
 //   4. Save a new passcode.
-//   5. Remove it, once the journal is unlocked.
+//   5. Remove it, once everything is unlocked.
+//   6. Two switches: lock the journal, lock the notes.
 function initPasscode() {
   // The saved passcode shows as dots (with Show to see it), so it's clear one is saved.
   const lockStatus = (saved = false) => {
@@ -104,12 +106,14 @@ function initPasscode() {
     const shut = has && canProve() && !lockProven;
     $("#lockFields").hidden = shut;
     $("#lockChange").hidden = !shut;
+    $("#lockJournal").checked = store.get("lockJournal") !== false;
+    $("#lockNotes").checked = Boolean(store.get("lockNotes"));
     $("#lockCode").type = "password";
     $("#lockShow").textContent = "Show";
     $("#lockShow").setAttribute("aria-pressed", "false");
     $("#lockStatus").textContent = has
-      ? `${saved ? "Saved ✓ " : "✓ "}Your journal has a passcode.`
-      : "No passcode yet. Your journal is open to anyone using this device.";
+      ? `${saved ? "Saved ✓ " : "✓ "}${whatLocks() ? `Your ${whatLocks()} ${whatLocks() === "journal" ? "has" : "have"} a passcode.` : "You have a passcode, but it isn't locking anything."}`
+      : "No passcode yet. Your journal and notes are open to anyone using this device.";
     $("#lockStatus").classList.toggle("ok", has);
     $("#lockLabel").textContent = has ? "Your passcode" : "New passcode";
     $("#lockCode").value = has && !shut ? store.get("journalCode") || "" : "";
@@ -147,24 +151,32 @@ function initPasscode() {
       return;
     }
     await saveJournalCode(code);
-    setJournalUnlocked(false);
+    lockNow();
     setLockProven(false);
     lockStatus(true);
-    renderJournal();
   });
 
   $("#lockClear").addEventListener("click", async () => {
-    if (journalLocked() && !lockProven) {
-      $("#lockStatus").textContent =
-        "Unlock your journal first (open it under any chapter), then remove the passcode.";
+    if ((journalLocked() || notesLocked()) && !lockProven) {
+      $("#lockStatus").textContent = `Unlock your ${whatLocks()} first, then remove the passcode.`;
       return;
     }
     await saveJournalCode("");
     setLockProven(false);
     lockStatus();
-    $("#lockStatus").textContent = "Passcode removed. Your journal is open.";
-    renderJournal();
+    $("#lockStatus").textContent = "Passcode removed. Your journal and notes are open.";
+    lockNow(); // nothing is locked now, so this shows everything again
   });
+
+  // What the passcode locks. A change counts right away.
+  const lockSwitch = (id, key) =>
+    wireSwitch(id, Boolean(store.get(key)), (on) => {
+      store.set(key, on);
+      lockNow();
+      lockStatus();
+    });
+  lockSwitch("#lockJournal", "lockJournal");
+  lockSwitch("#lockNotes", "lockNotes");
 }
 
 /* ---------- Reading ---------- */
@@ -236,9 +248,10 @@ function initQuickCheckRecord() {
 
 /* ---------- This device: a backup file ---------- */
 
-// Save everything to a file, or bring a saved file back in.
+// Save everything to a file, or bring a saved file back in. The file holds the journal and the
+// notes in plain words, so while either is locked, saving it takes the passcode first.
 function initBackupFile() {
-  $("#exportBtn").addEventListener("click", () => {
+  const saveFile = () => {
     const blob = new Blob([store.exportJSON()], { type: "application/json" });
     const a = Object.assign(document.createElement("a"), {
       href: URL.createObjectURL(blob),
@@ -246,6 +259,10 @@ function initBackupFile() {
     });
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("#exportBtn").addEventListener("click", () => {
+    if (journalLocked() || notesLocked()) askProof({ onDone: saveFile });
+    else saveFile();
   });
 
   $("#importFile").addEventListener("change", async (e) => {

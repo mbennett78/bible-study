@@ -53,7 +53,7 @@ const HELP = {
       "Settings is sorted into color buttons. Tap one, then tap the part you want. Each part shows what it's set to now.",
       "Appearance: change the look, make the words or buttons bigger, and pick a light or dark screen.",
       "Reading: your Bible version, read aloud, and tap-a-word.",
-      "Account: your password, name and journal passcode.",
+      "Account: your password, name and privacy passcode.",
       "Buddy: rename him, quiet him or hide him, and choose how he answers.",
       "Help: the guides, which can be printed, and the tour.",
     ],

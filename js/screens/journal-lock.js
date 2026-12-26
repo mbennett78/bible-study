@@ -1,11 +1,13 @@
-// The optional passcode on the journal.
+// The optional passcode: one code that can lock the journal, the notes, or both.
 import { authEnabled, checkPassword } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { signedInUser } from "./account.js";
-import { renderJournal } from "./journal.js";
+import { NOTE_KINDS, renderDiaryToday, renderJournal, renderJournalList, setEditing } from "./journal.js";
+import { renderNotesList } from "./my-notes.js";
+import { applyVerseMarks } from "./verse-tools.js";
 
-// In Settings, the journal passcode can be seen, changed or removed only after they've typed it
+// In Settings, the passcode can be seen, changed or removed only after they've typed it
 // (or their app password). Leaving Settings, or the app, closes that again.
 export let lockProven = false,
   paintLock = () => {};
@@ -18,7 +20,8 @@ export function closeLockCard() {
   }
 }
 
-let journalUnlocked = false;
+// True once the passcode has been typed. One passcode opens everything it locks.
+let unlocked = false;
 
 // Scrambles a passcode in a way that can be checked but not read back.
 async function hashCode(code) {
@@ -27,29 +30,66 @@ async function hashCode(code) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Is there a passcode that hasn't been typed yet?
-export const journalLocked = () => Boolean(store.get("journalLock")) && !journalUnlocked;
+// What the passcode is set to lock: "journal", "notes", "journal and notes", or "" for nothing.
+export const whatLocks = () =>
+  store.get("journalLock")
+    ? [store.get("lockJournal") !== false && "journal", store.get("lockNotes") && "notes"]
+        .filter(Boolean)
+        .join(" and ")
+    : "";
 
-// The journal stays open until the person chooses to lock it again.
-export function lockNowButton(rerender) {
+// Is the journal, or are the notes, waiting for the passcode right now?
+export const journalLocked = () => !unlocked && whatLocks().includes("journal");
+export const notesLocked = () => !unlocked && whatLocks().includes("notes");
+
+// Is this kind of entry waiting for the passcode? Notes and journal entries lock separately.
+export const kindLocked = (kind) => (NOTE_KINDS.includes(kind) ? notesLocked() : journalLocked());
+
+// Every entry that may be shown right now. Anything that lists, counts, searches or prints
+// entries uses this, so locked ones never slip out.
+export const openEntries = () => store.allEntries().filter((e) => !kindLocked(e.kind));
+
+// Draws every place that shows entries again, after locking or unlocking.
+function redrawEntries() {
+  const { book, chapter } = store.get("last");
+  renderJournal();
+  renderDiaryToday();
+  renderJournalList();
+  renderNotesList();
+  applyVerseMarks(book, chapter);
+}
+
+// Locks right away: saves and closes anything being written, then hides what's locked.
+export function lockNow() {
+  $("#entryCancel")?.click();
+  setEditing(null);
+  unlocked = false;
+  redrawEntries();
+}
+
+// The right passcode was typed, or a new one was just picked.
+function unlockNow() {
+  unlocked = true;
+  redrawEntries();
+}
+
+// Once unlocked, everything stays open until the person chooses to lock it again.
+export function lockNowButton() {
   const b = Object.assign(document.createElement("button"), {
     type: "button",
     className: "small lock-now",
-    textContent: "🔒 Lock my journal",
+    textContent: `🔒 Lock my ${whatLocks()}`,
   });
-  b.addEventListener("click", () => {
-    journalUnlocked = false;
-    rerender();
-    if (rerender !== renderJournal) renderJournal();
-  });
+  b.addEventListener("click", lockNow);
   return b;
 }
 
 // Unlocking: a big number pad on the screen, like a phone's lock screen, so nobody has to
 // find the right keyboard. It opens as soon as the right passcode is tapped in.
-export function unlockForm(onDone) {
+// "what" is the thing they were trying to open; "onDone" is what to do once it's open.
+export function unlockForm(what = "journal", onDone = () => {}) {
   const wrap = Object.assign(document.createElement("div"), { className: "keypad-wrap" });
-  wrap.innerHTML = `<p class="kp-title">🔒 Your journal is locked</p><p class="muted small-print">Tap your passcode.</p>
+  wrap.innerHTML = `<p class="kp-title">🔒 Your ${what} ${what === "journal" ? "is" : "are"} locked</p><p class="muted small-print">Tap your passcode.</p>
     <div class="kp-dots" aria-live="polite"></div>
     <div class="keypad">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "✓"].map((k) => `<button type="button" data-kp="${k}" aria-label="${k === "⌫" ? "Delete" : k === "✓" ? "Unlock" : k}">${k}</button>`).join("")}</div>
     <p class="kp-msg" role="alert"></p>
@@ -68,7 +108,7 @@ export function unlockForm(onDone) {
   // Checks the passcode. "final" means they tapped ✓, so a wrong one says so.
   const tryIt = async (final) => {
     if (code.length >= 4 && (await hashCode(code)) === store.get("journalLock")) {
-      journalUnlocked = true;
+      unlockNow();
       onDone();
       return;
     }
@@ -111,7 +151,7 @@ export function unlockForm(onDone) {
   return wrap;
 }
 
-// Their app password can stand in for the journal passcode, so a forgotten passcode never needs
+// Their app password can stand in for the passcode, so a forgotten passcode never needs
 // anything new to remember. Only with a family sign-in; a copy without one has no app password.
 export const canProve = () => Boolean(authEnabled && signedInUser);
 
@@ -119,14 +159,14 @@ const PROOF_SAYS = {
   wrong: "That isn't the password you sign in with. Try again.",
   wait: "Too many tries just now. Please wait a minute and try again.",
   offline:
-    "This needs the internet, and we couldn't connect. Your journal is safe. Try again when you're back online.",
+    "This needs the internet, and we couldn't connect. Everything you wrote is safe. Try again when you're back online.",
   busy: "That didn't work just now. Please try again in a minute.",
 };
 
 // A passcode is 4 to 8 numbers.
 export const goodCode = (code) => /^\d{4,8}$/.test(code);
 
-// Saves a new passcode, or turns the lock off when it's empty.
+// Saves a new passcode, or takes the lock off when it's empty.
 export async function saveJournalCode(code) {
   store.set("journalLock", code ? await hashCode(code) : "");
   store.set("journalCode", code); // so they can look it up in Settings (Show)
@@ -139,7 +179,7 @@ const proofSheet = document.createElement("dialog");
 export function askProof({ forgot = false, onDone }) {
   proofSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🔒</div>
     <h2>${forgot ? "Forgot your passcode?" : "Is it you?"}</h2>
-    <p class="muted">${forgot ? "Type the password you use to sign in to this app. Then you can pick a new passcode. Everything in your journal stays just as it is." : "Type your journal passcode, or the password you use to sign in to this app."}</p>
+    <p class="muted">${forgot ? "Type the password you use to sign in to this app. Then you can pick a new passcode. Everything you wrote stays just as it is." : "Type your passcode, or the password you use to sign in to this app."}</p>
     <form id="proofForm">
       <input type="email" autocomplete="username" value="${esc(signedInUser?.email || "")}" hidden readonly>
       <label class="field">${forgot ? "App password" : "Passcode or app password"}<span class="pw-wrap"><input id="proofPw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pw-show" data-show="proofPw" aria-label="Show password" aria-pressed="false">Show</button></span></label>
@@ -193,16 +233,16 @@ function newCodeStep(onDone) {
   const x = proofSheet.querySelector(".dlg-x-hold"); // the ✕ stays for this step too
   proofSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🔑</div>
     <h2>Pick a new passcode</h2>
-    <p class="muted">Choose 4 to 8 numbers for your journal.</p>
+    <p class="muted">Choose 4 to 8 numbers. It locks your ${whatLocks()}.</p>
     <form id="newCodeForm">
-      <label class="field">New passcode<input id="newCode" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4 to 8 numbers"></label>
+      <label class="field">New passcode<span class="pw-wrap"><input id="newCode" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4 to 8 numbers"><button type="button" class="pw-show" data-show="newCode" aria-label="Show passcode" aria-pressed="false">Show</button></span></label>
       <button type="submit" class="big-btn">Save new passcode</button>
     </form>
     <p class="setup-key-status" id="newCodeMsg" role="alert"></p>
-    <button type="button" class="wb-new" id="noCode">Leave my journal unlocked</button>`;
+    <button type="button" class="wb-new" id="noCode">Go without a passcode</button>`;
   const finish = async (code) => {
     await saveJournalCode(code);
-    journalUnlocked = true;
+    unlockNow();
     paintLock();
     proofSheet.close();
     onDone();
@@ -230,16 +270,12 @@ export const setPaintLock = (value) => {
   paintLock = value;
 };
 
-export const setJournalUnlocked = (value) => {
-  journalUnlocked = value;
-};
-
 // Adds the passcode window to the page. Runs once, when the app starts.
 export function initJournalLock() {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") closeLockCard();
   });
   proofSheet.className = "welcome-back pw-sheet proof-sheet";
-  proofSheet.setAttribute("aria-label", "Journal passcode");
+  proofSheet.setAttribute("aria-label", "Passcode");
   document.body.append(proofSheet);
 }
