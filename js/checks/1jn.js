@@ -1,0 +1,47 @@
+// 1 John: Quick check questions, chapter by chapter. The shape is explained in ../checks.js.
+export default {
+  1: [
+    "act32",
+    ["What had John done with the Word of life?", "Heard, seen and touched it", "Only read about it", "Dreamed of it", "Forgotten it", "1"],
+    ["Why did John write these things?", "So that joy may be complete", "So he would be paid", "So they would move", "So they would be afraid", "4"],
+    ["What is God?", "Light", "A mountain", "A king of Rome", "A river", "5"],
+    ["What is not in God at all?", "Darkness", "Love", "Truth", "Life", "5"],
+    ["What cleanses us from all sin?", "The blood of Jesus", "Water from the Jordan", "Our own work", "Oil", "7"],
+    ["What do we do if we say we have no sin?", "Deceive ourselves", "Please God", "Help others", "Grow strong", "8"],
+  ],
+  2: [
+    ["Who is our Advocate with the Father?", "Jesus Christ the righteous", "Moses", "John", "An angel", "1"],
+    ["How do we know that we have come to know God?", "We keep His commandments", "We are rich", "We are never sad", "We have big houses", "3"],
+    ["Where is the one who loves his brother?", "In the light", "In darkness", "In a far land", "In prison", "10"],
+    ["What should we not love?", "The world and its things", "Our brothers", "The truth", "The light", "15"],
+    ["Who lives forever?", "The one who does the will of God", "The one who is rich", "The one who is strong", "The one who is wise", "17"],
+    ["What is the promise He made to us?", "Eternal life", "A new house", "Long journeys", "Great power on earth", "25"],
+  ],
+  3: [
+    "y-1jn3",
+    ["What will we be when Christ appears?", "Like Him", "Like angels", "Like stars", "Like kings of Rome", "2"],
+    ["Why did the Son of God appear?", "To destroy the works of the devil", "To build a city", "To rule Rome", "To write a book", "8"],
+    ["Which man should we not be like?", "Cain", "Abel", "Noah", "Enoch", "12"],
+    ["How do we know what love is?", "Jesus laid down His life for us", "We feel happy", "We read poems", "We have friends", "16"],
+    ["How should we love?", "In deed and truth, not just words", "Only in words", "Only from far away", "Only on feast days", "18"],
+    ["What two things does God command?", "Believe in His Son and love one another", "Fast and travel", "Give and rest", "Build and plant", "23"],
+  ],
+  4: [
+    "x-1jn4", "y-1jn4",
+    ["What should we do with the spirits?", "Test them", "Follow them all", "Fear them", "Feed them", "1"],
+    ["Who is greater than he who is in the world?", "He who is in you", "No one", "The king", "The prophet", "4"],
+    ["Where does love come from?", "God", "The world", "Our friends", "Books", "7"],
+    ["How did God show His love?", "He sent His only Son", "He sent gold", "He built a temple", "He made us kings", "9"],
+    ["Why do we love?", "He first loved us", "We are good", "We were told to by Rome", "It is easy", "19"],
+    ["What should the one who loves God also do?", "Love his brother", "Live alone", "Travel far", "Be silent", "21"],
+  ],
+  5: [
+    ["What are God's commandments not?", "Burdensome", "True", "Good", "Written", "3"],
+    ["What is the victory that overcomes the world?", "Our faith", "Our strength", "Our money", "Our army", "4"],
+    ["Where is eternal life?", "In God's Son", "In a far land", "In a fountain", "In old books", "11"],
+    ["Who has life?", "The one who has the Son", "The one who has gold", "The one who has power", "The one who has friends", "12"],
+    ["Why did John write to them?", "So they may know they have eternal life", "So they may be rich", "So they may visit him", "So they may build a church", "13"],
+    ["What does God do when we ask according to His will?", "Hears us", "Turns away", "Sends us home", "Waits a year", "14"],
+    ["From what should they guard themselves?", "Idols", "Strangers", "Bread", "Books", "21"],
+  ],
+};
