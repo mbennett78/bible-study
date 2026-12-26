@@ -2,6 +2,10 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_exodus_12_39: { text: "Commentaries on Exodus 12:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/exodus/12-39.htm" },
+  dict_passover: { text: "Bible dictionaries on \"Passover\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/p/passover.htm" },
+  com_exodus_12_22: { text: "Commentaries on Exodus 12:22, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/exodus/12-22.htm" },
+  dict_hyssop: { text: "Bible dictionaries on \"Hyssop\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/hyssop.htm" },
   stuart: "Douglas K. Stuart, Exodus, New American Commentary 2 (Broadman & Holman, 2006).",
   cole: "R. Alan Cole, Exodus, Tyndale Old Testament Commentaries (InterVarsity Press, 1973).",
   durham: "John I. Durham, Exodus, Word Biblical Commentary 3 (Word, 1987).",
@@ -159,8 +163,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["12:46", "Not a bone broken", "John 19:36 applies this to Jesus on the cross."],
     ],
     bg: [
-      ["Bread in a hurry", "Bread dough needs time to rise. Israel left Egypt so fast that the dough had no time, so they baked flat bread without yeast (12:39). Jewish families still eat flat bread, called matzah, at Passover to remember that night.", "strong", ["stuart", "cole"]],
-      ["Hyssop, a little paintbrush", "The people dipped a bunch of hyssop to put the blood on their doorframes (12:22). It was probably a small, bushy plant like marjoram that grows in the cracks of walls. Its hairy leaves hold liquid well, so a bunch of it works like a brush.", "good", ["stuart", "durham"]],
+      ["Bread in a hurry", "Bread dough needs time to rise. Israel left Egypt so fast that the dough had no time, so they baked flat bread without yeast (12:39). Jewish families still eat flat bread, called matzah, at Passover to remember that night.", "strong", ["com_exodus_12_39", "dict_passover"]],
+      ["Hyssop, a little paintbrush", "The people dipped a bunch of hyssop to put the blood on their doorframes (12:22). It may have been a small, bushy plant like marjoram, though no one is certain. It could grow out of a wall (1 Kings 4:33). A bunch of it worked like a brush.", "good", ["com_exodus_12_22", "dict_hyssop"]],
     ],
     w: [["פֶּסַח", "pesach", "H6453", "Passover", "From the verb pasach, to pass or leap over, or possibly to hover over in protection.", ["halot", "durham"]]],
     why: "Exodus 12:37 counts about 600,000 men on foot, which would mean two million people or more. Scholars discuss how to read the Hebrew word for \"thousand.\"",
