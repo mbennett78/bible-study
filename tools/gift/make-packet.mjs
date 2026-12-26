@@ -65,10 +65,10 @@ for (const [id, s] of Object.entries(SHOW)) {
 }
 // A page of looks to choose from, led by Grandma's two painted looks.
 const LOOK_SHOTS = [
-  ["chapel", "Chapel", "A painted chapel by a blue river at sunrise. Navy, sage and candlelight gold."],
-  ["lighthouse", "Lighthouse", "A painted lighthouse aglow over the waves, with a cozy cottage."],
-  ["classic4", "Classic 4", "Deep blue, with snowy mountains, dark pines and a still lake at evening."],
-  ["golden", "Purple Flowers", "A flower meadow at sunset in a deep plum border."],
+  ["chapel", "Classic: Chapel", "A painted chapel by a blue river at sunrise. Navy, sage and candlelight gold."],
+  ["lighthouse", "Classic: Lighthouse", "A painted lighthouse aglow over the waves, with a cozy cottage."],
+  ["classic4", "Portrait: Mountain Lake", "Deep blue, with snowy mountains, dark pines and a still lake at evening."],
+  ["golden", "Portrait: Purple Flowers", "A flower meadow at sunset in a deep plum border."],
 ];
 for (const [style] of LOOK_SHOTS) {
   await page.evaluate((st) => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.style = st; localStorage.setItem("bible-study:v1", JSON.stringify(s)); }, style);
@@ -159,7 +159,7 @@ ${GUIDE.map((g) => `<div class="sec"><figure>${img(g.id)}<figcaption>${esc(SHOW[
   <h1>Pick a look you love</h1>
   <p class="lead">In Settings, under <b>Buddy and Bible Appearance</b>, tap a look and the whole app changes. Change it as often as you like; your reading and notes stay just as they are. Here are four of the calm ones, and there are more.</p>
   <div class="lgrid">${LOOK_SHOTS.map(([st, name, d]) => `<figure><img src="file://${SHOTS}/look-${st}.png" alt=""><b>${esc(name)}</b><span>${esc(d)}</span></figure>`).join("")}</div>
-  <div class="note"><b>Also in the list:</b> Classic 1, 2 and 3, Mountains, Sage, Nativity, Easter, Thanksgiving, Christmas, Seasonal changes (painted scenes that change through the year, only if you pick it), Animated, and For kids with storybook pictures.</div>
+  <div class="note"><b>Also in the list:</b> Animated (Crosses, Fish Basket, Fishing Boat, Spring Garden, and For kids with storybook pictures), Portrait (Holy Land and Mountains), and Seasonal (Seasonal Changes, Easter, Thanksgiving, Nativity and Christmas).</div>
 </section>
 </body></html>`;
 writeFileSync(`${HERE}gift-packet.html`, html);

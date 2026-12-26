@@ -2,6 +2,7 @@
 // Pick any part of the Bible, how many questions and a timer. Questions are shuffled and
 // fresh each game (nothing repeats until a section's questions have all been used), names
 // are remembered for the leaderboard, and a great score gets a celebration with sound.
+import { SPEAKER_ON, SPEAKER_OFF } from "./icons.js";
 import { BOOKS } from "./books.js";
 import { TRIVIA } from "./trivia-bank.js";
 import { BUDDY_SVG } from "./buddy.js";
@@ -306,7 +307,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
   const save = (patch) => store.set("game", { ...saved(), ...patch });
   const sound = (name) => { if (saved().sound) SOUNDS[name](); };
   // Every game screen has a sound switch at the top, next to Close.
-  const sndBtn = () => `<button type="button" class="g-snd" data-snd aria-pressed="${saved().sound}" aria-label="Sound effects ${saved().sound ? "on" : "off"}">${saved().sound ? "🔊" : "🔇"}</button>`;
+  const sndBtn = () => `<button type="button" class="g-snd" data-snd aria-pressed="${saved().sound}" aria-label="Sound effects ${saved().sound ? "on" : "off"}">${saved().sound ? SPEAKER_ON : SPEAKER_OFF}</button>`;
   const paint = (html) => {
     dlg.classList.toggle("still", !lively()); dlg.innerHTML = GRADIENTS + html;
     dlg.querySelector(".g-head .g-x")?.insertAdjacentHTML("beforebegin", sndBtn());
