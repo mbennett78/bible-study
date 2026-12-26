@@ -41,9 +41,15 @@ const runs = {
     check("a brand-new person starts on Nativity", (await look(page)) === "nativity");
     await page.click(".mx-go");
     for (let i = 0; i < 8 && !(await page.$("#setupLook")); i++) { await page.click("#setupNext"); await page.waitForTimeout(150); }
-    const AZ = "Animated, Chapel, Classic 1, Classic 2, Classic 3, Classic 4, For kids, Lighthouse, Mountains, Purple Flowers, Sage, Seasonal changes, Easter, Thanksgiving, Nativity, Christmas";
+    const AZ = "Animated: Crosses, Animated: Fish Basket, Animated: Fishing Boat, Animated: For kids, Animated: Spring Garden, Classic: Chapel, Classic: Lighthouse, Portrait: Holy Land, Portrait: Mountain Lake, Portrait: Mountains, Portrait: Purple Flowers, Seasonal Changes, Easter, Thanksgiving, Nativity, Christmas";
     const names = (sel) => page.$$eval(sel, (o) => o.filter((x) => x.dataset.look || x.value).map((x) => x.textContent).join(", "));
     check("setup shows every look as a button, A to Z, then the seasonal ones in the order they come", (await names("#setupLook [data-look]")) === AZ, await names("#setupLook [data-look]"));
+    const words = await page.$eval("#setup", (d) => d.innerText);
+    check("the setup words read right, with the new name for the January look", /changes to Animated: Crosses\./.test(words) && !/\$\{|undefined/.test(words));
+    for (const g of ["Seasonal", "Portrait", "Animated"]) {
+      await page.click(`[data-look-jump=${g}]`); await page.waitForTimeout(700);
+      check(`tapping ${g} shows that group`, await page.$eval(`[data-group=${g}] + .look-tiles [data-look]`, (b) => { const r = b.getBoundingClientRect(), n = document.querySelector("#setup .setup-nav").getBoundingClientRect(); return r.top > 0 && r.bottom <= n.top; }));
+    }
     const tops = await page.$$eval("#setupLook [data-look]", (b) => b.map((x) => x.getBoundingClientRect().top));
     check("in one column, so the order reads straight down", tops.every((t, i) => !i || t > tops[i - 1]));
     check("Settings and invites list them in the same order", (await names("#lookSelect option")) === AZ && (await names("#shareLook option")) === AZ);
