@@ -33,7 +33,7 @@ export function initInstall() {
 
   // Updates: check for a new version each time the app opens or comes back to the screen.
   // A new version never interrupts anyone: it waits until the app is next opened fresh, or
-  // until they come back after 15 minutes away (when the app goes to Home anyway), and never
+  // until nobody has touched it for 15 minutes (updates.js), and never
   // while reading aloud, playing a game, writing, or in the middle of any open window.
   // Saved reading, notes, journals and keys are kept (they live on the device, not in the update).
   if ("serviceWorker" in navigator) {
