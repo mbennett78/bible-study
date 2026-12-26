@@ -31,7 +31,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           name: "Mary",
           last: { book: "JHN", chapter: 1 },
         }),

@@ -35,7 +35,6 @@ const setup = async (ctx) => {
           nasbBibleId: "nasb95",
           nasbLabel: "NASB1995",
           setup: { done: true },
-          tourSeen: true,
           wordTipSeen: true,
           name: "Test",
           journalLock: "hash",

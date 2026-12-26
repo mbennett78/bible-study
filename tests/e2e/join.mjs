@@ -181,7 +181,7 @@ try {
   }
   {
     const { ctx, page } = await signInPage(browser, site.url, fake, {
-      seed: { setup: { done: true }, tourSeen: true },
+      seed: { setup: { done: true } },
     });
     await page.goto(site.url);
     await page.waitForTimeout(800);

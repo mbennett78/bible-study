@@ -30,7 +30,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           show: { buddyvisits: true },
           name: "Mary",
           buddyName: "Buddy",

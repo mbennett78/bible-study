@@ -37,7 +37,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             buddyMet: true,
           }),
         );

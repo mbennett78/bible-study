@@ -25,7 +25,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           name: "Mary",
           show: { buddy: false },
           last: { book: "JHN", chapter: 3 },

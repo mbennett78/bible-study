@@ -30,6 +30,7 @@ const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // One line that is only a picture's place: [label n]
 export const TAG_LINE = new RegExp(`^\\[(${LABELS.map(escRe).join("|")}) (\\d+)\\]$`);
 
+// The picture that belongs at [label n].
 export const findPic = (pics, label, n) =>
   (pics || []).find((p) => picLabel(p) === label && String(p.n) === String(n));
 

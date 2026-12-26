@@ -21,7 +21,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           name: "Mary",
           show: { buddy: false },
           quest: { coins: 500, sound: false },

@@ -23,7 +23,6 @@ try {
           apiBibleKey: "SECRET-KEY-123",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           newsOff: true,
           name: "Mary",
         }),

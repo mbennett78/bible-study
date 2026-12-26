@@ -20,7 +20,7 @@ const fits = (page) =>
         return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
       }),
   );
-const done = { setup: { done: true }, tourSeen: true, buddyMet: true, name: "Ann" };
+const done = { setup: { done: true }, buddyMet: true, name: "Ann" };
 async function open(fake, today, opts = {}) {
   const { ctx, page } = await signInPage(browser, site.url, fake, opts);
   await ctx.addInitScript((t) => {

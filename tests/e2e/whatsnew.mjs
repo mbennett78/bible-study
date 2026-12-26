@@ -6,7 +6,7 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 try {
-  const base = { apiBibleKey: "k", nasbBibleId: "x", tourSeen: true, name: "Mary", show: { buddy: false } };
+  const base = { apiBibleKey: "k", nasbBibleId: "x", name: "Mary", show: { buddy: false } };
   for (const [who, state] of [
     ["a set-up person", { setup: { done: true } }],
     [

@@ -34,7 +34,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           activePath: "general",
           pathRead: { general: { "GEN.1": "2026-11-20T00:00:00Z", "GEN.2": "2026-11-21T00:00:00Z" } },
           last: { book: "PSA", chapter: 23 },
