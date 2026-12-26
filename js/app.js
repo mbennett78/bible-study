@@ -73,7 +73,7 @@ import {
 import { RESET_KEY, STARTER_KEY, askNewPassword, flag, initSignIn, showGate } from "./screens/sign-in.js";
 import { initStudySheet } from "./screens/study-sheet.js";
 import { initTour, maybeStartTour } from "./screens/tour.js";
-import { cameBack, initUpdates } from "./screens/updates.js";
+import { initUpdates } from "./screens/updates.js";
 import { initVerseTools } from "./screens/verse-tools.js";
 import { initWordStudy } from "./screens/word-study.js";
 
@@ -259,7 +259,6 @@ if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
   } // the setup steps include it
   else askNewPassword(flag(RESET_KEY) ? "reset" : "starter");
 }
-setTimeout(cameBack, 900); // opened again after a while: a good moment for a waiting update
 wireShareKey();
 setupAccountButton();
 inviteWelcome();

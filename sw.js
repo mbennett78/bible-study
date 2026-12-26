@@ -10,7 +10,7 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("js/core", [
-    "auth", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
+    "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
   ]),
   ...inFolder("js/screens", [
     "account", "appearance", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "drawers",
