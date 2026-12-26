@@ -25,7 +25,7 @@ device, with no sign-in, backup or built-in helper.
 ## 3. Create the Supabase project
 
 1. Create a project at supabase.com. Note the region closest to your family.
-2. SQL Editor, New query: paste all of [`tools/supabase-setup.sql`](../tools/supabase-setup.sql)
+2. SQL Editor, New query: paste all of [`supabase/sql/supabase-setup.sql`](../supabase/sql/supabase-setup.sql)
    and Run. It is safe to run again after updates.
 3. Project Settings, API: copy the **Project URL** and the **publishable (anon) key** into
    `js/config.js` as `supabaseUrl` and `supabaseAnonKey`. Never use the `service_role` key.
@@ -39,7 +39,7 @@ device, with no sign-in, backup or built-in helper.
    same address under **Redirect URLs**.
 3. Authentication, Users, "Add user": add each family member with their email and the
    starter password, and tick "Auto confirm". Or skip this and use the family code: run
-   `tools/supabase-setup.sql`, deploy `family-admin` (with "Verify JWT" off), then sign in as
+   `supabase/sql/supabase-setup.sql`, deploy `family-admin` (with "Verify JWT" off), then sign in as
    the organizer and save a code in Settings, Family organizer tools, Family code.
 
 ## 5. Email (so password resets reach everyone)
@@ -103,7 +103,7 @@ The organizer's "My family" panel (Settings, Family organizer tools) lists every
 the Bible helper allowance left this month, and can add a family member, give someone a new
 temporary password, give someone a new email (New email: it keeps the same account, so their
 notes, journal and reading place stay with them), or remove someone. It runs as a second Edge Function, which only the organizer can
-use (it checks the organizer mark from `tools/organizer.sql` on every request):
+use (it checks the organizer mark from `supabase/sql/organizer.sql` on every request):
 
 ```sh
 supabase functions deploy family-admin --no-verify-jwt
@@ -111,7 +111,7 @@ supabase functions deploy family-admin --no-verify-jwt
 
 (`--no-verify-jwt` lets someone who has no account yet join with the family code. The function checks
 the sign-in or the code itself on every request.) If you haven't yet, put your own sign-in email in
-`tools/organizer.sql` and run it once in the Supabase SQL Editor, so the app knows who the organizer
+`supabase/sql/organizer.sql` and run it once in the Supabase SQL Editor, so the app knows who the organizer
 is.
 
 Or in the dashboard: Edge Functions, Deploy a new function, Via Editor, name it exactly

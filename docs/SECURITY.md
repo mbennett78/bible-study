@@ -42,7 +42,7 @@ that matters is enforced on the server.
 
 ## Database (row-level security)
 
-Defined in [`tools/supabase-setup.sql`](../tools/supabase-setup.sql). RLS is enabled on
+Defined in [`supabase/sql/supabase-setup.sql`](../supabase/sql/supabase-setup.sql). RLS is enabled on
 every table.
 
 | Table | Who can read | Who can write |
