@@ -47,6 +47,7 @@
 | `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
+| `js/screens/maps.js`, `js/screens/places.js`, `js/content/map-places.js` | The maps: drawing them, choosing each chapter's views, and the names, settings and routes they use |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |

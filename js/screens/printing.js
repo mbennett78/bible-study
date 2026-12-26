@@ -14,7 +14,7 @@ import { inkPng } from "./ink.js";
 import { journalLocked } from "./journal-lock.js";
 import { KIND, NOTE_KINDS, dayLabel, dayOf, entryLabel, openerOf, timeOf } from "./journal.js";
 import { fmtDate, keyRef } from "./my-reading.js";
-import { mapSvg } from "./places.js";
+import { loadMapShapes, mapSvg } from "./maps.js";
 import { notesFor, refName } from "./reader.js";
 
 // Prints a little book: only #printBook shows on paper (styles/print.css, "Printed books").
@@ -172,6 +172,7 @@ export const PRINT_WHAT = {
 //   2. Find each day's verse.
 //   3. Lay out a title page, then a page for each day.
 async function makeJournalBook() {
+  await loadMapShapes();
   if (journalLocked()) {
     mascotSay("Unlock your journal first.");
     return;
@@ -314,7 +315,8 @@ async function makeJournalBook() {
 }
 
 // The study notes for a chapter, with your own notes on it, laid out for paper.
-export function printNotes(book, chapter) {
+export async function printNotes(book, chapter) {
+  await loadMapShapes();
   const n = notesFor(book, chapter),
     key = `${book}.${chapter}`;
   const name = refName({ book, chapter });

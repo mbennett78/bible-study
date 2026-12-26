@@ -11,7 +11,7 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
-    "base", "navigation", "study", "settings", "reading", "looks", "print", "buddy", "games", "home",
+    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "home",
     "pictures", "journal", "layout",
   ], "css"),
   ...inFolder("js/core", [
@@ -20,7 +20,7 @@ const SHELL = [
   ...inFolder("js/screens", [
     "account", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "drawers",
     "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "microphone", "my-notes",
+    "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "strongs",
@@ -36,7 +36,7 @@ const SHELL = [
     "checks", "question-pool", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
   ]),
   ...inFolder("js/content", [
-    "bookstats", "daily", "glossary", "guide", "history", "intros", "notes", "notes-more", "outlines",
+    "bookstats", "daily", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
     "prompts", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book

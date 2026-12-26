@@ -145,6 +145,9 @@ touched by an update ([docs/DATA-SAFETY.md](docs/DATA-SAFETY.md)).
   Strong's dictionaries (CC BY-SA; Strong's definitions are public domain).
 - **Cross-references** (`data/xref`) and **place locations** (`data/places.json`) come from
   OpenBible.info (CC BY).
+- **Maps**: coastlines, rivers and borders (`data/map.json`) are from Natural Earth (public domain).
+  The painted land (`img/maps`) is made from Terrain Tiles on AWS: SRTM and GMTED2010 courtesy of
+  the U.S. Geological Survey, and ETOPO1 from NOAA.
 - **Study notes, introductions, glossary, devotions and trivia** are original to this
   project, with scholarly sources cited in the notes.
 - **supabase-js** 2.117.3 (MIT) is vendored in `js/vendor`.
