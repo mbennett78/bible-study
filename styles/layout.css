@@ -103,8 +103,8 @@ body[data-view="read"] .buddy.in-rail:not(.dragging) { width: 76px; height: 90px
 .tabbar button { min-width: 0; }
 .tabbar button span { max-width: 100%; }
 @media not ((min-width: 700px) and (min-height: 500px)) {
-  /* each button is as wide as its own word needs, so long names never touch the next one */
-  .tabbar button { flex: 1 1 auto; min-width: min-content; padding: 4px 3px; }
+  /* finger size at least, and wider when a name needs it, so no name touches the next one */
+  .tabbar button { flex: 1 1 44px; min-width: min-content; padding: 4px 2px; }
   .tabbar button span {
     font-size: min(.66rem, 3.4vw);
     white-space: normal;
