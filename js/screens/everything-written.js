@@ -3,7 +3,7 @@ import { $, esc } from "../core/dom.js";
 import { plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
 import { entryHost, loosePics, openEntry, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
-import { journalLocked, unlockForm } from "./journal-lock.js";
+import { journalLocked, notesLocked, openEntries, unlockForm } from "./journal-lock.js";
 import {
   KIND,
   NOTE_KINDS,
@@ -13,7 +13,6 @@ import {
   editing,
   entryLabel,
   onDay,
-  renderDiaryToday,
   renderJournal,
   renderJournalList,
   setEditing,
@@ -29,8 +28,8 @@ import { linkRefs } from "./scripture-links.js";
 
 /* ---------- Everything I've written: like a table of contents ----------
    One list of journal entries and notes by month, opened from the Journal and Notes pages. Tap a
-   line to read it in full, then change, print or delete it. While the journal is locked, only
-   notes are listed. Delete asks first, and Undo stays until they close it. */
+   line to read it in full, then change, print or delete it. Whatever is locked (the journal, the
+   notes or both) is left out until the passcode is typed. Delete asks first, and Undo stays until they close it. */
 const writtenSheet = document.createElement("dialog");
 let written = { q: "", show: "all", order: "new", undo: null };
 
@@ -42,7 +41,7 @@ function writtenItems() {
       .map((x) => x.trim())
       .find(Boolean) || "";
   const short = (t) => (t.length > 70 ? `${t.slice(0, 68).trim()}…` : t);
-  const items = store.allEntries().map((e) => {
+  const items = openEntries().map((e) => {
     const note = NOTE_KINDS.includes(e.kind);
     return {
       where: "entries",
@@ -84,9 +83,8 @@ function writtenItems() {
         ),
         e: j,
       });
-    return items;
   }
-  return items.filter((it) => it.note);
+  return items;
 }
 
 // Opens the list, starting with everything and the newest first.
@@ -106,12 +104,13 @@ const wireWrittenClose = () =>
 
 // Draws the list, with its search box, filter and order. After a delete it offers Undo.
 function drawWrittenList() {
+  const shut = [journalLocked() && "journal", notesLocked() && "notes"].filter(Boolean).join(" and ");
   writtenSheet.innerHTML = `${writtenHead("Everything I've written")}
     ${written.undo ? `<p class="wr-undo" role="status"><span>Deleted.</span><button type="button" data-undo>↩ Undo</button><button type="button" data-undo-x aria-label="Close this message">✕</button></p>` : ""}
     <label class="notes-find"><span class="sr-only">Search everything I've written</span><input type="search" id="wrFind" placeholder="🔍 Search" autocomplete="off" value="${esc(written.q)}"></label>
     <div class="wr-sort"><label>Show <select id="wrShow"><option value="all">everything</option><option value="journal">journal</option><option value="notes">notes</option></select></label>
       <label>Sort <select id="wrOrder"><option value="new">newest first</option><option value="old">oldest first</option></select></label></div>
-    ${journalLocked() ? `<button type="button" class="wr-locked" data-unlock>🔒 Your journal is locked. Tap to unlock it and see those entries too.</button>` : ""}
+    ${shut ? `<button type="button" class="wr-locked" data-unlock>🔒 Your ${shut} ${shut === "journal" ? "is" : "are"} locked. Tap to unlock and see everything.</button>` : ""}
     <div id="wrList"></div>`;
   wireWrittenClose();
   $("#wrShow").value = written.show;
@@ -141,15 +140,9 @@ function drawWrittenList() {
     drawWrittenList();
   });
   writtenSheet.querySelector("[data-unlock]")?.addEventListener("click", () => {
-    writtenSheet.innerHTML = writtenHead("Unlock my journal");
+    writtenSheet.innerHTML = writtenHead(`Unlock my ${shut}`);
     wireWrittenClose();
-    writtenSheet.append(
-      unlockForm(() => {
-        renderJournalList();
-        renderDiaryToday();
-        drawWrittenList();
-      }),
-    );
+    writtenSheet.append(unlockForm(shut, drawWrittenList));
   });
   // Only the rows change while someone searches, so the search box keeps the cursor.
   function drawRows() {
@@ -174,7 +167,7 @@ function drawWrittenList() {
           return `${head}<button type="button" class="wr-row" data-where="${it.where}" data-key="${esc(it.key)}"><span class="wr-date"><b>${d.getDate()}</b>${esc(d.toLocaleDateString(undefined, { weekday: "short" }))}</span><span class="wr-what"><b>${esc(it.title)}</b><small>${it.icon} ${esc(it.kind)}</small></span></button>`;
         })
         .join("") ||
-      `<p class="empty">${words.length ? "Nothing matches that search." : "Nothing here yet. What you write in Journal and Notes will be listed here by date."}</p>`;
+      `<p class="empty">${words.length ? "Nothing matches that search." : shut ? "Nothing to show until you unlock." : "Nothing here yet. What you write in Journal and Notes will be listed here by date."}</p>`;
     $("#wrList")
       .querySelectorAll(".wr-row")
       .forEach((b) => b.addEventListener("click", () => readWritten(b.dataset.where, b.dataset.key)));

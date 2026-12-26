@@ -8,6 +8,7 @@ import { store } from "../core/store.js";
 import { buddyNerd } from "./buddy-visits.js";
 import { keepingVerse, nameTab, pullTab, pullTabs, setMargin } from "./drawers.js";
 import { wireWordSearch, wordSearchHtml } from "./find-verse.js";
+import { journalLocked, notesLocked, openEntries } from "./journal-lock.js";
 import { JOURNAL_BOXES, NOTE_KINDS, renderJournal } from "./journal.js";
 import { keyRef } from "./my-reading.js";
 import { setBarsAway, setLastY } from "./navigation.js";
@@ -185,9 +186,9 @@ function journalHome() {
 // How many notes this person has written on a chapter.
 function myNotesCount(book, chapter) {
   const key = `${book}.${chapter}`;
-  const old = store.journalEntry(book, chapter);
+  const old = notesLocked() || journalLocked() ? null : store.journalEntry(book, chapter);
   return (
-    store.allEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length +
+    openEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length +
     (old && JOURNAL_BOXES.some((b) => (old[b.field] || "").trim()) ? 1 : 0)
   );
 }
@@ -463,7 +464,7 @@ export function renderNotes(book, chapter) {
         : "What was going on at the time",
       where: [era.title, era.dates].filter(Boolean).join(" · "),
       stage: "Who wrote it, when and for whom",
-      mine: mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
+      mine: notesLocked() ? "Locked" : mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
     };
     el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${n ? "" : waitingHtml(book)}
       ${openInHtml(book, chapter)}`;
