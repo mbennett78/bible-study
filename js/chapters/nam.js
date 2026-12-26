@@ -7,6 +7,12 @@ const sources = {
   baker2: "David W. Baker, Nahum, Habakkuk and Zephaniah, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_nam_1: { text: "Cambridge Bible for Schools and Colleges on Nahum 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nahum/1.htm" },
+  ell_nam_1: { text: "Ellicott's Commentary on Nahum 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/nahum/1.htm" },
+  cam_nam_2: { text: "Cambridge Bible for Schools and Colleges on Nahum 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nahum/2.htm" },
+  web_lionhunt: { text: "Lion Hunt of Ashurbanipal, Wikipedia", url: "https://en.wikipedia.org/wiki/Lion_Hunt_of_Ashurbanipal" },
+  cam_nam_3: { text: "Cambridge Bible for Schools and Colleges on Nahum 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nahum/3.htm" },
+  web_nineveh: { text: "Fall of Nineveh, Wikipedia", url: "https://en.wikipedia.org/wiki/Fall_of_Nineveh" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] }, {
@@ -24,7 +30,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["Comfort for victims", "Others stress that Nahum (whose name means \"comfort\") wrote for a people crushed by Assyria; the book assures victims that evil will not have the last word.", ["smithR"]],
     ],
     common: "Both books affirm God is \"slow to anger\" (Jonah 4:2; Nahum 1:3) and both mercy and justice belong to Him.",
-    bg: [["The fall of Nineveh", "Nahum announces the end of Nineveh, Assyria's capital, which had crushed many nations. It fell to the Babylonians and Medes in 612 BC. Yet Nahum also says, \"The LORD is good, a stronghold in the day of trouble\" (1:7).", "strong", ["robertson", "kitchen"]]],
+    bg: [
+      ["The fall of Nineveh", "Nahum announces the end of Nineveh, Assyria's capital, which had crushed many nations. It fell to the Babylonians and Medes in 612 BC. Yet Nahum also says, \"The LORD is good, a stronghold in the day of trouble\" (1:7).", "strong", ["robertson", "kitchen"]],
+      ["Good news for small nations", "For about a hundred years Assyria had taken Judah's money, burned its towns and moved its people. Kings lined up to pay it. When Nahum says that the yoke will be broken (1:13), people who heard it had never known life without that fear. His own name means \"comfort.\"", "good", ["cam_nam_1", "ell_nam_1"]],
+    ],
     refs: [["JON.4", "Jonah 4:2", "Slow to anger, abounding in love"], ["EXO.34", "Exodus 34:6-7", "The LORD's name proclaimed"], ["ISA.52", "Isaiah 52:7", "How lovely on the mountains"], ["ROM.10", "Romans 10:15", "Beautiful feet"]],
   },
   2: {
@@ -35,7 +44,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["2:11", "Where is the den of the lions?", "Assyria liked to picture its kings as lions."],
       ["2:13", "Behold, I am against you, declares the LORD of hosts", "I am against you, says the LORD of hosts. No empire, however cruel or strong, can stand against Him."],
     ],
-    bg: [["The fall of Nineveh, 612 BC", "Babylonian and Median armies captured Nineveh in 612 BC. A Babylonian chronicle records the siege. Ancient historians later wrote that a flood of the river broke part of the wall, which fits Nahum 2:6.", "strong", ["kitchen", "robertson"]]],
+    bg: [
+      ["The fall of Nineveh, 612 BC", "Babylonian and Median armies captured Nineveh in 612 BC. A Babylonian chronicle records the siege. Ancient historians later wrote that a flood of the river broke part of the wall, which fits Nahum 2:6.", "strong", ["kitchen", "robertson"]],
+      ["A palace full of lions", "Nineveh's kings loved lions. The walls of their palace were covered with carved scenes of lion hunts, which are now in the British Museum. Nahum asks where the lions' den is now (2:11-12). The city was so completely ruined that for more than two thousand years people weren't sure where it had been.", "strong", ["cam_nam_2", "web_lionhunt"]],
+    ],
     refs: [["ZEP.2", "Zephaniah 2:13-15", "Nineveh made a desolation"], ["ISA.10", "Isaiah 10:12", "The arrogant heart of Assyria's king"]],
   },
   3: {
@@ -46,7 +58,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["3:12", "All your fortifications are fig trees with ripe fruit", "All of Nineveh's fortresses are like fig trees with ripe figs. Shake them, and the fruit falls into the eater's mouth."],
       ["3:19", "On whom has not your evil passed continually?", "The book ends with the nations clapping at Nineveh's fall, for who had not suffered from its endless cruelty?"],
     ],
-    bg: [["Are you better than Thebes?", "\"Are you better than No-amon?\" (3:8). No-amon was Thebes, the great city of Egypt, protected by the Nile. Assyria itself had captured and plundered it in 663 BC. If Thebes fell, so could Nineveh.", "strong", ["robertson", "kitchen"]]],
+    bg: [
+      ["Are you better than Thebes?", "\"Are you better than No-amon?\" (3:8). No-amon was Thebes, the great city of Egypt, protected by the Nile. Assyria itself had captured and plundered it in 663 BC. If Thebes fell, so could Nineveh.", "strong", ["robertson", "kitchen"]],
+      ["A city that fell in three months", "Nineveh had walls wide enough for chariots, a moat and a huge store of food. Even so, it fell in the summer of 612 BC after about three months. The Babylonian record says that a great heap of plunder was carried away. Nahum had said its forts would drop like ripe figs when a tree is shaken (3:12).", "strong", ["cam_nam_3", "web_nineveh"]],
+    ],
     refs: [["EZK.24", "Ezekiel 24:6-9", "Woe to the bloody city"], ["REV.18", "Revelation 18", "The fall of a great proud city"], ["PSA.37", "Psalm 37:35-36", "The wicked pass away"]],
   },
 });

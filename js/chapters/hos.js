@@ -9,6 +9,17 @@ const sources = {
   hubbardD: "David A. Hubbard, Hosea and Joel and Amos, Tyndale Old Testament Commentaries (InterVarsity Press, 1989).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_hos_1: { text: "Cambridge Bible for Schools and Colleges on Hosea 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/1.htm" },
+  ell_hos_1: { text: "Ellicott's Commentary on Hosea 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/hosea/1.htm" },
+  cam_hos_2: { text: "Cambridge Bible for Schools and Colleges on Hosea 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/2.htm" },
+  cam_hos_4: { text: "Cambridge Bible for Schools and Colleges on Hosea 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/4.htm" },
+  cam_hos_6: { text: "Cambridge Bible for Schools and Colleges on Hosea 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/6.htm" },
+  cam_hos_7: { text: "Cambridge Bible for Schools and Colleges on Hosea 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/7.htm" },
+  cam_hos_9: { text: "Cambridge Bible for Schools and Colleges on Hosea 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/9.htm" },
+  cam_hos_10: { text: "Cambridge Bible for Schools and Colleges on Hosea 10, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/10.htm" },
+  cam_hos_11: { text: "Cambridge Bible for Schools and Colleges on Hosea 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/11.htm" },
+  cam_hos_12: { text: "Cambridge Bible for Schools and Colleges on Hosea 12, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/12.htm" },
+  cam_hos_14: { text: "Cambridge Bible for Schools and Colleges on Hosea 14, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/hosea/14.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] }, {
@@ -25,7 +36,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["A vision or acted parable", "Some older interpreters thought the marriage happened only in a vision, finding it hard to believe God would command it.", ["hubbardD"]],
     ],
     common: "All agree the main point is God's faithful, suffering love for an unfaithful people.",
-    bg: [["Children with message names", "God told Hosea to marry Gomer, and their children's names were messages: Jezreel, Lo-ruhamah (\"not pitied\"), and Lo-ammi (\"not My people\") (1:4-9). Then God promised to reverse them. Paul quotes this about Gentiles becoming God's people (Romans 9:25-26).", "strong", ["stuartM", "garrettH"]]],
+    bg: [
+      ["Children with message names", "God told Hosea to marry Gomer, and their children's names were messages: Jezreel, Lo-ruhamah (\"not pitied\"), and Lo-ammi (\"not My people\") (1:4-9). Then God promised to reverse them. Paul quotes this about Gentiles becoming God's people (Romans 9:25-26).", "strong", ["stuartM", "garrettH"]],
+      ["The last good years", "Hosea preached in the northern kingdom at about the same time as Isaiah and Micah did in Judah, from around 750 BC. The country was rich under Jeroboam II, then fell into murders and quick changes of king. Within about thirty years Assyria had ended it. Hosea is the only writing prophet who came from the north himself.", "good", ["cam_hos_1", "ell_hos_1"]],
+    ],
     w: [["רָחַם", "racham", "H7355", "to have compassion", "Tender love, related to the word for womb. Lo-ruhamah means \"she has not received compassion,\" but God promises, \"I will have compassion\" (2:23).", ["halot", "smithB"]]],
     refs: [["ROM.9", "Romans 9:25-26", "Not My people, now My people"], ["1PE.2", "1 Peter 2:10", "Once not a people, now God's people"], ["2KI.14", "2 Kings 14:23-29", "Jeroboam II"]],
   },
@@ -38,7 +52,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["2:19-20", "I will betroth you to Me forever", "God will betroth His people to Himself forever, in righteousness, justice, steadfast love, mercy and faithfulness. Then they will know the LORD."],
       ["2:23", "You are My people!", "God reverses the children's names: to Lo-ammi, \"not My people,\" He will say, You are My people, and they will say, You are my God."],
     ],
-    bg: [["A door of hope", "Israel had thanked Baal, the Canaanite storm god, for its grain and wine. God says He gave them (2:8), and He will lead her into the wilderness and speak kindly, making the Valley of Achor, the valley of trouble (Joshua 7:26), \"a door of hope\" (2:15).", "good", ["stuartM", "hubbardD"]]],
+    bg: [
+      ["A door of hope", "Israel had thanked Baal, the Canaanite storm god, for its grain and wine. God says He gave them (2:8), and He will lead her into the wilderness and speak kindly, making the Valley of Achor, the valley of trouble (Joshua 7:26), \"a door of hope\" (2:15).", "good", ["stuartM", "hubbardD"]],
+      ["Who sends the rain?", "Farmers in Canaan were taught that Baal sent rain and made the crops grow, and his festivals were loud and popular. Many in Israel worshiped the LORD and Baal at the same time, and even called the LORD \"Baali,\" which means \"my master\" (2:16). God wants a closer name: \"Ishi,\" \"my husband.\"", "strong", ["cam_hos_2"]],
+    ],
     w: [["בַּעַל", "ba'al", "H1167", "master, husband, Baal", "The word means \"master\" or \"owner\" and was also the name of the Canaanite god. God says Israel will call Him \"my husband\" (Ishi) and no longer \"my master\" (Baali) (2:16).", ["halot", "garrettH"]]],
     refs: [["JOS.7", "Joshua 7:26", "The valley of Achor"], ["EPH.5", "Ephesians 5:25-27", "Christ and His bride"], ["JER.2", "Jeremiah 2:2", "The devotion of your youth"]],
   },
@@ -59,7 +76,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["4:6", "My people are destroyed for lack of knowledge", "My people are destroyed for lack of knowledge. The priests rejected God's teaching, and the people perished for not knowing Him."],
       ["4:9", "Like people, like priest", "Like people, like priest. Those who should have led the people to God sinned just as they did, and both will answer for it."],
     ],
-    bg: [["Asking a stick for answers", "\"My people consult their wooden idol, and their diviner's wand informs them\" (4:12). Some people tried to learn the future from idols, or by watching which way sticks fell. Hosea finds this very sad. The living God had given them His own words, and they were asking a piece of wood.", "good", ["com_hosea_4_12"]]],
+    bg: [
+      ["Asking a stick for answers", "\"My people consult their wooden idol, and their diviner's wand informs them\" (4:12). Some people tried to learn the future from idols, or by watching which way sticks fell. Hosea finds this very sad. The living God had given them His own words, and they were asking a piece of wood.", "good", ["com_hosea_4_12"]],
+      ["A land without teachers", "Hosea blames the priests first (4:6-9). Their job was to teach God's law, but they earned more from people's sin offerings than from their obedience. Worship moved to hilltops and shady trees (4:13), as the Canaanites did it. When no one teaches what is right, everyone suffers, and even the land seems to mourn (4:3).", "strong", ["cam_hos_4"]],
+    ],
     w: [["דַּעַת", "da'at", "H1847", "knowledge", "In Hosea, \"knowledge of God\" is more than facts: it means a close, faithful relationship, like the knowing of husband and wife.", ["halot", "garrettH"]]],
     refs: [["JER.9", "Jeremiah 9:24", "Boast that he knows Me"], ["JHN.17", "John 17:3", "Eternal life is knowing God"]],
   },
@@ -81,7 +101,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["6:3", "Let us press on to know the LORD", "Let us press on to know the LORD. He will come as surely as the dawn, like spring rains that water the earth."],
       ["6:6", "I delight in loyalty rather than sacrifice", "God wants steadfast love more than sacrifice, and knowing Him more than burnt offerings. Jesus quoted this twice (Matthew 9:13; 12:7)."],
     ],
-    bg: [["Mercy, not sacrifice", "\"For I delight in loyalty rather than sacrifice, and in the knowledge of God rather than burnt offerings\" (6:6). Jesus quoted this twice to the Pharisees (Matthew 9:13; 12:7).", "strong", ["stuartM", "garrettH"]]],
+    bg: [
+      ["Mercy, not sacrifice", "\"For I delight in loyalty rather than sacrifice, and in the knowledge of God rather than burnt offerings\" (6:6). Jesus quoted this twice to the Pharisees (Matthew 9:13; 12:7).", "strong", ["stuartM", "garrettH"]],
+      ["Dew that goes away early", "On summer mornings in Israel the dew can be as heavy as light rain, and by breakfast time it's gone. God says their love for Him was like that (6:4). The spring rain in 6:3 was the last one before the dry season. It filled out the grain, so farmers waited and prayed for it.", "strong", ["cam_hos_6"]],
+    ],
     refs: [["MAT.9", "Matthew 9:13", "I desire compassion, not sacrifice"], ["MAT.12", "Matthew 12:7", "Jesus quotes Hosea 6:6"], ["1CO.15", "1 Corinthians 15:4", "Raised on the third day"]],
   },
   7: {
@@ -91,7 +114,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["7:11", "Like a silly dove, without sense", "Israel is like a silly dove, flying to Egypt and then to Assyria for help, but never to God."],
       ["7:14", "They do not cry to Me from their heart", "They wail on their beds for grain and wine, but they do not cry out to God from their hearts."],
     ],
-    bg: [["A half-baked cake", "\"Ephraim has become a cake not turned\" (7:8), burned on one side and raw on the other. Israel is also \"like a silly dove,\" flying back and forth between Egypt and Assyria for help (7:11).", "good", ["stuartM", "hubbardD"]]],
+    bg: [
+      ["A half-baked cake", "\"Ephraim has become a cake not turned\" (7:8), burned on one side and raw on the other. Israel is also \"like a silly dove,\" flying back and forth between Egypt and Assyria for help (7:11).", "good", ["stuartM", "hubbardD"]],
+      ["Four kings killed", "Hosea says, \"All their kings have fallen\" (7:7). In about twenty years four kings of Israel were murdered by the men who followed them (2 Kings 15). A baker's oven was a clay jar with a fire in the bottom, and flat bread was slapped on the sides. Left alone, it burned on one side, like the cake in 7:8.", "strong", ["cam_hos_7"]],
+    ],
     refs: [["REV.3", "Revelation 3:15-16", "Neither hot nor cold"], ["ISA.31", "Isaiah 31:1", "Woe to those who go to Egypt"]],
   },
   8: {
@@ -111,7 +137,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["9:10", "Like grapes in the wilderness", "When God first found Israel, it was like finding grapes in the desert, a delight. But they soon gave themselves to Baal."],
       ["9:17", "They will be wanderers among the nations", "Because they did not listen to God, they will become wanderers among the nations. This came true when Assyria scattered them."],
     ],
-    bg: [["As in the days of Gibeah", "\"They have gone deep in depravity as in the days of Gibeah\" (9:9; 10:9). Hosea points back to the terrible crime at Gibeah in Judges 19-21. Israel had fallen as low as its darkest days.", "good", ["stuartM", "garrettH"]]],
+    bg: [
+      ["As in the days of Gibeah", "\"They have gone deep in depravity as in the days of Gibeah\" (9:9; 10:9). Hosea points back to the terrible crime at Gibeah in Judges 19-21. Israel had fallen as low as its darkest days.", "good", ["stuartM", "garrettH"]],
+      ["No more harvest parties", "Harvest was the happiest time of year, with singing at the threshing floors. Hosea walks into such a party and says that it's nearly over (9:1). In Assyria, the people would eat food their law called unclean, with no temple in which to offer the first of it. Memphis was the oldest capital of Egypt, near the pyramids and the tombs of the kings (9:6).", "good", ["cam_hos_9"]],
+    ],
     refs: [["NUM.25", "Numbers 25", "Baal-peor"], ["2KI.17", "2 Kings 17:6", "Israel exiled to Assyria"]],
   },
   10: {
@@ -121,7 +150,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["10:8", "They will say to the mountains, Cover us!", "Facing judgment, people will cry to the mountains, Cover us, and to the hills, Fall on us. Jesus (Luke 23:30) and Revelation (6:16) use these words."],
       ["10:12", "Break up your fallow ground, for it is time to seek the LORD", "Sow righteousness and reap steadfast love. Break up your unplowed ground, for it is time to seek the LORD until He comes and showers righteousness on you."],
     ],
-    bg: [["Beth-aven", "Bethel means \"house of God.\" Because Israel worshiped a golden calf there, Hosea calls it Beth-aven, \"house of wickedness\" (10:5). The calf would be carried off to Assyria as tribute (10:6).", "good", ["stuartM", "hubbardD"]]],
+    bg: [
+      ["Beth-aven", "Bethel means \"house of God.\" Because Israel worshiped a golden calf there, Hosea calls it Beth-aven, \"house of wickedness\" (10:5). The calf would be carried off to Assyria as tribute (10:6).", "good", ["stuartM", "hubbardD"]],
+      ["Weeds in the furrows", "Hosea uses pictures from the farm because his listeners were farmers. \"Break up your fallow ground\" (10:12) means plowing land that had been left hard, so that seed could get in and rain could soak down. Oxen liked threshing, because they could eat as they walked. Plowing under a yoke was the hard work (10:11).", "strong", ["cam_hos_10"]],
+    ],
     refs: [["LUK.23", "Luke 23:30", "Mountains, fall on us"], ["JER.4", "Jeremiah 4:3", "Break up your fallow ground"], ["REV.6", "Revelation 6:16", "Fall on us"]],
   },
   11: {
@@ -133,7 +165,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["11:8", "How can I give you up?", "How can I give you up, Ephraim? God's heart is stirred within Him and His compassion is aroused. Admah and Zeboiim were destroyed with Sodom."],
       ["11:9", "I am God and not man", "God will not carry out His fierce anger, because He is God and not a man, the Holy One among them. His mercy is greater than human mercy."],
     ],
-    bg: [["\"Out of Egypt I called My son\"", "God remembers Israel's childhood: \"When Israel was a youth I loved him, and out of Egypt I called My son\" (11:1). Matthew 2:15 sees it fulfilled when the young Jesus came back from Egypt. \"How can I give you up, O Ephraim?\" (11:8).", "strong", ["stuartM", "garrettH"]]],
+    bg: [
+      ["\"Out of Egypt I called My son\"", "God remembers Israel's childhood: \"When Israel was a youth I loved him, and out of Egypt I called My son\" (11:1). Matthew 2:15 sees it fulfilled when the young Jesus came back from Egypt. \"How can I give you up, O Ephraim?\" (11:8).", "strong", ["stuartM", "garrettH"]],
+      ["Teaching a child to walk", "Hosea pictures God as a parent, holding a toddler by the arms and bending down to feed him (11:3-4). Most of Israel's neighbors thought of their gods as kings to be paid. Admah and Zeboiim (11:8) were towns destroyed along with Sodom. God can't bear to let that happen to His child.", "strong", ["cam_hos_11"]],
+    ],
     refs: [["MAT.2", "Matthew 2:15", "Out of Egypt I called My Son"], ["LUK.15", "Luke 15:20", "The father ran"], ["DEU.1", "Deuteronomy 1:31", "As a man carries his son"]],
   },
   12: {
@@ -143,7 +178,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["12:6", "Observe kindness and justice, and wait for your God continually", "So return to your God: hold on to love and justice, and wait for your God always."],
       ["12:8", "I have become rich", "Ephraim boasts: I am rich, and no one can find any sin in me. Wealth made them proud and blind to their dishonest scales (12:7)."],
     ],
-    bg: [["Like Jacob", "Hosea reminds Israel of their ancestor Jacob, who grabbed his brother's heel and wrestled with the angel and wept and sought His favor (12:3-4; Genesis 25:26; 32:24-28). Like Jacob, they need to return to God.", "good", ["stuartM", "smithB"]]],
+    bg: [
+      ["Like Jacob", "Hosea reminds Israel of their ancestor Jacob, who grabbed his brother's heel and wrestled with the angel and wept and sought His favor (12:3-4; Genesis 25:26; 32:24-28). Like Jacob, they need to return to God.", "good", ["stuartM", "smithB"]],
+      ["A dishonest scale", "Merchants weighed silver and grain on hand scales, and a cheat kept two sets of stones, one light and one heavy. The word for \"merchant\" in 12:7 is the same as \"Canaanite,\" since Canaan's coast was known for traders. Hosea says Israel had become just like them, and even bragged about it (12:8).", "strong", ["cam_hos_12"]],
+    ],
     refs: [["GEN.32", "Genesis 32:24-30", "Jacob wrestles"], ["MIC.6", "Micah 6:8", "Do justice, love kindness"], ["REV.3", "Revelation 3:17", "I am rich"]],
   },
   13: {
@@ -164,7 +202,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["14:5", "I will be like the dew to Israel", "God will be like dew to Israel, quiet and refreshing. Israel will blossom like a lily and put down roots like the cedars of Lebanon."],
       ["14:9", "The ways of the LORD are right", "Whoever is wise will understand these things. The ways of the LORD are right; the righteous walk in them, but rebels stumble."],
     ],
-    bg: [["Like the dew", "Hosea ends with an invitation to return and God's promise: \"I will heal their apostasy, I will love them freely... I will be like the dew to Israel\" (14:4-5). In the dry summer, heavy morning dew kept plants alive.", "good", ["stuartM", "hubbardD"]]],
+    bg: [
+      ["Like the dew", "Hosea ends with an invitation to return and God's promise: \"I will heal their apostasy, I will love them freely... I will be like the dew to Israel\" (14:4-5). In the dry summer, heavy morning dew kept plants alive.", "good", ["stuartM", "hubbardD"]],
+      ["Orchards and cedars", "Lebanon, to the north, was the greenest place that Israel knew, with snow, springs, cedars and good wine. Olive trees live for hundreds of years, and their roots go deep. Israel had trusted Assyria's horses. Here they put that trust down, and God promises them shade, fruit and flowers like a garden (14:5-7).", "good", ["cam_hos_14"]],
+    ],
     refs: [["LUK.15", "Luke 15:18-24", "I will get up and go to my father"], ["JER.3", "Jeremiah 3:22", "I will heal your faithlessness"]],
   },
 });

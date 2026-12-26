@@ -26,6 +26,33 @@ const sources = {
   milgrom: "Jacob Milgrom, Leviticus 1-16, Anchor Bible 3 (Doubleday, 1991).",
   ross: "Allen P. Ross, Holiness to the LORD: A Guide to the Exposition of the Book of Leviticus (Baker, 2002).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_lev_2: { text: "Cambridge Bible for Schools and Colleges on Leviticus 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/2.htm" },
+  ell_lev_2: { text: "Ellicott's Commentary on Leviticus 2, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/2.htm" },
+  ell_lev_3: { text: "Ellicott's Commentary on Leviticus 3, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/3.htm" },
+  pul_lev_3: { text: "Pulpit Commentary on Leviticus 3, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/leviticus/3.htm" },
+  ell_lev_4: { text: "Ellicott's Commentary on Leviticus 4, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/4.htm" },
+  pul_lev_4: { text: "Pulpit Commentary on Leviticus 4, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/leviticus/4.htm" },
+  cam_lev_7: { text: "Cambridge Bible for Schools and Colleges on Leviticus 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/7.htm" },
+  web_marseille: { text: "Marseille Tariff, Wikipedia", url: "https://en.wikipedia.org/wiki/Marseille_Tariff" },
+  cam_lev_8: { text: "Cambridge Bible for Schools and Colleges on Leviticus 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/8.htm" },
+  dict_priest: { text: "Bible dictionaries on \"Priest\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/p/priest.htm" },
+  web_israelites: { text: "Israelite highland settlement, Wikipedia", url: "https://en.wikipedia.org/wiki/Israelite_highland_settlement" },
+  cam_lev_13: { text: "Cambridge Bible for Schools and Colleges on Leviticus 13, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/13.htm" },
+  web_tzaraath: { text: "Tzaraath, Wikipedia", url: "https://en.wikipedia.org/wiki/Tzaraath" },
+  ell_lev_14: { text: "Ellicott's Commentary on Leviticus 14, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/14.htm" },
+  cam_luk_2: { text: "Cambridge Bible for Schools and Colleges on Luke 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/luke/2.htm" },
+  cam_lev_16: { text: "Cambridge Bible for Schools and Colleges on Leviticus 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/16.htm" },
+  web_scapegoat: { text: "Scapegoat, Wikipedia", url: "https://en.wikipedia.org/wiki/Scapegoat" },
+  web_hammurabi: { text: "Code of Hammurabi, Wikipedia", url: "https://en.wikipedia.org/wiki/Code_of_Hammurabi" },
+  ell_lev_18: { text: "Ellicott's Commentary on Leviticus 18, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/18.htm" },
+  cam_lev_19: { text: "Cambridge Bible for Schools and Colleges on Leviticus 19, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/19.htm" },
+  ell_lev_19: { text: "Ellicott's Commentary on Leviticus 19, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/19.htm" },
+  cam_lev_23: { text: "Cambridge Bible for Schools and Colleges on Leviticus 23, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/23.htm" },
+  cam_lev_24: { text: "Cambridge Bible for Schools and Colleges on Leviticus 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/24.htm" },
+  ell_lev_24: { text: "Ellicott's Commentary on Leviticus 24, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/24.htm" },
+  web_treaty: { text: "The covenant at Shechem compared with other ancient treaties, ESV Global Study Bible", url: "https://www.esv.org/resources/esv-global-study-bible/chart-06-05" },
+  cam_lev_27: { text: "Cambridge Bible for Schools and Colleges on Leviticus 27, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/27.htm" },
+  ell_lev_27: { text: "Ellicott's Commentary on Leviticus 27, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/leviticus/27.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
@@ -54,6 +81,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     bg: [
       ["Where frankincense came from", "Frankincense is dried sap from a tree that grows in southern Arabia and East Africa. Traders carried it hundreds of miles, so it was expensive. When it burned it made a sweet smell. The wise men brought it to Jesus too (Matthew 2:11).", "strong", ["dict_frankincense"]],
       ["Why salt mattered", "Salt keeps food from spoiling, so it became a picture of something that lasts. Israel's salt came from around the Dead Sea. A promise that would not end was called a covenant of salt (Numbers 18:19), which helps explain \"the salt of the covenant\" (2:13).", "good", ["dict_salt", "com_leviticus_2_13"]],
+      ["No honey on the altar", "Many nations brought honey along with their sacrifices, because they thought of an offering as food for a god. Israel was told not to burn honey or yeast on the altar (2:11). The Bible doesn't say why. Many think it is because both make dough and juice ferment. They could still be brought as firstfruits (2:12).", "good", ["cam_lev_2", "ell_lev_2"]],
     ],
     w: [["מִנְחָה", "minchah", "H4503", "gift, tribute, grain offering", "The word first meant a gift brought to honor a greater person, like Jacob's present to Esau (Genesis 32:13). The grain offering was a gift of the harvest to God, offered with salt, called \"the salt of the covenant\" (2:13).", ["halot", "wenham"]]],
     refs: [["MAT.5", "Matthew 5:13", "You are the salt of the earth"], ["COL.4", "Colossians 4:6", "Speech seasoned with salt"]],
@@ -65,7 +93,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["3:16", "All fat is the LORD's", "In the peace offering, the fat was burned on the altar as a pleasing aroma. All the fat belongs to the LORD; the richest part was His."],
       ["3:17", "Neither fat nor blood", "A lasting rule \"throughout your generations.\""],
     ],
-    bg: [["Meat was a special treat", "Most families ate bread, vegetables, fruit and milk foods. Meat was for special days. So when a family brought a peace offering and ate it together (7:15-16), it was a feast, a happy meal shared with God and with each other.", "good", ["dict_food", "com_leviticus_7_15"]]],
+    bg: [
+      ["Meat was a special treat", "Most families ate bread, vegetables, fruit and milk foods. Meat was for special days. So when a family brought a peace offering and ate it together (7:15-16), it was a feast, a happy meal shared with God and with each other.", "good", ["dict_food", "com_leviticus_7_15"]],
+      ["The best part", "In the ancient world, the fat was thought of as the best and richest part of the animal. \"The fat of the land\" meant the best of everything (Genesis 45:18). So the fat was given to God on the altar (3:16). The family and the priests shared the rest of the meat.", "good", ["ell_lev_3", "pul_lev_3"]],
+    ],
     w: [["שְׁלָמִים", "shelamim", "H8002", "peace offering, fellowship offering", "From the same root as shalom. Unlike the burnt offering, most of this sacrifice was eaten by the worshiper and family, a meal shared in God's presence (7:15).", ["halot", "milgrom"]]],
     refs: [["EPH.2", "Ephesians 2:14", "He Himself is our peace"], ["COL.1", "Colossians 1:20", "Peace through the blood of His cross"]],
   },
@@ -77,7 +108,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["4:12", "Outside the camp", "Hebrews 13:11-12 notes that Jesus also suffered outside the gate."],
       ["4:31", "He will be forgiven", "Each section on sin offerings ends with the same promise: the priest will make atonement for him, and he will be forgiven."],
     ],
-    bg: [["The horns of the altar", "The priest put blood on the \"horns\" of the altar (4:7). These were points that stood up at its four corners. Archaeologists have found altars with four horns at Beersheba, Megiddo and other places in Israel, so we know what they looked like.", "strong", ["web_altar", "dict_horns_of_the_altar"]]],
+    bg: [
+      ["The horns of the altar", "The priest put blood on the \"horns\" of the altar (4:7). These were points that stood up at its four corners. Archaeologists have found altars with four horns at Beersheba, Megiddo and other places in Israel, so we know what they looked like.", "strong", ["web_altar", "dict_horns_of_the_altar"]],
+      ["Four kinds of people", "The chapter goes in order: the high priest, the whole people, a leader, and then an ordinary person (4:3, 13, 22, 27). A priest's sin called for a bull, the costliest animal. An ordinary person brought a female goat or lamb. The more someone led others, the more serious the sin was.", "good", ["ell_lev_4", "pul_lev_4"]],
+    ],
     w: [["חַטָּאת", "chatta't", "H2403", "sin; sin offering", "The same Hebrew word names both the sin and the offering that deals with it. Some scholars call it the \"purification offering,\" because its blood cleansed the sanctuary from the stain of sin. It covered sins done unintentionally (4:2).", ["halot", "milgrom"]]],
     refs: [["HEB.13", "Hebrews 13:11-12", "Jesus suffered outside the gate"], ["PSA.19", "Psalm 19:12", "Acquit me of hidden faults"], ["2CO.5", "2 Corinthians 5:21", "He made Him who knew no sin to be sin"]],
   },
@@ -112,7 +146,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["7:16", "A vow or a freewill offering", "Worship included both promised and spontaneous gifts."],
       ["7:20", "Unclean", "Holy things are to be handled with reverence. Paul warns similarly about the Lord's Supper (1 Corinthians 11:27-29)."],
     ],
-    bg: [["Eaten the same day", "A thanksgiving offering had to be eaten on the day it was offered, with nothing left until morning (7:15). Thanks to God was meant to be shared at once with family and friends, not stored away.", "good", ["milgrom", "ross"]]],
+    bg: [
+      ["Eaten the same day", "A thanksgiving offering had to be eaten on the day it was offered, with nothing left until morning (7:15). Thanks to God was meant to be shared at once with family and friends, not stored away.", "good", ["milgrom", "ross"]],
+      ["The priests' pay", "Priests had no farms of their own, so parts of the offerings were their food. The breast and the right thigh went to them (7:31-32). Other nations did this too. A stone price list from the city of Carthage, about 2,200 years old, tells how much silver and meat the priests got for each kind of animal.", "strong", ["cam_lev_7", "web_marseille"]],
+    ],
     refs: [["HEB.13", "Hebrews 13:15", "A sacrifice of praise"], ["1CO.11", "1 Corinthians 11:27-29", "Eating in an unworthy manner"]],
   },
   8: {
@@ -122,7 +159,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["8:12", "Anointed him to consecrate him", "Messiah means \"anointed one.\" Psalm 133:2 pictures the oil running down Aaron's beard."],
       ["8:36", "Did all the things", "The chapter repeats \"just as the LORD commanded Moses\" seven times."],
     ],
-    bg: [["Ear, thumb and toe", "At Aaron's ordination, Moses put blood on the right ear, right thumb and right big toe of Aaron and his sons (8:23-24). Many interpreters see the whole person set apart: ears to hear God, hands to serve, feet to walk in His ways. The ordination lasted seven days (8:33).", "good", ["wenham", "ross"]]],
+    bg: [
+      ["Ear, thumb and toe", "At Aaron's ordination, Moses put blood on the right ear, right thumb and right big toe of Aaron and his sons (8:23-24). Many interpreters see the whole person set apart: ears to hear God, hands to serve, feet to walk in His ways. The ordination lasted seven days (8:33).", "good", ["wenham", "ross"]],
+      ["Washed and dressed", "Moses washed the priests, dressed them and put oil on them (8:6-12). Their clothes were white linen, and the high priest wore bright colors, gold and precious stones over his. The whole people were called to the doorway to watch, so nothing about it was a secret (8:3-4). After that day, everyone knew who the priests were.", "good", ["cam_lev_8", "dict_priest"]],
+    ],
     refs: [["EXO.29", "Exodus 29", "The ordination commanded"], ["PSA.133", "Psalm 133:2", "Like the precious oil upon Aaron's beard"], ["HEB.5", "Hebrews 5:1-5", "Every high priest taken from among men"]],
   },
   9: {
@@ -159,7 +199,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["A mark of separation", "Others stress that the rules simply set Israel apart from the nations, which is why Peter's vision about food came with the call to the Gentiles (Acts 10).", ["ross"]],
     ],
     common: "All agree that the rules taught Israel to be different for God, and that the New Testament declares all foods clean in Christ (Mark 7:19; Acts 10:15).",
-    bg: [["Why some animals were unclean", "Scholars have offered several reasons for the food laws: health, separating Israel from pagan worship, or a symbol of wholeness in which creatures that fit their kind were clean. The chapter itself gives the main reason: \"be holy, for I am holy\" (11:44; 1 Peter 1:16). In the New Testament, Jesus declared all foods clean (Mark 7:19) and Peter saw a vision about it (Acts 10).", "good", ["wenham", "milgrom", "hartley"]]],
+    bg: [
+      ["Why some animals were unclean", "Scholars have offered several reasons for the food laws: health, separating Israel from pagan worship, or a symbol of wholeness in which creatures that fit their kind were clean. The chapter itself gives the main reason: \"be holy, for I am holy\" (11:44; 1 Peter 1:16). In the New Testament, Jesus declared all foods clean (Mark 7:19) and Peter saw a vision about it (Acts 10).", "good", ["wenham", "milgrom", "hartley"]],
+      ["Pigs in the hill country", "Archaeologists sort through old animal bones to see what people ate. In the small hill villages of early Israel, they find almost no pig bones. In Philistine cities near the coast, they find many. Later the picture is more mixed, but the food on the table did mark people off from their neighbors.", "strong", ["web_israelites"]],
+    ],
     refs: [["1PE.1", "1 Peter 1:15-16", "You shall be holy, for I am holy"], ["MRK.7", "Mark 7:18-19", "He declared all foods clean"], ["ACT.10", "Acts 10:9-16", "Peter's vision"]],
   },
   12: {
@@ -180,6 +223,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     bg: [
       ["Waiting seven days", "The priest looked at the skin, had the person stay apart for seven days, and then looked again (13:4-6). Sometimes he waited seven days more. He was not to decide in a hurry, because the answer changed where a person could live (13:46).", "good", ["bible13"]],
       ["Coming home again", "Being unclean did not mean a person was bad, and it did not have to last forever. The very next chapter tells how someone who got well was welcomed back into the camp (14:1-9).", "scripture", ["bible13", "com_leviticus_14_2"]],
+      ["More than one sickness", "The Hebrew word here is tsaraath. Older Bibles say \"leprosy,\" but the signs in this chapter don't match only that one disease, and it could show up on cloth and on house walls too (13:47; 14:34). Most scholars think that it covered many kinds of skin trouble, and mold as well.", "strong", ["cam_lev_13", "web_tzaraath"]],
     ],
     w: [["צָרַעַת", "tsara'at", "H6883", "a skin disease (often translated leprosy), or mold on cloth or walls", "Not the same as modern leprosy (Hansen's disease). The word covers several skin conditions and even mildew.", ["halot", "hartley"]]],
     refs: [["MRK.1", "Mark 1:40-45", "Jesus touches and cleanses a leper"], ["LUK.17", "Luke 17:11-19", "Ten lepers healed"]],
@@ -191,7 +235,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["14:7", "Let the live bird go free", "For a person healed of a skin disease, one bird was killed and another dipped in its blood and released into the open field. A picture of cleansing and freedom."],
       ["14:14", "Ear, thumb and toe", "The same marks as a priest's ordination. The healed person is restored to the worshiping community."],
     ],
-    bg: [["Two birds", "To cleanse a healed person, one bird was killed over fresh water, and the other was dipped in its blood and set free over an open field (14:4-7). It was a vivid picture of a life restored and released. Jesus told a healed leper to show himself to the priest and offer what Moses commanded (Mark 1:44).", "good", ["wenham", "ross"]]],
+    bg: [
+      ["Two birds", "To cleanse a healed person, one bird was killed over fresh water, and the other was dipped in its blood and set free over an open field (14:4-7). It was a vivid picture of a life restored and released. Jesus told a healed leper to show himself to the priest and offer what Moses commanded (Mark 1:44).", "good", ["wenham", "ross"]],
+      ["A gift for every budget", "The offering for a healed person was three lambs, but someone poor could bring one lamb and two birds (14:10, 21-22). The law does this several times. Mary and Joseph brought two birds when Jesus was a baby, which was the gift of a family without much money (Leviticus 12:8; Luke 2:24).", "scripture", ["ell_lev_14", "cam_luk_2"]],
+    ],
     refs: [["MAT.8", "Matthew 8:4", "Show yourself to the priest"], ["LUK.5", "Luke 5:12-14", "Offer for your cleansing"]],
   },
   15: {
@@ -214,6 +261,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     bg: [
       ["Yom Kippur today", "Jewish people still keep the Day of Atonement every fall. In Hebrew it is called Yom Kippur. There has been no temple since AD 70, so there are no offerings. Many people spend the day fasting, praying and asking God and one another to forgive them.", "strong", ["web_yom"]],
       ["A plain white robe", "On most days the high priest wore beautiful clothes with gold, blue and purple. On this day he washed and put on simple white linen (16:4). He came before God humbly, not dressed like a king.", "good", ["com_leviticus_16_4"]],
+      ["The goat sent away", "Aaron cast lots over two goats. One was offered, and one carried the people's sins off to the wilderness (16:8-10, 21-22). Later Jewish writings say that booths were set up along the road, so people could walk with the man who led it. Our word \"scapegoat\" comes from an early English Bible.", "good", ["cam_lev_16", "web_scapegoat"]],
     ],
     w: [["עֲזָאזֵל", "azazel", "H5799", "scapegoat; or the name of a place or being", "The meaning is uncertain. It may mean \"the goat that goes away,\" \"complete removal,\" or a wilderness place or demon. All agree the goat carries sin far away.", ["halot", "milgrom"]]],
     refs: [["HEB.9", "Hebrews 9:6-14", "Christ entered the holy place once for all"], ["HEB.10", "Hebrews 10:1-4", "Reminders of sins year by year"], ["PSA.103", "Psalm 103:12", "As far as the east is from the west"]],
@@ -238,7 +286,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["18:21", "Molech", "A god whose worship involved burning children."],
       ["18:28", "The land will spew you out", "God judges His own people by the same standard."],
     ],
-    bg: [["Not like Egypt or Canaan", "\"You shall not do what is done in the land of Egypt... nor in the land of Canaan\" (18:3). The chapter guards family life and forbids offering children to Molech (18:21). Israel was called to be different from the nations around it.", "good", ["wenham", "ross"]]],
+    bg: [
+      ["Not like Egypt or Canaan", "\"You shall not do what is done in the land of Egypt... nor in the land of Canaan\" (18:3). The chapter guards family life and forbids offering children to Molech (18:21). Israel was called to be different from the nations around it.", "good", ["wenham", "ross"]],
+      ["Laws about marriage nearby", "Other nations had rules on who could marry whom. The laws of Hammurabi in Babylon forbid some close marriages. But Egyptians could marry a full sister, and so could Assyrians, while in Athens a man could marry a half sister. This chapter gives Israel one clear list, and it was the same for everyone.", "strong", ["web_hammurabi", "ell_lev_18"]],
+    ],
     refs: [["1CO.6", "1 Corinthians 6:9-11", "Such were some of you; but you were washed"], ["ROM.10", "Romans 10:5", "The man who practices the righteousness of the law"]],
   },
   19: {
@@ -249,7 +300,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["19:18", "Love your neighbor as yourself", "Jesus calls this the second greatest commandment (Matthew 22:39)."],
       ["19:34", "Love him as yourself", "Love reaches to the foreigner too, \"for you were aliens in the land of Egypt.\""],
     ],
-    bg: [["Love your neighbor", "\"You shall love your neighbor as yourself\" (19:18) comes in the middle of practical laws: leave grain for the poor at the edges of the field (19:9-10), pay workers the same day (19:13), and love the foreigner as yourself (19:34). Jesus called it the second greatest commandment (Matthew 22:39). Boaz followed the gleaning law with Ruth (Ruth 2).", "strong", ["wenham", "hartley"]]],
+    bg: [
+      ["Love your neighbor", "\"You shall love your neighbor as yourself\" (19:18) comes in the middle of practical laws: leave grain for the poor at the edges of the field (19:9-10), pay workers the same day (19:13), and love the foreigner as yourself (19:34). Jesus called it the second greatest commandment (Matthew 22:39). Boaz followed the gleaning law with Ruth (Ruth 2).", "strong", ["wenham", "hartley"]],
+      ["A corner left for the poor", "Wheat and barley were cut by hand with a sickle, so it was easy to miss some. Landowners were told to leave the edges and the dropped stalks for the poor and the foreigner (19:9-10). That way hungry people could gather food for themselves. Ruth did just that in Bethlehem (Ruth 2:2-3).", "scripture", ["cam_lev_19", "ell_lev_19"]],
+    ],
     w: [["קָדוֹשׁ", "qadosh", "H6918", "holy, set apart", "\"You shall be holy, for I the LORD your God am holy\" (19:2). Holy means set apart for God, and this chapter shows it reaches into farming, business, family and how people treat the deaf and blind (19:14).", ["halot", "milgrom"]]],
     refs: [["MAT.22", "Matthew 22:39", "The second is like it"], ["LUK.10", "Luke 10:25-37", "The good Samaritan"], ["JAS.2", "James 2:8", "The royal law"], ["RUT.2", "Ruth 2", "Ruth gleans"]],
   },
@@ -291,7 +345,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["23:15-16", "Fifty days", "The Feast of Weeks, called Pentecost (\"fiftieth\") in Greek, when the Spirit came (Acts 2:1)."],
       ["23:42-43", "Live in booths", "So that each generation remembers that God made Israel live in booths when He brought them out of Egypt."],
     ],
-    bg: [["Israel's calendar of feasts", "The chapter lists the sacred times: the weekly Sabbath, Passover, Unleavened Bread, Firstfruits, the Feast of Weeks fifty days later (later called Pentecost), Trumpets, the Day of Atonement and Booths. Christ died at Passover, Paul calls Him \"the first fruits\" of those raised (1 Corinthians 15:20), and the Spirit came at Pentecost (Acts 2:1).", "strong", ["wenham", "hartley"]]],
+    bg: [
+      ["Israel's calendar of feasts", "The chapter lists the sacred times: the weekly Sabbath, Passover, Unleavened Bread, Firstfruits, the Feast of Weeks fifty days later (later called Pentecost), Trumpets, the Day of Atonement and Booths. Christ died at Passover, Paul calls Him \"the first fruits\" of those raised (1 Corinthians 15:20), and the Spirit came at Pentecost (Acts 2:1).", "strong", ["wenham", "hartley"]],
+      ["Feasts that follow the farm", "The feasts match the farming year in Israel. The first barley was cut in early spring, near Passover. The wheat came in about seven weeks later. The Feast of Booths came in the fall, when the grapes and olives were gathered in (23:10, 16, 39). People thanked God for each harvest as it came.", "strong", ["cam_lev_23"]],
+    ],
     w: [["מוֹעֵד", "mo'ed", "H4150", "appointed time, meeting, festival", "The feasts are \"the LORD's appointed times\" (23:2). The same word names the \"tent of meeting.\" These were dates set by God to meet with His people.", ["halot", "milgrom"]]],
     refs: [["1CO.15", "1 Corinthians 15:20", "Christ, the first fruits"], ["ACT.2", "Acts 2:1", "The day of Pentecost"], ["JHN.7", "John 7:37-38", "On the last day of the feast"]],
   },
@@ -302,7 +359,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["24:8", "Every Sabbath day", "Twelve loaves for the twelve tribes. David once ate this bread (1 Samuel 21:6), and Jesus referred to it (Mark 2:26)."],
       ["24:22", "One standard", "The same law for everyone, foreigner and Israelite."],
     ],
-    bg: [["One law for everyone", "A man with an Israelite mother and an Egyptian father cursed God's name (24:10-11). God ruled that the same law applied to the foreigner and the native-born (24:22). \"Eye for eye\" here (24:20) set a limit for judges, so punishment fit the crime.", "good", ["wenham", "hartley"]]],
+    bg: [
+      ["One law for everyone", "A man with an Israelite mother and an Egyptian father cursed God's name (24:10-11). God ruled that the same law applied to the foreigner and the native-born (24:22). \"Eye for eye\" here (24:20) set a limit for judges, so punishment fit the crime.", "good", ["wenham", "hartley"]],
+      ["Bread before God", "Twelve loaves sat on a gold table, set out fresh every Sabbath (24:5-8). Babylon's priests set out loaves for their gods too. In Israel the priests ate the bread, and the twelve loaves stood for the twelve tribes (24:9). David was once given this bread when he was hungry, and Jesus told about it (Matthew 12:3-4).", "good", ["cam_lev_24", "ell_lev_24"]],
+    ],
     refs: [["MRK.2", "Mark 2:25-26", "David ate the consecrated bread"], ["EXO.25", "Exodus 25:30", "The bread of the Presence"]],
   },
   25: {
@@ -328,7 +388,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["26:40-42", "If they confess their iniquity... I will remember My covenant", "Even after judgment, the door to return stays open."],
       ["26:44", "I will not reject them", "God's faithfulness outlasts Israel's unfaithfulness."],
     ],
-    bg: [["Blessings, warnings and hope", "Like Deuteronomy 28, this chapter sets out blessings for obedience and warnings for disobedience, ending with exile from the land (26:33). Yet God promises that even then He will remember His covenant with Abraham, Isaac and Jacob (26:42-45). The exile and return later came to pass.", "strong", ["wenham", "hartley"]]],
+    bg: [
+      ["Blessings, warnings and hope", "Like Deuteronomy 28, this chapter sets out blessings for obedience and warnings for disobedience, ending with exile from the land (26:33). Yet God promises that even then He will remember His covenant with Abraham, Isaac and Jacob (26:42-45). The exile and return later came to pass.", "strong", ["wenham", "hartley"]],
+      ["Tablets with blessings and curses", "Agreements between nations long ago often ended with a list of good things for keeping them and troubles for breaking them. The laws of Hammurabi end that way too. People listening to this chapter would have known the pattern. The hope at the end, that God will still remember them, is what stands out (26:44-45).", "strong", ["web_hammurabi", "web_treaty"]],
+    ],
     refs: [["DEU.28", "Deuteronomy 28", "Blessings and curses"], ["2CO.6", "2 Corinthians 6:16", "I will dwell in them and walk among them"], ["2CH.36", "2 Chronicles 36:20-21", "The land enjoyed its sabbaths"]],
   },
   27: {
@@ -338,7 +401,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["27:30", "The tithe is holy to the LORD", "A tenth of the harvest belonged to God already."],
       ["27:34", "At Mount Sinai", "Leviticus ends where it began, with God speaking."],
     ],
-    bg: [["Vows and tithes", "The book ends with rules for keeping promises made to God and for the tithe: \"all the tithe of the land... is holy to the LORD\" (27:30). Making a vow was voluntary, but keeping it was not (Ecclesiastes 5:4-5).", "good", ["wenham", "ross"]]],
+    bg: [
+      ["Vows and tithes", "The book ends with rules for keeping promises made to God and for the tithe: \"all the tithe of the land... is holy to the LORD\" (27:30). Making a vow was voluntary, but keeping it was not (Ecclesiastes 5:4-5).", "good", ["wenham", "ross"]],
+      ["What was a promise worth?", "Someone could promise a person to God and then pay silver to the priests in place of serving (27:2-8). The amounts go up to fifty shekels. That was a great deal of money, so it was not a promise to make lightly. The priest could lower the price for someone poor (27:8).", "good", ["cam_lev_27", "ell_lev_27"]],
+    ],
     refs: [["ECC.5", "Ecclesiastes 5:4-5", "Pay what you vow"], ["MAL.3", "Malachi 3:10", "Bring the whole tithe"]],
   },
 });

@@ -18,6 +18,34 @@ const sources = {
   duguidE: "Iain M. Duguid, Ezekiel, NIV Application Commentary (Zondervan, 1999).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_ezk_1: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/1.htm" },
+  ell_ezk_1: { text: "Ellicott's Commentary on Ezekiel 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/ezekiel/1.htm" },
+  cam_ezk_4: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/4.htm" },
+  web_nippur: { text: "Nippur, Wikipedia", url: "https://en.wikipedia.org/wiki/Nippur" },
+  cam_ezk_8: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/8.htm" },
+  cam_ezk_11: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/11.htm" },
+  cam_ezk_12: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 12, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/12.htm" },
+  web_lachish: { text: "Siege of Lachish, Wikipedia", url: "https://en.wikipedia.org/wiki/Siege_of_Lachish" },
+  cam_ezk_16: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/16.htm" },
+  cam_ezk_17: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/17.htm" },
+  cam_ezk_19: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 19, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/19.htm" },
+  cam_ezk_21: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 21, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/21.htm" },
+  web_liver: { text: "Mesopotamian divination, Wikipedia", url: "https://en.wikipedia.org/wiki/Mesopotamian_divination" },
+  cam_ezk_24: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/24.htm" },
+  cam_ezk_26: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 26, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/26.htm" },
+  ell_ezk_26: { text: "Ellicott's Commentary on Ezekiel 26, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/ezekiel/26.htm" },
+  web_tyre: { text: "Siege of Tyre (332 BC), Wikipedia", url: "https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)" },
+  cam_ezk_27: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 27, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/27.htm" },
+  web_phoenician: { text: "Phoenicia, Wikipedia", url: "https://en.wikipedia.org/wiki/Phoenicia" },
+  cam_ezk_28: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 28, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/28.htm" },
+  cam_ezk_29: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 29, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/29.htm" },
+  cam_ezk_30: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 30, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/30.htm" },
+  cam_ezk_33: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 33, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/33.htm" },
+  cam_ezk_37: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 37, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/37.htm" },
+  cam_ezk_38: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 38, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/38.htm" },
+  cam_ezk_40: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 40, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/40.htm" },
+  cam_ezk_45: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 45, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/45.htm" },
+  cam_ezk_47: { text: "Cambridge Bible for Schools and Colleges on Ezekiel 47, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ezekiel/47.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
@@ -29,7 +57,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["1:16", "A wheel within a wheel", "Able to go any direction: God is not limited to Jerusalem."],
       ["1:28", "Such was the appearance of the likeness of the glory of the LORD", "Ezekiel piles up careful words: \"the appearance of the likeness of the glory.\" He is describing something beyond words, and he falls on his face before it."],
     ],
-    bg: [["The exiles by the Chebar", "Babylonian business records from Nippur mention the Kabaru canal and Jewish names, matching the setting of the exiles who were taken with King Jehoiachin in 597 BC.", "strong", ["kitchen", "block"]]],
+    bg: [
+      ["The exiles by the Chebar", "Babylonian business records from Nippur mention the Kabaru canal and Jewish names, matching the setting of the exiles who were taken with King Jehoiachin in 597 BC.", "strong", ["kitchen", "block"]],
+      ["Young and far from home", "Priests began serving at the temple at age thirty. Many think \"the thirtieth year\" (1:1) means that Ezekiel had just turned thirty, five years into exile and hundreds of miles from any temple. That's when God's glory came to him, in Babylon. God wasn't tied to one building.", "good", ["cam_ezk_1", "ell_ezk_1"]],
+    ],
     refs: [["REV.4", "Revelation 4:2-8", "The throne and four living creatures"], ["ISA.6", "Isaiah 6:1-5", "Isaiah's vision of the Lord"], ["DAN.7", "Daniel 7:9-10", "A fiery throne with wheels"]],
   },
   2: {
@@ -60,7 +91,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["4:4-6", "Lie on your left side... bear their iniquity", "Ezekiel lay on his left side 390 days for Israel and on his right side 40 days for Judah, one day for each year of their sin."],
       ["4:9", "Wheat, barley, beans, lentils, millet and spelt", "Scraping together whatever grain is left."],
     ],
-    bg: [["Sermons without words", "Ezekiel acted out Jerusalem's siege: a model city on a clay brick, lying on his left side 390 days and on his right 40 days, and eating rationed bread (4:1-10). When he protested baking over human dung, God allowed cow dung instead (4:14-15). His actions spoke when words were ignored.", "good", ["block", "duguidE"]]],
+    bg: [
+      ["Sermons without words", "Ezekiel acted out Jerusalem's siege: a model city on a clay brick, lying on his left side 390 days and on his right 40 days, and eating rationed bread (4:1-10). When he protested baking over human dung, God allowed cow dung instead (4:14-15). His actions spoke when words were ignored.", "good", ["block", "duguidE"]],
+      ["A city on a brick", "In Babylonia, clay bricks and tablets were everywhere, and people drew plans of towns and fields on them. A clay map of the city of Nippur still exists. So Ezekiel used what was at hand (4:1). The food he ate, about eight ounces a day with little water, was what people get in a siege.", "strong", ["cam_ezk_4", "web_nippur"]],
+    ],
     refs: [["JER.19", "Jeremiah 19", "Another acted-out message"], ["2KI.25", "2 Kings 25:1-3", "The siege and famine"]],
   },
   5: {
@@ -105,7 +139,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["8:14", "Women weeping for Tammuz", "Tammuz was a Mesopotamian god whose yearly \"death\" was mourned with weeping. God's own people had brought his worship into the temple gate."],
       ["8:16", "Their backs to the temple of the LORD and their faces toward the east", "About twenty-five men stood between the porch and the altar with their backs to the temple, bowing to the sun in the east. They literally turned their backs on God."],
     ],
-    bg: [["Weeping for Tammuz", "In a vision Ezekiel saw idolatry inside the temple: elders burning incense in a dark room, women weeping for Tammuz (8:14), and men with their backs to the temple bowing to the sun (8:16). Tammuz was a Mesopotamian god whose death was mourned each summer as plants withered.", "strong", ["block", "taylor"]]],
+    bg: [
+      ["Weeping for Tammuz", "In a vision Ezekiel saw idolatry inside the temple: elders burning incense in a dark room, women weeping for Tammuz (8:14), and men with their backs to the temple bowing to the sun (8:16). Tammuz was a Mesopotamian god whose death was mourned each summer as plants withered.", "strong", ["block", "taylor"]],
+      ["A north gate with an idol", "Ezekiel was in Babylon, about 592 BC, when he was shown these things in a vision. The temple still stood, and people came to it. They also brought in the gods of Egypt, Canaan and Babylon, perhaps hoping for more help against the empire. Shaphan's family had been faithful, yet a son of his is there too (8:11).", "good", ["cam_ezk_8"]],
+    ],
     refs: [["PSA.94", "Psalm 94:7-9", "He who planted the ear, does He not hear?"], ["2KI.21", "2 Kings 21:3-5", "Manasseh's idolatry"]],
   },
   9: {
@@ -136,7 +173,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["11:19", "A heart of flesh", "God will take away the heart of stone and give a heart of flesh, soft and alive to Him. He gives a new heart (36:26)."],
       ["11:23", "The glory of the LORD went up... and stood over the mountain east of the city", "The glory stops over the mountain east of the city, the Mount of Olives. Later Ezekiel sees it return from the east (43:2-4)."],
     ],
-    bg: [["A heart of flesh", "\"I will give them one heart, and put a new spirit within them. And I will take the heart of stone out of their flesh and give them a heart of flesh\" (11:19). The promise is repeated and expanded in 36:26-27. God was already planning renewal while announcing judgment.", "good", ["block", "taylor"]]],
+    bg: [
+      ["A heart of flesh", "\"I will give them one heart, and put a new spirit within them. And I will take the heart of stone out of their flesh and give them a heart of flesh\" (11:19). The promise is repeated and expanded in 36:26-27. God was already planning renewal while announcing judgment.", "good", ["block", "taylor"]],
+      ["Who were the lucky ones?", "The people still in Jerusalem thought that they were God's favorites, and that the ones taken to Babylon had been thrown away (11:15). God says that He has been \"a sanctuary for them a little while\" in those far countries (11:16). Later, Jews met to pray wherever they lived, and the synagogue may have begun that way.", "good", ["cam_ezk_11"]],
+    ],
     refs: [["EZK.36", "Ezekiel 36:26", "A new heart"], ["JER.31", "Jeremiah 31:33", "Written on their heart"], ["ACT.1", "Acts 1:9-12", "Jesus ascends from the Mount of Olives"]],
   },
   12: {
@@ -146,7 +186,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["12:13", "He will not see it, though he will die there", "Zedekiah was blinded and taken to Babylon."],
       ["12:28", "None of My words will be delayed any longer", "People said the visions were for the distant future. God says, \"None of My words will be delayed any longer.\" What He says will come true."],
     ],
-    bg: [["He will not see it", "Ezekiel dug through a wall at night and carried out his baggage, acting out the king's escape (12:3-12). God said the prince would be taken to Babylon, \"yet he will not see it, though he will die there\" (12:13). King Zedekiah was captured, blinded and taken to Babylon (2 Kings 25:4-7).", "strong", ["block", "taylor"]]],
+    bg: [
+      ["He will not see it", "Ezekiel dug through a wall at night and carried out his baggage, acting out the king's escape (12:3-12). God said the prince would be taken to Babylon, \"yet he will not see it, though he will die there\" (12:13). King Zedekiah was captured, blinded and taken to Babylon (2 Kings 25:4-7).", "strong", ["block", "taylor"]],
+      ["Packing for exile", "A person going into exile could take only what fit in a bundle on the shoulder. Assyrian and Babylonian carvings show families walking with sacks and small children. Many of Ezekiel's neighbors had done just that a few years before, so they knew what his little bag meant.", "good", ["cam_ezk_12", "web_lachish"]],
+    ],
     refs: [["JER.39", "Jeremiah 39:4-7", "Zedekiah captured and blinded"], ["2PE.3", "2 Peter 3:4, 9", "Where is the promise?"]],
   },
   13: {
@@ -189,7 +232,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["16:60", "I will remember My covenant with you", "After all her unfaithfulness, God says, \"I will remember My covenant with you... and I will establish an everlasting covenant.\" Mercy follows betrayal."],
       ["16:63", "When I have forgiven you", "When God forgives, Israel will be ashamed and silent. Being forgiven so freely is humbling."],
     ],
-    bg: [["The sin of Sodom", "Ezekiel tells Jerusalem's story as an abandoned baby girl God rescued and raised, who later betrayed Him (16:4-15). The language is strong, meant to shock. He even calls Sodom her sister, whose guilt included pride, plenty and ease, while she \"did not help the poor and needy\" (16:49).", "good", ["block", "duguidE"]]],
+    bg: [
+      ["The sin of Sodom", "Ezekiel tells Jerusalem's story as an abandoned baby girl God rescued and raised, who later betrayed Him (16:4-15). The language is strong, meant to shock. He even calls Sodom her sister, whose guilt included pride, plenty and ease, while she \"did not help the poor and needy\" (16:49).", "good", ["block", "duguidE"]],
+      ["How a newborn was cared for", "A new baby was washed, rubbed with salt and wrapped in long cloths (16:4). In that world, unwanted babies, often girls, were sometimes left outside to die. God tells Jerusalem that He found her like that and said, \"Live!\" (16:6). The people had forgotten how much they had been given.", "strong", ["cam_ezk_16"]],
+    ],
     refs: [["HOS.2", "Hosea 2", "The unfaithful wife restored"], ["EPH.2", "Ephesians 2:1-5", "Dead in sin, made alive"]],
   },
   17: {
@@ -199,7 +245,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["17:22", "I will take a tender twig and plant it on a high mountain", "God will take a tender twig from the top of the cedar and plant it on a high mountain. It is a picture of a future King from David's line (Isaiah 11:1)."],
       ["17:23", "Birds of every kind will nest under it", "Like Jesus' parable of the mustard seed."],
     ],
-    bg: [["Two eagles and a twig", "The riddle of the eagles describes history: Nebuchadnezzar took King Jehoiachin to Babylon, and Zedekiah broke his oath by turning to Egypt (17:12-15). Then God Himself will plant a tender twig on a high mountain, and it will become a great cedar where birds nest (17:22-24), a picture of a coming King.", "good", ["block", "taylor"]]],
+    bg: [
+      ["Two eagles and a twig", "The riddle of the eagles describes history: Nebuchadnezzar took King Jehoiachin to Babylon, and Zedekiah broke his oath by turning to Egypt (17:12-15). Then God Himself will plant a tender twig on a high mountain, and it will become a great cedar where birds nest (17:22-24), a picture of a coming King.", "good", ["block", "taylor"]],
+      ["A promise broken", "When Nebuchadnezzar made Zedekiah king, he made him swear loyalty in God's name (2 Chronicles 36:13). Zedekiah then secretly asked Egypt for horses and soldiers (17:15). Ezekiel takes even a promise made to an enemy seriously. That broken oath led to the final siege.", "strong", ["cam_ezk_17"]],
+    ],
     refs: [["MAT.13", "Matthew 13:31-32", "The birds nest in its branches"], ["ISA.11", "Isaiah 11:1", "A shoot from Jesse"]],
   },
   18: {
@@ -221,7 +270,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["19:9", "They brought him to the king of Babylon", "The second young lion, put in a cage and taken to Babylon, is most likely King Jehoiachin (2 Kings 24:15)."],
       ["19:14", "This is a lamentation", "\"This is a lamentation, and has become a lamentation.\" Ezekiel grieves for David's fallen royal house."],
     ],
-    bg: [["A lament for lions", "Ezekiel sings a funeral song (in Hebrew a qinah, with a limping rhythm) over Judah's kings pictured as young lions. One was taken to Egypt, likely Jehoahaz (2 Kings 23:33); the other to Babylon, likely Jehoiachin (2 Kings 24:15).", "good", ["block", "taylor"]]],
+    bg: [
+      ["A lament for lions", "Ezekiel sings a funeral song (in Hebrew a qinah, with a limping rhythm) over Judah's kings pictured as young lions. One was taken to Egypt, likely Jehoahaz (2 Kings 23:33); the other to Babylon, likely Jehoiachin (2 Kings 24:15).", "good", ["block", "taylor"]],
+      ["A lioness and her cubs", "The lion was the sign of the tribe of Judah (Genesis 49:9). Lions still lived in the thickets by the Jordan in those days. Egyptian and Assyrian kings hunted them and kept some in cages. Here the young kings of Judah are caught the same way, with nets, hooks and a cage (19:4, 8-9).", "strong", ["cam_ezk_19"]],
+    ],
     refs: [["2KI.23", "2 Kings 23:31-34", "Jehoahaz taken to Egypt"], ["2KI.24", "2 Kings 24:12-15", "Jehoiachin taken to Babylon"]],
   },
   20: {
@@ -241,7 +293,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["21:21", "He looks at the liver", "Babylonian fortune-telling, yet God directs the outcome."],
       ["21:27", "Until He comes whose right it is", "The crown will be overturned \"until He comes whose right it is.\" It echoes Genesis 49:10, a promise of the rightful King to come."],
     ],
-    bg: [["A king at a crossroads", "Nebuchadnezzar is pictured at a fork in the road, choosing between Jerusalem and Ammon. He shakes arrows, consults household idols and looks at a liver (21:21). Babylonian texts confirm these ways of seeking omens. God used even pagan divination to bring His judgment.", "strong", ["block", "kitchen"]]],
+    bg: [
+      ["A king at a crossroads", "Nebuchadnezzar is pictured at a fork in the road, choosing between Jerusalem and Ammon. He shakes arrows, consults household idols and looks at a liver (21:21). Babylonian texts confirm these ways of seeking omens. God used even pagan divination to bring His judgment.", "strong", ["block", "kitchen"]],
+      ["Arrows, idols and a liver", "Babylonian priests looked for signs from the gods in the liver of a sheep. They kept clay models of livers they had read before, to help them. Shaking marked arrows was like drawing straws. The road split near Damascus, one way to Rabbah and the other to Jerusalem.", "strong", ["cam_ezk_21", "web_liver"]],
+    ],
     refs: [["GEN.49", "Genesis 49:10", "Until Shiloh comes"], ["PRO.16", "Proverbs 16:33", "The decision is from the LORD"]],
   },
   22: {
@@ -272,7 +327,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["24:18", "In the evening my wife died", "Ezekiel spoke to the people in the morning, and in the evening his wife died. His obedience cost him heartbreak."],
       ["24:24", "Ezekiel will be a sign to you", "Ezekiel was told not to mourn openly. His silent grief would show the people how they would react when the temple, the delight of their eyes, was destroyed."],
     ],
-    bg: [["The day the siege began", "God told Ezekiel to write down the date: Jerusalem's siege began that very day (24:1-2), January 588 BC (2 Kings 25:1). The same day Ezekiel's wife, \"the desire of your eyes,\" died, and he was told not to mourn openly (24:16-18). His silent grief was a sign of the grief coming to all.", "strong", ["block", "kitchen"]]],
+    bg: [
+      ["The day the siege began", "God told Ezekiel to write down the date: Jerusalem's siege began that very day (24:1-2), January 588 BC (2 Kings 25:1). The same day Ezekiel's wife, \"the desire of your eyes,\" died, and he was told not to mourn openly (24:16-18). His silent grief was a sign of the grief coming to all.", "strong", ["block", "kitchen"]],
+      ["A pot on the fire", "Cooking pots were big, and meat was a treat for special days. People in Jerusalem had said that the city was the pot and they were the good meat, safe inside (11:3). Ezekiel says that the pot itself is rusty and must be burned clean (24:11). In a siege the city wall kept people in as well as out.", "strong", ["cam_ezk_24"]],
+    ],
     refs: [["2KI.25", "2 Kings 25:1", "The siege begins"], ["HOS.1", "Hosea 1:2", "A prophet's family as a sign"]],
   },
   25: {
@@ -300,7 +358,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["A partial fulfillment Ezekiel acknowledged", "Others point out that Ezekiel himself later says Nebuchadnezzar got no reward from Tyre (29:18), and read the prophecy as poetic judgment language whose full force came over time.", ["block", "duguidE"]],
     ],
     common: "All agree Tyre's proud commercial power was broken as God said, and that Ezekiel openly recorded how events unfolded.",
-    bg: [["Tyre, queen of the sea", "Tyre was the leading Phoenician trading city, built partly on an island just off the coast. Its merchants sailed the whole Mediterranean, sold famous purple dye and founded colonies such as Carthage. Its wealth made it proud and secure in its own eyes.", "good", ["block", "taylor"]]],
+    bg: [
+      ["Tyre, queen of the sea", "Tyre was the leading Phoenician trading city, built partly on an island just off the coast. Its merchants sailed the whole Mediterranean, sold famous purple dye and founded colonies such as Carthage. Its wealth made it proud and secure in its own eyes.", "good", ["block", "taylor"]],
+      ["The city on the rock", "The name Tyre means \"rock.\" The main city was on an island about half a mile from shore, with another part on the coast. Nebuchadnezzar surrounded it for thirteen years. In 332 BC, Alexander the Great built a road of stone through the sea to reach it. Travelers in the 1800s found fishermen drying their nets there.", "strong", ["cam_ezk_26", "ell_ezk_26", "web_tyre"]],
+    ],
     refs: [["EZK.29", "Ezekiel 29:17-20", "Nebuchadnezzar's labor at Tyre"], ["ISA.23", "Isaiah 23", "Oracle against Tyre"], ["REV.18", "Revelation 18", "A fallen trading city"]],
   },
   27: {
@@ -311,7 +372,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["27:12", "Tarshish was your customer", "Probably in far-off Spain, the western edge of the known world."],
       ["27:26", "The east wind has broken you", "The grand ship is wrecked in the heart of the sea by the east wind. Tyre's ruin would come suddenly, and all who traded with it would mourn (27:29-32)."],
     ],
-    bg: [["Tyre, queen of the sea", "Tyre was an island city off the coast of Lebanon, and its Phoenician sailors traded across the whole Mediterranean. Ezekiel 27 is one of the richest ancient lists of trade goods: silver, tin and lead, horses, ivory, ebony, spices, wool and wine.", "strong", ["block", "kitchen"]]],
+    bg: [
+      ["Tyre, queen of the sea", "Tyre was an island city off the coast of Lebanon, and its Phoenician sailors traded across the whole Mediterranean. Ezekiel 27 is one of the richest ancient lists of trade goods: silver, tin and lead, horses, ivory, ebony, spices, wool and wine.", "strong", ["block", "kitchen"]],
+      ["A list of the world's goods", "Tyre bought and sold silver, tin, horses, ivory, wheat, honey, wool, spices and slaves, from Spain to Arabia. Ezekiel pictures the city as a beautiful ship with cedar masts and linen sails (27:3-7). Wrecks of Phoenician ships found on the sea floor still hold rows of the jars they carried.", "strong", ["cam_ezk_27", "web_phoenician"]],
+    ],
     refs: [["REV.18", "Revelation 18:11-19", "Merchants weep over Babylon"], ["JAS.4", "James 4:13-16", "Boasting in plans"]],
   },
   28: {
@@ -328,7 +392,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["Also a picture of Satan's fall", "Many church fathers and later teachers saw behind the king the fall of Satan, since the language goes beyond any human, comparing Isaiah 14 and Luke 10:18.", ["cooper", "taylor"]],
     ],
     common: "All agree the passage shows how pride corrupts even great gifts and leads to a fall.",
-    bg: [["Wiser than Daniel", "God mocks the king of Tyre: \"You are wiser than Daniel\" (28:3). Ezekiel also names Daniel with Noah and Job as righteous men (14:14). Readers differ: some take him to be Ezekiel's contemporary in Babylon, others an ancient wise man named Danel known from Canaanite poems.", "good", ["block", "duguidE"]]],
+    bg: [
+      ["Wiser than Daniel", "God mocks the king of Tyre: \"You are wiser than Daniel\" (28:3). Ezekiel also names Daniel with Noah and Job as righteous men (14:14). Readers differ: some take him to be Ezekiel's contemporary in Babylon, others an ancient wise man named Danel known from Canaanite poems.", "good", ["block", "duguidE"]],
+      ["A garden with precious stones", "The name Tyre's king used was probably Ethbaal, who ruled in Ezekiel's time. Kings in that part of the world often claimed to be close to the gods. Sidon (28:21) was Tyre's older sister city, about twenty miles up the coast. The chapter ends with Israel at home, planting vineyards in safety (28:26).", "strong", ["cam_ezk_28"]],
+    ],
     refs: [["ISA.14", "Isaiah 14:12-15", "The fall of the morning star"], ["GEN.3", "Genesis 3", "The garden of Eden"], ["1TI.3", "1 Timothy 3:6", "Conceit and the devil's condemnation"]],
   },
   29: {
@@ -338,7 +405,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["29:6", "A staff made of reed", "Egypt was like a reed staff that splinters and pierces the hand of anyone who leans on it (2 Kings 18:21). Judah kept trusting Egypt, and Egypt kept failing them."],
       ["29:18", "He and his army had no wages from Tyre", "Nebuchadnezzar's thirteen-year siege of Tyre left his army worn out with little plunder to show for it. Ezekiel honestly records this, and God gives Egypt to Babylon as wages instead (29:19-20)."],
     ],
-    bg: [["The last date in the book", "Ezekiel 29:17 is dated to the twenty-seventh year of exile, 571 BC, the latest date in the book. It came after Nebuchadnezzar's long siege of Tyre ended. Ezekiel carefully dates his messages, which helps readers place them in history.", "strong", ["block", "kitchen"]]],
+    bg: [
+      ["The last date in the book", "Ezekiel 29:17 is dated to the twenty-seventh year of exile, 571 BC, the latest date in the book. It came after Nebuchadnezzar's long siege of Tyre ended. Ezekiel carefully dates his messages, which helps readers place them in history.", "strong", ["block", "kitchen"]],
+      ["A crocodile in the Nile", "The \"great monster\" lying in the river (29:3) sounds like a crocodile, which Egyptians both feared and honored as a god. Pharaoh Hophra had promised to help Jerusalem and failed. A reed breaks when you lean on it and cuts your hand (29:6-7). An Assyrian officer had once said the same thing about Egypt (Isaiah 36:6).", "strong", ["cam_ezk_29"]],
+    ],
     refs: [["ISA.36", "Isaiah 36:6", "A crushed reed"], ["JER.46", "Jeremiah 46", "Egypt's defeat"]],
   },
   30: {
@@ -349,7 +419,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["30:20", "In the eleventh year, in the first month", "Spring of 587 BC, while Babylon besieged Jerusalem."],
       ["30:21", "I have broken the arm of Pharaoh", "\"I have broken the arm of Pharaoh.\" Egypt's attempt to rescue Jerusalem in 588 BC had already failed (Jeremiah 37:5-7), and its power would not recover."],
     ],
-    bg: [["Pharaoh's broken arm", "Pharaoh Hophra (Apries) marched out to help Jerusalem in 588 BC, and the Babylonians lifted the siege for a while to face him (Jeremiah 37:5-11). He was driven back, and the siege resumed. That defeat is the \"broken arm\" of verse 21. Hophra was later overthrown by his own general.", "strong", ["block", "kitchen"]]],
+    bg: [
+      ["Pharaoh's broken arm", "Pharaoh Hophra (Apries) marched out to help Jerusalem in 588 BC, and the Babylonians lifted the siege for a while to face him (Jeremiah 37:5-11). He was driven back, and the siege resumed. That defeat is the \"broken arm\" of verse 21. Hophra was later overthrown by his own general.", "strong", ["block", "kitchen"]],
+      ["Egypt's great cities", "Memphis was the old capital near the pyramids. Thebes had the giant temples of Karnak, and On was the city of the sun god. Egypt was already more than two thousand years old in Ezekiel's day. Nebuchadnezzar did attack it, about 568 BC. Persia took it over in 525 BC, and foreign kings ruled it for centuries.", "strong", ["cam_ezk_30"]],
+    ],
     refs: [["JER.37", "Jeremiah 37:5-11", "Egypt's army turns back"], ["JER.46", "Jeremiah 46:13-26", "Nebuchadnezzar against Egypt"]],
   },
   31: {
@@ -382,7 +455,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["33:21", "The city has been taken", "In the twelfth year of exile, a survivor arrived and said, \"The city has been taken.\" The news reached the exiles about six months after Jerusalem fell."],
       ["33:32", "Like a sensual song... they hear your words but do not practice them", "To the people Ezekiel was like a singer with a lovely voice: they enjoyed listening but did not do what he said. Listening without doing is not enough (James 1:22)."],
     ],
-    bg: [["How bad news traveled", "There was no phone or mail. News went only as fast as a person could walk. It was hundreds of miles from Jerusalem to Babylon, so the exiles waited months to learn that their city had fallen (33:21). Scholars count the years in different ways, so the wait may have been about half a year or about a year and a half.", "good", ["com_ezekiel_33_21"]]],
+    bg: [
+      ["How bad news traveled", "There was no phone or mail. News went only as fast as a person could walk. It was hundreds of miles from Jerusalem to Babylon, so the exiles waited months to learn that their city had fallen (33:21). Scholars count the years in different ways, so the wait may have been about half a year or about a year and a half.", "good", ["com_ezekiel_33_21"]],
+      ["The news arrives", "The city fell in the summer, and a man who had escaped reached the exiles months later (33:21). For about seven years Ezekiel had warned them, and few had believed him. Now they knew that he had told the truth. From here on, his message turns from warning to hope.", "strong", ["cam_ezk_33"]],
+    ],
     w: [["צֹפֶה", "tsopheh", "H6822", "watchman, lookout", "A watchman stood on the city wall and blew the trumpet when he saw danger (33:2-6). If he warned and people ignored it, their blood was on their own heads. Ezekiel's calling as God's watchman was to warn faithfully, whatever the response.", ["halot", "block"]]],
     refs: [["EZK.18", "Ezekiel 18:23, 32", "No pleasure in death"], ["JAS.1", "James 1:22", "Be doers of the word"], ["2PE.3", "2 Peter 3:9", "Not wishing any to perish"]],
   },
@@ -432,6 +508,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     bg: [
       ["An old painting of this story", "In 1932 archaeologists uncovered a Jewish synagogue at Dura-Europos in Syria, finished in the 240s AD. Its walls were covered with Bible pictures, and one shows Ezekiel's vision of the dry bones. This chapter has given people hope for a very long time.", "strong", ["web_dura"]],
       ["Two sticks", "After King Solomon the nation had split in two: Israel in the north and Judah in the south. By Ezekiel's time they had been apart for more than 300 years. God had Ezekiel hold two sticks together as one, so that everyone could see His plan to make them one family again (37:16-22).", "strong", ["bible37", "com_ezekiel_37_16"]],
+      ["Two sticks, one nation", "The north, called Joseph or Ephraim, had been gone for about 150 years, and its people were scattered. No one alive had ever seen a united Israel. A staff was also a sign of rule, like a king's scepter, so two sticks held as one made a clear picture (37:16-17). God would bring the family back together.", "good", ["cam_ezk_37"]],
     ],
     w: [["רוּחַ", "ruach", "H7307", "breath, wind, spirit", "One Hebrew word means breath, wind and Spirit. Ezekiel 37 uses all three meanings: the wind blows, the breath enters, and God's Spirit gives life.", ["halot", "block"]]],
     refs: [["GEN.2", "Genesis 2:7", "God breathed into man the breath of life"], ["JHN.20", "John 20:22", "Jesus breathed on them: Receive the Holy Spirit"], ["ROM.8", "Romans 8:11", "He will give life to your mortal bodies"]],
@@ -449,7 +526,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["A symbolic picture of God's final victory", "Others read Gog as a symbol of all the forces that oppose God's people, gathered in one great final attack and defeated, as Revelation 20:8 uses \"Gog and Magog\" for the nations of the whole earth.", ["block", "taylor", "duguidE"]],
     ],
     common: "All agree that God will protect His people and finally defeat every enemy, so that all nations will know He is the LORD.",
-    bg: [["Gog and Magog", "Magog is named as a son of Japheth in Genesis 10:2, a people of the far north. Some scholars connect Gog with Gyges, a seventh-century king of Lydia. Translations also differ over \"Rosh\": a title, \"chief prince,\" or the name of a place. Readers differ on how the whole prophecy will be fulfilled.", "good", ["block", "taylor", "cooper"]]],
+    bg: [
+      ["Gog and Magog", "Magog is named as a son of Japheth in Genesis 10:2, a people of the far north. Some scholars connect Gog with Gyges, a seventh-century king of Lydia. Translations also differ over \"Rosh\": a title, \"chief prince,\" or the name of a place. Readers differ on how the whole prophecy will be fulfilled.", "good", ["block", "taylor", "cooper"]],
+      ["An army from every side", "The nations in 38:2-6 come from the far edges of the world Ezekiel knew: today's Turkey in the north, Persia in the east, and Cush and Put in Africa. Israel lives in open villages without walls. The message is that even if the whole world came at once, God would still be its safety.", "good", ["cam_ezk_38"]],
+    ],
     refs: [["REV.20", "Revelation 20:7-10", "Gog and Magog"], ["ZEC.14", "Zechariah 14", "Nations gathered against Jerusalem"]],
   },
   39: {
@@ -475,7 +555,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["A picture of God dwelling with His people", "Many read the vision as symbolic, using the familiar language of temple and land to show perfect worship and God's presence fulfilled in Christ and the church and finally in the new creation, which Revelation 21-22 describes with Ezekiel's images.", ["block", "taylor", "duguidE"]],
     ],
     common: "All agree the vision promises that God's glory will return and dwell with a cleansed, restored people, and that life will flow from His presence.",
-    bg: [["The long cubit", "The guide's rod measured six long cubits, each a cubit plus a handbreadth (40:5), about 20.5 inches instead of the common 17.5. The same royal cubit was used in Egypt. Ezekiel's temple vision is full of exact numbers that stress order and holiness.", "good", ["block", "kitchen"]]],
+    bg: [
+      ["The long cubit", "The guide's rod measured six long cubits, each a cubit plus a handbreadth (40:5), about 20.5 inches instead of the common 17.5. The same royal cubit was used in Egypt. Ezekiel's temple vision is full of exact numbers that stress order and holiness.", "good", ["block", "kitchen"]],
+      ["Twenty-five years later", "This vision came in about 573 BC, twenty-five years after Ezekiel was taken and fourteen after the city fell (40:1). A priest who had lost his temple is given a long, careful tour of a new one. The gates have side rooms for guards (40:7), and everything is measured. Nothing is left to chance.", "strong", ["cam_ezk_40"]],
+    ],
     refs: [["REV.21", "Revelation 21:10-22", "The holy city measured"], ["ZEC.2", "Zechariah 2:1-5", "A man with a measuring line"], ["JHN.2", "John 2:19-21", "The temple of His body"]],
   },
   41: {
@@ -526,7 +609,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["45:9", "Practice justice and righteousness", "\"Enough, you princes of Israel; put away violence and destruction, and practice justice and righteousness.\" Leaders must not oppress the people."],
       ["45:10", "You shall have just balances", "\"You shall have just balances.\" Honest weights and measures were part of honoring God (Proverbs 11:1)."],
     ],
-    bg: [["Sacrifices in a future temple", "The vision includes sin offerings and other sacrifices (45:17-25). Readers differ on how to understand this: as memorials of Christ's finished work, as the vision's way of picturing perfect worship in the terms Ezekiel knew, or in other ways. Hebrews 10:10-14 teaches that Christ's sacrifice was offered once for all.", "good", ["block", "taylor", "cooper"]]],
+    bg: [
+      ["Sacrifices in a future temple", "The vision includes sin offerings and other sacrifices (45:17-25). Readers differ on how to understand this: as memorials of Christ's finished work, as the vision's way of picturing perfect worship in the terms Ezekiel knew, or in other ways. Hebrews 10:10-14 teaches that Christ's sacrifice was offered once for all.", "good", ["block", "taylor", "cooper"]],
+      ["Honest scales", "There were no factory-made measures, so a seller could use a small cup to sell and a large one to buy. God gives rules for fair ones: the bath for oil, the ephah for grain, the shekel for silver (45:10-12). In a chapter about worship, He cares about what happens in the market too.", "strong", ["cam_ezk_45"]],
+    ],
     refs: [["MIC.6", "Micah 6:8, 11", "Do justice; dishonest scales"], ["PRO.11", "Proverbs 11:1", "A false balance"]],
   },
   46: {
@@ -548,7 +634,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["47:12", "Their leaves for healing", "Fruit trees grow along the river, bearing every month, \"and their leaves for healing.\" Revelation 22:2 echoes this picture."],
       ["47:22", "The aliens who stay in your midst... shall have an inheritance", "Foreigners who live among Israel and raise families there will receive an inheritance like the native-born. There is room in God's land for outsiders."],
     ],
-    bg: [["Healing the Dead Sea", "The Dead Sea is about 34 percent salt, roughly ten times saltier than the ocean, and no fish live in it. In Ezekiel's vision, the river from the temple makes its waters fresh, and fishermen spread nets from En-gedi to En-eglaim (47:8-10). Only the marshes stay salty, for salt (47:11).", "good", ["block", "cooper"]]],
+    bg: [
+      ["Healing the Dead Sea", "The Dead Sea is about 34 percent salt, roughly ten times saltier than the ocean, and no fish live in it. In Ezekiel's vision, the river from the temple makes its waters fresh, and fishermen spread nets from En-gedi to En-eglaim (47:8-10). Only the marshes stay salty, for salt (47:11).", "good", ["block", "cooper"]],
+      ["From desert to garden", "The land between Jerusalem and the Dead Sea is steep and bare, with only a few springs. En-gedi is one of them, green in the middle of brown cliffs. Ezekiel sees a stream so small at first that it only trickles, and in little more than a mile it's too deep to cross (47:3-5).", "strong", ["cam_ezk_47"]],
+    ],
     refs: [["REV.22", "Revelation 22:1-2", "The river of the water of life"], ["JHN.7", "John 7:37-39", "Rivers of living water"], ["ZEC.14", "Zechariah 14:8", "Living waters from Jerusalem"]],
   },
   48: {
