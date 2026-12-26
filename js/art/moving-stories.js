@@ -3,6 +3,8 @@
 // has very little to redraw. styles/moving-stories.css does the moving; without it (reduced
 // motion, or any picture choice but Lively) the layers rest as one still picture.
 // Every scene is 360 x 200, like the storybook pictures, and follows what the passage says.
+import { NEW_TESTAMENT } from "./moving-new-testament.js";
+import { OLD_TESTAMENT } from "./moving-old-testament.js";
 import {
   L, L2, ark, basket, camel, defs, dove, elephant, flip, g, giraffe, goat, hills, jar, loaf, person, sheep, sky, stick,
   sunW,
@@ -102,4 +104,8 @@ function noahsArk() {
 }
 
 // By the story's name in STORIES (js/art/art.js).
-export const MOVING_STORIES = { ark: { caption: "Noah's ark", draw: noahsArk } };
+export const MOVING_STORIES = {
+  ark: { caption: "Noah's ark", draw: noahsArk },
+  ...OLD_TESTAMENT,
+  ...NEW_TESTAMENT,
+};

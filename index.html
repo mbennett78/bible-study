@@ -73,10 +73,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>
     </button>
     </div>
-    <!-- Open passages: stays in view under the header while reading, like frozen rows. -->
-    <div class="pass-bar" id="passBar" role="group" aria-label="Open passages">
+    <!-- Jump, the open passages and Split screen: this row stays in view while reading and on the
+         Bible study pages, like frozen rows. -->
+    <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and split screen">
       <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to another passage"><svg class="jump-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><strong>Jump<span class="jump-more"> to another passage</span></strong></button>
       <div class="pass-tabs" id="passTabs"></div>
+      <button type="button" class="jump-btn split-btn" id="splitBtn" aria-label="Split screen" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span><strong>Split<span class="split-more"> screen</span></strong></button>
     </div>
   </header>
 
@@ -341,7 +343,7 @@
       <!-- 2. Account: password, name, passcode, and the organizer's family tools -->
       <h2 class="settings-group" id="sg-you" tabindex="-1">Account</h2>
       <details class="card set-part" id="accountCard" open>
-        <summary><h2>Password and sign-in</h2><small>Password, email, sign out</small></summary>
+        <summary><h2>Password and sign-in</h2><small>Password, email, sign out, delete</small></summary>
         <div id="accountBody"><p class="muted small-print">Family sign-in isn't switched on yet. Once it is, everyone signs in with their own email, and this is where you'll see who's signed in and sign out.</p></div>
       </details>
 
@@ -526,7 +528,7 @@
         <summary><h2>About this app</h2><small>Credits and privacy</small></summary>
         <p>A free Bible study made for our family, not for sale.</p>
         <ul class="about-list">
-          <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible.</li>
+          <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible. Bible quotes in the notes, quizzes and games are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, which is free for anyone to use.</li>
           <li><b>Recorded ESV narration</b> is © Crossway.</li>
           <li><b>The study buddy</b> answers with AI (Claude, by Anthropic). It tries hard to be accurate, but it can make mistakes. Check what it says against the Bible, and ask a pastor or teacher about anything important.</li>
           <li><b>The study notes</b> show what respected Bible scholars have written, with their sources listed. Where scholars differ, more than one view is shown. They aren't any church's official teaching.</li>

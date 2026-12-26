@@ -181,7 +181,7 @@ export default {
       ],
     },
     { v: [35, 51], head: "I am the bread of life",
-      text: "Jesus says that He is what we are really hungry for. \"The one who comes to Me I will certainly not cast out.\"",
+      text: "Jesus says that He is what we are really hungry for. \"The one who comes to Me I will never drive away.\"",
       sides: { ask: "How do people come to Jesus?",
         share: "Christians agree that we could never find our own way to God, that the Father draws people to His Son, and that Jesus turns away no one who comes.",
         views: [
@@ -283,7 +283,7 @@ export default {
       ],
     },
     { v: [13, 34], head: "One thing I do know",
-      text: "They question him again and again. He can't answer everything. \"Though I was blind, now I see.\" Nobody can argue with that.",
+      text: "They question him again and again. He can't answer everything. \"I was blind, but now I see!\" Nobody can argue with that.",
       old: [
         ["gill", "He was \"the man who had been blind.\""],
         ["fourfold", "He could say \"that there was no sham or deception about his eyesight.\""],
@@ -424,7 +424,7 @@ export default {
       old: [],
     },
     { v: [31, 35], head: "A new commandment",
-      text: "\"Love one another, even as I have loved you.\" He says that this is how people will know that we belong to Him. He doesn't say it will be by our winning arguments.",
+      text: "\"Love one another. As I have loved you.\" He says that this is how people will know that we belong to Him. He doesn't say it will be by our winning arguments.",
       old: [
         ["johnson", "\"Such love as Christ commanded was new.\""],
         ["gill", "He speaks \"as parents, when they take their leave of their children.\""],
@@ -452,7 +452,7 @@ export default {
       text: "Philip wants to see God. Jesus tells him that he has been looking at Him all along. If you want to know what God is like, watch Jesus.",
       old: [],
     },
-    { v: [15, 24], head: "Another Helper",
+    { v: [15, 24], head: "Another Advocate",
       text: "Jesus is not leaving them like orphans. The Father will send the Holy Spirit to be with them and in them, always.",
       old: [
         ["johnson", "\"The creature prays; the Son requests.\""],

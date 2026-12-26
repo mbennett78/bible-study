@@ -30,7 +30,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /\b(looks?(?! up)|theme|colou?rs?|style)\b|(christmas|easter|fall) look/,
-    say: "Pick a new look in Settings, under Appearance. Animated ones move, Portrait ones are still pictures, Classic ones are in between, and Seasonal ones are at the end. Each one changes the colors and pictures, and you can switch back any time.",
+    say: "Pick a new look in Settings, under Appearance. Animated ones move, Portrait ones are calm paintings, Classic ones are in between, and Seasonal ones are at the end. Each one changes the colors and pictures, and you can switch back any time.",
     go: ["settings", "#lookCard"],
     label: "Show me",
   },
@@ -156,7 +156,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /password|sign (out|in)|log ?(out|in)|account/,
-    say: "Your account and password are in Settings, under Account.",
+    say: "Your account is in Settings, under Account. You can change your password or email there, or delete your account.",
     go: ["settings", "#accountCard"],
     label: "Show me",
   },

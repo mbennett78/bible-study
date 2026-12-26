@@ -364,6 +364,13 @@ html.touring, html.touring body { overflow: hidden; }
   font-weight: 600;
 }
 
+/* Changing an email or deleting an account */
+.acct-changes { margin: 14px 0; }
+.acct-out { display: flex; flex-wrap: wrap; gap: 10px; }
+.acct-delete { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
+.account-sheet .email-big { font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; margin: 12px 0; }
+.account-sheet .delete-btn { background: #a23b2a; color: #fff; }
+
 /* The ⋮ menu shown during the tour, under the spotlight */
 #quickMenu.tour-shown {
   position: fixed;

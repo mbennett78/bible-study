@@ -112,6 +112,8 @@ details.tool-card summary::-webkit-details-marker { display: none; }
 .word-line .say { font-style: italic; color: var(--accent); }
 .word-line .means { color: var(--muted); font-size: .9rem; }
 .sources { padding-left: 1.3em; font-size: .85rem; margin: 0 0 12px; }
+.quoted-bible { font-size: .78rem; font-style: italic; font-weight: 400; color: var(--muted); margin: 12px 0 0; }
+.quoted-bible a { color: inherit; }
 .sources li { margin-bottom: 6px; border-radius: 6px; }
 .sources li.hi { background: var(--accent-soft); }
 .ev-key p { font-size: .8rem; color: var(--muted); margin: 4px 0; }
@@ -136,6 +138,14 @@ details.tool-card summary::-webkit-details-marker { display: none; }
   margin: -8px 0 12px;
   text-align: center;
 }
+
+.story-bible {
+  margin: -6px 0 12px;
+  color: var(--muted);
+  font: italic 400 .72rem var(--serif);
+  text-align: center;
+}
+.story-bible a { color: inherit; }
 
 /* Strong's concordance list under every chapter */
 .sc-list { display: grid; gap: 6px; margin: 8px 0; }
@@ -1206,7 +1216,10 @@ body.split-side .split-pane {
   transition: none;
   box-shadow: -4px 0 18px rgb(0 0 0 / .14);
 }
-body.split-side.bars-away .split-pane { top: 0; }
+/* the row under the header stays, so the notes start below it */
+body.split-side.bars-away .split-pane {
+  top: calc(env(safe-area-inset-top) + var(--top-h, 0px) - var(--top-slide, 0px));
+}
 body.split-side .sp-bar {
   top: 0;
   bottom: 0;

@@ -69,6 +69,22 @@
   [data-graphics="full"] .mv-veil { animation: mvVeil var(--t) linear infinite; }
 }
 
+/* Small movements any part of a story can have (loop, in js/art/moving-kit.js) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-graphics="full"] .do-step { animation: mvStep .5s ease-in-out infinite alternate; }
+  [data-graphics="full"] .do-hop { animation: mvHop .7s ease-in-out infinite; }
+  [data-graphics="full"] .do-sway { animation: mvSway 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+  [data-graphics="full"] .do-shake { animation: mvShake .4s ease-in-out infinite; transform-origin: 50% 50%; }
+  [data-graphics="full"] .do-glow { animation: mvGlow 3s ease-in-out infinite; }
+  [data-graphics="full"] .do-flow { animation: mvFlow 2.4s linear infinite; }
+  [data-graphics="full"] .do-wave { animation: mvWave 4s ease-in-out infinite alternate; }
+}
+@keyframes mvHop { 0%, 100% { transform: none; } 45% { transform: translateY(calc(var(--u) * -5)); } }
+@keyframes mvSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes mvShake { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@keyframes mvGlow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes mvFlow { from { transform: translateY(calc(var(--u) * -20)); } to { transform: none; } }
+
 /* Weather */
 @keyframes mvFair {
   0%, 100% { transform: translateX(calc(var(--u) * -14)); }

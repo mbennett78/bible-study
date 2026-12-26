@@ -18,14 +18,14 @@ export default {
   ],
   2: [
     { v: [1, 4], head: "Write it down",
-      text: "Habakkuk waits like a guard on a tower. God tells him to write the answer in big, clear letters. Proud people won't last, but \"the just shall live by his faith.\" Paul quotes this in Romans.",
+      text: "Habakkuk waits like a guard on a tower. God tells him to write the answer in big, clear letters. Proud people won't last, but \"the righteous will live by faith.\" Paul quotes this in Romans.",
       old: [
         ["gill", "such a person has \"a life of peace, joy\""],
       ],
       today: [{ who: "Mark Copeland", say: "God's answer is that we live by trusting Him while we wait.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_18.htm" }],
     },
     { v: [5, 20], head: "Five warnings",
-      text: "God warns people who steal, cheat, hurt others, shame others and worship idols. One day the earth will be full of knowing Him, as the sea is full of water. \"Let all the earth keep silence before him.\"",
+      text: "God warns people who steal, cheat, hurt others, shame others and worship idols. One day the earth will be full of knowing Him, as the sea is full of water. \"Let all the earth be silent before Him.\"",
       old: [
         ["moody", "he counts \"Five woes against five common sins\""],
       ],
@@ -42,7 +42,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "Remembering what God has done helped him to trust God for what was coming.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_18.htm" }],
     },
     { v: [16, 19], head: "Yet I will rejoice",
-      text: "He's still shaking. Even if there are no figs, no grapes and no sheep, \"yet I will rejoice in the LORD.\" God makes him feel like a deer, sure of its feet on high places.",
+      text: "He's still shaking. Even if there are no figs, no grapes and no sheep, \"yet I will exult in the LORD.\" God makes him feel like a deer, sure of its feet on high places.",
       old: [
         ["gill", "God gives strength to our \"faith, hope, love, patience\""],
       ],

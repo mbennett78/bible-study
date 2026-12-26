@@ -213,16 +213,46 @@ try {
     check(`${size}: when one list can't play here, the other does`, (await shown(page)).includes("UULFNO"));
     await page.click('[data-list="services"]');
     await page.waitForTimeout(300);
-    check(
-      `${size}: and if neither can, it says so`,
-      /Tap YouTube/.test(await page.textContent(".sm-note")),
-    );
+    check(`${size}: and if neither can, it says so`, /Tap YouTube/.test(await page.textContent(".sm-note")));
     check(
       `${size}: the player's buttons are finger size`,
       await page.$$eval("#sermonPlayer :is(button, a)", (a) =>
         a.every((x) => !x.offsetHeight || x.offsetHeight >= 44),
       ),
     );
+    await ctx.close();
+  }
+  {
+    const five = ["Alder", "Birch", "Cedar", "Dogwood", "Elm"].map((name) => ({
+      id: name[0],
+      name,
+      link: "https://a.example",
+    }));
+    seed.myChurch = "D"; // starred back when there was only one star
+    const { ctx, page } = await visit("ann@example.com", { churches: five });
+    delete seed.myChurch;
+    const order = async () => (await names(page)).map((n) => n[0]).join("");
+    check("a star from before still counts", (await order()) === "DABCE", await order());
+    await page.click('[data-pick="E"]');
+    await page.click('[data-pick="B"]');
+    check(
+      "three can be starred, A to Z at the top, then the rest",
+      (await order()) === "BDEAC",
+      await order(),
+    );
+    await page.click('[data-pick="A"]');
+    check(
+      "a fourth is turned down kindly",
+      (await order()) === "BDEAC" && /three churches/.test(await page.textContent("#chStars")),
+    );
+    await page.click('[data-pick="D"]');
+    await page.click('[data-pick="A"]');
+    check("taking one off makes room for another", (await order()) === "ABECD", await order());
+    await page.reload();
+    await page.waitForTimeout(900);
+    await page.click(".tabbar [data-view=sermons]");
+    await page.waitForTimeout(500);
+    check("the stars are kept", (await order()) === "ABECD", await order());
     await ctx.close();
   }
   {
