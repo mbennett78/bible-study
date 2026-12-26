@@ -2,6 +2,9 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_acts_6_5: { text: "Commentaries on Acts 6:5, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/acts/6-5.htm" },
+  web_theod: { text: "Theodotos inscription, Wikipedia", url: "https://en.wikipedia.org/wiki/Theodotos_inscription" },
+  com_acts_6_9: { text: "Commentaries on Acts 6:9, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/acts/6-9.htm" },
   bockA: "Darrell L. Bock, Acts, Baker Exegetical Commentary on the New Testament (Baker Academic, 2007).",
   bruce: "F. F. Bruce, The Book of the Acts, rev. ed., New International Commentary on the New Testament (Eerdmans, 1988).",
   keenerA: "Craig S. Keener, Acts: An Exegetical Commentary, 4 vols. (Baker Academic, 2012-2015).",
@@ -71,8 +74,8 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["6:15", "His face like the face of an angel", "Falsely accused before the council, Stephen's face looked like an angel's, calm and shining with God's presence."],
     ],
     bg: [
-      ["Two languages, one church", "Some Jewish believers had grown up in Israel speaking Aramaic. Others came from faraway cities and spoke Greek. It was easy for the Greek-speaking widows to be missed. All seven men who were chosen have Greek names (6:5), so the church may have picked helpers from the very group that was being left out.", "good", ["bruce", "keenerA"]],
-      ["A synagogue sign from Jerusalem", "Stephen talked with people from \"the Synagogue of the Freedmen\" (6:9), former slaves and their families. A stone sign in Greek, found in Jerusalem, tells about a man named Theodotus who built a synagogue with rooms for visitors from other lands. It shows that Greek-speaking synagogues like Stephen's were there.", "strong", ["bruce", "hemer"]],
+      ["Two languages, one church", "Some Jewish believers had grown up in Israel speaking Aramaic. Others came from faraway cities and spoke Greek. The Greek-speaking widows were being missed. All seven men who were chosen have Greek names (6:5), so the church may have picked helpers from the very group that was being left out.", "good", ["com_acts_6_5"]],
+      ["A synagogue sign from Jerusalem", "Stephen talked with people from \"the Synagogue of the Freedmen\" (6:9), former slaves and their families. A stone sign in Greek, found in Jerusalem, tells about a man named Theodotus who built a synagogue with rooms for visitors from other lands. It was probably made before AD 70, so there were synagogues like that in Jerusalem around Stephen's time.", "strong", ["web_theod", "com_acts_6_9"]],
     ],
     w: [["διακονία", "diakonia", "G1248", "service, ministry", "Used both for serving tables (6:1) and for the ministry of the word (6:4). All service for Christ matters.", ["bdag", "bockA"]]],
     refs: [["1TI.3", "1 Timothy 3:8-13", "Qualities of deacons"], ["EXO.18", "Exodus 18:13-26", "Moses shares the load"], ["ACT.8", "Acts 8:5", "Philip preaches"]],

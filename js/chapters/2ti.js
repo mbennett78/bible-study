@@ -2,6 +2,11 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_2_timothy_2_5: { text: "Commentaries on 2 Timothy 2:5, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/2_timothy/2-5.htm" },
+  dict_games: { text: "Bible dictionaries on \"Games\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/g/games.htm" },
+  com_2_timothy_3_8: { text: "Commentaries on 2 Timothy 3:8, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/2_timothy/3-8.htm" },
+  web_damascus: { text: "Damascus Document 5:17-19, Texts in Conversation", url: "https://intertextual.bible/p/821" },
+  com_2_timothy_3_15: { text: "Commentaries on 2 Timothy 3:15, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/2_timothy/3-15.htm" },
   knight: "George W. Knight III, The Pastoral Epistles, New International Greek Testament Commentary (Eerdmans, 1992).",
   towner: "Philip H. Towner, The Letters to Timothy and Titus, New International Commentary on the New Testament (Eerdmans, 2006).",
   mounce: "William D. Mounce, Pastoral Epistles, Word Biblical Commentary 46 (Thomas Nelson, 2000).",
@@ -35,7 +40,7 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["2:22", "Flee from youthful lusts and pursue righteousness, faith, love and peace", "Two directions at once: run away from what pulls you down, and run toward what is good, together \"with those who call on the Lord from a pure heart.\""],
       ["2:24", "The Lord's bond-servant must not be quarrelsome, but be kind to all", "Truth is never an excuse for unkindness. The servant of the Lord teaches patiently and corrects gently, hoping people will come to their senses (2:25-26)."],
     ],
-    bg: [["Competing by the rules", "Greek athletes trained hard for months. At the Olympic Games they had to promise that they had trained and would not cheat. The winner's crown was made only of leaves, and it soon dried up. Paul says that serving Jesus takes the same kind of effort (2:5), and His crown lasts (4:8).", "good", ["towner", "mounce"]]],
+    bg: [["Competing by the rules", "Before the Olympic Games, Greek athletes had to train for ten months and promise not to cheat. The winner's crown was made only of leaves, and it soon dried up. Paul says that serving Jesus takes the same kind of effort (2:5), and His crown lasts (4:8).", "good", ["com_2_timothy_2_5", "dict_games"]]],
     w: [["accurately handling", "orthotomeō", "G3718", "cutting straight", "Literally \"to cut straight,\" like a road builder cutting a straight path or a tentmaker cutting cloth carefully. Handle God's word with care so others can follow it.", ["bdag", "mounce"]]],
     refs: [["1CO.9", "1 Corinthians 9:24-27", "The athlete"], ["NUM.16", "Numbers 16:5", "The Lord knows those who are His"], ["PHP.1", "Philippians 1:12-14", "Chains that spread the gospel"]],
   },
@@ -51,8 +56,8 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["3:17", "Equipped for every good work", "Scripture is enough to make God's servant fully equipped for every good work."],
     ],
     bg: [
-      ["Who were Jannes and Jambres?", "Paul says that they stood against Moses (3:8). Exodus tells about Pharaoh's magicians but does not give their names (Exodus 7:11). The names come from Jewish stories told outside the Bible. One of the Dead Sea Scroll writings mentions Jannes and his brother too, so Timothy would have known who Paul meant.", "strong", ["towner", "knight"]],
-      ["A Bible in scrolls", "When Timothy was a boy, \"the sacred writings\" (3:15) were the books we call the Old Testament. They were written on scrolls by hand and cost a lot, so most people learned them by listening and saying them back. Jewish children began learning Scripture when they were very young.", "good", ["towner", "mounce"]],
+      ["Who were Jannes and Jambres?", "Paul says that they stood against Moses (3:8). Exodus tells about Pharaoh's magicians but does not give their names (Exodus 7:11). The names come from Jewish stories told outside the Bible. One of the writings found among the Dead Sea Scrolls mentions Jannes and his brother too. Timothy probably knew who Paul meant.", "strong", ["com_2_timothy_3_8", "web_damascus"]],
+      ["A Bible in scrolls", "When Timothy was a boy, \"the sacred writings\" (3:15) were the books we call the Old Testament. Jewish teachers said that a child should start learning Scripture at about five years old. Timothy learned from his mother and his grandmother (1:5).", "good", ["com_2_timothy_3_15"]],
     ],
     w: [["inspired by God", "theopneustos", "G2315", "God-breathed", "A word Paul may have coined: Scripture is breathed out by God. It comes from His own mouth, which is why it can teach, correct and train us.", ["bdag", "knight"]]],
     refs: [["EXO.7", "Exodus 7:11", "Jannes and Jambres opposed Moses"], ["PSA.119", "Psalm 119:105", "A lamp to my feet"], ["2PE.1", "2 Peter 1:20-21", "Men moved by the Holy Spirit"]],

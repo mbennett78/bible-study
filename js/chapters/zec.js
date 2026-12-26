@@ -2,6 +2,10 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_zechariah_3_5: { text: "Commentaries on Zechariah 3:5, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/zechariah/3-5.htm" },
+  bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/zechariah/3.htm" },
+  com_zechariah_12_11: { text: "Commentaries on Zechariah 12:11, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/zechariah/12-11.htm" },
+  dict_hadadrimmon: { text: "Bible dictionaries on \"Hadadrimmon\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/hadadrimmon.htm" },
   boda: "Mark J. Boda, The Book of Zechariah, New International Commentary on the Old Testament (Eerdmans, 2016).",
   baldwin: "Joyce G. Baldwin, Haggai, Zechariah, Malachi, Tyndale Old Testament Commentaries (InterVarsity Press, 1972).",
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
@@ -44,8 +48,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["3:9", "I will remove the iniquity of that land in one day", "God will remove the sin of the land in a single day. Christians see this fulfilled at the cross."],
     ],
     bg: [
-      ["What a high priest wore", "The high priest wore special clothes, with a gold plate on his turban that said, \"Holy to the LORD\" (Exodus 28:36). So it was shocking to see Joshua in filthy clothes. When God has a clean turban put on his head (3:5), it means that he is forgiven and can serve again.", "good", ["baldwin", "boda"]],
-      ["The real Joshua", "This Joshua is not the one who marched around Jericho. He came home from Babylon with the first group, about 538 BC, and he helped rebuild the altar and the temple (Ezra 3:2; Haggai 1:1). In Ezra his name is spelled Jeshua.", "strong", ["boda", "baldwin"]],
+      ["What a high priest wore", "The high priest wore special clothes, with a gold plate on his turban that said, \"Holy to the LORD\" (Exodus 28:36). So it was shocking to see Joshua in filthy clothes. When God has a clean turban put on his head (3:5), it means that he is forgiven and can serve again.", "good", ["com_zechariah_3_5"]],
+      ["The real Joshua", "This Joshua is not the one who marched around Jericho. He came home from Babylon with the first group, and he helped rebuild the altar and the temple (Ezra 3:2; Haggai 1:1). In Ezra his name is spelled Jeshua.", "strong", ["bible3"]],
     ],
     w: [["שָּׂטָן", "satan", "H7854", "adversary, accuser", "With \"the\" in front, as here and in Job 1-2, it names the accuser who opposes God's people in His court.", ["halot", "boda"]]],
     refs: [["JOB.1", "Job 1:6-12", "The accuser in God's court"], ["JUD.1", "Jude 9", "The Lord rebuke you"], ["REV.12", "Revelation 12:10", "The accuser thrown down"], ["ISA.61", "Isaiah 61:10", "Garments of salvation"], ["JER.23", "Jeremiah 23:5", "A righteous Branch"]],
@@ -166,7 +170,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["12:10", "They will look on Me whom they have pierced", "God will pour out a spirit of grace and prayer, and they will look on Me, the One they pierced, and mourn. John 19:37 applies this to Jesus on the cross."],
       ["12:12", "The land will mourn, every family by itself", "The whole land will mourn, family by family, each one on its own. Repentance will be deep and personal."],
     ],
-    bg: [["Sadness at Megiddo", "Zechariah says the crying will be like the crying in the plain of Megiddo (12:11). Many think he means the death of good King Josiah, who was killed in a battle there in 609 BC. All Judah cried for him, and singers sang sad songs about him for years afterward (2 Chronicles 35:22-25).", "good", ["baldwin", "boda"]]],
+    bg: [["Sadness at Megiddo", "Zechariah says the crying will be like the crying in the plain of Megiddo (12:11). Many think he means the death of good King Josiah, who was killed in a battle there. All Judah cried for him, and singers sang sad songs about him for years afterward (2 Chronicles 35:22-25).", "good", ["com_zechariah_12_11", "dict_hadadrimmon"]]],
     w: [["דָּקַר", "daqar", "H1856", "to pierce through", "Used of a deadly thrust with a sword or spear, as in 13:3.", ["halot", "boda"]]],
     refs: [["JHN.19", "John 19:34-37", "They will look on Him whom they pierced"], ["REV.1", "Revelation 1:7", "Every eye will see Him"], ["ACT.2", "Acts 2:37", "Cut to the heart"], ["JOL.2", "Joel 2:28", "I will pour out My Spirit"]],
   },

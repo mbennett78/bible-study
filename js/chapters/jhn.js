@@ -2,6 +2,10 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_john_19_39: { text: "Commentaries on John 19:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/john/19-39.htm" },
+  dict_burial: { text: "Bible dictionaries on \"Burial\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/burial.htm" },
+  dict_myrrh: { text: "Bible dictionaries on \"Myrrh\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/m/myrrh.htm" },
+  com_john_19_20: { text: "Commentaries on John 19:20, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/john/19-20.htm" },
   carsonJ: "D. A. Carson, The Gospel According to John, Pillar New Testament Commentary (Eerdmans, 1991).",
   keenerJ: "Craig S. Keener, The Gospel of John: A Commentary, 2 vols. (Hendrickson, 2003).",
   morrisJ: "Leon Morris, The Gospel According to John, rev. ed., New International Commentary on the New Testament (Eerdmans, 1995).",
@@ -217,8 +221,8 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["19:41", "In the garden a new tomb", "Jesus was buried in a new tomb in a garden near the cross, where no one had ever been laid. Joseph and Nicodemus buried Him with honor."],
     ],
     bg: [
-      ["Buried like a king", "Nicodemus brought about a hundred pounds of myrrh and aloes (19:39), sweet-smelling spices that were folded in with the linen cloths. In our weight it was about 75 pounds, much more than people normally used. It was the kind of gift given at a king's burial (2 Chronicles 16:14).", "good", ["carsonJ", "kostenberger"]],
-      ["A sign in three languages", "Pilate's sign was in Hebrew (or Aramaic), Latin and Greek (19:20). Those were the language of the Jewish people, the language of Rome, and the language that people from many countries shared. Pilate didn't mean it kindly, but he told the whole world who Jesus is.", "strong", ["carsonJ", "keenerJ"]],
+      ["Buried like a king", "Nicodemus brought about a hundred pounds of myrrh and aloes (19:39), sweet-smelling spices that were folded in with the linen cloths. In our weight it was about 75 pounds, a huge amount. It reminds readers of the spices at King Asa's burial (2 Chronicles 16:14).", "good", ["com_john_19_39", "dict_burial", "dict_myrrh"]],
+      ["A sign in three languages", "Pilate's sign was in Hebrew (or Aramaic), Latin and Greek (19:20). Those were the language of the Jewish people, the language of Rome, and the language that people from many countries shared. Pilate didn't mean it kindly, but he told the whole world who Jesus is.", "strong", ["com_john_19_20"]],
     ],
     w: [["τετέλεσται", "tetelestai", "G5055", "it is finished, completed", "From a verb meaning to bring to its goal. The work He came to do was done.", ["bdag", "carsonJ"]]],
     refs: [["PSA.22", "Psalm 22:18", "They cast lots for my clothing"], ["EXO.12", "Exodus 12:46", "Not a bone broken"], ["ZEC.12", "Zechariah 12:10", "They will look on Him whom they pierced"], ["HEB.10", "Hebrews 10:12-14", "One sacrifice for all time"]],

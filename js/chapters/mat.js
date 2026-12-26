@@ -2,6 +2,21 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  dict_hypocrite: { text: "Bible dictionaries on \"Hypocrite\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/hypocrite.htm" },
+  com_matthew_6_2: { text: "Commentaries on Matthew 6:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-2.htm" },
+  com_matthew_6_30: { text: "Commentaries on Matthew 6:30, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-30.htm" },
+  dict_grass: { text: "Bible dictionaries on \"Grass\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/g/grass.htm" },
+  web_flowers: { text: "The Flowers Tell the Seasons, Times of Israel", url: "https://blogs.timesofisrael.com/the-flowers-tell-the-seasons/" },
+  com_matthew_13_4: { text: "Commentaries on Matthew 13:4, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/13-4.htm" },
+  dict_sower: { text: "Bible dictionaries on \"Sower\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/s/sower.htm" },
+  com_matthew_13_25: { text: "Commentaries on Matthew 13:25, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/13-25.htm" },
+  com_matthew_13_29: { text: "Commentaries on Matthew 13:29, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/13-29.htm" },
+  web_banias: { text: "Banyas, Jewish Virtual Library", url: "https://www.jewishvirtuallibrary.org/banyas" },
+  dict_caesarea_philippi: { text: "Bible dictionaries on \"Caesarea philippi\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/c/caesarea_philippi.htm" },
+  com_matthew_16_18: { text: "Commentaries on Matthew 16:18, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/16-18.htm" },
+  com_matthew_25_1: { text: "Commentaries on Matthew 25:1, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/25-1.htm" },
+  com_matthew_25_18: { text: "Commentaries on Matthew 25:18, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/25-18.htm" },
+  web_coins: { text: "Bronze coin cache in Israel, Archaeology Magazine", url: "https://archaeology.org/news/2014/08/05/140804-israel-bronze-coins/" },
   france: "R. T. France, The Gospel of Matthew, New International Commentary on the New Testament (Eerdmans, 2007).",
   carson: "D. A. Carson, \"Matthew,\" in The Expositor's Bible Commentary, rev. ed., vol. 9 (Zondervan, 2010).",
   keener: "Craig S. Keener, The Gospel of Matthew: A Socio-Rhetorical Commentary (Eerdmans, 2009).",
@@ -54,8 +69,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["6:34", "Do not worry about tomorrow", "Worry borrows tomorrow's trouble. Each day has enough of its own, and God gives grace for one day at a time."],
     ],
     bg: [
-      ["Wearing a mask", "Jesus tells His followers not to be like \"the hypocrites\" (6:2, 5, 16). The Greek word was used for an actor on a stage, and actors then wore masks. A hypocrite is someone playing a part so that others will clap. God isn't looking at the mask. He sees the person.", "strong", ["france", "bdag"]],
-      ["Flowers for the oven", "Wood was hard to come by, so people burned dry grass and wildflowers to heat their clay ovens for baking bread (6:30). The hills of Galilee are bright with flowers for a few weeks in spring, and then they dry out. If God dresses even those so beautifully, He will surely care for you.", "good", ["france", "keener"]],
+      ["Wearing a mask", "Jesus tells His followers not to be like \"the hypocrites\" (6:2, 5, 16). The Greek word was used for an actor on a stage, and actors then wore masks. A hypocrite is someone playing a part so that others will clap. God isn't looking at the mask. He sees the person.", "strong", ["dict_hypocrite", "com_matthew_6_2"]],
+      ["Flowers for the oven", "Wood was hard to come by, so people burned dry grass and wildflowers to heat their clay ovens (6:30). The hills of Galilee are bright with flowers in spring, and then summer dries them out. If God dresses even those so beautifully, He will surely care for you.", "good", ["com_matthew_6_30", "dict_grass", "web_flowers"]],
     ],
     why: "Why does the familiar ending, \"For Yours is the kingdom and the power and the glory forever,\" appear in some Bibles and not others?",
     views: [
@@ -156,8 +171,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["13:46", "One pearl of great value", "A merchant who knows pearls finds the finest one and gladly trades everything for it."],
     ],
     bg: [
-      ["Planting seed by hand", "A farmer walked across his field, scattering seed from a bag with a sweep of his hand. Some fell on the hard path that people walked on. Some fell where only a thin layer of dirt covered the rock. The people listening to Jesus had seen this many times.", "strong", ["france", "keener"]],
-      ["Weeds that look like wheat", "The weed in Jesus' story was probably darnel. It looks almost exactly like wheat until the heads of grain appear, and its roots tangle with the wheat's. If you pulled it up too early, you would pull up the good plants too (13:29).", "good", ["france", "keener"]],
+      ["Planting seed by hand", "A farmer walked across his field, scattering seed as he went. Some fell on the hard path that people walked on. Some fell where only a thin layer of dirt covered the rock. Many of the people listening to Jesus would have known just what he meant.", "strong", ["com_matthew_13_4", "dict_sower"]],
+      ["Weeds that look like wheat", "The weed in Jesus' story was probably darnel. It looks almost exactly like wheat until the heads of grain appear, and its roots tangle with the wheat's. If you pulled it up too early, you would pull up the good plants too (13:29).", "good", ["com_matthew_13_25", "com_matthew_13_29"]],
     ],
     w: [["παραβολή", "parabolē", "G3850", "parable, comparison", "A story set beside a truth to make it clear, from \"to throw beside.\"", ["bdag", "france"]]],
     refs: [["MRK.4", "Mark 4", "Parables"], ["ISA.6", "Isaiah 6:9-10", "Hearing but not understanding"], ["PSA.78", "Psalm 78:2", "I will open my mouth in a parable"], ["LUK.13", "Luke 13:18-21", "Mustard seed and leaven"]],
@@ -201,8 +216,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["16:26", "What will it profit a man if he gains the whole world and forfeits his soul?", "Gaining everything this world offers is a bad trade if it costs your soul. Nothing is worth more."],
     ],
     bg: [
-      ["A city by a great rock", "Caesarea Philippi stood at the foot of Mount Hermon, beside a high rock cliff with a cave and a spring. People had cut places in the cliff for statues of the Greek god Pan. You can still see them today. Among all those other gods, Peter said that Jesus is \"the Son of the living God\" (16:16).", "strong", ["france", "keener"]],
-      ["Simon gets a nickname", "Jesus gave Simon the name Peter, which means \"rock\" in Greek. In Aramaic, the language Jesus spoke most, it is Cephas (John 1:42). It wasn't an ordinary name at that time, so people would have noticed it.", "good", ["france", "carson"]],
+      ["A city by a great rock", "Caesarea Philippi stood at the foot of Mount Hermon, beside a steep cliff with a big cave and a spring. People worshiped the Greek god Pan there, and places for statues were cut into the rock. Near a place like that, Peter said that Jesus is \"the Son of the living God\" (16:16).", "strong", ["web_banias", "dict_caesarea_philippi"]],
+      ["Simon gets a nickname", "Jesus gave Simon the name Peter, which means \"rock\" in Greek. In Aramaic, the language Jesus spoke most, it is Cephas (John 1:42). Peter didn't always act like a rock, but Jesus saw what he would become.", "good", ["com_matthew_16_18"]],
     ],
     w: [["ἐκκλησία", "ekklēsia", "G1577", "assembly, church", "A gathering of people called together. In the Greek Old Testament it names Israel assembled before God.", ["bdag", "france"]]],
     why: "Christians have read \"this rock\" in 16:18 in different ways.",
@@ -335,8 +350,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["25:40", "You did it to Me", "The King calls the least of these His brothers. Kindness to them, even unnoticed, is kindness to Jesus Himself."],
     ],
     bg: [
-      ["Waiting for the groom", "A wedding was a big event for a whole village, and the party often began after dark. Friends of the bride went out with lamps or torches to meet the groom and walk with him to the feast. Nobody knew exactly what time he would come, so bringing extra oil was the wise thing to do.", "good", ["keener", "france"]],
-      ["Burying money", "There were few banks, so many people buried money in the ground to keep it safe. Archaeologists still dig up jars of ancient coins. The third servant's plan was safe, but it did no good at all with what his master had trusted to him (25:18, 25-27).", "strong", ["keener", "blomberg"]],
+      ["Waiting for the groom", "The groom often came after sunset. Friends of the bride went out with lamps or torches to meet him and go with him to the feast. Nobody knew exactly what time he would come, so bringing extra oil was the wise thing to do.", "good", ["com_matthew_25_1"]],
+      ["Burying money", "People often buried money in the ground to keep it safe. Near Jerusalem, archaeologists found 114 bronze coins that someone hid in a clay box almost 2,000 years ago. The third servant's plan was safe, but it did no good at all with what his master had trusted to him (25:18, 25-27).", "strong", ["com_matthew_25_18", "web_coins"]],
     ],
     w: [["τάλαντον", "talanton", "G5007", "talent", "A large weight of silver, worth many years of a worker's wages. Our word \"talent\" for an ability comes from this parable.", ["bdag", "keener"]]],
     refs: [["LUK.19", "Luke 19:11-27", "A similar parable"], ["PRO.19", "Proverbs 19:17", "Lending to the LORD"], ["JAS.2", "James 2:14-17", "Faith with works"], ["EZK.34", "Ezekiel 34:17", "Between sheep and sheep"]],

@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_hebrews_2_2: { text: "Commentaries on Hebrews 2:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/hebrews/2-2.htm" },
+  com_hebrews_2_1: { text: "Commentaries on Hebrews 2:1, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/hebrews/2-1.htm" },
   lane: "William L. Lane, Hebrews, 2 vols., Word Biblical Commentary 47A-B (Word, 1991).",
   bruceH: "F. F. Bruce, The Epistle to the Hebrews, rev. ed., New International Commentary on the New Testament (Eerdmans, 1990).",
   guthrieH: "George H. Guthrie, Hebrews, NIV Application Commentary (Zondervan, 1998).",
@@ -35,8 +37,8 @@ export default makeBook({ lang: "Greek", sources, use: ["lane", "bruceH"] }, {
       ["2:18", "He is able to come to the aid of those who are tempted", "Jesus was tempted and suffered, so He understands. He is able to help us when we are tempted (4:15)."],
     ],
     bg: [
-      ["The word spoken through angels", "\"The word spoken through angels\" (2:2) is the Law given to Moses at Mount Sinai. Jewish people believed that angels were there and helped to deliver it (Deuteronomy 33:2; Acts 7:53; Galatians 3:19). If that message mattered so much, the writer says, then the message from God's own Son matters even more.", "good", ["bruceH", "lane"]],
-      ["Drifting like a boat", "The word for \"drift away\" (2:1) could be used of something carried off by moving water. The first readers knew boats well. A boat that isn't tied up doesn't leave the dock all at once. It moves a little at a time, and no one notices.", "good", ["guthrieH", "lane"]],
+      ["The word spoken through angels", "\"The word spoken through angels\" (2:2) is the Law given to Moses at Mount Sinai. Jewish people believed that angels were there and helped to deliver it (Deuteronomy 33:2; Acts 7:53; Galatians 3:19). If that message mattered so much, the writer says, then the message from God's own Son matters even more.", "good", ["com_hebrews_2_2"]],
+      ["Drifting like a boat", "The word for \"drift away\" (2:1) could be used of something carried off by moving water. A boat that isn't tied up doesn't leave the dock all at once. It moves a little at a time, and no one notices.", "good", ["com_hebrews_2_1"]],
     ],
     w: [["drift away", "pararreō", "G3901", "to flow past, drift away", "Like a boat slowly drifting past the harbor when no one is paying attention. Faith is more often lost by drifting than by sudden rebellion.", ["bdag", "lane"]]],
     refs: [["PSA.8", "Psalm 8:4-6", "What is man?"], ["PSA.22", "Psalm 22:22", "I will proclaim Your name to My brethren"], ["PHP.2", "Philippians 2:7-8", "Made like men"]],

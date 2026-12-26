@@ -2,6 +2,11 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_uzz: { text: "Uzziah tablet, Wikipedia", url: "https://en.wikipedia.org/wiki/Uzziah_tablet" },
+  web_seraph: { text: "Seraph, Wikipedia", url: "https://en.wikipedia.org/wiki/Seraph" },
+  com_isaiah_6_2: { text: "Commentaries on Isaiah 6:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/isaiah/6-2.htm" },
+  com_isaiah_40_3: { text: "Commentaries on Isaiah 40:3, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/isaiah/40-3.htm" },
+  com_isaiah_40_4: { text: "Commentaries on Isaiah 40:4, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/isaiah/40-4.htm" },
   oswalt: "John N. Oswalt, The Book of Isaiah, 2 vols., New International Commentary on the Old Testament (Eerdmans, 1986-98).",
   motyer: "J. Alec Motyer, Isaiah, Tyndale Old Testament Commentaries (InterVarsity Press, 1999).",
   childs: "Brevard S. Childs, Isaiah, Old Testament Library (Westminster John Knox, 2001).",
@@ -76,8 +81,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
       ["6:8", "Here am I. Send me!", "God asks who will go for Him. Cleansed and forgiven, Isaiah answers right away: here I am, send me."],
     ],
     bg: [
-      ["King Uzziah's stone", "A stone sign was found in Jerusalem that says in Aramaic, \"Here were brought the bones of Uzziah, king of Judah. Do not open.\" It was made about 700 years after he died, when his bones were moved. He had ruled for about 52 years, so when he died many people must have felt worried and sad (2 Chronicles 26:3).", "strong", ["oswalt", "kitchen"]],
-      ["What did seraphim look like?", "The word seraphim means \"burning ones.\" Isaiah tells us that they had six wings, faces, feet and voices, and little more. Some scholars compare them to winged snakes carved on royal seals from Isaiah's time. Others think of beings bright as fire.", "debated", ["oswalt", "motyer"]],
+      ["King Uzziah's stone", "A stone in a museum in Jerusalem says in Aramaic that the bones of Uzziah, king of Judah, were brought to that place, and it warns, \"do not open!\" It was made hundreds of years after he died, between about 100 BC and AD 100, perhaps when his bones were moved. He had ruled for 52 years (2 Chronicles 26:3), so many people had never known another king.", "strong", ["web_uzz"]],
+      ["What did seraphim look like?", "The word seraphim means \"burning ones.\" Isaiah tells us that they had six wings, faces, feet and voices, and little more. Some scholars compare them to the winged snakes carved on seals from Judah in Isaiah's time. Others think of beings bright as fire.", "debated", ["web_seraph", "com_isaiah_6_2"]],
     ],
     w: [["קָדוֹשׁ", "qadosh", "H6918", "holy", "Set apart, utterly different and pure. Saying it three times was the strongest way to express \"most holy.\" Isaiah's favorite title for God is \"the Holy One of Israel,\" used about 25 times.", ["halot", "oswalt"]]],
     refs: [["REV.4", "Revelation 4:8", "Holy, holy, holy"], ["JHN.12", "John 12:39-41", "Isaiah saw His glory"], ["LUK.5", "Luke 5:8", "Depart from me, for I am a sinful man"]],
@@ -429,7 +434,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
       ["40:11", "Like a shepherd He will tend His flock", "The God who measures the oceans in His hand (40:12) carries His lambs close to His heart and gently leads the mothers."],
       ["40:31", "They will mount up with wings like eagles", "Those who wait for the LORD, trusting Him, will find new strength. They will soar like eagles, run and not grow weary."],
     ],
-    bg: [["Getting the road ready for a king", "Roads were rough and rocky. When a king was coming, workers went ahead to fill in the holes, clear the stones and smooth the way. Isaiah uses that picture (40:3-4): the King who is coming is God Himself, bringing His people home.", "good", ["oswalt", "motyer"]]],
+    bg: [["Getting the road ready for a king", "When a king was going to travel through rough country, workers went ahead to make the road ready for him. Isaiah uses that picture (40:3-4): the King who is coming is God Himself, bringing His people home.", "good", ["com_isaiah_40_3", "com_isaiah_40_4"]]],
     why: "Isaiah 40-66 speaks to people in Babylonian exile and names Cyrus, who lived 150 years after Isaiah. Scholars discuss how these chapters relate to Isaiah son of Amoz.",
     views: [
       ["One prophet, Isaiah", "Many hold that Isaiah himself wrote the whole book, predicting the exile and Cyrus by God's revelation, noting that the New Testament quotes chapters 40-66 as Isaiah's words (John 12:38-41) and that the book shares one style and theme, \"the Holy One of Israel.\"", ["oswalt", "motyer", "smithG"]],

@@ -2,6 +2,9 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_ezra_7_9: { text: "Commentaries on Ezra 7:9, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ezra/7-9.htm" },
+  com_ezra_7_12: { text: "Commentaries on Ezra 7:12, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ezra/7-12.htm" },
+  web_passlet: { text: "The Passover letter of 419 BC, Center for Online Judaic Studies", url: "https://cojs.org/celebrating-passover-jerusalem-april-15-419-bce/" },
   fensham: "F. Charles Fensham, The Books of Ezra and Nehemiah, New International Commentary on the Old Testament (Eerdmans, 1982).",
   williamsonEN: "H. G. M. Williamson, Ezra, Nehemiah, Word Biblical Commentary 16 (Word, 1985).",
   kidner: "Derek Kidner, Ezra and Nehemiah, Tyndale Old Testament Commentaries (InterVarsity Press, 1979).",
@@ -84,8 +87,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "fensham"] },
       ["7:27", "Who has put such a thing as this in the king's heart", "Ezra praises the LORD, who put it into the king's heart to honor His house in Jerusalem. He gives God the credit."],
     ],
     bg: [
-      ["A four-month walk", "Ezra's group left Babylon on the first day of the first month and reached Jerusalem on the first day of the fifth month (7:9). They could not go straight across the desert. They followed the rivers north and then came down through Syria, about 900 miles, with children, animals and treasure.", "strong", ["kidner", "fensham"]],
-      ["The king's letter", "The letter from Artaxerxes is written in Aramaic, the language the Persian empire used for its business, while the story around it is in Hebrew (7:12-26). Other letters from Persian kings and officials show that they did take an interest in how people worshiped in the lands they ruled.", "strong", ["williamsonEN", "kitchen"]],
+      ["A four-month walk", "Ezra's group left Babylon on the first day of the first month and reached Jerusalem on the first day of the fifth month (7:9). They could not go straight across the desert. They followed the rivers north and then came down through Syria, about 900 miles, with children, animals and treasure.", "strong", ["com_ezra_7_9"]],
+      ["The king's letter", "The letter from Artaxerxes is written in Aramaic, the language the Persian empire used for its business, while the story around it is in Hebrew (7:12-26). A letter from 419 BC, found in Egypt, tells Jewish people there how to keep Passover, and it mentions King Darius II. So Persian kings did take an interest in how the people they ruled worshiped.", "strong", ["com_ezra_7_12", "web_passlet"]],
     ],
     w: [["סֹפֵר", "sopher", "H5608", "scribe", "Once a royal secretary, the word came to mean an expert in God's law who copied, studied and explained it. Ezra is the model scribe.", ["halot", "williamsonEN"]]],
     why: "Ezra 7 dates Ezra's arrival to \"the seventh year of Artaxerxes,\" but there were two kings named Artaxerxes, so scholars discuss which one is meant and how Ezra's work relates to Nehemiah's.",

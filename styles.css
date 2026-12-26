@@ -766,7 +766,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 .notes-card.is-empty .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .notes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .notes-head h2 { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; margin: 0; }
-.notes-intro { font-size: .92rem; color: var(--muted); margin: 6px 0 12px; }
 .notes-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
 .notes-tabs button { flex: none; border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: .85rem; }
 .notes-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
@@ -1165,7 +1164,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
   /* evergreen, deep red, gold, cream */
   --page: #1f3a2e; --page-deep: #172d23; --on-page: #fbf6ea; --on-page-muted: #c9d3c4;
   --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4;
-  --accent: #8c2a2a; --accent-soft: #f6ece2; --warm: #a8443a; --gold: #d4b062; --verse: #a29c8c;
+  --accent: #7a3636; --accent-soft: #f6ece2; --warm: #a8443a; --gold: #d4b062; --verse: #a29c8c;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
@@ -1173,7 +1172,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
   :root[data-style="nativity"]:not([data-theme="light"]) { --bg: #fffdf8; --surface: #ffffff; --text: #1f2230; --muted: #666359; --line: #e8e1d2; --accent: #2b3a5c; --accent-soft: #f3ecdc; --page: #141c31; --page-deep: #0f1526; color-scheme: light; }
   :root[data-style="easter"]:not([data-theme="light"]) { --bg: #fffdf9; --surface: #ffffff; --text: #2b2733; --muted: #6a6471; --line: #ebe5ee; --accent: #5e5578; --accent-soft: #f1ecf4; --page: #3f3953; --page-deep: #322d43; color-scheme: light; }
   :root[data-style="fall"]:not([data-theme="light"]) { --bg: #fffcf5; --surface: #ffffff; --text: #2e2218; --muted: #705f4f; --line: #ecdfcb; --accent: #4a2f22; --accent-soft: #f6ead6; --page: #3f2417; --page-deep: #321c11; color-scheme: light; }
-  :root[data-style="christmas"]:not([data-theme="light"]) { --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4; --accent: #8c2a2a; --accent-soft: #f6ece2; --page: #172d23; --page-deep: #11231b; color-scheme: light; }
+  :root[data-style="christmas"]:not([data-theme="light"]) { --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4; --accent: #7a3636; --accent-soft: #f6ece2; --page: #172d23; --page-deep: #11231b; color-scheme: light; }
 }
 :root[data-style="nativity"] .reader, :root[data-style="christmas"] .reader { font-family: var(--serif); }
 :root[data-style="nativity"] .notes-card, :root[data-style="christmas"] .notes-card { border-top: 3px solid var(--gold); }
@@ -2158,21 +2157,42 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 
 /* ---------- Reference & resources: a clearly marked section under the Scripture ---------- */
 .ref-section { border-top: 4px solid var(--accent); padding-top: 14px; }
-.ref-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
-.ref-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: .01em; }
+.ref-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -14px -16px 12px; padding: 10px 16px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ref-drawer .ref-head { padding-top: calc(10px + env(safe-area-inset-top)); }
+#view-read > #studyNotes .ref-head { top: -14px; } /* beside the text, the panel itself scrolls: sit over its padding */
+.ref-head h2 { margin: 0; font-size: 1.1rem; white-space: nowrap; }
 .ref-head p { margin: 2px 0 0; }
-.ref-icon { font-size: 1.6rem; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--accent-soft); flex: none; }
-.ref-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 14px; }
-@container (max-width: 430px) { .ref-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 430px) { .ref-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ref-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 96px; padding: 12px 8px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--text); text-align: center; font: inherit; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
-.ref-tile:active { transform: scale(.97); }
-.rt-icon { font-size: 1.6rem; line-height: 1; font-family: var(--serif); font-weight: 700; color: var(--accent); }
-.rt-label { font-weight: 700; font-size: .95rem; line-height: 1.2; }
-.rt-sub { font-size: .76rem; color: var(--muted); }
-.ref-tile[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
-.ref-panel-title { margin: 0 0 10px; font-size: 1.1rem; display: flex; gap: 8px; align-items: center; }
-#refPanel { border-top: 1px solid var(--line); padding-top: 14px; scroll-margin-top: 80px; }
+.ref-all { min-height: 44px; padding: 6px 14px 6px 0; font-size: 1.05rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+/* The list: three wide buttons for the story behind the chapter, then the rest, two across. */
+.ref-main { display: grid; gap: 8px; }
+.ref-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ref-group { margin: 16px 0 8px; font-size: 1rem; }
+.ref-tile { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.ref-tile:active { border-color: var(--accent); background: var(--accent-soft); }
+[data-tone="1"] { --tone: var(--s1); } [data-tone="2"] { --tone: var(--s2); } [data-tone="3"] { --tone: var(--s3); } [data-tone="4"] { --tone: var(--s4); }
+.ref-tile[data-tone] { border-left: 5px solid var(--tone); }
+.ref-tile.is-main { min-height: 72px; padding: 10px 12px; gap: 12px; border: 0; background: var(--tone); color: #fff; }
+.ref-tile.is-main:active { opacity: .85; }
+.ref-tile.is-main::after { content: "›"; margin-left: auto; font-size: 1.6rem; line-height: 1; }
+.rt-icon { flex: none; width: 1.3em; text-align: center; font-size: 1.2rem; line-height: 1; font-family: var(--serif); font-weight: 700; color: var(--accent); }
+.is-main .rt-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgb(255 255 255 / .18); font-size: 1.4rem; }
+.rt-words { min-width: 0; display: grid; gap: 2px; }
+.rt-label { font-weight: 700; font-size: .95rem; line-height: 1.2; overflow-wrap: anywhere; }
+.is-main .rt-label { font-size: 1.05rem; }
+.rt-sub { font-size: .8rem; line-height: 1.3; color: var(--muted); }
+#studyNotes .is-main .rt-sub { font-size: .88rem; color: #fff; }
+.ref-panel-title { margin: 0 0 12px; font-size: 1.1rem; display: flex; gap: 8px; align-items: baseline; }
+.ref-panel-title[data-tone] { padding: 10px 14px; border-radius: 14px; background: var(--tone); color: #fff; }
+.ref-panel-title small { font-size: .88rem; font-weight: 500; white-space: nowrap; }
+.about-fold { margin: 0 0 12px; }
+.about-fold summary, .read-more summary { min-height: 40px; display: flex; align-items: center; gap: 6px; width: fit-content; color: var(--accent); font: 600 .9rem var(--sans); cursor: pointer; list-style: none; }
+:is(.about-fold, .read-more) summary::-webkit-details-marker { display: none; }
+:is(.about-fold, .read-more) summary::after { content: "▾"; }
+:is(.about-fold, .read-more)[open] summary::after { content: "▴"; }
+.about-fold p { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); font-size: .92rem; line-height: 1.5; }
+details.read-more a { display: block; padding: 6px 0; line-height: 1.4; }
+.read-more span { color: var(--muted); }
+#refPanel { scroll-margin-top: 80px; }
 .ref-journal .add-entries { margin-top: 6px; }
 .views-part { margin: 14px 0 8px; font-size: 1.1rem; }
 .view-item { border-left: 3px solid var(--line); padding-left: 12px; }
@@ -2181,7 +2201,6 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 .view-ask { font-size: .92rem; color: var(--muted); }
 .view-ask strong { color: var(--text); }
 .read-more { font-size: .85rem; margin-top: 4px; }
-.read-more span { color: var(--muted); }
 .read-more a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 
 /* Maps: brown for Bible-times names, blue for today's names, with a key under the map. */
@@ -2265,7 +2284,6 @@ html { background: var(--page); }
 html[data-page-width="narrow"] { --reader-max: 30em; }
 @media (max-width: 699px) { html[data-page-width="narrow"] #view-read .reader { padding-left: 4vw; padding-right: 4vw; } }
 /* Study notes: summary and small text dark enough to read easily. */
-.notes-intro { color: var(--text); font-size: .98rem; line-height: 1.55; }
 #studyNotes .muted, #studyNotes .small-print, .bi-body .muted, .rt-sub { color: color-mix(in srgb, var(--text) 80%, var(--bg)); }
 
 /* ---------- Rich notes: verse quotes, pictures, stickers, charts, church notes ---------- */
@@ -2839,9 +2857,6 @@ textarea.nf-big { font-size: 1.25rem; }
 @keyframes buddy-toss { 0%, 100% { transform: translate(10px, 26px); } 50% { transform: translate(10px, -22px); } }
 
 /* ---------- Settings: grouped sections, quick jumps and the user guide ---------- */
-.settings-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.settings-jump button { font: inherit; font-size: .9rem; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; min-height: 40px; }
-.settings-jump button:hover { border-color: var(--accent); color: var(--accent); }
 .settings-group { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 4px 10px; scroll-margin-top: 80px; }
 .settings-group:focus { outline: none; }
 .guide-topic { border-top: 1px solid var(--line); padding: 4px 0; }
@@ -2903,15 +2918,17 @@ textarea.nf-big { font-size: 1.25rem; }
 .looks-count .bar span { display: block; height: 100%; background: var(--accent); }
 
 /* Settings groups fold away: one tidy row each, with what's inside underneath. */
-details.set-group { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-details.set-group > summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 16px; position: relative; min-height: 56px; }
+details.set-group { margin: 0 0 10px; scroll-margin-top: 130px; }
+details.set-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border-radius: 16px; background: var(--tone); color: #fff; }
 details.set-group > summary::-webkit-details-marker { display: none; }
-details.set-group > summary::after { content: "›"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--muted); transition: transform .2s; }
-details.set-group[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
-details.set-group > summary .settings-group { margin: 0; font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--text); font-weight: 650; scroll-margin-top: 80px; }
-details.set-group > summary small { display: block; color: var(--muted); font-size: .88rem; margin-top: 2px; }
-details.set-group[open] { padding: 0 10px 4px; background: transparent; border-color: transparent; }
-details.set-group[open] > summary { padding-left: 6px; }
+details.set-group > summary::after { content: "›"; margin-left: auto; font-size: 1.6rem; line-height: 1; transition: transform .2s; }
+details.set-group[open] > summary::after { transform: rotate(90deg); }
+.sg-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgb(255 255 255 / .18); font-size: 1.4rem; }
+.sg-words { min-width: 0; }
+details.set-group > summary .settings-group { margin: 0; font-size: 1.08rem; text-transform: none; letter-spacing: 0; color: #fff; font-weight: 700; scroll-margin-top: 80px; }
+details.set-group > summary small { display: block; color: #fff; font-size: .88rem; line-height: 1.3; margin-top: 2px; }
+details.set-group[open] { padding-bottom: 4px; }
+details.set-group[open] > summary { margin-bottom: 12px; }
 @media print { details.set-group > summary::after { display: none; } }
 
 /* Menu: the show-or-hide switches, folded into three short groups. */
@@ -3640,8 +3657,8 @@ body.plain-reading .study-btns { display: none; }
 .listen-bar.is-folded { padding: 8px 10px; }
 .listen-bar.is-folded > :not(.listen-play):not(.listen-more):not(.text-btns):not(#sleepNote) { display: none !important; }
 .listen-bar:not(.is-folded) .listen-more { order: 99; }
-.study-sheet { width: min(640px, 100vw); max-height: 92vh; display: flex; flex-direction: column; padding: 0; }
-.study-sheet[open] { display: flex; }
+.study-sheet { width: min(640px, 100vw); max-height: 92vh; padding: 0; }
+.study-sheet[open] { display: flex; flex-direction: column; }
 .study-sheet .ss-head { position: sticky; top: 0; z-index: 2; background: var(--surface); padding: 14px 16px 10px; border-bottom: 1px solid var(--line); margin: 0; gap: 8px; }
 .study-sheet .ss-head h2 { flex: 1; font-size: 1.1rem; margin: 0; }
 .study-sheet .ws-close { min-width: 44px; min-height: 44px; font-size: 1.2rem; }
@@ -3921,7 +3938,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 :root[data-style="summit"] {
   --page: #1c2230; --page-deep: #141925; --on-page: #eef0f4; --on-page-muted: #b3bac8;
   --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea;
-  --accent: #a94f22; --accent-soft: #f6ebe4; --warm: #c8622e; --gold: #e0914f; --verse: #8a8f9c;
+  --accent: #8a5238; --accent-soft: #f6ebe4; --warm: #c8622e; --gold: #e0914f; --verse: #8a8f9c;
   --sky-top: #cfd4de; --sky-low: #f4ece6; --far-hill: #6a6470;
   color-scheme: light;
 }
@@ -3931,7 +3948,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 :root[data-style="summit"] .pc-featured, :root[data-style="summit"] .notes-card { border-color: var(--gold); }
 @media (prefers-color-scheme: dark) {
   :root[data-style="golden"]:not([data-theme="light"]) { --bg: #f8f1e0; --surface: #fffcf3; --text: #27141f; --muted: #604e5a; --line: #e0d5bd; --accent: #35152e; --accent-soft: #f1e6bd; color-scheme: light; }
-  :root[data-style="summit"]:not([data-theme="light"]) { --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea; --accent: #a94f22; --accent-soft: #f6ebe4; color-scheme: light; }
+  :root[data-style="summit"]:not([data-theme="light"]) { --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea; --accent: #8a5238; --accent-soft: #f6ebe4; color-scheme: light; }
 }
 
 /* Bible Spin: How to play (B-94) */
@@ -4093,12 +4110,12 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .daily-card .dy-head :is(h2, span, button) { color: var(--on-page); }
 .end-nav .go-next, .end-nav .go-next small, .notes-by button[aria-pressed="true"] { color: var(--surface); } /* dark words where the button is pale */
 /* Dark mode: the frame, menus and page stay charcoal, and what people read sits on light panels. */
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .set-group, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view { background: #3a3835; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .pass-bar { border-color: #a8a39a; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
 @media (prefers-color-scheme: dark) {
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .set-group, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view { background: #3a3835; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .pass-bar { border-color: #a8a39a; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
@@ -4191,22 +4208,22 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 /* ---------- A color for each Bible study ----------
    In order: Traditional, Chronological, by Theme, by Audience/Type. Each look has its own four,
    from its picture and frame, all dark enough for white words. */
-:root { --s1: #41604c; --s2: #3f677c; --s3: #8c4a62; --s4: #6b6428; }
-:root[data-style="classic"] { --s1: #4a4a47; --s2: #4a5d70; --s3: #5c6a52; --s4: #6b5063; }
-:root[data-style="classic2"] { --s1: #1f3a63; --s2: #3a6684; --s3: #5b6544; --s4: #4a382c; }
-:root[data-style="classic3"] { --s1: #4b392c; --s2: #4a6275; --s3: #5f6440; --s4: #70404a; }
-:root[data-style="classic4"] { --s1: #1f3a66; --s2: #2c6069; --s3: #584a74; --s4: #75601f; }
-:root[data-style="seasons"] { --s1: #22345c; --s2: #2f5a48; --s3: #7a2f3d; --s4: #7a5c14; }
-:root[data-style="summit"] { --s1: #3a4660; --s2: #a84a1c; --s3: #3f5a4a; --s4: #5a4c6c; }
-:root[data-style="golden"] { --s1: #3c132d; --s2: #63507c; --s3: #75591a; --s4: #35464d; }
-:root[data-style="chapel"] { --s1: #34435a; --s2: #3f6a7c; --s3: #59654d; --s4: #6e3340; }
-:root[data-style="lighthouse"] { --s1: #285268; --s2: #943c33; --s3: #4d6642; --s4: #7a5f22; }
-:root[data-style="nativity"] { --s1: #2b4372; --s2: #6d2f3d; --s3: #2f5f66; --s4: #7a5c14; }
-:root[data-style="easter"] { --s1: #5f5380; --s2: #3d6884; --s3: #4f6b47; --s4: #934a62; }
-:root[data-style="fall"] { --s1: #8a3038; --s2: #5c6334; --s3: #7d5c14; --s4: #5b3a5e; }
-:root[data-style="christmas"] { --s1: #1f4a35; --s2: #8c2626; --s3: #274a66; --s4: #785a14; }
-:root[data-style="masculine"] { --s1: #4a3527; --s2: #3c5f62; --s3: #45566a; --s4: #5f6136; }
-:root[data-style="animated"] { --s1: #2f6fb0; --s2: #2f7d4f; --s3: #b3500f; --s4: #8a4bab; }
+:root { --s1: #4a6152; --s2: #4f6a74; --s3: #7d5a66; --s4: #666347; }
+:root[data-style="classic"] { --s1: #4a4a47; --s2: #4f5c69; --s3: #5c6a52; --s4: #675762; }
+:root[data-style="classic2"] { --s1: #2a3f5e; --s2: #476478; --s3: #5b624c; --s4: #5a483b; }
+:root[data-style="classic3"] { --s1: #4f3f33; --s2: #50626f; --s3: #5f6247; --s4: #6b4a4c; }
+:root[data-style="classic4"] { --s1: #2a3f5f; --s2: #3c5f66; --s3: #565070; --s4: #6a5f42; }
+:root[data-style="seasons"] { --s1: #2b3a58; --s2: #3f5a4d; --s3: #6c3f47; --s4: #6a5b3a; }
+:root[data-style="summit"] { --s1: #3e485c; --s2: #8a5238; --s3: #48594e; --s4: #584f63; }
+:root[data-style="golden"] { --s1: #3c1f33; --s2: #5f5270; --s3: #6b5a35; --s4: #414c50; }
+:root[data-style="chapel"] { --s1: #39465a; --s2: #4a6672; --s3: #59644f; --s4: #63424a; }
+:root[data-style="lighthouse"] { --s1: #345567; --s2: #7f4a42; --s3: #52644a; --s4: #6b5c3c; }
+:root[data-style="nativity"] { --s1: #2f4264; --s2: #633f48; --s3: #3d5c60; --s4: #6b5a38; }
+:root[data-style="easter"] { --s1: #5f567a; --s2: #4c6679; --s3: #56694f; --s4: #7d5464; }
+:root[data-style="fall"] { --s1: #75413f; --s2: #5c6140; --s3: #735a33; --s4: #574358; }
+:root[data-style="christmas"] { --s1: #2a4a39; --s2: #7a3636; --s3: #365062; --s4: #6b5a38; }
+:root[data-style="masculine"] { --s1: #4d3b2f; --s2: #46605f; --s3: #4a5765; --s4: #5e5f42; }
+:root[data-style="animated"] { --s1: #3f6c93; --s2: #437355; --s3: #9a5a3a; --s4: #75588c; }
 [data-study="general"] { --st: var(--s1); }
 [data-study="chronological"] { --st: var(--s2); }
 [data-study="themes"] { --st: var(--s3); }
@@ -4345,11 +4362,9 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 #quickMenu { padding-top: 0; }
 #quickMenu > .picker-head { margin: 0 -18px; padding: 12px 18px; }
 .margin { padding-top: 0; }
-.margin-head, .ref-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: inherit; }
+.margin-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: inherit; }
 .margin-head { margin: 0 -16px 8px; padding: calc(10px + env(safe-area-inset-top)) 16px 8px; }
 .ref-drawer { padding-top: 0; }
-.ref-top { padding: calc(10px + env(safe-area-inset-top)) 16px 8px; border-bottom: 1px solid var(--line); }
-.ref-top strong { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
 .tour-card { box-sizing: border-box; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; }
 .tour-top { position: sticky; top: -18px; z-index: 1; margin-top: -8px; padding-top: 8px; background: var(--surface); }
 .tour-skip { min-height: 44px; }
