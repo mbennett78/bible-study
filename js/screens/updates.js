@@ -4,6 +4,7 @@ import { $ } from "../core/dom.js";
 import { gamePlaying } from "./games.js";
 import { showView, typingField } from "./navigation.js";
 import { reader } from "./read-aloud.js";
+import { sermonPlaying } from "./sermon-player.js";
 import { tourAt } from "./tour.js";
 
 // After an hour with nobody using it, the app goes back to Home, and Read in the menu opens
@@ -24,7 +25,7 @@ const midway = () =>
   gamePlaying();
 
 function switchVersion() {
-  if (!updateReady || midway() || reader.playing || typingField()) return;
+  if (!updateReady || midway() || reader.playing || sermonPlaying() || typingField()) return;
   if (document.querySelector("dialog[open]") || $("#partnerQ").value.trim()) return;
   updateReady = false;
   location.reload();
@@ -40,5 +41,9 @@ function goHomeQuietly() {
 }
 
 export function initUpdates() {
-  watchAway({ inUse: () => reader.playing, onQuiet: switchVersion, onHome: goHomeQuietly });
+  watchAway({
+    inUse: () => reader.playing || sermonPlaying(),
+    onQuiet: switchVersion,
+    onHome: goHomeQuietly,
+  });
 }

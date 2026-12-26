@@ -50,6 +50,28 @@ export const LIBRARY = [
   },
 ];
 
+// Classes on questions about faith itself. They aren't about one passage, so they are on a shelf of
+// their own that is the same for every chapter. Each video is [code, topic], in class order.
+export const APOLOGETICS = [
+  {
+    name: "Curt Covington",
+    who: "Christianity on Trial: a trial lawyer's 11 classes",
+    videos: [
+      ["nW6pdCCTfoM", "Introduction"],
+      ["1_nUgQuM63w", "Opening statement"],
+      ["Se7C1C5mkhA", "Creation and science"],
+      ["b37B36CnnXs", "Fine tuning"],
+      ["d6dYoghoF1o", "The moral law, part 1"],
+      ["d86TFrsgDC0", "The moral law, part 2"],
+      ["DLLkKZCQqbM", "The Gospels as history"],
+      ["4pUYNUpeLKI", "The New Testament text"],
+      ["TTF4uO1Xr9c", "The resurrection"],
+      ["ND3zQWr7b2k", "Evil and suffering"],
+      ["4pPRCVVgmO8", "Talking with others"],
+    ],
+  },
+];
+
 // The front page of the teacher's own channel.
 export const channelUrl = (channel) => `https://www.youtube.com/${channel}`;
 

@@ -54,7 +54,7 @@ import { initPopups } from "./screens/popups.js";
 import { initPrinting } from "./screens/printing.js";
 import { initQuickCheck } from "./screens/quick-check.js";
 import { initQuickMenu } from "./screens/quick-menu.js";
-import { driveOn, initReadAloud, setRate } from "./screens/read-aloud.js";
+import { driveOn, initReadAloud, setRate, reader } from "./screens/read-aloud.js";
 import { initReadModes } from "./screens/read-modes.js";
 import { initReader, openChapter } from "./screens/reader.js";
 import { initResources } from "./screens/resources.js";
@@ -75,6 +75,7 @@ import {
 import { RESET_KEY, STARTER_KEY, askNewPassword, flag, initSignIn, showGate } from "./screens/sign-in.js";
 import { initStudySheet } from "./screens/study-sheet.js";
 import { initTour } from "./screens/tour.js";
+import { initSermonPlayer } from "./screens/sermon-player.js";
 import { initUpdates } from "./screens/updates.js";
 import { initVerseTools } from "./screens/verse-tools.js";
 import { initWordStudy } from "./screens/word-study.js";
@@ -148,6 +149,7 @@ initTour();
 initHelp();
 initSettingsLayout();
 initUpdates();
+initSermonPlayer({ whenPlaying: () => reader.playing && reader.pause() });
 initInstall();
 initLively();
 
@@ -175,6 +177,7 @@ async function startAccount() {
   });
   // A shared tablet: keep each person's reading and journal apart.
   if (store.switchPerson(signedInUser.id)) applyAppearance(); // and their own look
+  store.setOwnerEmail(signedInUser.email);
   // Already has their own password (set on another device, or signed in with it)? Don't ask again.
   if (
     signedInUser.user_metadata?.own_password &&
