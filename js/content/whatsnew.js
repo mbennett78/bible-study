@@ -6,6 +6,7 @@ export const NEWS = [
     title: "What's new this week",
     items: [
       "🔒 You can lock your notes with a passcode, your journal, or both. It's off until you turn it on in Settings, under Account.",
+      "✉️ Change your email, sign out on all your devices, or delete your account, all in Settings, under Account.",
     ],
   },
   {
