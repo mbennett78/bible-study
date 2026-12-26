@@ -11,7 +11,7 @@ import { mascotSay } from "./celebrations.js";
 import { INK_SEEN, loosePics, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
 import { verseFromHtml } from "./home.js";
 import { inkPng } from "./ink.js";
-import { journalLocked } from "./journal-lock.js";
+import { journalLocked, openEntries } from "./journal-lock.js";
 import { KIND, NOTE_KINDS, dayLabel, dayOf, entryLabel, openerOf, timeOf } from "./journal.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { loadMapShapes, mapSvg } from "./maps.js";
@@ -191,7 +191,7 @@ async function makeJournalBook() {
     if (item.parts.some(([, t]) => (t || "").trim()) || item.extra || item.head)
       (days[day] ||= []).push(item);
   };
-  for (const e of store.allEntries())
+  for (const e of openEntries())
     if (
       want(e.kind) ||
       (only === "prayer" && e.prayer?.trim()) ||
@@ -320,13 +320,11 @@ export async function printNotes(book, chapter) {
   const n = notesFor(book, chapter),
     key = `${book}.${chapter}`;
   const name = refName({ book, chapter });
-  const mine = store
-    .allEntries()
-    .filter(
-      (e) =>
-        NOTE_KINDS.includes(e.kind) &&
-        (e.ref === key || (e.quotes || []).some((q) => q.ref.startsWith(`${key}.`))),
-    );
+  const mine = openEntries().filter(
+    (e) =>
+      NOTE_KINDS.includes(e.kind) &&
+      (e.ref === key || (e.quotes || []).some((q) => q.ref.startsWith(`${key}.`))),
+  );
   const srcKeys = n ? Object.keys(n.sources) : [];
   const cite = (ids) => (ids?.length ? `<sup>${ids.map((k) => srcKeys.indexOf(k) + 1).join(",")}</sup>` : "");
   const ev = (k) => (k && EVIDENCE[k] ? `<span class="pn-ev">${esc(EVIDENCE[k].label)}</span>` : "");
