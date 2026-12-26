@@ -1,5 +1,6 @@
 // Trivia game logic (no screen code): choosing questions and working out ratings.
 import { TRIVIA } from "./trivia-bank.js";
+import { CHECKS } from "./checks.js";
 
 const shuffle = (arr) => {
   const a = [...arr];
@@ -7,48 +8,53 @@ const shuffle = (arr) => {
   return a;
 };
 
-// Picks up to `count` questions about chapters already read. A round is a mix, so people
-// keep meeting new questions: up to two on the chapter just read, one more from the same book,
-// and the rest from anywhere else they've read. Questions never asked before come first, and
-// at most one recent question comes back as a review.
-export function pickQuestions({ isRead, current, pathId, count = 5, recent = [], seen = {} }) {
-  const key = current ? `${current.book}.${current.chapter}` : null;
-  const ok = (q) => q.refs.every((r) => r === key || isRead(r));
-  const eligible = TRIVIA.filter(ok);
-  const lately = new Set(recent.slice(0, 60));
-  const rank = (q) => Math.random() - Math.min(seen[q.id] || 0, 4) * 1.2
-    + (q.kind === "connection" && (pathId === "themes" || pathId === "audience") ? 1.5 : 0);
-  const byRank = (list) => list.map((q) => ({ q, s: rank(q) })).sort((a, b) => b.s - a.s).map(({ q }) => q);
-  const here = byRank(eligible.filter((q) => key && q.refs.includes(key)));
-  const book = byRank(eligible.filter((q) => !here.includes(q) && current && q.refs.some((r) => r.startsWith(`${current.book}.`))));
-  const wide = byRank(eligible.filter((q) => !here.includes(q) && !book.includes(q)));
-  const picks = [];
-  let repeats = 0;
-  const take = (list, max) => {
-    let n = 0;
-    for (const q of list) {
-      if (picks.length >= count || n >= max) break;
-      if (picks.includes(q) || lately.has(q.id)) continue;
-      picks.push(q); n += 1;
-    }
-  };
-  take(here, 2); take(book, 1); take(wide, count); take(book, count); take(here, count);
-  // Not enough new ones: one review from recent rounds, then any that are left.
-  for (const q of [...here, ...book, ...wide]) {
-    if (picks.length >= count) break;
-    if (picks.includes(q)) continue;
-    if (lately.has(q.id) && repeats >= 1 && eligible.length - lately.size >= count) continue;
-    if (lately.has(q.id)) repeats += 1;
-    picks.push(q);
-  }
-  return picks.map((q) => {
-    // Shuffle the choices so the answer moves every time.
-    const order = shuffle(q.choices.map((_, i) => i));
-    return { ...q, review: lately.has(q.id), choices: order.map((i) => q.choices[i]), a: order.indexOf(q.a) };
-  });
-}
+// Every question there is: a chapter with its own set (js/checks) uses that set alone.
+const allQuestions = () => [...TRIVIA.filter((q) => !(q.refs.length === 1 && CHECKS[q.refs[0]])), ...Object.values(CHECKS).flat()];
 
-export const bankSize = () => TRIVIA.length;
+// How many questions a round takes from the chapter: all of them up to four, otherwise shared
+// out so the last round isn't left with just one.
+const share = (n) => (n <= 4 ? n : n <= 8 ? Math.ceil(n / 2) : 4);
+
+// Chooses a Quick check round. Nothing comes back without the reader asking for it:
+//   "new"    questions on this chapter they haven't had, plus one to look back on from a chapter
+//            they've read. Empty when every question here has been asked.
+//   "others" questions they haven't had from other chapters they've read, or from earlier in
+//            this book when no others are marked as read.
+//   "again"  this chapter's questions once more, longest ago first.
+// `asked` lists the ids already asked, newest first. `left` is how many of this chapter's
+// questions will still be new after this round, and `others` how many are waiting elsewhere.
+export function planRound({ current, isRead, asked = [], mode = "new" }) {
+  const key = `${current.book}.${current.chapter}`;
+  const had = new Set(asked);
+  const known = (r) => r === key || isRead(r);
+  const earlier = (r) => { const [b, c] = r.split("."); return r === key || (b === current.book && Number(c) < current.chapter); };
+  const all = allQuestions();
+  const here = all.filter((q) => q.refs.includes(key) && q.refs.every(known));
+  const fresh = shuffle(here.filter((q) => !had.has(q.id)));
+  const elsewhere = (ok) => shuffle(all.filter((q) => !q.refs.includes(key) && !had.has(q.id) && q.refs.every(ok)));
+  const read = elsewhere(known);
+  const others = read.length ? read : elsewhere(earlier);
+  let picks;
+  if (mode === "others") picks = others.slice(0, 5);
+  else if (mode === "again") {
+    const when = (q) => { const i = asked.indexOf(q.id); return i < 0 ? Infinity : i; };
+    picks = shuffle(here).sort((a, b) => when(b) - when(a) || 0).slice(0, 5);
+  } else {
+    picks = fresh.slice(0, share(fresh.length));
+    if (picks.length) picks.push(...read.slice(0, 1));
+  }
+  const taken = new Set(picks.map((q) => q.id));
+  return {
+    qs: picks.map((q) => {
+      // Shuffle the choices so the answer moves every time.
+      const order = shuffle(q.choices.map((_, i) => i));
+      return { ...q, review: had.has(q.id), choices: order.map((i) => q.choices[i]), a: order.indexOf(q.a) };
+    }),
+    total: here.length,
+    left: fresh.filter((q) => !taken.has(q.id)).length,
+    others: others.filter((q) => !taken.has(q.id)).length,
+  };
+}
 
 // Overall rating from every answer given. Levels are gentle on purpose.
 export function knowledgeRating({ answered, correct }) {

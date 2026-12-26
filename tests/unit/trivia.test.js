@@ -1,39 +1,84 @@
-// Chapter quizzes: each round mixes the chapter just read with the rest of what's been read,
-// new questions come before repeats, and at most one recent question comes back as a review.
+// Quick checks: each round brings questions on the chapter that haven't been asked, plus one to
+// look back on. When a chapter has no more, the round is empty and the app says so.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickQuestions } from "../../js/trivia.js";
+import { readFileSync, readdirSync } from "node:fs";
+import { planRound } from "../../js/trivia.js";
 import { TRIVIA } from "../../js/trivia-bank.js";
+import { BOOKS } from "../../js/books.js";
+import { CHECK_BOOKS, CHECKS, loadChecks } from "../../js/checks.js";
 
-const readBooks = new Set(["GEN", "JHN", "JOB"]);
+const none = () => false;
+const readBooks = new Set(["GEN", "JHN"]);
 const isRead = (k) => readBooks.has(k.split(".")[0]);
-const current = { book: "JHN", chapter: 3 };
+const current = { book: "JOB", chapter: 2 };
+await loadChecks("JOB");
 
-test("a round mixes the chapter with other chapters read", () => {
-  const qs = pickQuestions({ isRead, current, count: 5 });
-  assert.equal(qs.length, 5);
-  const here = qs.filter((q) => q.refs.includes("JHN.3")).length;
-  assert.ok(here >= 1 && here <= 2, `questions on John 3: ${here}`);
-  assert.ok(qs.some((q) => !q.refs.some((r) => r.startsWith("JHN."))), "at least one from another book");
+test("asking for new questions never brings back the same ones", () => {
+  let asked = [], rounds = 0;
+  for (;;) {
+    const { qs } = planRound({ current, isRead: none, asked });
+    if (!qs.length) break;
+    assert.ok(qs.every((q) => !asked.includes(q.id)), "a question came back");
+    asked = [...qs.map((q) => q.id), ...asked];
+    rounds += 1;
+  }
+  assert.ok(rounds >= 2, `rounds on Job 2: ${rounds}`);
+  assert.equal(asked.length, CHECKS["JOB.2"].length);
 });
 
-test("several rounds in a row bring new questions", () => {
-  let recent = [];
-  const seen = {};
-  const asked = [];
-  for (let round = 0; round < 6; round++) {
-    const qs = pickQuestions({ isRead, current, count: 5, recent, seen });
-    assert.ok(qs.filter((q) => q.review).length <= 1, "at most one review a round");
-    for (const q of qs) { asked.push(q.id); seen[q.id] = (seen[q.id] || 0) + 1; }
-    recent = [...qs.map((q) => q.id), ...recent].slice(0, 150);
-  }
-  const eligible = TRIVIA.filter((q) => q.refs.every((r) => r === "JHN.3" || isRead(r))).length;
-  if (eligible >= 40) assert.equal(new Set(asked).size, asked.length, "no repeats while new ones are left");
+test("a round is mostly the chapter just read, with one to look back on", () => {
+  const { qs } = planRound({ current, isRead });
+  assert.ok(qs.length >= 2 && qs.length <= 5);
+  assert.equal(qs.filter((q) => !q.refs.includes("JOB.2")).length, 1);
+});
+
+test("other chapters come from what's been read, or from earlier in the book", () => {
+  const read = planRound({ current, isRead, mode: "others" }).qs;
+  assert.ok(read.length && read.every((q) => q.refs.every(isRead)));
+  const earlier = planRound({ current, isRead: none, mode: "others" }).qs;
+  assert.ok(earlier.length && earlier.every((q) => q.refs[0] === "JOB.1"));
+});
+
+test("going over a chapter again starts with the ones asked longest ago", () => {
+  const ids = CHECKS["JOB.2"].map((q) => q.id);
+  const { qs } = planRound({ current, isRead: none, asked: ids, mode: "again" });
+  assert.deepEqual(new Set(qs.map((q) => q.id)), new Set(ids.slice(-5)));
 });
 
 test("the right answer still matches after shuffling", () => {
-  for (const q of pickQuestions({ isRead, current, count: 5 })) {
-    const orig = TRIVIA.find((x) => x.id === q.id);
+  const all = [...TRIVIA, ...Object.values(CHECKS).flat()];
+  for (const q of planRound({ current, isRead }).qs) {
+    const orig = all.find((x) => x.id === q.id);
     assert.equal(q.choices[q.a], orig.choices[orig.a]);
   }
+});
+
+test("every finished book has at least six different questions on every chapter", async () => {
+  assert.deepEqual(readdirSync(new URL("../../js/checks", import.meta.url)).map((f) => f.replace(".js", "").toUpperCase()).sort(), [...CHECK_BOOKS].sort());
+  const ids = new Set();
+  for (const id of CHECK_BOOKS) {
+    await loadChecks(id);
+    const book = BOOKS.find((b) => b.id === id);
+    const raw = (await import(`../../js/checks/${id.toLowerCase()}.js`)).default;
+    assert.deepEqual(Object.keys(raw).map(Number), Array.from({ length: book.chapters }, (_, i) => i + 1), id);
+    for (const [ch, rows] of Object.entries(raw)) {
+      const at = `${id} ${ch}`;
+      assert.ok(rows.length >= 6, `${at}: only ${rows.length}`);
+      for (const r of rows) if (typeof r !== "string") {
+        assert.equal(r.length, 6, `${at}: ${r[0]}`);
+        assert.match(r[5], /^\d+(-\d+)?(, \d+(-\d+)?)*(; see \d+:\d+)?$/, `${at}: ${r[0]}`);
+      }
+      for (const q of CHECKS[`${id}.${ch}`]) {
+        assert.ok(q, `${at}: an id that isn't in the question bank`);
+        assert.ok(!ids.has(q.id), `${at}: twice: ${q.q}`); ids.add(q.id);
+        assert.deepEqual(q.refs, [`${id}.${ch}`], at);
+        assert.equal(new Set(q.choices).size, 4, `${at}: repeated choice: ${q.q}`);
+      }
+    }
+  }
+});
+
+test("the finished books' files are not part of the app's first download", () => {
+  assert.doesNotMatch(readFileSync(new URL("../../sw.js", import.meta.url), "utf8"), /js\/checks\//);
 });
