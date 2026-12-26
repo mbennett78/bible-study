@@ -137,6 +137,14 @@ details.tool-card summary::-webkit-details-marker { display: none; }
   text-align: center;
 }
 
+.story-bible {
+  margin: -6px 0 12px;
+  color: var(--muted);
+  font: italic 400 .72rem var(--serif);
+  text-align: center;
+}
+.story-bible a { color: inherit; }
+
 /* Strong's concordance list under every chapter */
 .sc-list { display: grid; gap: 6px; margin: 8px 0; }
 .sc-tip, .word-tip {
