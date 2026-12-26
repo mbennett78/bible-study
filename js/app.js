@@ -5332,9 +5332,9 @@ function renderNotes(book, chapter) {
         ${it.strongs ? `<p class="strongs"><span class="strongs-num">Strong's ${esc(it.strongs)}</span>${it.count ? ` Used ${esc(it.count)} in the ${s2.lang === "Hebrew" ? "Hebrew Old Testament" : "Greek New Testament"}.` : ""}</p>` : ""}
         ${paras(it.text).join("").replace(/<\/p>$/, "")}${cite(it.src)}</p></div>`
       : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
-    // Views from many churches come first. Other religious perspectives (other: true) sit in their own part below.
+    // Different Christian views come first. Other religious perspectives (other: true) sit in their own part below.
     const list = (items) => items.map(itemHtml).join(""), other = s2.items.filter((it) => it.other);
-    body = s2.id !== "views" ? list(s2.items) : `${other.length < s2.items.length ? `<h4 class="views-part">Views from many churches</h4>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h4 class="views-part">Other religious perspectives</h4>${list(other)}` : ""}`;
+    body = s2.id !== "views" ? list(s2.items) : `${other.length < s2.items.length ? `<h4 class="views-part">Different Christian views</h4>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h4 class="views-part">Other religious perspectives</h4>${list(other)}` : ""}`;
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang) body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
   }

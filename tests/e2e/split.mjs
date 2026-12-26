@@ -110,7 +110,7 @@ try {
     check(`${label}: Verse by verse covers the whole chapter`, (await page.$$("#studyNotes .verse-note")).length === 25 && /Spurgeon/.test(await page.textContent("#refPanel")));
     await tap(".ref-all"); await tap('[data-tab="views"]'); await page.waitForTimeout(200);
     check(`${label}: Scholars and views starts with what they share`, (await page.$$("#refPanel .sp-sides")).length === 3 && /What they share/.test(await page.textContent("#refPanel .sp-sides h4")));
-    check(`${label}: the top line sits at the top, alone, then Views from many churches`, (await page.textContent("#refPanel .views-part")) === "Views from many churches" && (await page.textContent("#refPanel .notes-about")) === "These are different perspectives and interpretations of this passage." && !(await page.$("#refPanel .views-count")));
+    check(`${label}: the top line sits at the top, alone, then Different Christian views`, (await page.textContent("#refPanel .views-part")) === "Different Christian views" && (await page.textContent("#refPanel .notes-about")) === "These are different perspectives and interpretations of this passage." && !(await page.$("#refPanel .views-count")));
     check(`${label}: other websites open only on a tap, in their own tab`, await page.$$eval("#refPanel a", (l) => l.length > 0 && l.every((x) => x.target === "_blank")));
     await tap('.tabbar [data-view="path"]'); await page.waitForTimeout(300);
     check(`${label}: it never shows on other pages`, !(await page.isVisible("#splitPane")));
