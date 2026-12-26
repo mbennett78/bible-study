@@ -4,6 +4,7 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
+import { openEntries } from "./journal-lock.js";
 import { getChapter } from "../core/text.js";
 import { versionList } from "./bible-versions.js";
 import { entryHost, openEntry } from "./entry-editor.js";
@@ -86,7 +87,7 @@ export function applyVerseMarks(book, chapter) {
   // A small dot after a verse number: blue-green for a study note, gold for one of your own notes.
   // Verses quoted in a note or named in its words (like "Genesis 12:4") count too.
   const mine = new Set(
-    store.allEntries().flatMap((e) => [
+    openEntries().flatMap((e) => [
       ...(e.quotes || []).map((q) => String(q.ref).split("-")[0]),
       ...scanRefs(`${e.passage || ""} ${plainText(e.text)}`)
         .filter((r) => r.book === book && r.chapter === chapter && r.verse)
@@ -142,14 +143,12 @@ function showMyNotesHere(book, chapter) {
     });
   }
   const key = `${book}.${chapter}`;
-  const n = store
-    .allEntries()
-    .filter(
-      (e) =>
-        e.ref === key ||
-        (e.quotes || []).some((q) => String(q.ref).startsWith(`${key}.`)) ||
-        scanRefs(`${e.passage || ""} ${e.text || ""}`).some((r) => r.book === book && r.chapter === chapter),
-    ).length;
+  const n = openEntries().filter(
+    (e) =>
+      e.ref === key ||
+      (e.quotes || []).some((q) => String(q.ref).startsWith(`${key}.`)) ||
+      scanRefs(`${e.passage || ""} ${e.text || ""}`).some((r) => r.book === book && r.chapter === chapter),
+  ).length;
   chip.hidden = !n;
   chip.innerHTML = n
     ? `<span aria-hidden="true">📝</span> You've written ${n === 1 ? "a note" : `${n} notes`} about ${esc(refName({ book, chapter }))}. <u>See ${n === 1 ? "it" : "them"}</u>`
@@ -230,7 +229,7 @@ export function openVerseSheet(v) {
         // Writing church notes (or any entry) right now? Offer to add it there.
         const open =
           editing && entryHost?.isConnected && entryHost.querySelector(".entry-editor") ? editing : null;
-        const today = store.allEntries().find((x) => x.kind === "church" && dayOf(x.created) === todayKey());
+        const today = openEntries().find((x) => x.kind === "church" && dayOf(x.created) === todayKey());
         const choices = [
           open && ["open", "The note I'm writing"],
           today &&

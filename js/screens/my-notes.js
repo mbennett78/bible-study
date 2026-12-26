@@ -8,7 +8,14 @@ import { mascotSay } from "./celebrations.js";
 import { setMargin } from "./drawers.js";
 import { loosePics, openEntry, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
 import { quest } from "./games.js";
-import { journalLocked } from "./journal-lock.js";
+import {
+  journalLocked,
+  lockNowButton,
+  notesLocked,
+  openEntries,
+  unlockForm,
+  whatLocks,
+} from "./journal-lock.js";
 import {
   KIND,
   NOTE_FILTERS,
@@ -43,6 +50,7 @@ let notesFilter = "all",
   tappedNote = null;
 
 // Draws the My Notes page. Step by step:
+//   0. If the notes are locked, show only the number pad.
 //   1. Find the notes that match the search and the filter.
 //   2. Put them in order: by date, by Bible study or by passage.
 //   3. Draw each one in full, the way it looks printed.
@@ -50,7 +58,16 @@ let notesFilter = "all",
 export function renderNotesList(justSaved = null) {
   const el = $("#notesList");
   if (!el) return;
-  const all = store.allEntries().filter((e) => NOTE_KINDS.includes(e.kind));
+  const locked = notesLocked();
+  $("#view-notes").classList.toggle("is-locked", locked); // puts the search and buttons away
+  $("#notesLockSlot").replaceChildren(...(whatLocks().includes("notes") && !locked ? [lockNowButton()] : []));
+  if (locked) {
+    $("#notesEditor").innerHTML = "";
+    $("#notesRange").textContent = "";
+    el.replaceChildren(unlockForm("notes"));
+    return;
+  }
+  const all = openEntries().filter((e) => NOTE_KINDS.includes(e.kind));
   const list = shownNotes();
 
   $("#notesFilter").innerHTML = [["all", "All"], ...NOTE_FILTERS.map((k) => [k, NOTE_LABEL[k]])]
@@ -220,7 +237,7 @@ function syncPrintButtons() {
     ? n
       ? `🖨 Print the ${n} I picked`
       : "Tick the notes to print"
-    : all.length === store.allEntries().filter((e) => NOTE_KINDS.includes(e.kind)).length
+    : all.length === openEntries().filter((e) => NOTE_KINDS.includes(e.kind)).length
       ? "🖨 Print all my notes"
       : `🖨 Print these ${all.length}`;
   pb.disabled = choosing && !n;
@@ -309,7 +326,7 @@ function notePassage(e) {
 // The notes that match the search box and the filter.
 function shownNotes() {
   const q = norm($("#notesSearch")?.value || "");
-  return store.allEntries().filter(
+  return openEntries().filter(
     (e) =>
       NOTE_KINDS.includes(e.kind) &&
       (notesFilter === "all" || noteGroup(e.kind) === notesFilter) &&
@@ -371,7 +388,7 @@ export function initMyNotes() {
     if (withJournal)
       list = [
         ...list,
-        ...store.allEntries().filter((e) => !NOTE_KINDS.includes(e.kind) && !KIND[e.kind]?.notesOnly),
+        ...openEntries().filter((e) => !NOTE_KINDS.includes(e.kind) && !KIND[e.kind]?.notesOnly),
       ].sort((a, b) => String(a.created).localeCompare(String(b.created)));
     printNotesBook(
       list,

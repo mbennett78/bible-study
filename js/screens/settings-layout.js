@@ -3,6 +3,7 @@
 // The settings themselves are wired up in settings.js.
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { whatLocks } from "./journal-lock.js";
 import { buddyName } from "./buddy-visits.js";
 
 /* ---------- The seven groups ---------- */
@@ -85,7 +86,10 @@ const CHOICES = {
   helps: () => howMany("#wordTap", "#studyWords", "#followNotes"),
   progress: () => howMany("#modePace", "#knowledgeRecord"),
   you: () => store.get("name"),
-  lock: () => (store.get("journalLock") ? "On" : "Off"),
+  lock: () => {
+    const what = whatLocks();
+    return what ? `Locks your ${what}` : "Off";
+  },
   buddy: () => `${buddyName()}${isOn('[data-buddy-feat="buddy"]') ? "" : ", hidden"}`,
   answers: () => picked("#helperStyle"),
   setup: () => {
