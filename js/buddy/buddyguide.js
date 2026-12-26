@@ -143,9 +143,15 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
-    keys: /back ?up|restore|save (a )?copy|new phone/,
+    keys: /back ?up|restore|save (a )?copy/,
     say: "Backup is in Settings, under This device. Your notes and journal also save to your family sign-in.",
     go: ["settings", "#exportBtn"],
+    label: "Show me",
+  },
+  {
+    keys: /(new|another|second) (phone|i ?phone|i ?pad|tablet|computer|device)/,
+    say: "On the new one, add the app to your Home Screen, open it from the icon, and sign in with the same email and password. Everything you've saved comes with you. The Quick guide in Settings, under Help, has the steps.",
+    go: ["settings", "#quickGuideCard"],
     label: "Show me",
   },
   {

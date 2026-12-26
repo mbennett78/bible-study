@@ -16,6 +16,13 @@ export const GUIDE = [
     "Add the icon first, then sign in from the icon. Safari and the icon each remember you separately, so signing in to one doesn't sign in the other. You only do it once: you stay signed in until you tap Sign out.",
     "You never need a Bible key. Your family sign-in brings the Bible versions to every device.",
   ] },
+  { id: "newdevice", icon: "🆕", title: "A new phone, iPad or computer", tips: [
+    `On the new device, go to ${SITE ? `https://${SITE}` : "your family's Bible Study web address"}. Use Safari on an iPhone or iPad, and Chrome on an Android phone.`,
+    "On a phone or iPad, add it to your Home Screen first. The steps for your device are in Settings, under This device, Home screen.",
+    "Open the app from its new icon and sign in with the same email and password. Your reading, journal and notes come with you.",
+    "Always open it from the icon. Safari can forget you after about a week without a visit, but the icon keeps you signed in, even if you only read on Sundays.",
+    "Got rid of the old one? In Settings, under Account, tap Sign out on all devices. Then sign in again on the ones you still use.",
+  ] },
   { id: "around", icon: "🧭", title: "Getting around", tips: [
     "The buttons along the bottom go to Home, Read, Journal, Bible study, Notes and Games. Settings is the ⚙️ at the top. On an iPad or computer, the buttons and Settings are down the side.",
     "On Home, tap Read the Bible to pick any book and chapter. On a phone, the wide Books button at the top of every screen does the same.",
@@ -96,6 +103,10 @@ export const QUICK_GUIDE = [
     "The first time, tap New here? Start with the family code. Type the code you were given, then use your own email and pick a password. After that, just sign in.",
     "Forgot your password? Type your email, then tap Forgot your password? We email you a way back in.",
     "Keep it like an app: tap the three lines (or three dots) by the web address, then Share, View More, Add to Home Screen, and Add. If you already see a Share button (a square with an arrow), start there.",
+  ] },
+  { icon: "🆕", title: "A new phone or iPad", tips: [
+    "Add the app to the new Home Screen, open it from that icon, and sign in with the same email and password. Everything you've saved comes with you.",
+    "Always open it from the icon. Safari can forget you after about a week without a visit, but the icon keeps you signed in.",
   ] },
   { icon: "📖", title: "Reading", tips: [
     "Tap Read at the bottom. It opens right where you left off. After an hour with nobody using it, the app goes back to Home, and Read still opens your place. To pick a book and chapter, tap Read the Bible on Home, or the wide Books button at the top (on an iPad, the name at the top, like Genesis 12). The arrows beside it go to the next or last chapter.",

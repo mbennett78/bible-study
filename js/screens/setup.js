@@ -12,6 +12,7 @@ import { applyAppearance, shownLook } from "./appearance.js";
 import { syncVersionSwitch, versionList } from "./bible-versions.js";
 import { buddyName } from "./buddy-visits.js";
 import { PATH_ICONS } from "./home.js";
+import { homeScreenSteps, needsIcon } from "./install.js";
 import { applyInvite, readInviteCode } from "./invite.js";
 import { GRAPHICS, LOOKS, LOOK_GROUPS, lookTilesHtml, wireLookTiles } from "./looks.js";
 import { showView } from "./navigation.js";
@@ -22,7 +23,7 @@ import { updatePathBits } from "./study-paths.js";
 
 /* ---------- First-time setup (and "Set up app" in Settings) ---------- */
 // Shown once, the first time someone opens the app: name, their own password (in place of
-// the starter one), the look, then the Bible version. After that it all lives in
+// the starter one), the look, the Bible version, then the Home Screen icon. After that it all lives in
 // Settings and the ⋮ menu and never asks again.
 export let SETUP_STEPS = [
   { id: "welcome", title: "Welcome", done: () => Boolean(store.get("name").trim()) },
@@ -30,6 +31,7 @@ export let SETUP_STEPS = [
   { id: "look", title: "Bible Appearance", done: () => Boolean(store.get("setup")?.look) },
   { id: "key", title: "Your Bible key", done: () => Boolean(store.get("apiBibleKey")) },
   { id: "version", title: "Your Bible version", done: () => Boolean(store.get("setup")?.version) },
+  { id: "icon", title: "Put it on your Home Screen", done: () => Boolean(store.get("setup")?.icon) },
 ];
 
 let setupAt = 0;
@@ -247,6 +249,12 @@ export function renderSetup() {
       }
       $("#setupPwSave").disabled = false;
     });
+  } else if (step.id === "icon") {
+    setupSet({ icon: true });
+    body.innerHTML = `<h2 class="setup-h">Last step: put it on your Home Screen</h2>
+      <p class="muted">Then it opens like any other app and keeps you signed in, even if you only read now and then.</p>
+      ${homeScreenSteps()}
+      <p class="muted small-print">Tap Finish first, then follow these steps. You'll find them again in Settings, under This device.</p>`;
   } else if (step.id === "path") {
     const active = store.get("activePath");
     body.innerHTML = `<h2 class="setup-h">Choose your study path</h2>
@@ -311,6 +319,8 @@ export function initSetup() {
   // With accounts, the Bible key comes from the family account (the organizer sets it in
   // Settings), so nobody is asked about keys during setup.
   SETUP_STEPS = SETUP_STEPS.filter((st) => (authEnabled ? st.id !== "key" : st.id !== "password"));
+  // The Home Screen step is only for a phone or tablet that has the app open in a browser.
+  if (!needsIcon) SETUP_STEPS = SETUP_STEPS.filter((st) => st.id !== "icon");
   $("#setupNext").addEventListener("click", () => {
     if (setupAt < SETUP_STEPS.length - 1) {
       setupAt += 1;
