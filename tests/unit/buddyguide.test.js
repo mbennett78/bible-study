@@ -2,7 +2,14 @@
 // helper, seasons fall on the right days, and the welcome and study nudges read naturally.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { APP_GUIDE, guideAnswer, seasonNow, sessionNudge, sessionWords, timeAnswer } from "../../js/buddy/buddyguide.js";
+import {
+  APP_GUIDE,
+  guideAnswer,
+  seasonNow,
+  sessionNudge,
+  sessionWords,
+  timeAnswer,
+} from "../../js/buddy/buddyguide.js";
 
 test("app questions point to the right place", () => {
   const where = (q) => guideAnswer(q)?.go;
@@ -21,7 +28,14 @@ test("app questions point to the right place", () => {
 });
 
 test("Bible questions are left for the helper", () => {
-  for (const q of ["Where is Bethlehem?", "How do I know God loves me?", "What does John 3:16 mean?", "Who was Moses?", "how do I look up a word in Hebrew about grace", "find a verse about joy"]) {
+  for (const q of [
+    "Where is Bethlehem?",
+    "How do I know God loves me?",
+    "What does John 3:16 mean?",
+    "Who was Moses?",
+    "how do I look up a word in Hebrew about grace",
+    "find a verse about joy",
+  ]) {
     const a = guideAnswer(q);
     assert.ok(!a || a.go?.[1] === "#wordTap", `${q} -> ${a?.say}`);
   }
@@ -30,7 +44,8 @@ test("Bible questions are left for the helper", () => {
 });
 
 test("every guide entry points at something", () => {
-  for (const g of APP_GUIDE) assert.ok(g.say && (g.go === "games" || (Array.isArray(g.go) && g.go[0])), g.say);
+  for (const g of APP_GUIDE)
+    assert.ok(g.say && (g.go === "games" || (Array.isArray(g.go) && g.go[0])), g.say);
 });
 
 test("seasons fall on the right days", () => {

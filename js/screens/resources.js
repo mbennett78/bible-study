@@ -396,7 +396,6 @@ export const setNotesTab = (value) => {
   notesTab = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initResources() {
   refTab = pullTab(
     "refTab",

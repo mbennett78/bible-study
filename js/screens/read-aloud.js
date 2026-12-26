@@ -150,7 +150,6 @@ function syncSleepNote() {
         : "";
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initReadAloud() {
   reader = new Reader({
     // Follow along: the paragraph being read is highlighted, so people who can't hear well can keep their place.

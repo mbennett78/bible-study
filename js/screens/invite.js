@@ -6,7 +6,6 @@ import { MAX_EXTRA_BIBLES } from "./bible-versions.js";
 import { lookOptions } from "./looks.js";
 import { SETUP_STEPS, keyGuideHtml, openSetup } from "./setup.js";
 
-/* ---------- Invite: set up the app for a brother or sister ---------- */
 // API.Bible's terms don't allow sharing a key, so an invite never carries one. It sets
 // up their name and look, and the app walks them through getting their own free key. Older
 // links that did carry a key (version 1) still open.
@@ -151,7 +150,6 @@ export function wireShareKey() {
   });
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initInvite() {
   {
     // Opened from an invite link?

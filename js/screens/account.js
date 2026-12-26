@@ -218,7 +218,6 @@ export const setSignedInUser = (value) => {
   signedInUser = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initAccount() {
   acctSheet.className = "welcome-back acct-sheet";
   acctSheet.setAttribute("aria-label", "My account");

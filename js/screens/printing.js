@@ -368,7 +368,6 @@ export function printNotes(book, chapter) {
   printPages(html, "notes", `Study notes: ${name}`);
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initPrinting() {
   $("#makeBook").addEventListener("click", makeJournalBook);
 }

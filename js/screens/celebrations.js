@@ -108,7 +108,6 @@ export const setFriendWhich = (value) => {
   friendWhich = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initCelebrations() {
   $("#mascot").addEventListener("click", () =>
     mascotSay(

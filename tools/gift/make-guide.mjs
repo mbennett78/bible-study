@@ -8,7 +8,8 @@ import { GUIDE, SITE } from "../../js/content/guide.js";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const OUT = process.argv[2] || `${HERE}user-guide.pdf`;
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (t) =>
+  String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>Family Bible Study: User Guide</title><style>
 @page { size: Letter; margin: 0.7in 0.75in; }
 body { margin: 0; font: 14pt/1.5 Georgia, "Times New Roman", serif; color: #2a2620; }
@@ -29,7 +30,8 @@ ${GUIDE.map((g) => `<h2>${g.icon} ${esc(g.title)}</h2><ul>${g.tips.map((t) => `<
 </body></html>`;
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.setContent(html); await page.waitForTimeout(300);
+await page.setContent(html);
+await page.waitForTimeout(300);
 await page.pdf({ path: OUT, format: "Letter", printBackground: true });
 await browser.close();
 console.log(`Saved ${OUT}`);

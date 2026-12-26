@@ -14,3 +14,7 @@ supabase/
 package-lock.json
 # Kept compact: short rules stay on one line
 styles/
+# Read by a workflow as plain text
+js/config.js
+js/config.example.js
+manifest.webmanifest

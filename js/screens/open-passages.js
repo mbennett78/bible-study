@@ -10,7 +10,6 @@ import { neighbors, openChapter, refName } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { pathIndex } from "./study-paths.js";
 
-/* ---------- Several passages open at once ---------- */
 // Picking a passage from any menu, "Jump to another passage", cross-references and Find a verse
 // all open it beside your place instead of replacing it. Small tabs in a row under the header, always in view, step back and forth, and each one
 // remembers the verse you were on. Up to 6 at a time; the ✕ on a tab closes it.
@@ -166,7 +165,6 @@ function showOpenTab() {
     el.scrollLeft = on.offsetLeft - Math.max(0, (el.clientWidth - on.offsetWidth) / 2);
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initOpenPassages() {
   if ("ResizeObserver" in window) new ResizeObserver(showOpenTab).observe($("#passTabs"));
   $("#jumpBtn")?.addEventListener("click", () => {

@@ -7,7 +7,6 @@ import { keepOldTab, readingNow, tabVerse } from "./open-passages.js";
 import { openChapter } from "./reader.js";
 import { markNum, verseMarkEls } from "./verse-tools.js";
 
-/* ---------- Your place: the chapter and verse you were last reading ---------- */
 // Saved as you scroll, and shared between a person's devices (the newest one wins), so Read
 // opens right where you left off, even after closing the app.
 let placeSeen = ""; // the place this device last saved or opened, so an old one never counts as new
@@ -112,7 +111,6 @@ export const setPlaceVerse = (value) => {
   placeVerse = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initPlace() {
   window.addEventListener(
     "scroll",

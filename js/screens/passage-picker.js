@@ -189,14 +189,12 @@ export function findRefs(text) {
   if (ALIASES[q]) books = [BOOK_BY_ID[ALIASES[q]], ...books.filter((b) => b.id !== ALIASES[q])];
   if (!books.length && q.length >= 3) books = BOOKS.filter((b) => norm(b.name).includes(q));
   const verse = m[3] ? Number(m[3]) : 0;
-  return books
-    .slice(0, 6)
-    .map((b) => ({
-      book: b.id,
-      chapter: ch ? Math.min(Math.max(ch, 1), b.chapters) : null,
-      verse,
-      name: b.name,
-    }));
+  return books.slice(0, 6).map((b) => ({
+    book: b.id,
+    chapter: ch ? Math.min(Math.max(ch, 1), b.chapters) : null,
+    verse,
+    name: b.name,
+  }));
 }
 
 export function openPicker() {
@@ -237,7 +235,6 @@ export const setPickNewTab = (value) => {
   pickNewTab = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initPassagePicker() {
   $("#refButton").addEventListener("click", openPicker);
   $("#pickerBack").addEventListener("click", () => {

@@ -486,7 +486,6 @@ function stepText(by) {
   $("#textMore").disabled = n >= 36;
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initStudySheet() {
   studySheet.className = "word-sheet study-sheet";
   studySheet.setAttribute("aria-label", "Study this passage");

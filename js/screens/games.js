@@ -8,15 +8,12 @@ import { buddyTogether, pickOne } from "./buddy-chat.js";
 import { buddy, buddyAfterDialogs, buddyName } from "./buddy-visits.js";
 import { LOOKS } from "./looks.js";
 
-/* ---------- Games: Bible Spin, plus the older practice quiz ---------- */
-
 let game;
 // Bible Spin is the main game; the older quiz stays as "Practice one part of the Bible".
 export let quest;
 // In the middle of a game that would be lost by leaving.
 export const gamePlaying = () => game.playing() || quest.playing();
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initGames() {
   game = createGame({
     store,

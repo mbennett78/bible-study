@@ -118,7 +118,6 @@ export function micTrouble(kind) {
   }
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initMicrophone() {
   micSheet.className = "welcome-back mic-sheet";
   micSheet.setAttribute("aria-label", "Using the microphone");

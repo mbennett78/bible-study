@@ -6,7 +6,6 @@ import { showView, typingField } from "./navigation.js";
 import { reader } from "./read-aloud.js";
 import { tourAt } from "./tour.js";
 
-/* ---------- Coming back after a break ---------- */
 // After an hour with nobody using it, the app goes back to Home, and Read in the menu opens
 // their place. No "Welcome back" message on purpose: it got in the way.
 let updateReady = false; // a new version is installed and waiting for a quiet moment (see install.js)
@@ -40,7 +39,6 @@ function goHomeQuietly() {
   if (!typing) switchVersion();
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initUpdates() {
   watchAway({ inUse: () => reader.playing, onQuiet: switchVersion, onHome: goHomeQuietly });
 }

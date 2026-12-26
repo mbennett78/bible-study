@@ -15,8 +15,8 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   versions mid-chapter keeps your verse. Tile-based book, chapter and verse picker.
 - **Study paths**: Traditional Study (canonical order) and three self-guided studies (chronological,
   by audience, by theme), each with its own progress, a one-year pace, and "Back to my place".
-- **Study tools for every chapter**: verse-by-verse notes, a split screen, Strong's concordance for every Hebrew and Greek
-  word, tap-a-word meanings, book introductions, maps, history, science, scholarly views
+- **Study tools for every chapter**: verse-by-verse notes, a split screen, Strong's concordance for
+  every Hebrew and Greek word, tap-a-word meanings, book introductions, maps, history, science, scholarly views
   with sources and evidence labels, word search, and Olive Tree / Logos links.
 - **Read to me**: speech synthesis with highlighting, speed control, and a single switch
   that keeps reading chapter after chapter.
@@ -38,10 +38,37 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 - **Looks**: sixteen themes in four groups (Animated, Classic, Portrait,
   Seasonal) with Lively, Still or Text-only pictures.
 
+## How the code is organized
+
+```
+index.html          every page and pop-up window
+sw.js               offline support, and the version number each release raises
+js/
+  app.js            starts the app: signs in, sets up each screen, opens the last chapter
+  core/             saved data, sign-in, Bible text, speech, the books and study plans
+  screens/          one file per page or feature (reader, journal, settings, split screen...)
+  buddy/            the study buddy: his drawing, moods and how-to answers
+  games/            Quick check, Bible games and Bible Spin
+  art/              drawn scenes and characters for each look
+  content/          introductions, glossary, daily readings, prompts and the user guide
+  chapters/         study notes, one file per book
+  verses/           verse-by-verse notes, one file per book
+  checks/           Quick check questions, one file per book
+styles/             one style file per feature; layout.css loads last
+data/               Strong's numbers, cross-references and places, built by tools/
+supabase/           two small server functions: family accounts and the study partner
+tests/              unit tests and browser tests
+tools/              scripts, run by hand, that build data and pictures
+docs/               architecture, security, data safety and setup
+```
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) goes further: how data flows, what is saved where,
+and the trade-offs.
+
 ## Run it locally
 
 ```sh
-npm install          # dev tools only: ESLint and Playwright (the app itself has no dependencies)
+npm install          # dev tools only: ESLint, Prettier and Playwright (the app itself has no dependencies)
 npm start            # python3 -m http.server 8000, then open http://localhost:8000
 ```
 
@@ -68,7 +95,9 @@ Setting up your own copy from scratch, step by step: [docs/SETUP.md](docs/SETUP.
 npm run lint         # ESLint (flat config)
 npm test             # unit tests with node:test (store migrations, content integrity, game logic)
 npm run test:e2e     # browser tests with Playwright against a local server and a pretend Supabase
+npm run test:e2e -- journal split   # only the ones you name
 npm run check        # lint + unit tests
+npm run format       # Prettier
 ```
 
 The browser tests cover sign-in (first sign-in, password rules, reset by code or link,
@@ -103,6 +132,8 @@ touched by an update ([docs/DATA-SAFETY.md](docs/DATA-SAFETY.md)).
 - **Strong's data** (`data/strongs`, `data/lex`) is built by `tools/build-strongs.py` from
   STEPBible TAHOT and TAGNT (Tyndale House, Cambridge, CC BY 4.0) and the Open Scriptures
   Strong's dictionaries (CC BY-SA; Strong's definitions are public domain).
+- **Cross-references** (`data/xref`) and **place locations** (`data/places.json`) come from
+  OpenBible.info (CC BY).
 - **Study notes, introductions, glossary, devotions and trivia** are original to this
   project, with scholarly sources cited in the notes.
 - **supabase-js** 2.117.3 (MIT) is vendored in `js/vendor`.

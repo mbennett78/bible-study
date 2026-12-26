@@ -4,7 +4,7 @@
 
 const TZ = "America/Chicago";
 const BORN = 2019; // he turns 8 on Aug 3, 2027
-export const BIRTHDAY = { m: 8, d: 3 };
+const BIRTHDAY = { m: 8, d: 3 };
 
 // Now, on Central time. Tests (and the preview) can set window.__buddyNow to a time in ms.
 export function ctNow(ms = globalThis.__buddyNow ?? Date.now()) {
