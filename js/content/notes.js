@@ -695,11 +695,12 @@ export const NOTES = {
       ] },
       { id: "views", title: "Scholars and views", items: [
         { head: "One person, the coming Messiah", who: "Messianic reading", src: ["motyer", "oswalt"], text: "Many scholars read the servant as one individual. He suffers for \"my people\" (53:8), is innocent (53:9), and is silent in his suffering, things the prophets never say of the nation. Some ancient Jewish writings, such as the Aramaic Targum of Isaiah, also applied parts of this song to the Messiah. The New Testament writers read it as fulfilled in Jesus." },
-        { head: "The people of Israel", who: "Corporate reading", other: true, src: ["oswalt"], text: "Other interpreters, including the medieval Jewish scholar Rashi and many modern scholars, read the servant as Israel, the faithful nation suffering in exile among the nations, who will one day see that Israel suffered for them." },
+        { head: "The people of Israel", who: "Corporate reading", other: true, src: ["web_rashi_53", "oswalt"], text: "Other interpreters, including the medieval Jewish scholar Rashi and many modern scholars, read the servant as Israel, the faithful nation suffering in exile among the nations, who will one day see that Israel suffered for them." },
         { head: "Both at once", who: "Combined reading", src: ["motyer"], text: "Some see a pattern in Isaiah: the servant begins as the nation (41:8), but Israel fails, so one true Israelite fulfills Israel's calling. On this view, the servant is the One who embodies His people." },
       ] },
     ],
     sources: {
+      web_rashi_53: { text: "Isaiah 53 with Rashi's commentary, in English, Chabad.org", url: "https://www.chabad.org/library/bible_cdo/aid/15984/jewish/Chapter-53.htm" },
       oswalt: "John N. Oswalt, The Book of Isaiah, Chapters 40-66, New International Commentary on the Old Testament (Eerdmans, 1998).",
       motyer: "J. Alec Motyer, The Prophecy of Isaiah (InterVarsity Press, 1993).",
       halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",

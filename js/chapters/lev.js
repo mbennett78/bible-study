@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_yom: { text: "Prayer Services for Yom Kippur, My Jewish Learning", url: "https://www.myjewishlearning.com/article/prayer-services-for-yom-kippur/" },
+  web_yale_hammurabi: { text: "The Code of Hammurabi, in English, Yale Law School", url: "https://avalon.law.yale.edu/ancient/hamcode.asp" },
   web_fedgods: { text: "Mesopotamian gods and their statues, The Collector", url: "https://www.thecollector.com/ancient-mesopotamian-patron-gods/" },
   bible1: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/leviticus/1.htm" },
   com_leviticus_1_9: { text: "Commentaries on Leviticus 1:9, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/leviticus/1-9.htm" },
@@ -261,7 +263,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["16:34", "Once every year", "Hebrews contrasts this with Christ, who entered \"once for all\" with His own blood (Hebrews 9:12)."],
     ],
     bg: [
-      ["Yom Kippur today", "Jewish people still keep the Day of Atonement every fall. In Hebrew it is called Yom Kippur. There has been no temple since AD 70, so there are no offerings. Many people spend the day fasting, praying and asking God and one another to forgive them.", "strong", ["web_yom"]],
+      ["Yom Kippur today", "Jewish people still keep the Day of Atonement every fall. In Hebrew it is called Yom Kippur. There has been no temple since AD 70, so there are no offerings. Many people spend the day fasting, praying and asking God and one another to forgive them.", "strong", ["web_mjl_yom", "web_yom"]],
       ["A plain white robe", "On most days the high priest wore beautiful clothes with gold, blue and purple. On this day he washed and put on simple white linen (16:4). He came before God humbly, not dressed like a king.", "good", ["com_leviticus_16_4"]],
       ["The goat sent away", "Aaron cast lots over two goats. One was offered, and one carried the people's sins off to the wilderness (16:8-10, 21-22). Later Jewish writings say that booths were set up along the road, so people could walk with the man who led it. Our word \"scapegoat\" comes from an early English Bible.", "good", ["cam_lev_16", "web_scapegoat"]],
     ],
@@ -290,7 +292,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     ],
     bg: [
       ["Not like Egypt or Canaan", "\"You shall not do what is done in the land of Egypt... nor in the land of Canaan\" (18:3). The chapter guards family life and forbids offering children to Molech (18:21). Israel was called to be different from the nations around it.", "good", ["wenham", "ross"]],
-      ["Laws about marriage nearby", "Other nations had rules on who could marry whom. The laws of Hammurabi in Babylon forbid some close marriages. But Egyptians could marry a full sister, and so could Assyrians, while in Athens a man could marry a half sister. This chapter gives Israel one clear list, and it was the same for everyone.", "strong", ["web_hammurabi", "ell_lev_18"]],
+      ["Laws about marriage nearby", "Other nations had rules on who could marry whom. The laws of Hammurabi in Babylon forbid some close marriages. But Egyptians could marry a full sister, and so could Assyrians, while in Athens a man could marry a half sister. This chapter gives Israel one clear list, and it was the same for everyone.", "strong", ["web_yale_hammurabi", "web_hammurabi", "ell_lev_18"]],
     ],
     refs: [["1CO.6", "1 Corinthians 6:9-11", "Such were some of you; but you were washed"], ["ROM.10", "Romans 10:5", "The man who practices the righteousness of the law"]],
   },
@@ -392,7 +394,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     ],
     bg: [
       ["Blessings, warnings and hope", "Like Deuteronomy 28, this chapter sets out blessings for obedience and warnings for disobedience, ending with exile from the land (26:33). Yet God promises that even then He will remember His covenant with Abraham, Isaac and Jacob (26:42-45). The exile and return later came to pass.", "strong", ["wenham", "hartley"]],
-      ["Tablets with blessings and curses", "Agreements between nations long ago often ended with a list of good things for keeping them and troubles for breaking them. The laws of Hammurabi end that way too. People listening to this chapter would have known the pattern. The hope at the end, that God will still remember them, is what stands out (26:44-45).", "strong", ["web_hammurabi", "web_treaty"]],
+      ["Tablets with blessings and curses", "Agreements between nations long ago often ended with a list of good things for keeping them and troubles for breaking them. The laws of Hammurabi end that way too. People listening to this chapter would have known the pattern. The hope at the end, that God will still remember them, is what stands out (26:44-45).", "strong", ["web_yale_hammurabi", "web_hammurabi", "web_treaty"]],
     ],
     refs: [["DEU.28", "Deuteronomy 28", "Blessings and curses"], ["2CO.6", "2 Corinthians 6:16", "I will dwell in them and walk among them"], ["2CH.36", "2 Chronicles 36:20-21", "The land enjoyed its sabbaths"]],
   },

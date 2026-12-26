@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_bm_cyrus: { text: "The Cyrus Cylinder, British Museum", url: "https://www.britishmuseum.org/collection/object/W_1880-0617-1941" },
   web_psalm2: { text: "Psalm 2, Wikipedia", url: "https://en.wikipedia.org/wiki/Psalm_2" },
   web_laments: { text: "What are the Psalms of Lament? Bible Hub", url: "https://biblehub.com/q/what_are_the_psalms_of_lament.htm" },
   dict_maskil: { text: "Bible dictionaries on \"Maskil\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/m/maskil.htm" },
@@ -1445,7 +1446,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     ],
     bg: [
       ["Streams in the Negev", "Psalm 126 remembers the joy of coming home from exile. \"Restore our captivity, O LORD, as the streams in the South\" (126:4): the dry stream beds of the Negev can suddenly fill with rushing water after rain.", "good", ["allen", "kidner"]],
-      ["Too good to be true", "In 539 BC King Cyrus of Persia took Babylon, and he let the Jewish people go home. \"We were like those who dream\" (126:1). A clay cylinder made for Cyrus doesn't mention them, but it tells how he sent other peoples back home. Life was hard after they got back, so the psalm asks God to do it again.", "good", ["cam_psa_126", "web_cyrus"]],
+      ["Too good to be true", "In 539 BC King Cyrus of Persia took Babylon, and he let the Jewish people go home. \"We were like those who dream\" (126:1). A clay cylinder made for Cyrus doesn't mention them, but it tells how he sent other peoples back home. Life was hard after they got back, so the psalm asks God to do it again.", "good", ["cam_psa_126", "web_bm_cyrus", "web_cyrus"]],
     ],
     w: [["נֶגֶב", "negev", "H5045", "south, the Negev", "The dry southern region of Israel. Its sudden floods picture joy returning all at once. \"Those who sow in tears shall reap with joyful shouting\" (126:5).", ["halot", "allen"]]],
     refs: [["EZR.1", "Ezra 1", "The return from exile"], ["GAL.6", "Galatians 6:9", "In due time we will reap"]],

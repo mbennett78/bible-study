@@ -252,9 +252,10 @@ export const MORE_NOTES = {
       { id: "views", title: "Scholars and views", items: [
         { head: "Mary's family and Elizabeth", who: "Relatives", src: ["bock", "marshall"], text: "Elizabeth is Mary's \"relative\" (1:36), and Elizabeth was \"from the daughters of Aaron\" (1:5), a priestly family. Some scholars think Mary was also of a priestly family; others think she was of David's line (compare 1:27, which may describe Joseph or Mary). Luke does not say exactly how they were related." },
         { head: "Who wrote the songs?", who: "The songs of Luke 1", src: ["brown", "green"], text: "Many scholars read the Magnificat and Benedictus as songs Mary and Zacharias actually sang, steeped in the Scriptures they knew by heart. Others suggest Luke drew them from early Jewish-Christian worship and placed them in the story. Both readings see them as faithful to the people who sing them." },
+        { head: "Mary and Jesus in the Quran", other: true, src: ["web_quran_19"], text: "The Quran also tells of a messenger from God who comes to Mary and promises her a son, though no man has touched her (chapter 19). Muslims honor Jesus as a prophet and Mary as His mother. The same chapter says that God does not take a son, so Muslims don't call Jesus the Son of God, as Christians do." },
         { head: "Common ground", who: "Common ground", src: ["bock", "green"], text: "All agree that Luke presents John and Jesus as God's long-promised work, that nothing is impossible with God (1:37), and that Mary's trust is a model for every believer." },
       ] },
     ],
-    sources: { bock: BOCK, green: GREEN, marshall: MARSHALL, bdag: BDAG, brown: BROWN, hoehner: HOEHNER },
+    sources: { bock: BOCK, green: GREEN, marshall: MARSHALL, bdag: BDAG, brown: BROWN, hoehner: HOEHNER, web_quran_19: { text: "The Quran, chapter 19 (Mary), in English, Quran.com", url: "https://legacy.quran.com/19/1-60" } },
   },
 };

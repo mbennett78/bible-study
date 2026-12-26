@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_gt_pliny: { text: "Pliny's letter to Trajan about Christians, in English, Georgetown University", url: "https://faculty.georgetown.edu/jod/texts/pliny.html" },
   bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/ephesians/3.htm" },
   com_ephesians_3_14: { text: "Commentaries on Ephesians 3:14, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ephesians/3-14.htm" },
   com_ephesians_3_1: { text: "Commentaries on Ephesians 3:1, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ephesians/3-1.htm" },
@@ -12,7 +13,6 @@ const sources = {
   bar_eph_1: { text: "Barnes' Notes on Ephesians 1, Bible Hub", url: "https://biblehub.com/commentaries/barnes/ephesians/1.htm" },
   cam_eph_4: { text: "Cambridge Bible for Schools and Colleges on Ephesians 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ephesians/4.htm" },
   cam_eph_5: { text: "Cambridge Bible for Schools and Colleges on Ephesians 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ephesians/5.htm" },
-  web_pliny: { text: "Pliny the Younger on Christians, Wikipedia", url: "https://en.wikipedia.org/wiki/Pliny_the_Younger_on_Christians" },
   cam_eph_6: { text: "Cambridge Bible for Schools and Colleges on Ephesians 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/ephesians/6.htm" },
 };
 
@@ -83,7 +83,7 @@ export default makeBook({ lang: "Greek", sources, use: ["arnold", "hoehner"] }, 
     ],
     bg: [
       ["Household rules", "Greek writers such as Aristotle taught how a household should run: husband and wife, parents and children, masters and slaves. Paul's version begins with \"be subject to one another\" (5:21) and calls husbands to love their wives as Christ loved the church and gave Himself for her.", "good", ["arnold", "hoehner"]],
-      ["Songs and wine", "Banquets for the wine god Dionysus, called Bacchus by the Romans, were known for heavy drinking and wild singing. Paul offers something better: be filled with the Spirit, with psalms and hymns and thankful hearts (5:18-20). A Roman governor wrote around AD 112 that Christians met before dawn and sang to Christ as to a god.", "good", ["cam_eph_5", "web_pliny"]],
+      ["Songs and wine", "Banquets for the wine god Dionysus, called Bacchus by the Romans, were known for heavy drinking and wild singing. Paul offers something better: be filled with the Spirit, with psalms and hymns and thankful hearts (5:18-20). A Roman governor wrote around AD 112 that Christians met before dawn and sang to Christ as to a god.", "good", ["cam_eph_5", "web_gt_pliny"]],
     ],
     w: [["μυστήριον", "mystērion", "G3466", "mystery", "Not a puzzle, but something once hidden that God has now made known. Paul says marriage points to a great mystery: Christ and the church (5:32).", ["bdag", "stottE"]]],
     refs: [["GEN.2", "Genesis 2:24", "One flesh"], ["COL.3", "Colossians 3:16-19", "Songs and families"], ["1PE.3", "1 Peter 3:1-7", "Wives and husbands"], ["JHN.8", "John 8:12", "The Light of the world"]],

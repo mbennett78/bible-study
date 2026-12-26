@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_met_senn: { text: "Sennacherib and Jerusalem, Metropolitan Museum of Art", url: "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem" },
   house: "Paul R. House, 1, 2 Kings, New American Commentary 8 (Broadman & Holman, 1995).",
   provan: "Iain W. Provan, 1 and 2 Kings, New International Biblical Commentary (Hendrickson, 1995).",
   wiseman: "Donald J. Wiseman, 1 and 2 Kings, Tyndale Old Testament Commentaries (InterVarsity Press, 1993).",
@@ -293,7 +294,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     ],
     bg: [
       ["The siege of Lachish in pictures", "Sennacherib camped at Lachish, Judah's second city, while threatening Jerusalem (18:14, 17; 19:8). He later decorated his palace in Nineveh with carved wall panels showing the siege of Lachish: battering rams, archers and families led away. They are now in the British Museum.", "strong", ["kitchen", "anet"]],
-      ["How it ended for Sennacherib", "Assyria's own records say that Sennacherib took forty-six towns in Judah and shut Hezekiah up in Jerusalem, but never that he took the city. About twenty years later he was murdered by his own sons (19:37), and Esarhaddon became king. Babylonian and Assyrian writings tell of that murder too.", "strong", ["cam_2ki_19", "web_sennacherib", "bar_2ki_18"]],
+      ["How it ended for Sennacherib", "Assyria's own records say that Sennacherib took forty-six towns in Judah and shut Hezekiah up in Jerusalem, but never that he took the city. About twenty years later he was murdered by his own sons (19:37), and Esarhaddon became king. Babylonian and Assyrian writings tell of that murder too.", "strong", ["cam_2ki_19", "web_met_senn", "web_sennacherib", "bar_2ki_18"]],
     ],
     refs: [["ISA.37", "Isaiah 37", "The same account"], ["PSA.46", "Psalm 46", "God is our refuge"], ["PHP.4", "Philippians 4:6", "Let your requests be made known to God"]],
   },
