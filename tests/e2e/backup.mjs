@@ -99,6 +99,15 @@ try {
     !kept.old && kept.data && !kept.code,
     JSON.stringify(kept),
   );
+  // A bad moment at the website: the copy saved on the device is used, so the page keeps its look.
+  site.down.add("/styles/base.css");
+  await visit.goto(site.url);
+  await visit.waitForTimeout(800);
+  const styled = await visit.evaluate(
+    async () =>
+      (await fetch("/styles/base.css")).status === 200 && document.styleSheets[0].cssRules.length > 0,
+  );
+  check("a file the website fails to send comes from the saved copy", styled);
 } catch (e) {
   stopped = e;
 }

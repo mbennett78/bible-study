@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v488";
+const VERSION = "bible-study-shell-v489";
 
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
 
@@ -101,6 +101,9 @@ self.addEventListener("fetch", (e) => {
           const copy = res.clone();
           caches.open(isOpened(url) ? OPENED : VERSION).then((c) => c.put(e.request, copy));
         }
+        // The website had a hiccup (a 500 to 599 answer): the copy saved here is better than nothing.
+        if (res.status >= 500)
+          return caches.match(e.request, { ignoreSearch: true }).then((kept) => kept || res);
         return res;
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true })),
