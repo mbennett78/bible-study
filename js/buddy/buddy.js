@@ -310,7 +310,6 @@ export function createBuddy({
   sleepy = () => false,
   chatty = () => true,
   userName = () => "",
-  userBirthday = () => "",
 }) {
   const el = document.createElement("button");
   el.type = "button";
@@ -1300,29 +1299,8 @@ export function createBuddy({
     setMood();
     const t = ctNow(),
       sp = special(t);
-    const theirs = userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`;
     dress(sp);
-    if (theirs && !sp) el.classList.add("party-hat");
-    // Their birthday (if they told the app): a party, and "I love you", once that day.
-    if (
-      theirs &&
-      fromOpen &&
-      !el.hidden &&
-      !still() &&
-      !drag &&
-      say.hidden &&
-      !busy() &&
-      !el.classList.contains("sleeping")
-    ) {
-      const k = `${t.key}:theirs`;
-      if (!done(k)) {
-        mark(k);
-        const who = userName()?.trim();
-        party(`Happy birthday${who ? `, ${who}` : ""}! 🎂 I love you! 💛`, 8000);
-        return true;
-      }
-    }
-    if (!chatty()) return false; // dressed for the day; the only surprise is their own birthday, if they told him
+    if (!chatty()) return false; // dressed for the day, with no surprises
     if (!sp || el.hidden || still() || drag || !say.hidden || busy() || el.classList.contains("sleeping"))
       return false;
     const once = (x) => {
@@ -1664,12 +1642,7 @@ export function createBuddy({
     cheerUp,
     // How he feels right now, and what's special today (for the chat helper).
     feeling: () => (Date.now() - cheeredAt < 10 * 60e3 ? "cheered" : moodNow),
-    today: () => {
-      const t = ctNow();
-      return userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`
-        ? "theirbirthday"
-        : special(t)?.kind || "";
-    },
+    today: () => special(ctNow())?.kind || "",
     specialDay,
     greeting,
     // Keeping you company: he writes in his own journal while you're in yours, and reads along

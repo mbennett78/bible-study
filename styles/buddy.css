@@ -1463,8 +1463,6 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
   100% { translate: 3px 2.4px; }
 }
 
-.bday-row { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-.bday-row select { flex: 1 1 8em; }
 
 /* ---------- Fishing, extra cute and more real ----------
    A real hook hangs under the bobber (and comes up empty when one gets away; it's in the fish's

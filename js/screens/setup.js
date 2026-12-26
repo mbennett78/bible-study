@@ -17,7 +17,6 @@ import { GRAPHICS, LOOKS, LOOK_GROUPS, lookTilesHtml, wireLookTiles } from "./lo
 import { showView } from "./navigation.js";
 import { setBuddyName } from "./quick-menu.js";
 import { openChapter } from "./reader.js";
-import { birthdayPicker, wireBirthday } from "./settings.js";
 import { RESET_KEY, STARTER_KEY, flag, passwordProblem } from "./sign-in.js";
 import { updatePathBits } from "./study-paths.js";
 
@@ -118,18 +117,13 @@ export function renderSetup() {
       <label class="field">What should the app call you?<input id="setupName" type="text" autocomplete="given-name" value="${esc(store.get("name"))}" placeholder="Your first name"></label>
       <div class="setup-buddy"><span class="buddy buddy-inline" aria-hidden="true">${BUDDY_SVG}</span>
         <label class="field buddy-name-field">And what would you like to call your study buddy?<input id="setupBuddyName" type="text" autocomplete="off" maxlength="16" value="${esc(buddyName())}"></label></div>
-      <p class="muted small-print">He's the little friend at the side of the screen. Tap him any time to ask a question.</p>
-      <label class="field">Your birthday (optional, just the month and day, so ${esc(buddyName())} can wish you a happy birthday)${birthdayPicker("setupBday")}</label>`;
+      <p class="muted small-print">He's the little friend at the side of the screen. Tap him any time to ask a question.</p>`;
     $("#setupName").addEventListener("input", (e) => {
       store.set("name", e.target.value.trim());
       $("#userName").value = e.target.value.trim();
     });
     $("#setupName").addEventListener("change", (e) => setMyName(e.target.value));
     $("#setupBuddyName").addEventListener("input", (e) => setBuddyName(e.target.value));
-    wireBirthday("setupBday", () => {
-      $("#userBirthday").innerHTML = birthdayPicker("setBday");
-      wireBirthday("setBday");
-    });
   } else if (step.id === "look") {
     body.innerHTML = `<h2 class="setup-h">How should it look?</h2>
       <p class="muted small-print">${store.get("style") === "nativity" && !store.get("lookPicked") ? `Nativity is on for Christmas week. After that, yours changes to ${esc(LOOKS[0][1])}. Pick another now if you like, and it stays.` : store.get("lookPicked") ? "Your pick is saved." : `${esc(LOOKS[0][1])} is chosen for you. Pick another if you like.`} You can change it any time in Settings, under Appearance.</p>
