@@ -103,6 +103,7 @@ const defaults = {
 const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as the same visit
 
 let state = load();
+let closed = false; // true once this person's things were taken off the device
 
 // Fills in any settings added since the data was saved (nested objects too), then upgrades
 // it. Data saved before versioning has no dataVersion, so it starts at 1.
@@ -173,6 +174,7 @@ function write(text) {
 
 // Writes everything to this device, and lets the account backup know there's something new.
 function save() {
+  if (closed) return;
   state.savedAt = new Date().toISOString();
   try {
     saveListener?.();
@@ -217,6 +219,9 @@ if (typeof window !== "undefined") {
     if (document.visibilityState === "visible") takeInOtherTab();
   });
 }
+
+// Whose device it is after an account was deleted: nobody's, until the next person signs in.
+const NOBODY = "nobody";
 
 // Settings that belong to the device, not the person: kept when someone else signs in.
 const DEVICE_KEYS = [
@@ -695,7 +700,7 @@ export const store = {
     } // saved before accounts were tracked
     const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
     try {
-      localStorage.setItem(`${KEY}:person:${state.owner}`, JSON.stringify(state));
+      if (state.owner !== NOBODY) localStorage.setItem(`${KEY}:person:${state.owner}`, JSON.stringify(state));
     } catch {
       /* full: their account backup still has it */
     }
@@ -709,6 +714,22 @@ export const store = {
     state = fromSaved(theirs || { dataVersion: DATA_VERSION }, { ...device, owner: userId });
     save();
     return true;
+  },
+  // Their account was deleted: takes their reading, notes and journal off this device, safety copy
+  // included. Anyone else who shares the device keeps theirs. Nothing more is saved until the app
+  // opens again, so a note still on the screen can't be written back.
+  forgetPerson() {
+    const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
+    const gone = state.owner;
+    state = fromSaved({ dataVersion: DATA_VERSION }, { ...device, owner: NOBODY });
+    closed = true;
+    try {
+      for (const k of [`${KEY}:safety`, `${KEY}:safety-day`, `${KEY}:person:${gone}`])
+        localStorage.removeItem(k);
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      /* storage blocked */
+    }
   },
   // Loads a backup file someone chose. Refuses anything that isn't one.
   importJSON(text) {

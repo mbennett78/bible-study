@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v513";
+const VERSION = "bible-study-shell-v514";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -18,8 +18,8 @@ const SHELL = [
     "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
   ]),
   ...inFolder("js/screens", [
-    "account", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "drawers",
-    "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
+    "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations",
+    "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",

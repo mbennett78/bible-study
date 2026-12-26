@@ -151,6 +151,7 @@ export function fakeSupabase(people, family = {}) {
             msg: "New password should be different from the old password.",
           });
         if (body.password) p.password = body.password;
+        if (body.email) p.newEmail = body.email; // waits for its link, as Supabase does
         p.meta = { ...(p.meta || {}), ...(body.data || {}) };
       }
       return json(200, user(p));
@@ -264,6 +265,15 @@ export function fakeSupabase(people, family = {}) {
           data: { content: '<p><span class="v">1</span>In the beginning was the Word, from the family.</p>' },
         },
       });
+    }
+    if (url.pathname === "/functions/v1/family-admin" && body.action === "delete_me" && !family.old) {
+      const i = people.findIndex((x) => x.id === bearer(req));
+      if (i < 0) return json(401, { error: "signin" });
+      if (people[i].app?.role === "organizer") return json(403, { error: "organizer" });
+      if (people[i].password !== body.password) return json(403, { error: "wrong" });
+      delete backups[people[i].id];
+      people.splice(i, 1);
+      return json(200, { ok: true });
     }
     if (url.pathname === "/functions/v1/family-admin") {
       const p = people.find((x) => x.id === bearer(req));

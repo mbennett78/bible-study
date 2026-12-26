@@ -9,6 +9,8 @@ export const GUIDE = [
     `Open ${SITE ? `https://${SITE}` : "your family's Bible Study web address"} in Safari on an iPhone or iPad, or any browser on a computer.`,
     "The first time, tap New here? Start with the family code. Type the code from the person who gave you the app, then use your own email and pick your own password. After that, just sign in with your email and password.",
     "Forgot your password? Type your email on the sign-in screen and tap Forgot your password? We email you a way back in, and you pick a new one.",
+    "New email address, or someone got into your old one? In Settings, under Account, tap Change my email. Type your password, then tap the link we send to the new address. Everything you've written stays.",
+    "You can also delete your account there, with your password. It erases everything you've saved and can't be undone.",
     "To keep it like an app on an iPhone: tap the three lines (or the three dots) by the web address, then Share, then View More, then Add to Home Screen, then Add. If you already see a Share button (a square with an arrow), start there. On an iPad, Share is at the top.",
     "Add the icon first, then sign in from the icon. Safari and the icon each remember you separately, so signing in to one doesn't sign in the other. You only do it once: you stay signed in until you tap Sign out.",
     "You never need a Bible key. Your family sign-in brings the Bible versions to every device.",

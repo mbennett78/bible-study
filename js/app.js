@@ -23,6 +23,7 @@ import {
   setupAccountButton,
   signedInUser,
 } from "./screens/account.js";
+import { afterSignIn, initAccountChanges } from "./screens/account-changes.js";
 import { applyAppearance } from "./screens/appearance.js";
 import {
   MAX_EXTRA_BIBLES,
@@ -110,6 +111,7 @@ initFindVerse();
 initPassagePicker();
 initSignIn();
 initAccount();
+initAccountChanges();
 initInvite();
 initPopups();
 
@@ -150,6 +152,7 @@ initSettingsLayout();
 initUpdates();
 initInstall();
 initLively();
+afterSignIn();
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.
 async function startAccount() {

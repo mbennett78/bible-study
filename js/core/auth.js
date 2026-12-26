@@ -6,11 +6,13 @@ export const authEnabled = Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
 const AUTH_KEY = "bible-study:auth";
 
 // Arriving from an emailed sign-in link? Read the address before the sign-in library tidies it
-// away: "signin" means the link worked, "expired" means it was old or already used.
+// away: "signin" means the link worked, "newemail" means it confirmed a new email address, and
+// "expired" means it was old or already used.
 export const linkArrival = (() => {
   try {
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get("error_code") || h.get("error")) return "expired";
+    if (h.get("access_token") && h.get("type") === "email_change") return "newemail";
     if (h.get("access_token") && /magiclink|recovery|email/.test(h.get("type") || "")) return "signin";
   } catch {
     /* no address to read */
@@ -106,7 +108,7 @@ export function keepSaved() {
 // connection, so someone already signed in here waits only a moment: the app opens, and the
 // renewal finishes behind it (onSignedOut hears about it if the sign-in turns out to be over).
 export function currentUser() {
-  const saved = authEnabled && linkArrival !== "signin" ? savedUser() : null;
+  const saved = authEnabled && !["signin", "newemail"].includes(linkArrival) ? savedUser() : null;
   return saved ? soon(checkUser(), navigator.onLine === false ? 300 : 2500, saved) : checkUser();
 }
 
@@ -241,20 +243,64 @@ export async function changePassword(password) {
   throw new Error(friendly(error));
 }
 
-// A new email for signing in. Supabase emails a confirmation link (to the new address, and to the
-// old one too when "Secure email change" is on); the change happens when it is confirmed.
+// A new email for signing in. Supabase emails a confirmation link to the new address, and the change
+// happens when it is tapped. "Secure email change" must be off in Supabase (docs/SETUP.md): when it's
+// on, the old inbox has to agree too, which fails for someone who has lost that inbox.
 export async function changeEmail(email) {
   const v = String(email || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
     throw new Error("That doesn't look like an email address. Check it and try again.");
   const c = await sb();
-  const { error } = await c.auth.updateUser({ email: v });
+  const { error } = await c.auth.updateUser(
+    { email: v },
+    { emailRedirectTo: location.origin + location.pathname },
+  );
   if (error)
     throw new Error(
       /already|registered|exists/i.test(error.message || "")
         ? "That email is already used by another account."
         : friendly(error),
     );
+}
+
+// Has the new email been confirmed yet? Asks Supabase, because the link is often tapped in another
+// browser. Answers the up-to-date person once it has, or null. Then every other phone, tablet or
+// computer is signed out, in case someone else had got in through the old inbox.
+export async function finishEmailChange(email) {
+  try {
+    const c = await sb();
+    const { data, error } = await c.auth.getUser();
+    if (error || data.user?.email !== email) return null;
+    await c.auth.signOut({ scope: "others" });
+    const { data: renewed } = await c.auth.refreshSession(); // so this device remembers the new email
+    return renewed?.user || data.user;
+  } catch {
+    return null; // offline: it's checked again next time
+  }
+}
+
+// Deletes the signed-in person's own account and everything saved to it. The password is checked
+// inside Supabase, so nothing can be deleted without it. Throws a plain message if it can't.
+const DELETE_SAYS = {
+  wrong: "That isn't the password you sign in with. Nothing was deleted.",
+  wait: "Too many tries just now. Please wait a minute and try again.",
+  organizer: "This account looks after the family's app, so it can't be deleted here.",
+  offline: "Couldn't connect, so nothing was deleted. Check your internet and try again.",
+  busy: "That didn't work just now. Please try again in a minute.",
+  signin: "You've been signed out. Please sign in again, then try once more.",
+};
+
+export async function deleteMyAccount(password) {
+  const r = await familyAdmin("delete_me", { password });
+  if (!r?.ok)
+    throw new Error(
+      DELETE_SAYS[r?.error] || "Deleting isn't ready yet. Please ask the person who gave you the app.",
+    );
+  try {
+    localStorage.removeItem(AUTH_KEY); // the account is gone, so there's nothing to sign out of
+  } catch {
+    /* storage blocked */
+  }
 }
 
 // Their name on the account (the family list shows it too).
@@ -472,8 +518,8 @@ export async function askHelper({ messages, ref, version, name, style, status, b
 
 // The Edge Function "family-admin". Mostly the organizer's panel: list the family, add someone,
 // give a new temporary password, remove someone, or set the family code. The function itself
-// checks that the caller is the organizer. Everyone can use two of its actions: join (with the
-// family code) and bible (once signed in).
+// checks that the caller is the organizer. Everyone can use three of its actions: join (with the
+// family code), and bible and delete_me (once signed in).
 export async function familyAdmin(action, data = {}) {
   if (!authEnabled) return { error: "signin" };
   try {

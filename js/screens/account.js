@@ -1,8 +1,8 @@
 // The person's account: backup, sign out and the button in the top corner.
 import {
   authEnabled,
-  changeEmail,
   changePassword,
+  checkPassword,
   loadBackup,
   saveBackup,
   signOut,
@@ -10,6 +10,7 @@ import {
 } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { NOT_CHECKED, askDelete, askNewEmail, emailWaiting, isOrganizerAccount } from "./account-changes.js";
 import { applyAppearance } from "./appearance.js";
 import { renderHome } from "./home.js";
 import { journalLocked, setJournalUnlocked } from "./journal-lock.js";
@@ -123,7 +124,8 @@ function showBackupStatus() {
 
 /* ---------- Settings, Account ---------- */
 
-// Draws the Account part: who's signed in, bring in progress, change password or email, sign out.
+// Draws the Account part: who's signed in, bring in progress, change password or email, sign out,
+// delete.
 export function renderAccount() {
   const el = $("#accountBody");
   if (!el || !authEnabled) return;
@@ -133,17 +135,22 @@ export function renderAccount() {
        <p class="muted small-print">Your reading, notes and journal are saved on this device and backed up to your account, so an update or a new phone never loses your place. <span id="backupStatus"></span></p>
        <button class="small" id="mergeBackup">Bring in progress from my other devices</button><p class="small-print" id="mergeMsg"></p>
        <details class="share-key"><summary>Change my password</summary>
+         <label class="field">Password you use now<span class="pw-wrap"><input id="oldPassword" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pw-show" data-show="oldPassword" aria-label="Show password" aria-pressed="false">Show</button></span></label>
          <label class="field">New password<span class="pw-wrap"><input id="newPassword" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="At least 6 letters or numbers"><button type="button" class="pw-show" data-show="newPassword" aria-label="Hide password" aria-pressed="true">Hide</button></span></label>
-         <button class="small" id="savePassword">Save new password</button><p class="small-print" id="pwMsg"></p></details>
-       <details class="share-key"><summary>Change my email</summary>
-         <label class="field">New email<input id="newEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></label>
-         <button class="small" id="saveEmail">Send confirmation</button><p class="small-print" id="emailMsg">We'll email a link to confirm it. Until you tap it, keep signing in with ${esc(signedInUser.email || "your current email")}.</p></details>
-       <button class="small" id="signOutBtn">Sign out</button>`
+         <button class="small" id="savePassword">Save new password</button><p class="small-print" id="pwMsg" role="status"></p>
+         <p class="muted small-print">Forgot the one you use now? Sign out, then tap Forgot your password? on the sign-in screen.</p></details>
+       <div class="acct-changes">
+         <button class="small" id="changeEmail">Change my email</button>
+         ${emailWaiting(signedInUser) ? `<p class="small-print">Waiting for you to tap the link we emailed to <strong>${esc(emailWaiting(signedInUser))}</strong>. Until then, keep signing in with ${esc(signedInUser.email || "your current email")}.</p>` : ""}
+       </div>
+       <button class="small" id="signOutBtn">Sign out</button>
+       ${isOrganizerAccount(signedInUser) ? "" : `<div class="acct-delete"><button class="quiet-link" id="deleteAccount">Delete my account</button></div>`}`
     : `<p class="muted small-print">Not signed in.</p>`;
   showBackupStatus();
   $("#mergeBackup")?.addEventListener("click", bringInProgress);
   $("#savePassword")?.addEventListener("click", saveNewPassword);
-  $("#saveEmail")?.addEventListener("click", saveNewEmail);
+  $("#changeEmail")?.addEventListener("click", askNewEmail);
+  $("#deleteAccount")?.addEventListener("click", askDelete);
   $("#signOutBtn")?.addEventListener("click", () => {
     if (confirm("Sign out of Bible Study on this device?")) signOutHere($("#signOutBtn"));
   });
@@ -176,11 +183,13 @@ async function bringInProgress() {
   if (!$("#view-home").hidden) renderHome();
 }
 
-// "Change my password".
+// "Change my password". The one they use now comes first, so someone who picks up an unlocked phone
+// can't take over the account.
 async function saveNewPassword() {
-  const v = $("#newPassword").value,
+  const old = $("#oldPassword").value,
+    v = $("#newPassword").value,
     out = $("#pwMsg"),
-    problem = passwordProblem(v);
+    problem = old ? passwordProblem(v) : "Type the password you use now first.";
   if (problem) {
     out.textContent = problem;
     return;
@@ -188,30 +197,16 @@ async function saveNewPassword() {
   $("#savePassword").disabled = true;
   out.textContent = "Saving…";
   try {
+    const said = await checkPassword(old);
+    if (said !== "ok") throw new Error(NOT_CHECKED[said]);
     await changePassword(v);
     flag(STARTER_KEY, false);
     out.textContent = "Saved ✓ Use this password next time you sign in.";
-    $("#newPassword").value = "";
+    $("#oldPassword").value = $("#newPassword").value = "";
   } catch (x) {
     out.textContent = x.message;
   }
   $("#savePassword").disabled = false;
-}
-
-// "Change my email". It changes only after they tap the link we email them.
-async function saveNewEmail() {
-  const out = $("#emailMsg"),
-    v = $("#newEmail").value;
-  $("#saveEmail").disabled = true;
-  out.textContent = "Sending…";
-  try {
-    await changeEmail(v);
-    out.textContent = `Check ${v.trim()} for a confirmation email and tap its link (your old inbox may get one too). Then sign in with the new email.`;
-    $("#newEmail").value = "";
-  } catch (x) {
-    out.textContent = x.message;
-  }
-  $("#saveEmail").disabled = false;
 }
 
 // Signs out: saves a last backup first (waiting no more than 6 seconds), then starts fresh.

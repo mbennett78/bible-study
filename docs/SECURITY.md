@@ -31,6 +31,13 @@ that matters is enforced on the server.
   so other devices don't ask again.
 - **Resets.** "Forgot your password?" sends a one-time code and link (Supabase's OTP email).
   Expired or reused links are recognised from the URL fragment and explained in plain words.
+- **Changing the password or email** asks for the current password first, so an unlocked phone isn't
+  enough. That check is in the app. A new email takes effect only when a link sent to the new address
+  is tapped, and then every other device is signed out. The old address isn't asked ("Secure email
+  change" is off), because the usual reason to change is that the old inbox was hacked or closed.
+- **Deleting an account** happens inside the `family-admin` function (`delete_me`), which checks the
+  password itself and can only delete the account that is asking. Everything saved to the account goes
+  with it. The organizer's account is refused.
 - **Sessions.** The Supabase session is kept in `localStorage` so the app works offline and
   across restarts. Everyone stays signed in until they sign out. Only Supabase saying
   the sign-in is over ends it; a busy server, a paused project or a Wi-Fi page doesn't.

@@ -9,7 +9,7 @@ import { buddyName } from "./buddy-visits.js";
 // Each group's icon, and the line under its name saying what's inside.
 const GROUP_HINTS = {
   "sg-look": ["🎨", "Looks, text size, light or dark"],
-  "sg-you": ["👤", "Password, name, passcode"],
+  "sg-you": ["👤", "Password, email, passcode"],
   "sg-buddy": ["🙂", "Rename, quiet or hide him"],
   "sg-reading": ["📖", "Bible version, read aloud"],
   "sg-help": ["⭐", "Guides, the tour, what's new"],
