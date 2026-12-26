@@ -16,7 +16,7 @@ async function open(file, answer) {
   await ctx.route(file, answer);
   await ctx.addInitScript(() => {
     if (localStorage.getItem("bible-study:v1")) return;
-    const saved = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, wordTipSeen: true };
+    const saved = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, wordTipSeen: true };
     localStorage.setItem(
       "bible-study:v1",
       JSON.stringify({ ...saved, style: "classic", last: { book: "JER", chapter: 18 } }),
