@@ -1283,8 +1283,6 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 .drive-text > summary { cursor: pointer; font-weight: 600; font-size: 1.2rem; color: var(--accent); padding: 6px 0; }
 .drive-reader { font-size: calc(var(--reading-size) + 2px); line-height: 1.7; }
 body.hide-visits #visitLine { display: none; }
-.gate-keep { display: flex; align-items: center; gap: 10px; font-size: 1rem; margin: 4px 0; }
-.gate-keep input { width: 22px; height: 22px; }
 .message .why { display: block; margin-top: 6px; color: var(--muted); font-size: .9rem; }
 
 /* Sage spring garden */
