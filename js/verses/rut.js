@@ -1,0 +1,82 @@
+// Ruth: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 5], head: "A very hard time",
+      text: "A family leaves Bethlehem because there is no food. In Moab, Naomi loses her husband and both of her sons.",
+      old: [],
+    },
+    { v: [6, 15], head: "Go back home",
+      text: "Naomi hears that there is food at home again. She tells her sons' wives to stay with their own families, and she prays for God to be kind to them.",
+      old: [
+        ["gill", "\"the Lord deal kindly with you, as ye have dealt with the dead, and with me\""],
+        ["spurgeon", "It is one thing to love God's ways \"when all is fair, and quite another to cleave to them under all discouragements\""],
+      ],
+    },
+    { v: [16, 18], head: "Where you go, I will go",
+      text: "Ruth won't leave. She chooses Naomi, Naomi's people and Naomi's God, for the rest of her life.",
+      old: [
+        ["gill", "\"She was determined to abide with her unto death\""],
+      ],
+      today: [{ who: "Willard Winter", say: "Ruth found more in Naomi than a kind mother-in-law. She found faith in God.", url: "https://www.abiblecommentary.com/commentaryonruthone.pdf" }],
+    },
+    { v: [19, 22], head: "Call me bitter",
+      text: "Naomi tells her old friends that life has been bitter. She is honest about how much it hurts. But she isn't alone, because Ruth is with her.",
+      old: [
+        ["moody", "\"I went out.\" \"The Lord hath brought me home.\""],
+      ],
+    },
+  ],
+  2: [
+    { v: [1, 7], head: "She happened to come",
+      text: "Ruth goes to pick up leftover grain, and she happens to choose Boaz's field. It looks like an accident, but God is taking care of her.",
+      old: [
+        ["spurgeon", "\"the providence of God was guiding her every step\""],
+      ],
+      today: [{ who: "Willard Winter", say: "Boaz greets his workers by asking God to be with them. That's a good way to treat people.", url: "https://www.abiblecommentary.com/commentaryonruthtwo.pdf" }],
+    },
+    { v: [8, 16], head: "Boaz is kind",
+      text: "Boaz knows what Ruth has done for Naomi. He makes sure that she is safe, and he tells his workers to drop extra grain on purpose.",
+      old: [
+        ["gill", "\"nor is God unrighteous to forget the work and labour of love\""],
+      ],
+    },
+    { v: [17, 23], head: "Good news for Naomi",
+      text: "Ruth brings home a lot of food. Naomi starts to hope again, because Boaz is a close relative who can help them.",
+      old: [
+        ["spurgeon", "\"her gains are little by little\""],
+      ],
+      today: [{ who: "Willard Winter", say: "Ruth listened to Naomi, and Naomi gave her good advice. Young and old can be good friends.", url: "https://www.abiblecommentary.com/commentaryonruthtwo.pdf" }],
+    },
+  ],
+  3: [
+    { v: [1, 9], head: "Ruth asks for help",
+      text: "Naomi has a plan. Ruth goes to Boaz at night and asks him to take care of her as family. This was how someone could ask for marriage.",
+      old: [],
+    },
+    { v: [10, 18], head: "A good man keeps his word",
+      text: "Boaz is careful to protect Ruth's good name. He promises to do what is right, and Naomi knows that he won't wait.",
+      old: [
+        ["gill", "Ruth was \"a good woman, possessed of grace and virtue\""],
+      ],
+      today: [{ who: "Willard Winter", say: "Ruth had no money, but she had a good name, and that is better than riches.", url: "https://www.abiblecommentary.com/biblecommentaryonruththree.pdf" }],
+    },
+  ],
+  4: [
+    { v: [1, 12], head: "At the town gate",
+      text: "Another relative could have helped, but he says no. Boaz gladly takes care of the land and of Ruth, with everyone watching.",
+      old: [],
+      today: [{ who: "Willard Winter", say: "Boaz went to the gate right away. When there was good to do, he didn't put it off.", url: "https://www.abiblecommentary.com/biblecommentaryonruthfour.pdf" }],
+    },
+    { v: [13, 17], head: "Naomi holds a baby",
+      text: "Ruth and Boaz have a son, and Naomi's arms are full again. Her friends say that Ruth is better than seven sons.",
+      old: [
+        ["gill", "\"now she is not left without a relation, a kinsman, and a redeemer\""],
+      ],
+    },
+    { v: [18, 22], head: "A family that changed the world",
+      text: "The baby is King David's grandfather. Many years later, Jesus was born into this same family, in the same town.",
+      old: [],
+      today: [{ who: "Willard Winter", say: "The women of Bethlehem were happy when this baby was born. The greatest joy came when God's Son was born there.", url: "https://www.abiblecommentary.com/biblecommentaryonruthfour.pdf" }],
+    },
+  ],
+};
