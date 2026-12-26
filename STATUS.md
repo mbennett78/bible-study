@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v452 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v453 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v453. Quick check now has at least six questions for every chapter of the whole New Testament, and of the Old Testament except Isaiah, Jeremiah, Ezekiel and the shorter prophets still being written.
 - Fri Dec 25, CT: v452. Mark, Luke and John have fuller Verse by verse notes, on every verse, and Scholars and views where Christians really differ, each starting with what they share. Every book of notes still loads only when it is opened. New history: the synagogue at Capernaum, the warning sign at the temple, a bone box that may belong to Simon's son, the king people didn't want (Luke 19), the wall around Jerusalem (Luke 21), the Feast of Dedication, the golden vine and a scrap of John 18. Nine Matthew chapters gained a Baptist writer.
 - Fri Dec 25, CT: v451. The Background notes added in v441 were checked fact by fact. 76 of the 130 had wording fixed or cut, and all 130 now link to the pages that were really read (the Bible text, free older commentaries and dictionaries on Bible Hub, museums, encyclopedias) in place of commentaries that nobody had opened. Genesis 1 and Luke 5 Verse by verse too. Rule for new notes: list a source only after reading it.
 - Fri Dec 25, CT: v450, approved by Melissa. Reference & Resources opens on a list: Background and history, Maps: When and where, and Setting the stage as wide color buttons, then the rest, Print included. Each part opens in its place, with "‹ All resources" and Close always at the top (studyPart in js/app.js is shared with the four buttons above the passage). Notes read in short paragraphs, with sources and explanations folded. Settings is seven color buttons, all folded, with Appearance first; text size, light or dark, contrast, button size and page width moved into it. The four colors per look (--s1 to --s4) are softer and used on the Bible studies, Settings and Reference & Resources; the main buttons in the Mountains and Christmas looks are softer too.
