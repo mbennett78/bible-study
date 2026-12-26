@@ -19,7 +19,7 @@ try {
       c: { kind: "study", path: "chronological", ref: "GEN.12", title: "", text: "Called out.", created: "2026-11-25T10:00:00Z" },
       d: { kind: "day", opener: "My Day", text: "We baked bread together.", prayer: "For Grandma.", created: "2026-11-24T10:00:00Z" },
     };
-    localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, wordTipSeen: true, name: "Mel", last: { book: "GEN", chapter: 12 }, entries }));
+    localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, wordTipSeen: true, name: "Mary", last: { book: "GEN", chapter: 12 }, entries }));
   });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));

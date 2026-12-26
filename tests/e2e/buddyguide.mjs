@@ -13,7 +13,7 @@ try {
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>In the beginning God created the heavens and the earth.</p>' } } }));
   await ctx.addInitScript(() => {
     if (!sessionStorage.getItem("seeded")) {
-      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, show: { buddyvisits: true }, name: "Mel", buddyName: "Buddy",
+      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, show: { buddyvisits: true }, name: "Mary", buddyName: "Buddy",
         last: { book: "GEN", chapter: 12 }, visits: { "GEN.12": { count: 1, last: "2026-11-20T15:00:00", dates: [] } }, activePath: "chronological", lastOpenAt: new Date("2026-11-21T15:00:00").getTime() }));
       sessionStorage.setItem("seeded", "1");
     }

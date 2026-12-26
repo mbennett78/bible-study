@@ -1252,7 +1252,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 .look-group small { font-weight: 400; color: var(--muted); }
 .look-group { scroll-margin-top: 14px; }
 .look-group { margin: 16px 0 8px; font-size: .95rem; font-weight: 700; color: var(--text); }
-/* One column on purpose: in two, reading down a column looked out of order (Melissa, Dec 25, 2026). */
+/* One column on purpose: in two, reading down a column looked out of order. */
 .look-tiles { display: grid; gap: 6px; }
 .look-tiles .look-opt { align-items: center; min-height: 48px; min-width: 0; padding: 8px 10px; }
 .look-tiles .look-opt[aria-pressed="true"] { padding: 7px 9px; }
@@ -2276,7 +2276,7 @@ html { background: var(--page); }
 .bi-stats span { font-size: .78rem; color: var(--text); opacity: .8; line-height: 1.25; }
 @media (max-width: 430px) { .bi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bi-fact { margin: 6px 0 10px; line-height: 1.5; }
-/* The Bible text fills the page (Melissa, Dec 25), and its words grow with the room (v426 rules below). */
+/* The Bible text fills the page, and its words grow with the room (v426 rules below). */
 @media (min-width: 700px) { #view-read .reader { max-width: var(--reader-max, none); margin-left: auto; margin-right: auto; } }
 /* Page width (Settings > Reading): how far the Bible text runs across a bigger screen. On a phone,
    Narrow adds a little margin each side; Medium and Wide use the whole width, and Wide gives
@@ -3627,7 +3627,7 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 .ee-guides button small { color: var(--muted); }
 .ee-guides[hidden] { display: none; }
 
-/* ---------- B-77/B-79/B-81: study buttons, open passages, folded read-aloud (v396) ---------- */
+/* ---------- Study buttons, open passages, folded read-aloud (v396) ---------- */
 #bookIntro { display: none !important; }
 .study-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
 .study-btns button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-height: 74px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; }
@@ -3674,7 +3674,7 @@ body.plain-reading .study-btns { display: none; }
 .ss-words { font-family: var(--serif, Georgia, serif); font-size: 1.1rem; line-height: 1.6; }
 .ss-words sup { color: var(--muted); font-size: .7em; margin: 0 2px 0 4px; }
 .study-sheet .bi-body { padding: 0; }
-/* B-84: Find a verse sits in the top bar; everything still fits on a small phone. */
+/* Find a verse sits in the top bar; everything still fits on a small phone. */
 .top-left { min-width: 0; flex: 1 1 auto; overflow: hidden; }
 .top-ref { min-width: 0; }
 #refLabel { overflow: hidden; text-overflow: ellipsis; }
@@ -3688,7 +3688,7 @@ body.plain-reading .study-btns { display: none; }
 }
 .study-btns button { overflow-wrap: normal; word-break: normal; hyphens: manual; padding: 10px 2px 8px; font-size: .78rem; }
 
-/* ---------- B-85 to B-87: the writing area shows the note as it looks; tools inside it ---------- */
+/* ---------- The writing area shows the note as it looks; tools inside it ---------- */
 .ee-bar { position: sticky; top: calc(58px + env(safe-area-inset-top)); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 0; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: 0 2px 6px rgb(0 0 0 / .06); }
 .ee-bar button { min-width: 40px; min-height: 40px; padding: 4px 9px; border: 1px solid transparent; border-radius: 9px; background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer; }
 .ee-bar button[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
@@ -3721,7 +3721,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 @media (min-width: 700px) { .ee-bar-break { flex-basis: 0; } }
 .ee-bar { gap: 2px; padding: 5px; } .ee-bar button { min-width: 36px; padding: 4px 7px; }
 
-/* B-90: the print preview on screen looks like the paper (generated from the print rules) */
+/* The print preview on screen looks like the paper (generated from the print rules) */
 .print-preview .print-book { font-family: var(--serif); color: #2a2420; font-size: 11.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .print-preview .print-book .scene, .print-preview .print-book svg.scene { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; }
 .print-preview .pb-title { break-after: page; height: 9.35in; display: flex; align-items: stretch; }
@@ -3808,7 +3808,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 .send-color button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 @media print { .print-book.pb-bw { filter: grayscale(1); } }
 .notes-by { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; font-weight: 600; } .notes-by select { min-height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 6px 10px; font: inherit; } .print-with { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
-/* B-91: your own notes show on the passage */
+/* Your own notes show on the passage */
 #reader .has-mine::after { content: "📝"; font-size: .72em; margin-left: 2px; vertical-align: super; text-decoration: none; display: inline-block; }
 .my-notes-here { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #e3c77a; border-radius: 12px; background: #fff7dc; color: #3d3215; font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
 .my-notes-here[hidden] { display: none; }
@@ -3883,7 +3883,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 .chat-sheet.side { padding-right: calc(14px + env(safe-area-inset-right)); }
 .q-top, .q-body { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
 
-/* ---------- Classic 4: deep blue, with a calm evening landscape (B-92) ---------- */
+/* ---------- Classic 4: deep blue, with a calm evening landscape ---------- */
 :root[data-style="classic4"] {
   --page: #0f192d; --page-deep: #0a1220; --on-page: #eef2f8; --on-page-muted: #b8c4d8;
   --bg: #fbfcfe; --surface: #ffffff; --text: #1a2333; --muted: #586377; --line: #dde3ed;
@@ -3900,7 +3900,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
   :root[data-style="classic4"]:not([data-theme="light"]) { --bg: #fbfcfe; --surface: #ffffff; --text: #1a2333; --muted: #586377; --line: #dde3ed; --accent: #1f3355; --accent-soft: #e9eef6; --page: #0f192c; --page-deep: #0a1322; color-scheme: light; }
 }
 
-/* ---------- Purple Flowers: Melissa's meadow painting in a black plum velvet border ---------- */
+/* ---------- Purple Flowers: a meadow painting in a black plum velvet border ---------- */
 :root[data-style="golden"] {
   --page: #24101f; --page-deep: #1a0a16; --on-page: #f8f0d8; --on-page-muted: #d6c7cf;
   --bg: #f8f1e0; --surface: #fffcf3; --text: #27141f; --muted: #604e5a; --line: #e0d5bd;
@@ -3933,7 +3933,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 :root[data-style="golden"] .cl-leaf { fill: #a5a07a; stroke: #7c774f; }
 :root[data-style="golden"] .pc-featured, :root[data-style="golden"] .notes-card { border-color: var(--gold); }
 
-/* ---------- Mountains (B-98): slate and ember orange, with mountain ridges at dusk ---------- */
+/* ---------- Mountains: slate and ember orange, with mountain ridges at dusk ---------- */
 :root[data-style="summit"] {
   --page: #1c2230; --page-deep: #141925; --on-page: #eef0f4; --on-page-muted: #b3bac8;
   --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea;
@@ -3950,7 +3950,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
   :root[data-style="summit"]:not([data-theme="light"]) { --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea; --accent: #3f5a78; --accent-soft: #e9eef4; color-scheme: light; }
 }
 
-/* Bible Spin: How to play (B-94) */
+/* Bible Spin: How to play */
 .q-howto-btn { display: block; width: 100%; margin: 10px 0 4px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 dialog.quest .q-howto, dialog.quest .q-howto li, dialog.quest .q-howto p, dialog.quest .q-howto h3 { text-align: left; }
 dialog.quest .q-howto h2 { text-align: center; }
@@ -3962,13 +3962,13 @@ dialog.quest .q-howto h2 { text-align: center; }
 .q-howto .q-levels-list span { opacity: .8; font-size: .9rem; }
 .q-howto .q-btn { margin-top: 18px; }
 
-/* An ✕ on every popup that doesn't already have one (B-80) */
+/* An ✕ on every popup that doesn't already have one */
 .dlg-x-hold { position: sticky; top: 14px; z-index: 5; height: 0; }
 .dlg-x-hold .dlg-x { top: -10px; right: -10px; }
 .dlg-x { position: absolute; top: 10px; right: 10px; z-index: 5; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent-soft, #eee); color: var(--text, #222); font-size: 1.1rem; line-height: 1; cursor: pointer; }
 .dlg-x:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* The Bible key, step by step (B-95) */
+/* The Bible key, step by step */
 .key-guide { background: var(--accent-soft); border-radius: 14px; padding: 10px 12px; margin: 10px 0; }
 .key-guide summary { font-weight: 700; color: var(--accent); cursor: pointer; }
 .key-steps { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; gap: 12px; }
@@ -3989,7 +3989,7 @@ dialog.quest .q-howto h2 { text-align: center; }
 .ss-links { display: grid; gap: 8px; margin: 18px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ss-links .big-link { display: block; width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--accent-soft); color: var(--accent); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 
-/* ---------- Chapel (Grandma): navy, sage, rust and candlelight gold ---------- */
+/* ---------- Chapel: navy, sage, rust and candlelight gold ---------- */
 :root[data-style="chapel"] {
   --page: #3c4a5e; --page-deep: #2f3b4c; --on-page: #f8f3ea; --on-page-muted: #cfd3c8;
   --bg: #fcfaf5; --surface: #ffffff; --text: #2a2a28; --muted: #5f6358; --line: #e6e0d2;
@@ -3998,7 +3998,7 @@ dialog.quest .q-howto h2 { text-align: center; }
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
-/* ---------- Lighthouse (Grandma): sea blue, lighthouse red and sunset gold ---------- */
+/* ---------- Lighthouse: sea blue, lighthouse red and sunset gold ---------- */
 :root[data-style="lighthouse"] {
   --page: #223d50; --page-deep: #192f3f; --on-page: #f3f7fa; --on-page-muted: #bfd0dc;
   --bg: #fbfcfd; --surface: #ffffff; --text: #1e2b33; --muted: #566670; --line: #dde6ec;
@@ -4115,7 +4115,7 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
 }
 
-/* ---------- Melissa's Nativity artwork (tools/paint-nativity.py): pieces shared by the card and the look ---------- */
+/* ---------- Nativity artwork (tools/paint-nativity.py): pieces shared by the card and the look ---------- */
 /* The big star: a soft breath of light, with a second, turned copy that flashes in and out like a sparkle. */
 .nat-bigstar { position: relative; aspect-ratio: 340 / 380; pointer-events: none; }
 .nat-bigstar img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 45%; }

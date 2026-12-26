@@ -127,7 +127,7 @@ try {
       return { ctx, page };
     };
     {
-      const code = Buffer.from(JSON.stringify({ v: 2, from: "Melissa", to: "Ann" })).toString("base64url");
+      const code = Buffer.from(JSON.stringify({ v: 2, from: "Mary", to: "Ann" })).toString("base64url");
       const { ctx, page } = await offline(`#join=BSI1${code}`);
       check("an invite has a Close button", (await closeSeen(page, ".invite-toast")).ok); await shot(page, "invite");
       await tap(page, ".invite-toast .dlg-x"); check("and it closes", !(await page.$(".invite-toast")));

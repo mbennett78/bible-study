@@ -6,7 +6,7 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 try {
-  const base = { apiBibleKey: "k", nasbBibleId: "x", tourSeen: true, name: "Mel", show: { buddy: false } };
+  const base = { apiBibleKey: "k", nasbBibleId: "x", tourSeen: true, name: "Mary", show: { buddy: false } };
   for (const [who, state] of [["a set-up person", { setup: { done: true } }], ["someone who had the notes on before", { setup: { done: true }, newsOff: false, newsSeen: "2026-11-24" }], ["a new person", { setup: {}, tourSeen: false }]]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));

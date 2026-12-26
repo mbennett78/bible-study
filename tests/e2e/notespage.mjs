@@ -18,7 +18,7 @@ try {
       b: { kind: "church", title: "Abram's faith", speaker: "Pastor Dan", text: "Genesis 12:4 he went.", created: "2026-11-22T10:00:00Z" },
       c: { kind: "note", title: "Delete me", text: "Old note.", created: "2026-11-23T10:00:00Z" },
     };
-    localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, wordTipSeen: true, name: "Mel", last: { book: "GEN", chapter: 12 }, entries }));
+    localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, wordTipSeen: true, name: "Mary", last: { book: "GEN", chapter: 12 }, entries }));
   });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));

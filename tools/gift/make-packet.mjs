@@ -63,7 +63,7 @@ for (const [id, s] of Object.entries(SHOW)) {
   await page.screenshot({ path: `${SHOTS}/${id}.png` });
   if (s.chat) await page.$eval("#chatSheetClose", (b) => b.click());
 }
-// A page of looks to choose from, led by Grandma's two painted looks.
+// A page of looks to choose from, led by the two painted looks, Chapel and Lighthouse.
 const LOOK_SHOTS = [
   ["chapel", "Classic: Chapel", "A painted chapel by a blue river at sunrise. Navy, sage and candlelight gold."],
   ["lighthouse", "Classic: Lighthouse", "A painted lighthouse aglow over the waves, with a cozy cottage."],

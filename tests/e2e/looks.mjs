@@ -1,4 +1,4 @@
-// A look someone picks always wins (Melissa, Dec 25, 2026). Nativity is only where a brand-new
+// A look someone picks always wins. Nativity is only where a brand-new
 // person starts during Christmas week, until they pick.
 // Run: node tests/e2e/looks.mjs
 import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";

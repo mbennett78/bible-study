@@ -1,4 +1,4 @@
-// Inviting a brother or sister (B-95): the link sets up their name and look but never carries a
+// Inviting a brother or sister: the link sets up their name and look but never carries a
 // Bible key (API.Bible's rules don't allow sharing one); opening it welcomes them and shows the
 // steps to get their own free key. An older link that did carry a key still opens.
 // Run: node tests/e2e/invite.mjs
@@ -11,7 +11,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p><span class='v' data-number='1'>1</span>Words.</p>" } } }));
-  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "SECRET-KEY-123", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Mel" })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "SECRET-KEY-123", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Mary" })); });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(900);
@@ -34,7 +34,7 @@ try {
   p2.on("pageerror", (e) => errors.push(e.message));
   await p2.goto(url.replace(/^https?:\/\/[^/]+/, site.url.replace(/\/$/, ""))); await p2.waitForTimeout(1200);
   const toast = await p2.textContent(".invite-toast").catch(() => "");
-  check("she's welcomed by name, and told one step is left", /Welcome, Anna/.test(toast) && /Mel invited you/.test(toast) && /own free Bible key/.test(toast), toast);
+  check("she's welcomed by name, and told one step is left", /Welcome, Anna/.test(toast) && /Mary invited you/.test(toast) && /own free Bible key/.test(toast), toast);
   const st = await p2.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1") || "{}"));
   check("her name and look are set, with no key", st.name === "Anna" && st.style === "classic4" && !st.apiBibleKey, JSON.stringify(st).slice(0, 200));
   await p2.click("#inviteOk"); await p2.waitForTimeout(500);
@@ -50,7 +50,7 @@ try {
   await ctx3.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx3.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "" } } }));
   const p3 = await ctx3.newPage();
-  const old = "BSI1" + Buffer.from(JSON.stringify({ v: 1, k: "OLD-KEY", b: "x", l: "NASB", from: "Mel", to: "Ben" })).toString("base64url");
+  const old = "BSI1" + Buffer.from(JSON.stringify({ v: 1, k: "OLD-KEY", b: "x", l: "NASB", from: "Mary", to: "Ben" })).toString("base64url");
   await p3.goto(`${site.url.replace(/\/$/, "")}/#join=${old}`); await p3.waitForTimeout(1200);
   check("an older link with a key still opens", await p3.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1") || "{}").apiBibleKey === "OLD-KEY"));
   await ctx3.close();

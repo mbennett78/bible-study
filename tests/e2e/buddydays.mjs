@@ -13,7 +13,7 @@ const open = async (iso, extra = {}, more = {}) => {
   await ctx.addInitScript(([t, x, mo]) => {
     window.__buddyNow = Date.parse(t);
     if (!sessionStorage.getItem("seeded")) {
-      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, show: { buddyvisits: true }, newsOff: true, name: "Mel", buddyName: "Buddy", last: { book: "GEN", chapter: 1 }, ...mo }));
+      localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, show: { buddyvisits: true }, newsOff: true, name: "Mary", buddyName: "Buddy", last: { book: "GEN", chapter: 1 }, ...mo }));
       for (const [k, v] of Object.entries(x)) localStorage.setItem(k, v);
       sessionStorage.setItem("seeded", "1");
     }
@@ -31,7 +31,7 @@ try {
   let { ctx, page, errors } = await open("2026-12-25T15:00:00Z");
   check("Christmas: Santa hat on", /santa-hat/.test(await cls(page)));
   await page.waitForTimeout(4200);
-  check("Christmas: he says Merry Christmas to them by name", /Merry Christmas, Mel/.test(await said(page)), await said(page));
+  check("Christmas: he says Merry Christmas to them by name", /Merry Christmas, Mary/.test(await said(page)), await said(page));
   check("Christmas: a present to open", /gifting g-socks/.test(await cls(page)));
   await page.waitForTimeout(3800);
   check("Christmas: socks, and he loves them", /opened/.test(await cls(page)) && /Socks/.test(await said(page)), (await cls(page)) + " / " + (await said(page)));
@@ -52,7 +52,7 @@ try {
   ({ ctx, page, errors } = await open("2027-01-01T06:05:00Z"));
   await page.waitForTimeout(4300);
   check("New Year's: party hat, confetti and fireworks at midnight", /party-hat/.test(await cls(page)) && /confetti/.test(await cls(page)), await cls(page));
-  check("New Year's: Happy New Year by name", /Happy New Year, Mel/.test(await said(page)), await said(page));
+  check("New Year's: Happy New Year by name", /Happy New Year, Mary/.test(await said(page)), await said(page));
   await ctx.close();
 
   // His birthday evening (first open after 6 PM): cake, candle, and he's 8.
@@ -67,7 +67,7 @@ try {
   // Their own birthday (month and day saved in Settings): a party and "I love you".
   ({ ctx, page, errors } = await open("2026-03-14T15:00:00Z", {}, { birthday: "03-14" }));
   await page.waitForTimeout(4300);
-  check("their birthday: Happy birthday by name, and I love you", /Happy birthday, Mel!.*I love you/.test(await said(page)), await said(page));
+  check("their birthday: Happy birthday by name, and I love you", /Happy birthday, Mary!.*I love you/.test(await said(page)), await said(page));
   check("their birthday: party hat and confetti", /party-hat/.test(await cls(page)) && /confetti/.test(await cls(page)));
   await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]")?.click()); await page.waitForTimeout(300);
   check("Settings shows their birthday", await page.$eval("#setBdayM", (s) => s.value) === "3" && await page.$eval("#setBdayD", (s) => s.value) === "14");

@@ -8,7 +8,7 @@ import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harn
 const site = await serve();
 const browser = await chromium.launch();
 const people = [
-  { id: "mel", email: "mel@example.com", password: "biblestudy", app: { role: "organizer" } },
+  { id: "mary", email: "mary@example.com", password: "biblestudy", app: { role: "organizer" } },
   { id: "dad", email: "dad@example.com", password: "olive-tree-7", meta: { own_password: true } },
 ];
 const fake = fakeSupabase(people);
@@ -30,16 +30,16 @@ try {
     await page.goto(site.url); await page.waitForTimeout(800);
     check("sign-in screen shows when signed out", await visible(page, "#gate"));
     check("starter password is not printed on the sign-in screen", !(await text(page, "#gate")).toLowerCase().includes("biblestudy"));
-    await signIn(page, "mel@example.com", "wrong");
+    await signIn(page, "mary@example.com", "wrong");
     check("wrong password gives a plain message", /don't match/.test(await text(page, "#gateErr")), await text(page, "#gateErr"));
     await page.click(".pw-show[data-show=gatePassword]");
     check("Show reveals the password", (await page.getAttribute("#gatePassword", "type")) === "text");
-    await signIn(page, "Mel@Example.com ", "biblestudy");
+    await signIn(page, "Mary@Example.com ", "biblestudy");
     check("email is matched without caring about capitals or spaces", !(await visible(page, "#gate")));
     check("first-time setup opens", await page.$eval("#setup", (d) => d.open));
     // Walk to the password step.
     for (let i = 0; i < 4 && !(await page.$("#setupPw")); i++) {
-      if (await page.$("#setupName")) await page.fill("#setupName", "Mel");
+      if (await page.$("#setupName")) await page.fill("#setupName", "Mary");
       await page.click("#setupNext"); await page.waitForTimeout(200);
     }
     check("setup asks for their own password", Boolean(await page.$("#setupPw")));
@@ -65,9 +65,9 @@ try {
     await page.evaluate(() => { const d = document.querySelector("#saveEmail").closest("details"); d.closest("details.set-group").open = true; d.open = true; }); await page.waitForTimeout(100);
     await page.fill("#newEmail", "not-an-email"); await page.click("#saveEmail"); await page.waitForTimeout(200);
     check("a mistyped new email is caught", /doesn't look like an email/.test(await text(page, "#emailMsg")));
-    await page.fill("#newEmail", "mel.new@example.com"); await page.click("#saveEmail"); await page.waitForTimeout(500);
+    await page.fill("#newEmail", "mary.new@example.com"); await page.click("#saveEmail"); await page.waitForTimeout(500);
     const em = fake.calls.findLast((c) => c.method === "PUT" && c.path === "/auth/v1/user");
-    check("a new email can be set, confirmed by email", em?.body?.email === "mel.new@example.com" && /confirmation email/.test(await text(page, "#emailMsg")), await text(page, "#emailMsg"));
+    check("a new email can be set, confirmed by email", em?.body?.email === "mary.new@example.com" && /confirmation email/.test(await text(page, "#emailMsg")), await text(page, "#emailMsg"));
     await page.evaluate(() => { const d = document.querySelector("#organizerBox"); d.closest("details.set-group").open = true; d.open = true; d.dispatchEvent(new Event("toggle")); }); await page.waitForTimeout(600);
     check("the organizer's panel lists the family and the Bible helper questions left", /11,960 of 12,000 questions left/.test(await text(page, "#familyPanel")) && (await page.$$("#familyPanel .fam-list li")).length === 2, await text(page, "#familyPanel"));
     await page.click("#familyLooksGo"); await page.waitForTimeout(500);
@@ -90,7 +90,7 @@ try {
     const out = fake.calls.findLast((c) => c.path === "/auth/v1/logout");
     check("sign out only signs out this device", /scope=local/.test(out?.query || ""), out?.query);
     check("back to the sign-in screen after signing out", await visible(page, "#gate"));
-    check("old password no longer works", (await signIn(page, "mel@example.com", "biblestudy"), /don't match/.test(await text(page, "#gateErr"))));
+    check("old password no longer works", (await signIn(page, "mary@example.com", "biblestudy"), /don't match/.test(await text(page, "#gateErr"))));
     check("no page errors (first device)", !page.errors.length, page.errors.join(" | "));
     await ctx.close();
   }
@@ -113,14 +113,14 @@ try {
 
   // 3. Forgot password with the 6-digit code (the link may open in a different browser).
   {
-    const seed = { setup: { done: true }, tourSeen: true, name: "Mel" };
+    const seed = { setup: { done: true }, tourSeen: true, name: "Mary" };
     const { ctx, page } = await signInPage(browser, site.url, fake, { seed });
     await page.goto(site.url); await page.waitForTimeout(800);
     await page.click("#gateForgot");
     check("forgot needs the email first", /Type your email first/.test(await text(page, "#gateErr")));
     await page.fill("#gateEmail", "stranger@example.com"); await page.click("#gateForgot"); await page.waitForTimeout(300);
     check("an unknown email is told kindly", /isn't on the family list/.test(await text(page, "#gateErr")), await text(page, "#gateErr"));
-    await page.fill("#gateEmail", "mel@example.com"); await page.click("#gateForgot"); await page.waitForTimeout(400);
+    await page.fill("#gateEmail", "mary@example.com"); await page.click("#gateForgot"); await page.waitForTimeout(400);
     const otp = fake.calls.findLast((c) => c.path === "/auth/v1/otp");
     check("the email never creates a new account", otp?.body?.create_user === false, JSON.stringify(otp?.body));
     check("code box appears", await visible(page, "#gateCodeForm"));
@@ -166,7 +166,7 @@ try {
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.journal = { "JHN.3": { text: "Dad's private note", updated: new Date().toISOString() } }; localStorage.setItem("bible-study:v1", JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(800);
     await page.click("#acctBtn"); await page.waitForTimeout(200); await page.click("#acctOut"); await page.waitForTimeout(1200);
-    await signIn(page, "mel@example.com", "grace-2026");
+    await signIn(page, "mary@example.com", "grace-2026");
     const melSees = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).journal);
     check("the next person doesn't see the last person's journal", !JSON.stringify(melSees).includes("Dad's private note"));
     await page.evaluate(() => { const d = document.querySelector(".pw-sheet[open]"); if (d) d.close(); });

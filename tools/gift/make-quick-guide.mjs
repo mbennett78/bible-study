@@ -1,4 +1,4 @@
-// Builds the printed Quick Guide (B-99) for the family who sign in: large print, a picture for
+// Builds the printed Quick Guide for the family who sign in: large print, a picture for
 // the main sections, and the same words as the Quick guide at the top of Settings.
 // Run: node tools/gift/make-quick-guide.mjs [out.pdf]
 import { readFileSync } from "node:fs";
