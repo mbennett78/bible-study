@@ -99,6 +99,7 @@ const defaults = {
   graphics: "full", // "full" | "simple" (no cartoon faces or characters) | "none"
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
+  ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again
   archives: [], // past walks: { id, pathId, started, ended, reads, finished }
 };
 
@@ -233,6 +234,14 @@ const DEVICE_KEYS = [
   "theme",
 ];
 
+// What stays as it is when saved data is brought in: the Bible keys, and whose device this is.
+const keptOnRestore = () => ({
+  apiBibleKey: state.apiBibleKey,
+  esvKey: state.esvKey,
+  owner: state.owner,
+  ownerEmail: state.ownerEmail,
+});
+
 // Combined piece by piece in mergeFrom, or true only of this device.
 const SYNCED_APART = [
   "dataVersion",
@@ -242,6 +251,7 @@ const SYNCED_APART = [
   "style",
   "lookPicked",
   "owner",
+  "ownerEmail",
   "read",
   "favorites",
   "visits",
@@ -542,7 +552,7 @@ export const store = {
     state.modes = { ...state.modes, [name]: on };
     save();
   },
-  exportJSON: () => JSON.stringify({ ...state, apiBibleKey: "", esvKey: "" }, null, 2),
+  exportJSON: () => JSON.stringify({ ...state, apiBibleKey: "", esvKey: "", ownerEmail: "" }, null, 2),
   // Account backup: everything except Bible keys.
   snapshot: () => ({ ...structuredClone(state), apiBibleKey: "", esvKey: "" }),
   // No reading, notes or journal yet (in this device's data, or in a backup's).
@@ -555,7 +565,7 @@ export const store = {
     !Object.keys(d.favorites || {}).length &&
     !Object.values(d.pathRead || {}).some((m) => Object.keys(m || {}).length),
   restore(data) {
-    state = fromSaved(data, { apiBibleKey: state.apiBibleKey, esvKey: state.esvKey, owner: state.owner });
+    state = fromSaved(data, keptOnRestore());
     save();
   },
   // Brings in progress from another device without losing anything here: read marks, favorites,
@@ -712,11 +722,38 @@ export const store = {
     save();
     return true;
   },
+  // Remembers the email of whoever is signed in here.
+  setOwnerEmail(email) {
+    const plain = String(email || "")
+      .trim()
+      .toLowerCase();
+    if (!plain || state.ownerEmail === plain) return;
+    state.ownerEmail = plain;
+    save();
+  },
+  // An account that was removed and made again is a new account to Supabase, even with the same
+  // email, so what was written under the old one is set aside on this device by switchPerson().
+  // Brings that writing back. Returns true if there was any.
+  bringFromOldAccount() {
+    let found = false;
+    try {
+      for (const k of Object.keys(localStorage)) {
+        if (!k.startsWith(`${KEY}:person:`)) continue;
+        const old = JSON.parse(localStorage.getItem(k));
+        if (!state.ownerEmail || old?.ownerEmail !== state.ownerEmail) continue;
+        found = true;
+        this.mergeFrom(old, { settings: true });
+      }
+    } catch {
+      /* storage blocked */
+    }
+    return found;
+  },
   // Loads a backup file someone chose. Refuses anything that isn't one.
   importJSON(text) {
     const data = JSON.parse(text);
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not a backup");
-    state = fromSaved(data, { apiBibleKey: state.apiBibleKey, esvKey: state.esvKey, owner: state.owner });
+    state = fromSaved(data, keptOnRestore());
     save();
   },
 };

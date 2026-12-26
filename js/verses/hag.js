@@ -2,7 +2,7 @@
 export default {
   1: [
     { v: [1, 11], head: "Think about it",
-      text: "The people are home from Babylon. They've built nice houses, but God's house is still in pieces. They work hard and never have enough. God says, \"Consider your ways.\"",
+      text: "The people are home from Babylon. They've built nice houses, but God's house is still in pieces. They work hard and never have enough. God says, \"Consider carefully your ways.\"",
       old: [
         ["spurgeon", "\"Our God has a method in providence by which He can succeed our endeavours beyond our expectation\""],
       ],
@@ -26,7 +26,7 @@ export default {
       today: [{ who: "Bob Utley", say: "God had said the same thing to Moses and Joshua: \"I am with you.\"", url: "https://archive.org/details/ThePost-exilicProphetsObadiahJoelHaggaiMalachi" }],
     },
     { v: [10, 19], head: "From this day on",
-      text: "Clean things don't make dirty things clean, but dirt spreads easily. God wants their hearts to be clean as well as their building. \"From this day will I bless you.\"",
+      text: "Clean things don't make dirty things clean, but dirt spreads easily. God wants their hearts to be clean as well as their building. \"From this day on, I will bless you.\"",
       old: [
         ["spurgeon", "\"Let us offer unto the Lord thanksgiving.\""],
       ],

@@ -43,7 +43,7 @@ export default {
   3: [
     { v: [1, 7], head: "Because He is kind",
       text: "Be good to everyone, and don't talk badly about people. We were a mess once too. God didn't save us because we were good. He did it because He is kind.",
-      sides: { replaces: true, ask: "What is \"the washing of regeneration\"?",
+      sides: { replaces: true, ask: "What is \"the washing of new birth\"?",
         share: "Christians agree that we are saved by God's mercy and not by our good works, that the Holy Spirit makes us new, and that Jesus asked His followers to be baptized.",
         views: [
           { say: "God does this in baptism", why: "The washing is baptism. It is the time when God gives the new life He promised, and the Spirit is the one who does it.", src: ["towner", "mounce"], old: [["johnson", "\"Regeneration is due to the Holy Spirit, but baptism is an outward act that God requires to complete the fact.\""]] },

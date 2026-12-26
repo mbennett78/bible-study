@@ -22,7 +22,7 @@ export default {
     },
   ],
   2: [
-    { v: [1, 3], head: "God rested",
+    { v: [1, 3], head: "He rested from all His work",
       text: "God wasn't tired. He stopped because the work was done, and He made the seventh day special.",
       old: [],
     },

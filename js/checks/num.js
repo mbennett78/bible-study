@@ -118,7 +118,7 @@ export default {
     ["How many days did they explore?", "Forty", "Seven", "Three", "Twelve", "25"],
     ["How did two men carry the grapes?", "On a pole", "In a jar", "On a donkey", "In a boat", "23"],
     ["What did they say the land flowed with?", "Milk and honey", "Oil and wine", "Gold and silver", "Rivers of fish", "27"],
-    ["Who said, \"We should by all means go up and take possession of it\"?", "Caleb", "Aaron", "Miriam", "Korah", "30"],
+    ["Who said, \"We must go up and take possession of the land\"?", "Caleb", "Aaron", "Miriam", "Korah", "30"],
     ["What did the spies say they felt like beside the giants?", "Grasshoppers", "Lions", "Trees", "Eagles", "33"],
     ["Which line best sums up Numbers 13?", "Twelve spies explore the land of Canaan", "The Levites are washed and set apart to serve", "Offerings for the feasts of the seventh month", "Two silver trumpets, and Israel leaves Sinai", "1-33"],
   ],

@@ -87,7 +87,7 @@ export default {
       old: [],
     },
     { v: [13, 19], head: "With Him, then sent",
-      text: "Jesus chooses twelve for two reasons: \"so that they would be with Him,\" and so that He could send them out. Being with Him comes first.",
+      text: "Jesus chooses twelve for two reasons: \"to accompany Him,\" and so that He could send them out. Being with Him comes first.",
       old: [
         ["gill", "They were to \"hear all his discourses, and see his miracles.\""],
       ],
@@ -162,7 +162,7 @@ export default {
       ],
     },
     { v: [21, 24], head: "A father at His feet",
-      text: "Jairus was an important man in the synagogue, and he falls down in front of everyone and begs. \"My little daughter is at the point of death.\" Jesus goes with him.",
+      text: "Jairus was an important man in the synagogue, and he falls down in front of everyone and begs. \"My little daughter is near death.\" Jesus goes with him.",
       old: [
         ["moody", "He calls it \"a short prayer, and to the point.\""],
       ],
@@ -175,7 +175,7 @@ export default {
       ],
     },
     { v: [35, 43], head: "Little girl, get up",
-      text: "While Jesus is stopping for one daughter, news comes that the other has died. \"Do not be afraid any longer, only believe.\" He takes her hand and speaks to her in Aramaic, the language of home. Then He tells them to give her something to eat.",
+      text: "While Jesus is stopping for one daughter, news comes that the other has died. \"Do not be afraid; just believe.\" He takes her hand and speaks to her in Aramaic, the language of home. Then He tells them to give her something to eat.",
       old: [
         ["johnson", "Talitha cumi are \"words from Aramaic, the common language of the people.\""],
       ],
@@ -206,7 +206,7 @@ export default {
       ],
     },
     { v: [30, 34], head: "Come away and rest",
-      text: "The disciples come back tired and full of stories. \"Come away by yourselves to a secluded place and rest a while,\" Jesus says. Rest is His idea. When the crowd gets there first, He feels compassion for them.",
+      text: "The disciples come back tired and full of stories. \"Come with Me privately to a solitary place, and let us rest for a while,\" Jesus says. Rest is His idea. When the crowd gets there first, He feels compassion for them.",
       old: [
         ["gill", "It \"shows the great compassion, tenderness, and care of Christ.\""],
         ["moody", "\"There is progress in a Christian's life when he may not seem to be going ahead.\""],
@@ -277,7 +277,7 @@ export default {
       ],
     },
     { v: [27, 30], head: "You are the Christ",
-      text: "This is the middle of Mark's book, and everything has been leading to this question: \"Who do you say that I am?\" Peter gets it right. Background tells about the place where he said it.",
+      text: "This is the middle of Mark's book, and everything has been leading to this question: \"Who do you say I am?\" Peter gets it right. Background tells about the place where he said it.",
       old: [],
     },
     { v: [31, 33], head: "The road He chose",
@@ -318,7 +318,7 @@ export default {
       ],
     },
     { v: [38, 41], head: "He is not one of us",
-      text: "John wants to stop a man who is helping people in Jesus' name, because he isn't part of their group. Jesus says to leave him alone. \"He who is not against us is for us.\" It is a good word for Christians from different churches.",
+      text: "John wants to stop a man who is helping people in Jesus' name, because he isn't part of their group. Jesus says to leave him alone. \"Whoever is not against us is for us.\" It is a good word for Christians from different churches.",
       old: [
         ["gill", "Even the least kindness \"will be sooner or later taken notice of by him.\""],
       ],
@@ -342,7 +342,7 @@ export default {
       today: [{ who: "David Guzik", say: "Children loved being near Jesus, and He loved having them there. That tells us a lot about what He is like.", url: "https://enduringword.com/bible-commentary/mark-10/" }],
     },
     { v: [17, 22], head: "Jesus loved him",
-      text: "A rich man runs up and kneels. Only Mark tells us that Jesus looked at him and \"felt a love for him.\" The hard thing Jesus asked came from love. The man had many things, or they had him.",
+      text: "A rich man runs up and kneels. Only Mark tells us that Jesus looked at him and \"loved him.\" The hard thing Jesus asked came from love. The man had many things, or they had him.",
       old: [
         ["moody", "\"Jesus's first look was one of love.\""],
       ],
@@ -356,7 +356,7 @@ export default {
       old: [],
     },
     { v: [35, 45], head: "Not to be served, but to serve",
-      text: "James and John want the best seats. Jesus asks if they can drink His cup. Then He explains His whole life in one sentence: He came to serve, \"and to give His life a ransom for many.\"",
+      text: "James and John want the best seats. Jesus asks if they can drink His cup. Then He explains His whole life in one sentence: He came to serve, \"and to give His life as a ransom for many.\"",
       old: [
         ["moody", "He notes that Jesus gave \"his life a ransom for many,\" and \"himself for me.\""],
         ["gill", "\"Christ adds his own example, to teach his disciples humility.\""],
@@ -380,7 +380,7 @@ export default {
       old: [],
     },
     { v: [15, 19], head: "For all the nations",
-      text: "Jesus clears out the sellers and quotes Isaiah 56:7: \"My house shall be called a house of prayer for all the nations.\" The outer court was as close as people from other nations could come, and it had been turned into a market. Background shows the sign that kept them out.",
+      text: "Jesus clears out the sellers and quotes Isaiah 56:7: \"My house will be called a house of prayer for all the nations?\" The outer court was as close as people from other nations could come, and it had been turned into a market. Background shows the sign that kept them out.",
       old: [
         ["fourfold", "The noise of the market was \"not unlike the grumbling and quarreling of thieves.\""],
       ],
@@ -467,7 +467,7 @@ export default {
   ],
   14: [
     { v: [1, 9], head: "She has done what she could",
-      text: "A woman breaks open a costly jar of perfume and pours it over Jesus' head. People scold her. \"Let her alone,\" He says. \"She has done what she could.\" He asks no more of us than that.",
+      text: "A woman breaks open a costly jar of perfume and pours it over Jesus' head. People scold her. \"Leave her alone,\" He says. \"She has done what she could.\" He asks no more of us than that.",
       old: [
         ["gill", "\"She hath done according to her ability, and her good will.\""],
         ["fourfold", "She wanted \"to cheer me with the evidence of love and gratitude,\" as it pictures Jesus saying."],
@@ -484,7 +484,7 @@ export default {
       old: [],
     },
     { v: [22, 26], head: "This is My body",
-      text: "During the Passover meal, which remembered how God set Israel free, Jesus gives bread and wine a new meaning. His blood is \"the blood of the covenant, which is poured out for many.\" Matthew 26 has more on how Christians understand these words.",
+      text: "During the Passover meal, which remembered how God set Israel free, Jesus gives bread and wine a new meaning. His blood is \"this is My blood of the covenant, which is poured out for many.\" Matthew 26 has more on how Christians understand these words.",
       old: [
         ["fourfold", "Jesus \"makes the cup the symbol of that blood.\""],
       ],
@@ -539,7 +539,7 @@ export default {
       ],
     },
     { v: [40, 47], head: "They watched from a distance",
-      text: "The women who had cared for Him in Galilee stay to the end. Joseph of Arimathea \"gathered up courage\" and asks for the body. Two of the women see where He is laid, and so they know where to come on Sunday.",
+      text: "The women who had cared for Him in Galilee stay to the end. Joseph of Arimathea \"boldly went to Pilate\" and asks for the body. Two of the women see where He is laid, and so they know where to come on Sunday.",
       old: [
         ["gill", "Joseph was waiting \"for the coming and kingdom of the Messiah.\""],
       ],
@@ -573,7 +573,7 @@ export default {
       ],
     },
     { v: [19, 20], head: "The Lord worked with them",
-      text: "Jesus is taken up to heaven, and His friends go everywhere with the news. They weren't on their own. \"The Lord worked with them.\"",
+      text: "Jesus is taken up to heaven, and His friends go everywhere with the news. They weren't on their own. \"The Lord worked through them.\"",
       old: [],
     },
   ],
