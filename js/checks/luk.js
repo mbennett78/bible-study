@@ -226,7 +226,7 @@ export default {
     ["What did Jesus pray for those who crucified Him?", "Father, forgive them", "Father, stop them", "Father, judge them today", "Father, send angels", "34"],
     ["What happened to the light at about the sixth hour?", "Darkness fell over the land", "The sun grew brighter", "The moon turned red", "Lightning struck", "44"],
     ["What was torn in two?", "The veil of the temple", "The city gate", "The robe of Pilate", "A Roman flag", "45"],
-    ["Who said, \"Certainly this man was innocent\"?", "The centurion", "Pilate's wife", "Peter", "Barabbas", "47"],
+    ["Who said, \"Surely this was a righteous man\"?", "The centurion", "Pilate's wife", "Peter", "Barabbas", "47"],
     ["Which line best sums up Luke 23?", "Jesus is crucified between two criminals", "Take the lowest seat, and invite the poor", "Angel Gabriel brings news of two births", "Ten men with leprosy are healed, and one gives thanks", "1-56"],
   ],
   24: [

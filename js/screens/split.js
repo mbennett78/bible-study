@@ -17,7 +17,7 @@
 //   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
-import { sourceUrl } from "../content/notes.js";
+import { quotedBibleHtml, sourceUrl } from "../content/notes.js";
 import { esc } from "../core/dom.js";
 
 const MIN = 0.2,
@@ -415,7 +415,7 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
       )
         .filter((k) => full.some((n) => keys(n).includes(k)))
         .map((k) => `<p>${esc(books[k].text)} <a href="${esc(sourceUrl(books[k]))}" target="_blank" rel="noopener">Look it up ↗</a></p>`)
-        .join("")}</details>`,
+        .join("")}${quotedBibleHtml}</details>`,
     };
   return {
     title,

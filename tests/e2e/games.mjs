@@ -7,8 +7,10 @@ import { gameQuestions, loadGameQuestions } from "../../js/games/question-pool.j
 
 await loadGameQuestions();
 
-const rightAnswer = (qText) => {
-  const q = gameQuestions().find((t) => t.q === qText);
+// The right answer to the question on screen. Two chapters can ask the same thing with different
+// answers, so the choices shown have to match too.
+const rightAnswer = (qText, shown) => {
+  const q = gameQuestions().find((t) => t.q === qText && t.choices.every((c) => shown.includes(c)));
   return q && q.choices[q.a];
 };
 const site = await serve();
@@ -41,6 +43,7 @@ try {
   await page.waitForTimeout(800);
   const g = (sel) => page.$(`dialog.game ${sel}`);
   const txt = (sel) => page.$eval(`dialog.game ${sel}`, (e) => e.textContent.trim()).catch(() => "");
+  const choices = () => page.$$eval("dialog.game [data-pick] .g-choice", (cs) => cs.map((c) => c.textContent));
   const pickText = (text, right) =>
     page.$$eval(
       "dialog.game [data-pick]",
@@ -65,7 +68,7 @@ try {
   for (let i = 0; i < 5; i++) {
     const q = await txt(".g-q");
     asked.push(q);
-    const ans = rightAnswer(q);
+    const ans = rightAnswer(q, await choices());
     check(`solo question ${i + 1} is a real Gospels question`, Boolean(ans), q);
     await pickText(ans, true);
     const why = await txt(".g-why");
@@ -130,7 +133,7 @@ try {
   );
   await page.click("#gStart");
   for (let i = 0; i < 5; i++) {
-    await pickText(rightAnswer(await txt(".g-q")), false);
+    await pickText(rightAnswer(await txt(".g-q"), await choices()), false);
     await page.click("#gNext");
   }
   check(
@@ -179,7 +182,7 @@ try {
   for (let i = 0; i < 9; i++) {
     const who = (await txt(".g-head h2")).replace("'s turn", "");
     turns.push(who);
-    const ans = rightAnswer(await txt(".g-q"));
+    const ans = rightAnswer(await txt(".g-q"), await choices());
     if (i === 0) {
       await page.waitForTimeout(15600); // let Grandpa's first timer run out
       check("timer runs out and counts as a miss", /Time's up/.test(await txt(".g-why")));

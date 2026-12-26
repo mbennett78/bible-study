@@ -1,7 +1,7 @@
 // Matthew, verse by verse. The format is described in js/content/verse-notes.js.
 export default {
   1: [
-    { v: [1, 1], head: "Son of David, son of Abraham",
+    { v: [1, 1], head: "The son of David, the son of Abraham",
       text: "Matthew's first sentence ties Jesus to two old promises. God told Abraham that all nations would be blessed through his family (Genesis 22:18), and told David that his throne would last forever (2 Samuel 7:16). The whole book shows how Jesus keeps both.",
       old: [
         ["moody", "Matthew gives a family tree because \"a king must have a genealogy.\""],
@@ -16,7 +16,7 @@ export default {
       old: [],
     },
     { v: [12, 17], head: "The quiet years",
-      text: "After Babylon the names are mostly people we know nothing about. Then comes Joseph, a working man, and \"Mary, by whom Jesus was born.\" Matthew arranges the names in three groups of fourteen, which made the list easier to remember.",
+      text: "After Babylon the names are mostly people we know nothing about. Then comes Joseph, a working man, and \"Mary, of whom was born Jesus.\" Matthew arranges the names in three groups of fourteen, which made the list easier to remember.",
       old: [
         ["johnson", "\"The descendant of a long line of kings was a poor carpenter of Nazareth.\""],
         ["fourfold", "Christ \"means the anointed One. Prophets, priests, and kings were anointed; Jesus was all three.\""],
@@ -28,7 +28,7 @@ export default {
         ["fourfold", "\"As a merciful man he did not wish to openly disgrace the one to whom he was so fondly attached.\""],
       ],
     },
-    { v: [20, 21], head: "You shall call His name Jesus",
+    { v: [20, 21], head: "You are to give Him the name Jesus",
       text: "An angel tells Joseph the child is from the Holy Spirit. The name Jesus means \"the Lord saves,\" and the angel says what He saves us from: our sins. By naming the child, Joseph takes Him into David's family as his own.",
       old: [
         ["spurgeon", "He calls the name of Jesus \"the life of all our joys.\""],
@@ -215,7 +215,7 @@ export default {
       ],
     },
     { v: [38, 42], head: "Go the second mile",
-      text: "\"An eye for an eye\" kept revenge from growing. Jesus goes further and says to let it go. A slap with the back of the hand was an insult, and a Roman soldier could make anyone carry his pack for a mile. Answer with surprising goodness.",
+      text: "\"Eye for eye\" kept revenge from growing. Jesus goes further and says to let it go. A slap with the back of the hand was an insult, and a Roman soldier could make anyone carry his pack for a mile. Answer with surprising goodness.",
       old: [
         ["johnson", "\"Jesus does not forbid the judicial application of the law, but personal revenge.\""],
       ],
@@ -464,7 +464,7 @@ export default {
       ],
     },
     { v: [16, 19], head: "Hard to please",
-      text: "Some people were like children who won't play any game. John fasted, and they called him strange. Jesus ate with people, and they called Him a glutton and a \"friend of sinners.\" They meant it as an insult, but it was true, and it is good news for us.",
+      text: "Some people were like children who won't play any game. John fasted, and they called him strange. Jesus ate with people, and they called Him a glutton and \"a friend of tax collectors and sinners.\" They meant it as an insult, but it was true, and it is good news for us.",
       old: [],
     },
     { v: [20, 24], head: "Towns that saw and shrugged",
@@ -513,7 +513,7 @@ export default {
       old: [],
     },
     { v: [31, 37], head: "The sin that is not forgiven",
-      text: "First comes a wide promise: \"any sin and blasphemy shall be forgiven people.\" Then comes a warning to people who saw God's Spirit doing good and called it evil. Many tender hearts have worried over this verse. If you are worried about it, that is a good sign that you have not done it.",
+      text: "First comes a wide promise: \"every sin and blasphemy will be forgiven men.\" Then comes a warning to people who saw God's Spirit doing good and called it evil. Many tender hearts have worried over this verse. If you are worried about it, that is a good sign that you have not done it.",
       sides: { ask: "What is the unforgivable sin?",
         share: "Christians agree that anyone who turns to Jesus is welcomed, and that no sorry heart has ever been turned away.",
         views: [
@@ -572,7 +572,7 @@ export default {
       today: [{ who: "Harold Fowler", say: "Most of us won't live to see the whole story finished. These parables ask us to trust what Jesus said about how it ends.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [36, 43], head: "Jesus explains the weeds",
-      text: "The field is the world, and the harvest is the end of the age. Evil won't last forever, and God will put things right. Then His people \"will shine forth as the sun.\"",
+      text: "The field is the world, and the harvest is the end of the age. Evil won't last forever, and God will put things right. Then His people \"will shine like the sun.\"",
       old: [],
     },
     { v: [44, 46], head: "Worth everything",
@@ -594,7 +594,7 @@ export default {
       ],
     },
     { v: [53, 58], head: "Too familiar to see",
-      text: "The people in Nazareth had known Jesus since He was a boy, and that got in their way. \"Is not this the carpenter's son?\" We can stand very close to Jesus and still miss who He is.",
+      text: "The people in Nazareth had known Jesus since He was a boy, and that got in their way. \"Isn't this the carpenter's son?\" We can stand very close to Jesus and still miss who He is.",
       old: [],
     },
   ],
@@ -842,7 +842,7 @@ export default {
       old: [],
     },
     { v: [20, 28], head: "Great people serve",
-      text: "The mother of James and John asks for the best seats for her sons. Jesus isn't harsh with her. He says that in His kingdom the great ones serve, and that He came to do just that: \"to give His life a ransom for many.\"",
+      text: "The mother of James and John asks for the best seats for her sons. Jesus isn't harsh with her. He says that in His kingdom the great ones serve, and that He came to do just that: \"to give His life as a ransom for many.\"",
       old: [
         ["moody", "\"A humble saint looks most like a citizen of heaven.\""],
         ["johnson", "\"He became our ransom.\""],
@@ -866,7 +866,7 @@ export default {
       today: [{ who: "Harold Fowler", say: "A donkey was an ordinary work animal, not a war horse. Jesus came as a king of peace.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [8, 11], head: "Hosanna!",
-      text: "\"Hosanna\" means \"save us, please,\" from Psalm 118. The crowd spreads coats and branches on the road. They wanted a king to save them from Rome. He had come to save them from something deeper.",
+      text: "\"Hosanna\" means \"save us,\" from Psalm 118. The crowd spreads coats and branches on the road. They wanted a king to save them from Rome. He had come to save them from something deeper.",
       old: [
         ["fourfold", "\"Jesus approached the city between two great multitudes.\""],
         ["gill", "With that name \"they owned and proclaimed him to be the Messiah.\""],
@@ -960,7 +960,7 @@ export default {
       old: [],
     },
     { v: [37, 39], head: "Like a hen with her chicks",
-      text: "After all those hard words, His heart shows. He had longed to gather them, the way a mother hen covers her chicks. \"And you were unwilling.\" He speaks as someone who loves the people He is warning.",
+      text: "After all those hard words, His heart shows. He had longed to gather them, the way a mother hen covers her chicks. \"But you were unwilling!\" He speaks as someone who loves the people He is warning.",
       old: [
         ["johnson", "He hears \"intense feeling\" in the way Jesus says the city's name twice."],
         ["gill", "The name is repeated \"to show our Lord's affection and concern for that city.\""],
@@ -1077,11 +1077,11 @@ export default {
       today: [{ who: "Harold Fowler", say: "The disciples each asked, \"Surely not I?\" He connects that question with the Lord's table, where people still stop and look honestly at themselves.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [26, 30], head: "Bread and cup",
-      text: "Jesus takes the Passover bread and wine and gives them new meaning: His body, and His blood \"poured out for many for forgiveness of sins.\" Christians have shared this meal ever since. They finish by singing a hymn, on that of all nights.",
+      text: "Jesus takes the Passover bread and wine and gives them new meaning: His body, and His blood \"which is poured out for many for the forgiveness of sins.\" Christians have shared this meal ever since. They finish by singing a hymn, on that of all nights.",
       sides: { ask: "What did Jesus mean by \"this is My body\"?",
         share: "Christians agree that Jesus gave us this meal, that it looks back to His death and forward to His return, and that it should be shared with thankful hearts.",
         views: [
-          { say: "A picture to remember Him by", why: "The bread and cup stand for His body and blood, the way He also said \"I am the door.\" We remember Him, and we give thanks.", old: [["johnson", "Jesus \"points them to a future reunion at the marriage supper.\""]] },
+          { say: "A picture to remember Him by", why: "The bread and cup stand for His body and blood, the way He also said \"I am the gate.\" We remember Him, and we give thanks.", old: [["johnson", "Jesus \"points them to a future reunion at the marriage supper.\""]] },
           { say: "He is truly present by His Spirit", why: "The bread stays bread, but Jesus really meets His people and feeds them in the meal.", old: [] },
           { say: "He truly gives His body and blood", why: "Many Christians, each in their own way, take the words as a promise that He is really present in what is received.", old: [["haydock", "Christ in this meal \"is corporally and substantially present; but not carnally.\""]] },
         ] },
@@ -1145,7 +1145,7 @@ export default {
       ],
     },
     { v: [38, 44], head: "He saved others",
-      text: "People passing by dare Him to come down. \"He saved others; He cannot save Himself.\" They had it nearly right. He could have, but then He couldn't have saved us.",
+      text: "People passing by dare Him to come down. \"He saved others, but He cannot save Himself.\" They had it nearly right. He could have, but then He couldn't have saved us.",
       old: [
         ["johnson", "\"If Christ had saved himself he could not have saved others.\""],
       ],
@@ -1182,7 +1182,7 @@ export default {
   ],
   28: [
     { v: [1, 7], head: "He is not here",
-      text: "At dawn on Sunday two women named Mary come to the grave. The stone is already rolled back, not to let Jesus out, but to let them see in. \"He is not here, for He has risen, just as He said.\" Background tells why it matters that women were the first to know.",
+      text: "At dawn on Sunday two women named Mary come to the grave. The stone is already rolled back, not to let Jesus out, but to let them see in. \"He is not here; He has risen, just as He said!\" Background tells why it matters that women were the first to know.",
       old: [
         ["spurgeon", "He says Mary Magdalene sought the Lord \"very early\" and \"with very great boldness.\""],
         ["johnson", "\"Christ had risen as he said.\""],
@@ -1199,7 +1199,7 @@ export default {
       ],
     },
     { v: [16, 17], head: "Some were doubtful",
-      text: "They see Him and worship, \"but some were doubtful.\" Matthew doesn't hide it, and Jesus doesn't send those people away. He comes closer, and He gives them the same job as everyone else.",
+      text: "They see Him and worship, \"but some doubted.\" Matthew doesn't hide it, and Jesus doesn't send those people away. He comes closer, and He gives them the same job as everyone else.",
       old: [],
     },
     { v: [18, 20], head: "I am with you always",

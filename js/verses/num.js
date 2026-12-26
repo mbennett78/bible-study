@@ -186,7 +186,7 @@ export default {
       old: [],
     },
     { v: [25, 33], head: "Good land, big people",
-      text: "They all agree that the land is good. Ten men are afraid, but Caleb says, \"We should by all means go up.\"",
+      text: "They all agree that the land is good. Ten men are afraid, but Caleb says, \"We must go up.\"",
       old: [
         ["moody", "\"Faith says\" that we are able. \"Unbelief says\" that we aren't."],
         ["gill", "Caleb was \"trusting to the promise of God, who is faithful\""],

@@ -350,7 +350,7 @@ export default {
     },
     { v: [42, 52], head: "A light for the nations",
       text: "Nearly the whole city comes the next week. Some are jealous and some are thrilled. Even when Paul and Barnabas are run out of town, the new believers are full of joy.",
-      sides: { ask: "What does \"appointed to eternal life\" mean?",
+      sides: { ask: "What does \"appointed for eternal life believed\" mean?",
         share: "Christians agree that faith is made possible by God's grace, that the good news is for everyone, and that these people truly believed.",
         views: [
           { say: "God had chosen them", why: "He set His love on them first, and that is why they believed.", old: [["gill", "\"Faith is the gift of God.\""]] },
@@ -567,7 +567,7 @@ export default {
   ],
   21: [
     { v: [1, 16], head: "Ready for whatever comes",
-      text: "At every stop, friends beg Paul not to go to Jerusalem. He loves them, and it breaks his heart. He goes. At last they say, \"The will of the Lord be done!\"",
+      text: "At every stop, friends beg Paul not to go to Jerusalem. He loves them, and it breaks his heart. He goes. At last they say, \"The Lord's will be done.\"",
       old: [
         ["mcgacts", "Their tears \"were sanctified and made a blessing to each heart, by prayer.\""],
         ["gill", "Their crying \"affected him, and gave him great uneasiness.\""],
@@ -589,7 +589,7 @@ export default {
   ],
   22: [
     { v: [1, 16], head: "Let me tell you what happened to me",
-      text: "Paul doesn't argue with them. He tells them his own story, in their own language. \"Get up and be baptized, and wash away your sins.\" Scholars and views in chapter 2 tells how Christians understand those words.",
+      text: "Paul doesn't argue with them. He tells them his own story, in their own language. \"Get up, be baptized, and wash your sins away.\" Scholars and views in chapter 2 tells how Christians understand those words.",
       old: [
         ["gill", "He sees \"how ready the apostle was to put up with affronts, and to forgive injuries done him.\""],
         ["johnson", "He shows them \"his education under their venerated doctor of the law, Gamaliel.\""],
@@ -670,7 +670,7 @@ export default {
       ],
     },
     { v: [13, 27], head: "What do I write?",
-      text: "Festus has to send a letter with the prisoner, and he can't think what Paul has done wrong. He sums it up as an argument about \"a dead man, Jesus, whom Paul asserted to be alive.\"",
+      text: "Festus has to send a letter with the prisoner, and he can't think what Paul has done wrong. He sums it up as an argument about \"a certain Jesus who had died, but whom Paul affirmed to be alive.\"",
       old: [
         ["mcgacts", "\"It was quite natural that he should call for the advice of Agrippa.\""],
       ],

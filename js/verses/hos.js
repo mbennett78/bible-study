@@ -27,7 +27,7 @@ export default {
       today: [{ who: "Bob Utley", say: "God has real feelings here. What people choose matters to Him.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [14, 23], head: "A door of hope",
-      text: "God will speak kindly to her in the desert and win her back. The valley of trouble will become \"a door of hope,\" and He'll promise Himself to her forever.",
+      text: "God will speak kindly to her in the desert and win her back. The valley of trouble will become \"a gateway of hope,\" and He'll promise Himself to her forever.",
       old: [
         ["wesley", "\"It is a full and gracious promise of abundance of peace, safety, and love\""],
         ["gill", "this is about \"free grace, unmerited love\""],
@@ -76,14 +76,14 @@ export default {
   ],
   6: [
     { v: [1, 3], head: "Come, let us return",
-      text: "\"Come, and let us return unto the LORD.\" He'll heal them, and He'll come to them like rain in spring.",
+      text: "\"Come, let us return to the LORD.\" He'll heal them, and He'll come to them like rain in spring.",
       old: [
         ["wesley", "\"the knowledge of God shall be to us a spring of all holy, righteous, sober conversation\" (In his day, conversation meant the way a person lives.)"],
       ],
       today: [{ who: "Bob Utley", say: "God is steady and kind, and that's where people's hope comes from.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [4, 11], head: "Mercy, and not just offerings",
-      text: "Their love is like morning mist that's soon gone. God says, \"I desired mercy, and not sacrifice.\" Jesus said these words too.",
+      text: "Their love is like morning mist that's soon gone. God says, \"I desire mercy, not sacrifice.\" Jesus said these words too.",
       old: [
         ["gill", "knowing God \"includes in it faith and hope in God, love to him\""],
       ],
@@ -113,7 +113,7 @@ export default {
       ],
     },
     { v: [7, 14], head: "Sowing the wind",
-      text: "\"They have sown the wind, and they shall reap the whirlwind.\" Small wrong choices can grow into a big storm. God wrote them His law, and they treat it like something strange.",
+      text: "\"They sow the wind, and they shall reap the whirlwind.\" Small wrong choices can grow into a big storm. God wrote them His law, and they treat it like something strange.",
       old: [],
       today: [{ who: "Bob Utley", say: "God's words had become like a stranger to His own family.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }, { who: "Mark Copeland", say: "God had given them something wonderful in His word. He asks if it seems strange to us too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_11.htm" }],
     },
@@ -193,7 +193,7 @@ export default {
       today: [{ who: "Bob Utley", say: "People were worshiping things that they'd made themselves, things that couldn't see or hear.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [9, 16], head: "Where is your king?",
-      text: "They wanted a king, and their kings can't help them now. In the middle of hard words, God makes a promise: \"O death, I will be thy plagues.\" Paul uses these words when he writes that Jesus beat death.",
+      text: "They wanted a king, and their kings can't help them now. In the middle of hard words, God makes a promise: \"O Death, are your plagues?\" Paul uses these words when he writes that Jesus beat death.",
       old: [
         ["wesley", "\"What a glorious promise is this, which is interposed in the midst of all these judgments!\""],
       ],
@@ -208,7 +208,7 @@ export default {
       ],
     },
     { v: [4, 9], head: "Like dew on a garden",
-      text: "\"I will heal their backsliding, I will love them freely.\" God will be like dew, and they'll grow like lilies and strong trees. Hosea ends by telling wise people to think it over.",
+      text: "\"I will heal their apostasy; I will freely love them.\" God will be like dew, and they'll grow like lilies and strong trees. Hosea ends by telling wise people to think it over.",
       old: [
         ["spurgeon", "this is \"a spontaneous love flowing forth to those who neither deserved it, purchased it, nor sought after it\""],
         ["gill", "people grow \"under the dews of divine grace\""],

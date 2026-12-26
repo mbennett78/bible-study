@@ -53,7 +53,7 @@ export default {
     },
     { v: [18, 22], head: "Noah, the water and Jesus",
       text: "Jesus died for us, the good for the bad, to bring us to God. Peter compares baptism to the way Noah's family came through the water.",
-      sides: { replaces: true, ask: "What does \"baptism now saves you\" mean?",
+      sides: { replaces: true, ask: "What does \"baptism that now saves you also\" mean?",
         share: "Christians agree that Jesus saves us, and that He does it because He died and rose again. They agree that Peter isn't talking about washing off dirt, and that Jesus asked His followers to be baptized.",
         views: [
           { say: "God saves us as we are baptized", why: "Peter says it plainly. Baptism is when a person who believes asks God for a clean conscience, and God gives it because Jesus rose. The power is God's and not the water's.", old: [["johnson", "\"He who obeys the word of the Lord has the inquiry answered in baptism.\""]] },

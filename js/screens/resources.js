@@ -1,6 +1,6 @@
 // The Reference & Resources panel.
 import { eraFor } from "../content/history.js";
-import { ABOUT, EVIDENCE, sourceText, sourceUrl } from "../content/notes.js";
+import { ABOUT, EVIDENCE, quotedBibleHtml, sourceText, sourceUrl } from "../content/notes.js";
 import { LIBRARY, channelUrl, readVideos, videoUrl } from "../content/teachers.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
@@ -505,7 +505,7 @@ export function renderNotes(book, chapter) {
     body = `<ol class="sources">${srcKeys.map((k) => `<li id="src-${k}">${esc(sourceText(n.sources[k]))} <a class="src-link" href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">Look it up ↗</a></li>`).join("")}</ol>
       <div class="ev-key">${Object.keys(EVIDENCE)
         .map((k) => `<p>${ev(k)} ${esc(EVIDENCE[k].tip)}</p>`)
-        .join("")}</div>`;
+        .join("")}</div>${quotedBibleHtml}`;
   } else {
     const s2 = secFor(notesTab);
     const itemHtml = (it) =>
