@@ -60,13 +60,13 @@ export const APP_GUIDE = [
   },
   {
     keys: /(forg[oe]t|lost|reset|can't remember|don't remember).*passcode|passcode.*(forg[oe]t|lost|reset)/,
-    say: "No problem! Open your Journal and tap Forgot passcode? under the number pad. Type the password you sign in with, then pick a new passcode. Nothing in your journal is lost.",
+    say: "No problem! Open your Journal or Notes and tap Forgot passcode? under the number pad. Type the password you sign in with, then pick a new passcode. Nothing you wrote is lost.",
     go: ["journal", null],
     label: "Open my journal",
   },
   {
-    keys: /passcode|lock (my )?journal|journal (lock|password|private)|keep (my )?journal private/,
-    say: "You can lock your journal with a passcode in Settings, under Account. Notes are never locked.",
+    keys: /passcode|lock (my )?(journal|notes)|(journal|notes) (lock|password|private)|keep (my )?(journal|notes) private/,
+    say: "You can lock your journal, your notes or both with a passcode. It's in Settings, under Account, in Privacy and passcode.",
     go: ["settings", "#lockCard"],
     label: "Show me",
   },
