@@ -669,7 +669,9 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
   padding: 4px calc(12px + env(safe-area-inset-right)) 4px calc(12px + env(safe-area-inset-left));
   border-bottom: 3px solid var(--gold, var(--on-page-muted));
 }
-body[data-view="read"] .pass-bar { display: flex; }
+body:is([data-view="read"], [data-view="path"], [data-view="books"]:not(.journal-only)) .pass-bar { display: flex; }
+body:not([data-view="read"]) .pass-bar .pt-x { display: none; } /* closing a passage belongs with reading it */
+body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 .topbar { flex-wrap: wrap; }
 @media (min-width: 700px) {
   /* the book name shows whole; a long version name gives way first */
@@ -704,9 +706,15 @@ body[data-view="read"] .pass-bar { display: flex; }
 .pass-bar .pass-tabs::-webkit-scrollbar { display: none; }
 .pass-bar .pt { flex: none; min-height: 40px; }
 .pass-bar .pt button { white-space: nowrap; }
-@media (max-width: 599.98px) { .jump-more { display: none; } .pass-bar { gap: 6px; } }
+/* Split screen, at the far right of the row. While it is on, its little picture becomes an ✕. */
+.pass-bar .split-btn { padding: 4px 14px 4px 12px; }
+.pass-bar .split-mark { display: inline-block; font-size: .95rem; color: var(--page-deep); }
+.pass-bar .split-btn[aria-pressed="true"] .split-mark { width: auto; height: auto; border: 0; background: none; }
+.pass-bar .split-btn[aria-pressed="true"] .split-mark::before { content: "✕"; font-weight: 700; }
+@media (max-width: 899.98px) { .jump-more { display: none; } } /* more room for the open passages */
+@media (max-width: 599.98px) { .split-more { display: none; } .pass-bar { gap: 6px; } }
 @media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
-@media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 0; } }
+@media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 388px) {
   .listen-bar.is-folded { gap: 4px; padding: 8px 6px; }
   .text-btns button { min-width: 34px; }
