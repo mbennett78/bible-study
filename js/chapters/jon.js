@@ -18,13 +18,13 @@ const sources = {
 
 export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, {
   1: {
-    intro: "God tells Jonah to go to Nineveh, Assyria's great city, and cry against its wickedness. Jonah runs the opposite way, boarding a ship to Tarshish. God sends a great storm. The sailors pray to their gods while Jonah sleeps. When the lot falls on Jonah, he tells them, \"I fear the LORD God of heaven who made the sea,\" and asks them to throw him overboard. The sea calms, the sailors worship the LORD, and God appoints a great fish to swallow Jonah.",
+    intro: "God tells Jonah to go to Nineveh, Assyria's great city, and cry against its wickedness. Jonah runs the opposite way, boarding a ship to Tarshish. God sends a great storm. The sailors pray to their gods while Jonah sleeps. When the lot falls on Jonah, he tells them, \"I worship the LORD, the God of the heavens, who made the sea,\" and asks them to throw him overboard. The sea calms, the sailors worship the LORD, and God appoints a great fish to swallow Jonah.",
     v: [
-      ["1:3", "Jonah rose up to flee to Tarshish from the presence of the LORD", "God sent Jonah east to Nineveh, Assyria's capital. Jonah headed for Tarshish, far to the west, trying to run from the LORD."],
-      ["1:5", "Jonah had gone below... and fallen sound asleep", "While sailors from other nations pray to their gods in the storm, God's prophet is asleep below deck."],
-      ["1:9", "I fear the LORD God of heaven who made the sea", "Ironic: he is fleeing the God of the sea."],
+      ["1:3", "Jonah, however, got up to flee to Tarshish, away from the presence of the LORD", "God sent Jonah east to Nineveh, Assyria's capital. Jonah headed for Tarshish, far to the west, trying to run from the LORD."],
+      ["1:5", "Jonah had gone below... fell into a deep sleep", "While sailors from other nations pray to their gods in the storm, God's prophet is asleep below deck."],
+      ["1:9", "I worship the LORD, the God of the heavens, who made the sea", "Ironic: he is fleeing the God of the sea."],
       ["1:16", "The men feared the LORD greatly", "People from other nations turn to God through a disobedient prophet."],
-      ["1:17", "The LORD appointed a great fish", "The LORD appointed a great fish to swallow Jonah. It is a rescue, not only a punishment. Jesus spoke of the sign of Jonah's three days (Matthew 12:40)."],
+      ["1:17", "The LORD had appointed a great fish to swallow Jonah", "The LORD appointed a great fish to swallow Jonah. It is a rescue, not only a punishment. Jesus spoke of the sign of Jonah's three days (Matthew 12:40)."],
     ],
     why: "Scholars discuss whether Jonah is history or a story told to teach.",
     views: [
@@ -36,31 +36,31 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, 
       ["Running to Tarshish", "God sent Jonah east to Nineveh, but he went down to the port of Joppa and boarded a ship for Tarshish, far to the west, perhaps in Spain (1:3). It was as far as he could go in the opposite direction. The sailors cast lots to find out who was to blame for the storm (1:7).", "good", ["stuartM", "baker"]],
       ["A man from Galilee", "Jonah came from Gath-hepher, only a few miles from Nazareth (2 Kings 14:25). He lived in the 700s BC, when Assyria was the enemy everyone feared. The sailors were probably Phoenicians, and each one prayed to his own god (1:5). They worked hard to save Jonah's life before they gave up (1:13).", "good", ["cam_jon_1"]],
     ],
-    w: [["דָּג", "dag", "H1709", "fish", "\"The LORD appointed a great fish to swallow Jonah\" (1:17). The Hebrew does not say what kind of creature. Jesus pointed to Jonah's three days and nights as a sign of His own resurrection (Matthew 12:40).", ["halot", "smithB"]]],
+    w: [["דָּג", "dag", "H1709", "fish", "\"The LORD had appointed a great fish to swallow Jonah\" (1:17). The Hebrew does not say what kind of creature. Jesus pointed to Jonah's three days and nights as a sign of His own resurrection (Matthew 12:40).", ["halot", "smithB"]]],
     refs: [["2KI.14", "2 Kings 14:25", "Jonah son of Amittai"], ["MAT.12", "Matthew 12:39-41", "The sign of Jonah"], ["MRK.4", "Mark 4:37-41", "Jesus calms the storm"]],
   },
   2: {
-    intro: "Inside the fish for three days and three nights, Jonah prays. His prayer is a psalm: \"I called out of my distress to the LORD, and He answered me.\" The waters surrounded him; seaweed wrapped his head; he went down to the roots of the mountains. \"But You have brought up my life from the pit.\" \"Salvation is from the LORD.\" The fish vomits Jonah onto dry land.",
+    intro: "Inside the fish for three days and three nights, Jonah prays. His prayer is a psalm: \"I called to the LORD, and He answered me.\" The waters surrounded him; seaweed wrapped his head; he went down to the roots of the mountains. \"But You raised my life from the pit.\" \"Salvation is from the LORD.\" The fish vomits Jonah onto dry land.",
     v: [
-      ["2:2", "I called out of my distress to the LORD", "From inside the fish, Jonah prays. He called to the LORD in his distress, and God answered."],
-      ["2:6", "You have brought up my life from the pit", "Jonah sank to the roots of the mountains, but God brought his life up from the pit."],
-      ["2:8", "Those who regard vain idols forsake their faithfulness", "Those who cling to worthless idols turn away from God's steadfast love, the only love that can save."],
+      ["2:2", "In my distress I called to the LORD", "From inside the fish, Jonah prays. He called to the LORD in his distress, and God answered."],
+      ["2:6", "You raised my life from the pit", "Jonah sank to the roots of the mountains, but God brought his life up from the pit."],
+      ["2:8", "Those who cling to worthless idols forsake His loving devotion", "Those who cling to worthless idols turn away from God's steadfast love, the only love that can save."],
       ["2:9", "Salvation is from the LORD", "Salvation belongs to the LORD. This short line sums up the whole book. Then the fish puts Jonah on dry land (2:10)."],
     ],
     bg: [
       ["A psalm from the deep", "Jonah's prayer from inside the fish is a psalm of thanks, and many of its lines echo the Psalms (compare 2:2 with Psalm 120:1, and 2:9 with Psalm 3:8). He ends, \"Salvation is from the LORD.\"", "good", ["stuartM", "garrettH"]],
       ["The roots of the mountains", "People of that time pictured the sea as wild and deep, with the mountains standing on its floor like pillars. Jonah feels that he has gone below all of it, with seaweed around his head (2:5-6). Jesus spoke of Jonah's three days in the fish as a sign of His own burial and rising (Matthew 12:40).", "strong", ["cam_jon_2"]],
     ],
-    w: [["שְׁאוֹל", "she'ol", "H7585", "Sheol, the grave", "The place of the dead. Jonah felt he had cried out \"from the depth of Sheol\" (2:2), yet God heard him there.", ["halot", "baker"]]],
+    w: [["שְׁאוֹל", "she'ol", "H7585", "Sheol, the grave", "The place of the dead. Jonah felt he had cried out \"from the belly of Sheol\" (2:2), yet God heard him there.", ["halot", "baker"]]],
     refs: [["MAT.12", "Matthew 12:40", "Three days and three nights"], ["PSA.18", "Psalm 18:4-6", "Cords of death"], ["PSA.3", "Psalm 3:8", "Salvation belongs to the LORD"]],
   },
   3: {
-    intro: "God speaks to Jonah a second time, and this time he goes. Nineveh is a very great city, a three days' walk. Jonah preaches, \"Yet forty days and Nineveh will be overthrown.\" The people believe God, proclaim a fast and put on sackcloth, from the greatest to the least. Even the king sits in ashes and orders everyone, even animals, to fast and \"turn from his wicked way.\" God sees and relents.",
+    intro: "God speaks to Jonah a second time, and this time he goes. Nineveh is a very great city, a three days' walk. Jonah preaches, \"Forty more days and Nineveh will be overturned!\" The people believe God, proclaim a fast and put on sackcloth, from the greatest to the least. Even the king sits in ashes and orders everyone, even animals, to fast and \"turn from his wicked way.\" God sees and relents.",
     v: [
-      ["3:1", "The word of the LORD came to Jonah the second time", "The word of the LORD came to Jonah a second time. God gives His runaway prophet another chance."],
-      ["3:4", "Yet forty days and Nineveh will be overthrown", "An eight-word sermon in English, five in Hebrew."],
-      ["3:5", "The people of Nineveh believed in God", "Jonah preached a short warning, and the people of Nineveh believed God. From the greatest to the least, they fasted and wore sackcloth."],
-      ["3:10", "God relented concerning the calamity", "When God saw them turn from their evil ways, He relented and did not bring the disaster He had warned about."],
+      ["3:1", "The word of the LORD came to Jonah a second time", "The word of the LORD came to Jonah a second time. God gives His runaway prophet another chance."],
+      ["3:4", "Forty more days and Nineveh will be overturned!", "An eight-word sermon in English, five in Hebrew."],
+      ["3:5", "The Ninevites believed God", "Jonah preached a short warning, and the people of Nineveh believed God. From the greatest to the least, they fasted and wore sackcloth."],
+      ["3:10", "God relented from the disaster", "When God saw them turn from their evil ways, He relented and did not bring the disaster He had warned about."],
     ],
     views: [
       ["Read on Yom Kippur", "Jewish people read the book of Jonah aloud every year on the afternoon of Yom Kippur, the Day of Atonement. The people of Nineveh are remembered as an example of turning back to God, and the story as a reminder of His mercy.", ["web_mjl_jonah"], true],
@@ -72,12 +72,12 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, 
     refs: [["LUK.11", "Luke 11:30-32", "The men of Nineveh repented"], ["JER.18", "Jeremiah 18:7-8", "If that nation turns"]],
   },
   4: {
-    intro: "Jonah is furious that God spared Nineveh: \"I knew that You are a gracious and compassionate God, slow to anger and abundant in lovingkindness.\" He sits outside the city to watch. God appoints a plant to shade him, then a worm to kill it, then a scorching wind. Jonah wants to die. God asks: \"You had compassion on the plant... Should I not have compassion on Nineveh, the great city, in which there are more than 120,000 persons who do not know the difference between their right and left hand, as well as many animals?\" The book ends with God's question.",
+    intro: "Jonah is furious that God spared Nineveh: \"I knew that You are a gracious and compassionate God, slow to anger.\" He sits outside the city to watch. God appoints a plant to shade him, then a worm to kill it, then a scorching wind. Jonah wants to die. God asks: \"You cared about the plant... Should I not care about the great city of Nineveh, which has more than 120,000 people who cannot tell their right hand from their left.\" The book ends with God's question.",
     v: [
       ["4:2", "I knew that You are a gracious and compassionate God", "Jonah admits why he ran: he knew God is gracious and compassionate, slow to anger and full of love (Exodus 34:6), and he did not want Nineveh spared."],
-      ["4:4", "Do you have good reason to be angry?", "God does not scold Jonah. He asks a gentle question: is it right for you to be angry?"],
-      ["4:10", "You had compassion on the plant", "Jonah cared about a plant that gave him shade. Should God not care about a great city of 120,000 people, and even its animals (4:11)? The book ends with God's question."],
-      ["4:11", "Should I not have compassion on Nineveh?", "The book ends with a question for every reader."],
+      ["4:4", "Have you any right to be angry?", "God does not scold Jonah. He asks a gentle question: is it right for you to be angry?"],
+      ["4:10", "You cared about the plant", "Jonah cared about a plant that gave him shade. Should God not care about a great city of 120,000 people, and even its animals (4:11)? The book ends with God's question."],
+      ["4:11", "Should I not care about the great city of Nineveh", "The book ends with a question for every reader."],
     ],
     bg: [
       ["A shade plant", "God made a plant grow to shade Jonah, then sent a worm to destroy it. The plant may have been a castor-oil plant, which grows fast and has large leaves. God's point: Jonah pitied a plant, so should God not pity Nineveh's 120,000 people and its many animals (4:10-11)?", "good", ["stuartM", "baker"]],

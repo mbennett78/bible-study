@@ -189,7 +189,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "What Daniel cared about most in this prayer was God's good name.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [20, 27], head: "An answer before he finished",
-      text: "Gabriel comes while Daniel is still praying. He says, \"Thou art greatly beloved.\" Then he gives a mysterious message about seventy weeks and about the Messiah, who will be cut off. Christians have understood the weeks in several ways.",
+      text: "Gabriel comes while Daniel is still praying. He says, \"You are highly precious.\" Then he gives a mysterious message about seventy weeks and about the Messiah, who will be cut off. Christians have understood the weeks in several ways.",
       old: [
         ["spurgeon", "\"Herein is love, which led the Redeemer to lay down His life for His enemies!\""],
         ["wesley", "Daniel's prayer was heard because of Christ, \"in virtue of that sacrifice\""],
@@ -206,7 +206,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "God had one more message for Daniel in his old age.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [10, 21], head: "Greatly loved",
-      text: "A hand touches him and helps him up. \"O man greatly beloved, fear not.\" God had heard his very first prayer. The angel had been held up by a battle that people couldn't see.",
+      text: "A hand touches him and helps him up. \"Do not be afraid, you who are highly precious.\" God had heard his very first prayer. The angel had been held up by a battle that people couldn't see.",
       old: [
         ["spurgeon", "\"All this proves, does it not, a very great and superabounding love?\""],
         ["wesley", "\"Daniel by his prayers, and the angel by his power, overcame him at last\""],
@@ -223,7 +223,7 @@ export default {
       today: [{ who: "Paul T. Butler", say: "He says that this was told so exactly that only God could have shown it to Daniel.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [21, 35], head: "A cruel king",
-      text: "A king who lies and flatters takes over, and he makes people stop worshiping at the temple. But \"the people that do know their God shall be strong.\"",
+      text: "A king who lies and flatters takes over, and he makes people stop worshiping at the temple. But \"the people who know their God will firmly resist him.\"",
       old: [
         ["spurgeon", "\"Knowledge opens the door, and then through that door we see our Saviour.\""],
       ],
@@ -244,7 +244,7 @@ export default {
   ],
   12: [
     { v: [1, 4], head: "Shining like stars",
-      text: "There'll be a time of great trouble, but God's people will be rescued. Many who have died will wake up. The wise \"shall shine,\" and so will those who help others do what's right.",
+      text: "There'll be a time of great trouble, but God's people will be rescued. Many who have died will wake up. The wise \"will shine,\" and so will those who help others do what's right.",
       old: [
         ["gill", "they'll shine because they have \"the glory of God and Christ upon them\""],
       ],

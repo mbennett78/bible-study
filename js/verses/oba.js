@@ -16,7 +16,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "How we treat our brothers and sisters matters to God. And we shouldn't be glad when someone falls.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_02.htm" }],
     },
     { v: [15, 21], head: "The kingdom is the LORD's",
-      text: "\"As thou hast done, it shall be done unto thee.\" God's people will come home. The book ends with good news: \"the kingdom shall be the LORD's.\"",
+      text: "\"As you have done, it will be done to you.\" God's people will come home. The book ends with good news: \"the kingdom will belong to the LORD.\"",
       old: [
         ["wesley", "it points to \"the enlargement of the church of Christ in the times of the gospel\""],
       ],

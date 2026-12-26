@@ -2,7 +2,7 @@
 import { seaScene } from "../art/art.js";
 import { dailyToday } from "../content/daily.js";
 import { INTROS } from "../content/intros.js";
-import { EVIDENCE, sourceText } from "../content/notes.js";
+import { EVIDENCE, quotedBibleHtml, sourceText } from "../content/notes.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -372,7 +372,7 @@ export async function printNotes(book, chapter) {
             .join("")}</section>`
         : ""
     }
-    ${n ? `<section class="pn-sec pn-sources"><h2>Sources</h2><ol>${srcKeys.map((k) => `<li>${esc(sourceText(n.sources[k]))}</li>`).join("")}</ol></section>` : ""}`;
+    ${n ? `<section class="pn-sec pn-sources"><h2>Sources</h2><ol>${srcKeys.map((k) => `<li>${esc(sourceText(n.sources[k]))}</li>`).join("")}</ol>${quotedBibleHtml}</section>` : ""}`;
   printPages(html, "notes", `Study notes: ${name}`);
 }
 

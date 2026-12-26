@@ -47,13 +47,13 @@ const sources = {
 
 export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
   1: {
-    intro: "Luke writes again to Theophilus. For forty days the risen Jesus appears to the apostles and speaks about the kingdom. He tells them to wait in Jerusalem for the Holy Spirit: \"You will receive power when the Holy Spirit has come upon you; and you shall be My witnesses both in Jerusalem, and in all Judea and Samaria, and even to the remotest part of the earth.\" He is lifted up into a cloud, and two men in white say He will come back the same way. The believers pray together, and Matthias is chosen to replace Judas.",
+    intro: "Luke writes again to Theophilus. For forty days the risen Jesus appears to the apostles and speaks about the kingdom. He tells them to wait in Jerusalem for the Holy Spirit: \"You will receive power when the Holy Spirit comes upon you, and you will be My witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.\" He is lifted up into a cloud, and two men in white say He will come back the same way. The believers pray together, and Matthias is chosen to replace Judas.",
     v: [
-      ["1:3", "To these He also presented Himself alive after His suffering, by many convincing proofs", "For forty days after rising, Jesus showed Himself alive in many ways that left no doubt, and taught about God's kingdom."],
-      ["1:8", "You shall be My witnesses... to the remotest part of the earth", "This verse is an outline of Acts: the witness starts in Jerusalem (chapters 1-7), spreads to Judea and Samaria (8-12), then to the ends of the earth (13-28)."],
-      ["1:9", "He was lifted up while they were looking on, and a cloud received Him", "While the disciples watched, Jesus was taken up and a cloud hid Him. In the Bible a cloud often marks God's presence (Exodus 40:34)."],
-      ["1:11", "This Jesus... will come in just the same way", "Two angels tell the staring disciples that the same Jesus who went up will come back the same way."],
-      ["1:14", "These all with one mind were continually devoting themselves to prayer", "The apostles, the women, Mary the mother of Jesus and His brothers waited together, praying with one mind, for the promised Spirit."],
+      ["1:3", "He presented Himself to them with many convincing proofs", "For forty days after rising, Jesus showed Himself alive in many ways that left no doubt, and taught about God's kingdom."],
+      ["1:8", "You will be My witnesses in Jerusalem... to the ends of the earth", "This verse is an outline of Acts: the witness starts in Jerusalem (chapters 1-7), spreads to Judea and Samaria (8-12), then to the ends of the earth (13-28)."],
+      ["1:9", "He was taken up, and a cloud hid Him from their sight", "While the disciples watched, Jesus was taken up and a cloud hid Him. In the Bible a cloud often marks God's presence (Exodus 40:34)."],
+      ["1:11", "This same Jesus... will come back in the same way", "Two angels tell the staring disciples that the same Jesus who went up will come back the same way."],
+      ["1:14", "With one accord they all continued in prayer", "The apostles, the women, Mary the mother of Jesus and His brothers waited together, praying with one mind, for the promised Spirit."],
     ],
     bg: [
       ["Acts follows Luke", "Acts is volume two of Luke's work. Luke covered what Jesus began to do and teach; Acts tells what He continued to do through His Spirit and His people.", "strong", ["bruce", "keenerA"]],
@@ -62,13 +62,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["LUK.24", "Luke 24:44-53", "Wait for the promise"], ["LUK.1", "Luke 1:1-4", "To Theophilus"], ["JOL.2", "Joel 2:28-32", "The Spirit promised"], ["DAN.7", "Daniel 7:13", "Coming with the clouds"]],
   },
   3: {
-    intro: "At the temple gate called Beautiful sits a man lame from birth, begging. Peter says, \"I do not possess silver and gold, but what I do have I give to you: In the name of Jesus Christ the Nazarene, walk!\" He leaps up, walking and praising God. The crowd gathers, and Peter tells them it was not their own power but faith in the name of Jesus, whom they denied but God raised. \"Repent and return, so that your sins may be wiped away, in order that times of refreshing may come from the presence of the Lord.\"",
+    intro: "At the temple gate called Beautiful sits a man lame from birth, begging. Peter says, \"Silver or gold I do not have, but what I have I give you: In the name of Jesus Christ of Nazareth, get up and walk!\" He leaps up, walking and praising God. The crowd gathers, and Peter tells them it was not their own power but faith in the name of Jesus, whom they denied but God raised. \"Repent, then, and turn back, so that your sins may be wiped away, that times of refreshing may come from the presence of the Lord.\"",
     v: [
-      ["3:6", "What I do have I give to you", "Peter had no money for the lame beggar, but he gave something better: healing in the name of Jesus Christ of Nazareth."],
+      ["3:6", "What I have I give you", "Peter had no money for the lame beggar, but he gave something better: healing in the name of Jesus Christ of Nazareth."],
       ["3:8", "Walking and leaping and praising God", "A man lame from birth jumps up, walks into the temple with them, leaping and praising God. Isaiah 35:6 promised the lame would leap."],
-      ["3:15", "The Prince of life, the one whom God raised from the dead", "Peter tells the crowd they killed the Author of life, but God raised Him from the dead, and the apostles saw Him alive."],
-      ["3:16", "On the basis of faith in His name", "Peter makes sure no one credits him. It was faith in Jesus' name that made the man strong and whole."],
-      ["3:19", "Repent and return, so that your sins may be wiped away", "Turn back to God, and your sins will be wiped away like writing erased from a slate, and times of refreshing will come from the Lord."],
+      ["3:15", "You killed the Author of life, but God raised Him from the dead", "Peter tells the crowd they killed the Author of life, but God raised Him from the dead, and the apostles saw Him alive."],
+      ["3:16", "By faith in the name of Jesus", "Peter makes sure no one credits him. It was faith in Jesus' name that made the man strong and whole."],
+      ["3:19", "Repent, then, and turn back, so that your sins may be wiped away", "Turn back to God, and your sins will be wiped away like writing erased from a slate, and times of refreshing will come from the Lord."],
     ],
     bg: [
       ["Solomon's portico", "Solomon's portico was a long covered colonnade along the east side of the temple's outer court. Jesus taught there (John 10:23), and the early believers met there daily (5:12). The crowd ran there after the lame man was healed.", "good", ["bruce", "keenerA"]],
@@ -78,13 +78,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ISA.35", "Isaiah 35:6", "The lame will leap like a deer"], ["DEU.18", "Deuteronomy 18:15", "A prophet like Moses"], ["LUK.5", "Luke 5:17-26", "Jesus heals a paralyzed man"]],
   },
   4: {
-    intro: "The temple leaders arrest Peter and John, since about five thousand men now believe. Filled with the Spirit, Peter tells the council the lame man was healed by Jesus' name: \"There is salvation in no one else; for there is no other name under heaven that has been given among men by which we must be saved.\" The leaders are amazed at the boldness of these ordinary men and recognize that they had been with Jesus. Ordered to stop, they answer, \"We cannot stop speaking about what we have seen and heard.\" The church prays for boldness, the place shakes, and believers share everything; Barnabas sells a field and gives the money.",
+    intro: "The temple leaders arrest Peter and John, since about five thousand men now believe. Filled with the Spirit, Peter tells the council the lame man was healed by Jesus' name: \"Salvation exists in no one else, for there is no other name under heaven given to men by which we must be saved.\" The leaders are amazed at the boldness of these ordinary men and recognize that they had been with Jesus. Ordered to stop, they answer, \"We cannot stop speaking about what we have seen and heard.\" The church prays for boldness, the place shakes, and believers share everything; Barnabas sells a field and gives the money.",
     v: [
-      ["4:12", "There is salvation in no one else", "Speaking to the same council that condemned Jesus, Peter says there is no other name under heaven by which we must be saved."],
-      ["4:13", "Began to recognize them as having been with Jesus", "The council was amazed. Peter and John had no formal training, yet they spoke boldly. Then they realized these men had been with Jesus."],
+      ["4:12", "Salvation exists in no one else", "Speaking to the same council that condemned Jesus, Peter says there is no other name under heaven by which we must be saved."],
+      ["4:13", "They marveled and took note that these men had been with Jesus", "The council was amazed. Peter and John had no formal training, yet they spoke boldly. Then they realized these men had been with Jesus."],
       ["4:20", "We cannot stop speaking about what we have seen and heard", "Ordered to stop preaching in Jesus' name, Peter and John answer that they cannot keep quiet about what they have seen and heard."],
-      ["4:29", "Grant that Your bond-servants may speak Your word with all confidence", "Threatened, the church did not pray for safety. They prayed for boldness to keep speaking God's word."],
-      ["4:32", "The congregation of those who believed were of one heart and soul", "The believers were united in heart and mind. No one claimed their things as only their own, so no one among them was in need (4:34)."],
+      ["4:29", "Enable Your servants to speak Your word with complete boldness", "Threatened, the church did not pray for safety. They prayed for boldness to keep speaking God's word."],
+      ["4:32", "The multitude of believers was one in heart and soul", "The believers were united in heart and mind. No one claimed their things as only their own, so no one among them was in need (4:34)."],
     ],
     bg: [
       ["The Council", "The Council, or Sanhedrin, was Jerusalem's highest Jewish court, about seventy members led by the high priest. It was the same body that had condemned Jesus only weeks before.", "strong", ["bruce", "marshallA"]],
@@ -94,13 +94,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["PSA.118", "Psalm 118:22", "The rejected stone"], ["PSA.2", "Psalm 2:1-2", "Why do the nations rage?"], ["JHN.14", "John 14:6", "The way, the truth, the life"]],
   },
   5: {
-    intro: "Ananias and Sapphira sell property and pretend to give all of it while keeping part. Peter says they have lied not to men but to God, and both fall dead; great fear comes on the church. Many signs and healings follow; people even lay the sick where Peter's shadow might fall. The apostles are jailed, but an angel opens the doors. Before the council they say, \"We must obey God rather than men.\" Gamaliel advises caution: if this is from God, \"you will not be able to overthrow them.\" They are flogged and leave rejoicing that they were counted worthy to suffer for His name.",
+    intro: "Ananias and Sapphira sell property and pretend to give all of it while keeping part. Peter says they have lied not to men but to God, and both fall dead; great fear comes on the church. Many signs and healings follow; people even lay the sick where Peter's shadow might fall. The apostles are jailed, but an angel opens the doors. Before the council they say, \"We must obey God rather than men.\" Gamaliel advises caution: if this is from God, \"you will not be able to stop them.\" They are flogged and leave rejoicing that they were counted worthy to suffer for His name.",
     v: [
       ["5:4", "You have not lied to men but to God", "Ananias was free to keep his land or its money. His sin was pretending to give it all, lying to the Holy Spirit and to God."],
-      ["5:19", "During the night an angel of the Lord opened the gates of the prison", "The leaders jailed the apostles, but an angel opened the doors at night and sent them back to the temple to keep preaching."],
+      ["5:19", "During the night an angel of the Lord opened the doors of the jail and brought them out", "The leaders jailed the apostles, but an angel opened the doors at night and sent them back to the temple to keep preaching."],
       ["5:29", "We must obey God rather than men", "When human orders go against God's command, believers must obey God first."],
-      ["5:39", "If it is of God, you will not be able to overthrow them", "Gamaliel, a respected teacher, warned the council: if this movement is from God, you cannot stop it, and you may find yourselves fighting God."],
-      ["5:41", "Rejoicing that they had been considered worthy to suffer shame for His name", "After being beaten, the apostles left rejoicing that God counted them worthy to suffer shame for Jesus' name."],
+      ["5:39", "If it is from God, you will not be able to stop them", "Gamaliel, a respected teacher, warned the council: if this movement is from God, you cannot stop it, and you may find yourselves fighting God."],
+      ["5:41", "Rejoicing that they had been counted worthy of suffering disgrace for the Name", "After being beaten, the apostles left rejoicing that God counted them worthy to suffer shame for Jesus' name."],
     ],
     bg: [
       ["Gamaliel, Theudas and Judas", "Gamaliel was a leading Pharisee teacher, honored for generations, and Paul had studied under him (22:3). Josephus also tells of a rebel named Judas the Galilean at the time of the census in AD 6, and of a Theudas. Scholars differ on whether Josephus's Theudas, dated about AD 45, is the same man Gamaliel mentions.", "good", ["bruce", "hemer"]],
@@ -110,12 +110,12 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["JOS.7", "Joshua 7", "Achan's hidden sin"], ["MAT.5", "Matthew 5:10-12", "Blessed are the persecuted"], ["ACT.22", "Acts 22:3", "Paul studied under Gamaliel"]],
   },
   6: {
-    intro: "The Greek-speaking widows are overlooked in the daily food sharing. The apostles say they must devote themselves to prayer and the word, so the church chooses seven men \"full of the Spirit and of wisdom\" to serve, including Stephen and Philip. The word of God keeps spreading, and even many priests believe. Stephen, full of grace and power, does great wonders. Opponents cannot answer his wisdom, so they stir up false witnesses, and the council sees his face \"like the face of an angel.\"",
+    intro: "The Greek-speaking widows are overlooked in the daily food sharing. The apostles say they must devote themselves to prayer and the word, so the church chooses seven men \"full of the Spirit and wisdom\" to serve, including Stephen and Philip. The word of God keeps spreading, and even many priests believe. Stephen, full of grace and power, does great wonders. Opponents cannot answer his wisdom, so they stir up false witnesses, and the council sees his face \"like the face of an angel.\"",
     v: [
-      ["6:3", "Seven men of good reputation, full of the Spirit and of wisdom", "Greek-speaking widows were being overlooked in the daily food (6:1). The apostles asked the church to choose seven trusted men, full of the Spirit and wisdom, to oversee it."],
-      ["6:4", "We will devote ourselves to prayer and to the ministry of the word", "The apostles would keep giving themselves to prayer and teaching the word. Both serving tables and preaching are real ministry."],
-      ["6:7", "The word of God kept on spreading", "Once the problem was fairly solved, the word kept spreading. Even many priests came to faith."],
-      ["6:15", "His face like the face of an angel", "Falsely accused before the council, Stephen's face looked like an angel's, calm and shining with God's presence."],
+      ["6:3", "Seven men confirmed to be full of the Spirit and wisdom", "Greek-speaking widows were being overlooked in the daily food (6:1). The apostles asked the church to choose seven trusted men, full of the Spirit and wisdom, to oversee it."],
+      ["6:4", "Will devote ourselves to prayer and to the ministry of the word", "The apostles would keep giving themselves to prayer and teaching the word. Both serving tables and preaching are real ministry."],
+      ["6:7", "The word of God continued to spread", "Once the problem was fairly solved, the word kept spreading. Even many priests came to faith."],
+      ["6:15", "His face was like the face of an angel", "Falsely accused before the council, Stephen's face looked like an angel's, calm and shining with God's presence."],
     ],
     bg: [
       ["Two languages, one church", "Some Jewish believers had grown up in Israel speaking Aramaic. Others came from faraway cities and spoke Greek. The Greek-speaking widows were being missed. All seven men who were chosen have Greek names (6:5), so the church may have picked helpers from the very group that was being left out.", "good", ["com_acts_6_5"]],
@@ -127,10 +127,10 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
   7: {
     intro: "Stephen answers the council with a sweeping history of Israel: God's call to Abraham, Joseph rejected by his brothers, Moses rejected by his people, the tabernacle and temple. \"The Most High does not dwell in houses made by human hands.\" He charges them with resisting the Holy Spirit as their fathers did and killing the Righteous One. Enraged, they cover their ears. Stephen sees heaven opened and Jesus standing at God's right hand. They stone him outside the city, and he prays, \"Lord, do not hold this sin against them!\" The witnesses lay their coats at the feet of a young man named Saul.",
     v: [
-      ["7:9", "The patriarchs became jealous of Joseph... yet God was with him", "Stephen retells Israel's story. Joseph's brothers rejected him, but God was with him, as God was with Jesus, whom the leaders rejected."],
+      ["7:9", "The patriarchs were jealous of Joseph... God was with him", "Stephen retells Israel's story. Joseph's brothers rejected him, but God was with him, as God was with Jesus, whom the leaders rejected."],
       ["7:48", "The Most High does not dwell in houses made by human hands", "Stephen was accused of speaking against the temple. Quoting Isaiah 66:1-2, he reminds them that God is far greater than any building."],
-      ["7:51", "Always resisting the Holy Spirit", "Stephen ends with a hard charge: like their ancestors who resisted the prophets, they resisted the Spirit and killed the Righteous One."],
-      ["7:56", "I see the heavens opened up and the Son of Man standing at the right hand of God", "Elsewhere Jesus is seated at God's right hand. Here Stephen sees Him standing, as if rising to welcome His first martyr."],
+      ["7:51", "You always resist the Holy Spirit", "Stephen ends with a hard charge: like their ancestors who resisted the prophets, they resisted the Spirit and killed the Righteous One."],
+      ["7:56", "I see heaven open and the Son of Man standing at the right hand of God", "Elsewhere Jesus is seated at God's right hand. Here Stephen sees Him standing, as if rising to welcome His first martyr."],
       ["7:60", "Lord, do not hold this sin against them!", "Like Jesus on the cross (Luke 23:34), Stephen prays for those killing him. A young man named Saul was watching (7:58)."],
     ],
     bg: [
@@ -141,13 +141,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["GEN.12", "Genesis 12:1", "Abraham called"], ["EXO.3", "Exodus 3", "The burning bush"], ["LUK.23", "Luke 23:34, 46", "Jesus' prayers on the cross"], ["ISA.66", "Isaiah 66:1-2", "Heaven is My throne"]],
   },
   8: {
-    intro: "A great persecution scatters the believers, and Saul ravages the church. But those scattered preach everywhere. Philip proclaims Christ in Samaria, and there is much joy in that city. Simon the magician tries to buy the power of the Spirit and is rebuked. An angel sends Philip to a desert road, where an Ethiopian court official is reading Isaiah 53 in his chariot. \"Do you understand what you are reading?\" Philip tells him the good news about Jesus, and the official asks, \"Look! Water! What prevents me from being baptized?\" He goes on his way rejoicing.",
+    intro: "A great persecution scatters the believers, and Saul ravages the church. But those scattered preach everywhere. Philip proclaims Christ in Samaria, and there is much joy in that city. Simon the magician tries to buy the power of the Spirit and is rebuked. An angel sends Philip to a desert road, where an Ethiopian court official is reading Isaiah 53 in his chariot. \"Do you understand what you are reading?\" Philip tells him the good news about Jesus, and the official asks, \"Look, here is water! What is there to prevent me from being baptized?\" He goes on his way rejoicing.",
     v: [
-      ["8:4", "Those who had been scattered went about preaching the word", "Persecution after Stephen's death scattered believers out of Jerusalem (8:1), and everywhere they went they shared the message."],
-      ["8:8", "There was much rejoicing in that city", "Philip preached Christ in Samaria, a region Jews usually avoided. People were healed and freed, and the city was full of joy."],
-      ["8:20", "You thought you could obtain the gift of God with money!", "Simon the magician offered money for the power to give the Spirit. Peter rebukes him sharply: God's gift cannot be bought."],
+      ["8:4", "Those who had been scattered preached the word wherever they went", "Persecution after Stephen's death scattered believers out of Jerusalem (8:1), and everywhere they went they shared the message."],
+      ["8:8", "There was great joy in that city", "Philip preached Christ in Samaria, a region Jews usually avoided. People were healed and freed, and the city was full of joy."],
+      ["8:20", "You thought you could buy the gift of God with money!", "Simon the magician offered money for the power to give the Spirit. Peter rebukes him sharply: God's gift cannot be bought."],
       ["8:30", "Do you understand what you are reading?", "An Ethiopian official was reading Isaiah aloud in his chariot. Philip's simple question opened the door to the gospel."],
-      ["8:35", "Beginning from this Scripture he preached Jesus to him", "The man was reading Isaiah 53:7-8 about a lamb led to slaughter. Philip began right there and told him about Jesus."],
+      ["8:35", "Philip began with this very Scripture and told him the good news about Jesus", "The man was reading Isaiah 53:7-8 about a lamb led to slaughter. Philip began right there and told him about Jesus."],
       ["8:39", "Went on his way rejoicing", "The Ethiopian, a court official to the queen of Ethiopia (8:27), went home rejoicing, carrying the good news toward Africa."],
     ],
     bg: [
@@ -155,16 +155,16 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["A city called Samaria", "Jews and Samaritans had avoided each other for centuries, so Philip's welcome there was something new. Later he met a court official on the desert road to Gaza, reading Isaiah aloud in his chariot. People in the ancient world usually read out loud, which is how Philip knew what he was reading (8:30).", "good", ["cam_act_8"]],
     ],
     w: [["εὐνοῦχος", "eunouchos", "G2135", "eunuch, court official", "A man who could not father children, often trusted with a royal court's household and treasury. The Law kept eunuchs out of the assembly (Deuteronomy 23:1), but Isaiah promised them a place in God's house (Isaiah 56:3-5).", ["bdag", "bockA"]]],
-    refs: [["ISA.53", "Isaiah 53:7-8", "Led like a lamb"], ["JHN.4", "John 4", "Jesus in Samaria"], ["PSA.68", "Psalm 68:31", "Ethiopia will stretch out her hands"]],
+    refs: [["ISA.53", "Isaiah 53:7-8", "Led like a lamb"], ["JHN.4", "John 4", "Jesus in Samaria"], ["PSA.68", "Psalm 68:31", "Cush will stretch out her hands to God"]],
   },
   9: {
-    intro: "Saul, breathing threats, heads to Damascus to arrest believers. A light from heaven flashes around him and a voice asks, \"Saul, Saul, why are you persecuting Me?\" \"I am Jesus whom you are persecuting.\" Blinded, he is led into Damascus and fasts three days. The Lord sends a nervous disciple, Ananias, who lays hands on him: \"Brother Saul.\" Something like scales fall from his eyes, and he is baptized and immediately preaches that Jesus is the Son of God. Barnabas vouches for him in Jerusalem. Peter heals Aeneas and raises Tabitha (Dorcas), a woman known for kindness.",
+    intro: "Saul, breathing threats, heads to Damascus to arrest believers. A light from heaven flashes around him and a voice asks, \"Saul, Saul, why do you persecute Me?\" \"I am Jesus whom you are persecuting.\" Blinded, he is led into Damascus and fasts three days. The Lord sends a nervous disciple, Ananias, who lays hands on him: \"Brother Saul.\" Something like scales fall from his eyes, and he is baptized and immediately preaches that Jesus is the Son of God. Barnabas vouches for him in Jerusalem. Peter heals Aeneas and raises Tabitha (Dorcas), a woman known for kindness.",
     v: [
-      ["9:4", "Saul, Saul, why are you persecuting Me?", "Jesus counts harm to His people as harm to Him."],
-      ["9:15", "He is a chosen instrument of Mine, to bear My name before the Gentiles", "Ananias was afraid of Saul, the persecutor. The Lord says He has chosen Saul to carry His name to Gentiles, kings and Israel."],
+      ["9:4", "Saul, Saul, why do you persecute Me?", "Jesus counts harm to His people as harm to Him."],
+      ["9:15", "This man is My chosen instrument to carry My name before the Gentiles and their kings", "Ananias was afraid of Saul, the persecutor. The Lord says He has chosen Saul to carry His name to Gentiles, kings and Israel."],
       ["9:17", "Brother Saul", "Ananias's first words to the man who came to arrest believers are \"Brother Saul.\" Grace makes an enemy family."],
-      ["9:27", "Barnabas took hold of him and brought him to the apostles", "The disciples in Jerusalem were afraid of Saul. Barnabas, whose name means son of encouragement, stood up for him."],
-      ["9:36", "Abounding with deeds of kindness and charity", "Tabitha, also called Dorcas, was always doing good and helping the poor. The widows showed Peter the clothes she had made (9:39)."],
+      ["9:27", "Barnabas brought him to the apostles", "The disciples in Jerusalem were afraid of Saul. Barnabas, whose name means son of encouragement, stood up for him."],
+      ["9:36", "Who was always occupied with works of kindness and charity", "Tabitha, also called Dorcas, was always doing good and helping the poor. The widows showed Peter the clothes she had made (9:39)."],
     ],
     bg: [
       ["The street called Straight", "Damascus, one of the oldest cities in the world, still has a long main street running east to west through its old city, known today as Straight Street. Ananias found Saul at a house there.", "good", ["bruce", "keenerA"]],
@@ -174,13 +174,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.22", "Acts 22:6-16", "Paul tells his story"], ["ACT.26", "Acts 26:12-18", "And again before Agrippa"], ["GAL.1", "Galatians 1:13-17", "Paul's own account"], ["1TI.1", "1 Timothy 1:12-16", "The worst of sinners shown mercy"]],
   },
   10: {
-    intro: "Cornelius, a Roman centurion in Caesarea who fears God and gives to the poor, sees an angel telling him to send for Peter. In Joppa, Peter sees a vision of a sheet full of animals and hears, \"What God has cleansed, no longer consider unholy.\" Cornelius's men arrive, and Peter goes with them, saying, \"God has shown me that I should not call any man unholy or unclean.\" \"God is not one to show partiality.\" While Peter preaches about Jesus, the Holy Spirit falls on the Gentiles listening, and they are baptized.",
+    intro: "Cornelius, a Roman centurion in Caesarea who fears God and gives to the poor, sees an angel telling him to send for Peter. In Joppa, Peter sees a vision of a sheet full of animals and hears, \"Do not call anything impure that God has made clean.\" Cornelius's men arrive, and Peter goes with them, saying, \"God has shown me that I should not call any man impure or unclean.\" \"God does not show favoritism.\" While Peter preaches about Jesus, the Holy Spirit falls on the Gentiles listening, and they are baptized.",
     v: [
-      ["10:2", "A devout man and one who feared God with all his household", "Cornelius was a Roman centurion who worshiped God, gave generously and prayed often, though he was not Jewish."],
-      ["10:15", "What God has cleansed, no longer consider unholy", "Peter's vision of unclean animals was about more than food. God was about to send him to the home of a Gentile."],
-      ["10:28", "I should not call any man unholy or unclean", "Jews normally did not visit Gentile homes. Peter explains that God has shown him not to call any person unclean."],
-      ["10:34", "God is not one to show partiality", "Peter now understands that God does not play favorites. Anyone from any nation who fears Him is welcome."],
-      ["10:44", "The Holy Spirit fell upon all those who were listening", "While Peter was still speaking, the Holy Spirit came on the Gentile listeners, just as He had on the apostles at Pentecost."],
+      ["10:2", "He and all his household were devout and God-fearing", "Cornelius was a Roman centurion who worshiped God, gave generously and prayed often, though he was not Jewish."],
+      ["10:15", "Do not call anything impure that God has made clean", "Peter's vision of unclean animals was about more than food. God was about to send him to the home of a Gentile."],
+      ["10:28", "I should not call any man impure or unclean", "Jews normally did not visit Gentile homes. Peter explains that God has shown him not to call any person unclean."],
+      ["10:34", "God does not show favoritism", "Peter now understands that God does not play favorites. Anyone from any nation who fears Him is welcome."],
+      ["10:44", "The Holy Spirit fell upon all who heard his message", "While Peter was still speaking, the Holy Spirit came on the Gentile listeners, just as He had on the apostles at Pentecost."],
     ],
     bg: [
       ["Caesarea and Joppa", "Caesarea was the Roman capital of Judea, a showy port city built by Herod the Great, where the governor and his troops lived. Peter was staying in Joppa with a tanner, a trade many Jews avoided because it meant handling dead animals. He was already crossing lines before his vision.", "good", ["bruce", "bockA"]],
@@ -190,13 +190,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.11", "Acts 11:1-18", "Peter explains"], ["MRK.7", "Mark 7:19", "All foods clean"], ["GAL.3", "Galatians 3:28", "All one in Christ"], ["ISA.56", "Isaiah 56:3-8", "Foreigners welcomed"]],
   },
   11: {
-    intro: "Some in Jerusalem criticize Peter for eating with Gentiles. He tells the whole story, ending, \"Who was I that I could stand in God's way?\" They quiet down and glorify God: \"God has granted to the Gentiles also the repentance that leads to life.\" Believers scattered by persecution preach to Greeks in Antioch, and many believe. Barnabas, \"a good man, and full of the Holy Spirit and of faith,\" encourages them and brings Saul to teach. \"The disciples were first called Christians in Antioch.\" They send famine relief to Judea.",
+    intro: "Some in Jerusalem criticize Peter for eating with Gentiles. He tells the whole story, ending, \"Who was I to hinder the work of God?\" They quiet down and glorify God: \"God has granted even the Gentiles repentance unto life.\" Believers scattered by persecution preach to Greeks in Antioch, and many believe. Barnabas, \"a good man, full of the Holy Spirit and faith,\" encourages them and brings Saul to teach. \"The disciples were first called Christians at Antioch.\" They send famine relief to Judea.",
     v: [
-      ["11:17", "Who was I that I could stand in God's way?", "Some in Jerusalem criticized Peter for eating with Gentiles. He tells what happened and asks: who was I to stand in God's way?"],
-      ["11:18", "God has granted to the Gentiles also the repentance that leads to life", "The critics went quiet, then praised God that He had given even the Gentiles repentance that leads to life."],
-      ["11:23", "He rejoiced and began to encourage them all", "Sent to check on the new church at Antioch, Barnabas saw God's grace at work, was glad, and encouraged them to stay true to the Lord."],
-      ["11:26", "The disciples were first called Christians in Antioch", "Barnabas brought Saul to Antioch, and they taught for a year. There the disciples were first called Christians, meaning Christ's people."],
-      ["11:29", "Each of them determined to send a contribution", "When a famine was predicted, the believers at Antioch each gave what they could to help believers in Judea."],
+      ["11:17", "Who was I to hinder the work of God?", "Some in Jerusalem criticized Peter for eating with Gentiles. He tells what happened and asks: who was I to stand in God's way?"],
+      ["11:18", "God has granted even the Gentiles repentance unto life", "The critics went quiet, then praised God that He had given even the Gentiles repentance that leads to life."],
+      ["11:23", "He rejoiced and encouraged them all", "Sent to check on the new church at Antioch, Barnabas saw God's grace at work, was glad, and encouraged them to stay true to the Lord."],
+      ["11:26", "The disciples were first called Christians at Antioch", "Barnabas brought Saul to Antioch, and they taught for a year. There the disciples were first called Christians, meaning Christ's people."],
+      ["11:29", "Each according to his ability", "When a famine was predicted, the believers at Antioch each gave what they could to help believers in Judea."],
     ],
     bg: [
       ["Antioch", "Antioch in Syria was the third largest city of the Roman Empire, after Rome and Alexandria. It was a crossroads of peoples, and it became the base for Paul's missionary journeys.", "strong", ["bruce", "keenerA"]],
@@ -206,13 +206,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.10", "Acts 10", "Cornelius"], ["ACT.4", "Acts 4:36", "Barnabas, son of encouragement"], ["1PE.4", "1 Peter 4:16", "Suffering as a Christian"]],
   },
   12: {
-    intro: "King Herod Agrippa kills James, John's brother, with the sword and arrests Peter during Passover, guarded by sixteen soldiers. The church prays earnestly. The night before his trial, an angel wakes Peter, his chains fall off, and he walks out through gates that open by themselves. He goes to Mary's house, where many are praying; a servant girl named Rhoda is so excited to hear his voice that she forgets to open the door. Later, Herod accepts praise as a god and is struck down. \"But the word of the Lord continued to grow and to be multiplied.\"",
+    intro: "King Herod Agrippa kills James, John's brother, with the sword and arrests Peter during Passover, guarded by sixteen soldiers. The church prays earnestly. The night before his trial, an angel wakes Peter, his chains fall off, and he walks out through gates that open by themselves. He goes to Mary's house, where many are praying; a servant girl named Rhoda is so excited to hear his voice that she forgets to open the door. Later, Herod accepts praise as a god and is struck down. \"But the word of God continued to spread and multiply.\"",
     v: [
-      ["12:5", "Prayer for him was being made fervently by the church to God", "King Herod had killed James and jailed Peter. The church could not break him out, but they prayed earnestly for him."],
+      ["12:5", "The church was fervently praying to God for him", "King Herod had killed James and jailed Peter. The church could not break him out, but they prayed earnestly for him."],
       ["12:6", "Peter was sleeping between two soldiers", "On the night before his trial, chained between two soldiers, Peter was sound asleep. That is peace that comes from God."],
-      ["12:7", "His chains fell off his hands", "An angel woke Peter, his chains fell off, and he walked past the guards and through the iron gate, which opened by itself (12:10)."],
-      ["12:14", "Because of her joy she did not open the gate", "Rhoda the servant girl was so happy to hear Peter's voice that she ran to tell the others and left him knocking at the gate."],
-      ["12:24", "The word of the Lord continued to grow", "Herod died in his pride (12:23), but God's word kept growing and spreading. No king can stop it."],
+      ["12:7", "The chains fell off his wrists", "An angel woke Peter, his chains fell off, and he walked past the guards and through the iron gate, which opened by itself (12:10)."],
+      ["12:14", "She was so overjoyed that she forgot to open the gate", "Rhoda the servant girl was so happy to hear Peter's voice that she ran to tell the others and left him knocking at the gate."],
+      ["12:24", "The word of God continued to spread and multiply", "Herod died in his pride (12:23), but God's word kept growing and spreading. No king can stop it."],
     ],
     bg: [
       ["Herod Agrippa's death", "The Jewish historian Josephus also describes Herod Agrippa I's sudden death in AD 44 at Caesarea, after he wore a shining silver robe and the crowd hailed him as a god.", "strong", ["bruce", "hemer"]],
@@ -221,29 +221,29 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["PSA.34", "Psalm 34:7", "The angel of the LORD encamps around"], ["DAN.6", "Daniel 6", "Rescued from the lions"], ["JAS.5", "James 5:16", "Prayer of the righteous"]],
   },
   13: {
-    intro: "While the Antioch church worships and fasts, the Holy Spirit says, \"Set apart for Me Barnabas and Saul for the work to which I have called them.\" They sail to Cyprus, where a magician opposes them and is struck blind, and the Roman proconsul believes. Saul, now called Paul, preaches in the synagogue at Pisidian Antioch, tracing Israel's history to Jesus, raised from the dead: \"Through Him forgiveness of sins is proclaimed to you.\" When opposition comes, they turn to the Gentiles: \"I have placed You as a light for the Gentiles.\" The Gentiles rejoice, and the disciples are filled with joy and the Holy Spirit.",
+    intro: "While the Antioch church worships and fasts, the Holy Spirit says, \"Set apart for Me Barnabas and Saul for the work to which I have called them.\" They sail to Cyprus, where a magician opposes them and is struck blind, and the Roman proconsul believes. Saul, now called Paul, preaches in the synagogue at Pisidian Antioch, tracing Israel's history to Jesus, raised from the dead: \"Through Jesus the forgiveness of sins is proclaimed to you.\" When opposition comes, they turn to the Gentiles: \"I have made you a light for the Gentiles.\" The Gentiles rejoice, and the disciples are filled with joy and the Holy Spirit.",
     v: [
       ["13:2", "Set apart for Me Barnabas and Saul", "While the church in Antioch worshiped and fasted, the Holy Spirit called Barnabas and Saul. Mission began in a praying church."],
-      ["13:9", "Saul, who was also known as Paul", "From here on Luke uses Paul, his Roman name, as he takes the gospel into the Roman world."],
-      ["13:22", "A man after My heart", "God chose David not for his looks but for his heart (1 Samuel 13:14; 16:7), and from David's line came Jesus (13:23)."],
-      ["13:38", "Through Him forgiveness of sins is proclaimed to you", "Paul's sermon reaches its point: through Jesus, forgiveness is offered, and everyone who believes is set free (13:39)."],
-      ["13:47", "I have placed You as a light for the Gentiles", "Quoting Isaiah 49:6. Israel's calling to be a light to the nations is carried out as the gospel goes to the Gentiles."],
-      ["13:52", "The disciples were continually filled with joy and with the Holy Spirit", "Paul and Barnabas were driven out of town (13:50), yet the new believers were full of joy and the Spirit."],
+      ["13:9", "Then Saul, who was also called Paul", "From here on Luke uses Paul, his Roman name, as he takes the gospel into the Roman world."],
+      ["13:22", "A man after My own heart", "God chose David not for his looks but for his heart (1 Samuel 13:14; 16:7), and from David's line came Jesus (13:23)."],
+      ["13:38", "Through Jesus the forgiveness of sins is proclaimed to you", "Paul's sermon reaches its point: through Jesus, forgiveness is offered, and everyone who believes is set free (13:39)."],
+      ["13:47", "I have made you a light for the Gentiles", "Quoting Isaiah 49:6. Israel's calling to be a light to the nations is carried out as the gospel goes to the Gentiles."],
+      ["13:52", "The disciples were filled with joy and with the Holy Spirit", "Paul and Barnabas were driven out of town (13:50), yet the new believers were full of joy and the Spirit."],
     ],
     bg: [
       ["Sergius Paulus", "An inscription naming a Roman official Lucius Sergius Paullus has been found, and scholars connect his family with Cyprus and Pisidian Antioch. Luke gets the titles of officials right throughout Acts.", "good", ["hemer", "bruce"]],
       ["Cyprus and the road inland", "Barnabas came from Cyprus (4:36), so he began the first journey in a place he knew. From the coast, the travelers climbed into the mountains to Pisidian Antioch, a Roman colony about 3,600 feet up. Paul went first to the synagogue, where Jews and Gentiles who feared God already knew the Scriptures.", "good", ["cam_act_13"]],
     ],
-    refs: [["ISA.49", "Isaiah 49:6", "A light to the nations"], ["PSA.2", "Psalm 2:7", "You are My Son"], ["1SA.13", "1 Samuel 13:14", "A man after God's heart"]],
+    refs: [["ISA.49", "Isaiah 49:6", "A light for the nations"], ["PSA.2", "Psalm 2:7", "You are My Son"], ["1SA.13", "1 Samuel 13:14", "A man after God's heart"]],
   },
   14: {
-    intro: "In Iconium many believe, but opponents plot to stone Paul and Barnabas, so they move on. In Lystra Paul heals a man lame from birth, and the crowd shouts that the gods have come down, calling Barnabas Zeus and Paul Hermes. The apostles tear their clothes: \"We are also men of the same nature as you,\" and point them to the living God who gives rain and harvests. Opponents then stone Paul and drag him out of the city, thinking he is dead, but he gets up and goes back in. They strengthen the churches, saying, \"Through many tribulations we must enter the kingdom of God,\" and return to Antioch to report all God had done.",
+    intro: "In Iconium many believe, but opponents plot to stone Paul and Barnabas, so they move on. In Lystra Paul heals a man lame from birth, and the crowd shouts that the gods have come down, calling Barnabas Zeus and Paul Hermes. The apostles tear their clothes: \"We too are only men, human like you,\" and point them to the living God who gives rain and harvests. Opponents then stone Paul and drag him out of the city, thinking he is dead, but he gets up and goes back in. They strengthen the churches, saying, \"We must endure many hardships to enter the kingdom of God,\" and return to Antioch to report all God had done.",
     v: [
-      ["14:15", "We are also men of the same nature as you", "At Lystra the crowd thought Paul and Barnabas were gods and tried to offer sacrifices. They tore their clothes and said, We are only human like you."],
-      ["14:17", "He did not leave Himself without witness, in that He did good", "To people who did not know the Scriptures, Paul points to rain, harvests and food. God's kindness in creation points to Him."],
-      ["14:19", "They stoned Paul and dragged him out of the city", "Opponents stirred up the same crowd, and they stoned Paul and left him for dead. He got up and went back into the city (14:20)."],
-      ["14:22", "Through many tribulations we must enter the kingdom of God", "Paul did not promise new believers an easy road. He strengthened them by telling them the truth: hardship is part of the way into God's kingdom."],
-      ["14:27", "He had opened a door of faith to the Gentiles", "Back home in Antioch, Paul and Barnabas reported all God had done, and how He had opened a door of faith to the Gentiles."],
+      ["14:15", "We too are only men, human like you", "At Lystra the crowd thought Paul and Barnabas were gods and tried to offer sacrifices. They tore their clothes and said, We are only human like you."],
+      ["14:17", "He has not left Himself without testimony to His goodness", "To people who did not know the Scriptures, Paul points to rain, harvests and food. God's kindness in creation points to Him."],
+      ["14:19", "They stoned Paul and dragged him outside the city", "Opponents stirred up the same crowd, and they stoned Paul and left him for dead. He got up and went back into the city (14:20)."],
+      ["14:22", "We must endure many hardships to enter the kingdom of God", "Paul did not promise new believers an easy road. He strengthened them by telling them the truth: hardship is part of the way into God's kingdom."],
+      ["14:27", "How He had opened the door of faith to the Gentiles", "Back home in Antioch, Paul and Barnabas reported all God had done, and how He had opened a door of faith to the Gentiles."],
     ],
     bg: [
       ["Zeus and Hermes at Lystra", "A local legend, retold by the Roman poet Ovid, said Zeus and Hermes once visited this region in disguise and were turned away by everyone except one old couple. Inscriptions found near Lystra honor Zeus and Hermes together. The crowd did not want to miss the gods a second time.", "strong", ["bruce", "hemer"]],
@@ -252,19 +252,19 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["PSA.19", "Psalm 19:1", "The heavens declare"], ["2TI.3", "2 Timothy 3:10-11", "Paul remembers Lystra"], ["2CO.11", "2 Corinthians 11:25", "Once I was stoned"]],
   },
   15: {
-    intro: "Some teach that Gentile believers must be circumcised and keep the Law of Moses to be saved. The church meets in Jerusalem. Peter says God gave the Spirit to Gentiles as to them, \"cleansing their hearts by faith... we are saved through the grace of the Lord Jesus, in the same way as they also are.\" Paul and Barnabas tell of God's signs among the Gentiles. James quotes the prophets and proposes not to trouble Gentiles who turn to God, asking only a few things to keep fellowship. A letter is sent, and the churches rejoice. Paul and Barnabas disagree about John Mark and part ways; Paul takes Silas.",
+    intro: "Some teach that Gentile believers must be circumcised and keep the Law of Moses to be saved. The church meets in Jerusalem. Peter says God gave the Spirit to Gentiles as to them, \"he cleansed their hearts by faith... it is through the grace of the Lord Jesus that we are saved, just as they are.\" Paul and Barnabas tell of God's signs among the Gentiles. James quotes the prophets and proposes not to trouble Gentiles who turn to God, asking only a few things to keep fellowship. A letter is sent, and the churches rejoice. Paul and Barnabas disagree about John Mark and part ways; Paul takes Silas.",
     v: [
-      ["15:9", "Cleansing their hearts by faith", "At the council in Jerusalem, Peter says God made no difference between Jews and Gentiles. He cleansed their hearts by faith."],
-      ["15:11", "We are saved through the grace of the Lord Jesus", "Peter's conclusion: Jews and Gentiles alike are saved the same way, by the grace of the Lord Jesus."],
-      ["15:19", "We do not trouble those who are turning to God from among the Gentiles", "James concludes that Gentile believers should not be burdened with circumcision or the whole Law of Moses."],
+      ["15:9", "He cleansed their hearts by faith", "At the council in Jerusalem, Peter says God made no difference between Jews and Gentiles. He cleansed their hearts by faith."],
+      ["15:11", "We believe it is through the grace of the Lord Jesus", "Peter's conclusion: Jews and Gentiles alike are saved the same way, by the grace of the Lord Jesus."],
+      ["15:19", "We should not cause trouble for the Gentiles who are turning to God", "James concludes that Gentile believers should not be burdened with circumcision or the whole Law of Moses."],
       ["15:28", "It seemed good to the Holy Spirit and to us", "The leaders' letter says the decision seemed good to the Holy Spirit and to them. They sought God's mind together."],
-      ["15:31", "They rejoiced because of its encouragement", "When the letter was read in Antioch, the Gentile believers rejoiced at its encouraging message."],
+      ["15:31", "They rejoiced at its encouraging message", "When the letter was read in Antioch, the Gentile believers rejoiced at its encouraging message."],
     ],
     bg: [
       ["The Jerusalem council", "About AD 49 the apostles and elders met in Jerusalem to decide whether Gentile believers must be circumcised and keep the Law of Moses. James, the brother of Jesus, led the church there and summed up the decision (15:13-21).", "good", ["marshallA", "bockA"]],
       ["Eating together again", "Jewish believers had been taught all their lives not to eat meat with the blood in it or food offered to idols. Gentile believers had never thought about it. The short list in the letter (15:29) let both sit at one table without hurting each other. Meals mattered, because that's where the church met and shared the Lord's Supper.", "good", ["cam_act_15"]],
     ],
-    w: [["χάρις", "charis", "G5485", "grace, favor", "Kindness given freely, not earned. Peter's conclusion: \"We are saved through the grace of the Lord Jesus, in the same way as they also are\" (15:11).", ["bdag", "bruce"]]],
+    w: [["χάρις", "charis", "G5485", "grace, favor", "Kindness given freely, not earned. Peter's conclusion: \"It is through the grace of the Lord Jesus that we are saved, just as they are\" (15:11).", ["bdag", "bruce"]]],
     refs: [["GAL.2", "Galatians 2", "Paul on the same question"], ["AMO.9", "Amos 9:11-12", "Rebuilding David's tent"], ["EPH.2", "Ephesians 2:8-9", "Saved by grace through faith"]],
   },
   16: {
@@ -275,7 +275,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["16:25", "About midnight Paul and Silas were praying and singing hymns", "Beaten and locked in stocks, Paul and Silas prayed and sang hymns at midnight, and the other prisoners listened."],
       ["16:30", "Sirs, what must I do to be saved?", "After an earthquake opened the prison, the jailer was about to kill himself. Instead he fell trembling before Paul and Silas and asked this."],
       ["16:31", "Believe in the Lord Jesus, and you will be saved", "Paul's answer is simple: believe in the Lord Jesus. The promise reaches the jailer's household too, and Paul shares the word with all of them (16:32)."],
-      ["16:34", "Having believed in God with his whole household", "That same night the jailer washed their wounds, he and his household were baptized, and he set food before them, full of joy that they had come to believe in God."],
+      ["16:34", "He and all his household", "That same night the jailer washed their wounds, he and his household were baptized, and he set food before them, full of joy that they had come to believe in God."],
     ],
     bg: [
       ["Philippi and Lydia", "Philippi was a Roman colony, a little Rome where retired soldiers had been settled, which is why the charge was about Roman customs (16:21). Lydia came from Thyatira, a city known for purple dye, a costly luxury. In 16:10 the story begins to say \"we,\" suggesting the writer, Luke, had joined Paul.", "strong", ["hemer", "bruce"]],
@@ -284,27 +284,27 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["PHP.1", "Philippians 1:3-11", "Paul's later letter to Philippi"], ["PHP.4", "Philippians 4:4", "Rejoice always"], ["ACT.2", "Acts 2:38-39", "For you and your children"], ["PSA.42", "Psalm 42:8", "His song is with me in the night"]],
   },
   17: {
-    intro: "In Thessalonica Paul reasons from the Scriptures that the Christ had to suffer and rise; some believe, and a mob says these men \"have upset the world.\" The Bereans are \"more noble-minded,\" examining the Scriptures daily to see if these things are so. In Athens, troubled by its idols, Paul speaks at the Areopagus about an altar \"To an Unknown God.\" He proclaims the Creator who made the world, who \"is not far from each one of us,\" for \"in Him we live and move and exist,\" and who has fixed a day to judge the world through the Man He raised from the dead. Some sneer, some want to hear more, and some believe.",
+    intro: "In Thessalonica Paul reasons from the Scriptures that the Christ had to suffer and rise; some believe, and a mob says these men \"have turned the world upside down.\" The Bereans are \"more noble-minded,\" examining the Scriptures daily to see if these things are so. In Athens, troubled by its idols, Paul speaks at the Areopagus about an altar \"To an Unknown God.\" He proclaims the Creator who made the world, who \"is not far from each one of us,\" for \"in Him we live and move and have our being,\" and who has fixed a day to judge the world through the Man He raised from the dead. Some sneer, some want to hear more, and some believe.",
     v: [
-      ["17:6", "These men who have upset the world have come here also", "Opponents in Thessalonica complained that these men had turned the world upside down. In truth, the gospel was setting it right."],
-      ["17:11", "Examining the Scriptures daily to see whether these things were so", "The Jews in Berea listened eagerly and checked the Scriptures every day to see if what Paul said was true. That is a good habit."],
+      ["17:6", "These men who have turned the world upside down have now come here", "Opponents in Thessalonica complained that these men had turned the world upside down. In truth, the gospel was setting it right."],
+      ["17:11", "Examined the Scriptures every day to see if these teachings were true", "The Jews in Berea listened eagerly and checked the Scriptures every day to see if what Paul said was true. That is a good habit."],
       ["17:23", "To an Unknown God", "In Athens Paul found an altar to an unknown god. He used it to tell them about the God they did not know, the Maker of all."],
       ["17:27", "He is not far from each one of us", "God made all nations so that people would seek Him and find Him. He is not far from any of us."],
-      ["17:28", "In Him we live and move and exist", "Paul quotes Greek poets the Athenians knew: \"In Him we live and move and exist\" and \"we also are His children.\""],
-      ["17:31", "Having furnished proof to all men by raising Him from the dead", "God has set a day to judge the world through Jesus, and He gave proof to everyone by raising Him from the dead."],
+      ["17:28", "In Him we live and move and have our being", "Paul quotes Greek poets the Athenians knew: \"In Him we live and move and have our being\" and \"we are His offspring.\""],
+      ["17:31", "He has given proof of this to everyone by raising Him from the dead", "God has set a day to judge the world through Jesus, and He gave proof to everyone by raising Him from the dead."],
     ],
     bg: [
-      ["Paul quotes Greek poets", "At the Areopagus, Athens' council hill, Paul quotes the Greek poet Aratus: \"For we also are His children\" (17:28). The line \"in Him we live and move and exist\" is often traced to the poet Epimenides. Paul starts where his listeners are and leads them to Christ.", "strong", ["bruce", "keenerA"]], ["The right word for the city officials", "Luke calls the officials of Thessalonica \"politarchs\" in Greek (17:6). It is a rare word, used mostly in Macedonia. More than sixty old inscriptions with it have been found, and many come from Thessalonica itself. One from a city gate, listing six of these officials, is now in the British Museum. Luke knew what they were called there.", "strong", ["hemer", "bruce"]],
+      ["Paul quotes Greek poets", "At the Areopagus, Athens' council hill, Paul quotes the Greek poet Aratus: \"We are His offspring\" (17:28). The line \"in Him we live and move and have our being\" is often traced to the poet Epimenides. Paul starts where his listeners are and leads them to Christ.", "strong", ["bruce", "keenerA"]], ["The right word for the city officials", "Luke calls the officials of Thessalonica \"politarchs\" in Greek (17:6). It is a rare word, used mostly in Macedonia. More than sixty old inscriptions with it have been found, and many come from Thessalonica itself. One from a city gate, listing six of these officials, is now in the British Museum. Luke knew what they were called there.", "strong", ["hemer", "bruce"]],
       ["City rulers and an old council", "In Thessalonica, Luke calls the officials \"politarchs\" in Greek (17:6), a rare title. Inscriptions naming politarchs have been found there. In Athens, the Areopagus was a respected old council, named for the hill where it used to meet. Paul began with something they knew, one of their own altars (17:23).", "strong", ["web_politarch", "web_areopagus"]],
     ],
-    w: [["ἄγνωστος", "agnōstos", "G57", "unknown", "Paul saw an altar inscribed \"To an unknown god.\" Ancient writers mention such altars around Athens. Paul says, \"What you worship in ignorance, this I proclaim to you\" (17:23).", ["bdag", "marshallA"]]],
-    refs: [["ROM.1", "Romans 1:19-23", "Creation reveals God"], ["1TH.1", "1 Thessalonians 1", "Paul's letter to Thessalonica"], ["ISA.40", "Isaiah 40:18-26", "To whom will you compare God?"], ["PSA.139", "Psalm 139", "God is near"]],
+    w: [["ἄγνωστος", "agnōstos", "G57", "unknown", "Paul saw an altar inscribed \"To an unknown god.\" Ancient writers mention such altars around Athens. Paul says, \"What you worship as something unknown, I now proclaim to you\" (17:23).", ["bdag", "marshallA"]]],
+    refs: [["ROM.1", "Romans 1:19-23", "Creation reveals God"], ["1TH.1", "1 Thessalonians 1", "Paul's letter to Thessalonica"], ["ISA.40", "Isaiah 40:18-26", "To whom will you liken God?"], ["PSA.139", "Psalm 139", "God is near"]],
   },
   18: {
-    intro: "In Corinth Paul stays with Aquila and Priscilla, fellow tentmakers, and works with them. When opposition grows, the Lord speaks to him in a vision: \"Do not be afraid any longer, but go on speaking... for I am with you... for I have many people in this city.\" He stays a year and a half. The proconsul Gallio refuses to judge the case against Paul. Apollos, an eloquent speaker, teaches about Jesus, and Priscilla and Aquila take him aside and explain the way of God more accurately.",
+    intro: "In Corinth Paul stays with Aquila and Priscilla, fellow tentmakers, and works with them. When opposition grows, the Lord speaks to him in a vision: \"Do not be afraid; keep on speaking... for I am with you... because I have many people in this city.\" He stays a year and a half. The proconsul Gallio refuses to judge the case against Paul. Apollos, an eloquent speaker, teaches about Jesus, and Priscilla and Aquila take him aside and explain the way of God more accurately.",
     v: [
-      ["18:3", "Because he was of the same trade, he stayed with them", "In Corinth Paul stayed with Aquila and Priscilla because they were tentmakers like him. He worked with his hands to support himself."],
-      ["18:9", "Do not be afraid any longer, but go on speaking", "In a night vision the Lord told Paul not to be afraid, but to keep speaking and not be silent."],
+      ["18:3", "And he stayed and worked with them", "In Corinth Paul stayed with Aquila and Priscilla because they were tentmakers like him. He worked with his hands to support himself."],
+      ["18:9", "Do not be afraid; keep on speaking", "In a night vision the Lord told Paul not to be afraid, but to keep speaking and not be silent."],
       ["18:10", "I have many people in this city", "God promised Paul protection and said He had many people in Corinth. Paul stayed a year and a half, teaching (18:11)."],
       ["18:26", "They took him aside and explained to him the way of God more accurately", "Apollos was a gifted speaker who knew only John's baptism. Priscilla and Aquila took him aside privately and explained the way of God more fully."],
     ],
@@ -315,11 +315,11 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["1CO.2", "1 Corinthians 2:1-5", "Paul's preaching in Corinth"], ["ROM.16", "Romans 16:3-5", "Prisca and Aquila greeted"], ["1CO.3", "1 Corinthians 3:5-6", "Paul planted, Apollos watered"]],
   },
   19: {
-    intro: "In Ephesus Paul finds disciples who know only John's baptism; they are baptized in Jesus' name and receive the Spirit. He teaches daily for two years in the school of Tyrannus, \"so that all who lived in Asia heard the word of the Lord.\" Extraordinary miracles happen. Those who practiced magic burn their scrolls, worth fifty thousand pieces of silver. A silversmith named Demetrius, whose business making shrines of the goddess Artemis is suffering, starts a riot. The crowd shouts \"Great is Artemis of the Ephesians!\" for two hours in the theater until the town clerk calms them.",
+    intro: "In Ephesus Paul finds disciples who know only John's baptism; they are baptized in Jesus' name and receive the Spirit. He teaches daily for two years in the school of Tyrannus, \"so that everyone who lived in the province of Asia, Jews and Greeks alike, heard the word of the Lord.\" Extraordinary miracles happen. Those who practiced magic burn their scrolls, worth fifty thousand pieces of silver. A silversmith named Demetrius, whose business making shrines of the goddess Artemis is suffering, starts a riot. The crowd shouts \"Great is Artemis of the Ephesians!\" for two hours in the theater until the town clerk calms them.",
     v: [
-      ["19:10", "All who lived in Asia heard the word of the Lord", "Paul taught daily in a lecture hall in Ephesus for two years, and the message spread through the whole province of Asia."],
-      ["19:19", "Many... brought their books together and began burning them", "New believers who had practiced magic burned their scrolls publicly. The books were worth 50,000 pieces of silver, a fortune."],
-      ["19:20", "The word of the Lord was growing mightily and prevailing", "Luke gives another of his short reports: the word of the Lord kept growing and gaining strength."],
+      ["19:10", "Everyone who lived in the province of Asia... heard the word of the Lord", "Paul taught daily in a lecture hall in Ephesus for two years, and the message spread through the whole province of Asia."],
+      ["19:19", "Many... brought their books and burned them", "New believers who had practiced magic burned their scrolls publicly. The books were worth 50,000 pieces of silver, a fortune."],
+      ["19:20", "The word of the Lord powerfully continued to spread and prevail", "Luke gives another of his short reports: the word of the Lord kept growing and gaining strength."],
       ["19:27", "The temple of the great goddess Artemis", "The temple of Artemis in Ephesus was one of the Seven Wonders of the ancient world. Silversmiths who sold her shrines feared for their business."],
       ["19:34", "Great is Artemis of the Ephesians!", "The crowd in the theater shouted the same chant for about two hours, many not even knowing why they had come (19:32)."],
     ],
@@ -330,12 +330,12 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["EPH.1", "Ephesians 1", "Paul's letter to Ephesus"], ["REV.2", "Revelation 2:1-7", "The church at Ephesus later"], ["1CO.16", "1 Corinthians 16:8-9", "A wide door at Ephesus"]],
   },
   20: {
-    intro: "Paul travels through Macedonia and Greece. At Troas he talks until midnight, and a young man named Eutychus falls asleep and tumbles from a third-floor window; Paul embraces him and he is alive. At Miletus Paul says goodbye to the Ephesian elders: he served with humility and tears, taught publicly and from house to house, and now goes to Jerusalem not knowing what awaits him. \"I do not consider my life of any account as dear to myself, so that I may finish my course.\" \"Be on guard for yourselves and for all the flock.\" \"It is more blessed to give than to receive.\" They kneel, pray and weep together.",
+    intro: "Paul travels through Macedonia and Greece. At Troas he talks until midnight, and a young man named Eutychus falls asleep and tumbles from a third-floor window; Paul embraces him and he is alive. At Miletus Paul says goodbye to the Ephesian elders: he served with humility and tears, taught publicly and from house to house, and now goes to Jerusalem not knowing what awaits him. \"I consider my life of no value to me, if only I may finish my course.\" \"Keep watch over yourselves and the entire flock.\" \"It is more blessed to give than to receive.\" They kneel, pray and weep together.",
     v: [
-      ["20:9", "Sinking into a deep sleep... he fell down from the third floor", "Paul talked until midnight, and a young man named Eutychus fell asleep in a window and fell three floors. Paul went down and he was brought back alive."],
-      ["20:24", "So that I may finish my course", "Paul does not count his life precious to himself. He only wants to finish the race and the work Jesus gave him: telling the good news of God's grace."],
-      ["20:28", "Shepherd the church of God which He purchased with His own blood", "Paul tells the Ephesian elders to watch over themselves and the flock. God bought the church with His own blood."],
-      ["20:32", "I commend you to God and to the word of His grace", "Saying goodbye, Paul entrusts them to God and to His word of grace, which can build them up."],
+      ["20:9", "Sinking into a deep sleep... he fell from the third", "Paul talked until midnight, and a young man named Eutychus fell asleep in a window and fell three floors. Paul went down and he was brought back alive."],
+      ["20:24", "If only I may finish my course", "Paul does not count his life precious to himself. He only wants to finish the race and the work Jesus gave him: telling the good news of God's grace."],
+      ["20:28", "Be shepherds of the church of God, which He purchased with His own blood", "Paul tells the Ephesian elders to watch over themselves and the flock. God bought the church with His own blood."],
+      ["20:32", "Now I commit you to God and to the word of His grace", "Saying goodbye, Paul entrusts them to God and to His word of grace, which can build them up."],
       ["20:35", "It is more blessed to give than to receive", "These words of Jesus are not in any of the four Gospels. Paul remembered them and passed them on."],
     ],
     bg: [
@@ -346,12 +346,12 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["2TI.4", "2 Timothy 4:7", "I have finished the course"], ["1PE.5", "1 Peter 5:1-4", "Shepherd the flock"], ["2KI.4", "2 Kings 4:32-37", "Elisha raises a boy"]],
   },
   21: {
-    intro: "On the way to Jerusalem, believers warn Paul not to go. The prophet Agabus binds his own hands and feet with Paul's belt to show what will happen. Paul answers, \"I am ready not only to be bound, but even to die at Jerusalem for the name of the Lord Jesus.\" They say, \"The will of the Lord be done.\" In Jerusalem, James and the elders rejoice at his report. In the temple, some from Asia stir up a crowd, falsely claiming he brought Gentiles inside. The mob drags him out to kill him, and Roman soldiers rescue him. Paul asks to speak to the people.",
+    intro: "On the way to Jerusalem, believers warn Paul not to go. The prophet Agabus binds his own hands and feet with Paul's belt to show what will happen. Paul answers, \"I am ready not only to be bound, but also to die in Jerusalem for the name of the Lord Jesus.\" They say, \"The Lord's will be done.\" In Jerusalem, James and the elders rejoice at his report. In the temple, some from Asia stir up a crowd, falsely claiming he brought Gentiles inside. The mob drags him out to kill him, and Roman soldiers rescue him. Paul asks to speak to the people.",
     v: [
-      ["21:13", "I am ready not only to be bound, but even to die", "Friends wept and begged Paul not to go to Jerusalem. He says he is ready not only to be tied up but to die for Jesus' name."],
-      ["21:14", "The will of the Lord be done!", "When Paul would not be persuaded, his friends stopped and said, The Lord's will be done."],
-      ["21:20", "They began glorifying God", "When Paul reported what God had done among the Gentiles, the Jerusalem leaders praised God."],
-      ["21:30", "All the city was provoked, and the people rushed together", "Some thought Paul had brought a Gentile into the temple. The whole city was stirred up, and a mob dragged him out to kill him."],
+      ["21:13", "I am ready not only to be bound, but also to die", "Friends wept and begged Paul not to go to Jerusalem. He says he is ready not only to be tied up but to die for Jesus' name."],
+      ["21:14", "The Lord's will be done", "When Paul would not be persuaded, his friends stopped and said, The Lord's will be done."],
+      ["21:20", "They glorified God", "When Paul reported what God had done among the Gentiles, the Jerusalem leaders praised God."],
+      ["21:30", "The whole city was stirred up, and the people rushed together", "Some thought Paul had brought a Gentile into the temple. The whole city was stirred up, and a mob dragged him out to kill him."],
     ],
     bg: [
       ["The temple warning", "Stone signs found in Jerusalem warned Gentiles, in Greek, not to go beyond the barrier into the inner courts on pain of death. This explains the crowd's fury.", "strong", ["bruce", "keenerA"]],
@@ -360,13 +360,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["LUK.9", "Luke 9:51", "Jesus set His face to Jerusalem"], ["LUK.22", "Luke 22:42", "Not My will, but Yours"], ["EPH.2", "Ephesians 2:14", "The dividing wall broken down"]],
   },
   22: {
-    intro: "Speaking in Aramaic from the barracks steps, Paul tells the crowd his story: raised a strict Jew, trained under Gamaliel, persecuting the Way, then meeting Jesus on the road to Damascus. Ananias told him, \"You will be a witness for Him to all men.\" When Paul says the Lord sent him to the Gentiles, the crowd erupts. The commander orders him flogged to find out why, but Paul asks, \"Is it lawful for you to scourge a man who is a Roman and uncondemned?\" The soldiers back off in alarm.",
+    intro: "Speaking in Aramaic from the barracks steps, Paul tells the crowd his story: raised a strict Jew, trained under Gamaliel, persecuting the Way, then meeting Jesus on the road to Damascus. Ananias told him, \"You will be His witness to everyone.\" When Paul says the Lord sent him to the Gentiles, the crowd erupts. The commander orders him flogged to find out why, but Paul asks, \"Is it lawful for you to flog a Roman citizen without a trial?\" The soldiers back off in alarm.",
     v: [
-      ["22:3", "Educated under Gamaliel, strictly according to the law of our fathers", "Speaking to the crowd in their own language, Paul tells his story. He was trained in Jerusalem by Gamaliel, a famous teacher, and was zealous for God."],
-      ["22:10", "What shall I do, Lord?", "On the Damascus road, Paul's first question was who the Lord was. His second was this: what shall I do, Lord?"],
-      ["22:15", "You will be a witness for Him to all men", "Ananias tells Paul his calling: to be a witness to all people of what he has seen and heard."],
-      ["22:16", "Get up and be baptized, and wash away your sins, calling on His name", "Ananias tells Saul to be baptized and wash away his sins, calling on the Lord's name. Christians differ on how baptism and forgiveness relate, but all agree the cleansing comes from the Lord."],
-      ["22:25", "Is it lawful for you to scourge a man who is a Roman?", "Romans could not legally flog a Roman citizen who had not been tried. Paul's question stopped the whipping."],
+      ["22:3", "I was educated at the feet of Gamaliel in strict conformity to the law of our fathers", "Speaking to the crowd in their own language, Paul tells his story. He was trained in Jerusalem by Gamaliel, a famous teacher, and was zealous for God."],
+      ["22:10", "What should I do, Lord?", "On the Damascus road, Paul's first question was who the Lord was. His second was this: what shall I do, Lord?"],
+      ["22:15", "You will be His witness to everyone of what you have seen and heard", "Ananias tells Paul his calling: to be a witness to all people of what he has seen and heard."],
+      ["22:16", "Get up, be baptized, and wash your sins away, calling on His name", "Ananias tells Saul to be baptized and wash away his sins, calling on the Lord's name. Christians differ on how baptism and forgiveness relate, but all agree the cleansing comes from the Lord."],
+      ["22:25", "Is it lawful for you to flog a Roman", "Romans could not legally flog a Roman citizen who had not been tried. Paul's question stopped the whipping."],
     ],
     bg: [
       ["A Roman citizen", "Roman law forbade beating a citizen without a trial. Paul was born a citizen, while the commander had paid a large sum for his (22:28). Claiming citizenship falsely was punishable by death, so the claim was taken seriously at once.", "strong", ["bruce", "keenerA"]],
@@ -375,12 +375,12 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.9", "Acts 9:1-19", "The Damascus road"], ["PHP.3", "Philippians 3:4-8", "Paul's past counted as loss"], ["ACT.26", "Acts 26", "Paul tells it again"]],
   },
   23: {
-    intro: "Before the council, Paul notices both Pharisees and Sadducees and says, \"I am on trial for the hope and resurrection of the dead!\" The two groups argue, and the soldiers rescue him again. That night the Lord stands by him: \"Take courage; for as you have solemnly witnessed to My cause at Jerusalem, so you must witness at Rome also.\" Over forty men vow not to eat until they have killed Paul, but his nephew hears of the plot and warns the commander, who sends Paul by night with a large guard to Governor Felix in Caesarea.",
+    intro: "Before the council, Paul notices both Pharisees and Sadducees and says, \"It is because of my hope in the resurrection of the dead that I am on trial.\" The two groups argue, and the soldiers rescue him again. That night the Lord stands by him: \"Take courage! As you have testified about Me in Jerusalem, so also you must testify in Rome.\" Over forty men vow not to eat until they have killed Paul, but his nephew hears of the plot and warns the commander, who sends Paul by night with a large guard to Governor Felix in Caesarea.",
     v: [
-      ["23:1", "I have lived my life with a perfectly good conscience before God", "Before the council Paul says he has lived with a clear conscience before God. The high priest has him struck on the mouth."],
-      ["23:6", "I am on trial for the hope and resurrection of the dead", "The council was split between Pharisees, who believed in resurrection, and Sadducees, who did not. Paul says the real issue is the resurrection."],
-      ["23:11", "Take courage... you must witness at Rome also", "That night the Lord stood beside Paul and told him to take courage. He would testify about Jesus in Rome too."],
-      ["23:16", "The son of Paul's sister heard of their ambush", "More than forty men swore to kill Paul (23:12-13). His nephew overheard the plan and warned the commander."],
+      ["23:1", "I have conducted myself before God in all good conscience to this day", "Before the council Paul says he has lived with a clear conscience before God. The high priest has him struck on the mouth."],
+      ["23:6", "It is because of my hope in the resurrection of the dead that I am on trial", "The council was split between Pharisees, who believed in resurrection, and Sadducees, who did not. Paul says the real issue is the resurrection."],
+      ["23:11", "Take courage... also you must testify in Rome", "That night the Lord stood beside Paul and told him to take courage. He would testify about Jesus in Rome too."],
+      ["23:16", "When the son of Paul's sister heard about the plot", "More than forty men swore to kill Paul (23:12-13). His nephew overheard the plan and warned the commander."],
     ],
     bg: [
       ["The high priest Ananias", "Ananias son of Nedebaeus was high priest from about AD 47 to 59. Josephus describes him as greedy and violent; his servants took the tithes meant for poorer priests. He was killed by Jewish rebels in AD 66.", "good", ["bruce", "keenerA"]],
@@ -389,12 +389,12 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["MAT.10", "Matthew 10:18-20", "Before governors and kings"], ["ACT.27", "Acts 27:23-24", "Another night visit"], ["PSA.27", "Psalm 27:1", "Whom shall I fear?"]],
   },
   24: {
-    intro: "Five days later the high priest Ananias comes with a lawyer, Tertullus, who flatters Felix and accuses Paul of being a troublemaker and \"a ringleader of the sect of the Nazarenes.\" Paul answers calmly that he worships the God of his fathers, believes the Law and the Prophets, and has hope of the resurrection. Felix, who knows about the Way, delays the case. Later Felix and his wife Drusilla hear Paul speak about faith in Christ, righteousness, self-control and the judgment to come. Felix becomes frightened and says, \"Go away for the present, and when I find time I will summon you.\" He keeps Paul in custody for two years, hoping for a bribe.",
+    intro: "Five days later the high priest Ananias comes with a lawyer, Tertullus, who flatters Felix and accuses Paul of being a troublemaker and \"a ringleader of the sect of the Nazarenes.\" Paul answers calmly that he worships the God of his fathers, believes the Law and the Prophets, and has hope of the resurrection. Felix, who knows about the Way, delays the case. Later Felix and his wife Drusilla hear Paul speak about faith in Christ, righteousness, self-control and the judgment to come. Felix becomes frightened and says, \"You may go for now. When I find the time, I will call for you.\" He keeps Paul in custody for two years, hoping for a bribe.",
     v: [
-      ["24:14", "According to the Way which they call a sect I do serve the God of our fathers", "Opponents called the believers a sect. Paul says he follows the Way and still worships the God of his ancestors, believing the Law and the Prophets."],
-      ["24:15", "There shall certainly be a resurrection of both the righteous and the wicked", "Paul shares the hope many Jews held: God will raise both the righteous and the wicked."],
-      ["24:16", "I also do my best to maintain always a blameless conscience", "Because judgment is coming, Paul works hard to keep a clear conscience before God and people."],
-      ["24:25", "Go away for the present, and when I find time I will summon you", "When Paul spoke of right living, self-control and judgment, Governor Felix grew afraid and sent him away for a more convenient time."],
+      ["24:14", "According to the Way, which they call a sect", "Opponents called the believers a sect. Paul says he follows the Way and still worships the God of his ancestors, believing the Law and the Prophets."],
+      ["24:15", "There will be a resurrection of both the righteous and the wicked", "Paul shares the hope many Jews held: God will raise both the righteous and the wicked."],
+      ["24:16", "I strive always to maintain a clear conscience", "Because judgment is coming, Paul works hard to keep a clear conscience before God and people."],
+      ["24:25", "You may go for now. When I find the time, I will call for you", "When Paul spoke of right living, self-control and judgment, Governor Felix grew afraid and sent him away for a more convenient time."],
     ],
     bg: [
       ["Felix and Drusilla", "Antonius Felix governed Judea from about AD 52 to 59. The Roman historian Tacitus wrote that he \"exercised the power of a king with the mind of a slave.\" His wife Drusilla was a daughter of Herod Agrippa I (12:1-23).", "strong", ["bruce", "hemer"]],
@@ -404,12 +404,12 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["DAN.12", "Daniel 12:2", "Resurrection of both"], ["2CO.6", "2 Corinthians 6:2", "Now is the day of salvation"], ["JHN.5", "John 5:28-29", "All in the tombs will hear"]],
   },
   25: {
-    intro: "A new governor, Festus, arrives. The Jerusalem leaders again press charges, hoping to ambush Paul on the way. When Festus asks if Paul will be tried in Jerusalem, Paul answers, \"I appeal to Caesar.\" \"To Caesar you shall go.\" King Agrippa II and Bernice visit, and Festus explains he has nothing definite to write to the emperor, only a dispute about \"a dead man, Jesus, whom Paul asserted to be alive.\" With great pomp, Paul is brought before them.",
+    intro: "A new governor, Festus, arrives. The Jerusalem leaders again press charges, hoping to ambush Paul on the way. When Festus asks if Paul will be tried in Jerusalem, Paul answers, \"I appeal to Caesar.\" \"To Caesar you will go!\" King Agrippa II and Bernice visit, and Festus explains he has nothing definite to write to the emperor, only a dispute about \"a certain Jesus who had died, but whom Paul affirmed to be alive.\" With great pomp, Paul is brought before them.",
     v: [
       ["25:8", "I have committed no offense", "Paul answers the charges plainly: he has done nothing wrong against the Jewish law, the temple or Caesar."],
       ["25:11", "I appeal to Caesar", "Every Roman citizen could appeal to the emperor. Paul's appeal sent him to Rome, as the Lord had promised (23:11)."],
-      ["25:19", "A dead man, Jesus, whom Paul asserted to be alive", "Festus summed up the case to King Agrippa: it was about a dead man named Jesus, whom Paul said was alive."],
-      ["25:23", "Amid great pomp", "Agrippa and Bernice entered with great show, with officers and city leaders. Paul stood before them in chains."],
+      ["25:19", "A certain Jesus who had died, but whom Paul affirmed to be alive", "Festus summed up the case to King Agrippa: it was about a dead man named Jesus, whom Paul said was alive."],
+      ["25:23", "Great pomp", "Agrippa and Bernice entered with great show, with officers and city leaders. Paul stood before them in chains."],
     ],
     bg: [
       ["\"I appeal to Caesar\"", "A Roman citizen could ask to be tried before the emperor himself, at this time Nero. Paul's appeal took his case out of Jerusalem's hands and carried him to Rome, as Jesus had promised (23:11).", "strong", ["bruce", "keenerA"]],
@@ -418,31 +418,31 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.23", "Acts 23:11", "You must witness at Rome"], ["ACT.9", "Acts 9:15", "Before kings"], ["MAT.10", "Matthew 10:18", "Before governors and kings"]],
   },
   26: {
-    intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes so that they may turn from darkness to light and from the dominion of Satan to God.\" \"I did not prove disobedient to the heavenly vision.\" Festus shouts, \"Paul, you are out of your mind!\" Paul replies that these things had \"not been done in a corner.\" Agrippa says, \"In a short time you will persuade me to become a Christian.\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
+    intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes, so that they may turn from darkness to light and from the power of Satan to God.\" \"I was not disobedient to the heavenly vision.\" Festus shouts, \"You are insane, Paul!\" Paul replies that these things had \"not done in a corner.\" Agrippa says, \"In such a short time to become a Christian?\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
     v: [
       ["26:18", "To open their eyes so that they may turn from darkness to light", "Jesus' charge to Paul: open eyes, bring people from darkness to light and from Satan's power to God, so they receive forgiveness."],
-      ["26:19", "I did not prove disobedient to the heavenly vision", "Paul tells a king that since the Damascus road he has simply obeyed what Jesus told him to do."],
-      ["26:22", "Stating nothing but what the Prophets and Moses said was going to take place", "Paul insists he teaches nothing new: Moses and the prophets foretold a Messiah who would suffer and rise (26:23)."],
-      ["26:26", "This has not been done in a corner", "Jesus' death and resurrection happened in public, in Jerusalem, and could be checked. The king knew about them."],
-      ["26:28", "In a short time you will persuade me to become a Christian", "Agrippa brushes Paul off, perhaps half-joking, perhaps half-moved. \"Christian\" was still a new name (Acts 11:26)."],
+      ["26:19", "I was not disobedient to the heavenly vision", "Paul tells a king that since the Damascus road he has simply obeyed what Jesus told him to do."],
+      ["26:22", "I am saying nothing beyond what the prophets and Moses said would happen", "Paul insists he teaches nothing new: Moses and the prophets foretold a Messiah who would suffer and rise (26:23)."],
+      ["26:26", "It was not done in a corner", "Jesus' death and resurrection happened in public, in Jerusalem, and could be checked. The king knew about them."],
+      ["26:28", "In such a short time to become a Christian?", "Agrippa brushes Paul off, perhaps half-joking, perhaps half-moved. \"Christian\" was still a new name (Acts 11:26)."],
       ["26:29", "Except for these chains", "Paul, standing in chains, wishes everyone listening could have what he has, everything except the chains."],
     ],
     bg: [
       ["King Agrippa and Bernice", "Herod Agrippa II, great-grandson of Herod the Great, ruled lands north and east of Galilee and had the right to appoint the high priest. Bernice was his sister. As a Jewish king he knew the Scriptures, so Paul speaks to him about the prophets (26:27).", "good", ["bruce", "bockA"]],
       ["The last of the Herods", "This was the last of Herod's family to rule. His great-grandfather tried to kill the baby Jesus, his great-uncle killed John the Baptist, and his father killed James (Matthew 2; 14; Acts 12). A few years later, Agrippa begged the people of Jerusalem not to go to war with Rome. They didn't listen.", "strong", ["cam_act_25", "war_2_16_4"]],
     ],
-    w: [["κέντρον", "kentron", "G2759", "goad", "A pointed stick used to drive oxen. \"Kicking against the goads\" was a Greek saying for useless resistance. Saul had been fighting against God, and it only hurt him.", ["bdag", "keenerA"]]],
+    w: [["κέντρον", "kentron", "G2759", "goad", "A pointed stick used to drive oxen. \"Kick against the goads\" was a Greek saying for useless resistance. Saul had been fighting against God, and it only hurt him.", ["bdag", "keenerA"]]],
     refs: [["ACT.9", "Acts 9", "Paul's conversion"], ["ISA.42", "Isaiah 42:6-7", "To open blind eyes"], ["COL.1", "Colossians 1:13", "Rescued from darkness"]],
   },
   27: {
-    intro: "Paul sails for Rome as a prisoner with a centurion named Julius. Paul warns that sailing late in the season will be dangerous, but they set out anyway. A violent northeaster called Euraquilo seizes the ship, and for many days they see neither sun nor stars. They throw cargo overboard and lose hope. An angel stands by Paul: \"Do not be afraid, Paul; you must stand before Caesar.\" Paul encourages all 276 people on board: \"Keep up your courage, men, for I believe God.\" He urges them to eat, gives thanks for bread, and everyone eats. The ship runs aground and breaks apart, but all reach land safely.",
+    intro: "Paul sails for Rome as a prisoner with a centurion named Julius. Paul warns that sailing late in the season will be dangerous, but they set out anyway. A violent northeaster called Euraquilo seizes the ship, and for many days they see neither sun nor stars. They throw cargo overboard and lose hope. An angel stands by Paul: \"Do not be afraid, Paul; you must stand before Caesar.\" Paul encourages all 276 people on board: \"Take courage, men, for I believe God.\" He urges them to eat, gives thanks for bread, and everyone eats. The ship runs aground and breaks apart, but all reach land safely.",
     v: [
-      ["27:10", "I perceive that the voyage will certainly be with damage and great loss", "Paul, a prisoner, warned the experts not to sail so late in the year. They did not listen."],
-      ["27:20", "All hope of our being saved was gradually abandoned", "For many days no sun or stars were visible, and sailors could not steer. Everyone gave up hope."],
+      ["27:10", "I can see that our voyage will be filled with disaster and great loss", "Paul, a prisoner, warned the experts not to sail so late in the year. They did not listen."],
+      ["27:20", "We abandoned all hope of being saved", "For many days no sun or stars were visible, and sailors could not steer. Everyone gave up hope."],
       ["27:23", "An angel of the God to whom I belong and whom I serve", "In the worst storm, God sent word to Paul that he would stand before Caesar and that everyone on board would live."],
-      ["27:25", "Keep up your courage, men, for I believe God", "Paul's courage came from trust: \"I believe God that it will turn out exactly as I have been told.\""],
-      ["27:35", "He took bread and gave thanks to God in the presence of all", "In front of 276 frightened people (27:37), Paul gave thanks to God and ate, and everyone took courage."],
-      ["27:44", "They all were brought safely to land", "Some swam, others floated on planks, but every person reached shore, just as God had promised."],
+      ["27:25", "Take courage, men, for I believe God", "Paul's courage came from trust: \"I believe God that it will happen just as He told me.\""],
+      ["27:35", "Paul took bread and gave thanks to God in front of them all", "In front of 276 frightened people (27:37), Paul gave thanks to God and ate, and everyone took courage."],
+      ["27:44", "In this way everyone was brought safely to land", "Some swam, others floated on planks, but every person reached shore, just as God had promised."],
     ],
     bg: [
       ["Luke the sailor's eye", "Luke's account of the voyage is so detailed about winds, ports and seamanship that a Scottish yachtsman, James Smith, who sailed those waters in the 1800s, concluded it was written by an eyewitness.", "good", ["hemer", "bruce"]],
@@ -451,21 +451,21 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["JON.1", "Jonah 1", "Another storm at sea"], ["PSA.107", "Psalm 107:23-30", "He calmed the storm"], ["MRK.4", "Mark 4:35-41", "Jesus calms the storm"]],
   },
   28: {
-    intro: "Shipwrecked on Malta, the islanders show unusual kindness and build a fire. A viper fastens on Paul's hand; he shakes it off and suffers no harm. Paul heals the father of Publius, the island's leading man, and many others. Three months later they sail on, and believers come out to meet Paul on the road; he thanks God and takes courage. In Rome he lives two years in his own rented quarters under guard, welcoming everyone who comes, \"preaching the kingdom of God and teaching concerning the Lord Jesus Christ with all openness, unhindered.\"",
+    intro: "Shipwrecked on Malta, the islanders show unusual kindness and build a fire. A viper fastens on Paul's hand; he shakes it off and suffers no harm. Paul heals the father of Publius, the island's leading man, and many others. Three months later they sail on, and believers come out to meet Paul on the road; he thanks God and takes courage. In Rome he lives two years in his own rented quarters under guard, welcoming everyone who comes, \"proclaimed the kingdom of God and taught about the Lord Jesus Christ.\"",
     v: [
-      ["28:2", "The natives showed us extraordinary kindness", "After the shipwreck on Malta, the islanders built a fire and welcomed the soaked, cold travelers with unusual kindness."],
-      ["28:5", "He shook the creature off into the fire and suffered no harm", "A viper bit Paul's hand. The islanders waited for him to swell up and die, but he shook it into the fire unharmed."],
-      ["28:15", "When Paul saw them, he thanked God and took courage", "Believers from Rome walked out many miles to meet Paul on the road. Seeing them, he thanked God and took courage."],
-      ["28:28", "This salvation of God has been sent to the Gentiles; they will also listen", "Quoting Isaiah 6:9-10 about those who will not listen, Paul says the message of salvation has gone to the Gentiles, and they will listen."],
-      ["28:31", "Preaching the kingdom of God... with all openness, unhindered", "Acts ends with Paul under guard in Rome, yet preaching about God's kingdom and the Lord Jesus boldly and without hindrance."],
+      ["28:2", "The islanders showed us extraordinary kindness", "After the shipwreck on Malta, the islanders built a fire and welcomed the soaked, cold travelers with unusual kindness."],
+      ["28:5", "Paul shook the creature off into the fire and suffered no ill effects", "A viper bit Paul's hand. The islanders waited for him to swell up and die, but he shook it into the fire unharmed."],
+      ["28:15", "When Paul saw them, he was encouraged and gave thanks to God", "Believers from Rome walked out many miles to meet Paul on the road. Seeing them, he thanked God and took courage."],
+      ["28:28", "That God's salvation has been sent to the Gentiles, and they will listen!", "Quoting Isaiah 6:9-10 about those who will not listen, Paul says the message of salvation has gone to the Gentiles, and they will listen."],
+      ["28:31", "Proclaimed the kingdom of God... with boldness and freedom", "Acts ends with Paul under guard in Rome, yet preaching about God's kingdom and the Lord Jesus boldly and without hindrance."],
     ],
     why: "Acts ends with Paul still waiting for trial in Rome, and readers have long wondered why.",
     views: [
       ["Written before the trial", "Some think Luke wrote Acts around AD 62, before Paul's case was decided, which is why he does not report the outcome.", ["bruce", "hemer"]],
-      ["Ending on purpose", "Others think Luke wrote later but chose to end on the note of the gospel preached \"unhindered\" in the empire's capital, fulfilling Acts 1:8.", ["keenerA", "bockA"]],
+      ["Ending on purpose", "Others think Luke wrote later but chose to end on the note of the gospel preached \"boldly and freely\" in the empire's capital, fulfilling Acts 1:8.", ["keenerA", "bockA"]],
     ],
     common: "Either way, the book's goal is reached: the good news has gone from Jerusalem to Rome, and the story continues with every believer.",
-    bg: [["The road to Rome", "From the port of Puteoli, Paul walked north on the Appian Way, Rome's great paved road. Believers came out to meet him at the Market of Appius and Three Inns, about 40 and 30 miles from Rome (28:15). He then lived two years under guard in his own rented house, preaching freely.", "strong", ["hemer", "bruce"]], ["The leading man of the island", "Luke calls Publius \"the leading man of the island\" (28:7). A Greek inscription found on Malta gives another Roman, Prudens, the same kind of title: \"first of the Maltese.\" It seems to have been a real title there, and Luke got it right.", "strong", ["hemer", "bruce"]]],
+    bg: [["The road to Rome", "From the port of Puteoli, Paul walked north on the Appian Way, Rome's great paved road. Believers came out to meet him at the Market of Appius and Three Inns, about 40 and 30 miles from Rome (28:15). He then lived two years under guard in his own rented house, preaching freely.", "strong", ["hemer", "bruce"]], ["The leading man of the island", "Luke calls Publius \"the chief official of the island\" (28:7). A Greek inscription found on Malta gives another Roman, Prudens, the same kind of title: \"first of the Maltese.\" It seems to have been a real title there, and Luke got it right.", "strong", ["hemer", "bruce"]]],
     refs: [["ACT.1", "Acts 1:8", "To the remotest part of the earth"], ["MRK.16", "Mark 16:18", "Serpents will not harm them"], ["PHP.1", "Philippians 1:12-14", "Paul's chains advanced the gospel"], ["2TI.4", "2 Timothy 4:6-8", "Paul's last letter"]],
   },
 });

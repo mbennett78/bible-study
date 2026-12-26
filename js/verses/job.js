@@ -234,7 +234,7 @@ export default {
   ],
   21: [
     { v: [1, 34], head: "But that isn't what happens",
-      text: "Job says, \"Look around.\" Some bad people live a long time, have big families and die in peace. It isn't as simple as his friends say.",
+      text: "Job tells them to look around. Some bad people live a long time, have big families and die in peace. It isn't as simple as his friends say.",
       old: [
         ["gill", "\"comfort and joy enlarge the heart, trouble contracts and straitens it\""],
         ["wesley", "\"I am pouring forth my complaints to God\""],

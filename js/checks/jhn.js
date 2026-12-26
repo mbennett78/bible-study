@@ -148,7 +148,7 @@ export default {
     "jhn14a", "jhn14b",
     ["How does this chapter begin?", "Do not let your heart be troubled", "In the beginning was the Word", "A certain man had two sons", "Now it was winter", "1"],
     ["What are there many of in the Father's house?", "Dwelling places", "Servants", "Gates", "Treasures", "2"],
-    ["Which disciple asked, \"How do we know the way?\"", "Thomas", "Philip", "Peter", "Matthew", "5"],
+    ["Which disciple asked, \"How can we know the way?\"", "Thomas", "Philip", "Peter", "Matthew", "5"],
     ["Which disciple asked Jesus to show them the Father?", "Philip", "Thomas", "Judas", "Andrew", "8"],
     ["How did Jesus say people show they love Him?", "They keep His commandments", "They stay in Jerusalem", "They speak many languages", "They wear white robes", "15"],
     ["What did Jesus leave with His disciples?", "His peace", "His sandals", "A scroll", "A bag of money", "27"],

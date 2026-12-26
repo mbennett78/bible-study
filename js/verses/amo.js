@@ -46,10 +46,10 @@ export default {
     { v: [1, 5], head: "More for me",
       text: "Rich women in Samaria are hard on the poor and keep asking for more. The people love their religious meetings, but not God.",
       old: [],
-      today: [{ who: "Bob Utley", say: "It was as if they were saying, \"More and more for me.\"", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
+      today: [{ who: "Bob Utley", say: "It was as if they were saying, \"Bring us more to drink.\"", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [6, 13], head: "Yet you did not come back",
-      text: "God sent hard times to get their attention, and five times He says, \"Yet have ye not returned unto me.\" Then He says, \"Prepare to meet thy God.\"",
+      text: "God sent hard times to get their attention, and five times He says, \"Yet you did not return to Me.\" Then He says, \"Prepare to meet your God.\"",
       old: [
         ["moody", "\"We need preparation to meet him.\""],
         ["wesley", "\"Let us humble ourselves before this God, and give all diligence to make him our God\""],
@@ -59,14 +59,14 @@ export default {
   ],
   5: [
     { v: [1, 17], head: "Seek Me and live",
-      text: "\"Seek the LORD, and ye shall live.\" He made the stars. He wants honest courts and food for people who are poor.",
+      text: "\"Seek the LORD and live.\" He made the stars. He wants honest courts and food for people who are poor.",
       old: [
         ["wesley", "\"let your heart be toward good things, and good men\""],
       ],
       today: [{ who: "Bob Utley", say: "God's people should be like God in the way they act.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }, { who: "Paul T. Butler", say: "Looking for God and looking for what's good go together. Loving God means loving what's good.", url: "https://www.abiblecommentary.com/commentaryonbookofamos.htm" }],
     },
     { v: [18, 27], head: "Let justice roll",
-      text: "God is tired of their songs and parties, because they aren't fair to people. \"Let judgment run down as waters, and righteousness as a mighty stream.\" Martin Luther King Jr. quoted this verse.",
+      text: "God is tired of their songs and parties, because they aren't fair to people. \"Let justice roll on like a river, and righteousness like an ever-flowing stream.\" Martin Luther King Jr. quoted this verse.",
       old: [
         ["gill", "they had their offerings, but \"not in the faith of the great sacrifice, Christ\""],
       ],
