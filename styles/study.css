@@ -273,6 +273,55 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 .ws-more > summary { padding: 8px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
 .ws-credit { margin-top: 8px; }
 
+/* Sunday sermons: one plain row for each church, with a small icon in the look's own colors. */
+.ch-list, .ch-removes { margin: 14px 0; padding: 0; list-style: none; }
+.ch-list { display: grid; gap: 10px; }
+.ch-list li { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ch-watch {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 10px 4px 10px 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+.ch-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--tone);
+  color: #fff;
+}
+.ch-icon svg { width: 28px; height: 28px; }
+.ch-words { flex: 1; min-width: 0; }
+.ch-words strong { display: block; line-height: 1.3; }
+.ch-words small { color: var(--muted); font-size: .9rem; }
+.ch-go { flex: none; color: var(--accent); font: 600 .95rem var(--sans); }
+@media (max-width: 599.98px) {
+  .ch-watch { flex-wrap: wrap; row-gap: 0; }
+  .ch-go { flex-basis: 100%; padding-left: 60px; }
+}
+.ch-pick {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+.ch-empty { padding: 14px; border-radius: 14px; background: var(--accent-soft); }
+.ch-edit { margin-top: 14px; border-top: 1px solid var(--line); }
+.ch-edit summary { min-height: 48px; padding: 12px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.ch-edit summary small { color: var(--muted); font-weight: 500; }
+.ch-removes li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+
 /* Setting the stage: book introductions */
 .book-intro {
   background: var(--surface);

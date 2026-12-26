@@ -165,6 +165,12 @@ export function fakeSupabase(people, family = {}) {
       return json(200, backups[id] ? backups[id] : null);
     }
     if (url.pathname === "/rest/v1/family_settings") return json(200, null);
+    if (url.pathname === "/rest/v1/family_churches") {
+      if (family.noChurches)
+        return json(404, { code: "PGRST205", message: "Could not find the table in the schema cache" });
+      if (m === "POST") family.churches = body.list;
+      return json(200, family.churches ? { list: family.churches } : null);
+    }
     if (url.pathname === "/rest/v1/duel_players") {
       const id = bearer(req);
       if (m === "POST") {

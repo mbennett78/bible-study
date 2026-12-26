@@ -48,6 +48,7 @@ every table.
 | Table | Who can read | Who can write |
 | --- | --- | --- |
 | `family_settings` (one row) | Only the organizer; members see just the version names, through `family_text()` | Only the organizer (`app_metadata.role = "organizer"`, row `id = 1` only) |
+| `family_churches` (one row) | Anyone signed in to the family | Only the organizer |
 | `user_backups` | Only the owner (`user_id = auth.uid()`) | Only the owner |
 | `ai_usage` | Only the owner's own rows | Nobody directly; only through the two functions below |
 

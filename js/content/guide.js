@@ -30,6 +30,7 @@ export const GUIDE = [
     "Want bigger or smaller words? Tap A+ or A− above the Bible text. On wide screens the words also grow a little to fill the page.",
     "Want more room to read? There are two pull-out tabs on the right edge of the page: Reference & Resources, with the study helps for the chapter, and under it My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab, or drag it, to pull its panel out, and again to put it away.",
     "Where is the deeper research? The history and archaeology are in 🏛️ Background. Below the Bible text are 📖 Verse by verse (a plain explanation of the key verses, drawn from the commentaries listed under Sources), ✍️ Key words (word studies in the Hebrew or Greek), 🎓 Scholars and views (where careful scholars read a passage differently, each view named and explained fairly), and א Strong's concordance (every original word in the chapter). 📚 Sources lists the books behind all of it, with links.",
+    "Want to watch church from home? Tap Sermons on the main bar and pick a church. Tap ☆ to keep yours at the top.",
     "Tap 🔍 at the top of any screen to find a verse by what it's about or the words you remember.",
     "Tap Read aloud to hear the chapter. The part being read is highlighted. Tap More beside it for the volume, speed, a sleep timer, Repeat, and Read to me (keeps reading chapter after chapter).",
     "Tap a verse number for more: highlight it, add it to your notes, Compare versions to see it in every version your family has, or Share it as words or a verse picture.",

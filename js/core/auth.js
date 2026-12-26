@@ -512,11 +512,9 @@ export async function helperStatus() {
   return r && r.status ? r.status : null;
 }
 
-// Family duels in Bible Spin (tables duel_players and duels). Only people who choose to play
-// are listed, with just their first name; a duel's two players are the only ones who can see
-// it, and each can only fill in their own score. Every call answers { error } instead of
-// throwing: "setup" when the tables aren't in Supabase yet, "offline", "signin" or "busy".
-async function duelCall(fn) {
+// Runs one request to a family table as the signed-in person. It answers { data, uid }, or { error }
+// instead of throwing: "setup" when the table isn't in Supabase yet, "offline", "signin" or "busy".
+async function tableCall(fn) {
   if (!authEnabled) return { error: "signin" };
   try {
     const c = await sb();
@@ -538,21 +536,36 @@ async function duelCall(fn) {
   }
 }
 
+// The family's churches for Sunday sermons (table family_churches): { list } or { error }.
+export async function churchList() {
+  const { data, error } = await tableCall((c) =>
+    c.from("family_churches").select("list").eq("id", 1).maybeSingle(),
+  );
+  return error ? { error } : { list: Array.isArray(data?.list) ? data.list : [] };
+}
+
+// Saves that list. The database accepts this only from the organizer.
+export const saveChurchList = (list) =>
+  tableCall((c) => c.from("family_churches").upsert({ id: 1, list, updated_at: new Date().toISOString() }));
+
+// Family duels in Bible Spin (tables duel_players and duels). Only people who choose to play
+// are listed, with just their first name; a duel's two players are the only ones who can see
+// it, and each can only fill in their own score.
 export const duels = {
   // Everyone who has joined (their first names), plus whether I have.
-  players: () => duelCall((c) => c.from("duel_players").select("user_id, name").order("name")),
+  players: () => tableCall((c) => c.from("duel_players").select("user_id, name").order("name")),
   join: (name) =>
-    duelCall((c, uid) =>
+    tableCall((c, uid) =>
       c
         .from("duel_players")
         .upsert({ user_id: uid, name: String(name).slice(0, 40), updated_at: new Date().toISOString() }),
     ),
-  leave: () => duelCall((c, uid) => c.from("duel_players").delete().eq("user_id", uid)),
+  leave: () => tableCall((c, uid) => c.from("duel_players").delete().eq("user_id", uid)),
   // My duels (the database only returns the ones I'm in), newest first.
   list: () =>
-    duelCall((c) => c.from("duels").select("*").order("created_at", { ascending: false }).limit(30)),
+    tableCall((c) => c.from("duels").select("*").order("created_at", { ascending: false }).limit(30)),
   create: (row) =>
-    duelCall((c, uid) =>
+    tableCall((c, uid) =>
       c
         .from("duels")
         .insert({ ...row, from_id: uid })
@@ -561,7 +574,7 @@ export const duels = {
     ),
   // My own score only: the database refuses a change to the other player's.
   score: (duel, uid, score, marks) =>
-    duelCall((c) =>
+    tableCall((c) =>
       c
         .from("duels")
         .update(
@@ -579,5 +592,5 @@ export const duels = {
         )
         .eq("id", duel.id),
     ),
-  remove: (id) => duelCall((c) => c.from("duels").delete().eq("id", id)),
+  remove: (id) => tableCall((c) => c.from("duels").delete().eq("id", id)),
 };
