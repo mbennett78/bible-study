@@ -6,6 +6,7 @@ const sources = {
   green2P: "Gene L. Green, Jude and 2 Peter, Baker Exegetical Commentary on the New Testament (Baker Academic, 2008).",
   schreinerP: "Thomas R. Schreiner, 1, 2 Peter, Jude, New American Commentary 37 (Broadman and Holman, 2003).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_jud_1: { text: "Cambridge Bible for Schools and Colleges on Jude 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/jude/1.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["bauckham", "schreinerP"] }, {
@@ -20,7 +21,10 @@ export default makeBook({ lang: "Greek", sources, use: ["bauckham", "schreinerP"
       ["1:22", "Have mercy on some, who are doubting", "Be gentle and merciful with those who are wavering. Some need to be pulled from danger like people from a fire (1:23)."],
       ["1:24", "Now to Him who is able to keep you from stumbling", "He keeps us. Jude's closing blessing (verses 24-25) is often sung or spoken at the end of worship. It reminds anxious believers that God Himself keeps them."],
     ],
-    bg: [["Jude, brother of James", "Jude (Judas in Greek) is most likely another half-brother of Jesus (Mark 6:3), like James. Like James, he does not call himself Jesus' brother, only His servant. He quotes from Jewish writings his readers knew, such as 1 Enoch, to make his point.", "strong", ["bauckham", "green2P"]]],
+    bg: [
+      ["Jude, brother of James", "Jude (Judas in Greek) is most likely another half-brother of Jesus (Mark 6:3), like James. Like James, he does not call himself Jesus' brother, only His servant. He quotes from Jewish writings his readers knew, such as 1 Enoch, to make his point.", "strong", ["bauckham", "green2P"]],
+      ["The other books Jude mentions", "Jude quotes a Jewish book called 1 Enoch (verses 14-15) and tells a story about Michael and the body of Moses (verse 9) that early writers traced to another. Parts of 1 Enoch were found among the Dead Sea Scrolls. These books are not in most Bibles, but Jude's readers knew them. Paul quoted Greek poets in much the same way (Acts 17:28).", "strong", ["cam_jud_1"]],
+    ],
     refs: [["MRK.6", "Mark 6:3", "Jesus' brothers"], ["NUM.16", "Numbers 16", "Korah's rebellion"], ["2PE.2", "2 Peter 2", "Peter's warning"], ["GEN.19", "Genesis 19", "Sodom"]],
   },
 });

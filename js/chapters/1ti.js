@@ -9,6 +9,14 @@ const sources = {
   mounce: "William D. Mounce, Pastoral Epistles, Word Biblical Commentary 46 (Thomas Nelson, 2000).",
   guthrieP: "Donald Guthrie, The Pastoral Epistles, rev. ed., Tyndale New Testament Commentaries (InterVarsity Press, 1990).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_1ti_1: { text: "Cambridge Bible for Schools and Colleges on 1 Timothy 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_timothy/1.htm" },
+  cam_1ti_2: { text: "Cambridge Bible for Schools and Colleges on 1 Timothy 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_timothy/2.htm" },
+  war_2_17_2: { text: "Josephus, The Jewish War 2.17.2 (translated by William Whiston), Project Gutenberg", url: "https://www.gutenberg.org/ebooks/2850" },
+  cam_1ti_3: { text: "Cambridge Bible for Schools and Colleges on 1 Timothy 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_timothy/3.htm" },
+  ell_1ti_4: { text: "Ellicott's Commentary on 1 Timothy 4, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/1_timothy/4.htm" },
+  pul_1ti_4: { text: "Pulpit Commentary on 1 Timothy 4, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/1_timothy/4.htm" },
+  cam_1ti_5: { text: "Cambridge Bible for Schools and Colleges on 1 Timothy 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_timothy/5.htm" },
+  cam_1ti_6: { text: "Cambridge Bible for Schools and Colleges on 1 Timothy 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_timothy/6.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
@@ -23,7 +31,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["1:17", "Now to the King eternal, immortal, invisible, the only God, be honor and glory", "Remembering God's mercy, Paul breaks into praise for God the eternal, immortal, invisible King."],
       ["1:18", "Fight the good fight", "Ministry is pictured as a battle to be fought well, holding on to faith and a good conscience (1:19)."],
     ],
-    bg: [["Letters to a young pastor", "First Timothy, 2 Timothy and Titus are called the Pastoral Letters because they guide church leaders. Timothy, son of a Jewish believing mother and a Greek father, had traveled with Paul for years (Acts 16:1-3).", "strong", ["towner", "guthrieP"]]],
+    bg: [
+      ["Letters to a young pastor", "First Timothy, 2 Timothy and Titus are called the Pastoral Letters because they guide church leaders. Timothy, son of a Jewish believing mother and a Greek father, had traveled with Paul for years (Acts 16:1-3).", "strong", ["towner", "guthrieP"]],
+      ["A myth-loving city", "Ephesus was full of ideas. People there studied magic, told stories about the gods, and traced long family trees. Some teachers in the church got lost in \"myths and endless genealogies\" (1:4). Paul asks Timothy to stay and gently bring them back to the point: \"love from a pure heart\" (1:5).", "good", ["cam_1ti_1"]],
+    ],
     refs: [["ACT.16", "Acts 16:1-3", "Timothy joins Paul"], ["ACT.9", "Acts 9:1-5", "Paul the persecutor"], ["LUK.19", "Luke 19:10", "To seek and save the lost"]],
   },
   2: {
@@ -37,7 +48,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["2:10", "By means of good works, as is proper for women making a claim to godliness", "Paul points away from expensive hair styles, gold and pearls (2:9) toward the beauty of a life full of good works."],
     ],
     views: [["Women teaching in 2:11-15", "Some readers hold that Paul limits the role of pastor or elder, and teaching with authority over the gathered church, to qualified men, grounding this in creation order. Others read it as addressing a specific problem in Ephesus, such as untrained women influenced by false teachers, and see the instruction as tied to that setting. Readers on both sides affirm that women are equally saved, gifted and valued, and that many women served alongside Paul.", ["towner", "knight", "mounce"]]],
-    bg: [["Ephesus", "Timothy led the church in Ephesus, a great port city famous for its temple of Artemis, one of the seven wonders of the ancient world (Acts 19:23-41). False teaching had troubled the church there (1:3-7).", "strong", ["towner", "mounce"]]],
+    bg: [
+      ["Ephesus", "Timothy led the church in Ephesus, a great port city famous for its temple of Artemis, one of the seven wonders of the ancient world (Acts 19:23-41). False teaching had troubled the church there (1:3-7).", "strong", ["towner", "mounce"]],
+      ["Praying for a hard king", "When Paul told believers to pray for kings (2:2), the emperor was probably Nero. Jews prayed for the emperor too. In Jerusalem a sacrifice was offered for him every day, until it was stopped at the start of the war with Rome in AD 66. Praying for rulers did not mean worshiping them.", "good", ["cam_1ti_2", "war_2_17_2"]],
+    ],
     w: [["μεσίτης", "mesitēs", "G3316", "mediator, go-between", "One who stands between two parties to bring them together. \"There is one God, and one mediator also between God and men, the man Christ Jesus\" (2:5).", ["bdag", "knight"]]],
     refs: [["JER.29", "Jeremiah 29:7", "Pray for the city"], ["MRK.10", "Mark 10:45", "A ransom for many"], ["1PE.3", "1 Peter 3:3-4", "Inner beauty"]],
   },
@@ -51,7 +65,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["3:15", "The household of God, which is the church of the living God", "Paul wrote so people would know how to behave in God's household, the church, which holds up the truth like a pillar."],
       ["3:16", "Great is the mystery of godliness: He who was revealed in the flesh", "Probably lines from an early Christian hymn or creed about Jesus: revealed in the flesh, raised by the Spirit, preached, believed, taken up in glory."],
     ],
-    bg: [["Church at somebody's house", "The first Christians had no church buildings. They met in homes and often ate together (Romans 16:5). Travelers needed a safe place to stay, because many inns were rough. That is why a church leader had to be good at caring for his home and at welcoming guests (3:2, 4-5).", "good", ["com_1_timothy_3_2", "bible3"]]],
+    bg: [
+      ["Church at somebody's house", "The first Christians had no church buildings. They met in homes and often ate together (Romans 16:5). Travelers needed a safe place to stay, because many inns were rough. That is why a church leader had to be good at caring for his home and at welcoming guests (3:2, 4-5).", "good", ["com_1_timothy_3_2", "bible3"]],
+      ["Overseers and deacons", "The first churches had no paid staff. They were led by people they knew and trusted. The word \"overseer\" was also used for officials who looked after a city or a building project, and \"deacon\" simply meant someone who serves, such as a person waiting on tables. The list is about character much more than talent.", "good", ["cam_1ti_3"]],
+    ],
     w: [["overseer", "episkopos", "G1985", "overseer, guardian", "Someone who watches over and cares for others. In the New Testament the same leaders are also called elders (presbyteros) and shepherds or pastors (Acts 20:17, 28; Titus 1:5-7).", ["bdag", "knight"]]],
     refs: [["TIT.1", "Titus 1:5-9", "Qualifications for elders"], ["ACT.6", "Acts 6:1-6", "Seven chosen to serve"], ["ACT.20", "Acts 20:28", "Shepherd the church of God"]],
   },
@@ -65,7 +82,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["4:13", "Give attention to the public reading of Scripture", "Most believers did not own copies of Scripture, so it was read aloud when the church met. Timothy was to give himself to reading, encouraging and teaching."],
       ["4:16", "Pay close attention to yourself and to your teaching", "Timothy must watch both how he lives and what he teaches. Both matter for him and for those who hear him."],
     ],
-    bg: [["Forbidding marriage and foods", "Some false teachers in Ephesus told believers not to marry and to avoid certain foods, as if the body and the good things of creation were unspiritual. Paul answers that everything God created is good when received with thanks (4:3-4).", "good", ["towner", "knight"]]],
+    bg: [
+      ["Forbidding marriage and foods", "Some false teachers in Ephesus told believers not to marry and to avoid certain foods, as if the body and the good things of creation were unspiritual. Paul answers that everything God created is good when received with thanks (4:3-4).", "good", ["towner", "knight"]],
+      ["A young leader", "Older men were expected to lead in that world, and a man was called young until about forty. Timothy had been with Paul some fifteen years, so he may have been in his thirties. Paul tells him not to let anyone look down on him, and to keep reading the Scriptures aloud to the church, since most people had no copy.", "good", ["ell_1ti_4", "pul_1ti_4"]],
+    ],
     w: [["γυμνάζω", "gymnazō", "G1128", "to train, exercise", "The word behind \"gymnasium.\" Paul says bodily training is of some value, but training in godliness is of value for this life and the next (4:7-8).", ["bdag", "mounce"]]],
     refs: [["GEN.1", "Genesis 1:31", "Everything was very good"], ["1CO.9", "1 Corinthians 9:25-27", "Training like an athlete"], ["2TI.1", "2 Timothy 1:6", "Kindle the gift"]],
   },
@@ -79,7 +99,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["5:18", "The laborer is worthy of his wages", "Paul quotes Deuteronomy 25:4 and words Jesus said (Luke 10:7), putting them side by side as Scripture."],
       ["5:23", "Use a little wine for the sake of your stomach", "Paul cares about Timothy's health. Water in that world was often unsafe, and a little wine was a common remedy for stomach trouble."],
     ],
-    bg: [["Caring for widows", "There were no pensions, so a widow without family could quickly become destitute. From the start the church cared for widows (Acts 6:1). Paul asks families to care for their own first, so the church can help those who are truly alone.", "good", ["towner", "guthrieP"]]],
+    bg: [
+      ["Caring for widows", "There were no pensions, so a widow without family could quickly become destitute. From the start the church cared for widows (Acts 6:1). Paul asks families to care for their own first, so the church can help those who are truly alone.", "good", ["towner", "guthrieP"]],
+      ["Honoring older people", "Respect for parents and older people was a duty in both Jewish and Roman life, and the fifth commandment asks for it (Exodus 20:12). \"A little wine for the sake of your stomach\" (5:23) was ordinary advice then. Wine was mixed with water, and doctors often recommended it.", "good", ["cam_1ti_5"]],
+    ],
     w: [["τιμή", "timē", "G5092", "honor, price", "The word means both honor and payment. \"Honor widows\" (5:3) and \"double honor\" for elders (5:17) include practical support.", ["bdag", "knight"]]],
     refs: [["EXO.20", "Exodus 20:12", "Honor your parents"], ["DEU.25", "Deuteronomy 25:4", "Do not muzzle the ox"], ["LUK.10", "Luke 10:7", "The laborer deserves his wages"], ["JAS.1", "James 1:27", "Visit widows and orphans"]],
   },
@@ -94,7 +117,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["6:17", "God, who richly supplies us with all things to enjoy", "God is not stingy. He gives good things to enjoy, so the rich should trust Him, not their wealth, and be generous (6:18)."],
       ["6:20", "Guard what has been entrusted to you", "The gospel was entrusted to Timothy like a valuable deposit. He must guard it and pass it on unchanged."],
     ],
-    bg: [["The love of money", "\"The love of money is a root of all sorts of evil\" (6:10). Greek and Roman writers said similar things, but Paul adds the reason: it pulls people away from the faith. He commands the rich to be generous and ready to share (6:17-18).", "good", ["towner", "mounce"]]],
+    bg: [
+      ["The love of money", "\"The love of money is a root of all sorts of evil\" (6:10). Greek and Roman writers said similar things, but Paul adds the reason: it pulls people away from the faith. He commands the rich to be generous and ready to share (6:17-18).", "good", ["towner", "mounce"]],
+      ["Slaves in the church", "A large part of the people in a city like Ephesus were slaves, and some served in the homes of other believers. Paul doesn't write a law about slavery here. He asks both groups to treat each other as brothers (6:2). In time, many Christians who took words like these seriously worked to end slavery.", "good", ["cam_1ti_6"]],
+    ],
     w: [["αὐτάρκεια", "autarkeia", "G841", "contentment", "Greek thinkers used it for being independent of circumstances. Paul gives it new depth: godliness with contentment is great gain, because we brought nothing in and take nothing out (6:6-7).", ["bdag", "knight"]]],
     refs: [["JOB.1", "Job 1:21", "Naked I came"], ["MAT.6", "Matthew 6:19-24", "You cannot serve God and money"], ["HEB.13", "Hebrews 13:5", "Be content"], ["LUK.12", "Luke 12:15-21", "The rich fool"]],
   },

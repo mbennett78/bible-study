@@ -11,6 +11,11 @@ const sources = {
   marshallJ: "I. Howard Marshall, The Epistles of John, New International Commentary on the New Testament (Eerdmans, 1978).",
   stottJ: "John Stott, The Letters of John, rev. ed., Tyndale New Testament Commentaries (InterVarsity Press, 1988).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  web_john: { text: "John the Apostle, Wikipedia", url: "https://en.wikipedia.org/wiki/John_the_Apostle" },
+  cam_1jn_2: { text: "Cambridge Bible for Schools and Colleges on 1 John 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_john/2.htm" },
+  cam_1jn_3: { text: "Cambridge Bible for Schools and Colleges on 1 John 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_john/3.htm" },
+  cam_1jn_5: { text: "Cambridge Bible for Schools and Colleges on 1 John 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_john/5.htm" },
+  web_artemis: { text: "Temple of Artemis, Wikipedia", url: "https://en.wikipedia.org/wiki/Temple_of_Artemis" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }, {
@@ -24,7 +29,10 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["1:7", "The blood of Jesus His Son cleanses us from all sin", "Walking in the light does not mean never sinning; it means living openly before God, and Jesus' blood keeps cleansing us."],
       ["1:9", "If we confess our sins, He is faithful and righteous to forgive us", "Confessing means agreeing with God about our sin. He forgives because He is faithful to His promise and just, since Jesus paid for it."],
     ],
-    bg: [["Why John wrote", "The apostle John wrote late in the first century, probably from Ephesus. Some people had left the church teaching that Jesus did not truly come in the flesh and that sin did not matter. John writes to reassure believers and help them know they have eternal life (5:13).", "strong", ["yarbrough", "stottJ"]]],
+    bg: [
+      ["Why John wrote", "The apostle John wrote late in the first century, probably from Ephesus. Some people had left the church teaching that Jesus did not truly come in the flesh and that sin did not matter. John writes to reassure believers and help them know they have eternal life (5:13).", "strong", ["yarbrough", "stottJ"]],
+      ["John's last years", "Irenaeus, who as a boy knew a pupil of John, says that John lived in Ephesus into the time of the emperor Trajan, who began to rule in AD 98. By then he may have been the last of the Twelve still living. That gives weight to his opening words: what we have heard, seen and touched (1:1).", "good", ["web_john"]],
+    ],
     refs: [["JHN.1", "John 1:1-14", "The Word was from the beginning"], ["PSA.32", "Psalm 32:5", "I acknowledged my sin"], ["JHN.8", "John 8:12", "The Light of the world"]],
   },
   2: {
@@ -38,7 +46,10 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["2:17", "The one who does the will of God lives forever", "The world and its desires are passing away. Only a life that does God's will lasts forever."],
       ["2:28", "Abide in Him, so that when He appears, we may have confidence", "Abiding, staying close to Jesus day by day, means we will be glad, not ashamed, to see Him when He comes."],
     ],
-    bg: [["\"My little children\"", "John calls his readers \"little children\" again and again. Early Christian writers say that he lived to be very old and cared for the churches around Ephesus, in today's Turkey. He sounds like a loving grandfather writing to a family that he has known for a long time.", "good", ["com_1_john_2_1", "dict_john"]]],
+    bg: [
+      ["\"My little children\"", "John calls his readers \"little children\" again and again. Early Christian writers say that he lived to be very old and cared for the churches around Ephesus, in today's Turkey. He sounds like a loving grandfather writing to a family that he has known for a long time.", "good", ["com_1_john_2_1", "dict_john"]],
+      ["People who left", "Some teachers had walked out of the church and wanted others to follow (2:19). They seem to have claimed special knowledge that ordinary believers didn't have. John tells his readers that they already know the truth, and that anyone who denies that Jesus is the Christ isn't giving them something better (2:20-22).", "good", ["cam_1jn_2"]],
+    ],
     w: [["Advocate", "paraklētos", "G3875", "advocate, helper, one called alongside", "A friend who stands beside you in court to speak for you. Jesus calls the Holy Spirit by this name too (John 14:16).", ["bdag", "kruseJ"]]],
     refs: [["JHN.14", "John 14:16", "Another Helper"], ["JHN.13", "John 13:34", "Love one another"], ["ROM.12", "Romans 12:2", "Do not be conformed"]],
   },
@@ -52,7 +63,10 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["3:18", "Let us not love with word or with tongue, but in deed and truth", "Talk is cheap. Real love shows in practical help, like sharing with a brother or sister in need (3:17)."],
       ["3:20", "God is greater than our heart and knows all things", "When our conscience condemns us, we can rest in God, who knows everything, including our trust in Him, and is greater than our guilt."],
     ],
-    bg: [["Cain", "John points to Cain, who killed his brother Abel (Genesis 4:8), as the opposite of love. Cain hated his brother because his own deeds were evil (3:12). Love lays down its life for others, as Christ did (3:16).", "good", ["yarbrough", "kruseJ"]]],
+    bg: [
+      ["Cain", "John points to Cain, who killed his brother Abel (Genesis 4:8), as the opposite of love. Cain hated his brother because his own deeds were evil (3:12). Love lays down its life for others, as Christ did (3:16).", "good", ["yarbrough", "kruseJ"]],
+      ["Love you could see", "In the Roman world there was no public help for most people who were hungry or sick. Believers looked after each other, and outsiders noticed. That's why John asks how God's love can live in someone who sees a brother in need and does nothing (3:17). To him, love is something you do.", "good", ["cam_1jn_3"]],
+    ],
     w: [["τέκνον", "teknon", "G5043", "child", "John loves to call believers God's children. \"See how great a love the Father has bestowed on us, that we would be called children of God; and such we are\" (3:1).", ["bdag", "stottJ"]]],
     refs: [["GEN.4", "Genesis 4:1-8", "Cain and Abel"], ["JHN.15", "John 15:13", "Greater love"], ["JAS.2", "James 2:15-16", "Faith that helps"]],
   },
@@ -81,7 +95,10 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["5:14", "If we ask anything according to His will, He hears us", "Prayer is not a way to bend God to our will, but asking in line with His will, and that kind of prayer He always hears."],
       ["5:21", "Little children, guard yourselves from idols", "The letter ends with a warning: anything that takes God's place in our hearts is an idol."],
     ],
-    bg: [["The extra words in 5:7-8", "The King James Version adds words about \"the Father, the Word, and the Holy Ghost\" in 5:7-8. They are not found in any Greek manuscript before the late Middle Ages, so modern translations leave them out. The Trinity is taught elsewhere in Scripture and does not depend on these words.", "strong", ["kruseJ", "marshallJ"]]],
+    bg: [
+      ["The extra words in 5:7-8", "The King James Version adds words about \"the Father, the Word, and the Holy Ghost\" in 5:7-8. They are not found in any Greek manuscript before the late Middle Ages, so modern translations leave them out. The Trinity is taught elsewhere in Scripture and does not depend on these words.", "strong", ["kruseJ", "marshallJ"]],
+      ["Idols everywhere", "John's last words are \"guard yourselves from idols\" (5:21). In Ephesus that was a daily matter. The giant temple of Artemis stood just outside the city, little statues were sold to visitors, and many homes had a shrine. He has just said that Jesus shows us the true God, so there is no need for a false one.", "strong", ["cam_1jn_5", "web_artemis"]],
+    ],
     w: [["νικάω", "nikaō", "G3528", "to overcome, win", "Related to Nike, the Greek goddess of victory. \"This is the victory that has overcome the world: our faith\" (5:4).", ["bdag", "yarbrough"]]],
     refs: [["JHN.20", "John 20:31", "That you may believe and have life"], ["JHN.19", "John 19:34", "Blood and water"], ["JHN.14", "John 14:13-14", "Ask in My name"]],
   },
