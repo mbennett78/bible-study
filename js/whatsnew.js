@@ -1,5 +1,5 @@
 // Recent updates, listed in Settings under Help and guide. Nothing here shows on Home or pops
-// up (Melissa, Dec 24, 2026). Newest first.
+// up. Newest first.
 export const NEWS = [
   {
     id: "2026-11-25",

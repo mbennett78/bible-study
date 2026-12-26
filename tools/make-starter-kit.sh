@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the starter kit: the whole app, ready for another family to run as their own copy.
-# This family's web address, sign-in settings and tracker are taken out, so nothing of ours
+# This family's web address, sign-in settings and starter password are taken out, so nothing of ours
 # goes along. The kit is made from the last commit, so commit first.
 # Run from the repository root: sh tools/make-starter-kit.sh [out.tar.gz]
 set -eu
@@ -11,9 +11,8 @@ KIT="$WORK/family-bible-study"
 mkdir -p "$KIT"
 git archive HEAD | tar -x -C "$KIT"
 
-# Our own things stay behind: the domain, the Supabase project, the starter password and
-# this family's to-do list.
-rm -f "$KIT/CNAME" "$KIT/STATUS.md"
+# Our own things stay behind: the domain, the Supabase project and the starter password.
+rm -f "$KIT/CNAME"
 cp "$KIT/js/config.example.js" "$KIT/js/config.js"
 # The web address in the user guide and gift packet: blank until they put in their own.
 sed -i.bak 's/^export const SITE = ".*";$/export const SITE = "";/' "$KIT/js/guide.js" && rm "$KIT/js/guide.js.bak"

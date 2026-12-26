@@ -1,6 +1,6 @@
-// The one-time "Merry Christmas" (Melissa, Dec 25, 2026). The app is a Christmas gift, so someone
+// The one-time "Merry Christmas" card. The app is a Christmas gift, so someone
 // signing in for the first time that week sees this once, on top of first-time setup. Closing it
-// leaves setup right there. The picture is her own Nativity artwork (tools/paint-nativity.py). It never comes back, and nobody who already uses the app sees it.
+// leaves setup right there. The picture is the Nativity artwork (tools/paint-nativity.py). It never comes back, and nobody who already uses the app sees it.
 import { twinkle, natStar } from "./art.js";
 
 // "Merry" and "Christmas" as drawn shapes, so they look the same on every phone. From the

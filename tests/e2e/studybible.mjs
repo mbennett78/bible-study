@@ -12,7 +12,7 @@ try {
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible.*search/, (r) => r.fulfill({ json: { data: { total: 1, verses: [{ id: "LUK.15.4", reference: "Luke 15:4", text: "What man among you, if he has a hundred sheep...", chapterId: "LUK.15" }] } } }));
   await ctx.route(/api\.bible\/v1\/bibles\/[^/]+\/chapters/, (r) => r.fulfill({ json: { data: { content: V.map((t, i) => `<p><span data-number="${i + 1}" class="v">${i + 1}</span>${t}</p>`).join(""), copyright: "c" } } }));
-  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, wordTipSeen: true, name: "Mel", buddyName: "Pip", last: { book: "GEN", chapter: 2 } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, wordTipSeen: true, name: "Mary", buddyName: "Pip", last: { book: "GEN", chapter: 2 } })); });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(800);

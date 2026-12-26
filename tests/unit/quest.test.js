@@ -137,7 +137,7 @@ test("family duels: fair questions, points and who won", async () => {
   assert.equal(cats.size, 7, "one from every category");
   assert.ok(!duelQuestions(rand, [ids[0]]).includes(ids[0]), "a reported question is left out");
   assert.equal(duelPoints(false, 9000, 20000), 0); assert.equal(duelPoints(true, 20000, 20000), 20); assert.equal(duelPoints(true, 0, 20000), 10);
-  const d = { id: "x", from_id: "a", to_id: "b", from_name: "Dad", to_name: "Mel", from_score: 120, from_marks: "1111110000", to_score: null };
+  const d = { id: "x", from_id: "a", to_id: "b", from_name: "Dad", to_name: "Mary", from_score: 120, from_marks: "1111110000", to_score: null };
   assert.equal(duelView(d, "b").state, "play"); assert.equal(duelView(d, "a").state, "waiting"); assert.equal(duelView(d, "b").them, "Dad");
   const done = { ...d, to_score: 125, to_marks: "1111110000" };
   assert.equal(duelView(done, "b").result, "win"); assert.equal(duelView(done, "a").result, "lose"); assert.equal(duelView(done, "a").myRight, 6);

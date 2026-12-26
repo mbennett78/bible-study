@@ -27,13 +27,19 @@
 | `js/speech.js` | Read aloud (speech synthesis with highlighting) and dictation (speech recognition) |
 | `js/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
 | `js/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds, confetti |
-| `js/trivia.js`, `js/trivia-bank.js` | Question selection and the question bank (each tied to a verse) |
+| `js/quest.js` | Bible Spin, with family duels |
+| `js/trivia.js`, `js/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
+| `js/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
+| `js/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
+| `js/split.js` | The split screen beside the Bible text |
+| `js/guide.js`, `js/buddyguide.js`, `js/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
 | `js/books.js` | The 66 books: USFM id, name, chapter count |
 | `js/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/intros.js`, `js/notes.js`, `js/glossary.js`, `js/daily.js` | Study content |
 | `js/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
 | `sw.js` | Service worker: caches the app shell for offline use, never touches saved data |
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
+| `supabase/functions/family-admin` | Edge Function for the family code, the organizer's tools and fetching Bible text |
 | `supabase/functions/study-partner` | Edge Function that calls Claude for the built-in helper |
 | `tools/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
 | `tools/build-strongs.py` | Rebuilds `data/` from STEPBible and Open Scriptures sources |
@@ -87,11 +93,11 @@ Device-only values (Bible keys, chosen voice, theme) are listed in `DEVICE_KEYS`
 
 ## Known trade-offs and next steps
 
-- `js/app.js` (about 2,700 lines) holds all screen code. It is organised in labelled
+- `js/app.js` (about 6,700 lines) holds all screen code. It is organised in labelled
   sections, but splitting it into per-view modules (reader, home, settings, setup, gate) is
   the natural next refactor. The other modules already have no DOM dependencies where
   possible, which is what makes them unit-testable.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
-- Study notes cover sample chapters so far; the format and evidence labels are in place for
-  more to be added book by book.
+- Verse-by-verse notes are added a book at a time (`js/verses`), and each book loads only when
+  it is opened, so the app stays quick to start.

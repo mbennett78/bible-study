@@ -12,7 +12,7 @@ try {
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: Array.from({ length: 38 }, (_, i) => `<p><span class="v" data-number="${i + 1}">${i + 1}</span>Verse words ${"here ".repeat(30)}</p>`).join("") } } }));
     // The reading plan is at Genesis 1, but they were reading Leviticus 7.
-    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Mel", wordTipSeen: true, activePath: "general", last: { book: "LEV", chapter: 7 } })); });
+    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, newsOff: true, name: "Mary", wordTipSeen: true, activePath: "general", last: { book: "LEV", chapter: 7 } })); });
     const page = await ctx.newPage();
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(site.url); await page.waitForTimeout(900);

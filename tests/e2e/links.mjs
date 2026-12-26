@@ -12,7 +12,7 @@ try {
     const ctx = await browser.newContext({ viewport, hasTouch: true });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: Array.from({ length: 30 }, (_, i) => `<p><span data-number="${i + 1}" class="v">${i + 1}</span>Verse ${i + 1}.</p>`).join(""), copyright: "c" } } }));
-    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", show: { buddy: false }, last: { book: "JHN", chapter: 3 }, quest: { sound: false } })); });
+    await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", show: { buddy: false }, last: { book: "JHN", chapter: 3 }, quest: { sound: false } })); });
     const page = await ctx.newPage();
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     page.on("dialog", (d) => d.accept());
