@@ -33,6 +33,7 @@ import { linkRefs } from "./scripture-links.js";
    notes are listed. Delete asks first, and Undo stays until they close it. */
 const writtenSheet = document.createElement("dialog");
 let written = { q: "", show: "all", order: "new", undo: null };
+
 // Every kind of thing they've written, in one shape: { where, key } says where it's kept.
 function writtenItems() {
   const firstLine = (t) =>
@@ -88,16 +89,22 @@ function writtenItems() {
   return items.filter((it) => it.note);
 }
 
+// Opens the list, starting with everything and the newest first.
 function openWritten() {
   written = { q: "", show: "all", order: "new", undo: null };
   drawWrittenList();
   if (!writtenSheet.open) writtenSheet.showModal();
 }
 
+// The window's title and its Close button.
 const writtenHead = (title) =>
   `<div class="ws-head"><h2>${title}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>`;
+
+// Connects that Close button.
 const wireWrittenClose = () =>
   writtenSheet.querySelector(".ws-close").addEventListener("click", () => writtenSheet.close());
+
+// Draws the list, with its search box, filter and order. After a delete it offers Undo.
 function drawWrittenList() {
   writtenSheet.innerHTML = `${writtenHead("Everything I've written")}
     ${written.undo ? `<p class="wr-undo" role="status"><span>Deleted.</span><button type="button" data-undo>↩ Undo</button><button type="button" data-undo-x aria-label="Close this message">✕</button></p>` : ""}
@@ -144,6 +151,7 @@ function drawWrittenList() {
       }),
     );
   });
+  // Only the rows change while someone searches, so the search box keeps the cursor.
   function drawRows() {
     const words = written.q.split(/\s+/).map(norm).filter(Boolean);
     const has = (it) => {
@@ -217,6 +225,7 @@ function readWritten(where, key) {
     drawWrittenList();
     writtenSheet.scrollTop = scroll;
   });
+  // Delete asks "Are you sure?" first.
   const sure = writtenSheet.querySelector(".wr-sure"),
     acts = writtenSheet.querySelector(".np-acts");
   const ask = (on) => {
@@ -224,6 +233,7 @@ function readWritten(where, key) {
     acts.hidden = on;
     if (on) sure.scrollIntoView({ block: "nearest" });
   };
+  // What each button does
   const doIt = {
     delete: () => ask(true),
     keep: () => ask(false),
@@ -270,6 +280,7 @@ function readWritten(where, key) {
     .forEach((b) => b.addEventListener("click", () => doIt[b.dataset.wr]()));
 }
 
+// Adds the window to the page. Runs once, when the app starts.
 export function initEverythingWritten() {
   writtenSheet.className = "word-sheet written-sheet";
   writtenSheet.setAttribute("aria-label", "Everything I've written");

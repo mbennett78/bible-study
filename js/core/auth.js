@@ -31,6 +31,7 @@ export const soon = (promise, ms, fallback) =>
 // Supabase's own words for "this sign-in is over" (signed out, removed, or already replaced).
 const SIGN_IN_OVER =
   /refresh_token_not_found|refresh_token_already_used|session_not_found|session_expired|user_not_found|user_banned|invalid_grant|invalid refresh token/i;
+
 // The sign-in library deletes the saved sign-in whenever renewing it fails with anything but a
 // lost connection or a 500 to 530 answer. That signed people out for things that pass, such as
 // "too many requests" (429), a paused project (540), or a hotel Wi-Fi page answering instead.
@@ -52,6 +53,7 @@ async function patientFetch(input, init = {}) {
 }
 
 let starting = null;
+
 // One sign-in library for the whole app, even when several things ask for it at once: two would
 // each renew the sign-in on their own. If it can't load (offline), the next call tries again.
 const sb = () =>
@@ -59,6 +61,8 @@ const sb = () =>
     starting = null;
     throw e;
   }));
+
+// Connects to Supabase, loading its library the first time it's needed.
 async function startClient() {
   // supabase-js 2.117.3 (MIT), kept in the app so sign-in doesn't depend on another website.
   if (!window.supabase)
@@ -76,6 +80,7 @@ async function startClient() {
   });
 }
 
+// Who was signed in last time, read from this device. Lets people open the app offline.
 function savedUser() {
   try {
     return JSON.parse(localStorage.getItem(AUTH_KEY))?.user || null;
@@ -105,6 +110,7 @@ export function currentUser() {
   return saved ? soon(checkUser(), navigator.onLine === false ? 300 : 2500, saved) : checkUser();
 }
 
+// Who is signed in now. If the connection fails, trust the person remembered on this device.
 async function checkUser() {
   if (!authEnabled) return null;
   try {
@@ -131,6 +137,7 @@ export async function onSignedOut(fn) {
   }
 }
 
+// Turns a technical sign-in error into plain words and what to do next.
 function friendly(error) {
   const m = String(error?.message || error || "");
   if (/error sending|sending .*email|smtp/i.test(m))
@@ -157,6 +164,7 @@ function friendly(error) {
   return m || "Something went wrong. Please try again.";
 }
 
+// Signs in with an email and password, and returns the person's account.
 export async function signIn(email, password) {
   const c = await sb();
   const { data, error } = await c.auth.signInWithPassword({ email, password });
@@ -367,6 +375,7 @@ const JOIN_SAYS = {
   offline: "Couldn't connect. Check your internet and try again.",
 };
 
+// Makes an account for someone new who has the family code.
 export async function joinFamily({ code, name, email, password }) {
   const r = await familyAdmin("join", { code, name, email, password });
   if (!r?.ok)
@@ -406,6 +415,7 @@ export async function loadBackup() {
   return data || null;
 }
 
+// Saves the family's Bible key and versions. The database accepts this only from the organizer.
 export async function setFamilyKey({ k, b = "", l = "", x = [], e = "" }) {
   if (k === "family" || e === "family")
     throw new Error("Open the app again while you're online, then try once more."); // a stand-in, not a real key

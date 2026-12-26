@@ -34,7 +34,9 @@ export let SETUP_STEPS = [
   { id: "version", title: "Your Bible version", done: () => Boolean(store.get("setup")?.version) },
   { id: "tour", title: "A quick tour", done: () => Boolean(store.get("tourSeen")) },
 ];
+
 let setupAt = 0;
+
 // "new": nothing chosen yet on this device. "started": begun but not finished. "done": finished or put off.
 export function setupState() {
   const su = store.get("setup") || {};
@@ -42,6 +44,7 @@ export function setupState() {
   return store.get("name").trim() || su.look || su.password ? "started" : "new";
 }
 
+// Remembers something about setup, such as a finished step.
 export function setupSet(patch) {
   store.set("setup", { ...(store.get("setup") || {}), ...patch });
 }
@@ -55,6 +58,7 @@ const KEY_PICS = {
   copy: `<svg viewBox="32 0 80 80" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="7" class="kg-phone"/><text x="60" y="22" class="kg-t">API key</text><rect x="43" y="27" width="34" height="9" rx="2" class="kg-key"/><text x="60" y="34" class="kg-t">a1b2c3d4…</text><rect x="48" y="44" width="24" height="10" rx="5" class="kg-btn"/><text x="60" y="51.5" class="kg-t kg-on">Copy</text><text x="98" y="48" class="kg-big">📋</text></svg>`,
 };
 
+// How to get a Bible key, step by step. Only for people who use the app without a family account.
 export function keyGuideHtml(inSettings = false) {
   const steps = [
     [
@@ -83,6 +87,7 @@ export function keyGuideHtml(inSettings = false) {
     <p class="muted small-print">Free for personal use: 5,000 chapters a month, far more than one person reads.</p>`;
 }
 
+// Opens setup at a step.
 export function openSetup(at = 0) {
   setupAt = at;
   if (!(store.get("setup") || {}).shown) setupSet({ shown: true });
@@ -90,6 +95,7 @@ export function openSetup(at = 0) {
   if (!$("#setup").open) $("#setup").showModal();
 }
 
+// Finishes setup, or skips it for now, and goes Home.
 function closeSetup(finished) {
   if (finished) setupSet({ done: true, look: true });
   else setupSet({ skipped: true });
@@ -100,12 +106,14 @@ function closeSetup(finished) {
   setupAccountButton();
 }
 
+// One dot for each step.
 function renderSetupDots() {
   $("#setupDots").innerHTML = SETUP_STEPS.map(
     (s, i) => `<span class="${i === setupAt ? "on" : s.done() ? "done" : ""}"></span>`,
   ).join("");
 }
 
+// Draws the current step and connects its buttons. Each step has its own part below.
 export function renderSetup() {
   const step = SETUP_STEPS[setupAt];
   $("#setupStepLabel").textContent = `Step ${setupAt + 1} of ${SETUP_STEPS.length}`;
@@ -280,6 +288,7 @@ export function renderSetup() {
   }
 }
 
+// The "Set up app" list in Settings, with a check beside each finished step.
 export function renderSetupCard() {
   const el = $("#setupCard");
   const left = SETUP_STEPS.filter((s) => !s.soon && !s.done());
@@ -308,13 +317,16 @@ export function merryChristmas() {
   d.showModal();
 }
 
+// Other screens can't change this file's own values, so they use these.
 export const setSETUP_STEPS = (value) => {
   SETUP_STEPS = value;
 };
+
 export const setSetupAt = (value) => {
   setupAt = value;
 };
 
+// Connects the Next, Back and Skip buttons. Runs once, when the app starts.
 export function initSetup() {
   // With accounts, the Bible key comes from the family account (the organizer sets it in
   // Settings), so nobody is asked about keys during setup.

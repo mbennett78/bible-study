@@ -53,6 +53,7 @@ export function audienceNoteHtml(book, open = false) {
     <p>${linkRefs(esc(a.text))}</p><p class="read-more"><span>Sources:</span> ${a.src.map((s) => `<a href="${esc(sourceUrl(s))}" target="_blank" rel="noopener">${esc(s.split(" (")[0])} ↗</a>`).join(" · ")}</p></details>`;
 }
 
+// The introduction above chapter 1 of a book, and the short one above other chapters.
 export function renderBookIntro(book, chapter) {
   const box = $("#bookIntro");
   if (!box) return;
@@ -119,8 +120,11 @@ export const SHEETS = {
     "When this happened, the world around it, and the places it names: a map with their Bible-times names (brown) and today's names (blue), and where each is today.",
   ],
 };
+
 export const studySheet = document.createElement("dialog");
 let sheetBack = null; // what "‹ Back" inside the window returns to
+
+// The frame of the study window: its title, its Close buttons and what's inside.
 function sheetShell(icon, title, about, body) {
   const here = refName(store.get("last"));
   studySheet.innerHTML = `<div class="ws-head ss-head">${sheetBack ? `<button type="button" class="quiet-link ss-back" data-ss-back>‹ Back</button>` : ""}<h2><span aria-hidden="true">${icon}</span> ${esc(title)}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
@@ -160,10 +164,14 @@ export function shortParas(text, most = 230) {
 // Where a note comes from, folded into one small line until someone wants it.
 export const sourcesFold = (links) =>
   `<details class="read-more"><summary>${links.length === 1 ? "Source" : `Sources (${links.length})`}</summary>${links.join("")}</details>`;
+
+// A small label for how sure we are, such as "Debated".
 const evTag = (k) =>
   k && EVIDENCE[k]
     ? `<span class="ev ev-${k}" title="${esc(EVIDENCE[k].tip)}">${esc(EVIDENCE[k].label)}</span>`
     : "";
+
+// A list of notes, each with its sources folded away underneath.
 function noteItemsHtml(n, items) {
   const srcKeys = Object.keys(n.sources || {});
   const more = (ids) =>
@@ -195,6 +203,7 @@ function noteItemsHtml(n, items) {
   );
 }
 
+// Links from one study window to the next.
 function goDeeper(n, skip, sheets = []) {
   const SHEET_LINKS = { history: ["🏛️", "More detail: Background"], where: ["🧭", "Maps: When and where"] };
   const links = sheets
@@ -227,6 +236,7 @@ function goDeeper(n, skip, sheets = []) {
   );
 }
 
+// Connects those links.
 function wireDeeper(body) {
   body
     .querySelectorAll("[data-sheet-go]")
@@ -243,6 +253,7 @@ function wireDeeper(body) {
   );
 }
 
+// Tapping a verse shows it in the same window, with a way back.
 function wirePeeks(body, again) {
   body.querySelectorAll(".ref-link[data-peek]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -402,6 +413,7 @@ export function wireStudyPart(kind, body, book, chapter, again, leave) {
   }
 }
 
+// Opens the study window for the chapter being read.
 function openStudySheet(kind) {
   const { book, chapter } = store.get("last");
   const [icon, title, about] = SHEETS[kind];
@@ -486,6 +498,7 @@ function stepText(by) {
   $("#textMore").disabled = n >= 36;
 }
 
+// Adds the study window to the page. Runs once, when the app starts.
 export function initStudySheet() {
   studySheet.className = "word-sheet study-sheet";
   studySheet.setAttribute("aria-label", "Study this passage");

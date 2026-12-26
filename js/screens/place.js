@@ -11,7 +11,11 @@ import { markNum, verseMarkEls } from "./verse-tools.js";
 // opens right where you left off, even after closing the app.
 let placeSeen = ""; // the place this device last saved or opened, so an old one never counts as new
 let placeVerse = 0; // a verse to scroll to once the chapter's text is here
+
+// A place as one short word, so two can be compared.
 const placeKey = (p) => `${p.book}.${p.chapter}.${p.v || 1}`;
+
+// Saves the place, unless it's the one already saved.
 function setPlace(book, chapter, v) {
   const p = { book, chapter, v, at: new Date().toISOString() };
   if (placeKey(p) === placeSeen) return;
@@ -19,6 +23,7 @@ function setPlace(book, chapter, v) {
   store.set("place", p);
 }
 
+// A chapter was just opened. If it's the saved one, get ready to go back to the verse.
 export function placeOpened(book, chapter) {
   const p = store.get("place");
   if (p && p.book === book && p.chapter === chapter) {
@@ -29,6 +34,7 @@ export function placeOpened(book, chapter) {
   setPlace(book, chapter, 1);
 }
 
+// Saves the first verse showing at the top of the screen.
 export function savePlace() {
   clearTimeout(placeTimer);
   if (placeVerse || !readingNow()) return;
@@ -43,6 +49,7 @@ export function savePlace() {
 }
 
 let placeTimer = 0;
+
 // The Read button, and every "keep reading": back to the chapter and verse.
 export function goToPlace() {
   if (!$("#view-read").hidden) {
@@ -62,6 +69,7 @@ export function goToPlace() {
   restorePlace();
 }
 
+// Goes back to the saved verse, once the text is on the page.
 export function restorePlace() {
   if (!placeVerse || !readingNow()) return;
   const v = placeVerse;
@@ -80,7 +88,11 @@ let holdSpot = null,
   holdWidth = window.innerWidth,
   holdTimer = 0,
   settleTimer = 0;
+
+// The line just under the top bar, where reading starts.
 const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0);
+
+// Remembers exactly what is at the top of the screen, in case the page changes size.
 function noteSpot() {
   clearTimeout(holdTimer);
   if (window.innerWidth !== holdWidth) return; // the page is changing size: this isn't where they were
@@ -98,6 +110,7 @@ function noteSpot() {
   if (el) holdSpot = { el, gap: Math.min(el.getBoundingClientRect().top - line, window.innerHeight / 2) };
 }
 
+// The page changed size, such as when an iPad is turned: put the same words back at the top.
 function backToSpot() {
   if (railMode()) setBarsAway(false); // the side menu never slides away
   if (!holdSpot?.el.isConnected || !readingNow()) return;
@@ -107,10 +120,12 @@ function backToSpot() {
   setLastY(window.scrollY); // the app moved the page, not the reader
 }
 
+// The verse to return to when the text arrives.
 export const setPlaceVerse = (value) => {
   placeVerse = value;
 };
 
+// Watches scrolling and turning, to keep the place. Runs once, when the app starts.
 export function initPlace() {
   window.addEventListener(
     "scroll",

@@ -110,7 +110,9 @@ export const GLOSSARY = {
   yahweh: "God's personal name (YHWH), shown as LORD in many English Bibles (Exodus 3:14-15).",
   zion: "The hill in Jerusalem where the temple stood; also a name for Jerusalem and God's people.",
 };
+
 const ENDINGS = [["ies", "y"], ["'s", ""], ["’s", ""], ["eth", ""], ["est", ""], ["ing", ""], ["ed", ""], ["es", ""], ["s", ""]];
+
 // The plain meaning for a word, trying simple forms ("sins" -> "sin", "baptized" -> "baptize").
 export function glossFor(word) {
   const w = word.toLowerCase();
@@ -122,6 +124,9 @@ export function glossFor(word) {
   }
   return null;
 }
+
+
+// Takes a common ending off a word, so its different forms can be compared.
 export function stem(word) {
   let w = word.toLowerCase().replace(/[’']s$/, "");
   for (const [end] of ENDINGS.slice(3)) if (w.endsWith(end) && w.length - end.length >= 3) { w = w.slice(0, -end.length); break; }

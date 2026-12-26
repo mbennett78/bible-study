@@ -1,7 +1,7 @@
 // The pull-out tabs on the right edge, and the My Bible drawer.
 import { BOOKS } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
-import { PATH_BY_ID, expandReading, pathChapters, readingLabel } from "../core/paths.js";
+import { PATH_BY_ID, expandReading, readingLabel } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { setBarsAway, setLastY } from "./navigation.js";
 import { goPassage, readingNow } from "./open-passages.js";
@@ -44,6 +44,7 @@ export function pullTab(id, words, isOut, setOut) {
   return el;
 }
 
+// Keeps a tab's words, and what a screen reader says, matched to whether it's open.
 export function nameTab(el, out, name) {
   el.querySelector(".po-words").textContent = name;
   el.classList.toggle("is-out", out);
@@ -68,12 +69,17 @@ export function keepingVerse(change) {
 /* ---------- Learning path margin ---------- */
 
 let booksTab;
+
 // Both tabs sit here, one under the other, and ride on the edge of whichever panel is out.
 export const pullTabs = Object.assign(document.createElement("div"), {
   id: "pullTabs",
   className: "pull-tabs",
 });
+
+// The same, for the My Bible tab.
 const syncBooksTab = () => nameTab(booksTab, !$("#margin").hidden, "My Bible");
+
+// Opens or closes the My Bible drawer.
 export function setMargin(open) {
   if (open) setRefDrawer(false); // one at a time on small screens
   store.set("margin", open);
@@ -90,12 +96,14 @@ export function setMargin(open) {
   renderMargin();
 }
 
+// Done, started or not started, as a small icon.
 function statusIcon(done, total) {
   if (done === total) return `<span class="st done" aria-label="Done">✓</span>`;
   if (done > 0) return `<span class="st part" aria-label="Started">◐</span>`;
   return `<span class="st none" aria-label="Not started">○</span>`;
 }
 
+// Draws the drawer: the stages of the current study, or every book when no study is chosen.
 export function renderMargin() {
   syncBooksTab();
   if ($("#margin").hidden) return;
@@ -108,7 +116,6 @@ export function renderMargin() {
     const plan = store.get("yearPace") ? todayPlan(active) : null;
     if (plan)
       html += `<div class="margin-today">${plan.left ? `Today: ${esc(plan.label)}` : "Today's reading is done ✓"}</div>`;
-    const list = pathChapters(active);
     p.stages.forEach((s, si) => {
       html += `<p class="margin-stage">${si + 1}. ${esc(s.title)}</p>`;
       s.readings.forEach((r) => {
@@ -119,7 +126,6 @@ export function renderMargin() {
         html += `<button class="margin-book${isHere ? " is-here" : ""}" data-b="${first.book}" data-c="${first.chapter}">${statusIcon(n, chs.length)}${esc(readingLabel(r))}<small>${n}/${chs.length}</small></button>`;
       });
     });
-    void list;
   } else {
     $("#marginTitle").textContent = "Books of the Bible";
     BOOKS.forEach((b, i) => {
@@ -142,6 +148,7 @@ export function renderMargin() {
     );
 }
 
+// Adds the My Bible tab to the edge of the screen. Runs once, when the app starts.
 export function initDrawers() {
   booksTab = pullTab(
     "booksTab",

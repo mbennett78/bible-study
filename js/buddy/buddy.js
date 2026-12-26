@@ -78,6 +78,7 @@ const SPOT_KEY = "bible-study:buddy-spot2"; // 2: on iPad he starts in the side 
 // His little tricks while nobody needs him, and when he naps.
 const TRICK_EVERY_MS = 25000;
 const NAP_AFTER_MS = 150000;
+
 const TRICKS = [
   "cartwheel",
   "stroll",
@@ -96,16 +97,20 @@ const TRICKS = [
   "swing",
   "lean",
 ];
+
 // Quiet things he does while he sits and waits: swinging his feet, whistling, leaning back.
 const IDLES = { swing: 4200, whistle: 2800, lean: 4200 };
+
 // Late at night he gets sleepy: he yawns now and then and naps much sooner.
 const lateNow = () => {
   const h = new Date().getHours();
   return h >= 22 || h < 5;
 };
+
 const LATE_NAP_MS = 45000;
 const SIT_AFTER_MS = 12000;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
 // What he says back, so it never sounds the same twice in a row.
 const NO_LINES = [
   "Okie! 😊",
@@ -114,13 +119,16 @@ const NO_LINES = [
   "No problem! I'm here whenever you need me.",
   "Okie dokie! Happy reading.",
 ];
+
 const PLAY_LINES = ["Yay! Let's play! 🎲", "Woohoo! Get ready to spin!", "Game on! I'll try my best!"];
+
 const YES_LINES = [
   "Oh yeah! I can find something!",
   "Ooh, yay! What is it?",
   "Oh good, I love questions!",
   "Yes! Let's find out together!",
 ];
+
 let careTimer = 0,
   nerdTimer = 0;
 
@@ -232,6 +240,7 @@ export const BUDDY_ACTIONS = {
   },
   wake: { ms: 2000, pop: "☀️", say: ["I'm up! I'm up! ☀️", "Good morning! Did I miss anything? ☀️"] },
 };
+
 const ACTION_WORDS = [
   [/jump ?rope|skip(ping)? ?rope/, "jumprope"],
   [/jump|hop/, "jump"],
@@ -265,6 +274,7 @@ const ACTION_WORDS = [
   [/wake up|nudge/, "wake"],
   [/(a |some )?tricks?|something (fun|cool)/, "trick"],
 ];
+
 // "Can you jump rope?", "Buddy, dance!", "do a cartwheel please": a short request to do one
 // of his actions. Questions about the Bible ("Why did David dance?") are left for the helper.
 export function buddyCommand(text, name = "buddy") {
@@ -302,6 +312,13 @@ export function seat(x, where, ms) {
   }, ms);
 }
 
+// Builds the study buddy. The app tells it what a tap does and how lively to be. In order:
+//   1. Where he stands, and staying out of the way.
+//   2. Sitting, standing and being dragged.
+//   3. Visits, when he walks in and says something.
+//   4. Little things he does on his own, and naps.
+//   5. Doing what he's asked.
+// It returns the handful of functions the rest of the app uses.
 export function createBuddy({
   onTap,
   label = "Open my study buddy chat",
@@ -358,6 +375,7 @@ export function createBuddy({
     const rail = isRail ? { right: tr.right, top: lastBtn + 12, bottom: innerHeight - 10 } : null;
     return { top, bottom: Math.max(top + el.offsetHeight, bottom), left, rail };
   }
+  // Puts him in his place on the screen.
   function place() {
     const b = bounds(),
       h = el.offsetHeight || 84;
@@ -382,6 +400,7 @@ export function createBuddy({
     el.classList.toggle("on-right", side === "right" || (side === "free" && spot.x > 0.5));
     placeSay();
   }
+  // Puts his speech bubble beside him.
   function placeSay() {
     if (say.hidden) return;
     const r = el.getBoundingClientRect();
@@ -472,6 +491,7 @@ export function createBuddy({
       if (!keepStanding) el.classList.add("sitting");
     }, ms);
   };
+  // He gets up, and sits back down a little later.
   const wake = () => {
     el.classList.remove("sitting");
     sitSoon();
@@ -493,6 +513,7 @@ export function createBuddy({
       ? 0
       : 520;
   };
+  // Plays one movement for a moment, standing up first if he needs to.
   const play = (cls, ms) => {
     const wait = HOPS.test(cls) ? standUp() : 0;
     wake();
@@ -610,6 +631,7 @@ export function createBuddy({
     play("waving", 1200);
     visitTimer = setTimeout(goBack, 2400);
   });
+  // He was tapped: he perks up, and the chat opens.
   function tapped() {
     rouse();
     endVisit();
@@ -640,6 +662,7 @@ export function createBuddy({
     el.classList.remove("visiting", "walking");
     sitSoon(4000);
   }
+  // The visit is over: he walks back.
   const goBack = () => {
     say.hidden = true;
     el.classList.add("walking");
@@ -663,6 +686,7 @@ export function createBuddy({
     yesBtn.textContent = yesLabel;
     return true;
   }
+  // Walks in and says something. Returns false if he's busy.
   function visit(text, ms = 12000, ask = true) {
     onYes = null;
     onAnswer = null;
@@ -692,9 +716,11 @@ export function createBuddy({
   // the ground when nobody has touched the app for a while. Any tap or key wakes him.
   let lastActive = Date.now(),
     trickUntil = 0;
+  // True when he should keep still.
   const still = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches ||
     document.documentElement.dataset.graphics === "simple";
+  // True when he's already doing something.
   const busy = () =>
     el.hidden ||
     drag ||
@@ -705,6 +731,7 @@ export function createBuddy({
     Date.now() < trickUntil ||
     document.hidden;
   let popTimer = 0;
+  // Shows a small picture or word over his head.
   const popUp = (text, ms) => {
     clearTimeout(popTimer);
     pop.classList.remove("snore");
@@ -712,6 +739,7 @@ export function createBuddy({
     pop.classList.add("on");
     popTimer = setTimeout(() => pop.classList.remove("on"), ms);
   };
+  // Does one of his little tricks, if he's free.
   function trick(name) {
     if (busy() || el.classList.contains("sleeping")) return false;
     if (IDLES[name]) {
@@ -805,6 +833,7 @@ export function createBuddy({
     }
     return true;
   }
+  // Falls asleep.
   function nap(force = false) {
     if ((!force && busy()) || el.classList.contains("sleeping")) return;
     el.classList.remove("sitting", "tucked", "thinking", "talking");
@@ -812,6 +841,7 @@ export function createBuddy({
     pop.textContent = "z z z";
     pop.classList.add("on", "snore");
   }
+  // Wakes up.
   function rouse() {
     if (!el.classList.contains("sleeping")) return;
     el.classList.remove("sleeping");

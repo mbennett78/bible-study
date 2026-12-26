@@ -9,12 +9,14 @@ import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
 
 const triviaDlg = $("#trivia");
+
 // Every question they've been asked, newest first.
 const askedBefore = () => {
   const t = store.get("trivia");
   return [...new Set([...t.recent, ...Object.keys(t.seen || {})])];
 };
 
+// Shows the Quick check card only when this chapter has questions.
 export function updateTriviaHint() {
   const { book, chapter } = store.get("last");
   $("#triviaBtn").classList.remove("glow");
@@ -24,6 +26,7 @@ export function updateTriviaHint() {
   $("#triviaBtn").classList.toggle("no-check", !ready);
 }
 
+// Has this chapter ("JHN.3") been read?
 function isReadKey(k) {
   const [b, c] = k.split(".");
   return store.isRead(b, Number(c));
@@ -60,6 +63,7 @@ async function startTrivia(mode = "new") {
     geography: "Places then and now",
     history: "History",
   };
+  // Shows one question, or the score when there are no more.
   function showQ() {
     if (!qs.length) {
       body.innerHTML = total
@@ -90,11 +94,13 @@ async function startTrivia(mode = "new") {
     return `${primary ? `<button type="button" class="trivia-next" data-round="${primary[0]}">${primary[1]}</button>` : ""}
       ${!more && total ? `<button type="button" class="${primary ? "small trivia-again" : "trivia-next"}" data-round="again">Go over ${esc(where)} again</button>` : ""}`;
   }
+  // Connects the buttons that start another round.
   function wireNext() {
     body
       .querySelectorAll("[data-round]")
       .forEach((b) => b.addEventListener("click", () => startTrivia(b.dataset.round)));
   }
+  // Marks the answer, explains it, and offers the next question.
   function answer(k) {
     const q = qs[i];
     const right = k === q.a;
@@ -132,6 +138,7 @@ async function startTrivia(mode = "new") {
           : "smooth",
     });
   }
+  // The score, what to read again, and what to do next.
   function showScore() {
     // Start the score at the top, so the header picture isn't half scrolled away.
     requestAnimationFrame(() => {
@@ -168,10 +175,13 @@ async function startTrivia(mode = "new") {
 
 // "Genesis 1:3–5" or "John 1:29; Isaiah 53:7" with nothing else: a reference, not an explanation.
 const WHY_REF = /((?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?) (\d+)(?::(\d+))?/;
+
+// Is the explanation only a verse reference?
 function whyIsRef(why = "") {
   return /^[\s\d:;,.–-]*$/.test(why.replace(new RegExp(WHY_REF.source, "g"), ""));
 }
 
+// The first verse mentioned in some words, so it can be opened.
 function refIn(text = "") {
   const m = text.match(WHY_REF);
   const r = m && findRefs(`${m[1]} ${m[2]}${m[3] ? `:${m[3]}` : ""}`)[0];
@@ -196,7 +206,9 @@ function missedHtml(results) {
     .join("")}</ul></div>`;
 }
 
+// Has this person chosen to keep a record of their scores?
 export const keepingRecord = () => store.get("knowledgeRecord") !== false;
+
 // How someone is growing: their last rounds as small bars, and this month against last month.
 function growthHtml(t) {
   const rounds = t.sessions.slice(0, 12).reverse();
@@ -217,6 +229,7 @@ function growthHtml(t) {
     <small class="growth-note">Your last ${rounds.length} rounds${a !== null ? ` · this month ${a}%` : ""}${b !== null ? ` · last month ${b}%` : ""}${a !== null && b !== null && a > b ? " · growing! 🌱" : ""}</small>`;
 }
 
+// The "Bible knowledge" card on My reading.
 export function renderKnowledge() {
   const t = store.get("trivia");
   $("#knowledge").hidden = !keepingRecord();
@@ -236,6 +249,7 @@ export function renderKnowledge() {
     ${growthHtml(t)}`;
 }
 
+// Connects the Quick check buttons. Runs once, when the app starts.
 export function initQuickCheck() {
   $("#triviaBtn").addEventListener("click", () => startTrivia());
   $("#triviaClose").addEventListener("click", () => triviaDlg.close());

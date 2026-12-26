@@ -10,6 +10,8 @@ const robe = (x, top, w, h, fill, sash = "#c08a3e") => `<path d="M${x - w / 2} $
 export const STICKER_GROUPS = [
   ["people", "People"], ["animals", "Animals"], ["nature", "Nature"], ["things", "Things"], ["christmas", "Christmas"], ["doodles", "Doodles"],
 ];
+
+
 export const STICKERS = {
   // People
   shepherd: ["people", "Shepherd", `${robe(50, 42, 40, 50, "#8aa66b")}${face(50, 30, 11)}<path d="M38 26 C 40 14, 60 14, 62 26 L 64 36 L 58 30 L 42 30 L 36 36 Z" fill="#e8dcc0" ${O}/><path d="M76 92 L 76 30 C 76 20, 88 20, 88 30" fill="none" stroke="#7a5532" stroke-width="4" stroke-linecap="round"/>`],
@@ -81,6 +83,9 @@ export const STICKERS = {
   burst: ["doodles", "Important!", `<path d="M50 4 L 58 30 L 84 16 L 70 40 L 96 50 L 70 60 L 84 84 L 58 70 L 50 96 L 42 70 L 16 84 L 30 60 L 4 50 L 30 40 L 16 16 L 42 30 Z" fill="#f6cf4a" ${O}/><path d="M50 32 L 50 56" stroke="#3b2b20" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="68" r="4.5" fill="#3b2b20"/>`],
   dots: ["doodles", "Dots", `<circle cx="22" cy="50" r="10" fill="#3b2b20"/><circle cx="50" cy="50" r="10" fill="#3b2b20"/><circle cx="78" cy="50" r="10" fill="#3b2b20"/>`],
 };
+
+
+// One sticker, ready to put on a page.
 export const stickerSvg = (id, cls = "sticker") => {
   const s = STICKERS[id];
   return s ? `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${s[1]}">${s[2]}</svg>` : "";

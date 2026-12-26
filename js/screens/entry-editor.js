@@ -39,6 +39,7 @@ import { verseTextNodes } from "./verse-tools.js";
 
 // The writing box for a new entry, or for one they tapped to read or change.
 export let entryHost = null;
+
 // The writing page for an entry. Besides the words, an entry can hold quoted verses (each with
 // a comment, thought or question), stickers, photos, maps and simple charts. The Notes kind adds
 // the lesson title, the teacher and the passage.
@@ -47,6 +48,8 @@ const QUOTE_TAGS = [
   ["thought", "💭", "Thought"],
   ["question", "❓", "Question"],
 ];
+
+// Has anything been written or added yet? Empty entries are never saved.
 const entryHasContent = (f) =>
   Boolean(
     (f.text || "").trim() ||
@@ -56,6 +59,7 @@ const entryHasContent = (f) =>
     f.quotes?.length ||
     f.pics?.length,
   );
+
 // Optional callout styles for the comment on a verse: some fun, some classy. Each one prints too.
 const CALLOUTS = [
   ["plain", "Plain"],
@@ -65,6 +69,8 @@ const CALLOUTS = [
   ["bubble", "💭 Bubble"],
   ["floral", "🌸 Floral"],
 ];
+
+// One verse card inside an entry, with its comment and its box style.
 export function quoteCardHtml(q, i, editable = true) {
   const [, tagIcon, tagLabel] = QUOTE_TAGS.find(([t]) => t === (q.tag || "comment")) || QUOTE_TAGS[0];
   const look = CALLOUTS.some(([c]) => c === q.look) ? q.look : "plain";
@@ -83,6 +89,7 @@ export function quoteCardHtml(q, i, editable = true) {
     }</div>`;
 }
 
+// Draws a chart someone made: a Venn diagram, a timeline or a comparison.
 function chartHtml(c) {
   const lines = (t) =>
     String(t || "")
@@ -124,6 +131,7 @@ function chartHtml(c) {
   return `<table class="chart-compare"><thead><tr><th>${esc(c.a || "")}</th><th>${esc(c.b || "")}</th></tr></thead><tbody>${Array.from({ length: Math.max(lines(c.left).length, lines(c.right).length) }, (_, i) => `<tr><td>${esc(lines(c.left)[i] || "")}</td><td>${esc(lines(c.right)[i] || "")}</td></tr>`).join("")}</tbody></table>`;
 }
 
+// Draws one picture in an entry, whatever kind it is (sticker, photo, map, chart, table or drawing).
 export function picHtml(p, i, editable = true) {
   const x = editable
     ? `<button type="button" class="pic-x" data-px="${i}" aria-label="Remove">✕</button>`
@@ -152,11 +160,14 @@ export function picHtml(p, i, editable = true) {
 
 // Drawings drawn on the page, so a copy for Google Docs can turn each into a picture.
 export const INK_SEEN = new Map();
+
+// A short name for a drawing on the page, so a tap can find it again.
 const inkKey = (p) => {
   const k = `i${INK_SEEN.size}`;
   INK_SEEN.set(k, p);
   return k;
 };
+
 // The words with their formatting (bold, highlights, headings), and each picture in its place.
 export function paraInk(t, pics, para) {
   const fmt = (chunk) =>
@@ -188,6 +199,7 @@ export function paraInk(t, pics, para) {
 
 // The pictures that aren't already placed in the words.
 export const loosePics = (e) => (e.pics || []).filter((p) => !placed(e.text || "", p));
+
 // Make a photo small enough to keep and sync: at most 720 pixels across.
 function shrinkPhoto(file) {
   return new Promise((resolve, reject) => {
@@ -233,7 +245,18 @@ async function fetchVerses(text) {
   };
 }
 
+// The name of the Bible version being read, such as "NASB".
 const verLabel = () => (versionList().find(([x]) => x === store.get("version")) || ["", "NASB"])[1];
+
+// Opens the writing window for a new entry (by kind) or a saved one (by id). It's the biggest
+// function in the app, because everything here works on the one entry being written. In order:
+//   1. Gather what the entry starts with, and draw the window.
+//   2. The writing area: the words, and the cursor's place in them.
+//   3. Saving as they type, and buttons for any verses they mention.
+//   4. Verse cards, pictures, charts, tables and shaded boxes.
+//   5. The toolbar: bold, highlights, fonts and things to add.
+//   6. Photos, whether chosen, pasted or dropped in.
+//   7. The Save, Close, Print and Delete buttons.
 export function openEntry(
   { id = null, kind = "day", ref = null, addQuote = null } = {},
   box = $("#entryEditor"),
@@ -241,6 +264,7 @@ export function openEntry(
   if (!box) return;
   if (entryHost && entryHost !== box) entryHost.innerHTML = "";
   entryHost = box;
+  // 1. What the entry starts with
   const e = id ? store.entry(id) : null;
   kind = e?.kind || kind;
   if (kind === "bible" && !ref)
@@ -339,6 +363,7 @@ export function openEntry(
     msg = (t) => {
       $("#entryMsg").textContent = t;
     };
+  // 2. The writing area.
   // The writing area shows the words as they'll look (bold, highlights, pictures in place),
   // and the text behind it (in #entryText) is what's kept, printed and sent.
   const rich = $("#entryRich"),
@@ -488,6 +513,7 @@ export function openEntry(
     }),
   );
   addMic(box.querySelector(".entry-editor"), ta);
+  // 3. Saving. This gathers everything in the window into one entry.
   const fields = () => ({
     kind,
     text: ta.value.trim(),
@@ -530,6 +556,7 @@ export function openEntry(
     store.saveEntry(newId, f);
     return true;
   };
+  // Waits for a short pause in the typing before saving.
   let t = 0;
   const keepSoon = () => {
     clearTimeout(t);
@@ -537,6 +564,7 @@ export function openEntry(
       if (keep()) msg("Kept as you go. Tap Save when you're done.");
     }, 700);
   };
+  // 4. Verse cards: draws them, and connects their tags, boxes and comments.
   const drawQuotes = () => {
     const q = $("#eeQuotes");
     q.innerHTML = draft.quotes.map((x, i) => quoteCardHtml(x, i)).join("");
@@ -588,6 +616,7 @@ export function openEntry(
     });
     sync();
   };
+  // Buttons on a picture: remove it, or change it.
   rich.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b || !rich.contains(b)) return;
@@ -608,6 +637,7 @@ export function openEntry(
     if (svg && rich.contains(svg))
       drawInk(draft.pics[Number(svg.dataset.iedit)].page, Number(svg.dataset.iedit));
   });
+  // Adds a picture where the cursor was.
   const addPic = (pic) => {
     pic.n = nextN(pic);
     draft.pics.push(pic);
@@ -649,6 +679,7 @@ export function openEntry(
     panel.hidden = true;
     panel.innerHTML = "";
   };
+  // The form for making or changing a chart.
   function chartForm(editAt = -1) {
     const c = editAt >= 0 ? draft.pics[editAt] : { kind: "venn" };
     const f = (id, label, v, multi, ph = "") =>
@@ -778,6 +809,7 @@ export function openEntry(
     });
     $("#boxText").focus();
   }
+  // What each button in the "Add" menu does.
   const tools = {
     box() {
       boxForm();
@@ -876,6 +908,7 @@ export function openEntry(
   );
   // The toolbar: it keeps the cursor where it was, so formatting lands on the words picked.
   const menus = { hl: $("#eeHl"), font: $("#eeFonts"), add: $("#eeAdd") };
+  // 5. The toolbar's menus open one at a time.
   const openMenu = (name) => {
     for (const [k, el] of Object.entries(menus)) {
       if (!el) continue;
@@ -891,6 +924,7 @@ export function openEntry(
     const sel = getSelection();
     return sel.rangeCount ? blockAt(sel.getRangeAt(0).startContainer) : null;
   };
+  // Bold, italic, headings and lists.
   box.querySelectorAll("[data-fmt]").forEach((b) =>
     b.addEventListener("click", () => {
       const f = b.dataset.fmt;
@@ -936,6 +970,7 @@ export function openEntry(
       keepSoon();
     }),
   );
+  // Highlight colors.
   box.querySelectorAll("[data-hl]").forEach((b) =>
     b.addEventListener("click", () => {
       restoreRange();
@@ -962,6 +997,7 @@ export function openEntry(
   // On an iPad, a tip about the small floating keyboard.
   if (/iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
     box.querySelector(".ee-kbtip").hidden = false;
+  // 6. Shrinks a photo to a sensible size, then adds it.
   const addPhotoFile = async (file) => {
     if (!file) return;
     const photos = store
@@ -1010,6 +1046,7 @@ export function openEntry(
     ev.preventDefault();
     for (const f of imgs.slice(0, 4)) await addPhotoFile(f);
   });
+  // Everything is connected, so draw what's there.
   drawQuotes();
   drawPics();
   drawRefs();
@@ -1057,6 +1094,7 @@ export function openEntry(
     if ($("#eeDate").value > todayKey()) $("#eeDate").value = todayKey();
     keep();
   });
+  // The title, the date, the openers, the extra boxes and the font
   box.querySelectorAll("[data-opener]").forEach((b) =>
     b.addEventListener("click", () => {
       draft.opener = b.dataset.opener;
@@ -1083,6 +1121,7 @@ export function openEntry(
       keep();
     }),
   );
+  // 7. Save: finish the entry, and show it in its list.
   $("#entrySave").addEventListener("click", () => {
     clearTimeout(t);
     const f = fields();
@@ -1108,6 +1147,7 @@ export function openEntry(
         `<p class="ee-saved" role="status">Saved ✓ ${esc(stampNow())}. It's listed below, and in Notes.</p>`;
     }
   });
+  // Close: keep what's written, and put the window away.
   $("#entryCancel").addEventListener("click", () => {
     clearTimeout(t);
     keep();
@@ -1123,6 +1163,7 @@ export function openEntry(
     if (saved) printNotesBook([{ id: newId, ...saved }]);
     else msg("Write something first, then print.");
   });
+  // Delete: the first tap asks, the second one does it.
   $("#entryDelete")?.addEventListener("click", () => {
     const btn = $("#entryDelete");
     if (btn.dataset.sure !== "1") {

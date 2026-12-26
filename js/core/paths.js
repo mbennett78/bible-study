@@ -332,6 +332,7 @@ export const PATHS = [
 // Books whose first readers are debated or unknown: what scholars say, and why. Shown on the
 // Audience path and in the book's introduction. Sources are standard commentaries.
 const CM = "D. A. Carson and Douglas J. Moo, An Introduction to the New Testament, 2nd ed. (Zondervan, 2005)";
+
 export const AUDIENCE_NOTES = {
   HEB: {
     status: "debated",
@@ -383,12 +384,14 @@ export function expandReading(r) {
   return Array.from({ length: to - from + 1 }, (_, i) => ({ book: id, chapter: from + i }));
 }
 
+// "GEN 1-11" becomes "Genesis 1–11", for showing on screen.
 export function readingLabel(r) {
   const [id, range] = r.split(" ");
   return range ? `${BOOK_BY_ID[id].name} ${range.replace("-", "–")}` : BOOK_BY_ID[id].name;
 }
 
 const cache = new Map();
+
 // Flat, ordered list of every chapter in a path, each tagged with its stage.
 export function pathChapters(pathId) {
   if (cache.has(pathId)) return cache.get(pathId);

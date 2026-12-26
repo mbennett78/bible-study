@@ -26,6 +26,7 @@ function passingFlock() {
 }
 /* ---------- Kids' storybook: tap surprises ---------- */
 
+// Starts the extra motion. Runs once, when the app starts.
 export function initLively() {
   (function flockLater() {
     setTimeout(

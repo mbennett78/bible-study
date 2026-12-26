@@ -14,6 +14,7 @@ const MIC_SAYS = {
   nomic: "I couldn't find a microphone on this device. You can type instead.",
   denied: "The microphone is off for Bible Study.",
 };
+
 // The other way to talk: every iPhone, iPad and Android keyboard has its own microphone.
 // Big, plain steps, and one large button that opens the keyboard (it has to be a tap: Apple
 // won't let an app open the keyboard by itself).
@@ -75,6 +76,8 @@ export function addMic(wrap, ta) {
 
 // Before the device's own "allow the microphone?" question, say plainly why it's asking.
 const micSheet = document.createElement("dialog");
+
+// Explains, once, why the device is about to ask to use the microphone.
 export function explainMic() {
   if (store.get("micExplained")) return Promise.resolve(true);
   return new Promise((done) => {
@@ -98,6 +101,7 @@ export function explainMic() {
   });
 }
 
+// Says in plain words what went wrong with the microphone, and how to fix it.
 export function micTrouble(kind) {
   if (kind === "denied") {
     micSheet.innerHTML = `<div class="wb-icon mic-round" aria-hidden="true">${MIC}</div>
@@ -118,6 +122,7 @@ export function micTrouble(kind) {
   }
 }
 
+// Adds the microphone help window to the page. Runs once, when the app starts.
 export function initMicrophone() {
   micSheet.className = "welcome-back mic-sheet";
   micSheet.setAttribute("aria-label", "Using the microphone");

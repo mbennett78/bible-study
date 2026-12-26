@@ -19,6 +19,7 @@ import { SHEETS, shortParas, sourcesFold, studyPart, studySheet, wireStudyPart }
 
 /* ---------- Study notes: map, history, science, words, views, sources ---------- */
 export let notesTab = ""; // which part of Reference & Resources is open; "" is its list
+
 // Every name is shown twice when it changed: brown for its name in Bible times, blue for
 // today's. A key under the map says which is which.
 export const shortNow = (t) =>
@@ -36,6 +37,7 @@ function openInHtml(book, chapter) {
     <p class="muted small-print open-note" id="openNote" hidden></p></div>`;
 }
 
+// The links that open this passage in another Bible app or website.
 function wireOpenIn(el) {
   el.querySelector("#openOlive")?.addEventListener("click", () => {
     const t = setTimeout(() => {
@@ -65,10 +67,12 @@ const REF_TILES = {
   sources: ["📚", "Sources"],
   mine: ["📝", "My notes"],
 };
+
 // Reference & Resources is a pull-out panel, never under the Bible text. Beside the text (wide
 // screens) a tab on its edge pushes it away, giving the text the room, and pulls it back out. It
 // stays how it was left.
 let refTab;
+
 // Small screens (phones, upright iPads): there's no room beside the text, so a tab on the right
 // edge slides the panel over the page and back, without leaving the verse.
 const refDrawer = Object.assign(document.createElement("aside"), {
@@ -76,13 +80,18 @@ const refDrawer = Object.assign(document.createElement("aside"), {
   className: "ref-drawer",
   hidden: true,
 });
+
 let refEdge;
+
 const refScrim = Object.assign(document.createElement("div"), {
   className: "margin-scrim ref-scrim",
   hidden: true,
 });
+
 let drawerFrom = 0,
   refAt = ""; // the chapter it was put away on
+
+// Pulls the panel out, or puts it away. On wide screens it sits beside the text instead.
 export function setRefDrawer(out) {
   if (out !== refDrawer.hidden) return;
   if (out) {
@@ -132,12 +141,14 @@ export function checkRefSide() {
   return side;
 }
 
+// Matches the page to whether the panel beside the text is folded away.
 function syncRefFold() {
   const folded = Boolean(store.get("refFolded"));
   document.body.classList.toggle("ref-folded", folded);
   nameTab(refTab, !folded, "Reference & Resources");
 }
 
+// Folds or unfolds the panel beside the text, keeping the reading place.
 function foldRef(folded) {
   if (Boolean(store.get("refFolded")) === folded) return;
   keepingVerse(() => {
@@ -152,6 +163,7 @@ export function showRef() {
   else setRefDrawer(true);
 }
 
+// Puts the notes box back where it lives before the panel is drawn again, so typing isn't lost.
 function journalHome() {
   // Put the chapter journal back in its own box before the Reference section is redrawn.
   const ji = $("#journalInner"),
@@ -160,6 +172,7 @@ function journalHome() {
   if (jb) jb.hidden = false;
 }
 
+// How many notes this person has written on a chapter.
 function myNotesCount(book, chapter) {
   const key = `${book}.${chapter}`;
   const old = store.journalEntry(book, chapter);
@@ -171,6 +184,7 @@ function myNotesCount(book, chapter) {
 
 // The list: the story behind the chapter first, in three wide buttons, then everything else.
 const REF_MAIN = ["history", "where", "stage"];
+
 const REF_GROUPS = [
   [
     "Study the verses",
@@ -180,6 +194,7 @@ const REF_GROUPS = [
   ],
   ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2],
 ];
+
 // Each part's color, from the look's four study colors: the same on its button and on its page.
 const REF_TONE = {
   history: 1,
@@ -188,6 +203,7 @@ const REF_TONE = {
   ...Object.fromEntries(REF_GROUPS.flatMap(([, , ids, tone]) => ids.map((id) => [id, tone]))),
 };
 
+// The panel's first page: a button for each kind of resource, in labeled boxes.
 function refListHtml(has, subs) {
   const tile = (id, main) =>
     `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
@@ -208,6 +224,7 @@ function refHead(book, chapter) {
   return `<div class="ref-head">${notesTab ? `<button type="button" class="ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
 }
 
+// Connects everything on the page of the panel that was just drawn.
 function wireRef(el, book, chapter) {
   syncRefFold();
   el.querySelector("[data-print-notes]")?.addEventListener("click", () => printNotes(book, chapter));
@@ -256,10 +273,15 @@ function wireRef(el, book, chapter) {
   }
 }
 
+// The page for a person's own notes on the chapter.
 function mineHtml(book, chapter) {
   return `<p class="muted small-print">Your study notes on ${esc(refName({ book, chapter }))}. All your notes are in Notes, in the menu.</p><div id="refJournalSlot" class="ref-journal"></div>`;
 }
 
+// Draws the panel for a chapter. There are three cases:
+//   1. Nothing chosen: the list of resources.
+//   2. A page every chapter has, like Search or Strong's.
+//   3. A page made from this chapter's study notes, with its sources.
 export function renderNotes(book, chapter) {
   const el = $("#studyNotes");
   journalHome();
@@ -272,6 +294,7 @@ export function renderNotes(book, chapter) {
     SHEETS[id] || ["strongs", "search", "mine"].includes(id) || Boolean(id === "sources" ? n : secFor(id));
   if (notesTab && !has(notesTab)) notesTab = "";
   el.dataset.at = notesTab;
+  // 1. The list of resources
   if (!notesTab) {
     const era = eraFor(book, chapter),
       past = sec("history")?.items || [];
@@ -316,6 +339,7 @@ export function renderNotes(book, chapter) {
     wireRef(el, book, chapter);
     return;
   }
+  // 3. Study notes: sources are numbered, and linked from each note
   const srcKeys = Object.keys(n.sources);
   const cite = (ids) =>
     ids?.length
@@ -376,6 +400,7 @@ export function renderNotes(book, chapter) {
       : ABOUT[notesTab],
     body,
   );
+  // Connect the buttons
   el.querySelectorAll("[data-verse]").forEach((b) =>
     b.addEventListener("click", () => {
       const v = parseInt(String(b.dataset.verse).split(":")[1], 10);
@@ -392,10 +417,12 @@ export function renderNotes(book, chapter) {
   );
 }
 
+// Chooses which page of the panel is showing.
 export const setNotesTab = (value) => {
   notesTab = value;
 };
 
+// Adds the Reference & Resources tab. Runs once, when the app starts.
 export function initResources() {
   refTab = pullTab(
     "refTab",

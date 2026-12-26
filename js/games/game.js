@@ -10,10 +10,14 @@ import { BUDDY_SVG } from "../buddy/buddy.js";
 
 export const MAX_PLAYERS = 20;
 const BOOK_NAME = Object.fromEntries(BOOKS.map((b) => [b.id, b.name]));
+
 // Every fourth question is golden: worth double stars.
 const isGolden = (turn) => turn % 4 === 3;
 const bookAt = Object.fromEntries(BOOKS.map((b, i) => [b.id, i]));
+
+// Is a book between these two in the Bible?
 const range = (from, to) => (b) => bookAt[b] >= bookAt[from] && bookAt[b] <= bookAt[to];
+
 export const SCOPES = [
   ["all", "Whole Bible", () => true],
   ["ot", "Old Testament", range("GEN", "MAL")],
@@ -26,6 +30,8 @@ export const SCOPES = [
   ["letters", "Acts and the Letters", range("ACT", "JUD")],
   ["revelation", "Revelation", range("REV", "REV")],
 ];
+
+// Puts a list in a random, fair order.
 const shuffle = (arr) => {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -49,6 +55,8 @@ export const TOPICS = [
   ["arts", "Music, poetry and crafts", "🎨"],
   ["connections", "Old and New connections", "🔗"],
 ];
+
+// The topic a question belongs to.
 export function topicOf(q) {
   if (q.topic) return q.topic;
   if (q.kind === "connection") return "connections";
@@ -144,6 +152,8 @@ export const LEVELS = [
   [330, "Wise Teacher", "🦉"],
   [480, "Faithful Sage", "👑"],
 ];
+
+// The level that goes with a number of stars, and how far it is to the next.
 export function levelFor(stars) {
   let i = 0;
   while (i + 1 < LEVELS.length && stars >= LEVELS[i + 1][0]) i++;
@@ -198,6 +208,8 @@ export const BADGES = [
 // their own). mastered: question ids answered right at least once. best: best % per part of
 // the Bible. goal: questions a week (0 = no goal). week: { start, n } for the current week.
 const GOALS = [0, 10, 25, 50, 100];
+
+// What someone has before their first game.
 export const emptyProgress = () => ({
   mastered: [],
   best: {},
@@ -214,6 +226,8 @@ export const emptyProgress = () => ({
   topics: [],
   badges: {},
 });
+
+// The name a best score is saved under.
 const bestKey = (scopeId, topic = "any") => (topic === "any" ? scopeId : `${scopeId}+${topic}`);
 
 // Monday of this week, as YYYY-MM-DD in local time.
@@ -299,7 +313,10 @@ const CHEERS = [
   "Exactly!",
   "Nicely done!",
 ];
+
 const KIND = ["Not quite.", "Good try!", "Close one.", "Now you know!"];
+
+// A cheer for several right answers in a row.
 export function streakShout(n) {
   if (n >= 10) return `🔥 ${n} in a row! Unstoppable!`;
   if (n === 7) return "🔥 7 in a row! A perfect number!";
@@ -311,6 +328,8 @@ export function streakShout(n) {
 /* ---------- Sound effects (Web Audio, no files to download) ---------- */
 // Quiet, short tones. They follow the device volume, and on iPhone and iPad the silent switch.
 let audio = null;
+
+// Plays a few notes. The sounds are made here, so there are no sound files.
 function tone(notes, { type = "sine", gap = 0.12, length = 0.18, volume = 0.18 } = {}) {
   try {
     if (navigator.audioSession) navigator.audioSession.type = "ambient";
@@ -339,6 +358,7 @@ function tone(notes, { type = "sine", gap = 0.12, length = 0.18, volume = 0.18 }
   }
 }
 
+// The sound for each moment in the games.
 export const SOUNDS = {
   right: () => tone([784, 1047], { type: "triangle" }),
   wrong: () => tone([220, 196], { type: "sine", gap: 0.15, length: 0.25, volume: 0.12 }),
@@ -400,14 +420,18 @@ export function confetti(host, colors, count = 140) {
     else c.remove();
   })();
 }
+
 /* ---------- Drawn pieces: medals, laurel emblems, stars ---------- */
 // Colors come from the look (CSS variables), so every badge matches the theme.
 const miniBuddy = (cls = "") =>
   `<span class="buddy buddy-inline ${cls}" aria-hidden="true">${BUDDY_SVG}</span>`;
+
 const GRADIENTS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f2c84b"/><stop offset="1" stop-color="#b9831a"/></linearGradient>
   <radialGradient id="gFace" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4ead2"/></radialGradient>
 </defs></svg>`;
+
+// Draws a badge.
 export function medal(icon, { locked = false, fresh = false, label = "" } = {}) {
   return `<span class="medal${locked ? " locked" : ""}${fresh ? " fresh" : ""}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>
     <svg viewBox="0 0 64 80" aria-hidden="true" focusable="false">
@@ -418,6 +442,7 @@ export function medal(icon, { locked = false, fresh = false, label = "" } = {}) 
     </svg><span class="m-ico">${locked ? "🔒" : icon}</span></span>`;
 }
 
+// Draws the olive branches around a level's medal.
 function laurel(level) {
   // Two olive branches curving up from the bottom around the medal.
   const leaves = [];
@@ -439,14 +464,25 @@ function laurel(level) {
     <span class="l-ico">${level.icon}</span><span class="l-num">${level.n}</span></span>`;
 }
 
+// A row of stars, filled in up to n.
 const starRow = (n, of = 3, cls = "") =>
   `<span class="g-stars ${cls}" aria-label="${n} star${n === 1 ? "" : "s"}">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? "on" : ""}" style="--d:${i * 0.12}s">★</i>`).join("")}</span>`;
+
+// A progress bar.
 const bar = (have, of) =>
   `<span class="g-bar" aria-hidden="true"><i style="width:${of ? Math.min(100, Math.round((have / of) * 100)) : 0}%"></i></span>`;
+
+// The label that goes with an id in a list of choices.
 const nameOf = (list, id) => (list.find(([v]) => v === id) || list[0])[1];
 
 // deps: { store, esc, lively(), lookColors(), myName() }
 //   lively(): true when the person's Pictures setting allows confetti and animation.
+//
+// Builds the quiz game. The screens, in the order someone meets them:
+//   1. renderSetup: who's playing, which part of the Bible, and how many questions.
+//   2. showQuestion: one question, with its timer and helpers.
+//   3. answer: right or wrong, and why.
+//   4. finish: the score, and any badges earned.
 export function createGame({ store, esc, lively, lookColors, myName }) {
   const dlg = document.createElement("dialog");
   dlg.className = "game";
@@ -461,6 +497,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     }
   });
 
+  // Everything the games have saved, with starting values filled in.
   const saved = () => {
     const g = { players: [], board: {}, seen: [], sound: true, last: {}, ...(store.get("game") || {}) };
     g.mine = { ...emptyProgress(), ...(g.mine || {}) };
@@ -473,6 +510,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
   // Every game screen has a sound switch at the top, next to Close.
   const sndBtn = () =>
     `<button type="button" class="g-snd" data-snd aria-pressed="${saved().sound}" aria-label="Sound effects ${saved().sound ? "on" : "off"}">${saved().sound ? SPEAKER_ON : SPEAKER_OFF}</button>`;
+  // Puts a screen in the window.
   const paint = (html) => {
     dlg.classList.toggle("still", !lively());
     dlg.innerHTML = GRADIENTS + html;
@@ -506,6 +544,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     if (!dlg.open) dlg.showModal();
   }
 
+  // A row of choices to tap.
   function chips(list, current, attr) {
     return list
       .map(
@@ -551,6 +590,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     </section>`;
   }
 
+  // 1. Setting up a game
   function renderSetup() {
     stopTimer();
     const s = saved();
@@ -724,6 +764,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     };
   }
 
+  // Deals the questions and starts.
   function start(names) {
     const s = saved();
     const need = setup.count * names.length;
@@ -761,6 +802,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     showQuestion();
   }
 
+  // 2. One question
   function showQuestion() {
     stopTimer();
     const q = play.deck[play.turn];
@@ -853,6 +895,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     }, 100);
   }
 
+  // 3. The answer
   function answer(choice) {
     if (dlg.querySelector("[data-pick][disabled]:not(.gone)")) return;
     stopTimer();
@@ -905,6 +948,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     };
   }
 
+  // 4. The end of the game
   function finish() {
     const s = saved();
     const asked = play.deck.map((q) => q.id);

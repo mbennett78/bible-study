@@ -27,6 +27,7 @@ export function ctNow(ms = globalThis.__buddyNow ?? Date.now()) {
   return { y, m, d, h, min, key };
 }
 
+// How old Buddy turns in a given year.
 export const ageIn = (y) => y - BORN;
 
 // Days until Christmas (0 on Christmas Day), or -1 after it.
@@ -79,4 +80,5 @@ export function dayMood(t = ctNow(), cheered = false) {
   return r < happy ? "happy" : r < calm ? "calm" : r < grumpy ? "grumpy" : "sleepy";
 }
 
+// His mood changes every three hours; this names the three hours it is now.
 export const moodBlock = (t = ctNow()) => `${t.key}:${Math.floor(t.h / 3)}`;

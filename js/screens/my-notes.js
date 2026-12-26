@@ -28,6 +28,7 @@ import { bookIndex, norm } from "./passage-picker.js";
 import { printPages } from "./printing.js";
 import { linkRefs, refButton, scanRefs } from "./scripture-links.js";
 
+// What to call a note that has no title.
 export function defaultHeading(e) {
   if (e.kind === "church") return "Notes";
   if (e.kind === "class") return "Bible class";
@@ -40,6 +41,12 @@ export function defaultHeading(e) {
 let notesFilter = "all",
   notesBy = "date",
   tappedNote = null;
+
+// Draws the My Notes page. Step by step:
+//   1. Find the notes that match the search and the filter.
+//   2. Put them in order: by date, by Bible study or by passage.
+//   3. Draw each one in full, the way it looks printed.
+//   4. Connect the buttons for changing, deleting, printing and choosing.
 export function renderNotesList(justSaved = null) {
   const el = $("#notesList");
   if (!el) return;
@@ -199,6 +206,8 @@ export function renderNotesList(justSaved = null) {
 // Choosing which notes to print: tick the ones you want, then print them (or save as a PDF).
 let choosing = false;
 const picked = new Set();
+
+// The Print button says how many notes it will print.
 function syncPrintButtons() {
   const all = shownNotes();
   const pb = $("#printNotes"),
@@ -218,6 +227,7 @@ function syncPrintButtons() {
   cb.textContent = choosing ? "Done choosing" : "☑ Choose which to print";
 }
 
+// The dates these notes cover, such as "Nov 2 – Dec 25, 2026".
 const noteRange = (list) => {
   const d = list.map((e) => dayOf(e.created)).sort();
   const f = (x) =>
@@ -228,10 +238,13 @@ const noteRange = (list) => {
     });
   return d[0] === d[d.length - 1] ? f(d[0]) : `${f(d[0])} to ${f(d[d.length - 1])}`;
 };
+
+// The Bible studies these notes belong to.
 const studyPathsLine = (list) => {
   const p = [...new Set(list.map((e) => PATH_BY_ID[e.path]?.name).filter(Boolean))];
   return p.length ? ` · ${p.join(", ")} path${p.length > 1 ? "s" : ""}` : "";
 };
+
 // Notes on paper: each note with its heading, date, passage, verses, tables and pictures.
 export function printNotesBook(list, title = "My Notes") {
   if (!list.length) {
@@ -240,11 +253,13 @@ export function printNotesBook(list, title = "My Notes") {
   }
   const name = (store.get("name") || "").trim();
   const days = [...new Set(list.map((e) => dayOf(e.created)))].sort();
+  // Bold, highlights and pictures print the way they look on screen.
   const para = (t) =>
     esc(t)
       .split(/\n{2,}/)
       .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
       .join("");
+  // One note on paper
   const one = (e) => `<section class="pn-note nk-${e.kind}">
       <p class="pn-meta">${esc(NOTE_LABEL[e.kind] || KIND[e.kind]?.label || "Note")} · ${esc(stampNow(new Date(e.created)))}</p>
       <h2>${esc(NOTE_KINDS.includes(e.kind) ? e.title || defaultHeading(e) : e.title || entryLabel(e))}</h2>
@@ -291,6 +306,7 @@ function notePassage(e) {
   return f ? { book: f.book, chapter: f.chapter, name: `${BOOK_BY_ID[f.book].name} ${f.chapter}` } : null;
 }
 
+// The notes that match the search box and the filter.
 function shownNotes() {
   const q = norm($("#notesSearch")?.value || "");
   return store.allEntries().filter(
@@ -309,10 +325,12 @@ function shownNotes() {
   );
 }
 
+// Shows only one kind of note.
 export const setNotesFilter = (value) => {
   notesFilter = value;
 };
 
+// Connects the buttons on the My Notes page. Runs once, when the app starts.
 export function initMyNotes() {
   $("#notesBy")
     ?.querySelectorAll("[data-by]")

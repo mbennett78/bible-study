@@ -25,6 +25,7 @@ export const PATH_ICONS = {
   general: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.7 4.5 9 4.5 12 6.3c3-1.8 6.3-1.8 9-.8v13c-2.7-1-6-1-9 .8-3-1.8-6.3-1.8-9-.8zM12 6.3v13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
 };
 
+// The cards for the four Bible studies. The one in progress comes first.
 export function pathCardsHtml() {
   const active = store.get("activePath");
   const card = (id, featured = false) => {
@@ -54,6 +55,7 @@ export function pathCardsHtml() {
   return `<div class="path-cards four">${card(mine, true)}${studies.map((id) => card(id)).join("")}</div>`;
 }
 
+// Tapping a card starts that study, or carries on with it.
 export function wirePathCards(root) {
   root.querySelectorAll("[data-start]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -113,12 +115,14 @@ const DAILY_PARTS = [
   ["question", "Think about (a question)"],
   ["prayer", "Prayer"],
 ];
+
 // Only the verse shows until someone turns the others on under "Choose what shows".
 export const dailyOn = (k) => {
   const d = store.get("daily") || {};
   return d[k] ?? k === "verse";
 };
 
+// Today's verse, readings, question and prayer: only the parts this person has turned on.
 function dailyHtml() {
   const t = dailyToday();
   const v = t.verse,
@@ -174,6 +178,7 @@ export function verseFromHtml(html, v) {
   return frag.textContent.replace(/\s+/g, " ").trim();
 }
 
+// Connects the buttons in the daily section.
 function wireDaily(root) {
   const t = dailyToday();
   root.querySelectorAll("[data-dgo]").forEach((b) =>

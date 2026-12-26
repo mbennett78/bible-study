@@ -14,12 +14,16 @@ import { setRefDrawer } from "./resources.js";
 import { createSplit, splitContent } from "./split.js";
 
 let beforeSplit = "study"; // where ✕ goes back to
+
 // The split screen opens on Verse by verse. It can show another open passage instead, so two
 // passages can be read together: splitWith is that passage, and splitWords its text.
 export let splitWith = null,
   splitWords = null,
   splitPick = false;
+
+// Are these the same chapter?
 export const samePlace = (a, b) => Boolean(a && b && a.book === b.book && a.chapter === b.chapter);
+
 // Going to the passage that's in the split screen trades places with the one being read.
 export function splitSwap(book, chapter) {
   const from = store.get("last");
@@ -27,6 +31,7 @@ export function splitSwap(book, chapter) {
     splitWith = samePlace(from, splitWith) ? null : { book: from.book, chapter: from.chapter };
 }
 
+// The other passage in the split screen, loading its words if needed.
 function splitPassage() {
   const { book, chapter } = splitWith,
     version = store.get("version"),
@@ -60,6 +65,7 @@ function splitPassage() {
   };
 }
 
+// What the split screen can show: notes, an open passage, or another one.
 function splitChoices() {
   const t = passTabs(),
     last = store.get("last");
@@ -70,6 +76,7 @@ function splitChoices() {
   ];
 }
 
+// Someone picked what to show in the split screen.
 export function splitChoose(v) {
   if (v === "+") {
     split.render(); // the list keeps saying what's showing until a passage is picked
@@ -82,7 +89,10 @@ export function splitChoose(v) {
   splitWith = v ? keyRef(v) : null;
   split.render();
 }
+
 export let split;
+
+// Changes how they read, keeping the place in the text.
 function pickReadMode(mode) {
   const was = store.get("readMode");
   if (mode === was) return;
@@ -99,10 +109,12 @@ function pickReadMode(mode) {
   updateFollow();
 }
 
+// The next passage chosen goes beside this one.
 export const setSplitPick = (value) => {
   splitPick = value;
 };
 
+// Builds the split screen and connects the three buttons. Runs once, when the app starts.
 export function initReadModes() {
   split = createSplit({
     reader: () => $("#reader"),
