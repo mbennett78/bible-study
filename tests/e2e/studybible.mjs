@@ -21,12 +21,29 @@ try {
   // Reference section
   await page.click("#refEdge"); await page.waitForTimeout(300);
   check("a clearly marked Reference & Resources panel, in its pull-out tab", /Reference & Resources/.test(await page.textContent("#studyNotes")) && await page.isVisible("#refDrawer #studyNotes"));
-  const tiles = await page.$$eval(".ref-tile", (a) => a.map((t) => [t.dataset.tab, t.getBoundingClientRect().width, t.getBoundingClientRect().height]));
+  const tiles = await page.$$eval(".ref-tile", (a) => a.map((t) => { const b = t.getBoundingClientRect(); return [t.dataset.tab || "print", b.width, b.height, b.bottom]; }));
+  check("Background, the maps and Setting the stage come first, wide", tiles.slice(0, 3).map((t) => t[0]).join() === "history,where,stage" && tiles.slice(0, 3).every((t) => t[1] > 350 && t[2] >= 64), JSON.stringify(tiles.slice(0, 4)));
+  check("everything else is under them, Print too", ["verses", "views", "xref", "words", "strongs", "mine", "search", "sources", "print"].every((x) => tiles.some((t) => t[0] === x)), tiles.map((t) => t[0]).join());
+  check("every button is finger size and on the screen without scrolling", tiles.every((t) => t[2] >= 48 && t[3] <= 1180));
+  // Each one opens in place of the list, starting at its top, with the way back always in view
+  for (const [id, words] of [["history", /The setting of Genesis/], ["where", /The places/], ["stage", /Written by/], ["xref", /Key passages/], ["strongs", /Names of God/], ["search", /what a verse is about/], ["sources", /Look it up/], ["words", /Strong's/]]) {
+    await page.click(`#refDrawer .ref-tile[data-tab="${id}"]`); await page.waitForTimeout(400);
+    await page.$eval("#refDrawer", (d) => d.scrollTo(0, 600));
+    check(`${id} opens from the list, and goes back`, words.test(await page.textContent("#refPanel")) && !(await page.$(".ref-tiles")) && (await page.locator("#refDrawer .ref-all").boundingBox()).y < 40 && (await page.locator("#refClose").boundingBox()).y < 40);
+    await page.click("#refDrawer .ref-all"); await page.waitForTimeout(100);
+  }
+  check("the list comes back, on the button that was tapped", await page.evaluate(() => document.activeElement.dataset.tab) === "words" && (await page.$$(".ref-tile")).length === tiles.length);
+  await page.click('.ref-tile[data-tab="where"]'); await page.waitForTimeout(400);
+  await page.locator("#refDrawer .map-place.is-eden").first().dispatchEvent("click");
+  check("a place on the panel's map explains itself", /Eden/.test(await page.textContent("#refDrawer #ssMapNote")));
+  await page.click("#refDrawer .ref-all"); await page.click('.ref-tile[data-tab="xref"]'); await page.click("#refDrawer .xref"); await page.waitForTimeout(300);
+  check("a cross-reference from the panel opens in a window", await page.isVisible(".study-sheet .ss-passage"));
+  await page.click(".study-sheet [data-ss-back]"); await page.waitForTimeout(200);
+  check("and Back returns to the panel", !(await page.isVisible(".study-sheet")) && await page.isVisible("#refDrawer .xref"));
+  await page.click("#refDrawer .ref-all");
   await page.click("#refEdge"); await page.waitForTimeout(300);
-  check("square tiles, three across on iPad", tiles.length >= 6 && new Set(tiles.slice(0, 3).map((t) => Math.round(t[1]))).size === 1 && tiles[0][2] >= 90, JSON.stringify(tiles.slice(0, 4)));
-  check("no Science tile", !tiles.some((t) => t[0] === "science"));
   // Map: two colors and a key, with Eden marked
-  check("Background, Cross-references and When and where moved above the passage", !(await page.$('.ref-tile[data-tab="map"], .ref-tile[data-tab="where"], .ref-tile[data-tab="xref"], .ref-tile[data-tab="history"]')) && (await page.$$("#studyBtns [data-sheet]")).length === 4);
+  check("the four study buttons are still above the passage", (await page.$$("#studyBtns [data-sheet]")).length === 4);
   await page.click('#studyBtns [data-sheet="where"]'); await page.waitForTimeout(500);
   check("map names in two colors", (await page.$$(".notes-map .nm-then")).length > 3 && (await page.$$(".notes-map .nm-now")).length > 3);
   check("the map has a key", /Bible times/.test(await page.textContent(".notes-map .map-key")) && /today/.test(await page.textContent(".notes-map .map-key")));
@@ -76,6 +93,7 @@ try {
   const ent = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("bible-study:v1")).entries || {}));
   check("the quote, its question, sticker and chart are saved", ent.some((e) => e.quotes?.[0]?.tag === "question" && e.quotes[0].note === "Why rest?" && e.pics?.length === 2));
   check("it's listed with this passage's notes", /God finished His work/.test(await page.textContent("#refPanel")));
+  await page.$eval("#studyNotes .ref-all", (b) => b.click());
   check("My notes tile counts it", /1 note/.test(await page.textContent('.ref-tile[data-tab="mine"]')));
 
   // Find a verse
