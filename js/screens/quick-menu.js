@@ -106,9 +106,9 @@ function renderBuddyToggles() {
   $("#buddyToggles").innerHTML =
     `<label class="field buddy-name-field">His name<input id="buddyNameInput" type="text" autocomplete="off" maxlength="16" value="${esc(buddyName())}"></label>` +
     [
-      ["buddy", "Show my study buddy"],
+      ["buddy", "Show him on the screen"],
       ["buddyvisits", "He says hi, does tricks and celebrates holidays now and then"],
-      ["buddysleepy", "He naps more and plays less (quieter)"],
+      ["buddysleepy", "Keep him quieter: he naps more and plays less"],
       ...(canSpeak ? [["buddyvoice", "He talks out loud (uses the read-aloud voice)"]] : []),
     ]
       .map(

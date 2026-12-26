@@ -77,7 +77,6 @@ const defaults = {
   micExplained: false, // the "why the microphone?" note has been shown
   helperStyle: "", // "" | "simple" | "deep": how the Bible helper answers
   daily: {}, // which parts of Today show on Home: { verse, readings, question, prayer } (only the verse by default)
-  tourSeen: false, // the welcome tour has been shown (it can always be replayed)
   buddyTogether: 0, // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
   buddyMemory: [], // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
   style: "classic", // the default look for new people; every look is listed in js/screens/looks.js

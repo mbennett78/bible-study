@@ -133,6 +133,7 @@ try {
         (await page.$$("#familyPanel .fam-list li")).length === 2,
       await text(page, "#familyPanel"),
     );
+    await page.click("#familyLooks > summary");
     await page.click("#familyLooksGo");
     await page.waitForTimeout(500);
     const looks = await text(page, "#familyLooks");
@@ -158,12 +159,13 @@ try {
       await text(page, "#familyPanel .fam-list li:nth-child(2)"),
     );
     check(
-      "the organizer's tools go key box, then save for the family, then the family list",
+      "the organizer's tools go family list, family code, then the keys with save for the family",
       await page.$eval(
         "#organizerBox",
         (d) =>
-          [...d.querySelectorAll("#bibleTextCard, #familyKeyCard, #familyPanel")].map((x) => x.id).join() ===
-          "bibleTextCard,familyKeyCard,familyPanel",
+          [...d.querySelectorAll("#familyPanel, #familyCode, #bibleTextCard, #familyKeyCard")]
+            .map((x) => x.id)
+            .join() === "familyPanel,familyCode,bibleTextCard,familyKeyCard",
       ),
     );
     // If Supabase's own "Verify JWT" check stops the function, say exactly what to switch off.

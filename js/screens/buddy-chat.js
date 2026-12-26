@@ -23,7 +23,7 @@ import { store } from "../core/store.js";
 import { versionList } from "./bible-versions.js";
 import { buddy, buddyName, buddySpeak, studyMs } from "./buddy-visits.js";
 import { quest } from "./games.js";
-import { revealSetting } from "./help.js";
+import { revealSetting } from "./settings-layout.js";
 import { explainMic, hush, micTrouble } from "./microphone.js";
 import { railMode, showView } from "./navigation.js";
 import { openChapter } from "./reader.js";

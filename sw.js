@@ -22,7 +22,7 @@ const SHELL = [
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "microphone", "my-notes",
     "my-reading", "navigation", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",
-    "scripture-links", "seasonal-prayers", "settings", "setup", "sign-in", "split", "strongs",
+    "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "strongs",
     "study-paths", "study-sheet", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [

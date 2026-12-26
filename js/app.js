@@ -38,7 +38,7 @@ import { initEverythingWritten } from "./screens/everything-written.js";
 import { initFindVerse } from "./screens/find-verse.js";
 import { initFollowAlong } from "./screens/follow-along.js";
 import { initGames } from "./screens/games.js";
-import { initHelp, savedNote } from "./screens/help.js";
+import { initHelp } from "./screens/help.js";
 import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
 import { initJournalLock } from "./screens/journal-lock.js";
@@ -59,6 +59,7 @@ import { initReadModes } from "./screens/read-modes.js";
 import { initReader, openChapter } from "./screens/reader.js";
 import { initResources } from "./screens/resources.js";
 import { initScriptureLinks } from "./screens/scripture-links.js";
+import { initSettingsLayout, savedNote } from "./screens/settings-layout.js";
 import { initSettings } from "./screens/settings.js";
 import {
   SETUP_STEPS,
@@ -73,7 +74,7 @@ import {
 } from "./screens/setup.js";
 import { RESET_KEY, STARTER_KEY, askNewPassword, flag, initSignIn, showGate } from "./screens/sign-in.js";
 import { initStudySheet } from "./screens/study-sheet.js";
-import { initTour, maybeStartTour } from "./screens/tour.js";
+import { initTour } from "./screens/tour.js";
 import { initUpdates } from "./screens/updates.js";
 import { initVerseTools } from "./screens/verse-tools.js";
 import { initWordStudy } from "./screens/word-study.js";
@@ -145,6 +146,7 @@ setupAccountButton();
 inviteWelcome();
 initTour();
 initHelp();
+initSettingsLayout();
 initUpdates();
 initInstall();
 initLively();
@@ -286,7 +288,7 @@ function openFirstWindow() {
   ) {
     openSetup(0);
     merryChristmas();
-  } else if (setupState() === "done") maybeStartTour();
+  }
   // Came in from a "Forgot your password?" email, or still on the starter password: ask for a
   // new one. (During first-time setup the password step does this instead.)
   if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {

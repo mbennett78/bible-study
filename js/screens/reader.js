@@ -21,7 +21,7 @@ import { buddy, buddyFeelsPassage } from "./buddy-visits.js";
 import { celebrate, friendWhich, setFriendWhich } from "./celebrations.js";
 import { renderMargin } from "./drawers.js";
 import { setFollowKey, updateFollow } from "./follow-along.js";
-import { revealSetting } from "./help.js";
+import { revealSetting } from "./settings-layout.js";
 import { applyInvite } from "./invite.js";
 import { renderJournal } from "./journal.js";
 import { updateFavorite, updateVisitLine } from "./my-reading.js";

@@ -20,11 +20,10 @@ import { openChapter } from "./reader.js";
 import { birthdayPicker, wireBirthday } from "./settings.js";
 import { RESET_KEY, STARTER_KEY, flag, passwordProblem } from "./sign-in.js";
 import { updatePathBits } from "./study-paths.js";
-import { startTour } from "./tour.js";
 
 /* ---------- First-time setup (and "Set up app" in Settings) ---------- */
 // Shown once, the first time someone opens the app: name, their own password (in place of
-// the starter one), the look, then the tour or "maybe later". After that it all lives in
+// the starter one), the look, then the Bible version. After that it all lives in
 // Settings and the ⋮ menu and never asks again.
 export let SETUP_STEPS = [
   { id: "welcome", title: "Welcome", done: () => Boolean(store.get("name").trim()) },
@@ -32,7 +31,6 @@ export let SETUP_STEPS = [
   { id: "look", title: "Bible Appearance", done: () => Boolean(store.get("setup")?.look) },
   { id: "key", title: "Your Bible key", done: () => Boolean(store.get("apiBibleKey")) },
   { id: "version", title: "Your Bible version", done: () => Boolean(store.get("setup")?.version) },
-  { id: "tour", title: "A quick tour", done: () => Boolean(store.get("tourSeen")) },
 ];
 let setupAt = 0;
 // "new": nothing chosen yet on this device. "started": begun but not finished. "done": finished or put off.
@@ -96,7 +94,6 @@ function closeSetup(finished) {
   $("#setup").close();
   renderSetupCard();
   showView("home");
-  store.set("tourSeen", true); // the tour was offered in setup; it stays in the menu and ❓
   setupAccountButton();
 }
 
@@ -111,8 +108,7 @@ export function renderSetup() {
   $("#setupStepLabel").textContent = `Step ${setupAt + 1} of ${SETUP_STEPS.length}`;
   renderSetupDots();
   $("#setupBack").style.visibility = setupAt ? "visible" : "hidden";
-  $("#setupNext").textContent =
-    setupAt === SETUP_STEPS.length - 1 ? (step.id === "tour" ? "Skip the tour for now" : "Finish") : "Next";
+  $("#setupNext").textContent = setupAt === SETUP_STEPS.length - 1 ? "Finish" : "Next";
   const body = $("#setupBody");
   const chips = (list, cur, attr) =>
     `<div class="qm-chips">${list.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
@@ -210,7 +206,7 @@ export function renderSetup() {
       cur = store.get("version");
     setupSet({ version: true });
     body.innerHTML = `<h2 class="setup-h">Which Bible do you like to read?</h2>
-      <p class="muted small-print">${list.length > 1 ? "The NASB is chosen for you. Pick your favorite. You can switch any time at the top of the Read page." : "The NASB is ready for you. If the family adds more versions, you can pick one in Settings, under You."}</p>
+      <p class="muted small-print">${list.length > 1 ? "The NASB is chosen for you. Pick your favorite. You can switch any time at the top of the Read page." : "The NASB is ready for you. If the family adds more versions, you can pick one in Settings, under Reading."}</p>
       <div class="setup-versions">${list.map(([v, l]) => `<button type="button" class="setup-path" data-s-ver="${esc(v)}" aria-pressed="${v === cur}"><span><strong>${esc(l)}</strong></span></button>`).join("")}</div>`;
     body.querySelectorAll("[data-s-ver]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -249,15 +245,6 @@ export function renderSetup() {
       }
       $("#setupPwSave").disabled = false;
     });
-  } else if (step.id === "tour") {
-    body.innerHTML = `<h2 class="setup-h">You're all set${store.get("name") ? `, ${esc(store.get("name"))}` : ""}!</h2>
-      <p>Would you like a quick tour? It shows you where everything is: reading, versions, read-aloud, the study section, asking questions, your journal, signing in and out, and Settings.</p>
-      <button type="button" class="big-btn" id="setupTour">🧭 Take the tour</button>
-      <p class="muted small-print">Not now? You can take it any time: tap ❓ at the top, or open the ⋮ menu, or go to Settings.</p>`;
-    $("#setupTour").addEventListener("click", () => {
-      closeSetup(true);
-      startTour();
-    });
   } else if (step.id === "path") {
     const active = store.get("activePath");
     body.innerHTML = `<h2 class="setup-h">Choose your study path</h2>
@@ -283,8 +270,7 @@ export function renderSetup() {
 export function renderSetupCard() {
   const el = $("#setupCard");
   const left = SETUP_STEPS.filter((s) => !s.soon && !s.done());
-  el.innerHTML = `<h2>Set up app</h2>
-    <ul class="setup-list">${SETUP_STEPS.map((s, i) => `<li><button class="setup-row" data-s-open="${i}"><span class="st ${s.done() ? "done" : "none"}">${s.done() ? "✓" : "○"}</span>${esc(s.title)}${s.soon ? ` <small>coming soon</small>` : ""}<span class="go">›</span></button></li>`).join("")}</ul>
+  el.innerHTML = `<ul class="setup-list">${SETUP_STEPS.map((s, i) => `<li><button class="setup-row" data-s-open="${i}"><span class="st ${s.done() ? "done" : "none"}">${s.done() ? "✓" : "○"}</span>${esc(s.title)}${s.soon ? ` <small>coming soon</small>` : ""}<span class="go">›</span></button></li>`).join("")}</ul>
     <p class="muted small-print">${left.length ? `${left.length} step${left.length === 1 ? "" : "s"} left. Tap any step to finish or change it.` : "All set. Tap any step to change it."}</p>`;
   el.querySelectorAll("[data-s-open]").forEach((b) =>
     b.addEventListener("click", () => openSetup(Number(b.dataset.sOpen))),

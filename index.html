@@ -256,37 +256,38 @@
       <div class="art-slot" data-art="scene"></div>
       <h1>Settings</h1>
 
-      <h2 class="settings-group" id="sg-look" tabindex="-1">Appearance</h2>
-      <div class="card" id="lookCard">
-        <h2>Bible Appearance</h2>
-        <p class="muted small-print">Pick how the app looks. You can change it any time.</p>
-        <div class="look-grid" id="lookGrid"></div>
-        <h3 class="qm-h">Pictures</h3>
-        <div class="qm-chips" id="lookGraphics"></div>
-        <p class="muted small-print" id="lookGraphicsNote"></p>
-        <h3 class="qm-h">Button color</h3>
-        <div class="qm-chips btn-colors" id="lookButtons"></div>
-        <p class="muted small-print">The color of the big buttons, like Continue and Read aloud.</p>
-      </div>
+      <!-- Settings has seven groups. Each group holds a few parts that open with a tap.
+           js/screens/settings-layout.js folds the groups and fills in each part's current choice. -->
 
-      <div class="card">
-        <h2>Words and screen</h2>
+      <!-- 1. Appearance: how everything looks -->
+      <h2 class="settings-group" id="sg-look" tabindex="-1">Appearance</h2>
+      <details class="card set-part" id="lookCard" open>
+        <summary><h2>Look</h2><small data-now="look">Colors and pictures</small></summary>
+        <div class="look-grid" id="lookGrid"></div>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>Words and buttons</h2><small data-now="words">Text size, bigger buttons</small></summary>
         <label class="field">Text size
           <input id="textSize" type="range" min="15" max="36" step="1">
         </label>
-        <label class="field">Light or dark screen
-          <select id="theme">
-            <option value="auto">Match my device</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
-        <label class="switch-row"><span>High contrast<small>Darker, bolder words that are easier to see</small></span><input type="checkbox" role="switch" id="contrastHigh"></label>
         <label class="field">Bigger labels and buttons
           <select id="uiScale">
             <option value="100">Normal</option>
             <option value="112">Larger</option>
             <option value="125">Largest</option>
+          </select>
+        </label>
+        <label class="switch-row"><span>High contrast<small>Darker, bolder words that are easier to see</small></span><input type="checkbox" role="switch" id="contrastHigh"></label>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>Screen</h2><small data-now="screen">Light or dark, page width</small></summary>
+        <label class="field">Light or dark screen
+          <select id="theme">
+            <option value="auto">Match my device</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
           </select>
         </label>
         <label class="field">Page width
@@ -297,39 +298,118 @@
           </select>
         </label>
         <label class="switch-row"><span>Full screen while reading on a phone<small>The menus slide out of the way as you scroll down. Scroll up a little, or tap the Menu tab, to bring them back.</small></span><input type="checkbox" role="switch" id="focusRead"></label>
-      </div>
+      </details>
 
-      <h2 class="settings-group" id="sg-reading" tabindex="-1">Reading and listening</h2>
-      <div class="card">
-        <h2>Study helps</h2>
-        <label class="switch-row"><span>Tap a word for its meaning<small>Only when you tap. Shows a plain meaning and the Hebrew or Greek.</small></span><input type="checkbox" role="switch" id="wordTap"></label>
-        <label class="switch-row"><span>Dotted line under study words<small>A light line under the names of God and the key words, so you know they're worth tapping.</small></span><input type="checkbox" role="switch" id="studyWords"></label>
-        <label class="switch-row"><span>Follow-along study notes<small>While you read, the study note for the verse you're on shows at the bottom of the page.</small></span><input type="checkbox" role="switch" id="followNotes"></label>
-      </div>
+      <details class="card set-part">
+        <summary><h2>Pictures and motion</h2><small data-now="pictures">Lively, still or text only</small></summary>
+        <div class="qm-chips" id="lookGraphics"></div>
+        <p class="muted small-print" id="lookGraphicsNote"></p>
+      </details>
 
-      <div class="card">
-        <h2>Listening</h2>
-        <label class="switch-row"><span>Read to me<small>Reads each chapter aloud and goes on to the next by itself, until you turn it off</small></span><input type="checkbox" id="modeDrive" role="switch"></label>
-        <label class="switch-row"><span>Voice commands<small>Say "next", "pause", "play", "repeat" or "mark read"</small></span><input type="checkbox" id="modeVoice" role="switch"></label>
+      <details class="card set-part">
+        <summary><h2>Button color</h2><small data-now="buttons">The big buttons</small></summary>
+        <div class="qm-chips btn-colors" id="lookButtons"></div>
+        <p class="muted small-print">The color of the big buttons, like Continue and Read aloud.</p>
+      </details>
+
+      <!-- 2. Account: password, name, passcode, and the organizer's family tools -->
+      <h2 class="settings-group" id="sg-you" tabindex="-1">Account</h2>
+      <details class="card set-part" id="accountCard" open>
+        <summary><h2>Password and sign-in</h2><small>Password, email, sign out</small></summary>
+        <div id="accountBody"><p class="muted small-print">Family sign-in isn't switched on yet. Once it is, everyone signs in with their own email, and this is where you'll see who's signed in and sign out.</p></div>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>Name and birthday</h2><small data-now="you">What the app calls you</small></summary>
+        <label class="field">Your name
+          <span class="key-row"><input id="userName" type="text" autocomplete="given-name" placeholder="So the app can greet you" maxlength="40"><button type="button" class="small" id="saveUserName">Save</button></span>
+        </label>
+        <label class="field">Your birthday <span class="muted">(optional: month and day only)</span>
+          <span id="userBirthday"></span>
+        </label>
+        <p class="small-print key-status" id="userNameMsg" role="status"></p>
+      </details>
+
+      <details class="card set-part" id="lockCard">
+        <summary><h2>Journal passcode</h2><small data-now="lock">Keep your journal private</small></summary>
+        <p class="small-print lock-status" id="lockStatus" role="status"></p>
+        <button type="button" class="small" id="lockChange" hidden>See, change or remove passcode</button>
+        <div id="lockFields">
+        <label class="field"><span id="lockLabel">New passcode</span>
+          <span class="key-row"><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" placeholder="4 to 8 digits" maxlength="8"><button type="button" class="small" id="lockShow" aria-pressed="false">Show</button></span>
+        </label>
+        <div class="row">
+          <button class="small" id="lockSet">Save passcode</button>
+          <button class="small" id="lockClear">Remove passcode</button>
+        </div>
+        </div>
+        <p class="muted small-print">The passcode hides your journal on screen. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
+      </details>
+
+      <details class="card set-part" id="organizerBox" hidden>
+        <summary><h2>Family tools</h2><small>Only you can see these</small></summary>
+        <div id="organizerBody"></div>
+      </details>
+
+      <!-- 3. Buddy: the study buddy -->
+      <h2 class="settings-group" id="sg-buddy" tabindex="-1">Buddy</h2>
+      <details class="card set-part" id="buddyCard" open>
+        <summary><h2>Name, show or quiet him</h2><small data-now="buddy">What he does</small></summary>
+        <p class="muted small-print">Tap him any time to ask a question. Drag him anywhere you like, and he stays there.</p>
+        <div id="buddyToggles"></div>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>How he answers</h2><small data-now="answers">Regular, simple or deep</small></summary>
+        <label class="field">His answers
+          <select id="helperStyle">
+            <option value="">Regular</option>
+            <option value="simple">Simple words, short answers</option>
+            <option value="deep">More depth for serious study</option>
+          </select>
+        </label>
+      </details>
+
+      <!-- 4. Reading: what happens on the Read page -->
+      <h2 class="settings-group" id="sg-reading" tabindex="-1">Reading</h2>
+      <details class="card set-part" id="versionCard" open>
+        <summary><h2>Bible version</h2><small data-now="version">The one you read</small></summary>
+        <label class="field">My Bible version
+          <select id="myVersion"></select>
+        </label>
+        <p class="muted small-print" id="myVersionNote"></p>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>Read aloud</h2><small data-now="aloud">Voice, speed and hands-free</small></summary>
         <label class="field">Reader voice
           <select class="voice-select"></select>
         </label>
         <label class="field">Reading speed
           <input id="voiceRate" type="range" min="0.7" max="1.4" step="0.05">
         </label>
+        <label class="switch-row"><span>Read to me<small>Reads each chapter aloud and goes on to the next by itself, until you turn it off</small></span><input type="checkbox" id="modeDrive" role="switch"></label>
+        <label class="switch-row"><span>Voice commands<small>Say "next", "pause", "play", "repeat" or "mark read"</small></span><input type="checkbox" id="modeVoice" role="switch"></label>
         <label class="switch-row"><span>Recorded narrator for the ESV<small>With an ESV key, the ESV is read by a real person's recorded voice. Other versions, and times without a signal, use this device's voice.</small></span><input type="checkbox" role="switch" id="humanVoice"></label>
-        <p class="muted small-print">While the app reads aloud, the part being read is highlighted so you can follow along.</p>
-      </div>
+      </details>
 
-      <div class="card">
-        <h2>My progress</h2>
+      <details class="card set-part">
+        <summary><h2>Study helps</h2><small data-now="helps">Tap a word, follow-along notes</small></summary>
+        <label class="switch-row"><span>Tap a word for its meaning<small>Only when you tap. Shows a plain meaning and the Hebrew or Greek.</small></span><input type="checkbox" role="switch" id="wordTap"></label>
+        <label class="switch-row"><span>Dotted line under study words<small>A light line under the names of God and the key words, so you know they're worth tapping.</small></span><input type="checkbox" role="switch" id="studyWords"></label>
+        <label class="switch-row"><span>Follow-along study notes<small>While you read, the study note for the verse you're on shows at the bottom of the page.</small></span><input type="checkbox" role="switch" id="followNotes"></label>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>My progress</h2><small data-now="progress">Reading pace and quiz scores</small></summary>
         <label class="switch-row"><span>One-year pace<small>Suggest today's reading to finish your path in a year, and adjust if you fall behind</small></span><input type="checkbox" id="modePace" role="switch"></label>
         <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in Bible study under My reading. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
         <button type="button" class="small" id="clearKnowledge">Clear my knowledge record</button>
-      </div>
+      </details>
 
-      <div class="card" id="bibleTextCard">
-        <h2>Bible keys and versions (set up once)</h2>
+      <!-- The organizer's app moves this part into Family tools (under Account); other members never see it. -->
+      <details class="card set-part" id="bibleTextCard">
+        <summary><h2>Bible keys and versions</h2><small>Set up once</small></summary>
         <label class="field">API.Bible key
           <span class="key-row"><input id="apiBibleKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"><button type="button" class="small" id="saveApiKey">Save</button></span>
         </label>
@@ -340,7 +420,7 @@
         <button class="small" id="loadVersions">Check my plan for versions</button>
         <div id="extraVersions" class="extra-versions" hidden>
           <h3 class="extra-head">Versions the family can switch to</h3>
-          <p class="muted small-print">Everything that's on shows in the version button at the top of the Read page for everyone. Each person picks their own favorite there, or in Settings, under You.</p>
+          <p class="muted small-print">Everything that's on shows in the version button at the top of the Read page for everyone. Each person picks their own favorite there, or in Settings, under Bible version.</p>
           <div id="extraVersionList"></div>
         </div>
         <p class="muted small-print" id="extraVersionsNow"></p>
@@ -364,107 +444,60 @@
           <div id="keyHelpSteps"></div>
           <p class="muted small-print">For the ESV, get a free key the same way at <a href="https://api.esv.org" target="_blank" rel="noopener">api.esv.org</a>.</p>
         </details>
-      </div>
+      </details>
 
-      <h2 class="settings-group" id="sg-you" tabindex="-1">You and your account</h2>
-      <div class="card" id="accountCard">
-        <h2>Account</h2>
-        <div id="accountBody"><p class="muted small-print">Family sign-in isn't switched on yet. Once it is, everyone signs in with their own email, and this is where you'll see who's signed in and sign out.</p></div>
-      </div>
-
-      <div class="card">
-        <h2>You</h2>
-        <label class="field">Your name
-          <span class="key-row"><input id="userName" type="text" autocomplete="given-name" placeholder="So the app can greet you" maxlength="40"><button type="button" class="small" id="saveUserName">Save</button></span>
-        </label>
-        <label class="field">Your birthday <span class="muted">(optional: month and day only)</span>
-          <span id="userBirthday"></span>
-        </label>
-        <p class="small-print key-status" id="userNameMsg" role="status"></p>
-        <label class="field">My Bible version
-          <select id="myVersion"></select>
-        </label>
-        <p class="muted small-print" id="myVersionNote"></p>
-      </div>
-
-      <div class="card" id="lockCard">
-        <h2>Journal passcode</h2>
-        <p class="small-print lock-status" id="lockStatus" role="status"></p>
-        <button type="button" class="small" id="lockChange" hidden>See, change or remove passcode</button>
-        <div id="lockFields">
-        <label class="field"><span id="lockLabel">New passcode</span>
-          <span class="key-row"><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" placeholder="4 to 8 digits" maxlength="8"><button type="button" class="small" id="lockShow" aria-pressed="false">Show</button></span>
-        </label>
-        <div class="row">
-          <button class="small" id="lockSet">Save passcode</button>
-          <button class="small" id="lockClear">Remove passcode</button>
-        </div>
-        </div>
-        <p class="muted small-print">The passcode hides your journal on screen. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
-      </div>
-
-      <h2 class="settings-group" id="sg-buddy" tabindex="-1">Study buddy</h2>
-      <div class="card" id="buddyCard">
-        <h2>My study buddy</h2>
-        <p class="muted small-print">The little stick-figure friend at the side of the screen. Tap him any time to ask the Bible helper anything. Drag him anywhere you like, and he stays there.</p>
-        <div id="buddyToggles"></div>
-        <label class="field">Bible helper answers
-          <select id="helperStyle">
-            <option value="">Regular</option>
-            <option value="simple">Simple words, short answers</option>
-            <option value="deep">More depth for serious study</option>
-          </select>
-        </label>
-      </div>
-
-      <h2 class="settings-group" id="sg-help" tabindex="-1">Help and guide</h2>
-      <div class="card guide-card" id="quickGuideCard">
-        <h2>⭐ Quick guide: start here</h2>
-        <p class="muted small-print">The few things you need, in plain words.</p>
+      <!-- 5. Help: the guides and the tour -->
+      <h2 class="settings-group" id="sg-help" tabindex="-1">Help</h2>
+      <details class="card set-part guide-card" id="quickGuideCard" open>
+        <summary><h2>Quick guide</h2><small>The few things you need</small></summary>
         <div id="quickGuideList"></div>
         <button type="button" class="small" id="printQuickGuide">🖨 Print the quick guide</button>
-      </div>
-      <div class="card guide-card" id="guideCard">
-        <h2>📘 Full user guide</h2>
-        <p class="muted small-print">Tap a topic to open it.</p>
+      </details>
+
+      <details class="card set-part guide-card" id="guideCard">
+        <summary><h2>Full guide</h2><small>Every topic, and a copy to print</small></summary>
         <div id="guideList"></div>
         <button type="button" class="small" id="printGuide">🖨 Print the guide</button>
-      </div>
+      </details>
 
-      <div class="card news-settings">
-        <h2>✨ What's new</h2>
-        <p class="ee-label">📰 Recent updates (last 30 days)</p>
-        <div id="newsList"></div>
-      </div>
-
-      <div class="card tour-card-settings">
-        <h2>New here?</h2>
-        <p class="muted small-print">A short, friendly tour of everything the app can do. Take it as often as you like.</p>
+      <details class="card set-part tour-card-settings">
+        <summary><h2>Take the tour</h2><small>A short, friendly look around</small></summary>
+        <p class="muted small-print">Take it as often as you like.</p>
         <button type="button" class="big-btn" data-tour>🧭 Take the tour</button>
-      </div>
+      </details>
 
-      <h2 class="settings-group" id="sg-device" tabindex="-1">This device and backup</h2>
-      <div class="card" id="installCard">
-        <h2>Put it on your home screen</h2>
+      <details class="card set-part news-settings">
+        <summary><h2>What's new</h2><small>Updates from the last 30 days</small></summary>
+        <div id="newsList"></div>
+      </details>
+
+      <!-- 6. This device: home screen, backup and set up -->
+      <h2 class="settings-group" id="sg-device" tabindex="-1">This device</h2>
+      <details class="card set-part" id="installCard">
+        <summary><h2>Home screen</h2><small>Open it like any other app</small></summary>
         <button class="small" id="installBtn" hidden>Install app</button>
         <p class="muted small-print" id="installIos">On iPhone or iPad: open this page in Safari, tap the Share button, then <strong>Add to Home Screen</strong>.</p>
         <p class="muted small-print" id="installAndroid">On Android: open this page in Chrome, tap the ⋮ menu, then <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
-      </div>
+      </details>
 
-      <div class="card">
-        <h2>Backup</h2>
+      <details class="card set-part" id="backupCard">
+        <summary><h2>Backup file</h2><small>Save or bring back your progress</small></summary>
         <p class="muted small-print">Save your progress to a file, then open it on your other device. Bible keys come from your family sign-in, not this file.</p>
         <div class="row">
           <button class="small" id="exportBtn">Save backup file</button>
           <label class="small button-like">Restore from file<input id="importFile" type="file" accept="application/json" hidden></label>
         </div>
-      </div>
+      </details>
 
-      <div class="card setup-card" id="setupCard"></div>
+      <details class="card set-part">
+        <summary><h2>Set up app</h2><small data-now="setup">The first-time steps</small></summary>
+        <div id="setupCard"></div>
+      </details>
 
-      <h2 class="settings-group" id="sg-about" tabindex="-1">About and family</h2>
-      <details class="card organizer about-card" id="aboutCard">
-        <summary><h2>About this app</h2></summary>
+      <!-- 7. About: credits and privacy -->
+      <h2 class="settings-group" id="sg-about" tabindex="-1">About</h2>
+      <details class="card set-part about-card" id="aboutCard" open>
+        <summary><h2>About this app</h2><small>Credits and privacy</small></summary>
         <p>A free Bible study made for our family, not for sale.</p>
         <ul class="about-list">
           <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible.</li>
@@ -475,12 +508,6 @@
           <li><b>Paintings</b> in Portrait: Holy Land are by David Roberts (1839), from the Cleveland Museum of Art's open collection.</li>
           <li><b>Your privacy:</b> your journal and notes stay on your device and in our family's own account. Keys are never put in backups.</li>
         </ul>
-      </details>
-
-      <details class="card organizer" id="organizerBox" hidden>
-        <summary><h2>Family organizer tools</h2></summary>
-        <p class="muted small-print">For the person who set up the app. Everyone else can leave this closed.</p>
-        <div id="organizerBody"></div>
       </details>
 
     </section>

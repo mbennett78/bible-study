@@ -1,7 +1,7 @@
 // The study note for the verse on screen, which travels along while reading.
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { savedNote } from "./help.js";
+import { savedNote } from "./settings-layout.js";
 import { verseInView } from "./passage-picker.js";
 import { split } from "./read-modes.js";
 import { notesFor } from "./reader.js";

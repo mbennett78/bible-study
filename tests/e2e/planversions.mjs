@@ -1,4 +1,4 @@
-// Every version list matches: the switch on the Read page and Settings, under You, both show
+// Every version list matches: the switch on the Read page and Settings, under Reading, both show
 // the main version plus every well-known version on the plan that really opens. A version the
 // plan lists but won't open (403) never shows. A used-up plan (429) shows a plain message.
 // Run: node tests/e2e/planversions.mjs
@@ -73,7 +73,7 @@ try {
   check("a version the plan lists but won't open is left out", !top.includes("NLT"));
   const mine = await page.$$eval("#myVersion option", (a) => a.map((o) => o.textContent));
   check(
-    "Settings, under You, lists exactly the same versions",
+    "Settings, under Reading, lists exactly the same versions",
     JSON.stringify(mine) === JSON.stringify(top),
     JSON.stringify(mine),
   );

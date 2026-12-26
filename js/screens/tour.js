@@ -1,12 +1,11 @@
 // The welcome tour.
 import { $ } from "../core/dom.js";
 import { TALK_ICON } from "../core/icons.js";
-import { store } from "../core/store.js";
 import { showView } from "./navigation.js";
 import { checkRefSide } from "./resources.js";
 
-// Shown once, the first time someone opens the app (after setup). "Skip" ends it any time,
-// and it can always be taken again from Settings or the ⋮ menu.
+// It never opens by itself: only when someone taps "Take the tour" in Settings, the ⋮ menu or ❓.
+// "Skip" ends it any time.
 // Short on purpose: six stops. Everything else is in ❓ help on each screen.
 const TOUR = [
   {
@@ -147,17 +146,7 @@ function endTour() {
   }
   tourEl.hidden = true;
   document.documentElement.classList.remove("touring");
-  store.set("tourSeen", true);
   showView("home");
-}
-
-export function maybeStartTour() {
-  if (store.get("tourSeen")) return;
-  setTimeout(() => {
-    if (store.get("tourSeen") || tourAt >= 0 || document.querySelector("dialog[open]") || !$("#gate").hidden)
-      return;
-    startTour();
-  }, 700);
 }
 
 export function initTour() {

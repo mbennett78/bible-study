@@ -38,8 +38,8 @@ try {
   await page.waitForTimeout(300);
   const groups = await page.$$eval("#view-settings .settings-group", (h) => h.map((x) => x.textContent));
   check(
-    "settings are in seven named groups, Appearance first",
-    groups.length === 7 && groups[0] === "Appearance",
+    "settings are in seven groups with short names, the most used first",
+    groups.join() === "Appearance,Account,Buddy,Reading,Help,This device,About",
     groups.join(" | "),
   );
   check(
@@ -77,6 +77,7 @@ try {
     (await page.$$("#guideList details.guide-topic")).length >= 8 &&
       !(await page.$("#guideList details[open]")),
   );
+  await page.click("#guideCard > summary");
   await page.click('#guideList [data-guide="offline"] summary');
   check(
     "a topic opens to show its tips",
@@ -98,7 +99,17 @@ try {
   await page.waitForTimeout(500);
   check(
     "opening a group shows its settings and folds the others away",
-    (await page.isVisible("#textSize")) && !(await page.isVisible("#guideCard")),
+    (await page.isVisible("#lookSelect")) && !(await page.isVisible("#guideCard")),
+  );
+  await page.click('details[data-group="sg-look"] > .set-part:has(#textSize) > summary');
+  check("tapping a part opens it", await page.isVisible("#textSize"));
+  const parts = await page.$$eval('details[data-group="sg-look"] > .set-part', (ds) =>
+    ds.map((d) => [d.querySelector("summary h2").textContent, d.querySelector("summary small").textContent]),
+  );
+  check(
+    "each part has a title and shows its current choice",
+    parts.length === 5 && parts.every(([t, now]) => t && now) && /^Text size \d+/.test(parts[1][1]),
+    JSON.stringify(parts),
   );
   await page.$eval("#textSize", (i) => {
     i.value = String(Number(i.value) + 1);
@@ -113,6 +124,12 @@ try {
   );
   await page.click('details[data-group="sg-look"] .set-done-btn');
   await page.waitForTimeout(200);
+  check(
+    "the title bar follows the change",
+    (await page.textContent('[data-now="words"]')).startsWith(
+      `Text size ${await page.inputValue("#textSize")}`,
+    ),
+  );
   check(
     "Done closes the group and says all changes are saved",
     !(await page.$eval('details[data-group="sg-look"]', (d) => d.open)) &&
@@ -129,6 +146,18 @@ try {
     /User Guide/.test(await page.textContent(".send-sheet")) &&
       (await page.$$(".send-sheet .send-opt")).length === 3,
   );
+  // Someone who has finished setup and never taken the tour isn't asked to.
+  const quiet = await browser.newContext();
+  await quiet.route(/js\/config\.js/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+  );
+  await quiet.addInitScript(() =>
+    localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", setup: { done: true } })),
+  );
+  const page2 = await quiet.newPage();
+  await page2.goto(site.url);
+  await page2.waitForTimeout(2000);
+  check("the tour never opens by itself", !(await page2.isVisible(".tour")));
   check("no page errors", !errors.length, errors.join("; "));
 } catch (e) {
   stopped = e;

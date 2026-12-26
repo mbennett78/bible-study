@@ -169,7 +169,8 @@ try {
     await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
     await page.waitForTimeout(300);
     await page.evaluate((s) => {
-      document.querySelector(s).closest("details.set-group").open = true;
+      for (let d = document.querySelector(s); d; d = d.parentElement?.closest("details"))
+        if (d.matches("details")) d.open = true;
     }, "#userName");
     await page.waitForTimeout(100);
     await page.focus("#userName").catch(() => page.focus("input[type=text]"));

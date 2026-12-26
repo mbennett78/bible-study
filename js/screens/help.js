@@ -1,55 +1,9 @@
-// Help and guide: tips for the page on screen, the user guide and What's new.
+// Help: tips for the page on screen, the user guide and What's new.
 import { GUIDE, QUICK_GUIDE, guideHtml, quickGuideHtml } from "../content/guide.js";
 import { recentNews } from "../content/whatsnew.js";
 import { $, esc } from "../core/dom.js";
 import { printPages } from "./printing.js";
 import { startTour } from "./tour.js";
-
-// Settings stays short: each group folds into one row with a line saying what's inside, and
-// only one group is open at a time. All start folded, so every one can be seen at a glance.
-// Each has an icon and one of the look's four study colors.
-const SET_HINTS = {
-  "sg-look": ["🎨", "Looks, text size, light or dark"],
-  "sg-reading": ["📖", "Read aloud, study helps"],
-  "sg-you": ["👤", "Password, Bible version"],
-  "sg-buddy": ["🙂", "His name and answers"],
-  "sg-help": ["⭐", "Guides, the tour, what's new"],
-  "sg-device": ["📱", "Home screen, backup"],
-  "sg-about": ["ℹ️", "About, family organizer"],
-};
-
-function foldOthers(box) {
-  document.querySelectorAll("#view-settings details.set-group[open]").forEach((d) => {
-    if (d !== box) d.open = false;
-  });
-}
-
-// "Saved ✓": a short note each time a setting changes, so it feels done.
-export function savedNote(text = "Saved ✓", ms = 1600) {
-  let el = document.querySelector(".saved-note");
-  if (!el) {
-    el = Object.assign(document.createElement("div"), { className: "saved-note" });
-    el.setAttribute("role", "status");
-    document.body.append(el);
-  }
-  el.textContent = text;
-  el.classList.remove("show");
-  void el.offsetWidth;
-  el.classList.add("show");
-  clearTimeout(savedNote.t);
-  savedNote.t = setTimeout(() => el.classList.remove("show"), ms);
-}
-
-// Opens whichever Settings group holds this spot (for links that take you to a setting).
-export function revealSetting(el) {
-  const d = el?.closest?.("details.set-group");
-  if (d && !d.open) {
-    foldOthers(d);
-    d.dataset.sought = "1";
-    d.open = true;
-  }
-  return el;
-}
 
 const HELP = {
   home: [
@@ -95,12 +49,12 @@ const HELP = {
   settings: [
     "Settings",
     [
-      "Settings is sorted into color buttons. Tap one to open it.",
+      "Settings is sorted into color buttons. Tap one, then tap the part you want. Each part shows what it's set to now.",
       "Appearance: change the look, make the words or buttons bigger, and pick a light or dark screen.",
-      "Reading and listening: read aloud, tap-a-word, and the Bible keys.",
-      "You and your account: your Bible version, password and journal passcode.",
-      "Study buddy: rename him, hide him, and choose how he answers.",
-      "Help and guide: the user guide, which can be printed, and the tour.",
+      "Reading: your Bible version, read aloud, and tap-a-word.",
+      "Account: your password, name and journal passcode.",
+      "Buddy: rename him, quiet him or hide him, and choose how he answers.",
+      "Help: the guides, which can be printed, and the tour.",
     ],
   ],
 };
@@ -123,7 +77,7 @@ function openHelp() {
 }
 
 export function initHelp() {
-  // Settings: the user guide at the top, and quick jumps to each group of settings.
+  // Settings, Help: the full guide and the quick guide, a fold for each topic.
   $("#guideList").innerHTML = GUIDE.map(
     (g) =>
       `<details class="guide-topic" data-guide="${g.id}"><summary><span aria-hidden="true">${g.icon}</span> ${esc(g.title)}</summary><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`,
@@ -146,42 +100,6 @@ export function initHelp() {
         `<details class="guide-topic"><summary><span aria-hidden="true">✨</span> ${esc(n.title)} <small class="muted">(${esc(new Date(`${n.id}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }))})</small></summary><ul>${n.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`,
     )
     .join("");
-  document.querySelectorAll("#view-settings h2.settings-group").forEach((h, i) => {
-    const items = [];
-    for (let n = h.nextElementSibling; n && !n.matches("h2.settings-group"); n = n.nextElementSibling)
-      items.push(n);
-    const box = Object.assign(document.createElement("details"), { className: "set-group" });
-    box.dataset.group = h.id;
-    box.dataset.tone = (i % 4) + 1;
-    const sum = document.createElement("summary");
-    h.before(box);
-    sum.innerHTML = `<span class="sg-icon" aria-hidden="true">${SET_HINTS[h.id][0]}</span><span class="sg-words"><small>${esc(SET_HINTS[h.id][1])}</small></span>`;
-    sum.lastElementChild.prepend(h);
-    box.append(sum, ...items);
-    // A Done button at the end of each group, so changes feel finished (they are kept as they're made).
-    box.insertAdjacentHTML(
-      "beforeend",
-      `<div class="set-done"><button type="button" class="big-btn set-done-btn">✓ Done</button><small>Changes are saved the moment you make them.</small></div>`,
-    );
-    box.querySelector(".set-done-btn").addEventListener("click", () => {
-      box.open = false;
-      savedNote("All changes saved ✓");
-      sum.scrollIntoView({ block: "nearest" });
-      sum.focus?.();
-    });
-    box.addEventListener("toggle", () => {
-      if (!box.open) return;
-      foldOthers(box);
-      if (box.dataset.sought) {
-        delete box.dataset.sought;
-        return;
-      } // a link is taking them to one spot in it
-      if (box.getBoundingClientRect().top < 60) box.scrollIntoView({ block: "start" });
-    });
-  });
-  $("#view-settings").addEventListener("change", (e) => {
-    if (e.target.matches("input:not([type=file]):not([type=password]), select, textarea")) savedNote();
-  });
   helpSheet.className = "welcome-back help-sheet";
   helpSheet.setAttribute("aria-label", "Help");
   document.body.append(helpSheet);
