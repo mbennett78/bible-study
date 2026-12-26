@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v438 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v439 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,7 +10,8 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
-- Fri Dec 25, CT: v438, from Melissa's notes. Look names say their kind first: Animated (moving), Classic (in between), Portrait (still), then Seasonal. Classic 1 is now Animated: Crosses, Classic 2 Animated: Fish Basket, Classic 3 Portrait: Holy Land, Classic 4 Portrait: Mountain Lake, Sage Animated: Spring Garden, Animated is Animated: Fishing Boat. Saved values didn't change, so everyone keeps their look.
+- Fri Dec 25, CT: v439, from Melissa's notes. Look names say their kind first: Animated (moving), Classic (in between), Portrait (still), then Seasonal. Classic 1 is now Animated: Crosses, Classic 2 Animated: Fish Basket, Classic 3 Portrait: Holy Land, Classic 4 Portrait: Mountain Lake, Sage Animated: Spring Garden, Animated is Animated: Fishing Boat. Saved values didn't change, so everyone keeps their look.
+- Fri Dec 25, CT: v438. All of Romans has fuller Verse by verse notes, on every verse, and Scholars and views where the writers really differ (faith and baptism, choosing in chapter 9, all Israel in chapter 11 and more). Each view starts with what they share. More history in the Background notes for chapters 1, 3, 5 and 10. Every quotation was checked word for word against the writer's own text. Next: Matthew, Mark, Luke and John.
 - Fri Dec 25, CT: v437, from Melissa's note to keep it light. Romans 8 now has at most three writers on a note and two on a view. The fuller notes live one file per book in js/verses and load with that book's other notes, only when it is opened. A unit test holds every chapter to those limits.
 - Fri Dec 25, CT: v436, from Melissa's notes. Scholars and views opens with Melissa's line on every chapter: "These are different perspectives and interpretations of this passage." Christian views come first; readings from other faiths, marked other: true, go in their own part below, only where they truly apply.
 - Fri Dec 25, CT: v435, approved by Melissa. A third way to read, Split screen (js/split.js): the notes sit under the Bible text, or beside it when the screen is sideways, and follow the verse being read; drag the bar to resize, ✕ closes. Romans 8 has a note on every verse (js/verse-notes.js), used by Verse by verse, Scholars and views, the follow-along card, the split screen and printing. Each view starts with what the writers share, then gives each side fairly. Older writers are quoted word for word from free books; today's teachers get our own short summary and a link that opens on a tap. New Testament Scholars and views opens with Melissa's line. Next: the rest of Romans, the New Testament, then the Old, a book at a time.

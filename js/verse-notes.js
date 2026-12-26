@@ -14,6 +14,7 @@
 //          src names today's scholars from the chapter's own source list in notes.js.
 //   old:   what an older commentator said, [source key, text]. The text is our summary, except
 //          for words inside quotation marks, which are the commentator's own.
+//          `replaces: true` where these views take the place of the chapter's shorter ones.
 //   today: free teaching on another website, { who, say, url }. Always our own short summary and
 //          a link, never their words: their sites say how their work may be used.
 export const OLD_BOOKS = {
