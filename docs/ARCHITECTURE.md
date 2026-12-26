@@ -54,6 +54,7 @@
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
+| `js/art/painting-motion.js` | Birds, mist, lights and petals laid over the painted looks, only with Lively pictures |
 | `js/art/moving-stories.js`, `styles/moving-stories.css` | Bible stories that move in the kids' look, built from layers that only slide and fade |
 | `sw.js` | Service worker: caches the app shell for offline use, never touches saved data |
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
