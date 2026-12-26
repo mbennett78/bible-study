@@ -83,6 +83,33 @@ try {
     passing("a connection that hangs", () => {}),
   ]);
 
+  // Signing in while Supabase is down or paused: the page says it isn't their password.
+  for (const [name, answer] of [
+    ["paused", (r) => r.fulfill({ status: 540, headers: cors, body: "<html>paused</html>" })],
+    ["busy", (r) => r.fulfill({ status: 503, headers: cors, json: { msg: "busy" } })],
+    ["out of reach", (r) => r.abort("failed")],
+  ]) {
+    const { ctx, page } = await signInPage(browser, site.url, fakeSupabase([dad]), { seed });
+    await page.goto(site.url);
+    await page.waitForSelector("#gate:not([hidden])");
+    await page.route(/auth\/v1\/token/, answer);
+    await page.fill("#gateEmail", dad.email);
+    await page.fill("#gatePassword", dad.password);
+    await page.click("#gateForm button[type=submit]");
+    await page.waitForFunction(() => document.querySelector("#gateErr").textContent).catch(() => {});
+    const said = await page.textContent("#gateErr");
+    check(
+      `signing in while Supabase is ${name}: it says it's not their password`,
+      /not your password/.test(said),
+      said,
+    );
+    await page.unroute(/auth\/v1\/token/, answer);
+    await page.click("#gateForm button[type=submit]");
+    await page.waitForFunction(() => document.querySelector("#gate").hidden).catch(() => {});
+    check(`${name}, then back: the same password works`, !(await gate(page)));
+    await ctx.close();
+  }
+
   // Days away with a good connection: renewed quietly, and the new sign-in is saved.
   {
     const { ctx, page } = await openOld(renew(1));

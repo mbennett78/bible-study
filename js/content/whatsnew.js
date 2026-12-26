@@ -7,6 +7,7 @@ export const NEWS = [
     items: [
       "🔒 You can lock your notes with a passcode, your journal, or both. It's off until you turn it on in Settings, under Account.",
       "✉️ Change your email, sign out on all your devices, or delete your account, all in Settings, under Account.",
+      "📱 Easy steps for putting the app on your Home Screen, so it keeps you signed in. They're in Settings, under This device.",
     ],
   },
   {
