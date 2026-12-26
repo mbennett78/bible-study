@@ -1,5 +1,6 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
 import { BOOK_BY_ID } from "../core/books.js";
+import { MOVING_STORIES } from "./moving-stories.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
 // Hand-drawn style illustrations as inline SVG. Colors come from CSS classes
@@ -1372,6 +1373,9 @@ function kidsStory(book, chapter) {
   const names = Object.keys(STORIES).filter((k) => STORIES[k].includes(key));
   const name = names[0];
   // The best-known stories have a big storybook picture (js/art/storybook.js).
+  // Some stories move (js/art/moving-stories.js).
+  const moving = MOVING_STORIES[name];
+  if (moving) return { kind: name, caption: moving.caption, svg: moving.draw() };
   // A chapter with two stories shows both, in order, each picture above its own caption.
   if (names.length && names.every((n) => STORYBOOK[n])) {
     const svg = names.map((n) => storybookSvg(n, ++uid)).reduce((all, next, i) => `${all}<p class="passage-caption">${STORYBOOK[names[i - 1]].caption}</p>${next}`);
