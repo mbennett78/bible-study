@@ -16,31 +16,68 @@ export const linkArrival = (() => {
   return null;
 })();
 
-let client = null;
-async function sb() {
-  if (!client) {
+// Whichever comes first: the answer, or `fallback` after `ms`. For anything that shouldn't keep
+// someone waiting on a slow or missing connection.
+export const soon = (promise, ms, fallback) => new Promise((ok, fail) => {
+  const timer = setTimeout(() => ok(fallback), ms);
+  Promise.resolve(promise).then(ok, fail).finally(() => clearTimeout(timer));
+});
+
+// Supabase's own words for "this sign-in is over" (signed out, removed, or already replaced).
+const SIGN_IN_OVER = /refresh_token_not_found|refresh_token_already_used|session_not_found|session_expired|user_not_found|user_banned|invalid_grant|invalid refresh token/i;
+// The sign-in library deletes the saved sign-in whenever renewing it fails with anything but a
+// lost connection or a 500 to 530 answer. That signed people out for things that pass, such as
+// "too many requests" (429), a paused project (540), or a hotel Wi-Fi page answering instead.
+// So only Supabase saying the sign-in is over counts; anything else is passed on as "try again
+// later" (503), and the person stays signed in. A renewal that hangs is given up after 12 seconds.
+async function patientFetch(input, init = {}) {
+  if (!/\/auth\/v1\/token\?.*grant_type=refresh_token/.test(String(input?.url || input))) return fetch(input, init);
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
+  try {
+    const res = await fetch(input, { ...init, signal: stop.signal });
+    const body = await res.text();
+    const real = res.ok || SIGN_IN_OVER.test(body);
+    return new Response(real ? body : "{}", { status: real ? res.status : 503, headers: res.headers });
+  } finally { clearTimeout(timer); }
+}
+
+let starting = null;
+// One sign-in library for the whole app, even when several things ask for it at once: two would
+// each renew the sign-in on their own. If it can't load (offline), the next call tries again.
+const sb = () => (starting ||= startClient().catch((e) => { starting = null; throw e; }));
+async function startClient() {
     // supabase-js 2.117.3 (MIT), kept in the app so sign-in doesn't depend on another website.
-    if (!window.supabase) await new Promise((ok, fail) => {
-      const tag = Object.assign(document.createElement("script"), { src: "js/vendor/supabase.js", onload: ok, onerror: fail });
-      document.head.append(tag);
-    });
-    const { createClient } = window.supabase;
-    client = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: AUTH_KEY },
-    });
-  }
-  return client;
+  if (!window.supabase) await new Promise((ok, fail) => {
+    const tag = Object.assign(document.createElement("script"), { src: "js/vendor/supabase.js", onload: ok, onerror: fail });
+    document.head.append(tag);
+  });
+  return window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: AUTH_KEY },
+    global: { fetch: patientFetch },
+  });
 }
 
 function savedUser() {
   try { return JSON.parse(localStorage.getItem(AUTH_KEY))?.user || null; } catch { return null; }
 }
 
+// Ask the browser not to clear this app's saved things when the device runs low on space.
+// (Firefox would show a question, so it isn't asked there.)
+export function keepSaved() {
+  try { if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {}); } catch { /* older browser */ }
+}
+
 // The saved sign-in, read from this device (works offline). When the sign-in is more than an
 // hour old the library renews it; if that fails only because there's no internet, the saved
 // sign-in still counts. A sign-in that is truly over (revoked, or the person was removed) is
-// deleted by the library, so it can't be used.
-export async function currentUser() {
+// deleted by the library, so it can't be used. Renewing can take half a minute on a bad
+// connection, so someone already signed in here waits only a moment: the app opens, and the
+// renewal finishes behind it (onSignedOut hears about it if the sign-in turns out to be over).
+export function currentUser() {
+  const saved = authEnabled && linkArrival !== "signin" ? savedUser() : null;
+  return saved ? soon(checkUser(), navigator.onLine === false ? 300 : 2500, saved) : checkUser();
+}
+async function checkUser() {
   if (!authEnabled) return null;
   try {
     const c = await sb();
@@ -56,7 +93,7 @@ export async function currentUser() {
 // be renewed because it was revoked), so the app can ask the person to sign in again.
 export async function onSignedOut(fn) {
   if (!authEnabled) return;
-  try { const c = await sb(); c.auth.onAuthStateChange((event) => { if (event === "SIGNED_OUT") fn(); }); } catch { /* offline */ }
+  try { const c = await sb(); c.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || (event === "INITIAL_SESSION" && !session && !savedUser())) fn(); }); } catch { /* offline */ }
 }
 
 function friendly(error) {
@@ -153,7 +190,7 @@ export async function setMyName(name) {
 // Signs out of this device only. (Supabase's default would sign the person out of every
 // phone and tablet they use.)
 export async function signOut() {
-  try { const c = await sb(); await c.auth.signOut({ scope: "local" }); } catch { /* offline: clear below */ }
+  try { await soon(sb().then((c) => c.auth.signOut({ scope: "local" })), 5000); } catch { /* offline: clear below */ }
   try { localStorage.removeItem(AUTH_KEY); } catch { /* ignore */ }
 }
 
