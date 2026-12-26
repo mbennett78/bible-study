@@ -763,7 +763,7 @@ html { background: var(--page); }
   padding: 12px 14px;
   margin: 10px 0;
 }
-.where-era h4, #wherePlaces h4 { margin: 0 0 6px; }
+.where-era h3, #wherePlaces h3 { margin: 0 0 6px; }
 .where-era p, #wherePlaces p { margin: 4px 0; }
 .where-title { font-size: 1.05rem; }
 .where-regions { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }

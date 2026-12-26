@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_met_senn: { text: "Sennacherib and Jerusalem, Metropolitan Museum of Art", url: "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem" },
   house: "Paul R. House, 1, 2 Kings, New American Commentary 8 (Broadman & Holman, 1995).",
   provan: "Iain W. Provan, 1 and 2 Kings, New International Biblical Commentary (Hendrickson, 1995).",
   wiseman: "Donald J. Wiseman, 1 and 2 Kings, Tyndale Old Testament Commentaries (InterVarsity Press, 1993).",
@@ -47,9 +48,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   1: {
     intro: "King Ahaziah of Israel falls through a lattice and sends to ask Baal-zebub, god of Ekron, whether he will recover. Elijah meets the messengers: \"Is it because there is no God in Israel?\" Fire falls on two companies of soldiers sent to seize Elijah; the third captain begs for mercy. Ahaziah dies as Elijah said.",
     v: [
-      ["1:3", "Is there no God in Israel?", "The king seeks a foreign god instead of the LORD."],
+      ["1:3", "Is it because there is no God in Israel?", "The king seeks a foreign god instead of the LORD."],
       ["1:8", "A hairy man with a leather belt", "John the Baptist dressed like Elijah (Mark 1:6)."],
-      ["1:13", "Let my life be precious in your sight", "After fire fell on two captains and their men, a third captain knelt before Elijah and begged: let my life be precious in your sight. His humility received mercy."],
+      ["1:13", "Let my life... be precious in your sight", "After fire fell on two captains and their men, a third captain knelt before Elijah and begged: let my life be precious in your sight. His humility received mercy."],
     ],
     bg: [
       ["A hairy man with a leather belt", "King Ahaziah sent to ask Baal-zebub, god of Ekron, if he would recover. Elijah met the messengers. They described him as \"a hairy man with a leather girdle\" (1:8). John the Baptist dressed the same way (Mark 1:6), and Jesus said John was the Elijah who was to come (Matthew 11:14).", "good", ["house", "provan"]],
@@ -75,7 +76,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "Israel, Judah and Edom march against Moab, which had rebelled. In the desert they run out of water. Elisha, for Jehoshaphat's sake, tells them to dig ditches, and God fills them with water without wind or rain. The Moabites see the water red in the morning sun, think it blood, and attack in confusion.",
     v: [
       ["3:14", "Were it not for Jehoshaphat", "Elisha tells King Joram of Israel he would not even look at him, if it were not for his respect for Jehoshaphat, Judah's faithful king."],
-      ["3:17", "You shall not see wind nor rain", "God promised water in the dry valley without wind or rain. The next morning the land was filled with water (3:20)."],
+      ["3:17", "You shall not see wind nor shall you see rain", "God promised water in the dry valley without wind or rain. The next morning the land was filled with water (3:20)."],
       ["3:27", "He offered his oldest son", "In desperation, the king of Moab sacrificed his oldest son on the city wall. Israel withdrew in horror."],
     ],
     bg: [
@@ -101,8 +102,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   5: {
     intro: "Naaman, commander of Aram's army, has leprosy. A captive Israelite girl tells of the prophet in Samaria. Elisha sends word to wash seven times in the Jordan. Naaman is angry, but his servants persuade him, and his flesh becomes like a child's. He confesses there is no God but Israel's. Elisha's servant Gehazi greedily takes gifts and is struck with leprosy.",
     v: [
-      ["5:3", "I wish my master were with the prophet", "A young Israelite girl, taken captive and serving Naaman's wife, said: if only my master would see the prophet in Samaria. Her kindness and faith started it all."],
-      ["5:11", "I thought he would surely come out", "Naaman was angry. He expected Elisha to come out, call on God and wave his hand. Pride almost kept him from being healed."],
+      ["5:3", "I wish that my master were with the prophet", "A young Israelite girl, taken captive and serving Naaman's wife, said: if only my master would see the prophet in Samaria. Her kindness and faith started it all."],
+      ["5:11", "He will surely come out to me", "Naaman was angry. He expected Elisha to come out, call on God and wave his hand. Pride almost kept him from being healed."],
       ["5:14", "Like the flesh of a little child", "Naaman dipped seven times in the Jordan, and his skin became like a young boy's. Jesus mentioned Naaman in Luke 4:27."],
       ["5:15", "No God in all the earth, but in Israel", "Naaman came back and confessed: now I know there is no God in all the earth except in Israel."],
     ],
@@ -129,7 +130,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "Elisha promises food will be cheap in Samaria the next day. An officer scoffs. Four lepers at the gate decide to surrender to Aram and find the camp empty: God had made the Arameans hear the sound of a great army and flee. The lepers say, \"This day is a day of good news,\" and tell the city. The scoffing officer is trampled at the gate.",
     v: [
       ["7:2", "If the LORD should make windows in heaven", "Elisha promised food would be cheap by the next day in starving Samaria. The king's officer scoffed: even if God opened windows in heaven, could this happen?"],
-      ["7:6", "The Lord had caused them to hear a sound", "The Lord made the Aramean army hear the sound of chariots, horses and a great army. They fled, leaving everything behind. God won without a battle."],
+      ["7:6", "The Lord had caused the army of the Arameans to hear a sound", "The Lord made the Aramean army hear the sound of chariots, horses and a great army. They fled, leaving everything behind. God won without a battle."],
       ["7:9", "We are not doing right", "\"This day is a day of good news.\" Good news must be shared."],
     ],
     bg: [
@@ -141,7 +142,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   8: {
     intro: "The Shunammite woman returns after a famine, and the king restores her land as Gehazi is telling him her story. Elisha weeps as he foresees that Hazael will become king of Aram and harm Israel; Hazael murders Ben-hadad. In Judah, Jehoram and Ahaziah follow the ways of Ahab's house.",
     v: [
-      ["8:5", "Just as he was relating", "Just as Gehazi was telling the king how Elisha raised the Shunammite's son, she walked in to ask for her land back. God's timing was perfect."],
+      ["8:5", "As he was relating to the king", "Just as Gehazi was telling the king how Elisha raised the Shunammite's son, she walked in to ask for her land back. God's timing was perfect."],
       ["8:11-12", "The man of God wept", "Elisha stared at Hazael until he was ashamed, then wept, knowing the terrible harm Hazael would do to Israel as king of Aram."],
       ["8:19", "A lamp to him through his sons always", "God keeps David's line for His promise's sake."],
     ],
@@ -165,7 +166,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     refs: [["1KI.21", "1 Kings 21:21-24", "Elijah's word against Ahab's house"], ["HOS.1", "Hosea 1:4", "The bloodshed of Jezreel"]],
   },
   10: {
-    intro: "Jehu has Ahab's seventy sons killed, then tricks the worshipers of Baal into gathering in their temple and destroys them all, tearing down the temple. Yet Jehu keeps Jeroboam's golden calves and \"was not careful to walk in the law of the LORD with all his heart.\"",
+    intro: "Jehu has Ahab's seventy sons killed, then tricks the worshipers of Baal into gathering in their temple and destroys them all, tearing down the temple. Yet Jehu keeps Jeroboam's golden calves and \"was not careful to walk in the law of the LORD, the God of Israel, with all his heart.\"",
     v: [
       ["10:16", "Come with me and see my zeal for the LORD", "Jehu invited Jehonadab: come with me and see my zeal for the LORD. His zeal was real, but mixed with ambition and violence."],
       ["10:28", "Jehu eradicated Baal out of Israel", "Jehu wiped out Baal worship from Israel, a real reform."],
@@ -190,7 +191,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   12: {
     intro: "Joash does right as long as Jehoiada the priest instructs him. He repairs the temple using a chest with a hole in the lid for offerings, and the workmen are so honest no accounts are needed. Later he pays Hazael of Aram with the temple treasures, and his servants kill him.",
     v: [
-      ["12:2", "All his days in which Jehoiada instructed him", "A good mentor matters. After Jehoiada died, Joash turned away (2 Chronicles 24:17-22)."],
+      ["12:2", "Jehoiada the priest instructed him", "A good mentor matters. After Jehoiada died, Joash turned away (2 Chronicles 24:17-22)."],
       ["12:9", "A chest", "To repair the temple, the priest Jehoiada bored a hole in the lid of a chest and set it by the altar. A simple system for giving."],
       ["12:15", "They dealt faithfully", "No one asked for an accounting from the men who paid the workers, because they dealt honestly."],
     ],
@@ -223,7 +224,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["14:25", "Jonah the son of Amittai", "The same Jonah who later went to Nineveh."],
     ],
     bg: [
-      ["Jonah son of Amittai", "Jeroboam II restored Israel's borders \"according to the word of the LORD... spoken through His servant Jonah the son of Amittai, the prophet\" (14:25). This is the same Jonah sent to Nineveh. He was a real prophet of Israel's history.", "strong", ["house", "wiseman"]],
+      ["Jonah son of Amittai", "Jeroboam II restored Israel's borders \"according to the word of the LORD, the God of Israel, which He spoke through His servant Jonah the son of Amittai, the prophet\" (14:25). This is the same Jonah sent to Nineveh. He was a real prophet of Israel's history.", "strong", ["house", "wiseman"]],
       ["Good times for some", "Under Jeroboam II, Israel was larger and richer than it had been since Solomon. Aram was weak, and Assyria was busy elsewhere. But the prophets Amos and Hosea, who lived then, saw the poor being cheated and worship that was only for show. Within about thirty years of his death, the kingdom was gone.", "strong", ["cam_2ki_14", "ell_2ki_14"]],
     ],
     refs: [["JON.1", "Jonah 1:1", "Jonah the son of Amittai"], ["DEU.24", "Deuteronomy 24:16", "Each for his own sin"]],
@@ -246,7 +247,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     v: [
       ["16:3", "He made his son pass through the fire", "Child sacrifice, the worst practice of Canaan."],
       ["16:7", "I am your servant and your son", "Ahaz trusts Assyria rather than God (Isaiah 7)."],
-      ["16:10-11", "The altar at Damascus", "King Ahaz saw an altar in Damascus and had a copy built for God's temple. He copied the worship of the nations instead of following God's pattern."],
+      ["16:10-11", "The altar which was at Damascus", "King Ahaz saw an altar in Damascus and had a copy built for God's temple. He copied the worship of the nations instead of following God's pattern."],
     ],
     bg: [
       ["Ahaz copies an altar", "Ahaz paid Tiglath-pileser to rescue him from Aram and Israel (16:7-8). An Assyrian list of kings who paid tribute names \"Jehoahaz of Judah,\" Ahaz's full name. In Damascus Ahaz saw an altar he liked and had a copy built for the temple in Jerusalem (16:10-11).", "strong", ["kitchen", "house"]],
@@ -293,7 +294,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     ],
     bg: [
       ["The siege of Lachish in pictures", "Sennacherib camped at Lachish, Judah's second city, while threatening Jerusalem (18:14, 17; 19:8). He later decorated his palace in Nineveh with carved wall panels showing the siege of Lachish: battering rams, archers and families led away. They are now in the British Museum.", "strong", ["kitchen", "anet"]],
-      ["How it ended for Sennacherib", "Assyria's own records say that Sennacherib took forty-six towns in Judah and shut Hezekiah up in Jerusalem, but never that he took the city. About twenty years later he was murdered by his own sons (19:37), and Esarhaddon became king. Babylonian and Assyrian writings tell of that murder too.", "strong", ["cam_2ki_19", "web_sennacherib", "bar_2ki_18"]],
+      ["How it ended for Sennacherib", "Assyria's own records say that Sennacherib took forty-six towns in Judah and shut Hezekiah up in Jerusalem, but never that he took the city. About twenty years later he was murdered by his own sons (19:37), and Esarhaddon became king. Babylonian and Assyrian writings tell of that murder too.", "strong", ["cam_2ki_19", "web_met_senn", "web_sennacherib", "bar_2ki_18"]],
     ],
     refs: [["ISA.37", "Isaiah 37", "The same account"], ["PSA.46", "Psalm 46", "God is our refuge"], ["PHP.4", "Philippians 4:6", "Let your requests be made known to God"]],
   },
@@ -327,7 +328,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
   22: {
     intro: "Josiah becomes king at eight and does right, not turning aside to the right or the left. While the temple is being repaired, Hilkiah the high priest finds the book of the law. When it is read to Josiah, he tears his clothes. The prophetess Huldah says judgment will come, but not in Josiah's day, because his heart was tender.",
     v: [
-      ["22:2", "He did right in the sight of the LORD", "\"He did not turn aside to the right or to the left.\""],
+      ["22:2", "He did right in the sight of the LORD", "\"Nor did he turn aside to the right or to the left.\""],
       ["22:8", "I have found the book of the law", "God's word had been lost in God's own house."],
       ["22:19", "Your heart was tender", "When King Josiah heard the rediscovered book of the law, he tore his clothes and wept. God said: because your heart was tender and you humbled yourself, I have heard you."],
     ],

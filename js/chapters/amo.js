@@ -24,7 +24,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
     v: [
       ["1:1", "Who was among the sheepherders from Tekoa", "Amos was not a professional prophet but a shepherd from the small town of Tekoa in Judah. God sent him north to Israel."],
       ["1:2", "The LORD roars from Zion", "The LORD roars from Zion like a lion about to spring. The pastures of the shepherds dry up at His voice."],
-      ["1:3", "For three transgressions and for four", "\"For three sins, even four\" is a Hebrew way of saying sin piled on sin, more than enough. Amos repeats it for eight nations."],
+      ["1:3", "For three transgressions of Damascus and for four", "\"For three sins, even four\" is a Hebrew way of saying sin piled on sin, more than enough. Amos repeats it for eight nations."],
       ["1:13", "They ripped open the pregnant women", "Ammon ripped open pregnant women to grab more land. God judges cruelty in war, even among nations without His written law."],
     ],
     bg: [
@@ -37,15 +37,15 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
     intro: "Moab and Judah are judged, and then the surprise: Israel. \"They sell the righteous for money and the needy for a pair of sandals.\" They trample the poor, deny justice to the afflicted, and lie down by every altar on garments taken in pledge. God reminds them that He brought them out of Egypt and gave them prophets, but they told the prophets not to prophesy.",
     v: [
       ["2:4", "They rejected the law of the LORD", "After judging the neighbors, Amos turns to Judah: they rejected the LORD's law and followed the lies their ancestors followed."],
-      ["2:6", "They sell the needy for a pair of sandals", "Then Israel: they sold innocent people for silver and the needy for a pair of sandals. People were treated as cheap goods."],
-      ["2:7", "These who pant after the very dust on the heads of the helpless", "They trample the heads of the poor into the dust and push the afflicted out of the way."],
+      ["2:6", "The needy for a pair of sandals", "Then Israel: they sold innocent people for silver and the needy for a pair of sandals. People were treated as cheap goods."],
+      ["2:7", "These who pant after the very dust of the earth on the head of the helpless", "They trample the heads of the poor into the dust and push the afflicted out of the way."],
       ["2:12", "You commanded the prophets saying, You shall not prophesy!", "God raised up prophets, but Israel told them to stop prophesying. They tried to silence God's voice."],
     ],
     bg: [
       ["The circle closes on Israel", "Amos announced judgment on Israel's neighbors one by one, Damascus, Gaza, Tyre, Edom, Ammon, Moab, and his listeners must have agreed. Then he turned on Judah, and finally on Israel itself (2:6). Their sin: selling the righteous for money and the needy for a pair of sandals.", "good", ["stuartM", "smithB"]],
       ["A poor man's coat again", "The law said that a cloak taken as a promise for a loan must be given back by sunset, because it was the owner's blanket (Exodus 22:26). In Amos's day people lay down on those very cloaks beside the altars (2:8). They also sold people into slavery for debts as small as the price of sandals (2:6).", "strong", ["cam_amo_2"]],
     ],
-    w: [["פֶּשַׁע", "pesha", "H6588", "transgression, rebellion", "Not just a mistake but rebellion against an authority. \"For three transgressions and for four\" means sin piled on sin.", ["halot", "garrettH"]]],
+    w: [["פֶּשַׁע", "pesha", "H6588", "transgression, rebellion", "Not just a mistake but rebellion against an authority. \"For three transgressions... and for four\" means sin piled on sin.", ["halot", "garrettH"]]],
     refs: [["EXO.22", "Exodus 22:26-27", "Return the cloak by sunset"], ["JAS.5", "James 5:1-6", "Woe to the rich who oppress"]],
   },
   3: {
@@ -118,14 +118,14 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
     refs: [["EXO.32", "Exodus 32:11-14", "Moses intercedes"], ["1CO.1", "1 Corinthians 1:27", "God chose the foolish things"]],
   },
   8: {
-    intro: "A basket of summer fruit (qayits) means the end (qets) has come. God condemns those who trample the needy, can't wait for the Sabbath to end so they can cheat with false scales, and buy the poor for silver. \"Behold, days are coming when I will send a famine on the land, not a famine for bread or a thirst for water, but rather for hearing the words of the LORD.\"",
+    intro: "A basket of summer fruit (qayits) means the end (qets) has come. God condemns those who trample the needy, can't wait for the Sabbath to end so they can cheat with false scales, and buy the poor for silver. \"Behold, days are coming... when I will send a famine on the land, not a famine for bread or a thirst for water, but rather for hearing the words of the LORD.\"",
     v: [
       ["8:2", "The end has come", "Amos sees a basket of summer fruit, qayits in Hebrew. God says the end, qets, has come. The wordplay makes the message hard to forget."],
       ["8:5", "To make the bushel smaller and the shekel bigger", "Merchants could not wait for the Sabbath to end so they could cheat again, with smaller measures, heavier prices and rigged scales."],
-      ["8:11", "A famine for hearing the words of the LORD", "God warns of a famine worse than hunger for bread: a famine of hearing the words of the LORD."],
+      ["8:11", "A famine for... hearing the words of the LORD", "God warns of a famine worse than hunger for bread: a famine of hearing the words of the LORD."],
     ],
     bg: [
-      ["A basket of summer fruit", "God showed Amos a basket of summer fruit, qayits, and said, \"The end (qets) has come for My people Israel\" (8:2). The two words sound alike in Hebrew, a wordplay that made the message hard to forget.", "strong", ["stuartM", "hubbardD"]],
+      ["A basket of summer fruit", "God showed Amos a basket of summer fruit, qayits, and said, \"The end has come for My people Israel\" (8:2), using the word qets. The two words sound alike in Hebrew, a wordplay that made the message hard to forget.", "strong", ["stuartM", "hubbardD"]],
       ["Waiting for the Sabbath to end", "The merchants kept the Sabbath, but they couldn't wait for it to be over so that they could sell again (8:5). They used a small measure for grain, a heavy weight for the buyer's silver, and scales that lied. They even mixed in the sweepings. The law of Moses had named each of these tricks and forbidden it (Leviticus 19:35-36).", "strong", ["cam_amo_8"]],
     ],
     w: [["קֵץ", "qets", "H7093", "end", "The end of a time. Israel's harvest season was over; judgment was ripe.", ["halot", "smithB"]]],

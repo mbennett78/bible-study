@@ -512,7 +512,7 @@ export default {
   56: [
     ["What does God tell people to keep?", "Justice", "Gold", "Secrets", "Weapons", "1"],
     ["What day should not be profaned, or dishonored?", "The Sabbath", "The day of war", "The first of spring", "The king's birthday", "2"],
-    ['Who should not say, "God will keep me apart"?', "The foreigner who joins the LORD", "The soldier who guards the gate", "The king who sits on the throne", "The priest", "3"],
+    ['Who should not say, "The LORD will surely separate me from His people"?', "The foreigner who joins the LORD", "The soldier who guards the gate", "The king who sits on the throne", "The priest", "3"],
     ["What will God's house be called?", "A house of prayer for all peoples", "A house of gold for great kings", "A house of rest for tired soldiers", "A house of songs for famous singers", "7"],
     ["Whom does God gather?", "The outcasts of Israel", "Only the strong", "Only the rich", "The proud", "8"],
     ["What are the careless watchmen like?", "Dogs that cannot bark", "Horses that run too fast", "Lions that never sleep", "Wise owls", "10"],

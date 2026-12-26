@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_tisha: { text: "Tisha B'Av 101, My Jewish Learning", url: "https://www.myjewishlearning.com/article/tisha-bav-101/" },
   harrison: "R. K. Harrison, Jeremiah and Lamentations, Tyndale Old Testament Commentaries (InterVarsity Press, 1973).",
   huey: "F. B. Huey Jr., Jeremiah, Lamentations, New American Commentary 16 (Broadman & Holman, 1993).",
   house: "Paul R. House, Lamentations, Word Biblical Commentary 23B (Thomas Nelson, 2004).",
@@ -30,6 +31,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
     views: [
       ["Jeremiah", "Jewish and Christian tradition, and the ancient Greek translation's introduction, credit Jeremiah, who saw Jerusalem fall and wrote laments (2 Chronicles 35:25); its language and feelings match his book.", ["harrison", "huey"]],
       ["Eyewitness poets", "Others think one or more unnamed eyewitnesses wrote the five poems soon after 586 BC, noting differences in style from Jeremiah.", ["house", "parry"]],
+      ["Read on Tisha B'Av", "Jewish people read Lamentations in the synagogue each year on a day of mourning called Tisha B'Av, the ninth day of the month of Av. It remembers the loss of both temples in Jerusalem, in 586 BC and AD 70.", ["web_mjl_tisha"], true],
     ],
     common: "All agree the book was written by people who saw Jerusalem's destruction, and that it teaches God's people how to grieve honestly before Him.",
     refs: [["2KI.25", "2 Kings 25", "Jerusalem destroyed"], ["JER.9", "Jeremiah 9:1", "The weeping prophet"], ["MAT.23", "Matthew 23:37-38", "Jesus grieves over Jerusalem"]],
@@ -38,9 +40,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
     intro: "The Lord has swallowed up Jacob in His anger, torn down the strongholds, and rejected His altar. The elders sit on the ground in silence; young girls bow their heads. Children faint in the streets asking their mothers for bread. The prophets saw false visions. \"Pour out your heart like water before the presence of the Lord; lift up your hands to Him for the life of your little ones.\"",
     v: [
       ["2:11", "My eyes fail because of tears", "The poet's eyes are worn out with weeping because children and infants faint from hunger in the streets."],
-      ["2:14", "Your prophets have seen false and foolish visions", "Jerusalem's prophets saw false visions and did not expose her sin. Their comforting words led to disaster."],
+      ["2:14", "Your prophets have seen for you false and foolish visions", "Jerusalem's prophets saw false visions and did not expose her sin. Their comforting words led to disaster."],
       ["2:17", "The LORD has done what He purposed", "The LORD has done what He planned. He carried out the warnings He gave long ago (Deuteronomy 28)."],
-      ["2:19", "Pour out your heart like water before the Lord", "Get up and cry out in the night. Pour out your heart like water before the Lord, and lift your hands to Him for your children."],
+      ["2:19", "Pour out your heart like water before the presence of the Lord", "Get up and cry out in the night. Pour out your heart like water before the Lord, and lift your hands to Him for your children."],
     ],
     bg: [
       ["An alphabet of grief", "Lamentations 1-4 are each acrostic poems, every verse starting with the next letter of the Hebrew alphabet. Grief is given order, from A to Z. In chapter 2 Jerusalem is pictured as the \"daughter of Zion,\" weeping over her ruins.", "strong", ["house", "parry"]],

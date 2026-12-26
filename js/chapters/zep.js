@@ -16,7 +16,7 @@ const sources = {
 
 export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] }, {
   1: {
-    intro: "Zephaniah, a great-great-grandson of King Hezekiah, prophesies in the days of King Josiah. God announces a sweeping judgment on Judah for worshiping Baal and the stars, and for those who say in their hearts, \"The LORD will not do good or evil.\" \"Near is the great day of the LORD... a day of wrath, a day of trouble and distress.\" Neither silver nor gold will be able to save them.",
+    intro: "Zephaniah, a great-great-grandson of King Hezekiah, prophesies in the days of King Josiah. God announces a sweeping judgment on Judah for worshiping Baal and the stars, and for those who say in their hearts, \"The LORD will not do good or evil.\" \"Near is the great day of the LORD... A day of wrath is that day, a day of trouble and distress.\" Neither silver nor gold will be able to save them.",
     v: [
       ["1:1", "In the days of Josiah son of Amon", "Zephaniah, a descendant of King Hezekiah, prophesied in the days of King Josiah, probably before or during Josiah's great reform (2 Kings 22-23)."],
       ["1:5", "Those who bow down... swear to the LORD and yet swear by Milcom", "Some bowed to the stars on their rooftops, and others swore by the LORD and also by Milcom, an Ammonite god. God will not share their loyalty."],

@@ -64,8 +64,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
   1: {
     intro: "Jacob's family of seventy grows into a great people in Egypt. A new king who did not know Joseph enslaves them, forcing them to build store cities. When they keep multiplying, he orders the Hebrew midwives to kill the baby boys. The midwives fear God and refuse, so Pharaoh orders every Hebrew boy thrown into the Nile.",
     v: [
-      ["1:7", "Fruitful and multiplied", "The words of God's blessing at creation (Genesis 1:28) and to Abraham are coming true, even in slavery."],
-      ["1:8", "A new king who did not know Joseph", "A change of dynasty. The new ruler sees Israel as a threat, not a gift."],
+      ["1:7", "Fruitful and increased greatly, and multiplied", "The words of God's blessing at creation (Genesis 1:28) and to Abraham are coming true, even in slavery."],
+      ["1:8", "A new king arose over Egypt, who did not know Joseph", "A change of dynasty. The new ruler sees Israel as a threat, not a gift."],
       ["1:11", "Pithom and Raamses", "Store cities in the eastern Nile Delta, built with forced labor."],
       ["1:17", "The midwives feared God", "Shiphrah and Puah are named, while the mighty Pharaoh is not. God blesses them with families of their own (1:21)."],
     ],
@@ -121,7 +121,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "Moses still objects. God gives him signs (a staff that becomes a snake, a hand made leprous and healed, water turned to blood) and answers his excuse about speech. When Moses asks God to send someone else, God sends Aaron to speak for him. On the way to Egypt, a strange episode happens with Zipporah and circumcision. The elders of Israel believe and worship.",
     v: [
       ["4:11", "Who has made man's mouth?", "God made Moses' mouth, and He will be with it."],
-      ["4:13", "Please send someone else", "Moses' real problem is unwillingness, and God's anger burns, yet He still provides Aaron."],
+      ["4:13", "Send the message by whomever You will", "Moses' real problem is unwillingness, and God's anger burns, yet He still provides Aaron."],
       ["4:21-23", "Israel is My son, My firstborn", "God calls the whole nation His firstborn son. If Pharaoh will not let God's son go, Pharaoh's firstborn will die."],
       ["4:31", "They bowed low and worshiped", "When the people hear that God has seen their affliction, they believe."],
     ],
@@ -155,11 +155,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "God answers Moses: \"Now you shall see what I will do to Pharaoh.\" He repeats His covenant name and gives seven \"I will\" promises: to bring out, deliver, redeem, take Israel as His people, be their God, bring them in and give them the land. The people are too crushed to listen. A family record of Moses and Aaron follows.",
     v: [
       ["6:3", "By My name, LORD, I did not make Myself known", "The patriarchs used the name LORD, so many take this to mean they had not yet experienced all that the name means: God keeping His promise in action.", "debated", ["cole", "stuart"]],
-      ["6:6-7", "I will redeem you", "Redeem means to buy back or rescue a relative. God acts as Israel's kinsman."],
+      ["6:6-7", "I will also redeem you", "Redeem means to buy back or rescue a relative. God acts as Israel's kinsman."],
       ["6:9", "Despondency and cruel bondage", "Crushed spirits cannot always hear good news at first. God keeps working."],
     ],
     bg: [
-      ["\"By My name, the LORD\"", "God tells Moses that the patriarchs knew Him as God Almighty, \"but by My name, LORD, I did not make Myself known to them\" (6:3). Yet Genesis uses the name often. Many explain that the patriarchs knew the name but had not yet seen all it meant, which God would now show by rescuing Israel.", "good", ["stuart", "durham"]],
+      ["\"By My name, LORD\"", "God tells Moses that the patriarchs knew Him as God Almighty, \"but by My name, LORD, I did not make Myself known to them\" (6:3). Yet Genesis uses the name often. Many explain that the patriarchs knew the name but had not yet seen all it meant, which God would now show by rescuing Israel.", "good", ["stuart", "durham"]],
       ["Moses and Aaron's family", "The family list in this chapter stops the story to tell us who Moses and Aaron are: men from the tribe of Levi. Israel's priests would all come from Aaron. Family lists did the work that papers do today. They showed who had the right to speak and serve.", "strong", ["cam_exo_6"]],
     ],
     w: [["יְהוָה", "YHWH", "H3068", "the LORD", "God's personal name, linked to \"I AM WHO I AM\" (3:14). Most English Bibles print it as LORD in capital letters, following the Jewish custom of not pronouncing it aloud.", ["halot", "cole"]]],
@@ -170,7 +170,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     v: [
       ["7:5", "The Egyptians shall know that I am the LORD", "The plagues are not only judgment; they are revelation, even for Egypt."],
       ["7:12", "Aaron's staff swallowed up their staffs", "The serpent was a symbol of Pharaoh's own power on his crown."],
-      ["7:20", "The Nile turned to blood", "The river that was Egypt's life, and where Israel's babies were drowned, becomes death."],
+      ["7:20", "The Nile was turned to blood", "The river that was Egypt's life, and where Israel's babies were drowned, becomes death."],
     ],
     bg: [
       ["The plagues and Egypt's gods", "Egypt worshiped the Nile's flooding (Hapi), frogs (Heqet), cattle (Apis, Hathor) and the sun (Ra). Exodus 12:12 says God executed judgment \"against all the gods of Egypt.\"", "good", ["hoffmeier", "stuart"]],
@@ -209,7 +209,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "Locusts cover Egypt and eat every green thing the hail left. Then a thick darkness lies over Egypt for three days, but all Israel has light in their homes. Pharaoh offers to let the men go, then the families, but not the flocks. Moses refuses: \"Not a hoof shall be left behind.\" Pharaoh threatens to kill Moses if he sees him again.",
     v: [
       ["10:2", "Tell your son and grandson", "The plagues are to be told to future generations."],
-      ["10:22-23", "Darkness that can be felt", "A blow against Ra, Egypt's sun god. \"All the sons of Israel had light in their dwellings.\""],
+      ["10:21-23", "Darkness which may be felt", "A blow against Ra, Egypt's sun god. \"All the sons of Israel had light in their dwellings.\""],
       ["10:26", "Not a hoof", "Pharaoh offered to let the people go if they left their animals. Moses refuses: not a hoof will be left behind. He will not accept half-obedience."],
     ],
     bg: [
@@ -221,9 +221,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
   11: {
     intro: "God tells Moses one more plague is coming: at midnight every firstborn in Egypt will die, from Pharaoh's son to the slave girl's and the cattle. Israel is to ask their neighbors for silver and gold, and God gives them favor. Moses leaves Pharaoh in hot anger.",
     v: [
-      ["11:3", "Moses was greatly esteemed", "The LORD gave the Israelites favor with the Egyptians, and Moses was highly respected even by Pharaoh's officials and the people."],
+      ["11:3", "Moses himself was greatly esteemed", "The LORD gave the Israelites favor with the Egyptians, and Moses was highly respected even by Pharaoh's officials and the people."],
       ["11:5", "All the firstborn", "Pharaoh ordered Israel's sons drowned (1:22); God had warned that Pharaoh's firstborn would pay (4:23)."],
-      ["11:7", "Not even a dog will bark", "So quiet will Israel's camp be that the difference between the two peoples will be plain."],
+      ["11:7", "A dog will not even bark", "So quiet will Israel's camp be that the difference between the two peoples will be plain."],
     ],
     bg: [
       ["A great cry", "Israel had cried out under slavery (3:7). Now \"there shall be a great cry in all the land of Egypt\" (11:6). The last plague would reach from Pharaoh's own firstborn, the heir to the throne, to the slave at the mill.", "good", ["stuart", "durham"]],
@@ -257,7 +257,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "God claims every firstborn as His, and Israel is to keep the Feast of Unleavened Bread as a reminder. God leads them not by the short coast road through Philistine land but toward the Red Sea, going before them in a pillar of cloud by day and a pillar of fire by night. Moses takes Joseph's bones with him.",
     v: [
       ["13:2", "Sanctify to Me every firstborn", "Firstborn sons were redeemed with a price (13:13), remembering how God spared them. Jesus was presented at the temple for this reason (Luke 2:22-23)."],
-      ["13:17", "Lest the people change their minds", "God knows His people's weakness and chooses the longer road."],
+      ["13:17", "The people might change their minds", "God knows His people's weakness and chooses the longer road."],
       ["13:19", "Joseph's bones", "Joseph's dying request (Genesis 50:25) is honored about four centuries later."],
       ["13:21-22", "The pillar of cloud and fire", "God's visible presence led them every day and night."],
     ],
@@ -269,7 +269,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     ],
     common: "Both views hold that God parted real waters and Israel crossed on dry ground. The question is where, not whether.",
     bg: [
-      ["Not the way of the Philistines", "God did not lead Israel along the coast road, the shortest route, \"lest the people change their minds when they see war\" (13:17). Egyptian records describe that road, the \"Ways of Horus,\" lined with Egyptian forts. Remains of forts along it have been excavated in northern Sinai.", "strong", ["hoffmeier", "kitchen"]],
+      ["Not the way of the Philistines", "God did not lead Israel along the coast road, the shortest route, for \"the people might change their minds when they see war\" (13:17). Egyptian records describe that road, the \"Ways of Horus,\" lined with Egyptian forts. Remains of forts along it have been excavated in northern Sinai.", "strong", ["hoffmeier", "kitchen"]],
       ["Joseph's promise", "Moses carried Joseph's bones out of Egypt (13:19). Joseph had asked for that centuries earlier, sure that God would bring his people home (Genesis 50:25). He was finally buried at Shechem (Joshua 24:32). Many Jewish people still wear small leather boxes with verses from this chapter when they pray (13:9, 16).", "strong", ["cam_exo_13"]],
     ],
     refs: [["LUK.2", "Luke 2:22-23", "Every firstborn male shall be called holy"], ["1CO.10", "1 Corinthians 10:1-2", "Under the cloud and through the sea"], ["NEH.9", "Nehemiah 9:12", "A pillar of cloud by day"]],
@@ -327,7 +327,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["18:21", "Able men who fear God", "Character first: men of truth who hate dishonest gain."],
     ],
     bg: [
-      ["Jethro's advice", "Jethro, Moses' father-in-law and a priest of Midian, saw Moses judging the people from morning to evening and said, \"The thing you are doing is not good\" (18:17). He advised choosing able, honest men to judge the smaller cases, a pattern of shared leadership (compare Acts 6:1-6).", "good", ["stuart", "cole"]],
+      ["Jethro's advice", "Jethro, Moses' father-in-law and a priest of Midian, saw Moses judging the people from morning to evening and said, \"The thing that you are doing is not good\" (18:17). He advised choosing able, honest men to judge the smaller cases, a pattern of shared leadership (compare Acts 6:1-6).", "good", ["stuart", "cole"]],
       ["A visit from a father-in-law", "Jethro brought Moses' wife and two sons to the camp (18:5). The boys' names tell his story: Gershom, \"a stranger there,\" and Eliezer, \"my God is help.\" The shared meal \"before God\" (18:12) was a sign of fellowship with God and with each other. Moses was wise enough to take advice from someone outside Israel.", "strong", ["cam_exo_18"]],
     ],
     refs: [["ACT.6", "Acts 6:1-6", "Seven men chosen to serve"], ["DEU.1", "Deuteronomy 1:9-18", "Moses recalls appointing judges"]],
@@ -381,7 +381,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "Laws about theft and repayment, property damage, borrowing, and moral and religious duties: do not wrong a stranger, a widow or an orphan, do not charge interest to the poor, and return a poor man's cloak by sunset.",
     v: [
       ["22:1", "Repay five oxen for one", "Restitution, not prison, was the main response to theft. Zacchaeus offered fourfold (Luke 19:8)."],
-      ["22:21", "You were strangers in Egypt", "Israel's own past is the reason to be kind to foreigners."],
+      ["22:21", "You were strangers in the land of Egypt", "Israel's own past is the reason to be kind to foreigners."],
       ["22:22-24", "The widow and the orphan", "Do not mistreat any widow or orphan. If they cry out to God, He Himself will hear them and act."],
       ["22:26-27", "Before the sun sets", "A poor man's cloak was his blanket. \"I am gracious.\""],
     ],
@@ -394,13 +394,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
   23: {
     intro: "Laws for justice in court, kindness even to an enemy's animal, the Sabbath year for the land, and three yearly feasts: Unleavened Bread, Harvest and Ingathering. God promises to send His angel before Israel to guard them and bring them into the land, little by little.",
     v: [
-      ["23:2", "Do not follow the crowd in doing evil", "Justice must not bend to majority opinion or to pity for the rich or poor."],
+      ["23:2", "You shall not follow the masses in doing evil", "Justice must not bend to majority opinion or to pity for the rich or poor."],
       ["23:4-5", "Your enemy's ox", "Love for enemies starts with helping their animals."],
       ["23:14-17", "Three feasts", "Passover with Unleavened Bread, the Feast of Harvest (later Pentecost), and Ingathering (Booths)."],
       ["23:20", "I am going to send an angel before you", "God's presence will lead them, and they must obey Him."],
     ],
     bg: [
-      ["Three feasts a year", "Every man was to come before the LORD three times a year: the Feast of Unleavened Bread, the Feast of Harvest (later called Weeks or Pentecost) and the Feast of Ingathering (Booths) (23:14-17). The command \"do not boil a young goat in its mother's milk\" (23:19) is not fully understood; it may have been aimed at a pagan custom.", "good", ["stuart", "durham"]],
+      ["Three feasts a year", "Every man was to come before the LORD three times a year: the Feast of Unleavened Bread, the Feast of Harvest (later called Weeks or Pentecost) and the Feast of Ingathering (Booths) (23:14-17). The command \"You are not to boil a young goat in the milk of its mother\" (23:19) is not fully understood; it may have been aimed at a pagan custom.", "good", ["stuart", "durham"]],
       ["Rest for land, animals and workers", "Every seventh year the fields were to lie unplanted so the poor could eat what grew by itself (23:10-11). The weekly day of rest covered oxen, donkeys, servants and foreigners too (23:12). The people with the least power, and even the animals, were given time to rest.", "strong", ["cam_exo_23", "ell_exo_23"]],
     ],
     refs: [["MAT.5", "Matthew 5:44", "Love your enemies"], ["LEV.23", "Leviticus 23", "The feasts of the LORD"]],
@@ -466,7 +466,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "God appoints Aaron and his sons as priests and describes their holy garments \"for glory and for beauty\": the ephod with two onyx stones engraved with the tribes' names, the breastpiece with twelve gems and the Urim and Thummim, the blue robe with bells and pomegranates, and the gold plate on the turban engraved \"Holy to the LORD.\"",
     v: [
       ["28:12, 29", "Names on his shoulders and heart", "The high priest carries the people before God, a picture of Christ who always lives to intercede (Hebrews 7:25)."],
-      ["28:30", "The Urim and Thummim", "Objects kept in the breastpiece for learning God's will. Scripture does not say exactly what they were or how they worked.", "silent"],
+      ["28:30", "The Urim and the Thummim", "Objects kept in the breastpiece for learning God's will. Scripture does not say exactly what they were or how they worked.", "silent"],
       ["28:36", "Holy to the LORD", "Engraved on a gold plate on Aaron's forehead."],
     ],
     bg: [
@@ -482,7 +482,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["29:4", "Wash them with water", "Priests had to be cleansed before they could serve."],
       ["29:20", "Ear, thumb and toe", "Their hearing, their work and their walk were set apart for God."],
       ["29:38-42", "The continual burnt offering", "Every morning and evening a lamb was offered, the steady heartbeat of Israel's worship."],
-      ["29:45-46", "I will dwell among them", "The purpose of the exodus: God brought them out so He could live with them."],
+      ["29:45-46", "I will dwell among the sons of Israel", "The purpose of the exodus: God brought them out so He could live with them."],
     ],
     bg: [
       ["Ear, thumb and toe", "At the ordination of the priests, blood was put on the right ear, right thumb and right big toe (29:20). Many see the whole person set apart: ears to hear God, hands to serve Him, feet to walk in His ways.", "good", ["stuart", "cole"]],
@@ -520,10 +520,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
   32: {
     intro: "While Moses is on the mountain, the people ask Aaron to make gods, and he makes a golden calf. They worship and feast. God tells Moses to go down, and Moses pleads for the people. Seeing the calf, Moses breaks the tablets, burns the calf, and grinds it to powder. The Levites side with the LORD. Moses offers to be blotted out of God's book for the people's sake.",
     v: [
-      ["32:4", "These are your gods, O Israel", "They likely meant the calf to represent the LORD (32:5), but God had forbidden any image of Himself."],
+      ["32:4", "This is your god, O Israel", "They likely meant the calf to represent the LORD (32:5), but God had forbidden any image of Himself."],
       ["32:11-14", "Moses pleads", "Moses appeals to God's glory and His promises, and God relents."],
       ["32:24", "Out came this calf", "Aaron made the golden calf with a tool (32:4), but he tells Moses he just threw the gold into the fire and out came this calf. A famous excuse."],
-      ["32:32", "Blot me out of Your book", "Moses would give himself for the people, as Paul later wishes for Israel (Romans 9:3)."],
+      ["32:32", "Blot me out from Your book", "Moses would give himself for the people, as Paul later wishes for Israel (Romans 9:3)."],
     ],
     bg: [
       ["The golden calf", "Bull and calf images stood for strength and fertility in Egypt and Canaan. Aaron said, \"Tomorrow shall be a feast to the LORD\" (32:5), so the people may have thought they were still worshiping the LORD, but in a forbidden way. Jeroboam later set up two golden calves (1 Kings 12:28).", "good", ["stuart", "durham"]],
@@ -540,7 +540,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["33:22", "In the cleft of the rock", "No one can see God's face and live. God puts Moses in a cleft in the rock and covers him with His hand as His glory passes by."],
     ],
     bg: [
-      ["The tent outside the camp", "Moses pitched a tent outside the camp, and when he went in, the pillar of cloud stood at its door, \"and the LORD used to speak to Moses face to face, just as a man speaks to his friend\" (33:11). Then Moses asks to see God's glory, and God hides him in the cleft of a rock (33:22).", "good", ["stuart", "cole"]],
+      ["The tent outside the camp", "Moses pitched a tent outside the camp, and when he went in, the pillar of cloud stood at its door, and \"the LORD used to speak to Moses face to face, just as a man speaks to his friend\" (33:11). Then Moses asks to see God's glory, and God hides him in the cleft of a rock (33:22).", "good", ["stuart", "cole"]],
       ["Taking off their jewelry", "The people took off their ornaments as a sign of sorrow (33:4-6), much as others tore their clothes. God had said that an angel would go with them but that He would not. Moses would not accept that. He says that God's presence is the one thing that makes Israel different from every other nation (33:15-16).", "scripture", ["cam_exo_33"]],
     ],
     refs: [["JHN.1", "John 1:18", "No one has seen God at any time; the only begotten God has explained Him"], ["2CO.4", "2 Corinthians 4:6", "The glory of God in the face of Christ"]],
@@ -617,7 +617,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "The priests' garments are made: the ephod, the breastpiece with twelve stones for the twelve tribes, the robe, tunics and the gold plate engraved \"Holy to the LORD.\" The finished work is brought to Moses. He sees that they have done everything just as the LORD commanded, and he blesses them.",
     v: [
       ["39:30", "Holy to the LORD", "A plate of pure gold on the high priest's turban was engraved Holy to the LORD. He carried the people's worship before God (28:38)."],
-      ["39:32", "Just as the LORD had commanded", "The phrase is repeated again and again in chapters 39-40."],
+      ["39:32", "According to all that the LORD had commanded", "The phrase is repeated again and again in chapters 39-40."],
       ["39:43", "Moses blessed them", "Like God viewing creation, Moses inspects the finished work and blesses it."],
     ],
     bg: [["\"Just as the LORD had commanded Moses\"", "This phrase comes seven times in chapter 39 and seven times again in chapter 40. Moses inspected the work and blessed the people, much as God saw all He had made and called it very good (39:43; Genesis 1:31).", "strong", ["stuart", "durham"]]],
@@ -627,7 +627,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "On the first day of the second year, Moses sets up the tabernacle, puts everything in place and anoints it. When the work is finished, the cloud covers the tent and the glory of the LORD fills the tabernacle, so that even Moses cannot enter. From then on, the cloud leads Israel on all their journeys.",
     v: [
       ["40:2", "The first day of the first month", "The tabernacle was set up on the first day of the first month, almost a year after leaving Egypt. Then God's glory filled it (40:34)."],
-      ["40:33", "So Moses finished the work", "Echoing Genesis 2:2, where God finished His work of creation."],
+      ["40:33", "Thus Moses finished the work", "Echoing Genesis 2:2, where God finished His work of creation."],
       ["40:34-35", "The glory of the LORD filled the tabernacle", "The book that began with Israel enslaved ends with God living among them."],
       ["40:38", "Throughout all their journeys", "God's presence goes with them all the way."],
     ],

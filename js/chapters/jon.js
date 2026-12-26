@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_jonah: { text: "Jonah and Yom Kippur, My Jewish Learning", url: "https://www.myjewishlearning.com/article/jonah-yom-kippur/" },
   stuartM: "Douglas Stuart, Hosea-Jonah, Word Biblical Commentary 31 (Word, 1987).",
   smithB: "Billy K. Smith and Frank S. Page, Amos, Obadiah, Jonah, New American Commentary 19B (Broadman & Holman, 1995).",
   garrettH: "Duane A. Garrett, Hosea, Joel, New American Commentary 19A (Broadman & Holman, 1997).",
@@ -17,12 +18,12 @@ const sources = {
 
 export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, {
   1: {
-    intro: "God tells Jonah to go to Nineveh, Assyria's great city, and cry against its wickedness. Jonah runs the opposite way, boarding a ship to Tarshish. God sends a great storm. The pagan sailors pray to their gods while Jonah sleeps. When the lot falls on Jonah, he tells them, \"I fear the LORD God of heaven who made the sea,\" and asks them to throw him overboard. The sea calms, the sailors worship the LORD, and God appoints a great fish to swallow Jonah.",
+    intro: "God tells Jonah to go to Nineveh, Assyria's great city, and cry against its wickedness. Jonah runs the opposite way, boarding a ship to Tarshish. God sends a great storm. The sailors pray to their gods while Jonah sleeps. When the lot falls on Jonah, he tells them, \"I fear the LORD God of heaven who made the sea,\" and asks them to throw him overboard. The sea calms, the sailors worship the LORD, and God appoints a great fish to swallow Jonah.",
     v: [
       ["1:3", "Jonah rose up to flee to Tarshish from the presence of the LORD", "God sent Jonah east to Nineveh, Assyria's capital. Jonah headed for Tarshish, far to the west, trying to run from the LORD."],
-      ["1:5", "Jonah had gone below... and fell sound asleep", "While pagan sailors pray to their gods in the storm, God's prophet is asleep below deck."],
+      ["1:5", "Jonah had gone below... and fallen sound asleep", "While sailors from other nations pray to their gods in the storm, God's prophet is asleep below deck."],
       ["1:9", "I fear the LORD God of heaven who made the sea", "Ironic: he is fleeing the God of the sea."],
-      ["1:16", "The men feared the LORD greatly", "Pagans turn to God through a disobedient prophet."],
+      ["1:16", "The men feared the LORD greatly", "People from other nations turn to God through a disobedient prophet."],
       ["1:17", "The LORD appointed a great fish", "The LORD appointed a great fish to swallow Jonah. It is a rescue, not only a punishment. Jesus spoke of the sign of Jonah's three days (Matthew 12:40)."],
     ],
     why: "Scholars discuss whether Jonah is history or a story told to teach.",
@@ -60,6 +61,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, 
       ["3:4", "Yet forty days and Nineveh will be overthrown", "An eight-word sermon in English, five in Hebrew."],
       ["3:5", "The people of Nineveh believed in God", "Jonah preached a short warning, and the people of Nineveh believed God. From the greatest to the least, they fasted and wore sackcloth."],
       ["3:10", "God relented concerning the calamity", "When God saw them turn from their evil ways, He relented and did not bring the disaster He had warned about."],
+    ],
+    views: [
+      ["Read on Yom Kippur", "Jewish people read the book of Jonah aloud every year on the afternoon of Yom Kippur, the Day of Atonement. The people of Nineveh are remembered as an example of turning back to God, and the story as a reminder of His mercy.", ["web_mjl_jonah"], true],
     ],
     bg: [
       ["Nineveh", "Nineveh's ruins lie across the Tigris from modern Mosul, Iraq. Its walls ran nearly eight miles around. The Assyrians were famous for cruelty, which is why Jonah did not want them spared.", "strong", ["kitchen", "stuartM"]],

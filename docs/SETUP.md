@@ -94,7 +94,8 @@ recipes, how to use a phone), and keeps every answer family-safe.
    ```
 
 3. Optional limits (defaults shown): `MONTHLY_LIMIT=12000` questions, `MONTHLY_CENTS=900`,
-   `PER_PERSON=100`, `WARN_PCT=70`. Set them with `supabase secrets set` or in the dashboard
+   `PER_PERSON=100`, `WARN_PCT=70`. To go above the first three, also raise them at the top of
+   `ai_month()` in `supabase/sql/supabase-setup.sql`, which holds the family's ceiling. Set them with `supabase secrets set` or in the dashboard
    under Edge Functions, Secrets.
 
 ## 6b. The family panel (optional)

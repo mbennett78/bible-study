@@ -56,7 +56,7 @@ export default {
       ],
     },
     { v: [37, 41], head: "What shall we do?",
-      text: "They are cut to the heart. Peter tells them to turn to God and be baptized in Jesus' name. About three thousand people do. Scholars and views tells how Christians understand verse 38.",
+      text: "They are cut to the heart. Peter tells them to repent and be baptized in the name of Jesus Christ for the forgiveness of their sins, and they will receive the gift of the Holy Spirit. The promise is for them, their children and everyone God calls. About three thousand are baptized that day. Scholars and views tells how Christians understand verse 38.",
       old: [
         ["gill", "Peter was ready to \"speak a word of comfort to their distressed minds.\""],
         ["mcgacts", "\"Pardon is the chief want of the human soul.\""],

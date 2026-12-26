@@ -33,7 +33,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
     intro: "A month later the older people, who remember Solomon's temple, are discouraged: this house seems like nothing. God says, \"Be strong... and work, for I am with you.\" \"I will shake all the nations, and they will come with the wealth of all nations, and I will fill this house with glory.\" \"The latter glory of this house will be greater than the former.\" A lesson about clean and unclean shows that holiness does not rub off, but sin does. From the day the foundation is laid, God will bless. Zerubbabel will be like a signet ring.",
     v: [
       ["2:3", "Does it not seem to you like nothing in comparison?", "Older people remembered Solomon's glorious temple. To them the new one looked like nothing in comparison."],
-      ["2:4", "Be strong... and work, for I am with you", "God's answer to discouragement: be strong, all you people, and work, for I am with you."],
+      ["2:4", "Take courage... and work; for I am with you", "God's answer to discouragement: be strong, all you people, and work, for I am with you."],
       ["2:7", "I will fill this house with glory", "God will shake the nations, their treasures will come, and He will fill this house with glory. The latter glory will be greater than the former (2:9)."],
       ["2:9", "The latter glory of this house will be greater than the former", "Jesus would one day teach in this temple."],
       ["2:19", "From this day on I will bless you", "Before, their work brought little. From the day they laid the temple foundation, God promises: from this day on I will bless you."],
