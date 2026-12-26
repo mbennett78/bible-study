@@ -4,16 +4,21 @@
 // so each popup tidies up (or, for setup, skips for now) exactly as it does today.
 const HAS_X =
   '.close-x, .ws-close, .q-x, .g-x, .dlg-x, [aria-label="Close"], [data-close], [data-x="cancel"]';
+
 const showModalOriginal = HTMLDialogElement.prototype.showModal;
 // A tap on the dimmed page outside a popup closes it. Not where that could lose something: setup,
 // a new password, a drawing, or a quiz in progress. (Buddy's chat has its own rule, above.)
 const KEEP_OPEN = "#setup, .pw-sheet, .ink-sheet, .chat-sheet, .quest, #merryChristmas";
+
+// Was this tap outside the window?
 const outsideOf = (d, e) => {
   const r = d.getBoundingClientRect();
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
 };
+
 let pressedOutside = null;
 
+// Improves every pop-up in the app at once. Runs once, when the app starts.
 export function initPopups() {
   HTMLDialogElement.prototype.showModal = function showModalWithX(...args) {
     if (!this.querySelector(HAS_X)) {

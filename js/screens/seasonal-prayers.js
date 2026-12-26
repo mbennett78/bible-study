@@ -97,6 +97,7 @@ const SEASON_PRAYERS = {
   },
 };
 
+// Today's prayer for the season, or nothing when the look isn't a seasonal one.
 export function seasonPrayerHtml() {
   const s = SEASON_PRAYERS[store.get("style")];
   if (!s || !dailyOn("prayer")) return "";
@@ -158,6 +159,7 @@ function seasonFor(now = new Date()) {
   return null;
 }
 
+// The look to offer for this season, or null when they already have one or were asked before.
 export function seasonOffer() {
   const s = seasonFor();
   if (
@@ -170,6 +172,7 @@ export function seasonOffer() {
   return s;
 }
 
+// Changes the look, and shows it right away.
 export function setStyle(v) {
   store.set("style", v);
   applyAppearance();

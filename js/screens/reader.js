@@ -56,11 +56,20 @@ export function neighbors(book, ch) {
   return { prev, next };
 }
 
+// { book: "JHN", chapter: 3 } becomes "John 3".
 export const refName = (r) => `${BOOK_BY_ID[r.book].name} ${r.chapter}`;
 
 export let loadToken = 0;
 let autoplayNext = false;
 let readArmed = false; // "Read to me" is reading in this visit (never starts by itself when the app opens)
+
+// Opens a chapter. Almost everything on the Read page starts here. Step by step:
+//   1. Remember the chapter, and load its study notes.
+//   2. Update everything around the text: the title, the buttons, the notes and the picture.
+//   3. Fetch the words. If another chapter is opened meanwhile, this one steps aside.
+//   4. Show them, with highlights and tappable words, at the verse they left off.
+//   5. Save the next chapters for reading offline.
+//   6. If the words can't be had, say why and what to do.
 export async function openChapter(book, chapter, { scroll = true } = {}) {
   splitSwap(book, chapter);
   store.set("last", { book, chapter });
@@ -77,6 +86,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
       updateFollow();
       split.render();
     });
+  // 2. Everything around the text
   const version = store.get("version");
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
   document.title = `${BOOK_BY_ID[book].name} ${chapter} · Bible Study`;
@@ -99,6 +109,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
   $("#topPrev").disabled = !neighbors(book, chapter).prev;
   $("#topNext").disabled = !neighbors(book, chapter).next;
 
+  // The Previous and Next buttons
   const { prev, next } = neighbors(book, chapter);
   $("#prevCh").disabled = !prev;
   $("#nextCh").disabled = !next;
@@ -116,6 +127,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
 
   if (scroll) window.scrollTo(0, 0);
   renderBookIntro(book, chapter);
+  // 3. Fetch the words
   const token = ++loadToken;
   const readerEl = $("#reader");
   readerEl.innerHTML = `<p class="muted">Loading…</p>`;
@@ -137,6 +149,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
         readerEl.querySelector(".word-tip")?.remove();
       });
     }
+    // 4. The words are on the page: credit the publisher, then add marks and notes
     $("#copyright").textContent = result.copyright;
     // The publishers' terms: the NASB's notice links to Lockman.org, and text from API.Bible
     // names and links API.Bible.
@@ -197,6 +210,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
       reader.play();
     }
   } catch (e) {
+    // 6. It didn't load
     if (token !== loadToken) return;
     const needsSettings = e.kind === "nokey" || e.kind === "auth" || e.kind === "noversion";
     autoplayNext = false;
@@ -263,6 +277,7 @@ export function sanitize(html) {
   return tpl.innerHTML;
 }
 
+// The Mark chapter read button shows whether it's been read.
 function updateMarkRead() {
   const { book, chapter } = store.get("last");
   const on = store.isRead(book, chapter);
@@ -270,6 +285,7 @@ function updateMarkRead() {
   $("#markRead span").textContent = on ? "Read" : "Mark chapter read";
 }
 
+// Marks a chapter read, or not read, here and in the study they're following.
 export function toggleRead() {
   const { book, chapter } = store.get("last");
   const on = !store.isRead(book, chapter);
@@ -299,6 +315,7 @@ export function syncStudyWords() {
   );
 }
 
+// Remembers the way of reading, and lights up its button.
 export function setReadMode(mode) {
   store.set("readMode", mode);
   document.body.classList.toggle("plain-reading", mode !== "study");
@@ -329,6 +346,8 @@ export function fullNotes(book, chapter) {
 }
 
 const fullerNotes = {};
+
+// The study notes for a chapter, with the fuller verse notes added when they're loaded.
 export function notesFor(book, chapter) {
   const n = shortNotes(book, chapter),
     key = `${book}.${chapter}`,
@@ -373,13 +392,16 @@ export function renderPassageArt(book, chapter) {
   el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>`;
 }
 
+// Other screens can't change this file's own values, so they use these.
 export const setAutoplayNext = (value) => {
   autoplayNext = value;
 };
+
 export const setReadArmed = (value) => {
   readArmed = value;
 };
 
+// Connects the Mark chapter read button. Runs once, when the app starts.
 export function initReader() {
   $("#markRead").addEventListener("click", toggleRead);
   syncStudyWords();

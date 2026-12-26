@@ -24,13 +24,17 @@ export const JOURNAL_BOXES = [
   { field: "prayer", label: "Prayers", icon: "🙏", ph: () => "Who and what are you praying for?" },
   { field: "gratitude", label: "Gratitude", icon: "❀", ph: () => "What are you thankful for today?" },
 ];
+
 // "Tuesday, Nov 24, 2026 · 8:15 PM": the date and time stamp for journal entries.
 export const stampNow = (d = new Date()) =>
   `${d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric", year: "numeric" })} · ${d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+
+// "Started Dec 1 · last saved ...", or a reminder that writing saves by itself.
 const whenSaved = (e) =>
   e
     ? `Started ${fmtDate(e.created)} · last saved ${stampNow(new Date(e.updated))}`
     : "Saves by itself as you type";
+
 // The journal under each chapter: the same "Add entry" buttons, with the chapter attached,
 // and this chapter's entries listed underneath. Older three-box notes stay readable and editable.
 export function renderJournal() {
@@ -93,10 +97,13 @@ export function renderJournal() {
   inner.append(old);
 }
 
+// Today as "2026-12-25", in this device's own time zone.
 export const todayKey = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
+
+// "2026-12-25" becomes "Friday, December 25, 2026".
 export const dayLabel = (day) =>
   new Date(`${day}T12:00:00`).toLocaleDateString(undefined, {
     weekday: "long",
@@ -104,6 +111,7 @@ export const dayLabel = (day) =>
     day: "numeric",
     year: "numeric",
   });
+
 const DIARY_BOXES = [
   {
     field: "text",
@@ -118,6 +126,7 @@ const DIARY_BOXES = [
    A notes-style journal: tap "Add" for Journal or Notes. Each entry is dated and timed, saved with a big
    Save button, and listed below to read again. "Make my journal book" prints them all as a
    keepsake titled "My Journey". */
+
 // "past" kinds no longer have an Add button (Dec 25, 2026). Entries people already wrote with
 // them still open, change, search and print like any other.
 const ENTRY_KINDS = [
@@ -185,9 +194,11 @@ const ENTRY_KINDS = [
     notesOnly: true,
   },
 ];
+
 // Notes (from the Journal page, reading, study path and general) live on their own page and are always open.
 // The journal's passcode locks only the private journal: days, prayers and thanks.
 export const NOTE_KINDS = ["class", "church", "note", "study", "bible"];
+
 export const NOTE_LABEL = {
   class: "Bible Class Notes",
   church: "Notes",
@@ -195,21 +206,26 @@ export const NOTE_LABEL = {
   bible: "Notes",
   study: "My Study Path",
 };
+
 export const NOTE_FILTERS = ["note", "class", "study"];
 export const noteGroup = (k) => (k === "bible" || k === "church" ? "note" : k); // notes on a chapter, or from the Journal page, are all just Notes
+
 export const BOX_TONES = [
   ["key", "🔑", "Key point"],
   ["remember", "💡", "Remember"],
   ["question", "❓", "Question"],
   ["prayer", "🙏", "Prayer"],
 ];
+
 export const NOTE_FONTS = [
   ["classic", "Classic"],
   ["clean", "Clean"],
   ["hand", "Handwritten"],
   ["big", "Big print"],
 ];
+
 export const KIND = Object.fromEntries(ENTRY_KINDS.map((k) => [k.kind, k]));
+
 // Journaling guides that Bible journalers use. Picking one adds its headings to the entry.
 export const GUIDES = {
   soap: {
@@ -233,14 +249,22 @@ export const GUIDES = {
     text: "A high point: \n\nA hard moment: \n\nWhere I saw God at work: \n\nWhat I'm praying for next week: \n",
   },
 };
+
+// The journaling guides that fit this kind of entry.
 export const guidesFor = (kind) =>
   (
     ({ bible: ["soap"], prayer: ["acts"], gratitude: ["three"] })[kind] || ["soap", "acts", "three", "week"]
   ).map((id) => [id, GUIDES[id].name, GUIDES[id].about]);
+
 // How a journal entry starts. They pick one each time.
 export const OPENERS = ["Today", "My Day", "This Week", "My Reflection", "Lately"];
+
+// How a daily entry begins, such as "My Day". Other kinds have none.
 export const openerOf = (e) => (e?.kind === "day" ? e.opener || "My Day" : "");
+
+// What to call an entry in a list.
 export const entryLabel = (e) => openerOf(e) || KIND[e.kind]?.label || "Journal";
+
 // The date an entry is filed under: the day they chose, at the time it was written.
 export const onDay = (day, from = new Date()) => {
   const d = new Date(from);
@@ -248,14 +272,19 @@ export const onDay = (day, from = new Date()) => {
   d.setFullYear(y, m - 1, dd);
   return d.toISOString();
 };
+
+// The day a saved time belongs to, as "2026-12-25".
 export const dayOf = (iso) => {
   const d = new Date(iso);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
+
+// The time of day, such as "8:15 PM".
 export const timeOf = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 export let editing = null; // { id, kind, ref } while the editor is open
 let journalFilter = "all";
 
+// The card at the top of the Journal page, for starting today's entry.
 export function renderDiaryToday() {
   const el = $("#diaryToday");
   if (!el) return;
@@ -301,6 +330,7 @@ function entrySnippet(e) {
   return `${esc(t.slice(0, 160))}${t.length > 160 ? "…" : ""}${extras.length ? `<span class="entry-extras">${extras.join(" ")}</span>` : ""}`;
 }
 
+// Opens one of the older daily pages to read.
 function showDiaryDay(day) {
   const d = store.diaryEntry(day);
   if (!d) return;
@@ -339,6 +369,7 @@ export function renderJournalList(justSaved = null) {
     ((t) => words.every((w) => t.includes(w)))(
       `${textOf(it.e || it.d || it.j)} ${it.j ? lc(keyRef(it.j.key).name) : it.e?.ref ? lc(keyRef(it.e.ref).name) : ""}`,
     );
+  // Locked: show the keypad instead of the entries.
   if (journalLocked()) {
     el.innerHTML = "";
     el.append(
@@ -350,6 +381,7 @@ export function renderJournalList(justSaved = null) {
     return;
   }
   const lockRow = store.get("journalLock") ? lockNowButton(renderJournalList) : null;
+  // Gather entries, older daily pages and chapter journals into one list.
   const snip = (t) => `${esc(t.slice(0, 160))}${t.length > 160 ? "…" : ""}`;
   const everything = [
     ...store
@@ -396,6 +428,7 @@ export function renderJournalList(justSaved = null) {
     .map(([v, l]) => `<option value="${v}">${l}</option>`)
     .join("");
   what.value = [...what.options].some((o) => o.value === picked) ? picked : "all";
+  // One row in the list. The three kinds look slightly different.
   const row = (it) => {
     if (it.type === "entry") {
       const e = it.e,
@@ -428,6 +461,7 @@ export function renderJournalList(justSaved = null) {
     (items.length
       ? items.map(row).join("")
       : `<p class="empty">${words.length ? "Nothing matches that search." : journalFilter === "all" ? "Nothing written yet. Tap one of the buttons above to write your first entry." : "Nothing here yet."}</p>`);
+  // Connect the rows and the filter buttons.
   el.querySelectorAll("[data-entry]").forEach((b) =>
     b.addEventListener("click", () => openEntry({ id: b.dataset.entry })),
   );
@@ -451,6 +485,7 @@ export function renderJournalList(justSaved = null) {
   if (lockRow) el.prepend(lockRow);
 }
 
+// Remembers which entry is open for writing.
 export const setEditing = (value) => {
   editing = value;
 };

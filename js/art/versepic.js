@@ -1,6 +1,7 @@
 // Verse pictures: a verse on a soft square card, to share with family or save to photos.
 // Drawn on a canvas in the device (no upload), in one of a few calm color styles.
 import { esc } from "../core/dom.js";
+
 export const PIC_STYLES = [
   { id: "dawn", label: "Dawn", bg: ["#fbe3c4", "#f1b38a"], ink: "#3b2414", soft: "#7a4b2c" },
   { id: "sea", label: "Sea", bg: ["#d7ecef", "#7fb3c4"], ink: "#11313d", soft: "#2f5d6c" },
@@ -20,6 +21,7 @@ export function wrapLines(text, width, measure) {
   return lines;
 }
 
+// Paints the card: the background, a thin frame, a small cross, then the verse as large as it fits.
 function drawVersePic(canvas, { text, ref, ver = "", style = PIC_STYLES[0] }) {
   const S = 1080;
   canvas.width = S; canvas.height = S;

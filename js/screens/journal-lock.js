@@ -9,6 +9,8 @@ import { renderJournal } from "./journal.js";
 // (or their app password). Leaving Settings, or the app, closes that again.
 export let lockProven = false,
   paintLock = () => {};
+
+// Hides the passcode again when someone leaves Settings.
 export function closeLockCard() {
   if (lockProven) {
     lockProven = false;
@@ -17,13 +19,17 @@ export function closeLockCard() {
 }
 
 let journalUnlocked = false;
+
+// Scrambles a passcode in a way that can be checked but not read back.
 async function hashCode(code) {
   const data = new TextEncoder().encode(`bible-study:${code}`);
   const buf = await crypto.subtle.digest("SHA-256", data);
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// Is there a passcode that hasn't been typed yet?
 export const journalLocked = () => Boolean(store.get("journalLock")) && !journalUnlocked;
+
 // The journal stays open until the person chooses to lock it again.
 export function lockNowButton(rerender) {
   const b = Object.assign(document.createElement("button"), {
@@ -52,12 +58,14 @@ export function unlockForm(onDone) {
   let code = "";
   const dots = wrap.querySelector(".kp-dots"),
     msg = wrap.querySelector(".kp-msg");
+  // One dot for each number typed so far
   const show = () => {
     dots.innerHTML = Array.from(
       { length: Math.max(4, code.length) },
       (_, i) => `<i class="${i < code.length ? "on" : ""}"></i>`,
     ).join("");
   };
+  // Checks the passcode. "final" means they tapped ✓, so a wrong one says so.
   const tryIt = async (final) => {
     if (code.length >= 4 && (await hashCode(code)) === store.get("journalLock")) {
       journalUnlocked = true;
@@ -106,6 +114,7 @@ export function unlockForm(onDone) {
 // Their app password can stand in for the journal passcode, so a forgotten passcode never needs
 // anything new to remember. Only with a family sign-in; a copy without one has no app password.
 export const canProve = () => Boolean(authEnabled && signedInUser);
+
 const PROOF_SAYS = {
   wrong: "That isn't the password you sign in with. Try again.",
   wait: "Too many tries just now. Please wait a minute and try again.",
@@ -113,13 +122,18 @@ const PROOF_SAYS = {
     "This needs the internet, and we couldn't connect. Your journal is safe. Try again when you're back online.",
   busy: "That didn't work just now. Please try again in a minute.",
 };
+
+// A passcode is 4 to 8 numbers.
 export const goodCode = (code) => /^\d{4,8}$/.test(code);
+
+// Saves a new passcode, or turns the lock off when it's empty.
 export async function saveJournalCode(code) {
   store.set("journalLock", code ? await hashCode(code) : "");
   store.set("journalCode", code); // so they can look it up in Settings (Show)
 }
 
 const proofSheet = document.createElement("dialog");
+
 // forgot: from the lock screen, app password only, then pick a new passcode (or none).
 // Otherwise from Settings: the passcode or the app password opens the passcode card.
 export function askProof({ forgot = false, onDone }) {
@@ -135,6 +149,7 @@ export function askProof({ forgot = false, onDone }) {
     <p class="muted small-print proof-help">Forgot your app password too? Sign out, then tap Forgot your password? on the sign-in screen and we'll email you.</p>
     <button type="button" class="wb-new" data-cancel>Cancel</button>`;
   proofSheet.querySelector("[data-cancel]").onclick = () => proofSheet.close();
+  // Their passcode or app password was sent: check it, then go on.
   $("#proofForm").onsubmit = async (e) => {
     e.preventDefault();
     const v = $("#proofPw").value,
@@ -206,16 +221,20 @@ function newCodeStep(onDone) {
   $("#newCode").focus();
 }
 
+// Other screens can't change this file's own values, so they use these.
 export const setLockProven = (value) => {
   lockProven = value;
 };
+
 export const setPaintLock = (value) => {
   paintLock = value;
 };
+
 export const setJournalUnlocked = (value) => {
   journalUnlocked = value;
 };
 
+// Adds the passcode window to the page. Runs once, when the app starts.
 export function initJournalLock() {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") closeLockCard();

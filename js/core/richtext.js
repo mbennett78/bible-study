@@ -16,18 +16,28 @@ const PIC_LABELS = {
   photo: "📷 Photo",
   map: "🗺️ Map",
 };
+
+// The name a picture goes by inside the words, such as "✏️ Drawing".
 const picLabel = (p) =>
   p.t === "ink" ? (p.page ? "📄 Page" : "✏️ Drawing") : PIC_LABELS[p.t] || "🎨 Picture";
+
+// The marker line that holds a picture's place in the words, such as "[✏️ Drawing 2]".
 export const picTag = (p) => `[${picLabel(p)} ${p.n}]`;
 const LABELS = ["✏️ Drawing", "📄 Page", ...Object.values(PIC_LABELS)];
+
+// Makes words safe to use inside a search pattern.
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // One line that is only a picture's place: [label n]
 export const TAG_LINE = new RegExp(`^\\[(${LABELS.map(escRe).join("|")}) (\\d+)\\]$`);
+
 export const findPic = (pics, label, n) =>
   (pics || []).find((p) => picLabel(p) === label && String(p.n) === String(n));
+
+// Is this picture's marker somewhere in the words?
 export const placed = (text, p) => p.n != null && new RegExp(`^${escRe(picTag(p))}$`, "m").test(text || "");
 
 const HL = { y: "y", g: "g", b: "b", p: "p" };
+
 // Formatting marks in text that's already HTML-escaped, turned into tags.
 export function inlineHtml(h) {
   return String(h)
@@ -71,6 +81,8 @@ export function textToRich(text, pics, picHtml) {
 
 // Editor HTML back to text.
 const BLOCK = /^(DIV|P|H[1-6]|LI|UL|OL|BLOCKQUOTE|SECTION|ARTICLE|PRE)$/;
+
+// Turns one piece of the writing area (a word, bold text, a highlight) into plain text with its marks.
 function inl(node) {
   if (node.nodeType === 3) return node.textContent.replace(/\u00a0/g, " ").replace(/\u200b/g, "");
   if (node.nodeType !== 1) return "";
@@ -79,6 +91,7 @@ function inl(node) {
   let t = [...node.childNodes].map(inl).join("");
   if (!t.replace(/\n/g, "").trim()) return t;
   const st = node.style || {};
+  // Puts a formatting mark on both sides of the words, keeping any spaces outside it.
   const wrap = (m, x) => {
     const lead = x.match(/^\s*/)[0],
       tail = x.match(/\s*$/)[0],
@@ -105,6 +118,10 @@ function inl(node) {
   return t;
 }
 
+// Goes down the writing area one block at a time and collects its lines:
+//   1. A picture becomes its marker line.
+//   2. A heading, list item or paragraph becomes a line of its own.
+//   3. Loose words are gathered until the next block or line break.
 function blocks(node, out) {
   let line = null;
   const push = (s) => {
@@ -158,6 +175,7 @@ function blocks(node, out) {
   flush();
 }
 
+// Everything in the writing area as plain text, ready to save.
 export function richToText(root) {
   const out = [];
   blocks(root, out);

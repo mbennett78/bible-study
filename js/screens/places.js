@@ -9,6 +9,12 @@ import { shortNow } from "./resources.js";
 import { linkRefs } from "./scripture-links.js";
 
 let mapUid = 0;
+
+// Draws a map as a picture. Step by step:
+//   1. Work out how latitude and longitude turn into places on the picture.
+//   2. Shape the coasts, rivers, mountains and deserts.
+//   3. Add the scale, then the names in Bible times and today.
+//   4. Put it all together, from the land up.
 export function mapSvg(map) {
   const u = ++mapUid;
   const { bounds, water, rivers, dryRivers = [], islands = [] } = map.outline;
@@ -142,7 +148,10 @@ export function mapSvg(map) {
     <g class="map-scale" transform="translate(10 ${H - 10})"><rect x="-4" y="-13" width="${(barW + 8).toFixed(1)}" height="17" rx="4"/><path d="M0 0 L ${barW.toFixed(1)} 0 M 0 -3 L 0 3 M ${barW.toFixed(1)} -3 L ${barW.toFixed(1)} 3 M ${(barW / 2).toFixed(1)} -2 L ${(barW / 2).toFixed(1)} 2"/><text x="${(barW / 2).toFixed(1)}" y="-4" text-anchor="middle">${miles} ${miles === 1 ? "mile" : "miles"}</text></g>
     ${places}${key}<rect class="map-frame" x="1.5" y="1.5" width="${W - 3}" height="${H + KH - 3}" rx="13"/></g></svg>`;
 }
+
 let placesData = null;
+
+// Loads the list of Bible places, once.
 function loadPlaces() {
   if (!placesData)
     placesData = fetch("data/places.json")
@@ -155,9 +164,11 @@ function loadPlaces() {
   return placesData;
 }
 
+// "Bethlehem 1" becomes "Bethlehem".
 const placeName = (n) => n.replace(/\s\d+$/, "");
 const SURE = { 3: "Location known", 2: "Location likely", 1: "Location uncertain" };
 const NOT_ON_MAP = new Set(["region", "people group", "special"]);
+
 // Chapters that are about the twelve tribes as a whole.
 const TRIBE_CHAPTERS = new Set([
   "GEN.29",
@@ -188,7 +199,10 @@ const TRIBE_CHAPTERS = new Set([
   "EZK.48",
   "REV.7",
 ]);
+
 let whereMap = null;
+
+// Picks the part of the world to show, so a chapter's places fit nicely on the map.
 function whereOutline(spots) {
   const { NEAR_EAST: ne, GALILEE: gal, SINAI: sin } = MAP_OUTLINES;
   const inside = spots.filter(
@@ -240,6 +254,7 @@ function whereOutline(spots) {
   };
 }
 
+// The "When and where" page: the time, the world around it, and room for the map.
 export function whereHtml(book, chapter) {
   const era = eraFor(book, chapter);
   const debated = `<span class="ev ev-debated" title="Careful scholars date this differently">Debated</span>`;
@@ -251,6 +266,7 @@ export function whereHtml(book, chapter) {
     <div id="whereTribes" hidden></div>`;
 }
 
+// The twelve tribes. Those named in the chapter stand out.
 function tribesHtml(named = []) {
   const rows = TRIBES.map(
     (
@@ -263,6 +279,11 @@ function tribesHtml(named = []) {
     <ul class="tribes-list">${rows}</ul></details>`;
 }
 
+// Adds the map and the places of a chapter. Step by step:
+//   1. Show the tribes, if the chapter is about them.
+//   2. Load the places it names.
+//   3. Choose up to twelve for the map, and list the rest.
+//   4. Tapping a place tells where it is today.
 export async function fillWhere(el, book, chapter) {
   const box = el.querySelector("#wherePlaces");
   if (!box) return;

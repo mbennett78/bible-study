@@ -49,10 +49,12 @@ export function pathIndex(pathId, book, chapter) {
   return pathChapters(pathId).findIndex((c) => c.book === book && c.chapter === chapter);
 }
 
+// The next chapter to read in a study, or null when it's finished.
 export function nextUnread(pathId) {
   return pathChapters(pathId).find((c) => !store.isPathRead(pathId, c.book, c.chapter)) || null;
 }
 
+// Updates the study's banner and its Next button on the Read page.
 export function updatePathBits() {
   const pathId = store.get("activePath");
   const { book, chapter } = store.get("last");
@@ -98,11 +100,18 @@ export function updatePathBits() {
 // The way into My reading: every book with what's been read, the history, and saved verses.
 const myBibleCardHtml = () =>
   `<button class="mybible-go to-mybible" id="toMyBible"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>My reading</strong><small>What you've read, your history, and your saved verses</small></span><span aria-hidden="true">›</span></button>`;
+
+// Opens My reading.
 const wireMyBibleCard = () =>
   $("#toMyBible").addEventListener("click", () => {
     setSegment("progress");
     showView("books");
   });
+
+// Draws the Bible study page. Before a study is chosen it shows the four to pick from. After that:
+//   1. The study they're on, with one Continue button.
+//   2. All four studies, to switch between.
+//   3. Every chapter of this study, folded into stages.
 export function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
@@ -183,6 +192,7 @@ export function renderPath() {
     ${archiveHtml()}`;
   wireMyBibleCard();
   wireArchive(view);
+  // Starting over asks first, and keeps the finished read-through.
   $("#walkAgain").addEventListener("click", () => {
     $("#walkConfirm").innerHTML =
       `<div class="confirm-box">This saves what you've read so far (${chapters(done)} chapters) under My past walks and starts ${esc(p.name)} from the beginning. Your journal, notes and saved verses stay as they are.
@@ -216,7 +226,10 @@ export function renderPath() {
 }
 
 const DAY = 86400000;
+
+// Did this happen today?
 const isToday = (iso) => iso && new Date(iso).toDateString() === new Date().toDateString();
+
 // Spreads the chapters still unread over the days left in the year. If you fall
 // behind, the daily amount grows a little; if you read ahead, it shrinks.
 export function todayPlan(pathId) {
@@ -244,6 +257,7 @@ export function todayPlan(pathId) {
   return { left, label, note, perDay };
 }
 
+// Joins chapters that follow each other: "Genesis 1–3, Psalm 90".
 function describeRun(chs) {
   const groups = [];
   for (const c of chs) {

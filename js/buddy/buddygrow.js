@@ -30,8 +30,10 @@ const SCARY = {
   "REV.12": "the dragon",
   "REV.13": "the beast",
 };
+
 const SCARY_WORDS =
   /\b(lions?|bears?|serpent|dragon|beast|giant|storm|tempest|darkness|terrif\w*|afraid|fear\w*|trembl\w*|sword|army|armies|enemies|wolves|devour\w*)\b/gi;
+
 // A chapter is scary if it's a known scary story, or if scary words fill it.
 export function isScary(ref, text = "") {
   if (SCARY[ref]) return SCARY[ref];
@@ -41,10 +43,13 @@ export function isScary(ref, text = "") {
 // Someone checks on him: "Are you okay?", "Don't be scared", "It's okay Buddy".
 const CHECK_ON =
   /\b(are you (ok(ay)?|alright|all right|scared|afraid)|you ok(ay)?|don'?t be (scared|afraid)|it'?s (ok(ay)?|alright|all right)|(i'?ll|i will) (protect|hold|keep) you|you'?re safe|be brave|(no|nothing to) (need to )?be (scared|afraid)|hug)\b/i;
+
+// Is someone asking whether he's okay?
 export function checkingOn(q) {
   return CHECK_ON.test(String(q || ""));
 }
 
+// His thank-you when someone checks on him. It's warmer the longer they've been friends.
 export function comfortLine({ scaredOf = "", name = "", warmth = 0 } = {}) {
   const n = name ? `, ${name}` : "";
   if (scaredOf)
@@ -138,12 +143,16 @@ export const PROPS = [
     line: "Coo! A dove! 🕊️",
   },
 ];
+
 // How many props are unlocked for this much time together (one to start, then more).
 export const PROP_STEPS = [0, 3, 6, 10, 15, 21, 28, 36, 45, 55];
+
+// How many story props their time together has earned.
 export function propsUnlocked(together = 0) {
   return PROP_STEPS.filter((n) => together >= n).length;
 }
 
+// The prop that fits this chapter, if he has it yet.
 export function propFor(ref, together = 0) {
   const open = PROPS.slice(0, propsUnlocked(together));
   return open.find((p) => p.refs.includes(ref)) || null;
@@ -175,11 +184,15 @@ const TEACH = [
   [/\bmy (birthday) is (.{3,40})$/i, (m) => ({ key: "birthday", text: m[2] })],
   [/\b(?:call me|my nickname is) (.{1,30})$/i, (m) => ({ key: "nickname", text: m[1] })],
 ];
+
+// Tidies up what someone taught him.
 const clean = (t) =>
   String(t)
     .trim()
     .replace(/[.!?\s]+$/, "")
     .replace(/\s+/g, " ");
+
+// Finds what someone is teaching him ("My favorite verse is John 3:16"), or null.
 export function learnFrom(q) {
   const t = String(q || "").trim();
   for (const [re, make] of TEACH) {
@@ -192,6 +205,7 @@ export function learnFrom(q) {
   return null;
 }
 
+// Adds it to what he knows, replacing an older answer to the same thing.
 export function remember(list = [], fact, now = Date.now()) {
   const kept = (Array.isArray(list) ? list : []).filter(
     (f) => !(fact.key && f.key === fact.key) && f.text.toLowerCase() !== fact.text.toLowerCase(),
@@ -199,6 +213,7 @@ export function remember(list = [], fact, now = Date.now()) {
   return [{ ...fact, at: now }, ...kept].slice(0, 30);
 }
 
+// His reply when he learns something.
 export function learnedLine(fact, name = "") {
   const n = name ? `, ${name}` : "";
   const what = fact.key
@@ -218,6 +233,8 @@ export function learnedLine(fact, name = "") {
 export const ASK_MEMORY = /\bwhat (do|did) you (remember|know) about me\b|\bwhat have i (taught|told) you\b/i;
 export const FORGET_LAST = /^(please )?forget (that|it|the last thing)[.!]?$/i;
 export const FORGET_ALL = /^(please )?forget (everything|all of it|all that|what i (taught|told) you)[.!]?$/i;
+
+// What he says when asked what he remembers.
 export function memoryLine(list = [], name = "") {
   if (!list.length)
     return 'You haven\'t taught me anything yet! Try "Remember that I love the Psalms" or "My favorite verse is John 3:16." 😊';

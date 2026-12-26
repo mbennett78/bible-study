@@ -21,6 +21,7 @@ export function preloadChristmas() {
   for (const f of ["star", near ? "land-near" : "land"]) new Image().src = `img/nativity-${f}.webp`;
 }
 
+// The Merry Christmas card.
 export function merryChristmasHtml() {
   return `<div class="mx">
     <button type="button" class="mx-x" aria-label="Close">✕</button>

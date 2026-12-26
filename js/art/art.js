@@ -9,6 +9,7 @@ import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 // Still looks drawn by themeScene() instead of the sea.
 export const THEME_LOOKS = ["sage", "nativity", "easter", "fall", "christmas"];
 
+// The small pieces the looks share: leaves, branches and trees.
 const leaf = (x, y, r, s = 1) => `<ellipse class="leaf" cx="0" cy="0" rx="${9 * s}" ry="${3.6 * s}" transform="translate(${x} ${y}) rotate(${r})"/>`;
 
 const oliveBranch = (x = 0, y = 0, scale = 1, flip = false) => `
@@ -30,6 +31,7 @@ export const oliveTree = (x, y, s = 1) => `
   </g>`;
 
 const figLeaf = (x, y, r, s = 1) => `<path class="fig-leaf" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0 C -8 -4,-12 -12,-6 -16 C -8 -22,-2 -26,0 -20 C 2 -26,8 -22,6 -16 C 12 -12,8 -4,0 0 Z"/>`;
+
 export const figTree = (x, y, s = 1) => `
   <g transform="translate(${x} ${y}) scale(${s})">
     <path class="trunk" d="M-4 0 C -3 -16, -6 -24, -12 -30 M-4 0 C -2 -14, 4 -22, 10 -30 M-4 0 L 4 0 C 4 -12, 2 -20, 0 -34" stroke-width="5"/>
@@ -187,6 +189,8 @@ export function headerScene(style) {
   const own = style === "nativity" || style === "seasons" || style === "golden"; // these fit wide screens their own way
   return own ? seaScene(style) : `<div class="scene-band">${seaScene(style)}<div class="scene-fill" aria-hidden="true">${seaScene(style).replace("xMidYMid slice", "none").replace(/ role="img"| aria-label="[^"]*"/g, "")}</div></div>`;
 }
+
+
 // The wide banner for Home and the study pages, in each look's colors.
 export function seaScene(style, { height = 170 } = {}) {
   if (style === "classic3") return paintingScene({ height });
@@ -285,6 +289,8 @@ const SETTINGS = {
   desert: ["EXO.13", "EXO.15", "EXO.16", "EXO.17", "EXO.19", "EXO.20", "NUM", "DEU", "MAT.4", "LUK.4"],
   sea: ["MAT.8", "MAT.14", "MRK.1", "MRK.6", "LUK.5", "LUK.8", "JHN.6", "JHN.21", "JON", "ACT.27", "EXO.14", "GEN.6", "GEN.7", "GEN.8"],
 };
+
+
 const CAPTIONS = {
   sky: "The heavens declare the glory of God",
   garden: "A garden planted by God",
@@ -292,6 +298,8 @@ const CAPTIONS = {
   desert: "Through the wilderness",
   sea: "The Sea of Galilee",
 };
+
+
 function settingFor(book, chapter) {
   const key = `${book}.${chapter}`;
   for (const [name, list] of Object.entries(SETTINGS)) if (list.includes(key)) return name;
@@ -307,8 +315,11 @@ const shepherd = (x, y) => `<g transform="translate(${x} ${y})">
   <path class="robe-a" d="M-7 2 C -8 -12, 8 -12, 7 2 Z"/><circle class="skin" cx="0" cy="-15" r="4.6"/>
   <path class="headcloth" d="M-5.2 -15.5 C -5 -22, 5 -22, 5.2 -15.5 L 6.4 -11.5 L 3.8 -13.5 C 2 -17, -2 -17, -3.8 -13.5 L -6.4 -11.5 Z"/>
   <g class="face-bits">${eyes([[-1.5, -14.6], [1.8, -14.6]], .8)}</g><path class="arm" d="M3 -6 L 9 -10"/></g>`;
+
+
 const palm = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="trunk" d="M0 0 C 1 -10, -1 -20, 2 -30" stroke-width="3" fill="none"/>
   <g class="sway">${[-60, -25, 15, 50, 85].map((r) => `<ellipse class="palm-leaf" cx="0" cy="0" rx="12" ry="3" transform="translate(2 -30) rotate(${r - 90}) translate(10 0)"/>`).join("")}</g></g>`;
+
 const tent = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="tent" d="M-14 0 L 0 -14 L 14 0 Z"/><path class="tent-door" d="M-3 0 L 0 -6 L 3 0 Z"/></g>`;
 
 export function passageStrip(book, chapter, style = "") {
@@ -362,7 +373,9 @@ const cross = (x, y, h = 60) => {
   return `<g class="cl-cross"><rect x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}" rx="${w * .2}"/>
     <rect x="${x - arm / 2}" y="${armY - w / 2}" width="${arm}" height="${w}" rx="${w * .2}"/></g>`;
 };
+
 const clLeaf = (x, y, r, s = 1) => `<path class="cl-leaf" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0 C 5 -3, 13 -3, 18 0 C 13 3, 5 3, 0 0 Z"/>`;
+
 // A long olive branch that curves up from a corner: leaves in pairs, a few olives.
 const clBranch = (x, y, s = 1, flip = false) => {
   const pts = [[14, -4, -38, 22], [28, -10, -48, 18], [42, -18, -55, 12], [56, -27, -62, 6], [70, -37, -70, 0], [82, -49, -78, -6]];
@@ -372,24 +385,32 @@ const clBranch = (x, y, s = 1, flip = false) => {
     <ellipse class="cl-olive" cx="34" cy="-6" rx="3.4" ry="2.6" transform="rotate(-20 34 -6)"/><ellipse class="cl-olive" cx="39" cy="-2" rx="3.4" ry="2.6"/>
     <ellipse class="cl-olive" cx="64" cy="-24" rx="3.2" ry="2.5" transform="rotate(-30 64 -24)"/></g>`;
 };
+
+
 // Gentle motion for Lively pictures (styles/pictures.css, "Gentle motion"). With Still pictures or
 // "reduce motion" everything here simply stands still in its place.
 const breeze = (svg, delay = 0, cls = "m-sway") => `<g class="${cls}" style="--md:${-delay}s">${svg}</g>`;
 const bird = (s = 1) => `<g transform="scale(${s})"><path class="m-bird" d="M-7 0 Q -3.5 -4.5 0 0 Q 3.5 -4.5 7 0" fill="none" stroke-width="1.6" stroke-linecap="round"/></g>`;
+
 // Now and then a small flock passes over (js/screens/lively.js adds it to the picture for one flight).
 export function flock(y = 30) {
   const v = [[0, 0, 1], [-12, 6, .85], [-12, -6, .85], [-23, 11, .7], [-23, -11, .7]];
   return `<g class="m-flock" aria-hidden="true">${v.map(([x, dy, sc]) => `<g transform="translate(${x} ${y + dy})">${bird(sc)}</g>`).join("")}</g>`;
 }
+
+
 // Things that travel slowly across the sky, wrapping round: [x, y, scale, seconds, head start].
 function across(list, draw, width = 360) {
   return list.map(([x, y, sc, dur, lead]) => `<g class="across" style="--from:${-50 - x}px;--to:${width + 50 - x}px;--dur:${dur}s;--delay:${-lead}s"><g transform="translate(${x} ${y})"><g class="m-glide" style="--md:${-lead}s">${draw(sc)}</g></g></g>`).join("");
 }
+
 const cloud = (sc = 1) => `<g class="cl-cloud" transform="scale(${sc})"><ellipse cx="0" cy="0" rx="22" ry="7"/><ellipse cx="-8" cy="-5" rx="10" ry="7"/><ellipse cx="6" cy="-7" rx="12" ry="9"/></g>`;
 const birds = (list, width) => across(list, bird, width);
 const doves = (list, width) => across(list, (sc) => dove(0, 0, sc), width);
+
 // Petals or leaves drifting down from a point: [x, y, seconds, head start].
 const drift = (list, cls) => list.map(([x, y, dur, lead]) => `<g class="m-drift" style="--dd:${dur}s;--md:${-lead}s"><ellipse class="${cls}" cx="${x}" cy="${y}" rx="2.4" ry="1.5"/></g>`).join("");
+
 // Classic 2's picture: five loaves and two fish in a basket, softly lit (John 6:9-13).
 function loavesAndFish(x, y, id) {
   const loaf = (lx, ly, r = 0) => `<g transform="translate(${lx} ${ly}) rotate(${r})"><ellipse class="lf-loaf" cx="0" cy="0" rx="9" ry="5.5"/><path class="lf-score" d="M-4 -3 L -2 2 M 1 -4 L 3 1" fill="none"/></g>`;
@@ -402,6 +423,8 @@ function loavesAndFish(x, y, id) {
     <path class="lf-weave" d="M-31 -14 C -10 -10, 10 -10, 31 -14 M -29 -6 C -10 -2, 10 -2, 29 -6 M -18 -21 L -14 5 M 0 -21 L 0 6 M 18 -21 L 14 5" fill="none"/>
     <path class="lf-rim" d="M-36 -24 C -12 -18, 12 -18, 36 -24" fill="none"/></g>`;
 }
+
+
 function classicScene({ height = 170, style = "classic" } = {}) {
   const W = 360, H = height, id = ++uid, ground = H - 34;
   return `<svg class="scene classic-scene" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="Three crosses on a hill, framed by olive branches">
@@ -421,12 +444,16 @@ function classicScene({ height = 170, style = "classic" } = {}) {
     <path class="cl-rule" d="M0 ${H - .5} H ${W}"/>
   </svg>`;
 }
+
+
 function classicStrip(caption = "") {
   return `<svg class="fish-strip passage-art classic-strip" viewBox="0 0 360 54" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${caption.replace(/"/g, "&quot;")}">
     <rect width="360" height="54" rx="14" class="cl-band"/>
     ${clBranch(104, 40, .48, true)}${cross(156, 46, 26)}${cross(204, 46, 26)}${cross(180, 46, 38)}${clBranch(256, 40, .48)}
   </svg>`;
 }
+
+
 export function classicFlourish() {
   return `<svg class="flourish classic-flourish" viewBox="0 0 160 44" aria-hidden="true">
     <path class="cl-stem" d="M14 26 H 66 M94 26 H 146"/>
@@ -446,11 +473,13 @@ const PAINTINGS = {
   tiberias: ["img/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
   tabor: ["img/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
 };
+
 // Galilee for Jesus' ministry there, Mount Tabor where Deborah's army gathered and for
 // mountaintop chapters, Jerusalem for the city's story; otherwise they take turns.
 const GALILEE_CH = { MAT: [4, 18], MRK: [1, 9], LUK: [4, 9], JHN: [1, 6] };
 const TABOR = ["JDG.4", "JDG.5", "MAT.17", "MRK.9", "LUK.9", "PSA.89", "EXO.19", "EXO.20", "MAT.5", "1KI.18"];
 const JERUSALEM_BOOKS = ["2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "PSA", "ISA", "JER", "LAM", "EZK", "HAG", "ZEC", "MAL", "ACT", "HEB", "REV"];
+
 function paintingFor(book, chapter) {
   const key = `${book}.${chapter}`;
   if (TABOR.includes(key)) return "tabor";
@@ -460,16 +489,22 @@ function paintingFor(book, chapter) {
   const ids = Object.keys(PAINTINGS);
   return ids[(book.charCodeAt(0) + book.charCodeAt(1) + chapter) % ids.length];
 }
+
+
 // Home's painting changes each day.
 function paintingOfDay(d = new Date()) {
   const ids = Object.keys(PAINTINGS);
   return ids[Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) % ids.length];
 }
+
+
 function paintingScene({ height = 170, id = paintingOfDay() } = {}) {
   const [src, title] = PAINTINGS[id];
   return `<svg class="scene painting-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}, painted by David Roberts in 1839">
     <rect width="360" height="${height}" fill="#e8dcc6"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
+
+
 function paintingStrip(id) {
   const [src, title, y] = PAINTINGS[id];
   // A thin window onto the painting: the image is drawn tall and moved so its middle band shows.
@@ -492,12 +527,16 @@ const LANDSCAPES = {
   chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
   lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
 };
+
+
 function landscapeScene({ height = 170, style = "classic4" } = {}) {
   if (style === "golden") height = 240; // the whole painting, so the flowers on both sides show
   const [src, title, , fill] = LANDSCAPES[style];
   return `<svg class="scene painting-scene landscape-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="${height}" fill="${fill}"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
+
+
 function landscapeStrip(style = "classic4") {
   const [src, title, y, fill] = LANDSCAPES[style];
   const h = 225, top = -(h * y - 27);
@@ -513,16 +552,22 @@ const dove = (x, y, s = 1, flip = false) => `<g class="dove" transform="translat
   <path d="M8 1 C 10 -9, 18 -15, 26 -14 C 21 -10, 17 -5, 15 2 Z"/>
   <path d="M10 2 C 6 -6, 0 -10, -6 -10 C -2 -6, 2 -2, 4 3 Z" opacity=".8"/>
   <circle class="dove-eye" cx="24" cy="1.6" r=".7"/></g>`;
+
+
 const star = (x, y, r = 10) => { const gid = `sg${++uid}`; return `<g class="nat-star" transform="translate(${x} ${y})">
   <defs><radialGradient id="${gid}"><stop offset="0" stop-color="#fff2c4" stop-opacity=".75"/><stop offset=".35" stop-color="#ffe7a0" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient></defs>
   <circle class="star-glow" r="${r * 3.2}" fill="url(#${gid})"/>
   <g class="twinkle"><path class="star-shape" d="M0 ${-r * 1.9} L ${r * .28} ${-r * .28} L ${r * 1.9} 0 L ${r * .28} ${r * .28} L 0 ${r * 1.9} L ${-r * .28} ${r * .28} L ${-r * 1.9} 0 L ${-r * .28} ${-r * .28} Z"/>
   <path class="star-shape" d="M0 ${-r * .9} L ${r * .2} ${-r * .2} L ${r * .9} 0 L ${r * .2} ${r * .2} L 0 ${r * .9} L ${-r * .2} ${r * .2} L ${-r * .9} 0 L ${-r * .2} ${-r * .2} Z" transform="rotate(45)"/></g></g>`; };
+
 const sky = (n) => Array.from({ length: n }, (_, i) => `<circle class="sky-dot" cx="${(i * 71) % 350 + 6}" cy="${(i * 37) % 60 + 6}" r="${i % 3 ? .8 : 1.3}" style="--tw:${3 + (i % 4)}s;--td:${-i * .9}s"/>`).join("");
+
 const camel = (x, y, s = 1) => `<g class="traveler" transform="translate(${x} ${y}) scale(${s})">
   <path d="M-16 -14 C -14 -24, -6 -26, -2 -20 C 2 -28, 10 -27, 12 -18 C 15 -18, 18 -22, 20 -28 C 21 -32, 26 -33, 27 -29 L 25 -27 C 23 -22, 21 -15, 17 -12 C 14 -10, 10 -9, 6 -9 L -12 -9 C -15 -9, -17 -11, -16 -14 Z"/>
   <path d="M-12 -10 L -13 0 M -8 -10 L -7 0 M 6 -10 L 5 0 M 10 -10 L 12 0" stroke-width="2.2" stroke-linecap="round" fill="none" class="traveler-legs"/>
   <path d="M-4 -24 C -5 -32, 3 -32, 2 -24 Z"/><circle cx="-1" cy="-34" r="2.6"/></g>`;
+
+
 const stable = (x, y, s = 1, glow = true) => `<g transform="translate(${x} ${y}) scale(${s})">
   ${glow ? `<defs><radialGradient id="sl${++uid}"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs><ellipse class="stable-glow" cx="0" cy="-12" rx="40" ry="26" fill="url(#sl${uid})"/>` : ""}
   <path class="stable-roof" d="M-30 -30 L 0 -46 L 30 -30 L 26 -28 L 0 -41 L -26 -28 Z"/>
@@ -530,11 +575,15 @@ const stable = (x, y, s = 1, glow = true) => `<g transform="translate(${x} ${y})
   <g class="holy-family"><path d="M-12 0 C -13 -8, -11 -14, -8 -15 C -5 -14, -4 -8, -4 0 Z"/><circle cx="-8" cy="-17.5" r="2.6"/>
   <path d="M9 0 C 8 -12, 10 -20, 13 -21 C 16 -20, 17 -12, 17 0 Z"/><circle cx="13" cy="-23.5" r="2.8"/><path d="M18 -18 L 20 0" stroke-width="1.2" fill="none" class="staff-line"/>
   <path class="manger" d="M-3 -3 L 5 -3 L 4 0 L -2 0 Z"/><ellipse class="baby" cx="1" cy="-4" rx="3" ry="1.6"/></g></g>`;
+
+
 const lily = (x, y, s = 1) => `<g class="lily" transform="translate(${x} ${y}) scale(${s})"><path class="lily-stem" d="M0 0 C 1 -8, -1 -16, 1 -24" fill="none" stroke-width="1.4"/>
   <path class="lily-leaf" d="M0 -6 C -8 -10, -10 -16, -9 -20 C -5 -16, -2 -12, 0 -8 Z"/>
   <path class="lily-flower" d="M1 -24 C -6 -26, -9 -32, -8 -36 C -5 -33, -2 -31, 1 -31 C 4 -31, 7 -33, 10 -36 C 11 -32, 8 -26, 1 -24 Z"/>
   <path class="lily-center" d="M1 -25 L 1 -31" stroke-width="1" fill="none"/></g>`;
+
 const wheat = (x, y, s = 1) => `<g class="wheat" transform="translate(${x} ${y}) scale(${s})">${[-14, -7, 0, 7, 14].map((r) => `<g transform="rotate(${r})"><path class="wheat-stalk" d="M0 0 L 0 -26" stroke-width="1.2" fill="none"/>${[0, 1, 2, 3].map((k) => `<ellipse class="wheat-grain" cx="${k % 2 ? 1.6 : -1.6}" cy="${-27 - k * 3}" rx="1.5" ry="2.6" transform="rotate(${k % 2 ? 20 : -20} ${k % 2 ? 1.6 : -1.6} ${-27 - k * 3})"/>`).join("")}</g>`).join("")}<path class="wheat-tie" d="M-4 -8 L 4 -8" stroke-width="2"/></g>`;
+
 const holly = (x, y, s = 1, flip = false) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
   <path class="holly-leaf" d="M0 0 C 4 -2, 6 -6, 10 -6 C 9 -3, 12 -1, 14 -2 C 13 1, 15 4, 18 4 C 14 6, 10 6, 8 8 C 7 5, 3 4, 0 0 Z"/>
   <path class="holly-leaf" d="M0 0 C 2 -4, 1 -8, 3 -12 C 5 -9, 8 -9, 9 -11 C 10 -8, 12 -6, 15 -6 C 12 -3, 9 -1, 8 2 C 5 0, 2 1, 0 0 Z" transform="rotate(-50)"/>
@@ -544,9 +593,13 @@ const holly = (x, y, s = 1, flip = false) => `<g transform="translate(${x} ${y})
 const blossomTree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="trunk" d="M-2.5 0 C -2 -10, -4 -18, 0 -28 C 3 -18, 2 -10, 2.5 0 Z"/>
   <circle class="blossom a" cx="-11" cy="-32" r="11"/><circle class="blossom b" cx="9" cy="-35" r="12"/><circle class="blossom a" cx="-1" cy="-45" r="10"/><circle class="blossom c" cx="1" cy="-30" r="8"/>
   ${[[-14, -38], [-4, -50], [8, -44], [14, -30], [-8, -26], [4, -36]].map(([a, b]) => `<circle class="petal-dot" cx="${a}" cy="${b}" r="1.6"/>`).join("")}</g>`;
+
+
 const olive2 = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="trunk" d="M-3 0 C -1 -8, -6 -14, -2 -24 M 3 0 C 2 -10, 6 -16, 2 -24" stroke-width="3" fill="none" stroke-linecap="round"/>
   <ellipse class="olive-canopy" cx="-8" cy="-30" rx="13" ry="9"/><ellipse class="olive-canopy" cx="9" cy="-32" rx="12" ry="9"/><ellipse class="olive-canopy hi" cx="0" cy="-40" rx="11" ry="8"/></g>`;
+
 const bloom = (x, y, c = "a") => `<g transform="translate(${x} ${y})"><path class="lily-stem" d="M0 0 L 0 -8" stroke-width="1" fill="none"/><circle class="spring-bloom ${c}" cx="0" cy="-9" r="2.6"/></g>`;
+
 // Lord's Supper pieces for Thanksgiving
 // The upper room, as it might have looked in Jerusalem (Luke 22:12): plaster and stone,
 // small open windows with wooden shutters, clay oil lamps, flat bread, clay cups and bowls.
@@ -554,21 +607,28 @@ const bloom = (x, y, c = "a") => `<g transform="translate(${x} ${y})"><path clas
 const bowl = (x, y, s, fill) => `<g transform="translate(${x} ${y}) scale(${s})">${fill}<path class="bowl" d="M-14 -9 L 14 -9 C 13 -3, 8 0, 0 0 C -8 0, -13 -3, -14 -9 Z"/><path class="bowl-rim" d="M-14 -9 L 14 -9" stroke-width="1.4"/></g>`;
 const grapeBowl = (x, y, s = 1) => bowl(x, y, s, `${[[-7, -11], [-2, -12], [3, -11], [8, -10], [-4, -16], [1, -17], [6, -15], [-1, -21]].map(([a, b]) => `<circle class="grape" cx="${a}" cy="${b}" r="3"/>`).join("")}<path class="grape-stem" d="M-1 -23 C 0 -27, 3 -28, 5 -27" stroke-width="1.4" fill="none"/><path class="grape-leaf" d="M1 -25 C 7 -32, 15 -28, 13 -22 C 9 -22, 5 -22, 1 -25 Z"/>`);
 const oliveBowl = (x, y, s = 1) => bowl(x, y, s, [[-8, -10, "a"], [-3, -11, "b"], [2, -10, "a"], [7, -10, "b"], [-5, -14, "b"], [0, -15, "a"], [5, -14, "a"], [-1, -18, "b"]].map(([a, b, k]) => `<ellipse class="olive-fruit ${k}" cx="${a}" cy="${b}" rx="2.6" ry="2" transform="rotate(${a * 4} ${a} ${b})"/>`).join(""));
+
 const flatbread = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse class="flatbread" cx="-2" cy="-2.6" rx="18" ry="3.6"/><ellipse class="flatbread top" cx="1" cy="-6" rx="16" ry="3.2"/>
   ${[[-8, -6.4], [-2, -5.2], [5, -6.6], [10, -5.6], [-5, -7.6], [3, -7.8]].map(([a, b]) => `<circle class="flatbread-dot" cx="${a}" cy="${b}" r=".7"/>`).join("")}
   <path class="flatbread top" d="M14 -2 C 20 -5, 26 -4, 26 -1 C 24 1, 18 1, 14 -2 Z"/></g>`;
+
 const clayCup = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="clay-cup" d="M-7 -14 L 7 -14 C 7 -7, 4.5 -3, 2 -2.4 L 3.4 0 L -3.4 0 L -2 -2.4 C -4.5 -3, -7 -7, -7 -14 Z"/><ellipse class="wine" cx="0" cy="-13.6" rx="6.4" ry="1.5"/><path class="clay-line" d="M-6.6 -10.5 C -2 -9.6, 2 -9.6, 6.6 -10.5" stroke-width=".8" fill="none"/></g>`;
 const pitcher = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="clay-handle" d="M6 -21 C 14 -21, 14 -10, 7 -8" stroke-width="2.4" fill="none"/><path class="clay-jar" d="M-4 -26 L 4 -26 L 3.5 -22 C 10 -18, 10 -4, 5 0 L -5 0 C -10 -4, -10 -18, -3.5 -22 Z"/><path class="clay-line" d="M-7.6 -14 C -3 -12.8, 3 -12.8, 7.6 -14" stroke-width=".8" fill="none"/></g>`;
 const pomegranate = (x, y, r = 6) => `<g transform="translate(${x} ${y})"><circle class="pomegranate" cy="${-r}" r="${r}"/><path class="pomegranate" d="M-2.2 ${-2 * r + 1} L -2.6 ${-2 * r - 3} L -.8 ${-2 * r - 1.4} L 0 ${-2 * r - 3.4} L .8 ${-2 * r - 1.4} L 2.6 ${-2 * r - 3} L 2.2 ${-2 * r + 1} Z"/><circle class="pomegranate-shine" cx="${-r * .35}" cy="${-r * 1.3}" r="${r * .25}"/></g>`;
+
 // A clay oil lamp. Its little flame flickers in Lively pictures.
 const oilLamp = (x, y, s = 1) => { const gid = `cg${++uid}`; return `<g transform="translate(${x} ${y}) scale(${s})"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs>
   <circle class="candle-glow" cx="11" cy="-14" r="20" fill="url(#${gid})"/><path class="clay-lamp" d="M-11 -1 C -13 -6, -6 -9, 1 -8.6 L 12 -7.4 C 14 -6.4, 13.4 -4, 10.6 -4 C 7 -3, 4 -1, -1 -.4 C -5 0, -9 0, -11 -1 Z"/><path class="clay-handle" d="M-11 -4 C -15 -5, -15 -1, -11 -1.6" stroke-width="1.6" fill="none"/><circle class="clay-hole" cx="-1" cy="-7.8" r="1.4"/>
   <path class="flame" style="animation-delay:-${(uid % 4) * .35}s" d="M12.4 -18 C 16 -13, 15.6 -9, 12.4 -6.8 C 9.2 -9, 8.8 -13, 12.4 -18 Z"/></g>`; };
+
+
 const hangingLamp = (x, top, drop) => { const gid = `cg${++uid}`; return `<g transform="translate(${x} ${top})"><path class="lamp-chain" d="M0 0 L 0 ${drop - 7} M -10 ${drop - 3} L 0 ${drop - 7} L 10 ${drop - 3}" stroke-width="1" fill="none"/>
   <defs><radialGradient id="${gid}"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs><circle class="candle-glow" cy="${drop - 6}" r="26" fill="url(#${gid})"/>
   <path class="clay-lamp" d="M-12 ${drop - 3} C -12 ${drop + 4}, 12 ${drop + 4}, 12 ${drop - 3} Z"/>
   <path class="flame" style="animation-delay:-${(uid % 4) * .35}s" d="M-9 ${drop - 11} C -6.6 ${drop - 7}, -7 ${drop - 4.4}, -9 ${drop - 3.2} C -11 ${drop - 4.4}, -11.4 ${drop - 7}, -9 ${drop - 11} Z"/>
   <path class="flame" style="animation-delay:-${((uid + 2) % 4) * .35}s" d="M9 ${drop - 11} C 11.4 ${drop - 7}, 11 ${drop - 4.4}, 9 ${drop - 3.2} C 7 ${drop - 4.4}, 6.6 ${drop - 7}, 9 ${drop - 11} Z"/></g>`; };
+
+
 // A small, unglazed window in a thick wall, wooden shutters folded back; outside, the hills
 // and olive trees (Matthew 26:30). Birds fly only in the opening (it is the picture's sky).
 const openWindow = (c, y0, y1, sky, flip = false) => { const id = `ow${++uid}`, w = 17, open = `M${c - w} ${y1} L ${c - w} ${y0 + 14} C ${c - w} ${y0 - 4}, ${c + w} ${y0 - 4}, ${c + w} ${y0 + 14} L ${c + w} ${y1} Z`;
@@ -580,9 +640,13 @@ const openWindow = (c, y0, y1, sky, flip = false) => { const id = `ow${++uid}`, 
     ${across([[c - 8, y0 + 12, .45, 9, flip ? 4 : 0], [c + 4, y0 + 8, .36, 9, flip ? 4.4 : .4]], bird, c + w + 30)}
     <path class="field" d="M${c - w} ${y1 - 7} C ${c - 4} ${y1 - 11}, ${c + 6} ${y1 - 10}, ${c + w} ${y1 - 6} L ${c + w} ${y1} L ${c - w} ${y1} Z"/></g>
   <path class="window-reveal" d="${open}" fill="none" stroke-width="3.4"/><rect class="window-sill" x="${c - w - 4}" y="${y1}" width="${2 * w + 8}" height="4" rx="1.2"/>`; };
+
+
 // Bigger nativity pieces for Christmas
 const sheep = (x, y, s = 1, flip = false) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><g class="wool">${[[-6, -8], [0, -10], [6, -8], [-3, -5], [4, -5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="5"/>`).join("")}</g>
   <ellipse class="sheep-head" cx="11" cy="-10" rx="3.6" ry="2.8"/><path class="sheep-legs" d="M-5 -2 L -5 2 M 4 -2 L 4 2" stroke-width="1.6"/></g>`;
+
+
 const nativityBig = (x, y, s = 1) => { const gid = `ng${++uid}`; return `<g transform="translate(${x} ${y}) scale(${s})">
   <defs><radialGradient id="${gid}" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#ffe6a6"/><stop offset=".6" stop-color="#e3b25e"/><stop offset="1" stop-color="#8a5a2e"/></radialGradient></defs>
   <path d="M-50 -58 L 0 -82 L 50 -58 L 50 0 L -50 0 Z" fill="url(#${gid})"/>
@@ -594,11 +658,17 @@ const nativityBig = (x, y, s = 1) => { const gid = `ng${++uid}`; return `<g tran
     <path class="staff-dark" d="M43 0 L 41 -56 C 41 -61, 47 -61, 47 -56" stroke-width="2" fill="none"/></g>
   <g class="nat-manger"><circle class="halo" cx="-2" cy="-17" r="7"/><path class="manger" d="M-14 -12 L 14 -12 L 10 0 L -10 0 Z"/><path class="hay" d="M-13 -12 C -6 -16, 6 -16, 13 -12 Z"/>
     <ellipse class="baby" cx="2" cy="-15" rx="8" ry="3.6"/><circle class="skin-soft" cx="-5" cy="-16" r="3"/></g></g>`; };
+
 const ox = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse class="ox" cx="0" cy="-9" rx="17" ry="9"/><ellipse class="ox" cx="-17" cy="-14" rx="7" ry="5.5"/><path class="horn" d="M-20 -19 C -23 -23, -26 -23, -27 -21 M -14 -19 C -12 -23, -9 -23, -8 -21" stroke-width="1.6" fill="none"/></g>`;
+
 const donkey2 = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse class="donkey" cx="0" cy="-20" rx="15" ry="8"/><path class="donkey-legs" d="M-10 -14 L -10 0 M -5 -14 L -5 0 M 6 -14 L 6 0 M 11 -14 L 11 0" stroke-width="2.6"/>
   <path class="donkey" d="M-12 -24 C -16 -30, -18 -34, -20 -36 L -14 -38 C -11 -34, -8 -30, -6 -26 Z"/><ellipse class="donkey" cx="-21" cy="-35" rx="7" ry="4" transform="rotate(25 -21 -35)"/><path class="donkey" d="M-17 -40 L -15 -50 L -13 -40 Z M -21 -40 L -21 -49 L -18 -40 Z"/></g>`;
+
+
 const kneelShepherd = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="shep-robe" d="M-10 0 C -12 -10, -6 -22, 2 -24 C 8 -22, 10 -12, 10 0 Z"/><path class="shep-cloth" d="M-4 -26 C -4 -35, 8 -35, 8 -26 L 9 -21 L -5 -21 Z"/><circle class="skin-soft" cx="2" cy="-28" r="3.6"/>
   <path class="staff-dark" d="M-14 0 L -13 -40 C -13 -45, -7 -45, -7 -40" stroke-width="1.8" fill="none"/></g>`;
+
+
 const garland = (W) => `<path class="garland" d="M-4 4 Q 45 26, 90 6 Q 135 26, 180 6 Q 225 26, 270 6 Q 315 26, 364 4" fill="none" stroke-width="7" stroke-linecap="round"/>
   <path class="garland-hi" d="M-4 4 Q 45 26, 90 6 Q 135 26, 180 6 Q 225 26, 270 6 Q 315 26, 364 4" fill="none" stroke-width="3" stroke-dasharray="2 4"/>
   ${[90, 180, 270].map((x) => `<g transform="translate(${x} 7)"><path class="bow" d="M0 0 C -8 -6, -12 2, -2 2 Z M 0 0 C 8 -6, 12 2, 2 2 Z M -1 1 L -5 10 M 1 1 L 5 10" stroke-width="1.6"/><circle class="bow" r="2"/></g>`).join("")}
@@ -611,15 +681,20 @@ const SCENE_LABELS = {
   fall: "The Lord's Supper in the upper room: bread and cup by lamplight",
   christmas: "The nativity in Bethlehem under the star",
 };
+
+
 // The Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
 // land, and the big star, which sparkles. The Merry Christmas card (js/art/christmas.js) uses them too.
 export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
 export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
 const NAT_DOTS = [[8, 13, 4], [18, 30, 6], [29, 12, 4], [37, 34, 4], [45, 16, 5], [54, 40, 4], [90, 14, 5], [95, 38, 4], [11, 46, 4], [61, 11, 4]];
+
 function nativityScene() {
   return `<div class="scene nat-scene" role="img" aria-label="${SCENE_LABELS.nativity}"><div class="nat-sky">${NAT_DOTS.map(twinkle).join("")}</div>
     <div class="nat-land"><i class="nat-glow stable"></i><i class="nat-glow inn"></i></div>${natStar}</div>`;
 }
+
+
 function themeScene(theme, { height = 170 } = {}) {
   if (theme === "nativity") return nativityScene();
   const W = 360, H = height, id = ++uid, g = H - 30;
@@ -683,32 +758,44 @@ function themeScene(theme, { height = 170 } = {}) {
   return `<svg class="scene theme-scene theme-${theme}" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="${SCENE_LABELS[theme] || ""}">
     <defs>${defs}</defs><rect width="${W}" height="${H}" fill="url(#tg${id})"/>${art}<path class="cl-rule" d="M0 ${H - .5} H ${W}"/></svg>`;
 }
+
 /* ---------- Christmas pictures that change as you read ---------- */
 // The Christmas looks show a different Christmas picture with each chapter: angels with
 // trumpets, the shepherds, the wise men, the manger, the inn, Bethlehem at night, candles
 // and "Silent Night", Noel, the gifts, and a Christmas tree (not lit up).
 const gold = "#e8c060", cream = "#f6efdc", skinX = "#e9c4a0";
+
 const angelT = (x, y, s = 1, flip = false) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
   <path d="M-1 -20 C -15 -32, -21 -14, -9 -8 Z M 1 -20 C -6 -34, -16 -26, -10 -12 Z" fill="#fdf8ea" opacity=".85"/>
   <path d="M-7 0 C -6 -10, -4 -18, 0 -20 C 4 -18, 6 -10, 7 0 Z" fill="${cream}"/>
   <circle cx="0" cy="-23" r="3.4" fill="${skinX}"/><ellipse cx="0" cy="-27.6" rx="4.2" ry="1.3" fill="none" stroke="${gold}" stroke-width="1.1"/>
   <path d="M2 -20.5 L 15 -27" stroke="${gold}" stroke-width="1.6" stroke-linecap="round"/><path d="M14 -29.5 L 20.5 -31 L 18 -24.5 Z" fill="${gold}"/></g>`;
+
+
 const candle = (x, y, h = 20, w = 6) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="${-h - 6}" r="7" fill="#ffe7a0" opacity=".25"/>
   <rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="1.4" fill="${cream}"/><path d="M0 ${-h} L 0 ${-h - 2.5}" stroke="#3b2b20" stroke-width=".8"/>
   <path class="m-flicker" d="M0 ${-h - 9} C 2.6 ${-h - 5}, 2.4 ${-h - 2.6}, 0 ${-h - 2.2} C -2.4 ${-h - 2.6}, -2.6 ${-h - 5}, 0 ${-h - 9} Z" fill="#ffd36b"/></g>`;
+
+
 const house = (x, y, w, h, lit = true) => `<g transform="translate(${x} ${y})"><rect x="0" y="${-h}" width="${w}" height="${h}" fill="#6e5a46"/><rect x="-1" y="${-h - 2}" width="${w + 2}" height="2.5" fill="#5a4838"/>
   ${lit ? `<rect x="${w * .35}" y="${-h * .62}" width="${Math.max(3, w * .22)}" height="${Math.max(3, h * .24)}" fill="#f5d27a"/>` : ""}</g>`;
+
+
 const kingCamel = (x, y, robeC, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
   <path d="M-16 -14 C -14 -24, -6 -26, -2 -20 C 2 -28, 10 -27, 12 -18 C 15 -18, 18 -22, 20 -28 C 21 -32, 26 -33, 27 -29 L 25 -27 C 23 -22, 21 -15, 17 -12 C 14 -10, 10 -9, 6 -9 L -12 -9 C -15 -9, -17 -11, -16 -14 Z" fill="#b88a52"/>
   <path d="M-12 -10 L -13 0 M -8 -10 L -7 0 M 6 -10 L 5 0 M 10 -10 L 12 0" stroke="#b88a52" stroke-width="2.2" stroke-linecap="round"/>
   <path d="M-6 -22 C -7 -32, 3 -32, 2 -22 Z" fill="${robeC}"/><circle cx="-2" cy="-34" r="2.8" fill="${skinX}"/><path d="M-4.6 -36 L -4.6 -40 L -3 -38 L -2 -41 L -1 -38 L 0.6 -40 L 0.6 -36 Z" fill="${gold}"/></g>`;
+
 const bell = (x, y, s = 1, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-8 6 C -8 -4, -6 -10, 0 -10 C 6 -10, 8 -4, 8 6 Z" fill="${gold}"/><rect x="-9.5" y="5" width="19" height="2.4" rx="1.2" fill="#c99a3a"/><circle cx="0" cy="9" r="2" fill="#c99a3a"/></g>`;
 const chest = (x, y, c, lid = gold) => `<g transform="translate(${x} ${y})"><rect x="-9" y="-10" width="18" height="10" rx="1.5" fill="${c}"/><path d="M-9.5 -10 C -9 -16, 9 -16, 9.5 -10 Z" fill="${lid}"/><rect x="-1.5" y="-8" width="3" height="4" fill="${gold}"/></g>`;
+
 const pine = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-6" width="4" height="6" fill="#6b4a30"/>
   <path d="M-16 -6 L 0 -22 L 16 -6 Z M -13 -16 L 0 -32 L 13 -16 Z M -9 -27 L 0 -41 L 9 -27 Z" fill="#2f6a45"/>
   ${[[-8, -9, "#c94c4c"], [6, -11, gold], [-4, -20, gold], [5, -24, "#c94c4c"], [0, -33, "#c94c4c"]].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="1.6" fill="${c}"/>`).join("")}
   <path d="M0 -48 L 1.6 -44 L 6 -43.6 L 2.6 -41 L 3.6 -36.6 L 0 -39 L -3.6 -36.6 L -2.6 -41 L -6 -43.6 L -1.6 -44 Z" fill="${gold}"/></g>`;
+
 const script = (x, y, text, size = 15) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="${size}" fill="#f3e3b5" letter-spacing=".5">${text}</text>`;
+
 const CHRISTMAS = [
   ["Angels with trumpets: “Glory to God in the highest” (Luke 2:14)", () => `${sky(16)}${star(180, 14, 4)}${angelT(120, 50, 1.15)}${angelT(240, 50, 1.15, true)}${angelT(70, 44, .8)}${angelT(290, 44, .8, true)}`],
   ["Shepherds keeping watch over their flock by night (Luke 2:8)", () => `${sky(18)}${angelT(186, 34, .9)}<path d="M0 54 C 90 44, 270 44, 360 54 Z" fill="#26402f"/>${kneelShepherd(118, 52, .62)}${sheep(150, 52, .55)}${sheep(214, 52, .55, true)}${sheep(242, 52, .5, true)}`],
@@ -721,6 +808,8 @@ const CHRISTMAS = [
   ["Gold, frankincense and myrrh (Matthew 2:11)", () => `${sky(12)}${star(180, 10, 4)}${chest(140, 50, "#8a5a2e")}${chest(180, 50, "#b0574a")}<g transform="translate(220 50)"><path d="M-6 0 C -9 -8, -6 -14, 0 -14 C 6 -14, 9 -8, 6 0 Z" fill="#7a6aa0"/><rect x="-3" y="-17" width="6" height="3" fill="${gold}"/></g>${candle(100, 52, 14, 5)}${candle(260, 52, 14, 5)}`],
   ["A Christmas tree, crowned with the star", () => `${sky(12)}${pine(180, 52, .95)}${chest(150, 52, "#b0574a", "#2f6a45")}${chest(212, 52, "#2f6a45", "#c94c4c")}${holly(80, 46, .8)}${holly(280, 46, .8, true)}`],
 ];
+
+
 export function christmasStrip(book, chapter, style = "christmas") {
   let h = 0;
   for (const ch of `${book}.${chapter}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -731,6 +820,8 @@ export function christmasStrip(book, chapter, style = "christmas") {
     <g clip-path="url(#xs${id})"><rect width="360" height="54" class="band-dark"/>${draw()}</g></svg>`;
   return { kind: "christmas", caption, svg };
 }
+
+
 function themeStrip(theme) {
   const id = ++uid;
   const inner = theme === "sage" ? `${blossomTree(110, 52, .5)}${cross(160, 46, 24)}${cross(200, 46, 24)}${cross(180, 46, 34)}${dove(212, 16, .5)}${olive2(250, 52, .6)}`
@@ -750,6 +841,7 @@ const kid = (x, y, s = 1, robe = "#5b8fb9", cloth = "#f1c84b", skin = "#e8b98f")
   <path d="M-8 0 C -9 -12, -6 -20, 0 -21 C 6 -20, 9 -12, 8 0 Z" fill="${robe}"/><circle cx="0" cy="-26" r="6" fill="${skin}"/>
   <path d="M-6.5 -27 C -7 -35, 7 -35, 6.5 -27 L 7.5 -22 L 4.5 -25 C 2 -29, -2 -29, -4.5 -25 L -7.5 -22 Z" fill="${cloth}"/>
   ${eyes([[-2.2, -25.6], [2.2, -25.6]], .9)}<path d="M-2 -22.6 Q 0 -21, 2 -22.6" stroke="#6b3d2a" stroke-width=".8" fill="none"/></g>`;
+
 const sun = (x, y, r = 10) => `<g transform="translate(${x} ${y})"><g class="sway">${Array.from({ length: 10 }, (_, i) => `<path d="M0 ${-r - 3} L 0 ${-r - 8}" stroke="#f5c542" stroke-width="2" stroke-linecap="round" transform="rotate(${i * 36})"/>`).join("")}</g><circle r="${r}" fill="#f7d35c"/></g>`;
 const waves = (y, c = "#4f9fc8", c2 = "#7fc3e0") => `<path d="M0 ${y} ${Array.from({ length: 13 }, () => "q 7 -5 14 0 t 14 0").join(" ")} L 360 90 L 0 90 Z" fill="${c}"/><g class="wave-move"><path d="M-30 ${y + 8} ${Array.from({ length: 15 }, () => "q 7 -4 14 0 t 14 0").join(" ")}" stroke="${c2}" stroke-width="2" fill="none"/></g>`;
 const skyG = (id, a, b) => `<defs><linearGradient id="kg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><clipPath id="kc${id}"><rect width="360" height="90" rx="16"/></clipPath></defs>`;
@@ -758,63 +850,90 @@ const bob = (inner, x = 0, y = 0) => `<g transform="translate(${x} ${y})"><g cla
 // Creation (Genesis 1): the seven days left to right, from darkness and stars, to sky and
 // sea, land and trees, the sun, fish and birds, animals and people, and the day of rest.
 const dayBadge = (x, n) => `<g transform="translate(${x} 9)"><circle r="6" fill="#fffdf4" opacity=".92" stroke="#c9a35a" stroke-width=".8"/><text y="2.6" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Georgia, serif" fill="#6b4a2a">${n}</text></g>`;
+
 const elephant = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0 L -12 -9 M -6 0 L -6 -9 M 5 0 L 5 -9 M 10 0 L 10 -9" stroke="#8f9aa6" stroke-width="4" stroke-linecap="round"/>
   <ellipse cx="-1" cy="-14" rx="15" ry="9" fill="#a3aeb9"/><circle cx="14" cy="-17" r="7.5" fill="#a3aeb9"/><ellipse cx="11" cy="-17" rx="4.5" ry="6" fill="#8f9aa6"/>
   <path d="M19 -14 C 22 -8, 20 -3, 23 0" stroke="#a3aeb9" stroke-width="3.4" fill="none" stroke-linecap="round"/>${eyes([[16.5, -19]], .8)}</g>`;
+
+
 const giraffe = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0 L -7 -12 M -3 0 L -3 -12 M 5 0 L 5 -12 M 9 0 L 9 -12" stroke="#d9a04a" stroke-width="2" stroke-linecap="round"/>
   <ellipse cx="1" cy="-15" rx="11" ry="5.5" fill="#efc068"/><path d="M8 -17 L 14 -38" stroke="#efc068" stroke-width="5" stroke-linecap="round"/><ellipse cx="17" cy="-40" rx="5" ry="3" fill="#efc068"/>
   <path d="M14 -43 L 14 -47 M 17 -43 L 18 -47" stroke="#a8743f" stroke-width="1.2"/>${[[-3, -16], [3, -14], [-1, -12], [6, -17], [11, -27], [13, -33]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.4" fill="#b9772e"/>`).join("")}${eyes([[18, -41]], .7)}</g>`;
+
+
 const bunny = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-4" rx="6" ry="4.4" fill="#f2efe9"/><circle cx="6" cy="-7" r="3.4" fill="#f2efe9"/>
   <ellipse cx="5" cy="-13" rx="1.3" ry="4" fill="#f2efe9"/><ellipse cx="7.4" cy="-12.6" rx="1.3" ry="4" fill="#f2efe9"/><circle cx="-6" cy="-5" r="1.8" fill="#fff"/>${eyes([[7, -7.6]], .6)}</g>`;
+
+
 // Genesis 11, 15 and 28: the tower of Babel, Abraham counting the stars, Jacob's ladder.
 const elder = (x, y, s = 1, robe = "#8a6a48", cloth = "#e9e2d0") => `<g transform="translate(${x} ${y}) scale(${s})">
   <path d="M-8 0 C -9 -12, -6 -20, 0 -21 C 6 -20, 9 -12, 8 0 Z" fill="${robe}"/><circle cx="0" cy="-26" r="6" fill="#e8b98f"/>
   <path d="M-6.5 -27 C -7 -35, 7 -35, 6.5 -27 L 7.5 -20 L 4.5 -24 C 2 -29, -2 -29, -4.5 -24 L -7.5 -20 Z" fill="${cloth}"/>
   <path d="M-4.4 -24 C -4 -17, 4 -17, 4.4 -24 C 2 -22, -2 -22, -4.4 -24 Z" fill="#f4f1ea"/>${eyes([[-2.2, -26.2], [2.2, -26.2]], .9)}</g>`;
+
 const helper = (x, y, s, robe) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0 C -6 -8, -4 -13, 0 -14 C 4 -13, 6 -8, 5 0 Z" fill="${robe}"/><circle cx="0" cy="-17" r="3.6" fill="#e8b98f"/></g>`;
+
 const babelTower = () => `<g transform="translate(150 78)">${[[0, 88, 16], [1, 72, 14], [2, 56, 13], [3, 42, 12], [4, 30, 11]].map(([n, w, h]) => {
     const y = -n * 14; return `<rect x="${-w / 2}" y="${y - h}" width="${w}" height="${h}" fill="${["#d9b77a", "#cfa96a", "#c69e5f", "#bd9455", "#b48a4c"][n]}" stroke="#9a7440" stroke-width=".8"/>${Array.from({ length: Math.floor(w / 10) }, (_, k) => `<rect x="${-w / 2 + 4 + k * 10}" y="${y - h + 4}" width="4" height="5" fill="#8a6a3a" opacity=".7"/>`).join("")}`; }).join("")}
   <path d="M-12 -70 L -12 -80 M 12 -70 L 12 -80 M -12 -75 L 12 -75" stroke="#8a6a3a" stroke-width="1.4"/><path d="M-15 -80 L 15 -80" stroke="#8a6a3a" stroke-width="1.8"/>
   <path d="M-44 0 L -54 -26 L -46 -26 Z" fill="none"/><path d="M44 -14 L 52 -14 L 46 0" stroke="#8a6a3a" stroke-width="1.4" fill="none"/></g>`;
+
 const bubble = (x, y, w, c, squig) => `<g transform="translate(${x} ${y})"><path d="M0 0 h ${w} a 4 4 0 0 1 4 4 v 6 a 4 4 0 0 1 -4 4 h ${-w + 8} l -6 5 l 1 -5 h -3 a 4 4 0 0 1 -4 -4 v -6 a 4 4 0 0 1 4 -4 Z" fill="#fffdf4" stroke="${c}" stroke-width="1"/><text x="${w / 2}" y="10" text-anchor="middle" font-size="7" font-weight="700" fill="${c}" font-family="Georgia, serif">${squig}</text></g>`;
+
 const angelK = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2 -14 C -12 -22, -16 -10, -7 -6 Z M 2 -14 C 12 -22, 16 -10, 7 -6 Z" fill="#fff" opacity=".9"/>
   <path d="M-6 0 C -5 -8, -3 -13, 0 -14 C 3 -13, 5 -8, 6 0 Z" fill="#fdf8ea"/><circle cx="0" cy="-17" r="3.4" fill="#f1cfa8"/><ellipse cx="0" cy="-21.6" rx="3.8" ry="1.1" fill="none" stroke="#f5c542" stroke-width="1"/></g>`;
+
+
 // More Old Testament stories: Abraham and Isaac, manna, Gideon, Ruth, young Samuel, Elijah.
 const grain = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 L 0 -18" stroke="#c9a54a" stroke-width="1.2"/>${[0, 1, 2, 3].map((k) => `<ellipse cx="${k % 2 ? 1.4 : -1.4}" cy="${-19 - k * 2.6}" rx="1.3" ry="2.3" fill="#e3bf5a"/>`).join("")}</g>`;
 const stoneAltar = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${[[-14, 0], [-4, 0], [6, 0], [-9, -7], [1, -7], [-4, -14]].map(([a, b], i) => `<rect x="${a}" y="${b - 7}" width="10" height="7" rx="2" fill="${i % 2 ? "#a9a395" : "#bdb7a8"}" stroke="#8a857a" stroke-width=".6"/>`).join("")}</g>`;
+
 const ram = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0 L -8 -6 M -3 0 L -3 -6 M 4 0 L 4 -6 M 8 0 L 8 -6" stroke="#5a4838" stroke-width="1.8" stroke-linecap="round"/>
   ${[[-8, -10], [-3, -12], [3, -12], [8, -10], [-5, -7], [2, -7], [7, -6]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4" fill="#f2efe9"/>`).join("")}<ellipse cx="13" cy="-12" rx="4" ry="3.4" fill="#d9cdb0"/>
   <path d="M11 -15 C 7 -19, 12 -22, 15 -18 C 16 -16, 14 -15, 13 -16" stroke="#a8743f" stroke-width="1.6" fill="none"/>${eyes([[14, -12.6]], .6)}</g>`;
+
 const thicket = (x, y) => `<g transform="translate(${x} ${y})">${[[-10, -6, 9], [0, -10, 10], [10, -6, 8]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#5e7a3a"/>`).join("")}<path d="M-14 -4 L -6 -14 M 4 -16 L 12 -8 M -2 -6 L 6 -14" stroke="#4a3a2a" stroke-width="1"/></g>`;
 const torchJar = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0 C -6 -5, -5 -9, -3 -10 L 3 -10 C 5 -9, 6 -5, 4 0 Z" fill="#b0663a"/><path d="M0 -10 C -4 -15, -1 -21, 0 -24 C 2 -20, 5 -15, 0 -10 Z" fill="#f39c4a"/><path d="M0 -11 C -2 -14, 0 -18, 0 -19 C 1 -17, 2 -14, 0 -11 Z" fill="#f7d35c"/></g>`;
 const trumpetK = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C 6 -2, 12 -6, 16 -12" stroke="#d9cdb0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 -10 C 16 -15, 20 -16, 21 -13 Z" fill="#d9cdb0"/></g>`;
 const bedK = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-26" y="-6" width="52" height="6" rx="2" fill="#8a6a48"/><path d="M-22 -6 C -20 -12, 18 -12, 22 -6 Z" fill="#c9b48a"/><circle cx="-20" cy="-11" r="5" fill="#e8b98f"/><path d="M-25 -12 C -24 -17, -16 -17, -15 -12 Z" fill="#5a3a20"/>${eyes([[-21.6, -11], [-18.4, -11]], .7)}</g>`;
 const lampstandK = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0 L 0 -26 M -10 -26 C -10 -16, 10 -16, 10 -26 M -5 -26 C -5 -20, 5 -20, 5 -26" stroke="#d9b45a" stroke-width="1.6" fill="none"/><path d="M-6 0 L 6 0" stroke="#d9b45a" stroke-width="2"/>${[-10, -5, 0, 5, 10].map((a) => `<path d="M${a} -27 C ${a - 2} -30, ${a} -33, ${a} -34 C ${a + 1} -32, ${a + 2} -30, ${a} -27 Z" fill="#ffd36b"/>`).join("")}</g>`;
+
 // New Testament stories: Jesus' baptism, Cana, Lazarus, Palm Sunday, the Last Supper, Damascus road.
 const jesusK = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0 C -9 -12, -6 -20, 0 -21 C 6 -20, 9 -12, 8 0 Z" fill="#fdf8ea"/><path d="M-3 -20 L 3 -20 L 5 0 L 1 0 Z" fill="#b0574a" opacity=".85"/>
   <circle cx="0" cy="-26" r="6" fill="#e3b088"/><path d="M-6.4 -26 C -7 -34, 7 -34, 6.4 -26 L 6.8 -20 L 4.6 -24 C 2 -29, -2 -29, -4.6 -24 L -6.8 -20 Z" fill="#6b4a2a"/><path d="M-4 -23 C -3 -19, 3 -19, 4 -23 C 2 -21.6, -2 -21.6, -4 -23 Z" fill="#6b4a2a"/>
   ${eyes([[-2.2, -26], [2.2, -26]], .9)}</g>`;
+
 const doveK = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C 6 -3, 14 -2, 18 2 C 22 0, 26 0, 28 2 C 25 3, 23 5, 20 6 C 14 9, 5 8, 0 0 Z" fill="#fff"/><path d="M8 1 C 4 -9, -4 -13, -10 -12 C -4 -8, 2 -4, 6 3 Z" fill="#fff"/><path d="M14 1 C 18 -9, 26 -13, 32 -12 C 26 -8, 20 -4, 16 3 Z" fill="#fff"/><circle cx="25" cy="1.6" r=".8" fill="#333"/></g>`;
 const waterJar = (x, y, s = 1, wine = false) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0 C -10 -8, -9 -16, -6 -20 L 6 -20 C 9 -16, 10 -8, 7 0 Z" fill="#bdb7a8" stroke="#8a857a" stroke-width=".7"/><rect x="-7" y="-23" width="14" height="3.4" rx="1" fill="#a9a395"/>${wine ? `<ellipse cx="0" cy="-21" rx="5.6" ry="1.4" fill="#8a2a4a"/>` : ""}</g>`;
 const palmFrond = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 L 0 -16" stroke="#5e8a3a" stroke-width="1.2"/>${[-14, -11, -8, -5].map((b) => `<path d="M0 ${b} l -5 3 M 0 ${b} l 5 3" stroke="#6aa850" stroke-width="1.6" stroke-linecap="round"/>`).join("")}</g>`;
+
 const wrapped = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0 C -8 -12, -6 -20, 0 -21 C 6 -20, 8 -12, 7 0 Z" fill="#f4f1ea"/>${[-4, -8, -12, -16].map((b) => `<path d="M-7 ${b} L 7 ${b - 2}" stroke="#d9d3c6" stroke-width="1"/>`).join("")}
   <circle cx="0" cy="-26" r="6" fill="#f4f1ea"/><circle cx="0" cy="-25" r="3.6" fill="#e8b98f"/>${eyes([[-1.4, -25.6], [1.4, -25.6]], .6)}<path d="M-1.4 -23.6 Q 0 -22.6, 1.4 -23.6" stroke="#6b3d2a" stroke-width=".6" fill="none"/></g>`;
+
 const cityWall = (x, y, w) => `<g transform="translate(${x} ${y})"><rect x="0" y="-18" width="${w}" height="18" fill="#d9c08a"/>${Array.from({ length: Math.floor(w / 8) }, (_, i) => `<rect x="${i * 8}" y="-22" width="5" height="4" fill="#d9c08a"/>`).join("")}<rect x="${w / 2 - 6}" y="-12" width="12" height="12" rx="6" fill="#8a6a3a"/></g>`;
+
 // More stories: Esther, Samson, Elijah's chariot, Naaman, Nehemiah's wall, the Sermon on the
 // Mount, Jesus and the children, Peter freed from prison, and the prodigal son.
 const crownK = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-5 0 L -5.6 -5 L -2.6 -2.6 L 0 -6.4 L 2.6 -2.6 L 5.6 -5 L 5 0 Z" fill="#f5c542" stroke="#c9962a" stroke-width=".5"/>`;
 const pillar = (x, y, h, c = "#e9dcc0") => `<g transform="translate(${x} ${y})"><rect x="-6" y="${-h}" width="12" height="${h}" fill="${c}"/><rect x="-9" y="${-h - 4}" width="18" height="4" fill="#d6c6a2"/><rect x="-9" y="-3" width="18" height="3" fill="#d6c6a2"/>${[-3, 0, 3].map((a) => `<path d="M${a} ${-h + 2} L ${a} -4" stroke="#cdbd98" stroke-width=".8"/>`).join("")}</g>`;
+
 const strongMan = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0 C -11 -12, -8 -20, 0 -21 C 8 -20, 11 -12, 10 0 Z" fill="#8a6a48"/><path d="M-10 -15 L -24 -24 M 10 -15 L 24 -24" stroke="#e3b088" stroke-width="3.4" stroke-linecap="round"/>
   <circle cx="0" cy="-26" r="6" fill="#e3b088"/><path d="M-6.6 -27 C -7 -35, 7 -35, 6.6 -27 C 4 -30, -4 -30, -6.6 -27 Z" fill="#4a2e1a"/>${[-6, -3.6, 3.6, 6].map((a) => `<path d="M${a} -28 C ${a * 1.3} -20, ${a * 1.2} -14, ${a * 1.4} -9" stroke="#4a2e1a" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join("")}
   ${eyes([[-2.2, -26.2], [2.2, -26.2]], .9)}<path d="M-2 -22.8 Q 0 -21.2, 2 -22.8" stroke="#6b3d2a" stroke-width=".8" fill="none"/></g>`;
+
+
 const chariotFire = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 -4 C -30 -14, -20 -22, -14 -16 C -12 -26, 0 -26, 0 -16 C 6 -24, 18 -20, 12 -8 Z" fill="#ffb347" opacity=".9"/><path d="M-16 -6 C -20 -12, -14 -16, -10 -12 C -8 -18, 0 -18, -1 -10 C 4 -14, 10 -12, 6 -6 Z" fill="#ffe08a"/>
   <path d="M-12 0 L 10 0 L 14 -10 L -12 -10 Z" fill="#e06a3a"/><circle cx="-4" cy="2" r="6" fill="none" stroke="#c94c2a" stroke-width="2"/><path d="M-4 -4 L -4 8 M -10 2 L 2 2" stroke="#c94c2a" stroke-width="1"/>
   ${[24, 40].map((a) => `<g transform="translate(${a} -4)"><path d="M-9 0 C -10 -6, 8 -8, 10 -4 L 14 -10 L 15 -6 L 12 0 Z" fill="#ff8a3d"/><path d="M-7 0 L -9 6 M -3 0 L -3 6 M 5 0 L 6 6 M 9 0 L 11 6" stroke="#ff8a3d" stroke-width="1.8" stroke-linecap="round"/><path d="M12 -9 C 8 -16, 4 -12, 2 -8" stroke="#ffd36b" stroke-width="2" fill="none"/></g>`).join("")}
   <path d="M10 -6 L 18 -6" stroke="#c94c2a" stroke-width="1.2"/></g>`;
+
 const stoneRow = (x, y, n, c1 = "#c9b48a", c2 = "#b9a374") => Array.from({ length: n }, (_, i) => `<rect x="${x + i * 12}" y="${y}" width="11" height="7" rx="1" fill="${i % 2 ? c1 : c2}" stroke="#9a8458" stroke-width=".5"/>`).join("");
+
 const pig = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-6" rx="9" ry="6" fill="#f2a7b5"/><circle cx="9" cy="-8" r="4.6" fill="#f2a7b5"/><ellipse cx="13" cy="-7.4" rx="2" ry="1.6" fill="#e48a9c"/><path d="M8 -12 L 9 -15 L 11 -12" fill="#e48a9c"/><circle cx="10" cy="-9" r=".7" fill="#333"/>
   <path d="M-5 -1 L -5 2 M 5 -1 L 5 2" stroke="#e48a9c" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 -7 c -3 -1 -2 -4 0 -3" stroke="#e48a9c" stroke-width="1" fill="none"/></g>`;
+
 const chains = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#9aa0a8" stroke-width="1.4">${[0, 5, 10].map((a) => `<ellipse cx="${a}" cy="0" rx="3" ry="1.8"/>`).join("")}</g>`;
+
 // Eden (Genesis 2-3): two trees in the middle of the garden, a river that parts into four
 // streams, Adam and Eve in leaf clothes, and the animals Adam named. Genesis 3 adds the serpent.
 const fruitTree = (x, y, fruit, glow = false) => `<g transform="translate(${x} ${y})">
@@ -823,6 +942,8 @@ const fruitTree = (x, y, fruit, glow = false) => `<g transform="translate(${x} $
   <path d="M0 -24 L -9 -32 M 1 -26 L 10 -33" stroke="#7a5a3a" stroke-width="2.2"/>
   <g class="sway" style="transform-origin:0px -30px"><circle cx="-11" cy="-36" r="12" fill="#5e9a48"/><circle cx="11" cy="-37" r="12" fill="#5e9a48"/><circle cx="0" cy="-46" r="13" fill="#76b35a"/><circle cx="0" cy="-33" r="11" fill="#6aa850"/>
   ${[[-12, -38], [-4, -48], [7, -44], [13, -34], [-6, -31], [3, -36], [-15, -30]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.6" fill="${fruit}"/><circle cx="${a - .8}" cy="${b - .9}" r=".8" fill="#fff" opacity=".7"/>`).join("")}</g></g>`;
+
+
 const person = (x, y, s, hair, long) => `<g transform="translate(${x} ${y}) scale(${s})">
   <path d="M-3 0 L -3 -9 M 3 0 L 3 -9" stroke="#e8b98f" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M-7 -8 C -8 -14, -6 -20, 0 -21 C 6 -20, 8 -14, 7 -8 C 4 -6, -4 -6, -7 -8 Z" fill="#e8b98f"/>
@@ -830,13 +951,19 @@ const person = (x, y, s, hair, long) => `<g transform="translate(${x} ${y}) scal
   <circle cx="0" cy="-26" r="6" fill="#e8b98f"/>
   ${long ? `<path d="M-6.5 -27 C -8 -36, 8 -36, 6.5 -27 L 7.5 -14 L 4.5 -16 L 4.5 -25 C 2 -29, -2 -29, -4.5 -25 L -4.5 -16 L -7.5 -14 Z" fill="${hair}"/>` : `<path d="M-6.5 -26 C -7 -34, 7 -34, 6.5 -26 C 4 -29, -4 -29, -6.5 -26 Z" fill="${hair}"/>`}
   ${eyes([[-2.2, -25.6], [2.2, -25.6]], .9)}<path d="M-2 -22.6 Q 0 -21, 2 -22.6" stroke="#6b3d2a" stroke-width=".8" fill="none"/></g>`;
+
+
 const lion = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 L -14 -8 M -8 0 L -8 -8 M 6 0 L 6 -8 M 11 0 L 11 -8" stroke="#d9a04a" stroke-width="3" stroke-linecap="round"/>
   <ellipse cx="-2" cy="-11" rx="15" ry="7" fill="#e3b05a"/><path d="M-17 -12 C -22 -14, -24 -8, -21 -6" stroke="#d9a04a" stroke-width="1.6" fill="none"/>
   <circle cx="13" cy="-16" r="9" fill="#b9772e"/><circle cx="14" cy="-16" r="5.6" fill="#e8b65e"/>${eyes([[12.2, -17], [16, -17]], .8)}</g>`;
+
+
 const deer = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0 L -9 -9 M -5 0 L -5 -9 M 5 0 L 5 -9 M 9 0 L 9 -9" stroke="#a8743f" stroke-width="2" stroke-linecap="round"/>
   <ellipse cx="0" cy="-12" rx="12" ry="5.5" fill="#c08a55"/><path d="M9 -14 L 13 -24" stroke="#c08a55" stroke-width="4" stroke-linecap="round"/><ellipse cx="15" cy="-25" rx="4.4" ry="3" fill="#c08a55"/>
   <path d="M13 -27 L 11 -33 M 12 -31 L 9 -32 M 16 -27 L 18 -33 M 17.5 -31 L 20 -32" stroke="#7a5a3a" stroke-width="1.1"/>${eyes([[16, -25.6]], .7)}</g>`;
+
 const edenFlower = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M0 0 L 0 -6" stroke="#5e8a3a" stroke-width="1.2"/>${[0, 72, 144, 216, 288].map((r) => `<circle cx="0" cy="-9" r="1.8" fill="${c}" transform="rotate(${r} 0 -7)"/>`).join("")}<circle cy="-7" r="1.2" fill="#f5c542"/></g>`;
+
 const edenScene = (fall) => `${sun(36, 18, 8)}
     <path d="M0 52 C 70 44, 130 50, 180 48 C 240 46, 300 42, 360 50 L 360 90 L 0 90 Z" fill="#9bd06f"/>
     <path d="M0 64 C 90 58, 270 58, 360 64 L 360 90 L 0 90 Z" fill="#86c25e"/>
@@ -868,6 +995,8 @@ const creationScene = () => `<defs><linearGradient id="crNight" x1="0" y1="0" x2
     ${person(310, 82, .78, "#5a3a20", false)}${person(324, 82, .76, "#8a5a2a", true)}
     <circle cx="343" cy="62" r="12" fill="#fff6c8" opacity=".6"/>${oliveTree(344, 72, .3)}${lamb(340, 86, .2)}
     ${[30, 80, 130, 180, 230, 280, 335].map((x, n) => dayBadge(x, n + 1)).join("")}`;
+
+
 const STORY_ART = {
   eden: ["God planted a garden, and Adam named the animals", () => edenScene(false), ["#bfe3f5", "#eef8fb"]],
   fall: ["They hid among the trees of the garden", () => edenScene(true), ["#c9dfe9", "#eef6f2"]],
@@ -1073,6 +1202,8 @@ const STORY_ART = {
       <circle cx="0" cy="-26" r="6" fill="#e8b98f"/><path d="M-6 -28 C -6 -34, 6 -34, 6 -28 Z" fill="#5a3a20"/>${eyes([[-2.2, -25.6], [2.2, -25.6]], .9)}</g>
     ${lamb(90, 78, .3)}${lamb(270, 80, .3)}${palm(40, 74, .7)}`, ["#cfeefc", "#f2fbff"]],
 };
+
+
 const STORIES = {
   creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
   basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14", "EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.32", "EXO.34", "DEU.5"],
@@ -1104,6 +1235,8 @@ const fx = {
   shimmer: (y, x0 = 0, x1 = 360) => `<g class="kf-shimmer">${Array.from({ length: 6 }, (_, i) => `<path d="M${x0 + ((i * 61) % (x1 - x0))} ${y + (i % 3) * 5} h 8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" style="--kdel:${-i * .5}s"/>`).join("")}</g>`,
   drift: (y, d = 0) => `<g class="kf-drift" style="--kdel:${-d}s"><path d="M0 ${y} c 0 -6 8 -8 12 -4 c 2 -6 12 -6 14 0 c 6 -2 10 4 6 6 h -30 c -4 0 -4 -2 -2 -2 Z" fill="#fff" opacity=".85"/></g>`,
 };
+
+
 const KIDS_FX = {
   creation: () => `${fx.twinkles([[12, 22], [50, 46], [30, 62], [56, 14]])}${fx.jump(222, 76, "#f08a4b")}${fx.butterfly(140, 50, "#f5c542", 2)}${fx.shimmer(80, 6, 100)}`,
   eden: () => `${fx.shimmer(72, 60, 300)}${fx.butterfly(30, 60, "#f08ab0")}${fx.butterfly(280, 52, "#f5c542", 3)}${fx.birds(16, 6)}`,
@@ -1169,6 +1302,7 @@ const TALL = { shepherd: 34, prophet: 34, king: 34, woman: 32, child: 24, family
 const SKY_ITEMS = new Set(["sun", "moon", "star", "cloud", "dove", "rainbow", "angel"]);
 const FAR_ITEMS = new Set(["mountain", "city"]);
 const SMALL_ITEMS = new Set(["scroll", "bible", "tablets", "crown", "lamp", "jar", "bread", "basket", "trumpet"]);
+
 // Put a sticker with its feet at (x, y), or centered on (x, y) when mid is set, at height h.
 const placeSticker = (id, x, y, h, cls = "", mid = false) => {
   const b = STICKER_BOX[id], st = STICKERS[id];
@@ -1176,7 +1310,9 @@ const placeSticker = (id, x, y, h, cls = "", mid = false) => {
   const s = h / b[3], tx = x - (b[0] + b[2] / 2) * s, ty = (mid ? y - (b[1] + b[3] / 2) * s : y - (b[1] + b[3]) * s);
   return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s.toFixed(3)})"><g class="${cls}">${st[2]}</g></g>`;
 };
+
 const pond = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="30" ry="5.5" fill="#6fb0d4" stroke="#3b2b20" stroke-width="1"/><path d="M${x - 16} ${y - 1} h 9 M ${x + 4} ${y + 1.5} h 10" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`;
+
 function bookLayout(book) {
   const ids = BOOK_ART[book] || ["sun", "tree", "lamb"];
   const sky = ids.filter((i) => SKY_ITEMS.has(i)), far = ids.filter((i) => FAR_ITEMS.has(i));
@@ -1184,6 +1320,8 @@ function bookLayout(book) {
   const night = (sky.includes("moon") || sky.includes("star")) && !sky.includes("sun");
   return { ids, sky, far, ground, fish: ids.includes("fish"), night };
 }
+
+
 // The scene's pieces (no sky gradient), for a 360 x 90 picture. still: no motion.
 function bookSceneInk(book, still = false) {
   const { sky, far, ground, fish, night } = bookLayout(book);
@@ -1214,12 +1352,16 @@ function bookSceneInk(book, still = false) {
     <path d="M0 70 C 90 64, 270 64, 360 70 L 360 90 L 0 90 Z" fill="${groundC[1]}"/>
     ${front}${night || still ? "" : `${fx.butterfly(136, 44, nt ? "#f08ab0" : "#5b8fb9", 2)}${fx.butterfly(226, 40, "#f5c542", 5)}`}`;
 }
+
 const bookSky = (book) => (bookLayout(book).night ? ["#26325a", "#55628f"] : (BOOK_BY_ID[book]?.testament || "OT") === "NT" ? ["#bfe3f5", "#eef8fb"] : ["#f6dfb6", "#fbf2dd"]);
+
 // A small still copy of the book's scene for "Setting the stage".
 export function bookThumb(book) {
   const [a, b] = bookSky(book), id = ++uid;
   return `<svg viewBox="0 0 360 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${skyG(id, a, b)}<g clip-path="url(#kc${id})"><rect width="360" height="90" fill="url(#kg${id})"/><g class="kids-ink">${bookSceneInk(book, true)}</g></g></svg>`;
 }
+
+
 function bookScene(book) {
   return [`Pictures from ${BOOK_BY_ID[book]?.name || "this book"}`, () => bookSceneInk(book), bookSky(book)];
 }
@@ -1259,6 +1401,8 @@ export const SEASONS = {
   harvest: ["Harvest and thanksgiving", .82],
   advent: ["Advent: the star over Bethlehem", .66],
 };
+
+
 // Easter Sunday (Western), by the anonymous Gregorian method.
 export function easterOf(y) {
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25);
@@ -1266,6 +1410,8 @@ export function easterOf(y) {
   const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
   return new Date(y, month - 1, day);
 }
+
+
 // Which painting is showing on a given day.
 export function seasonOf(now = new Date()) {
   const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
@@ -1286,13 +1432,17 @@ export function seasonOf(now = new Date()) {
   if (m === 10 && today <= thanks) return "harvest";
   return "advent";
 }
+
 export const seasonSrc = (k = seasonOf()) => `img/season/${k}.jpg`;
+
 // Gentle light that moves, only with Lively pictures and never when motion is turned down:
 // at Advent the star twinkles, the candles flicker and the baby Jesus glows. [x, y, size, kind] on the 1600 x 900 painting.
 const SEASON_FX = {
   advent: [[800, 129, 70, "tw"], [491, 796, 34, "fl"], [635, 769, 36, "fl"], [965, 769, 36, "fl"], [1109, 796, 34, "fl"], [800, 734, 42, "fl"], [827, 626, 90, "gl"]],
 };
+
 const fxHtml = (key) => (SEASON_FX[key] || []).map(([x, y, r, k], i) => `<circle class="sfx sfx-${k}" cx="${x}" cy="${y}" r="${r}" fill="url(#sfxg)" style="--sd:${(i * .37).toFixed(2)}s"/>`).join("");
+
 function seasonScene({ key = seasonOf() } = {}) {
   // The whole painting always shows, nothing cut off: it keeps its own shape, and when the band
   // is wider than the painting a soft, blurred copy fills the sides. The moving lights share the
@@ -1303,6 +1453,8 @@ function seasonScene({ key = seasonOf() } = {}) {
     <defs><radialGradient id="sfxg"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient></defs>
     <image href="${seasonSrc(key)}" width="1600" height="900"/>${fxHtml(key)}</svg></div>`;
 }
+
+
 function seasonStrip(key = seasonOf()) {
   const [title, y] = SEASONS[key];
   const h = 202, top = -(h * y - 27);

@@ -13,6 +13,19 @@
 - **Calm over clever.** Every feature has to work for a 10-year-old and an 89-year-old on an
   old iPad, with large text, no gestures required, and reduced motion respected.
 
+## How the code is written
+
+- **Start with the first lines.** Every file opens with what it is for, in plain English.
+- **A comment above each function** says what it does for the person using the app, and
+  anything surprising about it. Examples show the shape of the data: `"JHN.3.16"` becomes
+  `"John 3:16"`.
+- **Long functions begin with their steps**, numbered like pseudocode, and the same numbers
+  or headings mark the places inside. `openChapter()` in `js/screens/reader.js` is a good one
+  to read first.
+- **Comments explain why**, not what a line of code already says.
+- **Names are whole words**, and one file holds one page or feature.
+- Prettier and ESLint keep the layout the same everywhere (`npm run format`, `npm run lint`).
+
 ## Module map
 
 | File | Role |

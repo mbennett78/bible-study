@@ -5,6 +5,8 @@
 import { esc } from "../core/dom.js";
 import { SPEAKER_ON } from "../core/icons.js";
 const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+
+// Loads the read-aloud code only when it's needed.
 const speech = () => import("../core/speech.js");
 
 const STEPS = [
@@ -34,6 +36,7 @@ export function shown(word, i, step) {
   return { text: "", hidden: true };
 }
 
+// Opens the window for learning one verse by heart.
 export function openHeart({ ref, text, ver = "" }) {
   const dlg = document.createElement("dialog");
   dlg.className = "word-sheet heart-sheet";
@@ -41,6 +44,7 @@ export function openHeart({ ref, text, ver = "" }) {
   const words = heartWords(text);
   let step = 0,
     showAll = false;
+  // Draws the current step, hiding the right words.
   const paint = () => {
     let n = -1;
     const body = words
@@ -69,6 +73,7 @@ export function openHeart({ ref, text, ver = "" }) {
       </div>
       <p class="heart-cheer" role="status"></p>`;
   };
+  // Every button in the window: close, peek at a word, hear it, next, back and done.
   dlg.addEventListener("click", (e) => {
     if (e.target === dlg) {
       dlg.close();

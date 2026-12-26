@@ -41,10 +41,13 @@ const BUDDY_FUN = [
   "Do a cartwheel!",
   "Play catch with me!",
 ];
+
+// Two different items from a list, in a random order.
 const pickTwo = (list) => {
   const a = [...list].sort(() => Math.random() - 0.5);
   return a.slice(0, 2);
 };
+
 const CHAT_IDEAS = [
   "What's the main point of this chapter?",
   "What was happening when this was written?",
@@ -53,10 +56,13 @@ const CHAT_IDEAS = [
   "How can I live this out this week?",
   "How would I explain this to a friend who isn't a believer?",
 ];
+
+// The line of help under the chat's heading.
 function renderPartnerPicks() {
   if ($("#partnerHint")) $("#partnerHint").textContent = "Ask questions and get answers right here";
 }
 
+// Adds one speech bubble to the chat: "me" for the person, "them" for Buddy.
 function chatBubble(who, text, extra = "") {
   const row = Object.assign(document.createElement("div"), { className: `chat-row ${who} ${extra}`.trim() });
   row.innerHTML =
@@ -70,6 +76,7 @@ function chatBubble(who, text, extra = "") {
 
 let chatTurns = []; // this chapter's conversation with the built-in helper
 let chatBusy = false;
+
 const HELPER_SAYS = {
   signin: "Please sign in first (Settings, then Account) so I can answer you here.",
   setup: "The built-in helper isn't turned on yet. Whoever set up the app can switch it on.",
@@ -82,6 +89,10 @@ const HELPER_SAYS = {
   busy: "I'm a little busy right now. Please try again in a minute.",
 };
 
+// Sends a question to the AI helper and shows the answer. Step by step:
+//   1. Show the question's "thinking" bubble and have Buddy look something up.
+//   2. Send the conversation, along with the chapter being read.
+//   3. Show the answer, or a kind explanation if it couldn't be had.
 async function askBuiltIn(q) {
   const { book, chapter } = store.get("last");
   const ver = (versionList().find(([v]) => v === store.get("version")) || ["", "NASB"])[1];
@@ -99,6 +110,7 @@ async function askBuiltIn(q) {
     )
   )
     buddy.nerd(9000);
+  // Ask, sending only what the helper needs to answer well
   const r = await askHelper({
     messages: chatTurns,
     ref: `${BOOK_BY_ID[book].name} ${chapter}`,
@@ -114,6 +126,7 @@ async function askBuiltIn(q) {
   chatAnswered();
   chatBusy = false;
   $("#partnerGo").disabled = false;
+  // It answered: tidy the text and show it
   if (r && r.text) {
     // The helper can ask him to act something out: [[do:dance]] at the end of its answer.
     let doIt = null;
@@ -132,6 +145,7 @@ async function askBuiltIn(q) {
     if (r.warn) helperWarning(r);
     return;
   }
+  // It didn't answer: take the question back out, and say why in plain words
   chatTurns.pop();
   const why = r?.error || "busy";
   chatBubble(
@@ -144,6 +158,8 @@ async function askBuiltIn(q) {
 
 // Once a session, when the family has used 70% of the month's helper budget.
 let helperWarned = false;
+
+// Says once that the family's questions for this month are running low.
 function helperWarning(s) {
   if (helperWarned || !s || !s.warn) return;
   helperWarned = true;
@@ -156,12 +172,15 @@ function helperWarning(s) {
 }
 
 let helperChecked = false;
+
+// Looks up how many questions are left, the first time the chat is opened.
 async function checkHelperStanding() {
   if (helperChecked || helperWarned) return;
   helperChecked = true;
   helperWarning(await helperStatus().catch(() => null));
 }
 
+// Starts a fresh conversation for the chapter now open.
 export function resetChat() {
   if (!$("#chatLog")) return;
   const { book, chapter } = store.get("last");
@@ -195,18 +214,24 @@ export function resetChat() {
 // Buddy's heart: excited to help, and gentle when the question is about something sad.
 const SAD_WORDS =
   /\b(died|dies|dying|death|dead|passed away|funeral|grie(f|ving)|mourn\w*|sad|sadness|cry|crying|lonely|alone|depress\w*|anxious|anxiety|afraid|scared|fear|worried|worry|sick|cancer|hospital|illness|divorce|hurt\w*|pain|suffer\w*|lost (my|a|our)|miss (my|him|her|them)|heartbroken|broken|hopeless|ashamed|guilt\w*|forgive me)\b/i;
+
+// Does this question sound sad or worried?
 const sadAsk = (q) => SAD_WORDS.test(q);
+
 const HAPPY_WAIT = [
   "Oh yeah, I can find something",
   "Ooh, good question! Let me look",
   "Ooh, I love this one! Finding it now",
   "Oh! I know where to look",
 ];
+
 const CARE_WAIT = [
   "I'm so sorry. Let me find something that might help",
   "That sounds hard. I'm right here with you. Let me look",
   "Oh, friend. Let me find some comfort in God's Word for you",
 ];
+
+// Buddy's face follows the question: gentle when it's sad, excited when it isn't.
 function buddyFeels(q) {
   const sad = sadAsk(q),
     face = chatSheet.querySelector(".buddy-inline");
@@ -225,9 +250,14 @@ function buddyFeels(q) {
 // his Bible or write at his desk; then he looks up and talks. Between questions he now and then
 // reads in his chair, swings his feet or waves. Nothing moves when motion is turned down.
 const chatFace = () => chatSheet.querySelector(".buddy-inline");
+
+// True when Buddy should keep still, because of the person's settings.
 const calmChat = () =>
   store.get("graphics") === "simple" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const POSES = ["reading", "writing", "waving", "swing", "flowering"];
+
+// Puts Buddy in a pose for a little while, like reading in his chair.
 function chatPose(kind, ms) {
   const f = chatFace();
   if (!f || calmChat()) return;
@@ -253,6 +283,8 @@ function chatPose(kind, ms) {
 
 // When someone starts talking to him (typing in the chat), he looks up at them from his book or desk.
 let lookT = 0;
+
+// Buddy glances up while someone is typing to him.
 function lookUp() {
   const both = [chatFace(), document.querySelector(".buddy:not(.buddy-inline)")].filter(Boolean);
   both.forEach((x) => x.classList.add("lookup"));
@@ -260,6 +292,7 @@ function lookUp() {
   lookT = setTimeout(() => both.forEach((x) => x.classList.remove("lookup")), 5000);
 }
 
+// The answer is here: Buddy stops looking things up and talks.
 function chatAnswered() {
   const f = chatFace();
   if (!f) return;
@@ -286,6 +319,8 @@ function buddyAct(name) {
 
 // Time together: each chat, game or thing they teach him. Now and then it unlocks a prop.
 let propNews = null;
+
+// Counts the time spent with Buddy. Now and then it earns him a new story prop.
 export function buddyTogether() {
   const n = (store.get("buddyTogether") || 0) + 1;
   store.set("buddyTogether", n);
@@ -295,7 +330,16 @@ export function buddyTogether() {
 
 let scaredOf = "",
   scaredAt = 0;
+
 let partnerDictation = null; // Buddy's microphone, where the device has one
+
+// Decides what to do with what someone typed. The first match wins:
+//   1. A thank-you gets hearts.
+//   2. "Can you dance?" and he does it.
+//   3. "Are you okay?" and he feels better.
+//   4. "Remember that..." or "Forget that" changes what he has been taught.
+//   5. Questions about the day, or about where things are in the app, he answers himself.
+//   6. Everything else goes to the AI helper.
 export async function sendChat() {
   const q = $("#partnerQ").value.trim();
   if (!q) {
@@ -469,6 +513,8 @@ function buddyShowPlace(go) {
 export const chatSheet = document.createElement("dialog");
 // A tap outside the sheet closes it (but not the tap that opened it).
 let chatSheetOpenedAt = 0;
+
+// Keeps the chat inside the part of the screen the keyboard leaves free.
 function fitChatPanel() {
   if (!chatSheet.classList.contains("side") || !window.visualViewport) return;
   // Keep the panel inside what's visible, so the keyboard never covers the typing box.
@@ -476,6 +522,7 @@ function fitChatPanel() {
   chatSheet.style.height = `${visualViewport.height}px`;
 }
 
+// Opens the chat: a side panel on an iPad, a full sheet on a phone.
 export function openBuddyChat() {
   const chat = $("#partnerBox .chat");
   if (chat) chatSheet.append(chat);
@@ -495,6 +542,8 @@ export function openBuddyChat() {
 
 // A small note in the chat. Only the newest one stays, so they never pile up.
 export let lastNotice = null;
+
+// Shows a small notice in the chat, replacing the last one.
 export function chatNotice(text) {
   lastNotice?.remove();
   lastNotice = chatBubble("them", text, "notice");
@@ -519,17 +568,21 @@ function readAnswersAloud(on) {
   if (newest) buddySpeak(newest.textContent);
 }
 
+// Other screens can't change this file's own values, so they use these.
 export const setScaredOf = (value) => {
   scaredOf = value;
 };
+
 export const setScaredAt = (value) => {
   scaredAt = value;
 };
 
+// Builds the chat window and connects its buttons. Runs once, when the app starts.
 export function initBuddyChat() {
   document.addEventListener("input", (e) => {
     if (e.target?.id === "partnerQ") lookUp();
   });
+  // Every so often, while the chat is open and quiet, he does something small
   setInterval(() => {
     if (!chatSheet.open || chatBusy || document.hidden || Math.random() < 0.5) return;
     chatPose(pick(["read", "read", "swing", "waving"]), 6000);
@@ -575,6 +628,7 @@ export function initBuddyChat() {
   window.visualViewport?.addEventListener("resize", fitChatPanel);
   window.visualViewport?.addEventListener("scroll", fitChatPanel);
 
+  // The typing box, microphone, speaker and Send button
   if ($("#partnerBox")) {
     renderPartnerPicks();
     resetChat();

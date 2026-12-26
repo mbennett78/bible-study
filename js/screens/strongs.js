@@ -7,6 +7,8 @@ import { refName } from "./reader.js";
 
 const strongsCache = {},
   lexCache = {};
+
+// The original words of a chapter, fetched once.
 export function loadStrongs(book, chapter) {
   const k = `${book}.${chapter}`;
   if (!strongsCache[k])
@@ -20,6 +22,7 @@ export function loadStrongs(book, chapter) {
   return strongsCache[k];
 }
 
+// The dictionary entry for a word, by its Strong's number. Entries are stored in groups of 100.
 export function loadLex(n) {
   const b = n[0] + Math.floor(Number(n.slice(1)) / 100);
   if (!lexCache[b])
@@ -51,6 +54,8 @@ const GOD_WORDS = new Set([
   "G2424",
   "G5547",
 ]);
+
+// Which group a word belongs to: names of God, people and places, key words or small words.
 export const strongsGroup = (r) =>
   r[6]
     ? "small"
@@ -61,6 +66,7 @@ export const strongsGroup = (r) =>
         : r[4] > 600
           ? "common"
           : "key";
+
 const STRONGS_GROUPS = [
   ["god", "Names of God", "How this chapter names God, and Jesus in the New Testament.", true],
   [
@@ -78,6 +84,8 @@ const STRONGS_GROUPS = [
   ],
   ["small", "Small words", "Words like “and”, “the” and “in”.", false],
 ];
+
+// One word in the list, with the verses it's in.
 function strongsRow([n, lemma, xlit, gloss, count, verses]) {
   const heb = n[0] === "H";
   const shown = verses.slice(0, 14);
@@ -116,8 +124,11 @@ const linkStrongs = (html) =>
     /\b([GH])(\d{1,4})\b/g,
     (m) => `<button type="button" class="sc-link" data-n="${m}">${m}</button>`,
   );
+
 // The full concordance: every chapter and verse in the Bible where a Hebrew or Greek word is used.
 const concCache = {};
+
+// Every place in the Bible that uses a word, stored in groups of 100 like the dictionary.
 function loadConc(n) {
   const b = n[0] + Math.floor(Number(n.slice(1)) / 100);
   if (!concCache[b])
@@ -131,6 +142,7 @@ function loadConc(n) {
   return concCache[b].then((d) => d[n]);
 }
 
+// Lists every place a word is used, book by book.
 async function showConcordance(n, host, btn) {
   btn.disabled = true;
   btn.textContent = "Finding every place…";
@@ -169,6 +181,7 @@ async function showConcordance(n, host, btn) {
     );
 }
 
+// Fills in the concordance page for a chapter: its words in groups, with a search box.
 export async function fillStrongs(el, book, chapter) {
   const panel = el.querySelector("#strongsPanel");
   if (!panel) return;
@@ -202,6 +215,7 @@ export async function fillStrongs(el, book, chapter) {
       )
       .join("")}
     <p class="muted small-print sc-credit">Every ${lang} word in the chapter, in the order it first appears. Counts are of the ${lang} words, so they can differ from the count of an English word in the NASB. Word tagging: STEPBible.org, Tyndale House Cambridge (CC BY). Definitions: James Strong, <em>Exhaustive Concordance</em> (1890), via Open Scriptures.</p>`;
+  // The search box hides words that don't match.
   const find = panel.querySelector(".sc-find input");
   find.addEventListener("input", () => {
     const q = find.value.trim().toLowerCase();

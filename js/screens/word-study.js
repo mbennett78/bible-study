@@ -8,6 +8,8 @@ import { loadLex, loadStrongs, strongsGroup } from "./strongs.js";
 
 // Only on a tap (never on hover), and only when "Tap a word for its meaning" is on in Settings.
 const wordSheet = document.createElement("dialog");
+
+// The word under someone's finger.
 function wordAt(x, y) {
   let node, offset;
   if (document.caretPositionFromPoint) {
@@ -121,6 +123,8 @@ const SMALL_GLOSS = new Set([
   "into",
   "unto",
 ]);
+
+// The verse a piece of text belongs to.
 function verseOf(node) {
   // Walk backwards through the text to the nearest verse number.
   const marks = [...$("#reader").querySelectorAll(".v, .verse-num, .chapter-num, [data-number]")];
@@ -134,6 +138,7 @@ function verseOf(node) {
   return verse;
 }
 
+// The Hebrew or Greek words that best match an English one, best first.
 function originalMatches(rows, word, verse) {
   const inVerse = rows.filter((r) => r[5].includes(verse));
   const w = stem(word);
@@ -179,6 +184,7 @@ async function deepMatches(rows, word, verse) {
   return { best: hits.slice(0, 2), others: m.others.filter((r) => !hits.slice(0, 2).includes(r)) };
 }
 
+// One original word: how it's written, how to say it and what it means.
 export function origCard(r, open = false) {
   const heb = r[0][0] === "H";
   return `<details class="ws-orig"${open ? " open" : ""} data-n="${r[0]}"><summary>
@@ -188,6 +194,7 @@ export function origCard(r, open = false) {
     <div class="ws-def">Loading…</div></details>`;
 }
 
+// Opening a word loads its dictionary entry.
 export function wireOrig(root) {
   root.querySelectorAll(".ws-orig").forEach((d) => {
     const fill = async () => {
@@ -206,6 +213,7 @@ export function wireOrig(root) {
   });
 }
 
+// Opens the window for a word: plain meaning first, then the original.
 async function openWordSheet(word, verse) {
   const { book, chapter } = store.get("last");
   const g = glossFor(word);
@@ -234,6 +242,7 @@ async function openWordSheet(word, verse) {
   wireOrig(box);
 }
 
+// Tapping a word in the text opens its window. Runs once, when the app starts.
 export function initWordStudy() {
   wordSheet.className = "word-sheet";
   wordSheet.setAttribute("aria-label", "Word meaning");

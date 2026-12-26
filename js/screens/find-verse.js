@@ -9,17 +9,21 @@ import { openPassageTab } from "./open-passages.js";
 import { showXref, studySheet } from "./study-sheet.js";
 
 let lastSearch = null;
+
+// "JHN.3.16" becomes "John 3:16".
 export const refKeyName = (k) => {
   const [b, c, v] = k.split(".");
   return `${BOOK_BY_ID[b]?.name || b} ${c}${v ? `:${v}` : ""}`;
 };
 
+// The search box and its results. The last search is still there when they come back.
 export function wordSearchHtml() {
   return `<div class="word-search"><p class="muted small-print">Remember what a verse is about, or a few of its words? Try <em>the lost sheep</em>, <em>baptism</em>, <em>worry</em> or <em>love is patient</em>.</p>
     <form class="jump-row" id="wsForm"><input id="wsInput" type="search" placeholder="What is it about, or what does it say?" autocomplete="off" enterkeyhint="search" value="${esc(lastSearch?.q || "")}"><button class="small" type="submit">Find</button></form>
     <div id="wsOut">${lastSearch ? lastSearch.html : ""}</div></div>`;
 }
 
+// Verses that fit a topic, such as "worry".
 function topicResultsHtml(q) {
   const found = findTopics(q);
   if (!found.length) return "";
@@ -33,6 +37,7 @@ function topicResultsHtml(q) {
     .join("")}</div>`;
 }
 
+// Tapping a result opens that passage.
 function wireFindResults(out) {
   out.querySelectorAll("[data-ref]").forEach((b) =>
     b.addEventListener("click", async () => {
@@ -76,6 +81,7 @@ function wireFindResults(out) {
   });
 }
 
+// Connects the search box: topics first, then the exact words, then the study buddy.
 export function wireWordSearch(root) {
   const form = root.querySelector("#wsForm");
   if (!form) return;
@@ -114,6 +120,8 @@ export function wireWordSearch(root) {
 
 // The same finder in its own window, from My reading (and anywhere else that wants it).
 const findSheet = document.createElement("dialog");
+
+// Opens the Find a verse window.
 function openFind() {
   findSheet.innerHTML = `<div class="ws-head"><h2>🔍 Find a verse</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>${wordSearchHtml()}`;
   findSheet.querySelector(".ws-close").addEventListener("click", () => findSheet.close());
@@ -123,6 +131,7 @@ function openFind() {
   setTimeout(() => findSheet.querySelector("#wsInput")?.focus(), 60);
 }
 
+// Connects the Find buttons. Runs once, when the app starts.
 export function initFindVerse() {
   findSheet.className = "word-sheet find-sheet";
   findSheet.setAttribute("aria-label", "Find a verse");

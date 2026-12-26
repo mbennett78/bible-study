@@ -106,17 +106,22 @@ export const LOOKS = [
     ["#3f6f7a", "#e9f4f6", "#e07a5f"],
   ],
 ];
+
 // The order people see everywhere they choose a look: by kind, A to Z, then the
 // seasonal ones together at the end, in the order they come in the year (Seasonal changes, which
 // runs all year, first). Crosses, first in LOOKS, is the fallback.
 const SEASONAL = ["seasons", "easter", "fall", "nativity", "christmas"];
+
+// Sorts looks from A to Z.
 const byName = (a, b) => a[1].localeCompare(b[1], "en", { numeric: true });
+
 const KINDS = {
   Animated: "moving scenes",
   Classic: "a little of both",
   Portrait: "still pictures",
   Seasonal: "through the year",
 };
+
 export const LOOK_GROUPS = [
   ...["Animated", "Classic", "Portrait"].map((kind) => [
     kind,
@@ -124,11 +129,14 @@ export const LOOK_GROUPS = [
   ]),
   ["Seasonal", SEASONAL.map((id) => LOOKS.find(([v]) => v === id))],
 ];
+
+// The looks as a grouped drop-down list, with the current one chosen.
 export const lookOptions = (cur) =>
   LOOK_GROUPS.map(
     ([g, list]) =>
       `<optgroup label="${g}">${list.map(([v, l]) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`,
   ).join("");
+
 // Calm looks: no cartoons and no confetti, and motion only with Lively pictures (birds, breeze, candles). Nativity and Christmas follow the Pictures setting,
 // so their star twinkles with Lively pictures and stays put with Still pictures.
 export function isStill(style = store.get("style")) {
@@ -157,6 +165,7 @@ function lookPickerHtml(id) {
     <div class="look-preview" aria-live="polite">${seaScene(cur)}<p><span class="look-sw" aria-hidden="true">${sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span>${esc(d)}</p></div>`;
 }
 
+// Choosing from the drop-down changes the look right away.
 function wireLookPicker(host, id, after) {
   host.querySelector(`#${id}`).addEventListener("change", (e) => {
     setStyle(e.target.value);
@@ -174,6 +183,7 @@ export function lookTilesHtml() {
     ${LOOK_GROUPS.map(([g, list]) => `<h3 class="look-group" data-group="${g}">${g} <small>${KINDS[g]}</small></h3><div class="look-tiles" role="group" aria-label="${g} looks">${list.map(([v, l, , sw]) => `<button class="look-opt" data-look="${v}" aria-pressed="${cur === v}"><span class="look-sw" aria-hidden="true">${sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span><strong>${esc(l)}</strong></button>`).join("")}</div>`).join("")}`;
 }
 
+// Connects the picture tiles for choosing a look during setup.
 export function wireLookTiles(host, after) {
   host.querySelectorAll("[data-look-jump]").forEach((b) =>
     b.addEventListener("click", () =>
@@ -199,6 +209,7 @@ export function wireLookTiles(host, after) {
   );
 }
 
+// Draws the Looks card in Settings.
 export function renderLookCard() {
   const grid = $("#lookGrid");
   if (!grid) return;

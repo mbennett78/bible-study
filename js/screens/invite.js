@@ -14,10 +14,14 @@ const b64url = (str) =>
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
     .replace(/=+$/, "");
+
+// Turns the letters in an invite link back into words.
 const unb64url = (s) =>
   new TextDecoder().decode(
     Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)),
   );
+
+// Packs an invite: who it's for, the look picked for them, and the Bible versions.
 function makeInviteCode({ to = "", look = "" } = {}) {
   const d = {
     v: 2,
@@ -31,6 +35,7 @@ function makeInviteCode({ to = "", look = "" } = {}) {
   return "BSI1" + b64url(JSON.stringify(d));
 }
 
+// Unpacks an invite. Anything that isn't a real one gives null.
 export function readInviteCode(code) {
   const m = String(code || "")
     .trim()
@@ -44,6 +49,7 @@ export function readInviteCode(code) {
   }
 }
 
+// Uses an invite on this device.
 export function applyInvite(d) {
   if (d.k) store.set("apiBibleKey", d.k);
   if (d.b) {
@@ -62,6 +68,8 @@ export function applyInvite(d) {
 }
 
 let joinedFrom = null;
+
+// Shows the welcome message, with a Close button.
 function showInvite(el) {
   const x = Object.assign(document.createElement("button"), {
     type: "button",
@@ -74,6 +82,7 @@ function showInvite(el) {
   ($("#setup").open ? $("#setup") : document.body).append(el);
 }
 
+// Welcomes someone who opened the app from an invite link.
 export function inviteWelcome() {
   if (!joinedFrom) return;
   const standaloneNow = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -117,6 +126,7 @@ export function inviteWelcome() {
   });
 }
 
+// Connects the "invite someone" form in Settings.
 export function wireShareKey() {
   $("#keyHelpSteps").innerHTML = keyGuideHtml(true);
   // Every look can be picked for them, in the same order as Bible Appearance.
@@ -150,6 +160,7 @@ export function wireShareKey() {
   });
 }
 
+// Checks whether the app was opened from an invite link. Runs once, when the app starts.
 export function initInvite() {
   {
     // Opened from an invite link?

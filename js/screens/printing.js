@@ -20,6 +20,8 @@ import { notesFor, refName } from "./reader.js";
 // Prints a little book: only #printBook shows on paper (styles/print.css, "Printed books").
 // Every print button first asks: paper or PDF, or send a copy to Google Docs, Drive, email or Files.
 const PRINT_TITLES = { journal: "My Journal", notes: "My Notes" };
+
+// Opens the Print or Send window for some finished pages.
 export function printPages(html, kind = "journal", title = PRINT_TITLES[kind] || "Bible Study") {
   const dlg = document.createElement("dialog");
   dlg.className = "send-sheet";
@@ -122,6 +124,7 @@ function printPreview(html, kind, title) {
   dlg.showModal();
 }
 
+// Prints the pages by themselves, without the rest of the app around them.
 function printNow(html, kind) {
   const book = $("#printBook");
   book.className = `print-book pb-${kind}${store.get("printBW") === true ? " pb-bw" : ""}`;
@@ -154,6 +157,7 @@ const BOOK_KINDS = {
   bible: ["Bible Thoughts", "a Bible journal"],
   church: ["My Notes", "notes"],
 };
+
 // The choices beside "Print my book".
 export const PRINT_WHAT = {
   day: "journal",
@@ -163,6 +167,10 @@ export const PRINT_WHAT = {
   church: "notes",
 };
 
+// Makes a printed journal. Step by step:
+//   1. Gather what was written, by day.
+//   2. Find each day's verse.
+//   3. Lay out a title page, then a page for each day.
 async function makeJournalBook() {
   if (journalLocked()) {
     mascotSay("Unlock your journal first.");
@@ -368,6 +376,7 @@ export function printNotes(book, chapter) {
   printPages(html, "notes", `Study notes: ${name}`);
 }
 
+// Connects the print button on the Journal page. Runs once, when the app starts.
 export function initPrinting() {
   $("#makeBook").addEventListener("click", makeJournalBook);
 }

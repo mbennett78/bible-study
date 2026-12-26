@@ -39,6 +39,7 @@ export function listVoices() {
     .map((v) => ({ name: v.name, lang: v.lang }));
 }
 
+// The voice to read with: the one they chose, or else the most natural one this device has.
 function pickVoice(name) {
   const voices = speechSynthesis.getVoices().filter((v) => v.lang.startsWith("en"));
   if (name) {
@@ -54,6 +55,8 @@ function pickVoice(name) {
   );
 }
 
+// Reads a chapter aloud, one piece at a time. It plays a recorded narrator when there is one, and
+// otherwise uses the device's own voice. The screen listens through onState, onChunk and onEnd.
 export class Reader {
   constructor({ onState, onEnd, onChunk, onSource }) {
     this.onState = onState;
@@ -73,6 +76,7 @@ export class Reader {
     this.usingAudio = false;
     this.onSource = onSource; // called with "recorded" or "device"
   }
+  // Gets a new chapter ready to read, and lets go of the last one.
   load(chunks, intro) {
     this.stop();
     if (this.audio) {
@@ -88,6 +92,7 @@ export class Reader {
     this.index = 0;
     this.cum = null;
   }
+  // Starts reading: try the recording first, then fall back to the device's voice.
   play() {
     if (!this.chunks.length) return;
     if (this.audioFor && !this.audioTried) {
@@ -104,6 +109,7 @@ export class Reader {
     this.onSource?.("device");
     this.#speakNext();
   }
+  // Fetches the recording. If it can't be had, the device's voice reads instead.
   async #startAudio() {
     this.audioTried = true;
     this.playing = true;
@@ -146,6 +152,7 @@ export class Reader {
     this.audio.src = url;
     if (this.playing) this.#resumeAudio(); // else paused while it loaded; play() picks it up
   }
+  // Plays the recording, starting from the part that's highlighted.
   #resumeAudio() {
     this.playing = true;
     this.audio.playbackRate = this.rate;
@@ -173,11 +180,13 @@ export class Reader {
     }
     return this.cum;
   }
+  // About how many seconds into the recording a piece begins.
   #timeAt(i) {
     const w = this.#weights(),
       total = w[w.length - 1] || 1;
     return ((w[i - 1] || 0) / total) * (this.audio.duration || 0);
   }
+  // Moves the highlight along as the recording plays.
   #followAudio() {
     if (!this.audio?.duration) return;
     const w = this.#weights(),
@@ -192,6 +201,7 @@ export class Reader {
       this.onChunk?.(i);
     }
   }
+  // Says one piece with the device's voice, then calls itself for the next until the chapter ends.
   #speakNext() {
     if (!this.playing) return;
     if (this.index >= this.chunks.length) {
@@ -219,6 +229,7 @@ export class Reader {
     };
     speechSynthesis.speak(u);
   }
+  // Stops for now and remembers the place.
   pause() {
     this.playing = false;
     if (this.usingAudio && this.audio) this.audio.pause();
@@ -242,6 +253,7 @@ export class Reader {
     if (this.audio && this.usingAudio) this.audio.currentTime = 0;
     this.play();
   }
+  // Goes back one piece, and keeps reading if it was already reading.
   back() {
     const was = this.playing;
     if (this.usingAudio && this.audio) {
@@ -254,6 +266,7 @@ export class Reader {
     this.index = Math.max(0, this.index - 1);
     if (was) this.play();
   }
+  // Stops completely and clears the highlight.
   stop() {
     this.playing = false;
     this.onChunk?.(-1);
@@ -277,6 +290,13 @@ export class Reader {
 // nothing here waits on the device: every wait has a time limit, after which the microphone
 // lets go by itself. Returns { stop, cancel }; cancel also ignores words still on their way.
 export const LISTEN_LIMITS = { ask: 15e3, hear: 8e3, speech: 15e3, quiet: 20e3, finish: 2500 };
+
+// Types what someone says into a box. Step by step:
+//   1. A tap on the microphone button starts listening (after an explanation, the first time).
+//   2. Words appear in the box as the device works them out.
+//   3. A second tap, or a long quiet spell, stops it.
+//   4. If nothing is heard or the microphone is blocked, onError is told why.
+// Returns stop() and cancel(), or null when this device can't listen.
 export function dictateInto(field, button, { before, onStart, onError, live = false, limits = {} } = {}) {
   if (!canListen) return null;
   const wait = { ...LISTEN_LIMITS, ...limits };
@@ -306,6 +326,7 @@ export function dictateInto(field, button, { before, onStart, onError, live = fa
     drop(s);
     if (mine && kind) onError?.(kind);
   };
+  // Starts the countdown again. When it runs out, listening ends.
   const arm = (s, ms) => {
     clearTimeout(s.timer);
     s.timer = setTimeout(() => fail(s, s.heard ? "" : "silent"), ms);
@@ -328,6 +349,7 @@ export function dictateInto(field, button, { before, onStart, onError, live = fa
   const cancel = () => {
     if (last && !last.over) drop(last);
   };
+  // Puts words in the box and lets the rest of the page know they changed.
   const put = (text) => {
     field.value = text;
     writing = true;
@@ -343,6 +365,7 @@ export function dictateInto(field, button, { before, onStart, onError, live = fa
       last.from = last.count;
     }
   });
+  // Begins a new round of listening.
   const begin = () => {
     cancel();
     onStart?.();
@@ -427,6 +450,7 @@ export function dictateInto(field, button, { before, onStart, onError, live = fa
 }
 
 let voiceReady = false; // a tap has already let the app talk
+
 // Says one short piece of text aloud (an answer from the study buddy), in the chosen voice.
 export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, onDone } = {}) {
   if (!canSpeak) {
@@ -454,6 +478,7 @@ export function readyVoice() {
   speechSynthesis.speak(u);
 }
 
+// Stops anything being spoken.
 export function stopSaying() {
   if (canSpeak) speechSynthesis.cancel();
 }

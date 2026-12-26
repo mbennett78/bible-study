@@ -54,8 +54,11 @@ const TOUR = [
     text: "Not sure about something? Tap ❓ at the top of any screen for help with that screen, or to take this tour again.",
   },
 ];
+
 export let tourAt = -1;
 const tourEl = document.createElement("div");
+
+// The thing on the page this step points at, if it's showing.
 function tourTarget(step) {
   if (!step.at) return null;
   let el = document.querySelector(step.at);
@@ -65,6 +68,7 @@ function tourTarget(step) {
   return r.width && r.height && getComputedStyle(el).visibility !== "hidden" ? el : null;
 }
 
+// Puts the ring around it, and the card where it doesn't cover it.
 function placeTour() {
   if (tourAt < 0) return;
   const el = tourTarget(TOUR[tourAt]);
@@ -97,6 +101,7 @@ function placeTour() {
   }
 }
 
+// Goes to a step: opens its page, then points.
 function showTourStep(i) {
   tourAt = Math.max(0, Math.min(i, TOUR.length - 1));
   const step = TOUR[tourAt];
@@ -132,6 +137,7 @@ function showTourStep(i) {
   $("#tourNext").focus({ preventScroll: true });
 }
 
+// Starts the tour from the beginning.
 export function startTour() {
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
   tourEl.hidden = false;
@@ -139,6 +145,7 @@ export function startTour() {
   showTourStep(0);
 }
 
+// Ends the tour and goes back to normal.
 function endTour() {
   tourAt = -1;
   if ($("#quickMenu").classList.contains("tour-shown")) {
@@ -151,6 +158,7 @@ function endTour() {
   showView("home");
 }
 
+// Starts it for someone who hasn't seen it, if nothing else is open.
 export function maybeStartTour() {
   if (store.get("tourSeen")) return;
   setTimeout(() => {
@@ -160,6 +168,7 @@ export function maybeStartTour() {
   }, 700);
 }
 
+// Builds the tour's card and buttons. Runs once, when the app starts.
 export function initTour() {
   tourEl.className = "tour";
   tourEl.hidden = true;

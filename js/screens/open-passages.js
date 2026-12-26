@@ -14,6 +14,8 @@ import { pathIndex } from "./study-paths.js";
 // all open it beside your place instead of replacing it. Small tabs in a row under the header, always in view, step back and forth, and each one
 // remembers the verse you were on. Up to 6 at a time; the ✕ on a tab closes it.
 const MAX_TABS = 6;
+
+// The passages open now, and which one is showing.
 export function passTabs() {
   const t = store.get("passTabs"),
     last = store.get("last");
@@ -29,6 +31,7 @@ export function passTabs() {
   return t;
 }
 
+// The open tab follows along when the reader moves to another chapter.
 export function tabFollows(book, chapter) {
   const t = passTabs(),
     cur = t.list[t.at];
@@ -47,7 +50,9 @@ export function tabVerse(book, chapter, v) {
   store.set("passTabs", t);
 }
 
+// Where a passage is in the tabs, or -1 when it isn't open.
 export const tabFor = (t, book, chapter) => t.list.findIndex((x) => x.book === book && x.chapter === chapter);
+
 // Makes this passage the open tab, adding it beside the others if it isn't there yet.
 export function addTab(book, chapter, verse = 0) {
   const t = passTabs(),
@@ -78,8 +83,10 @@ export function keepOldTab(p) {
     addTab(p.book, p.chapter, p.v);
 }
 
+// Is Bible text on the screen?
 export const readingNow = () =>
   !$("#view-read").hidden && $("#reader").querySelector("[data-number], .v, .verse-num");
+
 // Opens a tab's chapter at the verse it was left on.
 function openTabAt({ book, chapter, v }) {
   showView("read");
@@ -88,6 +95,7 @@ function openTabAt({ book, chapter, v }) {
   return opened;
 }
 
+// Opens a passage in a tab of its own, at a verse if one is given.
 export async function openPassageTab(book, chapter, verse = 0) {
   setRefDrawer(false);
   savePlace();
@@ -114,6 +122,7 @@ export function goPassage(book, chapter, verse = 0) {
   });
 }
 
+// Changes to another open passage, keeping the place in this one.
 async function switchPassageTab(i) {
   savePlace();
   const t = passTabs();
@@ -123,6 +132,7 @@ async function switchPassageTab(i) {
   await openTabAt(t.list[i]);
 }
 
+// Closes a tab. The last one always stays.
 function closePassageTab(i) {
   const t = passTabs();
   if (t.list.length < 2) return;
@@ -143,6 +153,7 @@ function closePassageTab(i) {
   split.render();
 }
 
+// Draws the row of open passages.
 export function renderPassTabs() {
   const el = $("#passTabs");
   if (!el) return;
@@ -165,6 +176,7 @@ function showOpenTab() {
     el.scrollLeft = on.offsetLeft - Math.max(0, (el.clientWidth - on.offsetWidth) / 2);
 }
 
+// Connects the Jump button. Runs once, when the app starts.
 export function initOpenPassages() {
   if ("ResizeObserver" in window) new ResizeObserver(showOpenTab).observe($("#passTabs"));
   $("#jumpBtn")?.addEventListener("click", () => {
