@@ -101,6 +101,9 @@ self.addEventListener("fetch", (e) => {
           const copy = res.clone();
           caches.open(isOpened(url) ? OPENED : VERSION).then((c) => c.put(e.request, copy));
         }
+        // The website had a hiccup (a 500 to 599 answer): the copy saved here is better than nothing.
+        if (res.status >= 500)
+          return caches.match(e.request, { ignoreSearch: true }).then((kept) => kept || res);
         return res;
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true })),

@@ -38,8 +38,14 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 
+// A path added to `down` answers 503, like a website having a bad moment.
 export function serve() {
+  const down = new Set();
   const server = createServer(async (req, res) => {
+    if (down.has(req.url)) {
+      res.writeHead(503).end();
+      return;
+    }
     const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(
       /^(\.\.[/\\])+/,
       "",
@@ -54,7 +60,7 @@ export function serve() {
   });
   return new Promise((ok) =>
     server.listen(0, "127.0.0.1", () =>
-      ok({ url: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() }),
+      ok({ url: `http://127.0.0.1:${server.address().port}/`, down, close: () => server.close() }),
     ),
   );
 }
