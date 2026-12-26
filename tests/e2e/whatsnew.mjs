@@ -13,7 +13,7 @@ try {
       "someone who had the notes on before",
       { setup: { done: true }, newsOff: false, newsSeen: "2026-11-24" },
     ],
-    ["a new person", { setup: {}, tourSeen: false }],
+    ["a new person", { setup: {} }],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) =>
