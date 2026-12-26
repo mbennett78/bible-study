@@ -24,7 +24,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           last: { book: "ROM", chapter: 8 },
         }),
       );
@@ -139,7 +138,6 @@ try {
         apiBibleKey: "k",
         nasbBibleId: "x",
         setup: { done: true },
-        tourSeen: true,
         buddyMet: true,
         style: "animated",
         last: { book: "ROM", chapter: 8 },

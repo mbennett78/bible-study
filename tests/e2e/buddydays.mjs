@@ -26,7 +26,6 @@ const open = async (iso, extra = {}, more = {}) => {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             buddyMet: true,
             show: { buddyvisits: true },
             newsOff: true,

@@ -17,6 +17,7 @@ export default {
         ["gill", "\"it becomes the saints to build up one another\""],
         ["gill", "\"compassion is to be shown\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Jude has said some hard things about false teachers. Then he turns to his \"beloved\" readers with gentle instructions: remember, build, pray, and stay in God's love.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ju/ju_05.htm" }],
     },
     { v: [24, 25], head: "He can keep you from falling",
       text: "Jude ends with praise. God is strong enough to hold us up and to bring us home with joy.",

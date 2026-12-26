@@ -17,7 +17,6 @@ try {
     nasbLabel: "NASB 2020",
     extraBibles: [{ id: "kjv", label: "KJV" }],
     setup: { done: true },
-    tourSeen: true,
     buddyMet: true,
     style: "chapel",
     lookPicked: true,

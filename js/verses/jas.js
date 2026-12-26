@@ -8,6 +8,7 @@ export default {
         ["johnson", "\"Instead of murmuring over trials and temptations, rejoice in them.\""],
         ["moody", "He said that troubles are \"like winds that more firmly root the tree\""],
       ],
+      today: [{ who: "Mark Copeland", say: "James does not say \"if\" trials come but \"when.\" He gives four steps for them: count, know, let and ask.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_03.htm" }],
     },
     { v: [9, 18], head: "God doesn't trick us",
       text: "God never tries to make us do wrong. Those pulls come from inside us. Every good gift comes from Him.",
@@ -35,6 +36,7 @@ export default {
         ["moody", "\"Faith without works is like a man putting all his money into the foundation of his house.\""],
         ["gill", "Abraham's works were \"Not as causes procuring his justification, but as effects declaring it\""],
       ],
+      today: [{ who: "Mark Copeland", say: "James looks at more than one kind of faith. The kind that saves is alive, and it shows itself in what a person does.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_10.htm" }],
     },
   ],
   3: [
@@ -49,6 +51,7 @@ export default {
     { v: [13, 18], head: "Two kinds of smart",
       text: "One kind of wisdom is jealous and pushy. God's kind is gentle, fair and full of kindness.",
       old: [],
+      today: [{ who: "Mark Copeland", say: "There are two kinds of wisdom. We can tell them apart by where they come from, what they are like and what they produce.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_12.htm" }],
     },
   ],
   4: [
@@ -64,6 +67,7 @@ export default {
         ["gill", "\"no man can secure a day, an hour, a moment\""],
         ["moody", "\"The sins of ignorance are most numerous: but the sins of knowledge are most dangerous.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Making plans is good. James asks us to hold them humbly, remembering that God has the last word about tomorrow.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_14.htm" }],
     },
   ],
   5: [
@@ -82,6 +86,7 @@ export default {
         ["gill", "Admitting our wrongs to each other helps \"mutual forgiveness and reconciliation\""],
         ["moody", "\"Flies never settle on a boiling pot.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "People read parts of this passage differently, but the main point is clear. Whatever the day brings, prayer and praise belong in it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_17.htm" }],
     },
   ],
 };

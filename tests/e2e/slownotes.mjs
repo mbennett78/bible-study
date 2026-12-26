@@ -16,7 +16,7 @@ async function open(file, answer) {
   await ctx.route(file, answer);
   await ctx.addInitScript(() => {
     if (localStorage.getItem("bible-study:v1")) return;
-    const saved = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, wordTipSeen: true };
+    const saved = { apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, wordTipSeen: true };
     localStorage.setItem(
       "bible-study:v1",
       JSON.stringify({ ...saved, style: "classic", last: { book: "JER", chapter: 18 } }),
@@ -59,7 +59,10 @@ try {
   page = await open(/js\/verses\/jer\.js/, (r) => (++asked < 2 ? r.abort() : r.continue()));
   await page.waitForSelector(versesButton, { timeout: 15000 });
   await page.click(versesButton);
-  check("a missed file of verse notes is asked for again", (await page.locator(".full-note .sp-sources").count()) === 1);
+  check(
+    "a missed file of verse notes is asked for again",
+    (await page.locator(".full-note .sp-sources").count()) === 1,
+  );
 } catch (e) {
   check("no crash", false, e.message);
 }

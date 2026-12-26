@@ -2,6 +2,7 @@
 // Books & Verses, STEM and Places) so a long game doesn't repeat. Every answer is checked
 // against the verse or the well-known record named in "why". Quotes follow the NASB.
 const t = (topic, id, refs, q, choices, why) => ({ id, refs: Array.isArray(refs) ? refs : [refs], kind: "fact", topic, q, choices, a: 0, why });
+// One short name for each topic, so every question below fits on a line or two.
 const arts = (...a) => t("arts", ...a), hist = (...a) => t("history", ...a), books = (...a) => t("books", ...a);
 const sci = (...a) => t("science", ...a), num = (...a) => t("numbers", ...a), place = (...a) => t("places", ...a);
 

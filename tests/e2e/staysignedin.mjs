@@ -9,7 +9,7 @@ const browser = await chromium.launch();
 const dad = { id: "dad", email: "dad@example.com", password: "olive-tree-7", meta: { own_password: true } };
 const cors = { "access-control-allow-origin": "*" };
 const AUTH = "bible-study:auth";
-const seed = { setup: { done: true }, tourSeen: true, owner: "dad", apiBibleKey: "family" };
+const seed = { setup: { done: true }, owner: "dad", apiBibleKey: "family" };
 // A sign-in last renewed days ago.
 const old = {
   access_token: "tok-dad",

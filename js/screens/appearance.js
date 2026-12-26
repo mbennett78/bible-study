@@ -6,6 +6,8 @@ import { isStill } from "./looks.js";
 import { FEATURES } from "./quick-menu.js";
 
 const CONTRAST_VARS = ["--text", "--muted", "--line", "--verse"];
+
+// Stronger contrast: darker words on a light page, or lighter words on a dark one.
 function applyContrast() {
   const root = document.documentElement;
   CONTRAST_VARS.forEach((v) => root.style.removeProperty(v));
@@ -35,6 +37,8 @@ export const BUTTON_COLORS = [
   ["rust", "Rust", "#9a4f2e"],
   ["brown", "Dark chocolate", "#46342a"],
 ];
+
+// Uses the button color they picked. With none picked, the look's own color stays.
 function applyButtonColor() {
   const root = document.documentElement,
     c = (BUTTON_COLORS.find(([v]) => v && v === store.get("buttonColor")) || [])[2];
@@ -49,38 +53,49 @@ function applyButtonColor() {
 // The look whose colors are on the page right now. The pictures at the top of each page use this,
 // so they can never show one look's picture with another look's colors.
 export const shownLook = () => document.documentElement.dataset.style || "sage";
+
+// Puts every appearance choice on the page. Runs when the app opens and after any change.
+//   1. Light or dark, word size, page width and button size.
+//   2. Hide the parts they turned off.
+//   3. The look, and whether its pictures move.
+//   4. The season's painting, for the look that changes through the year.
+//   5. The phone's status bar, contrast and button color, which depend on the look.
 export function applyAppearance() {
+  const root = document.documentElement;
   const theme = store.get("theme");
-  if (theme === "auto") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
-  document.documentElement.style.setProperty("--reading-size", `${store.get("textSize")}px`);
-  document.documentElement.dataset.pageWidth = ["narrow", "wide"].includes(store.get("pageWidth"))
-    ? store.get("pageWidth")
-    : "medium";
-  document.documentElement.style.fontSize = store.get("uiScale") > 100 ? `${store.get("uiScale")}%` : "";
-  document.documentElement.dataset.graphics = store.get("graphics") || "full";
+  if (theme === "auto") delete root.dataset.theme;
+  else root.dataset.theme = theme;
+  root.style.setProperty("--reading-size", `${store.get("textSize")}px`);
+  const width = store.get("pageWidth");
+  root.dataset.pageWidth = ["narrow", "wide"].includes(width) ? width : "medium";
+  root.style.fontSize = store.get("uiScale") > 100 ? `${store.get("uiScale")}%` : "";
+  root.dataset.graphics = store.get("graphics") || "full";
+
   const shown = store.get("show") || {};
   for (const f of FEATURES) document.body.classList.toggle(`hide-${f.id}`, shown[f.id] === false);
+
   const style = store.get("style");
-  if (style === "sage") delete document.documentElement.dataset.style;
-  else document.documentElement.dataset.style = style;
-  if (isStill(style)) document.documentElement.dataset.still = "1";
-  else delete document.documentElement.dataset.still;
+  if (style === "sage") delete root.dataset.style;
+  else root.dataset.style = style;
+  if (isStill(style)) root.dataset.still = "1";
+  else delete root.dataset.still;
+
   // Seasonal changes: the painting (and the header color) follow the time of year.
   if (style === "seasons") {
-    document.documentElement.dataset.season = seasonOf();
-    document.documentElement.style.setProperty("--season-img", `url(${seasonSrc()})`);
+    root.dataset.season = seasonOf();
+    root.style.setProperty("--season-img", `url(${seasonSrc()})`);
   } else {
-    delete document.documentElement.dataset.season;
-    document.documentElement.style.removeProperty("--season-img");
+    delete root.dataset.season;
+    root.style.removeProperty("--season-img");
   }
+
   // Match the phone's status bar and Safari's edges to this look's page color.
-  const page = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
+  const page = getComputedStyle(root).getPropertyValue("--page").trim();
   if (page)
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       m.content = page;
     });
   applyContrast();
   applyButtonColor();
-  if (typeof updateMascot === "function") updateMascot();
+  updateMascot();
 }

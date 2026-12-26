@@ -26,6 +26,7 @@ export default {
         ["mcgacts", "Their prayer \"is a model of its kind.\""],
         ["gill", "Asking God first is \"a method to be taken in all cases.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "The believers looked at what God had already said, and then they prayed about the choice they still had to make. He sees a pattern there for our own decisions.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   2: [
@@ -41,6 +42,7 @@ export default {
         ["moody", "\"The story of grace was told in the language of every nation under heaven.\""],
         ["gill", "\"They were like vessels filled to the brim.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "The feast had brought devout people to Jerusalem from many countries. It is hard to imagine better soil for planting the good news.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [14, 21], head: "This is what Joel said",
       text: "Peter, who had been scared of a servant girl, stands up in front of thousands. He tells them that God had promised to pour out His Spirit on all kinds of people, young and old.",
@@ -153,6 +155,7 @@ export default {
         ["johnson", "\"The apostles regard prayer of equal importance with preaching.\""],
         ["gill", "God was \"making all things to work together for good.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "All seven men have Greek names. The church answered the complaint of its Greek-speaking widows with wisdom and love.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [8, 15], head: "A face like an angel's",
       text: "Stephen is full of kindness and power. People who can't win the argument tell lies about him instead. He stands there with a shining face.",
@@ -166,6 +169,7 @@ export default {
     { v: [1, 16], head: "God was there all along",
       text: "Stephen answers by telling Israel's story. God met Abraham far away from any temple, and He looked after Joseph in Egypt.",
       old: [],
+      today: [{ who: "Don DeWelt", say: "Stephen told his listeners their own history, which they were proud of. One thread runs through it: the helpers God sent were often turned away.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [17, 43], head: "The one they turned down",
       text: "The people had pushed Moses away, and he was the very one God had sent to save them. Stephen wants them to see that it has happened again.",
@@ -208,6 +212,7 @@ export default {
         ["mcgacts", "It was \"the most natural and appropriate question that Philip could ask.\""],
         ["moody", "It is \"the story of a man who was wrong and knew it; who was set right.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Philip started right where the man was reading, in Isaiah, and told him about Jesus. The Lamb who suffered for others is at the heart of the good news.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   9: [
@@ -232,6 +237,7 @@ export default {
         ["moody", "Paul saw visions \"for his conversion,\" \"for his work\" and \"for his strengthening.\""],
         ["gill", "Barnabas may have told them \"the whole account of Saul's conversion.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Luke doesn't tell us how long Saul stayed in Damascus. What he does tell us is that Saul began right away to do the work Jesus had given him.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [32, 43], head: "Tabitha, arise",
       text: "Tabitha had made clothes for widows. They stand around her crying and show Peter what she had sewn. He prays, and God gives her back to them.",
@@ -289,6 +295,7 @@ export default {
         ["mcgacts", "\"An act of kindness often makes as deep an impression on the heart of the benefactor.\""],
         ["moody", "They were called Christians \"not in derision, but by God's providence.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "This next big step was not taken by the apostles. It came through believers from Cyprus and Cyrene who had been scattered by the trouble after Stephen's death.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [27, 30], head: "Everyone gave what they could",
       text: "Hard times are coming to Judea, so the new church sends help to people it has never met.",
@@ -407,6 +414,7 @@ export default {
         ["johnson", "\"Neither would yield, so they determined to work separately.\""],
         ["gill", "Mark was \"a relation\" of Barnabas."],
       ],
+      today: [{ who: "Don DeWelt", say: "Paul and Barnabas were good friends, and they still had a painful quarrel. Luke tells it honestly. They were only human, as they had once told the people of Lystra.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   16: [
@@ -424,6 +432,7 @@ export default {
         ["moody", "\"First the heart, then the home.\""],
         ["johnson", "\"She was probably a convert to Judaism.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Lydia was far from her home city, and she had not left her worship behind. He sees that devotion as part of the reason she was ready to listen.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [16, 24], head: "Set free, and locked up",
       text: "A slave girl is freed from a spirit, and her owners are angry about the money they will lose. Paul and Silas are beaten and put in chains.",
@@ -470,6 +479,7 @@ export default {
         ["gill", "God is the \"Creator, and kind Benefactor.\""],
         ["moody", "\"Some mocked,\" \"some procrastinated,\" but \"some believed.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Some people say that Paul failed in Athens. He disagrees, and points out that the church there later became a strong one.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   18: [
@@ -497,6 +507,7 @@ export default {
         ["johnson", "\"He had the gospel in part.\""],
         ["gill", "He was \"using great freedom of speech.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Apollos taught with a glowing heart, but there were things he hadn't heard yet. What he knew went only as far as John the Baptist's teaching.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   19: [
@@ -520,6 +531,7 @@ export default {
         ["moody", "It was his \"silver shrines, not her temple,\" that Demetrius loved."],
         ["mcgacts", "Paul \"could not endure to remain inactive at such a crisis.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Demetrius spoke first about losing money, and only after that about honoring the goddess. The order tells us what worried him most.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   20: [
@@ -539,6 +551,7 @@ export default {
       old: [
         ["mcgacts", "\"The ship and the footman arrived together.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Paul was in a hurry to reach Jerusalem by Pentecost. Even so, he sent for the elders from Ephesus, about thirty miles away, so that he could see them once more.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [25, 38], head: "They cried and hugged him",
       text: "He asks them to take care of God's flock, and he gives them some words of Jesus that aren't in the Gospels: \"It is more blessed to give than to receive.\" Then they kneel down and pray together.",
@@ -667,6 +680,7 @@ export default {
       old: [
         ["mcgacts", "He spoke \"with an air of astonishment.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Paul told the king that he was on trial for the same hope his people had prayed about night and day. He was speaking of the promised Messiah.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [12, 23], head: "From darkness to light",
       text: "He tells about the light on the road and what Jesus asked him to do. God opens eyes and forgives, and He gives us a place in His family.",
@@ -719,6 +733,7 @@ export default {
       old: [
         ["gill", "They came \"when the Christians at Rome heard that the apostle and his friends were landed.\""],
       ],
+      today: [{ who: "Don DeWelt", say: "Paul had longed to see Rome. Now he had arrived, though he surely never pictured coming as a prisoner.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [17, 29], head: "He talked from morning till evening",
       text: "Paul invites the Jewish leaders in Rome to his rooms, and he shows them Jesus in the Scriptures. Some believe and some don't. Verse 29 isn't in the oldest copies.",

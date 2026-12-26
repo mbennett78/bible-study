@@ -14,6 +14,7 @@ export default {
         ["spurgeon", "\"Angels are the unseen attendants of the saints of God\""],
         ["johnson", "\"To none of them did he ever use such language as follows.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The name \"Son\" sets Jesus apart. The writer quotes the Old Testament to show that no angel was ever called this.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_03.htm" }],
     },
   ],
   2: [
@@ -23,6 +24,7 @@ export default {
         ["moody", "\"How can you keep a leaky vessel full? Keep it under a flowing fountain.\""],
         ["johnson", "\"Not a temporal, but an eternal salvation, the salvation of the gospel.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The picture is of a boat drifting with a slow current. Losing our way is often gradual, so the writer urges us to pay close attention.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_04.htm" }],
     },
     { v: [5, 13], head: "One of us",
       text: "Jesus became lower than the angels for a little while. He became human, and He isn't ashamed to call us His brothers and sisters.",
@@ -50,6 +52,7 @@ export default {
         ["johnson", "\"So today, and ever, God wishes us to hear him, today, not tomorrow.\""],
         ["gill", "Christians should \"comfort one another\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The writer uses Psalm 95 to look back at Israel in the wilderness. Their story became a warning not to let the heart grow hard.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_07.htm" }],
     },
     { v: [16, 19], head: "Why they missed out",
       text: "The people who left Egypt didn't reach the good land, because they would not believe God.",
@@ -66,6 +69,7 @@ export default {
     { v: [12, 13], head: "A word that sees inside",
       text: "God's word is alive. It reaches the thoughts we hide, and nothing is a secret from Him.",
       old: [],
+      today: [{ who: "Mark Copeland", say: "God's word is alive because God is alive. It reaches past the surface to what we really think and intend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_09.htm" }],
     },
     { v: [14, 16], head: "Come close",
       text: "Jesus was tempted in every way that we are, and He never sinned. So we can come to God boldly and ask for help.",
@@ -118,6 +122,7 @@ export default {
       old: [
         ["moody", "\"Patience quietly awaits it\""],
       ],
+      today: [{ who: "Mark Copeland", say: "After a stern warning comes comfort. God forgets our sins, but He does not forget the love we show by helping His people.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_14.htm" }],
     },
     { v: [13, 20], head: "An anchor for the soul",
       text: "God made a promise to Abraham and kept it. His promise holds us steady, the way an anchor holds a ship.",
@@ -133,6 +138,7 @@ export default {
       old: [
         ["johnson", "\"There have been many speculations concerning his personality, but no man can lift the veil.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Melchizedek's name means \"king of righteousness,\" and his title means \"king of peace.\" The writer slows down here so that we can see how great he was.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_15.htm" }],
     },
     { v: [11, 22], head: "A new kind of priest",
       text: "Priests in Israel came from the family of Levi. Jesus came from Judah, so He is a different kind of priest. He holds the job because His life can never end.",
@@ -160,6 +166,7 @@ export default {
       old: [
         ["gill", "God's \"mercy is the spring and original of pardon\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The new covenant was not an afterthought. God had promised it long before, through Jeremiah, and it rests on better promises.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_19.htm" }],
     },
   ],
   9: [
@@ -179,6 +186,7 @@ export default {
         ["moody", "He counted \"Three appearances of Jesus\" here."],
         ["gill", "\"Christ was offered but once\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The tent on earth was a copy. Christ went into heaven itself, into God's own presence, on our behalf.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_21.htm" }],
     },
   ],
   10: [
@@ -187,6 +195,7 @@ export default {
       old: [
         ["johnson", "\"It did not contain the good things, but only the shadow of them.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The sacrifices reminded people of sin year after year, but they could not take it away. They were a shadow pointing to what Jesus would do.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_22.htm" }],
     },
     { v: [11, 18], head: "He sat down",
       text: "The priests stood up every day, because their work was never done. Jesus gave one offering and then sat down, because it was finished.",
@@ -218,6 +227,7 @@ export default {
         ["johnson", "\"Faith is the foundation on which all our hopes for the future are built.\""],
         ["moody", "Faith is \"the golden link binding us to every promise of God\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Faith is confidence and conviction. It means being sure of things we hope for and cannot see yet.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_25.htm" }],
     },
     { v: [4, 7], head: "Abel, Enoch and Noah",
       text: "These three trusted God when the people around them did not.",
@@ -247,6 +257,7 @@ export default {
       old: [
         ["johnson", "\"Run the Christian race with steadfast perseverance.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "The \"witnesses\" may not be spectators watching us. They are the people of chapter 11, whose lives bear witness that trusting God is worth it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_28.htm" }],
     },
     { v: [4, 11], head: "A Father who trains us",
       text: "Good parents teach their children, even when it isn't fun. God uses hard times to help us grow.",
@@ -273,6 +284,7 @@ export default {
         ["spurgeon", "He said this promise is for everyone: \"When He opens a well for one, it is that all may drink.\""],
         ["johnson", "\"With such an assurance we may well be content with what we have.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Contentment means being satisfied with what we have. It is the cure for always wanting more, and it rests on God's promise to stay with us.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_34.htm" }],
     },
     { v: [7, 16], head: "Jesus never changes",
       text: "Leaders come and go, but Jesus is always the same. Praise Him, do good, and share.",

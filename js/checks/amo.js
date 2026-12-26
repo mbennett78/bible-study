@@ -13,7 +13,7 @@ export default {
   2: [
     ["What did Moab do that was wrong?", "Burned the bones of Edom's king", "Broke a promise to Egypt", "Built a tower", "Stole a crown", "1"],
     ["What did Judah reject?", "The law of the LORD", "Edom's gold", "Rain", "The king's bread", "4"],
-    ["For what did Israel sell the needy?", "A pair of sandals", "A crown", "A horse", "A loaf", "6"],
+    ["For what did Israel sell the needy?", "A pair of sandals", "A loaf of bread", "A king's crown", "A horse", "6"],
     ["What did the people tell the prophets?", "Do not prophesy", "Speak louder", "Sing for us", "Come home", "12"],
     ["What did the people make the Nazirites do?", "Drink wine", "Cut wood", "Fight", "Leave", "12"],
     ["Who would not be able to escape?", "The swift", "The birds", "The kings of Egypt", "The angels", "14"],
@@ -24,8 +24,8 @@ export default {
     ["What must two people do before they walk together?", "Agree", "Race", "Eat", "Sing", "3"],
     ["When does a lion roar in the forest?", "When it has prey", "When it sleeps", "When it rains", "Never", "4"],
     ["To whom does the Lord show His plans?", "His servants the prophets", "The lions", "The kings of Tyre", "No one", "7"],
-    ["What does a shepherd save from the lion's mouth?", "Two legs or a piece of an ear", "The whole sheep", "Nothing at all", "The wool only", "12"],
-    ["What houses would God strike?", "Winter and summer houses", "Tents", "Bird houses", "Boats", "15"],
+    ["What does a shepherd save from the lion's mouth?", "Two legs or a piece of an ear", "The whole sheep, safe and well", "Nothing at all", "The wool only", "12"],
+    ["What houses would God strike?", "Winter and summer houses", "Boat and fishing houses", "Tents of the shepherds", "Horse and cattle houses", "15"],
     ["Which line best sums up Amos 3?", "A lion roars: God warns through His prophets", "Seek God and live: let justice roll like a river", "Locusts, fire and a plumb line, and Amos told to leave", "Israel had many warnings but did not return", "1-15"],
   ],
   4: [
@@ -66,9 +66,9 @@ export default {
     ["Which line best sums up Amos 7?", "Locusts, fire and a plumb line, and Amos told to leave", "Seek God and live: let justice roll like a river", "A warning to the rich and comfortable", "Judgment on Israel's neighbors, starting with Damascus", "1-17"],
   ],
   8: [
-    ["What did God show Amos?", "A basket of summer fruit", "A broken jar", "A white horse", "A golden calf", "1"],
+    ["What did God show Amos?", "A basket of summer fruit", "A jar broken in pieces", "A white horse", "A golden calf", "1"],
     ["Whom were the merchants hurting?", "The needy", "The priests", "The king", "The Egyptians", "4"],
-    ["When did the merchants want to sell grain?", "As soon as the Sabbath was over", "In winter", "Never", "At harvest only", "5"],
+    ["When did the merchants want to sell grain?", "As soon as the Sabbath was over", "As soon as the snow had melted", "At the time of the king's feast", "At harvest only", "5"],
     ["How did the merchants cheat?", "With false scales", "With false coins from Tyre", "By hiding the road", "By singing", "5"],
     ["What would the feasts be turned into?", "Mourning", "Games", "Markets", "Weddings", "10"],
     ["What kind of famine would God send?", "A famine of hearing His words", "A famine of bread", "A famine of water", "A famine of gold", "11"],

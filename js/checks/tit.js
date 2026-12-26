@@ -16,7 +16,7 @@ export default {
     ["What were the young men urged to be?", "Self-controlled", "Rich", "Loud", "Strong in battle", "6"],
     ["Of what was Titus to be an example?", "Good deeds", "Great speeches", "Fast running", "Fine clothes", "7"],
     ["What has appeared, bringing salvation?", "The grace of God", "A new star", "A Roman king", "A great army", "11"],
-    ["What are we waiting for?", "The blessed hope, the appearing of Christ", "A better house", "A new letter", "The harvest", "13"],
+    ["What are we waiting for?", "The blessed hope, the appearing of Christ", "A better house in the city of Rome", "The harvest, when the wheat is ripe", "A new letter", "13"],
     ["Which line best sums up Titus 2?", "What to teach older and younger people", "Titus is to appoint elders in Crete", "Do not stop meeting together, and hold on", "Melchizedek, the priest who was also a king", "1-15"],
   ],
   3: [
