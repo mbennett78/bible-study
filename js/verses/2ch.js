@@ -154,7 +154,7 @@ export default {
       old: [
         ["gill", "God is glad \"to protect and defend them who are sincere and upright in heart\""],
       ],
-      today: [{ who: "Robert E. Black", say: "When Asa was sick he went only to doctors and forgot to pray.", url: "https://www.abiblecommentary.com/kingjehoshaphat.pdf" }],
+      today: [{ who: "David Jeremiah", say: "God is looking over the whole world for people to strengthen, those whose hearts belong to Him.", url: "https://www.davidjeremiah.org/magazine/article/our-energy-supply-385" }, { who: "Robert E. Black", say: "When Asa was sick he went only to doctors and forgot to pray.", url: "https://www.abiblecommentary.com/kingjehoshaphat.pdf" }],
     },
   ],
   17: [

@@ -68,6 +68,7 @@ export default {
       old: [
         ["moody", "\"Even in his infancy Christ suffered for us.\""],
       ],
+      today: [{ who: "Tim Barnett", say: "Luke doesn't mention the trip to Egypt, but leaving something out isn't the same as denying it. He shows how the two accounts can fit together.", url: "https://www.str.org/w/how-can-we-reconcile-differences-between-the-accounts-of-jesus-birth-" }],
     },
     { v: [16, 18], head: "Rachel weeping",
       text: "Herod orders the little boys of Bethlehem killed. It was a small town, but every one of them was somebody's child. Matthew doesn't explain the grief away. He lets the mothers weep, in the words of Jeremiah 31:15, a chapter that goes on to promise hope.",
@@ -130,7 +131,7 @@ export default {
         ["spurgeon", "\"A holy character does not avert temptation--Jesus was tempted.\""],
         ["fourfold", "Jesus \"used the written Word as the lamp for his feet.\""],
       ],
-      today: [{ who: "Harold Fowler", say: "Jesus met each test with Scripture that He had learned and thought about. He used a help that is open to anyone.", url: "https://archive.org/details/GospelOfMatthewV1" }],
+      today: [{ who: "David Jeremiah", say: "Jesus was truly tempted, and He didn't give in. Because He has been there, He can help people who are tempted.", url: "https://www.davidjeremiah.org/magazine/article/no-stone-unturned-388" }, { who: "Harold Fowler", say: "Jesus met each test with Scripture that He had learned and thought about. He used a help that is open to anyone.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
     { v: [5, 7], head: "When Scripture is twisted",
       text: "This time the devil quotes the Bible himself, from Psalm 91, to talk Jesus into a dangerous stunt. Jesus answers with another verse, Deuteronomy 6:16. Trusting God is not the same as daring Him.",
@@ -268,13 +269,14 @@ export default {
       old: [
         ["moody", "\"Oh, for the simplicity of Christ in all our instructions.\""],
       ],
+      today: [{ who: "John MacArthur", say: "MacArthur points out that God feeds the birds without any worry on their part. Worry can't add to anyone's life, either.", url: "https://www.gty.org/sermons/80-193/jesus-worry-and-you" }],
     },
     { v: [31, 34], head: "One day at a time",
       text: "Your Father already knows what you need. Put His kingdom first and leave tomorrow with Him. This isn't a scolding for people who feel anxious. It is a kind Father saying, \"I've got you.\"",
       old: [
         ["fourfold", "\"It must be kept ever first in our thoughts after it is found.\""],
       ],
-      today: [{ who: "Harold Fowler", say: "Jesus doesn't only say that God knows. He says \"your Father\" knows, someone who understands our needs and cares about them.", url: "https://archive.org/details/GospelOfMatthewV1" }],
+      today: [{ who: "John MacArthur", say: "MacArthur says that worrying ahead of time only doubles today's load.", url: "https://www.gty.org/sermons/80-193/jesus-worry-and-you" }, { who: "Harold Fowler", say: "Jesus doesn't only say that God knows. He says \"your Father\" knows, someone who understands our needs and cares about them.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
   ],
   7: [
@@ -621,7 +623,7 @@ export default {
         ["spurgeon", "\"Short prayers are long enough.\""],
         ["moody", "\"Peter had enough faith to keep him from drowning, but not from doubting.\""],
       ],
-      today: [{ who: "Harold Fowler", say: "Peter was bold, but he waited for Jesus to say \"Come\" before he stepped out. Faith listens first.", url: "https://archive.org/details/GospelOfMatthewV3" }],
+      today: [{ who: "Max Lucado", say: "Peter did the impossible while he looked at Jesus. He sank when he looked at the storm.", url: "https://maxlucado.com/listen/where-to-stare-in-the-storm/" }, { who: "Harold Fowler", say: "Peter was bold, but he waited for Jesus to say \"Come\" before he stepped out. Faith listens first.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [34, 36], head: "Even the edge of His cloak",
       text: "Word gets around quickly. People bring their sick and ask only to touch the fringe of His cloak, and all who do are made well.",

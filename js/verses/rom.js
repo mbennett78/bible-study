@@ -416,7 +416,9 @@ export default {
         ["spurgeon", "\"Believing in Jesus, thou art actually and effectually cleared from guilt.\""],
         ["johnson", "\"This blessed condition depends on a vital union with Christ.\" Being in Him, we must also walk in Him."],
         ["ironside", "It rests on being in Christ, not on how well we walk. \"It is not how I feel but it is what God says.\""],
-      ] },
+      ],
+      today: [{ who: "Alistair Begg", say: "Feeling sure doesn't come from weighing our good deeds against our bad ones. It comes from looking at Jesus instead of ourselves.", url: "https://www.truthforlife.org/devotionals/alistair-begg/9/4/2025/" }],
+    },
     { v: [2, 2], head: "Two laws, one set free", text: "\"Law\" here means a ruling power, something that governs a life. Sin and death once held that power. The Spirit, who gives life, has broken it. Paul speaks of being set free as something already done.",
       old: [
         ["johnson", "\"The law of the Spirit of life\" is the gospel, given to us through the Holy Spirit."],
@@ -505,7 +507,9 @@ export default {
         ["johnson", "Christians today have \"little conception of the sufferings of the ancient saints.\" Yet Paul counted them as nothing beside the glory."],
         ["ironside", "All we can suffer here \"is as nothing compared to the glory soon to be manifested.\""],
         ["jfb", "\"True, we must suffer with Christ, if we would partake of His glory; but what of that?\""],
-      ] },
+      ],
+      today: [{ who: "David Jeremiah", say: "What we suffer now is real, but what is coming is worth far more.", url: "https://www.davidjeremiah.org/magazine/article/the-hope-we-find-in-bible-prophecy-263" }],
+    },
     { v: [19, 21], head: "All creation is waiting", text: "Paul pictures the world standing on tiptoe, watching for God's children to be shown for who they are. Creation did not choose its brokenness. This looks back to Genesis 3:17-19, where the ground was cursed because of Adam. But it was done \"in hope\": creation will be set free too.",
       old: [
         ["johnson", "\"A hope was left to creation in its fallen estate.\""],
@@ -582,7 +586,7 @@ export default {
         ["johnson", "No one can accuse us, \"since God himself has justified them.\" We are back at verse 1."],
         ["mcgarvey", "With such a Judge and such an advocate, \"Christians shall be safe during the hearing.\""],
       ],
-      today: [
+      today: [{ who: "Max Lucado", say: "Jesus went as low as a grave, and then He rose. Now He stands up for His people.", url: "https://maxlucado.com/listen/christ-stands-up-for-us/" }, 
         { who: "David Guzik", say: "When the highest Judge says we are not guilty, no other charge can stand. And Jesus Himself speaks up for us.", url: "https://enduringword.com/bible-commentary/romans-8" },
       ] },
     { v: [35, 36], head: "Seven hard things", text: "Paul lists seven troubles, and he had met most of them himself. Hardship is not proof that God has stopped loving us. He quotes Psalm 44:22, a prayer of faithful people who suffered because they belonged to God.",
@@ -824,7 +828,9 @@ export default {
       old: [
         ["ironside", "Augustine saw that \"the power for victory was not in himself.\""],
         ["johnson", "\"To awake from carelessness and indifference.\""],
-      ] },
+      ],
+      today: [{ who: "Alistair Begg", say: "It's hard to stay awake alone. Good friends in the faith help us stay alert and ready for Christ to come.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/6/2026/" }],
+    },
   ],
   14: [
     { v: [1, 4], head: "Welcome each other", text: "Some believers in Rome ate only vegetables, perhaps because market meat might have been offered to idols or was not prepared the way the Law said. Others ate anything. They were starting to look down on each other. Paul does not make one side give in. He says God has welcomed them both.",
@@ -864,7 +870,7 @@ export default {
         ["mcgarvey", "\"Beautiful picture!\" The whole church is like \"a harmonious choir.\""],
         ["gill", "The Old Testament was written \"to instruct in the knowledge of Christ.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The strong are called to carry the weak, not to please themselves. Christ is the pattern, because He welcomed both Jews and Gentiles.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_15.htm" }],
+      today: [{ who: "David Jeremiah", say: "The Scriptures were written to give us hope and comfort, and that includes the parts about the future.", url: "https://www.davidjeremiah.org/magazine/article/the-hope-we-find-in-bible-prophecy-263" }, { who: "Mark Copeland", say: "The strong are called to carry the weak, not to please themselves. Christ is the pattern, because He welcomed both Jews and Gentiles.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_15.htm" }],
     },
     { v: [7, 13], head: "As Christ welcomed you", text: "This is what the whole letter has been moving toward: Jews and Gentiles praising God side by side. Paul shows it in every part of the Hebrew Bible, the Law, the Prophets and the Psalms. Then he prays one of the loveliest blessings in the Bible, asking the God of hope to fill them with joy and peace.",
       old: [

@@ -101,6 +101,7 @@ export default {
         ["gill", "It was \"set apart for joy and gladness\""],
         ["wesley", "\"they expounded the mind and will of God in what they read\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Joy in the Lord is like fuel. It gives us strength to keep going.", url: "https://www.davidjeremiah.org/magazine/article/our-energy-supply-385" }],
     },
     { v: [13, 18], head: "Little shelters",
       text: "They read about a feast that they had forgotten. They build shelters out of branches and live in them for a week.",

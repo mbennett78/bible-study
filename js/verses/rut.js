@@ -39,6 +39,7 @@ export default {
       old: [
         ["gill", "\"nor is God unrighteous to forget the work and labour of love\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Ruth didn't think that anyone owed her kindness, so she was thankful for it. God's kindness to us is a gift too.", url: "https://www.truthforlife.org/devotionals/alistair-begg/5/18/2024/" }],
     },
     { v: [17, 23], head: "Good news for Naomi",
       text: "Ruth brings home a lot of food. Naomi starts to hope again, because Boaz is a close relative who can help them.",

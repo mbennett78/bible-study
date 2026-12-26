@@ -221,7 +221,7 @@ export default {
         ["gill", "This work is \"in defence of the truths and liberty of the Gospel.\""],
         ["mcgarvey", "The picture is of an army that has pulled down \"one hundred and twenty fortresses.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul was gentle in person, and some took that for weakness. His strength was a different kind, one that wins people over to Christ.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2co/2co_10.htm" }],
+      today: [{ who: "Max Lucado", say: "We can choose which thoughts to keep. Filling our minds with God's love changes how we treat other people.", url: "https://maxlucado.com/listen/you-are-not-a-victim-of-your-thoughts/" }, { who: "Mark Copeland", say: "Paul was gentle in person, and some took that for weakness. His strength was a different kind, one that wins people over to Christ.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2co/2co_10.htm" }],
     },
     { v: [7, 18], head: "Don't compare",
       text: "People were measuring themselves against each other, and Paul says that it isn't wise. If we want to boast, let's boast about the Lord. Background tells what people thought Paul looked like.",

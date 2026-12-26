@@ -48,6 +48,7 @@ export default {
       old: [
         ["moody", "\"Man lost life by believing the devil, and regains it by believing the Son of God.\""],
       ],
+      today: [{ who: "Tim Barnett", say: "Barnett thinks \"knowing good and evil\" means wisdom. The choice was whether to trust God for it or to reach for it on their own terms.", url: "https://www.str.org/w/how-could-adam-and-eve-sin-if-they-didn-t-know-good-and-evil-" }],
     },
     { v: [8, 13], head: "Where are you?",
       text: "God comes looking for them. Adam blames Eve, and Eve blames the snake.",
@@ -100,7 +101,7 @@ export default {
       old: [
         ["moody", "\"Walking with God is a condition of life consistently lived through years\""],
       ],
-      today: [{ who: "Bob Utley", say: "Utley explains that walking with God is a picture of close friendship, almost like living with Him.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
+      today: [{ who: "Alistair Begg", say: "Enoch turned to God, and then he kept walking with Him all his life. Walking with God now gets us ready to be with Him forever.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/7/2026/" }, { who: "Bob Utley", say: "Utley explains that walking with God is a picture of close friendship, almost like living with Him.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [25, 32], head: "Noah is born",
       text: "Noah's father hopes that this baby will bring people some rest from hard work.",
@@ -205,7 +206,7 @@ export default {
         ["gill", "\"he immediately prepared and got all things ready for his journey\""],
         ["moody", "\"Abram was the minister of God to all around him.\""],
       ],
-      today: [{ who: "C. C. Crawford", say: "God promised Abraham the land, but the only part he ever owned was a place to bury his family.", url: "https://www.abiblecommentary.com/thestoryofabrahampilgrimageoffaith.pdf" }],
+      today: [{ who: "Max Lucado", say: "God kept this promise through Abraham's family, the prophets and the psalms, and most of all through Jesus.", url: "https://maxlucado.com/listen/the-seed-promise/" }, { who: "C. C. Crawford", say: "God promised Abraham the land, but the only part he ever owned was a place to bury his family.", url: "https://www.abiblecommentary.com/thestoryofabrahampilgrimageoffaith.pdf" }],
     },
     { v: [10, 20], head: "Abram gets scared",
       text: "In Egypt Abram says that Sarai is his sister, because he's afraid. It causes trouble, and God protects Sarai.",
@@ -470,7 +471,7 @@ export default {
         ["gill", "\"he did not think or expect to meet with God in such a place\""],
         ["moody", "\"None of the angels on the ladder stood still.\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik says Jacob was right to sense that the Lord was there.", url: "https://enduringword.com/bible-commentary/genesis-28/" }],
+      today: [{ who: "Max Lucado", say: "Jacob had plenty of faults, and God used him anyway. Grace followed him into the desert and never gave up on him.", url: "https://maxlucado.com/listen/grace-came-after-jacob/" }, { who: "David Guzik", say: "Guzik says Jacob was right to sense that the Lord was there.", url: "https://enduringword.com/bible-commentary/genesis-28/" }],
     },
   ],
   29: [
@@ -536,6 +537,7 @@ export default {
       old: [
         ["moody", "\"On this side of eternity we shall never be perfect.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Jacob left with a limp and a blessing. God doesn't give up on people who limp.", url: "https://maxlucado.com/listen/a-story-for-limpers/" }],
     },
   ],
   33: [
@@ -670,6 +672,7 @@ export default {
       old: [
         ["moody", "\"it was a great dream, and God took time to work it out\""],
       ],
+      today: [{ who: "Voddie Baucham", say: "Baucham notices that Joseph gave his sons Hebrew names. Even with all that power, he didn't see Egypt as his reward.", url: "https://www.ligonier.org/posts/2011-fall-conference-session-4-voddie-baucham" }],
     },
   ],
   42: [
@@ -809,11 +812,12 @@ export default {
         ["mcgserm", "\"wait a little longer, and you will look up and say it was God\""],
         ["gill", "God \"designed good should come by it\""],
       ],
+      today: [{ who: "Max Lucado", say: "Lucado pictures God as a weaver, who can work even painful events into something good.", url: "https://maxlucado.com/listen/the-master-weaver/" }],
     },
     { v: [22, 26], head: "A promise to remember",
       text: "Joseph is sure that God will take the family home one day, and he asks them to carry his bones with them. They do, in Exodus 13.",
       old: [],
-      today: [{ who: "David Guzik", say: "Guzik says Joseph had brought the family to Egypt, but he knew from God's promise that it wouldn't be their home for good.", url: "https://enduringword.com/bible-commentary/genesis-50/" }],
+      today: [{ who: "Voddie Baucham", say: "Baucham follows Hebrews 11:22 here. What Joseph said about his bones shows faith that God would bring the family out of Egypt.", url: "https://monergism.com/thethreshold/sdg/lordstory.html" }, { who: "David Guzik", say: "Guzik says Joseph had brought the family to Egypt, but he knew from God's promise that it wouldn't be their home for good.", url: "https://enduringword.com/bible-commentary/genesis-50/" }],
     },
   ],
 };
