@@ -93,7 +93,6 @@ export function renderJournal() {
   inner.append(old);
 }
 
-/* ---------- Daily life journal ---------- */
 export const todayKey = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -366,30 +365,22 @@ export function renderJournalList(justSaved = null) {
         ],
         e,
       })),
-    ...store
-      .allDiary()
-      .map((d) => ({
-        type: "diary",
-        at: d.updated,
-        kinds: [
-          "day",
-          ...(d.prayer?.trim() ? ["prayer"] : []),
-          ...(d.gratitude?.trim() ? ["gratitude"] : []),
-        ],
-        d,
-      })),
-    ...store
-      .allJournal()
-      .map((j) => ({
-        type: "chapter",
-        at: j.updated,
-        kinds: [
-          "bible",
-          ...(j.prayer?.trim() ? ["prayer"] : []),
-          ...(j.gratitude?.trim() ? ["gratitude"] : []),
-        ],
-        j,
-      })),
+    ...store.allDiary().map((d) => ({
+      type: "diary",
+      at: d.updated,
+      kinds: ["day", ...(d.prayer?.trim() ? ["prayer"] : []), ...(d.gratitude?.trim() ? ["gratitude"] : [])],
+      d,
+    })),
+    ...store.allJournal().map((j) => ({
+      type: "chapter",
+      at: j.updated,
+      kinds: [
+        "bible",
+        ...(j.prayer?.trim() ? ["prayer"] : []),
+        ...(j.gratitude?.trim() ? ["gratitude"] : []),
+      ],
+      j,
+    })),
   ];
   // Prayer, Gratitude and Bible thoughts are offered only to someone who has written some.
   const written = new Set(everything.flatMap((it) => it.kinds));

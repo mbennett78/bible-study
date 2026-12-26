@@ -76,7 +76,6 @@ export function markNav(name) {
 // On iPad and other wide screens the menu is a rail down the left side instead of a bar.
 const railMedia = matchMedia("(min-width: 700px) and (min-height: 500px)");
 export const railMode = () => railMedia.matches;
-/* ---------- Full screen while reading on a phone ---------- */
 // Scrolling down through the Bible text slides the top and bottom menus away; scrolling up a
 // little, or tapping the small Menu tab, brings them back. iPads keep their side menu.
 let lastY = 0,
@@ -145,7 +144,6 @@ export const setLastY = (value) => {
   lastY = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initNavigation() {
   document
     .querySelectorAll(".tabbar button[data-view]")

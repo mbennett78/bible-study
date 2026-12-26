@@ -3,7 +3,7 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
 // Hand-drawn style illustrations as inline SVG. Colors come from CSS classes
-// (styles/pictures.css, "Illustrations"), so each look (Sage, Feminine, Masculine, Animated)
+// (styles/pictures.css, "Illustrations"), so each look (Sage, Fishing Boat, For kids)
 // recolors the same drawings. The Classic look swaps in still olive-and-cross art. No image files are needed.
 
 // Still looks drawn by themeScene() instead of the sea.
@@ -11,7 +11,7 @@ export const THEME_LOOKS = ["sage", "nativity", "easter", "fall", "christmas"];
 
 const leaf = (x, y, r, s = 1) => `<ellipse class="leaf" cx="0" cy="0" rx="${9 * s}" ry="${3.6 * s}" transform="translate(${x} ${y}) rotate(${r})"/>`;
 
-export const oliveBranch = (x = 0, y = 0, scale = 1, flip = false) => `
+const oliveBranch = (x = 0, y = 0, scale = 1, flip = false) => `
   <g transform="translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})"><g class="sway">
     <path class="stem" d="M0 0 C 30 -8, 60 -6, 92 -20"/>
     ${leaf(16, -8, -40)}${leaf(20, 1, 30)}${leaf(38, -12, -50)}${leaf(42, -2, 25)}${leaf(60, -16, -45)}${leaf(64, -6, 20)}${leaf(82, -22, -35)}${leaf(86, -12, 30)}
@@ -162,7 +162,7 @@ function fishBody(kind, id) {
 
 // One fish crossing the water. x, y: where it sits when motion is off.
 // dir 1 swims right, -1 swims left. dur: seconds to cross. width: scene width.
-export function swimmer({ x, y, s = 1, dir = 1, dur = 20, delay = 0, kind = "a", width = 360 }) {
+function swimmer({ x, y, s = 1, dir = 1, dur = 20, delay = 0, kind = "a", width = 360 }) {
   const id = `${++uid}`;
   const from = dir > 0 ? -60 - x : width + 60 - x;
   const to = dir > 0 ? width + 60 - x : -60 - x;
@@ -199,9 +199,7 @@ export function seaScene(style, { height = 170 } = {}) {
   const waveLine = (y, cls) => `<path class="${cls}" d="M-60 ${y} ${Array.from({ length: 16 }, () => "q 7.5 -4 15 0 t 15 0").join(" ")}"/>`;
   const shore = style === "animated"
     ? `<path class="shore" d="M0 ${surf + 2} C 50 ${surf - 8}, 100 ${surf - 6}, 150 ${surf + 2} Z"/>${oliveTree(26, surf - 1, .8)}<g class="critter">${lamb(64, surf - 10, .5)}${donkey(112, surf - 11, .42)}</g>${boat(285, surf - 2, .5)}`
-    : style === "feminine"
-      ? `${boat(190, surf - 2, .5)}${figTree(326, surf, .85)}${flower(296, surf)}${flower(306, surf + 1)}${oliveBranch(0, 16, .8)}${oliveBranch(360, 16, .8, true)}`
-      : `${boat(style === "masculine" ? 220 : 240, surf - 3, .78)}`;
+    : `${boat(style === "masculine" ? 220 : 240, surf - 3, .78)}`;
   return `<svg class="scene sea" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="Fish swimming in the Sea of Galilee">
     <defs>
       <linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset="1" class="sky-low"/></linearGradient>
@@ -210,7 +208,7 @@ export function seaScene(style, { height = 170 } = {}) {
       <clipPath id="water${id}"><rect y="${surf}" width="${W}" height="${H - surf}"/></clipPath>
     </defs>
     <rect width="${W}" height="${surf + 2}" fill="url(#sky${id})"/>
-    <circle class="sun" cx="${style === "feminine" ? 250 : 300}" cy="24" r="13"/>
+    <circle class="sun" cx="300" cy="24" r="13"/>
     <path class="far-hill" d="M0 ${surf} C 50 ${surf - 16}, 110 ${surf - 10}, 160 ${surf - 4} C 220 ${surf - 18}, 290 ${surf - 14}, 360 ${surf - 2} L 360 ${surf + 1} L 0 ${surf + 1} Z"/>
     <rect y="${surf}" width="${W}" height="${H - surf}" fill="url(#sea${id})"/>
     <g clip-path="url(#water${id})">
@@ -294,7 +292,7 @@ const CAPTIONS = {
   desert: "Through the wilderness",
   sea: "The Sea of Galilee",
 };
-export function settingFor(book, chapter) {
+function settingFor(book, chapter) {
   const key = `${book}.${chapter}`;
   for (const [name, list] of Object.entries(SETTINGS)) if (list.includes(key)) return name;
   for (const [name, list] of Object.entries(SETTINGS)) if (list.includes(book)) return name;
@@ -378,7 +376,7 @@ const clBranch = (x, y, s = 1, flip = false) => {
 // "reduce motion" everything here simply stands still in its place.
 const breeze = (svg, delay = 0, cls = "m-sway") => `<g class="${cls}" style="--md:${-delay}s">${svg}</g>`;
 const bird = (s = 1) => `<g transform="scale(${s})"><path class="m-bird" d="M-7 0 Q -3.5 -4.5 0 0 Q 3.5 -4.5 7 0" fill="none" stroke-width="1.6" stroke-linecap="round"/></g>`;
-// Now and then a small flock passes over (app.js adds it to the picture for one flight).
+// Now and then a small flock passes over (js/screens/lively.js adds it to the picture for one flight).
 export function flock(y = 30) {
   const v = [[0, 0, 1], [-12, 6, .85], [-12, -6, .85], [-23, 11, .7], [-23, -11, .7]];
   return `<g class="m-flock" aria-hidden="true">${v.map(([x, dy, sc]) => `<g transform="translate(${x} ${y + dy})">${bird(sc)}</g>`).join("")}</g>`;
@@ -404,7 +402,7 @@ function loavesAndFish(x, y, id) {
     <path class="lf-weave" d="M-31 -14 C -10 -10, 10 -10, 31 -14 M -29 -6 C -10 -2, 10 -2, 29 -6 M -18 -21 L -14 5 M 0 -21 L 0 6 M 18 -21 L 14 5" fill="none"/>
     <path class="lf-rim" d="M-36 -24 C -12 -18, 12 -18, 36 -24" fill="none"/></g>`;
 }
-export function classicScene({ height = 170, style = "classic" } = {}) {
+function classicScene({ height = 170, style = "classic" } = {}) {
   const W = 360, H = height, id = ++uid, ground = H - 34;
   return `<svg class="scene classic-scene" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="Three crosses on a hill, framed by olive branches">
     <defs><linearGradient id="cls${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cl-sky-top"/><stop offset="1" class="cl-sky-low"/></linearGradient>
@@ -423,7 +421,7 @@ export function classicScene({ height = 170, style = "classic" } = {}) {
     <path class="cl-rule" d="M0 ${H - .5} H ${W}"/>
   </svg>`;
 }
-export function classicStrip(caption = "") {
+function classicStrip(caption = "") {
   return `<svg class="fish-strip passage-art classic-strip" viewBox="0 0 360 54" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${caption.replace(/"/g, "&quot;")}">
     <rect width="360" height="54" rx="14" class="cl-band"/>
     ${clBranch(104, 40, .48, true)}${cross(156, 46, 26)}${cross(204, 46, 26)}${cross(180, 46, 38)}${clBranch(256, 40, .48)}
@@ -442,19 +440,18 @@ export function classicFlourish() {
 // David Roberts drew these on his 1839 journey; Louis Haghe made them into lithographs for
 // "The Holy Land" (1842-49). Cleveland Museum of Art, Open Access (public domain, CC0).
 // [file, title, where to center a thin strip (0 top, 1 bottom)]
-export const PAINTINGS = {
+const PAINTINGS = {
   "jerusalem-south": ["img/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
   jerusalem: ["img/roberts-jerusalem.jpg", "Jerusalem", .42],
   tiberias: ["img/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
   tabor: ["img/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
 };
-export const PAINTING_CREDIT = "Paintings by David Roberts, The Holy Land (1842-49). Cleveland Museum of Art, public domain.";
 // Galilee for Jesus' ministry there, Mount Tabor where Deborah's army gathered and for
 // mountaintop chapters, Jerusalem for the city's story; otherwise they take turns.
 const GALILEE_CH = { MAT: [4, 18], MRK: [1, 9], LUK: [4, 9], JHN: [1, 6] };
 const TABOR = ["JDG.4", "JDG.5", "MAT.17", "MRK.9", "LUK.9", "PSA.89", "EXO.19", "EXO.20", "MAT.5", "1KI.18"];
 const JERUSALEM_BOOKS = ["2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "PSA", "ISA", "JER", "LAM", "EZK", "HAG", "ZEC", "MAL", "ACT", "HEB", "REV"];
-export function paintingFor(book, chapter) {
+function paintingFor(book, chapter) {
   const key = `${book}.${chapter}`;
   if (TABOR.includes(key)) return "tabor";
   const g = GALILEE_CH[book];
@@ -464,16 +461,16 @@ export function paintingFor(book, chapter) {
   return ids[(book.charCodeAt(0) + book.charCodeAt(1) + chapter) % ids.length];
 }
 // Home's painting changes each day.
-export function paintingOfDay(d = new Date()) {
+function paintingOfDay(d = new Date()) {
   const ids = Object.keys(PAINTINGS);
   return ids[Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) % ids.length];
 }
-export function paintingScene({ height = 170, id = paintingOfDay() } = {}) {
+function paintingScene({ height = 170, id = paintingOfDay() } = {}) {
   const [src, title] = PAINTINGS[id];
   return `<svg class="scene painting-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}, painted by David Roberts in 1839">
     <rect width="360" height="${height}" fill="#e8dcc6"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
-export function paintingStrip(id) {
+function paintingStrip(id) {
   const [src, title, y] = PAINTINGS[id];
   // A thin window onto the painting: the image is drawn tall and moved so its middle band shows.
   const h = 240, top = -(h * y - 27);
@@ -487,7 +484,7 @@ export function paintingStrip(id) {
 // Two more looks use the same frame: Purple Flowers (tools/paint-looks.py golden), a wildflower
 // meadow at sunset, and Mountains (… summit), mountain ridges at dusk with a hiker and map lines.
 // [file, title, where to center a thin strip (0 top, 1 bottom), fill color while it loads]
-export const LANDSCAPES = {
+const LANDSCAPES = {
   classic4: ["img/classic4-evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
   golden: ["img/look-purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
   summit: ["img/look-summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
@@ -495,38 +492,19 @@ export const LANDSCAPES = {
   chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
   lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
 };
-export function landscapeScene({ height = 170, style = "classic4" } = {}) {
+function landscapeScene({ height = 170, style = "classic4" } = {}) {
   if (style === "golden") height = 240; // the whole painting, so the flowers on both sides show
   const [src, title, , fill] = LANDSCAPES[style];
   return `<svg class="scene painting-scene landscape-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="${height}" fill="${fill}"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
-export function landscapeStrip(style = "classic4") {
+function landscapeStrip(style = "classic4") {
   const [src, title, y, fill] = LANDSCAPES[style];
   const h = 225, top = -(h * y - 27);
   return `<svg class="fish-strip passage-art painting-strip" viewBox="0 0 360 54" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="54" fill="${fill}"/><image href="${src}" x="0" y="${top.toFixed(1)}" width="360" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
 
-/* ---------- Wooden Cross look ---------- */
-// Shows the wooden cross picture (img/wooden-cross.jpg) when it's in the app,
-// over a still drawn wooden cross that shows until then (or if it can't load).
-export function woodScene() {
-  const id = ++uid;
-  const grain = Array.from({ length: 6 }, (_, i) => `<path class="wood-grain" d="M${176 + i * 1.6} 30 C ${174 + i * 2} 70, ${178 + i * 1.4} 110, ${175 + i * 1.8} 150"/>`).join("")
-    + Array.from({ length: 4 }, (_, i) => `<path class="wood-grain" d="M140 ${56 + i * 2} C 160 ${54 + i * 2.4}, 200 ${58 + i * 1.6}, 220 ${55 + i * 2.2}"/>`).join("");
-  return `<figure class="scene photo-scene" role="img" aria-label="A weathered wooden cross by the water under a wide sky">
-    <svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><linearGradient id="wb${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#d9d2c9"/></linearGradient>
-      <linearGradient id="ww${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4429"/><stop offset=".5" stop-color="#946640"/><stop offset="1" stop-color="#6b4429"/></linearGradient></defs>
-      <rect width="360" height="170" fill="url(#wb${id})"/>
-      <ellipse cx="180" cy="162" rx="90" ry="6" fill="#000" opacity=".08"/>
-      <rect x="168" y="26" width="24" height="134" rx="2" fill="url(#ww${id})"/>
-      <rect x="134" y="50" width="92" height="22" rx="2" fill="url(#ww${id})"/>${grain}
-    </svg>
-    <img src="img/wooden-cross.jpg" alt="">
-  </figure>`;
-}
 
 /* ---------- Still and seasonal looks: Sage, Nativity, Easter, Thanksgiving, Christmas ---------- */
 // Drawn still. Only the Nativity and Christmas star twinkles, and only with Lively pictures on.
@@ -642,7 +620,7 @@ function nativityScene() {
   return `<div class="scene nat-scene" role="img" aria-label="${SCENE_LABELS.nativity}"><div class="nat-sky">${NAT_DOTS.map(twinkle).join("")}</div>
     <div class="nat-land"><i class="nat-glow stable"></i><i class="nat-glow inn"></i></div>${natStar}</div>`;
 }
-export function themeScene(theme, { height = 170 } = {}) {
+function themeScene(theme, { height = 170 } = {}) {
   if (theme === "nativity") return nativityScene();
   const W = 360, H = height, id = ++uid, g = H - 30;
   const grad = (stops) => `<linearGradient id="tg${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
@@ -753,7 +731,7 @@ export function christmasStrip(book, chapter, style = "christmas") {
     <g clip-path="url(#xs${id})"><rect width="360" height="54" class="band-dark"/>${draw()}</g></svg>`;
   return { kind: "christmas", caption, svg };
 }
-export function themeStrip(theme) {
+function themeStrip(theme) {
   const id = ++uid;
   const inner = theme === "sage" ? `${blossomTree(110, 52, .5)}${cross(160, 46, 24)}${cross(200, 46, 24)}${cross(180, 46, 34)}${dove(212, 16, .5)}${olive2(250, 52, .6)}`
     : theme === "nativity" ? `${sky(10)}${star(180, 22, 6)}${camel(112, 50, .42)}${camel(136, 50, .4)}${stable(240, 52, .55, false)}`
@@ -1199,7 +1177,7 @@ const placeSticker = (id, x, y, h, cls = "", mid = false) => {
   return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s.toFixed(3)})"><g class="${cls}">${st[2]}</g></g>`;
 };
 const pond = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="30" ry="5.5" fill="#6fb0d4" stroke="#3b2b20" stroke-width="1"/><path d="M${x - 16} ${y - 1} h 9 M ${x + 4} ${y + 1.5} h 10" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`;
-export function bookLayout(book) {
+function bookLayout(book) {
   const ids = BOOK_ART[book] || ["sun", "tree", "lamb"];
   const sky = ids.filter((i) => SKY_ITEMS.has(i)), far = ids.filter((i) => FAR_ITEMS.has(i));
   const ground = ids.filter((i) => !SKY_ITEMS.has(i) && !FAR_ITEMS.has(i) && i !== "fish");
@@ -1207,7 +1185,7 @@ export function bookLayout(book) {
   return { ids, sky, far, ground, fish: ids.includes("fish"), night };
 }
 // The scene's pieces (no sky gradient), for a 360 x 90 picture. still: no motion.
-export function bookSceneInk(book, still = false) {
+function bookSceneInk(book, still = false) {
   const { sky, far, ground, fish, night } = bookLayout(book);
   const nt = (BOOK_BY_ID[book]?.testament || "OT") === "NT";
   const groundC = night ? ["#5d6b4e", "#4c5a40"] : nt ? ["#9bd06f", "#86c25e"] : ["#d9c08a", "#c9ab6e"];
@@ -1236,7 +1214,7 @@ export function bookSceneInk(book, still = false) {
     <path d="M0 70 C 90 64, 270 64, 360 70 L 360 90 L 0 90 Z" fill="${groundC[1]}"/>
     ${front}${night || still ? "" : `${fx.butterfly(136, 44, nt ? "#f08ab0" : "#5b8fb9", 2)}${fx.butterfly(226, 40, "#f5c542", 5)}`}`;
 }
-export const bookSky = (book) => (bookLayout(book).night ? ["#26325a", "#55628f"] : (BOOK_BY_ID[book]?.testament || "OT") === "NT" ? ["#bfe3f5", "#eef8fb"] : ["#f6dfb6", "#fbf2dd"]);
+const bookSky = (book) => (bookLayout(book).night ? ["#26325a", "#55628f"] : (BOOK_BY_ID[book]?.testament || "OT") === "NT" ? ["#bfe3f5", "#eef8fb"] : ["#f6dfb6", "#fbf2dd"]);
 // A small still copy of the book's scene for "Setting the stage".
 export function bookThumb(book) {
   const [a, b] = bookSky(book), id = ++uid;
@@ -1247,7 +1225,7 @@ function bookScene(book) {
 }
 
 // The story picture for a chapter; chapters without a story get their book's sticker scene.
-export function kidsStory(book, chapter) {
+function kidsStory(book, chapter) {
   const key = `${book}.${chapter}`;
   const names = Object.keys(STORIES).filter((k) => STORIES[k].includes(key));
   const name = names[0];
@@ -1315,7 +1293,7 @@ const SEASON_FX = {
   advent: [[800, 129, 70, "tw"], [491, 796, 34, "fl"], [635, 769, 36, "fl"], [965, 769, 36, "fl"], [1109, 796, 34, "fl"], [800, 734, 42, "fl"], [827, 626, 90, "gl"]],
 };
 const fxHtml = (key) => (SEASON_FX[key] || []).map(([x, y, r, k], i) => `<circle class="sfx sfx-${k}" cx="${x}" cy="${y}" r="${r}" fill="url(#sfxg)" style="--sd:${(i * .37).toFixed(2)}s"/>`).join("");
-export function seasonScene({ key = seasonOf() } = {}) {
+function seasonScene({ key = seasonOf() } = {}) {
   // The whole painting always shows, nothing cut off: it keeps its own shape, and when the band
   // is wider than the painting a soft, blurred copy fills the sides. The moving lights share the
   // painting's 1600 x 900 frame, so they stay in place.
@@ -1325,7 +1303,7 @@ export function seasonScene({ key = seasonOf() } = {}) {
     <defs><radialGradient id="sfxg"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient></defs>
     <image href="${seasonSrc(key)}" width="1600" height="900"/>${fxHtml(key)}</svg></div>`;
 }
-export function seasonStrip(key = seasonOf()) {
+function seasonStrip(key = seasonOf()) {
   const [title, y] = SEASONS[key];
   const h = 202, top = -(h * y - 27);
   return `<svg class="fish-strip passage-art painting-strip season-strip" viewBox="0 0 360 54" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">

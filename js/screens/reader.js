@@ -380,7 +380,6 @@ export const setReadArmed = (value) => {
   readArmed = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initReader() {
   $("#markRead").addEventListener("click", toggleRead);
   syncStudyWords();

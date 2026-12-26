@@ -21,16 +21,25 @@ test("special days follow Central time", () => {
 
 test("his birthday: 8 in 2027, present in the morning, cake in the evening", () => {
   const morning = special(at("2027-08-03T14:00:00Z")); // 9 AM CDT
-  assert.equal(morning.kind, "birthday"); assert.equal(morning.age, 8); assert.equal(morning.evening, false);
+  assert.equal(morning.kind, "birthday");
+  assert.equal(morning.age, 8);
+  assert.equal(morning.evening, false);
   const six = special(at("2027-08-03T23:05:00Z")); // 6:05 PM CDT
-  assert.equal(six.evening, true); assert.equal(six.cakeTime, false);
+  assert.equal(six.evening, true);
+  assert.equal(six.cakeTime, false);
   assert.equal(special(at("2027-08-04T00:31:00Z")).cakeTime, true); // 7:31 PM CDT
   assert.equal(ageIn(2027), 8);
 });
 
 test("moods: mostly happy, never grumpy on a holiday, and kindness cheers him up", () => {
-  let happy = 0, n = 0;
-  for (let d = 1; d <= 28; d++) for (let h = 0; h < 24; h += 3) { n++; if (dayMood({ y: 2026, m: 2, d, h, min: 0, key: `2026-02-${String(d).padStart(2, "0")}` }) === "happy") happy++; }
+  let happy = 0,
+    n = 0;
+  for (let d = 1; d <= 28; d++)
+    for (let h = 0; h < 24; h += 3) {
+      n++;
+      if (dayMood({ y: 2026, m: 2, d, h, min: 0, key: `2026-02-${String(d).padStart(2, "0")}` }) === "happy")
+        happy++;
+    }
   assert.ok(happy / n > 0.35 && happy / n < 0.8, `happy share ${happy / n}`);
   assert.equal(dayMood(at("2026-12-25T15:00:00Z")), "happy");
   assert.equal(dayMood({ y: 2026, m: 2, d: 3, h: 9, min: 0, key: "2026-02-03" }, true), "happy");

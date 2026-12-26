@@ -15,6 +15,7 @@ Output:
                                       whole-Bible count, verses in this chapter, (1 = small word)]
   data/lex/<H|G><bucket>.json         Strong's dictionary entries, 100 numbers per file
 """
+
 import glob, json, os, re, sys
 from collections import OrderedDict, defaultdict
 
@@ -25,15 +26,18 @@ OUT_LEX = os.path.join(ROOT, "data", "lex")
 
 REF = re.compile(r"^([1-3A-Z][A-Za-z]{1,2})\.(\d+)\.(\d+)(?:\([^)]*\))?#\d+=(\S+)")
 
+
 def num(s):  # "H0430G" -> "H430"
     m = re.match(r"([HG])0*(\d+)", s)
     return f"{m.group(1)}{m.group(2)}" if m else None
+
 
 def load_dict(path):
     text = open(path, encoding="utf-8").read()
     start = text.index("{", text.index("Dictionary = "))
     end = text.rindex("}") + 1
     return json.loads(text[start:end])
+
 
 heb = load_dict(os.path.join(SRC, "heb.js"))
 grk = load_dict(os.path.join(SRC, "grk.js"))
@@ -42,6 +46,7 @@ grk = load_dict(os.path.join(SRC, "grk.js"))
 chapters = defaultdict(OrderedDict)
 counts = defaultdict(int)
 gloss_seen = {}
+
 
 def add(book, ch, v, n, lemma, gloss, small=False):
     counts[n] += 1
@@ -52,6 +57,7 @@ def add(book, ch, v, n, lemma, gloss, small=False):
     if not e["verses"] or e["verses"][-1] != v:
         e["verses"].append(v)
     gloss_seen.setdefault(n, gloss)
+
 
 for path in sorted(glob.glob(os.path.join(SRC, "TAHOT_*.txt"))):
     for line in open(path, encoding="utf-8"):
@@ -69,7 +75,12 @@ for path in sorted(glob.glob(os.path.join(SRC, "TAHOT_*.txt"))):
         segs = cols[4].split("/")
         idx = next((i for i, x in enumerate(segs) if "{" in x), 0)
         pos = cols[5].lstrip("H").split("/")
-        small = idx < len(pos) and pos[idx][:1] in ("R", "C", "T", "P")  # preposition, conjunction, particle, pronoun
+        small = idx < len(pos) and pos[idx][:1] in (
+            "R",
+            "C",
+            "T",
+            "P",
+        )  # preposition, conjunction, particle, pronoun
         if not n or int(n[1:]) >= 9000:  # H9xxx are prefixes and punctuation
             continue
         exp = cols[11] if len(cols) > 11 else ""
@@ -93,18 +104,25 @@ for path in (os.path.join(SRC, "tagnt1.txt"), os.path.join(SRC, "tagnt2.txt")):
             continue
         lemma, _, gloss = cols[4].partition("=")
         g = cols[3].partition("=")[2]
-        small = g.split("-")[0] in ("T", "CONJ", "PREP", "PRT", "P", "R", "COND", "INJ") or g.startswith("PRT")
+        small = g.split("-")[0] in ("T", "CONJ", "PREP", "PRT", "P", "R", "COND", "INJ") or g.startswith(
+            "PRT"
+        )
         add(book, ch, v, n, lemma, gloss.split("/")[0].strip(), small)
+
 
 def translit(n):
     d = heb.get(n) if n[0] == "H" else grk.get(n)
     return (d or {}).get("xlit") or (d or {}).get("translit") or ""
 
+
 os.makedirs(OUT_CH, exist_ok=True)
 for f in glob.glob(os.path.join(OUT_CH, "*.json")):
     os.remove(f)
 for key, words in chapters.items():
-    rows = [[n, e["lemma"], translit(n), e["gloss"], counts[n], e["verses"]] + ([1] if e["small"] else []) for n, e in words.items()]
+    rows = [
+        [n, e["lemma"], translit(n), e["gloss"], counts[n], e["verses"]] + ([1] if e["small"] else [])
+        for n, e in words.items()
+    ]
     with open(os.path.join(OUT_CH, f"{key}.json"), "w", encoding="utf-8") as fh:
         json.dump(rows, fh, ensure_ascii=False, separators=(",", ":"))
 

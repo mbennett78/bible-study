@@ -6,7 +6,6 @@ import { store } from "../core/store.js";
 import { loadToken } from "./reader.js";
 import { loadLex, loadStrongs, strongsGroup } from "./strongs.js";
 
-/* ---------- Tap a word in the Bible text: plain meaning, then the Hebrew or Greek ---------- */
 // Only on a tap (never on hover), and only when "Tap a word for its meaning" is on in Settings.
 const wordSheet = document.createElement("dialog");
 function wordAt(x, y) {
@@ -235,7 +234,6 @@ async function openWordSheet(word, verse) {
   wireOrig(box);
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initWordStudy() {
   wordSheet.className = "word-sheet";
   wordSheet.setAttribute("aria-label", "Word meaning");

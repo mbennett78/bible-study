@@ -4,7 +4,7 @@
 // Nothing here makes him bigger on screen, and he can still be quieted, moved or turned off.
 
 // Chapters where he gets a little scared (lions, giants, storms, the big fish...).
-export const SCARY = {
+const SCARY = {
   "GEN.3": "the serpent",
   "GEN.7": "the flood",
   "EXO.14": "the Red Sea",

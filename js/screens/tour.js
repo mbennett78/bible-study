@@ -5,7 +5,6 @@ import { store } from "../core/store.js";
 import { showView } from "./navigation.js";
 import { checkRefSide } from "./resources.js";
 
-/* ---------- Welcome tour: big, simple steps that point at each feature ---------- */
 // Shown once, the first time someone opens the app (after setup). "Skip" ends it any time,
 // and it can always be taken again from Settings or the ⋮ menu.
 // Short on purpose: six stops. Everything else is in ❓ help on each screen.
@@ -161,7 +160,6 @@ export function maybeStartTour() {
   }, 700);
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initTour() {
   tourEl.className = "tour";
   tourEl.hidden = true;

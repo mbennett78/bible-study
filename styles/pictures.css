@@ -85,10 +85,6 @@
 .fruit { fill: #b5525c; }
 .flourish { display: block; width: 160px; height: 36px; margin: 18px auto 0; opacity: .9; }
 
-:root[data-style="feminine"] .scene .sky { fill: #f8eeec; }
-:root[data-style="feminine"] .scene .hill { fill: #e8d6cf; }
-:root[data-style="feminine"] .leaf, :root[data-style="feminine"] .canopy { fill: #8ea283; }
-
 :root[data-style="masculine"] .scene .sky { fill: #efe4d3; }
 :root[data-style="masculine"] .scene .sun { fill: #e3c999; }
 :root[data-style="masculine"] .fish { fill: #6b4a33; }
@@ -107,9 +103,8 @@
 :root[data-theme="dark"] .scene .hill { fill: #494641; }
 :root[data-theme="dark"] .scene .sun { fill: #8f7f58; }
 
-/* Gentle motion: olive branches sway in Feminine, the boat rocks in Masculine, friends move in Animated */
+/* Gentle motion: the boat rocks in Fishing Boat ("masculine"), friends move in For kids ("animated") */
 .sway, .bob, .swish, .swim, .rock { transform-box: fill-box; transform-origin: 50% 100%; }
-:root[data-style="feminine"] .sway { animation: sway 5s ease-in-out infinite; }
 :root[data-style="animated"] .sway { animation: sway 4s ease-in-out infinite; }
 :root[data-style="animated"] .bob { animation: bobSvg 2.6s ease-in-out infinite; }
 :root[data-style="animated"] .swish { animation: swish 1.6s ease-in-out infinite; transform-origin: 0 0; }
@@ -153,27 +148,6 @@
   --fc-mid: #8fb0c8;
   --fc-belly: #eef4f8;
   --fc-fin: #5d84a3; /* blue-silver */
-}
-:root[data-style="feminine"] {
-  --sky-top: #f6e7e6;
-  --sky-low: #fbf3ee;
-  --far-hill: #dcc7c2;
-  --sea-top: #c9dfe0;
-  --sea-deep: #6f9399;
-  --seabed: #e2cdb8;
-  --grass: #7f9a76;
-  --fa-top: #9b6a73;
-  --fa-mid: #d9adb3;
-  --fa-belly: #fdf3f1;
-  --fa-fin: #c48b94;
-  --fb-top: #b88a4a;
-  --fb-mid: #e6c48a;
-  --fb-belly: #fdf5e3;
-  --fb-fin: #d9a86a;
-  --fc-top: #6f8796;
-  --fc-mid: #b4c6d0;
-  --fc-belly: #f5f8f9;
-  --fc-fin: #8ea5b3;
 }
 :root[data-style="masculine"] {
   --sky-top: #efe4d3;
@@ -392,7 +366,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 .float { fill: #e8c25e; stroke: #8a6a2e; stroke-width: .5; }
 .weight { fill: #555; }
 :root[data-style="masculine"] .sail-stripe { fill: #5a3e2b; }
-:root[data-style="feminine"] .sail-stripe { fill: #c4848f; }
 :root[data-style="animated"] .sail-stripe { fill: #e07a5f; }
 .blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.5s infinite; }
 .nod { transform-box: fill-box; transform-origin: 30% 90%; animation: nod 4s ease-in-out infinite; }
@@ -498,7 +471,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
   .photo-scene { aspect-ratio: 16 / 10; }
   .photo-scene > img { object-position: 50% 17%; }
 }
-.wood-grain { stroke: #5b3c25; stroke-opacity: .35; stroke-width: .8; fill: none; }
 
 /* Shared pieces of the drawn scenes */
 .theme-scene .cl-cross rect { fill: #4a3f36; }

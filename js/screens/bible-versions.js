@@ -8,7 +8,6 @@ import { organizerHere, saveForFamily } from "./organizer.js";
 import { goToVerse, verseInView } from "./passage-picker.js";
 import { openChapter } from "./reader.js";
 
-/* ---------- Appearance ---------- */
 // High contrast: black (or white, in dark mode) words and stronger lines, whatever the look.
 export const MAX_EXTRA_BIBLES = 8; // extra versions on the reader's switch, beside the NASB and ESV
 // The versions turned on for the family the first time the plan's list is loaded, best known first.
@@ -24,7 +23,6 @@ const FAVORITE_VERSIONS = [
   /^WEB|World English/i,
 ];
 
-/* ---------- Navigation between tabs ---------- */
 // Whoever looks after the keys sees every version on the plan in Settings without tapping
 // anything: the list loads by itself, once per visit to the app.
 let planVersionsLoaded = false;
@@ -158,7 +156,6 @@ export const setPlanVersionsLoaded = (value) => {
   planVersionsLoaded = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initBibleVersions() {
   $("#myVersion")?.addEventListener("change", (e) => {
     store.set("version", e.target.value);

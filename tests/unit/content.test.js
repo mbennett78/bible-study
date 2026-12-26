@@ -37,7 +37,8 @@ test("every book has a complete introduction", () => {
   for (const b of BOOKS) {
     const i = INTROS[b.id];
     assert.ok(i, `missing intro for ${b.id}`);
-    for (const field of ["who", "when", "to", "setting", "about", "key"]) assert.ok(i[field]?.trim(), `${b.id}.${field}`);
+    for (const field of ["who", "when", "to", "setting", "about", "key"])
+      assert.ok(i[field]?.trim(), `${b.id}.${field}`);
   }
   assert.equal(Object.keys(INTROS).length, 66);
 });
@@ -65,7 +66,10 @@ test("glossary finds simple word forms", () => {
   assert.equal(glossFor("covenants").term, "covenant");
   assert.equal(glossFor("Pharisees").term, "pharisees");
   assert.equal(glossFor("table"), null);
-  for (const [k, v] of Object.entries(GLOSSARY)) { assert.equal(k, k.toLowerCase()); assert.ok(v.length > 10, k); }
+  for (const [k, v] of Object.entries(GLOSSARY)) {
+    assert.equal(k, k.toLowerCase());
+    assert.ok(v.length > 10, k);
+  }
 });
 
 test("study notes use known evidence labels and sources", () => {
@@ -73,10 +77,18 @@ test("study notes use known evidence labels and sources", () => {
     const [book] = key.split(".");
     assert.ok(BOOK_BY_ID[book], key);
     const json = JSON.stringify(n);
-    for (const m of json.matchAll(/"ev":"(\w+)"/g)) assert.ok(EVIDENCE[m[1]], `${key}: unknown evidence label ${m[1]}`);
+    for (const m of json.matchAll(/"ev":"(\w+)"/g))
+      assert.ok(EVIDENCE[m[1]], `${key}: unknown evidence label ${m[1]}`);
     // Every note cites sources that are listed, and every listed source can be looked up.
-    for (const sec of n.sections) for (const it of sec.items) for (const id of it.src || []) assert.ok(n.sources[id], `${key}: missing source ${id}`);
-    for (const s of Object.values(n.sources)) assert.ok((typeof s === "string" ? s : s.text).length > 10 && (typeof s === "string" || /^https:\/\//.test(s.url)), key);
+    for (const sec of n.sections)
+      for (const it of sec.items)
+        for (const id of it.src || []) assert.ok(n.sources[id], `${key}: missing source ${id}`);
+    for (const s of Object.values(n.sources))
+      assert.ok(
+        (typeof s === "string" ? s : s.text).length > 10 &&
+          (typeof s === "string" || /^https:\/\//.test(s.url)),
+        key,
+      );
   }
 });
 
@@ -94,7 +106,8 @@ test("every trivia question points at real chapters and has four different choic
   const { BOOK_BY_ID } = await import("../../js/core/books.js");
   const ids = new Set();
   for (const q of TRIVIA) {
-    assert.ok(!ids.has(q.id), `duplicate id ${q.id}`); ids.add(q.id);
+    assert.ok(!ids.has(q.id), `duplicate id ${q.id}`);
+    ids.add(q.id);
     for (const r of q.refs) {
       const [b, c] = r.split(".");
       assert.ok(BOOK_BY_ID[b] && Number(c) >= 1 && Number(c) <= BOOK_BY_ID[b].chapters, `${q.id}: ${r}`);
@@ -108,30 +121,49 @@ test("study notes have no science tab and don't say which churches hold which vi
   for (const [key, n] of Object.entries(NOTES)) {
     assert.ok(!n.sections.some((s) => s.id === "science"), `${key}: science section`);
     const views = JSON.stringify(n.sections.filter((s) => s.id === "views"));
-    assert.doesNotMatch(views, /(?<!John the )Baptist|Church(es)? of Christ|Catholic|Methodist|Presbyterian|Lutheran|Pentecostal|Restoration Movement/, key);
+    assert.doesNotMatch(
+      views,
+      /(?<!John the )Baptist|Church(es)? of Christ|Catholic|Methodist|Presbyterian|Lutheran|Pentecostal|Restoration Movement/,
+      key,
+    );
   }
 });
 
 test("the topic finder points at real chapters and finds stories by what they're about", async () => {
   const { TOPICS, STORIES, findTopics } = await import("../../js/content/topics.js");
   const { OUTLINES } = await import("../../js/content/outlines.js");
-  const keys = [...STORIES.map(([, r]) => r[0]), ...Object.values(TOPICS).flatMap((t) => t.refs.map((r) => r[0]))];
-  for (const k of keys) { const [b, c, v] = k.split("."); assert.ok(BOOK_BY_ID[b] && Number(c) <= BOOK_BY_ID[b].chapters && /^\d+(-\d+)?$/.test(v), k); }
+  const keys = [
+    ...STORIES.map(([, r]) => r[0]),
+    ...Object.values(TOPICS).flatMap((t) => t.refs.map((r) => r[0])),
+  ];
+  for (const k of keys) {
+    const [b, c, v] = k.split(".");
+    assert.ok(BOOK_BY_ID[b] && Number(c) <= BOOK_BY_ID[b].chapters && /^\d+(-\d+)?$/.test(v), k);
+  }
   assert.equal(findTopics("the one about the lost sheep")[0].title, "The lost sheep");
   assert.ok(findTopics("baptism")[0].refs.length >= 10);
-  for (const [b, list] of Object.entries(OUTLINES)) for (const [r] of list) assert.ok(Number(r.split("-").pop()) <= BOOK_BY_ID[b].chapters, `${b} ${r}`);
+  for (const [b, list] of Object.entries(OUTLINES))
+    for (const [r] of list) assert.ok(Number(r.split("-").pop()) <= BOOK_BY_ID[b].chapters, `${b} ${r}`);
 });
 
 test("debated and unknown audiences explain why, with at least two sources", async () => {
   const { AUDIENCE_NOTES, PATH_BY_ID } = await import("../../js/core/paths.js");
   const onPath = new Set(PATH_BY_ID.audience.stages.flatMap((st) => st.readings.map((r) => r.split(" ")[0])));
   for (const [b, a] of Object.entries(AUDIENCE_NOTES)) {
-    assert.ok(onPath.has(b) && ["debated", "unknown"].includes(a.status) && a.text.length > 120 && a.src.length >= 2, b);
+    assert.ok(
+      onPath.has(b) && ["debated", "unknown"].includes(a.status) && a.text.length > 120 && a.src.length >= 2,
+      b,
+    );
   }
 });
 
 test("chapter notes load for every listed book, cite listed sources and are cached offline", async () => {
-  const { CHAPTER_BOOKS, loadBookNotes, NOTES: ALL, EVIDENCE: EV } = await import("../../js/content/notes.js");
+  const {
+    CHAPTER_BOOKS,
+    loadBookNotes,
+    NOTES: ALL,
+    EVIDENCE: EV,
+  } = await import("../../js/content/notes.js");
   const { readFileSync, existsSync } = await import("node:fs");
   const sw = readFileSync(new URL("../../sw.js", import.meta.url), "utf8");
   for (const b of CHAPTER_BOOKS) {
@@ -144,14 +176,27 @@ test("chapter notes load for every listed book, cite listed sources and are cach
       assert.ok(Number(ch) >= 1 && Number(ch) <= BOOK_BY_ID[b].chapters, key);
       assert.ok(ALL[key], `${key} did not load`);
       assert.ok(n.intro && n.intro.length > 60, `${key}: intro`);
-      for (const sec of n.sections) for (const it of sec.items) {
-        for (const id of it.src) assert.ok(n.sources[id], `${key}: missing source ${id}`);
-        if (it.ev) assert.ok(EV[it.ev], `${key}: label ${it.ev}`);
-        if (it.ref) assert.equal(Number(String(it.ref).split(":")[0]), Number(ch), `${key}: verse ${it.ref} is in another chapter`);
+      for (const sec of n.sections)
+        for (const it of sec.items) {
+          for (const id of it.src) assert.ok(n.sources[id], `${key}: missing source ${id}`);
+          if (it.ev) assert.ok(EV[it.ev], `${key}: label ${it.ev}`);
+          if (it.ref)
+            assert.equal(
+              Number(String(it.ref).split(":")[0]),
+              Number(ch),
+              `${key}: verse ${it.ref} is in another chapter`,
+            );
+        }
+      for (const [k] of n.crossRefs || []) {
+        const [rb, rc] = k.split(".");
+        assert.ok(BOOK_BY_ID[rb] && Number(rc) <= BOOK_BY_ID[rb].chapters, `${key}: cross-reference ${k}`);
       }
-      for (const [k] of n.crossRefs || []) { const [rb, rc] = k.split("."); assert.ok(BOOK_BY_ID[rb] && Number(rc) <= BOOK_BY_ID[rb].chapters, `${key}: cross-reference ${k}`); }
       const views = JSON.stringify(n.sections.filter((s) => s.id === "views"));
-      assert.doesNotMatch(views, /(?<!John the )Baptist|Church(es)? of Christ|Catholic|Methodist|Presbyterian|Lutheran|Pentecostal|Restoration Movement/, key);
+      assert.doesNotMatch(
+        views,
+        /(?<!John the )Baptist|Church(es)? of Christ|Catholic|Methodist|Presbyterian|Lutheran|Pentecostal|Restoration Movement/,
+        key,
+      );
     }
   }
 });
@@ -164,17 +209,38 @@ test("deeper notes add to the most-read chapters without repeating a verse note"
     const d = (await import(`../../js/chapters/deeper-${f}.js`)).default;
     for (const [key, x] of Object.entries(d.chapters)) {
       const [b] = key.split(".");
-      for (const src of [...(x.v || []).map((r) => r[4]), ...(x.bg || []).map((r) => r[3]), ...(x.w || []).map((r) => r[5])]) for (const id of src || []) assert.ok(d.sources[id], `${key}: unknown source ${id}`);
+      for (const src of [
+        ...(x.v || []).map((r) => r[4]),
+        ...(x.bg || []).map((r) => r[3]),
+        ...(x.w || []).map((r) => r[5]),
+      ])
+        for (const id of src || []) assert.ok(d.sources[id], `${key}: unknown source ${id}`);
       const book = (await import(`../../js/chapters/${b.toLowerCase()}.js`)).default;
-      const usedHere = new Set([...(x.v || []).map((r) => r[4]), ...(x.bg || []).map((r) => r[3]), ...(x.w || []).map((r) => r[5])].flat().filter(Boolean).concat(x.v?.some((r) => !r[4]) || x.bg?.some((r) => !r[3]) || x.w?.some((r) => !r[5]) ? d.use : []));
-      for (const id of usedHere) { const text = d.sources[id]; if (Object.values(book).some((c) => c.sources[id] && c.sources[id] !== text)) assert.fail(`${key}: source key ${id} means a different book here than in ${b}`); }
+      const usedHere = new Set(
+        [...(x.v || []).map((r) => r[4]), ...(x.bg || []).map((r) => r[3]), ...(x.w || []).map((r) => r[5])]
+          .flat()
+          .filter(Boolean)
+          .concat(
+            x.v?.some((r) => !r[4]) || x.bg?.some((r) => !r[3]) || x.w?.some((r) => !r[5]) ? d.use : [],
+          ),
+      );
+      for (const id of usedHere) {
+        const text = d.sources[id];
+        if (Object.values(book).some((c) => c.sources[id] && c.sources[id] !== text))
+          assert.fail(`${key}: source key ${id} means a different book here than in ${b}`);
+      }
       await loadBookNotes(b);
       const n = ALL[key];
       assert.ok(n && n.deeper, `${key} was not deepened`);
       const refs = n.sections.find((s) => s.id === "verses")?.items.map((i) => i.ref) || [];
       const nums = refs.map((r) => Number(String(r).split(":")[1]));
-      assert.deepEqual(nums, [...nums].sort((a, c) => a - c), `${key}: verse notes out of order`);
-      for (const r of x.v || []) assert.equal(refs.filter((q) => q === r[0]).length, 1, `${key}: ${r[0]} is noted twice`);
+      assert.deepEqual(
+        nums,
+        [...nums].sort((a, c) => a - c),
+        `${key}: verse notes out of order`,
+      );
+      for (const r of x.v || [])
+        assert.equal(refs.filter((q) => q === r[0]).length, 1, `${key}: ${r[0]} is noted twice`);
     }
   }
 });
@@ -185,23 +251,55 @@ const LONGER = { "3JN.1": 15, "JHN.7": 53, "MRK.16": 20, "ROM.16": 27, "2CO.13":
 test("fuller notes cover every verse in order, stay short, and name the books they use", async () => {
   for (const b of FULL_BOOKS) await loadVerseNotes(b);
   const { readFileSync } = await import("node:fs");
-  const saved = /inFolder\("js\/verses", \[([^\]]*)\]/.exec(readFileSync(new URL("../../sw.js", import.meta.url), "utf8"))[1];
-  assert.deepEqual(saved.match(/\w+/g).map((b) => b.toUpperCase()).sort(), [...FULL_BOOKS].sort(), "the offline list of verse notes in sw.js");
+  const saved = /inFolder\("js\/verses", \[([^\]]*)\]/.exec(
+    readFileSync(new URL("../../sw.js", import.meta.url), "utf8"),
+  )[1];
+  assert.deepEqual(
+    saved
+      .match(/\w+/g)
+      .map((b) => b.toUpperCase())
+      .sort(),
+    [...FULL_BOOKS].sort(),
+    "the offline list of verse notes in sw.js",
+  );
   assert.ok(VERSE_NOTES["ROM.8"]);
   for (const [key, notes] of Object.entries(VERSE_NOTES)) {
     const [book, chapter] = key.split(".");
     let next = 1;
     for (const n of notes) {
       assert.equal(n.v[0], next, `${key}: a gap before ${n.v[0]}`);
-      assert.ok(n.v[1] >= n.v[0] && (verseExists(book, Number(chapter), n.v[1]) || verseExists(book, Number(chapter), n.v[1] + 1) || n.v[1] <= LONGER[key]), `${key}:${n.v[1]}`);
+      assert.ok(
+        n.v[1] >= n.v[0] &&
+          (verseExists(book, Number(chapter), n.v[1]) ||
+            verseExists(book, Number(chapter), n.v[1] + 1) ||
+            n.v[1] <= LONGER[key]),
+        `${key}:${n.v[1]}`,
+      );
       assert.ok(n.head && n.text, `${key}:${n.v[0]}`);
-      if (n.sides) assert.ok(n.sides.ask && n.sides.share && n.sides.views.length > 1 && n.sides.views.every((w) => w.say && w.why), `${key}:${n.v[0]} sides`);
-      for (const [k, t] of [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])]) assert.ok(OLD_BOOKS[k] && t, `${key}:${n.v[0]} ${k}`);
-      assert.ok((n.old || []).length <= 3 && (n.today || []).length <= 2 && (n.sides?.views || []).every((w) => w.old.length <= 2), `${key}:${n.v[0]} has too many voices`);
-      for (const x of n.today || []) assert.ok(x.who && x.say && x.url.startsWith("https://"), `${key}:${n.v[0]} today`);
+      if (n.sides)
+        assert.ok(
+          n.sides.ask &&
+            n.sides.share &&
+            n.sides.views.length > 1 &&
+            n.sides.views.every((w) => w.say && w.why),
+          `${key}:${n.v[0]} sides`,
+        );
+      for (const [k, t] of [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])])
+        assert.ok(OLD_BOOKS[k] && t, `${key}:${n.v[0]} ${k}`);
+      assert.ok(
+        (n.old || []).length <= 3 &&
+          (n.today || []).length <= 2 &&
+          (n.sides?.views || []).every((w) => w.old.length <= 2),
+        `${key}:${n.v[0]} has too many voices`,
+      );
+      for (const x of n.today || [])
+        assert.ok(x.who && x.say && x.url.startsWith("https://"), `${key}:${n.v[0]} today`);
       next = n.v[1] + 1;
     }
-    assert.ok(LONGER[key] ? next === LONGER[key] + 1 : !verseExists(book, Number(chapter), next), `${key}: verse ${next} has no note`);
+    assert.ok(
+      LONGER[key] ? next === LONGER[key] + 1 : !verseExists(book, Number(chapter), next),
+      `${key}: verse ${next} has no note`,
+    );
   }
 });
 
@@ -210,7 +308,8 @@ test("every chapter has Verse by verse and Background notes, so no study button 
   for (const b of BOOKS) {
     await loadBookNotes(b.id);
     for (let c = 1; c <= b.chapters; c++) {
-      for (const id of ["verses", "history"]) assert.ok(notesFor(b.id, c)?.sections.find((s) => s.id === id)?.items.length, `${b.id}.${c}: ${id}`);
+      for (const id of ["verses", "history"])
+        assert.ok(notesFor(b.id, c)?.sections.find((s) => s.id === id)?.items.length, `${b.id}.${c}: ${id}`);
     }
   }
 });

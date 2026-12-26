@@ -111,9 +111,36 @@ initAccount();
 initInvite();
 initPopups();
 
-/* ---------- Start ---------- */
 applyAppearance();
-if (authEnabled) {
+if (authEnabled) await startAccount();
+renderAccount();
+syncVersionSwitch();
+// Once the app has settled, make sure the version lists hold every version that opens.
+setTimeout(() => checkPlanVersions(), 5000);
+initSettings();
+setRate(store.get("voiceRate"));
+$("#driveQuick").checked = driveOn();
+const start = store.get("last");
+// Saved before places were kept: start from the last chapter, dated by its last visit.
+if (!store.get("place"))
+  store.set("place", { ...start, v: 1, at: store.visit(start.book, start.chapter)?.last || "" });
+openChapter(start.book, start.chapter);
+
+updateMascot();
+setMargin(store.get("margin") && window.innerWidth >= 1000);
+showView("home"); // the app always opens on Home
+openFirstWindow();
+wireShareKey();
+setupAccountButton();
+inviteWelcome();
+initTour();
+initHelp();
+initUpdates();
+initInstall();
+initLively();
+
+// Signs the person in, then brings in the family's Bible versions and their own saved progress.
+async function startAccount() {
   setSignedInUser(await currentUser());
   if (linkArrival === "signin" && signedInUser) flag(RESET_KEY, true); // came in from the "forgot password" email
   // Someone already signed in here isn't kept waiting on a slow connection; someone who just signed
@@ -151,8 +178,20 @@ if (authEnabled) {
   else if (!(store.get("setup") || {}).done) setupSet({ password: true });
   // First-time setup only asks for a new password when they're still on the starter one.
   if ((store.get("setup") || {}).password) setSETUP_STEPS(SETUP_STEPS.filter((st) => st.id !== "password"));
-  // No key on this device yet? Use the family's shared key.
-  // Also picks up extra Bible versions the organizer shared.
+  await useFamilyKey(wait);
+  // Signed-in family members don't set up keys or accounts: the first-time steps are just
+  // name, look and study path.
+  setSETUP_STEPS(SETUP_STEPS.filter((st) => st.id !== "key"));
+  if (store.isEmpty()) await restoreBackup(wait);
+  // The name they typed when they joined with the family code.
+  if (!store.get("name").trim() && signedInUser.user_metadata?.name)
+    store.set("name", String(signedInUser.user_metadata.name).trim());
+  keepBackedUp();
+}
+
+// No key on this device yet? Use the family's shared key.
+// Also picks up extra Bible versions the organizer shared.
+async function useFamilyKey(wait) {
   setFamilyFetch(familyBible);
   const fk = await soon(getFamilyKey(), store.get("apiBibleKey") ? wait : Math.max(wait, 8000), null);
   // A real key is only ever kept on the organizer's own devices. Anyone else's, or a shared tablet
@@ -175,28 +214,23 @@ if (authEnabled) {
     if (fk.e && (newer || !store.get("esvKey"))) store.set("esvKey", fk.e);
     if (newer) store.set("familySyncedAt", fk.u);
   }
-  // Signed-in family members don't set up keys or accounts: the first-time steps are just
-  // name, look and study path.
-  setSETUP_STEPS(SETUP_STEPS.filter((st) => st.id !== "key"));
-  // New device, or the browser cleared this one? Bring back this person's own saved progress.
-  if (store.isEmpty()) {
-    const b = await soon(loadBackup(), wait, null);
-    // Only a backup with real progress, or one made after first-time setup when this device
-    // hasn't done it, replaces what's here. So an early, nearly empty backup can't undo
-    // choices just made on this device, and a new device skips setup it doesn't need.
-    const finished = (d) => Boolean(d?.setup?.done || d?.setup?.skipped);
-    if (
-      b?.data &&
-      (!store.isEmpty(b.data) || (finished(b.data) && !finished({ setup: store.get("setup") })))
-    ) {
-      store.restore(b.data);
-      applyAppearance();
-    } else if (b?.data?.merryChristmas) store.set("merryChristmas", true); // already greeted on another device
-  }
-  // The name they typed when they joined with the family code.
-  if (!store.get("name").trim() && signedInUser.user_metadata?.name)
-    store.set("name", String(signedInUser.user_metadata.name).trim());
-  // From here on, back up a few seconds after each change, and when the app is put away.
+}
+
+// New device, or the browser cleared this one? Bring back this person's own saved progress.
+async function restoreBackup(wait) {
+  const b = await soon(loadBackup(), wait, null);
+  // Only a backup with real progress, or one made after first-time setup when this device
+  // hasn't done it, replaces what's here. So an early, nearly empty backup can't undo
+  // choices just made on this device, and a new device skips setup it doesn't need.
+  const finished = (d) => Boolean(d?.setup?.done || d?.setup?.skipped);
+  if (b?.data && (!store.isEmpty(b.data) || (finished(b.data) && !finished({ setup: store.get("setup") })))) {
+    store.restore(b.data);
+    applyAppearance();
+  } else if (b?.data?.merryChristmas) store.set("merryChristmas", true); // already greeted on another device
+}
+
+// From here on, back up a few seconds after each change, and when the app is put away.
+function keepBackedUp() {
   let backupTimer = null;
   onSave(() => {
     clearTimeout(backupTimer);
@@ -222,48 +256,28 @@ if (authEnabled) {
   });
   backupNow();
 }
-renderAccount();
-syncVersionSwitch();
-// Once the app has settled, make sure the version lists hold every version that opens.
-setTimeout(() => checkPlanVersions(), 5000);
-initSettings();
-setRate(store.get("voiceRate"));
-$("#driveQuick").checked = driveOn();
-const start = store.get("last");
-// Saved before places were kept: start from the last chapter, dated by its last visit.
-if (!store.get("place"))
-  store.set("place", { ...start, v: 1, at: store.visit(start.book, start.chapter)?.last || "" });
-openChapter(start.book, start.chapter);
 
-updateMascot();
-setMargin(store.get("margin") && window.innerWidth >= 1000);
-showView("home"); // the app always opens on Home
-// The first time someone signs in goes straight into setup, once. After that the app never jumps
-// into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
-if (
-  setupState() === "new" ||
-  (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)
-) {
-  openSetup(0);
-  merryChristmas();
-} else if (setupState() === "done") maybeStartTour();
-// Came in from a "Forgot your password?" email, or still on the starter password: ask for a
-// new one. (During first-time setup the password step does this instead.)
-if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
-  const i = SETUP_STEPS.findIndex((st) => st.id === "password");
-  if ($("#setup").open && i >= 0) {
-    if (flag(RESET_KEY)) {
-      setSetupAt(i);
-      renderSetup();
-    }
-  } // the setup steps include it
-  else askNewPassword(flag(RESET_KEY) ? "reset" : "starter");
+// What opens over Home at the start, if anything: first-time setup, the tour, or a new password.
+function openFirstWindow() {
+  // The first time someone signs in goes straight into setup, once. After that the app never jumps
+  // into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
+  if (
+    setupState() === "new" ||
+    (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)
+  ) {
+    openSetup(0);
+    merryChristmas();
+  } else if (setupState() === "done") maybeStartTour();
+  // Came in from a "Forgot your password?" email, or still on the starter password: ask for a
+  // new one. (During first-time setup the password step does this instead.)
+  if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
+    const i = SETUP_STEPS.findIndex((st) => st.id === "password");
+    if ($("#setup").open && i >= 0) {
+      if (flag(RESET_KEY)) {
+        setSetupAt(i);
+        renderSetup();
+      }
+    } // the setup steps include it
+    else askNewPassword(flag(RESET_KEY) ? "reset" : "starter");
+  }
 }
-wireShareKey();
-setupAccountButton();
-inviteWelcome();
-initTour();
-initHelp();
-initUpdates();
-initInstall();
-initLively();

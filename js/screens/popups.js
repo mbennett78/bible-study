@@ -1,6 +1,5 @@
 // Gives every pop-up a Close button, and closes it when someone taps outside.
 
-/* ---------- An ✕ on every popup ---------- */
 // Any popup without its own close button gets one in the corner. It works like the Escape key,
 // so each popup tidies up (or, for setup, skips for now) exactly as it does today.
 const HAS_X =
@@ -15,7 +14,6 @@ const outsideOf = (d, e) => {
 };
 let pressedOutside = null;
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initPopups() {
   HTMLDialogElement.prototype.showModal = function showModalWithX(...args) {
     if (!this.querySelector(HAS_X)) {

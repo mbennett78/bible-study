@@ -29,7 +29,6 @@ import { railMode, showView } from "./navigation.js";
 import { openChapter } from "./reader.js";
 import { easterOf } from "./seasonal-prayers.js";
 
-/* ---------- Study partner: the built-in Bible helper, or the person's own AI ---------- */
 // Only the family's shared Bible helper; nobody is sent off to other AI sites.
 // "" is the built-in helper: it answers right here in the chat, paid for by the family's
 // prepaid AI credits with daily and monthly limits (supabase/functions/study-partner).
@@ -536,7 +535,6 @@ export const setScaredAt = (value) => {
   scaredAt = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initBuddyChat() {
   document.addEventListener("input", (e) => {
     if (e.target?.id === "partnerQ") lookUp();

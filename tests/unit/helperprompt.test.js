@@ -6,7 +6,10 @@ import { readFileSync } from "node:fs";
 // (js/buddy/buddy.js) can't be imported here without a page, so read the action names from the file.
 const fn = readFileSync(new URL("../../supabase/functions/study-partner/index.ts", import.meta.url), "utf8");
 const buddy = readFileSync(new URL("../../js/buddy/buddy.js", import.meta.url), "utf8");
-const actions = buddy.slice(buddy.indexOf("export const BUDDY_ACTIONS"), buddy.indexOf("\n};", buddy.indexOf("export const BUDDY_ACTIONS")));
+const actions = buddy.slice(
+  buddy.indexOf("export const BUDDY_ACTIONS"),
+  buddy.indexOf("\n};", buddy.indexOf("export const BUDDY_ACTIONS")),
+);
 const known = new Set([...actions.matchAll(/^\s{2}(\w+): \{/gm)].map((m) => m[1]));
 
 test("every action the helper may ask for is one Buddy can really do", () => {

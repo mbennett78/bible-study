@@ -16,7 +16,6 @@ export function closeLockCard() {
   }
 }
 
-/* ---------- Journal (with optional passcode) ---------- */
 let journalUnlocked = false;
 async function hashCode(code) {
   const data = new TextEncoder().encode(`bible-study:${code}`);
@@ -217,7 +216,6 @@ export const setJournalUnlocked = (value) => {
   journalUnlocked = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initJournalLock() {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") closeLockCard();

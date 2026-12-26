@@ -7,14 +7,14 @@
 //   bg: "plain" | "lines" | "grid"; each stroke has a colour c, a size z, hl for highlighter,
 //   and d: its points as "x,y,p" (p is pressure 0-9), the first in full and the rest as steps.
 
-export const PENS = [
+const PENS = [
   ["#1f2937", "Black"],
   ["#1d4ed8", "Blue"],
   ["#b91c1c", "Red"],
   ["#15803d", "Green"],
   ["#7c3aed", "Purple"],
 ];
-export const MARKERS = [
+const MARKERS = [
   ["#facc15", "Yellow"],
   ["#4ade80", "Green"],
   ["#f472b6", "Pink"],
@@ -30,11 +30,11 @@ const PAPER = [
   ["lines", "Lines"],
   ["grid", "Grid"],
 ];
-export const SKETCH = { w: 800, h: 500 };
-export const PAGE = { w: 800, h: 1035 };
+const SKETCH = { w: 800, h: 500 };
+const PAGE = { w: 800, h: 1035 };
 const r1 = (v) => Math.round(v * 10) / 10;
 
-export function encodePoints(pts) {
+function encodePoints(pts) {
   let px = 0,
     py = 0,
     pp = 0;
@@ -49,7 +49,7 @@ export function encodePoints(pts) {
     .join(",");
 }
 
-export function decodePoints(d) {
+function decodePoints(d) {
   const v = String(d || "")
       .split(",")
       .map(Number),
@@ -77,7 +77,7 @@ function centerPath(pts) {
 }
 
 // The pen: an outline that is thicker where the Pencil pressed harder, with round ends.
-export function strokePath(pts, size) {
+function strokePath(pts, size) {
   if (!pts.length) return "";
   const w = (p) => size * (0.45 + (0.75 * p) / 9);
   // Soften the wobble of the hand a little.

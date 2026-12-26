@@ -8,7 +8,6 @@ import { verseFromHtml } from "./home.js";
 import { openPassageTab } from "./open-passages.js";
 import { norm } from "./passage-picker.js";
 
-/* ---------- My Notes: from the Journal page, reading, study path and general notes ---------- */
 // Scripture references written in plain text ("John 3:16", "1 Cor 13:4-7", "Ps 23") are found
 // so they can open the passage right there.
 const REF_ABBR = {
@@ -186,7 +185,6 @@ async function refPeek(key) {
   }
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initScriptureLinks() {
   peekSheet.className = "word-sheet peek-sheet";
   peekSheet.setAttribute("aria-label", "Passage");

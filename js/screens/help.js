@@ -5,8 +5,6 @@ import { $, esc } from "../core/dom.js";
 import { printPages } from "./printing.js";
 import { startTour } from "./tour.js";
 
-/* ---------- ❓ Help: tips for the screen you're on, and the tour ---------- */
-
 // Settings stays short: each group folds into one row with a line saying what's inside, and
 // only one group is open at a time. All start folded, so every one can be seen at a glance.
 // Each has an icon and one of the look's four study colors.
@@ -124,7 +122,6 @@ function openHelp() {
   });
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initHelp() {
   // Settings: the user guide at the top, and quick jumps to each group of settings.
   $("#guideList").innerHTML = GUIDE.map(

@@ -155,7 +155,6 @@ export const setSegment = (value) => {
   segment = value;
 };
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initMyReading() {
   $("#favBtn").addEventListener("click", () => {
     const { book, chapter } = store.get("last");

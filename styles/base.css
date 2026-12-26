@@ -23,18 +23,6 @@
   --tabbar-total: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); /* measured by js/screens/navigation.js */
   color-scheme: light;
 }
-:root[data-style="feminine"] {
-  --page: #8e6a6f;
-  --page-deep: #7a585d;
-  --on-page: #fbf4f2;
-  --on-page-muted: #ead6d5;
-  --accent: #8e5f66;
-  --accent-soft: #f5e8e8;
-  --line: #eee2e0;
-  --text: #33282a;
-  --muted: #6e6262;
-  --warm: #c46f7c;
-}
 :root[data-style="masculine"] {
   --page: #3b2b20;
   --page-deep: #2e2119;

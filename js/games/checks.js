@@ -90,7 +90,7 @@ const idFor = (ref, text) => {
 };
 const inBank = new Map(TRIVIA.map((q) => [q.id, q]));
 
-export function readChecks(book, chapters) {
+function readChecks(book, chapters) {
   const out = {};
   for (const [ch, rows] of Object.entries(chapters)) {
     const ref = `${book}.${ch}`;

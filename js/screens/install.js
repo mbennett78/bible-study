@@ -3,11 +3,9 @@ import { $ } from "../core/dom.js";
 import { isApple, standalone } from "./sign-in.js";
 import { setUpdateReady } from "./updates.js";
 
-/* ---------- Home-screen install ---------- */
 const isAndroid = /Android/.test(navigator.userAgent);
 let installEvent = null;
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initInstall() {
   if (standalone) $("#installCard").hidden = true;
   else {

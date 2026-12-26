@@ -4,7 +4,6 @@ import { store } from "../core/store.js";
 import { applyAppearance } from "./appearance.js";
 import { dailyOn } from "./home.js";
 
-/* ---------- Seasonal prayers for the Easter, Thanksgiving and Christmas looks ---------- */
 const SEASON_PRAYERS = {
   easter: {
     title: "An Easter prayer",

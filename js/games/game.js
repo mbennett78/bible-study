@@ -10,7 +10,7 @@ import { BUDDY_SVG } from "../buddy/buddy.js";
 export const MAX_PLAYERS = 20;
 const BOOK_NAME = Object.fromEntries(BOOKS.map((b) => [b.id, b.name]));
 // Every fourth question is golden: worth double stars.
-export const isGolden = (turn) => turn % 4 === 3;
+const isGolden = (turn) => turn % 4 === 3;
 const bookAt = Object.fromEntries(BOOKS.map((b, i) => [b.id, i]));
 const range = (from, to) => (b) => bookAt[b] >= bookAt[from] && bookAt[b] <= bookAt[to];
 export const SCOPES = [
@@ -196,7 +196,7 @@ export const BADGES = [
 // Kept per person (it lives in their own saved data, so each person on a shared tablet has
 // their own). mastered: question ids answered right at least once. best: best % per part of
 // the Bible. goal: questions a week (0 = no goal). week: { start, n } for the current week.
-export const GOALS = [0, 10, 25, 50, 100];
+const GOALS = [0, 10, 25, 50, 100];
 export const emptyProgress = () => ({
   mastered: [],
   best: {},
@@ -288,7 +288,7 @@ export function recordSolo(mine, scopeId, results, now = new Date(), game = {}) 
 }
 
 // Cheerful words for a right answer, kind words for a miss, and a shout for a run of right answers.
-export const CHEERS = [
+const CHEERS = [
   "Right!",
   "Yes!",
   "You got it!",
@@ -298,7 +298,7 @@ export const CHEERS = [
   "Exactly!",
   "Nicely done!",
 ];
-export const KIND = ["Not quite.", "Good try!", "Close one.", "Now you know!"];
+const KIND = ["Not quite.", "Good try!", "Close one.", "Now you know!"];
 export function streakShout(n) {
   if (n >= 10) return `🔥 ${n} in a row! Unstoppable!`;
   if (n === 7) return "🔥 7 in a row! A perfect number!";

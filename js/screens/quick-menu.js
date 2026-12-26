@@ -10,7 +10,6 @@ import { quest } from "./games.js";
 import { showView } from "./navigation.js";
 import { goToPlace } from "./place.js";
 
-/* ---------- Quick menu: look, pictures, and features each person can show or hide ---------- */
 export const FEATURES = [
   { id: "listen", label: "Read-aloud bar", hint: "Play, speed and drive mode at the top of each chapter" },
   {
@@ -128,7 +127,6 @@ function renderBuddyToggles() {
     );
 }
 
-// Sets up this part of the page when the app opens. app.js calls these in order.
 export function initQuickMenu() {
   renderBuddyToggles();
   $("#menuBtn").addEventListener("click", () => {
