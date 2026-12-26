@@ -5099,8 +5099,7 @@ function renderNotes(book, chapter) {
     return;
   }
   const srcKeys = Object.keys(n.sources);
-  const nt = BOOKS.findIndex((b) => b.id === book) >= BOOKS.findIndex((b) => b.id === "MAT");
-  const about = (id) => { const t = (nt && ABOUT[`${id}NT`]) || ABOUT[id]; return t ? `<p class="notes-about">${esc(t)}</p>` : ""; };
+  const about = (id) => ABOUT[id] ? `<p class="notes-about">${esc(ABOUT[id])}</p>` : "";
   const cite = (ids) => ids?.length ? ` <button class="cite" data-cite="${ids[0]}">[${ids.map((k) => srcKeys.indexOf(k) + 1).join(", ")}]</button>` : "";
   // "Read more" links straight to each source (its own page, or a library search).
   const readMore = (ids) => ids?.length ? `<p class="read-more"><span>Read more:</span> ${ids.map((k) => { const t = sourceText(n.sources[k]); const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""); return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`; }).join(" · ")}</p>` : "";
@@ -5133,13 +5132,16 @@ function renderNotes(book, chapter) {
       <div class="ev-key">${Object.keys(EVIDENCE).map((k) => `<p>${ev(k)} ${esc(EVIDENCE[k].tip)}</p>`).join("")}</div>`;
   } else {
     const s2 = secFor(notesTab);
-    body = s2.items.map((it) => it.ref
+    const itemHtml = (it) => it.ref
       ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${it.html ? `<div class="full-note">${it.html}</div>` : `<p>${esc(it.text)}${cite(it.src)}</p>`}</div>`
       : it.word
       ? `<div class="note-item word-item"><div class="word-line"><span class="orig" lang="${s2.lang === "Hebrew" ? "he" : "el"}" dir="${s2.lang === "Hebrew" ? "rtl" : "ltr"}">${esc(it.word)}</span><span class="say">${esc(it.say)}</span><span class="means">“${esc(it.means)}”</span>${ev(it.ev)}</div>
         ${it.strongs ? `<p class="strongs"><span class="strongs-num">Strong's ${esc(it.strongs)}</span>${it.count ? ` Used ${esc(it.count)} in the ${s2.lang === "Hebrew" ? "Hebrew Old Testament" : "Greek New Testament"}.` : ""}</p>` : ""}
         <p>${esc(it.text)}${cite(it.src)}</p></div>`
-      : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`).join("");
+      : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
+    // Christian views come first. Readings from other faiths (other: true) sit in their own part below.
+    const list = (items) => items.map(itemHtml).join(""), other = s2.items.filter((it) => it.other);
+    body = s2.id !== "views" ? list(s2.items) : `<h4 class="views-part">Christian views</h4>${list(s2.items.filter((it) => !it.other))}${other.length ? `<h4 class="views-part">More perspectives</h4>${list(other)}` : ""}`;
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang) body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
   }

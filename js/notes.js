@@ -19,8 +19,7 @@ export const ABOUT = {
   history: "Background: the history, culture and archaeology behind the chapter. Each note is labeled with how firm the evidence is.",
   geography: "Geography: the land itself, and how it shapes the story.",
   words: "Key words: important words in the original language, what they mean, and how they're used elsewhere in the Bible.",
-  views: "Scholars and views: how careful Bible scholars read this passage, the reasons they give, and the questions others raise. These are interpretations, not Scripture. Each view is given in its best light, with sources you can open and read for yourself, and the common ground comes last.",
-  viewsNT: "Here's how different Christians interpret this passage.", // Melissa's words, on their own (Dec 25, 2026)
+  views: "These are different perspectives and interpretations of this passage.", // Melissa's words, on their own (Dec 25, 2026)
   xref: "Cross-references: other passages on the same subject. Scripture is the best explainer of Scripture.",
   search: "Find a verse: type what it's about (a story, or a topic like baptism or worry) or the words you remember. You'll get a list of passages, and your Bible helper can find the rest.",
   sources: "Sources: the commentaries, lexicons and studies behind these notes. Tap Look it up to open the source, or to find the book in a library.",
@@ -762,7 +761,7 @@ export const NOTES = {
       ] },
       { id: "views", title: "Scholars and views", items: [
         { head: "One person, the coming Messiah", who: "Messianic reading", src: ["motyer", "oswalt"], text: "Many scholars read the servant as one individual. He suffers for \"my people\" (53:8), is innocent (53:9), and is silent in his suffering, things the prophets never say of the nation. Some ancient Jewish writings, such as the Aramaic Targum of Isaiah, also applied parts of this song to the Messiah. The New Testament writers read it as fulfilled in Jesus." },
-        { head: "The people of Israel", who: "Corporate reading", src: ["oswalt"], text: "Other interpreters, including the medieval Jewish scholar Rashi and many modern scholars, read the servant as Israel, the faithful nation suffering in exile among the nations, who will one day see that Israel suffered for them." },
+        { head: "The people of Israel", who: "Corporate reading", other: true, src: ["oswalt"], text: "Other interpreters, including the medieval Jewish scholar Rashi and many modern scholars, read the servant as Israel, the faithful nation suffering in exile among the nations, who will one day see that Israel suffered for them." },
         { head: "Both at once", who: "Combined reading", src: ["motyer"], text: "Some see a pattern in Isaiah: the servant begins as the nation (41:8), but Israel fails, so one true Israelite fulfills Israel's calling. On this view, the servant is the One who embodies His people." },
       ] },
     ],
