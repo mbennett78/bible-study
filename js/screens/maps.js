@@ -371,7 +371,7 @@ export function mapSvg(map, W = 340) {
     ${hasEden ? `<circle class="map-dot map-eden" cx="${W - 128}" cy="12" r="4"/><text class="nm-key" x="${W - 120}" y="16">${esc(map.maybe || "Possible site of Eden")}</text>` : ""}</g>`;
   const compass = `<g class="map-compass" transform="translate(${W - 15} 18)"><circle r="11"/><path d="M0 -8L3 0L0 -1.5L-3 0Z"/><text y="8" text-anchor="middle">N</text></g>`;
   const unit = miles < 1 ? `${miles} mile` : `${miles} ${miles === 1 ? "mile" : "miles"}`;
-  return `<svg class="notes-map" viewBox="0 0 ${W} ${H + KH}" role="img" aria-label="Map: ${esc(map.caption || "")}">
+  return `<svg class="notes-map" viewBox="0 0 ${W} ${H + KH}" role="group" aria-label="Map: ${esc(map.caption || "")}">
     <defs><clipPath id="mapClip${u}"><rect width="${W}" height="${H + KH}" rx="12"/></clipPath>
       <clipPath id="mapArea${u}"><rect width="${W}" height="${H}"/></clipPath>
       ${map.city ? "" : `<clipPath id="mapSea${u}"><path clip-rule="evenodd" d="M-20 -20H${W + 20}V${H + 20}H-20Z${coast}"/></clipPath>`}</defs>

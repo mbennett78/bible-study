@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_bm_cyrus: { text: "The Cyrus Cylinder, British Museum", url: "https://www.britishmuseum.org/collection/object/W_1880-0617-1941" },
   web_psalm2: { text: "Psalm 2, Wikipedia", url: "https://en.wikipedia.org/wiki/Psalm_2" },
   web_laments: { text: "What are the Psalms of Lament? Bible Hub", url: "https://biblehub.com/q/what_are_the_psalms_of_lament.htm" },
   dict_maskil: { text: "Bible dictionaries on \"Maskil\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/m/maskil.htm" },
@@ -79,12 +80,12 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   5: {
     intro: "A morning prayer. \"In the morning, O LORD, You will hear my voice; in the morning I will order my prayer to You and eagerly watch.\" God takes no pleasure in wickedness. David enters God's house by His lovingkindness. He prays that all who take refuge in God will be glad and sing for joy.",
     v: [
-      ["5:3", "In the morning... I will eagerly watch", "Praying and then watching for God's answer."],
+      ["5:3", "In the morning I will... eagerly watch", "Praying and then watching for God's answer."],
       ["5:7", "By Your abundant lovingkindness I will enter Your house", "David does not come to God's house because he is good enough. He comes because of God's great steadfast love, bowing in reverence."],
       ["5:11-12", "You surround him with favor as with a shield", "Those who take refuge in God can sing for joy. He covers the righteous with favor like a large shield."],
     ],
     bg: [["A morning prayer", "\"In the morning I will order my prayer to You and eagerly watch\" (5:3). The temple's day began with a morning sacrifice, and many believers have made morning the time to bring the day to God.", "good", ["craigie", "kidner"]]],
-    w: [["בֹּקֶר", "boqer", "H1242", "morning", "The time of new light. \"His mercies are new every morning\" (Lamentations 3:23). David says God hears his voice in the morning (5:3).", ["halot", "craigie"]]],
+    w: [["בֹּקֶר", "boqer", "H1242", "morning", "The time of new light. God's kindnesses \"are new every morning\" (Lamentations 3:23). David says God hears his voice in the morning (5:3).", ["halot", "craigie"]]],
     refs: [["MRK.1", "Mark 1:35", "Jesus prayed early in the morning"], ["PSA.143", "Psalm 143:8", "Let me hear Your lovingkindness in the morning"]],
   },
   6: {
@@ -102,7 +103,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     v: [
       ["7:1", "In You I have taken refuge", "Falsely accused by a man named Cush, David runs to God for refuge and asks to be saved from those chasing him."],
       ["7:9", "The righteous God tries the hearts and minds", "God sees what no one else can, testing hearts and minds. He knows the truth when others accuse us."],
-      ["7:15", "He has dug a pit and fallen into it", "The one who digs a pit for others falls into it himself. Evil often turns back on the one who plans it."],
+      ["7:15", "He has dug a pit... and has fallen into the hole which he made", "The one who digs a pit for others falls into it himself. Evil often turns back on the one who plans it."],
     ],
     bg: [["Cush the Benjamite", "The heading says David sang this concerning \"Cush, a Benjamite.\" He is not named anywhere else. Since Saul came from the tribe of Benjamin, many think Cush was one of Saul's men who slandered David.", "good", ["craigie", "kidner"]]],
     w: [["צֶדֶק", "tsedeq", "H6664", "righteousness", "Being right by God's standard. David asks God to judge him by his righteousness in this case (7:8), and ends by thanking the LORD \"according to His righteousness\" (7:17).", ["halot", "vangemeren"]]],
@@ -123,7 +124,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   9: {
     intro: "David gives thanks with all his heart and tells of God's wonders. God has judged the nations and sits as King forever. \"The LORD also will be a stronghold for the oppressed.\" Those who know God's name will put their trust in Him, because He has not forsaken those who seek Him.",
     v: [
-      ["9:1", "I will give thanks with all my heart", "David will thank the LORD with all his heart, and tell of all His wonderful deeds."],
+      ["9:1", "I will give thanks to the LORD with all my heart", "David will thank the LORD with all his heart, and tell of all His wonderful deeds."],
       ["9:9", "A stronghold for the oppressed", "The LORD is a stronghold for the oppressed, a safe high place in times of trouble."],
       ["9:10", "Those who know Your name will put their trust in You", "Those who know God's name, who know what He is like, trust Him, because He has never abandoned those who seek Him."],
     ],
@@ -154,9 +155,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["HAB.2", "Habakkuk 2:20", "The LORD is in His holy temple"], ["MAT.5", "Matthew 5:8", "The pure in heart shall see God"]],
   },
   12: {
-    intro: "\"Help, LORD, for the godly man ceases to be.\" People speak lies and flattery. God promises to arise for the afflicted. In contrast to lying lips, \"The words of the LORD are pure words, as silver tried in a furnace, refined seven times.\"",
+    intro: "\"Help, LORD, for the godly man ceases to be.\" People speak lies and flattery. God promises to arise for the afflicted. In contrast to lying lips, \"The words of the LORD are pure words, as silver tried in a furnace on the earth, refined seven times.\"",
     v: [
-      ["12:2", "With flattering lips and a double heart", "Everyone seems to lie to each other, flattering with their lips while their hearts say something else."],
+      ["12:2", "With flattering lips and with a double heart", "Everyone seems to lie to each other, flattering with their lips while their hearts say something else."],
       ["12:5", "Now I will arise, says the LORD", "Into the noise of lying voices, God speaks. Because the poor are oppressed, He will rise up and keep them safe."],
       ["12:6", "Refined seven times", "Silver refined seven times has every bit of impurity burned out. God's words are like that, completely pure and true."],
     ],
@@ -198,7 +199,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["PSA.24", "Psalm 24:3-4", "Who may ascend the hill of the LORD?"], ["MAT.5", "Matthew 5:37", "Let your yes be yes"]],
   },
   16: {
-    intro: "\"Preserve me, O God, for I take refuge in You.\" The LORD is David's portion and cup; the boundary lines have fallen for him in pleasant places. He sets the LORD always before him. \"You will not abandon my soul to Sheol, nor allow Your Holy One to undergo decay.\" In God's presence is fullness of joy.",
+    intro: "\"Preserve me, O God, for I take refuge in You.\" The LORD is David's portion and cup; the boundary lines have fallen for him in pleasant places. He sets the LORD always before him. \"You will not abandon my soul to Sheol; nor will You allow Your Holy One to undergo decay.\" In God's presence is fullness of joy.",
     v: [
       ["16:5", "The LORD is the portion of my inheritance", "When Israel's land was divided, the priests received no land; the LORD was their portion (Numbers 18:20). David says God Himself is his share."],
       ["16:6", "The lines have fallen to me in pleasant places", "Land was measured out with lines. David says his share has fallen in pleasant places, and he is content."],
@@ -223,7 +224,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   18: {
     intro: "David's great song of thanks after God rescued him from Saul and all his enemies. \"I love You, O LORD, my strength. The LORD is my rock and my fortress and my deliverer.\" He cried out, and God came down in storm and earthquake to rescue him. God trains his hands for war and makes his feet like deer's feet.",
     v: [
-      ["18:2", "My rock, my fortress, my deliverer", "This psalm is also in 2 Samuel 22, sung when God rescued David from Saul. Rock, fortress, shield, stronghold: David piles up pictures of safety."],
+      ["18:2", "My rock and my fortress and my deliverer", "This psalm is also in 2 Samuel 22, sung when God rescued David from Saul. Rock, fortress, shield, stronghold: David piles up pictures of safety."],
       ["18:16", "He drew me out of many waters", "Trouble rushed over David like floodwaters. God reached down from on high and pulled him out."],
       ["18:30", "As for God, His way is blameless", "God's way is perfect, and His word has been tested and proven true. He is a shield to all who take refuge in Him."],
       ["18:33", "He makes my feet like hinds' feet", "Deer can leap across rocky heights without slipping. God gives David steady feet on dangerous ground."],
@@ -263,13 +264,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["PSA.20", "Psalm 20", "The prayer before battle"]],
   },
   22: {
-    intro: "\"My God, my God, why have You forsaken me?\" The sufferer is scorned and mocked: \"He trusts in the LORD; let Him deliver him.\" His bones are out of joint, his strength dried up, \"they pierced my hands and my feet,\" and they cast lots for his clothing. Then the psalm turns to praise: God has answered, and all the ends of the earth will turn to the LORD. \"He has done it.\"",
+    intro: "\"My God, my God, why have You forsaken me?\" The sufferer is scorned and mocked: \"Commit yourself to the LORD; let Him deliver him.\" His bones are out of joint, his strength dried up, \"they pierced my hands and my feet,\" and they cast lots for his clothing. Then the psalm turns to praise: God has answered, and all the ends of the earth will turn to the LORD. \"He has performed it.\"",
     v: [
       ["22:1", "My God, my God, why have You forsaken me?", "David's cry of feeling abandoned by God. Jesus prayed this first line from the cross (Matthew 27:46). The psalm goes on to end in praise (22:22-31)."],
       ["22:7-8", "Let Him deliver him", "Mockers sneer: he trusted the LORD, let God rescue him. The religious leaders used almost the same words at the cross (Matthew 27:43)."],
       ["22:16", "They pierced my hands and my feet", "Most English Bibles read \"they pierced my hands and my feet,\" following the ancient Greek translation; the standard Hebrew text reads \"like a lion.\" Christians have long seen the crucifixion here."],
-      ["22:18", "They cast lots for my clothing", "Dividing a man's clothes means they expected him to die. John 19:23-24 tells how the soldiers did exactly this at the cross."],
-      ["22:31", "He has done it", "Some hear an echo in Jesus' \"It is finished.\""],
+      ["22:18", "For my clothing they cast lots", "Dividing a man's clothes means they expected him to die. John 19:23-24 tells how the soldiers did exactly this at the cross."],
+      ["22:31", "He has performed it", "Some hear an echo in Jesus' \"It is finished.\""],
     ],
     why: "Psalm 22:16 is read differently in the Hebrew manuscripts, and scholars weigh how it relates to Jesus' crucifixion.",
     views: [
@@ -277,7 +278,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["\"Like a lion\"", "The standard Hebrew text reads \"like a lion, my hands and my feet,\" a broken phrase that some read as lions mauling; translators who follow it often still see the psalm as pointing to Christ's suffering.", ["wilson"]],
     ],
     common: "All agree the Gospels use Psalm 22 to describe Jesus' death, and that the psalm moves from abandonment to worldwide praise.",
-    bg: [["Psalm 22 at the cross", "Jesus cried the first line from the cross in Aramaic: \"Eli, Eli, lema sabachthani?\" (Matthew 27:46; Mark 15:34). The Gospels also see the mocking crowd (22:7-8) and the dividing of His clothes by lot (22:18; John 19:24) in this psalm. It ends in praise.", "strong", ["craigie", "kidner"]]],
+    bg: [["Psalm 22 at the cross", "Jesus cried the first line from the cross in Aramaic: \"Eli, Eli, lama sabachthani?\" (Matthew 27:46; Mark 15:34). The Gospels also see the mocking crowd (22:7-8) and the dividing of His clothes by lot (22:18; John 19:24) in this psalm. It ends in praise.", "strong", ["craigie", "kidner"]]],
     w: [["עָזַב", "azab", "H5800", "to forsake, abandon", "\"My God, my God, why have You forsaken me?\" (22:1). It is the cry of one who still says \"my God\" even when God feels far away.", ["halot", "vangemeren"]]],
     refs: [["MAT.27", "Matthew 27:35-46", "The crucifixion"], ["JHN.19", "John 19:23-24", "They divided My garments"], ["HEB.2", "Hebrews 2:12", "I will proclaim Your name to My brethren"]],
   },
@@ -329,7 +330,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     v: [
       ["28:1", "Do not be deaf to me", "David's worst fear is that God would stay silent. Without God's answer, he would be like those going down to the grave."],
       ["28:7", "The LORD is my strength and my shield", "God heard him. David's heart trusts the LORD, his strength and shield, and bursts into song."],
-      ["28:9", "Be their shepherd and carry them forever", "David ends by praying for all God's people: save them, bless them, shepherd them and carry them forever."],
+      ["28:9", "Be their shepherd also, and carry them forever", "David ends by praying for all God's people: save them, bless them, shepherd them and carry them forever."],
     ],
     bg: [["Hands lifted toward the sanctuary", "Israelites often prayed standing with hands raised. David lifts his hands \"toward Your holy sanctuary\" (28:2), the inner room of God's house where the ark was kept.", "good", ["craigie", "kidner"]]],
     refs: [["ISA.40", "Isaiah 40:11", "He will carry the lambs"]],
@@ -349,7 +350,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     v: [
       ["30:5", "Weeping may last for the night", "God's anger lasts only a moment, but His favor lasts a lifetime. Weeping may stay for a night, but joy comes in the morning."],
       ["30:6", "I will never be moved", "When things went well, David felt he could never be shaken. He learned his security was God's favor, not his success (30:7)."],
-      ["30:11", "You have turned my mourning into dancing", "God changed David's sackcloth of mourning into clothes of joy. His grief turned into dancing."],
+      ["30:11", "You have turned for me my mourning into dancing", "God changed David's sackcloth of mourning into clothes of joy. His grief turned into dancing."],
     ],
     bg: [["\"At the dedication of the house\"", "The heading calls Psalm 30 a song for the dedication of the house. In later Jewish practice it was sung at Hanukkah, the feast remembering the temple's rededication in 164 BC.", "good", ["craigie", "wilson"]]],
     w: [["רֶגַע", "rega", "H7281", "moment", "\"His anger is but for a moment, His favor is for a lifetime; weeping may last for the night, but a shout of joy comes in the morning\" (30:5).", ["halot", "craigie"]]],
@@ -369,8 +370,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   32: {
     intro: "\"How blessed is he whose transgression is forgiven, whose sin is covered!\" When David kept silent about his sin, his body wasted away. When he confessed, God forgave. God promises, \"I will instruct you and teach you in the way which you should go; I will counsel you with My eye upon you.\" Do not be like a stubborn mule.",
     v: [
-      ["32:1-2", "How blessed is he whose sin is covered", "Blessed is the person whose sin is forgiven and covered. Paul quotes these verses in Romans 4:7-8 to show that God forgives by grace."],
-      ["32:3", "When I kept silent, my body wasted away", "While David hid his sin, he felt worn out in body and soul, as if drying up in summer heat (32:4)."],
+      ["32:1-2", "Whose sin is covered", "Blessed is the person whose sin is forgiven and covered. Paul quotes these verses in Romans 4:7-8 to show that God forgives by grace."],
+      ["32:3", "When I kept silent about my sin, my body wasted away", "While David hid his sin, he felt worn out in body and soul, as if drying up in summer heat (32:4)."],
       ["32:5", "I acknowledged my sin to You", "When David finally confessed his sin to God instead of covering it, God forgave him."],
       ["32:8", "I will instruct you and teach you", "God speaks: I will teach you the way to go and watch over you. Do not be like a stubborn mule that must be pulled (32:9)."],
     ],
@@ -393,7 +394,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   34: {
     intro: "Written when David pretended to be insane before the Philistine king. \"I will bless the LORD at all times.\" David sought the LORD, and He delivered him from all his fears. \"O taste and see that the LORD is good.\" \"The LORD is near to the brokenhearted.\" He keeps all the bones of the righteous; not one is broken.",
     v: [
-      ["34:4", "He delivered me from all my fears", "The heading links this psalm to David pretending to be mad before a Philistine king (1 Samuel 21:10-15). He sought the LORD, and God freed him from all his fears."],
+      ["34:4", "Delivered me from all my fears", "The heading links this psalm to David pretending to be mad before a Philistine king (1 Samuel 21:10-15). He sought the LORD, and God freed him from all his fears."],
       ["34:8", "O taste and see that the LORD is good", "David invites us to try God for ourselves, like tasting good food. Those who take refuge in Him are blessed."],
       ["34:18", "The LORD is near to the brokenhearted", "God does not stay away from people in pain. He comes close to the brokenhearted and saves those crushed in spirit."],
       ["34:20", "Not one of them is broken", "John applies this to Jesus (John 19:36)."],
@@ -417,7 +418,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "The wicked have no fear of God before their eyes. But God's lovingkindness reaches to the heavens, His faithfulness to the skies. People take refuge in the shadow of His wings and drink from the river of His delights. \"For with You is the fountain of life; in Your light we see light.\"",
     v: [
       ["36:1", "There is no fear of God before his eyes", "The wicked man has no fear of God at all. Paul quotes this line in Romans 3:18 to show how deep sin goes."],
-      ["36:5", "Your lovingkindness extends to the heavens", "In contrast to the wicked, God's steadfast love reaches the heavens and His faithfulness the clouds. It has no limit."],
+      ["36:5", "Your lovingkindness, O LORD, extends to the heavens", "In contrast to the wicked, God's steadfast love reaches the heavens and His faithfulness the clouds. It has no limit."],
       ["36:9", "In Your light we see light", "God is the fountain of life. Only in His light can we see anything truly."],
     ],
     bg: [["The fountain of life", "Psalm 36 sets the wicked man's self-flattery (36:1-4) beside God's love that reaches the heavens. \"With You is the fountain of life; in Your light we see light\" (36:9). Jesus uses both pictures, living water and light (John 4:14; 8:12).", "good", ["craigie", "kidner"]]],
@@ -481,7 +482,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["JHN.13", "John 13:18", "He who eats My bread"], ["MAT.5", "Matthew 5:7", "Blessed are the merciful"]],
   },
   42: {
-    intro: "Book Two opens. \"As the deer pants for the water brooks, so my soul pants for You, O God.\" Far from the temple, the psalmist remembers leading crowds to worship. Tears have been his food while people ask, \"Where is your God?\" He talks to himself: \"Why are you in despair, O my soul? Hope in God, for I shall again praise Him.\"",
+    intro: "Book Two opens. \"As the deer pants for the water brooks, so my soul pants for You, O God.\" Far from the temple, the psalmist remembers leading crowds to worship. Tears have been his food while people ask, \"Where is your God?\" He talks to himself: \"Why are you in despair, O my soul?... Hope in God, for I shall again praise Him.\"",
     v: [
       ["42:1", "As the deer pants for the water brooks", "Like a deer desperate for water in a dry land, the psalmist longs for God Himself."],
       ["42:3", "My tears have been my food", "He has cried day and night while others mock, Where is your God? The psalms give us words for honest grief."],
@@ -506,9 +507,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["PSA.42", "Psalm 42", "The first half"], ["JHN.14", "John 14:6", "I am the way, the truth"]],
   },
   44: {
-    intro: "The people remember what God did for their fathers: not by their own sword did they win the land, but by God's right hand. Yet now they have been defeated and scattered, though they have not forgotten God. \"For Your sake we are killed all day long.\" They cry, \"Awake, why do You sleep, O Lord?\"",
+    intro: "The people remember what God did for their fathers: not by their own sword did they win the land, but by God's right hand. Yet now they have been defeated and scattered, though they have not forgotten God. \"For Your sake we are killed all day long.\" They cry, \"Arouse Yourself, why do You sleep, O Lord?\"",
     v: [
-      ["44:3", "Not by their own sword", "Israel did not take the land by its own strength. God's hand, His arm and the light of His face won it."],
+      ["44:3", "By their own sword they did not possess the land", "Israel did not take the land by its own strength. God's hand, His arm and the light of His face won it."],
       ["44:17", "We have not forgotten You", "The people are suffering, yet they have not forgotten God or broken His covenant. Some suffering has no obvious cause."],
       ["44:22", "For Your sake we are killed all day long", "For God's sake they face death all day long. Paul quotes this in Romans 8:36, then says nothing can separate us from God's love."],
       ["44:26", "Redeem us for the sake of Your lovingkindness", "The psalm ends with a plea: rise up and help us, and rescue us because of Your steadfast love."],
@@ -553,7 +554,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["GEN.12", "Genesis 12:3", "All families blessed in Abraham"], ["ACT.1", "Acts 1:9-11", "Jesus ascends"]],
   },
   48: {
-    intro: "\"Great is the LORD, and greatly to be praised, in the city of our God.\" Mount Zion is beautiful, the joy of the whole earth. Kings came and fled in panic. \"We have thought on Your lovingkindness, O God, in the midst of Your temple.\" Walk about Zion and tell the next generation: \"This is God, our God forever.\"",
+    intro: "\"Great is the LORD, and greatly to be praised, in the city of our God.\" Mount Zion is beautiful, the joy of the whole earth. Kings came and fled in panic. \"We have thought on Your lovingkindness, O God, in the midst of Your temple.\" Walk about Zion and tell the next generation: \"For such is God, our God forever and ever.\"",
     v: [
       ["48:1", "Great is the LORD", "The LORD is great and greatly to be praised in Jerusalem, His holy mountain."],
       ["48:9", "We have thought on Your lovingkindness", "Inside God's temple, worshipers stop to think about His steadfast love."],
@@ -584,7 +585,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["50:15", "Call upon Me in the day of trouble", "God invites His people to call on Him in trouble. He will rescue them, and they will honor Him."],
       ["50:23", "He who offers a sacrifice of thanksgiving honors Me", "A thankful heart honors God, and to the one who walks rightly God will show His salvation."],
     ],
-    bg: [["God takes His people to court", "Psalm 50 is the first psalm of Asaph, a chief musician under David. It is like a covenant court case: God summons heaven and earth as witnesses. He does not need sacrifices, \"for the cattle on a thousand hills\" are already His (50:10). He wants thanks and obedience.", "good", ["craigie", "kidner"]]],
+    bg: [["God takes His people to court", "Psalm 50 is the first psalm of Asaph, a chief musician under David. It is like a covenant court case: God summons heaven and earth as witnesses. He does not need sacrifices, for \"the cattle on a thousand hills\" are already His (50:10). He wants thanks and obedience.", "good", ["craigie", "kidner"]]],
     w: [["תּוֹדָה", "todah", "H8426", "thanksgiving, thank offering", "Both a thank offering and the act of giving thanks. \"Offer to God a sacrifice of thanksgiving\" (50:14; Hebrews 13:15).", ["halot", "vangemeren"]]],
     refs: [["HEB.13", "Hebrews 13:15", "A sacrifice of praise"], ["MIC.6", "Micah 6:6-8", "What does the LORD require?"]],
   },
@@ -615,7 +616,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "Nearly the same as Psalm 14. \"The fool has said in his heart, There is no God.\" God looks down and finds no one who seeks Him. The psalm longs for salvation from Zion.",
     v: [
       ["53:1", "The fool has said in his heart", "A fool in the Bible is not someone unintelligent but someone who lives as if there is no God."],
-      ["53:5", "Where no terror had been", "Psalm 53 is nearly the same as Psalm 14. Here a line is added: the enemies are struck with terror when there was nothing to fear."],
+      ["53:5", "In great fear where no fear had been", "Psalm 53 is nearly the same as Psalm 14. Here a line is added: the enemies are struck with terror when there was nothing to fear."],
     ],
     bg: [["Why twice?", "Psalm 53 uses the general name God (Elohim) where Psalm 14 uses the LORD (Yahweh), a pattern across Psalms 42-83. Many think the same song was kept in two collections of temple songs.", "good", ["tate", "kidner"]]],
     refs: [["PSA.14", "Psalm 14", "The twin psalm"], ["ROM.3", "Romans 3:10-12", "None righteous"]],
@@ -626,7 +627,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["54:1", "Save me, O God, by Your name", "The heading places this when the Ziphites told Saul where David was hiding (1 Samuel 23:19). God's name, His character, is David's hope."],
       ["54:3", "Strangers have risen against me", "The betrayers were fellow Judeans, yet they acted like strangers."],
       ["54:4", "God is my helper", "In the middle of the psalm the tone turns: God is my helper. The Lord sustains my life."],
-      ["54:6", "A freewill offering I will sacrifice to You", "Thanks given gladly, not because it was owed."],
+      ["54:6", "Willingly I will sacrifice to You", "Thanks given gladly, not because it was owed."],
     ],
     bg: [["The Ziphites", "Ziph lay in the rough wilderness southeast of Hebron, in David's own tribe of Judah. Twice its people told Saul where David was hiding (1 Samuel 23:19; 26:1). This psalm turns that betrayal into prayer.", "good", ["tate", "kidner"]]],
     refs: [["1SA.26", "1 Samuel 26:1", "The second betrayal"], ["1SA.23", "1 Samuel 23:19-29", "The Ziphites betray David"], ["HEB.13", "Hebrews 13:6", "The Lord is my helper"]],
@@ -635,7 +636,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "David is overwhelmed with fear: \"Oh, that I had wings like a dove! I would fly away and be at rest.\" The worst part is that the betrayer is \"my companion and my familiar friend; we who had sweet fellowship together.\" Evening, morning and noon he will pray. \"Cast your burden upon the LORD and He will sustain you.\"",
     v: [
       ["55:6", "Wings like a dove", "Under great stress David wishes he had wings like a dove to fly away and find rest."],
-      ["55:12-14", "It is you, my companion", "An enemy's insult could be borne. The deepest hurt is from a close friend he once walked with to God's house."],
+      ["55:12-14", "A man my equal, my companion", "An enemy's insult could be borne. The deepest hurt is from a close friend he once walked with to God's house."],
       ["55:17", "Evening and morning and at noon", "Evening, morning and noon, David keeps bringing his complaint to God, and God hears his voice."],
       ["55:22", "Cast your burden upon the LORD", "Throw your burden on the LORD, and He will hold you up. Peter echoes this: cast all your anxiety on Him (1 Peter 5:7)."],
     ],
@@ -743,9 +744,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "David asks God to hide him from secret plots. Enemies sharpen their tongues like swords and shoot bitter words like arrows. But God shoots His arrow at them, and their own tongues trip them up. The righteous will be glad in the LORD.",
     v: [
       ["64:3", "Who have sharpened their tongue like a sword", "David's enemies sharpen their words like swords and aim bitter words like arrows."],
-      ["64:5", "They talk of laying snares secretly; they say, Who will see them?", "The plotters encourage each other and think no one sees their traps. They forget God sees everything."],
+      ["64:5", "They talk of laying snares secretly; they say, Who can see them?", "The plotters encourage each other and think no one sees their traps. They forget God sees everything."],
       ["64:7", "But God will shoot at them with an arrow", "The enemies shot words like arrows (64:3-4). Now God shoots His arrow, and their own tongues bring them down (64:8)."],
-      ["64:9", "Then all men will fear, and will declare the work of God", "When God acts, people everywhere learn from it."],
+      ["64:9", "Then all men will fear, and they will declare the work of God", "When God acts, people everywhere learn from it."],
     ],
     bg: [["Words like arrows", "The enemies sharpen their tongues like swords and aim bitter words like arrows, shooting from hiding (64:3-4). Then God shoots His own arrow, and their tongues bring them down (64:7-8).", "good", ["tate", "kidner"]]],
     refs: [["PRO.12", "Proverbs 12:18", "Rash words like sword thrusts"], ["JAS.3", "James 3:6-8", "The tongue is a fire"]],
@@ -753,18 +754,18 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   65: {
     intro: "A harvest psalm. Praise waits for God in Zion. He forgives sins and satisfies us with the goodness of His house. He stills the roaring seas, waters the earth, and crowns the year with His bounty. \"The meadows are clothed with flocks... they shout for joy, yes, they sing.\"",
     v: [
-      ["65:3", "You forgive our transgressions", "Before praising God for the harvest, David praises Him for forgiving sins that were too much for him."],
+      ["65:3", "Our transgressions, You forgive them", "Before praising God for the harvest, David praises Him for forgiving sins that were too much for him."],
       ["65:9", "You visit the earth and cause it to overflow", "God cares for the land, watering it and filling the streams so the grain can grow."],
       ["65:11", "You have crowned the year with Your bounty", "God crowns the whole year with His goodness, and abundance overflows. A fitting verse for Thanksgiving."],
     ],
-    bg: [["A harvest psalm", "Psalm 65 praises God who forgives sins, answers prayer and waters the earth. In Israel the crops depended on the early rains of autumn and the late rains of spring. \"You crown the year with Your bounty\" (65:11).", "good", ["tate", "kidner"]]],
+    bg: [["A harvest psalm", "Psalm 65 praises God who forgives sins, answers prayer and waters the earth. In Israel the crops depended on the early rains of autumn and the late rains of spring. \"You have crowned the year with Your bounty\" (65:11).", "good", ["tate", "kidner"]]],
     refs: [["ACT.14", "Acts 14:17", "He gave you rains and fruitful seasons"], ["MAT.6", "Matthew 6:26-30", "God feeds and clothes"]],
   },
   66: {
     intro: "\"Shout joyfully to God, all the earth.\" Come and see God's works: He turned the sea into dry land. He tested His people like silver, brought them through fire and water to a place of abundance. The psalmist keeps his vows and tells what God did for his soul. \"Blessed be God, who has not turned away my prayer.\"",
     v: [
       ["66:6", "He turned the sea into dry land", "God turned the Red Sea into dry land, and His people walked through the Jordan on foot. Come and see what He has done."],
-      ["66:10", "You have tried us as silver is tried", "Silver is heated to burn away impurities. God allowed hard times to purify His people."],
+      ["66:10", "You have refined us as silver is refined", "Silver is heated to burn away impurities. God allowed hard times to purify His people."],
       ["66:16", "Come and hear... I will tell of what He has done for my soul", "The psalmist moves from what God did for the nation to what God did for him personally. Come and hear my story."],
       ["66:18", "If I regard wickedness in my heart, the Lord will not hear", "Holding on to sin we love gets in the way of prayer. But God did listen, because the psalmist turned from it (66:19)."],
     ],
@@ -794,7 +795,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["NUM.10", "Numbers 10:35", "Rise up, O LORD"], ["EPH.4", "Ephesians 4:8-10", "He led captive a host of captives"]],
   },
   69: {
-    intro: "\"Save me, O God, for the waters have threatened my life.\" The psalmist sinks in deep mire. Those who hate him without cause are many. \"Zeal for Your house has consumed me.\" \"They gave me gall for my food, and for my thirst they gave me vinegar.\" He ends in praise: God hears the needy.",
+    intro: "\"Save me, O God, for the waters have threatened my life.\" The psalmist sinks in deep mire. Those who hate him without cause are many. \"Zeal for Your house has consumed me.\" \"They also gave me gall for my food and for my thirst they gave me vinegar to drink.\" He ends in praise: God hears the needy.",
     v: [
       ["69:4", "Those who hate me without a cause", "David's enemies hate him for no reason. Jesus said this was fulfilled in the way people hated Him (John 15:25)."],
       ["69:9", "Zeal for Your house has consumed me", "Remembered when Jesus cleared the temple."],
@@ -820,8 +821,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "A prayer of an older believer. \"You are my hope; O Lord GOD, You are my confidence from my youth.\" God has been with him from birth. \"Do not cast me off in the time of old age; do not forsake me when my strength fails.\" He wants to declare God's strength to the next generation and will still praise more and more.",
     v: [
       ["71:5", "My confidence from my youth", "This writer has trusted the LORD since he was young, and leaned on God even from birth (71:6)."],
-      ["71:9", "Do not cast me off in old age", "Now he is old. He prays that God will not set him aside when his strength fails. Many older believers pray this psalm."],
-      ["71:14", "I will praise You yet more and more", "Whatever happens, he will keep hoping and keep praising God more and more."],
+      ["71:9", "Do not cast me off in the time of old age", "Now he is old. He prays that God will not set him aside when his strength fails. Many older believers pray this psalm."],
+      ["71:14", "I will... praise You yet more and more", "Whatever happens, he will keep hoping and keep praising God more and more."],
       ["71:18", "Until I declare Your strength to this generation", "Even with gray hair, he wants to tell the next generation about God's power. Older believers have a ministry of passing on the faith."],
     ],
     bg: [["A prayer for old age", "Psalm 71 is the prayer of an older believer who has trusted God \"from my youth\" (71:5, 17). \"Do not cast me off in the time of old age\" (71:9). He still has work to do: to tell the next generation of God's strength.", "good", ["tate", "kidner"]]],
@@ -837,7 +838,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["72:19", "May the whole earth be filled with His glory", "This doxology closes Book Two of the Psalms (Psalms 42-72). A final note says the prayers of David son of Jesse are ended (72:20)."],
     ],
     bg: [["The end of David's prayers", "Psalm 72 is a prayer for the king, headed \"of Solomon.\" It ends Book 2 of the Psalms with a doxology and a note: \"The prayers of David the son of Jesse are ended\" (72:20). The psalms were gathered into five books over time.", "strong", ["tate", "wilson"]]],
-    w: [["מִשְׁפָּט", "mishpat", "H4941", "justice", "Fair judgment that protects the weak. The ideal king \"will vindicate the afflicted of the people, save the children of the needy\" (72:4).", ["halot", "vangemeren"]]],
+    w: [["מִשְׁפָּט", "mishpat", "H4941", "justice", "Fair judgment that protects the weak. The prayer is that the king will \"vindicate the afflicted of the people, save the children of the needy\" (72:4).", ["halot", "vangemeren"]]],
     refs: [["ISA.11", "Isaiah 11:1-5", "The righteous King"], ["MAT.2", "Matthew 2:11", "The wise men bring gifts"], ["HAB.2", "Habakkuk 2:14", "The earth filled with the knowledge of His glory"]],
   },
   73: {
@@ -896,10 +897,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["EXO.14", "Exodus 14", "The way through the sea"], ["LAM.3", "Lamentations 3:21-23", "This I recall, therefore I have hope"]],
   },
   78: {
-    intro: "Asaph opens his mouth in a parable to tell the next generation the praises of the LORD, so they will set their hope in God and not forget His works. He retells Israel's history: the exodus, manna, water from the rock, and Israel's repeated rebellion in the wilderness and in the land. Yet God was compassionate. He chose David to shepherd His people \"with integrity of heart.\"",
+    intro: "Asaph opens his mouth in a parable to tell the next generation the praises of the LORD, so they will set their hope in God and not forget His works. He retells Israel's history: the exodus, manna, water from the rock, and Israel's repeated rebellion in the wilderness and in the land. Yet God was compassionate. He chose David to shepherd His people \"according to the integrity of his heart.\"",
     v: [
       ["78:2", "I will open my mouth in a parable", "Matthew 13:35 applies this to Jesus' teaching."],
-      ["78:4", "Telling to the generation to come", "Asaph will not hide God's deeds from the children. Each generation is to tell the next, so they will trust God (78:6-7)."],
+      ["78:4", "Tell to the generation to come", "Asaph will not hide God's deeds from the children. Each generation is to tell the next, so they will trust God (78:6-7)."],
       ["78:38", "But He, being compassionate, forgave", "Israel kept rebelling in the wilderness, but God was compassionate. Again and again He forgave and held back His anger."],
       ["78:72", "He shepherded them according to the integrity of his heart", "God chose David from the sheepfolds (78:70). He shepherded Israel with a sincere heart and a skillful hand."],
     ],
@@ -921,7 +922,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["PSA.74", "Psalm 74", "Another lament for the temple"], ["JER.10", "Jeremiah 10:25", "Pour out Your wrath on the nations"]],
   },
   80: {
-    intro: "\"O Shepherd of Israel... You who are enthroned above the cherubim, shine forth!\" Three times the refrain prays, \"O God, restore us and cause Your face to shine upon us, and we will be saved.\" Israel is a vine God brought out of Egypt and planted, now broken down and burned. \"Let Your hand be upon the man of Your right hand.\"",
+    intro: "\"Oh, give ear, Shepherd of Israel... You who are enthroned above the cherubim, shine forth!\" Three times the refrain prays, \"O God, restore us and cause Your face to shine upon us, and we will be saved.\" Israel is a vine God brought out of Egypt and planted, now broken down and burned. \"Let Your hand be upon the man of Your right hand.\"",
     v: [
       ["80:3", "Cause Your face to shine upon us", "This prayer comes three times (80:3, 7, 19): restore us, God, make Your face shine on us, and we will be saved."],
       ["80:8", "You removed a vine from Egypt", "Israel is pictured as a vine God brought out of Egypt and planted. Now its walls are broken down (80:12). Jesus later called Himself the true vine (John 15:1)."],
@@ -986,7 +987,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   85: {
     intro: "God showed favor before and restored His people. Now the psalmist asks, \"Will You not Yourself revive us again, that Your people may rejoice in You?\" He listens for God's word of peace. \"Lovingkindness and truth have met together; righteousness and peace have kissed each other.\"",
     v: [
-      ["85:6", "Will You not revive us again?", "God had restored His people before (85:1). Now they ask Him to bring them back to life again, so they can rejoice in Him."],
+      ["85:6", "Will You not Yourself revive us again?", "God had restored His people before (85:1). Now they ask Him to bring them back to life again, so they can rejoice in Him."],
       ["85:8", "He will speak peace to His people", "The psalmist will listen for what God says. He speaks peace to His people, if they do not turn back to foolishness."],
       ["85:10", "Righteousness and peace have kissed", "A beautiful picture, often linked to the cross."],
     ],
@@ -1009,13 +1010,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "A short song about Zion, the city God loves. Surprising nations are listed as born there: Egypt (Rahab), Babylon, Philistia, Tyre and Ethiopia. \"This one and that one were born in her.\" The LORD records the peoples as citizens of Zion. \"All my springs of joy are in you.\"",
     v: [
       ["87:4", "This one was born there", "God records former enemies like Egypt and Babylon, and peoples like Philistia, Tyre and Ethiopia, as born in Zion. Outsiders become citizens of God's city."],
-      ["87:6", "The LORD shall count when He registers the peoples", "When the LORD writes the register of the peoples, He notes each one as born in Zion. It is a picture of God's family from every nation."],
+      ["87:6", "The LORD will count when He registers the peoples", "When the LORD writes the register of the peoples, He notes each one as born in Zion. It is a picture of God's family from every nation."],
       ["87:2", "The LORD loves the gates of Zion", "Not because the city is grand, but because God chose to dwell there (Psalm 132:13)."],
       ["87:4", "Rahab and Babylon", "Rahab here is a poetic name for Egypt (Isaiah 30:7), not Rahab of Jericho. Israel's oldest enemies, Egypt and Babylon, are named first among those who know God."],
       ["87:7", "All my springs of joy are in you", "Singers and dancers celebrate. The life of every people now flows from God's city."],
     ],
     bg: [
-      ["The sons of Korah", "Psalm 87 is one of eleven psalms headed \"of the sons of Korah,\" a family of Levite temple singers (1 Chronicles 6:31-37). Their ancestor Korah rebelled against Moses (Numbers 16), but \"the sons of Korah did not die\" (Numbers 26:11), and his descendants became worship leaders.", "good", ["tate", "kidner"]],
+      ["The sons of Korah", "Psalm 87 is one of eleven psalms headed \"of the sons of Korah,\" a family of Levite temple singers (1 Chronicles 6:31-37). Their ancestor Korah rebelled against Moses (Numbers 16), but \"the sons of Korah, however, did not die\" (Numbers 26:11), and his descendants became worship leaders.", "good", ["tate", "kidner"]],
       ["A list of surprising people", "Rahab here is a nickname for Egypt (87:4). It stands with Babylon, Philistia, Tyre and Ethiopia, and most of them had been Israel's enemies or rivals. The psalm pictures God writing down their names as if they had been born in Zion. Cities kept lists of their people, and being on the list meant that you belonged.", "good", ["cam_psa_87"]],
     ],
     refs: [["GAL.4", "Galatians 4:26", "The Jerusalem above is our mother"], ["EPH.2", "Ephesians 2:19", "Fellow citizens with the saints"], ["REV.7", "Revelation 7:9", "From every nation"]],
@@ -1058,7 +1059,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["2PE.3", "2 Peter 3:8", "With the Lord one day is like a thousand years"], ["JAS.4", "James 4:14", "Life is a vapor"], ["DEU.33", "Deuteronomy 33:27", "The eternal God is a dwelling place"]],
   },
   91: {
-    intro: "\"He who dwells in the shelter of the Most High will abide in the shadow of the Almighty.\" God covers His people with His feathers. \"You will not be afraid of the terror by night, or of the arrow that flies by day.\" He gives His angels charge over them. God says, \"Because he has loved Me, I will deliver him... I will be with him in trouble.\"",
+    intro: "\"He who dwells in the shelter of the Most High will abide in the shadow of the Almighty.\" God covers His people with His feathers. \"You will not be afraid of the terror by night, or of the arrow that flies by day.\" He gives His angels charge over them. God says, \"Because he has loved Me, therefore I will deliver him... I will be with him in trouble.\"",
     v: [
       ["91:1", "In the shadow of the Almighty", "The one who lives close to the Most High rests in His shadow, like finding shade and safety near Him."],
       ["91:4", "Under His wings you may seek refuge", "God covers His people like a bird spreading its wings over its young. His faithfulness is their shield."],
@@ -1090,10 +1091,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["MRK.4", "Mark 4:39-41", "Even the wind and sea obey Him"], ["REV.19", "Revelation 19:6", "The Lord our God, the Almighty, reigns"]],
   },
   94: {
-    intro: "\"O LORD, God of vengeance, shine forth!\" The wicked crush God's people and say the LORD does not see. \"He who planted the ear, does He not hear?\" \"Blessed is the man whom You chasten.\" \"If I should say, My foot has slipped, Your lovingkindness, O LORD, will hold me up. When my anxious thoughts multiply within me, Your consolations delight my soul.\"",
+    intro: "\"O LORD, God of vengeance, God of vengeance, shine forth!\" The wicked crush God's people and say the LORD does not see. \"He who planted the ear, does He not hear?\" \"Blessed is the man whom You chasten.\" \"If I should say, My foot has slipped, Your lovingkindness, O LORD, will hold me up. When my anxious thoughts multiply within me, Your consolations delight my soul.\"",
     v: [
       ["94:9", "He who planted the ear, does He not hear?", "The wicked say God does not see (94:7). But the One who made the ear can hear, and the One who formed the eye can see."],
-      ["94:18", "Your lovingkindness will hold me up", "When the psalmist felt his foot slipping, God's steadfast love held him up."],
+      ["94:18", "Your lovingkindness, O LORD, will hold me up", "When the psalmist felt his foot slipping, God's steadfast love held him up."],
       ["94:19", "When my anxious thoughts multiply", "When worries pile up in his mind, God's comfort brings joy to his soul."],
     ],
     bg: [["\"God of vengeance\"", "Psalm 94 calls on God to judge those who crush widows, strangers and orphans and say, \"The LORD does not see\" (94:6-7). It hands the wrong over to God rather than taking revenge. Later Jewish tradition sang it in the temple on Wednesdays.", "good", ["tate", "kidner"]]],
@@ -1114,7 +1115,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "\"Sing to the LORD a new song; sing to the LORD, all the earth.\" Tell of His glory among the nations. The gods of the peoples are idols, but the LORD made the heavens. \"Worship the LORD in holy attire.\" Let the heavens be glad and the trees of the forest sing, for He is coming to judge the world in righteousness.",
     v: [
       ["96:3", "Tell of His glory among the nations", "Tell all the nations about God's glory and His wonderful deeds. The good news is meant for everyone."],
-      ["96:9", "In the splendor of holiness", "Worship the LORD in the beauty of holiness. Tremble before Him, all the earth."],
+      ["96:9", "Worship the LORD in holy attire", "Worship the LORD in the beauty of holiness. Tremble before Him, all the earth."],
       ["96:12-13", "All the trees of the forest will sing for joy", "Fields and forests sing for joy, because the LORD is coming to judge the world with righteousness and truth."],
     ],
     bg: [["Sung when the ark came home", "Most of Psalm 96 appears again in 1 Chronicles 16:23-33, in the song David's musicians sang when the ark was brought to Jerusalem. It calls all the earth to sing a new song.", "strong", ["tate", "wilson"]]],
@@ -1134,7 +1135,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   98: {
     intro: "\"O sing to the LORD a new song, for He has done wonderful things.\" He has made known His salvation to the nations and remembered His lovingkindness to Israel. \"Shout joyfully to the LORD, all the earth.\" Let the sea roar, the rivers clap their hands, and the mountains sing, for He is coming to judge the earth.",
     v: [
-      ["98:1", "His right hand has gained the victory", "Sing a new song, because God has done wonderful things. His own right hand and holy arm have won the victory."],
+      ["98:1", "His right hand and His holy arm have gained the victory", "Sing a new song, because God has done wonderful things. His own right hand and holy arm have won the victory."],
       ["98:3", "All the ends of the earth have seen the salvation of our God", "God remembered His love for Israel, and now the whole world has seen His salvation."],
       ["98:8", "Let the rivers clap their hands", "Rivers clap and mountains sing together, as all creation celebrates the coming of the LORD. Isaac Watts drew on this psalm for \"Joy to the World.\""],
     ],
@@ -1146,9 +1147,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     v: [
       ["99:3", "Holy is He", "\"Holy is He\" comes three times in this psalm (99:3, 5, 9). God is the holy King."],
       ["99:6", "Moses and Aaron... Samuel", "Moses, Aaron and Samuel called on the LORD, and He answered them. God listens to those who pray."],
-      ["99:8", "A forgiving God, and yet an avenger of their evil deeds", "God forgave His people, yet He also disciplined their wrongdoing. Mercy and justice belong together in Him."],
+      ["99:8", "A forgiving God to them, and yet an avenger of their evil deeds", "God forgave His people, yet He also disciplined their wrongdoing. Mercy and justice belong together in Him."],
     ],
-    bg: [["Holy, holy, holy", "Psalm 99 repeats \"He is holy\" three times (99:3, 5, 9), like the seraphim in Isaiah 6:3. It names Moses, Aaron and Samuel as people who called on God and were answered (99:6).", "good", ["tate", "kidner"]]],
+    bg: [["Holy, holy, holy", "Psalm 99 calls God holy three times (99:3, 5, 9), like the seraphim in Isaiah 6:3. It names Moses, Aaron and Samuel as people who called on God and were answered (99:6).", "good", ["tate", "kidner"]]],
     w: [["קָדוֹשׁ", "qadosh", "H6918", "holy", "Set apart, wholly other, pure. God's holiness is the reason to worship Him with awe.", ["halot", "vangemeren"]]],
     refs: [["ISA.6", "Isaiah 6:3", "Holy, holy, holy"], ["REV.4", "Revelation 4:8", "Holy, holy, holy"]],
   },
@@ -1166,7 +1167,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   101: {
     intro: "David's pledge as king. \"I will sing of lovingkindness and justice.\" \"I will walk within my house in the integrity of my heart. I will set no worthless thing before my eyes.\" He will not keep company with slanderers or the proud, but will look for the faithful of the land to serve him.",
     v: [
-      ["101:2", "I will walk within my house in integrity", "David promises to live with integrity, beginning in his own house. Faithfulness starts at home."],
+      ["101:2", "I will walk within my house in the integrity of my heart", "David promises to live with integrity, beginning in his own house. Faithfulness starts at home."],
       ["101:3", "I will set no worthless thing before my eyes", "David will not set anything worthless or vile before his eyes. Guarding what we look at helps guard the heart."],
       ["101:6", "My eyes shall be upon the faithful", "David will look for faithful people to be near him and serve him. Our companions shape us."],
     ],
@@ -1228,7 +1229,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["EXO.32", "Exodus 32", "The golden calf"], ["NUM.25", "Numbers 25", "Baal of Peor"], ["NEH.9", "Nehemiah 9", "A similar confession"]],
   },
   107: {
-    intro: "Book Five opens: \"Oh give thanks to the LORD, for He is good... let the redeemed of the LORD say so.\" Four groups cry out in trouble and are rescued: wanderers in the desert, prisoners in darkness, the sick near death, and sailors in a storm. Each time: \"They cried out to the LORD in their trouble, and He delivered them.\" \"Let them give thanks to the LORD for His lovingkindness.\"",
+    intro: "Book Five opens: \"Oh give thanks to the LORD, for He is good... let the redeemed of the LORD say so.\" Four groups cry out in trouble and are rescued: wanderers in the desert, prisoners in darkness, the sick near death, and sailors in a storm. Each time: \"They cried out to the LORD in their trouble; He delivered them out of their distresses.\" \"Let them give thanks to the LORD for His lovingkindness.\"",
     v: [
       ["107:2", "Let the redeemed of the LORD say so", "Those whom the LORD has rescued should say so. The psalm goes on to tell four stories of rescue."],
       ["107:9", "He has satisfied the thirsty soul", "Wanderers in the desert cried out, and God led them home. He satisfies the thirsty and fills the hungry with good things."],
@@ -1243,8 +1244,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "David combines parts of two earlier psalms (57:7-11 and 60:5-12). \"My heart is steadfast, O God; I will sing.\" \"Be exalted, O God, above the heavens.\" \"Through God we will do valiantly.\"",
     v: [
       ["108:1", "My heart is steadfast", "This psalm combines parts of Psalms 57 and 60. David's heart is steady, and he will sing and make music."],
-      ["108:7-9", "Judah is my scepter; Moab is my washbasin", "God speaks as the owner of every land, Israel's and her neighbors' alike."],
-      ["108:12", "Vain is the salvation of man", "Asking God for help against the enemy, David says plainly that human help is worthless."],
+      ["108:7-9", "Judah is My scepter. Moab is My washbowl", "God speaks as the owner of every land, Israel's and her neighbors' alike."],
+      ["108:12", "Deliverance by man is in vain", "Asking God for help against the enemy, David says plainly that human help is worthless."],
       ["108:13", "Through God we will do valiantly", "With God, His people will fight bravely, and He will trample their enemies."],
     ],
     bg: [["An old song for a new day", "Israel reused older psalms when new needs came. Here the confident praise of Psalm 57 is joined to the prayer for victory of Psalm 60, making one new song. It sits in Book V of the Psalms, which was gathered after the exile, when God's people again needed both praise and help.", "good", ["allen", "kidner"]]],
@@ -1314,7 +1315,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
   115: {
     intro: "\"Not to us, O LORD, not to us, but to Your name give glory.\" The nations ask, \"Where is their God?\" Our God is in the heavens and does whatever He pleases. Idols have mouths but cannot speak, eyes but cannot see, \"those who make them will become like them.\" \"O Israel, trust in the LORD; He is their help and their shield.\"",
     v: [
-      ["115:1", "Not to us, O LORD, but to Your name give glory", "The glory does not belong to us, but to God's name, because of His steadfast love and faithfulness."],
+      ["115:1", "Not to us, O LORD, not to us, but to Your name give glory", "The glory does not belong to us, but to God's name, because of His steadfast love and faithfulness."],
       ["115:4-7", "They have mouths, but they cannot speak", "Idols made of silver and gold have mouths, eyes, ears and hands, but they cannot speak, see, hear or help."],
       ["115:8", "Those who make them will become like them", "Those who make idols and trust them become like them, empty and lifeless. We become like what we worship."],
     ],
@@ -1406,7 +1407,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["HEB.10", "Hebrews 10:25", "Not forsaking our assembling together"]],
   },
   123: {
-    intro: "\"To You I lift up my eyes, O You who are enthroned in the heavens!\" As servants watch their master's hand, so we look to the LORD until He is gracious. \"Be gracious to us, O LORD, for we are greatly filled with contempt.\"",
+    intro: "\"To You I lift up my eyes, O You who are enthroned in the heavens!\" As servants watch their master's hand, so we look to the LORD until He is gracious. \"Be gracious to us, O LORD, be gracious to us, for we are greatly filled with contempt.\"",
     v: [
       ["123:1", "O You who are enthroned in the heavens", "Looking up past the scorn of people to the throne of God."],
       ["123:2", "As the eyes of servants look to the hand of their master", "As servants watch their master's hand for a signal, God's people keep their eyes on Him until He shows mercy."],
@@ -1437,7 +1438,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["PRO.10", "Proverbs 10:25", "The righteous has an everlasting foundation"]],
   },
   126: {
-    intro: "\"When the LORD brought back the captive ones of Zion, we were like those who dream.\" Their mouths filled with laughter. \"The LORD has done great things for us; we are glad.\" Now they pray again: \"Restore our fortunes.\" \"Those who sow in tears shall reap with joyful shouting.\"",
+    intro: "\"When the LORD brought back the captive ones of Zion, we were like those who dream.\" Their mouths filled with laughter. \"The LORD has done great things for us; we are glad.\" Now they pray again: \"Restore our captivity, O LORD.\" \"Those who sow in tears shall reap with joyful shouting.\"",
     v: [
       ["126:1", "We were like those who dream", "When God brought the exiles home to Zion, it felt like a dream. They laughed and sang for joy (126:2)."],
       ["126:3", "The LORD has done great things for us", "Even the nations said the LORD had done great things for them. God's people agree, and they are glad."],
@@ -1445,7 +1446,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     ],
     bg: [
       ["Streams in the Negev", "Psalm 126 remembers the joy of coming home from exile. \"Restore our captivity, O LORD, as the streams in the South\" (126:4): the dry stream beds of the Negev can suddenly fill with rushing water after rain.", "good", ["allen", "kidner"]],
-      ["Too good to be true", "In 539 BC King Cyrus of Persia took Babylon, and he let the Jewish people go home. \"We were like those who dream\" (126:1). A clay cylinder made for Cyrus doesn't mention them, but it tells how he sent other peoples back home. Life was hard after they got back, so the psalm asks God to do it again.", "good", ["cam_psa_126", "web_cyrus"]],
+      ["Too good to be true", "In 539 BC King Cyrus of Persia took Babylon, and he let the Jewish people go home. \"We were like those who dream\" (126:1). A clay cylinder made for Cyrus doesn't mention them, but it tells how he sent other peoples back home. Life was hard after they got back, so the psalm asks God to do it again.", "good", ["cam_psa_126", "web_bm_cyrus", "web_cyrus"]],
     ],
     w: [["נֶגֶב", "negev", "H5045", "south, the Negev", "The dry southern region of Israel. Its sudden floods picture joy returning all at once. \"Those who sow in tears shall reap with joyful shouting\" (126:5).", ["halot", "allen"]]],
     refs: [["EZR.1", "Ezra 1", "The return from exile"], ["GAL.6", "Galatians 6:9", "In due time we will reap"]],
@@ -1542,7 +1543,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["1CH.9", "1 Chronicles 9:33", "Singers on duty day and night"], ["NUM.6", "Numbers 6:24", "The LORD bless you"]],
   },
   135: {
-    intro: "\"Praise the name of the LORD; praise Him, O servants of the LORD.\" The LORD has chosen Jacob as His own possession. Whatever He pleases He does, in heaven and earth. He struck Egypt and the kings of Canaan and gave their land to Israel. Idols are silver and gold that cannot speak. \"Bless the LORD, O house of Israel.\"",
+    intro: "\"Praise the name of the LORD; praise Him, O servants of the LORD.\" The LORD has chosen Jacob as His own possession. Whatever He pleases He does, in heaven and earth. He struck Egypt and the kings of Canaan and gave their land to Israel. Idols are silver and gold that cannot speak. \"O house of Israel, bless the LORD.\"",
     v: [
       ["135:4", "Israel for His own possession", "The LORD chose Jacob for Himself, Israel as His own treasured possession (Exodus 19:5)."],
       ["135:6", "Whatever the LORD pleases, He does", "The LORD does whatever He pleases in heaven, on earth, in the seas and all the depths. No idol can say that."],
@@ -1568,7 +1569,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["137:1", "By the rivers of Babylon", "Exiled in Babylon, God's people sat by the rivers and wept when they remembered Zion."],
       ["137:4", "How can we sing the LORD's song in a foreign land?", "Their captors demanded happy songs of Zion. How could they sing the LORD's songs in a foreign land?"],
       ["137:5", "If I forget you, O Jerusalem", "They would rather lose the skill of their right hand than forget Jerusalem."],
-      ["137:9", "How blessed will be the one who seizes your little ones", "These shocking words come from raw grief. Babylon had done such things to Jerusalem's children. The psalmist brings his anger to God instead of acting on it, and Jesus later taught His followers to love their enemies (Matthew 5:44)."],
+      ["137:9", "How blessed will be the one who seizes and dashes your little ones", "These shocking words come from raw grief. Babylon had done such things to Jerusalem's children. The psalmist brings his anger to God instead of acting on it, and Jesus later taught His followers to love their enemies (Matthew 5:44)."],
     ],
     why: "The last verses of Psalm 137 are among the hardest in the Bible. Scholars and teachers weigh how believers should read them.",
     views: [
@@ -1621,7 +1622,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     intro: "An evening prayer. \"May my prayer be counted as incense before You; the lifting up of my hands as the evening offering.\" \"Set a guard, O LORD, over my mouth.\" David asks not to be drawn to evil or to eat the delicacies of the wicked. \"Let the righteous smite me in kindness and reprove me.\"",
     v: [
       ["141:2", "May my prayer be counted as incense", "David asks that his prayer rise to God like incense, and his lifted hands be like the evening sacrifice."],
-      ["141:3", "Set a guard over my mouth", "David asks God to post a guard at his mouth and watch the door of his lips. We need God's help to speak well."],
+      ["141:3", "Set a guard, O LORD, over my mouth", "David asks God to post a guard at his mouth and watch the door of his lips. We need God's help to speak well."],
       ["141:5", "Let the righteous smite me in kindness", "When a good person corrects David, he will count it as kindness, like oil on his head. Correction from a friend is a gift."],
     ],
     bg: [["Prayer like incense", "Incense was burned in the temple every morning and evening (Exodus 30:7-8). \"May my prayer be counted as incense before You; the lifting up of my hands as the evening offering\" (141:2). Revelation 5:8 pictures the prayers of the saints as incense.", "good", ["allen", "kidner"]]],

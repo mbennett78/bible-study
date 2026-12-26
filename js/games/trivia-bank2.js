@@ -128,7 +128,7 @@ export const TRIVIA2 = [
   t("x-2ki22", "2KI.22", "What was found in the temple during King Josiah's repairs?", ["The book of the law", "The ark", "Gold from Solomon", "A hidden scroll of Isaiah"], "2 Kings 22:8"),
   t("x-2ki25", "2KI.25", "Which king of Babylon burned Jerusalem and the temple?", ["Nebuchadnezzar", "Cyrus", "Sennacherib", "Darius"], "2 Kings 25:8-9"),
   t("x-1ch4", "1CH.4", "Who prayed, \"Oh that You would bless me indeed and enlarge my border\"?", ["Jabez", "Jehoshaphat", "Asa", "Ezra"], "1 Chronicles 4:10"),
-  t("x-2ch7", "2CH.7", "\"If My people who are called by My name humble themselves and pray...\" God promised to do what?", ["Hear from heaven, forgive, and heal their land", "Make them rich", "Give them a new king", "End all wars"], "2 Chronicles 7:14"),
+  t("x-2ch7", "2CH.7", "\"My people who are called by My name humble themselves and pray...\" God promised to do what?", ["Hear from heaven, forgive, and heal their land", "Make them rich", "Give them a new king", "End all wars"], "2 Chronicles 7:14"),
   t("x-2ch20", "2CH.20", "Who did King Jehoshaphat send ahead of the army?", ["Singers praising the LORD", "Archers", "Priests with the ark", "Spies"], "2 Chronicles 20:21"),
   t("x-2ch34", "2CH.34", "How old was Josiah when he became king?", ["Eight", "Eighteen", "Twelve", "Twenty-five"], "2 Chronicles 34:1"),
   // Ezra, Nehemiah, Esther
@@ -285,7 +285,7 @@ export const TRIVIA2 = [
   t("x-1co15", "1CO.15", "To how many brethren at one time did the risen Jesus appear?", ["More than five hundred", "Twelve", "Seventy", "One hundred twenty"], "1 Corinthians 15:6"),
   t("x-2co5", "2CO.5", "\"If anyone is in Christ, he is a new ___.\"", ["Creature (creation)", "Person", "Man", "Life"], "2 Corinthians 5:17"),
   t("x-2co9", "2CO.9", "\"God loves a ___ giver.\"", ["Cheerful", "Generous", "Rich", "Secret"], "2 Corinthians 9:7"),
-  t("x-2co12", "2CO.12", "What did the Lord tell Paul about his \"thorn in the flesh\"?", ["\"My grace is sufficient for you\"", "\"It will soon be gone\"", "\"Pray harder\"", "\"It is your fault\""], "2 Corinthians 12:9"),
+  t("x-2co12", "2CO.12", "What did the Lord tell Paul about his \"thorn in the flesh\"?", ["\"My grace is sufficient for you\"", "\"It will soon be gone\"", "\"Pray harder\"", "\"It is your fault\""], "2 Corinthians 12:7-9"),
   t("x-gal5", "GAL.5", "Which is NOT listed as a fruit of the Spirit?", ["Wealth", "Love", "Patience", "Self-control"], "Galatians 5:22-23"),
   t("x-gal6", "GAL.6", "\"Bear one another's ___, and thereby fulfill the law of Christ.\"", ["Burdens", "Gifts", "Names", "Joys"], "Galatians 6:2"),
   t("x-eph6", "EPH.6", "In the armor of God, what is the sword of the Spirit?", ["The word of God", "Faith", "Prayer", "Truth"], "Ephesians 6:17"),

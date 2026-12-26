@@ -174,7 +174,7 @@ main { max-width: 720px; margin: 0 auto; padding: 8px 12px 32px; }
 .chapter-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .chapter-nav button {
   flex: 1;
-  background: none;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px;

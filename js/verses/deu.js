@@ -126,7 +126,7 @@ export default {
       ],
       today: [{ who: "Bruce Oberst", say: "If we live only for things we can touch and taste, our hearts will stay hungry.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyeight.pdf" }],
     },
-    { v: [11, 20], head: "\"I did this myself\"",
+    { v: [11, 20], head: "Remember who gave it",
       text: "When they're full and rich, they may think that they did it all. Moses says to remember who made them strong enough to do it.",
       old: [
         ["gill", "\"it is the blessing of God that makes rich\""],
@@ -186,7 +186,7 @@ export default {
     },
   ],
   13: [
-    { v: [1, 18], head: "If someone says, \"Let's follow other gods\"",
+    { v: [1, 18], head: "If someone says, \"Let us go after other gods\"",
       text: "Even if a person does amazing things, or is someone you love, don't follow them away from God. The punishments here were for Israel at that time.",
       old: [
         ["gill", "This is so \"Even though he does give the sign, and work the wonder\""],

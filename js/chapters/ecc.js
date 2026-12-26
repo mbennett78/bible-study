@@ -30,7 +30,7 @@ const sources = {
 
 export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, {
   1: {
-    intro: "\"The words of the Preacher, the son of David, king in Jerusalem. Vanity of vanities! All is vanity.\" What does a man gain from all his work under the sun? Generations come and go; the sun rises and sets; rivers run to the sea and it is never full. \"There is nothing new under the sun.\" The Preacher set out to explore everything by wisdom and found it like striving after wind.",
+    intro: "\"The words of the Preacher, the son of David, king in Jerusalem.\" \"Vanity of vanities! All is vanity.\" What does a man gain from all his work under the sun? Generations come and go; the sun rises and sets; rivers run to the sea and it is never full. \"There is nothing new under the sun.\" The Preacher set out to explore everything by wisdom and found it like striving after wind.",
     v: [
       ["1:2", "Vanity of vanities! All is vanity", "The Hebrew word hebel means breath or vapor. Life \"under the sun,\" without God in view, is like mist: here, then gone, and hard to grasp."],
       ["1:3", "Under the sun", "Life seen from an earthly viewpoint; the phrase appears 29 times."],
@@ -38,7 +38,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
       ["1:18", "In much wisdom there is much grief", "The Teacher searched out wisdom and found that the more you know, the more sorrow you see."],
     ],
     bg: [
-      ["\"I have been king\"", "Kings of the ancient world had their stories carved in stone. One stone, from the 800s BC, begins, \"I am Mesha,\" and goes on to list all that the king of Moab built. The Preacher starts in much the same way, \"I, the Preacher, have been king over Israel in Jerusalem\" (1:12). Then he surprises us. He says that all of it was like chasing the wind (1:14).", "good", ["web_mesha"]],
+      ["\"I... have been king\"", "Kings of the ancient world had their stories carved in stone. One stone, from the 800s BC, begins, \"I am Mesha,\" and goes on to list all that the king of Moab built. The Preacher starts in much the same way, \"I, the Preacher, have been king over Israel in Jerusalem\" (1:12). Then he surprises us. He says that all of it was like chasing the wind (1:14).", "good", ["web_mesha"]],
       ["The Preacher's name", "The writer is called Qoheleth in Hebrew. It means someone who gathers people together, or speaks to them. He calls himself a son of David and king in Jerusalem (1:1), and many readers through the years have taken this to be Solomon. Others think that a later wise man wrote it, speaking as Solomon might have.", "debated", ["pul_ecc_1", "ell_ecc_1"]],
     ],
     w: [["הֶבֶל", "hevel", "H1892", "vapor, breath, vanity", "Literally a breath or mist: something that vanishes quickly and cannot be grasped. It appears 38 times in the book. Translations use \"vanity,\" \"meaningless,\" or \"fleeting.\"", ["halot", "longmanE"]]],
@@ -55,7 +55,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
     v: [
       ["2:10", "All that my eyes desired I did not refuse them", "The Teacher tried everything: building, gardens, servants, treasure, music, pleasure. He denied himself nothing he wanted."],
       ["2:11", "All was vanity and striving after wind", "When he looked at all he had done, it was all a chasing after wind. Nothing under the sun satisfied."],
-      ["2:24-25", "This also is from the hand of God", "There is nothing better than to eat, drink and find joy in our work. Even these simple joys come from God's hand."],
+      ["2:24-25", "It is from the hand of God", "There is nothing better than to eat, drink and find joy in our work. Even these simple joys come from God's hand."],
     ],
     bg: [
       ["Gardens, parks and pleasures", "The Preacher built houses, planted vineyards and made gardens and parks with pools to water the trees (2:4-6), like the great royal gardens of the ancient world. He denied himself no pleasure, \"and behold all was vanity and striving after wind\" (2:11).", "good", ["longmanE", "eaton"]],
@@ -65,7 +65,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
     refs: [["LUK.12", "Luke 12:16-21", "The rich fool"], ["1TI.6", "1 Timothy 6:17", "God richly supplies us with all things to enjoy"]],
   },
   3: {
-    intro: "\"There is an appointed time for everything... a time to be born and a time to die... a time to weep and a time to laugh; a time to mourn and a time to dance.\" God has made everything beautiful in its time and \"has also set eternity in their heart.\" Whatever God does lasts forever. People and animals both die and go to dust.",
+    intro: "\"There is an appointed time for everything... a time to give birth and a time to die... a time to weep and a time to laugh; a time to mourn and a time to dance.\" God has made everything beautiful in its time and \"has also set eternity in their heart.\" Whatever God does lasts forever. People and animals both die and go to dust.",
     v: [
       ["3:1", "There is an appointed time for everything", "There is a right time for everything. The poem that follows lists fourteen pairs, from birth and death to war and peace (3:2-8)."],
       ["3:4", "A time to weep and a time to laugh", "Weeping and laughing, mourning and dancing: each has its time, and God is present in every season of life."],
@@ -116,9 +116,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
     intro: "A series of proverbs. \"A good name is better than a good ointment.\" \"It is better to go to a house of mourning than to go to a house of feasting.\" \"Do not say, Why is it that the former days were better than these?\" \"In the day of prosperity be happy, but in the day of adversity consider: God has made the one as well as the other.\" \"There is not a righteous man on earth who continually does good and who never sins.\"",
     v: [
       ["7:2", "Better to go to a house of mourning", "It is better to go to a funeral than a party. Death is everyone's end, and the living should take it to heart."],
-      ["7:10", "Why were the former days better?", "Do not ask why the old days were better. That question does not come from wisdom."],
+      ["7:10", "Why is it that the former days were better than these?", "Do not ask why the old days were better. That question does not come from wisdom."],
       ["7:14", "God has made the one as well as the other", "When times are good, be glad; when times are bad, consider that God made both. He is present in every kind of day."],
-      ["7:20", "There is not a righteous man on earth who never sins", "There is no one on earth who always does right and never sins. Paul makes the same point in Romans 3:10-12."],
+      ["7:20", "There is not a righteous man on earth who continually does good and who never sins", "There is no one on earth who always does right and never sins. Paul makes the same point in Romans 3:10-12."],
     ],
     bg: [
       ["\"Better than\" sayings", "Chapter 7 is full of \"better\" sayings: a good name is better than fine perfume, the house of mourning better than the house of feasting (7:1-2). They are short proverbs like those in the book of Proverbs, but with a sober edge.", "good", ["longmanE", "fox"]],
@@ -166,7 +166,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
   11: {
     intro: "\"Cast your bread on the surface of the waters, for you will find it after many days.\" Give generously; you do not know what disaster may come. \"He who watches the wind will not sow.\" You do not know the work of God who makes all things, so sow your seed morning and evening. \"Rejoice, young man, during your childhood... yet know that God will bring you to judgment for all these things.\"",
     v: [
-      ["11:1", "Cast your bread on the waters", "Send your bread out on the waters, and after many days you will find it again. Be generous and willing to take risks for good."],
+      ["11:1", "Cast your bread on the surface of the waters", "Send your bread out on the waters, and after many days you will find it again. Be generous and willing to take risks for good."],
       ["11:4", "He who watches the wind will not sow", "Waiting for perfect conditions means never acting."],
       ["11:9", "Rejoice, young man... yet know that God will bring you to judgment", "Young people, enjoy your youth and follow your heart, but know that God will bring you to account for everything you do."],
     ],
@@ -179,7 +179,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
   12: {
     intro: "\"Remember also your Creator in the days of your youth, before the evil days come.\" A poetic picture of old age: the keepers of the house tremble, the grinders stop because they are few, the windows grow dim, the almond tree blossoms, until the silver cord is broken and the dust returns to the earth and the spirit to God. The conclusion: \"Fear God and keep His commandments, because this applies to every person.\"",
     v: [
-      ["12:1", "Remember your Creator in the days of your youth", "Remember your Creator while you are young, before the hard days of old age come. The poem that follows pictures the body growing old (12:2-7)."],
+      ["12:1", "Remember also your Creator in the days of your youth", "Remember your Creator while you are young, before the hard days of old age come. The poem that follows pictures the body growing old (12:2-7)."],
       ["12:3-5", "The grinding ones stand idle", "Poetic images of aging: teeth, eyes, white hair."],
       ["12:7", "The spirit will return to God who gave it", "At death the body returns to the dust it came from, and the spirit returns to God who gave it (Genesis 2:7)."],
       ["12:13", "Fear God and keep His commandments", "After all his searching, the Teacher's conclusion: fear God and keep His commandments, for this is the whole duty of every person."],

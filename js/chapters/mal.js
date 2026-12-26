@@ -61,7 +61,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["3:16", "A book of remembrance was written before Him", "Those who feared the LORD talked with each other, and the LORD listened. A book of remembrance was written of those who honored His name."],
     ],
     bg: [
-      ["\"I am sending My messenger\"", "\"Behold, I am going to send My messenger, and he will clear the way before Me\" (3:1). Mark's Gospel opens with this verse about John the Baptist (Mark 1:2). Malachi's own name means \"my messenger.\"", "strong", ["verhoef", "baldwin"]],
+      ["\"I am going to send My messenger\"", "\"Behold, I am going to send My messenger, and he will clear the way before Me\" (3:1). Mark's Gospel opens with this verse about John the Baptist (Mark 1:2). Malachi's own name means \"my messenger.\"", "strong", ["verhoef", "baldwin"]],
       ["Storehouses and refiners", "Tithes were grain, oil and wine kept in storerooms at the temple to feed the Levites and help the poor. When people stopped giving, the Levites had to go back to farming (3:10; Nehemiah 13:10). A refiner melted silver over a hot fire and skimmed off the dirt, watching it closely the whole time (3:2-3).", "strong", ["cam_mal_3"]],
     ],
     w: [["מַלְאָךְ", "mal'ak", "H4397", "messenger, angel", "The same word means a human messenger or an angel, depending on the context.", ["halot", "smithR"]]],

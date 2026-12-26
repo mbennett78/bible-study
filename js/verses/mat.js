@@ -164,7 +164,7 @@ export default {
   ],
   5: [
     { v: [1, 2], head: "He sat down to teach",
-      text: "A rabbi sat down when he taught, so this means \"class has started.\" The next three chapters are often called the Sermon on the Mount. They show what life looks like when God is King. Background shows the hillside.",
+      text: "A rabbi sat down when he taught, so this means that class has started. The next three chapters are often called the Sermon on the Mount. They show what life looks like when God is King. Background shows the hillside.",
       old: [],
     },
     { v: [3, 6], head: "Blessed are the poor in spirit",
@@ -272,7 +272,7 @@ export default {
       today: [{ who: "John MacArthur", say: "MacArthur points out that God feeds the birds without any worry on their part. Worry can't add to anyone's life, either.", url: "https://www.gty.org/sermons/80-193/jesus-worry-and-you" }],
     },
     { v: [31, 34], head: "One day at a time",
-      text: "Your Father already knows what you need. Put His kingdom first and leave tomorrow with Him. This isn't a scolding for people who feel anxious. It is a kind Father saying, \"I've got you.\"",
+      text: "Your Father already knows what you need. Put His kingdom first and leave tomorrow with Him. This isn't a scolding for people who feel anxious. It is a promise that a kind Father takes care of us.",
       old: [
         ["fourfold", "\"It must be kept ever first in our thoughts after it is found.\""],
       ],

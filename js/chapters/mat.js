@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_im_pilate: { text: "Inscription naming Pontius Pilate, Israel Museum, on Google Arts and Culture", url: "https://artsandculture.google.com/asset/latin-dedicatory-inscription-mentioning-pontius-pilate-the-procurator-of-judea-unknown/SgGV0ad7K8m3BQ?hl=en" },
   dict_hypocrite: { text: "Bible dictionaries on \"Hypocrite\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/hypocrite.htm" },
   com_matthew_6_2: { text: "Commentaries on Matthew 6:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-2.htm" },
   com_matthew_6_30: { text: "Commentaries on Matthew 6:30, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-30.htm" },
@@ -166,7 +167,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["10:29", "Not one of them will fall to the ground apart from your Father", "Sparrows sold two for a penny were among the cheapest things in the market. Not one dies without God knowing."],
       ["10:30", "The very hairs of your head are all numbered", "God knows us down to the smallest detail. So do not be afraid; you are worth more than many sparrows (10:31)."],
       ["10:32", "Everyone who confesses Me before men", "Those who are not ashamed to own Jesus before others, He will own before His Father in heaven."],
-      ["10:42", "Whoever gives to one of these little ones even a cup of cold water", "Even the smallest kindness to one of Jesus' followers, like a cup of cold water, does not go unnoticed or unrewarded."],
+      ["10:42", "Whoever... gives to one of these little ones even a cup of cold water", "Even the smallest kindness to one of Jesus' followers, like a cup of cold water, does not go unnoticed or unrewarded."],
     ],
     bg: [
       ["The lists of the Twelve", "The New Testament lists the twelve apostles four times (Matthew 10, Mark 3, Luke 6, Acts 1). The order changes a little, but Peter is always first and Judas Iscariot always last. A few apostles go by two names, like Thaddaeus, who is probably the same as Judas the son of James.", "good", ["carson", "bauckham"]],
@@ -213,7 +214,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     intro: "Jesus teaches in parables from a boat. The sower's seed falls on four kinds of ground. Wheat and weeds grow together until harvest. The kingdom is like a mustard seed, like yeast in dough, like treasure hidden in a field, like a merchant who sells everything for one pearl of great value, and like a net that gathers all kinds of fish. Every scribe who becomes a disciple brings out treasures new and old. In Nazareth His own people take offense, and He does not do many miracles there because of their unbelief.",
     v: [
       ["13:9", "He who has ears, let him hear", "Jesus ends the parable with a call to listen with the heart, not just the ears. Some hear and understand; some do not (13:13)."],
-      ["13:23", "The one who hears the word and understands it... indeed bears fruit", "The good soil is the person who hears, understands and lets the word grow. The harvest is many times what was planted."],
+      ["13:23", "The one... who hears the word and understands it; who indeed bears fruit", "The good soil is the person who hears, understands and lets the word grow. The harvest is many times what was planted."],
       ["13:30", "Allow both to grow together until the harvest", "Weeds and wheat can look alike while young. Jesus says to leave the final sorting to God at the harvest, the end of the age (13:39)."],
       ["13:31", "The kingdom of heaven is like a mustard seed", "The mustard seed is tiny, yet it grows into a large garden plant. God's kingdom starts small and grows beyond what anyone expects."],
       ["13:44", "Treasure hidden in the field", "A man finds treasure and, full of joy, sells everything to buy that field. Knowing Jesus is worth more than anything we give up."],
@@ -298,7 +299,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     refs: [["MRK.9", "Mark 9:2-29", "The Transfiguration"], ["2PE.1", "2 Peter 1:16-18", "Peter remembers"], ["EXO.34", "Exodus 34:29-35", "Moses' shining face"], ["MAL.4", "Malachi 4:5", "Elijah will come"]],
   },
   18: {
-    intro: "\"Who is greatest in the kingdom?\" Jesus sets a child among them: unless you become like children, you will not enter it. Do not cause little ones to stumble; their angels see the Father's face. The shepherd leaves ninety-nine to find one lost sheep. If a brother sins, go to him privately first. \"Where two or three have gathered together in My name, I am there in their midst.\" Peter asks if forgiving seven times is enough; Jesus says seventy times seven, and tells of a servant forgiven a huge debt who would not forgive a small one.",
+    intro: "\"Who then is greatest in the kingdom of heaven?\" Jesus sets a child among them: unless you become like children, you will not enter it. Do not cause little ones to stumble; their angels see the Father's face. The shepherd leaves ninety-nine to find one lost sheep. If a brother sins, go to him privately first. \"Where two or three have gathered together in My name, I am there in their midst.\" Peter asks if forgiving seven times is enough; Jesus says seventy times seven, and tells of a servant forgiven a huge debt who would not forgive a small one.",
     v: [
       ["18:3", "Unless you... become like children, you will not enter the kingdom", "The disciples asked who is greatest (18:1). Jesus puts a child in front of them: the kingdom is entered by humble, trusting dependence."],
       ["18:12", "Leave the ninety-nine... and search for the one that is straying", "A shepherd goes after one lost sheep. \"It is not the will of your Father... that one of these little ones perish\" (18:14)."],
@@ -315,9 +316,9 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     refs: [["LUK.15", "Luke 15:3-7", "The lost sheep"], ["MRK.9", "Mark 9:33-42", "Who is greatest"], ["COL.3", "Colossians 3:13", "Forgive as the Lord forgave you"], ["GEN.4", "Genesis 4:24", "Lamech's seventy-sevenfold revenge"]],
   },
   19: {
-    intro: "Asked about divorce, Jesus points to creation: \"What God has joined together, let no man separate.\" He welcomes little children: \"The kingdom of heaven belongs to such as these.\" A rich young man asks what good thing he must do for eternal life. Jesus tells him to sell his possessions and follow, and he goes away grieving. \"It is easier for a camel to go through the eye of a needle.\" Astonished, the disciples ask who can be saved: \"With people this is impossible, but with God all things are possible.\" The last will be first.",
+    intro: "Asked about divorce, Jesus points to creation: \"What therefore God has joined together, let no man separate.\" He welcomes little children: \"The kingdom of heaven belongs to such as these.\" A rich young man asks what good thing he must do for eternal life. Jesus tells him to sell his possessions and follow, and he goes away grieving. \"It is easier for a camel to go through the eye of a needle.\" Astonished, the disciples ask who can be saved: \"With people this is impossible, but with God all things are possible.\" The last will be first.",
     v: [
-      ["19:6", "What God has joined together, let no man separate", "Jesus goes back to creation (Genesis 2:24). Marriage is God's work joining a man and woman as one, not something to be lightly undone."],
+      ["19:6", "What therefore God has joined together, let no man separate", "Jesus goes back to creation (Genesis 2:24). Marriage is God's work joining a man and woman as one, not something to be lightly undone."],
       ["19:14", "Let the children alone, and do not hinder them from coming to Me", "The disciples thought children were a bother. Jesus welcomed them, laid His hands on them and said the kingdom belongs to such as these."],
       ["19:21", "Go and sell your possessions... and come, follow Me", "The rich young man had kept many rules, but his wealth held his heart. Jesus asks for the one thing standing between them."],
       ["19:24", "Easier for a camel to go through the eye of a needle", "The camel was the largest animal in the land, and a needle's eye the smallest opening. No one can buy their way into God's kingdom."],
@@ -346,7 +347,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     refs: [["MRK.10", "Mark 10:35-52", "The same"], ["ISA.53", "Isaiah 53:11-12", "He bore the sin of many"], ["PHP.2", "Philippians 2:5-8", "Taking the form of a servant"]],
   },
   21: {
-    intro: "Jesus rides into Jerusalem on a donkey and her colt, fulfilling Zechariah 9:9, as crowds spread cloaks and branches: \"Hosanna to the Son of David!\" He drives the money changers out of the temple and heals the blind and lame there, while children shout hosannas. He curses a fruitless fig tree. The leaders question His authority. He tells of two sons, one who said no but went and one who said yes but didn't, and of tenants who killed the owner's son. \"The stone which the builders rejected, this became the chief cornerstone.\"",
+    intro: "Jesus rides into Jerusalem on a donkey and her colt, fulfilling Zechariah 9:9, as crowds spread cloaks and branches: \"Hosanna to the Son of David!\" He drives the money changers out of the temple and heals the blind and lame there, while children shout hosannas. He curses a fruitless fig tree. The leaders question His authority. He tells of two sons, one who said no but went and one who said yes but didn't, and of tenants who killed the owner's son. \"The stone which the builders rejected, this became the chief corner stone.\"",
     v: [
       ["21:5", "Your King is coming to you, gentle, and mounted on a donkey", "Quoting Zechariah 9:9. Kings rode warhorses into battle; Jesus comes humbly on a donkey, a King of peace."],
       ["21:9", "Hosanna to the Son of David", "Hosanna means \"save us, please!\" The crowd shouts Psalm 118:25-26 and calls Jesus the Son of David, the promised King."],
@@ -417,10 +418,10 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     refs: [["MRK.13", "Mark 13", "The same teaching"], ["DAN.7", "Daniel 7:13-14", "The Son of Man"], ["GEN.6", "Genesis 6-7", "The days of Noah"], ["1TH.4", "1 Thessalonians 4:16-17", "The Lord Himself will descend"]],
   },
   25: {
-    intro: "Three pictures of readiness. Ten bridesmaids wait for a bridegroom; five wise ones brought extra oil, five foolish ones did not and are shut out. A master entrusts talents (large sums) to three servants; two invest and double them and hear, \"Well done, good and faithful servant,\" while one buries his. Finally, the Son of Man on His throne separates the nations like sheep and goats: \"To the extent that you did it to one of these brothers of Mine, even the least of them, you did it to Me.\"",
+    intro: "Three pictures of readiness. Ten bridesmaids wait for a bridegroom; five wise ones brought extra oil, five foolish ones did not and are shut out. A master entrusts talents (large sums) to three servants; two invest and double them and hear, \"Well done, good and faithful slave,\" while one buries his. Finally, the Son of Man on His throne separates the nations like sheep and goats: \"To the extent that you did it to one of these brothers of Mine, even the least of them, you did it to Me.\"",
     v: [
       ["25:13", "Be on the alert then, for you do not know the day nor the hour", "Five bridesmaids brought extra oil and five did not. When the groom came late, only the prepared were ready to go in."],
-      ["25:21", "Well done, good and faithful servant", "The master praises the servants who used what he gave them. Faithfulness in small things leads to greater joy with the Lord."],
+      ["25:21", "Well done, good and faithful slave", "The master praises the servants who used what he gave them. Faithfulness in small things leads to greater joy with the Lord."],
       ["25:29", "To everyone who has, more shall be given", "Those who use God's gifts receive more. The servant who buried his talent out of fear lost even what he had."],
       ["25:35", "I was hungry, and you gave Me something to eat", "Feeding the hungry, welcoming strangers, clothing the poor, visiting the sick and prisoners: Jesus counts it as done for Him."],
       ["25:40", "You did it to Me", "The King calls the least of these His brothers. Kindness to them, even unnoticed, is kindness to Jesus Himself."],
@@ -455,12 +456,12 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["27:46", "My God, My God, why have You forsaken Me?", "Jesus cries out the first line of Psalm 22, a psalm that moves from abandonment to victory. He bore the separation that sin brings."],
       ["27:51", "The veil of the temple was torn in two from top to bottom", "The thick curtain that kept people out of the Most Holy Place was torn from the top, by God. Through Jesus the way to God is open (Hebrews 10:19-20)."],
       ["27:54", "Truly this was the Son of God!", "A Roman centurion, a Gentile soldier, is the one who confesses who Jesus is. The good news is for all nations."],
-      ["27:66", "Sealing the stone, the guard being with them", "The leaders sealed the tomb and posted guards. Their precautions only made the empty tomb harder to explain away."],
+      ["27:66", "Along with the guard they set a seal on the stone", "The leaders sealed the tomb and posted guards. Their precautions only made the empty tomb harder to explain away."],
     ],
     bg: [
       ["Pontius Pilate in history", "Pilate governed Judea for Rome from AD 26 to 36. In 1961 a stone found at Caesarea on the coast was found to name \"Pontius Pilate, prefect of Judea.\" Josephus and the Roman historian Tacitus also mention him; Tacitus says Christ was executed under Pilate (Annals 15.44).", "strong", ["keener", "blomberg"]],
       ["A nail that was found", "Crucifixion was so shameful that ancient writers said little about it. In 1968 a tomb in Jerusalem was found to hold the bones of a man named Yehohanan, with an iron nail still through his heel. It shows that a crucified man could be given a family burial, just as Joseph of Arimathea gave Jesus.", "strong", ["zias"]],
-      ["Pilate's name in stone", "For a long time, Pilate was known only from books. In 1961 a block of limestone found at Caesarea, on the coast, turned out to have his name carved in Latin, with his title, prefect of Judea. It dates from his own lifetime and is now in the Israel Museum.", "strong", ["web_pilate"]],
+      ["Pilate's name in stone", "For a long time, Pilate was known only from books. In 1961 a block of limestone found at Caesarea, on the coast, turned out to have his name carved in Latin, with his title, prefect of Judea. It dates from his own lifetime and is now in the Israel Museum.", "strong", ["web_im_pilate", "web_pilate"]],
     ],
     w: [["Γολγοθᾶ", "Golgotha", "G1115", "Golgotha, place of a skull", "An Aramaic name meaning \"skull.\" The Latin word for skull, calvaria, gives us the name Calvary.", ["bdag", "france"]]],
     refs: [["PSA.22", "Psalm 22", "Forsaken, pierced, mocked"], ["ISA.53", "Isaiah 53:7-9", "Silent like a lamb; buried with the rich"], ["MRK.15", "Mark 15", "The crucifixion"], ["HEB.10", "Hebrews 10:19-22", "Through the veil"]],
@@ -473,7 +474,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["28:9", "They came up and took hold of His feet and worshiped Him", "The women grasp His feet. The risen Jesus is no ghost or vision; He has a real body they can touch."],
       ["28:18", "All authority has been given to Me in heaven and on earth", "Before sending them out, Jesus tells them who He is now: all authority in heaven and on earth belongs to Him."],
       ["28:19", "Make disciples of all the nations, baptizing them", "Jesus sends His followers to all nations to make disciples, baptizing them in the name of the Father, Son and Holy Spirit, and teaching them to obey all He commanded (28:20)."],
-      ["28:20", "I am with you always, even to the end of the age", "Matthew's last words echo \"Immanuel, God with us\" (1:23)."],
+      ["28:20", "I am with you always, even to the end of the age", "Matthew's last words echo the name Immanuel, \"God with us\" (1:23)."],
     ],
     bg: [["Women as the first witnesses", "In that culture, a woman's testimony counted for little in court. Historians note that no one inventing a story would choose women as the first witnesses, which suggests the Gospels report what happened.", "good", ["bauckham", "keener"]],
       ["The stone at the door", "Rich families around Jerusalem buried their dead in caves cut into the rock, with a stone across a low doorway. A few had a large round stone that rolled in a groove. Most had a square one that fit like a plug, which could still be rolled or pushed away. Either was too heavy to move easily, so an open tomb was a shock.", "strong", ["kloner"]]],

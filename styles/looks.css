@@ -533,6 +533,8 @@ div.season-scene .season-fill {
   background: rgb(255 252 243 / .85);
 }
 :root[data-style="golden"] #view-read { --veil: .5; }
+/* The copyright line sits on the flowers, so it gets its own plain background. */
+:root[data-style="golden"] #copyright:not(:empty) { padding: 8px 12px; border-radius: 12px; background: var(--surface); }
 :root[data-style="golden"] .cl-cross rect { fill: #35152e; }
 :root[data-style="golden"] .cl-leaf { fill: #a5a07a; stroke: #7c774f; }
 :root[data-style="golden"] .notes-card { border-color: var(--gold); }

@@ -105,7 +105,7 @@ export default {
     ["What is a beautiful woman without good sense like?", "A gold ring in a pig's snout", "A rose in winter", "A lamp with no oil", "A ship with no sail", "22"],
     ["What happens to the one who gives generously?", "He ends up with more", "He becomes poor", "He is forgotten", "He grows tired", "24-25"],
     ["What happens to the one who trusts in riches?", "He will fall", "He will rise", "He will rest", "He will rule", "28"],
-    ["What does this proverb teach: \"The one who waters will himself be watered\"?", "Generous people are helped too", "Farmers should plant near rivers", "Water is worth more than gold", "Always look after yourself first", "25"],
+    ["What does this proverb teach: \"He who waters will himself be watered\"?", "Generous people are helped too", "Farmers should plant near rivers", "Water is worth more than gold", "Always look after yourself first", "25"],
   ],
   12: [
     ["What does the person who loves knowledge also love?", "Discipline", "Praise", "Sleep", "Silver", "1"],

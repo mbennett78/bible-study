@@ -378,6 +378,24 @@ try {
         `${label}: other websites open only on a tap, in their own tab`,
         await page.$$eval("#refPanel a", (l) => l.length > 0 && l.every((x) => x.target === "_blank")),
       );
+      // A view from another faith is added below the Christian voices; it never takes their place.
+      const kinds = await page.evaluate(async () => {
+        const { loadBookNotes } = await import("/js/content/notes.js"),
+          { notesFor } = await import("/js/screens/reader.js");
+        await Promise.all(["RUT", "JON"].map((b) => loadBookNotes(b)));
+        return [
+          ["RUT", 1],
+          ["JON", 3],
+        ].map(([b, c]) =>
+          notesFor(b, c)
+            .sections.find((x) => x.id === "views")
+            .items.map((i) => Boolean(i.other)),
+        );
+      });
+      check(
+        `${label}: Ruth 1 and Jonah 3 show Christian voices and another faith's view`,
+        kinds.every((k) => k.includes(true) && k.includes(false)),
+      );
       await tap('.tabbar [data-view="path"]');
       await page.waitForTimeout(300);
       check(`${label}: it never shows on other pages`, !(await page.isVisible("#splitPane")));

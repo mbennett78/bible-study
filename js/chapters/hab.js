@@ -21,7 +21,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
     v: [
       ["1:2", "How long, O LORD, will I call for help?", "It is okay to bring honest questions to God."],
       ["1:5", "I am doing something in your days you would not believe", "Habakkuk asked why God allowed injustice. God answers that He is doing something they would not believe. Paul quotes this in Acts 13:41."],
-      ["1:6", "I am raising up the Chaldeans", "God is raising up the Babylonians (Chaldeans), a fierce nation, to judge Judah. He can use even a pagan empire."],
+      ["1:6", "I am raising up the Chaldeans", "God is raising up the Babylonians (Chaldeans), a fierce nation, to judge Judah. He can use even a foreign empire."],
       ["1:13", "Your eyes are too pure to approve evil", "Habakkuk's second question: God is too pure to look on evil, so how can He use people more wicked than Judah?"],
     ],
     bg: [
@@ -47,7 +47,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
     refs: [["ROM.1", "Romans 1:17", "The righteous will live by faith"], ["GAL.3", "Galatians 3:11", "Not by the Law"], ["HEB.10", "Hebrews 10:37-38", "He who is coming will come"], ["ISA.11", "Isaiah 11:9", "As the waters cover the sea"]],
   },
   3: {
-    intro: "Habakkuk's prayer is a song. \"LORD, revive Your work in the midst of the years; in wrath remember mercy.\" He pictures God marching out as at the Exodus and Sinai, with mountains shaking and the sun and moon standing still. He trembles but chooses to wait. Then comes one of the great statements of faith: though the fig tree does not blossom and there is no fruit, no flock and no herd, \"yet I will exult in the LORD, I will rejoice in the God of my salvation.\" God makes his feet like a deer's on the heights.",
+    intro: "Habakkuk's prayer is a song. \"LORD, revive Your work in the midst of the years... in wrath remember mercy.\" He pictures God marching out as at the Exodus and Sinai, with mountains shaking and the sun and moon standing still. He trembles but chooses to wait. Then comes one of the great statements of faith: though the fig tree does not blossom and there is no fruit, no flock and no herd, \"yet I will exult in the LORD, I will rejoice in the God of my salvation.\" God makes his feet like a deer's on the heights.",
     v: [
       ["3:2", "In wrath remember mercy", "Habakkuk has heard of God's deeds and stands in awe. He prays: renew Your work in our day, and in wrath remember mercy."],
       ["3:16", "I must wait quietly for the day of distress", "The coming invasion makes Habakkuk tremble, yet he will wait quietly for the day of trouble."],

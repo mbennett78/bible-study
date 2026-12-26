@@ -50,11 +50,15 @@ every table.
 | `family_settings` (one row) | Only the organizer; members see just the version names, through `family_text()` | Only the organizer (`app_metadata.role = "organizer"`, row `id = 1` only) |
 | `family_churches` (one row) | Anyone signed in to the family | Only the organizer |
 | `user_backups` | Only the owner (`user_id = auth.uid()`) | Only the owner |
+| `duel_players` | Anyone signed in to the family (first names only) | Each person adds, renames or removes only themselves |
+| `duels` | Only the two players | The challenger creates it; each player fills in only their own score, once (`duel_guard()` trigger) |
+| `family_join`, `family_join_tries` | Nobody; only the `family-admin` function | Nobody; only the `family-admin` function |
 | `ai_usage` | Only the owner's own rows | Nobody directly; only through the two functions below |
 
 `ai_month()` and `ai_record_turn()` are `security definer` functions with a fixed
 `search_path`, executable only by the `authenticated` role. `ai_month()` takes an advisory
-lock so two people asking at once can't both slip past the monthly limit, and
+lock so two people asking at once can't both slip past the monthly limit, and lowers any limit it is
+sent to the family's own, so calling it directly with bigger numbers gains nothing.
 `ai_record_turn()` can only fill in a row that belongs to the caller and hasn't been filled.
 
 **Bible keys.** Family members' devices never receive the keys. Their app asks the

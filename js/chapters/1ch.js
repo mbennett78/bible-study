@@ -35,7 +35,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "The sons of Israel, then the family of Judah, given first and in the most detail, leading to Jesse and his seven sons, including David.",
     v: [
       ["2:1-2", "The sons of Israel", "The twelve sons of Israel (Jacob) head the twelve tribes. The whole nation is one family."],
-      ["2:3", "Er was evil in the sight of the LORD", "Even a family list remembers that God sees."],
+      ["2:3", "Er... was wicked in the sight of the LORD", "Even a family list remembers that God sees."],
       ["2:7", "Achar, the troubler of Israel", "Achan of Joshua 7; his name is spelled to sound like trouble (achar)."],
       ["2:15", "David the seventh", "David is named as Jesse's seventh son, the youngest, just as in 1 Samuel 16:10-11. God often chooses the least likely one."],
       ["2:34-35", "Sheshan gave his daughter to Jarha his Egyptian servant", "A foreign servant becomes part of Judah's family line."],
@@ -63,7 +63,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["4:23", "The potters", "These potters lived near the king and worked for him. Many jar handles stamped \"belonging to the king\" have been found in Judah from about Hezekiah's day."],
     ],
     bg: [
-      ["The prayer of Jabez", "In the middle of a long list, the writer pauses for Jabez, whose name sounds like the Hebrew word for pain. He prayed, \"Oh that You would bless me indeed and enlarge my border... and keep me from harm,\" and God granted his request (4:10).", "good", ["selman", "thompson"]],
+      ["The prayer of Jabez", "In the middle of a long list, the writer pauses for Jabez, whose name sounds like the Hebrew word for pain. He prayed, \"Oh that You would bless me indeed and enlarge my border... and that You would keep me from harm,\" and God granted his request (4:10).", "good", ["selman", "thompson"]],
       ["Potters, weavers and farmers", "These lists stop here and there to mention people's work: craftsmen, families who wove fine linen, and potters who worked for the king (4:14, 21-23). Trades passed from parents to children, and whole villages could share one craft. Jar handles stamped \"belonging to the king\" have been found all over Judah.", "strong", ["cam_1ch_4", "web_lmlk"]],
     ],
     refs: [["MAT.7", "Matthew 7:7-11", "Ask, and it will be given to you"], ["JAS.4", "James 4:2", "You do not have because you do not ask"]],
@@ -103,7 +103,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "The family of Benjamin, leading to King Saul and his descendants, including Jonathan's son Mephibosheth (here called Merib-baal).",
     v: [
       ["8:33", "Saul", "Saul, Israel's first king, came from the small tribe of Benjamin. His family is listed here, and again in 9:39."],
-      ["8:33", "Esh-baal", "Saul's son, called Ish-bosheth in 2 Samuel, the same pattern of name-changing."],
+      ["8:33", "Eshbaal", "Saul's son, called Ish-bosheth in 2 Samuel, the same pattern of name-changing."],
       ["8:34", "Merib-baal", "The name Mephibosheth in 2 Samuel; writers sometimes replaced \"baal\" with \"bosheth\" (shame)."],
     ],
     bg: [["The tribe of Benjamin", "Benjamin was small but known for skilled fighters: left-handed slingers who could hit a hair (Judges 20:16) and archers who could shoot with either hand (1 Chronicles 12:2; 8:40). From this tribe came King Saul, and much later the apostle Paul.", "good", ["selman", "thompson"]]],
@@ -112,9 +112,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   9: {
     intro: "The people who resettled Jerusalem after the exile: Israelites, priests, Levites and gatekeepers, each with their duties. The chapter ends with Saul's family again, leading into Saul's death.",
     v: [
-      ["9:1", "Carried away to Babylon for their unfaithfulness", "The reason for the exile is stated plainly."],
+      ["9:1", "Carried away into exile to Babylon for their unfaithfulness", "The reason for the exile is stated plainly."],
       ["9:2", "The first who lived in their possessions", "These are the first people to settle again in their towns after the exile. God brought His people back home."],
-      ["9:22", "David and Samuel the seer appointed them", "The gatekeepers' duties went back to Israel's earliest worship."],
+      ["9:22", "David and Samuel the seer appointed", "The gatekeepers' duties went back to Israel's earliest worship."],
       ["9:26-27", "They spent the night around the house of God", "Gatekeepers kept the keys and opened the doors every morning."],
       ["9:33", "The singers... day and night", "The singers were on duty day and night. In God's house, worship never stopped."],
     ],
@@ -125,12 +125,12 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     refs: [["NEH.11", "Nehemiah 11", "The people who settled in Jerusalem"]],
   },
   10: {
-    intro: "Saul and his sons die on Mount Gilboa. The writer explains why: \"Saul died for his trespass which he committed against the LORD... and also because he asked counsel of a medium... So He killed him and turned the kingdom to David.\"",
+    intro: "Saul and his sons die on Mount Gilboa. The writer explains why: \"Saul died for his trespass which he committed against the LORD... and also because he asked counsel of a medium... Therefore He killed him and turned the kingdom to David.\"",
     v: [
       ["10:6", "So Saul died, and his three sons", "Chronicles skips Saul's whole reign and begins with its end, to turn quickly to David."],
       ["10:10", "They fastened his head in the house of Dagon", "The Philistines credit their god with the victory."],
       ["10:12", "All the valiant men... took away the body of Saul", "The men of Jabesh-gilead remember how Saul once rescued them (1 Samuel 11)."],
-      ["10:13", "He did not keep the word of the LORD", "Chronicles gives the spiritual reason for Saul's fall."],
+      ["10:13", "The word of the LORD which he did not keep", "Chronicles gives the spiritual reason for Saul's fall."],
       ["10:14", "He did not inquire of the LORD", "Saul consulted a medium instead of seeking the LORD (1 Samuel 28). Chronicles says that is why his kingdom passed to David."],
     ],
     bg: [["Why begin with Saul's death?", "After nine chapters of family lists, the story in Chronicles starts here. It tells only how Saul's reign ended and why, so that David's kingdom, and God's promise to his house, can take center stage.", "good", ["selman", "japhet"]]],
@@ -149,9 +149,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   12: {
     intro: "Men from every tribe come to David, even during Saul's lifetime, including skilled Benjaminite archers who could shoot with either hand and men of Issachar \"who understood the times.\" A huge army gathers at Hebron with three days of feasting and joy.",
     v: [
-      ["12:18", "Peace be to you, for your God helps you", "The Spirit came on Amasai, and he pledged loyalty to David: \"Peace be to you, for your God helps you.\""],
+      ["12:18", "Peace, peace to you, and peace to him who helps you", "The Spirit came on Amasai, and he pledged loyalty to David: \"Peace, peace to you, and peace to him who helps you; indeed, your God helps you!\""],
       ["12:32", "Men who understood the times", "\"With knowledge of what Israel should do.\""],
-      ["12:40", "There was joy in Israel", "People brought food on donkeys, camels and oxen from as far as Issachar and Naphtali. David's kingdom begins in celebration."],
+      ["12:40", "There was joy indeed in Israel", "People brought food on donkeys, camels and oxen from as far as Issachar and Naphtali. David's kingdom begins in celebration."],
     ],
     bg: [["Men who understood the times", "Thousands from every tribe came to make David king. The men of Issachar are remembered as those \"who understood the times, with knowledge of what Israel should do\" (12:32).", "good", ["selman", "thompson"]]],
     refs: [["1SA.22", "1 Samuel 22:2", "David's first followers"]],
@@ -173,7 +173,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["14:10", "David inquired of God", "Before each battle David asked God what to do (14:10, 14). He did not assume that the last answer would fit the next fight."],
       ["14:12", "They abandoned their gods there, so David gave the order and they were burned", "The Philistines' idols could not save them."],
       ["14:15", "The sound of marching in the tops of the balsam trees", "The sound of marching in the treetops was the signal that God Himself was going out ahead of David's army."],
-      ["14:17", "The fame of David went out into all lands", "David's fame spread to all lands. It was God's blessing, Chronicles says, that made his name known."],
+      ["14:17", "The fame of David went out into all the lands", "David's fame spread to all lands. It was God's blessing, Chronicles says, that made his name known."],
     ],
     bg: [["Why here?", "Chronicles places these victories between the first, failed attempt to bring up the ark (chapter 13) and the joyful second one (chapter 15). David's new habit of asking God first, before each battle, prepares him to bring the ark up the right way.", "good", ["selman", "thompson"]]],
     refs: [["2SA.5", "2 Samuel 5:11-25", "The same events"]],
@@ -181,7 +181,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   15: {
     intro: "This time David prepares carefully. Only the Levites carry the ark, on poles on their shoulders, as Moses commanded. Singers and musicians play lyres, harps and cymbals, and David, in a linen robe, dances and celebrates as the ark enters Jerusalem. Michal despises him.",
     v: [
-      ["15:2", "No one is to carry the ark but the Levites", "The Law said only Levites should carry the ark, on poles on their shoulders (Numbers 4:15; 7:9). David learned from his mistake with the cart."],
+      ["15:2", "No one is to carry the ark of God but the Levites", "The Law said only Levites should carry the ark, on poles on their shoulders (Numbers 4:15; 7:9). David learned from his mistake with the cart."],
       ["15:13", "We did not seek Him according to the ordinance", "David admits that Uzza died because they had not done things God's way (13:9-10). Zeal is not enough without obedience."],
       ["15:16", "To raise sounds of joy", "Singers, harps, lyres and cymbals raised loud sounds of joy. Music was central to Israel's worship."],
     ],
@@ -211,7 +211,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   18: {
     intro: "David defeats the Philistines, Moab, Zobah, Aram and Edom. \"The LORD helped David wherever he went.\" He dedicates the spoil to the LORD, later used for the temple. He reigns with justice and righteousness.",
     v: [
-      ["18:4", "David hamstrung all the chariot horses, except for a hundred", "Kings were not to trust in horses (Deuteronomy 17:16)."],
+      ["18:4", "David hamstrung all the chariot horses", "Kings were not to trust in horses (Deuteronomy 17:16)."],
       ["18:6", "The LORD helped David", "\"The LORD helped David wherever he went.\" The line is repeated in 18:13: every victory is God's."],
       ["18:8", "Bronze for the temple", "The spoils of war become temple materials."],
       ["18:14", "Justice and righteousness for all his people", "David did justice and righteousness for all his people. That is the mark of a king after God's own heart."],
@@ -220,7 +220,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     refs: [["DEU.17", "Deuteronomy 17:16", "Not many horses"], ["2SA.8", "2 Samuel 8", "The same events"]],
   },
   19: {
-    intro: "David sends comfort to the new king of Ammon, but his envoys are humiliated. Ammon hires Aramean armies. Joab and Abishai defeat them: \"Be strong, and let us show ourselves courageous for the sake of our people and the cities of our God; and may the LORD do what is good in His sight.\"",
+    intro: "David sends comfort to the new king of Ammon, but his envoys are humiliated. Ammon hires Aramean armies. Joab and Abishai defeat them: \"Be strong, and let us show ourselves courageous for the sake of our people and for the cities of our God; and may the LORD do what is good in His sight.\"",
     v: [
       ["19:2", "I will show kindness", "David wanted to show kindness to the new king of Ammon after his father died. The kindness was rejected and turned into an insult."],
       ["19:4", "Shaved them and cut off their garments", "In that culture a shaved beard and exposed body were a deep public shame, an insult to David himself."],
@@ -247,7 +247,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["21:1", "Satan stood up against Israel", "2 Samuel 24:1 says the LORD's anger moved David: both are true, as in Job."],
       ["21:13", "Let me fall into the hand of the LORD, for His mercies are very great", "Offered three punishments, David chooses to fall into God's hands, because \"His mercies are very great.\" Even under judgment, he trusts God's mercy."],
-      ["21:24", "I will not offer burnt offerings which cost me nothing", "David refuses Ornan's gift: \"I will not offer burnt offerings which cost me nothing.\" True worship costs us something."],
+      ["21:24", "Or offer a burnt offering which costs me nothing", "David refuses Ornan's gift: he will not \"offer a burnt offering which costs me nothing.\" True worship costs us something."],
       ["21:26", "He answered him with fire", "God answered with fire from heaven on the altar, showing that He accepted the offering. This threshing floor became the site of the temple (2 Chronicles 3:1)."],
     ],
     bg: [["Who moved David?", "2 Samuel 24:1 says the LORD's anger moved David to count Israel; 1 Chronicles 21:1 says Satan stirred him up. Many readers see both as true: God allowed Satan's work to bring judgment, as in Job 1-2. David paid six hundred shekels of gold for the whole site (21:25), where 2 Samuel mentions fifty shekels of silver for the threshing floor and oxen.", "good", ["selman", "thompson"]]],
@@ -302,7 +302,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   26: {
     intro: "The gatekeepers are assigned to the temple's gates by lot, and others are put in charge of the treasuries, including the dedicated spoils of war. Officials and judges are appointed for the work outside the temple.",
     v: [
-      ["26:5", "For God had blessed him", "Obed-edom, who had sheltered the ark (13:14), now has a large family serving at God's house."],
+      ["26:5", "God had indeed blessed him", "Obed-edom, who had sheltered the ark (13:14), now has a large family serving at God's house."],
       ["26:8", "Able men with strength for the service", "The gatekeepers are called able men with strength for the work. Even guarding doors was service to God."],
       ["26:27", "From the spoil won in battles", "Dedicated to repair the house of the LORD."],
       ["26:28", "All that Samuel the seer had dedicated", "Gifts from Samuel, Saul, Abner and Joab: Israel's history stored up for God's house."],
@@ -314,7 +314,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "Lists of Israel's army divisions, each serving one month a year, the leaders of the tribes, and the officials over the king's property, flocks, vineyards and counselors.",
     v: [
       ["27:1", "Month by month", "Each of twelve divisions of 24,000 men served one month a year. It was a citizen army that took turns."],
-      ["27:23", "David did not count those twenty years and under", "Because God had promised to make Israel as many as the stars."],
+      ["27:23", "David did not count those twenty years of age and under", "Because God had promised to make Israel as many as the stars."],
       ["27:24", "The number was not included in the account of the chronicles of King David", "The census of chapter 21 had brought judgment, so its total was left out of the royal records."],
       ["27:33", "Ahithophel was counselor to the king", "Ahithophel was the king's counselor and Hushai was \"the king's friend.\" When Absalom rebelled, Ahithophel joined him and Hushai stayed loyal (2 Samuel 15-17)."],
     ],
@@ -325,10 +325,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "David assembles all Israel's leaders. He tells them God chose Solomon to build the temple, and charges Solomon: \"Know the God of your father, and serve Him with a whole heart and a willing mind; for the LORD searches all hearts.\" He gives Solomon the plans for the temple, written by the hand of the LORD upon him.",
     v: [
       ["28:9", "If you seek Him, He will let you find Him", "\"But if you forsake Him, He will reject you forever.\""],
-      ["28:12", "The plan of all that he had in mind by the Spirit", "The temple plan came from God, like the tabernacle's."],
+      ["28:12", "The plan of all that he had in mind", "The temple plan came from God, like the tabernacle's."],
       ["28:20", "He will not fail you nor forsake you", "David assures Solomon that God \"will not fail you nor forsake you\" until all the work for the temple is finished (compare Hebrews 13:5)."],
     ],
-    bg: [["The plan given by the Spirit", "David gave Solomon the plan for the temple and its courts, rooms and furnishings, \"the plan of all that he had in mind by the Spirit\" (28:12, 19), as Moses received the pattern for the tabernacle (Exodus 25:9).", "good", ["selman", "williamson"]]],
+    bg: [["The plan given by the Spirit", "David gave Solomon the plan for the temple and its courts, rooms and furnishings, \"the plan of all that he had in mind\" (28:12, 19), as Moses received the pattern for the tabernacle (Exodus 25:9).", "good", ["selman", "williamson"]]],
     refs: [["JER.29", "Jeremiah 29:13", "You will seek Me and find Me"], ["EXO.25", "Exodus 25:9", "The pattern shown to Moses"], ["HEB.13", "Hebrews 13:5", "I will never desert you"]],
   },
   29: {

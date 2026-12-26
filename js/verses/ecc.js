@@ -152,7 +152,7 @@ export default {
   9: [
     { v: [1, 10], head: "Enjoy today",
       text: "Everyone dies someday, so don't waste today. Enjoy your food, wear your nice clothes, love your family and do your work with all your might.",
-      sides: { ask: "What does \"the dead know nothing\" mean (verse 5)?",
+      sides: { ask: "What does \"the dead do not know anything\" mean (verse 5)?",
         share: "Christians agree that God takes care of those who die trusting Him, and that He will raise the dead.",
         views: [
           { say: "It's about this world", why: "Many say that he only means that the dead don't know or take part in what goes on here \"under the sun.\" They believe that a person who trusts Jesus is with Him right away (Philippians 1:23).", old: [] },
