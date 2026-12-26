@@ -175,14 +175,18 @@ export function lookTilesHtml() {
 }
 
 export function wireLookTiles(host, after) {
-  host.querySelectorAll("[data-look-jump]").forEach((b) =>
-    b.addEventListener("click", () =>
-      host.querySelector(`[data-group="${b.dataset.lookJump}"]`).scrollIntoView({
-        block: "start",
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      }),
-    ),
-  );
+  host
+    .querySelectorAll("[data-look-jump]")
+    .forEach((b) =>
+      b.addEventListener("click", () =>
+        host
+          .querySelector(`[data-group="${b.dataset.lookJump}"]`)
+          .scrollIntoView({
+            block: "start",
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          }),
+      ),
+    );
   host.querySelectorAll("[data-look]").forEach((b) =>
     b.addEventListener("click", () => {
       const dlg = host.closest("dialog"),
