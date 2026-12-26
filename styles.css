@@ -1075,7 +1075,7 @@ main { container-type: inline-size; }
 @container (min-width: 960px) {
   #view-read:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 38%); column-gap: 28px; align-items: start; }
   #view-read > * { grid-column: 1; min-width: 0; }
-  #view-read > #studyNotes { grid-column: 2; grid-row: 1 / span 30; position: sticky; top: calc(76px + env(safe-area-inset-top)); max-height: calc(100dvh - 96px - var(--tabbar-total) - env(safe-area-inset-top)); padding-bottom: 24px; overflow-y: auto; margin-top: 0; }
+  #view-read > #studyNotes { grid-column: 2; grid-row: 1 / span 30; position: sticky; top: calc(var(--top-h, 62px) + 14px); max-height: calc(100dvh - var(--top-h, 62px) - 34px - var(--tabbar-total)); padding-bottom: 24px; overflow-y: auto; margin-top: 0; }
   /* Wide pages give the Bible text more room and the study notes a little less. */
   html[data-page-width="wide"] #view-read:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(300px, 28%); }
 }
@@ -2559,7 +2559,10 @@ div.season-scene .season-fill { position: absolute; inset: -20px; width: calc(10
 
 /* ---------- Full screen while reading on a phone ---------- */
 .topbar, .tabbar { transition: translate .28s ease; }
-body.bars-away .topbar { translate: 0 -110%; }
+/* Only Open passages stays, just under the top edge. */
+body.bars-away .topbar { translate: 0 calc(env(safe-area-inset-top) - var(--top-slide, 110%)); }
+.topbar > :not(.pass-bar) { transition: opacity .2s ease; }
+body.bars-away .topbar > :not(.pass-bar), body.bars-away .top-left > * { opacity: 0; pointer-events: none; }
 body.bars-away .tabbar { translate: 0 calc(100% + 12px); }
 body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
 .pull-tab { position: fixed; z-index: 6; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 88px; min-height: 40px; padding: 6px 16px 8px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--page) 88%, transparent); color: var(--on-page); font: inherit; font-size: .8rem; font-weight: 600; box-shadow: 0 4px 14px rgb(0 0 0 / .22); animation: followIn .25s ease-out; }
@@ -3638,10 +3641,6 @@ html[data-contrast] .sc-group > summary .count { background: none; box-shadow: i
 .jump-btn small { display: block; color: var(--muted); font-size: .84rem; }
 body.plain-reading .study-btns { display: none; }
 /* Several passages open at once: always there above the text, so it's easy to find. */
-.pass-bar { margin: 0 0 12px; padding: 10px 12px 12px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); }
-.pass-bar .pass-tabs { margin: 0 0 10px; }
-.pass-bar .jump-btn { margin: 0; padding: 8px 12px; min-height: 44px; gap: 8px; }
-.pass-bar .jump-btn > span:first-child { font-size: 1.2rem; font-weight: 700; }
 /* Phones: Settings is the gear at the top. Wider screens have it in the side menu. */
 .gear-btn { color: var(--on-page); }
 @media (min-width: 700px) and (min-height: 500px) { .gear-btn { display: none; } }
@@ -3851,7 +3850,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
   .rt-label { font-size: min(.95rem, 4.1vw); }
   .qm-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .np-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ee-bar { top: calc(108px + env(safe-area-inset-top)); }
+  .ee-bar { top: var(--top-h, 108px); }
 }
 @media (max-width: 360px) {
   .read-mode button { padding: 4px 6px; font-size: .85rem; }
@@ -3925,11 +3924,11 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 :root[data-style="golden"] .view { background:
   linear-gradient(rgb(248 241 224 / var(--veil, .88)), #f8f1e0 min(58vw, 440px), #f8f1e0 calc(100% - min(58vw, 440px)), rgb(248 241 224 / .35)),
   var(--meadow) center top / 100% auto no-repeat, var(--meadow) center bottom / 100% auto no-repeat, #f8f1e0; }
-:root[data-style="golden"] :is(.pass-bar, .daily-card .dy-head, .open-bible, .mybible-go, .listen-play) { background: var(--velvet) #35152e; }
-:root[data-style="golden"] :is(.pass-bar, .daily-card, .study-btns, .listen-bar, .open-bible, .mybible-go) { border-color: var(--gold); }
+:root[data-style="golden"] :is(.daily-card .dy-head, .open-bible, .mybible-go, .listen-play) { background: var(--velvet) #35152e; }
+:root[data-style="golden"] :is(.daily-card, .listen-bar, .open-bible, .mybible-go) { border-color: var(--gold); }
 :root[data-style="golden"] :is(.open-bible, .mybible-go, .listen-play) { box-shadow: inset 0 0 0 1.5px var(--gold); }
 :root[data-style="golden"] .visit-line { width: fit-content; padding: 2px 10px; border-radius: 99px; background: rgb(255 252 243 / .85); }
-:root[data-style="golden"] .view:has(.pass-bar) { --veil: .5; }
+:root[data-style="golden"] #view-read { --veil: .5; }
 :root[data-style="golden"] .cl-cross rect { fill: #35152e; }
 :root[data-style="golden"] .cl-leaf { fill: #a5a07a; stroke: #7c774f; }
 :root[data-style="golden"] .pc-featured, :root[data-style="golden"] .notes-card { border-color: var(--gold); }
@@ -4071,10 +4070,9 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 
 /* Read page: three areas above the text (open passages, study buttons, read aloud), each in
    its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
-.pass-bar, .study-btns, .listen-bar, .listen-bar.is-folded { margin: 0 0 14px; padding: 10px 12px 12px; border: 2px solid var(--box, var(--accent)); border-radius: 16px; background: var(--surface); }
+.listen-bar, .listen-bar.is-folded { margin: 0 0 14px; padding: 10px 12px 12px; border: 2px solid var(--box, var(--accent)); border-radius: 16px; background: var(--surface); }
 /* Dark mode only darkens Sage, Animated and For kids (gray outlines there); every other look keeps its own color. */
 :root[data-style]:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
-.pass-bar { border-width: 4px; border-color: color-mix(in srgb, var(--box, var(--accent)) 65%, var(--text)); }
 .listen-bar.is-folded { padding: 8px 12px; }
 .study-btns button, .pt, .listen-more { border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface)); }
 .pt.is-on, .jump-btn { border-color: var(--box, var(--accent)); }
@@ -4084,8 +4082,6 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .study-btns button { flex: 1 1 auto; flex-direction: row; justify-content: center; gap: 4px; min-height: 40px; padding: 4px; border-radius: 12px; font-size: .78rem; }
 .study-btns button span { font-size: .95rem; }
 @media (max-width: 600px) {
-  .pass-bar { padding: 7px 7px 8px; }
-  .pass-bar .pass-tabs { margin-bottom: 8px; }
   .study-btns { display: grid; gap: 6px; padding: 6px; }
   .study-btns .pt-label { display: none; } /* the four names say it, and the Bible text starts higher */
   .study-btns button { gap: 3px; padding: 3px 1px; font-size: min(.84rem, 3.3vw); }
@@ -4099,7 +4095,7 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
    words on a light panel. */
 .view { background: color-mix(in srgb, var(--page) 11%, var(--bg)); }
 .pass-bar {
-  background: var(--page); border-color: var(--page-deep); color: var(--on-page);
+  background: var(--page-deep); color: var(--on-page);
   --surface: var(--page); --text: var(--on-page); --muted: var(--on-page-muted); --box: var(--on-page-muted);
 }
 .pass-bar .pt.is-on, .pass-bar .jump-btn { background: var(--on-page); border-color: var(--on-page); color: var(--page-deep); }
@@ -4112,12 +4108,10 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 /* Dark mode: the frame, menus and page stay charcoal, and what people read sits on light panels. */
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view { background: #3a3835; }
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .pass-bar { border-color: #a8a39a; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
 @media (prefers-color-scheme: dark) {
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) { --bg: #f1ede4; --surface: #fbf8f1; --text: #2a2723; --muted: #5f5a52; --line: #d9d2c5; --accent: #586250; --accent-soft: #e7e5d9; --verse: var(--muted); --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; color: var(--text); color-scheme: light; background: var(--surface); }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view { background: #3a3835; }
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .pass-bar { border-color: #a8a39a; }
 :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head { --text: var(--on-page); --muted: var(--on-page-muted); --accent: var(--on-page); }
 }
 
@@ -4263,7 +4257,7 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .po-words { writing-mode: vertical-rl; font-size: .95rem; letter-spacing: .02em; white-space: nowrap; }
 .pull-out.is-out .po-words { visibility: hidden; } /* it keeps its height, so the tabs never jump */
 /* One above the other on the right edge. Phones: slim, in the page's side border, so they never cover the Bible text. */
-.pull-tabs { position: fixed; z-index: 5; right: env(safe-area-inset-right); top: max(114px + env(safe-area-inset-top), min(30dvh, 100dvh - var(--tabbar-total) - 424px)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.pull-tabs { position: fixed; z-index: 5; right: env(safe-area-inset-right); top: max(var(--top-h, 114px) + 6px, min(30dvh, 100dvh - var(--tabbar-total) - 424px)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
 .pull-tabs > * { pointer-events: auto; }
 :where(body:not(.hide-pathmargin):is([data-view="read"], [data-view="path"])) #booksTab,
 :where(body[data-view="read"]:not(.plain-reading)) #refEdge { display: flex; }
@@ -4278,8 +4272,8 @@ body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is t
   .margin { width: min(320px, 100vw - 44px); }
 }
 @media (max-height: 430px) { /* phones held sideways */
-  .pull-tabs { gap: 4px; top: calc(64px + env(safe-area-inset-top)); }
-  #refTab, #refEdge, #booksTab { padding: 6px 0; }
+  .pull-tabs { gap: 2px; top: calc(var(--top-h, 62px) + 2px); }
+  #refTab, #refEdge, #booksTab { padding: 3px 0; }
   .pull-out .po-words { font-size: .7rem; letter-spacing: 0; }
   .pull-out:not(.is-out) .po-arrow { display: none; }
 }
@@ -4294,14 +4288,14 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 @media (prefers-reduced-motion: reduce) { .ref-drawer { animation: none; } }
 /* iPads and computers: the tabs start just under the top bar, in a strip kept clear for them. */
 @media (min-width: 700px) and (min-height: 500px) {
-  .pull-tabs { top: calc(104px + env(safe-area-inset-top)); }
+  .pull-tabs { top: calc(var(--top-h, 62px) + 42px); }
   :is(#view-read, #view-path).view { padding-right: 40px; }
 }
 @media (min-width: 1000px) and (min-height: 500px) { body.margin-open:is([data-view="read"], [data-view="path"]) .pull-tabs { z-index: 7; right: 300px; } }
 /* Reference & Resources beside the text. */
 @container (min-width: 960px) {
   body:not(.plain-reading) #view-read:not([hidden]) { column-gap: 38px; }
-  body:not(.plain-reading) #view-read > #refTab { display: flex; grid-column: 2; grid-row: 1 / span 30; justify-self: start; position: sticky; z-index: 3; top: calc(104px + env(safe-area-inset-top)); margin: 14px 0 0 -28px; }
+  body:not(.plain-reading) #view-read > #refTab { display: flex; grid-column: 2; grid-row: 1 / span 30; justify-self: start; position: sticky; z-index: 3; top: calc(var(--top-h, 62px) + 42px); margin: 14px 0 0 -28px; }
   body:not(.ref-folded) #view-read > #studyNotes { animation: refOut .22s ease-out; }
   /* Put away: the tab stays on the edge of the page, and the Bible text takes the room. */
   body.ref-folded #view-read:not([hidden]), html[data-page-width] body.ref-folded #view-read:not([hidden]), body.ref-folded:not(.plain-reading) #view-read:not([hidden]) { grid-template-columns: minmax(0, 1fr) 10px; column-gap: 10px; }
@@ -4502,3 +4496,34 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .chat-row.mic-help .chat-bubble { max-width: 100%; width: 100%; }
 .mic-btn + div .kbd-mic { margin-top: 10px; padding: 14px 16px; border: 1px dashed var(--accent); border-radius: 16px; background: var(--surface); color: var(--text); }
 .chat-sheet.side .chat-log { align-content: start; }
+/* ---------- Read page: Open passages stays in view, and the study buttons stand apart (v458) ---------- */
+/* One slim row under the header, like frozen rows. More passages slide sideways. */
+.pass-bar { display: none; order: 9; flex: 1 0 100%; min-width: 0; align-items: center; gap: 8px; margin: 0 calc(-16px - env(safe-area-inset-right)) -10px calc(-16px - env(safe-area-inset-left)); padding: 4px calc(12px + env(safe-area-inset-right)) 4px calc(12px + env(safe-area-inset-left)); border-bottom: 3px solid var(--gold, var(--on-page-muted)); }
+body[data-view="read"] .pass-bar { display: flex; }
+.topbar { flex-wrap: wrap; }
+@media (min-width: 700px) { /* the book name shows whole; a long version name gives way first */
+  .topbar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); }
+  .pass-bar { grid-column: 1 / -1; contain: inline-size; } /* a full row slides; it never widens the header */
+  .top-actions { min-width: 0; justify-content: flex-end; }
+  .top-actions > * { flex: none; } .top-actions .version-switch { flex: 0 1 auto; min-width: 0; } .version-switch select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+}
+.pass-bar .jump-btn { flex: none; width: auto; min-height: 40px; margin: 0; padding: 4px 14px 4px 10px; gap: 6px; border-radius: 999px; }
+.pass-bar .jump-btn strong { font-size: .92rem; white-space: nowrap; }
+.pass-bar .pass-tabs { position: relative; display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: none; }
+.pass-bar .pass-tabs::-webkit-scrollbar { display: none; }
+.pass-bar .pt { flex: none; min-height: 40px; }
+.pass-bar .pt button { white-space: nowrap; }
+@media (max-width: 599.98px) { .jump-more { display: none; } .pass-bar { gap: 6px; } }
+@media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
+@media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 0; } }
+@media (max-width: 388px) { .listen-bar.is-folded { gap: 4px; padding: 8px 6px; } .text-btns button { min-width: 34px; } .listen-bar.is-folded .listen-more { padding: 8px 6px; } }
+/* The four study buttons, in the look's own soft colors, between two lines. */
+.study-btns { margin: 0 0 14px; padding: 10px 0; border: solid color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface)); border-width: 2px 0; border-radius: 0; background: none; }
+.study-btns button { min-height: 44px; border: 0; background: var(--tone); color: #fff; }
+.study-btns button:active { background: var(--tone); opacity: .85; }
+.study-btns [data-sheet="stage"] { --tone: var(--s3); } .study-btns [data-sheet="history"] { --tone: var(--s1); } .study-btns [data-sheet="xref"] { --tone: var(--s4); } .study-btns [data-sheet="where"] { --tone: var(--s2); }
+/* The split screen's one choice: the notes, or another open passage. */
+.sp-pick { flex: 0 1 auto; margin-right: auto; min-height: 44px; padding: 6px 38px 6px 16px; appearance: none; -webkit-appearance: none; border: 1.5px solid var(--box, var(--accent)); border-radius: 999px; color: var(--text); font-size: max(16px, 1.05rem); text-overflow: ellipsis; cursor: pointer;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23777' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 18px; }
+.reader.sp-words { padding: 4px 6px; border: 0; border-radius: 0; background: none; font-size: var(--reading-size); }
+.sp-body .sp-words p { font-size: inherit; line-height: inherit; }
