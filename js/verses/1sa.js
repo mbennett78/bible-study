@@ -175,7 +175,7 @@ export default {
     },
     { v: [16, 25], head: "I will keep praying",
       text: "The people see that they were wrong to ask for a king. Samuel tells them not to be afraid, because God won't leave them. He will never stop praying for them.",
-      old: [
+      old: [["truettw", "\"The text suggests the measureless importance of intercessory prayer.\""], 
         ["gill", "\"it was of free grace and favour that they were taken into covenant with him\""],
         ["meyer", "\"Samuel viewed prayer as a trusteeship.\""],
       ],

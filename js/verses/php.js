@@ -6,14 +6,14 @@ export default {
       old: [
         ["johnson", "\"Their faithfulness had engraven them on his heart.\""],
       ],
-      today: [{ who: "Alistair Begg", say: "Begg finds comfort here for tired believers. What God starts in someone, He finishes, so they don't have to lean on their own strength to keep going.", url: "https://www.truthforlife.org/devotionals/alistair-begg/2/1/2025/" }],
+      today: [{ who: "Chuck Swindoll", say: "Regret about yesterday and fear of tomorrow steal our joy. Paul stayed glad because he trusted that God was in charge.", url: "https://insight.org/resources/daily-devotional/lifes-joy-stealers" }, { who: "Alistair Begg", say: "Begg finds comfort here for tired believers. What God starts in someone, He finishes, so they don't have to lean on their own strength to keep going.", url: "https://www.truthforlife.org/devotionals/alistair-begg/2/1/2025/" }],
     },
     { v: [12, 18], head: "Good came out of it",
       text: "Being locked up didn't stop the good news. The guards heard it. Some preachers were jealous of Paul, and he was still glad, because people were hearing about Jesus.",
       old: [
         ["johnson", "\"As a prisoner he preached and defended the gospel.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul was under guard, yet he saw good news in it. His chains made people curious, and even the palace guard heard about Christ.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_05.htm" }],
+      today: [{ who: "Chuck Swindoll", say: "Churches do things in different ways. If they are telling people about Christ, we can stop criticizing and be thankful.", url: "https://insight.org/resources/daily-devotional/christ-our-common-ground" }, { who: "Mark Copeland", say: "Paul was under guard, yet he saw good news in it. His chains made people curious, and even the palace guard heard about Christ.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_05.htm" }],
     },
     { v: [19, 26], head: "To live is Christ",
       text: "Paul may live or he may die, and he isn't afraid of either one. If he lives, he gets to help them. If he dies, he gets to be with Jesus.",
@@ -36,6 +36,7 @@ export default {
       old: [
         ["johnson", "\"Instead of exalting himself, each is to exalt others in his esteem.\""],
       ],
+      today: [{ who: "Chuck Swindoll", say: "Thinking only about ourselves drains our joy. Putting other people first leads to a happier life.", url: "https://insight.org/resources/article-library/analyzing-unselfishness" }],
     },
     { v: [5, 11], head: "How low Jesus came",
       text: "Jesus had everything, and He came down to serve us, all the way to the cross. Then God lifted Him up higher than anyone. Background tells why some people think this was an early song.",
@@ -52,7 +53,7 @@ export default {
         ["johnson", "\"God works in the converted person by his word and Spirit.\""],
         ["gill", "Some are \"always finding fault.\""],
       ],
-      today: [{ who: "Roger Olson", say: "Our part isn't to earn God's favor but to clear away what blocks His grace. The strength for it comes from God.", url: "https://www.patheos.com/blogs/rogereolson/2012/07/a-sermon-grace-works-philippians-212-13/" }],
+      today: [{ who: "Wes McAdams", say: "Paul is talking to the whole church here, not to one person. They work this out together by staying humble and united.", url: "https://www.radicallychristian.com/p/what-does-it-mean-to-work-out-your-own-salvation" }, { who: "Roger Olson", say: "Our part isn't to earn God's favor but to clear away what blocks His grace. The strength for it comes from God.", url: "https://www.patheos.com/blogs/rogereolson/2012/07/a-sermon-grace-works-philippians-212-13/" }],
     },
     { v: [19, 30], head: "Two good friends",
       text: "Timothy truly cares about people. Epaphroditus got so sick that he almost died, and he was worried because his friends had heard about it. Paul wants everyone to thank people like these.",
@@ -65,14 +66,14 @@ export default {
   3: [
     { v: [1, 11], head: "What is really worth having",
       text: "Paul had a lot to brag about. He would trade every bit of it to know Jesus. Being right with God isn't something he earned. It comes through faith.",
-      old: [
+      old: [["truettq", "\"If we are to know Jesus better, then we are to be busy for Him.\""], 
         ["johnson", "\"The one word Christ in itself embraces every real blessing.\""],
         ["moody", "Our own goodness \"will never make a covering for mine.\""],
       ],
     },
     { v: [12, 16], head: "Keep going",
       text: "Paul says that he isn't there yet. He leaves the past behind him and keeps running toward Jesus, like a runner who has his eyes on the finish line.",
-      old: [
+      old: [["truettq", "\"We ought every one to learn how practically to forget our blunders.\""], 
         ["johnson", "\"His eye is upon the goal and he presses through every difficulty to reach it.\""],
         ["gill", "\"He had not attained to perfect knowledge.\""],
       ],
