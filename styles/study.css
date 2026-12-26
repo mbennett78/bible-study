@@ -387,7 +387,7 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
   white-space: nowrap;
   cursor: pointer;
 }
-.ref-back { display: block; width: 100%; margin: 20px 0 6px; border-radius: 14px; }
+.ref-back { display: block; width: 100%; white-space: normal; margin: 20px 0 6px; border-radius: 14px; }
 :is(.ref-all, .ref-back):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 /* The list: three wide buttons for the story behind the chapter, then the rest, two across. */
