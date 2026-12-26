@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v442 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v444 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,8 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v444. All of Matthew has fuller Verse by verse notes, on every verse, and Scholars and views where Christians really differ (baptism, the Lord's Supper, marriage and more). D. L. Moody and The Fourfold Gospel join the writers. New history: a fishing boat from Jesus' time, stone jars, the family tomb of Caiaphas, a crucifixion nail and rolling stones. Romans 5, 10, 13, 15 and 16 now quote a Baptist writer too.
+- Fri Dec 25, CT: v443, from Melissa's notes. Look names say their kind first: Animated (moving), Classic (in between), Portrait (still), then Seasonal. Classic 1 is now Animated: Crosses, Classic 2 Animated: Fish Basket, Classic 3 Portrait: Holy Land, Classic 4 Portrait: Mountain Lake, Sage Animated: Spring Garden, Animated is Animated: Fishing Boat. Saved values didn't change, so everyone keeps their look. In setup, a button for each group sits at the top and jumps to it.
 - Fri Dec 25, CT: v442. Quick check has at least six questions of its own on every chapter of Matthew, Mark, Luke, John and Genesis (js/checks), each answer checked against its verse. With Job, that is six books.
 - Fri Dec 25, CT: v441. Study pages filled in, from Melissa's notes: in Job some study buttons said there was no note yet. All 1,189 chapters were opened in the For kids look and every tab and button tapped. 84 chapters had no Background note (six in Job); each now has one or two, in simple, gentle words with sources, and they show in every look. Genesis 1 and Luke 5 now have Verse by verse. When a chapter names no place, When and where gives the book's setting. A unit test keeps every chapter filled.
 - Fri Dec 25, CT: v440. Quick check, from Melissa's notes: asking for new questions kept bringing the same two. A round could only use chapters marked as read, and most chapters had two questions or fewer, so it repeated without saying so. Now (planRound in js/trivia.js) a new round only ever has questions not yet asked, an answered one stays answered if you close partway, and when a chapter has no more it says so and offers other chapters or going over it again. All 42 chapters of Job have at least six questions of their own, in js/checks/job.js, loaded only when a check on that book is opened. The card is left out on chapters with no questions yet. Next: the most-read chapters, then the rest, a book at a time.
