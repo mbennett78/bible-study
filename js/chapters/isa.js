@@ -141,7 +141,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
   8: {
     intro: "Isaiah names a son Maher-shalal-hash-baz, \"swift is the booty,\" a sign that Assyria will soon plunder Damascus and Samaria. Assyria will flood into Judah too, \"Immanuel.\" \"It is the LORD of hosts whom you should regard as holy... Then He shall become a sanctuary; but to both the houses of Israel, a stone to strike and a rock to stumble over.\" \"To the law and to the testimony!\"",
     v: [
-      ["8:8", "O Immanuel", "Assyria will flood the land like a river up to the neck. Yet this is Immanuel's land, and \"God with us\" is still true (8:10)."],
+      ["8:8", "O Immanuel", "Assyria will flood the land like a river up to the neck. Yet this is Immanuel's land, and \"God is with us\" is still true (8:10)."],
       ["8:13", "It is the LORD of hosts whom you should regard as holy", "People were afraid of plots and alliances. God says the One to fear is the LORD of hosts."],
       ["8:14", "A stone to strike and a rock to stumble over", "The LORD will be a sanctuary for some and a stone that trips others. Peter applies this to Jesus (1 Peter 2:8)."],
       ["8:20", "To the law and to the testimony!", "When people turn to mediums for answers (8:19), Isaiah says turn to God's teaching and testimony. Test everything by His word."],

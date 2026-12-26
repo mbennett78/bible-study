@@ -197,7 +197,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     v: [
       ["13:3", "Following their own spirit and have seen nothing", "Woe to the foolish prophets who follow their own spirit and have seen nothing. Prophecy without God is only human opinion."],
       ["13:10", "Peace! when there is no peace", "The false prophets say \"Peace!\" when there is no peace. They are like men who whitewash a shaky wall: it looks fine until the storm comes."],
-      ["13:11", "They plaster it over with whitewash", "Covering problems instead of fixing them."],
+      ["13:10", "They plaster it over with whitewash", "Covering problems instead of fixing them."],
     ],
     bg: [["Whitewashed walls", "False prophets were like men who smear whitewash on a flimsy wall: it looks solid until the storm hits (13:10-12). They said \"Peace\" when there was none. Jesus called hypocrites \"whitewashed tombs\" (Matthew 23:27).", "good", ["block", "cooper"]]],
     refs: [["JER.6", "Jeremiah 6:14", "Peace, peace"], ["MAT.23", "Matthew 23:27", "Whitewashed tombs"]],
@@ -535,7 +535,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
   39: {
     intro: "Gog falls on the mountains of Israel. The people burn the weapons for seven years and bury the dead for seven months. Birds and beasts are invited to a great feast. Then God promises: \"Now I will restore the fortunes of Jacob... I will not hide My face from them any longer, for I will have poured out My Spirit on the house of Israel.\"",
     v: [
-      ["39:9", "They will make fires with the weapons", "The people will burn the enemy's weapons for fuel for seven years. Weapons will no longer be needed."],
+      ["39:9", "Go out and make fires with the weapons", "The people will burn the enemy's weapons for fuel for seven years. Weapons will no longer be needed."],
       ["39:25", "I will restore the fortunes of Jacob", "\"Now I will restore the fortunes of Jacob and have mercy on the whole house of Israel.\" After judgment comes mercy."],
       ["39:29", "I will not hide My face from them any longer", "\"I will not hide My face from them any longer, for I will have poured out My Spirit.\" God's face is turned toward His people again."],
     ],

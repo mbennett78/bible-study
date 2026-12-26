@@ -40,7 +40,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["Children with message names", "God told Hosea to marry Gomer, and their children's names were messages: Jezreel, Lo-ruhamah (\"not pitied\"), and Lo-ammi (\"not My people\") (1:4-9). Then God promised to reverse them. Paul quotes this about Gentiles becoming God's people (Romans 9:25-26).", "strong", ["stuartM", "garrettH"]],
       ["The last good years", "Hosea preached in the northern kingdom at about the same time as Isaiah and Micah did in Judah, from around 750 BC. The country was rich under Jeroboam II, then fell into murders and quick changes of king. Within about thirty years Assyria had ended it. Hosea is the only writing prophet who came from the north himself.", "good", ["cam_hos_1", "ell_hos_1"]],
     ],
-    w: [["רָחַם", "racham", "H7355", "to have compassion", "Tender love, related to the word for womb. Lo-ruhamah means \"she has not received compassion,\" but God promises, \"I will have compassion\" (2:23).", ["halot", "smithB"]]],
+    w: [["רָחַם", "racham", "H7355", "to have compassion", "Tender love, related to the word for womb. Lo-ruhamah means \"she has not received compassion,\" but God promises, \"I will also have compassion\" (2:23).", ["halot", "smithB"]]],
     refs: [["ROM.9", "Romans 9:25-26", "Not My people, now My people"], ["1PE.2", "1 Peter 2:10", "Once not a people, now God's people"], ["2KI.14", "2 Kings 14:23-29", "Jeroboam II"]],
   },
   2: {

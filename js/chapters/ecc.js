@@ -166,7 +166,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["eaton", "garrett"] }, 
   11: {
     intro: "\"Cast your bread on the surface of the waters, for you will find it after many days.\" Give generously; you do not know what disaster may come. \"He who watches the wind will not sow.\" You do not know the work of God who makes all things, so sow your seed morning and evening. \"Rejoice, young man, during your childhood... yet know that God will bring you to judgment for all these things.\"",
     v: [
-      ["11:1", "Cast your bread on the waters", "Send your bread out on the waters, and after many days you will find it again. Be generous and willing to take risks for good."],
+      ["11:1", "Cast your bread on the surface of the waters", "Send your bread out on the waters, and after many days you will find it again. Be generous and willing to take risks for good."],
       ["11:4", "He who watches the wind will not sow", "Waiting for perfect conditions means never acting."],
       ["11:9", "Rejoice, young man... yet know that God will bring you to judgment", "Young people, enjoy your youth and follow your heart, but know that God will bring you to account for everything you do."],
     ],
