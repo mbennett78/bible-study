@@ -5,8 +5,9 @@
 //
 //   v:     [first verse, last verse]
 //   sides: where faithful writers differ. What they share comes first, then each side in its own
-//          words, with no winner named: { ask, share, views: [{ say, why, old }] }. These same
+//          words, with no winner named: { ask, share, views: [{ say, why, src, old }] }. These same
 //          entries make up the chapter's Scholars and views.
+//          src names today's scholars from the chapter's own source list in notes.js.
 //   old:   what an older commentator said, [source key, text]. The text is our summary, except
 //          for words inside quotation marks, which are the commentator's own.
 //   today: free teaching on another website, { who, say, url }. Always our own short summary and
@@ -57,7 +58,7 @@ export const VERSE_NOTES = {
       ] },
     { v: [5, 6], head: "Where the mind settles", text: "Paul describes two directions for a life, and each shows in what the mind keeps going back to. \"Flesh\" does not mean the body is bad. It means human nature living without God. One direction ends in death. The other brings \"life and peace,\" beginning now.",
       old: [
-        ["gill", "Believers can still feel this. Carnal-mindedness, \"so far as it prevails in the saints,\" leaves them dull and lifeless, though not lost."],
+        ["gill", "Believers can still feel this. Carnal-mindedness, \"so far as it prevails in the saints,\" leaves them dull and lifeless."],
         ["johnson", "We learn the things of the Spirit not \"by internal impulses, but by the words of the Spirit, the Holy Scriptures.\""],
         ["mcgarvey", "Those with the mind of the Spirit \"shall find great peace in their present lives, and hereafter life everlasting.\""],
       ] },
@@ -70,7 +71,7 @@ export const VERSE_NOTES = {
     { v: [9, 9], head: "Whose you are", text: "Now Paul turns to his readers: \"However, you...\" The mark of belonging to Christ is having His Spirit. Notice that \"Spirit of God\" and \"Spirit of Christ\" are used side by side for the same Spirit.",
       old: [
         ["johnson", "\"The proof that we have this indwelling Spirit is that we mind the things of the Spirit\" and bear its fruit."],
-        ["ironside", "\"If so be\" means \"since.\" Every believer has the Spirit; there is no other kind of Christian."],
+        ["ironside", "\"If so be\" means \"since.\" Every believer has the Spirit."],
         ["mcgarvey", "Without the Spirit, a person has not been made new and does not belong to Christ."],
         ["henry", "Having the Spirit of Christ means having a mind something like His, and it shows in how a person lives."],
       ] },
@@ -112,7 +113,7 @@ export const VERSE_NOTES = {
             ["wesley", "The Spirit speaks to each true believer \"by a testimony distinct from that of his own spirit.\" He adds, \"Happy they who enjoy this clear and constant.\""],
           ] },
           { say: "Others say He gives strong hope, but not complete certainty before heaven.", why: "Paul also tells believers to take heed that they do not fall (1 Corinthians 10:12).", old: [
-            ["haydock", "God's children \"are much strengthened in the hope of their justification and salvation; but yet not so as to pretend to an absolute assurance.\""],
+            ["haydock", "God's children feel His love and peace, and so \"are much strengthened in the hope of their justification and salvation.\""],
           ] },
         ],
       },
@@ -150,7 +151,7 @@ export const VERSE_NOTES = {
       ] },
     { v: [24, 25], head: "Hope means waiting", text: "In the Bible, hope is not wishing. It is being sure of something not yet seen, because God promised it. That is why Paul ends with patience. The word means steady endurance, not just sitting still.",
       old: [
-        ["johnson", "\"If we hope for a blessed realization to come, we can labor for it and wait for it with patience. The hopeless soul despairs.\""],
+        ["johnson", "\"If we hope for a blessed realization to come, we can labor for it and wait for it with patience.\""],
         ["gill", "Hope is not \"the cause of salvation, but the means by which souls are brought to the enjoyment of it.\""],
         ["mcgarvey", "\"But when hope is attained it ceases to be hope.\""],
         ["wesley", "\"Our salvation is now only in hope. We do not yet possess this full salvation.\""],
@@ -166,7 +167,7 @@ export const VERSE_NOTES = {
     { v: [28, 28], head: "All things, for good", text: "This does not say all things are good, or that everything will turn out the way we want. It says God is at work in all of it, even the worst of it, for the good of those who love Him. The next verse tells us what that good is: becoming like His Son.",
       old: [
         ["spurgeon", "The believer knows \"that an invisible hand is always on the world's tiller, and that wherever providence may drift, Jehovah steers it.\""],
-        ["johnson", "\"This precious assurance is not to all mankind, saint and sinner, but is limited to a class\": those who love God."],
+        ["johnson", "This \"precious assurance\" is for those who love God."],
         ["mcgarvey", "\"All things\" points mainly to the events \"which threaten to result in evil.\" It does not include sin itself."],
         ["chrysostom", "Even in trouble, poverty or prison, \"God is able to change all these things into the opposite.\""],
       ] },
@@ -175,17 +176,17 @@ export const VERSE_NOTES = {
         ask: "Does God choose us, or do we choose Him?",
         share: "All of these writers believe Christ is the one who saves, by grace, through faith. All of them see God's plan here as sure, and its goal as making us like Jesus. They differ on what \"foreknew\" means.",
         views: [
-          { say: "Some believe God chose His people first, out of love alone, and their faith grows from that choice.", why: "In the Bible, \"know\" can mean to love and choose, as in Amos 3:2. No one drops out of the chain in these verses.", old: [
+          { say: "Some believe God chose His people first, out of love alone, and their faith grows from that choice.", why: "In the Bible, \"know\" can mean to love and choose, as in Amos 3:2. No one drops out of the chain in these verses.", src: ["schreiner"], old: [
             ["calvin", "God's foreknowledge \"is not a bare prescience,\" only knowing ahead. It is His adopting of His children."],
             ["gill", "God's choice came first. It was not based on any \"foresight of the good works, holiness, faith, and perseverance of men,\" but on His own good pleasure."],
             ["jfb", "God's foreknowing is His gracious delight in His own people, not only seeing ahead what they would do."],
           ] },
-          { say: "Others believe God saw ahead who would freely trust and follow Christ, and planned this future for them.", why: "\"Foreknew\" can simply mean to know ahead of time, and Paul names it before \"predestined.\" Each person's answer to God is real.", old: [
+          { say: "Others believe God saw ahead who would freely trust and follow Christ, and planned this future for them.", why: "\"Foreknew\" can simply mean to know ahead of time, and Paul names it before \"predestined.\" Each person's answer to God is real.", src: ["dunn", "moo"], old: [
             ["johnson", "God saw ahead who would love Him. \"The only thing predestinated, or foreordained, is that those who love God as revealed in Christ shall become Christlike.\""],
             ["lard", "God foresaw \"that certain persons would, of their own choice, obey him or his Son.\""],
             ["mcgarvey", "God foreknew that \"a certain class yet to be born would accept\" His salvation, and planned glory for them."],
           ] },
-          { say: "Others believe God chose a people, everyone who belongs to Christ. Each person shares in that by trusting Him.", why: "Paul says \"we\" and \"those,\" not \"I,\" and chapters 9 to 11 are about Israel and the nations.", old: [
+          { say: "Others believe God chose a people, everyone who belongs to Christ. Each person shares in that by trusting Him.", why: "Paul says \"we\" and \"those,\" not \"I,\" and chapters 9 to 11 are about Israel and the nations.", src: ["dunn", "moo"], old: [
             ["clarke", "To foreknow here is \"to bestow the favor and privilege of being God's people upon any set of men.\""],
           ] },
           { say: "Others hold God's choice and our free answer together, with His grace coming first.", why: "The Bible speaks both of God's choosing and of our need to respond (Philippians 2:12-13).", old: [
@@ -218,7 +219,6 @@ export const VERSE_NOTES = {
         ["lard", "\"These sufferings are the proof rather of God's presence than of his absence.\""],
         ["gill", "\"The love of Christ\" here means His love for us, not our love for Him."],
         ["mcgarvey", "\"God makes any road lead to good and glorification.\""],
-        ["jfb", "\"It is no ground of confidence to assert, or even to feel, that we will never forsake Christ.\""],
       ],
       today: [
         { who: "Mark Scott", say: "Trouble in a broken world, and even people who mean us harm, are no match for God's love.", url: "https://christianstandard.com/2016/08/lesson-for-august-7-2016-more-than-conquerors-romans-828-39/" },
@@ -237,8 +237,8 @@ export const VERSE_NOTES = {
         ask: "Can a believer turn away and be lost?",
         share: "All of these writers believe Christ is the one who saves, by grace, through faith, and that no person, power or hardship can take us from His love. They also agree that a saved person keeps turning from sin and following Him. That changed life grows out of His grace. It does not earn it. They differ on what it means when someone who once believed turns back to a life of sin and stays there.",
         views: [
-          { say: "Some would say that person was never truly saved, because those Christ saves, He also keeps.", why: "Jesus said no one can snatch His sheep out of His hand (John 10:28), and John wrote of some who left, \"they were not really of us\" (1 John 2:19).", old: [
-            ["spurgeon", "Of those God has called he says, \"the hammer of hell cannot break the chain\" (on 8:30). But he also says, \"If you are living in sin, you are not called.\""],
+          { say: "Some would say that person had not yet truly come to Christ, because those He saves, He also keeps.", why: "Jesus said no one can snatch His sheep out of His hand (John 10:28), and John wrote of some who left, \"they were not really of us\" (1 John 2:19).", old: [
+            ["spurgeon", "Of those God has called he says, \"nothing can divide thee from His love.\" A person God has called, he adds, can say, \"Lord, help me to be holy\" (on 8:30)."],
             ["gill", "\"Nothing in the whole universe shall be able to separate us\" from God's love."],
             ["calvin", "We can be confident \"that he who has begun in us a good work, will carry it on until the day of the Lord Jesus.\""],
             ["ironside", "He pairs this with verse 1: \"No condemnation\" at the start, \"no separation\" at the end."],
@@ -246,8 +246,8 @@ export const VERSE_NOTES = {
           { say: "Others would say that person was truly saved, but chose to walk away. God did not let go of them.", why: "Paul tells believers to continue in God's kindness (Romans 11:22), and Hebrews warns them not to fall away (Hebrews 3:12).", old: [
             ["mcgarvey", "\"Nothing but our own act of apostasy can cause us to fail of our inheritance\" (on 8:32)."],
             ["wesley", "Those God justified are glorified, \"provided they continued in his goodness\" (on 8:30)."],
-            ["haydock", "Nothing can separate us from Christ's love, \"unless it be by our own fault, and unless we wilfully and sinfully leave God.\""],
-            ["lard", "\"Of their own accord they may fall away, and thus effect their ruin, but another can not do it\" (on 8:33)."],
+            ["haydock", "Nothing can separate us from Christ's love, \"unless it be by our own fault.\""],
+            ["lard", "\"Of their own accord they may fall away,\" but no one else can take them from Christ (on 8:33)."],
           ] },
         ],
       },

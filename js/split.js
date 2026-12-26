@@ -152,12 +152,12 @@ export function createSplit({ reader, top, left = () => 0, content, size, onClos
 }
 
 // The notes for one chapter, as the pane shows them: the full set when there is one, or the
-// chapter's usual study notes.
-export function splitContent({ title, chapter, full, books, usual }) {
+// chapter's usual study notes. `more` turns a view's source keys into links.
+export function splitContent({ title, chapter, full, books, usual, more = () => "" }) {
   const quotes = (old = []) => old.map(([k, t]) => `<p><b>${esc(books[k].who)}:</b> ${esc(t)}</p>`).join("");
   const today = (list) => (list?.length ? `<details><summary>Free teaching online</summary>${list.map((x) => `<p><b>${esc(x.who)}:</b> ${esc(x.say)} <a href="${esc(x.url)}" target="_blank" rel="noopener">Open the full lesson</a></p>`).join("")}</details>` : "");
   // What the writers share always comes before where they part.
-  const sides = (s) => (s ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}</details>`).join("")}</div>` : "");
+  const sides = (s) => (s ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}${more(w.src)}</details>`).join("")}</div>` : "");
   const refOf = (n) => `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`;
   const keys = (n) => [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])].map(([k]) => k);
   if (full) return {

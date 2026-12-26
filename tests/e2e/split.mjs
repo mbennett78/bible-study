@@ -85,6 +85,14 @@ try {
     // Another chapter: its usual study notes.
     await tap('[data-readmode="split"]'); await tap("#topNext"); await page.waitForTimeout(900);
     check(`${label}: other chapters show the notes they have`, /Romans 9/.test(await page.textContent(".sp-title")) && (await page.$$(".sp-note")).length >= 5);
+    // The same notes fill Verse by verse and Scholars and views in Reference & Resources.
+    await tap("#topPrev"); await page.waitForTimeout(900); await tap(".sp-x"); await page.waitForTimeout(200);
+    await tap('[data-tab="verses"]'); await page.waitForTimeout(200);
+    check(`${label}: Verse by verse covers the whole chapter`, (await page.$$("#studyNotes .verse-note")).length === 25 && /Spurgeon/.test(await page.textContent("#refPanel")));
+    await tap('[data-tab="views"]'); await page.waitForTimeout(200);
+    check(`${label}: Scholars and views starts with what they share`, (await page.$$("#refPanel .sp-sides")).length === 3 && /What they share/.test(await page.textContent("#refPanel .sp-sides h4")));
+    check(`${label}: Melissa's line sits at the top, alone`, (await page.textContent("#refPanel .notes-about")) === "Here's how different Christians interpret this passage." && !(await page.$("#refPanel .views-count")));
+    check(`${label}: other websites open only on a tap, in their own tab`, await page.$$eval("#refPanel a", (l) => l.length > 0 && l.every((x) => x.target === "_blank")));
     await tap('.tabbar [data-view="path"]'); await page.waitForTimeout(300);
     check(`${label}: it never shows on other pages`, !(await page.isVisible("#splitPane")));
     check(`${label}: no page errors`, !errors.length, errors.join("; "));

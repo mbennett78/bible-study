@@ -2006,7 +2006,6 @@ dialog.quest.still *, dialog.quest.still *::before { animation: none !important;
 .note-item p { font-family: var(--serif); font-size: 1rem; }
 .verse-note .note-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .vref { flex: none; border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-weight: 800; font-size: .95rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.views-count { margin: 0 0 8px; font-weight: 700; }
 .src-link { white-space: nowrap; font-weight: 600; color: var(--accent); }
 /* ---------- My Journey: the journal ---------- */
 .journey h2 { font-family: var(--serif); font-size: 1.6rem; margin: 2px 0 4px; }
@@ -4381,14 +4380,15 @@ body.bars-away .split-pane { bottom: 0; }
 .sp-note h3 { margin: 0 0 4px; font-size: 1.06rem; line-height: 1.35; }
 .sp-ref { min-height: 36px; margin-right: 4px; padding: 2px 12px; border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: .95rem; font-weight: 700; }
 .sp-body p { margin: 0 0 8px; font-size: max(1.02rem, calc(var(--reading-size) * .88)); line-height: 1.55; }
-.sp-body summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; cursor: pointer; }
-.sp-body summary::before { content: "▸"; margin-right: 8px; }
-.sp-body summary { line-height: 1.4; padding: 6px 0; }
+:is(.sp-body, .full-note) summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; cursor: pointer; }
+:is(.sp-body, .full-note) summary::before { content: "▸"; margin-right: 8px; }
+:is(.sp-body, .full-note) summary { line-height: 1.4; padding: 6px 0; }
 .sp-sides { margin: 0 0 8px; padding: 10px 14px 4px; border: 1px solid var(--line); border-radius: 12px; }
-.sp-body a { display: inline-block; padding: 6px 0; color: var(--accent); font-weight: 700; }
+:is(.sp-body, .full-note) a { display: inline-block; padding: 6px 0; color: var(--accent); font-weight: 700; }
 .sp-sides h4 { margin: 0 0 4px; font-size: 1rem; }
-.sp-body details[open] > summary::before { content: "▾"; }
+:is(.sp-body, .full-note) details[open] > summary::before { content: "▾"; }
 .sp-sources { margin: 14px 12px 0; border-top: 1px solid var(--line); }
+.full-note .sp-sources { margin: 14px 0 0; }
 /* The page around it: only the Bible words, with room to scroll the last verse clear of the notes. */
 body.split-on .pull-tabs, body.split-on #pullTab, body.split-on #marginBtn { display: none; }
 body.split-on #view-read#view-read:not([hidden]) { display: block; padding-right: 0; }
