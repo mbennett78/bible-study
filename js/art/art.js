@@ -1207,9 +1207,9 @@ const STORY_ART = {
 
 
 const STORIES = {
-  creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
-  basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14", "EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.32", "EXO.34", "DEU.5"],
-  walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
+  creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
+  basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.32", "EXO.34", "DEU.5"],
+  jordan: ["JOS.3"], walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
   manger: ["LUK.2", "MAT.1"], magi: ["MAT.2"], storm: ["MAT.8", "MRK.4", "LUK.8"], water: ["MAT.14"], loaves: ["MRK.6", "LUK.9", "JHN.6", "MAT.15", "MRK.8"],
   nets: ["LUK.5", "JHN.21"], zacchaeus: ["LUK.19"], prodigal: ["LUK.15"], sheep: ["PSA.23", "JHN.10"], samaritan: ["LUK.10"],
   cross: ["MAT.27", "MRK.15", "LUK.23", "JHN.19"], tomb: ["MAT.28", "MRK.16", "LUK.24", "JHN.20"], pentecost: ["ACT.2"], ship: ["ACT.27"],
@@ -1373,14 +1373,15 @@ function kidsStory(book, chapter) {
   const key = `${book}.${chapter}`;
   const names = Object.keys(STORIES).filter((k) => STORIES[k].includes(key));
   const name = names[0];
-  // The best-known stories have a big storybook picture (js/art/storybook.js).
-  // Some stories move (js/art/moving-stories.js).
-  const moving = MOVING_STORIES[name];
-  if (moving) return { kind: name, caption: moving.caption, svg: moving.draw() };
-  // A chapter with two stories shows both, in order, each picture above its own caption.
-  if (names.length && names.every((n) => STORYBOOK[n])) {
-    const svg = names.map((n) => storybookSvg(n, ++uid)).reduce((all, next, i) => `${all}<p class="passage-caption">${STORYBOOK[names[i - 1]].caption}</p>${next}`);
-    return { kind: name, caption: STORYBOOK[names.at(-1)].caption, svg };
+  // Some stories move (js/art/moving-stories.js), and the best-known others have a big storybook
+  // picture (js/art/storybook.js). A chapter with two stories shows both, in order, each above
+  // its own caption.
+  if (names.length && names.every((n) => MOVING_STORIES[n] || STORYBOOK[n])) {
+    const captions = names.map((n) => (MOVING_STORIES[n] || STORYBOOK[n]).caption);
+    const svg = names
+      .map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw() : storybookSvg(n, ++uid)))
+      .reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
+    return { kind: name, caption: captions.at(-1), svg };
   }
   const [caption, draw, [a, b]] = name ? STORY_ART[name] : bookScene(book);
   const id = ++uid;

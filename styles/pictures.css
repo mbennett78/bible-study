@@ -434,7 +434,7 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 :root[data-graphics="none"] .scene, :root[data-graphics="none"] .fish-strip,
 :root[data-graphics="none"] .flourish, :root[data-graphics="none"] #vines,
 :root[data-graphics="none"] .corner-sprig, :root[data-graphics="none"] .mascot,
-:root[data-graphics="none"] .passage-caption, :root[data-graphics="none"] .art-slot {
+:root[data-graphics="none"] .passage-caption, :root[data-graphics="none"] .story-bible, :root[data-graphics="none"] .art-slot {
   display: none !important;
 }
 :root[data-graphics="none"] main { padding-left: 12px; padding-right: 12px; }
