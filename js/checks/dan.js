@@ -82,7 +82,7 @@ export default {
     ["What did Daniel confess?", "We have sinned", "We have done nothing wrong", "The king is right", "We are strong", "5"],
     ["Why did Daniel ask God to listen?", "Because of God's great mercy", "Because the people were good", "Because he was old", "Because the king asked", "18"],
     ["Who came while Daniel was still praying?", "Gabriel", "Michael", "Darius", "Meshach", "21"],
-    ["What did he tell Daniel about himself?", "You are greatly loved", "You are too late", "You must be silent", "You will be king", "23"],
+    ["What did Gabriel tell Daniel about himself?", "You are greatly loved", "You are too late", "You must be silent", "You will be king", "23"],
   ],
   10: [
     ["How long had Daniel been mourning?", "Three weeks", "One day", "Forty days", "A year", "2"],

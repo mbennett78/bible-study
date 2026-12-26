@@ -1,0 +1,12 @@
+// 3 John: Quick check questions, chapter by chapter. The shape is explained in ../checks.js.
+export default {
+  1: [
+    "x-3jn1",
+    ["What did John pray for Gaius?", "That he would do well and be healthy", "That he would be rich", "That he would move", "That he would be king", "2"],
+    ["What gave John the greatest joy?", "Hearing that his children walk in the truth", "A calm sea", "A good harvest", "A new coat", "4"],
+    ["Whom had Gaius helped?", "Brothers, even strangers", "Only his family", "Roman soldiers", "Only the rich", "5"],
+    ["Who loved to be first?", "Diotrephes", "Demetrius", "Gaius", "John", "9"],
+    ["What should we imitate?", "What is good", "What is evil", "What is popular", "What is new", "11"],
+    ["Who had a good report from everyone?", "Demetrius", "Diotrephes", "Demas", "Cain", "12"],
+  ],
+};
