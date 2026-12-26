@@ -21,7 +21,7 @@ export default {
       ],
     },
     { v: [26, 38], head: "May it be done to me",
-      text: "Gabriel comes to a young woman in Nazareth. She will be the mother of God's Son, by the power of the Holy Spirit. Mary asks one honest question, and then she says yes. \"Nothing will be impossible with God.\"",
+      text: "Gabriel comes to a young woman in Nazareth. She will be the mother of God's Son, by the power of the Holy Spirit. Mary asks one honest question, and then she says yes. \"For no word from God will ever fail.\"",
       sides: { ask: "How do Christians honor Mary?",
         share: "Christians agree that Mary is the mother of our Lord, that she is blessed, that she trusted God with her whole heart, and that Jesus alone is the Savior.",
         views: [
@@ -35,7 +35,7 @@ export default {
       today: [{ who: "T. R. Applebury", say: "Mary and Joseph knew who Jesus was, though we can't say how fully they understood it. There was no easy way to explain it to other people until later.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [39, 45], head: "Two happy mothers",
-      text: "Mary hurries to Elizabeth, and Elizabeth's baby jumps for joy before anyone has explained anything. Elizabeth's words are for everyone who trusts God: \"blessed is she who believed.\"",
+      text: "Mary hurries to Elizabeth, and Elizabeth's baby jumps for joy before anyone has explained anything. Elizabeth's words are for everyone who trusts God: \"blessed is she who has believed.\"",
       old: [
         ["fourfold", "\"What joy must have filled the hearts of these two women.\""],
       ],
@@ -358,7 +358,7 @@ export default {
   ],
   10: [
     { v: [1, 12], head: "Lambs among wolves",
-      text: "Jesus sends out seventy more, in pairs, with a blessing to give at every door: \"Peace be to this house.\" Some old copies say seventy-two.",
+      text: "Jesus sends out seventy more, in pairs, with a blessing to give at every door: \"Peace to this house.\" Some old copies say seventy-two.",
       old: [],
     },
     { v: [13, 16], head: "The one who listens to you",
@@ -430,7 +430,7 @@ export default {
   ],
   12: [
     { v: [1, 12], head: "Worth more than many sparrows",
-      text: "There is no use pretending, because everything comes to light. And there is no need to be afraid. God knows every sparrow and the number of your hairs. For \"blasphemy against the Holy Spirit,\" see Scholars and views in Matthew 12.",
+      text: "There is no use pretending, because everything comes to light. And there is no need to be afraid. God knows every sparrow and the number of your hairs. For \"the blasphemy against the Spirit,\" see Scholars and views in Matthew 12.",
       old: [
         ["gill", "Jesus is talking to friends, \"whom he dearly loved.\""],
       ],
@@ -761,7 +761,7 @@ export default {
       old: [],
     },
     { v: [14, 23], head: "Given for you",
-      text: "Jesus has been longing to eat this meal with them. He gives them bread and a cup, and says, \"This is My body which is given for you; do this in remembrance of Me.\" Matthew 26 tells how different churches understand it.",
+      text: "Jesus has been longing to eat this meal with them. He gives them bread and a cup, and says, \"This is My body, given for you; do this in remembrance of Me.\" Matthew 26 tells how different churches understand it.",
       old: [
         ["gill", "He \"gave it to his disciples, bidding them drink of it.\""],
       ],
@@ -774,7 +774,7 @@ export default {
       today: [{ who: "T. R. Applebury", say: "Even at this supper, the disciples argued about who was greatest. Jesus reminded them that greatness looks like serving, and He had shown them how.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [31, 34], head: "I have prayed for you",
-      text: "Jesus tells Peter that he is going to be shaken. \"But I have prayed for you, that your faith may not fail.\" He is already planning for the day when Peter comes back.",
+      text: "Jesus tells Peter that he is going to be shaken. \"But I have prayed for you, Simon, that your faith will not fail.\" He is already planning for the day when Peter comes back.",
       sides: { ask: "What does this say about falling and coming back?",
         share: "Christians agree that even a sincere follower can stumble badly, that Jesus prays for His people, and that He gladly takes them back.",
         views: [
@@ -859,7 +859,7 @@ export default {
   ],
   24: [
     { v: [1, 12], head: "Why look for the living here?",
-      text: "The women come early with spices, and the stone has been moved. \"He is not here, but He has risen.\" The apostles think it sounds like nonsense. Peter runs to see for himself.",
+      text: "The women come early with spices, and the stone has been moved. \"He is not here; He has risen!\" The apostles think it sounds like nonsense. Peter runs to see for himself.",
       old: [
         ["moody", "\"Women were the first evangelists of the resurrection.\""],
         ["fourfold", "\"They were not expecting it.\""],
@@ -881,7 +881,7 @@ export default {
       today: [{ who: "Tony Evans", say: "They knew Him when He broke the bread with them. Staying close to Jesus is what makes prayer strong.", url: "https://go.tonyevans.org/blog/breaking-bread-with-jesus" }, { who: "David Jeremiah", say: "Jesus gave thanks at this table too, just as He did when He fed the crowds and at the Last Supper.", url: "https://www.davidjeremiah.org/magazine/article/thank-you-jesus-the-guide-of-gratitude-291" }],
     },
     { v: [36, 43], head: "Have you anything to eat?",
-      text: "They think He is a ghost. He says, \"Peace be to you,\" shows them His hands and feet, and eats a piece of fish. He is really alive, with a real body.",
+      text: "They think He is a ghost. He says, \"Peace be with you,\" shows them His hands and feet, and eats a piece of fish. He is really alive, with a real body.",
       old: [
         ["johnson", "\"His body retained the marks of his suffering.\""],
         ["moody", "\"As the grave of Jesus is empty, so shall all graves one day be.\""],

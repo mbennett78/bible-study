@@ -69,7 +69,7 @@ export default {
       ],
     },
     { v: [19, 25], head: "We're coming",
-      text: "The people are crying on the hills. God says that He'll heal them. They answer, \"Behold, we come unto thee,\" and they tell Him that they're sorry.",
+      text: "The people are crying on the hills. God says that He'll heal them. They answer, \"Here we are. We come to You,\" and they tell Him that they're sorry.",
       old: [
         ["meyerjer", "\"None\" of our wrongs, he says, can make God stop loving us"],
       ],
@@ -130,7 +130,7 @@ export default {
       today: [{ who: "Bob Utley", say: "Jeremiah uses sickness as a picture of sin, and healing as a picture of forgiveness.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [16, 21], head: "The old good road",
-      text: "God tells them to stop at the crossroads and ask for the good old way. If they walk on it, they'll find rest. They say, \"We will not walk therein.\"",
+      text: "God tells them to stop at the crossroads and ask for the good old way. If they walk on it, they'll find rest. They say, \"We will not walk in it!\"",
       old: [
         ["gill", "\"wisdom's ways are ways of peace\""],
       ],
@@ -264,7 +264,7 @@ export default {
       today: [{ who: "Bob Utley", say: "God would rather hear how we really feel than hear nice words we don't mean.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [7, 13], head: "God is sad too",
-      text: "God speaks of giving up \"the dearly beloved of my soul.\" It hurts Him to see His land ruined.",
+      text: "God speaks of giving up \"the beloved of My soul.\" It hurts Him to see His land ruined.",
       old: [
         ["gill", "\"the love of God to his chosen in Christ is unchangeable\""],
       ],
@@ -363,7 +363,7 @@ export default {
       today: [{ who: "Bob Utley", say: "Utley says this means trusting the LORD Himself, and not only the things He gives.", url: "https://archive.org/details/VOL13AOT" }],
     },
     { v: [9, 18], head: "Heal me",
-      text: "Our hearts can fool us, but God knows them completely. Jeremiah prays, \"Heal me, O LORD, and I shall be healed.\"",
+      text: "Our hearts can fool us, but God knows them completely. Jeremiah prays, \"Heal me, O LORD, and I will be healed.\"",
       old: [
         ["spurgeon", "\"If He be God, there can be no limit to His power.\""],
         ["wesley", "the heart is \"deceitful in its apprehensions of things, in the hopes and promises which it nourishes\""],
@@ -459,7 +459,7 @@ export default {
       old: [],
     },
     { v: [13, 23], head: "A palace built on unfairness",
-      text: "King Jehoiakim builds himself a big house and doesn't pay his workers. His father Josiah helped the poor, and God says, \"Was not this to know me?\"",
+      text: "King Jehoiakim builds himself a big house and doesn't pay his workers. His father Josiah helped the poor, and God says, \"Is this not what it means to know Me?\"",
       old: [
         ["gill", "the king's \"heart was meditating, contriving\""],
         ["wesley", "\"Go and cry for help from all places, but it will be in vain\""],
@@ -610,7 +610,7 @@ export default {
       today: [{ who: "Bob Utley", say: "These chapters promise that God will bring His people home, and also heal them on the inside.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [12, 17], head: "A hurt that God can heal",
-      text: "Their wound looks as if it can't be healed. All their friends have forgotten them. God says, \"I will heal thee of thy wounds.\"",
+      text: "Their wound looks as if it can't be healed. All their friends have forgotten them. God says, \"I will restore your health and heal your wounds.\"",
       old: [],
       today: [{ who: "Thomas H. Olbricht", say: "These words probably come from after the city had been destroyed, when people needed hope the most.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
@@ -622,7 +622,7 @@ export default {
   ],
   31: [
     { v: [1, 14], head: "A love that never ends",
-      text: "God says, \"I have loved thee with an everlasting love.\" He'll gather everyone home, including people who can't see or walk well, and mothers with babies. There'll be dancing.",
+      text: "God says, \"I have loved you with an everlasting love.\" He'll gather everyone home, including people who can't see or walk well, and mothers with babies. There'll be dancing.",
       old: [
         ["spurgeon", "\"What Moses with the tablets of stone could never do, Christ does with His pierced hand.\""],
         ["wesley", "this pictures \"the deliverance of God's people, by Christ\""],
@@ -672,7 +672,7 @@ export default {
       today: [{ who: "Bob Utley", say: "Jeremiah had to live by faith too. He wasn't completely sure that the message was from God until his cousin came.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [26, 44], head: "With all My heart",
-      text: "God says that the city will fall, because of all the wrong that's been done. Then He'll bring everyone back and enjoy doing them good, \"with my whole heart.\"",
+      text: "God says that the city will fall, because of all the wrong that's been done. Then He'll bring everyone back and enjoy doing them good, \"with all My heart.\"",
       old: [
         ["spurgeon", "\"How heart-cheering to the believer is the delight which God has in His saints!\""],
         ["gill", "\"the one heart will be given them\""],
@@ -681,7 +681,7 @@ export default {
   ],
   33: [
     { v: [1, 13], head: "Call to me",
-      text: "Jeremiah is still locked up. God says, \"Call unto me, and I will answer thee.\" The empty streets will hear wedding music again.",
+      text: "Jeremiah is still locked up. God says, \"Call to Me, and I will answer.\" The empty streets will hear wedding music again.",
       old: [
         ["spurgeon", "\"When you open the window on your side, it will not be bolted on the other.\""],
         ["gill", "Christ is like a bridegroom, he says, and treats His people with \"all tenderness, care, love\""],
@@ -792,7 +792,7 @@ export default {
       today: [{ who: "F. Furman Kearley", say: "Only the poorest people were left in the land, to look after the vines and the fields.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [11, 18], head: "God remembers two friends",
-      text: "Babylon's king orders his men to look after Jeremiah. God also sends word to Ebed-melech, who had helped him: \"I will deliver thee,\" because he trusted God.",
+      text: "Babylon's king orders his men to look after Jeremiah. God also sends word to Ebed-melech, who had helped him: \"I will deliver you,\" because he trusted God.",
       old: [
         ["gill", "they were told to \"take him under your immediate care\""],
       ],

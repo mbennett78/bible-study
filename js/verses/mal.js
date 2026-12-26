@@ -39,7 +39,7 @@ export default {
       today: [{ who: "Clinton R. Gill", say: "Everything that Jesus does helps to take away what isn't pure in His people.", url: "https://www.abiblecommentary.com/biblecommentaryonmicahtomalachi.pdf" }],
     },
     { v: [7, 12], head: "Open windows",
-      text: "God says, \"Return unto me, and I will return unto you.\" The people had stopped bringing a tenth of what they had, which fed the priests and people in need. God says to try Him and see if He won't open the windows of heaven.",
+      text: "God says, \"Return to Me, and I will return to you.\" The people had stopped bringing a tenth of what they had, which fed the priests and people in need. God says to try Him and see if He won't open the windows of heaven.",
       sides: { ask: "Should Christians give a tenth today?",
         share: "Christians agree that everything we have comes from God, and that He loves it when people give gladly.",
         views: [
@@ -59,7 +59,7 @@ export default {
   ],
   4: [
     { v: [1, 3], head: "The sun comes up",
-      text: "A day is coming like a hot oven. But for people who honor God, \"the Sun of righteousness\" will rise, \"with healing in his wings.\" They'll jump like calves let out of the barn.",
+      text: "A day is coming like a hot oven. But for people who honor God, \"the Sun of righteousness\" will rise, \"with healing in its wings.\" They'll jump like calves let out of the barn.",
       old: [
         ["gill", "\"on such he shines in his beams of divine love, grace\""],
       ],

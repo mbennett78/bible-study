@@ -63,7 +63,7 @@ export default {
   ],
   5: [
     { v: [1, 5], head: "Little Bethlehem",
-      text: "Bethlehem is a tiny town, but a great ruler will come from it. He'll be like a shepherd, and \"this man shall be the peace.\" Seven hundred years later, Jesus was born there.",
+      text: "Bethlehem is a tiny town, but a great ruler will come from it. He'll be like a shepherd, and \"he will be our peace.\" Seven hundred years later, Jesus was born there.",
       old: [
         ["spurgeon", "\"He rules by the force of love and the energy of goodness.\""],
         ["wesley", "it speaks of the \"stability of Christ, his government, and kingdom\""],
@@ -86,7 +86,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "God reminds them of all the times that He took care of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_15.htm" }],
     },
     { v: [6, 8], head: "What does God want?",
-      text: "Does He want thousands of animals? No. He wants us \"to do justly, and to love mercy, and to walk humbly with thy God.\"",
+      text: "Does He want thousands of animals? No. He wants us \"to love mercy, and to walk humbly with your God?\"",
       old: [
         ["moody", "he calls this \"A trinity of precepts\" (That's three rules that belong together.)"],
       ],
@@ -109,7 +109,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "When he couldn't trust anybody else, Micah could still trust God.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_15.htm" }],
     },
     { v: [8, 20], head: "Into the deepest sea",
-      text: "\"When I fall, I shall arise.\" Micah asks who else is a God like this, who forgives and loves to show mercy. He throws our sins into the bottom of the sea.",
+      text: "\"Though I have fallen, I will arise.\" Micah asks who else is a God like this, who forgives and loves to show mercy. He throws our sins into the bottom of the sea.",
       old: [
         ["gill", "it's \"in a view of pardoning grace and mercy\" that he says this"],
       ],

@@ -51,7 +51,7 @@ export default {
       today: [{ who: "David Guzik", say: "Someone who is sick may need a doctor, but we were worse off than sick, and we needed a Savior. Jesus paid what we owed and took the record against us away.", url: "https://enduringword.com/bible-commentary/colossians-2/" }],
     },
     { v: [16, 23], head: "Don't let anyone judge you",
-      text: "Some people were adding rules about food and special days. Those things were like a shadow, and Jesus is the real thing. Rules like \"don't touch\" can look wise, but they can't change a heart. Background tells what these teachers may have been saying.",
+      text: "Some people were adding rules about food and special days. Those things were like a shadow, and Jesus is the real thing. Rules like \"do not touch\" can look wise, but they can't change a heart. Background tells what these teachers may have been saying.",
       old: [
         ["johnson", "\"The body, or substance, which casts the shadow is Christ.\""],
         ["johnson", "\"They have no efficacy in overcoming the lusts of the flesh.\""],

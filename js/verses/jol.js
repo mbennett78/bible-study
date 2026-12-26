@@ -25,7 +25,7 @@ export default {
       today: [{ who: "Bob Utley", say: "Joel uses something that was happening right then to talk about the end of time as well.", url: "https://archive.org/details/ThePost-exilicProphetsObadiahJoelHaggaiMalachi" }],
     },
     { v: [12, 17], head: "Tear your heart",
-      text: "In those days people tore their clothes when they were sad. God says, \"Rend your heart, and not your garments.\" He's kind and slow to get angry, and He loves to forgive.",
+      text: "In those days people tore their clothes when they were sad. God says, \"Rend your hearts and not your garments.\" He's kind and slow to get angry, and He loves to forgive.",
       old: [
         ["spurgeon", "\"to feel true repentance is far more difficult\""],
         ["gill", "we can come \"in the view of pardoning grace and mercy\""],
