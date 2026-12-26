@@ -213,6 +213,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["19:36", "Not a bone of Him shall be broken", "The soldiers did not break Jesus' legs. John sees Exodus 12:46 fulfilled: no bone of the Passover lamb was to be broken."],
       ["19:41", "In the garden a new tomb", "Jesus was buried in a new tomb in a garden near the cross, where no one had ever been laid. Joseph and Nicodemus buried Him with honor."],
     ],
+    bg: [
+      ["Buried like a king", "Nicodemus brought about a hundred pounds of myrrh and aloes (19:39), sweet-smelling spices that were folded in with the linen cloths. In our weight it was about 75 pounds, much more than people normally used. It was the kind of gift given at a king's burial (2 Chronicles 16:14).", "good", ["carsonJ", "kostenberger"]],
+      ["A sign in three languages", "Pilate's sign was in Hebrew (or Aramaic), Latin and Greek (19:20). Those were the language of the Jewish people, the language of Rome, and the language that people from many countries shared. Pilate didn't mean it kindly, but he told the whole world who Jesus is.", "strong", ["carsonJ", "keenerJ"]],
+    ],
     w: [["τετέλεσται", "tetelestai", "G5055", "it is finished, completed", "From a verb meaning to bring to its goal. The work He came to do was done.", ["bdag", "carsonJ"]]],
     refs: [["PSA.22", "Psalm 22:18", "They cast lots for my clothing"], ["EXO.12", "Exodus 12:46", "Not a bone broken"], ["ZEC.12", "Zechariah 12:10", "They will look on Him whom they pierced"], ["HEB.10", "Hebrews 10:12-14", "One sacrifice for all time"]],
   },

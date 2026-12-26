@@ -36,6 +36,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["2:14", "Having canceled out the certificate of debt... nailed it to the cross", "Our sins were like an IOU we could never pay. God canceled it and nailed it to the cross."],
       ["2:17", "Things which are a mere shadow of what is to come", "Food laws, festivals and sabbaths were shadows cast ahead of the real thing. Now that Christ has come, hold on to Him."],
     ],
+    bg: [["What were the false teachers saying?", "Paul doesn't tell us exactly, so scholars piece it together from his answers. It seems to have mixed rules about food and special days, visions and the worship of angels (2:16-18, 21). Some think that it came mostly from Jewish customs, and others think it was a blend of many beliefs. Paul's answer is clear: in Christ you already have everything you need.", "debated", ["mooC", "pao"]]],
     w: [["certificate of debt", "cheirographon", "G5498", "a handwritten IOU", "A record written in a person's own hand acknowledging a debt. Christ took the record against us and nailed it to the cross: paid in full.", ["bdag", "mooC"]]],
     refs: [["ROM.6", "Romans 6:3-4", "Buried with Him"], ["HEB.10", "Hebrews 10:1", "The Law a shadow"], ["JHN.19", "John 19:30", "It is finished"]],
   },
@@ -50,6 +51,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["3:16", "Let the word of Christ richly dwell within you", "Scripture is meant to live in us richly, overflowing in teaching, encouragement and singing \"psalms and hymns and spiritual songs.\""],
       ["3:23", "Whatever you do, do your work heartily, as for the Lord", "Even the most ordinary job becomes service to Christ when it is done wholeheartedly for Him."],
     ],
+    bg: [["Who were the Scythians?", "The Scythians were horse-riding people from the wide grasslands north of the Black Sea. Greeks and Romans told scary stories about them and looked down on them. Paul puts even them on the list of people who are one in Christ (3:11). Nobody is too different to belong.", "strong", ["mooC", "bruceC"]]],
     refs: [["EPH.4", "Ephesians 4:22-32", "Put off, put on"], ["EPH.5", "Ephesians 5:19-33", "Songs and families"], ["MAT.6", "Matthew 6:19-21", "Treasures in heaven"]],
   },
   4: {

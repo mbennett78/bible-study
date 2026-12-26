@@ -76,6 +76,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["5:10", "Then you would have to go out of the world", "Paul is not telling them to avoid unbelievers; that would mean leaving the world. The concern is the church's own members."],
       ["5:12", "Do you not judge those who are within the church?", "God judges those outside. The church is responsible to care for, and when needed correct, those inside."],
     ],
+    bg: [
+      ["Looking for yeast", "Before Passover, Jewish families searched every corner of the house and threw out the old yeast. Jewish families still do this, and children often help, sometimes by candlelight. Paul uses the picture for the church: sweep out what is wrong, because our Passover Lamb, Jesus, has already come (5:7).", "strong", ["feeC", "garland"]],
+      ["A letter we don't have", "Paul says, \"I wrote you in my letter\" (5:9). So he had already written to Corinth before our First Corinthians. That earlier letter was not kept, and the Bible doesn't tell us more about it.", "strong", ["feeC", "thiselton"]],
+    ],
     w: [["leaven", "zymē", "G2219", "yeast", "A small piece of old dough with yeast in it made a whole batch rise. At Passover, Israel cleared all leaven from the house, a picture of starting fresh.", ["bdag"]]],
     refs: [["EXO.12", "Exodus 12:15-20", "No leaven at Passover"], ["MAT.18", "Matthew 18:15-17", "Steps of church discipline"], ["2CO.2", "2 Corinthians 2:5-8", "Forgive and comfort him"]],
   },
@@ -140,6 +144,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["10:13", "God is faithful... will provide the way of escape also", "Every temptation is common to people. God sets limits on it and always provides a way to stand up under it."],
       ["10:16", "Is not the cup of blessing... a sharing in the blood of Christ?", "The cup and the bread are a sharing (koinonia) in Christ's blood and body. That is why they cannot be mixed with idol feasts (10:21)."],
       ["10:31", "Do all to the glory of God", "Even eating and drinking can honor God. No part of life is too ordinary to be done for His glory."],
+    ],
+    bg: [
+      ["The cup of blessing", "At a Jewish meal someone held up a cup of wine and thanked God for it. That was \"the cup of blessing\" (10:16). Jesus did this at the Last Supper, on the night He was betrayed. Christians have kept sharing the bread and the cup ever since.", "strong", ["feeC", "thiselton"]],
+      ["Shopping at the meat market", "Paul says to eat whatever is sold in the meat market without worrying about it (10:25). Some of that meat had come from animals offered at a temple, and there was often no way to tell. Paul's rule is a gentle one: you are free, but if it would trouble someone else, leave it for their sake (10:28-29).", "good", ["garland", "murphy"]],
     ],
     w: [["sharing", "koinōnia", "G2842", "fellowship, participation, sharing", "Having something in common with others. At the Lord's table, believers share together in Christ and with one another.", ["bdag", "thiselton"]]],
     refs: [["EXO.17", "Exodus 17:6", "Water from the rock"], ["NUM.25", "Numbers 25:1-9", "Israel's fall at Peor"], ["JAS.1", "James 1:13-14", "God tempts no one"]],
@@ -213,6 +221,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["16:14", "Let all that you do be done in love", "After a letter of strong correction, Paul's summary rule for everything: do it in love."],
       ["16:19", "Aquila and Prisca greet you heartily in the Lord, with the church that is in their house", "Aquila and Priscilla, tentmakers like Paul (Acts 18:2-3), opened their home for the church to meet. Early churches gathered in houses."],
       ["16:22", "Maranatha", "Maranatha is Aramaic, the language Jesus spoke, meaning \"Our Lord, come!\" Even Greek-speaking churches kept this prayer in Aramaic."],
+    ],
+    bg: [
+      ["How a letter traveled", "There was no mail service for ordinary people, so friends carried letters by hand. Paul was in Ephesus, in today's Turkey, and Corinth was across the sea in Greece. Three men from Corinth, Stephanas, Fortunatus and Achaicus, had come to visit him (16:17), and they may have carried this letter home.", "good", ["feeC", "garland"]],
+      ["Signing it himself", "Paul usually spoke his letters out loud while a helper wrote them down. At the end he took the pen and wrote a few words himself (16:21). It showed that the letter was truly from him, and it was a warm, personal goodbye.", "strong", ["thiselton", "feeC"]],
     ],
     w: [["Maranatha", "marana tha", "G3134", "Our Lord, come!", "An Aramaic prayer kept in the Greek letter, showing that the earliest Aramaic-speaking believers called Jesus \"Lord\" and prayed for His return.", ["bdag", "thiselton"]]],
     refs: [["ACT.20", "Acts 20:7", "The first day of the week"], ["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["REV.22", "Revelation 22:20", "Come, Lord Jesus"]],

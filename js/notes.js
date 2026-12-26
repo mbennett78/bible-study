@@ -405,6 +405,22 @@ export const NOTES = {
       ],
     },
     sections: [
+      {
+        id: "verses", title: "Verse by verse", items: [
+          { ref: "1:1", head: "In the beginning God created", ev: "scripture", src: ["wenham", "mathews"], text: "The Bible starts with God. Before there was anything else, He was there. Everything that exists, near or far, was made by Him." },
+          { ref: "1:2", head: "The Spirit of God was moving over the surface of the waters", ev: "scripture", src: ["wenham", "mathews"], text: "The earth was dark, empty and covered with water, but God was already there. The word for moving is used of an eagle hovering over its young (Deuteronomy 32:11)." },
+          { ref: "1:3-5", head: "Let there be light", ev: "scripture", src: ["wenham", "mathews"], text: "God speaks, and it happens. \"God said\" comes again and again in this chapter. He calls the light good, and He names the day and the night." },
+          { ref: "1:6-8", head: "Let there be an expanse", ev: "scripture", src: ["wenham", "mathews"], text: "On the second day God makes the sky and puts the waters in their places, above and below." },
+          { ref: "1:9-13", head: "Let the dry land appear", ev: "scripture", src: ["wenham", "mathews"], text: "On the third day God gathers the seas and brings up the land. Then the land grows plants and fruit trees, each with its own seed, so there will always be more." },
+          { ref: "1:14-19", head: "Lights in the expanse of the heavens", ev: "scripture", src: ["wenham", "walton"], text: "On the fourth day come the sun, the moon and the stars. They give light, and they mark days, seasons and years. Other nations prayed to them. Here they are only lamps that God hung up." },
+          { ref: "1:20-23", head: "Let the waters teem", ev: "scripture", src: ["wenham", "mathews"], text: "On the fifth day God fills the seas with fish and great sea creatures, and the sky with birds. This is the first time in the Bible that God blesses anything: \"Be fruitful and multiply.\"" },
+          { ref: "1:24-25", head: "Cattle and creeping things and beasts", ev: "scripture", src: ["wenham", "mathews"], text: "The sixth day begins with the land animals: farm animals, wild animals and little crawling things. God made each kind, and He saw that it was good." },
+          { ref: "1:26-27", head: "In the image of God He created him", ev: "scripture", src: ["wenham", "mathews"], text: "People are different from everything else God made. Men and women are both made in His image. Every person you meet is precious, because every person was made to be like God in a special way." },
+          { ref: "1:28", head: "Fill the earth, and subdue it", ev: "scripture", src: ["wenham", "walton"], text: "God blesses the first people and gives them a job: to have families and take care of His world. To rule the way God rules is to look after things, not to spoil them." },
+          { ref: "1:29-30", head: "It shall be food for you", ev: "scripture", src: ["wenham", "mathews"], text: "God gives plants and fruit for food, to people and to animals. From the start He takes care of what He made." },
+          { ref: "1:31", head: "Behold, it was very good", ev: "scripture", src: ["wenham", "mathews"], text: "Six times God saw that it was good. Now He looks at everything together and calls it very good." },
+        ],
+      },
       { id: "history", title: "History and culture", items: [
         { head: "One God, no battle", ev: "strong", src: ["dalley", "hasel"], text: "In Babylon's Enuma Elish, the world is made after a war among gods: Marduk splits the sea goddess Tiamat in two to form sky and earth. Genesis 1 has no rival gods and no struggle. God speaks, and it is so. Even the great sea creatures (1:21) are just creatures God made and called good." },
         { head: "The sun and moon aren't named", ev: "debated", src: ["hasel", "wenham"], text: "Verse 16 says \"the greater light\" and \"the lesser light\" instead of the usual Hebrew words for sun and moon, which were also names of gods in the region. Many scholars think this is on purpose: the lights people worshiped are only lamps God hung in the sky. Others think it's simply the poetic style of the chapter." },
@@ -550,6 +566,23 @@ export const NOTES = {
       ],
     },
     sections: [
+      {
+        id: "verses", title: "Verse by verse", items: [
+          { ref: "5:1-3", head: "He got into one of the boats", ev: "scripture", src: ["bock", "green"], text: "So many people crowded the shore that Jesus borrowed Simon's boat and taught from it, a little way out on the water. Sound carries well over a quiet lake." },
+          { ref: "5:4-5", head: "I will do as You say and let down the nets", ev: "scripture", src: ["bock", "green"], text: "Simon is tired. He is a fisherman, he has worked all night and he has caught nothing. He does what Jesus asks anyway, simply because Jesus is the one asking." },
+          { ref: "5:6-7", head: "Their nets began to break", ev: "scripture", src: ["bock", "green"], text: "There were so many fish that two boats began to sink. God gave far more than they needed." },
+          { ref: "5:8", head: "Go away from me Lord, for I am a sinful man", ev: "scripture", src: ["bock", "green"], text: "Simon sees that he is standing near someone holy, and he feels how wrong his own heart is. Isaiah felt the same way (Isaiah 6:5). Jesus does not go away." },
+          { ref: "5:10-11", head: "Do not fear, from now on you will be catching men", ev: "scripture", src: ["bock", "green"], text: "Jesus answers Simon's fear with a new job: bringing people to God. Simon, James and John leave everything, even the biggest catch of their lives, and follow Him." },
+          { ref: "5:12-13", head: "I am willing; be cleansed", ev: "scripture", src: ["bock", "green"], text: "People stayed far away from anyone with leprosy. The man wonders if Jesus would want to help him. Jesus reaches out and touches him before he is well." },
+          { ref: "5:14", head: "Show yourself to the priest", ev: "scripture", src: ["bock", "green"], text: "A priest had to check the man so that he could go home to his family again (Leviticus 14). Jesus cared about giving him back his whole life, not only healing his skin." },
+          { ref: "5:16", head: "Jesus Himself would often slip away to the wilderness and pray", ev: "scripture", src: ["bock", "green"], text: "The crowds kept growing, and Jesus kept finding quiet places to talk with His Father. If Jesus needed that time, we do too." },
+          { ref: "5:18-20", head: "Seeing their faith", ev: "scripture", src: ["bock", "green"], text: "Four walls and a crowd did not stop these friends. They opened the roof and lowered the man down to Jesus. Jesus noticed the faith of the whole group." },
+          { ref: "5:21-24", head: "Who can forgive sins, but God alone?", ev: "scripture", src: ["bock", "green"], text: "The leaders were right that only God can forgive sins. Jesus healed the man so that everyone could see He really has the power to do both." },
+          { ref: "5:27-28", head: "Follow Me", ev: "scripture", src: ["bock", "green"], text: "Most people disliked tax collectors, because they worked for the rulers and often took too much. Jesus chose Levi anyway. Levi got up, left everything behind and followed Him." },
+          { ref: "5:31-32", head: "I have not come to call the righteous but sinners to repentance", ev: "scripture", src: ["bock", "green"], text: "A doctor goes to people who are sick. Jesus came for people who know they need help, and He welcomes them to a new life." },
+          { ref: "5:36-39", head: "New wine must be put into fresh wineskins", ev: "scripture", src: ["bock", "green"], text: "People kept wine in bags made of animal skin. New wine swells, so an old, stiff bag would burst. What Jesus brings is too new and alive to be a patch on old ways." },
+        ],
+      },
       { id: "history", title: "History and culture", items: [
         { head: "A real boat from Jesus' time", ev: "strong", src: ["wachsmann"], text: "In 1986, during a drought, two brothers from Kibbutz Ginosar found a wooden fishing boat in the mud. It dates from about 1st century BC to 1st century AD and is about 27 feet long and 7.5 feet wide, built from about a dozen kinds of wood and patched many times. A boat like this could carry a crew of fishermen and their nets. Nothing ties it to Jesus or His disciples, but it shows the kind of boat Simon owned." },
         { head: "Three kinds of nets", ev: "good", src: ["nun"], text: "Gospel writers use different words for different nets. A cast net (Mark 1:16) is thrown by one man in shallow water. A seine or dragnet (Matthew 13:47) is pulled through the water by a team. Luke 5 uses diktyon, the general word for a net, and the heavy trammel nets set at night fit the scene. Fishermen washed and mended these nets after every night of work (5:2)." },
