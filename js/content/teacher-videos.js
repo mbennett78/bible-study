@@ -78,6 +78,16 @@ export const VIDEOS = {
     jud: "all 1-1=6UoCmakZmys",
     rev: "all 1-11=5nvVVcYD-0w|all 12-22=QpnIrbq2bKo",
   },
+  comfort: {
+    gen: "6-9=BRatgJ6K_l0=The days of Noah",
+    exo: "20=5l7xlVu7C9U=The Ten Commandments",
+    mat: "24=46_3eLptFh8=Signs of the end|24:37-39=BRatgJ6K_l0=The days of Noah",
+    luk: "21=46_3eLptFh8=Signs of the end",
+    jhn: "all 1-21=eheXs_nzlyM=Read aloud",
+    rom: "all 1-16=eNGkwTHM-bQ=Read aloud",
+    "2ti": "4:17=FdgAaItDYeM=Delivered from the lion",
+    heb: "2:15=npQJ0b5mu8E=The fear of death",
+  },
   redpen: {
     gen: "2:7=tHZcFdrhey8=When does life begin?|2:7=b8tJHsY9f2s=The breath of life|3=i6iRwwBw4yM=Did Adam and Eve know right from wrong?",
     lev: "18:22=Buyc0bOiQY8=Which Old Testament laws still apply?|19=_Ys-AFKxIxM=What about tattoos?",

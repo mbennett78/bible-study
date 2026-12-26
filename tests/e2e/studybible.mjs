@@ -191,8 +191,8 @@ try {
   check(
     "it can look through the whole book, or open a teacher's own page",
     wide.includes("Wretched") &&
-      every.length === 11 &&
-      new Set(every).size === 11 &&
+      every.length === 12 &&
+      new Set(every).size === 12 &&
       (await page.$$eval(".lib-shelf a", (a) => a.every((x) => !/watch|search/.test(x.href)))),
     `${wide} / ${every}`,
   );
