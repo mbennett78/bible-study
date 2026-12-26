@@ -11,10 +11,10 @@ export default {
     ["Which line best sums up 1 John 1?", "God is light: walk in the light", "God is love: test the spirits", "Faith overcomes the world, and we can know we have life", "A better covenant with better promises", "1-10"],
   ],
   2: [
-    ["Who is our Advocate with the Father?", "Jesus Christ the righteous", "Moses", "John", "An angel", "1"],
+    ["Who is our Advocate with the Father?", "Jesus Christ the righteous", "Moses, the giver of the law", "John, the beloved disciple", "An angel", "1"],
     ["How do we know that we have come to know God?", "We keep His commandments", "We are rich", "We are never sad", "We have big houses", "3"],
     ["Where is the one who loves his brother?", "In the light", "In darkness", "In a far land", "In prison", "10"],
-    ["What should we not love?", "The world and its things", "Our brothers", "The truth", "The light", "15"],
+    ["What should we not love?", "The world and its things", "The truth and the light", "Our brothers and sisters", "The poor and the stranger", "15"],
     ["Who lives forever?", "The one who does the will of God", "The one who is rich", "The one who is strong", "The one who is wise", "17"],
     ["What is the promise He made to us?", "Eternal life", "A new house", "Long journeys", "Great power on earth", "25"],
     ["Which line best sums up 1 John 2?", "An advocate with the Father, and do not love the world", "Warnings to the rich, patience, and prayer for the sick", "People who lived by faith, from Abel to Rahab", "Keep growing in faith: hope is an anchor for the soul", "1-29"],
@@ -22,11 +22,11 @@ export default {
   3: [
     "y-1jn3",
     ["What will we be when Christ appears?", "Like Him", "Like angels", "Like stars", "Like kings of Rome", "2"],
-    ["Why did the Son of God appear?", "To destroy the works of the devil", "To build a city", "To rule Rome", "To write a book", "8"],
+    ["Why did the Son of God appear?", "To destroy the works of the devil", "To build a city beside the sea", "To rule over Rome and Greece", "To write a book", "8"],
     ["Which man should we not be like?", "Cain", "Abel", "Noah", "Enoch", "12"],
-    ["How do we know what love is?", "Jesus laid down His life for us", "We feel happy", "We read poems", "We have friends", "16"],
-    ["How should we love?", "In deed and truth, not just words", "Only in words", "Only from far away", "Only on feast days", "18"],
-    ["What two things does God command?", "Believe in His Son and love one another", "Fast and travel", "Give and rest", "Build and plant", "23"],
+    ["How do we know what love is?", "Jesus laid down His life for us", "We feel happy when we are together", "We read of it in old poems", "We have friends", "16"],
+    ["How should we love?", "In deed and truth, not just words", "In words only, and not in deeds", "From far away, but never close by", "Only on feast days", "18"],
+    ["What two things does God command?", "Believe in His Son and love one another", "Build a temple and plant a garden there", "Fast each week and travel to Jerusalem", "Give and rest", "23"],
     ["Which line best sums up 1 John 3?", "Children of God love one another in actions", "God is light: walk in the light", "Draw near to God, and do not boast about tomorrow", "A better covenant with better promises", "1-24"],
   ],
   4: [
