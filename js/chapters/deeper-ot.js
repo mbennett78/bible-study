@@ -49,7 +49,7 @@ const chapters = {
   "PSA.27": {
     v: [
       ["27:2-3", "Though a host encamp against me", "David pictures an army surrounding him. His confidence does not come from the size of his own forces but from who God is (27:1). Faith here is not the absence of danger but trust in the middle of it.", "scripture", ["kidner"]],
-      ["27:5", "He will hide me in His tabernacle", "The image is of a guest taken into a host's tent. In the ancient Near East a host was bound to protect anyone under his roof. God's house is the safest place there is.", "good", ["vangemeren", "craigie"]],
+      ["27:5", "He will conceal me in His tabernacle", "The image is of a guest taken into a host's tent. In the ancient Near East a host was bound to protect anyone under his roof. God's house is the safest place there is.", "good", ["vangemeren", "craigie"]],
       ["27:8", "Seek My face", "God speaks first, and David answers: \"Your face, O LORD, I shall seek.\" Prayer is a reply to God's invitation, not a way of getting His attention.", "scripture", ["kidner"]],
       ["27:13", "In the land of the living", "David expects to see God's goodness in this life, not only after it. The verse has carried many people through long illness and grief.", "scripture", ["vangemeren"]],
     ],
@@ -98,8 +98,8 @@ const chapters = {
     v: [
       ["3:2-8", "A time to give birth and a time to die", "Fourteen pairs of opposites, from birth to death and from war to peace. Hebrew poetry often uses pairs like this to mean \"everything in between.\" All of life falls within God's timing.", "good", ["eaton", "garrett"]],
       ["3:9", "What profit is there to the worker?", "The Preacher's repeated question. If every season passes, what lasts? The chapter's answer is that what God does lasts forever (3:14), and our work finds meaning as a gift from Him (3:13).", "scripture", ["eaton"]],
-      ["3:12-13", "Eat and drink and see good in all his labor, it is the gift of God", "Not careless pleasure-seeking but grateful enjoyment of everyday life received from God's hand.", "good", ["garrett", "longmanE"]],
-      ["3:14", "Everything God does will remain forever", "God's work is complete and cannot be added to or taken from, \"so that men should fear Him.\" Seeing our limits leads to reverence.", "scripture", ["eaton"]],
+      ["3:12-13", "Sees good in all his labor", "Not careless pleasure-seeking but grateful enjoyment of everyday life received from God's hand.", "good", ["garrett", "longmanE"]],
+      ["3:14", "Everything God does will remain forever", "God's work is complete and cannot be added to or taken from; He \"has so worked that men should fear Him.\" Seeing our limits leads to reverence.", "scripture", ["eaton"]],
       ["3:16-17", "God will judge both the righteous man and the wicked man", "The Preacher sees injustice in the courts but trusts that God has set a time for judgment too.", "scripture", ["garrett"]],
     ],
     bg: [["A famous poem", "Ecclesiastes 3:1-8 is one of the best-known poems in the world. It was set to music in the 1960s (\"Turn! Turn! Turn!\"), and is read at many funerals and weddings.", "strong", ["longmanE"]]],
@@ -108,7 +108,7 @@ const chapters = {
   },
   "PSA.46": {
     v: [
-      ["46:2-3", "Though the earth should change and the mountains slip into the heart of the sea", "The worst picture of chaos the ancient world could imagine: the solid earth giving way and the sea swallowing it. Even then, \"we will not fear.\"", "scripture", ["kidner"]],
+      ["46:2-3", "Though the earth should change and though the mountains slip into the heart of the sea", "The worst picture of chaos the ancient world could imagine: the solid earth giving way and the sea swallowing it. Even then, \"we will not fear.\"", "scripture", ["kidner"]],
       ["46:5", "God will help her when morning dawns", "Morning was when help arrived after a night of danger. Many link this with the night the Assyrian army was struck outside Jerusalem (2 Kings 19:35).", "debated", ["vangemeren", "craigie"]],
       ["46:7", "The LORD of hosts is with us; the God of Jacob is our stronghold", "A refrain repeated in 46:11. \"Lord of hosts\" means God commands the armies of heaven; \"God of Jacob\" reminds that He is the God of a weak and imperfect man.", "scripture", ["kidner"]],
       ["46:9", "He makes wars to cease to the end of the earth", "God breaks the bow and burns the chariots. The psalm looks forward to the peace promised in Isaiah 2:4.", "scripture", ["vangemeren"]],
@@ -131,7 +131,7 @@ const chapters = {
     v: [
       ["1:1-2", "Moses My servant is dead; now therefore arise", "A great leader is gone, but God's plan goes on. The handoff from Moses to Joshua shows that God's work never depended on one person.", "scripture", ["howard"]],
       ["1:3-4", "Every place on which the sole of your foot treads", "The land was already given by promise; Israel now had to step into it. The borders described are the full extent promised to Abraham (Genesis 15:18).", "scripture", ["hess"]],
-      ["1:12-15", "Remember the word which Moses commanded you", "The tribes who settled east of the Jordan were asked to cross and fight for their brothers before resting. Unity mattered more than comfort.", "scripture", ["howard"]],
+      ["1:12-15", "Remember the word which Moses the servant of the LORD commanded you", "The tribes who settled east of the Jordan were asked to cross and fight for their brothers before resting. Unity mattered more than comfort.", "scripture", ["howard"]],
       ["1:16-18", "All that you have commanded us we will do", "The people's reply echoes God's words back to Joshua: \"only be strong and courageous.\"", "scripture", ["hess"]],
     ],
     bg: [["Who was Joshua?", "Joshua had been Moses' assistant since the exodus (Exodus 24:13), led Israel in battle (Exodus 17), and was one of only two spies who trusted God (Numbers 14:6-9). His name means \"the LORD saves,\" the Hebrew form of the name Jesus.", "strong", ["howard", "hess"]]],
@@ -170,7 +170,7 @@ const chapters = {
       ["55:13", "Instead of the thorn bush the cypress will come up", "A picture of the curse of Genesis 3:18 being reversed. Creation itself is renewed.", "good", ["oswalt"]],
     ],
     bg: [["To people in exile", "Isaiah 40-55 speaks to God's people far from home in Babylon (whether written by Isaiah ahead of time or later is debated; see the notes on Isaiah 40). Chapter 55 is the great invitation that closes this section: come home to God.", "debated", ["oswalt", "motyer"]]],
-    w: [["dabar", "dah-BAR", "H1697", "word, thing, matter", "In Hebrew a word is also a deed: when God speaks, things happen. That is why His word \"will not return empty\" (55:11).", ["halot"]]],
+    w: [["dabar", "dah-BAR", "H1697", "word, thing, matter", "In Hebrew a word is also a deed: when God speaks, things happen. That is why His word \"will not return to Me empty\" (55:11).", ["halot"]]],
   },
   "EXO.20": {
     views: [["The Sabbath today (20:8-11)", "Jewish people keep the Sabbath, called Shabbat, from just before sunset on Friday until dark on Saturday. They light candles, share special meals and stop working. It reminds them that God made the world and that He freed them from slavery.", ["web_shabbat"], true]],
@@ -322,7 +322,7 @@ const chapters = {
       ["40:12", "Who has measured the waters in the hollow of His hand", "God holds the oceans in His palm and weighs mountains on scales. The questions that follow show how small idols and nations are beside Him.", "scripture", ["oswalt"]],
       ["40:18-20", "To whom then will you liken God?", "Idol-makers choose wood that will not rot and fasten their gods so they will not tip over. The living God needs no propping up.", "scripture", ["motyer"]],
       ["40:26", "Lift up your eyes on high and see who has created these stars", "Babylon worshiped the stars. Isaiah says God calls each one by name, and not one is missing.", "good", ["oswalt"]],
-      ["40:28-29", "The Everlasting God... does not become weary or tired. He gives strength to the weary", "The tireless God shares His strength with tired people.", "scripture", ["motyer"]],
+      ["40:28-29", "The Everlasting God... does not become weary or tired", "The tireless God shares His strength with tired people.", "scripture", ["motyer"]],
     ],
     w: [["qavah", "kah-VAH", "H6960", "wait, hope", "In 40:31 \"those who wait for the LORD\" are those who look to Him with expectant trust, like a cord stretched tight toward Him.", ["halot"]]],
   },

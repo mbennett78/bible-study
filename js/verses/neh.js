@@ -18,7 +18,7 @@ export default {
       ],
     },
     { v: [11, 20], head: "A ride in the dark",
-      text: "Nehemiah looks at the broken walls at night, before he tells anybody his plan. Then everyone says, \"Let's start building!\"",
+      text: "Nehemiah looks at the broken walls at night, before he tells anybody his plan. Then everyone says, \"Let us arise and build.\"",
       old: [
         ["gill", "They \"encouraged one another to proceed to it at once with cheerfulness\""],
       ],

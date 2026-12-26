@@ -38,7 +38,7 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["2:8", "Whom the Lord will slay with the breath of His mouth", "However powerful evil seems, Jesus will defeat it with a breath when He appears."],
       ["2:13", "God has chosen you from the beginning for salvation", "Paul gives thanks that God chose them for salvation, through the Spirit's work and their belief in the truth."],
       ["2:15", "Stand firm and hold to the traditions which you were taught", "\"Traditions\" here means the apostles' teaching, given by word of mouth and by letter. Believers hold on to it."],
-      ["2:16", "Gave us eternal comfort and good hope by grace", "God loved us and gave eternal comfort and good hope as a gift of grace, not something earned."],
+      ["2:16", "Given us eternal comfort and good hope by grace", "God loved us and gave eternal comfort and good hope as a gift of grace, not something earned."],
     ],
     views: [["Who or what is the \"restrainer\" (2:6-7)?", "Some think it is the Holy Spirit working through the church. Others think it is the rule of law and government that holds back chaos. Others think it is an angel such as Michael, or the preaching of the gospel. Paul says the readers already knew what he meant, but we do not know for sure. All agree that God is in control and that Christ will defeat evil.", ["weima", "green", "fee12"]]],
     bg: [

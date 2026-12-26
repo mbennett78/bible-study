@@ -64,7 +64,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     v: [
       ["1:1", "The LORD called to Moses from the tent of meeting", "Exodus ended with the glory filling the tabernacle; Leviticus begins with God speaking from it. Its theme is how a holy God can live among a sinful people."],
       ["1:4", "Lay his hand on the head", "The worshiper identifies with the animal, which dies in his place, \"to make atonement on his behalf.\""],
-      ["1:9", "A soothing aroma", "The whole offering pleases God. Ephesians 5:2 says Christ gave Himself \"as an offering and a sacrifice to God as a fragrant aroma.\""],
+      ["1:9", "A soothing aroma", "The whole offering pleases God. Ephesians 5:2 says Christ gave Himself, \"an offering and a sacrifice to God as a fragrant aroma.\""],
       ["1:14", "Turtledoves or young pigeons", "The poor could bring birds. Mary and Joseph brought birds at Jesus' presentation (Luke 2:24)."],
     ],
     bg: [
@@ -173,7 +173,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     intro: "On the eighth day Aaron offers the first sacrifices for himself and the people. He lifts his hands and blesses them, Moses and Aaron go into the tent, and the glory of the LORD appears. Fire comes out from the LORD and consumes the offering, and the people shout and fall on their faces.",
     v: [
       ["9:6", "That the glory of the LORD may appear", "Moses tells the people to do what the LORD commanded, so that the glory of the LORD may appear to them. That was the purpose of it all, and it did (9:23-24)."],
-      ["9:22", "Aaron lifted up his hands and blessed them", "Probably with the blessing of Numbers 6:24-26."],
+      ["9:22", "Aaron lifted up his hands toward the people and blessed them", "Probably with the blessing of Numbers 6:24-26."],
       ["9:24", "Fire came out from before the LORD", "God accepts the offering. Fire also fell at the dedication of Solomon's temple (2 Chronicles 7:1)."],
     ],
     bg: [["Fire from the LORD", "On the first day of the priests' service, fire came out from the LORD and consumed the offering, and the people shouted and fell on their faces (9:24). God showed that He accepted the worship. Similar fire fell at Solomon's temple (2 Chronicles 7:1) and for Elijah (1 Kings 18:38).", "good", ["wenham", "hartley"]]],
@@ -182,7 +182,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
   10: {
     intro: "On the same day, Aaron's sons Nadab and Abihu offer \"strange fire\" that God had not commanded, and fire from the LORD consumes them. Aaron is silent. God tells the priests not to drink wine before serving, and to teach the difference between holy and common.",
     v: [
-      ["10:1", "Strange fire", "Scripture does not explain exactly what was wrong, only that it was \"what He had not commanded them.\"", "silent"],
+      ["10:1", "Strange fire", "Scripture does not explain exactly what was wrong, only that it was something \"which He had not commanded them.\"", "silent"],
       ["10:3", "By those who come near Me I will be treated as holy", "Nearness to God is a privilege, not something to treat casually."],
       ["10:9-10", "Do not drink wine", "Some suggest this hints that drunkenness lay behind the sin. Priests must have clear minds to tell holy from common."],
     ],
@@ -246,7 +246,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     refs: [["MAT.8", "Matthew 8:4", "Show yourself to the priest"], ["LUK.5", "Luke 5:12-14", "Offer for your cleansing"]],
   },
   15: {
-    intro: "Rules about bodily discharges for men and women, which make a person ritually unclean, and how to be cleansed by washing and waiting. The goal: \"so that they will not die in their uncleanness by defiling My tabernacle.\"",
+    intro: "Rules about bodily discharges for men and women, which make a person ritually unclean, and how to be cleansed by washing and waiting. The goal: \"so that they will not die in their uncleanness by their defiling My tabernacle.\"",
     v: [
       ["15:31", "Keep the sons of Israel separated from their uncleanness", "God lived in their midst, so the people had to keep His dwelling pure."],
       ["15:25", "A discharge of her blood many days", "The woman Jesus healed after twelve years of bleeding (Mark 5:25-34) would have been unclean under this law. Jesus did not shrink from her touch."],
@@ -274,7 +274,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     intro: "All sacrifices must be brought to the tabernacle, not offered in the open fields, where people had been offering to goat demons. No one may eat blood, \"for the life of the flesh is in the blood, and I have given it to you on the altar to make atonement.\"",
     v: [
       ["17:7", "Goat demons", "God stops false worship hiding in the fields."],
-      ["17:11", "The life is in the blood", "The key verse on sacrifice: life is given for life. Hebrews 9:22: \"without shedding of blood there is no forgiveness.\""],
+      ["17:11", "The life of the flesh is in the blood", "The key verse on sacrifice: life is given for life. Hebrews 9:22: \"without shedding of blood there is no forgiveness.\""],
       ["17:3-4", "Has not brought it to the doorway of the tent of meeting", "In the wilderness every animal killed for food was brought as a peace offering, so no one could quietly sacrifice to other gods. Once Israel spread out in the land, Deuteronomy 12:20-21 allowed killing animals for food at home."],
       ["17:13", "He shall pour out its blood and cover it with earth", "Even with wild game, the blood, which stands for the life, is given back to God, not eaten."],
     ],
@@ -285,13 +285,13 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
   18: {
     intro: "God forbids Israel to follow the ways of Egypt and Canaan. He lists forbidden sexual relationships (close relatives, adultery, same-sex relations, bestiality) and forbids child sacrifice to Molech. These practices defiled the land, and the land would \"vomit out\" any people who did them.",
     v: [
-      ["18:3", "You shall not do what is done in Egypt or Canaan", "Do not live as people did in Egypt, where you came from, or in Canaan, where I am bringing you. God's people must be different."],
+      ["18:3", "What is done in the land of Egypt", "Do not live as people did in Egypt, where you came from, or in Canaan, where I am bringing you. God's people must be different."],
       ["18:5", "If a man does them, he shall live", "Quoted by Paul in Romans 10:5 and Galatians 3:12."],
       ["18:21", "Molech", "A god whose worship involved burning children."],
-      ["18:28", "The land will spew you out", "God judges His own people by the same standard."],
+      ["18:28", "So that the land will not spew you out", "God judges His own people by the same standard."],
     ],
     bg: [
-      ["Not like Egypt or Canaan", "\"You shall not do what is done in the land of Egypt... nor in the land of Canaan\" (18:3). The chapter guards family life and forbids offering children to Molech (18:21). Israel was called to be different from the nations around it.", "good", ["wenham", "ross"]],
+      ["Not like Egypt or Canaan", "\"You shall not do what is done in the land of Egypt... nor are you to do what is done in the land of Canaan\" (18:3). The chapter guards family life and forbids offering children to Molech (18:21). Israel was called to be different from the nations around it.", "good", ["wenham", "ross"]],
       ["Laws about marriage nearby", "Other nations had rules on who could marry whom. The laws of Hammurabi in Babylon forbid some close marriages. But Egyptians could marry a full sister, and so could Assyrians, while in Athens a man could marry a half sister. This chapter gives Israel one clear list, and it was the same for everyone.", "strong", ["web_yale_hammurabi", "web_hammurabi", "ell_lev_18"]],
     ],
     refs: [["1CO.6", "1 Corinthians 6:9-11", "Such were some of you; but you were washed"], ["ROM.10", "Romans 10:5", "The man who practices the righteousness of the law"]],
@@ -322,7 +322,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     refs: [["1SA.28", "1 Samuel 28", "Saul and the medium"], ["1TH.4", "1 Thessalonians 4:3-7", "This is the will of God, your sanctification"]],
   },
   21: {
-    intro: "Special rules of holiness for priests: about mourning, marriage and physical defects. The high priest must keep the strictest standards because \"the crown of the anointing oil of his God is on him.\"",
+    intro: "Special rules of holiness for priests: about mourning, marriage and physical defects. The high priest must keep the strictest standards because \"the consecration of the anointing oil of his God is on him.\"",
     v: [
       ["21:6", "They shall be holy to their God", "Those who serve closest to God carry the highest responsibility."],
       ["21:17", "No one who has a defect", "Priests with physical defects could still eat the holy food (21:22) but could not serve at the altar, picturing the perfection required of the one who approaches God. Christ is the perfect High Priest (Hebrews 7:26)."],
@@ -333,7 +333,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
   22: {
     intro: "More rules for priests: no unclean priest may eat holy food, and offerings must be without defect. \"You shall not profane My holy name, but I will be sanctified among the sons of Israel.\"",
     v: [
-      ["22:10-13", "No stranger shall eat the holy gift", "Holy food belonged to the priest's household, including a bought servant or a widowed daughter who came home."],
+      ["22:10-13", "No layman, however, is to eat the holy gift", "Holy food belonged to the priest's household, including a bought servant or a widowed daughter who came home."],
       ["22:20", "Whatever has a defect, you shall not offer", "Malachi 1:8 rebukes priests who offered blind and lame animals."],
       ["22:28", "You shall not kill both it and its young in one day", "Do not slaughter a cow or sheep and its young on the same day. Even in sacrifice, God taught mercy."],
       ["22:32", "I will be sanctified", "God's name is honored when His people treat Him as holy."],
@@ -372,7 +372,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
   25: {
     intro: "Every seventh year the land rests, and every fiftieth year is a Jubilee: land returns to its original families, and Israelites who sold themselves into service go free. \"The land is Mine; for you are but aliens and sojourners with Me.\" God also forbids charging interest to a poor brother.",
     v: [
-      ["25:10", "Proclaim liberty throughout the land", "These words are engraved on the Liberty Bell in Philadelphia."],
+      ["25:10", "Proclaim a release through the land", "These words are engraved on the Liberty Bell in Philadelphia."],
       ["25:23", "The land is Mine", "The land must not be sold permanently, because it belongs to God. Israel lived on it as foreigners and guests, holding it in trust from Him."],
       ["25:35-36", "Support him", "Help a poor relative without charging interest, \"that your countryman may live with you.\""],
       ["25:55", "My servants whom I brought out", "Israelites belong to God, so they cannot be permanently enslaved."],
@@ -385,9 +385,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     refs: [["LUK.4", "Luke 4:18-19", "The favorable year of the Lord"], ["ISA.61", "Isaiah 61:1-2", "To proclaim liberty to captives"]],
   },
   26: {
-    intro: "God sets out blessings for obedience (rain, harvests, peace, His presence: \"I will walk among you and be your God\") and curses for disobedience, growing worse until exile. Yet even then, if they confess, God will remember His covenant with Jacob, Isaac and Abraham.",
+    intro: "God sets out blessings for obedience (rain, harvests, peace, His presence: \"I will also walk among you and be your God\") and curses for disobedience, growing worse until exile. Yet even then, if they confess, God will remember His covenant with Jacob, Isaac and Abraham.",
     v: [
-      ["26:12", "I will walk among you", "Paul applies it to the church in 2 Corinthians 6:16."],
+      ["26:12", "I will also walk among you", "Paul applies it to the church in 2 Corinthians 6:16."],
       ["26:13", "I broke the bars of your yoke and made you walk erect", "I am the LORD who brought you out of Egypt. I broke the bars of your yoke and let you walk with your heads held high."],
       ["26:40-42", "If they confess their iniquity... I will remember My covenant", "Even after judgment, the door to return stays open."],
       ["26:44", "I will not reject them", "God's faithfulness outlasts Israel's unfaithfulness."],

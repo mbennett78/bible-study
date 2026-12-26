@@ -96,7 +96,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     intro: "Jesus teaches from a boat. In the parable of the sower, seed falls on the path, rocky ground, among thorns and on good soil that yields thirty, sixty and a hundredfold. A lamp is not hidden under a basket. The kingdom grows like seed that sprouts while the farmer sleeps, and like a tiny mustard seed that becomes a large plant. That evening a fierce storm hits the boat while Jesus sleeps on a cushion. He rebukes the wind: \"Hush, be still.\" The disciples ask, \"Who then is this, that even the wind and the sea obey Him?\"",
     v: [
       ["4:9", "He who has ears to hear, let him hear", "Jesus ends the parable of the sower with a call to really listen, with the heart and not just the ears."],
-      ["4:20", "Those who hear the word and accept it and bear fruit", "The good soil is the person who hears the word, welcomes it and lets it grow. The harvest is thirty, sixty, even a hundred times over."],
+      ["4:20", "They hear the word and accept it and bear fruit", "The good soil is the person who hears the word, welcomes it and lets it grow. The harvest is thirty, sixty, even a hundred times over."],
       ["4:27", "The seed sprouts and grows; how, he himself does not know", "Only Mark tells this parable. The farmer plants and sleeps, and the seed grows in ways he cannot explain. God makes His kingdom grow."],
       ["4:38", "Teacher, do You not care that we are perishing?", "Jesus is asleep on a cushion while the boat fills with water. The disciples' frightened question is honest, and Jesus answers it."],
       ["4:39", "Hush, be still", "Jesus speaks to the wind and sea as to a servant, and there is a great calm. Only God rules the waves (Psalm 89:9)."],
@@ -189,9 +189,9 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     refs: [["MAT.17", "Matthew 17:1-13", "The Transfiguration"], ["2PE.1", "2 Peter 1:16-18", "Peter remembers it"], ["EXO.24", "Exodus 24:15-18", "Moses on the mountain in the cloud"], ["MAL.4", "Malachi 4:5", "Elijah will come"]],
   },
   10: {
-    intro: "Jesus teaches about marriage: \"What God has joined together, let no man separate.\" When the disciples turn children away, He is indignant: \"Permit the children to come to Me.\" A rich young man asks how to inherit eternal life; Jesus looks at him and loves him, but the man walks away grieving. \"With people it is impossible, but not with God.\" James and John ask for places of honor, and Jesus says, \"The Son of Man did not come to be served, but to serve, and to give His life a ransom for many.\" Blind Bartimaeus calls out and receives his sight.",
+    intro: "Jesus teaches about marriage: \"What therefore God has joined together, let no man separate.\" When the disciples turn children away, He is indignant: \"Permit the children to come to Me.\" A rich young man asks how to inherit eternal life; Jesus looks at him and loves him, but the man walks away grieving. \"With people it is impossible, but not with God.\" James and John ask for places of honor, and Jesus says, \"The Son of Man did not come to be served, but to serve, and to give His life a ransom for many.\" Blind Bartimaeus calls out and receives his sight.",
     v: [
-      ["10:9", "What God has joined together, let no man separate", "Jesus points back to creation (Genesis 1:27; 2:24). Marriage is God's work joining husband and wife, not to be broken by people."],
+      ["10:9", "What therefore God has joined together, let no man separate", "Jesus points back to creation (Genesis 1:27; 2:24). Marriage is God's work joining husband and wife, not to be broken by people."],
       ["10:14", "Permit the children to come to Me", "Jesus was indignant when the disciples turned children away. The kingdom belongs to those who come to Him like children."],
       ["10:21", "Looking at him, Jesus felt a love for him", "Only Mark tells us that Jesus looked at the rich young man and loved him. His hard call came from love."],
       ["10:27", "All things are possible with God", "No one can be saved by their own effort, rich or poor. But God can do what is impossible for us."],
@@ -223,7 +223,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     refs: [["ZEC.9", "Zechariah 9:9", "Your King comes on a donkey"], ["PSA.118", "Psalm 118:25-26", "Hosanna"], ["ISA.56", "Isaiah 56:7", "A house of prayer"], ["JER.7", "Jeremiah 7:11", "A den of robbers"]],
   },
   12: {
-    intro: "Jesus tells of tenants who beat the owner's servants and kill his beloved son: \"The stone which the builders rejected has become the chief cornerstone.\" Leaders try to trap Him. On taxes: \"Render to Caesar the things that are Caesar's, and to God the things that are God's.\" On resurrection: God \"is not the God of the dead, but of the living.\" Asked the greatest commandment, He answers: love God with all your heart, soul, mind and strength, and love your neighbor as yourself. A poor widow gives two small coins, and Jesus says she gave more than all.",
+    intro: "Jesus tells of tenants who beat the owner's servants and kill his beloved son: \"The stone which the builders rejected has become the chief corner stone.\" Leaders try to trap Him. On taxes: \"Render to Caesar the things that are Caesar's, and to God the things that are God's.\" On resurrection: God \"is not the God of the dead, but of the living.\" Asked the greatest commandment, He answers: love God with all your heart, soul, mind and strength, and love your neighbor as yourself. A poor widow gives two small coins, and Jesus says she gave more than all.",
     v: [
       ["12:10", "The stone which the builders rejected", "Quoting Psalm 118:22. In the parable the tenants kill the owner's son. Jesus is the rejected stone God makes the cornerstone."],
       ["12:17", "Render to Caesar the things that are Caesar's, and to God the things that are God's", "The coin bore Caesar's image, so give it to Caesar. We bear God's image (Genesis 1:27), so we give ourselves to God."],
@@ -239,13 +239,13 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     refs: [["ISA.5", "Isaiah 5:1-7", "The vineyard song"], ["PSA.118", "Psalm 118:22", "The rejected stone"], ["DEU.6", "Deuteronomy 6:4-5", "The Shema"], ["LEV.19", "Leviticus 19:18", "Love your neighbor"], ["EXO.3", "Exodus 3:6", "The God of Abraham"]],
   },
   13: {
-    intro: "Leaving the temple, a disciple admires its great stones. Jesus says not one will be left on another. On the Mount of Olives, He warns of deceivers, wars, earthquakes and persecution: \"The gospel must first be preached to all the nations.\" He speaks of the abomination of desolation and terrible distress, and of the Son of Man coming in clouds with great power and glory. \"Heaven and earth will pass away, but My words will not pass away.\" No one knows the day or hour, so \"Be on the alert... What I say to you I say to all, 'Stay awake!'\"",
+    intro: "Leaving the temple, a disciple admires its great stones. Jesus says not one will be left on another. On the Mount of Olives, He warns of deceivers, wars, earthquakes and persecution: \"The gospel must first be preached to all the nations.\" He speaks of the abomination of desolation and terrible distress, and of the Son of Man coming in clouds with great power and glory. \"Heaven and earth will pass away, but My words will not pass away.\" No one knows the day or hour, so \"Be on the alert... What I say to you I say to all, 'Be on the alert!'\"",
     v: [
       ["13:2", "Not one stone will be left upon another", "Fulfilled when Rome destroyed the temple in AD 70."],
       ["13:10", "The gospel must first be preached to all the nations", "Before the end, the good news must reach every nation. Even arrests and trials become chances to speak for Jesus (13:9-11)."],
       ["13:26", "The Son of Man coming in clouds with great power and glory", "Echoing Daniel 7:13-14. Jesus will return openly, in great power and glory, and gather His people from everywhere (13:27)."],
       ["13:31", "Heaven and earth will pass away, but My words will not pass away", "The heavens and the earth will not last forever, but every word Jesus speaks will stand."],
-      ["13:37", "What I say to you I say to all, 'Stay awake!'", "Jesus' last word in this talk is for everyone, not just the Twelve: stay awake, and live ready for His return."],
+      ["13:37", "What I say to you I say to all, 'Be on the alert!'", "Jesus' last word in this talk is for everyone, not just the Twelve: stay awake, and live ready for His return."],
     ],
     why: "Scholars and churches read Mark 13 as referring to different events.",
     views: [
@@ -263,7 +263,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
   14: {
     intro: "Two days before Passover, a woman pours expensive perfume on Jesus' head; He says she has anointed His body for burial and will be remembered wherever the gospel is preached. Judas agrees to betray Him. At the Passover meal Jesus takes bread, \"Take it; this is My body,\" and the cup, \"This is My blood of the covenant, which is poured out for many.\" In Gethsemane He prays, \"Abba! Father! ... Yet not what I will, but what You will,\" while the disciples sleep. Judas arrives with a kiss, the disciples flee, and at night the council condemns Him. Peter denies Him three times and weeps.",
     v: [
-      ["14:9", "What this woman has done will be spoken of in memory of her", "A woman poured costly perfume on Jesus' head before His burial. Some called it waste; Jesus said her love would be told everywhere."],
+      ["14:9", "What this woman has done will also be spoken of in memory of her", "A woman poured costly perfume on Jesus' head before His burial. Some called it waste; Jesus said her love would be told everywhere."],
       ["14:22", "Take it; this is My body", "At the Passover meal Jesus breaks bread and gives it to them as His body. Christians have kept this meal ever since, though churches describe it in different ways."],
       ["14:24", "This is My blood of the covenant, which is poured out for many", "Covenant blood recalls Exodus 24:8. Jesus' blood, poured out for many, seals the new covenant God promised (Jeremiah 31:31)."],
       ["14:36", "Abba! Father! ... not what I will, but what You will", "In Gethsemane Jesus prays Abba, Father, and asks if the cup can pass. Then He gives Himself fully to His Father's will."],

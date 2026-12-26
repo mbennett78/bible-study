@@ -87,8 +87,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
   4: {
     intro: "Ezekiel acts out Jerusalem's siege. He draws the city on a clay brick, builds tiny siege works around it, and lies on his side for many days bearing the people's guilt. He eats measured rations of mixed-grain bread and water, a picture of famine in the besieged city.",
     v: [
-      ["4:1", "Take a brick... and inscribe a city on it", "Ezekiel drew Jerusalem on a clay brick and built a model siege around it, like a child's war game with a deadly message."],
-      ["4:4-6", "Lie on your left side... bear their iniquity", "Ezekiel lay on his left side 390 days for Israel and on his right side 40 days for Judah, one day for each year of their sin."],
+      ["4:1", "Get yourself a brick... and inscribe a city on it", "Ezekiel drew Jerusalem on a clay brick and built a model siege around it, like a child's war game with a deadly message."],
+      ["4:4-6", "Lie down on your left side... bear their iniquity", "Ezekiel lay on his left side 390 days for Israel and on his right side 40 days for Judah, one day for each year of their sin."],
       ["4:9", "Wheat, barley, beans, lentils, millet and spelt", "Scraping together whatever grain is left."],
     ],
     bg: [
@@ -114,7 +114,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     v: [
       ["6:9", "How I have been hurt by their adulterous hearts", "God says He has been hurt, even broken, by their unfaithful hearts and wandering eyes. Their idolatry grieved Him like a betrayal in a marriage."],
       ["6:10", "Then they will know that I am the LORD", "This phrase appears over 60 times in Ezekiel."],
-      ["6:3", "You mountains of Israel", "Ezekiel speaks to the land itself, because its hilltops were covered with shrines to other gods."],
+      ["6:3", "Mountains of Israel, listen", "Ezekiel speaks to the land itself, because its hilltops were covered with shrines to other gods."],
       ["6:13", "Under every green tree", "A common phrase for the places where idols were worshiped (Deuteronomy 12:2; Jeremiah 2:20)."],
     ],
     bg: [["What was on the hilltops?", "The \"high places\" were outdoor places of worship, often on a hill under big trees. Archaeologists have found many in and around Israel, with altars, standing stones and sometimes a small temple. God had told Israel not to worship other gods there, but many people did.", "strong", ["dict_high_places"]]],
@@ -126,14 +126,14 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     v: [
       ["7:2", "An end! The end is coming", "\"An end! The end is coming on the four corners of the land.\" Ezekiel announces that final judgment on Judah has arrived."],
       ["7:12", "Let not the buyer rejoice nor the seller mourn", "Business as usual means nothing when judgment comes."],
-      ["7:19", "Their silver and gold will not be able to deliver them", "People will throw their silver into the streets, because silver and gold cannot save them in the day of the LORD's wrath (Zephaniah 1:18)."],
+      ["7:19", "Their silver and their gold will not be able to deliver them", "People will throw their silver into the streets, because silver and gold cannot save them in the day of the LORD's wrath (Zephaniah 1:18)."],
       ["7:26", "They will seek a vision from a prophet", "When it is too late, people look for a word from God."],
     ],
-    bg: [["Short, hammering words", "Chapter 7 is a poem of alarm, with short cries repeated again and again: \"An end! The end has come!\" Jerusalem fell a few years later, in 586 BC.", "good", ["block", "taylor"]]],
+    bg: [["Short, hammering words", "Chapter 7 is a poem of alarm, with short cries repeated again and again: \"An end is coming; the end has come!\" Jerusalem fell a few years later, in 586 BC.", "good", ["block", "taylor"]]],
     refs: [["ZEP.1", "Zephaniah 1:18", "Neither silver nor gold will deliver them"], ["AMO.8", "Amos 8:2", "The end has come"]],
   },
   8: {
-    intro: "In a vision the Spirit lifts Ezekiel by his hair to the Jerusalem temple. He sees an idol at the gate, seventy elders burning incense to creeping things in a secret room, women weeping for the god Tammuz, and twenty-five men with their backs to the temple bowing to the sun. \"Have you seen this, son of man?\"",
+    intro: "In a vision the Spirit lifts Ezekiel by his hair to the Jerusalem temple. He sees an idol at the gate, seventy elders burning incense to creeping things in a secret room, women weeping for the god Tammuz, and twenty-five men with their backs to the temple bowing to the sun. \"Do you see this, son of man?\"",
     v: [
       ["8:12", "The LORD does not see us", "In the dark, Israel's elders worshiped carved images, saying, \"The LORD does not see us.\" Secret sin assumes God doesn't notice."],
       ["8:14", "Women weeping for Tammuz", "Tammuz was a Mesopotamian god whose yearly \"death\" was mourned with weeping. God's own people had brought his worship into the temple gate."],
@@ -167,11 +167,11 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["1SA.4", "1 Samuel 4:21-22", "Ichabod: the glory has departed"], ["EZK.43", "Ezekiel 43:1-5", "The glory returns"]],
   },
   11: {
-    intro: "Leaders in Jerusalem claim they are the safe \"meat in the pot.\" God says they will be judged. Ezekiel asks again whether all will be destroyed. God answers that He Himself has been \"a sanctuary for them a little while\" among the exiles. \"I will give them one heart, and put a new spirit within them. And I will take the heart of stone out of their flesh and give them a heart of flesh.\" The glory leaves the city and stands over the Mount of Olives.",
+    intro: "Leaders in Jerusalem claim they are safe, like meat in a pot: \"This city is the pot and we are the flesh.\" God says they will be judged. Ezekiel asks again whether all will be destroyed. God answers that He Himself has been \"a sanctuary for them a little while\" among the exiles. \"I will give them one heart, and put a new spirit within them. And I will take the heart of stone out of their flesh and give them a heart of flesh.\" The glory leaves the city and stands over the Mount of Olives.",
     v: [
       ["11:16", "I was a sanctuary for them a little while", "Those left in Jerusalem said the exiles were far from God. But God says He had been a sanctuary for them in the lands where they went. God was with the exiles."],
       ["11:19", "A heart of flesh", "God will take away the heart of stone and give a heart of flesh, soft and alive to Him. He gives a new heart (36:26)."],
-      ["11:23", "The glory of the LORD went up... and stood over the mountain east of the city", "The glory stops over the mountain east of the city, the Mount of Olives. Later Ezekiel sees it return from the east (43:2-4)."],
+      ["11:23", "The glory of the LORD went up... and stood over the mountain which is east of the city", "The glory stops over the mountain east of the city, the Mount of Olives. Later Ezekiel sees it return from the east (43:2-4)."],
     ],
     bg: [
       ["A heart of flesh", "\"I will give them one heart, and put a new spirit within them. And I will take the heart of stone out of their flesh and give them a heart of flesh\" (11:19). The promise is repeated and expanded in 36:26-27. God was already planning renewal while announcing judgment.", "good", ["block", "taylor"]],
@@ -195,7 +195,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
   13: {
     intro: "Woe to the foolish prophets who follow their own spirit and have seen nothing. They say \"Peace!\" when there is no peace, like men covering a flimsy wall with whitewash. A storm of God's anger will knock it down. Women who sell magic charms are also condemned.",
     v: [
-      ["13:3", "Who follow their own spirit and have seen nothing", "Woe to the foolish prophets who follow their own spirit and have seen nothing. Prophecy without God is only human opinion."],
+      ["13:3", "Following their own spirit and have seen nothing", "Woe to the foolish prophets who follow their own spirit and have seen nothing. Prophecy without God is only human opinion."],
       ["13:10", "Peace! when there is no peace", "The false prophets say \"Peace!\" when there is no peace. They are like men who whitewash a shaky wall: it looks fine until the storm comes."],
       ["13:11", "They plaster it over with whitewash", "Covering problems instead of fixing them."],
     ],
@@ -206,7 +206,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     intro: "Elders come to Ezekiel, but they have set up idols in their hearts. God says that even if Noah, Daniel and Job were in a land under judgment, they would save only themselves by their righteousness. Yet a remnant will survive, and others will be comforted when they see why God acted.",
     v: [
       ["14:3", "These men have set up their idols in their hearts", "The elders came to ask God's will, but they had already set up idols in their hearts. Idolatry can be inward, a rival love no one else can see."],
-      ["14:7", "Who separates himself from Me and sets up his idols in his heart", "Coming to a prophet does not cover a divided heart."],
+      ["14:7", "Separates himself from Me, sets up his idols in his heart", "Coming to a prophet does not cover a divided heart."],
       ["14:14", "Noah, Daniel and Job", "Noah, Daniel and Job were famous for righteousness, yet even they could save only themselves. Some think this Daniel is Ezekiel's fellow exile; others think he is an ancient righteous man named Danel, known from old Canaanite stories."],
       ["14:22-23", "You will be comforted", "When survivors arrive, the exiles will see that God's judgment was just."],
     ],
@@ -217,9 +217,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     intro: "A vine is valuable only for its fruit; its wood is useless, not even good enough to make a peg. If it is burned, it is good for nothing. So Jerusalem, which bore no fruit, will be given to the fire.",
     v: [
       ["15:2", "How is the wood of the vine better than any wood?", "Vine wood is too weak to make even a peg for hanging a pot (15:3). A vine is good for one thing: bearing fruit."],
-      ["15:3", "Can a peg be taken from it to hang any vessel on?", "Vine wood is too twisted and weak even for a peg."],
-      ["15:6", "As the wood of the vine... so I have given up the inhabitants of Jerusalem", "Like a fruitless vine fit only for the fire, Jerusalem has failed to bear fruit for God. Jesus uses the same picture in John 15:6."],
-      ["15:7", "Though they have come out of the fire, the fire will consume them", "Jerusalem had already been burned once (597 BC) but had not repented."],
+      ["15:3", "Can men take a peg from it on which to hang any vessel?", "Vine wood is too twisted and weak even for a peg."],
+      ["15:6", "As the wood of the vine... so have I given up the inhabitants of Jerusalem", "Like a fruitless vine fit only for the fire, Jerusalem has failed to bear fruit for God. Jesus uses the same picture in John 15:6."],
+      ["15:7", "Though they have come out of the fire, yet the fire will consume them", "Jerusalem had already been burned once (597 BC) but had not repented."],
     ],
     bg: [["Israel as God's vine", "The Bible often calls Israel God's vine (Psalm 80:8-16; Isaiah 5). A vine's only value is fruit. Jesus took up the same picture: \"I am the true vine... apart from Me you can do nothing\" (John 15:1-5).", "good", ["block", "duguidE"]]],
     refs: [["PSA.80", "Psalm 80:8-16", "You brought a vine out of Egypt"], ["JHN.15", "John 15:1-6", "Abide in the vine"], ["ISA.5", "Isaiah 5:1-7", "The fruitless vineyard"]],
@@ -242,7 +242,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     intro: "A riddle: a great eagle (Babylon) plants a vine (Zedekiah), but the vine stretches toward another eagle (Egypt). Because Zedekiah broke his oath, he will be judged. Then God promises to take a tender sprig from the top of the cedar and plant it on a high mountain, where it will become a stately cedar and birds of every kind will nest in it.",
     v: [
       ["17:15", "He rebelled against him by sending his envoys to Egypt", "Zedekiah had sworn an oath of loyalty to Nebuchadnezzar, then broke it by sending to Egypt for help. God treats a broken oath as a serious matter (17:19)."],
-      ["17:22", "I will take a tender twig and plant it on a high mountain", "God will take a tender twig from the top of the cedar and plant it on a high mountain. It is a picture of a future King from David's line (Isaiah 11:1)."],
+      ["17:22", "I will also take a sprig from the lofty top of the cedar", "God will take a tender twig from the top of the cedar and plant it on a high mountain. It is a picture of a future King from David's line (Isaiah 11:1)."],
       ["17:23", "Birds of every kind will nest under it", "Like Jesus' parable of the mustard seed."],
     ],
     bg: [
@@ -252,9 +252,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["MAT.13", "Matthew 13:31-32", "The birds nest in its branches"], ["ISA.11", "Isaiah 11:1", "A shoot from Jesse"]],
   },
   18: {
-    intro: "The people quote a proverb: \"The fathers eat sour grapes, but the children's teeth are set on edge,\" blaming their parents for their troubles. God says, \"The soul who sins will die.\" Each person is responsible. A righteous son of a wicked father will live; a wicked man who turns from his sins will live. \"I have no pleasure in the death of anyone who dies... Therefore, repent and live.\"",
+    intro: "The people quote a proverb: \"The fathers eat the sour grapes, but the children's teeth are set on edge,\" blaming their parents for their troubles. God says, \"The soul who sins will die.\" Each person is responsible. A righteous son of a wicked father will live; a wicked man who turns from his sins will live. \"I have no pleasure in the death of anyone who dies... Therefore, repent and live.\"",
     v: [
-      ["18:2", "The fathers eat sour grapes", "The proverb said the fathers ate sour grapes and the children's teeth were set on edge. The people blamed their troubles on past generations (Jeremiah 31:29)."],
+      ["18:2", "The fathers eat the sour grapes", "The proverb said the fathers ate sour grapes and the children's teeth were set on edge. The people blamed their troubles on past generations (Jeremiah 31:29)."],
       ["18:4", "All souls are Mine", "\"All souls are Mine.\" Every person belongs to God and answers to Him for his own life."],
       ["18:23", "Do I have any pleasure in the death of the wicked?", "\"Do I have any pleasure in the death of the wicked... rather than that he should turn from his ways and live?\" God wants people to turn and live (2 Peter 3:9)."],
       ["18:31", "Make yourselves a new heart and a new spirit", "\"Cast away from you all your transgressions... and make yourselves a new heart and a new spirit!\" Turn now; there is still time."],
@@ -287,7 +287,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["PSA.106", "Psalm 106", "Israel's rebellion and God's mercy"], ["NEH.9", "Nehemiah 9", "A similar retelling"]],
   },
   21: {
-    intro: "\"A sword, a sword sharpened and polished!\" God draws His sword against Jerusalem. The king of Babylon stands at a fork in the road, casting lots, consulting idols and looking at a liver, and the lot points to Jerusalem. The crown will be removed \"until He comes whose right it is, and I will give it to Him.\"",
+    intro: "\"A sword, a sword sharpened and also polished!\" God draws His sword against Jerusalem. The king of Babylon stands at a fork in the road, casting lots, consulting idols and looking at a liver, and the lot points to Jerusalem. The crown will be removed \"until He comes whose right it is, and I will give it to Him.\"",
     v: [
       ["21:9", "A sword, a sword sharpened", "\"A sword, a sword sharpened and also polished!\" The sword of Babylon is ready, and judgment is near."],
       ["21:21", "He looks at the liver", "Babylonian fortune-telling, yet God directs the outcome."],
@@ -314,7 +314,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     v: [
       ["23:4", "Oholah... and Oholibah", "Names meaning \"her tent\" and \"My tent is in her.\""],
       ["23:11", "Her sister Oholibah saw this, yet she was more corrupt", "Oholibah (Jerusalem) watched her sister Oholah (Samaria) fall, yet she became even more corrupt. She did not learn from her sister's ruin."],
-      ["23:49", "Then you will know that I am the Lord GOD", "The chapter ends, \"Then you will know that I am the Lord GOD.\" The goal of judgment is that people come to know God."],
+      ["23:49", "You will know that I am the Lord GOD", "The chapter ends, \"Then you will know that I am the Lord GOD.\" The goal of judgment is that people come to know God."],
     ],
     bg: [["Two sisters", "Samaria and Jerusalem are pictured as two sisters, Oholah and Oholibah (23:4). The names likely mean \"her tent\" and \"my tent is in her,\" perhaps contrasting Samaria's own shrines with God's temple in Jerusalem. Both chased foreign alliances and gods.", "good", ["block", "cooper"]]],
     refs: [["JER.3", "Jeremiah 3:6-10", "Faithless Israel and treacherous Judah"], ["2KI.17", "2 Kings 17", "Samaria falls"]],
@@ -379,7 +379,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["REV.18", "Revelation 18:11-19", "Merchants weep over Babylon"], ["JAS.4", "James 4:13-16", "Boasting in plans"]],
   },
   28: {
-    intro: "The prince of Tyre says, \"I am a god,\" yet he is only a man. Then a lament for the king of Tyre: \"You were the signet of perfection, full of wisdom and perfect in beauty. You were in Eden, the garden of God... You were the anointed cherub who covers.\" He was blameless until unrighteousness was found in him; his heart was lifted up because of his beauty. Sidon is judged too, and Israel will be gathered and live securely.",
+    intro: "The prince of Tyre says, \"I am a god,\" yet he is only a man. Then a lament for the king of Tyre: \"You had the seal of perfection, full of wisdom and perfect in beauty. You were in Eden, the garden of God... You were the anointed cherub who covers.\" He was blameless until unrighteousness was found in him; his heart was lifted up because of his beauty. Sidon is judged too, and Israel will be gathered and live securely.",
     v: [
       ["28:2", "I am a god", "The ruler of Tyre said, \"I am a god.\" It is the ultimate pride: forgetting that he was only a man (28:9)."],
       ["28:13", "You were in Eden, the garden of God", "The king of Tyre is described as if he were in Eden, covered in precious stones. Readers differ: some see Satan's fall behind these words, while others read it as poetry picturing the king like a proud Adam."],
@@ -412,7 +412,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["ISA.36", "Isaiah 36:6", "A crushed reed"], ["JER.46", "Jeremiah 46", "Egypt's defeat"]],
   },
   30: {
-    intro: "\"Wail, Alas for the day! For the day is near, the day of the LORD.\" Egypt and her allies will fall to Nebuchadnezzar. God has broken Pharaoh's arm, and will strengthen the arms of the king of Babylon.",
+    intro: "\"Wail, Alas for the day! For the day is near, even the day of the LORD is near.\" Egypt and her allies will fall to Nebuchadnezzar. God has broken Pharaoh's arm, and will strengthen the arms of the king of Babylon.",
     v: [
       ["30:3", "The day of the LORD is near", "\"The day of the LORD is near... a time of doom for the nations.\" The phrase means a day when God steps in to judge, here against Egypt."],
       ["30:13-16", "Memphis, Zoan, Thebes, Pelusium", "Ezekiel names Egypt's great cities one by one, from the delta to the far south. None is beyond God's reach."],
@@ -448,12 +448,12 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["ISA.14", "Isaiah 14:9-11", "The grave stirs to meet them"]],
   },
   33: {
-    intro: "God renews Ezekiel's call as watchman. \"As I live, I take no pleasure in the death of the wicked, but rather that the wicked turn from his way and live. Turn back, turn back from your evil ways! Why then will you die, O house of Israel?\" Then a fugitive arrives: \"The city has been taken.\" Ezekiel can speak freely again. The people enjoy hearing him like a love song, but do not obey.",
+    intro: "God renews Ezekiel's call as watchman. \"As I live!... I take no pleasure in the death of the wicked, but rather that the wicked turn from his way and live. Turn back, turn back from your evil ways! Why then will you die, O house of Israel?\" Then a fugitive arrives: \"The city has been taken.\" Ezekiel can speak freely again. The people enjoy hearing him like a love song, but do not obey.",
     v: [
       ["33:7", "I have appointed you a watchman", "God renews Ezekiel's call as a watchman (3:17). As the news of Jerusalem's fall draws near, his job of warning becomes more urgent."],
-      ["33:11", "Turn back, turn back... Why then will you die?", "\"As I live, I take no pleasure in the death of the wicked... Turn back, turn back from your evil ways! Why then will you die?\" It shows God's heart for the lost."],
+      ["33:11", "Turn back, turn back... Why then will you die?", "\"As I live!... I take no pleasure in the death of the wicked... Turn back, turn back from your evil ways! Why then will you die?\" It shows God's heart for the lost."],
       ["33:21", "The city has been taken", "In the twelfth year of exile, a survivor arrived and said, \"The city has been taken.\" The news reached the exiles about six months after Jerusalem fell."],
-      ["33:32", "Like a sensual song... they hear your words but do not practice them", "To the people Ezekiel was like a singer with a lovely voice: they enjoyed listening but did not do what he said. Listening without doing is not enough (James 1:22)."],
+      ["33:32", "Like a sensual song... they hear your words but they do not practice them", "To the people Ezekiel was like a singer with a lovely voice: they enjoyed listening but did not do what he said. Listening without doing is not enough (James 1:22)."],
     ],
     bg: [
       ["How bad news traveled", "There was no phone or mail. News went only as fast as a person could walk. It was hundreds of miles from Jerusalem to Babylon, so the exiles waited months to learn that their city had fallen (33:21). Scholars count the years in different ways, so the wait may have been about half a year or about a year and a half.", "good", ["com_ezekiel_33_21"]],
@@ -465,32 +465,32 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
   34: {
     intro: "\"Woe, shepherds of Israel who have been feeding themselves!\" They ate the fat and clothed themselves with the wool but did not care for the flock. So God says, \"I Myself will search for My sheep and seek them out... I will seek the lost, bring back the scattered, bind up the broken and strengthen the sick.\" \"I will set over them one shepherd, My servant David.\" A covenant of peace and showers of blessing.",
     v: [
-      ["34:2", "Shepherds who have been feeding themselves", "Israel's leaders were shepherds who fed themselves instead of the flock. They took the wool and the meat but did not care for the weak or the lost (34:3-4)."],
+      ["34:2", "Shepherds of Israel who have been feeding themselves", "Israel's leaders were shepherds who fed themselves instead of the flock. They took the wool and the meat but did not care for the weak or the lost (34:3-4)."],
       ["34:11", "I Myself will search for My sheep", "\"I Myself will search for My sheep and seek them out.\" God Himself will be their Shepherd. Jesus calls Himself the good shepherd (John 10:11) and came to seek the lost (Luke 19:10)."],
       ["34:16", "I will seek the lost", "Jesus said He came to seek and save the lost."],
       ["34:23", "One shepherd, My servant David", "God will set over them one shepherd, \"My servant David.\" David had long been dead, so this points to a future King from his line. Christians see it fulfilled in Jesus."],
-      ["34:26", "There will be showers of blessing", "\"There will be showers of blessing.\" The 1883 hymn \"There Shall Be Showers of Blessing\" takes its title from this verse."],
+      ["34:26", "They will be showers of blessing", "\"They will be showers of blessing.\" The 1883 hymn \"There Shall Be Showers of Blessing\" takes its title from this verse."],
     ],
     bg: [["Kings as shepherds", "In the ancient Near East kings often called themselves shepherds of their people. Hammurabi of Babylon used the title in his law code. So Ezekiel's attack on bad shepherds is aimed at Israel's kings and leaders, and God's promise to shepherd His people Himself is a promise of a new King.", "strong", ["block", "kitchen"]]],
     refs: [["JHN.10", "John 10:11-16", "I am the good shepherd"], ["LUK.19", "Luke 19:10", "To seek and save the lost"], ["PSA.23", "Psalm 23", "The LORD is my shepherd"]],
   },
   35: {
-    intro: "An oracle against Mount Seir (Edom), which held an everlasting hatred against Israel, handed them over to the sword in their calamity, and said, \"These two nations will be mine.\" Edom will become a desolation.",
+    intro: "An oracle against Mount Seir (Edom), which held an everlasting hatred against Israel, handed them over to the sword in their calamity, and said, \"These two nations and these two lands will be mine.\" Edom will become a desolation.",
     v: [
       ["35:5", "Because you have had everlasting enmity", "Edom held \"everlasting enmity\" against Israel and turned them over to the sword in their disaster. Long-held hatred is judged."],
       ["35:6", "Since you have not hated bloodshed", "Edom stood by and helped while Judah was being slaughtered."],
       ["35:10", "Although the LORD was there", "Edom planned to take over both Israel and Judah, \"although the LORD was there.\" They forgot that God was still with His people."],
-      ["35:12", "I have heard all your revilings", "God hears the taunts spoken against His people."],
+      ["35:12", "I, the LORD, have heard all your revilings", "God hears the taunts spoken against His people."],
     ],
-    bg: [["Edom moves in", "After Jerusalem fell in 586 BC, Edomites moved into the south of Judah. In later centuries that area was called Idumea, and King Herod's family came from there. Psalm 137:7 remembers Edom shouting, \"Tear it down!\" on the day Jerusalem fell.", "good", ["block", "taylor"]]],
+    bg: [["Edom moves in", "After Jerusalem fell in 586 BC, Edomites moved into the south of Judah. In later centuries that area was called Idumea, and King Herod's family came from there. Psalm 137:7 remembers Edom shouting, \"Raze it, raze it,\" on the day Jerusalem fell.", "good", ["block", "taylor"]]],
     refs: [["PSA.137", "Psalm 137:7", "Remember, O LORD, against the sons of Edom"], ["OBA.1", "Obadiah", "Edom's judgment"], ["GEN.27", "Genesis 27:41", "Esau's grudge"]],
   },
   36: {
     intro: "God speaks to the mountains of Israel: they will bear fruit again and be inhabited. Israel profaned God's name among the nations, \"but I had concern for My holy name.\" \"I will sprinkle clean water on you, and you will be clean... Moreover, I will give you a new heart and put a new spirit within you; and I will remove the heart of stone from your flesh and give you a heart of flesh. I will put My Spirit within you and cause you to walk in My statutes.\"",
     v: [
       ["36:22", "Not for your sake... but for My holy name", "\"It is not for your sake... but for My holy name.\" God restores Israel because of who He is, not because they deserve it. His grace is rooted in His character."],
-      ["36:25", "I will sprinkle clean water on you", "\"I will sprinkle clean water on you, and you will be clean from all your filthiness.\" God Himself cleanses His people (Psalm 51:7)."],
-      ["36:26", "A new heart and a new spirit", "God promises to take out the heart of stone and give a heart of flesh. Many see Jesus drawing on this passage when He speaks of being born of water and the Spirit (John 3:5)."],
+      ["36:25", "I will sprinkle clean water on you", "\"I will sprinkle clean water on you, and you will be clean; I will cleanse you from all your filthiness.\" God Himself cleanses His people (Psalm 51:7)."],
+      ["36:26", "A new heart and put a new spirit", "God promises to take out the heart of stone and give a heart of flesh. Many see Jesus drawing on this passage when He speaks of being born of water and the Spirit (John 3:5)."],
       ["36:27", "I will put My Spirit within you", "\"I will put My Spirit within you and cause you to walk in My statutes.\" God's Spirit within makes obedience possible."],
     ],
     bg: [["Two prophets, one promise", "Ezekiel in Babylon and Jeremiah in Jerusalem lived at the same time and promised the same kind of inner change. Jeremiah speaks of the law written on the heart (Jeremiah 31:33); Ezekiel of a new heart and God's Spirit within (36:26-27). The New Testament sees both fulfilled in the new covenant (Hebrews 8:8-12).", "good", ["block", "duguidE"]]],
@@ -518,7 +518,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     v: [
       ["38:8", "In the latter years", "Gog of the land of Magog will come against Israel \"in the latter years.\" Readers differ on whether this describes one future war, a past event, or a symbolic picture of the last enemy (compare Revelation 20:8)."],
       ["38:11", "Unwalled villages... living securely", "The invader plans to attack people living in unwalled villages, at peace and without defenses. God's restored people are pictured at rest."],
-      ["38:23", "I will make Myself known in the sight of many nations", "\"I will make Myself known in the sight of many nations.\" However it is read, the purpose of the battle is the same: that all will know the LORD."],
+      ["38:23", "I will magnify Myself, sanctify Myself, and make Myself known", "\"I will magnify Myself, sanctify Myself, and make Myself known in the sight of many nations.\" However it is read, the purpose of the battle is the same: that all will know the LORD."],
     ],
     why: "Scholars and teachers read the Gog and Magog prophecy (38-39) in different ways.",
     views: [
@@ -546,7 +546,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     intro: "In 573 BC, twenty-five years into exile, Ezekiel is taken in a vision to a very high mountain in Israel. A man shining like bronze, with a measuring line and rod, shows him a temple and measures everything: walls, gates, courts, rooms and altars. \"Declare to the house of Israel all that you see.\" Chapters 40-48 describe this temple and land in great detail.",
     v: [
       ["40:2", "On a very high mountain", "In the twenty-fifth year of exile, about 573 BC, God set Ezekiel on a very high mountain in a vision. High mountains in Scripture are often places of God's presence (Isaiah 2:2)."],
-      ["40:3", "A man whose appearance was like bronze", "A man who looked like bronze, holding a measuring rod and a line, became Ezekiel's guide. Revelation 11:1 and 21:15 also use measuring to show God's care for His holy place."],
+      ["40:3", "A man whose appearance was like the appearance of bronze", "A man who looked like bronze, holding a measuring rod and a line, became Ezekiel's guide. Revelation 11:1 and 21:15 also use measuring to show God's care for His holy place."],
       ["40:4", "Declare to the house of Israel all that you see", "Ezekiel is told to declare everything he sees. For exiles with no temple, the vision was a promise that God would dwell with them again. Christians differ on whether it describes a future building, the church, or the new creation."],
     ],
     why: "Ezekiel 40-48 describes a temple, sacrifices and land divisions that were never built as described. Scholars and teachers read these chapters in different ways.",
@@ -575,7 +575,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     intro: "The guide shows Ezekiel the priests' chambers, where they eat the most holy offerings and change their garments. Then he measures the outer wall, 500 rods on each side, \"to divide between the holy and the profane.\"",
     v: [
       ["42:13", "The holy chambers where the priests... shall eat the most holy things", "Rooms set apart so holy food and holy work stayed separate from ordinary life."],
-      ["42:14", "They shall lay their garments in which they minister", "Priests were to leave their holy garments in special rooms before going out among the people. Holiness in worship was carefully guarded."],
+      ["42:14", "Laying there their garments in which they minister", "Priests were to leave their holy garments in special rooms before going out among the people. Holiness in worship was carefully guarded."],
       ["42:20", "To divide between the holy and the profane", "A wall around the whole area divided the holy from the common. God's holiness is protected."],
     ],
     bg: [["Reeds or cubits?", "The Hebrew text of 42:16-20 says each side measured 500 reeds (about a mile), while the Greek translation reads 500 cubits (about 850 feet), which fits the measurements of chapter 40. Translations differ here, but either way the wall marks a clear line around what is holy.", "debated", ["block", "taylor"]]],
@@ -632,7 +632,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["47:5", "A river that I could not ford", "Ankle-deep, then knee-deep, then waist-deep, and finally a river too deep to cross. God's blessing keeps getting deeper."],
       ["47:9", "Everything will live where the river goes", "Wherever the river flows, everything lives. Even the salty Dead Sea becomes fresh, with fishermen spreading nets from En-gedi (47:10)."],
       ["47:12", "Their leaves for healing", "Fruit trees grow along the river, bearing every month, \"and their leaves for healing.\" Revelation 22:2 echoes this picture."],
-      ["47:22", "The aliens who stay in your midst... shall have an inheritance", "Foreigners who live among Israel and raise families there will receive an inheritance like the native-born. There is room in God's land for outsiders."],
+      ["47:22", "The aliens who stay in your midst", "Foreigners who live among Israel and raise families there will receive an inheritance like the native-born. There is room in God's land for outsiders."],
     ],
     bg: [
       ["Healing the Dead Sea", "The Dead Sea is about 34 percent salt, roughly ten times saltier than the ocean, and no fish live in it. In Ezekiel's vision, the river from the temple makes its waters fresh, and fishermen spread nets from En-gedi to En-eglaim (47:8-10). Only the marshes stay salty, for salt (47:11).", "good", ["block", "cooper"]],
@@ -644,7 +644,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     intro: "The land is divided among the twelve tribes in parallel strips, with the holy portion in the middle. The city has twelve gates named for the tribes, three on each side. The book ends with the city's new name: \"The LORD is there.\"",
     v: [
       ["48:8-10", "The holy allotment", "God's sanctuary stands at the center, with the tribes around it."],
-      ["48:31", "The gates of the city shall be named after the tribes", "The city has twelve gates named after the twelve tribes, so every tribe has a place. Revelation 21:12 describes the new Jerusalem the same way, and the book ends with the city's name: \"The LORD is there\" (48:35)."],
+      ["48:31", "Named for the tribes of Israel", "The city has twelve gates named after the twelve tribes, so every tribe has a place. Revelation 21:12 describes the new Jerusalem the same way, and the book ends with the city's name: \"The LORD is there\" (48:35)."],
       ["48:35", "The LORD is there", "Hebrew: Yahweh Shammah. The best thing about the city is God's presence."],
     ],
     bg: [["Every tribe has a place", "Unlike Joshua's division of the land, Ezekiel's tribes receive equal strips running east to west, with the sanctuary in the middle. Even the tribes of servant-wives' sons get full shares. Revelation 21 takes up the twelve gates with the tribes' names.", "good", ["block", "duguidE"]]],

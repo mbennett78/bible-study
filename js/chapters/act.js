@@ -81,7 +81,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     intro: "The temple leaders arrest Peter and John, since about five thousand men now believe. Filled with the Spirit, Peter tells the council the lame man was healed by Jesus' name: \"There is salvation in no one else; for there is no other name under heaven that has been given among men by which we must be saved.\" The leaders are amazed at the boldness of these ordinary men and recognize that they had been with Jesus. Ordered to stop, they answer, \"We cannot stop speaking about what we have seen and heard.\" The church prays for boldness, the place shakes, and believers share everything; Barnabas sells a field and gives the money.",
     v: [
       ["4:12", "There is salvation in no one else", "Speaking to the same council that condemned Jesus, Peter says there is no other name under heaven by which we must be saved."],
-      ["4:13", "They began to recognize them as having been with Jesus", "The council was amazed. Peter and John had no formal training, yet they spoke boldly. Then they realized these men had been with Jesus."],
+      ["4:13", "Began to recognize them as having been with Jesus", "The council was amazed. Peter and John had no formal training, yet they spoke boldly. Then they realized these men had been with Jesus."],
       ["4:20", "We cannot stop speaking about what we have seen and heard", "Ordered to stop preaching in Jesus' name, Peter and John answer that they cannot keep quiet about what they have seen and heard."],
       ["4:29", "Grant that Your bond-servants may speak Your word with all confidence", "Threatened, the church did not pray for safety. They prayed for boldness to keep speaking God's word."],
       ["4:32", "The congregation of those who believed were of one heart and soul", "The believers were united in heart and mind. No one claimed their things as only their own, so no one among them was in need (4:34)."],
@@ -97,7 +97,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     intro: "Ananias and Sapphira sell property and pretend to give all of it while keeping part. Peter says they have lied not to men but to God, and both fall dead; great fear comes on the church. Many signs and healings follow; people even lay the sick where Peter's shadow might fall. The apostles are jailed, but an angel opens the doors. Before the council they say, \"We must obey God rather than men.\" Gamaliel advises caution: if this is from God, \"you will not be able to overthrow them.\" They are flogged and leave rejoicing that they were counted worthy to suffer for His name.",
     v: [
       ["5:4", "You have not lied to men but to God", "Ananias was free to keep his land or its money. His sin was pretending to give it all, lying to the Holy Spirit and to God."],
-      ["5:19", "An angel of the Lord during the night opened the gates of the prison", "The leaders jailed the apostles, but an angel opened the doors at night and sent them back to the temple to keep preaching."],
+      ["5:19", "During the night an angel of the Lord opened the gates of the prison", "The leaders jailed the apostles, but an angel opened the doors at night and sent them back to the temple to keep preaching."],
       ["5:29", "We must obey God rather than men", "When human orders go against God's command, believers must obey God first."],
       ["5:39", "If it is of God, you will not be able to overthrow them", "Gamaliel, a respected teacher, warned the council: if this movement is from God, you cannot stop it, and you may find yourselves fighting God."],
       ["5:41", "Rejoicing that they had been considered worthy to suffer shame for His name", "After being beaten, the apostles left rejoicing that God counted them worthy to suffer shame for Jesus' name."],
@@ -129,7 +129,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     v: [
       ["7:9", "The patriarchs became jealous of Joseph... yet God was with him", "Stephen retells Israel's story. Joseph's brothers rejected him, but God was with him, as God was with Jesus, whom the leaders rejected."],
       ["7:48", "The Most High does not dwell in houses made by human hands", "Stephen was accused of speaking against the temple. Quoting Isaiah 66:1-2, he reminds them that God is far greater than any building."],
-      ["7:51", "You are always resisting the Holy Spirit", "Stephen ends with a hard charge: like their ancestors who resisted the prophets, they resisted the Spirit and killed the Righteous One."],
+      ["7:51", "Always resisting the Holy Spirit", "Stephen ends with a hard charge: like their ancestors who resisted the prophets, they resisted the Spirit and killed the Righteous One."],
       ["7:56", "I see the heavens opened up and the Son of Man standing at the right hand of God", "Elsewhere Jesus is seated at God's right hand. Here Stephen sees Him standing, as if rising to welcome His first martyr."],
       ["7:60", "Lord, do not hold this sin against them!", "Like Jesus on the cross (Luke 23:34), Stephen prays for those killing him. A young man named Saul was watching (7:58)."],
     ],
@@ -148,7 +148,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["8:20", "You thought you could obtain the gift of God with money!", "Simon the magician offered money for the power to give the Spirit. Peter rebukes him sharply: God's gift cannot be bought."],
       ["8:30", "Do you understand what you are reading?", "An Ethiopian official was reading Isaiah aloud in his chariot. Philip's simple question opened the door to the gospel."],
       ["8:35", "Beginning from this Scripture he preached Jesus to him", "The man was reading Isaiah 53:7-8 about a lamb led to slaughter. Philip began right there and told him about Jesus."],
-      ["8:39", "He went on his way rejoicing", "The Ethiopian, a court official to the queen of Ethiopia (8:27), went home rejoicing, carrying the good news toward Africa."],
+      ["8:39", "Went on his way rejoicing", "The Ethiopian, a court official to the queen of Ethiopia (8:27), went home rejoicing, carrying the good news toward Africa."],
     ],
     bg: [
       ["The queen of the Ethiopians", "\"Ethiopia\" here is the ancient kingdom of Kush, along the Nile in today's Sudan. Candace was not a personal name but the title of its queen mother, known from ancient writers. This official in charge of her treasury had come a very long way to worship.", "strong", ["keenerA", "bruce"]],
@@ -294,7 +294,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["17:31", "Having furnished proof to all men by raising Him from the dead", "God has set a day to judge the world through Jesus, and He gave proof to everyone by raising Him from the dead."],
     ],
     bg: [
-      ["Paul quotes Greek poets", "At the Areopagus, Athens' council hill, Paul quotes the Greek poet Aratus: \"For we also are His offspring\" (17:28). The line \"in Him we live and move and exist\" is often traced to the poet Epimenides. Paul starts where his listeners are and leads them to Christ.", "strong", ["bruce", "keenerA"]], ["The right word for the city officials", "Luke calls the officials of Thessalonica \"politarchs\" in Greek (17:6). It is a rare word, used mostly in Macedonia. More than sixty old inscriptions with it have been found, and many come from Thessalonica itself. One from a city gate, listing six of these officials, is now in the British Museum. Luke knew what they were called there.", "strong", ["hemer", "bruce"]],
+      ["Paul quotes Greek poets", "At the Areopagus, Athens' council hill, Paul quotes the Greek poet Aratus: \"For we also are His children\" (17:28). The line \"in Him we live and move and exist\" is often traced to the poet Epimenides. Paul starts where his listeners are and leads them to Christ.", "strong", ["bruce", "keenerA"]], ["The right word for the city officials", "Luke calls the officials of Thessalonica \"politarchs\" in Greek (17:6). It is a rare word, used mostly in Macedonia. More than sixty old inscriptions with it have been found, and many come from Thessalonica itself. One from a city gate, listing six of these officials, is now in the British Museum. Luke knew what they were called there.", "strong", ["hemer", "bruce"]],
       ["City rulers and an old council", "In Thessalonica, Luke calls the officials \"politarchs\" in Greek (17:6), a rare title. Inscriptions naming politarchs have been found there. In Athens, the Areopagus was a respected old council, named for the hill where it used to meet. Paul began with something they knew, one of their own altars (17:23).", "strong", ["web_politarch", "web_areopagus"]],
     ],
     w: [["ἄγνωστος", "agnōstos", "G57", "unknown", "Paul saw an altar inscribed \"To an unknown god.\" Ancient writers mention such altars around Athens. Paul says, \"What you worship in ignorance, this I proclaim to you\" (17:23).", ["bdag", "marshallA"]]],
@@ -418,7 +418,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.23", "Acts 23:11", "You must witness at Rome"], ["ACT.9", "Acts 9:15", "Before kings"], ["MAT.10", "Matthew 10:18", "Before governors and kings"]],
   },
   26: {
-    intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes so that they may turn from darkness to light and from the dominion of Satan to God.\" \"I did not prove disobedient to the heavenly vision.\" Festus shouts, \"Paul, you are out of your mind!\" Paul replies that these things were \"not done in a corner.\" Agrippa says, \"In a short time you will persuade me to become a Christian.\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
+    intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes so that they may turn from darkness to light and from the dominion of Satan to God.\" \"I did not prove disobedient to the heavenly vision.\" Festus shouts, \"Paul, you are out of your mind!\" Paul replies that these things had \"not been done in a corner.\" Agrippa says, \"In a short time you will persuade me to become a Christian.\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
     v: [
       ["26:18", "To open their eyes so that they may turn from darkness to light", "Jesus' charge to Paul: open eyes, bring people from darkness to light and from Satan's power to God, so they receive forgiveness."],
       ["26:19", "I did not prove disobedient to the heavenly vision", "Paul tells a king that since the Damascus road he has simply obeyed what Jesus told him to do."],
@@ -439,7 +439,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     v: [
       ["27:10", "I perceive that the voyage will certainly be with damage and great loss", "Paul, a prisoner, warned the experts not to sail so late in the year. They did not listen."],
       ["27:20", "All hope of our being saved was gradually abandoned", "For many days no sun or stars were visible, and sailors could not steer. Everyone gave up hope."],
-      ["27:23", "There stood before me an angel of the God to whom I belong and whom I serve", "In the worst storm, God sent word to Paul that he would stand before Caesar and that everyone on board would live."],
+      ["27:23", "An angel of the God to whom I belong and whom I serve", "In the worst storm, God sent word to Paul that he would stand before Caesar and that everyone on board would live."],
       ["27:25", "Keep up your courage, men, for I believe God", "Paul's courage came from trust: \"I believe God that it will turn out exactly as I have been told.\""],
       ["27:35", "He took bread and gave thanks to God in the presence of all", "In front of 276 frightened people (27:37), Paul gave thanks to God and ate, and everyone took courage."],
       ["27:44", "They all were brought safely to land", "Some swam, others floated on planks, but every person reached shore, just as God had promised."],
