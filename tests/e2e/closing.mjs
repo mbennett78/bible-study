@@ -71,8 +71,8 @@ const isOpen = (page, sel) => page.evaluate((s) => { const e = document.querySel
 // A spot outside it, on the dimmed part of the screen.
 const outside = (page, sel) => page.evaluate((s) => {
   const r = document.querySelector(s).getBoundingClientRect();
-  const spots = [[r.left - 12, innerHeight / 2], [innerWidth / 2, r.top - 12], [r.right + 12, innerHeight / 2], [innerWidth / 2, r.bottom + 12]];
-  return spots.find(([x, y]) => x > 1 && y > 1 && x < innerWidth - 1 && y < innerHeight - 1 && !document.elementFromPoint(x, y)?.closest(".pull-tabs, .tabbar")) || null;
+  const spots = [[r.left - 12, innerHeight / 2], [r.left - 12, innerHeight * .8], [innerWidth / 2, r.top - 12], [r.right + 12, innerHeight / 2], [innerWidth / 2, r.bottom + 12]];
+  return spots.find(([x, y]) => x > 1 && y > 1 && x < innerWidth - 1 && y < innerHeight - 1 && !document.elementFromPoint(x, y)?.closest(".pull-tabs, .tabbar, .ref-drawer")) || null;
 }, sel);
 const ann = () => [{ id: "ann", email: "ann@example.com", password: "grace-2026", meta: { name: "Ann", own_password: true } }];
 
@@ -127,7 +127,7 @@ try {
       return { ctx, page };
     };
     {
-      const code = Buffer.from(JSON.stringify({ v: 2, from: "Melissa", to: "Ann" })).toString("base64url");
+      const code = Buffer.from(JSON.stringify({ v: 2, from: "Mary", to: "Ann" })).toString("base64url");
       const { ctx, page } = await offline(`#join=BSI1${code}`);
       check("an invite has a Close button", (await closeSeen(page, ".invite-toast")).ok); await shot(page, "invite");
       await tap(page, ".invite-toast .dlg-x"); check("and it closes", !(await page.$(".invite-toast")));

@@ -10,7 +10,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: Array.from({ length: 40 }, (_, i) => `<p><span data-number="${i + 1}" class="v">${i + 1}</span>Verse words ${i + 1}.</p>`).join(""), copyright: "c" } } }));
-  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", show: { buddy: false }, last: { book: "JHN", chapter: 3 } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", show: { buddy: false }, last: { book: "JHN", chapter: 3 } })); });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(800);
@@ -19,7 +19,7 @@ try {
     await page.evaluate(() => document.querySelector('[data-seg="journal"]').click()); await page.waitForTimeout(300);
   };
   await openJournal();
-  check("the journal is called My Journey", /My Journey/.test(await page.textContent("#diaryToday")) && /A journal by Mel/.test(await page.textContent("#diaryToday")));
+  check("the journal is called My Journey", /My Journey/.test(await page.textContent("#diaryToday")) && /A journal by Mary/.test(await page.textContent("#diaryToday")));
   const texts = (sel) => page.$$eval(sel, (els) => els.map((el) => el.textContent.trim()));
   check("only two Add buttons: Journal and Notes", (await texts("#diaryToday .add-entry b")).join() === "＋ Journal,＋ Notes");
   check("nothing written: no prayer, thanks or Bible thoughts in the filters or print choices", (await texts("#journalList [data-jf]")).join() === "All,Journal,Notes" && (await texts("#bookWhat option")).join() === "everything,journal,notes");
@@ -103,7 +103,7 @@ try {
   check("passcode: Show reveals it", await page.$eval("#lockCode", (i) => i.type === "text" && i.value === "2580"));
   await openJournal();
   check("locked: a big number pad appears", (await page.$$("#journalList .keypad button")).length === 12 && !(await page.$("#journalList input")));
-  // The bug Melissa found: notes on a chapter must never show the journal's lock.
+  // Notes on a chapter must never show the journal's lock.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click()); await page.waitForTimeout(500);
   await page.evaluate(() => { document.querySelector("#journalBox").open = true; });
   check("locked journal: chapter notes stay open, with no number pad", !(await page.$("#journalInner .keypad")) && /Born from above/.test(await page.textContent("#journalInner")) && /My notes on this chapter/.test(await page.textContent("#journalBox summary")));
@@ -122,7 +122,7 @@ try {
   check("print offers paper or sending to Docs or Drive", await page.isVisible(".send-sheet [data-how=send]"));
   await page.click(".send-sheet [data-how=print]"); await page.waitForTimeout(600);
   const book = await page.textContent("#printBook");
-  check("book: titled My Journey, a journal by Mel", /My Journey/.test(book) && /a journal by Mel/.test(book));
+  check("book: titled My Journey, a journal by Mary", /My Journey/.test(book) && /a journal by Mary/.test(book));
   check("book: entries by day, with the verse of the day", ["Grandma's surgery", "Grandpa's new job", "warm bread", "Nicodemus came"].every((t) => book.includes(t)) && /The verse for/.test(book) && await page.evaluate(() => window.__printed === true));
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint"))); await page.waitForTimeout(300);
   await page.selectOption("#bookWhat", "gratitude"); await page.click("#makeBook"); await page.waitForTimeout(300);

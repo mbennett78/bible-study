@@ -84,14 +84,33 @@ try {
     check(`${label}: ✕ closes it`, !(await page.isVisible("#splitPane")) && await page.getAttribute('[data-readmode="study"]', "aria-pressed") === "true");
     // Another chapter: its usual study notes.
     await tap('[data-readmode="split"]'); await tap("#topNext"); await page.waitForTimeout(900);
-    check(`${label}: other chapters show the notes they have`, /Romans 9/.test(await page.textContent(".sp-title")) && (await page.$$(".sp-note")).length >= 5);
+    check(`${label}: other chapters show the notes they have`, /^9:/.test(await page.textContent(".sp-ref")) && (await page.$$(".sp-note")).length >= 5);
+    // Another open passage in place of the notes, so both can be read together.
+    const pick = (v) => page.selectOption(".sp-pick", v).then(() => page.waitForTimeout(500)), last = () => page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last), showing = () => page.$eval(".sp-pick", (s) => s.selectedOptions[0].textContent);
+    check(`${label}: it opens on Verse by verse, with one choice that fits`, (await showing()) === "Verse by verse" && await page.evaluate(() => { const a = document.querySelector(".sp-pick").getBoundingClientRect(), x = document.querySelector(".sp-x").getBoundingClientRect(); return a.height >= 44 && a.right <= x.left; }));
+    await pick("+");
+    check(`${label}: another passage can be picked from there`, await page.isVisible("#pickerSearch"));
+    await page.fill("#pickerSearch", "Genesis 2:7"); await page.press("#pickerSearch", "Enter"); await page.waitForTimeout(700);
+    check(`${label}: it shows beside the one being read`, (await showing()) === "Genesis 2" && (await last()).book === "ROM" && (await page.$$(".sp-words [data-number]")).length > 20 && (await page.$$("#passTabs .pt")).length === 2, `${await showing()} ${JSON.stringify(await last())}`);
+    const first = () => page.evaluate(() => { const y = document.querySelector(".sp-body").getBoundingClientRect().top; return Number([...document.querySelectorAll(".sp-words [data-number]")].find((m) => m.getBoundingClientRect().top >= y - 4).dataset.number); });
+    check(`${label}: at the verse asked for`, (await first()) === 7, String(await first()));
+    await read(12);
+    check(`${label}: each side scrolls by itself`, (await first()) === 7 && !(await page.isVisible(".sp-follow")));
+    await page.$eval(".sp-body", (e) => { const m = e.querySelector('[data-number="15"]'); e.scrollTop += m.getBoundingClientRect().top - e.getBoundingClientRect().top; }); await page.waitForTimeout(500);
+    await page.locator("#passTabs .pt-go", { hasText: "Genesis 2" }).click(); await page.waitForTimeout(900);
+    check(`${label}: tapping it at the top trades places, each at its own verse`, (await last()).book === "GEN" && (await showing()) === "Romans 9" && Math.abs((await first()) - 12) <= 1 && Math.abs(await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).place.v) - 15) <= 1, JSON.stringify([await last(), await showing(), await first(), await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).place)]));
+    await shot("passage");
+    await page.locator('#passTabs [data-ptx]').last().click(); await page.waitForTimeout(400); // closes Romans 9 or Genesis 2, whichever is last
+    check(`${label}: closing a passage puts the notes back`, (await showing()) === "Verse by verse" && (await page.$$("#passTabs .pt")).length === 1, await showing());
+    await tap(".sp-x"); await tap("#refButton"); await page.fill("#pickerSearch", "Romans 9"); await page.press("#pickerSearch", "Enter"); await page.waitForTimeout(700); await tap('[data-readmode="split"]'); await page.waitForTimeout(300);
+    check(`${label}: opened again, it's back on Verse by verse`, (await showing()) === "Verse by verse");
     // The same notes fill Verse by verse and Scholars and views in Reference & Resources.
     await tap("#topPrev"); await page.waitForTimeout(900); await tap(".sp-x"); await page.waitForTimeout(200);
     await tap('[data-tab="verses"]'); await page.waitForTimeout(200);
     check(`${label}: Verse by verse covers the whole chapter`, (await page.$$("#studyNotes .verse-note")).length === 25 && /Spurgeon/.test(await page.textContent("#refPanel")));
     await tap(".ref-all"); await tap('[data-tab="views"]'); await page.waitForTimeout(200);
     check(`${label}: Scholars and views starts with what they share`, (await page.$$("#refPanel .sp-sides")).length === 3 && /What they share/.test(await page.textContent("#refPanel .sp-sides h4")));
-    check(`${label}: Melissa's line sits at the top, alone, then Christian views`, (await page.textContent("#refPanel .views-part")) === "Christian views" && (await page.textContent("#refPanel .notes-about")) === "These are different perspectives and interpretations of this passage." && !(await page.$("#refPanel .views-count")));
+    check(`${label}: the top line sits at the top, alone, then Christian views`, (await page.textContent("#refPanel .views-part")) === "Christian views" && (await page.textContent("#refPanel .notes-about")) === "These are different perspectives and interpretations of this passage." && !(await page.$("#refPanel .views-count")));
     check(`${label}: other websites open only on a tap, in their own tab`, await page.$$eval("#refPanel a", (l) => l.length > 0 && l.every((x) => x.target === "_blank")));
     await tap('.tabbar [data-view="path"]'); await page.waitForTimeout(300);
     check(`${label}: it never shows on other pages`, !(await page.isVisible("#splitPane")));

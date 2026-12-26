@@ -11,7 +11,7 @@ try {
   const V = ["In the beginning God created the heavens and the earth.", "And the earth was a formless and desolate emptiness, and darkness was over the surface of the deep.", "Then God said, “Let there be light”; and there was light."];
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: V.map((t, i) => `<p><span data-number="${i + 1}" class="v">${i + 1}</span>${t}</p>`).join(""), copyright: "c" } } }));
-  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, wordTipSeen: true, name: "Mel", buddyName: "Pip", last: { book: "GEN", chapter: 1 } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, wordTipSeen: true, name: "Mary", buddyName: "Pip", last: { book: "GEN", chapter: 1 } })); });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(800);

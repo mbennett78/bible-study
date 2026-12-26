@@ -21,11 +21,11 @@ try {
   // Brand new: setup opens.
   let { ctx, page, errors } = await open(null);
   check("the very first open starts setup", await page.$eval("#setup", (d) => d.open));
-  await page.fill("#setupName", "Mel"); await page.waitForTimeout(100);
+  await page.fill("#setupName", "Mary"); await page.waitForTimeout(100);
   await ctx.close();
 
   // Started setup earlier (name given), then left: Home stays put.
-  ({ ctx, page, errors } = await open({ name: "Mel", apiBibleKey: "k", nasbBibleId: "x", setup: { done: false, skipped: false, look: true } }));
+  ({ ctx, page, errors } = await open({ name: "Mary", apiBibleKey: "k", nasbBibleId: "x", setup: { done: false, skipped: false, look: true } }));
   await page.waitForTimeout(1500);
   check("coming back mid-setup doesn't jump into setup", !(await page.$eval("#setup", (d) => d.open)));
   check("Home stays", Boolean(await page.$("#homeView #homeBooks")));
@@ -39,7 +39,7 @@ try {
   await ctx.close();
 
   // Continue: straight back to reading, and the card doesn't come back.
-  ({ ctx, page, errors } = await open({ name: "Mel", apiBibleKey: "k", nasbBibleId: "x", last: { book: "PSA", chapter: 23 }, setup: { done: false, skipped: false } }));
+  ({ ctx, page, errors } = await open({ name: "Mary", apiBibleKey: "k", nasbBibleId: "x", last: { book: "PSA", chapter: 23 }, setup: { done: false, skipped: false } }));
   await page.click("#homeSetupLater"); await page.waitForTimeout(400);
   check("Continue goes back to where they left off", (await page.textContent("#refLabel")) === "Psalms 23" || /Psalm/.test(await page.textContent("#refLabel")), await page.textContent("#refLabel"));
   await page.reload(); await page.waitForTimeout(900);
@@ -47,7 +47,7 @@ try {
   await ctx.close();
 
   // Finished: no card, no setup.
-  ({ ctx, page, errors } = await open({ name: "Mel", apiBibleKey: "k", nasbBibleId: "x", tourSeen: true, setup: { done: true } }));
+  ({ ctx, page, errors } = await open({ name: "Mary", apiBibleKey: "k", nasbBibleId: "x", tourSeen: true, setup: { done: true } }));
   check("finished setup never shows again", !(await page.$eval("#setup", (d) => d.open)) && !(await page.$("#homeSetup")));
   await ctx.close();
 } catch (e) { stopped = e; } finally {

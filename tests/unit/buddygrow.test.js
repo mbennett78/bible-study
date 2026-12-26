@@ -46,7 +46,7 @@ test("he remembers what each person teaches him", () => {
   assert.equal(mem[0].text, "Psalm 23");
   mem = remember(mem, learnFrom("Remember that I love horses"), 3);
   assert.match(learnedLine(mem[0]), /you love horses/);
-  assert.match(memoryLine(mem, "Mel"), /you love horses; your favorite verse is Psalm 23/);
+  assert.match(memoryLine(mem, "Mary"), /you love horses; your favorite verse is Psalm 23/);
   assert.match(memoryLine([]), /haven't taught me/);
   assert.match(recallLine(mem, "", 0), /I remember you told me you love horses/);
   assert.ok(ASK_MEMORY.test("What do you remember about me?") && FORGET_LAST.test("forget that") && FORGET_ALL.test("Forget everything"));

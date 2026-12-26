@@ -10,7 +10,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Text</p>" } } }));
-  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", quest: { coins: 100, sound: false } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", quest: { coins: 100, sound: false } })); });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -96,7 +96,7 @@ try {
   await tap("[data-add]"); await page.fill('[data-name="1"]', "Grandpa"); await page.clock.runFor(100);
   check("family: the players' names can be read (dark on white)", await page.$eval('[data-name="1"]', (i) => { const s = getComputedStyle(i); return s.webkitTextFillColor !== s.backgroundColor && s.color !== s.backgroundColor; }));
   await tap("[data-go]"); await page.clock.runFor(300);
-  check("family: pass the device to the first player", /Pass the device to/.test(await text(".q-pass")) && /Mel/.test(await text(".q-pass h2")));
+  check("family: pass the device to the first player", /Pass the device to/.test(await text(".q-pass")) && /Mary/.test(await text(".q-pass h2")));
   await tap("[data-ready]"); await page.clock.runFor(300);
   check("family: no paid helps, so it stays fair", (await page.$$(".q-pl")).length === 2);
   await spin();

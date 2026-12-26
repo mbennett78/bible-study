@@ -177,6 +177,14 @@ window.addEventListener("scroll", () => {
 document.getElementById("pullTab")?.addEventListener("click", () => { upBy = 0; setBarsAway(false); });
 // Keep page content clear of the bottom menu, whatever its real height on this device.
 const measureBar = () => document.documentElement.style.setProperty("--tabbar-total", railMode() ? "0px" : `${Math.ceil(document.querySelector(".tabbar").getBoundingClientRect().height)}px`);
+// The header's real height, and how far it slides up while reading so only Open passages stays.
+const measureTop = () => {
+  const top = document.querySelector(".topbar"), row = document.getElementById("passBar"), css = document.documentElement.style;
+  if (!top.offsetHeight) return;
+  css.setProperty("--top-h", `${top.offsetHeight}px`);
+  css.setProperty("--top-slide", `${row.offsetHeight ? row.offsetTop : top.offsetHeight}px`);
+};
+if ("ResizeObserver" in window) new ResizeObserver(measureTop).observe(document.querySelector(".topbar"));
 if ("ResizeObserver" in window) new ResizeObserver(measureBar).observe(document.querySelector(".tabbar"));
 railMedia.addEventListener?.("change", () => { measureBar(); pinTabbar(); buddy?.place(); });
 // The bottom buttons stay pinned to the bottom edge of what's on screen. iPad and iPhone
@@ -250,7 +258,7 @@ function placeOpened(book, chapter) {
 function savePlace() {
   clearTimeout(placeTimer);
   if (placeVerse || !readingNow()) return;
-  const top = ($(".topbar")?.offsetHeight || 0) + 8, marks = verseMarkEls();
+  const top = holdLine() - 4, marks = verseMarkEls();
   const m = marks.find((x) => x.getBoundingClientRect().top >= top) || marks.at(-1); // past the last verse, in the notes: the last verse
   const { book, chapter } = store.get("last");
   if (m) { setPlace(book, chapter, markNum(m) || 1); tabVerse(book, chapter, markNum(m) || 1); }
@@ -315,6 +323,7 @@ let loadToken = 0;
 let autoplayNext = false;
 let readArmed = false; // "Read to me" is reading in this visit (never starts by itself when the app opens)
 async function openChapter(book, chapter, { scroll = true } = {}) {
+  splitSwap(book, chapter);
   store.set("last", { book, chapter });
   placeOpened(book, chapter);
   tabFollows(book, chapter);
@@ -505,13 +514,56 @@ function notesFor(book, chapter) {
   })();
 }
 let beforeSplit = "study"; // where ✕ goes back to
+// The split screen opens on Verse by verse. It can show another open passage instead, so two
+// passages can be read together: splitWith is that passage, and splitWords its text.
+let splitWith = null, splitWords = null, splitPick = false;
+const samePlace = (a, b) => Boolean(a && b && a.book === b.book && a.chapter === b.chapter);
+// Going to the passage that's in the split screen trades places with the one being read.
+function splitSwap(book, chapter) {
+  const from = store.get("last");
+  if (samePlace(splitWith, { book, chapter })) splitWith = samePlace(from, splitWith) ? null : { book: from.book, chapter: from.chapter };
+}
+function splitPassage() {
+  const { book, chapter } = splitWith, version = store.get("version"), key = `${version}.${book}.${chapter}`;
+  if (splitWords?.key !== key) {
+    const mine = splitWords = { key, html: "" };
+    getChapter(version, book, chapter).then((r) => { mine.html = sanitize(r.html); if (!r.offline) reportFums(r.fums); }, (e) => { mine.html = `<p class="muted">${esc(e.message || "This passage couldn't load.")}</p>`; mine.failed = true; })
+      .then(() => { if (splitWords === mine) { split.render(); if (mine.failed) splitWords = null; } });
+  }
+  const t = passTabs();
+  return { key, words: splitWords.html, at: t.list[tabFor(t, book, chapter)]?.v || 1, value: `${book}.${chapter}` };
+}
+function splitChoices() {
+  const t = passTabs(), last = store.get("last");
+  return [["", "Verse by verse"], ...t.list.filter((x) => !samePlace(x, last)).map((x) => [`${x.book}.${x.chapter}`, refName(x)]), ["+", "Another passage…"]];
+}
+function splitChoose(v) {
+  if (v === "+") {
+    split.render(); // the list keeps saying what's showing until a passage is picked
+    openPicker();
+    splitPick = true;
+    $("#pickerTitle").textContent = "Read another passage beside this one";
+    $("#pickerTitle").dataset.jump = "1";
+    return;
+  }
+  splitWith = v ? keyRef(v) : null;
+  split.render();
+}
 const split = createSplit({
   reader: () => $("#reader"),
   top: () => $(".topbar").getBoundingClientRect().bottom,
   left: () => (railMode() ? $(".tabbar").getBoundingClientRect().right : 0),
   size: (v) => { if (v) store.set("splitSize", v); return store.get("splitSize"); },
   onClose: () => pickReadMode(beforeSplit),
+  choose: splitChoose,
+  onPlace: (v) => { // the other passage keeps its place too
+    const t = passTabs(), x = splitWith && t.list[tabFor(t, splitWith.book, splitWith.chapter)];
+    if (x && x.v !== v) { x.v = v; store.set("passTabs", t); }
+  },
+  choices: splitChoices,
   content: () => {
+    if (splitWith && (samePlace(splitWith, store.get("last")) || tabFor(passTabs(), splitWith.book, splitWith.chapter) < 0)) splitWith = null; // closed, or it's the one being read
+    if (splitWith) return splitPassage();
     const { book, chapter } = store.get("last"), title = `Notes on ${refName({ book, chapter })}`, full = fullNotes(book, chapter);
     if (full) return { ...full, title };
     return bookNotesReady(book) ? splitContent({ title, chapter, usual: notesFor(book, chapter)?.sections?.find((x) => x.id === "verses")?.items }) : null;
@@ -522,6 +574,7 @@ function pickReadMode(mode) {
   if (mode === was) return;
   if (mode === "split") {
     beforeSplit = was === "plain" ? "plain" : "study";
+    splitWith = null;
     setRefDrawer(false);
     if (!$("#margin").hidden && window.innerWidth < 1000) setMargin(false); // beside the text, it comes back with ✕
   }
@@ -1694,8 +1747,8 @@ let chatBusy = false;
 const HELPER_SAYS = {
   signin: "Please sign in first (Settings, then Account) so I can answer you here.",
   setup: "The built-in helper isn't turned on yet. Whoever set up the app can switch it on.",
-  monthly: "The family has used all of this month's questions, so I'm resting until the 1st. These questions are a gift provided by the app developer. For more, please contact the app developer.",
-  credits: "The family's question credits are used up for now. These questions are a gift provided by the app developer. For more, please contact the app developer.",
+  monthly: "The family has used all of this month's questions, so I'm resting until the 1st. These questions are a gift for the family.",
+  credits: "The family's question credits are used up for now. These questions are a gift for the family.",
   offline: "I couldn't connect. Check your internet and try again.",
   refused: "I'm not able to help with that one. Try asking another way, or talk it over with someone you trust.",
   busy: "I'm a little busy right now. Please try again in a minute.",
@@ -1726,7 +1779,7 @@ async function askBuiltIn(q) {
   chatTurns.pop();
   const why = r?.error || "busy";
   chatBubble("them", why === "shared"
-    ? `You've had your ${r.per_person || 100} questions this month and some extras. What's left is saved so everyone else in the family gets their ${r.per_person || 100} too. Your questions come back on the 1st. These questions are provided by the app developer; for more, please contact the app developer.`
+    ? `You've had your ${r.per_person || 100} questions this month and some extras. What's left is saved so everyone else in the family gets their ${r.per_person || 100} too. Your questions come back on the 1st.`
     : HELPER_SAYS[why] || HELPER_SAYS.busy);
 }
 // Once a session, when the family has used 70% of the month's helper budget.
@@ -1735,7 +1788,7 @@ function helperWarning(s) {
   if (helperWarned || !s || !s.warn) return;
   helperWarned = true;
   const each = s.per_person || 100;
-  chatBubble("them", `Heads up: the family has used most of this month's Bible helper questions. Everyone is still guaranteed ${each} a month${typeof s.mine === "number" ? ` (you've asked ${s.mine})` : ""}. Extra questions past that are first come, first served, and everything resets on the 1st. These questions are provided by the app developer; for more, please contact the app developer.`, "notice");
+  chatBubble("them", `Heads up: the family has used most of this month's Bible helper questions. Everyone is still guaranteed ${each} a month${typeof s.mine === "number" ? ` (you've asked ${s.mine})` : ""}. Extra questions past that are first come, first served, and everything resets on the 1st.`, "notice");
 }
 let helperChecked = false;
 async function checkHelperStanding() {
@@ -1989,7 +2042,7 @@ document.addEventListener("input", (e) => {
 // It's the same chat as under each chapter (moved into the sheet while it's open).
 const chatSheet = document.createElement("dialog");
 chatSheet.className = "chat-sheet"; chatSheet.id = "chatSheet"; chatSheet.setAttribute("aria-label", "Ask my Bible helper");
-chatSheet.innerHTML = `<div class="chat-sheet-head"><span class="buddy buddy-inline" aria-hidden="true"></span><h2>Ask ${esc(buddyName())} anything!<small>Meaning, history, culture, people, places, words in Hebrew and Greek, or how to live it out. A gift for the family from the app's developer.</small></h2><button type="button" class="close-x" id="chatSheetClose" aria-label="Close">✕</button></div>`;
+chatSheet.innerHTML = `<div class="chat-sheet-head"><span class="buddy buddy-inline" aria-hidden="true"></span><h2>Ask ${esc(buddyName())} anything!<small>Meaning, history, culture, people, places, words in Hebrew and Greek, or how to live it out. A gift for the family.</small></h2><button type="button" class="close-x" id="chatSheetClose" aria-label="Close">✕</button></div>`;
 document.body.append(chatSheet);
 chatSheet.querySelector(".buddy-inline").innerHTML = BUDDY_SVG;
 $("#chatSheetClose").addEventListener("click", () => chatSheet.close());
@@ -3944,7 +3997,7 @@ function setupState() {
   return store.get("name").trim() || su.look || su.password ? "started" : "new";
 }
 function setupSet(patch) { store.set("setup", { ...(store.get("setup") || {}), ...patch }); }
-// The Bible key, step by step, with a small picture for each step (B-95). The pictures are
+// The Bible key, step by step, with a small picture for each step. The pictures are
 // simple drawings of what to look for, not pictures of API.Bible's own pages.
 const KEY_PICS = {
   open: `<svg viewBox="32 0 80 80" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="7" class="kg-phone"/><rect x="44" y="14" width="32" height="8" rx="4" class="kg-bar"/><text x="60" y="20.5" class="kg-t">api.bible</text><rect x="46" y="48" width="28" height="11" rx="5" class="kg-btn"/><text x="60" y="56" class="kg-t kg-on">Sign up</text></svg>`,
@@ -4108,8 +4161,8 @@ const FEATURES = [
   { id: "visits", label: "My visits to a chapter", hint: "How often and when you've opened each chapter, under the chapter title" },
 ];
 // [value, name, short description, swatch colors]. The saved values ("classic", "masculine"...) are
-// kept so nobody's choice changes; only the names do. Names say the kind first (Melissa, Dec 25,
-// 2026): Animated for moving scenes, Portrait for still pictures, Classic for in between.
+// kept so nobody's choice changes; only the names do. Names say the kind first:
+// Animated for moving scenes, Portrait for still pictures, Classic for in between.
 const LOOKS = [
   ["classic", "Animated: Crosses", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#403e3b", "#ffffff", "#616b57"]],
   ["classic2", "Animated: Fish Basket", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
@@ -4128,7 +4181,7 @@ const LOOKS = [
   ["masculine", "Animated: Fishing Boat", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
   ["animated", "Animated: For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
-// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): by kind, A to Z, then the
+// The order people see everywhere they choose a look: by kind, A to Z, then the
 // seasonal ones together at the end, in the order they come in the year (Seasonal changes, which
 // runs all year, first). Crosses, first in LOOKS, is the fallback.
 const SEASONAL = ["seasons", "easter", "fall", "nativity", "christmas"];
@@ -4640,7 +4693,7 @@ function renderBookIntro(book, chapter) {
 
 /* ---------- Several passages open at once ---------- */
 // Picking a passage from any menu, "Jump to another passage", cross-references and Find a verse
-// all open it beside your place instead of replacing it. Small tabs above the text step back and forth, and each one
+// all open it beside your place instead of replacing it. Small tabs in a row under the header, always in view, step back and forth, and each one
 // remembers the verse you were on. Up to 6 at a time; the ✕ on a tab closes it.
 const MAX_TABS = 6;
 function passTabs() {
@@ -4740,15 +4793,23 @@ function closePassageTab(i) {
   }
   store.set("passTabs", t);
   renderPassTabs();
+  split.render();
 }
 function renderPassTabs() {
   const el = $("#passTabs");
   if (!el) return;
   const t = passTabs();
-  el.innerHTML = `<p class="pt-label">Open passages <span class="muted">${t.list.length >= MAX_TABS ? "· all 6 are full, so a new one replaces the oldest" : t.list.length > 1 ? "· tap one to go back to it" : "· keep up to 6 open"}</span></p><div class="pt-row">${t.list.map((x, i) => `<span class="pt${i === t.at ? " is-on" : ""}"><button type="button" class="pt-go" data-pt="${i}"${i === t.at ? ` aria-current="page"` : ""}>📖 ${esc(refName(x))}${i !== t.at && x.v > 1 ? `:${x.v}` : ""}</button>${t.list.length > 1 ? `<button type="button" class="pt-x" data-ptx="${i}" aria-label="Close ${esc(refName(x))}">✕</button>` : ""}</span>`).join("")}</div>`;
+  el.innerHTML = `${t.list.map((x, i) => `<span class="pt${i === t.at ? " is-on" : ""}"><button type="button" class="pt-go" data-pt="${i}"${i === t.at ? ` aria-current="page"` : ""}>${esc(refName(x))}${i !== t.at && x.v > 1 ? `:${x.v}` : ""}</button>${t.list.length > 1 ? `<button type="button" class="pt-x" data-ptx="${i}" aria-label="Close ${esc(refName(x))}">✕</button>` : ""}</span>`).join("")}`;
   el.querySelectorAll("[data-pt]").forEach((b) => b.addEventListener("click", () => switchPassageTab(Number(b.dataset.pt))));
   el.querySelectorAll("[data-ptx]").forEach((b) => b.addEventListener("click", () => closePassageTab(Number(b.dataset.ptx))));
+  showOpenTab();
 }
+// The row slides sideways when it's full: keep the one being read in view.
+function showOpenTab() {
+  const el = $("#passTabs"), on = el.querySelector(".is-on");
+  if (on && el.clientWidth) el.scrollLeft = on.offsetLeft - Math.max(0, (el.clientWidth - on.offsetWidth) / 2);
+}
+if ("ResizeObserver" in window) new ResizeObserver(showOpenTab).observe($("#passTabs"));
 $("#jumpBtn")?.addEventListener("click", () => {
   pickNewTab = true;
   openPicker();
@@ -5591,7 +5652,7 @@ $("#pickerSearch").addEventListener("keydown", (e) => {
 });
 // Straight to a chapter (and verse, like "Romans 8:28"), from any screen: quick for following a sermon.
 async function jumpTo(r) {
-  if (pickNewTab) return pickerGo(r.book, r.chapter || 1, r.verse);
+  if (pickNewTab || splitPick) return pickerGo(r.book, r.chapter || 1, r.verse);
   picker.close();
   return goPassage(r.book, r.chapter || 1, r.verse);
 }
@@ -5599,12 +5660,22 @@ async function jumpTo(r) {
 // new tab even for the very next chapter.
 let pickNewTab = false;
 function pickerGo(book, chapter, verse = 0) {
-  const newTab = pickNewTab;
-  pickNewTab = false;
+  const newTab = pickNewTab, beside = splitPick;
+  pickNewTab = splitPick = false;
   picker.close();
+  if (beside) {
+    if (samePlace(store.get("last"), { book, chapter })) return undefined;
+    const now = store.get("last");
+    addTab(book, chapter, verse);
+    const t = passTabs();
+    store.set("passTabs", { ...t, at: Math.max(0, tabFor(t, now.book, now.chapter)) }); // still reading the same one
+    renderPassTabs();
+    splitChoose(`${book}.${chapter}`);
+    return undefined;
+  }
   return (newTab ? openPassageTab : goPassage)(book, chapter, verse);
 }
-picker.addEventListener("close", () => { pickNewTab = false; $("#pickerTitle").dataset.jump = ""; });
+picker.addEventListener("close", () => { pickNewTab = splitPick = false; $("#pickerTitle").dataset.jump = ""; });
 $("#topPrev").addEventListener("click", () => { const { book, chapter } = store.get("last"); const p = neighbors(book, chapter).prev; if (p) openChapter(p.book, p.chapter); });
 $("#topNext").addEventListener("click", () => { const { book, chapter } = store.get("last"); const n = neighbors(book, chapter).next; if (n) openChapter(n.book, n.chapter); });
 
@@ -5709,7 +5780,7 @@ function showBackupStatus() {
   const el = $("#backupStatus");
   if (el) el.textContent = lastBackup ? `Last backup ${new Date(lastBackup).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}.` : "";
 }
-// Everyone stays signed in until they tap Sign out (Melissa, Dec 25, 2026). There used to be a
+// Everyone stays signed in until they tap Sign out. There used to be a
 // "Keep me signed in" switch; its old setting is cleared so nobody is asked every time.
 try { localStorage.removeItem("bible-study:sign-out-on-close"); } catch { /* storage blocked */ }
 const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -6124,7 +6195,7 @@ function setupAccountButton() {
 }
 
 /* ---------- Invite: set up the app for a brother or sister ---------- */
-// API.Bible's terms don't allow sharing a key, so an invite never carries one (B-95). It sets
+// API.Bible's terms don't allow sharing a key, so an invite never carries one. It sets
 // up their name and look, and the app walks them through getting their own free key. Older
 // links that did carry a key (version 1) still open.
 const b64url = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -6215,7 +6286,7 @@ function wireShareKey() {
   });
 }
 
-/* ---------- An ✕ on every popup (B-80) ---------- */
+/* ---------- An ✕ on every popup ---------- */
 // Any popup without its own close button gets one in the corner. It works like the Escape key,
 // so each popup tidies up (or, for setup, skips for now) exactly as it does today.
 const HAS_X = '.close-x, .ws-close, .q-x, .g-x, .dlg-x, [aria-label="Close"], [data-close], [data-x="cancel"]';
@@ -6525,7 +6596,7 @@ function revealSetting(el) {
 }
 const HELP = {
   home: ["Home", ["Read the Bible opens the book tiles: tap a book, then a chapter.", "The verse of the day is new each day. Tap \"Choose what shows\" to add a psalm and proverb, a question or a prayer.", "Tap Read in the menu to go back to where you left off.", "Bible study in the menu has the four studies. Journal, Notes and Games are there too.", "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu."]],
-  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "Open passages, above the text, saves your spot whenever you go to another passage. Tap a name to go back to the same verse.", "Two tabs on the right edge pull out: Reference & Resources, and My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab again to put it away and have more room to read.", "Reference & Resources starts with Background and history, the maps, and Setting the stage. Under them are Verse by verse, Scholars and views, Cross-references, Key words, Strong's, your notes, Find a verse, Sources and Print. ‹ All resources, at the top, always takes you back to the list."]],
+  read: ["Reading", ["Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.", "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.", "Tap any word for its meaning and the Hebrew or Greek.", "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.", "The row under the header stays in view while you read: Jump, and your open passages. Your spot is saved whenever you go to another passage. Tap a name to go back to the same verse.", "Split screen opens on Verse by verse. Tap that name to read another open passage there instead, so you see both at once.", "Two tabs on the right edge pull out: Reference & Resources, and My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab again to put it away and have more room to read.", "Reference & Resources starts with Background and history, the maps, and Setting the stage. Under them are Verse by verse, Scholars and views, Cross-references, Key words, Strong's, your notes, Find a verse, Sources and Print. ‹ All resources, at the top, always takes you back to the list."]],
   books: ["My reading", ["Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.", "Books shows how much of each book you've read.", "History shows chapters you've visited. Favorites are chapters you starred.", "Journal holds your daily journal and every chapter journal, with prayers and thanks."]],
   path: ["Bible study", ["Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.", "Your current study, section by section. Tap a chapter to read it.", "Switch studies at the top any time. Each one keeps its own place."]],
   settings: ["Settings", ["Settings is sorted into color buttons. Tap one to open it.", "Appearance: change the look, make the words or buttons bigger, and pick a light or dark screen.", "Reading and listening: read aloud, tap-a-word, and the Bible keys.", "You and your account: your Bible version, password and journal passcode.", "Study buddy: rename him, hide him, and choose how he answers.", "Help and guide: the user guide, which can be printed, and the tour."]],
@@ -6623,7 +6694,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController) return; // first install: nothing to refresh
     updateReady = true;
-    // No banner: updates arrive quietly (Melissa: don't overwhelm anyone with notes).
+    // No banner: updates arrive quietly, so nobody is overwhelmed with notes.
   });
 }
 

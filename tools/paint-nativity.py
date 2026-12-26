@@ -1,4 +1,4 @@
-"""Cuts Melissa's Nativity artwork (Dec 25, 2026) into the layers the app uses.
+"""Cuts the Nativity artwork into the layers the app uses.
 
 The artwork itself is never redrawn. A phone is tall and the artwork is very wide, so the pieces
 are only moved closer together: the empty desert between the caravan and the inn is folded away,

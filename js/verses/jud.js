@@ -1,0 +1,29 @@
+// Jude: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 4], head: "Stand up for the faith",
+      text: "Jude is a brother of James. He wanted to write about being saved, but some people were using God's kindness as an excuse to do wrong, so he wrote about that.",
+      old: [
+        ["johnson", "\"Those invited who have accepted are styled the called.\""],
+      ],
+    },
+    { v: [5, 16], head: "Clouds without rain",
+      text: "Jude tells old stories of people who turned away from God. He says that the false teachers are like clouds that never give any rain.",
+      old: [],
+    },
+    { v: [17, 23], head: "Keep yourselves in God's love",
+      text: "Pray, wait for Jesus, and be kind to people who have doubts.",
+      old: [
+        ["gill", "\"it becomes the saints to build up one another\""],
+        ["gill", "\"compassion is to be shown\""],
+      ],
+    },
+    { v: [24, 25], head: "He can keep you from falling",
+      text: "Jude ends with praise. God is strong enough to hold us up and to bring us home with joy.",
+      old: [
+        ["spurgeon", "\"our heavenly Father holds us by the arms or we should soon be down\""],
+        ["moody", "He asked people who worry, \"Perhaps he won't hold out,\" if they also \"cannot rejoice at the birth of a babe\""],
+      ],
+    },
+  ],
+};

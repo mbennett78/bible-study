@@ -14,7 +14,7 @@ try {
     const ctx = await browser.newContext({ ...devices[dev] });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: Array.from({ length: 60 }, (_, i) => `<p><span data-number="${i + 1}" class="v">${i + 1}</span>Verse words ${i + 1}.</p>`).join(""), copyright: "c" } } }));
-    await ctx.addInitScript(() => { localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Pip", last: { book: "JOS", chapter: 1 } })); });
+    await ctx.addInitScript(() => { localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", buddyName: "Pip", last: { book: "JOS", chapter: 1 } })); });
     const page = await ctx.newPage();
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(site.url); await page.waitForTimeout(900);
@@ -85,7 +85,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width, height: 800 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Words.</p>" } } }));
-    await ctx.addInitScript(([uiScale, book, chapter]) => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", uiScale, last: { book, chapter } })), [uiScale, book, chapter]);
+    await ctx.addInitScript(([uiScale, book, chapter]) => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", uiScale, last: { book, chapter } })), [uiScale, book, chapter]);
     const page = await ctx.newPage();
     await page.goto(site.url); await page.waitForTimeout(700);
     await page.evaluate(() => { document.querySelector("#acctBtn").hidden = false; const v = document.querySelector(".version-switch"); v.hidden = false; v.innerHTML = "<select><option>NASB</option><option>New American Standard Bible 1995</option></select>"; });
@@ -93,7 +93,7 @@ try {
       await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view); await page.waitForTimeout(300);
       const m = await page.evaluate(() => { const box = (s) => document.querySelector(s).getBoundingClientRect(), b = box("#refButton"), l = document.querySelector("#refLabel"); return { w: Math.round(b.width), h: Math.round(b.height), cut: l.scrollWidth - l.clientWidth, bar: Math.round(box(".topbar").height), menu: Math.round(box("#menuBtn").right), wide: document.documentElement.scrollWidth - innerWidth, hit: Boolean(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest("#refButton")) }; });
       if (width < 700) check(`${width}px, text ${uiScale}%, ${view}: the book button is big, and its whole name shows`, m.h >= 44 && m.w >= width * .55 && m.cut <= 0 && m.hit && m.menu <= width && m.wide <= 0, JSON.stringify(m));
-      else check(`iPad, ${view}: the top bar stays on one line`, m.bar < 70 && m.hit, JSON.stringify(m));
+      else check(`iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages under it" : ""}, and the book name shows whole`, m.bar < (view === "read" ? 122 : 70) && m.hit && m.cut <= 0 && m.menu <= width, JSON.stringify(m));
     }
     await page.click("#refButton"); await page.waitForTimeout(300);
     check(`${width}px: it opens the book list, with Close in the corner`, await page.evaluate(() => { const p = document.querySelector("#picker"), c = document.querySelector("#pickerClose").getBoundingClientRect(); return p.open && p.getBoundingClientRect().right - c.right < 40; }));

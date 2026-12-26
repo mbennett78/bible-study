@@ -1,10 +1,10 @@
-"""Two original oil-painting-style banners for Grandma's looks, in a warm, glowing, luminous mood.
+"""Two original oil-painting-style banners for the Chapel and Lighthouse looks, in a warm, glowing, luminous mood.
 "Chapel": a steepled chapel with glowing windows beside a calm river at sunrise, a garden path
 with a rail fence, and soft blue hills. "Lighthouse": a lighthouse with its lantern aglow and a
 keeper's cottage on a green point, a white fence and stone path, and surf breaking on the rocks.
 Everything is drawn here, then painted over with thousands of brush strokes; nothing is copied
 from any painting.
-Run: python3 tools/paint-grandma-looks.py chapel|lighthouse out.jpg"""
+Run: python3 tools/paint-chapel-lighthouse.py chapel|lighthouse out.jpg"""
 import sys, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
