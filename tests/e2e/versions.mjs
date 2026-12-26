@@ -112,7 +112,7 @@ try {
       if (/\/bibles$/.test(u.pathname)) return r.fulfill({ json: { data: plan.map(([abbreviation, name, id]) => ({ id, abbreviation, name })) } });
       r.fulfill({ json: { data: { content: verses(30, u.pathname.split("/")[3]), copyright: "c" } } });
     });
-    await c2.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "n95", nasbLabel: "NASB", setup: { done: true }, tourSeen: true, name: "Mel", last: { book: "JHN", chapter: 3 } })); });
+    await c2.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "n95", nasbLabel: "NASB", setup: { done: true }, tourSeen: true, name: "Mary", last: { book: "JHN", chapter: 3 } })); });
     const p2 = await c2.newPage();
     const errs = []; p2.on("pageerror", (e) => errs.push(e.message));
     await p2.goto(site.url); await p2.waitForTimeout(900);

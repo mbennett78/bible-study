@@ -82,7 +82,7 @@ export const GUIDE = [
   ] },
 ];
 
-// The quick guide (B-99): the few things the family needs, for those who sign in with the family
+// The quick guide: the few things the family needs, for those who sign in with the family
 // account (no keys, no setup). Short, plain and in the order people meet things.
 export const QUICK_GUIDE = [
   { icon: "🔑", title: "Getting in", tips: [

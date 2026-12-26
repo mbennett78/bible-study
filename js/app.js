@@ -1694,8 +1694,8 @@ let chatBusy = false;
 const HELPER_SAYS = {
   signin: "Please sign in first (Settings, then Account) so I can answer you here.",
   setup: "The built-in helper isn't turned on yet. Whoever set up the app can switch it on.",
-  monthly: "The family has used all of this month's questions, so I'm resting until the 1st. These questions are a gift provided by the app developer. For more, please contact the app developer.",
-  credits: "The family's question credits are used up for now. These questions are a gift provided by the app developer. For more, please contact the app developer.",
+  monthly: "The family has used all of this month's questions, so I'm resting until the 1st. These questions are a gift for the family.",
+  credits: "The family's question credits are used up for now. These questions are a gift for the family.",
   offline: "I couldn't connect. Check your internet and try again.",
   refused: "I'm not able to help with that one. Try asking another way, or talk it over with someone you trust.",
   busy: "I'm a little busy right now. Please try again in a minute.",
@@ -1726,7 +1726,7 @@ async function askBuiltIn(q) {
   chatTurns.pop();
   const why = r?.error || "busy";
   chatBubble("them", why === "shared"
-    ? `You've had your ${r.per_person || 100} questions this month and some extras. What's left is saved so everyone else in the family gets their ${r.per_person || 100} too. Your questions come back on the 1st. These questions are provided by the app developer; for more, please contact the app developer.`
+    ? `You've had your ${r.per_person || 100} questions this month and some extras. What's left is saved so everyone else in the family gets their ${r.per_person || 100} too. Your questions come back on the 1st.`
     : HELPER_SAYS[why] || HELPER_SAYS.busy);
 }
 // Once a session, when the family has used 70% of the month's helper budget.
@@ -1735,7 +1735,7 @@ function helperWarning(s) {
   if (helperWarned || !s || !s.warn) return;
   helperWarned = true;
   const each = s.per_person || 100;
-  chatBubble("them", `Heads up: the family has used most of this month's Bible helper questions. Everyone is still guaranteed ${each} a month${typeof s.mine === "number" ? ` (you've asked ${s.mine})` : ""}. Extra questions past that are first come, first served, and everything resets on the 1st. These questions are provided by the app developer; for more, please contact the app developer.`, "notice");
+  chatBubble("them", `Heads up: the family has used most of this month's Bible helper questions. Everyone is still guaranteed ${each} a month${typeof s.mine === "number" ? ` (you've asked ${s.mine})` : ""}. Extra questions past that are first come, first served, and everything resets on the 1st.`, "notice");
 }
 let helperChecked = false;
 async function checkHelperStanding() {
@@ -1989,7 +1989,7 @@ document.addEventListener("input", (e) => {
 // It's the same chat as under each chapter (moved into the sheet while it's open).
 const chatSheet = document.createElement("dialog");
 chatSheet.className = "chat-sheet"; chatSheet.id = "chatSheet"; chatSheet.setAttribute("aria-label", "Ask my Bible helper");
-chatSheet.innerHTML = `<div class="chat-sheet-head"><span class="buddy buddy-inline" aria-hidden="true"></span><h2>Ask ${esc(buddyName())} anything!<small>Meaning, history, culture, people, places, words in Hebrew and Greek, or how to live it out. A gift for the family from the app's developer.</small></h2><button type="button" class="close-x" id="chatSheetClose" aria-label="Close">✕</button></div>`;
+chatSheet.innerHTML = `<div class="chat-sheet-head"><span class="buddy buddy-inline" aria-hidden="true"></span><h2>Ask ${esc(buddyName())} anything!<small>Meaning, history, culture, people, places, words in Hebrew and Greek, or how to live it out. A gift for the family.</small></h2><button type="button" class="close-x" id="chatSheetClose" aria-label="Close">✕</button></div>`;
 document.body.append(chatSheet);
 chatSheet.querySelector(".buddy-inline").innerHTML = BUDDY_SVG;
 $("#chatSheetClose").addEventListener("click", () => chatSheet.close());
@@ -3944,7 +3944,7 @@ function setupState() {
   return store.get("name").trim() || su.look || su.password ? "started" : "new";
 }
 function setupSet(patch) { store.set("setup", { ...(store.get("setup") || {}), ...patch }); }
-// The Bible key, step by step, with a small picture for each step (B-95). The pictures are
+// The Bible key, step by step, with a small picture for each step. The pictures are
 // simple drawings of what to look for, not pictures of API.Bible's own pages.
 const KEY_PICS = {
   open: `<svg viewBox="32 0 80 80" aria-hidden="true"><rect x="38" y="4" width="44" height="72" rx="7" class="kg-phone"/><rect x="44" y="14" width="32" height="8" rx="4" class="kg-bar"/><text x="60" y="20.5" class="kg-t">api.bible</text><rect x="46" y="48" width="28" height="11" rx="5" class="kg-btn"/><text x="60" y="56" class="kg-t kg-on">Sign up</text></svg>`,
@@ -4108,8 +4108,8 @@ const FEATURES = [
   { id: "visits", label: "My visits to a chapter", hint: "How often and when you've opened each chapter, under the chapter title" },
 ];
 // [value, name, short description, swatch colors]. The saved values ("classic", "masculine"...) are
-// kept so nobody's choice changes; only the names do. Names say the kind first (Melissa, Dec 25,
-// 2026): Animated for moving scenes, Portrait for still pictures, Classic for in between.
+// kept so nobody's choice changes; only the names do. Names say the kind first:
+// Animated for moving scenes, Portrait for still pictures, Classic for in between.
 const LOOKS = [
   ["classic", "Animated: Crosses", "Soft sage, gray and white, with olive branches, three crosses on a hill, soft sun and clouds. Clouds drift and birds glide in Lively pictures.", ["#403e3b", "#ffffff", "#616b57"]],
   ["classic2", "Animated: Fish Basket", "Navy, blues and warm browns: olive branches and the five loaves and two fish, softly glowing (John 6). Clouds drift in Lively pictures.", ["#1f2b42", "#dfe7f1", "#7a5a40"]],
@@ -4128,7 +4128,7 @@ const LOOKS = [
   ["masculine", "Animated: Fishing Boat", "Warm browns, with boats and fish that move.", ["#3b2b20", "#efe3d0", "#b8875a"]],
   ["animated", "Animated: For kids", "Bright colors, a friendly lamb, and pictures that change with the Bible story.", ["#3f6f7a", "#e9f4f6", "#e07a5f"]],
 ];
-// The order people see everywhere they choose a look (Melissa, Dec 25, 2026): by kind, A to Z, then the
+// The order people see everywhere they choose a look: by kind, A to Z, then the
 // seasonal ones together at the end, in the order they come in the year (Seasonal changes, which
 // runs all year, first). Crosses, first in LOOKS, is the fallback.
 const SEASONAL = ["seasons", "easter", "fall", "nativity", "christmas"];
@@ -5709,7 +5709,7 @@ function showBackupStatus() {
   const el = $("#backupStatus");
   if (el) el.textContent = lastBackup ? `Last backup ${new Date(lastBackup).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}.` : "";
 }
-// Everyone stays signed in until they tap Sign out (Melissa, Dec 25, 2026). There used to be a
+// Everyone stays signed in until they tap Sign out. There used to be a
 // "Keep me signed in" switch; its old setting is cleared so nobody is asked every time.
 try { localStorage.removeItem("bible-study:sign-out-on-close"); } catch { /* storage blocked */ }
 const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -6124,7 +6124,7 @@ function setupAccountButton() {
 }
 
 /* ---------- Invite: set up the app for a brother or sister ---------- */
-// API.Bible's terms don't allow sharing a key, so an invite never carries one (B-95). It sets
+// API.Bible's terms don't allow sharing a key, so an invite never carries one. It sets
 // up their name and look, and the app walks them through getting their own free key. Older
 // links that did carry a key (version 1) still open.
 const b64url = (str) => btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -6215,7 +6215,7 @@ function wireShareKey() {
   });
 }
 
-/* ---------- An ✕ on every popup (B-80) ---------- */
+/* ---------- An ✕ on every popup ---------- */
 // Any popup without its own close button gets one in the corner. It works like the Escape key,
 // so each popup tidies up (or, for setup, skips for now) exactly as it does today.
 const HAS_X = '.close-x, .ws-close, .q-x, .g-x, .dlg-x, [aria-label="Close"], [data-close], [data-x="cancel"]';
@@ -6623,7 +6623,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController) return; // first install: nothing to refresh
     updateReady = true;
-    // No banner: updates arrive quietly (Melissa: don't overwhelm anyone with notes).
+    // No banner: updates arrive quietly, so nobody is overwhelmed with notes.
   });
 }
 

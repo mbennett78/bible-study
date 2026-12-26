@@ -9,7 +9,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: '<p><span data-number="1" class="v">1</span>For God so loved the world, that He gave His only begotten Son, that whoever believes in Him shall not perish, but have eternal life.</p>', copyright: "c" } } }));
-  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", newsOff: true, show: { buddy: false }, last: { book: "JHN", chapter: 3 } })); });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", newsOff: true, show: { buddy: false }, last: { book: "JHN", chapter: 3 } })); });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(site.url); await page.waitForTimeout(800);

@@ -5,7 +5,7 @@ import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harn
 
 const site = await serve();
 const browser = await chromium.launch();
-const people = [{ id: "mel", email: "mel@example.com", password: "olive-tree-7", app: { role: "organizer" }, meta: { own_password: true } }];
+const people = [{ id: "mary", email: "mary@example.com", password: "olive-tree-7", app: { role: "organizer" }, meta: { own_password: true } }];
 const family = { code: "LAMP4827DOVE", ready: true };
 const fake = fakeSupabase(people, family);
 const visible = (page, sel) => page.$eval(sel, (el) => el.getClientRects().length > 0).catch(() => false);
@@ -33,7 +33,7 @@ try {
     check("a wrong code gives a plain message", /code isn't right/.test(await text(page, "#gateErr")), await text(page, "#gateErr"));
     await join(page, "LAMP-4827-DOVE", "Ann", "ann@example.com", "abc");
     check("a short password is caught", /at least 6/.test(await text(page, "#gateErr")));
-    await join(page, "LAMP-4827-DOVE", "Mel", "mel@example.com", "grace-2026");
+    await join(page, "LAMP-4827-DOVE", "Mary", "mary@example.com", "grace-2026");
     check("an email that has an account is sent to sign in", /already has an account/.test(await text(page, "#gateErr")));
     check("and that account's password is untouched", people[0].password === "olive-tree-7");
     await join(page, "lamp 4827 dove", "Ann", "Ann@Example.com", "grace-2026");
@@ -70,7 +70,7 @@ try {
   {
     const { ctx, page } = await signInPage(browser, site.url, fake, { seed: { setup: { done: true }, tourSeen: true } });
     await page.goto(site.url); await page.waitForTimeout(800);
-    await page.fill("#gateEmail", "mel@example.com"); await page.fill("#gatePassword", "olive-tree-7"); await page.click("#gateForm button[type=submit]"); await page.waitForTimeout(1200);
+    await page.fill("#gateEmail", "mary@example.com"); await page.fill("#gatePassword", "olive-tree-7"); await page.click("#gateForm button[type=submit]"); await page.waitForTimeout(1200);
     await page.evaluate(() => { document.querySelector(".tabbar [data-view=settings]").click(); for (let d = document.querySelector("#organizerBox"); d; d = d.parentElement?.closest("details")) d.open = true; }); await page.waitForTimeout(900);
     check("the organizer sees the family code, easy to read", (await text(page, "#famCodeNow")) === "LAMP-4827-DOVE", await text(page, "#famCodeNow"));
     await page.fill("#codeNew", "Psalm 119 family"); await page.click("#codeSave"); await page.waitForTimeout(500);

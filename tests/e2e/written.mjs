@@ -8,7 +8,7 @@ const site = await serve();
 const browser = await chromium.launch();
 const at = (d) => ({ created: `${d}T16:00:00.000Z`, updated: `${d}T16:00:00.000Z` });
 const seed = {
-  apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, merryChristmas: true, name: "Melissa", last: { book: "JHN", chapter: 3 },
+  apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, merryChristmas: true, name: "Mary", last: { book: "JHN", chapter: 3 },
   ...(process.env.SHOTS ? { style: "nativity", lookPicked: true } : { show: { buddy: false } }),
   entries: {
     j1: { kind: "day", opener: "My Day", text: "We baked bread together and read by the tree.\n\nIt was **quiet** and good.", prayer: "For Grandma's surgery.", ...at("2026-12-24") },

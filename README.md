@@ -15,23 +15,24 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   versions mid-chapter keeps your verse. Tile-based book, chapter and verse picker.
 - **Study paths**: Traditional Study (canonical order) and three self-guided studies (chronological,
   by audience, by theme), each with its own progress, a one-year pace, and "Back to my place".
-- **Study section under every chapter**: Strong's concordance for every Hebrew and Greek
+- **Study tools for every chapter**: verse-by-verse notes, a split screen, Strong's concordance for every Hebrew and Greek
   word, tap-a-word meanings, book introductions, maps, history, science, scholarly views
   with sources and evidence labels, word search, and Olive Tree / Logos links.
 - **Read to me**: speech synthesis with highlighting, speed control, and a single switch
   that keeps reading chapter after chapter.
-- **Journal**: per-chapter and daily journals with prayers and answered prayers, an optional
-  passcode lock, and a printable keepsake book.
+- **Journal and notes**: a daily journal and notes on any chapter, one dated list of everything
+  written, an optional passcode lock, and a printable keepsake book.
 - **Study partner**: a built-in AI Bible helper (Claude Haiku, through a Supabase Edge
   Function with a per-person monthly allowance), or hand-off to Claude, ChatGPT, Grok or
   Gemini. A small stick-figure study buddy opens the chat, reads answers aloud and takes
   spoken questions.
 - **Bible games**: solo quizzes or up to 20 players or teams, any part of the Bible,
-  optional timer, leaderboard, sound effects and celebrations. 239 questions, each tied to
-  its verse.
+  optional timer, leaderboard, sound effects and celebrations. More than a thousand questions,
+  each tied to its verse.
 - **Today**: verse of the day, a psalm and proverb, a question and a prayer.
-- **Family accounts** (optional): Supabase email sign-in, account backup of progress and
-  journals, one shared Bible key for the family, and a privacy split on shared tablets.
+- **Family accounts** (optional): join with one family code, email sign-in through Supabase,
+  account backup of progress and journals, one Bible key that stays on the server, and a
+  privacy split on shared tablets.
 - **Accessibility**: text up to 36px, larger buttons, high contrast, captions while reading
   aloud, reduced motion respected, everything reachable without gestures.
 - **Looks**: sixteen themes in four groups (Animated, Classic, Portrait,
@@ -56,7 +57,7 @@ All deploy-specific settings live in one file, [`js/config.js`](js/config.js). C
 | --- | --- | --- |
 | `supabaseUrl`, `supabaseAnonKey` | Supabase, Project Settings, API | No. Designed to be public; access is enforced by row-level security |
 | `starterPassword` | You choose it | No. Everyone must replace it at first sign-in |
-| API.Bible and ESV keys | Typed into the app's Settings by the organizer | Kept on the device and, optionally, in the family's Supabase table |
+| API.Bible and ESV keys | Typed into the app's Settings by the organizer | Kept in the family's Supabase table, readable only by the organizer. Members' devices never receive them |
 | `ANTHROPIC_API_KEY`, limits | Supabase, Edge Functions, Secrets | Yes. Never in the app |
 
 Setting up your own copy from scratch, step by step: [docs/SETUP.md](docs/SETUP.md).

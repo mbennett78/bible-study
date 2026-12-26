@@ -5,7 +5,7 @@ for (const mins of [5, 1]) {
   const ctx = await browser.newContext({ viewport: { width: 820, height: 1180 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>T</p>" } } }));
-  await ctx.addInitScript((m) => { localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, show: { buddyvisits: true }, name: "Mel", newsOff: true })); localStorage.setItem("bible-study:buddy-seen", String(Date.now() - m * 60000)); }, mins);
+  await ctx.addInitScript((m) => { localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, show: { buddyvisits: true }, name: "Mary", newsOff: true })); localStorage.setItem("bible-study:buddy-seen", String(Date.now() - m * 60000)); }, mins);
   const page = await ctx.newPage(); const errs = []; page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(site.url);
   let waved = false; for (let i = 0; i < 40; i++) { await page.waitForTimeout(100); if (await page.$eval(".buddy", (b) => b.classList.contains("waving")).catch(() => false)) { waved = true; break; } }
@@ -17,7 +17,7 @@ for (const mins of [5, 1]) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>T</p>" } } }));
-  await ctx.addInitScript(() => { Math.random = () => 0.1; localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, name: "Mel" })); localStorage.setItem("bible-study:buddy-seen", String(Date.now() - 864e5)); });
+  await ctx.addInitScript(() => { Math.random = () => 0.1; localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, buddyMet: true, name: "Mary" })); localStorage.setItem("bible-study:buddy-seen", String(Date.now() - 864e5)); });
   const page = await ctx.newPage();
   await page.clock.install({ time: new Date("2026-12-25T15:00:00") });
   await page.goto(site.url);

@@ -14,7 +14,7 @@ try {
     const ctx = await browser.newContext({ ...devices[dev] });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: Array.from({ length: 60 }, (_, i) => `<p><span data-number="${i + 1}" class="v">${i + 1}</span>Verse words ${i + 1}.</p>`).join(""), copyright: "c" } } }));
-    await ctx.addInitScript(() => { localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", buddyName: "Pip", last: { book: "JOS", chapter: 1 } })); });
+    await ctx.addInitScript(() => { localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", buddyName: "Pip", last: { book: "JOS", chapter: 1 } })); });
     const page = await ctx.newPage();
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(site.url); await page.waitForTimeout(900);
@@ -85,7 +85,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width, height: 800 } });
     await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Words.</p>" } } }));
-    await ctx.addInitScript(([uiScale, book, chapter]) => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mel", uiScale, last: { book, chapter } })), [uiScale, book, chapter]);
+    await ctx.addInitScript(([uiScale, book, chapter]) => localStorage.setItem("bible-study:v1", JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true, name: "Mary", uiScale, last: { book, chapter } })), [uiScale, book, chapter]);
     const page = await ctx.newPage();
     await page.goto(site.url); await page.waitForTimeout(700);
     await page.evaluate(() => { document.querySelector("#acctBtn").hidden = false; const v = document.querySelector(".version-switch"); v.hidden = false; v.innerHTML = "<select><option>NASB</option><option>New American Standard Bible 1995</option></select>"; });

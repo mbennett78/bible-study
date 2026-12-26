@@ -491,7 +491,7 @@ export const LANDSCAPES = {
   classic4: ["img/classic4-evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
   golden: ["img/look-purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
   summit: ["img/look-summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
-  // Grandma's looks, painted like warm oil paintings (tools/paint-grandma-looks.py).
+  // The Chapel and Lighthouse looks, painted like warm oil paintings (tools/paint-chapel-lighthouse.py).
   chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
   lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
 };
@@ -633,7 +633,7 @@ const SCENE_LABELS = {
   fall: "The Lord's Supper in the upper room: bread and cup by lamplight",
   christmas: "The nativity in Bethlehem under the star",
 };
-// Melissa's Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
+// The Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
 // land, and the big star, which sparkles. The Merry Christmas card (js/christmas.js) uses them too.
 export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
 export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
