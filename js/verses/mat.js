@@ -58,6 +58,7 @@ export default {
       text: "The star leads them to a house, not the stable. They find a child in an ordinary home, and they kneel. Gold, frankincense and myrrh were gifts fit for a king. Then God warns them in a dream not to go back to Herod.",
       old: [
         ["fourfold", "\"When we come to Christ, let us come to worship.\""],
+        ["gill", "They went in \"being fully assured\" that this was the right house."],
       ],
     },
     { v: [13, 15], head: "Safe in Egypt",
@@ -335,6 +336,7 @@ export default {
       text: "People with leprosy had to live apart, and no one was supposed to touch them. Jesus reaches out His hand first and then says the words. Imagine how long it had been since anyone had done that.",
       old: [
         ["johnson", "\"At the touch of Jesus the source of the defilement fled.\""],
+        ["gill", "In touching the man, \"he expresses at once his willingness.\""],
       ],
     },
     { v: [5, 13], head: "Just say the word",
@@ -569,7 +571,9 @@ export default {
           { say: "We are the ones who find it", why: "Jesus and His kingdom are the pearl, and nothing else we own compares.", old: [["fourfold", "\"Some find without seeking,\" and \"some only after diligent search.\""]] },
           { say: "Jesus is the one who finds it", why: "He is the merchant, His people are the pearl, and He gave all He had for them.", old: [["moody", "\"Jesus Christ is the merchantman and gave all.\""]] },
         ] },
-      old: [],
+      old: [
+        ["gill", "The treasure is the gospel, \"unsearchable, solid, satisfying, and lasting.\""],
+      ],
     },
     { v: [47, 52], head: "The net, and old and new treasures",
       text: "A net brings in every kind of fish, and the sorting comes later. Then Jesus compares a good teacher to someone who brings out old things and new. The Old Testament and the New belong together.",
@@ -688,6 +692,7 @@ export default {
       text: "The Father says again what He said at the baptism, and He adds, \"Listen to Him!\" The men fall down in fear, and Jesus touches them and says not to be afraid. When they look up, only Jesus is there.",
       old: [
         ["moody", "\"Christ was manifested in glory and peace.\""],
+        ["gill", "The voice was \"directing him and his fellow disciples, to attend to Jesus only.\""],
       ],
     },
     { v: [9, 13], head: "Elijah already came",
@@ -780,6 +785,7 @@ export default {
       text: "The disciples think Jesus is too busy for children. He isn't. He lays His hands on them and says the kingdom belongs to people like that.",
       old: [
         ["johnson", "\"Whatever mortal, young or old, wishes to come to Christ should be encouraged.\""],
+        ["gill", "Jesus \"wished all kind of prosperity to them.\""],
       ],
     },
     { v: [16, 22], head: "The one thing in the way",
@@ -842,6 +848,7 @@ export default {
       text: "\"Hosanna\" means \"save us, please,\" from Psalm 118. The crowd spreads coats and branches on the road. They wanted a king to save them from Rome. He had come to save them from something deeper.",
       old: [
         ["fourfold", "\"Jesus approached the city between two great multitudes.\""],
+        ["gill", "With that name \"they owned and proclaimed him to be the Messiah.\""],
       ],
     },
     { v: [12, 17], head: "A house of prayer",
@@ -933,6 +940,7 @@ export default {
       text: "After all those hard words, His heart shows. He had longed to gather them, the way a mother hen covers her chicks. \"And you were unwilling.\" He speaks as someone who loves the people He is warning.",
       old: [
         ["johnson", "He hears \"intense feeling\" in the way Jesus says the city's name twice."],
+        ["gill", "The name is repeated \"to show our Lord's affection and concern for that city.\""],
       ],
     },
   ],
@@ -973,6 +981,7 @@ export default {
       text: "When the fig tree puts out leaves, summer is near. \"This generation\" is one of the most discussed phrases in the Gospels, and it is all right not to be sure. What He says next is plain: His words will outlast heaven and earth.",
       old: [
         ["fourfold", "\"Commentators differ widely as to the import of these words.\""],
+        ["gill", "He calls heaven and earth things \"than which nothing can be more firm and strong,\" and yet they will pass away first."],
       ],
     },
     { v: [36, 44], head: "No one knows the day",
@@ -997,6 +1006,7 @@ export default {
       old: [
         ["moody", "God praises \"not 'well done good and successful' servant,\" but the faithful one."],
         ["fourfold", "The master's joy pictures \"the joy of Christ in the Father's house.\""],
+        ["gill", "A person with fewer gifts \"may be as good and as faithful in his service.\""],
       ],
     },
     { v: [24, 30], head: "The buried talent",

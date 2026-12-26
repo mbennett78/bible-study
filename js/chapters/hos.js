@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_hosea_4_12: { text: "Commentaries on Hosea 4:12, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/hosea/4-12.htm" },
   stuartM: "Douglas Stuart, Hosea-Jonah, Word Biblical Commentary 31 (Word, 1987).",
   smithB: "Billy K. Smith and Frank S. Page, Amos, Obadiah, Jonah, New American Commentary 19B (Broadman & Holman, 1995).",
   garrettH: "Duane A. Garrett, Hosea, Joel, New American Commentary 19A (Broadman & Holman, 1997).",
@@ -58,7 +59,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["4:6", "My people are destroyed for lack of knowledge", "My people are destroyed for lack of knowledge. The priests rejected God's teaching, and the people perished for not knowing Him."],
       ["4:9", "Like people, like priest", "Like people, like priest. Those who should have led the people to God sinned just as they did, and both will answer for it."],
     ],
-    bg: [["Asking a stick for answers", "\"My people consult their wooden idol, and their diviner's wand informs them\" (4:12). Many people in that time tried to learn the future from idols, or by watching how sticks fell. Hosea finds this very sad. The living God had given them His own words, and they were asking a piece of wood.", "good", ["garrettH", "stuartM"]]],
+    bg: [["Asking a stick for answers", "\"My people consult their wooden idol, and their diviner's wand informs them\" (4:12). Some people tried to learn the future from idols, or by watching which way sticks fell. Hosea finds this very sad. The living God had given them His own words, and they were asking a piece of wood.", "good", ["com_hosea_4_12"]]],
     w: [["דַּעַת", "da'at", "H1847", "knowledge", "In Hosea, \"knowledge of God\" is more than facts: it means a close, faithful relationship, like the knowing of husband and wife.", ["halot", "garrettH"]]],
     refs: [["JER.9", "Jeremiah 9:24", "Boast that he knows Me"], ["JHN.17", "John 17:3", "Eternal life is knowing God"]],
   },

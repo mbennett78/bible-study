@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  dict_seal: { text: "Bible dictionaries on \"Seal\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/s/seal.htm" },
+  com_songs_8_6: { text: "Commentaries on Song of Songs 8:6, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/songs/8-6.htm" },
   longmanS: "Tremper Longman III, Song of Songs, New International Commentary on the Old Testament (Eerdmans, 2001).",
   carr: "G. Lloyd Carr, The Song of Solomon, Tyndale Old Testament Commentaries (InterVarsity Press, 1984).",
   garrett: "Duane A. Garrett, Proverbs, Ecclesiastes, Song of Songs, New American Commentary 14 (Broadman & Holman, 1993).",
@@ -102,7 +104,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["8:6", "The very flame of the LORD", "Possibly the only mention of God's name in the Song."],
       ["8:7", "Many waters cannot quench love", "Floods cannot put out love, and rivers cannot sweep it away. Even all of a person's wealth could not buy it."],
     ],
-    bg: [["A seal over the heart", "A seal was a small carved stone that made its owner's mark in clay. People wore it on a cord near the heart or on the hand, and they did not let it go (8:6). Thousands of them have been found. She is asking to be kept close always, like the thing he would never lose.", "strong", ["carr", "longmanS"]]],
+    bg: [["A seal over the heart", "A seal was a small carved stone that made its owner's mark in clay. People wore it on a cord or on the hand, and they prized it (8:6). She is asking to be kept close always, like the thing he would never lose.", "strong", ["dict_seal", "com_songs_8_6"]]],
     w: [["שַׁלְהֶבֶתְיָה", "shalhevetyah", "H7957", "flame of the LORD, mighty flame", "The word ends with \"-yah,\" a short form of God's name. It may mean \"a mighty flame\" or \"the flame of the LORD,\" suggesting that true love comes from God.", ["halot", "longmanS"]]],
     refs: [["ROM.8", "Romans 8:35-39", "Nothing can separate us from the love of God"], ["1CO.13", "1 Corinthians 13:7-8", "Love never fails"], ["1JN.4", "1 John 4:7-8", "Love is from God"]],
   },
