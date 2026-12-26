@@ -218,7 +218,10 @@ try {
     await page.fill("#newCode", "2580");
     await page.click("#newCodeForm button[type=submit]");
     await page.waitForTimeout(300);
-    says("the same passcode can be picked again, and notes open", /Purple quilt/.test(await text("#notesList")));
+    says(
+      "the same passcode can be picked again, and notes open",
+      /Purple quilt/.test(await text("#notesList")),
+    );
 
     // 8. Notes locked alone: the journal stays open, without the notes in it.
     await lockCard();
