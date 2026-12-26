@@ -165,6 +165,14 @@ export function showRef() {
   else setRefDrawer(true);
 }
 
+// Opens the panel at its list for the chapter being read, such as from the Bible study page.
+export function showRefList() {
+  notesTab = "";
+  const { book, chapter } = store.get("last");
+  renderNotes(book, chapter);
+  showRef();
+}
+
 // Puts the notes box back where it lives before the panel is drawn again, so typing isn't lost.
 function journalHome() {
   // Put the chapter journal back in its own box before the Reference section is redrawn.
@@ -241,6 +249,13 @@ function wireRef(el, book, chapter) {
       el.querySelector(from ? `.ref-tile[data-tab="${from}"]` : ".ref-all")?.focus({ preventScroll: true });
     }),
   );
+  el.querySelectorAll("[data-reach]").forEach((b) =>
+    b.addEventListener("click", () => {
+      libraryReach = b.dataset.reach;
+      renderNotes(book, chapter);
+      el.querySelector(`[data-reach="${libraryReach}"]`)?.focus({ preventScroll: true });
+    }),
+  );
   el.querySelector("#refClose").addEventListener("click", () => {
     if (refDrawer.contains(el)) setRefDrawer(false);
     else foldRef(true);
@@ -280,19 +295,41 @@ function mineHtml(book, chapter) {
   return `<p class="muted small-print">Your study notes on ${esc(refName({ book, chapter }))}. All your notes are in Notes, in the menu.</p><div id="refJournalSlot" class="ref-journal"></div>`;
 }
 
+// How wide the video library looks: this "chapter", the whole "book", or "all" of a teacher's videos.
+let libraryReach = "chapter";
+
 // The video library: a few shelves of teachers, all listed the same plain way. Each row opens that
-// teacher's own channel, searched for this chapter (or, for a book overview, the whole book).
+// teacher's own channel.
+//   1. The choices at the top set what every row searches for, so a teacher with nothing on this
+//      chapter can still be searched for the whole book, or opened at their front page.
+//   2. Then come the shelves. A book overview always searches for the book.
 function libraryHtml(book, chapter) {
+  const passage = refName({ book, chapter }),
+    name = BOOK_BY_ID[book].name;
+  // 1. What to look for
+  const reaches = [
+    ["chapter", passage],
+    ["book", `All of ${name}`],
+    ["all", "All their videos"],
+  ].filter(([id]) => id !== "book" || BOOK_BY_ID[book].chapters > 1);
+  const reach = reaches.some(([id]) => id === libraryReach) ? libraryReach : "chapter";
+  const choices = reaches.map(
+    ([id, label]) =>
+      `<button type="button" data-reach="${id}" aria-pressed="${id === reach}">${esc(label)}</button>`,
+  );
+  // 2. The shelves
   const shelves = LIBRARY.map(({ title, whole, people }) => {
-    const topic = whole ? BOOK_BY_ID[book].name : refName({ book, chapter });
+    const topic = reach === "all" ? "" : whole || reach === "book" ? name : passage;
     const rows = people.map(
-      ({ name, who, channel }) =>
-        `<li><a href="${esc(watchUrl(channel, whole ? `${topic} overview` : topic))}" target="_blank" rel="noopener"><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${esc(topic)} ↗</span></a></li>`,
+      ({ name: teacher, who, channel }) =>
+        `<li><a href="${esc(watchUrl(channel, topic && whole ? `${topic} overview` : topic))}" target="_blank" rel="noopener"><span><strong>${esc(teacher)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${esc(topic || "Videos")} ↗</span></a></li>`,
     );
     return `<section class="ref-box" data-tone="${REF_TONE.watch}"><h3 class="ref-group">${esc(title)}</h3><ul class="lib-shelf">${rows.join("")}</ul></section>`;
   });
-  return `${shelves.join("")}
-    <p class="muted small-print lib-note">Listed A to Z. These teachers come from different churches and don't agree on everything. Not every teacher has covered every chapter.</p>`;
+  return `<div class="lib-reach" role="group" aria-label="What to look for">${choices.join("")}</div>
+    <p class="muted small-print lib-note">Not every teacher covers every chapter. If nothing comes up, ${reaches.length > 2 ? `try All of ${esc(name)}` : "try All their videos"}.</p>
+    ${shelves.join("")}
+    <p class="muted small-print lib-note">Listed A to Z. These teachers come from different churches and don't agree on everything. What you watch is up to you.</p>`;
 }
 
 // What the panel says while a book's notes are on their way, or if they couldn't be had.

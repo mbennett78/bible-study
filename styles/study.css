@@ -465,6 +465,18 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
   }
 }
 /* The video library: plain rows, all alike, on labeled shelves. */
+.lib-reach { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-reach button {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: 600 .95rem var(--sans);
+}
+.lib-reach [aria-pressed="true"] { border-color: var(--s3); background: var(--s3); color: #fff; }
 .lib-shelf { margin: 0; padding: 0 12px; list-style: none; }
 .lib-shelf li + li { border-top: 1px solid var(--line); }
 .lib-shelf a {
@@ -479,7 +491,7 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 }
 .lib-shelf small { display: block; margin-top: 2px; font-size: .88rem; color: var(--muted); }
 .lib-topic { flex: none; max-width: 40%; text-align: right; color: var(--accent); font: 600 .9rem var(--sans); }
-.lib-note { margin: 14px 4px 0; line-height: 1.5; }
+.lib-note { margin: 10px 4px 0; line-height: 1.5; }
 .ref-tile {
   display: flex;
   align-items: center;

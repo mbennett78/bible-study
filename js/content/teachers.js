@@ -17,7 +17,9 @@ export const LIBRARY = [
     title: "Classes and questions",
     people: [
       { name: "Cliffe Knechtle", who: "Pastor who answers students' questions", channel: "@givemeananswer" },
+      { name: "Red Pen Logic", who: "Tim Barnett answers online claims", channel: "@RedPenLogic" },
       { name: "World Video Bible School", who: "Bible classes, book by book", channel: "worldvbs" },
+      { name: "Wretched", who: "Todd Friel, pastor and show host", channel: "@WretchedNetwork" },
     ],
   },
   {
@@ -25,6 +27,7 @@ export const LIBRARY = [
     people: [
       { name: "David Jeremiah", who: "Pastor and broadcaster, California", channel: "@drdavidjeremiah" },
       { name: "John MacArthur", who: "Pastor and author, 1939–2025", channel: "@gracetoyou" },
+      { name: "Josh Howerton", who: "Pastor, Dallas area", channel: "@LakepointeChurch" },
       {
         name: "Josh Ross",
         who: "Minister and author, Memphis",
@@ -36,6 +39,6 @@ export const LIBRARY = [
   },
 ];
 
-// The teacher's own channel, searched for these words.
+// The teacher's own channel: searched for these words, or its front page when there are none.
 export const watchUrl = (channel, words) =>
-  `https://www.youtube.com/${channel}/search?query=${encodeURIComponent(words)}`;
+  `https://www.youtube.com/${channel}${words ? `/search?query=${encodeURIComponent(words)}` : ""}`;
