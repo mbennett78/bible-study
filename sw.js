@@ -27,7 +27,8 @@ const SHELL = [
     "sermon-player", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [
-    "art", "christmas", "moving-stories", "stickers", "storybook", "versepic",
+    "art", "christmas", "moving-kit", "moving-new-testament", "moving-old-testament",
+    "moving-stories", "stickers", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
     "buddy", "buddydays", "buddygrow", "buddyguide",

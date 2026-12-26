@@ -411,7 +411,11 @@ export function renderPassageArt(book, chapter) {
     return;
   }
   const { svg, caption } = passageStrip(book, chapter, store.get("style"));
-  el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>`;
+  // A caption that quotes the Bible says which Bible it is.
+  const quoted = /“/.test(svg + caption)
+    ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
+    : "";
+  el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>${quoted}`;
 }
 
 // Other screens can't change this file's own values, so they use these.
