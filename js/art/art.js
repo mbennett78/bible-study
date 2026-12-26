@@ -1,6 +1,7 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { MOVING_STORIES } from "./moving-stories.js";
+import { paintingMotion } from "./painting-motion.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
 // Hand-drawn style illustrations as inline SVG. Colors come from CSS classes
@@ -502,7 +503,7 @@ function paintingOfDay(d = new Date()) {
 function paintingScene({ height = 170, id = paintingOfDay() } = {}) {
   const [src, title] = PAINTINGS[id];
   return `<svg class="scene painting-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}, painted by David Roberts in 1839">
-    <rect width="360" height="${height}" fill="#e8dcc6"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/></svg>`;
+    <rect width="360" height="${height}" fill="#e8dcc6"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/>${paintingMotion(id)}</svg>`;
 }
 
 
@@ -534,7 +535,7 @@ function landscapeScene({ height = 170, style = "classic4" } = {}) {
   if (style === "golden") height = 240; // the whole painting, so the flowers on both sides show
   const [src, title, , fill] = LANDSCAPES[style];
   return `<svg class="scene painting-scene landscape-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
-    <rect width="360" height="${height}" fill="${fill}"/><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/></svg>`;
+    <rect width="360" height="${height}" fill="${fill}"/><g class="painting"><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/>${paintingMotion(style)}</g></svg>`;
 }
 
 
@@ -1439,23 +1440,13 @@ export function seasonOf(now = new Date()) {
 
 export const seasonSrc = (k = seasonOf()) => `img/season/${k}.jpg`;
 
-// Gentle light that moves, only with Lively pictures and never when motion is turned down:
-// at Advent the star twinkles, the candles flicker and the baby Jesus glows. [x, y, size, kind] on the 1600 x 900 painting.
-const SEASON_FX = {
-  advent: [[800, 129, 70, "tw"], [491, 796, 34, "fl"], [635, 769, 36, "fl"], [965, 769, 36, "fl"], [1109, 796, 34, "fl"], [800, 734, 42, "fl"], [827, 626, 90, "gl"]],
-};
-
-const fxHtml = (key) => (SEASON_FX[key] || []).map(([x, y, r, k], i) => `<circle class="sfx sfx-${k}" cx="${x}" cy="${y}" r="${r}" fill="url(#sfxg)" style="--sd:${(i * .37).toFixed(2)}s"/>`).join("");
-
 function seasonScene({ key = seasonOf() } = {}) {
   // The whole painting always shows, nothing cut off: it keeps its own shape, and when the band
-  // is wider than the painting a soft, blurred copy fills the sides. The moving lights share the
-  // painting's 1600 x 900 frame, so they stay in place.
+  // is wider than the painting a soft, blurred copy fills the sides.
   return `<div class="scene painting-scene season-scene" role="img" aria-label="${SEASONS[key][0]}">
     <img class="season-fill" src="${seasonSrc(key)}" alt="" aria-hidden="true">
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <defs><radialGradient id="sfxg"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient></defs>
-    <image href="${seasonSrc(key)}" width="1600" height="900"/>${fxHtml(key)}</svg></div>`;
+    <image href="${seasonSrc(key)}" width="1600" height="900"/>${paintingMotion(key)}</svg></div>`;
 }
 
 

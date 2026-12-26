@@ -7,7 +7,8 @@ import { setStyle } from "./seasonal-prayers.js";
 
 // [value, name, short description, swatch colors]. The saved values ("classic", "masculine"...) are
 // kept so nobody's choice changes; only the names do. Names say the kind first:
-// Animated for moving scenes, Portrait for still pictures, Classic for in between.
+// Animated for drawn, moving scenes, Portrait for paintings, Classic for in between. Every look has
+// gentle motion with Lively pictures (js/art/painting-motion.js for the painted ones).
 export const LOOKS = [
   [
     "classic",
@@ -24,43 +25,43 @@ export const LOOKS = [
   [
     "seasons",
     "Seasonal Changes",
-    "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent.",
+    "Warm, glowing painted scenes that change through the year: a New Year's dawn, a winter sunrise, angels, spring rain, Easter, gardens and flowers, Bible-times life, the Sea of Galilee, scrolls by lamplight, Psalm 23, the harvest and Advent. Lights glow and birds, petals or snow drift by in Lively pictures.",
     ["#3a2a20", "#fffaf2", "#e0a85a"],
   ],
   [
     "classic3",
     "Portrait: Holy Land",
-    "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read.",
+    "Hand-colored Holy Land paintings by David Roberts (1839): Jerusalem, Mount Tabor and the Sea of Galilee, in stone, sand and sky colors. The painting changes with the passage you read. Birds and soft clouds pass in Lively pictures.",
     ["#4a3b2c", "#efe6d6", "#8aa0b0"],
   ],
   [
     "classic4",
     "Portrait: Mountain Lake",
-    "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Nothing moves.",
+    "Deep blue, with a calm painted landscape: snowy mountains, dark pines and a still lake at evening. Stars twinkle and mist drifts in Lively pictures.",
     ["#16233b", "#f4f6fa", "#c9a86a"],
   ],
   [
     "summit",
     "Portrait: Mountains",
-    "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Nothing moves.",
+    "Slate blue and ember orange, with mountain ridges at dusk, a lone hiker and trail-map lines. Mist drifts and stars twinkle in Lively pictures.",
     ["#1c2230", "#f6ebe4", "#c8622e"],
   ],
   [
     "golden",
     "Portrait: Purple Flowers",
-    "A flower meadow at sunset in a black plum velvet border, with butter yellow and ivory. Nothing moves.",
+    "A flower meadow at sunset in a black plum velvet border, with butter yellow and ivory. Petals drift and the sunset glows in Lively pictures.",
     ["#24101f", "#f8f1e0", "#c9b06c"],
   ],
   [
     "chapel",
     "Classic: Chapel",
-    "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. Nothing moves.",
+    "Navy, sage and candlelight gold, with a painted chapel by a blue river at sunrise and a garden path. The river sparkles and the windows glow in Lively pictures.",
     ["#3c4a5e", "#f3ede2", "#d9a75a"],
   ],
   [
     "lighthouse",
     "Classic: Lighthouse",
-    "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. Nothing moves.",
+    "Sea blue, brick red and sunset gold, with a painted lighthouse aglow over the waves and a cozy cottage. The lamp shines and the sea sparkles in Lively pictures.",
     ["#2f4f64", "#e8f0f4", "#e0b070"],
   ],
   [
@@ -118,7 +119,7 @@ const byName = (a, b) => a[1].localeCompare(b[1], "en", { numeric: true });
 const KINDS = {
   Animated: "moving scenes",
   Classic: "a little of both",
-  Portrait: "still pictures",
+  Portrait: "calm paintings",
   Seasonal: "through the year",
 };
 
