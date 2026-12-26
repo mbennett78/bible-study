@@ -8,6 +8,7 @@ import { closeLockCard } from "./journal-lock.js";
 import { renderNotesList } from "./my-notes.js";
 import { renderMyStudy, segment, setSegment } from "./my-reading.js";
 import { goToPlace, savePlace } from "./place.js";
+import { markSplitBtn } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
 import { renderPath } from "./study-paths.js";
@@ -38,6 +39,7 @@ export function showView(name) {
   });
   markNav(name);
   document.body.dataset.view = name;
+  markSplitBtn();
   setTimeout(() => {
     try {
       buddy.stepAside(true);
@@ -91,8 +93,9 @@ const railMedia = matchMedia("(min-width: 700px) and (min-height: 500px)");
 // True on wide screens, where the menu runs down the side.
 export const railMode = () => railMedia.matches;
 
-// Scrolling down through the Bible text slides the top and bottom menus away; scrolling up a
+// Scrolling down through the Bible text, or a Bible study, slides the top and bottom menus away; scrolling up a
 // little, or tapping the small Menu tab, brings them back. iPads keep their side menu.
+const hidesBars = ["read", "path"];
 let lastY = 0,
   upBy = 0;
 
@@ -186,7 +189,7 @@ export function initNavigation() {
       const y = window.scrollY,
         dy = y - lastY;
       lastY = y;
-      const reading = !document.getElementById("view-read")?.hidden;
+      const reading = hidesBars.includes(document.body.dataset.view);
       if (
         !reading ||
         railMode() ||

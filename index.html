@@ -72,10 +72,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>
     </button>
     </div>
-    <!-- Open passages: stays in view under the header while reading, like frozen rows. -->
-    <div class="pass-bar" id="passBar" role="group" aria-label="Open passages">
+    <!-- Jump, the open passages and Split screen: this row stays in view while reading and on the
+         Bible study pages, like frozen rows. -->
+    <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and split screen">
       <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to another passage"><svg class="jump-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><strong>Jump<span class="jump-more"> to another passage</span></strong></button>
       <div class="pass-tabs" id="passTabs"></div>
+      <button type="button" class="jump-btn split-btn" id="splitBtn" aria-label="Split screen" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span><strong>Split<span class="split-more"> screen</span></strong></button>
     </div>
   </header>
 

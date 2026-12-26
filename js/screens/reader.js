@@ -331,6 +331,13 @@ export function setReadMode(mode) {
   document
     .querySelectorAll("[data-readmode]")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
+  markSplitBtn();
+}
+
+// The Split screen button under the header shows an ✕ while the split screen is on the page.
+export function markSplitBtn() {
+  const on = store.get("readMode") === "split" && !$("#view-read").hidden;
+  $("#splitBtn").setAttribute("aria-pressed", String(on));
 }
 
 // Links to the sources behind a note.

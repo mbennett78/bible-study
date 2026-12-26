@@ -4,7 +4,7 @@ import { pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { showView } from "./navigation.js";
 import { goToVerse, openPicker, setPickNewTab } from "./passage-picker.js";
-import { savePlace, setPlaceVerse } from "./place.js";
+import { goToPlace, savePlace, setPlaceVerse } from "./place.js";
 import { split } from "./read-modes.js";
 import { neighbors, openChapter, refName } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
@@ -126,7 +126,11 @@ export function goPassage(book, chapter, verse = 0) {
 async function switchPassageTab(i) {
   savePlace();
   const t = passTabs();
-  if (i === t.at || !t.list[i]) return;
+  if (!t.list[i]) return;
+  if (i === t.at) {
+    if ($("#view-read").hidden) goToPlace(); // from a Bible study page: back to the reading
+    return;
+  }
   t.at = i;
   store.set("passTabs", t);
   await openTabAt(t.list[i]);

@@ -1117,7 +1117,10 @@ body.split-side .split-pane {
   transition: none;
   box-shadow: -4px 0 18px rgb(0 0 0 / .14);
 }
-body.split-side.bars-away .split-pane { top: 0; }
+/* the row under the header stays, so the notes start below it */
+body.split-side.bars-away .split-pane {
+  top: calc(env(safe-area-inset-top) + var(--top-h, 0px) - var(--top-slide, 0px));
+}
 body.split-side .sp-bar {
   top: 0;
   bottom: 0;
