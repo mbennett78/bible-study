@@ -126,6 +126,8 @@ export const QUICK_GUIDE = [
     "Still stuck? Ask your buddy, or call the person who gave you the app.",
   ] },
 ];
+
+// The Quick Guide as one page, for printing.
 export function quickGuideHtml(esc) {
   return `<h1>Family Bible Study: Quick Guide</h1>
 ${QUICK_GUIDE.map((g) => `<h2>${g.icon} ${esc(g.title)}</h2><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`).join("\n")}`;

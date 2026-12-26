@@ -27,11 +27,12 @@ import { applyVerseMarks } from "./verse-tools.js";
 // When sign-in is on (js/config.js has the Supabase details), nobody gets past this
 // screen until they sign in. A sign-in stays on the device until they sign out.
 export let signedInUser = null;
-// Account backup of reading, notes and journal (never the Bible keys).
+
+/* ---------- Backup: reading, notes and journal, never the Bible keys ---------- */
+
 let lastBackup = "";
-// Each backup first brings in what the person's other devices saved, so an iPhone and an
-// iPad stay in step on their own: reading, journal, highlights and bookmarks.
 let backupBusy = false;
+
 // A new device whose backup couldn't be read at the start: the next one that arrives also brings
 // back name, text size and other choices. Remembered in case the app closes before then.
 const LATE_KEY = "bible-study:backup-late";
@@ -43,6 +44,8 @@ export const backupIsLate = (late) => {
     /* storage blocked */
   }
 };
+
+// True when this person's backup is still waiting to be read on this device.
 function wasLate() {
   try {
     return localStorage.getItem(LATE_KEY) === signedInUser.id;
@@ -50,6 +53,12 @@ function wasLate() {
     return false;
   }
 }
+
+// Each backup first brings in what the person's other devices saved, so an iPhone and an
+// iPad stay in step on their own: reading, journal, highlights and bookmarks.
+//   1. Read the saved backup. If it can't be read, stop, so nothing is saved over it.
+//   2. Add in anything new from it.
+//   3. Save everything back.
 export async function backupNow() {
   if (!signedInUser || backupBusy) return;
   backupBusy = true;
@@ -71,7 +80,10 @@ export async function backupNow() {
   backupBusy = false;
 }
 
-// Show what just arrived from another device, without interrupting anything.
+// Shows what just arrived from another device, without interrupting anything:
+//   1. The look they picked there.
+//   2. The chapter they reached, unless they're reading here now.
+//   3. The study, Home, reading and journal screens, whichever is open.
 function afterSync() {
   try {
     if ((document.documentElement.dataset.style || "sage") !== store.get("style")) applyAppearance(); // a look picked on another device
@@ -100,6 +112,7 @@ function afterSync() {
   }
 }
 
+// The "Last backup 9:15 AM" line under Account.
 function showBackupStatus() {
   const el = $("#backupStatus");
   if (el)
@@ -108,10 +121,12 @@ function showBackupStatus() {
       : "";
 }
 
+/* ---------- Settings, Account ---------- */
+
+// Draws the Account part: who's signed in, bring in progress, change password or email, sign out.
 export function renderAccount() {
   const el = $("#accountBody");
-  if (!el) return;
-  if (!authEnabled) return;
+  if (!el || !authEnabled) return;
   el.innerHTML = signedInUser
     ? `<p class="account-line">Signed in as <strong>${esc(signedInUser.email || "")}</strong></p>
        <p class="muted small-print">This device stays signed in until you tap Sign out. On a computer other people use, sign out when you finish.</p>
@@ -126,85 +141,96 @@ export function renderAccount() {
        <button class="small" id="signOutBtn">Sign out</button>`
     : `<p class="muted small-print">Not signed in.</p>`;
   showBackupStatus();
-  $("#mergeBackup")?.addEventListener("click", async () => {
-    const out = $("#mergeMsg");
-    out.textContent = "Checking…";
-    let b = null;
-    try {
-      b = await loadBackup();
-    } catch {
-      out.textContent = "Couldn't reach your account just now. Please try again in a minute.";
-      return;
-    }
-    if (!b?.data) {
-      out.textContent = "No other saved progress yet.";
-      return;
-    }
-    store.mergeFrom(b.data);
-    await backupNow();
-    out.textContent =
-      "Done ✓ Progress from your other devices is here too. Nothing on this device was removed.";
-    updatePathBits();
-    if (!$("#view-home").hidden) renderHome();
-  });
-  $("#savePassword")?.addEventListener("click", async () => {
-    const v = $("#newPassword").value,
-      out = $("#pwMsg"),
-      problem = passwordProblem(v);
-    if (problem) {
-      out.textContent = problem;
-      return;
-    }
-    $("#savePassword").disabled = true;
-    out.textContent = "Saving…";
-    try {
-      await changePassword(v);
-      flag(STARTER_KEY, false);
-      out.textContent = "Saved ✓ Use this password next time you sign in.";
-      $("#newPassword").value = "";
-    } catch (x) {
-      out.textContent = x.message;
-    }
-    $("#savePassword").disabled = false;
-  });
-  $("#saveEmail")?.addEventListener("click", async () => {
-    const out = $("#emailMsg"),
-      v = $("#newEmail").value;
-    $("#saveEmail").disabled = true;
-    out.textContent = "Sending…";
-    try {
-      await changeEmail(v);
-      out.textContent = `Check ${v.trim()} for a confirmation email and tap its link (your old inbox may get one too). Then sign in with the new email.`;
-      $("#newEmail").value = "";
-    } catch (x) {
-      out.textContent = x.message;
-    }
-    $("#saveEmail").disabled = false;
+  $("#mergeBackup")?.addEventListener("click", bringInProgress);
+  $("#savePassword")?.addEventListener("click", saveNewPassword);
+  $("#saveEmail")?.addEventListener("click", saveNewEmail);
+  $("#signOutBtn")?.addEventListener("click", () => {
+    if (confirm("Sign out of Bible Study on this device?")) signOutHere($("#signOutBtn"));
   });
   // Grown-up settings (Bible keys, invite links) live in a closed "Family tools" part,
   // so everyone else just signs in and reads.
   const org = $("#organizerBody");
   if (org && !org.dataset.ready) organizerGate(org);
-  wireSignOut();
 }
 
-function wireSignOut() {
-  $("#signOutBtn")?.addEventListener("click", async () => {
-    if (!confirm("Sign out of Bible Study on this device?")) return;
-    $("#signOutBtn").disabled = true;
-    $("#signOutBtn").textContent = "Saving and signing out…";
-    try {
-      await soon(backupNow(), 6000);
-    } catch {
-      /* still sign out */
-    }
-    await signOut();
-    location.reload();
-  });
+// "Bring in progress from my other devices". It only adds: nothing on this device is removed.
+async function bringInProgress() {
+  const out = $("#mergeMsg");
+  out.textContent = "Checking…";
+  let b = null;
+  try {
+    b = await loadBackup();
+  } catch {
+    out.textContent = "Couldn't reach your account just now. Please try again in a minute.";
+    return;
+  }
+  if (!b?.data) {
+    out.textContent = "No other saved progress yet.";
+    return;
+  }
+  store.mergeFrom(b.data);
+  await backupNow();
+  out.textContent =
+    "Done ✓ Progress from your other devices is here too. Nothing on this device was removed.";
+  updatePathBits();
+  if (!$("#view-home").hidden) renderHome();
+}
+
+// "Change my password".
+async function saveNewPassword() {
+  const v = $("#newPassword").value,
+    out = $("#pwMsg"),
+    problem = passwordProblem(v);
+  if (problem) {
+    out.textContent = problem;
+    return;
+  }
+  $("#savePassword").disabled = true;
+  out.textContent = "Saving…";
+  try {
+    await changePassword(v);
+    flag(STARTER_KEY, false);
+    out.textContent = "Saved ✓ Use this password next time you sign in.";
+    $("#newPassword").value = "";
+  } catch (x) {
+    out.textContent = x.message;
+  }
+  $("#savePassword").disabled = false;
+}
+
+// "Change my email". It changes only after they tap the link we email them.
+async function saveNewEmail() {
+  const out = $("#emailMsg"),
+    v = $("#newEmail").value;
+  $("#saveEmail").disabled = true;
+  out.textContent = "Sending…";
+  try {
+    await changeEmail(v);
+    out.textContent = `Check ${v.trim()} for a confirmation email and tap its link (your old inbox may get one too). Then sign in with the new email.`;
+    $("#newEmail").value = "";
+  } catch (x) {
+    out.textContent = x.message;
+  }
+  $("#saveEmail").disabled = false;
+}
+
+// Signs out: saves a last backup first (waiting no more than 6 seconds), then starts fresh.
+async function signOutHere(btn) {
+  btn.disabled = true;
+  btn.textContent = "Saving and signing out…";
+  try {
+    await soon(backupNow(), 6000);
+  } catch {
+    /* still sign out */
+  }
+  await signOut();
+  location.reload();
 }
 
 /* ---------- Account button in the top corner: who's signed in, sign out ---------- */
 const acctSheet = document.createElement("dialog");
+
+// Shows their first initial, and opens a small window with Sign out and Lock my journal.
 export function setupAccountButton() {
   const btn = $("#acctBtn");
   if (!authEnabled || !signedInUser) {
@@ -229,24 +255,16 @@ export function setupAccountButton() {
       renderJournal();
       acctSheet.close();
     });
-    $("#acctOut").addEventListener("click", async () => {
-      $("#acctOut").disabled = true;
-      $("#acctOut").textContent = "Saving and signing out…";
-      try {
-        await soon(backupNow(), 6000);
-      } catch {
-        /* still sign out */
-      }
-      await signOut();
-      location.reload();
-    });
+    $("#acctOut").addEventListener("click", () => signOutHere($("#acctOut")));
   };
 }
 
+// Other files can read signedInUser but not change it, so sign-in.js uses this.
 export const setSignedInUser = (value) => {
   signedInUser = value;
 };
 
+// Adds the window to the page, ready to open.
 export function initAccount() {
   acctSheet.className = "welcome-back acct-sheet";
   acctSheet.setAttribute("aria-label", "My account");

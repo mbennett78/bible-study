@@ -38,7 +38,6 @@ const people = () => [
 ];
 const old = {
   setup: { done: true, shown: true },
-  tourSeen: true,
   buddyMet: true,
   name: "Ann",
   owner: "ann",

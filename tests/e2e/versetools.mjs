@@ -34,7 +34,6 @@ try {
         nasbBibleId: "nasb95",
         nasbLabel: "NASB1995",
         setup: { done: true },
-        tourSeen: true,
         wordTipSeen: true,
         name: "Test",
         last: { book: "JHN", chapter: 3 },

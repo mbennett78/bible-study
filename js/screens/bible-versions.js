@@ -25,6 +25,7 @@ const FAVORITE_VERSIONS = [
 // Whoever looks after the keys sees every version on the plan in Settings without tapping
 // anything: the list loads by itself, once per visit to the app.
 let planVersionsLoaded = false;
+
 export function loadPlanVersionsOnce() {
   const card = $("#bibleTextCard");
   if (planVersionsLoaded || !card || card.hidden || !store.get("apiBibleKey")) return;
@@ -47,7 +48,12 @@ export function versionList() {
 // version plus the well-known versions on the key's plan that really open: each one is tested
 // with a single verse first, so nobody is offered a version that won't load. Checked once a
 // week (and whenever the key or plan changes). Versions someone turned off stay off.
-let planCheck = null;
+let planCheck = null; // the check that's running, so two never run at once
+
+//   1. Skip it for family members, or when it was done this week.
+//   2. Gather the versions already on, plus the well-known ones on the plan.
+//   3. Try one verse of each, and keep those that open.
+//   4. Save the list, and share it when this is the organizer.
 export function checkPlanVersions(force = false) {
   if (!store.get("apiBibleKey") || !navigator.onLine) return Promise.resolve(false);
   // A family member's versions are the ones the organizer shared, already checked. Checking again
@@ -119,6 +125,7 @@ function renderMyVersion() {
       : "You can also switch any time at the top of the Read page.";
 }
 
+// Draws the version switch at the top of the Read page, and the list in Settings.
 export function syncVersionSwitch() {
   renderMyVersion();
   const list = versionList();
@@ -151,10 +158,12 @@ export function syncVersionSwitch() {
   el.querySelector("select")?.addEventListener("change", (e) => pick(e.target.value));
 }
 
+// Called when the list was loaded with the button, so it doesn't load by itself again.
 export const setPlanVersionsLoaded = (value) => {
   planVersionsLoaded = value;
 };
 
+// Settings, Reading: the list for picking their own version.
 export function initBibleVersions() {
   $("#myVersion")?.addEventListener("change", (e) => {
     store.set("version", e.target.value);

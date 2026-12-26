@@ -237,7 +237,7 @@ try {
 
   // 3. Forgot password with the 6-digit code (the link may open in a different browser).
   {
-    const seed = { setup: { done: true }, tourSeen: true, name: "Mary" };
+    const seed = { setup: { done: true }, name: "Mary" };
     const { ctx, page } = await signInPage(browser, site.url, fake, { seed });
     await page.goto(site.url);
     await page.waitForTimeout(800);
@@ -319,7 +319,7 @@ try {
         user_metadata: { own_password: true },
       },
     };
-    const seed = { setup: { done: true }, tourSeen: true, owner: "dad" };
+    const seed = { setup: { done: true }, owner: "dad" };
     const { ctx, page } = await signInPage(browser, site.url, fake, { seed });
     await ctx.addInitScript((s) => localStorage.setItem("bible-study:auth", JSON.stringify(s)), old);
     await page.goto(site.url);
@@ -331,7 +331,7 @@ try {
 
   // 6. One tablet, two people: each journal stays with its owner.
   {
-    const seed = { setup: { done: true }, tourSeen: true };
+    const seed = { setup: { done: true } };
     const { ctx, page } = await signInPage(browser, site.url, fake, { seed });
     await page.goto(site.url);
     await page.waitForTimeout(800);

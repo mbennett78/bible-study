@@ -36,7 +36,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             wordTipSeen: true,
             last: { book: "ROM", chapter: 8 },
           }),

@@ -32,7 +32,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             name: "Mary",
             buddyMet: true,
             show: { buddyvisits: true },
@@ -335,7 +334,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             newsOff: true,
             name: "Grandma",
             buddyName: "Pip",
@@ -412,7 +410,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           newsOff: true,
         }),
       ),
@@ -441,7 +438,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             name: "Mary",
             buddyMet: true,
             show: { buddyvisits: true },
@@ -486,7 +482,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             name: "Mary",
             buddyMet: true,
             show: { buddyvisits: true },
@@ -548,7 +543,6 @@ try {
         apiBibleKey: "k",
         nasbBibleId: "x",
         setup: { done: true },
-        tourSeen: true,
         name: "Mary",
         buddyMet: true,
         show: { buddyvisits: true },
@@ -689,7 +683,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             name: "Mary",
             buddyMet: true,
             show: { buddyvisits: true },
@@ -727,7 +720,7 @@ try {
       if (!localStorage.getItem("bible-study:v1"))
         localStorage.setItem(
           "bible-study:v1",
-          JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true }),
+          JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true } }),
         );
       window.__starts = 0;
       window.SpeechRecognition = window.webkitSpeechRecognition = function () {
@@ -783,7 +776,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           buddyMet: true,
           micExplained: true,
           name: "Mary",

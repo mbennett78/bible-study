@@ -8,7 +8,6 @@ const saved = () => ({
   dataVersion: 2,
   name: "Ann",
   setup: { done: true },
-  tourSeen: true,
   buddyMet: true,
   read: { "GEN.1": at },
   entries: { e1: { kind: "day", text: "dear diary", created: at, updated: at } },

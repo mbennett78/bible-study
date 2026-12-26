@@ -109,6 +109,7 @@ const lateNow = () => {
 
 const LATE_NAP_MS = 45000;
 const SIT_AFTER_MS = 12000;
+// Keeps a number between lo and hi.
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 // What he says back, so it never sounds the same twice in a row.

@@ -21,7 +21,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           wordTipSeen: true,
           name: "Mary",
           whatsNewSeen: "9999",

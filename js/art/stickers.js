@@ -4,6 +4,7 @@
 // Each is an SVG body for viewBox "0 0 100 100".
 const O = `stroke="#3b2b20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 const skin = "#e9b98f", hair = "#6b4528", gray = "#d7d2ca";
+// The parts the people share: a face, and a robe with a sash.
 const face = (x, y, r = 10) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${skin}" ${O}/><circle cx="${x - r * .35}" cy="${y - 1}" r="1.6" fill="#3b2b20"/><circle cx="${x + r * .35}" cy="${y - 1}" r="1.6" fill="#3b2b20"/><path d="M${x - 3} ${y + r * .4} Q ${x} ${y + r * .65} ${x + 3} ${y + r * .4}" fill="none" stroke="#3b2b20" stroke-width="1.6" stroke-linecap="round"/>`;
 const robe = (x, top, w, h, fill, sash = "#c08a3e") => `<path d="M${x - w / 2} ${top + h} C ${x - w / 2 + 2} ${top + 10}, ${x - w / 3} ${top}, ${x} ${top} C ${x + w / 3} ${top}, ${x + w / 2 - 2} ${top + 10}, ${x + w / 2} ${top + h} Z" fill="${fill}" ${O}/><path d="M${x - w / 2 + 6} ${top + h * .45} L ${x + w / 2 - 6} ${top + h * .45}" stroke="${sash}" stroke-width="4"/>`;
 

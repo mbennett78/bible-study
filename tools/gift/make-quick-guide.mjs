@@ -16,7 +16,6 @@ const SEED = {
   apiBibleKey: "k",
   nasbBibleId: "x",
   setup: { done: true, look: true, version: true, password: true },
-  tourSeen: true,
   newsOff: true,
   buddyMet: true,
   wordTipSeen: true,

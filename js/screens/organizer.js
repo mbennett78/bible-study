@@ -6,10 +6,13 @@ import { FAMILY } from "../core/text.js";
 import { loadPlanVersionsOnce } from "./bible-versions.js";
 import { LOOKS, LOOK_GROUPS } from "./looks.js";
 
-// Family organizer tools: only the organizer's account ever sees them.
+export let organizerHere = false; // true once this is known to be the organizer's account
+
+/* ---------- Sharing the Bible versions ---------- */
+
 // The organizer's keys and versions go to the family account the moment they're saved,
 // so there's no separate "share" step. Family members never see the key itself.
-export let organizerHere = false;
+// Answers with a few words to show beside Save, or "" when there's nothing to share.
 export async function saveForFamily() {
   if (!authEnabled || !organizerHere || !store.get("apiBibleKey") || store.get("apiBibleKey") === FAMILY)
     return "";
@@ -35,6 +38,13 @@ export async function saveForFamily() {
   }
 }
 
+/* ---------- Opening the tools ---------- */
+
+// Decides whether to show the organizer's tools.
+//   1. Ask the account whether this is the organizer. For everyone else, hide them.
+//   2. Draw the parts: the family, the family code and the looks count.
+//   3. Move the Bible keys here from Reading.
+//   4. Load the lists when the tools are opened, not before.
 export async function organizerGate(org) {
   org.dataset.ready = "1";
   if (!(await isOrganizer())) {
@@ -42,11 +52,9 @@ export async function organizerGate(org) {
     $("#bibleTextCard").hidden = true;
     return;
   }
-  {
-    org.dataset.ready = "1";
-    organizerHere = true;
-    // Everyday things first: the people, the code to join, then the Bible keys and look counts.
-    org.innerHTML = `
+  organizerHere = true;
+  // Everyday things first: the people, the code to join, then the Bible keys and look counts.
+  org.innerHTML = `
       <details class="set-part" id="familyPanel" open><summary><h2>My family</h2><small>Who's in, passwords, helper use</small></summary>
         <div id="familyPanelBody"><p class="muted small-print">Loading…</p></div></details>
       <details class="set-part" id="familyCode"><summary><h2>Family code</h2><small>Invite someone new</small></summary>
@@ -55,28 +63,27 @@ export async function organizerGate(org) {
       <details class="set-part" id="familyLooks"><summary><h2>Looks in use</h2><small>How many use each one</small></summary>
         <p class="muted small-print">Counts only: it never shows who uses which look.</p>
         <button class="small" id="familyLooksGo">Count the looks</button><div id="familyLooksOut"></div></details>`;
-    // The Bible keys part moves here from Reading, with its "save for everyone" button.
-    const keys = $("#bibleTextCard");
-    keys.classList.remove("card");
-    $("#familyCode").after(keys);
-    keys.insertAdjacentHTML(
-      "beforeend",
-      `<div id="familyKeyCard"><h3>For the whole family</h3>
+  // The Bible keys part moves here from Reading, with its "save for everyone" button.
+  const keys = $("#bibleTextCard");
+  keys.classList.remove("card");
+  $("#familyCode").after(keys);
+  keys.insertAdjacentHTML(
+    "beforeend",
+    `<div id="familyKeyCard"><h3>For the whole family</h3>
         <p class="muted small-print">Tapping Save, or turning a version on or off, saves it for the whole family by itself. Everyone's reading counts toward your 5,000 a month.</p>
         <p class="small-print" id="familyKeyMsg">${store.get("familySyncedAt") ? "Saved for the whole family ✓" : ""}</p>
         <button class="small" id="shareFamilyKey">Save for the family again</button></div>`,
-    );
-    $("#bibleTextCard").hidden = false;
-    $("#organizerBox").hidden = false;
-    $("#organizerBox").addEventListener("toggle", () => {
-      if ($("#organizerBox").open) {
-        renderFamilyCode();
-        renderFamilyPanel();
-        loadPlanVersionsOnce();
-      }
-    });
-    if (!$("#view-settings").hidden) loadPlanVersionsOnce();
-  }
+  );
+  $("#bibleTextCard").hidden = false;
+  $("#organizerBox").hidden = false;
+  $("#organizerBox").addEventListener("toggle", () => {
+    if ($("#organizerBox").open) {
+      renderFamilyCode();
+      renderFamilyPanel();
+      loadPlanVersionsOnce();
+    }
+  });
+  if (!$("#view-settings").hidden) loadPlanVersionsOnce();
   $("#familyLooksGo").addEventListener("click", renderFamilyLooks);
   $("#shareFamilyKey").addEventListener("click", async () => {
     const out = $("#familyKeyMsg");
@@ -89,6 +96,8 @@ export async function organizerGate(org) {
     if (!/✓/.test(said)) out.textContent = said.trim().replace(/^\(|\)$/g, "");
   });
 }
+
+/* ---------- Looks in use ---------- */
 
 // Family-level look counts: one bar per look, most used first. Counts come from everyone's
 // own backup (the look they chose), added up inside Supabase; no names come back.
@@ -113,8 +122,9 @@ async function renderFamilyLooks() {
     : `<p class="muted small-print">No one has a saved backup yet, so there's nothing to count.</p>`;
 }
 
-// The organizer's family panel: who's in the family, the Bible helper allowance this month,
-// and add / new temporary password / remove.
+/* ---------- What to say when something goes wrong ---------- */
+
+// The family-admin function answers with a short word; these are the friendly versions.
 const ADMIN_SAYS = {
   setup:
     "The family panel isn't switched on yet. In Supabase, add the Edge Function named family-admin (see docs/SETUP.md), then tap Try again.",
@@ -133,7 +143,12 @@ const ADMIN_SAYS = {
   action:
     "This needs the newest family-admin function. In Supabase, open Edge Functions, family-admin, and paste in the new code from supabase/functions/family-admin/index.ts, then Deploy.",
 };
+const adminSays = (r) => ADMIN_SAYS[r?.error] || "Something went wrong. Please try again in a minute.";
+
+/* ---------- Family code ---------- */
+
 // The family code: see it, send it, change it, or turn it off.
+// A new one is suggested from these words, such as LAMP-0423-RIVER.
 const CODE_WORDS = [
   "LAMP",
   "OLIVE",
@@ -159,6 +174,8 @@ function newFamilyCode() {
 
 // Saved without dashes; shown with one wherever letters and numbers meet, so it's easy to copy.
 const showCode = (c) => String(c || "").replace(/([A-Z])(?=\d)|(\d)(?=[A-Z])/g, "$&-");
+
+// Draws the code, with buttons to send it, change it or turn it off.
 async function renderFamilyCode(res) {
   const body = $("#familyCodeBody");
   if (!body) return;
@@ -217,11 +234,16 @@ async function renderFamilyCode(res) {
   });
 }
 
-const adminSays = (r) => ADMIN_SAYS[r?.error] || "Something went wrong. Please try again in a minute.";
+/* ---------- My family ---------- */
+
+// A date such as "Dec 26, 2026", or "never".
 const when = (iso) =>
   iso
     ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
     : "never";
+
+// Draws the family list: who's in, the Bible helper allowance this month, and a form to add
+// someone. Then it makes the buttons work.
 async function renderFamilyPanel() {
   const body = $("#familyPanelBody");
   if (!body) return;
@@ -259,79 +281,84 @@ async function renderFamilyPanel() {
       <label class="field">Temporary password<input id="famPw" type="text" autocomplete="off" minlength="6"></label>
       <p class="muted small-print">Send them the app link and this password. They choose their own password the first time they sign in.</p>
       <button class="small" id="famAddGo">Add to the family</button><p class="small-print" id="famAddMsg"></p></details>`;
-  body.querySelectorAll("[data-fam-pw]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const li = b.closest("li"),
-        f = li.querySelector(".fam-form");
-      f.hidden = false;
-      f.innerHTML = `<label class="field">New temporary password<input type="text" class="fam-newpw" autocomplete="off" minlength="6"></label>
+  const each = (part, act) =>
+    body.querySelectorAll(part).forEach((b) => b.addEventListener("click", () => act(b.closest("li"))));
+  each("[data-fam-pw]", newPasswordFor);
+  each("[data-fam-email]", newEmailFor);
+  each("[data-fam-rm]", removeFromFamily);
+  $("#famAddGo").addEventListener("click", addToFamily);
+}
+
+// Opens a small form under someone's name, with Save and Cancel. Save calls send(). When
+// that works, it shows the words in done; otherwise it says what went wrong.
+function openPersonForm(li, fields, send, done) {
+  const f = li.querySelector(".fam-form");
+  f.hidden = false;
+  f.innerHTML = `${fields}
       <button class="small" data-go>Save</button> <button class="quiet-link" data-cancel>Cancel</button><p class="small-print" data-msg></p>`;
-      f.querySelector("[data-cancel]").onclick = () => {
-        f.hidden = true;
-      };
-      f.querySelector("[data-go]").onclick = async () => {
-        const out = f.querySelector("[data-msg]");
-        out.textContent = "Saving…";
-        const res = await familyAdmin("password", {
-          id: li.dataset.id,
-          password: f.querySelector(".fam-newpw").value,
-        });
-        out.textContent = res?.ok
-          ? "Saved ✓ Tell them this password. They'll choose their own when they sign in."
-          : adminSays(res);
-      };
-    }),
+  f.querySelector("[data-cancel]").onclick = () => {
+    f.hidden = true;
+  };
+  f.querySelector("[data-go]").onclick = async () => {
+    const out = f.querySelector("[data-msg]");
+    out.textContent = "Saving…";
+    const res = await send(f);
+    out.textContent = res?.ok ? done : adminSays(res);
+  };
+}
+
+// A temporary password for someone who forgot theirs.
+function newPasswordFor(li) {
+  openPersonForm(
+    li,
+    `<label class="field">New temporary password<input type="text" class="fam-newpw" autocomplete="off" minlength="6"></label>`,
+    (f) => familyAdmin("password", { id: li.dataset.id, password: f.querySelector(".fam-newpw").value }),
+    "Saved ✓ Tell them this password. They'll choose their own when they sign in.",
   );
-  body.querySelectorAll("[data-fam-email]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const li = b.closest("li"),
-        f = li.querySelector(".fam-form");
-      f.hidden = false;
-      f.innerHTML = `<label class="field">Their new email<input type="email" class="fam-newemail" autocomplete="off"></label>
-      <p class="muted small-print">Same account: their notes, journal and place stay with them. They sign in with the new email from now on, with the same password.</p>
-      <button class="small" data-go>Save</button> <button class="quiet-link" data-cancel>Cancel</button><p class="small-print" data-msg></p>`;
-      f.querySelector("[data-cancel]").onclick = () => {
-        f.hidden = true;
-      };
-      f.querySelector("[data-go]").onclick = async () => {
-        const out = f.querySelector("[data-msg]");
-        out.textContent = "Saving…";
-        const res = await familyAdmin("email", {
-          id: li.dataset.id,
-          email: f.querySelector(".fam-newemail").value,
-        });
-        if (res?.ok) {
-          out.textContent = "Saved ✓ Tell them to sign in with the new email.";
-          setTimeout(renderFamilyPanel, 1800);
-        } else out.textContent = adminSays(res);
-      };
-    }),
+}
+
+// A new email for someone, on the same account.
+function newEmailFor(li) {
+  openPersonForm(
+    li,
+    `<label class="field">Their new email<input type="email" class="fam-newemail" autocomplete="off"></label>
+      <p class="muted small-print">Same account: their notes, journal and place stay with them. They sign in with the new email from now on, with the same password.</p>`,
+    async (f) => {
+      const res = await familyAdmin("email", {
+        id: li.dataset.id,
+        email: f.querySelector(".fam-newemail").value,
+      });
+      if (res?.ok) setTimeout(renderFamilyPanel, 1800); // time to read the message first
+      return res;
+    },
+    "Saved ✓ Tell them to sign in with the new email.",
   );
-  body.querySelectorAll("[data-fam-rm]").forEach((b) =>
-    b.addEventListener("click", async () => {
-      const li = b.closest("li"),
-        who = li.querySelector("strong").textContent;
-      if (
-        !confirm(
-          `Remove ${who} from the family? They won't be able to sign in, and their saved backup is deleted. This can't be undone.`,
-        )
-      )
-        return;
-      const res = await familyAdmin("remove", { id: li.dataset.id });
-      if (res?.ok) renderFamilyPanel();
-      else alert(adminSays(res));
-    }),
-  );
-  $("#famAddGo").addEventListener("click", async () => {
-    const out = $("#famAddMsg");
-    out.textContent = "Adding…";
-    const res = await familyAdmin("add", {
-      name: $("#famName").value,
-      email: $("#famEmail").value,
-      password: $("#famPw").value,
-    });
-    if (res?.ok) {
-      renderFamilyPanel();
-    } else out.textContent = adminSays(res);
+}
+
+// Removes someone, after asking to be sure.
+async function removeFromFamily(li) {
+  const who = li.querySelector("strong").textContent;
+  if (
+    !confirm(
+      `Remove ${who} from the family? They won't be able to sign in, and their saved backup is deleted. This can't be undone.`,
+    )
+  )
+    return;
+  const res = await familyAdmin("remove", { id: li.dataset.id });
+  if (res?.ok) renderFamilyPanel();
+  else alert(adminSays(res));
+}
+
+// Adds the person typed into the form.
+async function addToFamily() {
+  const out = $("#famAddMsg");
+  out.textContent = "Adding…";
+  const res = await familyAdmin("add", {
+    name: $("#famName").value,
+    email: $("#famEmail").value,
+    password: $("#famPw").value,
   });
+  if (res?.ok) {
+    renderFamilyPanel();
+  } else out.textContent = adminSays(res);
 }

@@ -192,6 +192,8 @@ const APP_Q =
 const NOT_APP =
   /\b(bethlehem|jerusalem|egypt|israel|jesus|god|lord|moses|paul|david|abraham|heaven|sin|baptism|church|verse mean|bible say)\b/i;
 
+// Finds the how-to that fits a question about using the app. Answers null when the question isn't
+// about the app, so the Bible helper can take it instead.
 export function guideAnswer(q) {
   const t = String(q || "")
     .toLowerCase()
@@ -255,6 +257,7 @@ export function seasonNow(now = new Date(), easter = null) {
   return null;
 }
 
+// "1 chapter", "2 chapters".
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 // "How long have I been studying?" in plain words.

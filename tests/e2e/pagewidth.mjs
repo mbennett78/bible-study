@@ -29,7 +29,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           name: "Mary",
           newsOff: true,
           show: { buddy: false },

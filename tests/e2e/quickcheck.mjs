@@ -29,7 +29,6 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
-            tourSeen: true,
             wordTipSeen: true,
             style: look,
             lookPicked: true,
