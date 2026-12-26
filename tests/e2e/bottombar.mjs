@@ -93,7 +93,7 @@ try {
       await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view); await page.waitForTimeout(300);
       const m = await page.evaluate(() => { const box = (s) => document.querySelector(s).getBoundingClientRect(), b = box("#refButton"), l = document.querySelector("#refLabel"); return { w: Math.round(b.width), h: Math.round(b.height), cut: l.scrollWidth - l.clientWidth, bar: Math.round(box(".topbar").height), menu: Math.round(box("#menuBtn").right), wide: document.documentElement.scrollWidth - innerWidth, hit: Boolean(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest("#refButton")) }; });
       if (width < 700) check(`${width}px, text ${uiScale}%, ${view}: the book button is big, and its whole name shows`, m.h >= 44 && m.w >= width * .55 && m.cut <= 0 && m.hit && m.menu <= width && m.wide <= 0, JSON.stringify(m));
-      else check(`iPad, ${view}: the top bar stays on one line`, m.bar < 70 && m.hit, JSON.stringify(m));
+      else check(`iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages under it" : ""}, and the book name shows whole`, m.bar < (view === "read" ? 122 : 70) && m.hit && m.cut <= 0 && m.menu <= width, JSON.stringify(m));
     }
     await page.click("#refButton"); await page.waitForTimeout(300);
     check(`${width}px: it opens the book list, with Close in the corner`, await page.evaluate(() => { const p = document.querySelector("#picker"), c = document.querySelector("#pickerClose").getBoundingClientRect(); return p.open && p.getBoundingClientRect().right - c.right < 40; }));

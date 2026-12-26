@@ -9,7 +9,11 @@
 //   reader()     the element holding the Bible text
 //   top()        where the readable part of the page starts, in pixels from the top
 //   left()       how much of the left edge a side menu takes, in pixels
-//   content()    { title, items: [{ start, end, ref, html }], foot } or null while loading
+//   content()    { title, items: [{ start, end, ref, html }], foot } or null while loading,
+//                or { key, words, at, value }: another passage to read, opened at verse `at`
+//   choices()    [[value, label]]: what it can show. Left out, it only shows notes.
+//   choose(v)    one of them was picked
+//   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
 const MIN = 0.2, SHUT = 0.13, MAX = 0.78, BIG = 0.75;
@@ -17,14 +21,15 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const MARKS = ".v, .verse-num, .chapter-num, [data-number]";
 const numOf = (m) => (m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10) || 0);
 
-export function createSplit({ reader, top, left = () => 0, content, size, onClose }) {
+export function createSplit({ reader, top, left = () => 0, content, size, onClose, choices = null, choose = () => {}, onPlace = () => {} }) {
   const pane = Object.assign(document.createElement("aside"), { id: "splitPane", className: "split-pane", hidden: true });
-  pane.setAttribute("aria-label", "Verse notes");
-  pane.innerHTML = `<div class="sp-bar" role="separator" tabindex="0" aria-label="Size of the notes. Drag, or use the arrow keys." aria-valuemin="${MIN * 100}" aria-valuemax="${MAX * 100}"><span aria-hidden="true"></span></div>
-    <div class="sp-head"><strong class="sp-title"></strong><button type="button" class="sp-follow" hidden>Follow my place</button><button type="button" class="ws-close sp-x" aria-label="Close the notes">✕</button></div>
+  pane.setAttribute("aria-label", "Split screen");
+  pane.innerHTML = `<div class="sp-bar" role="separator" tabindex="0" aria-label="Size of the split screen. Drag, or use the arrow keys." aria-valuemin="${MIN * 100}" aria-valuemax="${MAX * 100}"><span aria-hidden="true"></span></div>
+    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<button type="button" class="sp-follow" hidden>Follow my place</button><button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
     <div class="sp-body" tabindex="0" role="region" aria-label="Notes"></div>`;
   document.body.append(pane);
-  const bar = pane.querySelector(".sp-bar"), body = pane.querySelector(".sp-body"), again = pane.querySelector(".sp-follow");
+  const bar = pane.querySelector(".sp-bar"), body = pane.querySelector(".sp-body"), again = pane.querySelector(".sp-follow"), title = pane.querySelector(".sp-title");
+  let shown = null, placeTimer = 0; // the other passage, when that is what it shows
   let items = [], following = true, now = null, pinned = null, before = null;
 
   const isOpen = () => !pane.hidden;
@@ -45,7 +50,7 @@ export function createSplit({ reader, top, left = () => 0, content, size, onClos
   const resize = (v) => { size({ ...size(), [key()]: Math.min(MAX, Math.max(MIN, v)) }); layout(); follow(); };
 
   /* ----- Keeping up with the reader ----- */
-  const marks = () => [...reader().querySelectorAll(MARKS)].filter((m) => !m.closest(".footnotes") && numOf(m));
+  const marks = (root = reader()) => [...root.querySelectorAll(MARKS)].filter((m) => !m.closest(".footnotes") && numOf(m));
   // A line just under the top of the text. The last verses of a page may never scroll up that far,
   // so over the last stretch the line moves down to meet them.
   const lineAt = () => {
@@ -92,13 +97,36 @@ export function createSplit({ reader, top, left = () => 0, content, size, onClos
   function render() {
     if (!isOpen()) return;
     const c = content();
+    if (choices) title.replaceChildren(...choices().map(([v, label]) => new Option(label, v, false, v === (c?.value || ""))));
+    else title.textContent = c?.title || "Notes";
+    if (c?.key) { showWords(c); return; }
+    shown = null;
     items = c?.items || []; now = null; pinned = null;
-    pane.querySelector(".sp-title").textContent = c?.title || "Notes";
     body.innerHTML = !c ? `<p class="muted">Loading the notes…</p>`
       : items.length ? items.map((x, i) => `<article class="sp-note" data-i="${i}"><h3><button type="button" class="sp-ref" data-go="${x.start}" aria-label="Go to verse ${esc(x.ref)}">${esc(x.ref)}</button> ${esc(x.head)}</h3>${x.html}</article>`).join("") + (c.foot || "")
       : `<p class="muted">There are no verse notes for this chapter yet.</p>`;
     setFollowing(true);
   }
+  // Another passage to read: it scrolls by itself, and keeps its own place.
+  function showWords({ key, words, at }) {
+    if (shown === key) return;
+    items = []; now = null; pinned = null; again.hidden = true;
+    body.innerHTML = words ? `<div class="reader sp-words">${words}</div>` : `<p class="muted">Loading the passage…</p>`;
+    body.scrollTop = 0;
+    if (!words) { shown = null; return; }
+    shown = key;
+    const m = at > 1 && marks(body).find((x) => numOf(x) === at);
+    if (m) body.scrollTop += m.getBoundingClientRect().top - body.getBoundingClientRect().top - 1;
+  }
+  title.addEventListener("change", () => choose(title.value));
+  body.addEventListener("scroll", () => {
+    clearTimeout(placeTimer);
+    if (shown) placeTimer = setTimeout(() => {
+      if (!shown || !isOpen()) return;
+      const line = body.getBoundingClientRect().top, m = marks(body).find((x) => x.getBoundingClientRect().top >= line);
+      if (m) onPlace(numOf(m));
+    }, 200);
+  }, { passive: true });
   body.addEventListener("click", (e) => { const b = e.target.closest(".sp-ref"); if (b) goTo(Number(b.dataset.go)); });
   again.addEventListener("click", () => setFollowing(true));
   // Only a person's own scrolling lets go, never the pane's.
@@ -146,7 +174,7 @@ export function createSplit({ reader, top, left = () => 0, content, size, onClos
       if (open === isOpen()) return;
       pane.hidden = !open;
       document.body.classList.toggle("split-on", open);
-      if (open) { layout(); render(); } else { document.body.classList.remove("split-side"); items = []; now = null; }
+      if (open) { layout(); render(); } else { document.body.classList.remove("split-side"); items = []; now = null; shown = null; }
     },
   };
 }
