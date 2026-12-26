@@ -22,3 +22,16 @@ test("every module the app opens with is in the offline list", () => {
     [],
   );
 });
+
+test("every style file is linked in the page and in the offline list, layout.css last", () => {
+  const linked = [...readFileSync("index.html", "utf8").matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(
+    (m) => m[1],
+  );
+  const files = readdirSync("styles").map((f) => `styles/${f}`);
+  assert.deepEqual([...linked].sort(), files.sort());
+  assert.deepEqual(
+    linked.filter((f) => !list.includes(f)),
+    [],
+  );
+  assert.equal(linked.at(-1), "styles/layout.css");
+});

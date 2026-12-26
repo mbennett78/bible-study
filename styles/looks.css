@@ -1,0 +1,896 @@
+/* The looks (themes): each one sets the color variables from base.css and its own details. */
+
+/* ---------- Classic look: dark brown-gray desk, white pages, olive and cross, nothing moves ---------- */
+:root[data-style="classic"] {
+  --page: #403e3b;
+  --page-deep: #312f2d;
+  --on-page: #f3f1ed;
+  --on-page-muted: #c2bab1;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #24201d;
+  --muted: #67615a;
+  --line: #e3dfda;
+  --accent: #616b57;
+  --accent-soft: #eff0e8;
+  --warm: #8c6e54;
+  --gold: #a8957a;
+  --verse: #9b948d;
+  --sky-top: #e9e7e3;
+  --sky-low: #fbfaf8;
+  --far-hill: #c9c3bb;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+
+/* Calm looks stay perfectly still unless Lively pictures is chosen. */
+:root[data-still]:not([data-graphics="full"]) *, :root[data-still]:not([data-graphics="full"]) *::before,
+:root[data-still]:not([data-graphics="full"]) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-still] .mascot, :root[data-still] #confetti { display: none !important; }
+.cl-sky-top { stop-color: #e6e3de; }
+.cl-sky-low { stop-color: #fbfaf8; }
+.cl-hill { fill: #8f8378; }
+.cl-hill.far { fill: #c4bcb2; }
+.cl-cross rect { fill: #4a3f36; }
+.cl-stem { fill: none; stroke: #6b5c4e; stroke-width: 2; stroke-linecap: round; }
+.cl-leaf { fill: #7d8a6e; stroke: #5f6b52; stroke-width: .5; }
+.cl-olive { fill: #4b4a3a; }
+.cl-rule { stroke: #d8d2ca; stroke-width: 1; }
+.cl-band { fill: #f3f1ee; stroke: #e1dcd5; }
+.classic-strip .cl-cross rect { fill: #5a4d42; }
+.classic-flourish .cl-cross rect { fill: #8a7a6b; }
+
+/* Classic 1: a soft sun and a few clouds. */
+.cl-sun { fill: #f1deb0; }
+.cl-cloud ellipse { fill: #ffffff; opacity: .85; }
+
+/* Classic 2: navy, blues and warm browns, otherwise just like Classic 1. */
+:root[data-style="classic2"] {
+  --page: #172136;
+  --page-deep: #101828;
+  --on-page: #eef2f8;
+  --on-page-muted: #aeb9cc;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #1c2433;
+  --muted: #596475;
+  --line: #dde3ec;
+  --accent: #2c3e5c;
+  --accent-soft: #e8edf5;
+  --warm: #7a5a40;
+  --gold: #a88a64;
+  --verse: #8a95a8;
+  --sky-top: #dfe7f1;
+  --sky-low: #f6f8fb;
+  --far-hill: #9fb0c6;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="classic2"] .cl-sky-top { stop-color: #b9cbe0; }
+:root[data-style="classic2"] .cl-sky-low { stop-color: #eef3f9; }
+:root[data-style="classic2"] .cl-hill { fill: #7a5a40; }
+:root[data-style="classic2"] .cl-hill.far { fill: #8ea3be; }
+:root[data-style="classic2"] .cl-cross rect { fill: #2a2018; }
+:root[data-style="classic2"] .cl-stem { stroke: #5a4232; }
+:root[data-style="classic2"] .cl-leaf { fill: #6f8a8c; stroke: #4f6668; }
+:root[data-style="classic2"] .cl-olive { fill: #2c3e5c; }
+:root[data-style="classic2"] .cl-sun { fill: #f6e7c3; }
+:root[data-style="classic2"] .cl-rule { stroke: #cfd8e4; }
+:root[data-style="classic2"] .cl-band { fill: #eef2f8; stroke: #d8e0eb; }
+:root[data-style="classic2"] .classic-strip .cl-cross rect { fill: #3a2c22; }
+:root[data-style="classic2"] .classic-flourish .cl-cross rect { fill: #8a96a8; }
+:root[data-style="classic2"] .cl-birds .m-bird { stroke: #2c3e5c; }
+:root[data-style="classic2"] .vine { opacity: .5; }
+:root[data-style="classic2"] .vine .leaf { fill: #8a96a8; }
+:root[data-style="classic"] .vine { opacity: .5; }
+:root[data-style="classic"] .vine .leaf { fill: #8f8a80; }
+:root[data-still] .reader { font-family: var(--serif); }
+:root[data-still] .notes-card { border-top: 3px solid var(--accent); }
+@media (prefers-color-scheme: dark) {
+  :root[data-style="classic2"]:not([data-theme="light"]) {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #1c2433;
+    --muted: #596475;
+    --line: #dde3ec;
+    --accent: #2c3e5c;
+    --accent-soft: #e8edf5;
+    --page: #172136;
+    --page-deep: #101828;
+    color-scheme: light;
+  }
+  :root[data-style="classic"]:not([data-theme="light"]) {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #24201d;
+    --muted: #67615a;
+    --line: #e3dfda;
+    --accent: #616b57;
+    --accent-soft: #eff0e8;
+    --page: #312f2d;
+    --page-deep: #272523;
+    color-scheme: light;
+  }
+}
+.path-cards.four { grid-auto-rows: 1fr; }
+.path-cards.four .path-card { display: flex; flex-direction: column; }
+.path-cards.four .path-card .pc-actions { margin-top: auto; padding-top: 10px; }
+.share-key { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.share-key > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.share-url { word-break: break-all; background: var(--accent-soft); padding: 8px; border-radius: 8px; }
+.invite-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-total) + 20px);
+  transform: translateX(-50%);
+  width: min(92vw, 460px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .25);
+  z-index: 60;
+}
+.invite-toast p { margin: 0 0 8px; }
+
+/* ---------- Wooden Cross look: warm wood browns with gray and white, matched to the wooden cross picture ---------- */
+:root[data-style="wood"] {
+  /* matched to the photo: slate-blue sky, weathered gray-brown wood, golden horizon */
+  --page: #3d4659;
+  --page-deep: #2f3747;
+  --on-page: #f3f4f8;
+  --on-page-muted: #c2c8d6;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #23262e;
+  --muted: #6b6f7c;
+  --line: #e1e3ea;
+  --accent: #3d4659;
+  --accent-soft: #eef0f5;
+  --warm: #b9855a;
+  --gold: #c9a25a;
+  --verse: #9a9eab;
+  --sky-top: #e3e7f2;
+  --sky-low: #f7f3ea;
+  --far-hill: #c9ccd6;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="wood"]:not([data-theme="light"]) {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #23262e;
+    --muted: #6b6f7c;
+    --line: #e1e3ea;
+    --accent: #3d4659;
+    --accent-soft: #eef0f5;
+    --page: #2f3747;
+    --page-deep: #252b38;
+    color-scheme: light;
+  }
+}
+:root[data-style="wood"] .cl-cross rect { fill: #6b5243; }
+:root[data-style="wood"] .cl-band { fill: #eef0f5; stroke: #e1e3ea; }
+:root[data-style="wood"] .cl-leaf { fill: #8d9180; stroke: #6c705f; }
+:root[data-style="wood"] .vine { opacity: .4; }
+:root[data-style="wood"] .vine .leaf { fill: #9aa2b6; }
+:root[data-style="wood"] .notes-card { border-color: var(--gold); }
+:root[data-style="wood"] .strongs-num { color: #6b5243; background: #f6efe2; }
+.photo-scene {
+  position: relative;
+  display: block;
+  width: calc(100% + 36px);
+  margin: -22px -18px 16px;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  aspect-ratio: 360 / 170;
+  background: #e9e4de;
+}
+.photo-scene > svg, .photo-scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* ---------- Still and seasonal looks: Sage, Nativity, Easter, Thanksgiving, Christmas ---------- */
+:root[data-style="nativity"] {
+  /* navy night, desert beige, stable brown, palm green, star gold */
+  --page: #141d34;
+  --page-deep: #0e1526;
+  --on-page: #f6f1e4;
+  --on-page-muted: #c7c2b2;
+  --bg: #fffdf8;
+  --surface: #ffffff;
+  --text: #1f2230;
+  --muted: #666359;
+  --line: #e8e1d2;
+  --accent: #2b3a5c;
+  --accent-soft: #f3ecdc;
+  --warm: #8a5a3a;
+  --gold: #d8a94e;
+  --verse: #a39a86;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="easter"] {
+  /* lavender dawn, cream, sage green, soft gold */
+  --page: #5e5578;
+  --page-deep: #4b4462;
+  --on-page: #faf6ee;
+  --on-page-muted: #d8d0e4;
+  --bg: #fffdf9;
+  --surface: #ffffff;
+  --text: #2b2733;
+  --muted: #6a6471;
+  --line: #ebe5ee;
+  --accent: #5e5578;
+  --accent-soft: #f1ecf4;
+  --warm: #c98e6a;
+  --gold: #c9a45a;
+  --verse: #a59cae;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="fall"] {
+  /* rust, harvest gold, bark brown, cream, deep green */
+  --page: #5a3220;
+  --page-deep: #472718;
+  --on-page: #fbf4e6;
+  --on-page-muted: #e1c9a8;
+  --bg: #fffcf5;
+  --surface: #ffffff;
+  --text: #2e2218;
+  --muted: #705f4f;
+  --line: #ecdfcb;
+  --accent: #4a2f22;
+  --accent-soft: #f6ead6;
+  --warm: #b5652e;
+  --gold: #d9a441;
+  --verse: #ab9a85;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="christmas"] {
+  /* evergreen, deep red, gold, cream */
+  --page: #1f3a2e;
+  --page-deep: #172d23;
+  --on-page: #fbf6ea;
+  --on-page-muted: #c9d3c4;
+  --bg: #fffdf7;
+  --surface: #ffffff;
+  --text: #22261f;
+  --muted: #61645b;
+  --line: #e7e2d4;
+  --accent: #7a3636;
+  --accent-soft: #f6ece2;
+  --warm: #a8443a;
+  --gold: #d4b062;
+  --verse: #a29c8c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="nativity"]:not([data-theme="light"]) {
+    --bg: #fffdf8;
+    --surface: #ffffff;
+    --text: #1f2230;
+    --muted: #666359;
+    --line: #e8e1d2;
+    --accent: #2b3a5c;
+    --accent-soft: #f3ecdc;
+    --page: #141c31;
+    --page-deep: #0f1526;
+    color-scheme: light;
+  }
+  :root[data-style="easter"]:not([data-theme="light"]) {
+    --bg: #fffdf9;
+    --surface: #ffffff;
+    --text: #2b2733;
+    --muted: #6a6471;
+    --line: #ebe5ee;
+    --accent: #5e5578;
+    --accent-soft: #f1ecf4;
+    --page: #3f3953;
+    --page-deep: #322d43;
+    color-scheme: light;
+  }
+  :root[data-style="fall"]:not([data-theme="light"]) {
+    --bg: #fffcf5;
+    --surface: #ffffff;
+    --text: #2e2218;
+    --muted: #705f4f;
+    --line: #ecdfcb;
+    --accent: #4a2f22;
+    --accent-soft: #f6ead6;
+    --page: #3f2417;
+    --page-deep: #321c11;
+    color-scheme: light;
+  }
+  :root[data-style="christmas"]:not([data-theme="light"]) {
+    --bg: #fffdf7;
+    --surface: #ffffff;
+    --text: #22261f;
+    --muted: #61645b;
+    --line: #e7e2d4;
+    --accent: #7a3636;
+    --accent-soft: #f6ece2;
+    --page: #172d23;
+    --page-deep: #11231b;
+    color-scheme: light;
+  }
+}
+:root[data-style="nativity"] .reader, :root[data-style="christmas"] .reader { font-family: var(--serif); }
+:root[data-style="nativity"] .notes-card, :root[data-style="christmas"] .notes-card {
+  border-top: 3px solid var(--gold);
+}
+:root[data-style="nativity"] .vine .leaf { fill: #7b7a5e; }
+:root[data-style="christmas"] .vine .leaf { fill: #3f6b4f; }
+:root[data-style="easter"] .vine .leaf { fill: #9aa889; }
+:root[data-style="fall"] .vine .leaf { fill: #b9773c; }
+
+/* Classic 2: the loaves and fish, softly lit; the light breathes gently in Lively pictures. */
+.lf-loaf { fill: #c99a5b; stroke: #8a6236; stroke-width: .8; }
+.lf-score { stroke: #8a6236; stroke-width: .8; stroke-linecap: round; }
+.lf-fish { fill: #8fa6bf; stroke: #3d5270; stroke-width: .8; }
+.lf-eye { fill: #1c2433; }
+.lf-basket { fill: #7a5a40; stroke: #4e3826; stroke-width: 1; }
+.lf-weave { stroke: #5a4232; stroke-width: 1.1; opacity: .8; }
+.lf-rim { stroke: #9a7350; stroke-width: 3; stroke-linecap: round; }
+:root[data-style="classic2"] .far-crosses .cl-cross rect { fill: #3d4f6b; }
+:root[data-graphics="full"] .m-glow2 { animation: mGlow2 6s ease-in-out infinite; }
+@keyframes mGlow2 { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .m-glow2 { animation: none !important; } }
+.setup-resume { border: 2px solid var(--accent); }
+.setup-resume h2 { margin: 0 0 4px; }
+.setup-resume-btns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.setup-resume-btns button { margin: 0; }
+
+/* ---------- Classic 3: David Roberts' Holy Land paintings, in stone, sand and sky ---------- */
+:root[data-style="classic3"] {
+  --page: #4a3b2c;
+  --page-deep: #3a2e22;
+  --on-page: #f5ecdc;
+  --on-page-muted: #cdbfa6;
+  --bg: #fffdf8;
+  --surface: #ffffff;
+  --text: #2b241c;
+  --muted: #6a5e50;
+  --line: #e6dccb;
+  --accent: #616b57;
+  --accent-soft: #eff0e8;
+  --warm: #a0784c;
+  --gold: #c2a06a;
+  --verse: #9a8b76;
+  --sky-top: #dfe5ea;
+  --sky-low: #f6f1e8;
+  --far-hill: #b7a88f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="classic3"] .vine { opacity: .45; }
+:root[data-style="classic3"] .vine .leaf { fill: #a3967f; }
+:root[data-style="classic3"] .cl-cross rect { fill: #6b5238; }
+:root[data-style="classic3"] .cl-leaf { fill: #9a9a7c; stroke: #77775c; }
+:root[data-style="classic3"] .notes-card { border-color: var(--gold); }
+.painting-scene image, .painting-strip image { filter: saturate(1.05) contrast(1.02); }
+@media (prefers-color-scheme: dark) {
+  :root[data-style="classic3"]:not([data-theme="light"]) {
+    --bg: #fffdf8;
+    --surface: #ffffff;
+    --text: #2b241c;
+    --muted: #6a5e50;
+    --line: #e6dccb;
+    --accent: #616b57;
+    --accent-soft: #eff0e8;
+    --page: #3a2e22;
+    --page-deep: #2e241a;
+    color-scheme: light;
+  }
+}
+
+/* ---------- Seasonal changes: warm painted scenes that follow the year (opt-in only) ---------- */
+:root[data-style="seasons"] {
+  --page: #3a2a20;
+  --page-deep: #2c2018;
+  --on-page: #fbf3e4;
+  --on-page-muted: #e2d2b8;
+  --bg: #fffaf2;
+  --surface: #ffffff;
+  --text: #2b241c;
+  --muted: #67615a;
+  --line: #eadfcd;
+  --accent: var(--page);
+  --accent-soft: color-mix(in srgb, var(--page) 10%, #fffaf2);
+  --warm: #b07a3e;
+  --gold: #d0a45e;
+  --verse: #8f8170;
+  --sky-top: #e8e0ea;
+  --sky-low: #fbf1e2;
+  --far-hill: #b8a48a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+
+/* The header and page edges take a deep color from each painting. */
+:root[data-season="new-year"] { --page: #2e2648; --page-deep: #221c38; }
+:root[data-season="winter"] { --page: #3a4a6e; --page-deep: #2c3a58; }
+:root[data-season="angels"] { --page: #2c3858; --page-deep: #202a46; }
+:root[data-season="march"] { --page: #2f4c46; --page-deep: #243a36; }
+:root[data-season="easter"] { --page: #4a3a5a; --page-deep: #382c46; }
+:root[data-season="april"] { --page: #2f5236; --page-deep: #243f2a; }
+:root[data-season="may"] { --page: #6a3450; --page-deep: #52283e; }
+:root[data-season="june"] { --page: #6a3e24; --page-deep: #52301c; }
+:root[data-season="summer"] { --page: #1f4a64; --page-deep: #18394e; }
+:root[data-season="learning"] { --page: #3a2a20; --page-deep: #2c2018; }
+:root[data-season="psalm23"] { --page: #2e2a3e; --page-deep: #221f30; }
+:root[data-season="harvest"] { --page: #5a2e1a; --page-deep: #462414; }
+:root[data-season="advent"] { --page: #12203e; --page-deep: #0c1630; }
+
+/* On wide screens the painting fills the space around the page, softly dimmed; the reading
+   area itself stays plain, so the words are always easy to read. */
+:root[data-style="seasons"] body {
+  background: linear-gradient(color-mix(in srgb, var(--page) 45%, transparent), color-mix(in srgb, var(--page) 70%, transparent)), var(--season-img, none) center / cover fixed, var(--page);
+}
+:root[data-style="seasons"] .vine { display: none; }
+:root[data-style="seasons"] .cl-cross rect { fill: var(--page); }
+:root[data-style="seasons"] .notes-card { border-color: var(--gold); }
+.season-scene image, .season-strip image { filter: none; }
+div.season-scene { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #3a2e22; }
+div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+div.season-scene .season-fill {
+  position: absolute;
+  inset: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  object-fit: cover;
+  filter: blur(14px) brightness(.85);
+}
+.sfx { opacity: 0; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-graphics="full"] .sfx-tw { animation: sfx-tw 3.4s ease-in-out var(--sd) infinite; }
+  :root[data-graphics="full"] .sfx-fl { animation: sfx-fl 1.7s ease-in-out var(--sd) infinite alternate; }
+  :root[data-graphics="full"] .sfx-gl { animation: sfx-gl 4s ease-in-out infinite; }
+}
+@keyframes sfx-tw {
+  0%, 100% { opacity: .15; transform: scale(.7); }
+  45% { opacity: .95; transform: scale(1.15); }
+  60% { opacity: .5; transform: scale(.9); }
+}
+@keyframes sfx-fl {
+  0% { opacity: .25; transform: scale(.85, .95); }
+  40% { opacity: .6; transform: scale(1.05, 1.1); }
+  100% { opacity: .35; transform: scale(.95, 1); }
+}
+@keyframes sfx-gl { 0%, 100% { opacity: .2; } 50% { opacity: .65; } }
+@media (prefers-color-scheme: dark) {
+  :root[data-style="seasons"]:not([data-theme="light"]) {
+    --bg: #fffaf2;
+    --surface: #ffffff;
+    --text: #2b241c;
+    --muted: #67615a;
+    --line: #eadfcd;
+    color-scheme: light;
+  }
+}
+
+/* ---------- Classic 4: deep blue, with a calm evening landscape ---------- */
+:root[data-style="classic4"] {
+  --page: #0f192d;
+  --page-deep: #0a1220;
+  --on-page: #eef2f8;
+  --on-page-muted: #b8c4d8;
+  --bg: #fbfcfe;
+  --surface: #ffffff;
+  --text: #1a2333;
+  --muted: #586377;
+  --line: #dde3ed;
+  --accent: #1f3355;
+  --accent-soft: #e9eef6;
+  --warm: #8a6a3e;
+  --gold: #c9a86a;
+  --verse: #7d8aa0;
+  --sky-top: #c9d3e4;
+  --sky-low: #f1f4f9;
+  --far-hill: #8796b0;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="classic4"] .vine { opacity: .35; }
+:root[data-style="classic4"] .vine .leaf { fill: #5d6f8f; }
+:root[data-style="classic4"] .cl-cross rect { fill: #1f3355; }
+:root[data-style="classic4"] .cl-leaf { fill: #7f8ea8; stroke: #5d6f8f; }
+:root[data-style="classic4"] .notes-card { border-color: var(--gold); }
+@media (prefers-color-scheme: dark) {
+  :root[data-style="classic4"]:not([data-theme="light"]) {
+    --bg: #fbfcfe;
+    --surface: #ffffff;
+    --text: #1a2333;
+    --muted: #586377;
+    --line: #dde3ed;
+    --accent: #1f3355;
+    --accent-soft: #e9eef6;
+    --page: #0f192c;
+    --page-deep: #0a1322;
+    color-scheme: light;
+  }
+}
+
+/* ---------- Purple Flowers: a meadow painting in a black plum velvet border ---------- */
+:root[data-style="golden"] {
+  --page: #24101f;
+  --page-deep: #1a0a16;
+  --on-page: #f8f0d8;
+  --on-page-muted: #d6c7cf;
+  --bg: #f8f1e0;
+  --surface: #fffcf3;
+  --text: #27141f;
+  --muted: #604e5a;
+  --line: #e0d5bd;
+  --accent: #35152e;
+  --accent-soft: #f1e6bd;
+  --warm: #8a5a3c;
+  --gold: #c9b06c;
+  --verse: #7f6a78;
+  --velvet: linear-gradient(120deg, #2b1230 0%, #35152e 30%, #4a2341 46%, #35152e 62%, #24101f 100%);
+  --meadow: url(../img/look-purple-flowers.webp);
+  color-scheme: light;
+}
+
+/* The border: soft light and shade down both sides, like velvet. */
+:root[data-style="golden"] body {
+  background: linear-gradient(90deg, #1a0a16 0, #35152e 13px, #24101f 30px, #24101f calc(100% - 30px), #35152e calc(100% - 13px), #1a0a16 100%);
+}
+:root[data-style="golden"] .topbar { background: linear-gradient(180deg, #2f142a, #24101f); }
+:root[data-style="golden"] .tabbar { background: linear-gradient(0deg, #1a0a16, #2f142a); }
+:root[data-style="golden"] .vine { display: none; }
+
+/* The painting, whole, inside its own velvet edge. */
+:root[data-style="golden"] .landscape-scene {
+  box-sizing: border-box;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  padding: 7px;
+  background: linear-gradient(135deg, #4a2341, #24101f 30%, #35152e 55%, #1a0a16 80%, #35152e);
+}
+@media (min-width: 700px) {
+  :root[data-style="golden"] .view { min-height: calc(100vh - 100px); }
+  :root[data-style="golden"] .view .landscape-scene:not(.look-preview .scene):not(.print-book .scene) {
+    max-height: 50vh;
+  }
+}
+
+/* The meadow shows softly at the top and bottom of each page, fading into calm cream for reading. */
+:root[data-style="golden"] .view {
+  background: linear-gradient(rgb(248 241 224 / var(--veil, .88)), #f8f1e0 min(58vw, 440px), #f8f1e0 calc(100% - min(58vw, 440px)), rgb(248 241 224 / .35)),
+  var(--meadow) center top / 100% auto no-repeat, var(--meadow) center bottom / 100% auto no-repeat, #f8f1e0;
+}
+:root[data-style="golden"] :is(.daily-card .dy-head, .open-bible, .mybible-go, .listen-play) {
+  background: var(--velvet) #35152e;
+}
+:root[data-style="golden"] :is(.daily-card, .listen-bar, .open-bible, .mybible-go) {
+  border-color: var(--gold);
+}
+:root[data-style="golden"] :is(.open-bible, .mybible-go, .listen-play) {
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+:root[data-style="golden"] .visit-line {
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgb(255 252 243 / .85);
+}
+:root[data-style="golden"] #view-read { --veil: .5; }
+:root[data-style="golden"] .cl-cross rect { fill: #35152e; }
+:root[data-style="golden"] .cl-leaf { fill: #a5a07a; stroke: #7c774f; }
+:root[data-style="golden"] .notes-card { border-color: var(--gold); }
+
+/* ---------- Mountains: slate and ember orange, with mountain ridges at dusk ---------- */
+:root[data-style="summit"] {
+  --page: #1c2230;
+  --page-deep: #141925;
+  --on-page: #eef0f4;
+  --on-page-muted: #b3bac8;
+  --bg: #fafafb;
+  --surface: #ffffff;
+  --text: #1c2230;
+  --muted: #5a6172;
+  --line: #e0e3ea;
+  --accent: #3f5a78;
+  --accent-soft: #e9eef4;
+  --warm: #c8622e;
+  --gold: #e0914f;
+  --verse: #8a8f9c;
+  --sky-top: #cfd4de;
+  --sky-low: #f4ece6;
+  --far-hill: #6a6470;
+  color-scheme: light;
+}
+:root[data-style="summit"] .vine { opacity: .3; }
+:root[data-style="summit"] .vine .leaf { fill: #5a6172; }
+:root[data-style="summit"] .cl-cross rect { fill: #1c2230; }
+:root[data-style="summit"] .cl-leaf { fill: #7d8494; stroke: #5a6172; }
+:root[data-style="summit"] .notes-card { border-color: var(--gold); }
+@media (prefers-color-scheme: dark) {
+  :root[data-style="golden"]:not([data-theme="light"]) {
+    --bg: #f8f1e0;
+    --surface: #fffcf3;
+    --text: #27141f;
+    --muted: #604e5a;
+    --line: #e0d5bd;
+    --accent: #35152e;
+    --accent-soft: #f1e6bd;
+    color-scheme: light;
+  }
+  :root[data-style="summit"]:not([data-theme="light"]) {
+    --bg: #fafafb;
+    --surface: #ffffff;
+    --text: #1c2230;
+    --muted: #5a6172;
+    --line: #e0e3ea;
+    --accent: #3f5a78;
+    --accent-soft: #e9eef4;
+    color-scheme: light;
+  }
+}
+
+/* ---------- Chapel: navy, sage, rust and candlelight gold ---------- */
+:root[data-style="chapel"] {
+  --page: #3c4a5e;
+  --page-deep: #2f3b4c;
+  --on-page: #f8f3ea;
+  --on-page-muted: #cfd3c8;
+  --bg: #fcfaf5;
+  --surface: #ffffff;
+  --text: #2a2a28;
+  --muted: #5f6358;
+  --line: #e6e0d2;
+  --accent: #616b57;
+  --accent-soft: #eff0e8;
+  --warm: #b07a4a;
+  --gold: #d9a75a;
+  --verse: #8a8f7a;
+  --sky-top: #c9d0d8;
+  --sky-low: #f4dcae;
+  --far-hill: #7b8a9a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+
+/* ---------- Lighthouse: sea blue, lighthouse red and sunset gold ---------- */
+:root[data-style="lighthouse"] {
+  --page: #223d50;
+  --page-deep: #192f3f;
+  --on-page: #f3f7fa;
+  --on-page-muted: #bfd0dc;
+  --bg: #fbfcfd;
+  --surface: #ffffff;
+  --text: #1e2b33;
+  --muted: #566670;
+  --line: #dde6ec;
+  --accent: #2a5268;
+  --accent-soft: #e8f0f4;
+  --warm: #b2403a;
+  --gold: #e0b070;
+  --verse: #7f95a3;
+  --sky-top: #d3d6e8;
+  --sky-low: #fde3c4;
+  --far-hill: #9a90aa;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="chapel"] .vine { opacity: .35; }
+:root[data-style="chapel"] .vine .leaf { fill: #8f9a7c; }
+:root[data-style="lighthouse"] .vine { opacity: .3; }
+:root[data-style="lighthouse"] .vine .leaf { fill: #7f95a3; }
+:root[data-style="chapel"] .notes-card, :root[data-style="lighthouse"] .notes-card {
+  border-color: var(--gold);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="chapel"]:not([data-theme="light"]) {
+    --bg: #fcfaf5;
+    --surface: #ffffff;
+    --text: #2a2a28;
+    --muted: #5f6358;
+    --line: #e6e0d2;
+    --accent: #616b57;
+    --accent-soft: #eff0e8;
+    color-scheme: light;
+  }
+  :root[data-style="lighthouse"]:not([data-theme="light"]) {
+    --bg: #fbfcfd;
+    --surface: #ffffff;
+    --text: #1e2b33;
+    --muted: #566670;
+    --line: #dde6ec;
+    --accent: #2a5268;
+    --accent-soft: #e8f0f4;
+    color-scheme: light;
+  }
+}
+
+/* ---------- Button color choice (Settings, Bible Appearance) ---------- */
+.btn-colors button { display: inline-flex; align-items: center; gap: 6px; }
+.btn-sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .15);
+}
+.btn-colors button[aria-pressed="true"] .btn-sw { border-color: var(--bg); }
+
+.fam-acts { flex-wrap: wrap; }
+
+/* Dark mode: the frame, menus and page stay charcoal, and what people read sits on light panels. */
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) {
+  --bg: #f1ede4;
+  --surface: #fbf8f1;
+  --text: #2a2723;
+  --muted: #5f5a52;
+  --line: #d9d2c5;
+  --accent: #586250;
+  --accent-soft: #e7e5d9;
+  --verse: var(--muted);
+  --hl-yellow: #fbe7a1;
+  --hl-green: #cdeccf;
+  --hl-blue: #cfe3f7;
+  --hl-pink: #f8d3df;
+  color: var(--text);
+  color-scheme: light;
+  background: var(--surface);
+}
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view {
+  background: #3a3835;
+}
+:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head {
+  --text: var(--on-page);
+  --muted: var(--on-page-muted);
+  --accent: var(--on-page);
+}
+@media (prefers-color-scheme: dark) {
+  :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) {
+    --bg: #f1ede4;
+    --surface: #fbf8f1;
+    --text: #2a2723;
+    --muted: #5f5a52;
+    --line: #d9d2c5;
+    --accent: #586250;
+    --accent-soft: #e7e5d9;
+    --verse: var(--muted);
+    --hl-yellow: #fbe7a1;
+    --hl-green: #cdeccf;
+    --hl-blue: #cfe3f7;
+    --hl-pink: #f8d3df;
+    color: var(--text);
+    color-scheme: light;
+    background: var(--surface);
+  }
+  :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view {
+    background: #3a3835;
+  }
+  :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head {
+    --text: var(--on-page);
+    --muted: var(--on-page-muted);
+    --accent: var(--on-page);
+  }
+}
+
+/* The Nativity look's header. It measures its own width, so the small preview in Settings and the
+   band across a computer each get the right arrangement, with nothing important cut off. */
+.nat-scene {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 360 / 214;
+  background: linear-gradient(#000a1d, #000f29 40%, #011736 75%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.nat-land {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 953 / 376;
+  background: url(../img/nativity-land-home.webp) center bottom / 100% 100% no-repeat;
+}
+.nat-land .stable { left: 68%; top: 62%; width: 34%; height: 62%; }
+.nat-land .inn { left: 46.8%; top: 61%; width: 16%; height: 26%; }
+.nat-scene .nat-bigstar { position: absolute; left: 68%; top: 3%; width: 30%; margin-left: -15%; }
+.nat-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 24px solid transparent;
+  border-image: url(../img/nativity-border.svg) 27 round;
+  background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01));
+  /* Safari skips a border image over moving pictures unless the box paints something */
+  pointer-events: none;
+}
+@container (min-width: 600px) {
+  .nat-land { aspect-ratio: 1859 / 376; background-image: url(../img/nativity-land.webp); }
+  .nat-land .stable { left: 83.6%; width: 17%; }
+  .nat-land .inn { left: 72.7%; width: 8%; }
+  .nat-scene .nat-bigstar { left: 79.4%; top: 5%; width: 14%; margin-left: -7%; }
+}
+@media (min-width: 700px) {
+  .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) {
+    aspect-ratio: 3 / 1;
+    max-height: none;
+  }
+}
+@media (min-width: 1000px) {
+  .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3.6 / 1; }
+}
+
+/* The thin border down both sides of the app, in place of the olive branches. */
+:root[data-style="nativity"] .vine {
+  opacity: 1;
+  background: url(../img/nativity-edge.svg) 6px 0 / 14px 72px repeat-y;
+}
+:root[data-style="nativity"] .vine > * { display: none; }
+
+/* ---------- Whole header pictures ----------
+   Phones: just the picture. iPads and computers: the whole picture, as tall as fits, with a
+   blurred copy of itself filling the sides when the page is wider than the picture. */
+.scene-band { display: contents; }
+.scene-fill { display: none; }
+@media (min-width: 700px) {
+  .scene-band {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+    width: calc(100% + 36px);
+    margin: -22px -18px 16px;
+    border-radius: 24px 24px 0 0;
+    aspect-ratio: 360 / 170;
+    max-height: max(300px, 46vh);
+  }
+  .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: 360 / 170;
+    margin: 0 auto;
+    border-radius: 0;
+  }
+  .scene-fill { display: block; position: absolute; inset: -26px -60px; filter: blur(26px); }
+  .view .scene-fill > .scene:not(.look-preview .scene):not(.print-book .scene) {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+  .scene-fill * { animation: none !important; }
+  @container (min-aspect-ratio: 9 / 4) {
+    .scene-band > .scene {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+    }
+  }
+}
+:root[data-graphics="none"] .scene-band { display: none; }
+
+/* Purple Flowers fills the width, so on wide screens it slides down to keep the sunset in view. */
+@media (min-width: 1000px) and (min-aspect-ratio: 13 / 10) {
+  :root[data-style="golden"] .view .landscape-scene image { transform: translateY(32px); }
+}

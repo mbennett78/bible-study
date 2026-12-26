@@ -3,7 +3,7 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
 // Hand-drawn style illustrations as inline SVG. Colors come from CSS classes
-// (styles.css, "Illustrations"), so each look (Sage, Feminine, Masculine, Animated)
+// (styles/pictures.css, "Illustrations"), so each look (Sage, Feminine, Masculine, Animated)
 // recolors the same drawings. The Classic look swaps in still olive-and-cross art. No image files are needed.
 
 // Still looks drawn by themeScene() instead of the sea.
@@ -182,7 +182,7 @@ const bubbles = (n, width, top, bottom) => Array.from({ length: n }, (_, i) => {
 const grass = (x, h, bottom) => `<path class="sea-grass" style="--gd:${3 + (x % 3)}s" d="M${x} ${bottom} C ${x - 4} ${bottom - h / 3}, ${x + 4} ${bottom - (2 * h) / 3}, ${x} ${bottom - h}"/>`;
 
 // The header at the top of a page. On iPads and computers the whole picture shows, and a soft,
-// blurred copy of it, stretched so the horizon lines up, fills the sides (styles.css, "Whole header pictures"). Phones show only the picture.
+// blurred copy of it, stretched so the horizon lines up, fills the sides (styles/looks.css, "Whole header pictures"). Phones show only the picture.
 export function headerScene(style) {
   const own = style === "nativity" || style === "seasons" || style === "golden"; // these fit wide screens their own way
   return own ? seaScene(style) : `<div class="scene-band">${seaScene(style)}<div class="scene-fill" aria-hidden="true">${seaScene(style).replace("xMidYMid slice", "none").replace(/ role="img"| aria-label="[^"]*"/g, "")}</div></div>`;
@@ -374,7 +374,7 @@ const clBranch = (x, y, s = 1, flip = false) => {
     <ellipse class="cl-olive" cx="34" cy="-6" rx="3.4" ry="2.6" transform="rotate(-20 34 -6)"/><ellipse class="cl-olive" cx="39" cy="-2" rx="3.4" ry="2.6"/>
     <ellipse class="cl-olive" cx="64" cy="-24" rx="3.2" ry="2.5" transform="rotate(-30 64 -24)"/></g>`;
 };
-// Gentle motion for Lively pictures (styles.css, "Gentle motion"). With Still pictures or
+// Gentle motion for Lively pictures (styles/pictures.css, "Gentle motion"). With Still pictures or
 // "reduce motion" everything here simply stands still in its place.
 const breeze = (svg, delay = 0, cls = "m-sway") => `<g class="${cls}" style="--md:${-delay}s">${svg}</g>`;
 const bird = (s = 1) => `<g transform="scale(${s})"><path class="m-bird" d="M-7 0 Q -3.5 -4.5 0 0 Q 3.5 -4.5 7 0" fill="none" stroke-width="1.6" stroke-linecap="round"/></g>`;
@@ -1112,7 +1112,7 @@ const STORIES = {
 /* ---------- Lovely little animations for the kids' pictures ---------- */
 // Small, calm movements layered over each story picture: birds crossing the sky, butterflies,
 // twinkling stars, rain, sparks, falling leaves, a fish leaping. All of it stands still with
-// "reduce motion" or Still pictures (styles.css, "Kids' picture animations").
+// "reduce motion" or Still pictures (styles/pictures.css, "Kids' picture animations").
 const fx = {
   birds: (y = 18, d = 0, dur = 24) => `<g class="kf-fly" style="--kdur:${dur}s;--kdel:${-d}s"><g transform="translate(0 ${y})">${[[0, 0, 1], [12, 5, .8], [22, -2, .7]].map(([a, b, s]) => `<path class="kf-wing" d="M${a - 5 * s} ${b} Q ${a - 2.5 * s} ${b - 3.5 * s} ${a} ${b} Q ${a + 2.5 * s} ${b - 3.5 * s} ${a + 5 * s} ${b}" stroke="#4a5a6a" stroke-width="1.3" fill="none" stroke-linecap="round"/>`).join("")}</g></g>`,
   butterfly: (x, y, c = "#f08ab0", d = 0) => `<g transform="translate(${x} ${y})"><g class="kf-wander" style="--kdel:${-d}s"><g class="kf-flutter"><ellipse cx="-2.6" cy="0" rx="2.8" ry="2" fill="${c}" stroke="#3b2b20" stroke-width=".5"/><ellipse cx="2.6" cy="0" rx="2.8" ry="2" fill="${c}" stroke="#3b2b20" stroke-width=".5"/></g><path d="M0 -1.6 L 0 1.8" stroke="#3b2b20" stroke-width=".9"/></g></g>`,

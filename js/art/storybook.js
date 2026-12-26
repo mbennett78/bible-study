@@ -2,7 +2,7 @@
 // Bold ink outlines, soft shading, rosy cheeks, a white sticker edge and a watercolor sky, all
 // drawn here for this app (no outside art). Small gentle movements (the ark bobbing, a dove
 // flying, waves rolling, a star twinkling, a lion's tail swishing) stand still with "reduce
-// motion" or Still pictures (styles.css, "Storybook pictures").
+// motion" or Still pictures (styles/pictures.css, "Storybook pictures").
 // Each scene draws in a 360 x 200 box.
 
 const INK = "#3a2a1f";

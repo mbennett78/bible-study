@@ -1,0 +1,712 @@
+/* What comes out on paper, and the preview that shows it first. */
+
+/* Keepsake journal book: only the book prints */
+.print-book[hidden] { display: none; }
+@media screen { body.printing .print-book { display: none !important; } }
+@media print {
+  body.printing > *:not(#printBook) { display: none !important; }
+  body.printing { background: #fff; padding: 0; color: #222; }
+  body.printing .print-book { display: block !important; font-family: var(--serif); color: #222; }
+}
+.key-help { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+.key-help summary { font-weight: 600; color: var(--accent); cursor: pointer; }
+.key-help ol { padding-left: 1.2em; margin: 10px 0; font-size: .92rem; }
+.key-help li { margin-bottom: 6px; }
+
+/* ---------- Printed books: the journal, prayers, church notes, and chapter notes ---------- */
+@media print {
+  @page  { size: letter; margin: .55in .65in .6in; }
+  html.printing, html.printing body { background: #fff !important; }
+  .print-book {
+    font-family: var(--serif);
+    color: #2a2420;
+    font-size: 11.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-book .scene, .print-book svg.scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 10px;
+  }
+  /* Title page */
+  .pb-title { break-after: page; height: 9.35in; display: flex; align-items: stretch; }
+  .pb-frame {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1.5pt solid #b49a78;
+    outline: .5pt solid #b49a78;
+    outline-offset: 4pt;
+    border-radius: 6pt;
+    padding: .45in .5in;
+  }
+  .pb-frame .pb-art { width: 100%; }
+  .pb-orn { font-size: 26pt; color: #9a7b57; margin: 18pt 0 4pt; line-height: 1; }
+  .pb-title h1 { font-size: 40pt; font-weight: 500; letter-spacing: .02em; margin: 0 0 6pt; }
+  .pb-by { font-style: italic; font-size: 15pt; color: #5a4a3a; margin: 0 0 10pt; }
+  .pb-range {
+    font-family: var(--sans);
+    font-size: 9pt;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #8a7560;
+    margin: 0;
+  }
+  .pb-epi {
+    margin: auto 0 0;
+    padding-top: 18pt;
+    font-style: italic;
+    font-size: 12pt;
+    color: #4a3d30;
+    max-width: 4.6in;
+  }
+  .pb-epi cite {
+    display: block;
+    margin-top: 4pt;
+    font-style: normal;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #8a7560;
+  }
+  /* One page (or more) per day */
+  .pb-day { display: flex; flex-direction: column; min-height: 9.75in; break-after: page; }
+  .pb-dayhead { position: relative; margin-bottom: 14pt; }
+  .pb-strip .scene { border-radius: 8px; opacity: .9; }
+  .pb-when {
+    display: flex;
+    align-items: baseline;
+    gap: 8pt;
+    margin-top: 8pt;
+    padding-bottom: 6pt;
+    border-bottom: 1pt solid #cdbba2;
+  }
+  .pb-dnum { font-size: 30pt; line-height: 1; color: #6b5238; }
+  .pb-dow { font-size: 15pt; font-style: italic; }
+  .pb-month {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #8a7560;
+  }
+  .pb-entry { break-inside: avoid; margin: 0 0 14pt; }
+  .pb-entry h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 8pt;
+    margin: 0 0 4pt;
+    font-weight: 600;
+    font-size: 12.5pt;
+  }
+  .pb-kind { font-variant: small-caps; letter-spacing: .04em; color: #6b5238; }
+  .pk-prayer .pb-kind { color: #4f6a8f; }
+  .pk-gratitude .pb-kind { color: #a0566a; }
+  .pk-church .pb-kind { color: #6b5a8f; }
+  .pk-bible .pb-kind { color: #5d7a4a; }
+  .pb-time {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    font-weight: 400;
+    color: #9a8a78;
+  }
+  .pb-lesson { margin: 0 0 6pt; }
+  .pb-lesson span::before { content: " · "; color: #9a8a78; }
+  .pb-entry h4 {
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #8a7560;
+    margin: 8pt 0 0;
+  }
+  /* Writing sits on soft ruled lines, like a journal */
+  .pb-lines p {
+    margin: 0;
+    line-height: 22pt;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 21pt, #e3d8c8 21pt 22pt);
+  }
+  .pb-lines p + p { margin-top: 0; text-indent: 1.4em; }
+  .pb-answered { color: #5d7a4a; font-family: var(--sans); font-size: 9pt; margin: 4pt 0 0; }
+  .print-book .ee-quote {
+    background: #f7f1e6;
+    border-left: 3pt solid #b49a78;
+    border-radius: 6pt;
+    padding: 8pt 10pt;
+    margin: 4pt 0 8pt;
+    break-inside: avoid;
+  }
+  .print-book .ee-quote blockquote { margin: 0; font-style: italic; }
+  .print-book .ee-quote cite {
+    display: block;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    font-style: normal;
+    color: #6b5238;
+    margin-top: 3pt;
+  }
+  .print-book .ee-pics { display: flex; flex-wrap: wrap; gap: 8pt; margin: 4pt 0 8pt; }
+  .print-book .ee-pic { border: 0; break-inside: avoid; }
+  .print-book .ee-pic.is-sticker { width: .8in; height: .8in; }
+  .print-book .ee-pic.is-photo img { max-height: 3in; border-radius: 6pt; }
+  .print-book .ee-pic.is-map, .print-book .ee-pic.is-chart { width: 100%; }
+  /* The day's verse sits at the foot of the page */
+  .pb-blank {
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 6pt 0 10pt;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 21pt, #ece3d6 21pt 22pt);
+  }
+  .pb-verse {
+    margin-top: auto;
+    padding-top: 10pt;
+    border-top: 1pt solid #cdbba2;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .pb-vlabel {
+    display: block;
+    font-family: var(--sans);
+    font-size: 7.5pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #9a7b57;
+  }
+  .pb-verse q {
+    display: block;
+    margin: 4pt auto 2pt;
+    max-width: 5.6in;
+    font-style: italic;
+    font-size: 12pt;
+    quotes: "“" "”";
+  }
+  .pb-verse cite { font-style: normal; font-family: var(--sans); font-size: 8.5pt; color: #6b5238; }
+  /* Chapter notes */
+  .pn-cover { text-align: center; margin-bottom: 14pt; }
+  .pn-cover h1 { font-size: 28pt; font-weight: 500; margin: 2pt 0; }
+  .pn-lead {
+    text-align: left;
+    font-size: 12pt;
+    line-height: 1.55;
+    border-top: 1pt solid #cdbba2;
+    border-bottom: 1pt solid #cdbba2;
+    padding: 8pt 0;
+    margin: 10pt 0 0;
+  }
+  .pn-sec { margin-top: 16pt; }
+  .pn-sec h2 {
+    font-size: 15pt;
+    font-weight: 600;
+    color: #6b5238;
+    border-bottom: 1pt solid #cdbba2;
+    padding-bottom: 3pt;
+    margin: 0 0 8pt;
+    break-after: avoid;
+  }
+  .pn-item { break-inside: avoid; margin: 0 0 9pt; }
+  .pn-item h3 { font-size: 11.5pt; margin: 0 0 2pt; }
+  .pn-item p { margin: 0; line-height: 1.5; }
+  .pn-ref {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: #fff;
+    background: #8a6d4e;
+    border-radius: 99px;
+    padding: 1pt 6pt;
+  }
+  .pn-ev {
+    font-family: var(--sans);
+    font-size: 7.5pt;
+    font-weight: 400;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #8a7560;
+    border: .5pt solid #cdbba2;
+    border-radius: 99px;
+    padding: 0 5pt;
+    margin-left: 4pt;
+  }
+  .pn-small { font-size: 9pt; color: #6e6253; }
+  .pn-orig { font-size: 13pt; }
+  .pn-map svg { width: 100%; height: auto; }
+  .pn-x { padding-left: 1.1em; margin: 0; }
+  .pn-x li { margin-bottom: 3pt; }
+  .pn-sources ol { font-size: 9pt; padding-left: 1.4em; }
+  .pn-sources li { margin-bottom: 2pt; }
+  .print-book sup { font-family: var(--sans); font-size: 7pt; color: #8a7560; }
+}
+.book-what { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+.book-what select {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.ref-head { display: flex; align-items: center; gap: 12px; }
+.ref-head > div { flex: 1; }
+
+/* Printed notes */
+.notes-print-row { align-items: center; gap: 10px; margin: 6px 0 4px; flex-wrap: wrap; }
+@media print {
+  .pn-book { font-size: 11.5pt; }
+  .pn-note { break-inside: avoid-page; border-top: 1pt solid #cdbba2; padding-top: 10pt; margin-top: 14pt; }
+  .pn-note:first-child { border-top: 0; margin-top: 0; }
+  .pn-note h2 { font-size: 17pt; font-weight: 600; margin: 2pt 0 4pt; color: #3a2e24; }
+  .pn-meta {
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #8a7560;
+    margin: 0;
+  }
+  .pn-sub { font-style: italic; color: #5a4a3a; margin: 0 0 6pt; }
+  .pn-verses { font-family: var(--sans); font-size: 8.5pt; color: #6b5238; margin: 6pt 0 0; }
+  .print-book .note-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0;
+    font-size: 10.5pt;
+    break-inside: avoid;
+  }
+  .print-book .note-table th, .print-book .note-table td {
+    border: .75pt solid #b49a78;
+    padding: 4pt 6pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-book .note-table th { background: #efe5d4; }
+  .print-book .ref-link { background: none; padding: 0; text-decoration: none; }
+  .print-book .ee-pic.is-table { width: 100%; }
+  .print-book .nf-hand p { font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", cursive; }
+  .print-book .nf-big p { font-size: 14pt; }
+}
+
+/* Shaded boxes, the study path line, and choosing notes to print */
+.ee-pic.is-box {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 10px 14px;
+  border-left: 5px solid;
+}
+.is-box.tone-key { background: #fbf1d6; border-color: #d9a93a; }
+.is-box.tone-remember { background: #e6f2e3; border-color: #5d9a55; }
+.is-box.tone-question { background: #e4eef8; border-color: #4f7fb8; }
+.is-box.tone-prayer { background: #f8e6ec; border-color: #b8637e; }
+.is-box .nb-label {
+  margin: 0 0 4px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: #4a3d30;
+}
+.is-box .nb-text { margin: 0; color: #2a2420; line-height: 1.5; }
+.nc-path { display: block; font-size: .78rem; color: var(--muted); margin-top: 1px; }
+.notes-range { margin: 2px 0 6px; }
+.nc-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 0;
+  font-size: .9rem;
+  font-weight: 600;
+  min-height: 36px;
+}
+.nc-pick input { width: 22px; height: 22px; }
+@media print {
+  .pn-path {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: #8a7560;
+    margin: 0 0 4pt;
+    letter-spacing: .03em;
+  }
+  .print-book .ee-pic.is-box {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: 6pt 0;
+  }
+}
+
+/* Print or send sheet */
+.send-sheet {
+  border: 0;
+  border-radius: 18px;
+  padding: 20px;
+  width: min(420px, calc(100vw - 32px));
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .3);
+}
+.send-sheet::backdrop { background: rgb(0 0 0 / .35); }
+.send-sheet h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.send-opt {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 2px 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  min-height: 56px;
+}
+.send-opt span { grid-row: span 2; font-size: 1.5rem; align-self: center; }
+.send-opt small { color: var(--muted); }
+.send-opt:hover { border-color: var(--accent); }
+.send-sheet .quiet-link { display: block; margin: 4px auto 0; }
+
+/* The print preview on screen looks like the paper */
+.print-preview .print-book {
+  font-family: var(--serif);
+  color: #2a2420;
+  font-size: 11.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.print-preview .print-book .scene, .print-preview .print-book svg.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 10px;
+}
+.print-preview .pb-title { break-after: page; height: 9.35in; display: flex; align-items: stretch; }
+.print-preview .pb-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1.5pt solid #b49a78;
+  outline: .5pt solid #b49a78;
+  outline-offset: 4pt;
+  border-radius: 6pt;
+  padding: .45in .5in;
+}
+.print-preview .pb-frame .pb-art { width: 100%; }
+.print-preview .pb-orn { font-size: 26pt; color: #9a7b57; margin: 18pt 0 4pt; line-height: 1; }
+.print-preview .pb-title h1 { font-size: 40pt; font-weight: 500; letter-spacing: .02em; margin: 0 0 6pt; }
+.print-preview .pb-by { font-style: italic; font-size: 15pt; color: #5a4a3a; margin: 0 0 10pt; }
+.print-preview .pb-range {
+  font-family: var(--sans);
+  font-size: 9pt;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8a7560;
+  margin: 0;
+}
+.print-preview .pb-epi {
+  margin: auto 0 0;
+  padding-top: 18pt;
+  font-style: italic;
+  font-size: 12pt;
+  color: #4a3d30;
+  max-width: 4.6in;
+}
+.print-preview .pb-epi cite {
+  display: block;
+  margin-top: 4pt;
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8a7560;
+}
+.print-preview .pb-day { display: flex; flex-direction: column; min-height: 9.75in; break-after: page; }
+.print-preview .pb-dayhead { position: relative; margin-bottom: 14pt; }
+.print-preview .pb-strip .scene { border-radius: 8px; opacity: .9; }
+.print-preview .pb-when {
+  display: flex;
+  align-items: baseline;
+  gap: 8pt;
+  margin-top: 8pt;
+  padding-bottom: 6pt;
+  border-bottom: 1pt solid #cdbba2;
+}
+.print-preview .pb-dnum { font-size: 30pt; line-height: 1; color: #6b5238; }
+.print-preview .pb-dow { font-size: 15pt; font-style: italic; }
+.print-preview .pb-month {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #8a7560;
+}
+.print-preview .pb-entry { break-inside: avoid; margin: 0 0 14pt; }
+.print-preview .pb-entry h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8pt;
+  margin: 0 0 4pt;
+  font-weight: 600;
+  font-size: 12.5pt;
+}
+.print-preview .pb-kind { font-variant: small-caps; letter-spacing: .04em; color: #6b5238; }
+.print-preview .pk-prayer .pb-kind { color: #4f6a8f; }
+.pk-gratitude .pb-kind { color: #a0566a; }
+.pk-church .pb-kind { color: #6b5a8f; }
+.pk-bible .pb-kind { color: #5d7a4a; }
+.print-preview .pb-time {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 400;
+  color: #9a8a78;
+}
+.print-preview .pb-lesson { margin: 0 0 6pt; }
+.pb-lesson span::before { content: " · "; color: #9a8a78; }
+.print-preview .pb-entry h4 {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #8a7560;
+  margin: 8pt 0 0;
+}
+.print-preview .pb-lines p {
+  margin: 0;
+  line-height: 22pt;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 21pt, #e3d8c8 21pt 22pt);
+}
+.print-preview .pb-lines p + p { margin-top: 0; text-indent: 1.4em; }
+.print-preview .pb-answered { color: #5d7a4a; font-family: var(--sans); font-size: 9pt; margin: 4pt 0 0; }
+.print-preview .print-book .ee-quote {
+  background: #f7f1e6;
+  border-left: 3pt solid #b49a78;
+  border-radius: 6pt;
+  padding: 8pt 10pt;
+  margin: 4pt 0 8pt;
+  break-inside: avoid;
+}
+.print-preview .print-book .ee-quote blockquote { margin: 0; font-style: italic; }
+.print-preview .print-book .ee-quote cite {
+  display: block;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-style: normal;
+  color: #6b5238;
+  margin-top: 3pt;
+}
+.print-preview .print-book .ee-pics { display: flex; flex-wrap: wrap; gap: 8pt; margin: 4pt 0 8pt; }
+.print-preview .print-book .ee-pic { border: 0; break-inside: avoid; }
+.print-preview .print-book .ee-pic.is-sticker { width: .8in; height: .8in; }
+.print-preview .print-book .ee-pic.is-photo img { max-height: 3in; border-radius: 6pt; }
+.print-preview .print-book .ee-pic.is-map, .print-preview .print-book .ee-pic.is-chart { width: 100%; }
+.print-preview .pb-blank {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 6pt 0 10pt;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 21pt, #ece3d6 21pt 22pt);
+}
+.print-preview .pb-verse {
+  margin-top: auto;
+  padding-top: 10pt;
+  border-top: 1pt solid #cdbba2;
+  text-align: center;
+  break-inside: avoid;
+}
+.print-preview .pb-vlabel {
+  display: block;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9a7b57;
+}
+.print-preview .pb-verse q {
+  display: block;
+  margin: 4pt auto 2pt;
+  max-width: 5.6in;
+  font-style: italic;
+  font-size: 12pt;
+  quotes: "“" "”";
+}
+.print-preview .pb-verse cite {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  color: #6b5238;
+}
+.print-preview .pn-cover { text-align: center; margin-bottom: 14pt; }
+.print-preview .pn-cover h1 { font-size: 28pt; font-weight: 500; margin: 2pt 0; }
+.print-preview .pn-lead {
+  text-align: left;
+  font-size: 12pt;
+  line-height: 1.55;
+  border-top: 1pt solid #cdbba2;
+  border-bottom: 1pt solid #cdbba2;
+  padding: 8pt 0;
+  margin: 10pt 0 0;
+}
+.print-preview .pn-sec { margin-top: 16pt; }
+.print-preview .pn-sec h2 {
+  font-size: 15pt;
+  font-weight: 600;
+  color: #6b5238;
+  border-bottom: 1pt solid #cdbba2;
+  padding-bottom: 3pt;
+  margin: 0 0 8pt;
+  break-after: avoid;
+}
+.print-preview .pn-item { break-inside: avoid; margin: 0 0 9pt; }
+.print-preview .pn-item h3 { font-size: 11.5pt; margin: 0 0 2pt; }
+.print-preview .pn-item p { margin: 0; line-height: 1.5; }
+.print-preview .pn-ref {
+  font-family: var(--sans);
+  font-size: 9pt;
+  color: #fff;
+  background: #8a6d4e;
+  border-radius: 99px;
+  padding: 1pt 6pt;
+}
+.print-preview .pn-ev {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 400;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #8a7560;
+  border: .5pt solid #cdbba2;
+  border-radius: 99px;
+  padding: 0 5pt;
+  margin-left: 4pt;
+}
+.print-preview .pn-small { font-size: 9pt; color: #6e6253; }
+.print-preview .pn-orig { font-size: 13pt; }
+.print-preview .pn-map svg { width: 100%; height: auto; }
+.print-preview .pn-x { padding-left: 1.1em; margin: 0; }
+.pn-x li { margin-bottom: 3pt; }
+.print-preview .pn-sources ol { font-size: 9pt; padding-left: 1.4em; }
+.pn-sources li { margin-bottom: 2pt; }
+.print-preview .print-book sup { font-family: var(--sans); font-size: 7pt; color: #8a7560; }
+.print-preview .pn-book { font-size: 11.5pt; }
+.print-preview .pn-note {
+  break-inside: avoid-page;
+  border-top: 1pt solid #cdbba2;
+  padding-top: 10pt;
+  margin-top: 14pt;
+}
+.print-preview .pn-note:first-child { border-top: 0; margin-top: 0; }
+.print-preview .pn-note h2 { font-size: 17pt; font-weight: 600; margin: 2pt 0 4pt; color: #3a2e24; }
+.print-preview .pn-meta {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #8a7560;
+  margin: 0;
+}
+.print-preview .pn-sub { font-style: italic; color: #5a4a3a; margin: 0 0 6pt; }
+.print-preview .pn-verses { font-family: var(--sans); font-size: 8.5pt; color: #6b5238; margin: 6pt 0 0; }
+.print-preview .print-book .note-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6pt 0;
+  font-size: 10.5pt;
+  break-inside: avoid;
+}
+.print-preview .print-book .note-table th, .print-preview .print-book .note-table td {
+  border: .75pt solid #b49a78;
+  padding: 4pt 6pt;
+  text-align: left;
+  vertical-align: top;
+}
+.print-preview .print-book .note-table th { background: #efe5d4; }
+.print-preview .print-book .ref-link { background: none; padding: 0; text-decoration: none; }
+.print-preview .print-book .ee-pic.is-table { width: 100%; }
+.print-preview .print-book .nf-hand p {
+  font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", cursive;
+}
+.print-preview .print-book .nf-big p { font-size: 14pt; }
+.print-preview .pn-path {
+  font-family: var(--sans);
+  font-size: 9pt;
+  color: #8a7560;
+  margin: 0 0 4pt;
+  letter-spacing: .03em;
+}
+.print-preview .print-book .ee-pic.is-box {
+  break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  margin: 6pt 0;
+}
+.print-preview-sheet {
+  width: min(860px, 100vw);
+  max-height: 94vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.print-preview-sheet[open] { display: flex; }
+.print-preview-sheet .ws-head { padding: 12px 16px; border-bottom: 1px solid var(--line); margin: 0; }
+.print-preview { overflow: auto; background: #d9d6d0; padding: 16px; }
+.print-preview .print-book {
+  display: block !important;
+  background: #fff;
+  color: #222;
+  max-width: 7.2in;
+  margin: 0 auto;
+  padding: .5in .55in;
+  box-shadow: 0 2px 10px rgb(0 0 0 / .25);
+  font-size: 11.5pt;
+}
+.print-preview .pb-title { height: auto; min-height: 6in; }
+.print-preview.is-bw .print-book, .print-book.pb-bw { filter: grayscale(1); }
+.pp-acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.send-color { display: flex; gap: 6px; margin: 4px 0 10px; }
+.send-color button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.send-color button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+@media print { .print-book.pb-bw { filter: grayscale(1); } }
+.notes-by {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+  font-weight: 600;
+}
+.notes-by select {
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 10px;
+  font: inherit;
+}
+.print-with { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
