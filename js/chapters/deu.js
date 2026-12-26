@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_shema: { text: "The Shema, My Jewish Learning", url: "https://www.myjewishlearning.com/article/the-shema/" },
+  web_prophet: { text: "Old Testament Prophecies of Muhammad, IslamOnline", url: "https://islamonline.net/en/old-testament-prophecies-of-muhammad-2-part-2/" },
   craigie: "Peter C. Craigie, The Book of Deuteronomy, New International Commentary on the Old Testament (Eerdmans, 1976).",
   block: "Daniel I. Block, Deuteronomy, NIV Application Commentary (Zondervan, 2012).",
   merrill: "Eugene H. Merrill, Deuteronomy, New American Commentary 4 (Broadman & Holman, 1994).",
@@ -69,6 +71,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
   },
   6: {
     intro: "The heart of Deuteronomy: \"Hear, O Israel! The LORD is our God, the LORD is one! You shall love the LORD your God with all your heart and with all your soul and with all your might.\" Parents must teach these words to their children at home and on the road, at bedtime and at breakfast, and never forget the God who brought them out of slavery.",
+    views: [["The Shema (6:4-9)", "Jewish people call these verses the Shema, from the Hebrew word for \"hear.\" Many say them every morning and evening, as verse 7 describes, and often again at bedtime. For many Jewish people these are the most important words of their faith.", ["web_shema"], true]],
     v: [
       ["6:4", "The Shema", "\"Hear\" (shema) begins Judaism's central confession, still prayed morning and evening."],
       ["6:5", "With all your heart", "Jesus calls this the great and foremost commandment (Matthew 22:37-38)."],
@@ -205,6 +208,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
   },
   18: {
     intro: "The priests and Levites live from the offerings. Israel must not practice the occult ways of Canaan: divination, sorcery, mediums or consulting the dead. Instead, God will raise up a prophet like Moses: \"I will put My words in his mouth.\" A prophet whose words do not come true has not spoken for God.",
+    views: [["A prophet like Moses (18:15-18)", "Some Muslim writers understand this promise to be about Muhammad, whom Muslims honor as a prophet along with Moses and Jesus.", ["web_prophet"], true]],
     v: [
       ["18:10-11", "Detestable things", "Fortune-telling and contacting the dead are forbidden."],
       ["18:15", "A prophet like me", "Peter and Stephen say this prophet is Jesus (Acts 3:22; 7:37)."],
