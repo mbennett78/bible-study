@@ -29,7 +29,7 @@ async function playAll(page, right) {
   for (let i = 0; i < 10; i++) {
     await page.waitForSelector("dialog.quest .q-choice:not([disabled])", { timeout: 5000 });
     seen.push(await page.evaluate(async (r) => {
-      const { TRIVIA } = await import("/js/trivia-bank.js");
+      const { TRIVIA } = await import("/js/games/trivia-bank.js");
       const q = TRIVIA.find((x) => x.q === document.querySelector(".q-card p").textContent);
       const b = [...document.querySelectorAll(".q-choice")].find((c) => (Number(c.dataset.k) === q.a) === r);
       b.click();

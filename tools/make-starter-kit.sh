@@ -15,8 +15,8 @@ git archive HEAD | tar -x -C "$KIT"
 rm -f "$KIT/CNAME"
 cp "$KIT/js/config.example.js" "$KIT/js/config.js"
 # The web address in the user guide and gift packet: blank until they put in their own.
-sed -i.bak 's/^export const SITE = ".*";$/export const SITE = "";/' "$KIT/js/guide.js" && rm "$KIT/js/guide.js.bak"
-grep -q '^export const SITE = "";$' "$KIT/js/guide.js"
+sed -i.bak 's/^export const SITE = ".*";$/export const SITE = "";/' "$KIT/js/content/guide.js" && rm "$KIT/js/content/guide.js.bak"
+grep -q '^export const SITE = "";$' "$KIT/js/content/guide.js"
 
 # The one-page checklist goes at the top, with its links pointing into docs/.
 sed -e 's#\](SETUP.md) (docs/SETUP.md)#](docs/SETUP.md)#' -e 's#\](\([A-Z-]*\.md\))#](docs/\1)#g' \

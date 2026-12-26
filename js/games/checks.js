@@ -10,7 +10,7 @@
 // the NASB and the ESV, and none on a point where churches differ. At least six to a chapter, so
 // two rounds in a row are always different (tests/unit/trivia.test.js).
 import { TRIVIA } from "./trivia-bank.js";
-import { BOOK_BY_ID } from "./books.js";
+import { BOOK_BY_ID } from "../core/books.js";
 
 export const CHECK_BOOKS = new Set(["1CH", "1CO", "1JN", "1KI", "1PE", "1SA", "1TH", "1TI", "2CH", "2CO", "2JN", "2KI", "2PE", "2SA", "2TH", "2TI", "3JN", "ACT", "AMO", "COL", "DAN", "DEU", "ECC", "EPH", "EST", "EXO", "EZK", "EZR", "GAL", "GEN", "HAB", "HAG", "HEB", "HOS", "ISA", "JAS", "JDG", "JER", "JHN", "JOB", "JOL", "JON", "JOS", "JUD", "LAM", "LEV", "LUK", "MAL", "MAT", "MIC", "MRK", "NAM", "NEH", "NUM", "OBA", "PHM", "PHP", "PRO", "PSA", "REV", "ROM", "RUT", "SNG", "TIT", "ZEC", "ZEP"]);
 export const CHECKS = {}; // "JOB.3" -> its questions, once the book is loaded
@@ -34,4 +34,4 @@ export function readChecks(book, chapters) {
 
 // Offline before the book was ever opened: the older questions still work.
 export const loadChecks = (book) => (!CHECK_BOOKS.has(book) || CHECKS[`${book}.1`] ? Promise.resolve()
-  : import(`./checks/${book.toLowerCase()}.js`).then((m) => { Object.assign(CHECKS, readChecks(book, m.default)); }, () => {}));
+  : import(`../checks/${book.toLowerCase()}.js`).then((m) => { Object.assign(CHECKS, readChecks(book, m.default)); }, () => {}));

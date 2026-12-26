@@ -57,7 +57,7 @@ try {
     check(`${label}: going over it again works when asked for`, asked.includes(await words()) && /Review/.test(await page.textContent(".trivia-kind")));
     // The card is left out where a chapter has nothing to ask.
     const card = async (b, c) => { await page.evaluate(([x, y]) => { const s = JSON.parse(localStorage.getItem("bible-study:v1")); s.last = { book: x, chapter: y }; localStorage.setItem("bible-study:v1", JSON.stringify(s)); }, [b, c]); };
-    const { TRIVIA } = await import("../../js/trivia-bank.js"), { CHECK_BOOKS } = await import("../../js/checks.js"), { BOOKS } = await import("../../js/books.js");
+    const { TRIVIA } = await import("../../js/games/trivia-bank.js"), { CHECK_BOOKS } = await import("../../js/games/checks.js"), { BOOKS } = await import("../../js/core/books.js");
     const bare = BOOKS.filter((b) => !CHECK_BOOKS.has(b.id)).flatMap((b) => Array.from({ length: b.chapters }, (_, i) => [b.id, i + 1])).find(([b, c]) => !TRIVIA.some((q) => q.refs.includes(`${b}.${c}`)));
     check(`${label}: the card shows on Job 2`, await page.$eval("#triviaBtn", (b) => getComputedStyle(b).display !== "none"));
     if (bare) {

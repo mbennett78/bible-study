@@ -19,10 +19,10 @@
 //
 // Coins (saved per person) buy small helps in Solo and Challenge Buddy: take away two wrong
 // answers, or more time. Family games have no helps, so they stay fair.
-import { SPEAKER_ON, SPEAKER_OFF } from "./icons.js";
+import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { TRIVIA } from "./trivia-bank.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
-import { BUDDY_SVG } from "./buddy.js";
+import { BUDDY_SVG } from "../buddy/buddy.js";
 
 // Each category has its own character: an original, playful cast with a name and a personality.
 export const CATEGORIES = [

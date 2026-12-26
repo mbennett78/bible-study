@@ -13,7 +13,7 @@ beforeEach(() => mem.clear());
 
 test("old saved data is migrated without losing progress", async () => {
   mem.set("bible-study:v1", JSON.stringify({ style: "feminine", read: { "JHN.3": "2026-01-01T00:00:00.000Z" }, journal: { "JHN.3": { text: "Born again" } } }));
-  const { store } = await import(`../../js/store.js?m=${Date.now()}`);
+  const { store } = await import(`../../js/core/store.js?m=${Date.now()}`);
   assert.equal(store.get("style"), "sage");
   assert.ok(store.isRead("JHN", 3));
   assert.equal(store.journalFor("JHN", 3), "Born again");
@@ -22,7 +22,7 @@ test("old saved data is migrated without losing progress", async () => {
 
 test("a new person starts with the Classic look and the defaults", async () => {
   globalThis.__today = "2026-11-30T12:00:00"; // an ordinary day
-  const { store } = await import(`../../js/store.js?n=${Date.now()}`);
+  const { store } = await import(`../../js/core/store.js?n=${Date.now()}`);
   assert.equal(store.get("style"), "classic");
   assert.equal(store.get("wordTap"), true);
   assert.ok(store.isEmpty());
@@ -30,7 +30,7 @@ test("a new person starts with the Classic look and the defaults", async () => {
 
 test("Christmas week shows Nativity until someone picks a look, and saves nothing", async () => {
   globalThis.__today = "2026-12-28T12:00:00";
-  const { store } = await import(`../../js/store.js?xmas=${Date.now()}`);
+  const { store } = await import(`../../js/core/store.js?xmas=${Date.now()}`);
   globalThis.__today = "2026-11-30T12:00:00";
   assert.equal(store.get("style"), "nativity");
   assert.equal(store.snapshot().style, "classic");
@@ -39,7 +39,7 @@ test("Christmas week shows Nativity until someone picks a look, and saves nothin
 });
 
 test("a backup snapshot never includes Bible keys and restores cleanly", async () => {
-  const { store } = await import(`../../js/store.js?s=${Date.now()}`);
+  const { store } = await import(`../../js/core/store.js?s=${Date.now()}`);
   store.set("apiBibleKey", "SECRET"); store.set("esvKey", "SECRET2");
   store.setRead("GEN", 1, true);
   const snap = store.snapshot();
@@ -51,7 +51,7 @@ test("a backup snapshot never includes Bible keys and restores cleanly", async (
 });
 
 test("devices stay in step: un-marking sticks, highlights and bookmarks sync, newest wins", async () => {
-  const { store } = await import(`../../js/store.js?sync=${Date.now()}`);
+  const { store } = await import(`../../js/core/store.js?sync=${Date.now()}`);
   store.setRead("JHN", 3, true);
   store.toggleFavorite("JHN", 3);
   const other = store.snapshot(); // the other device still has both marks

@@ -44,7 +44,7 @@ try {
   ({ ctx, page, errors } = await open("2026-12-10T15:00:00Z"));
   await page.waitForTimeout(4400);
   check("countdown: no pop-up on opening (it waits for one of his usual visits)", !/almost Christmas/.test(await said(page)));
-  const g = await page.evaluate(async () => { const m = await import("./js/buddydays.js"); return m.special(m.ctNow()); });
+  const g = await page.evaluate(async () => { const m = await import("./js/buddy/buddydays.js"); return m.special(m.ctNow()); });
   check("countdown: 15 days to go", g?.kind === "countdown" && g.days === 15, JSON.stringify(g));
   await ctx.close();
 

@@ -23,7 +23,7 @@ try {
   const spin = async () => { await tap("[data-spin]"); await page.clock.runFor(3000); };
   // Answer right or wrong, using the question bank to know which is which.
   const answerIt = async (right) => page.evaluate(async (want) => {
-    const { TRIVIA } = await import("/js/trivia-bank.js");
+    const { TRIVIA } = await import("/js/games/trivia-bank.js");
     const qText = document.querySelector(".q-card p").textContent;
     const q = TRIVIA.find((x) => x.q === qText);
     const btn = [...document.querySelectorAll(".q-choice")].find((b) => !b.disabled && (Number(b.dataset.k) === q.a) === want);

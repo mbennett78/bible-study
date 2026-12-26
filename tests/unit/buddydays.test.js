@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ctNow, special, dayMood, ageIn } from "../../js/buddydays.js";
+import { ctNow, special, dayMood, ageIn } from "../../js/buddy/buddydays.js";
 
 // Central time: Dec 25, 2026 at 9 AM CST is 15:00 UTC.
 const at = (iso) => ctNow(Date.parse(iso));

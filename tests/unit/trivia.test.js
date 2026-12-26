@@ -3,10 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { planRound } from "../../js/trivia.js";
-import { TRIVIA } from "../../js/trivia-bank.js";
-import { BOOKS } from "../../js/books.js";
-import { CHECK_BOOKS, CHECKS, loadChecks } from "../../js/checks.js";
+import { planRound } from "../../js/games/trivia.js";
+import { TRIVIA } from "../../js/games/trivia-bank.js";
+import { BOOKS } from "../../js/core/books.js";
+import { CHECK_BOOKS, CHECKS, loadChecks } from "../../js/games/checks.js";
 
 const none = () => false;
 const readBooks = new Set(["GEN", "JHN"]);

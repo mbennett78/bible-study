@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buddyCommand, BUDDY_ACTIONS } from "../../js/buddy.js";
+import { buddyCommand, BUDDY_ACTIONS } from "../../js/buddy/buddy.js";
 
 test("Buddy does what he's asked, and leaves Bible questions to the helper", () => {
   const cases = {

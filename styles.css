@@ -2418,7 +2418,7 @@ html[data-page-width="narrow"] { --reader-max: 30em; }
 @keyframes kfPartR { from { transform: translateX(-46px); } }
 @keyframes kfBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } 55% { transform: translateY(0) scaleY(.96); } }
 @keyframes kfSway { 50% { transform: rotate(3deg); } }
-/* Storybook pictures (js/storybook.js): taller, with gentle movement and blinking eyes. */
+/* Storybook pictures (js/art/storybook.js): taller, with gentle movement and blinking eyes. */
 .fish-strip.kids-story.storybook { aspect-ratio: 360 / 200; }
 .storybook .sb-blink { animation: sbBlink 5s ease-in-out var(--bl, 0s) infinite; transform-box: fill-box; transform-origin: center; }
 .storybook .sb-bob { animation: sbBob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
@@ -2907,7 +2907,7 @@ textarea.nf-big { font-size: 1.25rem; }
   .print-book .ee-quote:has(.q-callout:not(.co-plain)) { padding-bottom: 10pt; }
 }
 
-/* What's new: a short note on Home after updates (js/whatsnew.js) */
+/* What's new: a short note on Home after updates (js/content/whatsnew.js) */
 
 /* Buddy shows you a spot in the app: a soft glow for a moment, nothing more. */
 .buddy-point { outline: 3px solid var(--accent, #3d8bb0); outline-offset: 4px; border-radius: 10px; animation: buddy-point 1s ease-in-out 3; }
@@ -4152,7 +4152,7 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 /* The thin border down both sides of the app, in place of the olive branches. */
 :root[data-style="nativity"] .vine { opacity: 1; background: url(img/nativity-edge.svg) 6px 0 / 14px 72px repeat-y; } :root[data-style="nativity"] .vine > * { display: none; }
 
-/* ---------- The one-time Merry Christmas card (js/christmas.js) ---------- */
+/* ---------- The one-time Merry Christmas card (js/art/christmas.js) ---------- */
 #merryChristmas { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #000a1d; color: #fbf1d6; }
 #merryChristmas::backdrop { background: #000a1d; }
 .mx { position: relative; box-sizing: border-box; height: 100%; overflow: hidden auto; background: linear-gradient(#000a1d, #000d24 30%, #00102a 45%, #001434 60%, #011736 100%); }
