@@ -15,6 +15,28 @@ const sources = {
   josephus: "Josephus, The Jewish War 5.210 (about AD 75).",
   roberts: "C. H. Roberts, An Unpublished Fragment of the Fourth Gospel in the John Rylands Library (Manchester University Press, 1935).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_jhn_2: { text: "Cambridge Bible for Schools and Colleges on John 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/2.htm" },
+  ell_jhn_2: { text: "Ellicott's Commentary on John 2, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/john/2.htm" },
+  cam_jhn_4: { text: "Cambridge Bible for Schools and Colleges on John 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/4.htm" },
+  cam_mat_10: { text: "Cambridge Bible for Schools and Colleges on Matthew 10, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/matthew/10.htm" },
+  jos_13_9_1: { text: "Josephus, Jewish Antiquities 13.9.1 (translated by William Whiston), Project Gutenberg", url: "https://www.gutenberg.org/ebooks/2848" },
+  cam_jhn_5: { text: "Cambridge Bible for Schools and Colleges on John 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/5.htm" },
+  cam_jhn_6: { text: "Cambridge Bible for Schools and Colleges on John 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/6.htm" },
+  cam_jhn_7: { text: "Cambridge Bible for Schools and Colleges on John 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/7.htm" },
+  eder_temple: { text: "Alfred Edersheim, The Temple: Its Ministry and Services (1874), Christian Classics Ethereal Library", url: "https://www.ccel.org/ccel/edersheim/temple.html" },
+  cam_jhn_9: { text: "Cambridge Bible for Schools and Colleges on John 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/9.htm" },
+  cam_jhn_12: { text: "Cambridge Bible for Schools and Colleges on John 12, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/12.htm" },
+  web_warning: { text: "Temple Warning inscription, Wikipedia", url: "https://en.wikipedia.org/wiki/Temple_Warning_inscription" },
+  cam_jhn_13: { text: "Cambridge Bible for Schools and Colleges on John 13, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/13.htm" },
+  cam_jhn_16: { text: "Cambridge Bible for Schools and Colleges on John 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/16.htm" },
+  cam_jhn_17: { text: "Cambridge Bible for Schools and Colleges on John 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/17.htm" },
+  cam_lev_16: { text: "Cambridge Bible for Schools and Colleges on Leviticus 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/leviticus/16.htm" },
+  cam_jhn_18: { text: "Cambridge Bible for Schools and Colleges on John 18, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/18.htm" },
+  jos_20_9_1: { text: "Josephus, Jewish Antiquities 20.9.1 (translated by William Whiston), Project Gutenberg", url: "https://www.gutenberg.org/ebooks/2848" },
+  web_caiaphas: { text: "Caiaphas ossuary, Wikipedia", url: "https://en.wikipedia.org/wiki/Caiaphas_ossuary" },
+  cam_jhn_20: { text: "Cambridge Bible for Schools and Colleges on John 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/20.htm" },
+  bar_jhn_21: { text: "Barnes' Notes on John 21, Bible Hub", url: "https://biblehub.com/commentaries/barnes/john/21.htm" },
+  cam_jhn_21: { text: "Cambridge Bible for Schools and Colleges on John 21, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/21.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger"] }, {
@@ -28,7 +50,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["2:19", "Destroy this temple, and in three days I will raise it up", "The leaders thought He meant the building. John explains that Jesus was speaking of His body, raised on the third day (2:21-22)."],
     ],
     w: [["σημεῖον", "sēmeion", "G4592", "sign", "John calls Jesus' miracles \"signs\" because each points beyond itself to who He is. He records seven before the cross.", ["bdag", "carsonJ"]]],
-    bg: [["Stone water jars", "Archaeologists have found stone vessels like these around Jerusalem and Galilee. Jews used stone for purification water because, unlike clay, stone was thought not to become ritually unclean.", "strong", ["keenerJ"]]],
+    bg: [
+      ["Stone water jars", "Archaeologists have found stone vessels like these around Jerusalem and Galilee. Jews used stone for purification water because, unlike clay, stone was thought not to become ritually unclean.", "strong", ["keenerJ"]],
+      ["Forty-six years of building", "Herod the Great began rebuilding the temple about 20 BC, making it one of the grandest buildings anywhere. When Jesus spoke, people had been working on it for forty-six years (2:20). It was not fully finished until shortly before the Romans destroyed it in AD 70. But He was speaking of His body.", "strong", ["cam_jhn_2", "ell_jhn_2"]],
+    ],
     refs: [["MAT.21", "Matthew 21:12-13", "The temple cleansed"], ["PSA.69", "Psalm 69:9", "Zeal for Your house"], ["ISA.25", "Isaiah 25:6", "A feast of aged wine"]],
   },
   4: {
@@ -41,7 +66,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["4:35", "Lift up your eyes and look on the fields, that they are white for harvest", "As the townspeople come out to meet Him, Jesus tells His disciples to look. People are ready to hear, like fields ready to harvest."],
       ["4:42", "This One is indeed the Savior of the world", "The town believed first because of the woman's story, then because they heard Jesus themselves. He is the Savior of the world."],
     ],
-    bg: [["Jacob's well", "A deep well near Nablus (ancient Sychar, by Shechem) has been honored as Jacob's well since early Christian times. It is over 100 feet deep, matching the woman's words, \"the well is deep.\"", "good", ["keenerJ", "carsonJ"]]],
+    bg: [
+      ["Jacob's well", "A deep well near Nablus (ancient Sychar, by Shechem) has been honored as Jacob's well since early Christian times. It is over 100 feet deep, matching the woman's words, \"the well is deep.\"", "good", ["keenerJ", "carsonJ"]],
+      ["A wall between neighbors", "After Assyria took the northern kingdom in 722 BC, it settled foreigners there, who mixed with the Israelites left behind (2 Kings 17:24). Their descendants, the Samaritans, built their own temple on Mount Gerizim, the \"mountain\" the woman points to (4:20). A Jewish king destroyed it more than a century before Jesus. The hurt was still fresh.", "strong", ["cam_jhn_4", "cam_mat_10", "jos_13_9_1"]],
+    ],
     refs: [["GEN.33", "Genesis 33:18-20", "Jacob at Shechem"], ["JER.2", "Jeremiah 2:13", "The fountain of living waters"], ["ISA.55", "Isaiah 55:1", "Come to the waters"], ["LUK.10", "Luke 10:25-37", "The good Samaritan"]],
   },
   5: {
@@ -53,7 +81,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["5:24", "He who hears My word... has eternal life", "Whoever hears Jesus and believes the Father has eternal life now, and has already crossed over from death to life."],
       ["5:39", "It is these that testify about Me", "The leaders studied the Scriptures carefully but missed the One they point to. The Bible's purpose is to lead us to Jesus."],
     ],
-    bg: [["The pool of Bethesda found", "Archaeologists uncovered a large pool with five porches near St. Anne's Church in Jerusalem, matching John's description. Some once doubted it existed.", "strong", ["keenerJ", "kostenberger"]]],
+    bg: [
+      ["The pool of Bethesda found", "Archaeologists uncovered a large pool with five porches near St. Anne's Church in Jerusalem, matching John's description. Some once doubted it existed.", "strong", ["keenerJ", "kostenberger"]],
+      ["A feast in Jerusalem", "Jesus had come up for one of the feasts, when the city was full. The pool lay near the Sheep Gate, north of the temple. Carrying a load on the Sabbath was against the teachers' rules (compare Jeremiah 17:21), so a man walking home with his mat drew notice at once, more than the healing did.", "strong", ["cam_jhn_5"]],
+    ],
     why: "Some older Bibles include 5:4, about an angel stirring the water.",
     views: [
       ["Added later", "Most textual scholars note the earliest manuscripts lack verse 4 and think it was added to explain verse 7. Many Bibles put it in a footnote.", ["metzger", "carsonJ"]],
@@ -71,7 +102,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["6:37", "The one who comes to Me I will certainly not cast out", "Everyone the Father gives to Jesus will come, and He will never turn away anyone who comes to Him."],
       ["6:68", "Lord, to whom shall we go? You have words of eternal life", "Many followers turned back after Jesus' hard teaching. Peter answers for the Twelve: there is no one else who has the words of life."],
     ],
-    bg: [["The synagogue at Capernaum", "Jesus gives the Bread of Life teaching in the synagogue at Capernaum (6:59). It was near Passover (6:4), when Israel remembered the exodus and the manna in the wilderness, so His words about bread from heaven fit the season.", "good", ["carsonJ", "keenerJ"]]],
+    bg: [
+      ["The synagogue at Capernaum", "Jesus gives the Bread of Life teaching in the synagogue at Capernaum (6:59). It was near Passover (6:4), when Israel remembered the exodus and the manna in the wilderness, so His words about bread from heaven fit the season.", "good", ["carsonJ", "keenerJ"]],
+      ["Why they wanted a king", "It was almost Passover, when Israel remembered being set free from Egypt. Moses had fed the people with manna, and some hoped the Messiah would do it again. A teacher who could feed thousands seemed like just the king they needed to face Rome. Jesus slipped away instead (6:15).", "good", ["cam_jhn_6"]],
+    ],
     w: [["ἄρτος", "artos", "G740", "bread", "The basic food of every meal. \"I am the bread of life\" (6:35) is the first of seven \"I am\" sayings in John, each a picture of what Jesus gives.", ["bdag", "carsonJ"]]],
     refs: [["EXO.16", "Exodus 16", "Manna in the wilderness"], ["MAT.14", "Matthew 14:13-33", "Feeding and walking on water"], ["MRK.6", "Mark 6:30-52", "The same"]],
   },
@@ -84,7 +118,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["7:37", "If anyone is thirsty, let him come to Me and drink", "At the Feast of Booths, water was poured out at the temple each day. On the last day Jesus calls out: come to Me and drink."],
       ["7:46", "Never has a man spoken the way this man speaks", "The temple guards sent to arrest Jesus came back empty-handed. They had never heard anyone speak like Him."],
     ],
-    bg: [["The water ceremony", "During the Feast of Booths, priests carried water from the Pool of Siloam to the temple each morning and poured it at the altar, praying for rain. Jesus' call to the thirsty came right in the middle of this celebration.", "strong", ["keenerJ", "carsonJ"]]],
+    bg: [
+      ["The water ceremony", "During the Feast of Booths, priests carried water from the Pool of Siloam to the temple each morning and poured it at the altar, praying for rain. Jesus' call to the thirsty came right in the middle of this celebration.", "strong", ["keenerJ", "carsonJ"]],
+      ["The happiest week of the year", "This was the happiest feast of the year, held in the fall when the harvest was in. For a week, families lived in shelters made of branches to remember the years in the wilderness (Leviticus 23:42-43). Jerusalem was packed, which is why so many different people are arguing about Jesus in this chapter.", "strong", ["cam_jhn_7", "eder_temple"]],
+    ],
     refs: [["LEV.23", "Leviticus 23:33-43", "The Feast of Booths"], ["ISA.12", "Isaiah 12:3", "Draw water from the springs of salvation"], ["EZK.47", "Ezekiel 47:1-12", "Water from the temple"], ["1CO.15", "1 Corinthians 15:7", "He appeared to James"]],
   },
   8: {
@@ -115,7 +152,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["9:25", "Though I was blind, now I see", "The leaders pressed the man with questions he could not answer. He sticks to what he knows: I was blind, and now I see."],
       ["9:38", "Lord, I believe. And he worshiped Him", "Thrown out by the leaders, the man is found by Jesus. He moves from new sight to faith, and worships Him."],
     ],
-    bg: [["The Pool of Siloam", "In 2004 workers repairing a sewer pipe in Jerusalem uncovered steps of the large Pool of Siloam from Jesus' time.", "strong", ["keenerJ"]]],
+    bg: [
+      ["The Pool of Siloam", "In 2004 workers repairing a sewer pipe in Jerusalem uncovered steps of the large Pool of Siloam from Jesus' time.", "strong", ["keenerJ"]],
+      ["Is suffering a punishment?", "The disciples ask whose sin made the man blind (9:2). Many people then believed that every illness was the result of some sin, by the person or the parents, and Job's friends had said much the same. Jesus says plainly that it was neither this man nor his parents.", "strong", ["cam_jhn_9"]],
+    ],
     refs: [["ISA.35", "Isaiah 35:5", "The eyes of the blind opened"], ["JOB.2", "Job 2", "Suffering not caused by sin"], ["2CO.4", "2 Corinthians 4:6", "Light shining in our hearts"]],
   },
   10: {
@@ -141,7 +181,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["12:32", "I, if I am lifted up from the earth, will draw all men to Myself", "\"Lifted up\" means the cross (12:33). The cross draws people of every kind to Jesus."],
       ["12:46", "I have come as Light into the world", "Jesus came so that anyone who trusts Him does not have to stay in darkness."],
     ],
-    bg: [["Palm branches", "Palm branches were a symbol of victory and national hope. Jews had waved them when Judas Maccabeus took back the temple (2 Maccabees 10:7), and palms later appeared on Jewish coins during the revolts against Rome. The crowd is greeting a king.", "good", ["carsonJ", "keenerJ"]]],
+    bg: [
+      ["Palm branches", "Palm branches were a symbol of victory and national hope. Jews had waved them when Judas Maccabeus took back the temple (2 Maccabees 10:7), and palms later appeared on Jewish coins during the revolts against Rome. The crowd is greeting a king.", "good", ["carsonJ", "keenerJ"]],
+      ["Greeks at the feast", "The Greeks who asked to see Jesus (12:20) were Gentiles who had come to worship at Passover. They could enter only the temple's outer court. Stone signs in Greek warned them not to go farther, on pain of death. Two of those signs have been found, one of them complete.", "strong", ["cam_jhn_12", "web_warning"]],
+    ],
     w: [["δοξάζω", "doxazō", "G1392", "to glorify", "To show the true greatness of someone. In John, Jesus' \"hour\" of glory is His death on the cross (12:23-24), where God's love is shown most fully.", ["bdag", "kostenberger"]]],
     refs: [["MRK.14", "Mark 14:3-9", "The anointing"], ["ZEC.9", "Zechariah 9:9", "Your King on a donkey"], ["PSA.118", "Psalm 118:25-26", "Hosanna"], ["ISA.53", "Isaiah 53:1", "Who has believed?"]],
   },
@@ -155,7 +198,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["13:34", "Love one another, even as I have loved you", "Loving others was already in the Law. What is new is the measure: \"as I have loved you.\""],
       ["13:35", "By this all men will know that you are My disciples", "The world will recognize Jesus' followers not mainly by their knowledge or buildings, but by their love for each other."],
     ],
-    bg: [["Washing feet", "People walked dusty roads in sandals, and a host might offer water for guests to wash their feet. Washing someone else's feet was a job for the lowest servant. At this meal they reclined at a low table, which is how the beloved disciple could lean back against Jesus (13:23-25).", "strong", ["keenerJ", "carsonJ"]]],
+    bg: [
+      ["Washing feet", "People walked dusty roads in sandals, and a host might offer water for guests to wash their feet. Washing someone else's feet was a job for the lowest servant. At this meal they reclined at a low table, which is how the beloved disciple could lean back against Jesus (13:23-25).", "strong", ["keenerJ", "carsonJ"]],
+      ["A meal on the night He was betrayed", "People lay on their left side around a low table and ate with the right hand, dipping bread in a shared dish. To hand someone a piece was a friendly honor from the host. Jesus gave one to Judas (13:26), a last kindness before Judas went out into the night.", "strong", ["cam_jhn_13"]],
+    ],
     w: [["ἀγαπάω", "agapaō", "G25", "to love", "Love that gives itself for the good of another. Jesus' new command is to love one another \"even as I have loved you\" (13:34), by the measure of the cross.", ["bdag", "morrisJ"]]],
     refs: [["PHP.2", "Philippians 2:5-8", "Taking the form of a servant"], ["LUK.22", "Luke 22:24-27", "I am among you as one who serves"], ["1JN.3", "1 John 3:16-18", "Love in deed and truth"]],
   },
@@ -182,7 +228,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["16:24", "Ask and you will receive, so that your joy may be made full", "Until now they had not prayed in Jesus' name. Now they may ask the Father in His name, and receive, so that their joy is full."],
       ["16:33", "Take courage; I have overcome the world", "Jesus does not promise a life without trouble. He promises peace in Him, because He has overcome the world."],
     ],
-    bg: [["Put out of the synagogue", "Jesus warns that His followers will be put out of the synagogue (16:2; compare 9:22). For Jewish believers that meant losing their place in the community, their friends and sometimes their family.", "good", ["carsonJ", "kostenberger"]]],
+    bg: [
+      ["Put out of the synagogue", "Jesus warns that His followers will be put out of the synagogue (16:2; compare 9:22). For Jewish believers that meant losing their place in the community, their friends and sometimes their family.", "good", ["carsonJ", "kostenberger"]],
+      ["Before the hard days", "Jesus says this on the last night, just hours before His arrest. His friends would soon be alone in a city whose leaders had turned against Him. In the years that followed, some believers did lose their place in the synagogue, and some lost their lives. He tells them ahead of time so they won't fall away (16:1).", "scripture", ["cam_jhn_16"]],
+    ],
     w: [["παράκλητος", "paraklētos", "G3875", "Helper, Advocate, Comforter", "One called to stand beside someone, like a friend who speaks for you in court. Jesus calls the Holy Spirit \"another Helper\" (14:16), and 1 John 2:1 uses the same word for Jesus Himself.", ["bdag", "carsonJ"]]],
     refs: [["JHN.14", "John 14:16-26", "The Helper promised"], ["ACT.2", "Acts 2", "The Spirit comes"], ["ROM.8", "Romans 8:37", "More than conquerors"]],
   },
@@ -195,7 +244,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["17:20", "I do not ask on behalf of these alone, but for those also who believe", "Jesus prays not only for the Eleven but for everyone who will believe through their message. That includes believers today."],
       ["17:21", "That they may all be one", "Jesus prays that His followers will be one, as He and the Father are one, so that the world may believe the Father sent Him."],
     ],
-    bg: [["The High Priestly Prayer", "Since the 1500s this chapter has been called Jesus' High Priestly Prayer, because He intercedes for His people like a priest before offering Himself.", "strong", ["carsonJ", "morrisJ"]]],
+    bg: [
+      ["The High Priestly Prayer", "Since the 1500s this chapter has been called Jesus' High Priestly Prayer, because He intercedes for His people like a priest before offering Himself.", "strong", ["carsonJ", "morrisJ"]],
+      ["Just before the garden", "John places this prayer between the supper and the walk across the Kidron Valley (18:1). Israel's high priest prayed for himself, then the priests, then all the people on the Day of Atonement (Leviticus 16). Jesus prays in much the same order: for Himself, for His disciples, and for everyone who would believe later.", "good", ["cam_jhn_17", "cam_lev_16"]],
+    ],
     refs: [["HEB.7", "Hebrews 7:25", "He always lives to intercede"], ["EPH.4", "Ephesians 4:1-6", "One body, one Spirit"], ["PSA.119", "Psalm 119:160", "Your word is truth"]],
   },
   18: {
@@ -207,7 +259,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["18:36", "My kingdom is not of this world", "Jesus' kingdom does not come from this world or advance by armies. That is why His servants did not fight to free Him."],
       ["18:38", "What is truth?", "Pilate asks what truth is, then walks away without waiting for an answer. The Truth (14:6) was standing in front of him."],
     ],
-    bg: [["A scrap of John 18", "One of the oldest pieces of the New Testament ever found, and maybe the very oldest, is a scrap of John 18. It is about the size of a credit card, with parts of verses 31-33 on one side and 37-38 on the other: Jesus and Pilate talking about truth. It was copied in Egypt, most likely between AD 100 and 200, and it is kept in a library in Manchester, England.", "strong", ["roberts", "metzger"]], ["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]]],
+    bg: [
+      ["A scrap of John 18", "One of the oldest pieces of the New Testament ever found, and maybe the very oldest, is a scrap of John 18. It is about the size of a credit card, with parts of verses 31-33 on one side and 37-38 on the other: Jesus and Pilate talking about truth. It was copied in Egypt, most likely between AD 100 and 200, and it is kept in a library in Manchester, England.", "strong", ["roberts", "metzger"]], ["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]],
+      ["The high priest's family", "Annas had been high priest until Rome removed him in AD 15, and he still held great power. Five of his sons, and his son-in-law Caiaphas, held the office after him. That's why Jesus was taken to Annas first. In 1990 builders in Jerusalem found an ornate bone box marked with a name like Caiaphas. Whether it is his is still discussed.", "good", ["cam_jhn_18", "jos_20_9_1", "web_caiaphas"]],
+    ],
     refs: [["MAT.26", "Matthew 26:47-75", "Arrest and denial"], ["JHN.21", "John 21:9-17", "Another charcoal fire, and restoration"], ["LUK.23", "Luke 23:1-25", "Before Pilate"]],
   },
   19: {
@@ -237,7 +292,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["20:29", "Blessed are they who did not see, and yet believed", "Jesus speaks a blessing on everyone who will believe without seeing Him, including every reader of this Gospel."],
       ["20:31", "These have been written so that you may believe", "John tells us his purpose: so that readers will believe Jesus is the Christ, the Son of God, and have life in His name."],
     ],
-    bg: [["Women as first witnesses", "In that culture a woman's word often counted for less in court, and some Jewish writings of the time would not accept women as witnesses. Yet all four Gospels name women as the first to find the empty tomb, and Mary Magdalene as the first to see the risen Jesus. Many scholars see this as a sign the accounts were not made up.", "good", ["bauckham", "carsonJ"]]],
+    bg: [
+      ["Women as first witnesses", "In that culture a woman's word often counted for less in court, and some Jewish writings of the time would not accept women as witnesses. Yet all four Gospels name women as the first to find the empty tomb, and Mary Magdalene as the first to see the risen Jesus. Many scholars see this as a sign the accounts were not made up.", "good", ["bauckham", "carsonJ"]],
+      ["Locked doors", "The disciples were hiding because their leader had just been executed as a rebel, and the same people might come for them next (20:19). It was the first day of the week. Christians soon began to gather on that day because of the resurrection (Acts 20:7).", "strong", ["cam_jhn_20"]],
+    ],
     w: [["Ῥαββουνί", "rabbouni", "G4462", "my teacher", "An Aramaic word, a warmer form of \"Rabbi.\" When Jesus says her name, Mary knows Him at once and answers, \"Rabboni!\"", ["bdag", "morrisJ"]]],
     refs: [["LUK.24", "Luke 24:36-49", "Jesus appears to the disciples"], ["MAT.28", "Matthew 28:1-10", "The women meet Jesus"], ["1PE.1", "1 Peter 1:8", "Though you have not seen Him"]],
   },
@@ -251,7 +309,10 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["21:17", "Tend My sheep", "With each answer Jesus gives Peter a task: feed and care for My sheep. Peter is forgiven and given work to do."],
       ["21:19", "Follow Me!", "Jesus' last words to Peter in John are the same as His first call: Follow Me. He also tells Peter how he will one day glorify God by his death."],
     ],
-    bg: [["One hundred fifty-three fish", "John notes the exact number of fish, the kind of detail a fisherman remembers. Many meanings have been suggested for 153, but none is agreed upon. The plain point is a full catch, and a net that does not tear.", "good", ["carsonJ", "keenerJ"]]],
+    bg: [
+      ["One hundred fifty-three fish", "John notes the exact number of fish, the kind of detail a fisherman remembers. Many meanings have been suggested for 153, but none is agreed upon. The plain point is a full catch, and a net that does not tear.", "good", ["carsonJ", "keenerJ"]],
+      ["The lake with another name", "John calls it the Sea of Tiberias, after the city that Herod Antipas built on its shore and named for the emperor Tiberius. Fishermen often worked at night, when the catch was better, and sold it fresh in the morning. A charcoal fire, fish and bread made an ordinary breakfast by the water.", "strong", ["cam_jhn_6", "bar_jhn_21", "cam_jhn_21"]],
+    ],
     w: [["ἀνθρακιά", "anthrakia", "G439", "charcoal fire", "The word appears only twice in the New Testament: by the charcoal fire where Peter denied Jesus three times (18:18) and by the one where Jesus asks him three times, \"Do you love Me?\"", ["bdag", "kostenberger"]]],
     refs: [["LUK.5", "Luke 5:1-11", "The first great catch"], ["JHN.18", "John 18:15-27", "The charcoal fire of denial"], ["1PE.5", "1 Peter 5:1-4", "Peter on shepherding the flock"]],
   },

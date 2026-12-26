@@ -9,6 +9,9 @@ const sources = {
   bauckham: "Richard J. Bauckham, Jude, 2 Peter, Word Biblical Commentary 50 (Word, 1983).",
   mooP: "Douglas J. Moo, 2 Peter and Jude, NIV Application Commentary (Zondervan, 1996).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_2pe_1: { text: "Cambridge Bible for Schools and Colleges on 2 Peter 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_peter/1.htm" },
+  cam_2pe_2: { text: "Cambridge Bible for Schools and Colleges on 2 Peter 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_peter/2.htm" },
+  cam_2pe_3: { text: "Cambridge Bible for Schools and Colleges on 2 Peter 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_peter/3.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["schreinerP", "green2P"] }, {
@@ -22,7 +25,10 @@ export default makeBook({ lang: "Greek", sources, use: ["schreinerP", "green2P"]
       ["1:16", "We were eyewitnesses of His majesty", "Peter was there on the mountain when Jesus was transfigured (Matthew 17). The gospel is not a clever myth."],
       ["1:21", "Men moved by the Holy Spirit spoke from God", "Scripture did not come from human ideas. The writers were carried along by the Holy Spirit, like a ship by the wind."],
     ],
-    bg: [["Taking down the tent", "Peter calls his body an \"earthly dwelling,\" using a word for a tent, and says that he will soon lay it aside (1:13-14). Jesus had told him how he would die (John 21:18-19). Early Christians remembered that Peter died in Rome while Nero was emperor. He wasn't afraid. He was making sure that they would remember Jesus when he was gone.", "good", ["dict_peter", "com_2_peter_1_14"]]],
+    bg: [
+      ["Taking down the tent", "Peter calls his body an \"earthly dwelling,\" using a word for a tent, and says that he will soon lay it aside (1:13-14). Jesus had told him how he would die (John 21:18-19). Early Christians remembered that Peter died in Rome while Nero was emperor. He wasn't afraid. He was making sure that they would remember Jesus when he was gone.", "good", ["dict_peter", "com_2_peter_1_14"]],
+      ["The mountain he never forgot", "Peter writes as an old man who knows he will die soon. He goes back to one day some thirty years earlier, when he, James and John saw Jesus shining on a mountain and heard God's voice (1:16-18; Matthew 17:1-8). These weren't clever stories, he says. He was there.", "scripture", ["cam_2pe_1"]],
+    ],
     w: [["moved", "pherō", "G5342", "to carry, bear along", "The same word Luke uses for a ship driven along by the wind (Acts 27:15, 17). The prophets were carried along by the Spirit as they spoke.", ["bdag", "green2P"]]],
     refs: [["MAT.17", "Matthew 17:1-8", "The transfiguration"], ["JHN.21", "John 21:18-19", "Jesus foretells Peter's death"], ["2TI.3", "2 Timothy 3:16", "God-breathed Scripture"]],
   },
@@ -36,7 +42,10 @@ export default makeBook({ lang: "Greek", sources, use: ["schreinerP", "green2P"]
       ["2:15", "Balaam... who loved the wages of unrighteousness", "Balaam was willing to curse Israel for money (Numbers 22). False teachers who are in it for money follow his path."],
       ["2:19", "Promising them freedom while they themselves are slaves", "They promise freedom while they are slaves to their own desires. Whatever masters a person is what enslaves them."],
     ],
-    bg: [["Tartarus", "In Greek stories, Tartarus was the deepest pit beneath the world, where rebels were kept. Peter borrows the word to say that God put the angels who sinned into dark pits until judgment (2:4).", "good", ["green2P", "bauckham"]]],
+    bg: [
+      ["Tartarus", "In Greek stories, Tartarus was the deepest pit beneath the world, where rebels were kept. Peter borrows the word to say that God put the angels who sinned into dark pits until judgment (2:4).", "good", ["green2P", "bauckham"]],
+      ["Stories they already knew", "Peter lists one Old Testament story after another: the flood, Sodom, Lot, and Balaam and his donkey (Numbers 22). He expects his readers to know them. In each one God judged what was wrong and also rescued someone. Much of this chapter is close to the letter of Jude, so one writer may have known the other's letter.", "good", ["cam_2pe_2"]],
+    ],
     w: [["ταρταρόω", "tartaroō", "G5020", "to cast into Tartarus", "Found only here in the Bible. Peter uses a word his readers knew to make the point that God judges evil, while He knows how to rescue the godly (2:9).", ["bdag", "schreinerP"]]],
     refs: [["GEN.6", "Genesis 6-8", "Noah and the flood"], ["GEN.19", "Genesis 19", "Sodom and Lot"], ["NUM.22", "Numbers 22", "Balaam's donkey"], ["JUD.1", "Jude 4-16", "Jude's similar warning"]],
   },
@@ -51,7 +60,10 @@ export default makeBook({ lang: "Greek", sources, use: ["schreinerP", "green2P"]
       ["3:16", "As also in all his letters... the rest of the Scriptures", "Peter places Paul's letters beside \"the rest of the Scriptures.\" Even in the first century, Paul's letters were being read as God's word."],
       ["3:18", "Grow in the grace and knowledge of our Lord and Savior Jesus Christ", "Peter's last words: keep growing. Knowing Jesus is not a finish line but a lifelong journey."],
     ],
-    bg: [["Paul's letters as Scripture", "Peter mentions Paul's letters, saying some things in them are hard to understand, and puts them alongside \"the rest of the Scriptures\" (3:16). Very early, the church was already treating the apostles' letters as God's word.", "good", ["green2P", "schreinerP"]]],
+    bg: [
+      ["Paul's letters as Scripture", "Peter mentions Paul's letters, saying some things in them are hard to understand, and puts them alongside \"the rest of the Scriptures\" (3:16). Very early, the church was already treating the apostles' letters as God's word.", "good", ["green2P", "schreinerP"]],
+      ["Why hasn't He come yet?", "The first Christians hoped to see Jesus return in their own lifetime. Thirty years or more had passed, many of the first generation had died, and some people were making fun of the promise (3:4). Peter answers that God is not slow. He is patient, giving more people time to come to Him (3:9).", "good", ["cam_2pe_3"]],
+    ],
     w: [["μακροθυμέω", "makrothymeō", "G3114", "to be patient", "Literally \"long-tempered,\" slow to anger. God is not slow about His promise but is patient, \"not wishing for any to perish but for all to come to repentance\" (3:9).", ["bdag", "bauckham"]]],
     refs: [["PSA.90", "Psalm 90:4", "A thousand years like a day"], ["ISA.65", "Isaiah 65:17", "New heavens and a new earth"], ["REV.21", "Revelation 21:1", "All things new"], ["MAT.24", "Matthew 24:43", "Like a thief"]],
   },

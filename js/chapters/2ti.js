@@ -12,6 +12,8 @@ const sources = {
   mounce: "William D. Mounce, Pastoral Epistles, Word Biblical Commentary 46 (Thomas Nelson, 2000).",
   stott2T: "John Stott, The Message of 2 Timothy, The Bible Speaks Today (InterVarsity Press, 1973).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_2ti_1: { text: "Cambridge Bible for Schools and Colleges on 2 Timothy 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_timothy/1.htm" },
+  cam_2ti_4: { text: "Cambridge Bible for Schools and Colleges on 2 Timothy 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_timothy/4.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
@@ -25,7 +27,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["1:10", "Who abolished death and brought life and immortality to light", "Through Jesus' coming, death has lost its power, and the gospel has brought life that never ends into the light."],
       ["1:12", "I know whom I have believed", "Paul does not say what he believes but whom. He trusts Jesus to guard what he has entrusted to Him until the last day."],
     ],
-    bg: [["Paul's last letter", "Most scholars think this is Paul's final letter, written from a Roman prison shortly before his execution under Nero, around AD 64-67. Unlike his earlier house arrest, he is now in chains, cold and mostly alone.", "strong", ["towner", "stott2T"]]],
+    bg: [
+      ["Paul's last letter", "Most scholars think this is Paul's final letter, written from a Roman prison shortly before his execution under Nero, around AD 64-67. Unlike his earlier house arrest, he is now in chains, cold and mostly alone.", "strong", ["towner", "stott2T"]],
+      ["A faithful family and a brave friend", "Timothy learned faith from his grandmother Lois and his mother Eunice (1:5). Paul also remembers Onesiphorus, who searched all over Rome until he found the prison and was not ashamed of Paul's chains (1:16-17). Visiting a man who was charged by Nero's government could be dangerous.", "good", ["cam_2ti_1"]],
+    ],
     refs: [["ACT.16", "Acts 16:1", "Timothy's mother"], ["DEU.6", "Deuteronomy 6:6-7", "Teach your children"], ["ROM.1", "Romans 1:16", "Not ashamed of the gospel"]],
   },
   2: {
@@ -73,7 +78,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["4:11", "Only Luke is with me. Pick up Mark and bring him with you", "Years earlier Paul refused to take Mark along after he quit a journey (Acts 15:37-39). Now Mark is \"useful.\" Failure need not be the end of the story."],
       ["4:17", "But the Lord stood with me and strengthened me", "At his trial everyone deserted Paul (4:16), but the Lord did not. He is with His people when everyone else is gone."],
     ],
-    bg: [["A cloak and books", "Roman prisons were cold and dark. Paul asks for his heavy cloak before winter and his scrolls and parchments, probably Scriptures and notes. Even at the end he wanted to keep reading.", "strong", ["towner", "stott2T"]]],
+    bg: [
+      ["A cloak and books", "Roman prisons were cold and dark. Paul asks for his heavy cloak before winter and his scrolls and parchments, probably Scriptures and notes. Even at the end he wanted to keep reading.", "strong", ["towner", "stott2T"]],
+      ["Friends far and near", "Paul names people spread over the whole Roman world: Thessalonica, Galatia, Dalmatia, Ephesus, Corinth, Miletus and Rome (4:10-21). Only Luke was still with him. He asks Timothy to come \"before winter,\" because ships stopped sailing in the cold months. A letter that came late would mean waiting until spring.", "strong", ["cam_2ti_4"]],
+    ],
     refs: [["PHP.2", "Philippians 2:17", "Poured out like a drink offering"], ["ACT.20", "Acts 20:24", "Finishing the course"], ["COL.4", "Colossians 4:10-14", "Mark, Luke and Demas"]],
   },
 });

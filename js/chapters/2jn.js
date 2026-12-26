@@ -5,6 +5,7 @@ const sources = {
   yarbrough: "Robert W. Yarbrough, 1-3 John, Baker Exegetical Commentary on the New Testament (Baker Academic, 2008).",
   kruseJ: "Colin G. Kruse, The Letters of John, 2nd ed., Pillar New Testament Commentary (Eerdmans, 2020).",
   stottJ: "John Stott, The Letters of John, rev. ed., Tyndale New Testament Commentaries (InterVarsity Press, 1988).",
+  cam_2jn_1: { text: "Cambridge Bible for Schools and Colleges on 2 John 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_john/1.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }, {
@@ -18,7 +19,10 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["1:8", "Watch yourselves, that you do not lose what we have accomplished", "False teachers were going around (1:7). Watch out, so that you do not lose what has been built up in you."],
       ["1:12", "I hope to come to you and speak face to face", "John prefers a visit to paper and ink, so that their joy may be complete. Some things are best said in person."],
     ],
-    bg: [["The chosen lady", "Many scholars think \"the chosen lady and her children\" is a warm way of naming a local church and its members, since the letter closes with greetings from \"the children of your chosen sister,\" another church. Others think it is a real woman and her family. Either way, John writes with a father's love.", "debated", ["yarbrough", "stottJ"]]],
+    bg: [
+      ["The chosen lady", "Many scholars think \"the chosen lady and her children\" is a warm way of naming a local church and its members, since the letter closes with greetings from \"the children of your chosen sister,\" another church. Others think it is a real woman and her family. Either way, John writes with a father's love.", "debated", ["yarbrough", "stottJ"]],
+      ["Letters on one sheet", "Second and Third John are the two shortest books in the Bible, and each would fit on a single sheet of papyrus. John says he has more to tell but would rather talk face to face than write with paper and ink (2 John 12). He calls himself simply \"the elder,\" and his readers knew who that was.", "strong", ["cam_2jn_1"]],
+    ],
     refs: [["1JN.4", "1 John 4:1-3", "Test the spirits"], ["JHN.13", "John 13:34-35", "Love one another"], ["3JN.1", "3 John 4", "No greater joy"]],
   },
 });

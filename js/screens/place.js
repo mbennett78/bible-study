@@ -1,0 +1,147 @@
+// Remembers the chapter and verse someone was reading, and returns to it.
+import { $ } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { buddy } from "./buddy-visits.js";
+import { railMode, setBarsAway, setLastY, showView } from "./navigation.js";
+import { keepOldTab, readingNow, tabVerse } from "./open-passages.js";
+import { openChapter } from "./reader.js";
+import { markNum, verseMarkEls } from "./verse-tools.js";
+
+/* ---------- Your place: the chapter and verse you were last reading ---------- */
+// Saved as you scroll, and shared between a person's devices (the newest one wins), so Read
+// opens right where you left off, even after closing the app.
+let placeSeen = ""; // the place this device last saved or opened, so an old one never counts as new
+let placeVerse = 0; // a verse to scroll to once the chapter's text is here
+const placeKey = (p) => `${p.book}.${p.chapter}.${p.v || 1}`;
+function setPlace(book, chapter, v) {
+  const p = { book, chapter, v, at: new Date().toISOString() };
+  if (placeKey(p) === placeSeen) return;
+  placeSeen = placeKey(p);
+  store.set("place", p);
+}
+
+export function placeOpened(book, chapter) {
+  const p = store.get("place");
+  if (p && p.book === book && p.chapter === chapter) {
+    placeSeen = placeKey(p);
+    return;
+  }
+  placeVerse = 0;
+  setPlace(book, chapter, 1);
+}
+
+export function savePlace() {
+  clearTimeout(placeTimer);
+  if (placeVerse || !readingNow()) return;
+  const top = holdLine() - 4,
+    marks = verseMarkEls();
+  const m = marks.find((x) => x.getBoundingClientRect().top >= top) || marks.at(-1); // past the last verse, in the notes: the last verse
+  const { book, chapter } = store.get("last");
+  if (m) {
+    setPlace(book, chapter, markNum(m) || 1);
+    tabVerse(book, chapter, markNum(m) || 1);
+  }
+}
+
+let placeTimer = 0;
+// The Read button, and every "keep reading": back to the chapter and verse.
+export function goToPlace() {
+  if (!$("#view-read").hidden) {
+    setBarsAway(false);
+    return;
+  } // already reading: stay put
+  const last = store.get("last"),
+    p = store.get("place") || last;
+  showView("read");
+  placeVerse = p.v || 1;
+  if (p.book !== last.book || p.chapter !== last.chapter) {
+    keepOldTab(p);
+    openChapter(p.book, p.chapter);
+    return;
+  }
+  placeSeen = placeKey(p);
+  restorePlace();
+}
+
+export function restorePlace() {
+  if (!placeVerse || !readingNow()) return;
+  const v = placeVerse;
+  placeVerse = 0;
+  if (v < 2) return;
+  const m = verseMarkEls().find((x) => markNum(x) === v);
+  if (!m) return;
+  window.scrollTo(0, window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - 12);
+  setLastY(window.scrollY); // the app moved the page, not the reader: keep the menus showing
+}
+
+// Opening or closing a folding phone, or turning any device, re-wraps every line, so the same
+// scroll position lands on different verses. Remember what was at the top of the screen, and
+// put it back there once the page has its new width.
+let holdSpot = null,
+  holdWidth = window.innerWidth,
+  holdTimer = 0,
+  settleTimer = 0;
+const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0);
+function noteSpot() {
+  clearTimeout(holdTimer);
+  if (window.innerWidth !== holdWidth) return; // the page is changing size: this isn't where they were
+  holdSpot = null;
+  if (!readingNow() || window.scrollY < 80) return;
+  const line = holdLine();
+  // A verse in the text or, past the last verse, a paragraph of the study notes.
+  const el = [
+    ...verseMarkEls(),
+    ...document.querySelectorAll("#studyNotes :is(h2, h3, h4, p, li, summary)"),
+  ].find((x) => {
+    const r = x.getBoundingClientRect();
+    return r.width && r.top >= line - 4;
+  });
+  if (el) holdSpot = { el, gap: Math.min(el.getBoundingClientRect().top - line, window.innerHeight / 2) };
+}
+
+function backToSpot() {
+  if (railMode()) setBarsAway(false); // the side menu never slides away
+  if (!holdSpot?.el.isConnected || !readingNow()) return;
+  const r = holdSpot.el.getBoundingClientRect();
+  if (!r.width) return;
+  window.scrollTo(0, window.scrollY + r.top - holdLine() - holdSpot.gap);
+  setLastY(window.scrollY); // the app moved the page, not the reader
+}
+
+export const setPlaceVerse = (value) => {
+  placeVerse = value;
+};
+
+// Sets up this part of the page when the app opens. app.js calls these in order.
+export function initPlace() {
+  window.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(placeTimer);
+      placeTimer = setTimeout(savePlace, 700);
+    },
+    { passive: true },
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") savePlace();
+  });
+  window.addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(noteSpot, 120);
+    },
+    { passive: true },
+  );
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === holdWidth) return; // the keyboard or the address bar, not a new shape
+    clearTimeout(settleTimer);
+    backToSpot();
+    settleTimer = setTimeout(() => {
+      backToSpot();
+      holdWidth = window.innerWidth;
+      noteSpot();
+      buddy?.place();
+    }, 350); // once more when the menus have finished moving
+  });
+}

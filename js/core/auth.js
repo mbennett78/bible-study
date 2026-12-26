@@ -12,45 +12,64 @@ export const linkArrival = (() => {
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get("error_code") || h.get("error")) return "expired";
     if (h.get("access_token") && /magiclink|recovery|email/.test(h.get("type") || "")) return "signin";
-  } catch { /* no address to read */ }
+  } catch {
+    /* no address to read */
+  }
   return null;
 })();
 
 // Whichever comes first: the answer, or `fallback` after `ms`. For anything that shouldn't keep
 // someone waiting on a slow or missing connection.
-export const soon = (promise, ms, fallback) => new Promise((ok, fail) => {
-  const timer = setTimeout(() => ok(fallback), ms);
-  Promise.resolve(promise).then(ok, fail).finally(() => clearTimeout(timer));
-});
+export const soon = (promise, ms, fallback) =>
+  new Promise((ok, fail) => {
+    const timer = setTimeout(() => ok(fallback), ms);
+    Promise.resolve(promise)
+      .then(ok, fail)
+      .finally(() => clearTimeout(timer));
+  });
 
 // Supabase's own words for "this sign-in is over" (signed out, removed, or already replaced).
-const SIGN_IN_OVER = /refresh_token_not_found|refresh_token_already_used|session_not_found|session_expired|user_not_found|user_banned|invalid_grant|invalid refresh token/i;
+const SIGN_IN_OVER =
+  /refresh_token_not_found|refresh_token_already_used|session_not_found|session_expired|user_not_found|user_banned|invalid_grant|invalid refresh token/i;
 // The sign-in library deletes the saved sign-in whenever renewing it fails with anything but a
 // lost connection or a 500 to 530 answer. That signed people out for things that pass, such as
 // "too many requests" (429), a paused project (540), or a hotel Wi-Fi page answering instead.
 // So only Supabase saying the sign-in is over counts; anything else is passed on as "try again
 // later" (503), and the person stays signed in. A renewal that hangs is given up after 12 seconds.
 async function patientFetch(input, init = {}) {
-  if (!/\/auth\/v1\/token\?.*grant_type=refresh_token/.test(String(input?.url || input))) return fetch(input, init);
-  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
+  if (!/\/auth\/v1\/token\?.*grant_type=refresh_token/.test(String(input?.url || input)))
+    return fetch(input, init);
+  const stop = new AbortController(),
+    timer = setTimeout(() => stop.abort(), 12000);
   try {
     const res = await fetch(input, { ...init, signal: stop.signal });
     const body = await res.text();
     const real = res.ok || SIGN_IN_OVER.test(body);
     return new Response(real ? body : "{}", { status: real ? res.status : 503, headers: res.headers });
-  } finally { clearTimeout(timer); }
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 let starting = null;
 // One sign-in library for the whole app, even when several things ask for it at once: two would
 // each renew the sign-in on their own. If it can't load (offline), the next call tries again.
-const sb = () => (starting ||= startClient().catch((e) => { starting = null; throw e; }));
+const sb = () =>
+  (starting ||= startClient().catch((e) => {
+    starting = null;
+    throw e;
+  }));
 async function startClient() {
-    // supabase-js 2.117.3 (MIT), kept in the app so sign-in doesn't depend on another website.
-  if (!window.supabase) await new Promise((ok, fail) => {
-    const tag = Object.assign(document.createElement("script"), { src: "js/vendor/supabase.js", onload: ok, onerror: fail });
-    document.head.append(tag);
-  });
+  // supabase-js 2.117.3 (MIT), kept in the app so sign-in doesn't depend on another website.
+  if (!window.supabase)
+    await new Promise((ok, fail) => {
+      const tag = Object.assign(document.createElement("script"), {
+        src: "js/vendor/supabase.js",
+        onload: ok,
+        onerror: fail,
+      });
+      document.head.append(tag);
+    });
   return window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: AUTH_KEY },
     global: { fetch: patientFetch },
@@ -58,13 +77,21 @@ async function startClient() {
 }
 
 function savedUser() {
-  try { return JSON.parse(localStorage.getItem(AUTH_KEY))?.user || null; } catch { return null; }
+  try {
+    return JSON.parse(localStorage.getItem(AUTH_KEY))?.user || null;
+  } catch {
+    return null;
+  }
 }
 
 // Ask the browser not to clear this app's saved things when the device runs low on space.
 // (Firefox would show a question, so it isn't asked there.)
 export function keepSaved() {
-  try { if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {}); } catch { /* older browser */ }
+  try {
+    if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {});
+  } catch {
+    /* older browser */
+  }
 }
 
 // The saved sign-in, read from this device (works offline). When the sign-in is more than an
@@ -77,6 +104,7 @@ export function currentUser() {
   const saved = authEnabled && linkArrival !== "signin" ? savedUser() : null;
   return saved ? soon(checkUser(), navigator.onLine === false ? 300 : 2500, saved) : checkUser();
 }
+
 async function checkUser() {
   if (!authEnabled) return null;
   try {
@@ -93,21 +121,38 @@ async function checkUser() {
 // be renewed because it was revoked), so the app can ask the person to sign in again.
 export async function onSignedOut(fn) {
   if (!authEnabled) return;
-  try { const c = await sb(); c.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || (event === "INITIAL_SESSION" && !session && !savedUser())) fn(); }); } catch { /* offline */ }
+  try {
+    const c = await sb();
+    c.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || (event === "INITIAL_SESSION" && !session && !savedUser())) fn();
+    });
+  } catch {
+    /* offline */
+  }
 }
 
 function friendly(error) {
   const m = String(error?.message || error || "");
-  if (/error sending|sending .*email|smtp/i.test(m)) return "We couldn't send the email just now. Please ask whoever set up the app to give you a new password for now, or try again later.";
-  if (/invalid login|invalid credentials/i.test(m)) return "That email and password don't match. Check them and try again.";
-  if (/email not confirmed/i.test(m)) return "This account isn't confirmed yet. Ask whoever set up the app to confirm it in Supabase.";
-  if (/signups? not allowed|not found|user not/i.test(m)) return "That email isn't on the family list yet. Ask whoever set up the app to add it.";
-  if (/should be different|same.password/i.test(m)) return "That's the password you already have. Please choose a new one.";
-  if (/password.*(short|least|weak|character)/i.test(m)) return "Please use a longer password (at least 6 characters).";
-  if (/session.*missing|not authenticated|jwt|refresh token/i.test(m)) return "You've been signed out. Please sign in again, then try once more.";
-  if (/reauthenticat/i.test(m)) return "For safety, please sign out and sign in again, then change your password.";
-  if (/expired|invalid|token|otp/i.test(m)) return "That code didn't work or has expired. Check the newest email, or send a new one.";
-  if (/rate|too many|seconds|security purposes/i.test(m)) return "Too many tries just now. Please wait a minute and try again.";
+  if (/error sending|sending .*email|smtp/i.test(m))
+    return "We couldn't send the email just now. Please ask whoever set up the app to give you a new password for now, or try again later.";
+  if (/invalid login|invalid credentials/i.test(m))
+    return "That email and password don't match. Check them and try again.";
+  if (/email not confirmed/i.test(m))
+    return "This account isn't confirmed yet. Ask whoever set up the app to confirm it in Supabase.";
+  if (/signups? not allowed|not found|user not/i.test(m))
+    return "That email isn't on the family list yet. Ask whoever set up the app to add it.";
+  if (/should be different|same.password/i.test(m))
+    return "That's the password you already have. Please choose a new one.";
+  if (/password.*(short|least|weak|character)/i.test(m))
+    return "Please use a longer password (at least 6 characters).";
+  if (/session.*missing|not authenticated|jwt|refresh token/i.test(m))
+    return "You've been signed out. Please sign in again, then try once more.";
+  if (/reauthenticat/i.test(m))
+    return "For safety, please sign out and sign in again, then change your password.";
+  if (/expired|invalid|token|otp/i.test(m))
+    return "That code didn't work or has expired. Check the newest email, or send a new one.";
+  if (/rate|too many|seconds|security purposes/i.test(m))
+    return "Too many tries just now. Please wait a minute and try again.";
   if (/fetch|network|load/i.test(m)) return "Couldn't connect. Check your internet and try again.";
   return m || "Something went wrong. Please try again.";
 }
@@ -130,20 +175,34 @@ export async function checkPassword(password) {
     const email = (data?.user || (await currentUser()))?.email;
     if (!email) return "busy";
     const spare = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: `${AUTH_KEY}-check` },
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: `${AUTH_KEY}-check`,
+      },
     });
     const { error } = await spare.auth.signInWithPassword({ email, password });
-    if (!error) { spare.auth.signOut({ scope: "local" }).catch(() => {}); return "ok"; }
+    if (!error) {
+      spare.auth.signOut({ scope: "local" }).catch(() => {});
+      return "ok";
+    }
     if (error.status === 429) return "wait";
-    if (/invalid login|invalid credentials/i.test(`${error.message} ${error.code || ""}`.replace(/_/g, " "))) return "wrong";
+    if (/invalid login|invalid credentials/i.test(`${error.message} ${error.code || ""}`.replace(/_/g, " ")))
+      return "wrong";
     return navigator.onLine === false || !error.status ? "offline" : "busy";
-  } catch { return "offline"; }
+  } catch {
+    return "offline";
+  }
 }
 
 // Forgotten password: email a one-time sign-in link back to this app's address.
 export async function emailSignInLink(email) {
   const c = await sb();
-  const { error } = await c.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+  const { error } = await c.auth.signInWithOtp({
+    email,
+    options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname },
+  });
   if (error) throw new Error(friendly(error));
 }
 
@@ -164,7 +223,10 @@ export async function changePassword(password) {
   if (!error) return;
   // Choosing the password they already have is fine: it's their choice. Supabase refuses
   // "the same password", so just note that they have their own password and call it saved.
-  if (/should be different|same.password/i.test(String(error.message || "")) || error.code === "same_password") {
+  if (
+    /should be different|same.password/i.test(String(error.message || "")) ||
+    error.code === "same_password"
+  ) {
     const { error: e2 } = await c.auth.updateUser({ data: { own_password: true, temp_password: false } });
     if (!e2) return;
   }
@@ -175,23 +237,51 @@ export async function changePassword(password) {
 // old one too when "Secure email change" is on); the change happens when it is confirmed.
 export async function changeEmail(email) {
   const v = String(email || "").trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new Error("That doesn't look like an email address. Check it and try again.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
+    throw new Error("That doesn't look like an email address. Check it and try again.");
   const c = await sb();
   const { error } = await c.auth.updateUser({ email: v });
-  if (error) throw new Error(/already|registered|exists/i.test(error.message || "") ? "That email is already used by another account." : friendly(error));
+  if (error)
+    throw new Error(
+      /already|registered|exists/i.test(error.message || "")
+        ? "That email is already used by another account."
+        : friendly(error),
+    );
 }
 
 // Their name on the account (the family list shows it too).
 export async function setMyName(name) {
   if (!authEnabled) return;
-  try { const c = await sb(); await c.auth.updateUser({ data: { name: String(name || "").trim().slice(0, 40) } }); } catch { /* saved on the device anyway */ }
+  try {
+    const c = await sb();
+    await c.auth.updateUser({
+      data: {
+        name: String(name || "")
+          .trim()
+          .slice(0, 40),
+      },
+    });
+  } catch {
+    /* saved on the device anyway */
+  }
 }
 
 // Signs out of this device only. (Supabase's default would sign the person out of every
 // phone and tablet they use.)
 export async function signOut() {
-  try { await soon(sb().then((c) => c.auth.signOut({ scope: "local" })), 5000); } catch { /* offline: clear below */ }
-  try { localStorage.removeItem(AUTH_KEY); } catch { /* ignore */ }
+  try {
+    await soon(
+      sb().then((c) => c.auth.signOut({ scope: "local" })),
+      5000,
+    );
+  } catch {
+    /* offline: clear below */
+  }
+  try {
+    localStorage.removeItem(AUTH_KEY);
+  } catch {
+    /* ignore */
+  }
 }
 
 // The family organizer is the one account marked { "role": "organizer" } in Supabase's
@@ -207,10 +297,14 @@ export async function isOrganizer() {
     const { data, error } = await c.auth.getUser(); // fresh from the server
     const role = (error ? s.session.user : data.user)?.app_metadata?.role;
     // Marked just now? Refresh the sign-in so the database sees the mark too.
-    if (role === "organizer" && s.session.user?.app_metadata?.role !== "organizer") await c.auth.refreshSession().catch(() => {});
+    if (role === "organizer" && s.session.user?.app_metadata?.role !== "organizer")
+      await c.auth.refreshSession().catch(() => {});
     return role === "organizer";
-  } catch { return false; }
+  } catch {
+    return false;
+  }
 }
+
 // The family's shared Bible versions (table family_settings). Only the organizer's account can
 // read the keys. Everyone else is told which versions there are (family_text), and their k and
 // e say "family": the app then asks for the text through familyBible, and the key never leaves
@@ -221,22 +315,50 @@ export async function getFamilyKey() {
     const c = await sb();
     const { data: info, error: infoErr } = await c.rpc("family_text");
     const { data, error } = await c.from("family_settings").select("*").eq("id", 1).maybeSingle();
-    if (!error && data?.api_bible_key) return { k: data.api_bible_key, b: data.nasb_bible_id || "", l: data.nasb_label || "", x: Array.isArray(data.extra_bibles) ? data.extra_bibles : [], e: data.esv_key || "", u: data.updated_at || "" };
+    if (!error && data?.api_bible_key)
+      return {
+        k: data.api_bible_key,
+        b: data.nasb_bible_id || "",
+        l: data.nasb_label || "",
+        x: Array.isArray(data.extra_bibles) ? data.extra_bibles : [],
+        e: data.esv_key || "",
+        u: data.updated_at || "",
+      };
     if (infoErr || !info?.ready) return null;
-    return { k: "family", b: info.nasb_bible_id || "", l: info.nasb_label || "", x: Array.isArray(info.extra_bibles) ? info.extra_bibles : [], e: info.esv ? "family" : "", u: info.updated_at || "" };
-  } catch { return null; }
+    return {
+      k: "family",
+      b: info.nasb_bible_id || "",
+      l: info.nasb_label || "",
+      x: Array.isArray(info.extra_bibles) ? info.extra_bibles : [],
+      e: info.esv ? "family" : "",
+      u: info.updated_at || "",
+    };
+  } catch {
+    return null;
+  }
 }
+
 // Bible text for a family member, fetched by Supabase with the family's key.
 // Answers { status, data }; status 0 means it couldn't connect.
 export async function familyBible(source, path) {
   const r = await familyAdmin("bible", { source, path });
   if (typeof r?.status === "number") return r;
-  return { status: r?.error === "offline" ? 0 : r?.error === "signin" || r?.error === "not_allowed" || r?.error === "gate" || r?.error === "setup" ? 401 : 500, data: null };
+  return {
+    status:
+      r?.error === "offline"
+        ? 0
+        : r?.error === "signin" || r?.error === "not_allowed" || r?.error === "gate" || r?.error === "setup"
+          ? 401
+          : 500,
+    data: null,
+  };
 }
+
 // Someone new, with the family code: makes their account. Throws a plain message if it can't.
 const JOIN_SAYS = {
   code_wrong: "That family code isn't right. Check it with the person who gave you the app.",
-  code_wait: "Too many wrong codes just now. Please wait an hour, or ask the person who gave you the app for help.",
+  code_wait:
+    "Too many wrong codes just now. Please wait an hour, or ask the person who gave you the app for help.",
   code_full: "The family list is full. Please ask the person who gave you the app to make room.",
   code_off: "Joining with a code is turned off right now. Please ask the person who gave you the app.",
   joined: "That email already has an account. Go back and sign in, or tap Forgot your password?",
@@ -244,10 +366,15 @@ const JOIN_SAYS = {
   password: "Please choose a different password, at least 6 letters or numbers.",
   offline: "Couldn't connect. Check your internet and try again.",
 };
+
 export async function joinFamily({ code, name, email, password }) {
   const r = await familyAdmin("join", { code, name, email, password });
-  if (!r?.ok) throw new Error(JOIN_SAYS[r?.error] || "Joining isn't ready yet. Please ask the person who gave you the app.");
+  if (!r?.ok)
+    throw new Error(
+      JOIN_SAYS[r?.error] || "Joining isn't ready yet. Please ask the person who gave you the app.",
+    );
 }
+
 // Each person's own backup of their reading, notes and journal (table user_backups,
 // readable and writable only by that person). Bible keys are never included.
 export async function saveBackup(data) {
@@ -256,9 +383,12 @@ export async function saveBackup(data) {
   const { data: s } = await c.auth.getSession();
   const uid = s.session?.user?.id;
   if (!uid) return false;
-  const { error } = await c.from("user_backups").upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
+  const { error } = await c
+    .from("user_backups")
+    .upsert({ user_id: uid, data, updated_at: new Date().toISOString() });
   return !error;
 }
+
 export async function loadBackup() {
   if (!authEnabled) return null;
   try {
@@ -266,21 +396,41 @@ export async function loadBackup() {
     const { data: s } = await c.auth.getSession();
     const uid = s.session?.user?.id;
     if (!uid) return null;
-    const { data, error } = await c.from("user_backups").select("data, updated_at").eq("user_id", uid).maybeSingle();
+    const { data, error } = await c
+      .from("user_backups")
+      .select("data, updated_at")
+      .eq("user_id", uid)
+      .maybeSingle();
     return error || !data ? null : data;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 export async function setFamilyKey({ k, b = "", l = "", x = [], e = "" }) {
-  if (k === "family" || e === "family") throw new Error("Open the app again while you're online, then try once more."); // a stand-in, not a real key
+  if (k === "family" || e === "family")
+    throw new Error("Open the app again while you're online, then try once more."); // a stand-in, not a real key
   const c = await sb();
-  const row = { id: 1, api_bible_key: k, nasb_bible_id: b, nasb_label: l, updated_at: new Date().toISOString() };
+  const row = {
+    id: 1,
+    api_bible_key: k,
+    nasb_bible_id: b,
+    nasb_label: l,
+    updated_at: new Date().toISOString(),
+  };
   let { error } = await c.from("family_settings").upsert({ ...row, extra_bibles: x, esv_key: e });
   let esv = !error;
   // Before the newer columns are added, share what the table can hold.
-  if (error && /esv_key/i.test(error.message || "")) ({ error } = await c.from("family_settings").upsert({ ...row, extra_bibles: x }));
-  if (error && /extra_bibles/i.test(error.message || "")) ({ error } = await c.from("family_settings").upsert(row));
-  if (error) throw new Error(/relation|does not exist|schema cache/i.test(error.message) ? "The family key table isn't set up in Supabase yet." : friendly(error));
+  if (error && /esv_key/i.test(error.message || ""))
+    ({ error } = await c.from("family_settings").upsert({ ...row, extra_bibles: x }));
+  if (error && /extra_bibles/i.test(error.message || ""))
+    ({ error } = await c.from("family_settings").upsert(row));
+  if (error)
+    throw new Error(
+      /relation|does not exist|schema cache/i.test(error.message)
+        ? "The family key table isn't set up in Supabase yet."
+        : friendly(error),
+    );
   return { esv };
 }
 
@@ -292,15 +442,23 @@ export async function askHelper({ messages, ref, version, name, style, status, b
     const c = await sb();
     const { data: s } = await c.auth.getSession();
     if (!s.session) return { error: "signin" };
-    const { data, error } = await c.functions.invoke("study-partner", { body: status ? { status: true } : { messages, ref, version, name, style, buddy, mood, day } });
+    const { data, error } = await c.functions.invoke("study-partner", {
+      body: status ? { status: true } : { messages, ref, version, name, style, buddy, mood, day },
+    });
     if (!error) return data || { error: "busy" };
     const res = error.context;
     if (res && typeof res.json === "function") {
       if (res.status === 404) return { error: "setup" };
-      try { return await res.json(); } catch { return { error: res.status === 401 ? "signin" : "busy" }; }
+      try {
+        return await res.json();
+      } catch {
+        return { error: res.status === 401 ? "signin" : "busy" };
+      }
     }
     return { error: /fetch|network|relay/i.test(String(error.message)) ? "offline" : "setup" };
-  } catch { return { error: "offline" }; }
+  } catch {
+    return { error: "offline" };
+  }
 }
 
 // The Edge Function "family-admin". Mostly the organizer's panel: list the family, add someone,
@@ -317,17 +475,28 @@ export async function familyAdmin(action, data = {}) {
     if (res && typeof res.json === "function") {
       if (res.status === 404) return { error: "setup", detail: "404 not found" };
       let body = null;
-      try { body = await res.json(); } catch { /* not JSON */ }
+      try {
+        body = await res.json();
+      } catch {
+        /* not JSON */
+      }
       if (body?.error) return { ...body, detail: body.detail || `${res.status} ${body.error}` };
       // No "error" of ours: Supabase answered before the function ran (usually its sign-in
       // check, "Verify JWT", which doesn't work with the newer sign-in keys).
       const said = String(body?.message || body?.msg || "");
-      if (res.status === 401 || /jwt/i.test(said)) return { error: "gate", detail: `${res.status} ${said}`.trim() };
+      if (res.status === 401 || /jwt/i.test(said))
+        return { error: "gate", detail: `${res.status} ${said}`.trim() };
       return { error: "busy", detail: `${res.status} ${said}`.trim() };
     }
-    return { error: /fetch|network|relay/i.test(String(error.message)) ? "offline" : "setup", detail: String(error.message || "") };
-  } catch { return { error: "offline" }; }
+    return {
+      error: /fetch|network|relay/i.test(String(error.message)) ? "offline" : "setup",
+      detail: String(error.message || ""),
+    };
+  } catch {
+    return { error: "offline" };
+  }
 }
+
 // Where the family stands this month with the Bible helper: { warn, pct, mine, per_person }.
 export async function helperStatus() {
   const r = await askHelper({ status: true });
@@ -348,20 +517,58 @@ async function duelCall(fn) {
     const { data, error } = await fn(c, uid);
     if (!error) return { data, uid };
     const m = String(error.message || error.code || "");
-    return { error: /relation|does not exist|schema cache|PGRST20[05]|42P01/i.test(m) ? "setup" : /fetch|network/i.test(m) ? "offline" : "busy" };
-  } catch { return { error: "offline" }; }
+    return {
+      error: /relation|does not exist|schema cache|PGRST20[05]|42P01/i.test(m)
+        ? "setup"
+        : /fetch|network/i.test(m)
+          ? "offline"
+          : "busy",
+    };
+  } catch {
+    return { error: "offline" };
+  }
 }
+
 export const duels = {
   // Everyone who has joined (their first names), plus whether I have.
   players: () => duelCall((c) => c.from("duel_players").select("user_id, name").order("name")),
-  join: (name) => duelCall((c, uid) => c.from("duel_players").upsert({ user_id: uid, name: String(name).slice(0, 40), updated_at: new Date().toISOString() })),
+  join: (name) =>
+    duelCall((c, uid) =>
+      c
+        .from("duel_players")
+        .upsert({ user_id: uid, name: String(name).slice(0, 40), updated_at: new Date().toISOString() }),
+    ),
   leave: () => duelCall((c, uid) => c.from("duel_players").delete().eq("user_id", uid)),
   // My duels (the database only returns the ones I'm in), newest first.
-  list: () => duelCall((c) => c.from("duels").select("*").order("created_at", { ascending: false }).limit(30)),
-  create: (row) => duelCall((c, uid) => c.from("duels").insert({ ...row, from_id: uid }).select().single()),
+  list: () =>
+    duelCall((c) => c.from("duels").select("*").order("created_at", { ascending: false }).limit(30)),
+  create: (row) =>
+    duelCall((c, uid) =>
+      c
+        .from("duels")
+        .insert({ ...row, from_id: uid })
+        .select()
+        .single(),
+    ),
   // My own score only: the database refuses a change to the other player's.
-  score: (duel, uid, score, marks) => duelCall((c) => c.from("duels").update(duel.from_id === uid
-    ? { from_score: score, from_marks: marks, ...(duel.to_score != null ? { finished_at: new Date().toISOString() } : {}) }
-    : { to_score: score, to_marks: marks, ...(duel.from_score != null ? { finished_at: new Date().toISOString() } : {}) }).eq("id", duel.id)),
+  score: (duel, uid, score, marks) =>
+    duelCall((c) =>
+      c
+        .from("duels")
+        .update(
+          duel.from_id === uid
+            ? {
+                from_score: score,
+                from_marks: marks,
+                ...(duel.to_score != null ? { finished_at: new Date().toISOString() } : {}),
+              }
+            : {
+                to_score: score,
+                to_marks: marks,
+                ...(duel.from_score != null ? { finished_at: new Date().toISOString() } : {}),
+              },
+        )
+        .eq("id", duel.id),
+    ),
   remove: (id) => duelCall((c) => c.from("duels").delete().eq("id", id)),
 };

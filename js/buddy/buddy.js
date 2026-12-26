@@ -77,79 +77,216 @@ const SPOT_KEY = "bible-study:buddy-spot2"; // 2: on iPad he starts in the side 
 // His little tricks while nobody needs him, and when he naps.
 const TRICK_EVERY_MS = 25000;
 const NAP_AFTER_MS = 150000;
-const TRICKS = ["cartwheel", "stroll", "pondering", "yay", "reading", "pondering", "reading", "stroll", "yay", "reading", "cartwheel", "swing", "whistle", "lean", "swing", "lean"];
+const TRICKS = [
+  "cartwheel",
+  "stroll",
+  "pondering",
+  "yay",
+  "reading",
+  "pondering",
+  "reading",
+  "stroll",
+  "yay",
+  "reading",
+  "cartwheel",
+  "swing",
+  "whistle",
+  "lean",
+  "swing",
+  "lean",
+];
 // Quiet things he does while he sits and waits: swinging his feet, whistling, leaning back.
 const IDLES = { swing: 4200, whistle: 2800, lean: 4200 };
 // Late at night he gets sleepy: he yawns now and then and naps much sooner.
-const lateNow = () => { const h = new Date().getHours(); return h >= 22 || h < 5; };
+const lateNow = () => {
+  const h = new Date().getHours();
+  return h >= 22 || h < 5;
+};
 const LATE_NAP_MS = 45000;
 const SIT_AFTER_MS = 12000;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 // What he says back, so it never sounds the same twice in a row.
-const NO_LINES = ["Okie! 😊", "Sure thing! Just let me know.", "Okay! I'll be right over here.", "No problem! I'm here whenever you need me.", "Okie dokie! Happy reading."];
+const NO_LINES = [
+  "Okie! 😊",
+  "Sure thing! Just let me know.",
+  "Okay! I'll be right over here.",
+  "No problem! I'm here whenever you need me.",
+  "Okie dokie! Happy reading.",
+];
 const PLAY_LINES = ["Yay! Let's play! 🎲", "Woohoo! Get ready to spin!", "Game on! I'll try my best!"];
-const YES_LINES = ["Oh yeah! I can find something!", "Ooh, yay! What is it?", "Oh good, I love questions!", "Yes! Let's find out together!"];
-let careTimer = 0, nerdTimer = 0;
+const YES_LINES = [
+  "Oh yeah! I can find something!",
+  "Ooh, yay! What is it?",
+  "Oh good, I love questions!",
+  "Yes! Let's find out together!",
+];
+let careTimer = 0,
+  nerdTimer = 0;
 
 // Things people can ask him to do ("jump rope!", "dance", "do a cartwheel"). Each is a real
 // little animation; the chat answers with a line from `say`. The AI helper can ask for one
 // too, with a tag like [[do:dance]] at the end of its answer.
 export const BUDDY_ACTIONS = {
   jump: { ms: 1800, pop: "⬆️", say: ["Boing! Boing! 🦘", "Up I go! Whee!", "How high was that? 😄"] },
-  jumprope: { ms: 3600, pop: "🪢", say: ["Jump rope time! One, two, three... 🪢", "Skip, skip, skip! I never trip. Well, almost never. 😄", "Watch my feet! 🪢"] },
-  dance: { ms: 3200, pop: "🎵", say: ["Dance party! 🎶", "Check out my moves! 💃🕺", "Like David danced before the Lord! 🎵"] },
+  jumprope: {
+    ms: 3600,
+    pop: "🪢",
+    say: [
+      "Jump rope time! One, two, three... 🪢",
+      "Skip, skip, skip! I never trip. Well, almost never. 😄",
+      "Watch my feet! 🪢",
+    ],
+  },
+  dance: {
+    ms: 3200,
+    pop: "🎵",
+    say: ["Dance party! 🎶", "Check out my moves! 💃🕺", "Like David danced before the Lord! 🎵"],
+  },
   wave: { ms: 1600, pop: "👋", say: ["Hi hi hi! 👋", "*waves both arms* Hello! 👋"] },
-  cartwheel: { ms: 1700, pop: "🤸", say: ["Cartwheel! 🤸 Did you see that?", "Wheee! 🤸", "Ta-da! 🤸 Nailed it!"] },
+  cartwheel: {
+    ms: 1700,
+    pop: "🤸",
+    say: ["Cartwheel! 🤸 Did you see that?", "Wheee! 🤸", "Ta-da! 🤸 Nailed it!"],
+  },
   spin: { ms: 1500, pop: "🌀", say: ["Spinny spin! 🌀 Whoa, I'm dizzy.", "Round and round! 🌀"] },
   cheer: { ms: 2600, pop: "🎉", say: ["Yay! 🎉", "Hooray! Woohoo! 🎉", "Let's gooo! 🎉"] },
   laugh: { ms: 3200, pop: "🤣", say: ["Hahaha! I'm rolling on the floor! 🤣", "Hehe! You're so funny! 🤣"] },
   pray: { ms: 4000, pop: "🙏", say: ["Let's pray together. 🙏", "Talking to God is my favorite. 🙏"] },
   bow: { ms: 1800, pop: "🙇", say: ["*takes a bow* Thank you, thank you! 🙇", "A bow, just for you! 🙇"] },
-  ball: { ms: 3600, pop: "", say: ["Toss... and catch! ⚾ Got it!", "Up it goes! ⚾ I've been practicing with my mitt!"] },
-  flower: { ms: 5200, pop: "🌷", say: ["For you! 🌷", "I picked this one just for you. 🌷", "Here, a flower for you! 🌼 You make my day."] },
+  ball: {
+    ms: 3600,
+    pop: "",
+    say: ["Toss... and catch! ⚾ Got it!", "Up it goes! ⚾ I've been practicing with my mitt!"],
+  },
+  flower: {
+    ms: 5200,
+    pop: "🌷",
+    say: ["For you! 🌷", "I picked this one just for you. 🌷", "Here, a flower for you! 🌼 You make my day."],
+  },
   hug: { ms: 2600, pop: "💕", say: ["Big hug! 🤗💕", "Sending you the biggest hug! 💕"] },
-  read: { ms: 9000, pop: "📖", say: ["Reading time! 📖 I love this part.", "Let me read my little Bible with you. 📖"] },
+  read: {
+    ms: 9000,
+    pop: "📖",
+    say: ["Reading time! 📖 I love this part.", "Let me read my little Bible with you. 📖"],
+  },
   think: { ms: 5000, pop: "💭", say: ["Hmm, let me think... 🤔", "*thinking hard* 💭"] },
   write: { ms: 7000, pop: "✏️", say: ["Taking notes! ✏️", "Writing this down so I remember. ✏️"] },
-  eat: { ms: 7000, pop: "🍞", say: ["Snack time! 🍞🍎 Mmm, bread and an apple.", "Yum! *munch munch* Want some? 🍎", "A little bread and a drink. Thank you, Lord, for food! 🙏"] },
-  exercise: { ms: 4200, pop: "💪", say: ["Jumping jacks! One, two, three... 💪", "Gotta stay strong! 💪 Phew!", "Exercise break! Wanna join me? 🏃"] },
-  fish: { ms: 9000, pop: "🎣", say: ["Gone fishing! 🎣 Like Peter by the Sea of Galilee.", "Shh... I think I've got a bite! 🎣", "Fishing is good thinking time. 🎣"] },
-  hike: { ms: 6000, pop: "🎒", say: ["Backpack on! Let's go hiking! 🎒", "Off to explore! 🥾", "Climbing a mountain, like Moses! ⛰️"] },
-  juggle: { ms: 4500, pop: "🤹", say: ["Juggling! 🤹 One, two, three... don't drop it!", "Look, three balls at once! 🤹"] },
-  basketball: { ms: 4200, pop: "🏀", say: ["Dribble, dribble... swish! 🏀", "Basketball time! 🏀 Nothing but net!"] },
-  bowl: { ms: 4800, pop: "", say: ["Bowling! 🎳 Rolling... rolling... STRIKE!", "Watch this! 🎳 Knock them all down!", "Down the lane it goes! 🎳"] },
+  eat: {
+    ms: 7000,
+    pop: "🍞",
+    say: [
+      "Snack time! 🍞🍎 Mmm, bread and an apple.",
+      "Yum! *munch munch* Want some? 🍎",
+      "A little bread and a drink. Thank you, Lord, for food! 🙏",
+    ],
+  },
+  exercise: {
+    ms: 4200,
+    pop: "💪",
+    say: [
+      "Jumping jacks! One, two, three... 💪",
+      "Gotta stay strong! 💪 Phew!",
+      "Exercise break! Wanna join me? 🏃",
+    ],
+  },
+  fish: {
+    ms: 9000,
+    pop: "🎣",
+    say: [
+      "Gone fishing! 🎣 Like Peter by the Sea of Galilee.",
+      "Shh... I think I've got a bite! 🎣",
+      "Fishing is good thinking time. 🎣",
+    ],
+  },
+  hike: {
+    ms: 6000,
+    pop: "🎒",
+    say: ["Backpack on! Let's go hiking! 🎒", "Off to explore! 🥾", "Climbing a mountain, like Moses! ⛰️"],
+  },
+  juggle: {
+    ms: 4500,
+    pop: "🤹",
+    say: ["Juggling! 🤹 One, two, three... don't drop it!", "Look, three balls at once! 🤹"],
+  },
+  basketball: {
+    ms: 4200,
+    pop: "🏀",
+    say: ["Dribble, dribble... swish! 🏀", "Basketball time! 🏀 Nothing but net!"],
+  },
+  bowl: {
+    ms: 4800,
+    pop: "",
+    say: [
+      "Bowling! 🎳 Rolling... rolling... STRIKE!",
+      "Watch this! 🎳 Knock them all down!",
+      "Down the lane it goes! 🎳",
+    ],
+  },
   football: { ms: 3600, pop: "", say: ["Go long! 🏈 Touchdown!", "Football! 🏈 I've got a good arm."] },
   glasses: { ms: 6000, pop: "🤓", say: ["*puts on glasses* Very scholarly. 🤓", "Nerd mode: ON. 🤓"] },
-  nap: { ms: 0, pop: "", say: ["Okay... yawn... nap time. 😴 Tap me to wake me up!", "Just a little nap... 💤"] },
+  nap: {
+    ms: 0,
+    pop: "",
+    say: ["Okay... yawn... nap time. 😴 Tap me to wake me up!", "Just a little nap... 💤"],
+  },
   wake: { ms: 2000, pop: "☀️", say: ["I'm up! I'm up! ☀️", "Good morning! Did I miss anything? ☀️"] },
 };
 const ACTION_WORDS = [
-  [/jump ?rope|skip(ping)? ?rope/, "jumprope"], [/jump|hop/, "jump"], [/dance|dancing|boogie|groove/, "dance"],
-  [/wave|say (hi|hello)/, "wave"], [/cartwheels?|flips?|backflips?|somersaults?|tumble/, "cartwheel"], [/spin|twirl|turn around/, "spin"],
-  [/cheer|celebrate|yay|hooray/, "cheer"], [/laugh|roll on the floor|giggle|lol/, "laugh"], [/take a bow|bow/, "bow"],
-  [/play (ball|catch)|toss (a |the )?ball|throw (a |the )?ball|catch/, "ball"], [/hug( me)?|give me a hug/, "hug"],
-  [/((give|hand|bring|get|pick) (me |us )?)?(a |some |me a )?flowers?( for me)?|(give|hand) me (a )?flower/, "flower"],
-  [/read( your bible)?/, "read"], [/think/, "think"], [/write|take notes/, "write"],
+  [/jump ?rope|skip(ping)? ?rope/, "jumprope"],
+  [/jump|hop/, "jump"],
+  [/dance|dancing|boogie|groove/, "dance"],
+  [/wave|say (hi|hello)/, "wave"],
+  [/cartwheels?|flips?|backflips?|somersaults?|tumble/, "cartwheel"],
+  [/spin|twirl|turn around/, "spin"],
+  [/cheer|celebrate|yay|hooray/, "cheer"],
+  [/laugh|roll on the floor|giggle|lol/, "laugh"],
+  [/take a bow|bow/, "bow"],
+  [/play (ball|catch)|toss (a |the )?ball|throw (a |the )?ball|catch/, "ball"],
+  [/hug( me)?|give me a hug/, "hug"],
+  [
+    /((give|hand|bring|get|pick) (me |us )?)?(a |some |me a )?flowers?( for me)?|(give|hand) me (a )?flower/,
+    "flower",
+  ],
+  [/read( your bible)?/, "read"],
+  [/think/, "think"],
+  [/write|take notes/, "write"],
   [/eat|have (a )?(snack|lunch|dinner|breakfast)|snack|lunch|dinner|breakfast|get something to eat/, "eat"],
-  [/exercise|work ?out|jumping jacks|stretch/, "exercise"], [/(go )?fish(ing)?/, "fish"], [/(go )?hik(e|ing)|put on (your )?backpack|go exploring/, "hike"],
-  [/juggle|juggling/, "juggle"], [/(play )?basketball|dribble|shoot hoops/, "basketball"], [/(play )?football|throw a pass/, "football"], [/(go )?bowl(ing)?|knock (down )?the pins/, "bowl"],
-  [/(put on )?(your )?glasses|be a nerd|nerd/, "glasses"], [/(go )?(to )?bed|bedtime/, "nap"],
-  [/(take a |go to )?(nap|sleep)/, "nap"], [/wake up|nudge/, "wake"], [/(a |some )?tricks?|something (fun|cool)/, "trick"],
+  [/exercise|work ?out|jumping jacks|stretch/, "exercise"],
+  [/(go )?fish(ing)?/, "fish"],
+  [/(go )?hik(e|ing)|put on (your )?backpack|go exploring/, "hike"],
+  [/juggle|juggling/, "juggle"],
+  [/(play )?basketball|dribble|shoot hoops/, "basketball"],
+  [/(play )?football|throw a pass/, "football"],
+  [/(go )?bowl(ing)?|knock (down )?the pins/, "bowl"],
+  [/(put on )?(your )?glasses|be a nerd|nerd/, "glasses"],
+  [/(go )?(to )?bed|bedtime/, "nap"],
+  [/(take a |go to )?(nap|sleep)/, "nap"],
+  [/wake up|nudge/, "wake"],
+  [/(a |some )?tricks?|something (fun|cool)/, "trick"],
 ];
 // "Can you jump rope?", "Buddy, dance!", "do a cartwheel please": a short request to do one
 // of his actions. Questions about the Bible ("Why did David dance?") are left for the helper.
 export function buddyCommand(text, name = "buddy") {
   const n = name.toLowerCase().replace(/[^a-z ]/g, "");
-  let t = ` ${text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+  let t = ` ${text
+    .toLowerCase()
+    .replace(/[^a-z' ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()} `;
   t = t.replace(new RegExp(` (hey|hi|ok|okay|yo)? ?(buddy|${n || "buddy"}) `, "g"), " ").trim();
-  t = t.replace(/^(can|could|will|would) you (please )?|^please |^(let'?s see|i want to see|show me|i wanna see)( you)? |^i want you to |^(go|try to|try|now) /, "");
+  t = t.replace(
+    /^(can|could|will|would) you (please )?|^please |^(let'?s see|i want to see|show me|i wanna see)( you)? |^i want you to |^(go|try to|try|now) /,
+    "",
+  );
   t = t.replace(/^(do|show me|give me) /, "").replace(/^(a|an|the|some|your|another) /, "");
-  t = t.replace(/ (please|for me|again|now|buddy|too|real quick|for us|with me)$/g, "").replace(/ (please|for me|again|now)$/g, "").trim();
+  t = t
+    .replace(/ (please|for me|again|now|buddy|too|real quick|for us|with me)$/g, "")
+    .replace(/ (please|for me|again|now)$/g, "")
+    .trim();
   for (const [re, act] of ACTION_WORDS) if (new RegExp(`^(${re.source})$`).test(t)) return act;
   return null;
 }
-
 
 // Sit somewhere for a while: "chair", "desk" (chair at his little desk) or "ground"; then back to sitting on the ground.
 export function seat(x, where, ms) {
@@ -157,10 +294,24 @@ export function seat(x, where, ms) {
   if (where === "ground") x.classList.add("sitting");
   else x.classList.add("chair", ...(where === "desk" ? ["desk"] : []));
   clearTimeout(x._seatT);
-  x._seatT = setTimeout(() => { if (x.classList.contains("chair")) { x.classList.remove("chair", "desk"); x.classList.add("sitting"); } }, ms);
+  x._seatT = setTimeout(() => {
+    if (x.classList.contains("chair")) {
+      x.classList.remove("chair", "desk");
+      x.classList.add("sitting");
+    }
+  }, ms);
 }
 
-export function createBuddy({ onTap, label = "Open my study buddy chat", defaultSide = () => "right", sayOutLoud = null, sleepy = () => false, chatty = () => true, userName = () => "", userBirthday = () => "" }) {
+export function createBuddy({
+  onTap,
+  label = "Open my study buddy chat",
+  defaultSide = () => "right",
+  sayOutLoud = null,
+  sleepy = () => false,
+  chatty = () => true,
+  userName = () => "",
+  userBirthday = () => "",
+}) {
   const el = document.createElement("button");
   el.type = "button";
   el.className = "buddy";
@@ -176,13 +327,18 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   say.hidden = true;
   say.innerHTML = `<button type="button" class="bs-x" aria-label="Close">✕</button><button type="button" class="bs-words"></button><span class="bs-acts"><button type="button" class="bs-yes">Yes, I have a question</button><button type="button" class="bs-no">Not now</button></span>
 `;
-  const words = say.querySelector(".bs-words"), acts = say.querySelector(".bs-acts");
+  const words = say.querySelector(".bs-words"),
+    acts = say.querySelector(".bs-acts");
   document.body.append(say);
   // Where he stands. Until someone moves him: the side the app suggests (away from the corner
   // friend), and how far down (0 = top of the free space, 1 = bottom). Once they've dragged him,
   // he floats exactly where they put him: { side: "free", x, y }, each 0 to 1 of the free space.
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(SPOT_KEY)); } catch { /* first time */ }
+  try {
+    saved = JSON.parse(localStorage.getItem(SPOT_KEY));
+  } catch {
+    /* first time */
+  }
   let spot = saved || { side: defaultSide(), y: 1 };
   let wanderY = null; // where his little reading walks have taken him (not saved)
 
@@ -196,12 +352,15 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     const isRail = Boolean(tr && tr.height >= innerHeight * 0.5);
     const left = isRail ? tr.right : 0; // beside the iPad side menu
     // In the side menu he rests in the empty space below the last button.
-    const lastBtn = isRail ? [...tabs.querySelectorAll("button")].pop()?.getBoundingClientRect().bottom || 0 : 0;
+    const lastBtn = isRail
+      ? [...tabs.querySelectorAll("button")].pop()?.getBoundingClientRect().bottom || 0
+      : 0;
     const rail = isRail ? { right: tr.right, top: lastBtn + 12, bottom: innerHeight - 10 } : null;
     return { top, bottom: Math.max(top + el.offsetHeight, bottom), left, rail };
   }
   function place() {
-    const b = bounds(), h = el.offsetHeight || 84;
+    const b = bounds(),
+      h = el.offsetHeight || 84;
     if (!saved) spot = { side: b.rail ? "rail" : defaultSide(), y: wanderY ?? 1 };
     // On iPad he lives in the side menu (out of the page entirely), unless he's been moved.
     const side = spot.side === "rail" && !b.rail ? defaultSide() : spot.side;
@@ -227,7 +386,9 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     if (say.hidden) return;
     const r = el.getBoundingClientRect();
     // Above him; under him when he's been put near the top. Always whole on the screen.
-    const above = r.top - say.offsetHeight + 10, below = above < 8, room = innerWidth - say.offsetWidth - 8;
+    const above = r.top - say.offsetHeight + 10,
+      below = above < 8,
+      room = innerWidth - say.offsetWidth - 8;
     say.style.top = `${below ? r.bottom + 6 : above}px`;
     const right = el.classList.contains("on-right");
     say.style.left = !right ? `${clamp(r.right - 6, 6, Math.max(6, room))}px` : "";
@@ -238,46 +399,111 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   // On a phone he rests over the page's edge. Until someone picks a place for him, he steps up
   // or down when he'd be sitting on a small button or on a button's words.
   function stepAside(fresh = false) {
-    if (fresh && !saved && !drag) { wanderY = null; place(); } // a new screen: start from the bottom corner
-    if (fresh && !say.hidden && document.body.dataset.view === "read") { clearTimeout(visitTimer); holdUntil = 0; goBack(); }
-    if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail) return;
-    const b = bounds(), w = el.offsetWidth, h = el.offsetHeight, x = el.classList.contains("on-right") ? el.offsetLeft : b.left + 4;
+    if (fresh && !saved && !drag) {
+      wanderY = null;
+      place();
+    } // a new screen: start from the bottom corner
+    if (fresh && !say.hidden && document.body.dataset.view === "read") {
+      clearTimeout(visitTimer);
+      holdUntil = 0;
+      goBack();
+    }
+    if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail)
+      return;
+    const b = bounds(),
+      w = el.offsetWidth,
+      h = el.offsetHeight,
+      x = el.classList.contains("on-right") ? el.offsetLeft : b.left + 4;
     const spots = [];
-    for (const t of document.querySelectorAll(".view:not([hidden]) :is(button, a[href], input, select, summary)")) {
+    for (const t of document.querySelectorAll(
+      ".view:not([hidden]) :is(button, a[href], input, select, summary)",
+    )) {
       const r = t.getBoundingClientRect();
       if (!r.width || r.bottom < b.top || r.top > b.bottom) continue;
-      if (r.width < innerWidth / 2 || t.matches("input, select")) { spots.push([r, 1]); continue; }
+      if (r.width < innerWidth / 2 || t.matches("input, select")) {
+        spots.push([r, 1]);
+        continue;
+      }
       spots.push([r, 0.2]); // the empty part of a wide button matters less than its words
-      const range = document.createRange(), walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) if (walk.currentNode.data.trim().length > 1) { range.selectNodeContents(walk.currentNode); for (const q of range.getClientRects()) spots.push([q, 1]); }
+      const range = document.createRange(),
+        walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode())
+        if (walk.currentNode.data.trim().length > 1) {
+          range.selectNodeContents(walk.currentNode);
+          for (const q of range.getClientRects()) spots.push([q, 1]);
+        }
     }
-    const covered = (y) => { const top = b.top + y * (b.bottom - b.top - h); return spots.reduce((n, [r, much]) => n + much * Math.max(0, Math.min(r.right, x + w) - Math.max(r.left, x)) * Math.max(0, Math.min(r.bottom, top + h) - Math.max(r.top, top)), 0); };
+    const covered = (y) => {
+      const top = b.top + y * (b.bottom - b.top - h);
+      return spots.reduce(
+        (n, [r, much]) =>
+          n +
+          much *
+            Math.max(0, Math.min(r.right, x + w) - Math.max(r.left, x)) *
+            Math.max(0, Math.min(r.bottom, top + h) - Math.max(r.top, top)),
+        0,
+      );
+    };
     // As low as he can be with next to nothing under him, always in the lower half of the screen;
     // if there's no such place, the clearest one.
     const fine = w * h * 0.02;
-    let best = wanderY ?? 1, least = covered(best);
-    if (least > fine) for (let y = 1; y >= 0.5 && least > fine; y -= 0.04) { const c = covered(y); if (c < least) { least = c; best = y; } }
-    if (best !== (wanderY ?? 1)) { wanderY = best; place(); }
+    let best = wanderY ?? 1,
+      least = covered(best);
+    if (least > fine)
+      for (let y = 1; y >= 0.5 && least > fine; y -= 0.04) {
+        const c = covered(y);
+        if (c < least) {
+          least = c;
+          best = y;
+        }
+      }
+    if (best !== (wanderY ?? 1)) {
+      wanderY = best;
+      place();
+    }
   }
 
   // He stands while he's busy (chatting, visiting, cheering), then sits back down.
-  let sitTimer = 0, keepStanding = false;
-  const sitSoon = (ms = SIT_AFTER_MS) => { clearTimeout(sitTimer); sitTimer = setTimeout(() => { if (!keepStanding) el.classList.add("sitting"); }, ms); };
-  const wake = () => { el.classList.remove("sitting"); sitSoon(); };
+  let sitTimer = 0,
+    keepStanding = false;
+  const sitSoon = (ms = SIT_AFTER_MS) => {
+    clearTimeout(sitTimer);
+    sitTimer = setTimeout(() => {
+      if (!keepStanding) el.classList.add("sitting");
+    }, ms);
+  };
+  const wake = () => {
+    el.classList.remove("sitting");
+    sitSoon();
+  };
   let holdUntil = Date.now() + 3000; // stays out while he's greeting, celebrating or answering
-  const hold = (ms = 3000) => { holdUntil = Date.now() + ms; };
+  const hold = (ms = 3000) => {
+    holdUntil = Date.now() + ms;
+  };
   // He gets up before he jumps or cheers: from sitting he stands first, never hops straight up.
   const HOPS = /^(excited|cheering|jumping|yay|cartwheel|dancing|spinning|roping)$/;
   const standUp = (x = el) => {
     if (!x.classList.contains("sitting")) return 0;
-    x.classList.remove("sitting", "settling", "rising"); void x.offsetWidth; x.classList.add("rising");
+    x.classList.remove("sitting", "settling", "rising");
+    void x.offsetWidth;
+    x.classList.add("rising");
     setTimeout(() => x.classList.remove("rising"), 600);
-    return matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.graphics === "simple" ? 0 : 520;
+    return matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.graphics === "simple"
+      ? 0
+      : 520;
   };
   const play = (cls, ms) => {
     const wait = HOPS.test(cls) ? standUp() : 0;
-    wake(); hold(Math.max(ms + wait, 3000)); el.classList.remove("tucked");
-    setTimeout(() => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }, wait);
+    wake();
+    hold(Math.max(ms + wait, 3000));
+    el.classList.remove("tucked");
+    setTimeout(() => {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), ms);
+    }, wait);
   };
 
   // Drag him anywhere; a tap (no real movement) opens the chat.
@@ -299,55 +525,100 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   });
   const drop = (e) => {
     if (!drag) return;
-    const was = drag, r = el.getBoundingClientRect(); drag = null;
+    const was = drag,
+      r = el.getBoundingClientRect();
+    drag = null;
     el.classList.remove("dragging");
-    if (!was.moved) { if (e.type === "pointerup") tapped(); return; }
-    const b = bounds(), part = (at, from, to) => clamp((at - from) / Math.max(1, to - from), 0, 1);
+    if (!was.moved) {
+      if (e.type === "pointerup") tapped();
+      return;
+    }
+    const b = bounds(),
+      part = (at, from, to) => clamp((at - from) / Math.max(1, to - from), 0, 1);
     // Dropped on the iPad's side menu, he rests there again; anywhere else, he stays put.
-    if (b.rail && r.left + r.width / 2 < b.rail.right) spot = { side: "rail", y: part(r.top, b.rail.top, b.rail.bottom - el.offsetHeight) };
+    if (b.rail && r.left + r.width / 2 < b.rail.right)
+      spot = { side: "rail", y: part(r.top, b.rail.top, b.rail.bottom - el.offsetHeight) };
     else {
       el.classList.remove("in-rail"); // his size out here, not his size in the menu
-      spot = { side: "free", x: part(r.left, b.left, innerWidth - el.offsetWidth), y: part(r.top, b.top, b.bottom - el.offsetHeight) };
+      spot = {
+        side: "free",
+        x: part(r.left, b.left, innerWidth - el.offsetWidth),
+        y: part(r.top, b.top, b.bottom - el.offsetHeight),
+      };
     }
     saved = spot;
-    try { localStorage.setItem(SPOT_KEY, JSON.stringify(spot)); } catch { /* not saved */ }
+    try {
+      localStorage.setItem(SPOT_KEY, JSON.stringify(spot));
+    } catch {
+      /* not saved */
+    }
     place();
   };
   el.addEventListener("pointerup", drop);
   el.addEventListener("pointercancel", drop);
   // Keyboard and screen readers: Enter or Space opens the chat (the pointer handlers cover taps).
-  el.addEventListener("click", (e) => { if (e.detail === 0) tapped(); });
+  el.addEventListener("click", (e) => {
+    if (e.detail === 0) tapped();
+  });
   words.addEventListener("click", () => tapped());
-  say.querySelector(".bs-x").addEventListener("click", () => { onAnswer = null; endVisit(); });
+  say.querySelector(".bs-x").addEventListener("click", () => {
+    onAnswer = null;
+    endVisit();
+  });
   // "Yes": he's thrilled, then the chat opens.
   const yesBtn = say.querySelector(".bs-yes");
   let onYes = null;
   yesBtn.addEventListener("click", () => {
     clearTimeout(visitTimer);
     if (onAnswer) {
-      const a = onAnswer.yes; onAnswer = null;
+      const a = onAnswer.yes;
+      onAnswer = null;
       // Opening something (like the journal) happens right away, inside the tap, so the
       // keyboard can come up on iPad and iPhone.
-      if (a.go) { endVisit(); play("excited", 1600); a.go(); return; }
-      speak(a.line, false); play("yay", 1600); visitTimer = setTimeout(goBack, 3200); return;
+      if (a.go) {
+        endVisit();
+        play("excited", 1600);
+        a.go();
+        return;
+      }
+      speak(a.line, false);
+      play("yay", 1600);
+      visitTimer = setTimeout(goBack, 3200);
+      return;
     }
     const then = onYes || onTap;
     speak(onYes ? pick(PLAY_LINES) : pick(YES_LINES), false);
     play("excited", 1400);
-    visitTimer = setTimeout(() => { endVisit(); then(); }, 1100);
+    visitTimer = setTimeout(() => {
+      endVisit();
+      then();
+    }, 1100);
   });
   // "Not now": a happy "Okie!" and back he goes.
   const noBtn = say.querySelector(".bs-no");
   noBtn.addEventListener("click", () => {
     clearTimeout(visitTimer);
-    if (onAnswer) { const a = onAnswer.no; onAnswer = null; speak(a.line, false); play("waving", 1200); visitTimer = setTimeout(goBack, 3200); return; }
+    if (onAnswer) {
+      const a = onAnswer.no;
+      onAnswer = null;
+      speak(a.line, false);
+      play("waving", 1200);
+      visitTimer = setTimeout(goBack, 3200);
+      return;
+    }
     speak(pick(NO_LINES), false);
     play("waving", 1200);
     visitTimer = setTimeout(goBack, 2400);
   });
-  function tapped() { rouse(); endVisit(); play("excited", 1400); onTap(); }
+  function tapped() {
+    rouse();
+    endVisit();
+    play("excited", 1400);
+    onTap();
+  }
   // He "says" each line: his mouth moves for a moment, about as long as the words.
-  let talkTimer = 0, sayShownAt = 0;
+  let talkTimer = 0,
+    sayShownAt = 0;
   function speak(text, ask) {
     clearTimeout(talkTimer);
     el.classList.add("speaking");
@@ -369,7 +640,12 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     el.classList.remove("visiting", "walking");
     sitSoon(4000);
   }
-  const goBack = () => { say.hidden = true; el.classList.add("walking"); el.classList.remove("visiting"); setTimeout(endVisit, 900); };
+  const goBack = () => {
+    say.hidden = true;
+    el.classList.add("walking");
+    el.classList.remove("visiting");
+    setTimeout(endVisit, 900);
+  };
   // A friendly question with his own two answers, like "Have you gotten outside today?"
   // yes/no: { label, line (what he says back), go (optional, runs after) }.
   function ask(text, yes, no) {
@@ -388,7 +664,8 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     return true;
   }
   function visit(text, ms = 12000, ask = true) {
-    onYes = null; onAnswer = null;
+    onYes = null;
+    onAnswer = null;
     yesBtn.textContent = "Yes, I have a question";
     noBtn.textContent = "Not now";
     if (el.hidden || drag || !say.hidden) return false;
@@ -398,7 +675,12 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     hold(ms + 1500);
     setTimeout(() => {
       el.classList.remove("walking");
-      if (document.body.dataset.view === "read") { clearTimeout(visitTimer); holdUntil = 0; goBack(); return; } // they went to the Bible: not a word
+      if (document.body.dataset.view === "read") {
+        clearTimeout(visitTimer);
+        holdUntil = 0;
+        goBack();
+        return;
+      } // they went to the Bible: not a word
       play("waving", 1200);
       speak(text, ask);
     }, 900);
@@ -408,11 +690,28 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
 
   // Little things he does on his own: cartwheels, a stroll, a think, a "Yay!", and a nap on
   // the ground when nobody has touched the app for a while. Any tap or key wakes him.
-  let lastActive = Date.now(), trickUntil = 0;
-  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.graphics === "simple";
-  const busy = () => el.hidden || drag || !say.hidden || keepStanding || el.classList.contains("visiting") || Date.now() < holdUntil || Date.now() < trickUntil || document.hidden;
+  let lastActive = Date.now(),
+    trickUntil = 0;
+  const still = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.graphics === "simple";
+  const busy = () =>
+    el.hidden ||
+    drag ||
+    !say.hidden ||
+    keepStanding ||
+    el.classList.contains("visiting") ||
+    Date.now() < holdUntil ||
+    Date.now() < trickUntil ||
+    document.hidden;
   let popTimer = 0;
-  const popUp = (text, ms) => { clearTimeout(popTimer); pop.classList.remove("snore"); pop.textContent = text; pop.classList.add("on"); popTimer = setTimeout(() => pop.classList.remove("on"), ms); };
+  const popUp = (text, ms) => {
+    clearTimeout(popTimer);
+    pop.classList.remove("snore");
+    pop.textContent = text;
+    pop.classList.add("on");
+    popTimer = setTimeout(() => pop.classList.remove("on"), ms);
+  };
   function trick(name) {
     if (busy() || el.classList.contains("sleeping")) return false;
     if (IDLES[name]) {
@@ -426,12 +725,22 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     const rise = HOPS.test(name) ? standUp() : 0;
     trickUntil = Date.now() + ms + 400 + rise;
     el.classList.remove("tucked", "sitting");
-    if (rise) { setTimeout(() => { el.classList.add(name); setTimeout(() => el.classList.remove(name), ms); }, rise); return true; }
+    if (rise) {
+      setTimeout(() => {
+        el.classList.add(name);
+        setTimeout(() => el.classList.remove(name), ms);
+      }, rise);
+      return true;
+    }
     if (name === "reading") {
       // He sits down with his own little Bible: in his chair or on the ground.
-      el.classList.add("reading"); seat(el, pick(["chair", "ground", "chair"]), ms);
+      el.classList.add("reading");
+      seat(el, pick(["chair", "ground", "chair"]), ms);
       setTimeout(() => el.classList.remove("reading"), ms);
-      if (Math.random() < 0.5) setTimeout(() => { if (el.classList.contains("reading")) popUp(pick(["💡", "💕", "🙂"]), 2200); }, 6400);
+      if (Math.random() < 0.5)
+        setTimeout(() => {
+          if (el.classList.contains("reading")) popUp(pick(["💡", "💕", "🙂"]), 2200);
+        }, 6400);
     } else if (name === "stroll") {
       el.classList.add("walking", "strolling");
       setTimeout(() => el.classList.remove("strolling"), 1500);
@@ -442,83 +751,232 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
       // Now and then a cartwheel doesn't go so well: he lands on his bottom and cries a little.
       if (name === "cartwheel" && Math.random() < 0.15) {
         trickUntil += 2000;
-        setTimeout(() => { el.classList.add("tripping"); face("cry", 2000); popUp("😢", 1800); }, ms - 200);
+        setTimeout(() => {
+          el.classList.add("tripping");
+          face("cry", 2000);
+          popUp("😢", 1800);
+        }, ms - 200);
         setTimeout(() => el.classList.remove("tripping"), ms + 1500);
       }
     }
     if (name === "yay") popUp("Yay!", ms);
     // Thinking: a question mark, then the lightbulb of a good idea.
-    if (name === "pondering") { popUp("?", 2600); setTimeout(() => { if (el.classList.contains("pondering")) popUp("💡", ms - 2700); }, 2700); }
+    if (name === "pondering") {
+      popUp("?", 2600);
+      setTimeout(() => {
+        if (el.classList.contains("pondering")) popUp("💡", ms - 2700);
+      }, 2700);
+    }
     sitSoon(ms + 2500);
     return true;
   }
   // A little picture over his head for a few seconds: a cloud for a sad passage, hearts
   // for a happy one, lightning for a dramatic one, a sun or moon for the time of day.
-  const MOODS = { sad: "☁️", happy: "💕", dramatic: "⚡", idea: "💡", morning: "☀️", night: "🌙", sleepy: "🥱", party: "🎉", trophy: "🏆", mad: "😤", cry: "😢", love: "💛", scared: "😨" };
+  const MOODS = {
+    sad: "☁️",
+    happy: "💕",
+    dramatic: "⚡",
+    idea: "💡",
+    morning: "☀️",
+    night: "🌙",
+    sleepy: "🥱",
+    party: "🎉",
+    trophy: "🏆",
+    mad: "😤",
+    cry: "😢",
+    love: "💛",
+    scared: "😨",
+  };
   function mood(kind, ms = 6000) {
     if (el.hidden || el.classList.contains("sleeping") || pop.classList.contains("search")) return false;
     popUp(MOODS[kind] || kind, ms);
-    if (kind === "sad") { el.classList.add("caring"); setTimeout(() => el.classList.remove("caring"), ms); }
-    if (kind === "scared") { el.classList.add("caring", "scared"); setTimeout(() => el.classList.remove("caring", "scared"), ms); }
-    if (kind === "mad" || kind === "cry") { el.classList.remove("tucked"); el.classList.add(kind === "mad" ? "pouting" : "teary"); setTimeout(() => el.classList.remove("pouting", "teary"), Math.min(ms, 3500)); }
+    if (kind === "sad") {
+      el.classList.add("caring");
+      setTimeout(() => el.classList.remove("caring"), ms);
+    }
+    if (kind === "scared") {
+      el.classList.add("caring", "scared");
+      setTimeout(() => el.classList.remove("caring", "scared"), ms);
+    }
+    if (kind === "mad" || kind === "cry") {
+      el.classList.remove("tucked");
+      el.classList.add(kind === "mad" ? "pouting" : "teary");
+      setTimeout(() => el.classList.remove("pouting", "teary"), Math.min(ms, 3500));
+    }
     return true;
   }
   function nap(force = false) {
     if ((!force && busy()) || el.classList.contains("sleeping")) return;
     el.classList.remove("sitting", "tucked", "thinking", "talking");
     el.classList.add("sleeping");
-    pop.textContent = "z z z"; pop.classList.add("on", "snore");
+    pop.textContent = "z z z";
+    pop.classList.add("on", "snore");
   }
   function rouse() {
     if (!el.classList.contains("sleeping")) return;
-    el.classList.remove("sleeping"); pop.classList.remove("on", "snore");
+    el.classList.remove("sleeping");
+    pop.classList.remove("on", "snore");
     el.classList.add("sitting");
   }
-  const active = () => { lastActive = Date.now(); if (el.classList.contains("sleeping")) { rouse(); trick("yay"); } };
+  const active = () => {
+    lastActive = Date.now();
+    if (el.classList.contains("sleeping")) {
+      rouse();
+      trick("yay");
+    }
+  };
   addEventListener("pointerdown", active, { passive: true });
   addEventListener("keydown", active);
   setInterval(() => {
     if (still()) return;
-    if (Date.now() - lastActive > (lateNow() || sleepy() || moodNow === "sleepy" || moodNow === "grumpy" ? LATE_NAP_MS : NAP_AFTER_MS)) { nap(); return; }
+    if (
+      Date.now() - lastActive >
+      (lateNow() || sleepy() || moodNow === "sleepy" || moodNow === "grumpy" ? LATE_NAP_MS : NAP_AFTER_MS)
+    ) {
+      nap();
+      return;
+    }
     if (!chatty()) return; // he sits quietly until someone taps him
-    if (lateNow() && Math.random() < 0.3) { if (!busy()) mood("sleepy", 2600); return; }
-    if (moodNow === "grumpy" && Math.random() < 0.25) { if (!busy()) popUp(pick(["😤", "😒", "😮‍💨"]), 2400); return; }
-    if (moodNow === "sleepy" && Math.random() < 0.3) { if (!busy()) mood("sleepy", 2600); return; }
+    if (lateNow() && Math.random() < 0.3) {
+      if (!busy()) mood("sleepy", 2600);
+      return;
+    }
+    if (moodNow === "grumpy" && Math.random() < 0.25) {
+      if (!busy()) popUp(pick(["😤", "😒", "😮‍💨"]), 2400);
+      return;
+    }
+    if (moodNow === "sleepy" && Math.random() < 0.3) {
+      if (!busy()) mood("sleepy", 2600);
+      return;
+    }
     if (Math.random() < (sleepy() ? 0.15 : 0.55)) trick(pick(TRICKS));
   }, TRICK_EVERY_MS);
 
   // Asked to do something: he does it right away, even while the chat is open.
-  const ACT_CLASSES = ["bite", "reeling", "landed", "nofish", "tangle", "fishhat", "bucketfish", "fishgo", "fishback", "glancing", "mood-soft", "mood-focus", "flowering", "bowling", "throwing", "chair", "desk", "jumping", "roping", "dancing", "spinning", "laughing", "praying", "bowing", "tossing", "hugging", "eating", "exercising", "fishing", "hiking", "juggling", "dribbling", "nerdy"];
+  const ACT_CLASSES = [
+    "bite",
+    "reeling",
+    "landed",
+    "nofish",
+    "tangle",
+    "fishhat",
+    "bucketfish",
+    "fishgo",
+    "fishback",
+    "glancing",
+    "mood-soft",
+    "mood-focus",
+    "flowering",
+    "bowling",
+    "throwing",
+    "chair",
+    "desk",
+    "jumping",
+    "roping",
+    "dancing",
+    "spinning",
+    "laughing",
+    "praying",
+    "bowing",
+    "tossing",
+    "hugging",
+    "eating",
+    "exercising",
+    "fishing",
+    "hiking",
+    "juggling",
+    "dribbling",
+    "nerdy",
+  ];
   function act(name, also = null) {
     if (name === "trick") name = pick(["cartwheel", "jumprope", "dance", "spin", "ball", "jump"]);
     const a = BUDDY_ACTIONS[name];
     if (!a || (el.hidden && !also)) return null;
-    const both = (fn) => { fn(el); if (also) fn(also); };
-    if (name === "nap") { nap(true); return name; }
+    const both = (fn) => {
+      fn(el);
+      if (also) fn(also);
+    };
+    if (name === "nap") {
+      nap(true);
+      return name;
+    }
     rouse();
-    if (name === "wake") { play("excited", 1400); popUp(a.pop, 1800); return name; }
+    if (name === "wake") {
+      play("excited", 1400);
+      popUp(a.pop, 1800);
+      return name;
+    }
     const ms = a.ms;
-    const hopCls = { jump: "jumping", jumprope: "roping", dance: "dancing", spin: "spinning", cartwheel: "cartwheel", cheer: "cheering" }[name];
+    const hopCls = {
+      jump: "jumping",
+      jumprope: "roping",
+      dance: "dancing",
+      spin: "spinning",
+      cartwheel: "cartwheel",
+      cheer: "cheering",
+    }[name];
     let rise = 0;
-    if (hopCls) both((x) => { rise = Math.max(rise, standUp(x)); });
-    trickUntil = Date.now() + ms + 400 + rise; hold(ms + 400 + rise);
+    if (hopCls)
+      both((x) => {
+        rise = Math.max(rise, standUp(x));
+      });
+    trickUntil = Date.now() + ms + 400 + rise;
+    hold(ms + 400 + rise);
     el.classList.remove("tucked", "sitting");
     both((x) => x.classList.remove("sitting", ...ACT_CLASSES));
-    const cls = { jump: "jumping", jumprope: "roping", dance: "dancing", spin: "spinning", laugh: "laughing", pray: "praying", bow: "bowing", ball: "tossing", hug: "hugging", flower: "flowering", bowl: "bowling",
-      wave: "waving", cartwheel: "cartwheel", cheer: "cheering", read: "reading", think: "pondering", write: "writing",
-      eat: "eating", exercise: "exercising", fish: "fishing", hike: "hiking", juggle: "juggling", basketball: "dribbling", football: "throwing", glasses: "nerdy" }[name];
-    const start = () => both((x) => { void x.offsetWidth; x.classList.add(cls); setTimeout(() => x.classList.remove(cls), ms); });
-    if (rise) setTimeout(start, rise); else start();
+    const cls = {
+      jump: "jumping",
+      jumprope: "roping",
+      dance: "dancing",
+      spin: "spinning",
+      laugh: "laughing",
+      pray: "praying",
+      bow: "bowing",
+      ball: "tossing",
+      hug: "hugging",
+      flower: "flowering",
+      bowl: "bowling",
+      wave: "waving",
+      cartwheel: "cartwheel",
+      cheer: "cheering",
+      read: "reading",
+      think: "pondering",
+      write: "writing",
+      eat: "eating",
+      exercise: "exercising",
+      fish: "fishing",
+      hike: "hiking",
+      juggle: "juggling",
+      basketball: "dribbling",
+      football: "throwing",
+      glasses: "nerdy",
+    }[name];
+    const start = () =>
+      both((x) => {
+        void x.offsetWidth;
+        x.classList.add(cls);
+        setTimeout(() => x.classList.remove(cls), ms);
+      });
+    if (rise) setTimeout(start, rise);
+    else start();
     if (name === "eat" || name === "fish") both((x) => x.classList.add("sitting"));
     // Asked to go fishing, half the time he gets a bite and reels one in.
-    if (name === "fish" && Math.random() < .5) {
+    if (name === "fish" && Math.random() < 0.5) {
       setTimeout(() => both((x) => x.classList.add("bite")), 2600);
-      setTimeout(() => both((x) => { x.classList.remove("bite"); x.classList.add("reeling"); }), 4000);
+      setTimeout(
+        () =>
+          both((x) => {
+            x.classList.remove("bite");
+            x.classList.add("reeling");
+          }),
+        4000,
+      );
       setTimeout(() => popUp("🐟", 2400), 6600);
       setTimeout(() => both((x) => x.classList.remove("bite", "reeling")), ms);
     }
     // He sits down to read or write, like a real reader: in his chair, on the ground, or at his desk.
-    if (name === "read" || name === "write") both((x) => seat(x, name === "write" ? "desk" : pick(["chair", "ground"]), ms));
+    if (name === "read" || name === "write")
+      both((x) => seat(x, name === "write" ? "desk" : pick(["chair", "ground"]), ms));
     if (a.pop) popUp(a.pop, Math.min(ms, 3000));
     if (!keepStanding) sitSoon(ms + 2500);
     return name;
@@ -527,8 +985,31 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   // Living his own life: come back after a while and you may catch him at something:
   // asleep, reading (maybe dozing on his book), writing with crumpled paper at his feet and then
   // tidying it into the trash, searching for something, juggling, eating, hiking or fishing.
-  const SEEN_KEY = "bible-study:buddy-seen", AWAY_MS = 20 * 60 * 1000;
-  const LIFE = ["nap", "read", "doze", "writeTidy", "search", "juggle", "jumprope", "eat", "hike", "fish", "basketball", "exercise", "read", "writeTidy", "fish", "wait", "think", "wait", "stars", "pray", "stars"];
+  const SEEN_KEY = "bible-study:buddy-seen",
+    AWAY_MS = 20 * 60 * 1000;
+  const LIFE = [
+    "nap",
+    "read",
+    "doze",
+    "writeTidy",
+    "search",
+    "juggle",
+    "jumprope",
+    "eat",
+    "hike",
+    "fish",
+    "basketball",
+    "exercise",
+    "read",
+    "writeTidy",
+    "fish",
+    "wait",
+    "think",
+    "wait",
+    "stars",
+    "pray",
+    "stars",
+  ];
   // Fishing is a little story across visits: sometimes you catch him heading off with his pole,
   // sometimes he's already sitting there waiting for a bite, and sometimes he hooks one and reels it in.
   function fishing(stage = pick(["go", "sit", "catch", "catch"])) {
@@ -537,45 +1018,100 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     // A cast up over his head into the pond. Sometimes the line tangles (grr), sometimes a fish
     // bites and gets away (aww), and sometimes he lands one (he's thrilled).
     const cast = (ms, catchIt) => {
-      el.classList.add("sitting", "fishing", ...(Math.random() < .5 && !el.classList.contains("capped") ? ["fishhat"] : [])); trickUntil = Date.now() + ms;
-      if (!catchIt && Math.random() < .25) {
-        setTimeout(() => { el.classList.add("tangle"); face("angry", 2200); popUp("😤", 2200); }, 1900);
-        setTimeout(() => { el.classList.remove("tangle"); face("wow", 900); }, 4600);
+      el.classList.add(
+        "sitting",
+        "fishing",
+        ...(Math.random() < 0.5 && !el.classList.contains("capped") ? ["fishhat"] : []),
+      );
+      trickUntil = Date.now() + ms;
+      if (!catchIt && Math.random() < 0.25) {
+        setTimeout(() => {
+          el.classList.add("tangle");
+          face("angry", 2200);
+          popUp("😤", 2200);
+        }, 1900);
+        setTimeout(() => {
+          el.classList.remove("tangle");
+          face("wow", 900);
+        }, 4600);
       }
       if (catchIt) {
-        const lost = Math.random() < .3;
-        setTimeout(() => { el.classList.add("bite"); face("shocked", 1400); }, 3200);
-        setTimeout(() => { el.classList.remove("bite"); el.classList.add("reeling"); if (lost) el.classList.add("nofish"); }, 4800);
+        const lost = Math.random() < 0.3;
+        setTimeout(() => {
+          el.classList.add("bite");
+          face("shocked", 1400);
+        }, 3200);
+        setTimeout(() => {
+          el.classList.remove("bite");
+          el.classList.add("reeling");
+          if (lost) el.classList.add("nofish");
+        }, 4800);
         setTimeout(() => {
           if (lost) {
             // A little pout... then he perks right back up.
-            const mad = Math.random() < .5; face(mad ? "angry" : "sad", 2400); popUp(mad ? "😤" : "😢", 2200);
-            setTimeout(() => { el.classList.remove("reeling", "nofish"); popUp(pick(["💪", "🙂", "Next time!"]), 1800); }, 2600);
-          }
-          else {
+            const mad = Math.random() < 0.5;
+            face(mad ? "angry" : "sad", 2400);
+            popUp(mad ? "😤" : "😢", 2200);
+            setTimeout(() => {
+              el.classList.remove("reeling", "nofish");
+              popUp(pick(["💪", "🙂", "Next time!"]), 1800);
+            }, 2600);
+          } else {
             // Landed! He stands up first, holds the fish up high, and then he cheers.
-            el.classList.add("landed"); face("excited", 3200); popUp(pick(["🐟!", "🎉🐟", "🐟"]), 2600);
+            el.classList.add("landed");
+            face("excited", 3200);
+            popUp(pick(["🐟!", "🎉🐟", "🐟"]), 2600);
             play("cheering", 1800);
-            if (chatty() && Math.random() < .4 && say.hidden) { speak(pick(["I got one! 🐟", "Look, I caught one! 🐟", "Woohoo, a fish! 🎣"]), false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 3000); }
+            if (chatty() && Math.random() < 0.4 && say.hidden) {
+              speak(pick(["I got one! 🐟", "Look, I caught one! 🐟", "Woohoo, a fish! 🎣"]), false);
+              clearTimeout(visitTimer);
+              visitTimer = setTimeout(goBack, 3000);
+            }
             // Into the bucket it goes, and he sits back down: a tail pokes out for the rest of his fishing.
-            setTimeout(() => { el.classList.remove("reeling", "landed"); el.classList.add("bucketfish", "settling", "sitting"); setTimeout(() => el.classList.remove("settling"), 500); }, 3000);
+            setTimeout(() => {
+              el.classList.remove("reeling", "landed");
+              el.classList.add("bucketfish", "settling", "sitting");
+              setTimeout(() => el.classList.remove("settling"), 500);
+            }, 3000);
           }
         }, 7200);
       }
-      setTimeout(() => el.classList.remove("fishing", "bite", "reeling", "landed", "nofish", "tangle", "fishhat", "bucketfish"), ms);
+      setTimeout(
+        () =>
+          el.classList.remove(
+            "fishing",
+            "bite",
+            "reeling",
+            "landed",
+            "nofish",
+            "tangle",
+            "fishhat",
+            "bucketfish",
+          ),
+        ms,
+      );
     };
     if (stage === "go") {
       // Off he goes with his pole over his shoulder or strapped to his backpack (cap on, some
       // days)... sometimes he trips on the way... and a little later he's sitting by the pond.
       trickUntil = Date.now() + 17000;
-      const gear = [Math.random() < .5 && "packed", Math.random() < .4 && "capped"].filter(Boolean);
-      el.classList.add("walking", "fishgo", ...gear); popUp("🎣", 2600);
-      if (Math.random() < .2) {
-        setTimeout(() => { el.classList.add("tripping"); face("cry", 2000); popUp("😢", 1800); }, 1100);
+      const gear = [Math.random() < 0.5 && "packed", Math.random() < 0.4 && "capped"].filter(Boolean);
+      el.classList.add("walking", "fishgo", ...gear);
+      popUp("🎣", 2600);
+      if (Math.random() < 0.2) {
+        setTimeout(() => {
+          el.classList.add("tripping");
+          face("cry", 2000);
+          popUp("😢", 1800);
+        }, 1100);
         setTimeout(() => el.classList.remove("tripping"), 2300);
       }
-      const catchIt = Math.random() < .5;
-      setTimeout(() => { el.classList.add("fishback"); el.classList.remove("walking", "fishgo", "packed"); cast(catchIt ? 13000 : 10000, catchIt); }, 3600);
+      const catchIt = Math.random() < 0.5;
+      setTimeout(() => {
+        el.classList.add("fishback");
+        el.classList.remove("walking", "fishgo", "packed");
+        cast(catchIt ? 13000 : 10000, catchIt);
+      }, 3600);
       setTimeout(() => el.classList.remove("fishback", "capped"), catchIt ? 16600 : 13600);
     } else cast(stage === "catch" ? 13000 : 10000, stage === "catch");
     return "fish-" + stage;
@@ -584,10 +1120,13 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   function stars(ms = 12000) {
     if (busy() || el.classList.contains("sleeping")) return null;
     el.classList.remove("tucked", "sitting");
-    el.classList.add("stargazing", ...(Math.random() < .5 ? ["knees"] : []));
+    el.classList.add("stargazing", ...(Math.random() < 0.5 ? ["knees"] : []));
     trickUntil = Date.now() + ms;
-    if (Math.random() < .5) setTimeout(() => popUp(pick(["✨", "🌙", "⭐"]), 2200), 4000);
-    setTimeout(() => { el.classList.remove("stargazing", "knees"); el.classList.add("sitting"); }, ms);
+    if (Math.random() < 0.5) setTimeout(() => popUp(pick(["✨", "🌙", "⭐"]), 2200), 4000);
+    setTimeout(() => {
+      el.classList.remove("stargazing", "knees");
+      el.classList.add("sitting");
+    }, ms);
     return "stars";
   }
 
@@ -595,14 +1134,43 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   const FACES = ["f-wow", "f-excited", "f-shocked", "f-sad", "f-cry", "f-angry"];
   function face(kind, ms = 2500, also = null) {
     const all = [el, also].filter(Boolean);
-    all.forEach((x) => { x.classList.remove(...FACES); void x.offsetWidth; x.classList.add(`f-${kind}`); clearTimeout(x._faceT); x._faceT = setTimeout(() => x.classList.remove(`f-${kind}`), ms); });
+    all.forEach((x) => {
+      x.classList.remove(...FACES);
+      void x.offsetWidth;
+      x.classList.add(`f-${kind}`);
+      clearTimeout(x._faceT);
+      x._faceT = setTimeout(() => x.classList.remove(`f-${kind}`), ms);
+    });
   }
-  const DAYS_KEY = "bible-study:buddy-days", CHEER_KEY = "bible-study:buddy-cheered";
-  const doneList = () => { try { return JSON.parse(localStorage.getItem(DAYS_KEY)) || {}; } catch { return {}; } };
+  const DAYS_KEY = "bible-study:buddy-days",
+    CHEER_KEY = "bible-study:buddy-cheered";
+  const doneList = () => {
+    try {
+      return JSON.parse(localStorage.getItem(DAYS_KEY)) || {};
+    } catch {
+      return {};
+    }
+  };
   const done = (k) => Boolean(doneList()[k]);
-  const mark = (k) => { try { const d = doneList(); d[k] = Date.now(); for (const x of Object.keys(d)) if (Date.now() - d[x] > 40 * 864e5) delete d[x]; localStorage.setItem(DAYS_KEY, JSON.stringify(d)); } catch { /* private mode */ } };
-  const cheered = () => { try { return localStorage.getItem(CHEER_KEY) === moodBlock(); } catch { return false; } };
-  let moodNow = "happy", cheeredAt = 0;
+  const mark = (k) => {
+    try {
+      const d = doneList();
+      d[k] = Date.now();
+      for (const x of Object.keys(d)) if (Date.now() - d[x] > 40 * 864e5) delete d[x];
+      localStorage.setItem(DAYS_KEY, JSON.stringify(d));
+    } catch {
+      /* private mode */
+    }
+  };
+  const cheered = () => {
+    try {
+      return localStorage.getItem(CHEER_KEY) === moodBlock();
+    } catch {
+      return false;
+    }
+  };
+  let moodNow = "happy",
+    cheeredAt = 0;
   function setMood() {
     moodNow = globalThis.__buddyMood || dayMood(ctNow(), cheered());
     el.classList.remove("day-calm", "day-grumpy", "day-sleepy");
@@ -611,9 +1179,19 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   // Being kind to him, or asking how he's doing, lifts a grumpy or sleepy mood.
   function cheerUp() {
     const was = moodNow;
-    try { localStorage.setItem(CHEER_KEY, moodBlock()); } catch { /* private mode */ }
+    try {
+      localStorage.setItem(CHEER_KEY, moodBlock());
+    } catch {
+      /* private mode */
+    }
     setMood();
-    if (was !== "happy") { cheeredAt = Date.now(); if (!el.hidden) { face("excited", 2200); popUp("💛", 2400); } }
+    if (was !== "happy") {
+      cheeredAt = Date.now();
+      if (!el.hidden) {
+        face("excited", 2200);
+        popUp("💛", 2400);
+      }
+    }
     return was;
   }
   // Hats for the day: a Santa hat on Christmas Eve and Day, a party hat on New Year's Eve
@@ -625,41 +1203,74 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   }
   const GIFT_POP = { socks: "🧦", teddy: "🧸", flashlight: "🔦", lure: "🎣" };
   function openGift(kind, intro, line, ms = 10000) {
-    trickUntil = Date.now() + ms; hold(ms);
+    trickUntil = Date.now() + ms;
+    hold(ms);
     el.classList.remove("tucked", "sitting", "opened", "g-socks", "g-teddy", "g-flashlight", "g-lure");
     el.classList.add("gifting", `g-${kind}`);
-    speak(intro, false); clearTimeout(visitTimer);
+    speak(intro, false);
+    clearTimeout(visitTimer);
     face("wow", 2000);
-    setTimeout(() => { el.classList.add("opened"); face("excited", 3200); popUp(GIFT_POP[kind], 3200); }, 2200);
-    setTimeout(() => { speak(line, false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 5000); }, 3600);
-    setTimeout(() => { el.classList.remove("gifting", "opened", `g-${kind}`); sitSoon(600); }, ms);
+    setTimeout(() => {
+      el.classList.add("opened");
+      face("excited", 3200);
+      popUp(GIFT_POP[kind], 3200);
+    }, 2200);
+    setTimeout(() => {
+      speak(line, false);
+      clearTimeout(visitTimer);
+      visitTimer = setTimeout(goBack, 5000);
+    }, 3600);
+    setTimeout(() => {
+      el.classList.remove("gifting", "opened", `g-${kind}`);
+      sitSoon(600);
+    }, ms);
   }
   function party(line, ms = 8000, fireworks = false) {
-    trickUntil = Date.now() + ms; hold(ms);
+    trickUntil = Date.now() + ms;
+    hold(ms);
     el.classList.remove("tucked");
     el.classList.add("confetti", ...(fireworks ? ["fireworks"] : []));
-    play("jumping", 1800); face("excited", 3000);
-    if (line) { speak(line, false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 6000); }
+    play("jumping", 1800);
+    face("excited", 3000);
+    if (line) {
+      speak(line, false);
+      clearTimeout(visitTimer);
+      visitTimer = setTimeout(goBack, 6000);
+    }
     setTimeout(() => el.classList.remove("confetti", "fireworks"), ms);
   }
   function cake(age) {
     const ms = 11000;
-    trickUntil = Date.now() + ms; hold(ms);
+    trickUntil = Date.now() + ms;
+    hold(ms);
     el.classList.remove("tucked", "sitting", "blown", "blowing");
     el.classList.add("caking");
-    speak(`My birthday cake! 🎂 Time to make a wish...`, false); clearTimeout(visitTimer);
+    speak(`My birthday cake! 🎂 Time to make a wish...`, false);
+    clearTimeout(visitTimer);
     face("wow", 1800);
     setTimeout(() => el.classList.add("blowing"), 3400);
-    setTimeout(() => { el.classList.remove("blowing"); el.classList.add("blown"); }, 4400);
-    setTimeout(() => { party(`Yay! 🎉 I'm ${age}! Thank you for celebrating with me!`, 6000); }, 4900);
+    setTimeout(() => {
+      el.classList.remove("blowing");
+      el.classList.add("blown");
+    }, 4400);
+    setTimeout(() => {
+      party(`Yay! 🎉 I'm ${age}! Thank you for celebrating with me!`, 6000);
+    }, 4900);
     setTimeout(() => el.classList.remove("caking", "blown"), ms);
   }
   function fireworks(line) {
-    trickUntil = Date.now() + 6000; hold(6000);
+    trickUntil = Date.now() + 6000;
+    hold(6000);
     el.classList.remove("tucked");
-    el.classList.add("fireworks"); face("wow", 1600); popUp("🎆", 2400);
+    el.classList.add("fireworks");
+    face("wow", 1600);
+    popUp("🎆", 2400);
     setTimeout(() => face("excited", 2400), 1800);
-    if (line) { speak(line, false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 4500); }
+    if (line) {
+      speak(line, false);
+      clearTimeout(visitTimer);
+      visitTimer = setTimeout(goBack, 4500);
+    }
     setTimeout(() => el.classList.remove("fireworks"), 6000);
   }
   // fromOpen: they just opened the app (or came back to it). The every-minute check only
@@ -668,114 +1279,282 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
   // The day's greeting (the Christmas countdown, Christmas Eve, New Year's Eve), once a day.
   // The app says it in one of his usual visits, so it never crowds its own questions.
   function greeting() {
-    const t = ctNow(), sp = special(t);
+    const t = ctNow(),
+      sp = special(t);
     if (!sp) return null;
-    const line = sp.kind === "countdown" ? (sp.days === 1 ? "Tomorrow's Christmas Eve! 🎄 I can hardly wait!" : `It's almost Christmas! 🎄 Only ${sp.days} days to go!`)
-      : sp.kind === "christmaseve" ? "It's Christmas Eve! 🎄 Tomorrow's Christmas!"
-      : sp.kind === "nye" ? "It's New Year's Eve! 🎉 I'm staying up till midnight!" : null;
+    const line =
+      sp.kind === "countdown"
+        ? sp.days === 1
+          ? "Tomorrow's Christmas Eve! 🎄 I can hardly wait!"
+          : `It's almost Christmas! 🎄 Only ${sp.days} days to go!`
+        : sp.kind === "christmaseve"
+          ? "It's Christmas Eve! 🎄 Tomorrow's Christmas!"
+          : sp.kind === "nye"
+            ? "It's New Year's Eve! 🎉 I'm staying up till midnight!"
+            : null;
     const k = `${t.key}:greet`;
     if (!line || done(k)) return null;
     return { line, said: () => mark(k) };
   }
   function specialDay(fromOpen) {
     setMood();
-    const t = ctNow(), sp = special(t);
+    const t = ctNow(),
+      sp = special(t);
     const theirs = userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`;
     dress(sp);
     if (theirs && !sp) el.classList.add("party-hat");
     // Their birthday (if they told the app): a party, and "I love you", once that day.
-    if (theirs && fromOpen && !el.hidden && !still() && !drag && say.hidden && !busy() && !el.classList.contains("sleeping")) {
+    if (
+      theirs &&
+      fromOpen &&
+      !el.hidden &&
+      !still() &&
+      !drag &&
+      say.hidden &&
+      !busy() &&
+      !el.classList.contains("sleeping")
+    ) {
       const k = `${t.key}:theirs`;
-      if (!done(k)) { mark(k); const who = userName()?.trim(); party(`Happy birthday${who ? `, ${who}` : ""}! 🎂 I love you! 💛`, 8000); return true; }
+      if (!done(k)) {
+        mark(k);
+        const who = userName()?.trim();
+        party(`Happy birthday${who ? `, ${who}` : ""}! 🎂 I love you! 💛`, 8000);
+        return true;
+      }
     }
     if (!chatty()) return false; // dressed for the day; the only surprise is their own birthday, if they told him
-    if (!sp || el.hidden || still() || drag || !say.hidden || busy() || el.classList.contains("sleeping")) return false;
-    const once = (x) => { const k = `${t.key}:${x}`; if (done(k)) return false; mark(k); return true; };
+    if (!sp || el.hidden || still() || drag || !say.hidden || busy() || el.classList.contains("sleeping"))
+      return false;
+    const once = (x) => {
+      const k = `${t.key}:${x}`;
+      if (done(k)) return false;
+      mark(k);
+      return true;
+    };
     const who = userName()?.trim();
     const hi = who ? `, ${who}` : "";
     switch (sp.kind) {
-      case "countdown": case "christmaseve": case "nye":
+      case "countdown":
+      case "christmaseve":
+      case "nye":
         return false; // these are greetings the app's visit slot says (see greeting())
       case "christmas":
         if (!fromOpen || !once("xmas")) return false;
-        openGift("socks", `Merry Christmas${hi}! 🎄 Ooh, a present!`, "Socks!! 🧦 I LOVE them! They're so cozy! Merry Christmas, I love you! 💛"); return true;
+        openGift(
+          "socks",
+          `Merry Christmas${hi}! 🎄 Ooh, a present!`,
+          "Socks!! 🧦 I LOVE them! They're so cozy! Merry Christmas, I love you! 💛",
+        );
+        return true;
       case "grandparents":
         if (!fromOpen || !once("gp")) return false;
-        openGift(sp.gift, `I'm at my grandparents' house! 🏡 ${sp.from} gave me a present!`, sp.gift === "teddy" ? "A teddy bear! 🧸 I'm going to hug him all night!" : "A flashlight! 🔦 Now I can read my Bible under the covers!"); return true;
+        openGift(
+          sp.gift,
+          `I'm at my grandparents' house! 🏡 ${sp.from} gave me a present!`,
+          sp.gift === "teddy"
+            ? "A teddy bear! 🧸 I'm going to hug him all night!"
+            : "A flashlight! 🔦 Now I can read my Bible under the covers!",
+        );
+        return true;
       case "midnight":
         if (!once("midnight")) return false;
-        party(`Happy New Year${hi}!! 🎉🎆`, 9000, true); return true;
+        party(`Happy New Year${hi}!! 🎉🎆`, 9000, true);
+        return true;
       case "newyear":
         if (!fromOpen || !once("ny")) return false;
-        party(`Happy New Year${hi}! 🎉 I hope it's your best year yet.`, 6000); return true;
+        party(`Happy New Year${hi}! 🎉 I hope it's your best year yet.`, 6000);
+        return true;
       case "birthday":
-        if (sp.evening && (fromOpen || sp.cakeTime) && once("cake")) { cake(sp.age); return true; }
-        if (!sp.evening && fromOpen && once("bday")) { openGift("lure", `It's my birthday! 🎂 I'm ${sp.age} today! And I got a present!`, "A shiny new fishing lure! 🎣 Best present ever!"); return true; }
+        if (sp.evening && (fromOpen || sp.cakeTime) && once("cake")) {
+          cake(sp.age);
+          return true;
+        }
+        if (!sp.evening && fromOpen && once("bday")) {
+          openGift(
+            "lure",
+            `It's my birthday! 🎂 I'm ${sp.age} today! And I got a present!`,
+            "A shiny new fishing lure! 🎣 Best present ever!",
+          );
+          return true;
+        }
         return false;
       case "july4": {
-        const shown = doneList()[`${t.key}:fw`] || 0, count = doneList()[`${t.key}:fwn`] || 0;
-        if (count >= 4 || Date.now() - shown < 45 * 60e3 || (!fromOpen && Math.random() < .7)) return false;
+        const shown = doneList()[`${t.key}:fw`] || 0,
+          count = doneList()[`${t.key}:fwn`] || 0;
+        if (count >= 4 || Date.now() - shown < 45 * 60e3 || (!fromOpen && Math.random() < 0.7)) return false;
         mark(`${t.key}:fw`);
-        try { const d = doneList(); d[`${t.key}:fwn`] = count + 1; localStorage.setItem(DAYS_KEY, JSON.stringify(d)); } catch { /* private mode */ }
-        fireworks(count === 0 ? "Happy Fourth of July! 🎆" : ""); return true;
+        try {
+          const d = doneList();
+          d[`${t.key}:fwn`] = count + 1;
+          localStorage.setItem(DAYS_KEY, JSON.stringify(d));
+        } catch {
+          /* private mode */
+        }
+        fireworks(count === 0 ? "Happy Fourth of July! 🎆" : "");
+        return true;
       }
     }
     return false;
   }
-  setMood(); dress();
-  setInterval(() => { if (document.visibilityState === "visible") specialDay(false); }, 30000);
+  setMood();
+  dress();
+  setInterval(() => {
+    if (document.visibilityState === "visible") specialDay(false);
+  }, 30000);
   function life(what = pick(LIFE)) {
     if (el.hidden || still() || drag || !say.hidden) return null;
-    if (what === "nap") { nap(true); return what; }
+    if (what === "nap") {
+      nap(true);
+      return what;
+    }
     if (what === "read" || what === "doze") {
       if (!trick("reading")) return null;
-      if (what === "doze") { el.classList.add("dozing"); setTimeout(() => { if (el.classList.contains("dozing")) { pop.textContent = "z z"; pop.classList.add("on", "snore"); } }, 3000); setTimeout(() => { el.classList.remove("dozing"); pop.classList.remove("on", "snore"); }, 9000); }
-      else if (Math.random() < 0.5) el.classList.add("nerdy"), setTimeout(() => el.classList.remove("nerdy"), 9000);
+      if (what === "doze") {
+        el.classList.add("dozing");
+        setTimeout(() => {
+          if (el.classList.contains("dozing")) {
+            pop.textContent = "z z";
+            pop.classList.add("on", "snore");
+          }
+        }, 3000);
+        setTimeout(() => {
+          el.classList.remove("dozing");
+          pop.classList.remove("on", "snore");
+        }, 9000);
+      } else if (Math.random() < 0.5)
+        (el.classList.add("nerdy"), setTimeout(() => el.classList.remove("nerdy"), 9000));
       return what;
     }
     if (what === "writeTidy") {
       trickUntil = 0;
-      el.classList.remove("tucked", "reading"); el.classList.add("sitting", "writing", "crumpled");
+      el.classList.remove("tucked", "reading");
+      el.classList.add("sitting", "writing", "crumpled");
       trickUntil = Date.now() + 9000;
-      setTimeout(() => { el.classList.remove("writing"); el.classList.add("tidying"); popUp("🗑️", 1800); }, 6000);
+      setTimeout(() => {
+        el.classList.remove("writing");
+        el.classList.add("tidying");
+        popUp("🗑️", 1800);
+      }, 6000);
       setTimeout(() => el.classList.remove("crumpled", "tidying"), 8200);
       return what;
     }
     if (what === "fish") return fishing();
     if (/^fish-(go|sit|catch)$/.test(what)) return fishing(what.slice(5));
     // Just sitting and waiting for someone to talk to: a soft smile, looking around now and then.
-    if (what === "wait") { el.classList.remove("tucked"); el.classList.add("sitting", "mood-soft", "glancing"); trickUntil = Date.now() + 9000; setTimeout(() => el.classList.remove("mood-soft", "glancing"), 9000); return what; }
+    if (what === "wait") {
+      el.classList.remove("tucked");
+      el.classList.add("sitting", "mood-soft", "glancing");
+      trickUntil = Date.now() + 9000;
+      setTimeout(() => el.classList.remove("mood-soft", "glancing"), 9000);
+      return what;
+    }
     if (what === "think") return trick("pondering") ? what : null;
-    if (what === "stars") { const h = ctNow().h; return h >= 19 || h < 5 ? stars() : trick("pondering") ? "think" : null; }
-    if (what === "pray") { el.classList.remove("tucked"); el.classList.add("praying", "sitting"); trickUntil = Date.now() + 6000; setTimeout(() => el.classList.remove("praying"), 6000); return what; }
-    if (what === "search") { el.classList.remove("tucked"); el.classList.add("thinking"); pop.textContent = "🔍"; pop.classList.add("on", "search"); setTimeout(() => { el.classList.remove("thinking"); pop.classList.remove("search"); popUp("💡", 1800); }, 4500); trickUntil = Date.now() + 6500; return what; }
+    if (what === "stars") {
+      const h = ctNow().h;
+      return h >= 19 || h < 5 ? stars() : trick("pondering") ? "think" : null;
+    }
+    if (what === "pray") {
+      el.classList.remove("tucked");
+      el.classList.add("praying", "sitting");
+      trickUntil = Date.now() + 6000;
+      setTimeout(() => el.classList.remove("praying"), 6000);
+      return what;
+    }
+    if (what === "search") {
+      el.classList.remove("tucked");
+      el.classList.add("thinking");
+      pop.textContent = "🔍";
+      pop.classList.add("on", "search");
+      setTimeout(() => {
+        el.classList.remove("thinking");
+        pop.classList.remove("search");
+        popUp("💡", 1800);
+      }, 4500);
+      trickUntil = Date.now() + 6500;
+      return what;
+    }
     return act(what);
   }
-  const seen = () => { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch { return 0; } };
-  const markSeen = () => { try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch { /* private mode */ } };
-  const back = () => { const was = seen(), gone = Date.now() - was; markSeen(); setTimeout(() => specialDay(true), 4000); if (!chatty()) return; if (was && gone > AWAY_MS && !special()) setTimeout(() => life(), 2500); else if (was && gone > 2 * 60 * 1000) setTimeout(() => { if (!el.hidden && !still() && !drag && say.hidden && !document.hidden && !el.classList.contains("visiting")) { el.classList.remove("tucked"); play("waving", 1600); sitSoon(3500); } }, 2000); };
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") back(); else markSeen(); });
+  const seen = () => {
+    try {
+      return Number(localStorage.getItem(SEEN_KEY)) || 0;
+    } catch {
+      return 0;
+    }
+  };
+  const markSeen = () => {
+    try {
+      localStorage.setItem(SEEN_KEY, String(Date.now()));
+    } catch {
+      /* private mode */
+    }
+  };
+  const back = () => {
+    const was = seen(),
+      gone = Date.now() - was;
+    markSeen();
+    setTimeout(() => specialDay(true), 4000);
+    if (!chatty()) return;
+    if (was && gone > AWAY_MS && !special()) setTimeout(() => life(), 2500);
+    else if (was && gone > 2 * 60 * 1000)
+      setTimeout(() => {
+        if (
+          !el.hidden &&
+          !still() &&
+          !drag &&
+          say.hidden &&
+          !document.hidden &&
+          !el.classList.contains("visiting")
+        ) {
+          el.classList.remove("tucked");
+          play("waving", 1600);
+          sitSoon(3500);
+        }
+      }, 2000);
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") back();
+    else markSeen();
+  });
   addEventListener("pagehide", markSeen);
-  setInterval(() => { if (document.visibilityState === "visible") markSeen(); }, 60000);
+  setInterval(() => {
+    if (document.visibilityState === "visible") markSeen();
+  }, 60000);
   back();
 
   addEventListener("resize", place);
   // While someone scrolls through the reading he sits and fades a little, so he never
   // distracts from the words. He's still there to tap.
-  const tuck = (on) => { el.classList.toggle("tucked", on); if (on && !keepStanding) el.classList.add("sitting"); };
+  const tuck = (on) => {
+    el.classList.toggle("tucked", on);
+    if (on && !keepStanding) el.classList.add("sitting");
+  };
   let restTimer = 0;
-  addEventListener("scroll", () => {
-    clearTimeout(restTimer);
-    // Done scrolling: he's himself again (on the Bible text he stays faded).
-    restTimer = setTimeout(() => { if (document.body.dataset.view !== "read") { tuck(false); stepAside(); } }, 900);
-    if (!say.hidden && Date.now() - sayShownAt > 1500) { clearTimeout(visitTimer); goBack(); }
-    if (!drag && Date.now() > holdUntil) tuck(true);
-  }, { passive: true });
+  addEventListener(
+    "scroll",
+    () => {
+      clearTimeout(restTimer);
+      // Done scrolling: he's himself again (on the Bible text he stays faded).
+      restTimer = setTimeout(() => {
+        if (document.body.dataset.view !== "read") {
+          tuck(false);
+          stepAside();
+        }
+      }, 900);
+      if (!say.hidden && Date.now() - sayShownAt > 1500) {
+        clearTimeout(visitTimer);
+        goBack();
+      }
+      if (!drag && Date.now() > holdUntil) tuck(true);
+    },
+    { passive: true },
+  );
   // Someone starts typing somewhere: his bubble gets out of the way at once.
   document.addEventListener("focusin", (e) => {
     const t = e.target;
     if (say.hidden || say.contains(t) || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-    clearTimeout(visitTimer); goBack();
+    clearTimeout(visitTimer);
+    goBack();
   });
   requestAnimationFrame(place);
 
@@ -783,39 +1562,98 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     el,
     place,
     stepAside,
-    show(on) { el.hidden = !on; if (!on) endVisit(); place(); },
+    show(on) {
+      el.hidden = !on;
+      if (!on) endVisit();
+      place();
+    },
     visit,
     invite,
     ask,
     mood,
     // A thank-you: hearts and a happy little "Yay!".
-    love() { if (el.hidden) return; rouse(); cheerUp(); el.classList.remove("tucked"); play("yay", 2000); popUp("💕", 2600); },
+    love() {
+      if (el.hidden) return;
+      rouse();
+      cheerUp();
+      el.classList.remove("tucked");
+      play("yay", 2000);
+      popUp("💕", 2600);
+    },
     // The big moments: winning at trivia, finishing a book. He's SO excited.
     celebrate(text, icon = "party") {
       if (el.hidden) return;
-      rouse(); el.classList.remove("tucked");
-      play("cheering", 2600); popUp(MOODS[icon] || icon, 3200);
-      if (text) setTimeout(() => { if (say.hidden && !document.querySelector("dialog[open]")) { speak(text, false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, 6000); } }, 400);
+      rouse();
+      el.classList.remove("tucked");
+      play("cheering", 2600);
+      popUp(MOODS[icon] || icon, 3200);
+      if (text)
+        setTimeout(() => {
+          if (say.hidden && !document.querySelector("dialog[open]")) {
+            speak(text, false);
+            clearTimeout(visitTimer);
+            visitTimer = setTimeout(goBack, 6000);
+          }
+        }, 400);
     },
     // A line in his own talk bubble, from where he is (after doing something he was asked).
-    says(text, ms = 5000) { if (el.hidden || !text) return; speak(text, false); clearTimeout(visitTimer); visitTimer = setTimeout(goBack, ms); },
+    says(text, ms = 5000) {
+      if (el.hidden || !text) return;
+      speak(text, false);
+      clearTimeout(visitTimer);
+      visitTimer = setTimeout(goBack, ms);
+    },
     visiting: () => !say.hidden || el.classList.contains("visiting"),
     // Stands while the chat is open; sits again when it closes.
-    chatting(on) { keepStanding = on; if (on) { el.classList.remove("sitting", "tucked"); } else sitSoon(3000); },
-    excite() { play("excited", 1400); },     // someone asked him something
+    chatting(on) {
+      keepStanding = on;
+      if (on) {
+        el.classList.remove("sitting", "tucked");
+      } else sitSoon(3000);
+    },
+    excite() {
+      play("excited", 1400);
+    }, // someone asked him something
     // A friendly wave from where he sits, now and then, without walking over.
-    wave() { if (el.hidden || drag || !say.hidden) return false; el.classList.remove("tucked"); play("waving", 1600); sitSoon(3500); return true; },
+    wave() {
+      if (el.hidden || drag || !say.hidden) return false;
+      el.classList.remove("tucked");
+      play("waving", 1600);
+      sitSoon(3500);
+      return true;
+    },
     // Someone asked about something sad: a gentle, caring face for a while.
-    caring(on) { clearTimeout(careTimer); el.classList.toggle("caring", on); if (on) { wake(); hold(8000); el.classList.remove("tucked"); careTimer = setTimeout(() => el.classList.remove("caring"), 90000); } },
-    cheer() { play("cheering", 2600); },     // a great quiz score
-    trick,                                    // "cartwheel" | "stroll" | "pondering" | "yay"
-    act,                                      // a BUDDY_ACTIONS name someone asked for; returns it, or null
+    caring(on) {
+      clearTimeout(careTimer);
+      el.classList.toggle("caring", on);
+      if (on) {
+        wake();
+        hold(8000);
+        el.classList.remove("tucked");
+        careTimer = setTimeout(() => el.classList.remove("caring"), 90000);
+      }
+    },
+    cheer() {
+      play("cheering", 2600);
+    }, // a great quiz score
+    trick, // "cartwheel" | "stroll" | "pondering" | "yay"
+    act, // a BUDDY_ACTIONS name someone asked for; returns it, or null
     // Scholarly things (Greek, Hebrew, the scholars' views): on go his nerd glasses.
-    nerd(ms = 6000) { if (el.hidden || el.classList.contains("sleeping") || drag) return false; el.classList.remove("tucked"); el.classList.add("nerdy"); popUp("🤓", 1800); clearTimeout(nerdTimer); nerdTimer = setTimeout(() => el.classList.remove("nerdy"), ms); return true; },
+    nerd(ms = 6000) {
+      if (el.hidden || el.classList.contains("sleeping") || drag) return false;
+      el.classList.remove("tucked");
+      el.classList.add("nerdy");
+      popUp("🤓", 1800);
+      clearTimeout(nerdTimer);
+      nerdTimer = setTimeout(() => el.classList.remove("nerdy"), ms);
+      return true;
+    },
     // They're writing: he pulls out his own paper and pencil for a bit.
     writing(ms = 7000) {
       if (el.hidden || drag || busy() || el.classList.contains("sleeping")) return false;
-      el.classList.remove("tucked", "reading"); el.classList.add("writing"); seat(el, "desk", ms);
+      el.classList.remove("tucked", "reading");
+      el.classList.add("writing");
+      seat(el, "desk", ms);
       trickUntil = Date.now() + ms;
       setTimeout(() => el.classList.remove("writing"), ms);
       return true;
@@ -826,7 +1664,12 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     cheerUp,
     // How he feels right now, and what's special today (for the chat helper).
     feeling: () => (Date.now() - cheeredAt < 10 * 60e3 ? "cheered" : moodNow),
-    today: () => { const t = ctNow(); return userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}` ? "theirbirthday" : special(t)?.kind || ""; },
+    today: () => {
+      const t = ctNow();
+      return userBirthday() === `${String(t.m).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`
+        ? "theirbirthday"
+        : special(t)?.kind || "";
+    },
     specialDay,
     greeting,
     // Keeping you company: he writes in his own journal while you're in yours, and reads along
@@ -839,12 +1682,27 @@ export function createBuddy({ onTap, label = "Open my study buddy chat", default
     sleeping: () => el.classList.contains("sleeping"),
     // Looking something up: his magnifying glass while he thinks, and a lightbulb when he's got it.
     thinking(on) {
-      wake(); hold(); if (on) el.classList.remove("tucked");
+      wake();
+      hold();
+      if (on) el.classList.remove("tucked");
       const was = el.classList.contains("thinking");
       el.classList.toggle("thinking", on);
-      if (on) { pop.textContent = "🔍"; pop.classList.add("on", "search"); }
-      else { pop.classList.remove("search"); if (was) popUp("💡", 1800); else pop.classList.remove("on"); }
+      if (on) {
+        pop.textContent = "🔍";
+        pop.classList.add("on", "search");
+      } else {
+        pop.classList.remove("search");
+        if (was) popUp("💡", 1800);
+        else pop.classList.remove("on");
+      }
     },
-    talking(on) { wake(); if (on) { hold(60000); el.classList.remove("tucked"); } else hold(); el.classList.toggle("talking", on); },
+    talking(on) {
+      wake();
+      if (on) {
+        hold(60000);
+        el.classList.remove("tucked");
+      } else hold();
+      el.classList.toggle("talking", on);
+    },
   };
 }

@@ -1,0 +1,14 @@
+# Written content and data, laid out for the people who edit it
+js/chapters/
+js/checks/
+js/verses/
+js/content/
+js/games/trivia-bank*.js
+js/art/
+data/
+# Other people's code
+js/vendor/
+supabase/
+*.md
+*.html
+package-lock.json

@@ -7,6 +7,10 @@ const sources = {
   fee12: "Gordon D. Fee, The First and Second Letters to the Thessalonians, New International Commentary on the New Testament (Eerdmans, 2009).",
   stottT: "John Stott, The Message of 1 and 2 Thessalonians, The Bible Speaks Today (InterVarsity Press, 1991).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_2th_1: { text: "Cambridge Bible for Schools and Colleges on 2 Thessalonians 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_thessalonians/1.htm" },
+  cam_act_17: { text: "Cambridge Bible for Schools and Colleges on Acts 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/acts/17.htm" },
+  cam_2th_2: { text: "Cambridge Bible for Schools and Colleges on 2 Thessalonians 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_thessalonians/2.htm" },
+  ell_2th_3: { text: "Ellicott's Commentary on 2 Thessalonians 3, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/2_thessalonians/3.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
@@ -20,7 +24,10 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["1:11", "That our God will count you worthy of your calling", "Paul prays that God will make them worthy of His call and complete every good desire and work of faith."],
       ["1:12", "So that the name of our Lord Jesus will be glorified in you", "The goal of everything: that Jesus' name is honored in them, and they in Him."],
     ],
-    bg: [["A follow-up letter", "Paul wrote this second letter a few months after the first, around AD 50-51. Persecution had grown worse, and someone had confused the believers by claiming the day of the Lord had already come.", "strong", ["weima", "fee12"]]],
+    bg: [
+      ["A follow-up letter", "Paul wrote this second letter a few months after the first, around AD 50-51. Persecution had grown worse, and someone had confused the believers by claiming the day of the Lord had already come.", "strong", ["weima", "fee12"]],
+      ["Hard times for a new church", "The trouble in Thessalonica began when Paul was there and didn't stop when he left (Acts 17:5-9). Being accused of following \"another king, Jesus\" was serious in a Roman city. Paul doesn't tell them to fight back. He praises their faith and leaves justice in God's hands (1:4-7).", "good", ["cam_2th_1", "cam_act_17"]],
+    ],
     refs: [["1TH.1", "1 Thessalonians 1:3-6", "Their faith in trouble"], ["ROM.12", "Romans 12:19", "Vengeance is Mine"], ["MAT.25", "Matthew 25:31", "The Son of Man comes in glory"]],
   },
   2: {
@@ -34,7 +41,10 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["2:16", "Gave us eternal comfort and good hope by grace", "God loved us and gave eternal comfort and good hope as a gift of grace, not something earned."],
     ],
     views: [["Who or what is the \"restrainer\" (2:6-7)?", "Some think it is the Holy Spirit working through the church. Others think it is the rule of law and government that holds back chaos. Others think it is an angel such as Michael, or the preaching of the gospel. Paul says the readers already knew what he meant, but we do not know for sure. All agree that God is in control and that Christ will defeat evil.", ["weima", "green", "fee12"]]],
-    bg: [["A letter \"as if from us\"", "Some in Thessalonica had been upset by a message, perhaps a letter claiming to be from Paul, saying the day of the Lord had already come (2:2). That is why Paul closes by pointing to his own handwriting (3:17).", "good", ["weima", "fee12"]]],
+    bg: [
+      ["A letter \"as if from us\"", "Some in Thessalonica had been upset by a message, perhaps a letter claiming to be from Paul, saying the day of the Lord had already come (2:2). That is why Paul closes by pointing to his own handwriting (3:17).", "good", ["weima", "fee12"]],
+      ["Rulers who claimed to be gods", "People who heard this letter knew of rulers who had acted like gods. In 167 BC Antiochus, king of Syria, set up a pagan altar in the temple. In AD 40, only about ten years before this letter, the emperor Caligula ordered his own statue put there, and died before it was done. Who the \"man of lawlessness\" is remains debated.", "good", ["cam_2th_2"]],
+    ],
     w: [["ἀποστασία", "apostasia", "G646", "rebellion, falling away", "A turning away from loyalty, the word behind \"apostasy.\" Paul says this will come before the day of the Lord (2:3). Readers differ on the details of these events.", ["bdag", "green"]]],
     refs: [["DAN.7", "Daniel 7:25", "He will speak against the Most High"], ["DAN.11", "Daniel 11:36", "He will exalt himself"], ["MAT.24", "Matthew 24:4-24", "Do not be misled"], ["1JN.2", "1 John 2:18", "Many antichrists"]],
   },
@@ -48,7 +58,10 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["3:13", "Do not grow weary of doing good", "Some in the church were idle and leaning on others (3:11). Paul tells everyone else not to grow tired of doing what is right."],
       ["3:16", "May the Lord of peace Himself continually grant you peace in every circumstance", "Paul closes with a blessing: may the Lord of peace give you peace at all times and in every way."],
     ],
-    bg: [["Believers who stopped working", "Some believers had stopped working and were living off others. Paul reminds them that he worked for his own food, and gives a simple rule: \"if anyone is not willing to work, then he is not to eat, either\" (3:10).", "good", ["green", "stottT"]]],
+    bg: [
+      ["Believers who stopped working", "Some believers had stopped working and were living off others. Paul reminds them that he worked for his own food, and gives a simple rule: \"if anyone is not willing to work, then he is not to eat, either\" (3:10).", "good", ["green", "stottT"]],
+      ["A tentmaker's example", "Paul earned his own living with a trade, making tents or working leather, so that no one had to support him (3:8). Greeks who could afford it often left hard work to others. Paul honored it. The word he uses for \"undisciplined\" (3:6) was used of soldiers who broke ranks.", "good", ["ell_2th_3"]],
+    ],
     w: [["ἀτάκτως", "ataktōs", "G814", "in an undisciplined way", "Used of a soldier out of step with the ranks. In everyday papers of the time it could describe a worker skipping work, which fits the idle believers here (3:6, 11).", ["bdag", "weima"]]],
     refs: [["1TH.4", "1 Thessalonians 4:11-12", "Work with your hands"], ["GAL.6", "Galatians 6:9", "Do not lose heart"], ["PRO.6", "Proverbs 6:6-11", "Learn from the ant"]],
   },
