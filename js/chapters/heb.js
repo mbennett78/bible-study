@@ -34,6 +34,10 @@ export default makeBook({ lang: "Greek", sources, use: ["lane", "bruceH"] }, {
       ["2:14", "That through death He might render powerless him who had the power of death", "Jesus became flesh and blood so He could die, and by dying break the devil's power and free people from the fear of death (2:15)."],
       ["2:18", "He is able to come to the aid of those who are tempted", "Jesus was tempted and suffered, so He understands. He is able to help us when we are tempted (4:15)."],
     ],
+    bg: [
+      ["The word spoken through angels", "\"The word spoken through angels\" (2:2) is the Law given to Moses at Mount Sinai. Jewish people believed that angels were there and helped to deliver it (Deuteronomy 33:2; Acts 7:53; Galatians 3:19). If that message mattered so much, the writer says, then the message from God's own Son matters even more.", "good", ["bruceH", "lane"]],
+      ["Drifting like a boat", "The word for \"drift away\" (2:1) could be used of something carried off by moving water. The first readers knew boats well. A boat that isn't tied up doesn't leave the dock all at once. It moves a little at a time, and no one notices.", "good", ["guthrieH", "lane"]],
+    ],
     w: [["drift away", "pararreō", "G3901", "to flow past, drift away", "Like a boat slowly drifting past the harbor when no one is paying attention. Faith is more often lost by drifting than by sudden rebellion.", ["bdag", "lane"]]],
     refs: [["PSA.8", "Psalm 8:4-6", "What is man?"], ["PSA.22", "Psalm 22:22", "I will proclaim Your name to My brethren"], ["PHP.2", "Philippians 2:7-8", "Made like men"]],
   },
