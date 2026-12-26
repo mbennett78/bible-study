@@ -143,49 +143,58 @@ try {
     await page.click("#refDrawer .ref-all");
     await page.waitForTimeout(100);
   }
-  // The video library: short, everyone listed alike and A to Z, every link out to their own channel
+  // The video library: only teachers with a video on this chapter, all listed alike and A to Z
   await page.click('.ref-tile[data-tab="watch"]');
+  await page.waitForSelector(".lib-shelf");
   const shelves = await page.$$eval(".lib-shelf", (a) =>
     a.map((u) =>
-      [...u.querySelectorAll("a")].map((x) => [
-        x.querySelector("strong").textContent,
-        x.href,
-        x.target,
-        x.offsetHeight,
-      ]),
+      [...u.querySelectorAll(".lib-person")].map((x) => ({
+        name: x.querySelector("strong").textContent,
+        height: x.querySelector("summary").offsetHeight,
+        links: [...x.querySelectorAll("a")].map((l) => [l.textContent, l.href, l.target]),
+      })),
     ),
   );
+  const names = shelves.map((s) => s.map((x) => x.name));
   check(
-    "the video library is short, A to Z, and opens each teacher's own channel",
-    shelves.flat().length <= 12 &&
-      shelves.every(
-        (s) =>
-          s.map((x) => x[0]).join() ===
-          s
-            .map((x) => x[0])
-            .sort()
-            .join(),
-      ) &&
-      shelves
-        .flat()
-        .every(
-          (x) =>
-            /^https:\/\/www\.youtube\.com\/.+\/search\?query=Genesis/.test(x[1]) &&
-            x[2] === "_blank" &&
-            x[3] >= 48,
-        ),
-    JSON.stringify(shelves),
+    "the video library shows only teachers with a video on the chapter, A to Z",
+    names.flat().includes("BibleProject") &&
+      names.flat().includes("Red Pen Logic") &&
+      !names.flat().includes("Wretched") &&
+      names.every((s) => s.length && s.join() === [...s].sort().join()) &&
+      shelves.flat().every((x) => x.height >= 48 && x.links.length),
+    JSON.stringify(names),
   );
-  // A teacher with nothing on this chapter: look through the whole book, or all their videos
-  const links = () => page.$$eval(".lib-shelf a", (a) => a.map((x) => x.href));
+  check(
+    "each link names its verses and opens that video on YouTube",
+    shelves
+      .flatMap((s) => s.flatMap((x) => x.links))
+      .every(
+        ([label, href, target]) =>
+          /^(Genesis \d|All of Genesis)/.test(label) &&
+          /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(href) &&
+          target === "_blank",
+      ),
+    JSON.stringify(shelves[0]),
+  );
+  await page.click(".lib-person summary");
+  check(
+    "a teacher's row opens to finger-size links",
+    (await page.locator(".lib-person[open] .lib-videos a").first().boundingBox()).height >= 48,
+  );
+  // The whole book shows more teachers, and "All their videos" lists every one of them
+  const people = () => page.$$eval(".lib-shelf strong", (a) => a.map((x) => x.textContent));
   await page.click('[data-reach="book"]');
-  const wide = await links();
+  const wide = await people();
   await page.click('[data-reach="all"]');
-  const every = await links();
+  const every = await people();
   check(
     "it can look through the whole book, or open a teacher's own page",
-    wide.every((x) => /query=Genesis(%20overview)?$/.test(x)) && every.every((x) => !/search/.test(x)),
-    `${wide[1]} ${every[1]}`,
+    wide.includes("Wretched") &&
+      every.length === 11 &&
+      new Set(every).size === 11 &&
+      (await page.$$eval(".lib-shelf a", (a) => a.every((x) => !/watch|search/.test(x.href)))),
+    `${wide} / ${every}`,
   );
   await page.click('[data-reach="chapter"]');
   await page.click("#refDrawer .ref-all");
