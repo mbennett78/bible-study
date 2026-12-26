@@ -37,7 +37,7 @@ export const OLD_BOOKS = {
 };
 
 // Books with a file in js/verses, and the chapters loaded so far ("ROM.8").
-export const FULL_BOOKS = new Set(["MAT", "ROM"]);
+export const FULL_BOOKS = new Set(["MAT", "MRK", "ROM"]);
 export const VERSE_NOTES = {};
 export const loadVerseNotes = (book) => (!FULL_BOOKS.has(book) ? Promise.resolve()
   : import(`./verses/${book.toLowerCase()}.js`).then((m) => { for (const [ch, rows] of Object.entries(m.default)) VERSE_NOTES[`${book}.${ch}`] = rows; }, () => {}));
