@@ -1,0 +1,1203 @@
+/* Illustrations and motion: headers, characters, seasonal scenes and story pictures. */
+
+/* Mascot (Animated style) */
+.mascot {
+  position: fixed;
+  z-index: 12;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(var(--tabbar-total) + 14px);
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.mascot .lamb {
+  width: 70px;
+  height: 62px;
+  animation: bob 3s ease-in-out infinite;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mascot .wool { fill: #fffaf2; stroke: #d9d2c4; stroke-width: 1.2; }
+.mascot .face { fill: #5b4a42; }
+.mascot .eye { fill: #fff; }
+.mascot .smile { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; }
+.mascot .bubble {
+  max-width: 200px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 4px 14px;
+  padding: 9px 12px;
+  font-size: .85rem;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .15);
+  animation: pop .35s ease;
+}
+.mascot .bubble:empty { display: none; }
+@keyframes bob { 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+:root[data-style="animated"] .tool-icon { animation: wiggle 4s ease-in-out infinite; }
+@keyframes wiggle {
+  0%, 90%, 100% { transform: rotate(0); }
+  94% { transform: rotate(-8deg); }
+  97% { transform: rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot .lamb, :root[data-style="animated"] .tool-icon, .margin, .mascot .bubble { animation: none; }
+}
+
+/* Illustrations: same drawings, recolored per look */
+.scene {
+  display: block;
+  width: calc(100% + 36px);
+  max-width: none;
+  height: auto;
+  margin: -22px -18px 16px;
+  border-radius: 24px 24px 0 0;
+}
+.scene .sky { fill: #eef3ea; }
+.scene .hill { fill: #cfdcc8; }
+.scene .sun { fill: #f2dca4; }
+.leaf, .canopy { fill: #7f9a76; }
+.canopy { opacity: .92; }
+.olive { fill: #4d5a3a; }
+.stem { fill: none; stroke: #6c7f5d; stroke-width: 2; stroke-linecap: round; }
+.trunk { fill: #8a6d55; stroke: #8a6d55; stroke-linecap: round; }
+.fig-leaf { fill: #6f8f5e; }
+.fig { fill: #7a4a63; }
+.wool { fill: #fffaf2; stroke: #d9d2c4; stroke-width: 1.2; }
+.face { fill: #5b4a42; }
+.eye { fill: #fff; }
+.donkey { fill: #a39486; }
+.muzzle { fill: #e6ddd2; }
+.ear { fill: #8f8174; }
+.mane, .tail { fill: none; stroke: #6d6157; stroke-width: 3; stroke-linecap: round; }
+.fish { fill: #6f8aa0; }
+.hull { fill: #6b4a33; }
+.mast, .line { fill: none; stroke: #4a3526; stroke-width: 2; }
+.line { stroke-width: 1; stroke-dasharray: 2 2; }
+.sail { fill: #f6efe2; stroke: #c9b79c; }
+.fisher { fill: #4a3526; }
+.wave { fill: none; stroke: #9fb6c4; stroke-width: 2; stroke-linecap: round; }
+.arch { fill: none; stroke: #d7b9a4; stroke-width: 6; }
+.bloom { fill: #e5a9b0; }
+.bloom-center { fill: #f3d88f; }
+.fruit { fill: #b5525c; }
+.flourish { display: block; width: 160px; height: 36px; margin: 18px auto 0; opacity: .9; }
+
+:root[data-style="feminine"] .scene .sky { fill: #f8eeec; }
+:root[data-style="feminine"] .scene .hill { fill: #e8d6cf; }
+:root[data-style="feminine"] .leaf, :root[data-style="feminine"] .canopy { fill: #8ea283; }
+
+:root[data-style="masculine"] .scene .sky { fill: #efe4d3; }
+:root[data-style="masculine"] .scene .sun { fill: #e3c999; }
+:root[data-style="masculine"] .fish { fill: #6b4a33; }
+:root[data-style="masculine"] .wave { stroke: #a88b6b; }
+:root[data-style="masculine"] .sail { fill: #ffffff; stroke: #b39c7d; }
+
+:root[data-style="animated"] .scene .sky { fill: #e9f4f6; }
+:root[data-style="animated"] .scene .hill { fill: #c6dcb8; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .scene .sky { fill: #33312f; }
+  :root:not([data-theme="light"]) .scene .hill { fill: #494641; }
+  :root:not([data-theme="light"]) .scene .sun { fill: #8f7f58; }
+}
+:root[data-theme="dark"] .scene .sky { fill: #33312f; }
+:root[data-theme="dark"] .scene .hill { fill: #494641; }
+:root[data-theme="dark"] .scene .sun { fill: #8f7f58; }
+
+/* Gentle motion: olive branches sway in Feminine, the boat rocks in Masculine, friends move in Animated */
+.sway, .bob, .swish, .swim, .rock { transform-box: fill-box; transform-origin: 50% 100%; }
+:root[data-style="feminine"] .sway { animation: sway 5s ease-in-out infinite; }
+:root[data-style="animated"] .sway { animation: sway 4s ease-in-out infinite; }
+:root[data-style="animated"] .bob { animation: bobSvg 2.6s ease-in-out infinite; }
+:root[data-style="animated"] .swish { animation: swish 1.6s ease-in-out infinite; transform-origin: 0 0; }
+:root[data-style="masculine"] .rock { animation: rock 6s ease-in-out infinite; }
+:root[data-style="masculine"] .swim, :root[data-style="animated"] .swim {
+  animation: swim 5s ease-in-out infinite;
+}
+@keyframes sway { 50% { transform: rotate(2.5deg); } }
+@keyframes bobSvg { 50% { transform: translateY(-3px); } }
+@keyframes swish { 50% { transform: rotate(14deg); } }
+@keyframes rock { 50% { transform: rotate(-2deg); } }
+@keyframes swim { 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .sway, .bob, .swish, .swim, .rock { animation: none !important; } }
+
+.mascot .friend {
+  width: 84px;
+  height: 68px;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: bob 3s ease-in-out infinite;
+}
+
+/* ---------- Sea of Galilee scene and fish ---------- */
+:root {
+  --sky-top: #e9f1ec;
+  --sky-low: #f6f3e8;
+  --far-hill: #b9cbb5;
+  --sea-top: #a9cfc6;
+  --sea-deep: #3f6f6a;
+  --seabed: #c8b48e;
+  --grass: #5f8a5a;
+  --fa-top: #4f6b5e;
+  --fa-mid: #9db3a2;
+  --fa-belly: #f2f4ec;
+  --fa-fin: #6f8f7c; /* tilapia, olive-silver */
+  --fb-top: #b67a2e;
+  --fb-mid: #e3b25c;
+  --fb-belly: #fbf0d2;
+  --fb-fin: #d08d3a; /* gold */
+  --fc-top: #3f6585;
+  --fc-mid: #8fb0c8;
+  --fc-belly: #eef4f8;
+  --fc-fin: #5d84a3; /* blue-silver */
+}
+:root[data-style="feminine"] {
+  --sky-top: #f6e7e6;
+  --sky-low: #fbf3ee;
+  --far-hill: #dcc7c2;
+  --sea-top: #c9dfe0;
+  --sea-deep: #6f9399;
+  --seabed: #e2cdb8;
+  --grass: #7f9a76;
+  --fa-top: #9b6a73;
+  --fa-mid: #d9adb3;
+  --fa-belly: #fdf3f1;
+  --fa-fin: #c48b94;
+  --fb-top: #b88a4a;
+  --fb-mid: #e6c48a;
+  --fb-belly: #fdf5e3;
+  --fb-fin: #d9a86a;
+  --fc-top: #6f8796;
+  --fc-mid: #b4c6d0;
+  --fc-belly: #f5f8f9;
+  --fc-fin: #8ea5b3;
+}
+:root[data-style="masculine"] {
+  --sky-top: #efe4d3;
+  --sky-low: #f8f1e6;
+  --far-hill: #c7ad8a;
+  --sea-top: #9fb2ab;
+  --sea-deep: #2f3e3a;
+  --seabed: #b89b74;
+  --grass: #6b6a44;
+  --fa-top: #5a3e2b;
+  --fa-mid: #a8835f;
+  --fa-belly: #f4e9d8;
+  --fa-fin: #7d5a3e;
+  --fb-top: #8a6a48;
+  --fb-mid: #cfb48e;
+  --fb-belly: #fffaf1;
+  --fb-fin: #a8875f;
+  --fc-top: #4b4a46;
+  --fc-mid: #a9a69e;
+  --fc-belly: #ffffff;
+  --fc-fin: #6e6b65;
+}
+:root[data-style="animated"] {
+  --sky-top: #dff1f8;
+  --sky-low: #f3fbf6;
+  --far-hill: #b5d3a6;
+  --sea-top: #9ad6e8;
+  --sea-deep: #2f7fa6;
+  --seabed: #ecd49a;
+  --grass: #4fa36a;
+  --fa-top: #e0703a;
+  --fa-mid: #f6a55e;
+  --fa-belly: #fff1dc;
+  --fa-fin: #ef8a46;
+  --fb-top: #d9a21e;
+  --fb-mid: #f6d257;
+  --fb-belly: #fffbe6;
+  --fb-fin: #e9b52b;
+  --fc-top: #3f7fc4;
+  --fc-mid: #86bde8;
+  --fc-belly: #f1f8ff;
+  --fc-fin: #5a9ad6;
+}
+.sky-top { stop-color: var(--sky-top); }
+.sky-low { stop-color: var(--sky-low); }
+.sea-top { stop-color: var(--sea-top); }
+.sea-deep { stop-color: var(--sea-deep); }
+.fa-top { stop-color: var(--fa-top); }
+.fa-mid { stop-color: var(--fa-mid); }
+.fa-belly { stop-color: var(--fa-belly); }
+.fa-fin { stop-color: var(--fa-fin); }
+.fb-top { stop-color: var(--fb-top); }
+.fb-mid { stop-color: var(--fb-mid); }
+.fb-belly { stop-color: var(--fb-belly); }
+.fb-fin { stop-color: var(--fb-fin); }
+.fc-top { stop-color: var(--fc-top); }
+.fc-mid { stop-color: var(--fc-mid); }
+.fc-belly { stop-color: var(--fc-belly); }
+.fc-fin { stop-color: var(--fc-fin); }
+.scene.sea { aspect-ratio: 360 / 170; }
+.sea .far-hill { fill: var(--far-hill); }
+.sea .seabed { fill: var(--seabed); }
+.sea .pebble { fill: color-mix(in srgb, var(--seabed) 70%, #000); opacity: .35; }
+.sea .shore { fill: var(--far-hill); }
+.sea-grass {
+  fill: none;
+  stroke: var(--grass);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grass var(--gd, 3s) ease-in-out infinite;
+}
+.fish-skin { stroke: rgb(0 0 0 / .18); stroke-width: .6; }
+.fish-fin { stroke: rgb(0 0 0 / .12); stroke-width: .4; }
+.fin-ray { fill: none; stroke: rgb(0 0 0 / .18); stroke-width: .5; }
+.scales { fill: none; stroke: rgb(255 255 255 / .38); stroke-width: .7; }
+.lateral { fill: none; stroke: rgb(0 0 0 / .14); stroke-width: .7; }
+.sheen { fill: #fff; opacity: .35; }
+.gill { fill: none; stroke: rgb(0 0 0 / .3); stroke-width: .8; stroke-linecap: round; }
+.fish-eye { fill: #fff; stroke: rgb(0 0 0 / .25); stroke-width: .4; }
+.fish-pupil { fill: #1f2522; }
+.fish-glint { fill: #fff; }
+.bubble-dot {
+  fill: none;
+  stroke: rgb(255 255 255 / .75);
+  stroke-width: .8;
+  animation: rise var(--bd, 6s) linear infinite;
+  animation-delay: var(--bdelay, 0s);
+}
+.wave.faint { opacity: .5; }
+.sea .wave { stroke: rgb(255 255 255 / .8); stroke-width: 1.6; }
+.rays { animation: shimmer 7s ease-in-out infinite; }
+
+/* Motion. Fish move in every look; branches sway gently. */
+.across { animation: across var(--dur, 20s) linear infinite; animation-delay: var(--delay, 0s); }
+.fish-bob { animation: fishBob var(--bob, 3s) ease-in-out infinite; }
+.fish-wiggle {
+  transform-box: fill-box;
+  transform-origin: 40% 50%;
+  animation: wiggle2 1.4s ease-in-out infinite;
+}
+.fish-tail {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: tail .7s ease-in-out infinite alternate;
+}
+.fish-pec {
+  transform-box: fill-box;
+  transform-origin: 100% 0;
+  animation: pec 1.1s ease-in-out infinite alternate;
+}
+.wave-move { animation: waveMove 6s linear infinite; }
+.wave-move.slow { animation-duration: 10s; }
+.circle-swim {
+  transform-box: view-box;
+  transform-origin: 80px 22px;
+  animation: circleSwim 9s ease-in-out infinite;
+}
+.circle-swim.two { animation-delay: -4.5s; }
+.vine-sway { transform-box: fill-box; transform-origin: 50% 0; animation: vineSway 9s ease-in-out infinite; }
+@keyframes across { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+@keyframes fishBob { 50% { transform: translateY(-4px); } }
+@keyframes wiggle2 { 50% { transform: rotate(2deg); } }
+@keyframes tail { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes pec { from { transform: rotate(-10deg); } to { transform: rotate(18deg); } }
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: .8; }
+  100% { transform: translateY(calc(var(--rise) * -1)); opacity: 0; }
+}
+@keyframes waveMove { to { transform: translateX(-30px); } }
+@keyframes shimmer { 50% { opacity: .55; } }
+@keyframes grass { 50% { transform: rotate(6deg); } }
+@keyframes circleSwim {
+  0%, 100% { transform: translateX(-10px); }
+  50% { transform: translateX(10px) translateY(-3px); }
+}
+@keyframes vineSway { 50% { transform: rotate(.6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .across, .fish-bob, .fish-wiggle, .fish-tail, .fish-pec, .wave-move, .bubble-dot, .rays, .sea-grass,
+  .circle-swim, .vine-sway {
+    animation: none !important;
+  }
+  .bubble-dot { opacity: .6; }
+}
+.fish-flourish { width: 200px; height: 55px; }
+
+/* Olive branches framing the app on both sides */
+.vine {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .85;
+}
+.vine-left { left: 0; }
+.vine-right { right: 0; transform: scaleX(-1); }
+.vine .leaf { fill: color-mix(in srgb, var(--on-page) 55%, var(--page)); }
+.vine .olive { fill: color-mix(in srgb, var(--on-page) 30%, var(--page-deep)); }
+.vine .vine-stem { stroke: color-mix(in srgb, var(--on-page) 40%, var(--page)); stroke-width: 2.2; }
+main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; }
+@media (min-width: 760px) { .vine { width: 38px; } }
+.view { position: relative; }
+.corner-sprig {
+  position: absolute;
+  width: 92px;
+  height: 38px;
+  bottom: 6px;
+  right: 10px;
+  opacity: .8;
+  pointer-events: none;
+}
+.corner-sprig.flip { right: auto; left: 10px; transform: scaleX(-1); }
+
+/* ---------- Cute characters and the Galilee boat ---------- */
+.eye-ink { fill: #2a211c; }
+.eye-shine { fill: #fff; }
+.blush { fill: #f19a9a; opacity: .55; }
+.smile { fill: none; stroke: #4a3328; stroke-width: .9; stroke-linecap: round; }
+.nose { fill: #b97a72; }
+.lamb-face { fill: #f6e5d8; stroke: #e2cbb8; stroke-width: .6; }
+.lamb-ear { fill: #efd3c4; }
+.lamb-leg { fill: #6d5a50; }
+.wool { fill: #fffdf8; stroke: #e4dccd; stroke-width: 1; }
+.donkey { fill: #a9998a; }
+.muzzle { fill: #ece2d6; }
+.ear-in { fill: #e9c9c0; }
+.mane-fill { fill: #6d6157; }
+.hoof { fill: #5a4d44; }
+.tail { fill: none; stroke: #6d6157; stroke-width: 2.6; stroke-linecap: round; }
+.hull { fill: #8a5d3b; stroke: #5f3e26; stroke-width: 1.1; stroke-linejoin: round; }
+.hull-line { fill: none; stroke: #5f3e26; stroke-width: 2.4; stroke-linecap: round; }
+.plank { fill: none; stroke: rgb(40 20 10 / .35); stroke-width: .8; }
+.rim { stroke: #c49a6c; stroke-width: 2; stroke-linecap: round; }
+.mast { fill: none; stroke: #5f3e26; stroke-width: 2.6; stroke-linecap: round; }
+.mast.thin { stroke-width: 1.8; }
+.rope { fill: none; stroke: #6b5a45; stroke-width: .6; }
+.sail { fill: #f7f0e1; stroke: #c9b593; stroke-width: .9; }
+.sail-stripe { fill: #c98c5a; opacity: .7; }
+.oar { fill: none; stroke: #7a5638; stroke-width: 1.8; stroke-linecap: round; }
+.oar-blade { fill: #7a5638; }
+.robe-a { fill: #c9a77a; }
+.robe-b { fill: #7f9bab; }
+.arm { fill: none; stroke: #d6a07a; stroke-width: 2.2; stroke-linecap: round; }
+.skin { fill: #ddaa82; }
+.headcloth { fill: #f3ead9; stroke: #c9b593; stroke-width: .4; }
+.headcloth.b { fill: #e6d3a8; }
+.net { fill: none; stroke: #6b5a45; stroke-width: .8; stroke-linecap: round; }
+.net.mesh { stroke-width: .5; opacity: .75; }
+.float { fill: #e8c25e; stroke: #8a6a2e; stroke-width: .5; }
+.weight { fill: #555; }
+:root[data-style="masculine"] .sail-stripe { fill: #5a3e2b; }
+:root[data-style="feminine"] .sail-stripe { fill: #c4848f; }
+:root[data-style="animated"] .sail-stripe { fill: #e07a5f; }
+.blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 5.5s infinite; }
+.nod { transform-box: fill-box; transform-origin: 30% 90%; animation: nod 4s ease-in-out infinite; }
+.ear-wiggle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: earWiggle 3.4s ease-in-out infinite;
+}
+.cast { transform-box: fill-box; transform-origin: 0 0; animation: cast 4.5s ease-in-out infinite; }
+.bob { transform-box: fill-box; transform-origin: 50% 100%; animation: bobSvg 2.6s ease-in-out infinite; }
+.bob.slow { animation-duration: 3.4s; }
+.swish { transform-box: fill-box; transform-origin: 100% 0; animation: swish 1.8s ease-in-out infinite; }
+.rock { transform-box: fill-box; transform-origin: 50% 100%; animation: rock 5s ease-in-out infinite; }
+.sway { animation: sway 5s ease-in-out infinite; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes nod { 50% { transform: rotate(-5deg); } }
+@keyframes earWiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-12deg); }
+  92% { transform: rotate(6deg); }
+}
+@keyframes cast {
+  0%, 100% { transform: scale(.92); opacity: .85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink, .nod, .ear-wiggle, .cast, .bob, .swish, .rock, .sway { animation: none !important; }
+}
+.fish-strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 54;
+  border-radius: 16px;
+  margin: 0 0 14px;
+}
+.drive .fish-strip { margin: auto 0 0; }
+.trivia-body .fish-strip { margin-bottom: 12px; }
+
+/* Pictures: Simple drops cartoon faces and characters and calms the motion; None removes pictures */
+:root[data-graphics="simple"] .blush, :root[data-graphics="simple"] .smile,
+:root[data-graphics="simple"] .fish-glint, :root[data-graphics="simple"] .eye-shine,
+:root[data-graphics="simple"] .nose, :root[data-graphics="simple"] .mascot {
+  display: none !important;
+}
+:root[data-graphics="simple"] .blink:not(:has(.fish-eye)) {
+  transform: scale(.6);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:root[data-graphics="simple"] .fish-eye {
+  transform: scale(.55);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:root[data-graphics="simple"] .fish-pupil {
+  transform: scale(.5);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:root[data-graphics="simple"] .blink, :root[data-graphics="simple"] .fish-wiggle,
+:root[data-graphics="simple"] .bubble-dot, :root[data-graphics="simple"] .nod,
+:root[data-graphics="simple"] .cast {
+  animation: none !important;
+}
+:root[data-graphics="none"] .scene, :root[data-graphics="none"] .fish-strip,
+:root[data-graphics="none"] .flourish, :root[data-graphics="none"] #vines,
+:root[data-graphics="none"] .corner-sprig, :root[data-graphics="none"] .mascot,
+:root[data-graphics="none"] .passage-caption, :root[data-graphics="none"] .art-slot {
+  display: none !important;
+}
+:root[data-graphics="none"] main { padding-left: 12px; padding-right: 12px; }
+
+/* Classic pictures: everything stays still */
+:root[data-graphics="simple"] svg *, :root[data-graphics="simple"] .mascot .friend {
+  animation: none !important;
+}
+.quiet-check {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  z-index: 40;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  animation: fadeOut 1.4s ease forwards;
+  pointer-events: none;
+}
+@keyframes fadeOut { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Tall enough to show the gull, the whole crossbar and the horizon */
+.photo-scene { aspect-ratio: 1 / 1; max-height: 62vh; }
+.photo-scene > img { object-position: 50% 30%; }
+@media (min-width: 760px) {
+  .photo-scene { aspect-ratio: 16 / 10; }
+  .photo-scene > img { object-position: 50% 17%; }
+}
+.wood-grain { stroke: #5b3c25; stroke-opacity: .35; stroke-width: .8; fill: none; }
+
+/* Shared pieces of the drawn scenes */
+.theme-scene .cl-cross rect { fill: #4a3f36; }
+.th-hill { fill: #8e9f86; }
+.th-hill.far { fill: #c3cfbf; }
+.dove path { fill: #ffffff; stroke: #9aa39b; stroke-width: .6; stroke-linejoin: round; }
+.dove-eye { fill: #3a3430; }
+.theme-sage .cl-cross rect { fill: #3f5446; }
+
+/* Nativity and Christmas */
+.sky-dot { fill: #fff7dc; opacity: .8; }
+.nat-star .star-shape { fill: #fff4c6; }
+.nat-star .star-glow { opacity: 1; }
+.star-beam { fill: #ffe9a8; opacity: .16; }
+.dune { fill: #b48a5a; }
+.dune.far { fill: #8a6a4e; opacity: .85; }
+.theme-christmas .dune { fill: #2e4a3a; }
+.theme-christmas .dune.far { fill: #24392e; }
+.ground { fill: #6b5038; }
+.theme-christmas .ground { fill: #1f3a2e; }
+.town { fill: #1a2a22; opacity: .8; }
+.traveler path { fill: #2a2420; }
+.traveler circle { fill: #2a2420; }
+.traveler .traveler-legs { stroke: #2a2420; }
+.stable-glow { opacity: 1; }
+.stable-roof { fill: #3b2a1e; }
+.stable-wall { fill: #4a3526; }
+.holy-family path, .holy-family circle { fill: #2b2420; }
+.holy-family .staff-line { stroke: #2b2420; fill: none; }
+.holy-family .manger { fill: #6b4a30; }
+.holy-family .baby { fill: #fff6dc; }
+.holly-leaf { fill: #2f5a3e; stroke: #1f3f2b; stroke-width: .5; }
+.holly-berry { fill: #a32626; }
+.band-dark { fill: #1f2a44; }
+.theme-strip.theme-christmas .band-dark { fill: #1f3a2e; }
+.theme-strip .stable-roof, .theme-strip .stable-wall, .theme-strip .holy-family path,
+.theme-strip .holy-family circle {
+  fill: #d8c7a3;
+}
+.theme-strip .traveler path, .theme-strip .traveler circle { fill: #d8c7a3; }
+.theme-strip .traveler .traveler-legs { stroke: #d8c7a3; }
+
+/* Easter */
+.sunrise { fill: #f7d58a; opacity: .9; }
+.theme-easter .th-hill { fill: #93a47f; }
+.theme-easter .th-hill.far { fill: #b9b2c9; }
+.far-crosses .cl-cross rect { fill: #6c6380; }
+.tomb-rock { fill: #a69a8a; }
+.tomb-door { fill: #3b332c; }
+.tomb-stone { fill: #c2b7a7; stroke: #8e8373; stroke-width: 1; }
+.lily-stem { stroke: #5f7a4e; }
+.lily-leaf { fill: #6f8a5c; }
+.lily-flower { fill: #ffffff; stroke: #d8d0c0; stroke-width: .6; }
+.lily-center { stroke: #e3b54c; }
+
+/* Thanksgiving */
+.theme-fall .sun { fill: #e9b860; }
+.field { fill: #c9a25a; }
+.field.far { fill: #a3864f; }
+.furrow { fill: none; stroke: #a8803f; stroke-width: 1; opacity: .6; }
+.theme-fall .cl-cross rect { fill: #5a3a26; }
+.fall-leaf.a { fill: #b5652e; }
+.fall-leaf.b { fill: #d9a441; }
+.fall-leaf.c { fill: #8a3b22; }
+.wheat-stalk { stroke: #a8803f; }
+.wheat-grain { fill: #d9b25a; }
+.wheat-tie { stroke: #8a4a26; }
+
+/* The star twinkles only with Lively pictures in the Nativity and Christmas looks */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: .7; transform: scale(.86) rotate(8deg); }
+}
+@keyframes starGlow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes skyTwinkle { 0%, 100% { opacity: .85; } 50% { opacity: .2; } }
+:root[data-graphics="full"]:not([data-still]) .nat-star .twinkle {
+  animation: starTwinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:root[data-graphics="full"]:not([data-still]) .nat-star .star-glow {
+  animation: starGlow 3.2s ease-in-out infinite;
+}
+:root[data-graphics="full"]:not([data-still]) .sky-dot {
+  animation: skyTwinkle var(--tw, 4s) ease-in-out var(--td, 0s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nat-star .twinkle, .nat-star .star-glow, .sky-dot { animation: none !important; }
+}
+
+/* Sage spring garden */
+.theme-sage .th-hill { fill: #a9c29a; }
+.theme-sage .th-hill.far { fill: #cddcc4; }
+.theme-sage .cl-cross rect { fill: #4d5d48; }
+.spring-sun { fill: #fbeec2; opacity: .9; }
+.blossom.a { fill: #f2c9cf; }
+.blossom.b { fill: #f7dde0; }
+.blossom.c { fill: #e9b3bd; }
+.petal-dot { fill: #ffffff; opacity: .8; }
+.olive-canopy { fill: #8fa27f; }
+.olive-canopy.hi { fill: #a3b493; }
+.theme-scene .trunk, .theme-strip .trunk { fill: #7a6250; stroke: #7a6250; }
+.stream { stroke: #b9d4dc; opacity: .9; }
+.spring-bloom.a { fill: #ffffff; }
+.spring-bloom.b { fill: #f2c9cf; }
+.spring-bloom.c { fill: #f1d88a; }
+
+/* Thanksgiving: the Lord's Supper */
+.theme-fall .cl-cross rect { fill: #5a3a26; }
+.window-reveal { stroke: #c4a97f; }
+.window-sill { fill: #c4a97f; }
+.wall-stone { stroke: #d8c19b; opacity: .7; }
+.beam { fill: #6b4a30; }
+.beam-end { fill: #5a3d27; }
+.shutter path:first-child { fill: #8a5a35; }
+.shutter-line { stroke: #6b4428; }
+.olive-far rect { fill: #6b4a30; }
+.olive-far circle { fill: #7d8a52; }
+.flatbread { fill: #e2b878; stroke: #c4955a; stroke-width: .6; }
+.flatbread.top { fill: #ecc78b; }
+.flatbread-dot { fill: #b07a3e; }
+.clay-cup, .clay-jar, .clay-lamp { fill: #b8743f; stroke: #8e5428; stroke-width: .7; }
+.clay-handle { stroke: #9a5d2f; }
+.clay-line { stroke: #8e5428; opacity: .7; }
+.clay-hole { fill: #5a3420; }
+.lamp-chain { stroke: #5a3d27; }
+.pomegranate { fill: #a8323a; }
+.pomegranate-shine { fill: #fff; opacity: .35; }
+.table-top { fill: #6b4a30; }
+.cloth { fill: #f7efe0; }
+.runner { fill: #a5532a; }
+.cloth-fold { stroke: #e4d6bd; }
+.bread { fill: #c98f4e; stroke: #9a6532; stroke-width: .8; }
+.cup { fill: #b8913f; stroke: #8a6a2a; stroke-width: .8; }
+.wine { fill: #6e1f2a; }
+.grape { fill: #5b3a5e; }
+.grape-stem { stroke: #6b4a30; }
+.grape-leaf { fill: #6f8a4e; }
+.bowl { fill: #b8743f; }
+.bowl-rim { stroke: #8e5428; fill: none; }
+.olive-fruit.a { fill: #6f7a32; }
+.olive-fruit.b { fill: #4b3a45; }
+.glass { fill: rgba(255, 255, 255, .55); stroke: #c9b68f; stroke-width: .8; }
+.flame { fill: #f4b33f; }
+
+/* Christmas: the nativity */
+.xmas-hill { fill: #1f3a2e; }
+.xmas-hill.far { fill: #24412f; opacity: .9; }
+.hay { fill: #d9b25a; }
+.mary-robe, .mary-veil { fill: #3e5f8a; }
+.joseph-robe { fill: #7a4f30; }
+.joseph-cloth { fill: #c9b48a; }
+.skin-soft { fill: #e9c9a8; }
+.staff-dark { stroke: #4a3526; }
+.halo { fill: #ffe6a6; opacity: .75; }
+.theme-christmas .manger, .theme-strip .manger { fill: #6b4a30; }
+.theme-christmas .baby, .theme-strip .baby { fill: #fffaf0; }
+.wool circle { fill: #f4efe4; }
+.sheep-head { fill: #3a302a; }
+.sheep-legs { stroke: #3a302a; }
+.ox { fill: #6b4f3a; }
+.horn { stroke: #e8dcc4; }
+.donkey { fill: #8c8278; }
+.donkey-legs { stroke: #6f665d; }
+.shep-robe { fill: #8a6a48; }
+.shep-cloth { fill: #b54a3a; }
+.garland { stroke: #2f5a3e; }
+.garland-hi { stroke: #5c8a64; }
+.bow { fill: #a32626; stroke: #a32626; }
+.theme-strip.theme-christmas .nativity-dim { opacity: 1; }
+.fish-strip.kids-story { aspect-ratio: 360 / 90; }
+
+/* ---------- Gentle motion: Lively pictures, every look ---------- */
+
+/* Birds and doves drift across the sky, branches and flowers move in the breeze, petals and
+   leaves float down, candles flicker. Slow and soft; nothing flashes. */
+.m-bird { stroke: color-mix(in srgb, var(--text) 70%, transparent); }
+.theme-christmas .m-bird, .theme-nativity .m-bird { stroke: #f4ead2; }
+.m-petal { fill: #f2c9cf; }
+.theme-sage .m-petal { fill: #f7d6dc; }
+.m-drift { opacity: 0; }
+:root[data-graphics="full"] .m-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mSway 7s ease-in-out var(--md, 0s) infinite;
+}
+:root[data-graphics="full"] .m-branch { transform-origin: 0% 100%; animation-duration: 8s; }
+:root[data-graphics="full"] .m-branch:nth-of-type(2n) { transform-origin: 100% 100%; }
+:root[data-graphics="full"] .m-glide { animation: mGlide 5s ease-in-out var(--md, 0s) infinite; }
+:root[data-graphics="full"] .m-bird {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mFlap .55s ease-in-out infinite alternate;
+}
+:root[data-graphics="full"] .dove > path:nth-child(2) {
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+  animation: mWing 1.1s ease-in-out infinite alternate;
+}
+:root[data-graphics="full"] .m-drift { animation: mDrift var(--dd, 10s) linear var(--md, 0s) infinite; }
+:root[data-graphics="full"] .m-glow { animation: mGlow 9s ease-in-out infinite; }
+:root[data-graphics="full"] .flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mFlicker .9s ease-in-out infinite alternate;
+}
+:root[data-graphics="full"] .candle-glow { animation: mCandleGlow 2.3s ease-in-out infinite; }
+:root[data-graphics="full"] .m-graze {
+  transform-box: fill-box;
+  transform-origin: 70% 100%;
+  animation: mGraze 6s ease-in-out var(--md, 0s) infinite;
+}
+:root[data-graphics="full"] .m-garland {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: mGarland 8s ease-in-out infinite;
+}
+@keyframes mSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes mGlide { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes mFlap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
+@keyframes mWing { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
+@keyframes mDrift {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  10% { opacity: 1; }
+  85% { opacity: .9; }
+  100% { opacity: 0; transform: translate(34px, 46px) rotate(240deg); }
+}
+@keyframes mGlow { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+@keyframes mFlicker {
+  0% { transform: scale(1, 1) rotate(-4deg); }
+  30% { transform: scale(.85, 1.18) rotate(3deg); }
+  60% { transform: scale(1.08, .9) rotate(-2deg); }
+  100% { transform: scale(.94, 1.12) rotate(4deg); }
+}
+@keyframes mCandleGlow {
+  0%, 100% { opacity: 1; }
+  35% { opacity: .7; }
+  55% { opacity: .9; }
+  75% { opacity: .62; }
+}
+@keyframes mPlod {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-1.2px) rotate(-1deg); }
+}
+@keyframes mGraze {
+  0%, 70%, 100% { transform: rotate(0); }
+  80% { transform: rotate(6deg); }
+  90% { transform: rotate(3deg); }
+}
+@keyframes mGarland { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
+:root:not([data-graphics="full"]) .m-drift { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .m-sway, .m-glide, .m-bird, .dove > path, .m-glow, .flame, .candle-glow, .m-graze, .m-garland {
+    animation: none !important;
+  }
+  .m-drift { display: none; }
+}
+.cl-birds .m-bird { stroke: #6b625b; stroke-width: 1.8; }
+
+/* The occasional flock flying over (Lively pictures only; js/screens/lively.js adds and removes it). */
+.m-flock { animation: mFlock 9s linear both; }
+@keyframes mFlock { from { transform: translate(-40px, 6px); } to { transform: translate(420px, -14px); } }
+
+/* ---------- Kids' picture animations ---------- */
+
+/* The story pictures get the stickers' friendly brown outline. */
+.kids-story .kids-ink [fill]:not([stroke]):not(rect):not([opacity]):not(text) {
+  stroke: #3b2b20;
+  stroke-width: .7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.kids-story .kids-ink [r="0.6"], .kids-story .kids-ink [r=".6"] { stroke: none; }
+.kids-story .kf-fly { animation: kfFly var(--kdur, 24s) linear var(--kdel, 0s) infinite; }
+.kids-story .kf-wing {
+  animation: kfFlap .5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.kids-story .kf-wander { animation: kfWander 9s ease-in-out var(--kdel, 0s) infinite; }
+.kids-story .kf-flutter {
+  animation: kfFlutter .28s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.kids-story .kf-twinkle {
+  animation: kfTwinkle 2.6s ease-in-out var(--kdel, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.kids-story .kf-rain { animation: kfRain .9s linear var(--kdel, 0s) infinite; }
+.kids-story .kf-rise { animation: kfRise 3.2s ease-out var(--kdel, 0s) infinite; }
+.kids-story .kf-rise.slow { animation-duration: 4.2s; }
+.kids-story .kf-fall { animation: kfFall 6.4s ease-in var(--kdel, 0s) infinite; }
+.kids-story .kf-jump { animation: kfJump 4s ease-in-out infinite; }
+.kids-story .kf-glow {
+  animation: kfGlow 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.kids-story .kf-shimmer path { animation: kfShimmer 3s ease-in-out var(--kdel, 0s) infinite; }
+.kids-story .kf-drift { animation: kfDrift 60s linear var(--kdel, 0s) infinite; }
+.kids-story .kf-part-l { animation: kfPartL 2.6s ease-out both; }
+.kids-story .kf-part-r { animation: kfPartR 2.6s ease-out both; }
+.kids-story .kf-bounce {
+  animation: kfBounce 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.kids-story .kf-bounce.late { animation-delay: -1.4s; }
+.kids-story .kf-sway {
+  animation: kfSway 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes kfFly { from { transform: translateX(-40px); } to { transform: translateX(400px); } }
+@keyframes kfFlap { to { transform: scaleY(.55); } }
+@keyframes kfWander {
+  25% { transform: translate(10px, -6px); }
+  50% { transform: translate(18px, 2px); }
+  75% { transform: translate(6px, -4px); }
+}
+@keyframes kfFlutter { to { transform: scaleX(.35); } }
+@keyframes kfTwinkle {
+  0%, 100% { opacity: .25; transform: scale(.6); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes kfRain {
+  from { transform: translateY(0); opacity: .9; }
+  to { transform: translateY(96px); opacity: .5; }
+}
+@keyframes kfRise {
+  from { transform: translateY(0); opacity: .95; }
+  to { transform: translateY(-34px); opacity: 0; }
+}
+@keyframes kfFall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(14px, 56px) rotate(160deg); opacity: 0; }
+}
+@keyframes kfJump {
+  0%, 55%, 100% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  60% { opacity: 1; }
+  70% { transform: translate(8px, -16px) rotate(-30deg); }
+  82% { transform: translate(16px, -4px) rotate(30deg); opacity: 1; }
+  88% { transform: translate(18px, 2px); opacity: 0; }
+}
+@keyframes kfGlow {
+  0%, 100% { opacity: .25; transform: scale(.9); }
+  50% { opacity: .6; transform: scale(1.12); }
+}
+@keyframes kfShimmer { 0%, 100% { opacity: 0; } 50% { opacity: .9; } }
+@keyframes kfDrift { from { transform: translateX(-60px); } to { transform: translateX(420px); } }
+@keyframes kfPartL { from { transform: translateX(46px); } }
+@keyframes kfPartR { from { transform: translateX(-46px); } }
+@keyframes kfBounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  55% { transform: translateY(0) scaleY(.96); }
+}
+@keyframes kfSway { 50% { transform: rotate(3deg); } }
+
+/* Storybook pictures (js/art/storybook.js): taller, with gentle movement and blinking eyes. */
+.fish-strip.kids-story.storybook { aspect-ratio: 360 / 200; }
+.storybook .sb-blink {
+  animation: sbBlink 5s ease-in-out var(--bl, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.storybook .sb-bob {
+  animation: sbBob 5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+.storybook .sb-fly { animation: sbFly 9s ease-in-out infinite; }
+.storybook .sb-flap {
+  animation: sbFlap .45s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+}
+.storybook .sb-wave { animation: sbWave 4s ease-in-out infinite alternate; }
+.storybook .sb-wave2 { animation: sbWave 3s ease-in-out -1s infinite alternate-reverse; }
+.storybook .sb-drift { animation: sbDrift var(--sd, 40s) ease-in-out infinite alternate; }
+.storybook .sb-spin { animation: sbSpin 40s linear infinite; }
+.storybook .sb-twinkle {
+  animation: sbTwinkle var(--sd, 3s) ease-in-out var(--sdl, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.storybook .sb-tail { animation: sbTail 2.4s ease-in-out infinite; }
+.storybook .sb-zz { animation: sbZz 3s ease-in-out infinite; }
+.storybook .sb-peek { animation: sbPeek 6s ease-in-out infinite; }
+.storybook .sb-swim { animation: sbSwim 7s ease-in-out var(--sdl, 0s) infinite; }
+.storybook .sb-glow { animation: sbGlow 4s ease-in-out infinite; }
+.storybook .sb-sway {
+  animation: sbSway 3.6s ease-in-out var(--sdl, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.storybook .sb-wing { animation: sbWing 1.8s ease-in-out infinite; }
+.storybook .sb-breathe {
+  animation: sbBreathe 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.storybook .sb-flash { opacity: 0; animation: sbFlash 6s linear 1.5s infinite; }
+.storybook .sb-sunrise { animation: sbSunrise 8s ease-out infinite alternate; }
+.storybook .sb-bubble { animation: sbBubble 4s ease-in var(--sdl, 0s) infinite; }
+.storybook .sb-tear { animation: sbTear 3.2s ease-in infinite; }
+.storybook .sb-shake { animation: sbShake .5s ease-in-out infinite; }
+.storybook .sb-sweat { animation: sbTear 2.4s ease-in var(--sdl, 0s) infinite; }
+.storybook .sb-dizzy { animation: sbSpin 3s linear infinite; }
+.storybook .sb-queasy {
+  animation: sbQueasy 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.storybook .sb-surge { animation: sbSurge 2.6s ease-in-out infinite; }
+.storybook .sb-surge.r { animation-delay: -1.3s; }
+.storybook .sb-foam { animation: sbFoam 1.6s linear var(--sdl, 0s) infinite; }
+.storybook .sb-splash { animation: sbSplash 1.8s ease-out var(--sdl, 0s) infinite; }
+.storybook .sb-crash { animation: sbCrash 2.6s ease-in-out infinite; }
+.storybook .sb-whirl { animation: sbSpin .9s linear infinite; }
+.storybook .sb-spout {
+  animation: sbSpout 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.storybook .sb-rain { animation: sbRain 1s linear infinite; }
+.storybook .sb-mote { animation: sbMote 6s ease-in-out var(--sdl, 0s) infinite; }
+@keyframes sbBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes sbBob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+@keyframes sbFly {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(30px, -8px); }
+  50% { transform: translate(60px, 4px); }
+  75% { transform: translate(28px, 10px); }
+}
+@keyframes sbFlap { to { transform: scaleY(.45); } }
+@keyframes sbWave { to { transform: translateX(-16px); } }
+@keyframes sbDrift { to { transform: translateX(26px); } }
+@keyframes sbSpin { to { transform: rotate(360deg); } }
+@keyframes sbTwinkle {
+  0%, 100% { opacity: .55; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes sbTail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes sbZz {
+  0% { transform: translate(0, 4px); opacity: 0; }
+  30%, 70% { opacity: 1; }
+  100% { transform: translate(4px, -8px); opacity: 0; }
+}
+@keyframes sbPeek { 0%, 40%, 100% { transform: translateY(6px); } 55%, 85% { transform: translateY(0); } }
+@keyframes sbSwim { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(10px, -5px); } }
+@keyframes sbGlow { 0%, 100% { opacity: .2; } 50% { opacity: .34; } }
+@keyframes sbSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes sbWing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
+@keyframes sbBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+@keyframes sbFlash { 0%, 88%, 92%, 96%, 100% { opacity: 0; } 90%, 94% { opacity: 1; } }
+@keyframes sbSunrise { from { transform: translateY(22px); } to { transform: translateY(0); } }
+@keyframes sbBubble {
+  from { transform: translateY(0); opacity: .9; }
+  to { transform: translateY(-60px); opacity: 0; }
+}
+@keyframes sbTear {
+  0%, 30% { transform: translateY(0); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(6px); opacity: 0; }
+}
+@keyframes sbShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-.8px); }
+  75% { transform: translateX(.8px); }
+}
+@keyframes sbQueasy {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-3px); }
+}
+@keyframes sbSurge { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.04); } }
+@keyframes sbFoam { to { stroke-dashoffset: -44; } }
+@keyframes sbSplash {
+  0% { transform: translate(0, 6px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(var(--sx, 6px), -16px); opacity: 0; }
+}
+@keyframes sbCrash { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes sbSling { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-40deg); } }
+@keyframes sbSpout {
+  0%, 100% { transform: scaleY(.7); opacity: .6; }
+  50% { transform: scaleY(1.1); opacity: 1; }
+}
+@keyframes sbRain {
+  from { transform: translateY(-6px); opacity: .9; }
+  to { transform: translateY(14px); opacity: .3; }
+}
+@keyframes sbMote {
+  0%, 100% { transform: translate(0, 0); opacity: .3; }
+  50% { transform: translate(6px, 14px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .storybook [class*="sb-"] { animation: none !important; } }
+:root[data-still]:not([data-graphics="full"]) .storybook [class*="sb-"] { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .kids-story [class*="kf-"], .kids-story .kf-shimmer path { animation: none !important; }
+  .kids-story .kf-fly, .kids-story .kf-rain, .kids-story .kf-rise, .kids-story .kf-fall,
+  .kids-story .kf-jump {
+    display: none;
+  }
+}
+:root[data-still]:not([data-graphics="full"]) .kids-story .kf-fly,
+:root[data-still]:not([data-graphics="full"]) .kids-story .kf-rain {
+  display: none;
+}
+
+/* Christmas pictures that change as you read */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: scale(.92, 1.08); }
+  70% { transform: scale(1.06, .94); }
+}
+.xmas-strip .m-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.8s ease-in-out infinite;
+}
+:root[data-still] .xmas-strip .m-flicker { animation: none; }
+@media (prefers-reduced-motion: reduce) { .xmas-strip .m-flicker { animation: none; } }
+
+/* Story picture tap surprises (Lively pictures only) */
+.storybook { cursor: pointer; }
+.storybook .sb-hop { animation: sbHop .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes sbHop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -12px; } 70% { translate: 0 2px; } }
+.storybook .sb-tapstar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sbTapStar .9s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes sbTapStar {
+  0% { opacity: 0; scale: .3; rotate: 0deg; }
+  30% { opacity: 1; scale: 1.2; }
+  100% { opacity: 0; scale: .8; rotate: 90deg; translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: reduce) { .storybook .sb-hop, .storybook .sb-tapstar { animation: none; } }
+
+/* ---------- Nativity artwork (tools/paint-nativity.py): pieces shared by the card and the look ---------- */
+
+/* The big star: a soft breath of light, with a second, turned copy that flashes in and out like a sparkle. */
+.nat-bigstar { position: relative; aspect-ratio: 340 / 380; pointer-events: none; }
+.nat-bigstar img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 45%; }
+.nat-bigstar .flare { opacity: 0; transform: rotate(45deg) scale(.5); }
+
+/* Warm light over the stable and the inn. */
+.nat-glow {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(255 205 110 / .75), rgb(255 180 80 / .28) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: .35;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-graphics="full"] .nat-bigstar img { animation: nat-shine 5s ease-in-out infinite; }
+  :root[data-graphics="full"] .nat-bigstar .flare { animation: nat-flare 5s ease-in-out infinite; }
+  :root[data-graphics="full"] .nat-glow { animation: nat-glow 6s ease-in-out infinite; }
+  :root[data-graphics="full"] .nat-glow.inn { animation-delay: -2.5s; }
+}
+.mx-sky, .nat-sky { position: absolute; inset: 0; }
+:is(.mx-sky, .nat-sky) svg { position: absolute; fill: #fff3cf; opacity: .85; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-graphics="full"] :is(.mx-sky, .nat-sky) svg {
+    animation: skyTwinkle var(--tw) ease-in-out var(--td) infinite;
+  }
+}
+@keyframes nat-shine {
+  0%, 100% { opacity: .88; transform: scale(.95); }
+  40% { opacity: 1; transform: scale(1.05); }
+  55% { opacity: .93; transform: scale(.99); }
+  72% { opacity: 1; transform: scale(1.03); }
+}
+@keyframes nat-flare {
+  0%, 18%, 58%, 100% { opacity: 0; transform: rotate(38deg) scale(.42); }
+  40% { opacity: .9; transform: rotate(50deg) scale(.72); }
+  72% { opacity: .55; transform: rotate(42deg) scale(.58); }
+  86% { opacity: 0; }
+}
+@keyframes nat-glow { 0%, 100% { opacity: .18; } 50% { opacity: .8; } }
+
+/* ---------- The one-time Merry Christmas card (js/art/christmas.js) ---------- */
+#merryChristmas {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #000a1d;
+  color: #fbf1d6;
+}
+#merryChristmas::backdrop { background: #000a1d; }
+.mx {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden auto;
+  background: linear-gradient(#000a1d, #000d24 30%, #00102a 45%, #001434 60%, #011736 100%);
+}
+
+/* The land keeps the artwork's own shape, so the glow stays on the stable and the inn. */
+.mx-land { position: absolute; bottom: 0; left: 0; width: 100%; aspect-ratio: 1859 / 376; }
+.mx-land img { display: block; width: 100%; height: 100%; }
+.mx-land .stable { left: 83.6%; top: 62%; width: 17%; height: 62%; }
+.mx-land .inn { left: 72.7%; top: 61%; width: 8%; height: 26%; }
+.mx-mid {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 20px);
+  padding: 26px 20px 12vw;
+  text-align: center;
+}
+.mx-mid .nat-bigstar {
+  position: absolute;
+  left: 79.4%;
+  bottom: min(36.2vw, 72vh);
+  width: 18.3vw;
+  transform: translate(-50%, 45%);
+}
+.mx-words { display: block; width: min(86vw, 760px, 60vh); height: auto; overflow: visible; }
+.mx-shade { fill: #7c1626; }
+.mx-face { fill: url(#mxGold); }
+.mx-verse {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: clamp(1.1rem, 2.6vh, 1.5rem);
+  font-style: italic;
+  color: #fbf1d6;
+}
+.mx-verse small { display: block; margin-top: 2px; font-style: normal; font-size: .85em; color: #ecd6a4; }
+.mx-go {
+  min-height: 52px;
+  padding: 12px 34px;
+  border: 2px solid #d8b05a;
+  border-radius: 999px;
+  background: #17402c;
+  color: #fff6d8;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .35);
+}
+.mx-go:focus-visible { outline: 3px solid #fff6d8; outline-offset: 3px; }
+.mx-frame {
+  position: absolute;
+  z-index: 2;
+  inset: env(safe-area-inset-top, 0px) 0 0;
+  pointer-events: none;
+  border: clamp(30px, 4.4vmin, 46px) solid transparent;
+  border-image: url(../img/nativity-border.svg) 27 round;
+  background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01));
+}
+
+/* Tall screens (phones, iPad upright): the star shines above the words, and the caravan, inn and stable come close together below. */
+@media (max-aspect-ratio: 5/4) {
+  .mx-land { aspect-ratio: 903 / 376; }
+  .mx-land .stable { left: 66.3%; top: 62%; width: 36%; height: 62%; }
+  .mx-land .inn { left: 43.9%; top: 61%; width: 17%; height: 26%; }
+  .mx-mid { padding-bottom: 33vw; }
+  .mx-mid .nat-bigstar {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: clamp(104px, 24vh, 300px);
+    transform: none;
+    margin: 0 0 -4vh;
+  }
+}
+@media (max-width: 600px) and (max-aspect-ratio: 5/4) {
+  .mx-land { width: 118vw; }
+  .mx-mid { padding-bottom: 38vw; }
+}
+
+/* A phone turned sideways. */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .mx-mid { gap: 6px; padding: 24px 20px; }
+  .mx-words { width: min(60vw, 92vh); }
+  .mx-verse { font-size: 1rem; }
+  .mx-go { min-height: 46px; padding: 8px 28px; }
+}

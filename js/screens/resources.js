@@ -118,7 +118,7 @@ export function setRefDrawer(out) {
   }
 }
 
-// Is there room beside the text? (The page's own width decides, as in styles.css.)
+// Is there room beside the text? (The page's own width decides, as in styles/layout.css.)
 export function checkRefSide() {
   if ($("#view-read").hidden) return false;
   const side = getComputedStyle($("#view-read")).display === "grid";
