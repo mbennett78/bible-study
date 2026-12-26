@@ -34,8 +34,8 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   journals, one shared Bible key for the family, and a privacy split on shared tablets.
 - **Accessibility**: text up to 36px, larger buttons, high contrast, captions while reading
   aloud, reduced motion respected, everything reachable without gestures.
-- **Looks**: eight themes (Classic, Sage, Nativity, Easter, Thanksgiving, Christmas,
-  Animated, For kids) with Lively, Still or Text-only pictures.
+- **Looks**: sixteen themes in four groups (Animated, Classic, Portrait,
+  Seasonal) with Lively, Still or Text-only pictures.
 
 ## Run it locally
 
