@@ -14,6 +14,49 @@ const sources = {
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
   anet: "James B. Pritchard, ed., Ancient Near Eastern Texts Relating to the Old Testament, 3rd ed. (Princeton University Press, 1969).",
+  web_hyksos: { text: "Hyksos, Wikipedia", url: "https://en.wikipedia.org/wiki/Hyksos" },
+  bar_exo_1: { text: "Barnes' Notes on Exodus 1, Bible Hub", url: "https://biblehub.com/commentaries/barnes/exodus/1.htm" },
+  cam_exo_2: { text: "Cambridge Bible for Schools and Colleges on Exodus 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/2.htm" },
+  ben_exo_3: { text: "Benson Commentary on Exodus 3, Bible Hub", url: "https://biblehub.com/commentaries/benson/exodus/3.htm" },
+  cam_exo_3: { text: "Cambridge Bible for Schools and Colleges on Exodus 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/3.htm" },
+  cam_exo_4: { text: "Cambridge Bible for Schools and Colleges on Exodus 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/4.htm" },
+  cam_exo_5: { text: "Cambridge Bible for Schools and Colleges on Exodus 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/5.htm" },
+  web_absences: { text: "British Museum on Google Arts & Culture, Limestone ostrakon with a register of workmen's absences", url: "https://artsandculture.google.com/asset/limestone-ostrakon-with-a-register-of-workmen-s-absences/NQH9qIBqeBg6Pg" },
+  cam_exo_6: { text: "Cambridge Bible for Schools and Colleges on Exodus 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/6.htm" },
+  cam_exo_7: { text: "Cambridge Bible for Schools and Colleges on Exodus 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/7.htm" },
+  cam_exo_8: { text: "Cambridge Bible for Schools and Colleges on Exodus 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/8.htm" },
+  pul_exo_9: { text: "Pulpit Commentary on Exodus 9, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/exodus/9.htm" },
+  cam_exo_10: { text: "Cambridge Bible for Schools and Colleges on Exodus 10, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/10.htm" },
+  cam_exo_11: { text: "Cambridge Bible for Schools and Colleges on Exodus 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/11.htm" },
+  cam_exo_13: { text: "Cambridge Bible for Schools and Colleges on Exodus 13, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/13.htm" },
+  cam_exo_15: { text: "Cambridge Bible for Schools and Colleges on Exodus 15, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/15.htm" },
+  cam_exo_16: { text: "Cambridge Bible for Schools and Colleges on Exodus 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/16.htm" },
+  cam_exo_17: { text: "Cambridge Bible for Schools and Colleges on Exodus 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/17.htm" },
+  cam_exo_18: { text: "Cambridge Bible for Schools and Colleges on Exodus 18, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/18.htm" },
+  cam_exo_19: { text: "Cambridge Bible for Schools and Colleges on Exodus 19, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/19.htm" },
+  cam_exo_21: { text: "Cambridge Bible for Schools and Colleges on Exodus 21, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/21.htm" },
+  cam_exo_22: { text: "Cambridge Bible for Schools and Colleges on Exodus 22, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/22.htm" },
+  web_yavne: { text: "Yavne-Yam ostracon, Wikipedia", url: "https://en.wikipedia.org/wiki/Yavne-Yam_ostracon" },
+  cam_exo_23: { text: "Cambridge Bible for Schools and Colleges on Exodus 23, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/23.htm" },
+  ell_exo_23: { text: "Ellicott's Commentary on Exodus 23, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/exodus/23.htm" },
+  cam_exo_24: { text: "Cambridge Bible for Schools and Colleges on Exodus 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/24.htm" },
+  cam_exo_25: { text: "Cambridge Bible for Schools and Colleges on Exodus 25, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/25.htm" },
+  cam_exo_26: { text: "Cambridge Bible for Schools and Colleges on Exodus 26, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/26.htm" },
+  cam_exo_27: { text: "Cambridge Bible for Schools and Colleges on Exodus 27, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/27.htm" },
+  cam_exo_28: { text: "Cambridge Bible for Schools and Colleges on Exodus 28, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/28.htm" },
+  cam_exo_29: { text: "Cambridge Bible for Schools and Colleges on Exodus 29, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/29.htm" },
+  pul_exo_29: { text: "Pulpit Commentary on Exodus 29, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/exodus/29.htm" },
+  cam_exo_30: { text: "Cambridge Bible for Schools and Colleges on Exodus 30, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/30.htm" },
+  cam_exo_31: { text: "Cambridge Bible for Schools and Colleges on Exodus 31, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/31.htm" },
+  cam_exo_32: { text: "Cambridge Bible for Schools and Colleges on Exodus 32, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/32.htm" },
+  cam_exo_33: { text: "Cambridge Bible for Schools and Colleges on Exodus 33, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/33.htm" },
+  pul_exo_34: { text: "Pulpit Commentary on Exodus 34, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/exodus/34.htm" },
+  cam_exo_34: { text: "Cambridge Bible for Schools and Colleges on Exodus 34, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/34.htm" },
+  jfb_exo_31: { text: "Jamieson, Fausset and Brown Commentary on Exodus 31, Bible Hub", url: "https://biblehub.com/commentaries/jfb/exodus/31.htm" },
+  cam_exo_35: { text: "Cambridge Bible for Schools and Colleges on Exodus 35, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/35.htm" },
+  cam_exo_36: { text: "Cambridge Bible for Schools and Colleges on Exodus 36, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/36.htm" },
+  bar_exo_38: { text: "Barnes' Notes on Exodus 38, Bible Hub", url: "https://biblehub.com/commentaries/barnes/exodus/38.htm" },
+  cam_exo_40: { text: "Cambridge Bible for Schools and Colleges on Exodus 40, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/40.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
@@ -25,7 +68,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["1:11", "Pithom and Raamses", "Store cities in the eastern Nile Delta, built with forced labor."],
       ["1:17", "The midwives feared God", "Shiphrah and Puah are named, while the mighty Pharaoh is not. God blesses them with families of their own (1:21)."],
     ],
-    bg: [["Bricks and forced labor", "Egyptian tomb paintings, such as the tomb of Rekhmire (about 1450 BC), show foreign workers making bricks under taskmasters. The city of Pi-Ramesses in the Delta matches the name Raamses.", "strong", ["hoffmeier", "kitchen"]]],
+    bg: [
+      ["Bricks and forced labor", "Egyptian tomb paintings, such as the tomb of Rekhmire (about 1450 BC), show foreign workers making bricks under taskmasters. The city of Pi-Ramesses in the Delta matches the name Raamses.", "strong", ["hoffmeier", "kitchen"]],
+      ["A king who didn't know Joseph", "Foreign rulers called the Hyksos, who came from the lands around Canaan, had once controlled northern Egypt. When Egyptian kings drove them out, about 1550 BC, foreigners in the Delta were looked on with fear. Many think this is the background to a new king who worried that Israel might join Egypt's enemies (1:10). The Bible doesn't name him.", "good", ["web_hyksos", "bar_exo_1"]],
+    ],
     why: "When did the exodus happen? The Bible gives clues that point to different centuries, and scholars weigh them differently.",
     views: [
       ["About 1446 BC", "1 Kings 6:1 says Solomon began the temple 480 years after the exodus, which points to about 1446 BC. Judges 11:26 gives a long time in the land as well.", ["stuart"]],
@@ -42,7 +88,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["2:11-12", "He struck down the Egyptian", "Moses acts on his own strength and has to run. God will later send him in His strength."],
       ["2:24-25", "God heard... God remembered... God saw... God took notice", "Four verbs show God is about to act on His covenant with Abraham, Isaac and Jacob."],
     ],
-    bg: [["A basket on the river", "Moses' mother made a basket of papyrus reeds and sealed it with tar and pitch (2:3). A Mesopotamian legend tells of King Sargon of Akkad being set adrift in a reed basket as a baby too, so the custom of saving a child this way was known. In Moses' case, God was at work through a mother's courage and a princess's pity.", "strong", ["hoffmeier", "kitchen"]]],
+    bg: [
+      ["A basket on the river", "Moses' mother made a basket of papyrus reeds and sealed it with tar and pitch (2:3). A Mesopotamian legend tells of King Sargon of Akkad being set adrift in a reed basket as a baby too, so the custom of saving a child this way was known. In Moses' case, God was at work through a mother's courage and a princess's pity.", "strong", ["hoffmeier", "kitchen"]],
+      ["Moses in Midian", "Midian was a land of shepherds, east of the Gulf of Aqaba and perhaps in Sinai. The Midianites came from Abraham too, through Keturah (Genesis 25:2). Moses had grown up at a palace and now watered sheep. Forty years with flocks in the desert taught him the land that he would later lead Israel through (Acts 7:30).", "good", ["cam_exo_2"]],
+    ],
     w: [["תֵּבָה", "tevah", "H8392", "basket, ark", "The same word is used for Noah's ark and found only in these two stories. In both, God saves through a sealed vessel on the water.", ["halot", "stuart"]]],
     refs: [["HEB.11", "Hebrews 11:24-27", "By faith Moses refused to be called the son of Pharaoh's daughter"], ["ACT.7", "Acts 7:20-29", "Stephen tells Moses' early life"]],
   },
@@ -54,6 +103,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["3:11-12", "Who am I?", "Moses' question about himself gets an answer about God: \"Certainly I will be with you.\""],
       ["3:14", "I AM WHO I AM", "God names Himself as the One who simply is, unchanging and needing no one. Jesus says, \"Before Abraham was born, I am\" (John 8:58)."],
       ["3:21-22", "Not empty-handed", "Israel will leave with the Egyptians' silver and gold, as God told Abraham (Genesis 15:14)."],
+    ],
+    bg: [
+      ["Take off your sandals", "Servants came before a master barefoot, and people took off their shoes in a holy place, as many still do. The name God gives, \"I AM WHO I AM\" (3:14), is linked with the Hebrew verb \"to be.\" In Egypt, gods had many names and images. Israel's God gives a name that no image could picture.", "strong", ["ben_exo_3", "cam_exo_3"]],
     ],
     w: [["יהוה", "YHWH (often written Yahweh; \"the LORD\" in most Bibles)", "H3068", "the LORD, God's personal name", "Connected to the verb \"to be\" in 3:14. Out of reverence Jews read it aloud as Adonai, \"Lord,\" which is why many Bibles print LORD in small capitals.", ["halot", "durham"]]],
     why: "What does God's name \"I AM WHO I AM\" mean exactly? The Hebrew verb can be read as present or future.",
@@ -78,7 +130,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["God's sovereign purpose", "Others stress that God announced the hardening beforehand to show His power (Romans 9:17-18), while Pharaoh remained fully responsible.", ["durham"]],
     ],
     common: "All agree that Pharaoh was responsible for his actions and that God used even his stubbornness to show His glory and save His people.",
-    bg: [["A staff and a snake", "Moses' shepherd's staff becomes a snake and then a staff again (4:2-4). Pharaoh wore the cobra on his crown as a sign of royal power. In Moses' hand, the snake is under God's control.", "good", ["hoffmeier", "stuart"]]],
+    bg: [
+      ["A staff and a snake", "Moses' shepherd's staff becomes a snake and then a staff again (4:2-4). Pharaoh wore the cobra on his crown as a sign of royal power. In Moses' hand, the snake is under God's control.", "good", ["hoffmeier", "stuart"]],
+      ["God's rescue plan has a spokesman", "Moses says that he is slow of speech (4:10), so his brother Aaron will speak for him. A king's messenger in the ancient world spoke his master's exact words and carried a staff as a sign of authority. Moses goes to Pharaoh the same way, with God's words and God's staff. Israel is called God's firstborn son (4:22).", "good", ["cam_exo_4"]],
+    ],
     w: [["מַטֶּה", "matteh", "H4294", "staff, rod", "An ordinary shepherd's stick that becomes \"the staff of God\" (4:20), used to bring the plagues and part the sea.", ["halot", "durham"]]],
     refs: [["ROM.9", "Romans 9:17-18", "For this very purpose I raised you up"], ["EXO.8", "Exodus 8:15", "Pharaoh hardened his heart"], ["HOS.11", "Hosea 11:1", "Out of Egypt I called My son"]],
   },
@@ -89,7 +144,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["5:7", "Straw for bricks", "Straw helped mud bricks hold together. Gathering their own straw made the quota nearly impossible."],
       ["5:22-23", "Why have You brought harm?", "Things get worse before they get better. Moses brings his honest complaint to God."],
     ],
-    bg: [["Brick quotas", "An Egyptian leather scroll from the reign of Ramesses II records brick quotas for work teams, and letters complain of missing straw.", "strong", ["kitchen", "hoffmeier"]]],
+    bg: [
+      ["Brick quotas", "An Egyptian leather scroll from the reign of Ramesses II records brick quotas for work teams, and letters complain of missing straw.", "strong", ["kitchen", "hoffmeier"]],
+      ["Time off to worship", "Moses first asks for three days in the wilderness to hold a feast (5:1-3). A work record from Egypt, written about 1250 BC, lists why each man was away: sickness, a death in the family, even \"his festival.\" So it wasn't a strange request. Pharaoh was treated as a god himself. His question, \"Who is the LORD?\" (5:2), is the one the plagues will answer.", "strong", ["cam_exo_5", "web_absences"]],
+    ],
     refs: [["EXO.6", "Exodus 6:1", "Now you shall see what I will do"], ["PSA.13", "Psalm 13:1-2", "How long, O LORD?"]],
   },
   6: {
@@ -99,7 +157,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["6:6-7", "I will redeem you", "Redeem means to buy back or rescue a relative. God acts as Israel's kinsman."],
       ["6:9", "Despondency and cruel bondage", "Crushed spirits cannot always hear good news at first. God keeps working."],
     ],
-    bg: [["\"By My name, the LORD\"", "God tells Moses that the patriarchs knew Him as God Almighty, \"but by My name, LORD, I did not make Myself known to them\" (6:3). Yet Genesis uses the name often. Many explain that the patriarchs knew the name but had not yet seen all it meant, which God would now show by rescuing Israel.", "good", ["stuart", "durham"]]],
+    bg: [
+      ["\"By My name, the LORD\"", "God tells Moses that the patriarchs knew Him as God Almighty, \"but by My name, LORD, I did not make Myself known to them\" (6:3). Yet Genesis uses the name often. Many explain that the patriarchs knew the name but had not yet seen all it meant, which God would now show by rescuing Israel.", "good", ["stuart", "durham"]],
+      ["Moses and Aaron's family", "The family list in this chapter stops the story to tell us who Moses and Aaron are: men from the tribe of Levi. Israel's priests would all come from Aaron. Family lists did the work that papers do today. They showed who had the right to speak and serve.", "strong", ["cam_exo_6"]],
+    ],
     w: [["יְהוָה", "YHWH", "H3068", "the LORD", "God's personal name, linked to \"I AM WHO I AM\" (3:14). Most English Bibles print it as LORD in capital letters, following the Jewish custom of not pronouncing it aloud.", ["halot", "cole"]]],
     refs: [["JER.31", "Jeremiah 31:33", "I will be their God and they shall be My people"], ["2CO.6", "2 Corinthians 6:16", "I will be their God"]],
   },
@@ -110,7 +171,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["7:12", "Aaron's staff swallowed up their staffs", "The serpent was a symbol of Pharaoh's own power on his crown."],
       ["7:20", "The Nile turned to blood", "The river that was Egypt's life, and where Israel's babies were drowned, becomes death."],
     ],
-    bg: [["The plagues and Egypt's gods", "Egypt worshiped the Nile's flooding (Hapi), frogs (Heqet), cattle (Apis, Hathor) and the sun (Ra). Exodus 12:12 says God executed judgment \"against all the gods of Egypt.\"", "good", ["hoffmeier", "stuart"]]],
+    bg: [
+      ["The plagues and Egypt's gods", "Egypt worshiped the Nile's flooding (Hapi), frogs (Heqet), cattle (Apis, Hathor) and the sun (Ra). Exodus 12:12 says God executed judgment \"against all the gods of Egypt.\"", "good", ["hoffmeier", "stuart"]],
+      ["The river everyone needed", "Nearly all of Egypt's people lived along the Nile. They drank from it, fished in it, traveled on it and watered their fields with it. When it turned to blood and the fish died (7:20-21), every home was touched. The magicians could copy the sign, but they couldn't undo it.", "strong", ["cam_exo_7"]],
+    ],
     refs: [["EXO.12", "Exodus 12:12", "Against all the gods of Egypt"], ["REV.16", "Revelation 16:4", "The rivers became blood"], ["2TI.3", "2 Timothy 3:8", "Jannes and Jambres opposed Moses"]],
   },
   8: {
@@ -120,7 +184,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["8:19", "The finger of God", "The magicians admit defeat. Jesus later says He casts out demons \"by the finger of God\" (Luke 11:20)."],
       ["8:22-23", "A distinction", "God separates His people from Egypt in the plagues."],
     ],
-    bg: [["Judgment on Egypt's gods", "God said the plagues would judge \"all the gods of Egypt\" (12:12). Egyptians honored the Nile as life-giving, and a frog-headed goddess, Heqet, was linked with birth. Frogs swarming every house became a curse, not a blessing.", "good", ["hoffmeier", "stuart"]]],
+    bg: [
+      ["Judgment on Egypt's gods", "God said the plagues would judge \"all the gods of Egypt\" (12:12). Egyptians honored the Nile as life-giving, and a frog-headed goddess, Heqet, was linked with birth. Frogs swarming every house became a curse, not a blessing.", "good", ["hoffmeier", "stuart"]],
+      ["\"This is the finger of God\"", "Egypt's magicians were learned priests who read old books of spells. They copied the first two plagues but failed at the third, and told Pharaoh, \"This is the finger of God\" (8:19). From the fourth plague on, Goshen, where Israel lived, was left alone (8:22). No one could call it chance.", "scripture", ["cam_exo_8"]],
+    ],
     refs: [["LUK.11", "Luke 11:20", "By the finger of God"], ["PSA.105", "Psalm 105:30-31", "Their land swarmed with frogs"]],
   },
   9: {
@@ -130,7 +197,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["9:20", "The one who feared the word of the LORD", "Some Egyptians believe God's warning and are protected."],
       ["9:27", "I have sinned", "Words of confession without real change."],
     ],
-    bg: [["Livestock and hail", "Egyptians held some animals sacred, such as the Apis bull. The plague on livestock struck Egypt's herds but not Israel's (9:6). Heavy hail is rare in Egypt, so a hailstorm \"such as had not been in all the land of Egypt\" (9:24) would be terrifying.", "good", ["hoffmeier", "kitchen"]]],
+    bg: [
+      ["Livestock and hail", "Egyptians held some animals sacred, such as the Apis bull. The plague on livestock struck Egypt's herds but not Israel's (9:6). Heavy hail is rare in Egypt, so a hailstorm \"such as had not been in all the land of Egypt\" (9:24) would be terrifying.", "good", ["hoffmeier", "kitchen"]],
+      ["When did this happen?", "The hail ruined the flax and the barley but not the wheat, which comes up later (9:31-32). In Egypt that points to about January or February. It's a small detail from someone who knew the farming year there. The plagues seem to have stretched over several months, ending in spring at Passover.", "good", ["pul_exo_9"]],
+    ],
     w: [["כָּבֵד", "kaved", "H3513", "to be heavy, hardened", "Pharaoh's heart was \"heavy.\" Egyptians pictured a person's heart being weighed after death; a heavy heart was a guilty one. Exodus says Pharaoh hardened his heart, and God hardened it too.", ["halot", "hoffmeier"]]],
     refs: [["ROM.9", "Romans 9:17", "For this very purpose I raised you up"], ["REV.16", "Revelation 16:21", "Huge hailstones from heaven"]],
   },
@@ -141,7 +211,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["10:22-23", "Darkness that can be felt", "A blow against Ra, Egypt's sun god. \"All the sons of Israel had light in their dwellings.\""],
       ["10:26", "Not a hoof", "Pharaoh offered to let the people go if they left their animals. Moses refuses: not a hoof will be left behind. He will not accept half-obedience."],
     ],
-    bg: [["Darkness over the sun god's land", "Egypt's chief god was Ra, the sun, and Pharaoh was called the son of Ra. Three days of darkness so thick it could be felt (10:21-23) showed that the sun was under the LORD's command, while Israel had light in their homes.", "good", ["hoffmeier", "stuart"]]],
+    bg: [
+      ["Darkness over the sun god's land", "Egypt's chief god was Ra, the sun, and Pharaoh was called the son of Ra. Three days of darkness so thick it could be felt (10:21-23) showed that the sun was under the LORD's command, while Israel had light in their homes.", "good", ["hoffmeier", "stuart"]],
+      ["What locusts can do", "A great swarm of locusts can darken the sky and eat every green thing in its path. Travelers in Egypt in the 1700s and 1800s watched swarms blow in from the desert. The hail had already ruined the barley (9:31), so losing the wheat too meant a hungry year for everyone.", "strong", ["cam_exo_10"]],
+    ],
     refs: [["JOL.2", "Joel 2:1-11", "A day of darkness and locusts"], ["REV.9", "Revelation 9:3", "Locusts came upon the earth"]],
   },
   11: {
@@ -151,7 +224,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["11:5", "All the firstborn", "Pharaoh ordered Israel's sons drowned (1:22); God had warned that Pharaoh's firstborn would pay (4:23)."],
       ["11:7", "Not even a dog will bark", "So quiet will Israel's camp be that the difference between the two peoples will be plain."],
     ],
-    bg: [["A great cry", "Israel had cried out under slavery (3:7). Now \"there shall be a great cry in all the land of Egypt\" (11:6). The last plague would reach from Pharaoh's own firstborn, the heir to the throne, to the slave at the mill.", "good", ["stuart", "durham"]]],
+    bg: [
+      ["A great cry", "Israel had cried out under slavery (3:7). Now \"there shall be a great cry in all the land of Egypt\" (11:6). The last plague would reach from Pharaoh's own firstborn, the heir to the throne, to the slave at the mill.", "good", ["stuart", "durham"]],
+      ["Pharaoh's son", "The kings of Egypt were thought to be gods, and the oldest son would take his father's place on the throne. The last plague struck at that line. Years before, another Pharaoh had ordered Israel's baby boys thrown into the river (1:22). God had warned about this from the beginning (4:22-23).", "good", ["cam_exo_11"]],
+    ],
     refs: [["EXO.4", "Exodus 4:22-23", "Israel is My firstborn"], ["PSA.105", "Psalm 105:36-37", "He struck down all the firstborn"]],
   },
   12: {
@@ -191,7 +267,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["\"What the LORD did for me\" (13:8)", "Jewish families still tell this story every spring at the Passover meal, called the Seder. Verse 8 tells parents what to say to their children. The book read at the meal teaches that each person should see themselves as though they had come out of Egypt too.", ["web_haggadah"], true],
     ],
     common: "Both views hold that God parted real waters and Israel crossed on dry ground. The question is where, not whether.",
-    bg: [["Not the way of the Philistines", "God did not lead Israel along the coast road, the shortest route, \"lest the people change their minds when they see war\" (13:17). Egyptian records describe that road, the \"Ways of Horus,\" lined with Egyptian forts. Remains of forts along it have been excavated in northern Sinai.", "strong", ["hoffmeier", "kitchen"]]],
+    bg: [
+      ["Not the way of the Philistines", "God did not lead Israel along the coast road, the shortest route, \"lest the people change their minds when they see war\" (13:17). Egyptian records describe that road, the \"Ways of Horus,\" lined with Egyptian forts. Remains of forts along it have been excavated in northern Sinai.", "strong", ["hoffmeier", "kitchen"]],
+      ["Joseph's promise", "Moses carried Joseph's bones out of Egypt (13:19). Joseph had asked for that centuries earlier, sure that God would bring his people home (Genesis 50:25). He was finally buried at Shechem (Joshua 24:32). Many Jewish people still wear small leather boxes with verses from this chapter when they pray (13:9, 16).", "strong", ["cam_exo_13"]],
+    ],
     refs: [["LUK.2", "Luke 2:22-23", "Every firstborn male shall be called holy"], ["1CO.10", "1 Corinthians 10:1-2", "Under the cloud and through the sea"], ["NEH.9", "Nehemiah 9:12", "A pillar of cloud by day"]],
   },
   15: {
@@ -202,7 +281,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["15:24", "The people grumbled", "Three days after the greatest miracle, Israel complains. The pattern repeats throughout the wilderness."],
       ["15:26", "Jehovah-Rapha", "At Marah God turned bitter water sweet and gave His name Jehovah-Rapha: I am the LORD who heals you."],
     ],
-    bg: [["The Song of the Sea", "Moses' song after the Red Sea crossing (15:1-18) is among the oldest poetry in the Bible, with old word forms that scholars recognize. Miriam led the women with tambourines and dancing (15:20-21). Revelation 15:3 pictures the saints singing \"the song of Moses.\"", "strong", ["stuart", "kitchen"]]],
+    bg: [
+      ["The Song of the Sea", "Moses' song after the Red Sea crossing (15:1-18) is among the oldest poetry in the Bible, with old word forms that scholars recognize. Miriam led the women with tambourines and dancing (15:20-21). Revelation 15:3 pictures the saints singing \"the song of Moses.\"", "strong", ["stuart", "kitchen"]],
+      ["Bitter water", "After the sea came three days without water. Marah means \"bitter,\" and wells in that dry land are often too salty to drink. Then they reached Elim, with twelve springs and seventy palms, perhaps the green valley called Wadi Gharandel. Their joy turned to complaining in three days, and God still gave them water.", "good", ["cam_exo_15"]],
+    ],
     w: [["זִמְרָה", "zimrah", "H2176", "song", "\"The LORD is my strength and song, and He has become my salvation\" (15:2). The same line is sung again in Psalm 118:14 and Isaiah 12:2.", ["halot", "durham"]]],
     refs: [["REV.15", "Revelation 15:3", "The song of Moses and of the Lamb"], ["PSA.118", "Psalm 118:14", "The LORD is my strength and song"], ["ISA.12", "Isaiah 12:2", "He has become my salvation"]],
   },
@@ -214,7 +296,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["16:18", "No lack", "Paul uses this for generous sharing in 2 Corinthians 8:15."],
       ["16:23", "A holy Sabbath", "The first time the Sabbath is commanded, before Sinai."],
     ],
-    bg: [["Manna", "When the Israelites first saw the flakes on the ground, they asked, \"Man hu?\", \"What is it?\" (16:15). An omer, the amount gathered per person each day, was about two quarts. A jar of manna was kept before the testimony for later generations (16:33-34; Hebrews 9:4).", "good", ["stuart", "durham"]]],
+    bg: [
+      ["Manna", "When the Israelites first saw the flakes on the ground, they asked, \"Man hu?\", \"What is it?\" (16:15). An omer, the amount gathered per person each day, was about two quarts. A jar of manna was kept before the testimony for later generations (16:33-34; Hebrews 9:4).", "good", ["stuart", "durham"]],
+      ["Quail on the move", "Quail fly over Sinai in large flocks each spring and fall, and land so tired that people can pick them up by hand. The manna was something different: it came every day but the Sabbath, for forty years, and stopped when they reached Canaan (Joshua 5:12). They learned to trust God for one day at a time.", "good", ["cam_exo_16"]],
+    ],
     w: [["מָן", "man", "H4478", "manna", "From the question \"What is it?\" Jesus called Himself the true bread from heaven, greater than the manna (John 6:31-35).", ["halot", "cole"]]],
     refs: [["JHN.6", "John 6:31-35", "I am the bread of life"], ["DEU.8", "Deuteronomy 8:3", "Man does not live by bread alone"], ["MAT.6", "Matthew 6:11", "Give us this day our daily bread"]],
   },
@@ -226,7 +311,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["17:11-12", "When Moses held his hand up", "Victory depended on God, not on Israel's swords, and Moses needed friends to hold him up."],
       ["17:15", "Jehovah-Nissi", "After defeating Amalek while Moses' hands were held up, Moses built an altar and called it Jehovah-Nissi: the LORD is my banner."],
     ],
-    bg: [["Amalek at Rephidim", "The Amalekites were desert raiders who attacked Israel's stragglers from behind (Deuteronomy 25:17-18). As long as Moses held up his hands, Israel prevailed, so Aaron and Hur held them up until sunset (17:11-12).", "good", ["stuart", "cole"]]],
+    bg: [
+      ["Amalek at Rephidim", "The Amalekites were desert raiders who attacked Israel's stragglers from behind (Deuteronomy 25:17-18). As long as Moses held up his hands, Israel prevailed, so Aaron and Hur held them up until sunset (17:11-12).", "good", ["stuart", "cole"]],
+      ["Water in the desert", "A person walking in that heat needs a great deal of water each day, and so do sheep and goats. No water at Rephidim (17:1) meant real danger, not a small complaint. The place got two sad names: Massah, \"testing,\" and Meribah, \"quarreling.\" Later writers used them as a warning (Psalm 95:8).", "strong", ["cam_exo_17"]],
+    ],
     w: [["נֵס", "nes", "H5251", "banner, standard", "A pole raised as a rallying point for an army. Moses named his altar \"The LORD is My Banner\" (17:15).", ["halot", "durham"]]],
     refs: [["1CO.10", "1 Corinthians 10:4", "The rock was Christ"], ["PSA.95", "Psalm 95:8-9", "Do not harden your hearts as at Meribah"], ["DEU.25", "Deuteronomy 25:17-19", "Remember what Amalek did"]],
   },
@@ -237,7 +325,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["18:18", "You will surely wear out", "Even Moses needs help. Leadership is meant to be shared."],
       ["18:21", "Able men who fear God", "Character first: men of truth who hate dishonest gain."],
     ],
-    bg: [["Jethro's advice", "Jethro, Moses' father-in-law and a priest of Midian, saw Moses judging the people from morning to evening and said, \"The thing you are doing is not good\" (18:17). He advised choosing able, honest men to judge the smaller cases, a pattern of shared leadership (compare Acts 6:1-6).", "good", ["stuart", "cole"]]],
+    bg: [
+      ["Jethro's advice", "Jethro, Moses' father-in-law and a priest of Midian, saw Moses judging the people from morning to evening and said, \"The thing you are doing is not good\" (18:17). He advised choosing able, honest men to judge the smaller cases, a pattern of shared leadership (compare Acts 6:1-6).", "good", ["stuart", "cole"]],
+      ["A visit from a father-in-law", "Jethro brought Moses' wife and two sons to the camp (18:5). The boys' names tell his story: Gershom, \"a stranger there,\" and Eliezer, \"my God is help.\" The shared meal \"before God\" (18:12) was a sign of fellowship with God and with each other. Moses was wise enough to take advice from someone outside Israel.", "strong", ["cam_exo_18"]],
+    ],
     refs: [["ACT.6", "Acts 6:1-6", "Seven men chosen to serve"], ["DEU.1", "Deuteronomy 1:9-18", "Moses recalls appointing judges"]],
   },
   19: {
@@ -254,7 +345,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["Elsewhere in Sinai or in Arabia", "Others suggest a northern Sinai site, or a mountain in north-west Arabia, since Paul places Sinai \"in Arabia\" (Galatians 4:25) and Moses met God near Midian.", ["stuart"]],
     ],
     common: "All agree that God met Israel at a real mountain, gave His covenant there, and that the place matters less than the meeting.",
-    bg: [["Where is Mount Sinai?", "The traditional site is Jebel Musa in the south of the Sinai Peninsula, where St. Catherine's Monastery has stood since the 500s. Scholars have suggested other mountains, in northern Sinai or in Arabia, and no one can be sure. What matters is what God spoke there.", "good", ["hoffmeier", "kitchen"]]],
+    bg: [
+      ["Where is Mount Sinai?", "The traditional site is Jebel Musa in the south of the Sinai Peninsula, where St. Catherine's Monastery has stood since the 500s. Scholars have suggested other mountains, in northern Sinai or in Arabia, and no one can be sure. What matters is what God spoke there.", "good", ["hoffmeier", "kitchen"]],
+      ["Getting ready to meet a king", "Israel reached Sinai in the third month and stayed almost a year (Numbers 10:11). They washed their clothes and kept back from the mountain, as people prepared to come before a great king. God calls them \"My own possession\" (19:5), a word used for a king's private treasure. They're a kingdom of priests, meant to help others know God.", "strong", ["cam_exo_19"]],
+    ],
     w: [["סְגֻלָּה", "segullah", "H5459", "treasured possession", "A king's personal treasure. \"You shall be My own possession among all the peoples\" (19:5). Peter applies it to the church (1 Peter 2:9).", ["halot", "stuart"]]],
     refs: [["1PE.2", "1 Peter 2:9", "A royal priesthood, a holy nation"], ["HEB.12", "Hebrews 12:18-24", "You have not come to a mountain that can be touched"], ["DEU.32", "Deuteronomy 32:11", "Like an eagle that stirs up its nest"]],
   },
@@ -276,7 +370,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["21:5-6", "I love my master", "A servant could choose to stay for life, marked by an awl through the ear at the doorpost."],
       ["21:23-25", "Eye for eye", "A rule for judges, limiting punishment to fit the harm, not a license for personal revenge (Matthew 5:38-39)."],
     ],
-    bg: [["Other ancient law codes", "Babylon's Code of Hammurabi (about 1750 BC) has similar case laws, but it punished by class: harming a nobleman cost more than harming a commoner. Israel's laws protect slaves and treat human life as beyond price.", "strong", ["anet", "stuart"]]],
+    bg: [
+      ["Other ancient law codes", "Babylon's Code of Hammurabi (about 1750 BC) has similar case laws, but it punished by class: harming a nobleman cost more than harming a commoner. Israel's laws protect slaves and treat human life as beyond price.", "strong", ["anet", "stuart"]],
+      ["Servants for debt", "In that world, a person who couldn't pay what was owed might sell himself or a child to work it off. Israel's law set a limit: a Hebrew servant went free after six years (21:2). \"Eye for eye\" (21:24) was also a limit. It meant that punishment should fit the harm and never go past it.", "strong", ["cam_exo_21"]],
+    ],
     refs: [["MAT.5", "Matthew 5:38-42", "You have heard, an eye for an eye"], ["DEU.15", "Deuteronomy 15:12-18", "Releasing a Hebrew servant"]],
   },
   22: {
@@ -287,7 +384,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["22:22-24", "The widow and the orphan", "Do not mistreat any widow or orphan. If they cry out to God, He Himself will hear them and act."],
       ["22:26-27", "Before the sun sets", "A poor man's cloak was his blanket. \"I am gracious.\""],
     ],
-    bg: [["Laws like other ancient laws", "Several of Israel's laws on oxen, theft and damages look like laws in the Code of Hammurabi, written in Babylon about 1750 BC. But Israel's laws stand out for their care for the stranger, the widow and the orphan, \"for you were strangers in the land of Egypt\" (22:21-22).", "strong", ["stuart", "anet"]]],
+    bg: [
+      ["Laws like other ancient laws", "Several of Israel's laws on oxen, theft and damages look like laws in the Code of Hammurabi, written in Babylon about 1750 BC. But Israel's laws stand out for their care for the stranger, the widow and the orphan, \"for you were strangers in the land of Egypt\" (22:21-22).", "strong", ["stuart", "anet"]],
+      ["A poor man's coat", "A person's cloak was also his blanket. If a poor man gave it as a promise to repay a loan, the lender had to give it back by sunset (22:26-27). Around 630 BC a farm worker in Judah wrote a complaint on a piece of pottery that someone had taken his cloak and not returned it.", "strong", ["cam_exo_22", "web_yavne"]],
+    ],
     refs: [["LUK.19", "Luke 19:8", "I will give back four times as much"], ["JAS.1", "James 1:27", "Visit orphans and widows"]],
   },
   23: {
@@ -298,7 +398,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["23:14-17", "Three feasts", "Passover with Unleavened Bread, the Feast of Harvest (later Pentecost), and Ingathering (Booths)."],
       ["23:20", "I am going to send an angel before you", "God's presence will lead them, and they must obey Him."],
     ],
-    bg: [["Three feasts a year", "Every man was to come before the LORD three times a year: the Feast of Unleavened Bread, the Feast of Harvest (later called Weeks or Pentecost) and the Feast of Ingathering (Booths) (23:14-17). The command \"do not boil a young goat in its mother's milk\" (23:19) is not fully understood; it may have been aimed at a pagan custom.", "good", ["stuart", "durham"]]],
+    bg: [
+      ["Three feasts a year", "Every man was to come before the LORD three times a year: the Feast of Unleavened Bread, the Feast of Harvest (later called Weeks or Pentecost) and the Feast of Ingathering (Booths) (23:14-17). The command \"do not boil a young goat in its mother's milk\" (23:19) is not fully understood; it may have been aimed at a pagan custom.", "good", ["stuart", "durham"]],
+      ["Rest for land, animals and workers", "Every seventh year the fields were to lie unplanted so the poor could eat what grew by itself (23:10-11). The weekly day of rest covered oxen, donkeys, servants and foreigners too (23:12). The people with the least power, and even the animals, were given time to rest.", "strong", ["cam_exo_23", "ell_exo_23"]],
+    ],
     refs: [["MAT.5", "Matthew 5:44", "Love your enemies"], ["LEV.23", "Leviticus 23", "The feasts of the LORD"]],
   },
   24: {
@@ -309,7 +412,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["24:10-11", "They saw God, and they ate and drank", "Under His feet was something like sapphire, clear as the sky. A covenant meal in God's presence."],
       ["24:18", "Forty days and forty nights", "Moses went up into the cloud on the mountain and stayed forty days and forty nights, receiving God's instructions."],
     ],
-    bg: [["The blood of the covenant", "Moses sprinkled the people with blood and said, \"Behold the blood of the covenant\" (24:8). Then the elders ate and drank in God's presence (24:11). At the Last Supper Jesus said, \"This is My blood of the covenant\" (Matthew 26:28).", "strong", ["stuart", "durham"]]],
+    bg: [
+      ["The blood of the covenant", "Moses sprinkled the people with blood and said, \"Behold the blood of the covenant\" (24:8). Then the elders ate and drank in God's presence (24:11). At the Last Supper Jesus said, \"This is My blood of the covenant\" (Matthew 26:28).", "strong", ["stuart", "durham"]],
+      ["A meal to seal the promise", "A covenant in the ancient world was often confirmed with a sacrifice, a reading of the terms, and a meal shared by both sides. All three are here. Moses reads \"the book of the covenant\" aloud, the people answer that they will obey, and seventy elders eat on the mountain in God's presence (24:7-11).", "strong", ["cam_exo_24"]],
+    ],
     w: [["בְּרִית", "berit", "H1285", "covenant", "A binding agreement that creates a relationship, sealed with an oath or sacrifice. At Sinai God bound Himself to Israel and Israel to Him.", ["halot", "cole"]]],
     refs: [["MRK.14", "Mark 14:24", "My blood of the covenant"], ["HEB.9", "Hebrews 9:18-22", "Not even the first covenant was made without blood"]],
   },
@@ -321,7 +427,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["25:17-22", "The mercy seat", "The gold lid of the ark, where blood was sprinkled on the Day of Atonement. Romans 3:25 uses the Greek word for it of Christ."],
       ["25:31", "The lampstand", "A golden tree-like lamp with seven branches, giving light in the holy place."],
     ],
-    bg: [["The ark of the covenant", "The ark was a box of acacia wood covered with gold, about 45 inches long and 27 inches wide and high. Its gold lid, with two cherubim, was called the mercy seat, where God would meet with Moses (25:22).", "good", ["stuart", "kitchen"]]],
+    bg: [
+      ["The ark of the covenant", "The ark was a box of acacia wood covered with gold, about 45 inches long and 27 inches wide and high. Its gold lid, with two cherubim, was called the mercy seat, where God would meet with Moses (25:22).", "good", ["stuart", "kitchen"]],
+      ["Where the gold came from", "People who had been slaves gave gold, silver, bronze, fine linen and dyed yarn. Much of it was what the Egyptians had handed them as they left (12:35-36). Blue and purple dye came from sea snails and was very costly. Acacia is one of the few trees in Sinai with wood hard enough for furniture.", "good", ["cam_exo_25"]],
+    ],
     w: [["כַּפֹּרֶת", "kapporet", "H3727", "mercy seat, atonement cover", "From the word for atonement. On the Day of Atonement blood was sprinkled on it (Leviticus 16:14). Romans 3:25 uses the Greek word for it of Christ.", ["halot", "durham"]]],
     refs: [["JHN.1", "John 1:14", "The Word dwelt among us"], ["HEB.8", "Hebrews 8:5", "A copy and shadow of the heavenly things"], ["HEB.9", "Hebrews 9:1-5", "The tabernacle and its furniture"]],
   },
@@ -332,7 +441,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["26:30", "According to its plan", "The tabernacle was to be set up exactly as God had shown Moses on the mountain. Every detail followed His pattern (Hebrews 8:5)."],
       ["26:33", "The veil", "Only the high priest went behind it, once a year. When Jesus died, the temple veil was torn from top to bottom (Matthew 27:51)."],
     ],
-    bg: [["A tent for God", "The tabernacle was a portable shrine of wooden frames and woven curtains. Egyptian records show that portable, framed tents were known, such as the war tent of Pharaoh Ramesses II in his battle camp. God chose to live in a tent among a traveling people.", "good", ["kitchen", "hoffmeier"]]],
+    bg: [
+      ["A tent for God", "The tabernacle was a portable shrine of wooden frames and woven curtains. Egyptian records show that portable, framed tents were known, such as the war tent of Pharaoh Ramesses II in his battle camp. God chose to live in a tent among a traveling people.", "good", ["kitchen", "hoffmeier"]],
+      ["Layers of a tent", "From the inside, the ceiling was blue, purple and scarlet cloth with cherubim woven in. Over it went goat hair, the material that desert families still use for tents, and then tough skins to keep off the weather. From outside it looked plain. The beauty was inside, near God.", "strong", ["cam_exo_26"]],
+    ],
     w: [["מִשְׁכָּן", "mishkan", "H4908", "dwelling, tabernacle", "From \"to dwell.\" John 1:14 says the Word \"dwelt\" among us, literally \"pitched His tent.\"", ["halot", "stuart"]]],
     refs: [["MAT.27", "Matthew 27:51", "The veil of the temple was torn"], ["HEB.10", "Hebrews 10:19-20", "A new and living way through the veil, His flesh"]],
   },
@@ -343,7 +455,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["27:16", "The gate", "The courtyard had only one gate, on the east side, with a curtain of blue, purple and scarlet. There was one way in to God's presence."],
       ["27:20-21", "A lamp to burn continually", "The light was tended from evening to morning, a sign of God's ongoing presence."],
     ],
-    bg: [["The courtyard and the altar", "The tabernacle courtyard was about 150 feet by 75 feet (100 by 50 cubits), enclosed by linen curtains. Inside the entrance stood the bronze altar, so every worshiper's way to God passed first by sacrifice.", "good", ["stuart", "cole"]]],
+    bg: [
+      ["The courtyard and the altar", "The tabernacle courtyard was about 150 feet by 75 feet (100 by 50 cubits), enclosed by linen curtains. Inside the entrance stood the bronze altar, so every worshiper's way to God passed first by sacrifice.", "good", ["stuart", "cole"]],
+      ["A lamp that burned every night", "Clear oil for the lamp came from olives beaten by hand, the purest kind (27:20). There were no windows in the tabernacle, so the lampstand was its light. The four raised corners of the altar were called horns. Later, people in danger ran to hold on to them (1 Kings 1:50).", "strong", ["cam_exo_27"]],
+    ],
     refs: [["JHN.10", "John 10:9", "I am the door"], ["HEB.13", "Hebrews 13:10", "We have an altar"]],
   },
   28: {
@@ -353,7 +468,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["28:30", "The Urim and Thummim", "Objects kept in the breastpiece for learning God's will. Scripture does not say exactly what they were or how they worked.", "silent"],
       ["28:36", "Holy to the LORD", "Engraved on a gold plate on Aaron's forehead."],
     ],
-    bg: [["The high priest's breastpiece", "The high priest wore a breastpiece set with twelve precious stones, each engraved with the name of a tribe, so he carried the people on his heart before God (28:29). Inside it were the Urim and Thummim, used to learn God's will.", "good", ["stuart", "durham"]]],
+    bg: [
+      ["The high priest's breastpiece", "The high priest wore a breastpiece set with twelve precious stones, each engraved with the name of a tribe, so he carried the people on his heart before God (28:29). Inside it were the Urim and Thummim, used to learn God's will.", "good", ["stuart", "durham"]],
+      ["Bells and a gold plate", "Little gold bells hung on the hem of the high priest's robe, so people outside could hear him moving as he served in the holy place (28:35). On his forehead was a gold plate with the words \"Holy to the LORD.\" His clothes were made of the same cloth and colors as the tabernacle itself.", "strong", ["cam_exo_28"]],
+    ],
     w: [["אוּרִים", "Urim", "H224", "Urim", "Possibly meaning \"lights.\" Together with the Thummim, it was a means God gave for answering questions, though exactly how it worked is not known.", ["halot", "cole"]]],
     refs: [["HEB.7", "Hebrews 7:25-28", "A high priest who always lives to intercede"], ["HEB.4", "Hebrews 4:14-16", "A great high priest"]],
   },
@@ -365,7 +483,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["29:38-42", "The continual burnt offering", "Every morning and evening a lamb was offered, the steady heartbeat of Israel's worship."],
       ["29:45-46", "I will dwell among them", "The purpose of the exodus: God brought them out so He could live with them."],
     ],
-    bg: [["Ear, thumb and toe", "At the ordination of the priests, blood was put on the right ear, right thumb and right big toe (29:20). Many see the whole person set apart: ears to hear God, hands to serve Him, feet to walk in His ways.", "good", ["stuart", "cole"]]],
+    bg: [
+      ["Ear, thumb and toe", "At the ordination of the priests, blood was put on the right ear, right thumb and right big toe (29:20). Many see the whole person set apart: ears to hear God, hands to serve Him, feet to walk in His ways.", "good", ["stuart", "cole"]],
+      ["A seven-day beginning", "Aaron and his sons were washed, dressed, anointed with oil and set apart for a whole week (29:35). Egypt's priests washed several times a day too, so a priest's washing was a sign people understood. Israel's priests owned no land of their own. A lamb was offered every morning and every evening after that, for as long as the temple stood.", "strong", ["cam_exo_29", "pul_exo_29"]],
+    ],
     refs: [["LEV.8", "Leviticus 8", "Aaron and his sons ordained"], ["HEB.10", "Hebrews 10:11-14", "One sacrifice for sins for all time"]],
   },
   30: {
@@ -375,7 +496,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["30:15", "The rich shall not pay more and the poor shall not pay less", "Every life is ransomed at the same price."],
       ["30:18-21", "The bronze basin", "Priests washed hands and feet before serving, so that they would not die."],
     ],
-    bg: [["Holy incense", "The incense for the golden altar was a special blend of spices, and no one was to make it for personal use (30:34-38). It was burned morning and evening, a picture of prayer rising to God (Psalm 141:2).", "good", ["stuart", "durham"]]],
+    bg: [
+      ["Holy incense", "The incense for the golden altar was a special blend of spices, and no one was to make it for personal use (30:34-38). It was burned morning and evening, a picture of prayer rising to God (Psalm 141:2).", "good", ["stuart", "durham"]],
+      ["A half shekel each", "Rich and poor each gave the same half shekel (30:15), about a fifth of an ounce of silver. It was weighed out, since there were no coins yet. This is the root of the temple tax that Jesus was asked about (Matthew 17:24). Before serving, the priests washed their hands and feet at a bronze basin.", "strong", ["cam_exo_30"]],
+    ],
     refs: [["PSA.141", "Psalm 141:2", "My prayer as incense"], ["REV.8", "Revelation 8:3-4", "Incense with the prayers of the saints"], ["1PE.1", "1 Peter 1:18-19", "Redeemed not with silver or gold"]],
   },
   31: {
@@ -385,7 +509,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["31:13", "A sign between Me and you", "The Sabbath showed Israel that the LORD makes them holy."],
       ["31:18", "Written by the finger of God", "God gave Moses two stone tablets written by the finger of God. The commandments are His own words."],
     ],
-    bg: [["Bezalel, filled with the Spirit", "The first person in the Bible described as filled with the Spirit of God is a craftsman, Bezalel, given skill in metal, stone and wood (31:2-5). God values artistry and good work done for Him.", "good", ["stuart", "cole"]]],
+    bg: [
+      ["Bezalel, filled with the Spirit", "The first person in the Bible described as filled with the Spirit of God is a craftsman, Bezalel, given skill in metal, stone and wood (31:2-5). God values artistry and good work done for Him.", "good", ["stuart", "cole"]],
+      ["A sign between God and Israel", "The Sabbath rule comes right after the plans for the tabernacle. Even that holy work had to stop one day in seven. Keeping it marked Israel as God's own people. The two tablets were written on both sides (32:15), like many legal documents of the time.", "good", ["cam_exo_31"]],
+    ],
     w: [["שָׁבַת", "shavat", "H7673", "to rest, cease", "The root of \"Sabbath.\" \"In six days the LORD made heaven and earth, but on the seventh day He ceased from labor\" (31:17). The Sabbath was a sign of the covenant (31:13).", ["halot", "durham"]]],
     refs: [["EXO.35", "Exodus 35:30-35", "Bezalel and Oholiab begin work"], ["2CO.3", "2 Corinthians 3:3", "Written not on tablets of stone but on hearts"]],
   },
@@ -397,7 +524,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["32:24", "Out came this calf", "Aaron made the golden calf with a tool (32:4), but he tells Moses he just threw the gold into the fire and out came this calf. A famous excuse."],
       ["32:32", "Blot me out of Your book", "Moses would give himself for the people, as Paul later wishes for Israel (Romans 9:3)."],
     ],
-    bg: [["The golden calf", "Bull and calf images stood for strength and fertility in Egypt and Canaan. Aaron said, \"Tomorrow shall be a feast to the LORD\" (32:5), so the people may have thought they were still worshiping the LORD, but in a forbidden way. Jeroboam later set up two golden calves (1 Kings 12:28).", "good", ["stuart", "durham"]]],
+    bg: [
+      ["The golden calf", "Bull and calf images stood for strength and fertility in Egypt and Canaan. Aaron said, \"Tomorrow shall be a feast to the LORD\" (32:5), so the people may have thought they were still worshiping the LORD, but in a forbidden way. Jeroboam later set up two golden calves (1 Kings 12:28).", "good", ["stuart", "durham"]],
+      ["Forty days without Moses", "The people had left a land full of gods they could see. Now their leader had been gone for almost six weeks on a mountain covered in cloud (32:1). They wanted something in front of them. The gold came from their own earrings. Breaking the tablets was like tearing up a contract: the covenant had been broken.", "good", ["cam_exo_32"]],
+    ],
     refs: [["PSA.106", "Psalm 106:19-23", "They made a calf in Horeb"], ["ACT.7", "Acts 7:39-41", "They made a calf"], ["1CO.10", "1 Corinthians 10:7", "Do not be idolaters"]],
   },
   33: {
@@ -408,7 +538,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["33:19", "I will be gracious to whom I will be gracious", "Moses asks to see God's glory. God will show him His goodness and proclaim His name, and says His mercy is His to give. Paul quotes this in Romans 9:15."],
       ["33:22", "In the cleft of the rock", "No one can see God's face and live. God puts Moses in a cleft in the rock and covers him with His hand as His glory passes by."],
     ],
-    bg: [["The tent outside the camp", "Moses pitched a tent outside the camp, and when he went in, the pillar of cloud stood at its door, \"and the LORD used to speak to Moses face to face, just as a man speaks to his friend\" (33:11). Then Moses asks to see God's glory, and God hides him in the cleft of a rock (33:22).", "good", ["stuart", "cole"]]],
+    bg: [
+      ["The tent outside the camp", "Moses pitched a tent outside the camp, and when he went in, the pillar of cloud stood at its door, \"and the LORD used to speak to Moses face to face, just as a man speaks to his friend\" (33:11). Then Moses asks to see God's glory, and God hides him in the cleft of a rock (33:22).", "good", ["stuart", "cole"]],
+      ["Taking off their jewelry", "The people took off their ornaments as a sign of sorrow (33:4-6), much as others tore their clothes. God had said that an angel would go with them but that He would not. Moses would not accept that. He says that God's presence is the one thing that makes Israel different from every other nation (33:15-16).", "scripture", ["cam_exo_33"]],
+    ],
     refs: [["JHN.1", "John 1:18", "No one has seen God at any time; the only begotten God has explained Him"], ["2CO.4", "2 Corinthians 4:6", "The glory of God in the face of Christ"]],
   },
   34: {
@@ -418,7 +551,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["34:14", "Jealous is His name", "God's jealousy is the rightful love of a husband for his wife."],
       ["34:29", "The skin of his face shone", "Moses did not know it. Paul writes about this veil in 2 Corinthians 3."],
     ],
-    bg: [["God describes Himself", "\"The LORD, the LORD God, compassionate and gracious, slow to anger, and abounding in lovingkindness and truth\" (34:6). These words are repeated again and again in the Old Testament (Numbers 14:18; Psalm 86:15; 103:8; Joel 2:13; Jonah 4:2). They are the Bible's own summary of God's character.", "strong", ["stuart", "durham"]]],
+    bg: [
+      ["God describes Himself", "\"The LORD, the LORD God, compassionate and gracious, slow to anger, and abounding in lovingkindness and truth\" (34:6). These words are repeated again and again in the Old Testament (Numbers 14:18; Psalm 86:15; 103:8; Joel 2:13; Jonah 4:2). They are the Bible's own summary of God's character.", "strong", ["stuart", "durham"]],
+      ["Warnings about the neighbors", "The people of Canaan worshiped Baal for rain and Asherah, a goddess whose sign was a sacred tree or wooden pole. That is what 34:13 tells Israel to cut down. Marrying into those families usually meant joining in their worship. The three feasts in this chapter kept Israel's farming year tied to the God who truly gave the harvest.", "strong", ["pul_exo_34", "cam_exo_34"]],
+    ],
     refs: [["PSA.103", "Psalm 103:8", "Compassionate and gracious"], ["JON.4", "Jonah 4:2", "I knew that You are a gracious God"], ["2CO.3", "2 Corinthians 3:7-18", "The glory on Moses' face"]],
   },
   35: {
@@ -428,7 +564,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["35:21", "Everyone whose heart stirred him", "The same people who gave gold to a calf now give it to God's house."],
       ["35:34", "To teach", "God gave the craftsmen the ability to teach as well as to do."],
     ],
-    bg: [["Gifts from willing hearts", "Moses asked for offerings from \"whoever is of a willing heart\" (35:5). Men and women brought gold, yarn, skins, wood and spices, and women spun goat's hair with skill (35:26).", "good", ["stuart", "cole"]]],
+    bg: [
+      ["Gifts from willing hearts", "Moses asked for offerings from \"whoever is of a willing heart\" (35:5). Men and women brought gold, yarn, skins, wood and spices, and women spun goat's hair with skill (35:26).", "good", ["stuart", "cole"]],
+      ["Skilled hands", "Israel had lived for generations in Egypt, a country famous for its craftsmen. Bezalel and others may well have learned their trades there. In Egypt that skill went into palaces, temples and tombs. Now it goes into a tent where God will live among ordinary people.", "good", ["jfb_exo_31", "cam_exo_35"]],
+    ],
     w: [["נְדִיב", "nadiv", "H5081", "willing, generous", "Giving freely from the heart, not under pressure. God loves a cheerful giver (2 Corinthians 9:7).", ["halot", "durham"]]],
     refs: [["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["1CH.29", "1 Chronicles 29:9", "The people rejoiced because they gave willingly"]],
   },
@@ -439,7 +578,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["36:6", "So the people were restrained from bringing any more", "Moses had to send word through the camp to stop bringing gifts. Their generosity overflowed."],
       ["36:8", "Skillful workmen", "Chapters 36-39 repeat the instructions of 25-31 almost word for word, now as obedience."],
     ],
-    bg: [["\"More than enough\"", "The people kept bringing gifts every morning until the craftsmen told Moses they had more than enough, and Moses had to tell them to stop (36:5-7). Generous hearts had outrun the need.", "good", ["stuart", "cole"]]],
+    bg: [
+      ["\"More than enough\"", "The people kept bringing gifts every morning until the craftsmen told Moses they had more than enough, and Moses had to tell them to stop (36:5-7). Generous hearts had outrun the need.", "good", ["stuart", "cole"]],
+      ["How it all fit together", "The walls were upright wooden frames covered with gold, standing in heavy silver bases and joined by bars. The curtains hooked together with loops and clasps. All of it could be taken down, carried and put up again. The whole tent was about 45 feet long and 15 feet wide, smaller than many houses today.", "strong", ["cam_exo_36", "cam_exo_26"]],
+    ],
     refs: [["EXO.26", "Exodus 26", "The instructions for the tent"], ["2CO.8", "2 Corinthians 8:1-5", "Overflowing generosity"]],
   },
   37: {
@@ -449,7 +591,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["37:9", "Facing each other", "The cherubim look down toward the mercy seat, where God meets His people."],
       ["37:17", "Of pure gold", "The lampstand was hammered from one talent of gold, about 75 pounds.", "good", ["stuart"]],
     ],
-    bg: [["Done just as commanded", "Chapters 35-40 repeat many details from chapters 25-31 almost word for word, now as things done rather than commands. The repetition shows that Bezalel and the people did exactly what God had said.", "good", ["stuart", "durham"]]],
+    bg: [
+      ["Done just as commanded", "Chapters 35-40 repeat many details from chapters 25-31 almost word for word, now as things done rather than commands. The repetition shows that Bezalel and the people did exactly what God had said.", "good", ["stuart", "durham"]],
+      ["Light, bread and incense", "Three pieces of furniture stood in the holy place: a gold lampstand hammered from one piece, a table for twelve loaves, and a small altar for incense. The Arch of Titus in Rome still shows Roman soldiers carrying off the lampstand and table of a later temple, after they destroyed Jerusalem in AD 70.", "strong", ["cam_exo_25"]],
+    ],
     refs: [["EXO.25", "Exodus 25:10-40", "The instructions"], ["HEB.9", "Hebrews 9:3-5", "The ark and the cherubim of glory"]],
   },
   38: {
@@ -460,7 +605,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["38:24", "All the gold... was 29 talents", "A great treasure, given freely by the people (35:21)."],
       ["38:25-26", "Silver from the census", "The half-shekel ransom of 603,550 men became the silver bases of the tabernacle. It literally stood on redemption money."],
     ],
-    bg: [["Ancient mirrors", "Mirrors in this period were polished bronze, not glass. Many have been found in Egypt. The women gave up something personal and precious so it could become the basin where the priests washed.", "strong", ["stuart", "hoffmeier"]]],
+    bg: [
+      ["Ancient mirrors", "Mirrors in this period were polished bronze, not glass. Many have been found in Egypt. The women gave up something personal and precious so it could become the basin where the priests washed.", "strong", ["stuart", "hoffmeier"]],
+      ["Counting what was given", "This chapter adds up the metal: more than a ton of gold, about four tons of silver, and about three tons of bronze. A careful record was made under Moses' orders (38:21), so everyone could see where the gifts went. The bronze altar stood nearest the entrance, where people came with their offerings.", "strong", ["bar_exo_38"]],
+    ],
     refs: [["EXO.30", "Exodus 30:11-16", "The ransom money"], ["NUM.1", "Numbers 1:46", "603,550 counted"]],
   },
   39: {
@@ -481,7 +629,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["40:34-35", "The glory of the LORD filled the tabernacle", "The book that began with Israel enslaved ends with God living among them."],
       ["40:38", "Throughout all their journeys", "God's presence goes with them all the way."],
     ],
-    bg: [["The glory fills the tabernacle", "On the first day of the first month of the second year after leaving Egypt, the tabernacle was set up (40:17). Then the cloud covered it and the glory of the LORD filled it so that even Moses could not enter (40:34-35). Exodus begins in slavery and ends with God living among His people.", "good", ["stuart", "cole"]]],
+    bg: [
+      ["The glory fills the tabernacle", "On the first day of the first month of the second year after leaving Egypt, the tabernacle was set up (40:17). Then the cloud covered it and the glory of the LORD filled it so that even Moses could not enter (40:34-35). Exodus begins in slavery and ends with God living among His people.", "good", ["stuart", "cole"]],
+      ["Nine months of work", "The tabernacle went up almost a year after the first Passover (12:2; 40:17), and nine months after Israel reached Sinai. Kings of that time lived in stone palaces. Israel's King chose a tent, in the middle of His people's tents. Centuries later the same cloud filled Solomon's temple (1 Kings 8:10-11).", "good", ["cam_exo_40"]],
+    ],
     refs: [["1KI.8", "1 Kings 8:10-11", "The glory fills Solomon's temple"], ["JHN.1", "John 1:14", "We saw His glory"], ["REV.21", "Revelation 21:3", "The tabernacle of God is among men"]],
   },
 });

@@ -61,7 +61,7 @@ export function verseTextNodes(readerEl) {
   return byVerse;
 }
 
-function verseText(v) {
+export function verseText(v) {
   return (verseTextNodes($("#reader")).get(v) || [])
     .map((n) => n.textContent)
     .join("")

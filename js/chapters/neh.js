@@ -8,6 +8,12 @@ const sources = {
   breneman: "Mervin Breneman, Ezra, Nehemiah, Esther, New American Commentary 10 (Broadman & Holman, 1993).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_neh_1: { text: "Cambridge Bible for Schools and Colleges on Nehemiah 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nehemiah/1.htm" },
+  cam_neh_2: { text: "Cambridge Bible for Schools and Colleges on Nehemiah 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nehemiah/2.htm" },
+  cam_neh_5: { text: "Cambridge Bible for Schools and Colleges on Nehemiah 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nehemiah/5.htm" },
+  cam_neh_8: { text: "Cambridge Bible for Schools and Colleges on Nehemiah 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nehemiah/8.htm" },
+  cam_neh_9: { text: "Cambridge Bible for Schools and Colleges on Nehemiah 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nehemiah/9.htm" },
+  cam_neh_13: { text: "Cambridge Bible for Schools and Colleges on Nehemiah 13, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/nehemiah/13.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN"] }, {
@@ -19,7 +25,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["1:8-9", "Remember the word which You commanded Moses", "He prays God's own promises back to Him."],
       ["1:11", "I was the cupbearer to the king", "Nehemiah was cupbearer to King Artaxerxes, a trusted servant who tasted the king's wine and stood close to him."],
     ],
-    bg: [["The cupbearer", "A royal cupbearer tasted the king's wine to guard against poison and often became a close adviser. Persian palace reliefs show such officials standing near the throne.", "good", ["fensham", "williamsonEN"]]],
+    bg: [
+      ["The cupbearer", "A royal cupbearer tasted the king's wine to guard against poison and often became a close adviser. Persian palace reliefs show such officials standing near the throne.", "good", ["fensham", "williamsonEN"]],
+      ["News from home", "Nehemiah was in Susa, in today's Iran, close to a thousand miles from Jerusalem. It was late in 445 BC, more than ninety years after the first Jews had gone home. The city's walls were still broken, and a city without walls was open to robbers and to shame. He prayed for about four months before he spoke to the king.", "strong", ["cam_neh_1"]],
+    ],
     refs: [["DEU.30", "Deuteronomy 30:1-4", "If you return, I will gather you"], ["DAN.9", "Daniel 9", "Daniel's prayer of confession"]],
   },
   2: {
@@ -30,7 +39,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["2:17", "Come, let us rebuild the wall", "Nehemiah tells the leaders: you see the trouble we are in. Come, let us rebuild the wall. He puts himself in the work."],
       ["2:20", "The God of heaven will give us success", "When enemies mocked, Nehemiah answered: the God of heaven will give us success, and we His servants will build."],
     ],
-    bg: [["Sanballat and Tobiah", "Papyrus letters from Elephantine in Egypt, written about 407 BC, mention \"Sanballat governor of Samaria\" and his sons. This confirms that Nehemiah's opponent was a real official.", "strong", ["kitchen", "williamsonEN"]]],
+    bg: [
+      ["Sanballat and Tobiah", "Papyrus letters from Elephantine in Egypt, written about 407 BC, mention \"Sanballat governor of Samaria\" and his sons. This confirms that Nehemiah's opponent was a real official.", "strong", ["kitchen", "williamsonEN"]],
+      ["A ride in the dark", "Nehemiah looked over the walls at night with only a few men, so that no one could stop the plan before it began (2:12-16). In places the rubble was too thick for his animal to pass. The valleys and gates he names are on the south side of the city, and some of those spots can still be walked.", "good", ["cam_neh_2"]],
+    ],
     refs: [["PRO.21", "Proverbs 21:1", "The king's heart is in the hand of the LORD"], ["PHP.4", "Philippians 4:6", "In everything by prayer"]],
   },
   3: {
@@ -63,7 +75,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["5:15", "I did not do so because of the fear of God", "Earlier governors had burdened the people with taxes, but Nehemiah did not, because he feared God. He led by example."],
       ["5:19", "Remember me, O my God, for good", "Remember me with favor, my God, for all I have done for this people. Nehemiah prays this kind of short prayer often in his book."],
     ],
-    bg: [["Debt and slavery", "In a time of famine, poor families had mortgaged their fields and sold their children into slavery to fellow Jews to pay the king's tax (5:1-5). Nehemiah made the nobles give back fields and stop charging interest, and he himself refused the governor's food allowance (5:14-18).", "good", ["williamsonEN", "kidner"]]],
+    bg: [
+      ["Debt and slavery", "In a time of famine, poor families had mortgaged their fields and sold their children into slavery to fellow Jews to pay the king's tax (5:1-5). Nehemiah made the nobles give back fields and stop charging interest, and he himself refused the governor's food allowance (5:14-18).", "good", ["williamsonEN", "kidner"]],
+      ["Interest that never ended", "Persia's taxes had to be paid in silver, which farmers didn't have. They borrowed, pledged their fields, and lost them when the harvest failed. Nehemiah tells the lenders to give back the \"hundredth part\" (5:11), probably one percent a month. God's law said not to charge interest to a poor neighbor at all (Exodus 22:25).", "good", ["cam_neh_5"]],
+    ],
     refs: [["LEV.25", "Leviticus 25:35-37", "Do not take interest from your brother"], ["JAS.5", "James 5:4", "Wages withheld cry out"]],
   },
   6: {
@@ -95,7 +110,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["8:10", "The joy of the LORD is your strength", "The people were weeping as they heard the law. Nehemiah said: go and celebrate, share with those who have nothing, for the joy of the LORD is your strength."],
       ["8:17", "There was great rejoicing", "The people built shelters and kept the Feast of Booths as it had not been kept since Joshua's day, and there was very great joy."],
     ],
-    bg: [["Explaining the reading", "Many in Jerusalem now spoke Aramaic. The Levites probably translated and explained the Hebrew text, an early form of what later became Aramaic paraphrases called Targums, and of expository preaching.", "good", ["williamsonEN", "fensham"]]],
+    bg: [
+      ["Explaining the reading", "Many in Jerusalem now spoke Aramaic. The Levites probably translated and explained the Hebrew text, an early form of what later became Aramaic paraphrases called Targums, and of expository preaching.", "good", ["williamsonEN", "fensham"]],
+      ["A platform and a crowd", "The reading was on the first day of the seventh month, a festival day, in the square by the Water Gate, where everyone could come. Ezra read from early morning until midday. People stood to honor God's word, as many churches still do. Then they were told to eat, share food and be glad (8:10).", "strong", ["cam_neh_8"]],
+    ],
     w: [["מְפֹרָשׁ", "mephorash", "H6567", "clearly, with interpretation", "From a verb meaning to make distinct or explain. It describes reading God's law so that its meaning is clear.", ["halot", "williamsonEN"]]],
     refs: [["LEV.23", "Leviticus 23:33-43", "The Feast of Booths"], ["LUK.24", "Luke 24:27", "He explained the Scriptures to them"], ["PSA.19", "Psalm 19:8", "Rejoicing the heart"]],
   },
@@ -107,7 +125,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["9:21", "Forty years You provided for them", "In their prayer the people remember: for forty years You sustained them in the wilderness. They lacked nothing, their clothes did not wear out, and their feet did not swell."],
       ["9:33", "You have dealt faithfully, but we have acted wickedly", "In all that has happened to us You have been just. You acted faithfully, while we did wrong. Honest confession."],
     ],
-    bg: [["A great prayer of confession", "The Levites led a long prayer retelling Israel's history from creation to exile, confessing sin and praising God's patience: \"You are a God of forgiveness, gracious and compassionate\" (9:17). It is one of the longest prayers in the Bible.", "good", ["williamsonEN", "kidner"]]],
+    bg: [
+      ["A great prayer of confession", "The Levites led a long prayer retelling Israel's history from creation to exile, confessing sin and praising God's patience: \"You are a God of forgiveness, gracious and compassionate\" (9:17). It is one of the longest prayers in the Bible.", "good", ["williamsonEN", "kidner"]],
+      ["Servants in their own land", "The prayer ends in the present: they are home, but their crops and animals go to foreign kings (9:36-37). Assyria, Babylon and Persia had each ruled them in turn. That is why they tell the whole story from the start. Remembering what God had done helped them trust Him while they waited.", "strong", ["cam_neh_9"]],
+    ],
     refs: [["EXO.34", "Exodus 34:6-7", "Compassionate and gracious"], ["PSA.106", "Psalm 106", "Israel's sin and God's mercy"], ["ACT.7", "Acts 7", "Stephen retells Israel's story"]],
   },
   10: {
@@ -155,7 +176,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["Pointing beyond itself", "Others see the unfinished ending as showing that walls and laws alone cannot change hearts, preparing for the new covenant promised by the prophets.", ["williamsonEN", "fensham"]],
     ],
     common: "Both readings agree that Nehemiah's faithfulness is an example and that true change needs God's work in the heart.",
-    bg: [["Back to old ways", "When Nehemiah returned after a time away, he found Tobiah, an enemy, living in a temple storeroom, the Levites unpaid, and merchants selling on the Sabbath. He threw out Tobiah's things and shut the city gates on the Sabbath (13:8, 19). Reform needs to be kept up.", "good", ["williamsonEN", "fensham"]]],
+    bg: [
+      ["Back to old ways", "When Nehemiah returned after a time away, he found Tobiah, an enemy, living in a temple storeroom, the Levites unpaid, and merchants selling on the Sabbath. He threw out Tobiah's things and shut the city gates on the Sabbath (13:8, 19). Reform needs to be kept up.", "good", ["williamsonEN", "fensham"]],
+      ["Children who couldn't speak Hebrew", "Half of the children in some homes spoke only the language of Ashdod and not Hebrew (13:24). Without it they couldn't understand the Scriptures being read or sung. Merchants from Tyre sold fish in Jerusalem on the Sabbath, dried or salted for the trip. City gates were normally shut at night.", "good", ["cam_neh_13"]],
+    ],
     refs: [["MAL.2", "Malachi 2:10-16", "Malachi addresses the same sins"], ["JHN.2", "John 2:13-17", "Jesus clears the temple"], ["JER.31", "Jeremiah 31:33", "I will write My law on their hearts"]],
   },
 });
