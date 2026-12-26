@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v475";
+const VERSION = "bible-study-shell-v479";
 
 const inFolder = (folder, names) => names.map((name) => `${folder}/${name}.js`);
 
@@ -10,7 +10,7 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("js/core", [
-    "auth", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
+    "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
   ]),
   ...inFolder("js/screens", [
     "account", "appearance", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "drawers",
@@ -45,7 +45,7 @@ const SHELL = [
   ]),
   ...inFolder("js/verses", [
     "gen", "exo", "lev", "num", "deu", "jos", "jdg", "rut", "1sa", "2sa", "1ki", "2ki", "1ch", "2ch",
-    "ezr", "neh", "est", "job", "mat", "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php",
+    "ezr", "neh", "est", "job", "psa", "pro", "ecc", "sng", "mat", "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php",
     "col", "1th", "2th", "1ti", "2ti", "tit", "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn",
     "jud", "rev",
   ]),

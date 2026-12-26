@@ -172,15 +172,20 @@ function myNotesCount(book, chapter) {
 // The list: the story behind the chapter first, in three wide buttons, then everything else.
 const REF_MAIN = ["history", "where", "stage"];
 const REF_GROUPS = [
-  ["Study the verses", ["verses", "views", "xref", "words", "strongs", "geography"]],
-  ["Notes and tools", ["mine", "search", "sources"]],
+  [
+    "Study the verses",
+    "What the words mean",
+    ["verses", "views", "xref", "words", "strongs", "geography"],
+    4,
+  ],
+  ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2],
 ];
 // Each part's color, from the look's four study colors: the same on its button and on its page.
 const REF_TONE = {
   history: 1,
   where: 2,
   stage: 3,
-  ...Object.fromEntries(REF_GROUPS[0][1].map((id) => [id, 4])),
+  ...Object.fromEntries(REF_GROUPS.flatMap(([, , ids, tone]) => ids.map((id) => [id, tone]))),
 };
 
 function refListHtml(has, subs) {
@@ -188,19 +193,19 @@ function refListHtml(has, subs) {
     `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
   return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
 ${REF_GROUPS.map(
-  ([name, ids], i) =>
-    `<h3 class="ref-group">${name}</h3><div class="ref-more">${ids
+  ([name, about, ids, tone], i) =>
+    `<section class="ref-box" data-tone="${tone}" aria-label="${name}"><h3 class="ref-group">${name} <small>${about}</small></h3><div class="ref-more">${ids
       .filter(has)
       .map((id) => tile(id))
       .join(
         "",
-      )}${i ? `<button type="button" class="ref-tile" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div>`,
+      )}${i ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`,
 ).join("")}</nav>`;
 }
 
 // Always at the top of the panel, however far down someone reads: the way back to the list, and Close.
 function refHead(book, chapter) {
-  return `<div class="ref-head">${notesTab ? `<button type="button" class="quiet-link ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
+  return `<div class="ref-head">${notesTab ? `<button type="button" class="ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
 }
 
 function wireRef(el, book, chapter) {
@@ -210,7 +215,7 @@ function wireRef(el, book, chapter) {
     b.addEventListener("click", () => {
       notesTab = b.dataset.tab;
       if (["strongs", "words", "views", "sources", "history", "where"].includes(notesTab)) buddyNerd();
-      const from = b.closest(".ref-head") && el.dataset.at;
+      const from = !b.dataset.tab && el.dataset.at;
       renderNotes(book, chapter);
       (refDrawer.contains(el) ? refDrawer : el).scrollTop = 0;
       // Keyboards and screen readers carry on from here: the way back, or the button they came from.
@@ -295,7 +300,8 @@ export function renderNotes(book, chapter) {
     return;
   }
   const panel = (about, body) => `${refHead(book, chapter)}
-    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>`;
+    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>
+    <button type="button" class="ref-back" data-tab="">‹ Back to all resources</button>`;
   // These are the same for every chapter, with or without full study notes.
   const plain = SHEETS[notesTab]
     ? () => studyPart(notesTab, book, chapter)

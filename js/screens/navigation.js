@@ -109,7 +109,7 @@ const measureTop = () => {
 // the visible area changes. While someone is typing, the bar steps aside for the keyboard.
 const tabbarEl = document.querySelector(".tabbar");
 const barProbe = Object.assign(document.createElement("div"), { className: "bar-probe" });
-const typingField = () => {
+export const typingField = () => {
   const a = document.activeElement;
   return Boolean(
     a &&
