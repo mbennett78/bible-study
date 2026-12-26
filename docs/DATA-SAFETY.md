@@ -15,6 +15,6 @@ Every update to the app must keep each person's place, progress, journals, notes
 
 A new version installs quietly in the background, but the open app keeps running the version
 it started with. It switches over only on the next fresh open, or after 15 minutes with no
-taps (when the app goes to Home anyway). It never switches while reading aloud, during a
+taps. It never switches while reading aloud, during a
 game or any other open window, or while someone is typing. `tests/e2e/updates.mjs` checks
 each of these, and that the person's place and journal are still there afterwards.

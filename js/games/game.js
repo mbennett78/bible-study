@@ -972,5 +972,5 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     } else sound("done");
   }
 
-  return { open };
+  return { open, playing: () => dlg.open && Boolean(dlg.querySelector(".g-play")) };
 }

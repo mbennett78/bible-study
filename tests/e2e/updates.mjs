@@ -1,6 +1,6 @@
 // Updates never interrupt anyone. When a new version arrives while the app is open, it waits:
 // not while reading aloud, not during a game, not while typing. It switches over only after
-// 15 quiet minutes (when the app goes to Home anyway) or on the next fresh open, and
+// 15 quiet minutes or on the next fresh open, and
 // everyone's place and journal are still there afterwards.
 // Run: node tests/e2e/updates.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
