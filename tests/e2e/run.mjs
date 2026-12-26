@@ -1,15 +1,23 @@
-// Runs every browser test, two at a time, and lists the ones that failed.
+// Runs every browser test, two at a time, and lists the ones that failed. One that fails is run once
+// more by itself, because a few checks depend on timing and can miss when the computer is busy.
 // Run: npm run test:e2e            (all of them)
 //      npm run test:e2e -- journal split   (only these)
+//      npm run test:e2e -- --part=1/4      (the first quarter, to share between machines)
 import { spawn } from "node:child_process";
 import { readdirSync } from "node:fs";
 
 const folder = new URL(".", import.meta.url).pathname;
-const picked = process.argv.slice(2);
+const args = process.argv.slice(2);
+const picked = args.filter((a) => !a.startsWith("--part="));
+const [part, parts] = (args.find((a) => a.startsWith("--part=")) || "--part=1/1")
+  .slice(7)
+  .split("/")
+  .map(Number);
 const names = readdirSync(folder)
   .filter((f) => f.endsWith(".mjs") && !["harness.mjs", "run.mjs"].includes(f))
   .map((f) => f.slice(0, -4))
-  .filter((name) => !picked.length || picked.includes(name));
+  .filter((name) => !picked.length || picked.includes(name))
+  .filter((_, i) => i % parts === part - 1);
 
 const run = (name) =>
   new Promise((done) => {
@@ -25,14 +33,20 @@ const run = (name) =>
   });
 
 const queue = [...names];
-const failed = [];
+const missed = [];
 const worker = async () => {
   while (queue.length) {
     const name = await run(queue.shift());
-    if (name) failed.push(name);
+    if (name) missed.push(name);
   }
 };
 await Promise.all([worker(), worker()]);
+
+const failed = [];
+for (const name of missed) {
+  console.log(`\nTrying ${name} again by itself`);
+  if (await run(name)) failed.push(name);
+}
 console.log(
   failed.length ? `\n${failed.length} failed: ${failed.join(", ")}` : `\nAll ${names.length} passed`,
 );

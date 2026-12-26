@@ -4,7 +4,7 @@ A family Bible study app for iPhone, iPad, Android and computers. It is a progre
 app: plain HTML, CSS and JavaScript modules with no build step. It installs to the home
 screen, opens full screen, and keeps working offline for chapters already read.
 
-It is built for a family whose readers range from 10 to 89 years old, so the priorities are
+It is built for a whole family, children and grandparents alike, so the priorities are
 large and calm screens, nothing that glitches, and study content that sticks to Scripture
 and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUDY-GUIDELINES.md)).
 
@@ -18,6 +18,10 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 - **Study tools for every chapter**: verse-by-verse notes, a split screen, Strong's concordance for
   every Hebrew and Greek word, tap-a-word meanings, book introductions, maps, history, science, scholarly views
   with sources and evidence labels, word search, and Olive Tree / Logos links.
+- **Maps**: the places in each chapter, with their Bible-time and present-day names, drawn from open
+  map data. No map service or tracking.
+- **Video library and Sunday sermons**: teachers with a video on the passage being read, by chapter
+  or book, and a family's own private list of churches to watch from home. Every video opens on its own site.
 - **Read to me**: speech synthesis with highlighting, speed control, and a single switch
   that keeps reading chapter after chapter.
 - **Journal and notes**: a daily journal and notes on any chapter, one dated list of everything
@@ -27,8 +31,8 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   Gemini. A small stick-figure study buddy opens the chat, reads answers aloud and takes
   spoken questions.
 - **Bible games**: solo quizzes or up to 20 players or teams, any part of the Bible,
-  optional timer, leaderboard, sound effects and celebrations. More than a thousand questions,
-  each tied to its verse.
+  optional timer, leaderboard, sound effects and celebrations. More than six thousand questions,
+  each tied to its verse, and a Quick check for every chapter.
 - **Today**: verse of the day, a psalm and proverb, a question and a prayer.
 - **Family accounts** (optional): join with one family code, email sign-in through Supabase,
   account backup of progress and journals, one Bible key that stays on the server, and a
@@ -36,7 +40,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 - **Accessibility**: text up to 36px, larger buttons, high contrast, captions while reading
   aloud, reduced motion respected, everything reachable without gestures.
 - **Looks**: sixteen themes in four groups (Animated, Classic, Portrait,
-  Seasonal) with Lively, Still or Text-only pictures.
+  Seasonal) with Lively, Still or Text-only pictures, and Bible stories that move in the kids' look.
 
 ## How the code is organized
 
@@ -112,8 +116,8 @@ npm run format       # Prettier
 The browser tests cover sign-in (first sign-in, password rules, reset by code or link,
 expired links, offline sessions, sign-out scope, shared devices), Bible versions, the study
 buddy, games, read-aloud and navigation, at phone and iPad sizes. They need Chromium for
-Playwright (`npx playwright install chromium`). CI runs lint and unit tests on every pull
-request and on `main`.
+Playwright (`npx playwright install chromium`). On GitHub, every pull request runs lint, the unit
+tests and the browser tests; `main` runs lint and the unit tests again.
 
 The content tests check that all 66 books and 1,189 chapters are present, every study path
 covers every chapter, every book has an introduction, and every trivia question and daily
