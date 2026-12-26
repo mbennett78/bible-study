@@ -37,6 +37,8 @@ const sources = {
   cam_jhn_20: { text: "Cambridge Bible for Schools and Colleges on John 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/20.htm" },
   bar_jhn_21: { text: "Barnes' Notes on John 21, Bible Hub", url: "https://biblehub.com/commentaries/barnes/john/21.htm" },
   cam_jhn_21: { text: "Cambridge Bible for Schools and Colleges on John 21, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/21.htm" },
+  web_sepulchre: { text: "Aleteia, \"Garden found beneath Church of Holy Sepulchre echoes Gospel account\" (2025)", url: "https://aleteia.org/2025/03/24/garden-found-beneath-church-of-holy-sepulchre-echoes-gospel-account" },
+  web_elaraj: { text: "Smithsonian Magazine, \"Did Archaeologists Find St. Peter's Birthplace?\" (2022)", url: "https://www.smithsonianmag.com/smart-news/did-archaeologists-find-st-peters-birthplace-180980607/" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger"] }, {
@@ -184,6 +186,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     bg: [
       ["Palm branches", "Palm branches were a symbol of victory and national hope. Jews had waved them when Judas Maccabeus took back the temple (2 Maccabees 10:7), and palms later appeared on Jewish coins during the revolts against Rome. The crowd is greeting a king.", "good", ["carsonJ", "keenerJ"]],
       ["Greeks at the feast", "The Greeks who asked to see Jesus (12:20) were Gentiles who had come to worship at Passover. They could enter only the temple's outer court. Stone signs in Greek warned them not to go farther, on pain of death. Two of those signs have been found, one of them complete.", "strong", ["cam_jhn_12", "web_warning"]],
+      ["A recent find: looking for Bethsaida", "Philip came from Bethsaida (12:21), and so did Andrew and Peter (1:44). Its exact place was lost. In 2022 a team digging at el-Araj, on the Sea of Galilee, read a church floor that calls on the \"chief and commander of the heavenly apostles,\" a title often used for Peter. Some scholars find that persuasive, though other sites are still considered.", "debated", ["web_elaraj"]],
     ],
     w: [["δοξάζω", "doxazō", "G1392", "to glorify", "To show the true greatness of someone. In John, Jesus' \"hour\" of glory is His death on the cross (12:23-24), where God's love is shown most fully.", ["bdag", "kostenberger"]]],
     refs: [["MRK.14", "Mark 14:3-9", "The anointing"], ["ZEC.9", "Zechariah 9:9", "Your King on a donkey"], ["PSA.118", "Psalm 118:25-26", "Hosanna"], ["ISA.53", "Isaiah 53:1", "Who has believed?"]],
@@ -278,6 +281,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     bg: [
       ["Buried like a king", "Nicodemus brought about a hundred pounds of myrrh and aloes (19:39), sweet-smelling spices that were folded in with the linen cloths. In our weight it was about 75 pounds, a huge amount. It reminds readers of the spices at King Asa's burial (2 Chronicles 16:14).", "good", ["com_john_19_39", "dict_burial", "dict_myrrh"]],
       ["A sign in three languages", "Pilate's sign was in Hebrew (or Aramaic), Latin and Greek (19:20). Those were the language of the Jewish people, the language of Rome, and the language that people from many countries shared. Pilate didn't mean it kindly, but he told the whole world who Jesus is.", "strong", ["com_john_19_20"]],
+      ["A recent find: signs of a garden", "John says there was a garden where Jesus was crucified (19:41). In 2025 archaeologists digging under the Church of the Holy Sepulchre in Jerusalem, the traditional site, reported traces of olive trees and grapevines from about 2,000 years ago. Radiocarbon tests weren't finished when this was reported. It fits John's description but can't prove this is the place.", "good", ["web_sepulchre"]],
     ],
     w: [["τετέλεσται", "tetelestai", "G5055", "it is finished, completed", "From a verb meaning to bring to its goal. The work He came to do was done.", ["bdag", "carsonJ"]]],
     refs: [["PSA.22", "Psalm 22:18", "They cast lots for my clothing"], ["EXO.12", "Exodus 12:46", "Not a bone broken"], ["ZEC.12", "Zechariah 12:10", "They will look on Him whom they pierced"], ["HEB.10", "Hebrews 10:12-14", "One sacrifice for all time"]],

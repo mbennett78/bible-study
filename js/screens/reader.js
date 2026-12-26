@@ -7,7 +7,7 @@ import {
   sourceText,
   sourceUrl,
 } from "../content/notes.js";
-import { OLD_BOOKS, VERSE_NOTES } from "../content/verse-notes.js";
+import { OLD_BOOKS, VERSE_NOTES, verseNotesReady } from "../content/verse-notes.js";
 import { authEnabled, getFamilyKey, isOrganizer } from "../core/auth.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
@@ -63,6 +63,23 @@ export let loadToken = 0;
 let autoplayNext = false;
 let readArmed = false; // "Read to me" is reading in this visit (never starts by itself when the app opens)
 
+// Loads a book's study notes if they aren't here yet, then shows them. The panel says so if they can't be had.
+export let notesFailed = false;
+export function loadChapterNotes(book) {
+  notesFailed = false;
+  if (bookNotesReady(book) && verseNotesReady(book)) return;
+  loadBookNotes(book).then(() => {
+    const here = store.get("last");
+    if (here.book !== book) return;
+    notesFailed = !bookNotesReady(book);
+    renderNotes(here.book, here.chapter);
+    renderBookIntro(here.book, here.chapter);
+    updateFollow();
+    applyVerseMarks(here.book, here.chapter); // the dots that say "this verse has a note"
+    split.render();
+  });
+}
+
 // Opens a chapter. Almost everything on the Read page starts here. Step by step:
 //   1. Remember the chapter, and load its study notes.
 //   2. Update everything around the text: the title, the buttons, the notes and the picture.
@@ -77,15 +94,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
   tabFollows(book, chapter);
   split.render();
   // This book's chapter notes load the first time; show them as soon as they arrive.
-  if (!bookNotesReady(book))
-    loadBookNotes(book).then(() => {
-      const here = store.get("last");
-      if (here.book !== book || !bookNotesReady(book)) return;
-      renderNotes(here.book, here.chapter);
-      renderBookIntro(here.book, here.chapter);
-      updateFollow();
-      split.render();
-    });
+  loadChapterNotes(book);
   // 2. Everything around the text
   const version = store.get("version");
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
@@ -369,8 +378,11 @@ export function notesFor(book, chapter) {
     if (!ways.some((r) => r.sides.replaces))
       items.views.unshift(...(n.sections.find((s) => s.id === "views")?.items || []));
     const sections = [...n.sections];
-    if (ways.length && !sections.some((s) => s.id === "views"))
+    // No question that readers answer differently here: show what the writers and teachers say instead.
+    if (!sections.some((s) => s.id === "views")) {
       sections.push({ id: "views", title: "Scholars and views", items: [] });
+      if (!ways.length) items.views = c.voices;
+    }
     return {
       ...n,
       sections: sections.map((s) => (items[s.id]?.length ? { ...s, items: items[s.id], foot: c.foot } : s)),

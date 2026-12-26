@@ -36,6 +36,7 @@ const sources = {
   cam_rev_16: { text: "Cambridge Bible for Schools and Colleges on Revelation 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/revelation/16.htm" },
   cam_rev_18: { text: "Cambridge Bible for Schools and Colleges on Revelation 18, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/revelation/18.htm" },
   cam_rev_20: { text: "Cambridge Bible for Schools and Colleges on Revelation 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/revelation/20.htm" },
+  web_megiddo: { text: "Christianity Today, on the Megiddo church floor (2025)", url: "https://www.christianitytoday.com/2025/01/megiddo-mosaic-church-floor-archaeology-god-jesus-christ-bible-museum/" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["mounceR", "osborne"] }, {
@@ -295,6 +296,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mounceR", "osborne"] },
     bg: [
       ["Megiddo", "Har-Magedon likely means \"mountain of Megiddo.\" Megiddo guarded a key pass into the Jezreel Valley in northern Israel, where many famous battles were fought (Judges 5:19; 2 Kings 23:29). It became a symbol of the final battle.", "strong", ["mounceR", "osborne"]],
       ["Plagues and a dry river", "Several of the bowls are like the plagues of Egypt: sores, water turned to blood, darkness, frogs and hail (Exodus 7-10). The dried-up Euphrates may recall an old story. When Cyrus captured Babylon in 539 BC, Greek writers say his army lowered the river and walked in along its bed.", "good", ["cam_rev_16"]],
+      ["A recent find: an early church floor at Megiddo", "A Christian prayer hall from about AD 230 was found at Megiddo in 2004. Words in its mosaic floor say a woman named Akeptous gave the table \"to God Jesus Christ\" as a memorial. A Roman centurion paid for the floor, and it calls him \"our brother.\"", "strong", ["web_megiddo"]],
     ],
     refs: [["EXO.9", "Exodus 9:8-11", "Boils"], ["EXO.10", "Exodus 10:21-23", "Darkness"], ["JDG.5", "Judges 5:19", "Kings fought at Megiddo"], ["MAT.24", "Matthew 24:43-44", "Like a thief"]],
   },
