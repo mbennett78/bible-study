@@ -271,7 +271,7 @@ export async function finishEmailChange(email) {
     const c = await sb();
     const { data, error } = await c.auth.getUser();
     if (error || data.user?.email !== email) return null;
-    await c.auth.signOut({ scope: "others" });
+    await signOutOtherDevices(); // if this fails, the whole step is tried again next time
     const { data: renewed } = await c.auth.refreshSession(); // so this device remembers the new email
     return renewed?.user || data.user;
   } catch {
@@ -301,6 +301,14 @@ export async function deleteMyAccount(password) {
   } catch {
     /* storage blocked */
   }
+  return Boolean(r.everywhere); // will their other devices clear themselves too?
+}
+
+// Which of these accounts were deleted by their owners? Only a clear answer from Supabase counts:
+// offline, signed out or any error answers an empty list, so nothing is ever cleared by mistake.
+export async function deletedAccounts(ids) {
+  const r = ids.length ? await familyAdmin("gone", { ids }) : null;
+  return Array.isArray(r?.gone) ? ids.filter((id) => r.gone.includes(id)) : [];
 }
 
 // Their name on the account (the family list shows it too).
@@ -318,6 +326,28 @@ export async function setMyName(name) {
   } catch {
     /* saved on the device anyway */
   }
+}
+
+// Asks Supabase whether this sign-in still stands. If the person signed out on all their devices, the
+// library drops it here and onSignedOut hears; a lost connection changes nothing.
+export async function checkSignedIn() {
+  try {
+    await (await sb()).auth.getUser();
+  } catch {
+    /* offline: asked again next time */
+  }
+}
+
+// Signs out every other device; this one stays signed in. Throws a plain message if it couldn't, so
+// nobody believes the others are signed out when they aren't.
+export async function signOutOtherDevices() {
+  let error;
+  try {
+    ({ error } = await (await sb()).auth.signOut({ scope: "others" }));
+  } catch (e) {
+    error = e;
+  }
+  if (error) throw new Error(`${friendly(error)} Your other devices are still signed in.`);
 }
 
 // Signs out of this device only. (Supabase's default would sign the person out of every
@@ -518,8 +548,8 @@ export async function askHelper({ messages, ref, version, name, style, status, b
 
 // The Edge Function "family-admin". Mostly the organizer's panel: list the family, add someone,
 // give a new temporary password, remove someone, or set the family code. The function itself
-// checks that the caller is the organizer. Everyone can use three of its actions: join (with the
-// family code), and bible and delete_me (once signed in).
+// checks that the caller is the organizer. Everyone can use four of its actions: join (with the
+// family code), gone, and bible and delete_me (once signed in).
 export async function familyAdmin(action, data = {}) {
   if (!authEnabled) return { error: "signin" };
   try {

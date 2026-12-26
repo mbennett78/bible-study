@@ -38,11 +38,17 @@ that matters is enforced on the server.
 - **Deleting an account** happens inside the `family-admin` function (`delete_me`), which checks the
   password itself and can only delete the account that is asking. Everything saved to the account goes
   with it. The organizer's account is refused.
+- **Clearing their other devices.** The function leaves a note holding only the account's id in a
+  private storage folder (`deleted-accounts`). When a device has a person's things but they aren't
+  signed in, or their backup is refused, it asks the function (`gone`) and clears that person only on a
+  clear yes. A sign-out, an error, no connection, or removal by the organizer clears nothing.
 - **Sessions.** The Supabase session is kept in `localStorage` so the app works offline and
   across restarts. Everyone stays signed in until they sign out. Only Supabase saying
   the sign-in is over ends it; a busy server, a paused project or a Wi-Fi page doesn't.
   Signing out uses `scope: "local"`, so signing out on a shared tablet doesn't sign that
-  person out of their own phone. Signing out elsewhere is picked up and returns to the gate.
+  person out of their own phone. "Sign out on all devices" in Settings ends every session, and is
+  offered after a password change. An open app asks whether its sign-in still stands when it's opened
+  or brought back, so other devices notice then, or within the hour. Signing out elsewhere is picked up and returns to the gate.
 - **Shared devices.** Each signed-in person's data is kept under its own key
   (`store.switchPerson()`); switching people stashes one and loads the other. Bible keys and
   the device's look stay with the device.

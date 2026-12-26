@@ -106,6 +106,16 @@ try {
     await text(page, "#pwMsg"),
   );
 
+  check("it offers to sign out the other devices", await page.isVisible("#outOthers"));
+  await page.click("#outOthers");
+  await page.waitForTimeout(400);
+  check(
+    "and signs out only the others",
+    /scope=others/.test(fake.calls.findLast((c) => c.path === "/auth/v1/logout")?.query || "") &&
+      /Done ✓/.test(await text(page, "#pwMsg")),
+  );
+  fake.calls.length = 0;
+
   // 2. A new email: password, a look at the spelling, then the link.
   await page.click("#changeEmail");
   await page.fill("#newEmail", "not-an-email");
@@ -251,7 +261,116 @@ try {
   check("no page errors", !page.errors.length, page.errors.join(" | "));
   await ctx.close();
 
-  // 6. The organizer's account runs the family's app, so it has no delete button.
+  // 6. Mary's other devices. One is still signed in, one was signed out, and one is a shared
+  // tablet where Dad is signed in now.
+  const session = (id) => ({
+    access_token: `tok-${id}`,
+    token_type: "bearer",
+    expires_in: 3600,
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    refresh_token: `ref-${id}`,
+    user: { id, email: `${id}@example.com`, aud: "authenticated", user_metadata: { own_password: true } },
+  });
+  const device = async (who, saved, extra = {}) => {
+    const d = await signInPage(browser, site.url, fake, { seed: saved });
+    await d.ctx.addInitScript(
+      ([auth, more]) => {
+        if (localStorage.getItem("test-ready")) return;
+        localStorage.setItem("test-ready", "1");
+        if (auth) localStorage.setItem("bible-study:auth", JSON.stringify(auth));
+        for (const [k, v] of Object.entries(more)) localStorage.setItem(k, JSON.stringify(v));
+      },
+      [who && session(who), extra],
+    );
+    await d.page.goto(site.url);
+    await d.page.waitForTimeout(3000);
+    const all = await d.page.evaluate(() => JSON.stringify(localStorage));
+    const gate = await d.page.$eval("#gate", (g) => !g.hidden);
+    await d.ctx.close();
+    return { gate, hers: all.includes("planted the oak"), dads: all.includes("Dad's own.") };
+  };
+  const dadSeed = {
+    ...seed,
+    owner: "dad",
+    name: "Dad",
+    entries: { d1: { kind: "day", text: "Dad's own." } },
+  };
+  const still = await device("mary", seed);
+  check(
+    "a device still signed in clears itself and signs out",
+    !still.hers && still.gate,
+    JSON.stringify(still),
+  );
+  const out = await device(null, seed);
+  check("a device already signed out clears itself", !out.hers && out.gate, JSON.stringify(out));
+  const shared = await device("dad", dadSeed, { "bible-study:v1:person:mary": seed });
+  check(
+    "a shared tablet clears only the deleted person",
+    !shared.hers && shared.dads && !shared.gate,
+    JSON.stringify(shared),
+  );
+  // Never by mistake: signed out, removed by the organizer, or no answer.
+  const signedOut = await device(null, dadSeed);
+  check("someone who only signed out keeps everything", signedOut.dads, JSON.stringify(signedOut));
+  const removed = await device("ruth", { ...seed, owner: "ruth" });
+  check("someone the organizer removed keeps their writing on the device", removed.hers);
+  family.old = true;
+  const noAnswer = await device(null, seed);
+  family.old = false;
+  check("without a clear answer, nothing is cleared", noAnswer.hers);
+
+  // 7. Sign out on all devices.
+  {
+    const d = await signInPage(browser, site.url, fake, {
+      seed: { ...dadSeed, ...(process.env.SHOTS ? { style: "nativity", lookPicked: true } : {}) },
+      viewport: { width: 390, height: 844 },
+      ...(process.env.SHOTS ? { scale: 2 } : {}),
+    });
+    await d.page.goto(site.url);
+    await d.page.waitForTimeout(800);
+    await signIn(d.page, "dad@example.com", "olive-tree-7");
+    await openAccount(d.page);
+    if (process.env.SHOTS) {
+      await d.page.addStyleTag({ content: "[class*=buddy], [id*=uddy] { visibility: hidden !important }" });
+      await d.page.$eval("#mergeBackup", (b) => b.scrollIntoView({ block: "center" }));
+      await d.page.waitForTimeout(4000);
+    }
+    await shot(d.page, "8-account");
+    await d.page.click("#signOutAll");
+    await d.page.waitForTimeout(200);
+    await shot(d.page, "9-sign-out-all");
+    family.logoutDown = true;
+    await d.page.click("#allOut");
+    await d.page.waitForTimeout(1500);
+    check(
+      "with no connection it says the other devices are still signed in",
+      /still signed in/.test(await text(d.page, "#allOutMsg")) &&
+        (await d.page.$eval("#gate", (g) => g.hidden)),
+      await text(d.page, "#allOutMsg"),
+    );
+    family.logoutDown = false;
+    fake.calls.length = 0;
+    await d.page.click("#allOut");
+    await d.page.waitForTimeout(2000);
+    check(
+      "it signs out everywhere, and back to the sign-in page here",
+      ["others", "local"].every((scope) =>
+        fake.calls.some((c) => c.path === "/auth/v1/logout" && c.query.includes(`scope=${scope}`)),
+      ) && (await d.page.$eval("#gate", (g) => !g.hidden)),
+    );
+    check("their writing is kept for next time", Boolean((await store(d.page)).entries.d1));
+    await d.ctx.close();
+    family.ended = ["dad"];
+    const ended = await device("dad", dadSeed);
+    family.ended = [];
+    check(
+      "another device signs out when the app opens, and keeps the writing",
+      ended.gate && ended.dads,
+      JSON.stringify(ended),
+    );
+  }
+
+  // 8. The organizer's account runs the family's app, so it has no delete button.
   {
     const org = await signInPage(browser, site.url, fake, { seed: { ...seed, owner: "org" } });
     await org.page.goto(site.url);

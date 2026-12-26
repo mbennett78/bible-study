@@ -4,12 +4,23 @@ import {
   changeEmail,
   checkPassword,
   deleteMyAccount,
+  deletedAccounts,
   finishEmailChange,
   linkArrival,
+  signOut,
+  signOutOtherDevices,
+  soon,
 } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { backupIsLate, renderAccount, setSignedInUser, setupAccountButton, signedInUser } from "./account.js";
+import {
+  backupIsLate,
+  backupNow,
+  renderAccount,
+  setSignedInUser,
+  setupAccountButton,
+  signedInUser,
+} from "./account.js";
 import { savedNote } from "./settings-layout.js";
 import { RESET_KEY, STARTER_KEY, flag } from "./sign-in.js";
 
@@ -188,13 +199,42 @@ function emailChanged(email) {
     <button type="button" class="big-btn" data-cancel>Done</button>`);
 }
 
+/* ---------- Sign out on all devices ---------- */
+
+// Makes sure first, then signs out this device and every other one. Nothing they wrote is lost.
+export function askSignOutAll() {
+  fill(`<div class="wb-icon" aria-hidden="true">🔐</div>
+    <h2>Sign out on all devices?</h2>
+    <p>This signs you out here and on every other phone, tablet and computer. Everything you've written stays in your account.</p>
+    <p class="muted small-print">Other devices sign out the next time the app is used there with internet, or within the hour if it's open now. If someone knows your password, change it first.</p>
+    <button type="button" class="big-btn" id="allOut">Yes, sign out everywhere</button>
+    <p class="setup-key-status" id="allOutMsg" role="alert"></p>
+    <button type="button" class="wb-new" data-cancel>Stay signed in</button>`);
+  $("#allOut").onclick = async () => {
+    const go = $("#allOut"),
+      out = $("#allOutMsg");
+    go.disabled = true;
+    out.textContent = "Saving and signing out…";
+    try {
+      await soon(backupNow(), 6000);
+      await signOutOtherDevices(); // the others first: if it can't connect, nothing has changed
+      await signOut();
+      location.reload();
+    } catch (x) {
+      out.textContent = x.message;
+      go.disabled = false;
+    }
+  };
+  sheet.showModal();
+}
+
 /* ---------- Delete my account ---------- */
 
 // Explains what goes away, then asks for their password. Supabase checks it before deleting.
 export function askDelete() {
   fill(`<div class="wb-icon" aria-hidden="true">🗑️</div>
     <h2>Delete my account?</h2>
-    <p>This erases your account and everything in it: your notes, journal, highlights and reading progress. <strong>It can't be undone.</strong></p>
+    <p>This erases your account and everything in it, on all your devices: your notes, journal, highlights and reading progress. <strong>It can't be undone.</strong></p>
     <p class="muted small-print">Only want a new email? Use Change my email instead, and keep everything.</p>
     <button type="button" class="small" id="deleteCopy">Save a copy of my writing first</button>
     <form id="deleteForm">
@@ -216,8 +256,7 @@ export function askDelete() {
     go.disabled = true;
     out.textContent = "Deleting…";
     try {
-      await deleteMyAccount(password);
-      accountGone();
+      accountGone(await deleteMyAccount(password));
     } catch (x) {
       out.textContent = x.message;
       go.disabled = false;
@@ -227,13 +266,14 @@ export function askDelete() {
 }
 
 // The account is deleted: clear this person off the device, say so, then go to the sign-in page.
-function accountGone() {
+function accountGone(everywhere) {
   setWaiting("");
   backupIsLate(false);
   flag(STARTER_KEY, false);
   flag(RESET_KEY, false);
+  const { id } = signedInUser;
   setSignedInUser(null); // so no backup is tried
-  store.forgetPerson();
+  store.forgetPerson(id, { closing: true });
   sheet.addEventListener("close", () => location.reload(), { once: true });
   if (!sheet.open) {
     location.reload();
@@ -241,9 +281,27 @@ function accountGone() {
   }
   fill(`<div class="wb-icon" aria-hidden="true">👋</div>
     <h2>Your account is deleted</h2>
-    <p>Everything in it is erased, here and in your backup. If the app is on another phone or tablet, take it off there too.</p>
+    <p>Everything in it is erased, here and in your backup. ${everywhere ? "Your other phones and tablets clear themselves the next time the app opens there with internet." : "If the app is on another phone or tablet, take it off there too."}</p>
     <p class="muted">You're always welcome back. Just join again with the family code.</p>
     <button type="button" class="big-btn" data-cancel>Done</button>`);
+}
+
+// Clears anyone from this device who deleted their account on another one. It asks about people who
+// aren't signed in here. A plain sign-out, a lost connection, or the organizer removing someone never
+// clears anything.
+export async function clearDeletedPeople() {
+  const others = store.people().filter((id) => id !== signedInUser?.id);
+  for (const id of await deletedAccounts(others)) store.forgetPerson(id);
+}
+
+// Still signed in here, but the backup was refused: did they delete their account elsewhere?
+export async function clearIfDeleted() {
+  const id = signedInUser?.id;
+  if (!id || !(await deletedAccounts([id])).length || signedInUser?.id !== id) return;
+  setSignedInUser(null);
+  store.forgetPerson(id, { closing: true });
+  await signOut();
+  location.reload();
 }
 
 // Adds the window to the page, and looks for a confirmed email when the app opens or comes back.

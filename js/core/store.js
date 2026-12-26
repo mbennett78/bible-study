@@ -715,17 +715,32 @@ export const store = {
     save();
     return true;
   },
-  // Their account was deleted: takes their reading, notes and journal off this device, safety copy
-  // included. Anyone else who shares the device keeps theirs. Nothing more is saved until the app
-  // opens again, so a note still on the screen can't be written back.
-  forgetPerson() {
-    const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
-    const gone = state.owner;
-    state = fromSaved({ dataVersion: DATA_VERSION }, { ...device, owner: NOBODY });
-    closed = true;
+  // Everyone whose things are on this device: the last person here, and any set aside on a shared
+  // tablet.
+  people() {
+    const aside = `${KEY}:person:`;
     try {
-      for (const k of [`${KEY}:safety`, `${KEY}:safety-day`, `${KEY}:person:${gone}`])
-        localStorage.removeItem(k);
+      const ids = Object.keys(localStorage)
+        .filter((k) => k.startsWith(aside))
+        .map((k) => k.slice(aside.length));
+      return [...new Set([state.owner, ...ids])].filter((id) => id && id !== NOBODY);
+    } catch {
+      return [];
+    }
+  },
+  // Someone's account was deleted: takes their reading, notes and journal off this device, safety
+  // copy included. Anyone else who shares the device keeps theirs. "closing" is for when their
+  // screens are still open: nothing more is saved until the app opens again, so a note on the
+  // screen can't be written back.
+  forgetPerson(id, { closing = false } = {}) {
+    try {
+      localStorage.removeItem(`${KEY}:person:${id}`);
+      if (state.owner !== id) return;
+      const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
+      state = fromSaved({ dataVersion: DATA_VERSION }, { ...device, owner: NOBODY });
+      closed = closing;
+      localStorage.removeItem(`${KEY}:safety`);
+      localStorage.removeItem(`${KEY}:safety-day`);
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch {
       /* storage blocked */

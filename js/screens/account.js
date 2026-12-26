@@ -3,14 +3,24 @@ import {
   authEnabled,
   changePassword,
   checkPassword,
+  checkSignedIn,
   loadBackup,
   saveBackup,
   signOut,
+  signOutOtherDevices,
   soon,
 } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { NOT_CHECKED, askDelete, askNewEmail, emailWaiting, isOrganizerAccount } from "./account-changes.js";
+import {
+  NOT_CHECKED,
+  askDelete,
+  askNewEmail,
+  askSignOutAll,
+  clearIfDeleted,
+  emailWaiting,
+  isOrganizerAccount,
+} from "./account-changes.js";
 import { applyAppearance } from "./appearance.js";
 import { renderHome } from "./home.js";
 import { journalLocked, setJournalUnlocked } from "./journal-lock.js";
@@ -33,6 +43,7 @@ export let signedInUser = null;
 
 let lastBackup = "";
 let backupBusy = false;
+let signInAsked = 0; // when Supabase was last asked if this sign-in still stands
 
 // A new device whose backup couldn't be read at the start: the next one that arrives also brings
 // back name, text size and other choices. Remembered in case the app closes before then.
@@ -55,7 +66,8 @@ function wasLate() {
   }
 }
 
-// Each backup first brings in what the person's other devices saved, so an iPhone and an
+// First, at most once a minute, it asks whether they signed out on all their devices.
+// Each backup then brings in what the person's other devices saved, so an iPhone and an
 // iPad stay in step on their own: reading, journal, highlights and bookmarks.
 //   1. Read the saved backup. If it can't be read, stop, so nothing is saved over it.
 //   2. Add in anything new from it.
@@ -63,6 +75,10 @@ function wasLate() {
 export async function backupNow() {
   if (!signedInUser || backupBusy) return;
   backupBusy = true;
+  if (Date.now() - signInAsked > 60000) {
+    signInAsked = Date.now();
+    await checkSignedIn();
+  }
   try {
     const b = await loadBackup(); // throws if it can't be read, and then nothing is saved over it
     const settings = wasLate();
@@ -74,7 +90,7 @@ export async function backupNow() {
     if (await saveBackup(store.snapshot())) {
       lastBackup = new Date().toISOString();
       showBackupStatus();
-    }
+    } else await clearIfDeleted();
   } catch {
     /* offline: next change tries again */
   }
@@ -138,18 +154,24 @@ export function renderAccount() {
          <label class="field">Password you use now<span class="pw-wrap"><input id="oldPassword" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pw-show" data-show="oldPassword" aria-label="Show password" aria-pressed="false">Show</button></span></label>
          <label class="field">New password<span class="pw-wrap"><input id="newPassword" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="At least 6 letters or numbers"><button type="button" class="pw-show" data-show="newPassword" aria-label="Hide password" aria-pressed="true">Hide</button></span></label>
          <button class="small" id="savePassword">Save new password</button><p class="small-print" id="pwMsg" role="status"></p>
+         <button class="small" id="outOthers" hidden>Sign out my other devices</button>
          <p class="muted small-print">Forgot the one you use now? Sign out, then tap Forgot your password? on the sign-in screen.</p></details>
        <div class="acct-changes">
          <button class="small" id="changeEmail">Change my email</button>
          ${emailWaiting(signedInUser) ? `<p class="small-print">Waiting for you to tap the link we emailed to <strong>${esc(emailWaiting(signedInUser))}</strong>. Until then, keep signing in with ${esc(signedInUser.email || "your current email")}.</p>` : ""}
        </div>
-       <button class="small" id="signOutBtn">Sign out</button>
+       <div class="acct-out">
+         <button class="small" id="signOutBtn">Sign out</button>
+         <button class="small" id="signOutAll">Sign out on all devices</button>
+       </div>
        ${isOrganizerAccount(signedInUser) ? "" : `<div class="acct-delete"><button class="quiet-link" id="deleteAccount">Delete my account</button></div>`}`
     : `<p class="muted small-print">Not signed in.</p>`;
   showBackupStatus();
   $("#mergeBackup")?.addEventListener("click", bringInProgress);
   $("#savePassword")?.addEventListener("click", saveNewPassword);
+  $("#outOthers")?.addEventListener("click", signOutOthers);
   $("#changeEmail")?.addEventListener("click", askNewEmail);
+  $("#signOutAll")?.addEventListener("click", askSignOutAll);
   $("#deleteAccount")?.addEventListener("click", askDelete);
   $("#signOutBtn")?.addEventListener("click", () => {
     if (confirm("Sign out of Bible Study on this device?")) signOutHere($("#signOutBtn"));
@@ -201,12 +223,29 @@ async function saveNewPassword() {
     if (said !== "ok") throw new Error(NOT_CHECKED[said]);
     await changePassword(v);
     flag(STARTER_KEY, false);
-    out.textContent = "Saved ✓ Use this password next time you sign in.";
+    out.textContent =
+      "Saved ✓ Use this password next time you sign in. Your other devices are still signed in. Worried someone else got in? Sign them out too.";
+    $("#outOthers").hidden = false;
     $("#oldPassword").value = $("#newPassword").value = "";
   } catch (x) {
     out.textContent = x.message;
   }
   $("#savePassword").disabled = false;
+}
+
+// Offered after a new password: every device but this one has to sign in with it.
+async function signOutOthers() {
+  const btn = $("#outOthers"),
+    out = $("#pwMsg");
+  btn.disabled = true;
+  try {
+    await signOutOtherDevices();
+    btn.hidden = true;
+    out.textContent = "Done ✓ Your other devices will ask for the new password.";
+  } catch (x) {
+    out.textContent = x.message;
+  }
+  btn.disabled = false;
 }
 
 // Signs out: saves a last backup first (waiting no more than 6 seconds), then starts fresh.

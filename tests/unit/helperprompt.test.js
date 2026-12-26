@@ -32,7 +32,7 @@ test("counting the looks isn't about one person, so it runs before the check for
     "utf8",
   );
   const looks = admin.indexOf('action === "looks"');
-  const needsPerson = admin.indexOf("USER_ID.test(id)");
+  const needsPerson = admin.indexOf("if (!USER_ID.test(id))");
   assert.ok(looks > 0 && needsPerson > 0);
   assert.ok(looks < needsPerson);
 });

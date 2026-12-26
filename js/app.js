@@ -23,7 +23,7 @@ import {
   setupAccountButton,
   signedInUser,
 } from "./screens/account.js";
-import { afterSignIn, initAccountChanges } from "./screens/account-changes.js";
+import { afterSignIn, clearDeletedPeople, initAccountChanges } from "./screens/account-changes.js";
 import { applyAppearance } from "./screens/appearance.js";
 import {
   MAX_EXTRA_BIBLES,
@@ -161,6 +161,7 @@ async function startAccount() {
   // Someone already signed in here isn't kept waiting on a slow connection; someone who just signed
   // in gets longer, because this device has nothing of theirs yet.
   const wait = !signedInUser ? 15000 : navigator.onLine === false ? 300 : 2500;
+  clearDeletedPeople(); // anyone who deleted their account on another device
   if (!signedInUser) {
     setSignedInUser(
       await showGate(

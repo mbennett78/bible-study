@@ -88,6 +88,7 @@ export const SUPA = "https://family-test.supabase.co"; // matches the app's cont
 export function fakeSupabase(people, family = {}) {
   const calls = [];
   const backups = {};
+  const gone = []; // accounts deleted by their owners
   const duelPlayers = [],
     duelRows = []; // family duels
   const session = (u) => ({
@@ -144,6 +145,11 @@ export function fakeSupabase(people, family = {}) {
     if (url.pathname === "/auth/v1/user") {
       const p = people.find((x) => x.id === bearer(req));
       if (!p) return json(401, { msg: "invalid JWT" });
+      if (family.ended?.includes(p.id))
+        return json(403, {
+          error_code: "session_not_found",
+          msg: "Session from session_id claim does not exist",
+        });
       if (m === "PUT") {
         if (body.password === p.password)
           return json(422, {
@@ -156,10 +162,12 @@ export function fakeSupabase(people, family = {}) {
       }
       return json(200, user(p));
     }
+    if (url.pathname === "/auth/v1/logout" && family.logoutDown) return route.abort("internetdisconnected");
     if (url.pathname === "/auth/v1/logout") return route.fulfill({ status: 204, headers: cors });
     if (url.pathname === "/rest/v1/user_backups") {
       const id = bearer(req);
       if (m === "POST") {
+        if (!people.some((x) => x.id === id)) return json(409, { code: "23503", message: "no such person" });
         backups[id] = body;
         return json(201, []);
       }
@@ -272,9 +280,12 @@ export function fakeSupabase(people, family = {}) {
       if (people[i].app?.role === "organizer") return json(403, { error: "organizer" });
       if (people[i].password !== body.password) return json(403, { error: "wrong" });
       delete backups[people[i].id];
+      gone.push(people[i].id);
       people.splice(i, 1);
-      return json(200, { ok: true });
+      return json(200, { ok: true, everywhere: true });
     }
+    if (url.pathname === "/functions/v1/family-admin" && body.action === "gone" && !family.old)
+      return json(200, { gone: body.ids.filter((id) => gone.includes(id)) });
     if (url.pathname === "/functions/v1/family-admin") {
       const p = people.find((x) => x.id === bearer(req));
       if (!p || p.app?.role !== "organizer") return json(403, { error: "not_allowed" });
