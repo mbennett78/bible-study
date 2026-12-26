@@ -37,7 +37,7 @@ const SHELL = [
   ]),
   ...inFolder("js/content", [
     "bookstats", "daily", "glossary", "guide", "history", "intros", "notes", "notes-more", "outlines",
-    "prompts", "topics", "verse-notes", "whatsnew",
+    "prompts", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
   ...inFolder("js/chapters", [

@@ -13,6 +13,7 @@ import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
 import { chapterButtons } from "./passage-picker.js";
 import { openChapter } from "./reader.js";
+import { showRefList } from "./resources.js";
 import { audienceNoteHtml } from "./study-sheet.js";
 
 /* ---------- Progress tracker ---------- */
@@ -151,6 +152,7 @@ export function renderPath() {
       <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${Math.round((done / list.length) * 100)}%</span></div>
       <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
+      ${next ? `<button class="sn-helps" id="pathHelps"><span aria-hidden="true">📚</span> Reference &amp; Resources for ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}</button>` : ""}
       ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong><span>${esc(plan.note)}</span></p>` : `<p class="sn-today"><span>${paceText}</span></p>`}
       <p class="muted small-print">${chapters(done)} of ${chapters(list.length)} chapters read · started ${fmtDate(started)}</p>
     </section>
@@ -209,6 +211,11 @@ export function renderPath() {
   });
   $("#continuePath")?.addEventListener("click", () => {
     goPassage(next.book, next.chapter);
+  });
+  // The same chapter, with its study helps already pulled out.
+  $("#pathHelps")?.addEventListener("click", async () => {
+    await goPassage(next.book, next.chapter);
+    showRefList();
   });
   view.querySelectorAll("[data-b]").forEach((b) =>
     b.addEventListener("click", () => {

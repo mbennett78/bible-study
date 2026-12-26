@@ -92,8 +92,8 @@ try {
   );
   check(
     "everything else is under them, Print too",
-    ["verses", "views", "xref", "words", "strongs", "mine", "search", "sources", "print"].every((x) =>
-      tiles.some((t) => t[0] === x),
+    ["verses", "views", "watch", "xref", "words", "strongs", "mine", "search", "sources", "print"].every(
+      (x) => tiles.some((t) => t[0] === x),
     ),
     tiles.map((t) => t[0]).join(),
   );
@@ -108,10 +108,11 @@ try {
   );
   check(
     "each kind of tool has its own labeled box, in its own color",
-    boxes.length === 2 &&
+    boxes.length === 3 &&
       /^Study the verses/.test(boxes[0]) &&
-      /^Notes and tools/.test(boxes[1]) &&
-      boxes[0].split("|")[1] !== boxes[1].split("|")[1],
+      /^Learn from others/.test(boxes[1]) &&
+      /^Notes and tools/.test(boxes[2]) &&
+      new Set(boxes.map((b) => b.split("|")[1])).size === 3,
     boxes.join(" ; "),
   );
   check(
@@ -142,6 +143,52 @@ try {
     await page.click("#refDrawer .ref-all");
     await page.waitForTimeout(100);
   }
+  // The video library: short, everyone listed alike and A to Z, every link out to their own channel
+  await page.click('.ref-tile[data-tab="watch"]');
+  const shelves = await page.$$eval(".lib-shelf", (a) =>
+    a.map((u) =>
+      [...u.querySelectorAll("a")].map((x) => [
+        x.querySelector("strong").textContent,
+        x.href,
+        x.target,
+        x.offsetHeight,
+      ]),
+    ),
+  );
+  check(
+    "the video library is short, A to Z, and opens each teacher's own channel",
+    shelves.flat().length <= 12 &&
+      shelves.every(
+        (s) =>
+          s.map((x) => x[0]).join() ===
+          s
+            .map((x) => x[0])
+            .sort()
+            .join(),
+      ) &&
+      shelves
+        .flat()
+        .every(
+          (x) =>
+            /^https:\/\/www\.youtube\.com\/.+\/search\?query=Genesis/.test(x[1]) &&
+            x[2] === "_blank" &&
+            x[3] >= 48,
+        ),
+    JSON.stringify(shelves),
+  );
+  // A teacher with nothing on this chapter: look through the whole book, or all their videos
+  const links = () => page.$$eval(".lib-shelf a", (a) => a.map((x) => x.href));
+  await page.click('[data-reach="book"]');
+  const wide = await links();
+  await page.click('[data-reach="all"]');
+  const every = await links();
+  check(
+    "it can look through the whole book, or open a teacher's own page",
+    wide.every((x) => /query=Genesis(%20overview)?$/.test(x)) && every.every((x) => !/search/.test(x)),
+    `${wide[1]} ${every[1]}`,
+  );
+  await page.click('[data-reach="chapter"]');
+  await page.click("#refDrawer .ref-all");
   await page.click('.ref-tile[data-tab="words"]');
   await page.waitForTimeout(200);
   const back = await page
