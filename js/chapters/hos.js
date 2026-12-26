@@ -40,7 +40,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["Children with message names", "God told Hosea to marry Gomer, and their children's names were messages: Jezreel, Lo-ruhamah (\"not pitied\"), and Lo-ammi (\"not My people\") (1:4-9). Then God promised to reverse them. Paul quotes this about Gentiles becoming God's people (Romans 9:25-26).", "strong", ["stuartM", "garrettH"]],
       ["The last good years", "Hosea preached in the northern kingdom at about the same time as Isaiah and Micah did in Judah, from around 750 BC. The country was rich under Jeroboam II, then fell into murders and quick changes of king. Within about thirty years Assyria had ended it. Hosea is the only writing prophet who came from the north himself.", "good", ["cam_hos_1", "ell_hos_1"]],
     ],
-    w: [["רָחַם", "racham", "H7355", "to have compassion", "Tender love, related to the word for womb. Lo-ruhamah means \"she has not received compassion,\" but God promises, \"I will have compassion\" (2:23).", ["halot", "smithB"]]],
+    w: [["רָחַם", "racham", "H7355", "to have compassion", "Tender love, related to the word for womb. Lo-ruhamah means \"she has not received compassion,\" but God promises, \"I will also have compassion\" (2:23).", ["halot", "smithB"]]],
     refs: [["ROM.9", "Romans 9:25-26", "Not My people, now My people"], ["1PE.2", "1 Peter 2:10", "Once not a people, now God's people"], ["2KI.14", "2 Kings 14:23-29", "Jeroboam II"]],
   },
   2: {
@@ -72,7 +72,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
   4: {
     intro: "God brings a case against Israel: \"There is no faithfulness or kindness or knowledge of God in the land.\" Swearing, lying, murder, stealing and adultery spread. \"My people are destroyed for lack of knowledge.\" The priests have forgotten God's law, and the people consult wooden idols.",
     v: [
-      ["4:1", "No knowledge of God in the land", "The LORD brings a charge against Israel: there is no faithfulness, no love and no knowledge of God in the land. Every other sin follows (4:2)."],
+      ["4:1", "No faithfulness or kindness or knowledge of God in the land", "The LORD brings a charge against Israel: there is no faithfulness, no love and no knowledge of God in the land. Every other sin follows (4:2)."],
       ["4:6", "My people are destroyed for lack of knowledge", "My people are destroyed for lack of knowledge. The priests rejected God's teaching, and the people perished for not knowing Him."],
       ["4:9", "Like people, like priest", "Like people, like priest. Those who should have led the people to God sinned just as they did, and both will answer for it."],
     ],
@@ -90,7 +90,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["5:13", "Ephraim went to Assyria", "When Israel saw its sickness, it went to Assyria for help. But the king of Assyria could not cure them."],
       ["5:15", "In their affliction they will earnestly seek Me", "God will withdraw until they admit their guilt and seek His face. In their distress they will look for Him."],
     ],
-    bg: [["Running to Assyria", "\"When Ephraim saw his sickness... he went to Assyria\" (5:13). King Menahem paid a huge tribute to the Assyrian king (2 Kings 15:19-20), and Tiglath-pileser's own records list \"Menahem of Samaria\" among those who paid.", "strong", ["stuartM", "kitchen"]]],
+    bg: [["Running to Assyria", "\"When Ephraim saw his sickness... then Ephraim went to Assyria\" (5:13). King Menahem paid a huge tribute to the Assyrian king (2 Kings 15:19-20), and Tiglath-pileser's own records list \"Menahem of Samaria\" among those who paid.", "strong", ["stuartM", "kitchen"]]],
     refs: [["2KI.15", "2 Kings 15:19-20", "Menahem pays Assyria"], ["PSA.119", "Psalm 119:67", "Before I was afflicted I went astray"]],
   },
   6: {
@@ -108,7 +108,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
     refs: [["MAT.9", "Matthew 9:13", "I desire compassion, not sacrifice"], ["MAT.12", "Matthew 12:7", "Jesus quotes Hosea 6:6"], ["1CO.15", "1 Corinthians 15:4", "Raised on the third day"]],
   },
   7: {
-    intro: "Israel's sins are like a baker's oven, burning all night. \"Ephraim is a cake not turned,\" burned on one side and raw on the other. Ephraim is like a silly dove, flying to Egypt and Assyria instead of to God. \"They do not cry to Me from their heart.\"",
+    intro: "Israel's sins are like a baker's oven, burning all night. \"Ephraim has become a cake not turned,\" burned on one side and raw on the other. Ephraim is like a silly dove, flying to Egypt and Assyria instead of to God. \"They do not cry to Me from their heart.\"",
     v: [
       ["7:8", "A cake not turned", "Ephraim is like a flat cake not turned over, burned on one side and raw on the other. Its faith is half-hearted."],
       ["7:11", "Like a silly dove, without sense", "Israel is like a silly dove, flying to Egypt and then to Assyria for help, but never to God."],
@@ -185,10 +185,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
     refs: [["GEN.32", "Genesis 32:24-30", "Jacob wrestles"], ["MIC.6", "Micah 6:8", "Do justice, love kindness"], ["REV.3", "Revelation 3:17", "I am rich"]],
   },
   13: {
-    intro: "Ephraim now kisses calves. They will be like morning mist and chaff. \"I have been the LORD your God since the land of Egypt; you were not to know any god except Me.\" When they were satisfied, their hearts became proud and they forgot God. Yet: \"Shall I ransom them from the power of Sheol?... O Death, where are your thorns? O Sheol, where is your sting?\"",
+    intro: "Ephraim now kisses calves. They will be like morning mist and chaff. \"I have been the LORD your God since the land of Egypt; and you were not to know any god except Me.\" When they were satisfied, their hearts became proud and they forgot God. Yet: \"Shall I ransom them from the power of Sheol?... O Death, where are your thorns? O Sheol, where is your sting?\"",
     v: [
       ["13:4", "There is no savior besides Me", "I am the LORD your God ever since Egypt. You know no God but Me, and there is no Savior besides Me."],
-      ["13:6", "As they had their pasture, they became satisfied... and forgot Me", "When God fed them, they were satisfied, became proud and forgot Him. Comfort can make us forget the One who gave it."],
+      ["13:6", "As they had their pasture, they became satisfied, and... forgot Me", "When God fed them, they were satisfied, became proud and forgot Him. Comfort can make us forget the One who gave it."],
       ["13:14", "O Death, where are your thorns?", "Paul quotes this in 1 Corinthians 15:55."],
     ],
     bg: [["\"O Death, where are your thorns?\"", "\"Shall I ransom them from the power of Sheol? ... O Death, where are your thorns? O Sheol, where is your sting?\" (13:14). Paul quotes this in his great chapter on the resurrection (1 Corinthians 15:55).", "strong", ["stuartM", "garrettH"]]],

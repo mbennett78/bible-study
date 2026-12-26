@@ -157,6 +157,9 @@ create policy "own ai usage read" on public.ai_usage for select to authenticated
 --   * Hard stop at monthly_limit questions or monthly_cents of estimated cost.
 -- Cost uses Claude Haiku 5.5's prices: $0.10 per million tokens read, $0.50 per million
 -- written (a token is about 3/4 of a word). take = false only checks; take = true saves a place.
+-- The study-partner function sends the limits, but any signed-in person could call ai_month
+-- themselves with bigger ones. So the first step brings them down to the most this family allows.
+-- To raise a limit above the usual one, change it here as well as in the Supabase secrets.
 drop function if exists public.ai_take_turn(int, int, int);
 create or replace function public.ai_month(monthly_limit int, monthly_cents int, per_person int, warn_pct int, take boolean)
 returns json language plpgsql security definer set search_path = public as $$
@@ -166,6 +169,9 @@ declare
   mine int; n_month int; spent numeric; per_q numeric; owed int; pct numeric; turn bigint;
 begin
   if uid is null then return json_build_object('ok', false, 'why', 'signin'); end if;
+  monthly_limit := greatest(1, least(coalesce(monthly_limit, 12000), 12000));
+  monthly_cents := greatest(1, least(coalesce(monthly_cents, 900), 900));
+  per_person := greatest(0, least(coalesce(per_person, 100), 100));
   if take then perform pg_advisory_xact_lock(7316); end if;
   select count(*), coalesce(sum(input_tokens * 0.10 + output_tokens * 0.50), 0) / 10000.0
     into n_month, spent from ai_usage where created_at >= month_start;
@@ -227,7 +233,7 @@ create table if not exists public.duels (
   to_id uuid not null references auth.users (id) on delete cascade,
   from_name text not null check (char_length(from_name) between 1 and 40),
   to_name text not null check (char_length(to_name) between 1 and 40),
-  questions text[] not null check (array_length(questions, 1) between 1 and 20),
+  questions text[] not null check (cardinality(questions) between 1 and 20),
   from_score int check (from_score between 0 and 400),
   from_marks text check (from_marks ~ '^[01]{0,20}$'),
   to_score int check (to_score between 0 and 400),

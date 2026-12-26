@@ -110,9 +110,9 @@ const chapters = {
       ["12:3", "Consider Him who has endured such hostility by sinners", "When we grow weary, we look at what Jesus endured. His endurance strengthens ours.", "scripture", ["lane"]],
       ["12:7-8", "It is for discipline that you endure; God deals with you as with sons", "Hard things in a believer's life are not signs that God has abandoned them but that He is training them as His children.", "scripture", ["bruceH"]],
       ["12:12-13", "Strengthen the hands that are weak and the knees that are feeble", "Quoting Isaiah 35:3. Believers help each other keep going, making straight paths so the lame are healed, not further hurt.", "scripture", ["lane"]],
-      ["12:15", "See to it that no root of bitterness springing up causes trouble", "Bitterness spreads like a weed and can defile many. The church watches out for one another.", "scripture", ["bruceH"]],
+      ["12:15", "That no root of bitterness springing up causes trouble", "Bitterness spreads like a weed and can defile many. The church watches out for one another.", "scripture", ["bruceH"]],
       ["12:18-21", "You have not come to a mountain that can be touched", "Sinai was fire, darkness, gloom and terror (Exodus 19). Even Moses trembled.", "scripture", ["bruceH"]],
-      ["12:24", "Jesus, the mediator of a new covenant, and the sprinkled blood, which speaks better than the blood of Abel", "Abel's blood cried out for justice (Genesis 4:10). Jesus' blood speaks forgiveness.", "scripture", ["lane"]],
+      ["12:24", "Jesus, the mediator of a new covenant, and to the sprinkled blood, which speaks better than the blood of Abel", "Abel's blood cried out for justice (Genesis 4:10). Jesus' blood speaks forgiveness.", "scripture", ["lane"]],
     ],
     bg: [["The stadium", "The picture in 12:1-2 comes from Greek athletic games. Runners stripped off anything heavy, kept their eyes on the finish, and ran before a packed stadium. The \"witnesses\" are the faithful of chapter 11, whose lives testify that faith is worth it.", "good", ["lane", "guthrieH"]]],
     w: [["agōn", "ah-GOHN", "G73", "race, contest", "The word for an athletic contest, the root of our word \"agony.\" The Christian life is a long-distance race, not a sprint.", ["bdag"]],
@@ -238,7 +238,7 @@ const chapters = {
   "1CO.15": {
     v: [
       ["15:1-2", "The gospel which I preached to you, which also you received, in which also you stand", "The gospel is something received, stood on, and held fast.", "scripture", ["feeC"]],
-      ["15:4", "He was buried, and He was raised on the third day", "The burial shows He truly died; the third day ties the resurrection to a date and a real tomb.", "scripture", ["thiselton"]],
+      ["15:4", "He was buried, and that He was raised on the third day", "The burial shows He truly died; the third day ties the resurrection to a date and a real tomb.", "scripture", ["thiselton"]],
       ["15:8-10", "Last of all, as to one untimely born, He appeared to me also", "Paul counts himself the least of the apostles because he persecuted the church. \"By the grace of God I am what I am.\"", "scripture", ["garland"]],
       ["15:17-19", "If Christ has not been raised, your faith is worthless; you are still in your sins", "Paul ties everything to a real event. Christianity stands or falls on the resurrection.", "scripture", ["feeC"]],
       ["15:22", "As in Adam all die, so also in Christ all will be made alive", "As in Romans 5, Adam and Christ are the two heads of humanity.", "scripture", ["thiselton"]],

@@ -45,7 +45,8 @@
     <span class="top-title" id="topTitle"></span>
     <span class="top-ref">
     <button class="step-btn" id="topPrev" aria-label="Previous chapter">‹</button>
-    <button class="ref-button" id="refButton" aria-label="Choose book and chapter">
+    <button class="ref-button" id="refButton">
+      <span class="sr-only">Choose book and chapter, now at</span>
       <span id="refLabel">John 1</span>
       <span class="ref-hint" aria-hidden="true">Books</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -99,11 +100,13 @@
   <main>
     <!-- Home: choose a path, pick up where you left off, jump anywhere -->
     <section id="view-home" class="view" aria-label="Home">
+      <h1 class="sr-only">Bible Study</h1>
       <div id="homeView"></div>
     </section>
 
     <!-- Read -->
     <section id="view-read" class="view" aria-label="Read">
+      <h1 class="sr-only">Read the Bible</h1>
       <div class="read-mode" role="group" aria-label="How to read">
         <button type="button" data-readmode="plain" aria-pressed="false"><span class="rm-pic" aria-hidden="true">📖</span> Bible only</button>
         <button type="button" data-readmode="study" aria-pressed="true"><span class="rm-pic" aria-hidden="true">🎓</span> Study Bible</button>
@@ -122,7 +125,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg>
           <span>Read aloud</span>
         </button>
-        <span class="text-btns" role="group" aria-label="Size of the Bible words"><button type="button" id="textLess" aria-label="Smaller words">A−</button><button type="button" id="textMore" aria-label="Larger words">A+</button></span>
+        <span class="text-btns" role="group" aria-label="Size of the Bible words"><button type="button" id="textLess" aria-label="A−, smaller words">A−</button><button type="button" id="textMore" aria-label="A+, larger words">A+</button></span>
         <button type="button" class="listen-more" id="listenMore" aria-expanded="false" aria-controls="listenBar">More <span aria-hidden="true">▾</span><span class="sr-only"> read-aloud choices: volume, speed, sleep timer, repeat, read to me</span></button>
         <label class="listen-ctl" id="volumeCtl">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -149,9 +152,9 @@
       <article class="reader" id="reader" aria-live="polite"></article>
       <div id="flourish"></div>
       <div id="passageArt" hidden></div>
-      <nav class="chapter-nav end-nav" aria-label="Chapter navigation">
-        <button id="prevCh2" aria-label="Previous chapter">‹ Previous<small></small></button>
-        <button id="nextCh2" class="go-next" aria-label="Next chapter">Next chapter ›<small></small></button>
+      <nav class="chapter-nav end-nav" aria-label="Next and previous chapter, after the Bible text">
+        <button id="prevCh2">‹ Previous<small></small></button>
+        <button id="nextCh2" class="go-next">Next chapter ›<small></small></button>
       </nav>
       <section class="notes-card" id="studyNotes" aria-label="Study notes"></section>
       <div class="reader-actions">
@@ -190,8 +193,8 @@
         </details>
       </div>
       <nav class="chapter-nav" aria-label="Chapter navigation">
-        <button id="prevCh" aria-label="Previous chapter">‹ <span></span></button>
-        <button id="nextCh" aria-label="Next chapter"><span></span> ›</button>
+        <button id="prevCh">‹ <span></span><span class="sr-only"> previous chapter</span></button>
+        <button id="nextCh"><span></span><span class="sr-only"> next chapter</span> ›</button>
       </nav>
       <p class="narrator muted small-print" id="narrator" hidden></p><p class="copyright" id="copyright"></p>
     </section>

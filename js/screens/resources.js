@@ -1,7 +1,7 @@
 // The Reference & Resources panel.
 import { eraFor } from "../content/history.js";
 import { ABOUT, EVIDENCE, sourceText, sourceUrl } from "../content/notes.js";
-import { LIBRARY, watchUrl } from "../content/teachers.js";
+import { LIBRARY, channelUrl, readVideos, videoUrl } from "../content/teachers.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -241,6 +241,7 @@ function wireRef(el, book, chapter) {
   el.querySelectorAll("[data-tab]").forEach((b) =>
     b.addEventListener("click", () => {
       notesTab = b.dataset.tab;
+      teacherVideos ||= null; // if the list didn't load last time, try again
       if (["strongs", "words", "views", "sources", "history", "where"].includes(notesTab)) buddyNerd();
       const from = !b.dataset.tab && el.dataset.at;
       renderNotes(book, chapter);
@@ -249,6 +250,9 @@ function wireRef(el, book, chapter) {
       el.querySelector(from ? `.ref-tile[data-tab="${from}"]` : ".ref-all")?.focus({ preventScroll: true });
     }),
   );
+  // The list of videos is on its way: draw the library when it's here, if this page is still open.
+  const wait = el.querySelector("[data-videos-wait]");
+  if (wait) loadTeacherVideos().then(() => wait.isConnected && renderNotes(book, chapter));
   el.querySelectorAll("[data-reach]").forEach((b) =>
     b.addEventListener("click", () => {
       libraryReach = b.dataset.reach;
@@ -298,36 +302,109 @@ function mineHtml(book, chapter) {
 // How wide the video library looks: this "chapter", the whole "book", or "all" of a teacher's videos.
 let libraryReach = "chapter";
 
-// The video library: a few shelves of teachers, all listed the same plain way. Each row opens that
-// teacher's own channel.
-//   1. The choices at the top set what every row searches for, so a teacher with nothing on this
-//      chapter can still be searched for the whole book, or opened at their front page.
-//   2. Then come the shelves. A book overview always searches for the book.
+// Which video is about which passage. It is fetched the first time someone opens the video library:
+// null until then, and false if it couldn't be had.
+let teacherVideos = null;
+function loadTeacherVideos() {
+  return import("../content/teacher-videos.js").then(
+    (m) => (teacherVideos = m.VIDEOS),
+    () => (teacherVideos = false),
+  );
+}
+
+// The links to one teacher's videos. Two with the same verses are told apart by their topic, their
+// part number, or else a plain count.
+function videoLinks(book, videos) {
+  const used = {};
+  return `<ul class="lib-videos">${videos
+    .map(({ overview, verses, part, code, topic }) => {
+      const name = BOOK_BY_ID[book].name;
+      const wholeBook = overview && verses === `1–${BOOK_BY_ID[book].chapters}`;
+      let label = wholeBook ? `All of ${name}` : refName({ book, chapter: verses });
+      if (part) label += `, part ${part}`;
+      else if (!topic) {
+        used[label] = (used[label] || 0) + 1;
+        if (used[label] > 1) label += ` (${used[label]})`;
+      }
+      return `<li><a href="${esc(videoUrl(code))}" target="_blank" rel="noopener">${esc(label)}${topic ? `<small>${esc(topic)}</small>` : ""}</a></li>`;
+    })
+    .join("")}</ul>`;
+}
+
+// One teacher's row, which opens to their videos. A long set is folded up by chapter.
+function teacherRow(book, { name, who }, videos) {
+  const count = (n) => `${n} video${n > 1 ? "s" : ""}`;
+  let inside = videoLinks(book, videos);
+  if (videos.length > 12 && videos.some((v) => v.from !== videos[0].from)) {
+    const chapters = [...new Set(videos.map((v) => v.from))];
+    inside = chapters
+      .map((c) => {
+        const these = videos.filter((v) => v.from === c);
+        return `<details class="lib-chapter"><summary>${esc(refName({ book, chapter: c }))} <small>${count(these.length)}</small></summary>${videoLinks(book, these)}</details>`;
+      })
+      .join("");
+  }
+  return `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${count(videos.length)}</span></summary>${inside}</details></li>`;
+}
+
+// Whether a teacher is on more than one shelf.
+const onTwoShelves = (id) => LIBRARY.filter((shelf) => shelf.people.some((p) => p.id === id)).length > 1;
+
+// The video library: a few shelves of teachers, all listed the same plain way.
+//   1. The choices at the top set how wide to look: this chapter, the whole book, or everything.
+//   2. For a chapter or a book, only teachers who really have a video on it are shown, and a shelf
+//      with nobody left on it is dropped. "All their videos" lists everyone, by channel.
+//   3. The note under the choices says so when no teacher has a video on this chapter itself.
 function libraryHtml(book, chapter) {
   const passage = refName({ book, chapter }),
-    name = BOOK_BY_ID[book].name;
-  // 1. What to look for
+    name = BOOK_BY_ID[book].name,
+    oneChapter = BOOK_BY_ID[book].chapters === 1;
+  // 1. How wide to look. If the list of videos couldn't be had, there are still the channels.
   const reaches = [
     ["chapter", passage],
     ["book", `All of ${name}`],
     ["all", "All their videos"],
-  ].filter(([id]) => id !== "book" || BOOK_BY_ID[book].chapters > 1);
-  const reach = reaches.some(([id]) => id === libraryReach) ? libraryReach : "chapter";
+  ].filter(([id]) => (id !== "book" || !oneChapter) && (teacherVideos || id === "all"));
+  const reach = reaches.some(([id]) => id === libraryReach) ? libraryReach : reaches[0][0];
   const choices = reaches.map(
     ([id, label]) =>
       `<button type="button" data-reach="${id}" aria-pressed="${id === reach}">${esc(label)}</button>`,
   );
   // 2. The shelves
+  const listed = new Set();
+  let onTopic = 0;
   const shelves = LIBRARY.map(({ title, whole, people }) => {
-    const topic = reach === "all" ? "" : whole || reach === "book" ? name : passage;
-    const rows = people.map(
-      ({ name: teacher, who, channel }) =>
-        `<li><a href="${esc(watchUrl(channel, topic && whole ? `${topic} overview` : topic))}" target="_blank" rel="noopener"><span><strong>${esc(teacher)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${esc(topic || "Videos")} ↗</span></a></li>`,
-    );
-    return `<section class="ref-box" data-tone="${REF_TONE.watch}"><h3 class="ref-group">${esc(title)}</h3><ul class="lib-shelf">${rows.join("")}</ul></section>`;
+    const rows = people.map((person) => {
+      if (reach === "all") {
+        if (listed.has(person.id)) return "";
+        listed.add(person.id);
+        return `<li><a href="${esc(channelUrl(person.channel))}" target="_blank" rel="noopener"><span><strong>${esc(person.name)}</strong><small>${esc(person.who)}</small></span><span class="lib-topic">Videos ↗</span></a></li>`;
+      }
+      const videos = readVideos(teacherVideos[person.id]?.[book.toLowerCase()]).filter(
+        (v) =>
+          (reach === "book" || (v.from <= chapter && v.to >= chapter)) &&
+          // Someone on two shelves has the whole-book videos on one and the rest on the other.
+          (!onTwoShelves(person.id) || v.overview === !!whole),
+      );
+      onTopic += videos.filter((v) => !v.overview).length;
+      return videos.length ? teacherRow(book, person, videos) : "";
+    });
+    const shown = rows.join("");
+    return shown
+      ? `<section class="ref-box" data-tone="${REF_TONE.watch}"><h3 class="ref-group">${esc(title)}</h3><ul class="lib-shelf">${shown}</ul></section>`
+      : "";
   });
+  // 3. What was found
+  const found =
+    teacherVideos === false
+      ? "The list of videos didn't load, so here is each teacher's channel."
+      : reach === "all"
+        ? "Each name opens that teacher's own channel."
+        : onTopic
+          ? "Tap a name to see the videos."
+          : `None of these teachers has a video on ${esc(reach === "book" ? name : passage)} by itself yet, but these cover the whole book.`;
   return `<div class="lib-reach" role="group" aria-label="What to look for">${choices.join("")}</div>
-    <p class="muted small-print lib-note">Not every teacher covers every chapter. If nothing comes up, ${reaches.length > 2 ? `try All of ${esc(name)}` : "try All their videos"}.</p>
+    <p class="muted small-print lib-note">${found}</p>
     ${shelves.join("")}
     <p class="muted small-print lib-note">Listed A to Z. These teachers come from different churches and don't agree on everything. What you watch is up to you.</p>`;
 }
@@ -392,7 +469,10 @@ export function renderNotes(book, chapter) {
         strongs: () =>
           `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`,
         mine: () => mineHtml(book, chapter),
-        watch: () => libraryHtml(book, chapter),
+        watch: () =>
+          teacherVideos === null
+            ? `<p class="notes-wait" role="status" data-videos-wait>Getting the list of videos…</p>`
+            : libraryHtml(book, chapter),
         search: wordSearchHtml,
       }[notesTab];
   if (plain) {
@@ -450,7 +530,7 @@ export function renderNotes(book, chapter) {
     body =
       s2.id !== "views"
         ? list(s2.items)
-        : `${other.length < s2.items.length ? `<h4 class="views-part">Different Christian views</h4>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h4 class="views-part">Other religious perspectives</h4>${list(other)}` : ""}`;
+        : `${other.length < s2.items.length ? `<h3 class="views-part">Different Christian views</h3>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h3 class="views-part">Other religious perspectives</h3>${list(other)}` : ""}`;
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang)
       body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;

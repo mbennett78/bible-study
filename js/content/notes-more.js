@@ -35,7 +35,7 @@ export const MORE_NOTES = {
         { ref: "7:3", head: "Shear-jashub", ev: "scripture", src: ["motyer"], text: "Isaiah brings his son, whose name means \"a remnant will return.\" The name itself is a message: judgment will come, but God will keep a remnant." },
         { ref: "7:4", head: "Two smoldering stubs", ev: "scripture", src: ["oswalt"], text: "God calls the two attacking kings \"two stubs of smoldering firebrands\": all smoke, almost burned out. Within a few years Assyria crushed them both, as Isaiah said (7:16)." },
         { ref: "7:9", head: "If you will not believe, you will not last", ev: "strong", src: ["motyer", "halot"], text: "A wordplay in Hebrew: \"If you do not stand firm (ta'aminu) in faith, you will not stand firm (te'amenu) at all.\" Both come from the root aman, the root of \"amen.\"" },
-        { ref: "7:11", head: "Ask for a sign", ev: "scripture", src: ["oswalt"], text: "God invites Ahaz to ask for any sign, \"deep as Sheol or high as heaven.\" Ahaz answers with pious words, \"I will not test the LORD,\" but he had already decided to trust Assyria instead (2 Kings 16:7)." },
+        { ref: "7:11", head: "Ask for a sign", ev: "scripture", src: ["oswalt"], text: "God invites Ahaz to ask for any sign, \"deep as Sheol or high as heaven.\" Ahaz answers with pious words, \"I will not ask, nor will I test the LORD!\" but he had already decided to trust Assyria instead (2 Kings 16:7)." },
         { ref: "7:14", head: "The virgin will be with child", ev: "debated", src: ["oswalt", "motyer", "france"], text: "\"The Lord Himself will give you a sign: Behold, a virgin will be with child and bear a son, and she will call His name Immanuel.\" Scholars discuss the Hebrew word almah and whether there was also a child in Ahaz's day; see Scholars and views. Matthew 1:23 quotes it of Jesus' birth." },
         { ref: "7:15", head: "Curds and honey", ev: "good", src: ["oswalt"], text: "Simple food of a land that had gone back to pasture. Before the child is old enough to choose right from wrong, the land of the two threatening kings will be deserted (7:16)." },
         { ref: "7:20", head: "A razor hired from beyond the River", ev: "scripture", src: ["motyer"], text: "The help Ahaz paid for would become the judgment: Assyria, from beyond the Euphrates, would shave Judah bare. Being shaved was a deep humiliation (2 Samuel 10:4)." },
@@ -124,7 +124,7 @@ export const MORE_NOTES = {
       ] },
       { id: "words", title: "Hebrew words", lang: "Hebrew", items: [
         { word: "מוֹצָאֹת", say: "motsaot", strongs: "H4163", means: "goings forth, origins", ev: "debated", src: ["halot", "waltke"], text: "From the verb yatsa, \"to go out.\" It is the same root as \"will go forth\" earlier in the verse: He will go forth from Bethlehem, and His goings forth are from of old." },
-        { word: "אֶפְרָתָה", say: "Ephrathah", strongs: "H672", means: "fruitful", ev: "good", src: ["halot"], text: "The old clan name of the Bethlehem area. David's father Jesse is called \"an Ephrathite of Bethlehem in Judah\" (1 Samuel 17:12)." },
+        { word: "אֶפְרָתָה", say: "Ephrathah", strongs: "H672", means: "fruitful", ev: "good", src: ["halot"], text: "The old clan name of the Bethlehem area. David's father Jesse is called \"the Ephrathite of Bethlehem in Judah\" (1 Samuel 17:12)." },
       ] },
       { id: "views", title: "Scholars and views", items: [
         { head: "One who existed before His birth", who: "Eternal origins", src: ["waltke"], text: "Some scholars read \"from the days of eternity\" as pointing to the Ruler's existence before His birth in Bethlehem, which fits what the New Testament says of Christ (John 1:1; 8:58). They note that the same words describe God's own everlasting days elsewhere (Psalm 90:2 uses olam)." },
@@ -200,7 +200,7 @@ export const MORE_NOTES = {
       { id: "history", title: "History and culture", items: [
         { head: "When did Herod die?", ev: "debated", src: ["hoehner", "josephus"], text: "Josephus says Herod died after a lunar eclipse and before Passover. Most scholars date it to 4 BC, which places Jesus' birth about 6-4 BC. A smaller number argue for 1 BC. Our calendar, worked out by the monk Dionysius in AD 525, was off by a few years." },
         { head: "Herod the Great", ev: "strong", src: ["josephus", "keener"], text: "King of Judea for Rome from 37 BC, a brilliant builder (the temple's rebuilding, Caesarea, Masada, the Herodium near Bethlehem) and a ruthless ruler. As he lay dying he ordered leading men to be killed so the nation would mourn at his death; the order was not carried out." },
-        { head: "Magi and the Persians", ev: "good", src: ["yamauchi"], text: "The Greek historian Herodotus (400s BC) describes the magi as a priestly tribe of the Medes. Daniel was made chief over the wise men of Babylon (Daniel 2:48). Some suggest that Jewish hopes, like Balaam's \"star from Jacob\" (Numbers 24:17), were known in the east." },
+        { head: "Magi and the Persians", ev: "good", src: ["yamauchi"], text: "The Greek historian Herodotus (400s BC) describes the magi as a priestly tribe of the Medes. Daniel was made chief over the wise men of Babylon (Daniel 2:48). Some suggest that Jewish hopes, like Balaam's star \"from Jacob\" (Numbers 24:17), were known in the east." },
       ] },
       { id: "words", title: "Greek words", lang: "Greek", items: [
         { word: "μάγος", say: "magos", strongs: "G3097", count: "6 times", means: "a magus, a wise man of the east; also a sorcerer", ev: "strong", src: ["bdag"], text: "Four times in Matthew 2, of the wise men, and twice in Acts 13 of Bar-Jesus the sorcerer. Matthew's magi are honorable seekers who worship Jesus." },
@@ -252,9 +252,10 @@ export const MORE_NOTES = {
       { id: "views", title: "Scholars and views", items: [
         { head: "Mary's family and Elizabeth", who: "Relatives", src: ["bock", "marshall"], text: "Elizabeth is Mary's \"relative\" (1:36), and Elizabeth was \"from the daughters of Aaron\" (1:5), a priestly family. Some scholars think Mary was also of a priestly family; others think she was of David's line (compare 1:27, which may describe Joseph or Mary). Luke does not say exactly how they were related." },
         { head: "Who wrote the songs?", who: "The songs of Luke 1", src: ["brown", "green"], text: "Many scholars read the Magnificat and Benedictus as songs Mary and Zacharias actually sang, steeped in the Scriptures they knew by heart. Others suggest Luke drew them from early Jewish-Christian worship and placed them in the story. Both readings see them as faithful to the people who sing them." },
+        { head: "Mary and Jesus in the Quran", other: true, src: ["web_quran_19"], text: "The Quran also tells of a messenger from God who comes to Mary and promises her a son, though no man has touched her (chapter 19). Muslims honor Jesus as a prophet and Mary as His mother. The same chapter says that God does not take a son, so Muslims don't call Jesus the Son of God, as Christians do." },
         { head: "Common ground", who: "Common ground", src: ["bock", "green"], text: "All agree that Luke presents John and Jesus as God's long-promised work, that nothing is impossible with God (1:37), and that Mary's trust is a model for every believer." },
       ] },
     ],
-    sources: { bock: BOCK, green: GREEN, marshall: MARSHALL, bdag: BDAG, brown: BROWN, hoehner: HOEHNER },
+    sources: { bock: BOCK, green: GREEN, marshall: MARSHALL, bdag: BDAG, brown: BROWN, hoehner: HOEHNER, web_quran_19: { text: "The Quran, chapter 19 (Mary), in English, Quran.com", url: "https://legacy.quran.com/19/1-60" } },
   },
 };

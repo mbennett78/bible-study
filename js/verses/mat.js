@@ -127,7 +127,7 @@ export default {
   4: [
     { v: [1, 4], head: "Not by bread alone",
       text: "Right after the voice from heaven comes the desert. Jesus has eaten nothing for forty days, and the tempter starts there. Jesus answers from Deuteronomy 8:3. Israel grumbled when it was hungry in the wilderness. Jesus trusts His Father.",
-      old: [
+      old: [["truettw", "\"The only difference between His experience and ours is that we yield often to temptation, while He yielded never.\""], 
         ["spurgeon", "\"A holy character does not avert temptation--Jesus was tempted.\""],
         ["fourfold", "Jesus \"used the written Word as the lamp for his feet.\""],
       ],
@@ -164,7 +164,7 @@ export default {
   ],
   5: [
     { v: [1, 2], head: "He sat down to teach",
-      text: "A rabbi sat down when he taught, so this means \"class has started.\" The next three chapters are often called the Sermon on the Mount. They show what life looks like when God is King. Background shows the hillside.",
+      text: "A rabbi sat down when he taught, so this means that class has started. The next three chapters are often called the Sermon on the Mount. They show what life looks like when God is King. Background shows the hillside.",
       old: [],
     },
     { v: [3, 6], head: "Blessed are the poor in spirit",
@@ -173,7 +173,7 @@ export default {
         ["fourfold", "\"There must be emptiness before there can be fullness.\""],
         ["johnson", "\"Happiness comes from earthly things; blessedness comes from God.\""],
       ],
-      today: [{ who: "Mark Scott & David Faust", say: "A free five-week study of the whole sermon. It calls this an upside-down kingdom, where admitting our need is the way in.", url: "https://christianstandard.com/1717-studies/sermon-on-the-mount/" }],
+      today: [{ who: "Tony Evans", say: "Really hungry people aren't picky, and they don't stop at a snack. Jesus means wanting what is right like that, every day.", url: "https://go.tonyevans.org/blog/more-than-just-an-appetizer" }, { who: "Mark Scott & David Faust", say: "A free five-week study of the whole sermon. It calls this an upside-down kingdom, where admitting our need is the way in.", url: "https://christianstandard.com/1717-studies/sermon-on-the-mount/" }],
     },
     { v: [7, 12], head: "Mercy, clean hearts and peace",
       text: "The people who receive God's kindness begin to look like Him. They show mercy, want one thing with their whole heart, and make peace. Sometimes they are treated badly for it. Jesus says to be glad, because the prophets were treated that way too.",
@@ -272,7 +272,7 @@ export default {
       today: [{ who: "John MacArthur", say: "MacArthur points out that God feeds the birds without any worry on their part. Worry can't add to anyone's life, either.", url: "https://www.gty.org/sermons/80-193/jesus-worry-and-you" }],
     },
     { v: [31, 34], head: "One day at a time",
-      text: "Your Father already knows what you need. Put His kingdom first and leave tomorrow with Him. This isn't a scolding for people who feel anxious. It is a kind Father saying, \"I've got you.\"",
+      text: "Your Father already knows what you need. Put His kingdom first and leave tomorrow with Him. This isn't a scolding for people who feel anxious. It is a promise that a kind Father takes care of us.",
       old: [
         ["fourfold", "\"It must be kept ever first in our thoughts after it is found.\""],
       ],
@@ -503,7 +503,7 @@ export default {
     },
     { v: [15, 21], head: "A bruised reed He will not break",
       text: "Matthew stops to describe what Jesus is like, using Isaiah 42. A bent reed is easy to snap, and a smoking wick is easy to put out. Jesus is gentle with people who feel like that.",
-      old: [
+      old: [["truettw", "\"Jesus does not cast us off and destroy us because of our weakness.\""], 
         ["johnson", "\"The tender Savior will not break, but heal.\""],
         ["spurgeon", "\"He was ready for every new shape of the monster evil, and was victor over it.\""],
       ],
@@ -681,6 +681,7 @@ export default {
         ["gill", "By the church is meant \"not an edifice of wood, stones,\" but people."],
         ["johnson", "He takes the rock to be \"Peter's grand confession.\""],
       ],
+      today: [{ who: "Chuck Swindoll", say: "Jesus calls it \"My church.\" He planned it and He leads it, so every church needs to keep Him at the center.", url: "https://insight.org/daily-devotional/the-church-belongs-to-jesus" }],
     },
     { v: [21, 23], head: "Not that way, Lord",
       text: "Now Jesus begins to say plainly that He must suffer, be killed, and rise on the third day. Peter loves Him and can't bear it. But a Messiah without a cross was exactly what the tempter had offered in the desert.",

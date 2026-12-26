@@ -2,7 +2,7 @@
 export default {
   1: [
     { v: [1, 6], head: "Come back to Me",
-      text: "Zechariah speaks at the same time as Haggai. God says, \"Turn ye unto me, and I will turn unto you.\"",
+      text: "Zechariah speaks at the same time as Haggai. God says, \"Return to Me... that I may return to you.\"",
       old: [],
       today: [{ who: "Bob Utley", say: "God wants to be close to people, and He wants them to live His way.", url: "https://archive.org/details/OldTestamentApocalypsesDanielZechariah" }, { who: "Mark Copeland", say: "Zechariah asks them to learn from what happened to their grandparents.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_20.htm" }],
     },

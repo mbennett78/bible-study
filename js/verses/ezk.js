@@ -572,7 +572,7 @@ export default {
       today: [{ who: "Bob Utley", say: "In the prophets, Edom often stands for everyone who fights against God.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [10, 15], head: "The LORD was there",
-      text: "Edom said, \"These lands will be ours.\" But God was there, and He heard every word.",
+      text: "Edom said, \"These two nations and these two lands will be mine.\" But God was there, and He heard every word.",
       old: [
         ["spurgeon", "\"We are constantly opposed, and yet perpetually preserved!\""],
         ["gill", "they thought \"that their land was theirs, which gave them great joy\""],

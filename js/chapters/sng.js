@@ -44,10 +44,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
     refs: [["GEN.2", "Genesis 2:23-25", "The first marriage"], ["EPH.5", "Ephesians 5:25-32", "Christ and the church"], ["HOS.2", "Hosea 2:19-20", "I will betroth you to Me"]],
   },
   2: {
-    intro: "\"I am the rose of Sharon, the lily of the valleys.\" \"His banner over me is love.\" Winter is past: \"Arise, my darling, my beautiful one, and come along. For behold, the winter is past, the rain is over and gone. The flowers have already appeared in the land.\" \"Catch the foxes that are ruining the vineyards.\" \"My beloved is mine, and I am his.\"",
+    intro: "\"I am the rose of Sharon, the lily of the valleys.\" \"His banner over me is love.\" Winter is past: \"Arise, my darling, my beautiful one, and come along. For behold, the winter is past, the rain is over and gone. The flowers have already appeared in the land.\" \"Catch the foxes for us, the little foxes that are ruining the vineyards.\" \"My beloved is mine, and I am his.\"",
     v: [
       ["2:4", "His banner over me is love", "He brought her to the banquet hall, and his banner over her is love. Like a flag over an army, his love is openly shown."],
-      ["2:7", "Do not arouse or awaken love until it pleases", "A refrain urging patience: wait for the right time."],
+      ["2:7", "Do not arouse or awaken my love until she pleases", "A refrain urging patience: wait for the right time."],
       ["2:11-12", "The winter is past", "Winter is over, the rain has gone, and flowers appear. He invites her to come away in the springtime of love."],
       ["2:15", "The little foxes that are ruining the vineyards", "Little foxes could ruin a vineyard in bloom. Small problems left alone can spoil love, so deal with them early."],
       ["2:16", "My beloved is mine, and I am his", "She says: my beloved is mine, and I am his. Love means belonging to each other. The line returns, reversed, in 6:3."],
@@ -56,7 +56,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["The rose of Sharon", "The Sharon was the fertile coastal plain of Israel, covered with wildflowers in spring. The \"rose of Sharon\" (2:1) was probably a crocus or similar bulb flower rather than a rose. She calls herself a simple wildflower; he calls her a lily among thorns (2:2).", "good", ["longmanS", "carr"]],
       ["Spring in Israel", "\"The winter is past, the rain is over and gone\" (2:11). It rains in Israel mostly in the cool months, and then hardly at all until fall. For a few weeks in spring the hills are covered with flowers. Turtledoves are away for the winter and come back in early April, so their voice meant that spring was here (2:12).", "strong", ["cam_sng_2", "ell_sng_2"]],
     ],
-    w: [["חֲבַצֶּלֶת", "chavatselet", "H2261", "crocus, meadow flower", "A spring flower. Isaiah 35:1 uses the same word: the desert \"will blossom like the crocus.\"", ["halot", "duguid"]]],
+    w: [["חֲבַצֶּלֶת", "chavatselet", "H2261", "crocus, meadow flower", "A spring flower. Isaiah 35:1 uses the same word: the desert will \"blossom; like the crocus it will blossom profusely.\"", ["halot", "duguid"]]],
     refs: [["SNG.8", "Song of Songs 8:4", "The refrain repeated"], ["1CO.13", "1 Corinthians 13:4-7", "Love is patient"]],
   },
   3: {
@@ -65,7 +65,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["3:1", "I sought him whom my soul loves", "In a dream-like night scene she searches the city for him. Real love goes looking; it will not sit still."],
       ["3:4", "I held on to him and would not let him go", "Once she finds him, she will not let go. Many readers hear in this how a believer clings to the Lord (Genesis 32:26)."],
       ["3:11", "On the day of his wedding", "His mother crowns him \"on the day of his gladness of heart.\" A wedding is meant to be a day of deep joy."],
-      ["3:5", "Do not arouse or awaken my love until she pleases", "A refrain repeated three times (2:7; 3:5; 8:4): love has its right time, so do not rush it."],
+      ["3:5", "Will not arouse or awaken my love until she pleases", "A refrain repeated three times (2:7; 3:5; 8:4): love has its right time, so do not rush it."],
     ],
     bg: [
       ["A royal wedding procession", "Royal weddings included a procession with music and guards. Solomon's carried couch (3:9-10) is made of timber from Lebanon, with posts of silver, a back of gold and a seat of purple cloth, the finest materials in his kingdom.", "good", ["longmanS", "garrett"]],
@@ -103,7 +103,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["6:3", "I am my beloved's and my beloved is mine", "After a time apart (5:6), they belong to each other again. The vow from 2:16 comes back with its order turned around."],
       ["6:9", "My dove, my perfect one, is unique", "Even among sixty queens and eighty concubines (6:8), she is the only one for him. Faithful love sees one person as one of a kind."],
       ["6:10", "Who is this that grows like the dawn?", "Dawn, moon and sun: her beauty is described with the brightest things in the sky."],
-      ["6:4", "As beautiful as Tirzah, as lovely as Jerusalem", "Tirzah, whose name means \"pleasant,\" was a lovely city that later became a royal capital of the northern kingdom (1 Kings 16:23)."],
+      ["6:4", "As beautiful as Tirzah, my darling, as lovely as Jerusalem", "Tirzah, whose name means \"pleasant,\" was a lovely city that later became a royal capital of the northern kingdom (1 Kings 16:23)."],
     ],
     bg: [
       ["The Shulammite", "The bride is called \"the Shulammite\" (6:13). Some think it means a woman from Shunem; others see it as a feminine form of Solomon's name, \"Solomon's bride.\"", "good", ["longmanS", "carr"]],
@@ -125,7 +125,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
   8: {
     intro: "\"Put me like a seal over your heart... for love is as strong as death... Its flashes are flashes of fire, the very flame of the LORD. Many waters cannot quench love, nor will rivers overflow it.\" Love cannot be bought. The Song ends with the lovers calling to each other.",
     v: [
-      ["8:4", "Do not arouse or awaken love until it pleases", "For the third time she warns: do not stir up or awaken love until the right time (2:7; 3:5)."],
+      ["8:4", "Do not arouse or awaken my love until she pleases", "For the third time she warns: do not stir up or awaken love until the right time (2:7; 3:5)."],
       ["8:6", "Love is as strong as death", "Set me as a seal over your heart. Love is as strong as death and its jealousy as fierce as the grave. Its flames are the very flame of the LORD."],
       ["8:6", "The very flame of the LORD", "Possibly the only mention of God's name in the Song."],
       ["8:7", "Many waters cannot quench love", "Floods cannot put out love, and rivers cannot sweep it away. Even all of a person's wealth could not buy it."],
