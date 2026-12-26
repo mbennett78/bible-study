@@ -407,6 +407,7 @@ export default {
       old: [
         ["gill", "Moab had seen \"the cherubim over the mercy seat,\" so the story goes"],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God's purpose was always bigger than judgment. He wanted people to know Him.", url: "https://enduringword.com/bible-commentary/ezekiel-25/" }],
     },
   ],
   26: [
@@ -495,6 +496,7 @@ export default {
       old: [
         ["gill", "the tree stands for \"all his power and strength, riches and wealth, grandeur and glory\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik reads the tree as a picture of Assyria, told as a lesson for Egypt.", url: "https://enduringword.com/bible-commentary/ezekiel-31/" }],
     },
     { v: [10, 18], head: "The tree falls",
       text: "It became proud of being tall, so it was cut down. God asks Egypt if it thinks that it's any different.",
@@ -659,6 +661,7 @@ export default {
       old: [
         ["gill", "in it he sees \"the light of joy, peace\" that God gives"],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that the guide was already there, waiting for Ezekiel.", url: "https://enduringword.com/bible-commentary/ezekiel-40/" }],
     },
     { v: [17, 37], head: "Courtyards and gates",
       text: "Ezekiel is taken through the outer yard and the inner yard. The gates have palm trees carved on them.",
@@ -677,6 +680,7 @@ export default {
       old: [
         ["gill", "\"and here his glory will be seen\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says this wooden altar stands for the prayers of God's people.", url: "https://enduringword.com/bible-commentary/ezekiel-41/" }],
     },
   ],
   42: [
@@ -685,6 +689,7 @@ export default {
       old: [
         ["gill", "the wall pictures \"the grace and power of God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says the wall around the temple taught an idea: God is holy, and what is set apart for Him is special.", url: "https://enduringword.com/bible-commentary/ezekiel-42/" }],
     },
   ],
   43: [
@@ -738,6 +743,7 @@ export default {
       old: [
         ["gill", "when people come \"for grace and mercy to help in time of need, he goes with them\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik pictures an orderly flow of people through the gates as they come to worship.", url: "https://enduringword.com/bible-commentary/ezekiel-46/" }],
     },
     { v: [19, 24], head: "The kitchens",
       text: "There are even kitchens, where food is cooked for the people.",

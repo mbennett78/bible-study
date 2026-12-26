@@ -1,153 +1,13 @@
 // When and where: the time period, maps and the tribes.
-import { TRIBES, eraFor, regionOf, tribeName } from "../content/history.js";
+import { TRIBES, eraFor, tribeName } from "../content/history.js";
 import { INTROS } from "../content/intros.js";
-import { MAP_OUTLINES } from "../content/notes.js";
+import { IN_JERUSALEM, NATIONS, ROUTES, SETTINGS, TODAY } from "../content/map-places.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
-import { refName } from "./reader.js";
+import { WORLD, loadMapShapes, mapSvg } from "./maps.js";
+import { notesFor, refName } from "./reader.js";
 import { shortNow } from "./resources.js";
 import { linkRefs } from "./scripture-links.js";
-
-let mapUid = 0;
-
-// Draws a map as a picture. Step by step:
-//   1. Work out how latitude and longitude turn into places on the picture.
-//   2. Shape the coasts, rivers, mountains and deserts.
-//   3. Add the scale, then the names in Bible times and today.
-//   4. Put it all together, from the land up.
-export function mapSvg(map) {
-  const u = ++mapUid;
-  const { bounds, water, rivers, dryRivers = [], islands = [] } = map.outline;
-  const riverLabels = map.outline.riverLabels.map((l) => (l.text ? { ...l, then: l.text, now: l.text } : l));
-  const waterLabels = map.outline.waterLabels || [
-    { ...map.outline.waterLabel, then: map.outline.waterLabel.text, now: map.outline.waterLabel.text },
-  ];
-  const W = 340;
-  const mid = (((bounds.lat[0] + bounds.lat[1]) / 2) * Math.PI) / 180;
-  const H = Math.round(
-    (W * (bounds.lat[1] - bounds.lat[0])) / ((bounds.lon[1] - bounds.lon[0]) * Math.cos(mid)),
-  );
-  const X = (lon) => ((lon - bounds.lon[0]) / (bounds.lon[1] - bounds.lon[0])) * W;
-  const Y = (lat) => ((bounds.lat[1] - lat) / (bounds.lat[1] - bounds.lat[0])) * H;
-  // Smooth curves through the traced points, so coasts and rivers look drawn, not ruled.
-  const f = (q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
-  const curve = (pts, closed) => {
-    const P = pts.map(([la, lo]) => [X(lo), Y(la)]),
-      n = P.length;
-    if (n < 3) return P.map((q, i) => `${i ? "L" : "M"}${f(q)}`).join(" ") + (closed ? " Z" : "");
-    const at = (i) => (closed ? P[(i + n) % n] : P[Math.max(0, Math.min(n - 1, i))]);
-    let d = `M${f(P[0])}`;
-    for (let i = 0; i < (closed ? n : n - 1); i++) {
-      const [a, b, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-      d += ` C${f([b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6])} ${f([c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6])} ${f(c)}`;
-    }
-    return d + (closed ? " Z" : "");
-  };
-  // Lakes and islands close smoothly; seas that run off the map close along its edge.
-  const shape = (pts) => {
-    const [a, b] = [pts[0], pts[pts.length - 1]];
-    return Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.6 ? curve(pts, true) : `${curve(pts, false)} Z`;
-  };
-  const line = (pts) => curve(pts, false);
-  // Mountains: little peaks along each range, about 15 pixels apart, only where they fit.
-  const peaks = (MAP_OUTLINES.RANGES || [])
-    .map((r) => {
-      const P = r.map(([la, lo]) => [X(lo), Y(la)]);
-      const segs = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1]));
-      const len = segs.reduce((a, b) => a + b, 0);
-      if (len < 8 || len > 9000) return "";
-      const out = [];
-      for (let t = 6, k = 0; t < len; t += 15, k++) {
-        let s2 = t,
-          i = 0;
-        while (i < segs.length - 1 && s2 > segs[i]) s2 -= segs[i++];
-        const a = P[i],
-          b = P[i + 1],
-          fr = segs[i] ? s2 / segs[i] : 0,
-          nx = -(b[1] - a[1]) / (segs[i] || 1),
-          ny = (b[0] - a[0]) / (segs[i] || 1),
-          j = k % 2 ? 3.5 : -3.5;
-        const x = a[0] + (b[0] - a[0]) * fr + nx * j,
-          y = a[1] + (b[1] - a[1]) * fr + ny * j;
-        if (x > 4 && x < W - 4 && y > 6 && y < H - 4)
-          out.push(
-            `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path class="map-peak" d="M-6 3 L -1.5 -4 L 0.5 -1.6 L 2.4 -4.6 L 7 3 Z"/><path class="map-peak-shade" d="M2.4 -4.6 L 7 3 L 3.2 3 Z"/></g>`,
-          );
-      }
-      return out.join("");
-    })
-    .join("");
-  const deserts = (MAP_OUTLINES.DESERTS || []).map((d) => `<path d="${shape(d)}"/>`).join("");
-  const mpp = ((bounds.lon[1] - bounds.lon[0]) * Math.cos(mid) * 69.17) / W;
-  const miles = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500].reduce(
-    (b, m) => (Math.abs(m / mpp - 64) < Math.abs(b / mpp - 64) ? m : b),
-    1,
-  );
-  const barW = miles / mpp;
-  const twoNames = (then, now, x, y, anchor, cls, angle = 0) => {
-    const same = !then || !now || then === now;
-    const rot = angle ? ` transform="rotate(${angle} ${x.toFixed(1)} ${y.toFixed(1)})"` : "";
-    return `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${rot}>${then ? `<tspan class="${same ? "nm-both" : "nm-then"}">${esc(then)}</tspan>` : ""}${!same || !then ? `<tspan class="nm-now" x="${x.toFixed(1)}" dy="${then ? "1.1em" : 0}">${esc(now)}</tspan>` : ""}</text>`;
-  };
-  const hasEden = map.places.some((p) => p.kind === "eden");
-  const used = [];
-  const places = map.places
-    .map((p, i) => {
-      const x = X(p.lon),
-        y = Y(p.lat);
-      let right = p.side ? p.side === "right" : x < W * 0.62;
-      const wide = Math.max(String(p.then || "").length, shortNow(p.now).length) * 5.7;
-      const fits = (r2) => (r2 ? x + 8 + wide < W - 2 : x - 8 - wide > 2);
-      if (!fits(right) && fits(!right)) right = !right;
-      if (map.auto) {
-        // Close places: put the label on the other side, or move it down, so names don't overlap.
-        const hit = (r2, yy) =>
-          used.some((u) => u.right === r2 && Math.abs(u.y - yy) < 26 && Math.abs(u.x - x) < 90);
-        let dy = 0;
-        if (hit(right, y)) {
-          if (!hit(!right, y) && fits(!right)) right = !right;
-          else while (hit(right, y + dy) && dy < 66) dy += 11;
-        }
-        p = { ...p, dy };
-        used.push({ x, y: y + dy, right });
-      }
-      const eden = p.kind === "eden";
-      const dot = eden
-        ? `<circle class="map-eden-ring" cx="${x}" cy="${y}" r="7"/><circle class="map-dot map-eden" cx="${x}" cy="${y}" r="4.2"/>`
-        : `<circle class="map-dot" cx="${x}" cy="${y}" r="4"/>`;
-      return `<g class="map-place${eden ? " is-eden" : ""}" data-place="${i}" tabindex="0" role="button" aria-label="${esc(p.then)}${p.now !== p.then ? `, today ${esc(p.now)}` : ""}">
-      <circle class="map-dot-halo" cx="${x}" cy="${y}" r="10"/>${dot}
-      ${twoNames(p.then, shortNow(p.now), right ? x + 8 : x - 8, y + 3 + (p.dy || 0), right ? "start" : "end", "map-label")}</g>`;
-    })
-    .join("");
-  const KH = 22; // the key, in a band under the map
-  const key = `<g class="map-key" transform="translate(0 ${H})"><rect class="map-key-band" width="${W}" height="${KH}"/>
-    <text x="10" y="15"><tspan class="nm-then">Brown</tspan><tspan class="nm-key"> = Bible times</tspan><tspan class="nm-now" dx="10">Blue</tspan><tspan class="nm-key"> = today</tspan></text>
-    ${hasEden ? `<circle class="map-dot map-eden" cx="${W - 134}" cy="11" r="4"/><text class="nm-key" x="${W - 126}" y="15">${esc(map.maybe || "Possible site of Eden")}</text>` : ""}
-    <g class="map-compass" transform="translate(${W - 13} 11)"><path d="M0 -8 L 3 1 L 0 -1 L -3 1 Z"/><text y="9" text-anchor="middle">N</text></g></g>`;
-  return `<svg class="notes-map" viewBox="0 0 ${W} ${H + KH}" role="img" aria-label="Map: ${esc(map.caption)}">
-    <defs><clipPath id="mapClip${u}"><rect width="${W}" height="${H + KH}" rx="14"/></clipPath>
-      <clipPath id="mapSea${u}">${water.map((w) => `<path d="${shape(w)}"/>`).join("")}</clipPath>
-      <radialGradient id="mapLand${u}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#f6efdd"/><stop offset=".7" stop-color="#ece0c4"/><stop offset="1" stop-color="#dfcda6"/></radialGradient>
-      <linearGradient id="mapSeaFill${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc6d6"/><stop offset="1" stop-color="#86b3c6"/></linearGradient>
-      <pattern id="mapSand${u}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".75"/><circle cx="5" cy="4.8" r=".6"/></pattern>
-      <filter id="mapGrain${u}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .16  0 0 0 .55 -.18"/></filter></defs>
-    <g clip-path="url(#mapClip${u})"><rect class="map-land" width="${W}" height="${H}" style="fill:url(#mapLand${u})"/>
-    <g class="map-desert" style="fill:url(#mapSand${u})">${deserts}</g>
-    ${rivers.map((r) => `<path class="map-valley" d="${line(r)}"/>`).join("")}
-    ${peaks}
-    ${water.map((w) => `<path class="map-water" d="${shape(w)}" style="fill:url(#mapSeaFill${u})"/>`).join("")}
-    <g clip-path="url(#mapSea${u})">${water.map((w) => `<path class="map-shallow" d="${shape(w)}"/>`).join("")}</g>
-    ${water.map((w) => `<path class="map-coast" d="${shape(w)}"/>`).join("")}
-    ${islands.map((w) => `<path class="map-island" d="${curve(w, true)}" style="fill:url(#mapLand${u})"/>`).join("")}
-    ${rivers.map((r) => `<path class="map-river" d="${line(r)}"/>`).join("")}
-    ${dryRivers.map((r) => `<path class="map-river dry" d="${line(r)}"/>`).join("")}
-    ${waterLabels.map((l) => twoNames(l.then, l.now, X(l.lon), Y(l.lat), "middle", "map-water-label", l.angle)).join("")}
-    ${riverLabels.map((l) => twoNames(l.then, l.now, X(l.lon), Y(l.lat), "middle", "map-river-label", l.angle)).join("")}
-    <rect class="map-grain" width="${W}" height="${H}" filter="url(#mapGrain${u})"/>
-    <g class="map-scale" transform="translate(10 ${H - 10})"><rect x="-4" y="-13" width="${(barW + 8).toFixed(1)}" height="17" rx="4"/><path d="M0 0 L ${barW.toFixed(1)} 0 M 0 -3 L 0 3 M ${barW.toFixed(1)} -3 L ${barW.toFixed(1)} 3 M ${(barW / 2).toFixed(1)} -2 L ${(barW / 2).toFixed(1)} 2"/><text x="${(barW / 2).toFixed(1)}" y="-4" text-anchor="middle">${miles} ${miles === 1 ? "mile" : "miles"}</text></g>
-    ${places}${key}<rect class="map-frame" x="1.5" y="1.5" width="${W - 3}" height="${H + KH - 3}" rx="13"/></g></svg>`;
-}
 
 let placesData = null;
 
@@ -167,7 +27,18 @@ function loadPlaces() {
 // "Bethlehem 1" becomes "Bethlehem".
 const placeName = (n) => n.replace(/\s\d+$/, "");
 const SURE = { 3: "Location known", 2: "Location likely", 1: "Location uncertain" };
-const NOT_ON_MAP = new Set(["region", "people group", "special"]);
+const NATION_NAMES = new Set(NATIONS.map((n) => n[0]));
+// Named on the map as water, not with a dot.
+const ON_THE_WATER = {
+  "Great Sea": 1,
+  "Sea of Galilee": 1,
+  "Salt Sea": 1,
+  Jordan: 1,
+  Nile: 1,
+  Euphrates: 1,
+  Tigris: 1,
+  "Adriatic Sea": 1,
+};
 
 // Chapters that are about the twelve tribes as a whole.
 const TRIBE_CHAPTERS = new Set([
@@ -200,60 +71,6 @@ const TRIBE_CHAPTERS = new Set([
   "REV.7",
 ]);
 
-let whereMap = null;
-
-// Picks the part of the world to show, so a chapter's places fit nicely on the map.
-function whereOutline(spots) {
-  const { NEAR_EAST: ne, GALILEE: gal, SINAI: sin } = MAP_OUTLINES;
-  const inside = spots.filter(
-    (p) =>
-      p.lat >= ne.bounds.lat[0] &&
-      p.lat <= ne.bounds.lat[1] &&
-      p.lon >= ne.bounds.lon[0] &&
-      p.lon <= ne.bounds.lon[1],
-  );
-  if (!inside.length) return { inside };
-  let la = [Math.min(...inside.map((p) => p.lat)), Math.max(...inside.map((p) => p.lat))];
-  let lo = [Math.min(...inside.map((p) => p.lon)), Math.max(...inside.map((p) => p.lon))];
-  const grow = (r, want) => {
-    const m = (r[0] + r[1]) / 2,
-      h = Math.max(r[1] - r[0], want) / 2;
-    return [m - h, m + h];
-  };
-  la = grow(la, (la[1] - la[0]) * 1.3 + 0.12);
-  lo = grow(lo, (lo[1] - lo[0]) * 1.25 + 0.12);
-  la = grow(la, 1.8);
-  lo = grow(lo, 1.9);
-  // Keep the map a comfortable shape, neither a ribbon nor a tower.
-  const cos = Math.cos((((la[0] + la[1]) / 2) * Math.PI) / 180);
-  const tall = (la[1] - la[0]) / ((lo[1] - lo[0]) * cos);
-  if (tall > 1.35) lo = grow(lo, (la[1] - la[0]) / (1.35 * cos));
-  if (tall < 0.62) la = grow(la, (lo[1] - lo[0]) * cos * 0.62);
-  const clamp = (r, b) => {
-    const span = Math.min(r[1] - r[0], b[1] - b[0]);
-    let a = Math.max(b[0], r[0]);
-    if (a + span > b[1]) a = b[1] - span;
-    return [a, a + span];
-  };
-  const bounds = { lat: clamp(la, ne.bounds.lat), lon: clamp(lo, ne.bounds.lon) };
-  const inB = (l) =>
-    l.lat > bounds.lat[0] && l.lat < bounds.lat[1] && l.lon > bounds.lon[0] && l.lon < bounds.lon[1];
-  const small = bounds.lat[1] - bounds.lat[0] < 3;
-  const galLabel = { ...gal.waterLabel, then: gal.waterLabel.text, now: gal.waterLabel.text };
-  return {
-    inside,
-    outline: {
-      bounds,
-      water: [...ne.water, ...gal.water, ...(small ? sin.water.slice(2, 4) : [])],
-      rivers: [...ne.rivers, ...(small ? gal.rivers : [])],
-      dryRivers: ne.dryRivers,
-      islands: ne.islands,
-      riverLabels: ne.riverLabels.filter(inB),
-      waterLabels: [...ne.waterLabels, ...(small ? [galLabel] : [])].filter(inB),
-    },
-  };
-}
-
 // The "When and where" page: the time, the world around it, and room for the map.
 export function whereHtml(book, chapter) {
   const era = eraFor(book, chapter);
@@ -279,17 +96,235 @@ function tribesHtml(named = []) {
     <ul class="tribes-list">${rows}</ul></details>`;
 }
 
+// Which set of nations to show around a chapter's places.
+const TIMES = {
+  primeval: "P", patriarchs: "P", exodus: "P", conquest: "P", judges: "P", united: "K", divided: "K", judah: "K",
+  monarchyPoems: "K", exile: "X", return: "X", jesus: "N", church: "N", letters: "N",
+}; // prettier-ignore
+
+// What a place is called today: its own name today if it has one, otherwise the country.
+function todayName(p, byName, deep = 0) {
+  const name = placeName(p.id);
+  const known = TODAY[p.id] || (/ [2-9]$/.test(p.id) ? "" : TODAY[name]);
+  if (known) return known;
+  const also = p.modern.match(/^another name for (?:the )?(.+)$/i);
+  if (also)
+    return byName.has(also[1]) && deep < 3 ? todayName(byName.get(also[1]), byName, deep + 1) : p.country;
+  if (
+    !p.modern ||
+    /^(in|near|about|within|around|between|along|region|intersection|somewhere)\b/i.test(p.modern)
+  )
+    return p.country;
+  const today = shortNow(p.modern);
+  return today === name && p.country ? p.country : today;
+}
+
+// Bounds that fit a set of spots, in a comfortable shape, neither a ribbon nor a tower.
+function fit(spots, least = 1.7) {
+  const grow = (r, want) => {
+    const m = (r[0] + r[1]) / 2,
+      h = Math.max(r[1] - r[0], want) / 2;
+    return [m - h, m + h];
+  };
+  const reach = (list) => [Math.min(...list), Math.max(...list)];
+  let la = reach(spots.map((p) => p[0])),
+    lo = reach(spots.map((p) => p[1]));
+  const cos = Math.cos((((la[0] + la[1]) / 2) * Math.PI) / 180);
+  la = grow(la, Math.max((la[1] - la[0]) * 1.22, least * 0.9));
+  lo = grow(lo, Math.max((lo[1] - lo[0]) * 1.3, least / cos));
+  const tall = (la[1] - la[0]) / ((lo[1] - lo[0]) * cos);
+  if (tall > 1.2) lo = grow(lo, (la[1] - la[0]) / (1.2 * cos));
+  if (tall < 0.75) la = grow(la, (lo[1] - lo[0]) * cos * 0.75);
+  const keep = (r, b) => {
+    const span = Math.min(r[1] - r[0], b[1] - b[0]);
+    const a = Math.min(Math.max(b[0], r[0]), b[1] - span);
+    return [a, a + span];
+  };
+  return { lat: keep(la, WORLD.lat), lon: keep(lo, WORLD.lon) };
+}
+const width = (b) => Math.max(b.lon[1] - b.lon[0], b.lat[1] - b.lat[0]);
+
+// Works out the maps for a chapter: a close-up, a wider view when places are far apart, and
+// Jerusalem when the chapter names places inside the city.
+export function chapterMaps(book, chapter, d, own) {
+  const key = `${book}.${chapter}`;
+  const era = TIMES[eraFor(book, chapter).id] || "N";
+  const full = d.places.map(([id, lat, lon, conf, modern, type, ids, slug, country], i) => ({ i, id, name: placeName(id), lat, lon, conf, modern, type, ids, slug, country: country || "" })); // prettier-ignore
+  const byName = new Map(full.map((p) => [p.id, p]));
+  const uses = {};
+  for (const list of Object.values(d.chapters)) for (const i of list) uses[i] = (uses[i] || 0) + 1;
+
+  const setting = SETTINGS.find(([b, from, to]) => b === book && chapter >= from && chapter <= to);
+  const routes = ROUTES[key] || [];
+  const said = new Set(d.chapters[key] || []);
+  const extra = [...(setting?.[3] || []), ...routes.flatMap((r) => r.stops)].filter(
+    (n) => typeof n === "string",
+  );
+  const all = [...new Set([...said, ...extra.map((n) => byName.get(n)?.i).filter((i) => i !== undefined)])]
+    .map((i) => ({
+      ...full[i],
+      said: said.has(i),
+      setting: !!setting?.[3].includes(full[i].id),
+      now: todayName(full[i], byName),
+      weight:
+        (setting?.[3].includes(full[i].id) ? 1000 : 0) +
+        (extra.includes(full[i].id) ? 500 : 0) +
+        full[i].conf * 20 +
+        Math.min(uses[i], 60),
+    }))
+    .filter((p) => p.type !== "special");
+  const caption = setting?.[4] || "";
+  const nations = [
+    ...new Set(
+      all
+        .filter((p) => NATION_NAMES.has(p.name) && (p.type === "region" || p.type === "island"))
+        .map((p) => p.name),
+    ),
+  ];
+
+  // One dot for each spot: Bethel and Luz share one. Spots inside Jerusalem share the city's dot.
+  const spots = [];
+  const city = new Map();
+  for (const p of [...all].sort((a, b) => b.weight - a.weight)) {
+    if (nations.includes(p.name) || ON_THE_WATER[p.name] || p.type === "people group") continue;
+    const inCity = IN_JERUSALEM[p.name];
+    if (inCity)
+      city.set(inCity[2], { ...p, lat: inCity[0], lon: inCity[1], then: inCity[2], now: inCity[3] });
+    let q = p;
+    if (p.country === "Jerusalem" || (inCity && p.name !== "Nob")) {
+      if (p.name !== "Jerusalem")
+        q = {
+          ...full[byName.get("Jerusalem").i],
+          now: "Jerusalem",
+          weight: p.weight,
+          said: p.said,
+          setting: p.setting,
+        };
+    }
+    const twin = spots.find((s) => Math.abs(s.lat - q.lat) < 0.004 && Math.abs(s.lon - q.lon) < 0.004);
+    if (!twin) spots.push({ ...q, then: q.name + (q.conf === 1 ? "?" : "") });
+    else if (twin.name !== q.name && !twin.also) {
+      twin.also = q.name;
+      twin.then = `${twin.name} (${q.name})${twin.conf === 1 ? "?" : ""}`;
+    }
+  }
+  if (setting?.[3].includes("Upper room")) {
+    const [lat, lon, then, now] = IN_JERUSALEM["Upper room"];
+    city.set(then, {
+      lat,
+      lon,
+      then,
+      now,
+      conf: 1,
+      name: then,
+      modern: now,
+      note: "The traditional site. The Gospels don't say which house it was.",
+    });
+  }
+
+  const at = (n) => (typeof n === "string" ? [byName.get(n).lat, byName.get(n).lon] : n);
+  const ways = routes.map((r) => r.stops.map(at));
+  const nationAt = nations.map((n) => NATIONS.find((r) => r[0] === n)).map((r) => [r[1], r[2]]);
+  const spotAt = spots.map((p) => [p.lat, p.lon]);
+  const views = [];
+  const base = {
+    places: spots,
+    nations,
+    routes: ways,
+    era,
+    caption: `Places in ${refName({ book, chapter })}`,
+  };
+  const poem = book === "PRO" || book === "PSA" || book === "ECC";
+  const enough = spots.length || nations.length > 1 || (nations.length && !poem) || (setting && all.length);
+  const waterAt = all.filter((p) => ON_THE_WATER[p.name] && p.name !== "Great Sea").map((p) => (p.name === "Jordan" ? [32.1, 35.55] : [p.lat, p.lon])); // prettier-ignore
+  if (enough || waterAt.length) {
+    const every = [...spotAt, ...nationAt, ...ways.flat(), ...waterAt];
+    const wide = fit(every);
+    // The close-up: the tightest group that holds most of the places, or the setting.
+    let near = null;
+    const settled = new Set(setting?.[3]);
+    const hub = [
+      ...spots.filter((p) => p.setting).map((p) => [p.lat, p.lon]),
+      ...nations.map((n, i) => settled.has(n) && nationAt[i]).filter(Boolean),
+    ];
+    if (ways.length) near = ways.flat();
+    else if (spotAt.length) {
+      const about = (c, r) => spotAt.filter((q) => Math.abs(q[0] - c[0]) < r && Math.abs(q[1] - c[1]) < r);
+      const groups = spotAt.map((c) => about(c, 1.6)).sort((a, b) => b.length - a.length);
+      if (hub.length && width(fit(hub)) < width(wide) / 2)
+        near = hub.concat(
+          spotAt.filter((q) => hub.some((h) => Math.abs(q[0] - h[0]) < 1.2 && Math.abs(q[1] - h[1]) < 1.2)),
+        );
+      else if (
+        !hub.length &&
+        (groups[0].length >= Math.max(3, spotAt.length * 0.4) || groups[0].length === spotAt.length)
+      )
+        near = groups[0];
+    }
+    const close = near && fit(near);
+    if (close && width(wide) > width(close) * 1.8) {
+      views.push({ ...base, id: "near", label: "Close up", bounds: close });
+      views.push({ ...base, id: "wide", label: "Wider view", bounds: wide });
+    } else views.push({ ...base, id: "near", label: "Map", bounds: wide });
+  }
+  const inside = [...city.values()];
+  const telling = inside.filter(
+    (p) => !["City of David", "Mount Zion", "The temple", "Mount Moriah"].includes(p.then),
+  );
+  if (era !== "P" && telling.length) {
+    const temple = IN_JERUSALEM["Holy Place"];
+    if (!inside.some((p) => /temple|Moriah/.test(p.then)))
+      inside.push({
+        lat: temple[0],
+        lon: temple[1],
+        then: temple[2],
+        now: temple[3],
+        name: temple[2],
+        modern: temple[3],
+        conf: 3,
+        weight: 999,
+      });
+    const b = fit([...inside.map((p) => [p.lat, p.lon]), [31.7705, 35.2285], [31.7825, 35.2385]], 0.016);
+    views.push({
+      id: "city",
+      label: "Jerusalem",
+      city: true,
+      places: inside,
+      bounds: b,
+      caption: `Jerusalem in ${refName({ book, chapter })}`,
+    });
+    if (views[0].id !== "city" && telling.length >= spots.length - 1) views.unshift(views.pop());
+  }
+  if (own) {
+    const mine = {
+      ...own,
+      id: "own",
+      label: own.eden || own.bounds.lon[1] - own.bounds.lon[0] > 1 ? "Map" : "Close up",
+      era: own.era || era,
+      written: true,
+    };
+    const wider =
+      mine.label === "Close up" && views[0] ? [{ ...views.at(-1), id: "wide", label: "Wider view" }] : [];
+    views.splice(0, views.length, mine, ...wider);
+  }
+  return { views, all: all.filter((p) => p.said), caption, routes };
+}
+
+// A map written for the chapter itself, or the one it shares (Genesis 3 and 4 look back to Eden).
+const ownMap = (book, chapter) =>
+  (notesFor(book, chapter) || {}).map ||
+  (book === "GEN" && (chapter === 3 || chapter === 4) ? notesFor("GEN", 2).map : null);
+
 // Adds the map and the places of a chapter. Step by step:
 //   1. Show the tribes, if the chapter is about them.
-//   2. Load the places it names.
-//   3. Choose up to twelve for the map, and list the rest.
+//   2. Load the places it names and the coastlines.
+//   3. Draw the map, with buttons when there is more than one view.
 //   4. Tapping a place tells where it is today.
 export async function fillWhere(el, book, chapter) {
   const box = el.querySelector("#wherePlaces");
   if (!box) return;
   const key = `${book}.${chapter}`;
   box.dataset.key = key;
-  // Tribes named in this chapter, when the chapter speaks of tribes.
   // Shown only when the chapter is about the tribes: it speaks of a tribe by name, or it's
   // one of the chapters that lists them (Jacob's blessing, the census, the land divided...).
   const text = $("#reader")?.textContent || "";
@@ -300,65 +335,89 @@ export async function fillWhere(el, book, chapter) {
     el.querySelector("#whereTribes")?.replaceWith(
       Object.assign(document.createElement("div"), { innerHTML: tribesHtml(named) }).firstElementChild,
     );
-  const d = await loadPlaces();
+  const [d, shapes] = await Promise.all([loadPlaces(), loadMapShapes()]);
   if (box.dataset.key !== key || !box.isConnected) return;
-  if (!d) {
-    box.innerHTML = `<p class="muted small-print">The places couldn't load. Check the internet connection and try again.</p>`;
+  if (!d || !shapes) {
+    box.innerHTML = `<p class="muted small-print">The map couldn't load. Check the internet connection and try again.</p>`;
     return;
   }
-  const all = (d.chapters[key] || []).map((i) => {
-    const [name, lat, lon, conf, modern, type, ids, slug] = d.places[i];
-    return { name: placeName(name), lat, lon, conf, modern, type, ids, slug };
-  });
-  const regionsNamed = all.filter((p) => p.type === "region");
-  const spots = all.filter((p) => !NOT_ON_MAP.has(p.type));
-  const regions = [
-    ...new Set([
-      ...spots
-        .map((p) => regionOf(p.lat, p.lon))
-        .filter(Boolean)
-        .map((r) => `${r.then}|${r.now}`),
-    ]),
-  ].map((s) => s.split("|"));
-  const chosen = [...spots].sort((a, b) => b.conf - a.conf).slice(0, 12);
-  const { inside, outline } = whereOutline(chosen);
-  const far = spots.filter((p) => !inside.some((q) => q.slug === p.slug));
-  whereMap = inside.map((p) => ({
-    ...p,
-    then: p.name,
-    now: p.modern && !/^(another name|near|possibly|probably)/i.test(p.modern) ? p.modern : p.name,
-  }));
-  const credit = `<p class="muted small-print">Places: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY), from scholars' and archaeologists' identifications. Coastlines simplified from standard atlases.</p>`;
-  if (!all.length) {
-    box.innerHTML = `<h4>🧭 The places</h4><p class="muted small-print">This chapter doesn't name a place on the map.</p>${INTROS[book]?.setting ? `<p><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(INTROS[book].setting)}</p>` : ""}`;
+  const { views, all, caption, routes } = chapterMaps(book, chapter, d, ownMap(book, chapter));
+  if (!views.length) {
+    box.innerHTML = `<h4>🧭 The places</h4><p class="muted small-print">${all.length ? `This chapter mentions ${all.map((p) => `${esc(p.name)} (today ${esc(p.now || p.name)})`).join(", ")} in passing.` : "This chapter doesn't name a place, so there is no map."}</p>${INTROS[book]?.setting ? `<p><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(INTROS[book].setting)}</p>` : ""}`;
     return;
   }
-  const chip = (p) =>
-    `<a class="where-chip" href="https://www.openbible.info/geo/ancient/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">${esc(p.name)}${p.modern ? ` <span class="muted">· ${esc(shortNow(p.modern))}</span>` : ""}</a>`;
+  const row = (p) =>
+    `<li><a href="https://www.openbible.info/geo/ancient/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener"><strong>${esc(p.name)}</strong></a> <span class="muted">today ${esc([p.now || p.name, p.country].filter((x, i, a) => x && a.indexOf(x) === i && !(i && a[0].includes(x))).join(", "))}${p.conf < 3 ? ` · ${esc(SURE[p.conf].toLowerCase())}` : ""}</span></li>`;
+  const way = routes.length
+    ? `<p class="map-way small-print">${routes.map((r, i) => `<span class="way-line${i ? " is-back" : ""}"></span>${esc(r.who)}`).join(" &nbsp; ")}<br><span class="muted">The line joins the stops in order. The exact way they went isn't known.</span></p>`
+    : "";
+  const hint = "Tap a place to see where it is today and how sure scholars are.";
   box.innerHTML = `<h4>🧭 The places</h4>
-    ${regions.length || regionsNamed.length ? `<p class="where-regions"><span class="muted">Regions:</span> ${[...regions.map(([then, now]) => `<span class="where-region"><strong>${esc(then)}</strong> <span class="muted">· today ${esc(now)}</span></span>`), ...regionsNamed.filter((r) => !regions.some(([t]) => t.startsWith(r.name))).map((r) => `<span class="where-region"><strong>${esc(r.name)}</strong></span>`)].join("")}</p>` : ""}
-    ${
-      whereMap.length
-        ? `<div class="map-scroll">${mapSvg({ auto: true, outline, places: whereMap, caption: `Places in ${refName({ book, chapter })}` })}</div><p class="map-swipe muted small-print">Swipe sideways to see the whole map.</p>
-    <p class="map-note" id="whereNote">Tap a place on the map to see where it is today and how sure scholars are.</p>`
-        : ""
-    }
-    ${spots.length > chosen.length ? `<p class="muted small-print">The map shows ${chosen.length} of the ${spots.length} places named here. All of them:</p><div class="where-chips">${spots.map(chip).join("")}</div>` : ""}
-    ${far.length && spots.length <= chosen.length ? `<p class="muted small-print">Farther away, beyond this map:</p><div class="where-chips">${far.map(chip).join("")}</div>` : ""}
-    ${credit}`;
-  box.querySelectorAll("[data-place]").forEach((g) => {
-    const show = () => {
-      const p = whereMap[Number(g.dataset.place)];
-      box.querySelectorAll(".map-place").forEach((x) => x.classList.toggle("is-on", x === g));
-      box.querySelector("#whereNote").innerHTML =
-        `<strong class="nm-then">${esc(p.name)}</strong>${p.modern ? ` <span class="nm-now">· today: ${esc(p.modern)}</span>` : ""}<br>${esc(SURE[p.conf])}${p.ids > 1 ? `; scholars have suggested ${p.ids} sites` : ""}. <a href="https://www.openbible.info/geo/ancient/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">More about ${esc(p.name)} ↗</a>`;
-    };
-    g.addEventListener("click", show);
-    g.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        show();
-      }
-    });
+    ${caption ? `<p class="map-setting">${esc(caption)}</p>` : ""}
+    <div class="map-tools"><div class="map-views" role="group" aria-label="Choose a map">${views.length > 1 ? views.map((v, i) => `<button type="button" data-view-map="${i}" aria-pressed="${!i}">${esc(v.label)}</button>`).join("") : ""}</div>
+      <button type="button" class="map-bigger" id="mapBigger" aria-pressed="false">Bigger map</button></div>
+    <div class="map-scroll" id="mapHere"></div>
+    <div id="mapWay">${way}</div>
+    <p class="map-note" id="whereNote" aria-live="polite">${hint}</p>
+    <p class="muted small-print" id="mapCaption"></p>
+    ${all.length ? `<details class="where-all"><summary>Names then and now (${all.length})</summary><ul class="where-list">${all.map(row).join("")}</ul></details>` : ""}
+    <details class="where-all"><summary>Where the maps come from</summary><p class="muted small-print">Places: <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY), which weighs what scholars and archaeologists have suggested. A name with a question mark is uncertain. Coastlines and today's borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>; some borders are disputed. Land heights: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>, from SRTM and GMTED2010 (U.S. Geological Survey) and ETOPO1 (NOAA).</p></details>`;
+
+  const here = box.querySelector("#mapHere"),
+    note = box.querySelector("#whereNote"),
+    bigger = box.querySelector("#mapBigger");
+  let now = 0,
+    big = false;
+  const draw = () => {
+    const v = views[now];
+    const room = Math.min(Math.max(here.clientWidth || 340, 280), 680);
+    // The bigger map has more room between places, and larger words.
+    const wide = big ? Math.max(room * 2, 900) : room;
+    here.innerHTML = mapSvg(v, big ? wide / 1.35 : wide);
+    here.classList.toggle("is-big", big);
+    here.firstElementChild.style.width = `${wide}px`;
+    here.scrollLeft = big ? (here.scrollWidth - here.clientWidth) / 2 : 0;
+    note.textContent = hint;
+    box.querySelector("#mapWay").hidden = !v.routes?.length;
+    box.querySelector("#mapCaption").textContent = v.written
+      ? v.caption
+      : v.city
+        ? "The solid shape is today's Temple Mount. The dotted line is the wall of the Old City, built in the 1500s. Gates from Bible times are placed about where most reconstructions put them."
+        : "";
+  };
+  box.querySelectorAll("[data-view-map]").forEach((b) =>
+    b.addEventListener("click", () => {
+      now = Number(b.dataset.viewMap);
+      box.querySelectorAll("[data-view-map]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    }),
+  );
+  bigger.addEventListener("click", () => {
+    big = !big;
+    bigger.setAttribute("aria-pressed", String(big));
+    bigger.textContent = big ? "Smaller map" : "Bigger map";
+    draw();
   });
+  const show = (g) => {
+    const p = views[now].places[Number(g.dataset.place)];
+    here.querySelectorAll(".map-place").forEach((x) => x.classList.toggle("is-on", x === g));
+    const today = [p.now, p.country].filter((x, i, a) => x && !(i && a[0]?.includes(x))).join(", ");
+    note.innerHTML = `<strong class="nm-then">${esc(p.then)}</strong>${today ? ` <span class="nm-now">· today: ${esc(today)}</span>` : ""}<br>${
+      p.note
+        ? esc(p.note)
+        : `${esc(SURE[p.conf])}${p.ids > 1 ? `; scholars have suggested ${p.ids} sites` : ""}.${p.slug ? ` <a href="https://www.openbible.info/geo/ancient/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">More about ${esc(p.name)} ↗</a>` : ""}`
+    }`;
+  };
+  here.addEventListener("click", (e) => {
+    const g = e.target.closest(".map-place");
+    if (g) show(g);
+  });
+  here.addEventListener("keydown", (e) => {
+    const g = e.target.closest(".map-place");
+    if (g && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      show(g);
+    }
+  });
+  draw();
 }

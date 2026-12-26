@@ -32,7 +32,7 @@ import { addMic } from "./microphone.js";
 import { defaultHeading, printNotesBook, renderNotesList } from "./my-notes.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs } from "./passage-picker.js";
-import { mapSvg } from "./places.js";
+import { mapSvg } from "./maps.js";
 import { notesFor, sanitize } from "./reader.js";
 import { linkRefs, refButton, scanRefs, scriptureFromPaste } from "./scripture-links.js";
 import { verseTextNodes } from "./verse-tools.js";

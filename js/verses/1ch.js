@@ -24,6 +24,7 @@ export default {
       old: [
         ["gill", "One of them was given \"honour and dignity\" in Babylon"],
       ],
+      today: [{ who: "Robert E. Black", say: "Black points out Zerubbabel in this list, the prince from David's family who led people home from Babylon.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
   ],
   4: [
@@ -36,6 +37,7 @@ export default {
       old: [
         ["gill", "God \"does whatever is asked in faith, according to his will\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says one way to honor in God's kingdom is prayer, instead of ambition and achievement.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
     { v: [11, 23], head: "Workers for the king",
       text: "Some of them made linen, and some made pots. Their work counted too.",
@@ -54,12 +56,14 @@ export default {
       old: [
         ["spurgeon", "\"our confidence must rest in the Lord alone\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik thinks living far from the nation's worship may have weakened these families' devotion to God.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
   ],
   6: [
     { v: [1, 53], head: "The family that took care of worship",
       text: "Levi's family has the longest list. They carried the tent, sang and made the offerings.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says music was their ministry, a sacred service that deserved real devotion and hard work.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
     { v: [54, 81], head: "Where they lived",
       text: "The Levites had towns all over the land, so everyone had someone close by to teach them about God.",
@@ -74,6 +78,7 @@ export default {
       old: [
         ["gill", "Ephraim's \"grief and sorrow in part at least had subsided\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that this is the Zelophehad whose daughters asked Moses about their inheritance in Numbers.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
   ],
   8: [
@@ -82,6 +87,7 @@ export default {
       old: [
         ["gill", "They were \"Men of great fortitude and courage\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik suggests Benjamin gets more space here because many of its towns were near Jerusalem, where the people settled after the exile.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
   ],
   9: [
@@ -91,6 +97,7 @@ export default {
         ["spurgeon", "\"God's praise is constant in heaven\""],
         ["gill", "They set \"about the service of God with cheerfulness\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that caring for God's house takes strength and courage.", url: "https://enduringword.com/bible-commentary/1-chronicles-9/" }],
     },
     { v: [35, 44], head: "Saul's family again",
       text: "This list gets us ready for the next chapter.",
@@ -125,6 +132,7 @@ export default {
       old: [
         ["gill", "They came with \"zeal and ardour to assist David\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik finds it remarkable that people from Saul's own tribe sided with David because they saw that God was with him.", url: "https://enduringword.com/bible-commentary/1-chronicles-12/" }],
     },
     { v: [23, 40], head: "One heart",
       text: "Thousands of soldiers come, and the neighbors bring food on donkeys. Everybody is happy.",
@@ -161,6 +169,7 @@ export default {
       old: [
         ["wesley", "\"In all our religious exercises, we must derive help from heaven\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says worship done God's way was full of joy, not stiff or sad.", url: "https://enduringword.com/bible-commentary/1-chronicles-15/" }],
     },
   ],
   16: [
@@ -169,6 +178,7 @@ export default {
       old: [
         ["gill", "They would \"praise him for his benefits, flowing from his grace and mercy continually\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that this wasn't meant to be a one-day high point. It was the start of worship that went on day after day.", url: "https://enduringword.com/bible-commentary/1-chronicles-16/" }],
     },
     { v: [37, 43], head: "Every day",
       text: "Some people stay to sing and serve every morning and evening. Everyone else goes home.",
@@ -246,6 +256,7 @@ export default {
       old: [
         ["gill", "The leaders were \"to take care they should be done\""],
       ],
+      today: [{ who: "Robert E. Black", say: "Black notes that Abijah's group comes up again in Luke 1:5. The father of John the Baptist served in it.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
   ],
   25: [
@@ -263,6 +274,7 @@ export default {
       old: [
         ["gill", "One man \"had a great trust committed to him, with his brethren\""],
       ],
+      today: [{ who: "Robert E. Black", say: "Black says keeping the doors may look like a small job, but Psalm 84 shows how these families felt about it.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
   ],
   27: [
@@ -271,6 +283,7 @@ export default {
       old: [
         ["gill", "Jonathan was \"a counseller, a wise man\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says David was wise to stop short of a full count and trust God to make the nation grow.", url: "https://enduringword.com/bible-commentary/1-chronicles-27/" }],
     },
   ],
   28: [
@@ -294,6 +307,7 @@ export default {
         ["gill", "They gave \"with a pure view to the honour and glory of God\""],
         ["wesley", "\"The more we do for God, the more we are indebted to him\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says David knew that being able to give, and wanting to give, were both gifts from God.", url: "https://enduringword.com/bible-commentary/1-chronicles-29/" }],
     },
     { v: [21, 30], head: "A good long life",
       text: "Solomon is king now. David dies old and honored.",

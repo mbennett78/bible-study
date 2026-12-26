@@ -9,7 +9,8 @@
 //   reader()     the element holding the Bible text
 //   top()        where the readable part of the page starts, in pixels from the top
 //   left()       how much of the left edge a side menu takes, in pixels
-//   content()    { title, items: [{ start, end, ref, html }], foot } or null while loading,
+//   content()    { title, items: [{ start, end, ref, html }], intro, after, foot } or null while loading,
+//                (`gaps`: a note is only lit up on its own verses),
 //                or { key, words, at, value }: another passage to read, opened at verse `at`
 //   choices()    [[value, label]]: what it can show. Left out, it only shows notes.
 //   choose(v)    one of them was picked
@@ -63,6 +64,7 @@ export function createSplit({
   let shown = null,
     placeTimer = 0; // the other passage, when that is what it shows
   let items = [],
+    gaps = false,
     following = true,
     now = null,
     pinned = null,
@@ -127,10 +129,13 @@ export function createSplit({
     let i = items.findIndex((x) => v >= x.start && v <= x.end);
     if (i < 0) i = items.findLastIndex((x) => x.start <= v); // between two notes: the one just read
     const el = i < 0 ? null : body.querySelector(`[data-i="${i}"]`);
-    if (el === now && !jump) return;
+    if (el === now && !jump) {
+      if (gaps) now?.classList.toggle("is-now", v <= items[i].end);
+      return;
+    }
     now?.classList.remove("is-now");
     now = el;
-    now?.classList.add("is-now");
+    if (!gaps || v <= items[i]?.end) now?.classList.add("is-now");
     if (!following) return;
     const still =
       jump ||
@@ -170,17 +175,21 @@ export function createSplit({
     }
     shown = null;
     items = c?.items || [];
+    gaps = Boolean(c?.gaps);
     now = null;
     pinned = null;
     body.innerHTML = !c
       ? `<p class="muted">Loading the notes…</p>`
-      : items.length
-        ? items
+      : items.length || c.after
+        ? (c.intro || "") +
+          items
             .map(
               (x, i) =>
                 `<article class="sp-note" data-i="${i}"><h3><button type="button" class="sp-ref" data-go="${x.start}" aria-label="Go to verse ${esc(x.ref)}">${esc(x.ref)}</button> ${esc(x.head)}</h3>${x.html}</article>`,
             )
-            .join("") + (c.foot || "")
+            .join("") +
+          (c.after || "") +
+          (c.foot || "")
         : `<p class="muted">There are no verse notes for this chapter yet.</p>`;
     setFollowing(true);
   }
@@ -324,6 +333,42 @@ export function createSplit({
         shown = null;
       }
     },
+  };
+}
+
+// A chapter's Scholars and views, as the pane shows them. Questions about certain verses keep up with
+// the reader. Views on the whole chapter come after them, and other religious perspectives last.
+export function viewsContent({ section, intro, more }) {
+  const rows = section?.items || [],
+    whole = rows.filter((x) => !x.ref),
+    part = (title, list) =>
+      list.length
+        ? `<h3 class="sp-part">${title}</h3>${list
+            .map(
+              (x) =>
+                `<article class="sp-note"><h3>${esc(x.head)}</h3>${x.who ? `<p class="muted">${esc(x.who)}</p>` : ""}<p>${esc(x.text)}</p>${x.ask ? `<p><b>Questions raised:</b> ${esc(x.ask)}</p>` : ""}${more(x.src)}</article>`,
+            )
+            .join("")}`
+        : "";
+  return {
+    gaps: true,
+    intro: `<p class="sp-intro">${esc(intro)}</p>`,
+    items: rows
+      .filter((x) => x.ref)
+      .map((x) => {
+        const [, start, end] = x.ref.match(/:(\d+)(?:-(\d+))?/).map(Number);
+        return { start, end: end || start, ref: x.ref, head: x.head, html: x.html };
+      }),
+    after:
+      part(
+        "Different Christian views",
+        whole.filter((x) => !x.other),
+      ) +
+      part(
+        "Other religious perspectives",
+        whole.filter((x) => x.other),
+      ),
+    foot: section?.foot,
   };
 }
 

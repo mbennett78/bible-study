@@ -1,5 +1,5 @@
 // The three ways to read: Bible only, Study Bible and Split screen.
-import { bookNotesReady } from "../content/notes.js";
+import { ABOUT, bookNotesReady } from "../content/notes.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { getChapter, reportFums } from "../core/text.js";
@@ -9,17 +9,18 @@ import { keyRef } from "./my-reading.js";
 import { railMode } from "./navigation.js";
 import { passTabs, tabFor } from "./open-passages.js";
 import { openPicker } from "./passage-picker.js";
-import { fullNotes, notesFor, refName, sanitize, setReadMode } from "./reader.js";
+import { fullNotes, notesFor, readMoreHtml, refName, sanitize, setReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
-import { createSplit, splitContent } from "./split.js";
+import { createSplit, splitContent, viewsContent } from "./split.js";
 
 let beforeSplit = "study"; // where ✕ goes back to
 
-// The split screen opens on Verse by verse. It can show another open passage instead, so two
+// The split screen opens on Verse by verse. It can show Scholars and views, or another open passage, so two
 // passages can be read together: splitWith is that passage, and splitWords its text.
 export let splitWith = null,
   splitWords = null,
   splitPick = false;
+let splitViews = false; // showing Scholars and views
 
 // Are these the same chapter?
 export const samePlace = (a, b) => Boolean(a && b && a.book === b.book && a.chapter === b.chapter);
@@ -71,6 +72,7 @@ function splitChoices() {
     last = store.get("last");
   return [
     ["", "Verse by verse"],
+    ["views", "Scholars and views"],
     ...t.list.filter((x) => !samePlace(x, last)).map((x) => [`${x.book}.${x.chapter}`, refName(x)]),
     ["+", "Another passage…"],
   ];
@@ -86,7 +88,8 @@ export function splitChoose(v) {
     $("#pickerTitle").dataset.jump = "1";
     return;
   }
-  splitWith = v ? keyRef(v) : null;
+  splitViews = v === "views";
+  splitWith = v && !splitViews ? keyRef(v) : null;
   split.render();
 }
 
@@ -99,6 +102,7 @@ function pickReadMode(mode) {
   if (mode === "split") {
     beforeSplit = was === "plain" ? "plain" : "study";
     splitWith = null;
+    splitViews = false;
     setRefDrawer(false);
     if (!$("#margin").hidden && window.innerWidth < 1000) setMargin(false); // beside the text, it comes back with ✕
   }
@@ -146,6 +150,19 @@ export function initReadModes() {
       const { book, chapter } = store.get("last"),
         title = `Notes on ${refName({ book, chapter })}`,
         full = fullNotes(book, chapter);
+      if (splitViews) {
+        const n = bookNotesReady(book) && notesFor(book, chapter);
+        return n
+          ? {
+              ...viewsContent({
+                section: n.sections.find((x) => x.id === "views"),
+                intro: ABOUT.views,
+                more: (ids) => readMoreHtml(ids, n.sources),
+              }),
+              value: "views",
+            }
+          : null;
+      }
       if (full) return { ...full, title };
       return bookNotesReady(book)
         ? splitContent({

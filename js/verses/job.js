@@ -53,6 +53,7 @@ export default {
         ["gill", "A person can \"implore his pardoning grace and mercy\""],
         ["moody", "\"the Lord separates the sin that he hates, from the sinner whom he loves\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley says the good news in Eliphaz's speech is that God freely and joyfully forgives people who turn back to Him.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   6: [
@@ -78,6 +79,7 @@ export default {
         ["spurgeon", "\"The enquiry was natural\""],
         ["wesley", "\"if men cannot help us, he can\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley explains the picture of a weaver's loom. Job feels his life racing by, even while he longs for it to end.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   8: [
@@ -113,6 +115,7 @@ export default {
         ["gill", "\"he has eyes of love\""],
         ["wesley", "\"we are bound to believe, there are good reasons for it hid in his heart\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley says life's pain can lead people to say hard things about God. Job, who had always wanted God near, now asks to be left alone.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   11: [
@@ -131,6 +134,7 @@ export default {
       old: [
         ["gill", "Job had \"an heart to fear and serve the Lord, a sincere and upright one\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley notes how rare it is for Job's speeches to use God's covenant name, the LORD, as this verse does.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   13: [
@@ -157,6 +161,7 @@ export default {
         ["gill", "\"a good man indeed after death knows more of God and Christ\""],
         ["spurgeon", "\"Our dear relations are but loaned to us\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley hears a little hope here: God may call, and His faithful people will answer.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   15: [
@@ -189,6 +194,7 @@ export default {
         ["gill", "Even now \"his prayer was the prayer of faith\""],
         ["wesley", "\"if the grave be ready for us, it concerns us, to be ready for the grave\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley explains that Job is praying here. He asks God Himself to stand as his guarantee.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   18: [
@@ -259,6 +265,7 @@ export default {
         ["spurgeon", "\"God's children run home when the storm comes on.\""],
         ["moody", "\"God's furnaces are still burning\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley says that in all his pain, what Job grieves most is losing his closeness with God.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   24: [
@@ -317,6 +324,7 @@ export default {
         ["spurgeon", "Many people \"look back upon the days which they have passed in communing with the Lord\""],
         ["moody", "Job says \"I\" about \"twenty times\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley notes that the Bible often uses clothing as a picture of a person's character.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   30: [
@@ -367,6 +375,7 @@ export default {
         ["moody", "\"father knows how many I can carry\""],
         ["gill", "\"inward spiritual peace, this is of God, is in Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley says Job's own question would be why God hadn't heard his cries too.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   35: [
@@ -377,6 +386,7 @@ export default {
         ["gill", "God \"makes them wise to know God in Christ\""],
         ["wesley", "God has given people \"wisdom to know God and themselves\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley points out how God is described here: Maker, giver of songs in the night, and teacher.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   36: [
@@ -416,6 +426,7 @@ export default {
         ["gill", "The horse has \"not strength of body only, but fortitude and courage\""],
         ["wesley", "\"The birds of the air are proofs of the wonderful providence of God\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley notes that the war horse is the only tame animal in this list.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   40: [
