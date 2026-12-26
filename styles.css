@@ -2168,6 +2168,7 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 .ref-panel-title { margin: 0 0 10px; font-size: 1.1rem; display: flex; gap: 8px; align-items: center; }
 #refPanel { border-top: 1px solid var(--line); padding-top: 14px; scroll-margin-top: 80px; }
 .ref-journal .add-entries { margin-top: 6px; }
+.views-part { margin: 14px 0 8px; font-size: 1.1rem; }
 .view-item { border-left: 3px solid var(--line); padding-left: 12px; }
 .view-item p { line-height: 1.6; }
 .view-item.common-ground { border-left-color: var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; padding: 10px 12px; }
