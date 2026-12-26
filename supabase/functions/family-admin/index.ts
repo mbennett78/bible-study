@@ -1,7 +1,7 @@
 // The family organizer's panel: a Supabase Edge Function named "family-admin".
 //
 // Lets the organizer (the one account marked { "role": "organizer" } in app_metadata, see
-// tools/organizer.sql) manage the family from inside the app:
+// supabase/sql/organizer.sql) manage the family from inside the app:
 //   - see everyone in the family, when they last signed in, and their Bible helper use
 //   - see how much of this month's Bible helper allowance the family has left
 //   - add a family member with a temporary password (they choose their own at first sign-in)
@@ -24,13 +24,28 @@
 //   - The admin key (SUPABASE_SERVICE_ROLE_KEY) is provided to Edge Functions by Supabase
 //     itself. It never leaves Supabase and is never in the app.
 //   - The organizer can't remove their own account or strip their own organizer mark here.
+//
+// How this file is laid out:
+//   1. Settings and small helpers
+//   2. Actions for people who aren't the organizer: join, bible
+//   3. Actions only the organizer can use: code, list, add, password, email, looks, remove
+//   4. The front door, which checks who is asking and then picks the action
+// It stays in one file so it can be pasted into the Supabase dashboard as it is.
 
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
+type Admin = SupabaseClient; // the database, with full access
+type Body = Record<string, unknown>;
+
+/* ---------- 1. Settings and small helpers ---------- */
+
+// Reads a number from the Supabase secrets, or uses the fallback when it's missing or not
+// above zero.
 const num = (name: string, fallback: number) => {
   const v = Number(Deno.env.get(name));
   return Number.isFinite(v) && v > 0 ? Math.floor(v) : fallback;
 };
+
 // The same limits the Bible helper uses (study-partner); Supabase secrets are shared.
 const MONTHLY_LIMIT = num("MONTHLY_LIMIT", 12000);
 const MONTHLY_CENTS = num("MONTHLY_CENTS", 900);
@@ -43,7 +58,10 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-const reply = (status: number, body: Record<string, unknown>) =>
+
+// Sends an answer back to the app as JSON. Errors are short words, such as "email", which the
+// app turns into a friendly sentence.
+const reply = (status: number, body: Body) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 // Supabase's errors are plain objects, not Error, so pull out whatever message they carry.
@@ -52,24 +70,91 @@ const says = (e: unknown) => {
   const o = e as Record<string, unknown> | null;
   return String(o?.message || o?.msg || o?.error_description || o?.code || JSON.stringify(e));
 };
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USER_ID = /^[0-9a-f-]{36}$/i;
 const goodPassword = (p: unknown) => typeof p === "string" && p.length >= 6 && p.length <= 72;
 
+// Tidies what someone typed: emails in small letters, names no longer than 40 letters.
+const plainEmail = (e: unknown) =>
+  String(e || "")
+    .trim()
+    .toLowerCase();
+const plainName = (n: unknown) =>
+  String(n || "")
+    .trim()
+    .slice(0, 40);
+
 // The family code, however it's typed: capitals, spaces and dashes don't matter.
-const plainCode = (c: unknown) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 40);
+const plainCode = (c: unknown) =>
+  String(c || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 40);
+
+/* ---------- 2. Actions for people who aren't the organizer ---------- */
+
+// Someone new, with the family code: makes their account and nothing else.
+//   1. Check the email and password look right.
+//   2. Ask the database whether the code is right (it also counts wrong tries).
+//   3. Make the account, with the password they chose.
+async function join(admin: Admin, req: Request, body: Body) {
+  const email = plainEmail(body.email);
+  const name = plainName(body.name);
+  if (!EMAIL.test(email)) return reply(400, { error: "email" });
+  if (!goodPassword(body.password)) return reply(400, { error: "password" });
+
+  const where = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const { data: verdict, error: codeError } = await admin.rpc("family_join_check", {
+    typed: plainCode(body.code),
+    from_where: where,
+    max_people: MAX_FAMILY,
+  });
+  if (codeError) {
+    console.error("family-admin join", says(codeError));
+    return reply(503, { error: "joinsetup" });
+  }
+  if (verdict !== "ok") return reply(verdict === "wait" ? 429 : 403, { error: `code_${verdict}` });
+
+  const { error } = await admin.auth.admin.createUser({
+    email,
+    password: String(body.password),
+    email_confirm: true,
+    user_metadata: { name, own_password: true, temp_password: false },
+  });
+  if (!error) return reply(200, { ok: true });
+  if (/already|exists|registered/i.test(error.message)) return reply(400, { error: "joined" });
+  return reply(400, { error: /password/i.test(error.message) ? "password" : "add" });
+}
 
 // The only things the app asks the Bible services for. Anything else is refused.
 const BIBLE_HOSTS = ["https://rest.api.bible", "https://api.scripture.api.bible"];
-const BIBLE_PATHS = /^\/v1\/bibles(\/[\w-]+\/(chapters\/[A-Z0-9]{3}\.\d{1,3}|verses\/[A-Z0-9]{3}\.\d{1,3}\.\d{1,3}|search))?$/;
-async function bibleText(admin: ReturnType<typeof createClient>, body: Record<string, unknown>) {
-  const { data: keys, error } = await admin.from("family_settings").select("api_bible_key, esv_key").eq("id", 1).maybeSingle();
+const BIBLE_PATHS =
+  /^\/v1\/bibles(\/[\w-]+\/(chapters\/[A-Z0-9]{3}\.\d{1,3}|verses\/[A-Z0-9]{3}\.\d{1,3}\.\d{1,3}|search))?$/;
+
+// Gets Bible text for a signed-in family member, using the family's keys.
+//   1. Read the keys from the database. They are used here and never sent back.
+//   2. For the ESV, ask api.esv.org.
+//   3. For every other version, ask API.Bible: the newer address first, then the older one.
+// The answer carries the Bible service's own status, so the app can tell "no key" (401) from
+// "couldn't reach it" (0).
+async function bible(admin: Admin, body: Body) {
+  const { data: keys, error } = await admin
+    .from("family_settings")
+    .select("api_bible_key, esv_key")
+    .eq("id", 1)
+    .maybeSingle();
   if (error) throw error;
   const asked = String(body.path || "").slice(0, 600);
-  const answer = async (res: Response) => reply(200, { status: res.status, data: res.ok ? await res.json() : null });
+  const passOn = async (res: Response) =>
+    reply(200, { status: res.status, data: res.ok ? await res.json() : null });
+
   if (body.source === "esv") {
     if (!keys?.esv_key) return reply(200, { status: 401, data: null });
-    return await answer(await fetch(`https://api.esv.org/v3/passage/html/?${new URLSearchParams(asked)}`, { headers: { Authorization: `Token ${keys.esv_key}` } }));
+    const url = `https://api.esv.org/v3/passage/html/?${new URLSearchParams(asked)}`;
+    return await passOn(await fetch(url, { headers: { Authorization: `Token ${keys.esv_key}` } }));
   }
+
   if (!keys?.api_bible_key) return reply(200, { status: 401, data: null });
   let last: Response | null = null;
   for (const host of BIBLE_HOSTS) {
@@ -77,172 +162,239 @@ async function bibleText(admin: ReturnType<typeof createClient>, body: Record<st
     if (url.origin !== host || !BIBLE_PATHS.test(url.pathname)) return reply(400, { error: "bad" });
     try {
       last = await fetch(url, { headers: { "api-key": keys.api_bible_key } });
-      if (last.ok || [401, 403, 429].includes(last.status)) return await answer(last);
-    } catch { /* try the older address */ }
+      // A clear yes or no is final. Anything else is worth trying at the other address.
+      if (last.ok || [401, 403, 429].includes(last.status)) return await passOn(last);
+    } catch {
+      /* try the older address */
+    }
   }
-  return last ? await answer(last) : reply(200, { status: 0, data: null });
+  return last ? await passOn(last) : reply(200, { status: 0, data: null });
 }
 
-// Someone new, with the family code: makes their account and nothing else.
-async function join(admin: ReturnType<typeof createClient>, req: Request, body: Record<string, unknown>) {
-  const email = String(body.email || "").trim().toLowerCase();
-  const name = String(body.name || "").trim().slice(0, 40);
+/* ---------- 3. Actions only the organizer can use ---------- */
+
+// The family code: see it, set a new one, or turn it off (an empty code).
+async function familyCode(admin: Admin, body: Body) {
+  const notSetUp = (error: unknown) => {
+    console.error("family-admin code", says(error));
+    return reply(503, { error: "joinsetup" });
+  };
+
+  if (body.code !== undefined) {
+    const code = plainCode(body.code);
+    if (code && code.length < 8) return reply(400, { error: "code_short" });
+    const { error } = await admin
+      .from("family_join")
+      .upsert({ id: 1, code, updated_at: new Date().toISOString() });
+    if (error) return notSetUp(error);
+    // A new code starts the count of wrong tries over.
+    await admin.from("family_join_tries").delete().gte("id", 0);
+  }
+
+  const { data, error } = await admin.from("family_join").select("code").eq("id", 1).maybeSingle();
+  if (error) return notSetUp(error);
+  return reply(200, { code: data?.code || "" });
+}
+
+type Usage = { user_id: string; input_tokens: number; output_tokens: number }[];
+
+// How many questions have been asked since the start of the month. This is a nice extra: if it
+// can't be read (say the ai_usage table was never made), the family is still listed, with
+// usage unknown.
+async function usageSince(
+  admin: Admin,
+  monthStart: string,
+): Promise<{ usage: Usage | null; problem: string }> {
+  try {
+    const { data, error } = await admin
+      .from("ai_usage")
+      .select("user_id, input_tokens, output_tokens")
+      .gte("created_at", monthStart);
+    if (error) return { usage: null, problem: error.message || "ai_usage" };
+    return { usage: data as Usage | null, problem: "" };
+  } catch (e) {
+    return { usage: null, problem: says(e) };
+  }
+}
+
+// Everyone in the family, and how much of this month's Bible helper allowance is left.
+//   1. Get the accounts, and this month's questions.
+//   2. Count each person's questions, and add up the estimated cost.
+//   3. Send back the people (organizer first, then by email) and the month's totals.
+async function listFamily(admin: Admin) {
+  const { data: page, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
+  if (error) throw error;
+  const now = new Date();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+  const resets = new Date(now.getFullYear(), now.getMonth() + 1, 1).toISOString();
+  const { usage, problem } = await usageSince(admin, monthStart);
+
+  const asked: Record<string, number> = {};
+  let cents = 0;
+  for (const u of usage || []) {
+    asked[u.user_id] = (asked[u.user_id] || 0) + 1;
+    // $0.10 per million tokens read and $0.50 per million written, in cents.
+    cents += (u.input_tokens * 0.1 + u.output_tokens * 0.5) / 10000;
+  }
+
+  const people = page.users
+    .map((u) => ({
+      id: u.id,
+      email: u.email,
+      name: u.user_metadata?.name || "",
+      organizer: u.app_metadata?.role === "organizer",
+      lastSignIn: u.last_sign_in_at || null,
+      tempPassword: Boolean(u.user_metadata?.temp_password),
+      asked: usage ? asked[u.id] || 0 : null,
+    }))
+    .sort(
+      (a, b) => Number(b.organizer) - Number(a.organizer) || String(a.email).localeCompare(String(b.email)),
+    );
+
+  const used = (usage || []).length;
+  const helper = {
+    used,
+    limit: MONTHLY_LIMIT,
+    left: Math.max(0, MONTHLY_LIMIT - used),
+    cents: Math.round(cents),
+    centsLimit: MONTHLY_CENTS,
+    pct: Math.round(Math.min(100, Math.max(used / MONTHLY_LIMIT, cents / MONTHLY_CENTS) * 100)),
+    perPerson: PER_PERSON,
+    resets,
+  };
+  return reply(200, { people, usageProblem: problem || undefined, helper: usage === null ? null : helper });
+}
+
+// Adds a family member with a temporary password. They choose their own at first sign-in.
+async function addPerson(admin: Admin, body: Body) {
+  const email = plainEmail(body.email);
+  const name = plainName(body.name);
   if (!EMAIL.test(email)) return reply(400, { error: "email" });
   if (!goodPassword(body.password)) return reply(400, { error: "password" });
-  const where = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
-  const { data: verdict, error: cErr } = await admin.rpc("family_join_check", { typed: plainCode(body.code), from_where: where, max_people: MAX_FAMILY });
-  if (cErr) { console.error("family-admin join", says(cErr)); return reply(503, { error: "joinsetup" }); }
-  if (verdict !== "ok") return reply(verdict === "wait" ? 429 : 403, { error: `code_${verdict}` });
   const { error } = await admin.auth.admin.createUser({
-    email, password: String(body.password), email_confirm: true,
-    user_metadata: { name, own_password: true, temp_password: false },
+    email,
+    password: String(body.password),
+    email_confirm: true,
+    user_metadata: { name, temp_password: true },
   });
-  if (error) return reply(400, { error: /already|exists|registered/i.test(error.message) ? "joined" : /password/i.test(error.message) ? "password" : "add" });
+  if (error) return reply(400, { error: /already/i.test(error.message) ? "exists" : "add" });
   return reply(200, { ok: true });
 }
 
+// A new password for someone who forgot theirs. It's temporary, so the app asks them to choose
+// their own, unless the organizer is changing their own password.
+async function newPassword(admin: Admin, body: Body, id: string, me: string) {
+  if (!goodPassword(body.password)) return reply(400, { error: "password" });
+  const { data: person, error: findError } = await admin.auth.admin.getUserById(id);
+  if (findError || !person.user) return reply(404, { error: "who" });
+  const { error } = await admin.auth.admin.updateUserById(id, {
+    password: String(body.password),
+    user_metadata: {
+      ...(person.user.user_metadata || {}),
+      temp_password: id !== me,
+      own_password: id === me,
+    },
+  });
+  if (error) throw error;
+  return reply(200, { ok: true });
+}
+
+// A new email for someone (say Mom gets a new address). Same account, so their notes, journal
+// and reading place stay with them; they sign in with the new email from now on.
+async function newEmail(admin: Admin, body: Body, id: string) {
+  const email = plainEmail(body.email);
+  if (!EMAIL.test(email)) return reply(400, { error: "email" });
+  const { error } = await admin.auth.admin.updateUserById(id, { email, email_confirm: true });
+  if (error)
+    return reply(400, { error: /already|exists|registered/i.test(error.message) ? "exists" : "email" });
+  return reply(200, { ok: true });
+}
+
+// Which looks the family uses, as counts only (for choosing which looks to improve). It never
+// says who uses which look: no names, emails or ids leave this function.
+async function countLooks(admin: Admin) {
+  const { data, error } = await admin
+    .from("user_backups")
+    .select("style:data->>style, graphics:data->>graphics");
+  if (error) throw error;
+  const looks: Record<string, number> = {};
+  let simple = 0;
+  for (const row of (data || []) as { style: string | null; graphics: string | null }[]) {
+    const look = row.style || "classic";
+    looks[look] = (looks[look] || 0) + 1;
+    if (row.graphics === "simple") simple++;
+  }
+  return reply(200, { looks, counted: (data || []).length, simple });
+}
+
+// Removes someone and everything saved to their account. The organizer can't remove themselves.
+async function removePerson(admin: Admin, id: string, me: string) {
+  if (id === me) return reply(400, { error: "self" });
+  const { error } = await admin.auth.admin.deleteUser(id);
+  if (error) throw error;
+  return reply(200, { ok: true });
+}
+
+// Picks the organizer's action. Those after the id check need to know which person it's about.
+async function organizerAction(admin: Admin, action: string, body: Body, me: string) {
+  if (action === "code") return await familyCode(admin, body);
+  if (action === "list") return await listFamily(admin);
+  if (action === "add") return await addPerson(admin, body);
+  if (action === "looks") return await countLooks(admin);
+
+  const id = String(body.id || "");
+  if (!USER_ID.test(id)) return reply(400, { error: "who" });
+  if (action === "password") return await newPassword(admin, body, id, me);
+  if (action === "email") return await newEmail(admin, body, id);
+  if (action === "remove") return await removePerson(admin, id, me);
+  return reply(400, { error: "action" });
+}
+
+/* ---------- 4. The front door ---------- */
+
+// Every request comes in here.
+//   1. Answer the browser's own "may I?" check, and refuse anything that isn't a POST.
+//   2. "join" is the one action that works without a sign-in.
+//   3. Everything else needs a sign-in. "bible" is open to the whole family.
+//   4. The rest is only for the organizer.
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return reply(405, { error: "method" });
 
-  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-  let body: Record<string, unknown> = {};
-  try { body = (await req.json()) || {}; } catch { /* empty */ }
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false },
+  });
+  let body: Body = {};
+  try {
+    body = (await req.json()) || {};
+  } catch {
+    /* an empty request means "list" */
+  }
   const action = String(body.action || "list");
 
-  if (action === "join") {
-    try { return await join(admin, req, body); } catch (e) { console.error("family-admin join", says(e)); return reply(500, { error: "busy" }); }
-  }
+  // Runs one action. If something unexpected goes wrong, it's logged in Supabase and the app
+  // is told to try again.
+  const run = async (work: () => Promise<Response>, detail = false) => {
+    try {
+      return await work();
+    } catch (e) {
+      console.error("family-admin", action, says(e));
+      return reply(
+        500,
+        detail ? { error: "busy", detail: `${action}: ${says(e)}`.slice(0, 200) } : { error: "busy" },
+      );
+    }
+  };
+
+  if (action === "join") return await run(() => join(admin, req, body));
 
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  const { data: who, error: whoErr } = await admin.auth.getUser(token);
-  if (whoErr || !who.user) return reply(401, { error: "signin" });
-  if (action === "bible") {
-    try { return await bibleText(admin, body); } catch (e) { console.error("family-admin bible", says(e)); return reply(500, { error: "busy" }); }
-  }
+  const { data: who, error: whoError } = await admin.auth.getUser(token);
+  if (whoError || !who.user) return reply(401, { error: "signin" });
+  if (action === "bible") return await run(() => bible(admin, body));
+
   if (who.user.app_metadata?.role !== "organizer") return reply(403, { error: "not_allowed" });
+  // Only the organizer sees the details of a problem.
   const me = who.user.id;
-
-  try {
-    // The family code: see it, set a new one, or turn it off (an empty code).
-    if (action === "code") {
-      if (body.code !== undefined) {
-        const code = plainCode(body.code);
-        if (code && code.length < 8) return reply(400, { error: "code_short" });
-        const { error } = await admin.from("family_join").upsert({ id: 1, code, updated_at: new Date().toISOString() });
-        if (error) { console.error("family-admin code", says(error)); return reply(503, { error: "joinsetup" }); }
-        // A new code starts the count of wrong tries over.
-        await admin.from("family_join_tries").delete().gte("id", 0);
-      }
-      const { data, error } = await admin.from("family_join").select("code").eq("id", 1).maybeSingle();
-      if (error) { console.error("family-admin code", says(error)); return reply(503, { error: "joinsetup" }); }
-      return reply(200, { code: data?.code || "" });
-    }
-
-    if (action === "list") {
-      const { data: page, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
-      if (error) throw error;
-      const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
-      // The helper's usage is a nice extra: if it can't be read (say the ai_usage table was never
-      // made), still list the family, with usage unknown.
-      let usage: { user_id: string; input_tokens: number; output_tokens: number }[] | null = null;
-      let usageProblem = "";
-      try {
-        const { data, error: uErr } = await admin.from("ai_usage").select("user_id, input_tokens, output_tokens").gte("created_at", monthStart);
-        if (uErr) usageProblem = uErr.message || "ai_usage"; else usage = data;
-      } catch (e) { usageProblem = says(e); }
-      const asked: Record<string, number> = {};
-      let cents = 0;
-      for (const u of usage || []) {
-        asked[u.user_id] = (asked[u.user_id] || 0) + 1;
-        cents += (u.input_tokens * 0.10 + u.output_tokens * 0.50) / 10000;
-      }
-      const people = page.users.map((u) => ({
-        id: u.id,
-        email: u.email,
-        name: u.user_metadata?.name || "",
-        organizer: u.app_metadata?.role === "organizer",
-        lastSignIn: u.last_sign_in_at || null,
-        tempPassword: Boolean(u.user_metadata?.temp_password),
-        asked: usage ? asked[u.id] || 0 : null,
-      })).sort((a, b) => Number(b.organizer) - Number(a.organizer) || String(a.email).localeCompare(String(b.email)));
-      const used = (usage || []).length;
-      const resets = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).toISOString();
-      return reply(200, {
-        people,
-        usageProblem: usageProblem || undefined,
-        helper: usage === null ? null : {
-          used, limit: MONTHLY_LIMIT, left: Math.max(0, MONTHLY_LIMIT - used),
-          cents: Math.round(cents), centsLimit: MONTHLY_CENTS,
-          pct: Math.round(Math.min(100, Math.max(used / MONTHLY_LIMIT, cents / MONTHLY_CENTS) * 100)),
-          perPerson: PER_PERSON, resets,
-        },
-      });
-    }
-
-    if (action === "add") {
-      const email = String(body.email || "").trim().toLowerCase();
-      const name = String(body.name || "").trim().slice(0, 40);
-      if (!EMAIL.test(email)) return reply(400, { error: "email" });
-      if (!goodPassword(body.password)) return reply(400, { error: "password" });
-      const { error } = await admin.auth.admin.createUser({
-        email, password: String(body.password), email_confirm: true,
-        user_metadata: { name, temp_password: true },
-      });
-      if (error) return reply(400, { error: /already/i.test(error.message) ? "exists" : "add" });
-      return reply(200, { ok: true });
-    }
-
-    const id = String(body.id || "");
-    if (!/^[0-9a-f-]{36}$/i.test(id)) return reply(400, { error: "who" });
-
-    if (action === "password") {
-      if (!goodPassword(body.password)) return reply(400, { error: "password" });
-      const { data: u, error: gErr } = await admin.auth.admin.getUserById(id);
-      if (gErr || !u.user) return reply(404, { error: "who" });
-      const { error } = await admin.auth.admin.updateUserById(id, {
-        password: String(body.password),
-        user_metadata: { ...(u.user.user_metadata || {}), temp_password: id !== me, own_password: id === me },
-      });
-      if (error) throw error;
-      return reply(200, { ok: true });
-    }
-
-    // A new email for someone (say Mom gets a new address). Same account, so their notes,
-    // journal and reading place stay with them; they sign in with the new email from now on.
-    if (action === "email") {
-      const email = String(body.email || "").trim().toLowerCase();
-      if (!EMAIL.test(email)) return reply(400, { error: "email" });
-      const { error } = await admin.auth.admin.updateUserById(id, { email, email_confirm: true });
-      if (error) return reply(400, { error: /already|exists|registered/i.test(error.message) ? "exists" : "email" });
-      return reply(200, { ok: true });
-    }
-
-    // Which looks the family uses, as counts only (for choosing which looks to improve). It
-    // never says who uses which look: no names, emails or ids leave this function.
-    if (action === "looks") {
-      const { data, error } = await admin.from("user_backups").select("style:data->>style, graphics:data->>graphics");
-      if (error) throw error;
-      const looks: Record<string, number> = {};
-      let simple = 0;
-      for (const r of (data || []) as { style: string | null; graphics: string | null }[]) {
-        const k = r.style || "classic";
-        looks[k] = (looks[k] || 0) + 1;
-        if (r.graphics === "simple") simple++;
-      }
-      return reply(200, { looks, counted: (data || []).length, simple });
-    }
-
-    if (action === "remove") {
-      if (id === me) return reply(400, { error: "self" });
-      const { error } = await admin.auth.admin.deleteUser(id);
-      if (error) throw error;
-      return reply(200, { ok: true });
-    }
-
-    return reply(400, { error: "action" });
-  } catch (e) {
-    console.error("family-admin", action, says(e));
-    return reply(500, { error: "busy", detail: `${action}: ${says(e)}`.slice(0, 200) });
-  }
+  return await run(() => organizerAction(admin, action, body, me), true);
 });

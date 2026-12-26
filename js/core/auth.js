@@ -293,7 +293,7 @@ export async function signOut() {
 }
 
 // The family organizer is the one account marked { "role": "organizer" } in Supabase's
-// app_metadata (tools/organizer.sql). Only Supabase admins can set app_metadata, so nobody can
+// app_metadata (supabase/sql/organizer.sql). Only Supabase admins can set app_metadata, so nobody can
 // make themselves the organizer from the app. The database checks the same mark before
 // anyone can change the family's Bible settings.
 export async function isOrganizer() {

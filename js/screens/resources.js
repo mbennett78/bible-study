@@ -1,6 +1,6 @@
 // The Reference & Resources panel.
 import { eraFor } from "../content/history.js";
-import { ABOUT, EVIDENCE, sampleChapters, sourceText, sourceUrl } from "../content/notes.js";
+import { ABOUT, EVIDENCE, sourceText, sourceUrl } from "../content/notes.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -13,7 +13,7 @@ import { setBarsAway, setLastY } from "./navigation.js";
 import { openPassageTab } from "./open-passages.js";
 import { goToVerse } from "./passage-picker.js";
 import { printNotes } from "./printing.js";
-import { notesFor, refName } from "./reader.js";
+import { loadChapterNotes, notesFailed, notesFor, refName } from "./reader.js";
 import { fillStrongs } from "./strongs.js";
 import { SHEETS, shortParas, sourcesFold, studyPart, studySheet, wireStudyPart } from "./study-sheet.js";
 
@@ -227,6 +227,10 @@ function refHead(book, chapter) {
 // Connects everything on the page of the panel that was just drawn.
 function wireRef(el, book, chapter) {
   syncRefFold();
+  el.querySelector("[data-notes-again]")?.addEventListener("click", () => {
+    loadChapterNotes(book);
+    renderNotes(book, chapter);
+  });
   el.querySelector("[data-print-notes]")?.addEventListener("click", () => printNotes(book, chapter));
   el.querySelectorAll("[data-tab]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -278,6 +282,14 @@ function mineHtml(book, chapter) {
   return `<p class="muted small-print">Your study notes on ${esc(refName({ book, chapter }))}. All your notes are in Notes, in the menu.</p><div id="refJournalSlot" class="ref-journal"></div>`;
 }
 
+// What the panel says while a book's notes are on their way, or if they couldn't be had.
+function waitingHtml(book) {
+  const name = esc(BOOK_BY_ID[book].name);
+  return notesFailed
+    ? `<p class="notes-wait" role="status">The study notes for ${name} didn't load. <button type="button" class="small" data-notes-again>Try again</button></p>`
+    : `<p class="notes-wait" role="status">Getting the study notes for ${name}…</p>`;
+}
+
 // Draws the panel for a chapter. There are three cases:
 //   1. Nothing chosen: the list of resources.
 //   2. A page every chapter has, like Search or Strong's.
@@ -292,7 +304,9 @@ export function renderNotes(book, chapter) {
   const secFor = (id) => (id === "words" ? n?.sections.find((x) => x.lang) : sec(id));
   const has = (id) =>
     SHEETS[id] || ["strongs", "search", "mine"].includes(id) || Boolean(id === "sources" ? n : secFor(id));
-  if (notesTab && !has(notesTab)) notesTab = "";
+  // Notes still on their way keep the open page; it fills in when they arrive.
+  const waiting = notesTab && !n && !has(notesTab);
+  if (notesTab && !waiting && !has(notesTab)) notesTab = "";
   el.dataset.at = notesTab;
   // 1. The list of resources
   if (!notesTab) {
@@ -307,16 +321,7 @@ export function renderNotes(book, chapter) {
       mine: mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
     };
     el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${
-      n
-        ? ""
-        : `
-      <p class="muted small-print" style="margin-top:14px">Full study notes (verse by verse, background, maps, key words, scholars' views and sources) are written for these chapters so far, with more on the way:</p>
-      <div class="row">${sampleChapters()
-        .map((k) => {
-          const r = keyRef(k);
-          return `<button class="small" data-go="${k}">${esc(r.name)}</button>`;
-        })
-        .join("")}</div>`
+      n ? "" : waitingHtml(book)
     }
       ${openInHtml(book, chapter)}`;
     wireRef(el, book, chapter);
@@ -325,6 +330,11 @@ export function renderNotes(book, chapter) {
   const panel = (about, body) => `${refHead(book, chapter)}
     <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>
     <button type="button" class="ref-back" data-tab="">‹ Back to all resources</button>`;
+  if (waiting) {
+    el.innerHTML = panel("", waitingHtml(book));
+    wireRef(el, book, chapter);
+    return;
+  }
   // These are the same for every chapter, with or without full study notes.
   const plain = SHEETS[notesTab]
     ? () => studyPart(notesTab, book, chapter)

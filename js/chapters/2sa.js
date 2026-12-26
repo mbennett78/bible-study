@@ -127,7 +127,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     ],
     bg: [
       ["David's kingdom grows", "David defeated the Philistines, Moab, Edom, Ammon and the Arameans of Zobah and Damascus (8:1-14). For a short time, between the decline of Egypt and the rise of Assyria, Israel was the strongest kingdom in the region.", "good", ["bergen", "kitchen"]],
-      ["Remembering Toi of Hamath", "Hamath, today's Hama in Syria, was was a rich city well north of Damascus. Its king sent David gifts of silver, gold and bronze (8:9-10). David set them apart for God, and they later helped to build the temple. A gift from a king that far away shows how well known David had become.", "good", ["cam_2sa_8"]],
+      ["Remembering Toi of Hamath", "Hamath, today's Hama in Syria, was a rich city well north of Damascus. Its king sent David gifts of silver, gold and bronze (8:9-10). David set them apart for God, and they later helped to build the temple. A gift from a king that far away shows how well known David had become.", "good", ["cam_2sa_8"]],
     ],
     refs: [["1CH.18", "1 Chronicles 18", "David's victories"], ["PSA.60", "Psalm 60", "Written when David fought Aram and Edom"]],
   },
