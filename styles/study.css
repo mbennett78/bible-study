@@ -1081,6 +1081,8 @@ body.bars-away .split-pane { bottom: 0; }
   overscroll-behavior: contain;
   padding: 2px 14px calc(24px + env(safe-area-inset-bottom));
 }
+.sp-intro { padding: 4px 12px 0; }
+.sp-part { margin: 16px 12px 8px; font-size: 1.1rem; }
 .sp-note { padding: 8px 12px 10px; margin: 0 0 6px; border-radius: 12px; border-left: 4px solid transparent; }
 .sp-note.is-now { border-left-color: #3f8f8a; background: color-mix(in srgb, #3f8f8a 10%, var(--surface)); }
 .sp-note h3 { margin: 0 0 4px; font-size: 1.06rem; line-height: 1.35; }

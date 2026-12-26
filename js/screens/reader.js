@@ -333,24 +333,27 @@ export function setReadMode(mode) {
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
 }
 
+// Links to the sources behind a note.
+export const readMoreHtml = (ids, sources) =>
+  ids?.length
+    ? `<p class="read-more"><span>Read more:</span> ${ids
+        .map(
+          (k) =>
+            `<a href="${esc(sourceUrl(sources[k]))}" target="_blank" rel="noopener">${esc(
+              sourceText(sources[k])
+                .split(/ \(|, (?=\d)/)[0]
+                .replace(/\.$/, ""),
+            )} ↗</a>`,
+        )
+        .join(" · ")}</p>`
+    : "";
+
 // Chapters with a note on every verse (js/content/verse-notes.js) use that one set everywhere: Verse by
 // verse, Scholars and views, the follow-along card, the split screen and printing.
 export function fullNotes(book, chapter) {
   const full = VERSE_NOTES[`${book}.${chapter}`],
     sources = shortNotes(book, chapter)?.sources || {};
-  const more = (ids) =>
-    ids?.length
-      ? `<p class="read-more"><span>Read more:</span> ${ids
-          .map(
-            (k) =>
-              `<a href="${esc(sourceUrl(sources[k]))}" target="_blank" rel="noopener">${esc(
-                sourceText(sources[k])
-                  .split(/ \(|, (?=\d)/)[0]
-                  .replace(/\.$/, ""),
-              )} ↗</a>`,
-          )
-          .join(" · ")}</p>`
-      : "";
+  const more = (ids) => readMoreHtml(ids, sources);
   return full ? splitContent({ chapter, full, books: OLD_BOOKS, more }) : null;
 }
 

@@ -237,6 +237,7 @@ export default {
       old: [
         ["gill", "it held \"a promise of being their God\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley reminds readers that God showed Israel grace before He gave them the law.", url: "https://archive.org/details/VOL13AOT" }],
     },
     { v: [9, 17], head: "As many gods as streets",
       text: "The people have as many gods as they have towns. God once called them a beautiful green olive tree, but now a fire is coming.",
@@ -250,6 +251,7 @@ export default {
         ["meyerjer", "\"There is more than enough grace in God to counteract the drift of the current\""],
         ["gill", "his prayer came \"from a pure zeal for God\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley hears an old question here, much like Job's: why do good people suffer while others do well?", url: "https://archive.org/details/VOL13AOT" }],
     },
   ],
   12: [
@@ -358,6 +360,7 @@ export default {
         ["moody", "\"Strong faith can live in any climate.\""],
         ["gill", "the water is like \"the fulness of grace in Christ\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley says this means trusting the LORD Himself, and not only the things He gives.", url: "https://archive.org/details/VOL13AOT" }],
     },
     { v: [9, 18], head: "Heal me",
       text: "Our hearts can fool us, but God knows them completely. Jeremiah prays, \"Heal me, O LORD, and I shall be healed.\"",
@@ -705,6 +708,7 @@ export default {
       old: [
         ["gill", "it was \"a law founded upon justice and equity, mercy and compassion\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley explains that the siege had paused for a time, and the leaders went back on the promise they had made to God.", url: "https://archive.org/details/VOL13AOT" }],
     },
   ],
   35: [
@@ -808,6 +812,7 @@ export default {
         ["gill", "people knew him \"to be a wise and good man\""],
         ["meyerjer", "\"To Mizpah the scattered remnant of the Jews began to look with hope.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley explains that these were Jewish soldiers who weren't in Jerusalem when it fell, so they had not been captured.", url: "https://archive.org/details/VOL13AOT" }],
     },
   ],
   41: [
@@ -963,6 +968,7 @@ export default {
         ["wesley", "they weep \"for their sins, or for joy that God should shew them such mercy\""],
         ["gill", "God has \"a store of mercy for them\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley calls this a ray of hope. The people come home sorry for the past and looking for God.", url: "https://archive.org/details/VOL13AOT" }],
     },
     { v: [11, 32], head: "The hammer is broken",
       text: "Babylon was like a hammer that smashed the whole world, and now it's broken too. God will bring Israel back to good green fields and forgive them.",

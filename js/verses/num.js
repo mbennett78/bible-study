@@ -25,6 +25,7 @@ export default {
       old: [
         ["gill", "Each one \"pitched by the standard to which they belonged\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty suggests the camp was often stretched out long and thin, because so much flat land was hard to find in the desert valleys.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   3: [
@@ -33,6 +34,7 @@ export default {
       old: [
         ["gill", "God gave them \"to assist them in their work, which was for him and his glory\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains that the Hebrew word for \"consecrate\" means \"to fill the hand.\" The priests' lives were to be full of this one work.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [14, 39], head: "Three families, three jobs",
       text: "Each part of the Levite family has its own things to look after: the curtains, the furniture or the frames.",
@@ -55,6 +57,7 @@ export default {
       old: [
         ["gill", "The work was given to \"everyone according to his service\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains what this family carried: the curtains, coverings, screens and cords of the tabernacle.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   5: [
@@ -63,6 +66,7 @@ export default {
       old: [
         ["gill", "It meant \"paying the whole of whatsoever he had in any manner defrauded his neighbour of\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty finds three steps for putting a wrong right: admit it, pay it back in full, and look to God for atonement.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [11, 31], head: "A hard law about jealousy",
       text: "This is a law for a husband who suspected his wife but had no proof. It's painful to read. It did take the decision out of an angry husband's hands and leave it with God. The water had only dust and ink in it, so it wouldn't hurt anyone by itself.",
@@ -75,6 +79,7 @@ export default {
       old: [
         ["gill", "Some people \"were appointed by God, as Samson\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains that a Nazirite was set apart for a special service to God, for a time or for life, as Samuel, Samson and John the Baptist were.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [22, 27], head: "A blessing to keep",
       text: "\"The LORD bless you, and keep you.\" People have said these words over each other for more than 3,000 years.",
@@ -92,6 +97,7 @@ export default {
     { v: [10, 88], head: "Twelve days of gifts",
       text: "Every tribe brings exactly the same gift, and the Bible writes each one down. God notices every gift.",
       old: [],
+      today: [{ who: "Brant Lee Doty", say: "Doty says the repeated list makes a point. Big tribe or small, rich or poor, all brought the same gift, because all were equal before God.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [89, 89], head: "God speaks to Moses",
       text: "Moses hears God's voice from above the ark, between the two cherubim.",
@@ -138,6 +144,7 @@ export default {
       old: [
         ["gill", "God had promised it, \"and it might be depended upon\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty thinks Hobab probably did go along, since Judges 1:16 places his family among the people of Judah.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   11: [
@@ -163,6 +170,7 @@ export default {
       old: [
         ["gill", "Moses \"himself would pass it by without taking notice of it\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty notes that readers explain this line in different ways. God may have told Moses to write it, or someone may have added it later.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [4, 16], head: "Moses prays for his sister",
       text: "Miriam becomes sick, and Moses begs God to heal her. The whole camp waits seven days for her.",
@@ -219,6 +227,7 @@ export default {
       old: [
         ["gill", "The threads \"might put them in mind of the many precepts they were to observe\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty gives the tassels two purposes: to remind people of their bond with God, and to show others whose people they were.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   16: [
@@ -227,6 +236,7 @@ export default {
       old: [
         ["gill", "\"They met together by appointment, and went up in a body to Moses and Aaron\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty says Moses and Aaron prayed this because they knew God sees every heart and wouldn't let the innocent suffer with the guilty.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [36, 50], head: "Aaron runs to help",
       text: "The people blame Moses, and a sickness starts. Aaron runs into the middle of the crowd to save them.",
@@ -241,6 +251,7 @@ export default {
       old: [
         ["gill", "It was \"like a dry stick, but becomes a fruitful\" one"],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty thinks these were probably the staffs the leaders used every day, so each man would have known his own.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   18: [
@@ -254,6 +265,7 @@ export default {
     { v: [21, 32], head: "The Levites give too",
       text: "The people give a tenth to the Levites, and then the Levites give a tenth of that to God.",
       old: [],
+      today: [{ who: "Brant Lee Doty", say: "Doty notes that Paul uses this same idea when he says those who preach the gospel should be able to live by it.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   19: [
@@ -262,6 +274,7 @@ export default {
       old: [
         ["gill", "The one who gathered the ashes washed, too, \"to be clean from all ceremonial pollution\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains that a death reminded people of sin entering the world, so God gave them a way to be made clean.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
   20: [
@@ -332,6 +345,7 @@ export default {
     { v: [1, 14], head: "One more try",
       text: "Balaam sees the tents of Israel and blesses them again. Balak is furious.",
       old: [],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains Balaam's open eyes as a God-given vision, letting him see what people can't normally see.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [15, 25], head: "A star",
       text: "Balaam sees a king who will come one day, \"but not now.\" Many Jewish and Christian readers have seen a promise of the Messiah here.",
@@ -396,6 +410,7 @@ export default {
     { v: [1, 11], head: "Trumpets and a serious day",
       text: "The seventh month starts with trumpets. On the tenth day the people stop and tell God they're sorry.",
       old: [],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains that this day opened the civil year and took its name from the blowing of rams' horns.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [12, 40], head: "Eight days of joy",
       text: "The Feast of Booths has more offerings than any other week of the year.",
@@ -473,6 +488,7 @@ export default {
     { v: [1, 8], head: "Towns for the Levites",
       text: "The Levites get forty-eight towns spread all over the country, so everyone lives near someone who can teach them.",
       old: [],
+      today: [{ who: "Brant Lee Doty", say: "Doty explains that other people lived in these towns too. The Levites were given homes there and pasture around the walls.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [9, 34], head: "Safe cities",
       text: "If someone kills a person by accident, there are six cities where he can be safe until there is a fair trial.",
@@ -487,6 +503,7 @@ export default {
       old: [
         ["gill", "The sisters could marry \"whom they like best\""],
       ],
+      today: [{ who: "Brant Lee Doty", say: "Doty says this answer kept each family's land safe and still cared for the daughters.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
 };
