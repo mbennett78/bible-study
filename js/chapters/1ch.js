@@ -6,6 +6,12 @@ const sources = {
   thompson: "J. A. Thompson, 1, 2 Chronicles, New American Commentary 9 (Broadman & Holman, 1994).",
   japhet: "Sara Japhet, I and II Chronicles, Old Testament Library (Westminster John Knox, 1993).",
   williamson: "H. G. M. Williamson, 1 and 2 Chronicles, New Century Bible Commentary (Eerdmans, 1982).",
+  cam_1ch_4: { text: "Cambridge Bible for Schools and Colleges on 1 Chronicles 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_chronicles/4.htm" },
+  web_lmlk: { text: "LMLK seal, Wikipedia", url: "https://en.wikipedia.org/wiki/LMLK_seal" },
+  cam_1ch_9: { text: "Cambridge Bible for Schools and Colleges on 1 Chronicles 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_chronicles/9.htm" },
+  cam_1ch_22: { text: "Cambridge Bible for Schools and Colleges on 1 Chronicles 22, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_chronicles/22.htm" },
+  cam_1ch_24: { text: "Cambridge Bible for Schools and Colleges on 1 Chronicles 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_chronicles/24.htm" },
+  cam_1ch_29: { text: "Cambridge Bible for Schools and Colleges on 1 Chronicles 29, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_chronicles/29.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }, {
@@ -56,7 +62,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["4:10", "Oh that You would bless me indeed", "Jabez prays for blessing, God's hand with him, and protection from harm, and \"God granted him what he requested.\""],
       ["4:23", "The potters", "These potters lived near the king and worked for him. Many jar handles stamped \"belonging to the king\" have been found in Judah from about Hezekiah's day."],
     ],
-    bg: [["The prayer of Jabez", "In the middle of a long list, the writer pauses for Jabez, whose name sounds like the Hebrew word for pain. He prayed, \"Oh that You would bless me indeed and enlarge my border... and keep me from harm,\" and God granted his request (4:10).", "good", ["selman", "thompson"]]],
+    bg: [
+      ["The prayer of Jabez", "In the middle of a long list, the writer pauses for Jabez, whose name sounds like the Hebrew word for pain. He prayed, \"Oh that You would bless me indeed and enlarge my border... and keep me from harm,\" and God granted his request (4:10).", "good", ["selman", "thompson"]],
+      ["Potters, weavers and farmers", "These lists stop here and there to mention people's work: craftsmen, families who wove fine linen, and potters who worked for the king (4:14, 21-23). Trades passed from parents to children, and whole villages could share one craft. Jar handles stamped \"belonging to the king\" have been found all over Judah.", "strong", ["cam_1ch_4", "web_lmlk"]],
+    ],
     refs: [["MAT.7", "Matthew 7:7-11", "Ask, and it will be given to you"], ["JAS.4", "James 4:2", "You do not have because you do not ask"]],
   },
   5: {
@@ -109,7 +118,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["9:26-27", "They spent the night around the house of God", "Gatekeepers kept the keys and opened the doors every morning."],
       ["9:33", "The singers... day and night", "The singers were on duty day and night. In God's house, worship never stopped."],
     ],
-    bg: [["Life after return", "This chapter shows Jerusalem resettled after the exile, much like Nehemiah 11. The long family lists of chapters 1-8 end here, where the readers lived: back in the land, with worship going on day and night.", "good", ["selman", "williamson"]]],
+    bg: [
+      ["Life after return", "This chapter shows Jerusalem resettled after the exile, much like Nehemiah 11. The long family lists of chapters 1-8 end here, where the readers lived: back in the land, with worship going on day and night.", "good", ["selman", "williamson"]],
+      ["People who opened the doors", "The gatekeepers opened the temple each morning, guarded it at night and kept count of the dishes (9:26-29). Others baked the bread or mixed the spices. Singers were on duty day and night. For people starting over after exile, this list said that every job in God's house matters.", "strong", ["cam_1ch_9"]],
+    ],
     refs: [["NEH.11", "Nehemiah 11", "The people who settled in Jerusalem"]],
   },
   10: {
@@ -249,7 +261,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["22:13", "Be strong and courageous", "\"Be strong and courageous.\" David passes on to Solomon the same words God spoke to Joshua (Joshua 1:6-9)."],
       ["22:19", "Set your heart and your soul to seek the LORD", "\"Set your heart and your soul to seek the LORD your God.\" Seeking God with the whole heart is the heart of Chronicles' message."],
     ],
-    bg: [["David prepares for the temple", "God told David he could not build the temple because he had shed much blood in war (22:8). So David gathered stone, iron, bronze and cedar \"in great quantity\" and charged Solomon, a man of peace, to build it.", "good", ["selman", "williamson"]]],
+    bg: [
+      ["David prepares for the temple", "God told David he could not build the temple because he had shed much blood in war (22:8). So David gathered stone, iron, bronze and cedar \"in great quantity\" and charged Solomon, a man of peace, to build it.", "good", ["selman", "williamson"]],
+      ["A name that means peace", "Solomon's name sounds like shalom, the Hebrew word for peace (22:9). David had fought all around him so that his son wouldn't have to. Iron was still costly then, so a great store of it for nails and doors was a real gift (22:3). David paid for a building that he would never see.", "strong", ["cam_1ch_22"]],
+    ],
     refs: [["1KI.5", "1 Kings 5:3-5", "Solomon explains"], ["JOS.1", "Joshua 1:9", "Be strong and courageous"]],
   },
   23: {
@@ -268,7 +283,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["24:5", "By lot", "The priests were divided into twenty-four groups by casting lots, so no family was favored. In Luke 1:5-9, Zacharias serves in the eighth group, Abijah (24:10)."],
       ["24:10", "The eighth to Abijah", "Zechariah, father of John the Baptist, belonged to the division of Abijah (Luke 1:5)."],
     ],
-    bg: [["The priestly courses", "Each of the twenty-four divisions served at the temple for a week at a time, about twice a year, and all served together at the great feasts. Scrolls found at Qumran keep calendars of these courses, and an inscription from Caesarea lists the twenty-four courses with the Galilee towns where their families later lived.", "good", ["selman", "williamson"]]],
+    bg: [
+      ["The priestly courses", "Each of the twenty-four divisions served at the temple for a week at a time, about twice a year, and all served together at the great feasts. Scrolls found at Qumran keep calendars of these courses, and an inscription from Caesarea lists the twenty-four courses with the Galilee towns where their families later lived.", "good", ["selman", "williamson"]],
+      ["Zechariah's turn", "The eighth division was named for Abijah (24:10). About a thousand years later a priest named Zechariah, from that same division, was on duty when an angel told him that he would have a son, John the Baptist (Luke 1:5-13). The order set up here was still in use in Jesus' time.", "strong", ["cam_1ch_24"]],
+    ],
     refs: [["LUK.1", "Luke 1:5, 8-9", "Zechariah's division"]],
   },
   25: {
@@ -321,7 +339,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["29:14", "From Your hand we have given You", "\"All things come from You, and from Your hand we have given You.\" Every gift we bring God was His first."],
       ["29:28", "Full of days, riches and honor", "David died in a good old age, full of days, riches and honor. In spite of his failures, his life ends well."],
     ],
-    bg: [["\"Yours, O LORD, is the greatness\"", "David's prayer, \"Yours, O LORD, is the greatness and the power and the glory\" (29:11), has shaped Christian worship. Many think it inspired the closing words often added to the Lord's Prayer: \"For Yours is the kingdom and the power and the glory forever.\"", "good", ["selman", "thompson"]]],
+    bg: [
+      ["\"Yours, O LORD, is the greatness\"", "David's prayer, \"Yours, O LORD, is the greatness and the power and the glory\" (29:11), has shaped Christian worship. Many think it inspired the closing words often added to the Lord's Prayer: \"For Yours is the kingdom and the power and the glory forever.\"", "good", ["selman", "thompson"]],
+      ["A count of gold coins", "The writer measures the gifts partly in darics (29:7), a gold coin of the Persian kings from about five hundred years after David. He was putting the amount in money his own readers knew, as we might say \"dollars.\" It's one of the clues that Chronicles was written after the exile.", "strong", ["cam_1ch_29"]],
+    ],
     refs: [["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["MAT.6", "Matthew 6:13", "Yours is the kingdom and the power"], ["1KI.2", "1 Kings 2:10-12", "David's death"]],
   },
 });

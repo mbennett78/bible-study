@@ -10,6 +10,22 @@ const sources = {
   copan: "Paul Copan and Matthew Flannagan, Did God Really Command Genocide? (Baker, 2014).",
   wright: "Christopher J. H. Wright, The God I Don't Understand (Zondervan, 2008).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  web_amarna: { text: "Amarna letters, Wikipedia", url: "https://en.wikipedia.org/wiki/Amarna_letters" },
+  cam_jos_2: { text: "Cambridge Bible for Schools and Colleges on Joshua 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/2.htm" },
+  cam_jos_4: { text: "Cambridge Bible for Schools and Colleges on Joshua 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/4.htm" },
+  cam_jos_5: { text: "Cambridge Bible for Schools and Colleges on Joshua 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/5.htm" },
+  cam_jos_7: { text: "Cambridge Bible for Schools and Colleges on Joshua 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/7.htm" },
+  pul_jos_7: { text: "Pulpit Commentary on Joshua 7, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/joshua/7.htm" },
+  cam_jos_8: { text: "Cambridge Bible for Schools and Colleges on Joshua 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/8.htm" },
+  cam_jos_9: { text: "Cambridge Bible for Schools and Colleges on Joshua 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/9.htm" },
+  cam_jos_11: { text: "Cambridge Bible for Schools and Colleges on Joshua 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/11.htm" },
+  web_philistines: { text: "Philistines, Wikipedia", url: "https://en.wikipedia.org/wiki/Philistines" },
+  cam_jos_14: { text: "Cambridge Bible for Schools and Colleges on Joshua 14, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/14.htm" },
+  cam_jos_15: { text: "Cambridge Bible for Schools and Colleges on Joshua 15, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/15.htm" },
+  cam_jos_18: { text: "Cambridge Bible for Schools and Colleges on Joshua 18, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/18.htm" },
+  cam_jos_20: { text: "Cambridge Bible for Schools and Colleges on Joshua 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/20.htm" },
+  web_treaty: { text: "The covenant at Shechem compared with other ancient treaties, ESV Global Study Bible", url: "https://www.esv.org/resources/esv-global-study-bible/chart-06-05" },
+  cam_jos_24: { text: "Cambridge Bible for Schools and Colleges on Joshua 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/24.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
@@ -20,6 +36,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["1:7", "Do not turn from it to the right or to the left", "God tells Joshua to be strong and very courageous, and careful to obey all the law Moses gave. The courage he needs most is the courage to obey."],
       ["1:8", "Meditate on it day and night", "Like Psalm 1:2. Success comes from God's word in heart and mouth."],
       ["1:9", "Be strong and courageous", "Said three times in this chapter (1:6, 7, 9), with the reason: God is with you."],
+    ],
+    bg: [
+      ["A land of small kingdoms", "Canaan in this period was not one country. It was made up of small walled cities, each with its own king. Letters from some of those kings to the pharaoh, written in the 1300s BC and found at Amarna in Egypt, show them in trouble with their neighbors and begging him for soldiers. Even the ruler of Jerusalem wrote.", "strong", ["web_amarna"]],
     ],
     refs: [["DEU.31", "Deuteronomy 31:6-8", "Be strong and courageous"], ["PSA.1", "Psalm 1:2", "Meditating day and night"], ["HEB.13", "Hebrews 13:5", "I will never desert you"]],
   },
@@ -36,7 +55,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["A justified deception", "Others argue that deceiving those set on murder, like the Hebrew midwives (Exodus 1:19), is not the kind of lying the Bible condemns.", ["hess"]],
     ],
     common: "All agree that Rahab, an outsider and a sinner, was saved by faith, joined God's people and became an ancestor of David and Jesus (Matthew 1:5).",
-    bg: [["A house on the wall", "Rahab's house was built into Jericho's wall, so she could let the spies down by a rope through her window (2:15). She had hidden them under stalks of flax drying on her roof, a sign it was harvest season. The scarlet cord in her window marked her family for rescue.", "good", ["howard", "hess"]]],
+    bg: [
+      ["A house on the wall", "Rahab's house was built into Jericho's wall, so she could let the spies down by a rope through her window (2:15). She had hidden them under stalks of flax drying on her roof, a sign it was harvest season. The scarlet cord in her window marked her family for rescue.", "good", ["howard", "hess"]],
+      ["A roof you could use", "Roofs in that part of the world were flat and strong. People dried grain and flax on them, slept there in summer and talked with neighbors. The long flax stalks were piled up to dry before being made into linen, so they made a good place to hide two men.", "strong", ["cam_jos_2"]],
+    ],
     w: [["תִּקְוָה", "tiqvah", "H8615", "cord; hope", "The word for Rahab's scarlet cord (2:18) is the same word that usually means \"hope.\" A Canaanite woman's cord became her hope, and she is named in Jesus' family line (Matthew 1:5).", ["halot", "hess"]]],
     refs: [["HEB.11", "Hebrews 11:31", "By faith Rahab"], ["JAS.2", "James 2:25", "Rahab justified by works"], ["MAT.1", "Matthew 1:5", "Salmon was the father of Boaz by Rahab"]],
   },
@@ -58,7 +80,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["4:14", "The LORD exalted Joshua", "The people now revere Joshua as they did Moses."],
       ["4:24", "That all the peoples of the earth may know", "God's acts are meant for the whole world."],
     ],
-    bg: [["\"What do these stones mean?\"", "Twelve stones from the riverbed were set up at Gilgal so that when children asked, \"What do these stones mean?\" parents could tell how God dried up the Jordan (4:6-7, 21-24). Faith was meant to be passed on through memory and questions.", "good", ["howard", "woudstra"]]],
+    bg: [
+      ["\"What do these stones mean?\"", "Twelve stones from the riverbed were set up at Gilgal so that when children asked, \"What do these stones mean?\" parents could tell how God dried up the Jordan (4:6-7, 21-24). Faith was meant to be passed on through memory and questions.", "good", ["howard", "woudstra"]],
+      ["Gilgal, the first camp", "Gilgal, between the Jordan and Jericho, became Israel's base while the land was being taken. They crossed on the tenth day of the first month (4:19), the very day that families chose their Passover lambs (Exodus 12:3). It was forty years, almost to the day, since they had left Egypt.", "strong", ["cam_jos_4"]],
+    ],
     refs: [["EXO.12", "Exodus 12:26-27", "When your children ask"], ["PSA.78", "Psalm 78:4", "Tell the next generation"]],
   },
   5: {
@@ -69,7 +94,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["5:13-14", "Are you for us or for our adversaries?", "\"No; rather I indeed come now as captain of the host of the LORD.\" The question is not whether God is on our side, but whether we are on His."],
       ["5:15", "Remove your sandal", "The commander of the LORD's army tells Joshua to take off his sandals, because the ground is holy, as Moses heard at the burning bush (Exodus 3:5)."],
     ],
-    bg: [["New beginnings at Gilgal", "At Gilgal the men born in the wilderness were circumcised, Israel kept the Passover, and the next day the manna stopped (5:2-12). Then Joshua met the commander of the LORD's army and was told, \"Remove your sandals,\" as Moses was at the burning bush (5:15).", "good", ["howard", "hess"]]],
+    bg: [
+      ["New beginnings at Gilgal", "At Gilgal the men born in the wilderness were circumcised, Israel kept the Passover, and the next day the manna stopped (5:2-12). Then Joshua met the commander of the LORD's army and was told, \"Remove your sandals,\" as Moses was at the burning bush (5:15).", "good", ["howard", "hess"]],
+      ["Knives made of flint", "Bronze tools were common by then, yet Joshua used flint knives (5:2). Flint could be made very sharp and very clean, and people kept using it for religious acts. The Greek writer Herodotus says that Egyptian embalmers used a stone knife too.", "strong", ["cam_jos_5"]],
+    ],
     w: [["גִּלְגָּל", "gilgal", "H1537", "circle; Gilgal", "The place name sounds like the word \"to roll.\" God said, \"Today I have rolled away the reproach of Egypt from you\" (5:9).", ["halot", "butler"]]],
     refs: [["EXO.3", "Exodus 3:5", "Holy ground"], ["COL.2", "Colossians 2:11", "Circumcision made without hands"]],
   },
@@ -98,7 +126,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["7:21", "I saw... coveted... took... hid", "Achan confesses: I saw, I coveted, I took, I hid. Sin follows the same steps as Eve's in Genesis 3:6."],
       ["7:26", "The Valley of Achor", "\"Trouble.\" Hosea 2:15 promises God will make it \"a door of hope.\""],
     ],
-    bg: [["Achan's hidden treasure", "Achan took \"a beautiful mantle from Shinar\" (Babylonia), two hundred shekels of silver and a bar of gold weighing fifty shekels, and buried them in his tent (7:21). His secret sin brought defeat on all Israel at Ai.", "good", ["howard", "hess"]]],
+    bg: [
+      ["Achan's hidden treasure", "Achan took \"a beautiful mantle from Shinar\" (Babylonia), two hundred shekels of silver and a bar of gold weighing fifty shekels, and buried them in his tent (7:21). His secret sin brought defeat on all Israel at Ai.", "good", ["howard", "hess"]],
+      ["A cloak from Babylon", "The robe Achan took came from Shinar, the land of Babylon (7:21), hundreds of miles away. Babylon was known for its fine woven and embroidered cloth. Finding one in Jericho shows how far traders traveled. There were no coins yet, so silver and gold were weighed.", "strong", ["cam_jos_7", "pul_jos_7"]],
+    ],
     w: [["חֵרֶם", "cherem", "H2764", "devoted thing", "Something set apart wholly to God, either for destruction or for His treasury. Taking it for oneself was stealing from God.", ["halot", "woudstra"]]],
     refs: [["HOS.2", "Hosea 2:15", "The valley of Achor as a door of hope"], ["ACT.5", "Acts 5:1-11", "Ananias and Sapphira"], ["JAS.1", "James 1:14-15", "Lust conceived gives birth to sin"]],
   },
@@ -109,7 +140,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["8:2", "Take its spoil", "Here God allows what He had forbidden at Jericho. Achan only had to wait."],
       ["8:35", "Not a word which Joshua did not read", "Joshua read every word of Moses' law to the whole assembly, including women, children and the foreigners living among them."],
     ],
-    bg: [["Where was Ai?", "Ai means \"the ruin.\" It has long been placed at a site called et-Tell near Bethel, but that town seems to have been empty in Joshua's day. Some archaeologists now suggest a nearby site, Khirbet el-Maqatir. The question is still debated.", "good", ["hess", "kitchen"]]],
+    bg: [
+      ["Where was Ai?", "Ai means \"the ruin.\" It has long been placed at a site called et-Tell near Bethel, but that town seems to have been empty in Joshua's day. Some archaeologists now suggest a nearby site, Khirbet el-Maqatir. The question is still debated.", "good", ["hess", "kitchen"]],
+      ["Words written on plaster", "Moses had told Israel to coat large stones with plaster and write the law on them (Deuteronomy 27:2-3). That was how the Egyptians prepared stone walls for writing and painting. Joshua did it between two mountains, Ebal and Gerizim, and read the words to everyone, children and foreigners included (8:32-35).", "strong", ["cam_jos_8"]],
+    ],
     refs: [["DEU.27", "Deuteronomy 27:1-8", "Moses' instructions"], ["NEH.8", "Nehemiah 8:1-8", "Ezra reads the law"]],
   },
   9: {
@@ -119,7 +153,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["9:19", "We have sworn to them", "Israel keeps its word even when tricked."],
       ["9:27", "For the altar of the LORD", "The Gibeonites end up serving at God's house."],
     ],
-    bg: [["Moldy bread and worn sandals", "The Gibeonites came with dry, moldy bread, patched wineskins and worn-out sandals, pretending to be from a far country (9:4-5). Israel's leaders \"did not ask for the counsel of the LORD\" (9:14). Even so, Israel kept its oath, and later God judged Saul for breaking it (2 Samuel 21:1).", "good", ["howard", "hess"]]],
+    bg: [
+      ["Moldy bread and worn sandals", "The Gibeonites came with dry, moldy bread, patched wineskins and worn-out sandals, pretending to be from a far country (9:4-5). Israel's leaders \"did not ask for the counsel of the LORD\" (9:14). Even so, Israel kept its oath, and later God judged Saul for breaking it (2 Samuel 21:1).", "good", ["howard", "hess"]],
+      ["A promise made before God", "In the ancient world an oath called on God as a witness, so breaking it was an offense against Him, even if the other side had lied. That's why Israel's leaders kept their word (9:19). Gibeon was an important city and the head of a group of four towns (9:17), run by elders instead of a king.", "strong", ["cam_jos_9"]],
+    ],
     refs: [["2SA.21", "2 Samuel 21:1-2", "Saul broke the oath to Gibeon"], ["PSA.15", "Psalm 15:4", "He swears to his own hurt and does not change"]],
   },
   10: {
@@ -147,7 +184,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["11:15", "He left nothing undone", "Joshua obeyed everything God commanded Moses."],
       ["11:23", "The land had rest", "Joshua took the whole land as the LORD had told Moses, and the land had rest from war. Yet much land still remained to be settled (13:1)."],
     ],
-    bg: [["Hazor", "Hazor was the largest city in Canaan. Its great Late Bronze Age city was destroyed by fire in the 1200s BC, and its excavators linked that burn layer with Joshua.", "good", ["kitchen", "hess"]]],
+    bg: [
+      ["Hazor", "Hazor was the largest city in Canaan. Its great Late Bronze Age city was destroyed by fire in the 1200s BC, and its excavators linked that burn layer with Joshua.", "good", ["kitchen", "hess"]],
+      ["Why chariots mattered", "Chariots were the fastest and most feared weapon of the time, but they needed flat ground. The Canaanites had them in the valleys, while Israel lived in the hills on foot. Cutting the horses' leg tendons and burning the chariots (11:9) meant that Israel would not come to depend on them (Psalm 20:7).", "strong", ["cam_jos_11"]],
+    ],
     refs: [["JDG.4", "Judges 4:2", "Another Jabin of Hazor"], ["PSA.20", "Psalm 20:7", "Some trust in chariots"]],
   },
   12: {
@@ -167,7 +207,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["13:14", "The offerings are their inheritance", "Repeated in 13:33: \"the LORD... is their inheritance.\""],
       ["13:22", "Balaam", "Among those killed was Balaam the fortune-teller, who had tried to curse Israel and then led them into sin (Numbers 22-25; 31:8, 16)."],
     ],
-    bg: [["Land still to be taken", "When Joshua was old, much land remained, including the five Philistine cities of Gaza, Ashdod, Ashkelon, Gath and Ekron (13:2-3). The Philistines would trouble Israel for generations.", "good", ["howard", "butler"]]],
+    bg: [
+      ["Land still to be taken", "When Joshua was old, much land remained, including the five Philistine cities of Gaza, Ashdod, Ashkelon, Gath and Ekron (13:2-3). The Philistines would trouble Israel for generations.", "good", ["howard", "butler"]],
+      ["Who the Philistines were", "The Philistines came to Canaan's coast by sea, probably from the area around Greece and Crete. The Bible calls their old home Caphtor (Amos 9:7). Egyptian carvings from about 1175 BC show them among the \"Sea Peoples\" who attacked Egypt. Their five cities were each ruled by a lord.", "strong", ["web_philistines"]],
+    ],
     refs: [["NUM.32", "Numbers 32", "The eastern tribes"], ["NUM.18", "Numbers 18:20", "I am your portion"]],
   },
   14: {
@@ -177,7 +220,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["14:8", "I followed the LORD my God fully", "Caleb's testimony after forty-five years."],
       ["14:11", "As strong today as I was", "Caleb, now eighty-five, says he is as strong as the day Moses sent him to spy out the land. He asks for the hill country with its giants. Faith does not retire."],
     ],
-    bg: [["Caleb at eighty-five", "Caleb had been one of the two faithful spies forty-five years earlier. Now eighty-five, he said, \"I am still as strong today\" and asked for the hill country of Hebron, where the giants lived (14:10-12). He \"followed the LORD fully\" (14:14).", "good", ["howard", "woudstra"]]],
+    bg: [
+      ["Caleb at eighty-five", "Caleb had been one of the two faithful spies forty-five years earlier. Now eighty-five, he said, \"I am still as strong today\" and asked for the hill country of Hebron, where the giants lived (14:10-12). He \"followed the LORD fully\" (14:14).", "good", ["howard", "woudstra"]],
+      ["Dividing land by lot", "Casting lots was a common and fair way to divide land in the ancient world. The Greeks and Romans later did it when they settled new territory. For Israel it also meant that God, not a powerful leader, decided where each tribe would live (Proverbs 16:33).", "strong", ["cam_jos_14"]],
+    ],
     refs: [["NUM.14", "Numbers 14:24", "My servant Caleb"], ["PRO.16", "Proverbs 16:33", "The lot is cast into the lap"]],
   },
   15: {
@@ -187,7 +233,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["15:19", "Give me a blessing", "Achsah boldly asks her father for springs."],
       ["15:63", "They could not drive them out", "Jerusalem stayed Jebusite until David took it (2 Samuel 5:6-7)."],
     ],
-    bg: [["Achsah asks for springs", "Caleb's daughter Achsah, given land in the dry Negev, asked her father for springs of water, and he gave her the upper and lower springs (15:18-19). A bold, practical request in a land where water meant life.", "good", ["howard", "hess"]]],
+    bg: [
+      ["Achsah asks for springs", "Caleb's daughter Achsah, given land in the dry Negev, asked her father for springs of water, and he gave her the upper and lower springs (15:18-19). A bold, practical request in a land where water meant life.", "good", ["howard", "hess"]],
+      ["Reading a list of towns", "Long lists of towns are hard to read today, but for these families they worked like a property deed. They said whose land was whose. Many of the names lasted. Travelers in the 1800s found villages in the same places, with Arabic names that still sounded like the Hebrew ones.", "strong", ["cam_jos_15"]],
+    ],
     refs: [["JDG.1", "Judges 1:12-15", "Othniel and Achsah"], ["2SA.5", "2 Samuel 5:6-7", "David takes Jerusalem"]],
   },
   16: {
@@ -217,7 +266,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["18:3", "How long will you put off?", "Seven tribes still had not claimed their land. Joshua asks: how long will you wait before taking what the LORD has given you? Delay can be a form of unbelief."],
       ["18:6", "Describe the land in seven divisions", "Careful planning and trust in God go together."],
     ],
-    bg: [["Mapping the land", "With the tabernacle set up at Shiloh, Joshua sent three men from each remaining tribe to walk the land and write a description of it in seven parts in a book (18:4-9). Then lots were cast before the LORD to divide it.", "good", ["howard", "hess"]]],
+    bg: [
+      ["Mapping the land", "With the tabernacle set up at Shiloh, Joshua sent three men from each remaining tribe to walk the land and write a description of it in seven parts in a book (18:4-9). Then lots were cast before the LORD to divide it.", "good", ["howard", "hess"]],
+      ["Why Shiloh", "Shiloh was in the hills near the middle of the land, about twenty miles north of Jerusalem, so all the tribes could reach it. The tabernacle stayed there for most of the time of the judges, until the Philistines captured the ark (1 Samuel 4). For that time it was the center of Israel's worship.", "strong", ["cam_jos_18"]],
+    ],
     refs: [["1SA.1", "1 Samuel 1:3", "Worship at Shiloh"], ["JER.7", "Jeremiah 7:12", "Go to My place at Shiloh"]],
   },
   19: {
@@ -237,7 +289,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["20:4", "He shall stand at the entrance of the gate of the city", "The elders at the gate heard his case first. Refuge was for the innocent, not a hiding place for murderers."],
       ["20:6", "Until the death of the high priest", "Someone who killed a person by accident could flee to a city of refuge and stay there until the high priest died. Then he could go home safely."],
     ],
-    bg: [["Never too far to run", "The six cities were spread across the land, three on each side of the Jordan, so a person in danger was never far from one. Later Jewish teaching says the roads to them were kept in good repair and marked with signs reading \"Refuge.\"", "good", ["howard", "hess"]]],
+    bg: [
+      ["Never too far to run", "The six cities were spread across the land, three on each side of the Jordan, so a person in danger was never far from one. Later Jewish teaching says the roads to them were kept in good repair and marked with signs reading \"Refuge.\"", "good", ["howard", "hess"]],
+      ["Before there were police", "There were no police or prisons then. If someone was killed, the closest male relative had the duty to punish the killer. These cities put a stop to quick revenge. A person who had killed by accident could tell his story to the elders at the gate and wait safely for a fair hearing.", "strong", ["cam_jos_20"]],
+    ],
     w: [["miqlat", "mik-LAHT", "H4733", "refuge, place of safety", "From a root meaning to take in. It is used only for these cities: a place that takes in the one who flees.", ["halot"]]],
     refs: [["NUM.35", "Numbers 35:9-34", "Cities of refuge commanded"], ["HEB.6", "Hebrews 6:18", "We who have taken refuge"]],
   },
@@ -280,7 +335,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["24:31", "Israel served the LORD all the days of Joshua", "And of the elders who outlived him. The next generation would forget (Judges 2:10)."],
       ["24:32", "Joseph's bones", "Joseph's bones, carried out of Egypt, were buried at Shechem. The promise of Genesis 50:25 was kept after four hundred years."],
     ],
-    bg: [["\"As for me and my house\"", "At Shechem Joshua retold Israel's history and called them to choose: \"As for me and my house, we will serve the LORD\" (24:15). He set up a large stone under the oak as a witness (24:26). A large standing stone has been found at ancient Shechem, though no one can say if it is Joshua's.", "good", ["howard", "hess"]]],
+    bg: [
+      ["\"As for me and my house\"", "At Shechem Joshua retold Israel's history and called them to choose: \"As for me and my house, we will serve the LORD\" (24:15). He set up a large stone under the oak as a witness (24:26). A large standing stone has been found at ancient Shechem, though no one can say if it is Joshua's.", "good", ["howard", "hess"]],
+      ["A treaty with a King", "Joshua's speech has the same parts as treaties from that age between a great king and his people: who the king is, what he has done for them, what he asks, and who the witnesses are. The people of Shechem already knew the place as holy. Abraham had built an altar there (Genesis 12:6-7).", "good", ["web_treaty", "cam_jos_24"]],
+    ],
     refs: [["JDG.2", "Judges 2:7-10", "Another generation arose who did not know the LORD"], ["ACT.7", "Acts 7:2-45", "Stephen retells the same story"], ["GEN.50", "Genesis 50:25", "Carry my bones up from here"]],
   },
 });
