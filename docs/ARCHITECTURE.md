@@ -18,7 +18,7 @@
 | File | Role |
 | --- | --- |
 | `index.html` | The whole app shell: every view and dialog, plus the Content Security Policy |
-| `styles.css` | All styling, organised by section; each look (theme) is a set of CSS variables |
+| `styles/` | One style file per feature. `base.css` sets the color variables, `looks.css` holds the looks (themes), and `layout.css` loads last because it adjusts the others |
 | `js/config.js` | Deploy settings (`window.BIBLE_CONFIG`), loaded before everything else |
 | `js/app.js` | Screen code: views, reader, pickers, settings, setup, sign-in gate, sync |
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
