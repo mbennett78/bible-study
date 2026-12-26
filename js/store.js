@@ -252,17 +252,20 @@ export const store = {
   allJournal: () => Object.entries(state.journal).filter(([, v]) => !v.deleted).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => b.updated.localeCompare(a.updated)),
   // Which questions were asked is always kept, so rounds stay fresh. The score history (the
   // "Bible knowledge" record) is kept only when they've chosen to keep it.
+  askedQuestion(id) {
+    const t = state.trivia;
+    state.trivia = { ...t, recent: [id, ...t.recent.filter((x) => x !== id)].slice(0, 150), seen: { ...(t.seen || {}), [id]: (t.seen?.[id] || 0) + 1 } };
+    save();
+  },
   recordTrivia(results, label, keepRecord = true) {
     const t = state.trivia;
     const correct = results.filter((r) => r.right).length;
-    const seen = { ...(t.seen || {}) };
-    for (const r of results) seen[r.id] = (seen[r.id] || 0) + 1;
     state.trivia = {
       answered: keepRecord ? t.answered + results.length : t.answered,
       correct: keepRecord ? t.correct + correct : t.correct,
       sessions: keepRecord ? [{ at: new Date().toISOString(), score: correct, total: results.length, label }, ...t.sessions].slice(0, 200) : t.sessions,
-      recent: [...results.map((r) => r.id), ...t.recent].slice(0, 150),
-      seen,
+      recent: t.recent,
+      seen: t.seen || {},
     };
     save();
   },

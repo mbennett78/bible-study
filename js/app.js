@@ -13,7 +13,8 @@ import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.j
 import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddygrow.js";
 import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
-import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
+import { planRound, knowledgeRating } from "./trivia.js";
+import { CHECK_BOOKS, loadChecks } from "./checks.js";
 import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
 import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
 import { notesFor as shortNotes, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
@@ -3467,24 +3468,38 @@ document.querySelectorAll("[data-margin-go]").forEach((b) => b.addEventListener(
 
 /* ---------- Trivia ---------- */
 const triviaDlg = $("#trivia");
+// Every question they've been asked, newest first.
+const askedBefore = () => { const t = store.get("trivia"); return [...new Set([...t.recent, ...Object.keys(t.seen || {})])]; };
 function updateTriviaHint() {
   const { book, chapter } = store.get("last");
   $("#triviaBtn").classList.remove("glow");
-  const n = pickQuestions({ isRead: (k) => isReadKey(k), current: { book, chapter }, count: 99 }).length;
-  $("#triviaHint").textContent = n ? `${Math.min(5, n)} quick questions on what you just read` : "A quick check for this chapter is coming soon";
+  const ready = CHECK_BOOKS.has(book) || planRound({ isRead: isReadKey, current: { book, chapter } }).total;
+  $("#triviaHint").textContent = "A few questions on what you just read";
+  // No questions on this chapter yet: leave the card out rather than promise it.
+  $("#triviaBtn").classList.toggle("no-check", !ready);
 }
 function isReadKey(k) { const [b, c] = k.split("."); return store.isRead(b, Number(c)); }
-function startTrivia() {
-  const current = store.get("last");
-  const qs = pickQuestions({ isRead: isReadKey, current, pathId: store.get("activePath"), recent: store.get("trivia").recent, seen: store.get("trivia").seen || {} });
+// mode: "new" questions on this chapter, "others" from other chapters, or the same ones "again".
+async function startTrivia(mode = "new") {
+  const { book, chapter } = store.get("last"), current = { book, chapter };
+  const where = `${BOOK_BY_ID[book].name} ${chapter}`;
+  $("#triviaTitle").textContent = "Quick check";
+  if (!triviaDlg.open) { $("#triviaBody").innerHTML = `<p class="trivia-empty">Getting your questions...</p>`; triviaDlg.showModal(); }
+  await loadChecks(book);
+  if (mode === "others") await Promise.all([...CHECK_BOOKS].filter((b) => b !== book && store.readCount(b)).sort(() => Math.random() - 0.5).slice(0, 4).map(loadChecks));
+  if (!triviaDlg.open) return;
+  const plan = (m) => planRound({ isRead: isReadKey, current, asked: askedBefore(), mode: m });
+  const { qs, total } = plan(mode);
   const results = [];
   let i = 0;
-  $("#triviaTitle").textContent = "Quick check";
   const body = $("#triviaBody");
   const kindLabel = { fact: "From your reading", connection: "Connecting passages", geography: "Places then and now", history: "History" };
   function showQ() {
     if (!qs.length) {
-      body.innerHTML = `<p class="trivia-empty">Questions for ${esc(BOOK_BY_ID[current.book].name)} ${current.chapter} aren't written yet. The bank has ${bankSize()} questions so far, starting with Genesis, Job and John, and it grows book by book. Mark chapters as read and their questions unlock.</p>`;
+      body.innerHTML = total
+        ? `<div class="trivia-score"><h3>You've answered them all</h3><p>There are no more new questions on ${esc(where)} right now. Nice work!</p>${nextButtons()}</div>`
+        : `<div class="trivia-score"><p class="trivia-empty">Questions for ${esc(where)} aren't written yet. More are being added, book by book.</p>${nextButtons()}</div>`;
+      wireNext();
       return;
     }
     if (i >= qs.length) return showScore();
@@ -3496,9 +3511,18 @@ function startTrivia() {
       <p class="trivia-why" hidden></p>`;
     body.querySelectorAll("[data-k]").forEach((btn) => btn.addEventListener("click", () => answer(Number(btn.dataset.k))));
   }
+  // What they can do next: new questions while there are any, never the same ones unasked.
+  function nextButtons() {
+    const more = plan("new").qs.length > 0;
+    const primary = more ? ["new", "New questions"] : plan("others").qs.length ? ["others", "Questions from other chapters"] : null;
+    return `${primary ? `<button type="button" class="trivia-next" data-round="${primary[0]}">${primary[1]}</button>` : ""}
+      ${!more && total ? `<button type="button" class="${primary ? "small trivia-again" : "trivia-next"}" data-round="again">Go over ${esc(where)} again</button>` : ""}`;
+  }
+  function wireNext() { body.querySelectorAll("[data-round]").forEach((b) => b.addEventListener("click", () => startTrivia(b.dataset.round))); }
   function answer(k) {
     const q = qs[i];
     const right = k === q.a;
+    store.askedQuestion(q.id); // kept right away, so closing partway doesn't bring it back as new
     results.push({ id: q.id, right });
     body.querySelectorAll("[data-k]").forEach((btn) => {
       btn.disabled = true;
@@ -3522,24 +3546,23 @@ function startTrivia() {
     // Start the score at the top, so the header picture isn't half scrolled away.
     requestAnimationFrame(() => { for (let el = body; el; el = el.parentElement) { if (el.scrollTop) el.scrollTop = 0; if (el.tagName === "DIALOG") break; } });
     const keepRec = keepingRecord();
-    store.recordTrivia(results, `${BOOK_BY_ID[current.book].name} ${current.chapter}`, keepRec);
+    store.recordTrivia(results, where, keepRec);
     const score = results.filter((r) => r.right).length;
     const r = knowledgeRating(store.get("trivia"));
     const great = score / results.length >= 0.8;
-    const fresh = qs.filter((q) => !q.review).length;
+    const done = total && !plan("new").qs.length;
     body.innerHTML = `<div class="trivia-score">
       <p class="big">${score}/${results.length}</p>
       <p>${great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
-      <p class="muted small-print">${fresh === qs.length ? "All new questions this round." : `${fresh} new question${fresh === 1 ? "" : "s"} and ${qs.length - fresh} review.`}</p>
+      ${done ? `<p>You've now answered every question on ${esc(where)}.</p>` : ""}
       ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My reading.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
       ${missedHtml(results)}
-      <button class="trivia-next" id="playAgain">Play again with new questions</button></div>`;
-    $("#playAgain").addEventListener("click", startTrivia);
+      ${nextButtons()}</div>`;
+    wireNext();
     body.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => { triviaDlg.close(); jumpTo(JSON.parse(b.dataset.read)); }));
     celebrate(great ? "big" : "small");
   }
   showQ();
-  if (!triviaDlg.open) triviaDlg.showModal();
   body.querySelector(".trivia-q")?.focus(); // start on the question, not the Close button
 }
 // "Genesis 1:3–5" or "John 1:29; Isaiah 53:7" with nothing else: a reference, not an explanation.
@@ -3559,7 +3582,7 @@ function missedHtml(results) {
     return `<li><span>${esc(q.q)}</span><strong>${esc(q.choices[q.a])}</strong>${r ? `<button type="button" class="small quiet-link" data-read='${esc(JSON.stringify({ book: r.book, chapter: r.chapter, verse: r.verse }))}'>📖 Read ${esc(r.label)}</button>` : ""}</li>`;
   }).join("")}</ul></div>`;
 }
-$("#triviaBtn").addEventListener("click", startTrivia);
+$("#triviaBtn").addEventListener("click", () => startTrivia());
 $("#triviaClose").addEventListener("click", () => triviaDlg.close());
 const keepingRecord = () => store.get("knowledgeRecord") !== false;
 // How someone is growing: their last rounds as small bars, and this month against last month.
