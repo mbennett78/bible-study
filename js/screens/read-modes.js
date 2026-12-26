@@ -1,0 +1,153 @@
+// The three ways to read: Bible only, Study Bible and Split screen.
+import { bookNotesReady } from "../content/notes.js";
+import { $, esc } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { getChapter, reportFums } from "../core/text.js";
+import { keepingVerse, setMargin } from "./drawers.js";
+import { updateFollow } from "./follow-along.js";
+import { keyRef } from "./my-reading.js";
+import { railMode } from "./navigation.js";
+import { passTabs, tabFor } from "./open-passages.js";
+import { openPicker } from "./passage-picker.js";
+import { fullNotes, notesFor, refName, sanitize, setReadMode } from "./reader.js";
+import { setRefDrawer } from "./resources.js";
+import { createSplit, splitContent } from "./split.js";
+
+let beforeSplit = "study"; // where ✕ goes back to
+// The split screen opens on Verse by verse. It can show another open passage instead, so two
+// passages can be read together: splitWith is that passage, and splitWords its text.
+export let splitWith = null,
+  splitWords = null,
+  splitPick = false;
+export const samePlace = (a, b) => Boolean(a && b && a.book === b.book && a.chapter === b.chapter);
+// Going to the passage that's in the split screen trades places with the one being read.
+export function splitSwap(book, chapter) {
+  const from = store.get("last");
+  if (samePlace(splitWith, { book, chapter }))
+    splitWith = samePlace(from, splitWith) ? null : { book: from.book, chapter: from.chapter };
+}
+
+function splitPassage() {
+  const { book, chapter } = splitWith,
+    version = store.get("version"),
+    key = `${version}.${book}.${chapter}`;
+  if (splitWords?.key !== key) {
+    const mine = (splitWords = { key, html: "" });
+    getChapter(version, book, chapter)
+      .then(
+        (r) => {
+          mine.html = sanitize(r.html);
+          if (!r.offline) reportFums(r.fums);
+        },
+        (e) => {
+          mine.html = `<p class="muted">${esc(e.message || "This passage couldn't load.")}</p>`;
+          mine.failed = true;
+        },
+      )
+      .then(() => {
+        if (splitWords === mine) {
+          split.render();
+          if (mine.failed) splitWords = null;
+        }
+      });
+  }
+  const t = passTabs();
+  return {
+    key,
+    words: splitWords.html,
+    at: t.list[tabFor(t, book, chapter)]?.v || 1,
+    value: `${book}.${chapter}`,
+  };
+}
+
+function splitChoices() {
+  const t = passTabs(),
+    last = store.get("last");
+  return [
+    ["", "Verse by verse"],
+    ...t.list.filter((x) => !samePlace(x, last)).map((x) => [`${x.book}.${x.chapter}`, refName(x)]),
+    ["+", "Another passage…"],
+  ];
+}
+
+export function splitChoose(v) {
+  if (v === "+") {
+    split.render(); // the list keeps saying what's showing until a passage is picked
+    openPicker();
+    splitPick = true;
+    $("#pickerTitle").textContent = "Read another passage beside this one";
+    $("#pickerTitle").dataset.jump = "1";
+    return;
+  }
+  splitWith = v ? keyRef(v) : null;
+  split.render();
+}
+export let split;
+function pickReadMode(mode) {
+  const was = store.get("readMode");
+  if (mode === was) return;
+  if (mode === "split") {
+    beforeSplit = was === "plain" ? "plain" : "study";
+    splitWith = null;
+    setRefDrawer(false);
+    if (!$("#margin").hidden && window.innerWidth < 1000) setMargin(false); // beside the text, it comes back with ✕
+  }
+  keepingVerse(() => {
+    setReadMode(mode);
+    split.setOpen(mode === "split");
+  });
+  updateFollow();
+}
+
+export const setSplitPick = (value) => {
+  splitPick = value;
+};
+
+// Sets up this part of the page when the app opens. app.js calls these in order.
+export function initReadModes() {
+  split = createSplit({
+    reader: () => $("#reader"),
+    top: () => $(".topbar").getBoundingClientRect().bottom,
+    left: () => (railMode() ? $(".tabbar").getBoundingClientRect().right : 0),
+    size: (v) => {
+      if (v) store.set("splitSize", v);
+      return store.get("splitSize");
+    },
+    onClose: () => pickReadMode(beforeSplit),
+    choose: splitChoose,
+    onPlace: (v) => {
+      // the other passage keeps its place too
+      const t = passTabs(),
+        x = splitWith && t.list[tabFor(t, splitWith.book, splitWith.chapter)];
+      if (x && x.v !== v) {
+        x.v = v;
+        store.set("passTabs", t);
+      }
+    },
+    choices: splitChoices,
+    content: () => {
+      if (
+        splitWith &&
+        (samePlace(splitWith, store.get("last")) || tabFor(passTabs(), splitWith.book, splitWith.chapter) < 0)
+      )
+        splitWith = null; // closed, or it's the one being read
+      if (splitWith) return splitPassage();
+      const { book, chapter } = store.get("last"),
+        title = `Notes on ${refName({ book, chapter })}`,
+        full = fullNotes(book, chapter);
+      if (full) return { ...full, title };
+      return bookNotesReady(book)
+        ? splitContent({
+            title,
+            chapter,
+            usual: notesFor(book, chapter)?.sections?.find((x) => x.id === "verses")?.items,
+          })
+        : null;
+    },
+  });
+  document
+    .querySelectorAll("[data-readmode]")
+    .forEach((b) => b.addEventListener("click", () => pickReadMode(b.dataset.readmode)));
+  setReadMode(["plain", "split"].includes(store.get("readMode")) ? store.get("readMode") : "study");
+  split.setOpen(store.get("readMode") === "split");
+}

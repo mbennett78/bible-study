@@ -1,0 +1,207 @@
+// Finds Bible references in what someone writes and turns them into links.
+import { BOOKS, BOOK_BY_ID } from "../core/books.js";
+import { esc } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { getChapter } from "../core/text.js";
+import { versionList } from "./bible-versions.js";
+import { verseFromHtml } from "./home.js";
+import { openPassageTab } from "./open-passages.js";
+import { norm } from "./passage-picker.js";
+
+/* ---------- My Notes: from the Journal page, reading, study path and general notes ---------- */
+// Scripture references written in plain text ("John 3:16", "1 Cor 13:4-7", "Ps 23") are found
+// so they can open the passage right there.
+const REF_ABBR = {
+  gen: "GEN",
+  ex: "EXO",
+  exod: "EXO",
+  lev: "LEV",
+  num: "NUM",
+  deut: "DEU",
+  dt: "DEU",
+  josh: "JOS",
+  judg: "JDG",
+  sam: "SA",
+  kgs: "KI",
+  kings: "KI",
+  chr: "CH",
+  chron: "CH",
+  neh: "NEH",
+  esth: "EST",
+  ps: "PSA",
+  psa: "PSA",
+  psalm: "PSA",
+  psalms: "PSA",
+  prov: "PRO",
+  pr: "PRO",
+  eccl: "ECC",
+  eccles: "ECC",
+  song: "SNG",
+  isa: "ISA",
+  jer: "JER",
+  lam: "LAM",
+  ezek: "EZK",
+  dan: "DAN",
+  hos: "HOS",
+  obad: "OBA",
+  mic: "MIC",
+  nah: "NAM",
+  hab: "HAB",
+  zeph: "ZEP",
+  hag: "HAG",
+  zech: "ZEC",
+  mal: "MAL",
+  matt: "MAT",
+  mt: "MAT",
+  mk: "MRK",
+  lk: "LUK",
+  luk: "LUK",
+  jn: "JHN",
+  jhn: "JHN",
+  rom: "ROM",
+  ro: "ROM",
+  cor: "CO",
+  gal: "GAL",
+  eph: "EPH",
+  phil: "PHP",
+  php: "PHP",
+  col: "COL",
+  thess: "TH",
+  thes: "TH",
+  tim: "TI",
+  tit: "TIT",
+  phlm: "PHM",
+  heb: "HEB",
+  jas: "JAS",
+  pet: "PE",
+  pt: "PE",
+  jud: "JUD",
+  rev: "REV",
+  revelation: "REV",
+  revelations: "REV",
+};
+const REF_RE =
+  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
+function refBook(num, word) {
+  const n = num ? num.trim()[0] : "";
+  const w = norm(word);
+  const byName = BOOKS.find((b) => norm(b.name) === `${n}${w}`);
+  if (byName) return byName;
+  const a = REF_ABBR[w];
+  if (!a) return null;
+  const id = a.length === 2 ? `${n}${a}` : a;
+  return a.length === 2 && !n ? null : BOOK_BY_ID[id] || null;
+}
+
+export function scanRefs(text) {
+  const out = [],
+    seen = new Set();
+  for (const m of String(text || "").matchAll(REF_RE)) {
+    const b = refBook(m[1], m[2]);
+    const ch = Number(m[3]);
+    if (!b || ch < 1 || ch > b.chapters) continue;
+    const r = { book: b.id, chapter: ch, verse: Number(m[4] || 0), end: Number(m[5] || 0) };
+    r.name = `${b.name} ${ch}${r.verse ? `:${r.verse}` : ""}${r.end ? `-${r.end}` : ""}`;
+    r.match = m[0];
+    if (!seen.has(r.name)) {
+      seen.add(r.name);
+      out.push(r);
+    }
+  }
+  return out;
+}
+
+// Pasted Scripture: one reference plus the verse's words, in either order ("John 3:16 For God…"
+// or "“For God…” John 3:16 (NASB)"). Returns a verse card with the words exactly as pasted.
+const VERSION_TAGS =
+  /\(?\b(NASB(?:1995|2020)?|NASB95|LSB|ESV|KJV|NKJV|NIV|CSB|HCSB|NLT|NRSV|RSV|ASV|AMP|MSG|NET|WEB)\b\)?/;
+export function scriptureFromPaste(text) {
+  const t = String(text || "").trim();
+  if (t.length < 20 || t.length > 2500) return null;
+  const refs = scanRefs(t).filter((r) => r.verse);
+  if (refs.length !== 1) return null;
+  const r = refs[0];
+  const ver = (t.match(VERSION_TAGS) || [])[1] || "";
+  let words = t.replace(r.match, " ").replace(VERSION_TAGS, " ").replace(/\s+/g, " ").trim();
+  words = words
+    .replace(/^[\s\-–—:,(]+|[\s\-–—,(]+$/g, "")
+    .replace(/\(\s*\)/g, "")
+    .trim()
+    .replace(/^["“”']+|["“”']+$/g, "")
+    .trim();
+  if (words.split(/\s+/).length < 4) return null;
+  return { ref: `${r.book}.${r.chapter}.${r.verse}${r.end ? `-${r.end}` : ""}`, text: words, ver };
+}
+
+export const refButton = (r, text = `📖 ${r.name}`) =>
+  `<button type="button" class="ref-link" data-peek="${r.book}.${r.chapter}.${r.verse}.${r.end}">${esc(text)}</button>`;
+// Turns references in already-escaped text into buttons.
+export function linkRefs(html) {
+  return html.replace(REF_RE, (whole, num, word, ch, v, end) => {
+    const b = refBook(num, word);
+    if (!b || Number(ch) < 1 || Number(ch) > b.chapters) return whole;
+    return refButton(
+      { book: b.id, chapter: Number(ch), verse: Number(v || 0), end: Number(end || 0) },
+      whole,
+    );
+  });
+}
+
+// A small window with the passage, so a note (or a class) can stay open underneath.
+const peekSheet = document.createElement("dialog");
+async function refPeek(key) {
+  const [book, c, v, end] = key.split(".");
+  const chapter = Number(c),
+    verse = Number(v),
+    last = Number(end) || verse;
+  const name = `${BOOK_BY_ID[book].name} ${chapter}${verse ? `:${verse}${Number(end) ? `-${end}` : ""}` : ""}`;
+  const ver = (versionList().find(([x]) => x === store.get("version")) || ["", "NASB"])[1];
+  peekSheet.innerHTML = `<div class="ws-head"><h2>${esc(name)}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
+    <div class="peek-text"><p class="muted small-print">Loading…</p></div>
+    <div class="ee-acts"><button type="button" class="small" data-peek-go>Open in the Bible</button><button type="button" class="small" data-peek-close>Close</button></div>`;
+  peekSheet
+    .querySelectorAll(".ws-close, [data-peek-close]")
+    .forEach((b) => b.addEventListener("click", () => peekSheet.close()));
+  peekSheet.querySelector("[data-peek-go]").addEventListener("click", () => {
+    peekSheet.close();
+    openPassageTab(book, chapter, verse);
+  });
+  if (!peekSheet.isConnected) document.body.append(peekSheet);
+  if (!peekSheet.open) peekSheet.showModal();
+  const box = peekSheet.querySelector(".peek-text");
+  try {
+    const res = await getChapter(store.get("version"), book, chapter);
+    const from = verse || 1,
+      to = verse ? Math.min(last, from + 11) : 3;
+    const parts = [];
+    for (let n = from; n <= to; n += 1) {
+      const t = verseFromHtml(res.html, n);
+      if (t) parts.push(`<sup>${n}</sup>${esc(t)}`);
+    }
+    box.innerHTML = parts.length
+      ? `<p class="peek-words">${parts.join(" ")}${!verse || last > to ? " …" : ""}</p><p class="muted small-print">${esc(ver)}</p>`
+      : `<p class="muted small-print">That verse wasn't found in ${esc(name.split(":")[0])}.</p>`;
+  } catch {
+    box.innerHTML = `<p class="muted small-print">The passage couldn't load just now. Check your connection, or tap Open in the Bible.</p>`;
+  }
+}
+
+// Sets up this part of the page when the app opens. app.js calls these in order.
+export function initScriptureLinks() {
+  peekSheet.className = "word-sheet peek-sheet";
+  peekSheet.setAttribute("aria-label", "Passage");
+  peekSheet.addEventListener("click", (e) => {
+    if (e.target === peekSheet) peekSheet.close();
+  });
+  document.addEventListener(
+    "click",
+    (e) => {
+      const b = e.target.closest?.("[data-peek]");
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      refPeek(b.dataset.peek);
+    },
+    true,
+  );
+}

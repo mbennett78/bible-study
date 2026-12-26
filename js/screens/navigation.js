@@ -1,0 +1,224 @@
+// Moving between the main pages, and keeping the menu bar where it belongs while scrolling.
+import { $ } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { loadPlanVersionsOnce } from "./bible-versions.js";
+import { buddy, showPassageMood } from "./buddy-visits.js";
+import { renderHome } from "./home.js";
+import { closeLockCard } from "./journal-lock.js";
+import { renderNotesList } from "./my-notes.js";
+import { renderMyStudy, segment, setSegment } from "./my-reading.js";
+import { goToPlace, savePlace } from "./place.js";
+import { setRefDrawer } from "./resources.js";
+import { renderSetupCard } from "./setup.js";
+import { renderPath } from "./study-paths.js";
+
+export function showView(name) {
+  if (name !== "settings") closeLockCard();
+  document.querySelector(".written-sheet[open]")?.close();
+  savePlace();
+  setRefDrawer(false);
+  setBarsAway(false);
+  // The Journal button opens straight onto the journal, without the rest of My reading above it.
+  if (name === "journal") {
+    setSegment("journal");
+    showView("books");
+    markNav("journal");
+    document.body.classList.add("journal-only");
+    $("#topTitle").textContent = "Journal";
+    return;
+  }
+  document.body.classList.remove("journal-only");
+  document.querySelectorAll(".view").forEach((v) => {
+    v.hidden = v.id !== `view-${name}`;
+  });
+  markNav(name);
+  document.body.dataset.view = name;
+  setTimeout(() => {
+    try {
+      buddy.stepAside(true);
+    } catch {
+      /* he isn't here yet */
+    }
+  }, 350);
+  // Buddy keeps you company: journaling while you journal, reading while you read.
+  setTimeout(() => {
+    try {
+      if (document.body.dataset.view === name)
+        buddy.mirror(name === "books" && segment === "journal" ? "journal" : name);
+    } catch {
+      /* he isn't here yet */
+    }
+  }, 1800);
+  $("#topTitle").textContent =
+    { home: "Home", books: "My reading", path: "Bible study", settings: "Settings", notes: "My Notes" }[
+      name
+    ] || "";
+  if (name === "notes") renderNotesList();
+  if (name === "read") showPassageMood();
+  if (name === "home") renderHome();
+  if (name === "books") renderMyStudy();
+  if (name === "path") renderPath();
+  if (name === "settings") {
+    renderSetupCard();
+    loadPlanVersionsOnce();
+  }
+  window.scrollTo(0, 0);
+}
+
+export function markNav(name) {
+  if (name === "books") name = "path"; // My reading lives under Bible study
+  document.querySelectorAll(".tabbar button, #gearBtn").forEach((b) => {
+    if (b.dataset.view === name) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+}
+
+// On iPad and other wide screens the menu is a rail down the left side instead of a bar.
+const railMedia = matchMedia("(min-width: 700px) and (min-height: 500px)");
+export const railMode = () => railMedia.matches;
+/* ---------- Full screen while reading on a phone ---------- */
+// Scrolling down through the Bible text slides the top and bottom menus away; scrolling up a
+// little, or tapping the small Menu tab, brings them back. iPads keep their side menu.
+let lastY = 0,
+  upBy = 0;
+export function setBarsAway(away) {
+  document.body.classList.toggle("bars-away", away);
+  const tab = document.getElementById("pullTab");
+  if (tab) tab.hidden = !away;
+}
+
+// Keep page content clear of the bottom menu, whatever its real height on this device.
+const measureBar = () =>
+  document.documentElement.style.setProperty(
+    "--tabbar-total",
+    railMode() ? "0px" : `${Math.ceil(document.querySelector(".tabbar").getBoundingClientRect().height)}px`,
+  );
+// The header's real height, and how far it slides up while reading so only Open passages stays.
+const measureTop = () => {
+  const top = document.querySelector(".topbar"),
+    row = document.getElementById("passBar"),
+    css = document.documentElement.style;
+  if (!top.offsetHeight) return;
+  css.setProperty("--top-h", `${top.offsetHeight}px`);
+  css.setProperty("--top-slide", `${row.offsetHeight ? row.offsetTop : top.offsetHeight}px`);
+};
+// The bottom buttons stay pinned to the bottom edge of what's on screen. iPad and iPhone
+// Safari sometimes leave a "fixed" bar floating above the bottom (after the keyboard closes,
+// or as the address bar grows and shrinks), with the page showing underneath it. So we
+// measure where the screen's visible bottom really is and move the bar onto it, every time
+// the visible area changes. While someone is typing, the bar steps aside for the keyboard.
+const tabbarEl = document.querySelector(".tabbar");
+const barProbe = Object.assign(document.createElement("div"), { className: "bar-probe" });
+const typingField = () => {
+  const a = document.activeElement;
+  return Boolean(
+    a &&
+    (/^(TEXTAREA|SELECT)$/.test(a.tagName) ||
+      (a.tagName === "INPUT" && !/^(checkbox|radio|button|submit|range|color|file)$/.test(a.type)) ||
+      a.isContentEditable),
+  );
+};
+
+function pinTabbar() {
+  const typing = typingField();
+  document.documentElement.classList.toggle("typing", typing);
+  const vv = window.visualViewport;
+  if (!vv || typing || vv.scale > 1.05 || railMode()) {
+    tabbarEl.style.transform = "";
+    return;
+  } // zoomed in, or the side rail: leave it be
+  // Where "bottom: 0" lands, and where the visible screen really ends (same coordinates).
+  const shift = Math.round(vv.offsetTop + vv.height - barProbe.getBoundingClientRect().top);
+  tabbarEl.style.transform = shift && Math.abs(shift) < 800 ? `translateY(${shift}px)` : "";
+}
+
+let pinQueued = false;
+const pinSoon = () => {
+  if (pinQueued) return;
+  pinQueued = true;
+  requestAnimationFrame(() => {
+    pinQueued = false;
+    pinTabbar();
+  });
+};
+export const setLastY = (value) => {
+  lastY = value;
+};
+
+// Sets up this part of the page when the app opens. app.js calls these in order.
+export function initNavigation() {
+  document
+    .querySelectorAll(".tabbar button[data-view]")
+    .forEach((b) =>
+      b.addEventListener("click", () => (b.dataset.view === "read" ? goToPlace() : showView(b.dataset.view))),
+    );
+  $("#gearBtn").addEventListener("click", () => showView("settings"));
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY,
+        dy = y - lastY;
+      lastY = y;
+      const reading = !document.getElementById("view-read")?.hidden;
+      if (
+        !reading ||
+        railMode() ||
+        store.get("focusRead") === false ||
+        document.documentElement.classList.contains("typing")
+      ) {
+        if (document.body.classList.contains("bars-away")) setBarsAway(false);
+        return;
+      }
+      if (dy > 6 && y > 160) {
+        upBy = 0;
+        if (!document.body.classList.contains("bars-away")) setBarsAway(true);
+      } else if (dy < 0) {
+        upBy -= dy;
+        if (upBy > 40 || y < 80) setBarsAway(false);
+      }
+    },
+    { passive: true },
+  );
+  document.getElementById("pullTab")?.addEventListener("click", () => {
+    upBy = 0;
+    setBarsAway(false);
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(measureTop).observe(document.querySelector(".topbar"));
+  if ("ResizeObserver" in window) new ResizeObserver(measureBar).observe(document.querySelector(".tabbar"));
+  railMedia.addEventListener?.("change", () => {
+    measureBar();
+    pinTabbar();
+    buddy?.place();
+  });
+  barProbe.setAttribute("aria-hidden", "true");
+  document.body.append(barProbe);
+  window.visualViewport?.addEventListener("resize", pinSoon);
+  window.visualViewport?.addEventListener("scroll", pinSoon);
+  addEventListener("scroll", pinSoon, { passive: true });
+  addEventListener("resize", pinSoon);
+  addEventListener("orientationchange", () => [100, 400, 900].forEach((ms) => setTimeout(pinTabbar, ms)));
+  addEventListener("pageshow", pinSoon);
+  document.addEventListener("focusin", pinSoon);
+  // When the keyboard closes, Safari can leave the page shifted: settle it, then re-pin.
+  document.addEventListener("focusout", () =>
+    setTimeout(() => {
+      if (typingField()) return;
+      window.scrollTo(window.scrollX, window.scrollY);
+      [0, 250, 700].forEach((ms) => setTimeout(pinTabbar, ms));
+    }, 60),
+  );
+  setInterval(() => {
+    if (!document.hidden) pinTabbar();
+  }, 1500);
+  // No pinch zoom: the app has its own text size (Settings). A stuck zoom is hard to undo.
+  ["gesturestart", "gesturechange"].forEach((t) =>
+    document.addEventListener(t, (e) => e.preventDefault(), { passive: false }),
+  );
+  // If the page was ever left zoomed or slid sideways, put it back.
+  addEventListener("orientationchange", () =>
+    setTimeout(() => {
+      if (window.scrollX) window.scrollTo(0, window.scrollY);
+    }, 300),
+  );
+  pinTabbar();
+}
