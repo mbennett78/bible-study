@@ -4496,7 +4496,7 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .chat-row.mic-help .chat-bubble { max-width: 100%; width: 100%; }
 .mic-btn + div .kbd-mic { margin-top: 10px; padding: 14px 16px; border: 1px dashed var(--accent); border-radius: 16px; background: var(--surface); color: var(--text); }
 .chat-sheet.side .chat-log { align-content: start; }
-/* ---------- Read page: Open passages stays in view, and the study buttons stand apart (v457) ---------- */
+/* ---------- Read page: Open passages stays in view, and the study buttons stand apart (v458) ---------- */
 /* One slim row under the header, like frozen rows. More passages slide sideways. */
 .pass-bar { display: none; order: 9; flex: 1 0 100%; min-width: 0; align-items: center; gap: 8px; margin: 0 calc(-16px - env(safe-area-inset-right)) -10px calc(-16px - env(safe-area-inset-left)); padding: 4px calc(12px + env(safe-area-inset-right)) 4px calc(12px + env(safe-area-inset-left)); border-bottom: 3px solid var(--gold, var(--on-page-muted)); }
 body[data-view="read"] .pass-bar { display: flex; }
