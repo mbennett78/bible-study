@@ -24,6 +24,7 @@ export default {
       old: [
         ["gill", "One of them was given \"honour and dignity\" in Babylon"],
       ],
+      today: [{ who: "Robert E. Black", say: "Black points out Zerubbabel in this list, the prince from David's family who led people home from Babylon.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
   ],
   4: [
@@ -55,6 +56,7 @@ export default {
       old: [
         ["spurgeon", "\"our confidence must rest in the Lord alone\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik thinks living far from the nation's worship may have weakened these families' devotion to God.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
   ],
   6: [
@@ -76,6 +78,7 @@ export default {
       old: [
         ["gill", "Ephraim's \"grief and sorrow in part at least had subsided\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that this is the Zelophehad whose daughters asked Moses about their inheritance in Numbers.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
   ],
   8: [
@@ -84,6 +87,7 @@ export default {
       old: [
         ["gill", "They were \"Men of great fortitude and courage\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik suggests Benjamin gets more space here because many of its towns were near Jerusalem, where the people settled after the exile.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
   ],
   9: [
@@ -252,6 +256,7 @@ export default {
       old: [
         ["gill", "The leaders were \"to take care they should be done\""],
       ],
+      today: [{ who: "Robert E. Black", say: "Black notes that Abijah's group comes up again in Luke 1:5. The father of John the Baptist served in it.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
   ],
   25: [
@@ -269,6 +274,7 @@ export default {
       old: [
         ["gill", "One man \"had a great trust committed to him, with his brethren\""],
       ],
+      today: [{ who: "Robert E. Black", say: "Black says keeping the doors may look like a small job, but Psalm 84 shows how these families felt about it.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
   ],
   27: [
@@ -277,6 +283,7 @@ export default {
       old: [
         ["gill", "Jonathan was \"a counseller, a wise man\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says David was wise to stop short of a full count and trust God to make the nation grow.", url: "https://enduringword.com/bible-commentary/1-chronicles-27/" }],
     },
   ],
   28: [

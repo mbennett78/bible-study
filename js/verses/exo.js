@@ -649,12 +649,14 @@ export default {
     { v: [1, 19], head: "An invitation to help",
       text: "Moses starts with the day of rest. Then he invites everyone who wants to give or help.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik notes that the idea of this offering came from God's command. It wasn't a clever way for Moses to raise money.", url: "https://enduringword.com/bible-commentary/exodus-35/" }],
     },
     { v: [20, 29], head: "Everyone brings something",
       text: "Men and women bring gold, yarn, wood, jewels and oil. They all give because they want to.",
       old: [
         ["gill", "\"God loves a willing and cheerful giver\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says a gift of goats' hair could be as welcome to God as a gift of gold.", url: "https://enduringword.com/bible-commentary/exodus-35/" }],
     },
     { v: [30, 35], head: "Bezalel and Oholiab",
       text: "God gives them skill, and He helps them to teach others.",
@@ -669,6 +671,7 @@ export default {
       old: [
         ["gill", "The workers \"agree as one man to let Moses know how the state of things was\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik admires Moses' honesty here. He didn't collect more than the work needed.", url: "https://enduringword.com/bible-commentary/exodus-36/" }],
     },
     { v: [8, 38], head: "Building the tent",
       text: "The workers make the curtains, frames and veil just as God showed Moses.",
@@ -681,6 +684,7 @@ export default {
       old: [
         ["moody", "\"Fitted for the work\""],
       ],
+      today: [{ who: "Wilbur Fields", say: "Fields notes that a lampstand like this is carved on the Arch of Titus in Rome. That one came from a later temple, but it probably looked much the same.", url: "https://archive.org/details/BibleStudyTextbookSeriesExodus" }],
     },
   ],
   38: [
@@ -706,6 +710,7 @@ export default {
       old: [
         ["gill", "They did it \"just as they were ordered and directed\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls this wonderful obedience, and says it's no wonder Moses blessed the people.", url: "https://enduringword.com/bible-commentary/exodus-39/" }],
     },
   ],
   40: [

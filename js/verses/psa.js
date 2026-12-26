@@ -7,6 +7,7 @@ export default {
         ["spurgeon", "\"Our worst things are often our best things.\""],
         ["rotherham", "\"He is like a well-planted tree\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik suggests asking what makes us happy and excited. It's a good way to see what matters to us.", url: "https://enduringword.com/bible-commentary/psalm-1/" }],
     },
   ],
   2: [
@@ -36,6 +37,7 @@ export default {
         ["spurgeon", "\"Better than bolts or bars is the protection of the Lord.\""],
         ["moody", "\"The believer's heart is God's storehouse.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says David had reason to be angry, but no reason to sin.", url: "https://enduringword.com/bible-commentary/psalm-4/" }],
     },
   ],
   5: [
@@ -65,6 +67,7 @@ export default {
         ["spurgeon", "\"Ashes always fly back in the face of him that throws them.\""],
         ["rotherham", "\"his whole soul turns to Jehovah as his supreme Judge\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notices that a psalm that began in gloom ends on a high note of praise.", url: "https://enduringword.com/bible-commentary/psalm-7/" }],
     },
   ],
   8: [
@@ -134,6 +137,7 @@ export default {
         ["spurgeon", "\"What happy, holy, halcyon, heavenly days should we then see!\""],
         ["gill", "To call on God \"is to trust in the Lord\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says David isn't talking about people who aren't smart enough. This is about the heart.", url: "https://enduringword.com/bible-commentary/psalm-14/" }],
     },
   ],
   15: [
@@ -189,6 +193,7 @@ export default {
         ["spurgeon", "\"Sun, moon, and stars are God's travelling preachers\""],
         ["gill", "They \"declare the glory of his perfections, especially his wisdom and power\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says the day sky and the night sky both speak to us of God's glory, wisdom and creativity.", url: "https://enduringword.com/bible-commentary/psalm-19/" }],
     },
     { v: [7, 14], head: "God's words are sweet",
       text: "God's word makes people wise and glad. It's better than gold and sweeter than honey. David asks God to like what he says and what he thinks.",
@@ -300,6 +305,7 @@ export default {
         ["rotherham", "\"The feeling for the personality of Jehovah is intense\""],
         ["moody", "\"Sometimes God is silent because of his love to us.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says David adds his voice to countless others who found help when they trusted God.", url: "https://enduringword.com/bible-commentary/psalm-28/" }],
     },
   ],
   29: [
@@ -579,6 +585,7 @@ export default {
       old: [
         ["spurgeon", "\"The second advent and the restoration of Israel are our hope and expectation.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says people may wish to forget God, but God never forgets people.", url: "https://enduringword.com/bible-commentary/psalm-53/" }],
     },
   ],
   54: [
@@ -897,6 +904,7 @@ export default {
         ["spurgeon", "\"The second advent is still earth's brightest hope.\""],
         ["rotherham", "\"We seem to be carried forward on the wave of a Messianic flood\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik explains that a judge's job was to defend and do right by people who were poor and hurting.", url: "https://enduringword.com/bible-commentary/psalm-82/" }],
     },
   ],
   83: [
@@ -1100,6 +1108,7 @@ export default {
         ["rotherham", "\"The language vibrates between fear and hope.\""],
         ["moody", "A prince used to send this psalm to any judge who \"was not what he ought to be\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says mercy and justice belong together. We understand mercy best when we also understand justice.", url: "https://enduringword.com/bible-commentary/psalm-101/" }],
     },
   ],
   102: [
@@ -1251,6 +1260,7 @@ export default {
         ["spurgeon", "\"The Lord is most reverenced where he is most loved.\""],
         ["gill", "\"This was a type of Christ the Rock\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says the God of Jacob is not just one land's God. He is the God of all the earth.", url: "https://enduringword.com/bible-commentary/psalm-114/" }],
     },
   ],
   115: [
@@ -1280,6 +1290,7 @@ export default {
         ["spurgeon", "\"The multitude of the common folk shall bless the Lord.\""],
         ["rotherham", "\"its appeal for universal praise to Jehovah is unequivocal\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that other psalms call Israel to praise God, but this one calls all the nations.", url: "https://enduringword.com/bible-commentary/psalm-117/" }],
     },
   ],
   118: [
@@ -1444,6 +1455,7 @@ export default {
         ["spurgeon", "\"We desire their welfare as men, their downfall as traitors.\""],
         ["gill", "God \"is faithful to his promises of salvation to them\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God's blessing is the greatest thing a person can enjoy, because it brings good to every part of life.", url: "https://enduringword.com/bible-commentary/psalm-129/" }],
     },
   ],
   130: [
@@ -1473,6 +1485,7 @@ export default {
         ["spurgeon", "\"How can we be without a blessing when the Lord is among us?\""],
         ["rotherham", "\"The official men of kindness, the Levites, do indeed ring out their joy\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik reads this as a prayer that looks ahead to the Messiah.", url: "https://enduringword.com/bible-commentary/psalm-132/" }],
     },
   ],
   133: [
@@ -1662,6 +1675,7 @@ export default {
         ["rotherham", "\"He who is aged and infirm is, with others, invited to sing\""],
         ["moody", "\"The most complete directory of praise\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says every breath is a gift from God, and praise is a fitting way to answer.", url: "https://enduringword.com/bible-commentary/psalm-150/" }],
     },
   ],
 };
