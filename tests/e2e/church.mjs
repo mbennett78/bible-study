@@ -1,6 +1,24 @@
-// Sunday sermons: the family's private list, each person's own pick, and the organizer's form.
+// Sermons: the family's private list, each person's own pick, and the organizer's form.
 // Run: node tests/e2e/church.mjs
 import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
+
+// A pretend YouTube player: it says it's playing, moves through its list, and pauses when told.
+// The channel whose id starts with "NO" won't play its services anywhere but YouTube.
+const YOUTUBE = `<!doctype html><body style="margin:0;display:grid;place-items:center;height:100vh;background:#223;color:#fff;font:20px sans-serif"><p id="p"></p><script>
+  const list = new URLSearchParams(location.search).get("list"), send = (m) => parent.postMessage(JSON.stringify(m), "*");
+  let at = 1; const show = (w) => { p.textContent = w + " " + list + " #" + at; };
+  show("playing");
+  addEventListener("message", (e) => {
+    const m = JSON.parse(e.data);
+    if (m.event === "listening") list.startsWith("UULVNO") ? send({ event: "onError", info: 150 }) : send({ event: "onStateChange", info: 1 });
+    if (m.func === "nextVideo") at++;
+    if (m.func === "previousVideo") at--;
+    if (m.func === "pauseVideo") send({ event: "onStateChange", info: 2 });
+    if (/Video$/.test(m.func)) show(m.func === "pauseVideo" ? "paused" : "playing");
+  });
+</script>`;
+const NEW = "UCaaaaaaaaaaaaaaaaaaaaaa",
+  NO = "UCNObbbbbbbbbbbbbbbbbbbb";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -33,13 +51,16 @@ try {
       { id: "a", name: "Abbey <b>Road</b>", link: "javascript:alert(1)", when: "" },
     ],
   };
-  // Signs someone in and opens Sunday sermons from the main bar.
-  const visit = async (email, fam) => {
+  // Signs someone in and opens Sermons from the main bar.
+  const visit = async (email, fam, viewport = { width: 360, height: 740 }) => {
     const fake = fakeSupabase(people, fam);
     const { ctx, page } = await signInPage(browser, site.url, fake, {
       seed,
-      viewport: { width: 360, height: 740 },
+      viewport,
     });
+    await ctx.route("https://www.youtube-nocookie.com/**", (r) =>
+      r.fulfill({ contentType: "text/html", body: YOUTUBE }),
+    );
     await page.goto(site.url);
     await page.waitForSelector("#gateEmail");
     await page.fill("#gateEmail", email);
@@ -105,6 +126,103 @@ try {
     await page.click('[data-remove="a"]');
     await page.waitForTimeout(300);
     check("and take one off", !family.churches.some((c) => c.id === "a") && family.churches.length === 2);
+    await ctx.close();
+  }
+  const shown = (page) => page.frameLocator("#sermonPlayer iframe").locator("#p").textContent();
+  const box = (page, sel) => page.locator(sel).boundingBox();
+  const channels = {
+    churches: [
+      { id: "n", name: "New Hope", link: `https://www.youtube.com/channel/${NEW}`, when: "Sundays" },
+      { id: "o", name: "Old Mill", link: `https://www.youtube.com/channel/${NO}`, when: "Wednesdays" },
+      { id: "s", name: "Spring Hill", link: `https://www.youtube.com/channel/${NEW}`, first: "sermons" },
+    ],
+  };
+  for (const [size, viewport] of [
+    ["phone", { width: 390, height: 844 }],
+    ["iPad", { width: 1180, height: 820 }],
+  ]) {
+    const { ctx, page } = await visit("ann@example.com", channels, viewport);
+    const { sermonPlaying } = {
+      sermonPlaying: () =>
+        page.evaluate(() => import("/js/screens/sermon-player.js").then((m) => m.sermonPlaying())),
+    };
+    await page.click('[data-watch="n"]');
+    await page.waitForTimeout(300);
+    check(
+      `${size}: a church plays its newest service inside the app`,
+      (await shown(page)) === "playing UULVaaaaaaaaaaaaaaaaaaaaaa #1",
+    );
+    check(`${size}: the app knows it's playing`, await sermonPlaying());
+    await page.click("[data-do=older]");
+    await page.waitForTimeout(100);
+    check(`${size}: older ones are a tap away`, (await shown(page)).endsWith("#2"));
+    await page.click("[data-do=read]");
+    await page.waitForTimeout(500);
+    const small = await box(page, "#sermonPlayer .sm-screen");
+    check(
+      `${size}: it keeps playing in a small window over the Bible, no smaller than YouTube allows`,
+      (await page.isVisible("#view-read")) &&
+        (await shown(page)).endsWith("#2") &&
+        small.width >= 200 &&
+        small.height >= 200,
+      JSON.stringify(small),
+    );
+    const all = await box(page, "#sermonPlayer");
+    check(
+      `${size}: and stays on the screen`,
+      all.x >= 0 &&
+        all.y >= 0 &&
+        all.x + all.width <= viewport.width &&
+        all.y + all.height <= viewport.height,
+    );
+    if (size === "iPad") {
+      await page.mouse.move(all.x + 40, all.y + 20);
+      await page.mouse.down();
+      await page.mouse.move(300, 200, { steps: 4 });
+      await page.mouse.up();
+      const moved = await box(page, "#sermonPlayer");
+      check(
+        "iPad: its window can be dragged",
+        Math.abs(moved.x - 260) < 3 && Math.abs(moved.y - 180) < 3,
+        JSON.stringify(moved),
+      );
+    } else {
+      const bar = await box(page, ".tabbar");
+      check("phone: it sits just above the menu", Math.abs(all.y + all.height - bar.y) < 2);
+    }
+    await page.click("[data-do=fold]");
+    await page.waitForTimeout(200);
+    check(
+      `${size}: hiding it pauses it`,
+      (await shown(page)).startsWith("paused") && !(await sermonPlaying()),
+    );
+    await page.click("[data-do=close]");
+    check(
+      `${size}: closing it leaves the Bible open`,
+      (await page.isVisible("#view-read")) &&
+        !(await page.isVisible("#sermonPlayer")) &&
+        !(await page.$("#sermonPlayer iframe")),
+    );
+    await page.click(".tabbar [data-view=sermons]");
+    await page.waitForTimeout(400);
+    await page.click('[data-watch="s"]');
+    await page.waitForTimeout(200);
+    check(`${size}: a church can start with its sermons`, (await shown(page)).includes("UULF"));
+    await page.click('[data-watch="o"]');
+    await page.waitForTimeout(500);
+    check(`${size}: when one list can't play here, the other does`, (await shown(page)).includes("UULFNO"));
+    await page.click('[data-list="services"]');
+    await page.waitForTimeout(300);
+    check(
+      `${size}: and if neither can, it says so`,
+      /Tap YouTube/.test(await page.textContent(".sm-note")),
+    );
+    check(
+      `${size}: the player's buttons are finger size`,
+      await page.$$eval("#sermonPlayer :is(button, a)", (a) =>
+        a.every((x) => !x.offsetHeight || x.offsetHeight >= 44),
+      ),
+    );
     await ctx.close();
   }
   {

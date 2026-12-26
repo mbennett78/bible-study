@@ -112,6 +112,8 @@ details.tool-card summary::-webkit-details-marker { display: none; }
 .word-line .say { font-style: italic; color: var(--accent); }
 .word-line .means { color: var(--muted); font-size: .9rem; }
 .sources { padding-left: 1.3em; font-size: .85rem; margin: 0 0 12px; }
+.quoted-bible { font-size: .78rem; font-style: italic; font-weight: 400; color: var(--muted); margin: 12px 0 0; }
+.quoted-bible a { color: inherit; }
 .sources li { margin-bottom: 6px; border-radius: 6px; }
 .sources li.hi { background: var(--accent-soft); }
 .ev-key p { font-size: .8rem; color: var(--muted); margin: 4px 0; }
@@ -273,7 +275,7 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 .ws-more > summary { padding: 8px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
 .ws-credit { margin-top: 8px; }
 
-/* Sunday sermons: one plain row for each church, with a small icon in the look's own colors. */
+/* Sermons: one plain row for each church, with a small icon in the look's own colors. */
 .ch-list, .ch-removes { margin: 14px 0; padding: 0; list-style: none; }
 .ch-list { display: grid; gap: 10px; }
 .ch-list li { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); }
@@ -316,6 +318,94 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
   color: var(--accent);
   font-size: 1.5rem;
 }
+.ch-list button.ch-watch { border: 0; background: none; font: inherit; text-align: left; }
+
+/* The sermon player. On Sermons it is a card above the list; anywhere else it is a small window. */
+.sermon-player {
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--sans);
+}
+.sermon-player[hidden] { display: none; }
+.sm-head { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 14px; }
+.sm-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sermon-player :is(button, .sm-out) {
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+  font: 600 1rem var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.sermon-player .sm-head button { min-height: 44px; padding: 6px 12px; border: 0; background: var(--accent-soft); font-size: .95rem; }
+.sermon-player .sm-read { border-color: transparent; background: var(--box, var(--accent)); color: var(--surface); }
+.sermon-player [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.sm-screen { background: #000; }
+.sm-screen iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 auto; border: 0; }
+.sm-note { margin: 0; padding: 10px 14px; background: var(--accent-soft); }
+.sm-note[hidden] { display: none; }
+.sm-foot { display: grid; gap: 10px; padding: 12px; }
+.sm-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+body[data-view="sermons"] .sermon-player { position: relative; z-index: 1; width: min(100% - 52px, 960px); margin: 8px auto 6px; }
+body[data-view="sermons"] .sm-screen iframe { max-width: max(356px, 100dvh); } /* the buttons under it stay in view */
+body[data-view="sermons"] .sm-small { display: none; }
+
+/* The small window. On a phone it runs along the bottom, and everything down there moves up for it. */
+body:not([data-view="sermons"]) .sermon-player { position: fixed; z-index: 6; box-shadow: 0 -4px 18px rgb(0 0 0 / .2); }
+body:not([data-view="sermons"]) .sm-foot { display: none; }
+.sermon-player.is-folded .sm-screen { display: none; }
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  body.sermon-on:not([data-view="sermons"]) { --tabbar-total: calc(var(--menu-h, 70px) + var(--sermon-h, 0px)); }
+  body:not([data-view="sermons"]) .sermon-player {
+    left: 0;
+    right: 0;
+    bottom: var(--menu-h, 70px);
+    border-width: 1.5px 0 0;
+    border-radius: 0;
+    transition: bottom .28s ease;
+  }
+  body.bars-away:not([data-view="sermons"]) .sermon-player { bottom: 0; }
+  body.bars-away.sermon-on .split-pane { bottom: var(--sermon-h); }
+  body.bars-away.sermon-on .follow { bottom: calc(var(--sermon-h) + 52px); }
+  body.bars-away.sermon-on .pull-tab { bottom: calc(var(--sermon-h) + 8px); }
+  body.sermon-on:not(.split-side) .split-pane { max-height: calc((100dvh - var(--tabbar-total) - var(--top-h, 114px)) / 2); }
+}
+/* A phone on its side: too short for a strip, so it's a card in the corner. */
+@media (max-height: 499.98px) {
+  body.sermon-on:not([data-view="sermons"]) { --tabbar-total: var(--menu-h, 70px); --sermon-h: 0px; }
+  body:not([data-view="sermons"]) .sermon-player {
+    z-index: 9;
+    left: auto;
+    right: 40px;
+    width: 356px;
+    border-width: 1.5px;
+    border-radius: 14px;
+  }
+}
+/* iPad and computers: a corner window that can be dragged by its title. */
+@media (min-width: 700px) and (min-height: 500px) {
+  body:not([data-view="sermons"]) .sermon-player {
+    z-index: 16;
+    left: calc(var(--rail-w) + env(safe-area-inset-left) + 16px);
+    bottom: 16px;
+    width: min(400px, 46vw);
+  }
+  body[data-view="read"]:not(.split-on) .sermon-player { bottom: 84px; } /* above the follow-along card */
+  body.split-on:not(.split-side)[data-view="read"] .sermon-player:not(.is-moved) { bottom: calc(var(--split) + 24px); }
+  body:not([data-view="sermons"]) .sermon-player.is-moved { inset: var(--sm-y) auto auto var(--sm-x); }
+  body:not([data-view="sermons"]) .sm-head { cursor: move; touch-action: none; user-select: none; }
+}
+.sermon-player.is-dragging iframe { pointer-events: none; }
+@media print { .sermon-player { display: none; } }
+
 .ch-empty { padding: 14px; border-radius: 14px; background: var(--accent-soft); }
 .ch-edit { margin-top: 14px; border-top: 1px solid var(--line); }
 .ch-edit summary { min-height: 48px; padding: 12px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
@@ -505,6 +595,7 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 .lib-shelf .lib-videos a { justify-content: flex-start; flex-wrap: wrap; gap: 0 6px; height: 100%; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font: 600 .95rem var(--sans); }
 .lib-videos small { order: 1; flex-basis: 100%; margin: 0; font-weight: 400; }
 .lib-note { margin: 10px 4px 0; line-height: 1.5; }
+.lib-apologetics .lib-note { margin: 10px 14px 0; }
 .ref-tile {
   display: flex;
   align-items: center;

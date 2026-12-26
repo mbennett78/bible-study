@@ -13,7 +13,7 @@ export default {
       ],
     },
     { v: [19, 46], head: "The day they said no",
-      text: "Moses remembers how God had carried them \"just as a man carries his son.\" The people were still too afraid to go in.",
+      text: "Moses remembers how God had carried them \"as a man carries his son.\" The people were still too afraid to go in.",
       old: [
         ["gill", "God carried them \"in his arms, in his bosom, with great care and tenderness\""],
       ],
@@ -85,7 +85,7 @@ export default {
   ],
   6: [
     { v: [1, 9], head: "Love God with everything",
-      text: "\"Hear, O Israel! The LORD is our God, the LORD is one!\" Jesus called this the greatest command. Moses says to talk about it at home, on the road, at bedtime and in the morning.",
+      text: "\"Hear, O Israel: The LORD our God, the LORD is One.\" Jesus called this the greatest command. Moses says to talk about it at home, on the road, at bedtime and in the morning.",
       sides: { ask: "What does \"the LORD is one\" mean?",
         share: "Christians agree that there is only one God, and that Jesus called loving Him the greatest command. The Hebrew here is short, and it can be read in more than one way.",
         views: [
@@ -186,7 +186,7 @@ export default {
     },
   ],
   13: [
-    { v: [1, 18], head: "If someone says, \"Let us go after other gods\"",
+    { v: [1, 18], head: "If someone says, \"Let us go and worship other gods\"",
       text: "Even if a person does amazing things, or is someone you love, don't follow them away from God. The punishments here were for Israel at that time.",
       old: [
         ["gill", "This is so \"Even though he does give the sign, and work the wonder\""],
@@ -230,7 +230,7 @@ export default {
       today: [{ who: "Bruce Oberst", say: "We can be thankful that Jesus' perfect gift makes up for all the ways we aren't perfect.", url: "https://www.abiblecommentary.com/commentaryondeuteronomythirteen.pdf" }],
     },
     { v: [18, 22], head: "Be fair",
-      text: "\"Justice, and only justice, you shall pursue.\" A judge can't take a gift to change his mind.",
+      text: "\"Pursue justice, and justice alone.\" A judge can't take a gift to change his mind.",
       old: [],
     },
   ],
@@ -470,7 +470,7 @@ export default {
       ],
     },
     { v: [26, 29], head: "Everlasting arms",
-      text: "\"The eternal God is a dwelling place, and underneath are the everlasting arms.\"",
+      text: "\"The eternal God is your dwelling place, and underneath are the everlasting arms.\"",
       old: [
         ["gill", "\"God is eternal, from everlasting to everlasting\""],
         ["moody", "\"Arms\" mean \"Rest.\""],

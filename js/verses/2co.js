@@ -111,7 +111,7 @@ export default {
       ],
     },
     { v: [18, 21], head: "Come back to God",
-      text: "God made peace with us through Jesus, and He sends us out to tell people. An ambassador speaks for his king. Paul says \"we beg you.\"",
+      text: "God made peace with us through Jesus, and He sends us out to tell people. An ambassador speaks for his king. Paul says \"we implore you.\"",
       old: [
         ["johnson", "\"In Christ it is offered peace and shown the love of God.\""],
         ["gill", "\"We are ambassadors for him.\""],

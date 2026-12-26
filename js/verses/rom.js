@@ -32,12 +32,12 @@ export default {
         ["johnson", "\"His meaning is that the gospel must be offered to every class.\""],
         ["mcgarvey", "His calling \"left him no right to discriminate\" between people."],
       ] },
-    { v: [16, 17], head: "The theme of the letter", text: "Rome was proud of its power, and a crucified man looked like weakness. Paul says the news about Jesus is the real power, God's power to save everyone who believes. \"The righteous man shall live by faith\" comes from Habakkuk 2:4, written when Babylon was about to invade and trusting God was hard.",
+    { v: [16, 17], head: "The theme of the letter", text: "Rome was proud of its power, and a crucified man looked like weakness. Paul says the news about Jesus is the real power, God's power to save everyone who believes. \"The righteous will live by faith\" comes from Habakkuk 2:4, written when Babylon was about to invade and trusting God was hard.",
       sides: {
         ask: "What does \"from faith to faith\" mean?",
         share: "All of these writers agree on the main point. We are made right with God by trusting Him, and not by earning it. They differ only on how to explain a short phrase.",
         views: [
-          { say: "Faith is the way in, and it is for all who have faith.", why: "Paul goes on to say that God's righteousness comes \"through faith in Jesus Christ for all those who believe\" (3:22).", old: [
+          { say: "Faith is the way in, and it is for all who have faith.", why: "Paul goes on to say that God's righteousness comes \"through faith in Jesus Christ to all who believe\" (3:22).", old: [
             ["ironside", "\"On the principle of faith to those who have faith.\""],
           ] },
           { say: "Faith spreads. God's gift is received by faith, and it leads others to faith.", why: "Paul had just said how much he wanted to share the good news in Rome (1:15).", old: [
@@ -95,11 +95,11 @@ export default {
         ask: "Who are the Gentiles who do what the Law says?",
         share: "All agree that God has given every person some sense of right and wrong, and that He will be perfectly fair to people who never had the Bible.",
         views: [
-          { say: "People who do not know the Law, but sometimes do what is right because of conscience.", why: "Paul says they do it \"instinctively\" and calls their conscience a witness (2:14-15).", old: [
+          { say: "People who do not know the Law, but sometimes do what is right because of conscience.", why: "Paul says they do it \"by nature\" and calls their conscience a witness (2:14-15).", old: [
             ["ironside", "\"Men will be judged by the light they have had, not by the light they never knew.\""],
             ["johnson", "\"Their consciences and moral sense are a law.\""],
           ] },
-          { say: "Gentiles who have come to trust in Christ.", why: "\"Written in their hearts\" sounds like God's promise in Jeremiah 31:33, and Paul speaks of hearts changed by the Spirit in 2:29.", src: ["cranfield"], old: [] },
+          { say: "Gentiles who have come to trust in Christ.", why: "\"Written on their hearts\" sounds like God's promise in Jeremiah 31:33, and Paul speaks of hearts changed by the Spirit in 2:29.", src: ["cranfield"], old: [] },
         ],
       },
       old: [
@@ -118,7 +118,7 @@ export default {
       ] },
   ],
   3: [
-    { v: [1, 4], head: "God keeps His word", text: "If everyone will be judged, was there any point in being Jewish? \"Great in every respect,\" says Paul. God trusted Israel with His own words, the Scriptures we still read. Some people were unfaithful, but that never made God unfaithful.",
+    { v: [1, 4], head: "God keeps His word", text: "If everyone will be judged, was there any point in being Jewish? \"Much in every way,\" says Paul. God trusted Israel with His own words, the Scriptures we still read. Some people were unfaithful, but that never made God unfaithful.",
       old: [
         ["mcgarvey", "Some had failed, \"but God had not failed.\""],
         ["johnson", "\"The greatest advantage was that unto them were committed the oracles of God, the Holy Scriptures.\""],
@@ -144,7 +144,7 @@ export default {
         ["ironside", "\"All need it alike, for all have sinned.\""],
         ["johnson", "Being made in God's image is what we lost, and He wants \"the divine likeness restored.\""],
       ] },
-    { v: [24, 26], head: "A free gift that cost God everything", text: "Paul uses three pictures. \"Justified\" comes from the courtroom: declared right. \"Redemption\" comes from the slave market: bought and set free. \"Propitiation\" comes from the temple. It is the word for the mercy seat, the lid of the ark of the covenant, where blood was sprinkled on the Day of Atonement (Leviticus 16). At the cross, God did not ignore sin, and He did not give up on sinners.",
+    { v: [24, 26], head: "A free gift that cost God everything", text: "Paul uses three pictures. \"Justified\" comes from the courtroom: declared right. \"Redemption\" comes from the slave market: bought and set free. \"Atoning sacrifice\" (older Bibles say \"propitiation\") comes from the temple. It is the word for the mercy seat, the lid of the ark of the covenant, where blood was sprinkled on the Day of Atonement (Leviticus 16). At the cross, God did not ignore sin, and He did not give up on sinners.",
       old: [
         ["spurgeon", "\"My hope lives not because I am not a sinner, but because I am a sinner for whom Christ died.\""],
         ["johnson", "\"Christ on the Cross is our mercy seat. There we meet God who comes to us then in tender mercy.\""],
@@ -266,7 +266,7 @@ export default {
         ask: "What did we receive from Adam?",
         share: "All of these writers agree that sin and death came into the world through Adam, that every person needs a Savior, and that what Jesus did is greater than what Adam did. They also have a tender hope for little children who die.",
         views: [
-          { say: "We were born with a nature that leans toward sin, and we share in Adam's fall.", why: "Paul says that \"through the one man's disobedience the many were made sinners\" (5:19).", old: [
+          { say: "We were born with a nature that leans toward sin, and we share in Adam's fall.", why: "Paul says that \"through the disobedience of the one man the many were made sinners\" (5:19).", old: [
             ["ironside", "All were \"part of a fallen race.\" Of children who died he quotes, \"They died, for Adam sinned; they live, for Jesus died.\""],
           ] },
           { say: "We received death from Adam, but we answer to God only for our own sins.", why: "Paul says death spread to all \"because all sinned\" (5:12). Ezekiel 18:20 says a child does not carry a parent's guilt.", old: [
@@ -328,7 +328,7 @@ export default {
         ["johnson", "When a slave died, \"he was freed from his master's service.\""],
         ["ironside", "The old self is \"all that I was as a man in the flesh.\""],
       ] },
-    { v: [8, 11], head: "Count it as true", text: "Jesus rose and will never die again. If we are joined to Him, His new life is ours too. So Paul tells us to \"consider\" ourselves dead to sin and alive to God. It is a word from bookkeeping, the same one he used in chapter 4. We count on what God says, even on days we do not feel it.",
+    { v: [8, 11], head: "Count it as true", text: "Jesus rose and will never die again. If we are joined to Him, His new life is ours too. So Paul tells us to \"count\" ourselves dead to sin and alive to God. It is a word from bookkeeping, the same one he used in chapter 4. We count on what God says, even on days we do not feel it.",
       old: [
         ["ironside", "\"God says I live unto Him. I count it true.\""],
         ["johnson", "\"He now lives eternally, and we who are in him, having shared his death, must share his eternal life.\""],
@@ -381,7 +381,7 @@ export default {
         ask: "Who is Paul describing here?",
         share: "All of these writers agree that knowing what is right does not give us the power to do it. Trying harder is not enough. The rescue comes through Jesus, by His Spirit.",
         views: [
-          { say: "Paul before he knew Christ, trying to keep the Law by himself.", why: "He says he was \"sold into bondage to sin\" (7:14), but in chapter 6 believers have been set free from sin.", old: [
+          { say: "Paul before he knew Christ, trying to keep the Law by himself.", why: "He says he was \"sold as a slave to sin\" (7:14), but in chapter 6 believers have been set free from sin.", old: [
             ["johnson", "Paul \"describes his condition before he became a Christian.\""],
           ] },
           { say: "Paul as a believer, and every believer who still struggles.", why: "He speaks in the present, and he says he joyfully agrees with God's law in his heart (7:22).", old: [
@@ -401,7 +401,7 @@ export default {
         ["mcgarvey", "\"I not only approve, but actually delight in, the law of God.\""],
         ["johnson", "\"The inner man, the better nature, our spiritual being,\" loves God's law."],
       ] },
-    { v: [24, 25], head: "Who will set me free?", text: "Paul does not ask, \"What should I do?\" He asks, \"Who will set me free?\" And he knows the answer: \"Thanks be to God through Jesus Christ our Lord!\" The next line in the letter is the start of chapter 8: \"There is now no condemnation.\"",
+    { v: [24, 25], head: "Who will set me free?", text: "Paul does not ask, \"What should I do?\" He asks, \"Who will rescue me from this body of death?\" And he knows the answer: \"Thanks be to God through Jesus Christ our Lord!\" The next line in the letter is the start of chapter 8: \"There is now no condemnation.\"",
       old: [
         ["ironside", "\"He alone is the Deliverer from Sin's power, as well as the Saviour from the penalty of guilt.\""],
         ["johnson", "\"Through him the deliverance comes.\""],
@@ -425,7 +425,7 @@ export default {
         ["ironside", "Victory comes by turning from self to the risen Christ, who gives a new life with power in it."],
         ["mcgarvey", "Explains why rescue was needed: \"Laws which can not be obeyed result in sin, and sin ends in death.\""],
       ] },
-    { v: [3, 3], head: "What the Law could not do, God did", text: "The Law was good (7:12), but it could only tell people what was right. It could not make weak people do it. So God acted. He sent His own Son \"in the likeness of sinful flesh\": truly human, yet without sin (Hebrews 4:15). At the cross it was sin that was condemned.",
+    { v: [3, 3], head: "What the Law could not do, God did", text: "The Law was good (7:12), but it could only tell people what was right. It could not make weak people do it. So God acted. He sent His own Son \"in the likeness of sinful man\": truly human, yet without sin (Hebrews 4:15). At the cross it was sin that was condemned.",
       old: [
         ["johnson", "Sin was condemned three ways: by Christ's spotless life, by His death for our sins, and by our rising with Him to a new life."],
         ["jfb", "Adds that the Law could even stir our sinful nature up, as chapter 7 describes."],
@@ -448,7 +448,7 @@ export default {
         ["ironside", "Of the old nature he says, \"All efforts to reform or purify it are in vain.\" A new one is needed."],
         ["mcgarvey", "The mind \"must be changed from carnal to spiritual\" before anyone can serve God."],
       ] },
-    { v: [9, 9], head: "Whose you are", text: "Now Paul turns to his readers: \"However, you...\" The mark of belonging to Christ is having His Spirit. Notice that \"Spirit of God\" and \"Spirit of Christ\" are used side by side for the same Spirit.",
+    { v: [9, 9], head: "Whose you are", text: "Now Paul turns to his readers: \"You, however...\" The mark of belonging to Christ is having His Spirit. Notice that \"Spirit of God\" and \"Spirit of Christ\" are used side by side for the same Spirit.",
       old: [
         ["johnson", "\"The proof that we have this indwelling Spirit is that we mind the things of the Spirit\" and bear its fruit."],
         ["ironside", "\"If so be\" means \"since.\" Every believer has the Spirit."],
@@ -460,7 +460,7 @@ export default {
         ["ironside", "This is not about healing now. It is the new body believers receive when the Lord returns."],
         ["mcgarvey", "Since the same Spirit is at work in us, \"we may expect the same results.\""],
       ] },
-    { v: [12, 13], head: "Putting sin to death", text: "We owe the old life nothing. \"Putting to death\" is strong language and an ongoing action: keep on doing it. Paul holds two things together. It is something we must do, and it is done \"by the Spirit.\"",
+    { v: [12, 13], head: "Putting sin to death", text: "We owe the old life nothing. \"Put to death\" is strong language and an ongoing action: keep on doing it. Paul holds two things together. It is something we must do, and it is done \"by the Spirit.\"",
       old: [
         ["spurgeon", "Christ has paid what we owed to justice, so now we owe love: \"I am a debtor to God's grace and forgiving mercy.\""],
         ["johnson", "We cannot end these sins in our own strength. \"It is accomplished by the aid of the Spirit, helping our spirit in the effort.\""],
@@ -534,7 +534,7 @@ export default {
         ["gill", "Hope is not \"the cause of salvation, but the means by which souls are brought to the enjoyment of it.\""],
         ["wesley", "\"Our salvation is now only in hope. We do not yet possess this full salvation.\""],
       ] },
-    { v: [26, 27], head: "When you can't find the words", text: "Paul includes himself: \"we do not know how to pray as we should.\" When all we have is a sigh, the Spirit prays for us, and the Father, who searches hearts, understands completely. A wordless prayer is still heard.",
+    { v: [26, 27], head: "When you can't find the words", text: "Paul includes himself: \"we do not know how we ought to pray.\" When all we have is a sigh, the Spirit prays for us, and the Father, who searches hearts, understands completely. A wordless prayer is still heard.",
       old: [
         ["lard", "\"They are our groanings.\" The Spirit shapes them so they say what we truly need, in keeping with the Father's will."],
         ["ironside", "\"The great Heart-Searcher hears and answers in wisdom infinite and love unchanging.\""],
@@ -607,13 +607,13 @@ export default {
       today: [
         { who: "Alistair Begg", say: "Christ's love does not keep us from suffering, but suffering can never take us away from Him.", url: "https://www.truthforlife.org/resources/sermon/no-separation/" },
       ] },
-    { v: [38, 39], head: "Nothing can separate us", text: "The chapter opened with no condemnation and closes with no separation. Paul reaches as far as words will go: death and life, angels and rulers, now and later, height and depth. Then, in case he missed anything, he adds any \"other created thing.\" God's love in Christ is stronger than every one of them.",
+    { v: [38, 39], head: "Nothing can separate us", text: "The chapter opened with no condemnation and closes with no separation. Paul reaches as far as words will go: death and life, angels and rulers, now and later, height and depth. Then, in case he missed anything, he adds \"anything else in all creation.\" God's love in Christ is stronger than every one of them.",
       sides: {
         replaces: true,
         ask: "Can a believer turn away and be lost?",
         share: "All of these writers believe Christ is the one who saves, by grace, through faith, and that no person, power or hardship can take us from His love. They also agree that a saved person keeps turning from sin and following Him. That changed life grows out of His grace. It does not earn it. They differ on what it means when someone who once believed turns back to a life of sin and stays there.",
         views: [
-          { say: "Some would say that person had not yet truly come to Christ, because those He saves, He also keeps.", why: "Jesus said no one can snatch His sheep out of His hand (John 10:28), and John wrote of some who left, \"they were not really of us\" (1 John 2:19).", old: [
+          { say: "Some would say that person had not yet truly come to Christ, because those He saves, He also keeps.", why: "Jesus said no one can snatch His sheep out of His hand (John 10:28), and John wrote of some who left, \"they did not belong to us\" (1 John 2:19).", old: [
             ["spurgeon", "Of those God has called he says, \"nothing can divide thee from His love.\" A person God has called, he adds, can say, \"Lord, help me to be holy\" (on 8:30)."],
             ["ironside", "He pairs this with verse 1: \"No condemnation\" at the start, \"no separation\" at the end."],
           ] },
@@ -652,7 +652,7 @@ export default {
         ask: "What kind of choosing is Paul talking about?",
         share: "Everyone here agrees that God is always fair, that no one can demand His mercy or earn it, and that all who call on Jesus will be saved (10:13). Christians who love the Bible have read this chapter differently for a very long time.",
         views: [
-          { say: "God chooses people to be saved, only because of His mercy.", why: "Paul says it \"does not depend on the man who wills or the man who runs, but on God who has mercy\" (9:16).", old: [
+          { say: "God chooses people to be saved, only because of His mercy.", why: "Paul says \"it does not depend on man's desire or effort, but on God's mercy\" (9:16).", old: [
             ["spurgeon", "If God looks on us, \"it will be His own free act of undeserved goodness.\""],
             ["gill", "God's purpose \"stands firm.\" It does not rest on our works."],
           ] },
@@ -701,7 +701,7 @@ export default {
           { say: "Trusting Him in your heart and telling God so is how you come to Him.", why: "Paul puts it in one sentence: confess, believe, \"you will be saved\" (10:9).", old: [
             ["ironside", "It is \"the soul's confession to God Himself that he takes Jesus as Lord.\""],
           ] },
-          { say: "This is faith that goes on to obey, as Paul has already taught, with baptism.", why: "In chapter 6 Paul writes to people who had all been baptized, and he speaks of the \"obedience of faith\" (1:5).", old: [
+          { say: "This is faith that goes on to obey, as Paul has already taught, with baptism.", why: "In chapter 6 Paul writes to people who had all been baptized, and he speaks of the \"obedience that comes from faith\" (1:5).", old: [
             ["johnson", "It is \"a belief that brings the whole man into loving trust and obedience to Christ.\""],
           ] },
         ],
@@ -756,7 +756,7 @@ export default {
         ask: "What does \"all Israel will be saved\" mean?",
         share: "Everyone here agrees that God keeps His promises, that He has not stopped loving the Jewish people, and that all who are saved are saved through Jesus.",
         views: [
-          { say: "One day a great many Jewish people will come to trust Jesus.", why: "Paul speaks of a \"partial hardening\" that lasts only \"until\" the fullness of the Gentiles comes in (11:25).", old: [
+          { say: "One day a great many Jewish people will come to trust Jesus.", why: "Paul speaks of a \"hardening in part\" that lasts only \"until\" the fullness of the Gentiles comes in (11:25).", old: [
             ["johnson", "\"Finally all Israel would come to Christ\" (on 11:1)."],
             ["wesley", "There will be \"a still larger harvest among the gentiles, when all Israel is come in.\""],
           ] },
@@ -796,7 +796,7 @@ export default {
         ["johnson", "\"Sympathize with the joys and sorrows of others.\""],
         ["ironside", "\"Go along with the lowly.\""],
       ] },
-    { v: [17, 21], head: "Overcome evil with good", text: "Getting even feels fair, but it keeps the fight going. Paul says to leave that to God, and to give your enemy lunch instead. The \"burning coals\" come from Proverbs 25:21-22. Many think they picture the hot shame that can turn a person's heart around. \"If possible, so far as it depends on you\" is honest too. We can only do our part.",
+    { v: [17, 21], head: "Overcome evil with good", text: "Getting even feels fair, but it keeps the fight going. Paul says to leave that to God, and to give your enemy lunch instead. The \"burning coals\" come from Proverbs 25:21-22. Many think they picture the hot shame that can turn a person's heart around. \"If it is possible on your part\" is honest too. We can only do our part.",
       old: [
         ["mcgarvey", "\"Simply to forbear from avenging is only half a victory. The full conquest is to return good for evil.\""],
         ["johnson", "\"Sometimes it is impossible.\" But \"we are to be peacemakers.\""],
@@ -917,7 +917,7 @@ export default {
       old: [
         ["johnson", "\"Paul dictated the letter, and Tertius acted as scribe.\""],
       ] },
-    { v: [25, 27], head: "To God be the glory", text: "The letter ends where it began, with good news promised long ago and now made known to every nation. After all the hard questions and all the friends, Paul's last word is praise to \"the only wise God, through Jesus Christ.\"",
+    { v: [25, 27], head: "To God be the glory", text: "The letter ends where it began, with good news promised long ago and now made known to every nation. After all the hard questions and all the friends, Paul's last word is praise: \"to the only wise God be glory forever through Jesus Christ!\"",
       old: [
         ["gill", "God's wisdom shows \"in the works of creation and providence, in redemption and salvation by Christ.\""],
         ["johnson", "\"The mystery of the gospel, and especially of the salvation of the Gentiles,\" is now made known."],

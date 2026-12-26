@@ -38,7 +38,7 @@ export default {
       ],
     },
     { v: [21, 39], head: "New every morning",
-      text: "Then he remembers something, and it gives him hope. God's love hasn't run out. It's \"new every morning: great is thy faithfulness.\" God doesn't enjoy making people sad.",
+      text: "Then he remembers something, and it gives him hope. God's love hasn't run out. It's \"they are new every morning; great is Your faithfulness!\" God doesn't enjoy making people sad.",
       old: [
         ["spurgeon", "\"Wisdom can readily transform memory into an angel of comfort.\""],
         ["gill", "\"there is an abundance of mercy, grace\" in God"],
@@ -53,8 +53,8 @@ export default {
         ["gill", "this is \"a very great encouragement to faith in prayer\""],
       ],
     },
-    { v: [55, 66], head: "You said, \"Fear not\"",
-      text: "He called to God from the bottom of a pit, and God came near and said, \"Fear not.\" He asks God to make things right with those who hurt him.",
+    { v: [55, 66], head: "You said, \"Afraid\"",
+      text: "He called to God from the bottom of a pit, and God came near and said, \"Do not be afraid.\" He asks God to make things right with those who hurt him.",
       old: [
         ["spurgeon", "\"How joyful Jeremiah seems to be while he records the Lord's mercy.\""],
         ["gill", "\"he draws nigh to them in a way of grace and mercy\""],
@@ -90,7 +90,7 @@ export default {
       ],
     },
     { v: [19, 22], head: "Bring us back",
-      text: "God's throne lasts forever. \"Turn thou us unto thee, O LORD, and we shall be turned.\" When Jewish people read this book aloud, they often repeat that line at the end, so that it finishes with hope.",
+      text: "God's throne lasts forever. \"Restore us to Yourself, O LORD, so we may return.\" When Jewish people read this book aloud, they often repeat that line at the end, so that it finishes with hope.",
       old: [
         ["gill", "\"first they pray for repentance\""],
         ["gill", "God is the same \"in his power and faithfulness\""],

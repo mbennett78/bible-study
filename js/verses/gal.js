@@ -109,7 +109,7 @@ export default {
   5: [
     { v: [1, 12], head: "Free",
       text: "Christ set us free, so don't pick the heavy load back up. What counts is faith that shows itself in love.",
-      sides: { ask: "What does \"you have fallen from grace\" mean?",
+      sides: { ask: "What does \"you have fallen away from grace\" mean?",
         share: "Christians agree that we are saved by God's grace, that rules can't save us, and that Paul was worried because he loved them.",
         views: [
           { say: "A believer can walk away", why: "These people belonged to Christ, and Paul was afraid that they would let go of Him. That is why he warned them so strongly.", old: [["mcgarvey", "\"Though both covenants were of God, they could not be confused without disastrous results.\""]] },

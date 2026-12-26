@@ -27,7 +27,7 @@ export default {
   ],
   2: [
     { v: [1, 9], head: "A prayer from inside a fish",
-      text: "Jonah prays in the dark. He thought that he'd die, but God heard him. He says thank you, and he says, \"Salvation is of the LORD.\"",
+      text: "Jonah prays in the dark. He thought that he'd die, but God heard him. He says thank you, and he says, \"Salvation is from the LORD!\"",
       old: [
         ["spurgeon", "\"Salvation is the work of God.\""],
         ["wesley", "God is \"an eternal fountain of mercy\""],

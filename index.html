@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bible Study">
   <!-- Only this site's own files run. Data comes only from the family's Supabase, API.Bible and the ESV API. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fums.api.bible; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://rest.api.bible https://api.scripture.api.bible https://api.esv.org https://*.esv.org; font-src 'self' data:; media-src 'self' data: blob: https://*.esv.org; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fums.api.bible; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://rest.api.bible https://api.scripture.api.bible https://api.esv.org https://*.esv.org; font-src 'self' data:; media-src 'self' data: blob: https://*.esv.org; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -93,6 +93,19 @@
     </div>
     <div class="margin-key"><span class="st done">✓</span> Done <span class="st part">◐</span> Started <span class="st none">○</span> Not yet</div>
     <div id="marginBody"></div>
+  </aside>
+
+  <!-- The sermon player: at the top of Sermons, and a small window on every other page.
+       It sits outside <main> so that window can go anywhere on the screen. -->
+  <aside id="sermonPlayer" class="sermon-player" aria-label="Sermon video" hidden>
+    <div class="sm-head"><strong class="sm-title"></strong><button type="button" class="sm-small" data-do="big">Larger</button><button type="button" class="sm-small" data-do="fold" aria-expanded="true">Hide</button><button type="button" class="sm-close" data-do="close">✕ Close</button></div>
+    <div class="sm-screen"></div>
+    <p class="sm-note" role="status" hidden></p>
+    <div class="sm-foot">
+      <button type="button" class="sm-read" data-do="read">Read my Bible while I watch</button>
+      <div class="sm-row" role="group" aria-label="What to watch"><button type="button" data-list="services">Full services</button><button type="button" data-list="sermons">Sermons only</button></div>
+      <div class="sm-row"><button type="button" data-do="newer">‹ Newer</button><button type="button" data-do="older">Older ›</button><a class="sm-out" target="_blank" rel="noopener">YouTube ↗</a></div>
+    </div>
   </aside>
 
   <main>
@@ -228,13 +241,14 @@
       </div>
     </section>
 
-    <!-- Sunday sermons -->
-    <section id="view-sermons" class="view" aria-label="Sunday sermons" hidden>
-      <h1>Sunday sermons</h1>
-      <p class="muted">Watch church from home. Each one opens on the church's own page, outside the app.</p>
+    <!-- Sermons -->
+    <section id="view-sermons" class="view" aria-label="Sermons" hidden>
+      <h1>Sermons</h1>
+      <p class="muted">Watch church from home, live or whenever you like. Tap a church to see its newest video.</p>
       <div id="sundayPage"></div>
     </section>
 
+    <!-- My Notes -->
     <section id="view-notes" class="view" aria-label="My Notes" hidden>
       <h1>My Notes</h1>
       <p class="muted mybible-sub">All your notes on one page, like they look printed. Tap ＋ to write a new one right on the page. Tap a note to change it, delete it or print it. Type a verse like John 3:16 and it becomes a link.</p>
@@ -512,7 +526,7 @@
         <summary><h2>About this app</h2><small>Credits and privacy</small></summary>
         <p>A free Bible study made for our family, not for sale.</p>
         <ul class="about-list">
-          <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible.</li>
+          <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible. Bible quotes in the notes, quizzes and games are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, which is free for anyone to use.</li>
           <li><b>Recorded ESV narration</b> is © Crossway.</li>
           <li><b>The study buddy</b> answers with AI (Claude, by Anthropic). It tries hard to be accurate, but it can make mistakes. Check what it says against the Bible, and ask a pastor or teacher about anything important.</li>
           <li><b>The study notes</b> show what respected Bible scholars have written, with their sources listed. Where scholars differ, more than one view is shown. They aren't any church's official teaching.</li>
@@ -624,7 +638,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7z M14 4v4h4 M10 12h5M10 15h5M10 18h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <span>Notes</span>
     </button>
-    <button data-view="sermons" aria-label="Sunday sermons">
+    <button data-view="sermons" aria-label="Sermons">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v5M10 4.5h4M6 20v-7.5l6-5 6 5V20zM10 20v-4a2 2 0 0 1 4 0v4M3.5 20v-4.5L6 14M20.5 20v-4.5L18 14M2.5 20h19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Sermons</span>
     </button>

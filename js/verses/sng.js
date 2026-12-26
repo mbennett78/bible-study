@@ -96,7 +96,7 @@ export default {
   ],
   6: [
     { v: [1, 3], head: "I am his",
-      text: "Her friends offer to help her look for him. She knows where he is, in his garden. \"I am my beloved's, and my beloved is mine.\"",
+      text: "Her friends offer to help her look for him. She knows where he is, in his garden. \"I belong to my beloved and he belongs to me.\"",
       old: [],
     },
     { v: [4, 10], head: "The only one",
@@ -121,7 +121,7 @@ export default {
       today: [{ who: "Don DeWelt", say: "A wife shouldn't have to guess. Her husband should tell her that he thinks she's beautiful.", url: "https://www.abiblecommentary.com/section4songofsolomon.pdf" }],
     },
     { v: [10, 13], head: "Let's go together",
-      text: "\"I am my beloved's.\" She asks him to go out to the country with her and see the vines in the morning.",
+      text: "\"I belong to my beloved.\" She asks him to go out to the country with her and see the vines in the morning.",
       old: [
         ["spurgeon", "\"It is blessed working when Jesus is at our side!\""],
       ],
