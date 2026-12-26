@@ -19,6 +19,27 @@ const PROBLEM_SAYS = {
   busy: "Something went wrong. Please try again in a minute.",
 };
 
+const MOST_STARS = 3;
+
+// The churches this person starred that are still on the list.
+function starred() {
+  const ids = store.get("myChurches") || [store.get("myChurch")];
+  return ids.filter((id) => churches.some((c) => c.id === id));
+}
+
+// Stars a church, or takes its star away. A fourth star is turned down, with a kind word why.
+function star(id) {
+  const now = starred(),
+    has = now.includes(id);
+  const full = !has && now.length >= MOST_STARS;
+  if (!full) store.set("myChurches", has ? now.filter((x) => x !== id) : [...now, id]);
+  draw();
+  if (full)
+    $("#chStars").textContent =
+      "You can star three churches. Tap ★ on one to take its star off, then star this one.";
+  $(`#sundayPage [data-pick="${CSS.escape(id)}"]`)?.focus();
+}
+
 // A typed web address, tidied up, or "" when it isn't a safe https one. A YouTube channel's id by
 // itself (YouTube's own "Copy channel ID") becomes that channel's address.
 export function churchLink(typed) {
@@ -38,7 +59,7 @@ const CHURCH_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.
 // One church: an icon in one of the look's colors, its name, when it meets, and a way to pick it.
 // Tapping it plays the newest video here, or opens its page when the link isn't one that can play here.
 function rowHtml(church, i) {
-  const mine = church.id === store.get("myChurch");
+  const mine = starred().includes(church.id);
   const link = churchLink(church.link),
     here = Boolean(channelId(link)),
     words = `<span class="ch-icon">${CHURCH_ICON}</span><span class="ch-words"><strong>${esc(church.name)}</strong>${church.when ? `<small>${esc(church.when)}</small>` : ""}</span><span class="ch-go">${here ? "Watch ▸" : "Watch ↗"}</span>`;
@@ -48,7 +69,7 @@ function rowHtml(church, i) {
         ? `<button type="button" class="ch-watch" data-tone="${(i % 4) + 1}" data-watch="${esc(church.id)}">${words}</button>`
         : `<a class="ch-watch" data-tone="${(i % 4) + 1}" href="${esc(link)}" target="_blank" rel="noopener">${words}</a>`
     }
-    <button type="button" class="ch-pick" data-pick="${esc(church.id)}" aria-pressed="${mine}" aria-label="${mine ? "My church" : "Make this my church"}: ${esc(church.name)}">${mine ? "★" : "☆"}</button></li>`;
+    <button type="button" class="ch-pick" data-pick="${esc(church.id)}" aria-pressed="${mine}" aria-label="Star ${esc(church.name)}">${mine ? "★" : "☆"}</button></li>`;
 }
 
 // The organizer's own part: add a church, or take one off.
@@ -69,21 +90,21 @@ function editHtml() {
 }
 
 // Draws the page.
-//   1. Put this person's own church first, then the rest A to Z.
+//   1. Put the churches this person starred first, A to Z, then the rest A to Z.
 //   2. Say so plainly when there's nothing to show.
 //   3. Connect the buttons.
 function draw({ editing = false } = {}) {
   const page = $("#sundayPage");
   // 1. The order
-  const mine = store.get("myChurch");
+  const top = starred();
   const list = [...churches].sort(
-    (a, b) => (b.id === mine) - (a.id === mine) || a.name.localeCompare(b.name),
+    (a, b) => top.includes(b.id) - top.includes(a.id) || a.name.localeCompare(b.name),
   );
   // 2. The words
   const empty = problem ? PROBLEM_SAYS[problem] : "No churches have been added yet.";
   page.innerHTML = `${
     list.length
-      ? `<ul class="ch-list">${list.map(rowHtml).join("")}</ul><p class="muted small-print">Tap ☆ to keep your church at the top.</p>`
+      ? `<ul class="ch-list">${list.map(rowHtml).join("")}</ul><p class="muted small-print" id="chStars" role="status">Tap ☆ to keep up to three churches at the top.</p>`
       : `<p class="ch-empty" role="status">${esc(empty)}</p>`
   }
     ${problem === "setup" && organizer ? `<p class="small-print">In Supabase, open SQL Editor and run <strong>supabase/sql/family-churches.sql</strong> once. Then open this again.</p>` : ""}
@@ -96,13 +117,9 @@ function draw({ editing = false } = {}) {
       openSermon({ ...church, link: churchLink(church.link) });
     }),
   );
-  page.querySelectorAll("[data-pick]").forEach((b) =>
-    b.addEventListener("click", () => {
-      store.set("myChurch", b.dataset.pick === mine ? "" : b.dataset.pick);
-      draw();
-      page.querySelector(`[data-pick="${CSS.escape(b.dataset.pick)}"]`)?.focus();
-    }),
-  );
+  page
+    .querySelectorAll("[data-pick]")
+    .forEach((b) => b.addEventListener("click", () => star(b.dataset.pick)));
   page.querySelector("#chAdd")?.addEventListener("click", addChurch);
   page.querySelectorAll("[data-remove]").forEach((b) =>
     b.addEventListener("click", () => {
