@@ -7,6 +7,18 @@ const sources = {
   japhet: "Sara Japhet, I and II Chronicles, Old Testament Library (Westminster John Knox, 1993).",
   williamson: "H. G. M. Williamson, 1 and 2 Chronicles, New Century Bible Commentary (Eerdmans, 1982).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
+  cam_2ch_2: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/2.htm" },
+  cam_2ch_10: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 10, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/10.htm" },
+  cam_2ch_14: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 14, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/14.htm" },
+  cam_2ch_17: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/17.htm" },
+  cam_2ch_20: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/20.htm" },
+  cam_2ch_26: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 26, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/26.htm" },
+  ell_2ch_28: { text: "Ellicott's Commentary on 2 Chronicles 28, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/2_chronicles/28.htm" },
+  cam_2ch_30: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 30, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/30.htm" },
+  web_broadwall: { text: "Broad Wall (Jerusalem), Wikipedia", url: "https://en.wikipedia.org/wiki/Broad_Wall_(Jerusalem)" },
+  cam_2ch_32: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 32, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/32.htm" },
+  cam_2ch_33: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 33, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/33.htm" },
+  cam_2ch_36: { text: "Cambridge Bible for Schools and Colleges on 2 Chronicles 36, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_chronicles/36.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }, {
@@ -27,7 +39,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["2:6", "The highest heavens cannot contain Him", "No building can hold God; the temple is a place to worship Him."],
       ["2:12", "Blessed be the LORD", "Huram (Hiram), the foreign king of Tyre, blesses the LORD who made heaven and earth. God's greatness is seen even by outsiders."],
     ],
-    bg: [["Huram-abi the craftsman", "Hiram of Tyre sent Huram-abi, whose mother was from the tribe of Dan and whose father was from Tyre, skilled in gold, silver, bronze, stone, wood and fine cloth (2:13-14). Like Bezalel for the tabernacle, he led the craftwork.", "good", ["selman", "williamson"]]],
+    bg: [
+      ["Huram-abi the craftsman", "Hiram of Tyre sent Huram-abi, whose mother was from the tribe of Dan and whose father was from Tyre, skilled in gold, silver, bronze, stone, wood and fine cloth (2:13-14). Like Bezalel for the tabernacle, he led the craftwork.", "good", ["selman", "williamson"]],
+      ["A letter between kings", "Kings wrote to each other through messengers, with polite greetings and careful prices. Hiram's answer came in writing (2:11). Tyre was famous for its purple cloth, colored with dye from sea snails, and for its metalwork. The logs came by sea to Joppa and then uphill to Jerusalem (2:16).", "strong", ["cam_2ch_2"]],
+    ],
     refs: [["1KI.5", "1 Kings 5", "The same agreement"], ["ACT.17", "Acts 17:24", "God does not dwell in temples made with hands"]],
   },
   3: {
@@ -111,7 +126,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["10:16", "Every man to your tents, O Israel", "\"Every man to your tents, O Israel!\" The northern tribes walk away from David's family, and the kingdom divides in two."],
       ["10:18", "They stoned Hadoram", "Rehoboam sends the very man in charge of forced labor, and the people stone him."],
     ],
-    bg: [["Shechem", "Rehoboam went to Shechem to be made king. It was the old heart of the northern tribes, where Joshua had renewed the covenant (Joshua 24). Choosing harsh words there cost him ten tribes.", "good", ["selman", "thompson"]]],
+    bg: [
+      ["Shechem", "Rehoboam went to Shechem to be made king. It was the old heart of the northern tribes, where Joshua had renewed the covenant (Joshua 24). Choosing harsh words there cost him ten tribes.", "good", ["selman", "thompson"]],
+      ["Whips and scorpions", "Rehoboam's answer (10:14) was meant to sound strong. A \"scorpion\" was probably a cruel kind of whip. Egyptian kings carried a whip as one sign of their power. The people had asked only for lighter work and taxes. Older advisers told him to be kind first, and he didn't listen.", "strong", ["cam_2ch_10"]],
+    ],
     refs: [["PRO.15", "Proverbs 15:1", "A harsh word stirs up anger"], ["1KI.12", "1 Kings 12:1-20", "The same events"]],
   },
   11: {
@@ -152,7 +170,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["14:7", "Because we have sought the LORD", "\"Because we have sought the LORD our God, He has given us rest on every side.\" Seeking God and enjoying peace go together in Chronicles."],
       ["14:11", "In Your name we have come", "Facing a huge army, Asa prays, \"Help us, O LORD our God, for we trust in You, and in Your name have come.\" It is a great prayer for anyone who feels weak."],
     ],
-    bg: [["Zerah the Cushite", "Zerah, from Cush (the region of Ethiopia and Sudan), came against Judah with a huge army and three hundred chariots (14:9). Asa prayed, \"Help us, O LORD our God, for we trust in You\" (14:11), and Judah won.", "good", ["selman", "thompson"]]],
+    bg: [
+      ["Zerah the Cushite", "Zerah, from Cush (the region of Ethiopia and Sudan), came against Judah with a huge army and three hundred chariots (14:9). Asa prayed, \"Help us, O LORD our God, for we trust in You\" (14:11), and Judah won.", "good", ["selman", "thompson"]],
+      ["Ten years of rest", "Asa used the quiet years to build walls, towers and gates (14:6-7). Mareshah, where the Cushite army came, guarded the road up from the coast into the hills of Judah. Zerah's force may have come with Egypt's blessing, since Egypt often sent others to test its neighbors.", "good", ["cam_2ch_14"]],
+    ],
     refs: [["1KI.15", "1 Kings 15:9-15", "Asa's reign"], ["PSA.20", "Psalm 20:7", "We will boast in the name of the LORD"]],
   },
   15: {
@@ -182,7 +203,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["17:9", "They taught in Judah, having the book of the law", "Jehoshaphat sent officials, Levites and priests through the towns of Judah with the book of the law to teach the people. It was a traveling Bible school."],
       ["17:10", "The dread of the LORD was on all the kingdoms", "The fear of the LORD fell on the surrounding kingdoms, so they made no war against Jehoshaphat. God protected His faithful king."],
     ],
-    bg: [["\"The LORD judges\"", "Jehoshaphat's name means \"the LORD judges.\" He sought God, removed high places, and sent teachers through Judah with the book of the law (17:6-9). His reign shows a king living up to his name.", "good", ["selman", "williamson"]]],
+    bg: [
+      ["\"The LORD judges\"", "Jehoshaphat's name means \"the LORD judges.\" He sought God, removed high places, and sent teachers through Judah with the book of the law (17:6-9). His reign shows a king living up to his name.", "good", ["selman", "williamson"]],
+      ["Teachers on the road", "Few families could own a scroll, so most people knew God's law only if someone read it to them. Jehoshaphat sent officials, Levites and priests from town to town with the book (17:7-9). It's one of the earliest accounts of a king sending out traveling teachers. Judah's neighbors brought him gifts of silver and flocks.", "good", ["cam_2ch_17"]],
+    ],
     refs: [["DEU.6", "Deuteronomy 6:6-7", "Teach them diligently"], ["NEH.8", "Nehemiah 8:7-8", "They read and explained"]],
   },
   18: {
@@ -213,7 +237,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["20:21", "Give thanks to the LORD", "Singers went out ahead of the army praising, \"Give thanks to the LORD, for His lovingkindness is everlasting.\" Praise led the way into battle."],
       ["20:22", "When they began singing and praising", "When they began singing and praising, the LORD set ambushes, and the enemy armies turned on each other. Judah never had to fight."],
     ],
-    bg: [["The Valley of Beracah", "After God routed the invading armies, Judah gathered in a valley and blessed the LORD, so it was named Beracah, \"blessing\" (20:26). The battle began in the wilderness of Tekoa, south of Bethlehem.", "good", ["selman", "thompson"]]],
+    bg: [
+      ["The Valley of Beracah", "After God routed the invading armies, Judah gathered in a valley and blessed the LORD, so it was named Beracah, \"blessing\" (20:26). The battle began in the wilderness of Tekoa, south of Bethlehem.", "good", ["selman", "thompson"]],
+      ["The road up from En-gedi", "The invaders came around the Dead Sea to En-gedi, and up a steep path called Ziz (20:2, 16). It was a road few would think to guard. Judah went out with singers in front of the soldiers, which no army would normally do, and found the battle already over.", "strong", ["cam_2ch_20"]],
+    ],
     refs: [["1SA.17", "1 Samuel 17:47", "The battle is the LORD's"], ["PSA.123", "Psalm 123:1-2", "Our eyes look to the LORD"], ["EXO.14", "Exodus 14:13-14", "Stand by and see the salvation of the LORD"]],
   },
   21: {
@@ -275,7 +302,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["26:16", "When he became strong, his heart was so proud", "When Uzziah became strong, his heart grew proud, and he went into the temple to burn incense. Pride after success brought his fall."],
       ["26:18", "It is not for you, Uzziah, to burn incense", "Azariah and eighty brave priests stood up to the king: burning incense was only for the priests, the sons of Aaron. Uzziah was struck with a skin disease for the rest of his life (26:19-21)."],
     ],
-    bg: [["Uzziah's burial plaque", "Uzziah was buried in a field near the royal tombs because of his skin disease (26:23). A stone plaque from about the time of Jesus, found in Jerusalem, reads in Aramaic: \"Here were brought the bones of Uzziah, king of Judah. Do not open.\"", "strong", ["selman", "kitchen"]]],
+    bg: [
+      ["Uzziah's burial plaque", "Uzziah was buried in a field near the royal tombs because of his skin disease (26:23). A stone plaque from about the time of Jesus, found in Jerusalem, reads in Aramaic: \"Here were brought the bones of Uzziah, king of Judah. Do not open.\"", "strong", ["selman", "kitchen"]],
+      ["A king who loved the soil", "Uzziah dug cisterns to catch rain, planted vines and built towers in the dry south for his herds (26:10). Remains of old farms and forts have been found in that region. He also set machines on Jerusalem's walls to shoot arrows and large stones (26:15). His long reign was one of Judah's strongest.", "good", ["cam_2ch_26"]],
+    ],
     refs: [["ISA.6", "Isaiah 6:1", "In the year of King Uzziah's death"], ["PRO.16", "Proverbs 16:18", "Pride goes before destruction"]],
   },
   27: {
@@ -296,7 +326,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["28:15", "They clothed all their naked", "A kindness that may lie behind Jesus' story of the good Samaritan, near Jericho."],
       ["28:22", "In the time of his distress he became yet more unfaithful", "Trouble hardens Ahaz instead of humbling him."],
     ],
-    bg: [["Ahaz shuts the temple doors", "Ahaz sacrificed to the gods of Damascus, cut up the temple vessels and shut the doors of the house of the LORD (28:23-24). \"In the time of his distress this same King Ahaz became yet more unfaithful\" (28:22).", "good", ["selman", "williamson"]]],
+    bg: [
+      ["Ahaz shuts the temple doors", "Ahaz sacrificed to the gods of Damascus, cut up the temple vessels and shut the doors of the house of the LORD (28:23-24). \"In the time of his distress this same King Ahaz became yet more unfaithful\" (28:22).", "good", ["selman", "williamson"]],
+      ["Kindness on the Jericho road", "Soldiers from the north took prisoners from Judah. A prophet named Oded spoke up, and leaders of the north clothed them, fed them, put the weak on donkeys and brought them to Jericho (28:15). Many readers hear this story behind Jesus' good Samaritan, who did the same on the same road.", "good", ["ell_2ch_28"]],
+    ],
     refs: [["LUK.10", "Luke 10:30-37", "The good Samaritan"], ["2KI.16", "2 Kings 16", "Ahaz's reign"], ["ISA.7", "Isaiah 7", "Isaiah and Ahaz"]],
   },
   29: {
@@ -318,7 +351,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["30:18-19", "Who prepares his heart to seek God", "Many who came had not been purified by the rules. Hezekiah prayed for everyone who prepared his heart to seek God, and the LORD heard and healed the people (30:20). The heart mattered more than the ritual."],
       ["30:26", "There was great joy in Jerusalem", "The first united Passover since the split."],
     ],
-    bg: [["An invitation to the north", "The northern kingdom had fallen to Assyria in 722 BC. Hezekiah sent letters from Beersheba to Dan inviting the survivors to Jerusalem for the Passover: \"Return to the LORD... that He may return to those of you who escaped\" (30:6).", "good", ["selman", "williamson"]]],
+    bg: [
+      ["An invitation to the north", "The northern kingdom had fallen to Assyria in 722 BC. Hezekiah sent letters from Beersheba to Dan inviting the survivors to Jerusalem for the Passover: \"Return to the LORD... that He may return to those of you who escaped\" (30:6).", "good", ["selman", "williamson"]],
+      ["A late Passover", "The law allowed a Passover one month late for people who were unclean or far away (Numbers 9:10-11), and Hezekiah used that rule for the whole nation. Messengers were laughed at in many northern towns, but some came. It was the first time in about two hundred years that north and south had worshiped together there.", "good", ["cam_2ch_30"]],
+    ],
     refs: [["EXO.12", "Exodus 12", "The first Passover"], ["1SA.16", "1 Samuel 16:7", "The LORD looks at the heart"]],
   },
   31: {
@@ -339,7 +375,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["32:30", "Hezekiah stopped the upper outlet of the waters of Gihon", "Hezekiah blocked the upper spring of Gihon and brought its water by tunnel to the west side of the city. His tunnel, about a third of a mile long, can still be walked today, and an inscription carved by its diggers was found there in 1880."],
       ["32:31", "God left him alone only to test him", "When envoys came from Babylon, God left Hezekiah to himself to test him, so that all that was in his heart would be known."],
     ],
-    bg: [["Hezekiah's tunnel", "A 1,750-foot tunnel carved through rock brings Gihon spring water into Jerusalem. An inscription found inside in 1880 describes the moment the two digging teams met.", "strong", ["kitchen"]]],
+    bg: [
+      ["Hezekiah's tunnel", "A 1,750-foot tunnel carved through rock brings Gihon spring water into Jerusalem. An inscription found inside in 1880 describes the moment the two digging teams met.", "strong", ["kitchen"]],
+      ["Getting ready for a siege", "Hezekiah hid the springs outside the city, repaired the wall and built a second one (32:3-5). Part of a wall from his time, about 23 feet thick, can still be seen in Jerusalem's Jewish Quarter. In places it was built right over people's houses, a sign of how much was at stake.", "strong", ["web_broadwall", "cam_2ch_32"]],
+    ],
     refs: [["2KI.18", "2 Kings 18-19", "Sennacherib's invasion"], ["ISA.36", "Isaiah 36-37", "The same events"], ["JER.17", "Jeremiah 17:5-8", "Cursed is the man who trusts in mankind"]],
   },
   33: {
@@ -356,7 +395,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["Chronicles' theme of repentance", "Others think the Chronicler shaped the account to show his main theme, that God forgives those who humble themselves, while drawing on older sources.", ["japhet", "williamson"]],
     ],
     common: "All agree on the message: God hears even the worst sinner who humbles himself, though the damage done to others can last.",
-    bg: [["Manasseh's prayer", "Chronicles alone tells that Manasseh, taken captive, humbled himself and prayed, and God restored him (33:12-13). His prayer was \"written in the records of the Hozai\" (33:19). A later writing called the Prayer of Manasseh, included in some Bibles' Apocrypha, imagines its words.", "good", ["selman", "japhet"]]],
+    bg: [
+      ["Manasseh's prayer", "Chronicles alone tells that Manasseh, taken captive, humbled himself and prayed, and God restored him (33:12-13). His prayer was \"written in the records of the Hozai\" (33:19). A later writing called the Prayer of Manasseh, included in some Bibles' Apocrypha, imagines its words.", "good", ["selman", "japhet"]],
+      ["Taken to Babylon?", "Assyria's capital was Nineveh, so it can seem odd that its king took Manasseh to Babylon (33:11). But Assyria ruled Babylon at that time, and its kings sometimes stayed there. Assyrian carvings show prisoners led with hooks or rings. Assyrian records also list Manasseh among the kings who served them.", "strong", ["cam_2ch_33"]],
+    ],
     refs: [["2KI.21", "2 Kings 21", "Manasseh's reign"], ["LUK.15", "Luke 15:17-24", "The prodigal comes home"], ["1JN.1", "1 John 1:9", "If we confess, He is faithful to forgive"]],
   },
   34: {
@@ -388,7 +430,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["36:21", "Until the land had enjoyed its sabbaths", "The land lay desolate to make up for the sabbath years Israel had not kept (Leviticus 26:34-35), seventy years as Jeremiah said (Jeremiah 25:11). The book then ends with hope, as Cyrus lets the people go home (36:22-23)."],
       ["36:23", "Let him go up!", "The Hebrew Bible's last book in Jewish order ends with hope and a call to return."],
     ],
-    bg: [["The Cyrus Cylinder", "A clay cylinder from Cyrus of Persia, found at Babylon in 1879, records his policy of returning conquered peoples to their homelands and restoring their temples, matching the spirit of his decree.", "strong", ["kitchen"]]],
+    bg: [
+      ["The Cyrus Cylinder", "A clay cylinder from Cyrus of Persia, found at Babylon in 1879, records his policy of returning conquered peoples to their homelands and restoring their temples, matching the spirit of his decree.", "strong", ["kitchen"]],
+      ["Counting the seventy years", "The writer ends with the land resting for seventy years, as Jeremiah had said (36:21; Jeremiah 25:11). It was about that long from Babylon's first attack in 605 BC to the return, and from the temple's burning in 586 to its rebuilding in 516. The last words are an invitation: \"let him go up!\"", "good", ["cam_2ch_36"]],
+    ],
     refs: [["EZR.1", "Ezra 1:1-4", "The decree repeated"], ["JER.25", "Jeremiah 25:11-12", "Seventy years"], ["ISA.44", "Isaiah 44:28", "Cyrus, My shepherd"]],
   },
 });
