@@ -27,6 +27,7 @@ export const OLD_BOOKS = {
   mcgserm: { who: "J. W. McGarvey", text: "J. W. McGarvey, \"Divine Providence: Joseph,\" a sermon preached August 20, 1893, in his Sermons (Standard Publishing Company)." },
   mcgacts: { who: "J. W. McGarvey", text: "J. W. McGarvey, A Commentary on Acts of Apostles (1863; seventh edition, 1872)." },
   meyer: { who: "F. B. Meyer", text: "F. B. Meyer, Samuel the Prophet (1902), David: Shepherd, Psalmist, King (1895), and Elijah and the Secret of His Power (Fleming H. Revell)." },
+  meyerjer: { who: "F. B. Meyer", text: "F. B. Meyer, Jeremiah: Priest and Prophet (Fleming H. Revell)." },
   moody: { who: "D. L. Moody", text: "Dwight L. Moody, Notes from My Bible: From Genesis to Revelation (1895)." },
   lard: { who: "Moses Lard", text: "Moses E. Lard, Commentary on Paul's Letter to Romans (1875)." },
   ironside: { who: "H. A. Ironside", text: "H. A. Ironside, Lectures on the Epistle to the Romans (1928)." },
@@ -41,7 +42,7 @@ export const OLD_BOOKS = {
 };
 
 // Books with a file in js/verses, and the chapters loaded so far ("ROM.8").
-export const FULL_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SNG", "ISA", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
+export const FULL_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SNG", "ISA", "JER", "LAM", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
 export const VERSE_NOTES = {};
 export const loadVerseNotes = (book) => (!FULL_BOOKS.has(book) ? Promise.resolve()
   : import(`../verses/${book.toLowerCase()}.js`).then((m) => { for (const [ch, rows] of Object.entries(m.default)) VERSE_NOTES[`${book}.${ch}`] = rows; }, () => {}));
