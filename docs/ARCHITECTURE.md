@@ -57,7 +57,8 @@
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
 | `supabase/functions/family-admin` | Edge Function for the family code, the organizer's tools and fetching Bible text |
 | `supabase/functions/study-partner` | Edge Function that calls Claude for the built-in helper |
-| `tools/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
+| `supabase/sql/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
+| `supabase/sql/organizer.sql` | Marks one account as the family organizer |
 | `tools/build-strongs.py` | Rebuilds `data/` from STEPBible and Open Scriptures sources |
 
 ## Data flow

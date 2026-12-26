@@ -1,4 +1,20 @@
--- Run once in Supabase: SQL Editor -> New query -> paste -> Run.
+-- The whole database for the Bible app: its tables, who may see each one, and its rules.
+-- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again after updates.
+--
+-- What's inside:
+--   1. Family settings: the shared Bible versions and their keys
+--   2. Family code: joining without an invitation, with a limit on wrong guesses
+--   3. Backups: each person's own reading, notes and journal
+--   4. Bible helper: the family's monthly budget
+--   5. Duels: Bible Spin games between two family members
+--
+-- Every table has row level security on, so a signed-in person reaches only what its policies
+-- allow. "security definer" functions run with the owner's rights and are the only way past that.
+
+-- ---------------------------------------------------------------------------
+-- 1. Family settings
+-- ---------------------------------------------------------------------------
+
 -- A one-row table that holds the family's shared API.Bible key.
 -- Only the family organizer's account can read or change it. Everyone else reads the Bible
 -- through the family-admin function, so the keys never leave Supabase (see family_text below).
@@ -18,7 +34,7 @@ drop policy if exists "family can add" on public.family_settings;
 drop policy if exists "family can change" on public.family_settings;
 create policy "organizer can read" on public.family_settings for select to authenticated
   using (coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'organizer');
--- Only the family organizer (see tools/organizer.sql) can save or change the shared settings.
+-- Only the family organizer (see supabase/sql/organizer.sql) can save or change the shared settings.
 drop policy if exists "organizer can add" on public.family_settings;
 drop policy if exists "organizer can change" on public.family_settings;
 create policy "organizer can add" on public.family_settings for insert to authenticated
@@ -27,7 +43,7 @@ create policy "organizer can change" on public.family_settings for update to aut
   using (id = 1 and coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'organizer')
   with check (id = 1 and coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'organizer');
 
--- Added later: extra Bible versions shared with the family (safe to run again).
+-- For databases made before these two columns existed.
 alter table public.family_settings add column if not exists extra_bibles jsonb default '[]'::jsonb;
 alter table public.family_settings add column if not exists esv_key text;
 
@@ -44,7 +60,11 @@ $$;
 revoke all on function public.family_text() from public, anon;
 grant execute on function public.family_text() to authenticated;
 
--- The family code (safe to run again). Someone new types the code and makes their own account
+-- ---------------------------------------------------------------------------
+-- 2. Family code
+-- ---------------------------------------------------------------------------
+
+-- Someone new types the code and makes their own account
 -- with their own email and password; public sign-ups stay off. The code itself is chosen in the
 -- app (Settings, Family organizer tools) and is never in this file or in the app's own files.
 -- Nobody can read these tables from the app: only the family-admin function can use them.
@@ -91,7 +111,11 @@ end $$;
 revoke all on function public.family_join_check(text, text, int) from public, anon, authenticated;
 grant execute on function public.family_join_check(text, text, int) to service_role;
 
--- Added later: each person's own backup of their reading, notes and journal (safe to run again).
+-- ---------------------------------------------------------------------------
+-- 3. Backups
+-- ---------------------------------------------------------------------------
+
+-- Each person's own backup of their reading, notes and journal.
 -- Only that signed-in person can read or change their row. Bible keys are never stored here.
 create table if not exists public.user_backups (
   user_id uuid primary key references auth.users (id) on delete cascade,
@@ -106,7 +130,10 @@ create policy "own backup read" on public.user_backups for select to authenticat
 create policy "own backup add" on public.user_backups for insert to authenticated with check (user_id = auth.uid());
 create policy "own backup change" on public.user_backups for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
--- Added later: the built-in Bible helper (safe to run again).
+-- ---------------------------------------------------------------------------
+-- 4. Bible helper
+-- ---------------------------------------------------------------------------
+
 -- One row per question asked, so the helper can keep to the family's monthly budget.
 -- People can see their own rows; only the helper adds them.
 create table if not exists public.ai_usage (
@@ -171,7 +198,10 @@ revoke all on function public.ai_record_turn(bigint, int, int) from public, anon
 grant execute on function public.ai_month(int, int, int, int, boolean) to authenticated;
 grant execute on function public.ai_record_turn(bigint, int, int) to authenticated;
 
--- Family duels in Bible Spin (safe to run again).
+-- ---------------------------------------------------------------------------
+-- 5. Duels
+-- ---------------------------------------------------------------------------
+
 -- duel_players: who has chosen to play, with just a first name. Any signed-in family member can
 -- see the list; each person can only add, rename or remove themselves.
 -- duels: one row per challenge. Only its two players can see it, the challenger creates it,
