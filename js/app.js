@@ -4898,10 +4898,17 @@ function studyPart(kind, book, chapter) {
     const lead = intro?.setting ? `<p class="ss-lead"><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(intro.setting)}</p>` : "";
     return `${lead}${sec ? noteItemsHtml(n, sec.items) : `<p class="ss-lead"><strong>The world around it.</strong> ${esc(era.world)}</p>`}`;
   }
-  if (kind === "xref") return `${n?.crossRefs?.length ? `<h3 class="ss-h">Key passages for this chapter</h3><div class="xrefs">${n.crossRefs.map(([k, ref, why]) => `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`).join("")}</div>` : ""}
-      <h3 class="ss-h">Verse by verse</h3><div id="ssXverse"><p class="muted small-print">Loading…</p></div>
+  if (kind === "xref") return `${n?.crossRefs?.length ? `<section class="xr-box"><h3>Key passages <small>The best places to start</small></h3>${byTestament(n.crossRefs, ([k]) => keyRef(k).book, ([k, ref, why]) => `<button type="button" class="xref" data-xk="${k}" data-xname="${esc(ref)}"><strong>${esc(ref)}</strong><span>${esc(why)}</span></button>`, "xrefs")}</section>` : ""}
+      <section class="xr-box"><h3>Verse by verse <small>Tap a group to open it</small></h3><div id="ssXverse"><p class="muted small-print">Loading…</p></div></section>
       <p class="muted small-print">Verse cross-references are from OpenBible.info (CC BY), ranked by how many readers found them helpful.</p>`;
   return `${n?.map ? `<h3 class="ss-h">🗺️ Map: then and now</h3><div class="map-scroll">${mapSvg(n.map)}</div><p class="map-note" id="ssMapNote">Tap a place on the map to read about it.</p><p class="muted small-print">${esc(n.map.caption)} Brown names are what places were called in Bible times; blue names are what they're called today. Simplified from standard Bible atlases.</p>` : ""}${whereHtml(book, chapter)}`;
+}
+// Cross-references sorted into Old and New Testament, each under its own small label.
+function byTestament(list, bookOf, html, cls) {
+  return [["OT", "Old Testament"], ["NT", "New Testament"]].map(([t, name]) => {
+    const some = list.filter((x) => BOOK_BY_ID[bookOf(x)]?.testament === t);
+    return some.length ? `<div class="xr-part"><h4>${name}</h4><div class="${cls}">${some.map(html).join("")}</div></div>` : "";
+  }).join("");
 }
 // again: what "‹ Back" on a cross-reference returns to. leave: puts this panel or window away.
 function wireStudyPart(kind, body, book, chapter, again, leave) {
@@ -4915,7 +4922,14 @@ function wireStudyPart(kind, body, book, chapter, again, leave) {
       if (!box?.isConnected) return;
       const vs = Object.keys(x || {}).map(Number).filter((v) => x[v]?.length).sort((a, b) => a - b);
       if (!vs.length) { box.innerHTML = `<p class="muted small-print">No verse cross-references for this chapter.</p>`; return; }
-      box.innerHTML = vs.map((v) => `<div class="ss-xv"><span class="ss-vn">Verse ${v}</span>${x[v].slice(0, 4).map((s) => { const r = parseXref(s); return `<button type="button" class="ref-link" data-xs="${esc(s)}">${esc(r.name)}</button>`; }).join(" ")}</div>`).join("");
+      // Ten verses to a group, only the first one open; each verse starts with its own first words.
+      const last = store.get("last"), here = last.book === book && last.chapter === chapter;
+      const row = (v) => {
+        const words = here ? verseText(v).split(" ") : [];
+        return `<div class="ss-xv"><p><span class="ss-vn">Verse ${v}</span>${words.length > 1 ? ` <span class="ss-vw">${esc(words.slice(0, 8).join(" ").replace(/[,;:.]$/, ""))}${words.length > 8 ? "…" : ""}</span>` : ""}</p>${byTestament(x[v].slice(0, 4).map(parseXref).map((r, i) => [r, x[v][i]]), ([r]) => r.book, ([r, s]) => `<button type="button" class="ref-link" data-xs="${esc(s)}">${esc(r.name)}</button>`, "xr-links")}</div>`;
+      };
+      const groups = Object.values(vs.reduce((g, v) => { (g[Math.floor((v - 1) / 10)] ||= []).push(v); return g; }, {}));
+      box.innerHTML = groups.map((g, i) => `<details class="xr-fold"${i ? "" : " open"}><summary>${g.length > 1 ? `Verses ${g[0]} to ${g.at(-1)}` : `Verse ${g[0]}`}</summary>${g.map(row).join("")}</details>`).join("");
       box.querySelectorAll("[data-xs]").forEach((b) => b.addEventListener("click", () => showXref(parseXref(b.dataset.xs), again)));
     });
   } else if (kind === "where") {
@@ -5243,13 +5257,13 @@ function myNotesCount(book, chapter) {
 }
 // The list: the story behind the chapter first, in three wide buttons, then everything else.
 const REF_MAIN = ["history", "where", "stage"];
-const REF_GROUPS = [["Study the verses", ["verses", "views", "xref", "words", "strongs", "geography"]], ["Notes and tools", ["mine", "search", "sources"]]];
+const REF_GROUPS = [["Study the verses", "What the words mean", ["verses", "views", "xref", "words", "strongs", "geography"], 4], ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2]];
 // Each part's color, from the look's four study colors: the same on its button and on its page.
-const REF_TONE = { history: 1, where: 2, stage: 3, ...Object.fromEntries(REF_GROUPS[0][1].map((id) => [id, 4])) };
+const REF_TONE = { history: 1, where: 2, stage: 3, ...Object.fromEntries(REF_GROUPS.flatMap(([, , ids, tone]) => ids.map((id) => [id, tone]))) };
 function refListHtml(has, subs) {
   const tile = (id, main) => `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
   return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
-${REF_GROUPS.map(([name, ids], i) => `<h3 class="ref-group">${name}</h3><div class="ref-more">${ids.filter(has).map((id) => tile(id)).join("")}${i ? `<button type="button" class="ref-tile" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div>`).join("")}</nav>`;
+${REF_GROUPS.map(([name, about, ids, tone], i) => `<section class="ref-box" data-tone="${tone}" aria-label="${name}"><h3 class="ref-group">${name} <small>${about}</small></h3><div class="ref-more">${ids.filter(has).map((id) => tile(id)).join("")}${i ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`).join("")}</nav>`;
 }
 // Always at the top of the panel, however far down someone reads: the way back to the list, and Close.
 function refHead(book, chapter) {

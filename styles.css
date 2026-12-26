@@ -2171,8 +2171,14 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 :is(.ref-all, .ref-back):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 /* The list: three wide buttons for the story behind the chapter, then the rest, two across. */
 .ref-main { display: grid; gap: 8px; }
-.ref-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.ref-group { margin: 16px 0 8px; font-size: 1rem; }
+/* Each kind of tool in its own box, two buttons across; an odd one out sits in the middle. */
+.ref-box { margin-top: 16px; border: 2px solid var(--tone); border-radius: 16px; overflow: hidden; }
+.ref-group { margin: 0; padding: 8px 12px; background: color-mix(in srgb, var(--tone) 18%, var(--surface)); font-size: 1.05rem; text-align: center; }
+.ref-group small { display: block; font-size: .85rem; font-weight: 500; }
+.ref-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+.ref-more > * { grid-column: span 2; }
+.ref-more > :last-child:nth-child(odd) { grid-column: 2 / span 2; }
+@media (max-width: 480px) { .ref-more .ref-tile { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 6px; text-align: center; } }
 .ref-tile { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
 .ref-tile:active { border-color: var(--accent); background: var(--accent-soft); }
 [data-tone="1"] { --tone: var(--s1); } [data-tone="2"] { --tone: var(--s2); } [data-tone="3"] { --tone: var(--s3); } [data-tone="4"] { --tone: var(--s4); }
@@ -3675,8 +3681,23 @@ body.plain-reading .study-btns { display: none; }
 .ss-deeper { margin: 18px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ss-deeper h3 { font-size: 1rem; margin: 0 0 2px; }
 .ss-deeper button { margin: 6px 6px 0 0; }
-.ss-xv { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ss-vn { font-weight: 700; font-size: .88rem; min-width: 64px; }
+/* Cross-references: key passages, then verses in groups of ten, each sorted into Old and New Testament. */
+.xr-box { margin: 14px 0; padding: 0 12px 12px; border: 2px solid var(--s4); border-radius: 16px; }
+.xr-box > h3 { margin: 0 -12px 10px; padding: 8px 12px; border-radius: 14px 14px 0 0; background: color-mix(in srgb, var(--s4) 18%, var(--surface)); font-size: 1.05rem; text-align: center; }
+.xr-box > h3 small { display: block; font-size: .85rem; font-weight: 500; }
+.xr-part h4 { margin: 10px 0 6px; font: 700 .85rem var(--sans); }
+.xr-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.xr-links .ref-link { min-height: 44px; padding: 6px 12px; border-radius: 99px; text-decoration: none; font-size: .95rem; }
+.xr-fold { border-top: 1px solid var(--line); }
+.xr-fold:first-child { border-top: 0; }
+.xr-fold > summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; cursor: pointer; list-style: none; }
+.xr-fold > summary::-webkit-details-marker { display: none; }
+.xr-fold > summary::after { content: "▾"; }
+.xr-fold[open] > summary::after { content: "▴"; }
+.ss-xv { padding: 12px 0; border-top: 1px solid var(--line); }
+.ss-xv > p { margin: 0; }
+.ss-vw { font-family: var(--serif); }
+.ss-vn { display: inline-block; margin-right: 4px; padding: 2px 10px; border-radius: 99px; background: var(--s4); color: #fff; font-weight: 700; font-size: .9rem; }
 .ss-words { font-family: var(--serif, Georgia, serif); font-size: 1.1rem; line-height: 1.6; }
 .ss-words sup { color: var(--muted); font-size: .7em; margin: 0 2px 0 4px; }
 .study-sheet .bi-body { padding: 0; }

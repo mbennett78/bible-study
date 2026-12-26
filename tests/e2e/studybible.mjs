@@ -24,6 +24,8 @@ try {
   const tiles = await page.$$eval(".ref-tile", (a) => a.map((t) => { const b = t.getBoundingClientRect(); return [t.dataset.tab || "print", b.width, b.height, b.bottom]; }));
   check("Background, the maps and Setting the stage come first, wide", tiles.slice(0, 3).map((t) => t[0]).join() === "history,where,stage" && tiles.slice(0, 3).every((t) => t[1] > 350 && t[2] >= 64), JSON.stringify(tiles.slice(0, 4)));
   check("everything else is under them, Print too", ["verses", "views", "xref", "words", "strongs", "mine", "search", "sources", "print"].every((x) => tiles.some((t) => t[0] === x)), tiles.map((t) => t[0]).join());
+  const boxes = await page.$$eval(".ref-box", (a) => a.map((b) => [b.querySelector("h3").firstChild.textContent.trim(), getComputedStyle(b).borderTopColor, b.querySelectorAll(".ref-tile").length].join("|")));
+  check("each kind of tool has its own labeled box, in its own color", boxes.length === 2 && /^Study the verses/.test(boxes[0]) && /^Notes and tools/.test(boxes[1]) && boxes[0].split("|")[1] !== boxes[1].split("|")[1], boxes.join(" ; "));
   check("every button is finger size and on the screen without scrolling", tiles.every((t) => t[2] >= 48 && t[3] <= 1180));
   // Each one opens in place of the list, starting at its top, with the way back always in view
   for (const [id, words] of [["history", /The setting of Genesis/], ["where", /The places/], ["stage", /Written by/], ["xref", /Key passages/], ["strongs", /Names of God/], ["search", /what a verse is about/], ["sources", /Look it up/], ["words", /Strong's/]]) {
@@ -44,7 +46,10 @@ try {
   await page.click('.ref-tile[data-tab="where"]'); await page.waitForTimeout(400);
   await page.locator("#refDrawer .map-place.is-eden").first().dispatchEvent("click");
   check("a place on the panel's map explains itself", /Eden/.test(await page.textContent("#refDrawer #ssMapNote")));
-  await page.click("#refDrawer .ref-all"); await page.click('.ref-tile[data-tab="xref"]'); await page.click("#refDrawer .xref"); await page.waitForTimeout(300);
+  await page.click("#refDrawer .ref-all"); await page.click('.ref-tile[data-tab="xref"]'); await page.waitForSelector("#refDrawer .xr-fold");
+  const xr = await page.$eval("#refPanel", (d) => ({ open: d.querySelectorAll(".xr-fold[open]").length, folds: d.querySelectorAll(".xr-fold").length, heads: [...new Set([...d.querySelectorAll(".xr-part h4")].map((h) => h.textContent))].join(), small: [...d.querySelectorAll(".xr-fold[open] .ref-link")].filter((b) => b.offsetHeight < 44).length }));
+  check("cross-references are sorted by testament, with verses folded in tens", xr.open === 1 && xr.folds > 1 && /Old Testament/.test(xr.heads) && /New Testament/.test(xr.heads) && !xr.small, JSON.stringify(xr));
+  await page.click("#refDrawer .xref"); await page.waitForTimeout(300);
   check("a cross-reference from the panel opens in a window", await page.isVisible(".study-sheet .ss-passage"));
   await page.click(".study-sheet [data-ss-back]"); await page.waitForTimeout(200);
   check("and Back returns to the panel", !(await page.isVisible(".study-sheet")) && await page.isVisible("#refDrawer .xref"));
