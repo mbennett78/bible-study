@@ -17,6 +17,21 @@ const sources = {
   morrisC: "Leon Morris, 1 Corinthians, Tyndale New Testament Commentaries (InterVarsity Press, 1985).",
   murphy: "Jerome Murphy-O'Connor, St. Paul's Corinth: Texts and Archaeology, 3rd ed. (Liturgical Press, 2002).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_1co_2: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/2.htm" },
+  cam_1co_3: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/3.htm" },
+  cam_1co_4: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/4.htm" },
+  dict_tentmaker: { text: "Bible dictionaries on \"Tentmaker\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/t/tentmaker.htm" },
+  cam_1co_6: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/6.htm" },
+  cam_1co_5: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/5.htm" },
+  cam_1co_7: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/7.htm" },
+  cam_1co_8: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/8.htm" },
+  cam_1co_9: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/9.htm" },
+  cam_1co_11: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/11.htm" },
+  ell_1co_11: { text: "Ellicott's Commentary on 1 Corinthians 11, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/1_corinthians/11.htm" },
+  cam_1co_12: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 12, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/12.htm" },
+  cam_1co_14: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 14, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/14.htm" },
+  cam_1co_15: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 15, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/15.htm" },
+  cam_act_17: { text: "Cambridge Bible for Schools and Colleges on Acts 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/acts/17.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
@@ -43,7 +58,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["2:10", "God revealed them through the Spirit", "We could never figure out God's plans on our own. His Spirit makes them known, as through the apostles' teaching."],
       ["2:16", "We have the mind of Christ", "Through the Spirit and Scripture, believers learn to see things the way Jesus sees them."],
     ],
-    bg: [["Corinth loved a good speaker", "Greek cities prized skilled speakers, and traveling orators drew crowds and fees by their polished style. Paul says he came without \"superiority of speech or of wisdom\" (2:1), so their faith would rest on God's power, not on clever words.", "strong", ["thiselton", "garland"]]],
+    bg: [
+      ["Corinth loved a good speaker", "Greek cities prized skilled speakers, and traveling orators drew crowds and fees by their polished style. Paul says he came without \"superiority of speech or of wisdom\" (2:1), so their faith would rest on God's power, not on clever words.", "strong", ["thiselton", "garland"]],
+      ["A city of learning and show", "Paul had just come from Athens, where he spoke with philosophers and some of them laughed at him (Acts 17:32). In Corinth he worked at making tents and stayed eighteen months (Acts 18:3, 11). He says that he came \"in weakness and in fear\" (2:3), and the church grew anyway.", "scripture", ["cam_1co_2"]],
+    ],
     w: [["σοφία", "sophia", "G4678", "wisdom", "The Corinthians admired the world's wisdom. Paul speaks of God's hidden wisdom, shown in Christ crucified, which the rulers of this age did not understand (2:7-8).", ["bdag", "feeC"]]],
     refs: [["ISA.64", "Isaiah 64:4", "No eye has seen"], ["JHN.16", "John 16:13", "The Spirit guides into all truth"], ["2CO.12", "2 Corinthians 12:9", "Power perfected in weakness"]],
   },
@@ -57,7 +75,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["3:13", "Each man's work will become evident", "The day of judgment will test each builder's work like fire. What was done faithfully on Christ will last."],
       ["3:16", "You are a temple of God", "\"You\" is plural here: the church together is God's temple, where His Spirit lives. So do not tear it apart (3:17)."],
     ],
-    bg: [["Builders and fire", "Corinth was rebuilt by Rome in 44 BC, and building was everywhere. Paul pictures the church as God's building. Each worker's work will be tested by fire: wood and straw burn up, but gold, silver and stone remain (3:12-13).", "good", ["garland", "feeC"]]],
+    bg: [
+      ["Builders and fire", "Corinth was rebuilt by Rome in 44 BC, and building was everywhere. Paul pictures the church as God's building. Each worker's work will be tested by fire: wood and straw burn up, but gold, silver and stone remain (3:12-13).", "good", ["garland", "feeC"]],
+      ["Paul, Apollos and Cephas", "Paul started the church in Corinth. Then came Apollos, an educated Jew from Alexandria in Egypt and a powerful speaker (Acts 18:24-28). Cephas is Peter. People picked a favorite and argued. Paul says that he only planted, Apollos watered, and God made it grow (3:6).", "strong", ["cam_1co_3"]],
+    ],
     w: [["ναός", "naos", "G3485", "temple, sanctuary", "The inner shrine where God dwells. \"You are a temple of God\" (3:16) uses a plural \"you\": the whole church together is God's dwelling place.", ["bdag", "thiselton"]]],
     refs: [["HEB.5", "Hebrews 5:12-14", "Milk and solid food"], ["MAT.7", "Matthew 7:24-27", "Building on the rock"], ["EPH.2", "Ephesians 2:20-22", "A holy temple"]],
   },
@@ -71,7 +92,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["4:15", "In Christ Jesus I became your father through the gospel", "Paul brought the Corinthians to faith, so he cares for them like a father, not just a teacher."],
       ["4:20", "The kingdom of God does not consist in words but in power", "God's kingdom is shown less by impressive talk than by the power of God changing lives."],
     ],
-    bg: [["A spectacle to the world", "When a Roman general celebrated a victory, prisoners condemned to die marched last in the parade, and some later died in the arena. Paul says God has shown the apostles \"last of all, as men condemned to death\" (4:9).", "good", ["garland", "thiselton"]]],
+    bg: [
+      ["A spectacle to the world", "When a Roman general celebrated a victory, prisoners condemned to die marched last in the parade, and some later died in the arena. Paul says God has shown the apostles \"last of all, as men condemned to death\" (4:9).", "good", ["garland", "thiselton"]],
+      ["Working with their hands", "Greeks and Romans of the upper class looked down on manual labor and thought it was fit for slaves. Paul made tents to support himself, and he puts that on the list of things that made people think little of him (4:12). Jewish teachers saw it differently, and most of them learned a trade.", "strong", ["cam_1co_4", "dict_tentmaker"]],
+    ],
     w: [["οἰκονόμος", "oikonomos", "G3623", "steward, household manager", "Often a trusted slave who ran his master's household and business. What a steward needs most is to be found faithful (4:2).", ["bdag", "feeC"]]],
     refs: [["LUK.12", "Luke 12:42-43", "The faithful steward"], ["2CO.11", "2 Corinthians 11:23-28", "Paul's hardships"], ["PHP.3", "Philippians 3:17", "Follow my example"]],
   },
@@ -102,7 +126,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["6:19", "Your body is a temple of the Holy Spirit", "The Holy Spirit lives in each believer. How we treat our bodies matters to God."],
       ["6:20", "You have been bought with a price", "Like a slave bought out of slavery, believers were bought by Christ's death. So honor God with your body."],
     ],
-    bg: [["Lawsuits in Corinth", "Roman civil courts usually favored those with money and rank, and lawsuits were a common way to gain status. Paul is ashamed that believers drag each other into court instead of settling matters within the church (6:1-8).", "good", ["garland", "thiselton"]]],
+    bg: [
+      ["Lawsuits in Corinth", "Roman civil courts usually favored those with money and rank, and lawsuits were a common way to gain status. Paul is ashamed that believers drag each other into court instead of settling matters within the church (6:1-8).", "good", ["garland", "thiselton"]],
+      ["A city with a reputation", "Corinth was a harbor town, and even in the ancient world it was known for loose living. Some in the church had lived that way before. \"Such were some of you,\" Paul writes, \"but you were washed\" (6:11). He tells them that their bodies matter to God, something many Greeks doubted.", "strong", ["cam_1co_6", "cam_1co_5"]],
+    ],
     w: [["σῶμα", "sōma", "G4983", "body", "Some in Corinth said the body did not matter. Paul answers that the body is for the Lord, will be raised (6:14), and is a temple of the Holy Spirit (6:19).", ["bdag", "feeC"]]],
     refs: [["MAT.5", "Matthew 5:39-40", "Turn the other cheek"], ["GEN.39", "Genesis 39:12", "Joseph runs away"], ["1PE.1", "1 Peter 1:18-19", "Bought with precious blood"]],
   },
@@ -116,7 +143,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["7:23", "You were bought with a price; do not become slaves of men", "Christ paid for His people, so they belong to Him. No human master owns them in the deepest sense."],
       ["7:31", "The form of this world is passing away", "This world as we know it is temporary. Use its things, but do not be absorbed by them."],
     ],
-    bg: [["The present distress", "Paul mentions \"the present distress\" (7:26). Many historians think this refers to famines and hardships in the region in the AD 50s, which made marriage decisions harder. Paul gives practical advice for a hard time, while affirming marriage as good.", "debated", ["garland", "thiselton"]]],
+    bg: [
+      ["The present distress", "Paul mentions \"the present distress\" (7:26). Many historians think this refers to famines and hardships in the region in the AD 50s, which made marriage decisions harder. Paul gives practical advice for a hard time, while affirming marriage as good.", "debated", ["garland", "thiselton"]],
+      ["Answering their letter", "Corinth had written to Paul with questions, and here he begins to answer them: \"Now concerning the things about which you wrote\" (7:1). We have only his side of the conversation. The same words, \"now concerning,\" come up again as he turns to food, spiritual gifts and the offering (8:1; 12:1; 16:1).", "strong", ["cam_1co_7"]],
+    ],
     refs: [["GEN.2", "Genesis 2:24", "The two become one flesh"], ["MAT.19", "Matthew 19:3-12", "Jesus on marriage and singleness"], ["EPH.5", "Ephesians 5:22-33", "Christ and the church"]],
   },
   8: {
@@ -128,7 +158,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["8:9", "Take care that this liberty of yours does not somehow become a stumbling block", "Eating food offered to idols was not wrong in itself, but it could lead a believer with a weaker conscience back into idol worship."],
       ["8:13", "I will never eat meat again, so that I will not cause my brother to stumble", "Paul would give up meat for good rather than cause a fellow believer to fall. Love is willing to limit its own freedom."],
     ],
-    bg: [["Temple meat", "Much of the meat sold in Corinth's market came from animals sacrificed at temples, and temple dining rooms were used for parties and celebrations. Archaeologists have found such dining rooms at the temple of Asclepius in Corinth.", "strong", ["murphy", "feeC"]]],
+    bg: [
+      ["Temple meat", "Much of the meat sold in Corinth's market came from animals sacrificed at temples, and temple dining rooms were used for parties and celebrations. Archaeologists have found such dining rooms at the temple of Asclepius in Corinth.", "strong", ["murphy", "feeC"]],
+      ["Gods on every corner", "Corinth had statues and temples to many gods. Sharing a meal at a temple was part of business, birthdays and civic life, so a Christian who stayed away might seem rude or disloyal. A new believer who had worshiped there not long ago could easily be pulled back in. That is who Paul wants to protect.", "good", ["cam_1co_8"]],
+    ],
     refs: [["DEU.6", "Deuteronomy 6:4", "The LORD is one"], ["ROM.14", "Romans 14:13-21", "Do not cause a brother to stumble"], ["ACT.15", "Acts 15:29", "Abstain from things sacrificed to idols"]],
   },
   9: {
@@ -141,7 +174,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["9:24", "Run in such a way that you may win", "Corinth hosted the Isthmian Games, second only to the Olympics. Paul tells them to run the Christian race to win."],
       ["9:25", "They do it to receive a perishable wreath, but we an imperishable", "Winners at the Isthmian Games received a wreath of pine or celery that soon withered. The believer's crown never fades."],
     ],
-    bg: [["The Isthmian Games", "Corinth hosted the Isthmian Games every two years, second only to the Olympics. Winners received a wreath of pine or dried celery. Paul's readers knew all about training, racing and boxing.", "strong", ["murphy", "garland"]]],
+    bg: [
+      ["The Isthmian Games", "Corinth hosted the Isthmian Games every two years, second only to the Olympics. Winners received a wreath of pine or dried celery. Paul's readers knew all about training, racing and boxing.", "strong", ["murphy", "garland"]],
+      ["Who paid the teachers?", "Well-known speakers charged fees or lived off a rich supporter. Paul says that a preacher has a right to be paid, as soldiers, farmers and temple priests are (9:7, 13). But he chose not to take money from Corinth, so nobody could say he preached for the pay.", "strong", ["cam_1co_9"]],
+    ],
     refs: [["DEU.25", "Deuteronomy 25:4", "Do not muzzle the ox"], ["2TI.4", "2 Timothy 4:7-8", "I have finished the course"], ["HEB.12", "Hebrews 12:1-2", "Run with endurance"]],
   },
   10: {
@@ -171,7 +207,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["11:26", "You proclaim the Lord's death until He comes", "The Lord's Supper looks back to Jesus' death and forward to His return. Each time it is shared, it tells the gospel."],
       ["11:28", "A man must examine himself", "Before eating and drinking, each person should look honestly at their own heart and how they treat the body of believers."],
     ],
-    bg: [["Meals in a house church", "Churches met in homes. The host's dining room held only a few guests, often wealthier friends, while others crowded into the courtyard. Poorer believers who worked late might arrive to find the food gone, which shamed the very people Christ died for.", "strong", ["murphy", "thiselton"]]],
+    bg: [
+      ["Meals in a house church", "Churches met in homes. The host's dining room held only a few guests, often wealthier friends, while others crowded into the courtyard. Poorer believers who worked late might arrive to find the food gone, which shamed the very people Christ died for.", "strong", ["murphy", "thiselton"]],
+      ["Head coverings", "What people wore on their heads said something about them in that world. Covering her head in public was a sign of modesty for a respectable woman in many places, though customs differed among Greeks, Romans and Jews. That makes some of Paul's words here hard for us to follow, and careful readers understand them in more than one way.", "good", ["cam_1co_11", "ell_1co_11"]],
+    ],
     views: [["Head coverings in 11:2-16", "Some readers hold that a woman's head covering in worship is a practice for all times. Others hold that the covering was a local custom showing modesty and respect in Corinth, and the lasting principle is honoring God's order and each other. Others connect the covering with long hair, which Paul calls a covering in 11:15. All agree that men and women both prayed and prophesied, and that worship should honor God and each other.", ["feeC", "garland", "thiselton"]]],
     refs: [["LUK.22", "Luke 22:19-20", "Jesus institutes the Supper"], ["MAT.26", "Matthew 26:26-29", "The last supper"], ["ACT.20", "Acts 20:7", "Gathering to break bread"]],
   },
@@ -186,7 +225,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["12:27", "Now you are Christ's body", "Every believer is a real part of Christ's body, with a place and a purpose."],
     ],
     views: [["Do all these gifts continue today?", "Some believers hold that all the gifts listed continue throughout church history. Others hold that sign gifts such as tongues, healing and prophecy served to confirm the apostles' message and ended once the New Testament was complete, while gifts like teaching and serving continue. Others take a middle view: God may still work wonders, but they are not the normal pattern. All agree that the Spirit gives gifts for building up the body, and that love (chapter 13) matters most.", ["feeC", "thiselton", "garland"]]],
-    bg: [["The body in Corinth", "Ancient writers often pictured a city as a body whose parts must work together. In Corinth, the healing god Asclepius had a temple where visitors left clay models of the body parts they wanted healed, hands, feet, eyes and ears, and many have been found there.", "strong", ["garland", "murphy"]]],
+    bg: [
+      ["The body in Corinth", "Ancient writers often pictured a city as a body whose parts must work together. In Corinth, the healing god Asclepius had a temple where visitors left clay models of the body parts they wanted healed, hands, feet, eyes and ears, and many have been found there.", "strong", ["garland", "murphy"]],
+      ["From many gods to one Lord", "Before they believed, many in Corinth had taken part in worship where people were carried away by strong feelings and thought a god was speaking through them. Paul mentions their old life with \"the mute idols\" (12:2). He gives them a simple test: God's Spirit leads people to say, \"Jesus is Lord.\"", "good", ["cam_1co_12"]],
+    ],
     w: [["χάρισμα", "charisma", "G5486", "gift", "A gift freely given, from the same root as \"grace.\" Every gift comes from the same Spirit for the good of all (12:4-7).", ["bdag", "feeC"]]],
     refs: [["ROM.12", "Romans 12:4-8", "Gifts that differ"], ["EPH.4", "Ephesians 4:11-16", "Equipped to build up the body"], ["1CO.13", "1 Corinthians 13", "The way of love"]],
   },
@@ -202,7 +244,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["14:40", "All things must be done properly and in an orderly manner", "Paul's closing rule for worship: everything done in a fitting, orderly way, so everyone can take part and be helped."],
     ],
     views: [["\"Let the women keep silent\" (14:34-35)", "Some readers take this as a general rule that women should not speak or teach in the gathered church. Others read it as a narrower instruction, such as not interrupting or judging prophecies, since 11:5 assumes women prayed and prophesied. A few scholars question whether the verses were in Paul's original text. All agree that worship must be orderly and that men and women are equally valued in Christ.", ["feeC", "garland", "thiselton"]]],
-    bg: [["Worship in a house", "The church in Corinth met in homes, such as that of Gaius, who hosted \"the whole church\" (Romans 16:23). A large house might hold forty or fifty people, so many voices at once could quickly become confusing. That is part of why Paul asks for order (14:33, 40).", "good", ["murphy", "garland"]]],
+    bg: [
+      ["Worship in a house", "The church in Corinth met in homes, such as that of Gaius, who hosted \"the whole church\" (Romans 16:23). A large house might hold forty or fifty people, so many voices at once could quickly become confusing. That is part of why Paul asks for order (14:33, 40).", "good", ["murphy", "garland"]],
+      ["Speaking so everyone understands", "Corinth was a port with sailors, traders and settlers from many places, so several languages could be heard in the street. Paul himself knew Greek, Hebrew and Aramaic. In a meeting he would rather speak five words that help people than ten thousand they can't follow (14:19).", "good", ["cam_1co_14"]],
+    ],
     w: [["γλῶσσα", "glōssa", "G1100", "tongue, language", "The word means both the tongue in the mouth and a language. Paul says that without interpretation, speech no one understands does not build up the church (14:5).", ["bdag", "thiselton"]]],
     refs: [["ACT.2", "Acts 2:4-11", "Languages at Pentecost"], ["COL.3", "Colossians 3:16", "Psalms, hymns and spiritual songs"], ["NUM.11", "Numbers 11:29", "Would that all were prophets"]],
   },
@@ -217,7 +262,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["15:55", "O death, where is your victory? O death, where is your sting?", "Quoting Hosea 13:14. Death has lost its sting because Jesus took sin, the sting of death, on Himself (15:56-57)."],
       ["15:58", "Your toil is not in vain in the Lord", "Because the resurrection is real, nothing done for the Lord is wasted. So stand firm and keep working."],
     ],
-    bg: [["A very early creed", "Paul says he \"received\" and \"delivered\" verses 3-7, the language of handing on fixed teaching. Most scholars, including many skeptical ones, date this summary to within a few years of the crucifixion, making it one of the earliest Christian statements about the resurrection.", "strong", ["thiselton", "feeC"]]],
+    bg: [
+      ["A very early creed", "Paul says he \"received\" and \"delivered\" verses 3-7, the language of handing on fixed teaching. Most scholars, including many skeptical ones, date this summary to within a few years of the crucifixion, making it one of the earliest Christian statements about the resurrection.", "strong", ["thiselton", "feeC"]],
+      ["What Greeks thought about the dead", "Many Greeks believed that a person's soul lived on but that the body was gone for good, and some believed there was nothing after death. When Paul spoke of the resurrection in Athens, some people laughed (Acts 17:32). So it isn't surprising that some in Corinth had trouble believing that the dead are raised (15:12).", "strong", ["cam_1co_15", "cam_act_17"]],
+    ],
     views: [
       ["Who was baptized for the dead (15:29)?", "Paul mentions this only once and doesn't explain it, and nobody is certain what he meant. Some Christians think that people were baptized because they longed to see believers they loved who had died. Others think that a few people in Corinth were being baptized on behalf of the dead, and that Paul mentions it without approving of it. All agree on his point: it would make no sense if the dead were not going to rise.", ["feeC", "garland", "thiselton"]],
       ["Baptism for family who have died (15:29)", "Members of the Church of Jesus Christ of Latter-day Saints understand this verse as a practice of the first Christians. In their temples, living members are baptized on behalf of relatives who have died. They believe that each person is free to accept it or not. They also draw on their own scripture, Doctrine and Covenants 128.", ["web_dc128"]],

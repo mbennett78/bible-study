@@ -7,6 +7,14 @@ const sources = {
   davids: "Peter H. Davids, The Epistle of James, New International Greek Testament Commentary (Eerdmans, 1982).",
   blomberg: "Craig L. Blomberg and Mariam J. Kamell, James, Zondervan Exegetical Commentary on the New Testament (Zondervan, 2008).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  ell_jas_1: { text: "Ellicott's Commentary on James 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/james/1.htm" },
+  cam_jas_1: { text: "Cambridge Bible for Schools and Colleges on James 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/james/1.htm" },
+  ell_jas_2: { text: "Ellicott's Commentary on James 2, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/james/2.htm" },
+  cam_jas_2: { text: "Cambridge Bible for Schools and Colleges on James 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/james/2.htm" },
+  ell_jas_3: { text: "Ellicott's Commentary on James 3, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/james/3.htm" },
+  cam_jas_3: { text: "Cambridge Bible for Schools and Colleges on James 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/james/3.htm" },
+  cam_jas_4: { text: "Cambridge Bible for Schools and Colleges on James 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/james/4.htm" },
+  cam_jas_5: { text: "Cambridge Bible for Schools and Colleges on James 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/james/5.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
@@ -21,7 +29,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
       ["1:22", "Prove yourselves doers of the word, and not merely hearers", "Hearing the Bible without obeying it is like looking in a mirror and forgetting your face (1:23-24)."],
       ["1:27", "To visit orphans and widows in their distress", "True religion is shown in caring for the helpless, like orphans and widows, and keeping oneself unstained by the world."],
     ],
-    bg: [["James, the brother of Jesus", "Most scholars think this James is the half-brother of Jesus, who did not believe during Jesus' ministry (John 7:5) but saw the risen Lord (1 Corinthians 15:7) and became a leader of the Jerusalem church (Acts 15). He writes humbly as a servant, not as Jesus' brother.", "strong", ["mooJ", "mcknight"]]],
+    bg: [
+      ["James, the brother of Jesus", "Most scholars think this James is the half-brother of Jesus, who did not believe during Jesus' ministry (John 7:5) but saw the risen Lord (1 Corinthians 15:7) and became a leader of the Jerusalem church (Acts 15). He writes humbly as a servant, not as Jesus' brother.", "strong", ["mooJ", "mcknight"]],
+      ["The scattered twelve tribes", "James writes to \"the twelve tribes who are dispersed abroad\" (1:1). Jews had lived outside the land since the exile, and by now their communities reached from Babylon to Rome. Persecution in Jerusalem had scattered many Jewish believers too (Acts 8:1). This is often thought to be one of the earliest New Testament letters.", "good", ["ell_jas_1", "cam_jas_1"]],
+    ],
     refs: [["ROM.5", "Romans 5:3-5", "Tribulation brings perseverance"], ["PRO.2", "Proverbs 2:6", "The LORD gives wisdom"], ["MAT.7", "Matthew 7:24-27", "Hear and do"], ["ACT.15", "Acts 15:13-21", "James speaks"]],
   },
   2: {
@@ -36,7 +47,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
       ["2:26", "As the body without the spirit is dead, so also faith without works is dead", "A body without breath is dead, and faith without works is just as lifeless."],
     ],
     views: [["James and Paul on faith and works", "Paul says a person is justified by faith apart from works of the Law (Romans 3:28); James says a person is justified by works and not by faith alone (2:24). Most scholars see no contradiction: Paul fights the idea of earning God's favor through the Law, while James fights an empty faith that changes nothing. Some read James's \"justified\" as being shown to be right before people; others as God's final verdict on a faith that has proved real. Both apostles use Abraham, and both agree that true faith works through love.", ["mooJ", "mcknight", "davids"]]],
-    bg: [["Rich and poor in the meeting", "In Roman society the best seats always went to people of wealth and rank. James pictures a man with gold rings walking into the church's gathering and getting the good seat, while the poor man is told to stand. That, he says, is favoritism (2:1-4).", "good", ["mooJ", "davids"]]],
+    bg: [
+      ["Rich and poor in the meeting", "In Roman society the best seats always went to people of wealth and rank. James pictures a man with gold rings walking into the church's gathering and getting the good seat, while the poor man is told to stand. That, he says, is favoritism (2:1-4).", "good", ["mooJ", "davids"]],
+      ["Church in a synagogue", "The word James uses for the \"assembly\" in 2:2 is synagogue, and it's the only time the New Testament uses it for a gathering of Christians. It shows how close these believers still were to their Jewish roots. Many were poor day workers, and some rich landowners were treating them badly (2:6; 5:4).", "strong", ["ell_jas_2", "cam_jas_2"]],
+    ],
     w: [["συναγωγή", "synagōgē", "G4864", "assembly, gathering", "James calls the believers' gathering their \"assembly,\" literally \"synagogue\" (2:2), the only time the New Testament uses this word for a Christian meeting. It is a sign of how early and how Jewish his letter is.", ["bdag", "mcknight"]]],
     refs: [["LEV.19", "Leviticus 19:15-18", "No partiality; love your neighbor"], ["GEN.22", "Genesis 22", "Abraham offers Isaac"], ["JOS.2", "Joshua 2", "Rahab hides the spies"], ["GAL.5", "Galatians 5:6", "Faith working through love"]],
   },
@@ -51,7 +65,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
       ["3:17", "The wisdom from above is first pure, then peaceable, gentle", "True wisdom is shown less by cleverness than by character: pure, peaceful, gentle, open to reason, merciful and sincere."],
       ["3:18", "The seed whose fruit is righteousness is sown in peace", "Peacemakers are like farmers. They plant peace, and a harvest of righteousness grows from it."],
     ],
-    bg: [["Bits and rudders", "A small bit in a horse's mouth turns the whole horse, and a small rudder steers a great ship in strong winds. James uses everyday pictures to show how much power the small tongue has (3:3-5).", "good", ["mooJ", "blomberg"]]],
+    bg: [
+      ["Bits and rudders", "A small bit in a horse's mouth turns the whole horse, and a small rudder steers a great ship in strong winds. James uses everyday pictures to show how much power the small tongue has (3:3-5).", "good", ["mooJ", "blomberg"]],
+      ["Why people wanted to be teachers", "In Jewish life a teacher, or rabbi, was given great honor, sometimes more than a parent. Many wanted to be called one (Matthew 23:7). James, himself a leader in Jerusalem, says that teachers will be judged more strictly, so it's a job to take seriously (3:1).", "good", ["ell_jas_3", "cam_jas_3"]],
+    ],
     w: [["χαλινός", "chalinos", "G5469", "bit, bridle", "The metal piece in a horse's mouth. Someone who can bridle the tongue can bridle the whole body (3:2; 1:26).", ["bdag", "davids"]]],
     refs: [["PRO.18", "Proverbs 18:21", "Death and life are in the tongue"], ["PSA.141", "Psalm 141:3", "Set a guard over my mouth"], ["MAT.12", "Matthew 12:34-37", "Out of the heart the mouth speaks"]],
   },
@@ -66,7 +83,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
       ["4:14", "You are just a vapor that appears for a little while", "Like morning mist that disappears as the sun rises. Our lives are short, so we hold our plans loosely."],
       ["4:15", "If the Lord wills, we will live and also do this or that", "Planning is not wrong; leaving God out of our plans is. Saying \"if the Lord wills\" keeps us humble and trusting."],
     ],
-    bg: [["Traveling merchants", "Merchants traveled from city to city to trade and make a profit. James does not condemn business, but warns against planning as if life were ours to control: \"If the Lord wills, we will live and also do this or that\" (4:15).", "good", ["mooJ", "mcknight"]]],
+    bg: [
+      ["Traveling merchants", "Merchants traveled from city to city to trade and make a profit. James does not condemn business, but warns against planning as if life were ours to control: \"If the Lord wills, we will live and also do this or that\" (4:15).", "good", ["mooJ", "mcknight"]],
+      ["Friends with the world", "The prophets often pictured God's people as a bride and the worship of idols as being unfaithful to her husband (Hosea 1-3; Jeremiah 3). That's where the strong word \"adulteresses\" comes from in 4:4. James isn't writing about marriage there. He's calling people back to the God who loves them.", "strong", ["cam_jas_4"]],
+    ],
     w: [["δίψυχος", "dipsychos", "G1374", "double-minded", "Literally \"two-souled,\" a person divided between God and the world. James may have coined the word (1:8; 4:8).", ["bdag", "davids"]]],
     refs: [["PRO.3", "Proverbs 3:34", "He gives grace to the afflicted"], ["PRO.27", "Proverbs 27:1", "Do not boast about tomorrow"], ["1PE.5", "1 Peter 5:5-9", "Humble yourselves; resist the devil"]],
   },
@@ -81,7 +101,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
       ["5:16", "The effective prayer of a righteous man can accomplish much", "Confess to each other and pray for each other. Prayer is not a last resort; it accomplishes much."],
       ["5:17", "Elijah was a man with a nature like ours", "Elijah was an ordinary person with the same weaknesses we have, yet God answered his prayers (1 Kings 17-18)."],
     ],
-    bg: [["Early and late rains", "In Israel the early rains came in October and November to soften the soil for planting, and the late rains in March and April to fill out the grain. Farmers could not hurry them; they had to wait.", "strong", ["davids", "mooJ"]]],
+    bg: [
+      ["Early and late rains", "In Israel the early rains came in October and November to soften the soil for planting, and the late rains in March and April to fill out the grain. Farmers could not hurry them; they had to wait.", "strong", ["davids", "mooJ"]],
+      ["Wages, moths and oil", "Wealth was often kept as grain, fine clothes and coins, and moths and rust could ruin it (5:2-3). Day workers needed their pay every evening, and the Law said not to hold it overnight (Leviticus 19:13). Olive oil was used as an everyday medicine, and also as a sign of prayer and blessing (5:14; Luke 10:34).", "strong", ["cam_jas_5"]],
+    ],
     refs: [["JOB.42", "Job 42:10-17", "The Lord restores Job"], ["1KI.18", "1 Kings 18:41-45", "Elijah prays for rain"], ["MAT.5", "Matthew 5:37", "Let your yes be yes"], ["MRK.6", "Mark 6:13", "Anointing the sick with oil"]],
   },
 });

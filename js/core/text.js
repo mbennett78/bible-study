@@ -16,17 +16,31 @@ const CACHE_KEY = "bible-study:recent";
 const CACHE_MAX = 40;
 const CACHE_FRESH_MS = 14 * 24 * 60 * 60 * 1000;
 const CACHE_LIMIT_MS = 30 * 24 * 60 * 60 * 1000;
-const cacheAll = () => { try { return (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).filter((c) => c.at && Date.now() - c.at < CACHE_LIMIT_MS); } catch { return []; } };
+const cacheAll = () => {
+  try {
+    return (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).filter(
+      (c) => c.at && Date.now() - c.at < CACHE_LIMIT_MS,
+    );
+  } catch {
+    return [];
+  }
+};
 
 function cacheGet(id) {
   return cacheAll().find((c) => c.id === id) || null;
 }
+
 function cachePut(entry) {
   try {
     const list = cacheAll().filter((c) => c.id !== entry.id);
     list.unshift(entry);
-    localStorage.setItem(CACHE_KEY, JSON.stringify(withinNasbLimits(withinEsvLimits(list)).slice(0, CACHE_MAX)));
-  } catch { /* ignore */ }
+    localStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify(withinNasbLimits(withinEsvLimits(list)).slice(0, CACHE_MAX)),
+    );
+  } catch {
+    /* ignore */
+  }
 }
 
 // Crossway allows an app to keep no more than 500 verses, or half of any one book, of the ESV.
@@ -42,7 +56,8 @@ function withinEsvLimits(list) {
     const total = BOOK_BY_ID[book]?.chapters || 1;
     const allowed = total === 1 ? 1 : Math.floor(total / 2);
     if (kept >= ESV_KEEP || (perBook[book] || 0) >= allowed) return false;
-    kept += 1; perBook[book] = (perBook[book] || 0) + 1;
+    kept += 1;
+    perBook[book] = (perBook[book] || 0) + 1;
     return true;
   });
 }
@@ -64,12 +79,24 @@ function withinNasbLimits(list) {
 // API.Bible's fair-use reporting (FUMS): each time a chapter from API.Bible is shown, its
 // anonymous token is sent back, so the publishers can count readers. No personal details:
 // a random device id and a random id for this visit.
-const randomId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`).replace(/-/g, "");
+const randomId = () =>
+  (crypto.randomUUID
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
+  ).replace(/-/g, "");
 let fumsVisit = "";
 export function reportFums(token) {
   if (!token || !navigator.onLine) return;
   let device = "";
-  try { device = localStorage.getItem("bible-study:fums") || ""; if (!device) { device = randomId(); localStorage.setItem("bible-study:fums", device); } } catch { device = "anon"; }
+  try {
+    device = localStorage.getItem("bible-study:fums") || "";
+    if (!device) {
+      device = randomId();
+      localStorage.setItem("bible-study:fums", device);
+    }
+  } catch {
+    device = "anon";
+  }
   fumsVisit ||= randomId();
   const img = new Image();
   img.referrerPolicy = "no-referrer";
@@ -77,13 +104,19 @@ export function reportFums(token) {
 }
 
 export class TextError extends Error {
-  constructor(message, kind) { super(message); this.kind = kind; }
+  constructor(message, kind) {
+    super(message);
+    this.kind = kind;
+  }
 }
 
 // Stands in for a key on a family member's device: "ask through the family's Supabase".
 export const FAMILY = "family";
 let familyFetch = null; // (source, path) => { status, data }; set by the app when sign-in is on
-export function setFamilyFetch(fn) { familyFetch = fn; }
+export function setFamilyFetch(fn) {
+  familyFetch = fn;
+}
+
 // The same shape as fetch's answer, so both ways are read alike. Throws when it can't connect.
 async function viaFamily(source, path) {
   const r = familyFetch ? await familyFetch(source, path) : { status: 0 };
@@ -97,12 +130,22 @@ async function apiBible(path) {
   let lastErr;
   for (const host of key === FAMILY ? [""] : API_BIBLE_HOSTS) {
     try {
-      const res = key === FAMILY ? await viaFamily("bible", path) : await fetch(host + path, { headers: { "api-key": key } });
+      const res =
+        key === FAMILY
+          ? await viaFamily("bible", path)
+          : await fetch(host + path, { headers: { "api-key": key } });
       if (res.status === 401 || res.status === 403) {
-        throw new TextError("API.Bible didn't accept the key, or this version isn't enabled on your plan.", "auth");
+        throw new TextError(
+          "API.Bible didn't accept the key, or this version isn't enabled on your plan.",
+          "auth",
+        );
       }
       // The plan's monthly reads are used up: say so plainly (saved chapters still open).
-      if (res.status === 429) throw new TextError("This month's Bible reads are used up on the family's API.Bible plan. Chapters already saved on this device still open, and everything opens again when the plan resets.", "limit");
+      if (res.status === 429)
+        throw new TextError(
+          "This month's Bible reads are used up on the family's API.Bible plan. Chapters already saved on this device still open, and everything opens again when the plan resets.",
+          "limit",
+        );
       if (!res.ok) throw new TextError(`API.Bible returned ${res.status}.`, "http");
       return await res.json();
     } catch (e) {
@@ -110,21 +153,33 @@ async function apiBible(path) {
       if (e instanceof TextError && (e.kind === "auth" || e.kind === "limit")) throw e;
     }
   }
-  throw lastErr instanceof TextError ? lastErr : new TextError("Couldn't reach API.Bible. Check your connection.", "network");
+  throw lastErr instanceof TextError
+    ? lastErr
+    : new TextError("Couldn't reach API.Bible. Check your connection.", "network");
 }
 
 // Does this version actually open on the key's plan? true, false, or null when offline.
 // One short verse (John 3:16) is the test, so it costs a single read.
 export async function versionLoads(bibleId) {
-  try { const j = await apiBible(`/bibles/${bibleId}/verses/JHN.3.16?content-type=text&include-notes=false&include-titles=false`); return Boolean(j?.data?.content); }
-  catch (e) { return e instanceof TextError && (e.kind === "auth" || e.kind === "http") ? false : null; }
+  try {
+    const j = await apiBible(
+      `/bibles/${bibleId}/verses/JHN.3.16?content-type=text&include-notes=false&include-titles=false`,
+    );
+    return Boolean(j?.data?.content);
+  } catch (e) {
+    return e instanceof TextError && (e.kind === "auth" || e.kind === "http") ? false : null;
+  }
 }
 
 // Lists English Bibles on the key's plan so the person can pick an NASB edition.
 export async function listEnglishBibles() {
   const json = await apiBible("/bibles?language=eng");
   return json.data
-    .map((b) => ({ id: b.id, abbr: String(b.abbreviationLocal || b.abbreviation || "").replace(/^eng(?=[A-Z])/, ""), name: b.nameLocal || b.name }))
+    .map((b) => ({
+      id: b.id,
+      abbr: String(b.abbreviationLocal || b.abbreviation || "").replace(/^eng(?=[A-Z])/, ""),
+      name: b.nameLocal || b.name,
+    }))
     .sort((a, b) => a.abbr.localeCompare(b.abbr));
 }
 
@@ -137,11 +192,17 @@ export function versionName(b) {
   }
   return b.abbr;
 }
+
 const isNasb = (b) => /NASB/i.test(b.abbr) || /New American Standard/i.test(b.name);
 // The NASB to start with: the 2020 edition when the plan has it, otherwise any NASB.
 export function pickNasb(bibles) {
   const all = bibles.filter(isNasb);
-  return all.find((b) => /2020/.test(`${b.abbr} ${b.name}`)) || all.find((b) => !/1977|1995/.test(`${b.abbr} ${b.name}`)) || all[0] || null;
+  return (
+    all.find((b) => /2020/.test(`${b.abbr} ${b.name}`)) ||
+    all.find((b) => !/1977|1995/.test(`${b.abbr} ${b.name}`)) ||
+    all[0] ||
+    null
+  );
 }
 
 async function nasbBibleId() {
@@ -149,7 +210,11 @@ async function nasbBibleId() {
   if (!bibleId) {
     const bibles = await listEnglishBibles();
     const nasb = pickNasb(bibles);
-    if (!nasb) throw new TextError("No NASB edition is enabled on your API.Bible plan. Pick a version in Settings.", "noversion");
+    if (!nasb)
+      throw new TextError(
+        "No NASB edition is enabled on your API.Bible plan. Pick a version in Settings.",
+        "noversion",
+      );
     bibleId = nasb.id;
     store.set("nasbBibleId", nasb.id);
     store.set("nasbLabel", versionName(nasb));
@@ -161,21 +226,31 @@ async function nasbBibleId() {
 // person's own NASB on API.Bible. Each search uses one request from their allowance.
 export async function searchBible(query, limit = 20) {
   const bibleId = await nasbBibleId();
-  const json = await apiBible(`/bibles/${bibleId}/search?query=${encodeURIComponent(query)}&limit=${limit}&sort=canonical`);
+  const json = await apiBible(
+    `/bibles/${bibleId}/search?query=${encodeURIComponent(query)}&limit=${limit}&sort=canonical`,
+  );
   const d = json.data || {};
   return {
     total: d.total ?? (d.verses || []).length,
-    verses: (d.verses || []).map((v) => ({ id: v.id, ref: v.reference, text: (v.text || "").replace(/\s+/g, " ").trim(), chapter: (v.chapterId || "").split(".") })),
+    verses: (d.verses || []).map((v) => ({
+      id: v.id,
+      ref: v.reference,
+      text: (v.text || "").replace(/\s+/g, " ").trim(),
+      chapter: (v.chapterId || "").split("."),
+    })),
   };
 }
 
-const CHAPTER_QUERY = "content-type=html&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false";
+const CHAPTER_QUERY =
+  "content-type=html&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false";
 
 async function nasbChapter(book, ch) {
   const json = await apiBible(`/bibles/${await nasbBibleId()}/chapters/${book}.${ch}?${CHAPTER_QUERY}`);
   return {
-    html: json.data.content, fums: json.meta?.fumsToken || json.meta?.fumsId || "",
-    copyright: json.data.copyright || "Scripture taken from the NASB®, © The Lockman Foundation. Used by permission.",
+    html: json.data.content,
+    fums: json.meta?.fumsToken || json.meta?.fumsId || "",
+    copyright:
+      json.data.copyright || "Scripture taken from the NASB®, © The Lockman Foundation. Used by permission.",
     label: store.get("nasbLabel") || "NASB",
   };
 }
@@ -184,7 +259,12 @@ async function nasbChapter(book, ch) {
 async function otherChapter(bibleId, book, ch) {
   const json = await apiBible(`/bibles/${bibleId}/chapters/${book}.${ch}?${CHAPTER_QUERY}`);
   const label = ((store.get("extraBibles") || []).find((b) => b.id === bibleId) || {}).label || "";
-  return { html: json.data.content, fums: json.meta?.fumsToken || json.meta?.fumsId || "", copyright: json.data.copyright || "", label };
+  return {
+    html: json.data.content,
+    fums: json.meta?.fumsToken || json.meta?.fumsId || "",
+    copyright: json.data.copyright || "",
+    label,
+  };
 }
 
 // How the ESV API is asked for a chapter. A one-chapter book is asked for with its full verse
@@ -209,16 +289,23 @@ async function esvChapter(book, ch) {
   });
   let res;
   try {
-    res = key === FAMILY ? await viaFamily("esv", String(q)) : await fetch(`https://api.esv.org/v3/passage/html/?${q}`, { headers: { Authorization: `Token ${key}` } });
+    res =
+      key === FAMILY
+        ? await viaFamily("esv", String(q))
+        : await fetch(`https://api.esv.org/v3/passage/html/?${q}`, {
+            headers: { Authorization: `Token ${key}` },
+          });
   } catch {
     throw new TextError("Couldn't reach the ESV API. Check your connection.", "network");
   }
-  if (res.status === 401 || res.status === 403) throw new TextError("The ESV API didn't accept the key.", "auth");
+  if (res.status === 401 || res.status === 403)
+    throw new TextError("The ESV API didn't accept the key.", "auth");
   if (!res.ok) throw new TextError(`The ESV API returned ${res.status}.`, "http");
   const json = await res.json();
   return {
     html: (json.passages || []).join(""),
-    copyright: "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.",
+    copyright:
+      "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.",
     label: "ESV",
   };
 }
@@ -230,9 +317,12 @@ export async function getChapter(version, book, ch) {
   const fresh = cacheGet(id);
   if (fresh && fresh.at && Date.now() - fresh.at < CACHE_FRESH_MS) return fresh;
   try {
-    const result = version === "ESV" ? await esvChapter(book, ch)
-      : version.startsWith("B:") ? await otherChapter(version.slice(2), book, ch)
-      : await nasbChapter(book, ch);
+    const result =
+      version === "ESV"
+        ? await esvChapter(book, ch)
+        : version.startsWith("B:")
+          ? await otherChapter(version.slice(2), book, ch)
+          : await nasbChapter(book, ch);
     cachePut({ id, at: Date.now(), ...result });
     return result;
   } catch (e) {
@@ -250,14 +340,26 @@ export async function saveAhead(version, list) {
     const id = `${version === "NASB" ? `NASB-${store.get("nasbBibleId") || "auto"}` : version}:${book}.${chapter}`;
     const have = cacheGet(id);
     if (have && Date.now() - have.at < CACHE_FRESH_MS) continue;
-    try { await getChapter(version, book, chapter); } catch { return; }
+    try {
+      await getChapter(version, book, chapter);
+    } catch {
+      return;
+    }
   }
 }
 
 export function bibleGatewayUrl(version, book, ch) {
-  const extra = version.startsWith("B:") && (store.get("extraBibles") || []).find((b) => `B:${b.id}` === version);
+  const extra =
+    version.startsWith("B:") && (store.get("extraBibles") || []).find((b) => `B:${b.id}` === version);
   // Bible Gateway calls the 2020 edition plain "NASB".
-  const v = version === "ESV" ? "ESV" : extra ? extra.label.replace(/[^A-Za-z0-9]/g, "").replace(/^NASB2020$/, "NASB") : /95/.test(store.get("nasbLabel")) ? "NASB1995" : "NASB";
+  const v =
+    version === "ESV"
+      ? "ESV"
+      : extra
+        ? extra.label.replace(/[^A-Za-z0-9]/g, "").replace(/^NASB2020$/, "NASB")
+        : /95/.test(store.get("nasbLabel"))
+          ? "NASB1995"
+          : "NASB";
   return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(`${BOOK_BY_ID[book].name} ${ch}`)}&version=${v}`;
 }
 
@@ -268,7 +370,9 @@ export async function esvAudioUrl(book, ch) {
   const key = store.get("esvKey");
   if (!key || key === FAMILY) return null; // family members hear the device's own voice
   const q = new URLSearchParams({ q: esvQuery(book, ch) });
-  const res = await fetch(`https://api.esv.org/v3/passage/audio/?${q}`, { headers: { Authorization: `Token ${key}` } });
+  const res = await fetch(`https://api.esv.org/v3/passage/audio/?${q}`, {
+    headers: { Authorization: `Token ${key}` },
+  });
   if (!res.ok) return null;
   const type = res.headers.get("content-type") || "";
   if (!/audio|mpeg|octet-stream/.test(type)) return null;

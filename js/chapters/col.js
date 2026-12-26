@@ -12,6 +12,8 @@ const sources = {
   bruceC: "F. F. Bruce, The Epistles to the Colossians, to Philemon, and to the Ephesians, New International Commentary on the New Testament (Eerdmans, 1984).",
   pao: "David W. Pao, Colossians and Philemon, Zondervan Exegetical Commentary on the New Testament (Zondervan, 2012).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  ell_col_1: { text: "Ellicott's Commentary on Colossians 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/colossians/1.htm" },
+  cam_col_3: { text: "Cambridge Bible for Schools and Colleges on Colossians 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/colossians/3.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
@@ -26,7 +28,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["1:20", "Having made peace through the blood of His cross", "The cross does more than forgive individuals. Through it God is bringing peace to everything that sin has broken."],
       ["1:27", "Christ in you, the hope of glory", "A \"mystery\" in Paul means a secret God has now revealed: Christ lives in His people, even Gentiles, and that is their hope."],
     ],
-    bg: [["Colossae", "Colossae was a small town in the Lycus Valley in what is now Turkey, near Laodicea and Hierapolis. Paul had never visited; Epaphras, a local man, started the church. A mixed teaching was pressuring them with special rules, angels and secret knowledge.", "strong", ["mooC", "bruceC"]]],
+    bg: [
+      ["Colossae", "Colossae was a small town in the Lycus Valley in what is now Turkey, near Laodicea and Hierapolis. Paul had never visited; Epaphras, a local man, started the church. A mixed teaching was pressuring them with special rules, angels and secret knowledge.", "strong", ["mooC", "bruceC"]],
+      ["A town that was fading", "Colossae had been important centuries earlier, but by Paul's day its neighbors Laodicea and Hierapolis had passed it by. An earthquake struck the region about AD 60. Today it is a bare mound that has hardly been dug. The church there was small, yet Paul wrote it one of the greatest descriptions of Christ in the Bible (1:15-20).", "strong", ["ell_col_1", "web_laodicea"]],
+    ],
     w: [["firstborn", "prōtotokos", "G4416", "firstborn, first in rank", "In the Bible, the firstborn held the highest place of honor and inheritance (Psalm 89:27). Paul means Christ is supreme over creation, since all things were made by Him.", ["bdag", "mooC"]]],
     refs: [["JHN.1", "John 1:1-3", "All things made through Him"], ["HEB.1", "Hebrews 1:1-3", "The radiance of His glory"], ["PSA.89", "Psalm 89:27", "I will make him My firstborn"]],
   },
@@ -56,7 +61,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["3:16", "Let the word of Christ richly dwell within you", "Scripture is meant to live in us richly, overflowing in teaching, encouragement and singing \"psalms and hymns and spiritual songs.\""],
       ["3:23", "Whatever you do, do your work heartily, as for the Lord", "Even the most ordinary job becomes service to Christ when it is done wholeheartedly for Him."],
     ],
-    bg: [["Who were the Scythians?", "The Scythians were horse-riding people from the wide grasslands north of the Black Sea. Greek writers told of how fierce they were, and people looked down on them. Paul puts even them on the list of people who are one in Christ (3:11). Nobody is too different to belong.", "strong", ["dict_scythian", "com_colossians_3_11"]]],
+    bg: [
+      ["Who were the Scythians?", "The Scythians were horse-riding people from the wide grasslands north of the Black Sea. Greek writers told of how fierce they were, and people looked down on them. Paul puts even them on the list of people who are one in Christ (3:11). Nobody is too different to belong.", "strong", ["dict_scythian", "com_colossians_3_11"]],
+      ["At home in Colossae", "Paul's advice to families is short and goes both ways. In Greek and Roman homes, the father had nearly complete power over wife, children and slaves. Paul tells husbands to love, fathers not to discourage their children, and masters to be fair (3:19-21; 4:1). Philemon, a slave owner, belonged to this same church.", "good", ["cam_col_3"]],
+    ],
     refs: [["EPH.4", "Ephesians 4:22-32", "Put off, put on"], ["EPH.5", "Ephesians 5:19-33", "Songs and families"], ["MAT.6", "Matthew 6:19-21", "Treasures in heaven"]],
   },
   4: {

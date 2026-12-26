@@ -4,12 +4,18 @@ import { CHECKS } from "./checks.js";
 
 const shuffle = (arr) => {
   const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
   return a;
 };
 
 // Every question there is: a chapter with its own set (js/checks) uses that set alone.
-const allQuestions = () => [...TRIVIA.filter((q) => !(q.refs.length === 1 && CHECKS[q.refs[0]])), ...Object.values(CHECKS).flat()];
+const allQuestions = () => [
+  ...TRIVIA.filter((q) => !(q.refs.length === 1 && CHECKS[q.refs[0]])),
+  ...Object.values(CHECKS).flat(),
+];
 
 // How many questions a round takes from the chapter: all of them up to four, otherwise shared
 // out so the last round isn't left with just one.
@@ -27,18 +33,27 @@ export function planRound({ current, isRead, asked = [], mode = "new" }) {
   const key = `${current.book}.${current.chapter}`;
   const had = new Set(asked);
   const known = (r) => r === key || isRead(r);
-  const earlier = (r) => { const [b, c] = r.split("."); return r === key || (b === current.book && Number(c) < current.chapter); };
+  const earlier = (r) => {
+    const [b, c] = r.split(".");
+    return r === key || (b === current.book && Number(c) < current.chapter);
+  };
   const all = allQuestions();
   const here = all.filter((q) => q.refs.includes(key) && q.refs.every(known));
   const fresh = shuffle(here.filter((q) => !had.has(q.id)));
-  const elsewhere = (ok) => shuffle(all.filter((q) => !q.refs.includes(key) && !had.has(q.id) && q.refs.every(ok)));
+  const elsewhere = (ok) =>
+    shuffle(all.filter((q) => !q.refs.includes(key) && !had.has(q.id) && q.refs.every(ok)));
   const read = elsewhere(known);
   const others = read.length ? read : elsewhere(earlier);
   let picks;
   if (mode === "others") picks = others.slice(0, 5);
   else if (mode === "again") {
-    const when = (q) => { const i = asked.indexOf(q.id); return i < 0 ? Infinity : i; };
-    picks = shuffle(here).sort((a, b) => when(b) - when(a) || 0).slice(0, 5);
+    const when = (q) => {
+      const i = asked.indexOf(q.id);
+      return i < 0 ? Infinity : i;
+    };
+    picks = shuffle(here)
+      .sort((a, b) => when(b) - when(a) || 0)
+      .slice(0, 5);
   } else {
     picks = fresh.slice(0, share(fresh.length));
     if (picks.length) picks.push(...read.slice(0, 1));

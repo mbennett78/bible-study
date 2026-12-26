@@ -1,0 +1,435 @@
+// The Reference & Resources panel.
+import { eraFor } from "../content/history.js";
+import { ABOUT, EVIDENCE, sampleChapters, sourceText, sourceUrl } from "../content/notes.js";
+import { BOOKS, BOOK_BY_ID } from "../core/books.js";
+import { $, esc } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { buddyNerd } from "./buddy-visits.js";
+import { keepingVerse, nameTab, pullTab, pullTabs, setMargin } from "./drawers.js";
+import { wireWordSearch, wordSearchHtml } from "./find-verse.js";
+import { JOURNAL_BOXES, NOTE_KINDS, renderJournal } from "./journal.js";
+import { keyRef } from "./my-reading.js";
+import { setBarsAway, setLastY } from "./navigation.js";
+import { openPassageTab } from "./open-passages.js";
+import { goToVerse } from "./passage-picker.js";
+import { printNotes } from "./printing.js";
+import { notesFor, refName } from "./reader.js";
+import { fillStrongs } from "./strongs.js";
+import { SHEETS, shortParas, sourcesFold, studyPart, studySheet, wireStudyPart } from "./study-sheet.js";
+
+/* ---------- Study notes: map, history, science, words, views, sources ---------- */
+export let notesTab = ""; // which part of Reference & Resources is open; "" is its list
+// Every name is shown twice when it changed: brown for its name in Bible times, blue for
+// today's. A key under the map says which is which.
+export const shortNow = (t) =>
+  String(t || "")
+    .split(/[:(]/)[0]
+    .trim();
+
+/* ---------- Open the same chapter in Olive Tree or Logos ---------- */
+function openInHtml(book, chapter) {
+  const i = BOOKS.findIndex((b) => b.id === book) + 1;
+  const logosName = book === "SNG" ? "Song" : BOOK_BY_ID[book].name.replace(/\s+/g, "");
+  return `<div class="open-in"><span class="muted small-print">Open this chapter in</span>
+    <a class="small btn-link" id="openOlive" href="olivetree://bible/${i}.${chapter}.1">Olive Tree</a>
+    <a class="small btn-link" href="https://ref.ly/${encodeURIComponent(logosName)}${chapter}.1" target="_blank" rel="noopener">Logos</a>
+    <p class="muted small-print open-note" id="openNote" hidden></p></div>`;
+}
+
+function wireOpenIn(el) {
+  el.querySelector("#openOlive")?.addEventListener("click", () => {
+    const t = setTimeout(() => {
+      const n = el.querySelector("#openNote");
+      if (n && document.visibilityState === "visible") {
+        n.hidden = false;
+        n.innerHTML = `Olive Tree didn't open. If it isn't on this device, get it free from the <a href="https://apps.apple.com/app/id332615624" target="_blank" rel="noopener">App Store</a>. Your purchased books stay in Olive Tree.`;
+      }
+    }, 1800);
+    document.addEventListener("visibilitychange", () => clearTimeout(t), { once: true });
+  });
+}
+
+// The Reference section: a list of buttons, and the one tapped opens in its place, with
+// "‹ All resources" to go back. "My notes" brings this chapter's journal in here too.
+const REF_TILES = {
+  verses: ["📖", "Verse by verse"],
+  strongs: ["א", "Strong's concordance"],
+  stage: ["📜", "Setting the stage"],
+  history: ["🏛️", "Background and history"],
+  geography: ["⛰️", "Geography"],
+  words: ["✍️", "Key words"],
+  views: ["🎓", "Scholars and views"],
+  xref: ["🔗", "Cross-references"],
+  where: ["🗺️", "Maps: When and where"],
+  search: ["🔍", "Find a verse"],
+  sources: ["📚", "Sources"],
+  mine: ["📝", "My notes"],
+};
+// Reference & Resources is a pull-out panel, never under the Bible text. Beside the text (wide
+// screens) a tab on its edge pushes it away, giving the text the room, and pulls it back out. It
+// stays how it was left.
+let refTab;
+// Small screens (phones, upright iPads): there's no room beside the text, so a tab on the right
+// edge slides the panel over the page and back, without leaving the verse.
+const refDrawer = Object.assign(document.createElement("aside"), {
+  id: "refDrawer",
+  className: "ref-drawer",
+  hidden: true,
+});
+let refEdge;
+const refScrim = Object.assign(document.createElement("div"), {
+  className: "margin-scrim ref-scrim",
+  hidden: true,
+});
+let drawerFrom = 0,
+  refAt = ""; // the chapter it was put away on
+export function setRefDrawer(out) {
+  if (out !== refDrawer.hidden) return;
+  if (out) {
+    if (checkRefSide()) {
+      foldRef(false);
+      return;
+    }
+    if (!$("#margin").hidden) {
+      keepingVerse(() => setMargin(false));
+      // iPad sideways: putting the book list away makes room for it beside the text.
+      if (checkRefSide()) {
+        foldRef(false);
+        return;
+      }
+    }
+    setBarsAway(false);
+    drawerFrom = window.scrollY;
+  }
+  // Back on the same chapter it opens where they were in it; on another chapter, at its list.
+  const { book, chapter } = store.get("last"),
+    here = `${book}.${chapter}`;
+  if (!out) refAt = here;
+  else if (refAt !== here && notesTab) {
+    notesTab = "";
+    renderNotes(book, chapter);
+  }
+  refDrawer.hidden = refScrim.hidden = !out;
+  document.body.classList.toggle("ref-drawer-out", out);
+  nameTab(refEdge, out, "Reference & Resources");
+  if (!out && !$("#view-read").hidden) {
+    window.scrollTo(0, drawerFrom);
+    setLastY(window.scrollY);
+  }
+}
+
+// Is there room beside the text? (The page's own width decides, as in styles.css.)
+export function checkRefSide() {
+  if ($("#view-read").hidden) return false;
+  const side = getComputedStyle($("#view-read")).display === "grid";
+  document.body.classList.toggle("ref-side", side);
+  if (side) setRefDrawer(false);
+  const notes = $("#studyNotes");
+  if (side !== (notes.parentElement !== refDrawer)) {
+    if (side) refTab.after(notes);
+    else refDrawer.append(notes);
+  }
+  return side;
+}
+
+function syncRefFold() {
+  const folded = Boolean(store.get("refFolded"));
+  document.body.classList.toggle("ref-folded", folded);
+  nameTab(refTab, !folded, "Reference & Resources");
+}
+
+function foldRef(folded) {
+  if (Boolean(store.get("refFolded")) === folded) return;
+  keepingVerse(() => {
+    store.set("refFolded", folded);
+    syncRefFold();
+  });
+}
+
+// Bring it out, wherever it lives on this screen (a link or a button somewhere else leads into it).
+export function showRef() {
+  if (checkRefSide()) foldRef(false);
+  else setRefDrawer(true);
+}
+
+function journalHome() {
+  // Put the chapter journal back in its own box before the Reference section is redrawn.
+  const ji = $("#journalInner"),
+    jb = $("#journalBox");
+  if (ji && jb && !jb.contains(ji)) jb.append(ji);
+  if (jb) jb.hidden = false;
+}
+
+function myNotesCount(book, chapter) {
+  const key = `${book}.${chapter}`;
+  const old = store.journalEntry(book, chapter);
+  return (
+    store.allEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length +
+    (old && JOURNAL_BOXES.some((b) => (old[b.field] || "").trim()) ? 1 : 0)
+  );
+}
+
+// The list: the story behind the chapter first, in three wide buttons, then everything else.
+const REF_MAIN = ["history", "where", "stage"];
+const REF_GROUPS = [
+  [
+    "Study the verses",
+    "What the words mean",
+    ["verses", "views", "xref", "words", "strongs", "geography"],
+    4,
+  ],
+  ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2],
+];
+// Each part's color, from the look's four study colors: the same on its button and on its page.
+const REF_TONE = {
+  history: 1,
+  where: 2,
+  stage: 3,
+  ...Object.fromEntries(REF_GROUPS.flatMap(([, , ids, tone]) => ids.map((id) => [id, tone]))),
+};
+
+function refListHtml(has, subs) {
+  const tile = (id, main) =>
+    `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
+  return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
+${REF_GROUPS.map(
+  ([name, about, ids, tone], i) =>
+    `<section class="ref-box" data-tone="${tone}" aria-label="${name}"><h3 class="ref-group">${name} <small>${about}</small></h3><div class="ref-more">${ids
+      .filter(has)
+      .map((id) => tile(id))
+      .join(
+        "",
+      )}${i ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`,
+).join("")}</nav>`;
+}
+
+// Always at the top of the panel, however far down someone reads: the way back to the list, and Close.
+function refHead(book, chapter) {
+  return `<div class="ref-head">${notesTab ? `<button type="button" class="ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
+}
+
+function wireRef(el, book, chapter) {
+  syncRefFold();
+  el.querySelector("[data-print-notes]")?.addEventListener("click", () => printNotes(book, chapter));
+  el.querySelectorAll("[data-tab]").forEach((b) =>
+    b.addEventListener("click", () => {
+      notesTab = b.dataset.tab;
+      if (["strongs", "words", "views", "sources", "history", "where"].includes(notesTab)) buddyNerd();
+      const from = !b.dataset.tab && el.dataset.at;
+      renderNotes(book, chapter);
+      (refDrawer.contains(el) ? refDrawer : el).scrollTop = 0;
+      // Keyboards and screen readers carry on from here: the way back, or the button they came from.
+      el.querySelector(from ? `.ref-tile[data-tab="${from}"]` : ".ref-all")?.focus({ preventScroll: true });
+    }),
+  );
+  el.querySelector("#refClose").addEventListener("click", () => {
+    if (refDrawer.contains(el)) setRefDrawer(false);
+    else foldRef(true);
+  });
+  if (SHEETS[notesTab])
+    wireStudyPart(
+      notesTab,
+      el,
+      book,
+      chapter,
+      () => studySheet.close(),
+      () => setRefDrawer(false),
+    );
+  el.querySelectorAll("[data-go]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const r = keyRef(b.dataset.go);
+      openPassageTab(r.book, r.chapter, r.verse || 0);
+    }),
+  );
+  wireWordSearch(el);
+  wireOpenIn(el);
+  fillStrongs(el, book, chapter);
+  const slot = el.querySelector("#refJournalSlot");
+  if (slot) {
+    const ji = $("#journalInner"),
+      jb = $("#journalBox");
+    if (ji) {
+      slot.append(ji);
+      if (jb) jb.hidden = true;
+      renderJournal();
+    }
+  }
+}
+
+function mineHtml(book, chapter) {
+  return `<p class="muted small-print">Your study notes on ${esc(refName({ book, chapter }))}. All your notes are in Notes, in the menu.</p><div id="refJournalSlot" class="ref-journal"></div>`;
+}
+
+export function renderNotes(book, chapter) {
+  const el = $("#studyNotes");
+  journalHome();
+  const n = notesFor(book, chapter);
+  const mineN = myNotesCount(book, chapter);
+  el.className = "notes-card ref-section";
+  const sec = (id) => n?.sections.find((x) => x.id === id);
+  const secFor = (id) => (id === "words" ? n?.sections.find((x) => x.lang) : sec(id));
+  const has = (id) =>
+    SHEETS[id] || ["strongs", "search", "mine"].includes(id) || Boolean(id === "sources" ? n : secFor(id));
+  if (notesTab && !has(notesTab)) notesTab = "";
+  el.dataset.at = notesTab;
+  if (!notesTab) {
+    const era = eraFor(book, chapter),
+      past = sec("history")?.items || [];
+    const subs = {
+      history: past.length
+        ? `${past[0].head}${past.length > 1 ? `, and ${past.length - 1} more` : ""}`
+        : "What was going on at the time",
+      where: [era.title, era.dates].filter(Boolean).join(" · "),
+      stage: "Who wrote it, when and for whom",
+      mine: mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
+    };
+    el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${
+      n
+        ? ""
+        : `
+      <p class="muted small-print" style="margin-top:14px">Full study notes (verse by verse, background, maps, key words, scholars' views and sources) are written for these chapters so far, with more on the way:</p>
+      <div class="row">${sampleChapters()
+        .map((k) => {
+          const r = keyRef(k);
+          return `<button class="small" data-go="${k}">${esc(r.name)}</button>`;
+        })
+        .join("")}</div>`
+    }
+      ${openInHtml(book, chapter)}`;
+    wireRef(el, book, chapter);
+    return;
+  }
+  const panel = (about, body) => `${refHead(book, chapter)}
+    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>
+    <button type="button" class="ref-back" data-tab="">‹ Back to all resources</button>`;
+  // These are the same for every chapter, with or without full study notes.
+  const plain = SHEETS[notesTab]
+    ? () => studyPart(notesTab, book, chapter)
+    : {
+        strongs: () =>
+          `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`,
+        mine: () => mineHtml(book, chapter),
+        search: wordSearchHtml,
+      }[notesTab];
+  if (plain) {
+    el.innerHTML = panel(SHEETS[notesTab]?.[2] || ABOUT[notesTab], plain());
+    wireRef(el, book, chapter);
+    return;
+  }
+  const srcKeys = Object.keys(n.sources);
+  const cite = (ids) =>
+    ids?.length
+      ? ` <button class="cite" data-cite="${ids[0]}">[${ids.map((k) => srcKeys.indexOf(k) + 1).join(", ")}]</button>`
+      : "";
+  // "Read more" links straight to each source (its own page, or a library search).
+  const readMore = (ids) =>
+    ids?.length
+      ? sourcesFold(
+          ids.map((k) => {
+            const t = sourceText(n.sources[k]);
+            const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, "");
+            return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`;
+          }),
+        )
+      : "";
+  const paras = (t) => shortParas(t).map((x) => `<p>${esc(x)}</p>`);
+  const ev = (k) =>
+    k ? `<span class="ev ev-${k}" title="${esc(EVIDENCE[k].tip)}">${esc(EVIDENCE[k].label)}</span>` : "";
+  let body = "";
+  if (notesTab === "sources") {
+    body = `<ol class="sources">${srcKeys.map((k) => `<li id="src-${k}">${esc(sourceText(n.sources[k]))} <a class="src-link" href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">Look it up ↗</a></li>`).join("")}</ol>
+      <div class="ev-key">${Object.keys(EVIDENCE)
+        .map((k) => `<p>${ev(k)} ${esc(EVIDENCE[k].tip)}</p>`)
+        .join("")}</div>`;
+  } else {
+    const s2 = secFor(notesTab);
+    const itemHtml = (it) =>
+      it.ref
+        ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${
+            it.html
+              ? `<div class="full-note">${it.html}</div>`
+              : `${paras(it.text)
+                  .join("")
+                  .replace(/<\/p>$/, "")}${cite(it.src)}</p>`
+          }</div>`
+        : it.word
+          ? `<div class="note-item word-item"><div class="word-line"><span class="orig" lang="${s2.lang === "Hebrew" ? "he" : "el"}" dir="${s2.lang === "Hebrew" ? "rtl" : "ltr"}">${esc(it.word)}</span><span class="say">${esc(it.say)}</span><span class="means">“${esc(it.means)}”</span>${ev(it.ev)}</div>
+        ${it.strongs ? `<p class="strongs"><span class="strongs-num">Strong's ${esc(it.strongs)}</span>${it.count ? ` Used ${esc(it.count)} in the ${s2.lang === "Hebrew" ? "Hebrew Old Testament" : "Greek New Testament"}.` : ""}</p>` : ""}
+        ${paras(it.text)
+          .join("")
+          .replace(/<\/p>$/, "")}${cite(it.src)}</p></div>`
+          : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
+    // Different Christian views come first. Other religious perspectives (other: true) sit in their own part below.
+    const list = (items) => items.map(itemHtml).join(""),
+      other = s2.items.filter((it) => it.other);
+    body =
+      s2.id !== "views"
+        ? list(s2.items)
+        : `${other.length < s2.items.length ? `<h4 class="views-part">Different Christian views</h4>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h4 class="views-part">Other religious perspectives</h4>${list(other)}` : ""}`;
+    if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
+    if (s2.lang)
+      body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
+  }
+  el.innerHTML = panel(
+    notesTab === "verses" && sec("verses").foot
+      ? "A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches."
+      : ABOUT[notesTab],
+    body,
+  );
+  el.querySelectorAll("[data-verse]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const v = parseInt(String(b.dataset.verse).split(":")[1], 10);
+      if (v) goToVerse(v);
+    }),
+  );
+  wireRef(el, book, chapter);
+  el.querySelectorAll("[data-cite]").forEach((b) =>
+    b.addEventListener("click", () => {
+      notesTab = "sources";
+      renderNotes(book, chapter);
+      $(`#src-${b.dataset.cite}`)?.classList.add("hi");
+    }),
+  );
+}
+
+export const setNotesTab = (value) => {
+  notesTab = value;
+};
+
+// Sets up this part of the page when the app opens. app.js calls these in order.
+export function initResources() {
+  refTab = pullTab(
+    "refTab",
+    "Reference &amp; Resources",
+    () => !store.get("refFolded"),
+    (out) => foldRef(!out),
+  );
+  $("#studyNotes").before(refTab);
+  refDrawer.setAttribute("aria-label", "Reference and Resources");
+  refEdge = pullTab(
+    "refEdge",
+    "",
+    () => !refDrawer.hidden,
+    (out) => setRefDrawer(out),
+  );
+  refScrim.addEventListener("click", () => setRefDrawer(false));
+  document.body.append(refScrim, refDrawer);
+  pullTabs.prepend(refEdge);
+  refDrawer.append($("#studyNotes"));
+  nameTab(refEdge, false, "Reference & Resources");
+  // Going to a verse or a passage from the panel: put it away first, so the text can be seen.
+  refDrawer.addEventListener(
+    "click",
+    (e) => {
+      if (e.target.closest("[data-verse], [data-go], [data-ch], .sc-v, .sc-ref, [data-ask]"))
+        setRefDrawer(false);
+    },
+    true,
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+    setRefDrawer(false);
+    if (document.querySelector(".margin-scrim:not(.ref-scrim)")) setMargin(false);
+  });
+  new ResizeObserver(checkRefSide).observe($("#view-read"));
+}

@@ -7,6 +7,10 @@ const sources = {
   hansen: "G. Walter Hansen, The Letter to the Philippians, Pillar New Testament Commentary (Eerdmans, 2009).",
   martinP: "Ralph P. Martin, Philippians, Tyndale New Testament Commentaries (InterVarsity Press, 1987).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_php_1: { text: "Cambridge Bible for Schools and Colleges on Philippians 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/philippians/1.htm" },
+  cam_php_2: { text: "Cambridge Bible for Schools and Colleges on Philippians 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/philippians/2.htm" },
+  pul_php_2: { text: "Pulpit Commentary on Philippians 2, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/philippians/2.htm" },
+  cam_php_3: { text: "Cambridge Bible for Schools and Colleges on Philippians 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/philippians/3.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["feeP", "silva"] }, {
@@ -20,7 +24,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeP", "silva"] }, {
       ["1:21", "For to me, to live is Christ and to die is gain", "For Paul, living means serving Christ, and dying means being with Him, which is even better (1:23)."],
       ["1:27", "Conduct yourselves in a manner worthy of the gospel of Christ", "Live as citizens worthy of the good news, standing together and striving side by side for the faith."],
     ],
-    bg: [["Philippi", "Philippi was a Roman colony in Macedonia where many retired soldiers lived, proud of their Roman citizenship. Paul started the church there with Lydia and a jailer's family (Acts 16). He wrote while under guard, probably in Rome around AD 60-62.", "strong", ["feeP", "hansen"]]],
+    bg: [
+      ["Philippi", "Philippi was a Roman colony in Macedonia where many retired soldiers lived, proud of their Roman citizenship. Paul started the church there with Lydia and a jailer's family (Acts 16). He wrote while under guard, probably in Rome around AD 60-62.", "strong", ["feeP", "hansen"]],
+      ["Good news in the barracks", "Soldiers of the emperor's guard took turns watching Paul, so the gospel went through the whole guard, one shift at a time (1:13). A Roman prisoner's friends had to provide food and money, and the Philippians had sent help with a man named Epaphroditus. This letter is partly a thank-you note.", "good", ["cam_php_1", "cam_php_2"]],
+    ],
     refs: [["ACT.16", "Acts 16", "The church at Philippi begins"], ["2CO.5", "2 Corinthians 5:8", "At home with the Lord"], ["ROM.8", "Romans 8:28", "God works all things for good"]],
   },
   2: {
@@ -34,7 +41,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeP", "silva"] }, {
       ["2:14", "Do all things without grumbling or disputing", "Israel grumbled in the wilderness (Exodus 16). God's people today are called to be different, without complaining or arguing."],
       ["2:15", "You appear as lights in the world", "Like stars shining against a dark sky, believers who live with integrity stand out in a crooked world."],
     ],
-    bg: [["An early hymn", "Many scholars think 2:6-11 was a hymn sung by early believers, or a poem Paul wrote, about Christ's journey from glory to the cross and back to glory. Either way, it shows that within thirty years of the cross, believers worshiped Jesus as God.", "debated", ["martinP", "feeP"]]],
+    bg: [
+      ["An early hymn", "Many scholars think 2:6-11 was a hymn sung by early believers, or a poem Paul wrote, about Christ's journey from glory to the cross and back to glory. Either way, it shows that within thirty years of the cross, believers worshiped Jesus as God.", "debated", ["martinP", "feeP"]],
+      ["The friend who nearly died", "Epaphroditus walked and sailed about 800 miles from Philippi to Rome with a gift for Paul, then became so sick that he almost died (2:25-30). Now Paul sends him home with this letter. Crucifixion was so shameful that no Roman citizen was supposed to face it, which makes 2:8 all the more striking.", "good", ["pul_php_2", "cam_php_2"]],
+    ],
     refs: [["ISA.45", "Isaiah 45:23", "Every knee will bow"], ["ISA.53", "Isaiah 53:12", "He poured out Himself to death"], ["JHN.13", "John 13:1-17", "Jesus washes feet"], ["MAT.5", "Matthew 5:14-16", "The light of the world"]],
   },
   3: {
@@ -48,7 +58,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeP", "silva"] }, {
       ["3:14", "I press on toward the goal", "A runner stretching for the finish line, with the prize of God's upward call in Christ ahead."],
       ["3:20", "Our citizenship is in heaven", "Philippi was a Roman colony whose people were proud to be Roman citizens. Believers belong to a greater homeland, and their King is coming from there."],
     ],
-    bg: [["Citizens of heaven", "Philippi's people were proud to be citizens of Rome even though they lived far away. Paul tells believers they are citizens of heaven, living here as its representatives while they wait for their Savior.", "strong", ["hansen", "feeP"]]],
+    bg: [
+      ["Citizens of heaven", "Philippi's people were proud to be citizens of Rome even though they lived far away. Paul tells believers they are citizens of heaven, living here as its representatives while they wait for their Savior.", "strong", ["hansen", "feeP"]],
+      ["Paul's family background", "Paul lists what he once was proud of: a Hebrew-speaking family, the tribe of Benjamin, and strict training as a Pharisee. Benjamin gave Israel its first king, Saul, whose name Paul shared. He says that all of it is worth nothing compared with knowing Christ (3:8).", "strong", ["cam_php_3"]],
+    ],
     refs: [["ACT.23", "Acts 23:6", "A Pharisee"], ["GAL.2", "Galatians 2:16-20", "Faith in Christ"], ["HEB.12", "Hebrews 12:1-2", "Run the race"], ["1CO.9", "1 Corinthians 9:24-27", "Run to win"]],
   },
 });

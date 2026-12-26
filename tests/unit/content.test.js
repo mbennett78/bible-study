@@ -185,8 +185,8 @@ const LONGER = { "3JN.1": 15, "JHN.7": 53, "MRK.16": 20, "ROM.16": 27, "2CO.13":
 test("fuller notes cover every verse in order, stay short, and name the books they use", async () => {
   for (const b of FULL_BOOKS) await loadVerseNotes(b);
   const { readFileSync } = await import("node:fs");
-  const saved = /\.\.\.\[([^\]]*)\]\.map\(\(b\) => `js\/verses/.exec(readFileSync(new URL("../../sw.js", import.meta.url), "utf8"))[1];
-  assert.deepEqual(JSON.parse(`[${saved}]`).map((b) => b.toUpperCase()).sort(), [...FULL_BOOKS].sort(), "the offline list of verse notes in sw.js");
+  const saved = /inFolder\("js\/verses", \[([^\]]*)\]/.exec(readFileSync(new URL("../../sw.js", import.meta.url), "utf8"))[1];
+  assert.deepEqual(saved.match(/\w+/g).map((b) => b.toUpperCase()).sort(), [...FULL_BOOKS].sort(), "the offline list of verse notes in sw.js");
   assert.ok(VERSE_NOTES["ROM.8"]);
   for (const [key, notes] of Object.entries(VERSE_NOTES)) {
     const [book, chapter] = key.split(".");
