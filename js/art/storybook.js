@@ -6,19 +6,19 @@
 // Each scene draws in a 360 x 200 box.
 
 const INK = "#3a2a1f";
-const L = `stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`;
-const L2 = `stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"`;
+export const L = `stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`;
+export const L2 = `stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"`;
 const SKIN = "#f1c6a0", SKIN_D = "#d99c78";
 
 // Places a drawing at x, y and sizes it.
-const g = (x, y, s, inner, extra = "") => `<g transform="translate(${x} ${y}) scale(${s})"${extra}>${inner}</g>`;
+export const g = (x, y, s, inner, extra = "") => `<g transform="translate(${x} ${y}) scale(${s})"${extra}>${inner}</g>`;
 let blinkN = 0;
 
 // Makes eyes blink now and then, each pair at its own moment.
 const blink = (inner) => `<g class="sb-blink" style="--bl:${-((blinkN++ * 1.7) % 5).toFixed(1)}s">${inner}</g>`;
 
 // Turns a drawing to face the other way.
-const flip = (inner) => `<g transform="scale(-1 1)">${inner}</g>`;
+export const flip = (inner) => `<g transform="scale(-1 1)">${inner}</g>`;
 
 // Shared effects: a white sticker edge with a soft shadow, watercolor edges, a soft blur, paper.
 export function defs(id) {
@@ -26,7 +26,7 @@ export function defs(id) {
   <filter id="stk${id}" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.3" result="d"/>
     <feFlood flood-color="#fffdf6"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="d" stdDeviation="2" result="b"/><feOffset in="b" dy="2" result="o"/>
     <feFlood flood-color="#3a2a1f" flood-opacity=".22"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="wc${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${id % 9}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="wc${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${(Number(id) || 3) % 9}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
   <filter id="soft${id}"><feGaussianBlur stdDeviation="5"/></filter>
   <filter id="paper${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .09 0"/></filter>
   </defs>`;
@@ -34,13 +34,13 @@ export function defs(id) {
 
 
 // Gives a drawing its white sticker edge. Then: watercolor edges, and a paper texture over the scene.
-const stick = (id, inner) => `<g filter="url(#stk${id})">${inner}</g>`;
+export const stick = (id, inner) => `<g filter="url(#stk${id})">${inner}</g>`;
 const wash = (id, inner) => `<g filter="url(#wc${id})">${inner}</g>`;
 const paper = (id) => `<rect width="360" height="200" filter="url(#paper${id})" pointer-events="none"/>`;
-const sky = (id, top, bottom) => `<defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><rect width="360" height="200" fill="url(#sky${id})"/>`;
+export const sky = (id, top, bottom) => `<defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><rect width="360" height="200" fill="url(#sky${id})"/>`;
 const cloud = (id, x, y, s = 1, c = "#fff", o = .9) => `<g class="sb-drift" style="--sd:${40 + (x % 17)}s"><g transform="translate(${x} ${y}) scale(${s})" filter="url(#soft${id})" opacity="${o}"><ellipse rx="34" ry="11" fill="${c}"/><ellipse cx="-12" cy="-8" rx="16" ry="11" fill="${c}"/><ellipse cx="10" cy="-11" rx="19" ry="14" fill="${c}"/></g></g>`;
 
-const sunW = (id, x, y, r = 18) => `<g transform="translate(${x} ${y})"><circle r="${r * 1.9}" fill="#ffe7a3" opacity=".55" filter="url(#soft${id})"/><g class="sb-spin">${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${-r - 4} C 3 ${-r - 9}, 1 ${-r - 14}, 0 ${-r - 17} C -1 ${-r - 14}, -3 ${-r - 9}, 0 ${-r - 4} Z" fill="#f6c14e" transform="rotate(${i * 30})"/>`).join("")}</g>
+export const sunW = (id, x, y, r = 18) => `<g transform="translate(${x} ${y})"><circle r="${r * 1.9}" fill="#ffe7a3" opacity=".55" filter="url(#soft${id})"/><g class="sb-spin">${Array.from({ length: 12 }, (_, i) => `<path d="M0 ${-r - 4} C 3 ${-r - 9}, 1 ${-r - 14}, 0 ${-r - 17} C -1 ${-r - 14}, -3 ${-r - 9}, 0 ${-r - 4} Z" fill="#f6c14e" transform="rotate(${i * 30})"/>`).join("")}</g>
   <circle r="${r}" fill="#f9d266"/><circle r="${r}" fill="none" stroke="#f0b23c" stroke-width="2" opacity=".6"/><path d="M${-r * .35} ${-r * .1} C ${-r * .2} ${r * .5}, ${r * .45} ${r * .35}, ${r * .35} ${-r * .15} C ${r * .25} ${-r * .55}, ${-r * .3} ${-r * .5}, ${-r * .2} ${-r * .05}" fill="none" stroke="#f0b23c" stroke-width="1.8" stroke-linecap="round"/></g>`;
 
 /* ---------- People ---------- */
@@ -183,7 +183,7 @@ function lionBody({ sleep, shut }) {
 }
 
 
-const dove = (s = 1, branch = true) => `<g transform="scale(${s})"><path d="M-16 0 C -8 -6, 6 -6, 12 -2 C 16 -4, 20 -4, 22 -2 C 19 0, 17 2, 14 3 C 6 8, -8 7, -16 0 Z" fill="#fff" ${L}/>
+export const dove = (s = 1, branch = true) => `<g transform="scale(${s})"><path d="M-16 0 C -8 -6, 6 -6, 12 -2 C 16 -4, 20 -4, 22 -2 C 19 0, 17 2, 14 3 C 6 8, -8 7, -16 0 Z" fill="#fff" ${L}/>
   <g class="sb-flap" style="transform-origin:0 -2px"><path d="M-4 -2 C -2 -16, 8 -24, 18 -22 C 12 -16, 9 -9, 6 -1 Z" fill="#fff" ${L}/><path d="M2 -6 C 5 -12, 9 -16, 14 -18 M 0 -4 C 3 -9, 6 -12, 10 -14" stroke="#cfd6dd" stroke-width="1" fill="none"/></g>
   <path d="M-16 0 L -24 -4 L -22 2 L -26 4 L -16 3" fill="#fff" ${L2}/><circle cx="15" cy="-3" r="1.2" fill="${INK}"/><path d="M22 -2 L 25 -1 L 22 0" fill="#f0a33c" ${L2}/>
   ${branch ? `<path d="M24 -1 C 29 1, 33 5, 36 10" stroke="#6f8f3e" stroke-width="1.4" fill="none"/>${[[28, 2, 30], [31, 5, 50], [33, 8, 20], [30, 6, -30]].map(([a, b, r]) => `<ellipse cx="${a}" cy="${b}" rx="3.6" ry="1.5" fill="#8fae5a" ${L2} transform="rotate(${r} ${a} ${b})"/>`).join("")}` : ""}</g>`;
@@ -198,18 +198,18 @@ const elephantFace = () => `<ellipse cx="-12" cy="0" rx="9" ry="11" fill="#a9b4b
   <ellipse cx="0" cy="-1" rx="10" ry="10" fill="#b9c3cc" ${L}/><path d="M-3 5 C -4 12, -2 18, 3 19 C 6 19, 6 16, 3 15 C 1 14, 2 10, 3 5 Z" fill="#b9c3cc" ${L2}/>${blink(`<ellipse cx="-3.8" cy="-2" rx="1.5" ry="1.9" fill="#2b1d14"/><ellipse cx="3.8" cy="-2" rx="1.5" ry="1.9" fill="#2b1d14"/><circle cx="-3.3" cy="-2.7" r=".5" fill="#fff"/><circle cx="4.3" cy="-2.7" r=".5" fill="#fff"/>`)}<ellipse cx="-6.5" cy="2.5" rx="2" ry="1.2" fill="#f08f7e" opacity=".55"/><ellipse cx="6.5" cy="2.5" rx="2" ry="1.2" fill="#f08f7e" opacity=".55"/>`;
 
 // Whole animals standing on the ground (feet at y 0), for scenes where they aren't peeking out of a window.
-const giraffe = () => `<path d="M-14 -24 L -15 0 M -7 -24 L -7 0 M 8 -24 L 9 0 M 15 -24 L 16 0" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/><path d="M-14 -24 L -15 0 M -7 -24 L -7 0 M 8 -24 L 9 0 M 15 -24 L 16 0" stroke="#f2c25e" stroke-width="2.6" stroke-linecap="round"/>
+export const giraffe = () => `<path d="M-14 -24 L -15 0 M -7 -24 L -7 0 M 8 -24 L 9 0 M 15 -24 L 16 0" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/><path d="M-14 -24 L -15 0 M -7 -24 L -7 0 M 8 -24 L 9 0 M 15 -24 L 16 0" stroke="#f2c25e" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M-19 -30 C -22 -26, -24 -20, -26 -14" stroke="${INK}" stroke-width="1.4" fill="none"/><ellipse cx="0" cy="-30" rx="20" ry="9" fill="#f2c25e" ${L}/><circle cx="-8" cy="-31" r="2.4" fill="#c98a3a"/><circle cx="3" cy="-27" r="2.2" fill="#c98a3a"/><circle cx="-2" cy="-34" r="1.8" fill="#c98a3a"/><circle cx="10" cy="-31" r="2" fill="#c98a3a"/>
   ${g(13, -33, 1, `<g transform="rotate(8)">${giraffeHead()}</g>`)}`;
 
 
-const elephant = () => `<path d="M-14 -14 L -14 0 M -4 -14 L -4 0 M 8 -14 L 8 0 M 17 -14 L 17 0" stroke="${INK}" stroke-width="7.4" stroke-linecap="round"/><path d="M-14 -14 L -14 0 M -4 -14 L -4 0 M 8 -14 L 8 0 M 17 -14 L 17 0" stroke="#a9b4bf" stroke-width="5.4" stroke-linecap="round"/>
+export const elephant = () => `<path d="M-14 -14 L -14 0 M -4 -14 L -4 0 M 8 -14 L 8 0 M 17 -14 L 17 0" stroke="${INK}" stroke-width="7.4" stroke-linecap="round"/><path d="M-14 -14 L -14 0 M -4 -14 L -4 0 M 8 -14 L 8 0 M 17 -14 L 17 0" stroke="#a9b4bf" stroke-width="5.4" stroke-linecap="round"/>
   <path d="M26 -24 C 30 -20, 31 -16, 30 -12" stroke="${INK}" stroke-width="1.4" fill="none"/><ellipse cx="4" cy="-23" rx="24" ry="14" fill="#a9b4bf" ${L}/>${g(-20, -26, .9, elephantFace())}`;
 
 /* ---------- Things ---------- */
 const plankLines = (x0, x1, ys, c) => ys.map((y) => `<path d="M${x0} ${y} Q ${(x0 + x1) / 2} ${y + 3} ${x1} ${y}" stroke="${c}" stroke-width="1.2" fill="none" opacity=".7"/>`).join("");
 
-const ark = () => `<path d="M-118 -30 L 118 -30 C 114 -8, 92 8, 70 10 L -70 10 C -92 8, -114 -8, -118 -30 Z" fill="#b5793f" ${L}/>${plankLines(-112, 112, [-21, -12, -3], "#7e4f27")}
+export const ark = () => `<path d="M-118 -30 L 118 -30 C 114 -8, 92 8, 70 10 L -70 10 C -92 8, -114 -8, -118 -30 Z" fill="#b5793f" ${L}/>${plankLines(-112, 112, [-21, -12, -3], "#7e4f27")}
   <path d="M-118 -30 L 118 -30 C 114 -8, 92 8, 70 10 L -70 10 C -80 9, -90 6, -98 1 C -60 4, 40 4, 100 -12 C 108 -18, 114 -24, 118 -30 Z" fill="#000" opacity=".12"/><path d="M-120 -31 L 120 -31" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M-120 -31 L 120 -31" stroke="#8a5530" stroke-width="2"/>
   <rect x="-74" y="-74" width="148" height="44" rx="3" fill="#d7a265" ${L}/>${Array.from({ length: 9 }, (_, i) => `<path d="M${-58 + i * 15} -73 L ${-58 + i * 15} -31" stroke="#a8743f" stroke-width="1" opacity=".55"/>`).join("")}
   <path d="M-88 -72 L 0 -104 L 88 -72 Z" fill="#8a5432" ${L}/><path d="M-62 -81 L 62 -81 M -34 -92 L 34 -92" stroke="#6e4024" stroke-width="1.2" opacity=".7"/><path d="M0 -104 L 88 -72 L 40 -72 Z" fill="#000" opacity=".1"/>
@@ -256,7 +256,7 @@ const stone = () => `<circle r="30" fill="#c9bfb0" ${L}/><circle r="30" fill="no
 export const lily = (x, y, s = 1) => g(x, y, s, `<g class="sb-sway" style="--sdl:${-(x % 6) * .5}s"><path d="M0 0 C 1 -10, -1 -20, 0 -28" stroke="#5e8a3a" stroke-width="2" fill="none"/><path d="M0 -6 C -8 -10, -12 -16, -12 -20 C -6 -18, -2 -12, 0 -6 Z" fill="#7cb85a" ${L2}/>
   <path d="M0 -26 C -8 -30, -12 -38, -9 -44 C -6 -38, -3 -36, 0 -36 C 3 -36, 6 -38, 9 -44 C 12 -38, 8 -30, 0 -26 Z" fill="#fffdf6" ${L2}/><path d="M0 -28 C -2 -36, -1 -42, 0 -46 C 1 -42, 2 -36, 0 -28 Z" fill="#fffdf6" ${L2}/><circle cx="0" cy="-30" r="1.6" fill="#f6c14e"/></g>`);
 
-const oliveTree = (x, y, s = 1) => g(x, y, s, `<path d="M-6 0 C -4 -10, -10 -18, -4 -28 C 0 -34, -6 -40, -2 -46 L 4 -46 C 2 -38, 8 -32, 4 -24 C 0 -16, 6 -8, 6 0 Z" fill="#8a7a66" ${L}/><path d="M-1 -20 C 1 -14, 0 -8, 1 0" stroke="#6b5c4b" stroke-width="1.2" fill="none"/>
+export const oliveTree = (x, y, s = 1) => g(x, y, s, `<path d="M-6 0 C -4 -10, -10 -18, -4 -28 C 0 -34, -6 -40, -2 -46 L 4 -46 C 2 -38, 8 -32, 4 -24 C 0 -16, 6 -8, 6 0 Z" fill="#8a7a66" ${L}/><path d="M-1 -20 C 1 -14, 0 -8, 1 0" stroke="#6b5c4b" stroke-width="1.2" fill="none"/>
   <g class="sb-sway" style="--sdl:${-(x % 5) * .6}s">${[[-16, -50, 14, 10], [0, -60, 16, 11], [16, -50, 14, 10], [-6, -44, 12, 8], [10, -42, 12, 8]].map(([a, b, rx, ry]) => `<ellipse cx="${a}" cy="${b}" rx="${rx}" ry="${ry}" fill="#9aa97a" ${L2}/>`).join("")}
   ${[[-14, -52], [4, -62], [16, -48], [-4, -44], [8, -54]].map(([a, b]) => `<path d="M${a - 4} ${b} l 7 -2" stroke="#c9d3ae" stroke-width="1.6" stroke-linecap="round"/>`).join("")}${[[-10, -46], [6, -56], [14, -44]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.6" fill="#4e5a34"/>`).join("")}</g>`);
 
@@ -273,7 +273,7 @@ const scrub = (x, y, s = 1) => g(x, y, s, `<g class="sb-sway" style="--sdl:${-(x
 const anemone = (x, y, c = "#d9363e") => `<g transform="translate(${x} ${y})"><g class="sb-sway" style="--sdl:${-(x % 7) * .4}s"><path d="M0 0 C 1 -5, -1 -9, 0 -12" stroke="#5e7a3a" stroke-width="1.6" fill="none"/>${[0, 60, 120, 180, 240, 300].map((r) => `<ellipse cx="0" cy="-17" rx="2.8" ry="4" fill="${c}" ${L2} transform="rotate(${r} 0 -13)"/>`).join("")}<circle cy="-13" r="2.2" fill="#231a24"/></g></g>`;
 const rocks = (x, y, s = 1) => g(x, y, s, `<path d="M-16 0 C -18 -8, -10 -12, -4 -10 C 0 -16, 10 -14, 12 -8 C 18 -6, 18 0, 16 0 Z" fill="#c9b48e" ${L2}/><path d="M-4 -10 C -2 -6, -4 -2, -6 0 M 12 -8 C 10 -5, 10 -2, 11 0" stroke="#a8936d" stroke-width="1.1" fill="none"/>`);
 const stoneHouse = (x, y, w = 30, h = 22, lit = false) => `<g transform="translate(${x} ${y})"><rect x="0" y="${-h}" width="${w}" height="${h}" fill="#d8c39a" ${L2}/><rect x="-1.5" y="${-h - 3}" width="${w + 3}" height="3.6" fill="#b9a073" ${L2}/><rect x="${w * .2}" y="${-h * .62}" width="5" height="6" rx="2.4" fill="${lit ? "#ffd98a" : "#5a4632"}"/><rect x="${w * .62}" y="${-h * .5}" width="6" height="${h * .5}" rx="3" fill="#6b5236"/></g>`;
-const hills = (id, a, b) => wash(id, `<path d="M0 130 C 50 104, 110 100, 160 116 C 210 96, 290 92, 360 112 L 360 200 L 0 200 Z" fill="${a}"/><path d="M0 150 C 80 134, 170 140, 240 146 C 290 140, 330 138, 360 144 L 360 200 L 0 200 Z" fill="${b}"/>`);
+export const hills = (id, a, b) => wash(id, `<path d="M0 130 C 50 104, 110 100, 160 116 C 210 96, 290 92, 360 112 L 360 200 L 0 200 Z" fill="${a}"/><path d="M0 150 C 80 134, 170 140, 240 146 C 290 140, 330 138, 360 144 L 360 200 L 0 200 Z" fill="${b}"/>`);
 
 const sycamore = (x, y, s = 1) => g(x, y, s, `<path d="M-12 0 C -8 -20, -14 -40, -30 -56 L -22 -60 C -10 -48, -4 -40, 0 -34 C 4 -46, 12 -56, 26 -64 L 32 -58 C 18 -48, 10 -34, 12 0 Z" fill="#9a7a5a" ${L}/><path d="M-4 -10 C -2 -18, -4 -26, -2 -30" stroke="#7a5c40" stroke-width="1.4" fill="none"/>
   <g class="sb-sway" style="transform-origin:0 -60px">${[[-46, -70, 26, 18], [-14, -86, 30, 20], [22, -84, 28, 19], [50, -66, 24, 16], [0, -64, 28, 14]].map(([a, b, rx, ry]) => `<ellipse cx="${a}" cy="${b}" rx="${rx}" ry="${ry}" fill="#7fa65a" ${L2}/>`).join("")}
@@ -297,18 +297,18 @@ const donkey = (x, y, s = 1) => g(x, y, s, `<path d="M-18 0 L -18 -12 M -10 0 L 
 
 const hayBale = (x, y, s = 1) => g(x, y, s, `<rect x="-16" y="-14" width="32" height="14" rx="3" fill="#e2c065" ${L2}/>${[-10, -4, 2, 8].map((a) => `<path d="M${a} -12 l 2 10" stroke="#c49a3e" stroke-width="1"/>`).join("")}<path d="M-16 -7 L 16 -7" stroke="#a37a2a" stroke-width="1.4"/>`);
 const cart = (x, y, s = 1) => g(x, y, s, `<rect x="-20" y="-20" width="40" height="12" rx="2" fill="#b5793f" ${L2}/><path d="M-22 -18 L -34 -12" stroke="${INK}" stroke-width="2.6"/>${[[-8, -14], [6, -16], [-2, -20]].map(([a, b]) => `<ellipse cx="${a}" cy="${b - 4}" rx="7" ry="5" fill="#e9dcc0" ${L2}/>`).join("")}<circle cx="-12" cy="-6" r="6" fill="#8a5a36" ${L2}/><circle cx="12" cy="-6" r="6" fill="#8a5a36" ${L2}/>`);
-const goat = (x, y, s = 1) => g(x, y, s, `<path d="M-10 0 L -10 -8 M -4 0 L -4 -8 M 6 0 L 6 -8 M 11 0 L 11 -8" stroke="${INK}" stroke-width="2.4"/><ellipse cx="0" cy="-12" rx="14" ry="7" fill="#6b5446" ${L2}/><circle cx="15" cy="-18" r="5" fill="#6b5446" ${L2}/><path d="M14 -22 C 14 -28, 10 -30, 8 -28 M 17 -22 C 18 -28, 22 -30, 23 -27" stroke="${INK}" stroke-width="1.4" fill="none"/><path d="M17 -14 l 0 4" stroke="#e9e2d0" stroke-width="2"/>`);
+export const goat = (x, y, s = 1) => g(x, y, s, `<path d="M-10 0 L -10 -8 M -4 0 L -4 -8 M 6 0 L 6 -8 M 11 0 L 11 -8" stroke="${INK}" stroke-width="2.4"/><ellipse cx="0" cy="-12" rx="14" ry="7" fill="#6b5446" ${L2}/><circle cx="15" cy="-18" r="5" fill="#6b5446" ${L2}/><path d="M14 -22 C 14 -28, 10 -30, 8 -28 M 17 -22 C 18 -28, 22 -30, 23 -27" stroke="${INK}" stroke-width="1.4" fill="none"/><path d="M17 -14 l 0 4" stroke="#e9e2d0" stroke-width="2"/>`);
 
 const woodCross = (x, y, h = 90, cloth = false) => `<g transform="translate(${x} ${y})"><rect x="-5" y="${-h}" width="10" height="${h + 4}" rx="2" fill="#8a5d3b" ${L}/><rect x="${-h * .32}" y="${-h * .76}" width="${h * .64}" height="9" rx="2" fill="#8a5d3b" ${L}/><path d="M-2 ${-h + 8} L -2 -4 M ${-h * .28} ${-h * .72} L ${h * .28} ${-h * .72}" stroke="#6b4428" stroke-width="1.2"/>${cloth ? `<path d="M${-h * .3} ${-h * .7} C ${-h * .2} ${-h * .52}, ${-h * .08} ${-h * .5}, -4 ${-h * .62} L -4 ${-h * .3} C -8 ${-h * .24}, -14 ${-h * .22}, -18 ${-h * .3} Z" fill="#fbf8f0" ${L2}/><path d="M${h * .3} ${-h * .7} C ${h * .2} ${-h * .52}, ${h * .08} ${-h * .5}, 4 ${-h * .62} L 4 ${-h * .3} C 8 ${-h * .24}, 14 ${-h * .22}, 18 ${-h * .3} Z" fill="#fbf8f0" ${L2}/>` : ""}</g>`;
 const reeds = (x, y, s = 1) => g(x, y, s, `<g class="sb-sway" style="--sdl:${-(x % 5) * .5}s">${[[-8, -34, -4], [-3, -42, 0], [2, -38, 3], [7, -30, 6]].map(([a, h, b]) => `<path d="M${a} 0 C ${a} ${h / 2}, ${b} ${h * .8}, ${b} ${h}" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${a} 0 C ${a} ${h / 2}, ${b} ${h * .8}, ${b} ${h}" stroke="#8aa65a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("")}<ellipse cx="0" cy="-40" rx="2.6" ry="6" fill="#9a6a3a" ${L2}/></g>`);
-const loaf = (x, y, s = 1) => g(x, y, s, `<ellipse rx="9" ry="5.5" fill="#d9a35a" ${L2}/><path d="M-4 -3 L -2 2 M 1 -4 L 3 1" stroke="#a8743a" stroke-width="1.1"/>`);
+export const loaf = (x, y, s = 1) => g(x, y, s, `<ellipse rx="9" ry="5.5" fill="#d9a35a" ${L2}/><path d="M-4 -3 L -2 2 M 1 -4 L 3 1" stroke="#a8743a" stroke-width="1.1"/>`);
 const fishS = (x, y, s = 1, d = 1) => g(x, y, s, `<g transform="scale(${d} 1)"><path d="M-9 0 C -4 -5, 4 -5, 8 0 C 4 5, -4 5, -9 0 Z M 8 0 L 13 -4 L 13 4 Z" fill="#9fb4c0" ${L2}/><circle cx="-4" cy="-1" r=".9" fill="${INK}"/></g>`);
-const basket = (x, y, s = 1, inner = "") => g(x, y, s, `${inner}<path d="M-18 -10 L 18 -10 L 14 6 L -14 6 Z" fill="#c99a52" ${L}/><path d="M-16 -4 L 16 -4 M -15 1 L 15 1" stroke="#9a6e34" stroke-width="1.2"/>${[-10, -3, 4, 11].map((a) => `<path d="M${a} -10 L ${a - 1} 6" stroke="#9a6e34" stroke-width="1"/>`).join("")}`);
+export const basket = (x, y, s = 1, inner = "") => g(x, y, s, `${inner}<path d="M-18 -10 L 18 -10 L 14 6 L -14 6 Z" fill="#c99a52" ${L}/><path d="M-16 -4 L 16 -4 M -15 1 L 15 1" stroke="#9a6e34" stroke-width="1.2"/>${[-10, -3, 4, 11].map((a) => `<path d="M${a} -10 L ${a - 1} 6" stroke="#9a6e34" stroke-width="1"/>`).join("")}`);
 const flame = (x, y, s = 1, d = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="sb-glow" style="animation-delay:${-d}s;animation-duration:1.6s"><path d="M0 0 C -6 -4, -6 -12, 0 -20 C 1 -14, 6 -12, 5 -6 C 5 -2, 3 0, 0 0 Z" fill="#ff9a3c" stroke="#e0602a" stroke-width="1.2"/><path d="M0 -2 C -3 -4, -3 -9, 0 -13 C 2 -9, 3 -6, 0 -2 Z" fill="#ffe08a"/></g></g>`;
 const swirl = (x, y, s = 1, d = 0) => `<g class="sb-drift" style="--sd:${7 + d}s"><path d="M${x} ${y} c ${18 * s} ${-10 * s}, ${40 * s} ${-6 * s}, ${46 * s} ${4 * s} c ${4 * s} ${8 * s}, ${-6 * s} ${12 * s}, ${-12 * s} ${6 * s}" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
 
 const tent = (x, y, s = 1, lit = false) => g(x, y, s, `<path d="M-50 0 L -36 -40 L 36 -40 L 50 0 Z" fill="#6b4a32" ${L}/>${[-24, -8, 8, 24].map((a) => `<path d="M${a} -40 L ${a * 1.3} 0" stroke="#5a3c28" stroke-width="1.2"/>`).join("")}<path d="M-10 0 L -6 -26 L 6 -26 L 10 0 Z" fill="${lit ? "#ffd98a" : "#3a2a1f"}" ${L2}/><path d="M-40 -40 L -46 -50 M 40 -40 L 46 -50" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`);
-const camel = (x, y, s = 1, c = "#c49a64") => g(x, y, s, `<path d="M-16 -14 L -18 0 M -10 -14 L -10 0 M 10 -14 L 12 0 M 16 -14 L 16 0" stroke="${INK}" stroke-width="4.6" stroke-linecap="round"/><path d="M-16 -14 L -18 0 M -10 -14 L -10 0 M 10 -14 L 12 0 M 16 -14 L 16 0" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><path d="M-24 -16 C -26 -24, -18 -26, -14 -26 C -10 -40, 6 -40, 8 -28 C 12 -30, 16 -28, 20 -24 C 24 -30, 26 -40, 30 -44 C 34 -48, 40 -46, 40 -42 L 34 -40 C 30 -34, 28 -24, 24 -14 C 10 -10, -12 -10, -24 -16 Z" fill="${c}" ${L}/><circle cx="35" cy="-44" r="1" fill="${INK}"/><path d="M-24 -18 C -28 -16, -30 -10, -28 -6" stroke="${INK}" stroke-width="1.4" fill="none"/>`);
+export const camel = (x, y, s = 1, c = "#c49a64") => g(x, y, s, `<path d="M-16 -14 L -18 0 M -10 -14 L -10 0 M 10 -14 L 12 0 M 16 -14 L 16 0" stroke="${INK}" stroke-width="4.6" stroke-linecap="round"/><path d="M-16 -14 L -18 0 M -10 -14 L -10 0 M 10 -14 L 12 0 M 16 -14 L 16 0" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><path d="M-24 -16 C -26 -24, -18 -26, -14 -26 C -10 -40, 6 -40, 8 -28 C 12 -30, 16 -28, 20 -24 C 24 -30, 26 -40, 30 -44 C 34 -48, 40 -46, 40 -42 L 34 -40 C 30 -34, 28 -24, 24 -14 C 10 -10, -12 -10, -24 -16 Z" fill="${c}" ${L}/><circle cx="35" cy="-44" r="1" fill="${INK}"/><path d="M-24 -18 C -28 -16, -30 -10, -28 -6" stroke="${INK}" stroke-width="1.4" fill="none"/>`);
 const pit = (x, y, s = 1) => g(x, y, s, `<ellipse cx="0" cy="0" rx="34" ry="11" fill="#8f8270" ${L}/><ellipse cx="0" cy="-1" rx="24" ry="6.5" fill="#2a211a"/>${[-28, -14, 0, 14, 28].map((a) => `<path d="M${a} ${Math.abs(a) > 20 ? -4 : 6} l 6 0" stroke="#6f6252" stroke-width="1.4"/>`).join("")}`);
 const crown = (x, y, s = 1) => g(x, y, s, `<path d="M-10 0 L -12 -10 L -6 -5 L 0 -13 L 6 -5 L 12 -10 L 10 0 Z" fill="#f2c45a" ${L2}/><circle cx="0" cy="-5" r="1.6" fill="#c23a6a"/>`);
 const shofar = (x, y, s = 1, d = 1) => g(x, y, s, `<g transform="scale(${d} 1)"><path d="M0 0 C 10 -2, 20 -10, 26 -22 C 30 -18, 32 -12, 30 -8 C 22 4, 10 6, 0 4 Z" fill="#e9d3a6" ${L2}/><path d="M8 0 l 2 4 M 16 -4 l 3 4" stroke="#c0a26e" stroke-width="1"/></g>`);
@@ -336,7 +336,7 @@ const torchJar = (x, y, s = 1) => g(x, y, s, `<path d="M-6 0 C -8 -8, -6 -14, -4
 const quail = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#a8845a" ${L2}/><circle cx="8" cy="-5" r="4" fill="#a8845a" ${L2}/><path d="M11.6 -5 l 3 1 l -3 1" fill="#e1b04a"/><circle cx="9" cy="-6" r=".8" fill="${INK}"/>${[-4, 0, 4].map((a) => `<circle cx="${a}" cy="1" r=".9" fill="#f4efe4"/>`).join("")}<g class="sb-flap" style="transform-origin:0 -2px"><path d="M-4 -3 C -6 -12, 2 -16, 6 -12 C 2 -10, 0 -6, 0 -2 Z" fill="#c4a274" ${L2}/></g></g>`;
 
 const net = (x, y, s = 1) => g(x, y, s, `<path d="M-40 0 C -36 24, 36 24, 40 0 Z" fill="#e9dfc6" opacity=".85" ${L2}/>${Array.from({ length: 7 }, (_, i) => `<path d="M${-36 + i * 12} 0 L ${-30 + i * 10} 18" stroke="#cbbd9a" stroke-width="1"/>`).join("")}<path d="M-38 8 C -10 14, 10 14, 38 8" stroke="#cbbd9a" stroke-width="1" fill="none"/>${[[-26, 8], [-12, 12], [2, 8], [14, 14], [26, 8], [-4, 16], [-20, 15], [20, 4]].map(([a, b], i) => fishS(a, b, .8, i % 2 ? 1 : -1)).join("")}`);
-const jar = (x, y, s = 1, wine = false) => g(x, y, s, `<path d="M-10 0 C -14 -10, -14 -24, -8 -30 L -8 -34 L 8 -34 L 8 -30 C 14 -24, 14 -10, 10 0 Z" fill="#cfc3ad" ${L2}/><path d="M-6 -30 L 6 -30" stroke="#a89c86" stroke-width="1.4"/><ellipse cx="0" cy="-34" rx="8" ry="2.4" fill="${wine ? "#8a1f3a" : "#9fd0ec"}" ${L2}/>`);
+export const jar = (x, y, s = 1, wine = false) => g(x, y, s, `<path d="M-10 0 C -14 -10, -14 -24, -8 -30 L -8 -34 L 8 -34 L 8 -30 C 14 -24, 14 -10, 10 0 Z" fill="#cfc3ad" ${L2}/><path d="M-6 -30 L 6 -30" stroke="#a89c86" stroke-width="1.4"/><ellipse cx="0" cy="-34" rx="8" ry="2.4" fill="${wine ? "#8a1f3a" : "#9fd0ec"}" ${L2}/>`);
 const fireHorse = (x, y, s = 1) => g(x, y, s, `<g class="sb-glow" style="animation-duration:1.4s"><path d="M-20 0 L -18 -14 C -20 -22, -10 -26, 4 -22 C 10 -30, 18 -34, 24 -30 L 28 -24 L 20 -22 L 16 -14 L 16 0 L 12 0 L 10 -10 L -10 -10 L -12 0 Z" fill="#ff8a3c" stroke="#e0602a" stroke-width="1.4"/><path d="M8 -26 C 4 -36, 12 -40, 14 -32 M 12 -30 C 10 -40, 20 -42, 18 -32 M -20 -16 C -30 -20, -30 -10, -24 -8" stroke="#ffd27a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`);
 const chariot = (x, y, s = 1) => g(x, y, s, `<path d="M-14 -24 L 16 -24 L 12 0 L -14 0 Z" fill="#ff9a3c" stroke="#e0602a" stroke-width="1.4"/><circle cx="-2" cy="2" r="10" fill="none" stroke="#e0602a" stroke-width="3"/><circle cx="-2" cy="2" r="10" fill="none" stroke="#ffd27a" stroke-width="1.6"/>${[0, 45, 90, 135].map((r) => `<path d="M-12 2 L 8 2" stroke="#ffd27a" stroke-width="1.4" transform="rotate(${r} -2 2)"/>`).join("")}`) + flame(x - 6 * s, y - 24 * s, 1.2 * s, 0) + flame(x + 8 * s, y - 26 * s, 1 * s, .5);
 const gate = (x, y, s = 1) => g(x, y, s, `<rect x="-30" y="-60" width="26" height="60" rx="2" fill="#8a5d3b" ${L}/><rect x="4" y="-60" width="26" height="60" rx="2" fill="#8a5d3b" ${L}/>${[-50, -30, -10].map((b) => `<path d="M-30 ${b} L -4 ${b} M 4 ${b} L 30 ${b}" stroke="#5a3c28" stroke-width="2"/>`).join("")}<rect x="-34" y="-66" width="68" height="8" rx="2" fill="#6b4428" ${L2}/>`);

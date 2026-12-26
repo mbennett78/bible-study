@@ -1,0 +1,174 @@
+/* Moving stories in the kids' look (js/art/moving-stories.js).
+   At rest, the layers make one still picture: the ark at rest on the mountain, everyone safe,
+   under the rainbow. They move only with Lively pictures, and never when the device asks for
+   reduced motion. Only transform and opacity change, so nothing is drawn again while it plays. */
+.moving-story {
+  position: relative;
+  aspect-ratio: 360 / 200;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 0 0 14px;
+  container-type: inline-size;
+  content-visibility: auto;
+}
+.moving-story .mv {
+  --u: calc(100cqw / 360); /* one unit of the drawing */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.moving-story .mv-fall { height: 200%; }
+.mv-storm, .mv-clouds, .mv-rain, .mv-walk, .mv-helper, .mv-pass, .mv-ramp, .mv-door, .mv-shut, .mv-window,
+.mv-dove, .mv-sparkle, .mv-glint, .mv-veil, .mv-land {
+  opacity: 0;
+}
+.mv-veil { background: #f3f8ee; }
+.moving-story .mv-flood { transform: translateY(calc(var(--u) * 46)); }
+:root[data-graphics="none"] .moving-story { display: none; } /* Text only */
+
+/* The whole story takes 48 seconds, then begins again. Percentages are of that. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-graphics="full"] .moving-story { --t: 48s; }
+  [data-graphics="full"] .mv-fair { animation: mvFair var(--t) ease-in-out infinite; }
+  [data-graphics="full"] .mv-storm { animation: mvStorm var(--t) linear infinite; }
+  [data-graphics="full"] .mv-clouds { --from: -300; animation: mvClouds var(--t) ease-in-out infinite; }
+  [data-graphics="full"] .mv-clouds.right { --from: 300; }
+  [data-graphics="full"] .mv-rain { animation: mvRain var(--t) linear infinite; }
+  [data-graphics="full"] .mv-fall { animation: mvFall .9s linear infinite; }
+  [data-graphics="full"] .mv-land { animation: mvLand var(--t) ease-in-out infinite; }
+  [data-graphics="full"] .mv-peak { animation: mvPeak var(--t) linear infinite; }
+  [data-graphics="full"] .mv-flood { animation: mvFlood var(--t) ease-in-out infinite; }
+  [data-graphics="full"] .mv-wave { animation: mvWave 4s ease-in-out infinite alternate; }
+  [data-graphics="full"] .mv-wave.two { animation-direction: alternate-reverse; }
+  [data-graphics="full"] .mv-rise { animation: mvRise var(--t) ease-in-out infinite; }
+  [data-graphics="full"] .mv-bob { animation: mvBob var(--t) ease-in-out infinite; transform-origin: 65% 80%; }
+  [data-graphics="full"] .mv-door { animation: mvDoor var(--t) linear infinite; }
+  [data-graphics="full"] .mv-ramp { animation: mvRamp var(--t) ease-in-out infinite; transform-origin: 84% 56%; }
+  [data-graphics="full"] .mv-shut { animation: mvShut var(--t) ease-in-out infinite; }
+  [data-graphics="full"] .mv-aboard { animation: mvAboard var(--t) linear infinite; }
+  [data-graphics="full"] .mv-aboard.first { animation-name: mvAboardFirst; }
+  [data-graphics="full"] .mv-window { animation: mvWindow var(--t) linear infinite; }
+  [data-graphics="full"] .mv-walk { animation: mvWalk var(--t) linear calc(var(--n) * 1.8s) infinite backwards; }
+  [data-graphics="full"] .mv-helper { animation: mvHelper var(--t) linear calc(var(--turn) * .8s) infinite backwards; }
+  [data-graphics="full"] .mv-walk > svg, [data-graphics="full"] .mv-helper > svg {
+    animation: mvStep .5s ease-in-out infinite alternate;
+  }
+  [data-graphics="full"] .mv-helper > svg { animation-duration: .8s; }
+  [data-graphics="full"] .mv-pass { animation: mvPass var(--t) ease-in-out calc(var(--n) * 2.6s) infinite backwards; }
+  [data-graphics="full"] .mv-dove { animation: mvDove var(--t) ease-out infinite; }
+  [data-graphics="full"] .mv-glide { animation: mvGlide 3s ease-in-out infinite alternate; }
+  [data-graphics="full"] .mv-flap { animation: mvFlap .35s ease-in-out infinite alternate; transform-origin: 39.5% 54%; }
+  [data-graphics="full"] .mv-home, [data-graphics="full"] .mv-bow { animation: mvHome var(--t) linear infinite; }
+  [data-graphics="full"] .mv-sunny { animation: mvSunny var(--t) linear infinite; }
+  [data-graphics="full"] .mv-glint { animation: mvGlint 4.8s ease-in-out infinite; }
+  [data-graphics="full"] .mv-glint.g2 { animation-delay: .5s; }
+  [data-graphics="full"] .mv-glint.g3 { animation-delay: 1s; }
+  [data-graphics="full"] .mv-sparkle { animation: mvSparkle 3.2s ease-in-out calc(var(--n) * .7s) infinite; }
+  [data-graphics="full"] .mv-veil { animation: mvVeil var(--t) linear infinite; }
+}
+
+/* Weather */
+@keyframes mvFair {
+  0%, 100% { transform: translateX(calc(var(--u) * -14)); }
+  50% { transform: translateX(calc(var(--u) * 26)); }
+}
+@keyframes mvClouds {
+  0%, 27% { transform: translateX(calc(var(--u) * var(--from))); opacity: 1; }
+  44% { transform: none; opacity: 1; }
+  53% { transform: translateX(calc(var(--u) * 8)); opacity: 1; }
+  61% { transform: none; opacity: 1; }
+  71%, 100% { transform: translateX(calc(var(--u) * var(--from))); opacity: 0; }
+}
+@keyframes mvStorm { 0%, 35% { opacity: 0; } 46%, 61% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes mvRain { 0%, 47% { opacity: 0; } 50%, 60% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes mvFall { from { transform: translate(3%, -50%); } to { transform: translate(-3%, 0); } }
+
+/* Water and land */
+@keyframes mvFlood {
+  0%, 49% { transform: translateY(calc(var(--u) * 70)); }
+  60%, 66% { transform: none; }
+  76%, 100% { transform: translateY(calc(var(--u) * 46)); }
+}
+@keyframes mvLand {
+  0%, 52% { transform: none; opacity: 1; }
+  62% { transform: translateY(calc(var(--u) * 80)); opacity: 1; }
+  63%, 100% { transform: translateY(calc(var(--u) * 80)); opacity: 0; }
+}
+@keyframes mvPeak {
+  /* It waits under the water, and shows as the water goes down. */
+  0%, 62.9% { opacity: 0; }
+  63%, 100% { opacity: 1; }
+}
+@keyframes mvWave {
+  from { transform: translateX(calc(var(--u) * -10)); }
+  to { transform: translateX(calc(var(--u) * 10)); }
+}
+
+/* The ark */
+@keyframes mvRise {
+  0%, 52% { transform: none; }
+  61%, 66% { transform: translateY(calc(var(--u) * -18)); }
+  70.5%, 100% { transform: none; }
+}
+@keyframes mvBob {
+  0%, 53%, 70.5%, 100% { transform: none; }
+  56%, 64% { transform: rotate(-.8deg); }
+  60%, 67% { transform: rotate(.8deg) translateY(-.8%); }
+}
+@keyframes mvDoor { 0%, 45% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes mvRamp {
+  0%, 44% { transform: none; opacity: 1; }
+  47% { transform: rotate(72deg) scale(.42); opacity: 1; }
+  48%, 100% { transform: rotate(72deg) scale(.42); opacity: 0; }
+}
+@keyframes mvShut { 0%, 44% { opacity: 0; } 47.5% { opacity: .9; } 51%, 100% { opacity: 0; } }
+@keyframes mvAboard { 0%, 45% { opacity: 0; } 48%, 100% { opacity: 1; } }
+@keyframes mvAboardFirst { 0%, 45% { opacity: 0; } 48%, 72% { opacity: 1; } 74%, 88% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes mvWindow { 0%, 74% { opacity: 0; } 76%, 86% { opacity: 1; } 88%, 100% { opacity: 0; } }
+
+/* Loading the ark: the animals, then the family, one after another */
+@keyframes mvWalk {
+  0% { transform: none; opacity: 1; }
+  13% { transform: translateX(calc(var(--u) * 126)); opacity: 1; }
+  16% { transform: translate(calc(var(--u) * 164), calc(var(--u) * -12)); opacity: 1; }
+  17.5%, 100% { transform: translate(calc(var(--u) * 178), calc(var(--u) * -16)); opacity: 0; }
+}
+@keyframes mvStep { to { transform: translateY(calc(var(--u) * -1.6)); } }
+@keyframes mvHelper {
+  0%, 28% { transform: none; opacity: 1; }
+  32% { transform: translate(calc(var(--u) * var(--dx)), calc(var(--u) * var(--dy))); opacity: 1; }
+  34% { transform: translate(calc(var(--u) * (var(--dx) + 44)), calc(var(--u) * (var(--dy) - 14))); opacity: 1; }
+  35%, 100% { transform: translate(calc(var(--u) * (var(--dx) + 52)), calc(var(--u) * (var(--dy) - 16))); opacity: 0; }
+}
+@keyframes mvPass {
+  0% { transform: none; opacity: 0; }
+  1%, 3% { transform: none; opacity: 1; }
+  5%, 6% { transform: translateX(calc(var(--u) * -36)); }
+  8%, 9% { transform: translateX(calc(var(--u) * -64)); }
+  11%, 12% { transform: translateX(calc(var(--u) * -92)); }
+  14%, 15% { transform: translateX(calc(var(--u) * -124)); opacity: 1; }
+  18% { transform: translate(calc(var(--u) * -166), calc(var(--u) * -20)); opacity: 1; }
+  19%, 100% { transform: translate(calc(var(--u) * -168), calc(var(--u) * -22)); opacity: 0; }
+}
+
+/* The dove, the family safe on dry land, and the rainbow */
+@keyframes mvDove {
+  0%, 75% { transform: translate(calc(var(--u) * -190), calc(var(--u) * -40)); opacity: 0; }
+  76% { transform: translate(calc(var(--u) * -180), calc(var(--u) * -38)); opacity: 1; }
+  84%, 86% { transform: none; opacity: 1; }
+  88%, 100% { transform: translateX(calc(var(--u) * 20)); opacity: 0; }
+}
+@keyframes mvGlide { to { transform: translateY(calc(var(--u) * 4)); } }
+@keyframes mvFlap { to { transform: scaleY(.5); } }
+@keyframes mvHome { 0%, 87% { opacity: 0; } 91%, 100% { opacity: 1; } }
+
+/* Sunlight on the ark, only while the sun is out */
+@keyframes mvSunny { 0%, 33% { opacity: 1; } 40%, 70% { opacity: 0; } 76%, 100% { opacity: 1; } }
+@keyframes mvGlint { 0%, 100% { opacity: 0; } 20% { opacity: 1; } 45% { opacity: 0; } }
+@keyframes mvSparkle {
+  0%, 60%, 100% { transform: scale(.2) rotate(0); opacity: 0; }
+  30% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+@keyframes mvVeil { 0% { opacity: 1; } 1.5%, 98.5% { opacity: 0; } 100% { opacity: 1; } }
