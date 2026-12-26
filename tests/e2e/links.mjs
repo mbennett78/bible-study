@@ -62,6 +62,7 @@ try {
       books: "view-books",
       journal: "view-books",
       path: "view-path",
+      sermons: "view-sermons",
       notes: "view-notes",
       settings: "view-settings",
     };

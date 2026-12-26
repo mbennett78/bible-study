@@ -58,13 +58,13 @@ try {
     }),
   );
   check(
-    "the bottom menu has the six places, and Settings is at the top",
+    "the bottom menu has the seven places, and Settings is at the top",
     (await page.evaluate(() =>
       [...document.querySelectorAll(".tabbar button")]
         .filter((b) => b.offsetWidth)
         .map((b) => b.textContent.trim())
         .join(),
-    )) === "Home,Read,Journal,Bible study,Notes,Games" && (await page.isVisible("#gearBtn")),
+    )) === "Home,Read,Journal,Bible study,Notes,Sermons,Games" && (await page.isVisible("#gearBtn")),
   );
   await page.click("#gearBtn");
   await page.waitForTimeout(200);
