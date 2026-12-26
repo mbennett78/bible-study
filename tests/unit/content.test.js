@@ -187,8 +187,9 @@ test("split screen notes cover every verse in order, and name the books they use
       assert.equal(n.v[0], next, `${key}: a gap before ${n.v[0]}`);
       assert.ok(n.v[1] >= n.v[0] && verseExists(book, Number(chapter), n.v[1]), `${key}:${n.v[1]}`);
       assert.ok(n.head && n.text, `${key}:${n.v[0]}`);
-      if (n.sides) assert.ok(n.sides.share && n.sides.views.length > 1, `${key}:${n.v[0]} sides`);
+      if (n.sides) assert.ok(n.sides.ask && n.sides.share && n.sides.views.length > 1 && n.sides.views.every((w) => w.say && w.why), `${key}:${n.v[0]} sides`);
       for (const [k, t] of [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])]) assert.ok(OLD_BOOKS[k] && t, `${key}:${n.v[0]} ${k}`);
+      for (const x of n.today || []) assert.ok(x.who && x.say && x.url.startsWith("https://"), `${key}:${n.v[0]} today`);
       next = n.v[1] + 1;
     }
     assert.ok(!verseExists(book, Number(chapter), next), `${key}: verse ${next} has no note`);

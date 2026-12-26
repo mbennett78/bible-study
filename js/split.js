@@ -155,14 +155,18 @@ export function createSplit({ reader, top, left = () => 0, content, size, onClos
 // chapter's usual study notes.
 export function splitContent({ title, chapter, full, books, usual }) {
   const quotes = (old = []) => old.map(([k, t]) => `<p><b>${esc(books[k].who)}:</b> ${esc(t)}</p>`).join("");
+  const today = (list) => (list?.length ? `<details><summary>Free teaching online</summary>${list.map((x) => `<p><b>${esc(x.who)}:</b> ${esc(x.say)} <a href="${esc(x.url)}" target="_blank" rel="noopener">Open the full lesson</a></p>`).join("")}</details>` : "");
   // What the writers share always comes before where they part.
-  const sides = (s) => (s ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary>${quotes(w.old)}</details>`).join("")}</div>` : "");
+  const sides = (s) => (s ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}</details>`).join("")}</div>` : "");
+  const refOf = (n) => `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`;
   const keys = (n) => [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])].map(([k]) => k);
   if (full) return {
     title,
-    items: full.map((n) => ({ start: n.v[0], end: n.v[1], ref: `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`, head: n.head,
-      html: `<p>${esc(n.text)}</p>${sides(n.sides)}${n.old?.length ? `<details><summary>${n.sides ? "More from the writers" : "What preachers and teachers said"}</summary>${quotes(n.old)}</details>` : ""}` })),
-    foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The preachers' and teachers' books are old enough to be free for anyone to use. Words in quotation marks after a writer's name are theirs; the rest is a summary.</p>${Object.keys(books).filter((k) => full.some((n) => keys(n).includes(k))).map((k) => `<p>${esc(books[k].text)}</p>`).join("")}</details>`,
+    // Scholars and views: the same entries, gathered by the question each one answers.
+    views: full.filter((n) => n.sides).map((n) => ({ start: n.v[0], ref: refOf(n), head: n.sides.ask, html: sides(n.sides) })),
+    items: full.map((n) => ({ start: n.v[0], end: n.v[1], ref: refOf(n), head: n.head,
+      html: `<p>${esc(n.text)}</p>${sides(n.sides)}${n.old?.length ? `<details><summary>${n.sides ? "More from the writers" : "What preachers and teachers said"}</summary>${quotes(n.old)}</details>` : ""}${today(n.today)}` })),
+    foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The preachers' and teachers' books are free for anyone to use. Words in quotation marks after a writer's name are theirs; the rest is a summary. Under "Free teaching online" we only summarize, and link to the teacher's own website.</p>${Object.keys(books).filter((k) => full.some((n) => keys(n).includes(k))).map((k) => `<p>${esc(books[k].text)}</p>`).join("")}</details>`,
   };
   return {
     title,

@@ -4385,6 +4385,7 @@ body.bars-away .split-pane { bottom: 0; }
 .sp-body summary::before { content: "▸"; margin-right: 8px; }
 .sp-body summary { line-height: 1.4; padding: 6px 0; }
 .sp-sides { margin: 0 0 8px; padding: 10px 14px 4px; border: 1px solid var(--line); border-radius: 12px; }
+.sp-body a { display: inline-block; padding: 6px 0; color: var(--accent); font-weight: 700; }
 .sp-sides h4 { margin: 0 0 4px; font-size: 1rem; }
 .sp-body details[open] > summary::before { content: "▾"; }
 .sp-sources { margin: 14px 12px 0; border-top: 1px solid var(--line); }
