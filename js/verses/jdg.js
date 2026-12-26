@@ -71,9 +71,7 @@ export default {
   5: [
     { v: [1, 11], head: "A song to remember",
       text: "Deborah and Barak sing about what God did. Songs like this one helped people remember.",
-      old: [
-        ["gill", "God was pleased \"to raise her up\""],
-      ],
+      old: [],
     },
     { v: [12, 23], head: "Who came to help",
       text: "The song thanks the tribes that came and is sad about the ones that stayed home.",
@@ -189,7 +187,7 @@ export default {
     { v: [1, 7], head: "One little word",
       text: "Ephraim is angry about being left out, and Israel fights against Israel. People are killed because of how they say one word.",
       old: [
-        ["gill", "\"for he could not frame to pronounce it right\""],
+        ["gill", "They couldn't help it, \"being used to pronounce otherwise\""],
       ],
       today: [{ who: "Willard Winter", say: "It's a shame when God's people are divided only because some don't \"talk right.\"", url: "https://www.abiblecommentary.com/judges12.pdf" }],
     },
@@ -221,7 +219,7 @@ export default {
     { v: [1, 9], head: "The lion",
       text: "Samson wants to marry a Philistine woman, and his parents are worried. On the way a lion attacks him, and God's Spirit makes him strong.",
       old: [
-        ["gill", "\"he had nothing in his hand\""],
+        ["gill", "Samson did it \"with as much ease as if he had had only a kid to deal with\""],
       ],
     },
     { v: [10, 20], head: "The riddle",
@@ -289,9 +287,7 @@ export default {
   19: [
     { v: [1, 15], head: "A long trip",
       text: "A Levite and the woman with him are going home. They stop for the night, and nobody in town asks them in.",
-      old: [
-        ["gill", "\"there was no man that took them into his house to lodging\""],
-      ],
+      old: [],
       today: [{ who: "Willard Winter", say: "An old man took these strangers in. The Bible asks us to welcome strangers too.", url: "https://www.abiblecommentary.com/judges19.pdf" }],
     },
     { v: [16, 30], head: "A terrible night",

@@ -49,7 +49,6 @@ export default {
       old: [
         ["moody", "\"The Master will only employ clean vessels to convey the water of life to thirsty souls.\""],
         ["johnson", "\"Opposers must be corrected, but not rudely; rather gently, kindly, humbly.\""],
-        ["gill", "\"Be gentle unto all men.\""],
       ],
     },
   ],

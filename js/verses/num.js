@@ -73,7 +73,7 @@ export default {
     { v: [1, 21], head: "A special promise",
       text: "A man or woman could make a Nazirite promise for a time. They didn't drink wine, cut their hair or go near a dead body.",
       old: [
-        ["gill", "They promised \"to separate themselves unto the Lord\""],
+        ["gill", "Some people \"were appointed by God, as Samson\""],
       ],
     },
     { v: [22, 27], head: "A blessing to keep",
@@ -91,9 +91,7 @@ export default {
     },
     { v: [10, 88], head: "Twelve days of gifts",
       text: "Every tribe brings exactly the same gift, and the Bible writes each one down. God notices every gift.",
-      old: [
-        ["gill", "They came \"each prince on his day\""],
-      ],
+      old: [],
     },
     { v: [89, 89], head: "God speaks to Moses",
       text: "Moses hears God's voice from above the ark, between the two cherubim.",
@@ -120,9 +118,7 @@ export default {
   9: [
     { v: [1, 14], head: "A second chance for Passover",
       text: "Some men missed Passover through no fault of their own. Moses asks God, and God gives them another day, one month later.",
-      old: [
-        ["gill", "Moses said, \"I will hear what the Lord will command concerning you\""],
-      ],
+      old: [],
       today: [{ who: "Brant Lee Doty", say: "The Bible doesn't always tell us God's reasons, so we should be careful about saying we know them.", url: "https://www.abiblecommentary.com/assortedlawsandinstructions.pdf" }],
     },
     { v: [15, 23], head: "Following the cloud",
@@ -135,14 +131,12 @@ export default {
   10: [
     { v: [1, 10], head: "Silver trumpets",
       text: "Two trumpets call the people to gather, to move, to fight and to celebrate.",
-      old: [
-        ["gill", "\"ye shall be remembered before the Lord your God\""],
-      ],
+      old: [],
     },
     { v: [11, 36], head: "On the road at last",
       text: "After almost a year at Sinai, they set out. Moses asks his wife's family to come along too, and he prays each time the ark moves.",
       old: [
-        ["gill", "\"we are journeying unto the place of which the Lord said, I will give it you\""],
+        ["gill", "God had promised it, \"and it might be depended upon\""],
       ],
     },
   ],
@@ -156,7 +150,6 @@ export default {
       text: "Moses tells God that the job is too heavy for him. God doesn't scold him. He gives him seventy helpers.",
       old: [
         ["gill", "\"yet all is overlooked\""],
-        ["gill", "Moses wished \"that all the Lord's people were prophets\""],
       ],
     },
     { v: [31, 35], head: "Too much",
@@ -215,9 +208,7 @@ export default {
   15: [
     { v: [1, 21], head: "When you come into the land",
       text: "Right after that sad story, God says \"when you enter the land.\" He still means to take them there.",
-      old: [
-        ["gill", "There is one law for everyone: \"as ye are so shall the stranger be before the Lord\""],
-      ],
+      old: [],
     },
     { v: [22, 36], head: "By accident and on purpose",
       text: "There is forgiveness for mistakes. Then comes a hard story about a man who broke the Sabbath.",
@@ -368,9 +359,7 @@ export default {
     },
     { v: [52, 65], head: "Fair shares",
       text: "Bigger tribes will get more land. Of all the grown men who left Egypt, only Caleb and Joshua are still here.",
-      old: [
-        ["gill", "This was a new group, not the one from when \"they numbered the children of Israel in the wilderness of Sinai\""],
-      ],
+      old: [],
     },
   ],
   27: [
@@ -439,7 +428,7 @@ export default {
     { v: [25, 54], head: "Sharing what was taken",
       text: "Everything is shared between the soldiers and the people at home. The officers are thankful that all their men came back, and they bring a gift.",
       old: [
-        ["gill", "The officers said, \"thy servants have taken the sum of the men of war which are under our charge\""],
+        ["gill", "It was \"a very surprising one\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Some people believe the men came home safe because God protected them.", url: "https://www.abiblecommentary.com/reviewandadditionstothelaw.pdf" }],
     },
@@ -448,8 +437,8 @@ export default {
     { v: [1, 27], head: "Two tribes want to stay",
       text: "Reuben and Gad like the land they're in now. Moses worries that everyone else will lose heart. They promise to help the others first.",
       old: [
+        ["gill", "They wanted to \"free themselves from the charge of cowardice\""],
         ["moody", "\"You cannot bury your sins so deep but they will have a resurrection by and by\""],
-        ["gill", "\"be sure your sin will find you out\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Later on, their choice turned out not to be the best one.", url: "https://www.abiblecommentary.com/lasteventsinthetransjordan.pdf" }],
     },
@@ -496,7 +485,7 @@ export default {
     { v: [1, 13], head: "The sisters again",
       text: "If the five sisters marry into another tribe, their family's land goes with them. So they choose husbands from their own tribe, and the book ends well.",
       old: [
-        ["gill", "\"Even as the Lord commanded Moses, so did the daughters of Zelophehad\""],
+        ["gill", "The sisters could marry \"whom they like best\""],
       ],
     },
   ],
