@@ -48,7 +48,8 @@ export function finish(error) {
 
 // A pretend Supabase that keeps a list of family members and records what the app asked for.
 export const SUPA = "https://family-test.supabase.co"; // matches the app's content security policy
-// family: { code, ready } turns on the family code and the shared Bible text.
+// family: { code, ready } turns on the family code and the shared Bible text; { refresh } answers
+// when the app renews a sign-in.
 export function fakeSupabase(people, family = {}) {
   const calls = [];
   const backups = {};
@@ -68,7 +69,7 @@ export function fakeSupabase(people, family = {}) {
       if (!p || p.password !== body.password) return json(400, { error_code: "invalid_credentials", msg: "Invalid login credentials" });
       return json(200, session(p));
     }
-    if (url.pathname === "/auth/v1/token") return route.abort("internetdisconnected"); // refresh: tests treat it as offline
+    if (url.pathname === "/auth/v1/token") return family.refresh ? family.refresh(route, { json, body, session, people }) : route.abort("internetdisconnected"); // renewing a sign-in: offline, unless a test says otherwise
     if (url.pathname === "/auth/v1/otp") {
       if (!people.some((x) => x.email === body.email)) return json(422, { error_code: "otp_disabled", msg: "Signups not allowed for otp" });
       return json(200, {});
