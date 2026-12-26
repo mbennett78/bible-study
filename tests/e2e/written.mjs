@@ -194,7 +194,8 @@ try {
     // A locked journal stays hidden here.
     await go("settings");
     await page.evaluate(() => {
-      document.querySelector("#lockCode").closest("details.set-group").open = true;
+      for (let d = document.querySelector("#lockCode"); d; d = d.parentElement?.closest("details"))
+        if (d.matches("details")) d.open = true;
     });
     await page.fill("#lockCode", "2580");
     await page.click("#lockSet");

@@ -45,19 +45,27 @@ export async function organizerGate(org) {
   {
     org.dataset.ready = "1";
     organizerHere = true;
-    org.innerHTML = `<div class="card inner" id="familyKeyCard"><h2>For the whole family</h2>
-      <p class="muted small-print">Whenever you tap Save above, or turn a version on or off, it's saved to your family account automatically. Nothing is sent to anyone: family members never see the key. Their app picks it up by itself when they sign in, and gets it back if a device ever forgets it. Everyone's reading counts toward your 5,000 a month.</p>
-      <p class="small-print" id="familyKeyMsg">${store.get("familySyncedAt") ? "Saved for the whole family ✓" : ""}</p>
-      <button class="small" id="shareFamilyKey">Save for the family again</button></div>
-      <div class="card inner" id="familyCode"><h2>Family code</h2>
-        <p class="muted small-print">Give this code to anyone you want in the family. On the sign-in screen they tap "New here? Start with the family code", then use their own email and pick their own password. Your Bible key stays private: they never see it, and it is never sent to their phone.</p>
-        <div id="familyCodeBody"><p class="muted small-print">Loading…</p></div></div>
-      <div class="card inner" id="familyPanel"><h2>My family</h2><div id="familyPanelBody"><p class="muted small-print">Loading…</p></div></div>
-      <div class="card inner" id="familyLooks"><h2>Looks in use</h2>
-        <p class="muted small-print">How many in the family use each look, so you know which ones to improve. Counts only: it never shows who uses which look.</p>
-        <button class="small" id="familyLooksGo">Count the looks</button><div id="familyLooksOut"></div></div>`;
-    // 1. The keys, 2. save them for everyone, 3. the family list.
-    org.prepend($("#bibleTextCard"));
+    // Everyday things first: the people, the code to join, then the Bible keys and look counts.
+    org.innerHTML = `
+      <details class="set-part" id="familyPanel" open><summary><h2>My family</h2><small>Who's in, passwords, helper use</small></summary>
+        <div id="familyPanelBody"><p class="muted small-print">Loading…</p></div></details>
+      <details class="set-part" id="familyCode"><summary><h2>Family code</h2><small>Invite someone new</small></summary>
+        <p class="muted small-print">Give this code to anyone you want in the family. They tap "New here? Start with the family code" on the sign-in screen, then use their own email and password. They never see your Bible key.</p>
+        <div id="familyCodeBody"><p class="muted small-print">Loading…</p></div></details>
+      <details class="set-part" id="familyLooks"><summary><h2>Looks in use</h2><small>How many use each one</small></summary>
+        <p class="muted small-print">Counts only: it never shows who uses which look.</p>
+        <button class="small" id="familyLooksGo">Count the looks</button><div id="familyLooksOut"></div></details>`;
+    // The Bible keys part moves here from Reading, with its "save for everyone" button.
+    const keys = $("#bibleTextCard");
+    keys.classList.remove("card");
+    $("#familyCode").after(keys);
+    keys.insertAdjacentHTML(
+      "beforeend",
+      `<div id="familyKeyCard"><h3>For the whole family</h3>
+        <p class="muted small-print">Tapping Save, or turning a version on or off, saves it for the whole family by itself. Everyone's reading counts toward your 5,000 a month.</p>
+        <p class="small-print" id="familyKeyMsg">${store.get("familySyncedAt") ? "Saved for the whole family ✓" : ""}</p>
+        <button class="small" id="shareFamilyKey">Save for the family again</button></div>`,
+    );
     $("#bibleTextCard").hidden = false;
     $("#organizerBox").hidden = false;
     $("#organizerBox").addEventListener("toggle", () => {

@@ -117,33 +117,11 @@ try {
   check("birthday: no errors", errors.length === 0, errors.join(" | "));
   await ctx.close();
 
-  // Their own birthday (month and day saved in Settings): a party and "I love you".
-  ({ ctx, page, errors } = await open("2026-03-14T15:00:00Z", {}, { birthday: "03-14" }));
-  await page.waitForTimeout(4300);
+  // The app asks for names only, never birthdays.
+  ({ ctx, page, errors } = await open("2026-03-14T15:00:00Z"));
   check(
-    "their birthday: Happy birthday by name, and I love you",
-    /Happy birthday, Mary!.*I love you/.test(await said(page)),
-    await said(page),
-  );
-  check(
-    "their birthday: party hat and confetti",
-    /party-hat/.test(await cls(page)) && /confetti/.test(await cls(page)),
-  );
-  await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]")?.click());
-  await page.waitForTimeout(300);
-  check(
-    "Settings shows their birthday",
-    (await page.$eval("#setBdayM", (s) => s.value)) === "3" &&
-      (await page.$eval("#setBdayD", (s) => s.value)) === "14",
-  );
-  await page.$eval("#setBdayM", (s) => {
-    s.value = "7";
-    s.dispatchEvent(new Event("change"));
-  });
-  await page.waitForTimeout(100);
-  check(
-    "changing it saves month and day only",
-    (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).birthday)) === "07-14",
+    "no birthday question in Settings",
+    !/birthday/i.test(await page.textContent("#view-settings .set-part:has(#userName)")),
   );
   await ctx.close();
 

@@ -41,7 +41,8 @@ try {
   const lockCard = async () => {
     await go("settings");
     await page.evaluate(() => {
-      document.querySelector("#lockCard").closest("details.set-group").open = true;
+      for (let d = document.querySelector("#lockCard"); d; d = d.parentElement?.closest("details"))
+        if (d.matches("details")) d.open = true;
       document.querySelector("#lockCard").scrollIntoView({ block: "center" });
     });
     await page.waitForTimeout(200);

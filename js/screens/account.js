@@ -181,7 +181,7 @@ export function renderAccount() {
     }
     $("#saveEmail").disabled = false;
   });
-  // Grown-up settings (Bible keys, invite links) live in a closed "Family organizer tools" box,
+  // Grown-up settings (Bible keys, invite links) live in a closed "Family tools" part,
   // so everyone else just signs in and reads.
   const org = $("#organizerBody");
   if (org && !org.dataset.ready) organizerGate(org);
