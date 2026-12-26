@@ -8,7 +8,7 @@
 //   w:     an original-language word, [word, say, strongs, means, text, source keys?]
 //   why:   "why scholars debate this", a short plain explainer, only where careful scholars
 //          really disagree (who wrote it, when, to whom, or what it means)
-//   views: the main views, [name, text, source keys?]; common: the ground everyone shares
+//   views: the main views, [name, text, source keys?, true for a view from another faith]; common: the ground everyone shares
 //   refs:  cross-references, [chapter key, label, why]
 // A book file gives its sources once, and `use` lists the source keys cited by default.
 export function makeBook({ lang, sources, use }, chapters) {
@@ -38,7 +38,7 @@ function buildSections(x, s, lang) {
   if (x.why || x.views?.length) {
     const items = [];
     if (x.why) items.push({ head: "Why scholars debate this", who: "Why it's debated", extra: true, src: s(x.whySrc), text: x.why });
-    for (const [head, text, src] of x.views || []) items.push({ head, src: s(src), text });
+    for (const [head, text, src, other] of x.views || []) items.push({ head, src: src?.length || !other ? s(src) : [], text, ...(other && { other }) });
     if (x.common) items.push({ head: "Common ground", who: "Common ground", src: s(x.commonSrc), text: x.common });
     sections.push({ id: "views", title: "Scholars and views", items });
   }
