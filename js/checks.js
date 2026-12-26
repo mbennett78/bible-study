@@ -1,0 +1,37 @@
+// Quick check questions written chapter by chapter. Each book has its own file in js/checks,
+// which loads only when a Quick check needs it, so the app itself stays light. A chapter with a
+// set here uses that set alone; other chapters use the questions in trivia-bank.js.
+//
+// A chapter is a list of either:
+//   "job1a"                                  a question already in trivia-bank.js, by its id
+//   [question, right, wrong, wrong, wrong, verse]
+//                                            verse is "7" or "3-5"; the game shuffles the choices
+// Every question is about the chapter itself, with one right answer in its words, true in both
+// the NASB and the ESV, and none on a point where churches differ. At least six to a chapter, so
+// two rounds in a row are always different (tests/unit/trivia.test.js).
+import { TRIVIA } from "./trivia-bank.js";
+import { BOOK_BY_ID } from "./books.js";
+
+export const CHECK_BOOKS = new Set(["JOB"]);
+export const CHECKS = {}; // "JOB.3" -> its questions, once the book is loaded
+
+// A question keeps its id for as long as its wording stays the same, wherever it sits in the list.
+const idFor = (ref, text) => { let h = 5381; for (const c of text) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return `${ref}-${h.toString(36)}`; };
+const inBank = new Map(TRIVIA.map((q) => [q.id, q]));
+
+export function readChecks(book, chapters) {
+  const out = {};
+  for (const [ch, rows] of Object.entries(chapters)) {
+    const ref = `${book}.${ch}`;
+    out[ref] = rows.map((row) => {
+      if (typeof row === "string") return inBank.get(row);
+      const [q, right, w1, w2, w3, verse] = row;
+      return { id: idFor(ref, q), refs: [ref], kind: "fact", q, choices: [right, w1, w2, w3], a: 0, why: `${BOOK_BY_ID[book].name} ${ch}:${verse}` };
+    });
+  }
+  return out;
+}
+
+// Offline before the book was ever opened: the older questions still work.
+export const loadChecks = (book) => (!CHECK_BOOKS.has(book) || CHECKS[`${book}.1`] ? Promise.resolve()
+  : import(`./checks/${book.toLowerCase()}.js`).then((m) => { Object.assign(CHECKS, readChecks(book, m.default)); }, () => {}));

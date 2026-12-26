@@ -102,6 +102,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["8:6", "The very flame of the LORD", "Possibly the only mention of God's name in the Song."],
       ["8:7", "Many waters cannot quench love", "Floods cannot put out love, and rivers cannot sweep it away. Even all of a person's wealth could not buy it."],
     ],
+    bg: [["A seal over the heart", "A seal was a small carved stone that made its owner's mark in clay. People wore it on a cord near the heart or on the hand, and they did not let it go (8:6). Thousands of them have been found. She is asking to be kept close always, like the thing he would never lose.", "strong", ["carr", "longmanS"]]],
     w: [["שַׁלְהֶבֶתְיָה", "shalhevetyah", "H7957", "flame of the LORD, mighty flame", "The word ends with \"-yah,\" a short form of God's name. It may mean \"a mighty flame\" or \"the flame of the LORD,\" suggesting that true love comes from God.", ["halot", "longmanS"]]],
     refs: [["ROM.8", "Romans 8:35-39", "Nothing can separate us from the love of God"], ["1CO.13", "1 Corinthians 13:7-8", "Love never fails"], ["1JN.4", "1 John 4:7-8", "Love is from God"]],
   },

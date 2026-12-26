@@ -200,3 +200,13 @@ test("fuller notes cover every verse in order, stay short, and name the books th
     assert.ok(LONGER[key] ? next === LONGER[key] + 1 : !verseExists(book, Number(chapter), next), `${key}: verse ${next} has no note`);
   }
 });
+
+test("every chapter has Verse by verse and Background notes, so no study button opens empty", async () => {
+  const { loadBookNotes, notesFor } = await import("../../js/notes.js");
+  for (const b of BOOKS) {
+    await loadBookNotes(b.id);
+    for (let c = 1; c <= b.chapters; c++) {
+      for (const id of ["verses", "history"]) assert.ok(notesFor(b.id, c)?.sections.find((s) => s.id === id)?.items.length, `${b.id}.${c}: ${id}`);
+    }
+  }
+});

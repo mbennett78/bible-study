@@ -41,6 +41,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["3:17", "He will rejoice over you with shouts of joy", "The LORD your God is with you, a mighty Savior. He delights in you, quiets you with His love, and rejoices over you with singing."],
       ["3:20", "I will give you renown and praise among all the peoples", "God will bring His people home and give them honor and praise among all the peoples of the earth."],
     ],
+    bg: [["From beyond the rivers of Ethiopia", "\"Ethiopia\" here is Cush, the land south of Egypt along the Nile, in today's Sudan. To people in Jerusalem it was about as far away as anyone could go. Zephaniah says that worshipers will come to God even from there (3:10). In Acts 8 a man from that same part of the world comes to worship and learns about Jesus.", "good", ["robertson", "baker2"]]],
     w: [["רָנַן", "ranan", "H7442", "to sing, shout for joy", "Used of a joyful ringing cry. In 3:14 Zion sings; in 3:17 God Himself sings over her.", ["halot", "robertson"]]],
     refs: [["GEN.11", "Genesis 11:1-9", "Babel"], ["ACT.2", "Acts 2", "Many languages praise God"], ["ISA.62", "Isaiah 62:5", "God rejoices over you"], ["LUK.15", "Luke 15:7", "Joy in heaven"]],
   },
