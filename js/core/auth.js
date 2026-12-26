@@ -382,7 +382,7 @@ export async function signOut() {
 // anyone can change the family's Bible settings.
 export const isOrganizer = async () => (await familyRole()) === "organizer";
 
-// "organizer"; "admin" (someone the organizer chose to help run the family, with a few of the same
+// "organizer"; "admin", shown as Coordinator (someone the organizer chose to help run the family, with a few of the same
 // tools); or "" for everyone else. It only decides what the app shows: Supabase checks every request.
 export async function familyRole() {
   if (!authEnabled) return "";

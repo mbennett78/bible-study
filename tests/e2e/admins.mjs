@@ -1,4 +1,4 @@
-// Admins: the organizer can make someone an admin, who then sees a smaller set of Family tools.
+// Coordinators ("admin" in the code): the organizer can make someone a coordinator, who then sees a smaller set of Family tools.
 // (What Supabase itself allows is checked in tests/unit/familyadmin.test.js.)
 // Run: node tests/e2e/admins.mjs
 import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
@@ -68,7 +68,10 @@ try {
     check("nothing changes before the second tap", !people[1].app?.role);
     await row(page, "Boaz").locator("[data-go]").click();
     await row(page, "Boaz").locator(".pc-badge").waitFor();
-    check("Boaz is an admin now", (await row(page, "Boaz").locator(".pc-badge").textContent()) === "Admin");
+    check(
+      "Boaz is a coordinator now",
+      (await row(page, "Boaz").locator(".pc-badge").textContent()) === "Coordinator",
+    );
     check("no page errors", !page.errors.length, page.errors.join(" | "));
     await ctx.close();
   }

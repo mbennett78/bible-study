@@ -120,7 +120,7 @@ supabase functions deploy family-admin --no-verify-jwt
 The same function lets people delete their own account, after it checks their password. The
 organizer's account can't be deleted that way.
 
-To let someone help run the family, tap "Make an admin" beside their name in My family. They get a smaller
+To let someone help run the family, tap "Make a coordinator" beside their name in My family. They get a smaller
 "Family tools" (see docs/SECURITY.md), and you can stop it any time.
 
 (`--no-verify-jwt` lets someone who has no account yet join with the family code. The function checks

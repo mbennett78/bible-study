@@ -1,5 +1,5 @@
 // Family tools. The organizer sees them all: the member list, the family code, the Bible versions and
-// the looks. An admin the organizer chose sees the member list and the family code.
+// the looks. A coordinator the organizer chose sees the member list and the family code.
 import { authEnabled, familyAdmin, familyRole, setFamilyKey } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -42,7 +42,7 @@ export async function saveForFamily() {
 /* ---------- Opening the tools ---------- */
 
 // Decides whether to show the organizer's tools.
-//   1. Ask the account whether this is the organizer or an admin. For everyone else, hide them.
+//   1. Ask the account whether this is the organizer or a coordinator (marked "admin" in Supabase). For everyone else, hide them.
 //   2. Draw the parts: the family, the family code and the looks count.
 //   3. Move the Bible keys here from Reading.
 //   4. Load the lists when the tools are opened, not before.
@@ -100,7 +100,7 @@ export async function organizerGate(org) {
   });
 }
 
-// The smaller set of tools for an admin.
+// The smaller set of tools for a coordinator.
 function showAdminTools(org) {
   org.innerHTML = `
       <p class="muted small-print">You can help people get in. The organizer looks after everything else.</p>
@@ -280,7 +280,7 @@ async function renderFamilyPanel() {
     return;
   }
   const h = r.helper;
-  const mayHelp = (p) => organizerHere || (!p.organizer && !p.admin); // an admin helps ordinary members
+  const mayHelp = (p) => organizerHere || (!p.organizer && !p.admin); // a coordinator helps ordinary members
   const people = Array.isArray(r.people) ? r.people : [];
   // The family list still shows when the helper's usage can't be read.
   body.innerHTML = `${
@@ -298,9 +298,9 @@ async function renderFamilyPanel() {
     <ul class="fam-list">${people
       .map(
         (p) => `<li data-id="${p.id}">
-      <div class="fam-who"><strong>${esc(p.name || String(p.email || "").split("@")[0])}</strong>${p.organizer ? ` <span class="pc-badge">Organizer</span>` : p.admin ? ` <span class="pc-badge">Admin</span>` : ""}
+      <div class="fam-who"><strong>${esc(p.name || String(p.email || "").split("@")[0])}</strong>${p.organizer ? ` <span class="pc-badge">Organizer</span>` : p.admin ? ` <span class="pc-badge">Coordinator</span>` : ""}
         <small>${esc(p.email)} · last signed in ${esc(when(p.lastSignIn))}${typeof p.asked === "number" ? ` · ${p.asked} helper question${p.asked === 1 ? "" : "s"} this month` : ""}${p.tempPassword ? " · has a temporary password" : ""}</small></div>
-      <div class="fam-acts">${mayHelp(p) ? `<button class="small" data-fam-pw>New password</button><button class="small" data-fam-email>New email</button>` : ""}${organizerHere && !p.organizer ? `<button class="small" data-fam-admin="${p.admin ? "stop" : "make"}">${p.admin ? "Stop being an admin" : "Make an admin"}</button><button class="small danger" data-fam-rm>Remove</button>` : ""}</div>
+      <div class="fam-acts">${mayHelp(p) ? `<button class="small" data-fam-pw>New password</button><button class="small" data-fam-email>New email</button>` : ""}${organizerHere && !p.organizer ? `<button class="small" data-fam-admin="${p.admin ? "stop" : "make"}">${p.admin ? "Stop being a coordinator" : "Make a coordinator"}</button><button class="small danger" data-fam-rm>Remove</button>` : ""}</div>
       <div class="fam-form" hidden></div></li>`,
       )
       .join("")}</ul>
@@ -365,25 +365,25 @@ function newEmailFor(li) {
   );
 }
 
-// Makes someone an admin, or stops it, after saying what that means.
+// Makes someone a coordinator, or stops it, after saying what that means.
 function changeAdmin(li) {
   const who = esc(li.querySelector("strong").textContent),
     make = li.querySelector("[data-fam-admin]").dataset.famAdmin === "make";
   openPersonForm(
     li,
     make
-      ? `<p><strong>Make ${who} an admin?</strong></p>
+      ? `<p><strong>Make ${who} a coordinator?</strong></p>
       <p class="small-print"><strong>They can:</strong> see everyone's name and email, see and send the family code, add someone, and give a regular member a new password or email.</p>
-      <p class="small-print"><strong>They can't:</strong> change your account or another admin's, remove anyone, make admins, change the family code, or see the Bible keys.</p>
+      <p class="small-print"><strong>They can't:</strong> change your account or another coordinator's, remove anyone, choose coordinators, change the family code, or see the Bible keys.</p>
       <p class="muted small-print">Choose someone you trust: a new password or email would let them into that person's account. You can stop it any time.</p>`
-      : `<p><strong>Stop ${who} being an admin?</strong></p><p class="small-print">Family tools goes away for them. Their own reading, notes and journal stay.</p>`,
+      : `<p><strong>Stop ${who} being a coordinator?</strong></p><p class="small-print">Family tools goes away for them. Their own reading, notes and journal stay.</p>`,
     async () => {
       const res = await familyAdmin("role", { id: li.dataset.id, admin: make });
       if (res?.ok) setTimeout(renderFamilyPanel, 1800); // time to read the message first
       return res;
     },
     make ? "Done ✓ They'll see Family tools the next time they open the app." : "Done ✓",
-    make ? "Make an admin" : "Stop",
+    make ? "Make a coordinator" : "Stop",
   );
 }
 
