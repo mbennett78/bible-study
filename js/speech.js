@@ -152,44 +152,97 @@ export class Reader {
   }
 }
 
-// Listens for a few short commands. Pauses itself while the app is speaking
-// so it doesn't hear its own voice.
-// Talk instead of type: fills a text box from the microphone until stopped.
 // Talk instead of type: fills a text box from the microphone until stopped.
 //   before(): may show an explanation first; return false to cancel (runs before the
 //             device's own microphone question).
-//   onError(kind): "denied" (microphone not allowed), "nomic", or "other".
-export function dictateInto(field, button, { before, onError } = {}) {
+//   onStart(): just before listening starts (quiet anything that's talking).
+//   onError(kind): "denied" (microphone not allowed), "nomic", "silent" (it listened but
+//             never heard anything), or "other".
+//   live: show the words while they're being said, not only at the end of each sentence.
+// iPhones and iPads can start listening and then never send a word, an error or an end,
+// mostly when the app is opened from the Home Screen (WebKit bugs 225298 and 321436). So
+// nothing here waits on the device: every wait has a time limit, after which the microphone
+// lets go by itself. Returns { stop, cancel }; cancel also ignores words still on their way.
+export const LISTEN_LIMITS = { ask: 15e3, hear: 8e3, speech: 15e3, quiet: 20e3, finish: 2500 };
+export function dictateInto(field, button, { before, onStart, onError, live = false, limits = {} } = {}) {
   if (!canListen) return null;
-  let rec = null;
-  const stop = () => { try { rec?.stop(); } catch { /* stopped */ } rec = null; button.classList.remove("on"); button.setAttribute("aria-pressed", "false"); };
+  const wait = { ...LISTEN_LIMITS, ...limits };
+  let now = null; // the listening going on now
+  let asking = false; // the explanation is showing
+  const show = (on) => { button.classList.toggle("on", on); button.setAttribute("aria-pressed", String(on)); };
+  // Lets go of a session for good: nothing it sends later counts.
+  const drop = (s) => {
+    clearTimeout(s.timer); s.over = true;
+    if (now === s) { now = null; show(false); }
+    try { s.rec.abort(); } catch { /* already stopped */ }
+  };
+  const fail = (s, kind) => { if (s.over) return; const mine = now === s; drop(s); if (mine && kind) onError?.(kind); };
+  const arm = (s, ms) => { clearTimeout(s.timer); s.timer = setTimeout(() => fail(s, s.heard ? "" : "silent"), ms); };
+  // Stop listening, but keep the last words the device is still working out.
+  const stop = () => {
+    const s = now;
+    if (!s) return;
+    now = null; show(false);
+    clearTimeout(s.timer); s.timer = setTimeout(() => drop(s), wait.finish);
+    try { s.rec.stop(); } catch { drop(s); }
+  };
+  let last = null;
+  const cancel = () => { if (last && !last.over) drop(last); };
+  const put = (text) => { field.value = text; writing = true; field.dispatchEvent(new Event("input", { bubbles: true })); writing = false; };
+  let writing = false;
+  const join = (a, b) => (a && !/\s$/.test(a) ? `${a} ${b}` : a + b);
+  // Typing while it listens: keep what they typed, and add the next words after it.
+  field.addEventListener("input", () => { if (!writing && last && !last.over) { last.base = field.value; last.from = last.count; } });
+  const begin = () => {
+    cancel();
+    onStart?.();
+    let rec;
+    try { rec = new Recognition(); } catch { onError?.("other"); return; }
+    const s = { rec, base: field.value, from: 0, count: 0, heard: false, over: false, timer: 0 };
+    rec.lang = "en-US"; rec.continuous = true; rec.interimResults = live;
+    rec.onstart = rec.onaudiostart = () => { if (now === s && !s.heard) arm(s, wait.hear); };
+    rec.onspeechstart = () => { if (now === s && !s.heard) arm(s, wait.speech); };
+    rec.onresult = (ev) => {
+      if (s.over) return;
+      s.count = ev.results.length;
+      const said = live
+        ? [...ev.results].slice(s.from).map((r) => r[0].transcript.trim()).filter(Boolean).join(" ")
+        : ev.results[ev.results.length - 1][0].transcript.trim();
+      if (!said) return;
+      s.heard = true;
+      if (now === s) arm(s, wait.quiet);
+      put(join(live ? s.base : field.value, said));
+    };
+    rec.onend = () => fail(s, s.heard ? "" : "silent");
+    rec.onerror = (ev) => fail(s,
+      ev.error === "not-allowed" || ev.error === "service-not-allowed" ? "denied"
+        : ev.error === "audio-capture" ? "nomic"
+          : s.heard ? "" : ev.error === "no-speech" || ev.error === "aborted" ? "silent" : "other");
+    now = last = s;
+    show(true);
+    arm(s, wait.ask); // the device may be asking to use the microphone
+    try { rec.start(); } catch { fail(s, "other"); }
+  };
   button.addEventListener("click", async (e) => {
     e.preventDefault();
-    if (rec) { stop(); return; }
-    if (before && !(await before())) return;
-    rec = new Recognition();
-    rec.lang = "en-US"; rec.continuous = true; rec.interimResults = false;
-    rec.onresult = (ev) => {
-      const said = ev.results[ev.results.length - 1][0].transcript.trim();
-      if (!said) return;
-      field.value = (field.value && !/\s$/.test(field.value) ? field.value + " " : field.value) + said;
-      field.dispatchEvent(new Event("input", { bubbles: true }));
-    };
-    rec.onend = () => stop();
-    rec.onerror = (ev) => {
-      stop();
-      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") onError?.("denied");
-      else if (ev.error === "audio-capture") onError?.("nomic");
-      else if (ev.error !== "no-speech" && ev.error !== "aborted") onError?.("other");
-    };
-    try { rec.start(); button.classList.add("on"); button.setAttribute("aria-pressed", "true"); } catch { stop(); onError?.("other"); }
+    if (now) { stop(); return; }
+    if (!before) { begin(); return; }
+    if (asking) return;
+    asking = true;
+    let ok = false;
+    try { ok = await before(); } finally { asking = false; }
+    if (ok) begin();
   });
-  return stop;
+  // Leaving the app lets go of the microphone too.
+  window.addEventListener("pagehide", cancel);
+  return { stop, cancel };
 }
 
+let voiceReady = false; // a tap has already let the app talk
 // Says one short piece of text aloud (an answer from the study buddy), in the chosen voice.
 export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, onDone } = {}) {
   if (!canSpeak) { onDone?.(); return; }
+  voiceReady = true;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const voice = pickVoice(voiceName);
@@ -199,8 +252,19 @@ export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, onDone } =
   u.onend = u.onerror = () => onDone?.();
   speechSynthesis.speak(u);
 }
+// iPhones and iPads only let an app talk after a tap has started it once. Buddy's answers come
+// a moment after the tap on Send, so a silent word said during that tap opens the way.
+export function readyVoice() {
+  if (!canSpeak || voiceReady) return;
+  voiceReady = true;
+  const u = new SpeechSynthesisUtterance(" ");
+  u.volume = 0;
+  speechSynthesis.speak(u);
+}
 export function stopSaying() { if (canSpeak) speechSynthesis.cancel(); }
 
+// Listens for a few short commands. Pauses itself while the app is speaking
+// so it doesn't hear its own voice.
 export class Commands {
   constructor(handlers) {
     this.handlers = handlers;

@@ -7,13 +7,14 @@ import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./bookstats.js";
 import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./text.js";
 import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./paths.js";
 import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
-import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying } from "./speech.js";
+import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying, readyVoice } from "./speech.js";
 import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy.js";
 import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.js";
 import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddygrow.js";
 import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
-import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
+import { planRound, knowledgeRating } from "./trivia.js";
+import { CHECK_BOOKS, loadChecks } from "./checks.js";
 import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
 import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
 import { notesFor as shortNotes, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
@@ -1609,13 +1610,33 @@ function renderJournal() {
   old.append(saved);
   inner.append(old);
 }
+// What to say when talking didn't work. Typing always does, and so does the keyboard's own microphone.
+const KEYBOARD_MIC = "tap the 🎤 on your keyboard. It types what you say.";
+const MIC_SAYS = {
+  silent: `I didn't hear anything, so I stopped listening. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+  other: `The microphone didn't start this time. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+  nomic: "I couldn't find a microphone on this device. You can type instead.",
+  denied: `The microphone is off for Bible Study. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+};
+// Anything reading aloud goes quiet, so the microphone doesn't hear it.
+function hush() {
+  if (reader.playing) { reader.pause(); syncPlayBtn(false); }
+  stopSaying(); buddy.talking(false);
+}
 // A microphone button beside a text box: talk instead of type (where the browser allows it).
 function addMic(wrap, ta) {
   if (!canListen) return;
   const b = Object.assign(document.createElement("button"), { type: "button", className: "mic-btn", textContent: "🎤 Talk" });
   b.setAttribute("aria-label", "Talk instead of type"); b.setAttribute("aria-pressed", "false");
-  wrap.append(b);
-  dictateInto(ta, b);
+  const note = Object.assign(document.createElement("p"), { className: "muted small-print", hidden: true });
+  note.setAttribute("role", "status");
+  wrap.append(b, note);
+  // Notes are written slowly: a long quiet spell is fine once it has heard something.
+  dictateInto(ta, b, {
+    limits: { hear: 12e3, speech: 30e3, quiet: 60e3 },
+    onStart: () => { note.hidden = true; hush(); },
+    onError: (kind) => { note.textContent = MIC_SAYS[kind] || MIC_SAYS.other; note.hidden = false; },
+  });
 }
 
 /* ---------- Study partner: the built-in Bible helper, or the person's own AI ---------- */
@@ -1785,10 +1806,13 @@ function buddyTogether() {
   if (p) propNews = p;
 }
 let scaredOf = "", scaredAt = 0;
+let partnerDictation = null; // Buddy's microphone, where the device has one
 async function sendChat() {
   const q = $("#partnerQ").value.trim();
   if (!q) { $("#partnerQ").focus(); return; }
   if (chatBusy) return;
+  partnerDictation?.cancel(); // sent: stop listening, and don't let late words refill the box
+  if (store.get("helperSpeak")) readyVoice();
   chatBubble("me", q);
   $("#partnerQ").value = "";
   // A simple thank-you: hearts from him, and a warm reply right away (no need to look anything up).
@@ -1957,6 +1981,7 @@ chatSheet.addEventListener("click", (e) => {
 chatSheet.addEventListener("close", () => {
   const chat = chatSheet.querySelector(".chat"); if (chat) $("#partnerBox").append(chat);
   chatSheet.classList.remove("side");
+  partnerDictation?.stop();
   buddy.chatting(false); buddy.place();
 });
 // On iPad the chat slides in as a panel over the right side of the page (the reading keeps
@@ -2214,9 +2239,25 @@ function explainMic() {
       <button type="button" class="big-btn" id="micOk">OK, let's talk</button>
       <button type="button" class="wb-new" id="micNo">I'll type instead</button>`;
     micSheet.showModal();
-    $("#micOk").onclick = () => { store.set("micExplained", true); micSheet.close(); done(true); };
+    $("#micOk").onclick = () => { store.set("micExplained", true); done(true); micSheet.close(); };
     $("#micNo").onclick = () => { micSheet.close(); done(false); };
+    micSheet.addEventListener("close", () => done(false), { once: true }); // closed any other way
   });
+}
+// A small note in the chat. Only the newest one stays, so they never pile up.
+let lastNotice = null;
+function chatNotice(text) {
+  lastNotice?.remove();
+  lastNotice = chatBubble("them", text, "notice");
+}
+// The speaker button: on, he reads his newest message right away and every answer after it.
+function readAnswersAloud(on) {
+  store.set("helperSpeak", on);
+  if (!on) { stopSaying(); buddy.talking(false); chatNotice("Okay, I'll stop reading my answers out loud."); return; }
+  partnerDictation?.stop();
+  const newest = [...document.querySelectorAll("#chatLog .chat-row.them:not(.notice):not(.typing) .chat-bubble")].pop();
+  chatNotice("I'll read my answers out loud. Tap 🔊 to stop. Can't hear me? Turn up the volume, and check that your phone isn't on silent.");
+  if (newest) buddySpeak(newest.textContent);
 }
 function micTrouble(kind) {
   if (kind === "denied") {
@@ -2229,19 +2270,18 @@ function micTrouble(kind) {
       <button type="button" class="big-btn" id="micOk">OK</button>`;
     micSheet.showModal();
     $("#micOk").onclick = () => micSheet.close();
-  } else if (kind === "nomic") chatBubble("them", "I couldn't find a microphone on this device. You can type your question instead.", "notice");
-  else chatBubble("them", "I couldn't hear that. Tap 🎤 and try again, or type your question.", "notice");
+  } else chatNotice(MIC_SAYS[kind] || MIC_SAYS.other);
 }
 
 if ($("#partnerBox")) {
   renderPartnerPicks();
   resetChat();
-  if (canListen) { $("#partnerMic").hidden = false; dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onError: micTrouble }); }
+  if (canListen) { $("#partnerMic").hidden = false; partnerDictation = dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onStart: hush, onError: micTrouble, live: true }); }
   if (canSpeak) {
     const sp = $("#partnerSpeak");
     const sync = () => { const on = Boolean(store.get("helperSpeak")); sp.setAttribute("aria-pressed", String(on)); sp.textContent = on ? "🔊" : "🔈"; sp.setAttribute("aria-label", on ? "Reading answers aloud: on" : "Read answers aloud"); };
     sp.hidden = false; sync();
-    sp.addEventListener("click", () => { store.set("helperSpeak", !store.get("helperSpeak")); sync(); if (!store.get("helperSpeak")) { stopSaying(); buddy.talking(false); } });
+    sp.addEventListener("click", () => { readAnswersAloud(!store.get("helperSpeak")); sync(); });
   }
   $("#partnerGo").addEventListener("click", sendChat);
   $("#partnerBox").addEventListener("toggle", () => { if ($("#partnerBox").open && builtIn(currentPartner())) checkHelperStanding(); });
@@ -3428,24 +3468,38 @@ document.querySelectorAll("[data-margin-go]").forEach((b) => b.addEventListener(
 
 /* ---------- Trivia ---------- */
 const triviaDlg = $("#trivia");
+// Every question they've been asked, newest first.
+const askedBefore = () => { const t = store.get("trivia"); return [...new Set([...t.recent, ...Object.keys(t.seen || {})])]; };
 function updateTriviaHint() {
   const { book, chapter } = store.get("last");
   $("#triviaBtn").classList.remove("glow");
-  const n = pickQuestions({ isRead: (k) => isReadKey(k), current: { book, chapter }, count: 99 }).length;
-  $("#triviaHint").textContent = n ? `${Math.min(5, n)} quick questions on what you just read` : "A quick check for this chapter is coming soon";
+  const ready = CHECK_BOOKS.has(book) || planRound({ isRead: isReadKey, current: { book, chapter } }).total;
+  $("#triviaHint").textContent = "A few questions on what you just read";
+  // No questions on this chapter yet: leave the card out rather than promise it.
+  $("#triviaBtn").classList.toggle("no-check", !ready);
 }
 function isReadKey(k) { const [b, c] = k.split("."); return store.isRead(b, Number(c)); }
-function startTrivia() {
-  const current = store.get("last");
-  const qs = pickQuestions({ isRead: isReadKey, current, pathId: store.get("activePath"), recent: store.get("trivia").recent, seen: store.get("trivia").seen || {} });
+// mode: "new" questions on this chapter, "others" from other chapters, or the same ones "again".
+async function startTrivia(mode = "new") {
+  const { book, chapter } = store.get("last"), current = { book, chapter };
+  const where = `${BOOK_BY_ID[book].name} ${chapter}`;
+  $("#triviaTitle").textContent = "Quick check";
+  if (!triviaDlg.open) { $("#triviaBody").innerHTML = `<p class="trivia-empty">Getting your questions...</p>`; triviaDlg.showModal(); }
+  await loadChecks(book);
+  if (mode === "others") await Promise.all([...CHECK_BOOKS].filter((b) => b !== book && store.readCount(b)).sort(() => Math.random() - 0.5).slice(0, 4).map(loadChecks));
+  if (!triviaDlg.open) return;
+  const plan = (m) => planRound({ isRead: isReadKey, current, asked: askedBefore(), mode: m });
+  const { qs, total } = plan(mode);
   const results = [];
   let i = 0;
-  $("#triviaTitle").textContent = "Quick check";
   const body = $("#triviaBody");
   const kindLabel = { fact: "From your reading", connection: "Connecting passages", geography: "Places then and now", history: "History" };
   function showQ() {
     if (!qs.length) {
-      body.innerHTML = `<p class="trivia-empty">Questions for ${esc(BOOK_BY_ID[current.book].name)} ${current.chapter} aren't written yet. The bank has ${bankSize()} questions so far, starting with Genesis, Job and John, and it grows book by book. Mark chapters as read and their questions unlock.</p>`;
+      body.innerHTML = total
+        ? `<div class="trivia-score"><h3>You've answered them all</h3><p>There are no more new questions on ${esc(where)} right now. Nice work!</p>${nextButtons()}</div>`
+        : `<div class="trivia-score"><p class="trivia-empty">Questions for ${esc(where)} aren't written yet. More are being added, book by book.</p>${nextButtons()}</div>`;
+      wireNext();
       return;
     }
     if (i >= qs.length) return showScore();
@@ -3457,9 +3511,18 @@ function startTrivia() {
       <p class="trivia-why" hidden></p>`;
     body.querySelectorAll("[data-k]").forEach((btn) => btn.addEventListener("click", () => answer(Number(btn.dataset.k))));
   }
+  // What they can do next: new questions while there are any, never the same ones unasked.
+  function nextButtons() {
+    const more = plan("new").qs.length > 0;
+    const primary = more ? ["new", "New questions"] : plan("others").qs.length ? ["others", "Questions from other chapters"] : null;
+    return `${primary ? `<button type="button" class="trivia-next" data-round="${primary[0]}">${primary[1]}</button>` : ""}
+      ${!more && total ? `<button type="button" class="${primary ? "small trivia-again" : "trivia-next"}" data-round="again">Go over ${esc(where)} again</button>` : ""}`;
+  }
+  function wireNext() { body.querySelectorAll("[data-round]").forEach((b) => b.addEventListener("click", () => startTrivia(b.dataset.round))); }
   function answer(k) {
     const q = qs[i];
     const right = k === q.a;
+    store.askedQuestion(q.id); // kept right away, so closing partway doesn't bring it back as new
     results.push({ id: q.id, right });
     body.querySelectorAll("[data-k]").forEach((btn) => {
       btn.disabled = true;
@@ -3483,24 +3546,23 @@ function startTrivia() {
     // Start the score at the top, so the header picture isn't half scrolled away.
     requestAnimationFrame(() => { for (let el = body; el; el = el.parentElement) { if (el.scrollTop) el.scrollTop = 0; if (el.tagName === "DIALOG") break; } });
     const keepRec = keepingRecord();
-    store.recordTrivia(results, `${BOOK_BY_ID[current.book].name} ${current.chapter}`, keepRec);
+    store.recordTrivia(results, where, keepRec);
     const score = results.filter((r) => r.right).length;
     const r = knowledgeRating(store.get("trivia"));
     const great = score / results.length >= 0.8;
-    const fresh = qs.filter((q) => !q.review).length;
+    const done = total && !plan("new").qs.length;
     body.innerHTML = `<div class="trivia-score">
       <p class="big">${score}/${results.length}</p>
       <p>${great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
-      <p class="muted small-print">${fresh === qs.length ? "All new questions this round." : `${fresh} new question${fresh === 1 ? "" : "s"} and ${qs.length - fresh} review.`}</p>
+      ${done ? `<p>You've now answered every question on ${esc(where)}.</p>` : ""}
       ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My reading.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
       ${missedHtml(results)}
-      <button class="trivia-next" id="playAgain">Play again with new questions</button></div>`;
-    $("#playAgain").addEventListener("click", startTrivia);
+      ${nextButtons()}</div>`;
+    wireNext();
     body.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => { triviaDlg.close(); jumpTo(JSON.parse(b.dataset.read)); }));
     celebrate(great ? "big" : "small");
   }
   showQ();
-  if (!triviaDlg.open) triviaDlg.showModal();
   body.querySelector(".trivia-q")?.focus(); // start on the question, not the Close button
 }
 // "Genesis 1:3–5" or "John 1:29; Isaiah 53:7" with nothing else: a reference, not an explanation.
@@ -3520,7 +3582,7 @@ function missedHtml(results) {
     return `<li><span>${esc(q.q)}</span><strong>${esc(q.choices[q.a])}</strong>${r ? `<button type="button" class="small quiet-link" data-read='${esc(JSON.stringify({ book: r.book, chapter: r.chapter, verse: r.verse }))}'>📖 Read ${esc(r.label)}</button>` : ""}</li>`;
   }).join("")}</ul></div>`;
 }
-$("#triviaBtn").addEventListener("click", startTrivia);
+$("#triviaBtn").addEventListener("click", () => startTrivia());
 $("#triviaClose").addEventListener("click", () => triviaDlg.close());
 const keepingRecord = () => store.get("knowledgeRecord") !== false;
 // How someone is growing: their last rounds as small bars, and this month against last month.
