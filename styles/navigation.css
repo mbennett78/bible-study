@@ -1,0 +1,502 @@
+/* Getting around: the top bar, bottom menu, side margin, quick menu, pull-out tabs and Close buttons. */
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--page); /* solid, so the header always matches the page edges and status bar */
+  color: var(--on-page);
+}
+.ref-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+.ref-button svg { width: 18px; height: 18px; color: var(--on-page-muted); }
+.version-switch { display: flex; background: var(--page-deep); border-radius: 999px; padding: 3px; }
+.version-switch button {
+  border: 0;
+  background: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--on-page-muted);
+}
+.version-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+}
+
+/* Tab bar */
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: var(--page); /* same color as the header and page edges */
+  border-top: 1px solid color-mix(in srgb, var(--on-page) 12%, transparent);
+}
+.key-row { display: flex; gap: 8px; align-items: center; }
+.key-row input { flex: 1; min-width: 0; }
+.key-row button { flex: none; min-height: 44px; }
+.key-status:empty { display: none; }
+.setup-versions { display: grid; gap: 8px; }
+.tabbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 100vh;
+  background: var(--page);
+  pointer-events: none;
+}
+.tabbar { will-change: transform; }
+.bar-probe {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* While typing, the keyboard has the bottom of the screen: the buttons step aside. */
+@media (pointer: coarse) { html.typing .tabbar { visibility: hidden; } }
+.tabbar button {
+  flex: 1;
+  max-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: 0;
+  color: var(--on-page-muted);
+  font-size: .7rem;
+  padding: 4px;
+}
+.tabbar svg { width: 24px; height: 24px; }
+.tabbar button[aria-current="page"] { color: var(--on-page); font-weight: 600; }
+
+/* Top actions */
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn { background: none; border: 0; padding: 6px; color: var(--on-page-muted); border-radius: 999px; }
+.icon-btn svg { width: 24px; height: 24px; display: block; }
+.icon-btn[aria-pressed="true"] { color: var(--page); background: var(--on-page); }
+
+/* Top bar left group */
+.top-left { display: flex; align-items: center; gap: 2px; min-width: 0; }
+
+/* Learning path margin: a drawer on phones, a sidebar on wide screens */
+.margin {
+  position: fixed;
+  z-index: 15;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(320px, 86vw);
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 16px;
+  box-shadow: -8px 0 30px rgb(0 0 0 / .25);
+  animation: slideIn .25s ease;
+}
+@keyframes slideIn { from { transform: translateX(100%); } }
+.margin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.margin-head strong { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
+.margin-key {
+  font-size: .75rem;
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.st {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: .72rem;
+  flex: none;
+}
+.st.done { background: var(--accent); color: var(--bg); }
+.st.part { background: var(--accent-soft); color: var(--accent); }
+.st.none { border: 1px solid var(--line); color: var(--muted); }
+.margin-stage {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  margin: 16px 0 4px;
+}
+.margin-today {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: .85rem;
+  margin-bottom: 6px;
+}
+.margin-book {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 7px 4px;
+  border-radius: 8px;
+  font-size: .92rem;
+}
+.margin-book:hover { background: var(--accent-soft); }
+.margin-book.is-here { font-weight: 600; }
+.margin-book small { margin-left: auto; color: var(--muted); font-size: .75rem; }
+@media (min-width: 1000px) {
+  .margin { top: 0; width: 300px; box-shadow: none; border-left: 1px solid var(--line); animation: none; }
+  body.margin-open main, body.margin-open .topbar { margin-right: 300px; }
+  #marginClose { display: none; }
+}
+.margin-scrim { position: fixed; inset: 0; z-index: 14; background: rgb(0 0 0 / .3); }
+@media (min-width: 1000px) { .margin-scrim { display: none; } }
+
+/* ---------- Top bar on every page ---------- */
+.top-title { font-family: var(--serif); font-size: 1.2rem; padding: 6px 4px; display: none; }
+body:not([data-view="read"]) .top-title { display: inline; }
+.lock-status.ok { color: var(--accent); font-weight: 700; }
+.mybible-sub { margin: -4px 0 12px; }
+.mybible-go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mybible-go > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.mybible-go strong { font-size: 1.1rem; }
+.mybible-go small { opacity: .85; }
+.mybible-go .mbg-icon { font-size: 1.6rem; }
+.mybible-go > span:last-child { font-size: 1.6rem; }
+
+/* Outside Read, the chapter button looks like what it is: a way into the Bible. */
+body:not([data-view="read"]) .ref-button {
+  margin-right: 6px;
+  background: var(--page-deep, rgb(255 255 255 / .12));
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+body:not([data-view="read"]) .ref-button::before { content: "📖"; margin-right: 6px; font-size: .95em; }
+
+/* The Bible is one tap away on every screen: the book-and-chapter button and the version
+   switch stay at the top, so anyone can follow along with a sermon from anywhere. */
+body:not([data-view="read"]) .top-ref .step-btn { display: none; }
+@media (max-width: 760px) { body:not([data-view="read"]) .top-title { display: none; } }
+.top-ref { display: inline-flex; align-items: center; }
+#listenBtn { display: none; }
+.menu-btn { color: var(--on-page); }
+
+/* Quick menu */
+#quickMenu {
+  width: min(440px, calc(100vw - 24px));
+  max-height: 86vh;
+  border: 0;
+  border-radius: 22px;
+  padding: 16px 18px 20px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgb(0 0 0 / .3);
+}
+#quickMenu::backdrop { background: rgb(0 0 0 / .35); }
+.qm-h {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 16px 0 8px;
+}
+.qm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.qm-chips button, .qm-nav button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: .9rem;
+}
+.qm-chips button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.qm-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.qm-nav button { padding: 10px 4px; border-radius: 12px; font-weight: 600; color: var(--accent); }
+
+/* Features someone switched off */
+body.hide-listen .listen-bar, body.hide-notes .notes-card, body.hide-trivia #triviaBtn,
+body.hide-journal #journalBox, body.hide-vines #vines, body.hide-pathmargin #marginBtn {
+  display: none !important;
+}
+
+/* Account button in the top corner */
+.acct-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.acct-btn[hidden] { display: none; }
+.lock-now { margin: 4px 0 10px; }
+
+/* ---------- iPad and wide screens: the menu is a rail down the left side ---------- */
+@media (min-width: 700px) and (min-height: 500px) {
+  body { padding-left: calc(var(--rail-w, 92px) + env(safe-area-inset-left)); padding-bottom: 24px; }
+  :root { --rail-w: 92px; }
+  .tabbar {
+    inset: 0 auto 0 0;
+    width: calc(var(--rail-w) + env(safe-area-inset-left));
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 4px;
+    padding: calc(12px + env(safe-area-inset-top)) 6px calc(12px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+    border-top: 0;
+    border-right: 1px solid color-mix(in srgb, var(--on-page) 12%, transparent);
+    overflow-y: auto;
+    transform: none !important;
+    visibility: visible !important;
+    z-index: 8;
+  }
+  .tabbar::after { display: none; }
+  .tabbar button {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    padding: 10px 2px 8px;
+    font-size: .8rem;
+    border-radius: 14px;
+    gap: 4px;
+  }
+  .tabbar svg { width: 28px; height: 28px; }
+  .tabbar button[aria-current="page"] { background: color-mix(in srgb, var(--on-page) 14%, transparent); }
+}
+
+/* ---------- Full screen while reading on a phone ---------- */
+.topbar, .tabbar { transition: translate .28s ease; }
+
+/* Only Open passages stays, just under the top edge. */
+body.bars-away .topbar { translate: 0 calc(env(safe-area-inset-top) - var(--top-slide, 110%)); }
+.topbar > :not(.pass-bar) { transition: opacity .2s ease; }
+body.bars-away .topbar > :not(.pass-bar), body.bars-away .top-left > * { opacity: 0; pointer-events: none; }
+body.bars-away .tabbar { translate: 0 calc(100% + 12px); }
+body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
+.pull-tab {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 88px;
+  min-height: 40px;
+  padding: 6px 16px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  color: var(--on-page);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .22);
+  animation: followIn .25s ease-out;
+}
+.pull-tab span { width: 28px; height: 4px; border-radius: 4px; background: currentColor; opacity: .7; }
+.pull-tab[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .topbar, .tabbar { transition: none; }
+  .pull-tab { animation: none; }
+}
+
+/* Quick links at the top of the side margin */
+.margin-quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 0 0 10px; }
+.margin-quick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.margin-quick button span { font-size: .72rem; font-weight: 600; }
+.margin-quick button:hover { border-color: currentColor; }
+
+/* Menu: the show-or-hide switches, folded into three short groups. */
+.qm-group { border: 1px solid var(--line); border-radius: 14px; margin: 0 0 8px; padding: 0 12px; }
+.qm-group > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 28px 12px 0;
+  position: relative;
+  font-weight: 600;
+  min-height: 48px;
+}
+.qm-group > summary::-webkit-details-marker { display: none; }
+.qm-group > summary::after {
+  content: "›";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: var(--muted);
+  transition: transform .2s;
+}
+.qm-group[open] > summary::after { transform: translateY(-50%) rotate(90deg); }
+.qm-group > summary small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
+
+/* ---------- Phones: the book and chapter button gets its own full-width line in the top bar ---------- */
+
+/* An ✕ on every popup that doesn't already have one */
+.dlg-x-hold { position: sticky; top: 14px; z-index: 5; height: 0; }
+.dlg-x-hold .dlg-x { top: -10px; right: -10px; }
+.dlg-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-soft, #eee);
+  color: var(--text, #222);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.dlg-x:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Pull-out tabs on the right edge: Reference & Resources, and My Bible ---------- */
+
+/* The tabs themselves: a slim handle on the panel when it's out, a named tab when it's away. */
+.pull-out {
+  position: relative;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 28px;
+  min-height: 132px;
+  padding: 12px 0;
+  border: 2px solid var(--box, var(--accent));
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pull-out:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.pull-out { border-right: 0; border-radius: 14px 0 0 14px; }
+.pull-out:not(.is-out) { width: 44px; }
+#refTab, #refEdge { min-height: 250px; }
+.po-arrow::before { content: "›"; font-size: 1.7rem; line-height: 1; }
+.pull-out:not(.is-out) .po-arrow::before { content: "‹"; }
+.po-words { writing-mode: vertical-rl; font-size: .95rem; letter-spacing: .02em; white-space: nowrap; }
+.pull-out.is-out .po-words { visibility: hidden; } /* it keeps its height, so the tabs never jump */
+
+/* One above the other on the right edge. Phones: slim, in the page's side border, so they never cover the Bible text. */
+.pull-tabs {
+  position: fixed;
+  z-index: 5;
+  right: env(safe-area-inset-right);
+  top: max(var(--top-h, 114px) + 6px, min(30dvh, 100dvh - var(--tabbar-total) - 424px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+.pull-tabs > * { pointer-events: auto; }
+:where(body:not(.hide-pathmargin):is([data-view="read"], [data-view="path"])) #booksTab,
+:where(body[data-view="read"]:not(.plain-reading)) #refEdge {
+  display: flex;
+}
+body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is the real one: this only holds its place */
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  #refTab, #refEdge, #booksTab { min-height: 0; padding: 8px 0 10px; gap: 4px; }
+  .pull-out:not(.is-out) {
+    width: 25px;
+    border-width: 1px;
+    border-color: var(--gold, var(--line));
+    background: var(--surface);
+    color: var(--text);
+  } /* light, to stand out on the dark border */
+  .pull-out:not(.is-out)::after { content: ""; position: absolute; inset: 0 0 0 -17px; }
+  /* a wider spot for a finger, still short of the words */
+  .pull-out .po-words { font-size: .8rem; }
+  .pull-out .po-arrow::before { font-size: 1.3rem; }
+  .margin, .margin-scrim { bottom: var(--tabbar-total); }
+  .margin { width: min(320px, 100vw - 44px); }
+}
+@media (max-height: 430px) {
+  /* phones held sideways */
+  .pull-tabs { gap: 2px; top: calc(var(--top-h, 62px) + 2px); }
+  #refTab, #refEdge, #booksTab { padding: 3px 0; }
+  .pull-out .po-words { font-size: .7rem; letter-spacing: 0; }
+  .pull-out:not(.is-out) .po-arrow { display: none; }
+}
+
+/* ---------- Every popup's Close button: easy to see, and always on the screen ---------- */
+
+/* ---------- Read page: Open passages stays in view, and the study buttons stand apart ---------- */

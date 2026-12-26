@@ -1,0 +1,730 @@
+/* How the pieces fit together on each screen size. Loads last, because it adjusts parts from the files above. */
+
+/* Opened from the Home Screen, iPads blur a band that reaches below the status bar. Side panels keep their buttons clear of it. */
+:root { --top-clear: env(safe-area-inset-top, 0px); }
+@media (min-width: 700px) and (min-height: 500px) {
+  :root { --top-clear: calc(env(safe-area-inset-top, 0px) + min(28px, env(safe-area-inset-top, 0px))); }
+}
+
+/* ---------- Fill the screen on every device ---------- */
+html, body { min-height: 100%; overflow-x: clip; }
+body { min-height: 100vh; min-height: 100dvh; }
+.topbar {
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
+}
+main {
+  padding-left: calc(26px + env(safe-area-inset-left));
+  padding-right: calc(26px + env(safe-area-inset-right));
+}
+
+/* A slim colored border (about a quarter to half an inch) so the bright page fills the screen. */
+@media (min-width: 760px) {
+  main {
+    max-width: none;
+    padding-left: calc(36px + env(safe-area-inset-left));
+    padding-right: calc(36px + env(safe-area-inset-right));
+  }
+  .vine { width: 38px; }
+}
+/* iPad landscape and bigger: Bible text on the left, the study section beside it */
+@media (min-width: 1100px) { main { max-width: 1400px; } }
+
+/* Side by side only when the page itself has room (the iPad menu, the path list and Buddy's
+   chat all take some), so the Bible text never gets squeezed into a thin column. */
+main { container-type: inline-size; }
+@container (min-width: 960px) {
+  #view-read:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 38%);
+    column-gap: 28px;
+    align-items: start;
+  }
+  #view-read > * { grid-column: 1; min-width: 0; }
+  #view-read > #studyNotes {
+    grid-column: 2;
+    grid-row: 1 / span 30;
+    position: sticky;
+    top: calc(var(--top-h, 62px) + 14px);
+    max-height: calc(100dvh - var(--top-h, 62px) - 34px - var(--tabbar-total));
+    padding-bottom: 24px;
+    overflow-y: auto;
+    margin-top: 0;
+  }
+  /* Wide pages give the Bible text more room and the study notes a little less. */
+  html[data-page-width="wide"] #view-read:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 28%);
+  }
+}
+
+/* ---------- The page always fits the screen: no sideways sliding, no stuck zoom ---------- */
+html, body { overflow-x: clip; max-width: 100%; }
+html { touch-action: pan-y; }
+/* iPad and iPhone zoom in on any box with text smaller than 16px, and stay zoomed. */
+.version-switch select { font-size: 16px; }
+
+/* The study path list beside the page belongs with reading and Bible study, not Home or Settings. */
+@media (min-width: 1000px) {
+  body.margin-open:not([data-view="read"]):not([data-view="path"]) .margin { display: none; }
+  body.margin-open:not([data-view="read"]):not([data-view="path"]) main,
+  body.margin-open:not([data-view="read"]):not([data-view="path"]) .topbar {
+    margin-right: auto;
+  }
+  body.margin-open:not([data-view="read"]):not([data-view="path"]) .topbar { margin-right: 0; }
+}
+
+/* iPad: the page fills the screen beside the menu, with just a slim edge. */
+@media (min-width: 700px) and (min-height: 500px) {
+  main {
+    padding-left: calc(12px + env(safe-area-inset-left));
+    padding-right: calc(12px + env(safe-area-inset-right));
+    max-width: none;
+  }
+  .vine { display: none; }
+  #view-read.view { padding-left: 28px; padding-right: 28px; }
+}
+.chat-sheet.side { border-radius: 22px 0 0 22px; }
+@media (prefers-reduced-motion: no-preference) { .chat-sheet.side[open] { animation: chatIn .25s ease-out; } }
+@keyframes chatIn { from { transform: translateX(40px); opacity: 0; } }
+
+/* iPad: Buddy rests in the side menu, below the buttons. Above the menu, so he can be picked up. */
+.buddy { z-index: 9; }
+.buddy-say { z-index: 10; }
+.buddy.in-rail {
+  --surface: var(--page);
+  --accent: var(--on-page);
+  --accent-soft: color-mix(in srgb, var(--on-page) 18%, transparent);
+}
+.buddy.in-rail.visiting { transform: translateX(6px); }
+.buddy.in-rail:not(.dragging) { width: 88px; height: 104px; }
+body[data-view="read"] .buddy.in-rail:not(.dragging) { width: 76px; height: 90px; opacity: .9; }
+
+/* Largest text on small phones: nothing gets cut off at the right edge. */
+.tabbar button { min-width: 0; }
+.tabbar button span { max-width: 100%; }
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  .tabbar button span {
+    font-size: min(.66rem, 3.4vw);
+    white-space: normal;
+    text-align: center;
+    line-height: 1.1;
+  }
+}
+.segments { flex-wrap: wrap; }
+.segments button { flex: 1 1 auto; min-width: 0; }
+.ref-head { flex-wrap: wrap; }
+.ref-head > div { flex: 1 1 11rem; min-width: 0; }
+
+/* A clear, matching focus ring for anyone using a keyboard (computers, iPads with keyboards). */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.topbar :focus-visible, .tabbar :focus-visible, .rail :focus-visible { outline-color: var(--on-page); }
+.chat-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* High contrast makes lines darker, so the few spots with words sitting on a line-colored fill get a light fill and a strong border instead. */
+html[data-contrast] .segments { background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); }
+html[data-contrast] .sc-group > summary .count {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+/* Pinch to zoom is always allowed. On touch screens, boxes you type in use at least 16px text,
+   so the phone doesn't jump in on its own when you tap one. */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Find a verse sits in the top bar; everything still fits on a small phone. */
+.top-left { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.top-ref { min-width: 0; }
+#refLabel { overflow: hidden; text-overflow: ellipsis; }
+.ref-button { min-width: 0; }
+@media (max-width: 430px) {
+  .top-actions { gap: 3px; flex: none; }
+  .find-btn { padding: 5px; }
+  .help-btn { width: 34px; height: 34px; font-size: 1.05rem; }
+  .version-switch select { padding: 6px 22px 6px 9px; background-position: right 7px center; }
+  .topbar .step-btn { padding: 4px 3px; }
+}
+.study-btns button {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  padding: 10px 2px 8px;
+  font-size: .78rem;
+}
+
+/* Sharing one line with the version list and the round buttons squeezed it out of sight. */
+.ref-hint { display: none; }
+.to-mybible { margin: 12px 0; }
+.open-bible { margin: 12px 0 14px; }
+.ob-arrow { flex: none; width: 28px; height: 28px; }
+@media (max-width: 699.98px) {
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .top-left { display: contents; }
+  .top-actions { order: 1; flex: 1 1 0; min-width: 0; justify-content: flex-end; }
+  .top-actions > * { flex: none; }
+  .top-actions .version-switch { flex: 0 1 auto; min-width: 0; }
+  .version-switch select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+  .top-ref { order: 2; flex: 1 0 100%; gap: 6px; container-type: inline-size; }
+  .topbar .top-ref .ref-button, body:not([data-view="read"]) .topbar .top-ref .ref-button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 14px;
+    gap: 6px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .top-ref .ref-button::before { content: "📖"; font-size: .95em; }
+  body:not([data-view="read"]) .top-ref .ref-button::before { margin-right: 0; }
+  #refLabel { flex: 1 1 auto; min-width: 0; text-align: left; font-weight: 700; }
+  .ref-hint {
+    display: inline;
+    flex: none;
+    font-family: var(--sans);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .topbar .ref-button svg { flex: none; width: 20px; height: 20px; color: var(--text); }
+  .topbar .top-ref .step-btn {
+    flex: none;
+    min-width: 40px;
+    min-height: 44px;
+    font-size: 1.7rem;
+    color: var(--on-page);
+  }
+  /* Long book names win over the hint on small phones and with larger text. */
+  @container (max-width: 21rem) {
+    .ref-hint, .top-ref .ref-button::before { display: none !important; }
+    #refLabel { font-size: .92em; }
+  }
+  #refPanel, .settings-group, details.set-group > summary .settings-group { scroll-margin-top: 130px; }
+  /* The four study buttons, two by two, so every word fits inside its button. */
+  .study-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .study-btns button { justify-content: center; min-height: 64px; padding: 8px 4px; font-size: .88rem; }
+  .study-btns button span { font-size: 1.35rem; }
+  /* Small phones and larger text: words wrap or shrink a little instead of spilling out. */
+  .read-mode button, .np-kinds .np-kind, .qm-nav button, .q-chest > * { min-width: 0; white-space: normal; }
+  .ref-tile { padding-left: 4px; padding-right: 4px; }
+  .rt-label { font-size: min(.95rem, 4.1vw); }
+  .qm-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ee-bar { top: var(--top-h, 108px); }
+}
+@media (max-width: 360px) {
+  .read-mode button { padding: 4px 6px; font-size: .85rem; }
+  .qm-nav button { font-size: .8rem; }
+}
+
+/* ---------- Folding phones (iPhone Duo) and other short or in-between screens ---------- */
+
+/* The Menu window's Close button stays in its corner, clear of the title. */
+.picker-head #menuClose { grid-column: 3; justify-self: end; width: auto; margin: 0; }
+
+/* Opened flat: a wide but short screen. A tighter side menu leaves Buddy room to sit below it. */
+@media (min-width: 700px) and (min-height: 500px) and (max-height: 680px) {
+  .tabbar { gap: 2px; padding-top: calc(8px + env(safe-area-inset-top)); }
+  .tabbar button { padding: 5px 2px 4px; gap: 2px; }
+  .tabbar svg { width: 24px; height: 24px; }
+}
+
+/* Closed and turned sideways: the book button shares one line, leaving room for the words. */
+@media (max-width: 699.98px) and (max-height: 499.98px) {
+  .topbar { flex-wrap: nowrap; padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
+  .top-ref { order: 1; flex: 1 1 0; min-width: 0; }
+  .top-actions { order: 2; flex: 0 1 auto; }
+}
+
+/* When the phone keeps its own controls down one side, nothing tappable sits under them. */
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  .tabbar {
+    padding-left: max(2px, env(safe-area-inset-left));
+    padding-right: max(2px, env(safe-area-inset-right));
+  }
+}
+.buddy.on-right { margin-right: env(safe-area-inset-right); }
+dialog:modal:not(.quest, .side, .ink-sheet) {
+  left: env(safe-area-inset-left);
+  right: env(safe-area-inset-right);
+}
+:where(dialog) {
+  max-width: calc(100vw - 2em - 6px - env(safe-area-inset-left) - env(safe-area-inset-right));
+}
+.word-sheet { max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+.chat-sheet.side { padding-right: calc(14px + env(safe-area-inset-right)); }
+.q-top, .q-body {
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
+}
+
+/* Read page: three areas above the text (open passages, study buttons, read aloud), each in
+   its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
+.listen-bar, .listen-bar.is-folded {
+  margin: 0 0 14px;
+  padding: 10px 12px 12px;
+  border: 2px solid var(--box, var(--accent));
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* Dark mode only darkens Sage, Animated and For kids (gray outlines there); every other look keeps its own color. */
+:root[data-style]:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
+.listen-bar.is-folded { padding: 8px 12px; }
+.study-btns button, .pt, .listen-more {
+  border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
+}
+.pt.is-on, .jump-btn { border-color: var(--box, var(--accent)); }
+
+/* The study buttons are slim: a small picture beside the words, one row where there's room. */
+.study-btns { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+.study-btns .pt-label { flex: 1 0 100%; margin: 0; }
+.study-btns button {
+  flex: 1 1 auto;
+  flex-direction: row;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px;
+  border-radius: 12px;
+  font-size: .78rem;
+}
+.study-btns button span { font-size: .95rem; }
+@media (max-width: 600px) {
+  .study-btns { display: grid; gap: 6px; padding: 6px; }
+  .study-btns .pt-label { display: none; } /* the four names say it, and the Bible text starts higher */
+  .study-btns button { gap: 3px; padding: 3px 1px; font-size: min(.84rem, 3.3vw); }
+  .study-btns button span { font-size: min(.95rem, 3.6vw); }
+}
+@media (max-width: 360px) {
+  .study-btns button { font-size: min(.88rem, 4.4vw); }
+  .study-btns button span { display: none; }
+} /* the words need the room */
+
+/* ---------- Dark and light together ----------
+   Each screen mixes the look's dark color with light panels, so nothing is nearly all white or
+   all dark: Open passages and the Today heading are dark, and the Bible text is always dark
+   words on a light panel. */
+.view { background: color-mix(in srgb, var(--page) 11%, var(--bg)); }
+.pass-bar {
+  background: var(--page-deep);
+  color: var(--on-page);
+  --surface: var(--page);
+  --text: var(--on-page);
+  --muted: var(--on-page-muted);
+  --box: var(--on-page-muted);
+}
+.pass-bar .pt.is-on, .pass-bar .jump-btn {
+  background: var(--on-page);
+  border-color: var(--on-page);
+  color: var(--page-deep);
+}
+.pass-bar .pt.is-on button, .pass-bar .pt.is-on .pt-x, .pass-bar .jump-btn :is(strong, span) {
+  color: var(--page-deep);
+}
+.reader {
+  --verse: var(--muted);
+  background: var(--surface);
+  padding: 16px 13px 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.daily-card { background: var(--surface); border-color: var(--page); }
+.daily-card .dy-head {
+  background: var(--page);
+  border-bottom-color: var(--page-deep);
+  color: var(--on-page);
+  --text: var(--on-page);
+  --muted: var(--on-page-muted);
+  --accent: var(--on-page);
+}
+.daily-card .dy-head :is(h2, span, button) { color: var(--on-page); }
+.end-nav .go-next, .end-nav .go-next small, .notes-by button[aria-pressed="true"] { color: var(--surface); }
+/* dark words where the button is pale */
+
+/* While a panel is out, both tabs ride on its edge, so one tap swaps to the other. */
+body.margin-open:is([data-view="read"], [data-view="path"]) .pull-tabs {
+  z-index: 15;
+  right: min(320px, 100vw - 44px);
+}
+body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
+.ref-drawer {
+  position: fixed;
+  z-index: 15;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw - 44px);
+  background: var(--surface);
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: -8px 0 30px rgb(0 0 0 / .25);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) 0;
+  animation: refOut .22s ease-out;
+}
+.ref-drawer[hidden], .ref-scrim[hidden] { display: none; }
+.ref-drawer > #studyNotes { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+@media not ((min-width: 700px) and (min-height: 500px)) { .ref-drawer { bottom: var(--tabbar-total); } }
+@media (min-width: 1000px) { .ref-scrim:not([hidden]) { display: block; } }
+@media (prefers-reduced-motion: reduce) { .ref-drawer { animation: none; } }
+/* iPads and computers: the tabs start just under the top bar, in a strip kept clear for them. */
+@media (min-width: 700px) and (min-height: 500px) {
+  .pull-tabs { top: calc(var(--top-h, 62px) + 42px); }
+  :is(#view-read, #view-path).view { padding-right: 40px; }
+}
+@media (min-width: 1000px) and (min-height: 500px) {
+  body.margin-open:is([data-view="read"], [data-view="path"]) .pull-tabs { z-index: 7; right: 300px; }
+}
+
+/* The words grow with the space they fill, up to almost half again as large, so wide lines stay easy to follow. */
+#view-read .reader {
+  --col: 100cqi;
+  font-size: max(var(--reading-size), min(var(--reading-size) * 1.45, var(--reading-size) + (var(--col) - 860px) * .012));
+}
+.text-btns { margin-left: auto; display: inline-flex; gap: 6px; }
+.text-btns button {
+  min-width: 42px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#textLess { font-size: .85rem; }
+#textMore { font-size: 1.1rem; }
+.text-btns button:disabled { opacity: .4; }
+.text-btns + .listen-more { margin-left: 0; }
+@media (max-width: 430px) {
+  .listen-bar.is-folded { gap: 6px; padding: 8px; }
+  .listen-bar.is-folded .listen-play {
+    padding-left: 10px;
+    padding-right: 12px;
+    gap: 6px;
+    font-size: .92rem;
+    white-space: nowrap;
+  }
+  .listen-bar.is-folded .listen-more { padding: 8px 9px; white-space: nowrap; }
+  .text-btns { gap: 4px; }
+  .text-btns button { min-width: 36px; padding: 0 4px; }
+}
+@keyframes refOut { from { translate: 40px 0; opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { #view-read > #studyNotes { animation: none !important; } }
+@media print { .pull-tabs, .pull-out { display: none !important; } }
+
+/* One look everywhere: a soft round ✕, or "✕ Close" where there's room for the word. */
+.quiet-link.close-x {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: none;
+}
+.ws-close, #chatSheetClose {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+.picker-head { z-index: 3; }
+.picker-head #triviaClose { grid-column: 3; justify-self: end; width: auto; margin: 0; }
+
+/* The title and ✕ stay put while the rest scrolls under them. */
+.word-sheet:not(.study-sheet, .print-preview-sheet) { padding-top: 0; }
+.word-sheet:not(.study-sheet, .print-preview-sheet) > .ws-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 -20px 6px;
+  padding: 14px 20px 8px;
+  background: var(--surface);
+}
+.ws-head h2 { min-width: 0; overflow-wrap: anywhere; }
+.chat-sheet { padding-top: 0; }
+.chat-sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 -16px 8px;
+  padding: 12px 16px 6px;
+  background: var(--surface);
+}
+#quickMenu { padding-top: 0; }
+#quickMenu > .picker-head { margin: 0 -18px; padding: 12px 18px; }
+.margin { padding-top: 0; }
+.margin-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: inherit;
+}
+.margin-head { margin: 0 -16px 8px; padding: calc(10px + var(--top-clear)) 16px 8px; }
+.ref-drawer { padding-top: 0; }
+.tour-card {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.tour-top {
+  position: sticky;
+  top: -18px;
+  z-index: 1;
+  margin-top: -8px;
+  padding-top: 8px;
+  background: var(--surface);
+}
+.tour-skip { min-height: 44px; }
+.mx-x {
+  position: absolute;
+  z-index: 3;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(34px, 5vmin, 54px));
+  right: clamp(34px, 5vmin, 54px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid #d8b05a;
+  border-radius: 50%;
+  background: rgb(0 10 29 / .75);
+  color: #fff6d8;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.mx-x:focus-visible { outline: 3px solid #fff6d8; outline-offset: 3px; }
+
+/* The small ones: Buddy's bubble, the study note that follows along, and an invite. */
+.bs-x {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -6px -10px 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.follow { position: sticky; }
+.fl-x {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.follow .fl-bar { padding-right: 52px; }
+.invite-toast > .dlg-x { position: static; float: right; margin: -4px -6px 4px 8px; }
+@media (max-width: 360px) { .chat-sheet-head small { display: none; } }
+@media (max-width: 400px), (max-height: 480px) {
+  .word-sheet .ws-head h2 { font-size: 1.4rem; }
+  .picker-head { column-gap: 8px; }
+}
+
+/* Phones: Buddy would sit on top of the words, so he waits until the notes are closed. */
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  body.split-on[data-view="read"] :is(.buddy, .buddy-say) { display: none; }
+}
+@media (max-width: 480px) {
+  .read-mode button {
+    flex: 1 1 auto;
+    padding: 4px 6px;
+    font-size: .9rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .split-mark, .rm-pic { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .split-pane { transition: none; } }
+@media print { .split-pane { display: none !important; } }
+
+/* Phones: the version pill shows a short name, whole, with the real list lying invisibly on top. */
+.vs-short { display: none; }
+@media (max-width: 430px) {
+  .topbar .version-switch { position: relative; }
+  .version-switch .vs-short {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    max-width: 92px;
+    padding: 0 20px 0 9px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 999px;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 7px center / 9px 6px;
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 700;
+  }
+  .topbar .version-switch .vs-short + select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .version-switch:has(select:focus-visible) .vs-short { outline: 3px solid var(--gold); outline-offset: 2px; }
+}
+@media (max-width: 350px) {
+  .version-switch .vs-short { padding: 0 6px; background-image: none; font-size: 12.5px; }
+}
+
+/* Microphone and speaker: line icons in the button's own color, big enough for older eyes and
+   fingers, with a gentle ring while listening. */
+.ico { width: 1.35em; height: 1.35em; vertical-align: -.32em; flex: none; }
+.chat-send, .chat-mic, .chat-speak { width: 52px; height: 52px; }
+.chat-bar { flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; border-radius: 28px; padding: 8px; }
+.chat-bar textarea { flex: 1 1 100%; padding: 8px 10px 4px; }
+.chat-sheet:not(.side) .chat-log { max-height: max(150px, min(340px, calc(100dvh - 480px))); }
+.chat-mic .ico, .chat-speak .ico { width: 28px; height: 28px; }
+.chat-mic.on, .chat-mic.on[aria-pressed="true"] { background: #b3261e; color: #fff; }
+.mic-btn, .heart-acts .small { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+.mic-btn { font-size: 1.05rem; padding: 8px 18px; }
+.mic-btn .ico { width: 24px; height: 24px; }
+.g-snd, .q-snd { display: inline-grid; place-items: center; }
+.g-snd .ico, .q-snd .ico { width: 24px; height: 24px; }
+.mic-round {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.mic-round .ico { width: 40px; height: 40px; }
+.chat-mic.on, .mic-btn.on { animation: micOn 1.8s ease-out infinite; }
+@keyframes micOn {
+  from { box-shadow: 0 0 0 0 rgb(179 38 30 / .5); }
+  to { box-shadow: 0 0 0 14px rgb(179 38 30 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-mic.on, .mic-btn.on { animation: none; box-shadow: 0 0 0 4px rgb(179 38 30 / .3); }
+}
+.kbd-mic { white-space: normal; font-size: 1.2rem; line-height: 1.45; }
+.kbd-mic p { margin: 0 0 8px; }
+.kbd-mic ol { margin: 0 0 12px; padding-left: 1.4em; }
+.kbd-mic .big-btn { width: 100%; font-size: 1.15rem; min-height: 54px; }
+.chat-row.mic-help .chat-face { display: none; }
+.chat-row.mic-help .chat-bubble { max-width: 100%; width: 100%; }
+.mic-btn + div .kbd-mic {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+.chat-sheet.side .chat-log { align-content: start; }
+
+/* One slim row under the header, like frozen rows. More passages slide sideways. */
+.pass-bar {
+  display: none;
+  order: 9;
+  flex: 1 0 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0 calc(-16px - env(safe-area-inset-right)) -10px calc(-16px - env(safe-area-inset-left));
+  padding: 4px calc(12px + env(safe-area-inset-right)) 4px calc(12px + env(safe-area-inset-left));
+  border-bottom: 3px solid var(--gold, var(--on-page-muted));
+}
+body[data-view="read"] .pass-bar { display: flex; }
+.topbar { flex-wrap: wrap; }
+@media (min-width: 700px) {
+  /* the book name shows whole; a long version name gives way first */
+  .topbar { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); }
+  .pass-bar { grid-column: 1 / -1; contain: inline-size; } /* a full row slides; it never widens the header */
+  .top-actions { min-width: 0; justify-content: flex-end; }
+  .top-actions > * { flex: none; }
+  .top-actions .version-switch { flex: 0 1 auto; min-width: 0; }
+  .version-switch select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+}
+.pass-bar .jump-btn {
+  flex: none;
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 14px 4px 10px;
+  gap: 6px;
+  border-radius: 999px;
+}
+.pass-bar .jump-btn strong { font-size: .92rem; white-space: nowrap; }
+.pass-bar .pass-tabs {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+.pass-bar .pass-tabs::-webkit-scrollbar { display: none; }
+.pass-bar .pt { flex: none; min-height: 40px; }
+.pass-bar .pt button { white-space: nowrap; }
+@media (max-width: 599.98px) { .jump-more { display: none; } .pass-bar { gap: 6px; } }
+@media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
+@media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 0; } }
+@media (max-width: 388px) {
+  .listen-bar.is-folded { gap: 4px; padding: 8px 6px; }
+  .text-btns button { min-width: 34px; }
+  .listen-bar.is-folded .listen-more { padding: 8px 6px; }
+}
+
+/* The four study buttons, in the look's own soft colors, between two lines. */
+.study-btns {
+  margin: 0 0 14px;
+  padding: 10px 0;
+  border: solid color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
+  border-width: 2px 0;
+  border-radius: 0;
+  background: none;
+}
+.study-btns button { min-height: 44px; border: 0; background: var(--tone); color: #fff; }
+.study-btns button:active { background: var(--tone); opacity: .85; }
+.study-btns [data-sheet="stage"] { --tone: var(--s3); }
+.study-btns [data-sheet="history"] { --tone: var(--s1); }
+.study-btns [data-sheet="xref"] { --tone: var(--s4); }
+.study-btns [data-sheet="where"] { --tone: var(--s2); }

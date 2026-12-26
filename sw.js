@@ -1,14 +1,18 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v477";
+const VERSION = "bible-study-shell-v478";
 
-const inFolder = (folder, names) => names.map((name) => `${folder}/${name}.js`);
+const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
 
 // prettier-ignore
 const SHELL = [
-  "./", "index.html", "styles.css", "manifest.webmanifest",
+  "./", "index.html", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
+  ...inFolder("styles", [
+    "base", "navigation", "study", "settings", "reading", "looks", "print", "buddy", "games", "home",
+    "pictures", "journal", "layout",
+  ], "css"),
   ...inFolder("js/core", [
     "auth", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
   ]),

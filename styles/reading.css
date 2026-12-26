@@ -1,0 +1,687 @@
+/* The Bible page: progress, the passage picker, read aloud, drive mode and highlights. */
+
+/* Progress */
+.overall { margin-bottom: 20px; }
+.overall-row { display: flex; align-items: baseline; justify-content: space-between; }
+.overall-row span { color: var(--muted); font-size: .9rem; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  width: 0;
+  transition: width .3s;
+}
+.testament-title {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin: 24px 0 8px;
+}
+.book-row { border-bottom: 1px solid var(--line); }
+.book-row summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 12px 2px;
+  cursor: pointer;
+}
+.book-row summary::-webkit-details-marker { display: none; }
+.book-row .count { color: var(--muted); font-size: .85rem; }
+.book-row .bar { grid-column: 1 / -1; height: 4px; }
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+  padding: 4px 0 16px;
+}
+.chapter-grid button {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: .9rem;
+}
+.chapter-grid button.is-read {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+.chapter-grid button.is-here { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Picker */
+dialog {
+  width: min(560px, 100vw);
+  max-height: 85vh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--bg);
+  color: var(--text);
+}
+@media (min-width: 700px) { dialog { margin: auto; border-radius: 20px; } }
+dialog::backdrop { background: rgb(0 0 0 / .3); }
+.picker-head {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.picker-head h2 { grid-column: 2; margin: 0; text-align: center; }
+.picker-head #pickerClose { grid-column: 3; justify-self: end; }
+.picker-head #pickerBack { grid-column: 1; grid-row: 1; justify-self: start; }
+#pickerSearch { display: block; width: calc(100% - 32px); margin: 12px 16px 4px; }
+#pickerBody { padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); }
+.picker-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 16px; }
+.picker-books button {
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 2px;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+.picker-books button small { color: var(--muted); }
+
+/* Reader extras */
+.path-banner {
+  font-size: .8rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.visit-line { font-size: .78rem; color: var(--muted); margin: 0 0 14px; min-height: 1em; }
+.fav-btn { background: none; border: 0; padding: 6px; color: var(--line); margin-right: auto; }
+.fav-btn svg { width: 26px; height: 26px; display: block; }
+.fav-btn svg path { fill: none; stroke: var(--muted); }
+.fav-btn[aria-pressed="true"] svg path { fill: var(--warm); stroke: var(--warm); }
+.next-in-path {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: .95rem;
+  font-weight: 500;
+}
+.next-in-path[hidden] { display: none; }
+
+/* Drive mode */
+.drive {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  /* the strip under the clock matches the header color of every other screen */
+  background: linear-gradient(var(--page) 0 0) top / 100% env(safe-area-inset-top, 0px) no-repeat, var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+}
+.drive[hidden] { display: none; }
+.drive > * { flex-shrink: 0; }
+body.drive-open { overflow: hidden; }
+.drive-top { display: flex; justify-content: space-between; align-items: center; }
+.listening { font-size: .8rem; color: var(--accent); }
+.listening::before { content: "● "; }
+.drive-ref { font-family: var(--serif); font-size: 2rem; margin: 8px 0 0; text-align: center; }
+.drive-status {
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+  min-height: 3em;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+.drive button { border: 0; border-radius: 22px; font-size: 1.4rem; font-weight: 500; }
+.drive-play {
+  flex: 1;
+  min-height: 160px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 2rem !important;
+}
+.drive-row { display: flex; gap: 14px; }
+.drive-row button {
+  flex: 1;
+  min-height: 96px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line) !important;
+}
+.drive-mark { min-height: 80px; background: var(--accent-soft); color: var(--accent); }
+.drive-mark[aria-pressed="true"]::before { content: "✓ "; }
+
+/* ---------- Listen bar: read aloud, volume, speed, drive mode ---------- */
+.listen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  background: var(--accent-soft);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+}
+.listen-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 9px 16px 9px 12px;
+  font-weight: 600;
+  font-size: .95rem;
+}
+.listen-play svg { width: 20px; height: 20px; }
+.listen-ctl { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--accent); }
+.listen-ctl input[type="range"] { width: 92px; accent-color: var(--accent); }
+.listen-ctl svg { width: 18px; height: 18px; }
+.listen-note { font-size: .78rem; color: var(--muted); }
+.drive-switch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--accent);
+}
+.drive-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 50px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  flex: none;
+  margin: 0;
+  transition: background .2s;
+}
+.drive-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+  transition: transform .2s;
+}
+.drive-switch input:checked { background: var(--accent); }
+.drive-switch input:checked::after { transform: translateX(20px); }
+.top-left { display: flex; align-items: center; gap: 2px; }
+.step-btn {
+  background: none;
+  border: 0;
+  color: var(--on-page-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.step-btn:disabled { opacity: .3; }
+.picker-search {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  margin: 4px 0 10px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.home-end { height: 44px; }
+.mascot[hidden] { display: none; }
+.ref-button { white-space: nowrap; }
+@media (max-width: 430px) {
+  .ref-button { font-size: 1.08rem; }
+  .step-btn { padding: 4px 5px; }
+  .topbar { gap: 6px; padding-left: 10px; padding-right: 10px; }
+}
+.drive-nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.drive .drive-nav button {
+  min-height: 64px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+}
+.drive .drive-nav #driveExit { background: var(--accent-soft); font-size: 1.05rem; }
+.drive-nav svg { width: 24px; height: 24px; }
+.drive-top:has(.listening[hidden]) { display: none; }
+.path-card .pc-actions .quiet-link { padding: 8px 4px; }
+
+/* Drive mode: reader voice and the words for a passenger */
+.drive-voice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.drive-voice[hidden] { display: none; }
+.drive-voice select {
+  font-size: 1rem;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  max-width: 60vw;
+}
+.drive-text {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+.drive-text > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--accent);
+  padding: 6px 0;
+}
+.drive-reader { font-size: calc(var(--reading-size) + 2px); line-height: 1.7; }
+body.hide-visits #visitLine { display: none; }
+.message .why { display: block; margin-top: 6px; color: var(--muted); font-size: .9rem; }
+
+/* Following along while the app reads aloud */
+.reader .speaking {
+  background: var(--accent-soft);
+  box-shadow: -10px 0 0 var(--accent-soft), 10px 0 0 var(--accent-soft);
+  border-radius: 6px;
+  outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  outline-offset: 4px;
+}
+
+/* Book tiles, like a study Bible app: colored by section, Old then New Testament */
+.book-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (min-width: 600px) { .book-tiles { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } }
+.book-tile {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  text-align: center;
+  color: var(--text);
+  background: color-mix(in srgb, var(--tile) 24%, var(--surface));
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tile) 55%, transparent);
+  hyphens: manual;
+}
+.book-tile .bt-name { font-weight: 700; font-size: .95rem; line-height: 1.15; overflow-wrap: anywhere; }
+.book-tile small { font-size: .75rem; color: var(--muted); }
+.book-tile.is-here { outline: 3px solid var(--accent); outline-offset: 1px; }
+.g-law { --tile: #c98b3a; }
+.g-hist { --tile: #6b9e5b; }
+.g-poet { --tile: #b0679a; }
+.g-major { --tile: #4f7fb8; }
+.g-minor { --tile: #3f9a9a; }
+.g-gosp { --tile: #c0503e; }
+.g-acts { --tile: #8a6bbf; }
+.g-paul { --tile: #3a6ea5; }
+.g-gen { --tile: #8c8c3a; }
+.g-rev { --tile: #9a4a6a; }
+.book-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.bk-key {
+  font-size: .8rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tile) 24%, var(--surface));
+}
+.picker-intro {
+  background: var(--accent-soft);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 6px 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.picker-intro summary { font-weight: 700; cursor: pointer; }
+.picker-intro p { margin: 6px 0; }
+#verseGrid .muted { grid-column: 1 / -1; }
+.verse-flash {
+  background: var(--accent);
+  color: var(--bg) !important;
+  border-radius: 6px;
+  padding: 0 4px;
+  transition: background .6s;
+}
+
+/* ---------- Just the Bible / Study Bible ---------- */
+.read-mode {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+.read-mode button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.read-mode button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .15);
+}
+body.plain-reading #passageArt, body.plain-reading #bookIntro,
+body.plain-reading #studyNotes:not(.ref-drawer:not([hidden]) > *), body.plain-reading .study-tools,
+body.plain-reading #flourish, body.plain-reading .visit-line, body.plain-reading .word-tip {
+  display: none !important;
+}
+.read-mode button { white-space: nowrap; }
+@media (max-width: 600px) { .read-mode button { font-size: .92rem; } }
+@media not ((min-width: 700px) and (min-height: 500px)) {
+  .tabbar button span { white-space: nowrap; font-size: .66rem; }
+  .tabbar { padding-left: 2px; padding-right: 2px; }
+}
+
+/* Verse highlights: soft colors that keep the words easy to read, in light and dark. */
+:root { --hl-yellow: #fbe7a1; --hl-green: #cdeccf; --hl-blue: #cfe3f7; --hl-pink: #f8d3df; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hl-yellow: #5d5021;
+    --hl-green: #2c4f33;
+    --hl-blue: #26425f;
+    --hl-pink: #5a2f40;
+  }
+}
+:root[data-theme="dark"] {
+  --hl-yellow: #5d5021;
+  --hl-green: #2c4f33;
+  --hl-blue: #26425f;
+  --hl-pink: #5a2f40;
+}
+mark.hl {
+  color: inherit;
+  border-radius: 0;
+  padding: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl-yellow { background: var(--hl-yellow); }
+.hl-green { background: var(--hl-green); }
+.hl-blue { background: var(--hl-blue); }
+.hl-pink { background: var(--hl-pink); }
+.reader .v, .reader .verse-num, .reader [data-number] { cursor: pointer; }
+.reader .is-bookmarked::before { content: "🔖"; font-size: .8em; margin-right: 1px; }
+.verse-sheet .vs-text {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 4px 0 12px;
+}
+.vs-label { font-weight: 700; margin: 0 0 6px; }
+.vs-colors { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.vs-color {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.vs-color[aria-pressed="true"] { border-color: var(--text); }
+.vs-clear {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+}
+.vs-clear:disabled { opacity: .45; }
+.vs-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vs-act {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 14px;
+  font: 600 1rem var(--sans);
+}
+.vs-act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.vs-msg { min-height: 1.2em; }
+.vm-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid var(--line);
+}
+#verseMarksList .home-h { font-size: 1.05rem; margin: 6px 0 8px; }
+
+/* Verse numbers are easy to tap: a bigger touch area without moving the words. */
+.reader .v, .reader .verse-num, .reader [data-number] {
+  padding: 6px 3px;
+  margin: -6px -1px;
+  border-radius: 6px;
+}
+.bi-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 8px; }
+.bi-stats div {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bi-stats b { font-size: 1.25rem; font-family: var(--serif); }
+.bi-stats span { font-size: .78rem; color: var(--text); opacity: .8; line-height: 1.25; }
+@media (max-width: 430px) { .bi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bi-fact { margin: 6px 0 10px; line-height: 1.5; }
+
+/* The Bible text fills the page, and its words grow with the room. */
+@media (min-width: 700px) {
+  #view-read .reader { max-width: var(--reader-max, none); margin-left: auto; margin-right: auto; }
+}
+
+/* Verse numbers with a note: a small dot (blue-green: study note, gold: your own) */
+#reader .has-note { position: relative; }
+#reader .has-note::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3f8f8a;
+  pointer-events: none;
+}
+#reader .has-mine { text-decoration: underline 2px #d4a23a; text-underline-offset: 3px; }
+.verse-note.is-now {
+  background: color-mix(in srgb, #3f8f8a 12%, var(--surface));
+  border-radius: 12px;
+  box-shadow: inset 4px 0 0 #3f8f8a;
+  transition: background .3s;
+}
+.vs-note {
+  background: color-mix(in srgb, #3f8f8a 10%, var(--surface));
+  border-left: 4px solid #3f8f8a;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 8px 0 12px;
+  font-family: var(--sans);
+}
+.vs-note strong { display: block; margin-bottom: 4px; }
+.vs-note p:not(.vs-label) { margin: 0 0 8px; line-height: 1.5; font-size: .95rem; }
+
+/* Book opening: three stickers in the notes' friendly style */
+.bi-art {
+  display: block;
+  flex: none;
+  width: 128px;
+  height: 40px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #e0a82e 30%, var(--line));
+}
+.bi-art svg { display: block; width: 100%; height: 100%; }
+@media (min-width: 700px) { .bi-art { width: 192px; height: 60px; } }
+
+/* Device pass: bigger read-aloud controls for older eyes and fingers, and on wide
+   screens the header picture stays a band so the page itself shows up on the first screen. */
+.listen-ctl select {
+  min-height: 40px;
+  padding: 4px 8px;
+  font: 600 .95rem var(--sans);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+.listen-ctl { font-size: .92rem; }
+.listen-repeat { min-height: 40px; padding: 8px 14px; font-size: .92rem; }
+.bi-ch { display: inline-block; padding: 6px 0; min-height: 32px; }
+@media (min-width: 700px) {
+  .view .scene:not(.look-preview .scene):not(.print-book .scene) { max-height: min(320px, 38vh); }
+  .view > .art-slot > figure.scene { max-height: min(320px, 38vh); overflow: hidden; }
+}
+
+/* Several passages open at once: always there above the text, so it's easy to find. */
+
+/* Phones: Settings is the gear at the top. Wider screens have it in the side menu. */
+.gear-btn { color: var(--on-page); }
+@media (min-width: 700px) and (min-height: 500px) { .gear-btn { display: none; } }
+.pt-label { margin: 0 0 6px; font-size: .84rem; font-weight: 600; }
+.pt {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.pt.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.pt button {
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.pt-go { padding: 8px 4px 8px 12px; font-weight: 600; }
+.pt-go:last-child { padding-right: 14px; }
+.pt .pt-x { padding: 8px 12px 8px 8px; color: var(--muted); min-width: 36px; }
+.listen-more {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  margin-left: auto;
+}
+.listen-bar.is-folded { padding: 8px 10px; }
+.listen-bar.is-folded > :not(.listen-play):not(.listen-more):not(.text-btns):not(#sleepNote) {
+  display: none !important;
+}
+.listen-bar:not(.is-folded) .listen-more { order: 99; }
+.study-sheet { width: min(640px, 100vw); max-height: 92vh; padding: 0; }
+.study-sheet[open] { display: flex; flex-direction: column; }
+.study-sheet .ss-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  gap: 8px;
+}
+.study-sheet .ss-head h2 { flex: 1; font-size: 1.1rem; margin: 0; }
+.study-sheet .ws-close { min-width: 44px; min-height: 44px; font-size: 1.2rem; }
+.ss-back { font-weight: 600; min-height: 44px; }
+.ss-body { overflow-y: auto; padding: 12px 16px 8px; -webkit-overflow-scrolling: touch; }
+.ss-return {
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ss-h { font-size: 1rem; margin: 18px 0 8px; }
+.ss-lead { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; }
+.ss-deeper { margin: 18px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ss-deeper h3 { font-size: 1rem; margin: 0 0 2px; }
+.ss-deeper button { margin: 6px 6px 0 0; }

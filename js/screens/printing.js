@@ -17,7 +17,7 @@ import { fmtDate, keyRef } from "./my-reading.js";
 import { mapSvg } from "./places.js";
 import { notesFor, refName } from "./reader.js";
 
-// Prints a little book: only #printBook shows on paper (styles.css, "Printed books").
+// Prints a little book: only #printBook shows on paper (styles/print.css, "Printed books").
 // Every print button first asks: paper or PDF, or send a copy to Google Docs, Drive, email or Files.
 const PRINT_TITLES = { journal: "My Journal", notes: "My Notes" };
 export function printPages(html, kind = "journal", title = PRINT_TITLES[kind] || "Bible Study") {
