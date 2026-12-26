@@ -491,6 +491,19 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 }
 .lib-shelf small { display: block; margin-top: 2px; font-size: .88rem; color: var(--muted); }
 .lib-topic { flex: none; max-width: 40%; text-align: right; color: var(--accent); font: 600 .9rem var(--sans); }
+/* A teacher's row opens to their videos: small, even links, a few to a line. */
+.lib-shelf summary { cursor: pointer; list-style: none; }
+.lib-shelf summary::-webkit-details-marker { display: none; }
+.lib-person > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 2px; }
+.lib-shelf summary::after { content: "▾"; flex: none; color: var(--accent); }
+.lib-shelf [open] > summary::after { content: "▴"; }
+.lib-person > summary .lib-topic { margin-left: auto; }
+.lib-chapter > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 10px; font: 600 .95rem var(--sans); }
+.lib-chapter > summary small { margin: 0 0 0 auto; font-weight: 400; }
+.lib-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.lib-shelf .lib-videos li { border: 0; }
+.lib-shelf .lib-videos a { justify-content: flex-start; flex-wrap: wrap; gap: 0 6px; height: 100%; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font: 600 .95rem var(--sans); }
+.lib-videos small { order: 1; flex-basis: 100%; margin: 0; font-weight: 400; }
 .lib-note { margin: 10px 4px 0; line-height: 1.5; }
 .ref-tile {
   display: flex;

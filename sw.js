@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v505";
+const VERSION = "bible-study-shell-v506";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -37,7 +37,7 @@ const SHELL = [
   ]),
   ...inFolder("js/content", [
     "bookstats", "daily", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
-    "prompts", "teachers", "topics", "verse-notes", "whatsnew",
+    "prompts", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
   ...inFolder("js/chapters", [
