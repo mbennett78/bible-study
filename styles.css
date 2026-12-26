@@ -4443,3 +4443,16 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .chat-row.mic-help .chat-bubble { max-width: 100%; width: 100%; }
 .mic-btn + div .kbd-mic { margin-top: 10px; padding: 14px 16px; border: 1px dashed var(--accent); border-radius: 16px; background: var(--surface); color: var(--text); }
 .chat-sheet.side .chat-log { align-content: start; }
+
+/* Tap to talk: one big button for Buddy. */
+.talk-row { display: grid; gap: 4px; }
+.talk-row[hidden] { display: none; }
+.talk-big { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 68px; border: 0; border-radius: 22px; background: var(--accent); color: var(--bg); font: inherit; font-size: 1.4rem; font-weight: 700; }
+.talk-pic .ico { width: 36px; height: 36px; display: block; }
+.talk-big[data-state="listening"] { background: #b3261e; color: #fff; animation: micOn 1.8s ease-out infinite; }
+.talk-big:disabled { opacity: 1; background: var(--accent-soft); color: var(--text); }
+.talk-say { margin: 0; text-align: center; font-size: 1.1rem; color: var(--text); }
+.talk-say:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .talk-big[data-state="listening"] { animation: none; } }
+.chat-sheet:not(.side) .chat:has(.talk-row:not([hidden])) .chat-log { max-height: max(150px, min(340px, calc(100dvh - 560px))); }
+.chat-mic[hidden], .chat-speak[hidden] { display: none; }

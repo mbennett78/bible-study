@@ -292,6 +292,18 @@ export async function familyAdmin(action, data = {}) {
   } catch { return { error: "offline" }; }
 }
 // Where the family stands this month with the Bible helper: { warn, pct, mine, per_person }.
+// The words in a spoken question (supabase/functions/hear). Gives up after 20 seconds.
+export async function wordsFrom(audio) {
+  if (!authEnabled) return { error: "signin" };
+  try {
+    const c = await sb();
+    const body = new FormData();
+    body.append("audio", audio, "question");
+    const late = new Promise((r) => { setTimeout(() => r({ late: true }), 20e3); });
+    const res = await Promise.race([c.functions.invoke("hear", { body }), late]);
+    return res.late || res.error ? { error: "busy" } : res.data || { error: "busy" };
+  } catch { return { error: "offline" }; }
+}
 export async function helperStatus() {
   const r = await askHelper({ status: true });
   return r && r.status ? r.status : null;

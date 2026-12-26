@@ -7,6 +7,7 @@ import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./bookstats.js";
 import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./text.js";
 import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./paths.js";
 import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
+import { canRecord, recordQuestion } from "./hear.js";
 import { MIC, SPEAKER, SPEAKER_ON } from "./icons.js";
 import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying, readyVoice } from "./speech.js";
 import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy.js";
@@ -31,7 +32,7 @@ import { nextPrompt } from "./prompts.js";
 import { openVersePic } from "./versepic.js";
 import { openHeart, onThisDay } from "./heart.js";
 import { openInk, inkSvg, inkPng } from "./ink.js";
-import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
+import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, wordsFrom, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -1673,6 +1674,7 @@ function chatBubble(who, text, extra = "") {
     ? `<div class="chat-bubble">${esc(text)}</div><span class="chat-face" aria-hidden="true">🙂</span>`
     : `<span class="chat-face" aria-hidden="true">${p ? p[2] : "📖"}</span><div class="chat-bubble">${esc(text)}</div>`;
   $("#chatLog").append(row);
+  if (who === "them" && answerAloud && !/typing|notice/.test(extra)) sayAnswer(text);
   row.scrollIntoView({ block: "nearest" });
   return row;
 }
@@ -1818,11 +1820,13 @@ function buddyTogether() {
   if (p) propNews = p;
 }
 let scaredOf = "", scaredAt = 0;
+let answerAloud = false; // they asked out loud, so he answers out loud
 let partnerDictation = null; // Buddy's microphone, where the device has one
-async function sendChat() {
+async function sendChat({ spoken = false } = {}) {
   const q = $("#partnerQ").value.trim();
   if (!q) { $("#partnerQ").focus(); return; }
   if (chatBusy) return;
+  answerAloud = spoken === true;
   partnerDictation?.cancel(); // sent: stop listening, and don't let late words refill the box
   if (store.get("helperSpeak")) readyVoice();
   chatBubble("me", q);
@@ -1993,7 +1997,7 @@ chatSheet.addEventListener("click", (e) => {
 chatSheet.addEventListener("close", () => {
   const chat = chatSheet.querySelector(".chat"); if (chat) $("#partnerBox").append(chat);
   chatSheet.classList.remove("side");
-  partnerDictation?.stop();
+  partnerDictation?.stop(); talking?.cancel(); stopSaying();
   buddy.chatting(false); buddy.place();
 });
 // On iPad the chat slides in as a panel over the right side of the page (the reading keeps
@@ -2020,7 +2024,7 @@ function openBuddyChat() {
   buddy.chatting(true);
   if (!$("#chatLog").childElementCount) resetChat();
   checkHelperStanding();
-  setTimeout(() => $("#partnerQ").focus({ preventScroll: true }), 80);
+  if (!canTalk) setTimeout(() => $("#partnerQ").focus({ preventScroll: true }), 80); // with Tap to talk, no keyboard covering the button
 }
 // Now and then he walks over to say hi or ask if they're wondering anything. Gentle: only
 // after a few minutes of use, never while reading aloud, typing, or in another window, at
@@ -2232,7 +2236,11 @@ setInterval(() => {
 }, 20000);
 // When "read answers aloud" is on, the buddy says the answer (stopping the Bible reading first).
 function buddySpeak(text) {
-  if (!store.get("helperSpeak") || !canSpeak) return;
+  if (store.get("helperSpeak") && !answerAloud) sayAnswer(text); // else chatBubble already does
+}
+function sayAnswer(text) {
+  text = String(text).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, "").trim();
+  if (!canSpeak || !text) return;
   if (reader.playing) { reader.pause(); syncPlayBtn(false); }
   buddy.talking(true);
   sayAloud(text, { voiceName: store.get("voiceName") || "", rate: store.get("voiceRate") || 1, onDone: () => buddy.talking(false) });
@@ -2291,18 +2299,58 @@ function micTrouble(kind) {
   }
 }
 
+// Tap to talk: one big button. Tap, ask, and Buddy answers out loud. He notices when they've
+// finished; tapping again also means "I'm done". On only when js/config.js has talk: true,
+// because it needs the "hear" function in Supabase.
+const canTalk = Boolean(window.BIBLE_CONFIG?.talk && canRecord);
+let talking = null;
+function talkShows(state) {
+  const [words, say] = {
+    ready: ["Tap to talk", ""],
+    asking: ["Getting ready…", "If your screen asks about the microphone, tap Allow."],
+    listening: ["I'm listening", "Ask your question. Tap the red button when you're done."],
+    working: ["One moment…", "I'm working out what you said."],
+  }[state];
+  $("#talkBig").dataset.state = state;
+  $("#talkBig").disabled = state === "working";
+  $("#talkWords").textContent = words; $("#talkSay").textContent = say;
+}
+async function talkToBuddy() {
+  if (talking) { talking.finish(); return; }
+  if (chatBusy) return;
+  hush(); readyVoice(); lastNotice?.remove();
+  talkShows("asking");
+  const mine = talking = recordQuestion({ onListening: () => { talkShows("listening"); lookUp(); } });
+  const got = await mine.done;
+  talking = null;
+  if (got.error === "canceled") { talkShows("ready"); return; }
+  if (got.error) { talkShows("ready"); micTrouble(got.error); return; }
+  talkShows("working");
+  const { text } = await wordsFrom(got.audio);
+  talkShows("ready");
+  if (!text) { micTrouble("other"); return; }
+  if (!$("#partnerQ").isConnected || (!chatSheet.open && !$("#partnerBox").open)) return; // they closed the chat
+  $("#partnerQ").value = text;
+  sendChat({ spoken: true });
+}
+
 if ($("#partnerBox")) {
+  if (canTalk) {
+    $("#talkRow").hidden = false; $(".talk-pic").innerHTML = MIC; talkShows("ready");
+    $("#talkBig").addEventListener("click", talkToBuddy);
+    window.addEventListener("pagehide", () => talking?.cancel());
+  }
   renderPartnerPicks();
   resetChat();
   $("#partnerMic").innerHTML = MIC;
-  if (canListen) { $("#partnerMic").hidden = false; partnerDictation = dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onStart: hush, onError: micTrouble, live: true }); }
+  if (canListen && !canTalk) { $("#partnerMic").hidden = false; partnerDictation = dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onStart: hush, onError: micTrouble, live: true }); }
   if (canSpeak) {
     const sp = $("#partnerSpeak");
     const sync = () => { const on = Boolean(store.get("helperSpeak")); sp.setAttribute("aria-pressed", String(on)); sp.innerHTML = on ? SPEAKER_ON : SPEAKER; sp.setAttribute("aria-label", on ? "Reading answers aloud: on" : "Read answers aloud"); };
     sp.hidden = false; sync();
     sp.addEventListener("click", () => { readAnswersAloud(!store.get("helperSpeak")); sync(); });
   }
-  $("#partnerGo").addEventListener("click", sendChat);
+  $("#partnerGo").addEventListener("click", () => sendChat());
   $("#partnerBox").addEventListener("toggle", () => { if ($("#partnerBox").open && builtIn(currentPartner())) checkHelperStanding(); });
   $("#partnerQ").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); } });
 }

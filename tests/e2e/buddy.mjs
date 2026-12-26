@@ -349,7 +349,7 @@ try {
     await page.evaluate(() => { window.__said = []; });
     const newest = await page.$$eval("#chatLog .chat-row.them:not(.notice) .chat-bubble", (r) => r.at(-1).textContent);
     await page.click("#partnerSpeak");
-    check(`${tag} speaker: reads his newest message right away`, (await page.evaluate(() => window.__said.join())) === newest, await page.evaluate(() => window.__said.join()));
+    check(`${tag} speaker: reads his newest message right away`, (await page.evaluate(() => window.__said.join())) === newest.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").trim(), await page.evaluate(() => window.__said.join()));
     check(`${tag} speaker: and says what it does`, /read my answers out loud/.test(await page.textContent("#chatLog .notice")));
     if (process.env.SHOT) { await page.clock.runFor(800); await page.screenshot({ path: `${process.env.SHOT}/${tag}.png` }); }
     await page.click("#partnerMic");

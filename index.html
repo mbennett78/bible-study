@@ -162,6 +162,10 @@
           <div class="chat">
                         <div class="chat-log" id="chatLog" aria-live="polite"></div>
             <div class="chat-suggest" id="chatSuggest"></div>
+            <div class="talk-row" id="talkRow" hidden>
+              <button type="button" class="talk-big" id="talkBig"><span class="talk-pic" aria-hidden="true"></span><span id="talkWords">Tap to talk</span></button>
+              <p class="talk-say" id="talkSay" role="status"></p>
+            </div>
             <div class="chat-bar">
               <textarea id="partnerQ" rows="1" placeholder="Type or talk your question…" aria-label="Your question"></textarea>
               <button type="button" class="chat-speak" id="partnerSpeak" aria-label="Read answers aloud" aria-pressed="false" hidden></button>
