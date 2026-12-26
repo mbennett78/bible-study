@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_polycarp: { text: "The Martyrdom of Polycarp, J. B. Lightfoot's translation, Fordham University", url: "https://sourcebooks.web.fordham.edu/halsall/basis/martyrdom-polycarp-lightfoot.asp" },
   dict_marriage: { text: "Bible dictionaries on \"Marriage\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/m/marriage.htm" },
   com_judges_14_12: { text: "Commentaries on Judges 14:12, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/judges/14-12.htm" },
   com_revelation_19_11: { text: "Commentaries on Revelation 19:11, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/revelation/19-11.htm" },
@@ -46,7 +47,8 @@ export default makeBook({ lang: "Greek", sources, use: ["mounceR", "osborne"] },
       ["2:17", "I will give him a white stone, and a new name written on the stone", "In the ancient world a white stone could mean acquittal or an invitation to a feast. Jesus gives each overcomer a new name, known only to Him."],
       ["2:19", "Your deeds of late are greater than at first", "Thyatira's love, faith, service and endurance were growing. Their later works were greater than their first."],
     ],
-    bg: [["Real cities, real problems", "The seven churches were real congregations on a postal route in western Turkey. Details in the letters fit each city: Smyrna was famous for loyalty to Rome, Pergamum had a great altar to Zeus and a center of emperor worship, and Thyatira had many trade guilds with pagan feasts.", "strong", ["hemerR", "osborne"]]],
+    bg: [["Real cities, real problems", "The seven churches were real congregations on a postal route in western Turkey. Details in the letters fit each city: Smyrna was famous for loyalty to Rome, Pergamum had a great altar to Zeus and a center of emperor worship, and Thyatira had many trade guilds with pagan feasts.", "strong", ["hemerR", "osborne"]],
+      ["A brave man from Smyrna", "About sixty years after John wrote, an old man named Polycarp was the leader of the church in Smyrna. He was told to speak against Jesus or be killed. He answered that he had served Jesus for eighty-six years and that Jesus had never done him wrong. He was put to death in the city's stadium. Friends wrote down what happened, and we can still read it. Jesus had told this same church, \"Be faithful until death, and I will give you the crown of life\" (2:10).", "good", ["web_polycarp"]]],
     refs: [["ACT.19", "Acts 19", "The church at Ephesus begins"], ["GEN.2", "Genesis 2:9", "The tree of life"], ["NUM.25", "Numbers 25:1-3", "Balaam's trap"], ["1KI.16", "1 Kings 16:31", "Jezebel"]],
   },
   3: {

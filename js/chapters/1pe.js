@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_ccc632: { text: "Catechism of the Catholic Church, paragraphs 632 to 635", url: "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/article_5/paragraph_1_christ_descended_into_hell.index.html" },
+  web_dc138: { text: "Doctrine and Covenants 138, The Church of Jesus Christ of Latter-day Saints", url: "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/138?lang=eng" },
   web_tacitus: { text: "Tacitus on the Christians, Livius", url: "https://livius.org/sources/content/tacitus/tacitus-on-the-christians" },
   bible4: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/1_peter/4.htm" },
   jobes: "Karen H. Jobes, 1 Peter, Baker Exegetical Commentary on the New Testament (Baker Academic, 2005).",
@@ -68,6 +70,8 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["4:19", "Entrust their souls to a faithful Creator in doing what is right", "In suffering, keep doing good and hand yourself over to God, who made you and keeps His promises."],
     ],
     bg: [["When being a Christian was hard", "In AD 64 a big fire burned much of Rome, and the emperor Nero blamed the Christians for it. The Roman writer Tacitus tells about it. Peter may have written near that time. Peter's own letter talks about neighbors who spoke badly of Christians and insulted them (4:4, 14). Peter tells them they are not alone.", "good", ["web_tacitus", "bible4"]]],
+    views: [["Good news for people who have died (4:6)", "Many scholars think Peter means Christians who heard the good news while they were alive and have died since then. They are safe with God. Others connect this verse with the time between Jesus' death and His resurrection, when He was among the dead and brought them good news.", ["jobes", "schreinerP", "web_ccc632"]],
+      ["Teaching in the spirit world (3:19 and 4:6)", "Members of the Church of Jesus Christ of Latter-day Saints believe that between His death and His resurrection Jesus sent messengers to teach people who had died without hearing the good news. They also draw on their own scripture, Doctrine and Covenants 138.", ["web_dc138"], true]],
     w: [["Christian", "Christianos", "G5546", "Christian, a follower of Christ", "A nickname outsiders gave believers, first in Antioch (Acts 11:26). It appears only three times in the New Testament.", ["bdag", "jobes"]]],
     refs: [["PRO.10", "Proverbs 10:12", "Love covers all transgressions"], ["ROM.12", "Romans 12:6-13", "Gifts and hospitality"], ["ACT.5", "Acts 5:41", "Rejoicing to suffer for His name"]],
   },

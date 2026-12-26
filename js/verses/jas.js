@@ -1,0 +1,87 @@
+// James: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 8], head: "Joy in hard times",
+      text: "Hard times can make our trust in God stronger. If you don't know what to do, ask Him. He is happy to help.",
+      old: [
+        ["gill", "\"Saints have need of wisdom in things spiritual\""],
+        ["johnson", "\"Instead of murmuring over trials and temptations, rejoice in them.\""],
+        ["moody", "He said that troubles are \"like winds that more firmly root the tree\""],
+      ],
+    },
+    { v: [9, 18], head: "God doesn't trick us",
+      text: "God never tries to make us do wrong. Those pulls come from inside us. Every good gift comes from Him.",
+      old: [
+        ["johnson", "\"All gifts that truly bless us are God's gifts.\""],
+        ["moody", "\"Sin is like a river, which begins in a quiet spring and ends in a stormy sea.\""],
+      ],
+    },
+    { v: [19, 27], head: "Listen, then do it",
+      text: "Be quick to listen and slow to get angry. Don't only hear God's word. Do what it says, and take care of people who need help.",
+      old: [],
+    },
+  ],
+  2: [
+    { v: [1, 13], head: "No favorites",
+      text: "Don't give the best seat to the rich person and the floor to the poor one. God loves them both.",
+      old: [
+        ["johnson", "\"God respects character, not dress, or wealth, or earthly rank.\""],
+        ["gill", "\"the saints are all brethren, they are children of the same Father\""],
+      ],
+    },
+    { v: [14, 26], head: "Faith you can see",
+      text: "If a friend is cold and hungry, kind words aren't enough. Real faith does something. James points to Abraham and Rahab.",
+      old: [
+        ["moody", "\"Faith without works is like a man putting all his money into the foundation of his house.\""],
+        ["gill", "Abraham's works were \"Not as causes procuring his justification, but as effects declaring it\""],
+      ],
+    },
+  ],
+  3: [
+    { v: [1, 12], head: "Watch your words",
+      text: "A small spark can burn down a forest, and a few words can do a lot of harm. The same mouth shouldn't both bless God and hurt people.",
+      old: [
+        ["johnson", "\"As a spark may burn a house, a little thing like the tongue may stir up great trouble.\""],
+        ["gill", "\"no man lives without sin\""],
+        ["moody", "\"His heart cannot be pure whose tongue is not clean.\""],
+      ],
+    },
+    { v: [13, 18], head: "Two kinds of smart",
+      text: "One kind of wisdom is jealous and pushy. God's kind is gentle, fair and full of kindness.",
+      old: [],
+    },
+  ],
+  4: [
+    { v: [1, 10], head: "Where fights come from",
+      text: "We fight when we want our own way. Come close to God, and He will come close to you.",
+      old: [
+        ["johnson", "\"The way to secure grace more abundantly is to be humbled before the Lord.\""],
+      ],
+    },
+    { v: [11, 17], head: "If the Lord wants",
+      text: "Don't talk badly about each other. When you make plans, remember that God knows about tomorrow and you don't.",
+      old: [
+        ["gill", "\"no man can secure a day, an hour, a moment\""],
+        ["moody", "\"The sins of ignorance are most numerous: but the sins of knowledge are most dangerous.\""],
+      ],
+    },
+  ],
+  5: [
+    { v: [1, 6], head: "Pay people fairly",
+      text: "Some rich farmers were cheating their workers. God heard the workers cry out.",
+      old: [],
+    },
+    { v: [7, 12], head: "Wait like a farmer",
+      text: "A farmer waits for the rain and for the crops to grow. We can wait for Jesus like that. Let your yes mean yes.",
+      old: [],
+    },
+    { v: [13, 20], head: "Pray about everything",
+      text: "Pray when you are sad, sing when you are happy, and ask others to pray when you are sick. Elijah was a person like us, and God answered him.",
+      old: [
+        ["johnson", "\"Elijah was a man like ourselves, yet great results followed his prayer.\""],
+        ["gill", "Admitting our wrongs to each other helps \"mutual forgiveness and reconciliation\""],
+        ["moody", "\"Flies never settle on a boiling pot.\""],
+      ],
+    },
+  ],
+};

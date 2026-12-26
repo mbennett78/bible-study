@@ -1,0 +1,101 @@
+// 1 Peter: a note on every verse. What each part means is explained in ../verse-notes.js.
+export default {
+  1: [
+    { v: [1, 12], head: "A living hope",
+      text: "Peter writes to Christians who are scattered and having a hard time. Because Jesus is alive, they have a hope that nothing can spoil.",
+      old: [
+        ["johnson", "\"As children we have a glorious hope of eternal life through the resurrection of Jesus.\""],
+        ["moody", "He made a list of the things Peter calls precious, and \"Trial of faith\" was first."],
+        ["spurgeon", "He said of faith: \"tempests are her trainers\""],
+      ],
+    },
+    { v: [13, 25], head: "Live like God's family",
+      text: "God is good all the way through, and His children learn to be like Him. We were bought with something worth far more than gold.",
+      old: [],
+    },
+  ],
+  2: [
+    { v: [1, 10], head: "Living stones",
+      text: "Jesus is the most important stone in the building. We are living stones, and God is putting us together.",
+      old: [
+        ["johnson", "\"Every Christian can offer up spiritual sacrifices.\""],
+        ["gill", "Christians \"are compared to stones\""],
+      ],
+    },
+    { v: [11, 17], head: "Good neighbors",
+      text: "Some people told lies about Christians. Peter says that the best answer is to do good and to show respect to everyone.",
+      old: [],
+    },
+    { v: [18, 25], head: "In His steps",
+      text: "Peter speaks to servants, and some of them had cruel masters. He doesn't say that cruelty is right. He says that Jesus was hurt unfairly too, and that He understands.",
+      old: [
+        ["moody", "\"The Christian's death is when he dies to sin.\""],
+        ["gill", "\"Christ is an example to his people\""],
+      ],
+    },
+  ],
+  3: [
+    { v: [1, 7], head: "Kindness at home",
+      text: "Peter speaks to wives whose husbands didn't believe, and then he tells husbands to treat their wives with honor. Nobody should ever use these words to excuse hurting someone.",
+      old: [
+        ["johnson", "\"Seek after inward rather than outward adorning.\""],
+      ],
+    },
+    { v: [8, 17], head: "Be ready to answer",
+      text: "Don't pay back a mean act with another one. If someone asks why you have hope, tell them gently.",
+      old: [
+        ["moody", "A man was told that God didn't want his learning. He said, \"nor your ignorance either.\""],
+      ],
+    },
+    { v: [18, 22], head: "Noah, the water and Jesus",
+      text: "Jesus died for us, the good for the bad, to bring us to God. Peter compares baptism to the way Noah's family came through the water.",
+      sides: { replaces: true, ask: "What does \"baptism now saves you\" mean?",
+        share: "Christians agree that Jesus saves us, and that He does it because He died and rose again. They agree that Peter isn't talking about washing off dirt, and that Jesus asked His followers to be baptized.",
+        views: [
+          { say: "God saves us as we are baptized", why: "Peter says it plainly. Baptism is when a person who believes asks God for a clean conscience, and God gives it because Jesus rose. The power is God's and not the water's.", old: [["johnson", "\"He who obeys the word of the Lord has the inquiry answered in baptism.\""]] },
+          { say: "Baptism is the picture of being saved", why: "Noah's family was safe because they were in the ark. The water showed it. In the same way Jesus saves us when we trust Him, and baptism shows everyone what He has done.", src: ["schreinerP", "grudem"], old: [["gill", "\"as the ark was God's ordinance, and not man's invention, so is baptism\""]] },
+        ] },
+      old: [],
+    },
+  ],
+  4: [
+    { v: [1, 6], head: "A new way to live",
+      text: "Old friends may think it's strange that you've changed. That's all right.",
+      old: [
+        ["johnson", "\"The outside world think it strange that you do not engage in these sins longer.\""],
+      ],
+    },
+    { v: [7, 11], head: "Use your gift",
+      text: "Love each other deeply, open your home without grumbling, and use what God gave you to help others.",
+      old: [
+        ["gill", "\"one man has one gift, and another has another\""],
+      ],
+    },
+    { v: [12, 19], head: "Don't be surprised",
+      text: "Being hurt for following Jesus isn't strange. He went through it too, and He will keep you.",
+      old: [
+        ["moody", "\"If the world has nothing to say against you, Christ will have little to say for you.\""],
+      ],
+    },
+  ],
+  5: [
+    { v: [1, 4], head: "Gentle shepherds",
+      text: "Leaders should look after people the way a shepherd looks after sheep, and not be bossy.",
+      old: [
+        ["johnson", "\"Attend to the duties cheerfully, willingly.\""],
+      ],
+      today: [{ who: "David Guzik", say: "A leader in the church needs a caring heart like the one Jesus has.", url: "https://enduringword.com/bible-commentary/1-peter-5/" }],
+    },
+    { v: [5, 7], head: "Give Him your worries",
+      text: "Be humble, and hand your worries to God, because He cares about you.",
+      old: [
+        ["spurgeon", "\"It is a happy way of soothing sorrow when we can feel--\"HE careth for me.\"\""],
+        ["johnson", "\"In God's own time; not our time, but God's.\""],
+      ],
+    },
+    { v: [8, 14], head: "Stand firm",
+      text: "The devil is like a lion looking for a meal, but he can be resisted. God will make you strong again.",
+      old: [],
+    },
+  ],
+};
