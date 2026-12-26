@@ -161,24 +161,6 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
 .gate-err { color: #a33a2a; min-height: 1.2em; margin: 10px 0 0; font-size: .92rem; }
 .account-line { margin: 4px 0 10px; }
 .gate-form[hidden] { display: none; }
-.organizer > summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.organizer > summary::-webkit-details-marker { display: none; }
-.organizer > summary::after {
-  content: "›";
-  font-size: 1.3rem;
-  color: var(--muted);
-  transition: transform .2s;
-}
-.organizer[open] > summary::after { transform: rotate(90deg); }
-.organizer > summary h2 { margin: 0; }
-.organizer .card { box-shadow: none; border: 1px solid var(--line); margin-top: 12px; }
-.organizer[hidden] { display: none; }
 
 /* Look picker in Settings and setup */
 .look-grid { margin: 8px 0 14px; }
@@ -513,6 +495,37 @@ details.set-group > summary small {
 details.set-group[open] { padding-bottom: 4px; }
 details.set-group[open] > summary { margin-bottom: 12px; }
 @media print { details.set-group > summary::after { display: none; } }
+
+/* Inside a group: a few parts, each a titled bar that opens. The bar shows the current choice. */
+.set-part { margin: 0 0 10px; padding: 0 14px; border: 2px solid var(--tone); border-radius: 16px; background: var(--surface); box-shadow: none; }
+.set-part[hidden] { display: none; }
+.set-part > summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 60px;
+  margin: 0 -14px;
+  padding: 8px 14px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+  cursor: pointer;
+  list-style: none;
+}
+.set-part > summary::-webkit-details-marker { display: none; }
+.set-part > summary::after {
+  content: "›";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform .2s;
+}
+.set-part[open] > summary::after { transform: rotate(90deg); }
+.set-part[open] > summary { margin-bottom: 12px; border-radius: 13px 13px 0 0; }
+.set-part[open] { padding-bottom: 12px; }
+.set-part > summary h2 { margin: 0; font-size: 1.05rem; line-height: 1.25; align-self: end; }
+.set-part > summary small { grid-column: 1; align-self: start; font-size: .92rem; line-height: 1.3; overflow-wrap: anywhere; }
 
 /* Settings: Done at the end of each group, and a short "Saved ✓" note */
 .set-done { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px; }

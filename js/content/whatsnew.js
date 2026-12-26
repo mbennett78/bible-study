@@ -1,4 +1,4 @@
-// Recent updates, listed in Settings under Help and guide. Nothing here shows on Home or pops
+// Recent updates, listed in Settings under Help. Nothing here shows on Home or pops
 // up. Newest first.
 export const NEWS = [
   {

@@ -277,7 +277,6 @@ export function initBuddyVisits() {
     sleepy: () => (store.get("show") || {}).buddysleepy === true,
     chatty: buddyChatty,
     userName: () => store.get("name") || "",
-    userBirthday: () => store.get("birthday") || "",
   });
   document.addEventListener("input", (e) => {
     if (!e.target.closest?.("#entryEditor, #notesEditor, #chapterEntryHost, .np-edit")) return;

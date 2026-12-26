@@ -179,7 +179,8 @@ try {
   await page.waitForTimeout(400);
   check("Settings picks a look from a drop-down", (await page.$$("#lookSelect option")).length === 16);
   await page.evaluate((s) => {
-    document.querySelector(s).closest("details.set-group").open = true;
+    for (let d = document.querySelector(s); d; d = d.parentElement?.closest("details"))
+      if (d.matches("details")) d.open = true;
   }, "#lookSelect");
   await page.waitForTimeout(100);
   await page.selectOption("#lookSelect", "christmas");

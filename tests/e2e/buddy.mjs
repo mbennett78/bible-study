@@ -308,7 +308,8 @@ try {
         Boolean(await page.$("[data-buddy-feat=buddyvisits]")),
     );
     await page.evaluate((s) => {
-      document.querySelector(s).closest("details.set-group").open = true;
+      for (let d = document.querySelector(s); d; d = d.parentElement?.closest("details"))
+        if (d.matches("details")) d.open = true;
     }, "#buddyNameInput");
     await page.waitForTimeout(100);
     await page.fill("#buddyNameInput", "Sparky");

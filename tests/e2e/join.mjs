@@ -200,6 +200,7 @@ try {
       (await text(page, "#famCodeNow")) === "LAMP-4827-DOVE",
       await text(page, "#famCodeNow"),
     );
+    await page.click("#familyCode > summary");
     await page.fill("#codeNew", "Psalm 119 family");
     await page.click("#codeSave");
     await page.waitForTimeout(500);

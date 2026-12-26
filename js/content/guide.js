@@ -42,7 +42,7 @@ export const GUIDE = [
     "He stays quiet until you tap him. If you'd like him to say hi, do tricks and celebrate holidays, turn that on in Settings.",
     "Teach him things, like \"My favorite verse is John 3:16\" or \"Remember that I love horses.\" Ask \"What do you remember about me?\" any time, or say \"forget that.\" Only you can see what you teach him.",
     "In scary stories (like the lions' den) he gets a little scared. Ask \"Are you okay?\" and he feels better. The more time you spend with him, the more story props he finds, like Zacchaeus' tree.",
-    "In the way? Drag him anywhere you like, and he stays there. In Settings, under Study buddy, you can rename him or hide him.",
+    "In the way? Drag him anywhere you like, and he stays there. In Settings, under Buddy, you can rename, quiet or hide him.",
     "He tries hard to be accurate but can make mistakes. Check what he says against the Bible.",
   ] },
   { id: "journal", icon: "✍️", title: "Journal and notes", tips: [
@@ -58,7 +58,7 @@ export const GUIDE = [
     "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it, print it or delete it. Deleted something by mistake? Tap Undo.",
     "Your words save as you type, even without a signal.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
-    "Want privacy? Set a journal passcode in Settings, under You and your account. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
+    "Want privacy? Set a journal passcode in Settings, under Account. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
     "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My reading there for what you've read, your history and your saved verses.",
@@ -77,7 +77,7 @@ export const GUIDE = [
     "Sign in on any device and your reading, journal and notes follow you.",
     "The first time you tap a microphone button, your device asks to use the microphone. Tap Allow. It asks only once.",
     "Reading aloud and Buddy's voice need no permission. The app never asks for your location, contacts, camera or notifications.",
-    "Settings opens with this guide at the top. Everything else sits in groups below it.",
+    "Settings is a list of color buttons. Tap one, then tap the part you want. Each part shows what it's set to now, and this guide is under Help.",
     "Bigger words, bigger buttons and high contrast are under Appearance in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look there too: they come in groups, Animated (moving scenes), Classic, Portrait (still pictures) and Seasonal. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
     "There is nothing to buy, ever. The app never sells anything.",
   ] },
@@ -110,7 +110,7 @@ export const QUICK_GUIDE = [
   ] },
   { icon: "🙂", title: "Your study buddy", tips: [
     "The little stick figure is your study buddy. Tap him to ask any Bible question in your own words.",
-    "He stays quiet until you tap him. You can rename or hide him in Settings, under Study buddy.",
+    "He stays quiet until you tap him. You can rename, quiet or hide him in Settings, under Buddy.",
   ] },
   { icon: "🎲", title: "Games", tips: [
     "Tap Games at the bottom for Bible Spin. Play alone, with family on one device, or against your buddy.",
@@ -118,7 +118,7 @@ export const QUICK_GUIDE = [
   ] },
   { icon: "⚙️", title: "Make it yours", tips: [
     "Settings, Appearance: pick a look (Animated, Classic, Portrait or Seasonal).",
-    "Settings, Reading and listening: bigger words, bigger buttons and high contrast.",
+    "The same place has bigger words, bigger buttons and high contrast.",
   ] },
   { icon: "❓", title: "When you're stuck", tips: [
     "Tap ❓ at the top of any screen for tips about that screen.",

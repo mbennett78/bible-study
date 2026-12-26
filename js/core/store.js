@@ -69,7 +69,6 @@ const defaults = {
   pathStarted: {}, // { chronological: iso }
   pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
-  birthday: "", // "MM-DD" (no year), optional: Buddy wishes them a happy birthday
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
   contrast: false, // high contrast words
@@ -80,7 +79,6 @@ const defaults = {
   micExplained: false, // the "why the microphone?" note has been shown
   helperStyle: "", // "" | "simple" | "deep": how the Bible helper answers
   daily: {}, // which parts of Today show on Home: { verse, readings, question, prayer } (only the verse by default)
-  tourSeen: false, // the welcome tour has been shown (it can always be replayed)
   buddyTogether: 0, // how much time they've spent with Buddy (chats, games, teaching him); he grows warmer
   buddyMemory: [], // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
   style: "classic", // the default look for new people; every look is listed in js/screens/looks.js

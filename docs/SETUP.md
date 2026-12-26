@@ -40,7 +40,7 @@ device, with no sign-in, backup or built-in helper.
 3. Authentication, Users, "Add user": add each family member with their email and the
    starter password, and tick "Auto confirm". Or skip this and use the family code: run
    `supabase/sql/supabase-setup.sql`, deploy `family-admin` (with "Verify JWT" off), then sign in as
-   the organizer and save a code in Settings, Family organizer tools, Family code.
+   the organizer and save a code in Settings, Account, Family tools, Family code.
 
 ## 5. Email (so password resets reach everyone)
 
@@ -99,7 +99,7 @@ recipes, how to use a phone), and keeps every answer family-safe.
 
 ## 6b. The family panel (optional)
 
-The organizer's "My family" panel (Settings, Family organizer tools) lists everyone, shows
+The organizer's "My family" panel (Settings, Account, Family tools) lists everyone, shows
 the Bible helper allowance left this month, and can add a family member, give someone a new
 temporary password, give someone a new email (New email: it keeps the same account, so their
 notes, journal and reading place stay with them), or remove someone. It runs as a second Edge Function, which only the organizer can
@@ -123,7 +123,7 @@ secrets: Supabase gives Edge Functions their own admin access, which never leave
 1. **API.Bible** (NASB and others): sign up at scripture.api.bible, create an app and copy
    its key. Licensed versions such as the NASB need to be requested on your plan.
 2. **ESV** (optional): request a non-commercial key at api.esv.org.
-3. In the app: sign in as the organizer, open Settings, "Family organizer tools", paste the
+3. In the app: sign in as the organizer, open Settings, Account, "Family tools", paste the
    keys, choose versions and tap Save. Each change is saved to your family account
    automatically, and everyone else picks it up the next time they open the app. Keys are
    typed into the app only; never commit them.

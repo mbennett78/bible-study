@@ -11,7 +11,6 @@ import {
   setPlanVersionsLoaded,
   syncVersionSwitch,
 } from "./bible-versions.js";
-import { buddyName } from "./buddy-visits.js";
 import { renderMargin } from "./drawers.js";
 import { setFollowKey } from "./follow-along.js";
 import { applyInvite, readInviteCode } from "./invite.js";
@@ -34,39 +33,6 @@ import { keepingRecord, renderKnowledge } from "./quick-check.js";
 import { reader, setDrive, setRate } from "./read-aloud.js";
 import { openChapter, syncStudyWords } from "./reader.js";
 
-/* ---------- Their birthday (month and day only, optional) ---------- */
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-export function birthdayPicker(id) {
-  const [m, d] = (store.get("birthday") || "").split("-").map(Number);
-  return `<span class="bday-row"><select id="${id}M" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((n, i) => `<option value="${i + 1}"${m === i + 1 ? " selected" : ""}>${n}</option>`).join("")}</select><select id="${id}D" aria-label="Birthday day"><option value="">Day</option>${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}"${d === i + 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select></span>`;
-}
-
-export function wireBirthday(id, onSaved) {
-  const save = () => {
-    const m = Number($(`#${id}M`).value),
-      d = Number($(`#${id}D`).value);
-    const v = m && d ? `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : "";
-    if (!v && (m || d)) return; // wait for both
-    store.set("birthday", v);
-    onSaved?.(v);
-  };
-  $(`#${id}M`).addEventListener("change", save);
-  $(`#${id}D`).addEventListener("change", save);
-}
-
 /* ---------- Settings ---------- */
 export function initSettings() {
   const apiKey = $("#apiBibleKey"),
@@ -83,12 +49,6 @@ export function initSettings() {
   };
   $("#userName").addEventListener("change", saveName);
   $("#saveUserName").addEventListener("click", saveName);
-  $("#userBirthday").innerHTML = birthdayPicker("setBday");
-  wireBirthday("setBday", (v) => {
-    $("#userNameMsg").textContent = v
-      ? `Birthday saved ✓ ${buddyName()} will remember.`
-      : "Birthday cleared ✓";
-  });
   renderLookCard();
   $("#modePace").checked = store.get("yearPace");
   $("#modePace").addEventListener("change", (e) => {

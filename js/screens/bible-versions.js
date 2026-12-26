@@ -43,7 +43,7 @@ export function versionList() {
   return list;
 }
 
-// Every version list (the switch on the Read page and Settings, under You) shows the main
+// Every version list (the switch on the Read page and Settings, under Reading) shows the main
 // version plus the well-known versions on the key's plan that really open: each one is tested
 // with a single verse first, so nobody is offered a version that won't load. Checked once a
 // week (and whenever the key or plan changes). Versions someone turned off stay off.
@@ -103,7 +103,7 @@ export function checkPlanVersions(force = false) {
   return planCheck;
 }
 
-// Each person's own favorite version (Settings, under You), from the versions the family has.
+// Each person's own favorite version (Settings, under Reading), from the versions the family has.
 function renderMyVersion() {
   const sel = $("#myVersion");
   if (!sel) return;
