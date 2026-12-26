@@ -331,6 +331,13 @@ export function setReadMode(mode) {
   document
     .querySelectorAll("[data-readmode]")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
+  markSplitBtn();
+}
+
+// The Split screen button under the header shows an ✕ while the split screen is on the page.
+export function markSplitBtn() {
+  const on = store.get("readMode") === "split" && !$("#view-read").hidden;
+  $("#splitBtn").setAttribute("aria-pressed", String(on));
 }
 
 // Links to the sources behind a note.
@@ -404,7 +411,11 @@ export function renderPassageArt(book, chapter) {
     return;
   }
   const { svg, caption } = passageStrip(book, chapter, store.get("style"));
-  el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>`;
+  // A caption that quotes the Bible says which Bible it is.
+  const quoted = /“/.test(svg + caption)
+    ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
+    : "";
+  el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>${quoted}`;
 }
 
 // Other screens can't change this file's own values, so they use these.

@@ -9,6 +9,7 @@ import { keyRef } from "./my-reading.js";
 import { railMode } from "./navigation.js";
 import { passTabs, tabFor } from "./open-passages.js";
 import { openPicker } from "./passage-picker.js";
+import { goToPlace } from "./place.js";
 import { fullNotes, notesFor, readMoreHtml, refName, sanitize, setReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { createSplit, splitContent, viewsContent } from "./split.js";
@@ -113,12 +114,23 @@ function pickReadMode(mode) {
   updateFollow();
 }
 
+// The Split screen button in the row under the header, in reach from anywhere in a chapter.
+//   While reading: opens the split screen, or closes it again.
+//   On a Bible study page: goes back to the chapter being read, with the split screen open.
+function tapSplit() {
+  const reading = !$("#view-read").hidden,
+    on = store.get("readMode") === "split";
+  if (reading) return pickReadMode(on ? beforeSplit : "split");
+  if (!on) pickReadMode("split");
+  goToPlace();
+}
+
 // The next passage chosen goes beside this one.
 export const setSplitPick = (value) => {
   splitPick = value;
 };
 
-// Builds the split screen and connects the three buttons. Runs once, when the app starts.
+// Builds the split screen and connects its buttons. Runs once, when the app starts.
 export function initReadModes() {
   split = createSplit({
     reader: () => $("#reader"),
@@ -176,6 +188,7 @@ export function initReadModes() {
   document
     .querySelectorAll("[data-readmode]")
     .forEach((b) => b.addEventListener("click", () => pickReadMode(b.dataset.readmode)));
+  $("#splitBtn").addEventListener("click", tapSplit);
   setReadMode(["plain", "split"].includes(store.get("readMode")) ? store.get("readMode") : "study");
   split.setOpen(store.get("readMode") === "split");
 }

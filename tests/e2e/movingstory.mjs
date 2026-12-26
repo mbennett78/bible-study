@@ -8,7 +8,7 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 
-async function open(graphics, reducedMotion, width) {
+async function open(graphics, reducedMotion, width, book = "GEN", chapter = 7) {
   const ctx = await browser.newContext({
     viewport: { width, height: 844 },
     reducedMotion,
@@ -30,7 +30,7 @@ async function open(graphics, reducedMotion, width) {
     style: "animated",
     lookPicked: true,
     graphics,
-    last: { book: "GEN", chapter: 7 },
+    last: { book, chapter },
   };
   await ctx.addInitScript((s) => localStorage.setItem("bible-study:v1", s), JSON.stringify(saved));
   const page = await ctx.newPage();
@@ -92,6 +92,56 @@ try {
       await ctx.close();
     }),
   );
+  // Every other moving story, in its chapter: it fits a small phone, plays, and rests when asked.
+  for (const [book, chapter, label] of [
+    ["GEN", 21, "Isaac"],
+    ["GEN", 24, "Rebekah"],
+    ["GEN", 33, "Esau"],
+    ["GEN", 41, "Pharaoh"],
+    ["EXO", 15, "Miriam"],
+    ["JOS", 3, "Priests"],
+    ["LUK", 2, "Bethlehem"],
+    ["MAT", 1, "Bethlehem"],
+  ]) {
+    for (const motion of ["no-preference", "reduce"]) {
+      const { ctx, page, errors } = await open("full", motion, 320, book, chapter);
+      const name = `${book} ${chapter}${motion === "reduce" ? " with reduced motion" : ""}`;
+      const got = await page.evaluate(() => {
+        const el = document.querySelector(".moving-story");
+        const box = el?.getBoundingClientRect();
+        return {
+          label: el?.getAttribute("aria-label"),
+          ratio: box?.width / box?.height,
+          wide: document.documentElement.scrollWidth > innerWidth,
+          running: el?.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+          still: document.querySelectorAll("svg.storybook").length,
+        };
+      });
+      const fits = got.label?.includes(label) && Math.abs(got.ratio - 1.8) < 0.02 && !got.wide;
+      check(`${name}: the right story, and it fits`, fits, JSON.stringify(got));
+      if (motion === "reduce") check(`${name}: nothing moves`, got.running === 0);
+      else check(`${name}: it plays`, got.running > 5, String(got.running));
+      if (book === "LUK") check(`${name}: the shepherds show too`, got.still === 1);
+      check(`${name}: no page errors`, !errors.length, errors.join(" | "));
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
+      await ctx.close();
+    }
+  }
+
+  // A caption that quotes the Bible names the translation; one that doesn't stays bare.
+  for (const [book, chapter, lines] of [
+    ["JHN", 11, 1],
+    ["GEN", 21, 0],
+  ]) {
+    const { ctx, page } = await open("full", "reduce", 320, book, chapter);
+    const got = await page.locator(".story-bible a[href='https://berean.bible']").count();
+    check(`${book} ${chapter}: ${lines ? "names the Bible it quotes" : "no Bible line"}`, got === lines);
+    if (SHOTS && got) {
+      await page.locator(".story-bible").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `${SHOTS}/${book}-${chapter}-line.png` });
+    }
+    await ctx.close();
+  }
 } catch (e) {
   stopped = e;
 } finally {
