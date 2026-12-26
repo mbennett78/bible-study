@@ -51,7 +51,9 @@
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |
-| `js/screens/sunday-sermons.js` | Sunday sermons: the family's private list of churches, read from Supabase |
+| `js/screens/account-changes.js` | Changing the sign-in email, signing out everywhere, and deleting an account |
+| `js/screens/sermon-player.js` | Plays a church's YouTube videos inside the app, with a small window on the other pages |
+| `js/screens/sunday-sermons.js` | Sermons: the family's private list of churches, read from Supabase |
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |

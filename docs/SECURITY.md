@@ -96,7 +96,8 @@ terms, which don't allow giving a key to anyone else.
 
 - **Content Security Policy** (meta tag in `index.html`): scripts only from the app's own
   origin, no inline scripts or event handlers, network access only to Supabase, API.Bible
-  and the ESV API, no frames or plugins, `base-uri` and `form-action` locked to self.
+  and the ESV API, no plugins, and no frames except YouTube's own player for Sermons
+  (`www.youtube-nocookie.com`, YouTube's privacy-enhanced address). `base-uri` and `form-action` locked to self.
   Inline styles are allowed (`'unsafe-inline'` for `style-src`) because the illustrations
   and theme swatches set colours inline; no user input reaches a style attribute.
 - **Scripture HTML** from the publishers is sanitised before display: scripts, styles,
@@ -110,7 +111,9 @@ terms, which don't allow giving a key to anyone else.
 - **The passcode** (for the journal, the notes or both) keeps a shared tablet private; it is not encryption. The code itself is
   saved with the person's own data, so they can look it up in Settings, and it is part of their
   account backup and export.
-- **No third-party scripts, analytics or trackers.** supabase-js is vendored at a pinned
+- **The sermon player** loads only when someone taps a church. The app listens to messages only from
+  that frame and that address, and sends it nothing about the person.
+- **No third-party scripts, analytics or trackers in the app itself.** supabase-js is vendored at a pinned
   version. Cross-origin requests send only the origin as the referrer.
 
 ## Reporting a problem

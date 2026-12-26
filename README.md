@@ -20,8 +20,9 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   with sources and evidence labels, word search, and Olive Tree / Logos links.
 - **Maps**: the places in each chapter, with their Bible-time and present-day names, drawn from open
   map data. No map service or tracking.
-- **Video library and Sunday sermons**: teachers with a video on the passage being read, by chapter
-  or book, and a family's own private list of churches to watch from home. Every video opens on its own site.
+- **Video library and Sermons**: teachers with a video on the passage being read, by chapter
+  or book, and a family's own private list of churches to watch from home.
+  Sermons play inside the app, in YouTube's own player; library videos open on their own site.
 - **Read to me**: speech synthesis with highlighting, speed control, and a single switch
   that keeps reading chapter after chapter.
 - **Journal and notes**: a daily journal and notes on any chapter, one dated list of everything
