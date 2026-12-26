@@ -213,6 +213,27 @@ try {
     "setup shows the chosen look's picture too",
     /empty tomb/.test(await page.textContent("#setup .look-preview")),
   );
+  // The bottom menu on small phones, at the normal and the largest button size: no two names touch.
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
+  for (const [width, size] of [
+    [320, "100%"],
+    [320, "125%"],
+    [375, "125%"],
+  ]) {
+    await page.setViewportSize({ width, height: 740 });
+    const gap = await page.evaluate((size) => {
+      document.documentElement.style.fontSize = size;
+      const names = [...document.querySelectorAll(".tabbar button")]
+        .filter((b) => b.getClientRects().length)
+        .map((b) => {
+          const words = document.createRange();
+          words.selectNodeContents(b.querySelector("span"));
+          return words.getBoundingClientRect();
+        });
+      return Math.min(...names.slice(1).map((r, i) => r.left - names[i].right));
+    }, size);
+    check(`${width} wide, ${size} buttons: names on the bottom menu don't touch`, gap >= 4, `${gap}px`);
+  }
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
 } catch (e) {
