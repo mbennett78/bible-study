@@ -1,4 +1,4 @@
-// Leviticus: a note on every verse. What each part means is explained in ../verse-notes.js.
+// Leviticus: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 9], head: "A gift for God",

@@ -1,4 +1,4 @@
-// James: a note on every verse. What each part means is explained in ../verse-notes.js.
+// James: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 8], head: "Joy in hard times",

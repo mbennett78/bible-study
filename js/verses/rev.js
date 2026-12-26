@@ -1,4 +1,4 @@
-// Revelation: a note on every verse. What each part means is explained in ../verse-notes.js.
+// Revelation: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 8], head: "A letter full of pictures",

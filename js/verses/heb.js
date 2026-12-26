@@ -1,4 +1,4 @@
-// Hebrews: a note on every verse. What each part means is explained in ../verse-notes.js.
+// Hebrews: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 4], head: "God spoke through His Son",

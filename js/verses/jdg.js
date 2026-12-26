@@ -1,4 +1,4 @@
-// Judges: a note on every verse. What each part means is explained in ../verse-notes.js.
+// Judges: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 20], head: "Who goes first?",

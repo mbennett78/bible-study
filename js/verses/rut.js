@@ -1,4 +1,4 @@
-// Ruth: a note on every verse. What each part means is explained in ../verse-notes.js.
+// Ruth: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
     { v: [1, 5], head: "A very hard time",
