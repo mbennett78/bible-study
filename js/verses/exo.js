@@ -546,7 +546,7 @@ export default {
       today: [{ who: "Wilbur Fields", say: "When the Bible doesn't tell us something for sure, we shouldn't argue about it or let it divide us.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentynine.pdf" }],
     },
     { v: [38, 46], head: "Every morning and evening",
-      text: "A lamb is offered at the start and the end of each day. God says, \"I will dwell among the sons of Israel and will be their God.\"",
+      text: "A lamb is offered at the start and the end of each day. God says, \"I will dwell among the Israelites and be their God.\"",
       old: [
         ["gill", "God is \"their covenant God, their King and their God\""],
       ],
@@ -606,14 +606,14 @@ export default {
       text: "Moses sees the calf and smashes the stone tablets. This is a hard story, and many people die. It shows how serious it was to break the promise they had just made.",
       old: [],
     },
-    { v: [30, 35], head: "\"Please blot me out from Your book\"",
+    { v: [30, 35], head: "\"Please blot me out of the book\"",
       text: "Moses loves the people so much that he offers to lose his own place with God for them. God tells him to keep leading.",
       old: [],
     },
   ],
   33: [
     { v: [1, 11], head: "Talking like friends",
-      text: "Moses sets up a tent where he meets with God. The LORD speaks to him \"just as a man speaks to his friend.\"",
+      text: "Moses sets up a tent where he meets with God. The LORD speaks to him \"as a man speaks to his friend.\"",
       old: [
         ["gill", "God spoke to Moses \"Not by an angel, but he himself in person\""],
       ],

@@ -37,7 +37,7 @@ export default {
   ],
   5: [
     "gos5", "z-bk4",
-    ["\"Blessed are the gentle, for they shall inherit the ___.\"", "Earth", "Temple", "Stars", "Vineyard", "5"],
+    ["\"Blessed are the meek, for they will inherit the ___.\"", "Earth", "Temple", "Stars", "Vineyard", "5"],
     ["What will the peacemakers be called?", "Sons of God", "Kings", "Teachers", "Prophets", "9"],
     ["Jesus said, \"You are the salt of the ___.\"", "Earth", "Sea", "Table", "City", "13"],
     ["What cannot be hidden?", "A city on a hill", "A coin in a field", "A fish in the sea", "A seed in the ground", "14"],

@@ -2,7 +2,7 @@
 export default {
   1: [
     { v: [1, 6], head: "Come back to Me",
-      text: "Zechariah speaks at the same time as Haggai. God says, \"Return to Me... that I may return to you.\"",
+      text: "Zechariah speaks at the same time as Haggai. God says, \"Return to Me... and I will return to you.\"",
       old: [],
       today: [{ who: "Bob Utley", say: "God wants to be close to people, and He wants them to live His way.", url: "https://archive.org/details/OldTestamentApocalypsesDanielZechariah" }, { who: "Mark Copeland", say: "Zechariah asks them to learn from what happened to their grandparents.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_20.htm" }],
     },
@@ -60,7 +60,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "God's Spirit would help Zerubbabel to finish the temple.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_21.htm" }],
     },
     { v: [8, 14], head: "Small beginnings",
-      text: "Zerubbabel started the temple, and he'll finish it. \"Who hath despised the day of small things?\" God is glad to see the work begin.",
+      text: "Zerubbabel started the temple, and he'll finish it. \"Who has despised the day of small things?\" God is glad to see the work begin.",
       old: [
         ["spurgeon", "\"Small things marked the beginning of the work\""],
         ["wesley", "\"God often chuses weak instruments, to bring about mighty things\" (Chuses is the old spelling of chooses.)"],
@@ -141,7 +141,7 @@ export default {
       today: [{ who: "Bob Utley", say: "It's surprising that an old enemy is welcomed into the family.", url: "https://archive.org/details/OldTestamentApocalypsesDanielZechariah" }],
     },
     { v: [9, 17], head: "A king on a donkey",
-      text: "\"Behold, thy King cometh unto thee.\" He's humble, and He's riding a donkey. He'll bring peace to the nations. Jesus rode into Jerusalem this way.",
+      text: "\"See, your King comes to you.\" He's humble, and He's riding a donkey. He'll bring peace to the nations. Jesus rode into Jerusalem this way.",
       old: [
         ["gill", "he points to \"his abundant mercy in Christ\""],
         ["wesley", "this land is \"a type of all the world, which was in due time to be the inheritance of Christ\""],
@@ -187,7 +187,7 @@ export default {
       today: [{ who: "Bob Utley", say: "God gives the strength, and then the people win.", url: "https://archive.org/details/OldTestamentApocalypsesDanielZechariah" }],
     },
     { v: [10, 14], head: "They will look at Him",
-      text: "God will pour out His Spirit, and the people will look at the one \"whom they have pierced,\" and be very sad. John says that this is about Jesus on the cross.",
+      text: "God will pour out His Spirit, and the people will look at \"the One they have pierced,\" and be very sad. John says that this is about Jesus on the cross.",
       old: [
         ["gill", "\"Evangelical repentance springs from faith\" (He means the kind of being sorry that comes with the good news.)"],
       ],
@@ -212,7 +212,7 @@ export default {
   ],
   14: [
     { v: [1, 11], head: "Light in the evening",
-      text: "This chapter is about a last great battle. God comes to rescue His people. The Mount of Olives splits in two, and living water flows out. \"At evening time it shall be light.\"",
+      text: "This chapter is about a last great battle. God comes to rescue His people. The Mount of Olives splits in two, and living water flows out. \"When evening comes, there will be light.\"",
       old: [
         ["spurgeon", "\"To many saints, old age is the choicest season in their lives.\""],
         ["gill", "people will be \"under one Lord and King, Christ Jesus\""],
@@ -220,7 +220,7 @@ export default {
       today: [{ who: "Bob Utley", say: "The water flows down to the Dead Sea, so it won't be dead anymore.", url: "https://archive.org/details/OldTestamentApocalypsesDanielZechariah" }],
     },
     { v: [12, 21], head: "Holy bells",
-      text: "After the battle, people from every nation come to worship. Even the bells on the horses say \"HOLINESS UNTO THE LORD.\" Ordinary things are special when they belong to God.",
+      text: "After the battle, people from every nation come to worship. Even the bells on the horses say \"HOLY TO THE LORD.\" Ordinary things are special when they belong to God.",
       old: [
         ["gill", "he pictures people \"who will follow the Lamb\""],
       ],

@@ -152,7 +152,7 @@ export default {
       today: [{ who: "Don DeWelt", say: "He saw a lesson in the animals' feet and mouths: God cares about how we walk and how we talk.", url: "https://www.abiblecommentary.com/lawsofpurityinleviticus.pdf" }],
     },
     { v: [24, 47], head: "Be holy",
-      text: "Touching a dead animal meant washing and waiting until evening. God says why it matters: \"Be holy, for I am holy.\"",
+      text: "Touching a dead animal meant washing and waiting until evening. God says why it matters: \"And be holy, because I am holy.\"",
       old: [
         ["gill", "God \"had a right to enjoin them what laws he pleased concerning their food\""],
       ],
@@ -260,7 +260,7 @@ export default {
       ],
     },
     { v: [9, 18], head: "Love your neighbor",
-      text: "Leave some food in your field for poor people. Pay workers on time. Don't trick someone who can't see or hear. Then come the famous words: \"you shall love your neighbor as yourself.\"",
+      text: "Leave some food in your field for poor people. Pay workers on time. Don't trick someone who can't see or hear. Then come the famous words: \"love your neighbor as yourself.\"",
       old: [
         ["gill", "God shows \"concern for the poor, and that he is the father and patron of them\""],
       ],
@@ -387,7 +387,7 @@ export default {
   ],
   26: [
     { v: [1, 13], head: "If you listen",
-      text: "God promises rain, food, peace and His own company. \"I will also walk among you and be your God.\"",
+      text: "God promises rain, food, peace and His own company. \"I will walk among you and be your God.\"",
       old: [
         ["gill", "God is there \"to provide for them, and supply them with all the blessings of his goodness\""],
       ],

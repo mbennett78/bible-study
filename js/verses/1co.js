@@ -64,7 +64,7 @@ export default {
     },
     { v: [10, 15], head: "Build with good things",
       text: "Jesus is the foundation. We are all building something on Him, and one day it will show what we used.",
-      sides: { ask: "What does \"saved, yet so as through fire\" mean?",
+      sides: { ask: "What does \"saved, but only as if through the flames\" mean?",
         share: "Christians agree that Jesus is the only foundation, that our work for Him matters, and that this person is saved.",
         views: [
           { say: "The fire tests the work", why: "On the last day it will show whether what we built was any good. The person is safe, like someone who gets out of a burning house with nothing.", old: [["gill", "He loses \"all his labour and pains.\""]] },
@@ -132,7 +132,7 @@ export default {
       ],
     },
     { v: [9, 11], head: "That is what you were",
-      text: "Paul lists some of the ways people had been living, and then he says one of the most hopeful things in the letter: \"Such were some of you; but you were washed.\"",
+      text: "Paul lists some of the ways people had been living, and then he says one of the most hopeful things in the letter: \"That is what some of you were. But you were washed.\"",
       old: [
         ["johnson", "\"Some of the worst classes had been converted.\""],
         ["gill", "\"Among these wicked people God had some chosen vessels of salvation.\""],
@@ -300,7 +300,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "The gifts are different, but they come from one Spirit and are meant to help everyone. Like parts of a body, no one is unneeded.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_12.htm" }],
     },
     { v: [21, 26], head: "We hurt together",
-      text: "No one can say, \"I have no need of you.\" When one of us hurts, everyone hurts, and when something good happens to one of us, we are all glad.",
+      text: "No one can say, \"I do not need you.\" When one of us hurts, everyone hurts, and when something good happens to one of us, we are all glad.",
       old: [
         ["mcgarvey", "\"The parts suffer or rejoice as a whole.\""],
         ["gill", "We should \"weep with them that weep, and bear a part with them in their sorrows.\""],
