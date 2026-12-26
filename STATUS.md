@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v454 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v455 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v455. Fuller Verse by verse notes and Scholars and views for all of Acts, loaded only when Acts is opened. New Background notes on the city officials' title in Thessalonica (Acts 17) and the leading man of Malta (Acts 28).
 - Fri Dec 25, CT: v454. Quick check now has at least six questions for every chapter of the whole Bible. The last books in were Isaiah, Jeremiah, Ezekiel and Hosea to Malachi.
 - Fri Dec 25, CT: v453. Quick check now has at least six questions for every chapter of the whole New Testament, and of the Old Testament except Isaiah, Jeremiah, Ezekiel and the shorter prophets still being written.
 - Fri Dec 25, CT: v452. Mark, Luke and John have fuller Verse by verse notes, on every verse, and Scholars and views where Christians really differ, each starting with what they share. Every book of notes still loads only when it is opened. New history: the synagogue at Capernaum, the warning sign at the temple, a bone box that may belong to Simon's son, the king people didn't want (Luke 19), the wall around Jerusalem (Luke 21), the Feast of Dedication, the golden vine and a scrap of John 18. Nine Matthew chapters gained a Baptist writer.
