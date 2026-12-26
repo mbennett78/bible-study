@@ -154,11 +154,15 @@ export function createSplit({ reader, top, left = () => 0, content, size, onClos
 // The notes for one chapter, as the pane shows them: the full set when there is one, or the
 // chapter's usual study notes.
 export function splitContent({ title, chapter, full, books, usual }) {
+  const quotes = (old = []) => old.map(([k, t]) => `<p><b>${esc(books[k].who)}:</b> ${esc(t)}</p>`).join("");
+  // What the writers share always comes before where they part.
+  const sides = (s) => (s ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary>${quotes(w.old)}</details>`).join("")}</div>` : "");
+  const keys = (n) => [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])].map(([k]) => k);
   if (full) return {
     title,
     items: full.map((n) => ({ start: n.v[0], end: n.v[1], ref: `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`, head: n.head,
-      html: `<p>${esc(n.text)}</p>${n.old?.length ? `<details${n.differ ? " open" : ""}><summary>${n.differ ? "Two ways to read this" : "From older commentaries"}</summary>${n.differ ? `<p>${esc(n.differ)}</p>` : ""}${n.old.map(([k, t]) => `<p><b>${esc(books[k].who)}:</b> ${esc(t)}</p>`).join("")}</details>` : ""}` })),
-    foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The older commentaries are free for anyone to use. Words in quotation marks after a commentator's name are theirs; the rest is a summary.</p>${[...new Set(full.flatMap((n) => (n.old || []).map(([k]) => k)))].map((k) => `<p>${esc(books[k].text)}</p>`).join("")}</details>`,
+      html: `<p>${esc(n.text)}</p>${sides(n.sides)}${n.old?.length ? `<details><summary>${n.sides ? "More from the writers" : "What preachers and teachers said"}</summary>${quotes(n.old)}</details>` : ""}` })),
+    foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The preachers' and teachers' books are old enough to be free for anyone to use. Words in quotation marks after a writer's name are theirs; the rest is a summary.</p>${Object.keys(books).filter((k) => full.some((n) => keys(n).includes(k))).map((k) => `<p>${esc(books[k].text)}</p>`).join("")}</details>`,
   };
   return {
     title,

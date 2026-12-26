@@ -4383,6 +4383,9 @@ body.bars-away .split-pane { bottom: 0; }
 .sp-body p { margin: 0 0 8px; font-size: max(1.02rem, calc(var(--reading-size) * .88)); line-height: 1.55; }
 .sp-body summary { display: flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; cursor: pointer; }
 .sp-body summary::before { content: "▸"; margin-right: 8px; }
+.sp-body summary { line-height: 1.4; padding: 6px 0; }
+.sp-sides { margin: 0 0 8px; padding: 10px 14px 4px; border: 1px solid var(--line); border-radius: 12px; }
+.sp-sides h4 { margin: 0 0 4px; font-size: 1rem; }
 .sp-body details[open] > summary::before { content: "▾"; }
 .sp-sources { margin: 14px 12px 0; border-top: 1px solid var(--line); }
 /* The page around it: only the Bible words, with room to scroll the last verse clear of the notes. */
