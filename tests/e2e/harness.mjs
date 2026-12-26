@@ -288,7 +288,9 @@ export function fakeSupabase(people, family = {}) {
       return json(200, { gone: body.ids.filter((id) => gone.includes(id)) });
     if (url.pathname === "/functions/v1/family-admin") {
       const p = people.find((x) => x.id === bearer(req));
-      if (!p || p.app?.role !== "organizer") return json(403, { error: "not_allowed" });
+      const role = p?.app?.role;
+      const mayDo = role === "organizer" || (role === "admin" && ["list", "code"].includes(body.action));
+      if (!mayDo) return json(403, { error: "not_allowed" });
       if (body.action === "list")
         return json(200, {
           people: people.map((x) => ({
@@ -296,11 +298,12 @@ export function fakeSupabase(people, family = {}) {
             email: x.email,
             name: x.meta?.name || "",
             organizer: x.app?.role === "organizer",
+            admin: x.app?.role === "admin",
             lastSignIn: null,
             tempPassword: false,
             asked: 3,
           })),
-          helper: {
+          helper: role === "organizer" && {
             used: 40,
             limit: 12000,
             left: 11960,
@@ -311,6 +314,11 @@ export function fakeSupabase(people, family = {}) {
             resets: "2026-12-01T00:00:00Z",
           },
         });
+      if (body.action === "role") {
+        const x = people.find((x) => `0000000${x.id}`.padEnd(36, "0") === body.id);
+        x.app = body.admin ? { role: "admin" } : {};
+        return json(200, { ok: true });
+      }
       if (body.action === "looks")
         return json(200, { looks: { christmas: 3, classic: 1, sage: 1 }, counted: 5, simple: 1 });
       if (body.action === "code") {

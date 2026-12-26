@@ -18,6 +18,12 @@ that matters is enforced on the server.
 
 ## Accounts
 
+- **Admins.** The organizer can make someone an admin (`app_metadata.role = "admin"`). An admin can
+  list the family, see the family code, add someone, and give an ordinary member a new temporary
+  password or email, which would let them into that member's account, so the app says to choose
+  someone trusted. `family-admin` checks the mark on every request: an admin can't change the
+  organizer, another admin or themselves, remove anyone, change the code, make admins or reach the
+  Bible keys. `tests/unit/familyadmin.test.js` holds it to that.
 - **Invite-only.** People join with the family code, or the organizer adds them. **Public
   sign-ups must stay off** (Authentication, Providers, Email, "Allow new users to sign up"),
   because every signed-in person can use the family's Bible reads and the helper's budget.

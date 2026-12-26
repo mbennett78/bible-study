@@ -8,6 +8,10 @@
 //   - give someone a new temporary password if they forget theirs
 //   - remove someone from the family
 //   - see or change the family code
+//   - make someone an admin, or stop it
+//
+// An admin ({ "role": "admin" } in app_metadata) can do a smaller part of that: see the family and the
+// family code, add someone, and give an ordinary member a new temporary password or email.
 //
 // It also does four things for people who aren't the organizer:
 //   - join: someone new types the family code and makes their own account (email + password)
@@ -18,8 +22,10 @@
 //     can clear that person's writing there too
 //
 // Safety:
-//   - Every organizer request is checked: the caller must be signed in AND be the organizer.
-//     Anyone else gets "not allowed", whatever they send.
+//   - Every organizer request is checked: the caller must be signed in AND be the organizer (or an
+//     admin, for the few things in ADMIN_MAY). Anyone else gets "not allowed", whatever they send.
+//   - Only the organizer can make or stop an admin. An admin can't change the organizer's account,
+//     another admin's or their own from here, can't remove anyone, and never reaches the Bible keys.
 //   - "join" works without a sign-in, so it needs "Verify JWT" off for this function. Wrong
 //     codes are counted and limited in the database (family_join_check), and joining can only
 //     make a new, ordinary account: it never changes or signs in to one that exists.
@@ -36,7 +42,7 @@
 // How this file is laid out:
 //   1. Settings and small helpers
 //   2. Actions for people who aren't the organizer: join, bible, delete_me, gone
-//   3. Actions only the organizer can use: code, list, add, password, email, looks, remove
+//   3. Actions for running the family: code, list, add, password, email, looks, remove, role
 //   4. The front door, which checks who is asking and then picks the action
 // It stays in one file so it can be pasted into the Supabase dashboard as it is.
 
@@ -234,7 +240,17 @@ async function gone(admin: Admin, body: Body) {
   return reply(200, { gone: deleted });
 }
 
-/* ---------- 3. Actions only the organizer can use ---------- */
+/* ---------- 3. Actions for running the family ---------- */
+
+// What an admin may do. The organizer may do everything.
+const ADMIN_MAY = ["list", "code", "add", "password", "email"];
+
+// The mark on an account: "organizer", "admin", or "" for everyone else. Only this function and
+// Supabase itself can set it, so nobody can give it to themselves.
+const roleOf = (u: User | null | undefined) => {
+  const role = u?.app_metadata?.role;
+  return role === "organizer" || role === "admin" ? role : "";
+};
 
 // The family code: see it, set a new one, or turn it off (an empty code).
 async function familyCode(admin: Admin, body: Body) {
@@ -292,7 +308,7 @@ async function usageSince(
 //   1. Get the accounts, and this month's questions.
 //   2. Count each person's questions, and add up the estimated cost.
 //   3. Send back the people (organizer first, then by email) and the month's totals.
-async function listFamily(admin: Admin) {
+async function listFamily(admin: Admin, isOrganizer: boolean) {
   const { data: page, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
   if (error) throw error;
   const now = new Date();
@@ -313,7 +329,8 @@ async function listFamily(admin: Admin) {
       id: u.id,
       email: u.email,
       name: u.user_metadata?.name || "",
-      organizer: u.app_metadata?.role === "organizer",
+      organizer: roleOf(u) === "organizer",
+      admin: roleOf(u) === "admin",
       lastSignIn: u.last_sign_in_at || null,
       tempPassword: Boolean(u.user_metadata?.temp_password),
       asked: usage ? asked[u.id] || 0 : null,
@@ -321,6 +338,8 @@ async function listFamily(admin: Admin) {
     .sort(
       (a, b) => Number(b.organizer) - Number(a.organizer) || String(a.email).localeCompare(String(b.email)),
     );
+
+  if (!isOrganizer) return reply(200, { people, helper: null }); // what Buddy costs is the organizer's
 
   const used = (usage || []).length;
   const helper = {
@@ -406,18 +425,40 @@ async function removePerson(admin: Admin, id: string, me: string) {
   return reply(200, { ok: true });
 }
 
-// Picks the organizer's action. Those after the id check need to know which person it's about.
-async function organizerAction(admin: Admin, action: string, body: Body, me: string) {
+// Makes someone an admin, or stops it. The organizer's own mark can't be changed here.
+async function setAdmin(admin: Admin, body: Body, id: string) {
+  const { data, error: findError } = await admin.auth.admin.getUserById(id);
+  if (findError || !data.user) return reply(404, { error: "who" });
+  if (roleOf(data.user) === "organizer") return reply(403, { error: "protected" });
+  const { error } = await admin.auth.admin.updateUserById(id, {
+    app_metadata: { role: body.admin === true ? "admin" : null },
+  });
+  if (error) throw error;
+  return reply(200, { ok: true });
+}
+
+// Picks the action. Those after the id check need to know which person it's about.
+//   1. An admin gets only what's in ADMIN_MAY, and can see the family code but not change it.
+//   2. An admin can only help ordinary members: not the organizer, another admin or themselves.
+async function familyAction(admin: Admin, action: string, body: Body, me: string, isOrganizer: boolean) {
+  if (!isOrganizer && (!ADMIN_MAY.includes(action) || (action === "code" && body.code !== undefined)))
+    return reply(403, { error: "not_allowed" });
   if (action === "code") return await familyCode(admin, body);
-  if (action === "list") return await listFamily(admin);
+  if (action === "list") return await listFamily(admin, isOrganizer);
   if (action === "add") return await addPerson(admin, body);
   if (action === "looks") return await countLooks(admin);
 
   const id = String(body.id || "");
   if (!USER_ID.test(id)) return reply(400, { error: "who" });
+  if (!isOrganizer) {
+    const { data, error } = await admin.auth.admin.getUserById(id);
+    if (error || !data.user) return reply(404, { error: "who" });
+    if (id === me || roleOf(data.user)) return reply(403, { error: "protected" });
+  }
   if (action === "password") return await newPassword(admin, body, id, me);
   if (action === "email") return await newEmail(admin, body, id);
   if (action === "remove") return await removePerson(admin, id, me);
+  if (action === "role") return await setAdmin(admin, body, id);
   return reply(400, { error: "action" });
 }
 
@@ -427,7 +468,7 @@ async function organizerAction(admin: Admin, action: string, body: Body, me: str
 //   1. Answer the browser's own "may I?" check, and refuse anything that isn't a POST.
 //   2. "join" and "gone" are the only actions that work without a sign-in.
 //   3. Everything else needs a sign-in. "bible" and "delete_me" are open to the whole family.
-//   4. The rest is only for the organizer.
+//   4. The rest is only for the organizer, and a small part of it for admins.
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return reply(405, { error: "method" });
@@ -466,8 +507,9 @@ Deno.serve(async (req) => {
   if (action === "bible") return await run(() => bible(admin, body));
   if (action === "delete_me") return await run(() => deleteMe(admin, req, body, who.user));
 
-  if (who.user.app_metadata?.role !== "organizer") return reply(403, { error: "not_allowed" });
+  const role = roleOf(who.user); // fresh from Supabase, so stopping an admin works at once
+  if (!role) return reply(403, { error: "not_allowed" });
   // Only the organizer sees the details of a problem.
   const me = who.user.id;
-  return await run(() => organizerAction(admin, action, body, me), true);
+  return await run(() => familyAction(admin, action, body, me, role === "organizer"), role === "organizer");
 });
