@@ -1,0 +1,29 @@
+// Joel: Quick check questions, chapter by chapter. The shape is explained in ../checks.js.
+export default {
+  1: [
+    "y-jol1",
+    ["Who was Joel's father?", "Pethuel", "Amoz", "Beeri", "Hilkiah", "1"],
+    ["To whom should the people tell this story?", "Their children", "Only the king", "The enemy", "No one", "3"],
+    ["What had the locusts done to the fig tree?", "Stripped its bark", "Watered it", "Moved it", "Planted it", "7"],
+    ["What were the priests told to call?", "A fast", "A race", "A feast of wine", "A battle", "14"],
+    ["Where were the elders to gather?", "The house of the LORD", "The market", "The river", "The king's barn", "14"],
+    ["What had dried up?", "The water brooks", "The sea", "The well of Jacob", "The rain clouds only", "20"],
+  ],
+  2: [
+    "x-jol2",
+    ["What was to be blown in Zion?", "A trumpet", "A flute", "A whistle", "A candle", "1"],
+    ["How does God ask the people to return?", "With all their heart", "With much gold", "With an army", "With loud songs", "12"],
+    ["What does God tell the people to tear?", "Their hearts, not their clothes", "Their tents", "Their letters", "Their nets", "13"],
+    ["How is the LORD described?", "Gracious and slow to anger", "Quick to anger", "Far away", "Forgetful", "13"],
+    ["What does God promise to pay back?", "The years the locusts ate", "A lost coin", "The king's gold", "The broken walls", "25"],
+    ["Who will be delivered, or saved?", "Everyone who calls on the LORD's name", "Only the strong", "Only the priests", "Only the rich", "32"],
+  ],
+  3: [
+    ["Where will God gather the nations?", "The valley of Jehoshaphat", "Mount Carmel", "Egypt", "The Jordan River", "2"],
+    ["What did Tyre and Sidon take?", "God's silver and gold", "The ark", "The city gates", "Water jars", "4-5"],
+    ["What are plowshares to be beaten into, in this chapter?", "Swords", "Spoons", "Bells", "Cups", "10"],
+    ["What valley are many people in?", "The valley of decision", "The valley of salt", "The valley of kings", "The valley of palms", "14"],
+    ["What will the LORD be for His people?", "A refuge", "A stranger", "A shadow", "A storm", "16"],
+    ["What will the mountains drip with?", "Sweet wine", "Honey", "Oil", "Snow", "18"],
+  ],
+};
