@@ -16,12 +16,11 @@
 //   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
+import { esc } from "../core/dom.js";
 const MIN = 0.2,
   SHUT = 0.13,
   MAX = 0.78,
   BIG = 0.75;
-const esc = (s) =>
-  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const MARKS = ".v, .verse-num, .chapter-num, [data-number]";
 const numOf = (m) =>
   m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10) || 0;

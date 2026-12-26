@@ -2,6 +2,7 @@
 // Pick any part of the Bible, how many questions and a timer. Questions are shuffled and
 // fresh each game (nothing repeats until a section's questions have all been used), names
 // are remembered for the leaderboard, and a great score gets a celebration with sound.
+import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { BOOKS } from "../core/books.js";
 import { TRIVIA } from "./trivia-bank.js";
@@ -306,8 +307,6 @@ export function streakShout(n) {
   if (n === 3) return "🔥 3 in a row!";
   return "";
 }
-
-const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
 
 /* ---------- Sound effects (Web Audio, no files to download) ---------- */
 // Quiet, short tones. They follow the device volume, and on iPhone and iPad the silent switch.
@@ -854,7 +853,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     }, 100);
   }
 
-  function answer(pick) {
+  function answer(choice) {
     if (dlg.querySelector("[data-pick][disabled]:not(.gone)")) return;
     stopTimer();
     dlg.querySelectorAll("[data-help]").forEach((b) => {
@@ -862,7 +861,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     });
     const q = play.deck[play.turn];
     const who = play.players[play.turn % play.players.length];
-    const right = pick === q.a;
+    const right = choice === q.a;
     const golden = isGolden(play.turn);
     const stars = starsFor(right, Date.now() - play.shownAt, setup.timer) * (golden ? 2 : 1);
     who.asked += 1;
@@ -876,7 +875,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
       b.disabled = true;
       const i = Number(b.dataset.pick);
       if (i === q.a) b.classList.add("right");
-      else if (i === pick) b.classList.add("wrong");
+      else if (i === choice) b.classList.add("wrong");
     });
     sound(shout ? "streak" : right ? "right" : "wrong");
     const mini = dlg.querySelector(".buddy-inline");
@@ -888,7 +887,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     dlg.querySelector(".g-speed").innerHTML = right ? starRow(Math.min(stars, 6), golden ? 6 : 3, "won") : "";
     if (right && golden && lively()) confetti(dlg, ["#f6c445", "#ffd970", "#e0a82e", "#fff3c4"], 50);
     dlg.querySelector(".g-why").innerHTML =
-      `${shout ? `<strong class="g-streak">${shout}</strong> ` : ""}${pick === -1 ? "⏰ Time's up! " : right ? `✓ ${pickOne(CHEERS)} ${golden ? "Double stars! " : stars === 3 ? "Speedy! " : ""}` : `${pickOne(KIND)} `}${right ? "" : `The answer: <b>${esc(q.choices[q.a])}</b>. `}<span>${esc(q.why)}</span>`;
+      `${shout ? `<strong class="g-streak">${shout}</strong> ` : ""}${choice === -1 ? "⏰ Time's up! " : right ? `✓ ${pick(CHEERS)} ${golden ? "Double stars! " : stars === 3 ? "Speedy! " : ""}` : `${pick(KIND)} `}${right ? "" : `The answer: <b>${esc(q.choices[q.a])}</b>. `}<span>${esc(q.why)}</span>`;
     const next = dlg.querySelector("#gNext");
     const last = play.turn + 1 >= play.deck.length;
     const nextWho = play.players[(play.turn + 1) % play.players.length];

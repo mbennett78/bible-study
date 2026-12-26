@@ -2,6 +2,7 @@
 // checks on him), finds small story props as they spend time with him, and remembers what each
 // person teaches him. Everything stays on this person's device and in their own backup.
 // Nothing here makes him bigger on screen, and he can still be quieted, moved or turned off.
+import { pick } from "../core/dom.js";
 
 // Chapters where he gets a little scared (lions, giants, storms, the big fish...).
 const SCARY = {
@@ -236,8 +237,4 @@ export function recallLine(list = [], name = "", r = Math.random()) {
     ? `your ${f.key} is ${f.text}`
     : f.text.replace(/^(i|I) /, "you ").replace(/\bmy\b/gi, "your");
   return `I remember you told me ${what}! 😊${name ? ` I love learning about you, ${name}.` : ""}`;
-}
-
-function pick(a) {
-  return a[Math.floor(Math.random() * a.length)];
 }

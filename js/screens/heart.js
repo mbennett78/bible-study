@@ -2,12 +2,11 @@
 // read it (and hear it), then every other word hidden, then only first letters, then say it
 // with all the words hidden. Any hidden word can be tapped to peek. Nothing is scored or kept.
 // Speech loads only when the page opens a verse (so these helpers also run in tests).
+import { esc } from "../core/dom.js";
 import { SPEAKER_ON } from "../core/icons.js";
 const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
 const speech = () => import("../core/speech.js");
 
-const esc = (s) =>
-  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const STEPS = [
   ["Read it", "Read it out loud two or three times."],
   ["Every other word", "Say the whole verse. Tap a blank to peek."],

@@ -5,7 +5,7 @@
 -- 1. Marks your account as the organizer. Only Supabase admins can set this mark
 --    (app_metadata), so nobody can make themselves the organizer from inside the app.
 -- 2. Lets only the organizer save or change the family's Bible settings. Everyone else
---    can still read them, so their devices get the Bible text automatically.
+--    gets the Bible text through the family-admin function, and never sees the keys.
 -- The app shows "Family organizer tools" only to the organizer's account.
 -- Safe to run again.
 

@@ -8,7 +8,6 @@ import { organizerHere, saveForFamily } from "./organizer.js";
 import { goToVerse, verseInView } from "./passage-picker.js";
 import { openChapter } from "./reader.js";
 
-// High contrast: black (or white, in dark mode) words and stronger lines, whatever the look.
 export const MAX_EXTRA_BIBLES = 8; // extra versions on the reader's switch, beside the NASB and ESV
 // The versions turned on for the family the first time the plan's list is loaded, best known first.
 const FAVORITE_VERSIONS = [

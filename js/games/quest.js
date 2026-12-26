@@ -19,6 +19,7 @@
 //
 // Coins (saved per person) buy small helps in Solo and Challenge Buddy: take away two wrong
 // answers, or more time. Family games have no helps, so they stay fair.
+import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { TRIVIA } from "./trivia-bank.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
@@ -392,7 +393,6 @@ const critter = (
   <b class="qcr-hat">${c.icon}</b></span>`;
 const buddyFace = (cls = "") =>
   `<span class="buddy buddy-inline ${cls}" aria-hidden="true">${BUDDY_SVG}</span>`;
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const RIGHT = ["Right!", "Yes!", "You got it!", "Well done!", "Amen!", "Spot on!"];
 const WRONG = ["Not quite!", "Good try!", "So close!", "Now you know!"];
 // What each friend on the wheel says when the wheel lands on them.

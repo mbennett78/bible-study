@@ -76,10 +76,11 @@ Saved-data rules (never dropping progress across updates) are in
 | `bible-study:auth` | The Supabase session (managed by supabase-js) |
 | `bible-study:buddy-spot` | Where the study buddy was moved to |
 | `bible-study:pw-reset`, `bible-study:pw-starter` | Whether a new password must be chosen |
-| `bible-study:recent` | Cached chapters (at most 14 days old, under API.Bible's limits) |
+| `bible-study:recent` | Cached chapters (refreshed after 14 days, thrown away after 30) |
 
-Device-only values (Bible keys, chosen voice, theme) are listed in `DEVICE_KEYS` in
-`store.js` and are never part of an account backup or export.
+Values that stay with the device when someone else signs in (Bible keys, chosen voice, light or
+dark) are listed in `DEVICE_KEYS` in `store.js`. The Bible keys are left out of every account
+backup and export.
 
 ## Testing
 
@@ -90,7 +91,7 @@ Device-only values (Bible keys, chosen voice, theme) are listed in `DEVICE_KEYS`
   app with a small Node server, stubs API.Bible and Supabase with route handlers, and checks
   behaviour at phone and iPad sizes. `harness.mjs` holds the shared server, the pretend
   Supabase and the `check()` helper. Speech is stubbed so read-aloud can be tested silently.
-- **CI** (`.github/workflows/check.yml`) runs lint and unit tests on every push.
+- **CI** (`.github/workflows/check.yml`) runs lint and unit tests on every pull request and on `main`.
 
 ## Known trade-offs and next steps
 

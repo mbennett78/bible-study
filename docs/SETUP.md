@@ -106,8 +106,13 @@ notes, journal and reading place stay with them), or remove someone. It runs as 
 use (it checks the organizer mark from `tools/organizer.sql` on every request):
 
 ```sh
-supabase functions deploy family-admin
+supabase functions deploy family-admin --no-verify-jwt
 ```
+
+(`--no-verify-jwt` lets someone who has no account yet join with the family code. The function checks
+the sign-in or the code itself on every request.) If you haven't yet, put your own sign-in email in
+`tools/organizer.sql` and run it once in the Supabase SQL Editor, so the app knows who the organizer
+is.
 
 Or in the dashboard: Edge Functions, Deploy a new function, Via Editor, name it exactly
 `family-admin`, paste `supabase/functions/family-admin/index.ts`, Deploy. It needs no new

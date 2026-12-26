@@ -7,6 +7,7 @@
 // dragged anywhere along either edge, and remembers where he was put. He never covers the
 // bottom buttons, and he stays still for anyone who has asked their device for less motion.
 
+import { pick } from "../core/dom.js";
 import { ctNow, special, dayMood, moodBlock } from "./buddydays.js";
 
 export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden="true">
@@ -105,7 +106,6 @@ const lateNow = () => {
 const LATE_NAP_MS = 45000;
 const SIT_AFTER_MS = 12000;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
 // What he says back, so it never sounds the same twice in a row.
 const NO_LINES = [
   "Okie! 😊",

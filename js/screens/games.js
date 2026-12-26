@@ -1,10 +1,10 @@
 // Connects the Bible games to the rest of the app.
 import { authEnabled, duels } from "../core/auth.js";
-import { esc } from "../core/dom.js";
+import { esc, pick } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { createGame } from "../games/game.js";
 import { createQuest } from "../games/quest.js";
-import { buddyTogether, pickOne } from "./buddy-chat.js";
+import { buddyTogether } from "./buddy-chat.js";
 import { buddy, buddyAfterDialogs, buddyName } from "./buddy-visits.js";
 import { LOOKS } from "./looks.js";
 
@@ -47,7 +47,7 @@ export function initGames() {
           setTimeout(
             () =>
               buddy.celebrate(
-                pickOne([
+                pick([
                   "Aww, I lost... 😢 But hey, YOU won! Great game! 🏆",
                   "So close! 😅 You beat me fair and square. Good game! 🤝",
                   "You got me! That was so fun. You were amazing! 🏆",
@@ -58,7 +58,7 @@ export function initGames() {
           );
         } else
           buddy.celebrate(
-            pickOne([
+            pick([
               `You WON! 🏆 That was amazing, ${store.get("name")?.trim() || "friend"}!`,
               "Woohoo! You're a trivia champion! 🎉",
               "YES! I knew you could do it! 🏆",
@@ -71,7 +71,7 @@ export function initGames() {
       buddyTogether() ||
       buddyAfterDialogs(() =>
         buddy.celebrate(
-          pickOne([
+          pick([
             "I WON! 🎉 *victory dance* ...good game though. You almost had me!",
             "Woohoo, I won! 🏆 You were awesome too. Rematch sometime?",
             "Yay me! 😄 Okay, okay, I'll stop cheering. Good game, friend!",
