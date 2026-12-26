@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_yu_titus: { text: "The Arch of Titus Project, Yeshiva University", url: "https://www.yu.edu/cis/activities/arch-of-titus" },
+  web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
   com_numbers_6_18: { text: "Commentaries on Numbers 6:18, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/numbers/6-18.htm" },
   bible6: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/numbers/6.htm" },
   web_tekhelet: { text: "Tekhelet, Wikipedia", url: "https://en.wikipedia.org/wiki/Tekhelet" },
@@ -24,7 +26,6 @@ const sources = {
   cam_num_7: { text: "Cambridge Bible for Schools and Colleges on Numbers 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/numbers/7.htm" },
   pul_num_7: { text: "Pulpit Commentary on Numbers 7, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/numbers/7.htm" },
   cam_num_8: { text: "Cambridge Bible for Schools and Colleges on Numbers 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/numbers/8.htm" },
-  web_titus: { text: "Arch of Titus, Wikipedia", url: "https://en.wikipedia.org/wiki/Arch_of_Titus" },
   cam_num_10: { text: "Cambridge Bible for Schools and Colleges on Numbers 10, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/numbers/10.htm" },
   web_tuttrumpets: { text: "Tutankhamun's trumpets, Wikipedia", url: "https://en.wikipedia.org/wiki/Tutankhamun%27s_trumpets" },
   cam_num_11: { text: "Cambridge Bible for Schools and Colleges on Numbers 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/numbers/11.htm" },
@@ -168,7 +169,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ashley"] }, 
     ],
     bg: [
       ["Starting at twenty-five", "Levites served from age twenty-five to fifty (8:24-25), though chapter 4 counts those from thirty (4:3). Many interpreters suggest the first five years were a kind of training. After fifty, older Levites still helped their brothers (8:26).", "good", ["ashley", "wenham"]],
-      ["A lamp made of beaten gold", "The lampstand was hammered out of gold with flowers on its branches (8:4). It burned olive oil, and it was the only light inside the tent, which had no windows. A carving in Rome, on the Arch of Titus, shows soldiers carrying off the lampstand from the later temple in AD 70.", "strong", ["cam_num_8", "web_titus"]],
+      ["A lamp made of beaten gold", "The lampstand was hammered out of gold with flowers on its branches (8:4). It burned olive oil, and it was the only light inside the tent, which had no windows. A carving in Rome, on the Arch of Titus, shows soldiers carrying off the lampstand from the later temple in AD 70.", "strong", ["cam_num_8", "web_yu_titus"]],
     ],
     refs: [["EXO.25", "Exodus 25:31-40", "The lampstand"], ["ACT.6", "Acts 6:6", "They laid their hands on them"]],
   },
@@ -473,7 +474,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ashley"] }, 
     ],
     bg: [
       ["Your sin will find you out", "Reuben and Gad wanted to settle east of the Jordan. Moses agreed only if their men crossed over to fight with the other tribes, warning, \"Be sure your sin will find you out\" (32:23). They kept their word (Joshua 22:1-4).", "good", ["wenham", "ashley"]],
-      ["Good land for cattle", "Reuben and Gad had many animals, and the high land east of the Jordan was some of the best for grazing (32:1). A stone set up by King Mesha of Moab around 840 BC says that the men of Gad had lived in the land of Ataroth \"from of old.\" Ataroth is on the list in this chapter (32:34).", "strong", ["web_mesha", "cam_num_32"]],
+      ["Good land for cattle", "Reuben and Gad had many animals, and the high land east of the Jordan was some of the best for grazing (32:1). A stone set up by King Mesha of Moab around 840 BC says that the men of Gad had lived in the land of Ataroth \"from of old.\" Ataroth is on the list in this chapter (32:34).", "strong", ["web_louvre_mesha", "web_mesha", "cam_num_32"]],
     ],
     refs: [["JOS.22", "Joshua 22:1-6", "The eastern tribes go home"], ["JOS.1", "Joshua 1:12-16", "They cross to fight"]],
   },

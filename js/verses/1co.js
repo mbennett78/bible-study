@@ -217,7 +217,7 @@ export default {
         ["johnson", "He did it \"while steadfastly keeping Christ's law.\""],
         ["gill", "Paul \"consulted the peace and edification of these weak brethren.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul had real rights as an apostle, and he set them aside on purpose. He wanted nothing to get in the way of helping people hear the good news.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_09.htm" }],
+      today: [{ who: "Wes McAdams", say: "Paul gave up his own rights to reach people. He didn't give up living the way Christ wants.", url: "https://www.radicallychristian.com/p/should-we-become-all-things-to-all-men" }, { who: "Mark Copeland", say: "Paul had real rights as an apostle, and he set them aside on purpose. He wanted nothing to get in the way of helping people hear the good news.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_09.htm" }],
     },
     { v: [24, 27], head: "Run to win",
       text: "Corinth had famous games, and the winner got a wreath that dried up in a few days. Ours lasts forever. Background tells about the games.",

@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_bas_ekron: { text: "The Ekron Inscription, Biblical Archaeology Society", url: "https://library.biblicalarchaeology.org/sidebar/the-ekron-inscription/" },
   tsumura: "David Toshio Tsumura, The First Book of Samuel, New International Commentary on the Old Testament (Eerdmans, 2007).",
   bergen: "Robert D. Bergen, 1, 2 Samuel, New American Commentary 7 (Broadman & Holman, 1996).",
   baldwin: "Joyce G. Baldwin, 1 and 2 Samuel, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
@@ -99,7 +100,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     ],
     bg: [
       ["The ark in Dagon's temple", "Ashdod was one of five Philistine cities, and Dagon was a grain god worshiped there. The Philistines put the captured ark beside Dagon's statue as a trophy, and twice Dagon fell on his face before it (5:3-4). Excavations at Ashdod have uncovered the Philistine city.", "good", ["tsumura", "kitchen"]],
-      ["A city named in stone", "The ark went to Ashdod, Gath and Ekron. In 1996 archaeologists digging at Ekron found a temple stone from the 600s BC that names the city and five of its rulers. One of them is Achish, the same name as the king of Gath who later sheltered David (1 Samuel 27:2).", "strong", ["web_ekron"]],
+      ["A city named in stone", "The ark went to Ashdod, Gath and Ekron. In 1996 archaeologists digging at Ekron found a temple stone from the 600s BC that names the city and five of its rulers. One of them is Achish, the same name as the king of Gath who later sheltered David (1 Samuel 27:2).", "strong", ["web_bas_ekron", "web_ekron"]],
     ],
     refs: [["ISA.46", "Isaiah 46:1-2", "Bel has bowed down"], ["EXO.12", "Exodus 12:12", "Judgments against all the gods"]],
   },

@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_jonah: { text: "Jonah and Yom Kippur, My Jewish Learning", url: "https://www.myjewishlearning.com/article/jonah-yom-kippur/" },
   stuartM: "Douglas Stuart, Hosea-Jonah, Word Biblical Commentary 31 (Word, 1987).",
   smithB: "Billy K. Smith and Frank S. Page, Amos, Obadiah, Jonah, New American Commentary 19B (Broadman & Holman, 1995).",
   garrettH: "Duane A. Garrett, Hosea, Joel, New American Commentary 19A (Broadman & Holman, 1997).",
@@ -60,6 +61,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, 
       ["3:4", "Yet forty days and Nineveh will be overthrown", "An eight-word sermon in English, five in Hebrew."],
       ["3:5", "The people of Nineveh believed in God", "Jonah preached a short warning, and the people of Nineveh believed God. From the greatest to the least, they fasted and wore sackcloth."],
       ["3:10", "God relented concerning the calamity", "When God saw them turn from their evil ways, He relented and did not bring the disaster He had warned about."],
+    ],
+    views: [
+      ["Read on Yom Kippur", "Jewish people read the book of Jonah aloud every year on the afternoon of Yom Kippur, the Day of Atonement. The people of Nineveh are remembered as an example of turning back to God, and the story as a reminder of His mercy.", ["web_mjl_jonah"], true],
     ],
     bg: [
       ["Nineveh", "Nineveh's ruins lie across the Tigris from modern Mosul, Iraq. Its walls ran nearly eight miles around. The Assyrians were famous for cruelty, which is why Jonah did not want them spared.", "strong", ["kitchen", "stuartM"]],

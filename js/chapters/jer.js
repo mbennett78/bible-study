@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
   bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/jeremiah/3.htm" },
   com_jeremiah_3_16: { text: "Commentaries on Jeremiah 3:16, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/jeremiah/3-16.htm" },
   com_jeremiah_23_6: { text: "Commentaries on Jeremiah 23:6, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/jeremiah/23-6.htm" },
@@ -649,7 +650,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
     ],
     bg: [
       ["Like wine on its dregs", "Wine was poured from jar to jar to separate it from its sediment. Wine left on its dregs grows thick and sour. Moab had never been \"poured out\" into exile, so it stayed complacent and unchanged. Zephaniah uses the same picture for careless Judah (Zephaniah 1:12).", "good", ["thompsonJ", "huey"]],
-      ["Moab's towns on a map", "Moab was the high, flat land east of the Dead Sea. Many of the towns named here are also on the Moabite Stone, which King Mesha set up about 840 BC. Moab's main god was Chemosh (48:7). The nation disappeared after Babylon's time, though God promises at the end to restore its people (48:47).", "strong", ["cam_jer_48", "web_mesha"]],
+      ["Moab's towns on a map", "Moab was the high, flat land east of the Dead Sea. Many of the towns named here are also on the Moabite Stone, which King Mesha set up about 840 BC. Moab's main god was Chemosh (48:7). The nation disappeared after Babylon's time, though God promises at the end to restore its people (48:47).", "strong", ["cam_jer_48", "web_louvre_mesha", "web_mesha"]],
     ],
     refs: [["ZEP.1", "Zephaniah 1:12", "Men stagnant on their dregs"], ["ISA.16", "Isaiah 16:6", "The pride of Moab"], ["RUT.1", "Ruth 1:22", "Ruth the Moabitess"]],
   },

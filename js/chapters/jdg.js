@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_bas_merneptah: { text: "Does the Merneptah Stele Contain the First Mention of Israel?, Biblical Archaeology Society", url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/does-the-merneptah-stele-contain-the-first-mention-of-israel/" },
   block: "Daniel I. Block, Judges, Ruth, New American Commentary 6 (Broadman & Holman, 1999).",
   webb: "Barry G. Webb, The Book of Judges, New International Commentary on the Old Testament (Eerdmans, 2012).",
   younger: "K. Lawson Younger Jr., Judges and Ruth, NIV Application Commentary (Zondervan, 2002).",
@@ -70,7 +71,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     ],
     bg: [
       ["Left-handed Ehud", "Ehud, from the tribe of Benjamin (\"son of the right hand\"), was left-handed. He hid a short sword on his right thigh, where guards would not check, and killed the fat King Eglon of Moab (3:15-22). Benjamin was later known for its left-handed fighters (20:16).", "good", ["block", "younger"]],
-      ["Israel in an Egyptian inscription", "The oldest known mention of Israel outside the Bible comes from about this time. A stone set up by Pharaoh Merneptah around 1208 BC boasts of his victories in Canaan and names Israel. The writing marks Israel as a people and not a city, which fits tribes spread through the hills without a king.", "strong", ["web_merneptah"]],
+      ["Israel in an Egyptian inscription", "The oldest known mention of Israel outside the Bible comes from about this time. A stone set up by Pharaoh Merneptah around 1208 BC boasts of his victories in Canaan and names Israel. The writing marks Israel as a people and not a city, which fits tribes spread through the hills without a king. A broken Egyptian stone in Berlin may name Israel even earlier, but scholars don't all agree on how to read it.", "strong", ["web_bas_merneptah", "web_merneptah"]],
     ],
     refs: [["HEB.11", "Hebrews 11:32-34", "Who through faith conquered kingdoms"], ["1CO.1", "1 Corinthians 1:27", "God has chosen the weak things"]],
   },

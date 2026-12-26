@@ -233,7 +233,7 @@ export default {
     },
     { v: [6, 15], head: "Caleb at eighty-five",
       text: "Caleb trusted God when he was forty, and he still does. He asks for the hard part, the hill country where the giants live.",
-      old: [
+      old: [["truettw", "\"Caleb had the noble genius for putting heart into men.\""], 
         ["gill", "The others were afraid, \"being told what stout and gigantic men the inhabitants of it were\""],
       ],
       today: [{ who: "Willard Winter", say: "Joshua and Caleb stood together when nobody else would. Following God together makes strong friendships.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuafourteen.pdf" }],

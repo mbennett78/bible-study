@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_yale_hammurabi: { text: "The Code of Hammurabi, in English, Yale Law School", url: "https://avalon.law.yale.edu/ancient/hamcode.asp" },
+  web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
   web_shema: { text: "The Shema, My Jewish Learning", url: "https://www.myjewishlearning.com/article/the-shema/" },
   web_prophet: { text: "Old Testament Prophecies of Muhammad, IslamOnline", url: "https://islamonline.net/en/old-testament-prophecies-of-muhammad-2-part-2/" },
   craigie: "Peter C. Craigie, The Book of Deuteronomy, New International Commentary on the Old Testament (Eerdmans, 1976).",
@@ -10,7 +12,6 @@ const sources = {
   wright: "Christopher J. H. Wright, Deuteronomy, New International Biblical Commentary (Hendrickson, 1996).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
-  web_mesha: { text: "Mesha Stele, Wikipedia", url: "https://en.wikipedia.org/wiki/Mesha_Stele" },
   cam_deu_2: { text: "Cambridge Bible for Schools and Colleges on Deuteronomy 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/deuteronomy/2.htm" },
   cam_deu_4: { text: "Cambridge Bible for Schools and Colleges on Deuteronomy 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/deuteronomy/4.htm" },
   web_nash: { text: "Nash Papyrus, Wikipedia", url: "https://en.wikipedia.org/wiki/Nash_Papyrus" },
@@ -40,7 +41,6 @@ const sources = {
   cam_mat_27: { text: "Cambridge Bible for Schools and Colleges on Matthew 27, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/matthew/27.htm" },
   cam_deu_22: { text: "Cambridge Bible for Schools and Colleges on Deuteronomy 22, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/deuteronomy/22.htm" },
   ell_deu_22: { text: "Ellicott's Commentary on Deuteronomy 22, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/deuteronomy/22.htm" },
-  web_hammurabi: { text: "Code of Hammurabi, Wikipedia", url: "https://en.wikipedia.org/wiki/Code_of_Hammurabi" },
   cam_deu_23: { text: "Cambridge Bible for Schools and Colleges on Deuteronomy 23, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/deuteronomy/23.htm" },
   web_yavne: { text: "Yavne-Yam ostracon, Wikipedia", url: "https://en.wikipedia.org/wiki/Yavne-Yam_ostracon" },
   cam_deu_24: { text: "Cambridge Bible for Schools and Colleges on Deuteronomy 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/deuteronomy/24.htm" },
@@ -80,7 +80,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
     ],
     bg: [
       ["Land God gave to others", "God told Israel not to attack Edom, Moab or Ammon, because He had given their lands to the descendants of Esau and Lot (2:5, 9, 19). Moses adds notes about older peoples there, like the tall Emim and Zamzummim, who were driven out long before.", "good", ["craigie", "merrill"]],
-      ["Neighbors who were family", "Edom came from Esau, and Moab and Ammon from Lot, so these neighbors were relatives. Israel had to pay for food and water there (2:6). Moab's language was very close to Hebrew. We know that from the Mesha Stele, a black stone on which a king of Moab told his own story about 840 BC.", "strong", ["web_mesha", "cam_deu_2"]],
+      ["Neighbors who were family", "Edom came from Esau, and Moab and Ammon from Lot, so these neighbors were relatives. Israel had to pay for food and water there (2:6). Moab's language was very close to Hebrew. We know that from the Mesha Stele, a black stone on which a king of Moab told his own story about 840 BC.", "strong", ["web_louvre_mesha", "cam_deu_2"]],
     ],
     refs: [["NUM.21", "Numbers 21:21-31", "The defeat of Sihon"], ["ACT.17", "Acts 17:26", "He determined the boundaries of their habitation"]],
   },
@@ -362,7 +362,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
     ],
     bg: [
       ["Edom, your brother", "\"You shall not detest an Edomite, for he is your brother; you shall not detest an Egyptian, because you were an alien in his land\" (23:7). Even old wrongs were to be weighed against kinship and past kindness.", "good", ["craigie", "wright"]],
-      ["Runaways were safe", "In Babylon, the laws of Hammurabi made it a crime to hide a runaway slave. Israel's law was very different: a slave who escaped to them was not to be handed over, but could live in any town he liked (23:15-16).", "strong", ["web_hammurabi", "cam_deu_23"]],
+      ["Runaways were safe", "In Babylon, the laws of Hammurabi made it a crime to hide a runaway slave. Israel's law was very different: a slave who escaped to them was not to be handed over, but could live in any town he liked (23:15-16).", "strong", ["web_yale_hammurabi", "cam_deu_23"]],
     ],
     refs: [["MRK.2", "Mark 2:23", "Picking heads of grain"], ["ECC.5", "Ecclesiastes 5:4", "Do not be late in paying a vow"]],
   },

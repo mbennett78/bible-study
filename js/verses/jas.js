@@ -59,7 +59,7 @@ export default {
   4: [
     { v: [1, 10], head: "Where fights come from",
       text: "We fight when we want our own way. Come close to God, and He will come close to you.",
-      old: [
+      old: [["truettq", "\"How different things might have been if we had prayed more!\""], 
         ["johnson", "\"The way to secure grace more abundantly is to be humbled before the Lord.\""],
       ],
     },

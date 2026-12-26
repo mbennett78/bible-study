@@ -593,7 +593,7 @@ export default {
       old: [
         ["gill", "God \"has taken up many thoughts in a way of love\""],
       ],
-      today: [{ who: "Bob Utley", say: "God's plan was to bring His people peace, a future and hope.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
+      today: [{ who: "Wes McAdams", say: "This was written to people taken away to Babylon. God would bring them home and send the Messiah. It isn't a promise of money or success.", url: "https://www.radicallychristian.com/p/misusing-jeremiah-2911-does-god-have-plans-to-prosper-you" }, { who: "Bob Utley", say: "God's plan was to bring His people peace, a future and hope.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [15, 32], head: "People who spoiled the message",
       text: "Some prophets in Babylon lied, and one named Shemaiah wrote letters to get Jeremiah locked up. God said that none of them spoke for Him.",

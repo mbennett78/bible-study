@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_quran_12: { text: "The Quran, chapter 12 (Joseph), in English, Quran.com", url: "https://legacy.quran.com/12/4-100" },
+  web_nli_hajj: { text: "The Hajj, National Library of Israel", url: "https://nli.org.il/en/discover/islam/holidays/hajj" },
   com_genesis_6_14: { text: "Commentaries on Genesis 6:14, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/genesis/6-14.htm" },
   dict_bitumen: { text: "Bible dictionaries on \"Bitumen\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/bitumen.htm" },
   dict_cubit: { text: "Bible dictionaries on \"Cubit\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/c/cubit.htm" },
@@ -369,6 +371,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "kidner"] }, 
       ["21:17", "God heard the voice of the lad", "The meaning of Ishmael's name comes true. God cares for the son who was sent away."],
       ["21:33", "The Everlasting God", "Abraham plants a tamarisk tree at Beersheba and calls on the name of the LORD, El Olam, the Everlasting God."],
     ],
+    views: [
+      ["Hagar and Ishmael in Islam", "Muslims also remember Hagar's search for water for her son Ishmael. On the pilgrimage to Mecca, called the Hajj, they walk seven times between two hills in her memory and drink from a well called Zamzam.", ["web_nli_hajj"], true],
+    ],
     bg: [
       ["Beersheba", "Beersheba, at the edge of the southern desert, takes its name from the oath Abraham and Abimelech swore over a well: it can mean \"well of the oath\" or \"well of seven,\" for the seven lambs (21:28-31). Its ruins are a major site in Israel today.", "strong", ["walton", "wenham2"]],
       ["A feast for a little boy", "Children in that world were nursed for two or three years, and many babies didn't live that long. So the day a child was weaned was a reason for a party (21:8). Beersheba lies on the edge of the southern desert, which is why running out of water there was so dangerous for Hagar and Ishmael.", "good", ["cam_gen_21"]],
@@ -609,6 +614,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "kidner"] }, 
       ["37:5-11", "Joseph's dreams", "Sheaves and stars bow to Joseph. His father rebukes him, but \"kept the saying in mind.\""],
       ["37:26-28", "Twenty shekels of silver", "Judah suggests selling rather than killing Joseph. Twenty shekels was the price of a young slave in this period.", "good", ["kitchen"]],
       ["37:35", "Refusing to be comforted", "Jacob, who once deceived his father with a goat and clothing (27:16), is now deceived the same way."],
+    ],
+    views: [
+      ["Joseph in the Quran", "The Quran gives a whole chapter to Joseph (chapter 12). As in Genesis, he dreams that his family bows to him, his brothers put him in a well, and he is sold into Egypt. At the end he forgives them. Some details are different.", ["web_quran_12"], true],
     ],
     bg: [
       ["The price of a slave", "Joseph's price of twenty shekels matches slave prices in the early second millennium BC; later the price rose to thirty and then more. A small detail that fits the time.", "strong", ["kitchen"]],

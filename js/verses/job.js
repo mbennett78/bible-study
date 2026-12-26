@@ -265,7 +265,7 @@ export default {
         ["spurgeon", "\"God's children run home when the storm comes on.\""],
         ["moody", "\"God's furnaces are still burning\""],
       ],
-      today: [{ who: "Bob Utley", say: "Utley says that in all his pain, what Job grieves most is losing his closeness with God.", url: "https://archive.org/details/VOL09AOT" }],
+      today: [{ who: "Chuck Swindoll", say: "Job can't see God, but he trusts that God sees him and knows the way he is going.", url: "https://insight.org/resources/daily-devotional/individual/his-purpose2" }, { who: "Bob Utley", say: "Utley says that in all his pain, what Job grieves most is losing his closeness with God.", url: "https://archive.org/details/VOL09AOT" }],
     },
   ],
   24: [
