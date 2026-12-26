@@ -1164,7 +1164,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
   /* evergreen, deep red, gold, cream */
   --page: #1f3a2e; --page-deep: #172d23; --on-page: #fbf6ea; --on-page-muted: #c9d3c4;
   --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4;
-  --accent: #8c2a2a; --accent-soft: #f6ece2; --warm: #a8443a; --gold: #d4b062; --verse: #a29c8c;
+  --accent: #7a3636; --accent-soft: #f6ece2; --warm: #a8443a; --gold: #d4b062; --verse: #a29c8c;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
@@ -1172,7 +1172,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
   :root[data-style="nativity"]:not([data-theme="light"]) { --bg: #fffdf8; --surface: #ffffff; --text: #1f2230; --muted: #666359; --line: #e8e1d2; --accent: #2b3a5c; --accent-soft: #f3ecdc; --page: #141c31; --page-deep: #0f1526; color-scheme: light; }
   :root[data-style="easter"]:not([data-theme="light"]) { --bg: #fffdf9; --surface: #ffffff; --text: #2b2733; --muted: #6a6471; --line: #ebe5ee; --accent: #5e5578; --accent-soft: #f1ecf4; --page: #3f3953; --page-deep: #322d43; color-scheme: light; }
   :root[data-style="fall"]:not([data-theme="light"]) { --bg: #fffcf5; --surface: #ffffff; --text: #2e2218; --muted: #705f4f; --line: #ecdfcb; --accent: #4a2f22; --accent-soft: #f6ead6; --page: #3f2417; --page-deep: #321c11; color-scheme: light; }
-  :root[data-style="christmas"]:not([data-theme="light"]) { --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4; --accent: #8c2a2a; --accent-soft: #f6ece2; --page: #172d23; --page-deep: #11231b; color-scheme: light; }
+  :root[data-style="christmas"]:not([data-theme="light"]) { --bg: #fffdf7; --surface: #ffffff; --text: #22261f; --muted: #61645b; --line: #e7e2d4; --accent: #7a3636; --accent-soft: #f6ece2; --page: #172d23; --page-deep: #11231b; color-scheme: light; }
 }
 :root[data-style="nativity"] .reader, :root[data-style="christmas"] .reader { font-family: var(--serif); }
 :root[data-style="nativity"] .notes-card, :root[data-style="christmas"] .notes-card { border-top: 3px solid var(--gold); }
@@ -3934,7 +3934,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 :root[data-style="summit"] {
   --page: #1c2230; --page-deep: #141925; --on-page: #eef0f4; --on-page-muted: #b3bac8;
   --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea;
-  --accent: #a94f22; --accent-soft: #f6ebe4; --warm: #c8622e; --gold: #e0914f; --verse: #8a8f9c;
+  --accent: #8a5238; --accent-soft: #f6ebe4; --warm: #c8622e; --gold: #e0914f; --verse: #8a8f9c;
   --sky-top: #cfd4de; --sky-low: #f4ece6; --far-hill: #6a6470;
   color-scheme: light;
 }
@@ -3944,7 +3944,7 @@ dialog:modal:not(.quest, .side, .ink-sheet) { left: env(safe-area-inset-left); r
 :root[data-style="summit"] .pc-featured, :root[data-style="summit"] .notes-card { border-color: var(--gold); }
 @media (prefers-color-scheme: dark) {
   :root[data-style="golden"]:not([data-theme="light"]) { --bg: #f8f1e0; --surface: #fffcf3; --text: #27141f; --muted: #604e5a; --line: #e0d5bd; --accent: #35152e; --accent-soft: #f1e6bd; color-scheme: light; }
-  :root[data-style="summit"]:not([data-theme="light"]) { --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea; --accent: #a94f22; --accent-soft: #f6ebe4; color-scheme: light; }
+  :root[data-style="summit"]:not([data-theme="light"]) { --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #5a6172; --line: #e0e3ea; --accent: #8a5238; --accent-soft: #f6ebe4; color-scheme: light; }
 }
 
 /* Bible Spin: How to play (B-94) */
@@ -4204,22 +4204,22 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 /* ---------- A color for each Bible study ----------
    In order: Traditional, Chronological, by Theme, by Audience/Type. Each look has its own four,
    from its picture and frame, all dark enough for white words. */
-:root { --s1: #41604c; --s2: #3f677c; --s3: #8c4a62; --s4: #6b6428; }
-:root[data-style="classic"] { --s1: #4a4a47; --s2: #4a5d70; --s3: #5c6a52; --s4: #6b5063; }
-:root[data-style="classic2"] { --s1: #1f3a63; --s2: #3a6684; --s3: #5b6544; --s4: #4a382c; }
-:root[data-style="classic3"] { --s1: #4b392c; --s2: #4a6275; --s3: #5f6440; --s4: #70404a; }
-:root[data-style="classic4"] { --s1: #1f3a66; --s2: #2c6069; --s3: #584a74; --s4: #75601f; }
-:root[data-style="seasons"] { --s1: #22345c; --s2: #2f5a48; --s3: #7a2f3d; --s4: #7a5c14; }
-:root[data-style="summit"] { --s1: #3a4660; --s2: #a84a1c; --s3: #3f5a4a; --s4: #5a4c6c; }
-:root[data-style="golden"] { --s1: #3c132d; --s2: #63507c; --s3: #75591a; --s4: #35464d; }
-:root[data-style="chapel"] { --s1: #34435a; --s2: #3f6a7c; --s3: #59654d; --s4: #6e3340; }
-:root[data-style="lighthouse"] { --s1: #285268; --s2: #943c33; --s3: #4d6642; --s4: #7a5f22; }
-:root[data-style="nativity"] { --s1: #2b4372; --s2: #6d2f3d; --s3: #2f5f66; --s4: #7a5c14; }
-:root[data-style="easter"] { --s1: #5f5380; --s2: #3d6884; --s3: #4f6b47; --s4: #934a62; }
-:root[data-style="fall"] { --s1: #8a3038; --s2: #5c6334; --s3: #7d5c14; --s4: #5b3a5e; }
-:root[data-style="christmas"] { --s1: #1f4a35; --s2: #8c2626; --s3: #274a66; --s4: #785a14; }
-:root[data-style="masculine"] { --s1: #4a3527; --s2: #3c5f62; --s3: #45566a; --s4: #5f6136; }
-:root[data-style="animated"] { --s1: #2f6fb0; --s2: #2f7d4f; --s3: #b3500f; --s4: #8a4bab; }
+:root { --s1: #4a6152; --s2: #4f6a74; --s3: #7d5a66; --s4: #666347; }
+:root[data-style="classic"] { --s1: #4a4a47; --s2: #4f5c69; --s3: #5c6a52; --s4: #675762; }
+:root[data-style="classic2"] { --s1: #2a3f5e; --s2: #476478; --s3: #5b624c; --s4: #5a483b; }
+:root[data-style="classic3"] { --s1: #4f3f33; --s2: #50626f; --s3: #5f6247; --s4: #6b4a4c; }
+:root[data-style="classic4"] { --s1: #2a3f5f; --s2: #3c5f66; --s3: #565070; --s4: #6a5f42; }
+:root[data-style="seasons"] { --s1: #2b3a58; --s2: #3f5a4d; --s3: #6c3f47; --s4: #6a5b3a; }
+:root[data-style="summit"] { --s1: #3e485c; --s2: #8a5238; --s3: #48594e; --s4: #584f63; }
+:root[data-style="golden"] { --s1: #3c1f33; --s2: #5f5270; --s3: #6b5a35; --s4: #414c50; }
+:root[data-style="chapel"] { --s1: #39465a; --s2: #4a6672; --s3: #59644f; --s4: #63424a; }
+:root[data-style="lighthouse"] { --s1: #345567; --s2: #7f4a42; --s3: #52644a; --s4: #6b5c3c; }
+:root[data-style="nativity"] { --s1: #2f4264; --s2: #633f48; --s3: #3d5c60; --s4: #6b5a38; }
+:root[data-style="easter"] { --s1: #5f567a; --s2: #4c6679; --s3: #56694f; --s4: #7d5464; }
+:root[data-style="fall"] { --s1: #75413f; --s2: #5c6140; --s3: #735a33; --s4: #574358; }
+:root[data-style="christmas"] { --s1: #2a4a39; --s2: #7a3636; --s3: #365062; --s4: #6b5a38; }
+:root[data-style="masculine"] { --s1: #4d3b2f; --s2: #46605f; --s3: #4a5765; --s4: #5e5f42; }
+:root[data-style="animated"] { --s1: #3f6c93; --s2: #437355; --s3: #9a5a3a; --s4: #75588c; }
 [data-study="general"] { --st: var(--s1); }
 [data-study="chronological"] { --st: var(--s2); }
 [data-study="themes"] { --st: var(--s3); }
