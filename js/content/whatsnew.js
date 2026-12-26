@@ -2,6 +2,13 @@
 // up. Newest first.
 export const NEWS = [
   {
+    id: "2026-12-26",
+    title: "What's new this week",
+    items: [
+      "🔒 You can lock your notes with a passcode, your journal, or both. It's off until you turn it on in Settings, under Account.",
+    ],
+  },
+  {
     id: "2026-11-25",
     title: "What's new this week",
     items: [

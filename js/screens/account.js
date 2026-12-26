@@ -12,7 +12,7 @@ import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { applyAppearance } from "./appearance.js";
 import { renderHome } from "./home.js";
-import { journalLocked, setJournalUnlocked } from "./journal-lock.js";
+import { journalLocked, lockNow, notesLocked, whatLocks } from "./journal-lock.js";
 import { renderJournal } from "./journal.js";
 import { renderMyStudy } from "./my-reading.js";
 import { keepOldTab } from "./open-passages.js";
@@ -230,7 +230,7 @@ async function signOutHere(btn) {
 /* ---------- Account button in the top corner: who's signed in, sign out ---------- */
 const acctSheet = document.createElement("dialog");
 
-// Shows their first initial, and opens a small window with Sign out and Lock my journal.
+// Shows their first initial, and opens a small window with Sign out and Lock.
 export function setupAccountButton() {
   const btn = $("#acctBtn");
   if (!authEnabled || !signedInUser) {
@@ -244,15 +244,14 @@ export function setupAccountButton() {
     acctSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">👤</div>
       <h2>${esc(store.get("name") || "My account")}</h2>
       <p class="muted">Signed in as ${esc(signedInUser.email || "")}</p>
-      ${store.get("journalLock") && !journalLocked() ? `<button type="button" class="wb-new" id="acctLock">🔒 Lock my journal</button>` : ""}
+      ${whatLocks() && !journalLocked() && !notesLocked() ? `<button type="button" class="wb-new" id="acctLock">🔒 Lock my ${whatLocks()}</button>` : ""}
       <button type="button" class="big-btn" id="acctOut">Sign out</button>
       <button type="button" class="wb-new" id="acctStay">Stay signed in</button>
       <p class="muted small-print">Your reading, notes and journal are saved to your account and come back when you sign in again.</p>`;
     acctSheet.showModal();
     $("#acctStay").addEventListener("click", () => acctSheet.close());
     $("#acctLock")?.addEventListener("click", () => {
-      setJournalUnlocked(false);
-      renderJournal();
+      lockNow();
       acctSheet.close();
     });
     $("#acctOut").addEventListener("click", () => signOutHere($("#acctOut")));

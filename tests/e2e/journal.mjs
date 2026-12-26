@@ -243,7 +243,7 @@ try {
   await page.click("#entrySave");
   await page.waitForTimeout(300);
   check("a prayer can be marked answered", /answered ✓/.test(await page.textContent("#journalList")));
-  // Notes on a chapter: never locked, separate from the journal.
+  // Notes on a chapter: separate from the journal, and open unless they are locked too.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
   await page.waitForTimeout(500);
   await page.evaluate(() => {
@@ -286,7 +286,7 @@ try {
     "locked: a big number pad appears",
     (await page.$$("#journalList .keypad button")).length === 12 && !(await page.$("#journalList input")),
   );
-  // Notes on a chapter must never show the journal's lock.
+  // Locking the journal alone must leave the notes on a chapter open.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
   await page.waitForTimeout(500);
   await page.evaluate(() => {

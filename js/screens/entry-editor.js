@@ -11,6 +11,7 @@ import { versionList } from "./bible-versions.js";
 import { celebrate } from "./celebrations.js";
 import { refKeyName } from "./find-verse.js";
 import { inkSvg, openInk } from "./ink.js";
+import { kindLocked, unlockForm } from "./journal-lock.js";
 import {
   BOX_TONES,
   GUIDES,
@@ -267,6 +268,17 @@ export function openEntry(
   // 1. What the entry starts with
   const e = id ? store.entry(id) : null;
   kind = e?.kind || kind;
+  // Locked: ask for the passcode in the same spot, then carry on. The page is drawn again when it
+  // unlocks, so look for the spot afresh.
+  if (kindLocked(kind)) {
+    const what = NOTE_KINDS.includes(kind) ? "notes" : "journal";
+    box.parentElement?.querySelector(".wr-locked")?.remove(); // one way to unlock is enough
+    box.replaceChildren(
+      unlockForm(what, () => openEntry({ id, kind, ref, addQuote }, document.getElementById(box.id) || box)),
+    );
+    box.scrollIntoView({ block: "center" });
+    return;
+  }
   if (kind === "bible" && !ref)
     ref =
       e?.ref ||
