@@ -60,10 +60,10 @@ try {
         `${id}: the game is dressed for it`,
         (await page.getAttribute("dialog.quest", "data-season")) === id,
       );
-      const painted = await page.$eval(
-        ".season-scene",
-        (svg) => svg.clientHeight > 100 && svg.childElementCount > 5,
-      );
+      const painted = await page.$eval(".season-scene", async (scene) => {
+        await Promise.all([...scene.querySelectorAll("img")].map((img) => img.decode()));
+        return scene.clientHeight > 100 && scene.childElementCount > 5;
+      });
       check(`${id}: its picture shows, and all fits a small phone`, painted && (await fits(page)));
       const still = await page.$eval("dialog.quest", (d) => {
         const styles = [

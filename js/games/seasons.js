@@ -9,6 +9,7 @@
 //
 // The dates are worked out from the calendar, so they are right every year.
 import { easterOf } from "../art/art.js";
+import { hasArt } from "./season-art.js";
 import { seasonScene } from "./season-scenes.js";
 
 // The nth of a weekday in a month: the 3rd Monday (1) of January (0) is Martin Luther King Jr. Day.
@@ -222,6 +223,7 @@ export function dressForSeason(dlg, season = gameSeason()) {
   if ((dlg.dataset.season || "") === (season?.id || "")) return;
   if (!season) {
     delete dlg.dataset.season;
+    dlg.classList.remove("has-frame");
     return;
   }
   dlg.dataset.season = season.id;
@@ -231,7 +233,11 @@ export function dressForSeason(dlg, season = gameSeason()) {
     "--sky-edge": bottom,
     "--falling": fallingTile(season),
     "--garland": garland(season.id),
+    "--frame": hasArt(season.id)
+      ? `url("${new URL(`img/holidays/${season.id}/frame.webp`, document.baseURI)}")`
+      : "none",
   };
+  dlg.classList.toggle("has-frame", hasArt(season.id));
   for (const [name, value] of Object.entries(look)) dlg.style.setProperty(name, value);
 }
 

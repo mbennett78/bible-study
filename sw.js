@@ -34,7 +34,7 @@ const SHELL = [
     "buddy", "buddydays", "buddygrow", "buddyguide",
   ]),
   ...inFolder("js/games", [
-    "checks", "question-pool", "game", "quest", "season-questions", "season-scenes", "seasons", "trivia", "trivia-bank", "trivia-bank2",
+    "checks", "question-pool", "game", "quest", "season-art", "season-questions", "season-scenes", "seasons", "trivia", "trivia-bank", "trivia-bank2",
     "trivia-bank3", "trivia-bank4",
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),

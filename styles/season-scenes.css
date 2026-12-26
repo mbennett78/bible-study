@@ -71,3 +71,69 @@
   50% { transform: translate(16px, 40px) rotate(60deg); }
   100% { transform: translate(-6px, 115px) rotate(160deg); opacity: 0; }
 }
+
+/* ---------- Holiday artwork (js/games/season-art.js) ---------- */
+.season-art { position: relative; }
+div.season-scene { overflow: hidden; aspect-ratio: 2 / 1; }
+div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ss-piece { position: relative; display: block; transform-origin: 50% 95%; }
+div.season-scene .ss-piece { position: absolute; }
+.season-card .ss-piece img, .ss-piece img { display: block; width: 100%; height: auto; border-radius: 0; }
+.season-card .ss-piece .ss-lids, .ss-piece .ss-lids { position: absolute; inset: 0; opacity: 0; }
+.ss-piece.ss-turn { transform-origin: 50% 50%; }
+div.season-hero { width: min(190px, 48vw); height: auto; }
+
+/* A small four-pointed twinkle */
+.ss-sparkle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: .8;
+  pointer-events: none;
+}
+
+/* The character and a prop beside a question's title */
+.season-peek { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.season-peek .q-cat { padding: 10px 16px; font-size: clamp(1rem, 4.4vw, 1.25rem); white-space: nowrap; }
+.season-peek .ss-piece { flex: none; width: clamp(48px, 17vw, 84px); }
+.season-peek .ss-piece:last-child { width: clamp(42px, 14vw, 70px); }
+
+/* The season's frame around each question */
+dialog.quest.has-frame .q-card { position: relative; padding: 30px 26px; }
+dialog.quest.has-frame .q-card::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 0 solid transparent;
+  border-image: var(--frame) 125 195 / 52px 81px stretch;
+  pointer-events: none;
+}
+dialog.quest.has-frame[data-season="thanksgiving"] .q-card::after { border-image: var(--frame) 108 135 / 52px 65px stretch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-piece.ss-bob { animation: ss-bob 2.6s ease-in-out infinite; }
+  .ss-piece.ss-sway { animation: ss-tilt 3.2s ease-in-out infinite alternate; }
+  .ss-piece.ss-turn { animation: ss-spin 40s linear infinite; }
+  .ss-piece.ss-fall { animation: ss-fall 7s ease-in-out infinite; }
+  .ss-lids { animation: ss-lids 4.4s linear infinite; }
+  .ss-sparkle { animation: ss-sparkle 2.7s ease-in-out infinite; }
+}
+@keyframes ss-bob { 0%, 100% { transform: none; } 45% { transform: translateY(-4%) scale(.985, 1.02); } 90% { transform: scale(1.012, .985); } }
+@keyframes ss-tilt { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes ss-fall {
+  0% { transform: translateY(-120%) rotate(-25deg); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  50% { transform: translate(40%, 130%) rotate(30deg); }
+  100% { transform: translate(-10%, 420%) rotate(-20deg); opacity: 0; }
+}
+/* Eyes shut for a blink, and now and then a quick double one */
+@keyframes ss-lids { 0%, 46% { opacity: 0; } 46.5%, 49.5% { opacity: 1; } 50%, 53% { opacity: 0; } 53.5%, 56% { opacity: 1; } 56.5%, 94% { opacity: 0; } 94.5%, 98% { opacity: 1; } 98.5%, 100% { opacity: 0; } }
+@keyframes ss-sparkle { 0%, 100% { transform: scale(.3) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: .95; } }
+@media (max-width: 350px) {
+  .season-peek { gap: 6px; }
+  .season-peek .ss-piece { width: 40px; }
+  .season-peek .ss-piece:last-child { width: 34px; }
+  .season-peek .q-cat { padding: 8px 12px; }
+}

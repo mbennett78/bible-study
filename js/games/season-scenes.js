@@ -8,6 +8,8 @@
 //   seasonHero(id)    one of its characters alone, for the start and the end of a round
 //   crewTrim(id)      what the wheel's friends wear: [behind them, in front of them]
 
+import { hasArt, holidayHero, holidayScene } from "./season-art.js";
+
 /* ---------- Small tools ---------- */
 // Puts a drawing somewhere: how far across and down, and how big.
 const at = (x, y, size, art) => `<g transform="translate(${x} ${y}) scale(${size})">${art}</g>`;
@@ -416,8 +418,11 @@ const SCENES = {
       .join("")}`,
 };
 
+// A season with its own artwork (season-art.js) uses that instead.
 export const seasonScene = (id) =>
-  `<svg class="season-scene" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[id]()}</svg>`;
+  hasArt(id)
+    ? holidayScene(id)
+    : `<svg class="season-scene" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[id]()}</svg>`;
 
 // One character for each season: [its picture, the box it fits in].
 const HEROES = {
@@ -428,6 +433,7 @@ const HEROES = {
   thanksgiving: () => [move("hop", turkey), "-44 -42 88 78"],
 };
 export function seasonHero(id) {
+  if (hasArt(id)) return holidayHero(id);
   const [art, box] = HEROES[id]();
   return `<svg class="season-hero" viewBox="${box}" aria-hidden="true">${art}</svg>`;
 }
