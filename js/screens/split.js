@@ -5,7 +5,7 @@
 // The notes keep up with the verse being read. Scrolling the notes themselves lets go, so
 // someone can read ahead, and "Follow my place" joins the two again.
 //
-// It knows nothing about the rest of the app, so the same code runs in the sample page:
+// It is told what to show, and knows little else about the app:
 //   reader()     the element holding the Bible text
 //   top()        where the readable part of the page starts, in pixels from the top
 //   left()       how much of the left edge a side menu takes, in pixels
@@ -16,6 +16,7 @@
 //   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
+import { sourceUrl } from "../content/notes.js";
 import { esc } from "../core/dom.js";
 
 const MIN = 0.2,
@@ -348,6 +349,15 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
       views: full
         .filter((n) => n.sides)
         .map((n) => ({ start: n.v[0], ref: refOf(n), head: n.sides.ask, html: sides(n.sides) })),
+      // What each writer and teacher says, for chapters where no question divides readers.
+      voices: full
+        .filter((n) => n.old?.length || n.today?.length)
+        .map((n) => ({
+          ref: refOf(n),
+          head: n.head,
+          html: `${quotes(n.old)}${today(n.today)}`,
+          text: [...(n.old || []).map(([k, t]) => `${books[k].who}: ${t}`), ...(n.today || []).map((x) => `${x.who}: ${x.say}`)].join(" "),
+        })),
       items: full.map((n) => ({
         start: n.v[0],
         end: n.v[1],
@@ -359,7 +369,7 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
         books,
       )
         .filter((k) => full.some((n) => keys(n).includes(k)))
-        .map((k) => `<p>${esc(books[k].text)}</p>`)
+        .map((k) => `<p>${esc(books[k].text)} <a href="${esc(sourceUrl(books[k]))}" target="_blank" rel="noopener">Look it up ↗</a></p>`)
         .join("")}</details>`,
     };
   return {

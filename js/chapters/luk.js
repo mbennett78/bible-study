@@ -31,6 +31,7 @@ const sources = {
   cam_mrk_15: { text: "Cambridge Bible for Schools and Colleges on Mark 15, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/mark/15.htm" },
   cam_luk_23: { text: "Cambridge Bible for Schools and Colleges on Luke 23, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/luke/23.htm" },
   cam_luk_24: { text: "Cambridge Bible for Schools and Colleges on Luke 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/luke/24.htm" },
+  web_magdala: { text: "Migdal Synagogue, Wikipedia", url: "https://en.wikipedia.org/wiki/Migdal_Synagogue" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
@@ -111,6 +112,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
     bg: [
       ["The women who traveled with Jesus", "Luke names women who traveled with Jesus and paid for the group's needs from their own money (8:2-3). Joanna was married to Chuza, the manager of Herod Antipas's household, so the gospel had reached the palace. Joanna and Mary Magdalene were also at the empty tomb (24:10).", "good", ["bauckham", "bock"]],
       ["The country across the lake", "The eastern shore was mostly Gentile country, where pigs were raised, something Jewish farmers would not do. A Roman legion had up to about 6,000 soldiers, so the name \"Legion\" (8:30) meant a great number. The man stayed home and told his own people what God had done for him (8:39).", "strong", ["cam_luk_8"]],
+      ["A recent find: Mary Magdalene's town", "Mary \"called Magdalene\" (8:2) probably came from Magdala, on the Sea of Galilee. In 2009 a dig there uncovered a synagogue in use while the temple still stood. Inside was a carved stone showing the temple's seven-branched lampstand. A second synagogue from the same period was found in 2021.", "strong", ["web_magdala"]],
     ],
     refs: [["MRK.4", "Mark 4", "Parables and the storm"], ["MRK.5", "Mark 5", "Legion, the woman and Jairus"], ["MAT.13", "Matthew 13:1-23", "The sower"]],
   },

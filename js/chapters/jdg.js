@@ -28,6 +28,7 @@ const sources = {
   cam_jdg_20: { text: "Cambridge Bible for Schools and Colleges on Judges 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/judges/20.htm" },
   cam_jdg_19: { text: "Cambridge Bible for Schools and Colleges on Judges 19, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/judges/19.htm" },
   cam_jdg_21: { text: "Cambridge Bible for Schools and Colleges on Judges 21, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/judges/21.htm" },
+  web_jerubbaal: { text: "The Times of Israel, on the five-letter inscription from Khirbet el-Rai (2021)", url: "https://www.timesofisrael.com/five-letter-inscription-inked-3100-years-ago-may-be-name-of-biblical-judge/amp/" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
@@ -111,6 +112,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
     bg: [
       ["Threshing in a winepress", "Gideon was beating out wheat in a winepress, a pit cut in rock, to hide it from the Midianite raiders (6:11). Wheat was normally threshed on an open hilltop. The angel greeted this frightened man, \"The LORD is with you, O valiant warrior\" (6:12).", "good", ["block", "webb"]],
       ["Raiders on camels", "The Midianites came at harvest time, riding camels, and took everything (6:3-5). Camels can cover long distances without water, so the raiders could strike and vanish into the desert. Israel hid in caves and hid its grain.", "good", ["cam_jdg_6"]],
+      ["A recent find: a name on a jug", "Gideon was also called Jerubbaal (6:32). In 2021 archaeologists published a small broken jug from about 1100 BC with a name in ink that they read as Jerubbaal. Other experts say the letters could spell a different name. Even those who found it say they can't tell if it belonged to Gideon.", "debated", ["web_jerubbaal"]],
     ],
     refs: [["1CO.1", "1 Corinthians 1:26-29", "Not many mighty"], ["HEB.11", "Hebrews 11:32", "Gideon"]],
   },

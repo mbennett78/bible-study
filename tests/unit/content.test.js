@@ -303,13 +303,20 @@ test("fuller notes cover every verse in order, stay short, and name the books th
   }
 });
 
-test("every chapter has Verse by verse and Background notes, so no study button opens empty", async () => {
+test("every chapter has Verse by verse, Scholars and views, and Background notes, so no study button opens empty", async () => {
   const { loadBookNotes, notesFor } = await import("../../js/content/notes.js");
+  const { VERSE_NOTES } = await import("../../js/content/verse-notes.js");
   for (const b of BOOKS) {
     await loadBookNotes(b.id);
     for (let c = 1; c <= b.chapters; c++) {
       for (const id of ["verses", "history"])
         assert.ok(notesFor(b.id, c)?.sections.find((s) => s.id === id)?.items.length, `${b.id}.${c}: ${id}`);
+      // Scholars and views: the chapter's own, a question in the verse notes, or what the writers there say.
+      assert.ok(
+        notesFor(b.id, c).sections.some((s) => s.id === "views") ||
+          VERSE_NOTES[`${b.id}.${c}`].some((r) => r.sides || r.old?.length || r.today?.length),
+        `${b.id}.${c}: views`,
+      );
     }
   }
 });
