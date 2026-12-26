@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v447 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v448 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v448. Quick check now has at least six questions for every chapter of Exodus, Ruth, Esther, Daniel, Jonah and Romans.
 - Fri Dec 25, CT: v447, a glitch fix from Melissa: everyone stays signed in until they tap Sign out. Tested causes: the sign-in library threw the saved sign-in away when renewing it met a passing problem ("too many requests", a paused project, a Wi-Fi page in the way), and opening with no signal showed a blank page for about 25 seconds. Now only Supabase saying the sign-in is over ends it (patientFetch in js/auth.js), and the app opens within seconds while the renewal finishes behind it. The "Keep me signed in" switches are gone, and old ones left off are cleared. On an iPhone or iPad the sign-in page says to add the Home Screen icon first, because Apple keeps the icon's sign-in apart from Safari's. New test: staysignedin.mjs.
 - Fri Dec 25, CT: v446. All of Matthew has fuller Verse by verse notes, on every verse, and Scholars and views where Christians really differ (baptism, the Lord's Supper, marriage and more). D. L. Moody and The Fourfold Gospel join the writers. New history: a fishing boat from Jesus' time, stone jars, the family tomb of Caiaphas, a crucifixion nail and rolling stones. Romans 5, 10, 13, 15 and 16 now quote a Baptist writer too.
 - Fri Dec 25, CT: v445. Quick check now has at least six questions for every chapter of Acts, Psalms and Proverbs too.
