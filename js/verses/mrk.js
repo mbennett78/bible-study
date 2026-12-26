@@ -372,6 +372,7 @@ export default {
       old: [
         ["fourfold", "The noise of the market was \"not unlike the grumbling and quarreling of thieves.\""],
       ],
+      today: [{ who: "David Guzik", say: "The outer court was the one place where people from other nations could pray, and God wanted His house to be open to everyone.", url: "https://enduringword.com/bible-commentary/mark-11/" }],
     },
     { v: [20, 26], head: "Pray, and forgive",
       text: "\"This mountain\" was a way of speaking about something impossible. Jesus invites big prayers, and in the same breath He asks us to forgive whoever we are holding something against. Verse 26 isn't in the oldest copies; Matthew 6:15 says the same thing.",
@@ -415,6 +416,7 @@ export default {
         ["fourfold", "Her gift was measured \"not by quantity, but its quality.\""],
         ["gill", "The others \"had enough remaining,\" but she gave \"her whole substance.\""],
       ],
+      today: [{ who: "David Guzik", say: "A gift is measured by what it costs us and by the heart behind it, so anyone can please God by giving.", url: "https://enduringword.com/bible-commentary/mark-12/" }],
     },
   ],
   13: [
@@ -540,6 +542,7 @@ export default {
         ["fourfold", "\"Peter was mentioned by name that he might know that he was not cast off.\""],
         ["gill", "It was \"to comfort him in his great sorrow.\""],
       ],
+      today: [{ who: "David Guzik", say: "The stone was moved so that others could see in, not to let Jesus out. And Peter was named so he would know there was hope for him.", url: "https://enduringword.com/bible-commentary/mark-16/" }],
     },
     { v: [9, 18], head: "Go into all the world",
       text: "The two oldest copies of Mark stop at verse 8, so many Bibles put these verses in brackets. Scholars and views explains why. Nearly everything here is told in the other Gospels or Acts. Verse 18 tells how God would protect His people. It isn't a dare to pick up snakes.",

@@ -7,6 +7,7 @@ const sources = {
   marshall: "I. Howard Marshall, The Gospel of Luke, New International Greek Testament Commentary (Eerdmans, 1978).",
   morris: "Leon Morris, Luke, Tyndale New Testament Commentaries (InterVarsity Press, 1988).",
   bauckham: "Richard Bauckham, Jesus and the Eyewitnesses, 2nd ed. (Eerdmans, 2017).",
+  josephus: "Josephus, The Jewish War 2.80-93 (Archelaus in Rome) and 5.499-509 (the wall around Jerusalem), about AD 75.",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
 };
 
@@ -211,7 +212,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
       ["19:40", "If these become silent, the stones will cry out!", "The Pharisees tell Jesus to quiet His disciples. He says if they were silent, the stones themselves would shout His praise."],
       ["19:41", "He saw the city and wept over it", "As the crowd cheers, Jesus weeps over Jerusalem. He sees the destruction coming because they did not recognize God's visit (19:44)."],
     ],
-    bg: [["A sycamore-fig in Jericho", "The sycamore-fig has a short trunk and wide, low branches, easy for a short man to climb. Jericho, a rich oasis city, was a major tax center on the road to Jerusalem.", "strong", ["bock", "marshall"]]],
+    bg: [["A sycamore-fig in Jericho", "The sycamore-fig has a short trunk and wide, low branches, easy for a short man to climb. Jericho, a rich oasis city, was a major tax center on the road to Jerusalem.", "strong", ["bock", "marshall"]], ["The king people didn't want", "When Herod the Great died in 4 BC, his son Archelaus sailed to Rome to be made king. Fifty Jewish leaders went too, to ask the emperor not to choose him. He came home as ruler, though not with the title of king. Jesus' story of a nobleman who goes away to be made king while his people object (19:12-14) may have reminded people of him.", "good", ["josephus", "marshall"]]],
     refs: [["EXO.22", "Exodus 22:1", "Fourfold repayment"], ["EZK.34", "Ezekiel 34:16", "I will seek the lost"], ["ZEC.9", "Zechariah 9:9", "Your King comes"], ["MAT.21", "Matthew 21:1-17", "The triumphal entry"]],
   },
   20: {
@@ -235,7 +236,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
       ["21:28", "Straighten up and lift up your heads, because your redemption is drawing near", "When frightening things begin to happen, believers can look up with hope, not fear. Their rescue is coming near."],
       ["21:33", "Heaven and earth will pass away, but My words will not pass away", "The world as we know it will not last, but Jesus' words will never fail."],
     ],
-    bg: [["The widow's two coins", "The widow's two small copper coins were lepta, the smallest coins in use. It took 128 of them to make a denarius, a day's wage. Yet Jesus says she gave more than all the rich.", "good", ["bock", "green"]]],
+    bg: [["The widow's two coins", "The widow's two small copper coins were lepta, the smallest coins in use. It took 128 of them to make a denarius, a day's wage. Yet Jesus says she gave more than all the rich.", "good", ["bock", "green"]], ["The wall around Jerusalem", "In AD 70 the Roman general Titus had his soldiers build a wall all the way around Jerusalem so that no one could get out. Josephus, who was there, says it was more than four miles long and took only three days. Jesus had spoken of enemies closing in on every side (19:43) and of armies around the city (21:20).", "strong", ["josephus", "bock"]]],
     w: [["λεπτόν", "lepton", "G3016", "small copper coin", "From a word meaning \"thin\" or \"small.\" Many lepta have been found in Israel, some stamped by Jewish rulers of the time.", ["bdag", "marshall"]]],
     refs: [["MRK.12", "Mark 12:41-44", "The widow's coins"], ["MAT.24", "Matthew 24", "The same teaching"], ["DAN.7", "Daniel 7:13", "Coming with the clouds"]],
   },
