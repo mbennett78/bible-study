@@ -183,7 +183,7 @@ export default {
         share: "Christians agree that Jesus was born of the virgin Mary, that Mary is an example of faith, and that James, one of these brothers, became a leader in the church.",
         views: [
           { say: "Mary and Joseph had other children", why: "The plain sense is brothers and sisters born to Mary and Joseph after Jesus, as Matthew 1:25 seems to suggest.", old: [] },
-          { say: "They were close relatives", why: "Catholic and Orthodox Christians, along with Luther and Wesley, have held that Mary had no other children. \"Brothers\" could mean cousins, or Joseph's children from an earlier marriage.", old: [] },
+          { say: "They were close relatives", why: "Many Christians, Luther and Wesley among them, have held that Mary had no other children. \"Brothers\" could mean cousins, or Joseph's children from an earlier marriage.", old: [] },
         ] },
       old: [
         ["johnson", "\"This shows that Jesus also had worked at the trade.\""],

@@ -393,7 +393,7 @@ export default {
       sides: { ask: "Should Christians still wash each other's feet?",
         share: "Christians agree that Jesus gave us an example, that no job is beneath us, and that love shows itself in serving.",
         views: [
-          { say: "Yes, as a service in church", why: "Some Baptist, Brethren, Mennonite and other churches do just what He did, and many Catholic and other churches do it on the Thursday before Easter.", old: [] },
+          { say: "Yes, as a service in church", why: "Some churches do just what He did at their regular worship, and many others do it on the Thursday before Easter.", old: [] },
           { say: "By serving in everyday ways", why: "Foot washing was a needed kindness in those days. We follow Him when we do the humble jobs that people need now.", old: [] },
         ] },
       old: [

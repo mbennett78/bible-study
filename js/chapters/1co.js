@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_dc128: { text: "Doctrine and Covenants 128, The Church of Jesus Christ of Latter-day Saints", url: "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/128?lang=eng" },
   com_1_corinthians_5_7: { text: "Commentaries on 1 Corinthians 5:7, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/5-7.htm" },
   web_hametz: { text: "The Search for Leaven, My Jewish Learning", url: "https://www.myjewishlearning.com/article/bedikat-hametz-the-search-for-leaven-before-passover/" },
   com_1_corinthians_5_9: { text: "Commentaries on 1 Corinthians 5:9, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_corinthians/5-9.htm" },
@@ -219,7 +220,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
     bg: [["A very early creed", "Paul says he \"received\" and \"delivered\" verses 3-7, the language of handing on fixed teaching. Most scholars, including many skeptical ones, date this summary to within a few years of the crucifixion, making it one of the earliest Christian statements about the resurrection.", "strong", ["thiselton", "feeC"]]],
     views: [
       ["Who was baptized for the dead (15:29)?", "Paul mentions this only once and doesn't explain it, and nobody is certain what he meant. Some Christians think that people were baptized because they longed to see believers they loved who had died. Others think that a few people in Corinth were being baptized on behalf of the dead, and that Paul mentions it without approving of it. All agree on his point: it would make no sense if the dead were not going to rise.", ["feeC", "garland", "thiselton"]],
-      ["Baptism for family who have died (15:29)", "Members of the Church of Jesus Christ of Latter-day Saints understand this verse as a practice of the first Christians. In their temples, living members are baptized on behalf of relatives who have died. They believe that each person is free to accept it or not. They also draw on their own scripture, Doctrine and Covenants 128.", [], true],
+      ["Baptism for family who have died (15:29)", "Members of the Church of Jesus Christ of Latter-day Saints understand this verse as a practice of the first Christians. In their temples, living members are baptized on behalf of relatives who have died. They believe that each person is free to accept it or not. They also draw on their own scripture, Doctrine and Covenants 128.", ["web_dc128"]],
     ],
     w: [["first fruits", "aparchē", "G536", "first fruits, the first part of a harvest", "The first sheaf of the harvest was given to God as a promise that the rest was coming. Jesus' resurrection is the first; ours will follow.", ["bdag"]]],
     refs: [["ISA.53", "Isaiah 53:5-12", "He bore our sins"], ["LEV.23", "Leviticus 23:10-11", "The first fruits offering"], ["HOS.13", "Hosea 13:14", "O death, where are your thorns?"], ["1TH.4", "1 Thessalonians 4:16-17", "The trumpet and the rising"]],

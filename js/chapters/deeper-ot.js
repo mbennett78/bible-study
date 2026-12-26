@@ -2,6 +2,7 @@
 // (see deepen() in make.js): more verse notes, history, Hebrew words and cross-references.
 // Same rules as every note: plain words, fair to every careful view, sources named.
 const sources = {
+  web_shabbat: { text: "Shabbat 101, My Jewish Learning", url: "https://www.myjewishlearning.com/article/shabbat-101/" },
   web_herodotus: { text: "Herodotus on mummification (Histories 2.86-88), Livius", url: "https://www.livius.org/sources/content/herodotus/mummification/" },
   web_akedah: { text: "The Akedah in Jewish Tradition, Bible Odyssey", url: "https://www.bibleodyssey.org/passages/related-articles/the-akedah-in-jewish-tradition/" },
   web_eid: { text: "Eid al-Adha, National Library of Israel", url: "https://www.nli.org.il/en/discover/islam/holidays/eid-aladha" },
@@ -172,6 +173,7 @@ const chapters = {
     w: [["dabar", "dah-BAR", "H1697", "word, thing, matter", "In Hebrew a word is also a deed: when God speaks, things happen. That is why His word \"will not return empty\" (55:11).", ["halot"]]],
   },
   "EXO.20": {
+    views: [["The Sabbath today (20:8-11)", "Jewish people keep the Sabbath, called Shabbat, from just before sunset on Friday until dark on Saturday. They light candles, share special meals and stop working. It reminds them that God made the world and that He freed them from slavery.", ["web_shabbat"], true]],
     v: [
       ["20:4-6", "You shall not make for yourself an idol", "The first commandment is about who we worship; the second is about how. God would not be pictured, because no image could show Him truly. \"Jealous\" here means the protective love of a faithful husband.", "scripture", ["stuart", "cole"]],
       ["20:7", "You shall not take the name of the LORD your God in vain", "More than swearing: it means using God's name emptily, to make false promises or for selfish purposes.", "good", ["stuart"]],

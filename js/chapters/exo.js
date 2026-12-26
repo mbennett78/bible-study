@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_haggadah: { text: "I Was Redeemed From Egypt, My Jewish Learning", url: "https://www.myjewishlearning.com/article/i-was-redeemed-from-egypt/" },
   com_exodus_12_39: { text: "Commentaries on Exodus 12:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/exodus/12-39.htm" },
   dict_passover: { text: "Bible dictionaries on \"Passover\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/p/passover.htm" },
   com_exodus_12_22: { text: "Commentaries on Exodus 12:22, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/exodus/12-22.htm" },
@@ -187,6 +188,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     views: [
       ["The Red Sea", "Yam Suph means the Red Sea or its Gulf of Aqaba arm in 1 Kings 9:26, and the Greek translation and the New Testament call it the Red Sea (Acts 7:36; Hebrews 11:29).", ["stuart"]],
       ["A sea of reeds", "Suph means reeds (Exodus 2:3). Some place the crossing at one of the lakes on Egypt's eastern border, such as the Bitter Lakes or Lake Timsah, which were still deep and wide enough to drown an army.", ["hoffmeier", "kitchen"]],
+      ["\"What the LORD did for me\" (13:8)", "Jewish families still tell this story every spring at the Passover meal, called the Seder. Verse 8 tells parents what to say to their children. The book read at the meal teaches that each person should see themselves as though they had come out of Egypt too.", ["web_haggadah"], true],
     ],
     common: "Both views hold that God parted real waters and Israel crossed on dry ground. The question is where, not whether.",
     bg: [["Not the way of the Philistines", "God did not lead Israel along the coast road, the shortest route, \"lest the people change their minds when they see war\" (13:17). Egyptian records describe that road, the \"Ways of Horus,\" lined with Egyptian forts. Remains of forts along it have been excavated in northern Sinai.", "strong", ["hoffmeier", "kitchen"]]],

@@ -773,7 +773,7 @@ export default {
         views: [
           { say: "Unfaithfulness is the one exception Jesus names", why: "Where the promise has been broken that way, divorce is allowed, and many hold that the wronged person may marry again.", src: ["carson"], old: [["johnson", "The one cause is \"unfaithfulness to the marriage relation.\""]] },
           { say: "There are other grave cases too", why: "Paul speaks of someone deserted (1 Corinthians 7:15), and many pastors include abuse, which also breaks the promise.", src: ["keener"], old: [] },
-          { say: "Marriage is for life", why: "Some churches, Catholic teaching among them, hold that a valid marriage lasts until death. A couple may live apart where that is needed, but not marry again.", old: [] },
+          { say: "Marriage is for life", why: "Some Christians hold that a valid marriage lasts until death. A couple may live apart where that is needed, but not marry again.", old: [] },
         ] },
       old: [],
     },
@@ -1057,7 +1057,7 @@ export default {
         views: [
           { say: "A picture to remember Him by", why: "The bread and cup stand for His body and blood, the way He also said \"I am the door.\" We remember Him, and we give thanks.", old: [["johnson", "Jesus \"points them to a future reunion at the marriage supper.\""]] },
           { say: "He is truly present by His Spirit", why: "The bread stays bread, but Jesus really meets His people and feeds them in the meal.", old: [] },
-          { say: "He truly gives His body and blood", why: "Catholic, Orthodox and Lutheran Christians, each in their own way, take the words as a promise that He is really present in what is received.", old: [["haydock", "Christ in this meal \"is corporally and substantially present; but not carnally.\""]] },
+          { say: "He truly gives His body and blood", why: "Many Christians, each in their own way, take the words as a promise that He is really present in what is received.", old: [["haydock", "Christ in this meal \"is corporally and substantially present; but not carnally.\""]] },
         ] },
       old: [
         ["moody", "\"A memorial of a departed Friend, a prophecy of a returning Friend, and a parable of a present Friend.\""],
@@ -1182,7 +1182,7 @@ export default {
         views: [
           { say: "It shows what God has already done", why: "We are saved when we trust Jesus, and baptism is the first glad step of obedience, telling everyone that we belong to Him.", old: [["gill", "Those to be baptized are \"such as are taught, and made disciples by teaching.\""]] },
           { say: "It is part of how we come to Him", why: "Faith, turning to God and baptism belong together, and in baptism God meets us and gives what He promised. It is trusting Him, not earning anything.", old: [["johnson", "The Father is there \"to receive him as a child, the Son to welcome him as a brother.\""]] },
-          { say: "It welcomes families too", why: "Many churches, among them Catholic, Methodist and Presbyterian, also baptize babies as a sign of God's grace, and teach them the faith as they grow.", old: [["henry", "\"Baptism is an outward sign of that inward washing.\""], ["clarke", "He thinks it natural that new believers would want \"to get their children incorporated with the visible Church.\""]] },
+          { say: "It welcomes families too", why: "Many churches also baptize babies as a sign of God's grace, and teach them the faith as they grow.", old: [["henry", "\"Baptism is an outward sign of that inward washing.\""], ["clarke", "He thinks it natural that new believers would want \"to get their children incorporated with the visible Church.\""]] },
         ] },
       old: [
         ["moody", "\"In other words, 'Come with me to this work.'\""],
