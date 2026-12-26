@@ -9,6 +9,17 @@ const sources = {
   garrett: "Duane A. Garrett, Proverbs, Ecclesiastes, Song of Songs, New American Commentary 14 (Broadman & Holman, 1993).",
   duguid: "Iain M. Duguid, The Song of Songs, Tyndale Old Testament Commentaries 19 (InterVarsity Press, 2015).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_sng_1: { text: "Cambridge Bible for Schools and Colleges on Song of Songs 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/songs/1.htm" },
+  pul_sng_1: { text: "Pulpit Commentary on Song of Songs 1, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/songs/1.htm" },
+  cam_sng_2: { text: "Cambridge Bible for Schools and Colleges on Song of Songs 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/songs/2.htm" },
+  ell_sng_2: { text: "Ellicott's Commentary on Song of Songs 2, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/songs/2.htm" },
+  bar_sng_3: { text: "Barnes' Notes on Song of Songs 3, Bible Hub", url: "https://biblehub.com/commentaries/barnes/songs/3.htm" },
+  dict_crown: { text: "Bible dictionaries on \"Crown\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/c/crown.htm" },
+  cam_sng_4: { text: "Cambridge Bible for Schools and Colleges on Song of Songs 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/songs/4.htm" },
+  cam_sng_6: { text: "Cambridge Bible for Schools and Colleges on Song of Songs 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/songs/6.htm" },
+  ell_sng_6: { text: "Ellicott's Commentary on Song of Songs 6, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/songs/6.htm" },
+  cam_sng_8: { text: "Cambridge Bible for Schools and Colleges on Song of Songs 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/songs/8.htm" },
+  ell_sng_8: { text: "Ellicott's Commentary on Song of Songs 8, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/songs/8.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
@@ -25,7 +36,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["A picture of God and His people", "For much of history, Jewish readers saw it as a picture of God's love for Israel and Christians as Christ's love for the church, and many still emphasize this reading alongside the plain one.", ["duguid"]],
     ],
     common: "All agree love and faithfulness in marriage are good gifts of God, and that human love at its best points to God's own love.",
-    bg: [["Dark like the tents of Kedar", "\"I am black but lovely... like the tents of Kedar\" (1:5). Kedar was a tribe of desert herders whose tents were woven from black goat hair. Working outdoors in the vineyards had darkened her skin (1:6).", "good", ["longmanS", "carr"]]],
+    bg: [
+      ["Dark like the tents of Kedar", "\"I am black but lovely... like the tents of Kedar\" (1:5). Kedar was a tribe of desert herders whose tents were woven from black goat hair. Working outdoors in the vineyards had darkened her skin (1:6).", "good", ["longmanS", "carr"]],
+      ["Pharaoh's horses", "He compares her to a mare among Pharaoh's chariots (1:9). That sounds strange to us, but it was high praise. Egypt's horses were famous, and Solomon bought many of them (1 Kings 10:28). Old Arab love poems make the same comparison. In the next verse he praises her own beads and jewelry (1:10).", "strong", ["cam_sng_1", "pul_sng_1"]],
+    ],
     w: [["דּוֹד", "dod", "H1730", "beloved, love", "The bride's name for the groom, used over thirty times in the Song: \"My beloved is mine, and I am his\" (2:16). The name David may come from the same root.", ["halot", "garrett"]]],
     refs: [["GEN.2", "Genesis 2:23-25", "The first marriage"], ["EPH.5", "Ephesians 5:25-32", "Christ and the church"], ["HOS.2", "Hosea 2:19-20", "I will betroth you to Me"]],
   },
@@ -38,7 +52,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["2:15", "The little foxes that are ruining the vineyards", "Little foxes could ruin a vineyard in bloom. Small problems left alone can spoil love, so deal with them early."],
       ["2:16", "My beloved is mine, and I am his", "She says: my beloved is mine, and I am his. Love means belonging to each other. The line returns, reversed, in 6:3."],
     ],
-    bg: [["The rose of Sharon", "The Sharon was the fertile coastal plain of Israel, covered with wildflowers in spring. The \"rose of Sharon\" (2:1) was probably a crocus or similar bulb flower rather than a rose. She calls herself a simple wildflower; he calls her a lily among thorns (2:2).", "good", ["longmanS", "carr"]]],
+    bg: [
+      ["The rose of Sharon", "The Sharon was the fertile coastal plain of Israel, covered with wildflowers in spring. The \"rose of Sharon\" (2:1) was probably a crocus or similar bulb flower rather than a rose. She calls herself a simple wildflower; he calls her a lily among thorns (2:2).", "good", ["longmanS", "carr"]],
+      ["Spring in Israel", "\"The winter is past, the rain is over and gone\" (2:11). It rains in Israel mostly in the cool months, and then hardly at all until fall. For a few weeks in spring the hills are covered with flowers. Turtledoves are away for the winter and come back in early April, so their voice meant that spring was here (2:12).", "strong", ["cam_sng_2", "ell_sng_2"]],
+    ],
     w: [["חֲבַצֶּלֶת", "chavatselet", "H2261", "crocus, meadow flower", "A spring flower. Isaiah 35:1 uses the same word: the desert \"will blossom like the crocus.\"", ["halot", "duguid"]]],
     refs: [["SNG.8", "Song of Songs 8:4", "The refrain repeated"], ["1CO.13", "1 Corinthians 13:4-7", "Love is patient"]],
   },
@@ -50,7 +67,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["3:11", "On the day of his wedding", "His mother crowns him \"on the day of his gladness of heart.\" A wedding is meant to be a day of deep joy."],
       ["3:5", "Do not arouse or awaken my love until she pleases", "A refrain repeated three times (2:7; 3:5; 8:4): love has its right time, so do not rush it."],
     ],
-    bg: [["A royal wedding procession", "Royal weddings included a procession with music and guards. Solomon's carried couch (3:9-10) is made of timber from Lebanon, with posts of silver, a back of gold and a seat of purple cloth, the finest materials in his kingdom.", "good", ["longmanS", "garrett"]]],
+    bg: [
+      ["A royal wedding procession", "Royal weddings included a procession with music and guards. Solomon's carried couch (3:9-10) is made of timber from Lebanon, with posts of silver, a back of gold and a seat of purple cloth, the finest materials in his kingdom.", "good", ["longmanS", "garrett"]],
+      ["Crowned on the wedding day", "Solomon wears a crown that his mother gave him for his wedding (3:11). It wasn't only for kings. Brides and grooms in Israel wore crowns or fancy headpieces on their wedding day too, and Isaiah speaks of a groom dressed like that (Isaiah 61:10). Some crowns in the Bible were wreaths of flowers or leaves. A wedding was a day to feel like royalty.", "good", ["bar_sng_3", "dict_crown"]],
+    ],
     refs: [["JHN.20", "John 20:15-17", "Mary seeks Jesus at the tomb"]],
   },
   4: {
@@ -60,7 +80,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["4:7", "You are altogether beautiful", "You are altogether beautiful, my darling; there is no flaw in you. Love looks with delight."],
       ["4:12", "A garden locked is my sister, my bride", "She is like a locked garden and a sealed spring, kept for him alone. The picture speaks of faithfulness and purity."],
     ],
-    bg: [["Ancient love poetry", "Egyptian love songs from about 1300-1100 BC use similar images: gardens, gazelles, \"my sister\" as a term of affection. The Song fits this tradition of poetry.", "strong", ["longmanS", "carr"]]],
+    bg: [
+      ["Ancient love poetry", "Egyptian love songs from about 1300-1100 BC use similar images: gardens, gazelles, \"my sister\" as a term of affection. The Song fits this tradition of poetry.", "strong", ["longmanS", "carr"]],
+      ["Shields on the tower", "Her neck is \"like the tower of David... on which are hung a thousand shields\" (4:4). Soldiers hung their shields on towers and walls, and Ezekiel says that it made the city of Tyre beautiful (Ezekiel 27:11). He is thinking of rows of beads or coins on her necklace.", "good", ["cam_sng_4"]],
+    ],
     refs: [["EPH.5", "Ephesians 5:27", "Holy and blameless"]],
   },
   5: {
@@ -82,7 +105,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["6:10", "Who is this that grows like the dawn?", "Dawn, moon and sun: her beauty is described with the brightest things in the sky."],
       ["6:4", "As beautiful as Tirzah, as lovely as Jerusalem", "Tirzah, whose name means \"pleasant,\" was a lovely city that later became a royal capital of the northern kingdom (1 Kings 16:23)."],
     ],
-    bg: [["The Shulammite", "The bride is called \"the Shulammite\" (6:13). Some think it means a woman from Shunem; others see it as a feminine form of Solomon's name, \"Solomon's bride.\"", "good", ["longmanS", "carr"]]],
+    bg: [
+      ["The Shulammite", "The bride is called \"the Shulammite\" (6:13). Some think it means a woman from Shunem; others see it as a feminine form of Solomon's name, \"Solomon's bride.\"", "good", ["longmanS", "carr"]],
+      ["As lovely as Tirzah", "\"You are as beautiful as Tirzah, my darling, as lovely as Jerusalem\" (6:4). Tirzah was a town in the northern hills, and its name means something like \"pleasing.\" It was the first capital of the northern kingdom, until King Omri moved to Samaria (1 Kings 16:23-24). So he compares her to the loveliest towns of the north and the south.", "good", ["cam_sng_6", "ell_sng_6"]],
+    ],
     w: [["שׁוּלַמִּית", "Shulammit", "H7759", "Shulammite", "Found only in 6:13. The word sounds like shalom, peace, and like Shelomo, Solomon.", ["halot", "garrett"]]],
     refs: [["SNG.2", "Song of Songs 2:16", "The earlier vow"]],
   },
@@ -104,7 +130,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["8:6", "The very flame of the LORD", "Possibly the only mention of God's name in the Song."],
       ["8:7", "Many waters cannot quench love", "Floods cannot put out love, and rivers cannot sweep it away. Even all of a person's wealth could not buy it."],
     ],
-    bg: [["A seal over the heart", "A seal was a small carved stone that made its owner's mark in clay. People wore it on a cord or on the hand, and they prized it (8:6). She is asking to be kept close always, like the thing he would never lose.", "strong", ["dict_seal", "com_songs_8_6"]]],
+    bg: [
+      ["A seal over the heart", "A seal was a small carved stone that made its owner's mark in clay. People wore it on a cord or on the hand, and they prized it (8:6). She is asking to be kept close always, like the thing he would never lose.", "strong", ["dict_seal", "com_songs_8_6"]],
+      ["A vineyard for hire", "Solomon had a vineyard that was so good that its fruit was worth a thousand shekels of silver (8:11). He let farmers care for it, and they earned a share (8:12). Jesus told a story about a vineyard rented out like that (Mark 12:1). She says that her own vineyard is hers to give.", "good", ["cam_sng_8", "ell_sng_8"]],
+    ],
     w: [["שַׁלְהֶבֶתְיָה", "shalhevetyah", "H7957", "flame of the LORD, mighty flame", "The word ends with \"-yah,\" a short form of God's name. It may mean \"a mighty flame\" or \"the flame of the LORD,\" suggesting that true love comes from God.", ["halot", "longmanS"]]],
     refs: [["ROM.8", "Romans 8:35-39", "Nothing can separate us from the love of God"], ["1CO.13", "1 Corinthians 13:7-8", "Love never fails"], ["1JN.4", "1 John 4:7-8", "Love is from God"]],
   },

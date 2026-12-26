@@ -7,6 +7,10 @@ const sources = {
   house: "Paul R. House, Lamentations, Word Biblical Commentary 23B (Thomas Nelson, 2004).",
   parry: "Robin A. Parry, Lamentations, Two Horizons Old Testament Commentary (Eerdmans, 2010).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_lam_1: { text: "Cambridge Bible for Schools and Colleges on Lamentations 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/lamentations/1.htm" },
+  cam_lam_2: { text: "Cambridge Bible for Schools and Colleges on Lamentations 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/lamentations/2.htm" },
+  bar_lam_1: { text: "Barnes' Notes on Lamentations 1, Bible Hub", url: "https://biblehub.com/commentaries/barnes/lamentations/1.htm" },
+  cam_lam_5: { text: "Cambridge Bible for Schools and Colleges on Lamentations 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/lamentations/5.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] }, {
@@ -18,7 +22,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
       ["1:12", "Is it nothing to all you who pass this way?", "Often read on Good Friday about Jesus' suffering."],
       ["1:18", "The LORD is righteous; for I have rebelled", "Jerusalem confesses: the LORD is right, for I rebelled against His command."],
     ],
-    bg: [["Alphabet poems", "Chapters 1-4 are acrostics: each verse (or group of verses) starts with the next letter of the Hebrew alphabet. Grief is given order, \"from A to Z.\" Chapter 3 triples it, with three verses for each letter.", "strong", ["house", "parry"]]],
+    bg: [
+      ["Alphabet poems", "Chapters 1-4 are acrostics: each verse (or group of verses) starts with the next letter of the Hebrew alphabet. Grief is given order, \"from A to Z.\" Chapter 3 triples it, with three verses for each letter.", "strong", ["house", "parry"]],
+      ["A city that was full", "Before the war, Jerusalem was crowded with people, especially at the great feasts. After 586 BC the roads to it were empty (1:4). A \"widow\" is the picture because in that world a widow had no one to protect her. Tradition says that Jeremiah wrote these songs, though the book doesn't name its writer.", "strong", ["cam_lam_1"]],
+    ],
     why: "Lamentations names no author. Scholars discuss whether Jeremiah wrote it.",
     views: [
       ["Jeremiah", "Jewish and Christian tradition, and the ancient Greek translation's introduction, credit Jeremiah, who saw Jerusalem fall and wrote laments (2 Chronicles 35:25); its language and feelings match his book.", ["harrison", "huey"]],
@@ -35,7 +42,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
       ["2:17", "The LORD has done what He purposed", "The LORD has done what He planned. He carried out the warnings He gave long ago (Deuteronomy 28)."],
       ["2:19", "Pour out your heart like water before the Lord", "Get up and cry out in the night. Pour out your heart like water before the Lord, and lift your hands to Him for your children."],
     ],
-    bg: [["An alphabet of grief", "Lamentations 1-4 are each acrostic poems, every verse starting with the next letter of the Hebrew alphabet. Grief is given order, from A to Z. In chapter 2 Jerusalem is pictured as the \"daughter of Zion,\" weeping over her ruins.", "strong", ["house", "parry"]]],
+    bg: [
+      ["An alphabet of grief", "Lamentations 1-4 are each acrostic poems, every verse starting with the next letter of the Hebrew alphabet. Grief is given order, from A to Z. In chapter 2 Jerusalem is pictured as the \"daughter of Zion,\" weeping over her ruins.", "strong", ["house", "parry"]],
+      ["When the temple burned", "Israel had believed God would never let His own house be destroyed. This chapter faces that shock. The altar, the feasts, the king and the priests were all gone at once (2:6-7). Jewish people read Lamentations aloud each summer on the day that remembers the fall of the temple.", "strong", ["cam_lam_2", "bar_lam_1"]],
+    ],
     refs: [["DEU.28", "Deuteronomy 28:15-68", "The warnings"], ["PSA.62", "Psalm 62:8", "Pour out your heart before Him"]],
   },
   3: {
@@ -69,7 +79,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
       ["5:19", "You, O LORD, rule forever", "Jerusalem lies in ruins, but You, LORD, reign forever. Your throne lasts from generation to generation."],
       ["5:21", "Restore us to You, O LORD, that we may be restored", "Bring us back to You, LORD, that we may return; renew our days as of old. Only God can restore His people."],
     ],
-    bg: [["An ending without a bow", "The book ends with a question (5:22) rather than a happy ending. Jewish readers often repeat verse 21 after reading verse 22 so the reading ends on hope.", "strong", ["house", "parry"]]],
+    bg: [
+      ["An ending without a bow", "The book ends with a question (5:22) rather than a happy ending. Jewish readers often repeat verse 21 after reading verse 22 so the reading ends on hope.", "strong", ["house", "parry"]],
+      ["Life under foreign soldiers", "This chapter is a prayer from the people left behind. They had to pay for their own water and wood (5:4), and boys carried heavy loads (5:13). Old men no longer sat at the gate, where town business had always been done (5:14). They tell God the small, daily parts of losing a country.", "strong", ["cam_lam_5"]],
+    ],
     refs: [["PSA.80", "Psalm 80:3", "Restore us, O God"], ["JER.31", "Jeremiah 31:18", "Bring me back that I may be restored"]],
   },
 });

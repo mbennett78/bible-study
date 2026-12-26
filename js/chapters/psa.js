@@ -19,6 +19,26 @@ const sources = {
   vangemeren: "Willem A. VanGemeren, Psalms, Expositor's Bible Commentary 5, rev. ed. (Zondervan, 2008).",
   wilson: "Gerald H. Wilson, Psalms Volume 1, NIV Application Commentary (Zondervan, 2002).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_psa_42: { text: "Cambridge Bible for Schools and Colleges on Psalms 42, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/42.htm" },
+  cam_psa_46: { text: "Cambridge Bible for Schools and Colleges on Psalms 46, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/46.htm" },
+  cam_2ki_20: { text: "Cambridge Bible for Schools and Colleges on 2 Kings 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/2_kings/20.htm" },
+  cam_psa_48: { text: "Cambridge Bible for Schools and Colleges on Psalms 48, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/48.htm" },
+  cam_psa_56: { text: "Cambridge Bible for Schools and Colleges on Psalms 56, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/56.htm" },
+  cam_psa_74: { text: "Cambridge Bible for Schools and Colleges on Psalms 74, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/74.htm" },
+  pul_psa_79: { text: "Pulpit Commentary on Psalms 79, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/psalms/79.htm" },
+  cam_psa_79: { text: "Cambridge Bible for Schools and Colleges on Psalms 79, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/79.htm" },
+  cam_psa_83: { text: "Cambridge Bible for Schools and Colleges on Psalms 83, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/83.htm" },
+  cam_psa_87: { text: "Cambridge Bible for Schools and Colleges on Psalms 87, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/87.htm" },
+  cam_psa_89: { text: "Cambridge Bible for Schools and Colleges on Psalms 89, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/89.htm" },
+  cam_psa_120: { text: "Cambridge Bible for Schools and Colleges on Psalms 120, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/120.htm" },
+  cam_psa_122: { text: "Cambridge Bible for Schools and Colleges on Psalms 122, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/122.htm" },
+  cam_psa_126: { text: "Cambridge Bible for Schools and Colleges on Psalms 126, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/126.htm" },
+  web_cyrus: { text: "Cyrus Cylinder, Wikipedia", url: "https://en.wikipedia.org/wiki/Cyrus_Cylinder" },
+  cam_psa_129: { text: "Cambridge Bible for Schools and Colleges on Psalms 129, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/129.htm" },
+  cam_psa_132: { text: "Cambridge Bible for Schools and Colleges on Psalms 132, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/132.htm" },
+  cam_psa_137: { text: "Cambridge Bible for Schools and Colleges on Psalms 137, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/137.htm" },
+  web_alyahudu: { text: "Al-Yahudu Tablets, Wikipedia", url: "https://en.wikipedia.org/wiki/Al-Yahudu_Tablets" },
+  cam_psa_147: { text: "Cambridge Bible for Schools and Colleges on Psalms 147, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/147.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"] }, {
@@ -468,7 +488,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["42:5", "Why are you in despair, O my soul?", "The psalmist talks back to his own sad heart: why so downcast? Hope in God, for I will yet praise Him. The refrain comes again in 42:11 and 43:5."],
       ["42:8", "His song will be with me in the night", "By day the LORD sends His steadfast love, and at night His song stays with me, a prayer to the God of my life."],
     ],
-    bg: [["The sons of Korah", "Psalms 42-49 and 84-88 are credited to the sons of Korah, a family of Levite temple singers. Their ancestor Korah rebelled against Moses (Numbers 16), but his descendants became worship leaders.", "good", ["craigie", "wilson"]]],
+    bg: [
+      ["The sons of Korah", "Psalms 42-49 and 84-88 are credited to the sons of Korah, a family of Levite temple singers. Their ancestor Korah rebelled against Moses (Numbers 16), but his descendants became worship leaders.", "good", ["craigie", "wilson"]],
+      ["Far away in the north", "The writer is \"from the land of the Jordan and the peaks of Hermon\" (42:6), in the far north, days away from the temple. The Jordan River starts there, with loud springs and waterfalls. That may be the \"waterfalls\" he hears (42:7). He misses the feast days, when he walked with the crowd to the house of God (42:4).", "good", ["cam_psa_42"]],
+    ],
     refs: [["PSA.43", "Psalm 43", "The same refrain continues"], ["JHN.7", "John 7:37", "If anyone is thirsty, let him come to Me"], ["NUM.26", "Numbers 26:11", "The sons of Korah did not die"]],
   },
   43: {
@@ -512,7 +535,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["46:4", "There is a river", "Jerusalem had no great river; God Himself is the source."],
       ["46:10", "Cease striving and know that I am God", "The Hebrew means to let go, stop fighting. In the middle of wars and turmoil, God says: be still and know that I am God."],
     ],
-    bg: [["A Mighty Fortress", "Martin Luther's hymn \"A Mighty Fortress Is Our God\" (1529) is based on Psalm 46 and has been sung by Protestant churches ever since.", "strong", ["kidner"]]],
+    bg: [
+      ["A Mighty Fortress", "Martin Luther's hymn \"A Mighty Fortress Is Our God\" (1529) is based on Psalm 46 and has been sung by Protestant churches ever since.", "strong", ["kidner"]],
+      ["A river in the city", "Jerusalem has no river, only a spring called the Gihon. Many think that this psalm was written after the army of Assyria went home in 701 BC. King Hezekiah had brought the water from the spring into the city by a tunnel cut through rock. \"A river whose streams make glad the city\" (46:4) may have made people smile.", "good", ["cam_psa_46", "cam_2ki_20"]],
+    ],
     refs: [["2KI.19", "2 Kings 19:32-35", "God defends Jerusalem"], ["REV.22", "Revelation 22:1", "The river of the water of life"]],
   },
   47: {
@@ -533,7 +559,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["48:9", "We have thought on Your lovingkindness", "Inside God's temple, worshipers stop to think about His steadfast love."],
       ["48:13-14", "Tell it to the next generation", "Walk around the city, count its towers, so you can tell the next generation: this God is our God forever, and He will guide us."],
     ],
-    bg: [["Zion \"in the far north\"", "The psalm calls Mount Zion \"in the far north\" (48:2). The word is Zaphon, the name of the mountain where Canaanite stories said the god Baal lived. The psalm says the true mountain of God is Zion. Jesus calls Jerusalem \"the city of the great King\" (48:2; Matthew 5:35).", "strong", ["craigie", "vangemeren"]]],
+    bg: [
+      ["Zion \"in the far north\"", "The psalm calls Mount Zion \"in the far north\" (48:2). The word is Zaphon, the name of the mountain where Canaanite stories said the god Baal lived. The psalm says the true mountain of God is Zion. Jesus calls Jerusalem \"the city of the great King\" (48:2; Matthew 5:35).", "strong", ["craigie", "vangemeren"]],
+      ["Ships from far away", "\"Ships of Tarshish\" (48:7) were big trading ships that could cross the whole Mediterranean. Tarshish was probably in Spain. When kings came against Jerusalem, they broke up like those ships in an east wind. The people are then told to walk around the city and count its towers, all still standing (48:12-13).", "good", ["cam_psa_48"]],
+    ],
     refs: [["HEB.12", "Hebrews 12:22", "Mount Zion, the city of the living God"], ["PSA.78", "Psalm 78:4", "Tell the generation to come"]],
   },
   49: {
@@ -621,7 +650,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["56:8", "Put my tears in Your bottle", "God keeps count of David's wanderings and stores his tears as if in a bottle. Not one is forgotten."],
       ["56:11", "What can man do to me?", "Because David trusts God, he will not be afraid. What can mere people do to him? Hebrews 13:6 echoes this."],
     ],
-    bg: [["Tears in a bottle", "The heading says the Philistines seized David in Gath. \"Put my tears in Your bottle\" (56:8) pictures a leather skin bottle used for water or wine. Not one of his tears is lost or forgotten by God.", "good", ["tate", "kidner"]]],
+    bg: [
+      ["Tears in a bottle", "The heading says the Philistines seized David in Gath. \"Put my tears in Your bottle\" (56:8) pictures a leather skin bottle used for water or wine. Not one of his tears is lost or forgotten by God.", "good", ["tate", "kidner"]],
+      ["Held in Goliath's town", "Gath was one of the five Philistine cities, and it was Goliath's home. David went there to hide from Saul, and people knew at once who he was (1 Samuel 21:10-11). The heading's tune name may mean \"The silent dove far away.\" It suits a man who was alone and far from home.", "good", ["cam_psa_56"]],
+    ],
     w: [["נֹאד", "nod", "H4997", "skin bottle", "A container made from animal skin. God keeps David's tears as carefully as a traveler keeps his water.", ["halot", "tate"]]],
     refs: [["1SA.21", "1 Samuel 21:10", "David in Gath"], ["REV.21", "Revelation 21:4", "He will wipe away every tear"]],
   },
@@ -826,7 +858,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["74:7", "They have burned Your sanctuary to the ground", "Likely the Babylonian destruction in 586 BC."],
       ["74:12", "Yet God is my king from of old", "Even in the ruins, Asaph remembers: God has been his King from long ago, working salvation on the earth."],
     ],
-    bg: [["The temple in ruins", "Psalm 74 mourns enemies who smashed the carvings of God's sanctuary and burned it to the ground (74:6-7), most likely the Babylonian destruction of 586 BC. It recalls God crushing \"the heads of Leviathan\" (74:14), a sea monster that Canaanite poems from Ugarit also describe with many heads.", "strong", ["tate", "kidner"]]],
+    bg: [
+      ["The temple in ruins", "Psalm 74 mourns enemies who smashed the carvings of God's sanctuary and burned it to the ground (74:6-7), most likely the Babylonian destruction of 586 BC. It recalls God crushing \"the heads of Leviathan\" (74:14), a sea monster that Canaanite poems from Ugarit also describe with many heads.", "strong", ["tate", "kidner"]],
+      ["No prophet anymore", "The writer says that enemies burned the holy place and broke its carved wood with axes (74:5-7). Babylon burned the temple in 586 BC. There was \"no longer any prophet\" to say how long it would last (74:9). The people knew that God had not left them, but it felt like that, and they told Him so.", "good", ["cam_psa_74"]],
+    ],
     refs: [["LAM.2", "Lamentations 2", "The temple destroyed"], ["2KI.25", "2 Kings 25:9", "The house of the LORD burned"]],
   },
   75: {
@@ -879,7 +914,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["79:9", "For the glory of Your name", "Asaph's prayer rests on God's honor: help us and forgive our sins for the glory of Your name."],
       ["79:13", "We Your people and the sheep of Your pasture", "However bad things are, they are still God's people, the sheep of His pasture, and they will praise Him forever."],
     ],
-    bg: [["\"How long, O LORD?\"", "Psalm 79 mourns Jerusalem in ruins and the bodies of God's servants left unburied (79:1-3). The cry \"How long?\" (79:5) is heard again from the martyrs in Revelation 6:10.", "good", ["tate", "kidner"]]],
+    bg: [
+      ["\"How long, O LORD?\"", "Psalm 79 mourns Jerusalem in ruins and the bodies of God's servants left unburied (79:1-3). The cry \"How long?\" (79:5) is heard again from the martyrs in Revelation 6:10.", "good", ["tate", "kidner"]],
+      ["Neighbors who laughed", "When Jerusalem fell to Babylon, people nearby were glad of it, and Edom most of all. The psalm says, \"We have become a reproach to our neighbors\" (79:4). Not being buried was one of the worst things people of that time could think of (79:3). This is a prayer from the hardest days that the city ever had.", "good", ["pul_psa_79", "cam_psa_79"]],
+    ],
     refs: [["PSA.74", "Psalm 74", "Another lament for the temple"], ["JER.10", "Jeremiah 10:25", "Pour out Your wrath on the nations"]],
   },
   80: {
@@ -927,7 +965,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["83:9", "Deal with them as with Midian", "Asaph asks God to do as He did against Midian in Gideon's day (Judges 7) and against Sisera at the Kishon (Judges 4)."],
       ["83:18", "That they may know that You alone are the Most High", "The goal is not only victory but that people will know that God alone, whose name is the LORD, is Most High over all the earth."],
     ],
-    bg: [["A league of nations", "Psalm 83 lists ten peoples, from Edom and Moab to Philistia, Tyre and Assyria, who plot together against Israel (83:6-8). It asks God to deal with them as He did with Sisera and Midian in the days of the judges (83:9-12).", "good", ["tate", "kidner"]]],
+    bg: [
+      ["A league of nations", "Psalm 83 lists ten peoples, from Edom and Moab to Philistia, Tyre and Assyria, who plot together against Israel (83:6-8). It asks God to deal with them as He did with Sisera and Midian in the days of the judges (83:9-12).", "good", ["tate", "kidner"]],
+      ["The names on the map", "These peoples lived all around Israel. Edom, Moab, Ammon and Amalek were to the south and east, Philistia and Tyre to the west and north. Assyria, the great power, helps them (83:8). We don't know of one war when all of them joined. Some think of the days of King Jehoshaphat (2 Chronicles 20).", "good", ["cam_psa_83"]],
+    ],
     refs: [["JDG.7", "Judges 7", "Gideon defeats Midian"], ["2CH.20", "2 Chronicles 20", "An alliance against Jehoshaphat"]],
   },
   84: {
@@ -973,7 +1014,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["87:4", "Rahab and Babylon", "Rahab here is a poetic name for Egypt (Isaiah 30:7), not Rahab of Jericho. Israel's oldest enemies, Egypt and Babylon, are named first among those who know God."],
       ["87:7", "All my springs of joy are in you", "Singers and dancers celebrate. The life of every people now flows from God's city."],
     ],
-    bg: [["The sons of Korah", "Psalm 87 is one of eleven psalms headed \"of the sons of Korah,\" a family of Levite temple singers (1 Chronicles 6:31-37). Their ancestor Korah rebelled against Moses (Numbers 16), but \"the sons of Korah did not die\" (Numbers 26:11), and his descendants became worship leaders.", "good", ["tate", "kidner"]]],
+    bg: [
+      ["The sons of Korah", "Psalm 87 is one of eleven psalms headed \"of the sons of Korah,\" a family of Levite temple singers (1 Chronicles 6:31-37). Their ancestor Korah rebelled against Moses (Numbers 16), but \"the sons of Korah did not die\" (Numbers 26:11), and his descendants became worship leaders.", "good", ["tate", "kidner"]],
+      ["A list of surprising people", "Rahab here is a nickname for Egypt (87:4). It stands with Babylon, Philistia, Tyre and Ethiopia, and most of them had been Israel's enemies or rivals. The psalm pictures God writing down their names as if they had been born in Zion. Cities kept lists of their people, and being on the list meant that you belonged.", "good", ["cam_psa_87"]],
+    ],
     refs: [["GAL.4", "Galatians 4:26", "The Jerusalem above is our mother"], ["EPH.2", "Ephesians 2:19", "Fellow citizens with the saints"], ["REV.7", "Revelation 7:9", "From every nation"]],
   },
   88: {
@@ -994,7 +1038,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["89:34", "My covenant I will not violate", "God says He will not break His covenant or change what He has said."],
       ["89:46", "How long, O LORD?", "The king has been defeated, and the promise seems broken (89:38-45). The psalmist asks how long, then still ends in praise (89:52)."],
     ],
-    bg: [["Ethan and the promise to David", "Psalm 89 is headed \"of Ethan the Ezrahite,\" a wise man mentioned in 1 Kings 4:31. It celebrates God's covenant with David (2 Samuel 7) and then asks why the crown lies in the dust (89:38-45). It closes Book 3 of the Psalms.", "strong", ["tate", "wilson"]]],
+    bg: [
+      ["Ethan and the promise to David", "Psalm 89 is headed \"of Ethan the Ezrahite,\" a wise man mentioned in 1 Kings 4:31. It celebrates God's covenant with David (2 Samuel 7) and then asks why the crown lies in the dust (89:38-45). It closes Book 3 of the Psalms.", "strong", ["tate", "wilson"]],
+      ["A crown on the ground", "The first part sings of God's promise to David, that his line would go on. The end is full of questions, because the king's crown is in the dust and the walls are broken (89:39-40). Many think of the time when Babylon took away the last kings of David's family. The early Christians saw the promise kept in Jesus.", "good", ["cam_psa_89"]],
+    ],
     w: [["אֱמוּנָה", "emunah", "H530", "faithfulness", "Firmness, reliability. The word appears seven times in this psalm: God's faithfulness is the ground of every promise.", ["halot", "tate"]]],
     refs: [["2SA.7", "2 Samuel 7:12-16", "God's covenant with David"], ["LUK.1", "Luke 1:32-33", "The throne of His father David"], ["ACT.13", "Acts 13:22-23", "From David's offspring, a Savior"]],
   },
@@ -1328,7 +1375,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["120:1", "In my trouble I cried to the LORD, and He answered me", "Psalms 120-134 are Songs of Ascents, likely sung by pilgrims going up to Jerusalem. The journey begins with a cry to God, and He answers."],
       ["120:7", "I am for peace", "Living among people who love war and lies, the psalmist longs for peace. Pilgrimage begins with longing for a better place."],
     ],
-    bg: [["Songs of Ascents", "Psalms 120-134 are titled \"A Song of Ascents.\" Most scholars think pilgrims sang them on the way up to Jerusalem for the three yearly feasts; Jerusalem sits high in the hills, so every road goes up.", "good", ["allen", "kidner"]]],
+    bg: [
+      ["Songs of Ascents", "Psalms 120-134 are titled \"A Song of Ascents.\" Most scholars think pilgrims sang them on the way up to Jerusalem for the three yearly feasts; Jerusalem sits high in the hills, so every road goes up.", "good", ["allen", "kidner"]],
+      ["Meshech and Kedar", "Meshech was a people far to the north, near the Black Sea. Kedar was a tribe of Arab herders in the desert to the southeast (120:5). Nobody could live in both places at once. The writer probably means, \"I feel like I'm living among strangers who love to fight.\" It is the first step of the trip to Jerusalem.", "good", ["cam_psa_120"]],
+    ],
     refs: [["LUK.2", "Luke 2:41-42", "Jesus' family goes up to Jerusalem"], ["HEB.11", "Hebrews 11:13-16", "Strangers seeking a homeland"]],
   },
   121: {
@@ -1349,7 +1399,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["122:5", "Thrones were set for judgment", "Jerusalem was also where justice was given, at the throne of David's house."],
       ["122:6", "Pray for the peace of Jerusalem", "Pray for the peace of Jerusalem. The Hebrew word shalom means wholeness and well-being, not only the absence of war."],
     ],
-    bg: [["A play on Jerusalem's name", "The Hebrew word for peace, shalom, echoes the name Jerusalem (Yerushalayim). The pilgrims pray for the peace of the city whose name sounds like peace. This is a Song of Ascents, sung by pilgrims going up to the feasts.", "good", ["allen", "kidner"]]],
+    bg: [
+      ["A play on Jerusalem's name", "The Hebrew word for peace, shalom, echoes the name Jerusalem (Yerushalayim). The pilgrims pray for the peace of the city whose name sounds like peace. This is a Song of Ascents, sung by pilgrims going up to the feasts.", "good", ["allen", "kidner"]],
+      ["A city built close together", "Jerusalem was small and packed tight inside its walls, \"compact together\" (122:3). To someone from a farm village it would have looked amazing. Families came from every tribe for the feasts, and camped or stayed with relatives. The city was also where hard court cases were decided (122:5).", "good", ["cam_psa_122"]],
+    ],
     refs: [["HEB.10", "Hebrews 10:25", "Not forsaking our assembling together"]],
   },
   123: {
@@ -1390,7 +1443,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["126:3", "The LORD has done great things for us", "Even the nations said the LORD had done great things for them. God's people agree, and they are glad."],
       ["126:5", "Those who sow in tears shall reap with joyful shouting", "A farmer may plant with tears in a hard year, but harvest comes with shouts of joy. Sorrow sown in faith will not be wasted."],
     ],
-    bg: [["Streams in the Negev", "Psalm 126 remembers the joy of coming home from exile. \"Restore our captivity, O LORD, as the streams in the South\" (126:4): the dry stream beds of the Negev can suddenly fill with rushing water after rain.", "good", ["allen", "kidner"]]],
+    bg: [
+      ["Streams in the Negev", "Psalm 126 remembers the joy of coming home from exile. \"Restore our captivity, O LORD, as the streams in the South\" (126:4): the dry stream beds of the Negev can suddenly fill with rushing water after rain.", "good", ["allen", "kidner"]],
+      ["Too good to be true", "In 539 BC King Cyrus of Persia took Babylon, and he let the Jewish people go home. \"We were like those who dream\" (126:1). A clay cylinder made for Cyrus doesn't mention them, but it tells how he sent other peoples back home. Life was hard after they got back, so the psalm asks God to do it again.", "good", ["cam_psa_126", "web_cyrus"]],
+    ],
     w: [["נֶגֶב", "negev", "H5045", "south, the Negev", "The dry southern region of Israel. Its sudden floods picture joy returning all at once. \"Those who sow in tears shall reap with joyful shouting\" (126:5).", ["halot", "allen"]]],
     refs: [["EZR.1", "Ezra 1", "The return from exile"], ["GAL.6", "Galatians 6:9", "In due time we will reap"]],
   },
@@ -1424,7 +1480,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["129:6", "Like grass upon the housetops", "Grass sprouting on flat mud roofs has no deep soil and withers fast."],
       ["129:8", "The blessing of the LORD be upon you", "The friendly greeting at harvest (Ruth 2:4) no one will give to the enemies of Zion."],
     ],
-    bg: [["A Song of Ascents", "Pilgrims going up to Jerusalem sang of Israel's long history of suffering, from slavery in Egypt to exile, and of God who kept them through it all.", "good", ["allen", "kidner"]]],
+    bg: [
+      ["A Song of Ascents", "Pilgrims going up to Jerusalem sang of Israel's long history of suffering, from slavery in Egypt to exile, and of God who kept them through it all.", "good", ["allen", "kidner"]],
+      ["Grass on the roof", "Roofs were flat and covered with packed earth. Grass seeds sprouted there after rain, but the earth was thin, and the hot sun soon killed them (129:6). People who passed by a harvest called out, \"The blessing of the LORD be upon you\" (129:8). Boaz and his workers greeted each other like that (Ruth 2:4).", "strong", ["cam_psa_129"]],
+    ],
     refs: [["RUT.2", "Ruth 2:4", "The LORD be with you"], ["2CO.4", "2 Corinthians 4:8-9", "Persecuted, but not forsaken"]],
   },
   130: {
@@ -1456,7 +1515,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["132:11", "The LORD has sworn to David a truth", "God swore an oath to David that one of his descendants would sit on his throne forever (2 Samuel 7:12-16)."],
       ["132:17", "There I will cause the horn of David to spring forth", "A horn was a symbol of strength. God promised to make a horn grow for David. Zechariah praised God for raising up this horn of salvation in Jesus (Luke 1:69)."],
     ],
-    bg: [["David's vow and God's oath", "Psalm 132 remembers David's vow to find a home for the ark (2 Samuel 6-7) and God's oath to set David's descendant on his throne (132:11). Solomon prayed 132:8-10 at the temple's dedication (2 Chronicles 6:41-42).", "strong", ["allen", "wilson"]]],
+    bg: [
+      ["David's vow and God's oath", "Psalm 132 remembers David's vow to find a home for the ark (2 Samuel 6-7) and God's oath to set David's descendant on his throne (132:11). Solomon prayed 132:8-10 at the temple's dedication (2 Chronicles 6:41-42).", "strong", ["allen", "wilson"]],
+      ["The ark in the fields", "\"The field of Jaar\" is most likely Kiriath-jearim, \"town of forests,\" in the hills west of Jerusalem (132:6). The ark sat there for years after the Philistines sent it back (1 Samuel 7:1-2). Ephrathah is a name for the area of Bethlehem, David's home, where he may have first heard about it.", "good", ["cam_psa_132"]],
+    ],
     refs: [["2SA.7", "2 Samuel 7", "God's covenant with David"], ["LUK.1", "Luke 1:69", "A horn of salvation in the house of David"]],
   },
   133: {
@@ -1514,7 +1576,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["Recorded, not commanded", "Others stress that Scripture faithfully records these feelings without approving them as models, and that Jesus teaches love for enemies, so the psalm shows how deep the wound was.", ["wilson", "vangemeren"]],
     ],
     common: "All agree the psalm shows the deep pain of exile, and that Christians bring such anger to God and read it in light of the cross.",
-    bg: [["By the rivers of Babylon", "Babylon was crossed by the Euphrates and many canals. The exiles hung up their harps on the poplar trees and could not sing the LORD's song in a foreign land (137:1-4). The psalm's bitter ending is an honest cry, handed to God, about the violence they had suffered (137:7-9).", "strong", ["allen", "kidner"]]],
+    bg: [
+      ["By the rivers of Babylon", "Babylon was crossed by the Euphrates and many canals. The exiles hung up their harps on the poplar trees and could not sing the LORD's song in a foreign land (137:1-4). The psalm's bitter ending is an honest cry, handed to God, about the violence they had suffered (137:7-9).", "strong", ["allen", "kidner"]],
+      ["Songs for the captors", "The canals of Babylon were lined with trees, and the exiles were settled in towns along them. Clay tablets name a place called \"the town of Judah.\" Their captors asked for a song from home, just for fun (137:3). The angry words at the end (137:7-9) come from people who had seen terrible things and gave their anger to God.", "good", ["cam_psa_137", "web_alyahudu"]],
+    ],
     refs: [["JER.51", "Jeremiah 51:24", "Babylon repaid"], ["OBA.1", "Obadiah 10-14", "Edom's cruelty"], ["MAT.5", "Matthew 5:44", "Love your enemies"]],
   },
   138: {
@@ -1622,7 +1687,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["147:4", "He counts the number of the stars", "The same God counts all the stars and calls each one by name. His power is as great as His care."],
       ["147:11", "The LORD favors those who fear Him", "God is not impressed by the strength of a horse or a runner's legs (147:10). He delights in those who revere Him and hope in His love."],
     ],
-    bg: [["Rebuilding Jerusalem", "\"The LORD builds up Jerusalem; He gathers the outcasts of Israel\" (147:2). Many connect this with the return from exile and the rebuilding of the walls under Nehemiah. The God who counts and names the stars heals the brokenhearted (147:3-4).", "good", ["allen", "kidner"]]],
+    bg: [
+      ["Rebuilding Jerusalem", "\"The LORD builds up Jerusalem; He gathers the outcasts of Israel\" (147:2). Many connect this with the return from exile and the rebuilding of the walls under Nehemiah. The God who counts and names the stars heals the brokenhearted (147:3-4).", "good", ["allen", "kidner"]],
+      ["Walls up again", "God \"has strengthened the bars of your gates\" (147:13). Nehemiah rebuilt the walls of Jerusalem in about 445 BC, and the people sang on top of them at the dedication (Nehemiah 12:27-43). Many think that this psalm fits that time. It does snow in Jerusalem now and then, and the psalm says that God sends it \"like wool\" (147:16).", "good", ["cam_psa_147"]],
+    ],
     refs: [["ISA.61", "Isaiah 61:1", "To bind up the brokenhearted"], ["ISA.40", "Isaiah 40:26", "He calls them all by name"]],
   },
   148: {

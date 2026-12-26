@@ -29,6 +29,35 @@ const sources = {
   clines: "David J. A. Clines, Job 1-20, Word Biblical Commentary 17 (Word, 1989).",
   walton: "John H. Walton, Job, NIV Application Commentary (Zondervan, 2012).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_job_1: { text: "Cambridge Bible for Schools and Colleges on Job 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/1.htm" },
+  cam_job_2: { text: "Cambridge Bible for Schools and Colleges on Job 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/2.htm" },
+  pul_job_2: { text: "Pulpit Commentary on Job 2, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/job/2.htm" },
+  cam_job_6: { text: "Cambridge Bible for Schools and Colleges on Job 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/6.htm" },
+  ell_job_6: { text: "Ellicott's Commentary on Job 6, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/job/6.htm" },
+  cam_job_7: { text: "Cambridge Bible for Schools and Colleges on Job 7, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/7.htm" },
+  pul_job_7: { text: "Pulpit Commentary on Job 7, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/job/7.htm" },
+  cam_job_8: { text: "Cambridge Bible for Schools and Colleges on Job 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/8.htm" },
+  pul_job_8: { text: "Pulpit Commentary on Job 8, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/job/8.htm" },
+  cam_job_9: { text: "Cambridge Bible for Schools and Colleges on Job 9, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/9.htm" },
+  bar_job_18: { text: "Barnes' Notes on Job 18, Bible Hub", url: "https://biblehub.com/commentaries/barnes/job/18.htm" },
+  ell_job_18: { text: "Ellicott's Commentary on Job 18, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/job/18.htm" },
+  cam_job_19: { text: "Cambridge Bible for Schools and Colleges on Job 19, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/19.htm" },
+  ell_job_19: { text: "Ellicott's Commentary on Job 19, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/job/19.htm" },
+  web_ophir: { text: "Ophir, Wikipedia", url: "https://en.wikipedia.org/wiki/Ophir" },
+  cam_job_22: { text: "Cambridge Bible for Schools and Colleges on Job 22, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/22.htm" },
+  cam_job_24: { text: "Cambridge Bible for Schools and Colleges on Job 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/24.htm" },
+  web_teldan: { text: "Tel Dan, Wikipedia", url: "https://en.wikipedia.org/wiki/Tel_Dan" },
+  cam_job_31: { text: "Cambridge Bible for Schools and Colleges on Job 31, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/31.htm" },
+  ell_job_31: { text: "Ellicott's Commentary on Job 31, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/job/31.htm" },
+  cam_job_37: { text: "Cambridge Bible for Schools and Colleges on Job 37, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/37.htm" },
+  ell_job_37: { text: "Ellicott's Commentary on Job 37, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/job/37.htm" },
+  cam_job_38: { text: "Cambridge Bible for Schools and Colleges on Job 38, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/38.htm" },
+  dict_horse: { text: "Bible dictionaries on \"Horse\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/horse.htm" },
+  web_lionhunt: { text: "Lion Hunt of Ashurbanipal, Wikipedia", url: "https://en.wikipedia.org/wiki/Lion_Hunt_of_Ashurbanipal" },
+  cam_job_41: { text: "Cambridge Bible for Schools and Colleges on Job 41, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/41.htm" },
+  web_leviathan: { text: "Leviathan, Wikipedia", url: "https://en.wikipedia.org/wiki/Leviathan" },
+  pul_job_42: { text: "Pulpit Commentary on Job 42, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/job/42.htm" },
+  cam_job_42: { text: "Cambridge Bible for Schools and Colleges on Job 42, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/job/42.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] }, {
@@ -41,7 +70,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["1:21", "The LORD gave and the LORD has taken away", "Job has just lost his children and everything he owned, and he falls down and worships. He blesses God's name in the worst moment of his life."],
     ],
     w: [["הַשָּׂטָן", "hassatan", "H7854", "the accuser, the adversary", "With \"the\" in front, it reads like a title: the one who accuses. The New Testament identifies Satan as the accuser of believers (Revelation 12:10).", ["halot", "hartley"]]],
-    bg: [["When was Job set?", "Job's wealth measured in herds, his role as priest for his family, and his long life fit the age of the patriarchs like Abraham. Uz was probably east or southeast of Israel, toward Edom. The book never ties itself to Israel's history.", "good", ["hartley", "alden"]]],
+    bg: [
+      ["When was Job set?", "Job's wealth measured in herds, his role as priest for his family, and his long life fit the age of the patriarchs like Abraham. Uz was probably east or southeast of Israel, toward Edom. The book never ties itself to Israel's history.", "good", ["hartley", "alden"]],
+      ["Raiders in the desert", "Two raids hit Job's family in one day. The Sabeans were an Arab people, and the Chaldeans came from what is now southern Iraq (1:15, 17). Camels let raiders strike fast and disappear. Then a \"great wind\" came from the wilderness (1:19). In one day Job lost what had taken a lifetime to build.", "good", ["cam_job_1"]],
+    ],
     why: "Scholars discuss what kind of book Job is and when it was written.",
     views: [
       ["A real man's story", "Many hold that Job was a historical person (Ezekiel 14:14 and James 5:11 name him with Noah and Daniel), whose story was later told in poetic form.", ["alden", "andersen"]],
@@ -58,7 +90,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["2:10", "In all this Job did not sin with his lips", "Twice tested, Job still does not sin with his words. His faith bends but holds."],
       ["2:13", "No one spoke a word to him", "The friends' best moment was their silent presence."],
     ],
-    bg: [["Seven days of silence", "Job's three friends came from far away, tore their robes and sat with him on the ground seven days and seven nights without a word, \"for they saw that his pain was very great\" (2:13). Sitting in silence with someone who grieves is still a Jewish mourning custom. Many readers think this was the best thing the friends did.", "good", ["hartley", "andersen"]]],
+    bg: [
+      ["Seven days of silence", "Job's three friends came from far away, tore their robes and sat with him on the ground seven days and seven nights without a word, \"for they saw that his pain was very great\" (2:13). Sitting in silence with someone who grieves is still a Jewish mourning custom. Many readers think this was the best thing the friends did.", "good", ["hartley", "andersen"]],
+      ["The ash heap outside town", "Job sat \"among the ashes\" (2:8). Villages took their trash outside the walls and burned it, and over the years it made a high mound. In the 1800s, villages in southern Syria still had them. Sick people and outcasts would sit there. It was as far from Job's old seat of honor as one could get.", "strong", ["cam_job_2", "pul_job_2"]],
+    ],
     refs: [["ROM.12", "Romans 12:15", "Weep with those who weep"], ["2CO.12", "2 Corinthians 12:7-9", "Paul's thorn in the flesh"]],
   },
   3: {
@@ -101,7 +136,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["6:14", "For the despairing man there should be kindness from his friend", "What a suffering person needs most from a friend is kindness, not a lecture."],
       ["6:24", "Show me how I have erred", "Job asks his friends to show him plainly where he went wrong. He wants evidence, not accusations."],
     ],
-    bg: [["Streams that dry up", "Job compares his friends to desert streams (wadis) that rush with water in winter but vanish in the summer heat, just when travelers need them (6:15-20). \"For the despairing man there should be kindness from his friend\" (6:14).", "good", ["andersen", "hartley"]]],
+    bg: [
+      ["Streams that dry up", "Job compares his friends to desert streams (wadis) that rush with water in winter but vanish in the summer heat, just when travelers need them (6:15-20). \"For the despairing man there should be kindness from his friend\" (6:14).", "good", ["andersen", "hartley"]],
+      ["Caravans that ran out of water", "Job talks about the caravans of Tema and travelers from Sheba (6:19). Tema was an oasis town in northwest Arabia, and Sheba lay far to the south. Camel trains carried gold, spices and incense between them. When a stream they were counting on was dry, the people could die. Job's friends let him down like that.", "strong", ["cam_job_6", "ell_job_6"]],
+    ],
     refs: [["PRO.17", "Proverbs 17:17", "A friend loves at all times"], ["GAL.6", "Galatians 6:2", "Bear one another's burdens"]],
   },
   7: {
@@ -111,7 +149,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["7:11", "I will not restrain my mouth", "Job will not hold back. He pours out his anguish to God honestly, which is itself a kind of faith."],
       ["7:17", "What is man that You magnify him?", "Psalm 8:4 marvels that God cares for man. Job turns the same words into a complaint: why won't God leave him alone?"],
     ],
-    bg: [["Psalm 8 turned upside down", "\"What is man that You magnify him, that You are concerned about him?\" (7:17). Psalm 8:4 asks almost the same question in wonder. Job asks it in pain: why does God pay such close attention to a man He seems to be crushing?", "good", ["clines", "hartley"]]],
+    bg: [
+      ["Psalm 8 turned upside down", "\"What is man that You magnify him, that You are concerned about him?\" (7:17). Psalm 8:4 asks almost the same question in wonder. Job asks it in pain: why does God pay such close attention to a man He seems to be crushing?", "good", ["clines", "hartley"]],
+      ["Working for the shade", "A hired worker was paid at the end of each day, and he watched for the evening shadow that meant he could stop (7:2). Job also says that his days are faster than a weaver's shuttle (7:6). That is the small tool that carries the thread back and forth on a loom. It moves so fast that you can hardly see it.", "good", ["cam_job_7", "pul_job_7"]],
+    ],
     refs: [["PSA.8", "Psalm 8:4", "What is man that You take thought of him?"], ["PSA.39", "Psalm 39:4-5", "Let me know how transient I am"]],
   },
   8: {
@@ -121,7 +162,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["8:4", "If your sons sinned against Him", "A cruel thing to say to a grieving father."],
       ["8:8", "Please inquire of past generations", "Bildad leans on what the older generations taught. Tradition is good, but here it is used as a weapon against a hurting man."],
     ],
-    bg: [["Bildad's appeal to tradition", "Bildad tells Job to ask the former generations (8:8). His rule is simple: God never rejects the blameless or helps the wicked (8:20). The book of Job shows that this rule, though often true, cannot explain every suffering.", "good", ["andersen", "walton"]]],
+    bg: [
+      ["Bildad's appeal to tradition", "Bildad tells Job to ask the former generations (8:8). His rule is simple: God never rejects the blameless or helps the wicked (8:20). The book of Job shows that this rule, though often true, cannot explain every suffering.", "good", ["andersen", "walton"]],
+      ["Plants that live in water", "Papyrus is a tall reed that grows in marshes along the Nile (8:11). The Egyptians made paper, boats, rope and sandals from it. It shoots up fast, but without water it is the first plant to wither. Bildad then talks about a spider's web, another thing that looks fine but can't hold you up (8:14).", "strong", ["cam_job_8", "pul_job_8"]],
+    ],
     refs: [["PSA.1", "Psalm 1", "Like a tree by water"], ["MAT.7", "Matthew 7:1-2", "Do not judge"]],
   },
   9: {
@@ -134,6 +178,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     bg: [
       ["Job wishes for a day in court", "In Bible times, people brought their troubles to the city gate, where the elders listened to both sides and decided what was fair. Job uses the words of that kind of court all through this chapter. He wishes he could stand before God, tell his side, and have someone fair between them to help (9:32-33).", "good", ["dict_gate", "dict_umpire", "com_job_9_33"]],
       ["Watching the same stars", "The Bear, Orion and the Pleiades (9:9) are still in our night sky. Long ago there were no clocks or printed calendars, so farmers and travelers watched the stars to know the season and find their way. Job looks up at them and remembers how great their Maker is.", "good", ["com_job_9_9"]],
+      ["Runners, reed boats and stars", "Job names three fast things: a runner with a message, a light boat made of reeds, and an eagle diving (9:25-26). The Bible mentions reed boats on the Nile too (Isaiah 18:2). He also names groups of stars, the Bear, Orion and the Pleiades (9:9). Shepherds and travelers knew them well, since they had no other lights at night.", "strong", ["cam_job_9"]],
     ],
     w: [["מוֹכִיחַ", "mokiach", "H3198", "arbiter, umpire", "Someone who decides between two sides and can reach out to both. Job's wish for such a person points toward a mediator.", ["halot", "andersen"]]],
     refs: [["1TI.2", "1 Timothy 2:5", "One mediator between God and men"], ["AMO.5", "Amos 5:8", "He who made the Pleiades and Orion"]],
@@ -234,7 +279,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["18:13", "His skin is devoured by disease", "Bildad describes the wicked man's skin eaten away by disease. With Job sitting covered in sores, the point is cruel."],
       ["18:17", "Memory of him perishes", "Bildad says the wicked man's name will be forgotten. Having lost his children, Job now hears his legacy attacked too."],
     ],
-    bg: [["The king of terrors", "Bildad's second speech paints the end of the wicked: trapped, uprooted, forgotten, marched off \"to the king of terrors\" (18:14). The phrase pictures death as a ruler. Bildad means it as a warning to Job.", "good", ["hartley", "alden"]]],
+    bg: [
+      ["The king of terrors", "Bildad's second speech paints the end of the wicked: trapped, uprooted, forgotten, marched off \"to the king of terrors\" (18:14). The phrase pictures death as a ruler. Bildad means it as a warning to Job.", "good", ["hartley", "alden"]],
+      ["Six kinds of traps", "Bildad uses six different words for traps in three verses: a net, a webbing, a snare, a trap, a noose and a trap on the path (18:8-10). Hunters dug pits and hid them under grass and leaves, and set snares that sprang shut on a neck or a foot. He means that a bad man can't get away. But Job had done no such wrong.", "good", ["bar_job_18", "ell_job_18"]],
+    ],
     refs: [["PRO.13", "Proverbs 13:9", "The lamp of the wicked goes out"]],
   },
   19: {
@@ -248,6 +296,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     bg: [
       ["Words carved in rock", "Job wishes his words were written in a book, or cut into rock with an iron tool and lead, so they would last forever (19:23-24). Kings really did carve messages into cliffs and stone. On a cliff at Behistun, in today's Iran, the words of King Darius can still be seen after 2,500 years. Job's wish came true in a better way: we are still reading his words today.", "good", ["com_job_19_24", "web_behistun"]],
       ["When family stepped in", "In Bible times a close relative, called a redeemer, was supposed to step in when a person was in trouble. Job's family had pulled away from him (19:13-14), so it means a great deal when he says he still has a Redeemer, and He is alive.", "good", ["com_job_19_25"]],
+      ["Written in rock forever", "Job wishes that his words were cut into rock \"with an iron stylus and lead\" (19:23-24). Paper wears out, but letters cut in stone last. Melted lead was probably poured into the letters to make them stand out. In a way Job got his wish. We are still reading his words.", "good", ["cam_job_19", "ell_job_19"]],
     ],
     w: [["גֹּאֵל", "go'el", "H1350", "redeemer", "A close relative who defends and rescues family members (as Boaz did for Ruth). Job is sure he has a living redeemer who will stand up for him in the end.", ["halot", "hartley"]]],
     why: "Job 19:25-27 is famous and hard to translate. Scholars discuss who the Redeemer is and whether Job expects to see God after death.",
@@ -286,7 +335,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["22:6-9", "You have stripped the naked of their clothing", "Every charge is false, as chapter 29 shows."],
       ["22:21", "Yield now and be at peace with Him", "\"Yield now and be at peace with Him.\" These are good words, but aimed at the wrong man."],
     ],
-    bg: [["Accused of sins he never did", "Eliphaz finally accuses Job of specific wrongs: taking pledges unfairly, refusing water to the thirsty, sending widows away empty (22:6-9). Job's own record in chapters 29 and 31 shows the opposite. Eliphaz's theology had led him to invent sins to explain the suffering.", "good", ["hartley", "andersen"]]],
+    bg: [
+      ["Accused of sins he never did", "Eliphaz finally accuses Job of specific wrongs: taking pledges unfairly, refusing water to the thirsty, sending widows away empty (22:6-9). Job's own record in chapters 29 and 31 shows the opposite. Eliphaz's theology had led him to invent sins to explain the suffering.", "good", ["hartley", "andersen"]],
+      ["The gold of Ophir", "The finest gold came from a place called Ophir (22:24). Solomon's ships went there too (1 Kings 9:28). A piece of pottery from Israel, about 2,700 years old, has the words \"gold of Ophir\" in ink on it. Nobody is sure where Ophir was. Arabia, Africa and India have all been suggested.", "strong", ["web_ophir", "cam_job_22"]],
+    ],
     refs: [["JOB.29", "Job 29:12-17", "Job's true record"], ["JOB.42", "Job 42:7", "God says the friends were wrong"]],
   },
   23: {
@@ -306,7 +358,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["24:12", "Yet God does not pay attention to folly", "Job feels God is silent about injustice."],
       ["24:24", "They are exalted a little while, then they are gone", "The wicked are lifted up for a little while, and then they are gone. In the end they fall like heads of grain cut at harvest."],
     ],
-    bg: [["The cry of the poor", "Job describes the poor driven off the road, gleaning in the fields of the wicked, cold and hungry while harvesting for others (24:4-11). \"Yet God does not pay attention to folly\" (24:12). His honesty about injustice is part of what makes the book true to life.", "good", ["clines", "hartley"]]],
+    bg: [
+      ["The cry of the poor", "Job describes the poor driven off the road, gleaning in the fields of the wicked, cold and hungry while harvesting for others (24:4-11). \"Yet God does not pay attention to folly\" (24:12). His honesty about injustice is part of what makes the book true to life.", "good", ["clines", "hartley"]],
+      ["Moving the stones at night", "Job lists ways the strong hurt the weak: moving the stones that mark a field, driving off a widow's ox, and keeping a poor man's coat (24:2-3, 7). Olive oil and grapes are all around the workers, but they go hungry and thirsty (24:11). Laws in Israel spoke against every one of these.", "good", ["cam_job_24"]],
+    ],
     refs: [["HAB.1", "Habakkuk 1:2-4", "How long, O LORD?"], ["2PE.3", "2 Peter 3:9", "The Lord is not slow about His promise"]],
   },
   25: {
@@ -362,7 +417,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["29:12", "I delivered the poor who cried for help", "Job rescued the poor and the orphan. This is the truth about his life, against Eliphaz's false charges (22:6-9)."],
       ["29:15", "I was eyes to the blind and feet to the lame", "\"I was eyes to the blind and feet to the lame.\" Job's goodness was mercy put into action."],
     ],
-    bg: [["Eyes to the blind", "Job remembers when he sat at the city gate, where elders judged cases, and young and old respected him (29:7-10). \"I was eyes to the blind and feet to the lame; I was a father to the needy\" (29:15-16). His goodness was real and practical.", "good", ["hartley", "alden"]]],
+    bg: [
+      ["Eyes to the blind", "Job remembers when he sat at the city gate, where elders judged cases, and young and old respected him (29:7-10). \"I was eyes to the blind and feet to the lame; I was a father to the needy\" (29:15-16). His goodness was real and practical.", "good", ["hartley", "alden"]],
+      ["The seat at the gate", "A town gate was more than a door. It had an open space where people met, traded and brought their quarrels to the older men. Job had a seat of honor there (29:7). At the city of Dan, in northern Israel, archaeologists found a stone platform by the gate. It may have held the king's seat when he judged cases.", "strong", ["dict_gate", "web_teldan"]],
+    ],
     refs: [["JAS.1", "James 1:27", "Visit orphans and widows"], ["MAT.25", "Matthew 25:35-40", "You did it to Me"]],
   },
   30: {
@@ -383,7 +441,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["31:24-28", "If I have put my confidence in gold", "Job never trusted in gold or worshiped the sun and moon. Making wealth one's hope would have been denying God."],
       ["31:35", "Here is my signature; let the Almighty answer me", "Job signs his name to his defense like a legal paper and asks the Almighty to answer. He rests his case."],
     ],
-    bg: [["Job's oath of innocence", "Job lists one sin after another and calls a curse on himself if he has done any of them: \"I have made a covenant with my eyes\" (31:1). This \"if I have... then let...\" form was a solemn ancient way to declare innocence in court. Then he rests his case: \"The words of Job are ended\" (31:40).", "strong", ["hartley", "walton"]]],
+    bg: [
+      ["Job's oath of innocence", "Job lists one sin after another and calls a curse on himself if he has done any of them: \"I have made a covenant with my eyes\" (31:1). This \"if I have... then let...\" form was a solemn ancient way to declare innocence in court. Then he rests his case: \"The words of Job are ended\" (31:40).", "strong", ["hartley", "walton"]],
+      ["Signed at the bottom", "\"Behold, here is my signature\" (31:35) is literally \"here is my taw.\" Taw is the last letter of the Hebrew alphabet, and long ago it was written like an X or a cross. Nobody knows if signatures then looked like that. Job is putting his name on his case, as people did in court.", "strong", ["cam_job_31", "ell_job_31"]],
+    ],
     refs: [["MAT.5", "Matthew 5:28", "Everyone who looks at a woman with lust"], ["EPH.6", "Ephesians 6:9", "Masters, your Master is in heaven"], ["1TI.6", "1 Timothy 6:17", "Do not fix your hope on riches"]],
   },
   32: {
@@ -455,7 +516,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["37:14", "Stand and consider the wonders of God", "\"Stand and consider the wonders of God.\" Sometimes the wise thing is to stop and look."],
       ["37:22", "Around God is awesome majesty", "God comes in awesome majesty, like golden light from the north. Elihu's words set the stage for God Himself to speak."],
     ],
-    bg: [["A storm rolls in", "Elihu describes thunder, lightning, snow and rain as signs of God's power (37:2-6), ending with \"out of the north comes golden splendor; around God is awesome majesty\" (37:22). The storm prepares for the next chapter, when God Himself speaks to Job out of the whirlwind (38:1).", "good", ["hartley", "clines"]]],
+    bg: [
+      ["A storm rolls in", "Elihu describes thunder, lightning, snow and rain as signs of God's power (37:2-6), ending with \"out of the north comes golden splendor; around God is awesome majesty\" (37:22). The storm prepares for the next chapter, when God Himself speaks to Job out of the whirlwind (38:1).", "good", ["hartley", "clines"]],
+      ["A mirror made of metal", "Elihu says that the sky is strong \"as a molten mirror\" (37:18). Mirrors in those days were not glass. They were smooth, polished bronze, made to be held in the hand. On a hot summer day in that dry land, the sky has the same hard, bright shine.", "strong", ["cam_job_37", "ell_job_37"]],
+    ],
     refs: [["PSA.29", "Psalm 29", "The voice of the LORD is upon the waters"], ["PSA.147", "Psalm 147:16-18", "He gives snow like wool"]],
   },
   38: {
@@ -467,7 +531,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["38:31", "Can you bind the chains of the Pleiades?", "Can Job tie the Pleiades together or loosen Orion's belt? Only God rules the stars."],
       ["38:41", "Who prepares for the raven its nourishment?", "God feeds the young ravens when they cry to Him. He cares for wild creatures no person looks after (Luke 12:24)."],
     ],
-    bg: [["God's answer", "God does not tell Job about the heavenly scene in chapters 1-2. Instead He shows Job His wisdom and care over a vast world Job cannot control or understand. Many readers find that meeting God Himself is the answer Job needed.", "good", ["walton", "andersen"]]],
+    bg: [
+      ["God's answer", "God does not tell Job about the heavenly scene in chapters 1-2. Instead He shows Job His wisdom and care over a vast world Job cannot control or understand. Many readers find that meeting God Himself is the answer Job needed.", "good", ["walton", "andersen"]],
+      ["Seals and door bars", "The earth at sunrise \"is changed like clay under the seal\" (38:14). People pressed a carved seal into soft clay to sign things, and suddenly a picture stood out. Morning light does the same to dark hills. God also set bars and doors for the sea, like the gates of a strong city (38:10).", "strong", ["cam_job_38"]],
+    ],
     refs: [["PSA.104", "Psalm 104", "God's wisdom in creation"], ["ISA.40", "Isaiah 40:12-14", "Who has measured the waters?"], ["MAT.6", "Matthew 6:26", "Look at the birds of the air"]],
   },
   39: {
@@ -478,7 +545,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["39:19-25", "Do you give the horse his might?", "The war horse charges into battle without fear. God gave it its strength and courage, not Job."],
       ["39:27", "Is it at your command that the eagle mounts up?", "The eagle soars and builds its nest on high cliffs by God's design, not by Job's command."],
     ],
-    bg: [["God's wild creatures", "God shows Job animals no person tames or feeds: the mountain goat giving birth, the wild donkey, the ostrich that laughs at the horse, the war horse that \"laughs at fear\" (39:22), the hawk and the eagle. God cares for a world far bigger than humans see.", "good", ["walton", "hartley"]]],
+    bg: [
+      ["God's wild creatures", "God shows Job animals no person tames or feeds: the mountain goat giving birth, the wild donkey, the ostrich that laughs at the horse, the war horse that \"laughs at fear\" (39:22), the hawk and the eagle. God cares for a world far bigger than humans see.", "good", ["walton", "hartley"]],
+      ["Horses made for war", "In the Bible, horses are mostly for war. Oxen and donkeys did the farm work, and horses pulled chariots or carried soldiers. That is why this one hears a trumpet and smells the battle (39:25). Assyrian kings had horses like that carved on their palace walls, with strong necks and flowing manes.", "good", ["dict_horse", "web_lionhunt"]],
+    ],
     refs: [["PSA.50", "Psalm 50:10-11", "Every beast of the forest is Mine"], ["ISA.40", "Isaiah 40:31", "Mount up with wings like eagles"]],
   },
   40: {
@@ -507,6 +577,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     bg: [
       ["Fishing for a crocodile?", "Many readers think of the crocodile when they read about Leviathan. The Greek writer Herodotus, in the 400s BC, told how hunters in Egypt used pork on a hook to catch crocodiles (Histories 2.70). It was dangerous work. So God's question makes us think: \"Can you draw out Leviathan with a fishhook?\" (41:1). Nobody keeps Leviathan as a pet on a leash (41:5)!", "debated", ["com_job_41_1", "web_herod"]],
       ["Why God talks about Leviathan", "Peoples around Israel told stories of a great sea monster that stood for everything wild and out of control. In Job, God is not afraid at all. Leviathan is simply one of the creatures He made and rules. If God can take care of something that wild, He can be trusted with Job's life too.", "good", ["dict_leviathan"]],
+      ["A creature no one could hook", "God asks if Job could catch Leviathan with a fishhook, tie a rope through its nose, or keep it as a pet (41:1-5). Some readers think of a crocodile, with its tight scales (41:15). Others think of the sea monster in old Canaanite stories. Either way, God isn't afraid of it.", "debated", ["cam_job_41", "web_leviathan"]],
     ],
     w: [["לִוְיָתָן", "livyathan", "H3882", "Leviathan, a great sea creature", "Some see a crocodile; others note that ancient Canaanite poems tell of a sea monster called Lotan, a picture of chaos. Psalm 74:14 and Isaiah 27:1 also use the name. God's point to Job is the same either way: what terrifies people is a creature God made and controls.", ["halot", "walton"]]],
     refs: [["PSA.104", "Psalm 104:26", "Leviathan, which You have formed to sport in it"], ["ROM.11", "Romans 11:35-36", "Who has first given to Him?"]],
@@ -524,6 +595,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["Three daughters with lovely names", "Jemimah may mean \"dove,\" though some think it means \"daylight.\" Keziah is cassia, a sweet-smelling spice. Keren-happuch means \"horn of eye paint,\" a little makeup jar (42:14). Job also gave them a share of the family property along with their brothers.", "good", ["com_job_42_14", "dict_keren_happuch"]],
       ["Did the new children replace the first ones?", "Job is given twice as many animals as before, but the same number of children: seven sons and three daughters (1:2; 42:13). The Bible doesn't explain why. Many readers think it is because the first ten were never lost to God, and Job would see them again. No new child takes the place of one we miss.", "silent", ["com_job_42_13"]],
       ["Friends bring gifts", "Job's brothers, sisters and friends come to eat with him, comfort him, and each give him a piece of money and a gold ring (42:11). The Hebrew word for the money, qesitah, is a very old one. It is used only here and in the stories of Jacob's land (Genesis 33:19; Joshua 24:32).", "strong", ["com_job_42_11"]],
+      ["Daughters who got a share", "Job gave his daughters land along with their brothers (42:15). Under the law of Moses a daughter inherited only when there were no sons (Numbers 27:8). Their names mean dove, cinnamon perfume, and horn of eye paint. The \"piece of money\" that his friends brought is a qesitah, an old word also used when Jacob bought land (Genesis 33:19).", "strong", ["pul_job_42", "cam_job_42"]],
     ],
     w: [["נִחַם", "nicham", "H5162", "to repent, to be comforted", "The word in 42:6 can mean to change one's mind or to be comforted. Job is not confessing the sins the friends accused him of, but turning from his demand that God answer him on his terms.", ["halot", "hartley"]]],
     refs: [["JAS.5", "James 5:11", "The Lord is full of compassion and mercy"], ["MAT.5", "Matthew 5:44", "Pray for those who persecute you"], ["ISA.6", "Isaiah 6:5", "My eyes have seen the King"]],

@@ -7,6 +7,9 @@ const sources = {
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   kitchen: "K. A. Kitchen, On the Reliability of the Old Testament (Eerdmans, 2003).",
   halot: "Koehler and Baumgartner, The Hebrew and Aramaic Lexicon of the Old Testament (Brill, 1994-2000).",
+  cam_hag_1: { text: "Cambridge Bible for Schools and Colleges on Haggai 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/haggai/1.htm" },
+  pul_hag_1: { text: "Pulpit Commentary on Haggai 1, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/haggai/1.htm" },
+  cam_hag_2: { text: "Cambridge Bible for Schools and Colleges on Haggai 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/haggai/2.htm" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }, {
@@ -20,7 +23,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["1:13", "I am with you, declares the LORD", "When the people began to obey, God sent a short, powerful message through Haggai: I am with you."],
       ["1:14", "The LORD stirred up the spirit of Zerubbabel", "The LORD stirred up the spirit of Zerubbabel the governor, Joshua the high priest and all the people, and they began to work on His house."],
     ],
-    bg: [["Dated to the day", "Haggai dates each message to the day, using the Persian king's reign. Scholars can match these dates to the modern calendar: the first message fell on August 29, 520 BC, and the work began on September 21.", "strong", ["verhoef", "kitchen"]]],
+    bg: [
+      ["Dated to the day", "Haggai dates each message to the day, using the Persian king's reign. Scholars can match these dates to the modern calendar: the first message fell on August 29, 520 BC, and the work began on September 21.", "strong", ["verhoef", "kitchen"]],
+      ["A long delay", "The first group came home about 538 BC and laid the temple's foundation. Then neighbors made trouble, and the work stopped for some sixteen years. People built their own houses, some with paneled walls (1:4). Drought and poor harvests followed. When Haggai spoke, they went back to work in just over three weeks.", "strong", ["cam_hag_1", "pul_hag_1"]],
+    ],
     refs: [["EZR.4", "Ezra 4:24", "The work stopped"], ["EZR.5", "Ezra 5:1-2", "Haggai and Zechariah encourage the builders"], ["MAT.6", "Matthew 6:33", "Seek first the kingdom"]],
   },
   2: {
@@ -39,7 +45,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
       ["\"The wealth of all nations\"", "Many newer translations read \"the treasures of all nations,\" since the verb is plural and verse 8 speaks of silver and gold.", ["verhoef", "smithR"]],
     ],
     common: "Both readings agree God would fill the rebuilt temple with a glory greater than Solomon's.",
-    bg: [["The glory of the latter house", "Older people who remembered Solomon's temple saw the new one as \"nothing\" (2:3). God promised, \"The latter glory of this house will be greater than the former\" (2:9). Jesus Himself later taught in this rebuilt temple, expanded by Herod.", "good", ["verhoef", "baldwin"]]],
+    bg: [
+      ["The glory of the latter house", "Older people who remembered Solomon's temple saw the new one as \"nothing\" (2:3). God promised, \"The latter glory of this house will be greater than the former\" (2:9). Jesus Himself later taught in this rebuilt temple, expanded by Herod.", "good", ["verhoef", "baldwin"]],
+      ["A shaky time in the empire", "Darius had just become king, and revolts had broken out all over the Persian Empire. So \"I am going to shake the heavens and the earth\" (2:21) matched the news of the day. Zerubbabel was the grandson of King Jehoiachin, whom God had once compared to a ring pulled off (Jeremiah 22:24). Now he is called God's signet ring (2:23).", "strong", ["cam_hag_2"]],
+    ],
     w: [["כָּבוֹד", "kavod", "H3519", "glory, weight", "From a word meaning heavy: God's glory is the weight of His presence. \"I will fill this house with glory\" (2:7).", ["halot", "smithR"]]],
     refs: [["EZR.3", "Ezra 3:12", "The old men wept"], ["HEB.12", "Hebrews 12:26-28", "Once more I will shake"], ["JER.22", "Jeremiah 22:24", "The signet ring"], ["MAT.1", "Matthew 1:12", "Zerubbabel in Jesus' family line"]],
   },
