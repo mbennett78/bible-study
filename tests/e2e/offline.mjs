@@ -34,7 +34,6 @@ try {
           nasbLabel: "NASB1995",
           esvKey: "e",
           setup: { done: true },
-          tourSeen: true,
           name: "Test",
           last: { book: "JHN", chapter: 3 },
         }),

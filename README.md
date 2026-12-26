@@ -56,7 +56,7 @@ js/
   checks/           Quick check questions, one file per book
 styles/             one style file per feature; layout.css loads last
 data/               Strong's numbers, cross-references and places, built by tools/
-supabase/           two small server functions: family accounts and the study partner
+supabase/           the back end: two small server functions and the database setup (sql/)
 tests/              unit tests and browser tests
 tools/              scripts, run by hand, that build data and pictures
 docs/               architecture, security, data safety and setup

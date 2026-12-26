@@ -5,9 +5,10 @@ export default {
     ["How did Paul feel when he prayed for the Philippians?", "Joyful", "Angry", "Bored", "Afraid", "4"],
     ["What will God do with the good work He began in them?", "Complete it", "Forget it", "Sell it", "Hide it", "6"],
     ["What did Paul pray would grow more and more?", "Their love", "Their riches", "Their city", "Their army", "9"],
-    ["What did Paul's chains do for the gospel?", "Helped it move forward", "Stopped it", "Hid it", "Nothing", "12"],
+    ["What did Paul's chains do for the gospel?", "Helped it move forward", "Kept it from Rome", "Stopped it completely", "Nothing", "12"],
     ["How did Paul feel when Christ was preached, whatever the reason?", "He rejoiced", "He wept", "He was jealous", "He was silent", "18"],
     ["How should they live?", "In a way worthy of the gospel", "In a way that pleases Rome", "As they liked", "In fear", "27"],
+    ["Which line best sums up Philippians 1?", "Paul is in chains, yet the gospel spreads", "The Son is greater than the angels", "Christ humbled Himself and was lifted up", "Do not stop meeting together, and hold on", "1-30"],
   ],
   2: [
     "x-php2",
@@ -18,6 +19,7 @@ export default {
     ["How should we do all things?", "Without grumbling or arguing", "With loud voices", "As quickly as possible", "Only when watched", "14"],
     ["Whom did Paul hope to send soon?", "Timothy", "Barnabas", "Mark", "Apollos", "19"],
     ["Which helper had been so sick he almost died?", "Epaphroditus", "Timothy", "Titus", "Luke", "25-27"],
+    ["Which line best sums up Philippians 2?", "Christ humbled Himself and was lifted up", "Paul is in chains, yet the gospel spreads", "A rest for God's people, and a living word", "Draw near to God, and do not boast about tomorrow", "1-30"],
   ],
   3: [
     ["What does Paul tell them to do in the Lord?", "Rejoice", "Rest", "Travel", "Hide", "1"],
@@ -26,14 +28,16 @@ export default {
     ["What did Paul want most?", "To know Christ", "To be famous", "To go home", "To be rich", "8, 10"],
     ["What did Paul do about what lies behind?", "Forgot it and reached ahead", "Wrote it down", "Wept over it", "Went back to it", "13"],
     ["Where is our citizenship?", "In heaven", "In Rome", "In Philippi", "In Athens", "20"],
+    ["Which line best sums up Philippians 3?", "Paul counts everything as loss to know Christ", "A better covenant with better promises", "A rest for God's people, and a living word", "Warnings to the rich, patience, and prayer for the sick", "1-21"],
   ],
   4: [
     "act22", "y-php4",
     ["Which two women did Paul ask to agree in the Lord?", "Euodia and Syntyche", "Mary and Martha", "Lois and Eunice", "Priscilla and Phoebe", "2"],
-    ["What should we do instead of being anxious?", "Pray with thanksgiving", "Work harder", "Sleep", "Tell no one", "6"],
+    ["What should we do instead of being anxious?", "Pray with thanksgiving", "Work until we forget", "Hide and tell no one", "Sleep", "6"],
     ["What will guard our hearts and minds?", "The peace of God", "A strong wall", "A Roman guard", "Our own wisdom", "7"],
-    ["What had Paul learned?", "To be content in any situation", "To build ships", "To speak Latin", "To be rich", "11"],
+    ["What had Paul learned?", "To be content in any situation", "To build ships that do not sink", "To become rich in a new city", "To speak Latin", "11"],
     ["What will God supply?", "Every need", "Every wish", "Only bread", "Only gold", "19"],
     ["What did the Philippians send Paul?", "A gift", "A ship", "A soldier", "A crown", "18"],
+    ["Which line best sums up Philippians 4?", "Rejoice always, and be content", "The Son is greater than the angels", "People who lived by faith, from Abel to Rahab", "A better covenant with better promises", "1-23"],
   ],
 };

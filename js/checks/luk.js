@@ -3,10 +3,11 @@ export default {
   1: [
     "x-luk1", "x-luk1b", "x-luk1c",
     ["Who was the husband of Elizabeth?", "Zacharias", "Joseph", "Simeon", "Theophilus", "5"],
-    ["Where was Zacharias when the angel appeared to him?", "In the temple, burning incense", "In a field", "At home asleep", "By the river", "9-11"],
+    ["Where was Zacharias when the angel appeared to him?", "In the temple, burning incense", "In the field, planting barley", "By the river, drawing water", "At home asleep", "9-11"],
     ["What happened to Elizabeth's baby when Mary greeted her?", "The baby leaped in her womb", "The baby was born", "The baby grew still", "Nothing at all", "41"],
     ["How long did Mary stay with Elizabeth?", "About three months", "One night", "A year", "Forty days", "56"],
     ["What did Mary say to the angel about God's plan?", "May it be done to me as you have said", "Please send someone else", "I must ask Joseph first", "I will hide it", "38"],
+    ["Which line best sums up Luke 1?", "Angel Gabriel brings news of two births", "The sower, a storm and a sick woman healed", "The last supper, and Peter denies Jesus", "Take the lowest seat, and invite the poor", "1-80"],
   ],
   2: [
     "gos18", "gos19", "x-luk2b",
@@ -16,6 +17,7 @@ export default {
     ["What did Mary do with all these things?", "She treasured them in her heart", "She wrote them in a scroll", "She told the king", "She forgot them", "19"],
     ["What was the name of the prophetess at the temple?", "Anna", "Deborah", "Huldah", "Lydia", "36"],
     ["Where did Mary and Joseph find Jesus when He was twelve?", "In the temple, with the teachers", "At the market", "With the shepherds", "On a boat", "46"],
+    ["Which line best sums up Luke 2?", "Jesus is born, and shepherds come to see Him", "A bent woman is healed, and the narrow door", "Take the lowest seat, and invite the poor", "The lost sheep, the lost coin and the lost son", "1-52"],
   ],
   3: [
     ["Where did the word of God come to John?", "In the wilderness", "In the temple", "In a boat", "In Bethlehem", "2"],
@@ -25,24 +27,27 @@ export default {
     ["What did the voice from heaven say when Jesus was baptized?", "You are My beloved Son", "Go to Nazareth", "Hear, O Israel", "Peace on earth", "22"],
     ["About how old was Jesus when He began His ministry?", "Thirty", "Twelve", "Twenty", "Fifty", "23"],
     ["Who put John in prison?", "Herod", "Pilate", "Caesar", "Caiaphas", "19-20"],
+    ["Which line best sums up Luke 3?", "John the Baptist preaches, and Jesus is baptized", "A bent woman is healed, and the narrow door", "Jesus tells of signs and of Jerusalem's fall", "Jesus chooses the twelve and says to love your enemies", "1-38"],
   ],
   4: [
     "y-luk4",
     ["What did the devil tell Jesus to turn a stone into?", "Bread", "Gold", "Water", "A lamb", "3"],
     ["How did Jesus answer each time He was tempted?", "With words from Scripture", "With silence", "With a parable", "With a question", "4, 8, 12"],
     ["Which prophet's scroll did Jesus read in Nazareth?", "Isaiah's", "Jeremiah's", "Daniel's", "Jonah's", "17"],
-    ["What did Jesus say after He read from the scroll?", "Today this Scripture has been fulfilled", "Close the doors", "Let us sing a psalm", "Come back tomorrow", "21"],
+    ["What did Jesus say after He read from the scroll?", "Today this Scripture has been fulfilled", "Tomorrow I will read the rest of this", "Let us all stand up and sing a psalm", "Come back tomorrow", "21"],
     ["Whose mother-in-law did Jesus heal of a fever?", "Simon's", "Matthew's", "John's", "Philip's", "38-39"],
     ["What did Jesus say about a prophet in his hometown?", "He is not welcome there", "He should live there", "He is honored there most", "He must build a house there", "24"],
+    ["Which line best sums up Luke 4?", "Jesus is tempted and then rejected in Nazareth", "A widow who keeps asking, and two men who pray", "The risen Jesus walks with two on the road to Emmaus", "Angel Gabriel brings news of two births", "1-44"],
   ],
   5: [
     ["Whose boat did Jesus teach from?", "Simon's", "Zebedee's", "Matthew's", "Jonah's", "3"],
-    ["What happened when Simon let down the nets?", "They caught so many fish the nets began to break", "They caught nothing", "The nets sank", "They caught one great fish", "5-6"],
+    ["What happened when Simon let down the nets?", "So many fish came in that the nets began to break", "The nets came up empty, as they had all night", "One great fish pulled the boat out to sea", "They caught nothing", "5-6"],
     ["What did Jesus tell Simon he would catch from now on?", "People", "Larger fish", "Birds", "Lost sheep", "10"],
     ["How did friends bring the paralyzed man to Jesus?", "They let him down through the roof", "They carried him in a cart", "They came in by a window", "They waited until night", "18-19"],
     ["What did Jesus say to the man first?", "Your sins are forgiven you", "Who are your friends?", "Go and show the priest", "Where do you live?", "20"],
     ["What was Levi doing when Jesus called him?", "Sitting in the tax booth", "Mending nets", "Reading the law", "Building a wall", "27"],
     ["Who did Jesus say needs a doctor?", "Those who are sick", "Those who are well", "Everyone in Rome", "Only the old", "31"],
+    ["Which line best sums up Luke 5?", "A great catch of fish, and Levi is called", "The rich fool, and do not be anxious", "The good Samaritan, and Mary and Martha", "Leaders question Jesus about His authority", "1-39"],
   ],
   6: [
     ["What did the disciples pick and eat on the Sabbath?", "Heads of grain", "Figs", "Grapes", "Olives", "1"],
@@ -51,26 +56,29 @@ export default {
     ["How did Jesus say to treat your enemies?", "Love them and do good to them", "Stay far from them", "Tell others about them", "Fight them", "27"],
     ["What did Jesus say to take out of your own eye first?", "The log", "The dust", "The tear", "The sand", "42"],
     ["How is each tree known?", "By its fruit", "By its height", "By its leaves", "By its shade", "44"],
-    ["What happened to the house with no foundation?", "It fell when the flood came", "It was sold", "It burned down", "It stood firm", "49"],
+    ["What happened to the house with no foundation?", "It fell when the flood came", "It burned when the fire came", "It stood when the storm came", "It was sold", "49"],
+    ["Which line best sums up Luke 6?", "Jesus chooses the twelve and says to love your enemies", "The risen Jesus walks with two on the road to Emmaus", "Angel Gabriel brings news of two births", "John the Baptist preaches, and Jesus is baptized", "1-49"],
   ],
   7: [
     "y-luk7",
     ["What did the centurion say Jesus needed to do to heal his servant?", "Just say the word", "Come to the house and touch him", "Send medicine", "Pray all night", "7"],
-    ["What did Jesus say about the centurion?", "He had not found such great faith even in Israel", "He should leave the army", "He was too proud", "He should be baptized", "9"],
+    ["What did Jesus say about the centurion?", "He had not found such great faith even in Israel", "He was too proud to ask anyone for any help", "He should leave the army and come to Galilee", "He would be the next king of the Jews", "9"],
     ["Who sent messengers to ask Jesus if He was the Expected One?", "John the Baptist", "Herod", "Nicodemus", "The high priest", "18-20"],
     ["What did the woman use to wet Jesus' feet?", "Her tears", "Water from a jar", "Oil from a lamp", "Milk", "38"],
-    ["Whose house was Jesus eating in when the woman came?", "A Pharisee's named Simon", "Peter's", "Matthew's", "Martha's", "36, 40"],
+    ["Whose house was Jesus eating in when the woman came?", "Simon the Pharisee's", "Matthew the tax collector's", "Martha and Mary's", "Martha's", "36, 40"],
     ["In Jesus' story, which person would love the lender more?", "The one forgiven the larger debt", "The one who owed the least", "The one who paid it all back", "The one who never borrowed", "41-43"],
+    ["Which line best sums up Luke 7?", "A centurion's servant, a widow's son and a woman who weeps", "The dishonest manager, and the rich man and Lazarus", "Ten men with leprosy are healed, and one gives thanks", "Angel Gabriel brings news of two births", "1-50"],
   ],
   8: [
     "y-luk8",
     ["In the parable of the sower, what is the seed?", "The word of God", "Money", "Good works", "Rain", "11"],
     ["What happened to the seed that fell among thorns?", "The thorns choked it", "Birds ate it", "It grew a hundredfold", "It was washed away", "7"],
-    ["Why does no one put a lamp under a bed?", "So those who come in may see the light", "The bed would burn", "Oil is costly", "Lamps are heavy", "16"],
+    ["Why does no one put a lamp under a bed?", "So those who come in may see the light", "So the bed will not catch on fire", "So the oil will not spill on the floor", "Lamps are heavy", "16"],
     ["What was Jesus doing in the boat when the storm came?", "Sleeping", "Teaching", "Rowing", "Fishing", "23"],
     ["Where did the demons go when they left the man?", "Into a herd of pigs", "Into the desert", "Into a tree", "Into the city", "33"],
     ["What did Jesus tell the woman who touched His cloak?", "Your faith has made you well", "You must pay the doctors", "Do not come near", "Go and wash in the river", "48"],
     ["What was the name of the synagogue official whose daughter was dying?", "Jairus", "Simon", "Zacchaeus", "Cleopas", "41-42"],
+    ["Which line best sums up Luke 8?", "The sower, a storm and a sick woman healed", "Jesus is crucified between two criminals", "A great catch of fish, and Levi is called", "The lost sheep, the lost coin and the lost son", "1-56"],
   ],
   9: [
     ["What did Jesus tell the twelve to take on their journey?", "Nothing", "Two coats", "Bread for a week", "A bag of silver", "3"],
@@ -80,6 +88,7 @@ export default {
     ["Which two men talked with Jesus on the mountain?", "Moses and Elijah", "Abraham and Isaac", "David and Solomon", "Isaiah and Jeremiah", "30"],
     ["Whom did Jesus stand beside Him to show who is great?", "A child", "A king", "A soldier", "A priest", "47-48"],
     ["What did Jesus say the foxes have, that He did not?", "A place of their own", "Many friends", "Plenty of food", "Warm coats", "58"],
+    ["Which line best sums up Luke 9?", "The twelve are sent out, and Jesus shines on a mountain", "The dishonest manager, and the rich man and Lazarus", "Ten men with leprosy are healed, and one gives thanks", "Jesus is tempted and then rejected in Nazareth", "1-62"],
   ],
   10: [
     "gos20", "x-luk10b",
@@ -89,6 +98,7 @@ export default {
     ["Who passed by the hurt man on the other side of the road?", "A priest and a Levite", "Two soldiers", "A merchant and his son", "Two fishermen", "31-32"],
     ["Where did the Samaritan take the hurt man?", "To an inn", "To the temple", "To his own home", "To Jerusalem", "34"],
     ["What question did the lawyer ask that led to this story?", "Who is my neighbor?", "What is truth?", "Where do You live?", "When will the end come?", "29"],
+    ["Which line best sums up Luke 10?", "The good Samaritan, and Mary and Martha", "The last supper, and Peter denies Jesus", "A great catch of fish, and Levi is called", "Jesus is crucified between two criminals", "1-42"],
   ],
   11: [
     "y-luk11",
@@ -99,6 +109,7 @@ export default {
     ["Jesus said people of which city repented when they heard Jonah?", "Nineveh", "Babylon", "Tyre", "Damascus", "32"],
     ["What did Jesus call the lamp of the body?", "The eye", "The heart", "The hand", "The mind", "34"],
     ["What did Jesus say the Pharisees cleaned?", "The outside of the cup", "The inside of the house", "The temple gate", "Their sandals", "39"],
+    ["Which line best sums up Luke 11?", "Jesus teaches His disciples to pray", "Zacchaeus climbs a tree to see Jesus", "The sower, a storm and a sick woman healed", "Jesus is tempted and then rejected in Nazareth", "1-54"],
   ],
   12: [
     "y-luk12",
@@ -108,6 +119,7 @@ export default {
     ["Which flowers did Jesus say were dressed better than Solomon?", "Lilies", "Roses", "Poppies", "Almond blossoms", "27"],
     ["Which birds did Jesus say God feeds, though they do not plant?", "Ravens", "Doves", "Eagles", "Storks", "24"],
     ["Where will your heart be?", "Where your treasure is", "Where your friends are", "Where your home is", "Where your work is", "34"],
+    ["Which line best sums up Luke 12?", "The rich fool, and do not be anxious", "The sower, a storm and a sick woman healed", "A great catch of fish, and Levi is called", "Jesus is crucified between two criminals", "1-59"],
   ],
   13: [
     ["What did the owner want to do with the fig tree that had no fruit?", "Cut it down", "Move it", "Sell it", "Water it every day", "7"],
@@ -117,6 +129,7 @@ export default {
     ["What did Jesus compare to the kingdom, that a woman hid in flour?", "Leaven", "A coin", "Salt", "Honey", "21"],
     ["Through what kind of door did Jesus say to try to enter?", "The narrow door", "The golden door", "The wide door", "The city gate", "24"],
     ["To what did Jesus compare His wish to gather Jerusalem's children?", "A hen gathering her chicks", "A shepherd with one sheep", "A farmer with his grain", "An eagle on a cliff", "34"],
+    ["Which line best sums up Luke 13?", "A bent woman is healed, and the narrow door", "The good Samaritan, and Mary and Martha", "A widow who keeps asking, and two men who pray", "John the Baptist preaches, and Jesus is baptized", "1-35"],
   ],
   14: [
     "stem14",
@@ -126,14 +139,16 @@ export default {
     ["What did the guests in the parable of the big dinner do?", "They made excuses", "They came early", "They brought gifts", "They asked for more food", "18-20"],
     ["Whom did the host bring in instead?", "The poor, crippled, blind and lame", "His brothers", "The rulers of the city", "The soldiers", "21"],
     ["What did Jesus say is good, but not if it loses its taste?", "Salt", "Bread", "Honey", "Wine", "34"],
+    ["Which line best sums up Luke 14?", "Take the lowest seat, and invite the poor", "Jesus tells of signs and of Jerusalem's fall", "Leaders question Jesus about His authority", "A centurion's servant, a widow's son and a woman who weeps", "1-35"],
   ],
   15: [
     "gos21", "y-luk15b", "y-luk15c",
     ["Why did the Pharisees grumble about Jesus?", "He welcomed sinners and ate with them", "He would not pay the tax", "He came from Bethlehem", "He slept in the temple", "2"],
     ["What did the woman do to find her lost coin?", "She lit a lamp and swept the house", "She asked the priest", "She dug in the garden", "She called the soldiers", "8"],
     ["What happens in heaven when one sinner repents?", "There is joy", "There is silence", "There is thunder", "There is a trial", "7, 10"],
-    ["What did the father put on the lost son?", "The best robe, a ring and sandals", "A servant's apron", "Chains", "A crown", "22"],
+    ["What did the father put on the lost son?", "The best robe, a ring and sandals", "A crown, a sword and a belt", "A servant's apron and an old coat", "Chains", "22"],
     ["How did the older brother feel about the feast?", "He was angry and would not go in", "He was happy", "He planned it", "He was not told about it", "28"],
+    ["Which line best sums up Luke 15?", "The lost sheep, the lost coin and the lost son", "Jesus is born, and shepherds come to see Him", "A widow who keeps asking, and two men who pray", "John the Baptist preaches, and Jesus is baptized", "1-32"],
   ],
   16: [
     ["What was the manager in the parable accused of?", "Wasting his master's goods", "Telling lies about a king", "Sleeping at work", "Hitting a servant", "1"],
@@ -143,6 +158,7 @@ export default {
     ["Who came and licked the poor man's sores?", "Dogs", "Sheep", "Cats", "Goats", "21"],
     ["Whom did the rich man want to warn?", "His five brothers", "His servants", "His wife", "The high priest", "27-28"],
     ["What did Abraham say the brothers already had?", "Moses and the Prophets", "Enough money", "A good teacher", "A map", "29"],
+    ["Which line best sums up Luke 16?", "The dishonest manager, and the rich man and Lazarus", "The twelve are sent out, and Jesus shines on a mountain", "The risen Jesus walks with two on the road to Emmaus", "Leaders question Jesus about His authority", "1-31"],
   ],
   17: [
     "gos23",
@@ -152,6 +168,7 @@ export default {
     ["Where was the leper from who came back to thank Jesus?", "Samaria", "Judea", "Egypt", "Rome", "16"],
     ["Whose wife did Jesus tell people to remember?", "Lot's", "Noah's", "Job's", "Abraham's", "32"],
     ["Jesus said the days of the Son of Man will be like the days of whom?", "Noah", "David", "Moses", "Joshua", "26"],
+    ["Which line best sums up Luke 17?", "Ten men with leprosy are healed, and one gives thanks", "Jesus chooses the twelve and says to love your enemies", "A centurion's servant, a widow's son and a woman who weeps", "The risen Jesus walks with two on the road to Emmaus", "1-37"],
   ],
   18: [
     "y-luk18",
@@ -161,6 +178,7 @@ export default {
     ["What did Jesus say about the children?", "Let them come to Me", "Take them home", "Teach them to be quiet", "Come back when they are older", "16"],
     ["What did Jesus tell the rich ruler to do with what he owned?", "Sell it and give to the poor", "Hide it", "Double it", "Give it to his sons", "22"],
     ["What did the blind man near Jericho ask for?", "To see again", "Bread", "Money", "A guide", "41"],
+    ["Which line best sums up Luke 18?", "A widow who keeps asking, and two men who pray", "A bent woman is healed, and the narrow door", "The lost sheep, the lost coin and the lost son", "Take the lowest seat, and invite the poor", "1-43"],
   ],
   19: [
     "gos22", "x-luk19",
@@ -170,6 +188,7 @@ export default {
     ["What did the crowds spread on the road before Jesus?", "Their cloaks", "Flowers", "Rugs from the temple", "Straw", "36"],
     ["What did Jesus say would cry out if the people were silent?", "The stones", "The trees", "The birds", "The walls", "40"],
     ["What did Jesus do when He saw the city of Jerusalem?", "He wept over it", "He laughed", "He turned back", "He sang", "41"],
+    ["Which line best sums up Luke 19?", "Zacchaeus climbs a tree to see Jesus", "A bent woman is healed, and the narrow door", "The last supper, and Peter denies Jesus", "The good Samaritan, and Mary and Martha", "1-48"],
   ],
   20: [
     ["What did the leaders ask Jesus about?", "His authority", "His age", "His family", "His sandals", "2"],
@@ -178,6 +197,7 @@ export default {
     ["What did Jesus say to give to God?", "The things that are God's", "Half your money", "A coin each day", "Nothing on the Sabbath", "25"],
     ["What did the Sadducees not believe in?", "The resurrection", "Paying taxes", "The law of Moses", "Marriage", "27"],
     ["Which stone became the chief corner stone?", "The one the builders rejected", "The largest one", "One from Solomon's temple", "One from the river", "17"],
+    ["Which line best sums up Luke 20?", "Leaders question Jesus about His authority", "A great catch of fish, and Levi is called", "The good Samaritan, and Mary and Martha", "Jesus is born, and shepherds come to see Him", "1-47"],
   ],
   21: [
     ["What did the poor widow put in the treasury?", "Two small copper coins", "A gold ring", "Ten silver coins", "Nothing", "2"],
@@ -186,6 +206,7 @@ export default {
     ["What did Jesus say would happen to the temple's stones?", "Not one would be left on another", "They would turn to gold", "They would be moved to Rome", "They would last forever", "6"],
     ["Which tree did Jesus point to as a sign that summer is near?", "The fig tree", "The palm tree", "The cedar", "The oak", "29-30"],
     ["What did Jesus say will not pass away?", "His words", "The temple", "The mountains", "The city", "33"],
+    ["Which line best sums up Luke 21?", "Jesus tells of signs and of Jerusalem's fall", "The sower, a storm and a sick woman healed", "Jesus teaches His disciples to pray", "Jesus chooses the twelve and says to love your enemies", "1-38"],
   ],
   22: [
     "y-luk22",
@@ -196,6 +217,7 @@ export default {
     ["What did Jesus pray?", "Not My will, but Yours be done", "Send fire from heaven", "Give us bread", "Let the disciples fight", "42"],
     ["How did Judas mark which man was Jesus?", "With a kiss", "By pointing", "By calling His name", "With a lamp", "47-48"],
     ["What did Peter do after the rooster crowed?", "He went out and wept bitterly", "He fell asleep", "He drew his sword", "He ran to Galilee", "60-62"],
+    ["Which line best sums up Luke 22?", "The last supper, and Peter denies Jesus", "The rich fool, and do not be anxious", "The good Samaritan, and Mary and Martha", "Zacchaeus climbs a tree to see Jesus", "1-71"],
   ],
   23: [
     "pp31", "x-luk23",
@@ -205,14 +227,16 @@ export default {
     ["What happened to the light at about the sixth hour?", "Darkness fell over the land", "The sun grew brighter", "The moon turned red", "Lightning struck", "44"],
     ["What was torn in two?", "The veil of the temple", "The city gate", "The robe of Pilate", "A Roman flag", "45"],
     ["Who said, \"Certainly this man was innocent\"?", "The centurion", "Pilate's wife", "Peter", "Barabbas", "47"],
+    ["Which line best sums up Luke 23?", "Jesus is crucified between two criminals", "Take the lowest seat, and invite the poor", "Angel Gabriel brings news of two births", "Ten men with leprosy are healed, and one gives thanks", "1-56"],
   ],
   24: [
     "gos24",
     ["What did the women bring to the tomb?", "Spices", "Flowers", "Bread", "Oil lamps", "1"],
-    ["What did the two men in shining clothes ask the women?", "Why do you seek the living among the dead?", "Who are you?", "Where is Peter?", "Why are you late?", "5"],
+    ["What did the two men in shining clothes ask the women?", "Why do you seek the living among the dead?", "Why have you come so late in the morning?", "Where have Peter and the others gone?", "Who are you?", "5"],
     ["When did the two disciples know that it was Jesus?", "When He broke the bread", "When He first met them", "When they saw His sandals", "When He called their names", "30-31"],
     ["What did they say happened while He talked with them on the road?", "Their hearts burned within them", "They grew tired", "They became afraid", "It began to rain", "32"],
     ["What did Jesus eat to show He was not a spirit?", "Broiled fish", "Bread and honey", "Figs", "Lamb", "41-43"],
     ["What was Jesus doing as He was parted from them?", "Blessing them", "Writing", "Weeping", "Walking on water", "50-51"],
+    ["Which line best sums up Luke 24?", "The risen Jesus walks with two on the road to Emmaus", "A centurion's servant, a widow's son and a woman who weeps", "The dishonest manager, and the rich man and Lazarus", "The twelve are sent out, and Jesus shines on a mountain", "1-53"],
   ],
 };

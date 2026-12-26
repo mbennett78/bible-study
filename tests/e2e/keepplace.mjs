@@ -41,7 +41,6 @@ try {
               apiBibleKey: "k",
               nasbBibleId: "x",
               setup: { done: true },
-              tourSeen: true,
               wordTipSeen: true,
               style,
               lookPicked: true,
@@ -444,7 +443,7 @@ try {
     if (!localStorage.getItem("bible-study:v1"))
       localStorage.setItem(
         "bible-study:v1",
-        JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, tourSeen: true }),
+        JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true } }),
       );
   });
   const page = await ctx.newPage();

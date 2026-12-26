@@ -8,6 +8,7 @@ export default {
     ["What caused the house to fall on Job's children?", "A great wind from the wilderness", "An earthquake", "A flood", "An army with battering rams", "19"],
     ["Who carried off Job's camels?", "The Chaldeans", "The Philistines", "The Egyptians", "The Romans", "17"],
     ["After hearing all the bad news, what did Job do?", "He fell to the ground and worshiped", "He set out to find the raiders", "He blamed his servants", "He refused to speak to God", "20"],
+    ["Which line best sums up Job 1?", "Job loses his family and his wealth in one day", "Eliphaz says trouble comes to those who do wrong", "Zophar says the joy of the wicked is short", "Elihu says our sin or goodness does not change God", "1-22"],
   ],
   2: [
     "job2a", "job2b",
@@ -16,15 +17,17 @@ export default {
     ["Where did Job sit while he was suffering?", "Among the ashes", "Beside a river", "At the temple", "Under a fig tree", "8"],
     ["What limit did God set on Satan in this chapter?", "He had to spare Job's life", "He could not touch Job's skin", "He could act for only one day", "He could not come near Job's house", "6"],
     ["What did Job's friends do when they first saw him from far off?", "They wept and tore their robes", "They laughed", "They turned back home", "They ran to get a doctor", "12"],
-    ["How did Job answer his wife?", "He asked if we should accept good from God and not trouble", "He agreed with her", "He said he would leave Uz", "He told her to bring his friends", "10"],
+    ["How did Job answer his wife?", "Should we accept only good from God?", "Should we leave Uz and start again?", "Should we ask our friends what to do?", "He told her to bring his friends", "10"],
+    ["Which line best sums up Job 2?", "Job gets painful sores, and three friends come", "Elihu says God teaches people through suffering", "Job asks why wicked people live long and do well", "Job says he will never let go of what is right", "1-13"],
   ],
   3: [
     ["What did Job curse in this chapter?", "The day he was born", "His friends", "His wife", "The land of Uz", "1, 3"],
     ["Did Job curse God in this chapter?", "No, he cursed the day of his birth", "Yes, many times", "Yes, but only once", "No, he cursed his friends instead", "1-3"],
     ["What did Job want to cover the day of his birth?", "Darkness", "Snow", "Flowers", "Bright sunlight", "4-5"],
     ["What did Job not want to be heard on the night he was born?", "Any joyful sound", "The sound of rain", "The wind", "A lion's roar", "7"],
-    ["What did Job say he did not have?", "Rest from his trouble", "A home", "A name", "A coat", "26"],
+    ["What did Job say he did not have?", "Rest", "Money", "A name", "A coat", "26"],
     ["What had come upon Job?", "The very thing he feared", "Good news from his friends", "A long, restful sleep", "A new flock of sheep", "25"],
+    ["Which line best sums up Job 3?", "Job wishes he had never been born", "Elihu says God is always just", "The LORD speaks of Behemoth", "Zophar says Job deserves even worse", "1-26"],
   ],
   4: [
     ["Which friend spoke to Job first?", "Eliphaz", "Bildad", "Zophar", "Elihu", "1"],
@@ -34,6 +37,7 @@ export default {
     ["What happened to Eliphaz when a spirit passed by him?", "His hair stood up", "He fell asleep", "He began to sing", "He could no longer see", "15"],
     ["What question did the voice ask in the night?", "Can a person be right before God?", "Where is your brother?", "Who will go for us?", "Why are you sleeping?", "17"],
     ["Which animal does Eliphaz talk about, whose teeth are broken?", "The lion", "The wolf", "The bear", "The camel", "10"],
+    ["Which line best sums up Job 4?", "Eliphaz says trouble comes to those who do wrong", "The LORD asks Job about the earth, sea and stars", "Job tells God his days are short and full of pain", "Bildad says God never treats anyone unfairly", "1-21"],
   ],
   5: [
     ["Eliphaz said people are born for trouble just as what happens?", "Sparks fly upward", "Rivers run to the sea", "Birds fly south", "Rain falls in winter", "7"],
@@ -42,22 +46,25 @@ export default {
     ["Who did Eliphaz say is happy, or blessed?", "The one God corrects", "The one who is never sick", "The one with many flocks", "The one who has no enemies", "17"],
     ["Eliphaz said God wounds, and His hands also do what?", "Heal", "Hide", "Write", "Gather", "18"],
     ["How does Eliphaz say God catches those who think they are wise?", "In their own clever schemes", "With a great net", "By sending an army", "In a dream", "13"],
+    ["Which line best sums up Job 5?", "Eliphaz tells Job to accept God's correction", "Elihu says God speaks in dreams and in pain", "Job humbles himself, and God restores him", "Bildad asks how a person can be right before God", "1-27"],
   ],
   6: [
     ["Job said his grief would weigh more than what?", "The sand of the seas", "A mountain of gold", "A thousand oxen", "The walls of a city", "2-3"],
     ["Whose arrows did Job say were in him?", "The Almighty's", "The Sabeans'", "His brothers'", "A hunter's", "4"],
     ["What did Job say his friends were like?", "A stream that dries up when it is hot", "A strong tower", "A field ready for harvest", "A lamp in the night", "15-17"],
     ["What did Job say a suffering person should be shown by a friend?", "Kindness", "A better road", "His mistakes", "A gift of silver", "14"],
-    ["What did Job ask his friends to do?", "Teach him and show him where he had gone wrong", "Give him money", "Take him to another land", "Fight his enemies", "22-24"],
+    ["What did Job ask his friends to do?", "Show him where he was wrong", "Give him some of their money", "Fight against his enemies", "Take him to another land", "22-24"],
     ["Job asked if food without flavor can be eaten without what?", "Salt", "Honey", "Oil", "Wine", "6"],
+    ["Which line best sums up Job 6?", "Job says his friends are like a dried-up stream", "Elihu describes God's voice in the storm", "Job loses his family and his wealth in one day", "Bildad asks how a person can be right before God", "1-30"],
   ],
   7: [
-    ["What did Job say his days are swifter than?", "A weaver's shuttle", "An eagle", "A chariot", "A river", "6"],
+    ["What did Job say his days are swifter than?", "A weaver's shuttle", "A racing chariot", "A diving eagle", "A river", "6"],
     ["What were Job's nights like?", "He tossed and turned until dawn", "He slept in peace", "He sang psalms", "He walked the city", "4"],
     ["Job compared his life to what?", "A breath", "A mountain", "A long road", "A strong tree", "7"],
     ["What frightened Job when he hoped his bed would comfort him?", "Dreams and visions", "Wild animals", "Robbers", "Thunder", "13-14"],
     ["What did Job ask God about his sin?", "Why He did not pardon it", "Who had told Him about it", "How many others had sinned", "Whether his friends knew of it", "21"],
     ["What did Job ask about people, that God should think of them so much?", "\"What is man?\"", "\"Where is man?\"", "\"Who made the stars?\"", "\"When will the harvest come?\"", "17"],
+    ["Which line best sums up Job 7?", "Job tells God his days are short and full of pain", "The LORD asks Job about wild animals and birds", "Eliphaz says Job's own words prove him guilty", "Bildad describes the lamp of the wicked going out", "1-21"],
   ],
   8: [
     ["Which friend speaks in this chapter?", "Bildad", "Eliphaz", "Zophar", "Elihu", "1"],
@@ -67,6 +74,7 @@ export default {
     ["Bildad said a plant called papyrus cannot grow without what?", "A marsh", "Mountains", "Shade", "Snow", "11"],
     ["What did Bildad say the trust of a godless person is like?", "A spider's web", "A stone wall", "A deep well", "An iron gate", "13-14"],
     ["What did Bildad say God would yet fill Job's mouth with?", "Laughter", "Bread", "Silence", "Questions", "21"],
+    ["Which line best sums up Job 8?", "Bildad says God never treats anyone unfairly", "Eliphaz lists wrongs he thinks Job has done", "Job gets painful sores, and three friends come", "Job asks why God lets the poor be mistreated", "1-22"],
   ],
   9: [
     ["What did Job say about arguing with God?", "No one could answer Him once in a thousand times", "It would be easy", "Only kings may do it", "His friends should do it for him", "3"],
@@ -76,6 +84,7 @@ export default {
     ["What did Job say would happen even if he washed with snow?", "God would plunge him into a pit", "He would become ill", "His friends would thank him", "The snow would turn to rain", "30-31"],
     ["What does Job say his days are swifter than?", "A runner", "A turtle", "A caravan", "A falling leaf", "25"],
     ["Why did Job say he could not simply answer God in court?", "God is not a man as he is", "He did not know the law", "He was too young", "The court was too far away", "32"],
+    ["Which line best sums up Job 9?", "Job says no one can argue with God and win", "Young Elihu is angry and begins to speak", "Eliphaz tells Job to accept God's correction", "The LORD asks Job about wild animals and birds", "1-35"],
   ],
   10: [
     ["How did Job feel about his life in this chapter?", "He was weary of it", "He was proud of it", "He wished it would never change", "He did not think about it", "1"],
@@ -84,6 +93,7 @@ export default {
     ["What did Job say God had knit him together with?", "Bones and sinews", "Wool and linen", "Reeds and rope", "Silver threads", "11"],
     ["Job said God had given him life and what else?", "Lovingkindness", "A great name", "A long journey", "Many brothers", "12"],
     ["Job said that if he lifted his head, God would hunt him like what?", "A lion", "A lost sheep", "A bird", "A fox", "16"],
+    ["Which line best sums up Job 10?", "Job asks God why He made him only to suffer", "Eliphaz lists wrongs he thinks Job has done", "Job humbles himself, and God restores him", "Elihu describes God's voice in the storm", "1-22"],
   ],
   11: [
     ["Which friend speaks in this chapter?", "Zophar", "Bildad", "Eliphaz", "Elihu", "1"],
@@ -93,6 +103,7 @@ export default {
     ["What did Zophar tell Job to do with any sin in his hand?", "Put it far away", "Write it down", "Hide it", "Tell his servants", "14"],
     ["Zophar said that if Job turned to God he would remember his trouble like what?", "Water that has passed by", "A song he loved", "A scar that never heals", "Words carved in rock", "16"],
     ["Zophar said God was treating Job how?", "Better than his sin deserved", "Worse than anyone on earth", "Just like a king", "The same as his friends", "6"],
+    ["Which line best sums up Job 11?", "Zophar says Job deserves even worse", "Job says people now laugh at him", "Job lists wrongs he says he has not done", "Elihu says God is always just", "1-20"],
   ],
   12: [
     ["When Job said wisdom would die with his friends, what was he doing?", "Mocking how sure of themselves they were", "Praising them", "Planning their funeral", "Asking them to write a book", "2-3"],
@@ -101,6 +112,7 @@ export default {
     ["How did Job say his neighbors treated him?", "They laughed at him", "They brought him food", "They asked him to be king", "They built him a house", "4"],
     ["What did Job say happens when God holds back the waters?", "They dry up", "They turn to ice", "They become sweet", "They run uphill", "15"],
     ["What did Job say about something God tears down?", "It cannot be rebuilt", "It grows back in a day", "The king repairs it", "No one notices", "14"],
+    ["Which line best sums up Job 12?", "Job says he knows as much as his friends do", "Zophar says the joy of the wicked is short", "Bildad says God never treats anyone unfairly", "Elihu describes God's voice in the storm", "1-25"],
   ],
   13: [
     ["Who did Job want to speak to?", "God Himself", "The king", "His children", "Only Zophar", "3"],
@@ -109,6 +121,7 @@ export default {
     ["What did Job say his friends' sayings were like?", "Proverbs of ashes", "Apples of gold", "Drops of honey", "Arrows of fire", "12"],
     ["What did Job ask God to show him?", "His sins", "The future", "His enemies' plans", "A map of the stars", "23"],
     ["Job felt God was chasing something as weak as what?", "A leaf blown by the wind", "A newborn lamb", "A candle", "A baby bird", "25"],
+    ["Which line best sums up Job 13?", "Job wants to argue his case before God", "Eliphaz tells Job to accept God's correction", "Job loses his family and his wealth in one day", "Job humbles himself, and God restores him", "1-28"],
   ],
   14: [
     ["What did Job say a person's life is like?", "A flower that withers", "A river that never ends", "A tall cedar", "A rock in the sea", "1-2"],
@@ -117,6 +130,7 @@ export default {
     ["Which question did Job ask in this chapter?", "\"If a man dies, will he live again?\"", "\"Who is my neighbor?\"", "\"Am I my brother's keeper?\"", "\"How long will you sleep?\"", "14"],
     ["What did Job say God numbers?", "His steps", "The hairs of his beard", "The sheep in his fields", "The stones on the road", "16"],
     ["What did Job say wears away stones?", "Water", "Wind", "Fire", "Footsteps", "19"],
+    ["Which line best sums up Job 14?", "Job says life is short, like a flower", "The LORD speaks of Leviathan", "Zophar says Job deserves even worse", "Bildad says God never treats anyone unfairly", "1-22"],
   ],
   15: [
     ["Who speaks to Job for the second time in this chapter?", "Eliphaz", "Bildad", "Zophar", "Elihu", "1"],
@@ -125,14 +139,16 @@ export default {
     ["Whom did Eliphaz say was on the friends' side?", "Gray-haired and aged men", "A great army", "The young people", "The kings of the east", "10"],
     ["Eliphaz spoke of a person who drinks sin like what?", "Water", "Wine", "Milk", "Poison", "16"],
     ["What did Eliphaz say the wicked person's life is full of?", "Pain and terror", "Peace and rest", "Music and feasting", "Long journeys", "20-21, 24"],
+    ["Which line best sums up Job 15?", "Eliphaz says Job's own words prove him guilty", "Elihu says God teaches people through suffering", "Job describes God's power over all creation", "Job looks for God but cannot find Him", "1-35"],
   ],
   16: [
     ["What did Job call his friends?", "Sorry comforters", "Honest judges", "Good shepherds", "True brothers", "2"],
-    ["What did Job say he would do if his friends were the ones hurting?", "Strengthen them with his words", "Leave them alone", "Laugh at them", "Send them away", "4-5"],
+    ["What did Job say he would do if his friends were the ones hurting?", "Give them strength with words", "Laugh at them from far away", "Leave them alone in the dust", "Tell them to be quiet", "4-5"],
     ["Where did Job say his witness is?", "In heaven", "In the next town", "At the city gate", "In the desert", "19"],
     ["What did Job sew over his skin?", "Sackcloth", "Fine linen", "Leather", "Wool", "15"],
     ["Why was Job's face red?", "From weeping", "From the sun", "From anger", "From running", "16"],
     ["What did Job say about his prayer?", "It was pure", "It was too short", "He had stopped praying", "His friends had taught it to him", "17"],
+    ["Which line best sums up Job 16?", "Job calls his friends sorry comforters", "Young Elihu is angry and begins to speak", "Eliphaz lists wrongs he thinks Job has done", "Bildad says God never treats anyone unfairly", "1-22"],
   ],
   17: [
     ["What did Job say was ready for him?", "The grave", "A new house", "A feast", "A fast horse", "1"],
@@ -142,6 +158,7 @@ export default {
     ["What did Job say the righteous person will do?", "Hold to his way and grow stronger", "Give up and turn back", "Become a king", "Move far away", "9"],
     ["What did Job say he could not find among his friends?", "A wise man", "A rich man", "A singer", "A farmer", "10"],
     ["What question did Job ask near the end of this chapter?", "\"Where now is my hope?\"", "\"Where is my brother?\"", "\"Who stole my sheep?\"", "\"When will the king come?\"", "15"],
+    ["Which line best sums up Job 17?", "Job says his spirit is broken and the grave is near", "The LORD asks Job about the earth, sea and stars", "Eliphaz says trouble comes to those who do wrong", "Elihu says God speaks in dreams and in pain", "1-16"],
   ],
   18: [
     ["Which friend speaks in this chapter?", "Bildad", "Zophar", "Eliphaz", "Elihu", "1"],
@@ -150,16 +167,18 @@ export default {
     ["Bildad named many things that catch the wicked. Which was one of them?", "A net", "A cage of gold", "A flood", "A locked gate", "8-10"],
     ["What did Bildad say frightens the wicked person on every side?", "Terrors", "Lions", "Soldiers", "Storms at sea", "11"],
     ["What did Bildad say happens to the memory of the wicked?", "It perishes from the earth", "It is written in gold", "It is sung about", "It lives in his children", "17"],
+    ["Which line best sums up Job 18?", "Bildad describes the lamp of the wicked going out", "Job asks God why He made him only to suffer", "Job says he knows as much as his friends do", "Elihu says our sin or goodness does not change God", "1-21"],
   ],
   19: [
     "x-job19",
     ["How did Job say his friends' words made him feel?", "Crushed", "Hopeful", "Sleepy", "Proud", "2"],
     ["What did Job say had happened with his friends and family?", "They had turned away from him", "They had all come to help", "They had moved in with him", "They had made him their leader", "13-14, 19"],
     ["What did Job ask his friends to have on him?", "Pity", "A robe", "A crown", "Their hands", "21"],
-    ["Where did Job wish his words could be written forever?", "In rock, with an iron stylus and lead", "On a clay pot", "In the sand", "On a wooden door", "23-24"],
+    ["Where did Job wish his words could be written forever?", "In rock, with an iron tool", "In sand, with a wooden stick", "On a door, with black ink", "On a clay pot", "23-24"],
     ["Job said he had escaped only by the skin of his what?", "Teeth", "Hands", "Knees", "Head", "20"],
     ["Where did Job say his Redeemer will stand at the last?", "On the earth", "On the sea", "At the gate of Uz", "On a cloud", "25"],
     ["What did Job say happened when he called his servant?", "The servant did not answer", "The servant ran to him", "The servant brought water", "The servant wept", "16"],
+    ["Which line best sums up Job 19?", "Job says, I know that my Redeemer lives", "Elihu describes God's voice in the storm", "Bildad asks how a person can be right before God", "Job loses his family and his wealth in one day", "1-29"],
   ],
   20: [
     ["Which friend speaks in this chapter?", "Zophar", "Bildad", "Eliphaz", "Elihu", "1"],
@@ -168,6 +187,7 @@ export default {
     ["What did Zophar say evil tastes like in the wicked person's mouth at first?", "Sweet", "Salty", "Bitter", "Like nothing", "12"],
     ["What does that sweet food turn into inside him?", "The venom of cobras", "Good strength", "Cold water", "Fine flour", "14"],
     ["How had the wicked person in Zophar's speech treated the poor?", "He oppressed and abandoned them", "He fed them", "He gave them houses", "He taught them", "19"],
+    ["Which line best sums up Job 20?", "Zophar says the joy of the wicked is short", "Job wants to argue his case before God", "Job calls his friends sorry comforters", "Job asks God why He made him only to suffer", "1-29"],
   ],
   21: [
     ["What did Job ask his friends to do first?", "Listen carefully", "Leave at once", "Bring him food", "Sing to him", "2"],
@@ -176,6 +196,7 @@ export default {
     ["What do the wicked say to God in this chapter?", "\"Depart from us!\"", "\"Forgive us!\"", "\"Teach us!\"", "\"Remember us!\"", "14"],
     ["Job said one person dies strong and at ease, and another dies bitter. What happens to both?", "They lie down in the dust alike", "They are both made kings", "They are both forgotten by God", "They both live again in Uz", "23-26"],
     ["How did Job describe the comfort his friends gave?", "Empty", "Sweet", "Just what he needed", "Too quiet", "34"],
+    ["Which line best sums up Job 21?", "Job asks why wicked people live long and do well", "Elihu says our sin or goodness does not change God", "Job gets painful sores, and three friends come", "Eliphaz says Job's own words prove him guilty", "1-34"],
   ],
   22: [
     ["Who gives his third speech in this chapter?", "Eliphaz", "Bildad", "Zophar", "Elihu", "1"],
@@ -184,14 +205,16 @@ export default {
     ["Whom did Eliphaz say Job had sent away empty?", "Widows", "Kings", "Soldiers", "Priests", "9"],
     ["What did Eliphaz tell Job to do so that he would be at peace?", "Yield to God", "Move to Teman", "Forget his children", "Fight back", "21"],
     ["Eliphaz said that if Job laid aside his gold, who would be his treasure?", "The Almighty", "His friends", "His children", "The king of Ophir", "24-25"],
+    ["Which line best sums up Job 22?", "Eliphaz lists wrongs he thinks Job has done", "Job describes God's power over all creation", "Job says he will never let go of what is right", "Job says life is short, like a flower", "1-30"],
   ],
   23: [
     ["What did Job long to know?", "Where he could find God", "Where his gold was hidden", "Who the next king would be", "When his friends would leave", "3"],
     ["What did Job want to do before God?", "Present his case", "Sing a song", "Hide his face", "Ask for riches", "4"],
-    ["Which ways did Job look for God?", "Forward, backward, left and right", "Only up", "Only in the city", "Under the sea", "8-9"],
+    ["Which ways did Job look for God?", "In every direction", "Only up in the sky", "Only in the city", "Under the sea", "8-9"],
     ["Job said that when God has tried him, he will come forth as what?", "Gold", "A lion", "Silver", "A new man", "10"],
     ["What did Job say he treasured more than his food?", "The words of God's mouth", "His flocks", "His friends' advice", "His good name", "12"],
     ["Even though Job could not see God, what was he sure of?", "God knows the way he takes", "God had moved far away", "God had forgotten him", "God was speaking to Bildad", "10"],
+    ["Which line best sums up Job 23?", "Job looks for God but cannot find Him", "Young Elihu is angry and begins to speak", "Bildad describes the lamp of the wicked going out", "Eliphaz says trouble comes to those who do wrong", "1-17"],
   ],
   24: [
     ["What did Job say some wicked people move to steal land?", "Boundary markers", "Rivers", "City gates", "Trees", "2"],
@@ -201,6 +224,7 @@ export default {
     ["What did Job say about the poor who work with olives and grapes?", "They still go thirsty", "They grow rich", "They drink all day", "They own the vineyards", "11"],
     ["What did Job say about evil people and the light?", "They rebel against it", "They love it", "They sell it", "They follow it", "13"],
     ["How does Job end his speech in this chapter?", "He dares anyone to prove him wrong", "He asks to go home", "He thanks his friends", "He falls asleep", "25"],
+    ["Which line best sums up Job 24?", "Job asks why God lets the poor be mistreated", "Eliphaz tells Job to accept God's correction", "Elihu says God speaks in dreams and in pain", "Job gets painful sores, and three friends come", "1-25"],
   ],
   25: [
     ["Who speaks in this very short chapter?", "Bildad", "Zophar", "Job", "Elihu", "1"],
@@ -209,6 +233,7 @@ export default {
     ["What did Bildad ask about people?", "How can anyone be just before God?", "Where do they come from?", "Why do they build cities?", "Who will feed them?", "4"],
     ["Bildad said even which lights are not bright or pure to God?", "The moon and stars", "Lamps and candles", "Lightning and fire", "The sun and rainbows", "5"],
     ["What small creature did Bildad compare people to?", "A worm", "An ant", "A bee", "A sparrow", "6"],
+    ["Which line best sums up Job 25?", "Bildad asks how a person can be right before God", "Job says his friends are like a dried-up stream", "Job says his spirit is broken and the grave is near", "Job tells God his days are short and full of pain", "1-6"],
   ],
   26: [
     "sci1",
@@ -218,15 +243,17 @@ export default {
     ["What did Job say trembles at God's rebuke?", "The pillars of heaven", "The walls of Uz", "The trees of the forest", "The kings of the earth", "11"],
     ["Job said all these great works are only what?", "The edges of God's ways", "Stories people tell", "A dream", "Half of what men have built", "14"],
     ["What did Job say cannot be understood?", "God's mighty thunder", "The songs of birds", "The words of Bildad", "The roads of the desert", "14"],
+    ["Which line best sums up Job 26?", "Job describes God's power over all creation", "Zophar says the joy of the wicked is short", "Elihu says God speaks in dreams and in pain", "The LORD asks Job about wild animals and birds", "1-14"],
   ],
   27: [
     ["What did Job promise his lips would not speak?", "What is unjust or false", "The name of God", "Words of sadness", "Another word to his friends", "4"],
     ["What did Job say he would hold fast to until he died?", "His integrity", "His land", "His anger", "His gold", "5-6"],
-    ["What did Job refuse to do?", "Say that his friends were right", "Pray", "Eat bread", "Speak about God", "5"],
+    ["What did Job refuse to do?", "Say his friends were right", "Speak a word about God", "Eat bread with his friends", "Pray", "5"],
     ["What did Job offer to teach his friends about?", "The hand of God", "Farming", "The stars", "Building with stone", "11"],
     ["Job said the wicked may pile up silver like dust. Who will divide it?", "The innocent", "His sons", "The king", "Robbers", "16-17"],
     ["Job said the house of the wicked is as weak as what?", "A hut made by a watchman", "A boat in a storm", "A nest of straw", "A tent with no poles", "18"],
     ["What carries the wicked person away in Job's words?", "The east wind", "A river", "An eagle", "A chariot", "21"],
+    ["Which line best sums up Job 27?", "Job says he will never let go of what is right", "The LORD asks Job about the earth, sea and stars", "Elihu says our sin or goodness does not change God", "Eliphaz says Job's own words prove him guilty", "1-23"],
   ],
   28: [
     ["What work does Job describe at the start of this chapter?", "Mining for silver, gold and iron", "Fishing", "Building a temple", "Planting vineyards", "1-2"],
@@ -236,6 +263,7 @@ export default {
     ["How does this chapter say what wisdom is?", "The fear of the Lord", "Living a long time", "Knowing many languages", "Being rich and careful", "28"],
     ["What does this chapter say understanding is?", "Turning away from evil", "Speaking well", "Counting the stars", "Owning much land", "28"],
     ["What do the sea and the deep say about wisdom?", "\"It is not in me\"", "\"It is mine\"", "\"Come and dig\"", "\"Ask the mountains\"", "14"],
+    ["Which line best sums up Job 28?", "Job asks where wisdom can be found", "The LORD speaks of Behemoth", "Zophar says Job deserves even worse", "Elihu says God is always just", "1-28"],
   ],
   29: [
     ["What does Job remember in this chapter?", "The good days when God watched over him", "His childhood in Egypt", "A war he had won", "A dream from the night before", "2"],
@@ -245,6 +273,7 @@ export default {
     ["Whom did Job rescue when they cried for help?", "The poor and the orphan", "The princes", "The merchants", "The sailors", "12"],
     ["What did Job say he wore like clothing?", "Righteousness", "Gold", "Armor", "Sorrow", "14"],
     ["People waited for Job's words the way they waited for what?", "The rain", "The harvest feast", "The sunrise", "A king's messenger", "23"],
+    ["Which line best sums up Job 29?", "Job remembers the good days of the past", "The LORD speaks of Leviathan", "Eliphaz says trouble comes to those who do wrong", "Elihu says God is always just", "1-25"],
   ],
   30: [
     ["Who was making fun of Job now?", "Men younger than he was", "The kings of the east", "His own daughters", "Old friends of his father", "1"],
@@ -254,6 +283,7 @@ export default {
     ["Job said he had become a brother to which animals?", "Jackals", "Lambs", "Horses", "Doves", "29"],
     ["What did Job say his harp had turned to?", "Mourning", "Dust", "Gold", "Joy", "31"],
     ["What did Job say happened when he hoped for good?", "Evil came", "Good came twice", "Nothing changed", "His friends smiled", "26"],
+    ["Which line best sums up Job 30?", "Job says people now laugh at him", "The LORD speaks of Leviathan", "Job humbles himself, and God restores him", "Zophar says the joy of the wicked is short", "1-31"],
   ],
   31: [
     ["With what did Job say he had made a covenant?", "His eyes", "His hands", "His feet", "His ears", "1"],
@@ -263,24 +293,27 @@ export default {
     ["What had Job done for travelers?", "Opened his doors to them", "Charged them money", "Sent them to the inn", "Given them each a camel", "32"],
     ["How did Job say he felt when his enemy had trouble?", "He did not rejoice over it", "He threw a feast", "He sang about it", "He told everyone", "29"],
     ["What are the last words of this chapter?", "The words of Job are ended", "Blessed be the name of the LORD", "So Job died", "Then the LORD answered", "40"],
+    ["Which line best sums up Job 31?", "Job lists wrongs he says he has not done", "Elihu describes God's voice in the storm", "The LORD speaks of Behemoth", "Bildad says God never treats anyone unfairly", "1-40"],
   ],
   32: [
     ["Who starts to speak in this chapter?", "Elihu", "Zophar", "Eliphaz", "Job's wife", "2, 6"],
     ["Why had Elihu waited to speak?", "The others were older than he was", "He had just arrived", "He was asleep", "Job asked him to wait", "4, 6"],
     ["Why had the three friends stopped answering Job?", "He was righteous in his own eyes", "They ran out of time", "They went home", "Job had been healed", "1"],
     ["How did Elihu feel?", "Angry", "Joyful", "Afraid of the dark", "Bored", "2-3"],
-    ["Elihu was angry at the three friends because they had done what?", "Found no answer, yet condemned Job", "Eaten Job's food", "Left Job alone", "Spoken too softly", "3"],
+    ["Elihu was angry at the three friends because they had done what?", "Judged Job with no answer", "Eaten all of Job's food", "Left Job alone at night", "Spoken too softly", "3"],
     ["Elihu said that what gives people understanding?", "The breath of the Almighty", "Growing old", "Reading many books", "Traveling far", "8"],
     ["Elihu said he was so full of words he was like what?", "New wineskins about to burst", "A river in flood", "A pot boiling over", "A loaded camel", "18-19"],
+    ["Which line best sums up Job 32?", "Young Elihu is angry and begins to speak", "Job wants to argue his case before God", "Job remembers the good days of the past", "Job asks why wicked people live long and do well", "1-22"],
   ],
   33: [
     ["Who speaks in this chapter?", "Elihu", "Bildad", "Job", "Zophar", "1; see 32:6"],
-    ["What did Elihu say made him and gave him life?", "The Spirit of God and the breath of the Almighty", "The sea and the wind", "His father's house", "The stars of heaven", "4"],
+    ["What did Elihu say made him and gave him life?", "The Spirit and breath of God", "The sea and the strong wind", "The sun and stars of heaven", "His father's house", "4"],
     ["Elihu said he was made from the same thing as Job. What was it?", "Clay", "Fire", "Water", "Gold", "6"],
     ["What did Elihu say about God compared with people?", "God is greater than man", "God is far too busy", "God is hard of hearing", "God is much like man", "12"],
     ["In what way did Elihu say God may speak to people?", "In a dream at night", "Only through kings", "By writing on walls", "Through the sound of bells", "14-15"],
     ["Why does God warn people this way, according to Elihu?", "To turn them from wrong and pride", "To make them rich", "To frighten their enemies", "To help them sleep", "16-17"],
     ["What did Elihu want Job to do while he spoke?", "Keep silent and listen", "Write down his words", "Stand on one side", "Call the others back", "31, 33"],
+    ["Which line best sums up Job 33?", "Elihu says God speaks in dreams and in pain", "Job says no one can argue with God and win", "Job wishes he had never been born", "Job says his friends are like a dried-up stream", "1-33"],
   ],
   34: [
     ["Elihu said the ear tests words the way the mouth does what?", "Tastes food", "Sings songs", "Drinks water", "Breathes air", "3"],
@@ -290,6 +323,7 @@ export default {
     ["How does God treat rich and poor, according to Elihu?", "He does not favor the rich over the poor", "He favors the rich", "He listens only to princes", "He sends the poor away", "19"],
     ["What did Elihu say God's eyes are on?", "The ways of a person", "The stars only", "The palaces of kings", "The ships at sea", "21"],
     ["Elihu said that Job spoke without what?", "Knowledge", "Courage", "Tears", "Friends", "35"],
+    ["Which line best sums up Job 34?", "Elihu says God is always just", "Job wishes he had never been born", "Job calls his friends sorry comforters", "Job looks for God but cannot find Him", "1-37"],
   ],
   35: [
     ["Where did Elihu tell Job to look?", "At the heavens and clouds", "At his own hands", "At the ground", "At the city wall", "5"],
@@ -298,6 +332,7 @@ export default {
     ["What does God our Maker give in the night?", "Songs", "Gold", "Bread", "Rain", "10"],
     ["Elihu said God makes us wiser than what?", "The birds", "The angels", "The kings", "Our parents", "11"],
     ["Elihu said God does not listen to what kind of cry?", "An empty one", "A quiet one", "A child's", "A long one", "13"],
+    ["Which line best sums up Job 35?", "Elihu says our sin or goodness does not change God", "Job says his spirit is broken and the grave is near", "Job asks why God lets the poor be mistreated", "Job tells God his days are short and full of pain", "1-16"],
   ],
   36: [
     ["On whose behalf did Elihu say he still had more to say?", "God's", "Bildad's", "The king's", "Job's children's", "2"],
@@ -307,6 +342,7 @@ export default {
     ["What did Elihu ask about God?", "Who is a teacher like Him?", "Who is His father?", "Where is His house?", "When does He rest?", "22"],
     ["What did Elihu say God draws up to make rain?", "Drops of water", "Sand from the desert", "Smoke", "Dust from the road", "27-28"],
     ["What did Elihu say cannot be found out?", "The number of God's years", "The name of Job's city", "The way to Egypt", "The price of silver", "26"],
+    ["Which line best sums up Job 36?", "Elihu says God teaches people through suffering", "Job lists wrongs he says he has not done", "Job says his spirit is broken and the grave is near", "Job says he knows as much as his friends do", "1-33"],
   ],
   37: [
     ["What did Elihu say made his heart tremble?", "The thunder, like God's voice", "A roaring lion", "The sound of an army", "Job's anger", "1-2, 4"],
@@ -315,6 +351,7 @@ export default {
     ["Elihu said ice is made by what?", "The breath of God", "The light of the moon", "The north star", "The deep sea", "10"],
     ["What did Elihu tell Job to stop and consider?", "The wonders of God", "The words of Bildad", "The size of his house", "The road to Uz", "14"],
     ["What did Elihu say the sky is as strong as?", "A mirror of cast metal", "A wooden door", "A stone wall", "A thick rope", "18"],
+    ["Which line best sums up Job 37?", "Elihu describes God's voice in the storm", "Job asks where wisdom can be found", "Job says life is short, like a flower", "Bildad says God never treats anyone unfairly", "1-24"],
   ],
   38: [
     "job38a", "y-job38", "ar35", "stem11", "sci7",
@@ -322,6 +359,7 @@ export default {
     ["What did God tell the proud waves?", "Come this far, but no farther", "Cover the whole land", "Be as still as glass", "Return to the sky", "11"],
     ["Which bird's hungry young does God feed in this chapter?", "The raven's", "The dove's", "The eagle's", "The sparrow's", "41"],
     ["What did God say He would do, and Job must answer?", "Ask Job questions", "Tell Job a story", "Send Job a letter", "Count Job's sheep", "3"],
+    ["Which line best sums up Job 38?", "The LORD asks Job about the earth, sea and stars", "Elihu says God speaks in dreams and in pain", "Job describes God's power over all creation", "Eliphaz says trouble comes to those who do wrong", "1-41"],
   ],
   39: [
     ["Which animals does God ask about first, giving birth on the rocks?", "Mountain goats", "Lions", "Camels", "Horses", "1"],
@@ -331,6 +369,7 @@ export default {
     ["Which animal is not afraid of battle and charges ahead at the trumpet?", "The horse", "The wild ox", "The donkey", "The ostrich", "19-25"],
     ["Where does the eagle make its nest?", "High on a rocky cliff", "In the tall grass", "In a vineyard", "Beside the sea", "27-28"],
     ["Which bird did God say spreads its wings toward the south?", "The hawk", "The raven", "The dove", "The ostrich", "26"],
+    ["Which line best sums up Job 39?", "The LORD asks Job about wild animals and birds", "Job says no one can argue with God and win", "Job remembers the good days of the past", "Elihu says God teaches people through suffering", "1-30"],
   ],
   40: [
     ["What did Job do when God first asked him to answer?", "He put his hand over his mouth", "He argued loudly", "He ran away", "He asked for water", "3-4"],
@@ -340,15 +379,17 @@ export default {
     ["Behemoth's tail is compared to what?", "A cedar", "A rope", "A river", "A sword", "17"],
     ["What does Behemoth do when the river rages?", "He stays calm", "He runs to the hills", "He swims to sea", "He roars", "23"],
     ["From where did the LORD speak to Job?", "Out of the storm", "Out of a cave", "Out of the temple", "Out of a tent", "6"],
+    ["Which line best sums up Job 40?", "The LORD speaks of Behemoth", "Job wishes he had never been born", "Elihu says God is always just", "Job calls his friends sorry comforters", "1-24"],
   ],
   41: [
     ["What powerful creature does God describe in this chapter?", "Leviathan", "Behemoth", "The wild ox", "The lion", "1"],
     ["What did God ask if Job could catch Leviathan with?", "A fishhook", "A chariot", "A basket", "A bow", "1"],
     ["What covers Leviathan's back?", "Rows of tight scales", "Thick wool", "Feathers", "Smooth stones", "15-17"],
-    ["What does God say comes out of Leviathan's mouth?", "Burning torches and sparks of fire", "Sweet songs", "Cold water", "Snow", "19"],
+    ["What does God say comes out of Leviathan's mouth?", "Torches and sparks of fire", "Cold water and white snow", "Sweet songs and soft words", "Honey and sweet oil", "19"],
     ["Leviathan's heart is as hard as what?", "A millstone", "Ice", "A cedar", "Clay", "24"],
     ["To Leviathan, iron is like what?", "Straw", "Gold", "Bread", "Stone", "27"],
     ["What did God say belongs to Him?", "Everything under heaven", "Only the sea", "The land of Uz", "The strongest animals", "11"],
+    ["Which line best sums up Job 41?", "The LORD speaks of Leviathan", "Job says people now laugh at him", "Job asks where wisdom can be found", "Job says, I know that my Redeemer lives", "1-34"],
   ],
   42: [
     "job42a",
@@ -360,5 +401,6 @@ export default {
     ["What were the names of Job's three new daughters?", "Jemimah, Keziah and Keren-happuch", "Leah, Rachel and Dinah", "Mary, Martha and Joanna", "Ruth, Naomi and Orpah", "14"],
     ["What did Job give his daughters along with their brothers?", "An inheritance", "New names", "Swords", "A ship", "15"],
     ["How long did Job live after this?", "140 years", "40 years", "7 years", "1,000 years", "16"],
+    ["Which line best sums up Job 42?", "Job humbles himself, and God restores him", "Job lists wrongs he says he has not done", "Elihu says God teaches people through suffering", "Job asks why God lets the poor be mistreated", "1-17"],
   ],
 };

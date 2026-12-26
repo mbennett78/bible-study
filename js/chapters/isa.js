@@ -53,6 +53,7 @@ const sources = {
   cam_isa_61: { text: "Cambridge Bible for Schools and Colleges on Isaiah 61, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/isaiah/61.htm" },
   cam_isa_62: { text: "Cambridge Bible for Schools and Colleges on Isaiah 62, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/isaiah/62.htm" },
   cam_isa_65: { text: "Cambridge Bible for Schools and Colleges on Isaiah 65, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/isaiah/65.htm" },
+  web_isaseal: { text: "Smithsonian Magazine, \"Is This the Seal of the Prophet Isaiah?\" (2018)", url: "https://www.smithsonianmag.com/smart-news/seal-prophet-isaiah-180968255/" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, {
@@ -503,7 +504,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
       ["38:5", "I have heard your prayer, I have seen your tears", "God answers quickly. 2 Kings 20:4 says the word came before Isaiah had even left the palace courtyard."],
       ["38:17", "You have cast all my sins behind Your back", "Out of sight: God puts our sins where He will not look at them again (Micah 7:19)."],
     ],
-    bg: [["The stairway of Ahaz", "The sign in 38:8 is the shadow on the stairway of Ahaz going back ten steps. Steps or dials that marked time by the sun's shadow were known in the ancient world. Whatever its form, the sign was a miracle given in answer to prayer.", "good", ["oswalt"]]],
+    bg: [["The stairway of Ahaz", "The sign in 38:8 is the shadow on the stairway of Ahaz going back ten steps. Steps or dials that marked time by the sun's shadow were known in the ancient world. Whatever its form, the sign was a miracle given in answer to prayer.", "good", ["oswalt"]],
+      ["A recent find: a seal that says Isaiah", "A broken clay seal with the name Isaiah was found in Jerusalem about 10 feet from a seal of King Hezekiah, and announced in 2018. A few letters after the name might be the start of the word \"prophet,\" but the clay is broken there. Some scholars think it could be this Isaiah. Others say we can't know.", "debated", ["web_isaseal"]],
+    ],
     refs: [["2KI.20", "2 Kings 20:1-11", "The same story"], ["JAS.5", "James 5:15-16", "The prayer of faith"]],
   },
   39: {

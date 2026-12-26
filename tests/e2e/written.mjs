@@ -11,7 +11,6 @@ const seed = {
   apiBibleKey: "k",
   nasbBibleId: "x",
   setup: { done: true },
-  tourSeen: true,
   merryChristmas: true,
   name: "Mary",
   last: { book: "JHN", chapter: 3 },

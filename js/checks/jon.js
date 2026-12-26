@@ -8,15 +8,17 @@ export default {
     ["What did Jonah tell the sailors to do with him?", "Throw him into the sea", "Tie him up", "Take him to Nineveh", "Hide him", "12"],
     ["What happened when Jonah went into the water?", "The sea stopped raging", "The ship sank", "The storm grew worse", "It began to snow", "15"],
     ["What did the LORD prepare for Jonah?", "A great fish", "A small boat", "An island", "A long rope", "17"],
+    ["Which line best sums up Jonah 1?", "Jonah runs away and is swallowed by a great fish", "The LORD will be king over all the earth", "Old people and children will fill Jerusalem's streets", "Two staffs, and thirty pieces of silver", "1-17"],
   ],
   2: [
     ["Where was Jonah when he prayed?", "Inside the fish", "On the ship", "In Nineveh", "On a mountain", "1"],
     ["What did the LORD do when Jonah called in distress?", "Answered him", "Stayed silent", "Sent a ship", "Went away", "2"],
     ["What was wrapped around Jonah's head?", "Weeds", "A rope", "A net", "A scarf", "5"],
     ["Whom did Jonah remember when he was fainting away?", "The LORD", "His mother", "The captain", "The king", "7"],
-    ["What did Jonah promise to do?", "Keep his vow and give thanks", "Build a ship", "Stay in the sea", "Go to Tarshish", "9"],
+    ["What did Jonah promise to do?", "Keep his vow and give thanks", "Build a ship and sail home", "Stay in the sea forever", "Go to Tarshish", "9"],
     ["What did Jonah say comes from the LORD?", "Salvation", "The storm", "Sleep", "Gold", "9"],
     ["What did the fish do when the LORD commanded it?", "Put Jonah out onto dry land", "Swam to Tarshish", "Went to the bottom", "Swallowed the ship", "10"],
+    ["Which line best sums up Jonah 2?", "Jonah prays from inside the fish", "Jerusalem will need no walls", "Is fasting for God, or for yourselves?", "Nineveh listens and turns from evil", "1-10"],
   ],
   3: [
     "y-jon3",
@@ -26,6 +28,7 @@ export default {
     ["What did the king of Nineveh do?", "Took off his robe and sat in ashes", "Put Jonah in prison", "Laughed", "Left the city", "6"],
     ["Who else was to fast besides the people?", "The animals", "The sailors", "The birds of the sky", "No one", "7"],
     ["What did God do when He saw that they turned from evil?", "He did not bring the disaster", "He sent the fish", "He sent Jonah home", "He burned the city", "10"],
+    ["Which line best sums up Jonah 3?", "Nineveh listens and turns from evil", "A gold lampstand and two olive trees", "Four chariots, and a crown for Joshua", "Jerusalem will need no walls", "1-10"],
   ],
   4: [
     ["What did God make grow up to give Jonah shade?", "A plant", "A stone wall", "A tent", "A cloud", "6"],
@@ -33,8 +36,9 @@ export default {
     ["What did Jonah say he already knew about God?", "He is gracious and slow to anger", "He is far away", "He loves only Israel", "He never listens", "2"],
     ["Where did Jonah sit and wait?", "East of the city", "In the king's house", "On the ship", "In the market", "5"],
     ["What did God send to attack the plant?", "A worm", "A goat", "A bird", "A locust", "7"],
-    ["What made Jonah faint?", "The hot sun and east wind", "Hunger", "The cold", "A long run", "8"],
+    ["What made Jonah faint?", "The hot sun and east wind", "The long walk and no food", "The cold night and rain", "Hunger", "8"],
     ["What did God say He should care about?", "Nineveh and its many people", "The plant only", "The ship", "Jonah's shelter", "11"],
     ["How many people in Nineveh did God say did not know their right hand from their left?", "More than 120,000", "About 500", "Forty", "Three thousand", "11"],
+    ["Which line best sums up Jonah 4?", "Jonah is angry about mercy and a plant", "Joshua the high priest gets clean clothes", "God will gather His people like a flock", "A man among myrtle trees, and four horns", "1-11"],
   ],
 };

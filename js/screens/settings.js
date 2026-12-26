@@ -1,19 +1,15 @@
-// The Settings page.
+// The Settings page: fills in each choice and saves it the moment it changes.
+// How the page folds into color buttons is in settings-layout.js, the looks are in looks.js, and
+// the family's Bible keys are in bible-keys.js.
 import { setMyName } from "../core/auth.js";
-import { $, esc } from "../core/dom.js";
+import { $ } from "../core/dom.js";
 import { canListen } from "../core/speech.js";
 import { store } from "../core/store.js";
-import { FAMILY, listEnglishBibles, pickNasb, versionLoads, versionName } from "../core/text.js";
 import { applyAppearance } from "./appearance.js";
-import {
-  MAX_EXTRA_BIBLES,
-  checkPlanVersions,
-  setPlanVersionsLoaded,
-  syncVersionSwitch,
-} from "./bible-versions.js";
+import { initBibleKeys } from "./bible-keys.js";
+import { syncVersionSwitch } from "./bible-versions.js";
 import { renderMargin } from "./drawers.js";
 import { setFollowKey } from "./follow-along.js";
-import { applyInvite, readInviteCode } from "./invite.js";
 import {
   askProof,
   canProve,
@@ -28,18 +24,61 @@ import {
 import { renderJournal } from "./journal.js";
 import { renderLookCard } from "./looks.js";
 import { setBarsAway, showView } from "./navigation.js";
-import { saveForFamily } from "./organizer.js";
 import { keepingRecord, renderKnowledge } from "./quick-check.js";
 import { reader, setDrive, setRate } from "./read-aloud.js";
 import { openChapter, syncStudyWords } from "./reader.js";
 
-/* ---------- Settings ---------- */
+// Sets up the whole page, one part at a time.
 export function initSettings() {
-  const apiKey = $("#apiBibleKey"),
-    esvKey = $("#esvKey"),
-    size = $("#textSize"),
-    theme = $("#theme"),
-    sel = $("#nasbSelect");
+  renderLookCard();
+  initSizeAndColor();
+  initName();
+  initPasscode();
+  initReading();
+  initReadAloud();
+  initQuickCheckRecord();
+  initBibleKeys();
+  initBackupFile();
+}
+
+/* ---------- Small helpers ---------- */
+
+// An on/off switch: shows whether it's on, and calls save(true or false) when it's tapped.
+function wireSwitch(id, on, save) {
+  const box = $(id);
+  box.checked = on;
+  box.addEventListener("change", () => save(box.checked));
+}
+
+// A list or slider that changes how the page looks: shows the saved choice, then saves and
+// redraws when it changes.
+function wireLook(id, key, value, { event = "change", read = (v) => v } = {}) {
+  const field = $(id);
+  field.value = value;
+  field.addEventListener(event, () => {
+    store.set(key, read(field.value));
+    applyAppearance();
+  });
+}
+
+/* ---------- Appearance ---------- */
+
+// Text size, light or dark, page width, button size and stronger contrast.
+function initSizeAndColor() {
+  wireLook("#textSize", "textSize", store.get("textSize"), { event: "input", read: Number });
+  wireLook("#theme", "theme", store.get("theme"));
+  wireLook("#pageWidth", "pageWidth", store.get("pageWidth") || "medium");
+  wireLook("#uiScale", "uiScale", String(store.get("uiScale") || 100), { read: Number });
+  wireSwitch("#contrastHigh", Boolean(store.get("contrast")), (on) => {
+    store.set("contrast", on);
+    applyAppearance();
+  });
+}
+
+/* ---------- Account: name and journal passcode ---------- */
+
+// The person's name, saved here and with their account.
+function initName() {
   $("#userName").value = store.get("name");
   const saveName = () => {
     const v = $("#userName").value.trim();
@@ -49,12 +88,15 @@ export function initSettings() {
   };
   $("#userName").addEventListener("change", saveName);
   $("#saveUserName").addEventListener("click", saveName);
-  renderLookCard();
-  $("#modePace").checked = store.get("yearPace");
-  $("#modePace").addEventListener("change", (e) => {
-    store.set("yearPace", e.target.checked);
-    renderMargin();
-  });
+}
+
+// The journal passcode.
+//   1. Show whether there is one.
+//   2. Change: ask them to show it's really them first.
+//   3. Show or hide the digits.
+//   4. Save a new passcode.
+//   5. Remove it, once the journal is unlocked.
+function initPasscode() {
   // The saved passcode shows as dots (with Show to see it), so it's clear one is saved.
   const lockStatus = (saved = false) => {
     const has = Boolean(store.get("journalLock"));
@@ -77,6 +119,7 @@ export function initSettings() {
   };
   lockStatus();
   setPaintLock(lockStatus);
+
   $("#lockChange").addEventListener("click", () =>
     askProof({
       onDone: () => {
@@ -85,6 +128,7 @@ export function initSettings() {
       },
     }),
   );
+
   $("#lockCode").addEventListener("input", () => {
     $("#lockShow").hidden = false;
   });
@@ -94,6 +138,7 @@ export function initSettings() {
     $("#lockShow").textContent = show ? "Hide" : "Show";
     $("#lockShow").setAttribute("aria-pressed", String(show));
   });
+
   $("#lockSet").addEventListener("click", async () => {
     const code = $("#lockCode").value.trim();
     if (!goodCode(code)) {
@@ -107,6 +152,7 @@ export function initSettings() {
     lockStatus(true);
     renderJournal();
   });
+
   $("#lockClear").addEventListener("click", async () => {
     if (journalLocked() && !lockProven) {
       $("#lockStatus").textContent =
@@ -119,99 +165,61 @@ export function initSettings() {
     $("#lockStatus").textContent = "Passcode removed. Your journal is open.";
     renderJournal();
   });
+}
+
+/* ---------- Reading ---------- */
+
+// What happens while someone reads: tapping words, following along, and the reading plan's pace.
+function initReading() {
+  wireSwitch("#modePace", store.get("yearPace"), (on) => {
+    store.set("yearPace", on);
+    renderMargin();
+  });
+  wireSwitch("#wordTap", store.get("wordTap") !== false, (on) => {
+    store.set("wordTap", on);
+    syncStudyWords();
+  });
+  wireSwitch("#studyWords", store.get("studyWords") !== false, (on) => {
+    store.set("studyWords", on);
+    syncStudyWords();
+  });
+  wireSwitch("#followNotes", store.get("followNotes") !== false, (on) => {
+    store.set("followNotes", on);
+    setFollowKey("");
+  });
+  wireSwitch("#focusRead", store.get("focusRead") !== false, (on) => {
+    store.set("focusRead", on);
+    if (!on) setBarsAway(false);
+  });
+  $("#helperStyle").value = store.get("helperStyle") || "";
+  $("#helperStyle").addEventListener("change", () => store.set("helperStyle", $("#helperStyle").value));
+}
+
+// Read aloud: hands-free driving, voice commands, speed, and the recorded human voice.
+function initReadAloud() {
   const modes = store.get("modes");
-  $("#modeDrive").checked = modes.drive;
-  $("#modeVoice").checked = modes.voiceCommands;
+  wireSwitch("#modeDrive", modes.drive, setDrive);
+  wireSwitch("#modeVoice", modes.voiceCommands, (on) => store.setMode("voiceCommands", on));
   $("#modeVoice").disabled = !canListen;
   $("#voiceRate").value = store.get("voiceRate");
-  $("#modeDrive").addEventListener("change", (e) => setDrive(e.target.checked));
-  $("#modeVoice").addEventListener("change", (e) => store.setMode("voiceCommands", e.target.checked));
   $("#voiceRate").addEventListener("input", (e) => setRate(Number(e.target.value)));
-  apiKey.value = store.get("apiBibleKey") === FAMILY ? "" : store.get("apiBibleKey");
-  esvKey.value = store.get("esvKey") === FAMILY ? "" : store.get("esvKey");
-  size.value = store.get("textSize");
-  theme.value = store.get("theme");
-  if (store.get("nasbBibleId")) {
-    sel.add(new Option(store.get("nasbLabel") || "Saved edition", store.get("nasbBibleId"), true, true));
-  }
-  const keyStatus = (t) => {
-    $("#apiKeyStatus").textContent = t;
-  };
-  const saveKey = () => {
-    const inv = readInviteCode(apiKey.value);
-    if (inv) {
-      applyInvite(inv);
-      applyAppearance();
-      return true;
-    }
-    const v = apiKey.value.trim();
-    if (v === store.get("apiBibleKey")) return false;
-    store.set("apiBibleKey", v);
-    store.set("planCheckedAt", "");
-    return true;
-  };
-  apiKey.addEventListener("change", saveKey);
-  $("#saveApiKey").addEventListener("click", () => {
-    if (!apiKey.value.trim()) {
-      keyStatus("Paste the key into the box first.");
-      apiKey.focus();
-      return;
-    }
-    saveKey();
-    keyStatus("Saved ✓ Checking which versions it opens…");
-    $("#loadVersions").click();
+  wireSwitch("#humanVoice", store.get("humanVoice") !== false, (on) => {
+    store.set("humanVoice", on);
+    // Open the chapter again so it uses the voice they picked.
+    const { book, chapter } = store.get("last");
+    reader.stop();
+    openChapter(book, chapter);
   });
-  esvKey.addEventListener("change", () => {
-    store.set("esvKey", esvKey.value.trim());
-    syncVersionSwitch();
-  });
-  $("#saveEsvKey").addEventListener("click", async () => {
-    store.set("esvKey", esvKey.value.trim());
-    syncVersionSwitch();
-    keyStatus((esvKey.value.trim() ? "ESV key saved ✓" : "ESV key removed.") + (await saveForFamily()));
-  });
-  if (store.get("apiBibleKey")) keyStatus("Key saved on this device ✓");
-  const extrasNow = () => {
-    const x = store.get("extraBibles") || [];
-    $("#extraVersionsNow").textContent = x.length
-      ? `On everyone's version switch: ${[store.get("nasbLabel") || "NASB", ...x.map((b) => b.label)].join(", ")}${store.get("esvKey") ? ", ESV" : ""}.`
-      : "";
-  };
-  extrasNow();
-  size.addEventListener("input", () => {
-    store.set("textSize", Number(size.value));
-    applyAppearance();
-  });
-  theme.addEventListener("change", () => {
-    store.set("theme", theme.value);
-    applyAppearance();
-  });
-  $("#pageWidth").value = store.get("pageWidth") || "medium";
-  $("#pageWidth").addEventListener("change", () => {
-    store.set("pageWidth", $("#pageWidth").value);
-    applyAppearance();
-  });
-  $("#uiScale").value = String(store.get("uiScale") || 100);
-  $("#uiScale").addEventListener("change", () => {
-    store.set("uiScale", Number($("#uiScale").value));
-    applyAppearance();
-  });
-  $("#contrastHigh").checked = Boolean(store.get("contrast"));
-  $("#contrastHigh").addEventListener("change", () => {
-    store.set("contrast", $("#contrastHigh").checked);
-    applyAppearance();
-  });
-  $("#wordTap").checked = store.get("wordTap") !== false;
-  $("#followNotes").checked = store.get("followNotes") !== false;
-  $("#focusRead").checked = store.get("focusRead") !== false;
-  $("#humanVoice").checked = store.get("humanVoice") !== false;
-  $("#knowledgeRecord").checked = keepingRecord();
-  $("#knowledgeRecord").addEventListener("change", (e) => {
-    store.set("knowledgeRecord", e.target.checked);
-    $("#clearKnowledge").hidden = !e.target.checked;
+}
+
+// Quick check: whether to keep a record of answers, and a button to clear it (tap twice).
+function initQuickCheckRecord() {
+  $("#clearKnowledge").hidden = !keepingRecord();
+  wireSwitch("#knowledgeRecord", keepingRecord(), (on) => {
+    store.set("knowledgeRecord", on);
+    $("#clearKnowledge").hidden = !on;
     renderKnowledge();
   });
-  $("#clearKnowledge").hidden = !keepingRecord();
   $("#clearKnowledge").addEventListener("click", (e) => {
     const b = e.currentTarget;
     if (b.dataset.sure !== "1") {
@@ -224,168 +232,12 @@ export function initSettings() {
     b.textContent = "Cleared ✓";
     renderKnowledge();
   });
-  $("#humanVoice").addEventListener("change", (e) => {
-    store.set("humanVoice", e.target.checked);
-    const { book, chapter } = store.get("last");
-    reader.stop();
-    openChapter(book, chapter);
-  });
-  $("#focusRead").addEventListener("change", (e) => {
-    store.set("focusRead", e.target.checked);
-    if (!e.target.checked) setBarsAway(false);
-  });
-  $("#followNotes").addEventListener("change", (e) => {
-    store.set("followNotes", e.target.checked);
-    setFollowKey("");
-  });
-  $("#wordTap").addEventListener("change", () => {
-    store.set("wordTap", $("#wordTap").checked);
-    syncStudyWords();
-  });
-  $("#studyWords").checked = store.get("studyWords") !== false;
-  $("#studyWords").addEventListener("change", () => {
-    store.set("studyWords", $("#studyWords").checked);
-    syncStudyWords();
-  });
-  $("#helperStyle").value = store.get("helperStyle") || "";
-  $("#helperStyle").addEventListener("change", () => store.set("helperStyle", $("#helperStyle").value));
-  sel.addEventListener("change", () => {
-    store.set("nasbBibleId", sel.value);
-    store.set(
-      "nasbLabel",
-      sel.value
-        ? sel.selectedOptions[0].dataset.label || sel.selectedOptions[0].textContent.split(" · ")[0]
-        : "",
-    );
-    // The new main version can't also be an extra one.
-    store.set(
-      "extraBibles",
-      (store.get("extraBibles") || []).filter((b) => b.id !== sel.value),
-    );
-    if (!$("#extraVersions").hidden) $("#loadVersions").click();
-    extrasNow();
-    syncVersionSwitch();
-    saveForFamily();
-    if (store.get("version") === "NASB") {
-      const { book, chapter } = store.get("last");
-      openChapter(book, chapter, { scroll: false });
-    }
-  });
-  $("#loadVersions").addEventListener("click", async (e) => {
-    const btn = e.currentTarget;
-    const quiet = btn.dataset.quiet === "1";
-    delete btn.dataset.quiet;
-    setPlanVersionsLoaded(true);
-    if (!apiKey.value.trim()) {
-      keyStatus("Paste the API.Bible key into the box first, then tap Save.");
-      return;
-    }
-    saveKey();
-    btn.textContent = "Loading…";
-    try {
-      const bibles = await listEnglishBibles();
-      const current = store.get("nasbBibleId");
-      // First time: the NASB 2020 is the family's main version when the plan has it, and the
-      // well-known versions are all turned on (each person can switch between them).
-      let defaulted = false;
-      if (!store.get("versionsDefaulted")) {
-        defaulted = true;
-        const n = pickNasb(bibles);
-        if (n && (!current || /2020/.test(versionName(n)))) {
-          store.set("nasbBibleId", n.id);
-          store.set("nasbLabel", versionName(n));
-        }
-        store.set("versionsDefaulted", true);
-        extrasNow();
-        syncVersionSwitch();
-        if (store.get("version") === "NASB") {
-          const { book, chapter } = store.get("last");
-          openChapter(book, chapter, { scroll: false });
-        }
-      }
-      // Turn on every well-known version that really opens (tested one verse each).
-      if (defaulted || !quiet) {
-        keyStatus("Checking which versions open…");
-        await checkPlanVersions(true);
-        extrasNow();
-      }
-      const mainId = store.get("nasbBibleId");
-      sel.innerHTML =
-        `<option value="">Pick automatically</option>` +
-        bibles
-          .map(
-            (b) =>
-              `<option value="${esc(b.id)}" data-label="${esc(versionName(b))}"${b.id === mainId ? " selected" : ""}>${esc(versionName(b))} · ${esc(b.name)}</option>`,
-          )
-          .join("");
-      const hasNkjv = bibles.some((b) => /NKJV|New King James/i.test(`${b.abbr} ${b.name}`));
-      btn.textContent = "Check my plan again";
-      const fam = quiet && !defaulted ? "" : await saveForFamily();
-      if (quiet)
-        keyStatus(
-          `Key saved ✓ ${bibles.length} English version${bibles.length === 1 ? "" : "s"} on your plan. Pick the family's main version, and turn the others on or off below.`,
-        );
-      else
-        keyStatus(
-          `Saved ✓ Your key works and opens ${bibles.length} English version${bibles.length === 1 ? "" : "s"}${hasNkjv ? "" : " (the NKJV isn't on this plan)"}.${fam} Turn on the ones the family can pick from below.`,
-        );
-      const chosen = new Set((store.get("extraBibles") || []).map((b) => b.id));
-      // The ones that are on come first, so the family's choices are easy to see.
-      const others = bibles
-        .filter((b) => b.id !== store.get("nasbBibleId"))
-        .sort((a, b) => Number(chosen.has(b.id)) - Number(chosen.has(a.id)));
-      $("#extraVersionList").innerHTML = others
-        .map(
-          (b) =>
-            `<label class="switch-row"><span>${esc(versionName(b))}<small>${esc(b.name)}</small></span><input type="checkbox" role="switch" data-extra="${esc(b.id)}" data-label="${esc(versionName(b))}" ${chosen.has(b.id) ? "checked" : ""}></label>`,
-        )
-        .join("");
-      $("#extraVersions").hidden = false;
-      $("#extraVersionList")
-        .querySelectorAll("[data-extra]")
-        .forEach((i) =>
-          i.addEventListener("change", async () => {
-            let x = (store.get("extraBibles") || []).filter((b) => b.id !== i.dataset.extra);
-            const off = new Set(store.get("versionsOff") || []);
-            if (i.checked) {
-              if (x.length >= MAX_EXTRA_BIBLES) {
-                i.checked = false;
-                $("#extraVersionsNow").textContent =
-                  `Up to ${MAX_EXTRA_BIBLES} extra versions fit on the switch. Turn one off first.`;
-                return;
-              }
-              $("#extraVersionsNow").textContent = `Checking that ${i.dataset.label} opens…`;
-              const loads = await versionLoads(i.dataset.extra);
-              if (!loads) {
-                i.checked = false;
-                $("#extraVersionsNow").textContent =
-                  loads === false
-                    ? `${i.dataset.label} is listed on your plan but doesn't open with this key, so it stays off.`
-                    : "No connection right now. Try again in a moment.";
-                return;
-              }
-              x = [
-                ...(store.get("extraBibles") || []).filter((b) => b.id !== i.dataset.extra),
-                { id: i.dataset.extra, label: i.dataset.label },
-              ];
-              off.delete(i.dataset.extra);
-            } else off.add(i.dataset.extra);
-            store.set("versionsOff", [...off]);
-            store.set("extraBibles", x);
-            extrasNow();
-            syncVersionSwitch();
-            saveForFamily().then((fam) => {
-              if (fam) $("#extraVersionsNow").textContent += fam;
-            });
-          }),
-        );
-    } catch (err) {
-      btn.textContent = "Check my plan for versions";
-      keyStatus(
-        `That key didn't work: ${String(err.message || "couldn't load the versions").replace(/\.+$/, "")}. Check that the whole key was pasted, then tap Save again.`,
-      );
-    }
-  });
+}
+
+/* ---------- This device: a backup file ---------- */
+
+// Save everything to a file, or bring a saved file back in.
+function initBackupFile() {
   $("#exportBtn").addEventListener("click", () => {
     const blob = new Blob([store.exportJSON()], { type: "application/json" });
     const a = Object.assign(document.createElement("a"), {
@@ -395,6 +247,7 @@ export function initSettings() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+
   $("#importFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;

@@ -46,7 +46,6 @@ try {
           nasbBibleId: "nasb20",
           nasbLabel: "NASB 2020",
           setup: { done: true },
-          tourSeen: true,
           newsOff: true,
           name: "Test",
           last: { book: "JHN", chapter: 3 },

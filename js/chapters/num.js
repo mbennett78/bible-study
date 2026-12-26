@@ -61,6 +61,7 @@ const sources = {
   web_canaan: { text: "Canaan, Wikipedia", url: "https://en.wikipedia.org/wiki/Canaan" },
   cam_num_35: { text: "Cambridge Bible for Schools and Colleges on Numbers 35, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/numbers/35.htm" },
   ell_num_35: { text: "Ellicott's Commentary on Numbers 35, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/numbers/35.htm" },
+  web_ketef: { text: "Ketef Hinnom scrolls, encyclopedia article (Wikiwand)", url: "https://www.wikiwand.com/en/articles/Ketef_Hinnom_scrolls" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ashley"] }, {
@@ -140,6 +141,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ashley"] }, 
     bg: [
       ["Cutting the hair at the end", "When the vow was finished, the Nazirite brought offerings, cut off the long hair, and put it on the fire under the peace offering (6:18). Other peoples long ago offered hair to their gods too. In Israel it marked the end of a special time given to the LORD.", "good", ["com_numbers_6_18"]],
       ["Paul and a vow", "More than a thousand years later Jewish believers still made vows like this. Paul had his hair cut because of a vow (Acts 18:18), and he paid the costs for four other men who were finishing theirs (Acts 21:23-26).", "good", ["bible6"]],
+      ["The blessing on silver", "In 1979 archaeologists opened a tomb at Ketef Hinnom, just outside old Jerusalem, and found two tiny rolled sheets of silver. Scratched on them are words from the blessing in 6:24-26. They date to about 600 BC, which makes them the oldest known writing that has words also found in the Bible.", "strong", ["web_ketef"]],
     ],
     w: [["נָזִיר", "nazir", "H5139", "one consecrated, separated", "A Nazirite made a vow to belong to God in a special way for a time: no wine or grapes, no haircut and no contact with the dead (6:3-6). Samson (Judges 13:5) and probably Samuel and John the Baptist were set apart like this from birth, and Paul joined men completing a vow (Acts 21:23-26).", ["halot", "milgrom"]]],
     refs: [["JDG.13", "Judges 13:5", "Samson, a Nazirite"], ["LUK.1", "Luke 1:15", "John will drink no wine"], ["ACT.21", "Acts 21:23-26", "Paul and the men under a vow"]],

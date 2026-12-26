@@ -22,6 +22,7 @@
 import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { TRIVIA } from "./trivia-bank.js";
+import { gameQuestions, loadGameQuestions } from "./question-pool.js";
 import { topicOf, SOUNDS, medal, confetti } from "./game.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
@@ -117,6 +118,9 @@ export const BUDDY_LEVELS = [
   ["tough", "Tough", 0.78],
 ];
 
+// How many of the latest questions are remembered, so they don't come up again soon.
+const SEEN_KEPT = 600;
+
 export const LAMP_FULL = 3; // right answers that fill the lamp
 
 export const STREAK_REWARDS = [
@@ -153,20 +157,33 @@ const QUEST_BADGES = [
 // even when the practice quiz files it under Stories and sayings.
 const isVerseBlank = (q) => !q.topic && /^["“]/.test(q.q) && /_{2,}/.test(q.q);
 
-// The kind of question this is. Fill-in-the-verse questions count as Books & Verses.
+// So do questions on what the psalms, wise sayings and letters say, which tell no story.
+const VERSE_BOOKS = new Set(
+  "PSA PRO ECC SNG ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD".split(
+    " ",
+  ),
+);
+const isAboutVerses = (q) =>
+  Boolean(q.from) && VERSE_BOOKS.has(q.refs[0].split(".")[0]) && topicOf(q) === "events";
+
+// The kind of question this is.
 export const categoryOf = (q) =>
-  (isVerseBlank(q)
+  (isVerseBlank(q) || isAboutVerses(q)
     ? CATEGORIES.find((c) => c.id === "books")
     : CATEGORIES.find((c) => c.topics.includes(topicOf(q)))) || CATEGORIES[2];
 
-// Every question of one kind.
-export const questionsFor = (catId) => TRIVIA.filter((q) => categoryOf(q).id === catId);
+// Every question of one kind, from all the questions ready to play or from the list given.
+export const questionsFor = (catId, from = gameQuestions()) => from.filter((q) => categoryOf(q).id === catId);
 
 // A question from this category the person hasn't seen lately (or any, once all are seen).
+// Half the time it comes from the bank, so well-known stories stay in the mix.
 export function pickQuestion(catId, seen = [], rand = Math.random, reported = []) {
   const all = questionsFor(catId).filter((q) => !reported.includes(q.id));
   const fresh = all.filter((q) => !seen.includes(q.id));
-  const pool = fresh.length ? fresh : all;
+  const unseen = fresh.length ? fresh : all;
+  const wantBank = rand() < 0.5;
+  const half = unseen.filter((q) => !q.from === wantBank);
+  const pool = half.length ? half : unseen;
   return pool[Math.floor(rand() * pool.length)];
 }
 
@@ -227,7 +244,8 @@ export function chestCoins(daysInRow, rand = Math.random) {
 // plus up to 10 for speed, so a tie on right answers goes to the quicker player.
 export const DUEL_QS = 10;
 
-// The ten questions for a family duel. Both players get the same ones.
+// The ten questions for a family duel. Both players get the same ones, so they come from the bank,
+// which every device has.
 export function duelQuestions(rand = Math.random, reported = []) {
   const cats = CATEGORIES.map((c) => c.id);
   while (cats.length < DUEL_QS) cats.push(CATEGORIES[Math.floor(rand() * CATEGORIES.length)].id);
@@ -237,7 +255,7 @@ export function duelQuestions(rand = Math.random, reported = []) {
   }
   const ids = [];
   for (const c of cats) {
-    const pool = questionsFor(c).filter((q) => !reported.includes(q.id) && !ids.includes(q.id));
+    const pool = questionsFor(c, TRIVIA).filter((q) => !reported.includes(q.id) && !ids.includes(q.id));
     ids.push(pool[Math.floor(rand() * pool.length)].id);
   }
   return ids;
@@ -388,6 +406,9 @@ function wheelSvg() {
   <circle cx="110" cy="110" r="24" fill="url(#qGold)" stroke="#fff" stroke-width="4"/><text x="110" y="111" text-anchor="middle" dominant-baseline="central" font-size="20" fill="#fff" class="q-hub-star">★</text>
   <path d="M110 2 L98 -14 H122 Z" class="q-pointer" transform="translate(0 16)"/></svg>`;
 }
+
+// Where a chapter question comes from, shown above it. Bank questions don't need it.
+const fromLabel = (q) => (q.from ? `<small class="q-from">${q.from}</small>` : "");
 
 // Draws the candle that times each question.
 const candle = () =>
@@ -851,7 +872,7 @@ export function createQuest({
       buddyPlays = p.kind === "buddy",
       m = mine();
     const q = pickQuestion(cat.id, m.seen, Math.random, m.reported || []);
-    save({ seen: [...m.seen.filter((id) => id !== q.id), q.id].slice(-200) });
+    save({ seen: [...m.seen.filter((id) => id !== q.id), q.id].slice(-SEEN_KEPT) });
     const order = q.choices.map((_, k) => k);
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -862,7 +883,7 @@ export function createQuest({
     paint(`<div class="q-ask" style="--cc:${cat.color}">
       <div class="q-cat">${critter(cat, "big")}<div class="q-catname">${esc(cat.name)} <i class="q-who">with ${esc(cat.who)}</i></div>${jewelTry ? `<small>👑 Jewel question! Get it right to win this jewel.</small>` : owned ? `<small>Jewel won · bonus coins</small>` : ""}</div>
       <p class="q-say" style="--cc:${cat.color}">${esc(pick(SAYS[cat.id] || ["Here we go!"]))}</p>
-      <div class="q-row">${candle()}<div class="q-card"><p>${esc(q.q)}</p></div></div>
+      <div class="q-row">${candle()}<div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
       <div class="q-choices">${order.map((k, n) => `<button class="q-choice" data-k="${k}" style="--d:${0.25 + n * 0.08}s" ${buddyPlays ? "disabled" : ""}><span class="q-letter">${"ABCD"[n]}</span>${esc(q.choices[k])}</button>`).join("")}</div>
       ${
         buddyPlays
@@ -1043,11 +1064,11 @@ export function createQuest({
     const m = mine(),
       cat = pick(CATEGORIES),
       q = pickQuestion(cat.id, m.seen, Math.random, m.reported || []);
-    save({ seen: [...m.seen.filter((id) => id !== q.id), q.id].slice(-200) });
+    save({ seen: [...m.seen.filter((id) => id !== q.id), q.id].slice(-SEEN_KEPT) });
     const order = q.choices.map((_, k) => k).sort(() => Math.random() - 0.5);
     paint(`<div class="q-ask q-bonus" style="--cc:${cat.color}">
       <div class="q-cat">⭐ Bonus ${n + 1} of ${BONUS_QS}<small>${esc(cat.name)} · +${BONUS_COINS} 🪙</small></div>
-      <div class="q-row">${candle()}<div class="q-card"><p>${esc(q.q)}</p></div></div>
+      <div class="q-row">${candle()}<div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
       <div class="q-choices">${order.map((k, i) => `<button class="q-choice" data-k="${k}" style="--d:${0.15 + i * 0.06}s"><span class="q-letter">${"ABCD"[i]}</span>${esc(q.choices[k])}</button>`).join("")}</div></div>`);
     const total = BONUS_SECS * 1000,
       deadline = Date.now() + total;
@@ -1252,7 +1273,7 @@ export function createQuest({
     }
     paint(`<div class="q-ask" style="--cc:${cat.color}">
       <div class="q-cat">${critter(cat, "big")}<div class="q-catname">${esc(cat.name)} <i class="q-who">with ${esc(cat.who)}</i></div><small>⚔️ vs ${esc(ctx.them)} · ${n + 1} of ${DUEL_QS}</small></div>
-      <div class="q-row">${candle()}<div class="q-card"><p>${esc(q.q)}</p></div></div>
+      <div class="q-row">${candle()}<div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
       <div class="q-choices">${order.map((k, i) => `<button class="q-choice" data-k="${k}" style="--d:${0.2 + i * 0.07}s"><span class="q-letter">${"ABCD"[i]}</span>${esc(q.choices[k])}</button>`).join("")}</div></div>`);
     const total = CANDLE_SECS * 1000,
       deadline = Date.now() + total;
@@ -1462,11 +1483,13 @@ export function createQuest({
 
   return {
     open() {
+      loadGameQuestions();
       home();
       if (!dlg.open) dlg.showModal();
     },
     // Straight to "How tough should Buddy be?" (Buddy asked them to play).
     challenge() {
+      loadGameQuestions();
       setupMode("buddy");
       if (!dlg.open) dlg.showModal();
     },

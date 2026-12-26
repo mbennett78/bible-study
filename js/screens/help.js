@@ -5,6 +5,7 @@ import { $, esc } from "../core/dom.js";
 import { printPages } from "./printing.js";
 import { startTour } from "./tour.js";
 
+// The tips for each screen: a title, then a few lines.
 const HELP = {
   home: [
     "Home",
@@ -59,6 +60,8 @@ const HELP = {
   ],
 };
 const helpSheet = document.createElement("dialog");
+
+// The ? button: tips for the screen that's open, and a button for the tour.
 function openHelp() {
   const view = document.body.dataset.view || "home";
   const [title, tips] = HELP[view] || HELP.home;
@@ -76,30 +79,25 @@ function openHelp() {
   });
 }
 
+// Fills in Settings, Help, and sets up the ? button.
 export function initHelp() {
   // Settings, Help: the full guide and the quick guide, a fold for each topic.
-  $("#guideList").innerHTML = GUIDE.map(
-    (g) =>
-      `<details class="guide-topic" data-guide="${g.id}"><summary><span aria-hidden="true">${g.icon}</span> ${esc(g.title)}</summary><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`,
-  ).join("");
-  $("#quickGuideList").innerHTML = QUICK_GUIDE.map(
-    (g) =>
-      `<details class="guide-topic"><summary><span aria-hidden="true">${g.icon}</span> ${esc(g.title)}</summary><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`,
-  ).join("");
+  const fold = (icon, title, tips, id = "") =>
+    `<details class="guide-topic"${id ? ` data-guide="${id}"` : ""}><summary><span aria-hidden="true">${icon}</span> ${title}</summary><ul>${tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`;
+  $("#guideList").innerHTML = GUIDE.map((g) => fold(g.icon, esc(g.title), g.tips, g.id)).join("");
+  $("#quickGuideList").innerHTML = QUICK_GUIDE.map((g) => fold(g.icon, esc(g.title), g.tips)).join("");
   $("#printQuickGuide").addEventListener("click", () =>
     printPages(quickGuideHtml(esc), "guide", "Quick Guide"),
   );
   $("#printGuide").addEventListener("click", () => printPages(guideHtml(esc), "guide", "User Guide"));
   // What's new: a list in Settings, for anyone who goes looking. Updates never announce themselves.
-  $("#newsList").innerHTML = recentNews().length
-    ? ""
-    : `<p class="muted small-print">No updates in the last 30 days.</p>`;
-  $("#newsList").innerHTML += recentNews()
-    .map(
-      (n) =>
-        `<details class="guide-topic"><summary><span aria-hidden="true">✨</span> ${esc(n.title)} <small class="muted">(${esc(new Date(`${n.id}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }))})</small></summary><ul>${n.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`,
-    )
-    .join("");
+  const day = (id) =>
+    new Date(`${id}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  $("#newsList").innerHTML =
+    recentNews()
+      .map((n) => fold("✨", `${esc(n.title)} <small class="muted">(${esc(day(n.id))})</small>`, n.items))
+      .join("") || `<p class="muted small-print">No updates in the last 30 days.</p>`;
+
   helpSheet.className = "welcome-back help-sheet";
   helpSheet.setAttribute("aria-label", "Help");
   document.body.append(helpSheet);

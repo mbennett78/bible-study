@@ -30,7 +30,6 @@ try {
           nasbBibleId: "x",
           extraBibles: [{ id: "kjvid", label: "KJV" }],
           setup: { done: true },
-          tourSeen: true,
           wordTipSeen: true,
           newsOff: true,
           name: "Mary",

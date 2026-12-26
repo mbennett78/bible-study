@@ -16,7 +16,6 @@ const base = {
   apiBibleKey: "k",
   nasbBibleId: "x",
   setup: { done: true },
-  tourSeen: true,
   buddyMet: true,
   name: "Ann",
   merryChristmas: true,

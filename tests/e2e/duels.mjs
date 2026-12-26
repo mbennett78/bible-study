@@ -19,7 +19,6 @@ const people = [
 const fake = fakeSupabase(people);
 const seed = (name) => ({
   setup: { done: true },
-  tourSeen: true,
   newsOff: true,
   name,
   graphics: "simple",

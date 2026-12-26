@@ -7,15 +7,17 @@ export default {
     ["What had the young woman's brothers made her keep?", "The vineyards", "The sheep only", "The gate", "The horses", "6"],
     ["What does the young woman ask the one she loves about?", "Where he feeds his flock", "What he eats", "How old he is", "Who his king is", "7"],
     ["What does the man compare her eyes to?", "Doves", "Stars", "Pools", "Pearls", "15"],
+    ["Which line best sums up Song of Songs 1?", "The young woman and her beloved first praise each other", "She opens the door too late and describes her beloved", "Wise sayings on sorrow, patience and good and bad days", "Pleasure, work and riches do not satisfy the Preacher", "1-17"],
   ],
   2: [
     "x-sng2",
     ["What does the young woman call herself?", "A rose of Sharon", "A tall cedar", "A queen of gold", "A lioness", "1"],
     ["What tree is the man like among the trees?", "An apple tree", "A thorn bush", "An oak", "A palm", "3"],
     ["What is the banner over the young woman?", "Love", "A flag of war", "A crown", "A cloud", "4"],
-    ["What does the young woman compare the one she loves to, coming over the hills?", "A gazelle or young stag", "A lion", "An eagle", "A horse", "8-9"],
+    ["What does the young woman compare the one she loves to, coming over the hills?", "A young stag", "A lion", "An eagle", "A horse", "8-9"],
     ["What season is over?", "Winter", "Summer", "Spring", "Harvest", "11"],
     ["What little animals spoil the vineyards?", "Foxes", "Mice", "Rabbits", "Goats", "15"],
+    ["Which line best sums up Song of Songs 2?", "The beloved calls her to come away in spring", "The groom describes his bride as a locked garden", "She searches the city at night, and a royal wedding party comes", "Ruth asks Boaz to be her family's redeemer", "1-17"],
   ],
   3: [
     ["When did the young woman look for the one she loves?", "At night", "At noon", "At breakfast", "During a storm", "1"],
@@ -24,14 +26,16 @@ export default {
     ["Whose traveling couch was coming?", "Solomon's", "David's", "Pharaoh's", "Saul's", "7"],
     ["How many mighty men were around Solomon's couch?", "Sixty", "Twelve", "Seven", "One hundred", "7"],
     ["Who had crowned Solomon?", "His mother", "Nathan", "The queen of Sheba", "The watchmen", "11"],
+    ["Which line best sums up Song of Songs 3?", "She searches the city at night, and a royal wedding party comes", "The groom describes his bride as a locked garden", "The beloved calls her to come away in spring", "They speak of going to the vineyards together", "1-11"],
   ],
   4: [
     ["What are the young woman's eyes like?", "Doves", "Lamps", "Stars", "Wells", "1"],
     ["What is the young woman's hair like?", "A flock of goats", "A river", "A forest", "Snow", "1"],
-    ["What are the young woman's teeth like?", "A flock of newly washed sheep", "Pearls", "Small stones", "White birds", "2"],
+    ["What are the young woman's teeth like?", "Newly washed sheep", "Small white birds", "Pearls", "Smooth stones", "2"],
     ["What does the man say about the woman he loves?", "There is no flaw in you", "You are late", "You are far away", "You are a stranger", "7"],
     ["What does the man call her?", "A locked garden", "An open gate", "A tall tower of iron", "A wild field", "12"],
     ["Which wind does the young woman call to blow on the garden?", "The north and south wind", "The sea wind", "The hot wind of Egypt", "No wind", "16"],
+    ["Which line best sums up Song of Songs 4?", "The groom describes his bride as a locked garden", "They speak of going to the vineyards together", "He says she is as lovely as an army with banners", "Ruth gathers grain in the field of kind Boaz", "1-16"],
   ],
   5: [
     ["What was awake while the young woman slept?", "Her heart", "Her sister", "The king", "The bird", "2"],
@@ -39,7 +43,8 @@ export default {
     ["What happened when the young woman opened the door?", "He was gone", "He came in", "It was the king", "It was morning", "6"],
     ["Who found the young woman in the city?", "The watchmen", "Her brothers", "The queen", "The shepherds", "7"],
     ["What is the man's head like?", "Pure gold", "Silver", "A stone", "A lamp", "11"],
-    ["What does the young woman call the one she loves at the end?", "My beloved and my friend", "My king", "My brother", "My teacher", "16"],
+    ["What does the young woman call the one she loves at the end?", "My beloved and my friend", "My brother and my teacher", "My king and my captain", "My shepherd and my guide", "16"],
+    ["Which line best sums up Song of Songs 5?", "She opens the door too late and describes her beloved", "Wise sayings on sorrow, patience and good and bad days", "Everything repeats, and nothing is new under the sun", "They speak of going to the vineyards together", "1-16"],
   ],
   6: [
     ["Where had her beloved gone?", "To his garden", "To the sea", "To war", "To Egypt", "2"],
@@ -48,6 +53,7 @@ export default {
     ["How does the man say she is among many others?", "The only one", "The last one", "The oldest", "The loudest", "8-9"],
     ["What does the young woman look like, shining out?", "The dawn, moon and sun", "A lamp", "A fire on a hill", "A gold coin", "10"],
     ["What did the young woman go to see in the garden?", "If the vines had budded", "If the gate was shut", "If the sheep were home", "If the king was there", "11"],
+    ["Which line best sums up Song of Songs 6?", "He says she is as lovely as an army with banners", "Ruth stays with Naomi instead of going home", "Pleasure, work and riches do not satisfy the Preacher", "Obey the king, though no one knows what is coming", "1-13"],
   ],
   7: [
     ["What does the man say is beautiful in sandals?", "Her feet", "Her hands", "Her hair", "Her robe", "1"],
@@ -56,6 +62,7 @@ export default {
     ["What tree does the man say she is like?", "A palm tree", "A fig tree", "An oak", "A thorn tree", "7"],
     ["Where does the young woman want them to go?", "Out to the country", "To the palace", "To the sea", "To the market", "11"],
     ["What do they want to see early?", "If the vines have budded", "If the ships are in", "If the king is awake", "If the gate is open", "12"],
+    ["Which line best sums up Song of Songs 7?", "They speak of going to the vineyards together", "He says she is as lovely as an army with banners", "Ruth asks Boaz to be her family's redeemer", "Wise sayings on sorrow, patience and good and bad days", "1-13"],
   ],
   8: [
     "y-sng8",
@@ -65,5 +72,6 @@ export default {
     ["What would a man get who offered all his riches for love?", "He would be despised", "He would be loved", "He would be king", "He would be thanked", "7"],
     ["Where did Solomon have a vineyard?", "Baal-hamon", "Bethlehem", "Carmel", "Jericho", "11"],
     ["What does the man want to hear?", "Her voice", "A trumpet", "The birds", "The sea", "13"],
+    ["Which line best sums up Song of Songs 8?", "Love is as strong as death", "Two are better than one", "The beloved calls her to come away in spring", "Boaz marries Ruth, and Obed is born", "1-14"],
   ],
 };

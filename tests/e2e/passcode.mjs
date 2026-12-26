@@ -13,7 +13,6 @@ const at = "2026-11-20T15:00:00.000Z";
 const seed = {
   ...(process.env.SHOTS ? { style: "nativity", lookPicked: true } : {}),
   setup: { done: true, password: true },
-  tourSeen: true,
   merryChristmas: true,
   name: "Dad",
   owner: "dad",

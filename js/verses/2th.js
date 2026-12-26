@@ -55,6 +55,7 @@ export default {
         ["johnson", "\"Give him kind and brotherly admonition.\""],
         ["moody", "He wrote down an old proverb about bringing \"up a child to no trade.\""],
       ],
+      today: [{ who: "Mark Copeland", say: "Paul could have asked for support, but he worked night and day beside them. He wanted to leave an example, not only a rule.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2th/2th_03.htm" }],
     },
     { v: [16, 18], head: "Peace, all the time",
       text: "Paul asks the Lord of peace to give them peace in every way. Then he writes the last line with his own hand.",

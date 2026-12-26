@@ -1187,15 +1187,29 @@ const bookLoads = {}, bookReady = new Set();
 // Have this book's notes been loaded?
 export const bookNotesReady = (book) => !CHAPTER_BOOKS.has(book) || bookReady.has(book);
 
+// Loads a file of notes. After a failed try it waits a moment and asks again, up to three times.
+// The added "?again" matters: a browser may remember a failed file and refuse to ask for it twice.
+export const fetchNotes = async (path) => {
+  for (let tries = 0; ; tries++) {
+    try {
+      return await import(tries ? `${path}?again=${Date.now()}` : path);
+    } catch (e) {
+      if (tries === 2) throw e;
+      await new Promise((ok) => setTimeout(ok, 700 * (tries + 1)));
+    }
+  }
+};
+
 // Loads a book's notes, once. If it fails, the next try starts over.
 export const loadBookNotes = (book) => (bookLoads[book] ??= !CHAPTER_BOOKS.has(book) ? Promise.resolve()
-  : Promise.all([import(`../chapters/${book.toLowerCase()}.js`), import(`../chapters/deeper-${NT_BOOKS.has(book) ? "nt" : "ot"}.js`).catch(() => null), import("../chapters/make.js"), loadVerseNotes(book)]).then(([m, d, { deepen }]) => {
+  : Promise.all([fetchNotes(`../chapters/${book.toLowerCase()}.js`), import(`../chapters/deeper-${NT_BOOKS.has(book) ? "nt" : "ot"}.js`).catch(() => null), fetchNotes("../chapters/make.js"), loadVerseNotes(book, fetchNotes)]).then(([m, d, { deepen }, whole]) => {
     for (const [ch, n] of Object.entries(m.default)) {
       const key = `${book}.${ch}`;
       if (NOTES[key]) continue;
       NOTES[key] = d?.default.chapters[key] ? deepen(n, d.default.chapters[key], d.default) : n;
     }
     bookReady.add(book);
+    if (!whole) delete bookLoads[book]; // the fuller verse notes are missing: ask again next time
   }, () => { delete bookLoads[book]; }));
 
 const NT_BOOKS = new Set(["MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);

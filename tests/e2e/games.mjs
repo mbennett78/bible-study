@@ -3,10 +3,12 @@
 // remembered, and a great score brings confetti and a cheering buddy.
 // Run: node tests/e2e/games.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
-import { TRIVIA } from "../../js/games/trivia-bank.js";
+import { gameQuestions, loadGameQuestions } from "../../js/games/question-pool.js";
+
+await loadGameQuestions();
 
 const rightAnswer = (qText) => {
-  const q = TRIVIA.find((t) => t.q === qText);
+  const q = gameQuestions().find((t) => t.q === qText);
   return q && q.choices[q.a];
 };
 const site = await serve();
@@ -26,7 +28,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           name: "Mary",
           style: "christmas",
         }),
@@ -150,7 +151,7 @@ try {
   await page.click('dialog.game [data-count="5"]');
   await page.click("#gStart");
   const bookText = await txt(".g-q");
-  const bookQ = TRIVIA.find((t) => t.q === bookText);
+  const bookQ = gameQuestions().find((t) => t.q === bookText);
   check("a kind of question deals only that kind", bookQ && bookQ.topic === "books", bookQ && bookQ.q);
   await page.click("dialog.game [data-close]");
   await page.waitForTimeout(100);

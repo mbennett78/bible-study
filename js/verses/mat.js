@@ -40,6 +40,7 @@ export default {
       old: [
         ["fourfold", "\"The Gospel shows God with us, and for us.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Joseph was confused and hurting, and God used even that. We can trust God before we understand the reason for our own hard questions.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
   ],
   2: [
@@ -49,6 +50,7 @@ export default {
         ["moody", "\"God caught the magi with a star, the fishermen with a fish.\""],
         ["fourfold", "Bethlehem \"means 'house of bread.'\""],
       ],
+      today: [{ who: "Harold Fowler", say: "The wise men went to the capital because they expected someone there to know the answer. They could not have guessed how risky that question was in Herod's city.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
     { v: [3, 8], head: "A frightened king",
       text: "Herod had been named king of the Jews by Rome, and he feared any rival. The priests knew exactly where the Messiah would be born, from Micah 5:2, but only the strangers went to look. Herod pretends that he wants to worship too.",
@@ -95,6 +97,7 @@ export default {
       old: [
         ["johnson", "\"The change of life is the proof of the change of heart.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "John looked past the crowd to people's motives. He wanted a real change of heart, not only people who came because everyone else was coming.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
     { v: [11, 12], head: "One mightier is coming",
       text: "Taking off a master's sandals was a servant's job, and John feels unworthy even of that. He can baptize with water. The One who is coming will give the Holy Spirit.",
@@ -127,6 +130,7 @@ export default {
         ["spurgeon", "\"A holy character does not avert temptation--Jesus was tempted.\""],
         ["fourfold", "Jesus \"used the written Word as the lamp for his feet.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Jesus met each test with Scripture that He had learned and thought about. He used a help that is open to anyone.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
     { v: [5, 7], head: "When Scripture is twisted",
       text: "This time the devil quotes the Bible himself, from Psalm 91, to talk Jesus into a dangerous stunt. Jesus answers with another verse, Deuteronomy 6:16. Trusting God is not the same as daring Him.",
@@ -270,6 +274,7 @@ export default {
       old: [
         ["fourfold", "\"It must be kept ever first in our thoughts after it is found.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Jesus doesn't only say that God knows. He says \"your Father\" knows, someone who understands our needs and cares about them.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
   ],
   7: [
@@ -278,6 +283,7 @@ export default {
       old: [
         ["moody", "\"He that blows into a heap of dust is in danger\" of \"putting out his own eyes.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Being honest about our own faults makes us kinder judges. People who know they need mercy are slower to be hard on others.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
     { v: [6, 6], head: "Pearls",
       text: "This balances the verses before it. We shouldn't condemn people, but we can be wise about when to share something precious, and with whom.",
@@ -362,6 +368,7 @@ export default {
       old: [
         ["moody", "\"When a man really wants the Saviour, he does not need any one to teach him how to pray.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Jesus can calm more than the sea. He usually doesn't change us with one sudden word, though, because growing a character takes time and practice.", url: "https://archive.org/details/GospelOfMatthewV2" }],
     },
     { v: [28, 34], head: "Two men set free",
       text: "Jesus crosses to the mostly non-Jewish side of the lake and meets two men so tormented that no one dared pass by. He sets them free. The town cares more about its pigs and asks Him to leave, and He goes. He doesn't force Himself on anyone.",
@@ -434,6 +441,7 @@ export default {
         ["spurgeon", "A Christian tries to make no enemies: \"It will be one of his objects to make none.\""],
         ["moody", "\"A saint is often under a cross; never under a curse.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Jesus is not asking us to love our families less, as if love could run out. He is asking who comes first when two loyalties pull apart.", url: "https://archive.org/details/GospelOfMatthewV2" }],
     },
     { v: [40, 42], head: "A cup of cold water",
       text: "After all the hard words comes something anyone can do. A small kindness to someone who belongs to Jesus is remembered in heaven.",
@@ -489,6 +497,7 @@ export default {
       old: [
         ["fourfold", "\"The most valuable sheep is not to be weighed in the balance against a man.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "The leaders could say that the man's life was in no danger, so healing him could wait one more day. Jesus saw a person who needed help now.", url: "https://archive.org/details/GospelOfMatthewV2" }],
     },
     { v: [15, 21], head: "A bruised reed He will not break",
       text: "Matthew stops to describe what Jesus is like, using Isaiah 42. A bent reed is easy to snap, and a smoking wick is easy to put out. Jesus is gentle with people who feel like that.",
@@ -558,6 +567,7 @@ export default {
       old: [
         ["fourfold", "Leaven pictures the \"quickness, quietness, thoroughness, and sureness\" of the gospel at work."],
       ],
+      today: [{ who: "Harold Fowler", say: "Most of us won't live to see the whole story finished. These parables ask us to trust what Jesus said about how it ends.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [36, 43], head: "Jesus explains the weeds",
       text: "The field is the world, and the harvest is the end of the age. Evil won't last forever, and God will put things right. Then His people \"will shine forth as the sun.\"",
@@ -611,6 +621,7 @@ export default {
         ["spurgeon", "\"Short prayers are long enough.\""],
         ["moody", "\"Peter had enough faith to keep him from drowning, but not from doubting.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Peter was bold, but he waited for Jesus to say \"Come\" before he stepped out. Faith listens first.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [34, 36], head: "Even the edge of His cloak",
       text: "Word gets around quickly. People bring their sick and ask only to touch the fringe of His cloak, and all who do are made well.",
@@ -637,6 +648,7 @@ export default {
         ["fourfold", "\"She persisted when he was silent.\""],
         ["moody", "\"Go for the whole loaf.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "If any reader wondered whether Israel's Messiah could bless a foreigner, the healed daughter was the answer. He was gentle with outsiders.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [29, 31], head: "They glorified the God of Israel",
       text: "Crowds bring the lame, the blind and those who can't speak and lay them at Jesus' feet. The way Matthew puts it suggests that many of them were not Jewish. God's kindness is already spilling over.",
@@ -673,6 +685,7 @@ export default {
       old: [
         ["moody", "\"A great confession,\" and then \"a great collapse.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Peter sounds like us. No one wants to hear that a dear friend is going to die, and he couldn't see how it fit with who Jesus was.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [24, 28], head: "Take up your cross",
       text: "Everyone listening had seen what a cross was for. Following Jesus means letting go of being in charge. What we lose for Him, we find. What we grab for ourselves, we can't keep.",
@@ -694,6 +707,7 @@ export default {
         ["moody", "\"Christ was manifested in glory and peace.\""],
         ["gill", "The voice was \"directing him and his fellow disciples, to attend to Jesus only.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Peter wanted Moses and Elijah to stay. When the disciples looked up, they saw only Jesus, just after God had told them to listen to Him.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [9, 13], head: "Elijah already came",
       text: "The scribes taught from Malachi 4:5 that Elijah would come first. Jesus says he did, in John the Baptist, and hardly anyone noticed. He asks them to keep the vision quiet until He has risen.",
@@ -724,6 +738,7 @@ export default {
       old: [
         ["moody", "\"Not foolish, not playful; but gentle, obedient, truthful, pure, trusting.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "A child is small and depends on others, and we are patient with a child's mistakes. That is a good place to start learning how to treat everyone.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [6, 9], head: "Protect the little ones",
       text: "Jesus uses the strongest words He has for anyone who harms a child or leads a new believer into wrong. A millstone was so big that a donkey had to turn it. God is fiercely on the side of the little ones.",
@@ -793,6 +808,7 @@ export default {
       old: [
         ["moody", "\"Wealth is no harm: but the inability to give it up is deadly.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "Our hearts tend to follow our treasure. Jesus was helping this man see what was worth the most, because He cared about him.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [23, 26], head: "Through the eye of a needle",
       text: "A camel was the biggest animal around, and a needle's eye the smallest opening. It is a funny picture of something nobody can do. The disciples are shocked, because they thought riches were a sign of God's favor. Then who can be saved? God can do what we can't.",
@@ -829,6 +845,7 @@ export default {
         ["johnson", "\"He became our ransom.\""],
         ["gill", "His life was one \"than which nothing is more dear and precious.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "We can take every chance to serve and leave the question of rewards with God. That is a freeing way to live.", url: "https://archive.org/details/GospelOfMatthewV3" }],
     },
     { v: [29, 34], head: "He stopped",
       text: "Two blind men shout, and the crowd tells them to be quiet. Jesus is on His way to the cross, and He stops for them. He asks what they want, touches their eyes, and they follow Him.",
@@ -843,6 +860,7 @@ export default {
       old: [
         ["fourfold", "\"He entered in meekness, for the ass was a symbol of peace.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "A donkey was an ordinary work animal, not a war horse. Jesus came as a king of peace.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [8, 11], head: "Hosanna!",
       text: "\"Hosanna\" means \"save us, please,\" from Psalm 118. The crowd spreads coats and branches on the road. They wanted a king to save them from Rome. He had come to save them from something deeper.",
@@ -907,6 +925,7 @@ export default {
         ["fourfold", "\"Love is the cure for sin, for we can not sin against those whom we truly love.\""],
         ["gill", "\"Christ reduces all to two, love to God, and love to the neighbour.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "God has no needs that we could fill. The people around us do, so loving them is a way of loving Him.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [41, 46], head: "Whose son is He?",
       text: "Now Jesus asks a question. In Psalm 110 David calls the Messiah \"my Lord.\" How can He be David's son and David's Lord? The answer is standing in front of them, and no one dares to say it.",
@@ -931,6 +950,7 @@ export default {
       old: [
         ["moody", "\"Whitewashed, not washed white in the blood.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "A hypocrite isn't always someone who knows he is pretending. It can also be a person who won't look at a truth about himself.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [29, 36], head: "The prophets they honored",
       text: "They decorated the graves of prophets their ancestors had killed and said they would never have done such a thing. Yet they were planning to kill Jesus. It is easier to honor a prophet from long ago than to listen to one today.",
@@ -994,6 +1014,7 @@ export default {
     { v: [45, 51], head: "Found doing what He asked",
       text: "What does being ready look like? It looks like a servant quietly giving everyone their meals on time. Ordinary faithfulness is what He wants to find.",
       old: [],
+      today: [{ who: "Harold Fowler", say: "He sees these stories building on each other. This one is about caring for the other people in the house while we wait for Jesus.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
   ],
   25: [
@@ -1008,6 +1029,7 @@ export default {
         ["fourfold", "The master's joy pictures \"the joy of Christ in the Father's house.\""],
         ["gill", "A person with fewer gifts \"may be as good and as faithful in his service.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "The story of the ten virgins is about being ready ourselves. The story of the talents is about using what God has given us.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [24, 30], head: "The buried talent",
       text: "The third man was afraid of his master and hid the money. He had decided the master was hard, and he never found out how generous he was. How we picture God shapes what we do with what He gives us.",
@@ -1049,6 +1071,7 @@ export default {
     { v: [17, 25], head: "Surely not I, Lord?",
       text: "Around the Passover table Jesus says that one of them will betray Him. Each one asks, \"Surely not I?\" That is a humble question. Even now He is giving Judas a chance to turn back.",
       old: [],
+      today: [{ who: "Harold Fowler", say: "The disciples each asked, \"Surely not I?\" He connects that question with the Lord's table, where people still stop and look honestly at themselves.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [26, 30], head: "Bread and cup",
       text: "Jesus takes the Passover bread and wine and gives them new meaning: His body, and His blood \"poured out for many for forgiveness of sins.\" Christians have shared this meal ever since. They finish by singing a hymn, on that of all nights.",
@@ -1109,6 +1132,7 @@ export default {
     { v: [27, 31], head: "A crown of thorns",
       text: "The soldiers dress Him up as a king for a joke. A robe, a crown, a staff, and they kneel. What they said to mock Him was true.",
       old: [],
+      today: [{ who: "Harold Fowler", say: "These soldiers were probably kept in their barracks during Passover, bored and ready for something to do. They mocked a king they did not understand.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [32, 37], head: "They crucified Him",
       text: "Simon, a visitor from North Africa, is made to carry the cross. Jesus won't drink what would dull the pain. Matthew says the hardest thing in only a few words, and the sign over His head reads, \"This is Jesus the King of the Jews.\"",
@@ -1189,6 +1213,7 @@ export default {
         ["spurgeon", "\"Where Jesus is, love becomes inflamed.\""],
         ["johnson", "In baptism, \"Father, Son, and Holy Spirit meet the believer.\""],
       ],
+      today: [{ who: "Harold Fowler", say: "The word \"therefore\" matters. The disciples could face such a huge task because all authority belongs to the One who sent them.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
   ],
 };

@@ -57,6 +57,7 @@ const sources = {
   cam_exo_36: { text: "Cambridge Bible for Schools and Colleges on Exodus 36, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/36.htm" },
   bar_exo_38: { text: "Barnes' Notes on Exodus 38, Bible Hub", url: "https://biblehub.com/commentaries/barnes/exodus/38.htm" },
   cam_exo_40: { text: "Cambridge Bible for Schools and Colleges on Exodus 40, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/40.htm" },
+  web_purple: { text: "N. Sukenik and others, a study of dyed cloth from Timna, PLOS ONE (2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7842898" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
@@ -567,6 +568,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     bg: [
       ["Gifts from willing hearts", "Moses asked for offerings from \"whoever is of a willing heart\" (35:5). Men and women brought gold, yarn, skins, wood and spices, and women spun goat's hair with skill (35:26).", "good", ["stuart", "cole"]],
       ["Skilled hands", "Israel had lived for generations in Egypt, a country famous for its craftsmen. Bezalel and others may well have learned their trades there. In Egypt that skill went into palaces, temples and tombs. Now it goes into a tent where God will live among ordinary people.", "good", ["jfb_exo_31", "cam_exo_35"]],
+      ["A recent find: real purple cloth", "In 2021 scientists reported on scraps of wool from Timna, in the desert of southern Israel, dyed with sea snails and about 3,000 years old. They are the oldest cloth of this kind known from the region. The scraps are later than Moses, but they show what costly purple (35:6) looked like.", "strong", ["web_purple"]],
     ],
     w: [["נְדִיב", "nadiv", "H5081", "willing, generous", "Giving freely from the heart, not under pressure. God loves a cheerful giver (2 Corinthians 9:7).", ["halot", "durham"]]],
     refs: [["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["1CH.29", "1 Chronicles 29:9", "The people rejoiced because they gave willingly"]],

@@ -100,7 +100,6 @@ try {
     name: "Mary",
     apiBibleKey: "k",
     nasbBibleId: "x",
-    tourSeen: true,
     setup: { done: true },
   }));
   check(

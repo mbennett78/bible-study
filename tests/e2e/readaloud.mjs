@@ -26,7 +26,6 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          tourSeen: true,
           last: { book: "JHN", chapter: 1 },
         }),
       );

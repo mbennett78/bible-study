@@ -25,3 +25,14 @@ test("the helper never labels views by church or denomination, and is careful wi
   assert.match(fn, /Never invent a quote, a source or a verse/);
   assert.match(fn, /marked as a paraphrase/);
 });
+
+test("counting the looks isn't about one person, so it runs before the check for who", () => {
+  const admin = readFileSync(
+    new URL("../../supabase/functions/family-admin/index.ts", import.meta.url),
+    "utf8",
+  );
+  const looks = admin.indexOf('action === "looks"');
+  const needsPerson = admin.indexOf("USER_ID.test(id)");
+  assert.ok(looks > 0 && needsPerson > 0);
+  assert.ok(looks < needsPerson);
+});
