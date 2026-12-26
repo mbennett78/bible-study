@@ -14,7 +14,7 @@ export default {
     ["What does the young woman call herself?", "A rose of Sharon", "A tall cedar", "A queen of gold", "A lioness", "1"],
     ["What tree is the man like among the trees?", "An apple tree", "A thorn bush", "An oak", "A palm", "3"],
     ["What is the banner over the young woman?", "Love", "A flag of war", "A crown", "A cloud", "4"],
-    ["What does the young woman compare the one she loves to, coming over the hills?", "A gazelle or young stag", "A lion", "An eagle", "A horse", "8-9"],
+    ["What does the young woman compare the one she loves to, coming over the hills?", "A young stag", "A lion", "An eagle", "A horse", "8-9"],
     ["What season is over?", "Winter", "Summer", "Spring", "Harvest", "11"],
     ["What little animals spoil the vineyards?", "Foxes", "Mice", "Rabbits", "Goats", "15"],
     ["Which line best sums up Song of Songs 2?", "The beloved calls her to come away in spring", "The groom describes his bride as a locked garden", "She searches the city at night, and a royal wedding party comes", "Ruth asks Boaz to be her family's redeemer", "1-17"],
@@ -31,7 +31,7 @@ export default {
   4: [
     ["What are the young woman's eyes like?", "Doves", "Lamps", "Stars", "Wells", "1"],
     ["What is the young woman's hair like?", "A flock of goats", "A river", "A forest", "Snow", "1"],
-    ["What are the young woman's teeth like?", "A flock of newly washed sheep", "Pearls", "Small stones", "White birds", "2"],
+    ["What are the young woman's teeth like?", "Newly washed sheep", "Small white birds", "Pearls", "Smooth stones", "2"],
     ["What does the man say about the woman he loves?", "There is no flaw in you", "You are late", "You are far away", "You are a stranger", "7"],
     ["What does the man call her?", "A locked garden", "An open gate", "A tall tower of iron", "A wild field", "12"],
     ["Which wind does the young woman call to blow on the garden?", "The north and south wind", "The sea wind", "The hot wind of Egypt", "No wind", "16"],
@@ -43,7 +43,7 @@ export default {
     ["What happened when the young woman opened the door?", "He was gone", "He came in", "It was the king", "It was morning", "6"],
     ["Who found the young woman in the city?", "The watchmen", "Her brothers", "The queen", "The shepherds", "7"],
     ["What is the man's head like?", "Pure gold", "Silver", "A stone", "A lamp", "11"],
-    ["What does the young woman call the one she loves at the end?", "My beloved and my friend", "My king", "My brother", "My teacher", "16"],
+    ["What does the young woman call the one she loves at the end?", "My beloved and my friend", "My brother and my teacher", "My king and my captain", "My shepherd and my guide", "16"],
     ["Which line best sums up Song of Songs 5?", "She opens the door too late and describes her beloved", "Wise sayings on sorrow, patience and good and bad days", "Everything repeats, and nothing is new under the sun", "They speak of going to the vineyards together", "1-16"],
   ],
   6: [

@@ -7,7 +7,7 @@ export default {
     ["What did John say he was not worthy to untie?", "The strap of Jesus' sandal", "A fishing net", "The gate of the temple", "A donkey", "27"],
     ["How did the Spirit come down on Jesus?", "Like a dove", "Like a cloud", "Like rain", "Like a flame", "32"],
     ["Who brought his brother Simon to Jesus?", "Andrew", "Philip", "James", "Nathanael", "40-42"],
-    ["What new name did Jesus give Simon?", "Cephas, which means Peter", "Barnabas", "Israel", "Paul", "42"],
+    ["What new name did Jesus give Simon?", "Cephas, which means Peter", "Barnabas, a son of comfort", "Israel, as Jacob was named", "Paul", "42"],
     ["Where did Jesus say He had seen Nathanael?", "Under a fig tree", "By the lake", "In the temple", "On a rooftop", "48"],
     ["Which line best sums up John 1?", "The Word became flesh, and the first disciples follow", "Jesus teaches at the Feast of Booths, and people disagree", "Jesus talks with a Samaritan woman at a well", "Jesus promises the Helper, and sorrow turned to joy", "1-51"],
   ],
@@ -16,7 +16,7 @@ export default {
     ["Who told Jesus that the wine had run out?", "His mother", "Peter", "The bridegroom", "The headwaiter", "3"],
     ["What did Jesus' mother tell the servants?", "To do whatever He told them", "To go and buy more wine", "To send the guests home", "To call the bridegroom", "5"],
     ["How many stone water jars were there?", "Six", "Three", "Seven", "Twelve", "6"],
-    ["What did the headwaiter say about the new wine?", "The good wine had been kept until last", "It tasted like water", "There was not enough", "It should be sold", "9-10"],
+    ["What did the headwaiter say about the new wine?", "The good wine had been kept until last", "There was not enough for all the guests", "It should be sold and not given away", "It tasted like water", "9-10"],
     ["Why did Jesus drive the sellers out of the temple?", "They had made His Father's house a place of business", "They were making too much noise", "They had come on the wrong day", "They would not share their food", "14-16"],
     ["Jesus said, \"Destroy this temple, and in three days I will raise it up.\" What temple did He mean?", "His body", "Solomon's temple", "A new temple in Galilee", "The synagogue", "19-21"],
     ["Which line best sums up John 2?", "Jesus turns water into wine", "Jesus says He is the true vine", "Jesus is arrested and brought to Pilate", "Jesus says He is the light of the world", "1-25"],
@@ -107,7 +107,7 @@ export default {
     ["What did Jesus come to give?", "Life, and plenty of it", "Riches", "A long journey", "Rest for one day", "10"],
     ["What did Jesus say about His sheep and His hand?", "No one will snatch them out of it", "It is too full", "It holds a staff of gold", "They come to it only at night", "28"],
     ["Where was Jesus walking when the leaders gathered around Him?", "In Solomon's portico", "In the garden", "On the city wall", "By the Jordan", "23"],
-    ["What did Jesus call Himself, besides the good shepherd?", "The door of the sheep", "The staff", "The well", "The field", "7"],
+    ["What did Jesus call Himself, besides the good shepherd?", "The door of the sheep", "The well of the sheep", "The owner of the field", "The staff", "7"],
     ["Which line best sums up John 10?", "Jesus says He is the good shepherd", "Jesus washes His disciples' feet", "Jesus turns water into wine", "Jesus is arrested and brought to Pilate", "1-42"],
   ],
   11: [
@@ -136,7 +136,7 @@ export default {
   13: [
     "jhn13a",
     ["Who at first did not want Jesus to wash his feet?", "Peter", "John", "Judas", "Andrew", "6-8"],
-    ["What did Jesus use to dry the disciples' feet?", "The towel around His waist", "His cloak", "A curtain", "A palm branch", "5"],
+    ["What did Jesus use to dry the disciples' feet?", "The towel around His waist", "The cloak from His shoulders", "The curtain from the window", "A palm branch", "5"],
     ["Why did Jesus say He washed their feet?", "To give them an example to follow", "Because the servants were gone", "Because it was the law", "To keep the floor clean", "14-15"],
     ["To whom did Jesus give the piece of bread He had dipped?", "Judas", "Peter", "John", "Thomas", "26"],
     ["What time was it when Judas went out?", "Night", "Noon", "Sunrise", "Midmorning", "30"],
@@ -146,7 +146,7 @@ export default {
   ],
   14: [
     "jhn14a", "jhn14b",
-    ["How does this chapter begin?", "Do not let your heart be troubled", "In the beginning", "Now it was winter", "A man had two sons", "1"],
+    ["How does this chapter begin?", "Do not let your heart be troubled", "In the beginning was the Word", "A certain man had two sons", "Now it was winter", "1"],
     ["What are there many of in the Father's house?", "Dwelling places", "Servants", "Gates", "Treasures", "2"],
     ["Which disciple asked, \"How do we know the way?\"", "Thomas", "Philip", "Peter", "Matthew", "5"],
     ["Which disciple asked Jesus to show them the Father?", "Philip", "Thomas", "Judas", "Andrew", "8"],
@@ -179,7 +179,7 @@ export default {
   17: [
     ["What is Jesus doing in this whole chapter?", "Praying", "Teaching a crowd", "Walking on the sea", "Standing before Pilate", "1"],
     ["Where did Jesus lift up His eyes when He began?", "To heaven", "To the temple", "To the mountains", "To the disciples", "1"],
-    ["How does Jesus describe eternal life?", "Knowing the only true God and Jesus Christ", "Living in Jerusalem", "Never growing old", "Having many children", "3"],
+    ["How does Jesus describe eternal life?", "Knowing the only true God and Jesus Christ", "Living in Jerusalem beside the temple", "Having many children and never growing old", "Reading every book that was ever written", "3"],
     ["What did Jesus ask the Father to do for His disciples?", "Keep them from the evil one", "Take them out of the world", "Make them rich", "Give them a kingdom on earth", "15"],
     ["What did Jesus say God's word is?", "Truth", "A secret", "A song", "A seed", "17"],
     ["Besides the disciples, for whom did Jesus pray?", "Those who would believe through their word", "Only the people of Galilee", "The kings of the earth", "The angels", "20"],
@@ -189,7 +189,7 @@ export default {
   18: [
     "jhn18a", "y-jhn18",
     ["Where did Jesus go with His disciples in this chapter?", "Across the Kidron, to a garden", "Up Mount Sinai", "To a house in Bethany", "To the Sea of Galilee", "1"],
-    ["What happened when Jesus said, \"I am He\"?", "The soldiers drew back and fell to the ground", "The lamps went out", "The disciples cheered", "It began to rain", "6"],
+    ['What happened when Jesus said, "I am He"?', "The soldiers drew back and fell to the ground", "The disciples cheered and lit more lamps", "It began to rain and the torches went out", "The soldiers let everyone go home", "6"],
     ["What was the name of the slave whose ear was cut off?", "Malchus", "Annas", "Barabbas", "Cleopas", "10"],
     ["Where was Peter standing when he was asked about Jesus?", "By a charcoal fire", "On the wall", "In the temple", "By a well", "18, 25"],
     ["What happened right after Peter denied Jesus the third time?", "A rooster crowed", "The sun set", "Soldiers arrested him", "The ground shook", "27"],
@@ -211,7 +211,7 @@ export default {
   20: [
     "jhn20a", "jhn20b", "pp17",
     ["What did Mary Magdalene see when she came to the tomb?", "The stone had been taken away", "Soldiers sleeping", "The stone still in place", "A burning lamp", "1"],
-    ["Who ran to the tomb with Peter?", "The disciple Jesus loved", "Thomas", "Nicodemus", "Andrew", "2-4"],
+    ["Who ran to the tomb with Peter?", "The disciple Jesus loved", "The disciple named Thomas", "A Pharisee named Nicodemus", "Andrew", "2-4"],
     ["What did Peter see inside the tomb?", "Linen wrappings lying there", "A golden box", "Two sleeping men", "A scroll", "6-7"],
     ["When did Mary know it was Jesus speaking to her?", "When He said her name", "When He showed His hands", "When He broke bread", "When He pointed to the tomb", "16"],
     ["What did Jesus say when He came to the disciples in the locked room?", "Peace be with you", "Why did you run?", "Where is Thomas?", "Follow Me", "19"],
@@ -223,9 +223,9 @@ export default {
     ["How many fish had the disciples caught during the night?", "None", "Twelve", "Seven", "A hundred", "3"],
     ["On which side of the boat did Jesus tell them to cast the net?", "The right side", "The left side", "The front", "The back", "6"],
     ["What did Peter do when he heard it was the Lord?", "He jumped into the sea", "He hid", "He pulled up the anchor", "He began to sing", "7"],
-    ["What did Jesus have ready for the disciples on the shore?", "Fish and bread on a charcoal fire", "A new boat", "Dry clothes", "Wine and figs", "9"],
+    ["What did Jesus have ready for the disciples on the shore?", "Fish and bread on a charcoal fire", "Wine and figs on a wooden table", "Dry clothes and a new fishing net", "Figs and honey in a basket", "9"],
     ["What did Jesus tell Peter to do each time Peter said he loved Him?", "Care for His sheep", "Go back to fishing", "Build a house", "Return to Jerusalem", "15-17"],
-    ["How does John's Gospel end?", "With the many other things Jesus did, too many for books to hold", "With a list of kings", "With a storm at sea", "With a letter to Rome", "25"],
+    ["How does John's Gospel end?", "With the many other things Jesus did", "With a list of the kings of Israel", "With a letter to the church in Rome", "With a storm at sea", "25"],
     ["Which line best sums up John 21?", "Jesus makes breakfast and asks if Peter loves Him", "Jesus says He is the way, the truth and the life", "Jesus teaches at the Feast of Booths, and people disagree", "Jesus heals a man who was sick for thirty-eight years", "1-25"],
   ],
 };

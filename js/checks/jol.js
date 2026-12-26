@@ -14,10 +14,10 @@ export default {
     "x-jol2",
     ["What was to be blown in Zion?", "A trumpet", "A flute", "A whistle", "A candle", "1"],
     ["How does God ask the people to return?", "With all their heart", "With much gold", "With an army", "With loud songs", "12"],
-    ["What does God tell the people to tear?", "Their hearts, not their clothes", "Their tents", "Their letters", "Their nets", "13"],
-    ["How is the LORD described?", "Gracious and slow to anger", "Quick to anger", "Far away", "Forgetful", "13"],
+    ["What does God tell the people to tear?", "Their hearts, not their clothes", "Their tents, not their houses", "Their nets, not their boats", "Their letters", "13"],
+    ["How is the LORD described?", "Gracious and slow to anger", "Forgetful and far away", "Quick to anger", "Hard to please", "13"],
     ["What does God promise to pay back?", "The years the locusts ate", "A lost coin", "The king's gold", "The broken walls", "25"],
-    ["Who will be delivered, or saved?", "Everyone who calls on the LORD's name", "Only the strong", "Only the priests", "Only the rich", "32"],
+    ["Who will be delivered, or saved?", "Everyone who calls on the LORD's name", "Everyone who is strong enough to fight", "Only the priests and their families", "Only the rich", "32"],
     ["Which line best sums up Joel 2?", "Return with all your heart, and God will pour out His Spirit", "A fountain to wash away sin, and a shepherd struck", "A flying scroll and a woman in a basket", "A gold lampstand and two olive trees", "1-32"],
   ],
   3: [
