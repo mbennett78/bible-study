@@ -21,6 +21,7 @@ export const LIBRARY = [
     title: "Classes and questions",
     people: [
       { id: "knechtle", name: "Cliffe Knechtle", who: "Pastor who answers students' questions", channel: "@givemeananswer" },
+      { id: "comfort", name: "Ray Comfort", who: "Evangelist and author, Living Waters", channel: "@livingwaters" },
       { id: "redpen", name: "Red Pen Logic", who: "Tim Barnett answers online claims", channel: "@RedPenLogic" },
       { id: "wvbs", name: "World Video Bible School", who: "Bible classes, book by book", channel: "worldvbs" },
       { id: "wretched", name: "Wretched", who: "Todd Friel, pastor and show host", channel: "@WretchedNetwork" },
