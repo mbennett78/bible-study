@@ -79,8 +79,11 @@ const REF_ABBR = {
   revelation: "REV",
   revelations: "REV",
 };
+
 const REF_RE =
   /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
+
+// Finds the book from how someone typed it, such as "1 cor" or "Jn".
 function refBook(num, word) {
   const n = num ? num.trim()[0] : "";
   const w = norm(word);
@@ -92,6 +95,7 @@ function refBook(num, word) {
   return a.length === 2 && !n ? null : BOOK_BY_ID[id] || null;
 }
 
+// Every Bible reference in some writing, each one once.
 export function scanRefs(text) {
   const out = [],
     seen = new Set();
@@ -114,6 +118,8 @@ export function scanRefs(text) {
 // or "“For God…” John 3:16 (NASB)"). Returns a verse card with the words exactly as pasted.
 const VERSION_TAGS =
   /\(?\b(NASB(?:1995|2020)?|NASB95|LSB|ESV|KJV|NKJV|NIV|CSB|HCSB|NLT|NRSV|RSV|ASV|AMP|MSG|NET|WEB)\b\)?/;
+
+// If the pasted words are one verse with its reference, takes them apart. Otherwise null.
 export function scriptureFromPaste(text) {
   const t = String(text || "").trim();
   if (t.length < 20 || t.length > 2500) return null;
@@ -132,8 +138,10 @@ export function scriptureFromPaste(text) {
   return { ref: `${r.book}.${r.chapter}.${r.verse}${r.end ? `-${r.end}` : ""}`, text: words, ver };
 }
 
+// A reference as a button that opens the passage.
 export const refButton = (r, text = `📖 ${r.name}`) =>
   `<button type="button" class="ref-link" data-peek="${r.book}.${r.chapter}.${r.verse}.${r.end}">${esc(text)}</button>`;
+
 // Turns references in already-escaped text into buttons.
 export function linkRefs(html) {
   return html.replace(REF_RE, (whole, num, word, ch, v, end) => {
@@ -148,6 +156,8 @@ export function linkRefs(html) {
 
 // A small window with the passage, so a note (or a class) can stay open underneath.
 const peekSheet = document.createElement("dialog");
+
+// Shows a passage in a small window, without leaving the page.
 async function refPeek(key) {
   const [book, c, v, end] = key.split(".");
   const chapter = Number(c),
@@ -185,6 +195,7 @@ async function refPeek(key) {
   }
 }
 
+// Any reference button in the app opens that window. Runs once, when the app starts.
 export function initScriptureLinks() {
   peekSheet.className = "word-sheet peek-sheet";
   peekSheet.setAttribute("aria-label", "Passage");

@@ -2,6 +2,7 @@
 import { TRIVIA } from "./trivia-bank.js";
 import { CHECKS } from "./checks.js";
 
+// Puts a list in a random, fair order.
 const shuffle = (arr) => {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {

@@ -89,8 +89,10 @@ export const DEVOTIONS = [
   ["What are you looking forward to in heaven?", "Thank You, Lord, for the hope of a home with You where there are no more tears."],
 ];
 
+// January 1 is day 1.
 const dayOfYear = (d = new Date()) => Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
 
+// Today's verse, readings, question and prayer. Everyone sees the same ones on the same day.
 export function dailyToday(d = new Date()) {
   if (Number.isNaN(d.getTime?.())) d = new Date(); // a bad date never breaks a page
   const n = dayOfYear(d);

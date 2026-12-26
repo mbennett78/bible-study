@@ -49,11 +49,14 @@ export const FEATURES = [
     hint: "How often and when you've opened each chapter, under the chapter title",
   },
 ];
+
 const QM_GROUPS = [
   ["reading", "Under each chapter", ["listen", "notes", "trivia", "journal", "visits"]],
   ["journal", "Journal and games", ["diary", "games"]],
   ["friends", "Buddy and decorations", ["buddy", "buddyvisits", "mascot", "vines", "pathmargin"]],
 ];
+
+// Draws the switches for showing or hiding features.
 function renderQuickMenu() {
   const shown = store.get("show") || {};
   const featOn = (f) => (f.off ? shown[f.id] === true : shown[f.id] !== false);
@@ -97,6 +100,7 @@ export function setBuddyName(v) {
   if ($("#buddyNameInput") && document.activeElement !== $("#buddyNameInput")) $("#buddyNameInput").value = n;
 }
 
+// The study buddy's own switches, in Settings.
 function renderBuddyToggles() {
   const shown = store.get("show") || {};
   const on = (id) =>
@@ -127,6 +131,7 @@ function renderBuddyToggles() {
     );
 }
 
+// Connects the ⋮ menu. Runs once, when the app starts.
 export function initQuickMenu() {
   renderBuddyToggles();
   $("#menuBtn").addEventListener("click", () => {

@@ -10,6 +10,7 @@ import { loadStrongs } from "./strongs.js";
 
 /* ---------- Book & chapter picker ---------- */
 const picker = $("#picker");
+
 // The book picker works like a study Bible app: square tiles for every book, colored by
 // section, Old Testament then New. Tap a book for its introduction and chapters, then a
 // chapter for its verses. Typing is optional.
@@ -25,9 +26,14 @@ const BOOK_GROUPS = [
   ["gen", "General Letters", "HEB", "JUD"],
   ["rev", "Revelation", "REV", "REV"],
 ];
+
+// Where a book comes in the Bible: Genesis is 0.
 export const bookIndex = (id) => BOOKS.findIndex((b) => b.id === id);
+
+// The group a book belongs to, such as the Gospels.
 const groupOf = (id) =>
   BOOK_GROUPS.find(([, , a, z]) => bookIndex(id) >= bookIndex(a) && bookIndex(id) <= bookIndex(z));
+
 const SHORT_NAMES = {
   "Song of Songs": "Song",
   Lamentations: "Lament&shy;ations",
@@ -46,6 +52,7 @@ const SHORT_NAMES = {
   Revelation: "Reve&shy;lation",
 };
 
+// A book's name, shortened to fit on its tile.
 function tileName(name) {
   const m = name.match(/^(\d) (.+)$/);
   if (m) return `${m[1]} ${SHORT_NAMES[m[2]] || esc(m[2])}`;
@@ -53,6 +60,8 @@ function tileName(name) {
 }
 
 let pickerBookOpen = null; // the book whose chapters are showing, so Back from verses returns there
+
+// Step 1 of the picker: every book, as tiles.
 function pickerBooks() {
   pickerBookOpen = null;
   $("#pickerTitle").textContent = "Books";
@@ -75,6 +84,7 @@ function pickerBooks() {
   $("#pickerBody").scrollTop = 0;
 }
 
+// Step 2: the chapters of the chosen book.
 function pickerChapters(bookId) {
   const b = BOOK_BY_ID[bookId],
     intro = INTROS[bookId];
@@ -96,6 +106,7 @@ function pickerChapters(bookId) {
   $("#pickerBody").scrollTop = 0;
 }
 
+// Step 3: the verses of the chosen chapter, or the whole chapter.
 async function pickerVerses(bookId, chapter) {
   const b = BOOK_BY_ID[bookId];
   pickerBookOpen = bookId;
@@ -137,6 +148,7 @@ export function verseInView() {
     : 1;
 }
 
+// Scrolls to a verse and lights it up for a moment.
 export function goToVerse(v) {
   const mark = [...$("#reader").querySelectorAll(".v, .verse-num, .chapter-num, [data-number]")].find(
     (m) => (m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10)) === v,
@@ -147,6 +159,7 @@ export function goToVerse(v) {
   setTimeout(() => mark.classList.remove("verse-flash"), 2600);
 }
 
+// Chapter numbers to tap, showing which are read and which one is open.
 export function chapterButtons(b) {
   const here = store.get("last");
   return Array.from({ length: b.chapters }, (_, i) => i + 1)
@@ -164,6 +177,7 @@ export function chapterButtons(b) {
 
 /* ---------- Finding a passage by typing ---------- */
 export const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+
 const ALIASES = {
   psalm: "PSA",
   ps: "PSA",
@@ -179,6 +193,7 @@ const ALIASES = {
   phil: "PHP",
   philemon: "PHM",
 };
+
 // "rom 8", "1 john 3", "psalm 23", "gen" -> matching books, with the chapter if one was typed.
 export function findRefs(text) {
   const m = text.trim().match(/^(.*?)(?:\s+(\d+))?(?:\s*:\s*(\d+).*)?$/);
@@ -197,6 +212,7 @@ export function findRefs(text) {
   }));
 }
 
+// Opens the picker at the list of books.
 export function openPicker() {
   $("#pickerSearch").value = "";
   pickerBooks();
@@ -213,6 +229,8 @@ export async function jumpTo(r) {
 // The picker always keeps your place (see goPassage). From "Jump to another passage" it opens a
 // new tab even for the very next chapter.
 let pickNewTab = false;
+
+// A passage was chosen: open it here, in a new tab or beside this one.
 function pickerGo(book, chapter, verse = 0) {
   const newTab = pickNewTab,
     beside = splitPick;
@@ -231,10 +249,12 @@ function pickerGo(book, chapter, verse = 0) {
   return (newTab ? openPassageTab : goPassage)(book, chapter, verse);
 }
 
+// The next passage chosen opens in a tab of its own.
 export const setPickNewTab = (value) => {
   pickNewTab = value;
 };
 
+// Connects the picker's buttons and its search box. Runs once, when the app starts.
 export function initPassagePicker() {
   $("#refButton").addEventListener("click", openPicker);
   $("#pickerBack").addEventListener("click", () => {
@@ -249,6 +269,7 @@ export function initPassagePicker() {
   picker.addEventListener("click", (e) => {
     if (e.target === picker) picker.close();
   });
+  // Typing a passage, such as "john 3 16"
   $("#pickerSearch").addEventListener("input", () => {
     const v = $("#pickerSearch").value.trim();
     if (!v) {
@@ -283,6 +304,7 @@ export function initPassagePicker() {
     pickNewTab = setSplitPick(false);
     $("#pickerTitle").dataset.jump = "";
   });
+  // The arrows at the top: the chapter before, and the chapter after
   $("#topPrev").addEventListener("click", () => {
     const { book, chapter } = store.get("last");
     const p = neighbors(book, chapter).prev;

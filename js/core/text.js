@@ -17,6 +17,8 @@ const CACHE_KEY = "bible-study:recent";
 const CACHE_MAX = 40;
 const CACHE_FRESH_MS = 14 * 24 * 60 * 60 * 1000;
 const CACHE_LIMIT_MS = 30 * 24 * 60 * 60 * 1000;
+
+// The chapters saved on this device that are still allowed to be kept.
 const cacheAll = () => {
   try {
     return (JSON.parse(localStorage.getItem(CACHE_KEY)) || []).filter(
@@ -27,10 +29,12 @@ const cacheAll = () => {
   }
 };
 
+// The saved copy of one chapter, or null.
 function cacheGet(id) {
   return cacheAll().find((c) => c.id === id) || null;
 }
 
+// Saves a chapter for offline reading, staying within the publishers' limits.
 function cachePut(entry) {
   try {
     const list = cacheAll().filter((c) => c.id !== entry.id);
@@ -48,6 +52,8 @@ function cachePut(entry) {
 // So at most 3 ESV chapters are kept, and never more than half of a book's chapters
 // (one-chapter books are allowed whole). The newest are kept.
 const ESV_KEEP = 3;
+
+// Keeps only as much of the ESV as its publisher allows an app to store.
 function withinEsvLimits(list) {
   let kept = 0;
   const perBook = {};
@@ -66,6 +72,8 @@ function withinEsvLimits(list) {
 // The Lockman Foundation allows no more than 1,000 NASB verses to be stored, so saved NASB
 // chapters stop at 900 verses (the newest are kept).
 const NASB_KEEP_VERSES = 900;
+
+// Keeps only as much of the NASB as its publisher allows an app to store.
 function withinNasbLimits(list) {
   let verses = 0;
   return list.filter((c) => {
@@ -85,7 +93,10 @@ const randomId = () =>
     ? crypto.randomUUID()
     : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`
   ).replace(/-/g, "");
+
 let fumsVisit = "";
+
+// Tells API.Bible that a chapter was read, as its terms ask. It counts reads, not people's names.
 export function reportFums(token) {
   if (!token || !navigator.onLine) return;
   let device = "";
@@ -114,6 +125,8 @@ class TextError extends Error {
 // Stands in for a key on a family member's device: "ask through the family's Supabase".
 export const FAMILY = "family";
 let familyFetch = null; // (source, path) => { status, data }; set by the app when sign-in is on
+
+// app.js hands over the function that fetches a chapter through the family's Supabase.
 export function setFamilyFetch(fn) {
   familyFetch = fn;
 }
@@ -125,6 +138,7 @@ async function viaFamily(source, path) {
   return { status: r.status, ok: r.status >= 200 && r.status < 300, json: async () => r.data };
 }
 
+// Asks API.Bible for something, trying each address in turn until one answers.
 async function apiBible(path) {
   const key = store.get("apiBibleKey");
   if (!key) throw new TextError("Add your API.Bible key in Settings to read the NASB.", "nokey");
@@ -194,7 +208,9 @@ export function versionName(b) {
   return b.abbr;
 }
 
+// Is this Bible an edition of the NASB?
 const isNasb = (b) => /NASB/i.test(b.abbr) || /New American Standard/i.test(b.name);
+
 // The NASB to start with: the 2020 edition when the plan has it, otherwise any NASB.
 export function pickNasb(bibles) {
   const all = bibles.filter(isNasb);
@@ -206,6 +222,7 @@ export function pickNasb(bibles) {
   );
 }
 
+// Which NASB edition to read: the saved one, or the best match in the family's plan.
 async function nasbBibleId() {
   let bibleId = store.get("nasbBibleId");
   if (!bibleId) {
@@ -245,6 +262,7 @@ export async function searchBible(query, limit = 20) {
 const CHAPTER_QUERY =
   "content-type=html&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true&include-verse-spans=false";
 
+// One chapter of the NASB.
 async function nasbChapter(book, ch) {
   const json = await apiBible(`/bibles/${await nasbBibleId()}/chapters/${book}.${ch}?${CHAPTER_QUERY}`);
   return {
@@ -272,11 +290,14 @@ async function otherChapter(bibleId, book, ch) {
 // range ("Jude 1:1-25"), because "Jude 1" could be read as verse 1 instead of chapter 1.
 const ESV_NAMES = { SNG: "Song of Solomon" };
 const ESV_ONE_CHAPTER = { OBA: 21, PHM: 25, "2JN": 13, "3JN": 15, JUD: 25 }; // verses in the ESV
+
+// How the ESV website wants a chapter written. One-chapter books need their verses spelled out.
 export function esvQuery(book, ch) {
   const name = ESV_NAMES[book] || BOOK_BY_ID[book].name;
   return ESV_ONE_CHAPTER[book] ? `${name} 1:1-${ESV_ONE_CHAPTER[book]}` : `${name} ${ch}`;
 }
 
+// One chapter of the ESV.
 async function esvChapter(book, ch) {
   const key = store.get("esvKey");
   if (!key) throw new TextError("Add your ESV key in Settings to read the ESV.", "nokey");
@@ -311,6 +332,10 @@ async function esvChapter(book, ch) {
   };
 }
 
+// Gets a chapter to read, in any version. Step by step:
+//   1. A fresh saved copy on this device is used right away.
+//   2. Otherwise fetch it, and save it for next time.
+//   3. With no connection, or when the month's reads are used up, an older saved copy will do.
 export async function getChapter(version, book, ch) {
   // The NASB's saved copy is tied to the edition (1995 or 2020), so changing editions never
   // shows the other one's words.
@@ -349,6 +374,7 @@ export async function saveAhead(version, list) {
   }
 }
 
+// The same chapter on BibleGateway.com, for the "open elsewhere" link.
 export function bibleGatewayUrl(version, book, ch) {
   const extra =
     version.startsWith("B:") && (store.get("extraBibles") || []).find((b) => `B:${b.id}` === version);

@@ -11,6 +11,7 @@ import { pathIndex } from "./study-paths.js";
 /* ---------- Read aloud & drive mode ---------- */
 export const driveOn = () => store.get("modes").drive;
 export let reader;
+
 // Reader voice choice, in Settings and on the Drive screen. Voices arrive a moment after load on some devices.
 function fillVoices() {
   const voices = listVoices();
@@ -29,6 +30,8 @@ function fillVoices() {
 }
 
 let wakeLock = null;
+
+// Keeps the screen on while a chapter is read aloud, where the device allows it.
 async function keepAwake(on) {
   try {
     if (on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
@@ -41,6 +44,7 @@ async function keepAwake(on) {
   }
 }
 
+// What someone can say while listening, and what each one does.
 const commands = new Commands([
   [
     ["next"],
@@ -64,6 +68,8 @@ const commands = new Commands([
     },
   ],
 ]);
+
+// The chapter to read next: along their study, or simply the next one.
 function nextTarget() {
   const { book, chapter } = store.get("last");
   const path = store.get("activePath");
@@ -71,6 +77,7 @@ function nextTarget() {
   return neighbors(book, chapter).next;
 }
 
+// Leaves drive mode and goes quiet.
 function closeDrive() {
   $("#drive").hidden = true;
   document.body.classList.remove("drive-open");
@@ -79,6 +86,7 @@ function closeDrive() {
   keepAwake(false);
 }
 
+// Keeps drive mode's big buttons and its words up to date.
 export function updateDrive(state) {
   if ($("#drive").hidden) return;
   const { book, chapter } = store.get("last");
@@ -109,6 +117,7 @@ export function syncNarrator(src) {
         : "";
 }
 
+// Makes the button say Read aloud, Loading or Pause.
 export function syncPlayBtn(playing, loading = false) {
   const btn = $("#playBtn");
   btn.setAttribute("aria-pressed", String(playing));
@@ -116,6 +125,7 @@ export function syncPlayBtn(playing, loading = false) {
   $("#playIcon").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
 }
 
+// Changes the reading speed everywhere it's shown.
 export function setRate(r) {
   store.set("voiceRate", r);
   reader.setRate(r);
@@ -138,6 +148,8 @@ export function setDrive(on) {
 // Sleep timer and repeat, for listening at bedtime or on a long drive.
 let sleepAt = 0,
   sleepTimer = 0;
+
+// Says when the sleep timer will stop the reading.
 function syncSleepNote() {
   const n = $("#sleepNote");
   if (!n) return;
@@ -150,6 +162,7 @@ function syncSleepNote() {
         : "";
 }
 
+// Builds the reader and connects its controls. Runs once, when the app starts.
 export function initReadAloud() {
   reader = new Reader({
     // Follow along: the paragraph being read is highlighted, so people who can't hear well can keep their place.
@@ -175,6 +188,7 @@ export function initReadAloud() {
       syncPlayBtn(state === "playing" || state === "loading", state === "loading");
       updateDrive(state);
     },
+    // A chapter ended: stop for the sleep timer, repeat it, or go on to the next.
     onEnd() {
       // Sleep timer set to "end of this chapter": stop here.
       if (sleepAt === "chapter") {

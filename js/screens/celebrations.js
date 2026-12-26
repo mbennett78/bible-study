@@ -30,12 +30,14 @@ export function celebrate(size = "big") {
   confetti(size === "small" ? 50 : 120);
 }
 
+// A simple check mark, for people who have turned the animations off.
 function quietCheck() {
   const el = Object.assign(document.createElement("div"), { className: "quiet-check", textContent: "✓" });
   document.body.append(el);
   setTimeout(() => el.remove(), 1400);
 }
 
+// Drops confetti down the screen. Skipped when someone has asked for less motion.
 function confetti(count = 120) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = $("#confetti"),
@@ -76,6 +78,8 @@ function confetti(count = 120) {
 /* ---------- Friendly lamb (Animated style) ---------- */
 let mascotTimer;
 export let friendWhich = "lamb";
+
+// Shows or hides the friendly animal in the corner, to match the look and settings.
 export function updateMascot() {
   $("#mascot").hidden =
     store.get("style") !== "animated" ||
@@ -104,10 +108,12 @@ export function mascotSay(text) {
   }, 6000);
 }
 
+// Switches between the lamb and the donkey.
 export const setFriendWhich = (value) => {
   friendWhich = value;
 };
 
+// Tapping the animal gets a cheerful line.
 export function initCelebrations() {
   $("#mascot").addEventListener("click", () =>
     mascotSay(

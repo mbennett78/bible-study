@@ -11,8 +11,14 @@ import { openVerseSheet, verseNoteFor } from "./verse-tools.js";
 // On a phone or portrait iPad, a small card rides at the bottom of the Scripture and changes as you
 // scroll. With the notes beside the text (wide iPad), the notes column scrolls to the same verse.
 const follow = document.createElement("div");
+
 let followKey = "",
   followOpen = false;
+
+// Shows the study note that goes with the verse on screen. Three cases:
+//   1. Not reading, or notes are turned off: hide it.
+//   2. A wide screen, where the notes sit beside the text: light up the matching one.
+//   3. Otherwise: show the note in a small bar that opens with a tap.
 export function updateFollow() {
   const view = $("#view-read");
   if (!view || view.hidden || !$("#reader") || split.isOpen()) {
@@ -77,10 +83,13 @@ export function updateFollow() {
 }
 
 let followTick = 0;
+
+// Clears the remembered verse, so the next update draws the note again.
 export const setFollowKey = (value) => {
   followKey = value;
 };
 
+// Builds the bar and updates it as the page scrolls. Runs once, when the app starts.
 export function initFollowAlong() {
   follow.id = "follow";
   follow.className = "follow";

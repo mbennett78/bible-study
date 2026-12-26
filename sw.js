@@ -1,7 +1,8 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v489";
+const VERSION = "bible-study-shell-v491";
 
+// ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
 
 // prettier-ignore
@@ -64,6 +65,7 @@ self.addEventListener("install", (e) => {
       .then(() => self.skipWaiting()),
   );
 });
+
 // Study data and pictures are kept as they're opened, apart from the app's own files, so a new
 // release doesn't throw them away.
 const OPENED = "bible-study-opened";
@@ -88,6 +90,7 @@ self.addEventListener("activate", (e) => {
     })(),
   );
 });
+
 // Network first for the app's own files, so updates show up; fall back to cache offline.
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);

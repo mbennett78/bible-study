@@ -105,29 +105,36 @@ export const CATEGORIES = [
     comfort: ["Every song has a wrong note sometimes.", "Now you know the tune!"],
   },
 ];
+
 export const NEED_PER_JEWEL = 2; // right answers in a category to win its jewel
 const CANDLE_SECS = 20;
 export const HEARTS = 3;
 export const MAX_ROUNDS = 40; // a family game always ends
+
 export const BUDDY_LEVELS = [
   ["easy", "Easy", 0.5],
   ["fair", "Fair", 0.65],
   ["tough", "Tough", 0.78],
 ];
+
 export const LAMP_FULL = 3; // right answers that fill the lamp
+
 export const STREAK_REWARDS = [
   [3, "Hot streak!", 10],
   [5, "On fire!", 20],
   [10, "Unstoppable!", 50],
 ];
+
 export const BONUS_EVERY = 6,
   BONUS_QS = 3,
   BONUS_SECS = 10,
   BONUS_COINS = 20;
+
 const HELPS = {
   half: { cost: 30, label: "Take away 2", icon: "✂️" },
   time: { cost: 20, label: "+10 seconds", icon: "🕯️" },
 };
+
 const QUEST_BADGES = [
   ["firstJewel", "First jewel", "💎", "Win your first jewel"],
   ["firstWin", "Winner", "🏆", "Win a game"],
@@ -145,11 +152,16 @@ const QUEST_BADGES = [
 // A finish-the-verse question ("...like a ___ years.") belongs with Quill's Books & Verses,
 // even when the practice quiz files it under Stories and sayings.
 const isVerseBlank = (q) => !q.topic && /^["“]/.test(q.q) && /_{2,}/.test(q.q);
+
+// The kind of question this is. Fill-in-the-verse questions count as Books & Verses.
 export const categoryOf = (q) =>
   (isVerseBlank(q)
     ? CATEGORIES.find((c) => c.id === "books")
     : CATEGORIES.find((c) => c.topics.includes(topicOf(q)))) || CATEGORIES[2];
+
+// Every question of one kind.
 export const questionsFor = (catId) => TRIVIA.filter((q) => categoryOf(q).id === catId);
+
 // A question from this category the person hasn't seen lately (or any, once all are seen).
 export function pickQuestion(catId, seen = [], rand = Math.random, reported = []) {
   const all = questionsFor(catId).filter((q) => !reported.includes(q.id));
@@ -161,6 +173,8 @@ export function pickQuestion(catId, seen = [], rand = Math.random, reported = []
 // Levels: every right answer counts. Level n needs 10 × (1 + 2 + … + (n − 1)) right answers,
 // so early levels come quickly and later ones take real play.
 const LEVEL_TITLES = ["Seeker", "Learner", "Reader", "Scribe", "Teacher", "Scholar", "Sage", "Wise elder"];
+
+// The level that goes with a number of right answers. Each level takes ten more than the last.
 export function levelOf(right = 0) {
   let n = 1;
   while (right >= 5 * n * (n + 1)) n++;
@@ -186,7 +200,10 @@ export const MISSIONS = [
   { id: "buddy", goal: 1, text: "Beat Buddy at any level" },
   ...CATEGORIES.map((c) => ({ id: `cat-${c.id}`, goal: 3, text: `Get 3 right in ${c.name} with ${c.who}` })),
 ];
+
 const MISSION_COINS = 30;
+
+// Three missions for the day. The date picks them, so they stay the same until tomorrow.
 export function missionsFor(day) {
   let h = 7;
   for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -209,6 +226,8 @@ export function chestCoins(daysInRow, rand = Math.random) {
 // one from every category, plus three more. No helps, so it's fair. A right answer scores 10,
 // plus up to 10 for speed, so a tie on right answers goes to the quicker player.
 export const DUEL_QS = 10;
+
+// The ten questions for a family duel. Both players get the same ones.
 export function duelQuestions(rand = Math.random, reported = []) {
   const cats = CATEGORIES.map((c) => c.id);
   while (cats.length < DUEL_QS) cats.push(CATEGORIES[Math.floor(rand() * CATEGORIES.length)].id);
@@ -224,8 +243,10 @@ export function duelQuestions(rand = Math.random, reported = []) {
   return ids;
 }
 
+// Points for one duel question. A quicker answer earns more.
 export const duelPoints = (right, msLeft, totalMs) =>
   right ? 10 + Math.round(10 * Math.max(0, Math.min(1, msLeft / totalMs))) : 0;
+
 // One duel as I see it: whose turn, and who won once both have played.
 export function duelView(d, uid) {
   const me = d.from_id === uid ? "from" : "to",
@@ -261,6 +282,7 @@ export function buddyTurn(level = "fair", rand = Math.random) {
   return { right: rand() < p, ms: 2500 + Math.floor(rand() * 6500) };
 }
 
+// A player at the start of a game.
 export const newPlayer = (name, kind = "person") => ({
   name,
   kind,
@@ -274,10 +296,16 @@ export const newPlayer = (name, kind = "person") => ({
   hearts: HEARTS,
   lamp: 0,
 });
+
+// The jewels a player still needs.
 export const missingJewels = (p) => CATEGORIES.filter((c) => !p.jewels[c.id]);
+
 // A person (not Buddy) gets a bonus round after every sixth question they answer.
 export const bonusDue = (p) => p.kind === "person" && p.asked > 0 && p.asked % BONUS_EVERY === 0;
+
+// How many jewels a player has.
 export const jewelCount = (p) => CATEGORIES.filter((c) => p.jewels[c.id]).length;
+
 // Record one answer. Returns what happened: { jewel, won, out, streak }.
 // A "jewel try" (from a full lamp) wins the jewel with one right answer.
 export function answer(game, player, catId, right, coins = 0, { jewelTry = false } = {}) {
@@ -325,6 +353,8 @@ const jewelSvg = (
 ) => `<span class="q-jewel${have ? " have" : ""}" style="--jc:${c.color}" title="${c.name}">
   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15 L14 7 H26 L32 15 L20 34 Z" class="jw-body"/><path d="M8 15 H32 M14 7 L17 15 L20 34 L23 15 L26 7" class="jw-cut"/><path d="M15 9 L13 14" class="jw-shine"/></svg>
   ${have ? "" : `<i class="q-pips">${Array.from({ length: NEED_PER_JEWEL }, (_, i) => `<b class="${i < progress ? "on" : ""}"></b>`).join("")}</i>`}</span>`;
+
+// Draws the wheel, with a slice for each kind of question.
 function wheelSvg() {
   const n = CATEGORIES.length,
     r = 100,
@@ -359,8 +389,10 @@ function wheelSvg() {
   <path d="M110 2 L98 -14 H122 Z" class="q-pointer" transform="translate(0 16)"/></svg>`;
 }
 
+// Draws the candle that times each question.
 const candle = () =>
   `<span class="q-candle" aria-hidden="true"><svg viewBox="0 0 40 90"><ellipse class="qc-glow" cx="20" cy="18" rx="16" ry="16"/><path class="qc-flame" d="M20 4 C 25 12, 25 18, 20 22 C 15 18, 15 12, 20 4 Z"/><rect class="qc-wick" x="19.2" y="21" width="1.6" height="5"/><rect class="qc-wax" x="11" y="26" width="18" height="58" rx="3"/><rect class="qc-dish" x="4" y="83" width="32" height="5" rx="2.5"/></svg></span>`;
+
 // A cute little character for each category: a round friend in the category's color,
 // wearing its emblem. Each one has its own shape so they're easy to tell apart.
 const CRITTER_BODY = {
@@ -372,11 +404,14 @@ const CRITTER_BODY = {
   history: '<ellipse cx="50" cy="60" rx="36" ry="32"/>',
   arts: '<path d="M50 24 C74 24 86 42 84 62 C82 84 68 94 50 94 C32 94 16 84 16 62 C14 42 26 24 50 24Z"/>',
 };
+
 const MOUTH = {
   "": '<path d="M42 73 Q50 81 58 73" fill="none" stroke="#1d2550" stroke-width="3" stroke-linecap="round"/>',
   happy: '<path d="M39 70 Q50 88 61 70 Z" fill="#1d2550"/><path d="M44 78 Q50 83 56 78" fill="#ff7aa8"/>',
   sad: '<path d="M42 79 Q50 71 58 79" fill="none" stroke="#1d2550" stroke-width="3" stroke-linecap="round"/><path class="qcr-tear" d="M30 64 Q27 70 30 73 Q33 70 30 64Z" fill="#8fd3ff"/>',
 };
+
+// Draws the friend who goes with a kind of question.
 const critter = (
   c,
   cls = "",
@@ -391,10 +426,14 @@ const critter = (
     <ellipse cx="29" cy="70" rx="5" ry="3" fill="#ff7aa8" opacity=".55"/><ellipse cx="71" cy="70" rx="5" ry="3" fill="#ff7aa8" opacity=".55"/>
     ${MOUTH[mood] || MOUTH[""]}</svg>
   <b class="qcr-hat">${c.icon}</b></span>`;
+
+// The study buddy, small, for playing against.
 const buddyFace = (cls = "") =>
   `<span class="buddy buddy-inline ${cls}" aria-hidden="true">${BUDDY_SVG}</span>`;
+
 const RIGHT = ["Right!", "Yes!", "You got it!", "Well done!", "Amen!", "Spot on!"];
 const WRONG = ["Not quite!", "Good try!", "So close!", "Now you know!"];
+
 // What each friend on the wheel says when the wheel lands on them.
 const SAYS = {
   people: ["Who's who in the Bible?", "Name that person!", "Meet someone famous!"],
@@ -405,17 +444,28 @@ const SAYS = {
   history: ["Back in time we go!", "Kings and kingdoms!", "Long, long ago..."],
   arts: ["Sing it, paint it, play it!", "Music and making!", "Harps and hymns!"],
 };
+
 const BUDDY_CHEER = ["Nice one!", "Ooh, you're good!", "I knew that one too... I think!", "Well played!"];
+
 const BUDDY_TEASE = [
   "Phew, my turn!",
   "Tricky one!",
   "I'd have guessed that too.",
   "Don't worry, it was a hard one!",
 ];
+
+// The lamp that fills with each right answer.
 const lampHtml = (p) =>
   `<span class="q-lamp${(p.lamp || 0) >= LAMP_FULL ? " full" : ""}" title="Fill the lamp to choose a jewel" aria-label="Lamp ${p.lamp || 0} of ${LAMP_FULL}">🪔${Array.from({ length: LAMP_FULL }, (_, i) => `<b class="${i < (p.lamp || 0) ? "on" : ""}"></b>`).join("")}</span>`;
 
 /* ---------- The game window ---------- */
+// Builds Bible Spin. The screens, in the order someone meets them:
+//   1. home and setupMode: choose how to play.
+//   2. board and spin: the jewels and the wheel.
+//   3. ask and feedback: a question, then how it went.
+//   4. bonusIntro, bonusQ and bonusEnd: a quick extra round.
+//   5. duelHome to duelResult: playing someone in the family.
+//   6. end: who won, and what was earned.
 export function createQuest({
   store,
   esc,
@@ -435,6 +485,7 @@ export function createQuest({
   dlg.setAttribute("aria-label", "Bible Spin");
   document.body.append(dlg);
 
+  // Everything this person has saved from the game, with starting values filled in.
   const mine = () => ({
     coins: 0,
     earned: 0,
@@ -469,6 +520,7 @@ export function createQuest({
   const missionText = (id) => (MISSIONS.find((x) => x.id === id)?.text || "").replace("Buddy", B());
   let doneNow = [],
     levelUp = 0;
+  // Counts toward one of today's missions.
   function progress(id, by = 1) {
     if (!game || game.mode === "family") return;
     const list = daily(),
@@ -481,6 +533,7 @@ export function createQuest({
       save({ missions: list, coins: m.coins + MISSION_COINS, earned: m.earned + MISSION_COINS });
     } else save({ missions: list });
   }
+  // Counts a right answer toward the next level.
   function addRight() {
     if (!game || game.mode === "family") return;
     const was = mine().rightTotal || 0,
@@ -488,6 +541,7 @@ export function createQuest({
     save({ rightTotal: was + 1 });
     if (levelOf(was + 1).n > before) levelUp = levelOf(was + 1).n;
   }
+  // Good news to show: finished missions and new levels.
   const notes = () => {
     const d = doneNow.splice(0),
       lv = levelUp;
@@ -514,15 +568,18 @@ export function createQuest({
       const c = dlg.querySelector("[data-sound]");
       if (c) c.checked = mine().sound;
     });
+  // True when things should keep still.
   const reduce = () => !lively() || matchMedia("(prefers-reduced-motion: reduce)").matches;
   let game = null,
     tick = 0,
     waits = [];
+  // Does something after a pause, and can be called off if the game is closed.
   const later = (fn, ms) => {
     const t = setTimeout(fn, reduce() ? Math.min(ms, 400) : ms);
     waits.push(t);
     return t;
   };
+  // Stops the candle and anything waiting to happen.
   const stop = () => {
     clearInterval(tick);
     tick = 0;
@@ -542,6 +599,7 @@ export function createQuest({
     game = null;
   });
 
+  // Puts a screen in the window, with the coins and Close at the top.
   function paint(html) {
     dlg.classList.toggle("still", reduce());
     dlg.innerHTML = `<div class="q-top"><span class="q-coins" aria-label="${mine().coins} coins">🪙 <b>${mine().coins.toLocaleString()}</b></span><span class="q-title">Bible Spin</span>${sndBtn()}<button type="button" class="q-x" data-close aria-label="Close">×</button></div><div class="q-body">${html}</div>`;
@@ -642,6 +700,7 @@ export function createQuest({
     dlg.querySelector("[data-back]").onclick = home;
   }
 
+  // The badges earned, and those still to win.
   function badges() {
     const m = mine();
     paint(`<div class="q-badges"><h2>My badges</h2><p class="q-tag">${m.played} games · ${m.won} wins · ${m.jewels} jewels · ${m.earned.toLocaleString()} coins earned</p>
@@ -711,11 +770,13 @@ export function createQuest({
     draw();
   }
 
+  // Starts a game and shows its first screen.
   function start(mode, players, level = "fair") {
     game = { mode, players, level, turn: 0, rounds: 0, over: false, startCoins: mine().coins };
     if (!dlg.open) dlg.showModal();
     mode === "family" ? passTo() : board();
   }
+  // Whose turn it is
   const current = () => game.players[game.turn];
 
   /* The board: jewels, hearts, and the wheel */
@@ -767,6 +828,7 @@ export function createQuest({
     else dlg.querySelector("[data-spin]").onclick = go;
   }
 
+  // Spins the wheel, then asks whatever kind of question it lands on.
   function spin() {
     const btn = dlg.querySelector("[data-spin]");
     if (btn) btn.disabled = true;
@@ -820,6 +882,7 @@ export function createQuest({
       done = false;
     const wax = dlg.querySelector(".qc-wax"),
       flameBox = dlg.querySelector(".q-candle");
+    // The candle burns down a little.
     const burn = () => {
       const left = Math.max(0, deadline - Date.now()),
         f = left / total;
@@ -829,6 +892,7 @@ export function createQuest({
       flameBox.classList.toggle("low", left < 5000);
       if (left <= 0) finish(null);
     };
+    // Time's up, or they answered.
     const finish = (k) => {
       if (done) return;
       done = true;
@@ -895,6 +959,7 @@ export function createQuest({
     );
   }
 
+  // Says how it went, and what comes next.
   function feedback(q, cat, right, coins, r, timedOut, jewelTry = false) {
     const p = current(),
       who = p.kind === "buddy" ? B() : game.mode === "solo" ? "You" : p.name;
@@ -973,6 +1038,7 @@ export function createQuest({
     if (p.kind === "person") progress("bonus");
     dlg.querySelector("[data-next]").onclick = () => bonusQ(p, 0, 0, then);
   }
+  // One bonus question.
   function bonusQ(p, n, got, then) {
     const m = mine(),
       cat = pick(CATEGORIES),
@@ -1027,6 +1093,7 @@ export function createQuest({
     burn();
     dlg.querySelectorAll(".q-choice").forEach((b) => (b.onclick = () => done1(+b.dataset.k)));
   }
+  // How the bonus round went.
   function bonusEnd(got, then) {
     paint(`<div class="q-bonus-intro"><h2>${got === BONUS_QS ? "Perfect bonus round!" : got ? `${got} of ${BONUS_QS} right!` : "Nice try!"}</h2>
       ${got ? `<p class="q-gain">+${got * BONUS_COINS} 🪙</p>` : `<p class="q-tag">No coins this time, but no hearts lost either.</p>`}
@@ -1060,6 +1127,7 @@ export function createQuest({
     if (!r.error) save({ duelPending: null });
     return r.error || null;
   }
+  // The duel page: duels waiting, finished ones, and who to challenge.
   async function duelHome() {
     stop();
     game = null;
@@ -1161,6 +1229,7 @@ export function createQuest({
       });
     };
   }
+  // Before a duel: how it works.
   function duelIntro(o, uid) {
     paint(`<div class="q-duels q-dintro"><p class="q-bonus-star" aria-hidden="true">⚔️</p><h2>Challenge ${esc(o.name)}?</h2>
       <p class="q-tag">${DUEL_QS} questions: one from every friend on the wheel, plus three more. No helps, so it's fair. ${esc(o.name)} gets the same questions on their own device.</p>
@@ -1170,6 +1239,7 @@ export function createQuest({
     dlg.querySelector("[data-go]").onclick = () =>
       duelPlay({ ids: duelQuestions(Math.random, mine().reported || []), them: o.name, to: o.user_id, uid });
   }
+  // One question of a duel.
   function duelPlay(ctx, n = 0, marks = "", score = 0) {
     game = { mode: "duel", over: false };
     const q = TRIVIA.find((x) => x.id === ctx.ids[n]);
@@ -1229,6 +1299,7 @@ export function createQuest({
     burn();
     dlg.querySelectorAll(".q-choice").forEach((b) => (b.onclick = () => answered(+b.dataset.k)));
   }
+  // All ten answered: send the score.
   async function duelDone(ctx, marks, score) {
     game.over = true;
     const right = marks.split("").filter((c) => c === "1").length;
@@ -1269,6 +1340,7 @@ export function createQuest({
     dlg.querySelector("[data-again]").onclick = duelHome;
     dlg.querySelector("[data-home]").onclick = home;
   }
+  // Both have played: who won.
   function duelResult(v, err = null) {
     game = null;
     const head =
@@ -1303,6 +1375,7 @@ export function createQuest({
     dlg.querySelector("[data-home]").onclick = home;
   }
 
+  // Pass the device to the next player.
   function passTo() {
     const p = current();
     paint(
@@ -1311,6 +1384,7 @@ export function createQuest({
     dlg.querySelector("[data-ready]").onclick = board;
   }
 
+  // The end of the game: work out coins and badges, save them and celebrate.
   function end() {
     game.over = true;
     const m = mine(),

@@ -12,6 +12,10 @@ import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
 import { renderPath } from "./study-paths.js";
 
+// Shows one of the main pages. Step by step:
+//   1. Put away anything open, and save the reading place.
+//   2. Hide every page but this one, and light up its button.
+//   3. Draw the page fresh.
 export function showView(name) {
   if (name !== "settings") closeLockCard();
   document.querySelector(".written-sheet[open]")?.close();
@@ -65,6 +69,7 @@ export function showView(name) {
   window.scrollTo(0, 0);
 }
 
+// Lights up the menu button for the page that's open.
 export function markNav(name) {
   if (name === "books") name = "path"; // My reading lives under Bible study
   document.querySelectorAll(".tabbar button, #gearBtn").forEach((b) => {
@@ -75,11 +80,16 @@ export function markNav(name) {
 
 // On iPad and other wide screens the menu is a rail down the left side instead of a bar.
 const railMedia = matchMedia("(min-width: 700px) and (min-height: 500px)");
+
+// True on wide screens, where the menu runs down the side.
 export const railMode = () => railMedia.matches;
+
 // Scrolling down through the Bible text slides the top and bottom menus away; scrolling up a
 // little, or tapping the small Menu tab, brings them back. iPads keep their side menu.
 let lastY = 0,
   upBy = 0;
+
+// Slides the top and bottom bars away for more reading room, or brings them back.
 export function setBarsAway(away) {
   document.body.classList.toggle("bars-away", away);
   const tab = document.getElementById("pullTab");
@@ -92,6 +102,7 @@ const measureBar = () =>
     "--tabbar-total",
     railMode() ? "0px" : `${Math.ceil(document.querySelector(".tabbar").getBoundingClientRect().height)}px`,
   );
+
 // The header's real height, and how far it slides up while reading so only Open passages stays.
 const measureTop = () => {
   const top = document.querySelector(".topbar"),
@@ -101,6 +112,7 @@ const measureTop = () => {
   css.setProperty("--top-h", `${top.offsetHeight}px`);
   css.setProperty("--top-slide", `${row.offsetHeight ? row.offsetTop : top.offsetHeight}px`);
 };
+
 // The bottom buttons stay pinned to the bottom edge of what's on screen. iPad and iPhone
 // Safari sometimes leave a "fixed" bar floating above the bottom (after the keyboard closes,
 // or as the address bar grows and shrinks), with the page showing underneath it. So we
@@ -108,6 +120,8 @@ const measureTop = () => {
 // the visible area changes. While someone is typing, the bar steps aside for the keyboard.
 const tabbarEl = document.querySelector(".tabbar");
 const barProbe = Object.assign(document.createElement("div"), { className: "bar-probe" });
+
+// Is someone typing just now?
 export const typingField = () => {
   const a = document.activeElement;
   return Boolean(
@@ -118,6 +132,7 @@ export const typingField = () => {
   );
 };
 
+// Keeps the bottom menu at the bottom of what's visible, even when Safari moves things around.
 function pinTabbar() {
   const typing = typingField();
   document.documentElement.classList.toggle("typing", typing);
@@ -132,6 +147,8 @@ function pinTabbar() {
 }
 
 let pinQueued = false;
+
+// Pins the menu on the next frame, however many times it's asked.
 const pinSoon = () => {
   if (pinQueued) return;
   pinQueued = true;
@@ -140,10 +157,14 @@ const pinSoon = () => {
     pinTabbar();
   });
 };
+
+// Other screens tell this one when they moved the page themselves.
 export const setLastY = (value) => {
   lastY = value;
 };
 
+// Connects the menu, and keeps it in place as the page scrolls or turns.
+// Runs once, when the app starts.
 export function initNavigation() {
   document
     .querySelectorAll(".tabbar button[data-view]")
@@ -151,6 +172,7 @@ export function initNavigation() {
       b.addEventListener("click", () => (b.dataset.view === "read" ? goToPlace() : showView(b.dataset.view))),
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
+  // Scrolling down hides the bars; scrolling back up brings them out.
   window.addEventListener(
     "scroll",
     () => {

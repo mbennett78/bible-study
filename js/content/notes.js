@@ -27,7 +27,11 @@ export const ABOUT = {
   where: "When and where: the time period of this chapter, the world around it, the regions and places it names, and the tribes of Israel. Places and their locations come from OpenBible.info, which weighs the identifications made by scholars and archaeologists. Dates are approximate; where careful scholars differ, it says so.",
   mine: "My notes: your study comments, research and verse cards on this chapter. Never locked. Only you can see them.",
 };
+
+
+// How a book or article is listed under Sources.
 export const sourceText = (s) => (typeof s === "string" ? s : s.text);
+
 // A page for the source itself, or a library search for the book.
 export const sourceUrl = (s) => (typeof s === "object" && s.url) || `https://search.worldcat.org/search?q=${encodeURIComponent(sourceText(s).replace(/\([^)]*\)/g, "").replace(/[,.]+\s*$/, "").slice(0, 120))}`;
 
@@ -48,6 +52,8 @@ const GALILEE = {
   riverLabels: [{ lat: 32.93, lon: 35.632, text: "Jordan River" }, { lat: 32.697, lon: 35.592, text: "Jordan River" }],
   waterLabel: { lat: 32.755, lon: 35.6, text: "Sea of Galilee" },
 };
+
+
 // Coastlines and rivers traced from standard atlases (simplified). Rivers carry their Bible
 // name and today's name, so the map can show both.
 const NEAR_EAST = {
@@ -143,6 +149,8 @@ const RANGES = [
   [[32.86, 35.665], [32.72, 35.675]], // the Golan heights above the lake
   [[32.81, 35.493], [32.835, 35.508]], // the cliffs of Arbel
 ];
+
+
 const DESERTS = [
   [[33.5, 36.9], [32.4, 38.5], [31.5, 40.5], [30.5, 43], [29.3, 45.5], [28, 47.5], [26.5, 48.8], [24.5, 47], [24.5, 38.2], [27.5, 36.3], [29.4, 36.2], [31, 36.6]], // the Syrian and Arabian deserts
   [[31.0, 34.3], [30.8, 33.2], [30.3, 32.75], [29.6, 32.9], [28.9, 33.5], [28.7, 34.2], [29.5, 34.85], [30.6, 35.2], [31.2, 35.3]], // the Sinai and the Negev
@@ -1283,12 +1291,17 @@ export const NOTES = {
 
 Object.assign(NOTES, MORE_NOTES);
 
+// The study notes for a chapter, or null while they're still loading.
 export const notesFor = (book, chapter) => NOTES[`${book}.${chapter}`] || null;
 // Books whose chapter-by-chapter notes live in js/chapters/<book>.js. They load the first time
 // a chapter of that book is opened, and the app caches them for offline use.
 export const CHAPTER_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO", "ECC", "SNG", "ISA", "JER", "LAM", "EZK", "DAN", "HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAM", "HAB", "ZEP", "HAG", "MAL", "ZEC", "MRK", "MAT", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
 const bookLoads = {}, bookReady = new Set();
+
+// Have this book's notes been loaded?
 export const bookNotesReady = (book) => !CHAPTER_BOOKS.has(book) || bookReady.has(book);
+
+// Loads a book's notes, once. If it fails, the next try starts over.
 export const loadBookNotes = (book) => (bookLoads[book] ??= !CHAPTER_BOOKS.has(book) ? Promise.resolve()
   : Promise.all([import(`../chapters/${book.toLowerCase()}.js`), import(`../chapters/deeper-${NT_BOOKS.has(book) ? "nt" : "ot"}.js`).catch(() => null), import("../chapters/make.js"), loadVerseNotes(book)]).then(([m, d, { deepen }]) => {
     for (const [ch, n] of Object.entries(m.default)) {
@@ -1298,9 +1311,12 @@ export const loadBookNotes = (book) => (bookLoads[book] ??= !CHAPTER_BOOKS.has(b
     }
     bookReady.add(book);
   }, () => { delete bookLoads[book]; }));
+
 const NT_BOOKS = new Set(["MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
 // In Bible order.
 const ORDER = BOOKS.map((b) => b.id);
+
+// The chapters with full study notes, in Bible order.
 export const sampleChapters = () => Object.keys(NOTES).filter((k) => !NOTES[k].brief).sort((a, b) => {
   const [ba, ca] = a.split("."), [bb, cb] = b.split(".");
   return (ORDER.indexOf(ba) - ORDER.indexOf(bb)) || (Number(ca) - Number(cb));

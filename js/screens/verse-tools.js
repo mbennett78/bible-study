@@ -26,12 +26,17 @@ const HL_COLORS = [
   ["blue", "Blue"],
   ["pink", "Pink"],
 ];
+
+// Every verse number in the text.
 export const verseMarkEls = () =>
   [...$("#reader").querySelectorAll(".v, .verse-num, .chapter-num, [data-number]")].filter(
     (m) => !m.closest(".footnotes"),
   );
+
+// The number written on it. A chapter number counts as verse 1.
 export const markNum = (m) =>
   m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10) || 0;
+
 // The text nodes of each verse, in order.
 export function verseTextNodes(readerEl) {
   const walker = document.createTreeWalker(readerEl, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
@@ -61,6 +66,7 @@ export function verseTextNodes(readerEl) {
   return byVerse;
 }
 
+// The words of one verse.
 export function verseText(v) {
   return (verseTextNodes($("#reader")).get(v) || [])
     .map((n) => n.textContent)
@@ -168,6 +174,8 @@ export function verseNoteFor(book, chapter, v) {
 }
 
 const verseSheet = document.createElement("dialog");
+
+// Opens the window for one verse, with its colors, note, cross-references and buttons.
 export function openVerseSheet(v) {
   const { book, chapter } = store.get("last");
   const ref = `${BOOK_BY_ID[book].name} ${chapter}:${v}`;
@@ -202,6 +210,7 @@ export function openVerseSheet(v) {
       verseSheet.close();
     }),
   );
+  // What each button does: bookmark, copy, share, write a note and so on
   const quote = `“${text}” ${ref} (${ver})`;
   verseSheet.querySelectorAll("[data-act]").forEach((b) =>
     b.addEventListener("click", async () => {
@@ -315,8 +324,11 @@ export function openVerseSheet(v) {
   if (!verseSheet.isConnected) document.body.append(verseSheet); // added when first used, after the word sheet
   if (!verseSheet.open) verseSheet.showModal();
 }
+
 /* ---------- Cross-references and the original words, for every verse ---------- */
 const xrefCache = {};
+
+// The cross-references of a chapter, fetched once.
 export function loadXref(book, chapter) {
   const k = `${book}.${chapter}`;
   if (!xrefCache[k])
@@ -341,6 +353,7 @@ export function parseXref(s) {
   return { book: b, chapter: Number(c), verse: Number(v), endC, endV, name };
 }
 
+// Adds the cross-references and the original words, once they've loaded.
 async function fillVerseTools(book, chapter, v) {
   const me = `${book}.${chapter}.${v}`;
   verseSheet.dataset.v = me;
@@ -422,6 +435,7 @@ export function renderVerseMarks() {
   );
 }
 
+// Tapping a verse number opens its window. Runs once, when the app starts.
 export function initVerseTools() {
   verseSheet.className = "word-sheet verse-sheet";
   verseSheet.setAttribute("aria-label", "Verse");

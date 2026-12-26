@@ -19,6 +19,8 @@ const ERA = {
   church: ["The first churches", "About AD 30-62", false, "The Roman Empire at peace (the Pax Romana), with roads and sea lanes that carried the gospel. Emperors Tiberius, Caligula, Claudius and Nero."],
   letters: ["The letters to the churches", "", false, "The Roman Empire under Claudius and Nero, then the Flavian emperors. Jerusalem's temple was destroyed by Rome in AD 70."],
 };
+
+
 // For each book: [era, date of the book or its setting, debated?] or a list of chapter ranges.
 const BOOK_ERA = {
   GEN: [[1, 11, "primeval"], [12, 0, "patriarchs"]], EXO: "exodus", LEV: "exodus", NUM: "exodus", DEU: "exodus",
@@ -29,6 +31,8 @@ const BOOK_ERA = {
   MIC: "divided", NAM: "judah", HAB: "judah", ZEP: "judah", HAG: "return", ZEC: "return", MAL: "return",
   MAT: "jesus", MRK: "jesus", LUK: "jesus", JHN: "jesus", ACT: "church",
 };
+
+
 // When each book was written or set, where a book-level date helps. [dates, debated?]
 const BOOK_DATE = {
   JOB: ["Set in the time of the patriarchs; written at an unknown date", true], ECC: ["Traditionally Solomon, about 950 BC; some scholars date it after the exile", true],
@@ -47,6 +51,9 @@ const BOOK_DATE = {
   "1PE": ["About AD 62-64", true], "2PE": ["About AD 64-68", true], "1JN": ["About AD 85-95", true], "2JN": ["About AD 85-95", true], "3JN": ["About AD 85-95", true],
   JUD: ["About AD 65-80", true], REV: ["About AD 95 (some say about AD 68)", true],
 };
+
+
+// The time period a chapter belongs to.
 export function eraFor(book, chapter) {
   let e = BOOK_ERA[book];
   if (Array.isArray(e)) e = (e.find(([a, b]) => chapter >= a && (!b || chapter <= b)) || e[0])[2];
@@ -79,6 +86,9 @@ const REGIONS = [
   ["Italy", "Italy", [36.5, 47.0], [6.5, 18.6]],
   ["Crete", "Crete, Greece", [34.8, 35.7], [23.4, 26.4]],
 ];
+
+
+// The part of the Bible lands a place is in.
 export function regionOf(lat, lon) {
   const r = REGIONS.find(([, , la, lo]) => lat >= la[0] && lat <= la[1] && lon >= lo[0] && lon <= lo[1]);
   return r ? { then: r[0], now: r[1] } : null;
@@ -101,4 +111,7 @@ export const TRIBES = [
   ["Joseph: Manasseh", "Rachel", "Half west of the Jordan (north of Ephraim) and half east (Bashan and Gilead)", "Genesis 48; Joshua 17", "Gideon"],
   ["Benjamin", "Rachel", "A small strip just north of Jerusalem, between Judah and Ephraim", "Genesis 49:27; Joshua 18:11-28", "King Saul, and the apostle Paul (Philippians 3:5)"],
 ];
+
+
+// The tribe's name by itself.
 export const tribeName = (t) => t[0].replace("Joseph: ", "");

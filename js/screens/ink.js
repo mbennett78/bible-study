@@ -14,26 +14,33 @@ const PENS = [
   ["#15803d", "Green"],
   ["#7c3aed", "Purple"],
 ];
+
 const MARKERS = [
   ["#facc15", "Yellow"],
   ["#4ade80", "Green"],
   ["#f472b6", "Pink"],
   ["#60a5fa", "Blue"],
 ];
+
 const SIZES = [
   [2.2, "Fine"],
   [4, "Medium"],
   [7, "Bold"],
 ];
+
 const PAPER = [
   ["plain", "Plain"],
   ["lines", "Lines"],
   ["grid", "Grid"],
 ];
+
 const SKETCH = { w: 800, h: 500 };
 const PAGE = { w: 800, h: 1035 };
+
+// Rounds to one decimal, which keeps saved drawings small.
 const r1 = (v) => Math.round(v * 10) / 10;
 
+// Saves a stroke as the steps between its points, which takes less room than the points themselves.
 function encodePoints(pts) {
   let px = 0,
     py = 0,
@@ -49,6 +56,7 @@ function encodePoints(pts) {
     .join(",");
 }
 
+// The other way round: the steps become points again.
 function decodePoints(d) {
   const v = String(d || "")
       .split(",")
@@ -119,12 +127,15 @@ function strokePath(pts, size) {
   return `M${r1(left[0][0])} ${r1(left[0][1])} ${side(left)} L${r1(rr[0][0])} ${r1(rr[0][1])} ${side(rr)}Z ${dot(s[0], s[1], w(s[2]) / 2)} ${dot(e[0], e[1], w(e[2]) / 2)}`;
 }
 
+// One stroke as a picture. Highlighter strokes are see-through.
 const strokeSvg = (st) => {
   const pts = decodePoints(st.d);
   return st.hl
     ? `<path d="${centerPath(pts)}" fill="none" stroke="${st.c}" stroke-width="${st.z}" stroke-linecap="round" stroke-linejoin="round" opacity=".38" style="mix-blend-mode:multiply"/>`
     : `<path d="${strokePath(pts, st.z)}" fill="${st.c}"/>`;
 };
+
+// The paper behind a drawing: plain, lined or squared.
 const paperSvg = (w, h, bg, page) => {
   let g = `<rect width="${w}" height="${h}" fill="#fffdf8"/>`;
   if (bg === "lines") {
@@ -138,6 +149,7 @@ const paperSvg = (w, h, bg, page) => {
   }
   return g;
 };
+
 // The drawing as a picture for the page and for printing.
 export function inkSvg(pic, attrs = "") {
   const { w, h } = pic.page ? PAGE : SKETCH,
@@ -151,6 +163,7 @@ export function inkSvg(pic, attrs = "") {
     .join("")}</svg>`;
 }
 
+// Draws a whole picture onto a canvas: the paper first, then each stroke.
 function paint(ctx, pic, strokes = pic.s || []) {
   const { w, h } = pic.page ? PAGE : SKETCH;
   ctx.fillStyle = "#fffdf8";
@@ -171,6 +184,7 @@ function paint(ctx, pic, strokes = pic.s || []) {
   for (const st of strokes.filter((x) => !x.hl)) drawStroke(ctx, st);
 }
 
+// Draws one stroke onto a canvas.
 function drawStroke(ctx, st, pts = decodePoints(st.d)) {
   ctx.save();
   if (st.hl) {
@@ -302,6 +316,7 @@ export function openInk(start) {
       if (undo.length > 60) undo.shift();
       redo.length = 0;
     };
+    // Drawing with a pen, a finger or a mouse
     // Drawing
     let penSeen = false,
       cur = null,
@@ -320,6 +335,7 @@ export function openInk(start) {
       const speed = last ? Math.hypot(x - last[0], y - last[1]) / dt : 0;
       return Math.max(3, Math.min(7, Math.round(7 - speed * 2.2)));
     };
+    // The eraser removes any stroke it touches.
     const eraseAt = ([x, y]) => {
       const R = 14;
       const keep = pic.s.filter(
@@ -399,6 +415,7 @@ export function openInk(start) {
     };
     canvas.addEventListener("pointerup", end);
     canvas.addEventListener("pointercancel", end);
+    // The buttons
     // Buttons
     dlg
       .querySelectorAll("[data-tool]")

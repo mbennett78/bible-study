@@ -24,16 +24,20 @@ export const fmtDate = (iso) => {
     ? ""
     : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 };
+
+// "JHN.3" becomes its book, its chapter and its name, "John 3".
 export const keyRef = (k) => {
   const [book, ch] = k.split(".");
   return { book, chapter: Number(ch), name: `${BOOK_BY_ID[book].name} ${ch}` };
 };
 
+// Fills in the heart when this chapter is a favorite.
 export function updateFavorite() {
   const { book, chapter } = store.get("last");
   $("#favBtn").setAttribute("aria-pressed", String(store.isFavorite(book, chapter)));
 }
 
+// "First time studying this chapter", or when they were last here.
 export function updateVisitLine() {
   const { book, chapter } = store.get("last");
   const v = store.visit(book, chapter);
@@ -46,6 +50,7 @@ export function updateVisitLine() {
 }
 /* ---------- My reading: history & favorites ---------- */
 
+// Draws the My reading page, on whichever tab is open.
 export function renderMyStudy() {
   {
     const { book, chapter } = store.get("last");
@@ -89,6 +94,7 @@ export function renderMyStudy() {
     );
 }
 
+// A list of chapters to tap, or a friendly line when there are none.
 function renderLog(sel, items, row, emptyText) {
   const el = $(sel);
   el.innerHTML = items.length
@@ -115,12 +121,14 @@ export function archiveHtml() {
     .join("")}</div>`;
 }
 
+// Connects the finished read-throughs.
 export function wireArchive(root) {
   root
     .querySelectorAll("[data-archive]")
     .forEach((b) => b.addEventListener("click", () => showArchive(b.dataset.archive)));
 }
 
+// Opens one finished read-through: its dates, its chapters and what was written.
 function showArchive(id) {
   const a = store.get("archives").find((x) => x.id === id);
   if (!a) return;
@@ -151,10 +159,12 @@ function showArchive(id) {
   window.scrollTo(0, 0);
 }
 
+// Chooses which tab of My reading is showing.
 export const setSegment = (value) => {
   segment = value;
 };
 
+// Connects the buttons on the My reading page. Runs once, when the app starts.
 export function initMyReading() {
   $("#favBtn").addEventListener("click", () => {
     const { book, chapter } = store.get("last");

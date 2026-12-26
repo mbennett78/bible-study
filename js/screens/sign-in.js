@@ -8,12 +8,17 @@ import { setupSet } from "./setup.js";
 
 export const standalone =
   window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
 export const isApple =
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 export const STARTER_KEY = "bible-study:pw-starter",
   RESET_KEY = "bible-study:pw-reset";
+
 let STARTER_PASSWORD;
+
+// Reads a yes-or-no value kept on this device, or sets it when "on" is given.
 export const flag = (k, on) => {
   try {
     if (on === undefined) return localStorage.getItem(k) === "1";
@@ -23,7 +28,13 @@ export const flag = (k, on) => {
     return false;
   }
 };
+
 const GATE_HELLO = "Sign in with your email and password.";
+
+// Shows the sign-in page and waits until someone is in. It has three forms:
+//   1. Sign in with an email and password.
+//   2. Join with the family code.
+//   3. Forgot password: an email brings a link and a code.
 export function showGate(note = "") {
   return new Promise((resolve) => {
     const gate = $("#gate"),
@@ -52,6 +63,7 @@ export function showGate(note = "") {
       btn.disabled = on;
       btn.textContent = label;
     };
+    // 1. Sign in
     form.onsubmit = async (e) => {
       e.preventDefault();
       const email = $("#gateEmail").value.trim().toLowerCase(),
@@ -70,6 +82,7 @@ export function showGate(note = "") {
       }
       busy(btn, false, "Sign in");
     };
+    // 2. Join.
     // New here: the family code, their own email and their own password make the account.
     const joinForm = $("#gateJoinForm"),
       joinBtn = $("#gateJoin");
@@ -117,6 +130,7 @@ export function showGate(note = "") {
       }
       busy(btn, false, "Join the family");
     };
+    // 3. Forgot password: send the email, then check the code from it.
     $("#gateForgot").onclick = async () => {
       const email = $("#gateEmail").value.trim().toLowerCase();
       if (!email || !$("#gateEmail").checkValidity()) {
@@ -173,6 +187,8 @@ export function showGate(note = "") {
 // Choosing a new password after "Forgot your password?", or replacing the starter password
 // when first-time setup is already done on this device.
 const pwSheet = document.createElement("dialog");
+
+// Asks for a new password, after a reset or a temporary one.
 export function askNewPassword(reason) {
   pwSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🔑</div>
     <h2>Choose a new password</h2>
@@ -216,6 +232,7 @@ export function passwordProblem(a, b) {
   return "";
 }
 
+// Gets the sign-in windows ready. Runs once, when the app starts.
 export function initSignIn() {
   // Everyone stays signed in until they tap Sign out. There used to be a
   // "Keep me signed in" switch; its old setting is cleared so nobody is asked every time.

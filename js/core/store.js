@@ -5,6 +5,7 @@ const KEY = "bible-study:v1";
 // Bump DATA_VERSION and add a step to MIGRATIONS whenever saved data changes shape.
 // Steps only ever add or rename; they never drop anyone's progress, journal or notes.
 const DATA_VERSION = 2;
+
 const MIGRATIONS = {
   // 1 → 2: retired looks (Feminine became Sage, the Wooden Cross photo became Classic).
   2: (s) => {
@@ -13,6 +14,7 @@ const MIGRATIONS = {
   },
 };
 
+// Brings older saved data up to date, one version at a time.
 function migrate(s) {
   for (let v = (s.dataVersion || 1) + 1; v <= DATA_VERSION; v++) {
     try {
@@ -34,6 +36,7 @@ export function christmasWeek(now = new Date(globalThis.__today || Date.now())) 
 // Settled once per open, so the look can't change halfway through a visit.
 const NATIVITY_WEEK = christmasWeek();
 
+// What a brand-new person starts with. The notes say what each value holds.
 const defaults = {
   dataVersion: DATA_VERSION,
   savedAt: "",
@@ -137,11 +140,16 @@ try {
 }
 
 let saveListener = null;
+
+// Tells the account backup whenever something is saved.
 export function onSave(fn) {
   saveListener = fn;
 }
+
 // Called when the device has no room left for what was just written.
 let fullListener = null;
+
+// Tells the screen when this device has no room left.
 export function onStorageFull(fn) {
   fullListener = fn;
 }
@@ -162,6 +170,7 @@ function write(text) {
   }
 }
 
+// Writes everything to this device, and lets the account backup know there's something new.
 function save() {
   state.savedAt = new Date().toISOString();
   try {
@@ -197,6 +206,7 @@ function takeInOtherTab() {
     /* keep what this tab has */
   }
 }
+
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (e) => {
     if (e.key === KEY) takeInOtherTab();
@@ -244,9 +254,12 @@ const SYNCED_APART = [
   "place",
 ];
 
+// Notes when something was un-marked, so another device's older copy doesn't bring it back.
 const markRemoved = (k) => {
   state.removed = { ...(state.removed || {}), [k]: new Date().toISOString() };
 };
+
+// It was marked again, so forget that it was ever un-marked.
 const unremove = (k) => {
   if (state.removed?.[k]) {
     const r = { ...state.removed };
@@ -257,6 +270,7 @@ const unremove = (k) => {
 
 // A look someone picked always wins. Picks from before lookPicked was kept show as any look but the usual one.
 const pickedLook = (d) => Boolean(d.lookPicked || (d.style && d.style !== defaults.style));
+
 // Brand new: not through first-time setup yet, or greeted with the Christmas card at their first sign-in.
 // Accounts from before Christmas week are neither, so they stay on the look they had.
 const startsOnNativity = () =>
@@ -273,6 +287,7 @@ export const store = {
     if (k === "style") state.lookPicked = true;
     save();
   },
+  // Chapters read, and how many times each was opened
   isRead: (book, ch) => Boolean(state.read[`${book}.${ch}`]),
   setRead(book, ch, on) {
     const k = `${book}.${ch}`;
@@ -694,6 +709,7 @@ export const store = {
     save();
     return true;
   },
+  // Loads a backup file someone chose. Refuses anything that isn't one.
   importJSON(text) {
     const data = JSON.parse(text);
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not a backup");

@@ -17,14 +17,23 @@
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
 import { esc } from "../core/dom.js";
+
 const MIN = 0.2,
   SHUT = 0.13,
   MAX = 0.78,
   BIG = 0.75;
+
 const MARKS = ".v, .verse-num, .chapter-num, [data-number]";
+
+// The verse number written on a mark in the text.
 const numOf = (m) =>
   m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10) || 0;
 
+// Builds the split screen. The app tells it where the text is and what to show. In order:
+//   1. The size, and which way it's split.
+//   2. Keeping up with the verse being read.
+//   3. What's in it: notes or another passage.
+//   4. The bar that is dragged between the two.
 export function createSplit({
   reader,
   top,
@@ -58,11 +67,13 @@ export function createSplit({
     pinned = null,
     before = null;
 
+  // How big the notes are, and whether they sit beside or below the text
   const isOpen = () => !pane.hidden;
   const sideways = () => window.innerWidth > window.innerHeight && window.innerWidth >= 560;
   const key = () => (sideways() ? "wide" : "tall");
   const share = () => Math.min(MAX, Math.max(MIN, size()?.[key()] || 0.42));
 
+  // Sizes everything to fit the screen.
   function layout() {
     if (!isOpen()) return;
     const side = sideways();
@@ -108,6 +119,7 @@ export function createSplit({
     }
     return v;
   }
+  // Lights up the note for the verse being read, and scrolls to it.
   function follow(jump = false) {
     if (!isOpen() || !items.length) return;
     const v = verseNow();
@@ -125,11 +137,13 @@ export function createSplit({
       document.documentElement.dataset.motion === "off";
     body.scrollTo({ top: el ? el.offsetTop - 6 : 0, behavior: still ? "auto" : "smooth" });
   }
+  // Follows the reader, or lets them look around the notes on their own.
   function setFollowing(on) {
     following = on;
     again.hidden = on;
     if (on) follow(true);
   }
+  // Tapping a verse number in the notes goes to that verse.
   function goTo(v) {
     const m = marks().find((x) => numOf(x) === v);
     if (!m) return;
