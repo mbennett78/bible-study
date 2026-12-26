@@ -31,6 +31,7 @@ export default {
       old: [
         ["moody", "\"Eden is our home\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley points out that work was given before anything went wrong, so it isn't a punishment. People are meant to look after the earth, not use it up.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [18, 25], head: "It isn't good to be alone",
       text: "None of the animals is the right partner for the man, so God makes the woman. They belong together.",
@@ -38,6 +39,7 @@ export default {
         ["gill", "Being alone was \"not pleasant and comfortable to himself\""],
         ["moody", "She was taken \"from near his heart so that he should love and cherish her\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley notes that this is the one thing in the opening chapters God calls \"not good.\" People were made to need each other.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
   ],
   3: [
@@ -98,6 +100,7 @@ export default {
       old: [
         ["moody", "\"Walking with God is a condition of life consistently lived through years\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley explains that walking with God is a picture of close friendship, almost like living with Him.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [25, 32], head: "Noah is born",
       text: "Noah's father hopes that this baby will bring people some rest from hard work.",
@@ -112,6 +115,7 @@ export default {
       old: [
         ["moody", "\"There are good men in the worst of times.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley says the Hebrew words here are strong ones. They show how deeply God was grieved.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [9, 22], head: "Build a boat",
       text: "God tells Noah to build a huge boat and says how to do it. Noah does all of it.",
@@ -140,6 +144,7 @@ export default {
         ["gill", "\"Not that God had forgotten Noah\""],
         ["spurgeon", "\"Noah has been looking out for his dove all day long, and is ready to receive her.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley explains that when the Bible says God \"remembered\" someone, it means He is about to act for them, not that He had forgotten.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [15, 22], head: "The first thing Noah did",
       text: "Noah steps out and thanks God. God promises that summer and winter, and day and night, will keep coming.",
@@ -160,6 +165,7 @@ export default {
         ["spurgeon", "The promise depends on \"God's memory, which is infinite and immutable\""],
         ["moody", "\"Old forms may be put to new uses.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley notes that a bow hung up was a sign of peace. God may have given a familiar sight a new meaning.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [18, 29], head: "Even Noah made mistakes",
       text: "Noah drinks too much wine, and one of his sons is disrespectful. The words that Noah says are about Canaan's family. They have nothing to do with the color of anyone's skin, and it was wrong when people used them that way.",
@@ -170,6 +176,7 @@ export default {
     { v: [1, 20], head: "Families of the world",
       text: "This is a list of nations that came from Noah's sons Japheth and Ham. Many of them show up later in the Bible, such as Egypt and Babylon.",
       old: [],
+      today: [{ who: "Bob Utley", say: "Utley suggests the three sons aren't listed by age. The family line that leads to the Messiah is simply named first.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [21, 32], head: "Shem's family",
       text: "Abraham will come from this family. The list shows that all people belong to one big family.",
@@ -184,6 +191,7 @@ export default {
       old: [
         ["moody", "\"Our business is to build upon a right foundation, and in a right spirit.\""],
       ],
+      today: [{ who: "Bob Utley", say: "Utley sees kindness here as well as judgment. God stops people from running their lives their own way without Him.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [10, 32], head: "On the way to Abram",
       text: "The list leads to Abram and his wife Sarai, who can't have children. God is about to do something big with them.",
@@ -214,6 +222,7 @@ export default {
         ["gill", "\"This was an instance of the peaceable disposition of Abram\""],
         ["moody", "\"A great estate, but bad neighbors.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Abram could let Lot choose first because he trusted God whichever way it went.", url: "https://enduringword.com/bible-commentary/genesis-13/" }],
     },
     { v: [14, 18], head: "Look around",
       text: "After Lot leaves, God tells Abram to look in every direction, because all of it will belong to his family.",
@@ -230,6 +239,7 @@ export default {
       old: [
         ["gill", "Whoever helped to win, \"God was the efficient cause\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik pictures Abram and Melchizedek almost trying to outdo each other in blessing.", url: "https://enduringword.com/bible-commentary/genesis-14/" }],
     },
   ],
   15: [
@@ -300,6 +310,7 @@ export default {
       old: [
         ["gill", "Leaving \"was a temptation to her to look back\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik thinks Lot was slow to leave because so much of his heart was still in the city.", url: "https://enduringword.com/bible-commentary/genesis-19/" }],
     },
     { v: [30, 38], head: "A sad ending",
       text: "This is a sad story about Lot and his daughters, and the Bible doesn't hide it. Two of Israel's neighbors, Moab and Ammon, came from this family. So did Ruth, who was from Moab.",
@@ -316,6 +327,7 @@ export default {
       old: [
         ["gill", "Nothing happens without God's knowing: \"there is nothing done but what is done by divine permission\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik points out the surprise in this story: the foreign king was in the right, and Abraham was in the wrong.", url: "https://enduringword.com/bible-commentary/genesis-20/" }],
     },
   ],
   21: [
@@ -331,6 +343,7 @@ export default {
       old: [
         ["gill", "God \"regards the prayer of the destitute\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that Ishmael wasn't the son of the covenant promise, but God was not against him.", url: "https://enduringword.com/bible-commentary/genesis-21/" }],
     },
     { v: [22, 34], head: "A promise at the well",
       text: "Abraham and Abimelech agree to be fair to each other. The place is called Beersheba.",
@@ -341,6 +354,7 @@ export default {
     { v: [1, 8], head: "The hardest test",
       text: "God asks Abraham to give up Isaac, the son he had waited for. This is a hard story. The first verse tells us that it is a test, and God stops it before Isaac is hurt.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik hears faith in Abraham's words to the young men, since he told them that both he and Isaac would come back.", url: "https://enduringword.com/bible-commentary/genesis-22/" }],
     },
     { v: [9, 19], head: "God provides",
       text: "Just in time, an angel calls out, and Abraham sees a ram caught in a bush. God never wanted children to be sacrificed. Christians also think here of God, who gave His own Son.",
@@ -366,6 +380,7 @@ export default {
       old: [
         ["gill", "He came \"to indulge his passion of grief and sorrow for her\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Abraham's tears were real grief, and not a sign of weak faith.", url: "https://enduringword.com/bible-commentary/genesis-23/" }],
     },
     { v: [10, 20], head: "The first piece of land",
       text: "Ephron politely offers the land for nothing, but Abraham pays the full price. It is the first part of the promised land that he owns.",
@@ -403,6 +418,7 @@ export default {
     { v: [19, 26], head: "Twins",
       text: "Rebekah's babies push each other even before they are born. Esau comes first, and Jacob is holding on to his heel.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik observes that Isaac was the promised son, yet even he had to wait and pray for the promise to go on.", url: "https://enduringword.com/bible-commentary/genesis-25/" }],
     },
     { v: [27, 34], head: "A very expensive bowl of soup",
       text: "Esau is so hungry that he trades away his rights as the oldest son. Jacob wasn't being kind either.",
@@ -421,6 +437,7 @@ export default {
       old: [
         ["gill", "\"for now hath the Lord made room for us\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik reads this as God telling Isaac to put his fears away and trust in His protection.", url: "https://enduringword.com/bible-commentary/genesis-26/" }],
     },
     { v: [26, 35], head: "Eating with old enemies",
       text: "The king who sent Isaac away comes to make peace, and Isaac makes him dinner.",
@@ -453,6 +470,7 @@ export default {
         ["gill", "\"he did not think or expect to meet with God in such a place\""],
         ["moody", "\"None of the angels on the ladder stood still.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Jacob was right to sense that the Lord was there.", url: "https://enduringword.com/bible-commentary/genesis-28/" }],
     },
   ],
   29: [
@@ -478,6 +496,7 @@ export default {
       old: [
         ["gill", "God remembered Rachel, \"whom he seemed to have forgotten\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik is careful here. Why one person is given children and another is not may be something we can't know.", url: "https://enduringword.com/bible-commentary/genesis-30/" }],
     },
     { v: [25, 43], head: "Speckled sheep",
       text: "Laban tries to cheat, but Jacob's flock keeps growing. In the next chapter Jacob says that it was God who did it.",
@@ -488,6 +507,7 @@ export default {
     { v: [1, 21], head: "Time to go home",
       text: "God tells Jacob to go back. He leaves in secret, and Rachel takes her father's little idols.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says God had been getting Jacob ready for this moment, even if Jacob didn't notice.", url: "https://enduringword.com/bible-commentary/genesis-31/" }],
     },
     { v: [22, 42], head: "Laban catches up",
       text: "Laban is angry, but God warns him not to hurt Jacob. Jacob says what he has wanted to say for twenty years.",
@@ -509,6 +529,7 @@ export default {
         ["spurgeon", "\"He was holding God to His word\""],
         ["gill", "Jacob felt that \"he was not worthy of the least mercy and favour that had been bestowed upon him\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik points to the humility and thanks in this prayer. Jacob knows he hasn't earned God's kindness, and he leans on God's promises.", url: "https://enduringword.com/bible-commentary/genesis-32/" }],
     },
     { v: [22, 32], head: "Wrestling until morning",
       text: "Jacob wrestles all night and won't let go until he is blessed. He gets a new name, Israel, and he walks away with a limp.",
@@ -524,6 +545,7 @@ export default {
         ["gill", "He ran \"to show the greatness of his affection\""],
         ["moody", "Esau said that he had enough, \"the first man who ever said so\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik sees these generous gifts as Jacob's way of telling Esau he was sorry.", url: "https://enduringword.com/bible-commentary/genesis-33/" }],
     },
     { v: [12, 20], head: "Different roads",
       text: "The brothers go their own ways in peace. Jacob buys some land and builds an altar.",
@@ -534,6 +556,7 @@ export default {
     { v: [1, 24], head: "Dinah is hurt",
       text: "A man does a terrible thing to Jacob's daughter Dinah. It wasn't her fault. Her brothers make a plan to trick his town.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says Hamor and Shechem probably thought their offer was a generous one.", url: "https://enduringword.com/bible-commentary/genesis-34/" }],
     },
     { v: [25, 31], head: "Too much revenge",
       text: "Two of her brothers kill the men of the town. Being angry was right, but what they did was cruel, and Jacob is upset.",
@@ -546,6 +569,7 @@ export default {
     { v: [1, 15], head: "Back to Bethel",
       text: "The family gets rid of its idols. Jacob goes back to the place of his dream, and God blesses him again.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says the best thing parents can do for their children is choose God's path themselves and lead by example.", url: "https://enduringword.com/bible-commentary/genesis-35/" }],
     },
     { v: [16, 29], head: "Saying goodbye",
       text: "Rachel dies when Benjamin is born, near Bethlehem. Isaac dies too, and Jacob and Esau bury him together.",
@@ -575,6 +599,7 @@ export default {
         ["mcgserm", "Many a family trouble \"is traceable to jealousy springing from parental partiality.\""],
         ["gill", "Jacob remembered the dream: \"he laid it up in his mind and kept it there\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik gives two reasons for the brothers' hatred: their father's favoritism, and Joseph's reports about them.", url: "https://enduringword.com/bible-commentary/genesis-37/" }],
     },
     { v: [12, 36], head: "Sold",
       text: "His brothers throw him in a pit and sell him. They let their father think that an animal killed him.",
@@ -588,12 +613,14 @@ export default {
     { v: [1, 11], head: "A broken promise",
       text: "Tamar's husband dies, and then his brother does too. Judah promises that someone in the family will take care of her, and he doesn't do it.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik is clear that none of this was Tamar's fault.", url: "https://enduringword.com/bible-commentary/genesis-38/" }],
     },
     { v: [12, 30], head: "Judah tells the truth",
       text: "Tamar tricks Judah, and he finds out that he was the one in the wrong. He admits it. Tamar is one of the women named in Jesus' family in Matthew 1.",
       old: [
         ["gill", "\"he had not fulfilled his promise\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls this a wonderful example of grace. God gave this family a place in the line of the Messiah in spite of what they had done.", url: "https://enduringword.com/bible-commentary/genesis-38/" }],
     },
   ],
   39: [
@@ -619,6 +646,7 @@ export default {
       old: [
         ["gill", "\"none can foretell future events but he\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls this question a window into Joseph's heart. He noticed other people's sadness even in prison.", url: "https://enduringword.com/bible-commentary/genesis-40/" }],
     },
     { v: [20, 23], head: "Forgotten",
       text: "The dreams come true, just as Joseph said. The man he helped goes home and forgets all about him.",
@@ -635,6 +663,7 @@ export default {
         ["mcgserm", "A young person like Joseph \"is like a cork; you may press it under the water, but it will soon pop up again.\""],
         ["gill", "Joseph knew that \"what he had was a gift of God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that Pharaoh gave Joseph a chance to take the credit, and Joseph turned it down.", url: "https://enduringword.com/bible-commentary/genesis-41/" }],
     },
     { v: [37, 57], head: "From jail to the palace",
       text: "Joseph is put in charge of Egypt's food. He saves grain for seven years, and then hungry people come from everywhere.",
@@ -655,6 +684,7 @@ export default {
         ["gill", "\"length of time neither makes sin less\""],
         ["moody", "Hard years \"had not destroyed the tender feelings of Joseph's heart\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls the returned money an unexpected and wonderful blessing.", url: "https://enduringword.com/bible-commentary/genesis-42/" }],
     },
   ],
   43: [
@@ -669,12 +699,14 @@ export default {
       old: [
         ["gill", "He found \"a proper place to vent his passion in tears of joy\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik links Joseph's tears to all the years with Benjamin he had missed.", url: "https://enduringword.com/bible-commentary/genesis-43/" }],
     },
   ],
   44: [
     { v: [1, 17], head: "The silver cup",
       text: "Joseph has his cup hidden in Benjamin's bag. He wants to know if his brothers will leave Benjamin the way they left him.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik notices how the brothers have changed. They aren't glad to be rid of Benjamin. They are horrified.", url: "https://enduringword.com/bible-commentary/genesis-44/" }],
     },
     { v: [18, 34], head: "Take me instead",
       text: "Judah was the one who said to sell Joseph. Now he offers to be a slave so that Benjamin can go home. He has changed.",
@@ -707,6 +739,7 @@ export default {
       old: [
         ["gill", "With God beside him \"he had nothing to fear from any quarter\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik compares Egypt to a mother's womb, where Israel grew from something small into a nation.", url: "https://enduringword.com/bible-commentary/genesis-46/" }],
     },
     { v: [8, 27], head: "Seventy people",
       text: "This is the list of the family that went to Egypt. When they leave, they'll be a nation.",
@@ -723,6 +756,7 @@ export default {
       old: [
         ["gill", "\"Jacob's life was very emphatically and literally a pilgrimage\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik hears a sober look back over a hard life in Jacob's words, not bitterness.", url: "https://enduringword.com/bible-commentary/genesis-47/" }],
     },
     { v: [13, 26], head: "Hard years in Egypt",
       text: "The people sell their animals and their land to get food. Some readers feel uneasy about this part, and that's a fair thing to talk about.",
@@ -743,6 +777,7 @@ export default {
       old: [
         ["gill", "\"this was not done accidentally\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that Jacob's story, as he tells it, is about God's grace and not his own goodness.", url: "https://enduringword.com/bible-commentary/genesis-48/" }],
     },
   ],
   49: [
@@ -756,6 +791,7 @@ export default {
         ["moody", "\"If we are overflowing, the world around will get some of the benefit.\""],
         ["spurgeon", "He asked how Joseph stood up to temptation, and answered, \"Because God gives him aid.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God was helping Joseph even when Joseph didn't know it.", url: "https://enduringword.com/bible-commentary/genesis-49/" }],
     },
     { v: [29, 33], head: "Jacob dies",
       text: "He asks to be buried with Abraham, Sarah, Isaac, Rebekah and Leah.",
@@ -777,6 +813,7 @@ export default {
     { v: [22, 26], head: "A promise to remember",
       text: "Joseph is sure that God will take the family home one day, and he asks them to carry his bones with them. They do, in Exodus 13.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says Joseph had brought the family to Egypt, but he knew from God's promise that it wouldn't be their home for good.", url: "https://enduringword.com/bible-commentary/genesis-50/" }],
     },
   ],
 };

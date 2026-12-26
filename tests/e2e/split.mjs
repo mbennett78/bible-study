@@ -265,6 +265,22 @@ try {
             return a.height >= 44 && a.right <= x.left;
           })),
       );
+      await pick("views");
+      check(
+        `${label}: Scholars and views can be read beside the text`,
+        (await showing()) === "Scholars and views" &&
+          /different perspectives/.test(await page.textContent(".sp-intro")) &&
+          (await page.$$(".sp-note")).length > 0,
+      );
+      const from = await page.$eval(".sp-note[data-i] .sp-ref", (b) => Number(b.dataset.go));
+      await read(from);
+      check(
+        `${label}: they keep up with the verse being read`,
+        (await page.$$(".sp-note.is-now")).length === 1,
+        String(from),
+      );
+      await shot("views");
+      await read(1);
       await pick("+");
       check(`${label}: another passage can be picked from there`, await page.isVisible("#pickerSearch"));
       await page.fill("#pickerSearch", "Genesis 2:7");

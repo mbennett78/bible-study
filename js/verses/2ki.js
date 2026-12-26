@@ -12,6 +12,7 @@ export default {
       old: [
         ["gill", "The captain said that \"their lives lay at his mercy\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says this shows Elijah was a man of God, because what he said came true just as he had spoken it.", url: "https://enduringword.com/bible-commentary/2-kings-1/" }],
     },
   ],
   2: [
@@ -22,6 +23,7 @@ export default {
         ["gill", "They still had \"the providence of God\""],
         ["wesley", "Elijah \"had burned with holy zeal for God and his honour\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls this a big invitation, and says Elisha had shown how loyal he was by never leaving Elijah's side.", url: "https://enduringword.com/bible-commentary/2-kings-2/" }],
     },
     { v: [15, 22], head: "Bad water made good",
       text: "The other prophets look for Elijah for three days. Elisha throws salt into a bad spring, and the water is good again.",
@@ -38,6 +40,7 @@ export default {
       old: [
         ["spurgeon", "\"she must make the pools, and the Lord will fill them\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that the people had a part in it. They had to dig the ditches before the water came.", url: "https://enduringword.com/bible-commentary/2-kings-3/" }],
     },
     { v: [21, 27], head: "A terrible end",
       text: "Israel wins, but the king of Moab does something awful to his own son. The army goes home. The Bible doesn't explain any more.",
@@ -64,6 +67,7 @@ export default {
     { v: [38, 44], head: "Bad soup and a little bread",
       text: "Elisha fixes a pot of bad soup. Then twenty loaves feed a hundred men, with some left over. It sounds like what Jesus did later.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says God promised to give more than was needed that day.", url: "https://enduringword.com/bible-commentary/2-kings-4/" }],
     },
   ],
   5: [
@@ -73,6 +77,7 @@ export default {
         ["moody", "\"Naaman had two diseases — pride and leprosy.\""],
         ["gill", "Elisha may have been \"employed in prayer for the cure\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says this girl cared enough to speak up, and had enough faith to believe Naaman could be healed.", url: "https://enduringword.com/bible-commentary/2-kings-5/" }],
     },
     { v: [15, 19], head: "Now I know",
       text: "Naaman believes in the God of Israel. Elisha won't take any money.",
@@ -98,6 +103,7 @@ export default {
         ["moody", "\"The eye of faith could see them.\""],
         ["gill", "They were caught \"by the power and providence of God\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik points out that Elisha didn't ask God to change anything around them. He asked that his servant would see.", url: "https://enduringword.com/bible-commentary/2-kings-6/" }],
     },
     { v: [24, 33], head: "A very bad time",
       text: "An army keeps food out of the city until the people are starving. Terrible things happen, and the king blames Elisha.",
@@ -110,6 +116,7 @@ export default {
       old: [
         ["spurgeon", "\"if you go to Jesus you can but die\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says the men's good find came with a responsibility to share it.", url: "https://enduringword.com/bible-commentary/2-kings-7/" }],
     },
     { v: [12, 20], head: "It happened just as he said",
       text: "The king thinks that it's a trick, but it's true. By the next day there is plenty of food, just as Elisha said.",
@@ -122,6 +129,7 @@ export default {
       old: [
         ["moody", "\"We do not know ourselves.\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that this woman lost nothing in the end by obeying God's word.", url: "https://enduringword.com/bible-commentary/2-kings-8/" }],
     },
     { v: [16, 29], head: "David's lamp",
       text: "Two kings of Judah follow Ahab's ways. God still doesn't give up on David's family.",
@@ -134,6 +142,7 @@ export default {
     { v: [1, 13], head: "A new king in secret",
       text: "A young prophet pours oil on Jehu and runs. Jehu's friends blow a trumpet for him.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says Israel had left God, but God had not left Israel.", url: "https://enduringword.com/bible-commentary/2-kings-9/" }],
     },
     { v: [14, 37], head: "The end of Ahab's family",
       text: "Jehu drives fast and ends the rule of Ahab's family. Jezebel dies too. It is a violent chapter, and it answers what they did to Naboth and the prophets.",
@@ -152,6 +161,7 @@ export default {
     { v: [29, 36], head: "Only halfway",
       text: "Jehu throws out one idol and keeps the gold calves. He doesn't follow God with his whole heart.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says there was clearly much good in Jehu's reign.", url: "https://enduringword.com/bible-commentary/2-kings-10/" }],
     },
   ],
   11: [
@@ -188,6 +198,7 @@ export default {
       old: [
         ["gill", "God looked \"with an eye of mercy and compassion\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notices that the deliverer isn't named. A person doesn't need a great name to do great work for God.", url: "https://enduringword.com/bible-commentary/2-kings-13/" }],
     },
     { v: [14, 25], head: "Elisha's last days",
       text: "Elisha is dying, and the king cries. Even after Elisha is buried, God does a wonder there. God stays kind because of His promise to Abraham.",
@@ -195,6 +206,7 @@ export default {
         ["gill", "It was \"an emblem of our being quickened through the death of Christ\""],
         ["wesley", "\"God's prophets have their day set them, longer or shorter, as infinite wisdom sees fit\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that even people of great faith get sick, as Elisha did.", url: "https://enduringword.com/bible-commentary/2-kings-13/" }],
     },
   ],
   14: [
@@ -203,6 +215,7 @@ export default {
       old: [
         ["gill", "Winning had \"Swelled him with pride and vanity\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says Amaziah went against the custom of his day and followed God's word instead.", url: "https://enduringword.com/bible-commentary/2-kings-14/" }],
     },
     { v: [23, 29], head: "The north gets bigger",
       text: "Jeroboam the second wins back a lot of land. God does this because He sees how much the people are hurting. The prophet Jonah is in this part.",
@@ -213,6 +226,7 @@ export default {
     { v: [1, 7], head: "Azariah",
       text: "Azariah, also called Uzziah, is king for fifty-two years. He gets a skin disease and has to live alone.",
       old: [],
+      today: [{ who: "David Guzik", say: "Guzik says the king went into the temple proud and came out humbled.", url: "https://enduringword.com/bible-commentary/2-kings-15/" }],
     },
     { v: [8, 38], head: "Everything falls apart",
       text: "In the north, one king after another is killed. Assyria starts to take land and people away. In Judah, Jotham does what is right.",
@@ -237,6 +251,7 @@ export default {
       old: [
         ["gill", "Idols \"could do them neither good nor hurt\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God warns before He judges, and often gives many warnings over a long time.", url: "https://enduringword.com/bible-commentary/2-kings-17/" }],
     },
     { v: [24, 41], head: "Mixed worship",
       text: "New people move in. They worship God and their own gods at the same time. This is where the Samaritans' story begins.",
@@ -251,6 +266,7 @@ export default {
       old: [
         ["gill", "His mother may have given him \"a religious education, though he had so wicked a father\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik connects Hezekiah's success with his steady trust in the LORD.", url: "https://enduringword.com/bible-commentary/2-kings-18/" }],
     },
     { v: [13, 37], head: "Big scary words",
       text: "Assyria's army comes. Their speaker shouts that no god can save Jerusalem. The people don't say a word.",
@@ -280,6 +296,7 @@ export default {
         ["gill", "\"none but God could heal him\""],
         ["wesley", "\"This is noted to shew God's great readiness to hear the prayers of his children\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says God often heals through medicine, so caring for our health and trusting God go together.", url: "https://enduringword.com/bible-commentary/2-kings-20/" }],
     },
     { v: [12, 21], head: "Showing off",
       text: "Visitors come from Babylon, and Hezekiah shows them all his treasure. Isaiah says that Babylon will take it one day.",
@@ -294,6 +311,7 @@ export default {
       old: [
         ["gill", "\"Both good and bad, for he repented\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik points readers to 2 Chronicles 33, which tells how Manasseh later turned back to God.", url: "https://enduringword.com/bible-commentary/2-kings-21/" }],
     },
     { v: [19, 26], head: "Amon",
       text: "Manasseh's son follows his bad example, and he is killed after two years.",
@@ -322,6 +340,7 @@ export default {
       old: [
         ["gill", "He did it \"with such sincerity, heartiness, zeal\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik notes that Josiah cared so much about people hearing God's word that he read it to them himself.", url: "https://enduringword.com/bible-commentary/2-kings-23/" }],
     },
     { v: [29, 37], head: "Josiah dies",
       text: "Josiah is killed in a battle. The kings after him go back to the old ways.",
@@ -334,6 +353,7 @@ export default {
       old: [
         ["gill", "The king had \"hardened his neck and heart against the Lord\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik says we might expect God to bless Judah's try for independence, but He did not.", url: "https://enduringword.com/bible-commentary/2-kings-24/" }],
     },
   ],
   25: [
@@ -353,6 +373,7 @@ export default {
         ["spurgeon", "\"if we have enough for each day as the days arrive we shall never know want\""],
         ["wesley", "\"Thus providence sometimes humbles the proud, and favours them of low degree\""],
       ],
+      today: [{ who: "David Guzik", say: "Guzik calls this a small sign that God was not finished blessing and restoring His people.", url: "https://enduringword.com/bible-commentary/2-kings-25/" }],
     },
   ],
 };
