@@ -32,7 +32,7 @@ export const OLD_BOOKS = {
   chrysostom: { who: "John Chrysostom", text: "John Chrysostom, Homilies on Romans (preached in the late 300s; English edition of 1889)." },
   luther: { who: "Martin Luther", text: "Martin Luther, Preface to Romans (1545 edition), translated by Bro. Andrew Thornton, OSB, for the Saint Anselm College Humanities Program, © 1983 Saint Anselm Abbey, used freely with attribution." },
   calvin: { who: "John Calvin", text: "John Calvin, Commentary on Romans (1540; English edition of 1849)." },
-  wesley: { who: "John Wesley", text: "John Wesley, Explanatory Notes upon the New Testament (1755)." },
+  wesley: { who: "John Wesley", text: "John Wesley, Explanatory Notes upon the New Testament (1755) and upon the Old Testament (1765)." },
   haydock: { who: "Haydock's Bible notes", text: "George Leo Haydock, Catholic Bible Commentary (1811-1814), with notes by earlier teachers." },
   clarke: { who: "Adam Clarke", text: "Adam Clarke, Commentary on the Bible (1810-1826)." },
   henry: { who: "Matthew Henry", text: "Matthew Henry's Concise Commentary on the Whole Bible (early 1700s; shortened edition)." },
@@ -40,7 +40,7 @@ export const OLD_BOOKS = {
 };
 
 // Books with a file in js/verses, and the chapters loaded so far ("ROM.8").
-export const FULL_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
+export const FULL_BOOKS = new Set(["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"]);
 export const VERSE_NOTES = {};
 export const loadVerseNotes = (book) => (!FULL_BOOKS.has(book) ? Promise.resolve()
   : import(`../verses/${book.toLowerCase()}.js`).then((m) => { for (const [ch, rows] of Object.entries(m.default)) VERSE_NOTES[`${book}.${ch}`] = rows; }, () => {}));

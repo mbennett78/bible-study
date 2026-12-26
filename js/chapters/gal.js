@@ -10,6 +10,12 @@ const sources = {
   schreinerG: "Thomas R. Schreiner, Galatians, Zondervan Exegetical Commentary on the New Testament (Zondervan, 2010).",
   stottG: "John Stott, The Message of Galatians, The Bible Speaks Today (InterVarsity Press, 1968).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  ell_gal_1: { text: "Ellicott's Commentary on Galatians 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/galatians/1.htm" },
+  cam_gal_1: { text: "Cambridge Bible for Schools and Colleges on Galatians 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/galatians/1.htm" },
+  cam_gal_2: { text: "Cambridge Bible for Schools and Colleges on Galatians 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/galatians/2.htm" },
+  cam_gal_3: { text: "Cambridge Bible for Schools and Colleges on Galatians 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/galatians/3.htm" },
+  cam_gal_5: { text: "Cambridge Bible for Schools and Colleges on Galatians 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/galatians/5.htm" },
+  cam_gal_6: { text: "Cambridge Bible for Schools and Colleges on Galatians 6, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/galatians/6.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
@@ -23,7 +29,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["1:12", "I received it through a revelation of Jesus Christ", "Paul did not learn the gospel from other people. The risen Jesus revealed it to him (Acts 9)."],
       ["1:23", "He who once persecuted us is now preaching the faith", "The churches in Judea had only heard about Paul: the man who once persecuted them now preaches the faith. And they praised God (1:24)."],
     ],
-    bg: [["Who were the Galatians?", "Galatia was a Roman province in what is now central Turkey. Many scholars think Paul wrote to the churches he started on his first journey (Pisidian Antioch, Iconium, Lystra, Derbe; Acts 13-14). Teachers had arrived saying Gentile believers must be circumcised and keep the Law of Moses to truly belong.", "debated", ["bruceG", "mooG"]]],
+    bg: [
+      ["Who were the Galatians?", "Galatia was a Roman province in what is now central Turkey. Many scholars think Paul wrote to the churches he started on his first journey (Pisidian Antioch, Iconium, Lystra, Derbe; Acts 13-14). Teachers had arrived saying Gentile believers must be circumcised and keep the Law of Moses to truly belong.", "debated", ["bruceG", "mooG"]],
+      ["Three years in Arabia", "After he met Jesus on the Damascus road, Paul went to Arabia, a land that reached from near Damascus down to Mount Sinai (1:17). He didn't visit Jerusalem until three years later, and then he stayed only fifteen days with Peter. He tells them this to show that his message came from Jesus Himself.", "good", ["ell_gal_1", "cam_gal_1"]],
+    ],
     refs: [["ACT.9", "Acts 9:1-22", "Paul's conversion"], ["ACT.13", "Acts 13-14", "Churches in Galatia"], ["JER.1", "Jeremiah 1:5", "Set apart before birth"]],
   },
   2: {
@@ -36,7 +45,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["2:20", "I have been crucified with Christ; and it is no longer I who live, but Christ lives in me", "The old self died with Christ. Now Christ lives in the believer, and life is lived by faith in the Son of God, who loved me and gave Himself for me."],
       ["2:21", "If righteousness comes through the Law, then Christ died needlessly", "If keeping the Law could make us right with God, Jesus would not have needed to die. The cross shows how much we needed grace."],
     ],
-    bg: [["Table fellowship", "Eating together showed you accepted someone as family. When Peter pulled away from Gentile believers, he was saying, without words, that they were second-class. Paul saw this as a denial of the gospel.", "strong", ["mooG", "stottG"]]],
+    bg: [
+      ["Table fellowship", "Eating together showed you accepted someone as family. When Peter pulled away from Gentile believers, he was saying, without words, that they were second-class. Paul saw this as a denial of the gospel.", "strong", ["mooG", "stottG"]],
+      ["James, Peter and John", "These three were called \"pillars\" of the church in Jerusalem (2:9). They shook hands with Paul and Barnabas and agreed to share the work: Peter mainly to Jewish people, Paul to Gentiles. They asked for one thing, that Paul remember the poor, and he spent years doing it.", "scripture", ["cam_gal_2"]],
+    ],
     refs: [["ACT.15", "Acts 15", "The Jerusalem meeting"], ["ACT.10", "Acts 10", "Peter and Cornelius"], ["ROM.6", "Romans 6:6", "Our old self crucified"]],
   },
   3: {
@@ -49,7 +61,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["3:27", "All of you who were baptized into Christ have clothed yourselves with Christ", "Paul pictures baptism as putting on Christ like a garment. Those who belong to Him are wrapped in His life."],
       ["3:28", "You are all one in Christ Jesus", "In Christ, the walls between Jew and Greek, slave and free, male and female do not divide. All are one family in Him."],
     ],
-    bg: [["Neither slave nor free", "In Paul's world, people were sorted into groups: Jew or Greek, slave or free, man or woman. The church was to be different. There they all belonged to one family and shared one table (3:28).", "good", ["com_galatians_3_28"]]],
+    bg: [
+      ["Neither slave nor free", "In Paul's world, people were sorted into groups: Jew or Greek, slave or free, man or woman. The church was to be different. There they all belonged to one family and shared one table (3:28).", "good", ["com_galatians_3_28"]],
+      ["A family's guide", "Wealthy Greek and Roman families had a trusted slave who watched over a boy, walked him to school, and saw that he behaved. Paul says that the Law was like that guardian (3:24). The job ended when the boy grew up.", "strong", ["cam_gal_3"]],
+    ],
     w: [["tutor", "paidagōgos", "G3807", "guardian, child-minder", "A trusted household slave who walked a child to school, watched over him and kept him in line until he grew up. Not the teacher, but the guardian until the child came of age.", ["bdag", "bruceG"]]],
     refs: [["GEN.15", "Genesis 15:6", "Abraham believed"], ["DEU.21", "Deuteronomy 21:23", "Cursed is everyone who hangs on a tree"], ["GEN.12", "Genesis 12:3", "All nations blessed"], ["ROM.6", "Romans 6:3-4", "Baptized into His death"]],
   },
@@ -78,7 +93,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["5:22", "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness", "The fruit of the Spirit. Kids can memorize the fruit of the Spirit as a list of nine, and families can pick one each week to practice together."],
       ["5:25", "If we live by the Spirit, let us also walk by the Spirit", "The word walk here means to march in line. The Spirit gave us life, so we keep in step with Him."],
     ],
-    bg: [["Bought to be set free", "At Delphi, not far from Corinth, about 1,300 stone carvings tell how slaves were set free. The slave's price was paid at the temple as if the god had bought him, and from then on no one was allowed to make him a slave again. Some scholars hear an echo of this in Paul's words, \"for freedom that Christ set us free\" (5:1). Whether or not Paul had it in mind, his readers knew what freedom was worth.", "debated"]],
+    bg: [
+      ["Bought to be set free", "At Delphi, not far from Corinth, about 1,300 stone carvings tell how slaves were set free. The slave's price was paid at the temple as if the god had bought him, and from then on no one was allowed to make him a slave again. Some scholars hear an echo of this in Paul's words, \"for freedom that Christ set us free\" (5:1). Whether or not Paul had it in mind, his readers knew what freedom was worth.", "debated"],
+      ["Why this mattered so much", "Circumcision had marked God's people since Abraham (Genesis 17). Some teachers told the Gentile believers that Jesus was not enough without it. Taking on that sign meant taking on the whole Law (5:3). Paul says that what counts is \"faith working through love\" (5:6).", "scripture", ["cam_gal_5"]],
+    ],
     w: [["fruit", "karpos", "G2590", "fruit", "Singular: one fruit with nine flavors. Fruit grows naturally from a healthy tree; the Spirit grows these qualities in a believer's life over time.", ["bdag", "stottG"]]],
     refs: [["JHN.15", "John 15:1-8", "Abide and bear fruit"], ["ROM.8", "Romans 8:4-14", "Walking by the Spirit"], ["LEV.19", "Leviticus 19:18", "Love your neighbor"]],
   },
@@ -93,7 +111,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["6:14", "May it never be that I would boast, except in the cross", "The cross was a symbol of shame in Paul's day, yet it is the only thing he will brag about, because there Jesus saved him."],
       ["6:15", "But a new creation", "Outward marks like circumcision do not make anyone right with God. What matters is the new life God creates (2 Corinthians 5:17)."],
     ],
-    bg: [["\"In my own hand\"", "Paul usually spoke his letters aloud to a helper who wrote them down (Romans 16:22), then added a few lines in his own handwriting at the end (2 Thessalonians 3:17). Here he writes with large letters (6:11), perhaps for emphasis, perhaps because of poor eyesight (4:15).", "strong", ["mooG", "bruceG"]]],
+    bg: [
+      ["\"In my own hand\"", "Paul usually spoke his letters aloud to a helper who wrote them down (Romans 16:22), then added a few lines in his own handwriting at the end (2 Thessalonians 3:17). Here he writes with large letters (6:11), perhaps for emphasis, perhaps because of poor eyesight (4:15).", "strong", ["mooG", "bruceG"]],
+      ["The marks on Paul's body", "Slaves and soldiers were sometimes branded with a mark that showed who they belonged to. Paul says, \"I bear on my body the brand-marks of Jesus\" (6:17). He means his scars. He had been stoned in Lystra, a city of this very region (Acts 14:19), and some of his readers may have seen it.", "good", ["cam_gal_6"]],
+    ],
     w: [["στίγμα", "stigma", "G4742", "mark, brand", "A mark burned or cut into the skin to show who owned a slave. Paul's scars from beatings and stonings marked him as belonging to Jesus (6:17).", ["bdag", "schreinerG"]]],
     refs: [["MAT.18", "Matthew 18:15", "Go to your brother"], ["HOS.8", "Hosea 8:7", "Sow the wind, reap the whirlwind"], ["2CO.5", "2 Corinthians 5:17", "A new creation"]],
   },

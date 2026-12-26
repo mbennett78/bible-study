@@ -11,6 +11,13 @@ const sources = {
   grudem: "Wayne Grudem, 1 Peter, Tyndale New Testament Commentaries (InterVarsity Press, 1988).",
   schreinerP: "Thomas R. Schreiner, 1, 2 Peter, Jude, New American Commentary 37 (Broadman and Holman, 2003).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  cam_1pe_1: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/1.htm" },
+  web_pliny: { text: "Pliny the Younger on Christians, Wikipedia", url: "https://en.wikipedia.org/wiki/Pliny_the_Younger_on_Christians" },
+  ell_1pe_1: { text: "Ellicott's Commentary on 1 Peter 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/1_peter/1.htm" },
+  cam_1pe_2: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/2.htm" },
+  cam_1pe_3: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/3.htm" },
+  cam_1pe_4: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 4, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/4.htm" },
+  cam_1pe_5: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 5, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/5.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }, {
@@ -25,7 +32,10 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["1:19", "With precious blood, as of a lamb unblemished and spotless", "Like the Passover lamb, which had to be without defect (Exodus 12:5). Jesus' blood was the price of our freedom."],
       ["1:25", "The word of the Lord endures forever", "Quoting Isaiah 40:8. People and their glory wither like grass, but God's word lasts forever, and that word was preached to you."],
     ],
-    bg: [["Strangers and exiles", "Peter wrote from Rome (he calls it \"Babylon\" in 5:13) in the early 60s AD, probably with Silvanus's help. His readers, mostly Gentile believers, felt like outsiders because their faith set them apart from their neighbors.", "strong", ["jobes", "davidsP"]]],
+    bg: [
+      ["Strangers and exiles", "Peter wrote from Rome (he calls it \"Babylon\" in 5:13) in the early 60s AD, probably with Silvanus's help. His readers, mostly Gentile believers, felt like outsiders because their faith set them apart from their neighbors.", "strong", ["jobes", "davidsP"]],
+      ["Five regions in today's Turkey", "Pontus, Galatia, Cappadocia, Asia and Bithynia (1:1) cover most of what is now Turkey. The order may follow the road the messenger took. People from three of these places heard Peter preach at Pentecost (Acts 2:9). About fifty years later, a Roman governor of Bithynia and Pontus wrote that Christians there were many, in towns and villages alike.", "good", ["cam_1pe_1", "web_pliny", "ell_1pe_1"]],
+    ],
     refs: [["LEV.11", "Leviticus 11:44", "Be holy, for I am holy"], ["ISA.40", "Isaiah 40:6-8", "The word stands forever"], ["JHN.20", "John 20:29", "Blessed are those who have not seen"], ["EXO.12", "Exodus 12:5", "A lamb without blemish"]],
   },
   2: {
@@ -39,7 +49,10 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["2:21", "Christ also suffered for you, leaving you an example", "The Greek word for example was used for a tracing pattern that children copied when learning to write. We trace the outline of Jesus' life."],
       ["2:24", "By His wounds you were healed", "Quoting Isaiah 53:5. Jesus carried our sins in His own body on the cross so that we could be healed and live for righteousness."],
     ],
-    bg: [["Living stones", "Peter quotes Isaiah 28:16 and Psalm 118:22 about a cornerstone. Believers are living stones being built into a spiritual house, God's new temple (2:4-5).", "good", ["jobes", "schreinerP"]]],
+    bg: [
+      ["Living stones", "Peter quotes Isaiah 28:16 and Psalm 118:22 about a cornerstone. Believers are living stones being built into a spiritual house, God's new temple (2:4-5).", "good", ["jobes", "schreinerP"]],
+      ["What neighbors said about Christians", "Christians didn't join in the worship of the city's gods, so people were suspicious of them. Some blamed them for breaking up families or being disloyal to the emperor. Peter's answer is to live so well that the rumors look foolish (2:12, 15). When he writes \"honor the king\" (2:17), the king was very likely Nero.", "good", ["cam_1pe_2"]],
+    ],
     w: [["πάροικος", "paroikos", "G3941", "foreigner, resident alien", "Someone living in a place without full rights as a citizen. Peter calls believers \"aliens and strangers\" (2:11): their true home is with God.", ["bdag", "davidsP"]]],
     refs: [["PSA.118", "Psalm 118:22", "The rejected stone"], ["EXO.19", "Exodus 19:5-6", "A kingdom of priests"], ["ISA.53", "Isaiah 53:4-9", "By His wounds"], ["ROM.13", "Romans 13:1-7", "Governing authorities"]],
   },
@@ -54,7 +67,10 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["3:21", "Baptism now saves you... through the resurrection of Jesus Christ", "Peter compares baptism to the Flood: Noah's family passed through water to safety. It is not washing dirt off the body but \"an appeal to God for a good conscience,\" and it saves \"through the resurrection of Jesus Christ.\" Christians differ on how baptism and salvation relate; all agree the power is in the risen Christ, not the water itself."],
     ],
     views: [["\"Baptism now saves you\" (3:21)", "Some scholars read Peter as saying God saves through baptism as the moment a believer, trusting the risen Christ, appeals to God for a clean conscience. Others read baptism here as the outward pledge and picture of a salvation already received by faith, stressing Peter's words that it is \"not the removal of dirt from the flesh.\" All agree that the saving power comes from Christ's resurrection, not the water itself, and that baptism was expected of every believer.", ["jobes", "schreinerP", "grudem"]]],
-    bg: [["Braided hair and gold", "Roman statues and coins show that wealthy women wore elaborate braided hairstyles with gold ornaments, a sign of status. Peter says a woman's true beauty is the inner person, a gentle and quiet spirit, precious to God (3:3-4).", "good", ["jobes", "davidsP"]]],
+    bg: [
+      ["Braided hair and gold", "Roman statues and coins show that wealthy women wore elaborate braided hairstyles with gold ornaments, a sign of status. Peter says a woman's true beauty is the inner person, a gentle and quiet spirit, precious to God (3:3-4).", "good", ["jobes", "davidsP"]],
+      ["A wife with a new faith", "In the Roman world a wife was expected to worship her husband's gods. A woman who became a Christian by herself was already doing something bold, and it could bring trouble at home. Peter helps her keep her faith while she wins her husband by her life more than by words (3:1).", "good", ["cam_1pe_3"]],
+    ],
     w: [["πραΰς", "praus", "G4239", "gentle, meek", "Strength under control, not weakness. Jesus called Himself gentle (Matthew 11:29), and Peter asks believers to give their reasons for hope \"with gentleness and reverence\" (3:15).", ["bdag", "grudem"]]],
     refs: [["GEN.6", "Genesis 6-8", "Noah's ark"], ["EPH.5", "Ephesians 5:25-33", "Husbands and wives"], ["ROM.12", "Romans 12:17-21", "Do not repay evil"], ["ACT.2", "Acts 2:38", "Repent and be baptized"]],
   },
@@ -69,7 +85,10 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["4:16", "If anyone suffers as a Christian, he is not to be ashamed", "\"Christian\" may first have been a name used by outsiders (Acts 11:26). Peter says to wear it with honor, not shame."],
       ["4:19", "Entrust their souls to a faithful Creator in doing what is right", "In suffering, keep doing good and hand yourself over to God, who made you and keeps His promises."],
     ],
-    bg: [["When being a Christian was hard", "In AD 64 a big fire burned much of Rome, and the emperor Nero blamed the Christians for it. The Roman writer Tacitus tells about it. Peter may have written near that time. Peter's own letter talks about neighbors who spoke badly of Christians and insulted them (4:4, 14). Peter tells them they are not alone.", "good", ["web_tacitus", "bible4"]]],
+    bg: [
+      ["When being a Christian was hard", "In AD 64 a big fire burned much of Rome, and the emperor Nero blamed the Christians for it. The Roman writer Tacitus tells about it. Peter may have written near that time. Peter's own letter talks about neighbors who spoke badly of Christians and insulted them (4:4, 14). Peter tells them they are not alone.", "good", ["web_tacitus", "bible4"]],
+      ["The old crowd", "Public feasts for the gods meant wine, parades and parties that ran late into the night. Many of these believers used to go along (4:3). When they stopped, old friends were surprised and then unkind (4:4). It was one of the everyday costs of following Jesus, long before anyone was arrested for it.", "good", ["cam_1pe_4"]],
+    ],
     views: [["Good news for people who have died (4:6)", "Many scholars think Peter means Christians who heard the good news while they were alive and have died since then. They are safe with God. Others connect this verse with the time between Jesus' death and His resurrection, when He was among the dead and brought them good news.", ["jobes", "schreinerP", "web_ccc632"]],
       ["Teaching in the spirit world (3:19 and 4:6)", "Members of the Church of Jesus Christ of Latter-day Saints believe that between His death and His resurrection Jesus sent messengers to teach people who had died without hearing the good news. They also draw on their own scripture, Doctrine and Covenants 138.", ["web_dc138"]]],
     w: [["Christian", "Christianos", "G5546", "Christian, a follower of Christ", "A nickname outsiders gave believers, first in Antioch (Acts 11:26). It appears only three times in the New Testament.", ["bdag", "jobes"]]],
@@ -85,7 +104,10 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["5:8", "Your adversary, the devil, prowls around like a roaring lion", "Lions hunt the weak and the stragglers. Stay alert and stand firm in the faith, knowing others are suffering too (5:9)."],
       ["5:10", "The God of all grace... will Himself perfect, confirm, strengthen and establish you", "After a short time of suffering, God Himself will restore His people and make them strong, firm and steady."],
     ],
-    bg: [["\"She who is in Babylon\"", "Peter sends greetings from \"she who is in Babylon\" (5:13), most likely meaning the church in Rome. Like Revelation, he calls Rome Babylon, the city where God's people lived as exiles.", "good", ["jobes", "schreinerP"]]],
+    bg: [
+      ["\"She who is in Babylon\"", "Peter sends greetings from \"she who is in Babylon\" (5:13), most likely meaning the church in Rome. Like Revelation, he calls Rome Babylon, the city where God's people lived as exiles.", "good", ["jobes", "schreinerP"]],
+      ["A shepherd's instructions", "Shepherding was common work, and God's leaders had been called shepherds since the days of David. Jesus had told Peter himself, \"Shepherd My sheep\" (John 21:16). Winners in the games got crowns of leaves that dried up, so Peter promises faithful elders an \"unfading crown\" from the Chief Shepherd (5:4).", "strong", ["cam_1pe_5"]],
+    ],
     w: [["ποιμαίνω", "poimainō", "G4165", "to shepherd", "To feed, guide and protect a flock. Jesus told Peter, \"Shepherd My sheep\" (John 21:16), and Peter passes the charge on to the elders (5:2).", ["bdag", "davidsP"]]],
     refs: [["JHN.21", "John 21:15-17", "Tend My sheep"], ["PSA.55", "Psalm 55:22", "Cast your burden on the LORD"], ["JAS.4", "James 4:6-10", "Grace to the humble"], ["ACT.12", "Acts 12:12", "Mark's family home"]],
   },

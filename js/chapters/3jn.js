@@ -5,6 +5,7 @@ const sources = {
   yarbrough: "Robert W. Yarbrough, 1-3 John, Baker Exegetical Commentary on the New Testament (Baker Academic, 2008).",
   kruseJ: "Colin G. Kruse, The Letters of John, 2nd ed., Pillar New Testament Commentary (Eerdmans, 2020).",
   stottJ: "John Stott, The Letters of John, rev. ed., Tyndale New Testament Commentaries (InterVarsity Press, 1988).",
+  cam_3jn_1: { text: "Cambridge Bible for Schools and Colleges on 3 John 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/3_john/1.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }, {
@@ -18,7 +19,10 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["1:9", "Diotrephes, who loves to be first among them", "Diotrephes loved being in charge. He refused to welcome John's messengers and threw out those who did (1:10)."],
       ["1:11", "Do not imitate what is evil, but what is good", "Copy what is good, not what is evil. Doing good shows a person belongs to God. Demetrius is held up as a good example (1:12)."],
     ],
-    bg: [["Traveling teachers", "There were few inns, and many were rough places. Believers who traveled to teach depended on church families for food, a bed and supplies for the next leg of the journey. Welcoming them was a real way to share in the gospel's spread.", "strong", ["kruseJ", "yarbrough"]]],
+    bg: [
+      ["Traveling teachers", "There were few inns, and many were rough places. Believers who traveled to teach depended on church families for food, a bed and supplies for the next leg of the journey. Welcoming them was a real way to share in the gospel's spread.", "strong", ["kruseJ", "yarbrough"]],
+      ["Three men in one church", "This letter names three people: Gaius, who welcomed traveling teachers; Diotrephes, who wanted to be first and turned them away; and Demetrius, whom everyone spoke well of. We know nothing else about them. It gives us a small, honest look at an ordinary church near the end of the first century.", "scripture", ["cam_3jn_1"]],
+    ],
     refs: [["2JN.1", "2 John 4", "Children walking in truth"], ["HEB.13", "Hebrews 13:2", "Show hospitality"], ["MAT.20", "Matthew 20:26-28", "Whoever wants to be first"]],
   },
 });
