@@ -76,8 +76,10 @@ Google account's password is changed, or when 2-Step Verification is turned off.
 app password (step 1) and paste it into SMTP Settings (step 2). Supabase, Authentication,
 Logs shows the exact reason.
 
-Free Supabase projects pause after about a week with no use. The `keep-awake` workflow in
-`.github/workflows` asks the database one small question twice a week so that doesn't happen.
+Free Supabase projects pause after a week with too little database activity. The `keep-awake`
+workflow in `.github/workflows` asks the database a few small questions three times a day to
+prevent that. Supabase calls a few requests a day "usually enough", not a guarantee; it emails the
+owner about a week before a pause, and opening the project in the dashboard also counts as use.
 GitHub turns scheduled workflows off after 60 days with no changes to the repository and
 emails the owner first; one click on that email (or "Enable workflow" in the Actions tab)
 turns it back on.
