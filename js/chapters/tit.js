@@ -9,6 +9,10 @@ const sources = {
   mounce: "William D. Mounce, Pastoral Epistles, Word Biblical Commentary 46 (Thomas Nelson, 2000).",
   guthrieP: "Donald Guthrie, The Pastoral Epistles, rev. ed., Tyndale New Testament Commentaries (InterVarsity Press, 1990).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
+  ell_tit_1: { text: "Ellicott's Commentary on Titus 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/titus/1.htm" },
+  pul_tit_1: { text: "Pulpit Commentary on Titus 1, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/titus/1.htm" },
+  cam_tit_2: { text: "Cambridge Bible for Schools and Colleges on Titus 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/titus/2.htm" },
+  ell_tit_3: { text: "Ellicott's Commentary on Titus 3, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/titus/3.htm" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
@@ -22,7 +26,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["1:15", "To the pure, all things are pure", "To a heart made clean by God, His good gifts are clean. To an impure, unbelieving heart, even the mind and conscience are spoiled."],
       ["1:16", "They profess to know God, but by their deeds they deny Him", "The false teachers claimed to know God, but their lives said the opposite. What we do shows what we truly believe."],
     ],
-    bg: [["Crete", "Crete is a large island south of Greece. A Cretan poet, Epimenides, had famously written, \"Cretans are always liars, evil beasts, lazy gluttons,\" and Paul quotes him (1:12). Titus, a Gentile believer, was one of Paul's most trusted helpers (Galatians 2:3; 2 Corinthians 8:23).", "strong", ["towner", "guthrieP"]]],
+    bg: [
+      ["Crete", "Crete is a large island south of Greece. A Cretan poet, Epimenides, had famously written, \"Cretans are always liars, evil beasts, lazy gluttons,\" and Paul quotes him (1:12). Titus, a Gentile believer, was one of Paul's most trusted helpers (Galatians 2:3; 2 Corinthians 8:23).", "strong", ["towner", "guthrieP"]],
+      ["An island of many towns", "The Greek poet Homer called Crete the island of a hundred cities. Each town needed its own leaders, so Paul left Titus to appoint elders \"in every city\" (1:5). Cretans had been in Jerusalem at Pentecost (Acts 2:11), and may have brought the first news of Jesus home with them.", "good", ["ell_tit_1", "pul_tit_1"]],
+    ],
     refs: [["1TI.3", "1 Timothy 3:1-7", "Overseers"], ["ACT.2", "Acts 2:11", "Cretans at Pentecost"], ["ACT.27", "Acts 27:7-13", "Paul sails past Crete"]],
   },
   2: {
@@ -36,7 +43,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["2:13", "Looking for the blessed hope and the appearing of the glory of our great God and Savior, Christ Jesus", "Believers wait for the blessed hope: the glorious appearing of Jesus Christ, whom Paul calls our great God and Savior."],
       ["2:14", "Zealous for good deeds", "Jesus gave Himself to rescue us from sin and make us His own people, eager to do what is good."],
     ],
-    bg: [["Everyone under one roof", "A household then was often more than parents and children. It could hold other relatives and servants too. Paul has a word for nearly all of them: older men, older women, young women, young men and servants (2:2-10). Faith was passed along from the older ones to the younger.", "good", ["dict_household", "bible2"]]],
+    bg: [
+      ["Everyone under one roof", "A household then was often more than parents and children. It could hold other relatives and servants too. Paul has a word for nearly all of them: older men, older women, young women, young men and servants (2:2-10). Faith was passed along from the older ones to the younger.", "good", ["dict_household", "bible2"]],
+      ["What the neighbors would see", "People in the Roman world were suspicious of new religions and worried that they would break up families. Three times in this chapter Paul gives the same reason for living well: so that no one can speak badly of God's word, and so that good lives make the teaching attractive (2:5, 8, 10).", "good", ["cam_tit_2"]],
+    ],
     w: [["adorn", "kosmeō", "G2885", "to decorate, make attractive", "Our word \"cosmetic\" comes from it. A faithful life makes the gospel look beautiful to others.", ["bdag"]]],
     refs: [["1TI.5", "1 Timothy 5:1-2", "Treat each age as family"], ["PRO.31", "Proverbs 31", "A woman of strength"], ["1PE.2", "1 Peter 2:9", "A people for God's own possession"]],
   },
@@ -51,7 +61,10 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["3:14", "Our people must also learn to engage in good deeds", "Doing good takes practice. Paul wants believers to learn to meet real needs, so their lives are not fruitless."],
     ],
     views: [["\"The washing of regeneration\" (3:5)", "Some scholars see a direct reference to baptism as the moment God applies the new birth and renewal of the Spirit to the believer. Others see the washing as the cleansing the Spirit does inwardly, which baptism pictures. Others hold that Paul links the two closely without making the water itself the cause. All agree the passage stresses that salvation is by God's mercy and grace, not by our own good works.", ["towner", "knight", "mounce"]]],
-    bg: [["Wintering at Nicopolis", "Paul asks Titus to meet him at Nicopolis, where he planned to spend the winter (3:12). Sea travel nearly stopped in winter, so travelers chose a place to wait. Nicopolis was a city on the western coast of Greece.", "good", ["towner", "mounce"]]],
+    bg: [
+      ["Wintering at Nicopolis", "Paul asks Titus to meet him at Nicopolis, where he planned to spend the winter (3:12). Sea travel nearly stopped in winter, so travelers chose a place to wait. Nicopolis was a city on the western coast of Greece.", "good", ["towner", "mounce"]],
+      ["Good citizens in a restless place", "Crete had been under Roman rule for more than a hundred years, and an old Greek writer said that its people were often caught up in revolts and fights. Paul asks believers there to be known for something else: respect for leaders, peace, and \"every consideration for all men\" (3:1-2).", "good", ["ell_tit_3"]],
+    ],
     w: [["παλιγγενεσία", "palingenesia", "G3824", "regeneration, new birth", "A new beginning, being born again. God saved us \"by the washing of regeneration and renewing by the Holy Spirit\" (3:5). Christians differ on how this washing relates to baptism.", ["bdag", "knight"]]],
     refs: [["EZK.36", "Ezekiel 36:25-27", "Clean water and a new spirit"], ["JHN.3", "John 3:5", "Born of water and the Spirit"], ["EPH.2", "Ephesians 2:8-10", "Saved by grace for good works"]],
   },
