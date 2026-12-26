@@ -63,7 +63,7 @@ export function showView(name) {
       path: "Bible study",
       settings: "Settings",
       notes: "My Notes",
-      sermons: "Sunday sermons",
+      sermons: "Sermons",
     }[name] || "";
   if (name === "notes") renderNotesList();
   if (name === "read") showPassageMood();
@@ -107,11 +107,13 @@ export function setBarsAway(away) {
 }
 
 // Keep page content clear of the bottom menu, whatever its real height on this device.
-const measureBar = () =>
-  document.documentElement.style.setProperty(
-    "--tabbar-total",
-    railMode() ? "0px" : `${Math.ceil(document.querySelector(".tabbar").getBoundingClientRect().height)}px`,
-  );
+// (--menu-h is the menu alone. --tabbar-total also counts a sermon playing along the bottom.)
+const measureBar = () => {
+  const tall = railMode()
+    ? "0px"
+    : `${Math.ceil(document.querySelector(".tabbar").getBoundingClientRect().height)}px`;
+  ["--menu-h", "--tabbar-total"].forEach((name) => document.documentElement.style.setProperty(name, tall));
+};
 
 // The header's real height, and how far it slides up while reading so only Open passages stays.
 const measureTop = () => {

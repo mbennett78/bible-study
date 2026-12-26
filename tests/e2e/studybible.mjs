@@ -146,7 +146,7 @@ try {
   // The video library: only teachers with a video on this chapter, all listed alike and A to Z
   await page.click('.ref-tile[data-tab="watch"]');
   await page.waitForSelector(".lib-shelf");
-  const shelves = await page.$$eval(".lib-shelf", (a) =>
+  const shelves = await page.$$eval(".ref-box:not(.lib-apologetics) .lib-shelf", (a) =>
     a.map((u) =>
       [...u.querySelectorAll(".lib-person")].map((x) => ({
         name: x.querySelector("strong").textContent,
@@ -183,7 +183,8 @@ try {
     (await page.locator(".lib-person[open] .lib-videos a").first().boundingBox()).height >= 48,
   );
   // The whole book shows more teachers, and "All their videos" lists every one of them
-  const people = () => page.$$eval(".lib-shelf strong", (a) => a.map((x) => x.textContent));
+  const people = () =>
+    page.$$eval(".ref-box:not(.lib-apologetics) .lib-shelf strong", (a) => a.map((x) => x.textContent));
   await page.click('[data-reach="book"]');
   const wide = await people();
   await page.click('[data-reach="all"]');
@@ -193,8 +194,17 @@ try {
     wide.includes("Wretched") &&
       every.length === 16 &&
       new Set(every).size === 16 &&
-      (await page.$$eval(".lib-shelf a", (a) => a.every((x) => !/watch|search/.test(x.href)))),
+      (await page.$$eval(".ref-box:not(.lib-apologetics) .lib-shelf a", (a) =>
+        a.every((x) => !/watch|search/.test(x.href)),
+      )),
     `${wide} / ${every}`,
+  );
+  check(
+    "apologetics has its own shelf, last, whatever the choice above",
+    await page.$$eval(
+      "#studyNotes .ref-box",
+      (a) => a.at(-1).matches(".lib-apologetics") && a.at(-1).querySelectorAll(".lib-videos a").length === 11,
+    ),
   );
   await page.click('[data-reach="chapter"]');
   await page.click("#refDrawer .ref-all");

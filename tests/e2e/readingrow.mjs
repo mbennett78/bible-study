@@ -59,7 +59,12 @@ try {
       const inReach = (sel) =>
         page.evaluate(async (s) => {
           // On a phone the header slides back in: let it finish first.
-          await Promise.allSettled(document.querySelector(".topbar").getAnimations().map((a) => a.finished));
+          await Promise.allSettled(
+            document
+              .querySelector(".topbar")
+              .getAnimations()
+              .map((a) => a.finished),
+          );
           const el = document.querySelector(s),
             r = el.getBoundingClientRect();
           const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);

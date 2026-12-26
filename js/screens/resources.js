@@ -1,13 +1,14 @@
 // The Reference & Resources panel.
 import { eraFor } from "../content/history.js";
 import { ABOUT, EVIDENCE, sourceText, sourceUrl } from "../content/notes.js";
-import { LIBRARY, channelUrl, readVideos, videoUrl } from "../content/teachers.js";
+import { APOLOGETICS, LIBRARY, channelUrl, readVideos, videoUrl } from "../content/teachers.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { buddyNerd } from "./buddy-visits.js";
 import { keepingVerse, nameTab, pullTab, pullTabs, setMargin } from "./drawers.js";
 import { wireWordSearch, wordSearchHtml } from "./find-verse.js";
+import { journalLocked, notesLocked, openEntries } from "./journal-lock.js";
 import { JOURNAL_BOXES, NOTE_KINDS, renderJournal } from "./journal.js";
 import { keyRef } from "./my-reading.js";
 import { setBarsAway, setLastY } from "./navigation.js";
@@ -185,9 +186,9 @@ function journalHome() {
 // How many notes this person has written on a chapter.
 function myNotesCount(book, chapter) {
   const key = `${book}.${chapter}`;
-  const old = store.journalEntry(book, chapter);
+  const old = notesLocked() || journalLocked() ? null : store.journalEntry(book, chapter);
   return (
-    store.allEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length +
+    openEntries().filter((e) => e.ref === key && NOTE_KINDS.includes(e.kind)).length +
     (old && JOURNAL_BOXES.some((b) => (old[b.field] || "").trim()) ? 1 : 0)
   );
 }
@@ -347,6 +348,20 @@ function teacherRow(book, { name, who }, videos) {
   return `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${count(videos.length)}</span></summary>${inside}</details></li>`;
 }
 
+// The apologetics shelf: one row for each teacher, which opens to their classes in order.
+function apologeticsHtml() {
+  const rows = APOLOGETICS.map(
+    ({ name, who, videos }) =>
+      `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${videos.length} videos</span></summary><ol class="lib-videos">${videos
+        .map(
+          ([code, topic], i) =>
+            `<li><a href="${esc(videoUrl(code))}" target="_blank" rel="noopener">${i + 1}. ${esc(topic)}</a></li>`,
+        )
+        .join("")}</ol></details></li>`,
+  );
+  return `<section class="ref-box lib-apologetics" data-tone="${REF_TONE.watch}"><h3 class="ref-group">Apologetics</h3><p class="muted small-print lib-note">Questions people ask about faith and the evidence for it. The same for every chapter.</p><ul class="lib-shelf">${rows.join("")}</ul></section>`;
+}
+
 // Whether a teacher is on more than one shelf.
 const onTwoShelves = (id) => LIBRARY.filter((shelf) => shelf.people.some((p) => p.id === id)).length > 1;
 
@@ -355,6 +370,7 @@ const onTwoShelves = (id) => LIBRARY.filter((shelf) => shelf.people.some((p) => 
 //   2. For a chapter or a book, only teachers who really have a video on it are shown, and a shelf
 //      with nobody left on it is dropped. "All their videos" lists everyone, by channel.
 //   3. The note under the choices says so when no teacher has a video on this chapter itself.
+//   4. Apologetics comes last, and is the same for every chapter.
 function libraryHtml(book, chapter) {
   const passage = refName({ book, chapter }),
     name = BOOK_BY_ID[book].name,
@@ -406,6 +422,7 @@ function libraryHtml(book, chapter) {
   return `<div class="lib-reach" role="group" aria-label="What to look for">${choices.join("")}</div>
     <p class="muted small-print lib-note">${found}</p>
     ${shelves.join("")}
+    ${apologeticsHtml()}
     <p class="muted small-print lib-note">Listed A to Z. These teachers come from different churches and don't agree on everything. What you watch is up to you.</p>`;
 }
 
@@ -447,7 +464,7 @@ export function renderNotes(book, chapter) {
         : "What was going on at the time",
       where: [era.title, era.dates].filter(Boolean).join(" · "),
       stage: "Who wrote it, when and for whom",
-      mine: mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
+      mine: notesLocked() ? "Locked" : mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
     };
     el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${n ? "" : waitingHtml(book)}
       ${openInHtml(book, chapter)}`;

@@ -69,7 +69,7 @@ const defaults = {
   pathStarted: {}, // { chronological: iso }
   pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
-  myChurch: "", // the id of the church they keep at the top of Sunday sermons
+  myChurch: "", // the id of the church they keep at the top of Sermons
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
   contrast: false, // high contrast words
@@ -91,6 +91,8 @@ const defaults = {
   entries: {}, // journal entries: { id: { kind, text, ref, answered, created, updated, deleted } }
   diary: {}, // daily life journal by date: { "2026-11-22": { text, prayer, gratitude, created, updated } }
   journalLock: "", // SHA-256 of the passcode, or ""
+  lockJournal: true, // the passcode locks the journal
+  lockNotes: false, // the passcode locks their notes too (off until they turn it on)
   journalCode: "", // the passcode itself, so its owner can look it up (Show)
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
