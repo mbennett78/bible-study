@@ -23,9 +23,7 @@ export default {
     },
     { v: [11, 16], head: "Always add salt",
       text: "Salt goes on every offering. It keeps food from spoiling, so it was a sign of a promise that lasts.",
-      old: [
-        ["gill", "Salt stood for \"the covenant of thy God\""],
-      ],
+      old: [],
     },
   ],
   3: [
@@ -96,7 +94,7 @@ export default {
     { v: [11, 21], head: "Saying thank you",
       text: "A person who is thankful brings bread along with the offering, and everybody eats it the same day.",
       old: [
-        ["gill", "He calls it \"the sacrifice of thanksgiving\""],
+        ["gill", "The meal was shared \"partly by the poor he was to invite to eat thereof\""],
       ],
       today: [{ who: "Don DeWelt", say: "God Himself made clothes of skin for Adam and Eve. He has been covering people since the beginning.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
@@ -114,9 +112,7 @@ export default {
     },
     { v: [14, 36], head: "Seven days",
       text: "They stay by the tent for a week. The chapter keeps saying that they did just what God told them.",
-      old: [
-        ["moody", "Moses \"did as the Lord commanded him.\""],
-      ],
+      old: [],
       today: [{ who: "Don DeWelt", say: "We often need to come back to God, tell Him what we did wrong and be made clean again.", url: "https://www.abiblecommentary.com/historicalsectionofleviticus.pdf" }],
     },
   ],
@@ -247,7 +243,7 @@ export default {
     { v: [1, 5], head: "Don't copy Egypt or Canaan",
       text: "God's people are asked to live in a different way from the nations around them.",
       old: [
-        ["gill", "God wants to be obeyed here, and He says, \"I am the Lord your God\""],
+        ["gill", "God was \"their sovereign Lord and King\""],
       ],
     },
     { v: [6, 30], head: "Rules that protect families",
@@ -292,13 +288,13 @@ export default {
   20: [
     { v: [1, 8], head: "Protecting children",
       text: "People in some nations gave their children to an idol called Molech. God says never to do this.",
-      old: [],
+      old: [
+        ["gill", "God makes people holy on the inside \"by his Spirit and grace\""],
+      ],
     },
     { v: [9, 27], head: "Serious warnings",
       text: "These are the laws of chapter 18 again, with punishments for Israel at that time. God is making a people who belong to Him.",
-      old: [
-        ["gill", "God \"severed you from other people, that ye should be mine\""],
-      ],
+      old: [],
       today: [{ who: "Don DeWelt", say: "Some of the people who did this still came to worship God. He wants our whole heart.", url: "https://www.abiblecommentary.com/holinessandthenationofisrael.pdf" }],
     },
   ],
@@ -402,23 +398,21 @@ export default {
     },
     { v: [40, 46], head: "God doesn't give up",
       text: "Even then, if they tell Him they're sorry, He will remember His promise.",
-      old: [
-        ["gill", "God had brought them out \"that I might be their God\""],
-      ],
+      old: [],
       today: [{ who: "Don DeWelt", say: "It helps to listen when good friends try to warn us.", url: "https://www.abiblecommentary.com/promisesandwarningstothenationofisrael.pdf" }],
     },
   ],
   27: [
     { v: [1, 25], head: "Keeping a promise",
       text: "If someone makes a special promise to God, there is a fair way to keep it. The poor pay only what they can.",
-      old: [],
+      old: [
+        ["gill", "Someone might do this \"through uncommon zeal for God\""],
+      ],
       today: [{ who: "Don DeWelt", say: "Some promises could be paid with money, but God's own rules about life and death couldn't be bought off.", url: "https://www.abiblecommentary.com/promisesandwarningstothenationofisrael.pdf" }],
     },
     { v: [26, 34], head: "The tenth part",
       text: "A tenth of the crops and animals belongs to God. The book ends where it began, with gifts that show we love Him.",
-      old: [
-        ["gill", "A tenth \"is the Lord's\""],
-      ],
+      old: [],
     },
   ],
 };

@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_messiah: { text: "Jewish Messianism, My Jewish Learning", url: "https://www.myjewishlearning.com/article/jewish-messianism/" },
   bergen: "Robert D. Bergen, 1, 2 Samuel, New American Commentary 7 (Broadman & Holman, 1996).",
   baldwin: "Joyce G. Baldwin, 1 and 2 Samuel, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
   anderson: "A. A. Anderson, 2 Samuel, Word Biblical Commentary 11 (Word, 1989).",
@@ -86,6 +87,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     bg: [["\"The house of David\" in stone", "God promised David a lasting house, a dynasty (7:16). In 1993, a stone inscription found at Tel Dan in northern Israel, from the 800s BC, mentions a king of \"the house of David.\" It is the earliest mention of David outside the Bible.", "strong", ["bergen", "kitchen"]]],
     w: [["בַּיִת", "bayit", "H1004", "house", "A wordplay runs through the chapter. David wants to build God a house (a temple), but God says He will build David a house (a family line of kings).", ["halot", "gordon"]]],
     refs: [["LUK.1", "Luke 1:32-33", "The throne of His father David"], ["PSA.89", "Psalm 89:3-4", "I have sworn to David"], ["ACT.2", "Acts 2:29-36", "Peter on David's descendant"], ["HEB.1", "Hebrews 1:5", "I will be a Father to Him"]],
+    views: [["A king from David's family", "Jewish tradition has long hoped for the Messiah, a king from David's family. Jewish people understand that hope in different ways today, and some don't expect one particular person.", ["web_messiah"], true]],
   },
   8: {
     intro: "David defeats the Philistines, Moabites, Arameans, Edomites and others, and his kingdom expands. \"The LORD helped David wherever he went.\" He reigns with justice and righteousness for all his people. His officials are listed.",

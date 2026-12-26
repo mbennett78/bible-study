@@ -1,4 +1,4 @@
-// John, verse by verse. The format is described in js/content/verse-notes.js.
+// John, verse by verse. The format is described in js/verse-notes.js.
 export default {
   1: [
     { v: [1, 5], head: "In the beginning was the Word",
@@ -479,9 +479,7 @@ export default {
     },
     { v: [16, 24], head: "Sorrow into joy",
       text: "Jesus tells them that they are going to cry. It will be like a mother who is in pain until her baby comes. Then nobody will be able to take their joy away.",
-      old: [
-        ["johnson", "\"Your sorrow shall be turned into joy.\""],
-      ],
+      old: [],
     },
     { v: [25, 33], head: "I have overcome the world",
       text: "He tells them honestly that they will have trouble. He also tells them to take heart. He has already won.",
