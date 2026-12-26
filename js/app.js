@@ -7,7 +7,7 @@ import { VERSES, TOTAL_VERSES, BOOK_FACTS } from "./bookstats.js";
 import { getChapter, listEnglishBibles, versionLoads, reportFums, bibleGatewayUrl, searchBible, versionName, pickNasb, esvAudioUrl, saveAhead, FAMILY, setFamilyFetch } from "./text.js";
 import { PATH_ORDER, PATH_BY_ID, pathChapters, expandReading, readingLabel, AUDIENCE_NOTES } from "./paths.js";
 import { textToRich, richToText, plainText, inlineHtml, picTag, placed, TAG_LINE, findPic } from "./richtext.js";
-import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying } from "./speech.js";
+import { Reader, Commands, chunksFrom, canSpeak, canListen, listVoices, dictateInto, sayAloud, stopSaying, readyVoice } from "./speech.js";
 import { createBuddy, BUDDY_SVG, BUDDY_ACTIONS, buddyCommand, seat } from "./buddy.js";
 import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.js";
 import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddygrow.js";
@@ -1609,13 +1609,33 @@ function renderJournal() {
   old.append(saved);
   inner.append(old);
 }
+// What to say when talking didn't work. Typing always does, and so does the keyboard's own microphone.
+const KEYBOARD_MIC = "tap the 🎤 on your keyboard. It types what you say.";
+const MIC_SAYS = {
+  silent: `I didn't hear anything, so I stopped listening. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+  other: `The microphone didn't start this time. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+  nomic: "I couldn't find a microphone on this device. You can type instead.",
+  denied: `The microphone is off for Bible Study. You can type, or tap in the box and then ${KEYBOARD_MIC}`,
+};
+// Anything reading aloud goes quiet, so the microphone doesn't hear it.
+function hush() {
+  if (reader.playing) { reader.pause(); syncPlayBtn(false); }
+  stopSaying(); buddy.talking(false);
+}
 // A microphone button beside a text box: talk instead of type (where the browser allows it).
 function addMic(wrap, ta) {
   if (!canListen) return;
   const b = Object.assign(document.createElement("button"), { type: "button", className: "mic-btn", textContent: "🎤 Talk" });
   b.setAttribute("aria-label", "Talk instead of type"); b.setAttribute("aria-pressed", "false");
-  wrap.append(b);
-  dictateInto(ta, b);
+  const note = Object.assign(document.createElement("p"), { className: "muted small-print", hidden: true });
+  note.setAttribute("role", "status");
+  wrap.append(b, note);
+  // Notes are written slowly: a long quiet spell is fine once it has heard something.
+  dictateInto(ta, b, {
+    limits: { hear: 12e3, speech: 30e3, quiet: 60e3 },
+    onStart: () => { note.hidden = true; hush(); },
+    onError: (kind) => { note.textContent = MIC_SAYS[kind] || MIC_SAYS.other; note.hidden = false; },
+  });
 }
 
 /* ---------- Study partner: the built-in Bible helper, or the person's own AI ---------- */
@@ -1785,10 +1805,13 @@ function buddyTogether() {
   if (p) propNews = p;
 }
 let scaredOf = "", scaredAt = 0;
+let partnerDictation = null; // Buddy's microphone, where the device has one
 async function sendChat() {
   const q = $("#partnerQ").value.trim();
   if (!q) { $("#partnerQ").focus(); return; }
   if (chatBusy) return;
+  partnerDictation?.cancel(); // sent: stop listening, and don't let late words refill the box
+  if (store.get("helperSpeak")) readyVoice();
   chatBubble("me", q);
   $("#partnerQ").value = "";
   // A simple thank-you: hearts from him, and a warm reply right away (no need to look anything up).
@@ -1957,6 +1980,7 @@ chatSheet.addEventListener("click", (e) => {
 chatSheet.addEventListener("close", () => {
   const chat = chatSheet.querySelector(".chat"); if (chat) $("#partnerBox").append(chat);
   chatSheet.classList.remove("side");
+  partnerDictation?.stop();
   buddy.chatting(false); buddy.place();
 });
 // On iPad the chat slides in as a panel over the right side of the page (the reading keeps
@@ -2214,9 +2238,25 @@ function explainMic() {
       <button type="button" class="big-btn" id="micOk">OK, let's talk</button>
       <button type="button" class="wb-new" id="micNo">I'll type instead</button>`;
     micSheet.showModal();
-    $("#micOk").onclick = () => { store.set("micExplained", true); micSheet.close(); done(true); };
+    $("#micOk").onclick = () => { store.set("micExplained", true); done(true); micSheet.close(); };
     $("#micNo").onclick = () => { micSheet.close(); done(false); };
+    micSheet.addEventListener("close", () => done(false), { once: true }); // closed any other way
   });
+}
+// A small note in the chat. Only the newest one stays, so they never pile up.
+let lastNotice = null;
+function chatNotice(text) {
+  lastNotice?.remove();
+  lastNotice = chatBubble("them", text, "notice");
+}
+// The speaker button: on, he reads his newest message right away and every answer after it.
+function readAnswersAloud(on) {
+  store.set("helperSpeak", on);
+  if (!on) { stopSaying(); buddy.talking(false); chatNotice("Okay, I'll stop reading my answers out loud."); return; }
+  partnerDictation?.stop();
+  const newest = [...document.querySelectorAll("#chatLog .chat-row.them:not(.notice):not(.typing) .chat-bubble")].pop();
+  chatNotice("I'll read my answers out loud. Tap 🔊 to stop. Can't hear me? Turn up the volume, and check that your phone isn't on silent.");
+  if (newest) buddySpeak(newest.textContent);
 }
 function micTrouble(kind) {
   if (kind === "denied") {
@@ -2229,19 +2269,18 @@ function micTrouble(kind) {
       <button type="button" class="big-btn" id="micOk">OK</button>`;
     micSheet.showModal();
     $("#micOk").onclick = () => micSheet.close();
-  } else if (kind === "nomic") chatBubble("them", "I couldn't find a microphone on this device. You can type your question instead.", "notice");
-  else chatBubble("them", "I couldn't hear that. Tap 🎤 and try again, or type your question.", "notice");
+  } else chatNotice(MIC_SAYS[kind] || MIC_SAYS.other);
 }
 
 if ($("#partnerBox")) {
   renderPartnerPicks();
   resetChat();
-  if (canListen) { $("#partnerMic").hidden = false; dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onError: micTrouble }); }
+  if (canListen) { $("#partnerMic").hidden = false; partnerDictation = dictateInto($("#partnerQ"), $("#partnerMic"), { before: explainMic, onStart: hush, onError: micTrouble, live: true }); }
   if (canSpeak) {
     const sp = $("#partnerSpeak");
     const sync = () => { const on = Boolean(store.get("helperSpeak")); sp.setAttribute("aria-pressed", String(on)); sp.textContent = on ? "🔊" : "🔈"; sp.setAttribute("aria-label", on ? "Reading answers aloud: on" : "Read answers aloud"); };
     sp.hidden = false; sync();
-    sp.addEventListener("click", () => { store.set("helperSpeak", !store.get("helperSpeak")); sync(); if (!store.get("helperSpeak")) { stopSaying(); buddy.talking(false); } });
+    sp.addEventListener("click", () => { readAnswersAloud(!store.get("helperSpeak")); sync(); });
   }
   $("#partnerGo").addEventListener("click", sendChat);
   $("#partnerBox").addEventListener("toggle", () => { if ($("#partnerBox").open && builtIn(currentPartner())) checkHelperStanding(); });
