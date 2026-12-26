@@ -579,5 +579,5 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     if (celebrate) { sound("fanfare"); if (lively()) confetti(dlg, lookColors()); } else sound("done");
   }
 
-  return { open };
+  return { open, playing: () => dlg.open && Boolean(dlg.querySelector(".g-play")) };
 }

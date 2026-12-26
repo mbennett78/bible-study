@@ -14,6 +14,7 @@ import { guideAnswer, seasonNow, sessionNudge, timeAnswer } from "./buddyguide.j
 import { isScary, checkingOn, comfortLine, propFor, newProp, warmthLevel, learnFrom, remember, learnedLine, ASK_MEMORY, FORGET_LAST, FORGET_ALL, memoryLine, recallLine } from "./buddygrow.js";
 import { createQuest } from "./quest.js";
 import { createGame } from "./game.js";
+import { watchAway } from "./away.js";
 import { planRound, knowledgeRating } from "./trivia.js";
 import { CHECK_BOOKS, loadChecks } from "./checks.js";
 import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
@@ -6425,7 +6426,6 @@ if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
   if ($("#setup").open && i >= 0) { if (flag(RESET_KEY)) { setupAt = i; renderSetup(); } } // the setup steps include it
   else askNewPassword(flag(RESET_KEY) ? "reset" : "starter");
 }
-setTimeout(cameBack, 900); // opened again after a while: a good moment for a waiting update
 wireShareKey();
 setupAccountButton();
 inviteWelcome();
@@ -6620,31 +6620,27 @@ function openHelp() {
 $("#helpBtn").addEventListener("click", openHelp);
 
 /* ---------- Coming back after a break ---------- */
-// No "Welcome back" message on purpose: it got in the way. People stay right where they were, and
-// Read opens their place. After 15 minutes away, a waiting update slips in. Never while reading aloud.
-const AWAY_MS = 15 * 60 * 1000, ACTIVE_KEY = "bible-study:last-active";
+// After an hour with nobody using it, the app goes back to Home, and Read in the menu opens
+// their place. No "Welcome back" message on purpose: it got in the way. (js/away.js keeps time.)
 let updateReady = false; // a new version is installed and waiting for a quiet moment (see Updates, below)
-let lastActive = Number(localStorage.getItem(ACTIVE_KEY)) || 0;
-function markActive() {
-  const now = Date.now();
-  if (now - lastActive < 15000) return;
-  lastActive = now;
-  try { localStorage.setItem(ACTIVE_KEY, String(now)); } catch { /* private mode */ }
+// Things that would be lost or left half done: signing in, first-time setup, the tour, choosing
+// a password, a handwriting page and an unfinished game. These stay on screen however long it takes.
+const midway = () => !$("#gate").hidden || $("#setup").open || pwSheet.open || tourAt >= 0
+  || document.documentElement.classList.contains("inking") || game.playing() || quest.playing();
+function switchVersion() {
+  if (!updateReady || midway() || reader.playing || document.querySelector("dialog[open]") || typingField() || $("#partnerQ").value.trim()) return;
+  updateReady = false;
+  location.reload();
 }
-["pointerdown", "keydown", "touchstart", "wheel"].forEach((t) => window.addEventListener(t, markActive, { passive: true }));
-function cameBack() {
-  const away = Date.now() - lastActive;
-  const writing = document.activeElement?.matches?.("input, textarea, select, [contenteditable]");
-  if (!lastActive || away < AWAY_MS || reader.playing || tourAt >= 0 || !$("#gate").hidden || document.querySelector("dialog[open]") || writing) { markActive(); return; }
-  // A new version is waiting and nobody is in the middle of anything: switch to it now. The
-  // reloaded app opens on Home with "Pick up where you left off", just as a fresh open would.
-  if (updateReady) { updateReady = false; location.reload(); return; }
-  markActive();
+function goHomeQuietly() {
+  if (midway()) return;
+  const typing = typingField();
+  document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+  if (typing) document.activeElement.blur(); // puts the keyboard away; the words are kept
+  showView("home");
+  if (!typing) switchVersion();
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") cameBack(); else if (!reader.playing) { lastActive = Date.now(); try { localStorage.setItem(ACTIVE_KEY, String(lastActive)); } catch { /* */ } } });
-window.addEventListener("pageshow", (e) => { if (e.persisted) cameBack(); });
-// The same check while the app sits open and untouched for 15 minutes.
-setInterval(() => { if (document.visibilityState === "visible" && lastActive && Date.now() - lastActive >= AWAY_MS && !reader.playing) cameBack(); }, 60000);
+watchAway({ inUse: () => reader.playing, onQuiet: switchVersion, onHome: goHomeQuietly });
 
 /* ---------- Lively pictures: now and then, a little more ---------- */
 // Something small is always moving; every half minute or so a flock of birds passes over the
@@ -6683,7 +6679,7 @@ window.addEventListener("appinstalled", () => { $("#installCard").hidden = true;
 
 // Updates: check for a new version each time the app opens or comes back to the screen.
 // A new version never interrupts anyone: it waits until the app is next opened fresh, or
-// until they come back after 15 minutes away (when the app goes to Home anyway), and never
+// until nobody has touched it for 15 minutes (switchVersion, above), and never
 // while reading aloud, playing a game, writing, or in the middle of any open window.
 // Saved reading, notes, journals and keys are kept (they live on the device, not in the update).
 if ("serviceWorker" in navigator) {

@@ -792,6 +792,7 @@ export function createQuest({ store, esc, lively, lookColors, myName, practice, 
     open() { home(); if (!dlg.open) dlg.showModal(); },
     // Straight to "How tough should Buddy be?" (Buddy asked them to play).
     challenge() { setupMode("buddy"); if (!dlg.open) dlg.showModal(); },
+    playing: () => dlg.open && Boolean(game && !game.over), // a game that would be lost by leaving
     el: dlg,
   };
 }
