@@ -209,7 +209,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "Locusts cover Egypt and eat every green thing the hail left. Then a thick darkness lies over Egypt for three days, but all Israel has light in their homes. Pharaoh offers to let the men go, then the families, but not the flocks. Moses refuses: \"Not a hoof shall be left behind.\" Pharaoh threatens to kill Moses if he sees him again.",
     v: [
       ["10:2", "Tell your son and grandson", "The plagues are to be told to future generations."],
-      ["10:22-23", "Darkness which may be felt", "A blow against Ra, Egypt's sun god. \"All the sons of Israel had light in their dwellings.\""],
+      ["10:21-23", "Darkness which may be felt", "A blow against Ra, Egypt's sun god. \"All the sons of Israel had light in their dwellings.\""],
       ["10:26", "Not a hoof", "Pharaoh offered to let the people go if they left their animals. Moses refuses: not a hoof will be left behind. He will not accept half-obedience."],
     ],
     bg: [
@@ -617,7 +617,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     intro: "The priests' garments are made: the ephod, the breastpiece with twelve stones for the twelve tribes, the robe, tunics and the gold plate engraved \"Holy to the LORD.\" The finished work is brought to Moses. He sees that they have done everything just as the LORD commanded, and he blesses them.",
     v: [
       ["39:30", "Holy to the LORD", "A plate of pure gold on the high priest's turban was engraved Holy to the LORD. He carried the people's worship before God (28:38)."],
-      ["39:32", "Just as the LORD had commanded", "The phrase is repeated again and again in chapters 39-40."],
+      ["39:32", "According to all that the LORD had commanded", "The phrase is repeated again and again in chapters 39-40."],
       ["39:43", "Moses blessed them", "Like God viewing creation, Moses inspects the finished work and blesses it."],
     ],
     bg: [["\"Just as the LORD had commanded Moses\"", "This phrase comes seven times in chapter 39 and seven times again in chapter 40. Moses inspected the work and blessed the people, much as God saw all He had made and called it very good (39:43; Genesis 1:31).", "strong", ["stuart", "durham"]]],

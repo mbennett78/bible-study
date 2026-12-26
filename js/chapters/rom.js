@@ -108,7 +108,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] },
   6: {
     intro: "Should we keep on sinning so grace can increase? \"May it never be!\" Paul reminds them that all who have been baptized into Christ Jesus were baptized into His death, buried with Him, so that just as Christ was raised, we too might walk in newness of life. The old self was crucified with Him. So consider yourselves dead to sin and alive to God; do not let sin reign. Everyone serves someone: once slaves of sin, now slaves of righteousness. \"The wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord.\"",
     v: [
-      ["6:1", "Are we to continue in sin so that grace may increase? May it never be!", "If grace covers sin, should we keep sinning to get more grace? Paul's answer is the strongest no he can give."],
+      ["6:1-2", "Are we to continue in sin so that grace may increase? May it never be!", "If grace covers sin, should we keep sinning to get more grace? Paul's answer is the strongest no he can give."],
       ["6:4", "We have been buried with Him through baptism into death", "Paul pictures baptism as being buried with Christ and raised with Him, so believers may walk in a new life."],
       ["6:6", "Our old self was crucified with Him", "The person we used to be, ruled by sin, was put to death with Christ. Sin is no longer our master."],
       ["6:11", "Consider yourselves to be dead to sin, but alive to God in Christ Jesus", "Paul tells believers to count it true and live by it: dead to sin's rule, alive to God in Christ."],

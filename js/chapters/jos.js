@@ -222,7 +222,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["14:11", "As strong today as I was", "Caleb, now eighty-five, says he is as strong as the day Moses sent him to spy out the land. He asks for the hill country with its giants. Faith does not retire."],
     ],
     bg: [
-      ["Caleb at eighty-five", "Caleb had been one of the two faithful spies forty-five years earlier. Now eighty-five, he said, \"I am still as strong today\" and asked for the hill country of Hebron, where the giants lived (14:10-12). He \"followed the LORD fully\" (14:14).", "good", ["howard", "woudstra"]],
+      ["Caleb at eighty-five", "Caleb had been one of the two faithful spies forty-five years earlier. Now eighty-five, he said, \"I am still as strong today\" and asked for the hill country of Hebron, where the giants lived (14:10-12). He \"followed the LORD God of Israel fully\" (14:14).", "good", ["howard", "woudstra"]],
       ["Dividing land by lot", "Casting lots was a common and fair way to divide land in the ancient world. The Greeks and Romans later did it when they settled new territory. For Israel it also meant that God, not a powerful leader, decided where each tribe would live (Proverbs 16:33).", "strong", ["cam_jos_14"]],
     ],
     refs: [["NUM.14", "Numbers 14:24", "My servant Caleb"], ["PRO.16", "Proverbs 16:33", "The lot is cast into the lap"]],

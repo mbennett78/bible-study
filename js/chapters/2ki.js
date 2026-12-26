@@ -50,7 +50,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     v: [
       ["1:3", "Is it because there is no God in Israel?", "The king seeks a foreign god instead of the LORD."],
       ["1:8", "A hairy man with a leather belt", "John the Baptist dressed like Elijah (Mark 1:6)."],
-      ["1:13", "Let my life be precious in your sight", "After fire fell on two captains and their men, a third captain knelt before Elijah and begged: let my life be precious in your sight. His humility received mercy."],
+      ["1:13", "Let my life... be precious in your sight", "After fire fell on two captains and their men, a third captain knelt before Elijah and begged: let my life be precious in your sight. His humility received mercy."],
     ],
     bg: [
       ["A hairy man with a leather belt", "King Ahaziah sent to ask Baal-zebub, god of Ekron, if he would recover. Elijah met the messengers. They described him as \"a hairy man with a leather girdle\" (1:8). John the Baptist dressed the same way (Mark 1:6), and Jesus said John was the Elijah who was to come (Matthew 11:14).", "good", ["house", "provan"]],

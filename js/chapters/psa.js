@@ -1149,7 +1149,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["99:6", "Moses and Aaron... Samuel", "Moses, Aaron and Samuel called on the LORD, and He answered them. God listens to those who pray."],
       ["99:8", "A forgiving God to them, and yet an avenger of their evil deeds", "God forgave His people, yet He also disciplined their wrongdoing. Mercy and justice belong together in Him."],
     ],
-    bg: [["Holy, holy, holy", "Psalm 99 repeats \"He is holy\" three times (99:3, 5, 9), like the seraphim in Isaiah 6:3. It names Moses, Aaron and Samuel as people who called on God and were answered (99:6).", "good", ["tate", "kidner"]]],
+    bg: [["Holy, holy, holy", "Psalm 99 calls God holy three times (99:3, 5, 9), like the seraphim in Isaiah 6:3. It names Moses, Aaron and Samuel as people who called on God and were answered (99:6).", "good", ["tate", "kidner"]]],
     w: [["קָדוֹשׁ", "qadosh", "H6918", "holy", "Set apart, wholly other, pure. God's holiness is the reason to worship Him with awe.", ["halot", "vangemeren"]]],
     refs: [["ISA.6", "Isaiah 6:3", "Holy, holy, holy"], ["REV.4", "Revelation 4:8", "Holy, holy, holy"]],
   },

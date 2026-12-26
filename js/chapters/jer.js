@@ -486,7 +486,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
     intro: "God sends Jeremiah to the Rechabites and offers them wine in the temple. They refuse, because their ancestor Jonadab commanded them not to drink wine or build houses, and they have obeyed for over two hundred years. God contrasts their faithfulness to a human father with Judah's refusal to obey God.",
     v: [
       ["35:6", "We will not drink wine", "The Rechabites refused wine because their ancestor Jonadab (2 Kings 10:15) had told them not to drink it. They stayed faithful to their family's command for generations."],
-      ["35:14", "But you have not... listened to Me", "The contrast is sharp: the Rechabites obeyed a human ancestor, but Judah would not listen to God, though He spoke to them again and again."],
+      ["35:14", "Yet you have not listened to Me", "The contrast is sharp: the Rechabites obeyed a human ancestor, but Judah would not listen to God, though He spoke to them again and again."],
       ["35:19", "Jonadab... shall not lack a man to stand before Me always", "God promises Jonadab's family a lasting place serving before Him. God honors faithfulness."],
     ],
     bg: [
@@ -599,7 +599,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
   44: {
     intro: "In Egypt the Judeans burn incense to the \"queen of heaven.\" Jeremiah warns them, but they answer that things went well when they worshiped her and badly when they stopped. Jeremiah says the disaster came because of that very idolatry. Only a few will escape to return to Judah.",
     v: [
-      ["44:17", "Burn sacrifices to the queen of heaven", "The queen of heaven was probably the goddess known as Ishtar or Astarte. Women baked cakes for her (7:18)."],
+      ["44:17", "Burning sacrifices to the queen of heaven", "The queen of heaven was probably the goddess known as Ishtar or Astarte. Women baked cakes for her (7:18)."],
       ["44:18", "Since we stopped... we have lacked everything", "The people claim that life went badly once they stopped worshiping the queen of heaven. They drew exactly the wrong lesson from their troubles."],
       ["44:28", "Whose word will stand, Mine or theirs", "They \"will know whose word will stand, Mine or theirs.\" In the end, God's word stands."],
     ],

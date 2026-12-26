@@ -38,7 +38,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "King David is old and weak. His son Adonijah declares himself king, backed by Joab and Abiathar. Nathan and Bathsheba remind David of his promise that Solomon would reign. David orders Solomon anointed at the Gihon spring, and the city rejoices. Adonijah's supporters scatter, and he clings to the horns of the altar.",
     v: [
       ["1:6", "His father had never crossed him", "David never corrected Adonijah, a pattern in David's family."],
-      ["1:30", "Solomon your son shall be king", "When Adonijah tried to take the throne, the aging David kept his oath to Bathsheba: Solomon your son will be king after me."],
+      ["1:30", "Your son Solomon shall be king after me", "When Adonijah tried to take the throne, the aging David kept his oath to Bathsheba: Solomon your son will be king after me."],
       ["1:39", "Long live King Solomon!", "Zadok anoints him with oil from the tabernacle."],
       ["1:50", "The horns of the altar", "Holding the altar was a plea for sanctuary."],
     ],
@@ -232,7 +232,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     intro: "Kings rise and fall quickly in Israel: Baasha, Elah, Zimri (seven days), then Omri, who builds Samaria as his capital. Omri's son Ahab does more evil than all before him. He marries Jezebel of Sidon and builds a temple for Baal in Samaria.",
     v: [
       ["16:24", "Samaria", "Omri buys the hill and builds a strong capital."],
-      ["16:30", "More wickedly than all who were before him", "Ahab did more evil in the LORD's sight than all who came before him. He married Jezebel and served Baal. His reign is a low point for Israel."],
+      ["16:30", "More than all who were before him", "Ahab did more evil in the LORD's sight than all who came before him. He married Jezebel and served Baal. His reign is a low point for Israel."],
       ["16:31", "Jezebel", "A Phoenician princess who promotes Baal worship."],
       ["16:34", "Hiel rebuilt Jericho", "At the cost of his sons, as Joshua foretold (Joshua 6:26)."],
     ],

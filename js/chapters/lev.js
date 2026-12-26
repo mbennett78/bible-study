@@ -318,14 +318,14 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["20:8", "I am the LORD who sanctifies you", "Keep My decrees and follow them. I am the LORD who makes you holy. Holiness is God's work in His people."],
       ["20:26", "I have set you apart", "You are to be holy to Me, because I the LORD am holy, and I have set you apart from the nations to be My own."],
     ],
-    bg: [["Molech", "Molech was a god worshiped by offering children in fire (20:2-5). Solomon later built a shrine for Molech, \"the detestable idol of the Ammonites\" (1 Kings 11:7), and kings Ahaz and Manasseh made their sons pass through fire (2 Kings 16:3; 21:6). God treated it as one of the worst sins.", "good", ["hartley", "milgrom"]]],
+    bg: [["Molech", "Molech was a god worshiped by offering children in fire (20:2-5). Solomon later built a shrine for Molech, \"the detestable idol of the sons of Ammon\" (1 Kings 11:7), and kings Ahaz and Manasseh made their sons pass through fire (2 Kings 16:3; 21:6). God treated it as one of the worst sins.", "good", ["hartley", "milgrom"]]],
     refs: [["1SA.28", "1 Samuel 28", "Saul and the medium"], ["1TH.4", "1 Thessalonians 4:3-7", "This is the will of God, your sanctification"]],
   },
   21: {
     intro: "Special rules of holiness for priests: about mourning, marriage and physical defects. The high priest must keep the strictest standards because \"the consecration of the anointing oil of his God is on him.\"",
     v: [
       ["21:6", "They shall be holy to their God", "Those who serve closest to God carry the highest responsibility."],
-      ["21:17", "No one who has a defect", "Priests with physical defects could still eat the holy food (21:22) but could not serve at the altar, picturing the perfection required of the one who approaches God. Christ is the perfect High Priest (Hebrews 7:26)."],
+      ["21:17", "No man... who has a defect", "Priests with physical defects could still eat the holy food (21:22) but could not serve at the altar, picturing the perfection required of the one who approaches God. Christ is the perfect High Priest (Hebrews 7:26)."],
     ],
     bg: [["The high priest's clothes", "The high priest was not to tear his clothes in mourning (21:10). At Jesus' trial, the high priest Caiaphas tore his robes when he charged Jesus with blasphemy (Matthew 26:65).", "good", ["hartley", "ross"]]],
     refs: [["HEB.7", "Hebrews 7:26", "Holy, innocent, undefiled"], ["JAS.3", "James 3:1", "Teachers will incur a stricter judgment"]],

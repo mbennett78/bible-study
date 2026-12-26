@@ -68,7 +68,7 @@ export const NOTES = {
         { ref: "2:11", head: "A Savior, who is Christ the Lord", ev: "strong", src: ["evans", "green"], text: "Three titles in one sentence. Savior: the One who rescues. Christ: the Messiah, God's anointed King. Lord: the title of God Himself. In Luke's day an inscription in Asia Minor (the Priene calendar inscription, 9 BC) called Augustus a savior and his birthday \"the beginning of good news.\" The angel announces the true Savior and the true good news." },
         { ref: "2:14", head: "Peace among men with whom He is pleased", ev: "debated", src: ["metzger"], text: "The oldest manuscripts read \"peace among men of His good pleasure\" (NASB). Later manuscripts read \"good will toward men\" (KJV). The difference is one Greek letter. Either way, peace comes as God's gift." },
         { ref: "2:24", head: "A pair of turtledoves or two young pigeons", ev: "scripture", src: ["green"], text: "Forty days after a son's birth, the law called for a lamb and a bird. A family that could not afford a lamb could bring two birds instead (Leviticus 12:8). Mary and Joseph brought the offering of the poor." },
-        { ref: "2:25", head: "Simeon, looking for the consolation of Israel", src: ["bock"], text: "\"Consolation\" echoes Isaiah 40:1, \"Comfort, O comfort My people.\" Simeon's song (2:29-32), often called the Nunc Dimittis from its first words in Latin, says the baby is God's salvation, \"a light of revelation to the Gentiles\" (Isaiah 49:6)." },
+        { ref: "2:25", head: "Simeon, looking for the consolation of Israel", src: ["bock"], text: "\"Consolation\" echoes Isaiah 40:1, \"Comfort, O comfort My people.\" Simeon's song (2:29-32), often called the Nunc Dimittis from its first words in Latin, says the baby is God's salvation, \"a light of revelation to the Gentiles\" (2:32; compare Isaiah 49:6)." },
         { ref: "2:37", head: "Anna, a widow to the age of eighty-four", ev: "debated", src: ["marshall"], text: "The Greek can mean that Anna was 84 years old, or that she had been a widow for 84 years, which would make her over 100. Either way, she had spent a lifetime in prayer at the temple." },
         { ref: "2:49", head: "In My Father's house", src: ["bock", "green"], text: "These are Jesus' first recorded words, at twelve years old. Mary says \"Your father and I\" (2:48); Jesus speaks of His Father, God. He then goes home and is obedient to Mary and Joseph (2:51)." },
       ] },
@@ -135,7 +135,7 @@ export const NOTES = {
         { head: "What happened to the bronze serpent", ev: "scripture", src: ["kostenberger"], text: "Israel kept the bronze serpent for centuries. By King Hezekiah's day, people were burning incense to it, so he broke it in pieces (2 Kings 18:4). The sign was meant to point to God, never to be worshiped." },
       ] },
       { id: "words", title: "Greek words", lang: "Greek", items: [
-        { word: "ἄνωθεν", say: "anōthen", strongs: "G509", count: "13 times", means: "again, from above", ev: "strong", src: ["bdag"], text: "Used for the curtain of the temple torn \"from top\" to bottom (Matthew 27:51) and for Jesus' seamless robe woven \"from the top\" (John 19:23). In John 3 both meanings are in play: a new birth, from God above." },
+        { word: "ἄνωθεν", say: "anōthen", strongs: "G509", count: "13 times", means: "again, from above", ev: "strong", src: ["bdag"], text: "Used for the curtain of the temple torn \"from top\" to bottom (Matthew 27:51) and for Jesus' seamless robe woven from the top (John 19:23). In John 3 both meanings are in play: a new birth, from God above." },
         { word: "πνεῦμα", say: "pneuma", strongs: "G4151", count: "about 380 times", means: "spirit, wind, breath", ev: "strong", src: ["bdag"], text: "The word for the Holy Spirit, for the human spirit, and for the wind. Jesus plays on its meanings in 3:8." },
         { word: "ἠγάπησεν", say: "ēgapēsen", strongs: "G25", count: "the verb agapaō about 143 times", means: "loved", ev: "strong", src: ["bdag"], text: "From agapaō, the love that gives itself for others. 1 John 4:10: \"In this is love, not that we loved God, but that He loved us and sent His Son.\"" },
         { word: "ὑψόω", say: "hypsoō", strongs: "G5312", count: "20 times", means: "lift up, exalt", ev: "strong", src: ["bdag", "carson"], text: "John uses it for Jesus being lifted up on the cross (3:14, 8:28, 12:32-34). His death is also His exaltation." },
@@ -440,7 +440,7 @@ export const NOTES = {
   "LUK.5": {
     crossRefs: [
       ["MAT.4", "Matthew 4:18-22", "Jesus calls Peter, Andrew, James and John"],
-      ["MRK.1", "Mark 1:16-20", "\"I will make you fishers of men\""],
+      ["MRK.1", "Mark 1:16-20", "\"I will make you become fishers of men\""],
       ["JHN.21", "John 21:1-14", "Another great catch, after the resurrection"],
       ["JER.16", "Jeremiah 16:16", "\"I am going to send for many fishermen\""],
       ["ISA.6", "Isaiah 6:5", "\"Woe is me\": a sinner before a holy God"],
@@ -932,7 +932,7 @@ export const NOTES = {
         { ref: "13:4", head: "Love is patient, love is kind", ev: "strong", src: ["thiselton"], text: "In Greek, love is described with verbs, not adjectives: love waits patiently, love acts kindly. Fifteen actions in verses 4-7, eight of them negative. Many of them are the opposite of what Paul has already corrected in Corinth: jealousy (3:3), arrogance (4:18; 5:2), and seeking one's own (10:24)." },
         { ref: "13:7", head: "Bears all things", ev: "good", src: ["fee"], text: "\"Bears\" (stego) can mean to cover, as a roof covers a house, or to endure. Love keeps a lid on others' faults (1 Peter 4:8) and holds on through hard times. \"All things\" four times: love never gives up." },
         { ref: "13:10", head: "When the perfect comes", ev: "debated", src: ["fee", "thiselton"], text: "\"Perfect\" (teleion) means complete or mature. What it refers to is one of the chapter's most discussed questions; see Scholars and views." },
-        { ref: "13:12", head: "In a mirror dimly", ev: "strong", src: ["thiselton"], text: "Ancient mirrors were polished bronze, and Corinth made some of the best. Even a good one gave a soft, slightly dark reflection. Now we know God truly but partly; then we will see \"face to face,\" as God once spoke with Moses (Numbers 12:8)." },
+        { ref: "13:12", head: "In a mirror dimly", ev: "strong", src: ["thiselton"], text: "Ancient mirrors were polished bronze, and Corinth made some of the best. Even a good one gave a soft, slightly dark reflection. Now we know God truly but partly; then we will see \"face to face,\" as God once spoke with Moses (Exodus 33:11)." },
         { ref: "13:13", head: "The greatest of these is love", ev: "scripture", src: ["fee"], text: "Faith, hope and love appear together often in Paul (1 Thessalonians 1:3; 5:8; Colossians 1:4-5). Love is greatest because it lasts: in God's presence faith becomes sight and hope is fulfilled, but love goes on forever." },
       ] },
       { id: "history", title: "History and culture", items: [

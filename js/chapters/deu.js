@@ -168,7 +168,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
   9: {
     intro: "God will drive out the nations, but not because Israel is righteous: \"you are a stubborn people.\" Moses reminds them of the golden calf and their rebellions, and of how he lay on his face forty days and nights praying for them.",
     v: [
-      ["9:4", "Not because of your righteousness", "The land is a gift of grace, and a judgment on the nations' wickedness."],
+      ["9:6", "Not because of your righteousness", "The land is a gift of grace, and a judgment on the nations' wickedness."],
       ["9:7", "Remember", "Israel's story is honest about its failures."],
       ["9:26", "Your inheritance, whom You have redeemed", "Moses' prayer rests on God's own promises."],
     ],
