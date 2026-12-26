@@ -32,12 +32,35 @@ let lastBackup = "";
 // Each backup first brings in what the person's other devices saved, so an iPhone and an
 // iPad stay in step on their own: reading, journal, highlights and bookmarks.
 let backupBusy = false;
+// A new device whose backup couldn't be read at the start: the next one that arrives also brings
+// back name, text size and other choices. Remembered in case the app closes before then.
+const LATE_KEY = "bible-study:backup-late";
+export const backupIsLate = (late) => {
+  try {
+    if (late) localStorage.setItem(LATE_KEY, signedInUser.id);
+    else localStorage.removeItem(LATE_KEY);
+  } catch {
+    /* storage blocked */
+  }
+};
+function wasLate() {
+  try {
+    return localStorage.getItem(LATE_KEY) === signedInUser.id;
+  } catch {
+    return false;
+  }
+}
 export async function backupNow() {
   if (!signedInUser || backupBusy) return;
   backupBusy = true;
   try {
-    const b = await loadBackup();
-    if (b?.data && store.mergeFrom(b.data)) afterSync();
+    const b = await loadBackup(); // throws if it can't be read, and then nothing is saved over it
+    const settings = wasLate();
+    if (b?.data && store.mergeFrom(b.data, { settings })) {
+      if (settings) applyAppearance();
+      afterSync();
+    }
+    if (settings) backupIsLate(false);
     if (await saveBackup(store.snapshot())) {
       lastBackup = new Date().toISOString();
       showBackupStatus();
@@ -106,7 +129,13 @@ export function renderAccount() {
   $("#mergeBackup")?.addEventListener("click", async () => {
     const out = $("#mergeMsg");
     out.textContent = "Checking…";
-    const b = await loadBackup();
+    let b = null;
+    try {
+      b = await loadBackup();
+    } catch {
+      out.textContent = "Couldn't reach your account just now. Please try again in a minute.";
+      return;
+    }
     if (!b?.data) {
       out.textContent = "No other saved progress yet.";
       return;

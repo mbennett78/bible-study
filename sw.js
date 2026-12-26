@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v486";
+const VERSION = "bible-study-shell-v487";
 
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
 
@@ -49,18 +49,44 @@ const SHELL = [
   ]),
   ...inFolder("js/verses", [
     "gen", "exo", "lev", "num", "deu", "jos", "jdg", "rut", "1sa", "2sa", "1ki", "2ki", "1ch", "2ch",
-    "ezr", "neh", "est", "job", "psa", "pro", "ecc", "sng", "isa", "jer", "lam", "ezk", "dan", "hos", "jol", "amo", "oba", "jon", "mic", "nam", "hab", "zep", "hag", "zec", "mal", "mat",
-    "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php", "col", "1th", "2th", "1ti",
-    "2ti", "tit", "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn", "jud", "rev",
+    "ezr", "neh", "est", "job", "psa", "pro", "ecc", "sng", "isa", "jer", "lam", "ezk", "dan", "hos",
+    "jol", "amo", "oba", "jon", "mic", "nam", "hab", "zep", "hag", "zec", "mal", "mat", "mrk", "luk",
+    "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php", "col", "1th", "2th", "1ti", "2ti", "tit",
+    "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn", "jud", "rev",
   ]),
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(VERSION)
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting()),
+  );
 });
+// Study data and pictures are kept as they're opened, apart from the app's own files, so a new
+// release doesn't throw them away.
+const OPENED = "bible-study-opened";
+const isOpened = (url) => /\/(data|img|js\/checks)\//.test(new URL(url).pathname);
+
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil(
+    (async () => {
+      const opened = await caches.open(OPENED);
+      for (const name of await caches.keys()) {
+        if (name === VERSION || name === OPENED) continue;
+        try {
+          const old = await caches.open(name);
+          for (const req of await old.keys())
+            if (isOpened(req.url)) await opened.put(req, await old.match(req));
+        } catch {
+          /* no room: they're fetched again when needed */
+        }
+        await caches.delete(name);
+      }
+      await self.clients.claim();
+    })(),
+  );
 });
 // Network first for the app's own files, so updates show up; fall back to cache offline.
 self.addEventListener("fetch", (e) => {
@@ -69,9 +95,14 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     // "no-cache" asks the website every time instead of using the browser's 10-minute copy,
     // so a new version shows up on the very next open.
-    fetch(e.request, { cache: "no-cache" }).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
-      return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    fetch(e.request, { cache: "no-cache" })
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(isOpened(url) ? OPENED : VERSION).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true })),
   );
 });

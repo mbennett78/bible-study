@@ -389,22 +389,21 @@ export async function saveBackup(data) {
   return !error;
 }
 
+// The account's backup, or null when there isn't one yet. Throws when it couldn't be read, so
+// nobody mistakes a bad connection for an empty account and saves over the real backup.
 export async function loadBackup() {
   if (!authEnabled) return null;
-  try {
-    const c = await sb();
-    const { data: s } = await c.auth.getSession();
-    const uid = s.session?.user?.id;
-    if (!uid) return null;
-    const { data, error } = await c
-      .from("user_backups")
-      .select("data, updated_at")
-      .eq("user_id", uid)
-      .maybeSingle();
-    return error || !data ? null : data;
-  } catch {
-    return null;
-  }
+  const c = await sb();
+  const { data: s } = await c.auth.getSession();
+  const uid = s.session?.user?.id;
+  if (!uid) return null;
+  const { data, error } = await c
+    .from("user_backups")
+    .select("data, updated_at")
+    .eq("user_id", uid)
+    .maybeSingle();
+  if (error) throw error;
+  return data || null;
 }
 
 export async function setFamilyKey({ k, b = "", l = "", x = [], e = "" }) {
