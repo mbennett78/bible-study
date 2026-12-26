@@ -8,6 +8,7 @@ export default {
     ["What were the priests told to call?", "A fast", "A race", "A feast of wine", "A battle", "14"],
     ["Where were the elders to gather?", "The house of the LORD", "The market", "The river", "The king's barn", "14"],
     ["What had dried up?", "The water brooks", "The sea", "The well of Jacob", "The rain clouds only", "20"],
+    ["Which line best sums up Joel 1?", "Locusts strip the land, and people must fast", "A king comes humble, riding on a donkey", "Two staffs, and thirty pieces of silver", "Jonah runs away and is swallowed by a great fish", "1-20"],
   ],
   2: [
     "x-jol2",
@@ -17,6 +18,7 @@ export default {
     ["How is the LORD described?", "Gracious and slow to anger", "Quick to anger", "Far away", "Forgetful", "13"],
     ["What does God promise to pay back?", "The years the locusts ate", "A lost coin", "The king's gold", "The broken walls", "25"],
     ["Who will be delivered, or saved?", "Everyone who calls on the LORD's name", "Only the strong", "Only the priests", "Only the rich", "32"],
+    ["Which line best sums up Joel 2?", "Return with all your heart, and God will pour out His Spirit", "A fountain to wash away sin, and a shepherd struck", "A flying scroll and a woman in a basket", "A gold lampstand and two olive trees", "1-32"],
   ],
   3: [
     ["Where will God gather the nations?", "The valley of Jehoshaphat", "Mount Carmel", "Egypt", "The Jordan River", "2"],
@@ -25,5 +27,6 @@ export default {
     ["What valley are many people in?", "The valley of decision", "The valley of salt", "The valley of kings", "The valley of palms", "14"],
     ["What will the LORD be for His people?", "A refuge", "A stranger", "A shadow", "A storm", "16"],
     ["What will the mountains drip with?", "Sweet wine", "Honey", "Oil", "Snow", "18"],
+    ["Which line best sums up Joel 3?", "God will judge the nations in a valley", "Four chariots, and a crown for Joshua", "The new temple's glory will be greater", "A flying scroll and a woman in a basket", "1-21"],
   ],
 };

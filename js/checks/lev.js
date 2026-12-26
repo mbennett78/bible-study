@@ -7,6 +7,7 @@ export default {
     ["What did the person do to the animal's head?", "Laid a hand on it", "Put a crown on it", "Covered it", "Washed it", "4"],
     ["Who put the fire on the altar?", "Aaron's sons, the priests", "The children", "The soldiers", "The cooks", "7"],
     ["What birds could be offered?", "Turtledoves or pigeons", "Ravens", "Eagles", "Owls", "14"],
+    ["Which line best sums up Leviticus 1?", "Rules for the burnt offering, given wholly to God", "Be holy, and love your neighbor as yourself", "Vows, and what they are worth in silver", "Offerings for guilt, with cheaper gifts allowed for the poor", "1-17"],
   ],
   2: [
     ["What was a grain offering made of?", "Fine flour", "Salt water", "Fruit", "Honey", "1"],
@@ -15,6 +16,7 @@ export default {
     ["What two things could not be burned in an offering to the LORD?", "Yeast and honey", "Salt and oil", "Flour and water", "Grain and wood", "11"],
     ["What was to be added to every grain offering?", "Salt", "Sugar", "Honey", "Wine", "13"],
     ["Who ate what was left of the grain offering?", "Aaron and his sons", "The poor", "The animals", "No one", "3"],
+    ["Which line best sums up Leviticus 2?", "Rules for the grain offering, made without yeast", "Blessings for obeying and trouble for turning away", "What a mother does after her baby is born", "Bring sacrifices to one place, and do not eat blood", "1-16"],
   ],
   3: [
     ["What is this chapter about?", "Peace offerings", "Clean animals", "The Sabbath", "The tabernacle's walls", "1"],
@@ -23,6 +25,7 @@ export default {
     ["What part of the animal belonged to the LORD?", "All the fat", "The feet", "The horns", "The skin", "16"],
     ["What was Israel told never to eat?", "Fat or blood", "Bread or fruit", "Fish or birds", "Milk or honey", "17"],
     ["How long was the rule about fat and blood to last?", "For all their generations", "One year", "Seven days", "Until they reached Canaan", "17"],
+    ["Which line best sums up Leviticus 3?", "Rules for the peace offering", "The yearly feasts and holy days", "Vows, and what they are worth in silver", "What a mother does after her baby is born", "1-17"],
   ],
   4: [
     ["What is the offering in this chapter for?", "Sins done without meaning to", "Birthdays", "Victories", "New houses", "2"],
@@ -31,6 +34,7 @@ export default {
     ["How many times did the priest sprinkle the blood before the LORD?", "Seven", "Two", "Forty", "Twelve", "6"],
     ["Where was the rest of the bull burned?", "Outside the camp", "In the priest's tent", "On a boat", "At the gate of the city", "12"],
     ["What happened to the person after the priest made the offering?", "They were forgiven", "They were sent away", "They became a priest", "They paid a fine", "31, 35"],
+    ["Which line best sums up Leviticus 4?", "Offerings for sins people did without meaning to", "Lamp oil, holy bread and a man who cursed God's name", "The land rests every seventh year, with Jubilee in the fiftieth", "What a mother does after her baby is born", "1-35"],
   ],
   5: [
     ["What was a witness supposed to do?", "Speak up about what he knew", "Stay silent", "Leave town", "Pay money", "1"],
@@ -39,6 +43,7 @@ export default {
     ["What could the very poor bring?", "Fine flour", "Nothing at all", "A song", "Firewood", "11"],
     ["What was not to be put on the flour?", "Oil or frankincense", "A cover", "A hand", "Anything clean", "11"],
     ["How much extra was added when someone wronged the LORD's holy things?", "A fifth", "Double", "Half", "Nothing", "16"],
+    ["Which line best sums up Leviticus 5?", "Offerings for guilt, with cheaper gifts allowed for the poor", "How a person healed of a skin disease is made clean", "Blessings for obeying and trouble for turning away", "The land rests every seventh year, with Jubilee in the fiftieth", "1-19"],
   ],
   6: [
     ["What must a thief do with what was stolen?", "Give it back", "Sell it", "Hide it", "Keep half", "4"],
@@ -47,6 +52,7 @@ export default {
     ["What did the priest wear to take away the ashes?", "Linen clothes", "Armor", "A leather coat", "Sackcloth", "10"],
     ["What did the priest add to the fire each morning?", "Wood", "Oil", "Water", "Straw", "12"],
     ["Where did the priests eat their part of the grain offering?", "In a holy place", "At home with friends", "In the market", "Outside the camp", "16"],
+    ["Which line best sums up Leviticus 6?", "Paying back what was taken, and the fire that never goes out", "Blessings for obeying and trouble for turning away", "The land rests every seventh year, with Jubilee in the fiftieth", "How priests check skin diseases and mildew", "1-30"],
   ],
   7: [
     ["What was eaten with the thank offering?", "Cakes without yeast mixed with oil", "Fish", "Grapes", "Nuts", "12"],
@@ -55,6 +61,7 @@ export default {
     ["Who received the breast of the peace offering?", "Aaron and his sons", "The poor", "The king", "The singers", "31"],
     ["Who received the right thigh?", "The priest who made the offering", "The person's neighbor", "The youngest child", "The judge", "32-33"],
     ["Where did the LORD give these commands to Moses?", "Mount Sinai", "Mount Carmel", "Jericho", "Egypt", "38"],
+    ["Which line best sums up Leviticus 7?", "The priests' share of the offerings", "What a mother does after her baby is born", "Nadab and Abihu offer strange fire and die", "Be holy, and love your neighbor as yourself", "1-38"],
   ],
   8: [
     ["What did Moses do first with Aaron and his sons?", "Washed them with water", "Gave them swords", "Cut their hair", "Sent them home", "6"],
@@ -63,6 +70,7 @@ export default {
     ["What were put in the breastpiece?", "The Urim and Thummim", "Two coins", "The tablets", "Seeds", "8"],
     ["How long did Aaron and his sons stay at the door of the tent?", "Seven days", "One hour", "Forty days", "One night", "35"],
     ["Did Aaron and his sons obey?", "Yes, they did all the LORD commanded", "No", "Only Aaron did", "Only for a day", "36"],
+    ["Which line best sums up Leviticus 8?", "Moses anoints Aaron and his sons as priests", "Which animals Israel may eat and may not eat", "Offerings for guilt, with cheaper gifts allowed for the poor", "The Day of Atonement, once each year", "1-36"],
   ],
   9: [
     ["On which day did Aaron begin his offerings?", "The eighth day", "The first day", "The fortieth day", "The third day", "1"],
@@ -71,6 +79,7 @@ export default {
     ["What did Aaron do toward the people?", "Lifted his hands and blessed them", "Shouted at them", "Turned his back", "Threw water", "22"],
     ["What came out and burned up the offering?", "Fire from the LORD", "A torch", "Lightning from a storm", "A lamp", "24"],
     ["What did the people do when they saw the fire?", "Shouted and fell on their faces", "Ran away", "Fell asleep", "Laughed", "24"],
+    ["Which line best sums up Leviticus 9?", "Aaron makes his first offerings, and fire comes from the LORD", "Who may eat holy food, and which animals may be offered", "How a person healed of a skin disease is made clean", "The land rests every seventh year, with Jubilee in the fiftieth", "1-24"],
   ],
   10: [
     ["Who were Nadab and Abihu?", "Aaron's sons", "Moses' brothers", "Kings", "Shepherds", "1"],
@@ -79,6 +88,7 @@ export default {
     ["What were priests not to drink before going into the tent?", "Wine or strong drink", "Water", "Milk", "Oil", "9"],
     ["What were the priests to teach Israel?", "All the LORD's laws", "How to fight", "How to build", "How to sail", "11"],
     ["Who were the two sons of Aaron who were left?", "Eleazar and Ithamar", "Moses and Joshua", "Caleb and Hur", "Dan and Asher", "12"],
+    ["Which line best sums up Leviticus 10?", "Nadab and Abihu offer strange fire and die", "How priests check skin diseases and mildew", "Be holy, and love your neighbor as yourself", "Blessings for obeying and trouble for turning away", "1-20"],
   ],
   11: [
     "y-lev11",
@@ -88,6 +98,7 @@ export default {
     ["Which insects could be eaten?", "Locusts and grasshoppers", "Bees", "Ants", "Flies", "22"],
     ["Which bird is on the list of ones not to eat?", "The eagle", "The pigeon", "The dove", "The quail", "13"],
     ["Why were the people to be holy?", "Because God is holy", "To become rich", "To win wars", "To please Moses", "44-45"],
+    ["Which line best sums up Leviticus 11?", "Which animals Israel may eat and may not eat", "Rules for the grain offering, made without yeast", "The priests' share of the offerings", "The Day of Atonement, once each year", "1-47"],
   ],
   12: [
     ["What is this chapter about?", "A mother after a baby is born", "A soldier after a war", "A farmer at harvest", "A priest's robe", "2"],
@@ -96,6 +107,7 @@ export default {
     ["What animal did she bring if she could?", "A lamb", "A camel", "A bull", "A horse", "6"],
     ["What could she bring if she could not afford a lamb?", "Two turtledoves or two pigeons", "Two coins", "Two loaves", "Two fish", "8"],
     ["What was the result of the offering?", "She would be clean", "She would be rich", "She would be a priest", "She would travel", "8"],
+    ["Which line best sums up Leviticus 12?", "What a mother does after her baby is born", "Vows, and what they are worth in silver", "Paying back what was taken, and the fire that never goes out", "Be holy, and love your neighbor as yourself", "1-8"],
   ],
   13: [
     ["Who looked at a sore on the skin?", "The priest", "The king", "A soldier", "A child", "2"],
@@ -104,6 +116,7 @@ export default {
     ["Where did an unclean person live?", "Alone, outside the camp", "In the tabernacle", "With the priest", "In a cave by the sea", "46"],
     ["What else could have a spreading spot, besides people?", "Clothing", "Stones in the river", "Trees", "Bread", "47"],
     ["What was done with clothing when the spot kept spreading?", "It was burned", "It was sold", "It was given away", "It was painted", "52"],
+    ["Which line best sums up Leviticus 13?", "How priests check skin diseases and mildew", "Rules for the peace offering", "Offerings for sins people did without meaning to", "Lamp oil, holy bread and a man who cursed God's name", "1-59"],
   ],
   14: [
     ["What is this chapter mostly about?", "Making a healed person clean again", "Planting vineyards", "Choosing soldiers", "Making music", "2"],
@@ -112,6 +125,7 @@ export default {
     ["What did the healed person do with his clothes?", "Washed them", "Burned them", "Gave them away", "Tore them", "8"],
     ["What did the healed person do with his hair?", "Shaved it off", "Braided it", "Covered it", "Let it grow", "8-9"],
     ["What else might need to be made clean?", "A house", "A mountain", "A river", "A road", "34"],
+    ["Which line best sums up Leviticus 14?", "How a person healed of a skin disease is made clean", "Aaron makes his first offerings, and fire comes from the LORD", "Rules for the burnt offering, given wholly to God", "Which animals Israel may eat and may not eat", "1-57"],
   ],
   15: [
     ["Who spoke to Moses and Aaron in this chapter?", "The LORD", "Pharaoh", "Joshua", "An angel", "1"],
@@ -120,6 +134,7 @@ export default {
     ["What was done with an unclean clay pot?", "It was broken", "It was painted", "It was sold", "It was buried", "12"],
     ["What was done with an unclean wooden bowl?", "It was rinsed in water", "It was burned", "It was hidden", "It was given away", "12"],
     ["What must not be made unclean?", "God's tabernacle", "The river", "The road", "The desert", "31"],
+    ["Which line best sums up Leviticus 15?", "Washing and waiting after body fluids make someone unclean", "Offerings for guilt, with cheaper gifts allowed for the poor", "Lamp oil, holy bread and a man who cursed God's name", "Paying back what was taken, and the fire that never goes out", "1-33"],
   ],
   16: [
     "x-lev16", "hs24",
@@ -129,6 +144,7 @@ export default {
     ["How many goats were brought for the people?", "Two", "Seven", "Twelve", "Forty", "5"],
     ["What did Aaron do with his hands on the living goat's head?", "Confessed Israel's sins", "Tied a ribbon", "Poured oil", "Blessed the king", "21"],
     ["How often was this day to be kept?", "Once a year", "Every week", "Every month", "Every seven years", "34"],
+    ["Which line best sums up Leviticus 16?", "The Day of Atonement, once each year", "The priests' share of the offerings", "Rules for the peace offering", "Vows, and what they are worth in silver", "1-34"],
   ],
   17: [
     "sci2",
@@ -138,6 +154,7 @@ export default {
     ["What was no one to eat?", "Blood", "Bread", "Fish", "Fruit", "10"],
     ["What did a hunter do with the blood of an animal?", "Poured it out and covered it with dirt", "Drank it", "Kept it in a jar", "Painted with it", "13"],
     ["What was given on the altar to make atonement?", "Blood", "Gold", "Honey", "Flour only", "11"],
+    ["Which line best sums up Leviticus 17?", "Bring sacrifices to one place, and do not eat blood", "How a person healed of a skin disease is made clean", "The yearly feasts and holy days", "Blessings for obeying and trouble for turning away", "1-16"],
   ],
   18: [
     ["Whose ways were the people not to follow?", "Egypt's and Canaan's", "Abraham's", "Moses'", "The priests'", "3"],
@@ -146,6 +163,7 @@ export default {
     ["What does this chapter teach about?", "Keeping family life pure", "Building boats", "Planting crops", "Making music", "6"],
     ["What would happen if the people made the land unclean?", "It would vomit them out", "It would grow more", "It would turn to gold", "Nothing", "28"],
     ["Who else had to obey God's laws?", "The stranger living among them", "No one", "Only kings", "Only the Levites", "26"],
+    ["Which line best sums up Leviticus 18?", "Laws about which relatives may not marry", "Rules for the grain offering, made without yeast", "The priests' share of the offerings", "The yearly feasts and holy days", "1-30"],
   ],
   19: [
     "y-lev19",
@@ -155,6 +173,7 @@ export default {
     ["What was not to be put in front of the blind?", "Something to trip over", "Food", "A lamp", "A chair", "14"],
     ["What does verse 32 say to do before the aged?", "Stand up and honor them", "Run past", "Speak loudly", "Sit down", "32"],
     ["What kind of scales should people use?", "Honest ones", "Golden ones", "Tiny ones", "None", "36"],
+    ["Which line best sums up Leviticus 19?", "Be holy, and love your neighbor as yourself", "Moses anoints Aaron and his sons as priests", "Rules for the grain offering, made without yeast", "Vows, and what they are worth in silver", "1-37"],
   ],
   20: [
     ["Which false god is named in this chapter?", "Molech", "Baal", "Dagon", "Zeus", "2"],
@@ -163,6 +182,7 @@ export default {
     ["How were children to treat father and mother?", "Not curse them", "Ignore them", "Command them", "Leave them", "9"],
     ["What did God say He gave them as an inheritance?", "A land flowing with milk and honey", "A great ship", "A golden city", "A desert", "24"],
     ["What did God say He had done with Israel?", "Set them apart from other nations", "Made them the largest nation", "Left them alone", "Sent them to Egypt", "24, 26"],
+    ["Which line best sums up Leviticus 20?", "Penalties for Molech worship and other serious wrongs", "Aaron makes his first offerings, and fire comes from the LORD", "How priests check skin diseases and mildew", "The Day of Atonement, once each year", "1-27"],
   ],
   21: [
     ["Whom are the rules in this chapter for?", "The priests", "The soldiers", "The children", "The farmers", "1"],
@@ -171,6 +191,7 @@ export default {
     ["What was the high priest not to do in sorrow?", "Tear his clothes", "Pray", "Eat", "Speak", "10"],
     ["Could a priest with a defect eat the holy food?", "Yes", "No", "Only once a year", "Only at night", "22"],
     ["To whom did Moses tell these things?", "Aaron, his sons and all Israel", "Only Aaron", "Pharaoh", "Only Joshua", "24"],
+    ["Which line best sums up Leviticus 21?", "Rules for how priests must live", "The Day of Atonement, once each year", "Nadab and Abihu offer strange fire and die", "Offerings for sins people did without meaning to", "1-24"],
   ],
   22: [
     ["What were the priests to treat with respect?", "Israel's holy gifts", "Their own houses", "The king's horses", "The hills", "2"],
@@ -179,6 +200,7 @@ export default {
     ["What kind of animal was acceptable?", "A perfect one", "A blind one", "A broken one", "A sick one", "21"],
     ["How long did a newborn animal stay with its mother?", "Seven days", "One hour", "One year", "Forty days", "27"],
     ["What did God say He had brought the people out of?", "Egypt", "Babylon", "Jericho", "Moab", "33"],
+    ["Which line best sums up Leviticus 22?", "Who may eat holy food, and which animals may be offered", "Paying back what was taken, and the fire that never goes out", "Blessings for obeying and trouble for turning away", "The land rests every seventh year, with Jubilee in the fiftieth", "1-33"],
   ],
   23: [
     "x-lev23",
@@ -188,6 +210,7 @@ export default {
     ["What happened on the tenth day of the seventh month?", "The Day of Atonement", "Passover", "A wedding", "The harvest race", "27"],
     ["What did the people live in for seven days?", "Booths", "Caves", "Boats", "Palaces", "42"],
     ["What did the booths remind the people of?", "Living in booths when God brought them out of Egypt", "The garden of Eden", "Noah's ark", "The wall of Jericho", "43"],
+    ["Which line best sums up Leviticus 23?", "The yearly feasts and holy days", "Moses anoints Aaron and his sons as priests", "Nadab and Abihu offer strange fire and die", "How a person healed of a skin disease is made clean", "1-44"],
   ],
   24: [
     ["What kind of oil was used for the lamps?", "Pure olive oil", "Fish oil", "Sesame oil", "Palm oil", "2"],
@@ -196,6 +219,7 @@ export default {
     ["When was the bread set out?", "Every Sabbath", "Every hour", "Once a year", "At harvest only", "8"],
     ["What did one man do wrong?", "Cursed God's name", "Stole a loaf", "Broke a lamp", "Ran away", "11"],
     ["How was the law to treat the stranger and the Israelite?", "The same", "Strangers paid more", "Israelites were free", "There was no law", "22"],
+    ["Which line best sums up Leviticus 24?", "Lamp oil, holy bread and a man who cursed God's name", "Rules for the burnt offering, given wholly to God", "How priests check skin diseases and mildew", "Offerings for guilt, with cheaper gifts allowed for the poor", "1-23"],
   ],
   25: [
     "x-lev25", "z-st12", "hs19",
@@ -205,6 +229,7 @@ export default {
     ["To whom did God say the land belongs?", "To Him", "To the king", "To the priests", "To the richest", "23"],
     ["How should people treat a brother who becomes poor?", "Help him", "Send him away", "Ignore him", "Charge him interest", "35-36"],
     ["Whose servants did God say Israel was?", "His", "Pharaoh's", "Moses'", "Their own", "55"],
+    ["Which line best sums up Leviticus 25?", "The land rests every seventh year, with Jubilee in the fiftieth", "Aaron makes his first offerings, and fire comes from the LORD", "Rules for the burnt offering, given wholly to God", "How a person healed of a skin disease is made clean", "1-55"],
   ],
   26: [
     ["What were the people not to make?", "Idols", "Bread", "Houses", "Music", "1"],
@@ -213,6 +238,7 @@ export default {
     ["What did God promise about walking?", "He would walk among them", "They would never walk", "They would walk on water", "They would walk to Egypt", "12"],
     ["What would happen if they did not listen?", "Trouble would come", "They would have more food", "Nothing", "They would be kings", "14-17"],
     ["What would God remember if they confessed their sin?", "His covenant with Jacob, Isaac and Abraham", "Their gold", "Their songs", "Pharaoh's words", "40-42"],
+    ["Which line best sums up Leviticus 26?", "Blessings for obeying and trouble for turning away", "Rules for how priests must live", "Who may eat holy food, and which animals may be offered", "Aaron makes his first offerings, and fire comes from the LORD", "1-46"],
   ],
   27: [
     ["What is this chapter about?", "Vows and gifts to the LORD", "Wars", "Kings", "The flood", "2"],
@@ -221,5 +247,6 @@ export default {
     ["To whom did the firstborn animals already belong?", "The LORD", "The king", "The youngest son", "The Levites' cooks", "26"],
     ["How much of the land's crops belonged to the LORD?", "A tenth", "Half", "All", "None", "30"],
     ["Where did God give Moses these commands?", "Mount Sinai", "Mount Zion", "Mount Carmel", "Egypt", "34"],
+    ["Which line best sums up Leviticus 27?", "Vows, and what they are worth in silver", "Offerings for sins people did without meaning to", "Bring sacrifices to one place, and do not eat blood", "Nadab and Abihu offer strange fire and die", "1-34"],
   ],
 };

@@ -8,6 +8,7 @@ export default {
     ["With what were we redeemed?", "The precious blood of Christ", "Silver", "Gold", "Good deeds", "18-19"],
     ["What happens to the grass and the flower?", "They wither and fall", "They last forever", "They turn to gold", "They grow taller", "24"],
     ["What stands forever?", "The word of the Lord", "The city of Rome", "The mountains", "The temple", "25"],
+    ["Which line best sums up 1 Peter 1?", "A living hope, more precious than gold", "Shepherds of God's flock, and giving God your cares", "Husbands and wives, and suffering for doing right", "Use your gifts to serve, and do not be surprised by trials", "1-25"],
   ],
   2: [
     "y-1pe2",
@@ -17,6 +18,7 @@ export default {
     ["What are we told to do for everyone?", "Honor them", "Judge them", "Teach them", "Follow them", "17"],
     ["What did Jesus do when people insulted Him?", "He did not insult them back", "He ran away", "He called soldiers", "He laughed", "23"],
     ["What were we like before we returned to our Shepherd?", "Straying sheep", "Lost coins", "Fallen leaves", "Broken jars", "25"],
+    ["Which line best sums up 1 Peter 2?", "Living stones, and following the steps of Christ", "Shepherds of God's flock, and giving God your cares", "Use your gifts to serve, and do not be surprised by trials", "Husbands and wives, and suffering for doing right", "1-25"],
   ],
   3: [
     "y-1pe3",
@@ -26,6 +28,7 @@ export default {
     ["How should we answer people about our hope?", "With gentleness and respect", "With shouting", "With jokes", "With anger", "15"],
     ["How many people were brought safely through the water in the ark?", "Eight", "Two", "Seven", "Forty", "20"],
     ["Where is Jesus now?", "At the right hand of God", "On Mount Sinai", "In Jerusalem", "In the ark", "22"],
+    ["Which line best sums up 1 Peter 3?", "Husbands and wives, and suffering for doing right", "Living stones, and following the steps of Christ", "Shepherds of God's flock, and giving God your cares", "Use your gifts to serve, and do not be surprised by trials", "1-22"],
   ],
   4: [
     ["What does love cover?", "Many sins", "The table", "The mountains", "Lost gold", "8"],
@@ -35,6 +38,7 @@ export default {
     ["What should not surprise us?", "Fiery trials", "Good food", "Friendly neighbors", "Rain", "12"],
     ["How should we feel when we share Christ's sufferings?", "Glad", "Ashamed", "Bored", "Angry", "13"],
     ["For what name should a believer not be ashamed to suffer?", "Christian", "Roman", "Thief", "Stranger", "16"],
+    ["Which line best sums up 1 Peter 4?", "Use your gifts to serve, and do not be surprised by trials", "Shepherds of God's flock, and giving God your cares", "A living hope, more precious than gold", "Husbands and wives, and suffering for doing right", "1-19"],
   ],
   5: [
     "x-1pe5", "x-1pe5b",
@@ -44,5 +48,6 @@ export default {
     ["How should we stand against the devil?", "Firm in the faith", "With swords", "By hiding", "Alone in the dark", "9"],
     ["What will God do after we have suffered a little while?", "Restore and strengthen us", "Leave us", "Send us away", "Forget us", "10"],
     ["Who helped Peter write this letter?", "Silvanus", "Luke", "Titus", "Timothy", "12"],
+    ["Which line best sums up 1 Peter 5?", "Shepherds of God's flock, and giving God your cares", "Living stones, and following the steps of Christ", "Husbands and wives, and suffering for doing right", "Use your gifts to serve, and do not be surprised by trials", "1-14"],
   ],
 };

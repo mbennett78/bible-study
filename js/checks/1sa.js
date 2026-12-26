@@ -8,6 +8,7 @@ export default {
     ["What did Eli say to Hannah?", "Go in peace", "Never come back", "You must fast", "Bring me gold", "17"],
     ["What does Hannah say about Samuel's name?", "She asked the LORD for him", "He was very strong", "He was born at night", "He would be king", "20"],
     ["When did Hannah bring Samuel to the house of the LORD?", "After he was weaned", "When he was twelve", "When he was thirty", "The day he was born", "24"],
+    ["Which line best sums up 1 Samuel 1?", "Hannah prays for a son, and Samuel is born", "Michal helps David escape through a window", "David lives among the Philistines at Ziklag", "The ark comes home on a cart pulled by cows", "1-28"],
   ],
   2: [
     "y-1sa2", "z-ar48",
@@ -17,6 +18,7 @@ export default {
     ["How did young Samuel grow?", "In favor with the LORD and with people", "Weak and tired", "Rich and proud", "Far from home", "26"],
     ["What were the names of Eli's two sons?", "Hophni and Phinehas", "Nadab and Abihu", "Joel and Abijah", "Eliab and Shammah", "34"],
     ["What kind of priest did God say He would raise up?", "A faithful one", "A rich one", "A young king", "A great soldier", "35"],
+    ["Which line best sums up 1 Samuel 2?", "Hannah's song, and the wrongs of Eli's sons", "David defeats Goliath with a sling and a stone", "David takes Saul's spear and water jug at night", "David rescues the families taken from Ziklag", "1-36"],
   ],
   3: [
     "x-1sa3",
@@ -27,6 +29,7 @@ export default {
     ["What did Eli say after hearing God's message?", "He is the LORD; let Him do what is good", "It is not true", "Run away", "Tell no one", "18"],
     ["What did God let fall of Samuel's words?", "None of them", "Half of them", "The hard ones", "The first ones", "19"],
     ["What did all Israel know Samuel was?", "A prophet of the LORD", "A king", "A soldier", "A singer", "20"],
+    ["Which line best sums up 1 Samuel 3?", "God calls to young Samuel at night", "Saul visits a medium at En-dor", "Saul has the priests of Nob put to death", "Jonathan warns David with arrows", "1-21"],
   ],
   4: [
     "x-1sa4",
@@ -36,6 +39,7 @@ export default {
     ["How old was Eli?", "Ninety-eight", "Seventy", "Forty", "One hundred twenty", "15"],
     ["What did Eli do when he heard about the ark?", "Fell backward off his seat", "Took a sword", "Sang", "Went to the battle", "18"],
     ["What does the name Ichabod say had departed?", "The glory", "The rain", "The army", "The king", "21"],
+    ["Which line best sums up 1 Samuel 4?", "The Philistines capture the ark, and Eli dies", "David eats the holy bread and acts mad in Gath", "Saul spares King Agag and is rejected as king", "Saul rescues the town of Jabesh-gilead", "1-22"],
   ],
   5: [
     ["Into whose temple did the Philistines put the ark?", "Dagon's", "Baal's", "Pharaoh's", "The LORD's", "2"],
@@ -44,6 +48,7 @@ export default {
     ["In which city was Dagon's temple?", "Ashdod", "Jericho", "Shiloh", "Rome", "1-3"],
     ["What did the people decide to do with the ark?", "Send it to another city", "Bury it", "Keep it forever", "Burn it", "8"],
     ["What did the people of Ekron cry when the ark came?", "They have brought it to kill us", "Welcome", "It is beautiful", "Let us worship it", "10"],
+    ["Which line best sums up 1 Samuel 5?", "The ark brings trouble to the Philistine cities", "Samuel anoints Saul, who is then chosen as king", "Saul makes the offering himself instead of waiting", "Abigail's wise words stop David from taking revenge", "1-12"],
   ],
   6: [
     ["How long was the ark with the Philistines?", "Seven months", "Seven years", "Three days", "One year", "1"],
@@ -52,6 +57,7 @@ export default {
     ["To which town did the cows go straight?", "Beth-shemesh", "Jericho", "Gaza", "Bethlehem", "12"],
     ["What were the people of Beth-shemesh doing when they saw the ark?", "Harvesting wheat", "Fishing", "Sleeping", "Building", "13"],
     ["What did the people of Beth-shemesh do with the cart and cows?", "Offered them to the LORD", "Kept them", "Sold them", "Sent them back", "14"],
+    ["Which line best sums up 1 Samuel 6?", "The ark comes home on a cart pulled by cows", "Hannah's song, and the wrongs of Eli's sons", "Jonathan loves David, but Saul grows jealous", "David rescues the families taken from Ziklag", "1-21"],
   ],
   7: [
     "y-1sa7",
@@ -61,6 +67,7 @@ export default {
     ["What did the people ask Samuel to keep doing?", "Crying out to God for them", "Building walls", "Cooking", "Singing", "8"],
     ["For how long did Samuel judge Israel?", "All the days of his life", "One year", "Seven years", "Forty days", "15"],
     ["Where was Samuel's home?", "Ramah", "Bethel", "Gilgal", "Mizpah", "17"],
+    ["Which line best sums up 1 Samuel 7?", "Israel turns back to God, and Samuel sets up a stone of help", "David saves Keilah and hides from Saul in the wilderness", "Abigail's wise words stop David from taking revenge", "Saul spares King Agag and is rejected as king", "1-17"],
   ],
   8: [
     "y-1sa8",
@@ -70,6 +77,7 @@ export default {
     ["What did Samuel warn a king would take?", "Their sons, daughters, fields and flocks", "Only a little grain", "Nothing at all", "Their songs", "11-17"],
     ["What did the people do after the warning?", "Refused to listen", "Changed their minds", "Wept", "Went home", "19"],
     ["What did God tell Samuel at the end?", "Give them a king", "Leave them", "Send them to Egypt", "Be king yourself", "22"],
+    ["Which line best sums up 1 Samuel 8?", "Israel asks for a king like other nations", "The Philistines capture the ark, and Eli dies", "Michal helps David escape through a window", "David eats the holy bread and acts mad in Gath", "1-22"],
   ],
   9: [
     "x-1sa9",
@@ -79,6 +87,7 @@ export default {
     ["What was a prophet called in earlier days?", "A seer", "A king", "A scribe", "A singer", "9"],
     ["When did God tell Samuel that Saul was coming?", "The day before", "A year before", "That minute", "Never", "15-16"],
     ["What did Samuel tell Saul about the donkeys?", "They had been found", "They were lost forever", "They were stolen", "They were sick", "20"],
+    ["Which line best sums up 1 Samuel 9?", "Saul looks for lost donkeys and meets Samuel", "David defeats Goliath with a sling and a stone", "The ark comes home on a cart pulled by cows", "Jonathan attacks the Philistines and tastes honey", "1-27"],
   ],
   10: [
     "y-1sa10",
@@ -88,6 +97,7 @@ export default {
     ["What did Saul not tell his uncle about?", "The matter of being king", "The donkeys", "Samuel", "His journey", "16"],
     ["What did the people shout?", "Long live the king!", "Go home!", "Where is Samuel?", "Give us bread!", "24"],
     ["What did some worthless men say about Saul?", "How can this man save us?", "He is the best of all", "He is too tall", "He is our friend", "27"],
+    ["Which line best sums up 1 Samuel 10?", "Samuel anoints Saul, who is then chosen as king", "The ark brings trouble to the Philistine cities", "David takes Saul's spear and water jug at night", "David defeats Goliath with a sling and a stone", "1-27"],
   ],
   11: [
     ["Which town did Nahash the Ammonite surround?", "Jabesh-gilead", "Bethlehem", "Shiloh", "Hebron", "1"],
@@ -96,6 +106,7 @@ export default {
     ["When did Saul's army attack?", "In the morning watch", "At noon", "At sunset", "After forty days", "11"],
     ["What did Saul say about those who had been against him?", "No one shall be put to death today", "Send them away", "Punish them all", "Make them slaves", "13"],
     ["Where did they make Saul king before the LORD?", "Gilgal", "Jericho", "Shiloh", "Gibeah", "15"],
+    ["Which line best sums up 1 Samuel 11?", "Saul rescues the town of Jabesh-gilead", "David lives among the Philistines at Ziklag", "Hannah's song, and the wrongs of Eli's sons", "Jonathan warns David with arrows", "1-15"],
   ],
   12: [
     ["What did Samuel ask the people to say about him?", "Whom he had cheated or taken from", "How old he was", "How rich he was", "Who his father was", "3"],
@@ -104,6 +115,7 @@ export default {
     ["What sin did the people say they had added?", "Asking for a king", "Losing the ark", "Leaving Egypt", "Breaking the tablets", "19"],
     ["What did Samuel say he would never stop doing?", "Praying for them", "Traveling", "Building", "Judging Saul's sons", "23"],
     ["What were the people to consider?", "The great things God had done for them", "Their riches", "The size of the army", "The coming winter", "24"],
+    ["Which line best sums up 1 Samuel 12?", "Samuel's farewell speech to Israel", "Saul visits a medium at En-dor", "Saul has the priests of Nob put to death", "Jonathan warns David with arrows", "1-25"],
   ],
   13: [
     ["Who attacked the Philistine camp at Geba?", "Jonathan", "David", "Samuel", "Eli", "3"],
@@ -112,6 +124,7 @@ export default {
     ["What did Saul do that he should not have done?", "Offered the burnt offering himself", "Slept", "Left Israel", "Broke a sword", "9"],
     ["What did God seek for Himself instead of Saul?", "A man after His own heart", "A richer man", "A taller man", "An older man", "14"],
     ["What could not be found in Israel?", "A blacksmith", "A shepherd", "A singer", "A baker", "19"],
+    ["Which line best sums up 1 Samuel 13?", "Saul makes the offering himself instead of waiting", "The Philistine lords send David home before battle", "Israel asks for a king like other nations", "Abigail's wise words stop David from taking revenge", "1-23"],
   ],
   14: [
     ["Who went with Jonathan to the Philistine camp?", "His armor bearer", "His father", "Samuel", "David", "1"],
@@ -120,6 +133,7 @@ export default {
     ["What happened when Jonathan attacked?", "The camp shook with fear", "Nothing", "It snowed", "Saul ran away", "15"],
     ["What did Jonathan eat that day?", "Honey", "Bread", "Figs", "Fish", "27"],
     ["Who rescued Jonathan from being put to death?", "The people", "Samuel", "The Philistines", "His mother", "45"],
+    ["Which line best sums up 1 Samuel 14?", "Jonathan attacks the Philistines and tastes honey", "David cuts Saul's robe in a cave but spares him", "Abigail's wise words stop David from taking revenge", "David eats the holy bread and acts mad in Gath", "1-52"],
   ],
   15: [
     "x-1sa15",
@@ -129,6 +143,7 @@ export default {
     ["What did Saul set up for himself at Carmel?", "A monument", "A house", "An altar to Baal", "A garden", "12"],
     ["What did Saul tear when Samuel turned to go?", "Samuel's robe", "A scroll", "A tent", "His own crown", "27"],
     ["What did Samuel do about Saul afterward?", "Grieved over him", "Forgot him", "Laughed at him", "Joined him", "35"],
+    ["Which line best sums up 1 Samuel 15?", "Saul spares King Agag and is rejected as king", "The Philistines capture the ark, and Eli dies", "David rescues the families taken from Ziklag", "Michal helps David escape through a window", "1-35"],
   ],
   16: [
     "x-1sa16", "x-1sa16b",
@@ -138,6 +153,7 @@ export default {
     ["What was David doing when Samuel came?", "Looking after the sheep", "Playing in the river", "Building a house", "Fighting", "11"],
     ["What did Samuel do to David?", "Anointed him with oil", "Gave him a crown", "Cut his hair", "Gave him a sword", "13"],
     ["What came on David from that day on?", "The Spirit of the LORD", "A heavy sleep", "Great fear", "Sickness", "13"],
+    ["Which line best sums up 1 Samuel 16?", "Samuel anoints David, the youngest son of Jesse", "The Philistines capture the ark, and Eli dies", "Saul makes the offering himself instead of waiting", "David takes Saul's spear and water jug at night", "1-23"],
   ],
   17: [
     "his14", "x-1sa17b",
@@ -147,6 +163,7 @@ export default {
     ["Why did David not wear Saul's armor?", "He was not used to it", "It was broken", "It was stolen", "It was too old", "39"],
     ["In whose name did David come to fight?", "The LORD of armies", "Saul", "His father", "Samuel", "45"],
     ["Whose battle did David say it was?", "The LORD's", "Saul's", "His own", "Goliath's", "47"],
+    ["Which line best sums up 1 Samuel 17?", "David defeats Goliath with a sling and a stone", "The ark comes home on a cart pulled by cows", "Jonathan attacks the Philistines and tastes honey", "Samuel's farewell speech to Israel", "1-58"],
   ],
   18: [
     "x-1sa18", "ar22",
@@ -156,6 +173,7 @@ export default {
     ["Why was Saul afraid of David?", "The LORD was with David", "David was a giant", "David had an army of lions", "David was a Philistine", "12"],
     ["Which daughter of Saul loved David?", "Michal", "Abigail", "Ruth", "Tamar", "20"],
     ["How did all Israel and Judah feel about David?", "They loved him", "They feared him", "They forgot him", "They hated him", "16"],
+    ["Which line best sums up 1 Samuel 18?", "Jonathan loves David, but Saul grows jealous", "God calls to young Samuel at night", "Saul rescues the town of Jabesh-gilead", "The Philistines capture the ark, and Eli dies", "1-30"],
   ],
   19: [
     ["Who spoke well of David to Saul?", "Jonathan", "Goliath", "Agag", "Eli", "4"],
@@ -164,6 +182,7 @@ export default {
     ["To whom did David run?", "Samuel at Ramah", "Pharaoh", "Goliath's brother", "The king of Moab", "18"],
     ["What did Saul's messengers do when they saw the prophets?", "Began to prophesy", "Fell asleep", "Attacked", "Ran home", "20"],
     ["What did Saul do when he came to Ramah?", "Prophesied too", "Caught David", "Built an altar", "Went fishing", "23-24"],
+    ["Which line best sums up 1 Samuel 19?", "Michal helps David escape through a window", "Saul looks for lost donkeys and meets Samuel", "The ark comes home on a cart pulled by cows", "Hannah's song, and the wrongs of Eli's sons", "1-24"],
   ],
   20: [
     ["What did David say was between him and death?", "One step", "A wide river", "Many years", "A high wall", "3"],
@@ -172,6 +191,7 @@ export default {
     ["Who picked up the arrows without knowing the plan?", "A boy", "Saul", "Samuel", "A soldier", "35-39"],
     ["What did Saul do when Jonathan spoke up for David?", "Threw his spear at him", "Hugged him", "Gave him gold", "Changed his mind", "33"],
     ["How did David and Jonathan say goodbye?", "They wept together", "They argued", "They laughed", "They never met", "41"],
+    ["Which line best sums up 1 Samuel 20?", "Jonathan warns David with arrows", "God calls to young Samuel at night", "Saul visits a medium at En-dor", "Saul rescues the town of Jabesh-gilead", "1-42"],
   ],
   21: [
     ["Which priest did David visit at Nob?", "Ahimelech", "Eli", "Zadok", "Aaron", "1"],
@@ -180,6 +200,7 @@ export default {
     ["Whose sword did David take?", "Goliath's", "Saul's", "Jonathan's", "Samuel's", "9"],
     ["To which city did David go next?", "Gath", "Rome", "Shiloh", "Jericho", "10"],
     ["How did David keep safe from King Achish?", "He pretended to be out of his mind", "He fought him", "He hid in a well", "He gave him gold", "13"],
+    ["Which line best sums up 1 Samuel 21?", "David eats the holy bread and acts mad in Gath", "Hannah prays for a son, and Samuel is born", "The ark brings trouble to the Philistine cities", "David cuts Saul's robe in a cave but spares him", "1-15"],
   ],
   22: [
     "pl32",
@@ -189,6 +210,7 @@ export default {
     ["Which prophet told David to go to Judah?", "Gad", "Nathan", "Samuel", "Elijah", "5"],
     ["Who told Saul that the priest had helped David?", "Doeg the Edomite", "Jonathan", "Achish", "Abner", "9"],
     ["Which priest escaped and joined David?", "Abiathar", "Eli", "Phinehas", "Zadok", "20"],
+    ["Which line best sums up 1 Samuel 22?", "Saul has the priests of Nob put to death", "Samuel's farewell speech to Israel", "Israel asks for a king like other nations", "The ark brings trouble to the Philistine cities", "1-23"],
   ],
   23: [
     ["Which town did David save from the Philistines?", "Keilah", "Jericho", "Bethel", "Gaza", "1, 5"],
@@ -197,6 +219,7 @@ export default {
     ["What did Jonathan say David would be?", "King over Israel", "A priest", "A shepherd again", "A prisoner", "17"],
     ["Who told Saul where David was hiding?", "The Ziphites", "The Egyptians", "The Levites", "David's brothers", "19"],
     ["Why did Saul stop chasing David at the mountain?", "The Philistines attacked the land", "He was tired", "It snowed", "He forgave him", "27-28"],
+    ["Which line best sums up 1 Samuel 23?", "David saves Keilah and hides from Saul in the wilderness", "Israel turns back to God, and Samuel sets up a stone of help", "The Philistine lords send David home before battle", "Saul makes the offering himself instead of waiting", "1-29"],
   ],
   24: [
     "x-1sa24",
@@ -206,6 +229,7 @@ export default {
     ["What did David show Saul to prove he meant no harm?", "The piece of his robe", "A letter", "A lamb", "A sword", "11"],
     ["What did Saul say to David?", "You are more righteous than I", "You are my prisoner", "I do not know you", "Give back my crown", "17"],
     ["What did Saul do as he spoke?", "Wept", "Laughed", "Shouted", "Slept", "16"],
+    ["Which line best sums up 1 Samuel 24?", "David cuts Saul's robe in a cave but spares him", "Hannah prays for a son, and Samuel is born", "Jonathan attacks the Philistines and tastes honey", "David eats the holy bread and acts mad in Gath", "1-22"],
   ],
   25: [
     "y-1sa25",
@@ -215,6 +239,7 @@ export default {
     ["What did Abigail bring to David?", "Much food", "A sword", "Gold", "A letter from Saul", "18"],
     ["What did Abigail do when she saw David?", "Bowed to the ground", "Ran away", "Shouted", "Hid", "23"],
     ["What did David say about Abigail?", "The LORD had sent her", "She was too late", "She was a spy", "She should go home", "32"],
+    ["Which line best sums up 1 Samuel 25?", "Abigail's wise words stop David from taking revenge", "The ark brings trouble to the Philistine cities", "Saul and his sons die on Mount Gilboa", "Saul has the priests of Nob put to death", "1-44"],
   ],
   26: [
     ["Who went down with David into Saul's camp at night?", "Abishai", "Jonathan", "Joab", "Nabal", "6"],
@@ -223,6 +248,7 @@ export default {
     ["Why did no one wake up?", "A deep sleep from the LORD had fallen on them", "They were pretending", "It was raining", "They had eaten too much", "12"],
     ["Who was Saul's captain that David called to?", "Abner", "Joab", "Doeg", "Uriah", "14"],
     ["What did Saul say when he heard David?", "I have sinned", "I am still angry", "Go to Egypt", "Who are you?", "21"],
+    ["Which line best sums up 1 Samuel 26?", "David takes Saul's spear and water jug at night", "Saul looks for lost donkeys and meets Samuel", "Jonathan attacks the Philistines and tastes honey", "The ark comes home on a cart pulled by cows", "1-25"],
   ],
   27: [
     ["Where did David go to escape from Saul?", "The land of the Philistines", "Egypt", "Babylon", "Moab", "1"],
@@ -231,6 +257,7 @@ export default {
     ["What town did Achish give David?", "Ziklag", "Gaza", "Hebron", "Jericho", "6"],
     ["What did Saul do when he heard where David was?", "Stopped searching for him", "Went to war", "Wrote him a letter", "Wept", "4"],
     ["How long did David live among the Philistines?", "A year and four months", "Seven years", "Three days", "Forty years", "7"],
+    ["Which line best sums up 1 Samuel 27?", "David lives among the Philistines at Ziklag", "Jonathan loves David, but Saul grows jealous", "Samuel anoints David, the youngest son of Jesse", "Saul has the priests of Nob put to death", "1-12"],
   ],
   28: [
     ["How did Saul feel when he saw the Philistine army?", "Afraid", "Glad", "Bored", "Proud", "5"],
@@ -239,6 +266,7 @@ export default {
     ["What had Saul done earlier with mediums in the land?", "Sent them away", "Paid them", "Made them judges", "Built them houses", "3"],
     ["What message did Saul hear about the kingdom?", "God had torn it from him and given it to David", "It would last forever", "It would go to Jonathan", "It would grow", "17"],
     ["What did the woman do for Saul before he left?", "Made him a meal", "Gave him a sword", "Sang to him", "Hid him", "24-25"],
+    ["Which line best sums up 1 Samuel 28?", "Saul visits a medium at En-dor", "Jonathan warns David with arrows", "Michal helps David escape through a window", "Saul rescues the town of Jabesh-gilead", "1-25"],
   ],
   29: [
     ["Who marched behind with Achish?", "David and his men", "Saul", "Samuel", "Jonathan's sons", "2"],
@@ -247,6 +275,7 @@ export default {
     ["What were David and his men told to do?", "Go back", "Lead the battle", "Guard the ark", "Fight Saul", "4, 7"],
     ["What did Achish say David was like in his sight?", "An angel of God", "A lion", "A child", "A stranger", "9"],
     ["When did David leave?", "Early in the morning", "At midnight", "After a week", "At noon", "11"],
+    ["Which line best sums up 1 Samuel 29?", "The Philistine lords send David home before battle", "Samuel anoints David, the youngest son of Jesse", "David saves Keilah and hides from Saul in the wilderness", "David defeats Goliath with a sling and a stone", "1-11"],
   ],
   30: [
     ["What had happened to Ziklag?", "It was burned and the people taken", "It was flooded", "It had grown", "It was sold", "1-3"],
@@ -255,6 +284,7 @@ export default {
     ["Who showed David where the raiders were?", "An Egyptian servant", "A Philistine king", "A child", "Abner", "11-15"],
     ["How much did David get back?", "Everything", "Half", "Nothing", "Only the sheep", "18-19"],
     ["What rule did David make?", "Those who stay with the supplies share equally", "The strongest take all", "No one gets anything", "The king keeps it", "24-25"],
+    ["Which line best sums up 1 Samuel 30?", "David rescues the families taken from Ziklag", "Saul spares King Agag and is rejected as king", "Samuel anoints Saul, who is then chosen as king", "Jonathan loves David, but Saul grows jealous", "1-31"],
   ],
   31: [
     "y-1sa31",
@@ -264,5 +294,6 @@ export default {
     ["Where did the Philistines put Saul's armor?", "In the temple of their gods", "In a cave", "In the sea", "In David's tent", "10"],
     ["Which town's brave men came for Saul's body?", "Jabesh-gilead", "Bethlehem", "Gath", "Jericho", "11-12"],
     ["How long did the men of Jabesh-gilead fast?", "Seven days", "One day", "Forty days", "Three weeks", "13"],
+    ["Which line best sums up 1 Samuel 31?", "Saul and his sons die on Mount Gilboa", "God calls to young Samuel at night", "David lives among the Philistines at Ziklag", "David eats the holy bread and acts mad in Gath", "1-13"],
   ],
 };

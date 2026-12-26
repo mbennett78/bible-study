@@ -8,6 +8,7 @@ export default {
     ["What did the LORD touch?", "Jeremiah's mouth", "Jeremiah's eyes", "Jeremiah's feet", "Jeremiah's staff", "9"],
     ["What kind of tree branch did Jeremiah see?", "Almond", "Olive", "Fig", "Cedar", "11"],
     ["Which way was the boiling pot tilting from?", "The north", "The south", "The sea", "The east", "13"],
+    ["Which line best sums up Jeremiah 1?", "God calls young Jeremiah to be a prophet", "A ruined linen belt is a picture of pride", "God promises joy again in the empty streets", "Two baskets of figs, good and bad", "1-19"],
   ],
   2: [
     ["What does God remember about Israel's youth?", "Her love, like a bride's", "Her gold", "Her anger", "Her armies", "2"],
@@ -16,6 +17,7 @@ export default {
     ["What can a bride not forget?", "Her wedding clothes", "Her shoes", "Her house", "Her song", "32"],
     ["How long had God's people forgotten Him?", "Days without number", "One day", "Seven years", "Forty days", "32"],
     ["What do the people say to a tree?", "You are my father", "You are too tall", "Give me fruit", "Fall down", "27"],
+    ["Which line best sums up Jeremiah 2?", "Israel left the spring of living water for broken cisterns", "Jeremiah is set free, and Gedaliah becomes governor", "A letter tells the exiles to build homes and wait", "God promises a new covenant written on hearts", "1-37"],
   ],
   3: [
     ["What does God call Israel to do?", "Return", "Hide", "Fight", "Build", "12, 14"],
@@ -24,6 +26,7 @@ export default {
     ["What will people no longer talk about?", "The ark of the covenant", "The sea", "The harvest", "The king's horses", "16"],
     ["What will Jerusalem be called?", "The Throne of the LORD", "The City of Gold", "The Lost City", "The New Egypt", "17"],
     ["What does God promise to heal?", "Their faithlessness", "Their horses", "Their fields only", "Their boats", "22"],
+    ["Which line best sums up Jeremiah 3?", "God calls faithless Israel to come back", "Jeremiah asks why the wicked do well", "A message about the Philistines", "A ruined linen belt is a picture of pride", "1-25"],
   ],
   4: [
     ["What were the people to break up?", "Their unplowed ground", "Their boats", "Their bread", "Their swords", "3"],
@@ -32,6 +35,7 @@ export default {
     ["What are the enemy's horses faster than?", "Eagles", "Lions", "Deer", "Foxes", "13"],
     ["What are the enemy's chariots like?", "A whirlwind", "A river", "A snail", "A wall", "13"],
     ["What does God say He will not do to the land?", "Destroy it completely", "Look at it", "Speak of it", "Remember it", "27"],
+    ["Which line best sums up Jeremiah 4?", "Disaster is coming from the north", "Jeremiah is told not to marry", "The potter reshapes the clay", "Messages to Ammon, Edom, Damascus and others", "1-31"],
   ],
   5: [
     ["For whom did God tell Jeremiah to look in Jerusalem?", "One person who does right", "A king", "A soldier", "A singer", "1"],
@@ -40,6 +44,7 @@ export default {
     ["What do the people have but not use?", "Eyes and ears", "Gold and silver", "Boats and nets", "Doors and gates", "21"],
     ["Whose rights did the wicked not defend?", "The orphan's and the poor's", "The king's", "The soldier's", "The merchant's", "28"],
     ["How do the prophets speak, in this chapter?", "Falsely", "Softly", "Wisely", "Rarely", "31"],
+    ["Which line best sums up Jeremiah 5?", "Jeremiah looks for one honest person in Jerusalem", "Jews in Egypt keep burning incense to the queen of heaven", "Messages to Ammon, Edom, Damascus and others", "Seventy years in Babylon, and the cup of God's anger", "1-31"],
   ],
   6: [
     ["From where should the people of Benjamin run?", "Jerusalem", "Egypt", "Babylon", "Jericho", "1"],
@@ -48,6 +53,7 @@ export default {
     ["What will people find on the good way?", "Rest for their souls", "Gold", "New shoes", "A great city", "16"],
     ["What did the people say about the good way?", "We will not walk in it", "We will run in it", "It is too short", "Show us more", "16"],
     ["What are the people called at the end?", "Rejected silver", "Pure gold", "Strong iron", "Bright stars", "30"],
+    ["Which line best sums up Jeremiah 6?", "People refuse to walk in the good old paths", "Hananiah breaks the yoke and tells a lie", "Babylon's end, and a scroll sunk in the river", "A short message to Baruch, Jeremiah's tired helper", "1-30"],
   ],
   7: [
     ["Where did Jeremiah stand to speak?", "The gate of the LORD's house", "A mountain", "The king's bedroom", "A boat", "2"],
@@ -56,6 +62,7 @@ export default {
     ["To which town did God tell them to go and look?", "Shiloh", "Bethel", "Jericho", "Hebron", "12"],
     ["For whom did the people make cakes?", "The queen of heaven", "The LORD", "The king", "The poor", "18"],
     ["What did God command their fathers to do?", "Obey His voice", "Build ships", "Leave the land", "Make cakes", "23"],
+    ["Which line best sums up Jeremiah 7?", "Jeremiah speaks at the temple gate: do not trust lying words", "Israel left the spring of living water for broken cisterns", "A letter tells the exiles to build homes and wait", "Zedekiah asks for help, but is told the city will fall", "1-34"],
   ],
   8: [
     ["What birds know their time better than God's people?", "The stork, dove and swallow", "The hen and duck", "The raven only", "The ostrich", "7"],
@@ -64,6 +71,7 @@ export default {
     ["What has passed without the people being saved?", "The harvest and summer", "The winter", "The night", "The feast", "20"],
     ["What did Jeremiah ask about in Gilead?", "Is there no balm?", "Is there no king?", "Is there no road?", "Is there no wall?", "22"],
     ["How does Jeremiah feel for his people?", "His heart is sick", "He is glad", "He is bored", "He feels nothing", "18, 21"],
+    ["Which line best sums up Jeremiah 8?", "The harvest is past, and there is no balm for the hurt", "Jeremiah is set free, and Gedaliah becomes governor", "The people break the covenant, and Anathoth plots", "Bad shepherds and false prophets, and a righteous Branch", "1-22"],
   ],
   9: [
     ["What does Jeremiah wish his head were?", "Waters", "A stone", "A crown", "A lamp", "1"],
@@ -72,6 +80,7 @@ export default {
     ["What should a person boast about?", "Knowing the LORD", "Riches", "Strength", "Wisdom", "24"],
     ["In what does the LORD delight?", "Kindness, justice and righteousness", "Riches", "Strong armies", "Tall towers", "24"],
     ["What does God say Jerusalem will become?", "A heap of ruins", "A harbor", "A palace", "A forest", "11"],
+    ["Which line best sums up Jeremiah 9?", "Jeremiah weeps: boast only in knowing God", "Disaster is coming from the north", "Kings are judged by how they treat the poor", "Babylon's end, and a scroll sunk in the river", "1-26"],
   ],
   10: [
     ["What are idols like?", "A scarecrow in a field", "A living king", "A bright star", "A river", "5"],
@@ -80,6 +89,7 @@ export default {
     ["How did God make the earth?", "By His power", "With tools of gold", "With help from idols", "By accident", "12"],
     ["What is not in a person's own power?", "To direct his steps", "To eat", "To sleep", "To sing", "23"],
     ["How did Jeremiah ask God to correct him?", "With justice, not anger", "Quickly", "Never", "With fire", "24"],
+    ["Which line best sums up Jeremiah 10?", "Idols are like scarecrows, but the LORD is the living God", "Jeremiah looks for one honest person in Jerusalem", "Jews in Egypt keep burning incense to the queen of heaven", "Bad shepherds and false prophets, and a righteous Branch", "1-25"],
   ],
   11: [
     ["What did God tell the people to hear?", "The words of this covenant", "A new song", "The king's plan", "The sea", "2-3"],
@@ -88,6 +98,7 @@ export default {
     ["What were God's people once called?", "A green olive tree", "A dry stick", "A tall cedar", "A vine of thorns", "16"],
     ["What was Jeremiah like when people planned against him?", "A gentle lamb", "A roaring lion", "A fox", "An eagle", "19"],
     ["From which town were the men who wanted to stop Jeremiah?", "Anathoth", "Bethel", "Jericho", "Shiloh", "21"],
+    ["Which line best sums up Jeremiah 11?", "The people break the covenant, and Anathoth plots", "Jeremiah buys a field while the city is under attack", "A letter tells the exiles to build homes and wait", "Babylon's end, and a scroll sunk in the river", "1-23"],
   ],
   12: [
     ["What does Jeremiah ask God about the wicked?", "Why do they do well?", "Where do they live?", "What do they eat?", "How old are they?", "1"],
@@ -96,6 +107,7 @@ export default {
     ["What did God say He had left?", "His house", "His name", "His sheep in Egypt", "His sword", "7"],
     ["Who ruined God's vineyard?", "Many shepherds", "Foxes", "Rain", "Children", "10"],
     ["What will God do after pulling the nations up?", "Have compassion again", "Forget them", "Move the sea", "Rest", "15"],
+    ["Which line best sums up Jeremiah 12?", "Jeremiah asks why the wicked do well", "Two baskets of figs, good and bad", "Jerusalem falls to Babylon", "Hananiah breaks the yoke and tells a lie", "1-17"],
   ],
   13: [
     ["What did God tell Jeremiah to buy?", "A linen belt", "A gold ring", "A clay pot", "A sheep", "1"],
@@ -104,6 +116,7 @@ export default {
     ["What did the belt show God would ruin?", "Judah's pride", "Egypt's gold", "The king's horse", "The fields", "9"],
     ["What would every jar be filled with?", "Wine", "Oil", "Water", "Honey", "12"],
     ["What animal cannot change its spots?", "A leopard", "A lion", "A bear", "A deer", "23"],
+    ["Which line best sums up Jeremiah 13?", "A ruined linen belt is a picture of pride", "Jeremiah breaks a clay jar as a sign", "God promises joy again in the empty streets", "A message about Egypt's defeat", "1-27"],
   ],
   14: [
     ["What was this message about?", "A drought", "A flood", "A wedding", "A new king", "1"],
@@ -112,6 +125,7 @@ export default {
     ["What did God tell Jeremiah not to do for the people?", "Pray for their good", "Speak", "Weep", "Eat", "11"],
     ["What did the false prophets promise?", "Lasting peace", "A great war", "A drought", "A new temple", "13"],
     ["In whom does Jeremiah put his hope at the end?", "The LORD our God", "The idols", "The clouds", "The king", "22"],
+    ["Which line best sums up Jeremiah 14?", "A great drought dries up the land", "Ishmael murders Gedaliah", "Disaster is coming from the north", "The potter reshapes the clay", "1-22"],
   ],
   15: [
     ["Which two men does God name as those who might stand before Him?", "Moses and Samuel", "David and Saul", "Noah and Job", "Elijah and Elisha", "1"],
@@ -120,6 +134,7 @@ export default {
     ["What were God's words to Jeremiah?", "Joy and delight", "A burden only", "A riddle", "A bill", "16"],
     ["How did Jeremiah sit?", "Alone", "With merrymakers", "With the king", "On a throne", "17"],
     ["What will God make Jeremiah?", "A strong bronze wall", "A king", "A rich man", "A tall tree", "20"],
+    ["Which line best sums up Jeremiah 15?", "Jeremiah says God's words were his joy, but he sits alone", "The harvest is past, and there is no balm for the hurt", "Israel left the spring of living water for broken cisterns", "Bad shepherds and false prophets, and a righteous Branch", "1-21"],
   ],
   16: [
     ["What did God tell Jeremiah not to do?", "Marry in that place", "Eat bread", "Speak", "Sleep", "2"],
@@ -128,6 +143,7 @@ export default {
     ["From what land will people say God brought Israel back?", "The land of the north", "The land of Moab", "The islands only", "The land of Cush", "15"],
     ["Whom will God send for?", "Many fishermen and hunters", "Many singers", "Many kings", "Many farmers", "16"],
     ["What did Jeremiah call the LORD?", "My strength and stronghold", "My stranger", "My judge only", "My king of Egypt", "19"],
+    ["Which line best sums up Jeremiah 16?", "Jeremiah is told not to marry", "A message about proud Moab", "Ishmael murders Gedaliah", "Two baskets of figs, good and bad", "1-21"],
   ],
   17: [
     "y-jer17",
@@ -137,6 +153,7 @@ export default {
     ["Who searches the heart?", "The LORD", "The king", "A doctor", "A friend", "10"],
     ["What does Jeremiah ask God to do for him?", "Heal and save him", "Make him rich", "Give him a horse", "Make him king", "14"],
     ["What were people not to carry on the Sabbath?", "A load", "A child", "A lamp", "A song", "21"],
+    ["Which line best sums up Jeremiah 17?", "A person who trusts the LORD is like a tree by water", "Jeremiah is nearly put to death for his temple sermon", "Messages to Ammon, Edom, Damascus and others", "The people break the covenant, and Anathoth plots", "1-27"],
   ],
   18: [
     ["Where did God send Jeremiah?", "To the potter's house", "To the sea", "To Egypt", "To the palace", "2"],
@@ -145,6 +162,7 @@ export default {
     ["What are God's people like in God's hand?", "Clay", "Gold", "Sand", "Water", "6"],
     ["What will God do if a nation turns from evil?", "Change His mind about the disaster", "Send it away", "Forget it", "Test it more", "8"],
     ["What did the people say to Jeremiah's message?", "It is no use; we will follow our own plans", "We are sorry", "Tell us more", "We will pray", "12"],
+    ["Which line best sums up Jeremiah 18?", "The potter reshapes the clay", "A message about the Philistines", "Ishmael murders Gedaliah", "Disaster is coming from the north", "1-23"],
   ],
   19: [
     ["What did God tell Jeremiah to buy?", "A clay jar", "A field", "A belt", "A lamb", "1"],
@@ -153,6 +171,7 @@ export default {
     ["What did Jeremiah do with the jar?", "Broke it", "Filled it with oil", "Buried it", "Sold it", "10"],
     ["What did the broken jar show?", "God would break the city", "Rain was coming", "The king was rich", "The clay was old", "11"],
     ["Where did Jeremiah stand after he came back?", "The court of the LORD's house", "The king's garden", "The city wall", "The river", "14"],
+    ["Which line best sums up Jeremiah 19?", "Jeremiah breaks a clay jar as a sign", "A great drought dries up the land", "A message about Egypt's defeat", "People refuse to walk in the good old paths", "1-15"],
   ],
   20: [
     ["Which priest had Jeremiah beaten?", "Pashhur", "Hilkiah", "Eli", "Zadok", "1-2"],
@@ -161,6 +180,7 @@ export default {
     ["What was God's word like in Jeremiah's heart?", "A burning fire", "A cold stone", "A soft song", "A river", "9"],
     ["What is the LORD like with Jeremiah?", "A mighty warrior", "A quiet lamb", "A far-off star", "A closed door", "11"],
     ["To whom does Jeremiah tell people to sing?", "The LORD", "The king", "Pashhur", "Babylon", "13"],
+    ["Which line best sums up Jeremiah 20?", "Pashhur puts Jeremiah in the stocks", "The people ignore God and go to Egypt", "People refuse to walk in the good old paths", "A person who trusts the LORD is like a tree by water", "1-18"],
   ],
   21: [
     ["Which king sent men to Jeremiah?", "Zedekiah", "Josiah", "David", "Cyrus", "1"],
@@ -169,6 +189,7 @@ export default {
     ["Who would live?", "Those who went out to the Chaldeans", "Those who hid in the temple", "Those who fought", "Those who had gold", "9"],
     ["Into whose hand would the city be given?", "The king of Babylon's", "The king of Egypt's", "The king of Moab's", "Jeremiah's", "10"],
     ["What were the king's family told to do every morning?", "Give justice", "Feast", "Ride horses", "Count gold", "12"],
+    ["Which line best sums up Jeremiah 21?", "Zedekiah asks for help, but is told the city will fall", "The harvest is past, and there is no balm for the hurt", "God promises a new covenant written on hearts", "Jeremiah is accused of deserting and put in prison", "1-14"],
   ],
   22: [
     ["Whom should the king rescue?", "The person who was robbed", "The rich man", "The thief", "His horse", "3"],
@@ -177,6 +198,7 @@ export default {
     ["How did the good father of the king treat the poor?", "He defended them", "He sent them away", "He forgot them", "He taxed them", "15-16"],
     ["What does it mean to know God, in this chapter?", "To help the poor and needy", "To be rich", "To build with cedar", "To win wars", "16"],
     ["Which king is told he will be given to Babylon?", "Coniah, or Jehoiachin", "David", "Solomon", "Hezekiah", "24-25"],
+    ["Which line best sums up Jeremiah 22?", "Kings are judged by how they treat the poor", "God calls young Jeremiah to be a prophet", "God promises joy again in the empty streets", "A person who trusts the LORD is like a tree by water", "1-30"],
   ],
   23: [
     ["Who is warned at the start?", "Shepherds who scatter the sheep", "Farmers", "Fishermen", "Sailors", "1"],
@@ -185,6 +207,7 @@ export default {
     ["Where do the false prophets get their visions?", "From their own minds", "From God", "From angels", "From books", "16"],
     ["What does God ask about hiding?", "Can a man hide so I cannot see him?", "Who has hidden gold?", "Where is a cave?", "When will you hide?", "24"],
     ["What is God's word like?", "Fire and a hammer", "Straw", "A soft cloud", "A mirror", "29"],
+    ["Which line best sums up Jeremiah 23?", "Bad shepherds and false prophets, and a righteous Branch", "Jeremiah is nearly put to death for his temple sermon", "A look back at Jerusalem's fall, and Jehoiachin set free", "The harvest is past, and there is no balm for the hurt", "1-40"],
   ],
   24: [
     ["What did God show Jeremiah?", "Two baskets of figs", "Two loaves", "Two swords", "Two lambs", "1"],
@@ -193,6 +216,7 @@ export default {
     ["Why could the bad figs not be eaten?", "They were rotten, or very bad", "They were too big", "They were painted", "They were stolen", "2-3"],
     ["Whom did the good figs stand for?", "The exiles of Judah", "The kings of Egypt", "The false prophets", "The soldiers of Babylon", "5"],
     ["What will God give the exiles?", "A heart to know Him", "A gold city", "A new language", "A great army", "7"],
+    ["Which line best sums up Jeremiah 24?", "Two baskets of figs, good and bad", "A message about proud Moab", "God calls faithless Israel to come back", "Pashhur puts Jeremiah in the stocks", "1-10"],
   ],
   25: [
     ["How many years had Jeremiah spoken to the people?", "Twenty-three", "Seven", "Forty", "Three", "3"],
@@ -201,6 +225,7 @@ export default {
     ["How many years would the nations serve Babylon?", "Seventy", "Seven", "Forty", "Twelve", "11"],
     ["What did God tell Jeremiah to take from His hand?", "A cup of wrath", "A sword", "A scroll", "A crown", "15"],
     ["From where will the LORD roar?", "On high", "The sea", "Babylon", "A cave", "30"],
+    ["Which line best sums up Jeremiah 25?", "Seventy years in Babylon, and the cup of God's anger", "Ebed-melech pulls Jeremiah out of a muddy cistern", "A person who trusts the LORD is like a tree by water", "Hananiah breaks the yoke and tells a lie", "1-38"],
   ],
   26: [
     ["Where did Jeremiah stand?", "The court of the LORD's house", "The market", "A boat", "The king's roof", "2"],
@@ -209,6 +234,7 @@ export default {
     ["What did Jeremiah tell the people?", "The LORD sent me", "I am sorry I came", "I made it up", "Ask Pharaoh", "12"],
     ["Which earlier prophet did the elders speak of?", "Micah", "Jonah", "Amos", "Joel", "18"],
     ["Who helped keep Jeremiah safe?", "Ahikam", "Pashhur", "Hananiah", "Uriah", "24"],
+    ["Which line best sums up Jeremiah 26?", "Jeremiah is nearly put to death for his temple sermon", "The Rechabites obey their father and drink no wine", "Israel left the spring of living water for broken cisterns", "Babylon will fall, and Israel will come home", "1-24"],
   ],
   27: [
     ["What did God tell Jeremiah to put on his neck?", "A yoke", "A gold chain", "A scarf", "A bell", "2"],
@@ -217,6 +243,7 @@ export default {
     ["What would happen to a nation that served Babylon?", "It could stay in its land", "It would be king", "It would vanish", "It would sail away", "11"],
     ["Which king of Judah did Jeremiah speak to?", "Zedekiah", "Hezekiah", "Josiah", "David", "12"],
     ["What did the false prophets say would come back soon?", "The vessels of the LORD's house", "The rain", "The ark of Noah", "The horses", "16"],
+    ["Which line best sums up Jeremiah 27?", "Jeremiah wears a yoke", "The potter reshapes the clay", "A message about the Philistines", "Ishmael murders Gedaliah", "1-22"],
   ],
   28: [
     ["Which prophet spoke against Jeremiah's message?", "Hananiah", "Micah", "Uriah", "Baruch", "1"],
@@ -225,6 +252,7 @@ export default {
     ["What did God say would replace the wooden yoke?", "A yoke of iron", "A gold chain", "A rope", "Nothing", "13"],
     ["What had Hananiah made the people trust?", "A lie", "The LORD", "Babylon", "Gold", "15"],
     ["What happened to Hananiah that year?", "He died", "He became king", "He left for Egypt", "He said sorry", "17"],
+    ["Which line best sums up Jeremiah 28?", "Hananiah breaks the yoke and tells a lie", "Jeremiah weeps: boast only in knowing God", "God promises a new covenant written on hearts", "A ruined linen belt is a picture of pride", "1-17"],
   ],
   29: [
     "pro8", "x-jer29",
@@ -234,6 +262,7 @@ export default {
     ["For what were the exiles to pray?", "The peace of the city", "War", "Riches", "The king's horse", "7"],
     ["After how many years would God bring the exiles back?", "Seventy", "Two", "Forty", "Seven", "10"],
     ["When will the people find God?", "When they seek Him with all their heart", "When they are rich", "When they stop praying", "Only in Jerusalem", "13"],
+    ["Which line best sums up Jeremiah 29?", "A letter tells the exiles to build homes and wait", "Ebed-melech pulls Jeremiah out of a muddy cistern", "The Rechabites obey their father and drink no wine", "Messages to Ammon, Edom, Damascus and others", "1-32"],
   ],
   30: [
     ["What did God tell Jeremiah to do with His words?", "Write them in a book", "Hide them", "Forget them", "Sing them only", "2"],
@@ -242,6 +271,7 @@ export default {
     ["Why should Jacob not fear?", "God is with him to save him", "He is strong", "He has gold", "The enemy is asleep", "10-11"],
     ["What will God do with the people's wounds?", "Heal them", "Count them", "Hide them", "Forget them", "17"],
     ["What does God say at the end of His promise?", "You will be My people, and I will be your God", "I am finished", "Go far away", "You are kings", "22"],
+    ["Which line best sums up Jeremiah 30?", "God will heal the wounds of Israel and Judah", "A look back at Jerusalem's fall, and Jehoiachin set free", "Jeremiah weeps: boast only in knowing God", "Seventy years in Babylon, and the cup of God's anger", "1-24"],
   ],
   31: [
     "y-jer31",
@@ -251,6 +281,7 @@ export default {
     ["Whose voice was heard weeping in Ramah?", "Rachel's", "Ruth's", "Sarah's", "Miriam's", "15"],
     ["Where will God write His law?", "On their hearts", "On a wall", "In the sand", "On a shield", "33"],
     ["What will God remember no more?", "Their sin", "Their names", "Their songs", "Their fathers", "34"],
+    ["Which line best sums up Jeremiah 31?", "God promises a new covenant written on hearts", "King Jehoiakim burns Jeremiah's scroll", "Kings are judged by how they treat the poor", "Seventy years in Babylon, and the cup of God's anger", "1-40"],
   ],
   32: [
     ["Where was Jeremiah kept?", "In the court of the guard", "In a palace room", "In a boat", "In Bethel", "2"],
@@ -259,6 +290,7 @@ export default {
     ["How much did the field cost?", "Seventeen shekels of silver", "Thirty gold coins", "Two sheep", "Ten talents", "9"],
     ["What did buying the field show?", "People would buy land there again", "Jeremiah was rich", "The war was over", "Land was cheap", "15"],
     ["What is too hard for God?", "Nothing", "The sea", "Babylon", "Winter", "17, 27"],
+    ["Which line best sums up Jeremiah 32?", "Jeremiah buys a field while the city is under attack", "A letter tells the exiles to build homes and wait", "Idols are like scarecrows, but the LORD is the living God", "A ruined linen belt is a picture of pride", "1-44"],
   ],
   33: [
     ["What does God say to do?", "Call to Me and I will answer you", "Run and hide", "Be silent", "Leave the city", "3"],
@@ -267,6 +299,7 @@ export default {
     ["What sounds will be heard in the land again?", "Joy and gladness", "Only whips", "Only wind", "Nothing", "10-11"],
     ["What will God cause to spring up for David?", "A righteous Branch", "A fig tree", "A well", "A tower", "15"],
     ["What covenant does God compare His promise to?", "His covenant with day and night", "A treaty with Egypt", "A deal with Babylon", "A promise of gold", "20-21"],
+    ["Which line best sums up Jeremiah 33?", "God promises joy again in the empty streets", "The people ask whether to go to Egypt", "Idols are like scarecrows, but the LORD is the living God", "A short message to Baruch, Jeremiah's tired helper", "1-26"],
   ],
   34: [
     ["Which king did Jeremiah speak to?", "Zedekiah", "Cyrus", "David", "Hezekiah", "2"],
@@ -275,6 +308,7 @@ export default {
     ["After how many years was a Hebrew slave to go free?", "Seven", "Three", "Fifty", "Twenty", "14"],
     ["What did the people walk between when they made the covenant?", "The parts of a calf", "Two rivers", "Two walls", "Rows of trees", "18"],
     ["Who would come back and take the city?", "The army of Babylon", "The army of Egypt", "The Philistines", "The Rechabites", "21-22"],
+    ["Which line best sums up Jeremiah 34?", "The people free their slaves, then take them back", "Jeremiah is accused of deserting and put in prison", "A person who trusts the LORD is like a tree by water", "The harvest is past, and there is no balm for the hurt", "1-22"],
   ],
   35: [
     ["Which family was brought to the LORD's house?", "The Rechabites", "The Korahites", "The Edomites", "The Danites", "2"],
@@ -283,6 +317,7 @@ export default {
     ["In what did the Rechabites live?", "Tents", "Palaces", "Caves", "Boats", "7, 10"],
     ["Whose command did the Rechabites obey?", "Their father Jonadab's", "The king's", "Pharaoh's", "Baruch's", "8"],
     ["Why did God praise the Rechabites?", "They obeyed", "They were rich", "They were strong", "They sang well", "18"],
+    ["Which line best sums up Jeremiah 35?", "The Rechabites obey their father and drink no wine", "Zedekiah asks for help, but is told the city will fall", "A short message to Baruch, Jeremiah's tired helper", "Jews in Egypt keep burning incense to the queen of heaven", "1-19"],
   ],
   36: [
     ["What did God tell Jeremiah to write on?", "A scroll", "A wall", "A stone", "A shield", "2"],
@@ -291,6 +326,7 @@ export default {
     ["Which king burned the scroll?", "Jehoiakim", "Josiah", "Hezekiah", "David", "22-23, 30"],
     ["With what was the scroll cut?", "A knife", "A sword", "An ax", "A saw", "23"],
     ["What did God say to do after the scroll was burned?", "Write another", "Stop writing", "Hide forever", "Weep", "28"],
+    ["Which line best sums up Jeremiah 36?", "King Jehoiakim burns Jeremiah's scroll", "A message about Egypt's defeat", "Two baskets of figs, good and bad", "A ruined linen belt is a picture of pride", "1-32"],
   ],
   37: [
     ["What did King Zedekiah ask Jeremiah to do?", "Pray for the people", "Leave", "Fight", "Write a song", "3"],
@@ -299,6 +335,7 @@ export default {
     ["What was Jeremiah accused of at the gate?", "Going over to the Chaldeans", "Stealing", "Hiding gold", "Lying about rain", "13"],
     ["Where was Jeremiah put?", "In a dungeon", "In a palace", "In the temple", "In a tree", "15-16"],
     ["What was Jeremiah given each day?", "A loaf of bread", "A cup of wine", "A gold coin", "A fish", "21"],
+    ["Which line best sums up Jeremiah 37?", "Jeremiah is accused of deserting and put in prison", "The people break the covenant, and Anathoth plots", "People refuse to walk in the good old paths", "Idols are like scarecrows, but the LORD is the living God", "1-21"],
   ],
   38: [
     ["Into what was Jeremiah thrown?", "A cistern", "The sea", "A furnace", "A den of lions", "6"],
@@ -307,6 +344,7 @@ export default {
     ["How many men helped pull Jeremiah out?", "Thirty", "Two", "Three hundred", "Seven", "10"],
     ["What was put under Jeremiah's arms?", "Old rags and clothes", "Straw", "Leaves", "Pillows of silk", "11-12"],
     ["Of whom was King Zedekiah afraid?", "The Jews who had gone to the Chaldeans", "Jeremiah", "Ebed-melech", "His sons", "19"],
+    ["Which line best sums up Jeremiah 38?", "Ebed-melech pulls Jeremiah out of a muddy cistern", "A letter tells the exiles to build homes and wait", "God promises a new covenant written on hearts", "Messages to Ammon, Edom, Damascus and others", "1-28"],
   ],
   39: [
     ["Which king captured Jerusalem?", "Nebuchadnezzar", "Pharaoh", "Cyrus", "Sennacherib", "1"],
@@ -315,6 +353,7 @@ export default {
     ["Who were left in the land of Judah?", "The poor", "The princes", "The priests", "The soldiers", "10"],
     ["What did Nebuchadnezzar say to do for Jeremiah?", "Look after him and do not harm him", "Send him to Egypt", "Put him in a well", "Make him king", "11-12"],
     ["Whom did God promise to rescue?", "Ebed-melech", "Zedekiah", "Pashhur", "Hananiah", "16-18"],
+    ["Which line best sums up Jeremiah 39?", "Jerusalem falls to Babylon", "A message about proud Moab", "The potter reshapes the clay", "Jeremiah wears a yoke", "1-18"],
   ],
   40: [
     ["Who set Jeremiah free?", "The captain of the guard", "Baruch", "Pharaoh", "Ishmael", "1"],
@@ -323,6 +362,7 @@ export default {
     ["Where did Jeremiah go to stay?", "Mizpah", "Babylon", "Bethlehem", "Tyre", "6"],
     ["What did Gedaliah tell the men to do?", "Serve the king of Babylon", "Run to Egypt", "Build ships", "Fight again", "9"],
     ["Who warned Gedaliah about danger?", "Johanan", "Jeremiah", "Baruch", "Zedekiah", "13-14"],
+    ["Which line best sums up Jeremiah 40?", "Jeremiah is set free, and Gedaliah becomes governor", "God will heal the wounds of Israel and Judah", "Zedekiah asks for help, but is told the city will fall", "God promises joy again in the empty streets", "1-16"],
   ],
   41: [
     ["Who killed Gedaliah?", "Ishmael", "Johanan", "Baruch", "Ebed-melech", "2"],
@@ -331,6 +371,7 @@ export default {
     ["What did ten men say they had hidden?", "Wheat, barley, oil and honey", "Gold", "Swords", "Scrolls", "8"],
     ["Who fought Ishmael and freed the people?", "Johanan", "Jeremiah", "Pharaoh", "Baruch", "11-14"],
     ["Where did the people plan to go?", "Egypt", "Babylon", "Rome", "Tyre", "17"],
+    ["Which line best sums up Jeremiah 41?", "Ishmael murders Gedaliah", "Jeremiah is told not to marry", "Disaster is coming from the north", "The potter reshapes the clay", "1-18"],
   ],
   42: [
     ["What did the people ask Jeremiah to do?", "Pray for them", "Be their king", "Build a boat", "Buy land", "2"],
@@ -339,6 +380,7 @@ export default {
     ["What did God tell the people to do?", "Stay in the land", "Go to Egypt", "Go to Tyre", "Hide in caves", "10"],
     ["Whom did God tell the people not to fear?", "The king of Babylon", "The sea", "Jeremiah", "The lions", "11"],
     ["What would follow the people to Egypt?", "The sword and famine they feared", "Peace", "Riches", "Rain", "16"],
+    ["Which line best sums up Jeremiah 42?", "The people ask whether to go to Egypt", "Jeremiah breaks a clay jar as a sign", "A message about the Philistines", "God promises joy again in the empty streets", "1-22"],
   ],
   43: [
     ["What did the proud men say to Jeremiah?", "You are lying", "You are right", "Thank you", "Pray more", "2"],
@@ -347,6 +389,7 @@ export default {
     ["Who was taken along with the people?", "Jeremiah and Baruch", "Zedekiah", "Pharaoh", "Ishmael", "6"],
     ["What did Jeremiah hide in the pavement?", "Large stones", "Gold", "A scroll", "Swords", "9"],
     ["Whose throne would be set over the stones?", "Nebuchadnezzar's", "Pharaoh's", "David's", "Johanan's", "10"],
+    ["Which line best sums up Jeremiah 43?", "The people ignore God and go to Egypt", "Jeremiah asks why the wicked do well", "Two baskets of figs, good and bad", "God promises a new covenant written on hearts", "1-13"],
   ],
   44: [
     ["To whom did Jeremiah speak?", "The Jews living in Egypt", "The people of Tyre", "The Chaldeans", "The kings of Moab", "1"],
@@ -355,6 +398,7 @@ export default {
     ["To whom did the people burn incense?", "The queen of heaven", "The LORD", "Pharaoh", "Moses", "17"],
     ["Who would return to Judah from Egypt?", "Only a few", "All of them", "None but the king", "The Egyptians", "14, 28"],
     ["Which Pharaoh would be given to his enemies?", "Hophra", "Neco", "Ramses", "Shishak", "30"],
+    ["Which line best sums up Jeremiah 44?", "Jews in Egypt keep burning incense to the queen of heaven", "Jeremiah buys a field while the city is under attack", "Bad shepherds and false prophets, and a righteous Branch", "Idols are like scarecrows, but the LORD is the living God", "1-30"],
   ],
   45: [
     ["To whom is this message?", "Baruch", "Zedekiah", "Pharaoh", "Gedaliah", "1-2"],
@@ -363,6 +407,7 @@ export default {
     ["What was Baruch told not to seek?", "Great things for himself", "Peace", "God", "His family", "5"],
     ["What did God say He was doing in the land?", "Breaking down what He had built", "Planting trees", "Making a lake", "Resting", "4"],
     ["What would God give Baruch?", "His life", "A crown", "Gold", "A house in Egypt", "5"],
+    ["Which line best sums up Jeremiah 45?", "A short message to Baruch, Jeremiah's tired helper", "The people free their slaves, then take them back", "The people ask whether to go to Egypt", "A person who trusts the LORD is like a tree by water", "1-5"],
   ],
   46: [
     ["Which country is this message about?", "Egypt", "Moab", "Tyre", "Persia", "2"],
@@ -371,6 +416,7 @@ export default {
     ["What is Egypt called?", "A pretty heifer", "A lost lamb", "An old lion", "A tall cedar", "20"],
     ["What is Jacob told?", "Do not be afraid", "Run away", "Go to Egypt", "Be silent", "27"],
     ["Why should Jacob not fear?", "God is with him", "He is rich", "Egypt will help", "The war is far", "28"],
+    ["Which line best sums up Jeremiah 46?", "A message about Egypt's defeat", "Hananiah breaks the yoke and tells a lie", "Jerusalem falls to Babylon", "Jeremiah is told not to marry", "1-28"],
   ],
   47: [
     ["Which people is this message about?", "The Philistines", "The Moabites", "The Romans", "The Persians", "1"],
@@ -379,6 +425,7 @@ export default {
     ["Which city is named with baldness, or sadness?", "Gaza", "Jerusalem", "Rome", "Nineveh", "5"],
     ["What is asked to be quiet?", "The sword of the LORD", "The sea", "A child", "A bell", "6"],
     ["Who gave the sword its orders?", "The LORD", "Pharaoh", "Jeremiah", "Gaza", "7"],
+    ["Which line best sums up Jeremiah 47?", "A message about the Philistines", "The people ignore God and go to Egypt", "God will heal the wounds of Israel and Judah", "Jerusalem falls to Babylon", "1-7"],
   ],
   48: [
     ["Which country is this message about?", "Moab", "Egypt", "Persia", "Greece", "1"],
@@ -387,6 +434,7 @@ export default {
     ["What had Moab been like since its youth?", "Wine left on its dregs", "A busy ship", "A wild horse", "A growing tree", "11"],
     ["What was Moab known for?", "Pride", "Kindness", "Wisdom", "Songs", "29"],
     ["What does God promise Moab in the end?", "To bring back its people", "Nothing at all", "A new king from Egypt", "Much gold", "47"],
+    ["Which line best sums up Jeremiah 48?", "A message about proud Moab", "Jeremiah wears a yoke", "Ishmael murders Gedaliah", "Disaster is coming from the north", "1-47"],
   ],
   49: [
     ["Which people are named first?", "The sons of Ammon", "The Romans", "The Philistines", "The Levites", "1"],
@@ -395,6 +443,7 @@ export default {
     ["Like what bird did Edom build a high nest?", "An eagle", "A dove", "A sparrow", "A hen", "16"],
     ["Which city has become weak and turned to run?", "Damascus", "Jerusalem", "Bethlehem", "Rome", "24"],
     ["What would God break in Elam?", "Its bow", "Its cup", "Its boat", "Its door", "35"],
+    ["Which line best sums up Jeremiah 49?", "Messages to Ammon, Edom, Damascus and others", "Jeremiah looks for one honest person in Jerusalem", "A great drought dries up the land", "People refuse to walk in the good old paths", "1-39"],
   ],
   50: [
     ["Which city is this message about?", "Babylon", "Jerusalem", "Tyre", "Gaza", "1"],
@@ -403,6 +452,7 @@ export default {
     ["What would the people of Israel seek as they came weeping?", "The LORD their God", "Gold", "Babylon", "A new land", "4"],
     ["What will be looked for in Israel but not found?", "Sin", "Bread", "Children", "Songs", "20"],
     ["How is Israel's Redeemer described?", "Strong", "Tired", "Far", "Young", "34"],
+    ["Which line best sums up Jeremiah 50?", "Babylon will fall, and Israel will come home", "Jeremiah buys a field while the city is under attack", "Jews in Egypt keep burning incense to the queen of heaven", "Hananiah breaks the yoke and tells a lie", "1-46"],
   ],
   51: [
     ["Which city would God judge?", "Babylon", "Jerusalem", "Bethlehem", "Hebron", "1"],
@@ -411,6 +461,7 @@ export default {
     ["What did God tell the people to do about Babylon?", "Come out of it", "Build it up", "Sing to it", "Buy it", "45"],
     ["What was tied to the scroll?", "A stone", "A rope of gold", "A feather", "A lamp", "63"],
     ["Into which river was the scroll thrown?", "The Euphrates", "The Jordan", "The Nile", "The Tigris", "63"],
+    ["Which line best sums up Jeremiah 51?", "Babylon's end, and a scroll sunk in the river", "Jeremiah weeps: boast only in knowing God", "A ruined linen belt is a picture of pride", "A letter tells the exiles to build homes and wait", "1-64"],
   ],
   52: [
     ["How old was Zedekiah when he became king?", "Twenty-one", "Eight", "Forty", "Sixty", "1"],
@@ -419,5 +470,6 @@ export default {
     ["What were the pillars made of?", "Bronze", "Wood", "Silver", "Stone", "17"],
     ["Which king of Judah was let out of prison?", "Jehoiachin", "Zedekiah", "Josiah", "Hezekiah", "31"],
     ["Where did the freed king eat every day?", "At the king's table", "In a field", "In the temple", "Alone in a cave", "33"],
+    ["Which line best sums up Jeremiah 52?", "A look back at Jerusalem's fall, and Jehoiachin set free", "Jeremiah speaks at the temple gate: do not trust lying words", "The Rechabites obey their father and drink no wine", "Bad shepherds and false prophets, and a righteous Branch", "1-34"],
   ],
 };

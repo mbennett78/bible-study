@@ -94,6 +94,15 @@ test("every finished book has at least six different questions on every chapter"
   }
 });
 
+test("every chapter ends its set with a question on what the whole chapter is about", async () => {
+  await Promise.all([...CHECK_BOOKS].map(loadChecks));
+  for (const [ref, questions] of Object.entries(CHECKS)) {
+    const [book, ch] = ref.split(".");
+    if (book === "PRO" && ch >= 10 && ch <= 29) continue; // short sayings: asks what one means
+    assert.match(questions.at(-1).q, /^Which line best sums up /, ref);
+  }
+});
+
 test("the finished books' files are not part of the app's first download", () => {
   assert.doesNotMatch(readFileSync(new URL("../../sw.js", import.meta.url), "utf8"), /js\/checks\//);
 });

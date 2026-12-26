@@ -9,6 +9,7 @@ export default {
     ["What did Peter say he did not follow?", "Cleverly made-up stories", "The prophets", "Jesus", "The truth", "16"],
     ["What did the voice from heaven say?", "This is My beloved Son", "This is My servant Moses", "Build Me a house", "Go to Rome", "17"],
     ["How did the prophets speak?", "Moved by the Holy Spirit", "From their own ideas", "In secret codes", "For money", "21"],
+    ["Which line best sums up 2 Peter 1?", "Add goodness to your faith: Peter saw Christ's glory", "False teachers are like springs without water", "Fan your gift into flame, and do not be ashamed", "Jesus the high priest, and milk instead of solid food", "1-21"],
   ],
   2: [
     ["Of what does Peter warn them?", "False teachers", "Bad weather", "Hungry lions", "Roman taxes", "1"],
@@ -17,6 +18,7 @@ export default {
     ["What does the Lord know how to do?", "Rescue the godly from trials", "Forget the poor", "Hide from us", "Change His word", "9"],
     ["What stopped Balaam?", "A donkey that spoke", "A storm", "An army", "A fish", "15-16"],
     ["What do the false teachers promise, though they are slaves themselves?", "Freedom", "Gold", "Rain", "Bread", "19"],
+    ["Which line best sums up 2 Peter 2?", "False teachers are like springs without water", "No favorites, and faith shown by what we do", "The Lord is patient, and new heavens are promised", "Add goodness to your faith: Peter saw Christ's glory", "1-22"],
   ],
   3: [
     "x-2pe3",
@@ -27,5 +29,6 @@ export default {
     ["What are we looking for?", "New heavens and a new earth", "A bigger city", "A new king of Rome", "An ark", "13"],
     ["Whose letters did Peter say have some things hard to understand?", "Paul's", "John's", "James's", "Jude's", "15-16"],
     ["In what should we grow?", "The grace and knowledge of our Lord", "Riches", "Fame", "Height", "18"],
+    ["Which line best sums up 2 Peter 3?", "The Lord is patient, and new heavens are promised", "Add goodness to your faith: Peter saw Christ's glory", "False teachers are like springs without water", "A good soldier, an athlete and a farmer", "1-18"],
   ],
 };

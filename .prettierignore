@@ -8,7 +8,6 @@ js/art/
 data/
 # Other people's code
 js/vendor/
-supabase/
 *.md
 *.html
 package-lock.json

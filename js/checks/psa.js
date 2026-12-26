@@ -7,6 +7,7 @@ export default {
     ["What are the wicked like?", "Chaff that the wind blows away", "Trees by a river", "Rocks on a hill", "Stars in the sky", "4"],
     ["What does not happen to the leaf of the tree?", "It does not wither", "It does not move", "It does not turn green", "It does not grow", "3"],
     ["What will happen to the way of the wicked?", "It will perish", "It will grow", "It will last forever", "It will be praised", "6"],
+    ["Which line best sums up Psalm 1?", "The person who loves God's law is like a tree by water", "Sun, moon, sea creatures and kings all praise the LORD", "I lift my eyes to the hills: my help is from the LORD", "God saves wanderers, prisoners, the sick and sailors", "1-6"],
   ],
   2: [
     ["Against whom do the kings of the earth take their stand?", "The LORD and His Anointed", "Egypt", "Each other", "The priests", "2"],
@@ -15,6 +16,7 @@ export default {
     ["What does the LORD say to His King?", "You are My Son", "You are My servant's friend", "You are far away", "You are too young", "7"],
     ["What will the Son be given if He asks?", "The nations", "A golden ship", "One city", "A hundred sheep", "8"],
     ["Who is blessed at the end of the psalm?", "All who take refuge in Him", "All who own land", "All who rule nations", "All who are strong", "12"],
+    ["Which line best sums up Psalm 2?", "The nations rage, but God sets up His king", "Thirsty for God, as a deer longs for water", "Envy of the wicked fades in God's presence", "God knows me fully and made me with wonder", "1-12"],
   ],
   3: [
     ["From whom was David running when he wrote this psalm?", "Absalom, his son", "Goliath", "King Saul", "Pharaoh", "1"],
@@ -23,6 +25,7 @@ export default {
     ["What was David able to do, because the LORD kept him?", "Lie down, sleep and wake again", "Climb a high wall", "Build a palace", "Cross the sea", "5"],
     ["How many people did David say he would not be afraid of?", "Ten thousands", "Ten", "Seven", "Forty", "6"],
     ["To whom does salvation belong?", "The LORD", "The king", "The strong", "The army", "8"],
+    ["Which line best sums up Psalm 3?", "David sleeps in peace though many rise against him", "God waters the earth and crowns the year with good", "Tell the next generation how God led stubborn Israel", "God kept His promise from Abraham to the exodus", "1-8"],
   ],
   4: [
     ["What does David ask God to do at the start?", "Answer him when he calls", "Give him gold", "Send a storm", "Make him king of Egypt", "1"],
@@ -31,6 +34,7 @@ export default {
     ["What has God put in David's heart?", "Gladness", "Fear", "Anger", "Silence", "7"],
     ["David's joy is greater than other people's joy when they have plenty of what?", "Grain and new wine", "Gold and silver", "Horses and chariots", "Friends and servants", "7"],
     ["How will David lie down and sleep?", "In peace", "In worry", "With his sword", "With many guards", "8"],
+    ["Which line best sums up Psalm 4?", "Know the LORD hears: lie down in peace", "Nations are listed as born in Zion", "A happy home for the one who fears the LORD", "Weeping by the rivers of Babylon", "1-8"],
   ],
   5: [
     ["At what time of day does David say God will hear his voice?", "In the morning", "At noon", "At midnight", "At sunset", "3"],
@@ -39,6 +43,7 @@ export default {
     ["How will David come into God's house?", "By God's great love", "By his own strength", "By paying silver", "By night", "7"],
     ["What does David ask God to make straight?", "His way", "His sword", "His walls", "His harp", "8"],
     ["What is God's favor like around the righteous?", "A shield", "A blanket", "A garden", "A crown of gold", "12"],
+    ["Which line best sums up Psalm 5?", "A morning prayer for God to lead the way", "Praise God with trumpets, harps and cymbals", "God counts the stars and sends snow like wool", "How good it is when brothers live in unity", "1-12"],
   ],
   6: [
     ["What does David ask God not to do?", "Rebuke him in anger", "Listen to him", "Give him rest", "Send him home", "1"],
@@ -47,6 +52,7 @@ export default {
     ["Why does David ask God to save him?", "Because of God's faithful love", "Because David is rich", "Because David is strong", "Because others told him to", "4"],
     ["What has the LORD heard?", "The sound of David's weeping", "The sound of trumpets", "The noise of the sea", "The songs of the enemy", "8"],
     ["What will happen to David's enemies?", "They will be ashamed and turn back", "They will become kings", "They will never leave", "They will be paid", "10"],
+    ["Which line best sums up Psalm 6?", "David is worn out with crying and asks for healing", "Unless the LORD builds the house, the work is useless", "The heavens tell God's glory, and His law is perfect", "God trains my hands for battle, and the people are blessed", "1-10"],
   ],
   7: [
     ["What does David fear his enemies might do, like a lion?", "Tear him apart", "Roar at him", "Sleep near him", "Run from him", "2"],
@@ -55,6 +61,7 @@ export default {
     ["What kind of judge is God?", "A righteous judge", "A sleepy judge", "An unfair judge", "A new judge", "11"],
     ["What happens to the person who digs a pit?", "He falls into it", "He finds water", "He fills it with gold", "He sells it", "15"],
     ["What will David do at the end of the psalm?", "Give thanks and sing praise", "Run away", "Build a wall", "Stop praying", "17"],
+    ["Which line best sums up Psalm 7?", "David asks God, the fair judge, to clear him", "Servants bless the LORD at night in His house", "Alone in a cave, with no one who cares for me", "A prayer for a king who helps the poor", "1-17"],
   ],
   8: [
     "x-psa8",
@@ -64,6 +71,7 @@ export default {
     ["What question does David ask?", "What is man that You are mindful of him?", "Where is my shepherd?", "Who built this city?", "When will it rain?", "4"],
     ["With what has God crowned people?", "Glory and honor", "Gold and jewels", "Flowers", "Thorns", "5"],
     ["What did God put people in charge of?", "The works of His hands", "The stars alone", "The angels", "Nothing at all", "6-8"],
+    ["Which line best sums up Psalm 8?", "Why does God care for people, so small under the stars?", "Betrayed by a friend: oh, for wings like a dove!", "God seemed to reject us: give us help against the enemy", "God kept His promise from Abraham to the exodus", "1-9"],
   ],
   9: [
     ["How does David give thanks to the LORD?", "With all his heart", "With a whisper only", "With silver", "Once a year", "1"],
@@ -73,6 +81,7 @@ export default {
     ["What has God never done to those who seek Him?", "Forsaken them", "Heard them", "Helped them", "Taught them", "10"],
     ["Into what have the nations fallen?", "The pit they made", "A deep sleep", "The sea", "A river of oil", "15"],
     ["Who will not always be forgotten?", "The needy", "The proud", "The rich", "The nations", "18"],
+    ["Which line best sums up Psalm 9?", "God is a safe place for the oppressed and judges nations", "The voice of the LORD is powerful in the storm", "Tell the next generation how God led stubborn Israel", "God trains my hands for battle, and the people are blessed", "1-20"],
   ],
   10: [
     ["What does the writer ask God at the start?", "Why do You stand far away?", "Why is it so cold?", "Who is my enemy?", "Where is the temple?", "1"],
@@ -81,6 +90,7 @@ export default {
     ["What does the wicked person tell himself about God?", "God has forgotten", "God is kind", "God is near", "God is speaking", "11"],
     ["Whom has God helped?", "The fatherless", "The boastful", "The robbers", "The powerful", "14"],
     ["How long is the LORD King?", "Forever and ever", "For forty years", "Until the harvest", "For a thousand days", "16"],
+    ["Which line best sums up Psalm 10?", "Why does God seem to hide while the wicked hunt the poor?", "The boastful liar will be uprooted, but I am an olive tree", "The sea fled and the mountains skipped when Israel left Egypt", "Unless the LORD builds the house, the work is useless", "1-18"],
   ],
   11: [
     ["Where does David take refuge?", "In the LORD", "In a cave", "In a tower", "In Egypt", "1"],
@@ -89,6 +99,7 @@ export default {
     ["Where is the LORD's throne?", "In heaven", "On a mountain in Egypt", "In the sea", "In Damascus", "4"],
     ["What do God's eyes do?", "Watch and test people", "Close in sleep", "Look away", "See only kings", "4"],
     ["What does the LORD love?", "Righteousness", "Violence", "Riches", "Noise", "5, 7"],
+    ["Which line best sums up Psalm 11?", "When foundations are shaken, the LORD is on His throne", "Why does God care for people, so small under the stars?", "Sun, moon, sea creatures and kings all praise the LORD", "God waters the earth and crowns the year with good", "1-7"],
   ],
   12: [
     ["Who does David say is hard to find?", "Godly, faithful people", "Good singers", "Rich merchants", "Brave soldiers", "1"],
@@ -97,6 +108,7 @@ export default {
     ["Why does God say He will rise up?", "The poor are being treated badly", "The king called Him", "The temple is finished", "The harvest has come", "5"],
     ["What are God's words like?", "Silver refined seven times", "Leaves in the wind", "Heavy stones", "Water in a cup", "6"],
     ["What will the LORD do for His people?", "Keep and guard them", "Forget them", "Send them away", "Make them all kings", "7"],
+    ["Which line best sums up Psalm 12?", "People flatter and lie, but the LORD's words are pure", "God saves wanderers, prisoners, the sick and sailors", "Betrayed by a friend: oh, for wings like a dove!", "Why does God care for people, so small under the stars?", "1-8"],
   ],
   13: [
     ["What words does David repeat at the start?", "How long", "Thank You", "Come home", "Never again", "1-2"],
@@ -105,6 +117,7 @@ export default {
     ["What does David ask God to give light to?", "His eyes", "His house", "His road", "His army", "3"],
     ["In what has David trusted?", "God's faithful love", "His own wisdom", "His horses", "His friends", "5"],
     ["How does the psalm end?", "With David singing to the LORD", "With David in battle", "With David asleep", "With a question", "6"],
+    ["Which line best sums up Psalm 13?", "How long, LORD, will You forget me?", "Lift up the gates for the King of glory", "Pray for the peace of Jerusalem", "Riches cannot buy anyone's life", "1-6"],
   ],
   14: [
     ["What does the fool say in his heart?", "There is no God", "God is good", "I am sorry", "I need help", "1"],
@@ -113,6 +126,7 @@ export default {
     ["What do evildoers eat up as if it were bread?", "God's people", "The harvest", "The grapes", "Their own words", "4"],
     ["Who is a refuge for the poor?", "The LORD", "The king", "The army", "The rich", "6"],
     ["From where does the writer long for salvation to come?", "Zion", "Egypt", "The sea", "Babylon", "7"],
+    ["Which line best sums up Psalm 14?", "The fool says there is no God", "A song for the king's wedding", "The LORD is my shepherd", "Weeping by the rivers of Babylon", "1-7"],
   ],
   15: [
     ["What question does this psalm begin with?", "Who may live with God on His holy hill?", "Who is the strongest?", "Who will be king?", "Who made the sea?", "1"],
@@ -121,6 +135,7 @@ export default {
     ["What does this person do with a promise, even when it hurts?", "Keeps it", "Breaks it", "Forgets it", "Sells it", "4"],
     ["What does this person not accept against the innocent?", "A bribe", "A letter", "A meal", "A song", "5"],
     ["What is promised to the person who does these things?", "He will never be shaken", "He will be rich", "He will never be sick", "He will be famous", "5"],
+    ["Which line best sums up Psalm 15?", "Who may live on God's holy hill?", "The temple is ruined: how long, O God?", "Rescue me from lying lips: I want peace", "Idols cannot speak: trust in the LORD", "1-5"],
   ],
   16: [
     "y-psa16",
@@ -130,6 +145,7 @@ export default {
     ["Because God is at his right hand, what will David not be?", "Shaken", "Seen", "Heard", "Hungry", "8"],
     ["What does his heart do during the night?", "Teaches him", "Sleeps", "Fears", "Forgets", "7"],
     ["What will God make known to him?", "The path of life", "The number of the stars", "The day of battle", "The names of kings", "11"],
+    ["Which line best sums up Psalm 16?", "God is my portion, and He shows me the path of life", "Restore us, the vine You brought from Egypt", "A happy home for the one who fears the LORD", "Tell the next generation how God led stubborn Israel", "1-11"],
   ],
   17: [
     ["What does David ask God to listen to?", "His prayer from honest lips", "The sound of the harp", "The enemy's song", "The king's advice", "1"],
@@ -138,6 +154,7 @@ export default {
     ["Where does David want God to hide him?", "In the shadow of His wings", "In a deep cave", "Behind the city wall", "In a ship", "8"],
     ["What animal is the enemy like?", "A lion", "A wolf", "An ox", "A serpent", "12"],
     ["What will satisfy David when he wakes?", "Seeing God", "A great feast", "Winning a battle", "A new house", "15"],
+    ["Which line best sums up Psalm 17?", "Keep me as the apple of Your eye", "Pray for the peace of Jerusalem", "Nations are listed as born in Zion", "A song for the king's wedding", "1-15"],
   ],
   18: [
     ["From which king had God rescued David?", "Saul", "Solomon", "Pharaoh", "Ahab", "1"],
@@ -148,6 +165,7 @@ export default {
     ["What does God light for David?", "His lamp", "His campfire", "The city gate", "The altar", "28"],
     ["With God's help, what can David leap over?", "A wall", "A river", "A lion", "A chariot", "29"],
     ["What are his feet made like?", "A deer's", "An ox's", "An eagle's", "A lion's", "33"],
+    ["Which line best sums up Psalm 18?", "God came down in a storm to rescue David", "How good it is when brothers live in unity", "Envy of the wicked fades in God's presence", "Idols cannot speak: trust in the LORD", "1-50"],
   ],
   19: [
     "sci14",
@@ -157,6 +175,7 @@ export default {
     ["God's judgments are sweeter than what?", "Honey", "Figs", "Grapes", "New wine", "10"],
     ["What does David want God to keep him from?", "Sins done on purpose", "Long journeys", "Hard work", "Cold nights", "13"],
     ["What does David want to be pleasing to God?", "His words and the thoughts of his heart", "His robes", "His music only", "His house", "14"],
+    ["Which line best sums up Psalm 19?", "The heavens tell God's glory, and His law is perfect", "Be still: God is our refuge in every trouble", "God seemed to reject us: give us help against the enemy", "Unless the LORD builds the house, the work is useless", "1-14"],
   ],
   20: [
     ["When does this psalm ask the LORD to answer?", "In the day of trouble", "On feast days", "In the morning only", "After the harvest", "1"],
@@ -165,6 +184,7 @@ export default {
     ["In what do some people trust?", "Chariots and horses", "Books and scrolls", "Ships and sails", "Gold and silver", "7"],
     ["In what do God's people trust?", "The name of the LORD", "Strong walls", "Their own hands", "A large army", "7"],
     ["What happens to those who trust in God?", "They rise and stand upright", "They fall down", "They run away", "They are forgotten", "8"],
+    ["Which line best sums up Psalm 20?", "A prayer for the king before battle", "A long poem of love for God's word", "Riches cannot buy anyone's life", "Praise God with trumpets, harps and cymbals", "1-9"],
   ],
   21: [
     ["What makes the king glad?", "The LORD's strength", "His treasure", "His palace", "His horses", "1"],
@@ -173,6 +193,7 @@ export default {
     ["What did the king ask God for?", "Life", "Silver", "Rain", "Sleep", "4"],
     ["In whom does the king trust?", "The LORD", "His soldiers", "Other kings", "His sons", "7"],
     ["How does the psalm end?", "With singing about God's power", "With a battle", "With a warning to the king", "With a list of names", "13"],
+    ["Which line best sums up Psalm 21?", "Thanks for the king's victory", "Nations have ruined Jerusalem: help us", "A long poem of love for God's word", "Pray for the peace of Jerusalem", "1-13"],
   ],
   22: [
     "y-psa22",
@@ -182,6 +203,7 @@ export default {
     ["What does he say his heart is like?", "Wax", "Iron", "Stone", "Gold", "14"],
     ["What does he promise to do in the middle of the assembly?", "Praise God", "Sit in silence", "Ask for money", "Leave early", "22"],
     ["Who will remember and turn to the LORD?", "All the ends of the earth", "Only one family", "Only the king", "No one", "27"],
+    ["Which line best sums up Psalm 22?", "My God, why have You forsaken me?", "God knows me fully and made me with wonder", "Teach us to number our days", "A song for the king's wedding", "1-31"],
   ],
   23: [
     "poe1", "bv23",
@@ -192,6 +214,7 @@ export default {
     ["What two things comfort him?", "A rod and a staff", "A harp and a song", "A lamp and a cup", "A shield and a sword", "4"],
     ["Where is a table prepared for him?", "In front of his enemies", "On a mountain top", "Beside the sea", "In the king's garden", "5"],
     ["How long will David live in the LORD's house?", "Forever", "For one night", "For seven years", "Until harvest", "6"],
+    ["Which line best sums up Psalm 23?", "The LORD is my shepherd", "The nations rage, but God sets up His king", "A prayer for a king who helps the poor", "Weeping by the rivers of Babylon", "1-6"],
   ],
   24: [
     "y-psa24",
@@ -201,6 +224,7 @@ export default {
     ["What is told to lift up its heads?", "The gates", "The sheep", "The mountains", "The trees", "7"],
     ["Who is coming in?", "The King of glory", "The king of Babylon", "The shepherd boy", "The high priest", "7"],
     ["How is the King of glory described?", "Strong and mighty in battle", "Young and shy", "Old and tired", "Quiet and hidden", "8"],
+    ["Which line best sums up Psalm 24?", "Lift up the gates for the King of glory", "Rescue me from lying lips: I want peace", "Nations have ruined Jerusalem: help us", "God counts the stars and sends snow like wool", "1-10"],
   ],
   25: [
     ["What does David lift up to the LORD?", "His soul", "His sword", "His lamp", "His crown", "1"],
@@ -210,6 +234,7 @@ export default {
     ["What are all the paths of the LORD?", "Steadfast love and truth", "Dark and narrow", "Hidden and lost", "Short and easy", "10"],
     ["From what will God free David's feet?", "The net", "The mud", "The snow", "Heavy chains of gold", "15"],
     ["What does David ask God to guard?", "His soul", "His gold", "His sheep", "His palace", "20"],
+    ["Which line best sums up Psalm 25?", "Show me Your ways, and forgive my youthful sins", "Servants bless the LORD at night in His house", "The voice of the LORD is powerful in the storm", "The heavens tell God's glory, and His law is perfect", "1-22"],
   ],
   26: [
     ["How has David walked?", "In integrity", "In fear", "In secret", "In circles", "1"],
@@ -218,6 +243,7 @@ export default {
     ["What does David wash in innocence?", "His hands", "His feet", "His robe", "His face", "6"],
     ["What place does David love?", "The house where God lives", "The king's market", "The open sea", "The battlefield", "8"],
     ["Where does David's foot stand?", "On level ground", "On a cliff", "In deep water", "On a moving ship", "12"],
+    ["Which line best sums up Psalm 26?", "Test me, for I have walked honestly", "Teach us to number our days", "A prayer for a king who helps the poor", "Nations are listed as born in Zion", "1-12"],
   ],
   27: [
     "x-psa27",
@@ -227,6 +253,7 @@ export default {
     ["What did David's heart say it would seek?", "God's face", "Treasure", "Fame", "A new home", "8"],
     ["Even if his father and mother leave him, who will take him in?", "The LORD", "The king", "His brothers", "The neighbors", "10"],
     ["What does the last verse tell us to do?", "Wait for the LORD", "Run quickly", "Sell everything", "Build a tower", "14"],
+    ["Which line best sums up Psalm 27?", "The LORD is my light: whom shall I fear?", "Thirsty for God, as a deer longs for water", "Alone in a cave, with no one who cares for me", "Restore us, the vine You brought from Egypt", "1-14"],
   ],
   28: [
     ["What does David call the LORD as he prays?", "My rock", "My son", "My servant", "My road", "1"],
@@ -235,6 +262,7 @@ export default {
     ["What do the wicked hold in their hearts while they speak of peace?", "Evil", "Joy", "Sleep", "A song", "3"],
     ["What are the LORD's two names in verse 7?", "My strength and my shield", "My sun and my moon", "My lamp and my road", "My bread and my water", "7"],
     ["What does David ask God to be for His people?", "Their shepherd", "Their farmer", "Their builder", "Their soldier", "9"],
+    ["Which line best sums up Psalm 28?", "Do not be silent: the LORD is my strength and shield", "God cares for all creation, from springs to lions", "Be still: God is our refuge in every trouble", "The heavens tell God's glory, and His law is perfect", "1-9"],
   ],
   29: [
     ["What are we told to give the LORD?", "Glory and strength", "Gold and silver", "Bread and wine", "Horses and chariots", "1"],
@@ -243,6 +271,7 @@ export default {
     ["What does Lebanon skip like?", "A calf", "A stone", "A child", "A fish", "6"],
     ["What does everyone in His temple say?", "Glory!", "Help!", "Hurry!", "Peace!", "9"],
     ["With what will the LORD bless His people?", "Peace", "Gold", "Ships", "Long hair", "11"],
+    ["Which line best sums up Psalm 29?", "The voice of the LORD is powerful in the storm", "I lift my eyes to the hills: my help is from the LORD", "Be still: God is our refuge in every trouble", "God chose David's family and a home in Zion", "1-11"],
   ],
   30: [
     ["Why does David praise the LORD at the start?", "God lifted him up", "God gave him a horse", "God built his house", "God sent him to sea", "1"],
@@ -251,6 +280,7 @@ export default {
     ["What comes in the morning?", "Joy", "Rain", "Fear", "Work", "5"],
     ["Into what has God turned David's mourning?", "Dancing", "Sleep", "Silence", "Anger", "11"],
     ["With what has God clothed David instead of sackcloth?", "Gladness", "Armor", "Purple robes", "Feathers", "11"],
+    ["Which line best sums up Psalm 30?", "Weeping lasts for a night, but joy comes in the morning", "God trains my hands for battle, and the people are blessed", "God seemed to reject us: give us help against the enemy", "Betrayed by a friend: oh, for wings like a dove!", "1-12"],
   ],
   31: [
     ["What does David ask God to be for him?", "A rock of refuge", "A gentle river", "A bright star", "A tall tree", "2"],
@@ -259,6 +289,7 @@ export default {
     ["What does David say is in God's hand?", "His times", "His harp", "His cities", "His ships", "15"],
     ["What does David ask to shine on him?", "God's face", "The moon", "A lamp", "The fire", "16"],
     ["What does the psalm tell those who hope in the LORD?", "Be strong and take courage", "Be silent and hide", "Be quick to run", "Be ready to fight", "24"],
+    ["Which line best sums up Psalm 31?", "Into Your hand I commit my spirit", "Nations are listed as born in Zion", "Teach us to number our days", "Weeping by the rivers of Babylon", "1-24"],
   ],
   32: [
     ["Who is blessed at the start of this psalm?", "The one whose sin is forgiven", "The one who is rich", "The one who is strong", "The one who never cries", "1"],
@@ -267,6 +298,7 @@ export default {
     ["What does David call God?", "My hiding place", "My field", "My lamp", "My cup", "7"],
     ["What will God do for the one who listens?", "Teach him the way to go", "Give him a horse", "Build him a city", "Make him a prince", "8"],
     ["Which animals should we not be like?", "The horse and the mule", "The dog and the cat", "The lion and the bear", "The dove and the lamb", "9"],
+    ["Which line best sums up Psalm 32?", "Happy is the one whose sin is forgiven", "Lift up the gates for the King of glory", "God came down in a storm to rescue David", "God knows me fully and made me with wonder", "1-11"],
   ],
   33: [
     "ar38",
@@ -276,6 +308,7 @@ export default {
     ["Which nation is blessed?", "The one whose God is the LORD", "The one with the most horses", "The one with tall walls", "The one by the sea", "12"],
     ["What cannot save a king?", "A great army", "The LORD", "Prayer", "God's love", "16"],
     ["Whom does the LORD's eye watch over?", "Those who fear Him and hope in His love", "Only kings", "Only the strong", "Only the rich", "18"],
+    ["Which line best sums up Psalm 33?", "God made the heavens by His word and watches everyone", "The boastful liar will be uprooted, but I am an olive tree", "God chose David's family and a home in Zion", "The sea fled and the mountains skipped when Israel left Egypt", "1-22"],
   ],
   34: [
     "y-psa34",
@@ -286,6 +319,7 @@ export default {
     ["What should we seek and pursue?", "Peace", "Riches", "Fame", "Revenge", "14"],
     ["To whom is the LORD near?", "The brokenhearted", "The boastful", "The wealthy", "The angry", "18"],
     ["What does God keep from being broken?", "The righteous one's bones", "The city gates", "Clay jars", "The harp strings", "20"],
+    ["Which line best sums up Psalm 34?", "Taste and see that the LORD is good", "The temple is ruined: how long, O God?", "The LORD is my shepherd", "Lift up the gates for the King of glory", "1-22"],
   ],
   35: [
     ["What does David ask God to do for him?", "Fight those who fight him", "Give him a new house", "Let him sleep", "Make him younger", "1"],
@@ -294,6 +328,7 @@ export default {
     ["How did David act when his enemies were sick?", "He wore sackcloth, fasted and prayed", "He laughed", "He moved away", "He held a feast", "13"],
     ["How did his enemies repay the good he did?", "With evil", "With thanks", "With silver", "With songs", "12"],
     ["What will David's tongue speak about all day long?", "God's righteousness and praise", "His own victories", "The weather", "His enemies' names", "28"],
+    ["Which line best sums up Psalm 35?", "Fight against those who fight me without a reason", "God kept His promise from Abraham to the exodus", "The voice of the LORD is powerful in the storm", "The heavens tell God's glory, and His law is perfect", "1-28"],
   ],
   36: [
     ["What is missing before the eyes of the wicked?", "The fear of God", "A lamp", "A friend", "Gold", "1"],
@@ -302,6 +337,7 @@ export default {
     ["What is God's righteousness like?", "The mighty mountains", "A small stream", "A passing cloud", "A grain of sand", "6"],
     ["Where do people take refuge?", "In the shadow of God's wings", "In a deep pit", "Under a cedar tree", "In the king's tent", "7"],
     ["What is with God?", "The fountain of life", "A cup of tears", "A sealed door", "A heavy stone", "9"],
+    ["Which line best sums up Psalm 36?", "Human evil next to God's love, high as the skies", "God cares for all creation, from springs to lions", "The nations rage, but God sets up His king", "God saves wanderers, prisoners, the sick and sailors", "1-12"],
   ],
   37: [
     "x-psa37",
@@ -312,6 +348,7 @@ export default {
     ["When the righteous person falls, who holds his hand?", "The LORD", "His brother", "The king", "No one", "24"],
     ["What has David never seen, though he was young and now is old?", "The righteous forsaken", "A lion", "A green tree", "A wicked man in power", "25"],
     ["What do the wicked do that the righteous do not?", "Borrow and not pay back", "Give generously", "Speak wisdom", "Wait for the LORD", "21"],
+    ["Which line best sums up Psalm 37?", "Do not envy the wicked: the meek will inherit the land", "Why does God care for people, so small under the stars?", "Sun, moon, sea creatures and kings all praise the LORD", "Tell the next generation how God led stubborn Israel", "1-40"],
   ],
   38: [
     ["What has sunk deep into David?", "God's arrows", "Thorns", "The cold", "A sword of iron", "2"],
@@ -321,6 +358,7 @@ export default {
     ["For whom does David wait?", "The LORD", "The doctor", "His brothers", "The king", "15"],
     ["What does David do about his sin?", "Confesses it", "Hides it", "Laughs at it", "Blames others", "18"],
     ["What does he ask God at the end?", "Hurry to help me", "Leave me alone", "Give me a sword", "Tell me a story", "22"],
+    ["Which line best sums up Psalm 38?", "David is sick and burdened by his guilt", "Envy of the wicked fades in God's presence", "Praise God with trumpets, harps and cymbals", "A happy home for the one who fears the LORD", "1-22"],
   ],
   39: [
     ["What does David want to guard so he will not sin?", "His tongue", "His gold", "His gate", "His sheep", "1"],
@@ -329,6 +367,7 @@ export default {
     ["How long does David say his days are?", "A few handbreadths", "As long as a river", "Like a tall mountain", "As many as the stars", "5"],
     ["Where is David's hope?", "In God", "In riches", "In his army", "In his sons", "7"],
     ["What does David call himself before God?", "A stranger, or guest", "A great king", "A judge", "A farmer", "12"],
+    ["Which line best sums up Psalm 39?", "Teach me how short my life is", "The LORD is my shepherd", "Idols cannot speak: trust in the LORD", "A song for the king's wedding", "1-13"],
   ],
   40: [
     ["How did David wait for the LORD?", "Patiently", "Angrily", "For one hour", "While running", "1"],
@@ -338,6 +377,7 @@ export default {
     ["Where does David say God's law is?", "Within his heart", "On a wall", "Under his bed", "In a far land", "8"],
     ["David's troubles are more than the number of what?", "The hairs of his head", "The stars", "The fish in the sea", "The leaves on a tree", "12"],
     ["How does David describe himself at the end?", "Poor and needy", "Rich and strong", "Old and wise", "Young and brave", "17"],
+    ["Which line best sums up Psalm 40?", "God lifted me out of the pit and gave me a new song", "How good it is when brothers live in unity", "Betrayed by a friend: oh, for wings like a dove!", "Tell the next generation how God led stubborn Israel", "1-17"],
   ],
   41: [
     ["Who is blessed in the first verse?", "The one who cares about the weak or poor", "The one who fights", "The one who is famous", "The one who travels", "1"],
@@ -346,6 +386,7 @@ export default {
     ["What do David's enemies wonder about him?", "When he will die", "When he will sing", "Where he was born", "What he will eat", "5"],
     ["Who turned against David?", "A close friend who ate his bread", "A stranger from Egypt", "A shepherd boy", "A priest from Babylon", "9"],
     ["What are the last words of this psalm?", "Amen and Amen", "How long?", "Be still", "Hear my cry", "13"],
+    ["Which line best sums up Psalm 41?", "Even my close friend has turned against me", "Servants bless the LORD at night in His house", "God came down in a storm to rescue David", "God counts the stars and sends snow like wool", "1-13"],
   ],
   42: [
     "y-psa42",
@@ -355,6 +396,7 @@ export default {
     ["What does the writer tell his own soul to do?", "Hope in God", "Give up", "Run away", "Be angry", "5"],
     ["What does deep call to?", "Deep", "Light", "Mountain", "Fire", "7"],
     ["What is with the writer at night?", "God's song", "A lion", "A guard", "A bright fire", "8"],
+    ["Which line best sums up Psalm 42?", "Thirsty for God, as a deer longs for water", "The nations rage, but God sets up His king", "God chose David's family and a home in Zion", "Envy of the wicked fades in God's presence", "1-11"],
   ],
   43: [
     ["What does the writer ask God to do first?", "Defend him", "Feed him", "Make him rich", "Give him sleep", "1"],
@@ -363,6 +405,7 @@ export default {
     ["What does he call God when he comes to the altar?", "My exceeding joy", "My great fear", "My old friend", "My long road", "4"],
     ["With what will he praise God?", "A harp, or lyre", "A drum", "A trumpet", "A bell", "4"],
     ["What question does he ask his own soul?", "Why are you cast down?", "Where are you going?", "Who made you?", "What is your name?", "5"],
+    ["Which line best sums up Psalm 43?", "Send out Your light and truth to lead me", "Lift up the gates for the King of glory", "A long poem of love for God's word", "God chose David's family and a home in Zion", "1-5"],
   ],
   44: [
     ["Who told the people about God's works long ago?", "Their fathers", "Their enemies", "Strangers", "The king of Egypt", "1"],
@@ -371,6 +414,7 @@ export default {
     ["What are God's people like, in verse 11?", "Sheep to be eaten", "Lions", "Tall trees", "Shining stars", "11"],
     ["What had the people not done, even in their trouble?", "Forgotten God", "Cried out", "Remembered God", "Prayed", "17"],
     ["What does the writer ask God to do?", "Wake up and help", "Go far away", "Build a wall", "Send a prophet", "23, 26"],
+    ["Which line best sums up Psalm 44?", "We are crushed though we did not forget You", "A happy home for the one who fears the LORD", "Servants bless the LORD at night in His house", "Riches cannot buy anyone's life", "1-26"],
   ],
   45: [
     ["For whom is this song written?", "The king", "A shepherd", "A soldier", "A child", "1"],
@@ -379,6 +423,7 @@ export default {
     ["What does the king love?", "Righteousness", "Gold", "War", "Sleep", "7"],
     ["With what oil is the king anointed?", "The oil of gladness", "Lamp oil", "Fish oil", "The oil of sorrow", "7"],
     ["What event does this psalm celebrate?", "A royal wedding", "A harvest", "A funeral", "The building of a wall", "9, 13-15"],
+    ["Which line best sums up Psalm 45?", "A song for the king's wedding", "God came down in a storm to rescue David", "A long poem of love for God's word", "Pray for the peace of Jerusalem", "1-17"],
   ],
   46: [
     "x-psa46", "z-ar39",
@@ -387,6 +432,7 @@ export default {
     ["What makes the city of God glad?", "A river", "A golden gate", "A great army", "A market", "4"],
     ["What does God make to stop, to the ends of the earth?", "Wars", "Rain", "Songs", "Rivers", "9"],
     ["What does God break?", "The bow and the spear", "The harp and the drum", "The plow and the cart", "The cup and the plate", "9"],
+    ["Which line best sums up Psalm 46?", "Be still: God is our refuge in every trouble", "Alone in a cave, with no one who cares for me", "The temple is ruined: how long, O God?", "How good it is when brothers live in unity", "1-11"],
   ],
   47: [
     ["What are all peoples told to do with their hands?", "Clap them", "Hide them", "Wash them", "Fold them", "1"],
@@ -395,6 +441,7 @@ export default {
     ["What are the people told to do again and again?", "Sing praises", "Run", "Build", "Weep", "6"],
     ["On what does God sit?", "His holy throne", "A white horse", "A mountain of gold", "A cloud of smoke", "8"],
     ["Over whom does God reign?", "The nations", "Only the sea", "Only one tribe", "Only the birds", "8"],
+    ["Which line best sums up Psalm 47?", "Clap your hands: God is king over all the earth", "Thirsty for God, as a deer longs for water", "I lift my eyes to the hills: my help is from the LORD", "Unless the LORD builds the house, the work is useless", "1-9"],
   ],
   48: [
     ["What is Mount Zion called?", "The city of the great King", "The home of lions", "The city of Pharaoh", "The end of the earth", "2"],
@@ -403,6 +450,7 @@ export default {
     ["What do the people think about in God's temple?", "His steadfast love", "Their money", "The weather", "Their enemies' names", "9"],
     ["What are the people told to count?", "The towers", "The sheep", "The stars", "The coins", "12"],
     ["For whom should they remember these things?", "The next generation", "The king of Babylon", "Their enemies", "The merchants", "13"],
+    ["Which line best sums up Psalm 48?", "The beauty of Zion, the city of our God", "Rescue me from lying lips: I want peace", "Restore us, the vine You brought from Egypt", "Idols cannot speak: trust in the LORD", "1-14"],
   ],
   49: [
     ["Who is asked to listen to this psalm?", "All peoples, rich and poor", "Only kings", "Only priests", "Only children", "1-2"],
@@ -411,6 +459,7 @@ export default {
     ["What are people without understanding compared to?", "The animals that perish", "The stars", "Strong towers", "Green trees", "20"],
     ["Who will redeem the writer's soul?", "God", "His riches", "His brother", "The king", "15"],
     ["What will a rich man take with him when he dies?", "Nothing", "His gold", "His house", "His crown", "17"],
+    ["Which line best sums up Psalm 49?", "Riches cannot buy anyone's life", "The temple is ruined: how long, O God?", "Pray for the peace of Jerusalem", "God came down in a storm to rescue David", "1-20"],
   ],
   50: [
     ["Who speaks and calls the earth in this psalm?", "God", "Moses", "The king", "The sea", "1"],
@@ -419,6 +468,7 @@ export default {
     ["What would God not do if He were hungry?", "Tell us", "Make bread", "Look for food", "Send a prophet", "12"],
     ["What offering does God want?", "Thanksgiving", "More gold", "A new temple", "Fine clothes", "14"],
     ["What does God say to do in the day of trouble?", "Call on Me", "Hide", "Run to the king", "Fight harder", "15"],
+    ["Which line best sums up Psalm 50?", "God wants thanks, not just sacrifices", "Nations have ruined Jerusalem: help us", "Thirsty for God, as a deer longs for water", "Praise God with trumpets, harps and cymbals", "1-23"],
   ],
   51: [
     "poe7", "x-psa51b",
@@ -428,6 +478,7 @@ export default {
     ["What does David ask God to restore to him?", "The joy of His salvation", "His palace", "His youth", "His gold", "12"],
     ["What will David teach others?", "God's ways", "How to fight", "New songs", "How to rule", "13"],
     ["What kind of heart will God not despise?", "A broken and humble one", "A proud one", "A brave one", "A quiet one", "17"],
+    ["Which line best sums up Psalm 51?", "Create in me a clean heart", "The LORD is my shepherd", "A prayer for a king who helps the poor", "Weeping by the rivers of Babylon", "1-19"],
   ],
   52: [
     ["Who had told Saul where David went?", "Doeg the Edomite", "Jonathan", "Samuel", "Joab", "1"],
@@ -436,6 +487,7 @@ export default {
     ["What did the man trust in instead of God?", "His great riches", "His brothers", "His ship", "His prayers", "7"],
     ["What does David say he is like in God's house?", "A green olive tree", "A tall cedar", "A golden lamp", "A strong lion", "8"],
     ["In what does David trust forever?", "God's steadfast love", "The king", "His sword", "His own wisdom", "8"],
+    ["Which line best sums up Psalm 52?", "The boastful liar will be uprooted, but I am an olive tree", "God trains my hands for battle, and the people are blessed", "The sea fled and the mountains skipped when Israel left Egypt", "God saves wanderers, prisoners, the sick and sailors", "1-9"],
   ],
   53: [
     ["Who says there is no God?", "The fool", "The king", "The shepherd", "The prophet", "1"],
@@ -444,6 +496,7 @@ export default {
     ["How many people do good, according to this psalm?", "Not even one", "Seven", "Twelve", "A thousand", "3"],
     ["What do the evildoers not do?", "Call on God", "Eat bread", "Speak", "Work", "4"],
     ["Who will rejoice when God restores His people?", "Jacob, or Israel", "Egypt", "Edom", "Babylon", "6"],
+    ["Which line best sums up Psalm 53?", "God looks down and finds no one who does good", "God cares for all creation, from springs to lions", "The voice of the LORD is powerful in the storm", "God kept His promise from Abraham to the exodus", "1-6"],
   ],
   54: [
     ["By what does David ask God to save him?", "God's name", "A strong horse", "A new sword", "A high wall", "1"],
@@ -452,6 +505,7 @@ export default {
     ["What does David call God?", "My helper", "My student", "My guest", "My neighbor", "4"],
     ["What will David gladly offer?", "A sacrifice and thanks", "His crown", "His enemies", "A letter", "6"],
     ["From what has God delivered David?", "All his trouble", "All his work", "His family", "His songs", "7"],
+    ["Which line best sums up Psalm 54?", "Save me by Your name, for strangers rise against me", "God counts the stars and sends snow like wool", "Unless the LORD builds the house, the work is useless", "The heavens tell God's glory, and His law is perfect", "1-7"],
   ],
   55: [
     ["What does David wish he had?", "Wings like a dove", "Feet like a deer", "A boat", "A swift horse", "6"],
@@ -460,6 +514,7 @@ export default {
     ["When does David pray?", "Evening, morning and noon", "Only at midnight", "Once a week", "Only at harvest", "17"],
     ["What was his friend's speech smoother than?", "Butter", "Stone", "Silk", "Ice", "21"],
     ["What should we do with our burden?", "Cast it on the LORD", "Hide it", "Carry it alone", "Give it to a friend", "22"],
+    ["Which line best sums up Psalm 55?", "Betrayed by a friend: oh, for wings like a dove!", "God waters the earth and crowns the year with good", "God cares for all creation, from springs to lions", "Be still: God is our refuge in every trouble", "1-23"],
   ],
   56: [
     ["Who took hold of David in Gath?", "The Philistines", "The Egyptians", "The Romans", "The Babylonians", "1"],
@@ -468,6 +523,7 @@ export default {
     ["In what does David ask God to keep his tears?", "A bottle", "A river", "A chest", "A cave", "8"],
     ["What does David know for sure?", "God is for him", "He will be rich", "His enemies are weak", "It will soon be over", "9"],
     ["From what has God delivered David's soul?", "Death", "Hunger", "Sleep", "Work", "13"],
+    ["Which line best sums up Psalm 56?", "When I am afraid, I will trust in You", "Restore us, the vine You brought from Egypt", "Riches cannot buy anyone's life", "A prayer for a king who helps the poor", "1-13"],
   ],
   57: [
     ["Where was David when he fled from Saul?", "In a cave", "On a ship", "In a palace", "In a vineyard", "1"],
@@ -476,6 +532,7 @@ export default {
     ["What happened to those who dug a pit for David?", "They fell into it", "They found water", "They went home", "They were thanked", "6"],
     ["What does David say about his heart?", "It is steadfast", "It is broken", "It is asleep", "It is angry", "7"],
     ["What does David want to awaken?", "The dawn", "The army", "The city", "The lions", "8"],
+    ["Which line best sums up Psalm 57?", "Hiding under God's wings until the storm passes", "God knows me fully and made me with wonder", "God kept His promise from Abraham to the exodus", "The boastful liar will be uprooted, but I am an olive tree", "1-11"],
   ],
   58: [
     ["About whom is David speaking at the start?", "Rulers who judge unfairly", "Shepherds", "Sailors", "Children at play", "1-2"],
@@ -484,6 +541,7 @@ export default {
     ["What does David want the wicked to vanish like?", "Water that runs away", "Stars at night", "Stones in a wall", "Trees in spring", "7"],
     ["Which slow creature does David mention?", "A snail", "A turtle", "A worm", "A sheep", "8"],
     ["What will people say in the end?", "There is a God who judges on earth", "There is no one who cares", "The wicked have won", "The land is empty", "11"],
+    ["Which line best sums up Psalm 58?", "God will judge rulers who are unjust", "Nations have ruined Jerusalem: help us", "Rescue me from lying lips: I want peace", "Alone in a cave, with no one who cares for me", "1-11"],
   ],
   59: [
     ["Who sent men to watch David's house?", "Saul", "Goliath", "Solomon", "Pharaoh", "1"],
@@ -492,6 +550,7 @@ export default {
     ["What does David call God?", "My stronghold, or fortress", "My river", "My lamp", "My servant", "9"],
     ["When will David sing about God's love?", "In the morning", "At noon", "In winter", "At harvest", "16"],
     ["What has David done to make these men attack him?", "Nothing wrong", "Stolen their sheep", "Burned their house", "Lied to them", "3-4"],
+    ["Which line best sums up Psalm 59?", "Enemies prowl like dogs, but God is my fortress", "The voice of the LORD is powerful in the storm", "Praise God with trumpets, harps and cymbals", "God waters the earth and crowns the year with good", "1-17"],
   ],
   60: [
     ["What does David say God has done to the people?", "Rejected them and been angry", "Made them rich", "Given them rest", "Forgotten their names", "1"],
@@ -500,6 +559,7 @@ export default {
     ["Which tribe does God call His scepter?", "Judah", "Ephraim", "Manasseh", "Benjamin", "7"],
     ["What does David call human help?", "Useless", "Strong", "Wise", "Enough", "11"],
     ["With whom will the people win?", "God", "Moab", "Edom", "Philistia", "12"],
+    ["Which line best sums up Psalm 60?", "God seemed to reject us: give us help against the enemy", "Sun, moon, sea creatures and kings all praise the LORD", "Why does God care for people, so small under the stars?", "God saves wanderers, prisoners, the sick and sailors", "1-12"],
   ],
   61: [
     ["From where does David call to God?", "The end of the earth", "The temple steps", "A ship", "The city gate", "2"],
@@ -508,6 +568,7 @@ export default {
     ["Where does David want to live forever?", "In God's tent", "In a cave", "By the sea", "In Egypt", "4"],
     ["For whom does David ask a long life?", "The king", "The priest", "The soldier", "The shepherd", "6"],
     ["What will David do every day?", "Keep his vows", "Fight battles", "Count his gold", "Climb a hill", "8"],
+    ["Which line best sums up Psalm 61?", "Lead me to the rock that is higher than I", "Thirsty for God, as a deer longs for water", "God knows me fully and made me with wonder", "Restore us, the vine You brought from Egypt", "1-8"],
   ],
   62: [
     ["For whom does David's soul wait in silence?", "God alone", "The king", "His friends", "The morning", "1"],
@@ -516,6 +577,7 @@ export default {
     ["What should people pour out before God?", "Their hearts", "Their wine", "Their gold", "Their water jars", "8"],
     ["What should you not do if your riches grow?", "Set your heart on them", "Share them", "Count them", "Thank God", "10"],
     ["What two things belong to God?", "Power and steadfast love", "Gold and silver", "Night and day", "Horses and ships", "11-12"],
+    ["Which line best sums up Psalm 62?", "My soul waits in silence for God alone", "How good it is when brothers live in unity", "Envy of the wicked fades in God's presence", "A prayer for a king who helps the poor", "1-12"],
   ],
   63: [
     ["Where was David when he wrote this psalm?", "The wilderness of Judah", "The palace", "Egypt", "The Sea of Galilee", "1"],
@@ -524,6 +586,7 @@ export default {
     ["When does David remember God?", "On his bed at night", "Only at feasts", "Only in the temple", "Once a year", "6"],
     ["Where does David sing for joy?", "In the shadow of God's wings", "On the city wall", "In a boat", "At the market", "7"],
     ["What holds David up?", "God's right hand", "A strong staff", "His soldiers", "A high rock", "8"],
+    ["Which line best sums up Psalm 63?", "My soul thirsts for God in a dry land", "Nations are listed as born in Zion", "Teach us to number our days", "God counts the stars and sends snow like wool", "1-11"],
   ],
   64: [
     ["What does David ask God to protect him from?", "Fear of the enemy", "The cold", "Hunger", "The sea", "1"],
@@ -532,6 +595,7 @@ export default {
     ["What do the wicked ask one another?", "Who will see?", "Who will pray?", "Who will pay?", "Who will sing?", "5"],
     ["What will God do to them?", "Shoot them with His arrow", "Give them a prize", "Leave them alone", "Hide them", "7"],
     ["What will the righteous do?", "Rejoice in the LORD", "Run away", "Fall asleep", "Give up", "10"],
+    ["Which line best sums up Psalm 64?", "Secret plotters are brought down by God's arrow", "I lift my eyes to the hills: my help is from the LORD", "Servants bless the LORD at night in His house", "Alone in a cave, with no one who cares for me", "1-10"],
   ],
   65: [
     ["What does God hear?", "Prayer", "Only songs", "Only trumpets", "Nothing", "2"],
@@ -540,6 +604,7 @@ export default {
     ["What does God send to the earth to make it rich?", "Water", "Snow", "Gold", "Fire", "9-10"],
     ["With what does God crown the year?", "His goodness", "Gold", "Flowers", "Snow", "11"],
     ["What do the valleys covered with grain do?", "Shout and sing for joy", "Sleep", "Turn to sand", "Shake", "13"],
+    ["Which line best sums up Psalm 65?", "God waters the earth and crowns the year with good", "Betrayed by a friend: oh, for wings like a dove!", "The boastful liar will be uprooted, but I am an olive tree", "A happy home for the one who fears the LORD", "1-13"],
   ],
   66: [
     ["Who is told to shout for joy to God?", "All the earth", "Only the priests", "Only Israel's king", "Only the children", "1"],
@@ -548,6 +613,7 @@ export default {
     ["Through what two things did the people go?", "Fire and water", "Wind and snow", "Sand and stone", "Light and dark", "12"],
     ["What does the writer want to tell those who fear God?", "What God has done for him", "How to build a house", "Where to find gold", "What his enemies said", "16"],
     ["What has God not turned away?", "The writer's prayer", "The sea", "The sheep", "The king", "20"],
+    ["Which line best sums up Psalm 66?", "Come and see what God has done: He tested us like silver", "God chose David's family and a home in Zion", "Tell the next generation how God led stubborn Israel", "God trains my hands for battle, and the people are blessed", "1-20"],
   ],
   67: [
     ["What does the writer ask God to make shine on us?", "His face", "The moon", "A lamp", "The stars", "1"],
@@ -556,6 +622,7 @@ export default {
     ["How does God judge the peoples?", "Fairly", "Quickly", "Secretly", "Harshly", "4"],
     ["What has the earth given?", "Its harvest", "Its gold", "Its rivers", "Its stones", "6"],
     ["Who will fear God?", "All the ends of the earth", "Only the angels", "Only Egypt", "No one", "7"],
+    ["Which line best sums up Psalm 67?", "May God bless us so all nations know Him", "Rescue me from lying lips: I want peace", "Idols cannot speak: trust in the LORD", "How good it is when brothers live in unity", "1-7"],
   ],
   68: [
     ["What are God's enemies compared to as they are driven away?", "Smoke", "Sheep", "Stars", "Stones", "2"],
@@ -564,6 +631,7 @@ export default {
     ["What did God send on His tired land?", "Plenty of rain", "Snow", "Soldiers", "Ships", "9"],
     ["What does the Lord do for us every day?", "Bears us up, or carries our burden", "Writes our names", "Sends us away", "Counts our gold", "19"],
     ["What does God give His people at the end of the psalm?", "Strength and power", "Silver and gold", "A long sleep", "New clothes", "35"],
+    ["Which line best sums up Psalm 68?", "God marches from Sinai to His holy place in victory", "God cares for all creation, from springs to lions", "God seemed to reject us: give us help against the enemy", "Unless the LORD builds the house, the work is useless", "1-35"],
   ],
   69: [
     ["What does David say has come up to his neck, or soul?", "The waters", "The sand", "The fire", "The snow", "1"],
@@ -572,6 +640,7 @@ export default {
     ["What did his enemies give him to drink when he was thirsty?", "Vinegar, or sour wine", "Cold water", "Milk", "Honey", "21"],
     ["What did David look for and not find?", "Comforters", "Gold", "A sword", "A road", "20"],
     ["What pleases the LORD more than an ox?", "Praise and thanksgiving", "A new altar", "A lamb", "Silver", "30-31"],
+    ["Which line best sums up Psalm 69?", "The water is up to my neck: rescue me", "Be still: God is our refuge in every trouble", "Envy of the wicked fades in God's presence", "A happy home for the one who fears the LORD", "1-36"],
   ],
   70: [
     ["What does David ask God to do?", "Hurry to help him", "Wait a while", "Give him riches", "Send him away", "1"],
@@ -580,6 +649,7 @@ export default {
     ["What will those who love God's salvation always say?", "God is great", "We are strong", "The king is wise", "All is lost", "4"],
     ["How does David describe himself?", "Poor and needy", "Strong and brave", "Old and wise", "Rich and happy", "5"],
     ["What does David call God at the end?", "My help and my deliverer", "My sun and my shade", "My king and my brother", "My lamp and my road", "5"],
+    ["Which line best sums up Psalm 70?", "Hurry, LORD, to help me!", "The LORD is my shepherd", "A song for the king's wedding", "Teach us to number our days", "1-5"],
   ],
   71: [
     ["Since when has the writer trusted God?", "Since his youth", "Since last year", "Since he became king", "Since the battle", "5"],
@@ -588,6 +658,7 @@ export default {
     ["What color does he mention about his hair?", "Gray", "Black", "Red", "Brown", "18"],
     ["Whom does he want to tell about God's power?", "The next generation", "His enemies", "The king of Egypt", "No one", "18"],
     ["Which instruments will he use to praise God?", "The harp and lyre", "The drum and bell", "The trumpet and flute", "The cymbals and horn", "22"],
+    ["Which line best sums up Psalm 71?", "Do not leave me when I am old", "Riches cannot buy anyone's life", "A song for the king's wedding", "Pray for the peace of Jerusalem", "1-24"],
   ],
   72: [
     ["For whom does the writer pray?", "The king", "A shepherd", "A sailor", "A priest", "1"],
@@ -596,6 +667,7 @@ export default {
     ["How far will the king rule?", "From sea to sea", "To the city wall", "Only in Jerusalem", "To the Jordan only", "8"],
     ["From where will gold come to the king?", "Sheba", "Rome", "Nineveh", "Damascus", "15"],
     ["With what should the whole earth be filled?", "God's glory", "Gold", "Soldiers", "Rain", "19"],
+    ["Which line best sums up Psalm 72?", "A prayer for a king who helps the poor", "Idols cannot speak: trust in the LORD", "Praise God with trumpets, harps and cymbals", "Be still: God is our refuge in every trouble", "1-20"],
   ],
   73: [
     "ar21",
@@ -606,6 +678,7 @@ export default {
     ["What does he want on earth besides God?", "Nothing", "Gold", "Long life", "A kingdom", "25"],
     ["When his body and heart fail, what is God to him?", "The strength of his heart", "A distant king", "A stranger", "A hard judge", "26"],
     ["What does he say is good for him?", "Being near God", "Being famous", "Being alone", "Being rich", "28"],
+    ["Which line best sums up Psalm 73?", "Envy of the wicked fades in God's presence", "God chose David's family and a home in Zion", "Restore us, the vine You brought from Egypt", "God came down in a storm to rescue David", "1-28"],
   ],
   74: [
     ["What does the writer call God's people?", "The sheep of His pasture", "The stars of heaven", "The kings of the earth", "The birds of the air", "1"],
@@ -614,6 +687,7 @@ export default {
     ["What did God divide by His strength?", "The sea", "The mountain", "The bread", "The stars", "13"],
     ["Which two seasons does the writer say God made?", "Summer and winter", "Spring and autumn", "Rain and drought", "Planting and harvest", "17"],
     ["What does the writer ask God to remember?", "His covenant", "The enemy's names", "The cost of the temple", "The king's birthday", "20"],
+    ["Which line best sums up Psalm 74?", "The temple is ruined: how long, O God?", "Idols cannot speak: trust in the LORD", "God counts the stars and sends snow like wool", "God kept His promise from Abraham to the exodus", "1-23"],
   ],
   75: [
     ["What does the psalm begin with?", "Thanks to God", "A battle", "A question", "A warning to Moses", "1"],
@@ -622,6 +696,7 @@ export default {
     ["What are the proud told not to do?", "Boast", "Sing", "Rest", "Eat", "4"],
     ["Who puts one person down and lifts up another?", "God", "The king", "The army", "The rich", "7"],
     ["What is in the LORD's hand in verse 8?", "A cup of foaming wine", "A sword", "A scroll", "A lamp", "8"],
+    ["Which line best sums up Psalm 75?", "God brings one person down and lifts up another", "The voice of the LORD is powerful in the storm", "Alone in a cave, with no one who cares for me", "Why does God care for people, so small under the stars?", "1-10"],
   ],
   76: [
     ["Where is God known?", "In Judah", "In Rome", "In Babylon", "In Tarshish", "1"],
@@ -630,6 +705,7 @@ export default {
     ["What happened to the horse and chariot at God's rebuke?", "They fell into a deep sleep", "They flew away", "They turned to gold", "They ran faster", "6"],
     ["Whom did God rise up to save?", "The humble of the earth", "The proud", "The princes", "The rich", "9"],
     ["What should people do with the vows they make to God?", "Keep them", "Hide them", "Forget them", "Sell them", "11"],
+    ["Which line best sums up Psalm 76?", "God, known in Judah, breaks the weapons of war", "God seemed to reject us: give us help against the enemy", "The nations rage, but God sets up His king", "Servants bless the LORD at night in His house", "1-12"],
   ],
   77: [
     ["When did the writer seek the Lord?", "In the day of trouble", "At a feast", "At harvest", "On a journey", "2"],
@@ -638,6 +714,7 @@ export default {
     ["What does the writer decide to remember?", "God's wonderful deeds", "His own mistakes", "His enemies' names", "The king's laws", "11"],
     ["What was afraid when it saw God?", "The waters", "The lions", "The trees", "The stars", "16"],
     ["By whom did God lead His people like a flock?", "Moses and Aaron", "David and Solomon", "Peter and Paul", "Jacob and Joseph", "20"],
+    ["Which line best sums up Psalm 77?", "In trouble at night, I remember God's wonders of old", "God saves wanderers, prisoners, the sick and sailors", "Sun, moon, sea creatures and kings all praise the LORD", "Betrayed by a friend: oh, for wings like a dove!", "1-20"],
   ],
   78: [
     ["To whom should God's works be told?", "The next generation", "Only the priests", "Only kings", "No one", "4"],
@@ -647,6 +724,7 @@ export default {
     ["What question did the people ask in doubt?", "Can God prepare a table in the wilderness?", "Can God make a star?", "Can God stop the sun?", "Can God build a ship?", "19"],
     ["What did God rain down for them to eat?", "Manna", "Figs", "Fish", "Honey", "24"],
     ["From where did God take David to be king?", "The sheepfolds", "The army", "The temple", "Egypt", "70-71"],
+    ["Which line best sums up Psalm 78?", "Tell the next generation how God led stubborn Israel", "I lift my eyes to the hills: my help is from the LORD", "God saves wanderers, prisoners, the sick and sailors", "The voice of the LORD is powerful in the storm", "1-72"],
   ],
   79: [
     ["What had the nations done to God's temple?", "Defiled it", "Repaired it", "Sung in it", "Moved it", "1"],
@@ -655,6 +733,7 @@ export default {
     ["Why does the writer ask God to help?", "For the glory of His name", "Because Israel is strong", "Because the king asked", "To win a prize", "9"],
     ["Whose groans does he ask God to hear?", "The prisoners'", "The soldiers'", "The merchants'", "The kings'", "11"],
     ["What will God's people do forever?", "Give Him thanks", "Fight", "Travel", "Build walls", "13"],
+    ["Which line best sums up Psalm 79?", "Nations have ruined Jerusalem: help us", "God came down in a storm to rescue David", "Riches cannot buy anyone's life", "A long poem of love for God's word", "1-13"],
   ],
   80: [
     ["What does the writer call God?", "Shepherd of Israel", "King of Egypt", "Judge of the sea", "Builder of ships", "1"],
@@ -663,6 +742,7 @@ export default {
     ["What did God bring out of Egypt and plant?", "A vine", "An olive tree", "A fig tree", "A cedar", "8"],
     ["What happened to the vine's walls?", "They were broken down", "They were painted", "They grew taller", "They were hidden", "12"],
     ["Which animal ravaged the vine?", "A boar", "A lion", "A bear", "A fox", "13"],
+    ["Which line best sums up Psalm 80?", "Restore us, the vine You brought from Egypt", "God waters the earth and crowns the year with good", "God knows me fully and made me with wonder", "Servants bless the LORD at night in His house", "1-19"],
   ],
   81: [
     ["How should God's people sing?", "Loudly, with joy", "In a whisper", "Only alone", "Without music", "1"],
@@ -671,6 +751,7 @@ export default {
     ["What does God say to do with your mouth?", "Open it wide, and I will fill it", "Keep it closed", "Cover it", "Shout at Egypt", "10"],
     ["What did Israel not do?", "Listen to God", "Eat", "Leave Egypt", "Sing", "11"],
     ["With what would God feed His people?", "Fine wheat and honey from the rock", "Fish and salt", "Milk and figs", "Dry bread", "16"],
+    ["Which line best sums up Psalm 81?", "If only My people would listen to Me", "Nations are listed as born in Zion", "A long poem of love for God's word", "Lift up the gates for the King of glory", "1-16"],
   ],
   82: [
     ["Who is standing and judging at the start?", "God", "Moses", "The king", "An angel", "1"],
@@ -679,6 +760,7 @@ export default {
     ["How do these judges walk about?", "In darkness", "In bright light", "With joy", "On high walls", "5"],
     ["What will happen to them, though they have high titles?", "They will die like any person", "They will live forever on earth", "They will be made kings", "They will become rich", "7"],
     ["What does the writer ask God to do?", "Rise up and judge the earth", "Rest", "Leave the nations alone", "Send rain", "8"],
+    ["Which line best sums up Psalm 82?", "God stands as judge and says to defend the weak", "The sea fled and the mountains skipped when Israel left Egypt", "Why does God care for people, so small under the stars?", "The nations rage, but God sets up His king", "1-8"],
   ],
   83: [
     ["What does the writer ask God not to be?", "Silent", "Near", "Kind", "Great", "1"],
@@ -687,6 +769,7 @@ export default {
     ["Which enemy from the time of the judges is named?", "Sisera", "Goliath", "Haman", "Herod", "9"],
     ["What does he ask God to make the enemies like?", "Chaff before the wind", "Tall trees", "Strong rocks", "Bright stars", "13"],
     ["What does he want them to know at last?", "The LORD alone is Most High", "Israel is rich", "The king is angry", "War is good", "18"],
+    ["Which line best sums up Psalm 83?", "Many nations plot together to wipe out Israel", "The boastful liar will be uprooted, but I am an olive tree", "The heavens tell God's glory, and His law is perfect", "God kept His promise from Abraham to the exodus", "1-18"],
   ],
   84: [
     ["What does the writer call God's dwelling place?", "Lovely", "Small", "Hidden", "Dark", "1"],
@@ -695,6 +778,7 @@ export default {
     ["A day in God's courts is better than how many elsewhere?", "A thousand", "Ten", "Seven", "Forty", "10"],
     ["What would the writer rather be?", "A doorkeeper in God's house", "A king in a palace", "A captain of a ship", "A rich merchant", "10"],
     ["What is the LORD God called?", "A sun and shield", "A moon and star", "A road and river", "A tent and pole", "11"],
+    ["Which line best sums up Psalm 84?", "Better one day in God's courts than a thousand elsewhere", "The sea fled and the mountains skipped when Israel left Egypt", "God seemed to reject us: give us help against the enemy", "Why does God care for people, so small under the stars?", "1-12"],
   ],
   85: [
     ["What has God forgiven?", "The sin of His people", "A debt of gold", "The sea", "The harvest", "2"],
@@ -703,6 +787,7 @@ export default {
     ["What have righteousness and peace done?", "Kissed", "Argued", "Parted", "Raced", "10"],
     ["What springs up from the ground?", "Truth, or faithfulness", "Gold", "Thorns", "Fire", "11"],
     ["What will the land give?", "Its harvest", "Its stones", "Its dust", "Its gold", "12"],
+    ["Which line best sums up Psalm 85?", "Bring us back to life: love and truth meet", "Praise God with trumpets, harps and cymbals", "God chose David's family and a home in Zion", "God knows me fully and made me with wonder", "1-13"],
   ],
   86: [
     ["How does David describe himself?", "Poor and needy", "Rich and strong", "Young and brave", "Old and tired", "1"],
@@ -711,6 +796,7 @@ export default {
     ["What does David ask God to teach him?", "His way", "His language", "The names of the stars", "The art of war", "11"],
     ["Who will come and worship before the Lord?", "All nations", "Only one tribe", "Only the priests", "No one", "9"],
     ["What is God slow to do?", "Become angry", "Forgive", "Listen", "Love", "15"],
+    ["Which line best sums up Psalm 86?", "Give me an undivided heart to honor Your name", "Tell the next generation how God led stubborn Israel", "God cares for all creation, from springs to lions", "God trains my hands for battle, and the people are blessed", "1-17"],
   ],
   87: [
     ["Where is the city God founded?", "On the holy mountains", "In the sea", "In the desert of Egypt", "On an island", "1"],
@@ -719,6 +805,7 @@ export default {
     ["Which place is on the list of those who know God?", "Babylon", "Rome", "Athens", "Spain", "4"],
     ["What will be said about people in Zion?", "This one was born there", "This one left there", "This one is lost", "This one is a stranger", "5"],
     ["What do the singers and dancers say is in the city?", "All my springs, or fountains", "All my gold", "All my horses", "All my enemies", "7"],
+    ["Which line best sums up Psalm 87?", "Nations are listed as born in Zion", "A long poem of love for God's word", "Teach us to number our days", "Riches cannot buy anyone's life", "1-7"],
   ],
   88: [
     ["When does the writer cry out to God?", "Day and night", "Once a year", "Only at feasts", "Only in the temple", "1"],
@@ -727,6 +814,7 @@ export default {
     ["Who has been taken far from him?", "His friends", "His sheep", "His soldiers", "His servants", "8"],
     ["When does his prayer come before God?", "In the morning", "At noon", "At harvest", "Never", "13"],
     ["What does this sad psalm show us?", "We can tell God about our darkest feelings", "God listens only to happy songs", "We should hide our sadness", "Prayer is only for kings", "1-3, 13"],
+    ["Which line best sums up Psalm 88?", "A very sad prayer that ends in darkness", "How good it is when brothers live in unity", "A happy home for the one who fears the LORD", "Lift up the gates for the King of glory", "1-18"],
   ],
   89: [
     ["What will the writer sing about forever?", "The LORD's steadfast love", "The king's gold", "His own strength", "The sea", "1"],
@@ -736,6 +824,7 @@ export default {
     ["With what was David anointed?", "Holy oil", "Water", "Wine", "Honey", "20"],
     ["What will God never break?", "His covenant", "A sword", "A clay jar", "The sea", "34"],
     ["What are the last words of the psalm?", "Amen and Amen", "How long?", "Praise the king", "Be still", "52"],
+    ["Which line best sums up Psalm 89?", "God's covenant with David, which now seems broken", "Alone in a cave, with no one who cares for me", "God saves wanderers, prisoners, the sick and sailors", "God kept His promise from Abraham to the exodus", "1-52"],
   ],
   90: [
     "y-psa90", "y-psa90b",
@@ -745,6 +834,7 @@ export default {
     ["How many years does Moses say a life may last?", "Seventy, or eighty", "Forty", "One hundred and twenty", "Thirty", "10"],
     ["When does Moses ask God to satisfy them with His love?", "In the morning", "At midnight", "In winter", "At harvest", "14"],
     ["What does Moses ask God to establish?", "The work of our hands", "The walls of Egypt", "A new king", "The stars", "17"],
+    ["Which line best sums up Psalm 90?", "Teach us to number our days", "Weeping by the rivers of Babylon", "The LORD is my shepherd", "A song for the king's wedding", "1-17"],
   ],
   91: [
     "x-psa91",
@@ -754,6 +844,7 @@ export default {
     ["Whom will God command to guard you?", "His angels", "The king's men", "The lions", "Your neighbors", "11"],
     ["What might your foot strike if the angels did not lift you up?", "A stone", "A thorn", "A snake", "A root", "12"],
     ["What does God promise to do when His people call?", "Answer them", "Hide", "Wait a year", "Send a letter", "15"],
+    ["Which line best sums up Psalm 91?", "Whoever lives in the shelter of the Most High is safe", "God waters the earth and crowns the year with good", "Unless the LORD builds the house, the work is useless", "The heavens tell God's glory, and His law is perfect", "1-16"],
   ],
   92: [
     ["For which day is this song?", "The Sabbath", "The first day of the year", "The day of battle", "The king's birthday", "1"],
@@ -762,6 +853,7 @@ export default {
     ["What do the wicked spring up like?", "Grass", "Palm trees", "Cedars", "Rocks", "7"],
     ["What will the righteous flourish like?", "A palm tree", "A weed", "A cloud", "A wave", "12"],
     ["What will the righteous still do in old age?", "Bear fruit", "Run races", "Fight wars", "Build cities", "14"],
+    ["Which line best sums up Psalm 92?", "A Sabbath song: the righteous grow like palm trees", "Thirsty for God, as a deer longs for water", "Restore us, the vine You brought from Egypt", "Tell the next generation how God led stubborn Israel", "1-15"],
   ],
   93: [
     ["Who reigns?", "The LORD", "The sea", "Pharaoh", "The strongest army", "1"],
@@ -770,6 +862,7 @@ export default {
     ["How long has God's throne been established?", "From of old", "Since David", "Since last year", "Since the flood", "2"],
     ["What have lifted up their voice?", "The floods", "The lions", "The mountains", "The kings", "3"],
     ["Who is mightier than the waves of the sea?", "The LORD", "The sailors", "The wind", "The whale", "4"],
+    ["Which line best sums up Psalm 93?", "The LORD reigns, mightier than the waves", "Rescue me from lying lips: I want peace", "Nations have ruined Jerusalem: help us", "Be still: God is our refuge in every trouble", "1-5"],
   ],
   94: [
     ["What is the LORD called in verse 2?", "Judge of the earth", "King of Egypt", "Shepherd of the stars", "Keeper of ships", "2"],
@@ -778,6 +871,7 @@ export default {
     ["What does the writer say about the One who made the ear?", "He surely hears", "He is asleep", "He is far away", "He has forgotten", "9"],
     ["What held the writer up when his foot slipped?", "The LORD's steadfast love", "A strong rope", "His brother", "A staff", "18"],
     ["What brings joy to his soul when he has many worries?", "God's comfort", "New clothes", "A feast", "Riches", "19"],
+    ["Which line best sums up Psalm 94?", "God, the judge, will pay back the proud", "God came down in a storm to rescue David", "Weeping by the rivers of Babylon", "God knows me fully and made me with wonder", "1-23"],
   ],
   95: [
     "y-psa95",
@@ -787,6 +881,7 @@ export default {
     ["What are we called in this psalm?", "The sheep of His hand", "The stars of heaven", "The kings of the earth", "The birds of the air", "7"],
     ["What are we told not to harden?", "Our hearts", "Our hands", "Our bread", "Our clay", "8"],
     ["How long was God displeased with the people in the wilderness?", "Forty years", "Seven days", "One year", "Three months", "10"],
+    ["Which line best sums up Psalm 95?", "Worship our Maker, and do not harden your hearts", "The nations rage, but God sets up His king", "Alone in a cave, with no one who cares for me", "I lift my eyes to the hills: my help is from the LORD", "1-11"],
   ],
   96: [
     ["What kind of song should we sing?", "A new song", "An old song only", "A sad song", "A silent song", "1"],
@@ -795,6 +890,7 @@ export default {
     ["What did the LORD make?", "The heavens", "The idols", "The swords", "The palace of Pharaoh", "5"],
     ["What will the trees of the forest do?", "Sing for joy", "Fall down", "Burn", "Hide", "12"],
     ["How will the LORD judge the world?", "In righteousness", "In haste", "By chance", "In secret", "13"],
+    ["Which line best sums up Psalm 96?", "Sing a new song: the LORD comes to judge the earth", "The temple is ruined: how long, O God?", "I lift my eyes to the hills: my help is from the LORD", "God trains my hands for battle, and the people are blessed", "1-13"],
   ],
   97: [
     ["What should the earth do because the LORD reigns?", "Rejoice", "Weep", "Sleep", "Hide", "1"],
@@ -803,6 +899,7 @@ export default {
     ["What do the heavens declare?", "God's righteousness", "The time of day", "The king's name", "The coming of rain", "6"],
     ["What should those who love the LORD hate?", "Evil", "Work", "Music", "Strangers", "10"],
     ["What is given to the righteous?", "Light", "Darkness", "Silver", "A sword", "11"],
+    ["Which line best sums up Psalm 97?", "The LORD reigns: clouds and fire surround Him", "The boastful liar will be uprooted, but I am an olive tree", "Thirsty for God, as a deer longs for water", "A prayer for a king who helps the poor", "1-12"],
   ],
   98: [
     "z-ar43",
@@ -812,6 +909,7 @@ export default {
     ["What will the rivers do?", "Clap their hands", "Stop flowing", "Turn to ice", "Run backward", "8"],
     ["What will the hills do?", "Sing for joy together", "Fall into the sea", "Turn to sand", "Sleep", "8"],
     ["What is the LORD coming to do?", "Judge the earth", "Count the stars", "Build a palace", "Plant a garden", "9"],
+    ["Which line best sums up Psalm 98?", "Make a joyful noise: rivers clap and hills sing", "The temple is ruined: how long, O God?", "Envy of the wicked fades in God's presence", "God seemed to reject us: give us help against the enemy", "1-9"],
   ],
   99: [
     ["What does this psalm say about the LORD again and again?", "He is holy", "He is hidden", "He is tired", "He is new", "3, 5, 9"],
@@ -820,6 +918,7 @@ export default {
     ["Which three men are named?", "Moses, Aaron and Samuel", "Peter, James and John", "Saul, David and Solomon", "Abraham, Isaac and Jacob", "6"],
     ["From what did God speak to them?", "A pillar of cloud", "A burning lamp", "A golden bowl", "A ship", "7"],
     ["What did God do for them, though He punished their wrongs?", "Forgave them", "Forgot them", "Sent them to Egypt", "Made them kings", "8"],
+    ["Which line best sums up Psalm 99?", "The LORD our God is holy", "The LORD is my shepherd", "Nations have ruined Jerusalem: help us", "Pray for the peace of Jerusalem", "1-9"],
   ],
   100: [
     "x-psa100",
@@ -828,6 +927,7 @@ export default {
     ["What are God's people called?", "The sheep of His pasture", "The stars of the sky", "The kings of the land", "The fish of the sea", "3"],
     ["How long does the LORD's steadfast love last?", "Forever", "A hundred years", "Until we fail", "A lifetime", "5"],
     ["Who is told to shout for joy to the LORD?", "All the earth", "Only the priests", "Only the children", "Only one city", "1"],
+    ["Which line best sums up Psalm 100?", "Come into His gates with thanksgiving", "Rescue me from lying lips: I want peace", "Nations are listed as born in Zion", "The temple is ruined: how long, O God?", "1-5"],
   ],
   101: [
     ["What will David sing about?", "Steadfast love and justice", "Gold and silver", "Ships and sails", "His enemies", "1"],
@@ -836,6 +936,7 @@ export default {
     ["What will David not put up with?", "A proud heart", "A quiet voice", "A poor guest", "A young child", "5"],
     ["Whom does David want to live with him?", "The faithful of the land", "The richest merchants", "The fastest runners", "The proud", "6"],
     ["Who may not stay in David's house?", "People who lie and deceive", "Poor people", "Singers", "Old people", "7"],
+    ["Which line best sums up Psalm 101?", "A leader promises to live with a blameless heart", "God waters the earth and crowns the year with good", "God counts the stars and sends snow like wool", "Nations have ruined Jerusalem: help us", "1-8"],
   ],
   102: [
     ["Whose prayer is this?", "Someone who is suffering", "A happy king", "A soldier who won", "A rich farmer", "1"],
@@ -845,6 +946,7 @@ export default {
     ["Whose prayer does God listen to?", "The destitute's", "Only the king's", "Only the priest's", "No one's", "17"],
     ["What will the earth and heavens wear out like?", "A garment", "A sword", "A road", "A wheel", "26"],
     ["What about God never changes or ends?", "His years", "His tent", "His road", "His letters", "27"],
+    ["Which line best sums up Psalm 102?", "I am like a lonely bird on a roof, but You never change", "The sea fled and the mountains skipped when Israel left Egypt", "Be still: God is our refuge in every trouble", "Envy of the wicked fades in God's presence", "1-28"],
   ],
   103: [
     "x-psa103",
@@ -855,6 +957,7 @@ export default {
     ["What does the LORD show, like a father to his children?", "Compassion", "Anger", "Surprise", "Silence", "13"],
     ["What does God remember about us?", "We are dust", "We are kings", "We are strong", "We are old", "14"],
     ["What are a person's days like?", "Grass", "Mountains", "Iron", "Stars", "15"],
+    ["Which line best sums up Psalm 103?", "Bless the LORD, who forgives and heals", "Lift up the gates for the King of glory", "Idols cannot speak: trust in the LORD", "Rescue me from lying lips: I want peace", "1-22"],
   ],
   104: [
     ["With what does God cover Himself like a garment?", "Light", "Leaves", "Snow", "Wool", "2"],
@@ -865,6 +968,7 @@ export default {
     ["How did God make all His works?", "In wisdom", "In haste", "By accident", "In anger", "24"],
     ["What did God make to play in the sea?", "Leviathan", "The dove", "The deer", "The ox", "26"],
     ["How long will the writer sing to the LORD?", "As long as he lives", "Until sunset", "For seven days", "Until harvest", "33"],
+    ["Which line best sums up Psalm 104?", "God cares for all creation, from springs to lions", "God chose David's family and a home in Zion", "Restore us, the vine You brought from Egypt", "The boastful liar will be uprooted, but I am an olive tree", "1-35"],
   ],
   105: [
     ["What are we told to seek always?", "The LORD's face", "Gold", "Fame", "Sleep", "4"],
@@ -874,6 +978,7 @@ export default {
     ["Into what were Egypt's waters turned?", "Blood", "Wine", "Ice", "Oil", "29"],
     ["Which creatures filled the kings' rooms?", "Frogs", "Mice", "Snakes", "Birds", "30"],
     ["What did God open so that water flowed?", "The rock", "The sky", "A well", "A gate", "41"],
+    ["Which line best sums up Psalm 105?", "God kept His promise from Abraham to the exodus", "The voice of the LORD is powerful in the storm", "God counts the stars and sends snow like wool", "I lift my eyes to the hills: my help is from the LORD", "1-45"],
   ],
   106: [
     ["What does the psalm say the LORD is?", "Good", "Far away", "Silent", "New", "1"],
@@ -883,6 +988,7 @@ export default {
     ["What did they make at Horeb and worship?", "A calf", "A ship", "A tower", "A lion", "19"],
     ["Who stood before God to turn away His anger?", "Moses", "Abraham", "Samuel", "Elijah", "23"],
     ["What did God remember when He heard their cry?", "His covenant", "Their sins", "Their gold", "Their songs", "44-45"],
+    ["Which line best sums up Psalm 106?", "Israel rebelled again and again, yet God was merciful", "Betrayed by a friend: oh, for wings like a dove!", "A happy home for the one who fears the LORD", "Sun, moon, sea creatures and kings all praise the LORD", "1-48"],
   ],
   107: [
     ["Who should say that God's love lasts forever?", "The redeemed of the LORD", "Only the king", "The enemies", "The sailors only", "1-2"],
@@ -892,6 +998,7 @@ export default {
     ["What did God break for the prisoners?", "Bronze gates and iron bars", "A clay jar", "A wooden table", "A stone tablet", "16"],
     ["What did God do to the storm at sea?", "Made it still", "Made it stronger", "Sent it to Egypt", "Turned it to snow", "29"],
     ["What should a wise person think about?", "The LORD's steadfast love", "The price of ships", "The names of stars", "The next storm", "43"],
+    ["Which line best sums up Psalm 107?", "God saves wanderers, prisoners, the sick and sailors", "The boastful liar will be uprooted, but I am an olive tree", "The sea fled and the mountains skipped when Israel left Egypt", "Unless the LORD builds the house, the work is useless", "1-43"],
   ],
   108: [
     ["What does David say about his heart?", "It is steadfast", "It is empty", "It is afraid", "It is tired", "1"],
@@ -900,6 +1007,7 @@ export default {
     ["How far does God's faithfulness reach?", "To the skies", "To the river", "To the wall", "To the market", "4"],
     ["What does David want to be over all the earth?", "God's glory", "His own name", "A great army", "The clouds", "5"],
     ["Through whom will the people do bravely?", "God", "Edom", "Moab", "Themselves alone", "13"],
+    ["Which line best sums up Psalm 108?", "My heart is ready to sing: with God we will win", "Betrayed by a friend: oh, for wings like a dove!", "How good it is when brothers live in unity", "Thirsty for God, as a deer longs for water", "1-13"],
   ],
   109: [
     ["What does David ask God not to be?", "Silent", "Good", "Near", "Kind", "1"],
@@ -909,6 +1017,7 @@ export default {
     ["What does David say about his heart?", "It is wounded within him", "It is full of songs", "It is asleep", "It is made of stone", "22"],
     ["What insect does David say he is shaken off like?", "A locust", "A bee", "An ant", "A moth", "23"],
     ["At whose right hand does the LORD stand?", "The needy person's", "The king's only", "The rich man's", "The judge's", "31"],
+    ["Which line best sums up Psalm 109?", "David is accused falsely and asks God to act", "God cares for all creation, from springs to lions", "The heavens tell God's glory, and His law is perfect", "Be still: God is our refuge in every trouble", "1-31"],
   ],
   110: [
     ["Where does the LORD tell David's Lord to sit?", "At My right hand", "By the city gate", "On a white horse", "Under a tree", "1"],
@@ -917,6 +1026,7 @@ export default {
     ["Like whom will he be a priest forever?", "Melchizedek", "Aaron", "Eli", "Samuel", "4"],
     ["Will the LORD change His mind about this promise?", "No, He has sworn it", "Yes, after a year", "Only if asked", "It does not say", "4"],
     ["What will he drink from along the way?", "A brook", "A golden cup", "A well in Egypt", "The sea", "7"],
+    ["Which line best sums up Psalm 110?", "A king who is also a priest forever", "A long poem of love for God's word", "Weeping by the rivers of Babylon", "Servants bless the LORD at night in His house", "1-7"],
   ],
   111: [
     ["How does the writer thank the LORD?", "With all his heart", "With a letter", "With gold", "In secret", "1"],
@@ -925,6 +1035,7 @@ export default {
     ["How long does God remember His covenant?", "Forever", "Forty years", "Seven days", "A lifetime", "5"],
     ["What did God send His people?", "Redemption", "A storm", "A letter", "A ship", "9"],
     ["What is the beginning of wisdom?", "The fear of the LORD", "Old age", "Many books", "Great riches", "10"],
+    ["Which line best sums up Psalm 111?", "Great are the works of the LORD", "Teach us to number our days", "Riches cannot buy anyone's life", "A song for the king's wedding", "1-10"],
   ],
   112: [
     ["Who is blessed?", "The one who fears the LORD", "The one who is famous", "The one who is strong", "The one who travels", "1"],
@@ -933,6 +1044,7 @@ export default {
     ["What does this person not fear?", "Bad news", "God", "Doing good", "Hard work", "7"],
     ["To whom does he give freely?", "The poor", "The king", "The merchants", "Himself", "9"],
     ["What do the wicked do when they see it?", "Gnash their teeth", "Sing", "Dance", "Give thanks", "10"],
+    ["Which line best sums up Psalm 112?", "The good life of the person who fears the LORD", "The nations rage, but God sets up His king", "God cares for all creation, from springs to lions", "God came down in a storm to rescue David", "1-10"],
   ],
   113: [
     ["Who is told to praise the LORD at the start?", "His servants", "The sea", "The stars", "The kings only", "1"],
@@ -941,6 +1053,7 @@ export default {
     ["From where does God lift the poor?", "The dust", "The sea", "A ship", "A tower", "7"],
     ["With whom does God seat the needy?", "Princes", "Soldiers", "Shepherds", "Merchants", "8"],
     ["What does God give the woman who had no children?", "A home, as a joyful mother", "A crown", "A field of wheat", "A long journey", "9"],
+    ["Which line best sums up Psalm 113?", "God lifts the poor from the dust", "Pray for the peace of Jerusalem", "A long poem of love for God's word", "Weeping by the rivers of Babylon", "1-9"],
   ],
   114: [
     ["From which land did Israel come out?", "Egypt", "Babylon", "Persia", "Moab", "1"],
@@ -949,6 +1062,7 @@ export default {
     ["What did the mountains skip like?", "Rams", "Birds", "Children", "Deer", "4"],
     ["What should the earth do before the Lord?", "Tremble", "Sleep", "Laugh", "Hide", "7"],
     ["Into what did God turn the rock?", "A pool of water", "Gold", "Bread", "Sand", "8"],
+    ["Which line best sums up Psalm 114?", "The sea fled and the mountains skipped when Israel left Egypt", "God seemed to reject us: give us help against the enemy", "The boastful liar will be uprooted, but I am an olive tree", "The heavens tell God's glory, and His law is perfect", "1-8"],
   ],
   115: [
     ["To whom should glory be given?", "God's name", "Us", "The king", "The idols", "1"],
@@ -957,6 +1071,7 @@ export default {
     ["What can the idols not do, though they have mouths?", "Speak", "Shine", "Stand", "Be sold", "5"],
     ["What is the LORD to those who trust Him?", "Their help and shield", "Their servant", "Their burden", "Their guest", "9-11"],
     ["To whom has God given the earth?", "People", "The idols", "The stars", "The lions", "16"],
+    ["Which line best sums up Psalm 115?", "Idols cannot speak: trust in the LORD", "Thirsty for God, as a deer longs for water", "Rescue me from lying lips: I want peace", "Envy of the wicked fades in God's presence", "1-18"],
   ],
   116: [
     ["Why does the writer love the LORD?", "He heard his voice", "He gave him gold", "He made him king", "He built his house", "1"],
@@ -965,6 +1080,7 @@ export default {
     ["What cup will the writer lift up?", "The cup of salvation", "The cup of sorrow", "A golden cup of wine", "The king's cup", "13"],
     ["What is precious in the LORD's sight?", "The death of His faithful ones", "Gold", "A long robe", "A great army", "15"],
     ["What did the LORD loosen?", "His bonds", "His shoes", "His belt", "His harp strings", "16"],
+    ["Which line best sums up Psalm 116?", "I love the LORD because He heard me", "Nations are listed as born in Zion", "A prayer for a king who helps the poor", "Riches cannot buy anyone's life", "1-19"],
   ],
   117: [
     "poe3",
@@ -973,6 +1089,7 @@ export default {
     ["How long does the LORD's truth, or faithfulness, last?", "Forever", "One year", "A lifetime", "Until sunset", "2"],
     ["How does this short psalm end?", "Praise the LORD!", "How long, O LORD?", "Be still", "Amen and Amen", "2"],
     ["What does this psalm show about God's love?", "It reaches people everywhere", "It is only for one city", "It soon runs out", "It is a secret", "1-2"],
+    ["Which line best sums up Psalm 117?", "All nations, praise the LORD: a very short psalm", "God kept His promise from Abraham to the exodus", "God trains my hands for battle, and the people are blessed", "Betrayed by a friend: oh, for wings like a dove!", "1-2"],
   ],
   118: [
     "y-psa118", "z-ar58",
@@ -982,6 +1099,7 @@ export default {
     ["What insects did his enemies surround him like?", "Bees", "Flies", "Ants", "Locusts", "12"],
     ["What did the builders reject?", "A stone", "A beam", "A door", "A nail", "22"],
     ["What did that stone become?", "The chief cornerstone", "A pile of dust", "A doorstep", "A grinding stone", "22"],
+    ["Which line best sums up Psalm 118?", "The stone the builders refused is now the cornerstone", "Alone in a cave, with no one who cares for me", "The sea fled and the mountains skipped when Israel left Egypt", "God chose David's family and a home in Zion", "1-29"],
   ],
   119: [
     "poe2", "poe4", "ar18", "ar19", "x-psa119b",
@@ -992,6 +1110,7 @@ export default {
     ["How many times a day does he praise God?", "Seven", "Two", "Ten", "Twelve", "164"],
     ["What do those who love God's law have?", "Great peace", "Great riches", "Great armies", "Great houses", "165"],
     ["What animal does the writer say he has gone astray like?", "A lost sheep", "A wild ox", "A young lion", "A small bird", "176"],
+    ["Which line best sums up Psalm 119?", "A long poem of love for God's word", "Nations are listed as born in Zion", "The LORD is my shepherd", "Weeping by the rivers of Babylon", "1-176"],
   ],
   120: [
     ["What did the LORD do when the writer cried in distress?", "Answered him", "Sent him away", "Stayed silent", "Tested him", "1"],
@@ -1000,6 +1119,7 @@ export default {
     ["Among whose tents has he lived?", "Kedar's", "Pharaoh's", "David's", "Moab's", "5"],
     ["What do the people around him hate?", "Peace", "War", "Noise", "Bread", "6"],
     ["What does the writer want?", "Peace", "War", "Riches", "Revenge", "7"],
+    ["Which line best sums up Psalm 120?", "Rescue me from lying lips: I want peace", "Lift up the gates for the King of glory", "Praise God with trumpets, harps and cymbals", "God waters the earth and crowns the year with good", "1-7"],
   ],
   121: [
     "x-psa121",
@@ -1008,6 +1128,7 @@ export default {
     ["What is the LORD at your right hand?", "Your shade", "Your sword", "Your lamp", "Your harp", "5"],
     ["What will not harm you by day?", "The sun", "The rain", "The wind", "The snow", "6"],
     ["What two things will the LORD watch over?", "Your going out and your coming in", "Your gold and your silver", "Your sheep and your goats", "Your bread and your wine", "8"],
+    ["Which line best sums up Psalm 121?", "I lift my eyes to the hills: my help is from the LORD", "Why does God care for people, so small under the stars?", "Unless the LORD builds the house, the work is useless", "God saves wanderers, prisoners, the sick and sailors", "1-8"],
   ],
   122: [
     "z-ar49",
@@ -1016,6 +1137,7 @@ export default {
     ["Who goes up to the city?", "The tribes of the LORD", "The kings of Egypt", "The merchants of Tyre", "The sailors", "4"],
     ["What should people pray for?", "The peace of Jerusalem", "More horses", "A long winter", "A new king in Egypt", "6"],
     ["For whose sake does David say, Peace be within you?", "His brothers and friends", "His enemies", "His soldiers", "Pharaoh", "8"],
+    ["Which line best sums up Psalm 122?", "Pray for the peace of Jerusalem", "Riches cannot buy anyone's life", "The LORD is my shepherd", "A prayer for a king who helps the poor", "1-9"],
   ],
   123: [
     ["To whom does the writer lift his eyes?", "God in the heavens", "The mountains", "The king", "The stars", "1"],
@@ -1024,6 +1146,7 @@ export default {
     ["What do the people ask God for?", "Mercy", "Gold", "Rain", "A king", "3"],
     ["Of what have the people had too much?", "Contempt", "Bread", "Rest", "Music", "3"],
     ["Who has been scorning them?", "The proud who live at ease", "The poor", "The children", "The priests", "4"],
+    ["Which line best sums up Psalm 123?", "Eyes look to God as a servant looks to a master", "Sun, moon, sea creatures and kings all praise the LORD", "God counts the stars and sends snow like wool", "God waters the earth and crowns the year with good", "1-4"],
   ],
   124: [
     ["Who was on Israel's side?", "The LORD", "Egypt", "Babylon", "No one", "1"],
@@ -1032,6 +1155,7 @@ export default {
     ["What did they escape from, like a bird?", "The hunter's snare", "A cage of gold", "A tall tree", "A storm", "7"],
     ["What happened to the snare?", "It broke", "It grew", "It was sold", "It was hidden", "7"],
     ["Where is their help?", "In the name of the LORD", "In horses", "In walls", "In gold", "8"],
+    ["Which line best sums up Psalm 124?", "If the LORD had not been on our side", "The temple is ruined: how long, O God?", "Idols cannot speak: trust in the LORD", "A happy home for the one who fears the LORD", "1-8"],
   ],
   125: [
     ["What are those who trust in the LORD like?", "Mount Zion", "A reed", "A wave", "A leaf", "1"],
@@ -1040,6 +1164,7 @@ export default {
     ["Who surrounds His people?", "The LORD", "Their enemies", "The army of Egypt", "The shepherds", "2"],
     ["To whom does the writer ask God to do good?", "Those who are good and upright", "The proud", "The wicked", "The richest", "4"],
     ["What is the last wish of this psalm?", "Peace be upon Israel", "Rain on the fields", "A long life for the king", "Victory in battle", "5"],
+    ["Which line best sums up Psalm 125?", "God surrounds His people as mountains surround Jerusalem", "Sun, moon, sea creatures and kings all praise the LORD", "God seemed to reject us: give us help against the enemy", "The boastful liar will be uprooted, but I am an olive tree", "1-5"],
   ],
   126: [
     ["What were the people like when the LORD brought them back to Zion?", "People who dream", "People who are lost", "People who are asleep on a ship", "People at war", "1"],
@@ -1048,6 +1173,7 @@ export default {
     ["What will those who sow in tears reap with?", "Joy", "Anger", "Silver", "Fear", "5"],
     ["What does the one who goes out weeping carry?", "Seed", "A sword", "A lamp", "Water", "6"],
     ["What will he bring back with him?", "Sheaves", "Sheep", "Gold", "Fish", "6"],
+    ["Which line best sums up Psalm 126?", "Those who sow in tears will reap with joy", "God knows me fully and made me with wonder", "Lift up the gates for the King of glory", "Envy of the wicked fades in God's presence", "1-6"],
   ],
   127: [
     ["Whose name is on this psalm?", "Solomon's", "Moses's", "Asaph's", "Samuel's", "1"],
@@ -1056,6 +1182,7 @@ export default {
     ["What are children called?", "A gift, or heritage, from the LORD", "A burden", "A riddle", "A debt", "3"],
     ["What are children of one's youth like?", "Arrows in a warrior's hand", "Leaves on the wind", "Stars at night", "Stones in a river", "4"],
     ["What is the happy man's quiver full of?", "Children", "Gold", "Scrolls", "Bread", "3-5"],
+    ["Which line best sums up Psalm 127?", "Unless the LORD builds the house, the work is useless", "Tell the next generation how God led stubborn Israel", "God cares for all creation, from springs to lions", "I lift my eyes to the hills: my help is from the LORD", "1-5"],
   ],
   128: [
     ["Who is blessed?", "Everyone who fears the LORD", "Everyone who is rich", "Only kings", "Only priests", "1"],
@@ -1064,6 +1191,7 @@ export default {
     ["What will his children be like around his table?", "Olive plants", "Young lions", "Sparrows", "Lambs", "3"],
     ["From where will the LORD bless him?", "Zion", "Egypt", "The sea", "Lebanon", "5"],
     ["Whom does the writer hope he will live to see?", "His grandchildren", "The queen of Sheba", "A new king", "His old enemies", "6"],
+    ["Which line best sums up Psalm 128?", "A happy home for the one who fears the LORD", "The nations rage, but God sets up His king", "Praise God with trumpets, harps and cymbals", "God came down in a storm to rescue David", "1-6"],
   ],
   129: [
     ["Since when had Israel been attacked?", "From youth", "Since yesterday", "Since the harvest", "Never", "1"],
@@ -1072,6 +1200,7 @@ export default {
     ["What has the LORD cut?", "The cords of the wicked", "The cedars", "The harp strings", "The vines", "4"],
     ["What will those who hate Zion be like?", "Grass on the housetops", "Tall palm trees", "Strong oxen", "Bright lamps", "6"],
     ["What do people passing by not say?", "The blessing of the LORD be on you", "Where is the well?", "Peace is coming", "Who is your king?", "8"],
+    ["Which line best sums up Psalm 129?", "Those who attacked Israel from its youth will not win", "Why does God care for people, so small under the stars?", "God saves wanderers, prisoners, the sick and sailors", "Sun, moon, sea creatures and kings all praise the LORD", "1-8"],
   ],
   130: [
     ["From where does the writer cry to the LORD?", "The depths", "A mountain", "A garden", "The throne", "1"],
@@ -1080,6 +1209,7 @@ export default {
     ["What is found with God?", "Forgiveness", "Riddles", "Silver", "Sleep", "4"],
     ["More than whom does his soul wait for the Lord?", "Watchmen for the morning", "Farmers for the rain", "Sailors for the shore", "Children for a feast", "6"],
     ["In what does the writer hope?", "God's word", "His sword", "His riches", "His friends", "5"],
+    ["Which line best sums up Psalm 130?", "Out of the depths I cry for forgiveness", "Nations have ruined Jerusalem: help us", "How good it is when brothers live in unity", "Pray for the peace of Jerusalem", "1-8"],
   ],
   131: [
     ["What does David say his heart is not?", "Proud", "Glad", "Warm", "Quiet", "1"],
@@ -1088,6 +1218,7 @@ export default {
     ["What is his soul like?", "A weaned child with his mother", "A roaring lion", "A ship at sea", "A soldier at war", "2"],
     ["What should Israel do?", "Hope in the LORD", "Build a wall", "Go to war", "Return to Egypt", "3"],
     ["For how long?", "From now on and forever", "Until morning", "For forty days", "Until winter", "3"],
+    ["Which line best sums up Psalm 131?", "My soul is calm, like a child with its mother", "Restore us, the vine You brought from Egypt", "The nations rage, but God sets up His king", "The voice of the LORD is powerful in the storm", "1-3"],
   ],
   132: [
     ["Which king does the writer ask God to remember?", "David", "Saul", "Pharaoh", "Ahab", "1"],
@@ -1097,6 +1228,7 @@ export default {
     ["What did God promise David?", "His sons would sit on his throne", "He would never grow old", "He would own Egypt", "He would live in Babylon", "11"],
     ["Which place has the LORD chosen as His home?", "Zion", "Sinai", "Jericho", "Damascus", "13"],
     ["With what will God satisfy the poor?", "Bread", "Gold", "Wine", "Silk", "15"],
+    ["Which line best sums up Psalm 132?", "God chose David's family and a home in Zion", "Be still: God is our refuge in every trouble", "Praise God with trumpets, harps and cymbals", "The voice of the LORD is powerful in the storm", "1-18"],
   ],
   133: [
     "y-psa133", "z-pl29",
@@ -1104,6 +1236,7 @@ export default {
     ["Which priest is named?", "Aaron", "Eli", "Zadok", "Melchizedek", "2"],
     ["Onto which mountains does the dew come down?", "The mountains of Zion", "The mountains of Egypt", "The mountains of Ararat", "The mountains of Moab", "3"],
     ["What blessing does the LORD command there?", "Life forevermore", "Great riches", "Many horses", "A long journey", "3"],
+    ["Which line best sums up Psalm 133?", "How good it is when brothers live in unity", "The temple is ruined: how long, O God?", "The nations rage, but God sets up His king", "Restore us, the vine You brought from Egypt", "1-3"],
   ],
   134: [
     ["Who is told to bless the LORD?", "His servants", "His enemies", "The sea", "The idols", "1"],
@@ -1112,6 +1245,7 @@ export default {
     ["Toward what should they lift them?", "The sanctuary, or holy place", "The sea", "The king's house", "The market", "2"],
     ["From where will the LORD bless them?", "Zion", "Egypt", "The desert", "Babylon", "3"],
     ["What did the LORD make?", "Heaven and earth", "The idols", "Only the stars", "The king's palace", "3"],
+    ["Which line best sums up Psalm 134?", "Servants bless the LORD at night in His house", "Nations have ruined Jerusalem: help us", "Alone in a cave, with no one who cares for me", "God kept His promise from Abraham to the exodus", "1-3"],
   ],
   135: [
     ["Whom has the LORD chosen as His own?", "Jacob, or Israel", "Egypt", "Bashan", "Edom", "4"],
@@ -1121,6 +1255,7 @@ export default {
     ["Which king of Bashan did God defeat?", "Og", "Sihon", "Agag", "Eglon", "11"],
     ["What do idols have but cannot use to see?", "Eyes", "Hands", "Feet", "Hair", "16"],
     ["Where does the LORD dwell, in the last verse?", "Jerusalem", "Bethlehem", "Jericho", "Nineveh", "21"],
+    ["Which line best sums up Psalm 135?", "The LORD does as He pleases, but idols have no breath", "God seemed to reject us: give us help against the enemy", "Thirsty for God, as a deer longs for water", "Betrayed by a friend: oh, for wings like a dove!", "1-21"],
   ],
   136: [
     ["What does every verse say about God's love?", "It lasts forever", "It is hidden", "It is new today", "It must be earned", "1-26"],
@@ -1130,6 +1265,7 @@ export default {
     ["What did God divide for Israel?", "The Red Sea", "The Jordan", "A mountain", "A loaf of bread", "13"],
     ["Through what did God lead His people?", "The wilderness", "A dark cave", "The streets of Rome", "A forest", "16"],
     ["To whom does God give food?", "Every creature", "Only Israel", "Only the rich", "Only the birds", "25"],
+    ["Which line best sums up Psalm 136?", "His love lasts forever, said again and again", "A happy home for the one who fears the LORD", "Rescue me from lying lips: I want peace", "Unless the LORD builds the house, the work is useless", "1-26"],
   ],
   137: [
     "y-psa137", "z-ar5",
@@ -1138,6 +1274,7 @@ export default {
     ["What did the people ask?", "How can we sing the LORD's song in a foreign land?", "When will we eat?", "Who is the king?", "Where is the river?", "4"],
     ["What did the writer promise never to forget?", "Jerusalem", "Babylon", "His harp", "The river", "5"],
     ["What was Jerusalem to be above?", "His highest joy", "His house", "The mountains", "His head", "6"],
+    ["Which line best sums up Psalm 137?", "Weeping by the rivers of Babylon", "A long poem of love for God's word", "A prayer for a king who helps the poor", "Servants bless the LORD at night in His house", "1-9"],
   ],
   138: [
     ["How does David thank the LORD?", "With all his heart", "With a gift of gold", "In a whisper", "Once a year", "1"],
@@ -1146,6 +1283,7 @@ export default {
     ["Whom does the LORD, though high, regard?", "The lowly", "The proud", "The famous", "The strongest", "6"],
     ["What does God do for David in the middle of trouble?", "Keeps him alive", "Leaves him", "Makes him sleep", "Makes him rich", "7"],
     ["What does David ask God not to forsake?", "The works of His hands", "The city of Edom", "His army", "The harp", "8"],
+    ["Which line best sums up Psalm 138?", "I thank You with all my heart, even before kings", "Tell the next generation how God led stubborn Israel", "The sea fled and the mountains skipped when Israel left Egypt", "Betrayed by a friend: oh, for wings like a dove!", "1-8"],
   ],
   139: [
     "x-psa139",
@@ -1156,6 +1294,7 @@ export default {
     ["Where did God form David?", "In his mother's womb", "In a cave", "In a garden", "In a palace", "13"],
     ["God's thoughts are more in number than what?", "The sand", "The sheep", "The trees", "The kings", "18"],
     ["What does David ask God to search?", "His heart", "His house", "His field", "The sea", "23"],
+    ["Which line best sums up Psalm 139?", "God knows me fully and made me with wonder", "Nations have ruined Jerusalem: help us", "A song for the king's wedding", "Praise God with trumpets, harps and cymbals", "1-24"],
   ],
   140: [
     ["From whom does David ask to be delivered?", "Evil and violent men", "Lions", "Sailors", "His brothers", "1"],
@@ -1164,6 +1303,7 @@ export default {
     ["What did God cover in the day of battle?", "David's head", "David's horse", "The city", "The sun", "7"],
     ["For whom will the LORD bring justice?", "The poor and needy", "The proud", "The rich", "The violent", "12"],
     ["Where will the upright live?", "In God's presence", "In the desert", "In Egypt", "On the sea", "13"],
+    ["Which line best sums up Psalm 140?", "Protect me from violent men with words like a snake's", "The heavens tell God's glory, and His law is perfect", "Sun, moon, sea creatures and kings all praise the LORD", "Unless the LORD builds the house, the work is useless", "1-13"],
   ],
   141: [
     ["What does David want his prayer to be like?", "Incense", "Thunder", "A river", "A trumpet", "2"],
@@ -1172,6 +1312,7 @@ export default {
     ["What does David want a righteous person to do when he is wrong?", "Correct him", "Ignore him", "Laugh at him", "Praise him", "5"],
     ["Where are David's eyes fixed?", "On the Lord God", "On the road", "On his enemies", "On the stars", "8"],
     ["Into what does David want the wicked to fall?", "Their own nets", "The sea", "A deep sleep", "A river", "10"],
+    ["Which line best sums up Psalm 141?", "Set a guard over my mouth", "Teach us to number our days", "A song for the king's wedding", "The LORD is my shepherd", "1-10"],
   ],
   142: [
     ["Where was David when he prayed this?", "In a cave", "In the temple", "On a throne", "On a ship", "1"],
@@ -1180,6 +1321,7 @@ export default {
     ["Who does David say cares for his soul?", "No one around him", "All his friends", "The king", "His soldiers", "4"],
     ["What does David call the LORD?", "My refuge", "My river", "My brother", "My guest", "5"],
     ["What does David ask God to bring him out of?", "Prison", "A ship", "Egypt", "A well", "7"],
+    ["Which line best sums up Psalm 142?", "Alone in a cave, with no one who cares for me", "God counts the stars and sends snow like wool", "Servants bless the LORD at night in His house", "God knows me fully and made me with wonder", "1-7"],
   ],
   143: [
     ["Who does David say is righteous before God?", "No one living", "Only kings", "Only the old", "Everyone", "2"],
@@ -1188,6 +1330,7 @@ export default {
     ["When does David want to hear of God's love?", "In the morning", "At noon", "In winter", "At harvest", "8"],
     ["What does David ask God to teach him?", "To do His will", "To play the harp", "To build a house", "To sail", "10"],
     ["What does David call himself at the end?", "God's servant", "A great king", "A stranger", "A judge", "12"],
+    ["Which line best sums up Psalm 143?", "Let me hear of Your love in the morning; teach me", "Why does God care for people, so small under the stars?", "God kept His promise from Abraham to the exodus", "Tell the next generation how God led stubborn Israel", "1-12"],
   ],
   144: [
     ["What does the LORD train David's hands for?", "Battle", "Farming", "Painting", "Fishing", "1"],
@@ -1196,6 +1339,7 @@ export default {
     ["How many strings are on David's harp?", "Ten", "Three", "Seven", "Twelve", "9"],
     ["What are the sons compared to?", "Growing plants", "Lions", "Stars", "Arrows", "12"],
     ["Which people are blessed, or happy?", "Those whose God is the LORD", "Those with the most gold", "Those who never work", "Those who win every war", "15"],
+    ["Which line best sums up Psalm 144?", "God trains my hands for battle, and the people are blessed", "God seemed to reject us: give us help against the enemy", "God saves wanderers, prisoners, the sick and sailors", "The boastful liar will be uprooted, but I am an olive tree", "1-15"],
   ],
   145: [
     ["How often will David bless God?", "Every day", "Once a year", "Only on feast days", "Only in trouble", "2"],
@@ -1205,6 +1349,7 @@ export default {
     ["Whom does the LORD hold up?", "All who are falling", "The proud", "Only the young", "The idols", "14"],
     ["What does God satisfy when He opens His hand?", "Every living thing", "Only the birds", "Only the rich", "The sea alone", "16"],
     ["To whom is the LORD near?", "All who call on Him in truth", "Only priests", "Only the famous", "Only those in Zion", "18"],
+    ["Which line best sums up Psalm 145?", "An A to Z song of God's greatness and kindness", "Alone in a cave, with no one who cares for me", "Restore us, the vine You brought from Egypt", "Betrayed by a friend: oh, for wings like a dove!", "1-21"],
   ],
   146: [
     ["How long will the writer praise the LORD?", "As long as he lives", "Until night", "For a year", "For seven days", "2"],
@@ -1213,6 +1358,7 @@ export default {
     ["To whom does the LORD give food?", "The hungry", "The proud", "The idols", "The wicked only", "7"],
     ["Whose eyes does the LORD open?", "The blind", "The lions", "The kings", "The sleeping", "8"],
     ["Whom does the LORD watch over?", "Strangers, orphans and widows", "The richest merchants", "The princes only", "The strongest soldiers", "9"],
+    ["Which line best sums up Psalm 146?", "Do not trust in princes: God helps the hungry and the blind", "The sea fled and the mountains skipped when Israel left Egypt", "Unless the LORD builds the house, the work is useless", "Be still: God is our refuge in every trouble", "1-10"],
   ],
   147: [
     "sci3",
@@ -1222,6 +1368,7 @@ export default {
     ["In whom does the LORD take pleasure?", "Those who fear Him and hope in His love", "Fast horses", "Strong runners", "Rich kings", "10-11"],
     ["What is the snow like?", "Wool", "Salt", "Milk", "Feathers", "16"],
     ["To whom did God give His word?", "Jacob, or Israel", "Egypt", "Every king", "Tyre", "19"],
+    ["Which line best sums up Psalm 147?", "God counts the stars and sends snow like wool", "I lift my eyes to the hills: my help is from the LORD", "Idols cannot speak: trust in the LORD", "God knows me fully and made me with wonder", "1-20"],
   ],
   148: [
     ["Who in the heights should praise the LORD?", "His angels", "The fish", "The farmers", "The oxen", "1-2"],
@@ -1230,6 +1377,7 @@ export default {
     ["Which weather is told to praise God?", "Fire, hail, snow and stormy wind", "Only sunshine", "Only soft rain", "No weather at all", "8"],
     ["Which people are told to praise Him?", "Kings, the young, the old and children", "Only priests", "Only kings", "Only singers", "11-12"],
     ["Whose name alone is lifted high?", "The LORD's", "David's", "The king's", "Israel's", "13"],
+    ["Which line best sums up Psalm 148?", "Sun, moon, sea creatures and kings all praise the LORD", "God trains my hands for battle, and the people are blessed", "How good it is when brothers live in unity", "God chose David's family and a home in Zion", "1-14"],
   ],
   149: [
     ["What kind of song should be sung?", "A new song", "A sad song", "A war song", "A sleeping song", "1"],
@@ -1238,6 +1386,7 @@ export default {
     ["In whom does the LORD take pleasure?", "His people", "His enemies", "The proud", "The idols", "4"],
     ["With what does God adorn the humble?", "Salvation", "Gold", "Feathers", "Flowers", "4"],
     ["Where may they sing for joy?", "On their beds", "On the sea", "In the desert", "On the roofs", "5"],
+    ["Which line best sums up Psalm 149?", "Praise with dancing, and a sword in the hand", "Envy of the wicked fades in God's presence", "A happy home for the one who fears the LORD", "I lift my eyes to the hills: my help is from the LORD", "1-9"],
   ],
   150: [
     "poe6", "ar7",
@@ -1246,5 +1395,6 @@ export default {
     ["Which instrument is named first?", "The trumpet", "The harp", "The cymbals", "The flute", "3"],
     ["What kind of cymbals are named last?", "Loud, clashing ones", "Quiet ones", "Broken ones", "Wooden ones", "5"],
     ["What movement is used to praise God?", "Dancing", "Climbing", "Running", "Rowing", "4"],
+    ["Which line best sums up Psalm 150?", "Praise God with trumpets, harps and cymbals", "Lift up the gates for the King of glory", "Thirsty for God, as a deer longs for water", "God chose David's family and a home in Zion", "1-6"],
   ],
 };

@@ -6,6 +6,7 @@ export default {
     ["What hid Jesus from their sight as He went up?", "A cloud", "A bright star", "The trees", "Smoke", "9"],
     ["What did the two men in white say about Jesus?", "He will come back in the same way", "He has gone to Galilee", "He will not return", "He is in the temple", "10-11"],
     ["What were the believers doing together in the upper room?", "Praying", "Hiding their money", "Building a boat", "Writing letters", "13-14"],
+    ["Which line best sums up Acts 1?", "Jesus goes up to heaven, and Matthias is chosen", "People in Lystra think Paul and Barnabas are gods", "Paul is bitten by a snake on Malta and reaches Rome", "Paul tells the crowd how he came to believe", "1-26"],
   ],
   2: [
     "act1", "act2",
@@ -14,6 +15,7 @@ export default {
     ["What did some people joke that the disciples were?", "Drunk", "Lost", "Asleep", "Rich", "13"],
     ["Which prophet did Peter quote?", "Joel", "Jonah", "Haggai", "Hosea", "16"],
     ["What did the believers do with what they had?", "Shared it with anyone in need", "Hid it", "Gave it to the king", "Sold it to buy land", "44-45"],
+    ["Which line best sums up Acts 2?", "The Spirit comes at Pentecost, and Peter preaches", "Eutychus falls from a window, and Paul says goodbye", "Philip explains Isaiah to an Ethiopian official", "Barnabas and Saul are sent on a first journey", "1-47"],
   ],
   3: [
     "x-act3",
@@ -23,6 +25,7 @@ export default {
     ["What did the man do after he was healed?", "He walked and leaped, praising God", "He ran home in silence", "He fell asleep", "He went fishing", "8"],
     ["What did Peter say had made the man strong?", "Faith in the name of Jesus", "Peter's own power", "Good food", "The temple water", "12, 16"],
     ["What did Peter tell the people to do so their sins could be wiped away?", "Repent and return to God", "Leave the city", "Pay the priests", "Climb the mountain", "19"],
+    ["Which line best sums up Acts 3?", "A lame man is healed at the temple gate", "Seven are chosen to help serve food", "A riot breaks out over Artemis in Ephesus", "Lydia believes, and a jailer in Philippi is saved", "1-26"],
   ],
   4: [
     "act12", "z-pl26",
@@ -32,6 +35,7 @@ export default {
     ["What did Peter and John answer?", "We cannot stop speaking about what we have seen and heard", "We will be quiet", "We will go home", "We need more time", "20"],
     ["What happened after the believers prayed?", "The place where they were was shaken", "It began to rain", "The doors locked", "They saw a star", "31"],
     ["What did Barnabas sell to help others?", "A field", "A boat", "His house in Rome", "His sheep", "36-37"],
+    ["Which line best sums up Acts 4?", "Peter and John are warned not to speak about Jesus", "Eutychus falls from a window, and Paul says goodbye", "Paul is bitten by a snake on Malta and reaches Rome", "Philip explains Isaiah to an Ethiopian official", "1-37"],
   ],
   5: [
     "x-act5",
@@ -41,6 +45,7 @@ export default {
     ["What did Peter say to the council?", "We must obey God rather than men", "We are sorry", "Give us one more day", "We will say no more", "29"],
     ["Which teacher told the council to leave the apostles alone?", "Gamaliel", "Nicodemus", "Caiaphas", "Annas", "34, 38"],
     ["How did the apostles feel after they were beaten?", "Glad to suffer for Jesus' name", "Ready to give up", "Angry at each other", "Ashamed", "40-41"],
+    ["Which line best sums up Acts 5?", "Ananias and Sapphira lie, and an angel opens the prison", "Eutychus falls from a window, and Paul says goodbye", "Paul is bitten by a snake on Malta and reaches Rome", "Philip explains Isaiah to an Ethiopian official", "1-42"],
   ],
   6: [
     "y-act6",
@@ -50,6 +55,7 @@ export default {
     ["How is Stephen described?", "Full of faith and the Holy Spirit", "Tall and strong", "Quiet and shy", "Rich and wise", "5"],
     ["How did some people get Stephen in trouble?", "They had false witnesses speak against him", "They found stolen money", "They burned his house", "They locked him in the temple", "11-13"],
     ["What did Stephen's face look like to the council?", "The face of an angel", "The face of a lion", "A stone", "A child's face", "15"],
+    ["Which line best sums up Acts 6?", "Seven are chosen to help serve food", "Paul is shipwrecked in a storm", "A plot to kill Paul is discovered", "Peter explains why he ate with Gentiles", "1-15"],
   ],
   7: [
     "act3",
@@ -59,6 +65,7 @@ export default {
     ["Where did the witnesses lay their robes?", "At the feet of a young man named Saul", "On the temple steps", "On the city wall", "In front of Peter", "58"],
     ["What did Stephen ask as he was dying?", "Lord, receive my spirit", "Send help", "Tell my family", "Where is Peter?", "59"],
     ["In Stephen's speech, how old was Moses when God spoke to him from the bush?", "Eighty", "Twenty", "Forty", "One hundred and twenty", "30; see 7:23"],
+    ["Which line best sums up Acts 7?", "Stephen speaks and is stoned to death", "Paul is seized in the temple in Jerusalem", "Paul makes tents in Corinth", "Leaders meet in Jerusalem about Gentile believers", "1-60"],
   ],
   8: [
     "act7",
@@ -68,6 +75,7 @@ export default {
     ["What did Simon wrongly try to buy with money?", "The power to give the Holy Spirit", "A seat in the temple", "A scroll of Isaiah", "Philip's chariot", "18-20"],
     ["What was the Ethiopian official doing in his chariot?", "Reading Isaiah", "Sleeping", "Counting money", "Singing", "28"],
     ["What happened to Philip after the baptism?", "The Spirit of the Lord took him away", "He went to Ethiopia", "He was arrested", "He returned to his boat", "39"],
+    ["Which line best sums up Acts 8?", "Philip explains Isaiah to an Ethiopian official", "A plot to kill Paul is discovered", "Paul speaks to King Agrippa", "People in Lystra think Paul and Barnabas are gods", "1-40"],
   ],
   9: [
     "act4", "act5", "pp26", "ar10", "y-act9b",
@@ -75,6 +83,7 @@ export default {
     ["How long was Saul without sight?", "Three days", "One hour", "Forty days", "A week", "9"],
     ["Who told the apostles that Saul could be trusted?", "Barnabas", "Stephen", "Philip", "Cornelius", "26-27"],
     ["What was wrong with Aeneas when Peter healed him?", "He was paralyzed", "He was blind", "He could not speak", "He had a fever", "33"],
+    ["Which line best sums up Acts 9?", "Saul meets Jesus on the road to Damascus", "A lame man is healed at the temple gate", "Paul speaks about an unknown god in Athens", "Paul appeals to Caesar", "1-43"],
   ],
   10: [
     "act8", "z-pl4",
@@ -84,6 +93,7 @@ export default {
     ["What did Cornelius do when Peter came in?", "He fell at his feet", "He gave him gold", "He asked him to leave", "He drew his sword", "25"],
     ["What did Peter say he now understood?", "God does not show favoritism", "Only Israel could hear the message", "Rome was a great city", "Dreams mean nothing", "34-35"],
     ["What happened while Peter was still speaking?", "The Holy Spirit fell on those who were listening", "An earthquake came", "Soldiers arrived", "The lamps went out", "44"],
+    ["Which line best sums up Acts 10?", "Peter visits Cornelius after a vision of a sheet", "Lydia believes, and a jailer in Philippi is saved", "A riot breaks out over Artemis in Ephesus", "Eutychus falls from a window, and Paul says goodbye", "1-48"],
   ],
   11: [
     "act6",
@@ -93,6 +103,7 @@ export default {
     ["Whom did Barnabas go to Tarsus to find?", "Saul", "Peter", "Silas", "Timothy", "25"],
     ["What did the prophet Agabus say was coming?", "A great famine", "A new king", "A war with Rome", "A flood", "28"],
     ["What did the disciples in Antioch do for the believers in Judea?", "They sent help", "They sent soldiers", "They sent a new priest", "They invited them to a feast", "29-30"],
+    ["Which line best sums up Acts 11?", "Peter explains why he ate with Gentiles", "Paul is shipwrecked in a storm", "Seven are chosen to help serve food", "A lame man is healed at the temple gate", "1-30"],
   ],
   12: [
     "x-act12",
@@ -102,6 +113,7 @@ export default {
     ["What did the iron gate do?", "It opened by itself", "It stayed locked", "It fell down", "It rang like a bell", "10"],
     ["What did Peter think at first was happening?", "He was seeing a vision", "He was being tried", "He was at home", "He was being moved to another prison", "9"],
     ["Whose house did Peter go to?", "Mary's, the mother of John Mark", "Lydia's", "Cornelius's", "Simon the tanner's", "12"],
+    ["Which line best sums up Acts 12?", "An angel leads Peter out of prison", "Paul makes tents in Corinth", "Seven are chosen to help serve food", "Stephen speaks and is stoned to death", "1-25"],
   ],
   13: [
     "y-act13",
@@ -111,6 +123,7 @@ export default {
     ["By what other name was Saul known?", "Paul", "Peter", "Silas", "Mark", "9"],
     ["Which king did Paul say was a man after God's own heart?", "David", "Saul", "Solomon", "Herod", "22"],
     ["When some Jews spoke against the message, to whom did Paul and Barnabas turn?", "The Gentiles", "The soldiers", "The Pharisees", "The governor", "45-46"],
+    ["Which line best sums up Acts 13?", "Barnabas and Saul are sent on a first journey", "Ananias and Sapphira lie, and an angel opens the prison", "Peter visits Cornelius after a vision of a sheet", "Jesus goes up to heaven, and Matthias is chosen", "1-52"],
   ],
   14: [
     "z-pl20",
@@ -120,6 +133,7 @@ export default {
     ["What did Paul and Barnabas do when people wanted to offer sacrifices to them?", "They tore their robes and told them to stop", "They thanked them", "They ran to the ship", "They sat down to eat", "13-15"],
     ["What did Paul say was God's witness to all people?", "Rain, harvests and food", "The great cities", "The stars alone", "The Roman roads", "17"],
     ["What did Paul and Barnabas appoint in every church?", "Elders", "Kings", "Soldiers", "Musicians", "23"],
+    ["Which line best sums up Acts 14?", "People in Lystra think Paul and Barnabas are gods", "Peter visits Cornelius after a vision of a sheet", "Saul meets Jesus on the road to Damascus", "The Spirit comes at Pentecost, and Peter preaches", "1-28"],
   ],
   15: [
     "y-act15",
@@ -129,6 +143,7 @@ export default {
     ["Who gave his judgment after Peter, Barnabas and Paul spoke?", "James", "Silas", "John", "Judas", "13, 19"],
     ["How did the leaders send their decision to Antioch?", "In a letter carried by chosen men", "By a dream", "With a trumpet", "They told no one", "22-23"],
     ["Whom did Paul choose to go with him next?", "Silas", "Mark", "Barnabas", "Apollos", "40"],
+    ["Which line best sums up Acts 15?", "Leaders meet in Jerusalem about Gentile believers", "Ananias and Sapphira lie, and an angel opens the prison", "Stephen speaks and is stoned to death", "A lame man is healed at the temple gate", "1-41"],
   ],
   16: [
     "act9", "act10",
@@ -138,6 +153,7 @@ export default {
     ["What opened the prison doors?", "An earthquake", "A key", "An angel", "The guards", "26"],
     ["What did the jailer ask Paul and Silas?", "What must I do to be saved?", "Where are you going?", "Who opened the doors?", "Will you forgive me?", "30"],
     ["What did the jailer do for Paul and Silas that night?", "He washed their wounds and fed them", "He chained them again", "He sent them to Rome", "He gave them money", "33-34"],
+    ["Which line best sums up Acts 16?", "Lydia believes, and a jailer in Philippi is saved", "Peter explains why he ate with Gentiles", "Saul meets Jesus on the road to Damascus", "Peter and John are warned not to speak about Jesus", "1-40"],
   ],
   17: [
     "act13", "z-pl19",
@@ -147,6 +163,7 @@ export default {
     ["What did Paul say God gives to everyone?", "Life and breath and all things", "Gold", "A crown", "A kingdom", "25"],
     ["What did some in Athens do when they heard about the resurrection of the dead?", "They sneered", "They all believed at once", "They threw stones", "They fell asleep", "32"],
     ["Which person in Athens believed?", "Dionysius", "Demetrius", "Gallio", "Felix", "34"],
+    ["Which line best sums up Acts 17?", "Paul speaks about an unknown god in Athens", "An angel leads Peter out of prison", "Peter explains why he ate with Gentiles", "Barnabas and Saul are sent on a first journey", "1-34"],
   ],
   18: [
     "pp24", "y-act18", "z-hi3",
@@ -155,6 +172,7 @@ export default {
     ["What did Gallio do when Paul was brought before him?", "He sent them all away", "He put Paul in prison", "He believed", "He sent Paul to Rome", "14-16"],
     ["Which gifted speaker came to Ephesus?", "Apollos", "Silas", "Stephen", "Eutychus", "24"],
     ["What did Priscilla and Aquila do for him?", "Explained the way of God more accurately", "Sold him a tent", "Sent him home", "Paid for his ship", "26"],
+    ["Which line best sums up Acts 18?", "Paul makes tents in Corinth", "An angel leads Peter out of prison", "Barnabas and Saul are sent on a first journey", "Paul appeals to Caesar", "1-28"],
   ],
   19: [
     "y-act19", "z-pl21",
@@ -164,6 +182,7 @@ export default {
     ["What did people who had practiced magic do with their books?", "They burned them", "They sold them", "They hid them", "They gave them to Paul", "19"],
     ["What did the crowd shout for about two hours?", "Great is Artemis of the Ephesians!", "Long live Caesar!", "Free the prisoners!", "Paul is a god!", "34"],
     ["Who finally calmed the crowd?", "The town clerk", "Paul", "A Roman soldier", "Alexander", "35"],
+    ["Which line best sums up Acts 19?", "A riot breaks out over Artemis in Ephesus", "Jesus goes up to heaven, and Matthias is chosen", "Peter explains why he ate with Gentiles", "Saul meets Jesus on the road to Damascus", "1-41"],
   ],
   20: [
     "x-act20",
@@ -173,6 +192,7 @@ export default {
     ["What words of Jesus did Paul repeat?", "It is more blessed to give than to receive", "Follow Me", "Peace be with you", "Take up your mat", "35"],
     ["What did Paul warn would come among the flock?", "Savage wolves", "Hungry lions", "Strong winds", "New shepherds from Rome", "29"],
     ["Why were the elders so sad?", "Paul said they would not see his face again", "The church was closing", "Paul was angry with them", "They had lost their money", "37-38"],
+    ["Which line best sums up Acts 20?", "Eutychus falls from a window, and Paul says goodbye", "Ananias and Sapphira lie, and an angel opens the prison", "Lydia believes, and a jailer in Philippi is saved", "Peter visits Cornelius after a vision of a sheet", "1-38"],
   ],
   21: [
     ["Whose house did Paul stay at in Caesarea?", "Philip the evangelist's", "Cornelius's", "Peter's", "Lydia's", "8"],
@@ -182,6 +202,7 @@ export default {
     ["Where was Paul when the crowd grabbed him?", "In the temple", "On a ship", "In a synagogue in Rome", "At the market", "27, 30"],
     ["Who saved Paul from being beaten by the crowd?", "The Roman commander and his soldiers", "Peter and John", "The high priest", "Philip's daughters", "31-32"],
     ["What did Paul ask the commander to let him do?", "Speak to the people", "Go home", "Write a letter", "Eat a meal", "39"],
+    ["Which line best sums up Acts 21?", "Paul is seized in the temple in Jerusalem", "Saul meets Jesus on the road to Damascus", "Ananias and Sapphira lie, and an angel opens the prison", "Stephen speaks and is stoned to death", "1-40"],
   ],
   22: [
     ["In what language did Paul speak to the crowd?", "The Hebrew dialect", "Latin", "Greek", "Egyptian", "2"],
@@ -190,6 +211,7 @@ export default {
     ["What did Ananias tell Paul he would be to everyone?", "A witness of what he had seen and heard", "A ruler", "A judge", "A priest of the temple", "14-15"],
     ["What made the crowd shout for Paul's death?", "He said God sent him to the Gentiles", "He asked for money", "He insulted Caesar", "He would not speak", "21-22"],
     ["Why did the soldiers stop when they were about to whip Paul?", "He was a Roman citizen", "He began to pray", "It was too late at night", "The crowd left", "25-29"],
+    ["Which line best sums up Acts 22?", "Paul tells the crowd how he came to believe", "The Spirit comes at Pentecost, and Peter preaches", "Peter visits Cornelius after a vision of a sheet", "A riot breaks out over Artemis in Ephesus", "1-30"],
   ],
   23: [
     ["Who ordered that Paul be struck on the mouth?", "Ananias the high priest", "Felix", "The commander", "Gamaliel", "2"],
@@ -199,6 +221,7 @@ export default {
     ["Who found out about the plan and warned Paul?", "His sister's son", "Silas", "A guard", "Luke", "16"],
     ["To which governor was Paul sent?", "Felix", "Pilate", "Gallio", "Festus", "24"],
     ["When did the soldiers take Paul away?", "At night", "At noon", "At sunrise", "On the Sabbath morning", "23, 31"],
+    ["Which line best sums up Acts 23?", "A plot to kill Paul is discovered", "Seven are chosen to help serve food", "Peter explains why he ate with Gentiles", "Saul meets Jesus on the road to Damascus", "1-35"],
   ],
   24: [
     ["Which lawyer spoke against Paul?", "Tertullus", "Gallio", "Lysias", "Drusus", "1"],
@@ -208,6 +231,7 @@ export default {
     ["How did Felix feel when Paul spoke about judgment?", "Frightened", "Amused", "Sleepy", "Proud", "25"],
     ["What was Felix hoping Paul would give him?", "Money", "A letter", "Forgiveness", "A tent", "26"],
     ["How long did Felix leave Paul in custody?", "Two years", "Two weeks", "Six months", "Ten years", "27"],
+    ["Which line best sums up Acts 24?", "Paul stands before Felix", "An angel leads Peter out of prison", "Paul makes tents in Corinth", "The Spirit comes at Pentecost, and Peter preaches", "1-27"],
   ],
   25: [
     ["Who took the place of Felix as governor?", "Festus", "Agrippa", "Pilate", "Gallio", "1; see 24:27"],
@@ -216,6 +240,7 @@ export default {
     ["Which king came to visit Festus?", "Agrippa", "Herod the Great", "Aretas", "David", "13"],
     ["Who came with the king?", "Bernice", "Drusilla", "Lydia", "Rhoda", "13, 23"],
     ["What problem did Festus have about sending Paul to Rome?", "He had no clear charge to write", "He had no ship", "He had no soldiers", "He had lost Paul's letter", "26-27"],
+    ["Which line best sums up Acts 25?", "Paul appeals to Caesar", "Paul makes tents in Corinth", "Seven are chosen to help serve food", "Paul tells the crowd how he came to believe", "1-27"],
   ],
   26: [
     "y-act26",
@@ -225,6 +250,7 @@ export default {
     ["What did Festus shout at Paul?", "You are out of your mind!", "You are free!", "You are right!", "You must be silent!", "24"],
     ["What did Paul wish for everyone listening?", "That they would become as he was, except for the chains", "That they would go to Rome", "That they would become rich", "That they would forget him", "29"],
     ["What did Agrippa say to Festus about Paul?", "He might have been set free if he had not appealed to Caesar", "He should be put to death", "He was a spy", "He should be sent home to Tarsus", "32"],
+    ["Which line best sums up Acts 26?", "Paul speaks to King Agrippa", "A riot breaks out over Artemis in Ephesus", "Philip explains Isaiah to an Ethiopian official", "The Spirit comes at Pentecost, and Peter preaches", "1-32"],
   ],
   27: [
     ["Which centurion was in charge of Paul?", "Julius", "Cornelius", "Claudius", "Marcus", "1"],
@@ -235,6 +261,7 @@ export default {
     ["What did Paul do in front of everyone before daybreak?", "He took bread, gave thanks and ate", "He jumped into the sea", "He took the wheel", "He wrote a letter", "33-35"],
     ["How many people were on the ship?", "276", "12", "120", "1,000", "37"],
     ["How many people were lost in the shipwreck?", "None", "Two", "Twelve", "Half of them", "44"],
+    ["Which line best sums up Acts 27?", "Paul is shipwrecked in a storm", "Stephen speaks and is stoned to death", "A lame man is healed at the temple gate", "Jesus goes up to heaven, and Matthias is chosen", "1-44"],
   ],
   28: [
     "act11", "x-act28",
@@ -244,5 +271,6 @@ export default {
     ["What did Paul do when believers came to meet him near Rome?", "He thanked God and took courage", "He wept in fear", "He turned back", "He hid", "15"],
     ["How did Paul live in Rome?", "In his own rented house, with a soldier guarding him", "In Caesar's palace", "In a tent by the river", "In the temple", "16, 30"],
     ["What was Paul doing at the very end of Acts?", "Preaching the kingdom of God and teaching about Jesus", "Sailing home", "Building a church hall", "Waiting in silence", "31"],
+    ["Which line best sums up Acts 28?", "Paul is bitten by a snake on Malta and reaches Rome", "Peter and John are warned not to speak about Jesus", "People in Lystra think Paul and Barnabas are gods", "Ananias and Sapphira lie, and an angel opens the prison", "1-31"],
   ],
 };

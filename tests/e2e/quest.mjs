@@ -43,9 +43,10 @@ try {
   // Answer right or wrong, using the question bank to know which is which.
   const answerIt = async (right) =>
     page.evaluate(async (want) => {
-      const { TRIVIA } = await import("/js/games/trivia-bank.js");
+      const { gameQuestions } = await import("/js/games/question-pool.js");
       const qText = document.querySelector(".q-card p").textContent;
-      const q = TRIVIA.find((x) => x.q === qText);
+      const from = document.querySelector(".q-card .q-from")?.textContent;
+      const q = gameQuestions().find((x) => x.q === qText && x.from === from);
       const btn = [...document.querySelectorAll(".q-choice")].find(
         (b) => !b.disabled && (Number(b.dataset.k) === q.a) === want,
       );
