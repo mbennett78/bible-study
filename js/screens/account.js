@@ -183,6 +183,8 @@ export function renderAccount() {
 }
 
 // "Bring in progress from my other devices". It only adds: nothing on this device is removed.
+//   1. Bring back anything this device holds from an older account with the same email.
+//   2. Add what the account's backup has, then save it all to the account.
 async function bringInProgress() {
   const out = $("#mergeMsg");
   out.textContent = "Checking…";
@@ -193,11 +195,13 @@ async function bringInProgress() {
     out.textContent = "Couldn't reach your account just now. Please try again in a minute.";
     return;
   }
-  if (!b?.data) {
+  const older = store.bringFromOldAccount();
+  if (!b?.data && !older) {
     out.textContent = "No other saved progress yet.";
     return;
   }
-  store.mergeFrom(b.data);
+  if (b?.data) store.mergeFrom(b.data);
+  if (older) applyAppearance();
   await backupNow();
   out.textContent =
     "Done ✓ Progress from your other devices is here too. Nothing on this device was removed.";

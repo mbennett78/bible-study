@@ -178,6 +178,7 @@ function checkWaiting() {
     if (!user || !signedInUser) return false;
     setWaiting("");
     setSignedInUser({ ...user, email });
+    store.setOwnerEmail(email);
     renderAccount();
     setupAccountButton();
     emailChanged(email);

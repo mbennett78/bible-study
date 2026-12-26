@@ -1,26 +1,29 @@
-// Sunday sermons, on the main menu bar: churches to watch from home, on their own channels.
+// Sermons, on the main menu bar: churches to watch from home, from their own channels.
 //
 // The list is private to the family. It is kept in Supabase and read only after signing in, so
 // no church is named in this code. Only the organizer can change it.
 import { churchList, isOrganizer, saveChurchList } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { channelId, openSermon } from "./sermon-player.js";
 
-let churches = []; // [{ id, name, link, when }], as last read from the family's list
+let churches = []; // [{ id, name, link, when, first }], as last read from the family's list
 let problem = ""; // why the list couldn't be read, if it couldn't: "setup", "signin", "offline" or "busy"
 let organizer = false;
 
 // What to say when there's no list to show.
 const PROBLEM_SAYS = {
-  setup: "Sunday sermons isn't switched on yet.",
+  setup: "Sermons isn't switched on yet.",
   signin: "Please sign in to see the list of churches.",
   offline: "Couldn't connect. Check your internet and try again.",
   busy: "Something went wrong. Please try again in a minute.",
 };
 
-// A typed web address, tidied up, or "" when it isn't a safe https one.
+// A typed web address, tidied up, or "" when it isn't a safe https one. A YouTube channel's id by
+// itself (YouTube's own "Copy channel ID") becomes that channel's address.
 export function churchLink(typed) {
   const text = String(typed || "").trim();
+  if (/^UC[\w-]{22}$/.test(text)) return `https://www.youtube.com/channel/${text}`;
   try {
     const url = new URL(/^https?:\/\//i.test(text) ? text.replace(/^http:/i, "https:") : `https://${text}`);
     return url.protocol === "https:" && url.hostname.includes(".") ? url.href : "";
@@ -32,12 +35,19 @@ export function churchLink(typed) {
 // A plain church, drawn in the app's own style, so no church's logo is copied.
 const CHURCH_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v5M10 4.5h4M6 20v-7.5l6-5 6 5V20zM10 20v-4a2 2 0 0 1 4 0v4M3.5 20v-4.5L6 14M20.5 20v-4.5L18 14M2.5 20h19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-// One church: an icon in one of the look's colors, its name, when it meets, a way to pick it, and a
-// link to its channel. Everyone's row is the same.
+// One church: an icon in one of the look's colors, its name, when it meets, and a way to pick it.
+// Tapping it plays the newest video here, or opens its page when the link isn't one that can play here.
 function rowHtml(church, i) {
   const mine = church.id === store.get("myChurch");
+  const link = churchLink(church.link),
+    here = Boolean(channelId(link)),
+    words = `<span class="ch-icon">${CHURCH_ICON}</span><span class="ch-words"><strong>${esc(church.name)}</strong>${church.when ? `<small>${esc(church.when)}</small>` : ""}</span><span class="ch-go">${here ? "Watch ▸" : "Watch ↗"}</span>`;
   return `<li>
-    <a class="ch-watch" data-tone="${(i % 4) + 1}" href="${esc(churchLink(church.link))}" target="_blank" rel="noopener"><span class="ch-icon">${CHURCH_ICON}</span><span class="ch-words"><strong>${esc(church.name)}</strong>${church.when ? `<small>${esc(church.when)}</small>` : ""}</span><span class="ch-go">Watch ↗</span></a>
+    ${
+      here
+        ? `<button type="button" class="ch-watch" data-tone="${(i % 4) + 1}" data-watch="${esc(church.id)}">${words}</button>`
+        : `<a class="ch-watch" data-tone="${(i % 4) + 1}" href="${esc(link)}" target="_blank" rel="noopener">${words}</a>`
+    }
     <button type="button" class="ch-pick" data-pick="${esc(church.id)}" aria-pressed="${mine}" aria-label="${mine ? "My church" : "Make this my church"}: ${esc(church.name)}">${mine ? "★" : "☆"}</button></li>`;
 }
 
@@ -51,6 +61,7 @@ function editHtml() {
   return `<details class="ch-edit"><summary>Add or remove a church <small>Only you see this</small></summary>
     <label class="field">Church name<input id="chName" type="text" autocomplete="off" maxlength="80"></label>
     <label class="field">Its YouTube channel or website<input id="chLink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" maxlength="300" placeholder="https://"></label>
+    <p class="small-print">To play inside the app, a church needs its YouTube channel ID. On its YouTube page tap <strong>more</strong>, then <strong>Share channel</strong>, then <strong>Copy channel ID</strong>, and paste that here. Any other link opens outside the app.</p>
     <label class="field">When it's on (optional)<input id="chWhen" type="text" autocomplete="off" maxlength="80" placeholder="Sundays at 10:30 AM"></label>
     <button type="button" class="small" id="chAdd">Add this church</button>
     <p class="small-print" id="chMsg" role="status"></p>
@@ -79,6 +90,12 @@ function draw({ editing = false } = {}) {
     ${editHtml()}`;
   if (editing) page.querySelector(".ch-edit").open = true;
   // 3. The buttons
+  page.querySelectorAll("[data-watch]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const church = churches.find((c) => c.id === b.dataset.watch);
+      openSermon({ ...church, link: churchLink(church.link) });
+    }),
+  );
   page.querySelectorAll("[data-pick]").forEach((b) =>
     b.addEventListener("click", () => {
       store.set("myChurch", b.dataset.pick === mine ? "" : b.dataset.pick);

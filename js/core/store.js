@@ -69,7 +69,7 @@ const defaults = {
   pathStarted: {}, // { chronological: iso }
   pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
-  myChurch: "", // the id of the church they keep at the top of Sunday sermons
+  myChurch: "", // the id of the church they keep at the top of Sermons
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
   contrast: false, // high contrast words
@@ -99,6 +99,7 @@ const defaults = {
   graphics: "full", // "full" | "simple" (no cartoon faces or characters) | "none"
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
+  ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again
   archives: [], // past walks: { id, pathId, started, ended, reads, finished }
 };
 
@@ -225,6 +226,18 @@ if (typeof window !== "undefined") {
 // Whose device it is after an account was deleted: nobody's, until the next person signs in.
 const NOBODY = "nobody";
 
+// Copies set aside under an account the same person had before (same email) go too, or joining again
+// would bring them back. Only copies older than the deleted one: a newer one is a fresh start they
+// made afterwards, and is theirs to keep.
+function forgetOlderAccounts(gone) {
+  if (!gone?.ownerEmail) return;
+  for (const k of Object.keys(localStorage)) {
+    if (!k.startsWith(`${KEY}:person:`)) continue;
+    const copy = JSON.parse(localStorage.getItem(k));
+    if (copy?.ownerEmail === gone.ownerEmail && !(copy.savedAt > gone.savedAt)) localStorage.removeItem(k);
+  }
+}
+
 // Settings that belong to the device, not the person: kept when someone else signs in.
 const DEVICE_KEYS = [
   "apiBibleKey",
@@ -238,6 +251,14 @@ const DEVICE_KEYS = [
   "theme",
 ];
 
+// What stays as it is when saved data is brought in: the Bible keys, and whose device this is.
+const keptOnRestore = () => ({
+  apiBibleKey: state.apiBibleKey,
+  esvKey: state.esvKey,
+  owner: state.owner,
+  ownerEmail: state.ownerEmail,
+});
+
 // Combined piece by piece in mergeFrom, or true only of this device.
 const SYNCED_APART = [
   "dataVersion",
@@ -247,6 +268,7 @@ const SYNCED_APART = [
   "style",
   "lookPicked",
   "owner",
+  "ownerEmail",
   "read",
   "favorites",
   "visits",
@@ -547,7 +569,7 @@ export const store = {
     state.modes = { ...state.modes, [name]: on };
     save();
   },
-  exportJSON: () => JSON.stringify({ ...state, apiBibleKey: "", esvKey: "" }, null, 2),
+  exportJSON: () => JSON.stringify({ ...state, apiBibleKey: "", esvKey: "", ownerEmail: "" }, null, 2),
   // Account backup: everything except Bible keys.
   snapshot: () => ({ ...structuredClone(state), apiBibleKey: "", esvKey: "" }),
   // No reading, notes or journal yet (in this device's data, or in a backup's).
@@ -560,7 +582,7 @@ export const store = {
     !Object.keys(d.favorites || {}).length &&
     !Object.values(d.pathRead || {}).some((m) => Object.keys(m || {}).length),
   restore(data) {
-    state = fromSaved(data, { apiBibleKey: state.apiBibleKey, esvKey: state.esvKey, owner: state.owner });
+    state = fromSaved(data, keptOnRestore());
     save();
   },
   // Brings in progress from another device without losing anything here: read marks, favorites,
@@ -735,8 +757,11 @@ export const store = {
   // screens are still open: nothing more is saved until the app opens again, so a note on the
   // screen can't be written back.
   forgetPerson(id, { closing = false } = {}) {
+    const mine = `${KEY}:person:${id}`;
     try {
-      localStorage.removeItem(`${KEY}:person:${id}`);
+      const gone = state.owner === id ? state : JSON.parse(localStorage.getItem(mine));
+      localStorage.removeItem(mine);
+      forgetOlderAccounts(gone);
       if (state.owner !== id) return;
       const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
       state = fromSaved({ dataVersion: DATA_VERSION }, { ...device, owner: NOBODY });
@@ -748,11 +773,38 @@ export const store = {
       /* storage blocked */
     }
   },
+  // Remembers the email of whoever is signed in here.
+  setOwnerEmail(email) {
+    const plain = String(email || "")
+      .trim()
+      .toLowerCase();
+    if (!plain || state.ownerEmail === plain) return;
+    state.ownerEmail = plain;
+    save();
+  },
+  // An account that was removed and made again is a new account to Supabase, even with the same
+  // email, so what was written under the old one is set aside on this device by switchPerson().
+  // Brings that writing back. Returns true if there was any.
+  bringFromOldAccount() {
+    let found = false;
+    try {
+      for (const k of Object.keys(localStorage)) {
+        if (!k.startsWith(`${KEY}:person:`)) continue;
+        const old = JSON.parse(localStorage.getItem(k));
+        if (!state.ownerEmail || old?.ownerEmail !== state.ownerEmail) continue;
+        found = true;
+        this.mergeFrom(old, { settings: true });
+      }
+    } catch {
+      /* storage blocked */
+    }
+    return found;
+  },
   // Loads a backup file someone chose. Refuses anything that isn't one.
   importJSON(text) {
     const data = JSON.parse(text);
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not a backup");
-    state = fromSaved(data, { apiBibleKey: state.apiBibleKey, esvKey: state.esvKey, owner: state.owner });
+    state = fromSaved(data, keptOnRestore());
     save();
   },
 };

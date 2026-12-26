@@ -180,6 +180,7 @@ try {
   );
   check("everything they wrote is still there", Boolean((await store(page)).entries.e1));
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:auth")).user.email);
+  check("so does the saved writing", (await store(page)).ownerEmail === "mary.new@example.com");
   check("this device remembers the new email", saved === "mary.new@example.com", saved);
 
   // 3. Opening the link here isn't mistaken for "Forgot your password?".
@@ -207,7 +208,13 @@ try {
   // 4. Deleting: a wrong password, or no signal, deletes nothing.
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem("bible-study:v1"));
-    const dads = { ...s, owner: "dad", name: "Dad", entries: { d1: { kind: "day", text: "Dad's own." } } };
+    const dads = {
+      ...s,
+      owner: "dad",
+      ownerEmail: "dad@example.com",
+      name: "Dad",
+      entries: { d1: { kind: "day", text: "Dad's own." } },
+    };
     localStorage.setItem("bible-study:v1:person:dad", JSON.stringify(dads));
   });
   await page.click("#deleteAccount");
@@ -287,7 +294,12 @@ try {
     const all = await d.page.evaluate(() => JSON.stringify(localStorage));
     const gate = await d.page.$eval("#gate", (g) => !g.hidden);
     await d.ctx.close();
-    return { gate, hers: all.includes("planted the oak"), dads: all.includes("Dad's own.") };
+    return {
+      gate,
+      hers: all.includes("planted the oak"),
+      dads: all.includes("Dad's own."),
+      fresh: all.includes("A fresh start."),
+    };
   };
   const dadSeed = {
     ...seed,
@@ -309,6 +321,20 @@ try {
     !shared.hers && shared.dads && !shared.gate,
     JSON.stringify(shared),
   );
+  // Copies from an account they had before go too; a fresh start made after deleting stays.
+  const copy = (words, savedAt) => ({
+    ...seed,
+    ownerEmail: "mary@example.com",
+    savedAt,
+    entries: { e: { kind: "day", text: words } },
+  });
+  const again = await device("dad", dadSeed, {
+    "bible-study:v1:person:mary": copy("planted the oak", "2026-12-02T00:00:00.000Z"),
+    "bible-study:v1:person:maryold": copy("planted the oak", "2026-12-01T00:00:00.000Z"),
+    "bible-study:v1:person:marynew": copy("A fresh start.", "2026-12-03T00:00:00.000Z"),
+  });
+  check("an older account with the same email is cleared too", !again.hers, JSON.stringify(again));
+  check("but a new account made afterwards is kept", again.fresh, JSON.stringify(again));
   // Never by mistake: signed out, removed by the organizer, or no answer.
   const signedOut = await device(null, dadSeed);
   check("someone who only signed out keeps everything", signedOut.dads, JSON.stringify(signedOut));
