@@ -171,10 +171,10 @@ try {
   await page.click("#proofGo");
   await page.waitForTimeout(700);
   await page.fill("#newCode", "12");
-  await page.click("#newCodeForm button");
+  await page.click("#newCodeForm button[type=submit]");
   check("a short passcode is caught", /4 to 8 numbers/.test(await text("#newCodeMsg")));
   await page.fill("#newCode", "7777");
-  await page.click("#newCodeForm button");
+  await page.click("#newCodeForm button[type=submit]");
   await page.waitForTimeout(400);
   check(
     "the journal opens with every entry there",
