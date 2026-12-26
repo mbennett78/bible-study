@@ -2,6 +2,9 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  dict_gleaning: { text: "Bible dictionaries on \"Gleaning\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/g/gleaning.htm" },
+  dict_ephah: { text: "Bible dictionaries on \"Ephah\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/e/ephah.htm" },
+  com_ruth_2_17: { text: "Commentaries on Ruth 2:17, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/ruth/2-17.htm" },
   block: "Daniel I. Block, Judges, Ruth, New American Commentary 6 (Broadman & Holman, 1999).",
   hubbard: "Robert L. Hubbard Jr., The Book of Ruth, New International Commentary on the Old Testament (Eerdmans, 1988).",
   younger: "K. Lawson Younger Jr., Judges and Ruth, NIV Application Commentary (Zondervan, 2002).",
@@ -27,8 +30,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
       ["2:20", "One of our redeemers", "A redeemer was a close relative with the right to buy back family land and care for a widow. Naomi's hope comes back to life."],
     ],
     bg: [
-      ["Leaving some for the hungry", "God told farmers not to pick their fields completely clean. What was left at the edges and what fell on the ground was for the poor, the stranger, the orphan and the widow (Leviticus 19:9-10; Deuteronomy 24:19). Ruth was poor, a stranger and a widow. She was doing just what God's law allowed.", "strong", ["hubbard", "block"]],
-      ["How much Ruth carried home", "At the end of the day Ruth had about an ephah of barley (2:17). That is about 30 pounds, much more than a person would usually gather in one day. Boaz had told his workers to drop extra stalks for her on purpose (2:16).", "good", ["hubbard", "younger"]],
+      ["Leaving some for the hungry", "God told farmers not to pick their fields completely clean. What was left at the edges and what fell on the ground was for the poor, the stranger, the orphan and the widow (Leviticus 19:9-10; Deuteronomy 24:19). Ruth was poor, a stranger and a widow. She was doing just what God's law allowed.", "strong", ["dict_gleaning"]],
+      ["How much Ruth carried home", "At the end of the day Ruth had about an ephah of barley (2:17). That is nearly six gallons of grain, a lot for one day of gathering leftovers. Boaz had told his workers to drop extra stalks for her on purpose (2:16).", "good", ["dict_ephah", "com_ruth_2_17"]],
     ],
     w: [["גֹּאֵל", "go'el", "H1350", "kinsman-redeemer", "A close relative responsible to buy back family land, free a relative from slavery or carry on a dead man's name (Leviticus 25:25). The Bible calls God Israel's Redeemer (Isaiah 41:14).", ["halot", "hubbard"]]],
     refs: [["LEV.19", "Leviticus 19:9-10", "Leave the gleanings"], ["PSA.91", "Psalm 91:4", "Under His wings you may seek refuge"]],

@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  dict_cush: { text: "Bible dictionaries on \"Cush\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/c/cush.htm" },
+  com_zephaniah_3_10: { text: "Commentaries on Zephaniah 3:10, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/zephaniah/3-10.htm" },
   robertson: "O. Palmer Robertson, The Books of Nahum, Habakkuk, and Zephaniah, New International Commentary on the Old Testament (Eerdmans, 1990).",
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   baker2: "David W. Baker, Nahum, Habakkuk and Zephaniah, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
@@ -41,7 +43,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["3:17", "He will rejoice over you with shouts of joy", "The LORD your God is with you, a mighty Savior. He delights in you, quiets you with His love, and rejoices over you with singing."],
       ["3:20", "I will give you renown and praise among all the peoples", "God will bring His people home and give them honor and praise among all the peoples of the earth."],
     ],
-    bg: [["From beyond the rivers of Ethiopia", "\"Ethiopia\" here is Cush, the land south of Egypt along the Nile, in today's Sudan. To people in Jerusalem it was about as far away as anyone could go. Zephaniah says that worshipers will come to God even from there (3:10). In Acts 8 a man from that same part of the world comes to worship and learns about Jesus.", "good", ["robertson", "baker2"]]],
+    bg: [["From beyond the rivers of Ethiopia", "\"Ethiopia\" here is Cush, the land south of Egypt along the Nile, in today's Sudan. For people in Jerusalem it was very far away. Zephaniah says that worshipers will come to God even from there (3:10). In Acts 8 a man from that same part of the world comes to worship and learns about Jesus.", "good", ["dict_cush", "com_zephaniah_3_10"]]],
     w: [["רָנַן", "ranan", "H7442", "to sing, shout for joy", "Used of a joyful ringing cry. In 3:14 Zion sings; in 3:17 God Himself sings over her.", ["halot", "robertson"]]],
     refs: [["GEN.11", "Genesis 11:1-9", "Babel"], ["ACT.2", "Acts 2", "Many languages praise God"], ["ISA.62", "Isaiah 62:5", "God rejoices over you"], ["LUK.15", "Luke 15:7", "Joy in heaven"]],
   },

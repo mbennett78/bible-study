@@ -2,6 +2,13 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_mark_6_39: { text: "Commentaries on Mark 6:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/6-39.htm" },
+  dict_barley: { text: "Bible dictionaries on \"Barley\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/barley.htm" },
+  web_flowers: { text: "The Flowers Tell the Seasons, Times of Israel", url: "https://blogs.timesofisrael.com/the-flowers-tell-the-seasons/" },
+  com_mark_6_48: { text: "Commentaries on Mark 6:48, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/6-48.htm" },
+  web_jericho: { text: "Jericho, Wikipedia", url: "https://en.wikipedia.org/wiki/Jericho" },
+  web_jerroad: { text: "The Road from Jericho, Bible Hub", url: "https://biblehub.com/topical/t/the_road_from_jericho.htm" },
+  com_mark_10_13: { text: "Commentaries on Mark 10:13, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/10-13.htm" },
   france: "R. T. France, The Gospel of Mark, New International Greek Testament Commentary (Eerdmans, 2002).",
   lane: "William L. Lane, The Gospel of Mark, New International Commentary on the New Testament (Eerdmans, 1974).",
   stein: "Robert H. Stein, Mark, Baker Exegetical Commentary on the New Testament (Baker Academic, 2008).",
@@ -93,8 +100,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["6:50", "Take courage; it is I, do not be afraid", "\"It is I\" is literally \"I am,\" an echo of God's name (Exodus 3:14). Jesus walks on the sea and calms His frightened friends."],
     ],
     bg: [
-      ["Green grass", "Mark is the only one who says that the grass was green (6:39). In Israel the hills are green for only a short time, in late winter and spring. John says it was near Passover, which is in the spring (John 6:4), and that the boy's loaves were barley, the bread of poorer families (John 6:9). The little details fit together.", "good", ["lane", "bauckham"]],
-      ["The fourth watch of the night", "People split the night into watches, the hours when guards took turns staying awake. The Romans had four of them. The fourth was from about three to six in the morning (6:48). The disciples had been rowing for most of the night when Jesus came to them.", "strong", ["france", "lane"]],
+      ["Green grass", "Mark is the only one who says that the grass was green (6:39). In Israel the grass is green in winter and spring, and by summer it is dry and brown. John says it was near Passover, which is in the spring (John 6:4), and that the boy's loaves were barley, the bread of poorer families (John 6:9). The little details fit together.", "good", ["com_mark_6_39", "dict_barley", "web_flowers"]],
+      ["The fourth watch of the night", "People split the night into watches, the hours when guards took turns staying awake. The Romans had four of them. The fourth was from about three to six in the morning (6:48). The disciples had been rowing for most of the night when Jesus came to them.", "strong", ["com_mark_6_48"]],
     ],
     w: [["τέκτων", "tektōn", "G5045", "builder, craftsman", "A worker in wood or stone. In a region of stone houses, Jesus may have built with both.", ["bdag", "france"]]],
     refs: [["JHN.6", "John 6:1-21", "Feeding and walking on water"], ["NUM.27", "Numbers 27:17", "Sheep without a shepherd"], ["EXO.3", "Exodus 3:14", "I AM"], ["MAT.14", "Matthew 14:1-12", "John beheaded"]],
@@ -151,8 +158,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["10:52", "Your faith has made you well", "Blind Bartimaeus refused to stop calling out. Healed, he does not go home but follows Jesus on the road to Jerusalem."],
     ],
     bg: [
-      ["The long climb from Jericho", "Jericho is one of the lowest cities on earth, more than 800 feet below sea level. Jerusalem is up in the hills. The road between them was about 18 miles long and climbed more than 3,000 feet through dry, rocky country. When Bartimaeus followed Jesus \"on the road\" (10:52), this is where they were going.", "strong", ["france", "lane"]],
-      ["Children in Jesus' time", "Families loved their children, but in public children were expected to stay out of the way of an important teacher. That is why the disciples tried to send them off. Jesus did the opposite. He called them over, took them in His arms and blessed them (10:16).", "good", ["lane", "stein"]],
+      ["The long climb from Jericho", "Jericho is the lowest city on earth, more than 800 feet below sea level. Jerusalem is up in the hills. The road between them was at least 15 miles long and climbed more than 3,000 feet through dry, rocky country. When Bartimaeus followed Jesus \"on the road\" (10:52), this is where they were going.", "strong", ["web_jericho", "web_jerroad"]],
+      ["Children in Jesus' time", "Why did the disciples try to send the children off? Mark doesn't say. Perhaps they thought Jesus was too important or too busy to be bothered. Jesus did the opposite. He called them over, took them in His arms and blessed them (10:16).", "good", ["com_mark_10_13"]],
     ],
     w: [["λύτρον", "lytron", "G3083", "ransom", "The price paid to free a slave or captive. Jesus says His life is that price.", ["bdag", "france"]]],
     refs: [["GEN.2", "Genesis 2:24", "The two become one flesh"], ["ISA.53", "Isaiah 53:10-12", "He bore the sin of many"], ["1TI.2", "1 Timothy 2:6", "A ransom for all"], ["LUK.18", "Luke 18:15-43", "The same events"]],
