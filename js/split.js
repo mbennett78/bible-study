@@ -1,0 +1,175 @@
+// The split screen: Bible text on one side, verse-by-verse notes on the other. The notes sit
+// below the text on an upright screen and beside it on a sideways one. A bar between the two
+// drags to give either side more room; dragged nearly shut, it closes.
+//
+// The notes keep up with the verse being read. Scrolling the notes themselves lets go, so
+// someone can read ahead, and "Follow my place" joins the two again.
+//
+// It knows nothing about the rest of the app, so the same code runs in the sample page:
+//   reader()     the element holding the Bible text
+//   top()        where the readable part of the page starts, in pixels from the top
+//   left()       how much of the left edge a side menu takes, in pixels
+//   content()    { title, items: [{ start, end, ref, html }], foot } or null while loading
+//   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
+//   onClose()    the ✕ was tapped, or the bar was dragged shut
+const MIN = 0.2, SHUT = 0.13, MAX = 0.78, BIG = 0.75;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const MARKS = ".v, .verse-num, .chapter-num, [data-number]";
+const numOf = (m) => (m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10) || 0);
+
+export function createSplit({ reader, top, left = () => 0, content, size, onClose }) {
+  const pane = Object.assign(document.createElement("aside"), { id: "splitPane", className: "split-pane", hidden: true });
+  pane.setAttribute("aria-label", "Verse notes");
+  pane.innerHTML = `<div class="sp-bar" role="separator" tabindex="0" aria-label="Size of the notes. Drag, or use the arrow keys." aria-valuemin="${MIN * 100}" aria-valuemax="${MAX * 100}"><span aria-hidden="true"></span></div>
+    <div class="sp-head"><strong class="sp-title"></strong><button type="button" class="sp-follow" hidden>Follow my place</button><button type="button" class="ws-close sp-x" aria-label="Close the notes">✕</button></div>
+    <div class="sp-body" tabindex="0" role="region" aria-label="Notes"></div>`;
+  document.body.append(pane);
+  const bar = pane.querySelector(".sp-bar"), body = pane.querySelector(".sp-body"), again = pane.querySelector(".sp-follow");
+  let items = [], following = true, now = null, pinned = null, before = null;
+
+  const isOpen = () => !pane.hidden;
+  const sideways = () => window.innerWidth > window.innerHeight && window.innerWidth >= 560;
+  const key = () => (sideways() ? "wide" : "tall");
+  const share = () => Math.min(MAX, Math.max(MIN, size()?.[key()] || 0.42));
+
+  function layout() {
+    if (!isOpen()) return;
+    const side = sideways();
+    document.body.classList.toggle("split-side", side);
+    document.documentElement.style.setProperty("--split", `${Math.round(share() * (side ? window.innerWidth : window.innerHeight))}px`);
+    document.documentElement.style.setProperty("--split-top", `${Math.max(0, Math.round(top()))}px`);
+    document.documentElement.style.setProperty("--split-left", `${Math.round(left())}px`);
+    bar.setAttribute("aria-orientation", side ? "vertical" : "horizontal");
+    bar.setAttribute("aria-valuenow", String(Math.round(share() * 100)));
+  }
+  const resize = (v) => { size({ ...size(), [key()]: Math.min(MAX, Math.max(MIN, v)) }); layout(); follow(); };
+
+  /* ----- Keeping up with the reader ----- */
+  const marks = () => [...reader().querySelectorAll(MARKS)].filter((m) => !m.closest(".footnotes") && numOf(m));
+  // A line just under the top of the text. The last verses of a page may never scroll up that far,
+  // so over the last stretch the line moves down to meet them.
+  const lineAt = () => {
+    const t = Math.max(0, top()), tall = window.innerHeight - (sideways() ? 0 : pane.offsetHeight) - t, line = t + Math.max(36, tall * 0.08);
+    const left = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY), last = marks().at(-1);
+    const short = last ? last.getBoundingClientRect().top - left - line : 0; // how far the last verse stops below it
+    return short > 0 && left < short && window.scrollY > 0 ? line + short - left + 2 : line;
+  };
+  // The verse being read: the last one to start above that line.
+  function verseNow() {
+    if (pinned && Math.abs(window.scrollY - pinned.y) < 24) return pinned.v;
+    pinned = null;
+    const line = lineAt();
+    let v = 1;
+    for (const m of marks()) { if (m.getBoundingClientRect().top > line) break; v = numOf(m); }
+    return v;
+  }
+  function follow(jump = false) {
+    if (!isOpen() || !items.length) return;
+    const v = verseNow();
+    let i = items.findIndex((x) => v >= x.start && v <= x.end);
+    if (i < 0) i = items.findLastIndex((x) => x.start <= v); // between two notes: the one just read
+    const el = i < 0 ? null : body.querySelector(`[data-i="${i}"]`);
+    if (el === now && !jump) return;
+    now?.classList.remove("is-now");
+    now = el;
+    now?.classList.add("is-now");
+    if (!following) return;
+    const still = jump || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off";
+    body.scrollTo({ top: el ? el.offsetTop - 6 : 0, behavior: still ? "auto" : "smooth" });
+  }
+  function setFollowing(on) { following = on; again.hidden = on; if (on) follow(true); }
+  function goTo(v) {
+    const m = marks().find((x) => numOf(x) === v);
+    if (!m) return;
+    window.scrollTo(0, window.scrollY + m.getBoundingClientRect().top - lineAt() + 6);
+    pinned = { v, y: window.scrollY };
+    m.classList.add("verse-flash");
+    setTimeout(() => m.classList.remove("verse-flash"), 2600);
+    setFollowing(true);
+  }
+
+  /* ----- What's in it ----- */
+  function render() {
+    if (!isOpen()) return;
+    const c = content();
+    items = c?.items || []; now = null; pinned = null;
+    pane.querySelector(".sp-title").textContent = c?.title || "Notes";
+    body.innerHTML = !c ? `<p class="muted">Loading the notes…</p>`
+      : items.length ? items.map((x, i) => `<article class="sp-note" data-i="${i}"><h3><button type="button" class="sp-ref" data-go="${x.start}" aria-label="Go to verse ${esc(x.ref)}">${esc(x.ref)}</button> ${esc(x.head)}</h3>${x.html}</article>`).join("") + (c.foot || "")
+      : `<p class="muted">There are no verse notes for this chapter yet.</p>`;
+    setFollowing(true);
+  }
+  body.addEventListener("click", (e) => { const b = e.target.closest(".sp-ref"); if (b) goTo(Number(b.dataset.go)); });
+  again.addEventListener("click", () => setFollowing(true));
+  // Only a person's own scrolling lets go, never the pane's.
+  const letGo = () => { if (following && items.length && body.scrollHeight > body.clientHeight) setFollowing(false); };
+  body.addEventListener("wheel", letGo, { passive: true });
+  body.addEventListener("touchmove", letGo, { passive: true });
+  body.addEventListener("keydown", (e) => { if (e.target === body && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) letGo(); });
+  let tick = 0;
+  window.addEventListener("scroll", () => { if (isOpen() && !tick) tick = requestAnimationFrame(() => { tick = 0; follow(); }); }, { passive: true });
+  window.addEventListener("resize", () => { layout(); follow(); });
+
+  /* ----- The bar between the two ----- */
+  const shareAt = (e) => (sideways() ? (window.innerWidth - e.clientX) / window.innerWidth : (pane.getBoundingClientRect().bottom - e.clientY) / window.innerHeight);
+  let from = null, moved = false, lastTap = 0;
+  bar.addEventListener("pointerdown", (e) => { from = shareAt(e); moved = false; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener("pointermove", (e) => {
+    if (from === null) return;
+    const s = shareAt(e);
+    if (!moved && Math.abs(s - from) < 0.01) return;
+    moved = true;
+    pane.classList.toggle("is-closing", s < SHUT);
+    resize(s);
+  });
+  const drop = (e) => {
+    if (from === null) return;
+    const s = shareAt(e), was = from;
+    from = null;
+    pane.classList.remove("is-closing");
+    if (moved && e.type === "pointerup" && s < SHUT) { size({ ...size(), [key()]: Math.max(MIN, was) }); onClose(); return; }
+    if (moved || e.type !== "pointerup") return;
+    // Two quick taps: the notes grow to most of the screen, and back.
+    if (e.timeStamp - lastTap < 400) { lastTap = 0; if (share() < BIG - 0.02) { before = share(); resize(BIG); } else resize(before || 0.42); } else lastTap = e.timeStamp;
+  };
+  bar.addEventListener("pointerup", drop);
+  bar.addEventListener("pointercancel", drop);
+  bar.addEventListener("keydown", (e) => {
+    const d = { ArrowUp: 0.05, ArrowLeft: 0.05, ArrowDown: -0.05, ArrowRight: -0.05 }[e.key];
+    if (d) { e.preventDefault(); resize(share() + d); }
+  });
+  pane.querySelector(".sp-x").addEventListener("click", () => onClose());
+
+  return {
+    isOpen, render, layout,
+    setOpen(open) {
+      if (open === isOpen()) return;
+      pane.hidden = !open;
+      document.body.classList.toggle("split-on", open);
+      if (open) { layout(); render(); } else { document.body.classList.remove("split-side"); items = []; now = null; }
+    },
+  };
+}
+
+// The notes for one chapter, as the pane shows them: the full set when there is one, or the
+// chapter's usual study notes. `more` turns a view's source keys into links.
+export function splitContent({ title, chapter, full, books, usual, more = () => "" }) {
+  const quotes = (old = []) => old.map(([k, t]) => `<p><b>${esc(books[k].who)}:</b> ${esc(t)}</p>`).join("");
+  const today = (list) => (list?.length ? `<details><summary>Free teaching online</summary>${list.map((x) => `<p><b>${esc(x.who)}:</b> ${esc(x.say)} <a href="${esc(x.url)}" target="_blank" rel="noopener">Open the full lesson</a></p>`).join("")}</details>` : "");
+  // What the writers share always comes before where they part.
+  const sides = (s) => (s ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}${more(w.src)}</details>`).join("")}</div>` : "");
+  const refOf = (n) => `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`;
+  const keys = (n) => [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])].map(([k]) => k);
+  if (full) return {
+    title,
+    // Scholars and views: the same entries, gathered by the question each one answers.
+    views: full.filter((n) => n.sides).map((n) => ({ start: n.v[0], ref: refOf(n), head: n.sides.ask, html: sides(n.sides) })),
+    items: full.map((n) => ({ start: n.v[0], end: n.v[1], ref: refOf(n), head: n.head,
+      html: `<p>${esc(n.text)}</p>${sides(n.sides)}${n.old?.length ? `<details><summary>${n.sides ? "More from the writers" : "What preachers and teachers said"}</summary>${quotes(n.old)}</details>` : ""}${today(n.today)}` })),
+    foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The preachers' and teachers' books are free for anyone to use. Words in quotation marks after a writer's name are theirs; the rest is a summary. Under "Free teaching online" we only summarize, and link to the teacher's own website.</p>${Object.keys(books).filter((k) => full.some((n) => keys(n).includes(k))).map((k) => `<p>${esc(books[k].text)}</p>`).join("")}</details>`,
+  };
+  return {
+    title,
+    items: (usual || []).flatMap((n) => { const m = String(n.ref || "").match(/^(\d+):(\d+)(?:\s*[-–]\s*(\d+))?/); return m && Number(m[1]) === Number(chapter) ? [{ start: Number(m[2]), end: Number(m[3] || m[2]), ref: n.ref, head: n.head, html: `<p>${esc(n.text)}</p>` }] : []; }),
+  };
+}

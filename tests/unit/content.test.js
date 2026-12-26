@@ -9,6 +9,7 @@ import { INTROS } from "../../js/intros.js";
 import { DAILY_VERSES, DEVOTIONS, dailyToday } from "../../js/daily.js";
 import { GLOSSARY, glossFor } from "../../js/glossary.js";
 import { NOTES, EVIDENCE } from "../../js/notes.js";
+import { OLD_BOOKS, VERSE_NOTES } from "../../js/verse-notes.js";
 
 const verseExists = (book, chapter, verse) => {
   const f = new URL(`../../data/strongs/${book}.${chapter}.json`, import.meta.url);
@@ -175,5 +176,22 @@ test("deeper notes add to the most-read chapters without repeating a verse note"
       assert.deepEqual(nums, [...nums].sort((a, c) => a - c), `${key}: verse notes out of order`);
       for (const r of x.v || []) assert.equal(refs.filter((q) => q === r[0]).length, 1, `${key}: ${r[0]} is noted twice`);
     }
+  }
+});
+
+test("split screen notes cover every verse in order, and name the books they use", () => {
+  for (const [key, notes] of Object.entries(VERSE_NOTES)) {
+    const [book, chapter] = key.split(".");
+    let next = 1;
+    for (const n of notes) {
+      assert.equal(n.v[0], next, `${key}: a gap before ${n.v[0]}`);
+      assert.ok(n.v[1] >= n.v[0] && verseExists(book, Number(chapter), n.v[1]), `${key}:${n.v[1]}`);
+      assert.ok(n.head && n.text, `${key}:${n.v[0]}`);
+      if (n.sides) assert.ok(n.sides.ask && n.sides.share && n.sides.views.length > 1 && n.sides.views.every((w) => w.say && w.why), `${key}:${n.v[0]} sides`);
+      for (const [k, t] of [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])]) assert.ok(OLD_BOOKS[k] && t, `${key}:${n.v[0]} ${k}`);
+      for (const x of n.today || []) assert.ok(x.who && x.say && x.url.startsWith("https://"), `${key}:${n.v[0]} today`);
+      next = n.v[1] + 1;
+    }
+    assert.ok(!verseExists(book, Number(chapter), next), `${key}: verse ${next} has no note`);
   }
 });

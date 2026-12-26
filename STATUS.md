@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v434 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v435 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v435, approved by Melissa. A third way to read, Split screen (js/split.js): the notes sit under the Bible text, or beside it when the screen is sideways, and follow the verse being read; drag the bar to resize, ✕ closes. Romans 8 has a note on every verse (js/verse-notes.js), used by Verse by verse, Scholars and views, the follow-along card, the split screen and printing. Each view starts with what the writers share, then gives each side fairly. Older writers are quoted word for word from free books; today's teachers get our own short summary and a link that opens on a tap. New Testament Scholars and views opens with Melissa's line. Next: the rest of Romans, the New Testament, then the Old, a book at a time.
 - Fri Dec 25, CT: v434, from Melissa's notes. The seasonal looks go in the order they come in the year: Seasonal changes, Easter, Thanksgiving, Nativity, Christmas. Setup's look buttons are in one column, so A to Z reads straight down.
 - Fri Dec 25, CT: v433, from Melissa's notes. "Everything I've written" (writtenSheet in js/app.js), opened from the Journal and Notes pages: one list of journal entries and notes by month, like a table of contents, with search, journal or notes only, and newest or oldest first. Tap one to read it in full, change, print or delete it. Delete asks first and Undo puts it back. A locked journal's entries stay out of the list until the passcode is typed.
 - Fri Dec 25, CT: v432, from Melissa's notes. The Journal has two buttons, Journal and Notes (was Church notes; the saved kind is still "church"). On the Notes page those and General Notes are one group, Notes, so the separate Church button there is gone. A prayer, Thankful for and Bible thoughts are gone as buttons (past: true in ENTRY_KINDS); anything written with them still opens, changes, searches and prints, and shows in the filter and print lists for people who have some. The journal starts unlocked and the passcode stays optional, in Settings, not in setup. Forgot passcode? under the number pad takes the app password and lets them pick a new one (checkPassword in js/auth.js, a throwaway sign-in, nothing new in Supabase; needs the internet). Settings asks for the passcode or app password before showing, changing or removing it.

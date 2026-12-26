@@ -20,6 +20,7 @@ export const ABOUT = {
   geography: "Geography: the land itself, and how it shapes the story.",
   words: "Key words: important words in the original language, what they mean, and how they're used elsewhere in the Bible.",
   views: "Scholars and views: how careful Bible scholars read this passage, the reasons they give, and the questions others raise. These are interpretations, not Scripture. Each view is given in its best light, with sources you can open and read for yourself, and the common ground comes last.",
+  viewsNT: "Here's how different Christians interpret this passage.", // Melissa's words, on their own (Dec 25, 2026)
   xref: "Cross-references: other passages on the same subject. Scripture is the best explainer of Scripture.",
   search: "Find a verse: type what it's about (a story, or a topic like baptism or worry) or the words you remember. You'll get a list of passages, and your Bible helper can find the rest.",
   sources: "Sources: the commentaries, lexicons and studies behind these notes. Tap Look it up to open the source, or to find the book in a library.",

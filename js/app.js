@@ -16,7 +16,9 @@ import { createGame } from "./game.js";
 import { pickQuestions, knowledgeRating, bankSize } from "./trivia.js";
 import { merryChristmasHtml, preloadChristmas } from "./christmas.js";
 import { THEME_LOOKS, seasonOf, seasonSrc, flock, seaScene, headerScene, fishFlourish, classicFlourish, fishStrip, friend, edgeVines, cornerSprig, passageStrip, bookThumb } from "./art.js";
-import { notesFor, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
+import { notesFor as shortNotes, sampleChapters, EVIDENCE, ABOUT, sourceText, sourceUrl, MAP_OUTLINES, bookNotesReady, loadBookNotes } from "./notes.js";
+import { createSplit, splitContent } from "./split.js";
+import { OLD_BOOKS, VERSE_NOTES } from "./verse-notes.js";
 import { eraFor, regionOf, TRIBES, tribeName } from "./history.js";
 import { glossFor, stem } from "./glossary.js";
 import { INTROS } from "./intros.js";
@@ -314,11 +316,12 @@ async function openChapter(book, chapter, { scroll = true } = {}) {
   store.set("last", { book, chapter });
   placeOpened(book, chapter);
   tabFollows(book, chapter);
+  split.render();
   // This book's chapter notes load the first time; show them as soon as they arrive.
   if (!bookNotesReady(book)) loadBookNotes(book).then(() => {
     const here = store.get("last");
     if (here.book !== book || !bookNotesReady(book)) return;
-    renderNotes(here.book, here.chapter); renderBookIntro(here.book, here.chapter); updateFollow();
+    renderNotes(here.book, here.chapter); renderBookIntro(here.book, here.chapter); updateFollow(); split.render();
   });
   const version = store.get("version");
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
@@ -390,6 +393,7 @@ async function openChapter(book, chapter, { scroll = true } = {}) {
     applyVerseMarks(book, chapter);
     restorePlace();
     followKey = ""; setTimeout(updateFollow, 60);
+    split.render(); // the text is in place now, so the notes can find the verse
     markStudyWords(readerEl, book, chapter, token);
     // Save the next two chapters (on their path, if they're following one) for reading with no signal.
     if (!result.offline) setTimeout(() => {
@@ -464,17 +468,63 @@ function toggleRead() {
   if (on) celebrate(store.readCount(book) === BOOK_BY_ID[book].chapters ? "big" : "small");
 }
 $("#markRead").addEventListener("click", toggleRead);
-// Two ways to read: "Just the Bible" (the words, read-aloud and Mark read, nothing else) or
-// "Study Bible" (study notes, the book introduction, pictures, trivia, journal and helper).
+// Three ways to read: "Bible only" (the words, read-aloud and Mark read, nothing else),
+// "Study Bible" (study notes, the book introduction, pictures, trivia, journal and helper), or
+// "Split screen" (the words, with verse-by-verse notes beside or below them; see split.js).
 function syncStudyWords() { document.body.classList.toggle("no-study-words", store.get("studyWords") === false || store.get("wordTap") === false); }
 syncStudyWords();
 function setReadMode(mode) {
   store.set("readMode", mode);
-  document.body.classList.toggle("plain-reading", mode === "plain");
+  document.body.classList.toggle("plain-reading", mode !== "study");
   document.querySelectorAll("[data-readmode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
 }
-document.querySelectorAll("[data-readmode]").forEach((b) => b.addEventListener("click", () => setReadMode(b.dataset.readmode)));
-setReadMode(store.get("readMode") === "plain" ? "plain" : "study");
+// Chapters with a note on every verse (js/verse-notes.js) use that one set everywhere: Verse by
+// verse, Scholars and views, the follow-along card, the split screen and printing.
+function fullNotes(book, chapter) {
+  const full = VERSE_NOTES[`${book}.${chapter}`], sources = shortNotes(book, chapter)?.sources || {};
+  const more = (ids) => (ids?.length ? `<p class="read-more"><span>Read more:</span> ${ids.map((k) => `<a href="${esc(sourceUrl(sources[k]))}" target="_blank" rel="noopener">${esc(sourceText(sources[k]).split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""))} ↗</a>`).join(" · ")}</p>` : "");
+  return full ? splitContent({ chapter, full, books: OLD_BOOKS, more }) : null;
+}
+const fullerNotes = {};
+function notesFor(book, chapter) {
+  const n = shortNotes(book, chapter), key = `${book}.${chapter}`, rows = VERSE_NOTES[key];
+  if (!n || !rows) return n;
+  return fullerNotes[key] ??= (() => {
+    const c = fullNotes(book, chapter), ways = rows.filter((r) => r.sides);
+    const items = {
+      verses: c.items.map((x, i) => ({ ref: x.ref, head: x.head, text: rows[i].text, html: x.html })),
+      views: c.views.map((x, i) => ({ ref: x.ref, head: x.head, html: x.html, text: `What they share: ${ways[i].sides.share} Where they differ: ${ways[i].sides.views.map((w) => w.say).join(" ")}` })),
+    };
+    return { ...n, sections: n.sections.map((s) => (items[s.id]?.length ? { ...s, items: items[s.id], foot: c.foot } : s)) };
+  })();
+}
+let beforeSplit = "study"; // where ✕ goes back to
+const split = createSplit({
+  reader: () => $("#reader"),
+  top: () => $(".topbar").getBoundingClientRect().bottom,
+  left: () => (railMode() ? $(".tabbar").getBoundingClientRect().right : 0),
+  size: (v) => { if (v) store.set("splitSize", v); return store.get("splitSize"); },
+  onClose: () => pickReadMode(beforeSplit),
+  content: () => {
+    const { book, chapter } = store.get("last"), title = `Notes on ${refName({ book, chapter })}`, full = fullNotes(book, chapter);
+    if (full) return { ...full, title };
+    return bookNotesReady(book) ? splitContent({ title, chapter, usual: notesFor(book, chapter)?.sections?.find((x) => x.id === "verses")?.items }) : null;
+  },
+});
+function pickReadMode(mode) {
+  const was = store.get("readMode");
+  if (mode === was) return;
+  if (mode === "split") {
+    beforeSplit = was === "plain" ? "plain" : "study";
+    setRefDrawer(false);
+    if (!$("#margin").hidden && window.innerWidth < 1000) setMargin(false); // beside the text, it comes back with ✕
+  }
+  keepingVerse(() => { setReadMode(mode); split.setOpen(mode === "split"); });
+  updateFollow();
+}
+document.querySelectorAll("[data-readmode]").forEach((b) => b.addEventListener("click", () => pickReadMode(b.dataset.readmode)));
+setReadMode(["plain", "split"].includes(store.get("readMode")) ? store.get("readMode") : "study");
+split.setOpen(store.get("readMode") === "split");
 
 /* ---------- Favorites & visit history ---------- */
 const fmtDate = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
@@ -739,7 +789,7 @@ follow.setAttribute("role", "region"); follow.setAttribute("aria-label", "Study 
 let followKey = "", followOpen = false;
 function updateFollow() {
   const view = $("#view-read");
-  if (!view || view.hidden || !$("#reader")) { follow.hidden = true; return; }
+  if (!view || view.hidden || !$("#reader") || split.isOpen()) { follow.hidden = true; return; }
   if (!follow.isConnected) $("#reader").after(follow);
   const { book, chapter } = store.get("last");
   const notes = notesFor(book, chapter);
@@ -5049,7 +5099,8 @@ function renderNotes(book, chapter) {
     return;
   }
   const srcKeys = Object.keys(n.sources);
-  const about = (id) => ABOUT[id] ? `<p class="notes-about">${esc(ABOUT[id])}</p>` : "";
+  const nt = BOOKS.findIndex((b) => b.id === book) >= BOOKS.findIndex((b) => b.id === "MAT");
+  const about = (id) => { const t = (nt && ABOUT[`${id}NT`]) || ABOUT[id]; return t ? `<p class="notes-about">${esc(t)}</p>` : ""; };
   const cite = (ids) => ids?.length ? ` <button class="cite" data-cite="${ids[0]}">[${ids.map((k) => srcKeys.indexOf(k) + 1).join(", ")}]</button>` : "";
   // "Read more" links straight to each source (its own page, or a library search).
   const readMore = (ids) => ids?.length ? `<p class="read-more"><span>Read more:</span> ${ids.map((k) => { const t = sourceText(n.sources[k]); const short = t.split(/ \(|, (?=\d)/)[0].replace(/\.$/, ""); return `<a href="${esc(sourceUrl(n.sources[k]))}" target="_blank" rel="noopener">${esc(short)} ↗</a>`; }).join(" · ")}</p>` : "";
@@ -5060,7 +5111,7 @@ function renderNotes(book, chapter) {
   const tiles = [...(sec("verses") ? ["verses"] : []), "strongs", ...n.sections.filter((x) => x.id !== "verses" && x.id !== "history").map((x) => x.lang ? "words" : x.id).filter((id) => REF_TILES[id]), "search", "sources", "mine"];
   const secFor = (id) => id === "words" ? n.sections.find((x) => x.lang) : sec(id);
   const subs = { mine: mineSub, where: "Time, places, tribes", sources: `${srcKeys.length} sources` };
-  for (const id of tiles) { const x = secFor(id); if (x) { const c = id === "views" ? x.items.filter((it) => it.who !== "Common ground" && !it.extra).length : x.items.length; subs[id] = `${c} ${id === "views" ? "view" : "note"}${c === 1 ? "" : "s"}`; } }
+  for (const id of tiles) { const x = secFor(id); if (x) { const c = id === "views" ? x.items.filter((it) => it.who !== "Common ground" && !it.extra).length : x.items.length; subs[id] = `${c} ${id !== "views" ? "note" : x.foot ? "question" : "view"}${c === 1 ? "" : "s"}`; } }
   if (n.map) subs.map = `${n.map.places.length} places`;
   if (n.crossRefs) subs.xref = `${n.crossRefs.length} passages`;
   if (!tiles.includes(notesTab)) notesTab = tiles[0];
@@ -5082,19 +5133,19 @@ function renderNotes(book, chapter) {
       <div class="ev-key">${Object.keys(EVIDENCE).map((k) => `<p>${ev(k)} ${esc(EVIDENCE[k].tip)}</p>`).join("")}</div>`;
   } else {
     const s2 = secFor(notesTab);
-    const kinds = s2.id === "views" ? s2.items.filter((it) => it.who !== "Common ground" && !it.extra).length : 0;
-    body = (kinds > 1 ? `<p class="views-count">There are ${kinds} main views here.</p>` : "") + s2.items.map((it) => it.ref
-      ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div><p>${esc(it.text)}${cite(it.src)}</p></div>`
+    body = s2.items.map((it) => it.ref
+      ? `<div class="note-item verse-note" data-start="${esc(String(it.ref).split(":")[1]?.match(/\d+/)?.[0] || "")}"><div class="note-head"><button class="vref" data-verse="${esc(it.ref)}" aria-label="Go to verse ${esc(it.ref)}">${esc(it.ref)}</button><strong>${esc(it.head)}</strong>${ev(it.ev)}</div>${it.html ? `<div class="full-note">${it.html}</div>` : `<p>${esc(it.text)}${cite(it.src)}</p>`}</div>`
       : it.word
       ? `<div class="note-item word-item"><div class="word-line"><span class="orig" lang="${s2.lang === "Hebrew" ? "he" : "el"}" dir="${s2.lang === "Hebrew" ? "rtl" : "ltr"}">${esc(it.word)}</span><span class="say">${esc(it.say)}</span><span class="means">“${esc(it.means)}”</span>${ev(it.ev)}</div>
         ${it.strongs ? `<p class="strongs"><span class="strongs-num">Strong's ${esc(it.strongs)}</span>${it.count ? ` Used ${esc(it.count)} in the ${s2.lang === "Hebrew" ? "Hebrew Old Testament" : "Greek New Testament"}.` : ""}</p>` : ""}
         <p>${esc(it.text)}${cite(it.src)}</p></div>`
       : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`).join("");
+    if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang) body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
   }
   el.innerHTML = `${refHead(book, chapter)}<p class="notes-intro">${esc(n.intro)}</p>
     ${refTilesHtml(tiles, subs)}
-    <div class="notes-panel" id="refPanel"><h3 class="ref-panel-title"><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> ${esc(REF_TILES[notesTab][1])}</h3>${about(notesTab)}${body}</div>${openInHtml(book, chapter)}`;
+    <div class="notes-panel" id="refPanel"><h3 class="ref-panel-title"><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> ${esc(REF_TILES[notesTab][1])}</h3>${notesTab === "verses" && sec("verses").foot ? `<p class="notes-about">A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches.</p>` : about(notesTab)}${body}</div>${openInHtml(book, chapter)}`;
   el.querySelectorAll("[data-verse]").forEach((b) => b.addEventListener("click", () => { const v = parseInt(String(b.dataset.verse).split(":")[1], 10); if (v) goToVerse(v); }));
   wireRef(el, book, chapter);
   el.querySelectorAll("[data-cite]").forEach((b) => b.addEventListener("click", () => { notesTab = "sources"; renderNotes(book, chapter); $(`#src-${b.dataset.cite}`)?.classList.add("hi"); }));
