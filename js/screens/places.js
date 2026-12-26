@@ -75,7 +75,7 @@ const TRIBE_CHAPTERS = new Set([
 export function whereHtml(book, chapter) {
   const era = eraFor(book, chapter);
   const debated = `<span class="ev ev-debated" title="Careful scholars date this differently">Debated</span>`;
-  return `<div class="where-era"><h4>🏛️ The time</h4><p class="where-title"><strong>${esc(era.title)}</strong></p>
+  return `<div class="where-era"><h3>🏛️ The time</h3><p class="where-title"><strong>${esc(era.title)}</strong></p>
       ${era.dates ? `<p class="where-dates">${esc(era.dates)} ${era.debated ? debated : ""}</p>` : ""}
       ${era.written ? `<p class="where-written"><span class="muted">This book:</span> ${esc(era.written)} ${era.writtenDebated && !era.debated ? debated : ""}</p>` : ""}
       <p class="where-world"><strong>The world around it.</strong> ${esc(era.world)}</p></div>
@@ -343,7 +343,7 @@ export async function fillWhere(el, book, chapter) {
   }
   const { views, all, caption, routes } = chapterMaps(book, chapter, d, ownMap(book, chapter));
   if (!views.length) {
-    box.innerHTML = `<h4>🧭 The places</h4><p class="muted small-print">${all.length ? `This chapter mentions ${all.map((p) => `${esc(p.name)} (today ${esc(p.now || p.name)})`).join(", ")} in passing.` : "This chapter doesn't name a place, so there is no map."}</p>${INTROS[book]?.setting ? `<p><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(INTROS[book].setting)}</p>` : ""}`;
+    box.innerHTML = `<h3>🧭 The places</h3><p class="muted small-print">${all.length ? `This chapter mentions ${all.map((p) => `${esc(p.name)} (today ${esc(p.now || p.name)})`).join(", ")} in passing.` : "This chapter doesn't name a place, so there is no map."}</p>${INTROS[book]?.setting ? `<p><strong>The setting of ${esc(BOOK_BY_ID[book].name)}:</strong> ${esc(INTROS[book].setting)}</p>` : ""}`;
     return;
   }
   const row = (p) =>
@@ -352,7 +352,7 @@ export async function fillWhere(el, book, chapter) {
     ? `<p class="map-way small-print">${routes.map((r, i) => `<span class="way-line${i ? " is-back" : ""}"></span>${esc(r.who)}`).join(" &nbsp; ")}<br><span class="muted">The line joins the stops in order. The exact way they went isn't known.</span></p>`
     : "";
   const hint = "Tap a place to see where it is today and how sure scholars are.";
-  box.innerHTML = `<h4>🧭 The places</h4>
+  box.innerHTML = `<h3>🧭 The places</h3>
     ${caption ? `<p class="map-setting">${esc(caption)}</p>` : ""}
     <div class="map-tools"><div class="map-views" role="group" aria-label="Choose a map">${views.length > 1 ? views.map((v, i) => `<button type="button" data-view-map="${i}" aria-pressed="${!i}">${esc(v.label)}</button>`).join("") : ""}</div>
       <button type="button" class="map-bigger" id="mapBigger" aria-pressed="false">Bigger map</button></div>

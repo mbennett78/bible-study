@@ -198,20 +198,28 @@ async function familyCode(admin: Admin, body: Body) {
 
 type Usage = { user_id: string; input_tokens: number; output_tokens: number }[];
 
-// How many questions have been asked since the start of the month. This is a nice extra: if it
-// can't be read (say the ai_usage table was never made), the family is still listed, with
-// usage unknown.
+// How many questions have been asked since the start of the month. Supabase hands over at most
+// 1,000 rows at a time, so a busy month is read a page at a time. This is a nice extra: if it can't
+// be read (say the ai_usage table was never made), the family is still listed, with usage unknown.
+const PAGE = 1000;
 async function usageSince(
   admin: Admin,
   monthStart: string,
 ): Promise<{ usage: Usage | null; problem: string }> {
   try {
-    const { data, error } = await admin
-      .from("ai_usage")
-      .select("user_id, input_tokens, output_tokens")
-      .gte("created_at", monthStart);
-    if (error) return { usage: null, problem: error.message || "ai_usage" };
-    return { usage: data as Usage | null, problem: "" };
+    const usage: Usage = [];
+    while (true) {
+      const { data, error } = await admin
+        .from("ai_usage")
+        .select("user_id, input_tokens, output_tokens")
+        .gte("created_at", monthStart)
+        .order("id")
+        .range(usage.length, usage.length + PAGE - 1);
+      if (error) return { usage: null, problem: error.message || "ai_usage" };
+      const rows = (data || []) as Usage;
+      usage.push(...rows);
+      if (rows.length < PAGE) return { usage, problem: "" };
+    }
   } catch (e) {
     return { usage: null, problem: says(e) };
   }

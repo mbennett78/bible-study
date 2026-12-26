@@ -51,6 +51,8 @@
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |
+| `js/screens/sunday-sermons.js` | Sunday sermons: the family's private list of churches, read from Supabase |
+| `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
@@ -109,6 +111,7 @@ backup and export.
   behaviour at phone and iPad sizes. `harness.mjs` holds the shared server, the pretend
   Supabase and the `check()` helper. Speech is stubbed so read-aloud can be tested silently.
 - **CI** (`.github/workflows/check.yml`) runs lint and unit tests on every pull request and on `main`.
+  `.github/workflows/browser-tests.yml` runs the browser tests on every pull request, split between four machines.
 
 ## Known trade-offs and next steps
 
@@ -120,5 +123,8 @@ backup and export.
   imported `let` can only be changed by the file that owns it.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
-- Verse-by-verse notes are added a book at a time (`js/verses`), and each book loads only when
-  it is opened, so the app stays quick to start.
+- With no build step, a first visit fetches about 120 small files (under 1 MB). After that the service
+  worker opens the app from the device. Loading the games only when they are opened would trim the
+  first visit further.
+- Verse-by-verse notes sit one book to a file (`js/verses`), and each book loads only when it is
+  opened, so the app stays quick to start.

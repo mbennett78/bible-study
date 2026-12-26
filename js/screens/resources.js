@@ -530,7 +530,7 @@ export function renderNotes(book, chapter) {
     body =
       s2.id !== "views"
         ? list(s2.items)
-        : `${other.length < s2.items.length ? `<h4 class="views-part">Different Christian views</h4>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h4 class="views-part">Other religious perspectives</h4>${list(other)}` : ""}`;
+        : `${other.length < s2.items.length ? `<h3 class="views-part">Different Christian views</h3>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h3 class="views-part">Other religious perspectives</h3>${list(other)}` : ""}`;
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang)
       body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
