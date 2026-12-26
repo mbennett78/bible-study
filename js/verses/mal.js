@@ -1,0 +1,76 @@
+// Malachi: a note on every verse. What each part means is explained in ../content/verse-notes.js.
+export default {
+  1: [
+    { v: [1, 5], head: "I have loved you",
+      text: "God says, \"I have loved you.\" The tired people say, \"How?\" God reminds them that He chose Jacob's family. When He says that He \"hated\" Esau, many people think that it's a strong way of saying that He chose Jacob.",
+      old: [
+        ["gill", "he writes of \"the love of God to the one\""],
+      ],
+      today: [{ who: "Mark Copeland", say: "God isn't talking about hating Esau himself. It's about what the nation of Edom had become.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_25.htm" }],
+    },
+    { v: [6, 14], head: "Second best",
+      text: "The people bring God sick and blind animals. They'd never give those to the governor. God is a great King, and one day people all over the world will honor Him.",
+      old: [],
+      today: [{ who: "Mark Copeland", say: "They were giving God what they'd be embarrassed to give a person.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_25.htm" }, { who: "Bob Utley", say: "Some people from other nations seemed to respect God more than His own priests did.", url: "https://archive.org/details/ThePost-exilicProphetsObadiahJoelHaggaiMalachi" }],
+    },
+  ],
+  2: [
+    { v: [1, 9], head: "What a priest should be",
+      text: "A good priest loves God, tells the truth and helps people to turn from wrong. These priests have led people the wrong way.",
+      old: [
+        ["moody", "he lists \"Turning men to God\" as the work of a true minister"],
+        ["wesley", "these were people \"who feared God, and were humble\""],
+      ],
+      today: [{ who: "Bob Utley", say: "God looks at why we do things, and not only at what we do.", url: "https://archive.org/details/ThePost-exilicProphetsObadiahJoelHaggaiMalachi" }],
+    },
+    { v: [10, 17], head: "Keep your promises",
+      text: "Some men were leaving the wives they'd married when they were young. God saw how much it hurt, and He cares about promises. People who've been through this can know that God cares about them too.",
+      old: [],
+      today: [{ who: "Mark Copeland", say: "God had been there when they made their promise to each other.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_25.htm" }],
+    },
+  ],
+  3: [
+    { v: [1, 6], head: "Like silver in the fire",
+      text: "God will send a messenger to get things ready, and then the Lord Himself will come. He'll make His people clean, the way that fire cleans silver. The New Testament says that the messenger was John the Baptist.",
+      old: [
+        ["moody", "\"The refiner sits watching until his own image is reflected in the metal.\""],
+        ["spurgeon", "\"there is One whom change cannot affect\""],
+      ],
+      today: [{ who: "Clinton R. Gill", say: "Everything that Jesus does helps to take away what isn't pure in His people.", url: "https://www.abiblecommentary.com/biblecommentaryonmicahtomalachi.pdf" }],
+    },
+    { v: [7, 12], head: "Open windows",
+      text: "God says, \"Return unto me, and I will return unto you.\" The people had stopped bringing a tenth of what they had, which fed the priests and people in need. God says to try Him and see if He won't open the windows of heaven.",
+      sides: { ask: "Should Christians give a tenth today?",
+        share: "Christians agree that everything we have comes from God, and that He loves it when people give gladly.",
+        views: [
+          { say: "A tenth is a good rule to keep", why: "Many believe that giving a tenth is still a wise place to start. People did it before the law of Moses, and Jesus spoke of it.", old: [] },
+          { say: "Give freely, with no set amount", why: "Others believe that the tenth belonged to the law for Israel, and that each person now decides in their heart what to give.", old: [] },
+        ] },
+      old: [],
+      today: [{ who: "Mark Copeland", say: "God never changes, and He keeps asking them to come back.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_26.htm" }],
+    },
+    { v: [13, 18], head: "God wrote it down",
+      text: "Some say that serving God is no use. But others who love Him talk together, and God listens. He writes their names in a book and calls them His jewels.",
+      old: [
+        ["gill", "these are people \"who are loved with an everlasting love\""],
+      ],
+      today: [{ who: "Mark Copeland", say: "Some people did listen to Malachi, and God noticed.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_26.htm" }],
+    },
+  ],
+  4: [
+    { v: [1, 3], head: "The sun comes up",
+      text: "A day is coming like a hot oven. But for people who honor God, \"the Sun of righteousness\" will rise, \"with healing in his wings.\" They'll jump like calves let out of the barn.",
+      old: [
+        ["gill", "\"on such he shines in his beams of divine love, grace\""],
+      ],
+      today: [{ who: "Clinton R. Gill", say: "Christ is like the sun, which gives light and life to the whole earth.", url: "https://www.abiblecommentary.com/biblecommentaryonmicahtomalachi.pdf" }],
+    },
+    { v: [4, 6], head: "Elijah is coming",
+      text: "Remember what Moses taught. God will send Elijah to turn parents and children toward each other. The New Testament says that John the Baptist came this way. Many Jewish families still set out a cup for Elijah at Passover. The Old Testament ends here, waiting.",
+      old: [
+        ["wesley", "\"the whole law must you attend to, and remember it as God requires\""],
+      ],
+      today: [{ who: "Mark Copeland", say: "John the Baptist was the one who would help people get ready for the Lord.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_26.htm" }],
+    },
+  ],
+};
