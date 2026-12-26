@@ -46,6 +46,35 @@ try {
     await page.click(`.tabbar [data-view=${v}]`);
     await page.waitForTimeout(400);
   };
+  // In each of the four studies, the resources open for the chapter they're on and keep their place.
+  for (const activePath of ["general", "chronological", "themes", "audience"]) {
+    const { ctx, page } = await open({ activePath, pathStarted: { [activePath]: "2026-11-20T00:00:00Z" } });
+    await tab(page, "path");
+    const chapter = (await page.textContent("#pathHelps")).split(" for ")[1].trim();
+    await page.click("#pathHelps");
+    await page.waitForTimeout(500);
+    await page.click('#studyNotes .ref-tile[data-tab="watch"]');
+    const library = await page.textContent("#refPanel");
+    await page.click("#refClose");
+    await page.waitForTimeout(200);
+    const after = await page.evaluate(() => ({
+      label: document.querySelector("#refLabel").textContent,
+      banner: !document.querySelector("#pathBanner").hidden,
+      path: JSON.parse(localStorage.getItem("bible-study:v1")).activePath,
+    }));
+    await tab(page, "path");
+    check(
+      `${activePath}: the video library opens for ${chapter} and the study keeps its place`,
+      library.includes(chapter) &&
+        after.label.includes(chapter) &&
+        after.banner &&
+        after.path === activePath &&
+        (await page.textContent("#continuePath")).includes(chapter) &&
+        page.errors.length === 0,
+      JSON.stringify(after) + page.errors.join(),
+    );
+    await ctx.close();
+  }
   {
     const { ctx, page } = await open({
       activePath: "chronological",
