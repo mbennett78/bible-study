@@ -139,11 +139,19 @@ export async function onSignedOut(fn) {
   }
 }
 
+// Said when sign-in can't be reached: no signal, or Supabase is busy, down or paused. It must never
+// sound like a wrong password, or people would change one that was right all along.
+const NOT_ANSWERING =
+  "The app can't reach sign-in just now. It's not your password, and everything you've saved is safe. Check your internet, then try again in a few minutes.";
+const notAnswering = (error) =>
+  error?.status >= 500 || /^Auth(RetryableFetch|Unknown)Error$/.test(error?.name || "");
+
 // Turns a technical sign-in error into plain words and what to do next.
 function friendly(error) {
   const m = String(error?.message || error || "");
   if (/error sending|sending .*email|smtp/i.test(m))
     return "We couldn't send the email just now. Please ask whoever set up the app to give you a new password for now, or try again later.";
+  if (notAnswering(error)) return NOT_ANSWERING;
   if (/invalid login|invalid credentials/i.test(m))
     return "That email and password don't match. Check them and try again.";
   if (/email not confirmed/i.test(m))
