@@ -30,7 +30,7 @@ import { nextPrompt } from "./prompts.js";
 import { openVersePic } from "./versepic.js";
 import { openHeart, onThisDay } from "./heart.js";
 import { openInk, inkSvg, inkPng } from "./ink.js";
-import { authEnabled, isOrganizer, familyAdmin, currentUser, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
+import { authEnabled, isOrganizer, familyAdmin, currentUser, soon, keepSaved, signIn, checkPassword, emailSignInLink, verifyEmailCode, changePassword, changeEmail, setMyName, signOut, onSignedOut, linkArrival, getFamilyKey, setFamilyKey, saveBackup, loadBackup, askHelper, helperStatus, duels, familyBible, joinFamily } from "./auth.js";
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -5657,12 +5657,11 @@ function showBackupStatus() {
   const el = $("#backupStatus");
   if (el) el.textContent = lastBackup ? `Last backup ${new Date(lastBackup).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}.` : "";
 }
-// "Keep me signed in": when off, the app asks for the password again each time it's opened fresh.
-const KEEP_KEY = "bible-study:sign-out-on-close";
-function keepSignedIn() { try { return localStorage.getItem(KEEP_KEY) !== "1"; } catch { return true; } }
-function setKeepSignedIn(on) {
-  try { if (on) localStorage.removeItem(KEEP_KEY); else localStorage.setItem(KEEP_KEY, "1"); sessionStorage.setItem("bible-study:open", "1"); } catch { /* ignore */ }
-}
+// Everyone stays signed in until they tap Sign out (Melissa, Dec 25, 2026). There used to be a
+// "Keep me signed in" switch; its old setting is cleared so nobody is asked every time.
+try { localStorage.removeItem("bible-study:sign-out-on-close"); } catch { /* storage blocked */ }
+const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const STARTER_KEY = "bible-study:pw-starter", RESET_KEY = "bible-study:pw-reset";
 const STARTER_PASSWORD = String((window.BIBLE_CONFIG || {}).starterPassword || "biblestudy").toLowerCase(); // replaced after the first sign-in
 const flag = (k, on) => { try { if (on === undefined) return localStorage.getItem(k) === "1"; if (on) localStorage.setItem(k, "1"); else localStorage.removeItem(k); } catch { return false; } };
@@ -5679,10 +5678,17 @@ function showGate(note = "") {
     const gate = $("#gate"), form = $("#gateForm"), codeForm = $("#gateCodeForm"), err = $("#gateErr"), msg = $("#gateMsg");
     $("#gateArt").innerHTML = seaScene(store.get("style"));
     if (note) err.textContent = note;
+    // Apple keeps the Home Screen icon's sign-in apart from Safari's, so signing in to one
+    // doesn't sign in the other. Say so before anyone signs in twice.
+    if (isApple) {
+      $("#gateIconTip").hidden = false;
+      $("#gateIconTip").innerHTML = standalone
+        ? "Sign in here once and this icon remembers you, even if you already signed in with Safari."
+        : "<strong>Want the icon on your Home Screen?</strong> Add it first (Share, then Add to Home Screen). Then open the icon and sign in there, just once. The icon and Safari each remember you separately.";
+    }
     gate.hidden = false;
     if (christmasWeek()) preloadChristmas();
     const done = (user) => {
-      setKeepSignedIn($("#gateKeep").checked);
       gate.hidden = true;
       $("#gatePassword").value = $("#gateCode").value = "";
       resolve(user);
@@ -5796,7 +5802,7 @@ function renderAccount() {
   if (!authEnabled) return;
   el.innerHTML = signedInUser
     ? `<p class="account-line">Signed in as <strong>${esc(signedInUser.email || "")}</strong></p>
-       <label class="switch-row"><span>Stay signed in on this device<small>Off: the app asks for your password each time you open it.</small></span><input type="checkbox" role="switch" id="keepSignedIn" ${keepSignedIn() ? "checked" : ""}></label>
+       <p class="muted small-print">This device stays signed in until you tap Sign out. On a computer other people use, sign out when you finish.</p>
        <p class="muted small-print">Your reading, notes and journal are saved on this device and backed up to your account, so an update or a new phone never loses your place. <span id="backupStatus"></span></p>
        <button class="small" id="mergeBackup">Bring in progress from my other devices</button><p class="small-print" id="mergeMsg"></p>
        <details class="share-key"><summary>Change my password</summary>
@@ -5807,7 +5813,6 @@ function renderAccount() {
          <button class="small" id="saveEmail">Send confirmation</button><p class="small-print" id="emailMsg">We'll email a link to confirm it. Until you tap it, keep signing in with ${esc(signedInUser.email || "your current email")}.</p></details>
        <button class="small" id="signOutBtn">Sign out</button>`
     : `<p class="muted small-print">Not signed in.</p>`;
-  $("#keepSignedIn")?.addEventListener("change", (e) => setKeepSignedIn(e.target.checked));
   showBackupStatus();
   $("#mergeBackup")?.addEventListener("click", async () => {
     const out = $("#mergeMsg"); out.textContent = "Checking…";
@@ -6030,7 +6035,7 @@ function wireSignOut() {
   $("#signOutBtn")?.addEventListener("click", async () => {
     if (!confirm("Sign out of Bible Study on this device?")) return;
     $("#signOutBtn").disabled = true; $("#signOutBtn").textContent = "Saving and signing out…";
-    try { await backupNow(); } catch { /* still sign out */ }
+    try { await soon(backupNow(), 6000); } catch { /* still sign out */ }
     await signOut();
     location.reload();
   });
@@ -6060,7 +6065,7 @@ function setupAccountButton() {
     $("#acctLock")?.addEventListener("click", () => { journalUnlocked = false; renderJournal(); acctSheet.close(); });
     $("#acctOut").addEventListener("click", async () => {
       $("#acctOut").disabled = true; $("#acctOut").textContent = "Saving and signing out…";
-      try { await backupNow(); } catch { /* still sign out */ }
+      try { await soon(backupNow(), 6000); } catch { /* still sign out */ }
       await signOut(); location.reload();
     });
   };
@@ -6204,16 +6209,16 @@ function merryChristmas() {
 applyAppearance();
 if (authEnabled) {
   signedInUser = await currentUser();
-  // Chose not to stay signed in, and this is a fresh open (not just a reload)? Ask again.
-  let fresh = false; try { fresh = !sessionStorage.getItem("bible-study:open"); } catch { /* ignore */ }
-  if (signedInUser && !keepSignedIn() && fresh && !linkArrival) { await signOut(); signedInUser = null; }
   if (linkArrival === "signin" && signedInUser) flag(RESET_KEY, true); // came in from the "forgot password" email
+  // Someone already signed in here isn't kept waiting on a slow connection; someone who just signed
+  // in gets longer, because this device has nothing of theirs yet.
+  const wait = !signedInUser ? 15000 : navigator.onLine === false ? 300 : 2500;
   if (!signedInUser) {
     signedInUser = await showGate(linkArrival === "expired"
       ? "That email link has expired or was already used. Type your email and tap Forgot your password? for a new one."
       : "");
   }
-  try { sessionStorage.setItem("bible-study:open", "1"); } catch { /* ignore */ }
+  keepSaved();
   document.documentElement.classList.remove("auth-wait");
   // Signed out while the app is open (on this device, or the sign-in was ended): sign in again.
   onSignedOut(() => { if ($("#gate").hidden) location.reload(); });
@@ -6230,7 +6235,7 @@ if (authEnabled) {
   // No key on this device yet? Use the family's shared key.
   // Also picks up extra Bible versions the organizer shared.
   setFamilyFetch(familyBible);
-  const fk = await getFamilyKey();
+  const fk = await soon(getFamilyKey(), store.get("apiBibleKey") ? wait : Math.max(wait, 8000), null);
   // A real key is only ever kept on the organizer's own devices. Anyone else's, or a shared tablet
   // someone else just signed in to, uses the family's key inside Supabase instead.
   if (fk && fk.k !== store.get("apiBibleKey") && (fk.k === FAMILY || store.get("apiBibleKey") === FAMILY)) store.forgetKeys();
@@ -6249,7 +6254,7 @@ if (authEnabled) {
   SETUP_STEPS = SETUP_STEPS.filter((st) => st.id !== "key");
   // New device, or the browser cleared this one? Bring back this person's own saved progress.
   if (store.isEmpty()) {
-    const b = await loadBackup();
+    const b = await soon(loadBackup(), wait, null);
     // Only a backup with real progress, or one made after first-time setup when this device
     // hasn't done it, replaces what's here. So an early, nearly empty backup can't undo
     // choices just made on this device, and a new device skips setup it doesn't need.
@@ -6528,8 +6533,6 @@ function passingFlock() {
 (function flockLater() { setTimeout(() => { passingFlock(); flockLater(); }, 25000 + Math.random() * 25000); })();
 
 /* ---------- Home-screen install ---------- */
-const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(navigator.userAgent);
 if (standalone) $("#installCard").hidden = true;
 else {

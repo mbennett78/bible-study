@@ -32,7 +32,8 @@ that matters is enforced on the server.
 - **Resets.** "Forgot your password?" sends a one-time code and link (Supabase's OTP email).
   Expired or reused links are recognised from the URL fragment and explained in plain words.
 - **Sessions.** The Supabase session is kept in `localStorage` so the app works offline and
-  across restarts. "Keep me signed in" off asks for the password on each fresh open.
+  across restarts. Everyone stays signed in until they sign out. Only Supabase saying
+  the sign-in is over ends it; a busy server, a paused project or a Wi-Fi page doesn't.
   Signing out uses `scope: "local"`, so signing out on a shared tablet doesn't sign that
   person out of their own phone. Signing out elsewhere is picked up and returns to the gate.
 - **Shared devices.** Each signed-in person's data is kept under its own key
