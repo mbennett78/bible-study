@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_tyn_lachish: { text: "The Lachish Reliefs, Tyndale House, Cambridge", url: "https://tyndale.cam.ac.uk/explore/articles/the-lachish-reliefs/" },
   web_uzz: { text: "Uzziah tablet, Wikipedia", url: "https://en.wikipedia.org/wiki/Uzziah_tablet" },
   web_seraph: { text: "Seraph, Wikipedia", url: "https://en.wikipedia.org/wiki/Seraph" },
   com_isaiah_6_2: { text: "Commentaries on Isaiah 6:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/isaiah/6-2.htm" },
@@ -480,7 +481,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     ],
     bg: [
       ["Sennacherib's account", "Sennacherib's own record on a clay prism (now in museums in Chicago, London and Jerusalem) boasts that he shut up Hezekiah \"like a bird in a cage\" in Jerusalem. It does not claim to have captured the city.", "strong", ["kitchen", "oswalt"]],
-      ["Lachish, the last stop", "The Assyrian officer came to Jerusalem from Lachish, the strong town to the southwest that Sennacherib was attacking in 701 BC. The Assyrians built a great ramp of earth and stone up to its wall, and carved the scene for the king's palace. The officer stood at the same water channel where Isaiah had once met King Ahaz (7:3).", "strong", ["web_lachish"]],
+      ["Lachish, the last stop", "The Assyrian officer came to Jerusalem from Lachish, the strong town to the southwest that Sennacherib was attacking in 701 BC. The Assyrians built a great ramp of earth and stone up to its wall, and carved the scene for the king's palace. The officer stood at the same water channel where Isaiah had once met King Ahaz (7:3).", "strong", ["web_tyn_lachish", "web_lachish"]],
     ],
     refs: [["2KI.18", "2 Kings 18:13-37", "The same story"], ["2CH.32", "2 Chronicles 32", "Hezekiah and Sennacherib"]],
   },

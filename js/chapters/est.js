@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_purim: { text: "Purim, My Jewish Learning", url: "https://www.myjewishlearning.com/article/purim/" },
   dict_signet: { text: "Bible dictionaries on \"Signet\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/s/signet.htm" },
   bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/esther/3.htm" },
   com_esther_3_7: { text: "Commentaries on Esther 3:7, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/esther/3-7.htm" },
@@ -146,7 +147,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["jobes", "baldwin"] }, 
       ["9:22", "A month which was turned for them from sorrow into gladness", "Mordecai made the 14th and 15th of Adar days of feasting, gifts to one another and gifts to the poor. This is the feast of Purim."],
       ["9:28", "These days were to be remembered and celebrated", "These days are to be remembered and kept in every generation and family, so the memory of God's rescue never fades."],
     ],
-    bg: [["Purim today", "Jewish families still celebrate Purim in late winter, reading the book of Esther aloud in synagogue (and booing whenever Haman's name is read), giving food gifts to friends, and giving to the poor.", "strong", ["baldwin", "jobes"]]],
+    bg: [["Purim today", "Jewish families still celebrate Purim in late winter, reading the book of Esther aloud in synagogue (and booing whenever Haman's name is read), giving food gifts to friends, and giving to the poor.", "strong", ["baldwin", "jobes", "web_mjl_purim"]]],
     refs: [["1SA.15", "1 Samuel 15:3", "Saul took the plunder of Amalek"], ["EXO.12", "Exodus 12:14", "A memorial forever"]],
   },
   10: {

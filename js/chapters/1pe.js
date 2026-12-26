@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_gt_pliny: { text: "Pliny's letter to Trajan about Christians, in English, Georgetown University", url: "https://faculty.georgetown.edu/jod/texts/pliny.html" },
   web_ccc632: { text: "Catechism of the Catholic Church, paragraphs 632 to 635", url: "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/article_5/paragraph_1_christ_descended_into_hell.index.html" },
   web_dc138: { text: "Doctrine and Covenants 138, The Church of Jesus Christ of Latter-day Saints", url: "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/138?lang=eng" },
   web_tacitus: { text: "Tacitus on the Christians, Livius", url: "https://livius.org/sources/content/tacitus/tacitus-on-the-christians" },
@@ -12,7 +13,6 @@ const sources = {
   schreinerP: "Thomas R. Schreiner, 1, 2 Peter, Jude, New American Commentary 37 (Broadman and Holman, 2003).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
   cam_1pe_1: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 1, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/1.htm" },
-  web_pliny: { text: "Pliny the Younger on Christians, Wikipedia", url: "https://en.wikipedia.org/wiki/Pliny_the_Younger_on_Christians" },
   ell_1pe_1: { text: "Ellicott's Commentary on 1 Peter 1, Bible Hub", url: "https://biblehub.com/commentaries/ellicott/1_peter/1.htm" },
   cam_1pe_2: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/2.htm" },
   cam_1pe_3: { text: "Cambridge Bible for Schools and Colleges on 1 Peter 3, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_peter/3.htm" },
@@ -34,7 +34,7 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
     ],
     bg: [
       ["Strangers and exiles", "Peter wrote from Rome (he calls it \"Babylon\" in 5:13) in the early 60s AD, probably with Silvanus's help. His readers, mostly Gentile believers, felt like outsiders because their faith set them apart from their neighbors.", "strong", ["jobes", "davidsP"]],
-      ["Five regions in today's Turkey", "Pontus, Galatia, Cappadocia, Asia and Bithynia (1:1) cover most of what is now Turkey. The order may follow the road the messenger took. People from three of these places heard Peter preach at Pentecost (Acts 2:9). About fifty years later, a Roman governor of Bithynia and Pontus wrote that Christians there were many, in towns and villages alike.", "good", ["cam_1pe_1", "web_pliny", "ell_1pe_1"]],
+      ["Five regions in today's Turkey", "Pontus, Galatia, Cappadocia, Asia and Bithynia (1:1) cover most of what is now Turkey. The order may follow the road the messenger took. People from three of these places heard Peter preach at Pentecost (Acts 2:9). About fifty years later, a Roman governor of Bithynia and Pontus wrote that Christians there were many, in towns and villages alike.", "good", ["cam_1pe_1", "web_gt_pliny", "ell_1pe_1"]],
     ],
     refs: [["LEV.11", "Leviticus 11:44", "Be holy, for I am holy"], ["ISA.40", "Isaiah 40:6-8", "The word stands forever"], ["JHN.20", "John 20:29", "Blessed are those who have not seen"], ["EXO.12", "Exodus 12:5", "A lamb without blemish"]],
   },

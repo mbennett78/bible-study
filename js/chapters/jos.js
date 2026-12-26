@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_bo_amarna: { text: "Jerusalem in the Amarna Letters, Bible Odyssey", url: "https://www.bibleodyssey.org/articles/jerusalem-in-the-amarna-letters/" },
   howard: "David M. Howard Jr., Joshua, New American Commentary 5 (Broadman & Holman, 1998).",
   hess: "Richard S. Hess, Joshua, Tyndale Old Testament Commentaries (InterVarsity Press, 1996).",
   woudstra: "Marten H. Woudstra, The Book of Joshua, New International Commentary on the Old Testament (Eerdmans, 1981).",
@@ -38,7 +39,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["1:9", "Be strong and courageous", "Said three times in this chapter (1:6, 7, 9), with the reason: God is with you."],
     ],
     bg: [
-      ["A land of small kingdoms", "Canaan in this period was not one country. It was made up of small walled cities, each with its own king. Letters from some of those kings to the pharaoh, written in the 1300s BC and found at Amarna in Egypt, show them in trouble with their neighbors and begging him for soldiers. Even the ruler of Jerusalem wrote.", "strong", ["web_amarna"]],
+      ["A land of small kingdoms", "Canaan in this period was not one country. It was made up of small walled cities, each with its own king. Letters from some of those kings to the pharaoh, written in the 1300s BC and found at Amarna in Egypt, show them in trouble with their neighbors and begging him for soldiers. Even the ruler of Jerusalem wrote.", "strong", ["web_bo_amarna", "web_amarna"]],
     ],
     refs: [["DEU.31", "Deuteronomy 31:6-8", "Be strong and courageous"], ["PSA.1", "Psalm 1:2", "Meditating day and night"], ["HEB.13", "Hebrews 13:5", "I will never desert you"]],
   },

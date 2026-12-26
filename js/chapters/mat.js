@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_im_pilate: { text: "Inscription naming Pontius Pilate, Israel Museum, on Google Arts and Culture", url: "https://artsandculture.google.com/asset/latin-dedicatory-inscription-mentioning-pontius-pilate-the-procurator-of-judea-unknown/SgGV0ad7K8m3BQ?hl=en" },
   dict_hypocrite: { text: "Bible dictionaries on \"Hypocrite\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/hypocrite.htm" },
   com_matthew_6_2: { text: "Commentaries on Matthew 6:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-2.htm" },
   com_matthew_6_30: { text: "Commentaries on Matthew 6:30, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-30.htm" },
@@ -460,7 +461,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     bg: [
       ["Pontius Pilate in history", "Pilate governed Judea for Rome from AD 26 to 36. In 1961 a stone found at Caesarea on the coast was found to name \"Pontius Pilate, prefect of Judea.\" Josephus and the Roman historian Tacitus also mention him; Tacitus says Christ was executed under Pilate (Annals 15.44).", "strong", ["keener", "blomberg"]],
       ["A nail that was found", "Crucifixion was so shameful that ancient writers said little about it. In 1968 a tomb in Jerusalem was found to hold the bones of a man named Yehohanan, with an iron nail still through his heel. It shows that a crucified man could be given a family burial, just as Joseph of Arimathea gave Jesus.", "strong", ["zias"]],
-      ["Pilate's name in stone", "For a long time, Pilate was known only from books. In 1961 a block of limestone found at Caesarea, on the coast, turned out to have his name carved in Latin, with his title, prefect of Judea. It dates from his own lifetime and is now in the Israel Museum.", "strong", ["web_pilate"]],
+      ["Pilate's name in stone", "For a long time, Pilate was known only from books. In 1961 a block of limestone found at Caesarea, on the coast, turned out to have his name carved in Latin, with his title, prefect of Judea. It dates from his own lifetime and is now in the Israel Museum.", "strong", ["web_im_pilate", "web_pilate"]],
     ],
     w: [["Γολγοθᾶ", "Golgotha", "G1115", "Golgotha, place of a skull", "An Aramaic name meaning \"skull.\" The Latin word for skull, calvaria, gives us the name Calvary.", ["bdag", "france"]]],
     refs: [["PSA.22", "Psalm 22", "Forsaken, pierced, mocked"], ["ISA.53", "Isaiah 53:7-9", "Silent like a lamb; buried with the rich"], ["MRK.15", "Mark 15", "The crucifixion"], ["HEB.10", "Hebrews 10:19-22", "Through the veil"]],
