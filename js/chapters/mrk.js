@@ -2,11 +2,21 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_mark_6_39: { text: "Commentaries on Mark 6:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/6-39.htm" },
+  dict_barley: { text: "Bible dictionaries on \"Barley\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/barley.htm" },
+  web_flowers: { text: "The Flowers Tell the Seasons, Times of Israel", url: "https://blogs.timesofisrael.com/the-flowers-tell-the-seasons/" },
+  com_mark_6_48: { text: "Commentaries on Mark 6:48, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/6-48.htm" },
+  web_jericho: { text: "Jericho, Wikipedia", url: "https://en.wikipedia.org/wiki/Jericho" },
+  web_jerroad: { text: "The Road from Jericho, Bible Hub", url: "https://biblehub.com/topical/t/the_road_from_jericho.htm" },
+  com_mark_10_13: { text: "Commentaries on Mark 10:13, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/10-13.htm" },
   france: "R. T. France, The Gospel of Mark, New International Greek Testament Commentary (Eerdmans, 2002).",
   lane: "William L. Lane, The Gospel of Mark, New International Commentary on the New Testament (Eerdmans, 1974).",
   stein: "Robert H. Stein, Mark, Baker Exegetical Commentary on the New Testament (Baker Academic, 2008).",
   bauckham: "Richard Bauckham, Jesus and the Eyewitnesses, 2nd ed. (Eerdmans, 2017).",
   metzger: "Bruce M. Metzger, A Textual Commentary on the Greek New Testament, 2nd ed. (Deutsche Bibelgesellschaft, 1994).",
+  loffreda: "Stanislao Loffreda, Recovering Capharnaum, 2nd ed. (Franciscan Printing Press, 1993).",
+  josephus: "Josephus, The Jewish War 5.193-194 (about AD 75).",
+  avigad: "Nahman Avigad, \"A Depository of Inscribed Ossuaries in the Kidron Valley,\" Israel Exploration Journal 12 (1962).",
   bdag: "Bauer, Danker, Arndt and Gingrich, A Greek-English Lexicon of the New Testament, 3rd ed. (University of Chicago Press, 2000).",
 };
 
@@ -22,7 +32,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["1:41", "Moved with compassion, Jesus stretched out His hand and touched him", "No one touched a man with leprosy. Moved with compassion, Jesus reached out, touched him and made him clean."],
     ],
     w: [["εὐθύς", "euthys", "G2117", "immediately, at once", "Mark uses this word over forty times, giving his Gospel its urgent, fast-moving feel.", ["bdag", "france"]]],
-    bg: [["Who was Mark?", "Early church writers, starting with Papias around AD 110, said Mark wrote down Peter's preaching. He is usually identified with John Mark of Acts 12:12 and 1 Peter 5:13.", "good", ["bauckham", "lane"]]],
+    bg: [["Who was Mark?", "Early church writers, starting with Papias around AD 110, said Mark wrote down Peter's preaching. He is usually identified with John Mark of Acts 12:12 and 1 Peter 5:13.", "good", ["bauckham", "lane"]],
+      ["The synagogue at Capernaum", "Visitors to Capernaum today see the white limestone walls of a synagogue built a few centuries after Jesus. Under it are walls of black basalt, the local stone, and many archaeologists think that they belong to the synagogue of Jesus' own day, where He taught and freed a troubled man (1:21-28). A house a few steps away was honored very early as Peter's.", "good", ["loffreda"]]],
     refs: [["ISA.40", "Isaiah 40:3", "A voice in the wilderness"], ["MAL.3", "Malachi 3:1", "My messenger"], ["PSA.2", "Psalm 2:7", "You are My Son"], ["LEV.13", "Leviticus 13:45-46", "Lepers kept apart"], ["MAT.4", "Matthew 4:18-22", "The fishermen called"]],
   },
   2: {
@@ -93,8 +104,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["6:50", "Take courage; it is I, do not be afraid", "\"It is I\" is literally \"I am,\" an echo of God's name (Exodus 3:14). Jesus walks on the sea and calms His frightened friends."],
     ],
     bg: [
-      ["Green grass", "Mark is the only one who says that the grass was green (6:39). In Israel the hills are green for only a short time, in late winter and spring. John says it was near Passover, which is in the spring (John 6:4), and that the boy's loaves were barley, the bread of poorer families (John 6:9). The little details fit together.", "good", ["lane", "bauckham"]],
-      ["The fourth watch of the night", "People split the night into watches, the hours when guards took turns staying awake. The Romans had four of them. The fourth was from about three to six in the morning (6:48). The disciples had been rowing for most of the night when Jesus came to them.", "strong", ["france", "lane"]],
+      ["Green grass", "Mark is the only one who says that the grass was green (6:39). In Israel the grass is green in winter and spring, and by summer it is dry and brown. John says it was near Passover, which is in the spring (John 6:4), and that the boy's loaves were barley, the bread of poorer families (John 6:9). The little details fit together.", "good", ["com_mark_6_39", "dict_barley", "web_flowers"]],
+      ["The fourth watch of the night", "People split the night into watches, the hours when guards took turns staying awake. The Romans had four of them. The fourth was from about three to six in the morning (6:48). The disciples had been rowing for most of the night when Jesus came to them.", "strong", ["com_mark_6_48"]],
     ],
     w: [["τέκτων", "tektōn", "G5045", "builder, craftsman", "A worker in wood or stone. In a region of stone houses, Jesus may have built with both.", ["bdag", "france"]]],
     refs: [["JHN.6", "John 6:1-21", "Feeding and walking on water"], ["NUM.27", "Numbers 27:17", "Sheep without a shepherd"], ["EXO.3", "Exodus 3:14", "I AM"], ["MAT.14", "Matthew 14:1-12", "John beheaded"]],
@@ -151,8 +162,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["10:52", "Your faith has made you well", "Blind Bartimaeus refused to stop calling out. Healed, he does not go home but follows Jesus on the road to Jerusalem."],
     ],
     bg: [
-      ["The long climb from Jericho", "Jericho is one of the lowest cities on earth, more than 800 feet below sea level. Jerusalem is up in the hills. The road between them was about 18 miles long and climbed more than 3,000 feet through dry, rocky country. When Bartimaeus followed Jesus \"on the road\" (10:52), this is where they were going.", "strong", ["france", "lane"]],
-      ["Children in Jesus' time", "Families loved their children, but in public children were expected to stay out of the way of an important teacher. That is why the disciples tried to send them off. Jesus did the opposite. He called them over, took them in His arms and blessed them (10:16).", "good", ["lane", "stein"]],
+      ["The long climb from Jericho", "Jericho is the lowest city on earth, more than 800 feet below sea level. Jerusalem is up in the hills. The road between them was at least 15 miles long and climbed more than 3,000 feet through dry, rocky country. When Bartimaeus followed Jesus \"on the road\" (10:52), this is where they were going.", "strong", ["web_jericho", "web_jerroad"]],
+      ["Children in Jesus' time", "Why did the disciples try to send the children off? Mark doesn't say. Perhaps they thought Jesus was too important or too busy to be bothered. Jesus did the opposite. He called them over, took them in His arms and blessed them (10:16).", "good", ["com_mark_10_13"]],
     ],
     w: [["λύτρον", "lytron", "G3083", "ransom", "The price paid to free a slave or captive. Jesus says His life is that price.", ["bdag", "france"]]],
     refs: [["GEN.2", "Genesis 2:24", "The two become one flesh"], ["ISA.53", "Isaiah 53:10-12", "He bore the sin of many"], ["1TI.2", "1 Timothy 2:6", "A ransom for all"], ["LUK.18", "Luke 18:15-43", "The same events"]],
@@ -166,7 +177,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["11:24", "All things for which you pray and ask, believe that you have received them", "Jesus calls for prayer that truly trusts God. Elsewhere Scripture adds that we ask according to His will (1 John 5:14)."],
       ["11:25", "Whenever you stand praying, forgive", "Prayer and forgiveness go together. Holding a grudge gets in the way of our own walk with the Father."],
     ],
-    bg: [["Figs out of season", "In spring, fig trees put out small early fruit along with their leaves. A tree in full leaf with nothing on it promised what it did not give. Mark sets the temple cleansing between the two fig tree scenes, so each explains the other.", "good", ["france", "lane"]]],
+    bg: [["Figs out of season", "In spring, fig trees put out small early fruit along with their leaves. A tree in full leaf with nothing on it promised what it did not give. Mark sets the temple cleansing between the two fig tree scenes, so each explains the other.", "good", ["france", "lane"]],
+      ["The sign at the temple wall", "Anyone could enter the temple's outer court, but a low wall marked where people from other nations had to stop. Josephus says that stone signs there warned them, in Greek and Latin, to go no farther. One was found in 1871, and it says that anyone caught inside would have himself to blame for his death. Jesus quotes the promise of a house of prayer \"for all the nations\" (11:17) not far from that wall.", "strong", ["josephus"]]],
     w: [["λῃστής", "lēstēs", "G3027", "robber, bandit", "Used for violent bandits and rebels, not petty thieves. Jesus quotes Jeremiah 7:11: the temple had become a hideout, as if robbers could do wrong and then feel safe there.", ["bdag", "stein"]]],
     refs: [["ZEC.9", "Zechariah 9:9", "Your King comes on a donkey"], ["PSA.118", "Psalm 118:25-26", "Hosanna"], ["ISA.56", "Isaiah 56:7", "A house of prayer"], ["JER.7", "Jeremiah 7:11", "A den of robbers"]],
   },
@@ -225,7 +237,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["15:38", "The veil of the temple was torn in two from top to bottom", "The heavy curtain closed off the Most Holy Place. Torn from top to bottom, by God's hand, the way into His presence is opened (Hebrews 10:19-20)."],
       ["15:39", "Truly this man was the Son of God!", "The Roman centurion, a Gentile, watches Jesus die and says what Mark wrote in his first line (1:1): this man was the Son of God."],
     ],
-    bg: [["Crucifixion in history", "Rome used crucifixion for slaves and rebels as a slow, public death meant to warn others. In 1968 an ossuary (bone box) found in Jerusalem held the heel bone of a man named Yehohanan, still pierced by an iron nail, from about the time of Jesus.", "strong", ["france", "lane"]]],
+    bg: [["Crucifixion in history", "Rome used crucifixion for slaves and rebels as a slow, public death meant to warn others. In 1968 an ossuary (bone box) found in Jerusalem held the heel bone of a man named Yehohanan, still pierced by an iron nail, from about the time of Jesus.", "strong", ["france", "lane"]],
+      ["Alexander, son of Simon", "In 1941 a tomb was found near Jerusalem that held the bones of a Jewish family from Cyrene, the same city in North Africa. One bone box reads \"Alexander, son of Simon.\" Mark says that the Simon who carried the cross had a son named Alexander (15:21). Both names were common, so no one can be sure, but it may be the same family.", "debated", ["avigad"]]],
     w: [["πραιτώριον", "praitōrion", "G4232", "praetorium, governor's headquarters", "A Latin word for a governor's official residence. In Jerusalem it was probably Herod's former palace, where Pilate stayed during the feasts.", ["bdag", "stein"]]],
     refs: [["PSA.22", "Psalm 22", "My God, why have You forsaken Me?"], ["ISA.53", "Isaiah 53:12", "Numbered with transgressors"], ["HEB.10", "Hebrews 10:19-20", "A new and living way through the veil"], ["ROM.16", "Romans 16:13", "Rufus greeted"]],
   },

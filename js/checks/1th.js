@@ -1,0 +1,45 @@
+// 1 Thessalonians: Quick check questions, chapter by chapter. The shape is explained in ../checks.js.
+export default {
+  1: [
+    ["Who were with Paul when he wrote this letter?", "Silvanus and Timothy", "Peter and John", "Luke and Mark", "Aquila and Priscilla", "1"],
+    ["What did Paul remember about them?", "Their work of faith and labor of love", "Their fine houses", "Their long roads", "Their good food", "3"],
+    ["How did they receive the word?", "In much trouble, with joy", "With anger", "With no interest", "In secret", "6"],
+    ["To whom did they become an example?", "All the believers in Macedonia and Achaia", "The kings of Egypt", "The soldiers of Rome", "The sailors of Crete", "7"],
+    ["From what did they turn to God?", "Idols", "Farming", "Reading", "Music", "9"],
+    ["For whom were they waiting?", "God's Son from heaven", "A new king", "Titus", "A Roman ship", "10"],
+  ],
+  2: [
+    ["In which city had Paul been badly treated before?", "Philippi", "Corinth", "Ephesus", "Antioch", "2"],
+    ["Whom did Paul try to please?", "God, who tests our hearts", "People", "The rulers", "Himself", "4"],
+    ["How gentle was Paul among them?", "Like a nursing mother caring for her children", "Like a soldier", "Like a judge", "Like a stranger", "7"],
+    ["What did Paul share with them besides the gospel?", "His own life", "His gold", "His house", "His ship", "8"],
+    ["How did Paul work so as not to be a burden?", "Night and day", "One hour a day", "Only on feast days", "Not at all", "9"],
+    ["How did they accept the word Paul preached?", "As the word of God", "As a song", "As a story", "As a law of Rome", "13"],
+  ],
+  3: [
+    ["Whom did Paul send to strengthen them?", "Timothy", "Titus", "Barnabas", "Mark", "2"],
+    ["Where did Paul stay behind alone?", "Athens", "Rome", "Jerusalem", "Troas", "1"],
+    ["What good news did Timothy bring?", "News of their faith and love", "News of a new king", "News of a victory", "News of a harvest", "6"],
+    ["What did Paul pray for night and day?", "To see their face again", "To go home", "To be rich", "To rest", "10"],
+    ["What did Paul pray would increase?", "Their love for one another and for all", "Their land", "Their numbers in the army", "Their fame", "12"],
+    ["What did Paul want their hearts to be?", "Blameless in holiness", "Full of worry", "Quiet and cold", "Proud", "13"],
+  ],
+  4: [
+    "x-1th4",
+    ["What is God's will for them?", "To be made holy", "To be famous", "To move away", "To be silent", "3"],
+    ["Who taught them to love one another?", "God", "The governor", "Greek teachers", "Their neighbors", "9"],
+    ["What kind of life should they aim for?", "A quiet life", "A loud life", "A life of travel", "A life of ease", "11"],
+    ["How should they not grieve?", "Like those who have no hope", "With tears", "With friends", "In prayer", "13"],
+    ["With what will the Lord come down from heaven?", "A shout and the trumpet of God", "A gentle rain", "A great flood", "A silent wind", "16"],
+    ["What should they do with these words?", "Encourage one another", "Keep them secret", "Sell them", "Forget them", "18"],
+  ],
+  5: [
+    "x-1th5", "y-1th5",
+    ["How will the day of the Lord come?", "Like a thief in the night", "Like a slow river", "Like a harvest feast", "Like a king's parade", "2"],
+    ["What are believers called?", "Children of light", "Children of night", "Children of Rome", "Children of war", "5"],
+    ["What is the breastplate they should put on?", "Faith and love", "Iron and bronze", "Gold and silver", "Truth and power", "8"],
+    ["What should they do for one another?", "Encourage and build each other up", "Compete", "Keep apart", "Judge", "11"],
+    ["What should they not repay?", "Evil for evil", "A debt", "A kindness", "A gift", "15"],
+    ["What should they do with everything?", "Test it, and hold on to what is good", "Throw it away", "Believe it at once", "Hide it", "21"],
+  ],
+};

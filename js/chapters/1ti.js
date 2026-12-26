@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  com_1_timothy_3_2: { text: "Commentaries on 1 Timothy 3:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/1_timothy/3-2.htm" },
+  bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/1_timothy/3.htm" },
   knight: "George W. Knight III, The Pastoral Epistles, New International Greek Testament Commentary (Eerdmans, 1992).",
   towner: "Philip H. Towner, The Letters to Timothy and Titus, New International Commentary on the New Testament (Eerdmans, 2006).",
   mounce: "William D. Mounce, Pastoral Epistles, Word Biblical Commentary 46 (Thomas Nelson, 2000).",
@@ -49,7 +51,7 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["3:15", "The household of God, which is the church of the living God", "Paul wrote so people would know how to behave in God's household, the church, which holds up the truth like a pillar."],
       ["3:16", "Great is the mystery of godliness: He who was revealed in the flesh", "Probably lines from an early Christian hymn or creed about Jesus: revealed in the flesh, raised by the Spirit, preached, believed, taken up in glory."],
     ],
-    bg: [["Church at somebody's house", "The first Christians had no church buildings. They met in homes and often ate together (Romans 16:5). Travelers needed a safe place to stay, because many inns were rough. That is why a church leader had to be good at caring for his home and at welcoming guests (3:2, 4-5).", "good", ["towner", "mounce"]]],
+    bg: [["Church at somebody's house", "The first Christians had no church buildings. They met in homes and often ate together (Romans 16:5). Travelers needed a safe place to stay, because many inns were rough. That is why a church leader had to be good at caring for his home and at welcoming guests (3:2, 4-5).", "good", ["com_1_timothy_3_2", "bible3"]]],
     w: [["overseer", "episkopos", "G1985", "overseer, guardian", "Someone who watches over and cares for others. In the New Testament the same leaders are also called elders (presbyteros) and shepherds or pastors (Acts 20:17, 28; Titus 1:5-7).", ["bdag", "knight"]]],
     refs: [["TIT.1", "Titus 1:5-9", "Qualifications for elders"], ["ACT.6", "Acts 6:1-6", "Seven chosen to serve"], ["ACT.20", "Acts 20:28", "Shepherd the church of God"]],
   },

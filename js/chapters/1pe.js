@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_tacitus: { text: "Tacitus on the Christians, Livius", url: "https://livius.org/sources/content/tacitus/tacitus-on-the-christians" },
+  bible4: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/1_peter/4.htm" },
   jobes: "Karen H. Jobes, 1 Peter, Baker Exegetical Commentary on the New Testament (Baker Academic, 2005).",
   davidsP: "Peter H. Davids, The First Epistle of Peter, New International Commentary on the New Testament (Eerdmans, 1990).",
   grudem: "Wayne Grudem, 1 Peter, Tyndale New Testament Commentaries (InterVarsity Press, 1988).",
@@ -65,7 +67,7 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["4:16", "If anyone suffers as a Christian, he is not to be ashamed", "\"Christian\" may first have been a name used by outsiders (Acts 11:26). Peter says to wear it with honor, not shame."],
       ["4:19", "Entrust their souls to a faithful Creator in doing what is right", "In suffering, keep doing good and hand yourself over to God, who made you and keeps His promises."],
     ],
-    bg: [["When being a Christian was hard", "In AD 64 a big fire burned much of Rome, and the emperor Nero blamed the Christians for it. The Roman writer Tacitus tells about it. Peter may have written near that time. In most places the trouble was more like being teased, left out or treated unfairly by neighbors (4:4, 14). Peter tells them they are not alone.", "good", ["jobes", "schreinerP"]]],
+    bg: [["When being a Christian was hard", "In AD 64 a big fire burned much of Rome, and the emperor Nero blamed the Christians for it. The Roman writer Tacitus tells about it. Peter may have written near that time. Peter's own letter talks about neighbors who spoke badly of Christians and insulted them (4:4, 14). Peter tells them they are not alone.", "good", ["web_tacitus", "bible4"]]],
     w: [["Christian", "Christianos", "G5546", "Christian, a follower of Christ", "A nickname outsiders gave believers, first in Antioch (Acts 11:26). It appears only three times in the New Testament.", ["bdag", "jobes"]]],
     refs: [["PRO.10", "Proverbs 10:12", "Love covers all transgressions"], ["ROM.12", "Romans 12:6-13", "Gifts and hospitality"], ["ACT.5", "Acts 5:41", "Rejoicing to suffer for His name"]],
   },

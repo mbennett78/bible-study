@@ -2,6 +2,9 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  dict_signet: { text: "Bible dictionaries on \"Signet\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/s/signet.htm" },
+  bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/esther/3.htm" },
+  com_esther_3_7: { text: "Commentaries on Esther 3:7, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/esther/3-7.htm" },
   jobes: "Karen H. Jobes, Esther, NIV Application Commentary (Zondervan, 1999).",
   baldwin: "Joyce G. Baldwin, Esther, Tyndale Old Testament Commentaries (InterVarsity Press, 1984).",
   bush: "Frederic W. Bush, Ruth, Esther, Word Biblical Commentary 9 (Word, 1996).",
@@ -43,8 +46,8 @@ export default makeBook({ lang: "Hebrew", sources, use: ["jobes", "baldwin"] }, 
       ["3:15", "The king and Haman sat down to drink", "The decree to destroy the Jews went out and the city of Susa was thrown into confusion, while the king and Haman sat down to drink."],
     ],
     bg: [
-      ["The king's ring", "The king gave Haman his signet ring (3:10). It had a design cut into it. Pressed into soft clay or wax, it left the king's own mark, like a signature. Whoever held the ring could give orders in the king's name, and that is why this was so dangerous.", "strong", ["baldwin", "jobes"]],
-      ["A year to wait", "Haman's lot fell on the twelfth month, almost a whole year away (3:7). It looked like chance, but it gave Esther and Mordecai time to act. The book never says so out loud, but many readers see God's care in it.", "faith", ["jobes", "baldwin"]],
+      ["The king's ring", "The king gave Haman his signet ring (3:10). It had a design cut into it. Pressed into soft clay or wax, it left the king's own mark, like a signature. Whoever held the ring could give orders in the king's name, and that is why this was so dangerous.", "strong", ["dict_signet"]],
+      ["A year to wait", "Haman's lot fell on the twelfth month, almost a whole year away (3:7). It looked like chance, but it gave Esther and Mordecai time to act. The book never says so out loud, but many readers see God's care in it.", "faith", ["bible3", "com_esther_3_7"]],
     ],
     w: [["פּוּר", "pur", "H6332", "lot", "A borrowed word for a lot or die used to decide something by chance. A clay die inscribed with the name of a Persian-era official has been found. The feast of Purim takes its name from it.", ["halot", "bush"]]],
     refs: [["1SA.15", "1 Samuel 15:8", "Agag king of the Amalekites"], ["EXO.17", "Exodus 17:14-16", "War with Amalek from generation to generation"], ["PRO.16", "Proverbs 16:33", "The lot is cast, but the decision is from the LORD"]],

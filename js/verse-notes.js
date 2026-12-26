@@ -23,6 +23,7 @@ export const OLD_BOOKS = {
   johnson: { who: "B. W. Johnson", text: "Barton W. Johnson, The People's New Testament (1891)." },
   mcgarvey: { who: "McGarvey & Pendleton", text: "J. W. McGarvey and Philip Y. Pendleton, Thessalonians, Corinthians, Galatians and Romans (1916)." },
   fourfold: { who: "McGarvey & Pendleton", text: "J. W. McGarvey and Philip Y. Pendleton, The Fourfold Gospel (1914)." },
+  mcgacts: { who: "J. W. McGarvey", text: "J. W. McGarvey, A Commentary on Acts of Apostles (1863; seventh edition, 1872)." },
   moody: { who: "D. L. Moody", text: "Dwight L. Moody, Notes from My Bible: From Genesis to Revelation (1895)." },
   lard: { who: "Moses Lard", text: "Moses E. Lard, Commentary on Paul's Letter to Romans (1875)." },
   ironside: { who: "H. A. Ironside", text: "H. A. Ironside, Lectures on the Epistle to the Romans (1928)." },
@@ -37,7 +38,7 @@ export const OLD_BOOKS = {
 };
 
 // Books with a file in js/verses, and the chapters loaded so far ("ROM.8").
-export const FULL_BOOKS = new Set(["MAT", "ROM"]);
+export const FULL_BOOKS = new Set(["MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM"]);
 export const VERSE_NOTES = {};
 export const loadVerseNotes = (book) => (!FULL_BOOKS.has(book) ? Promise.resolve()
   : import(`./verses/${book.toLowerCase()}.js`).then((m) => { for (const [ch, rows] of Object.entries(m.default)) VERSE_NOTES[`${book}.${ch}`] = rows; }, () => {}));

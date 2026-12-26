@@ -1,0 +1,31 @@
+// 2 Peter: Quick check questions, chapter by chapter. The shape is explained in ../checks.js.
+export default {
+  1: [
+    "y-2pe1",
+    ["What has God's power given us?", "Everything we need for life and godliness", "Gold and land", "A strong army", "A long life", "3"],
+    ["What should we add to our faith first?", "Virtue, or moral excellence", "Riches", "Friends", "Years", "5"],
+    ["What comes last in Peter's list?", "Love", "Knowledge", "Faith", "Patience", "7"],
+    ["What did Peter call his body?", "A tent, or earthly dwelling", "A ship", "A wall", "A tree", "13-14"],
+    ["What did Peter say he did not follow?", "Cleverly made-up stories", "The prophets", "Jesus", "The truth", "16"],
+    ["What did the voice from heaven say?", "This is My beloved Son", "This is My servant Moses", "Build Me a house", "Go to Rome", "17"],
+    ["How did the prophets speak?", "Moved by the Holy Spirit", "From their own ideas", "In secret codes", "For money", "21"],
+  ],
+  2: [
+    ["Of what does Peter warn them?", "False teachers", "Bad weather", "Hungry lions", "Roman taxes", "1"],
+    ["Whom did God save when He sent the flood?", "Noah, with seven others", "Lot", "Abraham", "Moses", "5"],
+    ["Whom did God rescue from Sodom?", "Lot", "Noah", "Balaam", "Jonah", "6-7"],
+    ["What does the Lord know how to do?", "Rescue the godly from trials", "Forget the poor", "Hide from us", "Change His word", "9"],
+    ["What stopped Balaam?", "A donkey that spoke", "A storm", "An army", "A fish", "15-16"],
+    ["What do the false teachers promise, though they are slaves themselves?", "Freedom", "Gold", "Rain", "Bread", "19"],
+  ],
+  3: [
+    "x-2pe3",
+    ["What will mockers ask in the last days?", "Where is the promise of His coming?", "Who is Peter?", "Where is Rome?", "What is truth?", "3-4"],
+    ["By what did God make the heavens and earth long ago?", "His word", "Many hands", "Fire", "Chance", "5"],
+    ["Why is the Lord patient?", "He does not want anyone to perish", "He is slow", "He has forgotten", "He is far away", "9"],
+    ["How will the day of the Lord come?", "Like a thief", "Like a slow river", "Like a song", "Like a king's parade", "10"],
+    ["What are we looking for?", "New heavens and a new earth", "A bigger city", "A new king of Rome", "An ark", "13"],
+    ["Whose letters did Peter say have some things hard to understand?", "Paul's", "John's", "James's", "Jude's", "15-16"],
+    ["In what should we grow?", "The grace and knowledge of our Lord", "Riches", "Fame", "Height", "18"],
+  ],
+};

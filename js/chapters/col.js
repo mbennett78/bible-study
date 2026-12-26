@@ -2,6 +2,11 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_laodicea: { text: "Laodicea on the Lycus, Wikipedia (quoting Tacitus, Annals 14.27)", url: "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus" },
+  web_colossae: { text: "Colossae, Wikipedia", url: "https://en.wikipedia.org/wiki/Colossae" },
+  com_colossians_2_18: { text: "Commentaries on Colossians 2:18, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/colossians/2-18.htm" },
+  dict_scythian: { text: "Bible dictionaries on \"Scythian\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/s/scythian.htm" },
+  com_colossians_3_11: { text: "Commentaries on Colossians 3:11, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/colossians/3-11.htm" },
   mooC: "Douglas J. Moo, The Letters to the Colossians and to Philemon, Pillar New Testament Commentary (Eerdmans, 2008).",
   wrightC: "N. T. Wright, Colossians and Philemon, Tyndale New Testament Commentaries (InterVarsity Press, 1986).",
   bruceC: "F. F. Bruce, The Epistles to the Colossians, to Philemon, and to the Ephesians, New International Commentary on the New Testament (Eerdmans, 1984).",
@@ -36,7 +41,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["2:14", "Having canceled out the certificate of debt... nailed it to the cross", "Our sins were like an IOU we could never pay. God canceled it and nailed it to the cross."],
       ["2:17", "Things which are a mere shadow of what is to come", "Food laws, festivals and sabbaths were shadows cast ahead of the real thing. Now that Christ has come, hold on to Him."],
     ],
-    bg: [["What were the false teachers saying?", "Paul doesn't tell us exactly, so scholars piece it together from his answers. It seems to have mixed rules about food and special days, visions and the worship of angels (2:16-18, 21). Some think that it came mostly from Jewish customs, and others think it was a blend of many beliefs. Paul's answer is clear: in Christ you already have everything you need.", "debated", ["mooC", "pao"]]],
+    bg: [["What were the false teachers saying?", "Paul doesn't tell us exactly, so scholars piece it together from his answers. It seems to have mixed rules about food and special days, visions and the worship of angels (2:16-18, 21). Some think that it came mostly from Jewish customs, and others think it was a blend of many beliefs. Paul's answer is clear: in Christ you already have everything you need.", "debated", ["com_colossians_2_18"]]],
     w: [["certificate of debt", "cheirographon", "G5498", "a handwritten IOU", "A record written in a person's own hand acknowledging a debt. Christ took the record against us and nailed it to the cross: paid in full.", ["bdag", "mooC"]]],
     refs: [["ROM.6", "Romans 6:3-4", "Buried with Him"], ["HEB.10", "Hebrews 10:1", "The Law a shadow"], ["JHN.19", "John 19:30", "It is finished"]],
   },
@@ -51,7 +56,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["3:16", "Let the word of Christ richly dwell within you", "Scripture is meant to live in us richly, overflowing in teaching, encouragement and singing \"psalms and hymns and spiritual songs.\""],
       ["3:23", "Whatever you do, do your work heartily, as for the Lord", "Even the most ordinary job becomes service to Christ when it is done wholeheartedly for Him."],
     ],
-    bg: [["Who were the Scythians?", "The Scythians were horse-riding people from the wide grasslands north of the Black Sea. Greeks and Romans told scary stories about them and looked down on them. Paul puts even them on the list of people who are one in Christ (3:11). Nobody is too different to belong.", "strong", ["mooC", "bruceC"]]],
+    bg: [["Who were the Scythians?", "The Scythians were horse-riding people from the wide grasslands north of the Black Sea. Greek writers told of how fierce they were, and people looked down on them. Paul puts even them on the list of people who are one in Christ (3:11). Nobody is too different to belong.", "strong", ["dict_scythian", "com_colossians_3_11"]]],
     refs: [["EPH.4", "Ephesians 4:22-32", "Put off, put on"], ["EPH.5", "Ephesians 5:19-33", "Songs and families"], ["MAT.6", "Matthew 6:19-21", "Treasures in heaven"]],
   },
   4: {
@@ -64,7 +69,8 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["4:12", "Always laboring earnestly for you in his prayers", "Epaphras, who first brought the gospel to Colossae (1:7), works hard for them in prayer. Praying for others is real work."],
       ["4:14", "Luke, the beloved physician", "This is how we know Luke was a doctor. He traveled with Paul and wrote the Gospel of Luke and the book of Acts."],
     ],
-    bg: [["Onesimus and Mark", "Onesimus is the runaway servant Paul sends home in the letter to Philemon, now called \"our faithful and beloved brother.\" Mark is the young man who once left Paul (Acts 15:38) but is now trusted again. Both show God's grace in giving people a second chance.", "strong", ["mooC", "bruceC"]]],
+    bg: [["Onesimus and Mark", "Onesimus is the runaway servant Paul sends home in the letter to Philemon, now called \"our faithful and beloved brother.\" Mark is the young man who once left Paul (Acts 15:38) but is now trusted again. Both show God's grace in giving people a second chance.", "strong", ["mooC", "bruceC"]],
+      ["Three towns in one valley", "Colossae, Laodicea and Hierapolis (4:13) were neighbors in the Lycus Valley. Laodicea was about 10 miles from Colossae, so it was easy to trade letters (4:16). Around AD 60 a terrible earthquake hit Laodicea. The Roman writer Tacitus says that it was rebuilt with its own money, without help from Rome. Colossae was known for its wool.", "strong", ["web_laodicea", "web_colossae"]]],
     refs: [["PHM.1", "Philemon 10-16", "Onesimus"], ["ACT.15", "Acts 15:37-39", "Paul and Barnabas disagree over Mark"], ["2TI.4", "2 Timothy 4:11", "Mark is useful to me"]],
   },
 });

@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v450 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v457 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,13 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- v457: Ephesians to Philemon (nine letters) have full verse-by-verse notes with checked quotes. Views on Ephesians 1 and 5, 1 Thessalonians 4, 1 Timothy 2 and Titus 3 start with what Christians share. New Background: the three towns near Colossae, and Pliny's letter beside Philemon.
+- Fri Dec 25, CT: v456. Fuller Verse by verse notes and Scholars and views for 1 and 2 Corinthians and Galatians. New Background note on slaves set free at Delphi (Galatians 5), and views on 1 Corinthians 15:29, with a Latter-day Saint reading under More perspectives.
+- Fri Dec 25, CT: v455. Fuller Verse by verse notes and Scholars and views for all of Acts, loaded only when Acts is opened. New Background notes on the city officials' title in Thessalonica (Acts 17) and the leading man of Malta (Acts 28).
+- Fri Dec 25, CT: v454. Quick check now has at least six questions for every chapter of the whole Bible. The last books in were Isaiah, Jeremiah, Ezekiel and Hosea to Malachi.
+- Fri Dec 25, CT: v453. Quick check now has at least six questions for every chapter of the whole New Testament, and of the Old Testament except Isaiah, Jeremiah, Ezekiel and the shorter prophets still being written.
+- Fri Dec 25, CT: v452. Mark, Luke and John have fuller Verse by verse notes, on every verse, and Scholars and views where Christians really differ, each starting with what they share. Every book of notes still loads only when it is opened. New history: the synagogue at Capernaum, the warning sign at the temple, a bone box that may belong to Simon's son, the king people didn't want (Luke 19), the wall around Jerusalem (Luke 21), the Feast of Dedication, the golden vine and a scrap of John 18. Nine Matthew chapters gained a Baptist writer.
+- Fri Dec 25, CT: v451. The Background notes added in v441 were checked fact by fact. 76 of the 130 had wording fixed or cut, and all 130 now link to the pages that were really read (the Bible text, free older commentaries and dictionaries on Bible Hub, museums, encyclopedias) in place of commentaries that nobody had opened. Genesis 1 and Luke 5 Verse by verse too. Rule for new notes: list a source only after reading it.
 - Fri Dec 25, CT: v450, approved by Melissa. Reference & Resources opens on a list: Background and history, Maps: When and where, and Setting the stage as wide color buttons, then the rest, Print included. Each part opens in its place, with "‹ All resources" and Close always at the top (studyPart in js/app.js is shared with the four buttons above the passage). Notes read in short paragraphs, with sources and explanations folded. Settings is seven color buttons, all folded, with Appearance first; text size, light or dark, contrast, button size and page width moved into it. The four colors per look (--s1 to --s4) are softer and used on the Bible studies, Settings and Reference & Resources; the main buttons in the Mountains and Christmas looks are softer too.
 - Fri Dec 25, CT: v449, approved by Melissa. The Bible study page puts the study you're on first, with one Continue button and today's reading; the four studies (same colors) come next, and the chapters are folded so only the book being read is open. On phones the version's name is never cut off, the Read page's three choices don't run together at the largest text, and setup's first picture matches the look (tests/e2e/studypage.mjs).
 - Fri Dec 25, CT: v448. Quick check now has at least six questions for every chapter of Exodus, Ruth, Esther, Daniel, Jonah and Romans.

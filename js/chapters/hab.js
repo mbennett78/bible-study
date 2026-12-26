@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_brick: { text: "Nebuchadnezzar II brick, Wheaton College Archaeology Museum", url: "https://www.wheaton.edu/about-wheaton/museums-library-and-collections/archaeology-museum/nebuchadnezzar-ii-brick" },
+  com_habakkuk_2_12: { text: "Commentaries on Habakkuk 2:12, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/habakkuk/2-12.htm" },
   robertson: "O. Palmer Robertson, The Books of Nahum, Habakkuk, and Zephaniah, New International Commentary on the Old Testament (Eerdmans, 1990).",
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   baker2: "David W. Baker, Nahum, Habakkuk and Zephaniah, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
@@ -30,7 +32,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["2:14", "As the waters cover the sea", "The earth will be filled with the knowledge of the LORD's glory as the waters cover the sea (Isaiah 11:9)."],
       ["2:20", "The LORD is in His holy temple. Let all the earth be silent before Him", "After woes on idols that cannot speak (2:18-19), Habakkuk says: the LORD is in His holy temple. Let all the earth be silent before Him."],
     ],
-    bg: [["A name on every brick", "Habakkuk warns the builder whose house is made with stolen riches: \"the stone will cry out from the wall\" (2:9-12). Nebuchadnezzar built so much in Babylon that a great many bricks have been found stamped with his name. His walls fell long ago. God's glory will fill the whole earth (2:14).", "strong", ["robertson", "baker2"]]],
+    bg: [["A name on every brick", "Habakkuk warns the builder whose house is made with stolen riches: \"the stone will cry out from the wall\" (2:9-12). King Nebuchadnezzar of Babylon had his name stamped on the bricks he built with, and you can see some of them in museums today. His walls fell long ago. God's glory will fill the whole earth (2:14).", "strong", ["web_brick", "com_habakkuk_2_12"]]],
     w: [["אֱמוּנָה", "emunah", "H530", "faithfulness, faith", "Steady trust that holds on. The New Testament reads it as faith in God that saves (Romans 1:17).", ["halot", "robertson"]]],
     refs: [["ROM.1", "Romans 1:17", "The righteous will live by faith"], ["GAL.3", "Galatians 3:11", "Not by the Law"], ["HEB.10", "Hebrews 10:37-38", "He who is coming will come"], ["ISA.11", "Isaiah 11:9", "As the waters cover the sea"]],
   },
