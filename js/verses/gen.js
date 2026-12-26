@@ -102,7 +102,7 @@ export default {
     { v: [25, 32], head: "Noah is born",
       text: "Noah's father hopes that this baby will bring people some rest from hard work.",
       old: [
-        ["gill", "\"this same shall comfort us\""],
+        ["gill", "Noah would \"be a public good in his day and generation\""],
       ],
     },
   ],
@@ -285,7 +285,7 @@ export default {
     { v: [16, 33], head: "Abraham asks for mercy",
       text: "Abraham asks God to spare the city if there are fifty good people, then forty-five, and all the way down to ten. God says yes each time.",
       old: [
-        ["gill", "\"there is no unrighteousness in him\""],
+        ["gill", "Being unfair would be \"contrary to the nature and perfections of God\""],
         ["moody", "\"Abraham ceased asking before God ceased giving.\""],
       ],
     },
@@ -438,7 +438,7 @@ export default {
     { v: [30, 46], head: "Esau cries",
       text: "Esau begs for a blessing too. He is so angry that Jacob has to run away.",
       old: [
-        ["gill", "\"he cried with a great and exceeding bitter cry\""],
+        ["gill", "He cried \"as loud as he possibly could\""],
       ],
     },
   ],
@@ -498,7 +498,7 @@ export default {
     { v: [43, 55], head: "A pile of stones",
       text: "They agree to leave each other alone, and they set up stones to mark the promise.",
       old: [
-        ["gill", "\"the Lord watch between me and thee\""],
+        ["gill", "God would watch \"when being at a distance, they could not see each other\""],
       ],
     },
   ],

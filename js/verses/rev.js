@@ -215,7 +215,6 @@ export default {
       old: [
         ["spurgeon", "\"that Lamb is heaven itself\""],
         ["moody", "\"no one must be ashamed of God's mark\""],
-        ["johnson", "\"These are they which follow the Lamb whithersoever he goeth.\""],
       ],
     },
     { v: [6, 13], head: "Good news for everyone",

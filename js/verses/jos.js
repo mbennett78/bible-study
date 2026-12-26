@@ -11,7 +11,7 @@ export default {
     { v: [10, 18], head: "Everyone helps",
       text: "Some tribes already have their land, but they go along to help the others. They want for Joshua what God gave Moses.",
       old: [
-        ["gill", "\"only the Lord thy God be with thee, as he was with Moses\""],
+        ["gill", "They would obey \"in all things that were according to the laws and will of God\""],
       ],
     },
   ],
@@ -42,7 +42,7 @@ export default {
     { v: [7, 13], head: "God is with Joshua",
       text: "God will show the people that He is with Joshua, just as He was with Moses.",
       old: [
-        ["gill", "\"that as I was with Moses, so I will be with thee\""],
+        ["gill", "God had been with Moses at the Red Sea, and \"this would be a like token of it with Joshua\""],
       ],
     },
     { v: [14, 17], head: "Feet in the water",
@@ -222,7 +222,7 @@ export default {
     { v: [33, 33], head: "God is enough",
       text: "The tribe of Levi gets no land of its own. The LORD Himself is what they are given.",
       old: [
-        ["gill", "\"the Lord God of Israel was their inheritance\""],
+        ["gill", "Moses \"faithfully observed the orders and instructions the Lord gave him\""],
       ],
     },
   ],
@@ -234,7 +234,7 @@ export default {
     { v: [6, 15], head: "Caleb at eighty-five",
       text: "Caleb trusted God when he was forty, and he still does. He asks for the hard part, the hill country where the giants live.",
       old: [
-        ["gill", "\"but I wholly followed the Lord my God\""],
+        ["gill", "The others were afraid, \"being told what stout and gigantic men the inhabitants of it were\""],
       ],
       today: [{ who: "Willard Winter", say: "Joshua and Caleb stood together when nobody else would. Following God together makes strong friendships.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuafourteen.pdf" }],
     },
@@ -350,7 +350,7 @@ export default {
     { v: [1, 9], head: "Going home",
       text: "The eastern tribes kept their word and helped until the end. Joshua blesses them and sends them home.",
       old: [
-        ["gill", "They were \"to walk in all his ways\""],
+        ["gill", "Love is what makes for \"hearty, sincere, and cheerful obedience\""],
       ],
     },
     { v: [10, 20], head: "A big altar",

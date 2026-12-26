@@ -1,4 +1,4 @@
-// Acts, verse by verse. The format is described in js/content/verse-notes.js.
+// Acts, verse by verse. The format is described in js/verse-notes.js.
 export default {
   1: [
     { v: [1, 5], head: "Wait for the promise",
@@ -141,7 +141,6 @@ export default {
       text: "Gamaliel gives wise advice. If this is only a human idea, it will fall apart, and if it is from God, no one can stop it. The apostles are beaten, and they go home glad.",
       old: [
         ["johnson", "\"It gave them joy to suffer for one who had suffered for them.\""],
-        ["gill", "They were \"counted worthy to suffer shame for his name.\""],
       ],
       today: [{ who: "David Guzik", say: "Keeping the money wasn't the main trouble. They wanted to look more generous than they were.", url: "https://enduringword.com/bible-commentary/acts-5/" }],
     },
@@ -270,9 +269,7 @@ export default {
     },
     { v: [44, 48], head: "The Spirit came on them too",
       text: "Before Peter is done, the Holy Spirit comes on everybody listening. They are baptized that same day.",
-      old: [
-        ["gill", "It happened \"before he had done speaking.\""],
-      ],
+      old: [],
       today: [{ who: "David Guzik", say: "God looks at the heart. Nobody should feel left out because of the country they come from.", url: "https://enduringword.com/bible-commentary/acts-10/" }],
     },
   ],
@@ -734,7 +731,6 @@ export default {
       old: [
         ["mcgacts", "\"No two years of Paul's life were better filled with earnest labor.\""],
         ["moody", "\"The Bible has little to say about the endings of its heroes.\""],
-        ["gill", "God's kingdom was \"righteousness and peace, and joy in the Holy Ghost.\""],
       ],
     },
   ],
