@@ -1,0 +1,64 @@
+// The Bible study page: the study you're on first with one Continue button, the four studies next,
+// and everything else folded. Also the phone fixes that shipped with it: the version's name is
+// never cut off, and the Read page's three choices don't run together at the largest text size.
+// Run: node tests/e2e/studypage.mjs
+import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
+
+const site = await serve();
+const browser = await chromium.launch();
+let stopped = null;
+try {
+  const read = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`GEN.${i + 1}`, "2026-11-20T00:00:00Z"]));
+  const seed = { apiBibleKey: "k", nasbBibleId: "x", nasbLabel: "NASB 2020", extraBibles: [{ id: "kjv", label: "KJV" }], setup: { done: true }, tourSeen: true, buddyMet: true, style: "chapel", lookPicked: true, uiScale: 125, last: { book: "ROM", chapter: 8 } };
+  const open = async (more = {}, width = 375) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    await ctx.route(/js\/config\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }));
+    await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>Words.</p>' } } }));
+    await ctx.addInitScript((s) => localStorage.setItem("bible-study:v1", JSON.stringify(s)), { ...seed, ...more });
+    const page = await ctx.newPage();
+    page.errors = []; page.on("pageerror", (e) => page.errors.push(e.message));
+    await page.goto(site.url); await page.waitForTimeout(600);
+    return { ctx, page };
+  };
+  const tab = async (page, v) => { await page.click(`.tabbar [data-view=${v}]`); await page.waitForTimeout(400); };
+  {
+    const { ctx, page } = await open({ activePath: "chronological", pathStarted: { chronological: "2026-11-20T00:00:00Z" }, pathRead: { chronological: read } });
+    await tab(page, "path");
+    const top = (sel) => page.$eval(sel, (e) => e.getBoundingClientRect().top);
+    check("Continue comes before the four studies", await top("#continuePath") < await top(".path-switch"));
+    check("it names the next chapter", /Continue: Job 1/.test(await page.textContent("#continuePath")));
+    check("one part and one book are open, the rest folded", (await page.$$eval("#stageList .stage[open]", (d) => d.length)) === 1 && (await page.$$eval("#stageList .reading[open] > summary strong", (d) => d.map((x) => x.textContent).join())) === "Job");
+    check("a finished book says so", /Genesis 1–11.*✓ Read/.test(await page.textContent("#stageList .reading")));
+    check("every chapter is still there", (await page.$$eval("#stageList [data-b]", (b) => b.length)) === 1189);
+    await page.click("#stageList .reading summary"); await page.click("#stageList .reading [data-c='5']"); await page.waitForTimeout(500);
+    check("tapping a chapter opens it", /Genesis 5/.test(await page.textContent("#refLabel")));
+    check("the version's name isn't cut off", await page.$eval(".vs-short", (e) => e.textContent === "NASB" && e.scrollWidth <= e.clientWidth));
+    check("Bible only, Study Bible and Split screen stay inside their buttons", await page.$$eval(".read-mode button", (bs) => bs.length === 3 && bs.every((b) => { const r = document.createRange(); r.selectNodeContents(b); return r.getBoundingClientRect().right <= b.getBoundingClientRect().right + 1; })));
+    await page.selectOption(".version-switch select", { label: "KJV" }); await page.waitForTimeout(400);
+    check("and the version can still be changed", (await page.textContent(".vs-short")) === "KJV");
+    check("no page errors", !page.errors.length, page.errors.join("; "));
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await open({}, 390);
+    await tab(page, "path");
+    check("before picking, the four studies show with a way to start each", (await page.$$eval(".path-cards [data-start]", (b) => b.length)) === 4);
+    await page.click("[data-start=themes]"); await page.waitForTimeout(400);
+    check("starting one puts it first", /Study by Theme/.test(await page.textContent(".study-now h1")));
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await signInPage(browser, site.url, fakeSupabase([], { code: "LAMP4827DOVE", ready: true }));
+    await ctx.addInitScript(() => { window.__today = "2026-12-26T09:00:00"; });
+    await page.goto(site.url); await page.waitForTimeout(700); await page.click("#gateJoin");
+    for (const [id, v] of [["Code", "LAMP4827DOVE"], ["Name", "Ann"], ["Email", "ann@example.com"], ["Password", "grace-2026"]]) await page.fill(`#join${id}`, v);
+    await page.click("#gateJoinForm button[type=submit]"); await page.waitForTimeout(1200);
+    const art = () => page.$eval("#setupBody", (b) => /nativity/i.test(b.querySelector(".setup-h").parentElement.innerHTML));
+    const first = await art();
+    await page.click("#merryChristmas .mx-go"); await page.click("#setupNext"); await page.waitForTimeout(300);
+    check("setup's first picture is the look on the screen", first && await art());
+    await ctx.close();
+  }
+} catch (e) { stopped = e; }
+await browser.close(); site.close();
+finish(stopped);

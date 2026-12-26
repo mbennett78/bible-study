@@ -618,8 +618,13 @@ function syncVersionSwitch() {
   const cur = store.get("version");
   const el = document.querySelector(".version-switch");
   el.hidden = list.length < 2;
+  // On phones the pill shows a short name ("NASB" for "NASB 2020") so it is never cut off; the list
+  // still has the full names. Two versions that would look the same keep their full names.
+  const shorten = (l) => l.replace(/\s*\(?(19|20)\d\d\)?$/, "") || l;
+  const full = (list.find(([v]) => v === cur) || ["", ""])[1], short = shorten(full);
+  const vsShort = list.filter(([, l]) => shorten(l) === short).length > 1 ? full : short;
   el.innerHTML = list.length > 1
-    ? `<select aria-label="Bible version">${list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
+    ? `<span class="vs-short" aria-hidden="true">${esc(vsShort)}</span><select aria-label="Bible version">${list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`
     : list.map(([v, l]) => `<button data-version="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("");
   const pick = async (v) => {
     // Switching versions mid-chapter keeps you on the verse you were reading.
@@ -1071,7 +1076,7 @@ function updatePathBits() {
   const i = pathIndex(pathId, book, chapter);
   const p = PATH_BY_ID[pathId];
   banner.hidden = false;
-  banner.textContent = `${p.name} · Stage ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length} chapters`;
+  banner.textContent = `${p.name} · Part ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length.toLocaleString("en-US")} chapters`;
   const next = list[i + 1];
   btn.hidden = !next;
   if (next) {
@@ -1096,9 +1101,9 @@ function renderPath() {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
-    view.innerHTML = `${headerScene(shownLook())}<h1>Choose your study path</h1>
-      <p class="muted">Each path takes you through the whole Bible, all 66 books and 1,189 chapters, in a different order. You can switch any time, and each path keeps its own progress.</p>
-      ${myBibleCardHtml()}${pathCardsHtml()}${archiveHtml()}`;
+    view.innerHTML = `${headerScene(shownLook())}<h1>Bible study</h1>
+      <p class="muted">Four ways through the whole Bible. Pick one to start. You can switch any time, and each one keeps your place.</p>
+      ${pathCardsHtml()}${myBibleCardHtml()}${archiveHtml()}`;
     wireMyBibleCard();
     wirePathCards(view);
     wireArchive(view);
@@ -1118,44 +1123,52 @@ function renderPath() {
     const d = store.pathReadCount(id), t = pathChapters(id).length;
     return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
-  view.innerHTML = `${headerScene(shownLook())}${switcher}${myBibleCardHtml()}<div class="path-head" data-study="${active}">
-      <p class="muted small-print">Your study path</p>
-      <h1>${esc(p.name)}</h1>
+  const chapters = (n) => n.toLocaleString("en-US");
+  // The study they're on comes first, with one big button. Then the four studies, then this study's
+  // chapters, folded so only the part being read is open.
+  view.innerHTML = `${headerScene(shownLook())}
+    <section class="study-now" data-study="${active}" aria-label="The study you're on">
+      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${Math.round((done / list.length) * 100)}%</span></div>
       <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
-      <p class="muted small-print">${done} of ${list.length} chapters · started ${fmtDate(started)}${store.get("yearPace") ? "" : ` · ${paceText}`}</p>
-    </div>
-    ${plan ? `<div class="today-card"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong>${esc(plan.note)}</div>` : ""}
-    ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Stage ${next.stage + 1} · ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="card">You've finished the whole Bible on this path. 🎉</p>`}
-    <div id="stageList">${p.stages.map((s, si) => {
+      ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
+      ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong><span>${esc(plan.note)}</span></p>` : `<p class="sn-today"><span>${paceText}</span></p>`}
+      <p class="muted small-print">${chapters(done)} of ${chapters(list.length)} chapters read · started ${fmtDate(started)}</p>
+    </section>
+    <h2 class="study-h">My four studies</h2>
+    ${switcher}
+    ${myBibleCardHtml()}
+    <h2 class="study-h">Everything in this study</h2>
+    <div id="stageList" data-study="${active}">${p.stages.map((s, si) => {
       const chs = list.filter((c) => c.stage === si);
       const n = chs.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
       return `<details class="stage${n === chs.length ? " is-done" : ""}" ${next && next.stage === si ? "open" : ""}>
-        <summary><strong>${si + 1}. ${esc(s.title)}</strong><span class="count">${n}/${chs.length}</span><span class="about">${esc(s.about)}</span><div class="bar"><span style="width:${(n / chs.length) * 100}%"></span></div></summary>
-        ${s.readings.map((r) => `<p class="reading-label">${esc(readingLabel(r))}</p>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}<div class="chapter-grid">${expandReading(r).map((c) => {
-          const cls = [store.isPathRead(active, c.book, c.chapter) && "is-read", next && next.book === c.book && next.chapter === c.chapter && "is-here"].filter(Boolean).join(" ");
-          return `<button class="${cls}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}">${c.chapter}</button>`;
-        }).join("")}</div>`).join("")}
+        <summary><span class="stage-n" aria-hidden="true">${n === chs.length ? "✓" : si + 1}</span><strong>${esc(s.title)}</strong><span class="count">${n} of ${chs.length}</span><span class="about">${esc(s.about)}</span></summary>
+        ${s.readings.map((r) => {
+          const rc = expandReading(r), rn = rc.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
+          const here = next && rc.some((c) => c.book === next.book && c.chapter === next.chapter);
+          return `<details class="reading" ${here ? "open" : ""}><summary><strong>${esc(readingLabel(r))}</strong><span class="count">${rn === rc.length ? "✓ Read" : `${rn} of ${rc.length}`}</span></summary>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}<div class="chapter-grid">${rc.map((c) => {
+            const read = store.isPathRead(active, c.book, c.chapter);
+            const cls = [read && "is-read", next && next.book === c.book && next.chapter === c.chapter && "is-here"].filter(Boolean).join(" ");
+            return `<button class="${cls}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}${read ? ", read" : ""}">${c.chapter}</button>`;
+          }).join("")}</div></details>`;
+        }).join("")}
       </details>`;
     }).join("")}</div>
     <p class="path-note">${esc(p.note)}</p>
-    <div class="walk-again">
-      <button class="small" id="walkAgain">Walk this path again</button>
-      <button class="quiet-link" id="switchPath">Switch to a different path</button>
-    </div>
+    <div class="walk-again"><button class="small" id="walkAgain">Start this study over</button></div>
     <div id="walkConfirm"></div>
     ${archiveHtml()}`;
   wireMyBibleCard();
   wireArchive(view);
   $("#walkAgain").addEventListener("click", () => {
-    $("#walkConfirm").innerHTML = `<div class="confirm-box">This saves your current walk (${done} of ${list.length} chapters, started ${fmtDate(started)}) to your archive and starts the ${esc(p.name)} path fresh. Your journal, favorites and history stay as they are.
-      <div class="row"><button class="small" id="walkYes">Archive and start again</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
+    $("#walkConfirm").innerHTML = `<div class="confirm-box">This saves what you've read so far (${chapters(done)} chapters) under My past walks and starts ${esc(p.name)} from the beginning. Your journal, notes and saved verses stay as they are.
+      <div class="row"><button class="small" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
     $("#walkYes").addEventListener("click", () => { store.archivePath(active); renderPath(); updatePathBits(); celebrate(); });
     $("#walkNo").addEventListener("click", () => { $("#walkConfirm").innerHTML = ""; });
   });
   $("#continuePath")?.addEventListener("click", () => { goPassage(next.book, next.chapter); });
   view.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => { goPassage(b.dataset.b, Number(b.dataset.c)); }));
   view.querySelectorAll("[data-switch]").forEach((b) => b.addEventListener("click", () => { store.startPath(b.dataset.switch); updatePathBits(); renderMargin(); renderPath(); }));
-  $("#switchPath").addEventListener("click", () => showView("home"));
 }
 
 /* ---------- Read aloud & drive mode ---------- */
@@ -1324,7 +1337,7 @@ function todayPlan(pathId) {
   const left = Math.max(0, perDay - readToday);
   const chunk = unread.slice(0, left);
   const label = chunk.length ? describeRun(chunk) : "";
-  const note = Date.now() > end ? ` Your year is up, and that's fine: ${unread.length} chapters to go.` : ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this path by ${fmtDate(new Date(end).toISOString())}.`;
+  const note = Date.now() > end ? ` Your year is up, and that's fine: ${unread.length} chapters to go.` : ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this study by ${fmtDate(new Date(end).toISOString())}.`;
   return { left, label, note, perDay };
 }
 function describeRun(chs) {
@@ -3957,7 +3970,7 @@ function openSetup(at = 0) {
   if (!$("#setup").open) $("#setup").showModal();
 }
 function closeSetup(finished) {
-  if (finished) setupSet({ done: true }); else setupSet({ skipped: true });
+  if (finished) setupSet({ done: true, look: true }); else setupSet({ skipped: true });
   $("#setup").close();
   renderSetupCard();
   showView("home");
@@ -3974,7 +3987,7 @@ function renderSetup() {
   const body = $("#setupBody");
   const chips = (list, cur, attr) => `<div class="qm-chips">${list.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
   if (step.id === "welcome") {
-    body.innerHTML = `${seaScene(store.get("style"))}<h2 class="setup-h">Welcome to your Bible study</h2>
+    body.innerHTML = `${seaScene(shownLook())}<h2 class="setup-h">Welcome to your Bible study</h2>
       <p class="muted">A few quick steps make the app yours. This only happens the first time. You can change any of it later in Settings.</p>
       <label class="field">What should the app call you?<input id="setupName" type="text" autocomplete="given-name" value="${esc(store.get("name"))}" placeholder="Your first name"></label>
       <div class="setup-buddy"><span class="buddy buddy-inline" aria-hidden="true">${BUDDY_SVG}</span>
@@ -5360,21 +5373,18 @@ function pathCardsHtml() {
     const p = PATH_BY_ID[id];
     const done = store.pathReadCount(id), total = pathChapters(id).length;
     const isActive = id === active;
-    const label = featured ? (done ? "Keep reading" : "Start reading") : isActive ? "Continue" : done ? "Pick up again" : "Start this path";
+    const label = featured ? (done ? "Keep reading" : "Start reading") : isActive ? "Continue" : done ? "Pick up again" : "Start this study";
     return `<div class="path-card${isActive ? " is-active" : ""}${featured ? " my-bible" : ""}" data-study="${id}">
-      <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><h3>${esc(p.name)}</h3>${featured ? "" : `<span class="pc-kind">Self-guided study</span>`}${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
+      <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><h3>${esc(p.name)}</h3>${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
       <p>${esc(p.blurb)}</p>
-      <div class="bar"><span style="width:${(done / total) * 100}%"></span></div>
-      <span class="pc-meta">${done} of ${total} chapters · ${p.stages.length} sections</span>
+      ${done ? `<div class="bar"><span style="width:${(done / total) * 100}%"></span></div><span class="pc-meta">${done} of ${total.toLocaleString("en-US")} chapters read</span>` : ""}
       <div class="pc-actions"><button class="small" data-start="${id}"${featured ? ` data-read-now="1"` : ""}>${label}</button>${isActive ? `<button class="quiet-link" data-stages="${id}">See ${featured ? "sections" : "stages"}</button>` : ""}</div>
     </div>`;
   };
   // Traditional Study first, then the three self-guided studies, as four equal boxes. Every one has the same study
   // section, questions, journal and read-aloud under each chapter.
   const [mine, ...studies] = PATH_ORDER;
-  return `<section class="studies-box" aria-label="Studies"><div class="sb-head"><span class="sb-icon" aria-hidden="true">📚</span><div><h2 class="home-h">Studies</h2>
-    <p class="home-sub small">Four ways through the whole Bible. The study notes, Bible helper, journal and read-aloud are with you in every one.</p></div></div>
-    <div class="path-cards four">${card(mine, true)}${studies.map((id) => card(id)).join("")}</div></section>`;
+  return `<div class="path-cards four">${card(mine, true)}${studies.map((id) => card(id)).join("")}</div>`;
 }
 function wirePathCards(root) {
   root.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => {
@@ -6333,7 +6343,7 @@ openChapter(start.book, start.chapter);
 
 updateMascot();
 setMargin(store.get("margin") && window.innerWidth >= 1000);
-showView("home"); // the app always opens on Home, where the study paths are
+showView("home"); // the app always opens on Home
 // The first time someone signs in goes straight into setup, once. After that the app never jumps
 // into it by itself, on any device: if they left partway, Home shows a "Finish setting up" card.
 if (setupState() === "new" || (signedInUser && setupState() === "started" && !(store.get("setup") || {}).shown)) { openSetup(0); merryChristmas(); } else if (setupState() === "done") maybeStartTour();
