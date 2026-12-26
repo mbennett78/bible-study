@@ -179,6 +179,7 @@ test("deeper notes add to the most-read chapters without repeating a verse note"
   }
 });
 
+// A note may end on a verse that the oldest copies leave out, such as Matthew 17:21.
 // Chapters whose last verses the word data leaves out, with the verse the chapter really ends on.
 const LONGER = { "ROM.16": 27 };
 test("fuller notes cover every verse in order, stay short, and name the books they use", async () => {
@@ -189,7 +190,7 @@ test("fuller notes cover every verse in order, stay short, and name the books th
     let next = 1;
     for (const n of notes) {
       assert.equal(n.v[0], next, `${key}: a gap before ${n.v[0]}`);
-      assert.ok(n.v[1] >= n.v[0] && (verseExists(book, Number(chapter), n.v[1]) || n.v[1] <= LONGER[key]), `${key}:${n.v[1]}`);
+      assert.ok(n.v[1] >= n.v[0] && (verseExists(book, Number(chapter), n.v[1]) || verseExists(book, Number(chapter), n.v[1] + 1) || n.v[1] <= LONGER[key]), `${key}:${n.v[1]}`);
       assert.ok(n.head && n.text, `${key}:${n.v[0]}`);
       if (n.sides) assert.ok(n.sides.ask && n.sides.share && n.sides.views.length > 1 && n.sides.views.every((w) => w.say && w.why), `${key}:${n.v[0]} sides`);
       for (const [k, t] of [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])]) assert.ok(OLD_BOOKS[k] && t, `${key}:${n.v[0]} ${k}`);
