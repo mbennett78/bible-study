@@ -30,6 +30,8 @@ export const OLD_BOOKS = {
   mcgacts: { who: "J. W. McGarvey", text: "J. W. McGarvey, A Commentary on Acts of Apostles (1863; seventh edition, 1872).", url: "https://www.ccel.org/ccel/mcgarvey/acts.html" },
   meyer: { who: "F. B. Meyer", text: "F. B. Meyer, Samuel the Prophet (1902), David: Shepherd, Psalmist, King (1895), and Elijah and the Secret of His Power (Fleming H. Revell)." },
   meyerjer: { who: "F. B. Meyer", text: "F. B. Meyer, Jeremiah: Priest and Prophet (Fleming H. Revell)." },
+  truettq: { who: "George W. Truett", text: "George W. Truett, A Quest for Souls (1917), sermons.", url: "https://archive.org/details/questforsoulscom00true" },
+  truettw: { who: "George W. Truett", text: "George W. Truett, We Would See Jesus and Other Sermons (1915).", url: "https://archive.org/details/wewouldseejesusa00trueuoft" },
   moody: { who: "D. L. Moody", text: "Dwight L. Moody, Notes from My Bible: From Genesis to Revelation (1895).", url: "https://archive.org/details/notesfrommybibl00moodgoog" },
   lard: { who: "Moses Lard", text: "Moses E. Lard, Commentary on Paul's Letter to Romans (1875)." },
   ironside: { who: "H. A. Ironside", text: "H. A. Ironside, Lectures on the Epistle to the Romans (1928)." },

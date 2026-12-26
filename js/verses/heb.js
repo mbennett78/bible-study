@@ -293,6 +293,7 @@ export default {
       old: [
         ["moody", "\"He is Himself the same, yesterday, to-day, and forever.\""],
       ],
+      today: [{ who: "Ray Comfort", say: "No city here lasts forever. Believers are looking forward to the home that God is getting ready.", url: "https://livingwaters.com/the-meaning-of-home/" }],
     },
     { v: [17, 25], head: "A blessing to finish",
       text: "The writer asks for prayer and gives a beautiful blessing about Jesus, the great Shepherd of the sheep.",

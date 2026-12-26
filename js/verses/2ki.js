@@ -99,7 +99,7 @@ export default {
     },
     { v: [8, 23], head: "Open his eyes",
       text: "An army surrounds the town, and Elisha's helper is scared. Then he sees the hills full of God's horses and chariots. Elisha gives the enemy lunch and sends them home.",
-      old: [
+      old: [["truettw", "\"How like Elisha's servant are we all at times!\""], 
         ["moody", "\"The eye of faith could see them.\""],
         ["gill", "They were caught \"by the power and providence of God\""],
       ],

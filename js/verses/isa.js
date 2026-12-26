@@ -1124,7 +1124,7 @@ export default {
     },
     { v: [10, 11], head: "Walking in the dark",
       text: "Sometimes a person who loves God still has to walk in the dark. Isaiah says to trust Him and lean on Him. People who only trust their own little fires will be sorry.",
-      old: [
+      old: [["truettq", "\"Take one step at a time, and then take another step...\""], 
         ["gill", "a person may be \"without the light of spiritual joy and comfort\""],
       ],
       today: [{ who: "Paul T. Butler", say: "There are two choices here: lean on God, or try to light your own way.", url: "https://www.abiblecommentary.com/commentaryonisaiah50.pdf" }],

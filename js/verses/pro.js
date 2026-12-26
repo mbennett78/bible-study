@@ -84,7 +84,7 @@ export default {
     { v: [15, 23], head: "Love the one you married",
       text: "Be happy with your own husband or wife, and stay faithful. God sees everything that we do.",
       old: [],
-      today: [{ who: "Donald Hunt", say: "Your own garden is enough. You don't need to take flowers from your neighbor's.", url: "https://www.abiblecommentary.com/commentaryonproverbs5.pdf" }],
+      today: [{ who: "Chuck Swindoll", say: "God isn't far away from our daily life. He knows every turn in our path, even the ones that surprise us.", url: "https://insight.org/daily-devotional/acquainted-with-all-our-ways" }, { who: "Donald Hunt", say: "Your own garden is enough. You don't need to take flowers from your neighbor's.", url: "https://www.abiblecommentary.com/commentaryonproverbs5.pdf" }],
     },
   ],
   6: [
