@@ -7,6 +7,7 @@ export default {
     ["What could Judah not overcome in the valley?", "Iron chariots", "High walls", "Deep rivers", "Wild animals", "19"],
     ["To whom was Hebron given?", "Caleb", "Othniel", "Joshua", "Ehud", "20"],
     ["What did many tribes not do?", "Drive out all the people of the land", "Plant crops", "Build homes", "Learn to sing", "27-33"],
+    ["Which line best sums up Judges 1?", "The tribes do not drive out all the Canaanites", "Delilah learns the secret of Samson's strength", "Jephthah makes a rash vow and defeats Ammon", "An angel calls Gideon while he hides his wheat", "1-36"],
   ],
   2: [
     ["Who came up from Gilgal to speak to Israel?", "The angel of the LORD", "Deborah", "A king", "Gideon", "1"],
@@ -15,6 +16,7 @@ export default {
     ["Whom did the people begin to serve?", "The Baals", "The angel", "Joshua", "Pharaoh", "11"],
     ["Whom did the LORD raise up to save them?", "Judges", "Giants", "Kings of Egypt", "Shepherds only", "16"],
     ["What did the people do after each judge died?", "Turned back to evil", "Built a temple", "Moved away", "Kept following God", "19"],
+    ["Which line best sums up Judges 2?", "Israel falls into a pattern of sin, trouble and rescue", "Abimelech makes himself king and comes to a bad end", "Samson fights the Philistines with a donkey's jawbone", "Gideon wins with three hundred men, trumpets and jars", "1-23"],
   ],
   3: [
     "y-jdg3",
@@ -24,6 +26,7 @@ export default {
     ["For how many years did Israel serve Eglon king of Moab?", "Eighteen", "Forty", "Seven", "Three", "14"],
     ["How long did the land rest after Ehud's victory?", "Eighty years", "Ten years", "One year", "Seven years", "30"],
     ["What did Shamgar use to strike the Philistines?", "An oxgoad", "A jawbone", "A tent peg", "A sling", "31"],
+    ["Which line best sums up Judges 3?", "Othniel, Ehud and Shamgar rescue Israel", "Samson tells a riddle at his wedding feast", "The tribe of Dan steals idols and takes Laish", "Jephthah makes a rash vow and defeats Ammon", "1-31"],
   ],
   4: [
     "x-jdg4", "y-jdg4",
@@ -33,6 +36,7 @@ export default {
     ["At which mountain did Barak gather his men?", "Mount Tabor", "Mount Sinai", "Mount Carmel", "Mount Zion", "6, 12"],
     ["What did Jael give Sisera to drink?", "Milk", "Wine", "Honey", "Oil", "19"],
     ["Who won the battle for Israel that day?", "The LORD", "The king of Hazor", "Sisera", "The Kenites", "15"],
+    ["Which line best sums up Judges 4?", "Deborah and Barak defeat Sisera", "Samson tells a riddle at his wedding feast", "Micah makes a shrine with his own idols and priest", "Ephraim fights Jephthah and is tested with a word", "1-24"],
   ],
   5: [
     "ar23",
@@ -43,6 +47,7 @@ export default {
     ["Who is called most blessed of women in the tent?", "Jael", "Ruth", "Hannah", "Miriam", "24"],
     ["Who looked out the window, waiting for Sisera?", "His mother", "His sister", "Deborah", "Jael", "28"],
     ["How long did the land have rest?", "Forty years", "Seven years", "One year", "Ten years", "31"],
+    ["Which line best sums up Judges 5?", "Deborah's song of victory", "Micah makes a shrine with his own idols and priest", "Samson fights the Philistines with a donkey's jawbone", "The tribes do not drive out all the Canaanites", "1-31"],
   ],
   6: [
     "his4",
@@ -52,6 +57,7 @@ export default {
     ["How did Gideon describe himself?", "The least in his family", "The strongest in Israel", "A great leader", "A king's son", "15"],
     ["What did Gideon tear down at night?", "The altar of Baal", "The city wall", "His father's house", "A bridge", "25-27"],
     ["What new name was Gideon given?", "Jerubbaal", "Israel", "Peter", "Boaz", "32"],
+    ["Which line best sums up Judges 6?", "An angel calls Gideon while he hides his wheat", "The tribe of Dan steals idols and takes Laish", "Delilah learns the secret of Samson's strength", "Ephraim fights Jephthah and is tested with a word", "1-40"],
   ],
   7: [
     "x-jdg7", "x-jdg7b",
@@ -61,6 +67,7 @@ export default {
     ["What dream did Gideon hear a man tell?", "A loaf of barley bread hit a tent", "A star fell", "A lion spoke", "A river dried up", "13"],
     ["What did Gideon do when he heard the dream?", "Worshiped", "Ran home", "Laughed", "Wept in fear", "15"],
     ["What did the men shout?", "A sword for the LORD and for Gideon!", "Long live the king!", "Go home, Midian!", "The walls are falling!", "20"],
+    ["Which line best sums up Judges 7?", "Gideon wins with three hundred men, trumpets and jars", "Samson fights the Philistines with a donkey's jawbone", "Jephthah makes a rash vow and defeats Ammon", "The tribe of Dan steals idols and takes Laish", "1-25"],
   ],
   8: [
     ["Which tribe was angry that Gideon had not called it to fight?", "Ephraim", "Levi", "Dan", "Judah", "1"],
@@ -69,6 +76,7 @@ export default {
     ["What did Israel ask Gideon to be?", "Their ruler", "Their priest", "Their cook", "Their builder", "22"],
     ["What did Gideon answer?", "The LORD will rule over you", "I will be king", "My son will rule", "Ask me tomorrow", "23"],
     ["What did Gideon make from the gold?", "An ephod", "A crown", "A throne", "A shield", "26-27"],
+    ["Which line best sums up Judges 8?", "Gideon chases the kings of Midian and makes an ephod", "Deborah and Barak defeat Sisera", "Othniel, Ehud and Shamgar rescue Israel", "Samson fights the Philistines with a donkey's jawbone", "1-35"],
   ],
   9: [
     ["Whose son was Abimelech?", "Gideon's, also called Jerubbaal", "Samson's", "Joshua's", "Caleb's", "1"],
@@ -77,6 +85,7 @@ export default {
     ["What did Jotham's story tell about?", "Trees choosing a king", "A lost sheep", "A house on sand", "A clever fox", "8"],
     ["Which plant agreed to be king in the story?", "The bramble, or thornbush", "The olive tree", "The fig tree", "The vine", "14-15"],
     ["What was dropped on Abimelech?", "A millstone", "A tent peg", "A jar of oil", "A burning branch", "53"],
+    ["Which line best sums up Judges 9?", "Abimelech makes himself king and comes to a bad end", "An angel tells Manoah's wife she will have a son", "Wives are found so that Benjamin will not die out", "Samson fights the Philistines with a donkey's jawbone", "1-57"],
   ],
   10: [
     ["How many sons did the judge Jair have?", "Thirty", "Two", "Twelve", "Seven", "3-4"],
@@ -85,6 +94,7 @@ export default {
     ["Whom did the LORD tell them to cry out to?", "The gods they had chosen", "Moses", "The king of Moab", "Their neighbors", "14"],
     ["What did the people put away?", "Their foreign gods", "Their swords", "Their tents", "Their food", "16"],
     ["Who came to fight Israel in Gilead?", "The Ammonites", "The Egyptians", "The Romans", "The Syrians", "17"],
+    ["Which line best sums up Judges 10?", "Tola and Jair lead, and Israel cries out again", "Delilah learns the secret of Samson's strength", "An angel calls Gideon while he hides his wheat", "Micah makes a shrine with his own idols and priest", "1-18"],
   ],
   11: [
     ["What kind of man was Jephthah?", "A mighty warrior", "A priest", "A farmer who hid", "A singer", "1"],
@@ -94,6 +104,7 @@ export default {
     ["What did the king say Israel had taken?", "His land", "His sheep", "His crown", "His son", "13"],
     ["Who did Jephthah say would judge between them?", "The LORD", "Moses", "The people", "The king of Moab", "27"],
     ["What did Jephthah make before the battle?", "A vow", "A wall", "A feast", "A map", "30"],
+    ["Which line best sums up Judges 11?", "Jephthah makes a rash vow and defeats Ammon", "Samson tells a riddle at his wedding feast", "Deborah's song of victory", "The tribe of Dan steals idols and takes Laish", "1-40"],
   ],
   12: [
     ["Which tribe was angry with Jephthah?", "Ephraim", "Levi", "Judah", "Benjamin", "1"],
@@ -102,6 +113,7 @@ export default {
     ["For how many years did Jephthah judge Israel?", "Six", "Forty", "Twenty", "One", "7"],
     ["From which town did the judge Ibzan come?", "Bethlehem", "Jericho", "Shiloh", "Gaza", "8"],
     ["How many sons did Abdon have?", "Forty", "Two", "Seven", "Twelve", "13-14"],
+    ["Which line best sums up Judges 12?", "Ephraim fights Jephthah and is tested with a word", "Gideon chases the kings of Midian and makes an ephod", "Deborah and Barak defeat Sisera", "Wives are found so that Benjamin will not die out", "1-15"],
   ],
   13: [
     "y-jdg13",
@@ -111,6 +123,7 @@ export default {
     ["What was never to touch the child's head?", "A razor", "Oil", "Water", "A hat", "5"],
     ["What did Manoah ask God to do?", "Send the messenger again to teach them", "Give him gold", "Make his son king", "Send rain", "8"],
     ["How did the angel leave?", "He went up in the flame of the altar", "He walked away", "He rode a horse", "He sailed off", "20"],
+    ["Which line best sums up Judges 13?", "An angel tells Manoah's wife she will have a son", "Gideon chases the kings of Midian and makes an ephod", "Israel goes to war against Benjamin", "Tola and Jair lead, and Israel cries out again", "1-25"],
   ],
   14: [
     "x-jdg14",
@@ -120,6 +133,7 @@ export default {
     ["What did Samson tell at his feast?", "A riddle", "A dream", "A secret name", "A song of David", "12"],
     ["How did the men learn the answer?", "Samson's wife told them", "They guessed", "They read it", "A child told them", "17-18"],
     ["What prize was promised to the winner?", "Thirty sets of clothes", "A herd of goats", "A gold ring", "A field", "12-13"],
+    ["Which line best sums up Judges 14?", "Samson tells a riddle at his wedding feast", "Abimelech makes himself king and comes to a bad end", "Othniel, Ehud and Shamgar rescue Israel", "Deborah's song of victory", "1-20"],
   ],
   15: [
     ["What animals did Samson catch?", "Foxes", "Lions", "Wolves", "Goats", "4"],
@@ -128,6 +142,7 @@ export default {
     ["What happened to the ropes when the Spirit came on him?", "They fell off like burned flax", "They grew tighter", "They turned to gold", "They became snakes", "14"],
     ["What did Samson use as a weapon?", "The jawbone of a donkey", "A sword", "A sling", "A tent peg", "15"],
     ["What did God give Samson when he was thirsty?", "Water from a hollow place", "Milk from a goat", "Rain", "Wine", "18-19"],
+    ["Which line best sums up Judges 15?", "Samson fights the Philistines with a donkey's jawbone", "Gideon chases the kings of Midian and makes an ephod", "The tribes do not drive out all the Canaanites", "The tribe of Dan steals idols and takes Laish", "1-20"],
   ],
   16: [
     "his7", "y-jdg16",
@@ -138,6 +153,7 @@ export default {
     ["What work did Samson do in prison?", "He ground grain", "He made bricks", "He carried water", "He wove cloth", "21"],
     ["What happened to Samson's hair in prison?", "It began to grow again", "It turned white", "It fell out", "It was hidden", "22"],
     ["What did Samson pray for at the end?", "Strength one more time", "A new home", "Gold", "A long life", "28"],
+    ["Which line best sums up Judges 16?", "Delilah learns the secret of Samson's strength", "Jephthah makes a rash vow and defeats Ammon", "An angel calls Gideon while he hides his wheat", "Tola and Jair lead, and Israel cries out again", "1-31"],
   ],
   17: [
     ["What was the name of the man from Ephraim?", "Micah", "Gideon", "Boaz", "Jephthah", "1"],
@@ -146,6 +162,7 @@ export default {
     ["What did Israel not have in those days?", "A king", "A river", "Any food", "Any priests", "6"],
     ["From which town did the young Levite come?", "Bethlehem", "Jericho", "Shiloh", "Hebron", "7"],
     ["What job did Micah give the Levite?", "His own priest", "His shepherd", "His cook", "His guard", "10"],
+    ["Which line best sums up Judges 17?", "Micah makes a shrine with his own idols and priest", "Gideon wins with three hundred men, trumpets and jars", "An angel tells Manoah's wife she will have a son", "Ephraim fights Jephthah and is tested with a word", "1-13"],
   ],
   18: [
     ["Which tribe was looking for a place to live?", "Dan", "Judah", "Levi", "Asher", "1"],
@@ -154,6 +171,7 @@ export default {
     ["What did the men take from Micah's house?", "His idols and his priest", "His sheep", "His wife", "His grain", "17-20"],
     ["What new name did the city of Laish get?", "Dan", "Micah", "Zion", "Bethel", "29"],
     ["Where was the house of God at that time?", "Shiloh", "Jerusalem", "Laish", "Gaza", "31"],
+    ["Which line best sums up Judges 18?", "The tribe of Dan steals idols and takes Laish", "Samson tells a riddle at his wedding feast", "Abimelech makes himself king and comes to a bad end", "Deborah and Barak defeat Sisera", "1-31"],
   ],
   19: [
     ["What did Israel not have in those days?", "A king", "Any towns", "Any roads", "Any fields", "1"],
@@ -162,6 +180,7 @@ export default {
     ["In which city did the Levite not want to stop, because it was foreign?", "Jebus", "Gibeah", "Shiloh", "Bethlehem", "10-12"],
     ["In which town did the Levite stop for the night?", "Gibeah", "Jericho", "Jebus", "Hebron", "15"],
     ["Who gave the travelers a place to stay?", "An old man coming from his field", "The king", "A priest", "A shepherd boy", "16, 20-21"],
+    ["Which line best sums up Judges 19?", "A terrible crime is done in Gibeah", "Deborah's song of victory", "Othniel, Ehud and Shamgar rescue Israel", "An angel calls Gideon while he hides his wheat", "1-30"],
   ],
   20: [
     ["Where did Israel gather before the LORD?", "Mizpah", "Egypt", "Gaza", "Jericho", "1"],
@@ -170,6 +189,7 @@ export default {
     ["Which tribe did the LORD say should go first?", "Judah", "Levi", "Ephraim", "Dan", "18"],
     ["What did Israel do at Bethel after losing?", "Wept and fasted before the LORD", "Held a feast", "Went home", "Chose a king", "26"],
     ["What was at Bethel in those days?", "The ark of the covenant", "A golden calf", "A palace", "Noah's ark", "27"],
+    ["Which line best sums up Judges 20?", "Israel goes to war against Benjamin", "Deborah and Barak defeat Sisera", "Delilah learns the secret of Samson's strength", "Ephraim fights Jephthah and is tested with a word", "1-48"],
   ],
   21: [
     "x-jdg21",
@@ -179,5 +199,6 @@ export default {
     ["Which town had sent no one to the meeting?", "Jabesh-gilead", "Bethlehem", "Shiloh", "Jericho", "8"],
     ["Where was a yearly feast of the LORD held?", "Shiloh", "Gaza", "Jebus", "Ai", "19"],
     ["What did the men of Benjamin do at the end?", "Rebuilt their towns and lived in them", "Moved to Egypt", "Became priests", "Crossed the sea", "23"],
+    ["Which line best sums up Judges 21?", "Wives are found so that Benjamin will not die out", "Ephraim fights Jephthah and is tested with a word", "An angel calls Gideon while he hides his wheat", "Delilah learns the secret of Samson's strength", "1-25"],
   ],
 };

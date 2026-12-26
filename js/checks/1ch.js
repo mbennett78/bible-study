@@ -8,6 +8,7 @@ export default {
     ["What was Abram's other name?", "Abraham", "Israel", "Isaac", "Esau", "27"],
     ["Who were Abraham's sons?", "Isaac and Ishmael", "Jacob and Esau", "Shem and Ham", "Moses and Aaron", "28"],
     ["Who were Isaac's sons?", "Esau and Israel", "Shem and Ham", "Joseph and Benjamin", "Cain and Abel", "34"],
+    ["Which line best sums up 1 Chronicles 1?", "Family lines from Adam to Abraham and Esau", "A song of thanks when the ark is in its tent", "Rabbah is captured, and giants are defeated", "David's messengers are shamed by the Ammonites", "1-54"],
   ],
   2: [
     ["Whose sons are listed first in this chapter?", "Israel's", "David's", "Noah's", "Esau's", "1"],
@@ -16,6 +17,7 @@ export default {
     ["Who was Jesse's father?", "Obed", "Boaz", "David", "Judah", "12"],
     ["Which of Jesse's sons was David?", "The seventh", "The first", "The third", "The second", "15"],
     ["Who were David's sisters?", "Zeruiah and Abigail", "Mary and Martha", "Rachel and Leah", "Ruth and Naomi", "16"],
+    ["Which line best sums up 1 Chronicles 2?", "The family line of Judah down to David", "Gatekeepers and treasurers are chosen", "Army leaders and officials for each month", "The people give gladly, and Solomon becomes king", "1-55"],
   ],
   3: [
     ["Whose sons are listed in this chapter?", "David's", "Saul's", "Levi's", "Jacob's", "1"],
@@ -24,6 +26,7 @@ export default {
     ["How long did David rule in Jerusalem?", "Thirty-three years", "Seven years", "Forty years", "Ten years", "4"],
     ["Who was Solomon's mother?", "Bathshua, or Bathsheba", "Abigail", "Michal", "Ruth", "5"],
     ["Who was David's daughter named here?", "Tamar", "Michal", "Abigail", "Miriam", "9"],
+    ["Which line best sums up 1 Chronicles 3?", "David's children and the kings after him", "Gatekeepers and treasurers are chosen", "The family of Benjamin down to Saul", "Those who came back to live in Jerusalem", "1-24"],
   ],
   4: [
     "x-1ch4",
@@ -33,6 +36,7 @@ export default {
     ["What did Jabez ask God to keep him from?", "Harm", "Work", "Travel", "Sleep", "10"],
     ["What did some of Judah's families work with?", "Fine linen", "Gold", "Glass", "Paper", "21"],
     ["What did Simeon's families look for?", "Pasture for their flocks", "Gold", "A king", "A river to sail", "39"],
+    ["Which line best sums up 1 Chronicles 4?", "More families of Judah, with the prayer of Jabez", "The Levites carry the ark to Jerusalem the right way", "Musicians are chosen to serve with harps and cymbals", "The priests are put into twenty-four groups", "1-43"],
   ],
   5: [
     ["Why did Reuben lose the birthright?", "He sinned against his father", "He was too young", "He went away", "He sold it for stew", "1"],
@@ -41,6 +45,7 @@ export default {
     ["What did the eastern tribes do in battle?", "Cried out to God", "Ran away", "Fell asleep", "Made idols", "20"],
     ["Why did God help the eastern tribes?", "They trusted in Him", "They were many", "They had new swords", "They paid gold", "20"],
     ["Who later carried the eastern tribes away?", "The king of Assyria", "The king of Egypt", "The king of Tyre", "The king of Moab", "26"],
+    ["Which line best sums up 1 Chronicles 5?", "The families of Reuben, Gad and half of Manasseh", "Family lines from Adam to Abraham and Esau", "David gathers materials for Solomon to build", "Uzzah touches the ark, and it is left with Obed-edom", "1-26"],
   ],
   6: [
     ["Which tribe is this chapter about?", "Levi", "Judah", "Dan", "Benjamin", "1"],
@@ -49,6 +54,7 @@ export default {
     ["Who made offerings on the altar?", "Aaron and his sons", "The singers", "The soldiers", "The farmers", "49"],
     ["Which singer was the son of Joel?", "Heman", "David", "Jesse", "Joab", "33"],
     ["What did Israel give the Levites?", "Cities with pasture lands", "Gold crowns", "Ships", "Swords", "64"],
+    ["Which line best sums up 1 Chronicles 6?", "The families of Levi, with their singers and cities", "David wins battles against the nations around him", "Rabbah is captured, and giants are defeated", "Uzzah touches the ark, and it is left with Obed-edom", "1-81"],
   ],
   7: [
     ["What is this chapter mostly?", "Lists of families from several tribes", "A story of a flood", "A prayer", "A wedding", "1-2"],
@@ -57,6 +63,7 @@ export default {
     ["Who mourned many days for his sons?", "Ephraim", "David", "Asher", "Dan", "22"],
     ["Which famous leader is named in Ephraim's family?", "Joshua", "Moses", "David", "Samson", "27"],
     ["What are the sons of Asher called?", "Mighty men and leaders", "Shepherd boys", "Singers", "Cooks", "40"],
+    ["Which line best sums up 1 Chronicles 7?", "The families of six more tribes, with their soldiers", "Musicians are chosen to serve with harps and cymbals", "The Levites carry the ark to Jerusalem the right way", "The people give gladly, and Solomon becomes king", "1-40"],
   ],
   8: [
     ["Whose family is listed in this chapter?", "Benjamin's", "Judah's", "Levi's", "Dan's", "1"],
@@ -65,6 +72,7 @@ export default {
     ["Which son of Saul was David's friend?", "Jonathan", "Malchi-shua", "Abinadab", "Eshbaal", "33"],
     ["Who was Jonathan's son?", "Merib-baal", "Micah", "Kish", "Ner", "34"],
     ["What were the sons of Ulam good at?", "Shooting with the bow", "Singing", "Building", "Writing", "40"],
+    ["Which line best sums up 1 Chronicles 8?", "The family of Benjamin down to Saul", "David gives Solomon the temple plans", "David defeats the Philistines twice", "The families of Reuben, Gad and half of Manasseh", "1-40"],
   ],
   9: [
     ["Why was Judah carried away to Babylon?", "They were unfaithful to God", "They were too poor", "They wanted to travel", "They lost a race", "1"],
@@ -73,6 +81,7 @@ export default {
     ["Where were the gatekeepers placed?", "On all four sides", "Only at the front", "On the roof", "In the river", "24"],
     ["Who opened God's house every morning?", "The gatekeepers", "The king", "The children", "The singers", "26-27"],
     ["Who were free from other work because they served day and night?", "The singers", "The bakers", "The guards", "The builders", "33"],
+    ["Which line best sums up 1 Chronicles 9?", "Those who came back to live in Jerusalem", "Army leaders and officials for each month", "Family lines from Adam to Abraham and Esau", "Rabbah is captured, and giants are defeated", "1-44"],
   ],
   10: [
     ["Whom did Israel fight in this chapter?", "The Philistines", "The Egyptians", "The Romans", "The Syrians", "1"],
@@ -81,6 +90,7 @@ export default {
     ["Which people came to get the bodies of Saul and his sons?", "The men of Jabesh-gilead", "The Moabites", "The men of Tyre", "The Edomites", "11-12"],
     ["Whom had Saul asked instead of the LORD?", "A medium", "Samuel's son", "A priest", "David", "13-14"],
     ["To whom did the LORD turn the kingdom?", "David", "Jonathan", "Joab", "Abner", "14"],
+    ["Which line best sums up 1 Chronicles 10?", "Saul dies because he was not faithful to God", "Family lines from Adam to Abraham and Esau", "Army leaders and officials for each month", "A song of thanks when the ark is in its tent", "1-14"],
   ],
   11: [
     ["Where did all Israel come to David?", "Hebron", "Egypt", "Babylon", "Tyre", "1"],
@@ -90,6 +100,7 @@ export default {
     ["Why did David keep growing greater?", "The LORD was with him", "He was rich", "He was tall", "He had many horses", "9"],
     ["What did three men bring David from Bethlehem?", "Water", "Bread", "Gold", "A sword", "17-18"],
     ["Who went into a pit and killed a lion on a snowy day?", "Benaiah", "Joab", "David", "Asahel", "22"],
+    ["Which line best sums up 1 Chronicles 11?", "David takes Jerusalem, and his mighty men are named", "The families of Levi, with their singers and cities", "Musicians are chosen to serve with harps and cymbals", "The Levites carry the ark to Jerusalem the right way", "1-47"],
   ],
   12: [
     ["Who came to help David at Ziklag?", "Mighty men", "Farmers", "Singers", "Children", "1"],
@@ -98,6 +109,7 @@ export default {
     ["What did the men of Issachar understand?", "The times, and what Israel should do", "How to sail", "The stars", "Foreign languages", "32"],
     ["Why did all these men come to Hebron?", "To make David king", "To buy grain", "To fight David", "To see a wedding", "38"],
     ["How long did the mighty men eat and drink with David?", "Three days", "Seven weeks", "One hour", "Forty days", "39"],
+    ["Which line best sums up 1 Chronicles 12?", "Warriors from every tribe come to make David king", "More families of Judah, with the prayer of Jabez", "David counts the people, and a plague follows", "Musicians are chosen to serve with harps and cymbals", "1-40"],
   ],
   13: [
     ["What did David want to bring back?", "The ark of God", "A golden calf", "Saul's crown", "The tablets of Egypt", "3"],
@@ -106,6 +118,7 @@ export default {
     ["Why did Uzza reach out his hand?", "The oxen stumbled", "He wanted to dance", "He was falling asleep", "He saw gold", "9"],
     ["How did David feel toward God that day?", "Afraid", "Bored", "Proud", "Sleepy", "12"],
     ["Whose house did the ark stay in for three months?", "Obed-edom's", "David's", "Joab's", "Uzza's", "13-14"],
+    ["Which line best sums up 1 Chronicles 13?", "Uzzah touches the ark, and it is left with Obed-edom", "The families of six more tribes, with their soldiers", "David's children and the kings after him", "David's messengers are shamed by the Ammonites", "1-14"],
   ],
   14: [
     ["Who sent cedar logs to David?", "Hiram, king of Tyre", "The king of Egypt", "Achish", "The queen of Sheba", "1"],
@@ -114,6 +127,7 @@ export default {
     ["What did God break through like?", "A flood of water", "A stone wall", "A closed door", "A dark cloud", "11"],
     ["What sound was David to wait for in the treetops?", "Marching", "Singing birds", "Thunder", "Bells", "15"],
     ["How did other nations feel about David?", "Afraid", "Amused", "Sorry", "Bored", "17"],
+    ["Which line best sums up 1 Chronicles 14?", "David defeats the Philistines twice", "The family of Benjamin down to Saul", "The priests are put into twenty-four groups", "Gatekeepers and treasurers are chosen", "1-17"],
   ],
   15: [
     ["What did David prepare for the ark?", "A tent", "A boat", "A cave", "A wagon of gold", "1"],
@@ -122,6 +136,7 @@ export default {
     ["How did the Levites carry the ark?", "On their shoulders with poles", "On a cart", "On a donkey", "In a boat", "15"],
     ["What did David wear?", "Fine linen and an ephod", "Armor", "Sackcloth", "A purple crown", "27"],
     ["Who looked at David from a window and despised him?", "Michal", "Bathsheba", "Abigail", "Tamar", "29"],
+    ["Which line best sums up 1 Chronicles 15?", "The Levites carry the ark to Jerusalem the right way", "The families of Reuben, Gad and half of Manasseh", "David takes Jerusalem, and his mighty men are named", "Warriors from every tribe come to make David king", "1-29"],
   ],
   16: [
     ["Where did the people put the ark?", "In the tent David had pitched", "In a cave", "In Joab's house", "On a hill", "1"],
@@ -130,6 +145,7 @@ export default {
     ["What does David's song tell people to seek?", "The LORD and His strength", "Gold", "Fame", "A new land", "11"],
     ["How long does God's love last, in the song?", "Forever", "A year", "A lifetime", "A day", "34"],
     ["What did all the people say at the end?", "Amen", "Never", "Long live Saul", "Be silent", "36"],
+    ["Which line best sums up 1 Chronicles 16?", "A song of thanks when the ark is in its tent", "More families of Judah, with the prayer of Jabez", "Rabbah is captured, and giants are defeated", "The family of Benjamin down to Saul", "1-43"],
   ],
   17: [
     ["What did David live in?", "A house of cedar", "A tent", "A cave", "A ship", "1"],
@@ -138,6 +154,7 @@ export default {
     ["What did God say about David building the house?", "You shall not build it", "Build it tomorrow", "Build it in Egypt", "Build it of gold", "4"],
     ["Who would build the house?", "One of David's sons", "Joab", "Nathan", "A stranger", "11-12"],
     ["What did David say when he sat before the LORD?", "Who am I, O LORD?", "I am the greatest", "Give me more", "I will not listen", "16"],
+    ["Which line best sums up 1 Chronicles 17?", "God says David's son will build the house", "The family line of Judah down to David", "The priests are put into twenty-four groups", "Saul dies because he was not faithful to God", "1-27"],
   ],
   18: [
     ["Which people did David defeat first in this chapter?", "The Philistines", "The Egyptians", "The Romans", "The Babylonians", "1"],
@@ -146,6 +163,7 @@ export default {
     ["What did David do with the gold and silver?", "Set it apart for the LORD", "Hid it", "Spent it", "Buried it", "11"],
     ["How did David rule Israel?", "With justice and right", "With fear", "With tricks", "From far away", "14"],
     ["Who was over David's army?", "Joab", "Zadok", "Jehoshaphat", "Benaiah", "15"],
+    ["Which line best sums up 1 Chronicles 18?", "David wins battles against the nations around him", "The Levites are divided for their duties", "The families of Reuben, Gad and half of Manasseh", "Warriors from every tribe come to make David king", "1-17"],
   ],
   19: [
     ["Whose king had died at the start?", "The Ammonites'", "Egypt's", "Israel's", "Tyre's", "1"],
@@ -154,6 +172,7 @@ export default {
     ["What did Hanun do to David's men?", "Shaved them and cut their clothes", "Fed them", "Gave them gifts", "Made them kings", "4"],
     ["What did Joab tell his brother?", "Be strong", "Go home", "Hide", "Give up", "13"],
     ["What did the servants of Hadadezer do after losing?", "Made peace with David", "Attacked again", "Sailed away", "Built a wall", "19"],
+    ["Which line best sums up 1 Chronicles 19?", "David's messengers are shamed by the Ammonites", "Uzzah touches the ark, and it is left with Obed-edom", "The families of Reuben, Gad and half of Manasseh", "Family lines from Adam to Abraham and Esau", "1-19"],
   ],
   20: [
     ["When do kings go out to battle, in this chapter?", "In the spring", "At midnight", "In winter", "At harvest feast", "1"],
@@ -162,6 +181,7 @@ export default {
     ["Whom did Elhanan kill?", "Lahmi, the brother of Goliath", "Goliath's son", "Og", "Saul", "5"],
     ["How many fingers and toes did the giant at Gath have?", "Twenty-four", "Twenty", "Ten", "Thirty", "6"],
     ["From whom did the giants in Gath come?", "The giants' family", "Saul's family", "Moses' family", "David's family", "8"],
+    ["Which line best sums up 1 Chronicles 20?", "Rabbah is captured, and giants are defeated", "Saul dies because he was not faithful to God", "More families of Judah, with the prayer of Jabez", "A song of thanks when the ark is in its tent", "1-8"],
   ],
   21: [
     ["What did David decide to do that was wrong?", "Count the people", "Build a wall", "Leave Israel", "Sell the ark", "1-2"],
@@ -171,6 +191,7 @@ export default {
     ["Into whose hand did David ask to fall?", "The LORD's", "Man's", "His enemy's", "Joab's", "13"],
     ["Whose threshing floor did David buy?", "Ornan's", "Boaz's", "Joab's", "Obed-edom's", "18, 25"],
     ["Why would David not take the land for free?", "He would not offer God what cost him nothing", "He did not like it", "He was too rich", "It was too small", "24"],
+    ["Which line best sums up 1 Chronicles 21?", "David counts the people, and a plague follows", "David gives Solomon the temple plans", "Uzzah touches the ark, and it is left with Obed-edom", "Gatekeepers and treasurers are chosen", "1-30"],
   ],
   22: [
     ["What did David get ready?", "Things to build God's house", "Food for a journey", "Weapons for war", "Ships", "2-5"],
@@ -179,6 +200,7 @@ export default {
     ["What did Solomon's name go with?", "Peace", "War", "Rain", "Gold", "9"],
     ["What did David tell Solomon to be?", "Strong and courageous", "Quiet", "Quick", "Careful with money", "13"],
     ["What did David tell the leaders to do?", "Help Solomon", "Leave", "Fight Solomon", "Wait ten years", "17"],
+    ["Which line best sums up 1 Chronicles 22?", "David gathers materials for Solomon to build", "The families of six more tribes, with their soldiers", "David wins battles against the nations around him", "Those who came back to live in Jerusalem", "1-19"],
   ],
   23: [
     ["What was David like when he made Solomon king?", "Old and full of days", "Young", "Away at war", "Ill with fever", "1"],
@@ -187,6 +209,7 @@ export default {
     ["What did 4,000 of the Levites do?", "Praised the LORD with instruments", "Built walls", "Farmed", "Sailed", "5"],
     ["Who were the sons of Amram?", "Aaron and Moses", "David and Saul", "Dan and Asher", "Eli and Samuel", "13"],
     ["What did the Levites do every morning and evening?", "Thanked and praised the LORD", "Marched", "Counted money", "Slept", "30"],
+    ["Which line best sums up 1 Chronicles 23?", "The Levites are divided for their duties", "The family line of Judah down to David", "Army leaders and officials for each month", "David defeats the Philistines twice", "1-32"],
   ],
   24: [
     ["Who is divided into groups in this chapter?", "The priests", "The soldiers", "The cooks", "The children", "1"],
@@ -195,6 +218,7 @@ export default {
     ["How many groups of priests were there?", "Twenty-four", "Seven", "Twelve", "Three", "18"],
     ["Who wrote down the names?", "Shemaiah the scribe", "David", "Solomon", "Joab", "6"],
     ["Whose lot came out first?", "Jehoiarib's", "Zadok's", "Abijah's", "Aaron's", "7"],
+    ["Which line best sums up 1 Chronicles 24?", "The priests are put into twenty-four groups", "David counts the people, and a plague follows", "A song of thanks when the ark is in its tent", "Saul dies because he was not faithful to God", "1-31"],
   ],
   25: [
     "ar20", "z-ar30",
@@ -204,6 +228,7 @@ export default {
     ["How many trained singers were there?", "288", "12", "1,000", "40", "7"],
     ["How were the singers' duties chosen?", "By lot", "By age", "By voice", "By the king of Tyre", "8"],
     ["What did the musicians do with their music?", "Gave thanks and praised the LORD", "Scared birds", "Called sheep", "Sold it", "3"],
+    ["Which line best sums up 1 Chronicles 25?", "Musicians are chosen to serve with harps and cymbals", "David takes Jerusalem, and his mighty men are named", "The families of Levi, with their singers and cities", "The Levites carry the ark to Jerusalem the right way", "1-31"],
   ],
   26: [
     ["Who are listed at the start of this chapter?", "Gatekeepers", "Kings", "Spies", "Prophets", "1"],
@@ -212,6 +237,7 @@ export default {
     ["How was each gate given out?", "By lot", "By age", "By height", "By sale", "13"],
     ["What did other Levites look after?", "The treasures of God's house", "The king's horses", "The river", "The roads", "20"],
     ["From where did some of the treasures come?", "From battles, given to the LORD", "From the sea", "From Egypt's king", "From a tree", "27"],
+    ["Which line best sums up 1 Chronicles 26?", "Gatekeepers and treasurers are chosen", "David gathers materials for Solomon to build", "The family line of Judah down to David", "Those who came back to live in Jerusalem", "1-32"],
   ],
   27: [
     ["How many men served each month?", "24,000", "100", "600,000", "12", "1"],
@@ -220,6 +246,7 @@ export default {
     ["Who was the king's counselor before Jehoiada?", "Ahithophel", "Hushai", "Azmaveth", "Obil", "33-34"],
     ["Who looked after the camels?", "Obil", "Joab", "Solomon", "Nathan", "30"],
     ["What had the LORD said He would do with Israel?", "Make them many as the stars", "Make them few", "Send them to sea", "Make them giants", "23"],
+    ["Which line best sums up 1 Chronicles 27?", "Army leaders and officials for each month", "The Levites are divided for their duties", "David gathers materials for Solomon to build", "Family lines from Adam to Abraham and Esau", "1-34"],
   ],
   28: [
     ["Whom did David gather?", "All the leaders of Israel", "The Egyptians", "Only his sons", "The farmers", "1"],
@@ -228,6 +255,7 @@ export default {
     ["What does the LORD search?", "All hearts", "The hills", "The sea", "Old books", "9"],
     ["What did David give Solomon for the temple?", "The plan", "A sword", "A ship", "A map of Egypt", "11"],
     ["What did David say God would not do?", "Fail you or leave you", "Speak again", "Send rain", "Bless Israel", "20"],
+    ["Which line best sums up 1 Chronicles 28?", "David gives Solomon the temple plans", "The family of Benjamin down to Saul", "David defeats the Philistines twice", "David's messengers are shamed by the Ammonites", "1-21"],
   ],
   29: [
     "y-1ch29",
@@ -237,5 +265,6 @@ export default {
     ["From whom do all things come, David prayed?", "From God", "From the king", "From the land", "From work alone", "14"],
     ["What did all the people do when David told them?", "Blessed the LORD and bowed low", "Went home", "Argued", "Shouted for gold", "20"],
     ["Who sat on the throne after David?", "Solomon", "Adonijah", "Joab", "Nathan", "23"],
+    ["Which line best sums up 1 Chronicles 29?", "The people give gladly, and Solomon becomes king", "More families of Judah, with the prayer of Jabez", "David wins battles against the nations around him", "Uzzah touches the ark, and it is left with Obed-edom", "1-30"],
   ],
 };

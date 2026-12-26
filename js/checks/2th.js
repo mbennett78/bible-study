@@ -7,6 +7,7 @@ export default {
     ["With whom will the Lord Jesus be revealed?", "His mighty angels", "A Roman army", "The kings of earth", "The wise men", "7"],
     ["What did Paul always do for them?", "Prayed", "Built houses", "Sent soldiers", "Counted them", "11"],
     ["Whose name was to be glorified in them?", "The Lord Jesus'", "Paul's", "Caesar's", "Timothy's", "12"],
+    ["Which line best sums up 2 Thessalonians 1?", "Paul encourages those who suffer", "A warning against being idle", "A good soldier, an athlete and a farmer", "Preach the word: I have finished the race", "1-12"],
   ],
   2: [
     ["What did Paul not want them to be about the Lord's coming?", "Quickly shaken or alarmed", "Hopeful", "Prayerful", "Ready", "1-2"],
@@ -15,6 +16,7 @@ export default {
     ["What did some people refuse to love?", "The truth", "Their food", "Their homes", "Their work", "10"],
     ["What were they to hold on to?", "The teachings they were given", "Their gold", "Their swords", "Their old idols", "15"],
     ["What has God our Father given us?", "Eternal comfort and good hope", "A short rest", "A strong city", "A new law", "16"],
+    ["Which line best sums up 2 Thessalonians 2?", "Do not be shaken about the day of the Lord", "Paul encourages those who suffer", "A good soldier, an athlete and a farmer", "Warnings to the rich, patience, and prayer for the sick", "1-17"],
   ],
   3: [
     "x-2th3",
@@ -24,5 +26,6 @@ export default {
     ["How were the idle people told to work?", "Quietly, and earn their own bread", "Loudly", "Only at night", "For the king", "12"],
     ["What should they not grow tired of?", "Doing good", "Eating", "Waiting", "Singing", "13"],
     ["How should they treat someone who does not obey this letter?", "As a brother, not an enemy", "As an enemy", "As a stranger", "As a king", "15"],
+    ["Which line best sums up 2 Thessalonians 3?", "A warning against being idle", "Paul encourages those who suffer", "A good soldier, an athlete and a farmer", "The tongue is small but powerful", "1-18"],
   ],
 };

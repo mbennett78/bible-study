@@ -7,6 +7,7 @@ export default {
     ["Which nation was God raising up?", "The Chaldeans, or Babylonians", "Egypt", "Greece", "Moab", "6"],
     ["What are the Chaldeans' horses faster than?", "Leopards", "Lions", "Eagles", "Deer", "8"],
     ["What does Habakkuk say about God's eyes?", "Too pure to look on evil", "Closed", "Very old", "Hard to see", "13"],
+    ["Which line best sums up Habakkuk 1?", "Habakkuk asks why God allows wrong", "A gold lampstand and two olive trees", "Four chariots, and a crown for Joshua", "Two staffs, and thirty pieces of silver", "1-17"],
   ],
   2: [
     "pro22",
@@ -16,6 +17,7 @@ export default {
     ["With what will the earth be filled?", "The knowledge of the LORD's glory", "Gold", "Water", "Birds", "14"],
     ["What good is an idol?", "None; it is a teacher of lies", "It gives rain", "It heals", "It speaks wisdom", "18"],
     ["What should all the earth do before the LORD?", "Be silent", "Run", "Sleep", "Shout at Him", "20"],
+    ["Which line best sums up Habakkuk 2?", "Wait for the vision: the righteous live by faith", "Habakkuk asks why God allows wrong", "A prayer that ends in joy even without a harvest", "Jonah runs away and is swallowed by a great fish", "1-20"],
   ],
   3: [
     "x-hab3",
@@ -25,5 +27,6 @@ export default {
     ["What stood still in their places?", "The sun and moon", "The trees", "The kings", "The horses", "11"],
     ["What if there are no figs or grapes?", "Habakkuk will still rejoice in the LORD", "Habakkuk will leave", "Habakkuk will be silent", "Habakkuk will go to war", "17-18"],
     ["What does God make Habakkuk's feet like?", "A deer's", "A lion's", "A bird's", "A camel's", "19"],
+    ["Which line best sums up Habakkuk 3?", "A prayer that ends in joy even without a harvest", "Wait for the vision: the righteous live by faith", "A fountain to wash away sin, and a shepherd struck", "Jerusalem will mourn for the one they pierced", "1-19"],
   ],
 };

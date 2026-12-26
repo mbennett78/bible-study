@@ -9,6 +9,7 @@ export default {
     ["By what will the righteous live?", "Faith", "Strength", "Wealth", "Wisdom", "17"],
     ["How can people see God's power and nature?", "Through what He has made", "Only in dreams", "Only in Rome", "Through idols", "20"],
     ["For what did people trade the glory of God?", "Images of people and animals", "Gold coins", "A new city", "Long life", "23"],
+    ["Which line best sums up Romans 1?", "Paul is not ashamed of the gospel, and people ignore their Maker", "Living sacrifices, and many parts of one body", "Wild olive branches are joined to the tree", "Obey those who govern, and love fulfills the law", "1-32"],
   ],
   2: [
     ["What happens when we judge others for things we do too?", "We condemn ourselves", "We become wiser", "We are praised", "Nothing", "1"],
@@ -17,6 +18,7 @@ export default {
     ["What does God not show?", "Favoritism", "Kindness", "Patience", "Truth", "11"],
     ["Where is the work of the law written, even for Gentiles?", "On their hearts", "On their doors", "On gold plates", "On their hands", "14-15"],
     ["Whose praise matters most, according to the end of this chapter?", "God's", "The crowd's", "The king's", "Our neighbors'", "29"],
+    ["Which line best sums up Romans 2?", "God judges fairly, with no favorites", "Dead to sin and alive to God", "Nothing can separate us from the love of God", "Everyone who calls on the Lord will be saved", "1-29"],
   ],
   3: [
     "act14",
@@ -26,6 +28,7 @@ export default {
     ["How does God's righteousness come to all who believe?", "Through faith in Jesus Christ", "Through gold", "Through family", "Through travel", "22"],
     ["How are we justified?", "As a gift by God's grace", "By being strong", "By being born in Rome", "By our own boasting", "24"],
     ["Whose God is He?", "The God of both Jews and Gentiles", "The God of the Jews only", "The God of Rome only", "The God of kings only", "29"],
+    ["Which line best sums up Romans 3?", "All have sinned, and are made right by faith", "Living sacrifices, and many parts of one body", "Accept one another, and Paul's plan to visit Spain", "Paul's sorrow for Israel, and the potter and the clay", "1-31"],
   ],
   4: [
     ["Which man is Paul's main example of faith in this chapter?", "Abraham", "Noah", "Joseph", "Samson", "1-3"],
@@ -35,6 +38,7 @@ export default {
     ["What did God promise Abraham he would be?", "The father of many nations", "The king of Egypt", "A great builder", "A judge in Rome", "17"],
     ["About how old was Abraham when he kept believing?", "A hundred", "Forty", "Seventy", "Twenty", "19"],
     ["What did God do for Jesus, whom we believe in?", "Raised Him from the dead", "Gave Him a palace", "Made Him a soldier", "Sent Him to Rome", "24"],
+    ["Which line best sums up Romans 4?", "Abraham was counted righteous because he believed", "Do not judge each other over food and special days", "Accept one another, and Paul's plan to visit Spain", "Paul's sorrow for Israel, and the potter and the clay", "1-25"],
   ],
   5: [
     "y-rom5",
@@ -44,6 +48,7 @@ export default {
     ["Through whom did sin come into the world?", "One man, Adam", "Moses", "Abraham", "Noah", "12, 14"],
     ["Through whose obedience will many be made righteous?", "The one Man, Jesus Christ", "Adam's", "Moses's", "Caesar's", "17, 19"],
     ["What increased even more where sin increased?", "Grace", "Sorrow", "Law", "Silence", "20"],
+    ["Which line best sums up Romans 5?", "Peace with God, and Adam compared with Christ", "Wild olive branches are joined to the tree", "Accept one another, and Paul's plan to visit Spain", "Paul is not ashamed of the gospel, and people ignore their Maker", "1-21"],
   ],
   6: [
     "act15",
@@ -53,6 +58,7 @@ export default {
     ["What will Christ never do again?", "Die", "Speak", "Love", "Rule", "9"],
     ["To what should we count ourselves dead?", "Sin", "God", "Hope", "Our neighbors", "11"],
     ["What have those set free from sin become?", "Servants of righteousness", "Rulers of Rome", "Teachers of kings", "Strangers to God", "18"],
+    ["Which line best sums up Romans 6?", "Dead to sin and alive to God", "Paul greets many friends by name", "Everyone who calls on the Lord will be saved", "God judges fairly, with no favorites", "1-23"],
   ],
   7: [
     ["For how long does the law have authority over a person?", "As long as he lives", "For seven years", "For a day", "Until he is old", "1"],
@@ -62,6 +68,7 @@ export default {
     ["How does Paul describe the law?", "Holy, righteous and good", "Useless", "Hidden", "Sinful", "12"],
     ["What does Paul find himself doing?", "The very thing he hates", "Only what is good", "Nothing at all", "Whatever others say", "15"],
     ["Through whom does Paul thank God for rescue?", "Jesus Christ our Lord", "Moses", "Abraham", "The high priest", "24-25"],
+    ["Which line best sums up Romans 7?", "Paul describes the struggle to do what is good", "Obey those who govern, and love fulfills the law", "Paul greets many friends by name", "Abraham was counted righteous because he believed", "1-25"],
   ],
   8: [
     "y-rom8",
@@ -72,6 +79,7 @@ export default {
     ["Who helps us when we do not know how to pray?", "The Spirit", "The angels", "The priests", "Our parents", "26"],
     ["If God is for us, what does Paul ask?", "Who can be against us?", "Where shall we go?", "Why are we here?", "When will it end?", "31"],
     ["What can separate us from the love of God in Christ?", "Nothing", "Death", "Distance", "Trouble", "38-39"],
+    ["Which line best sums up Romans 8?", "Nothing can separate us from the love of God", "Wild olive branches are joined to the tree", "Paul is not ashamed of the gospel, and people ignore their Maker", "Accept one another, and Paul's plan to visit Spain", "1-39"],
   ],
   9: [
     ["How did Paul feel about his own people, Israel?", "Great sorrow", "Anger", "Nothing at all", "Pride only", "2-3"],
@@ -81,6 +89,7 @@ export default {
     ["What worker does Paul compare God to?", "A potter", "A farmer", "A fisherman", "A soldier", "21"],
     ["Whom has God called?", "People from both Jews and Gentiles", "Only the Jews", "Only the Gentiles", "Only kings", "24"],
     ["What did Israel stumble over?", "The stumbling stone", "A fallen tree", "A gold coin", "The city gate", "32-33"],
+    ["Which line best sums up Romans 9?", "Paul's sorrow for Israel, and the potter and the clay", "Do not judge each other over food and special days", "Peace with God, and Adam compared with Christ", "Paul is not ashamed of the gospel, and people ignore their Maker", "1-33"],
   ],
   10: [
     "x-rom10",
@@ -90,6 +99,7 @@ export default {
     ["Who will be saved?", "Everyone who calls on the name of the Lord", "Only those who are strong", "Only those in Jerusalem", "Only teachers", "13"],
     ["What does Paul call beautiful?", "The feet of those who bring good news", "The gates of Rome", "The temple stones", "The robes of priests", "15"],
     ["Where does faith come from?", "Hearing the word of Christ", "Seeing a star", "Being rich", "Traveling far", "17"],
+    ["Which line best sums up Romans 10?", "Everyone who calls on the Lord will be saved", "Paul describes the struggle to do what is good", "Peace with God, and Adam compared with Christ", "Obey those who govern, and love fulfills the law", "1-21"],
   ],
   11: [
     ["Has God rejected His people?", "No", "Yes, forever", "Only for a year", "Paul does not say", "1"],
@@ -99,6 +109,7 @@ export default {
     ["What kind of tree does Paul use as a picture?", "An olive tree", "A fig tree", "A palm tree", "A cedar", "17"],
     ["What should the grafted-in branches not be?", "Proud", "Thankful", "Green", "Joyful", "18, 20"],
     ["What does Paul praise as very deep?", "God's riches, wisdom and knowledge", "The sea at Rome", "The well of Jacob", "His own learning", "33"],
+    ["Which line best sums up Romans 11?", "Wild olive branches are joined to the tree", "Nothing can separate us from the love of God", "Peace with God, and Adam compared with Christ", "Paul greets many friends by name", "1-36"],
   ],
   12: [
     "act16", "y-rom12",
@@ -109,6 +120,7 @@ export default {
     ["What should we do with those who weep?", "Weep with them", "Leave them alone", "Laugh", "Tell them to stop", "15"],
     ["What should we do if our enemy is hungry?", "Feed him", "Walk by", "Tell others", "Send him away", "20"],
     ["To whom does vengeance belong?", "The Lord", "The strong", "The king of Rome", "Us", "19"],
+    ["Which line best sums up Romans 12?", "Living sacrifices, and many parts of one body", "Paul's sorrow for Israel, and the potter and the clay", "Dead to sin and alive to God", "Abraham was counted righteous because he believed", "1-21"],
   ],
   13: [
     ["To whom should everyone be subject?", "The governing authorities", "The richest people", "No one", "The oldest friend", "1"],
@@ -118,6 +130,7 @@ export default {
     ["Which commandment sums up the others about people?", "Love your neighbor as yourself", "Do not steal", "Honor the king", "Keep silent", "9"],
     ["What does love not do to a neighbor?", "Wrong, or harm", "Kindness", "Good", "Service", "10"],
     ["What armor should we put on?", "The armor of light", "Iron armor", "The armor of Saul", "The armor of Rome", "12"],
+    ["Which line best sums up Romans 13?", "Obey those who govern, and love fulfills the law", "Everyone who calls on the Lord will be saved", "All have sinned, and are made right by faith", "Paul's sorrow for Israel, and the potter and the clay", "1-14"],
   ],
   14: [
     ["Whom should we welcome?", "The one who is weak in faith", "Only the strong", "Only our friends", "Only teachers", "1"],
@@ -127,6 +140,7 @@ export default {
     ["What should we decide not to put in a brother's way?", "A stumbling block", "A gift", "A lamp", "A letter", "13"],
     ["What is the kingdom of God about, rather than eating and drinking?", "Righteousness, peace and joy", "Riches and fame", "Strength and war", "Rules about food", "17"],
     ["What should we pursue?", "Peace and building each other up", "Winning every argument", "The best food", "Our own way", "19"],
+    ["Which line best sums up Romans 14?", "Do not judge each other over food and special days", "Everyone who calls on the Lord will be saved", "Wild olive branches are joined to the tree", "Paul's sorrow for Israel, and the potter and the clay", "1-23"],
   ],
   15: [
     ["What should the strong do for the weak?", "Bear with their weaknesses", "Judge them", "Leave them", "Teach them to fight", "1"],
@@ -136,6 +150,7 @@ export default {
     ["What does Paul call God in his blessing?", "The God of hope", "The God of Rome", "The God of the sea", "The God of war", "13"],
     ["To which country did Paul hope to travel after Rome?", "Spain", "Egypt", "India", "Ethiopia", "24, 28"],
     ["What was Paul taking to Jerusalem?", "A gift for the poor there", "A new robe", "A letter from Caesar", "Stones for the temple", "25-26"],
+    ["Which line best sums up Romans 15?", "Accept one another, and Paul's plan to visit Spain", "Paul describes the struggle to do what is good", "Living sacrifices, and many parts of one body", "Everyone who calls on the Lord will be saved", "1-33"],
   ],
   16: [
     "y-rom16",
@@ -145,5 +160,6 @@ export default {
     ["Whom did Paul warn them to watch out for?", "People who cause divisions", "Travelers", "Tax collectors", "Tentmakers", "17"],
     ["Who wrote down this letter for Paul?", "Tertius", "Luke", "Silas", "Titus", "22"],
     ["What did Paul say God would soon crush under their feet?", "Satan", "Rome", "The sea", "A stone", "20"],
+    ["Which line best sums up Romans 16?", "Paul greets many friends by name", "Dead to sin and alive to God", "God judges fairly, with no favorites", "Nothing can separate us from the love of God", "1-27"],
   ],
 };

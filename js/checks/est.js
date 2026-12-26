@@ -7,6 +7,7 @@ export default {
     ["Who gave a banquet for the women?", "Queen Vashti", "Esther", "The king's mother", "Zeresh", "9"],
     ["Why did the king want the queen to come?", "To show off her beauty", "To sing", "To judge a case", "To meet her brother", "11"],
     ["What did the king decide after listening to his wise men?", "Vashti would no longer be queen", "Vashti would rule with him", "The feast would last longer", "The wise men must leave", "19-21"],
+    ["Which line best sums up Esther 1?", "Queen Vashti refuses to come to the king's feast", "Ruth asks Boaz to be her family's redeemer", "Esther invites the king and Haman to a banquet", "Builders work with tools in one hand and weapons near", "1-22"],
   ],
   2: [
     "x-est2",
@@ -16,6 +17,7 @@ export default {
     ["What did the king put on Esther's head?", "The royal crown", "A wreath of flowers", "A silver veil", "A helmet", "17"],
     ["What did Mordecai find out at the king's gate?", "Two men planned to harm the king", "Vashti was coming back", "The palace was on fire", "Haman was his brother", "21-22"],
     ["Where was Mordecai's good deed written down?", "In the king's book of records", "On a stone wall", "On a silver plate", "In a letter to Jerusalem", "23"],
+    ["Which line best sums up Esther 2?", "Esther becomes queen, and Mordecai uncovers a plot", "Ruth asks Boaz to be her family's redeemer", "Haman must honor Mordecai in the city square", "Guards are set, and those who came back are counted", "1-23"],
   ],
   3: [
     ["Whom did the king honor above all the other officials?", "Haman", "Mordecai", "Hegai", "Memucan", "1"],
@@ -24,6 +26,7 @@ export default {
     ["What was cast to choose the day?", "Pur, that is, the lot", "A net", "A stone tablet", "A spear", "7"],
     ["What did the king take off and give to Haman?", "His signet ring", "His crown", "His robe", "His sword", "10"],
     ["How did the city of Susa feel when the order went out?", "Confused", "Joyful", "Sleepy", "Proud", "15"],
+    ["Which line best sums up Esther 3?", "Haman plans to destroy the Jews", "Boaz marries Ruth, and Obed is born", "The wall is dedicated with two choirs", "Queen Vashti refuses to come to the king's feast", "1-15"],
   ],
   4: [
     "x-est4",
@@ -33,6 +36,7 @@ export default {
     ["How long had it been since the king had called Esther?", "Thirty days", "One day", "Seven years", "Two weeks", "11"],
     ["What did Esther ask the Jews in Susa to do for her?", "Fast for three days", "Fight the guards", "Leave the city", "Bring her gold", "16"],
     ["What did Esther say about going to the king?", "If I perish, I perish", "I will never go", "I will go next year", "Send Mordecai", "16"],
+    ["Which line best sums up Esther 4?", "Mordecai asks Esther to speak to the king", "Ruth stays with Naomi instead of going home", "A new order lets the Jews defend themselves", "The Jews win, and the feast of Purim begins", "1-17"],
   ],
   5: [
     "y-est5",
@@ -42,6 +46,7 @@ export default {
     ["What made Haman angry on his way home?", "Mordecai did not stand up or tremble", "It was raining", "He lost his ring", "The gate was locked", "9"],
     ["Who was Haman's wife?", "Zeresh", "Vashti", "Jezebel", "Rahab", "10"],
     ["What did Haman have built?", "A gallows fifty cubits high", "A new gate", "A banquet hall", "A tower for the king", "14"],
+    ["Which line best sums up Esther 5?", "Esther invites the king and Haman to a banquet", "Ruth gathers grain in the field of kind Boaz", "Nehemiah hears about the broken wall and prays", "The Jews win, and the feast of Purim begins", "1-14"],
   ],
   6: [
     ["Why did the king have the book of records read?", "He could not sleep", "He was bored at dinner", "Esther asked him", "Haman brought it", "1"],
@@ -50,6 +55,7 @@ export default {
     ["What did Haman say the honored man should wear?", "A robe the king had worn", "Silver armor", "Sackcloth", "A priest's robe", "8"],
     ["Who had to lead Mordecai through the city on the king's horse?", "Haman", "Esther", "Hathach", "The king", "10-11"],
     ["How did Haman go home?", "Mourning, with his head covered", "Singing", "Riding the king's horse", "With many gifts", "12"],
+    ["Which line best sums up Esther 6?", "Haman must honor Mordecai in the city square", "Ruth gathers grain in the field of kind Boaz", "Nehemiah corrects the people when he comes back", "The wall is finished in fifty-two days", "1-14"],
   ],
   7: [
     ["When did Esther tell the king her request?", "At the second banquet", "At midnight", "In a letter", "In the garden", "2-3"],
@@ -58,6 +64,7 @@ export default {
     ["Where did the king go in his anger?", "Into the palace garden", "To the city gate", "To the stables", "To the river", "7"],
     ["Who told the king about the gallows Haman had made?", "Harbona", "Hegai", "Zeresh", "Memucan", "9"],
     ["For whom had Haman made the gallows?", "Mordecai", "Esther", "The king", "The guards", "9-10"],
+    ["Which line best sums up Esther 7?", "Esther tells the king about Haman's plot", "Ruth stays with Naomi instead of going home", "A new order lets the Jews defend themselves", "The Jews win, and the feast of Purim begins", "1-10"],
   ],
   8: [
     ["To whom did the king give Haman's house?", "Queen Esther", "Vashti", "Harbona", "Zeresh", "1"],
@@ -67,6 +74,7 @@ export default {
     ["How were the letters sent?", "By riders on fast horses", "By ship", "By doves", "On foot", "10"],
     ["What did Mordecai wear as he left the king?", "Royal robes of blue and white", "Sackcloth", "Armor", "A shepherd's cloak", "15"],
     ["How did the Jews feel?", "Glad and full of joy", "Afraid", "Angry", "Tired", "16"],
+    ["Which line best sums up Esther 8?", "A new order lets the Jews defend themselves", "Ruth stays with Naomi instead of going home", "Families each repair a part of the wall", "Nehemiah stops the rich from charging the poor", "1-17"],
   ],
   9: [
     "x-est9",
@@ -76,6 +84,7 @@ export default {
     ["What were people to send to the poor on these days?", "Gifts", "Letters only", "Soldiers", "Swords", "22"],
     ["Where does the name of the feast come from?", "The word Pur, the lot", "The king's name", "The city of Susa", "Esther's crown", "24, 26"],
     ["Sorrow was turned into what?", "Gladness", "Anger", "Silence", "Fear", "22"],
+    ["Which line best sums up Esther 9?", "The Jews win, and the feast of Purim begins", "Boaz marries Ruth, and Obed is born", "The wall is dedicated with two choirs", "Ezra reads the law, and the people celebrate", "1-32"],
   ],
   10: [
     ["What did King Ahasuerus put on the land and the coastlands?", "A tax, or tribute", "A curse", "A wall", "A flag", "1"],
@@ -84,5 +93,6 @@ export default {
     ["How did his own people feel about Mordecai?", "They thought well of him", "They feared him", "They forgot him", "They were jealous", "3"],
     ["What did Mordecai seek for his people?", "Their good", "Their gold", "A new land", "Their praise", "3"],
     ["Which people did Mordecai belong to?", "The Jews", "The Persians", "The Egyptians", "The Greeks", "3"],
+    ["Which line best sums up Esther 10?", "Mordecai becomes second to the king", "Esther tells the king about Haman's plot", "Boaz marries Ruth, and Obed is born", "Haman plans to destroy the Jews", "1-3"],
   ],
 };

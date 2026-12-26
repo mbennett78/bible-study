@@ -9,6 +9,7 @@ export default {
     ["How many golden lampstands did John see?", "Seven", "Three", "Ten", "Twelve", "12"],
     ["What was the Son of Man's face like?", "The sun shining in its strength", "The pale moon", "A dark cloud", "A small lamp", "16"],
     ["What does Jesus hold?", "The keys of death and Hades", "The keys of Rome", "A golden plow", "A fishing net", "18"],
+    ["Which line best sums up Revelation 1?", "John sees the risen Christ among seven lampstands", "Six seals are opened, and four horses ride out", "John eats a little scroll, sweet and then bitter", "The Lamb on Mount Zion, and the harvest of the earth", "1-20"],
   ],
   2: [
     ["What did the church in Ephesus leave?", "Its first love", "Its city", "Its gold", "Its building", "4"],
@@ -17,6 +18,7 @@ export default {
     ["Who was the faithful witness killed in Pergamum?", "Antipas", "Stephen", "James", "Balaam", "13"],
     ["What would Jesus give the one who overcomes in Pergamum?", "Hidden manna and a white stone", "A sword", "A field", "A crown of leaves", "17"],
     ["What did Thyatira do more of than at first?", "Good works", "Complaining", "Building", "Traveling", "19"],
+    ["Which line best sums up Revelation 2?", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "The seventh seal, and four trumpets sound", "Two beasts rise, one from the sea and one from the earth", "The Lamb is worthy to open the scroll", "1-29"],
   ],
   3: [
     "x-rev3", "x-rev3b",
@@ -26,6 +28,7 @@ export default {
     ["Whom does Jesus correct and discipline?", "Those He loves", "Those He hates", "Only kings", "No one", "19"],
     ["What did the church in Laodicea think it was?", "Rich and in need of nothing", "Poor and blind", "Small and weak", "Old and tired", "17"],
     ["What is written of the one who overcomes in Philadelphia?", "He will be a pillar in God's temple", "He will be a judge in Rome", "He will be a sailor", "He will be a farmer", "12"],
+    ["Which line best sums up Revelation 3?", "Letters to Sardis, Philadelphia and Laodicea", "The seventh seal, and four trumpets sound", "A woman rides on a scarlet beast", "A great crowd in white robes from every nation", "1-22"],
   ],
   4: [
     "y-rev4",
@@ -35,6 +38,7 @@ export default {
     ["How many living creatures were around the throne?", "Four", "Two", "Ten", "Forty", "6"],
     ["What do the living creatures never stop saying?", "Holy, holy, holy", "Amen, amen, amen", "Come, come, come", "Glory to Rome", "8"],
     ["What do the elders do with their crowns?", "Cast them before the throne", "Wear them always", "Give them to John", "Hide them", "10"],
+    ["Which line best sums up Revelation 4?", "A throne in heaven, with living creatures and elders", "The Lamb on Mount Zion, and the harvest of the earth", "John eats a little scroll, sweet and then bitter", "John sees the risen Christ among seven lampstands", "1-11"],
   ],
   5: [
     "y-rev5", "ar33",
@@ -44,6 +48,7 @@ export default {
     ["What did the Lamb look like?", "As if it had been slain", "Like a great ox", "Like a cloud", "Like a small child", "6"],
     ["What were in the golden bowls?", "Incense, the prayers of God's people", "Water", "Coins", "Wine", "8"],
     ["How many angels did John hear?", "Thousands of thousands", "Seven", "Twelve", "One hundred", "11"],
+    ["Which line best sums up Revelation 5?", "The Lamb is worthy to open the scroll", "Locusts like horses come from the pit", "A woman rides on a scarlet beast", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "1-14"],
   ],
   6: [
     ["Who opened the seals?", "The Lamb", "John", "An elder", "An eagle", "1"],
@@ -52,6 +57,7 @@ export default {
     ["What was given to those under the altar?", "A white robe", "A golden crown", "A harp", "A trumpet", "11"],
     ["What happened to the sun at the sixth seal?", "It became black", "It became brighter", "It stood still", "It turned green", "12"],
     ["Where did the people of the earth hide?", "In caves and among rocks", "In boats", "In the temple", "In towers", "15"],
+    ["Which line best sums up Revelation 6?", "Six seals are opened, and four horses ride out", "Two witnesses speak, and the seventh trumpet sounds", "Letters to Sardis, Philadelphia and Laodicea", "The river of life, and I am coming quickly", "1-17"],
   ],
   7: [
     ["What were the four angels holding back?", "The four winds of the earth", "The sea", "The stars", "The rain", "1"],
@@ -61,6 +67,7 @@ export default {
     ["How were their robes made white?", "Washed in the blood of the Lamb", "Washed in the sea", "Bleached by the sun", "They were new", "14"],
     ["What will the Lamb do for them?", "Be their shepherd", "Send them home", "Give them swords", "Test them", "17"],
     ["What will God wipe away?", "Every tear", "Every name", "Every song", "Every star", "17"],
+    ["Which line best sums up Revelation 7?", "A great crowd in white robes from every nation", "The new Jerusalem comes down from heaven", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "John sees the risen Christ among seven lampstands", "1-17"],
   ],
   8: [
     ["How long was there silence in heaven?", "About half an hour", "Seven days", "A thousand years", "One night", "1"],
@@ -70,6 +77,7 @@ export default {
     ["What was thrown into the sea at the second trumpet?", "Something like a great burning mountain", "A golden cup", "A ship", "A stone tablet", "8"],
     ["What was the name of the star that fell?", "Wormwood", "Morning Star", "Orion", "Lucifer", "11"],
     ["What part of the sun was struck?", "A third", "A half", "All of it", "A tenth", "12"],
+    ["Which line best sums up Revelation 8?", "The seventh seal, and four trumpets sound", "Letters to Sardis, Philadelphia and Laodicea", "The wedding of the Lamb, and a rider on a white horse", "A woman, a dragon and a war in heaven", "1-13"],
   ],
   9: [
     ["What was given to the star that had fallen?", "The key to the bottomless pit", "A trumpet", "A crown", "A sword", "1"],
@@ -78,6 +86,7 @@ export default {
     ["How long were they allowed to trouble people?", "Five months", "One day", "Seven years", "Forty days", "5"],
     ["At which river were the four angels bound?", "The Euphrates", "The Nile", "The Jordan", "The Tiber", "14"],
     ["What did the rest of the people not do?", "Repent", "Eat", "Hide", "Speak", "20-21"],
+    ["Which line best sums up Revelation 9?", "Locusts like horses come from the pit", "A woman rides on a scarlet beast", "The Lamb is worthy to open the scroll", "Letters to Sardis, Philadelphia and Laodicea", "1-21"],
   ],
   10: [
     ["What was over the mighty angel's head?", "A rainbow", "A star", "A crown of thorns", "A lamp", "1"],
@@ -86,6 +95,7 @@ export default {
     ["What was John told not to write?", "What the seven thunders said", "The names of the churches", "His own name", "The song of the Lamb", "4"],
     ["What did the little scroll taste like in John's mouth?", "Honey", "Salt", "Bread", "Oil", "9-10"],
     ["What was John told he must do again?", "Prophesy", "Sail", "Sleep", "Fast", "11"],
+    ["Which line best sums up Revelation 10?", "John eats a little scroll, sweet and then bitter", "A throne in heaven, with living creatures and elders", "The wedding of the Lamb, and a rider on a white horse", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "1-11"],
   ],
   11: [
     ["What was John given to measure with?", "A rod like a staff", "A gold chain", "A rope", "His own steps", "1"],
@@ -94,6 +104,7 @@ export default {
     ["What entered the witnesses after three and a half days?", "The breath of life from God", "A deep sleep", "A cold wind", "Great fear", "11"],
     ["What did the voices say when the seventh trumpet sounded?", "The kingdom of the world has become the Lord's", "The end of Rome is near", "Go home", "Close the scroll", "15"],
     ["What was seen in God's temple in heaven?", "The ark of His covenant", "A golden calf", "The lampstand of Aaron", "A bronze sea", "19"],
+    ["Which line best sums up Revelation 11?", "Two witnesses speak, and the seventh trumpet sounds", "The wedding of the Lamb, and a rider on a white horse", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "The new Jerusalem comes down from heaven", "1-19"],
   ],
   12: [
     ["With what was the woman clothed?", "The sun", "Purple", "Clouds", "Gold", "1"],
@@ -103,6 +114,7 @@ export default {
     ["Who is the dragon?", "The devil, or Satan", "The king of Egypt", "A beast of the forest", "A false prophet", "9"],
     ["How did the believers overcome the dragon?", "By the blood of the Lamb and their testimony", "By iron swords", "By hiding", "By building a wall", "11"],
     ["What was the woman given to escape?", "The two wings of a great eagle", "A fast horse", "A ship", "A chariot", "14"],
+    ["Which line best sums up Revelation 12?", "A woman, a dragon and a war in heaven", "The seventh seal, and four trumpets sound", "Locusts like horses come from the pit", "Babylon the great has fallen", "1-17"],
   ],
   13: [
     ["From where did the first beast come?", "The sea", "The sky", "A mountain", "A forest", "1"],
@@ -112,6 +124,7 @@ export default {
     ["What do God's people need?", "Endurance and faith", "Horses", "Gold", "A strong city", "10"],
     ["What did the second beast look like it had?", "Two horns like a lamb", "Wings like an eagle", "A tail of fire", "Ten crowns", "11"],
     ["What is the number of the beast?", "666", "777", "144", "40", "18"],
+    ["Which line best sums up Revelation 13?", "Two beasts rise, one from the sea and one from the earth", "John eats a little scroll, sweet and then bitter", "John sees the risen Christ among seven lampstands", "Letters to Sardis, Philadelphia and Laodicea", "1-18"],
   ],
   14: [
     ["On which mountain did the Lamb stand?", "Mount Zion", "Mount Sinai", "Mount Carmel", "Mount Nebo", "1"],
@@ -121,6 +134,7 @@ export default {
     ["Who is blessed?", "Those who die in the Lord", "Those who are famous", "Those who are rich", "Those who win wars", "13"],
     ["What follows God's people?", "Their deeds", "Their gold", "Their houses", "Their enemies", "13"],
     ["What did the one on the cloud hold?", "A sharp sickle", "A trumpet", "A scroll", "A lamp", "14"],
+    ["Which line best sums up Revelation 14?", "The Lamb on Mount Zion, and the harvest of the earth", "Two witnesses speak, and the seventh trumpet sounds", "The river of life, and I am coming quickly", "John eats a little scroll, sweet and then bitter", "1-20"],
   ],
   15: [
     "z-ar32",
@@ -130,6 +144,7 @@ export default {
     ["Who will come and worship God?", "All nations", "Only Israel", "Only kings", "Only angels", "4"],
     ["What were the seven angels given?", "Seven golden bowls", "Seven crowns", "Seven horses", "Seven scrolls", "7"],
     ["What filled the temple?", "Smoke from the glory of God", "Water", "Music", "Birds", "8"],
+    ["Which line best sums up Revelation 15?", "Seven angels with the last plagues, and a song by the sea of glass", "Two witnesses speak, and the seventh trumpet sounds", "A thousand years, and the great white throne", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "1-8"],
   ],
   16: [
     ["What were the angels told to pour out?", "The seven bowls", "The sea", "Oil and wine", "Seven jars of water", "1"],
@@ -139,6 +154,7 @@ export default {
     ["What did the unclean spirits look like?", "Frogs", "Lions", "Birds", "Snakes", "13"],
     ["What place is named in Hebrew?", "Armageddon, or Har-Magedon", "Bethel", "Golgotha", "Gilgal", "16"],
     ["What did the voice say at the seventh bowl?", "It is done", "Come and see", "Fear not", "Who is worthy?", "17"],
+    ["Which line best sums up Revelation 16?", "Seven bowls are poured out", "The Lamb is worthy to open the scroll", "Locusts like horses come from the pit", "A thousand years, and the great white throne", "1-21"],
   ],
   17: [
     ["What did the woman wear?", "Purple and scarlet", "White linen", "Sackcloth", "Leaves", "4"],
@@ -148,6 +164,7 @@ export default {
     ["What do the ten horns stand for?", "Ten kings", "Ten cities", "Ten laws", "Ten angels", "12"],
     ["Who will win against the ten kings?", "The Lamb", "The dragon", "The beast", "The woman", "14"],
     ["Why will the Lamb win?", "He is Lord of lords and King of kings", "He has more horses", "He has high walls", "He hides well", "14"],
+    ["Which line best sums up Revelation 17?", "A woman rides on a scarlet beast", "The new Jerusalem comes down from heaven", "The seventh seal, and four trumpets sound", "Locusts like horses come from the pit", "1-18"],
   ],
   18: [
     ["What did the angel shout about Babylon?", "Fallen, fallen", "Rise, rise", "Rest, rest", "Come, come", "2"],
@@ -156,6 +173,7 @@ export default {
     ["Who wept because no one bought their goods?", "The merchants", "The farmers", "The prophets", "The angels", "11"],
     ["What did the strong angel throw into the sea?", "A stone like a great millstone", "A golden cup", "A net", "A crown", "21"],
     ["What would no longer be heard in the city?", "Music", "Rain", "Thunder", "The sea", "22"],
+    ["Which line best sums up Revelation 18?", "Babylon the great has fallen", "A woman, a dragon and a war in heaven", "The Lamb is worthy to open the scroll", "Letters to Sardis, Philadelphia and Laodicea", "1-24"],
   ],
   19: [
     "y-rev19",
@@ -165,6 +183,7 @@ export default {
     ["Who are blessed?", "Those invited to the marriage supper of the Lamb", "Those with many ships", "Those who rule", "Those who sleep", "9"],
     ["What did the angel tell John when he fell down to worship him?", "Worship God", "Stay there", "Bring a gift", "Write no more", "10"],
     ["What is the rider on the white horse called?", "Faithful and True", "Swift and Strong", "Old and Wise", "Silent and Hidden", "11"],
+    ["Which line best sums up Revelation 19?", "The wedding of the Lamb, and a rider on a white horse", "Seven angels with the last plagues, and a song by the sea of glass", "Two witnesses speak, and the seventh trumpet sounds", "Letters to Ephesus, Smyrna, Pergamum and Thyatira", "1-21"],
   ],
   20: [
     ["What did the angel from heaven hold?", "A key and a great chain", "A lamp and a book", "A bow and arrows", "A harp", "1"],
@@ -173,6 +192,7 @@ export default {
     ["What happened to the devil in the end?", "He was thrown into the lake of fire", "He was forgiven", "He went back to the sea", "He became a king", "10"],
     ["What was opened besides the other books?", "The book of life", "The book of kings", "A book of songs", "A book of maps", "12"],
     ["What was thrown into the lake of fire?", "Death and Hades", "The sun and moon", "The sea", "The throne", "14"],
+    ["Which line best sums up Revelation 20?", "A thousand years, and the great white throne", "Two witnesses speak, and the seventh trumpet sounds", "Letters to Sardis, Philadelphia and Laodicea", "Seven bowls are poured out", "1-15"],
   ],
   21: [
     "rev5", "rev6",
@@ -182,6 +202,7 @@ export default {
     ["How many gates did the city have?", "Twelve", "Seven", "Four", "Three", "12"],
     ["Why did John see no temple in the city?", "The Lord God and the Lamb are its temple", "It was not finished", "It had burned", "It was hidden", "22"],
     ["Why does the city need no sun?", "God's glory gives it light", "It has many lamps", "It is always asleep", "It is underground", "23"],
+    ["Which line best sums up Revelation 21?", "The new Jerusalem comes down from heaven", "A woman rides on a scarlet beast", "Six seals are opened, and four horses ride out", "John eats a little scroll, sweet and then bitter", "1-27"],
   ],
   22: [
     "rev7", "x-rev22",
@@ -192,5 +213,6 @@ export default {
     ["What does Jesus call Himself?", "The bright morning star", "The evening star", "The pale moon", "The north star", "16"],
     ["What do the Spirit and the bride say?", "Come", "Go", "Wait", "Sleep", "17"],
     ["How is the water of life given?", "Without cost", "For gold", "For hard work", "Only to kings", "17"],
+    ["Which line best sums up Revelation 22?", "The river of life, and I am coming quickly", "A woman, a dragon and a war in heaven", "Two beasts rise, one from the sea and one from the earth", "Babylon the great has fallen", "1-21"],
   ],
 };

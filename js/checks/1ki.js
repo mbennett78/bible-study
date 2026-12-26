@@ -8,6 +8,7 @@ export default {
     ["On what did Solomon ride to be anointed?", "David's mule", "A white horse", "A camel", "A chariot", "38"],
     ["Who anointed Solomon with oil?", "Zadok the priest", "Joab", "Adonijah", "Abiathar", "39"],
     ["Where did Adonijah run when he was afraid?", "To the horns of the altar", "To Egypt", "To his house", "To the river", "50"],
+    ["Which line best sums up 1 Kings 1?", "Adonijah tries to be king, but Solomon is crowned", "Hiram of Tyre agrees to send cedar for the temple", "Ravens and a widow feed Elijah in a drought", "Ahijah's hard message to Jeroboam's wife", "1-53"],
   ],
   2: [
     ["What did David tell Solomon to be?", "Strong", "Rich", "Silent", "Feared", "2"],
@@ -17,6 +18,7 @@ export default {
     ["Who came to Bathsheba with a request?", "Adonijah", "Joab", "Shimei", "Nathan", "13"],
     ["Which priest did Solomon send away to Anathoth?", "Abiathar", "Zadok", "Eli", "Aaron", "26"],
     ["Who was told never to leave Jerusalem?", "Shimei", "Nathan", "Benaiah", "Zadok", "36"],
+    ["Which line best sums up 1 Kings 2?", "David's last advice, and Solomon secures the throne", "Hiram of Tyre agrees to send cedar for the temple", "Fire from heaven answers Elijah on Mount Carmel", "A prophet from Judah is fooled and dies on the road", "1-46"],
   ],
   3: [
     "x-1ki3", "x-1ki3b",
@@ -26,6 +28,7 @@ export default {
     ["What else did God promise Solomon?", "Riches and honor", "A longer beard", "More brothers", "A new land", "13"],
     ["What did the two women argue about?", "Whose baby was alive", "A lost coin", "A field", "A coat", "16-22"],
     ["What did all Israel see in Solomon?", "The wisdom of God", "Great anger", "Fear", "Pride", "28"],
+    ["Which line best sums up 1 Kings 3?", "Solomon asks God for wisdom", "Elijah hears God in a gentle whisper", "Ahab and Jezebel take Naboth's vineyard", "Ahijah's hard message to Jeroboam's wife", "1-28"],
   ],
   4: [
     "y-1ki4",
@@ -35,6 +38,7 @@ export default {
     ["Who gave Solomon wisdom?", "God", "Nathan", "The queen of Sheba", "Hiram", "29"],
     ["What was the size of Solomon's understanding compared to?", "Sand on the seashore", "A small cup", "A tall tree", "A deep well", "29"],
     ["Why did people come from all nations?", "To hear Solomon's wisdom", "To fight", "To buy fish", "To see the sea", "34"],
+    ["Which line best sums up 1 Kings 4?", "Solomon's officials, daily food and great wisdom", "Micaiah tells the truth, and Ahab dies in battle", "Asa does right, and several kings rule in turn", "Fire from heaven answers Elijah on Mount Carmel", "1-34"],
   ],
   5: [
     "wh4",
@@ -44,6 +48,7 @@ export default {
     ["What did Solomon give Hiram each year?", "Wheat and oil", "Gold and silver", "Horses", "Wool", "11"],
     ["What was there between Hiram and Solomon?", "Peace", "War", "A wall", "A debt", "12"],
     ["What kind of stones did the workers cut?", "Large, costly stones", "Small round pebbles", "Red bricks", "Broken stones", "17"],
+    ["Which line best sums up 1 Kings 5?", "Hiram of Tyre agrees to send cedar for the temple", "A prophet from Judah is fooled and dies on the road", "Solomon's many wives turn his heart to other gods", "Ahab defeats Ben-hadad and then lets him go", "1-18"],
   ],
   6: [
     "x-1ki6", "ar27",
@@ -53,6 +58,7 @@ export default {
     ["What was put in the inner room?", "The ark of the covenant", "A throne", "A lampstand only", "A bed", "19"],
     ["How tall was each cherub in the inner room?", "Ten cubits", "Two cubits", "Fifty cubits", "One cubit", "23, 26"],
     ["Of what wood were the cherubim made?", "Olive wood", "Oak", "Palm", "Fig", "23"],
+    ["Which line best sums up 1 Kings 6?", "Solomon builds the temple in seven years", "Zimri, Omri and Ahab rule the northern kingdom", "Ravens and a widow feed Elijah in a drought", "Ahijah's hard message to Jeroboam's wife", "1-38"],
   ],
   7: [
     "z-ar12", "z-ar13",
@@ -62,6 +68,7 @@ export default {
     ["From which city did the bronze worker Hiram come?", "Tyre", "Jericho", "Rome", "Babylon", "13"],
     ["What did Hiram make on the tops of the pillars?", "Lily shapes", "Lions", "Crowns of iron", "Stars", "19, 22"],
     ["Whose dedicated treasures did Solomon bring into the temple?", "His father David's", "Hiram's", "Pharaoh's", "Saul's", "51"],
+    ["Which line best sums up 1 Kings 7?", "Solomon builds his palace, and bronze work is made", "Micaiah tells the truth, and Ahab dies in battle", "Fire from heaven answers Elijah on Mount Carmel", "The kingdom splits, and Jeroboam sets up golden calves", "1-51"],
   ],
   8: [
     "y-1ki8",
@@ -71,6 +78,7 @@ export default {
     ["What did Solomon say cannot contain God?", "The highest heaven", "A small house", "Jerusalem", "The ark", "27"],
     ["Who else did Solomon ask God to hear?", "The foreigner from a far country", "Only priests", "Only kings", "No one else", "41-43"],
     ["What did Solomon do for all the people at the end of his prayer?", "Blessed them", "Sent them away hungry", "Counted them", "Gave them land", "54-55"],
+    ["Which line best sums up 1 Kings 8?", "The ark is brought in, and Solomon prays to dedicate the temple", "Zimri, Omri and Ahab rule the northern kingdom", "A prophet from Judah is fooled and dies on the road", "Ravens and a widow feed Elijah in a drought", "1-66"],
   ],
   9: [
     ["How many times had the LORD now appeared to Solomon?", "Two", "One", "Seven", "Ten", "2"],
@@ -79,6 +87,7 @@ export default {
     ["How many cities did Solomon give Hiram?", "Twenty", "Two", "Seven", "Forty", "11"],
     ["What did Hiram think of the cities?", "He did not like them", "He loved them", "He gave them away", "He never saw them", "12"],
     ["What did Solomon build at Ezion-geber?", "A fleet of ships", "A temple", "A wall", "A garden", "26"],
+    ["Which line best sums up 1 Kings 9?", "God appears to Solomon a second time, and ships are built", "Solomon's officials, daily food and great wisdom", "Micaiah tells the truth, and Ahab dies in battle", "Elijah hears God in a gentle whisper", "1-28"],
   ],
   10: [
     "x-1ki10", "z-ar18",
@@ -88,6 +97,7 @@ export default {
     ["Whom did the queen praise?", "The LORD, Solomon's God", "Baal", "The sun", "Hiram", "9"],
     ["What stood beside the steps of the throne?", "Lions", "Soldiers", "Lamps", "Bulls", "19-20"],
     ["What did ships bring Solomon every three years?", "Gold, silver, ivory, apes and peacocks", "Only fish", "Sheep", "Books", "22"],
+    ["Which line best sums up 1 Kings 10?", "The queen of Sheba visits Solomon", "Ahab and Jezebel take Naboth's vineyard", "Ravens and a widow feed Elijah in a drought", "Solomon builds the temple in seven years", "1-29"],
   ],
   11: [
     "y-1ki11",
@@ -97,6 +107,7 @@ export default {
     ["What did the prophet tear into twelve pieces?", "His new cloak", "A scroll", "A loaf of bread", "A map", "30"],
     ["How many pieces was Jeroboam to take?", "Ten", "Two", "Twelve", "One", "31"],
     ["Where did Jeroboam run to?", "Egypt", "Babylon", "Tyre", "Moab", "40"],
+    ["Which line best sums up 1 Kings 11?", "Solomon's many wives turn his heart to other gods", "Hiram of Tyre agrees to send cedar for the temple", "Solomon builds his palace, and bronze work is made", "David's last advice, and Solomon secures the throne", "1-43"],
   ],
   12: [
     "y-1ki12", "y-1ki12b",
@@ -106,6 +117,7 @@ export default {
     ["Which tribe followed the house of David?", "Judah", "Dan", "Asher", "Ephraim", "20"],
     ["Who told Rehoboam's army not to fight?", "Shemaiah, the man of God", "Jeroboam", "Elijah", "The queen", "22-24"],
     ["Why did Jeroboam not want the people to go to Jerusalem?", "Their hearts might turn back to Rehoboam", "It was too far", "It was dangerous", "The gates were shut", "26-27"],
+    ["Which line best sums up 1 Kings 12?", "The kingdom splits, and Jeroboam sets up golden calves", "God appears to Solomon a second time, and ships are built", "Solomon's officials, daily food and great wisdom", "Micaiah tells the truth, and Ahab dies in battle", "1-33"],
   ],
   13: [
     ["From where did the man of God come?", "Judah", "Egypt", "Moab", "Tyre", "1"],
@@ -114,6 +126,7 @@ export default {
     ["What had God told the man not to do?", "Eat bread or drink water there", "Speak to the king", "Pray", "Sleep", "8-9"],
     ["Who lied to the man of God?", "An old prophet", "The king", "A young boy", "A soldier", "11, 18"],
     ["What met the man of God on the road?", "A lion", "A bear", "A wolf", "A robber", "24"],
+    ["Which line best sums up 1 Kings 13?", "A prophet from Judah is fooled and dies on the road", "God appears to Solomon a second time, and ships are built", "David's last advice, and Solomon secures the throne", "The queen of Sheba visits Solomon", "1-34"],
   ],
   14: [
     ["Whose son became sick?", "Jeroboam's", "Rehoboam's", "Solomon's", "Ahijah's", "1"],
@@ -122,6 +135,7 @@ export default {
     ["How did Ahijah know who was coming?", "The LORD told him", "He saw her ring", "He guessed", "A servant told him", "5"],
     ["Which king of Egypt took treasures from Jerusalem?", "Shishak", "Neco", "Ramses", "Cyrus", "25-26"],
     ["With what did Rehoboam replace the gold shields?", "Bronze shields", "Wooden shields", "Silver shields", "Nothing", "27"],
+    ["Which line best sums up 1 Kings 14?", "Ahijah's hard message to Jeroboam's wife", "Ahab defeats Ben-hadad and then lets him go", "Elijah hears God in a gentle whisper", "The queen of Sheba visits Solomon", "1-31"],
   ],
   15: [
     ["Which king did what was right, like David?", "Asa", "Abijam", "Nadab", "Baasha", "11"],
@@ -130,6 +144,7 @@ export default {
     ["What was Asa's heart like all his days?", "Fully the LORD's", "Divided", "Cold", "Proud", "14"],
     ["Which king of Israel fought with Asa?", "Baasha", "Ahab", "Omri", "Jehu", "16"],
     ["Who became king of Judah after Asa?", "Jehoshaphat", "Nadab", "Ahab", "Joash", "24"],
+    ["Which line best sums up 1 Kings 15?", "Asa does right, and several kings rule in turn", "Solomon's officials, daily food and great wisdom", "Fire from heaven answers Elijah on Mount Carmel", "Ahab and Jezebel take Naboth's vineyard", "1-34"],
   ],
   16: [
     "pl37",
@@ -139,6 +154,7 @@ export default {
     ["Whose son was Ahab?", "Omri's", "Asa's", "Zimri's", "Baasha's", "29"],
     ["Whom did Ahab marry?", "Jezebel", "Bathsheba", "Athaliah", "Abigail", "31"],
     ["Which god did Ahab serve?", "Baal", "The LORD only", "Dagon", "The sun", "31-32"],
+    ["Which line best sums up 1 Kings 16?", "Zimri, Omri and Ahab rule the northern kingdom", "Solomon's many wives turn his heart to other gods", "Solomon asks God for wisdom", "The ark is brought in, and Solomon prays to dedicate the temple", "1-34"],
   ],
   17: [
     "x-1ki17", "x-1ki17b",
@@ -148,6 +164,7 @@ export default {
     ["What was the widow doing when Elijah met her?", "Gathering sticks", "Baking bread", "Washing clothes", "Planting seeds", "10"],
     ["What happened to the widow's son?", "He died, and God gave him life again", "He ran away", "He became a prophet", "He found gold", "17-22"],
     ["What did the widow say she now knew?", "Elijah was a man of God", "The rain was coming", "The king was kind", "Her jar was old", "24"],
+    ["Which line best sums up 1 Kings 17?", "Ravens and a widow feed Elijah in a drought", "Solomon builds his palace, and bronze work is made", "Adonijah tries to be king, but Solomon is crowned", "Solomon asks God for wisdom", "1-24"],
   ],
   18: [
     "his20", "y-1ki18",
@@ -158,6 +175,7 @@ export default {
     ["How many stones did Elijah use for the altar?", "Twelve", "Seven", "Five", "Ten", "31"],
     ["What did the people say when the fire fell?", "The LORD, He is God", "Baal has won", "Run away", "Bring more wood", "39"],
     ["What did Elijah's servant see from the sea?", "A little cloud like a man's hand", "A ship", "A rainbow", "A flock of birds", "44"],
+    ["Which line best sums up 1 Kings 18?", "Fire from heaven answers Elijah on Mount Carmel", "Asa does right, and several kings rule in turn", "Adonijah tries to be king, but Solomon is crowned", "David's last advice, and Solomon secures the throne", "1-46"],
   ],
   19: [
     "x-1ki19",
@@ -167,6 +185,7 @@ export default {
     ["How long did Elijah travel on that food?", "Forty days and forty nights", "One day", "Seven days", "A year", "8"],
     ["What was Elisha doing when Elijah found him?", "Plowing", "Praying", "Sleeping", "Fishing", "19"],
     ["What did Elijah throw over Elisha?", "His cloak", "A blanket", "Water", "A net", "19"],
+    ["Which line best sums up 1 Kings 19?", "Elijah hears God in a gentle whisper", "Solomon asks God for wisdom", "Solomon builds the temple in seven years", "Ahijah's hard message to Jeroboam's wife", "1-21"],
   ],
   20: [
     ["Which king attacked Samaria?", "Ben-hadad", "Shishak", "Hiram", "Pharaoh", "1"],
@@ -175,6 +194,7 @@ export default {
     ["What did the Syrians say about Israel's God?", "He is a god of the hills", "He is asleep", "He is a god of the sea", "He is the only God", "23"],
     ["What did Israel's small army look like?", "Two little flocks of goats", "A great forest", "A swarm of bees", "Sand by the sea", "27"],
     ["How did Ahab go home at the end?", "Sad and angry", "Singing", "Laughing", "Proud", "43"],
+    ["Which line best sums up 1 Kings 20?", "Ahab defeats Ben-hadad and then lets him go", "The queen of Sheba visits Solomon", "Ravens and a widow feed Elijah in a drought", "David's last advice, and Solomon secures the throne", "1-43"],
   ],
   21: [
     "x-1ki21",
@@ -184,6 +204,7 @@ export default {
     ["Whose name did Jezebel use on the letters?", "Ahab's", "Naboth's", "Elijah's", "Her own", "8"],
     ["Whom did the LORD send to speak to Ahab?", "Elijah", "Elisha", "Nathan", "Obadiah", "17-18"],
     ["What did Ahab do when he heard God's message?", "Put on sackcloth and fasted", "Built an altar to Baal", "Went hunting", "Shouted at God", "27"],
+    ["Which line best sums up 1 Kings 21?", "Ahab and Jezebel take Naboth's vineyard", "Solomon builds the temple in seven years", "The queen of Sheba visits Solomon", "Solomon's officials, daily food and great wisdom", "1-29"],
   ],
   22: [
     ["Which king of Judah went with Ahab?", "Jehoshaphat", "Asa", "Rehoboam", "Hezekiah", "2"],
@@ -193,5 +214,6 @@ export default {
     ["What did Ahab do when he went into battle?", "Dressed so no one would know him", "Wore his crown", "Stayed at the back", "Rode a camel", "30"],
     ["How was Ahab struck?", "By an arrow shot at random", "By a falling stone", "By a lion", "By a sword at the gate", "34"],
     ["Who became king after Jehoshaphat?", "His son Jehoram", "Ahaziah's brother", "Micaiah", "Naboth", "50"],
+    ["Which line best sums up 1 Kings 22?", "Micaiah tells the truth, and Ahab dies in battle", "Hiram of Tyre agrees to send cedar for the temple", "Solomon builds his palace, and bronze work is made", "Solomon's many wives turn his heart to other gods", "1-53"],
   ],
 };

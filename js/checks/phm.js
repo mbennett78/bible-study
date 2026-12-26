@@ -9,5 +9,6 @@ export default {
     ["How did Paul want Philemon to receive Onesimus?", "As a beloved brother", "As an enemy", "As a stranger", "As a guest for one day", "16"],
     ["What did Paul offer to do if Onesimus owed anything?", "Pay it himself", "Forget it", "Send Mark", "Ask Caesar", "18-19"],
     ["What did Paul ask Philemon to prepare?", "A guest room", "A ship", "A feast", "A horse", "22"],
+    ["Which line best sums up Philemon?", "Paul asks that Onesimus be welcomed as a brother", "Trials bring patience: do what the word says", "Hard times will come, but Scripture is God-breathed", "A warning about false teachers, and mercy shown to Paul", "1-25"],
   ],
 };

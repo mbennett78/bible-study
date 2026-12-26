@@ -7,6 +7,7 @@ export default {
     ["How many faces did each creature have?", "Four", "One", "Two", "Six", "6"],
     ["What were the rims of the wheels full of?", "Eyes", "Stones", "Feathers", "Fire", "18"],
     ["What was the brightness around the throne like?", "A rainbow", "A candle", "The moon", "A sunset", "28"],
+    ["Which line best sums up Ezekiel 1?", "Ezekiel sees four living creatures and wheels", "God retells Israel's long history of rebellion", "God promises a new heart to the scattered people", "The prince's offerings on Sabbaths and feasts", "1-28"],
   ],
   2: [
     ["What does God call Ezekiel?", "Son of man", "Son of David", "King", "Shepherd", "1"],
@@ -15,6 +16,7 @@ export default {
     ["Whom was Ezekiel told not to fear?", "The people and their words", "God", "The Spirit", "His family", "6"],
     ["What did the hand hold out to Ezekiel?", "A scroll", "A sword", "Bread", "A crown", "9"],
     ["What was written on the scroll?", "Words of sorrow", "A song of joy", "A map", "A list of kings", "10"],
+    ["Which line best sums up Ezekiel 2?", "Ezekiel is sent to a stubborn people", "Tyre will become a bare rock for nets", "The inside of the temple is measured", "Each person answers for his own sin", "1-10"],
   ],
   3: [
     ["What was Ezekiel told to eat?", "A scroll", "A loaf", "A fig", "A fish", "1"],
@@ -23,6 +25,7 @@ export default {
     ["How many days did Ezekiel sit with the exiles?", "Seven", "Three", "Forty", "One", "15"],
     ["What did God make Ezekiel?", "A watchman", "A king", "A soldier", "A builder", "17"],
     ["What is a watchman to do?", "Warn the people", "Sleep", "Count gold", "Hide", "17-18"],
+    ["Which line best sums up Ezekiel 3?", "Ezekiel eats a scroll and becomes a watchman", "Messages to Ammon, Moab, Edom and Philistia", "Tyre is like a beautiful ship that sinks", "Rules for the priests and the closed east gate", "1-27"],
   ],
   4: [
     ["What was Ezekiel told to draw on a brick?", "Jerusalem", "Babylon", "A lion", "The sea", "1"],
@@ -31,6 +34,7 @@ export default {
     ["How many days did Ezekiel lie for Judah?", "Forty", "Seven", "Ten", "One hundred", "6"],
     ["What was Ezekiel to make from the grains?", "Bread", "Beer", "Rope", "A basket", "9"],
     ["What would people in Jerusalem run short of?", "Bread and water", "Gold", "Books", "Stones", "16-17"],
+    ["Which line best sums up Ezekiel 4?", "Ezekiel acts out the siege with a brick", "Gog is defeated, and the weapons are burned", "The proud ruler of Tyre is brought down", "Pharaoh is like a monster in the Nile", "1-17"],
   ],
   5: [
     ["What did Ezekiel use to cut his hair?", "A sharp sword", "A gold knife", "Scissors", "A stone", "1"],
@@ -39,6 +43,7 @@ export default {
     ["Where had God set Jerusalem?", "In the center of the nations", "By the sea", "In Egypt", "On an island", "5"],
     ["What had Jerusalem done with God's laws?", "Rebelled against them", "Kept them all", "Written them on gold", "Taught them to Egypt", "6"],
     ["Where did Ezekiel put a few of the hairs?", "In the edges of his robe", "In a jar", "In the river", "Under a stone", "3"],
+    ["Which line best sums up Ezekiel 5?", "Ezekiel cuts his hair with a sword", "Prophets who whitewash a weak wall", "A riddle of two eagles and a vine", "The priests' rooms are described", "1-17"],
   ],
   6: [
     ["Toward what was Ezekiel told to set his face?", "The mountains of Israel", "The sea", "Babylon", "The moon", "2"],
@@ -47,6 +52,7 @@ export default {
     ["Whom would God leave?", "A remnant", "An army", "A king", "No one", "8"],
     ["What would those who escaped remember?", "God", "Their gold", "Their fields", "Their songs", "9"],
     ["What does God say the people will know?", "That I am the LORD", "That they are strong", "That Egypt is near", "That rain is coming", "10"],
+    ["Which line best sums up Ezekiel 6?", "A message against the hills where idols are worshiped", "The watchman's duty, and news that the city has fallen", "God's glory leaves the temple with the cherubim", "A cooking pot, and the death of Ezekiel's wife", "1-14"],
   ],
   7: [
     ["What has come upon the land?", "The end", "A wedding", "A new king", "Rain", "2"],
@@ -55,6 +61,7 @@ export default {
     ["What will not be able to save the people?", "Silver and gold", "God", "Prayer in Eden", "The Spirit", "19"],
     ["What will the people seek but not find?", "Peace", "Water", "Horses", "Gold", "25"],
     ["By what will God judge the people?", "Their own ways", "Their clothes", "Their songs", "Their age", "27"],
+    ["Which line best sums up Ezekiel 7?", "The end has come, and silver cannot save", "Ezekiel packs his bags as a sign of exile", "A sad song about lions and a vine", "The proud ruler of Tyre is brought down", "1-27"],
   ],
   8: [
     ["Where was Ezekiel sitting when the hand of God came on him?", "In his house", "On a hill", "In a boat", "In the temple", "1"],
@@ -63,6 +70,7 @@ export default {
     ["What did Ezekiel dig through?", "A wall", "Sand", "A garden", "Ice", "8"],
     ["What was drawn on the walls?", "Creeping things, beasts and idols", "Maps", "Stars only", "Names of kings", "10"],
     ["What were the men facing east worshiping?", "The sun", "The LORD", "A lion", "The king", "16"],
+    ["Which line best sums up Ezekiel 8?", "Ezekiel is shown idols inside the temple", "God Himself will shepherd His scattered sheep", "God will give a new heart of flesh for stone", "Tyre is like a beautiful ship that sinks", "1-18"],
   ],
   9: [
     ["What did the man in linen carry?", "A writing case", "A sword of gold", "A lamp", "A net", "2"],
@@ -71,6 +79,7 @@ export default {
     ["Who were to be marked?", "Those who grieved over the evil", "The rich", "The kings", "Those who laughed", "4"],
     ["Who was not to be touched?", "Anyone with the mark", "Anyone old", "Anyone rich", "Anyone from Egypt", "6"],
     ["What did the man in linen say at the end?", "I have done as You commanded", "I am tired", "I could not find them", "I am lost", "11"],
+    ["Which line best sums up Ezekiel 9?", "A man in linen marks those who grieve over evil", "Ezekiel eats a scroll and becomes a watchman", "A message against the hills where idols are worshiped", "The prince's offerings on Sabbaths and feasts", "1-11"],
   ],
   10: [
     ["What did the man in linen take in his hands?", "Coals of fire", "Water", "Gold", "Scrolls", "2"],
@@ -79,6 +88,7 @@ export default {
     ["What was beside each cherub?", "A wheel", "A tree", "A chair", "A lion", "9"],
     ["What did the glory of the LORD do?", "Left the temple's threshold", "Stayed asleep", "Hid in a cave", "Went into the sea", "18"],
     ["Where had Ezekiel seen these creatures before?", "By the river Chebar", "In Egypt", "On Mount Sinai", "In Bethlehem", "15, 20"],
+    ["Which line best sums up Ezekiel 10?", "God's glory leaves the temple with the cherubim", "Land is set apart, and scales must be honest", "The end has come, and silver cannot save", "A message against the hills where idols are worshiped", "1-22"],
   ],
   11: [
     ["How many men were at the gate?", "Twenty-five", "Two", "Seventy", "Six", "1"],
@@ -87,6 +97,7 @@ export default {
     ["What has God been to His people far away?", "A sanctuary for a little while", "A stranger", "A storm", "A closed gate", "16"],
     ["What kind of heart will God give?", "A heart of flesh", "A heart of gold", "A heart of iron", "A heart of stone", "19"],
     ["Where did the glory of the LORD stand?", "On the mountain east of the city", "In the river", "On a ship", "In the king's house", "23"],
+    ["Which line best sums up Ezekiel 11?", "God promises a new heart to the scattered people", "Ezekiel is shown idols inside the temple", "Gog is defeated, and the weapons are burned", "The city's wrongs are listed, and no one stands in the gap", "1-25"],
   ],
   12: [
     ["What did God tell Ezekiel to pack?", "Things for going into exile", "Gifts for the king", "Food for a feast", "Weapons", "3"],
@@ -95,6 +106,7 @@ export default {
     ["What was Ezekiel to be to Israel?", "A sign", "A king", "A judge only", "A merchant", "6"],
     ["How was Ezekiel to eat his bread?", "Trembling", "Laughing", "Quickly in the street", "Singing", "18"],
     ["What does God say about His words?", "They will not be delayed any longer", "They will wait forever", "They are secret", "They may fail", "28"],
+    ["Which line best sums up Ezekiel 12?", "Ezekiel packs his bags as a sign of exile", "God's glory returns to the temple", "Rules for the priests and the closed east gate", "Messages to Ammon, Moab, Edom and Philistia", "1-28"],
   ],
   13: [
     ["Whom is this message against?", "False prophets", "Farmers", "Kings of Tyre", "Children", "2"],
@@ -103,6 +115,7 @@ export default {
     ["With what do the prophets cover the wall?", "Whitewash", "Gold", "Cloth", "Vines", "10"],
     ["What did the prophets say when there was none?", "Peace", "War", "Rain", "Bread", "10"],
     ["What had the false words done to the righteous?", "Made them sad", "Made them rich", "Made them laugh", "Made them kings", "22"],
+    ["Which line best sums up Ezekiel 13?", "Prophets who whitewash a weak wall", "Ezekiel cuts his hair with a sword", "A riddle of two eagles and a vine", "The priests' rooms are described", "1-23"],
   ],
   14: [
     ["Who came and sat before Ezekiel?", "Elders of Israel", "Kings of Egypt", "Children", "Soldiers", "1"],
@@ -111,6 +124,7 @@ export default {
     ["Which three men does God name?", "Noah, Daniel and Job", "Moses, Aaron and Hur", "Saul, David and Solomon", "Peter, James and John", "14"],
     ["What would save those three men?", "Their righteousness", "Their gold", "Their sons", "Their strength", "14"],
     ["Who would be left in Jerusalem?", "Some survivors", "No one at all", "Only kings", "Only lions", "22"],
+    ["Which line best sums up Ezekiel 14?", "Elders with idols in their hearts", "The day of the LORD comes for Egypt", "A sad song about lions and a vine", "Tyre will become a bare rock for nets", "1-23"],
   ],
   15: [
     ["What wood does God speak of?", "The wood of the vine", "Cedar", "Oak", "Olive", "2"],
@@ -119,6 +133,7 @@ export default {
     ["Where is vine wood thrown?", "Into the fire", "Into the sea", "Onto a roof", "Into a well", "4"],
     ["Whom is the vine like?", "The people of Jerusalem", "The kings of Tyre", "The angels", "The Egyptians", "6"],
     ["Why will the land be made empty?", "The people were unfaithful", "It rained", "They moved away", "The vines died", "8"],
+    ["Which line best sums up Ezekiel 15?", "Jerusalem is like useless vine wood", "The sword of Babylon is on the way", "Ezekiel is sent to a stubborn people", "A mighty cedar is cut down", "1-8"],
   ],
   16: [
     ["What city is this story about?", "Jerusalem", "Rome", "Tyre", "Babylon", "2"],
@@ -127,6 +142,7 @@ export default {
     ["What did God put on the girl's head in the story?", "A beautiful crown", "A basket", "A helmet", "Leaves", "12"],
     ["In what did the girl in the story trust instead of God?", "Her beauty", "Her brothers", "Her wisdom", "Her horses", "15"],
     ["What kind of covenant will God make with Jerusalem?", "An everlasting covenant", "A short one", "A secret one", "None", "60"],
+    ["Which line best sums up Ezekiel 16?", "Jerusalem is like an abandoned baby who grew up unfaithful", "The watchman's duty, and news that the city has fallen", "God's glory leaves the temple with the cherubim", "God retells Israel's long history of rebellion", "1-63"],
   ],
   17: [
     ["What bird came to Lebanon?", "A great eagle", "A dove", "A raven", "An owl", "3"],
@@ -135,6 +151,7 @@ export default {
     ["Whom did the first eagle stand for?", "The king of Babylon", "The king of Tyre", "David", "Moses", "12"],
     ["To which land did the rebel king send for horses?", "Egypt", "Greece", "Moab", "Edom", "15"],
     ["What will God plant on a high mountain?", "A tender twig", "A sword", "A stone", "A flag", "22"],
+    ["Which line best sums up Ezekiel 17?", "A riddle of two eagles and a vine", "Elders with idols in their hearts", "God's glory returns to the temple", "Ezekiel acts out the siege with a brick", "1-24"],
   ],
   18: [
     ["What saying did the people repeat?", "The fathers eat sour grapes", "The early bird sings", "A soft answer helps", "Pride comes first", "2"],
@@ -143,6 +160,7 @@ export default {
     ["What happens when the wicked turn from sin?", "They will live", "Nothing", "They are forgotten", "They become kings", "21"],
     ["Does God take pleasure in the death of the wicked?", "No, He wants them to turn and live", "Yes", "Only sometimes", "He does not say", "23"],
     ["What does God tell the people to get?", "A new heart and a new spirit", "A new king", "New horses", "New houses", "31"],
+    ["Which line best sums up Ezekiel 18?", "Each person answers for his own sin", "Ezekiel cuts his hair with a sword", "Prophets who whitewash a weak wall", "A river flows from the temple and brings life", "1-32"],
   ],
   19: [
     ["What kind of song is this?", "A lament, or sad song", "A wedding song", "A song of war", "A harvest song", "1"],
@@ -151,6 +169,7 @@ export default {
     ["Where was the second lion taken?", "To the king of Babylon", "To the sea", "To Moab", "To Rome", "9"],
     ["What else is the mother compared to?", "A vine by the water", "A river", "A tower", "A star", "10"],
     ["Where was the vine planted at the end?", "In the wilderness", "In a palace", "By a lake", "In a garden", "13"],
+    ["Which line best sums up Ezekiel 19?", "A sad song about lions and a vine", "The inside of the temple is measured", "Ezekiel is sent to a stubborn people", "Prophets who whitewash a weak wall", "1-14"],
   ],
   20: [
     ["Why had the elders come?", "To ask the LORD", "To buy grain", "To fight", "To sing", "1"],
@@ -159,6 +178,7 @@ export default {
     ["What did the people do in the wilderness?", "Rebelled", "Built a city", "Obeyed always", "Planted vines", "13"],
     ["Why did God hold back His anger?", "For the sake of His name", "He was tired", "They paid Him", "Egypt asked", "14, 22"],
     ["What did the people say of Ezekiel?", "He speaks in parables", "He is a king", "He sings well", "He is too young", "49"],
+    ["Which line best sums up Ezekiel 20?", "God retells Israel's long history of rebellion", "Ezekiel eats a scroll and becomes a watchman", "Messages to Ammon, Moab, Edom and Philistia", "Rules for the priests and the closed east gate", "1-49"],
   ],
   21: [
     ["Toward which city did Ezekiel set his face?", "Jerusalem", "Rome", "Damascus", "Nineveh", "2"],
@@ -167,6 +187,7 @@ export default {
     ["How was the sword prepared?", "Sharpened and polished", "Painted", "Bent", "Buried", "9"],
     ["Who stood where the road divides?", "The king of Babylon", "The king of Egypt", "Ezekiel", "A shepherd", "21"],
     ["What was to be taken off the wicked prince?", "His crown", "His ring", "His shoes", "His belt", "25-26"],
+    ["Which line best sums up Ezekiel 21?", "The sword of Babylon is on the way", "A sad song for Pharaoh", "Jerusalem is like useless vine wood", "The priests' rooms are described", "1-32"],
   ],
   22: [
     ["Whom does God say the people have forgotten?", "God", "The king of Egypt", "Their soldiers", "The merchants", "12"],
@@ -175,6 +196,7 @@ export default {
     ["What had Israel become to God?", "Dross, or waste metal", "Pure gold", "A jewel", "A shield", "18"],
     ["What are the princes like?", "Wolves tearing prey", "Lambs", "Doves", "Shepherds", "27"],
     ["Whom did God look for and not find?", "A man to stand in the gap", "A king of Egypt", "A rich man", "A singer", "30"],
+    ["Which line best sums up Ezekiel 22?", "The city's wrongs are listed, and no one stands in the gap", "A man with a measuring rod shows the temple gates", "Ezekiel sees four living creatures and wheels", "Gog is defeated, and the weapons are burned", "1-31"],
   ],
   23: [
     ["Whom do the two sisters stand for?", "Samaria and Jerusalem", "Egypt and Babylon", "Tyre and Sidon", "Moab and Edom", "4"],
@@ -183,6 +205,7 @@ export default {
     ["Into whose hands was the older sister given?", "The Assyrians'", "The Romans'", "The Philistines'", "The Moabites'", "9"],
     ["Whom had the sisters forgotten?", "God", "Their father", "Egypt", "Each other", "35"],
     ["What holy day did the people dishonor?", "The Sabbath", "The new year", "A wedding day", "Harvest day", "38"],
+    ["Which line best sums up Ezekiel 23?", "Two unfaithful sisters stand for two cities", "God Himself will shepherd His scattered sheep", "Ezekiel sees four living creatures and wheels", "A man in linen marks those who grieve over evil", "1-49"],
   ],
   24: [
     ["What was Ezekiel told to write down?", "The date", "His name", "A song", "A price", "2"],
@@ -191,6 +214,7 @@ export default {
     ["Who died in this chapter?", "Ezekiel's wife", "Ezekiel", "The king", "A priest", "18"],
     ["What was Ezekiel told not to do?", "Weep openly", "Speak ever again", "Eat for a year", "Leave home", "16"],
     ["What would happen when a survivor came with news?", "Ezekiel could speak again", "Ezekiel would leave", "The pot would break", "Rain would fall", "26-27"],
+    ["Which line best sums up Ezekiel 24?", "A cooking pot, and the death of Ezekiel's wife", "A river flows from the temple and brings life", "God Himself will shepherd His scattered sheep", "A man in linen marks those who grieve over evil", "1-27"],
   ],
   25: [
     ["Which people are named first?", "Ammon", "Rome", "Tyre", "Egypt", "2"],
@@ -199,6 +223,7 @@ export default {
     ["What did Edom do to Judah?", "Took revenge", "Sent food", "Made peace", "Gave horses", "12"],
     ["Who also acted in revenge?", "The Philistines", "The Persians", "The Levites", "The Greeks", "15"],
     ["What will the nations know?", "That I am the LORD", "That Judah is weak", "That gold is best", "That war is over", "17"],
+    ["Which line best sums up Ezekiel 25?", "Messages to Ammon, Moab, Edom and Philistia", "Ezekiel is shown idols inside the temple", "The end has come, and silver cannot save", "The prince's offerings on Sabbaths and feasts", "1-17"],
   ],
   26: [
     ["Which city is this chapter about?", "Tyre", "Babylon", "Jerusalem", "Gaza", "2"],
@@ -207,6 +232,7 @@ export default {
     ["Which king would come against Tyre?", "Nebuchadnezzar", "Pharaoh", "Cyrus", "Hiram", "7"],
     ["What sound would stop in Tyre?", "Songs and harps", "Rain", "Wind", "Bells of sheep", "13"],
     ["What would the princes of the sea take off?", "Their robes", "Their crowns only", "Their rings", "Their shoes", "16"],
+    ["Which line best sums up Ezekiel 26?", "Tyre will become a bare rock for nets", "Ezekiel acts out the siege with a brick", "Each person answers for his own sin", "God will give a new heart of flesh for stone", "1-21"],
   ],
   27: [
     ["What is Tyre compared to?", "A beautiful ship", "A lion", "A tall tree", "A vine", "4-9"],
@@ -215,6 +241,7 @@ export default {
     ["What did Tyre do with many nations?", "Traded", "Fought", "Prayed", "Sang", "12"],
     ["What broke the ship?", "The east wind", "A rock", "A whale", "Fire", "26"],
     ["What did Judah and Israel trade with Tyre?", "Wheat, honey, oil and balm", "Ivory", "Tin", "Horses", "17"],
+    ["Which line best sums up Ezekiel 27?", "Tyre is like a beautiful ship that sinks", "Ezekiel packs his bags as a sign of exile", "A message against Mount Seir", "The sword of Babylon is on the way", "1-36"],
   ],
   28: [
     ["Who is warned at the start?", "The ruler of Tyre", "The king of Judah", "A shepherd", "A sailor", "2"],
@@ -223,6 +250,7 @@ export default {
     ["Which garden is named in this chapter?", "Eden", "Gethsemane", "The king's garden", "The garden of nuts", "13"],
     ["With what was the king of Tyre covered?", "Precious stones", "River rocks", "Bricks", "Hail", "13"],
     ["How will Israel live when God gathers them?", "Safely", "In fear", "In boats", "Without homes", "26"],
+    ["Which line best sums up Ezekiel 28?", "The proud ruler of Tyre is brought down", "Jerusalem is like useless vine wood", "Dry bones come to life", "Ezekiel is shown idols inside the temple", "1-26"],
   ],
   29: [
     ["Which king is this message against?", "Pharaoh king of Egypt", "Hiram king of Tyre", "David", "Cyrus", "2"],
@@ -231,6 +259,7 @@ export default {
     ["What had Egypt been to Israel?", "A staff made of reed", "A strong wall", "A good father", "A bright light", "6"],
     ["How many years would Egypt be empty?", "Forty", "Seven", "Seventy", "Three", "11"],
     ["What would be Nebuchadnezzar's pay?", "The land of Egypt", "Gold from Tyre", "Jerusalem", "Horses", "19"],
+    ["Which line best sums up Ezekiel 29?", "Pharaoh is like a monster in the Nile", "The inside of the temple is measured", "Ezekiel is sent to a stubborn people", "The land is divided, and the city gets a name", "1-21"],
   ],
   30: [
     ["What day is near?", "The day of the LORD", "A feast day", "The king's birthday", "Harvest", "3"],
@@ -239,6 +268,7 @@ export default {
     ["What did God break?", "Pharaoh's arm", "A yoke of gold", "A mountain", "A ship", "21"],
     ["Whose arms would God make strong?", "The king of Babylon's", "Pharaoh's", "The king of Tyre's", "Moab's", "24"],
     ["Where would God scatter the Egyptians?", "Among the nations", "In the sea", "In Eden", "In Jerusalem", "26"],
+    ["Which line best sums up Ezekiel 30?", "The day of the LORD comes for Egypt", "Gog plans to attack Israel", "Tyre will become a bare rock for nets", "A sad song about lions and a vine", "1-26"],
   ],
   31: [
     ["What tree is Assyria compared to?", "A cedar in Lebanon", "A fig tree", "A palm", "A thorn bush", "3"],
@@ -247,6 +277,7 @@ export default {
     ["What trees could not match the great cedar?", "Those in the garden of God", "Those in Egypt", "Those by the sea", "None at all", "8"],
     ["Why was the tree brought down?", "It was proud of its height", "It was too small", "It had no fruit", "It was old", "10-11"],
     ["Whom does the tree stand for at the end?", "Pharaoh and his people", "David", "The Levites", "Tyre's ships", "18"],
+    ["Which line best sums up Ezekiel 31?", "A mighty cedar is cut down", "Gog plans to attack Israel", "A message against Mount Seir", "Dry bones come to life", "1-18"],
   ],
   32: [
     ["For whom was Ezekiel to sing a sad song?", "Pharaoh", "David", "Moses", "The king of Tyre", "2"],
@@ -255,6 +286,7 @@ export default {
     ["What would God cover?", "The heavens and the sun", "The bread", "The gates", "The scroll", "7"],
     ["Whose sword would come upon Egypt?", "The king of Babylon's", "The king of Moab's", "David's", "Edom's", "11"],
     ["Which nation is named first among the fallen?", "Assyria", "Judah", "Rome", "Greece", "22"],
+    ["Which line best sums up Ezekiel 32?", "A sad song for Pharaoh", "Gog plans to attack Israel", "A message against Mount Seir", "A riddle of two eagles and a vine", "1-32"],
   ],
   33: [
     ["What does the watchman blow?", "A trumpet", "A flute", "A whistle", "A candle", "3"],
@@ -263,6 +295,7 @@ export default {
     ["What does God say to the wicked?", "Turn back from your evil ways", "Go away", "Be silent", "Try harder in war", "11"],
     ["What news did the runaway bring?", "The city has fallen", "The king is born", "Rain has come", "The war is won", "21"],
     ["What were Ezekiel's words like to the people?", "A beautiful song they did not obey", "A loud storm", "A sad letter", "A riddle in Greek", "32"],
+    ["Which line best sums up Ezekiel 33?", "The watchman's duty, and news that the city has fallen", "God's glory leaves the temple with the cherubim", "Pharaoh is like a monster in the Nile", "Ezekiel packs his bags as a sign of exile", "1-33"],
   ],
   34: [
     ["Whom did the bad shepherds feed?", "Themselves", "The sheep", "The poor", "The lambs", "2"],
@@ -271,6 +304,7 @@ export default {
     ["What will God do for the hurt sheep?", "Bind them up", "Leave them", "Sell them", "Count them", "16"],
     ["Whom will God set over the sheep as one shepherd?", "His servant David", "Pharaoh", "Ezekiel", "Saul", "23"],
     ["What does God call His people at the end?", "The sheep of My pasture", "My soldiers", "My strangers", "My trees", "31"],
+    ["Which line best sums up Ezekiel 34?", "God Himself will shepherd His scattered sheep", "A cooking pot, and the death of Ezekiel's wife", "God's glory leaves the temple with the cherubim", "The land is divided, and the city gets a name", "1-31"],
   ],
   35: [
     ["Which mountain is this message against?", "Mount Seir", "Mount Zion", "Mount Carmel", "Mount Hermon", "2"],
@@ -279,6 +313,7 @@ export default {
     ["What did Edom say about the two nations?", "They will be mine", "They are holy", "They are my friends", "They are gone to sea", "10"],
     ["Who heard what Edom said?", "The LORD", "Only Israel", "No one", "The king of Tyre", "12-13"],
     ["What would the mountain become?", "Empty and ruined", "A garden", "A great city", "A lake", "3-4"],
+    ["Which line best sums up Ezekiel 35?", "A message against Mount Seir", "The day of the LORD comes for Egypt", "A sad song for Pharaoh", "Jerusalem is like useless vine wood", "1-15"],
   ],
   36: [
     "x-ezk36",
@@ -288,6 +323,7 @@ export default {
     ["With what will God sprinkle the people?", "Clean water", "Oil", "Sand", "Salt", "25"],
     ["What will God take away?", "The heart of stone", "The heart of flesh", "Their homes", "Their bread", "26"],
     ["What will people say the land has become like?", "The garden of Eden", "A desert", "Egypt", "A sea", "35"],
+    ["Which line best sums up Ezekiel 36?", "God will give a new heart of flesh for stone", "Ezekiel sees four living creatures and wheels", "Land is set apart, and scales must be honest", "The proud ruler of Tyre is brought down", "1-38"],
   ],
   37: [
     "x-ezk37",
@@ -297,6 +333,7 @@ export default {
     ["What made the bodies live?", "Breath", "Food", "Water", "Fire", "10"],
     ["Who are the bones?", "The whole house of Israel", "The Egyptians", "The kings of Tyre", "The Philistines", "11"],
     ["What did Ezekiel join in his hand?", "Two sticks", "Two stones", "Two ropes", "Two scrolls", "16-17"],
+    ["Which line best sums up Ezekiel 37?", "Dry bones come to life", "A sad song for Pharaoh", "God's glory returns to the temple", "The sword of Babylon is on the way", "1-28"],
   ],
   38: [
     ["Against whom does Ezekiel speak?", "Gog", "Pharaoh", "David", "Hiram", "2"],
@@ -305,6 +342,7 @@ export default {
     ["How will Israel be living?", "Safely, without walls", "In caves", "In fear", "On ships", "11"],
     ["What will shake the land?", "A great earthquake", "A drum", "A wagon", "A song", "19"],
     ["What will God show the nations?", "His greatness and holiness", "His anger at Eden", "A new idol", "A gold city", "23"],
+    ["Which line best sums up Ezekiel 38?", "Gog plans to attack Israel", "Each person answers for his own sin", "A sad song for Pharaoh", "A riddle of two eagles and a vine", "1-23"],
   ],
   39: [
     ["Whom does God say He is against?", "Gog", "Israel", "Ezekiel", "David", "1"],
@@ -313,6 +351,7 @@ export default {
     ["How many years will the fires last?", "Seven", "Forty", "One", "Three", "9"],
     ["How long will it take to bury the dead?", "Seven months", "Seven days", "Forty years", "One night", "12"],
     ["What will God pour out on Israel?", "His Spirit", "Sand", "Gold", "Honey", "29"],
+    ["Which line best sums up Ezekiel 39?", "Gog is defeated, and the weapons are burned", "A cooking pot, and the death of Ezekiel's wife", "Tyre is like a beautiful ship that sinks", "Messages to Ammon, Moab, Edom and Philistia", "1-29"],
   ],
   40: [
     ["Where did God bring Ezekiel in visions?", "To a very high mountain in Israel", "To Egypt", "To the sea", "To Babylon's palace", "2"],
@@ -321,6 +360,7 @@ export default {
     ["What was Ezekiel told to do?", "Look, listen and tell Israel", "Build quickly", "Sleep", "Run home", "4"],
     ["What did the man measure first?", "A wall", "A river", "A tree", "A road", "5"],
     ["What was carved on the gate posts?", "Palm trees", "Lions", "Stars", "Ships", "16"],
+    ["Which line best sums up Ezekiel 40?", "A man with a measuring rod shows the temple gates", "Ezekiel eats a scroll and becomes a watchman", "God promises a new heart to the scattered people", "The city's wrongs are listed, and no one stands in the gap", "1-49"],
   ],
   41: [
     ["What did the man measure in this chapter?", "The temple", "A ship", "The sea", "A field", "1"],
@@ -329,6 +369,7 @@ export default {
     ["How many faces did each cherub have?", "Two", "Four", "Six", "One", "18"],
     ["What kinds of faces did the cherubim have?", "A man's and a lion's", "An ox's and an eagle's", "A child's and a lamb's", "A bear's and a wolf's", "19"],
     ["What was made of wood before the LORD?", "The altar, or table", "The floor", "The river", "The lamp", "22"],
+    ["Which line best sums up Ezekiel 41?", "The inside of the temple is measured", "Ezekiel cuts his hair with a sword", "The day of the LORD comes for Egypt", "God will give a new heart of flesh for stone", "1-26"],
   ],
   42: [
     ["Who ate the holy offerings in the rooms?", "The priests", "The kings", "The children", "The soldiers", "13"],
@@ -337,6 +378,7 @@ export default {
     ["Which side was measured first?", "East", "North", "West", "South", "16"],
     ["What was all around the area?", "A wall", "A river", "A forest", "A road", "20"],
     ["What did the wall separate?", "The holy from the common", "The rich from the poor", "The sea from the land", "The old from the young", "20"],
+    ["Which line best sums up Ezekiel 42?", "The priests' rooms are described", "A mighty cedar is cut down", "Dry bones come to life", "The day of the LORD comes for Egypt", "1-20"],
   ],
   43: [
     ["From which way did God's glory come?", "The east", "The west", "The north", "The sea", "2"],
@@ -345,6 +387,7 @@ export default {
     ["What filled the temple?", "The glory of the LORD", "Water", "Gold", "People", "5"],
     ["What did God say He would do in the temple forever?", "Live among Israel", "Sleep", "Fight", "Write", "7"],
     ["How many days was the altar to be made clean?", "Seven", "Two", "Forty", "Ten", "26"],
+    ["Which line best sums up Ezekiel 43?", "God's glory returns to the temple", "Elders with idols in their hearts", "A mighty cedar is cut down", "A message against Mount Seir", "1-27"],
   ],
   44: [
     ["Why was the east gate to stay shut?", "The LORD had entered by it", "It was broken", "It was too small", "The king lost the key", "2"],
@@ -353,6 +396,7 @@ export default {
     ["Which priests stayed faithful?", "The sons of Zadok", "The sons of Eli", "The sons of Saul", "The sons of Dan", "15"],
     ["What were the priests to wear?", "Linen", "Wool", "Leather", "Gold chains", "17"],
     ["What were the priests to teach the people?", "The difference between holy and common", "How to sail", "How to fight", "How to build", "23"],
+    ["Which line best sums up Ezekiel 44?", "Rules for the priests and the closed east gate", "A river flows from the temple and brings life", "The land is divided, and the city gets a name", "A cooking pot, and the death of Ezekiel's wife", "1-31"],
   ],
   45: [
     ["What part of the land was to be set apart?", "A holy portion for the LORD", "A field for horses", "A lake", "A market", "1"],
@@ -361,6 +405,7 @@ export default {
     ["Who was to give offerings at the feasts?", "The prince", "The strangers", "The shepherds", "The children", "17"],
     ["What feast was kept on the fourteenth day of the first month?", "Passover", "Purim", "Booths", "Weeks", "21"],
     ["How many days was unleavened bread eaten?", "Seven", "Three", "Ten", "Forty", "21"],
+    ["Which line best sums up Ezekiel 45?", "Land is set apart, and scales must be honest", "A man in linen marks those who grieve over evil", "Gog is defeated, and the weapons are burned", "Ezekiel eats a scroll and becomes a watchman", "1-25"],
   ],
   46: [
     ["How many days was the east inner gate shut each week?", "Six", "One", "Three", "Seven", "1"],
@@ -369,6 +414,7 @@ export default {
     ["If people came in by the north gate, how did they leave?", "By the south gate", "By the north gate", "By the east gate", "Over the wall", "9"],
     ["What was offered every morning?", "A lamb", "A bull", "A dove", "A fish", "13"],
     ["What did Ezekiel see in the corners of the court?", "Places for cooking", "Beds", "Wells", "Gold", "21-24"],
+    ["Which line best sums up Ezekiel 46?", "The prince's offerings on Sabbaths and feasts", "Pharaoh is like a monster in the Nile", "Ezekiel packs his bags as a sign of exile", "God retells Israel's long history of rebellion", "1-24"],
   ],
   47: [
     ["From where did the water flow?", "Under the temple door", "The sky", "A broken jar", "The sea", "1"],
@@ -377,6 +423,7 @@ export default {
     ["What grew on both banks?", "Many trees", "Thorns", "Reeds only", "Nothing", "7"],
     ["What will there be many of in the water?", "Fish", "Stones", "Boats of war", "Snakes", "9"],
     ["What will the leaves be for?", "Healing", "Clothing", "Fire", "Roofs", "12"],
+    ["Which line best sums up Ezekiel 47?", "A river flows from the temple and brings life", "God Himself will shepherd His scattered sheep", "Tyre is like a beautiful ship that sinks", "A cooking pot, and the death of Ezekiel's wife", "1-23"],
   ],
   48: [
     ["What was divided in this chapter?", "The land among the tribes", "Gold among kings", "Bread among children", "The sea", "1"],
@@ -385,5 +432,6 @@ export default {
     ["How many gates did the city have?", "Twelve", "Four", "Seven", "Ten", "31-34"],
     ["What were the gates named for?", "The tribes of Israel", "The kings", "The stars", "The rivers", "31"],
     ["What will the city be called?", "The LORD Is There", "The City of Gold", "New Babylon", "The City of Ships", "35"],
+    ["Which line best sums up Ezekiel 48?", "The land is divided, and the city gets a name", "God promises a new heart to the scattered people", "A message against the hills where idols are worshiped", "A man in linen marks those who grieve over evil", "1-35"],
   ],
 };
