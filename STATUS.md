@@ -2,7 +2,7 @@
 
 <!-- The first two lines below are updated automatically every time a new version is published. -->
 **Last updated:** Fri Dec 25, 2026, morning Central
-**Current version:** v449 (live at bible.breakoutroom.net; open apps update on their own)
+**Current version:** v450 (live at bible.breakoutroom.net; open apps update on their own)
 
 Release target: **Friday, December 4, 2026**, as a Christmas gift. Everything is finished by Thursday, December 3, so release day is free. All times are Central.
 
@@ -10,6 +10,7 @@ This page is updated with every publish and at each daily check-in (9:00 AM, 1:3
 
 ## Since last update
 
+- Fri Dec 25, CT: v450, approved by Melissa. Reference & Resources opens on a list: Background and history, Maps: When and where, and Setting the stage as wide color buttons, then the rest, Print included. Each part opens in its place, with "‹ All resources" and Close always at the top (studyPart in js/app.js is shared with the four buttons above the passage). Notes read in short paragraphs, with sources and explanations folded. Settings is seven color buttons, all folded, with Appearance first; text size, light or dark, contrast, button size and page width moved into it. The four colors per look (--s1 to --s4) are softer and used on the Bible studies, Settings and Reference & Resources; the main buttons in the Mountains and Christmas looks are softer too.
 - Fri Dec 25, CT: v449, approved by Melissa. The Bible study page puts the study you're on first, with one Continue button and today's reading; the four studies (same colors) come next, and the chapters are folded so only the book being read is open. On phones the version's name is never cut off, the Read page's three choices don't run together at the largest text, and setup's first picture matches the look (tests/e2e/studypage.mjs).
 - Fri Dec 25, CT: v448. Quick check now has at least six questions for every chapter of Exodus, Ruth, Esther, Daniel, Jonah and Romans.
 - Fri Dec 25, CT: v447, a glitch fix from Melissa: everyone stays signed in until they tap Sign out. Tested causes: the sign-in library threw the saved sign-in away when renewing it met a passing problem ("too many requests", a paused project, a Wi-Fi page in the way), and opening with no signal showed a blank page for about 25 seconds. Now only Supabase saying the sign-in is over ends it (patientFetch in js/auth.js), and the app opens within seconds while the renewal finishes behind it. The "Keep me signed in" switches are gone, and old ones left off are cleared. On an iPhone or iPad the sign-in page says to add the Home Screen icon first, because Apple keeps the icon's sign-in apart from Safari's. New test: staysignedin.mjs.

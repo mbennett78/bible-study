@@ -57,7 +57,7 @@ try {
     check(`${label}: one tab for it, with both words capitalized`, await page.isVisible(handle) && !(await page.isVisible(side ? "#refEdge" : "#refTab")) && (await page.textContent(`${handle} .po-words`)) === "Reference & Resources" && (await page.textContent(".ref-head h2")) === "Reference & Resources");
     check(`${label}: it isn't under the Bible text`, side || (await page.evaluate(() => !document.querySelector("#view-read #studyNotes"))));
     if (!side) await tap(handle);
-    check(`${label}: Print and the squares are in the panel`, await page.isVisible("[data-print-notes]") && await page.isVisible(".ref-tiles"));
+    check(`${label}: Print and the buttons are in the panel`, await page.isVisible("[data-print-notes]") && await page.isVisible(".ref-tiles"));
     if (!side) await tap(handle);
     await toVerse(9); await shot("2-open");
     const wide = (await box("#reader")).w, v = await top();
@@ -99,7 +99,7 @@ try {
         await shot("5-both-away");
         await page.click("#refEdge"); await page.waitForTimeout(400);
         const d = await box("#refDrawer");
-        check(`${label}: it slides out over the page with its squares`, await page.isVisible("#refDrawer .ref-tile") && d.r === viewport.width && d.l > 0);
+        check(`${label}: it slides out over the page with its buttons`, await page.isVisible("#refDrawer .ref-tile") && d.r === viewport.width && d.l > 0);
         if (label === "phone") check("phone: and leaves the bottom menu showing", await page.evaluate(() => document.querySelector("#refDrawer").getBoundingClientRect().bottom <= document.querySelector(".tabbar").getBoundingClientRect().top + 1));
         await tap('#refDrawer [data-tab="verses"]'); await page.waitForTimeout(300); await shot("7-resources-out");
         await page.click("#booksTab"); await page.waitForTimeout(300);
@@ -111,7 +111,7 @@ try {
         await tap("#refEdge"); await tap("#refDrawer [data-verse]"); await page.waitForTimeout(500);
         check(`${label}: tapping a verse in it goes to the verse`, !(await page.isVisible("#refDrawer")));
         await toVerse(3); await page.waitForTimeout(300); await tap('[data-fl="all"]'); await page.waitForTimeout(300);
-        check(`${label}: “All verse notes” pulls it out`, await page.isVisible('#refDrawer .ref-tile[data-tab="verses"][aria-selected="true"]'));
+        check(`${label}: “All verse notes” pulls it out`, /Verse by verse/.test(await page.textContent("#refDrawer .ref-panel-title")) && await page.isVisible("#refDrawer .ref-panel-title"));
         await page.click("#refEdge"); await page.waitForTimeout(300);
       } else await shot("5-both-away");
       await toVerse(8); const at = await top();
@@ -132,7 +132,7 @@ try {
     if (side) await tap(handle);
     await tap('[data-sheet="history"]'); await page.waitForTimeout(300);
     await tap("[data-deeper]"); await page.waitForTimeout(400);
-    check(`${label}: a link into it opens it`, await page.isVisible(".ref-tiles"));
+    check(`${label}: a link into it opens it`, await page.isVisible("#refPanel .ref-panel-title"));
     check(`${label}: no page errors`, !errors.length, errors.join(" | "));
     await ctx.close();
   }

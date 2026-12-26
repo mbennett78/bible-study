@@ -22,7 +22,7 @@ try {
 
   // The organized concordance, in the Reference & Resources tab.
   const drawer = async (out) => { if (await page.isVisible("#refDrawer") !== out) { await page.click("#refEdge"); await page.waitForTimeout(300); } };
-  await drawer(true);
+  await drawer(true); await page.click('.ref-tile[data-tab="strongs"]');
   await page.waitForSelector("#strongsPanel .sc-group");
   const groups = await page.$$eval("#strongsPanel .sc-group", (gs) => gs.map((g) => [g.dataset.group, g.open, g.querySelectorAll(".sc-word").length]));
   check("words are sorted into groups, names of God and key words open", groups.map((g) => g[0]).join() === "god,key,names,common,small" && groups[0][1] && groups[1][1] && !groups[4][1], JSON.stringify(groups));
