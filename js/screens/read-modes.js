@@ -157,6 +157,10 @@ export function initReadModes() {
       if (v) store.set("splitSize", v);
       return store.get("splitSize");
     },
+    spot: (v) => {
+      if (v) store.set("splitSpots", v);
+      return store.get("splitSpots");
+    },
     onClose: () => pickReadMode(beforeSplit),
     choose: splitChoose,
     onPlace: (v) => {

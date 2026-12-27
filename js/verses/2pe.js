@@ -42,7 +42,7 @@ export default {
     { v: [10, 13], head: "A new home",
       text: "Everything will be made new, and it will be a place where all is right.",
       old: [],
-      today: [{ who: "Mark Copeland", say: "Peter does not answer every question about that day. He asks a better one: since it is coming, what kind of people should we be?", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2pe/2pe_10.htm" }],
+      today: [{ who: "David Jeremiah", say: "He believes that God will make this earth clean and new, and not throw it away.", url: "https://www.davidjeremiah.org/age-of-signs/new-heaven-and-new-earth" }, { who: "Mark Copeland", say: "Peter does not answer every question about that day. He asks a better one: since it is coming, what kind of people should we be?", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2pe/2pe_10.htm" }],
     },
     { v: [14, 18], head: "Keep growing",
       text: "Peter says that some of Paul's letters are hard to understand, so it's all right if you think so too. Keep growing in kindness and in knowing Jesus.",
