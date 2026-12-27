@@ -468,7 +468,7 @@ const pharaoh = () =>
 const passover = (chapter) =>
   storybook(chapter, "passover", "It is night in Egypt. God's people have marked their doorframes, and God passes over their homes. Inside, a family eats together, dressed and ready for a long trip.", [
     { from: 1, words: "God’s people mark their doorframes, so God will pass over their homes.", seconds: 9, parts: [backdrop("passover_doorway")] },
-    { from: 8, words: "Each family eats together, dressed and ready for a long trip.", seconds: 12, parts: [paint(room(["#c9a57c", "#a37e58"], "#7d5a40", [320, 70], true)), put("oil_lamp", 180, 74, 36, { ...air, loop: "twinkle" }), someone("elder_red", 60, { ...air, size: 108 }), someone("samuel_boy", 124, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("leah", 332, { size: 104, flip: true })] },
+    { from: 8, words: "Each family eats together, dressed and ready for a long trip.", seconds: 12, parts: [paint(room(["#c9a57c", "#a37e58"], "#7d5a40", [320, 70], true)), put("oil_lamp", 180, 74, 36, { ...air, loop: "twinkle" }), someone("elder_red", 60, { ...air, size: 108 }), someone("girl_standing", 124, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("leah", 332, { size: 104, flip: true })] },
     { from: 29, words: "In every house in Egypt someone has died, and there is loud crying. Pharaoh tells God’s people to go.", seconds: 11, parts: [backdrop("egyptian_family_mourning")] },
   ]);
 
@@ -723,7 +723,7 @@ const bones = (chapter) =>
     { from: 1, words: "In a vision, God shows Ezekiel a valley full of dry bones.", seconds: 9, parts: [backdrop("ezekiel_dry_bones_valley")] },
     { from: 4, words: "Ezekiel speaks God’s words to the bones, and they begin to come together.", seconds: 10, parts: [backdrop("ezekiel_bones_connect")] },
     { from: 9, words: "Breath comes into them, and they live! They stand up, a very great army.", seconds: 11, parts: [backdrop("wilderness_desert_road"), paint(beam(180, 300), { at: shows(5, 40) }), ...["soldier_standing", "young_man_standing", "young_woman_standing_rust", "young_man_standing_blue", "soldier_standing", "young_man_standing_gold"].map((name, i) => someone(name, 40 + i * 56, { size: 96, y: 180 + (i % 2) * 12, at: shows(10 + i * 6, 26 + i * 6) }))] },
-    { from: 11, words: "God says His people feel like dry bones, with no hope. He promises to give them life and bring them home.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("ezekiel_prophet", 60, { size: 116 }), someone("young_woman_joyful_plum", 134, { size: 98 }), someone("young_man_joyful_rust", 200, { size: 98, y: 192 }), someone("elder_red", 268, { size: 102 }), someone("samuel_boy", 326, { size: 76, y: 196 })] },
+    { from: 11, words: "God says His people feel like dry bones, with no hope. He promises to give them life and bring them home.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("ezekiel_prophet", 60, { size: 116 }), someone("young_woman_joyful_plum", 134, { size: 98 }), someone("young_man_joyful_rust", 200, { size: 98, y: 192 }), someone("old_man_joyful", 268, { size: 102 }), someone("girl_joyful", 326, { size: 76, y: 196 })] },
   ]);
 
 export const OLD_TESTAMENT_PAGES = {

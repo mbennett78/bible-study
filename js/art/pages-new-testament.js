@@ -211,10 +211,10 @@ const nets = (chapter) =>
 // "Let the little children come to Me" (Mark 10:13-16).
 const children = (chapter) =>
   storybook(chapter, "children", "Families bring their children to Jesus. The disciples try to send them away. Jesus welcomes the children, and He blesses them.", [
-    { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter", 188, { flip: true, size: 104 }), someone("ruth_sad", 40, { size: 104 }), someone("samuel_boy_sad", 98, { size: 76 }), someone("isaac_sad", 136, { size: 74 })] },
+    { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter", 188, { flip: true, size: 104 }), someone("ruth_sad", 40, { size: 104 }), someone("girl_scared", 98, { size: 76 }), someone("boy_scared", 136, { size: 74 })] },
     { from: { "MAT.19": 14, "MRK.10": 14, "LUK.18": 16 }, words: "Jesus says to let the children come to Him.", seconds: 14, parts: [
       backdrop("flat_roof_home"), someone("jesus_blessing_children", 180, { size: 116 }),
-      someone("samuel_boy", 124, { size: 78, at: from(-110, 30) }), someone("isaac", 236, { size: 78, flip: true, at: from(130, 35) }), someone("youth_rust", 78, { size: 80, at: from(-110, 42) }), someone("ruth", 312, { size: 98, flip: true }), put("lamb", 280, 199, 38, { loop: "breathe", at: from(120, 45) }),
+      someone("girl_joyful", 124, { size: 78, at: from(-110, 30) }), someone("boy_joyful", 236, { size: 78, flip: true, at: from(130, 35) }), someone("youth_rust", 78, { size: 80, at: from(-110, 42) }), someone("ruth", 312, { size: 98, flip: true }), put("lamb", 280, 199, 38, { loop: "breathe", at: from(120, 45) }),
     ] },
   ]);
 
@@ -369,7 +369,7 @@ const chest = `<path d="M150 190 v-34 h56 v34 Z" fill="#a86d3c" stroke="#5b3a1e"
 const mite = (chapter) =>
   storybook(chapter, "mite", "At the temple, rich people drop in lots of money. Then a poor widow gives two small coins. Jesus tells His disciples that she gave more than all the others, for it was all she had.", [
     { from: 1, words: "At the temple, rich people put in lots of money.", seconds: 8, parts: [backdrop("temple_courtyard"), paint(chest), someone("king_red", 96, { size: 112 }), paint([0, 1, 2, 3, 4].map((i) => `<circle cx="${160 + i * 9}" cy="${132 - (i % 2) * 9}" r="6" fill="#f2c94c" stroke="#a97a1f" stroke-width="1.6"/>`).join(""), { at: { "0-20": [-14, -20, 0], "35": [0, -10, 1], "60-100": [0, 18, 0] } }), someone("jesus", 300, { flip: true, size: 108 }) ] },
-    { from: 42, words: "A poor widow gives two small coins. Jesus says she gave more than all the others.", seconds: 13, parts: [backdrop("temple_courtyard"), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest), someone("naomi", 92, { size: 124 }), paint(coin(168, 130) + coin(186, 124), { at: { "0-12": [-26, -4, 0], "24": [-14, -8, 1], "50-100": [0, 22, 0] } }), someone("jesus", 270, { flip: true, size: 112 }), someone("peter", 332, { flip: true, size: 102 })] },
+    { from: 42, words: "A poor widow gives two small coins. Jesus says she gave more than all the others.", seconds: 13, parts: [backdrop("temple_courtyard"), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest), someone("old_woman_standing", 92, { size: 106 }), paint(coin(168, 130) + coin(186, 124), { at: { "0-12": [-26, -4, 0], "24": [-14, -8, 1], "50-100": [0, 22, 0] } }), someone("jesus", 270, { flip: true, size: 112 }), someone("peter", 332, { flip: true, size: 102 })] },
   ]);
 
 // Paul and Silas sing at midnight (Acts 16:25). An earthquake opens the doors (16:26). The jailer is
@@ -420,7 +420,7 @@ const well = (chapter) =>
 const lamb = (x, y, size, wait, options = {}) => put("lamb", x, y, size, { loop: "breathe", wait, ...options });
 const lostSheep = (chapter) =>
   storybook(chapter, "lost", "A shepherd has a hundred sheep, and one wanders off. He goes out to look for it. When he finds it, he is so happy! Jesus says God does not want even one little one to be lost.", [
-    { from: 1, words: "Jesus calls a little child to stand with Him, and says to be humble like this child.", seconds: 9, parts: [backdrop("flat_roof_home"), someone("jesus", 150, { size: 114 }), someone("samuel_boy", 214, { size: 78, at: from(130, 50) }), someone("peter", 48, { size: 102 }), someone("john_apostle", 316, { size: 100, flip: true })] },
+    { from: 1, words: "Jesus calls a little child to stand with Him, and says to be humble like this child.", seconds: 9, parts: [backdrop("flat_roof_home"), someone("jesus", 150, { size: 114 }), someone("boy_standing", 214, { size: 78, at: from(130, 50) }), someone("peter", 48, { size: 102 }), someone("john_apostle", 316, { size: 100, flip: true })] },
     { from: 10, words: "Jesus tells of a shepherd with a hundred sheep.", seconds: 8, parts: [backdrop("green_pasture"), ...[[210, 160, 44], [252, 172, 48], [298, 162, 44], [230, 194, 54], [288, 196, 56], [336, 188, 52]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7)), someone("joshua", 134, { size: 112 })] },
     { from: 12, words: "One sheep wanders away. The shepherd leaves the others and goes to look for it.", seconds: 11, parts: [paint(sky("dusk")), paint(hills(104, DESERT)), put("stones", 246, 178, 80), put("stones", 334, 170, 70), lamb(294, 192, 50, 1), someone("joshua_sad", 176, { size: 108, loop: "walk", at: from(-230, 75) })] },
     { from: 13, words: "He finds it, and he is so happy! God does not want even one little one to be lost.", seconds: 10, parts: [backdrop("lost_sheep")] },
@@ -458,7 +458,7 @@ const gate = (chapter) =>
 // forgives him and heals him, and he walks out in front of everyone (2:11-12).
 const roof = (chapter) =>
   storybook(chapter, "roof", "The house is so full that no one else can get in. Four friends open the roof and lower down a man who cannot walk. Jesus forgives his sins and tells him to get up, and the man walks.", [
-    { from: 1, words: "So many people come to hear Jesus that the house is full.", seconds: 8, parts: [paint(room(undefined, undefined, [60, 72])), someone("young_man_standing", 112, { size: 94, y: 176 }), someone("elder_red", 304, { size: 96, y: 176, flip: true }), someone("jesus", 208, { size: 112 }), someone("young_woman_standing_gold", 44, { size: 98 }), someone("isaac", 150, { size: 76, y: 198 }), someone("man_blue", 344, { size: 100, flip: true }), someone("samuel_boy", 266, { size: 74, y: 198, flip: true })] },
+    { from: 1, words: "So many people come to hear Jesus that the house is full.", seconds: 8, parts: [paint(room(undefined, undefined, [60, 72])), someone("young_man_standing", 112, { size: 94, y: 176 }), someone("elder_red", 304, { size: 96, y: 176, flip: true }), someone("jesus", 208, { size: 112 }), someone("young_woman_standing_gold", 44, { size: 98 }), someone("isaac", 150, { size: 76, y: 198 }), someone("man_blue", 344, { size: 100, flip: true }), someone("girl_standing", 266, { size: 74, y: 198, flip: true })] },
     { from: 3, words: "Four friends open the roof and lower down a man who cannot walk.", seconds: 12, parts: [
       paint(room()), paint(`<path d="M108 0 h146 v14 q -16 8 -34 2 q -20 8 -46 0 q -30 8 -66 -2 Z" fill="#aedcef" stroke="#5b3a1e" stroke-width="2.4"/>`), paint(beam(182, 190), { at: shows(4, 20) }),
       someone("jesus", 306, { size: 114, flip: true }), someone("elder_red", 44, { size: 100 }),
