@@ -1,4 +1,5 @@
-// The sermon player: a church's own YouTube videos, playing inside the app.
+// The video player: a church's own sermons, or one teacher's video, playing inside the app.
+// Nothing is loaded from YouTube until someone opens a video, and closing it takes it all away.
 //
 // On the Sermons page it sits at the top. On every other page it keeps playing in a small window, so
 // someone can read their Bible while they watch: along the bottom on a phone, or in a corner on a
@@ -16,7 +17,7 @@ const YOUTUBE = "https://www.youtube-nocookie.com";
 const LISTS = { services: "UULV", sermons: "UULF" };
 const PLAYING = 1; // YouTube's number for "playing"
 
-let church = null, // the one that's open: { name, link, first }
+let church = null, // the church that's open: { name, link, first }, or a teacher's video: { name, link, code }
   list = "services",
   onPlay = () => {},
   playing = false,
@@ -37,6 +38,10 @@ export const playerUrl = (id, which, origin) =>
     enablejsapi: "1",
     origin,
   })}`;
+
+// The address that plays one video.
+export const oneVideoUrl = (code, origin) =>
+  `${YOUTUBE}/embed/${code}?${new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin })}`;
 
 const box = () => $("#sermonPlayer");
 
@@ -62,7 +67,7 @@ function say(words) {
   note.hidden = !words;
 }
 
-// Starts one of the church's two lists. A new frame each time, so the back button isn't filled up.
+// Starts the teacher's video, or one of the church's two lists. A new frame each time, so the back button isn't filled up.
 function load(which) {
   list = which;
   playing = false;
@@ -77,7 +82,9 @@ function load(which) {
     frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), YOUTUBE);
     ["onStateChange", "onError"].forEach((name) => tell("addEventListener", [name]));
   });
-  frame.src = playerUrl(channelId(church.link), which, location.origin);
+  frame.src = church.code
+    ? oneVideoUrl(church.code, location.origin)
+    : playerUrl(channelId(church.link), which, location.origin);
   box().querySelector(".sm-screen").replaceChildren(frame);
   box()
     .querySelectorAll("[data-list]")
@@ -105,10 +112,19 @@ function hear(e) {
   }
   if (news.event !== "onError") return;
   // Some churches only let one of their lists play in other apps, so try the other before giving up.
-  if (!triedOther) {
+  if (!triedOther && !church.code) {
     triedOther = true;
     load(list === "services" ? "sermons" : "services");
-  } else say("This one can't play inside the app. Tap YouTube to watch it there.");
+  } else {
+    say("This one can't play inside the app. ");
+    const out = Object.assign(document.createElement("a"), {
+      href: church.link,
+      target: "_blank",
+      rel: "noopener",
+      textContent: "Watch it on YouTube ↗",
+    });
+    box().querySelector(".sm-note").append(out);
+  }
 }
 
 // Folds the small window down to its title, pausing the video, or opens it again.
@@ -120,19 +136,29 @@ function fold(on) {
   if (on) pauseSermon();
 }
 
-// Opens a church's newest video at the top of the Sermons page.
-export function openSermon(chosen) {
+// Opens the player for a church or a teacher's video.
+function open(chosen) {
   church = chosen;
   triedOther = false;
   box().hidden = false;
+  box().classList.toggle("is-one", Boolean(chosen.code)); // one video has no lists to choose from
   document.body.classList.add("sermon-on");
   box().querySelector(".sm-title").textContent = church.name;
   box().querySelector(".sm-out").href = church.link;
   fold(false);
   load(church.first === "sermons" ? "sermons" : "services");
-  window.scrollTo(0, 0);
   box().querySelector("[data-do=close]").focus({ preventScroll: true });
 }
+
+// Opens a church's newest video at the top of the Sermons page.
+export function openSermon(chosen) {
+  open(chosen);
+  window.scrollTo(0, 0);
+}
+
+// Opens one teacher's video in the small window, with the Bible still there to read.
+// { name: "Red Pen Logic: Doubting Thomas", link: its page on YouTube, code: its YouTube code }
+export const openTeacherVideo = (video) => open(video);
 
 // Closes the player. The page underneath stays where it was.
 export function closeSermon() {
