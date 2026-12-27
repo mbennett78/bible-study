@@ -61,6 +61,7 @@
 | `js/screens/sermon-player.js` | Plays a church's YouTube videos inside the app, with a small window on the other pages |
 | `js/screens/sunday-sermons.js` | Sermons: the family's private list of churches, read from Supabase |
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
+| `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |

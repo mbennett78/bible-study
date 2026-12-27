@@ -10,6 +10,8 @@ import { markNav } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
 import { goToPlace } from "./place.js";
 import { renderKnowledge } from "./quick-check.js";
+import { playHere } from "./resources.js";
+import { drawSavedSongs } from "./songs.js";
 import { renderPath, renderProgress } from "./study-paths.js";
 import { renderVerseMarks } from "./verse-tools.js";
 
@@ -81,7 +83,10 @@ export function renderMyStudy() {
     ${v.count > 1 ? `<span class="log-dates">Visits: ${v.dates.slice(0, 6).map(fmtDate).join(" · ")}</span>` : ""}`,
       "Chapters you open will show up here with the dates you studied them.",
     );
-  if (segment === "favorites") renderVerseMarks();
+  if (segment === "favorites") {
+    renderVerseMarks();
+    drawSavedSongs($("#savedSongs"));
+  }
   if (segment === "favorites")
     renderLog(
       "#favList",
@@ -178,5 +183,6 @@ export function initMyReading() {
       renderMyStudy();
     }),
   );
+  $("#savedSongs").addEventListener("click", playHere);
   $("#myBibleGo").addEventListener("click", () => goToPlace());
 }

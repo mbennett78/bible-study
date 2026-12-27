@@ -67,6 +67,7 @@ const defaults = {
   read: {}, // { "JHN.3": "2026-11-22T16:00:00.000Z" }
   visits: {}, // { "JHN.3": { count: 4, last: iso, dates: [iso, ...] } }
   favorites: {}, // { "JHN.3": iso }
+  songs: {}, // favorite songs, by their id in js/content/songs.js: { "amazing": iso }
   highlights: {}, // verse marks: { "JHN.3.16": { color: "yellow" | "" (cleared), bookmark: bool, updated: iso } }
   removed: {}, // when something was un-marked, so another device's copy doesn't bring it back: { "read:JHN.3": iso }
   modes: { drive: false, voiceCommands: true },
@@ -283,6 +284,7 @@ const SYNCED_APART = [
   "ownerEmail",
   "read",
   "favorites",
+  "songs",
   "visits",
   "pathRead",
   "pathStarted",
@@ -398,6 +400,20 @@ export const store = {
     Object.entries(state.favorites)
       .map(([k, at]) => ({ key: k, at }))
       .sort((a, b) => b.at.localeCompare(a.at)),
+  isSong: (id) => Boolean(state.songs[id]),
+  toggleSong(id) {
+    if (state.songs[id]) {
+      delete state.songs[id];
+      markRemoved(`song:${id}`);
+    } else {
+      state.songs[id] = new Date().toISOString();
+      unremove(`song:${id}`);
+    }
+    save();
+    return Boolean(state.songs[id]);
+  },
+  // The ids of their favorite songs, newest first.
+  allSongs: () => Object.keys(state.songs).sort((a, b) => state.songs[b].localeCompare(state.songs[a])),
   isPathRead: (pathId, book, ch) => Boolean(state.pathRead[pathId]?.[`${book}.${ch}`]),
   setPathRead(pathId, book, ch, on) {
     const k = `${book}.${ch}`;
@@ -607,6 +623,7 @@ export const store = {
     !Object.keys(d.entries || {}).length &&
     !Object.keys(d.visits || {}).length &&
     !Object.keys(d.favorites || {}).length &&
+    !Object.keys(d.songs || {}).length &&
     !Object.values(d.pathRead || {}).some((m) => Object.keys(m || {}).length),
   restore(data) {
     const here = state;
@@ -633,6 +650,7 @@ export const store = {
     const before = JSON.stringify([
       state.read,
       state.favorites,
+      state.songs,
       state.visits,
       state.pathRead,
       state.pathStarted,
@@ -654,6 +672,7 @@ export const store = {
     };
     state.read = { ...(data.read || {}), ...state.read };
     state.favorites = { ...(data.favorites || {}), ...state.favorites };
+    state.songs = { ...(data.songs || {}), ...state.songs };
     const visits = { ...state.visits };
     for (const [k, v] of Object.entries(data.visits || {}))
       if (!visits[k] || (v.count || 0) > (visits[k].count || 0)) visits[k] = v;
@@ -695,6 +714,7 @@ export const store = {
     };
     drop(state.read, "read:");
     drop(state.favorites, "fav:");
+    drop(state.songs, "song:");
     for (const [pid, m] of Object.entries(state.pathRead)) {
       const c = { ...m };
       drop(c, `path:${pid}:`);
@@ -705,6 +725,7 @@ export const store = {
       JSON.stringify([
         state.read,
         state.favorites,
+        state.songs,
         state.visits,
         state.pathRead,
         state.pathStarted,
