@@ -2,6 +2,7 @@
 // its own few verses: Next turns the picture and brings those verses up under it, and scrolling
 // through the text turns the pages too.
 import { $, esc } from "../core/dom.js";
+import { store } from "../core/store.js";
 import { pictureMode } from "./looks.js";
 import { holdLine } from "./place.js";
 import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
@@ -16,7 +17,8 @@ let settling = 0;
 export const turnButtons = (
   words,
 ) => `<p class="passage-caption story-words" aria-live="polite">${esc(words)}</p>
-  <div class="story-turn"><button type="button" data-turn="-1" disabled>‹ Back</button><span class="story-page"></span><button type="button" data-turn="1">Next ›</button></div>`;
+  <div class="story-turn"><button type="button" data-turn="-1" disabled>‹ Back</button><span class="story-page"></span><button type="button" data-turn="1">Next ›</button></div>
+  <button type="button" class="story-gentle" data-gentle hidden></button>`;
 
 // Opens page `to`, turning the old page over like paper.
 function turnTo(el, to) {
@@ -46,7 +48,17 @@ function label(el) {
   $(".story-page").textContent = `${at + 1} of ${pages.length}`;
   $('.story-turn [data-turn="-1"]').disabled = at === 0;
   $('.story-turn [data-turn="1"]').disabled = at === pages.length - 1;
+  gentler(el, pages[at]);
   fadeOthers(pages[at]);
+}
+
+// On a page with blood or death, a small button changes to a gentler picture. The choice stays.
+function gentler(el, page) {
+  const on = store.get("gentleStories");
+  const button = $(".story-gentle");
+  el.classList.toggle("gentler", on);
+  button.hidden = !page.querySelector(".pb-gentle");
+  button.textContent = on ? "Show the first picture" : "Show a gentler picture";
 }
 
 // The verses of the other pages turn pale, so a child sees which ones go with the picture.
@@ -66,6 +78,7 @@ function fadeOthers(page) {
 
 function goTo(el, to) {
   turnTo(el, to);
+  holding = Date.now() + 1200;
   const from = Number(pagesOf(el)[to]?.dataset.from);
   const mark = from && verseMarkEls().find((m) => markNum(m) === from);
   if (!mark) return;
@@ -104,6 +117,10 @@ export function initStoryPages() {
   document.addEventListener("click", (e) => {
     const turn = e.target.closest?.("[data-turn]");
     const el = turn && book();
+    if (e.target.closest?.("[data-gentle]")) {
+      store.set("gentleStories", !store.get("gentleStories"));
+      label(book());
+    }
     if (el) goTo(el, pagesOf(el).findIndex((p) => p.classList.contains("now")) + Number(turn.dataset.turn));
   });
   let waiting = 0;
