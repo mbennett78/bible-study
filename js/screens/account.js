@@ -1,4 +1,5 @@
 // The person's account: backup, sign out and the button in the top corner.
+import { alertsOff } from "../core/alerts.js";
 import {
   authEnabled,
   changePassword,
@@ -261,6 +262,7 @@ async function signOutHere(btn) {
   } catch {
     /* still sign out */
   }
+  await soon(alertsOff(), 4000).catch(() => {});
   await signOut();
   location.reload();
 }

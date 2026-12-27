@@ -101,6 +101,12 @@ export const APP_GUIDE = [
     label: "Open my notes",
   },
   {
+    keys: /game code|family game|duel|play (with|against)/,
+    say: "Tap Games, then Family game to play with everyone. One person starts it and shares the code. For just two of you, pick Family duel.",
+    go: "games",
+    label: "Let's play",
+  },
+  {
     keys: /game|bible spin|trivia|quiz|play/,
     say: "Games is where Bible Spin lives. Spin the wheel, answer questions, and collect all seven jewels!",
     go: "games",

@@ -19,7 +19,7 @@ export function nthWeekday(year, month, weekday, nth) {
 
 const daysFrom = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
-// For each season: its first and last day in a given year, its words and its colors. `shape` is what the confetti and the falling pieces look like.
+// For each season: its first and last day in a given year, its words and its colors. `shape` is what the falling pieces look like.
 export const GAME_SEASONS = [
   {
     id: "love",
@@ -94,8 +94,8 @@ export function gameSeasonOf(date) {
 // The season going on now, by the clock on the person's own device. Tests set __today.
 export const gameSeason = () => gameSeasonOf(new Date(globalThis.__today || Date.now()));
 
-/* ---------- The pieces that fall, as confetti and softly behind the game ---------- */
-// Each shape is drawn about 20 across, centered on 0, 0.
+/* ---------- The pieces that fall softly behind the game ---------- */
+// Each shape is drawn about 20 across, centered on 0, 0. The confetti (confetti.js) uses them too.
 export const SHAPES = {
   star: "M0 -10 L2.6 -3.4 L9.6 -3 L4.2 1.4 L6 8.2 L0 4.4 L-6 8.2 L-4.2 1.4 L-9.6 -3 L-2.6 -3.4 Z",
   heart: "M0 9 C-14 0 -10 -10 -4 -9 C-1.5 -8.6 0 -6 0 -4.6 C0 -6 1.5 -8.6 4 -9 C10 -10 14 0 0 9 Z",

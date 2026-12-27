@@ -65,6 +65,8 @@ every table.
 | `user_backups` | Only the owner (`user_id = auth.uid()`) | Only the owner |
 | `duel_players` | Anyone signed in to the family (first names only) | Each person adds, renames or removes only themselves |
 | `duels` | Only the two players | The challenger creates it; each player fills in only their own score, once (`duel_guard()` trigger) |
+| `family_games`, `family_game_players`, `family_game_tries` | Nobody directly. The `game_…()` functions show a game's first names and scores only to the people in it | Only those functions: a player adds to their own answers, and only the person who started a game can begin or end it |
+| `alert_devices`, `alert_keys`, `alerts_sent` | Nobody; only the `game-alerts` function | A person adds or removes their own device through `alerts_on()` and `alerts_off()` |
 | `family_join`, `family_join_tries` | Nobody; only the `family-admin` function | Nobody; only the `family-admin` function |
 | `ai_usage` | Only the owner's own rows | Nobody directly; only through the two functions below |
 
@@ -78,6 +80,17 @@ sent to the family's own, so calling it directly with bigger numbers gains nothi
 `family-admin` function for text (action `bible`); the function checks their sign-in, adds the
 key and passes along only a short list of read-only requests. This also keeps to API.Bible's
 terms, which don't allow giving a key to anyone else.
+
+## Family games and alerts
+
+- A game code only joins a game, for someone already signed in. It closes after 24 hours, and
+  after 20 wrong codes in a while a person has to wait. The tables are in
+  [`supabase/sql/family-games.sql`](../supabase/sql/family-games.sql).
+- Alerts are off until a person turns them on, on each device. The app says only which game
+  something happened in; [`supabase/functions/game-alerts`](../supabase/functions/game-alerts/index.ts)
+  checks that the caller is in it, writes the words (a first name at most), and sends each alert once.
+- Alerts are encrypted for the one device they go to. Addresses are accepted only from Apple,
+  Google, Mozilla and Microsoft's alert services.
 
 ## The built-in helper (Edge Function)
 

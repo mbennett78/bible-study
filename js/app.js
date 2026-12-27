@@ -38,7 +38,7 @@ import { initDrawers, setMargin } from "./screens/drawers.js";
 import { initEverythingWritten } from "./screens/everything-written.js";
 import { initFindVerse } from "./screens/find-verse.js";
 import { initFollowAlong } from "./screens/follow-along.js";
-import { initGames } from "./screens/games.js";
+import { initGameAlerts, initGames } from "./screens/games.js";
 import { initHelp } from "./screens/help.js";
 import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
@@ -160,6 +160,7 @@ initSermonPlayer({ whenPlaying: () => reader.playing && reader.pause() });
 initInstall();
 initLively();
 initStoryPages();
+initGameAlerts();
 afterSignIn();
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.

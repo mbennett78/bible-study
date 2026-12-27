@@ -727,6 +727,7 @@ dialog.quest::before {
 .q-btn:disabled { opacity: .5; }
 .q-btn.ghost { background: rgb(255 255 255 / .15); color: #fff; box-shadow: none; }
 .q-link {
+  min-height: 44px;
   background: none;
   border: 0;
   color: #dbe4ff;
@@ -1356,8 +1357,9 @@ dialog.quest.still *, dialog.quest.still *::before {
   }
 }
 
-/* Bible Spin: family duels */
+/* Bible Spin: family duels, and the family game with a code */
 .q-duel { background: #d9cff7; }
+.q-group { background: #c9ecd2; }
 .q-due {
   font-style: normal;
   font-size: .8rem;
@@ -1406,6 +1408,59 @@ dialog.quest.still *, dialog.quest.still *::before {
   color: #3a2600;
   box-shadow: 0 3px 0 rgb(0 0 0 / .25);
 }
+/* The seconds left, under the candle */
+.q-timer { flex: none; display: grid; justify-items: center; gap: 2px; }
+.q-secs { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+/* Easy, Medium or Challenging */
+.q-levelpick { width: 100%; margin: 4px 0; padding: 0; border: 0; display: grid; gap: 8px; text-align: left; }
+.q-levelpick legend { padding: 0 0 6px; font-weight: 700; }
+.q-levelpick label { position: relative; display: block; cursor: pointer; }
+.q-levelpick input { position: absolute; opacity: 0; }
+.q-levelpick span {
+  display: grid;
+  min-height: 56px;
+  align-content: center;
+  padding: 8px 16px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: rgb(255 255 255 / .12);
+}
+.q-levelpick input:checked + span { border-color: #ffcf3f; background: rgb(255 255 255 / .22); }
+.q-levelpick input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.q-codeform { width: 100%; display: grid; gap: 8px; justify-items: center; padding: 14px 12px; border-radius: 16px; background: rgb(255 255 255 / .12); }
+.q-codeform label { font-weight: 700; }
+.q-codeform div { display: flex; gap: 10px; }
+.q-codeform p:empty { display: none; }
+.q-code {
+  width: 5.6em;
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #22305e;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-align: center;
+}
+.q-code::placeholder { color: #a9b1c9; }
+.q-gamecode { margin: 0; display: grid; }
+.q-gamecode b { color: #ffe27a; font-size: 2.6rem; line-height: 1.1; letter-spacing: .14em; margin-right: -.14em; }
+.q-here { list-style: none; width: 100%; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.q-here li { padding: 8px 14px; border-radius: 14px; background: #fff; color: #22305e; font-weight: 700; }
+.q-count { margin: 0; color: #ffe27a; font-size: 6rem; font-weight: 800; line-height: 1.1; }
+.q-dlist.q-board li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.q-dlist.q-board li > .q-how { flex: none; min-width: 0; }
+.q-dlist li.q-me-row { outline: 2px solid #ffcf3f; }
+.q-alerts { width: 100%; }
+[data-alerts] { width: 100%; }
+.q-alerts label { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgb(255 255 255 / .12); text-align: left; }
+.q-alerts label span { flex: 1; display: grid; gap: 2px; }
+.q-alerts input { flex: none; appearance: none; width: 58px; height: 34px; margin: 0; border-radius: 17px; background: #6b769b; position: relative; cursor: pointer; }
+.q-alerts input::before { content: ""; position: absolute; left: 3px; top: 3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; }
+.q-alerts input:checked { background: #3f9d5f; }
+.q-alerts input:checked::before { left: 27px; }
 .q-dwho { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
 .q-dname { background: #fff; color: #22305e; }
 .q-dscore { width: 100%; display: grid; gap: 8px; }
