@@ -213,7 +213,10 @@ try {
     check(`${size}: when one list can't play here, the other does`, (await shown(page)).includes("UULFNO"));
     await page.click('[data-list="services"]');
     await page.waitForTimeout(300);
-    check(`${size}: and if neither can, it says so`, /Tap YouTube/.test(await page.textContent(".sm-note")));
+    check(
+      `${size}: and if neither can, it says so`,
+      /can't play inside.*Watch it on YouTube/.test(await page.textContent(".sm-note")),
+    );
     check(
       `${size}: the player's buttons are finger size`,
       await page.$$eval("#sermonPlayer :is(button, a)", (a) =>

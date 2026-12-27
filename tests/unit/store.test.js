@@ -161,3 +161,18 @@ test("when the device is full, the safety copy makes way, then the person is tol
     globalThis.localStorage.setItem = setItem;
   }
 });
+
+test("the look chosen last wins, whichever device or backup it came from", async () => {
+  globalThis.__today = "2026-12-28T12:00:00";
+  mem.clear();
+  const { store } = await import(`../../js/core/store.js?newest=${Date.now()}`);
+  store.set("style", "chapel");
+  store.mergeFrom({ style: "nativity", lookPicked: true, lookPickedAt: "2026-01-01T00:00:00.000Z" });
+  assert.equal(store.get("style"), "chapel");
+  store.mergeFrom({ style: "nativity", lookPicked: true }); // from before the time was kept
+  assert.equal(store.get("style"), "chapel");
+  store.restore({ dataVersion: 3, style: "nativity", lookPicked: true });
+  assert.equal(store.get("style"), "chapel");
+  store.mergeFrom({ style: "summit", lookPicked: true, lookPickedAt: "2999-01-01T00:00:00.000Z" });
+  assert.equal(store.get("style"), "summit");
+});

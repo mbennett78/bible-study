@@ -9,6 +9,7 @@ import { entryHost, loosePics, openEntry, paraInk, picHtml, quoteCardHtml } from
 import { journalLocked, notesLocked, openEntries, unlockForm } from "./journal-lock.js";
 import {
   KIND,
+  NOTE_FONTS,
   NOTE_KINDS,
   NOTE_LABEL,
   dayLabel,
@@ -21,7 +22,8 @@ import {
   setEditing,
   stampNow,
 } from "./journal.js";
-import { defaultHeading, printNotesBook, renderNotesList } from "./my-notes.js";
+import { defaultHeading, renderNotesList } from "./my-notes.js";
+import { printEntries } from "./note-paper.js";
 import { chaptersOf, drawPassagePick, isPicked, passageOrder, pickedWords } from "./note-passages.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { goPassage, passTabs } from "./open-passages.js";
@@ -116,6 +118,7 @@ const freshNote = (ref) => ({
   id: `e${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
   text: "",
   ref,
+  font: store.get("noteFont") || "classic",
 });
 
 // The chapter being read, such as "1SA.13".
@@ -149,7 +152,7 @@ function keepDraft() {
   const c = written.compose;
   if (!c || notesLocked()) return false;
   if (c.text.trim()) {
-    store.saveEntry(c.id, { kind: "note", text: c.text.trim(), ref: c.ref });
+    store.saveEntry(c.id, { kind: "note", text: c.text.trim(), ref: c.ref, font: c.font });
     return true;
   }
   if (store.entry(c.id)) store.deleteEntry(c.id);
@@ -177,8 +180,8 @@ function composeHtml() {
   const refs = [...new Set([c.ref, chapterNow(), ...passTabs().list.map((x) => `${x.book}.${x.chapter}`)])];
   const choices = refs.filter(Boolean).map((r) => [r, keyRef(r).name]);
   return `<form class="wr-new"><label class="wr-about">New note on <select id="wrRef">${[...choices, ["", "no chapter"]].map(([v, l]) => `<option value="${v}"${v === c.ref ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-    <textarea id="wrText" rows="4" aria-label="Your note" placeholder="Start typing your note…">${esc(c.text)}</textarea>
-    <div class="wr-new-row"><button type="submit" class="wr-save">Save note</button><span class="muted small-print" id="wrMsg" role="status">${written.saved ? "Saved ✓ It's in your list below." : "Kept as you type."}</span></div></form>`;
+    <textarea id="wrText" class="nf-${esc(c.font)}" rows="4" aria-label="Your note" placeholder="Start typing your note…">${esc(c.text)}</textarea>
+    <div class="wr-new-row"><button type="submit" class="wr-save">Save note</button><label class="wr-about">Font <select id="wrFont">${NOTE_FONTS.map(([v, l]) => `<option value="${v}"${v === c.font ? " selected" : ""}>${l}</option>`).join("")}</select></label><span class="muted small-print" id="wrMsg" role="status">${written.saved ? "Saved ✓ It's in your list below." : "Kept as you type."}</span></div></form>`;
 }
 
 // Connects the box for a new note.
@@ -193,6 +196,12 @@ function wireCompose() {
   });
   $("#wrRef").addEventListener("change", (e) => {
     c.ref = e.target.value;
+    keepDraft();
+  });
+  $("#wrFont").addEventListener("change", (e) => {
+    c.font = e.target.value;
+    store.set("noteFont", c.font);
+    box.className = `nf-${c.font}`;
     keepDraft();
   });
   writtenSheet.querySelector(".wr-new").addEventListener("submit", (e) => {
@@ -234,7 +243,7 @@ function drawWrittenList() {
     <div class="wr-sort"><label>Show <select id="wrShow"><option value="all">everything</option><option value="journal">journal</option><option value="notes">notes</option></select></label>
       <label>Sort <select id="wrOrder"><option value="new">newest first</option><option value="old">oldest first</option><option value="book">by book and chapter</option></select></label>
       <span class="wr-pick">On <span id="wrPick"></span></span>
-      <button type="button" class="wr-print" id="wrPrint">🖨 Print</button></div>
+      <button type="button" class="wr-print" id="wrPrint">🖨 Print</button><button type="button" class="wr-print" data-print-choose="both">☑ Choose what to print</button></div>
     ${shut ? `<button type="button" class="wr-locked" data-unlock>🔒 Your ${shut} ${shut === "journal" ? "is" : "are"} locked. Tap to unlock and see everything.</button>` : ""}
     <div id="wrList"></div>`;
   wireWrittenClose();
@@ -323,7 +332,7 @@ function drawWrittenList() {
       const what = notes.every((e) => NOTE_KINDS.includes(e.kind)) ? "My Notes" : "My Notes and Journal";
       const onWhat = pickedWords(written.pick);
       writtenSheet.close();
-      printNotesBook(notes, `${what}${onWhat}`, { byBook, about: (e) => paper.get(e) });
+      printEntries(notes, `${what}${onWhat}`, { byBook, about: (e) => paper.get(e) });
     };
     let month = "";
     $("#wrList").innerHTML =
@@ -440,7 +449,7 @@ function readWritten(where, key) {
     yes: () => deleteWritten(where, key),
     print: () => {
       writtenSheet.close();
-      printNotesBook([e], it.note ? "My Notes" : "My Journal");
+      printEntries([e], it.note ? "My Notes" : "My Journal");
     },
     change: () => {
       if (where === "journal") {

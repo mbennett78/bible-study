@@ -25,6 +25,10 @@ try {
           name: "Mary",
           whatsNewSeen: "9999",
           last: { book: "JHN", chapter: 3 },
+          // An earlier note, since the writing buttons show only once there is one
+          entries: {
+            old: { kind: "note", title: "Earlier", text: "Hello.", created: "2026-01-02T15:00:00Z" },
+          },
         }),
       );
   });

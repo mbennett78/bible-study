@@ -31,7 +31,7 @@ const BOOK_GROUPS = [
 export const bookIndex = (id) => BOOKS.findIndex((b) => b.id === id);
 
 // The group a book belongs to, such as the Gospels.
-const groupOf = (id) =>
+export const groupOf = (id) =>
   BOOK_GROUPS.find(([, , a, z]) => bookIndex(id) >= bookIndex(a) && bookIndex(id) <= bookIndex(z));
 
 const SHORT_NAMES = {
@@ -53,7 +53,7 @@ const SHORT_NAMES = {
 };
 
 // A book's name, shortened to fit on its tile.
-function tileName(name) {
+export function tileName(name) {
   const m = name.match(/^(\d) (.+)$/);
   if (m) return `${m[1]} ${SHORT_NAMES[m[2]] || esc(m[2])}`;
   return SHORT_NAMES[name] || esc(name);

@@ -535,6 +535,15 @@ try {
         (i) => i.getBoundingClientRect().height >= 48 && i.getBoundingClientRect().width >= 240,
       ),
     );
+    await page.selectOption("#buddySize", "big");
+    await page.clock.runFor(500);
+    check(
+      "size: he can be made bigger, and stays on the screen",
+      await page.$eval(".buddy", (b) => {
+        const r = b.getBoundingClientRect();
+        return b.offsetWidth === 150 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+      }),
+    );
     check("tricks: no page errors", !errs.length, errs.join(" | "));
     await ctx.close();
   }

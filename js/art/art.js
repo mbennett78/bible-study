@@ -260,6 +260,12 @@ export function edgeVines() {
 // Small branch for a sheet corner.
 export const cornerSprig = (flip = false) => `<svg class="corner-sprig${flip ? " flip" : ""}" viewBox="0 0 100 40" aria-hidden="true">${oliveBranch(4, 34, .95)}</svg>`;
 
+// The three crosses and olive branches of the Crosses look, for the top of printed notes in any look.
+export const crossesScene = () => classicScene({ height: 150 });
+
+// The olive branch in the top corner of printed notes and journal pages.
+export const oliveSprig = `<svg class="paper-sprig" viewBox="0 0 104 42" aria-hidden="true">${oliveBranch(4, 36, 1)}</svg>`;
+
 // A slim strip of water with a few fish, for the top of pages that need only a touch.
 export function fishStrip(style = "") {
   if (style === "classic3") return paintingStrip(paintingOfDay());
@@ -527,13 +533,24 @@ const LANDSCAPES = {
   // The Chapel and Lighthouse looks, painted like warm oil paintings (tools/paint-chapel-lighthouse.py).
   chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
   lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
+  // Five more paintings, shown whole (see WHOLE below).
+  peacocks: ["img/look-peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
+  farms: ["img/look-country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
+  sunrise: ["img/look-crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
+  woodland: ["img/look-woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
+  roses: ["img/look-rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
 };
+
+// Paintings with something to see right to every edge, so they are shown whole (3 wide, 2 tall)
+// instead of being trimmed to the usual wide banner.
+const WHOLE = ["golden", "peacocks", "farms", "sunrise", "woodland", "roses"];
 
 
 function landscapeScene({ height = 170, style = "classic4" } = {}) {
-  if (style === "golden") height = 240; // the whole painting, so the flowers on both sides show
+  const whole = WHOLE.includes(style);
+  if (whole) height = 240;
   const [src, title, , fill] = LANDSCAPES[style];
-  return `<svg class="scene painting-scene landscape-scene" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
+  return `<svg class="scene painting-scene landscape-scene${whole ? " whole-scene" : ""}" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="${height}" fill="${fill}"/><g class="painting"><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/>${paintingMotion(style)}</g></svg>`;
 }
 
