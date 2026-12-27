@@ -112,3 +112,7 @@ export function storybook(chapter, name, label, pages, rest) {
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
+
+// A chapter with one picture: a letter, a teaching, or one moment.
+export const onePicture = (label, words, place, options) => (chapter) =>
+  storybook(chapter, place, label, [{ from: 1, words, seconds: 11, parts: [backdrop(place, options)] }]);
