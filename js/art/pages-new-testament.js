@@ -2,7 +2,7 @@
 // Each page follows its passage, in order. God the Father is never drawn as a person.
 import { backdrop, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import {
-  DESERT, EVENING, STORMY, beam, boat, cave, cityWall, crosses, flames, hills, house, room, sail, shadow, sky, stable, table, tomb, water,
+  DESERT, EVENING, STORMY, beam, boat, cave, cityWall, crosses, hills, house, room, sail, shadow, sky, stable, table, tomb, water,
 } from "./scenery.js";
 
 // Moves used often: coming in from a side, going out, appearing, fading away.
@@ -142,7 +142,7 @@ const walksOnWater = (chapter) =>
 
 // Five loaves and two fish feed over five thousand, with twelve baskets left (John 6:5-13).
 const loaves = (chapter) =>
-  storybook(chapter, "loaves", "A boy gives his small lunch of bread and fish. Jesus thanks God, and there is enough for the whole crowd, with baskets left over.", [
+  storybook(chapter, "loaves", "A boy gives his small lunch of bread and fish. Jesus thanks God, and there is enough for the whole crowd, with baskets left over." + (chapter === "LUK.9" ? " Later, on a mountain, Jesus shines with bright light, and He makes a boy well." : ""), [
     { from: { "MRK.6": 14 }, words: "John the Baptist is in prison, because he told King Herod what was right. John dies there, and his friends lay him in a tomb.", seconds: 11, parts: [backdrop("john_baptist_in_prison")] },
     { from: { "MRK.6": 30, "LUK.9": 1, "JHN.6": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82, at: from(-120, 45) }), put("five_loaves_two_fish", 166, 198, 52, { at: shows(45, 58) }), someone("peter", 312, { size: 104, flip: true })] },
     { from: { "MRK.6": 41, "LUK.9": 16, "JHN.6": 11 }, words: "Jesus thanks God for the food.", seconds: 9, parts: [backdrop("feeding_five_thousand")] },
@@ -150,6 +150,8 @@ const loaves = (chapter) =>
       backdrop("green_pasture"), someone("jesus", 180, { y: 160, size: 102 }), someone("man_green", 74, { y: 168, size: 82 }), someone("youth_rust", 128, { y: 164, size: 74 }), someone("man_blue", 244, { y: 166, size: 80, flip: true }), someone("elder_red", 304, { y: 168, size: 84, flip: true }), someone("ruth", 34, { size: 84 }), someone("rachel", 328, { size: 84, flip: true }),
       ...[92, 150, 208, 266].map((x, i) => put("loaves_and_fish", x, 199, 48, { at: { [`0-${15 + i * 12}`]: [0, 6, 0, 0.6], [`${27 + i * 12}-100`]: [0, 0, 1, 1] } })),
     ] },
+    { from: { "LUK.9": 28 }, words: "On a mountain, Jesus shines with bright light. Moses and Elijah talk with Him, and Peter, James and John see it.", seconds: 12, parts: [backdrop("transfiguration")] },
+    { from: { "LUK.9": 37 }, words: "The next day a father asks Jesus to help his only son, and Jesus makes the boy well.", seconds: 11, parts: [backdrop("boy_restored_mark9")] },
   ]);
 
 // Another day, seven loaves and a few small fish feed four thousand (Matthew 15:32-38).
@@ -246,11 +248,10 @@ const palms = (chapter) =>
 
 // The last supper: bread and the cup (Luke 22:19-20). The night brings sorrow (Matthew 26:37-39).
 const supper = (chapter) =>
-  storybook(chapter, "supper", "Jesus eats a special supper with His disciples. He gives thanks and shares the bread and the cup. Afterward He goes out among the olive trees at night and prays, full of sorrow.", [
-    { from: { "MAT.26": 1, "MRK.14": 1, "LUK.22": 1 }, words: "Jesus eats a special supper with His disciples and shares the bread and the cup.", seconds: 12, parts: [
-      paint(room(["#c9a57c", "#a37e58"], "#7d5a40")), put("oil_lamp", 40, 80, 34, { ...air, loop: "twinkle" }), put("oil_lamp", 320, 80, 34, { ...air, flip: true, loop: "twinkle", wait: 1 }),
-      ...[["bartholomew", 44], ["peter", 104], ["john_apostle", 254], ["matthew", 312]].map(([n, x]) => someone(n, x, { ...air, y: 182, size: 96, flip: x > 180 })), someone("jesus", 180, { ...air, y: 180, size: 112 }), paint(table(180, 198, 330)),
-    ] },
+  storybook(chapter, "supper", "Jesus washes the feet of His disciples. He eats a special supper with them, gives thanks and shares the bread and the cup. Afterward He goes out among the olive trees at night and prays, full of sorrow.", [
+    { from: { "JHN.13": 1 }, words: "Jesus kneels down and washes the feet of His disciples. Peter does not want Him to, but Jesus tells him it matters.", seconds: 11, parts: [backdrop("jesus_washes_peter_feet")] },
+    { from: { "MAT.26": 1, "MRK.14": 1, "LUK.22": 1 }, words: "Jesus eats a special supper with His disciples. He gives thanks and shares the bread and the cup.", seconds: 12, parts: [backdrop("last_supper")] },
+    { from: { "JHN.13": 31 }, words: "At supper Jesus gives them a new command: to love one another, as He has loved them.", seconds: 11, parts: [backdrop("last_supper")] },
     { from: { "MAT.26": 36, "MRK.14": 32, "LUK.22": 39 }, words: "At night He goes to a quiet place and prays, and He is in great sorrow.", seconds: 11, parts: [backdrop("garden_at_night"), paint(beam(186, 110)), someone("jesus_praying", 186, { size: 122 })] },
     { from: { "MAT.26": 47, "MRK.14": 43, "LUK.22": 47 }, words: "Judas leads the men who come to take Jesus away. He greets Jesus with a kiss.", seconds: 9, parts: [backdrop("judas_betrayal")] },
     { from: { "LUK.22": 50 }, words: "One of His friends hurts a servant’s ear, but Jesus says to stop, and He heals him.", seconds: 10, parts: [backdrop("jesus_heals_malchus")] },
@@ -280,14 +281,16 @@ const cross = (chapter) =>
 // The women find the stone rolled away; an angel says He has risen (Matthew 28:2-6). Mary weeps, and
 // Jesus speaks to her: He is alive (John 20:11-18).
 const risen = (chapter) =>
-  storybook(chapter, "risen", "Early in the morning, women come to the tomb, sad. The stone is rolled away, and an angel tells them Jesus has risen. Then they see Jesus, alive, and they are full of joy.", [
+  storybook(chapter, "risen", "Early in the morning, women come to the tomb, sad. The stone is rolled away, and an angel tells them Jesus has risen. Then they see Jesus, alive, and they are full of joy." + (chapter === "LUK.24" ? " Jesus walks along the road with two of His friends, and they do not know Him until He breaks the bread." : ""), [
     { from: { "MAT.28": 1, "MRK.16": 1, "LUK.24": 1 }, words: "Early in the morning, the stone is rolled away from the tomb.", seconds: 13, parts: [
       backdrop("empty_tomb_sunrise"), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, loop: "float", at: { "0-20": [0, -20, 0], "42-100": [0, 0, 1] } }),
       someone("mary_magdalene_awe", 48, { size: 108, at: from(-90, 25) }), someone("ruth_sad", 330, { flip: true, size: 104, at: from(90, 25) }),
     ] },
     { from: { "JHN.20": 1 }, words: "Early in the morning Mary Magdalene comes to the tomb. The stone has been moved away!", seconds: 9, parts: [backdrop("empty_tomb_sunrise"), someone("mary_magdalene_awe", 92, { size: 112, at: from(-110, 40) })] },
     { from: { "JHN.20": 11 }, words: "Mary stands outside the tomb crying. She looks in and sees two angels in white.", seconds: 10, parts: [backdrop("angels_at_tomb")] },
-    { from: { "MAT.28": 9, "MRK.16": 9, "LUK.24": 13, "JHN.20": 14 }, words: "Jesus is alive!", seconds: 14, parts: [
+    { from: { "LUK.24": 13 }, words: "Two of His friends are walking to Emmaus, very sad. Jesus walks with them, but they do not know it is Him.", seconds: 11, parts: [backdrop("road_to_emmaus")] },
+    { from: { "LUK.24": 28 }, words: "At supper Jesus breaks the bread, and then they know Him. Jesus is alive!", seconds: 10, parts: [paint(room(["#c9a57c", "#a37e58"], "#7d5a40", [320, 70], true)), put("oil_lamp", 52, 78, 34, { ...air, loop: "twinkle" }), someone("man_green", 84, { ...air, y: 182, size: 104 }), someone("jesus", 180, { ...air, y: 180, size: 114 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }), paint(table(180, 198, 280))] },
+    { from: { "MAT.28": 9, "MRK.16": 9, "JHN.20": 14 }, words: "Jesus is alive!", seconds: 14, parts: [
       backdrop("empty_tomb_sunrise"), paint(beam(206, 170)),
       someone("jesus_risen", 206, { size: 118 }), ...turns("mary_magdalene_grief", "mary_magdalene_joy", 104, 40, { size: 112 }), put("wildflowers", 282, 198, 60, { loop: "sway", wait: 2 }), put("dove", 268, 66, 40, { ...air, loop: "float" }),
     ] },
@@ -298,10 +301,7 @@ const risen = (chapter) =>
 // speaks to the crowd (2:14).
 const pentecost = (chapter) =>
   storybook(chapter, "pentecost", "The friends of Jesus are together in one house. A sound like a strong wind fills it, and what looks like little flames rests on each of them. Then Peter goes out and tells the crowd about Jesus.", [
-    { from: 1, words: "A sound like a strong wind fills the house, and what looks like little flames rests on each of them.", seconds: 13, parts: [
-      paint(room(undefined, undefined, [180, 64])), put("wind", 70, 76, 74, { ...air, at: { "0": [-90, 0, 0], "20": [0, 0, 1], "60-100": [340, 0, 0] } }),
-      ...[["andrew", 44], ["mary", 112], ["peter", 180], ["john_apostle", 250], ["thomas", 316]].flatMap(([n, x], i) => [someone(n, x, { size: 98, y: 190 }), paint(flames(x - 2, 88, 0.26), { loop: "flicker", at: { [`0-${32 + i * 3}`]: [0, -26, 0], [`${50 + i * 3}-100`]: [0, 0, 1] } })]),
-    ] },
+    { from: 1, words: "A sound like a strong wind fills the house, and what looks like little flames rests on each of them.", seconds: 12, parts: [backdrop("pentecost")] },
     { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [town(), someone("peter", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("leah", 104, { size: 80 }), someone("ruth", 252, { size: 80, flip: true })] },
   ]);
 
@@ -414,10 +414,7 @@ const lepers = (chapter) =>
 // back (1:10-11).
 const ascension = (chapter) =>
   storybook(chapter, "ascension", "Jesus tells His friends to share the good news about Him everywhere. He is taken up into the sky, and a cloud hides Him. Two men dressed in white tell them that Jesus will come back.", [
-    { from: 1, words: "Jesus tells His friends to share the good news about Him everywhere. Then a cloud hides Him.", seconds: 14, parts: [
-      backdrop("hill_country_olive_fig_trees"), paint(beam(180, 130), { at: shows(20, 40) }), someone("peter", 78, { size: 98 }), someone("james_son_of_zebedee", 122, { size: 92, y: 180 }), someone("john_apostle", 250, { size: 94, y: 182, flip: true }), someone("philip_apostle", 306, { size: 98, flip: true }),
-      someone("jesus", 180, { ...air, size: 108, at: { "0-30": [0, 0, 1], "80": [0, -122, 1, 0.7], "90-100": [0, -132, 0, 0.6] } }), put("white_cloud", 180, 66, 96, { ...air, at: { "0-45": [60, 0, 0], "72-100": [0, 0, 1] } }),
-    ] },
+    { from: 1, words: "Jesus tells His friends to share the good news about Him everywhere. He is taken up into the sky, and a cloud hides Him.", seconds: 12, parts: [backdrop("ascension")] },
     { from: 10, words: "Two men dressed in white tell them that Jesus will come back.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), put("white_cloud", 180, 62, 88, { ...air, loop: "float" }), someone("peter", 46, { size: 98 }), someone("james_son_of_zebedee", 98, { size: 92, y: 180 }), someone("john_apostle", 270, { size: 94, y: 182, flip: true }), someone("philip_apostle", 322, { size: 98, flip: true }), ...[148, 218].map((x) => put("angel_standing", x, 180, 90, { flip: x > 180, loop: "breathe", at: shows(8, 25) }))] },
   ]);
 
@@ -489,10 +486,7 @@ const arrest = (chapter) =>
 // Mark 9:2-4). Then a father brings his son, and Jesus makes him well (Matthew 17:14-18; Mark 9:17-27).
 const mountain = (chapter) =>
   storybook(chapter, "mountain", "Jesus takes three disciples up a high mountain. He shines with bright light, and Moses and Elijah talk with Him. Afterward a father asks Jesus to help his son, and Jesus makes the boy well.", [
-    { from: 1, words: "On a high mountain, Jesus shines with bright light. Moses and Elijah come and talk with Him. Peter, James and John are afraid.", seconds: 13, parts: [
-      paint(sky("day")), paint(hills(118, ["#a9b98a", "#8fa274", "#c4cf9f"])), paint(beam(180, 230), { loop: "twinkle", at: shows(8, 35) }), someone("moses_staff_solemn", 98, { y: 166, size: 96, at: shows(30, 45) }), someone("elijah_awe", 262, { y: 166, size: 94, flip: true, at: shows(30, 45) }), someone("jesus_risen", 180, { y: 160, size: 108 }),
-      someone("peter_sad", 40, { size: 84 }), someone("john_apostle", 322, { size: 82, flip: true }),
-    ] },
+    { from: 1, words: "On a high mountain, Jesus shines with bright light. Moses and Elijah come and talk with Him, and Peter, James and John see it.", seconds: 12, parts: [backdrop("transfiguration")] },
     { from: { "MAT.17": 14, "MRK.9": 14 }, words: "A father asks Jesus to help his son, who has been in great trouble for a long time.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 104, { size: 114 }), someone("man_green_sad", 226, { size: 104, flip: true }), someone("boy_scared", 292, { size: 78, flip: true })] },
     { from: { "MAT.17": 18, "MRK.9": 25 }, words: "Jesus makes the boy well. He takes him by the hand, and the boy stands up.", seconds: 11, parts: [backdrop("boy_restored_mark9")] },
   ]);
@@ -516,11 +510,30 @@ const eutychus = (chapter) =>
     { from: 36, words: "Before Paul sails away, he kneels and prays with his friends. They hug him and cry.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("paul_praying", 180, { size: 108 }), someone("young_man_kneeling_rust", 92, { size: 92 }), someone("young_woman_crying_plum", 282, { size: 100, flip: true })] },
   ]);
 
+// Jesus puts mud on the eyes of a man born blind and sends him to wash in the pool of Siloam (John 9:1-7).
+// Neighbors can hardly believe it (9:8-9). Jesus finds him, and he believes (9:35-38).
+const blind = (chapter) =>
+  storybook(chapter, "blind", "Jesus meets a man who has been blind since he was born. He puts mud on the man's eyes and tells him to wash in a pool. The man washes, and he can see! Later Jesus finds him, and he believes.", [
+    { from: 1, words: "Jesus meets a man who has been blind since he was born. He puts mud on the man’s eyes.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("jesus", 108, { size: 114 }), put("sick_man_sitting_begging", 232, 192, 104, { loop: "breathe" })] },
+    { from: 7, words: "Jesus tells him to wash in the pool of Siloam. The man washes, and he can see!", seconds: 11, parts: [backdrop("man_born_blind_pool")] },
+    { from: 35, words: "Jesus finds him again. The man says, “Lord, I believe,” and he worships Jesus.", seconds: 9, parts: [backdrop("temple_courtyard"), someone("jesus", 112, { size: 114 }), someone("young_man_kneeling_rust", 232, { size: 96, flip: true })] },
+  ]);
+
+// John sees a new heaven and a new earth, and the holy city (Revelation 21:1-2); God wipes away every tear
+// (21:4). The river of life and the tree of life (22:1-2); Jesus says He is coming soon (22:20).
+const newEarth = (chapter) =>
+  storybook(chapter, "newearth", "John sees a new heaven and a new earth, and a shining city. God will live with His people and wipe away every tear. There is a river of life and a tree full of fruit. Jesus says He is coming soon.", [
+    { from: { "REV.21": 1, "REV.22": 1 }, words: (chapter === "REV.21" ? "John sees a new heaven and a new earth, and a shining city from God." : "John sees the river of life, clear as crystal, and the tree of life, full of fruit."), seconds: 12, parts: [backdrop("new_heaven_new_earth")] },
+    { from: { "REV.21": 3, "REV.22": 6 }, words: chapter === "REV.21" ? "God will live with His people. He will wipe away every tear, and no one will be sad or hurt anymore." : "Jesus says He is coming soon, and John writes it all down.", seconds: 10, parts: [paint(sky("dawn")), put("sun", 300, 66, 58, { ...air, loop: "twinkle" }), paint(water(108), { loop: "drift" }), paint(hills(128, ["#d9bd85", "#c9b27c", "#ecd3a0"])), someone("john_revelator_writing_scroll", 180, { size: 120 })] },
+  ]);
+
 export const NEW_TESTAMENT_PAGES = {
   arrest: { caption: "Jesus is taken away, and Peter is afraid", draw: arrest },
   mountain: { caption: "Jesus shines on the mountain and heals a boy", draw: mountain },
   healings: { caption: "Jesus heals and helps people", draw: healings },
   eutychus: { caption: "Paul and the young man in the window", draw: eutychus },
+  blind: { caption: "Jesus helps a man who was born blind", draw: blind },
+  newearth: { caption: "A new heaven and a new earth", draw: newEarth },
   roof: { caption: "Four friends bring a man to Jesus", draw: roof },
   houses: { caption: "Build your house on the rock", draw: houses },
   parables: { caption: "Jesus tells stories about the kingdom of heaven", draw: parables },
