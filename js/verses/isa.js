@@ -138,7 +138,7 @@ export default {
       text: "God offers Ahaz a sign, but Ahaz has already made up his mind and says no. God gives one anyway: a young woman will have a son and call him Immanuel, which means \"God with us.\" Matthew 1 says that Jesus is the one this points to.",
       sides: { ask: "Who was the child in Isaiah 7?",
         share: "Christians agree with Matthew 1 that Jesus is Immanuel, God with us.",
-        differ: "Is this promise only about Jesus, or was there also a child in King Ahaz's own time?",
+        differ: "One view says this is only about Jesus. The other says a child in King Ahaz's own time came first.",
         views: [
           { say: "The child is Jesus and no one else", why: "Only a birth like His fits so great a sign. Isaiah spoke to the whole family of David, not just to Ahaz.", today: [{ who: "Timothy Little", say: "Isaiah gave one prophecy with one meaning, the virgin birth of the Messiah.", url: "https://faith.edu/faith-pulpit/posts/the-virgin-in-isaiah-714/" }], old: [] },
           { say: "A child was born in Isaiah's day, and Jesus is the greater one", why: "Verse 16 speaks of what would happen while the child was still small. So Ahaz saw a sign in his own time, and Jesus brought the full meaning later.", old: [] },
@@ -241,7 +241,7 @@ export default {
       text: "The wolf lies down with the lamb, and a little child leads them. Nobody gets hurt anymore, because the whole earth is full of knowing God.",
       sides: { ask: "When will the wolf live with the lamb?",
         share: "Christians agree that Jesus brings this peace, and that it isn't finished yet.",
-        differ: "Is this peace already here among God's people, or is it still ahead for the whole earth?",
+        differ: "One view says this peace is already here, among God's people. The other says it is still ahead, for the whole earth.",
         views: [
           { say: "It has begun, and the animals are a picture of people", why: "Jesus makes peace now, when people who were enemies become one family.", old: [] },
           { say: "It is still ahead, and it will be real", why: "They expect this when Jesus returns, or on the new earth, with the animals at peace too.", old: [] },
@@ -1479,7 +1479,7 @@ export default {
       text: "God is making everything new. There'll be no more crying. People will build houses and enjoy them, and the wolf and the lamb will eat together. \"Before they call, I will answer.\"",
       sides: { ask: "What are the new heavens and new earth in Isaiah 65?",
         share: "Christians agree that God will make everything new, and that sadness won't last forever.",
-        differ: "Is Isaiah describing now, a thousand years on this earth, or the world to come?",
+        differ: "The first view says Isaiah is describing life now. The second says a long time of peace on this earth. The third says the new earth at the very end.",
         views: [
           { say: "It describes the new life Jesus has already started", why: "Paul says that anyone in Christ is a new creation. It began with Him, and it will be complete when He returns.", old: [] },
           { say: "It describes a long time of peace on this earth after Jesus returns", why: "Verse 20 still speaks of people growing old and dying, so it can't yet be the final new earth.", old: [] },

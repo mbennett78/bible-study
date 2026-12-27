@@ -31,6 +31,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, 
       ["A historical account", "Many hold it is history: Jonah son of Amittai is a real prophet (2 Kings 14:25), and Jesus compared His own resurrection and Nineveh's repentance to Jonah's experience (Matthew 12:39-41).", ["stuartM", "baker", "smithB"]],
       ["A teaching story", "Others read it as an inspired, carefully crafted story, like a parable, meant to challenge Israel's attitude toward the nations, noting its humor and exaggeration.", ["baker"]],
     ],
+    differ: "One view says Jonah's story really happened. The other says it was written to teach, like a parable.",
     common: "All agree the book's message is God's mercy toward all people, including enemies, and His patience with a reluctant servant.",
     bg: [
       ["Running to Tarshish", "God sent Jonah east to Nineveh, but he went down to the port of Joppa and boarded a ship for Tarshish, far to the west, perhaps in Spain (1:3). It was as far as he could go in the opposite direction. The sailors cast lots to find out who was to blame for the storm (1:7).", "good", ["stuartM", "baker"]],

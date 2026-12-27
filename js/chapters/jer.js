@@ -324,6 +324,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
       ["Joseph's legal line, Mary's natural line", "Many note that Matthew traces Joseph's legal line, while Jesus was not Joseph's biological son, and that Luke traces another branch of David's family, so the curse on Jehoiachin's physical descendants is not broken.", ["huey", "harrison"]],
       ["Judgment later softened", "Others point out that the curse applied to Jehoiachin's own sons in his lifetime, and that God later honored his grandson Zerubbabel (Haggai 2:23), showing God's grace beyond judgment.", ["thompsonJ", "lundbom"]],
     ],
+    differ: "One view says the curse still stands, and Jesus isn't under it because Joseph was not His father by birth. The other says the curse was only for Jehoiachin's own time, and God later lifted it.",
     common: "All agree that God kept His promise to David through Jesus, and that Jehoiachin's own sons did not reign.",
     bg: [
       ["Enroll this man as childless", "God said of King Jehoiachin (Coniah) that none of his descendants would sit on David's throne (22:30). Matthew's genealogy lists him (Matthew 1:12) in Joseph's line. Many interpreters note that Jesus was Joseph's legal heir but not his physical son, so the curse did not block His kingship.", "good", ["thompsonJ", "harrison"]],

@@ -55,6 +55,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["Commended for faith, not for the lie", "Many hold that Scripture praises her faith and courage (Hebrews 11:31; James 2:25) without approving the lie.", ["howard", "woudstra"]],
       ["A justified deception", "Others argue that deceiving those set on murder, like the Hebrew midwives (Exodus 1:19), is not the kind of lying the Bible condemns.", ["hess"]],
     ],
+    differ: "One view says Rahab's lie was wrong, and God honored her faith anyway. The other says it wasn't wrong, because she was saving lives.",
     common: "All agree that Rahab, an outsider and a sinner, was saved by faith, joined God's people and became an ancestor of David and Jesus (Matthew 1:5).",
     bg: [
       ["A house on the wall", "Rahab's house was built into Jericho's wall, so she could let the spies down by a rope through her window (2:15). She had hidden them under stalks of flax drying on her roof, a sign it was harvest season. The scarlet cord in her window marked her family for rescue.", "good", ["howard", "hess"]],
@@ -116,6 +117,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["Judgment on long, terrible sin", "God had waited over four hundred years, \"for the iniquity of the Amorites is not yet complete\" (Genesis 15:16). Child sacrifice and other practices brought judgment, as Israel itself would later be judged for the same sins.", ["wright", "howard"]],
       ["War language and focus on military targets", "Others note that ancient war reports used sweeping language (\"leaving no survivors\") alongside statements that many people remained (Judges 1). They argue the commands focused on driving out and on military strongholds.", ["copan", "hess"]],
     ],
+    differ: "One view says God ordered everyone in these cities killed, as judgment for great evil. The other says the words were how people talked about war then, and the real targets were armies and forts.",
     common: "All agree this was a unique moment in history, not a pattern for God's people today; that God judges sin justly and spared those like Rahab who turned to Him; and that Jesus calls His followers to love their enemies.",
     refs: [["HEB.11", "Hebrews 11:30-31", "By faith the walls of Jericho fell"], ["GEN.15", "Genesis 15:16", "The iniquity of the Amorite"], ["1KI.16", "1 Kings 16:34", "Hiel rebuilds Jericho"]],
   },
@@ -174,6 +176,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["Light, darkness or a sign", "Others note that the Hebrew for \"stand still\" can mean \"be silent\" or \"stop shining,\" and suggest God kept the hot sun hidden by the storm, or gave a sign in the sky that meant victory.", ["hess", "woudstra"]],
       ["Poetic language", "Some note it is quoted from a book of poetry, and read it as the vivid language of a song about a God-given victory.", ["butler"]],
     ],
+    differ: "One view says the day really got longer. Another says the sun was hidden, or gave a sign. The third says it is poetry about a great victory.",
     common: "All agree God answered Joshua's prayer and fought for Israel that day in a way no one had ever seen.",
     bg: [["The sun stood still", "During the battle for Gibeon, Joshua prayed, and \"the sun stopped in the middle of the sky\" (10:13), a scene quoted from the lost Book of Jashar. Believers have explained it in different ways: a lengthened day, a darkened sky that brought relief from heat, or poetic language for a great victory. All agree God fought for Israel (10:14).", "good", ["howard", "hess"]]],
     refs: [["HAB.3", "Habakkuk 3:11", "Sun and moon stood still in their places"], ["ISA.28", "Isaiah 28:21", "As in the valley of Gibeon"]],

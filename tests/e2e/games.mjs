@@ -43,7 +43,8 @@ try {
   await page.waitForTimeout(800);
   const g = (sel) => page.$(`dialog.game ${sel}`);
   const txt = (sel) => page.$eval(`dialog.game ${sel}`, (e) => e.textContent.trim()).catch(() => "");
-  const choices = () => page.$$eval("dialog.game [data-pick] .g-choice", (cs) => cs.map((c) => c.textContent));
+  const choices = () =>
+    page.$$eval("dialog.game [data-pick] .g-choice", (cs) => cs.map((c) => c.textContent));
   const pickText = (text, right) =>
     page.$$eval(
       "dialog.game [data-pick]",

@@ -73,7 +73,7 @@ try {
   await page.waitForTimeout(200);
 
   // In the middle of a game.
-  await page.evaluate(() => document.querySelector("#qmGames").click());
+  await page.evaluate(() => document.querySelector(".tabbar .games-entry").click());
   await page.waitForTimeout(300);
   await page.$eval('dialog.quest [data-mode="solo"]', (b) => b.click());
   await page.waitForTimeout(200);

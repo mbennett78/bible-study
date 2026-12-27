@@ -85,6 +85,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["Persistent rejection", "Many explain it as a settled, ongoing refusal to accept the Spirit's work in Jesus, calling God's work evil, rather than a single careless word.", ["france", "stein"]],
       ["Specific to that moment", "Others stress the setting: scribes who saw Jesus' power and still called it Satan's. Mark adds the reason in 3:30.", ["lane"]],
     ],
+    differ: "One view says this sin is refusing God for a lifetime, so it can still happen today. The other says it was what these scribes did, seeing Jesus' miracles in person and calling them Satan's work.",
     common: "All agree that someone worried they have committed it shows a tender heart toward God, the opposite of what Jesus described.",
     bg: [
       ["The Herodians", "The Herodians were supporters of Herod's family, who ruled for Rome. The Pharisees usually had little in common with them, so their plotting together (3:6) shows how much both groups felt threatened by Jesus.", "good", ["lane", "france"]],
@@ -254,6 +255,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["Both AD 70 and the end", "Many see two horizons: the near destruction of Jerusalem in AD 70 and Christ's future return, with the first a preview of the second.", ["stein", "lane"]],
       ["Mostly AD 70", "Some read most of the chapter, including the cloud language, as Old Testament style imagery for the judgment on Jerusalem in AD 70, with the final return in view at verse 32.", ["france"]],
     ],
+    differ: "One view says the chapter is about AD 70 and also Jesus' return. The other says almost all of it is about AD 70, until verse 32.",
     common: "All agree Jesus foretold the temple's fall, will return in glory, and calls His followers to be faithful and ready.",
     bg: [
       ["Fleeing to the mountains", "When the Romans surrounded Jerusalem in AD 66-70, many died in the siege. The church historian Eusebius, writing about AD 325, says the Jerusalem Christians had been warned and fled across the Jordan to the town of Pella.", "good", ["france", "lane"]],
@@ -310,6 +312,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
       ["Added later", "Most textual scholars think verses 9-20 were added in the 100s, drawing on the other Gospels and Acts, to give a fuller ending. Many Bibles mark them with brackets or a note.", ["metzger", "france", "stein"]],
       ["Original or very early", "Some argue the verses are original or represent very early church tradition, noting their wide spread and use by second-century writers such as Irenaeus.", ["lane"]],
     ],
+    differ: "One view says Mark stopped at verse 8, and someone else added the rest. The other says verses 9 to 20 are from Mark or nearly as old.",
     common: "Every event in verses 9-20 is also reported elsewhere in the New Testament, so no teaching depends on this passage alone.",
     bg: [
       ["Rolling-stone tombs", "Most tombs in Jesus' day were closed with a square block, but a few belonging to wealthy families had a large disk-shaped stone rolled in a groove. Joseph of Arimathea was a rich member of the Council (15:43; Matthew 27:57), so his tomb fits that description.", "good", ["france", "lane"]],

@@ -61,7 +61,7 @@ export default {
       text: "God promises that if His people are humble, pray and turn back to Him, He will hear and forgive. Christians love this promise. It was made to Israel first.",
       sides: { ask: "Who is this promise for?",
         share: "God spoke these words to Israel, about their temple and their land. Christians agree that God still hears people who are humble and turn to Him (James 4:6-10).",
-        differ: "Is this a promise only to Israel, or one that any nation can claim?",
+        differ: "One view says God made this promise to Israel and no one else. The other says any people can claim it.",
         views: [
           { say: "It was a promise to Israel only", why: "It belongs to God's covenant with Israel, about its temple and its land. No other nation has that covenant. We still learn what God is like, and churches can still repent.", today: [{ who: "Steve Bateman", say: "God made this promise to Israel, not to the United States. It still calls the church to repent.", url: "https://www.thegospelcoalition.org/article/god-promise-bless-america/" }], old: [] },
           { say: "Any people who humble themselves can claim it", why: "God doesn't change. If His people in any country humble themselves, pray and turn from evil, they can ask Him to heal their land too.", old: [] },

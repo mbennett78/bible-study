@@ -41,7 +41,7 @@ export default {
       text: "God says that He'll pour out His Spirit on sons and daughters, old and young, and servants too. Whoever calls on the LORD will be saved. Peter reads this out loud in Acts 2.",
       sides: { ask: "When did this promise come true?",
         share: "Christians agree that Peter used these words on the Day of Pentecost, and that God gives His Spirit to people who follow Jesus.",
-        differ: "Has all of this already happened, or are the signs in the sky still ahead?",
+        differ: "One view says all of it has already happened. The other says the signs in the sky are still ahead.",
         views: [
           { say: "All of it came true at Pentecost", why: "Peter said that this was what Joel had spoken of. The dark sun and the other signs are the prophets' picture language for a day when God acts.", old: [] },
           { say: "The Spirit came at Pentecost, and the signs are still to come", why: "The promise began that day. The signs in the sky belong to the day when Jesus returns.", old: [] },

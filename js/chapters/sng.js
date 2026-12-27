@@ -35,6 +35,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["A celebration of married love", "Many today read it first as poetry honoring the love of husband and wife as God's good gift, consistent with Genesis 2, while also seeing it reflect the greater love of God for His people.", ["longmanS", "garrett", "carr"]],
       ["A picture of God and His people", "For much of history, Jewish readers saw it as a picture of God's love for Israel and Christians as Christ's love for the church, and many still emphasize this reading alongside the plain one.", ["duguid"]],
     ],
+    differ: "One view says the Song is about a husband and wife. The other says it is about God's love for His people.",
     common: "All agree love and faithfulness in marriage are good gifts of God, and that human love at its best points to God's own love.",
     bg: [
       ["Dark like the tents of Kedar", "\"I am dark, yet lovely... like the tents of Kedar\" (1:5). Kedar was a tribe of desert herders whose tents were woven from black goat hair. Working outdoors in the vineyards had darkened her skin (1:6).", "good", ["longmanS", "carr"]],

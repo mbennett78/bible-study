@@ -381,7 +381,7 @@ export default {
       text: "Jeremiah watches a potter at work. The pot goes wrong in his hands, so he makes it into a new one. God says that He can do that with a nation. If people turn around, He'll change what He had planned.",
       sides: { ask: "What does the potter teach us about God's choice and ours?",
         share: "Christians agree that God is in charge, that He's patient, and that He wants people to turn to Him.",
-        differ: "Does the change begin with God's hands, or with how the people answer Him?",
+        differ: "One view says God decides first, and people change because of it. The other says people answer God first, and He shapes them by their answer.",
         views: [
           { say: "God decides, and He shapes people as He chooses", why: "The clay can't shape itself. Any good change in us begins with Him and is His work.", old: [] },
           { say: "God shapes people by how they answer Him", why: "In verses 7-10 God says that if a nation turns, He will change what He planned. So what people choose really matters to what happens next.", old: [] },
@@ -645,7 +645,7 @@ export default {
       text: "God promises a new covenant. This time He'll write His ways on people's hearts instead of on stone. Everyone will know Him, and He won't remember their sins. Jesus spoke of the new covenant at the Last Supper, and Hebrews 8 quotes this whole passage.",
       sides: { ask: "Who is the new covenant for?",
         share: "Christians agree that Jesus brought the new covenant, and that God forgives and changes people through it.",
-        differ: "Is this promise now kept in the church, or does part of it still wait for the nation of Israel?",
+        differ: "One view says the promise is kept now, in the church. The other says part of it still waits for the nation of Israel.",
         views: [
           { say: "It is kept now, in the church", why: "Hebrews 8 uses these words for Christians. Jewish and non-Jewish believers are one people in Christ, and the promise belongs to them all.", old: [] },
           { say: "The church shares in it now, and Israel as a nation will too", why: "Jeremiah names Israel and Judah, and he goes on to say that they will always be a nation. So they expect God to keep it with them as well.", old: [] },

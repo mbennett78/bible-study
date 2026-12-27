@@ -27,6 +27,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["Ezra or his circle", "Jewish tradition named Ezra, and the end of 2 Chronicles is repeated at the start of Ezra.", ["thompson"]],
       ["An unnamed writer about 400-350 BC", "Many scholars think a separate writer, often called \"the Chronicler,\" wrote after the return, perhaps a Levite, since the book has so much interest in temple worship.", ["japhet", "williamson"]],
     ],
+    differ: "One view says Ezra wrote Chronicles. The other says it was a later writer whose name we don't know.",
     common: "All agree it was written after the exile to encourage God's people that His promises to David and His worship at the temple still stood.",
     bg: [["From Adam to Israel", "Chronicles begins with nine chapters of family lists, starting with Adam. In the Hebrew Bible, Chronicles is the last book, so the Old Testament ends by retelling the whole story from the beginning, reminding returned exiles that they belonged to God's long plan.", "good", ["selman", "williamson"]]],
     refs: [["GEN.5", "Genesis 5", "Adam to Noah"], ["LUK.3", "Luke 3:23-38", "Jesus' line back to Adam"], ["MAT.1", "Matthew 1:1-17", "The genealogy of Jesus"]],

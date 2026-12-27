@@ -281,6 +281,7 @@ test("fuller notes cover every verse in order, stay short, and name the books th
           n.sides.ask &&
             n.sides.share &&
             n.sides.differ &&
+            !n.sides.differ.includes("?") && // says where they part, and doesn't ask
             n.sides.views.length > 1 &&
             n.sides.views.every((w) => w.say && w.why),
           `${key}:${n.v[0]} sides`,

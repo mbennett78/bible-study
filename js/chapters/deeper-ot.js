@@ -294,7 +294,7 @@ const chapters = {
   },
   "GEN.22": {
     views: [["The binding of Isaac", "Jewish people call this story the Akedah, which means \"the binding.\" Many synagogues read it at Rosh Hashanah, the Jewish New Year. A ram's horn, called a shofar, is blown then, and it calls to mind the ram that took Isaac's place. Jewish tradition honors Abraham for his trust in God.", ["web_akedah"], true],
-      ["Abraham's son in Islam", "Muslims remember this story each year at a holiday called Eid al-Adha. The Quran tells it in chapter 37 without naming the son. Most Muslims understand him to be Ishmael, and they honor Abraham for being willing to obey God.", ["web_eid"], true]],
+      ["What Muslims believe about Abraham's son", "The Bible names the son as Isaac (22:2). The Quran tells the story in chapter 37 without naming him, and most Muslims believe that he was Ishmael. They remember the story each year at a holiday called Eid al-Adha, and they honor Abraham for being willing to obey God.", ["web_eid"], true]],
     v: [
       ["22:2", "Take your son, God said, your only son Isaac", "The first time the word \"love\" appears in the Bible. Each phrase makes the test harder. Christians hear an echo in John 3:16.", "scripture", ["wenham2", "waltkeG"]],
       ["22:6", "Abraham took the wood for the burnt offering and placed it on his son Isaac", "Isaac carries the wood up the mountain, as Jesus later carried His cross.", "good", ["kidnerG"]],

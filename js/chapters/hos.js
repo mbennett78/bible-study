@@ -35,6 +35,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["A real marriage", "Most read it as Hosea's actual marriage: either Gomer was already immoral, or (as many think) she became unfaithful later, and \"a prostitute as your wife\" describes how it would turn out.", ["garrettH", "stuartM", "hubbardD"]],
       ["A vision or acted parable", "Some older interpreters thought the marriage happened only in a vision, finding it hard to believe God would command it.", ["hubbardD"]],
     ],
+    differ: "One view says Hosea really married Gomer. The other says it happened only in a vision.",
     common: "All agree the main point is God's faithful, suffering love for an unfaithful people.",
     bg: [
       ["Children with message names", "God told Hosea to marry Gomer, and their children's names were messages: Jezreel, Lo-ruhamah (\"not pitied\"), and Lo-ammi (\"not My people\") (1:4-9). Then God promised to reverse them. Paul quotes this about Gentiles becoming God's people (Romans 9:25-26).", "strong", ["stuartM", "garrettH"]],
