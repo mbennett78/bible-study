@@ -1192,16 +1192,18 @@ const STORY_ART = {
 
 
 const STORIES = {
+  offering: ["LEV.1"], nicodemus: ["JHN.3"], asks: ["MAT.11"], forgiven: ["LUK.7"], creatures: ["REV.4"], greatest: ["MAT.22"], gamaliel: ["ACT.5"], corinth: ["ACT.18", "1CO.1"], chains: ["PHP.1", "COL.4", "PHM.1"],
+  love: ["1CO.13"], marriage: ["EPH.5"], home: ["COL.3"], armor: ["EPH.6"], beast: ["REV.13"],
   creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
-  basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.32", "EXO.34", "DEU.5"],
+  basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.34", "DEU.5"],
   jordan: ["JOS.3"], walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
   manger: ["MAT.1"], magi: ["MAT.2"], storm: ["MAT.8", "MRK.4", "LUK.8"], water: ["MAT.14"], loaves: ["MRK.6", "LUK.9", "JHN.6"], fourthousand: ["MAT.15", "MRK.8"], breakfast: ["JHN.21"],
   nets: ["LUK.5"], zacchaeus: ["LUK.19"], prodigal: ["LUK.15"], sheep: ["PSA.23", "JHN.10"], samaritan: ["LUK.10"],
   cross: ["MAT.27", "MRK.15", "LUK.23", "JHN.19"], tomb: ["MAT.28", "MRK.16", "LUK.24", "JHN.20"], pentecost: ["ACT.2"], ship: ["ACT.27"],
   baptism: ["MAT.3", "MRK.1", "LUK.3"], cana: ["JHN.2"], lazarus: ["JHN.11"], palms: ["MAT.21", "MRK.11", "JHN.12"], supper: ["MAT.26", "MRK.14", "LUK.22", "JHN.13"], damascus: ["ACT.9"],
   esther: ["EST.2", "EST.4", "EST.5", "EST.7", "EST.8"], samson: ["JDG.13", "JDG.14", "JDG.15", "JDG.16"], elisha: ["2KI.2"], naaman: ["2KI.5"], wall: ["NEH.2", "NEH.3", "NEH.4", "NEH.6"],
-  sermon: ["MAT.5", "MAT.6", "MAT.7", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45", "GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
-  abram: ["GEN.12"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
+  sermon: ["MAT.5", "MAT.6", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45", "GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
+  abram: ["GEN.12"], ravens: ["1KI.17"], bones: ["EZK.37"], roof: ["MRK.2"], healings: ["MAT.9"], mountain: ["MAT.17", "MRK.9"], arrest: ["JHN.18"], eutychus: ["ACT.20"], blind: ["JHN.9"], cain: ["GEN.4"], rock: ["EXO.17"], spies: ["NUM.13"], balaam: ["NUM.22"], writing: ["DAN.5"], potter: ["JER.18"], whisper: ["1KI.19"], newearth: ["REV.21", "REV.22"], bethesda: ["JHN.5"], mercy: ["JHN.8"], calling: ["MAT.4"], houses: ["MAT.7"], parables: ["MAT.13"], ready: ["MAT.25"], patmos: ["REV.1"], calf: ["EXO.32"], rooftop: ["2SA.11"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
   jairus: ["MRK.5"], well: ["JHN.4"], lostsheep: ["MAT.18"], lepers: ["LUK.17"], ascension: ["ACT.1"], gate: ["ACT.3"],
   annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], solomon: ["1KI.3"],
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
