@@ -180,7 +180,7 @@ async function run([label, viewport]) {
   );
 
   // 7. The split screen: devotional
-  await page.click("#splitBtn");
+  await page.click('[data-readmode="split"]');
   await page.waitForTimeout(400);
   await page.selectOption(".sp-pick", "devotional");
   await page.waitForTimeout(300);
@@ -261,7 +261,7 @@ async function run([label, viewport]) {
       !(await page.$("#devotionInner textarea")) &&
       /locked/.test(text),
   );
-  await page.click("#splitBtn");
+  await page.click('[data-readmode="split"]');
   await page.selectOption(".sp-pick", "journal");
   says("locked: no journal in the split screen", !(await page.$("#spText")));
 
