@@ -24,6 +24,45 @@ function passingFlock() {
   );
   setTimeout(() => sc.querySelector(".m-flock")?.remove(), 9500);
 }
+
+/* ---------- Pictures rest when nobody can see them ---------- */
+// Every kind of picture that can move. The same list is in styles/looks.css, "Resting pictures".
+const MOVING_ART = ".scene, .fish-strip, .flourish, .corner-sprig, .moving-story, .picture-book, #vines";
+
+// Pauses pictures that are scrolled out of sight or behind an open window, so the phone's effort
+// goes to the Bible text. They carry on from the same spot when they're seen again.
+//   1. Watch each picture: out of sight means it rests.
+//   2. When the page changes, watch the pictures that were just drawn.
+//   3. When a window opens on top, everything behind it rests.
+function restUnseenPictures() {
+  if (!window.IntersectionObserver) return; // very old browsers: pictures simply keep moving
+  const inSight = new IntersectionObserver(
+    (seen) => seen.forEach((s) => s.target.classList.toggle("resting", !s.isIntersecting)),
+    { rootMargin: "60px" },
+  );
+  let watched = new Set(),
+    waiting = false;
+  const look = () => {
+    waiting = false;
+    const now = new Set(document.querySelectorAll(MOVING_ART));
+    watched.forEach((el) => now.has(el) || inSight.unobserve(el));
+    now.forEach((el) => watched.has(el) || inSight.observe(el));
+    watched = now;
+    document.documentElement.classList.toggle("covered", Boolean(document.querySelector("dialog:modal")));
+  };
+  const lookSoon = () => {
+    if (waiting) return;
+    waiting = true;
+    setTimeout(look, 100); // once per burst of changes
+  };
+  new MutationObserver(lookSoon).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["open"],
+  });
+  look();
+}
+
 /* ---------- Kids' storybook: tap surprises ---------- */
 
 // Starts the extra motion. Runs once, when the app starts.
@@ -57,6 +96,7 @@ function hopInBook(book, x, y) {
 }
 
 export function initLively() {
+  restUnseenPictures();
   (function flockLater() {
     setTimeout(
       () => {

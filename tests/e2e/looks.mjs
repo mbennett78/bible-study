@@ -219,14 +219,29 @@ const runs = {
       (await look(third.page)) === "lighthouse",
       await look(third.page),
     );
-    await pick(phone.page, "chapel");
+    // The last look chosen, on any device, wins everywhere, even over an earlier pick of Nativity.
+    await pick(phone.page, "nativity");
     await backUp(phone.page);
+    await pick(ipad.page, "chapel");
     await backUp(ipad.page);
-    await reopen(ipad.page);
+    await reopen(phone.page);
     check(
-      "each device keeps the look picked on it",
-      (await look(ipad.page)) === "lighthouse" && (await look(phone.page)) === "chapel",
+      "the last look chosen replaces an earlier pick on the other device",
+      (await look(phone.page)) === "chapel",
+      await look(phone.page),
     );
+    await phone.page.click("#acctBtn");
+    await phone.page.waitForTimeout(200);
+    await phone.page.click("#acctOut");
+    await phone.page.waitForTimeout(1500);
+    await signIn(phone.page);
+    check(
+      "it holds after signing out and in, and in the account",
+      (await look(phone.page)) === "chapel" && fake.backups.ann.data.style === "chapel",
+      `${await look(phone.page)} ${fake.backups.ann.data.style}`,
+    );
+    await reopen(phone.page, AFTER);
+    check("and in January", (await look(phone.page)) === "chapel", await look(phone.page));
     for (const d of [phone, ipad, third]) await d.ctx.close();
   },
   async "accounts from before"() {
