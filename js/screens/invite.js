@@ -60,9 +60,8 @@ export function applyInvite(d) {
   if (Array.isArray(d.x) && d.x.length && !(store.get("extraBibles") || []).length)
     store.set("extraBibles", d.x.filter((b) => b && b.id && b.label).slice(0, MAX_EXTRA_BIBLES));
   if (d.to && !store.get("name").trim()) store.set("name", d.to);
-  if (d.look && !(store.get("setup") || {}).look) {
-    store.set("style", d.look);
-  }
+  // The invite's look is only a starting point: it never replaces one they chose.
+  if (d.look && !(store.get("setup") || {}).look && !store.get("lookPicked")) store.set("style", d.look);
   const ki = $("#apiBibleKey");
   if (ki && d.k && d.k !== FAMILY) ki.value = d.k;
 }

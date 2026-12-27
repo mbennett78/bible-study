@@ -156,6 +156,7 @@ const BOOK_KINDS = {
   gratitude: ["Thankful", "a gratitude journal"],
   bible: ["Bible Thoughts", "a Bible journal"],
   church: ["My Notes", "notes"],
+  resolution: ["My Resolution", "a resolution"],
 };
 
 // The choices beside "Print my book".
@@ -165,6 +166,7 @@ export const PRINT_WHAT = {
   gratitude: "thankful for",
   bible: "Bible thoughts",
   church: "notes",
+  resolution: "resolution",
 };
 
 // Makes a printed journal. Step by step:

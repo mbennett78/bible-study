@@ -70,6 +70,7 @@ export const GUIDE = [
     "Tap 📋 Use a guide for SOAP (Scripture, Observation, Application, Prayer) or ACTS prayer headings to write under. 🔍 Search my journal finds any old entry.",
     "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it or print it. Tap its 🗑, or swipe it left, to delete it. Deleted something by mistake? Tap Undo. Print prints just what's on the list.",
     "Your words save as you type, even without a signal.",
+    "🌱 From December 26 through January, the Journal page has a small line for adding a New Year's resolution, if you'd like one. It stays with your journal for the year, with a place to say how it's going or write about it. If you don't add one, the line goes away by itself.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
     "Want privacy? Set a passcode in Settings, under Privacy, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
