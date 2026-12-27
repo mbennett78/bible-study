@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_teleton: { text: "Standing stone at Tel Eton, a study by Avraham Faust of Bar-Ilan University, reported by JNS (2026)", url: "https://www.jns.org/feature/2-700-year-old-standing-stone-may-offer-new-evidence-of-king-hezekiahs-religious-reforms" },
   selman: "Martin J. Selman, 2 Chronicles, Tyndale Old Testament Commentaries (InterVarsity Press, 1994).",
   thompson: "J. A. Thompson, 1, 2 Chronicles, New American Commentary 9 (Broadman & Holman, 1994).",
   japhet: "Sara Japhet, I and II Chronicles, Old Testament Library (Westminster John Knox, 1993).",
@@ -364,7 +365,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["31:10", "We have had enough to eat, and there is plenty left over", "The chief priest reports, \"We have had enough to eat, and there is plenty left over, because the LORD has blessed His people.\""],
       ["31:21", "He acted with all his heart", "In everything he began for God's house, the law and the commandments, Hezekiah sought God and worked with all his heart, and he prospered."],
     ],
-    bg: [["Heaps of gifts", "The people brought so much grain, oil, honey and tithes that it lay in heaps from the third month to the seventh (31:5-7). Hezekiah had storerooms prepared in the temple to hold it all (31:11).", "good", ["selman", "thompson"]]],
+    bg: [["Heaps of gifts", "The people brought so much grain, oil, honey and tithes that it lay in heaps from the third month to the seventh (31:5-7). Hezekiah had storerooms prepared in the temple to hold it all (31:11).", "good", ["selman", "thompson"]],
+      ["A recent find: a stone laid to rest", "In 2026 a study described a tall standing stone from a large house at Tel Eton, in Judah. Someone had laid it on its side and built it into a platform before Assyria destroyed the town in the late 700s BC. The archaeologist, Avraham Faust, thinks this fits Hezekiah's time, when sacred pillars were taken down (31:1). He doesn't say that it proves it.", "debated", ["web_teleton"]],
+    ],
     refs: [["MAL.3", "Malachi 3:10", "Bring the whole tithe"], ["2CO.9", "2 Corinthians 9:6-8", "God is able to make all grace abound"]],
   },
   32: {

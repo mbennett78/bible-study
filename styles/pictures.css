@@ -476,9 +476,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 .theme-scene .cl-cross rect { fill: #4a3f36; }
 .th-hill { fill: #8e9f86; }
 .th-hill.far { fill: #c3cfbf; }
-.dove path { fill: #ffffff; stroke: #9aa39b; stroke-width: .6; stroke-linejoin: round; }
-.dove-eye { fill: #3a3430; }
-.theme-sage .cl-cross rect { fill: #3f5446; }
 
 /* Nativity and Christmas */
 .sky-dot { fill: #fff7dc; opacity: .8; }
@@ -561,22 +558,7 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
   .nat-star .twinkle, .nat-star .star-glow, .sky-dot { animation: none !important; }
 }
 
-/* Sage spring garden */
-.theme-sage .th-hill { fill: #a9c29a; }
-.theme-sage .th-hill.far { fill: #cddcc4; }
-.theme-sage .cl-cross rect { fill: #4d5d48; }
-.spring-sun { fill: #fbeec2; opacity: .9; }
-.blossom.a { fill: #f2c9cf; }
-.blossom.b { fill: #f7dde0; }
-.blossom.c { fill: #e9b3bd; }
-.petal-dot { fill: #ffffff; opacity: .8; }
-.olive-canopy { fill: #8fa27f; }
-.olive-canopy.hi { fill: #a3b493; }
 .theme-scene .trunk, .theme-strip .trunk { fill: #7a6250; stroke: #7a6250; }
-.stream { stroke: #b9d4dc; opacity: .9; }
-.spring-bloom.a { fill: #ffffff; }
-.spring-bloom.b { fill: #f2c9cf; }
-.spring-bloom.c { fill: #f1d88a; }
 
 /* Thanksgiving: the Lord's Supper */
 .theme-fall .cl-cross rect { fill: #5a3a26; }
@@ -649,8 +631,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
    leaves float down, candles flicker. Slow and soft; nothing flashes. */
 .m-bird { stroke: color-mix(in srgb, var(--text) 70%, transparent); }
 .theme-christmas .m-bird, .theme-nativity .m-bird { stroke: #f4ead2; }
-.m-petal { fill: #f2c9cf; }
-.theme-sage .m-petal { fill: #f7d6dc; }
 .m-drift { opacity: 0; }
 :root[data-graphics="full"] .m-sway {
   transform-box: fill-box;
@@ -664,11 +644,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: mFlap .55s ease-in-out infinite alternate;
-}
-:root[data-graphics="full"] .dove > path:nth-child(2) {
-  transform-box: fill-box;
-  transform-origin: 30% 100%;
-  animation: mWing 1.1s ease-in-out infinite alternate;
 }
 :root[data-graphics="full"] .m-drift { animation: mDrift var(--dd, 10s) linear var(--md, 0s) infinite; }
 :root[data-graphics="full"] .m-glow { animation: mGlow 9s ease-in-out infinite; }
@@ -691,7 +666,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 @keyframes mSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.8deg); } }
 @keyframes mGlide { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes mFlap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
-@keyframes mWing { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
 @keyframes mDrift {
   0% { opacity: 0; transform: translate(0, 0) rotate(0); }
   10% { opacity: 1; }
@@ -723,7 +697,7 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
 @keyframes mGarland { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
 :root:not([data-graphics="full"]) .m-drift { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .m-sway, .m-glide, .m-bird, .dove > path, .m-glow, .flame, .candle-glow, .m-graze, .m-garland {
+  .m-sway, .m-glide, .m-bird, .m-glow, .flame, .candle-glow, .m-graze, .m-garland {
     animation: none !important;
   }
   .m-drift { display: none; }
