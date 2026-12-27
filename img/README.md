@@ -9,6 +9,7 @@ when something on the page needs them.
 | `nativity/` | The Nativity look and Christmas card, in layers so the star can sparkle: the land, the star and the borders. `tools/paint-nativity.py` cuts them from the full artwork | `js/art/art.js`, `js/art/christmas.js`, `styles/looks.css` |
 | `season/` | The paintings of the look that changes through the year | `seasonSrc()` in `js/art/art.js` |
 | `holidays/` | Characters, frames and trims for the games, one folder per season. `…-lids` is the same character with its eyes closed, so it can blink | `js/games/season-art.js` |
+| `journal/` | Olive trees and crosses for the journal book: its cover, and the foot of each page. SVG, so they print sharp | `js/screens/journal-book.js` |
 | `kids/` | Characters, animals and props for the kids' storybooks, on clear backgrounds. `noah_praying.webp` is Noah in a praying pose | `js/art/picture-book.js` and the `pages-…` files beside it |
 | `maps/` | Shaded land for the maps at four zoom levels, made by `tools/build-map-relief.py` | `js/screens/maps.js` |
 

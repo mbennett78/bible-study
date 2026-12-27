@@ -71,6 +71,12 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
+    keys: /(see|open|show|read|print).*my journal|handwritten|journal book/,
+    say: "Tap 📖 See my journal on the Journal page. It opens like a book, handwritten or typed, and Print puts the same pages on paper.",
+    go: ["journal", "[data-see-journal]"],
+    label: "Show me",
+  },
+  {
     keys: /table of contents|(find|see|sort|list|delete).*(my |old |past )(notes|entries|journal)|everything i('ve| have)? wr(ote|itten)/,
     say: "Tap 📑 Everything I've written, on the Journal or Notes page. It lists it all by date. Tap one to read it, change it or delete it.",
     go: ["journal", ".written-go"],

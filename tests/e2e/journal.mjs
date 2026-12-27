@@ -64,9 +64,8 @@ try {
     (await texts("#diaryToday .add-entry b")).join() === "＋ Journal,＋ Notes",
   );
   check(
-    "nothing written: no prayer, thanks or Bible thoughts in the filters or print choices",
-    (await texts("#journalList [data-jf]")).join() === "All,Journal,Notes" &&
-      (await texts("#bookWhat option")).join() === "everything,journal,notes",
+    "nothing written: no prayer, thanks or Bible thoughts in the filters",
+    (await texts("#journalList [data-jf]")).join() === "All,Journal,Notes",
   );
   await page.click('#diaryToday [data-add="day"]');
   await page.waitForTimeout(300);
@@ -108,9 +107,8 @@ try {
     ),
   );
   check(
-    "and can still be picked in the filters and print choices",
-    (await texts("#journalList [data-jf]")).join() === "All,Journal,Prayer,Gratitude,Bible thoughts,Notes" &&
-      (await page.$$("#bookWhat option")).length === 6,
+    "and can still be picked in the filters",
+    (await texts("#journalList [data-jf]")).join() === "All,Journal,Prayer,Gratitude,Bible thoughts,Notes",
   );
   check("but their Add buttons stay gone", (await page.$$("#diaryToday .add-entry")).length === 2);
   await page.click('#journalList [data-jf="prayer"]');
@@ -321,7 +319,9 @@ try {
       window.__printed = true;
     };
   });
-  await page.click("#makeBook");
+  await page.click(".keepsake-row [data-print-choose]");
+  await page.click(".print-chooser [data-value=both]");
+  await page.click(".print-chooser [data-go]");
   await page.waitForTimeout(300);
   check(
     "print offers paper or sending to Docs or Drive",
@@ -330,22 +330,21 @@ try {
   await page.click(".send-sheet [data-how=print]");
   await page.waitForTimeout(600);
   const book = await page.textContent("#printBook");
-  check(
-    "book: titled My Journey, a journal by Mary",
-    /My Journey/.test(book) && /a journal by Mary/.test(book),
-  );
+  check("book: titled My Journey, by Mary", /My Journey/.test(book) && /by Mary/.test(book));
   check(
     "book: entries by day, with the verse of the day",
     ["Grandma's surgery", "Grandpa's new job", "warm bread", "Nicodemus came"].every((t) =>
       book.includes(t),
     ) &&
-      /The verse for/.test(book) &&
+      (await page.$$("#printBook [data-verse-day] cite")).length > 0 &&
       (await page.evaluate(() => window.__printed === true)),
   );
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await page.waitForTimeout(300);
-  await page.selectOption("#bookWhat", "gratitude");
-  await page.click("#makeBook");
+  await page.mouse.click(5, 400);
+  await page.click(".keepsake-row [data-print-choose]");
+  await page.click(".print-chooser [data-value=gratitude]");
+  await page.click(".print-chooser [data-go]");
   await page.waitForTimeout(300);
   await page.click(".send-sheet [data-how=print]");
   await page.waitForTimeout(600);
@@ -354,7 +353,7 @@ try {
     "book: earlier thanks can be printed on their own",
     /warm bread/.test(thanks) && /Family at the table/.test(thanks) && !/Grandpa/.test(thanks),
   );
-  check("book: has the picture header", Boolean(await page.$("#printBook .pb-art svg")));
+  check("book: has the crosses and olive trees", Boolean(await page.$("#printBook .jb-cover .jb-art")));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
 } catch (e) {

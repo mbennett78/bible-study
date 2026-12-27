@@ -161,6 +161,15 @@ const POPUPS = [
     ".print-chooser",
   ],
   [
+    "see my journal",
+    async (p) => {
+      await view(p, "journal");
+      await p.evaluate(() => document.querySelector("[data-see-journal]").click());
+      await p.waitForTimeout(200);
+    },
+    ".journal-viewer",
+  ],
+  [
     "print or send",
     async (p) => {
       await view(p, "settings");
