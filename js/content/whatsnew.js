@@ -5,6 +5,7 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "🎨 Five new looks: Peacocks, Country Farms, Crosses, Woodland Trail and Rose Courtyard. They're in Settings, under Appearance.",
       "📝 Quick notes: tap the ＋ Note tab beside the Bible text and start typing. A small 📝 shows on chapters you have notes on.",
       "🗂️ Sort or print your notes by date or by book and chapter, or show just one book. Tap 🗑 or swipe left to delete, with Undo.",
       "✕ Every page has a Close button that takes you back to where you were.",
