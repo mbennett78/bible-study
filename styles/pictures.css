@@ -297,6 +297,11 @@
 }
 .fish-flourish { width: 200px; height: 55px; }
 
+/* Motion rests when nobody can see it, which keeps reading quick and saves the battery:
+   the little picture under a chapter until it is scrolled to, and everything behind an open window. */
+#flourish { content-visibility: auto; contain-intrinsic-height: 60px; }
+:root:has(dialog:modal) :is(main, #vines, #mascot) * { animation-play-state: paused !important; }
+
 /* Olive branches framing the app on both sides */
 .vine {
   position: fixed;

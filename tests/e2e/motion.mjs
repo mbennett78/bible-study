@@ -126,6 +126,38 @@ try {
     check("Thanksgiving: candles flicker", flames >= 4, String(flames));
     await ctx.close();
   }
+  // Motion nobody can see rests, so reading stays quick.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route(/js\/config\.js/, (r) =>
+      r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+    );
+    await ctx.addInitScript(() =>
+      localStorage.setItem(
+        "bible-study:v1",
+        JSON.stringify({ setup: { done: true }, style: "animated", lookPicked: true, graphics: "lively" }),
+      ),
+    );
+    const page = await ctx.newPage();
+    await page.goto(site.url);
+    await page.waitForTimeout(700);
+    const behind = () =>
+      page.$eval(
+        "main",
+        (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+      );
+    const before = await behind();
+    await page.evaluate(() => document.querySelector("#picker").showModal());
+    const during = await behind();
+    await page.evaluate(() => document.querySelector("#picker").close());
+    const after = await behind();
+    check(
+      "pictures behind an open window rest, and carry on when it closes",
+      before > 0 && during === 0 && after > 0,
+      `${before}, ${during}, ${after}`,
+    );
+    await ctx.close();
+  }
   for (const style of ["classic", "animated", "seasons", "classic3", "chapel", "golden"]) {
     const calm = await moving({ style, graphics: "lively", reduce: true });
     check(`${style}: a device set to reduce motion stays still`, calm.n === 0, String(calm.n));
