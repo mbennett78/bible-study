@@ -21,7 +21,7 @@ export const FEATURES = [
   {
     id: "devotional",
     label: "Devotional",
-    hint: "Thought questions, a short reading and a place to write, under each chapter that has one",
+    hint: "A few questions to think about and a short reading, under each chapter that has one",
   },
   { id: "games", label: "Bible games", hint: "Quiz yourself or play together, on Home and in this menu" },
   { id: "journal", label: "Chapter journal", hint: "Thoughts, prayers and gratitude under each chapter" },

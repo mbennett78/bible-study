@@ -39,7 +39,8 @@ async function run([label, viewport]) {
     Object.values(
       await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).entries || {}),
     ).filter((e) => !e.deleted);
-  const answers = async () => (await saved()).filter((e) => e.kind === "devotion").map((e) => e.text);
+  const answers = async () =>
+    (await saved()).filter((e) => e.kind === "devotion" && e.text).map((e) => e.text);
   const view = async (v) => {
     await page.evaluate((x) => document.querySelector(`.tabbar [data-view=${x}]`).click(), v);
     await page.waitForTimeout(400);
@@ -60,29 +61,78 @@ async function run([label, viewport]) {
     await page.evaluate(() => document.querySelector("#triviaBtn").nextElementSibling.id === "devotionBox"),
   );
   await page.click("#devotionBox summary");
-  says("it opens with questions", (await page.$$("#devotionInner .dv-q textarea")).length === 5);
+  const q = (n, where = "#devotionInner") => page.locator(`${where} .dv-q`).nth(n);
+  const write = async (n, text, where) => {
+    const open = q(n, where).locator("[data-dv-write]");
+    if (await open.isVisible()) await open.click();
+    await q(n, where).locator("textarea").fill(text);
+  };
+  const status = () => page.getAttribute("#devotionBox", "data-status");
+  says(
+    "it opens light: three questions, no boxes to fill in, no color",
+    (await page.locator("#devotionInner .dv-q:visible").count()) === 3 &&
+      (await page.locator("#devotionInner textarea:visible").count()) === 0 &&
+      !(await status()),
+  );
+  says(
+    "and doesn't say Finished yet",
+    !(await page.isVisible("#devotionInner .dv-done")) && !(await page.isVisible("#devotionInner .dv-keep")),
+  );
 
-  // 2. Answers save by themselves
-  await page.fill("#devotionInner .dv-q >> nth=0 >> textarea", "Extra tomatoes, and an hour on Saturday.");
-  await page.fill("#devotionInner .dv-q >> nth=3 >> textarea", "The day I met my best friend.");
+  // 2. Skipping, answering, and the color
+  await q(0).locator("[data-dv-skip]").click();
+  says("a skipped question turns the card yellow", (await status()) === "started");
+  says("and shrinks to one line", (await q(0).boundingBox()).height < 60);
+  await q(0).locator("[data-dv-back]").click();
+  says("Bring back undoes it", !(await status()) && (await q(0).locator("[data-dv-write]").isVisible()));
+  await write(0, "Extra tomatoes, and an hour on Saturday.");
+  await write(1, "The day I met my best friend.");
   await page.waitForTimeout(600);
   says("two answers save", (await answers()).length === 2, JSON.stringify(await answers()));
-  says("the card counts them", /2 answers/.test(await page.textContent("#devotionHint")));
+  says(
+    "started: the card says so and counts them",
+    (await status()) === "started" && /Started · 2 answers/.test(await page.textContent("#devotionHint")),
+  );
+  const colored = await page.evaluate(() => {
+    const root = document.documentElement,
+      was = { style: root.dataset.style, theme: root.dataset.theme },
+      paper = (x) => getComputedStyle(document.querySelector(x)).backgroundColor;
+    Object.assign(root.dataset, { style: "masculine", theme: "dark" });
+    const differs = paper("#devotionBox") !== paper("#triviaBtn");
+    for (const [k, v] of Object.entries(was))
+      v === undefined ? delete root.dataset[k] : (root.dataset[k] = v);
+    return differs;
+  });
+  says("the color shows in a dark look too", colored);
+  await q(2).locator("[data-dv-skip]").click();
+  says("the last one skipped: finished, in green", (await status()) === "done");
+  await q(2).locator("[data-dv-back]").click();
+  says("brought back: started again", (await status()) === "started");
+  await page.click("#devotionInner [data-dv-done]");
+  says("I've finished works too", (await status()) === "done");
+  await page.click("#devotionInner [data-dv-undone]");
+  says("and has an Undo", (await status()) === "started");
   says("they aren't counted as notes on the chapter", !(await page.isVisible("#myNotesHere")));
 
   // 3. Delete, and Undo
-  const second = page.locator("#devotionInner .dv-q").nth(3);
-  await second.locator(".dv-trash").click();
+  await q(1).locator(".dv-trash").click();
   says("🗑 asks with a red Delete first", (await answers()).length === 2);
-  await second.locator(".wr-gone").click();
+  await q(1).locator(".wr-gone").click();
   says("Delete takes it away", (await answers()).length === 1);
-  await second.locator("[data-undo]").click();
+  await q(1).locator("[data-undo]").click();
   says(
     "Undo brings it back",
-    (await answers()).length === 2 && (await second.locator("textarea").inputValue()).startsWith("The day"),
+    (await answers()).length === 2 && (await q(1).locator("textarea").inputValue()).startsWith("The day"),
   );
+  await page.click("#devotionInner .dv-keep summary");
+  await page.click("#devotionInner [data-dv-clear]");
+  await page.click("#devotionInner [data-dv-clear-yes]");
+  says("Delete them all clears the answers and the color", !(await answers()).length && !(await status()));
+  await page.click("#devotionInner .dv-end [data-undo]");
+  says("and Undo brings them all back", (await answers()).length === 2 && (await status()) === "started");
 
   // 4. Copies in the Journal and Notes, once each
+  await page.evaluate(() => (document.querySelector("#devotionInner .dv-keep").open = true));
   await page.click('#devotionInner [data-dv-copy="day"]');
   await page.click('#devotionInner [data-dv-copy="day"]');
   await page.click('#devotionInner [data-dv-copy="note"]');
@@ -95,23 +145,28 @@ async function run([label, viewport]) {
       .join() === "day,note",
   );
   says("with the questions and the answers", /\*\*.+\?\*\*\nExtra tomatoes/.test(copies[0].text));
-  await page.fill("#devotionInner .dv-q >> nth=1 >> textarea", "Good morning goes a long way.");
+  await write(1, "Good morning goes a long way.");
   await page.click('#devotionInner [data-dv-copy="day"]');
   const day = (await saved()).filter((e) => e.kind === "day");
-  says("adding again updates the same copy", day.length === 1 && /Good morning/.test(day[0].text));
+  says(
+    "adding again updates the same copy",
+    day.length === 1 && /Good morning/.test(day[0].text),
+    JSON.stringify(day),
+  );
 
   // 5. Quick check is one tap away, and ✕ closes the card
   await page.click('#devotionInner [data-dv="check"]');
   await page.waitForTimeout(400);
   says("Quick check opens from there", await page.isVisible("#trivia[open]"));
   await page.click("#triviaClose");
-  await page.evaluate(() => document.querySelector("#devotionInner .dv-q:last-of-type").scrollIntoView());
+  await page.evaluate(() => document.querySelector("#devotionInner .dv-end").scrollIntoView());
   await page.click('#devotionInner [data-dv="close"]');
   says("✕ closes it", !(await page.$eval("#devotionBox", (d) => d.open)));
 
   // 6. A chapter without one has no card; coming back, the answers are there. A half-typed one is kept.
   await page.click("#devotionBox summary");
-  await page.locator("#devotionInner .dv-q textarea").nth(2).pressSequentially("Kind");
+  await q(2).locator("[data-dv-write]").click();
+  await q(2).locator("textarea").pressSequentially("Kind");
   await go("#nextCh");
   says("Ruth 3 has no card yet", !(await page.isVisible("#devotionBox")));
   await go("#prevCh");
@@ -121,7 +176,7 @@ async function run([label, viewport]) {
     (await page.$$eval(
       "#devotionInner textarea",
       (all) => all.map((t) => t.value).filter(Boolean).length,
-    )) === 4,
+    )) === 3,
   );
 
   // 7. The split screen: devotional
@@ -129,11 +184,19 @@ async function run([label, viewport]) {
   await page.waitForTimeout(400);
   await page.selectOption(".sp-pick", "devotional");
   await page.waitForTimeout(300);
-  says("split screen shows the devotional", (await page.$$(".split-pane .dv-q")).length === 5);
-  await page.locator(".split-pane .dv-q textarea").nth(4).fill("Call my sister.");
+  says("split screen shows the devotional", (await page.locator(".split-pane .dv-q:visible").count()) === 3);
+  await page.click(".split-pane .dv-extra summary");
+  await write(4, "Call my sister.", ".split-pane");
   await page.waitForTimeout(600);
   says("and saves answers", (await answers()).includes("Call my sister."));
   says("the Bible text is still beside it", await page.isVisible("#reader"));
+  await page.click(".sp-add");
+  says("＋ Note opens over it", await page.isVisible(".written-sheet[open] #wrText"));
+  await page.click(".written-sheet .ws-close");
+  says(
+    "and the devotional is still there after",
+    await page.locator(".split-pane .dv-q").first().isVisible(),
+  );
 
   // 8. The split screen: notes and journal
   await page.selectOption(".sp-pick", "notes");

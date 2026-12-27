@@ -23,22 +23,23 @@ test("every devotional is complete, short and sourced", async () => {
         at = `${book} ${ch}`;
       if (!d) continue;
       found++;
-      assert.ok(d.think.length >= 1 && d.think.length <= 4, `${at}: 1 to 4 thought questions`);
-      assert.ok(d.reflect.length >= 1 && d.reflect.length <= 2, `${at}: 1 or 2 to reflect on`);
-      const asks = [...d.think.map((x) => x.ask), ...d.reflect];
+      assert.equal(d.think.length, 2, `${at}: two thought questions`);
+      assert.ok(d.extra.length <= 2, `${at}: at most two more`);
+      const rows = [...d.think, ...d.extra],
+        asks = [...rows.map((x) => x.ask), d.reflect];
       assert.equal(new Set(asks).size, asks.length, `${at}: the same question twice`);
       for (const ask of asks) {
         assert.ok(ask.includes("?"), `${at}: not a question: ${ask}`);
-        assert.ok(words(ask) <= 50, `${at}: too long: ${ask}`);
+        assert.ok(words(ask) <= 40, `${at}: too long: ${ask}`);
       }
       assert.ok(d.title && /^\d+(-\d+)?$/.test(d.verse) && d.quote, `${at}: title, verse and quote`);
-      assert.ok(words(d.read) <= 80, `${at}: the reading is too long`);
-      for (const { fact } of d.think)
-        if (fact)
-          assert.ok(
-            fact.text && fact.from && fact.url.startsWith("https://"),
-            `${at}: a fact needs its source`,
-          );
+      assert.ok(words(d.read) <= 70, `${at}: the reading is too long`);
+      for (const { blip } of rows)
+        if (blip) {
+          assert.ok(blip.from && /\d{4}/.test(blip.date), `${at}: a blip needs its source and date`);
+          assert.ok(blip.url.startsWith("https://"), `${at}: a blip needs its link`);
+          assert.ok(words(blip.text) <= 50, `${at}: too long: ${blip.text}`);
+        }
       for (const m of d.more)
         assert.ok(m.who && m.what && m.url.startsWith("https://"), `${at}: a link is missing a part`);
     }
