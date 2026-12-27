@@ -77,7 +77,10 @@ export function restorePlace() {
   if (v < 2) return;
   const m = verseMarkEls().find((x) => markNum(x) === v);
   if (!m) return;
-  window.scrollTo(0, window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - 12);
+  window.scrollTo(
+    0,
+    window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - pinnedArt() - 12,
+  );
   setLastY(window.scrollY); // the app moved the page, not the reader: keep the menus showing
 }
 
@@ -90,7 +93,13 @@ let holdSpot = null,
   settleTimer = 0;
 
 // The line just under the top bar, where reading starts.
-const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0);
+export const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0) + pinnedArt();
+
+// How much room the kids' story picture takes, when it stays at the top (styles/picture-book.css).
+function pinnedArt() {
+  const art = $("#passageArt");
+  return art && getComputedStyle(art).position === "sticky" ? art.offsetHeight : 0;
+}
 
 // Remembers exactly what is at the top of the screen, in case the page changes size.
 function noteSpot() {
