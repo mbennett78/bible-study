@@ -247,7 +247,7 @@
       <div data-seg-panel="favorites" hidden><div id="verseMarksList"></div><div id="favList"></div></div>
       <div data-seg-panel="journal" hidden>
         <div id="diaryToday"></div>
-        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
+        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><button type="button" class="small" data-print-choose="journal">☑ Choose what to print</button><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
         <label class="notes-find journal-find"><span class="sr-only">Search my journal</span><input id="journalSearch" type="search" placeholder="🔍 Search my journal" autocomplete="off"></label>
         <div id="journalList"></div>
       </div>
@@ -270,7 +270,7 @@
       <label class="notes-find"><span class="sr-only">Search my notes</span><input id="notesSearch" type="search" placeholder="🔍 Search my notes" autocomplete="off"></label>
       <div class="journal-filter notes-filter" id="notesFilter" role="group" aria-label="Show"></div>
       <div class="notes-by" id="notesBy" role="group" aria-label="Show my notes"><button type="button" data-by="date" aria-pressed="true">By date</button><button type="button" data-by="study" aria-pressed="false">By study</button><button type="button" data-by="passage" aria-pressed="false">By book and chapter</button><span class="wr-pick">On <span id="notesPick"></span></span></div>
-      <div class="row notes-print-row"><button type="button" class="small" id="printNotes" hidden>🖨 Print all my notes</button><label class="print-with"><input type="checkbox" id="printWithJournal"> Include my journal entries</label><button type="button" class="small" id="chooseNotes" hidden>☑ Choose which to print</button></div>
+      <div class="row notes-print-row"><button type="button" class="small" id="printNotes" hidden>🖨 Print all my notes</button><button type="button" class="small" id="chooseNotes" data-print-choose="notes" hidden>☑ Choose what to print</button></div>
       <div class="notes-page" id="notesPage">
         <p class="np-plus" aria-hidden="true"><span>＋ Add a note</span></p>
         <div class="np-kinds notes-new" role="group" aria-label="Add a note">

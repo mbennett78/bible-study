@@ -1,6 +1,13 @@
 /* The foundation: colors, type, cards, buttons, form fields and pop-up windows. */
 
 /* Layout: a dark sage "desk" (--page) with white study sheets and cards on top. */
+/* Schoolbook is TeX Gyre Schola, a free Century Schoolbook (license: styles/fonts/LICENSE.txt).
+   Only fetched where a note uses it. */
+@font-face { font-family: "Schoolbook"; src: url("fonts/schoolbook-regular.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Schoolbook"; src: url("fonts/schoolbook-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Schoolbook"; src: url("fonts/schoolbook-bold.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "Schoolbook"; src: url("fonts/schoolbook-bolditalic.woff2") format("woff2"); font-style: italic; font-weight: 700; font-display: swap; }
+
 :root {
   --page: #46604f; /* dark sage */
   --page-deep: #3a5143;
@@ -17,6 +24,7 @@
   --gold: #c8a55a;
   --verse: #9aa39b;
   --reading-size: 19px;
+  --schoolbook: "Schoolbook", "Century Schoolbook", Georgia, serif; /* notes, on screen and on paper */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   --tabbar-h: 58px;

@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v540";
+const VERSION = "bible-study-shell-v541";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -14,6 +14,7 @@ const SHELL = [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
     "pictures", "moving-stories", "picture-book", "journal", "layout",
   ], "css"),
+  ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic"], "woff2"),
   ...inFolder("js/core", [
     "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),
@@ -21,8 +22,8 @@ const SHELL = [
     "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
-    "my-reading", "navigation", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
-    "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
+    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
+    "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
     "sermon-player", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),

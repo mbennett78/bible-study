@@ -266,7 +266,9 @@ export const BOX_TONES = [
 ];
 
 export const NOTE_FONTS = [
-  ["classic", "Classic"],
+  ["classic", "Schoolbook"],
+  ["georgia", "Georgia"],
+  ["times", "Times"],
   ["clean", "Clean"],
   ["hand", "Handwritten"],
   ["big", "Big print"],

@@ -71,7 +71,9 @@ export const GUIDE = [
     "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it or print it. Tap its 🗑, or swipe it left, to delete it. Deleted something by mistake? Tap Undo. Print prints just what's on the list.",
     "Your words save as you type, even without a signal.",
     "🌱 From December 26 through January, the Journal page has a small line for adding a New Year's resolution, if you'd like one. It stays with your journal for the year, with a place to say how it's going or write about it. If you don't add one, the line goes away by itself.",
+    "Choose the font for a note: Schoolbook, Georgia, Times, Clean, Handwritten or Big print. It's beside Save on a quick note, and under Aa on a fuller one. The next note starts with the one you chose last.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
+    "Need only some of it, like for a Bible class? Tap ☑ Choose what to print on the Notes or Journal page. Pick any books and chapters together, such as Genesis and Romans 4, or tick entries one by one, then print by date or by book and chapter.",
     "Want privacy? Set a passcode in Settings, under Privacy, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
