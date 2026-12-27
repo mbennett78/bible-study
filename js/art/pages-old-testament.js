@@ -283,7 +283,7 @@ const ruth = () =>
 
 // Hannah weeps and prays for a child (1:10-13), and Eli blesses her (1:17). Samuel is born (1:20).
 const hannah = () =>
-  pictureBook("hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest speaks kindly to her. Then God gives her a baby boy, Samuel.", [
+  pictureBook("hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
     { seconds: 11, parts: [paint(room(["#d8c3a0", "#b99a70"], "#8d6b47")), put("oil_lamp", 312, 150, 38, { ...air, loop: "twinkle" }), someone("hannah_sad", 206, { size: 138 }), someone("elder_red", 88, { size: 104, at: from(-120, 60) })] },
     { seconds: 11, parts: [paint(room(undefined, undefined, [286, 78])), someone("hannah", 146, { size: 138 }), put("baby_basket", 234, 200, 82, { loop: "sway", at: shows(3, 18) })] },
   ]);
@@ -324,11 +324,11 @@ const elijah = () =>
     ] },
   ]);
 
-// Esther is afraid for her people (4:14-16). She goes to the king, and he holds out the scepter
+// Mordecai, outside the palace, and Esther, inside, send word to each other (4:8-16). She goes to the king, and he holds out the scepter
 // (5:1-2). Her people are saved, with gladness and joy (8:16-17).
 const esther = () =>
-  pictureBook("esther", "Queen Esther and Mordecai are worried for their people. Esther is brave and goes to the king, and he welcomes her. Her people are safe, and they are glad.", [
-    { seconds: 8, parts: [paint(room(["#d6c2d8", "#b7a0bd"], "#8f7364")), someone("esther_sad", 212, { size: 116 }), someone("man_green_sad", 116, { size: 110 })] },
+  pictureBook("esther", "Queen Esther, inside the palace, and Mordecai, outside, are worried for their people. Esther is brave and goes to the king, and he welcomes her. Her people are safe, and they are glad.", [
+    { seconds: 8, parts: [paint(room(["#d6c2d8", "#b7a0bd"], "#8f7364")), paint(`<g transform="translate(-186 0)">${sky("day")}${hills(112)}</g><path d="M166 200 V 0 h18 V 200 Z" fill="#d8bb86" stroke="#5b3a1e" stroke-width="2"/>`), someone("esther_sad", 268, { size: 116 }), someone("man_green_sad", 88, { size: 110 })] },
     { seconds: 10, parts: [paint(room(["#e8cf9a", "#c9a263"], "#8d5c4a")), paint(`<path d="M242 188 V 70 H 336 V 188" fill="#a8463e" stroke="#5b3a1e" stroke-width="2"/><path d="M236 72 h106" stroke="#e8b84a" stroke-width="8" stroke-linecap="round"/>`), someone("king_red", 290, { flip: true, size: 118 }), paint(`<path d="M250 146 L 206 128" stroke="#e8b84a" stroke-width="5" stroke-linecap="round"/><circle cx="204" cy="127" r="6" fill="#ffd96a" stroke="#5b3a1e" stroke-width="1.6"/>`, { at: shows(45, 60) }), someone("esther_sad", 118, { size: 112, at: { "0": [-120, 0, 1], "50": [0, 0, 1], "62-100": [0, 0, 0] } }), someone("esther", 118, { size: 112, at: shows(50, 62) })] },
     { seconds: 10, parts: [paint(sky("day")), put("jerusalem_dusty_street", 180, 276, 340, { ...air, wide: true }), someone("esther", 180, { size: 114 }), someone("man_green", 102, { size: 104 }), someone("youth_rust", 258, { size: 94, flip: true }), someone("ruth", 324, { size: 104, flip: true })] },
   ]);

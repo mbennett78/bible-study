@@ -100,9 +100,9 @@ const baptism = () =>
     ] },
   ]);
 
-// Jesus sits on the mountain and teaches the crowds (Matthew 5:1-2): the birds and the flowers (6:26-29).
+// Jesus goes up on the mountain and teaches the crowds (Matthew 5:1-2): the birds and the flowers (6:26-29).
 const sermon = () =>
-  pictureBook("sermon", "Jesus sits on a hillside and teaches many people. He tells them to look at the birds and the wildflowers, which God cares for.", [
+  pictureBook("sermon", "Jesus goes up on a hillside and teaches many people. He tells them to look at the birds and the wildflowers, which God cares for.", [
     { seconds: 11, parts: [paint(sky("day")), put("mount_of_olives", 180, 270, 336, { ...air, wide: true }), someone("jesus", 180, { y: 160, size: 104 }), someone("ruth", 48, { size: 92 }), someone("peter", 104, { y: 199, size: 84 }), someone("man_green", 258, { y: 199, size: 88, flip: true }), someone("leah", 320, { size: 92, flip: true })] },
     { seconds: 11, parts: [paint(sky("day")), paint(hills(112)), someone("jesus", 180, { size: 112 }), put("wildflowers", 86, 196, 88, { loop: "sway" }), put("wildflowers", 288, 194, 80, { loop: "sway", wait: 2 }), put("sparrow", 270, 76, 46, { ...air, loop: "float", at: from(120, 40) }), put("sparrow", 84, 92, 40, { ...air, flip: true, loop: "float", wait: 2, at: from(-120, 50) })] },
   ]);
