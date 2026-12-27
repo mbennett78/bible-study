@@ -249,7 +249,7 @@ export default {
       old: [
         ["moody", "She \"did what the lawyers and scribes could not do\" in talking with Jesus."],
       ],
-      today: [{ who: "David Guzik", say: "This mother made her daughter's need her own. She is a picture of what it means to pray for someone else.", url: "https://enduringword.com/bible-commentary/mark-7/" }],
+      today: [{ who: "Red Pen Logic (Tim Barnett)", say: "Read this next to the rest of Jesus' life. He kept welcoming people from other nations, and here He shows how great this woman's faith is.", url: "https://www.str.org/w/progressive-christian-gets-jesus-completely-wrong" }, { who: "David Guzik", say: "This mother made her daughter's need her own. She is a picture of what it means to pray for someone else.", url: "https://enduringword.com/bible-commentary/mark-7/" }],
     },
     { v: [31, 37], head: "Be opened",
       text: "Jesus takes a deaf man away from the noisy crowd. He touches his ears and his tongue so the man can understand what is about to happen. Then He sighs, looks up, and says one word: \"Ephphatha.\"",
