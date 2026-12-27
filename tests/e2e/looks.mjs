@@ -16,6 +16,7 @@ const headers = (page) =>
       const d = document.createElement("div");
       d.innerHTML = html;
       const s = d.querySelector(".scene");
+      s.classList.remove("resting"); // off the screen for now; not part of which look it is
       return `${s.getAttribute("class")} ${s.getAttribute("aria-label")}`;
     };
     const want = kind(headerScene(document.documentElement.dataset.style)),

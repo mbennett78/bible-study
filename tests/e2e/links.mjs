@@ -89,28 +89,14 @@ try {
       })(),
     );
 
-    // The Menu.
-    const menuBad = [];
-    for (const v of await page.$$eval("#quickMenu [data-go-view]", (bs) => bs.map((b) => b.dataset.goView))) {
-      await click("#menuBtn");
-      await page.waitForTimeout(200);
-      await click(`#quickMenu [data-go-view="${v}"]`);
-      await page.waitForTimeout(250);
-      if ((await shown()) !== want[v] || (await open("#quickMenu"))) menuBad.push(v);
-    }
+    // The menus hold only what they're for; everything else is on the main bar.
     check(
-      `${label}: every Menu link opens its screen and closes the menu`,
-      !menuBad.length,
-      menuBad.join(", "),
+      `${label}: the show-or-hide menu and My Bible don't repeat the main bar`,
+      !(await page.$("#quickMenu [data-go-view], #margin [data-margin-go]")),
     );
-    await click("#menuBtn");
-    await page.waitForTimeout(200);
-    await click("#qmGames");
+    await click(".tabbar .games-entry");
     await page.waitForTimeout(300);
-    check(
-      `${label}: Menu > Bible games opens Bible Spin`,
-      (await open("dialog.quest")) && !(await open("#quickMenu")),
-    );
+    check(`${label}: Games opens Bible Spin`, await open("dialog.quest"));
     await closeAll();
 
     // Every Games button.
@@ -126,7 +112,7 @@ try {
     }
     check(
       `${label}: all ${gameBtns} Games buttons open Bible Spin`,
-      gameBtns >= 2 && gamesOk === gameBtns,
+      gameBtns >= 1 && gamesOk === gameBtns,
       `${gamesOk}/${gameBtns}`,
     );
     await page.$eval("[data-open-games]", (b) => b.click());
@@ -151,28 +137,6 @@ try {
       );
     }
     await closeAll();
-
-    // The side margin's quick links.
-    const marginBad = [];
-    for (const [v, expect] of [
-      ["notes", "view-notes"],
-      ["journal", "view-books"],
-      ["settings", "view-settings"],
-    ]) {
-      await page.evaluate(() => {
-        const m = document.querySelector("#margin");
-        if (m.hidden) document.querySelector("#marginBtn").click();
-      });
-      await page.waitForTimeout(200);
-      await click(`#margin [data-margin-go="${v}"]`);
-      await page.waitForTimeout(300);
-      if ((await shown()) !== expect) marginBad.push(`${v} -> ${await shown()}`);
-    }
-    check(
-      `${label}: the side margin's My notes and Journal links work`,
-      !marginBad.length,
-      marginBad.join(", "),
-    );
 
     // Reading: Quick check, Help, tour.
     await page.$eval('nav.tabbar [data-view="read"]', (b) => b.click());
