@@ -80,20 +80,21 @@ function fadeOthers(page) {
 
 // Where the story scrolls away, Next keeps it in view instead of going down to the verses.
 function showStory() {
-  const gap = $("#passageArt").getBoundingClientRect().top - $(".topbar").getBoundingClientRect().bottom;
+  const gap =
+    $("#passageArt").getBoundingClientRect().top - Math.max(0, $(".topbar").getBoundingClientRect().bottom);
   if (Math.abs(gap) > 4) window.scrollBy({ top: gap, behavior: isStill() ? "auto" : "smooth" });
 }
 
 function goTo(el, to) {
   turnTo(el, to);
   holding = Date.now() + 1200;
-  if (!stays()) return showStory();
   const from = Number(pagesOf(el)[to]?.dataset.from);
   const mark = from && verseMarkEls().find((m) => markNum(m) === from);
-  if (!mark) return;
+  if (stays() && !mark) return;
   // The menus slide away while the page moves, so look again once it has settled.
   const move = () => {
     holding = Date.now() + 1200;
+    if (!stays()) return showStory();
     const gap = to ? mark.getBoundingClientRect().top - holdLine() - 10 : -window.scrollY;
     if (Math.abs(gap) > 4) window.scrollBy({ top: gap, behavior: isStill() ? "auto" : "smooth" });
   };

@@ -2,7 +2,7 @@
 // Each page follows its passage, in order. God the Father is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import {
-  DESERT, EVENING, STORMY, beam, boat, cityWall, crosses, hills, room, sail, shadow, sky, stable, table, tomb, water,
+  DESERT, EVENING, beam, boat, cityWall, crosses, hills, room, sail, shadow, sky, stable, table, tomb, water, waves
 } from "./scenery.js";
 
 // Moves used often: coming in from a side, going out, appearing, fading away.
@@ -112,15 +112,14 @@ const storm = (chapter) =>
   storybook(chapter, "storm", "A great storm hits the boat, and Jesus is asleep. His friends are afraid and wake Him. Jesus tells the wind and the waves to be still, and the sea grows calm." + (chapter === "MAT.8" ? " Before this, a Roman officer asks Jesus to heal his servant." : ""), [
     { from: { "MAT.8": 5 }, words: "A Roman officer asks Jesus to heal his servant. He believes that Jesus only has to say the word, and the servant is healed.", seconds: 12, parts: [backdrop("centurion_asks_jesus")] },
     { from: { "MAT.8": 23, "MRK.4": 1, "LUK.8": 1 }, words: "A great storm hits the boat, and Jesus is asleep. His friends are afraid.", seconds: 12, parts: [
-      paint(sky("storm")), put("thunderstorm", 70, 84, 96, { ...air, loop: "drift" }), put("rain_cloud", 296, 80, 92, { ...air, loop: "drift", wait: 6 }), paint(water(122, ...STORMY), { loop: "drift" }),
+      backdrop("storm_sea"), put("thunderstorm", 70, 84, 96, { ...air, loop: "drift" }), put("rain_cloud", 296, 80, 92, { ...air, loop: "drift", wait: 6 }), 
       paint(sail(180, 140, 0.95), { loop: "sway" }), put("peter_sad", 124, 164, 86, { ...air, loop: "sway" }), put("man_blue_sad", 236, 162, 82, { ...air, flip: true, loop: "sway" }), put("jesus", 180, 172, 80, { ...air, asleep: true, loop: "sway" }),
-      paint(boat(180, 136, 1.05), { loop: "sway" }), paint(water(172, ...STORMY), { loop: "drift", wait: 8 }), put("ocean_wave", 30, 198, 84, { ...air, loop: "float" }), put("ocean_wave", 336, 200, 78, { ...air, flip: true, loop: "float", wait: 2 }),
+      paint(boat(180, 136, 1.05), { loop: "sway" }), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }), put("ocean_wave", 30, 198, 84, { ...air, loop: "float" }), put("ocean_wave", 336, 200, 78, { ...air, flip: true, loop: "float", wait: 2 }),
     ] },
     { from: { "MAT.8": 26, "MRK.4": 39, "LUK.8": 24 }, words: "Jesus gets up and speaks to the wind and the waves.", seconds: 9, parts: [backdrop("jesus_calms_storm")] },
     { from: { "MAT.8": 27, "MRK.4": 40, "LUK.8": 25 }, words: "The wind stops and the sea is calm. The disciples are amazed.", seconds: 13, parts: [
-      paint(sky("storm")), paint(sky("dawn"), { at: shows(25, 60) }), put("rain_cloud", 296, 80, 92, { ...air, at: { "0-20": [0], "55-100": [90, -20, 0] } }), put("sun", 60, 74, 60, { ...air, loop: "twinkle", at: shows(45, 70) }),
-      paint(water(138), { loop: "drift" }), paint(sail(180, 140, 0.95)), ...["peter", "man_blue"].flatMap((n, i) => [put(`${n}_sad`, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: leaves(50, 62) }), put(n, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: shows(46, 58) })]),
-      put("jesus", 180, 164, 104, { ...air, loop: "breathe" }), paint(boat(180, 136, 1.05), { loop: "float" }), paint(water(176), { loop: "drift", wait: 8 }),
+      backdrop("calm_sea"), paint(sail(180, 140, 0.95)), ...["peter", "man_blue"].flatMap((n, i) => [put(`${n}_sad`, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: leaves(50, 62) }), put(n, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: shows(46, 58) })]),
+      put("jesus", 180, 164, 104, { ...air, loop: "breathe" }), paint(boat(180, 136, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
     ] },
   ]);
 
@@ -132,8 +131,8 @@ const walksOnWater = (chapter) =>
     { from: 6, words: "At his birthday feast King Herod makes a foolish promise, and because of it John is put to death. John’s friends lay him in a tomb.", seconds: 10, parts: [backdrop("herod_banquet_covered_platter", { hush: true })], gentle: [backdrop("john_baptist_in_prison", { hush: true })] },
     { from: 13, words: "A big crowd follows Jesus, and He cares about them. With five loaves and two fish, He feeds them all.", seconds: 11, parts: [backdrop("feeding_five_thousand")] },
     { from: 22, words: "That night Jesus walks on the water toward His friends in the boat, and they are frightened.", seconds: 10, parts: [
-      paint(sky("night")), put("full_moon", 60, 64, 44, air), paint(water(118, "#2f4a78", "#6d8bb8"), { loop: "drift" }), someone("jesus", 84, { ...air, y: 166, size: 88, at: from(-90, 90) }),
-      paint(sail(272, 140, 0.8)), put("peter_sad", 244, 160, 72, { ...air, loop: "breathe" }), put("man_blue_sad", 304, 160, 70, { ...air, flip: true, loop: "breathe" }), paint(boat(272, 142, 0.8), { loop: "float" }), paint(water(172, "#2f4a78", "#6d8bb8"), { loop: "drift", wait: 8 }),
+      backdrop("storm_sea"), put("full_moon", 60, 64, 44, air), someone("jesus", 84, { ...air, y: 166, size: 88, at: from(-90, 90) }),
+      paint(sail(272, 140, 0.8)), put("peter_sad", 244, 160, 72, { ...air, loop: "breathe" }), put("man_blue_sad", 304, 160, 70, { ...air, flip: true, loop: "breathe" }), paint(boat(272, 142, 0.8), { loop: "float" }), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }),
     ] },
     { from: 28, words: "Peter steps out, becomes afraid and starts to sink. Jesus reaches out and takes hold of him.", seconds: 12, parts: [backdrop("peter_reaching_on_water")] },
   ]);
@@ -381,8 +380,8 @@ const prison = (chapter) =>
 // breaks up, and all reach land (27:41-44).
 const ship = (chapter) =>
   storybook(chapter, "shipwreck", "Paul sails through a terrible storm, and the people on the ship are afraid. At night an angel tells Paul that everyone will live. The ship breaks apart on the sand, and every person gets safely to shore.", [
-    { from: 1, words: "Paul’s ship sails into a terrible storm.", seconds: 9, parts: [paint(sky("storm")), put("thunderstorm", 60, 84, 92, { ...air, loop: "drift" }), put("rain_cloud", 304, 80, 90, { ...air, loop: "drift", wait: 6 }), paint(water(124, ...STORMY), { loop: "drift" }), paint(sail(180, 140, 0.95), { loop: "sway" }), put("paul_sad", 144, 164, 84, { ...air, loop: "sway" }), put("joshua_sad", 218, 164, 82, { ...air, flip: true, loop: "sway" }), put("youth_rust_sad", 98, 160, 66, { ...air, loop: "sway" }), paint(boat(180, 136, 1.1), { loop: "sway" }), paint(water(172, ...STORMY), { loop: "drift", wait: 8 }), put("ocean_wave", 334, 200, 84, { ...air, flip: true, loop: "float" })] },
-    { from: 21, words: "An angel has told Paul that everyone will live.", seconds: 10, parts: [paint(sky("night")), paint(water(124, "#2f4a78", "#6d8bb8"), { loop: "drift" }), paint(beam(236, 130), { at: shows(10, 30) }), put("angel_standing", 236, 142, 90, { ...air, loop: "float", at: { "0-10": [0, -20, 0], "34-100": [0, 0, 1] } }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(water(174, "#2f4a78", "#6d8bb8"), { loop: "drift", wait: 8 })] },
+    { from: 1, words: "Paul’s ship sails into a terrible storm.", seconds: 9, parts: [backdrop("storm_sea"), put("thunderstorm", 60, 84, 92, { ...air, loop: "drift" }), put("rain_cloud", 304, 80, 90, { ...air, loop: "drift", wait: 6 }), paint(sail(180, 140, 0.95), { loop: "sway" }), put("paul_sad", 144, 164, 84, { ...air, loop: "sway" }), put("joshua_sad", 218, 164, 82, { ...air, flip: true, loop: "sway" }), put("youth_rust_sad", 98, 160, 66, { ...air, loop: "sway" }), paint(boat(180, 136, 1.1), { loop: "sway" }), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }), put("ocean_wave", 334, 200, 84, { ...air, flip: true, loop: "float" })] },
+    { from: 21, words: "An angel has told Paul that everyone will live.", seconds: 10, parts: [backdrop("storm_sea"), paint(beam(236, 130), { at: shows(10, 30) }), put("angel_standing", 236, 142, 90, { ...air, loop: "float", at: { "0-10": [0, -20, 0], "34-100": [0, 0, 1] } }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(waves("storm_waves", 164), { loop: "drift", wait: 8 })] },
     { from: 39, words: "The ship breaks apart near the shore. Some swim and some float on boards, and every person gets safely to land.", seconds: 12, parts: [backdrop("paul_shipwreck")] },
   ]);
 
@@ -458,7 +457,7 @@ const roof = (chapter) =>
 // fishermen, and they leave their nets and follow Him (4:18-22).
 const calling = (chapter) =>
   storybook(chapter, "calling", "Jesus goes without food in the wilderness for forty days. The devil tempts Him, and He answers with God’s word. Later, beside the sea, He calls fishermen, and they leave their nets and follow Him.", [
-    { from: 1, words: "Jesus is in the wilderness without food for forty days. The devil tempts Him, but He answers with God’s word.", seconds: 11, parts: [backdrop("jesus_temptation_wilderness", { hush: true })] },
+    { from: 1, words: "Jesus is in the wilderness without food for forty days. The devil tempts Him, but He answers with God’s word.", seconds: 11, parts: [backdrop("jesus_temptation_wilderness")] },
     { from: 18, words: "Beside the Sea of Galilee, Jesus sees two brothers fishing. He calls them to follow Him.", seconds: 10, parts: [backdrop("calling_fishermen")] },
     { from: 20, words: "Right away they leave their nets and go with Him.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("jesus", 246, { size: 112 }), someone("peter", 170, { size: 104, at: from(-60, 60) }), someone("andrew", 106, { size: 102, at: from(-60, 70) }), someone("john_apostle", 44, { size: 98, at: from(-60, 80) })] },
   ]);

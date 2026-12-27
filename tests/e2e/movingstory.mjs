@@ -127,6 +127,7 @@ try {
     ["REV", 5, "throne"],
     ["MRK", 3, "crowd"],
     ["JON", 3, "Nineveh"],
+    ["JON", 4, "Jonah"],
     ["LEV", 1, "lamb"],
     ["JHN", 3, "Nicodemus"],
     ["MAT", 11, "prison"],

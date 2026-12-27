@@ -60,6 +60,9 @@ export const boat = (x, y, s = 1) => place(x, y, s, `<path d="M-104 -14 C -96 40
 // Its mast and sail, to go behind the people.
 export const sail = (x, y, s = 1) => place(x, y, s, `<path d="M0 6 V -128" stroke="#6f4424" stroke-width="6"/><path d="M4 -122 C 58 -108, 64 -60, 56 -32 L 4 -26 Z" fill="#f6ead0" ${line}/><path d="M4 -90 C 34 -84, 50 -82, 61 -80 M4 -58 C 34 -54, 48 -54, 60 -55" fill="none" stroke="#c9853c" stroke-width="4" opacity=".7"/>`);
 
+// Painted waves to go in front of a boat, on the painted storm_sea or calm_sea.
+export const waves = (kind, y = 158) => `<image href="img/kids/${kind}.webp" x="-28" y="${y}" width="416" height="76" preserveAspectRatio="none"/>`;
+
 // A goat-hair tent, open at the front.
 export const tent = (x, y, s = 1) => place(x, y, s, `<path d="M-78 0 L -58 -66 C -30 -92, 30 -92, 58 -66 L 78 0 Z" fill="#8d6748" ${line}/><path d="M-30 0 C -24 -40, -10 -62, 0 -76 C 10 -62, 24 -40, 30 0 Z" fill="#4e3527"/><path d="M-58 -66 L -46 0 M58 -66 L 46 0" stroke="#b98d5c" stroke-width="5" opacity=".7"/>`);
 

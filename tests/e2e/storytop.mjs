@@ -57,6 +57,25 @@ async function open(name, size, saved = {}) {
     });
   const first = await where();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
+  // Next leaves the whole story on the screen, with its buttons.
+  await page.evaluate(() => document.querySelector('[data-turn="1"]')?.click());
+  await page.waitForTimeout(1600);
+  const turned = await page.evaluate(() => {
+    const [art, next] = ["#passageArt .turning", '[data-turn="1"]'].map((q) =>
+      document.querySelector(q)?.getBoundingClientRect(),
+    );
+    const bar = document.querySelector(".topbar").getBoundingClientRect().bottom;
+    return (
+      art && { bar, top: art.top, shape: art.width / art.height, low: Math.max(art.bottom, next.bottom) }
+    );
+  });
+  check(
+    `${name}: after Next the whole story shows`,
+    !turned ||
+      saved.graphics === "none" ||
+      (turned.top >= turned.bar - 2 && turned.low <= size.height && Math.abs(turned.shape - 1.8) < 0.03),
+    JSON.stringify(turned),
+  );
   await page.mouse.move(size.width / 2, size.height / 2);
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(700);

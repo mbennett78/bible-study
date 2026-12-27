@@ -2,8 +2,8 @@
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import {
-  DESERT, EVENING, STORMY, altar, beam, cave, cityWall, flames, grain, hills, house, mountain, room, sky, table, tent, tower,
-  water,
+  DESERT, EVENING, altar, beam, cave, cityWall, flames, grain, hills, house, mountain, room, sky, table, tent, tower,
+  water, waves
 } from "./scenery.js";
 
 // Moves used often: coming in from a side, going out, appearing, fading away.
@@ -36,7 +36,7 @@ const creation = (chapter) =>
 const pair = (name, i, size) => [0, 1].map((n) =>
   put(name, 214, 190 + n * 4, size, { loop: "walk", wait: i + n * 0.3, at: { "0": [-260 - i * 62 - n * 34], [`${48 + i * 9}`]: [n * -20, 0, 1], [`${54 + i * 9}-100`]: [30, -8, 0, 0.7] } }));
 const noah = (chapter) =>
-  storybook(chapter, "ark", "Noah builds a great ark. His family loads food, and the animals come two by two. Rain clouds roll in and the ark floats on the flood, safe. A dove brings an olive leaf. Then Noah, his family and the animals come out under a rainbow.", [
+  storybook(chapter, "ark", "Noah builds a great ark. His family loads food, and the animals come two by two. Rain clouds roll in and the ark floats on the flood, safe. A dove brings an olive leaf. Then Noah, his family and the animals come out onto dry ground.", [
     { from: { "GEN.6": 1 }, words: "God tells Noah to build a great ark, and Noah does it.", seconds: 8, parts: [
       backdrop("hill_country_olive_fig_trees"),
       put("white_cloud", 70, 58, 62, { ...air, loop: "drift" }), put("tree_grove", 40, 158, 92, { loop: "sway" }),
@@ -50,25 +50,24 @@ const noah = (chapter) =>
       someone("sarah", 60, { size: 84, at: from(-120, 40) }), someone("rebekah", 142, { size: 84, at: from(-190, 50) }), someone("ruth", 226, { size: 84, at: from(210, 50) }), someone("leah", 304, { size: 84, flip: true, at: from(130, 40) }),
     ] },
     { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: 15, parts: [
-      paint(sky("storm"), {}), paint(sky("day"), { at: { "0": [0, 0, 1], "80-100": [0, 0, 0] } }), paint(hills(112)),
-      put("rain_cloud", 96, 84, 92, { ...air, loop: "drift", at: { "0": [-160, 0, 0], "40-100": [0, 0, 1] } }),
-      put("noahs_ark", 240, 180, 178),
-      ...pair("camel", 0, 72), ...pair("horse", 1, 68), ...pair("goat", 2, 58), ...pair("cow", 3, 66), ...pair("lamb", 4, 46),
-      put("rain_cloud", 300, 74, 84, { ...air, loop: "drift", wait: 5, at: { "0": [160, 0, 0], "55-100": [0, 0, 1] } }),
-      someone("noah_worried_storm", 326, { flip: true, size: 96 }),
+      backdrop("green_pasture"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0": [0, 0, 0], "80-100": [0, 0, 0.42] } }),
+      put("rain_cloud", 96, 78, 92, { ...air, loop: "drift", at: { "0": [-160, 0, 0], "40-100": [0, 0, 1] } }),
+      put("noahs_ark", 246, 182, 184),
+      ...pair("camel", 0, 78), ...pair("horse", 1, 74), ...pair("goat", 2, 62), ...pair("cow", 3, 72), ...pair("lamb", 4, 50),
+      put("rain_cloud", 306, 70, 84, { ...air, loop: "drift", wait: 5, at: { "0": [160, 0, 0], "55-100": [0, 0, 1] } }),
+      someone("noah_worried_storm", 322, { flip: true, size: 104 }), put("fox", 120, 196, 48, { loop: "breathe", wait: 2 }), put("lamb", 60, 194, 52, { loop: "breathe" }),
     ] },
     { from: { "GEN.7": 17 }, words: "The water rises higher and higher, but the ark floats safely on top.", seconds: 11, parts: [
-      paint(sky("storm")), paint(water(118, ...STORMY), { loop: "drift" }),
+      backdrop("storm_sea"), 
       put("ark", 180, 178, 150, { ...air, loop: "float" }),
-      paint(water(160, ...STORMY), { loop: "drift", wait: 8 }),
+      paint(waves("storm_waves", 150), { loop: "drift", wait: 8 }),
       put("rain_cloud", 76, 88, 100, { ...air, loop: "drift" }), put("thunderstorm", 292, 86, 100, { ...air, loop: "drift", wait: 7 }), put("rain_cloud", 184, 62, 78, { ...air, loop: "drift", wait: 4 }),
       put("raindrops", 60, 146, 40, { ...air, loop: "float" }), put("raindrops", 314, 150, 40, { ...air, loop: "float", wait: 1.6 }),
     ] },
     { from: { "GEN.8": 1 }, words: "God remembers Noah, and the water goes down. A dove brings back an olive leaf.", seconds: 10, parts: [backdrop("noah_dove")] },
-    { from: { "GEN.8": 15 }, words: "Everyone comes out onto dry ground. Soon God will put His rainbow in the sky.", seconds: 14, parts: [
-      paint(sky("day")), paint(hills(118)), put("rainbow", 180, 150, 188, { ...air, at: shows(15, 50) }),
-      put("noahs_ark", 316, 156, 100), someone("noah_relieved_joy", 180, { size: 100 }), someone("man_green", 122, { y: 178, size: 88 }), someone("youth_rust", 244, { y: 178, size: 84, flip: true }),
-      put("camel", 48, 172, 82, { loop: "breathe", at: goes(-14, 40) }), put("lamb", 84, 198, 46, { loop: "breathe", wait: 2 }), put("fox", 280, 198, 48, { loop: "breathe", wait: 3 }), put("dove", 70, 70, 44, { ...air, loop: "float" }),
+    { from: { "GEN.8": 15 }, words: "Everyone comes out onto dry ground, and Noah thanks God.", seconds: 14, parts: [
+      backdrop("green_pasture"), put("noahs_ark", 282, 152, 142), someone("noah_relieved_joy", 176, { size: 118 }), someone("man_green", 108, { y: 180, size: 98 }), someone("youth_rust", 238, { y: 182, size: 94, flip: true }),
+      put("camel", 44, 178, 88, { loop: "breathe", at: goes(-14, 40) }), put("lamb", 78, 199, 48, { loop: "breathe", wait: 2 }), put("fox", 292, 198, 52, { loop: "breathe", wait: 3 }), put("horse", 332, 192, 76, { loop: "breathe", wait: 1 }), put("dove", 66, 62, 44, { ...air, loop: "float" }),
     ] },
   ]);
 
@@ -151,16 +150,16 @@ const joseph = (chapter) =>
 const babyMoses = (chapter) =>
   storybook(chapter, "basket", "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.", [
     { from: 1, words: "A mother sets her baby in a basket among the reeds, and his sister watches.", seconds: 9, parts: [
-      paint(sky("day")), paint(hills(96)), paint(water(136), { loop: "drift" }),
-      put("baby_moses", 226, 186, 72, { ...air, loop: "float" }), put("grass", 318, 196, 76, { loop: "sway" }), someone("leah_sad", 96, { size: 124 }), someone("rachel_sad", 306, { ...air, y: 158, size: 68, flip: true }), put("grass", 292, 168, 52, { loop: "sway", wait: 1 }),
+      backdrop("nile_bank"), someone("rachel_sad", 322, { ...air, y: 172, size: 84, flip: true }), put("grass", 300, 186, 66, { loop: "sway", wait: 1 }), put("grass", 340, 192, 72, { loop: "sway", wait: 3 }),
+      put("grass", 170, 132, 60, { ...air, loop: "sway", wait: 2 }), put("baby_moses", 216, 132, 66, { ...air, loop: "float" }), put("grass", 262, 136, 58, { ...air, loop: "sway" }), someone("leah_sad", 92, { size: 132 }),
     ] },
     { from: 5, words: "Pharaoh’s daughter finds the baby crying, and she feels sorry for him.", seconds: 9, parts: [
-      paint(sky("day")), paint(hills(96)), paint(water(136), { loop: "drift" }), put("palm_tree", 330, 150, 104, { loop: "sway" }),
-      put("baby_moses", 150, 192, 78, { ...air, loop: "float", at: from(-60, 60) }), someone("esther", 250, { flip: true, size: 116, at: from(130, 45) }), put("grass", 40, 196, 80, { loop: "sway" }),
+      backdrop("nile_shore"), put("palm_tree", 334, 158, 124, { loop: "sway" }), put("grass", 92, 116, 62, { ...air, loop: "sway" }), put("grass", 196, 118, 56, { ...air, loop: "sway", wait: 2 }),
+      put("baby_moses", 146, 122, 74, { ...air, loop: "float", at: from(-60, 60) }), someone("esther", 250, { flip: true, size: 130, at: from(130, 45) }), put("grass", 36, 194, 84, { loop: "sway", wait: 1 }),
     ] },
     { from: 7, words: "His own mother gets to take care of him.", seconds: 11, parts: [
-      backdrop("hill_country_olive_fig_trees"), put("palm_tree", 36, 160, 110, { loop: "sway" }),
-      someone("esther", 100), someone("leah", 250, { flip: true, size: 126 }), put("baby_basket", 176, 197, 70, { loop: "sway" }), someone("rachel", 326, { size: 88, flip: true }),
+      backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
+      someone("esther", 96, { size: 122 }), someone("rachel", 318, { size: 100, flip: true }), someone("leah", 236, { flip: true, size: 132 }), put("baby_basket", 166, 197, 76, { loop: "breathe" }),
     ] },
   ]);
 
@@ -298,15 +297,26 @@ const esther = () =>
 const jonah = (chapter) =>
   storybook(chapter, "jonah", "Jonah runs away from God on a ship, and a storm comes. A great fish swallows him, and inside it he prays. God brings him back to land, and Jonah tells the city of Nineveh to turn back to God. They listen.", [
     { from: { "JON.1": 1 }, words: "Jonah runs away from God on a ship, and a great storm comes.", seconds: 9, parts: [
-      paint(sky("storm")), put("rain_cloud", 80, 82, 92, { ...air, loop: "drift" }), put("thunderstorm", 296, 84, 92, { ...air, loop: "drift", wait: 6 }), paint(water(130, ...STORMY), { loop: "drift" }),
-      put("jonah_worried", 150, 158, 86, { ...air, loop: "float" }), put("man_blue_sad", 214, 158, 80, { ...air, loop: "float" }), paint(SHIP, { loop: "float" }), paint(water(172, ...STORMY), { loop: "drift", wait: 8 }),
+      backdrop("storm_sea"), put("rain_cloud", 80, 82, 92, { ...air, loop: "drift" }), put("thunderstorm", 296, 84, 92, { ...air, loop: "drift", wait: 6 }), 
+      put("jonah_worried", 150, 158, 86, { ...air, loop: "float" }), put("man_blue_sad", 214, 158, 80, { ...air, loop: "float" }), paint(SHIP, { loop: "float" }), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }),
     ] },
     { from: { "JON.1": 17 }, words: "The LORD sends a great fish, and it swallows Jonah.", seconds: 9, parts: [backdrop("jonah_great_fish")] },
     { from: { "JON.2": 1 }, words: "Inside the fish, Jonah prays to God. He is there for three days and three nights.", seconds: 10, parts: [backdrop("jonah_prays_in_fish")] },
     { from: { "JON.2": 10 }, words: "God speaks to the fish, and it brings Jonah back to dry land.", seconds: 9, parts: [backdrop("jonah_on_shore")] },
     { from: { "JON.3": 1 }, words: "God sends Jonah again, and this time he goes. He warns the people of Nineveh.", seconds: 10, parts: [backdrop("jonah_nineveh_warning")] },
     { from: { "JON.3": 5 }, words: "The people of Nineveh believe God. Even the king takes off his robe and sits in ashes. They turn away from doing wrong, and God forgives them.", seconds: 12, parts: [backdrop("nineveh_repentance")] },
+    { from: { "JON.4": 1 }, words: "Jonah is angry that God was kind to Nineveh. He goes outside the city and sits down to watch it.", seconds: 10, parts: [
+      backdrop("wilderness_desert_road"), put("jonah_worried", 130, 190, 136, { loop: "breathe" }), put("stones", 318, 194, 88),
+    ] },
+    { from: { "JON.4": 6 }, words: "God grows a leafy plant to give Jonah shade. The next day it dries up, and Jonah is upset. God teaches him to care about all the people of Nineveh.", seconds: 13, parts: [
+      backdrop("wilderness_desert_road"), paint(`<rect width="360" height="200" fill="#e8923a" opacity=".12"/>`), put("jonah_relieved", 170, 194, 104, { loop: "breathe" }), paint(LEAFY_PLANT, { loop: "sway" }),
+    ] },
   ]);
+// The leafy plant that shades Jonah (4:6)
+const LEAFY_PLANT = `<path d="M262 196 C 272 150, 262 110, 246 76 C 226 46, 190 40, 152 50" fill="none" stroke="#5b3a1e" stroke-width="11" stroke-linecap="round"/><path d="M262 196 C 272 150, 262 110, 246 76 C 226 46, 190 40, 152 50" fill="none" stroke="#6f8f3c" stroke-width="7" stroke-linecap="round"/>${
+  [[265, 160, 0.7, 15], [264, 136, 0.75, 195], [259, 108, 0.9, 10], [244, 72, 0.95, 20], [247, 76, 0.9, -45], [226, 56, 0.95, -80], [222, 54, 0.8, 95], [194, 48, 1, -110], [196, 50, 0.8, 80], [168, 48, 0.95, -100], [158, 50, 0.9, 160], [156, 50, 0.95, -150]]
+    .map(([x, y, size, turn], i) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"><path d="M0 0 C 4 -22, 22 -28, 34 -20 C 48 -18, 54 -6, 58 0 C 54 6, 48 18, 34 20 C 22 28, 4 22, 0 0 Z" fill="${i % 2 ? "#6fa544" : "#86bb52"}" stroke="#4b3a1c" stroke-width="2.4" stroke-linejoin="round"/><path d="M3 0 H46 M18 0 L 32 -13 M18 0 L 32 13" fill="none" stroke="#47752c" stroke-width="1.8" stroke-linecap="round"/></g>`).join("")
+}`;
 const SHIP = `<path d="M84 128 C 92 168, 130 178, 182 178 C 236 178, 270 166, 284 122 C 262 138, 226 142, 182 142 C 138 142, 104 140, 84 128 Z" fill="#a86d3c" stroke="#5b3a1e" stroke-width="2.4" stroke-linejoin="round"/><path d="M92 146 C 130 160, 236 160, 276 142" fill="none" stroke="#6f4424" stroke-width="2"/>`;
 
 
@@ -314,51 +324,51 @@ const SHIP = `<path d="M84 128 C 92 168, 130 178, 182 178 C 236 178, 270 166, 28
 // are fierce, and creep toward him; then God shuts their mouths, and they come no closer (6:22). At
 // first light the king runs to the den, and Daniel is safe (6:19-23).
 const creep = (dx, dy) => ({ "0-8": [0, 0], "44": [dx, dy], "56-100": [dx * 0.55, dy * 0.55] });
-const palace = (at = null, night = false) =>
-  paint(night ? room(["#4b5478", "#3a4163"], "#5a4a48", at, true) : room(["#ead0a6", "#cfa574"], "#8a5148", at));
 // A lion that snarls until the angel shuts its mouth
 const calmed = (x, y, size, wait, flip) => [
   put("lion_fierce", x, y, size, { flip, loop: "breathe", wait, at: { "0-45": [0, 0, 1], "55-100": [0, 0, 0] } }),
-  put("lion", x, y, size, { flip, loop: "breathe", wait, at: shows(45, 55) }),
+  put("lion_calm", x, y, size, { flip, loop: "breathe", wait, at: shows(45, 55) }),
 ];
 const LIONS_DEN = [
   { from: 1, words: "King Darius trusts Daniel and plans to put him in charge of the whole kingdom.", seconds: 6, parts: [
-    palace([180, 70]), someone("darius_talking", 112, { size: 124 }), someone("daniel_standing", 244, { size: 112, flip: true, at: from(130, 45) }),
+    backdrop("palace_throne"), someone("darius_talking", 116, { size: 142, loop: "breathe" }), someone("daniel_standing", 246, { size: 126, flip: true, at: from(130, 45) }),
   ] },
   { from: 4, words: "Other leaders want Daniel in trouble. They get the king to sign a law: pray only to the king, or go to the lions.", seconds: 7, parts: [
-    palace(), someone("darius_talking", 84, { size: 122 }), put("scroll_open", 150, 178, 50, { at: { "0-25": [70, 0, 0], "55-100": [0, 0, 1] } }),
-    someone("man_green", 210, { size: 100, flip: true, at: from(180, 30) }), someone("elder_red", 268, { size: 102, flip: true, wait: 2, at: from(180, 38) }), someone("man_blue", 326, { size: 98, flip: true, wait: 4, at: from(180, 46) }),
+    backdrop("palace_windows"), someone("darius_talking", 74, { size: 138 }), put("scroll_open", 148, 176, 54, { at: { "0-25": [70, 0, 0], "55-100": [0, 0, 1] } }),
+    someone("man_green", 212, { size: 112, flip: true, at: from(180, 30) }), someone("elder_red", 270, { size: 116, flip: true, wait: 2, at: from(180, 38) }), someone("man_blue", 328, { size: 110, flip: true, wait: 4, at: from(180, 46) }),
   ] },
-  { from: 10, words: "Daniel still prays to God by his open window, three times a day, just as before. The men find him there.", seconds: 8, parts: [
-    paint(room(undefined, undefined, [180, 74])), put("oil_lamp", 46, 172, 38, { loop: "twinkle" }), put("daniel_kneeling_prayer", 160, 190, 116, { loop: "breathe" }),
-    someone("man_green", 334, { size: 96, flip: true, at: { "0-45": [110], "75-100": [0] } }), someone("elder_red", 286, { size: 98, flip: true, wait: 2, at: { "0-50": [160], "80-100": [0] } }),
+  { from: 10, words: "Daniel still prays to God by his open windows, three times a day, just as before. The men find him there.", seconds: 8, parts: [
+    backdrop("upper_room_windows"), put("daniel_kneeling_prayer", 100, 192, 134, { loop: "breathe" }),
+    someone("man_green", 330, { size: 110, flip: true, at: { "0-45": [130], "75-100": [0] } }), someone("elder_red", 272, { size: 114, flip: true, wait: 2, at: { "0-50": [180], "80-100": [0] } }),
   ] },
   { from: 12, words: "The men tell the king. He is very upset, and tries until sundown to save Daniel. But the law cannot be changed.", seconds: 7, parts: [
-    paint(room(["#d9a886", "#b9826a"], "#7a4a48", [180, 70])), someone("darius_worried", 100, { size: 124, loop: "walk", at: { "0": [-50], "35": [20], "70-100": [0] } }),
-    someone("man_green", 236, { size: 100, flip: true }), someone("elder_red", 288, { size: 102, flip: true, wait: 2 }), someone("man_blue", 336, { size: 98, flip: true, wait: 4 }),
+    backdrop("palace_throne"), paint(`<rect width="360" height="200" fill="#8a3f2a" opacity=".24"/>`), someone("darius_worried", 92, { size: 146, loop: "breathe", at: { "0": [-50], "35": [16], "70-100": [0] } }),
+    someone("man_green", 222, { size: 112, flip: true }), someone("elder_red", 278, { size: 116, flip: true, wait: 2 }), someone("man_blue", 332, { size: 110, flip: true, wait: 4 }),
   ] },
   { from: 16, words: "Daniel is thrown into the lions’ den, and a stone covers the opening.", seconds: 9, parts: [
     backdrop("lions_den"), paint(`<rect width="360" height="200" fill="#1c1a33" opacity=".45"/>`, { at: { "0-40": [0, 0, 0.3], "80-100": [0, 0, 1] } }),
-    put("lion_fierce", 96, 150, 78, { loop: "breathe", wait: 2, at: creep(12, 2) }), put("lion_fierce", 266, 149, 76, { flip: true, loop: "breathe", wait: 4.4, at: creep(-12, 2) }),
-    put("daniel_afraid", 180, 178, 104, { wait: 1, at: { "0": [0, -150], "28-48": [0, 0, 1], "52-100": [0, 0, 0] } }),
-    put("daniel_troubled", 180, 180, 104, { loop: "breathe", wait: 3, at: shows(48, 52) }),
-    put("lion_fierce", 50, 199, 100, { loop: "breathe", wait: 5.6, at: creep(30, 0) }), put("lion_fierce", 312, 199, 98, { flip: true, loop: "breathe", wait: 3.1, at: creep(-28, 0) }),
+    put("lion_fierce", 92, 146, 88, { loop: "breathe", wait: 2, at: creep(12, 2) }), put("lion_fierce", 270, 146, 86, { flip: true, loop: "breathe", wait: 4.4, at: creep(-12, 2) }),
+    put("daniel_afraid", 180, 184, 114, { wait: 1, at: { "0": [0, -150], "28-48": [0, 0, 1], "52-100": [0, 0, 0] } }),
+    put("daniel_troubled", 180, 184, 114, { loop: "breathe", wait: 3, at: shows(48, 52) }),
+    put("lion_fierce", 52, 201, 118, { loop: "breathe", wait: 5.6, at: creep(26, 0) }), put("lion_fierce", 312, 201, 116, { flip: true, loop: "breathe", wait: 3.1, at: creep(-24, 0) }),
     paint(`<path d="M118 -6 h126 v16 q -20 20 -62 20 q -44 0 -64 -20 Z" fill="#8a6f5c" stroke="#4e3b33" stroke-width="3"/>`, { at: { "0-45": [-190], "75-100": [0] } }),
   ] },
   { from: 18, words: "The king will not eat, and he cannot sleep all night.", seconds: 8, parts: [
-    palace([230, 74], true), put("oil_lamp", 316, 172, 42, { ...air, loop: "twinkle" }), someone("darius_worried", 126, { size: 126, loop: "walk", at: { "0": [-20], "50": [40], "100": [0] } }),
+    backdrop("palace_night"), put("oil_lamp", 306, 186, 46, { loop: "twinkle" }), someone("darius_worried", 190, { size: 148, loop: "breathe", at: { "0": [-40], "50": [30], "100": [-40] } }),
   ] },
   { from: 19, words: "At first light the king hurries to the den. He calls out sadly to ask if God has kept Daniel safe.", seconds: 7, parts: [
-    paint(sky("dawn") + hills(112)), put("sun", 60, 100, 74, { shade: false, loop: "twinkle", at: { "0": [0, 40], "60-100": [0, 0] } }), put("olive_tree", 40, 160, 96, { loop: "sway" }),
-    put("stones", 296, 186, 104), put("stones", 340, 176, 70), someone("darius_worried", 196, { size: 118, loop: "walk", at: from(-230, 60) }),
+    backdrop("desert_road_dawn"), someone("darius_worried", 150, { size: 140, at: from(-230, 60) }), put("stones", 288, 194, 118), put("stones", 334, 182, 84, { flip: true }),
   ] },
-  { from: 21, words: "Daniel is safe! God sent His angel to shut the lions’ mouths. The king is overjoyed.", seconds: 9, parts: [
-    backdrop("lions_den"), ...calmed(70, 164, 78, 3), ...calmed(296, 162, 76, 1, true),
-    put("angel_standing", 238, 168, 112, { ...air, flip: true, loop: "float", at: { "0-10": [0, -40, 0], "45-100": [0, 0, 1] } }), someone("daniel_relief", 146, { size: 106 }),
-    ...calmed(46, 200, 92, 5), ...calmed(320, 200, 90, 2, true),
+  { from: 21, words: "Daniel is alive! He tells the king that God sent His angel and shut the lions’ mouths.", seconds: 9, parts: [
+    backdrop("lions_den"), ...calmed(84, 148, 84, 3), ...calmed(296, 146, 82, 1, true),
+    put("angel_standing", 232, 176, 126, { ...air, flip: true, loop: "breathe", at: { "0-10": [0, -40, 0], "45-100": [0, 0, 1] } }), someone("daniel_joyful", 150, { size: 118 }),
+    ...calmed(46, 201, 108, 5), ...calmed(318, 201, 106, 2, true),
   ] },
-  { from: 24, words: "King Darius tells everyone that Daniel’s God is the living God, who saves.", seconds: 7, parts: [
-    palace([180, 70]), someone("darius_joyful", 116, { size: 124 }), someone("daniel_relief", 214, { size: 112, flip: true }), someone("man_blue", 290, { size: 98, flip: true, at: from(110, 40) }), someone("leah", 338, { size: 104, flip: true, at: from(110, 50) }),
+  { from: 23, words: "The king is overjoyed! Daniel is lifted out of the den without a scratch, because he trusted in God.", seconds: 8, parts: [
+    backdrop("desert_road_dawn"), put("stones", 326, 190, 104), someone("darius_joyful", 112, { size: 142, loop: "breathe" }), someone("daniel_relief", 226, { size: 128, flip: true, at: { "0": [0, 30, 0], "35-100": [0, 0, 1] } }),
+  ] },
+  { from: 25, words: "King Darius writes to everyone that Daniel’s God is the living God, who saves.", seconds: 7, parts: [
+    backdrop("palace_windows"), someone("darius_talking", 92, { size: 142 }), put("scroll_open", 166, 178, 58, { loop: "breathe" }), someone("daniel", 232, { size: 124 }), someone("man_blue", 316, { size: 110, flip: true, at: from(110, 40) }),
   ] },
 ];
 const lions = (chapter) =>
