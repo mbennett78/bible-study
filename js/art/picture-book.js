@@ -1,0 +1,68 @@
+// A picture book page by page, for the kids' look: painted characters (img/kids) in a scene, with
+// small movements. A story is a list of pages that follow one another, so a child can watch while
+// someone reads. Phones fetch only the pictures of the story on the screen, when it comes near.
+// styles/picture-book.css does the moving; without it, the book rests open at one still page.
+
+// Characters whose file holds three poses side by side: looking, talking, eyes closed.
+const POSES = new Set([
+  "adam", "daniel", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
+  "jonah", "joseph", "lamb", "lion", "mary", "moses", "noah", "paul", "peter", "whale",
+]);
+
+const num = (n) => Number(n.toFixed(2));
+// Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed.
+const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
+  `transform: translate(calc(var(--u) * ${x}), calc(var(--u) * ${y})) scale(${scale}) rotate(${turn}deg); opacity: ${opacity};`;
+
+// One picture on a page, standing at (x, y) in the 360 x 200 scene, `size` tall.
+// Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),
+// wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
+// (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
+// page, { "percent" or "from-to": [x, y, opacity, scale, turn] }.
+export const put = (name, x, y, size, options = {}) => ({ name, x, y, size, ...options });
+// Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
+export const paint = (svg, options = {}) => ({ svg, ...options });
+
+function picture({ name, x, y, size, flip, still, shade = true, wide, loop, wait = 0 }) {
+  const width = wide ? size * 1.2 : size;
+  const box = `left:${num((x - width / 2) / 3.6)}%;top:${num((y - size) / 2)}%;width:${num(width / 3.6)}%;height:${num(size / 2)}%;`;
+  const poses = POSES.has(name) ? ` poses${still ? " held" : ""}` : "";
+  const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s"></span>`;
+  return { box, art: `<span class="pb-move${loop ? ` do-${loop}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
+}
+
+// name: short and unique, for the style names. pages: { seconds, parts }. rest: the page shown when
+// nothing moves (the last unless given).
+export function pictureBook(name, label, pages, rest = pages.length - 1) {
+  const total = pages.reduce((sum, page) => sum + page.seconds, 0);
+  let css = "";
+  let from = 0;
+  const sheets = pages.map(({ seconds, parts }, p) => {
+    const start = (from / total) * 100;
+    const share = (seconds / total) * 100;
+    from += seconds;
+    const fade = 70 / total; // .7 seconds
+    const id = `${name}-${p}`;
+    // Each page fades in over the one before, and leaves once the next one covers it.
+    const last = p === pages.length - 1;
+    const steps = [
+      ...(p ? [`0%, ${num(start)}% { opacity: 0; visibility: hidden; }`, `${num(start + fade)}%`] : ["0%"]),
+      ...(last ? ["100% { opacity: 1; visibility: visible; }"] : [`${num(start + share + fade)}% { opacity: 1; visibility: visible; }`, `${num(start + share + fade + 0.01)}%, 100% { opacity: 0; visibility: hidden; }`]),
+    ];
+    css += `@keyframes ${id} { ${steps.join(", ").replaceAll("}, ", "} ")} }\n`;
+    css += `[data-graphics="full"] .${id} { animation: ${id} ${total}s linear infinite; }\n`;
+    const inside = parts.map((item, i) => {
+      const { box = "", art, shade } = item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
+      const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      if (times.length) {
+        const when = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
+        css += `@keyframes ${id}-${i} { ${times.map(([range, at]) => `${when(range)} { ${pose(at)} }`).join(" ")} }\n`;
+        css += `[data-graphics="full"] .${id}-${i} { animation: ${id}-${i} ${total}s ease-in-out infinite; }\n`;
+      }
+      const end = times.length ? pose(times.at(-1)[1]) : "";
+      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}">${art}</div>`;
+    });
+    return `<div class="pb-page ${id}${p === rest ? " rest" : ""}">${inside.join("")}</div>`;
+  });
+  return `<div class="picture-book passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
+}

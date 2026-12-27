@@ -59,6 +59,7 @@
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
 | `js/art/painting-motion.js` | Birds, mist, lights and petals laid over the painted looks, only with Lively pictures |
+| `js/art/picture-book.js`, `scenery.js`, `pages-*.js`, `styles/picture-book.css`, `img/kids/` | Picture books for the kids' look: painted characters in drawn places, a few pages per story. Each story fetches only its own pictures |
 | `js/art/moving-*.js`, `styles/moving-stories.css` | Bible stories that move in the kids' look, built from layers that only slide and fade |
 | `sw.js` | Service worker: caches the app shell for offline use, never touches saved data |
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
