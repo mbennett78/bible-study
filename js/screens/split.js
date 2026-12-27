@@ -1,6 +1,7 @@
-// The split screen: Bible text on one side, verse-by-verse notes on the other. The notes sit
-// below the text on an upright screen and beside it on a sideways one. A bar between the two
-// drags to give either side more room; dragged nearly shut, it closes.
+// The split screen: Bible text on one side, verse-by-verse notes on the other. The notes start out
+// below the text on upright phones and tablets, and beside it on an open iPhone Duo, a sideways
+// phone or tablet and a computer. A button moves them to the other place, and each kind of screen remembers
+// its own. A bar between the two drags to give either side more room; dragged nearly shut, it closes.
 //
 // The notes keep up with the verse being read. Scrolling the notes themselves lets go, so
 // someone can read ahead, and "Follow my place" joins the two again.
@@ -16,6 +17,7 @@
 //   choose(v)    one of them was picked
 //   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
+//   spot(v?)     reads or keeps where it was moved to, { phone: "side", tall: "below", ... }
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
 import { quotedBibleHtml, sourceUrl } from "../content/notes.js";
 import { esc } from "../core/dom.js";
@@ -32,6 +34,20 @@ const MARKS = ".v, .verse-num, .chapter-num, [data-number]";
 const numOf = (m) =>
   m.classList.contains("chapter-num") ? 1 : parseInt(m.dataset.number || m.textContent, 10) || 0;
 
+// What kind of screen this is, from its size in pixels:
+//   phone, phoneWide   a phone, or a closed iPhone Duo, upright and sideways
+//   duo                an open iPhone Duo held upright: nearly square, and narrower than a tablet
+//   tall, wide         a tablet or computer, upright and sideways (an open Duo lying flat is wide)
+export function screenKind(width, height) {
+  if (Math.min(width, height) < 500) return width > height ? "phoneWide" : "phone";
+  if (width > height) return "wide";
+  return width < 720 && width / height > 0.68 ? "duo" : "tall";
+}
+
+// Where the notes start out on each kind of screen, until someone moves them. A phone held sideways is too
+// short to have them below: no Bible text would show above them.
+export const splitStart = (kind) => (["phone", "tall"].includes(kind) ? "below" : "side");
+
 // Builds the split screen. The app tells it where the text is and what to show. In order:
 //   1. The size, and which way it's split.
 //   2. Keeping up with the verse being read.
@@ -43,6 +59,7 @@ export function createSplit({
   left = () => 0,
   content,
   size,
+  spot = () => null,
   onClose,
   choices = null,
   choose = () => {},
@@ -55,13 +72,14 @@ export function createSplit({
   });
   pane.setAttribute("aria-label", "Split screen");
   pane.innerHTML = `<div class="sp-bar" role="separator" tabindex="0" aria-label="Size of the split screen. Drag, or use the arrow keys." aria-valuemin="${MIN * 100}" aria-valuemax="${MAX * 100}"><span aria-hidden="true"></span></div>
-    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<button type="button" class="sp-follow" hidden>Follow my place</button>${choices ? `<button type="button" class="sp-add">＋ Note</button>` : ""}<button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
+    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<button type="button" class="sp-follow" hidden>Follow my place</button>${choices ? `<button type="button" class="sp-add">＋ Note</button>` : ""}<button type="button" class="sp-move"><span class="sp-move-pic" aria-hidden="true"></span><span class="sp-move-word"></span></button><button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
     <div class="sp-body" tabindex="0" role="region" aria-label="Notes"></div>`;
   document.body.append(pane);
   pane.querySelector(".sp-add")?.addEventListener("click", () => openMyNotes({ write: true }));
   const bar = pane.querySelector(".sp-bar"),
     body = pane.querySelector(".sp-body"),
     again = pane.querySelector(".sp-follow"),
+    move = pane.querySelector(".sp-move"),
     title = pane.querySelector(".sp-title");
   let shown = null,
     placeTimer = 0; // the other passage, when that is what it shows
@@ -74,7 +92,8 @@ export function createSplit({
 
   // How big the notes are, and whether they sit beside or below the text
   const isOpen = () => !pane.hidden;
-  const sideways = () => window.innerWidth > window.innerHeight && window.innerWidth >= 560;
+  const kind = () => screenKind(window.innerWidth, window.innerHeight);
+  const sideways = () => (spot()?.[kind()] || splitStart(kind())) === "side";
   const key = () => (sideways() ? "wide" : "tall");
   const share = () => Math.min(MAX, Math.max(MIN, size()?.[key()] || 0.42));
 
@@ -89,6 +108,14 @@ export function createSplit({
     );
     document.documentElement.style.setProperty("--split-top", `${Math.max(0, Math.round(top()))}px`);
     document.documentElement.style.setProperty("--split-left", `${Math.round(left())}px`);
+    const wide = side ? share() * window.innerWidth : window.innerWidth - left();
+    pane.classList.toggle("is-narrow", wide < 330);
+    pane.classList.toggle("is-snug", wide < 440); // the button that moves it shows only its picture
+    move.querySelector(".sp-move-word").textContent = side ? "Below" : "Right";
+    move.setAttribute(
+      "aria-label",
+      side ? "Move the split screen below" : "Move the split screen to the right",
+    );
     bar.setAttribute("aria-orientation", side ? "vertical" : "horizontal");
     bar.setAttribute("aria-valuenow", String(Math.round(share() * 100)));
   }
@@ -314,6 +341,14 @@ export function createSplit({
       e.preventDefault();
       resize(share() + d);
     }
+  });
+  // Moves it to the other place, keeping the verse being read.
+  move.addEventListener("click", () => {
+    const v = verseNow();
+    spot({ ...spot(), [kind()]: sideways() ? "below" : "side" });
+    layout();
+    if (v > 1) goTo(v);
+    else follow(true);
   });
   pane.querySelector(".sp-x").addEventListener("click", () => onClose());
 
