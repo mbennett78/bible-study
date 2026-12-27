@@ -368,7 +368,7 @@ const LIONS_DEN = [
     backdrop("desert_road_dawn"), put("stones", 326, 190, 104), someone("darius_joyful", 112, { size: 142, loop: "breathe" }), someone("daniel_relief", 226, { size: 128, flip: true, at: { "0": [0, 30, 0], "35-100": [0, 0, 1] } }),
   ] },
   { from: 25, words: "King Darius writes to everyone that Daniel’s God is the living God, who saves.", seconds: 7, parts: [
-    backdrop("palace_windows"), someone("darius_talking", 92, { size: 142 }), put("scroll_open", 166, 178, 58, { loop: "breathe" }), someone("daniel", 232, { size: 124 }), someone("man_blue", 316, { size: 110, flip: true, at: from(110, 40) }),
+    backdrop("palace_windows"), someone("darius_talking", 92, { size: 142 }), put("scroll_open", 166, 178, 58, { loop: "breathe" }), someone("daniel_standing", 232, { size: 126 }), someone("man_blue", 316, { size: 110, flip: true, at: from(110, 40) }),
   ] },
 ];
 const lions = (chapter) =>
