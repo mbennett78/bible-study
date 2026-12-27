@@ -493,6 +493,7 @@ export default {
     { v: [18, 27], head: "If they don't like you",
       text: "Some people didn't like Jesus, so we shouldn't be surprised if they don't always like us. We won't be alone in it, because the Helper is coming.",
       old: [],
+      today: [{ who: "Voddie Baucham", say: "Don't be surprised when following Jesus is unpopular. He was hated first, and He went through it out of love for us.", url: "https://learn.ligonier.org/podcasts/ask-ligonier/how-can-christians-patiently-endure-the-hatred-of-the-world" }],
     },
   ],
   16: [

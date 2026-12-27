@@ -8,7 +8,7 @@ export default {
         ["moody", "He made a list of the things Peter calls precious, and \"Trial of faith\" was first."],
         ["spurgeon", "He said of faith: \"tempests are her trainers\""],
       ],
-      today: [{ who: "Mark Copeland", say: "This hope is \"living\" because Jesus is alive. It rests on God's mercy, and what He has promised is kept safe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_03.htm" }],
+      today: [{ who: "Bob Russell", say: "It's natural to feel uneasy about a new year. God shields us, and He uses the hard things He allows to refine our faith.", url: "https://bobrussell.org/facing-2026-with-faith-not-fear/" }, { who: "Mark Copeland", say: "This hope is \"living\" because Jesus is alive. It rests on God's mercy, and what He has promised is kept safe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_03.htm" }],
     },
     { v: [13, 25], head: "Live like God's family",
       text: "God is good all the way through, and His children learn to be like Him. We were bought with something worth far more than gold.",

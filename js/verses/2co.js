@@ -91,6 +91,7 @@ export default {
         ["johnson", "\"Bearing the cross weaves an eternal crown.\""],
         ["gill", "Trouble is lighter when a person \"is supported by the arm of the Lord.\""],
       ],
+      today: [{ who: "Ray Comfort", say: "Even an Olympic gold medal is mostly silver. The rewards God gives are the ones that last.", url: "https://livingwaters.com/living-for-eternal-rewards-rather-than-worldly-success/" }, { who: "Alistair Begg", say: "Paul kept going because God gave him strength, and because he looked past today's troubles to what lasts forever.", url: "https://www.truthforlife.org/resources/sermon/basics-closing-session-alistair-begg/" }],
     },
   ],
   5: [

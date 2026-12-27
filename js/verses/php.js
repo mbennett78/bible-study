@@ -22,6 +22,7 @@ export default {
         ["moody", "He kept a martyr's words: \"You take a life from me that I cannot keep.\""],
         ["johnson", "\"The brethren need him in the flesh.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Find your joy in Jesus first. Then you can live faithfully now and look forward to being with Him.", url: "https://www.truthforlife.org/devotionals/alistair-begg/8/21/2026/" }],
     },
     { v: [27, 30], head: "Stand together",
       text: "Live in a way that fits the good news. Don't be scared of the people who are against you. You aren't the only ones going through it.",

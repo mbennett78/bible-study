@@ -1146,7 +1146,7 @@ export default {
         ["spurgeon", "\"When we magnify the Lord, let us do it heartily\""],
         ["rotherham", "\"light is the mantle in which he enwraps himself\""],
       ],
-      today: [{ who: "Bob Utley", say: "God looks after the animals too.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Tony Evans", say: "God is the one who meets our needs. We can wait and pray instead of rushing ahead.", url: "https://go.tonyevans.org/blog/willing-to-wait" }, { who: "Bob Utley", say: "God looks after the animals too.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [19, 35], head: "Lions and whales",
       text: "Lions hunt at night, and people work in the daytime. The sea is full of big animals and little ones, and all of them wait for God to feed them.",

@@ -71,7 +71,7 @@ export default {
     { v: [12, 13], head: "A word that sees inside",
       text: "God's word is alive. It reaches the thoughts we hide, and nothing is a secret from Him.",
       old: [],
-      today: [{ who: "Mark Copeland", say: "God's word is alive because God is alive. It reaches past the surface to what we really think and intend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_09.htm" }],
+      today: [{ who: "Ray Comfort", say: "God's Word should touch our hearts and leave us thankful, humble and loving.", url: "https://livingwaters.com/are-we-truly-moved-by-the-word-of-god/" }, { who: "Mark Copeland", say: "God's word is alive because God is alive. It reaches past the surface to what we really think and intend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_09.htm" }],
     },
     { v: [14, 16], head: "Come close",
       text: "Jesus was tempted in every way that we are, and He never sinned. So we can come to God boldly and ask for help.",
