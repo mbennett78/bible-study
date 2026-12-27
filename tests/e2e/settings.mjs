@@ -37,8 +37,8 @@ try {
   await page.waitForTimeout(300);
   const groups = await page.$$eval("#view-settings .settings-group", (h) => h.map((x) => x.textContent));
   check(
-    "settings are in seven groups with short names, the most used first",
-    groups.join() === "Appearance,Account,Buddy,Reading,Help,This device,About",
+    "settings are in groups with short names, the most used first",
+    groups.join() === "Appearance,Reading,Account,Privacy,Family tools,Buddy,Help,This device,About",
     groups.join(" | "),
   );
   check(
@@ -49,16 +49,16 @@ try {
     }),
   );
   check(
-    "all seven start folded, in color, one line of hint each",
+    "every button starts closed, in color, and big enough to tap",
     await page.$$eval(
       "#view-settings details.set-group > summary",
       (l) =>
         l.every(
           (x) =>
             x.closest("details").open === false &&
-            x.offsetHeight >= 56 &&
+            (x.offsetHeight >= 56 || x.closest("details").dataset.group === "sg-family") &&
             getComputedStyle(x).color === "rgb(255, 255, 255)",
-        ) && l.every((x) => x.offsetHeight <= 72),
+        ) && l.length === 9,
     ),
   );
   check(
@@ -88,11 +88,25 @@ try {
   );
   check(
     "each group says what's inside, and only the one tapped is open",
-    setGroups.length === 7 &&
+    setGroups.length === 9 &&
       setGroups.every((g) => g.hint.length > 5) &&
       setGroups.filter((g) => g.open).length === 1 &&
-      setGroups[4].open,
+      setGroups[6].open,
     JSON.stringify(setGroups),
+  );
+  check(
+    "an open group has the page to itself, with one ✕",
+    !(await page.isVisible('details[data-group="sg-look"]')) &&
+      !(await page.isVisible("#pageClose")) &&
+      (await page.isVisible('details[data-group="sg-help"] .set-x')),
+  );
+  await page.click('details[data-group="sg-help"] .set-x');
+  await page.waitForTimeout(200);
+  check(
+    "✕ goes back to the list, sorted under four headings",
+    (await page.isVisible('details[data-group="sg-look"] > summary')) &&
+      (await page.$$eval("#view-settings .set-kind", (h) => h.filter((x) => x.offsetHeight).length)) === 4 &&
+      !(await page.isVisible('details[data-group="sg-family"]')),
   );
   await page.click('details[data-group="sg-look"] > summary');
   await page.waitForTimeout(500);
@@ -107,33 +121,85 @@ try {
   );
   check(
     "each part has a title and shows its current choice",
-    parts.length === 5 && parts.every(([t, now]) => t && now) && /^Text size \d+/.test(parts[1][1]),
+    parts.length === 5 && parts.every(([t, now]) => t && now) && /^Size \d+/.test(parts[1][1]),
     JSON.stringify(parts),
   );
-  await page.$eval("#textSize", (i) => {
-    i.value = String(Number(i.value) + 1);
-    i.dispatchEvent(new Event("input", { bubbles: true }));
-    i.dispatchEvent(new Event("change", { bubbles: true }));
-  });
-  await page.waitForTimeout(100);
+  // Done and ✕ on Appearance.
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")));
+  const bigger = () =>
+    page.$eval("#textSize", (i) => {
+      i.value = String(Number(i.value) + 1);
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+      i.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  const openLook = async () => {
+    await page.click('details[data-group="sg-look"] > summary');
+    await page.waitForTimeout(300);
+  };
+  const isShut = () => page.$eval('details[data-group="sg-look"]', (d) => !d.open);
+  const x = 'details[data-group="sg-look"] .set-x';
+  await page.click(x);
   check(
-    "changing a setting says Saved ✓",
-    /Saved ✓/.test(await page.textContent(".saved-note")) &&
-      (await page.$eval(".saved-note", (n) => n.classList.contains("show"))),
+    "✕ with nothing changed closes without asking",
+    (await isShut()) && !(await page.isVisible("#saveLook")),
   );
+  await openLook();
+  const before = await page.inputValue("#textSize");
+  const style = await page.inputValue("#lookSelect");
+  await bigger();
+  await page.selectOption("#lookSelect", "chapel");
+  await page.click(x);
+  check("✕ after a change asks whether to save", await page.isVisible("#saveLook"));
+  await page.click("#saveLook .dlg-x");
+  check(
+    "closing the question stays on Appearance",
+    !(await isShut()) && (await page.isVisible("#lookSelect")),
+  );
+  await page.click(x);
+  await page.click("#saveLook [data-put-back]");
+  check(
+    "Don't save puts everything back",
+    (await isShut()) &&
+      (await page.inputValue("#textSize")) === before &&
+      (await page.inputValue("#lookSelect")) === style &&
+      (await page.evaluate(() => document.documentElement.dataset.style || "sage")) === style &&
+      !(await saved()).lookPicked,
+  );
+  await openLook();
+  await bigger();
+  await page.click(x);
+  await page.click("#saveLook [data-keep]");
+  check("Save changes keeps them", (await isShut()) && (await saved()).textSize === Number(before) + 1);
+  await openLook();
+  await bigger();
   await page.click('details[data-group="sg-look"] .set-done-btn');
   await page.waitForTimeout(200);
   check(
-    "the title bar follows the change",
-    (await page.textContent('[data-now="words"]')).startsWith(
-      `Text size ${await page.inputValue("#textSize")}`,
-    ),
+    "Done keeps the change, closes, and says Saved ✓ without asking",
+    (await isShut()) &&
+      !(await page.isVisible("#saveLook")) &&
+      (await saved()).textSize === Number(before) + 2 &&
+      /Saved ✓/.test(await page.textContent(".saved-note")),
   );
+  await openLook();
   check(
-    "Done closes the group and says all changes are saved",
-    !(await page.$eval('details[data-group="sg-look"]', (d) => d.open)) &&
-      /All changes saved/.test(await page.textContent(".saved-note")),
+    "the title bar follows the change",
+    (await page.textContent('[data-now="words"]')).startsWith(`Size ${Number(before) + 2}`),
   );
+  await page.click(x);
+  // Finding a setting by name.
+  await page.fill("#setFind", "passcode");
+  check("Find a setting lists it", /Passcode/.test(await page.textContent("#setFound button")));
+  await page.fill("#setFind", "family tools");
+  check("it never lists the organizer's part for others", !(await page.$("#setFound button")));
+  await page.fill("#setFind", "dark");
+  await page.click("#setFound button");
+  await page.waitForTimeout(400);
+  check("tapping one opens it", await page.isVisible("#theme"));
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
+  await page.waitForTimeout(200);
+  check("coming back to Settings starts at the list", await isShut());
   const h = await page.evaluate(() => document.querySelector("#view-settings").scrollHeight);
   check("Settings stays short", h < 4500, String(h));
   await page.click('details[data-group="sg-help"] > summary');
