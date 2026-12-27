@@ -65,7 +65,7 @@ const magi = (chapter) =>
     { from: 9, words: "They find Jesus with His mother Mary. They bow down and give Him gold, frankincense and myrrh.", seconds: 12, parts: [backdrop("wise_men_visit_young_jesus_house")] },
     { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 10, parts: [
       paint(sky("night")), put("crescent_moon", 60, 66, 44, air), put("stars", 200, 60, 50, { ...air, loop: "twinkle" }), paint(hills(118, EVENING)), put("palm_tree", 330, 166, 110, { loop: "sway" }),
-      someone("joseph_sad", 210, { loop: "walk", size: 106, at: { "0": [-60], "100": [40] } }), put("donkey_foal", 70, 192, 92, { loop: "walk", at: { "0": [-60], "100": [40] } }), someone("mary_sad", 140, { loop: "walk", size: 100, wait: 0.3, at: { "0": [-60], "100": [40] } }), put("baby_basket", 142, 180, 38, { ...air, loop: "walk", wait: 0.3, at: { "0": [-60], "100": [40] } }),
+      someone("joseph_sad", 210, { loop: "walk", size: 106, at: { "0": [-60], "100": [40] } }), put("boy_standing", 50, 152, 52, { ...air, loop: "walk", at: { "0": [-60], "100": [40] } }), put("donkey_foal", 70, 192, 92, { loop: "walk", at: { "0": [-60], "100": [40] } }), someone("mary_sad", 140, { loop: "walk", size: 100, wait: 0.3, at: { "0": [-60], "100": [40] } }),
     ] },
   ], 1);
 
@@ -205,7 +205,7 @@ const samaritan = (chapter) =>
   storybook(chapter, "samaritan", "A man lies hurt beside the road, and others walk past him. A Samaritan stops, takes care of him, and brings him on his donkey to an inn to rest.", [
     { from: 1, words: "Jesus tells a story. A man lies hurt beside the road, and two others walk past him.", seconds: 12, parts: [backdrop("wilderness_desert_road"), someone("samaritan_priest_passing_by", 44, { y: 166, size: 86, loop: "walk", at: { "0": [-90], "100": [250] } }), someone("samaritan_levite_passing_by", 44, { flip: true, y: 166, size: 86, loop: "walk", at: { "0-20": [-110], "100": [130] } }), someone("samaritan_injured_traveler_reclining", 214, { size: 108 })] },
     { from: 33, words: "A Samaritan stops and takes care of him.", seconds: 11, parts: [backdrop("good_samaritan")] },
-    { from: 35, words: "He asks the man at the inn to look after him until he comes back.", seconds: 9, parts: [town(), someone("man_green", 206, { size: 110 }), someone("youth_rust", 138, { size: 92 }), put("samaritan_donkey_with_pack", 58, 192, 104, { loop: "breathe" }), someone("man_blue", 302, { flip: true, size: 104 })] },
+    { from: 35, words: "He asks the man at the inn to look after him until he comes back.", seconds: 9, parts: [town(), someone("young_man_standing", 234, { size: 106 }), put("samaritan_injured_traveler_reclining", 152, 196, 100), put("samaritan_donkey_with_pack", 58, 192, 104, { loop: "breathe" }), someone("man_blue", 302, { flip: true, size: 104 })] },
     { from: 38, words: "Martha is busy with all the work. Her sister Mary sits and listens to Jesus, and He says Mary has chosen well.", seconds: 11, parts: [paint(room(undefined, undefined, [60, 72])), someone("jesus_sitting_talking", 196, { size: 112 }), put("mary_of_bethany_listening", 104, 192, 116, { loop: "breathe" }), someone("martha_serving", 304, { size: 118, flip: true })] },
   ]);
 
