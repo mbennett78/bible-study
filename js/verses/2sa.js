@@ -83,7 +83,7 @@ export default {
       text: "David wants to build God a house. God says no, and then gives him something bigger: a family whose kingdom will last forever.",
       sides: { ask: "What does \"forever\" mean here?",
         share: "Christians agree that this promise leads to Jesus, who was born in David's family (Luke 1:32-33).",
-        differ: "Is Jesus on David's throne now, or is that still to come?",
+        differ: "One view says Jesus is already on David's throne, in heaven. The other says He will also rule on earth, from Jerusalem.",
         views: [
           { say: "Jesus is on David's throne now, in heaven", why: "Solomon built the temple, but only Jesus reigns forever. Peter tied this promise to His rising and to His place at God's right hand (Acts 2:30-36).", old: [] },
           { say: "Jesus will also rule from Jerusalem one day", why: "He is King already, but the promise was about a throne and a land on earth. So they expect Him to rule there when He returns.", old: [] },

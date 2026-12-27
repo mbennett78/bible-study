@@ -271,7 +271,7 @@ export default {
       text: "Some of these rules feel strange to us now. Many of them kept Israel away from the customs of nations who worshiped idols.",
       sides: { ask: "Do Christians still follow these laws?",
         share: "Christians agree that Jesus called loving God and loving our neighbor the greatest commands, and that these laws still have things to teach us.",
-        differ: "Do the laws about right and wrong still bind us because they are in the Law of Moses, or only because Jesus and the apostles taught them too?",
+        differ: "One view says the laws about right and wrong still bind us because God gave them in the Law of Moses. The other says that whole Law is finished, and we follow what Jesus and the apostles taught.",
         views: [
           { say: "The laws about right and wrong still bind us, and the rest are finished", why: "They sort the laws into kinds. The ones about how to live still stand. The ones about sacrifices, food and Israel's courts did their work until Jesus came.", old: [] },
           { say: "None of this law binds Christians as law", why: "It was all one covenant, made with Israel. Christians follow what Jesus and the apostles taught, which repeats much of it, and they learn from the rest.", old: [] },

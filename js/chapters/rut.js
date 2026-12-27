@@ -66,6 +66,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
       ["In David's time or soon after", "Many date it to the time of David or Solomon, perhaps to show God's hand in David's family, including a faithful Moabite ancestor.", ["hubbard", "block"]],
       ["After the exile", "Others suggest a later date, when Israel was debating marriages with foreigners (Ezra 9-10), as a gentle reminder of Ruth.", ["younger"]],
     ],
+    differ: "One view says it was written near David's time, to honor his family. The other says it was hundreds of years later, when marrying foreigners was being argued about.",
     common: "All agree that Ruth shows God's quiet care through ordinary faithfulness, and that His family has always had room for those from other nations who trust Him.",
     bg: [
       ["A deal at the city gate", "Legal matters were settled at the town gate before the elders (4:1-2). To confirm the deal, the nearer relative took off his sandal and gave it to Boaz (4:7-8). The book ends with a family line leading to David (4:17-22), and Matthew 1:5 names Ruth in Jesus' line.", "good", ["block", "hubbard"]],

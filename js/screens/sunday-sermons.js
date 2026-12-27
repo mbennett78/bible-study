@@ -19,7 +19,7 @@ const PROBLEM_SAYS = {
   busy: "Something went wrong. Please try again in a minute.",
 };
 
-const MOST_STARS = 3;
+const MOST_STARS = 4;
 
 // The churches this person starred that are still on the list.
 function starred() {
@@ -27,17 +27,21 @@ function starred() {
   return ids.filter((id) => churches.some((c) => c.id === id));
 }
 
-// Stars a church, or takes its star away. A fourth star is turned down, with a kind word why.
+// Stars a church, or takes its star away. A fifth star is turned down, with a
+// kind word why, right under the church they tapped.
 function star(id) {
   const now = starred(),
     has = now.includes(id);
   const full = !has && now.length >= MOST_STARS;
   if (!full) store.set("myChurches", has ? now.filter((x) => x !== id) : [...now, id]);
   draw();
+  const button = $(`#sundayPage [data-pick="${CSS.escape(id)}"]`);
   if (full)
-    $("#chStars").textContent =
-      "You can star three churches. Tap ★ on one to take its star off, then star this one.";
-  $(`#sundayPage [data-pick="${CSS.escape(id)}"]`)?.focus();
+    button.insertAdjacentHTML(
+      "afterend",
+      `<p class="ch-full" role="alert">You already have four stars. Tap ★ on one of them first, then star this one.</p>`,
+    );
+  button.focus();
 }
 
 // A typed web address, tidied up, or "" when it isn't a safe https one. A YouTube channel's id by
@@ -89,23 +93,33 @@ function editHtml() {
     ${removes.length ? `<ul class="ch-removes">${removes.join("")}</ul>` : ""}</details>`;
 }
 
+// The churches in one or two groups: the starred ones, a line, then all the others.
+function listsHtml(top, rest) {
+  const list = (group, label, from) =>
+    group.length
+      ? `<ul class="ch-list" aria-label="${label}">${group.map((c, i) => rowHtml(c, from + i)).join("")}</ul>`
+      : "";
+  return `${list(top, "Your starred churches", 0)}
+    ${top.length && rest.length ? `<hr class="ch-line">` : ""}
+    ${list(rest, top.length ? "More churches" : "Churches", top.length)}
+    <p class="muted small-print">Tap ☆ to keep up to four churches at the top.</p>`;
+}
+
 // Draws the page.
-//   1. Put the churches this person starred first, A to Z, then the rest A to Z.
+//   1. Sort the churches A to Z, and set apart the ones this person starred.
 //   2. Say so plainly when there's nothing to show.
 //   3. Connect the buttons.
 function draw({ editing = false } = {}) {
   const page = $("#sundayPage");
   // 1. The order
-  const top = starred();
-  const list = [...churches].sort(
-    (a, b) => top.includes(b.id) - top.includes(a.id) || a.name.localeCompare(b.name),
-  );
+  const ids = starred(),
+    sorted = [...churches].sort((a, b) => a.name.localeCompare(b.name)),
+    top = sorted.filter((c) => ids.includes(c.id)),
+    rest = sorted.filter((c) => !ids.includes(c.id));
   // 2. The words
   const empty = problem ? PROBLEM_SAYS[problem] : "No churches have been added yet.";
   page.innerHTML = `${
-    list.length
-      ? `<ul class="ch-list">${list.map(rowHtml).join("")}</ul><p class="muted small-print" id="chStars" role="status">Tap ☆ to keep up to three churches at the top.</p>`
-      : `<p class="ch-empty" role="status">${esc(empty)}</p>`
+    sorted.length ? listsHtml(top, rest) : `<p class="ch-empty" role="status">${esc(empty)}</p>`
   }
     ${problem === "setup" && organizer ? `<p class="small-print">In Supabase, open SQL Editor and run <strong>supabase/sql/family-churches.sql</strong> once. Then open this again.</p>` : ""}
     ${editHtml()}`;

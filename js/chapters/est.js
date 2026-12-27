@@ -80,6 +80,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["jobes", "baldwin"] }, 
       ["God hidden but at work", "Many see the silence as deliberate: the story is full of \"coincidences\" that show God quietly guiding events even when He seems absent, and the fasting in 4:16 implies prayer.", ["jobes", "baldwin", "breneman"]],
       ["A story for life in exile", "Others suggest the book was written as a Persian-court story for a festival, so its focus is on human courage and loyalty, with God's care assumed in the background.", ["bush"]],
     ],
+    differ: "Both notice that God is never named. One view says the writer left Him out on purpose, to show Him working unseen. The other says the book was written for a festival and is mainly about human courage.",
     common: "All agree that the story shows the survival of God's people against all odds and calls readers to courage.",
     bg: [
       ["\"For such a time as this\"", "When Haman's decree went out, Mordecai and the Jews put on sackcloth and ashes, signs of grief. Mordecai urged Esther to speak to the king: \"Who knows if perhaps you have come to the kingdom for such a time as this?\" (4:14). Esther asked the Jews to fast for three days before she went in.", "good", ["jobes", "bush"]],
