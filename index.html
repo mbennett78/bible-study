@@ -53,6 +53,7 @@
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <button class="step-btn" id="topNext" aria-label="Next chapter">›</button>
+    <button type="button" class="page-close" id="pageClose" aria-label="Close this page and go back" hidden>✕<span> Close</span></button>
     </span>
     </div>
     <div class="top-actions">
@@ -74,11 +75,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>
     </button>
     </div>
-    <!-- Jump, the open passages and Split screen: this row stays in view while reading and on the
+    <!-- Jump, the open passages, and Split screen: this row stays in view while reading and on the
          Bible study pages, like frozen rows. -->
     <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and split screen">
       <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to another passage"><svg class="jump-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><strong>Jump<span class="jump-more"> to another passage</span></strong></button>
       <div class="pass-tabs" id="passTabs"></div>
+      <!-- Only on phones held sideways, where the ＋ Note tab has no room on the right edge -->
+      <button type="button" class="jump-btn note-btn" data-note-here aria-label="Add a note"><strong>＋ Note</strong></button>
       <button type="button" class="jump-btn split-btn" id="splitBtn" aria-label="Split screen" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span><strong>Split<span class="split-more"> screen</span></strong></button>
     </div>
   </header>
@@ -254,17 +257,18 @@
     <!-- My Notes -->
     <section id="view-notes" class="view" aria-label="My Notes" hidden>
       <h1>My Notes</h1>
-      <p class="muted mybible-sub">All your notes on one page, like they look printed. Tap ＋ to write a new one right on the page. Tap a note to change it, delete it or print it. Type a verse like John 3:16 and it becomes a link.</p>
+      <p class="muted mybible-sub">Tap a note to change or print it. Tap its 🗑, or swipe it left, to delete it.</p>
       <div id="notesLockSlot"></div>
+      <button type="button" class="wr-add" data-quick-note>＋ New note</button>
       <button type="button" class="written-go" data-written>📑 Everything I've written</button>
       <label class="notes-find"><span class="sr-only">Search my notes</span><input id="notesSearch" type="search" placeholder="🔍 Search my notes" autocomplete="off"></label>
       <div class="journal-filter notes-filter" id="notesFilter" role="group" aria-label="Show"></div>
-      <div class="notes-by" id="notesBy" role="group" aria-label="Show my notes"><button type="button" data-by="date" aria-pressed="true">By date</button><button type="button" data-by="study" aria-pressed="false">By study</button><button type="button" data-by="passage" aria-pressed="false">By passage</button></div>
+      <div class="notes-by" id="notesBy" role="group" aria-label="Show my notes"><button type="button" data-by="date" aria-pressed="true">By date</button><button type="button" data-by="study" aria-pressed="false">By study</button><button type="button" data-by="passage" aria-pressed="false">By book and chapter</button><span class="wr-pick">On <span id="notesPick"></span></span></div>
       <div class="row notes-print-row"><button type="button" class="small" id="printNotes" hidden>🖨 Print all my notes</button><label class="print-with"><input type="checkbox" id="printWithJournal"> Include my journal entries</label><button type="button" class="small" id="chooseNotes" hidden>☑ Choose which to print</button></div>
       <div class="notes-page" id="notesPage">
         <p class="np-plus" aria-hidden="true"><span>＋ Add a note</span></p>
         <div class="np-kinds notes-new" role="group" aria-label="Add a note">
-          <button type="button" class="np-kind" data-new-note="note"><span aria-hidden="true">📝</span> My notes</button>
+          <button type="button" class="np-kind" data-new-note="note"><span aria-hidden="true">📝</span> With pictures</button>
           <button type="button" class="np-kind" data-new-note="class"><span aria-hidden="true">🏫</span> Bible class</button>
           <button type="button" class="np-kind" data-new-note="study"><span aria-hidden="true">🧭</span> Study path</button>
         </div>

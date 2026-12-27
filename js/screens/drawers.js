@@ -3,6 +3,7 @@ import { BOOKS } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { PATH_BY_ID, expandReading, readingLabel } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { openMyNotes } from "./everything-written.js";
 import { setBarsAway, setLastY } from "./navigation.js";
 import { goPassage, readingNow } from "./open-passages.js";
 import { setRefDrawer } from "./resources.js";
@@ -75,6 +76,16 @@ export const pullTabs = Object.assign(document.createElement("div"), {
   id: "pullTabs",
   className: "pull-tabs",
 });
+
+// The ＋ Note tab, under the other two. It opens My notes ready to type.
+let noteTab;
+
+// Puts the number of notes on this chapter on the tab, when there are any.
+export function markNoteTab(count) {
+  if (!noteTab) return;
+  noteTab.querySelector(".po-count").textContent = count || "";
+  noteTab.setAttribute("aria-label", `Add a note${count ? `. ${count} on this chapter` : ""}`);
+}
 
 // The same, for the My Bible tab.
 const syncBooksTab = () => nameTab(booksTab, !$("#margin").hidden, "My Bible");
@@ -158,7 +169,15 @@ export function initDrawers() {
       if (out === $("#margin").hidden) keepingVerse(() => setMargin(out));
     },
   );
-  pullTabs.append(booksTab);
+  noteTab = pullTab(
+    "noteTab",
+    "Note",
+    () => false,
+    (out) => out && openMyNotes({ write: true }),
+  );
+  noteTab.insertAdjacentHTML("beforeend", `<span class="po-count" aria-hidden="true"></span>`);
+  markNoteTab(0);
+  pullTabs.append(booksTab, noteTab);
   $("#margin").after(pullTabs);
   $("#marginBtn").addEventListener("click", () => keepingVerse(() => setMargin($("#margin").hidden)));
   $("#marginClose").addEventListener("click", () => setMargin(false));

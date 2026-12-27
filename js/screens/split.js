@@ -19,6 +19,7 @@
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
 import { quotedBibleHtml, sourceUrl } from "../content/notes.js";
 import { esc } from "../core/dom.js";
+import { openMyNotes } from "./everything-written.js";
 
 const MIN = 0.2,
   SHUT = 0.13,
@@ -54,9 +55,10 @@ export function createSplit({
   });
   pane.setAttribute("aria-label", "Split screen");
   pane.innerHTML = `<div class="sp-bar" role="separator" tabindex="0" aria-label="Size of the split screen. Drag, or use the arrow keys." aria-valuemin="${MIN * 100}" aria-valuemax="${MAX * 100}"><span aria-hidden="true"></span></div>
-    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<button type="button" class="sp-follow" hidden>Follow my place</button><button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
+    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<button type="button" class="sp-follow" hidden>Follow my place</button>${choices ? `<button type="button" class="sp-add">＋ Note</button>` : ""}<button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
     <div class="sp-body" tabindex="0" role="region" aria-label="Notes"></div>`;
   document.body.append(pane);
+  pane.querySelector(".sp-add")?.addEventListener("click", () => openMyNotes({ write: true }));
   const bar = pane.querySelector(".sp-bar"),
     body = pane.querySelector(".sp-body"),
     again = pane.querySelector(".sp-follow"),
@@ -401,7 +403,10 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
           ref: refOf(n),
           head: n.head,
           html: `${quotes(n.old)}${today(n.today)}`,
-          text: [...(n.old || []).map(([k, t]) => `${books[k].who}: ${t}`), ...(n.today || []).map((x) => `${x.who}: ${x.say}`)].join(" "),
+          text: [
+            ...(n.old || []).map(([k, t]) => `${books[k].who}: ${t}`),
+            ...(n.today || []).map((x) => `${x.who}: ${x.say}`),
+          ].join(" "),
         })),
       items: full.map((n) => ({
         start: n.v[0],
@@ -414,7 +419,10 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
         books,
       )
         .filter((k) => full.some((n) => keys(n).includes(k)))
-        .map((k) => `<p>${esc(books[k].text)} <a href="${esc(sourceUrl(books[k]))}" target="_blank" rel="noopener">Look it up ↗</a></p>`)
+        .map(
+          (k) =>
+            `<p>${esc(books[k].text)} <a href="${esc(sourceUrl(books[k]))}" target="_blank" rel="noopener">Look it up ↗</a></p>`,
+        )
         .join("")}${quotedBibleHtml}</details>`,
     };
   return {
