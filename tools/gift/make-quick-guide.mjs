@@ -11,7 +11,7 @@ const OUT = process.argv[2] || `${HERE}quick-guide.pdf`;
 const esc = (t) =>
   String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// Fresh pictures of the app, in the calm Sage look, which prints well.
+// Fresh pictures of the app, in the calm Crosses look, which prints well.
 const SEED = {
   apiBibleKey: "k",
   nasbBibleId: "x",
@@ -20,7 +20,7 @@ const SEED = {
   buddyMet: true,
   wordTipSeen: true,
   name: "Grandma",
-  style: "sage",
+  style: "classic",
   last: { book: "JHN", chapter: 3 },
 };
 const PASSAGE =

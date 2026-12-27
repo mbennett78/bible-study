@@ -14,14 +14,14 @@ mkdirSync(SHOTS, { recursive: true });
 
 const iso = (d, h) => `2026-12-${String(d).padStart(2, "0")}T${String(h).padStart(2, "0")}:00:00`;
 const SEED = {
-  // Sage: the calm, light look, which prints well. Setup is finished so no checklist shows.
+  // Crosses: the calm, light look, which prints well. Setup is finished so no checklist shows.
   apiBibleKey: "k",
   nasbBibleId: "x",
   setup: { done: true, look: true, version: true, password: true },
   newsOff: true,
   buddyMet: true,
   name: "Grandma",
-  style: "sage",
+  style: "classic",
   last: { book: "JHN", chapter: 3 },
   entries: {
     a: {
@@ -267,7 +267,7 @@ ${GUIDE.map(
   <h1>Pick a look you love</h1>
   <p class="lead">In Settings, under <b>Buddy and Bible Appearance</b>, tap a look and the whole app changes. Change it as often as you like; your reading and notes stay just as they are. Here are four of the calm ones, and there are more.</p>
   <div class="lgrid">${LOOK_SHOTS.map(([st, name, d]) => `<figure><img src="file://${SHOTS}/look-${st}.png" alt=""><b>${esc(name)}</b><span>${esc(d)}</span></figure>`).join("")}</div>
-  <div class="note"><b>Also in the list:</b> Animated (Crosses, Fish Basket, Fishing Boat, Spring Garden, and For kids with storybook pictures), Portrait (Holy Land and Mountains), and Seasonal (Seasonal Changes, Easter, Thanksgiving, Nativity and Christmas).</div>
+  <div class="note"><b>Also in the list:</b> Animated (Crosses, Fish Basket, Fishing Boat, and For kids with storybook pictures), Portrait (Holy Land and Mountains), and Seasonal (Seasonal Changes, Easter, Thanksgiving, Nativity and Christmas).</div>
 </section>
 </body></html>`;
 writeFileSync(`${HERE}gift-packet.html`, html);

@@ -65,9 +65,9 @@ const look = () => {
 try {
   await Promise.all(
     [
-      ["Lively", "full", "no-preference", 390],
-      ["Lively on a small phone", "full", "no-preference", 320],
-      ["Lively with reduced motion", "full", "reduce", 390],
+      ["Lively", "lively", "no-preference", 390],
+      ["Lively on a small phone", "lively", "no-preference", 320],
+      ["Lively with reduced motion", "lively", "reduce", 390],
       ["Still pictures", "simple", "no-preference", 390],
       ["Text only", "none", "no-preference", 390],
     ].map(async ([name, graphics, motion, width]) => {
@@ -80,7 +80,7 @@ try {
           got && Math.abs(got.ratio - 1.8) < 0.02 && !got.wide,
           JSON.stringify(got),
         );
-        const plays = graphics === "full" && motion !== "reduce";
+        const plays = graphics === "lively" && motion !== "reduce";
         check(
           `${name}: ${plays ? "it plays" : "nothing moves"}`,
           plays ? got?.running > 10 : got?.running === 0,
@@ -105,7 +105,7 @@ try {
     ["DAN", 6, "Daniel"],
   ]) {
     for (const motion of ["no-preference", "reduce"]) {
-      const { ctx, page, errors } = await open("full", motion, 320, book, chapter);
+      const { ctx, page, errors } = await open("lively", motion, 320, book, chapter);
       const name = `${book} ${chapter}${motion === "reduce" ? " with reduced motion" : ""}`;
       const got = await page.evaluate(() => {
         const el = document.querySelector(".moving-story, .picture-book");
@@ -134,7 +134,7 @@ try {
     ["JHN", 11, 1],
     ["GEN", 21, 0],
   ]) {
-    const { ctx, page } = await open("full", "reduce", 320, book, chapter);
+    const { ctx, page } = await open("lively", "reduce", 320, book, chapter);
     const got = await page.locator(".story-bible a[href='https://berean.bible']").count();
     check(`${book} ${chapter}: ${lines ? "names the Bible it quotes" : "no Bible line"}`, got === lines);
     if (SHOTS && got) {

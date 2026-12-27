@@ -312,7 +312,7 @@ export function fakeSupabase(people, family = {}) {
           },
         });
       if (body.action === "looks")
-        return json(200, { looks: { christmas: 3, classic: 1, sage: 1 }, counted: 5, simple: 1 });
+        return json(200, { looks: { christmas: 3, classic: 1, chapel: 1 }, counted: 5, simple: 1 });
       if (body.action === "code") {
         if (body.code !== undefined)
           family.code = String(body.code)

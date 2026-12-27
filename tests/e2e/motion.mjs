@@ -13,7 +13,6 @@ const LOOKS = [
   "golden",
   "chapel",
   "lighthouse",
-  "sage",
   "nativity",
   "easter",
   "fall",
@@ -63,7 +62,7 @@ const moving = async ({ style, graphics, reduce = false }) => {
 };
 try {
   for (const style of LOOKS) {
-    const lively = await moving({ style, graphics: "full" });
+    const lively = await moving({ style, graphics: "lively" });
     check(`${style}: Lively pictures move`, lively.n >= 5, String(lively.n));
     const still = await moving({ style, graphics: "simple" });
     check(`${style}: Still pictures stay still`, still.n === 0, String(still.n));
@@ -73,6 +72,18 @@ try {
       [...lively.errors, ...still.errors].join(" | "),
     );
   }
+  // Until someone chooses, only the Animated looks move. ("full" is what the app saved for everyone
+  // before, so it doesn't count as a choice.)
+  for (const graphics of [undefined, "full"])
+    for (const style of LOOKS) {
+      const animated = ["classic", "classic2", "masculine", "animated"].includes(style);
+      const { n } = await moving({ style, graphics });
+      check(
+        `${style}: starts ${animated ? "lively" : "still"} (saved: ${graphics || "nothing"})`,
+        animated ? n >= 5 : n === 0,
+        String(n),
+      );
+    }
   // Indoors (Thanksgiving): birds fly only in the window, never over the walls, and candles flicker.
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -87,7 +98,7 @@ try {
           nasbBibleId: "x",
           setup: { done: true },
           style: "fall",
-          graphics: "full",
+          graphics: "lively",
         }),
       ),
     );
@@ -115,8 +126,8 @@ try {
     check("Thanksgiving: candles flicker", flames >= 4, String(flames));
     await ctx.close();
   }
-  for (const style of ["classic", "sage", "animated", "seasons", "classic3", "chapel", "golden"]) {
-    const calm = await moving({ style, graphics: "full", reduce: true });
+  for (const style of ["classic", "animated", "seasons", "classic3", "chapel", "golden"]) {
+    const calm = await moving({ style, graphics: "lively", reduce: true });
     check(`${style}: a device set to reduce motion stays still`, calm.n === 0, String(calm.n));
   }
 } catch (e) {

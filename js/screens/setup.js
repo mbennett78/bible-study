@@ -14,7 +14,7 @@ import { buddyName } from "./buddy-visits.js";
 import { PATH_ICONS } from "./home.js";
 import { homeScreenSteps, needsIcon } from "./install.js";
 import { applyInvite, readInviteCode } from "./invite.js";
-import { GRAPHICS, LOOKS, LOOK_GROUPS, lookTilesHtml, wireLookTiles } from "./looks.js";
+import { GRAPHICS, LOOKS, LOOK_GROUPS, lookTilesHtml, pictureChoice, wireLookTiles } from "./looks.js";
 import { showView } from "./navigation.js";
 import { setBuddyName } from "./quick-menu.js";
 import { openChapter } from "./reader.js";
@@ -141,8 +141,8 @@ export function renderSetup() {
       <p class="look-count"><strong>Tap the look you like.</strong> There are ${LOOKS.length}, in ${LOOK_GROUPS.length} groups:</p>
       <div class="look-jump">${LOOK_GROUPS.map(([g, list]) => `<button data-look-jump="${g}">${g} <small>${list.length}</small></button>`).join("")}</div>
       <div class="look-grid" id="setupLook">${lookTilesHtml()}</div>
-      <h3 class="look-group">Moving pictures</h3>${chips(GRAPHICS, store.get("graphics") || "full", "data-s-gfx")}
-      <p class="muted small-print">${esc(GRAPHICS.find(([v]) => v === (store.get("graphics") || "full"))[2])}</p>`;
+      <h3 class="look-group">Moving pictures</h3>${chips(GRAPHICS, pictureChoice(), "data-s-gfx")}
+      <p class="muted small-print">${esc(GRAPHICS.find(([v]) => v === pictureChoice())[2])}</p>`;
     wireLookTiles(body, () => {
       setupSet({ look: true });
       renderSetup();
