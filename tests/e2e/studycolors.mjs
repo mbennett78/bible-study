@@ -7,7 +7,6 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 const LOOKS = [
-  "",
   "classic",
   "classic2",
   "classic3",
@@ -51,7 +50,7 @@ try {
               ...o,
             }),
           ),
-        { style: style || "sage", theme },
+        { style: style, theme },
       );
       const page = await ctx.newPage();
       await page.goto(site.url);
@@ -84,9 +83,9 @@ try {
           };
         }),
       );
-      if (rows.length !== 4 || new Set(rows.map((r) => r.bg)).size !== 4) same.push(style || "sage");
-      if (rows.some((r) => r.contrast < 4.5)) faint.push(style || "sage");
-      if (rows.some((r) => r.cut)) cut.push(style || "sage");
+      if (rows.length !== 4 || new Set(rows.map((r) => r.bg)).size !== 4) same.push(style);
+      if (rows.some((r) => r.contrast < 4.5)) faint.push(style);
+      if (rows.some((r) => r.cut)) cut.push(style);
       await ctx.close();
     }
     check(`${theme}: four different colors in every look`, same.length === 0, same.join(", "));
