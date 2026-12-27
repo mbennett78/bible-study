@@ -139,6 +139,12 @@ try {
     await go("read");
     await page.waitForTimeout(500);
     says("the chapter doesn't say how many notes there are", !(await page.isVisible("#myNotesHere")));
+    await page.$eval("#noteTab", (b) => b.click());
+    says(
+      "＋ Note asks for the passcode, and lists nothing",
+      (await page.isVisible(".written-sheet .keypad")) && !(await page.$(".written-sheet .wr-row, #wrText")),
+    );
+    await page.click(".written-sheet .ws-close");
     says("no dot on the verse", !(await page.$("#reader .has-mine")));
     says(
       "the chapter's own notes box is locked",

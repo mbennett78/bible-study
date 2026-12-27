@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v529";
+const VERSION = "bible-study-shell-v531";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -15,13 +15,13 @@ const SHELL = [
     "pictures", "moving-stories", "picture-book", "journal", "layout",
   ], "css"),
   ...inFolder("js/core", [
-    "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
+    "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),
   ...inFolder("js/screens", [
     "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations",
-    "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
+    "delete-line", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
-    "my-reading", "navigation", "open-passages", "organizer", "passage-picker", "place", "places",
+    "my-reading", "navigation", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "strongs",
     "sermon-player", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",

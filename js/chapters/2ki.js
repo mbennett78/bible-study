@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_waterworks: { text: "Royal Waterworks (2026), City of David", url: "https://cityofdavid.org.il/en/royal-waterworks/" },
+  web_beams: { text: "Burnt Wooden Beams from the Destruction of Jerusalem (2026), Friends of the Israel Antiquities Authority", url: "https://www.friendsofiaa.org/news-in-antiquities/2026/7/27/burnt-wooden-beams-from-the-destruction-of-jerusalem-during-the-first-temple-period-discovered-in-the-city-of-david" },
   web_met_senn: { text: "Sennacherib and Jerusalem, Metropolitan Museum of Art", url: "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem" },
   house: "Paul R. House, 1, 2 Kings, New American Commentary 8 (Broadman & Holman, 1995).",
   provan: "Iain W. Provan, 1 and 2 Kings, New International Biblical Commentary (Hendrickson, 1995).",
@@ -226,6 +228,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     bg: [
       ["Jonah son of Amittai", "Jeroboam II restored Israel's borders \"according to the word that the LORD, the God of Israel, had spoken through His servant Jonah son of Amittai, the prophet from Gath-hepher\" (14:25). This is the same Jonah sent to Nineveh. He was a real prophet of Israel's history.", "strong", ["house", "wiseman"]],
       ["Good times for some", "Under Jeroboam II, Israel was larger and richer than it had been since Solomon. Aram was weak, and Assyria was busy elsewhere. But the prophets Amos and Hosea, who lived then, saw the poor being cheated and worship that was only for show. Within about thirty years of his death, the kingdom was gone.", "strong", ["cam_2ki_14", "ell_2ki_14"]],
+      ["A recent find: a royal water channel", "In December 2026 archaeologists described a stone channel that carried rainwater from the streets and roofs of Jerusalem to a pool behind a dam. It was built by the early 700s BC, and possibly around the time of Joash or his son Amaziah, the king in this chapter. An explorer crawled through it in 1867 without knowing how old it was.", "good", ["web_waterworks"]],
     ],
     refs: [["JON.1", "Jonah 1:1", "Jonah son of Amittai"], ["DEU.24", "Deuteronomy 24:16", "Each for his own sin"]],
   },
@@ -375,6 +378,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     bg: [
       ["Jehoiachin's rations", "Babylonian ration tablets found in Babylon list oil given to \"Yaukin, king of the land of Yahud\" and his sons, confirming he lived at the Babylonian court.", "strong", ["anet", "kitchen"]],
       ["The fall of Jerusalem", "The siege lasted about a year and a half, until the food was gone. The city and temple were burned in 587 or 586 BC. The book ends about 25 years later with a small sign of hope: a king of David's family is let out of prison and given a seat at a table.", "strong", ["cam_2ki_25", "ell_2ki_25"]],
+      ["A recent find: burned beams", "In July 2026 archaeologists in Jerusalem showed large burned wooden beams, found beside the City of David. They think the beams held up the roof of a courtyard and fell when Babylon burned the city (25:9). Hot plaster sealed them, so the wood lasted about 2,600 years. Its growth rings may one day help date the building closely.", "good", ["web_beams"]],
     ],
     refs: [["JER.52", "Jeremiah 52", "The same account"], ["LAM.1", "Lamentations 1", "How lonely lies the city"], ["PSA.137", "Psalm 137", "By the rivers of Babylon"], ["MAT.1", "Matthew 1:11-12", "The deportation to Babylon"]],
   },

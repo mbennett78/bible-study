@@ -366,7 +366,9 @@ export function createBuddy({
     const tr = tabs && getComputedStyle(tabs).display !== "none" ? tabs.getBoundingClientRect() : null;
     // A side rail (iPad) doesn't take the bottom of the screen; a bottom bar does.
     // A sermon playing along the bottom of a phone counts as part of it.
-    const film = document.querySelector("body:not([data-view=sermons]) #sermonPlayer")?.getBoundingClientRect();
+    const film = document
+      .querySelector("body:not([data-view=sermons]) #sermonPlayer")
+      ?.getBoundingClientRect();
     const strip = film?.width >= innerWidth - 1 ? film.top : innerHeight;
     const bottom = Math.min(tr && tr.height < innerHeight * 0.5 ? tr.top : innerHeight, strip) - 8;
     const isRail = Boolean(tr && tr.height >= innerHeight * 0.5);
@@ -384,7 +386,7 @@ export function createBuddy({
       h = el.offsetHeight || 84;
     if (!saved) spot = { side: b.rail ? "rail" : defaultSide(), y: wanderY ?? 1 };
     // On iPad he lives in the side menu (out of the page entirely), unless he's been moved.
-    const side = spot.side === "rail" && !b.rail ? defaultSide() : spot.side;
+    let side = spot.side === "rail" && !b.rail ? defaultSide() : spot.side;
     if (side === "rail") {
       const span = Math.max(0, b.rail.bottom - b.rail.top - h);
       el.style.top = `${b.rail.top + clamp(spot.y, 0, 1) * span}px`;
@@ -398,6 +400,14 @@ export function createBuddy({
       el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
       el.style.left = side === "left" ? `${b.left + 4}px` : "";
       el.style.right = side === "right" ? "4px" : "";
+      // On a short phone the tabs reach down to his corner: he crosses to the other side, so ＋ Note
+      // can always be tapped.
+      const tabs = document.getElementById("pullTabs")?.getBoundingClientRect();
+      if (side === "right" && !saved && tabs?.width && tabs.bottom > el.getBoundingClientRect().top) {
+        el.style.left = `${b.left + 4}px`;
+        el.style.right = "";
+        side = "left";
+      }
     }
     el.classList.toggle("in-rail", side === "rail");
     el.classList.toggle("on-right", side === "right" || (side === "free" && spot.x > 0.5));
