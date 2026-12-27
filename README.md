@@ -40,7 +40,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   privacy split on shared tablets.
 - **Accessibility**: text up to 36px, larger buttons, high contrast, captions while reading
   aloud, reduced motion respected, everything reachable without gestures.
-- **Looks**: fifteen themes in four groups (Animated, Classic, Portrait,
+- **Looks**: twenty themes in four groups (Animated, Classic, Portrait,
   Seasonal) with Lively, Still or Text-only pictures, and Bible stories that move in the kids' look.
 
 ## How the code is organized

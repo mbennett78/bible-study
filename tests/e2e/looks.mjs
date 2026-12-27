@@ -100,7 +100,7 @@ const runs = {
       await page.waitForTimeout(150);
     }
     const AZ =
-      "Animated: Crosses, Animated: Fish Basket, Animated: Fishing Boat, Animated: For kids, Classic: Chapel, Classic: Lighthouse, Portrait: Holy Land, Portrait: Mountain Lake, Portrait: Mountains, Portrait: Purple Flowers, Seasonal Changes, Easter, Thanksgiving, Nativity, Christmas";
+      "Animated: Crosses, Animated: Fish Basket, Animated: Fishing Boat, Animated: For kids, Classic: Chapel, Classic: Lighthouse, Classic: Rose Courtyard, Classic: Woodland Trail, Portrait: Country Farms, Portrait: Crosses, Portrait: Holy Land, Portrait: Mountain Lake, Portrait: Mountains, Portrait: Peacocks, Portrait: Purple Flowers, Seasonal Changes, Easter, Thanksgiving, Nativity, Christmas";
     const names = (sel) =>
       page.$$eval(sel, (o) =>
         o

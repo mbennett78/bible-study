@@ -5,6 +5,7 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "🎨 Five new looks: Peacocks, Country Farms, Crosses, Woodland Trail and Rose Courtyard. They're in Settings, under Appearance.",
       "✅ Check a chapter off with the big Mark completed button under the last verse. The top of the chapter shows it's done, with Undo.",
       "💭 Devotional: a few thought questions and a short story from the news, just below Quick check. Six chapters to start: Genesis 1, Ruth 2, Psalm 23, Daniel 6, Luke 10 and Philippians 4.",
       "🎉 Get every Quick check question right and confetti falls.",
