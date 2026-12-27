@@ -30,7 +30,8 @@ import {
   todayKey,
 } from "./journal.js";
 import { addMic } from "./microphone.js";
-import { defaultHeading, printNotesBook, renderNotesList } from "./my-notes.js";
+import { defaultHeading, renderNotesList } from "./my-notes.js";
+import { printEntries } from "./note-paper.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs } from "./passage-picker.js";
 import { mapSvg } from "./maps.js";
@@ -1178,7 +1179,7 @@ export function openEntry(
   $("#entryPrint")?.addEventListener("click", () => {
     keep();
     const saved = store.entry(newId);
-    if (saved) printNotesBook([{ id: newId, ...saved }]);
+    if (saved) printEntries([{ id: newId, ...saved }]);
     else msg("Write something first, then print.");
   });
   // Delete: the first tap asks, the second one does it.

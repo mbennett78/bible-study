@@ -21,7 +21,8 @@ import {
   setEditing,
   stampNow,
 } from "./journal.js";
-import { defaultHeading, printNotesBook, renderNotesList } from "./my-notes.js";
+import { defaultHeading, renderNotesList } from "./my-notes.js";
+import { printEntries } from "./note-paper.js";
 import { chaptersOf, drawPassagePick, isPicked, passageOrder, pickedWords } from "./note-passages.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { goPassage, passTabs } from "./open-passages.js";
@@ -234,7 +235,7 @@ function drawWrittenList() {
     <div class="wr-sort"><label>Show <select id="wrShow"><option value="all">everything</option><option value="journal">journal</option><option value="notes">notes</option></select></label>
       <label>Sort <select id="wrOrder"><option value="new">newest first</option><option value="old">oldest first</option><option value="book">by book and chapter</option></select></label>
       <span class="wr-pick">On <span id="wrPick"></span></span>
-      <button type="button" class="wr-print" id="wrPrint">🖨 Print</button></div>
+      <button type="button" class="wr-print" id="wrPrint">🖨 Print</button><button type="button" class="wr-print" data-print-choose="both">☑ Choose what to print</button></div>
     ${shut ? `<button type="button" class="wr-locked" data-unlock>🔒 Your ${shut} ${shut === "journal" ? "is" : "are"} locked. Tap to unlock and see everything.</button>` : ""}
     <div id="wrList"></div>`;
   wireWrittenClose();
@@ -323,7 +324,7 @@ function drawWrittenList() {
       const what = notes.every((e) => NOTE_KINDS.includes(e.kind)) ? "My Notes" : "My Notes and Journal";
       const onWhat = pickedWords(written.pick);
       writtenSheet.close();
-      printNotesBook(notes, `${what}${onWhat}`, { byBook, about: (e) => paper.get(e) });
+      printEntries(notes, `${what}${onWhat}`, { byBook, about: (e) => paper.get(e) });
     };
     let month = "";
     $("#wrList").innerHTML =
@@ -440,7 +441,7 @@ function readWritten(where, key) {
     yes: () => deleteWritten(where, key),
     print: () => {
       writtenSheet.close();
-      printNotesBook([e], it.note ? "My Notes" : "My Journal");
+      printEntries([e], it.note ? "My Notes" : "My Journal");
     },
     change: () => {
       if (where === "journal") {

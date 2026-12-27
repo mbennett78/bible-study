@@ -1,5 +1,5 @@
 // Printed pages: the journal book and notes.
-import { seaScene } from "../art/art.js";
+import { oliveSprig, seaScene } from "../art/art.js";
 import { dailyToday } from "../content/daily.js";
 import { INTROS } from "../content/intros.js";
 import { EVIDENCE, quotedBibleHtml, sourceText } from "../content/notes.js";
@@ -68,9 +68,7 @@ async function sendDocument(html, title) {
         }),
       );
   });
-  box
-    .querySelectorAll("svg, button, .pb-art, .pb-strip, .pb-blank, script, style")
-    .forEach((n) => n.remove());
+  box.querySelectorAll("svg, button, .pb-art, .pb-blank, script, style").forEach((n) => n.remove());
   const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>body{font-family:Georgia,serif;font-size:13pt;line-height:1.5;max-width:42em;margin:2em auto;color:#222}h1,h2,h3{font-family:Arial,sans-serif;color:#333}blockquote,q{display:block;margin:.6em 0;padding-left:1em;border-left:3px solid #bbb;font-style:italic}cite{display:block;font-size:.9em;color:#555}</style></head>
 <body>${box.innerHTML}<p style="color:#777;font-size:10pt">From the Family Bible Study app, ${esc(new Date().toLocaleDateString())}.</p></body></html>`;
@@ -295,7 +293,7 @@ async function makeJournalBook() {
       .map((day) => {
         const [dow, dnum, month] = dateParts(day);
         return `<article class="pb-day">
-      <header class="pb-dayhead"><div class="pb-strip">${seaScene(style, { height: 46 })}</div><div class="pb-when"><span class="pb-dnum">${dnum}</span><span class="pb-dow">${esc(dow)}</span><span class="pb-month">${esc(month)}</span></div></header>
+      <header class="pb-dayhead">${oliveSprig}<div class="pb-when"><span class="pb-dnum">${dnum}</span><span class="pb-dow">${esc(dow)}</span><span class="pb-month">${esc(month)}</span></div></header>
       ${days[day]
         .sort((a, b) => String(a.at).localeCompare(String(b.at)))
         .map((it) => {

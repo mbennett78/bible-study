@@ -78,7 +78,6 @@
   /* One page (or more) per day */
   .pb-day { display: flex; flex-direction: column; min-height: 9.75in; break-after: page; }
   .pb-dayhead { position: relative; margin-bottom: 14pt; }
-  .pb-strip .scene { border-radius: 8px; opacity: .9; }
   .pb-when {
     display: flex;
     align-items: baseline;
@@ -292,7 +291,7 @@
   .print-book .nf-big p { font-size: 14pt; }
 }
 
-/* Shaded boxes, the study path line, and choosing notes to print */
+/* Shaded boxes and the study path line */
 .ee-pic.is-box {
   width: 100%;
   box-sizing: border-box;
@@ -315,16 +314,6 @@
 .is-box .nb-text { margin: 0; color: #2a2420; line-height: 1.5; }
 .nc-path { display: block; font-size: .78rem; color: var(--muted); margin-top: 1px; }
 .notes-range { margin: 2px 0 6px; }
-.nc-pick {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0 0;
-  font-size: .9rem;
-  font-weight: 600;
-  min-height: 36px;
-}
-.nc-pick input { width: 22px; height: 22px; }
 @media print {
   .pn-path {
     font-family: var(--sans);
@@ -434,7 +423,6 @@
 }
 .print-preview .pb-day { display: flex; flex-direction: column; min-height: 9.75in; break-after: page; }
 .print-preview .pb-dayhead { position: relative; margin-bottom: 14pt; }
-.print-preview .pb-strip .scene { border-radius: 8px; opacity: .9; }
 .print-preview .pb-when {
   display: flex;
   align-items: baseline;
@@ -709,7 +697,47 @@
   padding: 6px 10px;
   font: inherit;
 }
-.print-with { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
 
-/* Notes printed by book: the book's name above its first note */
-.pn-book-name { margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid currentColor; font-size: 1.5rem; break-after: avoid; }
+/* Notes and journal pages, on paper and in the preview: the olive branch in the corner, the title,
+   the book and chapter names, and clean page breaks */
+.print-book .paper-sprig { float: right; width: 1.25in; height: auto; margin: 0 0 4pt 12pt; }
+.print-book .paper-sprig .stem { fill: none; stroke: #6b6a4a; stroke-width: 2; }
+.print-book .paper-sprig .leaf { fill: #7f9a76; }
+.print-book .paper-sprig .olive { fill: #4d5a3a; }
+.print-book .pn-head { display: flow-root; border-bottom: 1.5pt solid #b49a78; padding-bottom: 8pt; margin-bottom: 12pt; }
+.print-book .pn-head h1 { font-family: var(--serif); font-size: 26pt; font-weight: 500; margin: 0 0 3pt; }
+.print-book .pn-on { font-size: 14pt; font-style: italic; color: #5a4a3a; margin: 0 0 4pt; }
+.print-book .pn-book-name { font-family: var(--serif); font-size: 19pt; font-weight: 600; color: #4d5a3a; margin: 18pt 0 0; }
+.print-book .pn-chapter-name { font-family: var(--serif); font-size: 13pt; font-style: italic; font-weight: 600; color: #6b5238; margin: 12pt 0 0; }
+.print-book :is(.pn-book-name, .pn-chapter-name) + .pn-note { border-top: 0; margin-top: 0; padding-top: 4pt; }
+.print-book .pn-note h2 { font-family: var(--serif); font-size: 15pt; }
+.print-book .pn-note .pb-lines p { margin: 0 0 6pt; line-height: 1.5; text-indent: 0; background: none; }
+.print-book :is(.pn-book-name, .pn-chapter-name, .pn-note h2, .pn-meta, .pn-sub, h4) { break-after: avoid; }
+.print-book p { orphans: 3; widows: 3; }
+.print-book .is-long { break-inside: auto; }
+
+/* The window for choosing what to print */
+.pc-label { margin: 14px 0 6px; font-weight: 700; }
+.pc-help { margin: 12px 0 8px; }
+.pc-row, .pc-book { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pc-book { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); }
+.pc-book strong { flex-basis: 100%; }
+.pc-row button, .pc-book button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.pc-row button[aria-pressed="true"], .pc-book button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--surface); font-weight: 600; }
+.print-chooser .book-tile[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.print-chooser .book-tile[aria-pressed="true"]::after { content: "✓"; font-weight: 700; line-height: 1; }
+.pc-each { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
+.pc-each input { flex: none; width: 24px; height: 24px; }
+.pc-each small { display: block; color: var(--muted); }
+.pc-go { position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); z-index: 2; margin: 14px -20px calc(-18px - env(safe-area-inset-bottom)); padding: 10px 20px calc(18px + env(safe-area-inset-bottom)); background: var(--surface); }
+.pc-go button { width: 100%; min-height: 50px; }
+.pc-go button:disabled { opacity: .55; }

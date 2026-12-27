@@ -70,6 +70,7 @@ export const GUIDE = [
     "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it or print it. Tap its 🗑, or swipe it left, to delete it. Deleted something by mistake? Tap Undo. Print prints just what's on the list.",
     "Your words save as you type, even without a signal.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
+    "Need only some of it, like for a Bible class? Tap ☑ Choose what to print on the Notes or Journal page. Pick any books and chapters together, such as Genesis and Romans 4, or tick entries one by one, then print by date or by book and chapter.",
     "Want privacy? Set a passcode in Settings, under Account, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
