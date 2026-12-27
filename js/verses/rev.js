@@ -34,7 +34,7 @@ export default {
         ["spurgeon", "He remembered when he first loved Jesus: \"It was spring time in the soul\""],
         ["moody", "\"not he that sets out, but he that holds out\""],
       ],
-      today: [{ who: "Mark Copeland", say: "This church stood firm for the truth, but it had let its first love go. Each letter ends by calling everyone to listen, so all seven are for us too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_02.htm" }],
+      today: [{ who: "Alistair Begg", say: "Jesus praised this church for not giving up and for caring about the truth. We can hold on to both.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/13/2023/" }, { who: "Mark Copeland", say: "This church stood firm for the truth, but it had let its first love go. Each letter ends by calling everyone to listen, so all seven are for us too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_02.htm" }],
     },
     { v: [8, 11], head: "Smyrna: be faithful",
       text: "These Christians were poor and in danger, and Jesus has nothing bad to say to them. Background tells about a brave man from this church.",

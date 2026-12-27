@@ -6,7 +6,18 @@ import { paintingMotion } from "../../js/art/painting-motion.js";
 
 const seasons = readdirSync(new URL("../../img/season", import.meta.url)).map((f) => f.replace(".jpg", ""));
 const holyLand = ["jerusalem-south", "jerusalem", "tiberias", "tabor"];
-const looks = ["classic4", "summit", "golden", "chapel", "lighthouse"];
+const looks = [
+  "classic4",
+  "summit",
+  "golden",
+  "chapel",
+  "lighthouse",
+  "peacocks",
+  "farms",
+  "sunrise",
+  "woodland",
+  "roses",
+];
 
 test("each painting has something that moves", () => {
   for (const key of [...seasons, ...holyLand, ...looks]) {

@@ -307,8 +307,8 @@ try {
         );
       else
         check(
-          `iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages under it" : ""}, and the book name shows whole`,
-          m.bar < (view === "read" ? 122 : 70) && m.hit && m.cut <= 0 && m.menu <= width,
+          `iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages and the three ways to read under it" : ""}, and the book name shows whole`,
+          m.bar < (view === "read" ? 170 : 70) && m.hit && m.cut <= 0 && m.menu <= width,
           JSON.stringify(m),
         );
     }

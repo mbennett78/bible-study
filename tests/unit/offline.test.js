@@ -27,7 +27,9 @@ test("every style file is linked in the page and in the offline list, layout.css
   const linked = [...readFileSync("index.html", "utf8").matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(
     (m) => m[1],
   );
-  const files = readdirSync("styles").map((f) => `styles/${f}`);
+  const files = readdirSync("styles")
+    .filter((f) => f.endsWith(".css"))
+    .map((f) => `styles/${f}`);
   assert.deepEqual([...linked].sort(), files.sort());
   assert.deepEqual(
     linked.filter((f) => !list.includes(f)),

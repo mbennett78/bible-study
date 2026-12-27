@@ -468,7 +468,7 @@ export default {
         ["rotherham", "\"To thirst for God as a living God, we must first know him to be such\""],
         ["moody", "\"Hope is like the sun, which, as we travel toward it, casts the shadows behind us.\""],
       ],
-      today: [{ who: "Bob Utley", say: "All day long people mock the writer, and he holds on to songs about God's mercy.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "David Jeremiah", say: "Everyone gets discouraged. Spend more time in God's Word and prayer than in the news, and count your blessings.", url: "https://www.davidjeremiah.org/magazine/article/looking-down-plagued-with-discouragement-373" }, { who: "Bob Utley", say: "All day long people mock the writer, and he holds on to songs about God's mercy.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   43: [
@@ -508,7 +508,7 @@ export default {
         ["spurgeon", "\"We are slow to meet him, but he is never tardy in helping us.\""],
         ["rotherham", "\"The God of the mighty sea is also the God of the springs\""],
       ],
-      today: [{ who: "Bob Utley", say: "This psalm was behind Martin Luther's hymn \"A Mighty Fortress Is Our God.\"", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Max Lucado", say: "When life feels like a storm, look to God the way a sailor looks to a light on the shore. Be still and let God be God.", url: "https://maxlucado.com/listen/let-god/" }, { who: "Bob Utley", say: "This psalm was behind Martin Luther's hymn \"A Mighty Fortress Is Our God.\"", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   47: [
@@ -1146,7 +1146,7 @@ export default {
         ["spurgeon", "\"When we magnify the Lord, let us do it heartily\""],
         ["rotherham", "\"light is the mantle in which he enwraps himself\""],
       ],
-      today: [{ who: "Bob Utley", say: "God looks after the animals too.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Tony Evans", say: "God is the one who meets our needs. We can wait and pray instead of rushing ahead.", url: "https://go.tonyevans.org/blog/willing-to-wait" }, { who: "Bob Utley", say: "God looks after the animals too.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [19, 35], head: "Lions and whales",
       text: "Lions hunt at night, and people work in the daytime. The sea is full of big animals and little ones, and all of them wait for God to feed them.",

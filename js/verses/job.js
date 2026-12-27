@@ -459,6 +459,7 @@ export default {
       old: [
         ["moody", "\"Moses hid his face at the burning bush.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Job came to see God more clearly in the middle of his pain. Hard times can do that for us too.", url: "https://maxlucado.com/peace-that-defies-pain/" }],
     },
     { v: [7, 9], head: "God speaks to the friends",
       text: "God tells the three friends that they didn't say what is right about Him. He asks Job to pray for them, and Job does.",

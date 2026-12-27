@@ -154,6 +154,13 @@ const POPUPS = [
     ".versepic-sheet",
   ],
   [
+    "choose what to print",
+    async (p) => {
+      await p.evaluate(() => document.querySelector("[data-print-choose=journal]").click());
+    },
+    ".print-chooser",
+  ],
+  [
     "print or send",
     async (p) => {
       await view(p, "settings");

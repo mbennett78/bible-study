@@ -47,6 +47,7 @@ const defaults = {
   savedAt: "",
   version: "NASB", // "NASB" | "ESV" | "B:<API.Bible id>" for an extra version
   extraBibles: [],
+  noteFont: "classic", // the lettering last chosen for a note, used for the next one
   voiceName: "",
   aiPartner: "", // no longer used (the Bible helper is built in); kept so older saved data loads
   apiBibleKey: "",
@@ -80,6 +81,7 @@ const defaults = {
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons
   contrast: false, // high contrast words
+  buddySize: "", // "small" | "" (regular) | "big": how big Buddy is
   buttonColor: "", // "" (the look's own) | "header" | a color name from BUTTON_COLORS in js/screens/appearance.js
   wordTap: true, // tap a word in the Bible text for its meaning
   helperSpeak: false, // the study buddy reads his answers aloud
@@ -91,6 +93,7 @@ const defaults = {
   buddyMemory: [], // what this person taught him, [{ key, text, at }]: private, on this device and in their own backup
   style: "classic", // the default look for new people; every look is listed in js/screens/looks.js
   lookPicked: false, // they chose a look themselves, so the Christmas week look leaves it alone
+  lookPickedAt: "", // when they chose it, so the newest choice wins on every device
   merryChristmas: false, // the one-time Merry Christmas has been shown
   margin: true, // learning path margin open
   yearPace: true, // suggest a daily reading to finish a path in a year
@@ -103,8 +106,8 @@ const defaults = {
   journalCode: "", // the passcode itself, so its owner can look it up (Show)
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
+  graphics: "", // Pictures: "" (nobody chose: For kids, Crosses and Fish Basket move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
   gentleStories: false, // kids' storybooks: show the gentler picture on pages with blood or death
-  graphics: "", // Pictures: "" (nobody chose: Animated looks move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
   ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again
@@ -275,6 +278,7 @@ const SYNCED_APART = [
   "passTabs",
   "style",
   "lookPicked",
+  "lookPickedAt",
   "owner",
   "ownerEmail",
   "read",
@@ -309,6 +313,18 @@ const unremove = (k) => {
 // A look someone picked always wins. Picks from before lookPicked was kept show as any look but the usual one.
 const pickedLook = (d) => Boolean(d.lookPicked || (d.style && d.style !== defaults.style));
 
+// Whether another copy's look should replace the one here: the look chosen last wins everywhere.
+// Choices from before the time was kept have none, so any choice made since then beats them.
+const lookIsNewer = (theirs, mine) =>
+  pickedLook(theirs) && (!pickedLook(mine) || (theirs.lookPickedAt || "") > (mine.lookPickedAt || ""));
+
+// Takes the look, and when it was chosen, from another copy.
+function takeLook(from) {
+  state.style = RETIRED_LOOKS[from.style] || from.style || defaults.style;
+  state.lookPicked = true;
+  state.lookPickedAt = from.lookPickedAt || "";
+}
+
 // Brand new: not through first-time setup yet, or greeted with the Christmas card at their first sign-in.
 // Accounts from before Christmas week are neither, so they stay on the look they had.
 const startsOnNativity = () =>
@@ -322,7 +338,10 @@ export const store = {
   get: (k) => (k === "style" && startsOnNativity() ? "nativity" : state[k]),
   set(k, v) {
     state[k] = v;
-    if (k === "style") state.lookPicked = true;
+    if (k === "style") {
+      state.lookPicked = true;
+      state.lookPickedAt = new Date().toISOString();
+    }
     save();
   },
   // Chapters read, and how many times each was opened
@@ -590,7 +609,9 @@ export const store = {
     !Object.keys(d.favorites || {}).length &&
     !Object.values(d.pathRead || {}).some((m) => Object.keys(m || {}).length),
   restore(data) {
+    const here = state;
     state = fromSaved(data, keptOnRestore());
+    if (lookIsNewer(here, state)) takeLook(here); // chosen here since that copy was made
     save();
   },
   // Brings in progress from another device without losing anything here: read marks, favorites,
@@ -655,12 +676,9 @@ export const store = {
     )
       state.trivia = data.trivia;
     if (data.merryChristmas) state.merryChristmas = true;
-    // Picked a look on another device but not on this one? Use it here too. A look picked on this device stays.
-    const newLook = pickedLook(data) && !pickedLook(state);
-    if (newLook) {
-      state.style = RETIRED_LOOKS[data.style] || data.style;
-      state.lookPicked = true;
-    }
+    // Chose a look on another device since choosing one here? Use it here too.
+    const newLook = lookIsNewer(data, state);
+    if (newLook) takeLook(data);
     if (!state.activePath && data.activePath) state.activePath = data.activePath;
     state.highlights = byNewer(state.highlights, data.highlights);
     if (data.place && (data.place.at || "") > (state.place?.at || "")) state.place = data.place;

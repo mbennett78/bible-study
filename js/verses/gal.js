@@ -79,6 +79,7 @@ export default {
         ["mcgarvey", "\"If ye are Christ's, then are ye in him heirs of that promise.\""],
         ["gill", "\"The Gospel was equally preached to both.\""],
       ],
+      today: [{ who: "Max Lucado", say: "When we belong to Jesus, He covers us like new clothes. The old labels people gave us don't fit anymore.", url: "https://maxlucado.com/listen/dressed-new-wardrobe/" }],
     },
   ],
   4: [
@@ -136,6 +137,7 @@ export default {
         ["johnson", "\"The fruits named are not our fruits, but of the Spirit in us.\""],
         ["gill", "They come from \"the internal principle of grace, called the Spirit.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Love, joy, peace and the rest are like gauges. When they run low, it's time to get back in step with the Spirit.", url: "https://maxlucado.com/listen/in-step-with-the-spirit/" }],
     },
   ],
   6: [

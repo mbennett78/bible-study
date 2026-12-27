@@ -57,7 +57,7 @@ function gentler(el, page) {
   const on = store.get("gentleStories");
   const button = $(".story-gentle");
   el.classList.toggle("gentler", on);
-  button.hidden = !$(".pb-gentle", page);
+  button.hidden = !page.querySelector(".pb-gentle");
   button.textContent = on ? "Show the first picture" : "Show a gentler picture";
 }
 
