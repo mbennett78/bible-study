@@ -54,7 +54,7 @@
   [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
   [data-graphics="full"] .do-flicker { animation: pbFlicker 1.1s ease-in-out infinite; }
   [data-graphics="full"] .do-drift { animation: pbDrift 16s ease-in-out infinite; }
-  [data-graphics="full"] .now > .pb-place:only-child { animation: pbCloser 12s ease-out both; } /* a finished scene */
+  [data-graphics="full"] .now > .pb-place:only-child:not(.hush) { animation: pbCloser 12s ease-out both; } /* a finished scene */
 }
 @keyframes pbCloser { to { transform: scale(1.04); } }
 @keyframes pbPoses {
