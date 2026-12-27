@@ -288,12 +288,19 @@ function chapterAnswer(q, at, notes) {
     );
   if (/\b(scholars?|views?|differ\w*|disagree\w*|debate\w*|interpret\w*)\b/.test(t)) {
     // Every view is named and none is told more fully than another. The panel gives each one in full.
-    const heads = part("views")
-      .map((x) => x.head)
-      .filter((head) => head && !NAMES_CHURCHES.test(head));
+    const items = part("views");
+    const heads = items
+      .filter((x) => !x.part && !x.extra && x.head && !NAMES_CHURCHES.test(x.head))
+      .map((x) => `• ${x.head}`);
     if (!heads.length) return null;
+    // Then what the views share and where they part ways, when the notes say
+    const sums = items.filter((x) => x.part && fair(x)).map((x) => `${x.head}: ${x.text}`);
     return {
-      say: `On ${name}, the notes take up:\n${heads.map((head) => `• ${head}`).join("\n")}\n\nEach one is laid out with its sources under Scholars and views, in Reference & Resources.`,
+      say: [
+        `On ${name}, the notes take up:\n${heads.join("\n")}`,
+        ...sums,
+        "Each one is laid out with its sources under Scholars and views, in Reference & Resources.",
+      ].join("\n\n"),
     };
   }
   if (/\b(history|historical|background|culture|customs?|happening|times?|written)\b/.test(t)) {
