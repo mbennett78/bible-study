@@ -141,7 +141,7 @@ export default {
         ["gill", "\"he trusted the Lord, he committed himself to his power and providence\""],
         ["wesley", "\"See the care God takes of his faithful servants\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel stayed polite to the king, even when he called out from the den.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Daniel trusted God and was brought up out of the den alive. It makes us think of Jesus, who rose from the grave.", url: "https://www.truthforlife.org/resources/sermon/trusting-god-lions-den/" }, { who: "Paul T. Butler", say: "Daniel stayed polite to the king, even when he called out from the den.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   7: [

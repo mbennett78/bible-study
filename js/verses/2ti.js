@@ -73,7 +73,7 @@ export default {
         ["moody", "\"Scripture knowledge is the candle without which faith cannot see to do its work.\""],
         ["johnson", "\"Unless the Scriptures lead to Christ, there is no salvation.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "When times are confusing, Paul tells Timothy to stay with what he learned as a child from the Scriptures.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_03.htm" }],
+      today: [{ who: "David Jeremiah", say: "God still speaks to us as we read the Bible, and it makes us more like Jesus.", url: "https://www.davidjeremiah.org/magazine/article/god-speaks-through-his-word-302" }, { who: "Mark Copeland", say: "When times are confusing, Paul tells Timothy to stay with what he learned as a child from the Scriptures.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_03.htm" }],
     },
   ],
   4: [

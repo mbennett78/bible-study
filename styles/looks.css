@@ -668,6 +668,137 @@ div.season-scene .season-fill {
   }
 }
 
+/* ---------- Five painted looks shown whole: Peacocks, Country Farms, Crosses, Woodland Trail and
+   Rose Courtyard. Each takes its frame, buttons and page colors from its own painting. ---------- */
+/* Peacocks: deep teal, emerald and antique gold */
+:root[data-style="peacocks"] {
+  --page: #123d43;
+  --page-deep: #092a30;
+  --on-page: #f7f3e8;
+  --on-page-muted: #bfd2d0;
+  --bg: #fbf9f2;
+  --surface: #ffffff;
+  --text: #173237;
+  --muted: #4f656a;
+  --line: #dfe0d3;
+  --accent: #1d5a62;
+  --accent-soft: #e6f0ee;
+  --warm: #9a7434;
+  --gold: #c4a15e;
+  --verse: #7a8f8c;
+  --sky-top: #c9bfd9;
+  --sky-low: #f4dcc0;
+  --far-hill: #7d7c9c;
+  color-scheme: light;
+}
+:root[data-style="peacocks"] .vine .leaf { fill: #4f7a5c; }
+:root[data-style="peacocks"] .cl-leaf { fill: #4f7a5c; stroke: #2f5f50; }
+:root[data-style="peacocks"] .cl-cross rect { fill: #0b2f35; }
+
+/* Country Farms: dark chocolate, sage and wheat gold */
+:root[data-style="farms"] {
+  --page: #403326;
+  --page-deep: #30261c;
+  --on-page: #faf5e8;
+  --on-page-muted: #d8cdb6;
+  --bg: #fcf9f0;
+  --surface: #ffffff;
+  --text: #382e24;
+  --muted: #665a4b;
+  --line: #e5dcc8;
+  --accent: #55633f;
+  --accent-soft: #eef0e2;
+  --warm: #96683a;
+  --gold: #c6a46b;
+  --verse: #8a8268;
+  --sky-top: #bccbe0;
+  --sky-low: #f5dfbd;
+  --far-hill: #8a94a0;
+  color-scheme: light;
+}
+:root[data-style="farms"] .vine .leaf { fill: #8b9670; }
+:root[data-style="farms"] .cl-leaf { fill: #8b9670; stroke: #6b7752; }
+:root[data-style="farms"] .cl-cross rect { fill: #4a3a2b; }
+
+/* Crosses, painted: olive, weathered wood and sunrise gold */
+:root[data-style="sunrise"] {
+  --page: #4c4a36;
+  --page-deep: #3a3829;
+  --on-page: #fbf6e8;
+  --on-page-muted: #d6d1b8;
+  --bg: #fdfaf1;
+  --surface: #ffffff;
+  --text: #382f25;
+  --muted: #665c4c;
+  --line: #e8dfca;
+  --accent: #5f6040;
+  --accent-soft: #f1efdf;
+  --warm: #a0703a;
+  --gold: #c9a564;
+  --verse: #8c8468;
+  --sky-top: #d9c4d2;
+  --sky-low: #f8dcae;
+  --far-hill: #9a8a94;
+  color-scheme: light;
+}
+:root[data-style="sunrise"] .vine .leaf { fill: #9a9a72; }
+:root[data-style="sunrise"] .cl-leaf { fill: #9a9a72; stroke: #777750; }
+:root[data-style="sunrise"] .cl-cross rect { fill: #5b4c3b; }
+
+/* Woodland Trail: evergreen, slate and antique gold */
+:root[data-style="woodland"] {
+  --page: #344d46;
+  --page-deep: #263a35;
+  --on-page: #f5f5ed;
+  --on-page-muted: #c3cfc6;
+  --bg: #fafaf5;
+  --surface: #ffffff;
+  --text: #24332f;
+  --muted: #55655e;
+  --line: #dde2d8;
+  --accent: #3f6156;
+  --accent-soft: #e8efe9;
+  --warm: #8f6d38;
+  --gold: #c2a269;
+  --verse: #7f8f86;
+  --sky-top: #c4d0d6;
+  --sky-low: #f2e4c4;
+  --far-hill: #7d8f98;
+  color-scheme: light;
+}
+:root[data-style="woodland"] .vine .leaf { fill: #7f9580; }
+:root[data-style="woodland"] .cl-leaf { fill: #7f9580; stroke: #596d61; }
+:root[data-style="woodland"] .cl-cross rect { fill: #2b3f39; }
+
+/* Rose Courtyard: dusty rose, sage and cream */
+:root[data-style="roses"] {
+  --page: #533b44;
+  --page-deep: #422e36;
+  --on-page: #fbf5ef;
+  --on-page-muted: #dcc7cc;
+  --bg: #fdf9f5;
+  --surface: #ffffff;
+  --text: #48333a;
+  --muted: #705a62;
+  --line: #eaded7;
+  --accent: #785563;
+  --accent-soft: #f6eaea;
+  --warm: #a06a5c;
+  --gold: #d2b896;
+  --verse: #94808a;
+  --sky-top: #cfd0e2;
+  --sky-low: #f6e0d6;
+  --far-hill: #9a93a8;
+  color-scheme: light;
+}
+:root[data-style="roses"] .vine .leaf { fill: #94a088; }
+:root[data-style="roses"] .cl-leaf { fill: #94a088; stroke: #6f7e66; }
+:root[data-style="roses"] .cl-cross rect { fill: #533b44; }
+
+:root:is([data-style="peacocks"], [data-style="farms"], [data-style="sunrise"], [data-style="woodland"], [data-style="roses"]) .vine { opacity: .35; }
+:root:is([data-style="peacocks"], [data-style="farms"], [data-style="sunrise"], [data-style="woodland"], [data-style="roses"]) .notes-card { border-color: var(--gold); }
+.landscape-scene.whole-scene { aspect-ratio: 3 / 2; height: auto; }
+
 /* ---------- Button color choice (Settings, Bible Appearance) ---------- */
 .btn-colors button { display: inline-flex; align-items: center; gap: 6px; }
 .btn-sw {
@@ -817,6 +948,9 @@ div.season-scene .season-fill {
     margin: 0 auto;
     border-radius: 0;
   }
+  /* Paintings that are 3 wide by 2 tall get a band and a picture of that shape. */
+  .scene-band:has(> .whole-scene) { aspect-ratio: 3 / 2; }
+  .view .scene-band > .whole-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3 / 2; }
   .scene-fill { display: block; position: absolute; inset: -26px -60px; filter: blur(26px); }
   .view .scene-fill > .scene:not(.look-preview .scene):not(.print-book .scene) {
     width: 100%;
@@ -840,4 +974,11 @@ div.season-scene .season-fill {
 /* Purple Flowers fills the width, so on wide screens it slides down to keep the sunset in view. */
 @media (min-width: 1000px) and (min-aspect-ratio: 13 / 10) {
   :root[data-style="golden"] .view .landscape-scene .painting { transform: translateY(32px); }
+}
+
+/* Resting pictures: out of sight, or behind an open window (js/screens/lively.js) */
+.resting, .resting *,
+:root.covered :is(.scene, .fish-strip, .flourish, .corner-sprig, .moving-story, .picture-book, #vines, #mascot, .tool-icon):not(dialog *),
+:root.covered :is(.scene, .fish-strip, .flourish, .corner-sprig, .moving-story, .picture-book, #vines, #mascot, .tool-icon):not(dialog *) * {
+  animation-play-state: paused !important;
 }

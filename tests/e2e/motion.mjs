@@ -13,6 +13,11 @@ const LOOKS = [
   "golden",
   "chapel",
   "lighthouse",
+  "peacocks",
+  "farms",
+  "sunrise",
+  "woodland",
+  "roses",
   "nativity",
   "easter",
   "fall",
@@ -72,11 +77,11 @@ try {
       [...lively.errors, ...still.errors].join(" | "),
     );
   }
-  // Until someone chooses, only the Animated looks move. ("full" is what the app saved for everyone
+  // Until someone chooses, only Crosses, Fish Basket and For kids move. ("full" is what the app saved for everyone
   // before, so it doesn't count as a choice.)
   for (const graphics of [undefined, "full"])
     for (const style of LOOKS) {
-      const animated = ["classic", "classic2", "masculine", "animated"].includes(style);
+      const animated = ["classic", "classic2", "animated"].includes(style);
       const { n } = await moving({ style, graphics });
       check(
         `${style}: starts ${animated ? "lively" : "still"} (saved: ${graphics || "nothing"})`,
@@ -84,6 +89,51 @@ try {
         String(n),
       );
     }
+  // Pictures rest while they're scrolled out of sight or behind an open window, then carry on.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route(/js\/config\.js/, (r) =>
+      r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+    );
+    await ctx.addInitScript(() =>
+      localStorage.setItem(
+        "bible-study:v1",
+        JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, style: "classic" }),
+      ),
+    );
+    const page = await ctx.newPage();
+    await page.goto(site.url);
+    await page.waitForTimeout(700);
+    const running = () =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll("#homeView .scene")].flatMap((sc) =>
+            sc.getAnimations({ subtree: true }).filter((a) => a.playState === "running"),
+          ).length,
+      );
+    const settle = () => page.waitForTimeout(400);
+    check("picture on screen: moving", (await running()) >= 5);
+    await page.evaluate(() => {
+      document.body.style.minHeight = "4000px";
+      window.scrollTo(0, 3000);
+    });
+    await settle();
+    check("scrolled out of sight: resting", (await running()) === 0, String(await running()));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await settle();
+    check("back in sight: moving again", (await running()) >= 5);
+    await page.evaluate(() => {
+      const d = document.createElement("dialog");
+      document.body.append(d);
+      d.showModal();
+    });
+    await settle();
+    check("behind an open window: resting", (await running()) === 0, String(await running()));
+    await page.evaluate(() => document.querySelector("dialog[open]").close());
+    await settle();
+    check("window closed: moving again", (await running()) >= 5);
+    await ctx.close();
+  }
   // Indoors (Thanksgiving): birds fly only in the window, never over the walls, and candles flicker.
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

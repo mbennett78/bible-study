@@ -13,10 +13,12 @@
 //   content()    { title, items: [{ start, end, ref, html }], intro, after, foot } or null while loading,
 //                (`gaps`: a note is only lit up on its own verses),
 //                or { key, words, at, value }: another passage to read, opened at verse `at`
+//                or { key, draw, value }: a page of its own, such as the devotional; draw(element) fills it in
 //   choices()    [[value, label]]: what it can show. Left out, it only shows notes.
 //   choose(v)    one of them was picked
 //   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
+//   leaving()    a page of its own is about to be put away
 //   spot(v?)     reads or keeps where it was moved to, { phone: "side", tall: "below", ... }
 //   onClose()    the ✕ was tapped, or the bar was dragged shut
 import { quotedBibleHtml, sourceUrl } from "../content/notes.js";
@@ -64,6 +66,7 @@ export function createSplit({
   choices = null,
   choose = () => {},
   onPlace = () => {},
+  leaving = () => {},
 }) {
   const pane = Object.assign(document.createElement("aside"), {
     id: "splitPane",
@@ -83,6 +86,7 @@ export function createSplit({
     title = pane.querySelector(".sp-title");
   let shown = null,
     placeTimer = 0; // the other passage, when that is what it shows
+  let drawn = null; // the page of its own, when that is what it shows
   let items = [],
     gaps = false,
     following = true,
@@ -198,6 +202,14 @@ export function createSplit({
         ...choices().map(([v, label]) => new Option(label, v, false, v === (c?.value || ""))),
       );
     else title.textContent = c?.title || "Notes";
+    if (drawn && drawn !== c?.key) {
+      drawn = null;
+      leaving();
+    }
+    if (c?.draw) {
+      showPage(c);
+      return;
+    }
     if (c?.key) {
       showWords(c);
       return;
@@ -221,6 +233,20 @@ export function createSplit({
           (c.foot || "")
         : `<p class="muted">There are no verse notes for this chapter yet.</p>`;
     setFollowing(true);
+  }
+  // A page of its own, drawn once and then left alone, so nothing being typed is disturbed.
+  function showPage({ key, draw }) {
+    if (drawn === key) return;
+    drawn = key;
+    shown = null;
+    items = [];
+    now = null;
+    pinned = null;
+    again.hidden = true;
+    const page = document.createElement("div");
+    body.replaceChildren(page);
+    body.scrollTop = 0;
+    draw(page);
   }
   // Another passage to read: it scrolls by itself, and keeps its own place.
   function showWords({ key, words, at }) {
@@ -365,6 +391,11 @@ export function createSplit({
         render();
       } else {
         document.body.classList.remove("split-side");
+        if (drawn) {
+          drawn = null;
+          leaving();
+          body.replaceChildren();
+        }
         items = [];
         now = null;
         shown = null;

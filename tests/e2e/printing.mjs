@@ -109,8 +109,9 @@ try {
   // All my notes, with the journal.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=notes]").click());
   await page.waitForTimeout(300);
-  await page.check("#printWithJournal");
-  await page.click("#printNotes");
+  await page.click("#chooseNotes");
+  await page.click(".print-chooser [data-value=both]");
+  await page.click(".print-chooser [data-go]");
   await page.waitForTimeout(200);
   await page.click(".send-sheet [data-how=print]");
   await inPrint("all my notes and journal", ["Abram's call", "We baked bread together", "For Grandma"]);

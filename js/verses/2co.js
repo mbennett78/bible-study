@@ -91,6 +91,7 @@ export default {
         ["johnson", "\"Bearing the cross weaves an eternal crown.\""],
         ["gill", "Trouble is lighter when a person \"is supported by the arm of the Lord.\""],
       ],
+      today: [{ who: "Ray Comfort", say: "Even an Olympic gold medal is mostly silver. The rewards God gives are the ones that last.", url: "https://livingwaters.com/living-for-eternal-rewards-rather-than-worldly-success/" }, { who: "Alistair Begg", say: "Paul kept going because God gave him strength, and because he looked past today's troubles to what lasts forever.", url: "https://www.truthforlife.org/resources/sermon/basics-closing-session-alistair-begg/" }],
     },
   ],
   5: [
@@ -101,6 +102,7 @@ export default {
         ["johnson", "It is \"a temporary abode, in which we are camping during a journey.\""],
         ["gill", "Faith \"is the eye of the soul, by which it looks to Christ.\""],
       ],
+      today: [{ who: "Max Lucado", say: "We feel restless here because we were made for God. The best part of heaven will be seeing Him.", url: "https://maxlucado.com/heaven-gods-highest-hope/" }],
     },
     { v: [11, 17], head: "Brand new",
       text: "Christ's love is what keeps Paul going. If you belong to Jesus, you are somebody new. The old things have gone.",

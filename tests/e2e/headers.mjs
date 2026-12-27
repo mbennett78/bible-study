@@ -14,12 +14,19 @@ const LOOKS = [
   "summit",
   "chapel",
   "lighthouse",
+  "peacocks",
+  "farms",
+  "sunrise",
+  "woodland",
+  "roses",
   "easter",
   "fall",
   "christmas",
   "masculine",
   "animated",
 ];
+// These paintings are 3 wide by 2 tall; the rest are wide banners.
+const WHOLE = ["peacocks", "farms", "sunrise", "woodland", "roses"];
 try {
   for (const [label, width, height] of [
     ["computer", 1904, 870],
@@ -78,7 +85,8 @@ try {
           over: document.documentElement.scrollWidth > innerWidth,
         };
       });
-      if (Math.abs(box.ratio - 360 / 170) > 0.03 || box.h < 100) cut.push(`${style} ${box.ratio.toFixed(2)}`);
+      const shape = WHOLE.includes(style) ? 3 / 2 : 360 / 170;
+      if (Math.abs(box.ratio - shape) > 0.03 || box.h < 100) cut.push(`${style} ${box.ratio.toFixed(2)}`);
       if (box.over) wide.push(style);
       verse = await page.locator("#dailyVerseText").textContent();
       await ctx.close();

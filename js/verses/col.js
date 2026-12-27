@@ -87,6 +87,7 @@ export default {
       old: [
         ["johnson", "\"Master and slave, stand upon the same footing.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Work was God's idea. Whatever our job is, we can do it well for Him.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/16/2026/" }],
     },
   ],
   4: [
