@@ -5,8 +5,8 @@
 
 // Characters whose file holds three poses side by side: looking, talking, eyes closed.
 const POSES = new Set([
-  "adam", "daniel", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
-  "jonah", "joseph", "lamb", "lion", "mary", "moses", "noah", "paul", "peter", "whale",
+  "adam", "daniel", "daniel_worried", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
+  "jonah", "joseph", "lamb", "lion", "lion_fierce", "mary", "moses", "noah", "paul", "peter", "whale",
 ]);
 
 const num = (n) => Number(n.toFixed(2));
