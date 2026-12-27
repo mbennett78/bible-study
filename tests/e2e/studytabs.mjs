@@ -60,7 +60,7 @@ try {
     await page.goto(site.url);
     await page.waitForTimeout(800);
     await tab("path");
-    const listed = await page.$$eval("#pathView .path-card h3, #pathView .ps-name", (h) =>
+    const listed = await page.$$eval("#pathView .path-card h2, #pathView .ps-name", (h) =>
       h.map((x) => x.textContent),
     );
     await page.click(`#pathView [data-switch=${id}], #pathView [data-start=${id}]`);
