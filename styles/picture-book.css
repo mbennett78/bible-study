@@ -22,10 +22,14 @@
 .pb-page { opacity: 0; }
 .pb-page.rest { opacity: 1; }
 .pb-part, .pb-move { transform-origin: 50% 96%; }
+.pb-move { overflow: visible; }
 .pb-look { overflow: hidden; }
 .pb-look.flip { transform: scaleX(-1); }
 .pb-look img { display: block; width: 100%; height: 100%; max-width: none; border-radius: 0; }
 .pb-look.poses img { width: 300%; }
+.pb-look.two img { width: 200%; }
+.pb-look.asleep img { transform: translateX(-66.667%); }
+.pb-look.two.asleep img { transform: translateX(-50%); }
 /* A soft shadow on the ground, so people stand in the scene */
 .pb-part.shade::before {
   content: "";
@@ -40,12 +44,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Looking, a blink, talking, a blink */
-  [data-graphics="full"] .poses:not(.held) img { animation: pbPoses 7s step-end var(--wait) infinite; }
+  [data-graphics="full"] .poses:not(.held, .asleep) img { animation: pbPoses 7s step-end var(--wait) infinite; }
+  [data-graphics="full"] .two:not(.held, .asleep) img { animation-name: pbBlink; }
   [data-graphics="full"] .do-breathe { animation: pbBreathe 3.4s ease-in-out infinite; }
   [data-graphics="full"] .do-walk { animation: pbWalk .7s ease-in-out infinite; }
   [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
   [data-graphics="full"] .do-sway { animation: pbSway 5s ease-in-out infinite; }
   [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
+  [data-graphics="full"] .do-flicker { animation: pbFlicker 1.1s ease-in-out infinite; }
   [data-graphics="full"] .do-drift { animation: pbDrift 16s ease-in-out infinite; }
 }
 @keyframes pbPoses {
@@ -57,6 +63,13 @@
   86% { transform: translateX(-66.667%); }
   89% { transform: none; }
 }
+@keyframes pbBlink {
+  0%, 100% { transform: none; }
+  38% { transform: translateX(-50%); }
+  41% { transform: none; }
+  88% { transform: translateX(-50%); }
+  91% { transform: none; }
+}
 @keyframes pbBreathe { 50% { transform: scale(1.012, 1.03); } }
 @keyframes pbWalk {
   0%, 100% { transform: rotate(-3deg); }
@@ -66,6 +79,7 @@
 @keyframes pbFloat { 50% { transform: translateY(-6%) rotate(1.5deg); } }
 @keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
 @keyframes pbTwinkle { 50% { opacity: .55; transform: scale(.97); } }
+@keyframes pbFlicker { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2%) skewX(1.2deg); } }
 @keyframes pbDrift { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
 
 /* The kids' story stays at the top of the page while the Bible text scrolls under it */

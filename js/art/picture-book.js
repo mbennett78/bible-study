@@ -8,6 +8,14 @@ const POSES = new Set([
   "adam", "daniel", "daniel_worried", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
   "jonah", "joseph", "lamb", "lion", "lion_fierce", "mary", "moses", "noah", "paul", "peter", "whale",
 ]);
+// These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
+const TWO_POSES = new Set([
+  "abraham", "angel", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
+  "joseph_colorful_coat", "joshua", "king_red", "leah", "man_blue", "man_green", "mary_magdalene", "rachel", "rebekah",
+  "ruth", "samuel_boy", "sarah", "solomon", "timothy", "youth_rust", "camel", "cow", "donkey_foal", "goat", "horse",
+]);
+// Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
+const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
 
 const num = (n) => Number(n.toFixed(2));
 // Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed.
@@ -17,16 +25,22 @@ const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
 // One picture on a page, standing at (x, y) in the 360 x 200 scene, `size` tall.
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),
 // wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
-// (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
+// asleep (hold the closed eyes), shade (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
 // page, { "percent" or "from-to": [x, y, opacity, scale, turn] }.
 export const put = (name, x, y, size, options = {}) => ({ name, x, y, size, ...options });
+// Someone standing at x, breathing, each in their own time.
+export const someone = (name, x, options = {}) => {
+  const [y, size] = HALF.has(name.replace("_sad", "")) ? [204, 112] : [187, 108];
+  return put(name, x, options.y || y, options.size || size, { loop: "breathe", wait: (x * 0.037) % 6, ...options });
+};
 // Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
 export const paint = (svg, options = {}) => ({ svg, ...options });
 
-function picture({ name, x, y, size, flip, still, shade = true, wide, loop, wait = 0 }) {
+function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, wait = 0 }) {
   const width = wide ? size * 1.2 : size;
   const box = `left:${num((x - width / 2) / 3.6)}%;top:${num((y - size) / 2)}%;width:${num(width / 3.6)}%;height:${num(size / 2)}%;`;
-  const poses = POSES.has(name) ? ` poses${still ? " held" : ""}` : "";
+  const two = TWO_POSES.has(name) || name.endsWith("_sad");
+  const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
   const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s"></span>`;
   return { box, art: `<span class="pb-move${loop ? ` do-${loop}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
 }

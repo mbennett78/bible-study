@@ -28,7 +28,7 @@ const SHELL = [
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "moving-stories", "pages-old-testament", "painting-motion", "picture-book", "scenery", "stickers",
+    "moving-stories", "pages-new-testament", "pages-old-testament", "painting-motion", "picture-book", "scenery", "stickers",
     "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
