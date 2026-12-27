@@ -15,25 +15,30 @@ export let quest;
 // In the middle of a game that would be lost by leaving.
 export const gamePlaying = () => game.playing() || quest.playing();
 
+// Do the games move and drop confetti? Yes, unless someone chose Still pictures themselves.
+export const lively = () => !wantsCalm();
+
+// Confetti in the look's own colors (its swatches plus the accent color in use).
+export function lookColors() {
+  const swatches = (LOOKS.find(([v]) => v === store.get("style")) || LOOKS[0])[3];
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  return [...swatches, accent, "#f4d35e"].filter(Boolean);
+}
+
 // Builds both games and gives each one what it needs from the app: saved data, names and colors.
 export function initGames() {
   game = createGame({
     store,
     esc,
     myName: () => store.get("name")?.trim() || "Me",
-    lively: () => !wantsCalm(),
-    // Confetti in the look's own colors (its swatches plus the accent color in use).
-    lookColors: () => {
-      const sw = (LOOKS.find(([v]) => v === store.get("style")) || LOOKS[0])[3];
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-      return [...sw, accent, "#f4d35e"].filter(Boolean);
-    },
+    lively,
+    lookColors,
   });
   quest = createQuest({
     store,
     esc,
     myName: () => store.get("name")?.trim() || "Me",
-    lively: () => !wantsCalm(),
+    lively,
     lookColors: () => ["#ffcf3f", "#ff7a59", "#5cc46b", "#3d8bb0", "#8e6bb5"],
     practice: () => game.open(),
     buddyName: () => buddyName(),

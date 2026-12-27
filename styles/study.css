@@ -1174,6 +1174,43 @@ body.bars-away .split-pane { bottom: 0; }
   font-size: .92rem;
   font-weight: 700;
 }
+/* Moves the split screen: a small picture of the page with the notes where they would go. */
+.sp-move {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--box, var(--accent));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-move-pic {
+  width: 20px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  background: linear-gradient(currentColor, currentColor) right / 45% 100% no-repeat;
+}
+body.split-side .sp-move-pic { background: linear-gradient(currentColor, currentColor) bottom / 100% 45% no-repeat; }
+/* Beside the text on a small screen: the name and ✕ share a line above the other buttons. */
+.split-pane.is-narrow .sp-head { flex-wrap: wrap; }
+.split-pane.is-narrow .sp-title { order: -2; flex: 1 0 calc(100% - 52px); min-width: 0; max-width: calc(100% - 52px); margin: 0; }
+.split-pane.is-narrow .sp-x { order: -1; }
+.split-pane.is-snug .sp-move-word { display: none; } /* leaves room for the name of what's showing */
+@media (max-width: 480px) {
+  .sp-add { padding-inline: 10px; }
+  .split-pane.is-narrow .sp-head { padding-left: 8px; }
+  body.split-side .read-mode button { font-size: .74rem; }
+}
 .sp-follow[hidden] { display: none; }
 .sp-x.sp-x { width: 44px; height: 44px; }
 .sp-body {
