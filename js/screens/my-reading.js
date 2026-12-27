@@ -150,7 +150,7 @@ function showArchive(id) {
         <div class="chapter-grid">${chs.map((c) => `<button class="${a.reads[`${c.book}.${c.chapter}`] ? "is-read" : ""}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}">${c.chapter}</button>`).join("")}</div></details>`;
       })
       .join("")}`;
-  $("#archiveBack").addEventListener("click", renderPath);
+  $("#archiveBack").addEventListener("click", () => renderPath());
   view.querySelectorAll("[data-b]").forEach((b) =>
     b.addEventListener("click", () => {
       goPassage(b.dataset.b, Number(b.dataset.c));

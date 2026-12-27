@@ -21,6 +21,7 @@ export default {
       old: [
         ["johnson", "\"It is not food that makes one impure.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "What we say about God should match how we live. True faith changes a person.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/9/2025/" }],
     },
   ],
   2: [
@@ -45,16 +46,17 @@ export default {
       text: "Be good to everyone, and don't talk badly about people. We were a mess once too. God didn't save us because we were good. He did it because He is kind.",
       sides: { replaces: true, ask: "What is \"the washing of new birth\"?",
         share: "Christians agree that we are saved by God's mercy and not by our good works, that the Holy Spirit makes us new, and that Jesus asked His followers to be baptized.",
+        differ: "Is this washing baptism itself, or what the Spirit does inside us?",
         views: [
-          { say: "God does this in baptism", why: "The washing is baptism. It is the time when God gives the new life He promised, and the Spirit is the one who does it.", src: ["towner", "mounce"], old: [["johnson", "\"Regeneration is due to the Holy Spirit, but baptism is an outward act that God requires to complete the fact.\""]] },
-          { say: "The Spirit washes us inside", why: "The washing is what God's Spirit does in the heart when we believe. Baptism is the picture of it that everyone can see. Some say that Paul ties the two closely together without making the water the cause.", src: ["knight"], old: [["gill", "Salvation isn't by \"any works, even the best works of men.\""]] },
+          { say: "The washing is baptism", why: "It is when God gives the new life He promised. The Spirit is the one who does it, and the water is where He does it.", src: ["towner", "mounce"], old: [["johnson", "\"Regeneration is due to the Holy Spirit, but baptism is an outward act that God requires to complete the fact.\""]] },
+          { say: "The washing is what the Spirit does inside us when we believe", why: "Baptism is the picture of it that everyone can see. Some say that Paul ties the two closely together without making the water the cause.", src: ["knight"], old: [["gill", "Salvation isn't by \"any works, even the best works of men.\""]] },
         ] },
       old: [
         ["gill", "Other people's good names \"are tender things, and ought to be gently touched.\""],
         ["moody", "He told of a mother who would \"never speak ill of any one.\""],
         ["johnson", "\"Not by our righteousness, but by his mercy.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul asks for gentleness toward everyone, and gives the reason. We needed mercy too, and God saved us because He is kind, not because we had earned it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ti/ti_03.htm" }],
+      today: [{ who: "Alistair Begg", say: "We see how great God's mercy is when we see our own sin. So we keep turning back to Christ.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/16/2026/" }, { who: "Mark Copeland", say: "Paul asks for gentleness toward everyone, and gives the reason. We needed mercy too, and God saved us because He is kind, not because we had earned it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ti/ti_03.htm" }],
     },
     { v: [8, 11], head: "Skip the silly fights",
       text: "Put your energy into doing good. Arguments that go nowhere don't help anybody.",

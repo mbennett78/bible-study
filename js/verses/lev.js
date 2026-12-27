@@ -219,9 +219,10 @@ export default {
       text: "Everyone stops working. God says they will be clean from all their sins.",
       sides: { ask: "What does this day mean for Christians?",
         share: "Christians agree with Hebrews 9 that this day points to Jesus, who gave Himself once for everyone's sins.",
+        differ: "One view looks first at the goat that died. The other looks first at the goat that carried the sins away.",
         views: [
-          { say: "He took our place", why: "Many Christians say that Jesus took the punishment we should have had, like the goat that died.", old: [["gill", "The sacrifices were \"in the room of men, and for the life of them\""]] },
-          { say: "He carried our sins away", why: "Others think first of the second goat. Jesus takes our sins far away and brings us home to God. Many Christians hold both together.", old: [["moody", "\"Christ the sin-bearer.\""]] },
+          { say: "Jesus took the punishment that was ours", why: "One goat died for the people's sins. In the same way Jesus died in our place.", old: [["gill", "The sacrifices were \"in the room of men, and for the life of them\""]] },
+          { say: "Jesus carried our sins away", why: "The other goat took them far off into the wilderness, and they were gone. Jesus removes our sins and brings us home to God. Many Christians hold both together.", old: [["moody", "\"Christ the sin-bearer.\""]] },
         ] },
       old: [],
     },
@@ -270,9 +271,10 @@ export default {
       text: "Some of these rules feel strange to us now. Many of them kept Israel away from the customs of nations who worshiped idols.",
       sides: { ask: "Do Christians still follow these laws?",
         share: "Christians agree that Jesus called loving God and loving our neighbor the greatest commands, and that these laws still have things to teach us.",
+        differ: "Do the laws about right and wrong still bind us because they are in the Law of Moses, or only because Jesus and the apostles taught them too?",
         views: [
-          { say: "Some still apply and some don't", why: "Many Christians say that the laws about right and wrong continue, and that the ones about sacrifices and food pointed to Jesus and are finished.", old: [] },
-          { say: "Look to Jesus' teaching first", why: "Others say that Christians live under the new covenant. They follow what Jesus and the apostles taught, and learn from the rest.", old: [] },
+          { say: "The laws about right and wrong still bind us, and the rest are finished", why: "They sort the laws into kinds. The ones about how to live still stand. The ones about sacrifices, food and Israel's courts did their work until Jesus came.", old: [] },
+          { say: "None of this law binds Christians as law", why: "It was all one covenant, made with Israel. Christians follow what Jesus and the apostles taught, which repeats much of it, and they learn from the rest.", old: [] },
         ] },
       old: [
         ["moody", "People shaped their beards \"to make their faces look like the sun.\""],
