@@ -131,15 +131,12 @@ function pickReadMode(mode) {
   updateFollow();
 }
 
-// The Split screen button in the row under the header, in reach from anywhere in a chapter.
-//   While reading: opens the split screen, or closes it again.
-//   On a Bible study page: goes back to the chapter being read, with the split screen open.
-function tapSplit() {
-  const reading = !$("#view-read").hidden,
-    on = store.get("readMode") === "split";
-  if (reading) return pickReadMode(on ? beforeSplit : "split");
-  if (!on) pickReadMode("split");
-  goToPlace();
+// One of the three choices under the header was tapped: Bible only, Study Bible or Split screen.
+//   While reading: changes to it, at the same verse.
+//   On a Bible study page: goes back to the chapter being read, that way.
+function tapReadMode(mode) {
+  pickReadMode(mode);
+  if ($("#view-read").hidden) goToPlace();
 }
 
 // The next passage chosen goes beside this one.
@@ -222,8 +219,7 @@ export function initReadModes() {
   });
   document
     .querySelectorAll("[data-readmode]")
-    .forEach((b) => b.addEventListener("click", () => pickReadMode(b.dataset.readmode)));
-  $("#splitBtn").addEventListener("click", tapSplit);
+    .forEach((b) => b.addEventListener("click", () => tapReadMode(b.dataset.readmode)));
   setReadMode(["plain", "split"].includes(store.get("readMode")) ? store.get("readMode") : "study");
   split.setOpen(store.get("readMode") === "split");
 }

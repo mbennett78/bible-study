@@ -1206,7 +1206,6 @@ body.split-side .sp-move-pic { background: linear-gradient(currentColor, current
 @media (max-width: 480px) {
   .sp-add { padding-inline: 10px; }
   .split-pane.is-narrow .sp-head { padding-left: 8px; }
-  body.split-side .read-mode button { font-size: .74rem; }
 }
 .sp-follow[hidden] { display: none; }
 .sp-x.sp-x { width: 44px; height: 44px; }

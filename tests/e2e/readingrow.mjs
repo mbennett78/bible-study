@@ -1,4 +1,4 @@
-// The row under the header: Jump, the open passages and Split screen stay in reach while reading
+// Under the header: Jump, the open passages, and Bible only, Study Bible and Split screen stay in reach while reading
 // and on the Bible study pages, on every screen size.
 // Run: node tests/e2e/readingrow.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
@@ -10,6 +10,7 @@ const SCREENS = [
   ["iPhone Duo", { width: 382, height: 580 }],
   ["iPad upright", { width: 820, height: 1180 }],
   ["iPad sideways", { width: 1180, height: 820 }],
+  ["small phone, largest text", { width: 320, height: 640 }, 125],
   ["computer", { width: 1600, height: 900 }],
 ];
 const VERSES = Array.from(
@@ -39,16 +40,16 @@ const browser = await chromium.launch();
 let stopped = null;
 try {
   await Promise.all(
-    SCREENS.map(async ([label, viewport]) => {
+    SCREENS.map(async ([label, viewport, uiScale = 100]) => {
       const ctx = await browser.newContext({ viewport });
       await ctx.route(/js\/config\.js/, (r) =>
         r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
       );
       await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: VERSES } } }));
-      await ctx.addInitScript(
-        (saved) => localStorage.setItem("bible-study:v1", JSON.stringify(saved)),
-        SAVED,
-      );
+      await ctx.addInitScript((saved) => localStorage.setItem("bible-study:v1", JSON.stringify(saved)), {
+        ...SAVED,
+        uiScale,
+      });
       const page = await ctx.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -75,7 +76,6 @@ try {
           const pane = document.querySelector(".split-pane");
           return Boolean(pane && !pane.hidden && pane.getBoundingClientRect().height > 80);
         });
-      const pressed = () => page.getAttribute("#splitBtn", "aria-pressed");
       const view = (name) =>
         page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), name);
       const verseTop = () =>
@@ -99,46 +99,71 @@ try {
         }
       };
 
+      const mode = (name) => `[data-readmode="${name}"]`;
+      const lit = () =>
+        page.$$eval('[data-readmode][aria-pressed="true"]', (a) => a.map((b) => b.dataset.readmode).join());
+      const allInReach = async () => {
+        for (const name of ["plain", "study", "split"]) if (!(await inReach(mode(name)))) return false;
+        return true;
+      };
+
       await view("read");
       await page.waitForTimeout(500);
       await readTo(20);
       check(`${label}: deep in a chapter, Jump is in reach`, await inReach("#jumpBtn"));
-      check(`${label}: and so is Split screen`, await inReach("#splitBtn"));
+      check(`${label}: the open passage still shows`, await inReach("#passTabs .is-on"));
+      check(`${label}: and all three ways to read are in reach`, await allInReach());
+      check(`${label}: Study Bible is lit`, (await lit()) === "study");
+      check(
+        `${label}: the words fit on their buttons`,
+        await page.$$eval(".read-mode button", (a) => a.every((b) => b.scrollWidth <= b.clientWidth + 1)),
+      );
+      const { bar, share } = await page.evaluate(() => {
+        const bottom = document.querySelector(".topbar").getBoundingClientRect().bottom;
+        return { bar: Math.round(bottom), share: bottom / innerHeight };
+      });
+      check(`${label}: the frozen part leaves the screen to the Bible text`, share < 0.2, `${bar} pixels`);
 
+      // From any way of reading to any other, at the same verse.
       const before = await verseTop();
-      await page.click("#splitBtn");
-      await page.waitForTimeout(600);
-      check(`${label}: one tap opens the split screen`, (await isSplit()) && (await pressed()) === "true");
-      const during = await verseTop();
-      check(`${label}: at the same verse`, Math.abs(during - before) <= 1, `${before} then ${during}`);
-      check(`${label}: the notes don't cover the button`, await inReach("#splitBtn"));
-      await page.click("#splitBtn");
-      await page.waitForTimeout(600);
-      check(`${label}: another tap closes it`, !(await isSplit()) && (await pressed()) === "false");
-      const after = await verseTop();
-      check(`${label}: still at the same verse`, Math.abs(after - before) <= 1, `${before} then ${after}`);
+      for (const name of ["split", "plain", "split", "study", "plain", "study"]) {
+        await page.click(mode(name));
+        await page.waitForTimeout(600);
+        const at = await verseTop();
+        check(
+          `${label}: one tap changes to ${name}, at the same verse`,
+          (await lit()) === name && (await isSplit()) === (name === "split") && Math.abs(at - before) <= 1,
+          `${await lit()}, verse ${before} then ${at}`,
+        );
+        check(`${label}: in ${name}, the other choices are still in reach`, await allInReach());
+      }
 
       await view("path");
       await page.waitForTimeout(400);
-      check(
-        `${label}: Bible study has the row too`,
-        (await inReach("#jumpBtn")) && (await inReach("#splitBtn")),
-      );
+      check(`${label}: Bible study has them too`, (await inReach("#jumpBtn")) && (await allInReach()));
+      check(`${label}: with none lit, as no chapter is open`, (await lit()) === "");
       await page.evaluate(() => scrollTo(0, 400));
       await page.waitForTimeout(500);
       check(
-        `${label}: and it stays while scrolling there`,
-        (await inReach("#jumpBtn")) && (await inReach("#splitBtn")),
+        `${label}: and they stay while scrolling there`,
+        (await inReach("#jumpBtn")) && (await allInReach()),
       );
-      await page.click("#splitBtn");
+      await page.click(mode("split"));
       await page.waitForTimeout(900);
       const back = await verseTop();
       check(`${label}: from Bible study, Split screen goes back to the reading`, await isSplit());
       check(`${label}: at the verse they left`, Math.abs(back - before) <= 1, `${before} then ${back}`);
+      await view("path");
+      await page.waitForTimeout(400);
+      await page.click(mode("study"));
+      await page.waitForTimeout(900);
+      check(
+        `${label}: and Study Bible goes back without the split screen`,
+        (await lit()) === "study" && !(await isSplit()),
+      );
 
       await view("path");
       await page.waitForTimeout(400);
-      check(`${label}: on Bible study it isn't marked as open`, (await pressed()) === "false");
       await page.click("#passTabs .is-on .pt-go");
       await page.waitForTimeout(600);
       check(
