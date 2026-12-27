@@ -7,6 +7,7 @@ import { NEW_TESTAMENT } from "./moving-new-testament.js";
 import { OLD_TESTAMENT } from "./moving-old-testament.js";
 import { NEW_TESTAMENT_PAGES } from "./pages-new-testament.js";
 import { OLD_TESTAMENT_PAGES } from "./pages-old-testament.js";
+import { SHORT_STORIES } from "./pages-short-stories.js";
 import {
   L, L2, ark, basket, camel, defs, dove, elephant, flip, g, giraffe, goat, hills, jar, loaf, person, sheep, sky, stick,
   sunW,
@@ -107,6 +108,7 @@ function noahsArk() {
 
 // By the story's name in STORIES (js/art/art.js).
 export const MOVING_STORIES = {
+  ...SHORT_STORIES,
   ark: { caption: "Noah's ark", draw: noahsArk },
   ...OLD_TESTAMENT,
   ...NEW_TESTAMENT,

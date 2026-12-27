@@ -181,6 +181,8 @@ body.bars-away #passageArt.pinned {
 }
 /* On a phone, the corner friend would stand on the Next button */
 @media (max-width: 699.98px) { body:has(#view-read:not([hidden]) .turning) #mascot { display: none; } }
+/* The words of the story, big enough for a child who is learning to read */
+#passageArt > .passage-caption { font: .95rem/1.35 var(--serif); color: inherit; text-wrap: balance; }
 #passageArt.pinned > .passage-caption { margin: 0; padding-bottom: 6px; }
 #passageArt.pinned > .story-bible { margin: 0; padding-bottom: 6px; }
 html:has(#view-read:not([hidden]) > #passageArt.pinned:not([hidden])) {
