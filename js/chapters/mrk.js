@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mikveh: { text: "Second Temple Era Mikveh Found, Then Moved (2026), Biblical Archaeology Society", url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/daily-life-and-practice/second-temple-era-mikveh-found-then-moved/" },
   com_mark_6_39: { text: "Commentaries on Mark 6:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/mark/6-39.htm" },
   dict_barley: { text: "Bible dictionaries on \"Barley\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/barley.htm" },
   web_flowers: { text: "The Flowers Tell the Seasons, Times of Israel", url: "https://blogs.timesofisrael.com/the-flowers-tell-the-seasons/" },
@@ -153,6 +154,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     bg: [
       ["Washing and stone jars", "The Pharisees' washing was about religious purity, not germs. Stone vessels were popular because stone was believed not to become unclean, and many stone cups and jars from this time have been found in Jerusalem and Galilee (compare John 2:6).", "strong", ["france", "lane"]],
       ["Tyre and the Ten Towns", "Jesus walked north to Tyre, a wealthy Gentile seaport, then around to the Decapolis, a group of mostly Greek-speaking cities east of the lake. Most of the people there didn't worship the God of Israel. Mark shows the good news already reaching beyond Israel's borders.", "strong", ["cam_mrk_7"]],
+      ["A recent find: a bath moved in one piece", "In September 2026 a stepped bath from about Jesus' time was lifted whole from a building site at Kiryat Gat in Israel. It weighs about 25 tons. Jewish people went down into baths like this to be ritually clean. Stone vessels were found there too, so archaeologists believe that a Jewish village stood there. It shows how much the washing in this chapter was part of daily life.", "strong", ["web_mikveh"]],
     ],
     w: [["κορβᾶν", "korban", "G2878", "corban, an offering", "A Hebrew word for a gift set apart for God. Declaring money \"corban\" could be used as an excuse not to support one's parents, which Jesus says cancels God's command to honor them.", ["bdag", "stein"]]],
     refs: [["ISA.29", "Isaiah 29:13", "Lips near, heart far"], ["ACT.10", "Acts 10:9-16", "Peter's vision about food"], ["ISA.35", "Isaiah 35:5-6", "Ears of the deaf unstopped"]],

@@ -11,9 +11,10 @@ export default {
       text: "In Greek this is one very long sentence, as if Paul can't stop to breathe. God chose us, welcomed us into His family, forgave us, and gave us His Spirit as a promise of what is coming.",
       sides: { replaces: true, ask: "What does it mean that God chose us?",
         share: "Christians agree that God loved us first, that being saved is His gift, and that every blessing here comes \"in Christ.\"",
+        differ: "Did God choose each person, or did He choose Christ and everyone who is in Him?",
         views: [
-          { say: "God chose each person", why: "Before the world began, God set His love on particular people and planned to bring them to Christ. It was never because they were better than anyone else. It was His kindness.", src: ["arnold", "hoehner", "stottE"], old: [["gill", "Predestination here \"is the same with election.\""]] },
-          { say: "God chose a people in Christ", why: "God planned to have a family, the church, in Christ. Whoever comes to Christ in faith shares in that choice. Part of the plan is what He would make them: holy and blameless.", src: ["arnold", "hoehner", "stottE"], old: [["johnson", "\"God foreordained a church which should be composed of those adopted as his children.\""]] },
+          { say: "God chose each person who would be saved", why: "Before the world began He set His love on particular people and planned to bring them to Christ. It wasn't because they were better than anyone else. Their faith comes from His choice.", src: ["arnold", "hoehner", "stottE"], today: [{ who: "John Piper", say: "God's choice rests on His grace alone, not on anything He saw in us.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [["gill", "Predestination here \"is the same with election.\""]] },
+          { say: "God chose a people, everyone who is in Christ", why: "Paul says that we were chosen in Him. God settled the plan ahead of time, and each person joins it by trusting Christ. What was planned is what His people would become: holy and blameless.", src: ["arnold", "hoehner", "stottE"], today: [{ who: "Soteriology 101", say: "God chose the church as a body, in Christ. People share in that choice by faith.", url: "https://soteriology101.com/2015/03/09/the-corporate-view-of-election/" }], old: [["johnson", "\"God foreordained a church which should be composed of those adopted as his children.\""]] },
         ] },
       old: [
         ["johnson", "\"Holiness is the proof that a church is a chosen church.\""],
@@ -127,6 +128,14 @@ export default {
     },
     { v: [15, 20], head: "Be filled with the Spirit",
       text: "Use your time well. Don't get drunk. Let God's Spirit fill you, and you will find yourself singing and saying thank you.",
+      sides: { ask: "Should churches sing with instruments?",
+        share: "Christians agree that God wants us to sing from the heart, and that our songs should teach and encourage each other. Paul speaks here of singing. He says nothing about instruments either way.",
+        differ: "When the New Testament is silent, does that mean no instruments, or are churches free to choose?",
+        views: [
+          { say: "Churches should sing with voices alone", why: "The New Testament tells the church to sing, and it never tells the church to play. The first Christians sang without instruments. This has long been the practice in Churches of Christ, and most of them still sing this way.", today: [{ who: "Wes McAdams", say: "Jesus and Paul sang. Singing together pleases God, and its words build up the church.", url: "https://www.radicallychristian.com/p/why-i-believe-in-congregational-a-cappella-singing-in-worship" }], old: [] },
+          { say: "Churches may sing with instruments", why: "The Psalms praise God with harps, strings and cymbals (Psalm 150), and nothing in the New Testament says to stop. Most churches today use them.", today: [{ who: "Christian History magazine", say: "Early Christians sang without instruments. Organs came into churches in the Middle Ages, and the Reformers disagreed about them.", url: "https://www.christianitytoday.com/history/2008/august/when-did-churches-start-using-instrumental-music.html" }], old: [] },
+          { say: "Each church may decide, and this has been changing", why: "Since about 2000, some larger Churches of Christ have added a service with instruments and kept one without. Others still sing with voices alone, but don't make it a test of anyone's faith.", today: [{ who: "The Christian Century", say: "A large Texas congregation added a service with instruments in 2007, after three years of study, prayer and fasting.", url: "https://www.christiancentury.org/article/2007-02/church-christ-congregation-oks-musical-instruments" }], old: [] },
+        ] },
       old: [
         ["moody", "\"Two commands, both equally binding.\""],
         ["johnson", "\"While the lips sing, the heart must join in the melody by an uplifting to God.\""],
@@ -136,9 +145,10 @@ export default {
       text: "Paul starts with \"submit to one another.\" Then he talks to wives and husbands. Husbands are told to love the way Jesus loved the church, and He gave up His life for her. Nothing here ever makes it all right to hurt someone. Background tells about household rules in Paul's day.",
       sides: { ask: "How do husbands and wives live this out?",
         share: "Christians agree that both are equal in worth before God, that husbands must love the way Jesus did, and that this never excuses harm or bullying.",
+        differ: "Does the husband have a leading role that the wife doesn't have, or do they share it equally?",
         views: [
-          { say: "The husband leads by serving", why: "He carries a special responsibility in the home, and he carries it the way Jesus did, by giving himself up for her good. The wife gladly supports him.", old: [["johnson", "\"The husband is the head of the family, but must be willing to give himself for it.\""]] },
-          { say: "They yield to each other", why: "Verse 21 asks everybody to do it, so it sets the tone for the rest. Wives and husbands serve each other, and they lead together.", old: [] },
+          { say: "The husband leads, and the wife follows his lead", why: "Paul compares the husband to Christ and the wife to the church, and those two don't trade places. He leads the way Jesus did, by giving himself up for her good.", today: [{ who: "Denny Burk", say: "The husband is called to lead and to love at his own cost. The wife is called to support his leading.", url: "https://equip.sbts.edu/article/paul-want-husbands-wives-submit-one-another/" }], old: [["johnson", "\"The husband is the head of the family, but must be willing to give himself for it.\""]] },
+          { say: "Husband and wife submit to each other and lead together", why: "Verse 21 asks every believer to submit to the others, and verse 22 grows out of it. The wife's submitting and the husband's sacrifice are two examples of the same thing.", today: [{ who: "Craig Keener", say: "Paul puts the whole passage under the call for all believers to submit to one another.", url: "https://churchleaders.com/pastors/403466-mutual-submission-frames-the-household-codes.html" }], old: [] },
         ] },
       old: [
         ["johnson", "\"The tenderest love on one side, and loving obedience on the other.\""],

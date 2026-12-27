@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_codexh: { text: "Lost pages of Codex H recovered (2026), University of Glasgow", url: "https://www.gla.ac.uk/news/headline_1263245_en.html" },
   web_laodicea: { text: "Laodicea on the Lycus, Wikipedia (quoting Tacitus, Annals 14.27)", url: "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus" },
   web_colossae: { text: "Colossae, Wikipedia", url: "https://en.wikipedia.org/wiki/Colossae" },
   com_colossians_2_18: { text: "Commentaries on Colossians 2:18, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/colossians/2-18.htm" },
@@ -78,7 +79,9 @@ export default makeBook({ lang: "Greek", sources, use: ["mooC", "wrightC"] }, {
       ["4:14", "Luke, the beloved physician", "This is how we know Luke was a doctor. He traveled with Paul and wrote the Gospel of Luke and the book of Acts."],
     ],
     bg: [["Onesimus and Mark", "Onesimus is the runaway servant Paul sends home in the letter to Philemon, now called \"our faithful and beloved brother.\" Mark is the young man who once left Paul (Acts 15:38) but is now trusted again. Both show God's grace in giving people a second chance.", "strong", ["mooC", "bruceC"]],
-      ["Three towns in one valley", "Colossae, Laodicea and Hierapolis (4:13) were neighbors in the Lycus Valley. Laodicea was about 10 miles from Colossae, so it was easy to trade letters (4:16). Around AD 60 a terrible earthquake hit Laodicea. The Roman writer Tacitus says that it was rebuilt with its own money, without help from Rome. Colossae was known for its wool.", "strong", ["web_laodicea", "web_colossae"]]],
+      ["Three towns in one valley", "Colossae, Laodicea and Hierapolis (4:13) were neighbors in the Lycus Valley. Laodicea was about 10 miles from Colossae, so it was easy to trade letters (4:16). Around AD 60 a terrible earthquake hit Laodicea. The Roman writer Tacitus says that it was rebuilt with its own money, without help from Rome. Colossae was known for its wool.", "strong", ["web_laodicea", "web_colossae"]],
+      ["A recent find: lost pages of Paul's letters", "Paul asks for this letter to be read and passed on (4:16), and people kept copying his letters for centuries. In 2026 scholars led from Glasgow recovered the text of 42 lost pages from a copy made in the 500s. The pages had been reused inside other books, and special photographs brought back their faint marks. They hold the oldest known chapter lists for Paul's letters.", "strong", ["web_codexh"]],
+    ],
     refs: [["PHM.1", "Philemon 10-16", "Onesimus"], ["ACT.15", "Acts 15:37-39", "Paul and Barnabas disagree over Mark"], ["2TI.4", "2 Timothy 4:11", "Mark is useful to me"]],
   },
 });
