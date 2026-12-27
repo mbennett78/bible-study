@@ -1253,7 +1253,7 @@ export default {
       old: [
         ["gill", "God leads them on \"till he brings them to glory\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "God's plan to save the world is more than anyone could have thought up.", url: "https://www.abiblecommentary.com/commentaryonisaiah55.pdf" }],
+      today: [{ who: "David Jeremiah", say: "The world is full of words. Make time for God's words first, because they give life.", url: "https://www.davidjeremiah.org/magazine/article/god-speaks-through-his-word-302" }, { who: "Paul T. Butler", say: "God's plan to save the world is more than anyone could have thought up.", url: "https://www.abiblecommentary.com/commentaryonisaiah55.pdf" }],
     },
   ],
   56: [

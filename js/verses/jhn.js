@@ -469,6 +469,7 @@ export default {
         ["gill", "It was \"the best legacy he could leave them.\""],
         ["johnson", "It was \"a parting benediction.\""],
       ],
+      today: [{ who: "Tim Barnett", say: "Jesus says that the Father is greater, and He is still truly God. The New Testament shows people worshiping Him.", url: "https://www.str.org/w/six-reasons-to-believe-jesus-is-god" }],
     },
   ],
   15: [

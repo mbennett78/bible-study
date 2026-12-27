@@ -98,6 +98,7 @@ export default {
         ["spurgeon", "\"It is a happy way of soothing sorrow when we can feel--\"HE careth for me.\"\""],
         ["johnson", "\"In God's own time; not our time, but God's.\""],
       ],
+      today: [{ who: "Max Lucado", say: "When worry comes, hand it to God in prayer. He cares for you the way a father does.", url: "https://maxlucado.com/listen/cast-your-anxiety-on-god/" }],
     },
     { v: [8, 14], head: "Stand firm",
       text: "The devil is like a lion looking for a meal, but he can be resisted. God will make you strong again.",

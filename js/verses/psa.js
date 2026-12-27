@@ -468,7 +468,7 @@ export default {
         ["rotherham", "\"To thirst for God as a living God, we must first know him to be such\""],
         ["moody", "\"Hope is like the sun, which, as we travel toward it, casts the shadows behind us.\""],
       ],
-      today: [{ who: "Bob Utley", say: "All day long people mock the writer, and he holds on to songs about God's mercy.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "David Jeremiah", say: "Everyone gets discouraged. Spend more time in God's Word and prayer than in the news, and count your blessings.", url: "https://www.davidjeremiah.org/magazine/article/looking-down-plagued-with-discouragement-373" }, { who: "Bob Utley", say: "All day long people mock the writer, and he holds on to songs about God's mercy.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   43: [

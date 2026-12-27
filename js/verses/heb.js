@@ -249,6 +249,7 @@ export default {
     { v: [17, 31], head: "Faith in hard places",
       text: "Abraham, Isaac, Jacob, Joseph, Moses and Rahab all did hard things because they believed God.",
       old: [],
+      today: [{ who: "Alistair Begg", say: "Joseph's coffin reminded Israel of what God had promised. The empty tomb of Jesus does that for us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/19/2026/" }],
     },
     { v: [32, 40], head: "Some won and some suffered",
       text: "Some people of faith had great victories. Others were hurt or killed, and God was just as pleased with them. Background tells about one family who may be in mind here.",
