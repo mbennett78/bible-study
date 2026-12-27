@@ -6,9 +6,6 @@ import { applyAppearance } from "./appearance.js";
 import { chatSheet } from "./buddy-chat.js";
 import { buddy, buddyName } from "./buddy-visits.js";
 import { setMargin } from "./drawers.js";
-import { quest } from "./games.js";
-import { showView } from "./navigation.js";
-import { goToPlace } from "./place.js";
 
 export const FEATURES = [
   { id: "listen", label: "Read-aloud bar", hint: "Play, speed and drive mode at the top of each chapter" },
@@ -157,18 +154,7 @@ export function initQuickMenu() {
     $("#quickMenu").showModal();
   });
   $("#menuClose").addEventListener("click", () => $("#quickMenu").close());
-  $("#qmGames").addEventListener("click", () => {
-    $("#quickMenu").close();
-    quest.open();
-  });
   $("#quickMenu").addEventListener("click", (e) => {
     if (e.target.id === "quickMenu") $("#quickMenu").close();
   });
-  document.querySelectorAll("[data-go-view]").forEach((b) =>
-    b.addEventListener("click", () => {
-      $("#quickMenu").close();
-      if (b.dataset.goView === "read") goToPlace();
-      else showView(b.dataset.goView);
-    }),
-  );
 }

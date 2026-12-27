@@ -214,15 +214,13 @@ html[data-contrast] .sc-group > summary .count {
   .study-btns button { justify-content: center; min-height: 64px; padding: 8px 4px; font-size: .88rem; }
   .study-btns button span { font-size: 1.35rem; }
   /* Small phones and larger text: words wrap or shrink a little instead of spilling out. */
-  .read-mode button, .np-kinds .np-kind, .qm-nav button, .q-chest > * { min-width: 0; white-space: normal; }
+  .read-mode button, .np-kinds .np-kind, .q-chest > * { min-width: 0; white-space: normal; }
   .ref-tile { padding-left: 4px; padding-right: 4px; }
   .rt-label { font-size: min(.95rem, 4.1vw); }
-  .qm-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ee-bar { top: var(--top-h, 108px); }
 }
 @media (max-width: 360px) {
   .read-mode button { padding: 4px 6px; font-size: .85rem; }
-  .qm-nav button { font-size: .8rem; }
 }
 
 /* ---------- Folding phones (iPhone Duo) and other short or in-between screens ---------- */

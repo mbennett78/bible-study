@@ -147,8 +147,8 @@ export function renderAccount() {
   if (!el || !authEnabled) return;
   el.innerHTML = signedInUser
     ? `<p class="account-line">Signed in as <strong>${esc(signedInUser.email || "")}</strong></p>
-       <p class="muted small-print">This device stays signed in until you tap Sign out. On a computer other people use, sign out when you finish.</p>
-       <p class="muted small-print">Your reading, notes and journal are saved on this device and backed up to your account, so an update or a new phone never loses your place. <span id="backupStatus"></span></p>
+       <p class="muted small-print">On a computer other people use, sign out when you finish.</p>
+       <p class="muted small-print">Your reading, notes and journal are backed up to your account. <span id="backupStatus"></span></p>
        <button class="small" id="mergeBackup">Bring in progress from my other devices</button><p class="small-print" id="mergeMsg"></p>
        <details class="share-key"><summary>Change my password</summary>
          <label class="field">Password you use now<span class="pw-wrap"><input id="oldPassword" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pw-show" data-show="oldPassword" aria-label="Show password" aria-pressed="false">Show</button></span></label>

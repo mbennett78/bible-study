@@ -107,6 +107,7 @@ const defaults = {
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
   graphics: "", // Pictures: "" (nobody chose: For kids, Crosses and Fish Basket move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
+  gentleStories: false, // kids' storybooks: show the gentler picture on pages with blood or death
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
   ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again

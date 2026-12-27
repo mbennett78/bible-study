@@ -18,7 +18,7 @@ export const refKeyName = (k) => {
 
 // The search box and its results. The last search is still there when they come back.
 export function wordSearchHtml() {
-  return `<div class="word-search"><p class="muted small-print">Remember what a verse is about, or a few of its words? Try <em>the lost sheep</em>, <em>baptism</em>, <em>worry</em> or <em>love is patient</em>.</p>
+  return `<div class="word-search"><p class="muted small-print">Try <em>the lost sheep</em>, <em>baptism</em>, <em>worry</em> or <em>love is patient</em>.</p>
     <form class="jump-row" id="wsForm"><input id="wsInput" type="search" placeholder="What is it about, or what does it say?" autocomplete="off" enterkeyhint="search" value="${esc(lastSearch?.q || "")}"><button class="small" type="submit">Find</button></form>
     <div id="wsOut">${lastSearch ? lastSearch.html : ""}</div></div>`;
 }
