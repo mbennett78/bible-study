@@ -280,6 +280,7 @@ test("fuller notes cover every verse in order, stay short, and name the books th
         assert.ok(
           n.sides.ask &&
             n.sides.share &&
+            n.sides.differ &&
             n.sides.views.length > 1 &&
             n.sides.views.every((w) => w.say && w.why),
           `${key}:${n.v[0]} sides`,
@@ -289,10 +290,10 @@ test("fuller notes cover every verse in order, stay short, and name the books th
       assert.ok(
         (n.old || []).length <= 3 &&
           (n.today || []).length <= 2 &&
-          (n.sides?.views || []).every((w) => w.old.length <= 2),
+          (n.sides?.views || []).every((w) => w.old.length <= 2 && (w.today || []).length <= 1),
         `${key}:${n.v[0]} has too many voices`,
       );
-      for (const x of n.today || [])
+      for (const x of [...(n.today || []), ...(n.sides?.views || []).flatMap((w) => w.today || [])])
         assert.ok(x.who && x.say && x.url.startsWith("https://"), `${key}:${n.v[0]} today`);
       next = n.v[1] + 1;
     }

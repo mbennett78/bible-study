@@ -66,9 +66,10 @@ export default {
       text: "Jesus is the foundation. We are all building something on Him, and one day it will show what we used.",
       sides: { ask: "What does \"saved, but only as if through the flames\" mean?",
         share: "Christians agree that Jesus is the only foundation, that our work for Him matters, and that this person is saved.",
+        differ: "One side sees a single day of testing. The other also sees God finishing the work of making a person pure.",
         views: [
-          { say: "The fire tests the work", why: "On the last day it will show whether what we built was any good. The person is safe, like someone who gets out of a burning house with nothing.", old: [["gill", "He loses \"all his labour and pains.\""]] },
-          { say: "God also makes us clean", why: "Many Catholics see a hint here that God lovingly finishes making His people pure after they die, before they see Him face to face.", old: [] },
+          { say: "On the last day, God tests our work, not whether we belong to Him", why: "Good work lasts and is rewarded. Poor work burns up. The person is still saved, like someone who gets out of a burning house with nothing.", old: [["gill", "He loses \"all his labour and pains.\""]] },
+          { say: "God also purifies the person before heaven", why: "Catholics find a hint here of purgatory. They believe God finishes making His people pure after they die, before they see Him face to face.", old: [] },
         ] },
       old: [
         ["johnson", "\"There is only one foundation for all builders to build upon.\""],

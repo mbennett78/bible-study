@@ -361,9 +361,10 @@ export default {
       text: "Just in time, an angel calls out, and Abraham sees a ram caught in a bush. God never wanted children to be sacrificed. Christians also think here of God, who gave His own Son.",
       sides: { ask: "What do Christians see in this story?",
         share: "Christians agree that Abraham trusted God with the one he loved most, that God stopped him in time, and that God gave the ram. Many see both of these things in it.",
+        differ: "Some look first at what the story shows about Jesus. Others look first at what it shows about Abraham.",
         views: [
-          { say: "A picture of Jesus", why: "A father, a beloved son and a ram that dies in his place make many readers think of the cross. God gave His own Son for us.", old: [["gill", "The ram \"was a type of our Lord Jesus\""]] },
-          { say: "A lesson about trust", why: "Hebrews 11 and James 2 both look back to this day to show what real faith does. Abraham believed that God would keep His promise, even when he couldn't see how.", old: [["gill", "God wanted \"to prove him, and to know his faith in him\""]] },
+          { say: "It is first a picture of Jesus", why: "A father gives his beloved son, the son carries the wood, and a ram dies in his place. They believe God planned it to show us the cross.", old: [["gill", "The ram \"was a type of our Lord Jesus\""]] },
+          { say: "It is first a lesson about trust", why: "Hebrews 11 and James 2 both look back to this day to show what real faith does. Abraham believed that God would keep His promise, even when he couldn't see how.", old: [["gill", "God wanted \"to prove him, and to know his faith in him\""]] },
         ] },
       old: [
         ["moody", "\"The lamb was there, although they did not see it.\""],

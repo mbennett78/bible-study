@@ -9,13 +9,16 @@
 //
 //   v:     [first verse, last verse]
 //   sides: where faithful writers differ. What they share comes first, then each side in its own
-//          words, with no winner named: { ask, share, views: [{ say, why, src, old }] }. These same
-//          entries make up the chapter's Scholars and views.
+//          words, with no winner named:
+//          { ask, share, differ, views: [{ say, why, src, today, old }] }.
+//          `differ` puts the difference in one sentence. `say` is the whole view in one plain
+//          sentence, clear enough to tell apart from the others without opening it, and `why` is
+//          its reason. These same entries make up the chapter's Scholars and views.
 //          src names today's scholars from the chapter's own source list in notes.js.
 //   old:   what an older commentator said, [source key, text]. The text is our summary, except
 //          for words inside quotation marks, which are the commentator's own.
 //          `replaces: true` where these views take the place of the chapter's shorter ones.
-//   today: free teaching on another website, { who, say, url }. Always our own short summary and
+//   today: free teaching on another website, { who, say, url }, for a note or for one view. Always our own short summary and
 //          a link, never their words: their sites say how their work may be used.
 //
 // OLD_BOOKS: the writers' books. `url` is a free copy to read; without one, the app offers a library search.

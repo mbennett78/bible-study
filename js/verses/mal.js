@@ -42,9 +42,10 @@ export default {
       text: "God says, \"Return to Me, and I will return to you.\" The people had stopped bringing a tenth of what they had, which fed the priests and people in need. God says to try Him and see if He won't open the windows of heaven.",
       sides: { ask: "Should Christians give a tenth today?",
         share: "Christians agree that everything we have comes from God, and that He loves it when people give gladly.",
+        differ: "Does God still ask for a tenth, or does He leave the amount to each person?",
         views: [
-          { say: "A tenth is a good rule to keep", why: "Many believe that giving a tenth is still a wise place to start. People did it before the law of Moses, and Jesus spoke of it.", old: [] },
-          { say: "Give freely, with no set amount", why: "Others believe that the tenth belonged to the law for Israel, and that each person now decides in their heart what to give.", old: [] },
+          { say: "Yes, a tenth is still what God asks, as a place to start", why: "Abraham gave a tenth long before the law of Moses, and Jesus spoke of it with approval (Matthew 23:23).", today: [{ who: "William Barcley", say: "The tenth is older than the law, and Jesus never set it aside.", url: "https://www.thegospelcoalition.org/article/bible-commands-christians-to-tithe/" }], old: [] },
+          { say: "No, Christians have no set amount", why: "The tenth was part of Israel's law and paid for its priests. The New Testament asks each person to decide and to give gladly (2 Corinthians 9:7). For some that will be more than a tenth.", today: [{ who: "Thomas Schreiner", say: "Tithing isn't commanded for Christians, but generous giving is. Many should give more than a tenth.", url: "https://www.thegospelcoalition.org/article/7-reasons-christians-not-required-to-tithe/" }], old: [] },
         ] },
       old: [],
       today: [{ who: "Mark Copeland", say: "God never changes, and He keeps asking them to come back.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_26.htm" }],
