@@ -35,7 +35,7 @@ const giveHop = (el) => {
 
 // Sad, frightening and prayerful pages stay calm: nobody hops there.
 const SOLEMN =
-  /_(sad|weeping|mourning|grieving|worried|troubled|afraid|frightened|kneeling|praying|carrying|fierce|angry)/;
+  /_(sad|weak|grief|sorrow|solemn|chained|imprisoned|cross|prayer|weeping|mourning|grieving|worried|troubled|afraid|frightened|kneeling|praying|carrying|fierce|angry)/;
 
 // In a picture book (js/art/picture-book.js), whoever is nearest the finger on the page that is
 // showing gives the hop.

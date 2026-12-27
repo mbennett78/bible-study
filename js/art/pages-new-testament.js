@@ -21,12 +21,12 @@ const turns = (before, after, x, start, options = {}) => [
 const annunciation = (chapter) =>
   storybook(chapter, "news", "An angel tells Zechariah that he will have a son, John. The angel comes to Mary too. She is troubled at first, and the angel tells her not to be afraid. She will have a son, Jesus. Then Mary visits Elizabeth, and they are full of joy.", [
     { from: 1, words: "An angel tells Zechariah that he and Elizabeth will have a son, and his name will be John.", seconds: 12, parts: [
-      paint(room(["#d8c3a0", "#b99a70"], "#8d6b47")), put("oil_lamp", 40, 150, 40, { ...air, loop: "twinkle" }), paint(beam(254, 170), { at: shows(8, 25) }), put("angel", 254, 168, 112, { ...air, loop: "float", at: { "0-8": [0, -30, 0], "30-100": [0, 0, 1] } }),
+      paint(room(["#d8c3a0", "#b99a70"], "#8d6b47")), put("oil_lamp", 40, 150, 40, { ...air, loop: "twinkle" }), paint(beam(254, 170), { at: shows(8, 25) }), put("angel_standing", 254, 168, 112, { ...air, loop: "float", at: { "0-8": [0, -30, 0], "30-100": [0, 0, 1] } }),
       someone("zechariah_priest_neutral", 116, { size: 114, at: leaves(24, 30) }), someone("zechariah_startled", 116, { size: 114, at: shows(22, 28) }),
     ] },
     { from: 26, words: "An angel comes to Mary and tells her not to be afraid. She will have a son, Jesus.", seconds: 14, parts: [
       paint(room(undefined, undefined, [180, 74])), paint(beam(262, 170), { at: shows(8, 25) }),
-      put("angel", 262, 168, 118, { ...air, loop: "float", at: { "0-8": [0, -30, 0], "30-100": [0, 0, 1] } }),
+      put("angel_standing", 262, 168, 118, { ...air, loop: "float", at: { "0-8": [0, -30, 0], "30-100": [0, 0, 1] } }),
       someone("mary_startled", 100, { size: 114, at: leaves(50, 58) }), someone("mary_attentive", 100, { size: 114, at: shows(48, 56) }),
     ] },
     { from: 39, words: "Mary visits Elizabeth, and Elizabeth is full of joy.", seconds: 11, parts: [paint(sky("day")), paint(hills(108)), put("olive_tree", 40, 160, 104, { loop: "sway" }), put("sun", 314, 60, 54, { ...air, loop: "twinkle" }), someone("mary", 128, { size: 112, at: from(-120, 45) }), someone("elizabeth_greeting_mary", 236, { flip: true, size: 114 })] },
@@ -38,7 +38,7 @@ const josephsDream = (chapter) =>
   storybook(chapter, "dream", "Joseph is worried. While he sleeps, an angel tells him not to be afraid to take Mary as his wife. Then baby Jesus is born, and Joseph gives Him His name.", [
     { from: 1, words: "In a dream, an angel tells Joseph not to be afraid to take Mary as his wife.", seconds: 11, parts: [
       paint(room(["#4b5478", "#3a4163"], "#5a4a48", [60, 76], true)), paint(beam(250, 160), { at: shows(15, 40) }),
-      someone("joseph_sad", 120, { asleep: true, size: 112 }), put("angel", 250, 160, 110, { ...air, loop: "float", at: { "0-15": [0, -24, 0], "45-100": [0, 0, 1] } }), put("oil_lamp", 330, 188, 38, { loop: "twinkle" }),
+      someone("joseph_sad", 120, { asleep: true, size: 112 }), put("angel_standing", 250, 160, 110, { ...air, loop: "float", at: { "0-15": [0, -24, 0], "45-100": [0, 0, 1] } }), put("oil_lamp", 330, 188, 38, { loop: "twinkle" }),
     ] },
     { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [paint(stable()), paint(beam(180, 170)), someone("joseph", 84, { size: 114 }), someone("mary", 276, { size: 108 }), put("baby_jesus", 180, 198, 88, { loop: "breathe" })] },
   ]);
@@ -58,7 +58,7 @@ const birth = (chapter) =>
     ] },
     { from: 8, words: "Shepherds in the fields are afraid when an angel comes, but the news is good!", seconds: 14, parts: [
       paint(sky("night")), put("stars", 50, 66, 54, { ...air, loop: "twinkle" }), put("stars", 318, 70, 50, { ...air, loop: "twinkle", wait: 1.5 }), paint(hills(124, EVENING)),
-      paint(beam(196, 190), { at: shows(12, 28) }), put("angel", 196, 116, 106, { ...air, loop: "float", at: { "0-12": [0, -40, 0], "32-100": [0, 0, 1] } }),
+      paint(beam(196, 190), { at: shows(12, 28) }), put("angel_flying", 196, 116, 106, { ...air, loop: "float", at: { "0-12": [0, -40, 0], "32-100": [0, 0, 1] } }),
       ...turns("man_green_sad", "man_green", 62, 62, { size: 100 }), ...turns("youth_rust_sad", "youth_rust", 310, 66, { size: 92, flip: true }),
       put("lamb", 124, 196, 50, { loop: "breathe" }), put("lamb", 244, 194, 46, { flip: true, loop: "breathe", wait: 3 }), put("campfire", 186, 197, 36, { ...air, loop: "flicker" }),
     ] },
@@ -186,7 +186,7 @@ const children = (chapter) =>
   storybook(chapter, "children", "Families bring their children to Jesus. The disciples try to send them away. Jesus welcomes the children, and He blesses them.", [
     { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [paint(sky("day")), paint(hills(110)), put("fig_tree", 316, 162, 116, { loop: "sway" }), someone("jesus", 256, { size: 110 }), someone("peter", 188, { flip: true, size: 104 }), someone("ruth_sad", 40, { size: 104 }), someone("samuel_boy_sad", 98, { size: 76 }), someone("isaac_sad", 136, { size: 74 })] },
     { from: { "MAT.19": 14, "MRK.10": 14, "LUK.18": 16 }, words: "Jesus says to let the children come to Him.", seconds: 14, parts: [
-      paint(sky("day")), paint(hills(110)), put("fig_tree", 316, 162, 116, { loop: "sway" }), put("wildflowers", 40, 178, 54, { loop: "sway" }), someone("jesus_welcome", 180, { size: 116 }),
+      paint(sky("day")), paint(hills(110)), put("fig_tree", 316, 162, 116, { loop: "sway" }), put("wildflowers", 40, 178, 54, { loop: "sway" }), someone("jesus_blessing_children", 180, { size: 116 }),
       someone("samuel_boy", 124, { size: 78, at: from(-110, 30) }), someone("isaac", 236, { size: 78, flip: true, at: from(130, 35) }), someone("youth_rust", 78, { size: 80, at: from(-110, 42) }), someone("ruth", 312, { size: 98, flip: true }), put("lamb", 280, 199, 38, { loop: "breathe", at: from(120, 45) }),
     ] },
   ]);
@@ -278,7 +278,7 @@ const cross = (chapter) =>
 const risen = (chapter) =>
   storybook(chapter, "risen", "Early in the morning, women come to the tomb, sad. The stone is rolled away, and an angel tells them Jesus has risen. Then they see Jesus, alive, and they are full of joy.", [
     { from: { "MAT.28": 1, "MRK.16": 1, "LUK.24": 1, "JHN.20": 1 }, words: "Early in the morning, the stone is rolled away from the tomb.", seconds: 13, parts: [
-      paint(sky("dawn")), paint(hills(114)), paint(tomb(206, 178, 1.2)), paint(beam(206, 120), { at: shows(20, 40) }), put("angel", 206, 168, 100, { ...air, loop: "float", at: { "0-20": [0, -20, 0], "42-100": [0, 0, 1] } }),
+      paint(sky("dawn")), paint(hills(114)), paint(tomb(206, 178, 1.2)), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, loop: "float", at: { "0-20": [0, -20, 0], "42-100": [0, 0, 1] } }),
       someone("mary_magdalene_awe", 48, { size: 108, at: from(-90, 25) }), someone("ruth_sad", 330, { flip: true, size: 104, at: from(90, 25) }),
     ] },
     { from: { "MAT.28": 9, "MRK.16": 9, "LUK.24": 13, "JHN.20": 14 }, words: "Jesus is alive!", seconds: 14, parts: [
@@ -324,7 +324,7 @@ const bars = `<path d="${[70, 100, 130, 160, 190, 220, 250, 280].map((x) => `M${
 const freed = (chapter) =>
   storybook(chapter, "freed", "Peter sleeps in a dark prison. An angel comes in a bright light and wakes him, and he walks out free. His friends, who were praying for him, are amazed to see him.", [
     { from: 1, words: "Peter is chained in prison. An angel comes in a bright light, the chains fall off, and he walks out.", seconds: 14, parts: [
-      paint(cave("#33477a")), paint(bars), paint(shadow(0.35), { at: leaves(18, 40) }), paint(beam(238, 180), { at: shows(18, 40) }), put("angel", 246, 168, 112, { ...air, loop: "float", at: { "0-18": [0, -24, 0], "42-100": [0, 0, 1] } }),
+      paint(cave("#33477a")), paint(bars), paint(shadow(0.35), { at: leaves(18, 40) }), paint(beam(238, 180), { at: shows(18, 40) }), put("angel_standing", 246, 168, 112, { ...air, loop: "float", at: { "0-18": [0, -24, 0], "42-100": [0, 0, 1] } }),
       someone("peter_imprisoned", 134, { at: leaves(45, 52) }), someone("peter_chains_released", 134, { at: shows(43, 50) }),
     ] },
     { from: 12, words: "His friends have been praying for him, and they are amazed to see him.", seconds: 11, parts: [paint(room(["#c9a57c", "#a37e58"], "#7d5a40", [46, 70], true)), put("oil_lamp", 200, 78, 34, { ...air, loop: "twinkle" }), someone("mary", 120, { size: 104 }), someone("rebekah", 60, { size: 108 }), someone("man_green", 190, { size: 102 }), someone("peter", 288, { flip: true, at: from(110, 40) })] },
@@ -365,7 +365,7 @@ const prison = (chapter) =>
 const ship = (chapter) =>
   storybook(chapter, "shipwreck", "Paul sails through a terrible storm, and the people on the ship are afraid. At night an angel tells Paul that everyone will live. The ship breaks apart on the sand, and every person gets safely to shore.", [
     { from: 1, words: "Paul’s ship sails into a terrible storm.", seconds: 9, parts: [paint(sky("storm")), put("thunderstorm", 60, 84, 92, { ...air, loop: "drift" }), put("rain_cloud", 304, 80, 90, { ...air, loop: "drift", wait: 6 }), paint(water(124, ...STORMY), { loop: "drift" }), paint(sail(180, 140, 0.95), { loop: "sway" }), put("paul_sad", 144, 164, 84, { ...air, loop: "sway" }), put("joshua_sad", 218, 164, 82, { ...air, flip: true, loop: "sway" }), put("youth_rust_sad", 98, 160, 66, { ...air, loop: "sway" }), paint(boat(180, 136, 1.1), { loop: "sway" }), paint(water(172, ...STORMY), { loop: "drift", wait: 8 }), put("ocean_wave", 334, 200, 84, { ...air, flip: true, loop: "float" })] },
-    { from: 21, words: "An angel has told Paul that everyone will live.", seconds: 10, parts: [paint(sky("night")), paint(water(124, "#2f4a78", "#6d8bb8"), { loop: "drift" }), paint(beam(236, 130), { at: shows(10, 30) }), put("angel", 236, 142, 90, { ...air, loop: "float", at: { "0-10": [0, -20, 0], "34-100": [0, 0, 1] } }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(water(174, "#2f4a78", "#6d8bb8"), { loop: "drift", wait: 8 })] },
+    { from: 21, words: "An angel has told Paul that everyone will live.", seconds: 10, parts: [paint(sky("night")), paint(water(124, "#2f4a78", "#6d8bb8"), { loop: "drift" }), paint(beam(236, 130), { at: shows(10, 30) }), put("angel_standing", 236, 142, 90, { ...air, loop: "float", at: { "0-10": [0, -20, 0], "34-100": [0, 0, 1] } }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(water(174, "#2f4a78", "#6d8bb8"), { loop: "drift", wait: 8 })] },
     { from: 39, words: "The ship breaks apart on the sand, and every person gets safely to shore.", seconds: 11, parts: [paint(sky("dawn")), put("sun", 54, 72, 56, { ...air, loop: "twinkle" }), paint(water(106), { loop: "drift" }), paint(`<g transform="rotate(-14 282 116)">${boat(282, 112, 0.6)}</g>`, { loop: "sway" }), paint(hills(134, ["#d9bd85", "#c9b27c", "#ecd3a0"])), someone("paul", 176, { size: 110 }), someone("joshua", 246, { flip: true, size: 102, at: from(90, 35) }), someone("youth_rust", 108, { size: 92, at: from(-90, 40) }), someone("man_blue", 312, { flip: true, size: 98, at: from(110, 50) }), put("campfire", 50, 196, 42, { ...air, loop: "flicker", at: shows(55, 70) })] },
   ]);
 
@@ -416,7 +416,7 @@ const ascension = (chapter) =>
       paint(sky("day")), paint(hills(114)), put("olive_tree", 30, 156, 100, { loop: "sway" }), paint(beam(180, 130), { at: shows(20, 40) }), someone("peter", 78, { size: 98 }), someone("james_son_of_zebedee", 122, { size: 92, y: 180 }), someone("john_apostle", 250, { size: 94, y: 182, flip: true }), someone("philip_apostle", 306, { size: 98, flip: true }),
       someone("jesus", 180, { ...air, size: 108, at: { "0-30": [0, 0, 1], "80": [0, -122, 1, 0.7], "90-100": [0, -132, 0, 0.6] } }), put("white_cloud", 180, 66, 96, { ...air, at: { "0-45": [60, 0, 0], "72-100": [0, 0, 1] } }),
     ] },
-    { from: 10, words: "Two men dressed in white tell them that Jesus will come back.", seconds: 11, parts: [paint(sky("day")), paint(hills(114)), put("white_cloud", 180, 62, 88, { ...air, loop: "float" }), someone("peter", 46, { size: 98 }), someone("james_son_of_zebedee", 98, { size: 92, y: 180 }), someone("john_apostle", 270, { size: 94, y: 182, flip: true }), someone("philip_apostle", 322, { size: 98, flip: true }), ...[148, 218].map((x) => put("angel", x, 180, 90, { flip: x > 180, loop: "breathe", at: shows(8, 25) }))] },
+    { from: 10, words: "Two men dressed in white tell them that Jesus will come back.", seconds: 11, parts: [paint(sky("day")), paint(hills(114)), put("white_cloud", 180, 62, 88, { ...air, loop: "float" }), someone("peter", 46, { size: 98 }), someone("james_son_of_zebedee", 98, { size: 92, y: 180 }), someone("john_apostle", 270, { size: 94, y: 182, flip: true }), someone("philip_apostle", 322, { size: 98, flip: true }), ...[148, 218].map((x) => put("angel_standing", x, 180, 90, { flip: x > 180, loop: "breathe", at: shows(8, 25) }))] },
   ]);
 
 // At the gate called Beautiful, Peter heals a man in the name of Jesus, and he goes in walking and
