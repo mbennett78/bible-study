@@ -1385,3 +1385,18 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .note-card { position: relative; }
 .np-bin { position: absolute; z-index: 1; top: 2px; right: 0; min-height: 44px; }
 .note-card .nc-open { padding-right: 44px; }
+
+/* A New Year's resolution: one quiet line, or one folded row (see resolution.js) */
+.rs-offer { display: block; min-height: 44px; margin: 0 auto; font-weight: 400; }
+.resolution { margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 14px; }
+.resolution summary { display: grid; gap: 2px; min-height: 48px; padding: 8px 14px; cursor: pointer; }
+.rs-name { font-weight: 600; }
+.rs-words { min-width: 0; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.resolution[open] .rs-words { overflow: visible; color: var(--text); font-family: var(--serif); white-space: normal; }
+.resolution > div { padding: 0 14px 12px; }
+.rs-going, .rs-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rs-acts .small { margin: 0; }
+.rs-going button { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; }
+.rs-going button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.rs-about button { display: block; width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.rs-about small { display: block; color: var(--muted); }
