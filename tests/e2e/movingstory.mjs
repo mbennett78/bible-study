@@ -102,12 +102,13 @@ try {
     ["JOS", 3, "Priests"],
     ["LUK", 2, "Bethlehem"],
     ["MAT", 1, "Bethlehem"],
+    ["DAN", 6, "Daniel"],
   ]) {
     for (const motion of ["no-preference", "reduce"]) {
       const { ctx, page, errors } = await open("full", motion, 320, book, chapter);
       const name = `${book} ${chapter}${motion === "reduce" ? " with reduced motion" : ""}`;
       const got = await page.evaluate(() => {
-        const el = document.querySelector(".moving-story");
+        const el = document.querySelector(".moving-story, .picture-book");
         const box = el?.getBoundingClientRect();
         return {
           label: el?.getAttribute("aria-label"),

@@ -404,7 +404,8 @@ export function notesFor(book, chapter) {
 export function renderPassageArt(book, chapter) {
   const el = $("#passageArt");
   if (!el) return;
-  // Only the kids' look keeps a story picture above the passage; the others use the four buttons.
+  // Only the kids' look has a story picture above the passage. A single big one stays in view, so
+  // a child can watch it while someone reads.
   el.hidden = store.get("style") !== "animated";
   if (el.hidden) {
     el.innerHTML = "";
@@ -416,6 +417,10 @@ export function renderPassageArt(book, chapter) {
     ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
     : "";
   el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>${quoted}`;
+  el.classList.toggle(
+    "pinned",
+    el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,
+  );
 }
 
 // Other screens can't change this file's own values, so they use these.

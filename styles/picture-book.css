@@ -67,3 +67,45 @@
 @keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
 @keyframes pbTwinkle { 50% { opacity: .55; transform: scale(.97); } }
 @keyframes pbDrift { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
+
+/* The kids' story stays at the top of the page while the Bible text scrolls under it */
+#passageArt.pinned {
+  --art-top: var(--top-h, 60px);
+  position: sticky;
+  top: var(--art-top);
+  z-index: 3;
+  margin: 0 0 8px;
+  padding-top: 6px;
+  background: inherit; /* the page behind it, in any look */
+  transition: top .28s ease; /* along with the header */
+}
+body.bars-away #passageArt.pinned {
+  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + env(safe-area-inset-top));
+}
+/* Never more than about a third of the screen, however wide it is */
+#passageArt.pinned > :is(.picture-book, .moving-story, svg.storybook) {
+  width: min(100%, 64vh);
+  margin: 0 auto 4px;
+}
+#passageArt.pinned > .passage-caption { margin: 0; padding-bottom: 6px; }
+#passageArt.pinned > .story-bible { margin: 0; padding-bottom: 6px; }
+html:has(#view-read:not([hidden]) > #passageArt.pinned:not([hidden])) {
+  scroll-padding-top: calc(var(--top-h, 60px) + min(56vw, 36vh) + 30px);
+}
+/* No room to spare: it scrolls away with the page */
+@media (max-height: 560px) { #passageArt.pinned { position: static; } }
+body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned { position: static; }
+@media (prefers-reduced-motion: reduce) { #passageArt.pinned { transition: none; } }
+
+/* Tapping someone (js/screens/lively.js): a hop, and a twinkle under the finger */
+.pb-look.sb-hop { animation: sbHop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.pb-tapstar {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  background: #ffe680;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  animation: sbTapStar .9s ease-out forwards;
+  pointer-events: none;
+}
