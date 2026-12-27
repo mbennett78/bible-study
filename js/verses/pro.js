@@ -407,9 +407,10 @@ export default {
       text: "Drinking too much wine makes people do silly and mean things. Staying out of a fight is a good thing to do. When parents are honest, it's a blessing to their children.",
       sides: { ask: "Is it all right for a Christian to drink alcohol?",
         share: "Christians agree that getting drunk is wrong and that alcohol has hurt many families. Nobody should be pushed to drink.",
+        differ: "Should Christians never drink, or may they drink a little?",
         views: [
-          { say: "It's best not to drink at all", why: "Many believers choose not to drink. They point to the warnings here and in chapter 23, and they don't want to cause anyone else to stumble (Romans 14:21).", old: [] },
-          { say: "A little is allowed", why: "Others say that the Bible warns against too much, and that it also speaks of wine as a gift (Psalm 104:15) and tells of Jesus making it at a wedding (John 2).", old: [] },
+          { say: "No, Christians should not drink at all", why: "The Bible warns strongly here and in chapter 23. Alcohol harms many people, and our choice could cause someone else to stumble (Romans 14:21).", today: [{ who: "Mark Creech", say: "Alcohol itself is the problem, not only drinking too much, so the wise choice is none at all.", url: "https://www.christianpost.com/news/christians-and-alcohol-an-abstinent-view-113253/" }], old: [] },
+          { say: "Yes, a little is allowed, but never getting drunk", why: "The Bible also speaks of wine as a gift (Psalm 104:15), and Jesus made it at a wedding (John 2). Not drinking is a good choice, but it isn't a rule for everyone.", today: [{ who: "Wayne Grudem", say: "The Bible forbids getting drunk, not every drink. No one should be pushed either way.", url: "https://www.crossway.org/articles/should-christians-practice-total-abstinence-from-alcoholic-beverages/" }], old: [] },
         ] },
       old: [
         ["gill", "The honest person \"is made righteous by the obedience of Christ\""],
