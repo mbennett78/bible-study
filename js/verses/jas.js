@@ -38,7 +38,7 @@ export default {
         ["moody", "\"Faith without works is like a man putting all his money into the foundation of his house.\""],
         ["gill", "Abraham's works were \"Not as causes procuring his justification, but as effects declaring it\""],
       ],
-      today: [{ who: "Mark Copeland", say: "James looks at more than one kind of faith. The kind that saves is alive, and it shows itself in what a person does.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_10.htm" }],
+      today: [{ who: "Wes McAdams", say: "Paul and James agree. Real faith is loyal trust in Jesus, and it moves us to act, like caring for people in need.", url: "https://www.radicallychristian.com/p/are-we-saved-by-faith-alone" }, { who: "Mark Copeland", say: "James looks at more than one kind of faith. The kind that saves is alive, and it shows itself in what a person does.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_10.htm" }],
     },
   ],
   3: [

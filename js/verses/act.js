@@ -486,7 +486,7 @@ export default {
         ["gill", "God is the \"Creator, and kind Benefactor.\""],
         ["moody", "\"Some mocked,\" \"some procrastinated,\" but \"some believed.\""],
       ],
-      today: [{ who: "Don DeWelt", say: "Some people say that Paul failed in Athens. He disagrees, and points out that the church there later became a strong one.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
+      today: [{ who: "Mark Scott", say: "Paul told Athens about the God who made everything and raised Jesus. It's a good time to ask what we treat as an idol.", url: "https://christianstandard.com/2018/11/lesson-for-november-25-2018-the-church-grows-in-greece-acts-1716-34/" }, { who: "Don DeWelt", say: "Some people say that Paul failed in Athens. He disagrees, and points out that the church there later became a strong one.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   18: [

@@ -354,7 +354,7 @@ export default {
         ["johnson", "It is \"the shortest verse in the Bible and one of the most touching.\""],
         ["fourfold", "He was there \"as a friend.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Jesus was not pretending to be sad. When He wept with Mary and Martha, He was sharing in the sorrow that every family knows.", url: "https://archive.org/details/TheGospelOfJohnVol2" }],
+      today: [{ who: "Alistair Begg", say: "Jesus cried at His friend's grave. Believers grieve too, and grief and hope can live side by side.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/14/2026/" }, { who: "Paul T. Butler", say: "Jesus was not pretending to be sad. When He wept with Mary and Martha, He was sharing in the sorrow that every family knows.", url: "https://archive.org/details/TheGospelOfJohnVol2" }],
     },
     { v: [38, 44], head: "Lazarus, come forth",
       text: "Lazarus has been dead for four days. Jesus prays out loud so that the people will believe, and then He calls him by name. Lazarus walks out, still wrapped up.",
@@ -455,6 +455,7 @@ export default {
     { v: [8, 14], head: "Show us the Father",
       text: "Philip wants to see God. Jesus tells him that he has been looking at Him all along. If you want to know what God is like, watch Jesus.",
       old: [],
+      today: [{ who: "Alistair Begg", say: "The greater work is people being brought to new life as the good news goes around the world.", url: "https://www.truthforlife.org/resources/sermon/greater-works-part-one/" }],
     },
     { v: [15, 24], head: "Another Advocate",
       text: "Jesus is not leaving them like orphans. The Father will send the Holy Spirit to be with them and in them, always.",
@@ -469,6 +470,7 @@ export default {
         ["gill", "It was \"the best legacy he could leave them.\""],
         ["johnson", "It was \"a parting benediction.\""],
       ],
+      today: [{ who: "Tim Barnett", say: "Jesus says that the Father is greater, and He is still truly God. The New Testament shows people worshiping Him.", url: "https://www.str.org/w/six-reasons-to-believe-jesus-is-god" }],
     },
   ],
   15: [
@@ -491,6 +493,7 @@ export default {
     { v: [18, 27], head: "If they don't like you",
       text: "Some people didn't like Jesus, so we shouldn't be surprised if they don't always like us. We won't be alone in it, because the Helper is coming.",
       old: [],
+      today: [{ who: "Voddie Baucham", say: "Don't be surprised when following Jesus is unpopular. He was hated first, and He went through it out of love for us.", url: "https://learn.ligonier.org/podcasts/ask-ligonier/how-can-christians-patiently-endure-the-hatred-of-the-world" }],
     },
   ],
   16: [
@@ -512,6 +515,7 @@ export default {
       old: [
         ["johnson", "\"The world can only afflict for a season; it is a conquered world.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "When we are worried, we can pray, hold on to promises like this one, and keep going with our eyes on Jesus.", url: "https://www.davidjeremiah.org/magazine/article/overcoming-fear-and-worry-264" }],
     },
   ],
   17: [
@@ -527,6 +531,7 @@ export default {
         ["gill", "\"He had much work for them to do, by preaching the Gospel.\""],
         ["moody", "He calls this the \"true conception\" of being separate, to be kept from evil and not taken from the world."],
       ],
+      today: [{ who: "Alistair Begg", say: "Jesus prays for His disciples and asks the Father to keep them safe. That prayer still covers His people today.", url: "https://www.truthforlife.org/resources/sermon/i-am-praying-them/" }],
     },
     { v: [20, 26], head: "Jesus prays for us",
       text: "This is the part about you. Jesus prays for everyone who will ever believe, and what He asks is that we will be one. When Christians love each other across their differences, His prayer is being answered.",

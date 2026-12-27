@@ -373,6 +373,7 @@ export default {
         ["johnson", "\"He could never forget that he had been a persecutor.\""],
         ["mcgarvey", "There was no higher honor than \"to be chosen as a witness of the resurrection of Christ.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Christians need to hear the good news again and again. It keeps us close to Jesus every day.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/8/2025/" }],
     },
     { v: [12, 19], head: "What if He hadn't risen?",
       text: "Paul follows the thought all the way to the end. If Jesus is still dead, our faith is no use and we have no hope. A lot depends on this.",

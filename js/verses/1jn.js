@@ -77,6 +77,7 @@ export default {
         ["gill", "\"God's love to us is prior to our love to him\""],
         ["spurgeon", "\"There is no light in the planet but that which proceedeth from the sun\""],
       ],
+      today: [{ who: "Max Lucado", say: "The fear of being alone can make us chase love in the wrong places. God's love tells us we are not alone.", url: "https://maxlucado.com/listen/love-that-casts-out-fear/" }],
     },
   ],
   5: [

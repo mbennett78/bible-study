@@ -49,6 +49,7 @@ export default {
     { v: [1, 6], head: "The bush that didn't burn up",
       text: "Moses sees a bush on fire, but it isn't burning up. God calls him by name. The ground is holy because God is there.",
       old: [],
+      today: [{ who: "Chuck Swindoll", say: "Moses stopped and turned aside to look. We can get stuck in our routines and miss what God is trying to say.", url: "https://insight.org/resources/daily-devotional/individual/turn-aside-to-see" }],
     },
     { v: [7, 12], head: "God sends Moses",
       text: "God has seen His people's pain, and He is sending Moses to help. Moses asks, \"Who am I?\" God answers, \"I will be with you.\"",
@@ -228,7 +229,7 @@ export default {
       old: [
         ["moody", "\"The blood of the lamb was safety.\""],
       ],
-      today: [{ who: "Wilbur Fields", say: "Just as Passover began a new year for Israel, trusting Jesus is the start of a new life for us.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwelve.pdf" }],
+      today: [{ who: "Greg Koukl", say: "The Passover blood points to Jesus, who took the punishment for our sin. The Father and the Son planned that rescue together.", url: "https://www.str.org/w/why-the-blood" }, { who: "Wilbur Fields", say: "Just as Passover began a new year for Israel, trusting Jesus is the start of a new life for us.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwelve.pdf" }],
     },
     { v: [14, 28], head: "A meal to remember",
       text: "God wants them to eat this meal every year. When the children ask what it means, their parents can tell them the story.",
