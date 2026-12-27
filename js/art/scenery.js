@@ -91,7 +91,7 @@ export const cityWall = (x, y, w = 200, h = 84, gate = true) => {
 
 // An altar of rough stones.
 export const altar = (x, y, s = 1) => place(x, y, s, shaded(["#c2b5a2", "#a89a88", "#7d7062"], (stone) => `<path d="M-40 0 L -36 -40 L 36 -40 L 40 0 Z" fill="${stone}" ${line}/><path d="M-38 -20 h76 M-14 -40 v20 M14 -40 v20 M-24 -20 v20 M2 -20 v20 M24 -20 v20" stroke="${INK}" stroke-width="1.6" opacity=".7"/><path d="M-32 -44 h64 M-26 -50 h52" stroke="#7a4c28" stroke-width="7" stroke-linecap="round"/>`));
-export const flames = (x, y, s = 1) => place(x, y, s, `<path d="M0 0 C -34 -4, -30 -34, -16 -48 C -16 -34, -8 -34, -6 -44 C -8 -62, 0 -76, 8 -86 C 8 -66, 22 -58, 20 -40 C 26 -44, 26 -50, 26 -54 C 40 -30, 34 -2, 0 0 Z" fill="#f08a24"/><path d="M0 -2 C -20 -6, -16 -26, -6 -36 C -2 -28, 4 -36, 6 -50 C 16 -36, 24 -8, 0 -2 Z" fill="#ffd55a"/>`);
+export const flames = (x, y, s = 1) => place(x, y, s, shaded(["#ffb03a", "#f28a22", "#d9531c"], (outer) => shaded(["#ffd45a", "#ffe58a", "#fff6cf"], (inner) => `<path d="M0 0 C -34 -4, -30 -34, -16 -48 C -16 -34, -8 -34, -6 -44 C -8 -62, 0 -76, 8 -86 C 8 -66, 22 -58, 20 -40 C 26 -44, 26 -50, 26 -54 C 40 -30, 34 -2, 0 0 Z" fill="${outer}"/><path d="M0 -2 C -20 -6, -16 -26, -6 -36 C -2 -28, 4 -36, 6 -50 C 16 -36, 24 -8, 0 -2 Z" fill="${inner}"/>`)));
 
 // A low table with bread and a cup.
 export const table = (x, y, w = 200) => `<path d="M${x - w / 2} ${y - 26} h${w} v9 h-${w} Z" fill="#a86d3c" ${line}/><path d="M${x - w / 2 + 16} ${y - 17} v17 M${x + w / 2 - 16} ${y - 17} v17" stroke="#7a4c28" stroke-width="7"/>

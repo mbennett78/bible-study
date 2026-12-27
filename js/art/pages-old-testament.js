@@ -108,7 +108,7 @@ const ladder = (chapter) =>
       paint(beam(206, 150), { at: shows(10, 35) }),
       paint(`<path d="M150 176 L 196 0 M262 176 L 216 0 ${Array.from({ length: 9 }, (_, i) => `M${153 + i * 4.8} ${166 - i * 18} H ${259 - i * 4.8}`).join(" ")}" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round" fill="none"/>`, { at: shows(12, 38) }),
       put("angel_flying", 194, 104, 58, { ...air, loop: "float", at: { "0-20": [6, 60, 0], "40": [0, 40, 1], "100": [4, -20, 1] } }), put("angel_flying", 222, 88, 48, { ...air, flip: true, loop: "float", wait: 2, at: { "0-25": [-4, -40, 0], "45": [0, -20, 1], "100": [0, 50, 1] } }),
-      put("stones", 34, 190, 46), put("jacob_asleep", 88, 199, 108),
+      put("stones", 34, 190, 46), put("jacob_asleep", 88, 199, 108, { loop: "breathe" }),
     ] },
   ]);
 
@@ -244,7 +244,7 @@ const hannah = (chapter) =>
 // ready to listen (3:10).
 const samuel = (chapter) =>
   storybook(chapter, "samuel", "In the night, young Samuel hears someone call his name. He runs to Eli, but Eli did not call. It is God who calls, and Samuel listens.", [
-    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("oil_lamp", 306, 192, 38), put("samuel_boy_asleep", 170, 200, 128)] },
+    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("oil_lamp", 306, 192, 38), put("samuel_boy_asleep", 170, 200, 128, { loop: "breathe" })] },
     { from: 4, words: "Someone calls his name! He runs to Eli, but Eli did not call.", seconds: 8, parts: [backdrop("home_night"), put("oil_lamp", 48, 192, 38), someone("elder_red", 266, { flip: true }), someone("samuel_boy", 150, { size: 92 })] },
     { from: 10, words: "It is God who calls, and Samuel listens.", seconds: 11, parts: [backdrop("home_night"), paint(beam(180, 190), { at: shows(10, 45) }), put("oil_lamp", 306, 192, 38), someone("samuel_boy", 180, { size: 114 })] },
   ]);
@@ -261,7 +261,7 @@ const anointing = (chapter) =>
 // Solomon asks God, in a dream, for a heart that knows right from wrong (3:5-9), and wakes (3:15).
 const solomon = (chapter) =>
   storybook(chapter, "solomon", "Young King Solomon dreams at night. He asks God for wisdom to care for the people well. God is pleased.", [
-    { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 136), put("oil_lamp", 318, 176, 44)] },
+    { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 136, { loop: "breathe" }), put("oil_lamp", 318, 176, 44)] },
     { from: 15, words: "Solomon wakes up. God has made him very wise.", seconds: 10, parts: [backdrop("stone_hall"), someone("solomon", 190, { size: 122 }), someone("man_green", 296, { flip: true, size: 98 }), put("scroll_open", 118, 196, 44)] },
   ]);
 
@@ -441,7 +441,7 @@ const pharaoh = (chapter) =>
     { from: { "EXO.10": 1 }, words: "Locusts cover the land and eat every green plant the hail left.", seconds: 11, parts: [backdrop("locusts")] },
     { from: { "EXO.10": 21 }, words: "It is dark in Egypt for three days. But there is light where God’s people live.", seconds: 11, parts: [backdrop("darkness")] },
     { from: { "EXO.11": 1 }, words: "God tells Moses there will be one more trouble, the saddest of all. Then Pharaoh will let the people go.", seconds: 10, parts: [backdrop("desert_dusk"), someone("moses_kneeling_prayer", 180, { size: 114 })] },
-    { from: { "EXO.11": 4 }, words: "Moses warns Pharaoh, but Pharaoh will not listen.", seconds: 9, parts: [backdrop("egypt_hall"), someone("moses_alarmed", 104, { size: 114 }), someone("pharaoh_angry", 266, { size: 120 })] },
+    { from: { "EXO.11": 4 }, words: "Moses warns Pharaoh, but Pharaoh will not listen.", seconds: 9, parts: [backdrop("egypt_hall"), someone("moses_staff_raised", 104, { size: 114 }), someone("pharaoh_angry", 266, { size: 120 })] },
   ]);
 
 // The doorframes are marked (12:22-23), and families eat the first Passover, ready to leave (12:8-11).
