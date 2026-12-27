@@ -142,26 +142,6 @@
 }
 .invite-toast p { margin: 0 0 8px; }
 
-.photo-scene {
-  position: relative;
-  display: block;
-  width: calc(100% + 36px);
-  margin: -22px -18px 16px;
-  border-radius: 24px 24px 0 0;
-  overflow: hidden;
-  aspect-ratio: 360 / 170;
-  background: #e9e4de;
-}
-.photo-scene > svg, .photo-scene > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  margin: 0;
-  border-radius: 0;
-}
-
 /* ---------- Still and seasonal looks: Nativity, Easter, Thanksgiving, Christmas ---------- */
 :root[data-style="nativity"] {
   /* navy night, desert beige, stable brown, palm green, star gold */
@@ -490,7 +470,7 @@ div.season-scene .season-fill {
   --gold: #c9b06c;
   --verse: #7f6a78;
   --velvet: linear-gradient(120deg, #2b1230 0%, #35152e 30%, #4a2341 46%, #35152e 62%, #24101f 100%);
-  --meadow: url(../img/look-purple-flowers.webp);
+  --meadow: url(../img/looks/purple-flowers.webp);
   color-scheme: light;
 }
 
@@ -883,7 +863,7 @@ div.season-scene .season-fill {
   bottom: 0;
   width: 100%;
   aspect-ratio: 953 / 376;
-  background: url(../img/nativity-land-home.webp) center bottom / 100% 100% no-repeat;
+  background: url(../img/nativity/land-home.webp) center bottom / 100% 100% no-repeat;
 }
 .nat-land .stable { left: 68%; top: 62%; width: 34%; height: 62%; }
 .nat-land .inn { left: 46.8%; top: 61%; width: 16%; height: 26%; }
@@ -893,13 +873,13 @@ div.season-scene .season-fill {
   position: absolute;
   inset: 0;
   border: 24px solid transparent;
-  border-image: url(../img/nativity-border.svg) 27 round;
+  border-image: url(../img/nativity/border.svg) 27 round;
   background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01));
   /* Safari skips a border image over moving pictures unless the box paints something */
   pointer-events: none;
 }
 @container (min-width: 600px) {
-  .nat-land { aspect-ratio: 1859 / 376; background-image: url(../img/nativity-land.webp); }
+  .nat-land { aspect-ratio: 1859 / 376; background-image: url(../img/nativity/land.webp); }
   .nat-land .stable { left: 83.6%; width: 17%; }
   .nat-land .inn { left: 72.7%; width: 8%; }
   .nat-scene .nat-bigstar { left: 79.4%; top: 5%; width: 14%; margin-left: -7%; }
@@ -917,7 +897,7 @@ div.season-scene .season-fill {
 /* The thin border down both sides of the app, in place of the olive branches. */
 :root[data-style="nativity"] .vine {
   opacity: 1;
-  background: url(../img/nativity-edge.svg) 6px 0 / 14px 72px repeat-y;
+  background: url(../img/nativity/edge.svg) 6px 0 / 14px 72px repeat-y;
 }
 :root[data-style="nativity"] .vine > * { display: none; }
 

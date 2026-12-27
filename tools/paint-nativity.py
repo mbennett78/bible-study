@@ -6,10 +6,10 @@ and the big star is lifted off the sky so it can sparkle.
 
   python3 tools/paint-nativity.py path/to/artwork.png
 
-  img/nativity-land.webp       the land, its sky faded out (wide screens)
-  img/nativity-land-near.webp  the same, with the caravan, inn and stable close together (the card on phones, iPad)
-  img/nativity-land-home.webp  that one with a little more room behind the caravan (header on phones)
-  img/nativity-star.webp       the star alone, see-through around it
+  img/nativity/land.webp       the land, its sky faded out (wide screens)
+  img/nativity/land-near.webp  the same, with the caravan, inn and stable close together (the card on phones, iPad)
+  img/nativity/land-home.webp  that one with a little more room behind the caravan (header on phones)
+  img/nativity/star.webp       the star alone, see-through around it
 """
 
 import sys
@@ -40,7 +40,7 @@ edge = np.clip((1 - np.hypot((xx - 170) / 165, (yy - 190) / 188)) * 9, 0, 1)[
     ..., None
 ]  # round, so no neighbor stars come along
 c = np.clip((s - sky * (1 - a)) / np.maximum(a, 1e-3), 0, 255)
-save(np.dstack([c, a * edge * 255]).astype(np.uint8), "nativity-star", 90)
+save(np.dstack([c, a * edge * 255]).astype(np.uint8), "nativity/star", 90)
 
 
 # The two halves, brought together. Both sand hills meet at the same height, blended over a stretch
@@ -63,6 +63,6 @@ def land(px, name):
     save(np.dstack([p, al.astype(np.uint8)]), name)
 
 
-land(closer(236), "nativity-land-near")
-land(closer(186), "nativity-land-home")
-land(A, "nativity-land")
+land(closer(236), "nativity/land-near")
+land(closer(186), "nativity/land-home")
+land(A, "nativity/land")

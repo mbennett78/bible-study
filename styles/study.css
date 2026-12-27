@@ -868,17 +868,6 @@ html { background: var(--page); }
 .where-era h3, #wherePlaces h3 { margin: 0 0 6px; }
 .where-era p, #wherePlaces p { margin: 4px 0; }
 .where-title { font-size: 1.05rem; }
-.where-regions { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
-.where-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.where-chip {
-  font-size: .85rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line, #ddd);
-  text-decoration: none;
-  color: inherit;
-}
 .where-tribes summary { cursor: pointer; font-weight: 600; }
 .tribes-list {
   list-style: none;

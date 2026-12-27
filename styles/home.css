@@ -320,7 +320,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--st) 35%, transparent);
 }
 .setup-path[data-study][aria-pressed="true"] small { color: #fff; }
-:is(.path-card, .path-head)[data-study] .bar span { background: var(--st); }
+.path-card[data-study] .bar span { background: var(--st); }
 .continue-btn[data-study] { background: var(--st); color: #fff; }
 @container (max-width: 345px) {
   #pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) auto; }
