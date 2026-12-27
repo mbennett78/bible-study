@@ -93,7 +93,7 @@ try {
     JSON.stringify(paper.notes),
   );
   check("the title says what was picked", paper.on === "Genesis · Romans 4", paper.on);
-  check("one olive branch, in the corner of the first page", paper.sprigs === 1);
+  check("the crosses sit between two olive branches, on the first page only", paper.sprigs === 2);
   check("only a long note may run onto the next page", paper.long === "Long one", paper.long);
 
   await open("notes", "#chooseNotes");
@@ -141,10 +141,21 @@ try {
   check("with no notes yet, only ＋ New note shows", buttons.join("|") === "＋ New note", buttons.join("|"));
   await fresh.click("#view-notes [data-quick-note]");
   await fresh.fill("#wrText", "My first note");
+  const lettering = () => fresh.$eval("#wrText", (box) => getComputedStyle(box).fontFamily);
+  check("a note starts in Schoolbook", /^"?Schoolbook/.test(await lettering()), await lettering());
+  await fresh.selectOption("#wrFont", "georgia");
+  check("another font shows right away", /^"?Georgia/.test(await lettering()), await lettering());
   await fresh.click(".written-sheet .wr-save");
   await fresh.waitForTimeout(300);
   await fresh.click(".written-sheet .ws-close");
   await fresh.waitForTimeout(300);
+  check(
+    "the font is kept with the note, and for the next one",
+    await fresh.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem("bible-study:v1"));
+      return saved.noteFont === "georgia" && Object.values(saved.entries).some((e) => e.font === "georgia");
+    }),
+  );
   check("the rest appears with the first note", await fresh.isVisible("#chooseNotes"));
   check("no page errors", errors.length === 0, errors.join(" | "));
 } catch (e) {

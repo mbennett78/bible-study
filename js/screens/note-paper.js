@@ -1,5 +1,5 @@
-// Notes and journal entries on paper: a heading with an olive branch in the corner, then each entry.
-import { oliveSprig } from "../art/art.js";
+// Notes and journal entries on paper: a heading with the three crosses and olive branches, then each entry.
+import { crossesScene, oliveSprig } from "../art/art.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { esc } from "../core/dom.js";
 import { PATH_BY_ID } from "../core/paths.js";
@@ -94,10 +94,11 @@ export function printEntries(
     const newChapter = chapterOf(e) && (!before || chapterOf(e) !== chapterOf(before));
     return `${newBook ? `<h2 class="pn-book-name">${esc(bookOf(e))}</h2>` : ""}${newChapter ? `<h3 class="pn-chapter-name">${esc(chapterOf(e))}</h3>` : ""}`;
   };
+  const picture = `<div class="paper-scene">${oliveSprig}${crossesScene()}${oliveSprig}</div>`;
   const html =
     list.length === 1
-      ? `<article class="pn-book">${oliveSprig}${entryOnPaper(list[0])}</article>`
-      : `<header class="pn-head">${oliveSprig}<h1>${esc(title)}</h1>${on ? `<p class="pn-on">${esc(on)}</p>` : ""}<p class="pb-range">${esc(summaryLine(list))}</p></header>
+      ? `<header class="pn-head">${picture}</header><article class="pn-book">${entryOnPaper(list[0])}</article>`
+      : `<header class="pn-head">${picture}<h1>${esc(title)}</h1>${on ? `<p class="pn-on">${esc(on)}</p>` : ""}<p class="pb-range">${esc(summaryLine(list))}</p></header>
       <article class="pn-book">${inOrder.map((e, i) => (byBook ? headings(e, i) : "") + entryOnPaper(e, chapterOf(e))).join("")}</article>`;
   printPages(html, "notes", title);
 }

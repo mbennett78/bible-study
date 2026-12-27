@@ -18,6 +18,11 @@ export const FEATURES = [
     hint: "Strong's concordance, word search, maps, history and scholars under each chapter",
   },
   { id: "trivia", label: "Quick check", hint: "A few questions after each chapter" },
+  {
+    id: "devotional",
+    label: "Devotional",
+    hint: "A few questions to think about and a short reading, under each chapter that has one",
+  },
   { id: "games", label: "Bible games", hint: "Quiz yourself or play together, on Home and in this menu" },
   { id: "journal", label: "Chapter journal", hint: "Thoughts, prayers and gratitude under each chapter" },
   {
@@ -51,7 +56,7 @@ export const FEATURES = [
 ];
 
 const QM_GROUPS = [
-  ["reading", "Under each chapter", ["listen", "notes", "trivia", "journal", "visits"]],
+  ["reading", "Under each chapter", ["listen", "notes", "trivia", "devotional", "journal", "visits"]],
   ["journal", "Journal and games", ["diary", "games"]],
   ["friends", "Buddy and decorations", ["buddy", "buddyvisits", "mascot", "vines", "pathmargin"]],
 ];

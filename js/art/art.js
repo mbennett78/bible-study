@@ -260,6 +260,9 @@ export function edgeVines() {
 // Small branch for a sheet corner.
 export const cornerSprig = (flip = false) => `<svg class="corner-sprig${flip ? " flip" : ""}" viewBox="0 0 100 40" aria-hidden="true">${oliveBranch(4, 34, .95)}</svg>`;
 
+// The three crosses and olive branches of the Crosses look, for the top of printed notes in any look.
+export const crossesScene = () => classicScene({ height: 150 });
+
 // The olive branch in the top corner of printed notes and journal pages.
 export const oliveSprig = `<svg class="paper-sprig" viewBox="0 0 104 42" aria-hidden="true">${oliveBranch(4, 36, 1)}</svg>`;
 

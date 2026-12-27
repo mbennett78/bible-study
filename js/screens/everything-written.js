@@ -9,6 +9,7 @@ import { entryHost, loosePics, openEntry, paraInk, picHtml, quoteCardHtml } from
 import { journalLocked, notesLocked, openEntries, unlockForm } from "./journal-lock.js";
 import {
   KIND,
+  NOTE_FONTS,
   NOTE_KINDS,
   NOTE_LABEL,
   dayLabel,
@@ -117,6 +118,7 @@ const freshNote = (ref) => ({
   id: `e${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
   text: "",
   ref,
+  font: store.get("noteFont") || "classic",
 });
 
 // The chapter being read, such as "1SA.13".
@@ -150,7 +152,7 @@ function keepDraft() {
   const c = written.compose;
   if (!c || notesLocked()) return false;
   if (c.text.trim()) {
-    store.saveEntry(c.id, { kind: "note", text: c.text.trim(), ref: c.ref });
+    store.saveEntry(c.id, { kind: "note", text: c.text.trim(), ref: c.ref, font: c.font });
     return true;
   }
   if (store.entry(c.id)) store.deleteEntry(c.id);
@@ -178,8 +180,8 @@ function composeHtml() {
   const refs = [...new Set([c.ref, chapterNow(), ...passTabs().list.map((x) => `${x.book}.${x.chapter}`)])];
   const choices = refs.filter(Boolean).map((r) => [r, keyRef(r).name]);
   return `<form class="wr-new"><label class="wr-about">New note on <select id="wrRef">${[...choices, ["", "no chapter"]].map(([v, l]) => `<option value="${v}"${v === c.ref ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-    <textarea id="wrText" rows="4" aria-label="Your note" placeholder="Start typing your note…">${esc(c.text)}</textarea>
-    <div class="wr-new-row"><button type="submit" class="wr-save">Save note</button><span class="muted small-print" id="wrMsg" role="status">${written.saved ? "Saved ✓ It's in your list below." : "Kept as you type."}</span></div></form>`;
+    <textarea id="wrText" class="nf-${esc(c.font)}" rows="4" aria-label="Your note" placeholder="Start typing your note…">${esc(c.text)}</textarea>
+    <div class="wr-new-row"><button type="submit" class="wr-save">Save note</button><label class="wr-about">Font <select id="wrFont">${NOTE_FONTS.map(([v, l]) => `<option value="${v}"${v === c.font ? " selected" : ""}>${l}</option>`).join("")}</select></label><span class="muted small-print" id="wrMsg" role="status">${written.saved ? "Saved ✓ It's in your list below." : "Kept as you type."}</span></div></form>`;
 }
 
 // Connects the box for a new note.
@@ -194,6 +196,12 @@ function wireCompose() {
   });
   $("#wrRef").addEventListener("change", (e) => {
     c.ref = e.target.value;
+    keepDraft();
+  });
+  $("#wrFont").addEventListener("change", (e) => {
+    c.font = e.target.value;
+    store.set("noteFont", c.font);
+    box.className = `nf-${c.font}`;
     keepDraft();
   });
   writtenSheet.querySelector(".wr-new").addEventListener("submit", (e) => {

@@ -144,7 +144,11 @@ function printNow(html, kind) {
   };
   const later = () => back();
   window.addEventListener("afterprint", later, { once: true });
-  setTimeout(() => window.print(), 80);
+  // The Schoolbook letters are fetched only when needed, so have them ready before the paper is drawn.
+  const letters = ["", "italic ", "bold ", "italic bold "].map((s) =>
+    document.fonts.load(`${s}12pt Schoolbook`),
+  );
+  Promise.allSettled(letters).then(() => setTimeout(() => window.print(), 80));
 }
 
 const BOOK_KINDS = {
@@ -154,6 +158,7 @@ const BOOK_KINDS = {
   gratitude: ["Thankful", "a gratitude journal"],
   bible: ["Bible Thoughts", "a Bible journal"],
   church: ["My Notes", "notes"],
+  resolution: ["My Resolution", "a resolution"],
 };
 
 // The choices beside "Print my book".
@@ -163,6 +168,7 @@ export const PRINT_WHAT = {
   gratitude: "thankful for",
   bible: "Bible thoughts",
   church: "notes",
+  resolution: "resolution",
 };
 
 // Makes a printed journal. Step by step:
@@ -191,7 +197,7 @@ async function makeJournalBook() {
   };
   for (const e of openEntries())
     if (
-      want(e.kind) ||
+      (want(e.kind) && e.kind !== "devotion") ||
       (only === "prayer" && e.prayer?.trim()) ||
       (only === "gratitude" && e.gratitude?.trim())
     )

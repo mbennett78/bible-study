@@ -698,19 +698,35 @@
   font: inherit;
 }
 
-/* Notes and journal pages, on paper and in the preview: the olive branch in the corner, the title,
+/* Notes and journal pages, on paper and in the preview: the picture, the olive branch, the title,
    the book and chapter names, and clean page breaks */
 .print-book .paper-sprig { float: right; width: 1.25in; height: auto; margin: 0 0 4pt 12pt; }
 .print-book .paper-sprig .stem { fill: none; stroke: #6b6a4a; stroke-width: 2; }
 .print-book .paper-sprig .leaf { fill: #7f9a76; }
 .print-book .paper-sprig .olive { fill: #4d5a3a; }
-.print-book .pn-head { display: flow-root; border-bottom: 1.5pt solid #b49a78; padding-bottom: 8pt; margin-bottom: 12pt; }
-.print-book .pn-head h1 { font-family: var(--serif); font-size: 26pt; font-weight: 500; margin: 0 0 3pt; }
+.print-book :is(.pn-head, .pn-book, .pn-head h1, .pn-book blockquote) { font-family: var(--schoolbook); }
+.print-book .pn-head { text-align: center; border-bottom: 1.5pt solid #b49a78; padding-bottom: 8pt; margin-bottom: 12pt; }
+.print-book .pn-head h1 { font-size: 26pt; font-weight: 500; margin: 0 0 3pt; }
+/* The three crosses, centered between two olive branches. They keep their own colors in every look. */
+.print-book .paper-scene { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8pt; }
+.print-book .paper-scene .paper-sprig { float: none; flex: 0 1 1.1in; width: 1.1in; min-width: 0; margin: 0; }
+.print-book .paper-scene .paper-sprig:first-child { transform: scaleX(-1); }
+.print-book .paper-scene .scene { flex: 0 1 4.4in; width: 4.4in; min-width: 0; border-radius: 10px; }
+.print-book .pn-head .paper-scene .cl-sky-top { stop-color: #e6e3de; }
+.print-book .pn-head .paper-scene .cl-sky-low { stop-color: #fbfaf8; }
+.print-book .pn-head .paper-scene .cl-sun { fill: #f1deb0; }
+.print-book .pn-head .paper-scene .cl-hill { fill: #8f8378; }
+.print-book .pn-head .paper-scene .cl-hill.far { fill: #c4bcb2; }
+.print-book .pn-head .paper-scene .cl-cross rect { fill: #4a3f36; }
+.print-book .pn-head .paper-scene .cl-stem { stroke: #6b5c4e; }
+.print-book .pn-head .paper-scene .cl-leaf { fill: #7d8a6e; stroke: #5f6b52; }
+.print-book .pn-head .paper-scene .cl-olive { fill: #4b4a3a; }
+.print-book .pn-head .paper-scene .m-bird { stroke: #6b625b; }
 .print-book .pn-on { font-size: 14pt; font-style: italic; color: #5a4a3a; margin: 0 0 4pt; }
-.print-book .pn-book-name { font-family: var(--serif); font-size: 19pt; font-weight: 600; color: #4d5a3a; margin: 18pt 0 0; }
-.print-book .pn-chapter-name { font-family: var(--serif); font-size: 13pt; font-style: italic; font-weight: 600; color: #6b5238; margin: 12pt 0 0; }
+.print-book .pn-book-name { font-size: 19pt; font-weight: 600; color: #4d5a3a; margin: 18pt 0 0; }
+.print-book .pn-chapter-name { font-size: 13pt; font-style: italic; font-weight: 600; color: #6b5238; margin: 12pt 0 0; }
 .print-book :is(.pn-book-name, .pn-chapter-name) + .pn-note { border-top: 0; margin-top: 0; padding-top: 4pt; }
-.print-book .pn-note h2 { font-family: var(--serif); font-size: 15pt; }
+.print-book .pn-note h2 { font-size: 15pt; }
 .print-book .pn-note .pb-lines p { margin: 0 0 6pt; line-height: 1.5; text-indent: 0; background: none; }
 .print-book :is(.pn-book-name, .pn-chapter-name, .pn-note h2, .pn-meta, .pn-sub, h4) { break-after: avoid; }
 .print-book p { orphans: 3; widows: 3; }
