@@ -59,6 +59,7 @@ js/
   chapters/         study notes, one file per book
   verses/           verse-by-verse notes, one file per book
   checks/           Quick check questions, one file per book
+  devotionals/      devotionals and thought questions, one file per book
 styles/             one style file per feature; layout.css loads last
 data/               Strong's numbers, cross-references and places, built by tools/
 supabase/           the back end: two small server functions and the database setup (sql/)

@@ -4,6 +4,7 @@ import { $, esc } from "../core/dom.js";
 import { plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
 import { lineHtml, undoKeeper, wireDeleting } from "./delete-line.js";
+import { renderDevotional } from "./devotional.js";
 import { entryHost, openEntry } from "./entry-editor.js";
 import { refKeyName } from "./find-verse.js";
 import { onThisDay } from "./heart.js";
@@ -22,6 +23,7 @@ import { goPassage } from "./open-passages.js";
 import { PRINT_WHAT } from "./printing.js";
 import { refName } from "./reader.js";
 import { notesTab, showRef } from "./resources.js";
+import { renderSplitWriting } from "./split-writing.js";
 import { showMyNotesHere } from "./verse-tools.js";
 
 export const JOURNAL_BOXES = [
@@ -52,6 +54,8 @@ export function renderJournal() {
   const key = `${book}.${chapter}`;
   const inner = $("#journalInner");
   showMyNotesHere(book, chapter);
+  renderDevotional();
+  renderSplitWriting();
   const locked = notesLocked();
   // The oldest chapter notes also hold prayers and thanks, so either lock keeps them in.
   const entry = locked || journalLocked() ? null : store.journalEntry(book, chapter);
@@ -216,6 +220,15 @@ const ENTRY_KINDS = [
     add: "Notes",
     icon: "📝",
     ph: "Anything you want to keep: a class outline, a list, ideas. Type a verse like Romans 8:28 and it becomes a link.",
+    notesOnly: true,
+  },
+  // Answers to a chapter's devotional (js/screens/devotional.js). They live with the chapter and in
+  // Everything I've written, and aren't listed on the Journal page.
+  {
+    kind: "devotion",
+    label: "Devotional",
+    icon: "💭",
+    ph: "Your answer",
     notesOnly: true,
   },
 ];

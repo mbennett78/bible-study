@@ -19,11 +19,11 @@ const SHELL = [
   ]),
   ...inFolder("js/screens", [
     "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations",
-    "delete-line", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
+    "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",
-    "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "strongs",
+    "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
     "sermon-player", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [
@@ -38,7 +38,7 @@ const SHELL = [
     "checks", "question-pool", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
   ]),
   ...inFolder("js/content", [
-    "bookstats", "daily", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
+    "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
     "prompts", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
@@ -71,7 +71,7 @@ self.addEventListener("install", (e) => {
 // Study data and pictures are kept as they're opened, apart from the app's own files, so a new
 // release doesn't throw them away.
 const OPENED = "bible-study-opened";
-const isOpened = (url) => /\/(data|img|js\/checks)\//.test(new URL(url).pathname);
+const isOpened = (url) => /\/(data|img|js\/checks|js\/devotionals)\//.test(new URL(url).pathname);
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(

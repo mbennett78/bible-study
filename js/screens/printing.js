@@ -193,7 +193,7 @@ async function makeJournalBook() {
   };
   for (const e of openEntries())
     if (
-      want(e.kind) ||
+      (want(e.kind) && e.kind !== "devotion") ||
       (only === "prayer" && e.prayer?.trim()) ||
       (only === "gratitude" && e.gratitude?.trim())
     )
