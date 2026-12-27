@@ -86,7 +86,8 @@
 .turning { perspective: 1400px; }
 .turning .pb-page { display: none; }
 .turning .pb-page:is(.now, .next, .over, .back) { display: block; }
-.turning .pb-page.next { visibility: hidden; }
+.turning .pb-page.next { visibility: hidden; } /* loaded early, not moving yet */
+.turning .pb-page.next * { animation: none !important; }
 .turning .pb-page:is(.now, .over) { opacity: 1; }
 .turning .pb-page:is(.over, .back) {
   z-index: 2;
@@ -134,7 +135,15 @@ body.bars-away #passageArt.pinned {
   margin: 0 auto 4px;
 }
 /* Room for the buttons under it */
-#passageArt.pinned > .turning { width: min(100%, 52vh); }
+#passageArt.pinned > .picture-book.turning { width: min(100%, 52vh); }
+/* A wide screen: the words and the buttons go beside it */
+@media (orientation: landscape) and (min-width: 700px) {
+  #passageArt.pinned:has(> .turning) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; }
+  #passageArt.pinned > .picture-book.turning { grid-row: span 2; width: min(48vh, 50vw); margin: 6px 0; }
+  #passageArt.pinned > .story-words { align-self: end; }
+  #passageArt.pinned > .story-turn { align-self: start; padding-right: 14px; }
+  #passageArt.pinned > .story-words { padding-right: 14px; }
+}
 #passageArt.pinned > .passage-caption { margin: 0; padding-bottom: 6px; }
 #passageArt.pinned > .story-bible { margin: 0; padding-bottom: 6px; }
 html:has(#view-read:not([hidden]) > #passageArt.pinned:not([hidden])) {

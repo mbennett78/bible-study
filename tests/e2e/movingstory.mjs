@@ -191,6 +191,7 @@ try {
         );
         return {
           stories: found.length,
+          turns: el?.classList.contains("turning"),
           label: el?.getAttribute("aria-label"),
           ratio: box?.width / box?.height,
           wide: document.documentElement.scrollWidth > innerWidth,
@@ -203,7 +204,33 @@ try {
       check(`${name}: the right story, and it fits`, fits, JSON.stringify(got));
       check(`${name}: every picture is there`, !got.missing.length, got.missing.join(" "));
       if (motion === "reduce") check(`${name}: nothing moves`, got.running === 0);
-      else check(`${name}: it plays`, got.running > 5, String(got.running));
+      else check(`${name}: it plays`, got.running > (got.turns ? 0 : 5), String(got.running));
+      if (got.turns) {
+        // Next goes to the end, a page at a time, and only the open page moves.
+        const walk = await page.evaluate(async (quick) => {
+          const at = (what) => document.querySelector(`#passageArt ${what}`);
+          const next = at('[data-turn="1"]');
+          const seen = [];
+          for (let i = 0; i < 12; i++) {
+            const moving = document.getAnimations().map((a) => a.effect.target?.closest?.(".pb-page"));
+            seen.push({
+              words: at(".story-words").textContent,
+              open: document.querySelectorAll("#passageArt .pb-page.now").length,
+              others: moving.filter((p) => p && !p.matches(".now, .over")).length,
+            });
+            if (next.disabled) break;
+            next.click();
+            await new Promise((done) => setTimeout(done, quick ? 30 : 60));
+          }
+          return { seen, pages: document.querySelectorAll("#passageArt .pb-page").length };
+        }, motion === "reduce");
+        const good = walk.seen.every((p) => p.words && p.open === 1 && !p.others);
+        check(
+          `${name}: Next turns every page`,
+          good && walk.seen.length === walk.pages,
+          JSON.stringify(walk),
+        );
+      }
       check(`${name}: no page errors`, !errors.length, errors.join(" | "));
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
       await ctx.close();

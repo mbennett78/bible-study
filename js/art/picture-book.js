@@ -10,7 +10,7 @@ const POSES = new Set([
 ]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "abraham", "angel", "king_red_angry", "jesus_manger", "job_kneeling", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
+  "abraham", "angel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "king_red_angry", "jesus_manger", "job_kneeling", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
   "joseph_colorful_coat", "joshua", "king_red", "leah", "man_blue", "man_green", "mary_magdalene", "rachel", "rebekah",
   "ruth", "samuel_boy", "sarah", "solomon", "timothy", "youth_rust", "camel", "cow", "donkey_foal", "goat", "horse",
 ]);
@@ -87,14 +87,21 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
   return `<div class="picture-book passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
 
-// A storybook a child turns page by page (js/screens/story-pages.js). pages: { verses: [first, last],
-// words, seconds, parts }. Each page plays once when it opens, and then only breathes and blinks.
-export function turningBook(name, label, pages) {
+// A storybook a child turns page by page (js/screens/story-pages.js). Each page also says which verse
+// it starts from, and its words. A story told in more than one chapter gives a verse for each one,
+// { "MAT.28": 1, "MRK.16": 1 }, and a chapter with only one page of it plays the whole story instead.
+// Each page plays once when it opens, and then only breathes and blinks.
+export function storybook(chapter, name, label, pages, rest) {
+  const startOf = ({ from }) => (typeof from === "object" ? from[chapter] : from);
+  const here = pages.filter(startOf);
+  if (here.length < 2) return pictureBook(name, label, pages, rest);
   let css = "";
-  const sheets = pages.map(({ verses, words, seconds = 8, parts }, p) => {
+  const sheets = here.map((page, p) => {
     const id = `${name}-${p}`;
-    const inside = drawParts(id, parts, (line) => (css += line), { runs: `${seconds}s ease-in-out both`, when: ".now " });
-    return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${verses[0]}" data-to="${verses[1]}" data-words="${words}">${inside.join("")}</div>`;
+    const runs = `${page.seconds || 8}s ease-in-out both`;
+    const inside = drawParts(id, page.parts, (line) => (css += line), { runs, when: ".now " });
+    const last = p + 1 < here.length ? startOf(here[p + 1]) - 1 : 999;
+    return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside.join("")}</div>`;
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }

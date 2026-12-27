@@ -1,16 +1,14 @@
 // The kids' storybooks that turn page by page (turningBook in js/art/picture-book.js). Each page has
 // its own few verses: Next turns the picture and brings those verses up under it, and scrolling
 // through the text turns the pages too.
-import { $ } from "../core/dom.js";
-import { store } from "../core/store.js";
-import { esc } from "../core/dom.js";
+import { $, esc } from "../core/dom.js";
+import { pictureMode } from "./looks.js";
 import { holdLine } from "./place.js";
 import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
 
 const book = () => $("#passageArt:not([hidden]) .turning");
 const pagesOf = (el) => [...el.querySelectorAll(".pb-page")];
-const isStill = () =>
-  (store.get("graphics") || "full") !== "full" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isStill = () => pictureMode() !== "full" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 let holding = 0; // until when a tapped page stays, while the text is still moving to it
 let settling = 0;
 

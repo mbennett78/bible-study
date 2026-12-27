@@ -1349,7 +1349,7 @@ function kidsStory(book, chapter) {
   if (names.length && names.every((n) => MOVING_STORIES[n] || STORYBOOK[n])) {
     const captions = names.map((n) => (MOVING_STORIES[n] || STORYBOOK[n]).caption);
     const svg = names
-      .map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw() : storybookSvg(n, ++uid)))
+      .map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)))
       .reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
     return { kind: name, caption: captions.at(-1), svg };
   }
