@@ -33,7 +33,7 @@ const SHELL = [
     "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
-    "buddy", "buddydays", "buddygrow", "buddyguide",
+    "buddy", "buddybank", "buddydays", "buddygrow", "buddyguide", "common-questions",
   ]),
   ...inFolder("js/games", [
     "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",

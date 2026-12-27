@@ -84,7 +84,7 @@ export function finish(error) {
 // A pretend Supabase that keeps a list of family members and records what the app asked for.
 export const SUPA = "https://family-test.supabase.co"; // matches the app's content security policy
 // family: { code, ready } turns on the family code and the shared Bible text; { refresh } answers
-// when the app renews a sign-in.
+// when the app renews a sign-in; { helper } answers for the AI helper.
 export function fakeSupabase(people, family = {}) {
   const calls = [];
   const backups = {};
@@ -322,6 +322,8 @@ export function fakeSupabase(people, family = {}) {
       }
       return json(200, { ok: true });
     }
+    if (url.pathname === "/functions/v1/study-partner" && family.helper)
+      return family.helper(route, { json, body });
     if (url.pathname.startsWith("/functions/v1/"))
       return json(200, { status: { ok: true, warn: false, pct: 5, mine: 0, per_person: 100 } });
     return json(200, {});
