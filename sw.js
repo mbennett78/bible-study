@@ -12,7 +12,7 @@ const SHELL = [
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "home",
-    "pictures", "moving-stories", "journal", "layout",
+    "pictures", "moving-stories", "picture-book", "journal", "layout",
   ], "css"),
   ...inFolder("js/core", [
     "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "text",
