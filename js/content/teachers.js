@@ -4,20 +4,12 @@
 // To keep it neutral, everyone is listed the same way, A to Z in their group: a name and one plain
 // line about who they are. No church labels, and nobody is marked as recommended.
 //
-// Every link opens a video on YouTube, or the teacher's own free channel, so nothing is copied into
-// the app. Which video is about which passage is in teacher-videos.js, under each person's id. Keep
-// each group short: a few rows, not a long list of links.
+// The videos are YouTube's own, played in a small window in the app (js/screens/sermon-player.js), so
+// nothing is copied. "All their videos" opens the teacher's own free channel. Which video is about
+// which passage is in teacher-videos.js, under each person's id. Keep each group short: a few rows,
+// not a long list of links.
 
 export const LIBRARY = [
-  {
-    title: "Overviews",
-    whole: true, // the videos on this shelf cover many chapters at once
-    people: [
-      { id: "bibleproject", name: "BibleProject", who: "Short animated overviews", channel: "@bibleproject" },
-      { id: "swindoll", name: "Chuck Swindoll", who: "A sermon on each book", channel: "@pastorchuckswindoll" },
-      { id: "wvbs", name: "World Video Bible School", who: "Half-hour lessons", channel: "@wvbs" },
-    ],
-  },
   {
     title: "Classes and questions",
     people: [
@@ -48,14 +40,38 @@ export const LIBRARY = [
       { id: "baucham", name: "Voddie Baucham", who: "Pastor and author, 1969–2025", channel: "@voddiebauchamministries" },
     ],
   },
+  {
+    title: "Overviews",
+    whole: true, // the videos on this shelf cover many chapters at once
+    people: [
+      { id: "bibleproject", name: "BibleProject", who: "Short animated overviews", channel: "@bibleproject" },
+      { id: "swindoll", name: "Chuck Swindoll", who: "A sermon on each book", channel: "@pastorchuckswindoll" },
+      { id: "wvbs", name: "World Video Bible School", who: "Half-hour lessons", channel: "@wvbs" },
+    ],
+  },
 ];
 
-// Classes on questions about faith itself. They aren't about one passage, so they are on a shelf of
-// their own that is the same for every chapter. Each video is [code, topic], in class order.
+// Videos on questions about faith itself. They aren't about one passage, so they are on a shelf of
+// their own that is the same for every chapter, with the teachers A to Z. Each video is
+// [code, topic]. "classes" means they are a set to watch in order, so they are numbered.
 export const APOLOGETICS = [
+  {
+    name: "Cliffe Knechtle",
+    who: "Answers students' questions, with Stuart Knechtle",
+    videos: [
+      ["ndx4_lw4HgY", "What is enough evidence for God?"],
+      ["0i9GfdFNsng", "Is there only one God?"],
+      ["m8gOXyCx3lc", "What is the Trinity?"],
+      ["0XqUYrmj1qA", "Do we have a soul?"],
+      ["XB9gcC1cJGM", "Is being good enough?"],
+      ["iE2RAyUyVGw", "Does God heal everyone?"],
+      ["qmIbP91-XLw", "Can there be real justice?"],
+    ],
+  },
   {
     name: "Curt Covington",
     who: "Christianity on Trial: a trial lawyer's 11 classes",
+    classes: true,
     videos: [
       ["nW6pdCCTfoM", "Introduction"],
       ["1_nUgQuM63w", "Opening statement"],
@@ -68,6 +84,23 @@ export const APOLOGETICS = [
       ["TTF4uO1Xr9c", "The resurrection"],
       ["ND3zQWr7b2k", "Evil and suffering"],
       ["4pPRCVVgmO8", "Talking with others"],
+    ],
+  },
+  {
+    name: "Red Pen Logic",
+    who: "Short answers from Tim Barnett, 2 to 7 minutes",
+    videos: [
+      ["h5rm4Zt2Jtk", "Did Jesus really exist?"],
+      ["YTX5lZxAsfU", "Who wrote the Gospels?"],
+      ["LCTHTjIatps", "Do we know what Jesus said?"],
+      ["ITEzXLcpKZs", "Does the Bible say Jesus is God?"],
+      ["MYvo-Vm4og8", "How can Jesus pray to God?"],
+      ["e0OD-wzu3_k", "What happened at Nicaea?"],
+      ["fJ5DoHcA7SE", "Are all religions the same?"],
+      ["eOKBCCEPySc", "Why does God allow evil?"],
+      ["JOvKFRhlZw8", "If God knows the future, are we free?"],
+      ["jdA8DRovKUg", "Are faith and evidence opposites?"],
+      ["NSeYuIqOFHE", "Is God only for what science can't explain?"],
     ],
   },
 ];

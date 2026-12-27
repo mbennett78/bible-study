@@ -384,9 +384,11 @@ export function createBuddy({
   function place() {
     const b = bounds(),
       h = el.offsetHeight || 84;
-    if (!saved) spot = { side: b.rail ? "rail" : defaultSide(), y: wanderY ?? 1 };
+    // Bigger, he doesn't fit in the iPad's side menu.
+    const inMenu = b.rail && document.documentElement.dataset.buddySize !== "big";
+    if (!saved) spot = { side: inMenu ? "rail" : defaultSide(), y: wanderY ?? 1 };
     // On iPad he lives in the side menu (out of the page entirely), unless he's been moved.
-    let side = spot.side === "rail" && !b.rail ? defaultSide() : spot.side;
+    let side = spot.side === "rail" && !inMenu ? defaultSide() : spot.side;
     if (side === "rail") {
       const span = Math.max(0, b.rail.bottom - b.rail.top - h);
       el.style.top = `${b.rail.top + clamp(spot.y, 0, 1) * span}px`;

@@ -109,8 +109,8 @@ try {
   check(
     "each kind of tool has its own labeled box, in its own color",
     boxes.length === 3 &&
-      /^Study the verses/.test(boxes[0]) &&
-      /^Learn from others/.test(boxes[1]) &&
+      /^Learn from others/.test(boxes[0]) &&
+      /^Study the verses/.test(boxes[1]) &&
       /^Notes and tools/.test(boxes[2]) &&
       new Set(boxes.map((b) => b.split("|")[1])).size === 3,
     boxes.join(" ; "),
@@ -144,14 +144,18 @@ try {
     await page.waitForTimeout(100);
   }
   // The video library: only teachers with a video on this chapter, all listed alike and A to Z
+  check(
+    "the video library's button names teachers on this chapter",
+    /and \d+ more$|^[A-Z]/.test(await page.textContent('.ref-tile[data-tab="watch"] .rt-sub')),
+  );
   await page.click('.ref-tile[data-tab="watch"]');
   await page.waitForSelector(".lib-shelf");
   const shelves = await page.$$eval(".ref-box:not(.lib-apologetics) .lib-shelf", (a) =>
     a.map((u) =>
-      [...u.querySelectorAll(".lib-person")].map((x) => ({
+      [...u.children].map((x) => ({
         name: x.querySelector("strong").textContent,
-        height: x.querySelector("summary").offsetHeight,
-        links: [...x.querySelectorAll("a")].map((l) => [l.textContent, l.href, l.target]),
+        height: x.querySelector("summary, a").offsetHeight,
+        links: [...x.querySelectorAll("a")].map((l) => [l.textContent, l.href, l.target, l.dataset.video]),
       })),
     ),
   );
@@ -166,13 +170,14 @@ try {
     JSON.stringify(names),
   );
   check(
-    "each link names its verses and opens that video on YouTube",
+    "each link names its verses or topic, and has that video's own page on YouTube",
     shelves
       .flatMap((s) => s.flatMap((x) => x.links))
       .every(
-        ([label, href, target]) =>
-          /^(Genesis \d|All of Genesis)/.test(label) &&
-          /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(href) &&
+        ([label, href, target, code]) =>
+          /^(Genesis \d|All of Genesis)|▶ ./.test(label) &&
+          /^[\w-]{11}$/.test(code) &&
+          href === `https://www.youtube.com/watch?v=${code}` &&
           target === "_blank",
       ),
     JSON.stringify(shelves[0]),
@@ -203,7 +208,10 @@ try {
     "apologetics has its own shelf, last, whatever the choice above",
     await page.$$eval(
       "#studyNotes .ref-box",
-      (a) => a.at(-1).matches(".lib-apologetics") && a.at(-1).querySelectorAll(".lib-videos a").length === 11,
+      (a) =>
+        a.at(-1).matches(".lib-apologetics") &&
+        [...a.at(-1).querySelectorAll(".lib-person > summary strong")].map((x) => x.textContent).join() ===
+          "Cliffe Knechtle,Curt Covington,Red Pen Logic",
     ),
   );
   await page.click('[data-reach="chapter"]');
@@ -471,6 +479,73 @@ try {
     !(await page.$eval(".find-sheet", (d) => d.open)) &&
       (await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("bible-study:v1")).last))) ===
         placeBefore,
+  );
+  // The card under a chapter that says who has a video on it.
+  const cardOn = async (book, chapter) => {
+    await page.evaluate(
+      ([b, c]) => import("/js/screens/reader.js").then((m) => m.openChapter(b, c)),
+      [book, chapter],
+    );
+    await page.waitForTimeout(400);
+    return page.evaluate(() => {
+      const card = document.querySelector("#watchBtn");
+      return card.hidden
+        ? ""
+        : [...card.querySelectorAll("strong, small")].map((x) => x.textContent).join(": ");
+    });
+  };
+  const onJohn = await cardOn("JHN", 3),
+    onSamuel = await cardOn("2SA", 24);
+  check(
+    "a card under the chapter names teachers with a video on it",
+    /^Videos on John 3: .+ and \d+ more$/.test(onJohn) && /^Videos on 2 Samuel/.test(onSamuel),
+    `${onJohn} / ${onSamuel}`,
+  );
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
+  await cardOn("JHN", 3);
+  await page.click("#watchBtn");
+  await page.waitForTimeout(400);
+  check(
+    "tapping it opens the video library, at the top",
+    /Video library/.test(await page.textContent("#refDrawer .ref-panel-title")) &&
+      (await page.$eval("#refDrawer", (d) => !d.hidden && d.scrollTop === 0)),
+  );
+  check(
+    "nothing is loaded from YouTube until a video is opened",
+    !(await page.evaluate(() =>
+      performance.getEntriesByType("resource").some((r) => /youtube|ytimg/.test(r.name)),
+    )) && !(await page.$("#sermonPlayer iframe")),
+  );
+  // Playing one inside the app, over the Bible.
+  await ctx.route(/youtube-nocookie\.com/, (r) =>
+    r.fulfill({ contentType: "text/html", body: "<!doctype html><p>video</p>" }),
+  );
+  const apart = page.locator(".lib-apologetics .lib-person", { hasText: "Red Pen Logic" });
+  await apart.locator("summary").click();
+  await apart.locator("a").first().click();
+  await page.waitForTimeout(400);
+  const film = await page.evaluate(() => ({
+    title: document.querySelector("#sermonPlayer .sm-title").textContent,
+    src: document.querySelector("#sermonPlayer iframe")?.src || "",
+    reading: !document.querySelector("#view-read").hidden,
+    panelAway: document.querySelector("#refDrawer").hidden,
+    lists: [...document.querySelectorAll("#sermonPlayer [data-list]")].some((b) => b.offsetWidth),
+  }));
+  check(
+    "a teacher's video plays inside the app, with the Bible showing",
+    film.title === "Red Pen Logic: Did Jesus really exist?" &&
+      film.src.startsWith("https://www.youtube-nocookie.com/embed/h5rm4Zt2Jtk?") &&
+      film.reading &&
+      film.panelAway &&
+      !film.lists,
+    JSON.stringify(film),
+  );
+  await page.click("#sermonPlayer [data-do=close]");
+  check(
+    "closing it takes the video away and leaves the page",
+    !(await page.$("#sermonPlayer iframe")) &&
+      (await page.isHidden("#sermonPlayer")) &&
+      (await page.isVisible("#reader")),
   );
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();

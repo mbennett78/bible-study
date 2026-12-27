@@ -31,7 +31,8 @@ import {
   todayKey,
 } from "./journal.js";
 import { addMic } from "./microphone.js";
-import { defaultHeading, printNotesBook, renderNotesList } from "./my-notes.js";
+import { defaultHeading, renderNotesList } from "./my-notes.js";
+import { printEntries } from "./note-paper.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs } from "./passage-picker.js";
 import { mapSvg } from "./maps.js";
@@ -298,7 +299,7 @@ export function openEntry(
   const draft = {
     quotes: [...(e?.quotes || [])],
     pics: [...(e?.pics || [])],
-    font: e?.font || "classic",
+    font: (e ? e.font : store.get("noteFont")) || "classic",
     opener: e?.opener || "My Day",
   };
   const wroteAt = e?.created ? new Date(e.created) : new Date();
@@ -1134,6 +1135,7 @@ export function openEntry(
   box.querySelectorAll("[data-font]").forEach((b) =>
     b.addEventListener("click", () => {
       draft.font = b.dataset.font;
+      store.set("noteFont", draft.font);
       box.querySelectorAll("[data-font]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       ta.className = `nf-${draft.font}`;
       openMenu("");
@@ -1181,7 +1183,7 @@ export function openEntry(
   $("#entryPrint")?.addEventListener("click", () => {
     keep();
     const saved = store.entry(newId);
-    if (saved) printNotesBook([{ id: newId, ...saved }]);
+    if (saved) printEntries([{ id: newId, ...saved }]);
     else msg("Write something first, then print.");
   });
   // Delete: the first tap asks, the second one does it.

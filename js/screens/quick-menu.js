@@ -18,6 +18,11 @@ export const FEATURES = [
     hint: "Strong's concordance, word search, maps, history and scholars under each chapter",
   },
   { id: "trivia", label: "Quick check", hint: "A few questions after each chapter" },
+  {
+    id: "devotional",
+    label: "Devotional",
+    hint: "A few questions to think about and a short reading, under each chapter that has one",
+  },
   { id: "games", label: "Bible games", hint: "Quiz yourself or play together, on Home and in this menu" },
   { id: "journal", label: "Chapter journal", hint: "Thoughts, prayers and gratitude under each chapter" },
   {
@@ -51,7 +56,7 @@ export const FEATURES = [
 ];
 
 const QM_GROUPS = [
-  ["reading", "Under each chapter", ["listen", "notes", "trivia", "journal", "visits"]],
+  ["reading", "Under each chapter", ["listen", "notes", "trivia", "devotional", "journal", "visits"]],
   ["journal", "Journal and games", ["diary", "games"]],
   ["friends", "Buddy and decorations", ["buddy", "buddyvisits", "mascot", "vines", "pathmargin"]],
 ];
@@ -100,6 +105,13 @@ export function setBuddyName(v) {
   if ($("#buddyNameInput") && document.activeElement !== $("#buddyNameInput")) $("#buddyNameInput").value = n;
 }
 
+// How big he can be. The sizes themselves are in styles/buddy.css.
+const BUDDY_SIZES = [
+  ["small", "Smaller"],
+  ["", "Regular"],
+  ["big", "Bigger"],
+];
+
 // The study buddy's own switches, in Settings.
 function renderBuddyToggles() {
   const shown = store.get("show") || {};
@@ -109,6 +121,7 @@ function renderBuddyToggles() {
       : shown[id] !== false;
   $("#buddyToggles").innerHTML =
     `<label class="field buddy-name-field">His name<input id="buddyNameInput" type="text" autocomplete="off" maxlength="16" value="${esc(buddyName())}"></label>` +
+    `<label class="field">His size<select id="buddySize">${BUDDY_SIZES.map(([v, l]) => `<option value="${v}" ${v === (store.get("buddySize") || "") ? "selected" : ""}>${l}</option>`).join("")}</select></label>` +
     [
       ["buddy", "Show him on the screen"],
       ["buddyvisits", "He says hi, does tricks and celebrates holidays now and then"],
@@ -120,6 +133,11 @@ function renderBuddyToggles() {
           `<label class="switch-row"><span>${l}</span><input type="checkbox" role="switch" data-buddy-feat="${id}" ${on(id) ? "checked" : ""}></label>`,
       )
       .join("");
+  $("#buddySize").addEventListener("change", (e) => {
+    store.set("buddySize", e.target.value);
+    applyAppearance();
+    buddy.place(); // he may need to move over to fit
+  });
   $("#buddyNameInput").addEventListener("input", (e) => setBuddyName(e.target.value));
   $("#buddyToggles")
     .querySelectorAll("[data-buddy-feat]")

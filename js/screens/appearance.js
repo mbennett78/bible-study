@@ -70,6 +70,7 @@ export function applyAppearance() {
   root.dataset.pageWidth = ["narrow", "wide"].includes(width) ? width : "medium";
   root.style.fontSize = store.get("uiScale") > 100 ? `${store.get("uiScale")}%` : "";
   root.dataset.graphics = pictureMode();
+  root.dataset.buddySize = store.get("buddySize") || "";
 
   const shown = store.get("show") || {};
   for (const f of FEATURES) document.body.classList.toggle(`hide-${f.id}`, shown[f.id] === false);
