@@ -8,7 +8,7 @@ import { closeLockCard } from "./journal-lock.js";
 import { renderNotesList } from "./my-notes.js";
 import { renderMyStudy, segment, setSegment } from "./my-reading.js";
 import { goToPlace, savePlace } from "./place.js";
-import { markSplitBtn } from "./reader.js";
+import { markReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
 import { renderPath } from "./study-paths.js";
@@ -77,7 +77,7 @@ function drawView(name) {
   });
   markNav(name);
   document.body.dataset.view = name;
-  markSplitBtn();
+  markReadMode();
   setTimeout(() => {
     try {
       buddy.stepAside(true);
