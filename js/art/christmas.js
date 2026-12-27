@@ -18,7 +18,7 @@ const DOTS = [[8, 9, 5], [21, 5, 8], [33, 14, 5], [44, 4, 5], [58, 8, 7], [69, 1
 // The pictures are asked for while they sign in, so the card opens all at once.
 export function preloadChristmas() {
   const near = matchMedia("(max-aspect-ratio: 5/4)").matches;
-  for (const f of ["star", near ? "land-near" : "land"]) new Image().src = `img/nativity-${f}.webp`;
+  for (const f of ["star", near ? "land-near" : "land"]) new Image().src = `img/nativity/${f}.webp`;
 }
 
 // The Merry Christmas card.
@@ -27,7 +27,7 @@ export function merryChristmasHtml() {
     <button type="button" class="mx-x" aria-label="Close">✕</button>
     <div class="mx-sky" aria-hidden="true">${DOTS.map(twinkle).join("")}</div>
     <div class="mx-land" role="img" aria-label="Wise men on camels crossing the desert to the stable in Bethlehem, where Mary and Joseph kneel beside baby Jesus">
-      <picture><source media="(max-aspect-ratio: 5/4)" srcset="img/nativity-land-near.webp"><img src="img/nativity-land.webp" alt=""></picture>
+      <picture><source media="(max-aspect-ratio: 5/4)" srcset="img/nativity/land-near.webp"><img src="img/nativity/land.webp" alt=""></picture>
       <i class="nat-glow stable"></i><i class="nat-glow inn"></i>
     </div>
     <div class="mx-mid">

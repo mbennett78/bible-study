@@ -83,7 +83,8 @@ export function applyAppearance() {
   // Seasonal changes: the painting (and the header color) follow the time of year.
   if (style === "seasons") {
     root.dataset.season = seasonOf();
-    root.style.setProperty("--season-img", `url(${seasonSrc()})`);
+    // The full address, because a style file would look for the picture in its own folder.
+    root.style.setProperty("--season-img", `url(${new URL(seasonSrc(), document.baseURI)})`);
   } else {
     delete root.dataset.season;
     root.style.removeProperty("--season-img");

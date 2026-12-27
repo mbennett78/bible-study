@@ -131,8 +131,7 @@ html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
   overflow: hidden;
 }
 .gate-art { margin: 0 -22px 14px; }
-.gate-art .scene, .gate-art .photo-scene { width: 100%; margin: 0; border-radius: 0; }
-.gate-art .photo-scene { aspect-ratio: 16 / 10; }
+.gate-art .scene { width: 100%; margin: 0; border-radius: 0; }
 .gate-card h1 { margin-top: 4px; }
 .gate-form { display: grid; gap: 10px; margin-top: 10px; }
 .gate-form input { font-size: 1.1rem; letter-spacing: .02em; }

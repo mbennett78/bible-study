@@ -476,10 +476,10 @@ export function classicFlourish() {
 // "The Holy Land" (1842-49). Cleveland Museum of Art, Open Access (public domain, CC0).
 // [file, title, where to center a thin strip (0 top, 1 bottom)]
 const PAINTINGS = {
-  "jerusalem-south": ["img/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
-  jerusalem: ["img/roberts-jerusalem.jpg", "Jerusalem", .42],
-  tiberias: ["img/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
-  tabor: ["img/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
+  "jerusalem-south": ["img/looks/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
+  jerusalem: ["img/looks/roberts-jerusalem.jpg", "Jerusalem", .42],
+  tiberias: ["img/looks/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
+  tabor: ["img/looks/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
 };
 
 // Galilee for Jesus' ministry there, Mount Tabor where Deborah's army gathered and for
@@ -528,18 +528,18 @@ function paintingStrip(id) {
 // meadow at sunset, and Mountains (… summit), mountain ridges at dusk with a hiker and map lines.
 // [file, title, where to center a thin strip (0 top, 1 bottom), fill color while it loads]
 const LANDSCAPES = {
-  classic4: ["img/classic4-evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
-  golden: ["img/look-purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
-  summit: ["img/look-summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
+  classic4: ["img/looks/evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
+  golden: ["img/looks/purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
+  summit: ["img/looks/summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
   // The Chapel and Lighthouse looks, painted like warm oil paintings (tools/paint-chapel-lighthouse.py).
-  chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
-  lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
+  chapel: ["img/looks/chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
+  lighthouse: ["img/looks/lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
   // Five more paintings, shown whole (see WHOLE below).
-  peacocks: ["img/look-peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
-  farms: ["img/look-country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
-  sunrise: ["img/look-crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
-  woodland: ["img/look-woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
-  roses: ["img/look-rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
+  peacocks: ["img/looks/peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
+  farms: ["img/looks/country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
+  sunrise: ["img/looks/crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
+  woodland: ["img/looks/woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
+  roses: ["img/looks/rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
 };
 
 // Paintings with something to see right to every edge, so they are shown whole (3 wide, 2 tall)
@@ -686,7 +686,7 @@ const SCENE_LABELS = {
 // The Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
 // land, and the big star, which sparkles. The Merry Christmas card (js/art/christmas.js) uses them too.
 export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
-export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
+export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity/star.webp" alt=""><img class="flare" src="img/nativity/star.webp" alt=""></div>`;
 const NAT_DOTS = [[8, 13, 4], [18, 30, 6], [29, 12, 4], [37, 34, 4], [45, 16, 5], [54, 40, 4], [90, 14, 5], [95, 38, 4], [11, 46, 4], [61, 11, 4]];
 
 function nativityScene() {

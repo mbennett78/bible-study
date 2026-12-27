@@ -77,7 +77,6 @@
 .mast, .line { fill: none; stroke: #4a3526; stroke-width: 2; }
 .line { stroke-width: 1; stroke-dasharray: 2 2; }
 .sail { fill: #f6efe2; stroke: #c9b79c; }
-.fisher { fill: #4a3526; }
 .wave { fill: none; stroke: #9fb6c4; stroke-width: 2; stroke-linecap: round; }
 .arch { fill: none; stroke: #d7b9a4; stroke-width: 6; }
 .bloom { fill: #e5a9b0; }
@@ -225,7 +224,6 @@
 .fish-fin { stroke: rgb(0 0 0 / .12); stroke-width: .4; }
 .fin-ray { fill: none; stroke: rgb(0 0 0 / .18); stroke-width: .5; }
 .scales { fill: none; stroke: rgb(255 255 255 / .38); stroke-width: .7; }
-.lateral { fill: none; stroke: rgb(0 0 0 / .14); stroke-width: .7; }
 .sheen { fill: #fff; opacity: .35; }
 .gill { fill: none; stroke: rgb(0 0 0 / .3); stroke-width: .8; stroke-linecap: round; }
 .fish-eye { fill: #fff; stroke: rgb(0 0 0 / .25); stroke-width: .4; }
@@ -463,14 +461,6 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
   pointer-events: none;
 }
 @keyframes fadeOut { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
-
-/* Tall enough to show the gull, the whole crossbar and the horizon */
-.photo-scene { aspect-ratio: 1 / 1; max-height: 62vh; }
-.photo-scene > img { object-position: 50% 30%; }
-@media (min-width: 760px) {
-  .photo-scene { aspect-ratio: 16 / 10; }
-  .photo-scene > img { object-position: 50% 17%; }
-}
 
 /* Shared pieces of the drawn scenes */
 .theme-scene .cl-cross rect { fill: #4a3f36; }
@@ -1180,7 +1170,7 @@ main { position: relative; z-index: 1; padding-left: 26px; padding-right: 26px; 
   inset: env(safe-area-inset-top, 0px) 0 0;
   pointer-events: none;
   border: clamp(30px, 4.4vmin, 46px) solid transparent;
-  border-image: url(../img/nativity-border.svg) 27 round;
+  border-image: url(../img/nativity/border.svg) 27 round;
   background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01));
 }
 
