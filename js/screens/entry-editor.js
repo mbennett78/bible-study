@@ -258,9 +258,11 @@ const verLabel = () => (versionList().find(([x]) => x === store.get("version")) 
 //   5. The toolbar: bold, highlights, fonts and things to add.
 //   6. Photos, whether chosen, pasted or dropped in.
 //   7. The Save, Close, Print and Delete buttons.
+// "onDone" runs after Save, Close or Delete, for a window that has something to go back to.
 export function openEntry(
   { id = null, kind = "day", ref = null, addQuote = null } = {},
   box = $("#entryEditor"),
+  onDone = () => {},
 ) {
   if (!box) return;
   if (entryHost && entryHost !== box) entryHost.innerHTML = "";
@@ -274,7 +276,9 @@ export function openEntry(
     const what = NOTE_KINDS.includes(kind) ? "notes" : "journal";
     box.parentElement?.querySelector(".wr-locked")?.remove(); // one way to unlock is enough
     box.replaceChildren(
-      unlockForm(what, () => openEntry({ id, kind, ref, addQuote }, document.getElementById(box.id) || box)),
+      unlockForm(what, () =>
+        openEntry({ id, kind, ref, addQuote }, document.getElementById(box.id) || box, onDone),
+      ),
     );
     box.scrollIntoView({ block: "center" });
     return;
@@ -1158,6 +1162,7 @@ export function openEntry(
       $("#chapterEntryHost").innerHTML =
         `<p class="ee-saved" role="status">Saved ✓ ${esc(stampNow())}. It's listed below, and in Notes.</p>`;
     }
+    onDone();
   });
   // Close: keep what's written, and put the window away.
   $("#entryCancel").addEventListener("click", () => {
@@ -1168,6 +1173,7 @@ export function openEntry(
     renderJournalList();
     renderNotesList();
     if (box.id === "chapterEntryHost") renderJournal();
+    onDone();
   });
   $("#entryPrint")?.addEventListener("click", () => {
     keep();
@@ -1190,6 +1196,7 @@ export function openEntry(
     renderJournalList();
     renderNotesList();
     if (box.id === "chapterEntryHost") renderJournal();
+    onDone();
   });
   box.scrollIntoView({ block: "start", behavior: "smooth" });
   if (!e && !addQuote) (church ? $("#eeTitle") : ta).focus();
