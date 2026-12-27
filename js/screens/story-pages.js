@@ -78,6 +78,7 @@ function fadeOthers(page) {
 
 function goTo(el, to) {
   turnTo(el, to);
+  holding = Date.now() + 1200;
   const from = Number(pagesOf(el)[to]?.dataset.from);
   const mark = from && verseMarkEls().find((m) => markNum(m) === from);
   if (!mark) return;
