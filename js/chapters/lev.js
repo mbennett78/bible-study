@@ -202,6 +202,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["Health and hygiene", "Some point out that many unclean animals carry disease or eat carrion, so the laws also protected health.", ["hartley"]],
       ["A mark of separation", "Others stress that the rules simply set Israel apart from the nations, which is why Peter's vision about food came with the call to the Gentiles (Acts 10).", ["ross"]],
     ],
+    differ: "One view says clean animals were a picture of wholeness. Another says the rules kept people healthy. The third says they simply made Israel different from its neighbors.",
     common: "All agree that the rules taught Israel to be different for God, and that the New Testament declares all foods clean in Christ (Mark 7:19; Acts 10:15).",
     bg: [
       ["Why some animals were unclean", "Scholars have offered several reasons for the food laws: health, separating Israel from pagan worship, or a symbol of wholeness in which creatures that fit their kind were clean. The chapter itself gives the main reason: \"be holy, because I am holy\" (11:44; 1 Peter 1:16). In the New Testament, Jesus declared all foods clean (Mark 7:19) and Peter saw a vision about it (Acts 10).", "good", ["wenham", "milgrom", "hartley"]],

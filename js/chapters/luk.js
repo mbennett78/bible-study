@@ -224,6 +224,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
       ["A parable with a point", "Many read it as a parable using familiar Jewish pictures of the afterlife to stress how we treat the poor and whether we heed Scripture, not to map out heaven and hell in detail.", ["green", "bock"]],
       ["A real glimpse", "Others note Jesus names Lazarus and speaks plainly, and they see a real picture of conscious existence after death and a fixed destiny.", ["morris"]],
     ],
+    differ: "One view says it is a parable, so it isn't a map of the afterlife. The other says Jesus was telling us what really happens after death.",
     common: "All agree it teaches that choices in this life matter for eternity and that God's word is enough to lead us to Him.",
     bg: [
       ["Abraham's side", "Jewish writings of the time pictured the righteous dead resting with Abraham, as at a great feast where the honored guest reclines next to the host. Lazarus is carried there by angels, while the rich man is in Hades, the place of the dead.", "good", ["bock", "marshall"]],

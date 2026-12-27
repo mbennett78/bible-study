@@ -78,6 +78,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["About 1446 BC", "1 Kings 6:1 says Solomon began the temple 480 years after the exodus, which points to about 1446 BC. Judges 11:26 gives a long time in the land as well.", ["stuart"]],
       ["About 1260 BC", "Others note that the city of Raamses (1:11) was built under Ramesses II in the 1200s BC, and read the 480 years as twelve generations of 40 years.", ["kitchen", "hoffmeier"]],
     ],
+    differ: "The two dates are almost 200 years apart. One view counts the 480 years in 1 Kings 6:1 as exact. The other goes by the city named in Exodus 1:11 and reads 480 as a round number.",
     common: "Both views hold that Israel really was enslaved in Egypt and that God really brought them out. The date changes the setting, not the story.",
     refs: [["ACT.7", "Acts 7:17-19", "The people increased and multiplied in Egypt"], ["GEN.15", "Genesis 15:13-14", "Your descendants will be enslaved"], ["HEB.11", "Hebrews 11:23", "By faith Moses was hidden by his parents"]],
   },
@@ -114,6 +115,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["The self-existent One", "Many read it as God's eternal, self-existent being: He is, and depends on no one.", ["cole"]],
       ["I will be who I will be", "Others stress the future sense: God will show who He is by what He does, and He will be with His people (3:12).", ["durham", "stuart"]],
     ],
+    differ: "One view says the name tells us what God is: He has always been, and He needs no one. The other says it is a promise: He will be with His people, and they will see who He is.",
     common: "All agree that God reveals His personal name to Israel, and that He is both beyond everything and present with His people.",
     refs: [["JHN.8", "John 8:58", "Before Abraham was born, I am"], ["ACT.7", "Acts 7:30-34", "The angel in the flame of fire in the bush"], ["MRK.12", "Mark 12:26", "The God of Abraham, Isaac and Jacob"]],
   },
@@ -130,6 +132,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["Both together", "Many note that the first plagues say Pharaoh hardened his own heart, and only later that God hardened it. God confirmed the choice Pharaoh kept making.", ["cole", "stuart"]],
       ["God's sovereign purpose", "Others stress that God announced the hardening beforehand to show His power (Romans 9:17-18), while Pharaoh remained fully responsible.", ["durham"]],
     ],
+    differ: "The question is who acted first. One view says Pharaoh hardened himself, and God then confirmed it. The other says God had planned it from the start, and Pharaoh was still to blame.",
     common: "All agree that Pharaoh was responsible for his actions and that God used even his stubbornness to show His glory and save His people.",
     bg: [
       ["A staff and a snake", "Moses' shepherd's staff becomes a snake and then a staff again (4:2-4). Pharaoh wore the cobra on his crown as a sign of royal power. In Moses' hand, the snake is under God's control.", "good", ["hoffmeier", "stuart"]],
@@ -250,6 +253,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["As counted", "Many take the number at face value, pointing to God's miraculous care in the wilderness and the census totals in Numbers 1 and 26 that agree.", ["stuart"]],
       ["Units or clans", "Others note that the Hebrew 'eleph can mean a clan or military unit, not only a thousand, which would give a smaller total.", ["kitchen", "cole"]],
     ],
+    differ: "One view says there were 600,000 men, so about two million people. The other says the Hebrew word can mean a clan, so the group was much smaller.",
     common: "All agree that a whole people left Egypt, that God fed and guided them, and that the exodus was the great saving event of the Old Testament.",
     refs: [["1CO.5", "1 Corinthians 5:7", "Christ our Passover"], ["JHN.19", "John 19:36", "Not a bone of Him shall be broken"], ["LUK.22", "Luke 22:7-20", "Jesus' last Passover"], ["1PE.1", "1 Peter 1:18-19", "Redeemed with precious blood, as of a lamb"]],
   },
@@ -267,6 +271,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["A sea of reeds", "Suph means reeds (Exodus 2:3). Some place the crossing at one of the lakes on Egypt's eastern border, such as the Bitter Lakes or Lake Timsah, which were still deep and wide enough to drown an army.", ["hoffmeier", "kitchen"]],
       ["\"What the LORD did for me\" (13:8)", "Jewish families still tell this story every spring at the Passover meal, called the Seder. Verse 8 tells parents what to say to their children. The book read at the meal teaches that each person should see themselves as though they had come out of Egypt too.", ["web_haggadah"], true],
     ],
+    differ: "One view says Israel crossed the Red Sea itself. The other says it was a lake of reeds near Egypt's border.",
     common: "Both views hold that God parted real waters and Israel crossed on dry ground. The question is where, not whether.",
     bg: [
       ["Not the way of the Philistines", "God did not lead Israel along the coast road, the shortest route, for \"if the people face war, they might change their minds and return to Egypt\" (13:17). Egyptian records describe that road, the \"Ways of Horus,\" lined with Egyptian forts. Remains of forts along it have been excavated in northern Sinai.", "strong", ["hoffmeier", "kitchen"]],
@@ -345,6 +350,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["In the southern Sinai Peninsula", "The traditional site, Jebel Musa, has been honored since at least the 300s AD, and the travel stages in Numbers 33 fit a southern route.", ["hoffmeier", "kitchen"]],
       ["Elsewhere in Sinai or in Arabia", "Others suggest a northern Sinai site, or a mountain in north-west Arabia, since Paul places Sinai \"in Arabia\" (Galatians 4:25) and Moses met God near Midian.", ["stuart"]],
     ],
+    differ: "One view puts the mountain in the south of the Sinai Peninsula, at Jebel Musa. The other puts it farther north or across the water in Arabia.",
     common: "All agree that God met Israel at a real mountain, gave His covenant there, and that the place matters less than the meeting.",
     bg: [
       ["Where is Mount Sinai?", "The traditional site is Jebel Musa in the south of the Sinai Peninsula, where St. Catherine's Monastery has stood since the 500s. Scholars have suggested other mountains, in northern Sinai or in Arabia, and no one can be sure. What matters is what God spoke there.", "good", ["hoffmeier", "kitchen"]],

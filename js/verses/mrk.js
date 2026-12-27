@@ -187,7 +187,7 @@ export default {
       text: "Nazareth had known Jesus for thirty years, and people there couldn't see past that. He was amazed that they didn't believe. Even so, He healed a few sick people.",
       sides: { ask: "Who were the brothers and sisters of Jesus?",
         share: "Christians agree that Jesus was born of the virgin Mary, that Mary is an example of faith, and that James, one of these brothers, became a leader in the church.",
-        differ: "Did Mary have other children after Jesus, or was He her only child?",
+        differ: "One view says Mary had other children after Jesus. The other says He was her only child.",
         views: [
           { say: "They were Mary and Joseph's own children", why: "That is the plain meaning of brothers and sisters. Matthew 1:25 also seems to say that Mary and Joseph lived as husband and wife after Jesus was born.", old: [] },
           { say: "They were relatives, and Jesus was Mary's only child", why: "The word for brothers could be used for cousins, or they may have been Joseph's children from an earlier marriage. Catholic and Orthodox Christians hold this, and so did Luther and Wesley.", old: [] },
@@ -565,7 +565,7 @@ export default {
       text: "The two oldest copies of Mark stop at verse 8, so many Bibles put these verses in brackets. Scholars and views explains why. Nearly everything here is told in the other Gospels or Acts. Verse 18 tells how God would protect His people. It isn't a dare to pick up snakes.",
       sides: { ask: "What does verse 16 say about baptism?",
         share: "Christians agree that Jesus asks us to believe and be baptized, that we are saved by His grace, and that nobody should put baptism off as if it didn't matter.",
-        differ: "Does this verse make baptism part of being saved, or does it rest on believing alone?",
+        differ: "One view says believing alone is what saves. The other says that being saved comes with believing and being baptized.",
         views: [
           { say: "Believing is what saves", why: "The second half of the verse speaks only of not believing. Baptism follows faith, as the first step of a new life.", today: [{ who: "John Piper", say: "Trusting Jesus is what joins us to Him. Baptism is how that trust is shown.", url: "https://www.desiringgod.org/interviews/is-baptism-necessary-for-salvation" }], old: [["gill", "\"Faith must precede baptism.\""]] },
           { say: "Believing and being baptized both come before being saved", why: "Jesus puts the two side by side, and people in Acts were baptized right away. His grace does the saving, and this is how we receive it.", today: [{ who: "Wes McAdams", say: "Baptism is how a person puts their belief in Jesus into action, so it belongs with believing.", url: "https://www.radicallychristian.com/p/what-does-baptism-have-to-do-with-salvation" }], old: [["johnson", "He joins \"faith in Christ and obedience to his command.\""]] },
