@@ -101,6 +101,7 @@ export default {
         ["johnson", "It is \"a temporary abode, in which we are camping during a journey.\""],
         ["gill", "Faith \"is the eye of the soul, by which it looks to Christ.\""],
       ],
+      today: [{ who: "Max Lucado", say: "We feel restless here because we were made for God. The best part of heaven will be seeing Him.", url: "https://maxlucado.com/heaven-gods-highest-hope/" }],
     },
     { v: [11, 17], head: "Brand new",
       text: "Christ's love is what keeps Paul going. If you belong to Jesus, you are somebody new. The old things have gone.",

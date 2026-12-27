@@ -192,7 +192,7 @@ export default {
       old: [
         ["gill", "Christ has a \"fervent love for his own glory\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The word \"child\" comes first in the Hebrew sentence. God's great answer came as a baby.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
+      today: [{ who: "Alistair Begg", say: "People can't make lasting peace with God on their own. Jesus, the Prince of Peace, makes it through the cross.", url: "https://www.truthforlife.org/resources/sermon/prince-of-peace/" }, { who: "Paul T. Butler", say: "The word \"child\" comes first in the Hebrew sentence. God's great answer came as a baby.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
     },
     { v: [8, 12], head: "We'll build it back better",
       text: "The northern kingdom is proud. When their brick houses fall, they say that they'll build finer ones out of stone. They never ask why the trouble came.",
@@ -1206,6 +1206,7 @@ export default {
         ["moody", "\"To die, yet to live.\""],
         ["spurgeon", "\"He who is numbered with us cannot condemn us.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "What happened at the cross was not an accident. Isaiah wrote about it long before, because God had planned it.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/8/2025/" }],
     },
   ],
   54: [

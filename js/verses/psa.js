@@ -508,7 +508,7 @@ export default {
         ["spurgeon", "\"We are slow to meet him, but he is never tardy in helping us.\""],
         ["rotherham", "\"The God of the mighty sea is also the God of the springs\""],
       ],
-      today: [{ who: "Bob Utley", say: "This psalm was behind Martin Luther's hymn \"A Mighty Fortress Is Our God.\"", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Max Lucado", say: "When life feels like a storm, look to God the way a sailor looks to a light on the shore. Be still and let God be God.", url: "https://maxlucado.com/listen/let-god/" }, { who: "Bob Utley", say: "This psalm was behind Martin Luther's hymn \"A Mighty Fortress Is Our God.\"", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   47: [
