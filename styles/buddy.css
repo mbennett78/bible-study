@@ -715,7 +715,7 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
     animation: buddy-offer 1.2s ease-in-out infinite alternate;
   }
   :root:not([data-graphics="simple"]) .buddy.chair.reading .buddy-head {
-    animation: buddy-read-nod 3.2s ease-in-out infinite;
+    animation: buddy-read-nod 3.2s ease-in-out 9;
     transform-box: view-box;
     transform-origin: 26px 32px;
   }
@@ -886,17 +886,18 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
 .buddy.sleeping .buddy-soft, .buddy.sleeping .buddy-flat, .buddy.sleeping .buddy-focus {
   display: none !important;
 }
+/* He reads along for half a minute, then holds still, so the phone can rest while someone reads. */
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-graphics="simple"]) .buddy.reading .buddy-readhold,
   :root:not([data-graphics="simple"]) .buddy.reading .buddy-book,
   :root:not([data-graphics="simple"]) .buddy.reading .buddy-book-flip,
   :root:not([data-graphics="simple"]) .buddy.reading .buddy-thumbs {
-    animation: buddy-book-bob 3.2s ease-in-out infinite;
+    animation: buddy-book-bob 3.2s ease-in-out 9;
     transform-box: view-box;
   }
   :root:not([data-graphics="simple"]) .buddy.reading .buddy-book-flip {
     display: inline;
-    animation: buddy-book-bob 3.2s ease-in-out infinite, buddy-page-turn 4.8s ease-in-out infinite;
+    animation: buddy-book-bob 3.2s ease-in-out 9, buddy-page-turn 4.8s ease-in-out 6;
   }
 }
 @keyframes buddy-book-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.4px; } }
