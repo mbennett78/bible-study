@@ -260,7 +260,7 @@ export default {
       old: [
         ["moody", "\"David was the only one who knew God would use him.\""],
       ],
-      today: [{ who: "Willard Winter", say: "David couldn't use Saul's armor. God wants us to be ourselves and use what He gave us.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel17.pdf" }],
+      today: [{ who: "Chuck Swindoll", say: "God had been shaping David in lonely, small jobs long before the giant. He takes His time with us as well.", url: "https://insight.org/resources/daily-devotional/individual/inner-qualities" }, { who: "Willard Winter", say: "David couldn't use Saul's armor. God wants us to be ourselves and use what He gave us.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel17.pdf" }],
     },
     { v: [41, 58], head: "The battle is God's",
       text: "David runs toward the giant with a sling. He wants the whole world to know that there is a God.",

@@ -31,7 +31,6 @@ import { openChapter, syncStudyWords } from "./reader.js";
 
 // Sets up the whole page, one part at a time.
 export function initSettings() {
-  renderLookCard();
   initSizeAndColor();
   initName();
   initPasscode();
@@ -51,11 +50,9 @@ function wireSwitch(id, on, save) {
   box.addEventListener("change", () => save(box.checked));
 }
 
-// A list or slider that changes how the page looks: shows the saved choice, then saves and
-// redraws when it changes.
-function wireLook(id, key, value, { event = "change", read = (v) => v } = {}) {
+// A list or slider that changes how the page looks: saves and redraws when it changes.
+function wireLook(id, key, { event = "change", read = (v) => v } = {}) {
   const field = $(id);
-  field.value = value;
   field.addEventListener(event, () => {
     store.set(key, read(field.value));
     applyAppearance();
@@ -66,14 +63,27 @@ function wireLook(id, key, value, { event = "change", read = (v) => v } = {}) {
 
 // Text size, light or dark, page width, button size and stronger contrast.
 function initSizeAndColor() {
-  wireLook("#textSize", "textSize", store.get("textSize"), { event: "input", read: Number });
-  wireLook("#theme", "theme", store.get("theme"));
-  wireLook("#pageWidth", "pageWidth", store.get("pageWidth") || "medium");
-  wireLook("#uiScale", "uiScale", String(store.get("uiScale") || 100), { read: Number });
+  wireLook("#textSize", "textSize", { event: "input", read: Number });
+  wireLook("#theme", "theme");
+  wireLook("#pageWidth", "pageWidth");
+  wireLook("#uiScale", "uiScale", { read: Number });
   wireSwitch("#contrastHigh", Boolean(store.get("contrast")), (on) => {
     store.set("contrast", on);
     applyAppearance();
   });
+  showSavedLook();
+}
+
+// Shows the saved choices under Appearance, and draws the page with them.
+export function showSavedLook() {
+  $("#textSize").value = store.get("textSize");
+  $("#theme").value = store.get("theme");
+  $("#pageWidth").value = store.get("pageWidth") || "medium";
+  $("#uiScale").value = String(store.get("uiScale") || 100);
+  $("#contrastHigh").checked = Boolean(store.get("contrast"));
+  $("#focusRead").checked = store.get("focusRead") !== false;
+  applyAppearance();
+  renderLookCard();
 }
 
 /* ---------- Account: name, and the privacy passcode ---------- */

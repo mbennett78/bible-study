@@ -336,7 +336,7 @@ export default {
         ["johnson", "\"The new Jerusalem will be painless, tearless, deathless, because it will be a sinless city.\""],
         ["gill", "\"nor will they die a natural death any more\""],
       ],
-      today: [{ who: "Mark Copeland", say: "New heavens and a new earth are described in a way that gives hope. The best part is that God lives with His people and comforts them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_21.htm" }],
+      today: [{ who: "David Jeremiah", say: "God will renew the earth until there is no sin or death in it. We will have real bodies and good things to do.", url: "https://www.davidjeremiah.org/age-of-signs/new-heaven-and-new-earth" }, { who: "Mark Copeland", say: "New heavens and a new earth are described in a way that gives hope. The best part is that God lives with His people and comforts them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_21.htm" }],
     },
     { v: [9, 27], head: "A shining city",
       text: "The city is huge and beautiful, and the gates are never shut. It has gates on every side.",
