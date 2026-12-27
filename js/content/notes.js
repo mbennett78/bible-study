@@ -769,9 +769,11 @@ export const NOTES = {
         { head: "Taken word for word", who: "Literal-ethics reading", src: ["davies"], text: "Some read commands like \"not to resist an evil person\" and \"turn to him the other also\" as strict rules, refusing all violence. Others read them as vivid sayings about giving up revenge, while still allowing just government and self-defense." },
         { head: "Where they agree", part: "agree", src: ["france", "keener"], text: "All agree that Jesus calls His followers to a changed heart, and that no one lives this way without God's help." },
         { head: "Where they differ", part: "differ", src: [], text: "One view says Jesus expects His followers to live this way now. Another says no one can, so the sermon shows us that we need grace. They also part over force: some say Christians may never use it, and others say Jesus was ruling out revenge, not self-defense or police." },
+        { head: "What Gandhi said about this sermon", other: true, src: ["web_gandhi"], text: "Mahatma Gandhi, a Hindu leader in India, said that the Sermon on the Mount \"went straight to my heart.\" He admired Jesus as one of the great teachers, but he said that he was not a Christian. Christians believe that Jesus is more than a teacher: He is the Son of God." },
       ] },
     ],
     sources: {
+      web_gandhi: { text: "Mahatma Gandhi and Sermon on the Mount, mkgandhi.org", url: "https://www.mkgandhi.org/articles/mahatma-gandhi-and-sermon-on-the-mount.php" },
       france: "R. T. France, The Gospel of Matthew, New International Commentary on the New Testament (Eerdmans, 2007).",
       davies: "W. D. Davies and Dale C. Allison, The Gospel According to Saint Matthew, vol. 1, International Critical Commentary (T&T Clark, 1988).",
       keener: "Craig S. Keener, The Gospel of Matthew: A Socio-Rhetorical Commentary (Eerdmans, 2009).",
