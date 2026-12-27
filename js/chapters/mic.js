@@ -74,6 +74,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "baker"] }, {
       ["Micah drew on Isaiah, or the reverse", "Some hold one contemporary quoted the other, since both preached in Judah in the same years.", ["smithR"]],
       ["Both drew on an older song", "Others suggest both prophets used an earlier, well-known oracle from worship at the temple.", ["waltke", "baker"]],
     ],
+    differ: "One view says one prophet quoted the other. The other says both were quoting an older song.",
     common: "Either way, two prophets independently stood behind the same promise of a world at peace under God's teaching.",
     bg: [
       ["Swords into plowshares", "Micah 4:1-3 and Isaiah 2:2-4 share almost the same words: nations streaming to God's mountain and beating swords into plowshares. Micah adds, \"Each man will sit under his own vine and under his own fig tree, with no one to frighten him\" (4:4).", "strong", ["waltke", "smithR"]],

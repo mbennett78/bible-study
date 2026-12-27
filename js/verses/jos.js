@@ -84,7 +84,7 @@ export default {
       text: "Joshua sees a man with a sword and asks whose side he is on. The man says that he has come as captain of the LORD's army, and Joshua bows down.",
       sides: { ask: "Who is the commander of the LORD's army?",
         share: "Christians agree that God came close to Joshua before a hard battle, and that Joshua was standing on holy ground.",
-        differ: "Was this God Himself, or an angel sent by God?",
+        differ: "One view says this was God the Son. The other says it was an angel He sent.",
         views: [
           { say: "This was the Son of God, before He was born in Bethlehem", why: "Joshua bows down and isn't told to stop, though angels in the Bible refuse worship. The ground is holy, as it was for Moses at the burning bush.", today: [{ who: "David Guzik", say: "He accepted worship and made the ground holy, so this was God the Son.", url: "https://enduringword.com/bible-commentary/joshua-5/" }], old: [] },
           { say: "This was a mighty angel who spoke for God", why: "The Bible shows angels leading God's armies, such as Michael. Joshua was honoring the One who sent him.", old: [] },

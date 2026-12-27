@@ -433,7 +433,7 @@ export default {
       text: "This is one of the hardest chapters in the Bible, and it's all right to find it troubling. Christians have thought about it in different ways for a long time.",
       sides: { ask: "How do Christians read the wars in these books?",
         share: "Christians agree that these wars belonged to one time and place, that nobody should copy them today, and that Jesus taught us to love our enemies.",
-        differ: "Did these wars happen just as told, are the words bigger than the events, or should we say that we don't know?",
+        differ: "The first view says it happened just as told. The second says war stories of that time used words bigger than the events. The third says we don't fully know.",
         views: [
           { say: "It happened as written, and God was judging great wrong", why: "God is always fair. He had waited a very long time, and then He used Israel to judge nations for the harm they did.", today: [{ who: "Greg Koukl", say: "God was judging terrible wrongs, such as killing children for idols. It wasn't about anyone's race.", url: "https://alt.str.org/w/the-canaanites-genocide-or-judgment-" }], old: [] },
           { say: "It uses the big language of ancient war stories", why: "Writers then said \"all\" when they meant a great win, and later chapters still speak of people who lived. So they think that far fewer died than it sounds.", today: [{ who: "Paul Copan & Matthew Flannagan", say: "Words like these were a normal way to report a victory, not an exact count.", url: "https://www.equip.org/articles/israel-commanded-commit-genocide/" }], old: [] },
