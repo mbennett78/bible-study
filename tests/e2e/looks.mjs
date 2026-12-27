@@ -7,7 +7,7 @@ const site = await serve();
 const browser = await chromium.launch();
 const NOW = "2026-12-25T13:00:00",
   AFTER = "2027-01-02T09:00:00";
-const look = (page) => page.evaluate(() => document.documentElement.dataset.style || "sage");
+const look = (page) => page.evaluate(() => document.documentElement.dataset.style);
 // The colors, and the pictures at the top of every page, must be the same look.
 const headers = (page) =>
   page.evaluate(async () => {
@@ -18,7 +18,7 @@ const headers = (page) =>
       const s = d.querySelector(".scene");
       return `${s.getAttribute("class")} ${s.getAttribute("aria-label")}`;
     };
-    const want = kind(headerScene(document.documentElement.dataset.style || "sage")),
+    const want = kind(headerScene(document.documentElement.dataset.style)),
       wrong = [];
     for (const [tab, view] of [
       ["home", "home"],
@@ -100,7 +100,7 @@ const runs = {
       await page.waitForTimeout(150);
     }
     const AZ =
-      "Animated: Crosses, Animated: Fish Basket, Animated: Fishing Boat, Animated: For kids, Animated: Spring Garden, Classic: Chapel, Classic: Lighthouse, Portrait: Holy Land, Portrait: Mountain Lake, Portrait: Mountains, Portrait: Purple Flowers, Seasonal Changes, Easter, Thanksgiving, Nativity, Christmas";
+      "Animated: Crosses, Animated: Fish Basket, Animated: Fishing Boat, Animated: For kids, Classic: Chapel, Classic: Lighthouse, Portrait: Holy Land, Portrait: Mountain Lake, Portrait: Mountains, Portrait: Purple Flowers, Seasonal Changes, Easter, Thanksgiving, Nativity, Christmas";
     const names = (sel) =>
       page.$$eval(sel, (o) =>
         o
@@ -219,13 +219,13 @@ const runs = {
       (await look(third.page)) === "lighthouse",
       await look(third.page),
     );
-    await pick(phone.page, "sage");
+    await pick(phone.page, "chapel");
     await backUp(phone.page);
     await backUp(ipad.page);
     await reopen(ipad.page);
     check(
       "each device keeps the look picked on it",
-      (await look(ipad.page)) === "lighthouse" && (await look(phone.page)) === "sage",
+      (await look(ipad.page)) === "lighthouse" && (await look(phone.page)) === "chapel",
     );
     for (const d of [phone, ipad, third]) await d.ctx.close();
   },

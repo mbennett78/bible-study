@@ -75,7 +75,7 @@ export default {
       today: [{ who: "Thomas H. Olbricht", say: "Paul lists old habits to put to death, and Olbricht points out that greed is treated as a kind of idol worship.", url: "https://digitalcommons.pepperdine.edu/leaven/vol15/iss2/5" }],
     },
     { v: [12, 17], head: "Put on love",
-      text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful.",
+      text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful. For how churches see singing with instruments, look at Ephesians 5.",
       old: [
         ["gill", "Love is \"the upper garment.\""],
         ["johnson", "\"All the Christian graces are bound together in love.\""],

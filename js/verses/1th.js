@@ -82,9 +82,10 @@ export default {
       text: "Some of their friends had died, and they were afraid that those friends would miss out. Paul says no. They will be raised first, and we will all be with the Lord forever. We can be sad when someone dies, and we still have hope. Background tells about the word \"meet.\"",
       sides: { replaces: true, ask: "When will believers be caught up?",
         share: "Christians agree that Jesus is coming back, that the dead in Christ will rise, and that we will always be with Him. They agree that Paul wrote this to comfort people.",
+        differ: "Is this one return of Jesus, or two separate events with a time of trouble between them?",
         views: [
-          { say: "Before a time of great trouble", why: "Jesus gathers His people first, and then a time of great tribulation comes on the earth. After that, He comes back for everyone to see.", old: [] },
-          { say: "When Jesus comes back for all to see", why: "This is one coming, at the end of the troubles or the end of history. Believers rise to meet Him, the way people went out to welcome a king, and they come back with Him.", src: ["weima", "green", "fee12"], old: [["johnson", "\"All the church, the saints of past ages, and the saints of the last age, shall ascend together to meet the Lord.\""]] },
+          { say: "Believers are taken before a time of great trouble", why: "This is called the rapture. Jesus gathers His people first, then come years of great tribulation. After that He returns for everyone to see.", today: [{ who: "David Jeremiah", say: "The rapture comes before the tribulation, and it is a different event from Jesus' return to earth.", url: "https://www.davidjeremiah.org/rapture" }], old: [] },
+          { say: "Believers meet Jesus on the one day He returns", why: "There is no separate, earlier coming. Believers rise to meet Him the way a city went out to welcome its king, and they come back with Him.", src: ["weima", "green", "fee12"], today: [{ who: "Sam Storms", say: "After years of study he left the view that a separate rapture comes first. He now expects one return of Jesus.", url: "https://www.thegospelcoalition.org/article/why-i-changed-my-mind-about-the-millennium/" }], old: [["johnson", "\"All the church, the saints of past ages, and the saints of the last age, shall ascend together to meet the Lord.\""]] },
         ] },
       old: [
         ["gill", "\"Their souls are with him.\""],

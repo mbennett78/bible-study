@@ -103,7 +103,7 @@ export async function backupNow() {
 //   3. The study, Home, reading and journal screens, whichever is open.
 function afterSync() {
   try {
-    if ((document.documentElement.dataset.style || "sage") !== store.get("style")) applyAppearance(); // a look picked on another device
+    if (document.documentElement.dataset.style !== store.get("style")) applyAppearance(); // a look picked on another device
     // Read further on another device: have that chapter ready, unless they're reading here now.
     const place = store.get("place"),
       here = store.get("last");

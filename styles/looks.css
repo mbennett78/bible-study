@@ -23,11 +23,16 @@
   color-scheme: light;
 }
 
-/* Calm looks stay perfectly still unless Lively pictures is chosen. */
-:root[data-still]:not([data-graphics="full"]) *, :root[data-still]:not([data-graphics="full"]) *::before,
-:root[data-still]:not([data-graphics="full"]) *::after {
+/* Calm looks stay perfectly still when someone chose Still or Text only. */
+:root[data-still]:is([data-graphics="simple"], [data-graphics="none"]) *,
+:root[data-still]:is([data-graphics="simple"], [data-graphics="none"]) *::before,
+:root[data-still]:is([data-graphics="simple"], [data-graphics="none"]) *::after {
   animation: none !important;
   transition: none !important;
+}
+/* Until someone chooses, only the look's own pictures and borders hold still. */
+:root[data-graphics="still"] :is(.scene, .scene-band, .fish-strip, .flourish, .corner-sprig, #vines, .nat-scene) * {
+  animation: none !important;
 }
 :root[data-still] .mascot, :root[data-still] #confetti { display: none !important; }
 .cl-sky-top { stop-color: #e6e3de; }
@@ -157,7 +162,7 @@
   border-radius: 0;
 }
 
-/* ---------- Still and seasonal looks: Sage, Nativity, Easter, Thanksgiving, Christmas ---------- */
+/* ---------- Still and seasonal looks: Nativity, Easter, Thanksgiving, Christmas ---------- */
 :root[data-style="nativity"] {
   /* navy night, desert beige, stable brown, palm green, star gold */
   --page: #141d34;
@@ -677,7 +682,7 @@ div.season-scene .season-fill {
 .fam-acts { flex-wrap: wrap; }
 
 /* Dark mode: the frame, menus and page stay charcoal, and what people read sits on light panels. */
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) {
+:is(:root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) {
   --bg: #f1ede4;
   --surface: #fbf8f1;
   --text: #2a2723;
@@ -694,16 +699,16 @@ div.season-scene .season-fill {
   color-scheme: light;
   background: var(--surface);
 }
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view {
+:is(:root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .view {
   background: #3a3835;
 }
-:is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head {
+:is(:root[data-style="masculine"], :root[data-style="animated"])[data-theme="dark"] .daily-card .dy-head {
   --text: var(--on-page);
   --muted: var(--on-page-muted);
   --accent: var(--on-page);
 }
 @media (prefers-color-scheme: dark) {
-  :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) {
+  :is(:root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) :is(.reader, .daily-card, .notes-card, .tool-card, .path-card, .book-intro, .card, .diary-card, .notes-page, .knowledge, .ps-row, #journalSearch, #notesSearch) {
     --bg: #f1ede4;
     --surface: #fbf8f1;
     --text: #2a2723;
@@ -720,10 +725,10 @@ div.season-scene .season-fill {
     color-scheme: light;
     background: var(--surface);
   }
-  :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view {
+  :is(:root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .view {
     background: #3a3835;
   }
-  :is(:root:not([data-style]), :root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head {
+  :is(:root[data-style="masculine"], :root[data-style="animated"]):not([data-theme="light"]) .daily-card .dy-head {
     --text: var(--on-page);
     --muted: var(--on-page-muted);
     --accent: var(--on-page);

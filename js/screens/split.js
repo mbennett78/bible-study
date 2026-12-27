@@ -409,14 +409,19 @@ export function viewsContent({ section, intro, more }) {
 // chapter's usual study notes. `more` turns a view's source keys into links.
 export function splitContent({ title, chapter, full, books, usual, more = () => "" }) {
   const quotes = (old = []) => old.map(([k, t]) => `<p><b>${esc(books[k].who)}:</b> ${esc(t)}</p>`).join("");
+  const lessons = (list = []) =>
+    list
+      .map(
+        (x) =>
+          `<p><b>${esc(x.who)}:</b> ${esc(x.say)} <a href="${esc(x.url)}" target="_blank" rel="noopener">Open the full lesson</a></p>`,
+      )
+      .join("");
   const today = (list) =>
-    list?.length
-      ? `<details><summary>Free teaching online</summary>${list.map((x) => `<p><b>${esc(x.who)}:</b> ${esc(x.say)} <a href="${esc(x.url)}" target="_blank" rel="noopener">Open the full lesson</a></p>`).join("")}</details>`
-      : "";
-  // What the writers share always comes before where they part.
+    list?.length ? `<details><summary>Free teaching online</summary>${lessons(list)}</details>` : "";
+  // What the writers share comes first, then the difference in a sentence, then each view in turn.
   const sides = (s) =>
     s
-      ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}${more(w.src)}</details>`).join("")}</div>`
+      ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4><p>${esc(s.differ)}</p>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}${lessons(w.today)}${more(w.src)}</details>`).join("")}</div>`
       : "";
   const refOf = (n) => `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`;
   const keys = (n) => [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])].map(([k]) => k);
@@ -446,7 +451,7 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
         head: n.head,
         html: `<p>${esc(n.text)}</p>${sides(n.sides)}${n.old?.length ? `<details><summary>${n.sides ? "More from the writers" : "What preachers and teachers said"}</summary>${quotes(n.old)}</details>` : ""}${today(n.today)}`,
       })),
-      foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The preachers' and teachers' books are free for anyone to use. Words in quotation marks after a writer's name are theirs; the rest is a summary. Under "Free teaching online" we only summarize, and link to the teacher's own website.</p>${Object.keys(
+      foot: `<details class="sp-sources"><summary>Where these notes come from</summary><p>The main notes are written for this app. The preachers' and teachers' books are free for anyone to use. Words in quotation marks after a writer's name are theirs; the rest is a summary. Where there is a link to a teacher or magazine of today, we only summarize, and the link opens the website it came from.</p>${Object.keys(
         books,
       )
         .filter((k) => full.some((n) => keys(n).includes(k)))

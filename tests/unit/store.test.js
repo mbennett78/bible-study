@@ -21,10 +21,27 @@ test("old saved data is migrated without losing progress", async () => {
     }),
   );
   const { store } = await import(`../../js/core/store.js?m=${Date.now()}`);
-  assert.equal(store.get("style"), "sage");
+  assert.equal(store.get("style"), "classic");
   assert.ok(store.isRead("JHN", 3));
   assert.equal(store.journalFor("JHN", 3), "Born again");
-  assert.equal(store.get("dataVersion"), 2);
+  assert.equal(store.get("dataVersion"), 3);
+});
+
+test("someone on the retired Spring Garden lands on Crosses, even in Christmas week", async () => {
+  globalThis.__today = "2026-12-28T12:00:00";
+  mem.set(
+    "bible-study:v1",
+    JSON.stringify({ dataVersion: 2, style: "sage", graphics: "simple", name: "Ann" }),
+  );
+  const { store } = await import(`../../js/core/store.js?retired=${Date.now()}`);
+  assert.equal(store.get("style"), "classic");
+  assert.equal(store.get("graphics"), "simple");
+  assert.equal(store.get("name"), "Ann");
+  // An older copy from another device can't bring it back.
+  mem.clear();
+  const { store: fresh } = await import(`../../js/core/store.js?retired2=${Date.now()}`);
+  fresh.mergeFrom({ style: "sage", lookPicked: true }, { settings: true });
+  assert.equal(fresh.get("style"), "classic");
 });
 
 test("a new person starts with the Classic look and the defaults", async () => {

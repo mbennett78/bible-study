@@ -184,9 +184,10 @@ export default {
       text: "Jesus says that He is what we are really hungry for. \"The one who comes to Me I will never drive away.\"",
       sides: { ask: "How do people come to Jesus?",
         share: "Christians agree that we could never find our own way to God, that the Father draws people to His Son, and that Jesus turns away no one who comes.",
+        differ: "Will everyone the Father draws surely come, or can a person say no?",
         views: [
-          { say: "The Father gives them to the Son", why: "God in His love chose His people, and all of them will come. It is His work from start to finish, so they are safe.", old: [["gill", "By \"all\" Jesus doesn't mean \"every individual of mankind.\""]] },
-          { say: "God draws and we answer", why: "God calls everyone through His word, and each person is truly free to say yes or no.", old: [["johnson", "There are \"the human will to come and the divine drawing.\""]] },
+          { say: "Everyone the Father draws will come", why: "God chose His people in love and gave them to His Son. No one comes unless He draws them, and none of them will be lost.", today: [{ who: "John Piper", say: "The Father gives people to Jesus first. That is why they come.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [["gill", "By \"all\" Jesus doesn't mean \"every individual of mankind.\""]] },
+          { say: "God draws everyone, and each person can say yes or no", why: "Verse 45 says how He draws, by teaching. Jesus also said that He would draw everyone to Himself (John 12:32). The first move is God's, and the answer is ours.", today: [{ who: "Jack Cottrell", say: "God's drawing is real and we need it, but He draws all people, and we can refuse.", url: "https://jackcottrell.com/john-665-and-calvinism/" }], old: [["johnson", "There are \"the human will to come and the divine drawing.\""]] },
         ] },
       old: [
         ["moody", "Bread is \"the commonest article of food on our tables.\""],
@@ -318,9 +319,10 @@ export default {
       text: "It is winter, at the Feast of Dedication. Jesus says that His sheep hear His voice, and that no one can pull them out of His hand or His Father's. \"I and the Father are one.\"",
       sides: { ask: "What does this promise mean?",
         share: "Christians agree that nothing and no one is strong enough to take us from Jesus, that eternal life is His gift, and that His sheep listen to Him and follow.",
+        differ: "Both agree that no one can take us from Jesus. They differ on whether we can walk away ourselves.",
         views: [
-          { say: "His sheep are safe for good", why: "Eternal life doesn't end, and both the Son and the Father are holding on.", old: [["gill", "This life of grace \"issues in eternal life.\""]] },
-          { say: "He keeps those who stay with Him", why: "No enemy can take us away. We go on listening and following, and we don't walk off on our own.", old: [["johnson", "The promise is \"to his sheep.\""]] },
+          { say: "A true believer can never be lost", why: "Eternal life doesn't end. Both the Son and the Father are holding on, and that holds us even against ourselves.", today: [{ who: "Adrian Rogers", say: "Satan can't snatch a believer from God's hand. If he could, he would have done it already.", url: "https://www.lwf.org/daily-devotions/satan-cannot-snatch-you" }], old: [["gill", "This life of grace \"issues in eternal life.\""]] },
+          { say: "A believer is safe while following Jesus, but can choose to leave", why: "No enemy can take us away. But His sheep are the ones who keep listening and following, and He doesn't force anyone to stay.", today: [{ who: "Wes McAdams", say: "This is a promise about outside enemies. It doesn't say that we can't walk away.", url: "https://www.radicallychristian.com/p/can-christians-lose-their-salvation-what-does-the-bible-say" }], old: [["johnson", "The promise is \"to his sheep.\""]] },
         ] },
       old: [
         ["moody", "\"Christ's sheep have two marks\" and one is that \"they follow me.\""],
@@ -409,9 +411,10 @@ export default {
       text: "If our Lord got down on His knees to serve, none of us is too important to do it.",
       sides: { ask: "Should Christians still wash each other's feet?",
         share: "Christians agree that Jesus gave us an example, that no job is beneath us, and that love shows itself in serving.",
+        differ: "Did Jesus mean the act itself, or what the act stood for?",
         views: [
-          { say: "Yes, as a service in church", why: "Some churches do just what He did at their regular worship, and many others do it on the Thursday before Easter.", old: [] },
-          { say: "By serving in everyday ways", why: "Foot washing was a needed kindness in those days. We follow Him when we do the humble jobs that people need now.", old: [] },
+          { say: "Yes, churches should really wash feet", why: "Jesus said to do as He had done. Some churches do it at their regular worship, and many do it on the Thursday before Easter.", old: [] },
+          { say: "No, He meant that we should serve each other humbly", why: "Washing feet was a needed kindness when people walked dusty roads in sandals. We obey Him by doing the humble jobs people need now.", today: [{ who: "Wayne Jackson", say: "Foot washing was the everyday kindness of that time. The lasting lesson is humble service.", url: "https://christiancourier.com/articles/did-jesus-institute-ceremonial-feet-washing" }], old: [] },
         ] },
       old: [
         ["johnson", "He calls us to \"the example of humility, self-sacrifice, and service to others.\""],
@@ -610,9 +613,10 @@ export default {
       text: "The doors are locked, and suddenly Jesus is there. He doesn't scold them for running away. He gives them peace, and a job to do.",
       sides: { ask: "What does verse 23 say about forgiving sins?",
         share: "Christians agree that only God can forgive sins, that forgiveness comes through Jesus, and that He sent His followers out with that good news.",
+        differ: "Does the church announce God's forgiveness, or did Jesus also give some ministers the authority to forgive in His name?",
         views: [
-          { say: "The church announces it", why: "When we share the good news, we can promise people that God forgives everyone who turns to Him.", old: [["fourfold", "They were to \"go forth and proclaim its provisions.\""]] },
-          { say: "Jesus gave it to be passed on through His ministers", why: "Catholic and Orthodox Christians, and some others, hear these words when they confess their sins to a priest, who forgives in Jesus' name.", old: [] },
+          { say: "The church announces it, and God does the forgiving", why: "All His followers can promise that God forgives anyone who turns to Him. No one needs a priest in between.", old: [["fourfold", "They were to \"go forth and proclaim its provisions.\""]] },
+          { say: "Priests forgive in Jesus' name, with authority He gave", why: "Catholic and Orthodox Christians, and some others, believe that He gave this to the apostles to pass on. They hear these words when they confess their sins to a priest.", old: [] },
         ] },
       old: [],
     },

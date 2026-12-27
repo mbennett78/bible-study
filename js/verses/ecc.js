@@ -154,9 +154,10 @@ export default {
       text: "Everyone dies someday, so don't waste today. Enjoy your food, wear your nice clothes, love your family and do your work with all your might.",
       sides: { ask: "What does \"the dead know nothing\" mean (verse 5)?",
         share: "Christians agree that God takes care of those who die trusting Him, and that He will raise the dead.",
+        differ: "Are people who die trusting Jesus awake with Him now, or asleep until He returns?",
         views: [
-          { say: "It's about this world", why: "Many say that he only means that the dead don't know or take part in what goes on here \"under the sun.\" They believe that a person who trusts Jesus is with Him right away (Philippians 1:23).", old: [] },
-          { say: "They're asleep until Jesus comes", why: "Some Christians understand death as a deep sleep. The next thing a person knows is waking up when Jesus comes back (1 Thessalonians 4:13-16).", old: [] },
+          { say: "They are awake with Jesus right away", why: "This verse only speaks of life here \"under the sun.\" Paul expected to be with Christ as soon as he died (Philippians 1:23).", old: [] },
+          { say: "They are asleep until Jesus returns", why: "They take this verse as it stands. Paul also calls the dead those who sleep. The next thing they know will be the voice of Jesus (1 Thessalonians 4:13-16).", old: [] },
         ] },
       old: [
         ["spurgeon", "\"One good deed is more worth than a thousand\""],
