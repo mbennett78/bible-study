@@ -23,8 +23,6 @@ export const hills = (y = 120, [back, mid, front] = ["#c9c98a", "#a9b46c", "#d9b
   `<path d="M0 ${y + 4} C 60 ${y - 26}, 120 ${y - 22}, 180 ${y - 4} S 300 ${y - 26}, 360 ${y - 2} L 360 200 L 0 200 Z" fill="${back}"/>
   <path d="M0 ${y + 24} C 80 ${y + 6}, 150 ${y + 12}, 220 ${y + 18} S 320 ${y + 12}, 360 ${y + 18} L 360 200 L 0 200 Z" fill="${mid}"/>
   <path d="M0 ${y + 42} C 100 ${y + 30}, 260 ${y + 34}, 360 ${y + 40} L 360 200 L 0 200 Z" fill="${front}"/>`;
-export const DESERT = ["#e3c08a", "#d6a86c", "#ecd3a0"];
-export const EVENING = ["#5d6a86", "#4a5a68", "#6e6a62"];
 
 // A room: a plaster wall, a floor, and an arched window at (x, y) if asked, by day or by night.
 export const room = (wall = ["#f0ddb8", "#e2c594"], floor = "#b98d5c", at = null, night = false) => `${fade(wall)}
@@ -52,7 +50,6 @@ export const water = (y = 130, color = "#6fb1cf", light = "#b5dcea") => {
   return `<path d="${crest(0)} L 420 200 L -60 200 Z" fill="${color}"/><path d="${crest(0)}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".75"/>
   <path d="${crest(20)}" fill="none" stroke="${light}" stroke-width="2.4" opacity=".8"/><path d="${crest(42)}" fill="none" stroke="${light}" stroke-width="2.4" opacity=".6"/>`;
 };
-export const STORMY = ["#44667f", "#8fb0c2"];
 
 // A wooden fishing boat; (x, y) is the middle of its rim, so people stand behind it.
 export const boat = (x, y, s = 1) => place(x, y, s, `<path d="M-104 -14 C -96 40, -60 48, 0 48 C 60 48, 96 40, 108 -18 C 90 -4, 60 0, 0 0 C -60 0, -90 -2, -104 -14 Z" fill="#a86d3c" ${line}/>
