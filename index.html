@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="styles/print.css">
   <link rel="stylesheet" href="styles/buddy.css">
   <link rel="stylesheet" href="styles/games.css">
+  <link rel="stylesheet" href="styles/season-art.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/pictures.css">
   <link rel="stylesheet" href="styles/moving-stories.css">
@@ -75,14 +76,19 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>
     </button>
     </div>
-    <!-- Jump, the open passages, and Split screen: this row stays in view while reading and on the
-         Bible study pages, like frozen rows. -->
-    <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and split screen">
+    <!-- Jump, the open passages, and the three ways to read: this stays in view while reading and on
+         the Bible study pages, like frozen rows. -->
+    <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and how to read">
       <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to another passage"><svg class="jump-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><strong>Jump<span class="jump-more"> to another passage</span></strong></button>
       <div class="pass-tabs" id="passTabs"></div>
       <!-- Only on phones held sideways, where the ＋ Note tab has no room on the right edge -->
       <button type="button" class="jump-btn note-btn" data-note-here aria-label="Add a note"><strong>＋ Note</strong></button>
-      <button type="button" class="jump-btn split-btn" id="splitBtn" aria-label="Split screen" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span><strong>Split<span class="split-more"> screen</span></strong></button>
+      <!-- How to read: a bar of its own under the row on phones and upright tablets, and at its right end on wide screens -->
+      <div class="read-mode" role="group" aria-label="How to read">
+        <button type="button" data-readmode="plain" aria-pressed="false"><span class="rm-pic" aria-hidden="true">📖</span> Bible only</button>
+        <button type="button" data-readmode="study" aria-pressed="true"><span class="rm-pic" aria-hidden="true">🎓</span> Study Bible</button>
+        <button type="button" data-readmode="split" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span> Split screen</button>
+      </div>
     </div>
   </header>
 
@@ -124,11 +130,6 @@
     <!-- Read -->
     <section id="view-read" class="view" aria-label="Read">
       <h1 class="sr-only">Read the Bible</h1>
-      <div class="read-mode" role="group" aria-label="How to read">
-        <button type="button" data-readmode="plain" aria-pressed="false"><span class="rm-pic" aria-hidden="true">📖</span> Bible only</button>
-        <button type="button" data-readmode="study" aria-pressed="true"><span class="rm-pic" aria-hidden="true">🎓</span> Study Bible</button>
-        <button type="button" data-readmode="split" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span> Split screen</button>
-      </div>
       <div class="path-banner" id="pathBanner" hidden></div>
       <div class="done-line" id="doneTop" role="status" hidden></div>
       <div class="study-btns" id="studyBtns" role="group" aria-label="Study this passage">
@@ -192,6 +193,10 @@
           <span class="tool-icon" aria-hidden="true">?</span>
           <span><strong>Quick check</strong><small id="triviaHint">A few questions on what you just read</small></span>
         </button>
+        <details class="tool-card" id="devotionBox" hidden>
+          <summary><span class="tool-icon" aria-hidden="true">💭</span><span><strong>Devotional</strong><small id="devotionHint">A few questions to think about, alone or together</small></span></summary>
+          <div id="devotionInner"></div>
+        </details>
         <button class="tool-card" id="watchBtn" hidden>
           <span class="tool-icon" aria-hidden="true">🎬</span>
           <span><strong id="watchTitle">Videos</strong><small id="watchHint"></small></span>
@@ -246,7 +251,7 @@
       <div data-seg-panel="favorites" hidden><div id="verseMarksList"></div><div id="favList"></div></div>
       <div data-seg-panel="journal" hidden>
         <div id="diaryToday"></div>
-        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
+        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><button type="button" class="small" data-print-choose="journal">☑ Choose what to print</button><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
         <label class="notes-find journal-find"><span class="sr-only">Search my journal</span><input id="journalSearch" type="search" placeholder="🔍 Search my journal" autocomplete="off"></label>
         <div id="journalList"></div>
       </div>
@@ -269,7 +274,7 @@
       <label class="notes-find"><span class="sr-only">Search my notes</span><input id="notesSearch" type="search" placeholder="🔍 Search my notes" autocomplete="off"></label>
       <div class="journal-filter notes-filter" id="notesFilter" role="group" aria-label="Show"></div>
       <div class="notes-by" id="notesBy" role="group" aria-label="Show my notes"><button type="button" data-by="date" aria-pressed="true">By date</button><button type="button" data-by="study" aria-pressed="false">By study</button><button type="button" data-by="passage" aria-pressed="false">By book and chapter</button><span class="wr-pick">On <span id="notesPick"></span></span></div>
-      <div class="row notes-print-row"><button type="button" class="small" id="printNotes" hidden>🖨 Print all my notes</button><label class="print-with"><input type="checkbox" id="printWithJournal"> Include my journal entries</label><button type="button" class="small" id="chooseNotes" hidden>☑ Choose which to print</button></div>
+      <div class="row notes-print-row"><button type="button" class="small" id="printNotes" hidden>🖨 Print all my notes</button><button type="button" class="small" id="chooseNotes" data-print-choose="notes" hidden>☑ Choose what to print</button></div>
       <div class="notes-page" id="notesPage">
         <p class="np-plus" aria-hidden="true"><span>＋ Add a note</span></p>
         <div class="np-kinds notes-new" role="group" aria-label="Add a note">

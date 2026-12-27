@@ -301,16 +301,15 @@ export function syncStudyWords() {
 export function setReadMode(mode) {
   store.set("readMode", mode);
   document.body.classList.toggle("plain-reading", mode !== "study");
-  document
-    .querySelectorAll("[data-readmode]")
-    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === mode)));
-  markSplitBtn();
+  markReadMode();
 }
 
-// The Split screen button under the header shows an ✕ while the split screen is on the page.
-export function markSplitBtn() {
-  const on = store.get("readMode") === "split" && !$("#view-read").hidden;
-  $("#splitBtn").setAttribute("aria-pressed", String(on));
+// Lights up the way they are reading now. On the Bible study pages nothing is lit: no chapter is open.
+export function markReadMode() {
+  const now = $("#view-read").hidden ? "" : store.get("readMode");
+  document
+    .querySelectorAll("[data-readmode]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === now)));
 }
 
 // Links to the sources behind a note.

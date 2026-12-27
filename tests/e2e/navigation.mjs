@@ -119,8 +119,8 @@ try {
       (await page.$eval("#jumpBtn", (b) => getComputedStyle(b).borderTopStyle === "solid")),
   );
   check(
-    "open passages is one slim row in the header",
-    await page.evaluate(() => document.querySelector(".topbar #passBar").offsetHeight <= 56),
+    "open passages and the three ways to read stay slim in the header",
+    await page.evaluate(() => document.querySelector(".topbar #passBar").offsetHeight <= 104),
   );
   check(
     "the study buttons are in color, between two lines",

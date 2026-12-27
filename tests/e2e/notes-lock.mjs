@@ -119,6 +119,15 @@ try {
     const body = () => page.evaluate(() => document.body.textContent);
     await go("notes");
     says("Notes shows the number pad", await page.isVisible("#notesList .keypad"));
+    await page.evaluate(() => document.querySelector("[data-print-choose=journal]").click());
+    for (const pick of ["both", "each"]) await page.click(`.print-chooser [data-value=${pick}]`);
+    says(
+      "choosing what to print shows nothing that's locked, and offers to unlock",
+      !(await page.$(".print-chooser [data-each]")) &&
+        (await page.isVisible(".print-chooser [data-unlock]")) &&
+        (await page.isDisabled(".print-chooser [data-go]")),
+    );
+    await page.click(".print-chooser .ws-close");
     says(
       "searching, printing and adding are put away",
       !(await page.isVisible("#notesSearch")) &&

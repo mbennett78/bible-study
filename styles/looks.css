@@ -841,3 +841,10 @@ div.season-scene .season-fill {
 @media (min-width: 1000px) and (min-aspect-ratio: 13 / 10) {
   :root[data-style="golden"] .view .landscape-scene .painting { transform: translateY(32px); }
 }
+
+/* Resting pictures: out of sight, or behind an open window (js/screens/lively.js) */
+.resting, .resting *,
+:root.covered :is(.scene, .fish-strip, .flourish, .corner-sprig, .moving-story, .picture-book, #vines, #mascot, .tool-icon):not(dialog *),
+:root.covered :is(.scene, .fish-strip, .flourish, .corner-sprig, .moving-story, .picture-book, #vines, #mascot, .tool-icon):not(dialog *) * {
+  animation-play-state: paused !important;
+}
