@@ -46,6 +46,8 @@
 | `js/games/quest.js` | Bible Spin, with family duels |
 | `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
+| `js/content/devotionals.js`, `js/devotionals/`, `js/screens/devotional.js` | The devotional under a chapter: its questions, one file per book, loaded on demand, and the page that saves the answers |
+| `js/screens/split-writing.js` | Writing notes and journal entries in the split screen |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
 | `js/screens/maps.js`, `js/screens/places.js`, `js/content/map-places.js` | The maps: drawing them, choosing each chapter's views, and the names, settings and routes they use |
 | `js/screens/everything-written.js` | My notes and Everything I've written: the list, and the box for a quick new note |

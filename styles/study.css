@@ -1314,3 +1314,101 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
   font-size: var(--reading-size);
 }
 .sp-body .sp-words p { font-size: inherit; line-height: inherit; }
+
+/* The devotional: thought questions, a short reading, and a box under each question. The same page is
+   used in the card under a chapter and in the split screen. */
+#devotionBox { min-width: 0; }
+#devotionBox[hidden] { display: none; }
+/* Soft yellow once started, soft green when finished, and no color before that. !important because the
+   dark looks give every card a paper of its own (looks.css). */
+#devotionBox[data-status="started"] { --dv-paper: color-mix(in srgb, #e3b341 15%, var(--surface)); background: var(--dv-paper) !important; border-color: color-mix(in srgb, #e3b341 60%, var(--line)) !important; }
+#devotionBox[data-status="done"] { --dv-paper: color-mix(in srgb, #4c9a5f 15%, var(--surface)); background: var(--dv-paper) !important; border-color: color-mix(in srgb, #4c9a5f 60%, var(--line)) !important; }
+.devotional { font-size: max(1rem, calc(var(--reading-size) * .88)); line-height: 1.55; }
+.devotional > h3, .dv-read h3 { margin: 14px 0 4px; font-family: var(--serif); font-size: 1.3em; line-height: 1.3; }
+.devotional p { margin: 0 0 8px; }
+.dv-top {
+  position: sticky;
+  top: var(--top-h, 62px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  background: var(--dv-paper, var(--surface));
+}
+.devotional .dv-end [hidden] { display: none; }
+.dv-pick { display: flex; flex: 1; gap: 8px; min-width: 0; }
+.dv-top .ws-close { flex: none; }
+.dv-pick button, .dv-keep button:not(.dv-trash, .wr-gone), .dv-finish, .dv-acts button, .is-skipped button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--box, var(--accent));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dv-pick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.dv-q { margin: 14px 0 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.devotional .dv-about { margin: 0 0 4px; color: var(--accent); font-size: .92rem; font-weight: 700; }
+.dv-blip { color: var(--muted); }
+.dv-blip small { white-space: nowrap; }
+.dv-blip a, .dv-more a, .dv-bible a { color: var(--accent); font-weight: 700; }
+.devotional .dv-ask { margin-bottom: 10px; font-weight: 600; }
+@media (max-width: 440px) {
+  .dv-top { gap: 6px; }
+  .dv-pick { gap: 6px; }
+  .dv-pick button { padding: 4px 10px; border-radius: 16px; font-size: .9rem; line-height: 1.2; }
+  .dv-q { padding: 12px 10px; }
+}
+@media (max-width: 360px) { .dv-pick button { padding: 4px 7px; font-size: .8rem; } }
+/* 16px or larger, or an iPhone zooms in on the box. */
+.dv-q textarea, #spText {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--box, var(--line));
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: max(16px, 1em);
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content;
+  min-height: 4.4em;
+  max-height: 60vh;
+}
+.dv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.dv-acts { display: flex; gap: 8px; }
+.dv-acts[hidden], .dv-write[hidden] { display: none; }
+.dv-acts button { padding: 4px 14px; font-size: .95rem; font-weight: 600; }
+.dv-acts [data-dv-skip], .is-skipped button { border-color: transparent; background: none; color: var(--muted); }
+.dv-q.is-skipped { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; background: none; border-style: dashed; }
+.devotional .is-skipped .dv-ask { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--muted); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.is-skipped button { flex: none; padding: 4px 10px; font-size: .92rem; font-weight: 700; text-decoration: underline; }
+.dv-finish { display: block; width: 100%; margin: 18px 0 0; }
+.devotional .dv-done { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 0; padding: 4px 6px 4px 16px; border-radius: 14px; background: color-mix(in srgb, #4c9a5f 24%, var(--surface)); }
+.dv-done button { min-height: 44px; padding: 4px 12px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.dv-extra, .dv-keep { margin-top: 14px; }
+:is(.dv-extra, .dv-keep) > summary { display: list-item !important; min-height: 44px; padding: 10px 0; list-style: disclosure-closed inside !important; color: var(--accent); font-weight: 700; cursor: pointer; }
+:is(.dv-extra, .dv-keep)[open] > summary { list-style-type: disclosure-open !important; }
+.dv-row [role="status"] { margin-right: auto; color: var(--muted); font-size: .92rem; }
+.dv-trash { min-height: 44px; padding: 6px 12px; border: 0; background: none; color: #9b3b2e; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.dv-row .wr-gone { min-height: 44px; border-radius: 999px; }
+.dv-q .wr-undo { position: static; }
+.dv-read { margin: 22px 0 0; padding: 16px; border-radius: 14px; background: var(--accent-soft); }
+.dv-read h3 { margin-top: 0; }
+.dv-read blockquote { margin: 8px 0 12px; font-family: var(--serif); font-size: 1.12em; }
+.dv-read cite { display: block; color: var(--muted); font-family: var(--sans); font-size: .9rem; font-style: normal; }
+.dv-read p:last-child { margin-bottom: 0; }
+.dv-keep button { margin: 0 8px 8px 0; }
+.devotional .dv-more { margin-top: 18px; }
+.devotional .dv-bible { color: var(--muted); font-size: .85rem; font-style: italic; }
+.sp-write { padding: 4px 2px; }
+.sp-write-about { display: block; margin-bottom: 6px; font-weight: 700; }
+.sp-write h3 { margin: 18px 0 4px; font-size: 1.1rem; }
+.sp-write .wr-new-row { margin-top: 8px; }
