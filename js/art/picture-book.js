@@ -35,6 +35,8 @@ export const someone = (name, x, options = {}) => {
 };
 // Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
 export const paint = (svg, options = {}) => ({ svg, ...options });
+// A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
+export const backdrop = (place) => ({ place });
 
 function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, wait = 0 }) {
   const width = wide ? size * 1.2 : size;
@@ -49,6 +51,7 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
   return parts.map((item, i) => {
+    if (item.place) return `<img class="pb-place" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
       const { box = "", art, shade } = item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
       const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       if (times.length) {

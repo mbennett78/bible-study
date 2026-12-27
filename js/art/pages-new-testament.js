@@ -1,6 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
-import { paint, pictureBook, put, someone, storybook } from "./picture-book.js";
+import { backdrop, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import {
   DESERT, EVENING, STORMY, beam, boat, cave, cityWall, crosses, flames, hills, house, room, sail, shadow, sky, stable, table, tomb, water,
 } from "./scenery.js";
@@ -10,7 +10,7 @@ const from = (dx, by = 45) => ({ "0": [dx], [`${by}-100`]: [0] });
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
-const town = () => put("jerusalem_dusty_street", 180, 276, 340, { ...air, wide: true });
+const town = () => backdrop("ancient_city_street");
 // A face that changes: `before` until `start`, then `after`.
 const turns = (before, after, x, start, options = {}) => [
   someone(before, x, { ...options, at: leaves(start, start + 10) }), someone(after, x, { ...options, at: shows(start - 4, start + 6) }),
@@ -29,7 +29,7 @@ const annunciation = (chapter) =>
       put("angel_standing", 262, 168, 118, { ...air, loop: "float", at: { "0-8": [0, -30, 0], "30-100": [0, 0, 1] } }),
       someone("mary_startled", 100, { size: 114, at: leaves(50, 58) }), someone("mary_attentive", 100, { size: 114, at: shows(48, 56) }),
     ] },
-    { from: 39, words: "Mary visits Elizabeth, and Elizabeth is full of joy.", seconds: 11, parts: [paint(sky("day")), paint(hills(108)), put("olive_tree", 40, 160, 104, { loop: "sway" }), put("sun", 314, 60, 54, { ...air, loop: "twinkle" }), someone("mary", 128, { size: 112, at: from(-120, 45) }), someone("elizabeth_greeting_mary", 236, { flip: true, size: 114 })] },
+    { from: 39, words: "Mary visits Elizabeth, and Elizabeth is full of joy.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("mary", 128, { size: 112, at: from(-120, 45) }), someone("elizabeth_greeting_mary", 236, { flip: true, size: 114 })] },
     { from: 57, words: "Elizabeth’s baby is born. Zechariah writes that his name is John, and then he can talk again.", seconds: 11, parts: [paint(room(undefined, undefined, [180, 74])), someone("zechariah_writing_tablet", 98, { size: 114, at: leaves(55, 62) }), someone("zechariah_thankful", 98, { size: 114, at: shows(53, 60) }), someone("elizabeth_prayerful_gratitude", 268, { size: 112 }), put("baby_basket", 182, 198, 74, { loop: "sway" })] },
   ]);
 
@@ -67,7 +67,7 @@ const birth = (chapter) =>
       someone("man_green", 62, { size: 106, at: from(-130, 40) }), someone("youth_rust", 312, { size: 94, flip: true, at: from(130, 45) }), put("lamb", 108, 198, 42, { loop: "breathe", at: from(-150, 50) }),
     ] },
     { from: 41, words: "When Jesus is twelve, He sits with the teachers in the temple.", seconds: 11, parts: [
-      paint(room(["#efe0c4", "#dcc094"], "#a98763")), ...[24, 336].map((x) => paint(`<path d="M${x - 13} 160 V 20 h26 V 160 Z" fill="#f6ecd6" stroke="#5b3a1e" stroke-width="2"/><path d="M${x - 18} 20 h36 M${x - 18} 160 h36" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/>`)),
+      backdrop("temple_courtyard"),
       someone("elder_red", 84, { size: 108 }), someone("jesus_boy_listening", 184, { size: 116, y: 192 }), someone("man_blue", 284, { flip: true, size: 108 }), put("scroll", 236, 197, 36),
     ] },
   ], 1);
@@ -97,7 +97,8 @@ const magi = (chapter) =>
 // (Matthew 3:13-17).
 const baptism = (chapter) =>
   storybook(chapter, "baptism", "John the Baptist stands in the Jordan River. Jesus comes to be baptized. A light shines from heaven and a dove comes down.", [
-    { from: { "MAT.3": 1, "MRK.1": 1, "LUK.3": 1 }, words: "John baptizes people in the Jordan River, and Jesus comes too.", seconds: 8, parts: [paint(sky("day")), put("jordan_river", 180, 262, 330, { ...air, wide: true }), someone("john_the_baptist", 112, { size: 112 }), someone("jesus", 250, { size: 110, at: from(130, 65) })] },
+    { from: { "MAT.3": 1, "MRK.1": 1 }, words: "John lives in the wilderness and eats locusts and wild honey. He tells people to turn back to God.", seconds: 9, parts: [backdrop("wilderness_desert_road"), put("john_baptist_locust_food", 180, 190, 126, { loop: "breathe" })] },
+    { from: { "MAT.3": 5, "MRK.1": 5, "LUK.3": 1 }, words: "John baptizes people in the Jordan River, and Jesus comes too.", seconds: 8, parts: [paint(sky("day")), put("jordan_river", 180, 262, 330, { ...air, wide: true }), someone("john_the_baptist", 112, { size: 112 }), someone("jesus", 250, { size: 110, at: from(130, 65) })] },
     { from: { "MAT.3": 16, "MRK.1": 10, "LUK.3": 21 }, words: "The Spirit comes down like a dove, and a voice speaks from heaven.", seconds: 14, parts: [
       paint(sky("day")), paint(hills(94)), put("tree_grove", 40, 142, 96, { loop: "sway" }), put("tree_grove", 330, 140, 86, { loop: "sway", wait: 2 }), paint(water(132), { loop: "drift" }),
       paint(beam(214, 150), { at: shows(35, 58) }), someone("john_the_baptist", 124, { ...air, y: 192, size: 112 }), someone("jesus", 214, { ...air, y: 190, size: 112, at: { "0": [0, 0], "12-22": [0, 46], "38-100": [0, 0] } }),
@@ -109,7 +110,7 @@ const baptism = (chapter) =>
 const sermon = () =>
   pictureBook("sermon", "Jesus goes up on a hillside and teaches many people. He tells them to look at the birds and the wildflowers, which God cares for.", [
     { seconds: 11, parts: [paint(sky("day")), put("mount_of_olives", 180, 270, 336, { ...air, wide: true }), someone("jesus_sitting_talking", 180, { y: 160, size: 104 }), someone("ruth", 48, { size: 92 }), someone("peter", 104, { y: 199, size: 84 }), someone("man_green", 258, { y: 199, size: 88, flip: true }), someone("leah", 320, { size: 92, flip: true })] },
-    { seconds: 11, parts: [paint(sky("day")), paint(hills(112)), someone("jesus", 180, { size: 112 }), put("wildflowers", 86, 196, 88, { loop: "sway" }), put("wildflowers", 288, 194, 80, { loop: "sway", wait: 2 }), put("sparrow", 270, 76, 46, { ...air, loop: "float", at: from(120, 40) }), put("sparrow", 84, 92, 40, { ...air, flip: true, loop: "float", wait: 2, at: from(-120, 50) })] },
+    { seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 180, { size: 112 }), put("wildflowers", 86, 196, 88, { loop: "sway" }), put("wildflowers", 288, 194, 80, { loop: "sway", wait: 2 }), put("sparrow", 270, 76, 46, { ...air, loop: "float", at: from(120, 40) }), put("sparrow", 84, 92, 40, { ...air, flip: true, loop: "float", wait: 2, at: from(-120, 50) })] },
   ]);
 
 // The boat fills in the storm while Jesus sleeps; the disciples are afraid. He tells the wind and
@@ -146,9 +147,9 @@ const walksOnWater = (chapter) =>
 // Five loaves and two fish feed over five thousand, with twelve baskets left (John 6:5-13).
 const loaves = (chapter) =>
   storybook(chapter, "loaves", "A boy gives his small lunch of bread and fish. Jesus thanks God, and there is enough for the whole crowd, with baskets left over.", [
-    { from: { "MRK.6": 1, "LUK.9": 1, "JHN.6": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [paint(sky("day")), put("sea_of_galilee", 180, 264, 330, { ...air, wide: true }), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82, at: from(-120, 45) }), put("loaves_and_fish", 164, 197, 46, { at: shows(45, 58) }), someone("peter", 312, { size: 104, flip: true })] },
+    { from: { "MRK.6": 1, "LUK.9": 1, "JHN.6": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82, at: from(-120, 45) }), put("loaves_and_fish", 164, 197, 46, { at: shows(45, 58) }), someone("peter", 312, { size: 104, flip: true })] },
     { from: { "MRK.6": 41, "LUK.9": 16, "JHN.6": 11 }, words: "Jesus thanks God for the food, and everyone has enough, with twelve baskets left over.", seconds: 14, parts: [
-      paint(sky("day")), paint(hills(98)), someone("jesus", 180, { y: 160, size: 102 }), someone("man_green", 74, { y: 168, size: 82 }), someone("youth_rust", 128, { y: 164, size: 74 }), someone("man_blue", 244, { y: 166, size: 80, flip: true }), someone("elder_red", 304, { y: 168, size: 84, flip: true }), someone("ruth", 34, { size: 84 }), someone("rachel", 328, { size: 84, flip: true }),
+      backdrop("green_pasture"), someone("jesus", 180, { y: 160, size: 102 }), someone("man_green", 74, { y: 168, size: 82 }), someone("youth_rust", 128, { y: 164, size: 74 }), someone("man_blue", 244, { y: 166, size: 80, flip: true }), someone("elder_red", 304, { y: 168, size: 84, flip: true }), someone("ruth", 34, { size: 84 }), someone("rachel", 328, { size: 84, flip: true }),
       ...[92, 150, 208, 266].map((x, i) => put("loaves_and_fish", x, 199, 48, { at: { [`0-${15 + i * 12}`]: [0, 6, 0, 0.6], [`${27 + i * 12}-100`]: [0, 0, 1, 1] } })),
     ] },
   ]);
@@ -167,7 +168,7 @@ const fourThousand = () =>
 const breakfast = (chapter) =>
   storybook(chapter, "breakfast", "Early in the morning Jesus stands on the shore, alive again. His friends in the boat catch a great many fish. On the beach Jesus has a warm fire, with fish and bread for breakfast.", [
     { from: 1, words: "Jesus stands on the shore, alive again. His friends catch a great many fish.", seconds: 10, parts: [paint(sky("dawn")), put("sun", 312, 82, 60, { ...air, loop: "twinkle" }), paint(water(112), { loop: "drift" }), put("peter", 214, 140, 64, { ...air, loop: "breathe" }), put("john_apostle", 262, 140, 62, { ...air, flip: true, loop: "breathe" }), paint(boat(238, 124, 0.72), { loop: "float" }), ...[[196, 170], [240, 176], [284, 170]].map(([x, y], i) => put("fish", x, y, 28, { ...air, loop: "float", wait: i, at: shows(30 + i * 8, 48 + i * 8) })), paint(`<path d="M-20 200 V 142 C 50 138, 110 160, 170 200 Z" fill="#ecd3a0"/>`), someone("jesus", 66, { size: 108 }), put("campfire", 122, 198, 34, { ...air, loop: "flicker" })] },
-    { from: 9, words: "On the beach there is a warm fire. Jesus gives them bread and fish for breakfast.", seconds: 12, parts: [paint(sky("dawn")), paint(water(108), { loop: "drift" }), paint(hills(126, ["#d9bd85", "#c9b27c", "#ecd3a0"])), someone("jesus", 104, { size: 112 }), someone("peter", 252, { size: 106, flip: true }), someone("john_apostle", 318, { size: 100, flip: true }), put("campfire", 176, 194, 52, { ...air, loop: "flicker" }), put("loaves_and_fish", 214, 199, 42)] },
+    { from: 9, words: "On the beach there is a warm fire. Jesus gives them bread and fish for breakfast.", seconds: 12, parts: [backdrop("sea_of_galilee"), someone("jesus", 104, { size: 112 }), someone("peter", 252, { size: 106, flip: true }), someone("john_apostle", 318, { size: 100, flip: true }), put("campfire", 176, 194, 52, { ...air, loop: "flicker" }), put("loaves_and_fish", 214, 199, 42)] },
   ]);
 
 // Jesus helps the tired fishermen catch more fish than their nets can hold (Luke 5:4-10).
@@ -184,9 +185,9 @@ const nets = (chapter) =>
 // "Let the little children come to Me" (Mark 10:13-16).
 const children = (chapter) =>
   storybook(chapter, "children", "Families bring their children to Jesus. The disciples try to send them away. Jesus welcomes the children, and He blesses them.", [
-    { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [paint(sky("day")), paint(hills(110)), put("fig_tree", 316, 162, 116, { loop: "sway" }), someone("jesus", 256, { size: 110 }), someone("peter", 188, { flip: true, size: 104 }), someone("ruth_sad", 40, { size: 104 }), someone("samuel_boy_sad", 98, { size: 76 }), someone("isaac_sad", 136, { size: 74 })] },
+    { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter", 188, { flip: true, size: 104 }), someone("ruth_sad", 40, { size: 104 }), someone("samuel_boy_sad", 98, { size: 76 }), someone("isaac_sad", 136, { size: 74 })] },
     { from: { "MAT.19": 14, "MRK.10": 14, "LUK.18": 16 }, words: "Jesus says to let the children come to Him.", seconds: 14, parts: [
-      paint(sky("day")), paint(hills(110)), put("fig_tree", 316, 162, 116, { loop: "sway" }), put("wildflowers", 40, 178, 54, { loop: "sway" }), someone("jesus_blessing_children", 180, { size: 116 }),
+      backdrop("flat_roof_home"), someone("jesus_blessing_children", 180, { size: 116 }),
       someone("samuel_boy", 124, { size: 78, at: from(-110, 30) }), someone("isaac", 236, { size: 78, flip: true, at: from(130, 35) }), someone("youth_rust", 78, { size: 80, at: from(-110, 42) }), someone("ruth", 312, { size: 98, flip: true }), put("lamb", 280, 199, 38, { loop: "breathe", at: from(120, 45) }),
     ] },
   ]);
@@ -194,34 +195,34 @@ const children = (chapter) =>
 // Zacchaeus climbs a tree to see Jesus, who comes to his house; he gives back what he took (Luke 19:1-9).
 const zacchaeus = (chapter) =>
   storybook(chapter, "zacchaeus", "Zacchaeus is too short to see over the crowd, so he climbs a tree. Jesus looks up and says He is coming to his house. Zacchaeus is glad, and he promises to give back what he took.", [
-    { from: 1, words: "Zacchaeus is too short to see over the crowd, so he climbs a tree to see Jesus.", seconds: 13, parts: [
-      paint(sky("day")), paint(hills(110)), put("man_blue", 278, 84, 62, { ...air, flip: true, loop: "breathe", at: { "0": [-30, 88], "14": [0, 70], "38-100": [0, 0] } }), put("fig_tree", 280, 186, 156, { loop: "sway" }),
-      someone("man_green", 44, { size: 98 }), someone("elder_red", 94, { size: 102 }), someone("jesus", 176, { size: 112, at: from(-190, 60) }),
-    ] },
-    { from: 6, words: "Jesus comes to his house. Zacchaeus is glad, and he promises to give back what he took.", seconds: 10, parts: [paint(room(undefined, undefined, [180, 72])), someone("jesus", 92, { size: 112 }), someone("man_blue", 268, { flip: true, size: 88 }), paint(table(180, 192, 104))] },
+    { from: 1, words: "Zacchaeus wants to see Jesus, but he is too short to see over the crowd.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green", 250, { size: 106 }), someone("elder_red", 312, { size: 106, flip: true }), someone("young_woman_standing_gold", 194, { size: 98 }), someone("zacchaeus_standing_upward_gaze", 100, { size: 84 })] },
+    { from: 4, words: "He runs ahead and climbs a tree. Jesus looks up and tells him to come down.", seconds: 11, parts: [backdrop("ancient_city_street"), put("zacchaeus_perched_sycamore", 268, 190, 172), someone("jesus", 116, { size: 112, at: from(-150, 50) }), someone("man_green", 38, { size: 98 })] },
+    { from: 6, words: "Jesus comes to his house. Zacchaeus is glad, and he promises to give back what he took.", seconds: 10, parts: [paint(room(undefined, undefined, [180, 72])), someone("jesus", 92, { size: 112 }), someone("zacchaeus_joyful", 270, { flip: true, size: 92 }), paint(table(180, 192, 104))] },
   ]);
 
 // A hurt man is passed by twice; a Samaritan stops, cares for him and takes him to an inn (Luke 10:30-35).
 const samaritan = (chapter) =>
   storybook(chapter, "samaritan", "A man lies hurt beside the road, and others walk past him. A Samaritan stops, takes care of him, and brings him on his donkey to an inn to rest.", [
-    { from: 1, words: "Jesus tells a story. A man lies hurt beside the road, and others walk past him.", seconds: 11, parts: [paint(sky("day")), paint(hills(106, DESERT)), put("stones", 326, 172, 66), someone("elder_red", 60, { y: 162, size: 82, loop: "walk", at: { "0": [-90], "100": [330] } }), someone("man_blue", 50, { y: 162, size: 80, loop: "walk", at: { "0-20": [-110], "100": [250] } }), someone("youth_rust_sad", 214, { asleep: true, size: 88, y: 194, at: { "0-100": [0, -6, 1, 1, -62] } })] },
-    { from: 33, words: "A Samaritan stops and takes care of him.", seconds: 11, parts: [paint(sky("day")), paint(hills(106, DESERT)), put("stones", 326, 172, 66), put("donkey", 44, 184, 96, { loop: "breathe" }), someone("man_green_sad", 134, { size: 108, at: from(-140, 35) }), someone("youth_rust_sad", 222, { size: 88 }), put("water_pitcher", 178, 198, 34, { at: shows(40, 52) }), put("blanket", 266, 199, 38, { at: shows(50, 62) })] },
-    { from: 35, words: "He asks the man at the inn to look after him until he comes back.", seconds: 9, parts: [paint(sky("dusk")), town(), someone("man_green", 206, { size: 110 }), someone("youth_rust", 138, { size: 92 }), put("donkey", 62, 192, 90, { loop: "breathe" }), someone("man_blue", 302, { flip: true, size: 104 })] },
+    { from: 1, words: "Jesus tells a story. A man lies hurt beside the road, and others walk past him.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("stones", 326, 172, 66), someone("elder_red", 60, { y: 162, size: 82, loop: "walk", at: { "0": [-90], "100": [330] } }), someone("man_blue", 50, { y: 162, size: 80, loop: "walk", at: { "0-20": [-110], "100": [250] } }), someone("youth_rust_sad", 214, { asleep: true, size: 88, y: 194, at: { "0-100": [0, -6, 1, 1, -62] } })] },
+    { from: 33, words: "A Samaritan stops and takes care of him.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("stones", 326, 172, 66), put("donkey", 44, 184, 96, { loop: "breathe" }), someone("man_green_sad", 134, { size: 108, at: from(-140, 35) }), someone("youth_rust_sad", 222, { size: 88 }), put("water_pitcher", 178, 198, 34, { at: shows(40, 52) }), put("blanket", 266, 199, 38, { at: shows(50, 62) })] },
+    { from: 35, words: "He asks the man at the inn to look after him until he comes back.", seconds: 9, parts: [town(), someone("man_green", 206, { size: 110 }), someone("youth_rust", 138, { size: 92 }), put("donkey", 62, 192, 90, { loop: "breathe" }), someone("man_blue", 302, { flip: true, size: 104 })] },
+    { from: 38, words: "Martha is busy with all the work. Her sister Mary sits and listens to Jesus, and He says Mary has chosen well.", seconds: 11, parts: [paint(room(undefined, undefined, [60, 72])), someone("jesus_sitting_talking", 196, { size: 112 }), put("mary_of_bethany_listening", 104, 192, 116, { loop: "breathe" }), someone("martha_serving", 304, { size: 118, flip: true })] },
   ]);
 
 // A son leaves home, spends everything and is hungry, and comes back. His father sees him far off,
 // runs and hugs him, and there is a feast (Luke 15:13-24).
 const prodigal = (chapter) =>
   storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
-    { from: 1, words: "Jesus tells a story. A son leaves home and wastes all his money, and now he is hungry and alone.", seconds: 8, parts: [paint(sky("dusk")), paint(hills(110, DESERT)), put("stones", 300, 176, 68), someone("youth_rust_sad", 170, { size: 104 })] },
-    { from: 18, words: "The son starts home. His father sees him far away, runs to him and hugs him.", seconds: 13, parts: [paint(sky("day")), paint(hills(108)), put("bethlehem", 316, 146, 96, { ...air, wide: true }), put("olive_tree", 30, 158, 96, { loop: "sway" }), someone("youth_rust_sad", 142, { size: 96, loop: "walk", at: from(-130, 50) }), someone("elder_red", 198, { size: 114, flip: true, loop: "walk", at: from(130, 42) })] },
+    { from: 1, words: "Jesus tells a story. A son takes his share of the money, goes far away and wastes it all.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elder_red_sad", 60, { size: 108 }), someone("youth_rust", 250, { size: 98, loop: "walk", at: from(-120, 90) })] },
+    { from: 14, words: "Now he has nothing. He feeds pigs, and he is so hungry that their food looks good to him.", seconds: 9, parts: [paint(sky("dusk")), paint(hills(110, DESERT)), put("pig_adult", 66, 178, 80, { loop: "breathe" }), put("pig_adult", 300, 182, 86, { flip: true, loop: "breathe", wait: 2 }), someone("youth_rust_sad", 178, { size: 104 }), put("piglet", 116, 198, 54, { loop: "breathe", wait: 1 }), put("piglet", 246, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
+    { from: 18, words: "The son starts home. His father sees him far away, runs to him and hugs him.", seconds: 13, parts: [backdrop("flat_roof_home"), someone("youth_rust_sad", 142, { size: 96, loop: "walk", at: from(-130, 50) }), someone("elder_red", 198, { size: 114, flip: true, loop: "walk", at: from(130, 42) })] },
     { from: 22, words: "The family celebrates, for the son who was lost has come home.", seconds: 9, parts: [paint(room(undefined, undefined, [60, 76])), someone("elder_red", 128, { size: 112 }), someone("youth_rust", 204, { size: 98 }), paint(table(284, 192, 120)), someone("ruth", 334, { flip: true, size: 104 })] },
   ]);
 
 // The good shepherd cares for His sheep (Psalm 23; John 10:11-14), beside quiet water.
 const sheep = () =>
   pictureBook("sheep", "A shepherd cares for his sheep on green grass beside quiet water. One little lamb is by itself, and he goes and brings it back to the others.", [
-    { seconds: 11, parts: [paint(sky("day")), paint(hills(108, ["#c9d08a", "#9fb766", "#b7c873"])), put("river", 300, 176, 104, air), put("tree_grove", 40, 152, 96, { loop: "sway" }), someone("jesus", 176, { size: 112 }), put("lamb", 104, 192, 60, { loop: "breathe" }), put("lamb", 236, 198, 56, { flip: true, loop: "breathe", wait: 2 }), put("lamb", 58, 197, 46, { loop: "breathe", wait: 4 })] },
+    { seconds: 11, parts: [backdrop("green_pasture"), put("river", 312, 178, 104, air), someone("jesus", 176, { size: 112 }), put("lamb", 104, 192, 60, { loop: "breathe" }), put("lamb", 236, 198, 56, { flip: true, loop: "breathe", wait: 2 }), put("lamb", 58, 197, 46, { loop: "breathe", wait: 4 })] },
     { seconds: 12, parts: [
       paint(sky("dusk")), paint(hills(108, EVENING)), put("rocky_ground", 296, 184, 96), put("lamb", 300, 178, 46, { ...air, loop: "breathe", at: { "0-50": [0], "85-100": [-104, 12] } }), someone("jesus", 146, { size: 112, loop: "walk", at: { "0": [-120], "45-55": [70], "90-100": [0] } }),
     ] },
@@ -231,22 +232,18 @@ const sheep = () =>
 const cana = (chapter) =>
   storybook(chapter, "cana", "At a wedding the wine runs out, and Mary tells Jesus. He asks the servants to fill the big stone jars with water, and the water becomes good wine.", [
     { from: 1, words: "At a wedding the wine runs out, and Mary tells Jesus.", seconds: 9, parts: [paint(room(["#f3dcc2", "#e2bd94"], "#a9795a", [46, 74])), paint(`<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`), someone("mary_sad", 118, { size: 108 }), someone("jesus", 206, { size: 112 }), someone("man_blue", 304, { flip: true, size: 104 })] },
-    { from: 6, words: "Servants fill six big stone jars with water, and Jesus makes it into good wine.", seconds: 13, parts: [
-      paint(room(["#f3dcc2", "#e2bd94"], "#a9795a")), paint(`<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`), someone("jesus", 70, { size: 112 }), someone("man_green", 316, { flip: true, y: 180, size: 102 }), someone("youth_rust", 262, { flip: true, y: 178, size: 92 }),
-      ...[130, 168, 206].map((x) => put("water_pitcher", x, 178, 48)), ...[146, 186, 226].map((x) => put("water_pitcher", x, 198, 54)),
-      ...[146, 186, 226].map((x, i) => paint(`<ellipse cx="${x - 3}" cy="149" rx="10" ry="3.4" fill="#8e2f4a"/><path d="M${x + 6} 138 l3 -8 M${x - 4} 136 v-9 M${x - 14} 139 l-4 -7" stroke="#ffe680" stroke-width="2.4" stroke-linecap="round"/>`, { at: shows(35 + i * 10, 47 + i * 10) })),
-    ] },
+    { from: 5, words: "Mary tells the servants to do whatever Jesus says.", seconds: 8, parts: [paint(room(["#f3dcc2", "#e2bd94"], "#a9795a")), paint(`<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`), someone("jesus", 58, { size: 110 }), put("mary_cana_directing", 158, 188, 114, { loop: "breathe" }), someone("youth_rust", 262, { size: 92, flip: true }), someone("man_green", 326, { size: 104, flip: true })] },
+    { from: 7, words: "Servants fill six big stone jars with water, and Jesus makes it into good wine.", seconds: 13, parts: [backdrop("cana_wedding")] },
   ]);
 
 // Jesus rides a young donkey into Jerusalem, with cloaks and branches on the road (Matthew 21:6-9; John 12:13).
-const palm = (x, y, turn) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M0 0 C 8 -16, 10 -32, 6 -48" stroke="#5d7a34" stroke-width="3" fill="none"/>${[-10, -20, -30, -40].map((v) => `<path d="M7 ${v} q -16 -2 -20 -14 q 14 0 20 14 q 16 -4 18 -16 q -14 2 -18 16" fill="#7fa547" stroke="#4d6a2a" stroke-width="1"/>`).join("")}</g>`;
-const palms = () =>
-  pictureBook("palms", "Jesus rides into Jerusalem on a young donkey. People lay cloaks on the road, wave palm branches and shout for joy.", [
-    { seconds: 16, parts: [
-      paint(sky("day")), town(), paint(`<path d="M60 194 q 30 -12 62 -2 q 34 -10 70 0 q 32 -10 72 2 L 262 200 H 60 Z" fill="#b4613f" opacity=".85"/><path d="M122 192 q 34 -10 70 0 L 190 200 H 124 Z" fill="#5b7fa6"/>`),
-      paint(palm(76, 124, -8), { loop: "sway" }), paint(palm(316, 122, 10), { loop: "sway" }), someone("man_green", 44, { y: 176, size: 96 }), someone("youth_rust", 330, { y: 178, size: 90, flip: true }),
-      put("jesus", 184, 168, 100, { ...air, loop: "float", at: { "0": [-60], "100": [24] } }), put("donkey_foal", 192, 196, 100, { loop: "walk", at: { "0": [-60], "100": [24] } }),
-      someone("ruth", 84, { size: 84 }), someone("isaac", 282, { size: 72, y: 198, flip: true }),
+const palms = (chapter) =>
+  storybook(chapter, "palms", "Jesus sends two disciples to bring a young donkey. He rides it into Jerusalem. People lay cloaks and branches on the road and shout for joy.", [
+    { from: { "MAT.21": 1, "MRK.11": 1 }, words: "Jesus sends two of His disciples to bring Him a young donkey.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 84, { size: 112 }), someone("john_apostle", 268, { size: 98, at: { "0-15": [-90], "70-100": [0] } }), someone("peter", 322, { size: 100, at: { "0-15": [-90], "70-100": [0] } })] },
+    { from: { "MAT.21": 7, "MRK.11": 7, "JHN.12": 12 }, words: "He rides into Jerusalem. People lay cloaks and branches on the road and shout, “Hosanna!”", seconds: 13, parts: [
+      backdrop("ancient_fortress_gate"), paint(`<path d="M60 194 q 30 -12 62 -2 q 34 -10 70 0 q 32 -10 72 2 L 262 200 H 60 Z" fill="#b4613f" opacity=".85"/><path d="M122 192 q 34 -10 70 0 L 190 200 H 124 Z" fill="#5b7fa6"/>`),
+      someone("young_man_joyful", 46, { y: 176, size: 88 }), someone("young_woman_joyful_blue", 316, { y: 176, size: 88, flip: true }), put("palm_branch", 84, 140, 50, { ...air, loop: "sway" }), put("palm_branch", 280, 140, 50, { ...air, flip: true, loop: "sway", wait: 2 }),
+      put("jesus_on_donkey", 180, 194, 124, { at: from(-90, 90) }), someone("isaac", 262, { size: 72, y: 199, flip: true }), put("palm_branch", 112, 200, 40, { ...air }),
     ] },
   ]);
 
@@ -257,7 +254,7 @@ const supper = (chapter) =>
       paint(room(["#c9a57c", "#a37e58"], "#7d5a40")), put("oil_lamp", 40, 80, 34, { ...air, loop: "twinkle" }), put("oil_lamp", 320, 80, 34, { ...air, flip: true, loop: "twinkle", wait: 1 }),
       ...[["bartholomew", 44], ["peter", 104], ["john_apostle", 254], ["matthew", 312]].map(([n, x]) => someone(n, x, { ...air, y: 182, size: 96, flip: x > 180 })), someone("jesus", 180, { ...air, y: 180, size: 112 }), paint(table(180, 198, 330)),
     ] },
-    { from: { "MAT.26": 36, "MRK.14": 32, "LUK.22": 39 }, words: "At night He goes to a quiet place and prays, and He is in great sorrow.", seconds: 11, parts: [paint(sky("night")), put("full_moon", 300, 66, 46, air), paint(hills(118, EVENING)), put("olive_tree", 60, 174, 126, { loop: "sway" }), put("olive_tree", 312, 170, 108, { loop: "sway", wait: 2 }), paint(beam(186, 110)), someone("jesus_praying", 186, { size: 122 })] },
+    { from: { "MAT.26": 36, "MRK.14": 32, "LUK.22": 39 }, words: "At night He goes to a quiet place and prays, and He is in great sorrow.", seconds: 11, parts: [backdrop("garden_at_night"), paint(beam(186, 110)), someone("jesus_praying", 186, { size: 122 })] },
     { from: { "MAT.26": 69, "MRK.14": 66, "LUK.22": 54 }, words: "Peter is afraid, and three times he says he does not know Jesus. Then he cries.", seconds: 11, parts: [paint(sky("night")), paint(hills(124, EVENING)), paint(cityWall(210, 160, 300, 80, false)), put("campfire", 78, 194, 48, { ...air, loop: "flicker" }), someone("servant_female_basket", 292, { size: 100, flip: true }), someone("peter_grief", 172, { size: 108 })] },
   ], 0);
 
@@ -265,12 +262,15 @@ const supper = (chapter) =>
 // (John 19:25-27). He is laid in a tomb (Luke 23:53).
 const cross = (chapter) =>
   storybook(chapter, "cross", "Jesus carries His cross. The sky grows dark over three crosses on a faraway hill. Mary and the friends of Jesus stand together, very sad. Then a tomb is closed with a big stone.", [
-    { from: { "MAT.27": 1, "MRK.15": 1, "LUK.23": 1, "JHN.19": 1 }, words: "Jesus is led away to the cross.", seconds: 9, parts: [paint(sky("dusk")), town(), someone("mary_grieving", 60, { size: 98 }), someone("john_apostle_sorrow", 322, { flip: true, size: 90 }), someone("jesus_carrying_cross", 176, { size: 128, at: { "0": [-30], "100": [20] } })] },
+    { from: { "MAT.27": 1, "MRK.15": 1, "LUK.23": 1, "JHN.19": 1 }, words: "Pilate, the governor, questions Jesus.", seconds: 9, parts: [paint(room(["#d8c3a0", "#b99a70"], "#8a6a52")), paint(`<path d="M34 188 V 22 M326 188 V 22" stroke="#efe3c8" stroke-width="26"/>`), someone("pontius_pilate_stern_questioning", 116, { size: 118 }), someone("jesus", 236, { size: 112, flip: true }), someone("roman_tomb_guard_b_alert", 306, { size: 108, flip: true })] },
+    { from: { "MAT.27": 24 }, words: "Pilate washes his hands in front of the crowd, but he hands Jesus over.", seconds: 9, parts: [paint(room(["#d8c3a0", "#b99a70"], "#8a6a52")), paint(`<path d="M34 188 V 22 M326 188 V 22" stroke="#efe3c8" stroke-width="26"/>`), someone("pontius_pilate_handwashing", 150, { size: 120 }), someone("jesus", 250, { size: 112, flip: true })] },
+    { from: { "MAT.27": 31, "MRK.15": 20, "LUK.23": 26, "JHN.19": 17 }, words: "Jesus is led away to the cross.", seconds: 9, parts: [town(), paint(shadow(0.4)), someone("mary_grieving", 60, { size: 98 }), someone("john_apostle_sorrow", 322, { flip: true, size: 90 }), someone("jesus_carrying_cross", 176, { size: 128, at: { "0": [-30], "100": [20] } })] },
     { from: { "MAT.27": 33, "MRK.15": 22, "LUK.23": 33, "JHN.19": 18 }, words: "Jesus dies on the cross. People who love Him are there.", seconds: 14, parts: [
       paint(sky("dusk")), paint(shadow(0.55), { at: { "0-10": [0, 0, 0], "60-100": [0, 0, 1] } }), paint(`<path d="M60 150 C 120 96, 240 96, 300 150 Z" fill="#59505f"/>`), paint(crosses(180, 112, 0.95)), paint(hills(138, ["#59505f", "#4d4653", "#645a5c"])),
       someone("mary_mourning", 122, { size: 92 }), someone("mary_magdalene_grief", 48, { size: 96 }), someone("john_apostle_sorrow", 250, { flip: true, size: 90 }),
     ] },
     { from: { "MAT.27": 57, "MRK.15": 42, "LUK.23": 50, "JHN.19": 38 }, words: "A man named Joseph lays Jesus in a tomb.", seconds: 9, parts: [paint(sky("dusk")), paint(hills(116, EVENING)), paint(tomb(210, 180, 1.25, false)), put("olive_tree", 50, 172, 110, { loop: "sway" }), someone("mary_magdalene_grief", 92, { size: 108 })] },
+    { from: { "MAT.27": 62 }, words: "Soldiers seal the stone and stand guard at the tomb.", seconds: 8, parts: [paint(sky("night")), put("stars", 70, 60, 50, { ...air, loop: "twinkle" }), paint(hills(116, EVENING)), paint(tomb(180, 180, 1.25, false)), someone("roman_tomb_guard_a_alert", 70, { size: 116 }), someone("roman_tomb_guard_b_alert", 292, { size: 116, flip: true })] },
   ], 1);
 
 // The women find the stone rolled away; an angel says He has risen (Matthew 28:2-6). Mary weeps, and
@@ -278,11 +278,11 @@ const cross = (chapter) =>
 const risen = (chapter) =>
   storybook(chapter, "risen", "Early in the morning, women come to the tomb, sad. The stone is rolled away, and an angel tells them Jesus has risen. Then they see Jesus, alive, and they are full of joy.", [
     { from: { "MAT.28": 1, "MRK.16": 1, "LUK.24": 1, "JHN.20": 1 }, words: "Early in the morning, the stone is rolled away from the tomb.", seconds: 13, parts: [
-      paint(sky("dawn")), paint(hills(114)), paint(tomb(206, 178, 1.2)), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, loop: "float", at: { "0-20": [0, -20, 0], "42-100": [0, 0, 1] } }),
+      backdrop("empty_tomb_sunrise"), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, loop: "float", at: { "0-20": [0, -20, 0], "42-100": [0, 0, 1] } }),
       someone("mary_magdalene_awe", 48, { size: 108, at: from(-90, 25) }), someone("ruth_sad", 330, { flip: true, size: 104, at: from(90, 25) }),
     ] },
     { from: { "MAT.28": 9, "MRK.16": 9, "LUK.24": 13, "JHN.20": 14 }, words: "Jesus is alive!", seconds: 14, parts: [
-      paint(sky("dawn")), put("sun", 60, 80, 74, { ...air, loop: "twinkle" }), paint(hills(110)), paint(tomb(326, 164, 0.8)), put("wildflowers", 40, 194, 70, { loop: "sway" }), put("olive_tree", 120, 156, 96, { loop: "sway" }), paint(beam(206, 170)),
+      backdrop("empty_tomb_sunrise"), paint(beam(206, 170)),
       someone("jesus_risen", 206, { size: 118 }), ...turns("mary_magdalene_grief", "mary_magdalene_joy", 104, 40, { size: 112 }), put("wildflowers", 282, 198, 60, { loop: "sway", wait: 2 }), put("dove", 268, 66, 40, { ...air, loop: "float" }),
     ] },
     { from: { "JHN.20": 24 }, words: "Thomas does not believe it until he sees Jesus himself. Then he believes!", seconds: 11, parts: [paint(room(["#c9a57c", "#a37e58"], "#7d5a40")), paint(beam(222, 160), { at: shows(5, 25) }), someone("jesus_risen", 222, { size: 114, at: shows(5, 25) }), someone("thomas_doubt", 126, { size: 106, at: leaves(38, 46) }), someone("thomas_awe", 126, { size: 106, at: shows(36, 44) }), someone("john_apostle", 316, { size: 98, flip: true }), someone("andrew", 44, { size: 98 })] },
@@ -296,14 +296,14 @@ const pentecost = (chapter) =>
       paint(room(undefined, undefined, [180, 64])), put("wind", 70, 76, 74, { ...air, at: { "0": [-90, 0, 0], "20": [0, 0, 1], "60-100": [340, 0, 0] } }),
       ...[["andrew", 44], ["mary", 112], ["peter", 180], ["john_apostle", 250], ["thomas", 316]].flatMap(([n, x], i) => [someone(n, x, { size: 98, y: 190 }), paint(flames(x - 2, 88, 0.26), { loop: "flicker", at: { [`0-${32 + i * 3}`]: [0, -26, 0], [`${50 + i * 3}-100`]: [0, 0, 1] } })]),
     ] },
-    { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [paint(sky("day")), town(), someone("peter", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("leah", 104, { size: 80 }), someone("ruth", 252, { size: 80, flip: true })] },
+    { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [town(), someone("peter", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("leah", 104, { size: 80 }), someone("ruth", 252, { size: 80, flip: true })] },
   ]);
 
 // Philip explains Isaiah to a man from Ethiopia in his chariot (Acts 8:27-35), who is baptized and
 // goes on his way with joy (8:36-39).
 const philip = (chapter) =>
   storybook(chapter, "philip", "A man from Ethiopia reads a scroll in his chariot. Philip comes and tells him the good news about Jesus. They stop at some water, and the man is baptized, full of joy.", [
-    { from: 1, words: "A man from Ethiopia reads a scroll in his chariot, and Philip tells him the good news about Jesus.", seconds: 11, parts: [paint(sky("day")), paint(hills(108, DESERT)), put("palm_tree", 30, 156, 100, { loop: "sway" }), someone("ethiopian_eunuch_questioning", 146, { ...air, y: 162, size: 98 }), put("chariot", 160, 194, 104, { flip: false }), put("horse", 248, 190, 92, { loop: "breathe" }), someone("philip_evangelist_scroll", 62, { size: 98, at: from(-90, 40) })] },
+    { from: 1, words: "A man from Ethiopia reads a scroll in his chariot, and Philip tells him the good news about Jesus.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("palm_tree", 30, 156, 100, { loop: "sway" }), someone("ethiopian_eunuch_questioning", 146, { ...air, y: 162, size: 98 }), put("chariot", 160, 194, 104, { flip: false }), put("horse", 248, 190, 92, { loop: "breathe" }), someone("philip_evangelist_scroll", 62, { size: 98, at: from(-90, 40) })] },
     { from: 36, words: "They stop at some water, and the man is baptized. He goes on his way full of joy.", seconds: 11, parts: [paint(sky("day")), paint(hills(94, DESERT)), put("palm_tree", 326, 146, 106, { loop: "sway" }), put("sun", 60, 60, 52, { ...air, loop: "twinkle" }), paint(water(134), { loop: "drift" }), someone("philip_evangelist_scroll", 128, { ...air, y: 190, size: 104 }), someone("ethiopian_eunuch_joy", 218, { ...air, y: 190, size: 112, at: { "0-10": [0, 0], "25-35": [0, 46], "55-100": [0, 0] } }), paint(water(164), { loop: "drift", wait: 8 })] },
   ]);
 
@@ -312,7 +312,7 @@ const philip = (chapter) =>
 const damascus = (chapter) =>
   storybook(chapter, "damascus", "Saul is on the road to Damascus when a bright light shines from heaven. He hears Jesus speak, and he cannot see. Then Ananias comes and lays his hands on him, and Saul sees again.", [
     { from: 1, words: "A bright light shines from heaven. Saul hears Jesus speak, and he cannot see.", seconds: 12, parts: [
-      paint(sky("day")), paint(hills(108, DESERT)), paint(cityWall(326, 148, 90, 50, false)), someone("man_green", 60, { size: 96 }), paint(beam(180, 190), { at: shows(18, 26) }), paint(beam(180, 110), { loop: "twinkle", at: shows(18, 26) }),
+      backdrop("wilderness_desert_road"), paint(cityWall(326, 148, 90, 50, false)), someone("man_green", 60, { size: 96 }), paint(beam(180, 190), { at: shows(18, 26) }), paint(beam(180, 110), { loop: "twinkle", at: shows(18, 26) }),
       someone("paul", 180, { size: 108, at: leaves(24, 28) }), someone("paul_sad", 180, { size: 108, asleep: true, at: { "0-22": [0, 0, 0], "26": [0, 0, 1], "45-100": [0, 6, 1, 1, -16] } }),
     ] },
     { from: 10, words: "Ananias comes and lays his hands on him, and Saul can see again.", seconds: 12, parts: [paint(room(undefined, undefined, [60, 76])), paint(beam(214, 130), { at: shows(35, 60) }), someone("paul_praying", 214, { size: 108, at: leaves(50, 60) }), someone("paul", 214, { size: 108, at: shows(46, 56) }), someone("man_blue", 120, { size: 110, at: from(-130, 35) })] },
@@ -332,14 +332,14 @@ const freed = (chapter) =>
 
 // Mary weeps, and Jesus weeps too (John 11:32-35). He calls Lazarus, who comes out still wrapped in
 // linen, and he is unwrapped (11:43-44).
-const LINEN = `<path d="M-17 0 C -22 -30, -20 -52, -14 -60 C -18 -84, 18 -84, 14 -60 C 20 -52, 22 -30, 17 0 Z" fill="#f7efdc" stroke="#5b3a1e" stroke-width="2"/><path d="M-19 -14 L 18 -22 M-20 -30 L 19 -38 M-17 -46 L 17 -52 M-14 -62 L 14 -68" stroke="#cdbb94" stroke-width="2"/>`;
 const lazarus = (chapter) =>
   storybook(chapter, "lazarus", "Lazarus has died, and his sisters are very sad. Jesus cries too. Then He calls Lazarus out of the tomb. He comes out wrapped in linen, alive, and they unwrap him.", [
-    { from: 1, words: "Lazarus has died, and his sisters are very sad. Jesus cries too.", seconds: 10, parts: [paint(sky("dusk")), paint(hills(112)), paint(tomb(290, 178, 1.05, false)), someone("jesus_weeping", 186, { size: 124, y: 190 }), someone("rebekah_sad", 40, { size: 108 }), someone("leah_sad", 104, { size: 108 })] },
+    { from: 1, words: "Lazarus has died, and his sisters are very sad. Jesus cries too.", seconds: 10, parts: [paint(sky("dusk")), paint(hills(112)), paint(tomb(290, 178, 1.05, false)), someone("jesus_weeping", 186, { size: 124, y: 190 }), someone("mary_of_bethany_grieving", 104, { size: 112 }), someone("martha_concerned", 42, { size: 112 })] },
     { from: 38, words: "Jesus calls Lazarus out of the tomb, and he comes out alive!", seconds: 14, parts: [
-      paint(sky("dawn")), paint(hills(112)), paint(tomb(262, 178, 1.15)), someone("jesus", 134, { size: 112 }), paint(`<g transform="translate(262 176)">${LINEN}</g>`, { at: { "0-18": [0, -4, 0], "35-55": [0, 6, 1], "65-100": [0, 6, 0] } }), someone("timothy", 262, { size: 92, y: 182, at: shows(56, 66) }),
-      someone("leah", 46, { size: 108 }), someone("rebekah", 336, { flip: true, size: 100 }),
+      paint(sky("dawn")), paint(hills(112)), paint(tomb(262, 178, 1.15)), someone("jesus", 134, { size: 112 }), someone("lazarus_burial_linen_awake", 262, { size: 104, y: 186, at: shows(20, 40) }),
+      someone("martha_concerned", 54, { size: 110 }),
     ] },
+    { from: 44, words: "They unwrap him. His sisters have their brother back, and many people believe in Jesus.", seconds: 10, parts: [backdrop("flat_roof_home"), someone("jesus", 76, { size: 112 }), someone("lazarus_alive_joyful", 180, { size: 114 }), put("martha_serving", 262, 188, 112, { flip: true }), someone("mary_of_bethany_listening", 322, { size: 108, flip: true })] },
   ]);
 
 // Rich people give large amounts; a poor widow gives two small coins, all she has (Mark 12:41-44).
@@ -347,8 +347,8 @@ const coin = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#c9853c" stroke=
 const chest = `<path d="M150 190 v-34 h56 v34 Z" fill="#a86d3c" stroke="#5b3a1e" stroke-width="2.2"/><path d="M146 156 h64 v-9 h-64 Z" fill="#d9a266" stroke="#5b3a1e" stroke-width="2.2"/><path d="M168 151 h20" stroke="#4e3527" stroke-width="4"/>`;
 const mite = (chapter) =>
   storybook(chapter, "mite", "At the temple, rich people drop in lots of money. Then a poor widow gives two small coins. Jesus tells His disciples that she gave more than all the others, for it was all she had.", [
-    { from: 1, words: "At the temple, rich people put in lots of money.", seconds: 8, parts: [paint(room(["#efe0c4", "#dcc094"], "#a98763")), paint(chest), someone("king_red", 96, { size: 112 }), paint([0, 1, 2, 3, 4].map((i) => `<circle cx="${160 + i * 9}" cy="${132 - (i % 2) * 9}" r="6" fill="#f2c94c" stroke="#a97a1f" stroke-width="1.6"/>`).join(""), { at: { "0-20": [-14, -20, 0], "35": [0, -10, 1], "60-100": [0, 18, 0] } }), someone("jesus", 300, { flip: true, size: 108 }) ] },
-    { from: 42, words: "A poor widow gives two small coins. Jesus says she gave more than all the others.", seconds: 13, parts: [paint(room(["#efe0c4", "#dcc094"], "#a98763")), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest), someone("naomi", 92, { size: 124 }), paint(coin(168, 130) + coin(186, 124), { at: { "0-12": [-26, -4, 0], "24": [-14, -8, 1], "50-100": [0, 22, 0] } }), someone("jesus", 270, { flip: true, size: 112 }), someone("peter", 332, { flip: true, size: 102 })] },
+    { from: 1, words: "At the temple, rich people put in lots of money.", seconds: 8, parts: [backdrop("temple_courtyard"), paint(chest), someone("king_red", 96, { size: 112 }), paint([0, 1, 2, 3, 4].map((i) => `<circle cx="${160 + i * 9}" cy="${132 - (i % 2) * 9}" r="6" fill="#f2c94c" stroke="#a97a1f" stroke-width="1.6"/>`).join(""), { at: { "0-20": [-14, -20, 0], "35": [0, -10, 1], "60-100": [0, 18, 0] } }), someone("jesus", 300, { flip: true, size: 108 }) ] },
+    { from: 42, words: "A poor widow gives two small coins. Jesus says she gave more than all the others.", seconds: 13, parts: [backdrop("temple_courtyard"), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest), someone("naomi", 92, { size: 124 }), paint(coin(168, 130) + coin(186, 124), { at: { "0-12": [-26, -4, 0], "24": [-14, -8, 1], "50-100": [0, 22, 0] } }), someone("jesus", 270, { flip: true, size: 112 }), someone("peter", 332, { flip: true, size: 102 })] },
   ]);
 
 // Paul and Silas sing at midnight (Acts 16:25). An earthquake opens the doors (16:26). The jailer is
@@ -372,8 +372,10 @@ const ship = (chapter) =>
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
 // Jesus takes her by the hand and she gets up, and He tells them to give her food (5:41-43).
 const jairus = (chapter) =>
-  storybook(chapter, "jairus", "Jairus begs Jesus to help his little girl, who is very sick. Sad news comes that she has died. Jesus tells him not to be afraid. He takes her hand and tells her to get up, and she does. Then He asks them to give her something to eat.", [
-    { from: 1, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [paint(sky("day")), paint(water(124), { loop: "drift" }), paint(hills(132, ["#d9bd85", "#c9b27c", "#ecd3a0"])), someone("man_green", 330, { size: 92, flip: true }), someone("jesus", 236, { size: 114, flip: true }), someone("elder_red_sad", 132, { size: 106, at: from(-140, 40) })] },
+  storybook(chapter, "jairus", "Jesus sets a troubled man free beside the sea. Then Jairus begs Jesus to help his little girl, who is very sick. Sad news comes that she has died. Jesus tells him not to be afraid. He takes her hand and tells her to get up, and she does. Then He asks them to give her something to eat.", [
+    { from: 1, words: "Jesus sets a troubled man free, and the man wants to stay with Him. A herd of pigs rushes down into the sea.", seconds: 11, parts: [backdrop("pigs_and_restored_man")] },
+    { from: 21, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("man_green", 330, { size: 92, flip: true }), someone("jesus", 236, { size: 114, flip: true }), someone("elder_red_sad", 132, { size: 106, at: from(-140, 40) })] },
+    { from: 25, words: "On the way, a woman who has been ill for twelve years touches His cloak, and she is healed.", seconds: 11, parts: [backdrop("woman_touches_cloak")] },
     { from: 35, words: "Sad news comes that she has died. Jesus tells Jairus not to be afraid.", seconds: 13, parts: [
       paint(room(["#d8c3a0", "#c0a077"], "#8d6b47")), paint(beam(186, 200), { at: shows(45, 65) }), someone("elder_red_sad", 58, { size: 106, at: leaves(62, 70) }), someone("elder_red", 58, { size: 106, at: shows(62, 70) }), someone("rebekah_sad", 326, { size: 108, flip: true, at: leaves(62, 70) }), someone("rebekah", 326, { size: 108, flip: true, at: shows(62, 70) }),
       someone("leah", 196, { asleep: true, y: 178, size: 84, at: leaves(56, 62) }), someone("leah", 196, { y: 178, size: 84, at: { "0-56": [0, 6, 0], "62": [0, 0, 1], "74-100": [0, -8, 1] } }), paint(`<path d="M138 200 v-34 q 58 -12 116 0 v34 Z" fill="#7fa3b5" stroke="#5b3a1e" stroke-width="2.2"/><path d="M138 178 q 58 -12 116 0" fill="none" stroke="#dbe8ec" stroke-width="4"/>`), someone("jesus", 116, { size: 112 }),
@@ -386,8 +388,7 @@ const jairus = (chapter) =>
 const WELL = `<path d="M146 192 v-34 q 38 -12 76 0 v34 q -38 12 -76 0 Z" fill="#b5a692" stroke="#5b3a1e" stroke-width="2.2"/><ellipse cx="184" cy="158" rx="38" ry="9" fill="#4f7f97" stroke="#5b3a1e" stroke-width="2.2"/><path d="M148 174 q 36 12 72 0 M166 164 v12 M202 164 v12 M184 180 v14" fill="none" stroke="#7d6f5e" stroke-width="2"/>`;
 const well = (chapter) =>
   storybook(chapter, "well", "Jesus is tired and rests beside a well. A woman comes for water, and He asks her for a drink. He tells her about living water that lasts forever. She leaves her jar and hurries to tell everyone, and they come to see Him.", [
-    { from: 1, words: "Jesus is tired and rests beside a well. He asks a woman for a drink.", seconds: 9, parts: [paint(sky("day")), put("sun", 184, 48, 52, { ...air, loop: "twinkle" }), paint(hills(110)), someone("jesus_sitting_talking", 92, { size: 108 }), paint(WELL), someone("mary_magdalene", 278, { flip: true, size: 116, at: from(120, 50) }), put("water_pitcher", 238, 198, 42, { at: from(120, 50) })] },
-    { from: 10, words: "He tells her about living water.", seconds: 10, parts: [paint(sky("day")), paint(hills(110)), someone("jesus_sitting_talking", 92, { size: 108 }), paint(beam(184, 110), { at: shows(15, 40) }), paint(WELL), paint(`<path d="M184 150 v-34 M172 150 q -4 -22 -18 -26 M196 150 q 4 -22 18 -26" fill="none" stroke="#8fd0ea" stroke-width="5" stroke-linecap="round"/>`, { loop: "flicker", at: shows(20, 45) }), someone("mary_magdalene", 278, { flip: true, size: 116 }), put("water_pitcher", 238, 198, 42)] },
+    { from: 1, words: "Jesus is tired and rests beside a well. He asks a woman for a drink, and tells her about living water.", seconds: 12, parts: [backdrop("woman_at_jacobs_well")] },
     { from: 28, words: "She leaves her jar and hurries to tell everyone, and they come to see Him.", seconds: 11, parts: [paint(sky("dusk")), paint(hills(110)), paint(cityWall(330, 146, 100, 48)), someone("jesus", 76, { size: 108 }), paint(`<g transform="translate(-40 0)">${WELL}</g>`), put("water_pitcher", 196, 198, 40), someone("mary_magdalene", 240, { size: 108, at: from(110, 45) }), someone("man_blue", 296, { flip: true, size: 98, y: 180, loop: "walk", at: from(110, 55) }), someone("youth_rust", 338, { flip: true, size: 92, y: 184, loop: "walk", wait: 1, at: from(110, 60) })] },
   ]);
 
@@ -395,17 +396,17 @@ const well = (chapter) =>
 const lamb = (x, y, size, wait, options = {}) => put("lamb", x, y, size, { loop: "breathe", wait, ...options });
 const lostSheep = () =>
   pictureBook("lost", "A shepherd has a hundred sheep, and one wanders off. He goes out to look for it. When he finds it, he is so happy! Jesus says God does not want even one little one to be lost.", [
-    { seconds: 8, parts: [paint(sky("day")), paint(hills(108)), put("olive_tree", 46, 156, 108, { loop: "sway" }), ...[[210, 160, 44], [252, 172, 48], [298, 162, 44], [230, 194, 54], [288, 196, 56], [336, 188, 52]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7)), someone("joshua", 134, { size: 112 })] },
+    { seconds: 8, parts: [backdrop("green_pasture"), ...[[210, 160, 44], [252, 172, 48], [298, 162, 44], [230, 194, 54], [288, 196, 56], [336, 188, 52]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7)), someone("joshua", 134, { size: 112 })] },
     { seconds: 11, parts: [paint(sky("dusk")), paint(hills(104, DESERT)), put("stones", 246, 178, 80), put("stones", 334, 170, 70), lamb(294, 192, 50, 1), someone("joshua_sad", 176, { size: 108, loop: "walk", at: from(-230, 75) })] },
-    { seconds: 10, parts: [paint(sky("dawn")), paint(hills(108)), put("sun", 60, 72, 56, { ...air, loop: "twinkle" }), ...[[262, 164, 44], [304, 172, 48], [340, 190, 52], [286, 196, 54]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7, { flip: true })), someone("joshua", 136, { size: 114, at: from(-120, 45) }), lamb(206, 196, 58, 0.4, { at: from(-120, 45) })] },
+    { seconds: 10, parts: [backdrop("green_pasture"), ...[[262, 164, 44], [304, 172, 48], [340, 190, 52], [286, 196, 54]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7, { flip: true })), someone("joshua", 136, { size: 114, at: from(-120, 45) }), lamb(206, 196, 58, 0.4, { at: from(-120, 45) })] },
   ]);
 
 // Ten men with leprosy call to Jesus from far off (Luke 17:12-14). All are healed, and one comes back
 // to thank Him (17:15-19).
 const lepers = (chapter) =>
   storybook(chapter, "thanks", "Ten sick men stand far away and call out to Jesus for help. He sends them to the priests, and on the way they are healed. One man comes back, praising God, and thanks Jesus.", [
-    { from: 1, words: "Ten sick men stand far away and call out to Jesus for help.", seconds: 10, parts: [paint(sky("day")), paint(hills(108, DESERT)), paint(house(330, 146, 0.6)), ...[["man_green_sad", 150, 150], ["elder_red_sad", 182, 146], ["man_blue_sad", 214, 151], ["youth_rust_sad", 246, 147], ["joshua_sad", 278, 152], ["timothy_sad", 166, 166], ["man_green_sad", 198, 168], ["elder_red_sad", 230, 167], ["youth_rust_sad", 262, 168], ["man_blue_sad", 294, 170]].map(([n, x, y]) => someone(n, x + 16, { size: 58, y, flip: true })), someone("jesus", 66, { size: 116 })] },
-    { from: 15, words: "All ten are healed. One man comes back, praising God, and thanks Jesus.", seconds: 12, parts: [paint(sky("day")), put("sun", 316, 54, 52, { ...air, loop: "twinkle" }), paint(hills(108, DESERT)), ...[["man_green", 250, 140], ["elder_red", 280, 138], ["youth_rust", 308, 141], ["joshua", 336, 139]].map(([n, x, y]) => someone(n, x, { size: 46, y, loop: "walk" })), paint(beam(150, 200), { at: shows(35, 60) }), someone("jesus", 92, { size: 116 }), someone("man_blue", 196, { flip: true, size: 102, at: { "0": [160], "40": [0], "60-100": [0, 6, 1, 1, -12] } })] },
+    { from: 1, words: "Ten sick men stand far away and call out to Jesus for help.", seconds: 10, parts: [backdrop("wilderness_desert_road"), paint(house(330, 146, 0.6)), ...[["man_green_sad", 150, 150], ["elder_red_sad", 182, 146], ["man_blue_sad", 214, 151], ["youth_rust_sad", 246, 147], ["joshua_sad", 278, 152], ["timothy_sad", 166, 166], ["man_green_sad", 198, 168], ["elder_red_sad", 230, 167], ["youth_rust_sad", 262, 168], ["man_blue_sad", 294, 170]].map(([n, x, y]) => someone(n, x + 16, { size: 58, y, flip: true })), someone("jesus", 66, { size: 116 })] },
+    { from: 15, words: "All ten are healed. One man comes back, praising God, and thanks Jesus.", seconds: 12, parts: [backdrop("wilderness_desert_road"), ...[["man_green", 250, 140], ["elder_red", 280, 138], ["youth_rust", 308, 141], ["joshua", 336, 139]].map(([n, x, y]) => someone(n, x, { size: 46, y, loop: "walk" })), paint(beam(150, 200), { at: shows(35, 60) }), someone("jesus", 92, { size: 116 }), someone("man_blue", 196, { flip: true, size: 102, at: { "0": [160], "40": [0], "60-100": [0, 6, 1, 1, -12] } })] },
   ]);
 
 // Jesus is taken up, and a cloud hides Him (Acts 1:8-9). Two dressed in white say that He will come
@@ -413,10 +414,10 @@ const lepers = (chapter) =>
 const ascension = (chapter) =>
   storybook(chapter, "ascension", "Jesus tells His friends to share the good news about Him everywhere. He is taken up into the sky, and a cloud hides Him. Two men dressed in white tell them that Jesus will come back.", [
     { from: 1, words: "Jesus tells His friends to share the good news about Him everywhere. Then a cloud hides Him.", seconds: 14, parts: [
-      paint(sky("day")), paint(hills(114)), put("olive_tree", 30, 156, 100, { loop: "sway" }), paint(beam(180, 130), { at: shows(20, 40) }), someone("peter", 78, { size: 98 }), someone("james_son_of_zebedee", 122, { size: 92, y: 180 }), someone("john_apostle", 250, { size: 94, y: 182, flip: true }), someone("philip_apostle", 306, { size: 98, flip: true }),
+      backdrop("hill_country_olive_fig_trees"), paint(beam(180, 130), { at: shows(20, 40) }), someone("peter", 78, { size: 98 }), someone("james_son_of_zebedee", 122, { size: 92, y: 180 }), someone("john_apostle", 250, { size: 94, y: 182, flip: true }), someone("philip_apostle", 306, { size: 98, flip: true }),
       someone("jesus", 180, { ...air, size: 108, at: { "0-30": [0, 0, 1], "80": [0, -122, 1, 0.7], "90-100": [0, -132, 0, 0.6] } }), put("white_cloud", 180, 66, 96, { ...air, at: { "0-45": [60, 0, 0], "72-100": [0, 0, 1] } }),
     ] },
-    { from: 10, words: "Two men dressed in white tell them that Jesus will come back.", seconds: 11, parts: [paint(sky("day")), paint(hills(114)), put("white_cloud", 180, 62, 88, { ...air, loop: "float" }), someone("peter", 46, { size: 98 }), someone("james_son_of_zebedee", 98, { size: 92, y: 180 }), someone("john_apostle", 270, { size: 94, y: 182, flip: true }), someone("philip_apostle", 322, { size: 98, flip: true }), ...[148, 218].map((x) => put("angel_standing", x, 180, 90, { flip: x > 180, loop: "breathe", at: shows(8, 25) }))] },
+    { from: 10, words: "Two men dressed in white tell them that Jesus will come back.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), put("white_cloud", 180, 62, 88, { ...air, loop: "float" }), someone("peter", 46, { size: 98 }), someone("james_son_of_zebedee", 98, { size: 92, y: 180 }), someone("john_apostle", 270, { size: 94, y: 182, flip: true }), someone("philip_apostle", 322, { size: 98, flip: true }), ...[148, 218].map((x) => put("angel_standing", x, 180, 90, { flip: x > 180, loop: "breathe", at: shows(8, 25) }))] },
   ]);
 
 // At the gate called Beautiful, Peter heals a man in the name of Jesus, and he goes in walking and
@@ -428,7 +429,59 @@ const gate = (chapter) =>
     { from: 6, words: "In the name of Jesus, Peter tells him to walk. The man jumps up and praises God!", seconds: 11, parts: [paint(sky("day")), paint(TEMPLE_GATE), paint(beam(110, 150), { at: shows(5, 25) }), someone("youth_rust", 128, { size: 98, at: { "0-10": [0, 30], "24": [0, 0], "36": [0, -26], "46": [0, 0], "58": [0, -26], "68": [0, 0], "80": [0, -22], "90-100": [0, 0] } }), someone("peter", 208, { flip: true, size: 110 }), someone("john_apostle", 268, { size: 106, flip: true }), someone("leah", 332, { size: 104, flip: true })] },
   ]);
 
+// The house is full. Four friends open the roof and let a man down to Jesus (Mark 2:3-5). Jesus
+// forgives him and heals him, and he walks out in front of everyone (2:11-12).
+const roof = (chapter) =>
+  storybook(chapter, "roof", "The house is so full that no one else can get in. Four friends open the roof and lower down a man who cannot walk. Jesus forgives his sins and tells him to get up, and the man walks.", [
+    { from: 1, words: "So many people come to hear Jesus that the house is full.", seconds: 8, parts: [paint(room(undefined, undefined, [60, 72])), someone("young_man_standing", 112, { size: 94, y: 176 }), someone("elder_red", 304, { size: 96, y: 176, flip: true }), someone("jesus", 208, { size: 112 }), someone("young_woman_standing_gold", 44, { size: 98 }), someone("isaac", 150, { size: 76, y: 198 }), someone("man_blue", 344, { size: 100, flip: true }), someone("samuel_boy", 266, { size: 74, y: 198, flip: true })] },
+    { from: 3, words: "Four friends open the roof and lower down a man who cannot walk.", seconds: 12, parts: [
+      paint(room()), paint(`<path d="M108 0 h146 v14 q -16 8 -34 2 q -20 8 -46 0 q -30 8 -66 -2 Z" fill="#aedcef" stroke="#5b3a1e" stroke-width="2.4"/>`), paint(beam(182, 190), { at: shows(4, 20) }),
+      someone("jesus", 306, { size: 114, flip: true }), someone("elder_red", 44, { size: 100 }),
+      paint(`<path d="M134 176 V -40 M230 176 V -40" stroke="#b08a52" stroke-width="3"/>`, { at: { "0": [0, -130], "60-100": [0, 0] } }), put("sick_man_lying_on_mat", 182, 190, 112, { ...air, at: { "0": [0, -130], "60-100": [0, 0] } }),
+    ] },
+    { from: 5, words: "Jesus forgives his sins and tells him to get up. The man stands, takes his mat and walks!", seconds: 11, parts: [paint(room(undefined, undefined, [60, 72])), someone("elder_red", 118, { size: 98, y: 176 }), someone("young_woman_standing_gold", 46, { size: 98 }), someone("jesus", 292, { size: 114, flip: true }), put("sick_man_lying_on_mat", 202, 194, 100, { at: leaves(20, 30) }), someone("sick_man_standing_joyful", 202, { size: 108, at: shows(26, 36) })] },
+  ]);
+
+// Jesus is tempted in the wilderness, and answers with Scripture (Matthew 4:1-11). By the sea He calls
+// fishermen, and they leave their nets and follow Him (4:18-22).
+const calling = (chapter) =>
+  storybook(chapter, "calling", "Jesus goes without food in the wilderness for forty days. The devil tempts Him, and He answers with God’s word. Later, beside the sea, He calls fishermen, and they leave their nets and follow Him.", [
+    { from: 1, words: "Jesus is in the wilderness without food for forty days. The devil tempts Him, but He answers with God’s word.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("stones", 284, 186, 84), someone("jesus_adult_solemn", 156, { size: 116 })] },
+    { from: 18, words: "Beside the Sea of Galilee, Jesus sees fishermen at work. He calls them to follow Him.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 72, { size: 112, at: from(-110, 50) }), someone("fisherman_casting_net", 226, { size: 122 })] },
+    { from: 20, words: "Right away they leave their nets and go with Him.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("jesus", 246, { size: 112 }), someone("peter", 170, { size: 104, at: from(-60, 60) }), someone("andrew", 106, { size: 102, at: from(-60, 70) }), someone("john_apostle", 44, { size: 98, at: from(-60, 80) })] },
+  ]);
+
+// On the island of Patmos John hears a voice like a trumpet (Revelation 1:9-10) and sees Jesus in
+// glory, who tells him not to be afraid (1:12-17) and to write what he has seen (1:19).
+const patmos = (chapter) =>
+  storybook(chapter, "patmos", "John is on the island of Patmos. He hears a voice as loud as a trumpet and sees Jesus shining in glory. Jesus tells him not to be afraid, and to write down what he sees.", [
+    { from: 1, words: "John is on the island of Patmos when he hears a voice as loud as a trumpet.", seconds: 9, parts: [paint(sky("dusk")), paint(water(108), { loop: "drift" }), paint(hills(128, ["#d9bd85", "#c9b27c", "#ecd3a0"])), put("stones", 316, 180, 80), someone("john_revelator_awe", 150, { size: 118 })] },
+    { from: 12, words: "He sees Jesus shining in glory, bright as the sun. Jesus tells him not to be afraid.", seconds: 11, parts: [paint(sky("dawn")), paint(water(108), { loop: "drift" }), paint(hills(128, ["#d9bd85", "#c9b27c", "#ecd3a0"])), paint(beam(236, 260), { loop: "twinkle", at: shows(5, 40) }), ...[166, 190, 214, 238, 262, 286, 310].map((x, i) => put("oil_lamp", x, 118 + (i % 2) * 8, 24, { ...air, at: shows(10 + i * 4, 24 + i * 4) })), someone("john_revelator_awe", 84, { size: 116 })] },
+    { from: 19, words: "Jesus tells him to write down what he has seen.", seconds: 9, parts: [paint(sky("day")), paint(water(108), { loop: "drift" }), paint(hills(128, ["#d9bd85", "#c9b27c", "#ecd3a0"])), someone("john_revelator_writing_scroll", 180, { size: 120 })] },
+  ]);
+
+// Leaders bring a woman to Jesus in the temple courts, and He writes on the ground (John 8:3-6). They
+// leave one by one, and He does not condemn her (8:9-11).
+const mercy = (chapter) =>
+  storybook(chapter, "mercy", "Leaders bring a woman who has done wrong and want to punish her. Jesus bends down and writes on the ground. One by one they leave. Jesus does not condemn her, and tells her to go and sin no more.", [
+    { from: 1, words: "Leaders bring a woman who has done wrong, and they want to punish her. Jesus bends down and writes on the ground.", seconds: 11, parts: [backdrop("woman_accused_jesus_writes")] },
+    { from: 9, words: "One by one they leave. Jesus does not condemn her. He tells her to go and sin no more.", seconds: 11, parts: [backdrop("temple_courtyard"), someone("jesus", 134, { size: 114 }), someone("young_woman_standing_rust", 238, { size: 108, flip: true })] },
+  ]);
+
+// By the Sheep Gate in Jerusalem, Jesus meets a man ill for thirty-eight years (John 5:2-6), and
+// tells him to pick up his mat and walk (5:8-9).
+const bethesda = (chapter) =>
+  storybook(chapter, "bethesda", "A man who has been ill for thirty-eight years lies near a pool in Jerusalem. Jesus tells him to get up, and he is well.", [
+    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112, at: from(-110, 60) }), put("sick_man_lying_on_mat", 224, 192, 118)] },
+    { from: 8, words: "Jesus tells him to get up, pick up his mat and walk. At once the man is well!", seconds: 11, parts: [backdrop("pool_of_bethesda")] },
+  ]);
+
 export const NEW_TESTAMENT_PAGES = {
+  roof: { caption: "Four friends bring a man to Jesus", draw: roof },
+  calling: { caption: "Jesus calls fishermen to follow Him", draw: calling },
+  patmos: { caption: "John writes down what Jesus shows him", draw: patmos },
+  mercy: { caption: "Jesus shows mercy to a woman", draw: mercy },
+  bethesda: { caption: "Jesus heals a man by the pool", draw: bethesda },
   annunciation: { caption: "An angel brings Mary good news", draw: annunciation },
   manger: { caption: "Jesus is born, just as the angel said", draw: josephsDream },
   shepherds: { caption: "Jesus is born, and shepherds come to see Him", draw: birth },
@@ -438,7 +491,7 @@ export const NEW_TESTAMENT_PAGES = {
   storm: { caption: "Jesus calms the storm", draw: storm },
   water: { caption: "Jesus walks on the water and saves Peter", draw: walksOnWater },
   loaves: { caption: "Jesus feeds the crowd", draw: loaves },
-  jairus: { caption: "Jesus helps Jairus’ little girl", draw: jairus },
+  jairus: { caption: "Jesus makes people well", draw: jairus },
   fourthousand: { caption: "Jesus feeds another hungry crowd", draw: fourThousand },
   breakfast: { caption: "Jesus makes breakfast on the shore", draw: breakfast },
   nets: { caption: "Jesus fills the nets with fish", draw: nets },
