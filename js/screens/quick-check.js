@@ -3,8 +3,10 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { CHECK_BOOKS, loadChecks } from "../games/checks.js";
+import { confetti } from "../games/game.js";
 import { knowledgeRating, planRound } from "../games/trivia.js";
-import { celebrate } from "./celebrations.js";
+import { quietCheck } from "./celebrations.js";
+import { lively, lookColors } from "./games.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
 
@@ -155,7 +157,7 @@ async function startTrivia(mode = "new") {
     const done = total && !plan("new").qs.length;
     body.innerHTML = `<div class="trivia-score">
       <p class="big">${score}/${results.length}</p>
-      <p>${great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
+      <p>${score === results.length ? "Perfect! You got every one." : great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
       ${done ? `<p>You've now answered every question on ${esc(where)}.</p>` : ""}
       ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My reading.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
       ${missedHtml(results)}
@@ -167,10 +169,17 @@ async function startTrivia(mode = "new") {
         jumpTo(JSON.parse(b.dataset.read));
       }),
     );
-    celebrate(great ? "big" : "small");
+    if (score === results.length) celebratePerfect();
   }
   showQ();
   body.querySelector(".trivia-q")?.focus(); // start on the question, not the Close button
+}
+
+// Every answer right: confetti over the score, in the season's colors during a season. People who chose Still
+// pictures, or whose device asks for less motion, get a quiet gold check instead.
+function celebratePerfect() {
+  if (!lively() || matchMedia("(prefers-reduced-motion: reduce)").matches) quietCheck(triviaDlg);
+  else confetti(triviaDlg, lookColors());
 }
 
 // "Genesis 1:3–5" or "John 1:29; Isaiah 53:7" with nothing else: a reference, not an explanation.

@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="styles/print.css">
   <link rel="stylesheet" href="styles/buddy.css">
   <link rel="stylesheet" href="styles/games.css">
+  <link rel="stylesheet" href="styles/season-art.css">
   <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/pictures.css">
   <link rel="stylesheet" href="styles/moving-stories.css">
@@ -130,6 +131,7 @@
         <button type="button" data-readmode="split" aria-pressed="false"><span class="split-mark" aria-hidden="true"></span> Split screen</button>
       </div>
       <div class="path-banner" id="pathBanner" hidden></div>
+      <div class="done-line" id="doneTop" role="status" hidden></div>
       <div class="study-btns" id="studyBtns" role="group" aria-label="Study this passage">
         <p class="pt-label" aria-hidden="true">Study this passage</p>
         <button type="button" data-sheet="stage"><span aria-hidden="true">📜</span>Setting the stage</button>
@@ -169,16 +171,16 @@
       <div id="passageArt" hidden></div>
       <article class="reader" id="reader" aria-live="polite"></article>
       <div id="flourish"></div>
+      <button type="button" class="mark-read" id="markRead">
+        <span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark chapter completed</span>
+      </button>
+      <div class="done-line" id="doneEnd" hidden></div>
       <nav class="chapter-nav end-nav" aria-label="Next and previous chapter, after the Bible text">
         <button id="prevCh2">‹ Previous<small></small></button>
         <button id="nextCh2" class="go-next">Next chapter ›<small></small></button>
       </nav>
       <section class="notes-card" id="studyNotes" aria-label="Study notes"></section>
       <div class="reader-actions">
-        <button class="mark-read" id="markRead" aria-pressed="false">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Mark chapter read</span>
-        </button>
         <button class="fav-btn" id="favBtn" aria-pressed="false" aria-label="Favorite">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         </button>
@@ -646,7 +648,7 @@
       <button id="driveBack">Back</button>
       <button id="driveNext">Next chapter</button>
     </div>
-    <button class="drive-mark" id="driveMark">Mark read</button>
+    <button class="drive-mark" id="driveMark">Mark completed</button>
     <details class="drive-text" id="driveTextBox"><summary>Show the words</summary><div class="reader drive-reader" id="driveText"></div></details>
     <div class="art-slot" data-art="strip"></div>
   </div>
