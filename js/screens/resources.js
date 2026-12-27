@@ -16,6 +16,7 @@ import { openPassageTab } from "./open-passages.js";
 import { goToVerse } from "./passage-picker.js";
 import { printNotes } from "./printing.js";
 import { loadChapterNotes, notesFailed, notesFor, refName } from "./reader.js";
+import { openTeacherVideo } from "./sermon-player.js";
 import { fillStrongs } from "./strongs.js";
 import { SHEETS, shortParas, sourcesFold, studyPart, studySheet, wireStudyPart } from "./study-sheet.js";
 
@@ -197,8 +198,8 @@ function myNotesCount(book, chapter) {
 const REF_MAIN = ["history", "where", "stage"];
 
 const REF_GROUPS = [
-  ["Study the verses", "What the words mean", ["verses", "xref", "words", "strongs", "geography"], 4],
   ["Learn from others", "Teachers and scholars", ["views", "watch"], 3],
+  ["Study the verses", "What the words mean", ["verses", "xref", "words", "strongs", "geography"], 4],
   ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2],
 ];
 
@@ -303,8 +304,8 @@ function mineHtml(book, chapter) {
 // How wide the video library looks: this "chapter", the whole "book", or "all" of a teacher's videos.
 let libraryReach = "chapter";
 
-// Which video is about which passage. It is fetched the first time someone opens the video library:
-// null until then, and false if it couldn't be had.
+// Which video is about which passage. It is fetched once the app is quiet (see
+// loadVideosWhenQuiet): null until then, and false if it couldn't be had.
 let teacherVideos = null;
 function loadTeacherVideos() {
   return import("../content/teacher-videos.js").then(
@@ -313,49 +314,118 @@ function loadTeacherVideos() {
   );
 }
 
+// Who has a video on this chapter, A to Z. When nobody has one on the chapter itself, it lists those
+// who cover the whole book. Null until the list of videos is here.
+function teachersOn(book, chapter) {
+  if (!teacherVideos) return null;
+  const on = { chapter: new Set(), book: new Set() };
+  for (const { id, name } of LIBRARY.flatMap((shelf) => shelf.people))
+    for (const v of readVideos(teacherVideos[id]?.[book.toLowerCase()]))
+      if (v.from <= chapter && v.to >= chapter) on[v.overview ? "book" : "chapter"].add(name);
+  const whole = !on.chapter.size;
+  return { whole, names: [...(whole ? on.book : on.chapter)].sort((a, b) => a.localeCompare(b)) };
+}
+
+// Names in one short line: "David Guzik, Red Pen Logic and 3 more".
+const someNames = (names) =>
+  names.length < 4
+    ? names.join(", ").replace(/, ([^,]*)$/, " and $1")
+    : `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
+
+// The card under the chapter that says who has a video on it. Tapping it opens the video library.
+// Only names are shown: nothing comes from YouTube until someone opens a video there.
+export function showWatchCard(book, chapter) {
+  const card = $("#watchBtn"),
+    on = teachersOn(book, chapter);
+  card.hidden = !on?.names.length;
+  if (card.hidden) return;
+  $("#watchTitle").textContent = `Videos on ${on.whole ? BOOK_BY_ID[book].name : refName({ book, chapter })}`;
+  $("#watchHint").textContent = someNames(on.names);
+}
+
+// Gets the list of videos once the app is quiet, so the Bible text never waits for it. Then the card
+// and the list of resources can name the teachers.
+function loadVideosWhenQuiet() {
+  const load = () =>
+    loadTeacherVideos().then(() => {
+      const { book, chapter } = store.get("last");
+      if (teacherVideos && !notesTab) renderNotes(book, chapter);
+      else showWatchCard(book, chapter);
+    });
+  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
+  else setTimeout(load, 1500); // iPhone and iPad
+}
+
+// A link to one video. It plays inside the app (see playHere); "name" is what the player says on top.
+const videoLink = (code, name, inside) =>
+  `<a href="${esc(videoUrl(code))}" data-video="${esc(code)}" data-name="${esc(name)}" target="_blank" rel="noopener">${inside}</a>`;
+
+// Plays a tapped video in the small window, and puts the panel away on a phone so the Bible shows.
+function playHere(e) {
+  const link = e.target.closest("[data-video]");
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return; // those open a new tab, as usual
+  e.preventDefault();
+  setRefDrawer(false);
+  openTeacherVideo({ name: link.dataset.name, link: link.href, code: link.dataset.video });
+}
+
 // The links to one teacher's videos. Two with the same verses are told apart by their topic, their
 // part number, or else a plain count.
-function videoLinks(book, videos) {
-  const used = {};
-  return `<ul class="lib-videos">${videos
-    .map(({ overview, verses, part, code, topic }) => {
-      const name = BOOK_BY_ID[book].name;
-      const wholeBook = overview && verses === `1–${BOOK_BY_ID[book].chapters}`;
-      let label = wholeBook ? `All of ${name}` : refName({ book, chapter: verses });
-      if (part) label += `, part ${part}`;
-      else if (!topic) {
-        used[label] = (used[label] || 0) + 1;
-        if (used[label] > 1) label += ` (${used[label]})`;
-      }
-      return `<li><a href="${esc(videoUrl(code))}" target="_blank" rel="noopener">${esc(label)}${topic ? `<small>${esc(topic)}</small>` : ""}</a></li>`;
-    })
+function videoLinks(book, teacher, videos) {
+  return `<ul class="lib-videos">${withLabels(book, videos)
+    .map(
+      ({ code, label, topic }) =>
+        `<li>${videoLink(code, `${teacher}: ${topic || label}`, `${esc(label)}${topic ? `<small>${esc(topic)}</small>` : ""}`)}</li>`,
+    )
     .join("")}</ul>`;
 }
 
-// One teacher's row, which opens to their videos. A long set is folded up by chapter.
+// Gives each video its label, such as "John 3:1–8, part 2".
+function withLabels(book, videos) {
+  const used = {};
+  return videos.map(({ overview, verses, part, code, topic }) => {
+    const name = BOOK_BY_ID[book].name;
+    const wholeBook = overview && verses === `1–${BOOK_BY_ID[book].chapters}`;
+    let label = wholeBook ? `All of ${name}` : refName({ book, chapter: verses });
+    if (part) label += `, part ${part}`;
+    else if (!topic) {
+      used[label] = (used[label] || 0) + 1;
+      if (used[label] > 1) label += ` (${used[label]})`;
+    }
+    return { code, topic, label };
+  });
+}
+
+// One teacher's row. With one video, tapping it plays it. With more, it opens to their videos, and a
+// long set is folded up by chapter.
 function teacherRow(book, { name, who }, videos) {
+  const words = `<span><strong>${esc(name)}</strong><small>${esc(who)}</small></span>`;
+  if (videos.length === 1) {
+    const [{ code, label, topic }] = withLabels(book, videos);
+    return `<li>${videoLink(code, `${name}: ${topic || label}`, `${words}<span class="lib-topic">▶ ${esc(topic || label)}</span>`)}</li>`;
+  }
   const count = (n) => `${n} video${n > 1 ? "s" : ""}`;
-  let inside = videoLinks(book, videos);
+  let inside = videoLinks(book, name, videos);
   if (videos.length > 12 && videos.some((v) => v.from !== videos[0].from)) {
     const chapters = [...new Set(videos.map((v) => v.from))];
     inside = chapters
       .map((c) => {
         const these = videos.filter((v) => v.from === c);
-        return `<details class="lib-chapter"><summary>${esc(refName({ book, chapter: c }))} <small>${count(these.length)}</small></summary>${videoLinks(book, these)}</details>`;
+        return `<details class="lib-chapter"><summary>${esc(refName({ book, chapter: c }))} <small>${count(these.length)}</small></summary>${videoLinks(book, name, these)}</details>`;
       })
       .join("");
   }
-  return `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${count(videos.length)}</span></summary>${inside}</details></li>`;
+  return `<li><details class="lib-person"><summary>${words}<span class="lib-topic">${count(videos.length)}</span></summary>${inside}</details></li>`;
 }
 
 // The apologetics shelf: one row for each teacher, which opens to their classes in order.
 function apologeticsHtml() {
   const rows = APOLOGETICS.map(
-    ({ name, who, videos }) =>
+    ({ name, who, classes, videos }) =>
       `<li><details class="lib-person"><summary><span><strong>${esc(name)}</strong><small>${esc(who)}</small></span><span class="lib-topic">${videos.length} videos</span></summary><ol class="lib-videos">${videos
         .map(
           ([code, topic], i) =>
-            `<li><a href="${esc(videoUrl(code))}" target="_blank" rel="noopener">${i + 1}. ${esc(topic)}</a></li>`,
+            `<li>${videoLink(code, `${name}: ${topic}`, `${classes ? `${i + 1}. ` : ""}${esc(topic)}`)}</li>`,
         )
         .join("")}</ol></details></li>`,
   );
@@ -417,7 +487,7 @@ function libraryHtml(book, chapter) {
       : reach === "all"
         ? "Each name opens that teacher's own channel."
         : onTopic
-          ? "Tap a name to see the videos."
+          ? "Tap a name to watch or listen while you read."
           : `None of these teachers has a video on ${esc(reach === "book" ? name : passage)} by itself yet, but these cover the whole book.`;
   return `<div class="lib-reach" role="group" aria-label="What to look for">${choices.join("")}</div>
     <p class="muted small-print lib-note">${found}</p>
@@ -441,6 +511,7 @@ function waitingHtml(book) {
 export function renderNotes(book, chapter) {
   const el = $("#studyNotes");
   journalHome();
+  showWatchCard(book, chapter);
   const n = notesFor(book, chapter);
   const mineN = myNotesCount(book, chapter);
   el.className = "notes-card ref-section";
@@ -458,7 +529,9 @@ export function renderNotes(book, chapter) {
   if (!notesTab) {
     const era = eraFor(book, chapter),
       past = sec("history")?.items || [];
+    const watch = teachersOn(book, chapter);
     const subs = {
+      watch: watch?.names.length ? someNames(watch.names) : "Today's teachers",
       history: past.length
         ? `${past[0].head}${past.length > 1 ? `, and ${past.length - 1} more` : ""}`
         : "What was going on at the time",
@@ -615,5 +688,16 @@ export function initResources() {
     setRefDrawer(false);
     if (document.querySelector(".margin-scrim:not(.ref-scrim)")) setMargin(false);
   });
+  $("#studyNotes").addEventListener("click", playHere);
+  $("#watchBtn").addEventListener("click", () => {
+    const { book, chapter } = store.get("last");
+    notesTab = "watch";
+    libraryReach = "chapter";
+    refAt = `${book}.${chapter}`; // so the panel opens at this page, not at its list
+    renderNotes(book, chapter);
+    showRef();
+    (refDrawer.contains($("#studyNotes")) ? refDrawer : $("#studyNotes")).scrollTop = 0;
+  });
+  loadVideosWhenQuiet();
   new ResizeObserver(checkRefSide).observe($("#view-read"));
 }

@@ -24,6 +24,45 @@ function passingFlock() {
   );
   setTimeout(() => sc.querySelector(".m-flock")?.remove(), 9500);
 }
+
+/* ---------- Pictures rest when nobody can see them ---------- */
+// Every kind of picture that can move. The same list is in styles/looks.css, "Resting pictures".
+const MOVING_ART = ".scene, .fish-strip, .flourish, .corner-sprig, .moving-story, .picture-book, #vines";
+
+// Pauses pictures that are scrolled out of sight or behind an open window, so the phone's effort
+// goes to the Bible text. They carry on from the same spot when they're seen again.
+//   1. Watch each picture: out of sight means it rests.
+//   2. When the page changes, watch the pictures that were just drawn.
+//   3. When a window opens on top, everything behind it rests.
+function restUnseenPictures() {
+  if (!window.IntersectionObserver) return; // very old browsers: pictures simply keep moving
+  const inSight = new IntersectionObserver(
+    (seen) => seen.forEach((s) => s.target.classList.toggle("resting", !s.isIntersecting)),
+    { rootMargin: "60px" },
+  );
+  let watched = new Set(),
+    waiting = false;
+  const look = () => {
+    waiting = false;
+    const now = new Set(document.querySelectorAll(MOVING_ART));
+    watched.forEach((el) => now.has(el) || inSight.unobserve(el));
+    now.forEach((el) => watched.has(el) || inSight.observe(el));
+    watched = now;
+    document.documentElement.classList.toggle("covered", Boolean(document.querySelector("dialog:modal")));
+  };
+  const lookSoon = () => {
+    if (waiting) return;
+    waiting = true;
+    setTimeout(look, 100); // once per burst of changes
+  };
+  new MutationObserver(lookSoon).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["open"],
+  });
+  look();
+}
+
 /* ---------- Kids' storybook: tap surprises ---------- */
 
 // Starts the extra motion. Runs once, when the app starts.
@@ -33,6 +72,10 @@ const giveHop = (el) => {
   el.addEventListener("animationend", (e) => e.target === el && el.classList.remove("sb-hop"));
 };
 
+// Sad, frightening and prayerful pages stay calm: nobody hops there.
+const SOLEMN =
+  /_(sad|weak|grief|sorrow|solemn|chained|imprisoned|cross|prayer|weeping|mourning|grieving|worried|troubled|afraid|frightened|kneeling|praying|carrying|fierce|angry)/;
+
 // In a picture book (js/art/picture-book.js), whoever is nearest the finger on the page that is
 // showing gives the hop.
 function hopInBook(book, x, y) {
@@ -40,9 +83,10 @@ function hopInBook(book, x, y) {
     const look = getComputedStyle(el);
     return look.visibility !== "hidden" && look.opacity > 0.5;
   });
+  if (!page || [...page.querySelectorAll("img")].some((img) => SOLEMN.test(img.getAttribute("src")))) return;
   let near = null,
     best = Infinity;
-  page?.querySelectorAll(".pb-look").forEach((el) => {
+  page.querySelectorAll(".pb-look").forEach((el) => {
     const r = el.getBoundingClientRect();
     const far = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2);
     if (far < r.height * 0.6 && far < best) [near, best] = [el, far];
@@ -57,6 +101,7 @@ function hopInBook(book, x, y) {
 }
 
 export function initLively() {
+  restUnseenPictures();
   (function flockLater() {
     setTimeout(
       () => {

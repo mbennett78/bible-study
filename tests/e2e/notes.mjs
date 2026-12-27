@@ -39,6 +39,10 @@ const setup = async (ctx) => {
           name: "Test",
           journalLock: "hash",
           last: { book: "JHN", chapter: 3 },
+          // An earlier note, since the writing buttons show only once there is one
+          entries: {
+            old: { kind: "note", title: "Earlier", text: "Hello.", created: "2026-01-02T15:00:00Z" },
+          },
         }),
       );
   });
@@ -174,17 +178,17 @@ try {
   check("the date range of the notes is shown", /notes · /.test(await page.textContent("#notesRange")));
   await page.click("#chooseNotes");
   await page.waitForTimeout(200);
-  const firstPick = await page.$eval("[data-pick]", (c) => c.dataset.pick);
-  await page.check(`[data-pick="${firstPick}"]`);
+  await page.click(".print-chooser [data-value=each]");
+  await page.click(".print-chooser [data-each]");
   await page.waitForTimeout(100);
   check(
     "choosing notes changes the print button",
-    /Print the 1 I picked/.test(await page.textContent("#printNotes")),
+    /Print this one/.test(await page.textContent(".print-chooser [data-go]")),
   );
   await page.evaluate(() => {
     window.__printed = "";
   });
-  await page.click("#printNotes");
+  await page.click(".print-chooser [data-go]");
   await page.waitForTimeout(200);
   await page.click(".send-sheet [data-how=print]");
   await page.waitForTimeout(300);

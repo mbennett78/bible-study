@@ -119,8 +119,8 @@ try {
       (await page.$eval("#jumpBtn", (b) => getComputedStyle(b).borderTopStyle === "solid")),
   );
   check(
-    "open passages is one slim row in the header",
-    await page.evaluate(() => document.querySelector(".topbar #passBar").offsetHeight <= 56),
+    "open passages and the three ways to read stay slim in the header",
+    await page.evaluate(() => document.querySelector(".topbar #passBar").offsetHeight <= 104),
   );
   check(
     "the study buttons are in color, between two lines",
@@ -176,7 +176,7 @@ try {
   // Looks: a drop-down with a picture of the chosen look right under it.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
   await page.waitForTimeout(400);
-  check("Settings picks a look from a drop-down", (await page.$$("#lookSelect option")).length === 15);
+  check("Settings picks a look from a drop-down", (await page.$$("#lookSelect option")).length === 20);
   await page.evaluate((s) => {
     for (let d = document.querySelector(s); d; d = d.parentElement?.closest("details"))
       if (d.matches("details")) d.open = true;

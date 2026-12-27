@@ -48,6 +48,7 @@ async function open(name, size, saved = {}) {
         bar: Math.round(box(document.querySelector(".topbar")).bottom),
         top: art && Math.round(art.top),
         bottom: art && Math.round(art.bottom),
+        picture: Math.round(box(document.querySelector("#passageArt:not([hidden]) > *"))?.width),
         verse: Math.round(box(document.querySelector('#reader [data-number="15"]'))?.top),
         stays: getComputedStyle(document.querySelector("#passageArt")).position === "sticky",
         wide: document.documentElement.scrollWidth > innerWidth,
@@ -77,6 +78,7 @@ try {
       const { first, later } = await open(name, size);
       const facts = JSON.stringify({ first, later });
       check(`${name}: the saved verse shows below the story`, first.verse >= first.bottom - 2, facts);
+      check(`${name}: the picture is there`, first.picture > size.width / 4, facts);
       check(`${name}: and near the top`, first.verse < first.bottom + 120, facts);
       check(`${name}: the story stays under the bar`, Math.abs(later.top - later.bar) <= 3, facts);
       check(

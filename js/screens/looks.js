@@ -65,6 +65,36 @@ export const LOOKS = [
     ["#2f4f64", "#e8f0f4", "#e0b070"],
   ],
   [
+    "peacocks",
+    "Portrait: Peacocks",
+    "Rich teal, emerald and antique gold, with elegant painted peacocks in a peaceful flowering garden. Petals drift and the evening light glows in Lively pictures.",
+    ["#123d43", "#f7f3e8", "#c4a15e"],
+  ],
+  [
+    "farms",
+    "Portrait: Country Farms",
+    "Warm earth and sage, with an old red barn, grazing cattle, country chickens and bluebonnets beneath an open sky. Birds pass and a few leaves fall in Lively pictures.",
+    ["#403326", "#faf5e8", "#788465"],
+  ],
+  [
+    "sunrise",
+    "Portrait: Crosses",
+    "Soft sunrise gold, olive and weathered wood, in a reverent painting of three crosses on a hill. Only the sunlight glows in Lively pictures.",
+    ["#4c4a36", "#fbf6e8", "#c9a564"],
+  ],
+  [
+    "woodland",
+    "Classic: Woodland Trail",
+    "Evergreen, slate and antique gold, with a painted trail and a clear creek beneath tall pines. The creek sparkles in Lively pictures.",
+    ["#344d46", "#f5f5ed", "#c2a269"],
+  ],
+  [
+    "roses",
+    "Classic: Rose Courtyard",
+    "Dusty rose, sage and cream, with a painted stone garden arch and climbing roses. A few petals drift down in Lively pictures.",
+    ["#533b44", "#fbf5ef", "#a8788a"],
+  ],
+  [
     "nativity",
     "Nativity",
     "Navy night sky, desert browns and a star over Bethlehem. Good all year.",
@@ -144,22 +174,29 @@ export function isStill(style = store.get("style")) {
     "summit",
     "chapel",
     "lighthouse",
+    "peacocks",
+    "farms",
+    "sunrise",
+    "woodland",
+    "roses",
     "seasons",
     "easter",
     "fall",
   ].includes(style);
 }
 
+// The only looks that move without being asked: Crosses, Fish Basket and For kids.
+const STARTS_LIVELY = ["classic", "classic2", "animated"];
+
 // Which pictures to show: "full" (lively), "still", "simple" or "none". What someone chose always wins,
-// whatever look they change to. Until they choose, the Animated looks move and every other look
+// whatever look they change to. Until they choose, three looks move (STARTS_LIVELY) and every other look
 // is "still": its pictures don't move, but Buddy and the games carry on as usual. ("simple" is
 // Still chosen on purpose, which quiets those too.)
 export function pictureMode(style = store.get("style")) {
   const chosen = store.get("graphics");
   if (chosen === "lively") return "full";
   if (chosen === "simple" || chosen === "none") return chosen;
-  const [, name] = LOOKS.find(([v]) => v === style) || LOOKS[0];
-  return name.startsWith("Animated: ") ? "full" : "still";
+  return STARTS_LIVELY.includes(style) ? "full" : "still";
 }
 
 // The Pictures button that is on right now (see GRAPHICS below).
@@ -261,7 +298,7 @@ export const GRAPHICS = [
   [
     "lively",
     "Lively",
-    "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks. Animated looks start this way.",
+    "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks. For kids, Animated: Crosses and Fish Basket start this way.",
   ],
   [
     "simple",

@@ -143,7 +143,7 @@ export function showMyNotesHere(book, chapter) {
   }
   const old = notesLocked() || journalLocked() ? null : store.journalEntry(book, chapter);
   const n =
-    openEntries().filter((e) => aboutChapter(e, book, chapter)).length +
+    openEntries().filter((e) => e.kind !== "devotion" && aboutChapter(e, book, chapter)).length +
     (["text", "prayer", "gratitude"].some((k) => old?.[k]?.trim()) ? 1 : 0);
   const say = `${n} note${n === 1 ? "" : "s"} on ${refName({ book, chapter })}`;
   chip.hidden = !n;
