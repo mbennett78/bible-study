@@ -583,12 +583,57 @@ const furnace = () =>
     { seconds: 9, parts: [paint(sky("day")), paint(hills(110, DESERT)), put("sun", 316, 56, 50, { ...air, loop: "twinkle" }), someone("king_red", 78, { size: 114 }), someone("man_green", 180, { size: 106, flip: true }), someone("youth_rust", 240, { size: 94, flip: true }), someone("man_blue", 302, { size: 104, flip: true })] },
   ]);
 
+// God tells Abram to go, and he sets out with Sarai, Lot and all they had; he builds an altar and
+// pitches his tent (Genesis 12:1-8).
+const abram = () =>
+  pictureBook("abram", "God tells Abram to leave his home and go to a land He will show him. Abram sets out with Sarai, his nephew Lot and all they have. In the new land he builds an altar to the Lord.", [
+    { seconds: 8, parts: [paint(sky("dawn")), paint(hills(112, DESERT)), paint(house(292, 168, 1)), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116 })] },
+    { seconds: 11, parts: [
+      paint(sky("day")), paint(hills(110, DESERT)), put("sun", 316, 56, 52, { ...air, loop: "twinkle" }), put("camel", 58, 178, 104, { loop: "walk", at: from(-150, 80) }),
+      someone("abraham", 246, { size: 112, loop: "walk", at: from(-150, 80) }), someone("timothy", 186, { size: 98, loop: "walk", wait: 1.3, at: from(-150, 80) }), someone("sarah", 122, { size: 104, loop: "walk", wait: 0.6, at: from(-150, 80) }),
+    ] },
+    { seconds: 11, parts: [paint(sky("dusk")), paint(hills(112)), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112 }), someone("sarah", 268, { size: 96 })] },
+  ]);
+
+// Rahab hides two spies on her roof among the flax (Joshua 2:4-6), lets them down by a rope from her
+// window in the wall (2:15), and ties a scarlet cord there (2:21).
+const flax = (x) => `<path d="M${x} 204 l-9 -58 M${x + 6} 204 v-62 M${x + 12} 204 l9 -58 M${x + 3} 204 l-3 -60 M${x + 9} 204 l4 -60" stroke="#c9b25a" stroke-width="5" stroke-linecap="round"/><path d="M${x - 5} 178 h22" stroke="#8a6a2f" stroke-width="4"/>`;
+const wallWindow = `<path d="M206 92 v-24 a24 24 0 0 1 48 0 v24 Z" fill="#6b4630" stroke="#5b3a1e" stroke-width="2.4"/>`;
+const rahab = () =>
+  pictureBook("rahab", "Rahab hides two men of Israel on her roof, under stalks of flax. She helps them climb down a rope from her window in the city wall. She asks them to keep her family safe, and ties a red cord in the window.", [
+    { seconds: 9, parts: [paint(sky("night")), put("stars", 290, 58, 54, { ...air, loop: "twinkle" }), paint(`<path d="M0 156 H 360 V 200 H 0 Z" fill="#c9a263"/><path d="M0 156 h360" stroke="#5b3a1e" stroke-width="2.4"/>`), someone("man_green_sad", 214, { size: 88, y: 200 }), someone("man_blue_sad", 280, { size: 88, y: 200 }), paint([176, 206, 238, 268, 300, 326].map(flax).join(""), { at: { "0-10": [-60, 0, 0], "50-100": [0, 0, 1] } }), someone("deborah", 96, { size: 118 })] },
+    { seconds: 11, parts: [paint(sky("night")), put("crescent_moon", 60, 66, 46, air), paint(cityWall(230, 200, 220, 150, false)), paint(wallWindow), put("deborah", 230, 92, 40, air), paint(hills(140, EVENING)), someone("man_blue", 118, { size: 84 }), paint(`<path d="M230 90 V 190" stroke="#b08a52" stroke-width="3"/>`), put("man_green", 230, 168, 74, { ...air, at: { "0-10": [0, -44, 0], "18": [0, -44, 1], "80-100": [0, 20, 1] } })] },
+    { seconds: 9, parts: [paint(sky("day")), put("sun", 60, 60, 54, { ...air, loop: "twinkle" }), paint(cityWall(230, 200, 220, 150, false)), paint(wallWindow), put("deborah", 230, 92, 40, air), paint(`<path d="M214 90 q -4 22 2 40 q 5 18 -1 34" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>`, { at: shows(15, 40) }), paint(hills(150))] },
+  ]);
+
+// Jonathan makes a covenant with David and gives him his robe (1 Samuel 18:3-4). When David must
+// go away to be safe, they weep, and part in peace (20:41-42).
+const friends = () =>
+  pictureBook("friends", "Jonathan loves David as a friend, and gives him his own robe. Later David is in danger and has to go away. The two friends cry, and promise to stay friends always.", [
+    { seconds: 10, parts: [paint(room(["#e8d3a8", "#d3b57f"], "#a97c4f", [180, 72])), someone("man_blue", 108, { size: 112 }), someone("david", 254, { flip: true, size: 108 }), put("blanket", 254, 200, 60, { at: { "0-15": [-100, -30, 0], "25": [-90, -30, 1], "65-100": [0, 0, 1] } })] },
+    { seconds: 12, parts: [paint(sky("dusk")), paint(hills(110)), put("stones", 316, 170, 80), put("olive_tree", 34, 160, 104, { loop: "sway" }), someone("man_blue_sad", 144, { size: 112, at: from(-60, 40) }), someone("david_sad", 212, { flip: true, size: 108, at: from(60, 40) })] },
+  ]);
+
+// Ravens bring Elijah bread and meat by the brook (1 Kings 17:4-6); a widow shares her last flour,
+// and the jar and the jug never run out (17:10-16).
+const raven = `<path d="M-13 0 C -8 -9, 6 -10, 12 -3 L 21 0 L 12 3 C 4 9, -8 8, -13 3 L -24 6 Z" fill="#2f3244"/><path d="M-3 -4 C -10 -18, -20 -20, -25 -17 C -16 -12, -12 -6, -8 0 Z" fill="#454a63"/><circle cx="10" cy="-2" r="1.6" fill="#fff"/><ellipse cx="25" cy="3" rx="7" ry="4.4" fill="#d9a05a" stroke="#a86d3c" stroke-width="1.2"/>`;
+const ravens = () =>
+  pictureBook("ravens", "There is no rain. Elijah hides by a brook, and ravens bring him food. Then he meets a widow with only a little flour and oil left. She makes bread for him, and God keeps the jar and the jug from running out.", [
+    { seconds: 11, parts: [
+      paint(sky("day")), paint(hills(110, DESERT)), put("jordan_river", 268, 176, 130, { ...air, wide: true }), someone("elijah", 122, { size: 112 }),
+      ...[[218, 62, 10, 55], [280, 92, 30, 75], [246, 122, 45, 90]].map(([x, y, start, end], i) => paint(`<g transform="translate(${x} ${y}) scale(-1.25 1.25)">${raven}</g>`, { loop: "float", wait: i * 1.1, at: { [`0-${start}`]: [170, -70, 1], [`${end}-100`]: [-30, 0, 1] } })),
+    ] },
+    { seconds: 9, parts: [paint(sky("dusk")), paint(hills(110, DESERT)), paint(cityWall(280, 164, 180, 84)), someone("elijah", 74, { size: 112 }), someone("leah_sad", 208, { flip: true, size: 116 }), someone("samuel_boy_sad", 296, { size: 74 })] },
+    { seconds: 11, parts: [paint(room()), someone("elijah", 74, { size: 112, y: 182 }), someone("samuel_boy", 204, { size: 82, y: 172 }), someone("leah", 296, { size: 122 }), paint(table(160, 200, 150)), put("water_pitcher", 220, 178, 44), paint(`<path d="M208 128 v-10 M194 134 l-7 -8 M232 134 l7 -8" stroke="#ffe680" stroke-width="3" stroke-linecap="round"/>`, { loop: "twinkle", at: shows(15, 30) })] },
+  ]);
+
 export const OLD_TESTAMENT_PAGES = {
   creation: { caption: "God made everything, and it was very good", draw: creation },
   fall: { caption: "Adam and Eve hide, and God calls to them", draw: fall },
   ark: { caption: "God keeps Noah and his family safe", draw: noah },
   rainbow: { caption: "God sets His rainbow in the clouds as a promise", draw: rainbow },
   babel: { caption: "God mixes up the language of the builders at Babel", draw: babel },
+  abram: { caption: "Abram goes where God leads him", draw: abram },
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },
   isaacborn: { caption: "God keeps His promise, and Isaac is born", draw: isaacBorn },
   rebekah: { caption: "God leads the way to Rebekah", draw: rebekah },
@@ -606,14 +651,17 @@ export const OLD_TESTAMENT_PAGES = {
   manna: { caption: "God sends bread from heaven in the desert", draw: manna },
   tablets: { caption: "God gives Moses the Ten Commandments", draw: tablets },
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
+  rahab: { caption: "Rahab helps two men of Israel", draw: rahab },
   walls: { caption: "The walls of Jericho fall down", draw: walls },
   gideon: { caption: "God helps Gideon and his few men", draw: gideon },
   ruth: { caption: "Ruth stays with Naomi, and God cares for them", draw: ruth },
   hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannah },
   samuel: { caption: "Samuel listens when God calls", draw: samuel },
   anointing: { caption: "God chooses David", draw: anointing },
+  friends: { caption: "David and Jonathan are true friends", draw: friends },
   solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
   elijah: { caption: "Elijah prays, and God answers with fire", draw: elijah },
+  ravens: { caption: "God feeds Elijah, and a widow and her son", draw: ravens },
   elisha: { caption: "Elijah goes up to heaven in a whirlwind", draw: elisha },
   oil: { caption: "God fills every jar with oil for the widow", draw: oil },
   naaman: { caption: "Naaman dips seven times in the Jordan and is healed", draw: naaman },
