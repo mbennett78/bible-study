@@ -78,6 +78,8 @@ export const GUIDE = [
     "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My reading there for what you've read, your history and your saved verses.",
     "Each study keeps its own place, so you can switch any time.",
     "✅ Quick check: after you read a chapter, a few questions on it, right under the chapter. Ask for more and they're always new ones; it tells you when you've answered them all.",
+    "💭 Devotional: on some chapters, just below Quick check. A few questions about life today and a short reading, for you alone or a group to talk over. Write, skip or just think. The card turns soft yellow once you start and soft green when you finish. Your answers save with the chapter; copy them to your Journal or Notes, or delete them.",
+    "In Split screen, the list at the top also has Devotional, Quick check, My notes and My journal, so you can write with the Bible open beside you.",
     "🎲 Games: Bible Spin and the other games are behind the Games button. Bible Spin plays like a game show, with a lamp to fill, jewels to win and a bonus round. Open the daily treasure chest, try the three daily missions, and level up from Seeker to Wise elder. Your scores are only yours.",
     "⚔️ Family duel in Bible Spin: challenge someone in the family to the same 10 questions on their own phone or iPad. Only your first name is shown, and only the two of you see the scores.",
   ] },

@@ -280,7 +280,7 @@ body:not([data-view="read"]) .top-ref .step-btn { display: none; }
 .qm-nav button { padding: 10px 4px; border-radius: 12px; font-weight: 600; color: var(--accent); }
 
 /* Features someone switched off */
-body.hide-listen .listen-bar, body.hide-notes .notes-card, body.hide-trivia #triviaBtn,
+body.hide-listen .listen-bar, body.hide-notes .notes-card, body.hide-trivia #triviaBtn, body.hide-devotional #devotionBox,
 body.hide-journal #journalBox, body.hide-vines #vines, body.hide-pathmargin #marginBtn {
   display: none !important;
 }

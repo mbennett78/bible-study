@@ -1,8 +1,10 @@
 // The three ways to read: Bible only, Study Bible and Split screen.
+import { devotionalFor, loadDevotionals } from "../content/devotionals.js";
 import { ABOUT, bookNotesReady } from "../content/notes.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { getChapter, reportFums } from "../core/text.js";
+import { drawDevotional } from "./devotional.js";
 import { keepingVerse, setMargin } from "./drawers.js";
 import { updateFollow } from "./follow-along.js";
 import { keyRef } from "./my-reading.js";
@@ -12,16 +14,19 @@ import { openPicker } from "./passage-picker.js";
 import { goToPlace } from "./place.js";
 import { fullNotes, notesFor, readMoreHtml, refName, sanitize, setReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
+import { leaveSplitWriting, drawWriting } from "./split-writing.js";
 import { createSplit, splitContent, viewsContent } from "./split.js";
 
 let beforeSplit = "study"; // where ✕ goes back to
 
-// The split screen opens on Verse by verse. It can show Scholars and views, or another open passage, so two
-// passages can be read together: splitWith is that passage, and splitWords its text.
+// The split screen opens on Verse by verse. It can show Scholars and views, the devotional, somewhere to
+// write, or another open passage, so two passages can be read together: splitWith is that passage, and
+// splitWords its text.
 export let splitWith = null,
   splitWords = null,
   splitPick = false;
-let splitViews = false; // showing Scholars and views
+let splitShows = ""; // "" for Verse by verse, or one of SPLIT_PAGES
+const SPLIT_PAGES = ["views", "devotional", "notes", "journal"];
 
 // Are these the same chapter?
 export const samePlace = (a, b) => Boolean(a && b && a.book === b.book && a.chapter === b.chapter);
@@ -74,6 +79,13 @@ function splitChoices() {
   return [
     ["", "Verse by verse"],
     ["views", "Scholars and views"],
+    // Stays on the list while it's showing, even on a chapter that has none yet.
+    ...(devotionalFor(last.book, last.chapter) || splitShows === "devotional"
+      ? [["devotional", "Devotional"]]
+      : []),
+    ...($("#triviaBtn").classList.contains("no-check") ? [] : [["check", "Quick check"]]),
+    ["notes", "My notes"],
+    ["journal", "My journal"],
     ...t.list.filter((x) => !samePlace(x, last)).map((x) => [`${x.book}.${x.chapter}`, refName(x)]),
     ["+", "Another passage…"],
   ];
@@ -89,8 +101,13 @@ export function splitChoose(v) {
     $("#pickerTitle").dataset.jump = "1";
     return;
   }
-  splitViews = v === "views";
-  splitWith = v && !splitViews ? keyRef(v) : null;
+  if (v === "check") {
+    split.render(); // Quick check opens over the page; the split screen stays as it was
+    $("#triviaBtn").click();
+    return;
+  }
+  splitShows = SPLIT_PAGES.includes(v) ? v : "";
+  splitWith = v && !splitShows ? keyRef(v) : null;
   split.render();
 }
 
@@ -103,7 +120,7 @@ function pickReadMode(mode) {
   if (mode === "split") {
     beforeSplit = was === "plain" ? "plain" : "study";
     splitWith = null;
-    splitViews = false;
+    splitShows = "";
     setRefDrawer(false);
     if (!$("#margin").hidden && window.innerWidth < 1000) setMargin(false); // beside the text, it comes back with ✕
   }
@@ -153,6 +170,7 @@ export function initReadModes() {
       }
     },
     choices: splitChoices,
+    leaving: leaveSplitWriting,
     content: () => {
       if (
         splitWith &&
@@ -163,7 +181,20 @@ export function initReadModes() {
       const { book, chapter } = store.get("last"),
         title = `Notes on ${refName({ book, chapter })}`,
         full = fullNotes(book, chapter);
-      if (splitViews) {
+      const ref = `${book}.${chapter}`;
+      if (splitShows === "devotional")
+        return {
+          key: `devotional.${ref}`,
+          value: "devotional",
+          draw: (el) => loadDevotionals(book).then(() => drawDevotional(el, ref)),
+        };
+      if (splitShows === "notes" || splitShows === "journal")
+        return {
+          key: `${splitShows}.${ref}`,
+          value: splitShows,
+          draw: (el) => drawWriting(el, splitShows === "notes" ? "note" : "day", ref),
+        };
+      if (splitShows === "views") {
         const n = bookNotesReady(book) && notesFor(book, chapter);
         return n
           ? {
