@@ -1,6 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
-import { paint, pictureBook, put, someone } from "./picture-book.js";
+import { paint, pictureBook, put, someone, turningBook } from "./picture-book.js";
 import {
   DESERT, EVENING, STORMY, altar, beam, cave, cityWall, flames, grain, hills, house, mountain, room, shadow, sky, table, tent, tower,
   water,
@@ -358,33 +358,49 @@ const SHIP = `<path d="M84 128 C 92 168, 130 178, 182 178 C 236 178, 270 166, 28
 // are fierce, and creep toward him; then God shuts their mouths, and they come no closer (6:22). At
 // first light the king runs to the den, and Daniel is safe (6:19-23).
 const creep = (dx, dy) => ({ "0-8": [0, 0], "44": [dx, dy], "56-100": [dx * 0.55, dy * 0.55] });
+const palace = (at = null, night = false) =>
+  paint(night ? room(["#4b5478", "#3a4163"], "#5a4a48", at, true) : room(["#ead0a6", "#cfa574"], "#8a5148", at));
+const LIONS_DEN = [
+  { verses: [1, 3], words: "King Darius trusts Daniel and plans to put him in charge of the whole kingdom.", seconds: 6, parts: [
+    palace([180, 70]), someone("king_red", 112, { size: 124 }), someone("daniel", 244, { size: 112, flip: true, at: from(130, 45) }),
+  ] },
+  { verses: [4, 9], words: "Other leaders want Daniel in trouble. They get the king to sign a law: pray only to the king, or go to the lions.", seconds: 7, parts: [
+    palace(), someone("king_red", 84, { size: 122 }), put("scroll_open", 150, 178, 50, { at: { "0-25": [70, 0, 0], "55-100": [0, 0, 1] } }),
+    someone("man_green", 210, { size: 100, flip: true, at: from(180, 30) }), someone("elder_red", 268, { size: 102, flip: true, wait: 2, at: from(180, 38) }), someone("man_blue", 326, { size: 98, flip: true, wait: 4, at: from(180, 46) }),
+  ] },
+  { verses: [10, 11], words: "Daniel still prays to God by his open window, three times a day, just as before. The men find him there.", seconds: 8, parts: [
+    paint(room(undefined, undefined, [180, 74])), put("oil_lamp", 46, 172, 38, { loop: "twinkle" }), put("daniel_worried", 160, 188, 112, { loop: "breathe", asleep: true }),
+    someone("man_green", 334, { size: 96, flip: true, at: { "0-45": [110], "75-100": [0] } }), someone("elder_red", 286, { size: 98, flip: true, wait: 2, at: { "0-50": [160], "80-100": [0] } }),
+  ] },
+  { verses: [12, 15], words: "The men tell the king. He is very upset, and tries until sundown to save Daniel. But the law cannot be changed.", seconds: 7, parts: [
+    paint(room(["#d9a886", "#b9826a"], "#7a4a48", [180, 70])), someone("king_red_sad", 100, { size: 124, loop: "walk", at: { "0": [-50], "35": [20], "70-100": [0] } }),
+    someone("man_green", 236, { size: 100, flip: true }), someone("elder_red", 288, { size: 102, flip: true, wait: 2 }), someone("man_blue", 336, { size: 98, flip: true, wait: 4 }),
+  ] },
+  { verses: [16, 17], words: "Daniel is thrown into the lions’ den, and a stone covers the opening.", seconds: 9, parts: [
+    paint(cave("#53618c")), paint(`<rect width="360" height="200" fill="#1c1a33" opacity=".45"/>`, { at: { "0-40": [0, 0, 0.3], "80-100": [0, 0, 1] } }),
+    put("lion_fierce", 96, 150, 78, { loop: "breathe", wait: 2, at: creep(12, 2) }), put("lion_fierce", 266, 149, 76, { flip: true, loop: "breathe", wait: 4.4, at: creep(-12, 2) }),
+    put("daniel_worried", 180, 180, 104, { loop: "breathe", wait: 1, at: { "0": [0, -150], "28-100": [0, 0] } }),
+    put("lion_fierce", 50, 199, 100, { loop: "breathe", wait: 5.6, at: creep(30, 0) }), put("lion_fierce", 312, 199, 98, { flip: true, loop: "breathe", wait: 3.1, at: creep(-28, 0) }),
+    paint(`<path d="M118 -6 h126 v16 q -20 20 -62 20 q -44 0 -64 -20 Z" fill="#8a6f5c" stroke="#4e3b33" stroke-width="3"/>`, { at: { "0-45": [-190], "75-100": [0] } }),
+  ] },
+  { verses: [18, 18], words: "The king will not eat, and he cannot sleep all night.", seconds: 8, parts: [
+    palace([230, 74], true), put("oil_lamp", 316, 172, 42, { ...air, loop: "twinkle" }), someone("king_red_sad", 126, { size: 126, loop: "walk", at: { "0": [-20], "50": [40], "100": [0] } }),
+  ] },
+  { verses: [19, 20], words: "At first light the king hurries to the den. He calls out sadly to ask if God has kept Daniel safe.", seconds: 7, parts: [
+    paint(sky("dawn") + hills(112)), put("sun", 60, 100, 74, { shade: false, loop: "twinkle", at: { "0": [0, 40], "60-100": [0, 0] } }), put("olive_tree", 40, 160, 96, { loop: "sway" }),
+    put("stones", 296, 186, 104), put("stones", 340, 176, 70), someone("king_red_sad", 196, { size: 118, loop: "walk", at: from(-230, 60) }),
+  ] },
+  { verses: [21, 23], words: "Daniel is safe! God sent His angel to shut the lions’ mouths. The king is overjoyed.", seconds: 9, parts: [
+    paint(cave()), paint(beam(180, 230), { at: shows(5, 40) }), put("lion", 70, 164, 78, { loop: "breathe", wait: 3, asleep: true }), put("lion", 296, 162, 76, { flip: true, loop: "breathe", wait: 1, asleep: true }),
+    put("angel", 238, 168, 112, { ...air, flip: true, loop: "float", at: { "0-10": [0, -40, 0], "45-100": [0, 0, 1] } }), someone("daniel", 154, { size: 106 }),
+    put("lion", 46, 200, 92, { loop: "breathe", wait: 5, asleep: true }), put("lion", 320, 200, 90, { flip: true, loop: "breathe", wait: 2, asleep: true }),
+  ] },
+  { verses: [24, 28], words: "King Darius tells everyone that Daniel’s God is the living God, who saves.", seconds: 7, parts: [
+    palace([180, 70]), someone("king_red", 116, { size: 124 }), someone("daniel", 214, { size: 112 }), someone("man_blue", 290, { size: 98, flip: true, at: from(110, 40) }), someone("leah", 338, { size: 104, flip: true, at: from(110, 50) }),
+  ] },
+];
 const lions = () =>
-  pictureBook("den", "Daniel prays by his open window. In the dark den, fierce lions creep toward him, and he prays with a worried face. A light shines down, and the lions stop and come no closer. In the morning the king hurries over, and Daniel is safe.", [
-    { seconds: 8, parts: [
-      paint(room(undefined, undefined, [256, 78])),
-      put("oil_lamp", 60, 172, 40, { loop: "twinkle" }),
-      put("daniel", 176, 188, 118, { loop: "breathe" }),
-      put("scroll_open", 316, 184, 44),
-    ] },
-    { seconds: 20, parts: [
-      paint(cave("#53618c")),
-      paint(`<rect width="360" height="200" fill="#1c1a33" opacity=".45"/>`, { at: { "0-46": [0, 0, 1], "60-100": [0, 0, 0.25] } }),
-      put("lion_fierce", 96, 150, 78, { loop: "breathe", wait: 2, at: creep(12, 2) }),
-      put("lion_fierce", 266, 149, 76, { flip: true, loop: "breathe", wait: 4.4, at: creep(-12, 2) }),
-      paint(beam(180, 170), { at: { "0-46": [0, 0, 0], "60-100": [0, 0, 1] } }),
-      put("daniel_worried", 180, 178, 104, { loop: "breathe", wait: 1 }),
-      put("lion_fierce", 50, 199, 100, { loop: "breathe", wait: 5.6, at: creep(30, 0) }),
-      put("lion_fierce", 312, 199, 98, { flip: true, loop: "breathe", wait: 3.1, at: creep(-28, 0) }),
-    ] },
-    { seconds: 12, parts: [
-      paint(sky("dawn") + hills(112)),
-      put("sun", 60, 100, 74, { shade: false, loop: "twinkle", at: { "0": [0, 40], "60-100": [0, 0] } }),
-      put("olive_tree", 330, 160, 96, { loop: "sway" }),
-      put("stones", 258, 178, 60),
-      put("daniel", 206, 186, 110, { loop: "breathe", wait: 1 }),
-      put("solomon", 116, 188, 116, { loop: "walk", at: { "0": [-150], "45-100": [0] } }),
-    ] },
-  ], 1);
+  turningBook("den", "Daniel and the lions, page by page", LIONS_DEN);
 
 // Eve listens to the serpent and they eat what God had told them not to (3:1-6). They hide among
 // the trees, and God calls to them (3:8-9).

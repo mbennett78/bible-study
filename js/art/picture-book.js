@@ -45,6 +45,22 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
   return { box, art: `<span class="pb-move${loop ? ` do-${loop}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
 }
 
+// The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
+// place in the whole loop, in percent, and runs says how the moves play.
+function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
+  return parts.map((item, i) => {
+      const { box = "", art, shade } = item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
+      const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      if (times.length) {
+        const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
+        addCss(`@keyframes ${id}-${i} { ${times.map(([range, at]) => `${during(range)} { ${pose(at)} }`).join(" ")} }\n`);
+        addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${runs}; }\n`);
+      }
+      const end = times.length ? pose(times.at(-1)[1]) : "";
+      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}">${art}</div>`;
+    });
+}
+
 // name: short and unique, for the style names. pages: { seconds, parts }. rest: the page shown when
 // nothing moves (the last unless given).
 export function pictureBook(name, label, pages, rest = pages.length - 1) {
@@ -65,18 +81,20 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
     ];
     css += `@keyframes ${id} { ${steps.join(", ").replaceAll("}, ", "} ")} }\n`;
     css += `[data-graphics="full"] .${id} { animation: ${id} ${total}s linear infinite; }\n`;
-    const inside = parts.map((item, i) => {
-      const { box = "", art, shade } = item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
-      const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
-      if (times.length) {
-        const when = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
-        css += `@keyframes ${id}-${i} { ${times.map(([range, at]) => `${when(range)} { ${pose(at)} }`).join(" ")} }\n`;
-        css += `[data-graphics="full"] .${id}-${i} { animation: ${id}-${i} ${total}s ease-in-out infinite; }\n`;
-      }
-      const end = times.length ? pose(times.at(-1)[1]) : "";
-      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}">${art}</div>`;
-    });
+    const inside = drawParts(id, parts, (line) => (css += line), { start, share, runs: `${total}s ease-in-out infinite` });
     return `<div class="pb-page ${id}${p === rest ? " rest" : ""}">${inside.join("")}</div>`;
   });
   return `<div class="picture-book passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
+}
+
+// A storybook a child turns page by page (js/screens/story-pages.js). pages: { verses: [first, last],
+// words, seconds, parts }. Each page plays once when it opens, and then only breathes and blinks.
+export function turningBook(name, label, pages) {
+  let css = "";
+  const sheets = pages.map(({ verses, words, seconds = 8, parts }, p) => {
+    const id = `${name}-${p}`;
+    const inside = drawParts(id, parts, (line) => (css += line), { runs: `${seconds}s ease-in-out both`, when: ".now " });
+    return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${verses[0]}" data-to="${verses[1]}" data-words="${words}">${inside.join("")}</div>`;
+  });
+  return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
