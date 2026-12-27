@@ -14,7 +14,6 @@ const LOOKS = [
   "summit",
   "chapel",
   "lighthouse",
-  "sage",
   "easter",
   "fall",
   "christmas",
