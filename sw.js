@@ -22,7 +22,7 @@ const SHELL = [
     "delete-line", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
-    "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",
+    "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "strongs",
     "sermon-player", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
