@@ -241,7 +241,7 @@ try {
     Boolean(await calm.$("#trivia .quiet-check")) && !(await calm.$(".g-confetti")),
   );
   await calm.context().close();
-  const starts = await open({ width: 390, height: 844 }, { graphics: "simple", graphicsPicked: false });
+  const starts = await open({ width: 390, height: 844 }, { graphics: "" });
   await round(starts, false);
   check(
     "when Still is only how the look starts out, the confetti still falls",

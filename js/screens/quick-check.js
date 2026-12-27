@@ -6,7 +6,7 @@ import { CHECK_BOOKS, loadChecks } from "../games/checks.js";
 import { confetti } from "../games/game.js";
 import { knowledgeRating, planRound } from "../games/trivia.js";
 import { quietCheck } from "./celebrations.js";
-import { lively, lookColors } from "./games.js";
+import { lookColors } from "./games.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
 
@@ -176,7 +176,7 @@ async function startTrivia(mode = "new") {
 }
 
 // Did they turn moving pictures off themselves? A look that only starts out Still doesn't count.
-const choseStill = () => !lively() && store.get("graphicsPicked") !== false;
+const choseStill = () => ["simple", "none"].includes(store.get("graphics"));
 
 // Every answer right: confetti over the score, in the season's colors during a season. People who chose Still
 // pictures, or whose device asks for less motion, get a quiet gold check instead.
