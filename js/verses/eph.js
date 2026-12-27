@@ -45,6 +45,7 @@ export default {
         ["johnson", "\"The salvation is not due to ourselves, but is God's gift.\""],
         ["moody", "\"God works alone in creation, redemption, regeneration.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Being saved is all God's gift. It doesn't rest on our work, our talents or how strong we feel.", url: "https://maxlucado.com/listen/by-grace-you-have-been-saved/" }],
     },
     { v: [11, 18], head: "The wall came down",
       text: "Jewish people and everyone else had been kept apart. Jesus made peace between them, and He made peace between all of us and God. There was a real wall like this at the temple. You can read about it in History and culture.",

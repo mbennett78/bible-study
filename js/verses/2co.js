@@ -270,7 +270,7 @@ export default {
         ["johnson", "\"It is when we feel our weakness that God strengthens us.\""],
         ["gill", "\"The Lord always hears and answers his people sooner or later, in one form or another.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul asked three times for the thorn to be taken away. The answer was grace enough to live with it, and he learned that God's strength shows best in weakness.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2co/2co_12.htm" }],
+      today: [{ who: "Max Lucado", say: "God didn't take the thorn away. He gave Paul enough grace to live with it, and He stayed close.", url: "https://maxlucado.com/listen/my-grace-is-sufficient/" }, { who: "Mark Copeland", say: "Paul asked three times for the thorn to be taken away. The answer was grace enough to live with it, and he learned that God's strength shows best in weakness.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2co/2co_12.htm" }],
     },
     { v: [11, 21], head: "I don't want your things, I want you",
       text: "He is coming again, and he won't ask for money. He would gladly give everything he has for them, the way a parent would.",

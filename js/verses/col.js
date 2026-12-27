@@ -48,7 +48,7 @@ export default {
       old: [
         ["johnson", "\"We are buried with Christ, quickened with him, rise with him.\""],
       ],
-      today: [{ who: "David Guzik", say: "Someone who is sick may need a doctor, but we were worse off than sick, and we needed a Savior. Jesus paid what we owed and took the record against us away.", url: "https://enduringword.com/bible-commentary/colossians-2/" }],
+      today: [{ who: "Wes McAdams", say: "Jesus shared our death all the way to the grave. In baptism we are buried with Him, and death no longer owns us.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-christ-was-buried" }, { who: "David Guzik", say: "Someone who is sick may need a doctor, but we were worse off than sick, and we needed a Savior. Jesus paid what we owed and took the record against us away.", url: "https://enduringword.com/bible-commentary/colossians-2/" }],
     },
     { v: [16, 23], head: "Don't let anyone judge you",
       text: "Some people were adding rules about food and special days. Those things were like a shadow, and Jesus is the real thing. Rules like \"do not touch\" can look wise, but they can't change a heart. Background tells what these teachers may have been saying.",
