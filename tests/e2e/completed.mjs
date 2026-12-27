@@ -241,6 +241,20 @@ try {
     Boolean(await calm.$("#trivia .quiet-check")) && !(await calm.$(".g-confetti")),
   );
   await calm.context().close();
+  const starts = await open({ width: 390, height: 844 }, { graphics: "simple", graphicsPicked: false });
+  await round(starts, false);
+  check(
+    "when Still is only how the look starts out, the confetti still falls",
+    Boolean(await starts.$("#trivia .g-confetti")),
+  );
+  await starts.context().close();
+  const less = await open({ width: 390, height: 844 }, {}, { reducedMotion: "reduce" });
+  await round(less, false);
+  check(
+    "a device set to less motion gets the quiet check",
+    Boolean(await less.$("#trivia .quiet-check")) && !(await less.$(".g-confetti")),
+  );
+  await less.context().close();
 
   // 5. Where the split screen starts out, and moving it
   const splits = [

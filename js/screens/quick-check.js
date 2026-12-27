@@ -175,11 +175,14 @@ async function startTrivia(mode = "new") {
   body.querySelector(".trivia-q")?.focus(); // start on the question, not the Close button
 }
 
-// Every answer right: confetti over the score, in the season's colors during a season. With Still pictures
-// or less motion, a quiet gold check instead.
+// Did they turn moving pictures off themselves? A look that only starts out Still doesn't count.
+const choseStill = () => !lively() && store.get("graphicsPicked") !== false;
+
+// Every answer right: confetti over the score, in the season's colors during a season. People who chose Still
+// pictures, or whose device asks for less motion, get a quiet gold check instead.
 function celebratePerfect() {
-  if (lively() && !matchMedia("(prefers-reduced-motion: reduce)").matches) confetti(triviaDlg, lookColors());
-  else quietCheck(triviaDlg);
+  if (choseStill() || matchMedia("(prefers-reduced-motion: reduce)").matches) quietCheck(triviaDlg);
+  else confetti(triviaDlg, lookColors());
 }
 
 // "Genesis 1:3–5" or "John 1:29; Isaiah 53:7" with nothing else: a reference, not an explanation.
