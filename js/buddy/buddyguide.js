@@ -66,7 +66,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /passcode|lock (my )?(journal|notes)|(journal|notes) (lock|password|private)|keep (my )?(journal|notes) private/,
-    say: "You can lock your journal, your notes or both with a passcode. It's in Settings, under Account, in Privacy and passcode.",
+    say: "You can lock your journal, your notes or both with a passcode. It's in Settings, under Privacy.",
     go: ["settings", "#lockCard"],
     label: "Show me",
   },

@@ -210,7 +210,7 @@ try {
     );
     check(
       `${label}: every Settings group opens to something`,
-      groups.length === 7 && groups.every((n) => n > 0),
+      groups.length === 9 && groups.every((n) => n > 0),
       JSON.stringify(groups),
     );
 

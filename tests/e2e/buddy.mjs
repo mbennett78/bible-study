@@ -526,6 +526,8 @@ try {
       "voice: a switch to have him talk out loud, off to start",
       await page.$eval('[data-buddy-feat="buddyvoice"]', (i) => !i.checked),
     );
+    await page.click('details[data-group="sg-buddy"] > summary');
+    await page.clock.runFor(500);
     check(
       "name box: big and easy to type in",
       await page.$eval(
