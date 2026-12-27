@@ -276,8 +276,8 @@ dialog:modal:not(.quest, .side, .ink-sheet) {
   background: var(--surface);
 }
 
-/* Dark mode only darkens Sage, Animated and For kids (gray outlines there); every other look keeps its own color. */
-:root[data-style]:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
+/* Dark mode only darkens Fishing Boat and For kids (gray outlines there); every other look keeps its own color. */
+:root:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
 .listen-bar.is-folded { padding: 8px 12px; }
 .study-btns button, .pt, .listen-more {
   border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));

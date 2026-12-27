@@ -7,12 +7,12 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 try {
-  // The last number is how far across the picture to tap, where someone stands. Daniel 6 is a picture book (js/art/picture-book.js); 1 Samuel 17 is a single storybook picture.
+  // The last number is how far across the picture to tap, where someone stands. Daniel 6 is a picture book (js/art/picture-book.js); Genesis 22 is a single storybook picture.
   for (const [graphics, lively, book, chapter, picture, across] of [
-    ["full", true, "DAN", 6, ".picture-book", 0.5],
+    ["lively", true, "DAN", 6, ".picture-book", 0.5],
     ["simple", false, "DAN", 6, ".picture-book", 0.5],
-    ["full", true, "1SA", 17, "svg.storybook", 0.6],
-    ["simple", false, "1SA", 17, "svg.storybook", 0.6],
+    ["lively", true, "GEN", 22, "svg.storybook", 0.65],
+    ["simple", false, "GEN", 22, "svg.storybook", 0.65],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) =>

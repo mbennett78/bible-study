@@ -113,9 +113,10 @@ export default {
       text: "Some people had seen how good God is, and they might turn their backs on Him. The writer warns them strongly because he loves them. Right after this he says that he expects better things of them.",
       sides: { replaces: true, ask: "Can a saved person be lost?",
         share: "Christians agree that this warning is real, that a true friend of Jesus keeps following Him, and that anyone who wants to come back to God may come.",
+        differ: "Were these people truly saved before they fell away, or had they never fully come to Christ?",
         views: [
-          { say: "Yes, someone can turn away", why: "These people really were saved, because they had shared in the Holy Spirit. The warning is given because it could happen to them.", old: [["johnson", "\"He is so far fallen that he has no capacity left for repentance.\""]] },
-          { say: "They had come close, but weren't truly saved", why: "They had seen and tasted a lot, but had never fully trusted Jesus. God holds on to those who are His, and warnings like this one help to keep them.", old: [["moody", "\"The apostate does not lose the grace he had, but discovers he never had any\""]] },
+          { say: "They were saved, and a saved person can turn away and be lost", why: "They had shared in the Holy Spirit, which can only be said of a Christian. God gives the warning because it can really happen.", today: [{ who: "Wayne Jackson", say: "These were real Christians who left the faith. The door is still open to anyone who will turn back.", url: "https://christiancourier.com/articles/are-apostates-from-the-faith-beyond-repentance" }], old: [] },
+          { say: "They had come close, but were never truly saved", why: "They had seen and tasted a great deal without fully trusting Jesus. Those who are truly saved keep believing to the end, and God uses warnings like this one to keep them.", today: [{ who: "John Piper", say: "People who are truly born again do not finally fall away. Holding on to the end shows that faith was real.", url: "https://www.desiringgod.org/messages/when-is-saving-repentance-impossible" }], old: [["moody", "\"The apostate does not lose the grace he had, but discovers he never had any\""]] },
         ] },
       old: [],
     },

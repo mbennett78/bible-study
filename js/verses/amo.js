@@ -134,9 +134,10 @@ export default {
       text: "God will fix the broken tent of David. There'll be so much food that farmers can't keep up. God will plant His people, and they won't be pulled up again.",
       sides: { ask: "What is the tent of David that God will rebuild?",
         share: "Christians agree that James used these verses in Acts 15 to welcome people from every nation, and that the promise is about Jesus, from David's family.",
+        differ: "Is this promise already kept in the church, or is part of it still ahead for Israel?",
         views: [
-          { say: "Jesus and His church", why: "Many believe that God has already done this. Jesus is David's great Son, and people from every nation belong to Him.", old: [] },
-          { say: "A future for Israel too", why: "Others believe that this has begun in the church, and that God will also give the land and people of Israel what these verses describe.", old: [] },
+          { say: "It is already kept in Jesus and His church", why: "James said so in Acts 15. Jesus is David's great Son, and people from every nation now belong to Him.", old: [] },
+          { say: "Part of it is still ahead, for Israel in its land", why: "James saw it beginning. But these verses also speak of Israel planted in its own land and never pulled up again, so they expect God to do that too.", old: [] },
         ] },
       old: [
         ["gill", "\"Christ is meant by David, whose son he is\""],

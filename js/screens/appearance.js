@@ -2,7 +2,7 @@
 import { seasonOf, seasonSrc } from "../art/art.js";
 import { store } from "../core/store.js";
 import { updateMascot } from "./celebrations.js";
-import { isStill } from "./looks.js";
+import { isStill, pictureMode } from "./looks.js";
 import { FEATURES } from "./quick-menu.js";
 
 const CONTRAST_VARS = ["--text", "--muted", "--line", "--verse"];
@@ -52,7 +52,7 @@ function applyButtonColor() {
 
 // The look whose colors are on the page right now. The pictures at the top of each page use this,
 // so they can never show one look's picture with another look's colors.
-export const shownLook = () => document.documentElement.dataset.style || "sage";
+export const shownLook = () => document.documentElement.dataset.style || "classic";
 
 // Puts every appearance choice on the page. Runs when the app opens and after any change.
 //   1. Light or dark, word size, page width and button size.
@@ -69,14 +69,13 @@ export function applyAppearance() {
   const width = store.get("pageWidth");
   root.dataset.pageWidth = ["narrow", "wide"].includes(width) ? width : "medium";
   root.style.fontSize = store.get("uiScale") > 100 ? `${store.get("uiScale")}%` : "";
-  root.dataset.graphics = store.get("graphics") || "full";
+  root.dataset.graphics = pictureMode();
 
   const shown = store.get("show") || {};
   for (const f of FEATURES) document.body.classList.toggle(`hide-${f.id}`, shown[f.id] === false);
 
   const style = store.get("style");
-  if (style === "sage") delete root.dataset.style;
-  else root.dataset.style = style;
+  root.dataset.style = style;
   if (isStill(style)) root.dataset.still = "1";
   else delete root.dataset.still;
 

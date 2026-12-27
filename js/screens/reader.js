@@ -383,7 +383,7 @@ export function notesFor(book, chapter) {
         ref: x.ref,
         head: x.head,
         html: x.html,
-        text: `What they share: ${ways[i].sides.share} Where they differ: ${ways[i].sides.views.map((w) => w.say).join(" ")}`,
+        text: `What they share: ${ways[i].sides.share} Where they differ: ${ways[i].sides.differ} ${ways[i].sides.views.map((w) => `${w.say}.`).join(" ")}`,
       })),
     };
     // The chapter's own views stay, unless a fuller note takes up the same question (`replaces`).
