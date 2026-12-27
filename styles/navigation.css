@@ -222,6 +222,23 @@ body:not([data-view="read"]) .ref-button::before { content: "📖"; margin-right
 body:not([data-view="read"]) .top-ref .step-btn { display: none; }
 @media (max-width: 760px) { body:not([data-view="read"]) .top-title { display: none; } }
 .top-ref { display: inline-flex; align-items: center; }
+/* ✕ Close, on every page but Home and Read: back to where they were. */
+.page-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--on-page);
+  color: var(--page-deep);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.page-close[hidden] { display: none; }
 #listenBtn { display: none; }
 .menu-btn { color: var(--on-page); }
 
@@ -455,12 +472,27 @@ body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
 .po-words { writing-mode: vertical-rl; font-size: .95rem; letter-spacing: .02em; white-space: nowrap; }
 .pull-out.is-out .po-words { visibility: hidden; } /* it keeps its height, so the tabs never jump */
 
+/* ＋ Note: always there beside the Bible text, with how many notes this chapter has. */
+#noteTab { min-height: 0; }
+body:is([data-view="read"], [data-view="path"]) #noteTab { display: flex; }
+#noteTab .po-arrow::before { content: "＋"; font-size: 1.2rem; font-weight: 700; }
+.po-count:empty { display: none; }
+.po-count {
+  min-width: 20px;
+  padding: 1px 4px;
+  border-radius: 99px;
+  background: #fff7dc;
+  color: #3d3215;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
 /* One above the other on the right edge. Phones: slim, in the page's side border, so they never cover the Bible text. */
 .pull-tabs {
   position: fixed;
   z-index: 5;
   right: env(safe-area-inset-right);
-  top: max(var(--top-h, 114px) + 6px, min(30dvh, 100dvh - var(--tabbar-total) - 424px));
+  top: max(var(--top-h, 114px) + 6px, min(26dvh, 100dvh - var(--tabbar-total) - 520px));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -474,7 +506,7 @@ body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
 }
 body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is the real one: this only holds its place */
 @media not ((min-width: 700px) and (min-height: 500px)) {
-  #refTab, #refEdge, #booksTab { min-height: 0; padding: 8px 0 10px; gap: 4px; }
+  #refTab, #refEdge, #booksTab, #noteTab { min-height: 0; padding: 8px 0 10px; gap: 4px; }
   .pull-out:not(.is-out) {
     width: 25px;
     border-width: 1px;
@@ -489,10 +521,20 @@ body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is t
   .margin, .margin-scrim { bottom: var(--tabbar-total); }
   .margin { width: min(320px, 100vw - 44px); }
 }
+/* Short phones, or a browser with its bars showing: smaller, so all three tabs still fit. */
+@media (max-width: 699.98px) and (max-height: 690px) {
+  .pull-tabs { gap: 4px; }
+  #noteTab .po-count { display: none; }
+}
+@media (max-width: 699.98px) and (max-height: 620px) {
+  .pull-out .po-words { font-size: .72rem; letter-spacing: 0; }
+  :is(#refEdge, #booksTab):not(.is-out) .po-arrow { display: none; }
+}
 @media (max-height: 430px) {
   /* phones held sideways */
   .pull-tabs { gap: 2px; top: calc(var(--top-h, 62px) + 2px); }
-  #refTab, #refEdge, #booksTab { padding: 3px 0; }
+  #refTab, #refEdge, #booksTab, #noteTab { padding: 3px 0; }
+  body[data-view] #noteTab { display: none; } /* it moves to the row under the header */
   .pull-out .po-words { font-size: .7rem; letter-spacing: 0; }
   .pull-out:not(.is-out) .po-arrow { display: none; }
 }

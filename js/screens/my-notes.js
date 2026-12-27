@@ -4,6 +4,8 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { onSwipeLeft } from "../core/swipe.js";
+import { undoKeeper } from "./delete-line.js";
 import { mascotSay } from "./celebrations.js";
 import { setMargin } from "./drawers.js";
 import { loosePics, openEntry, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
@@ -31,7 +33,15 @@ import {
 } from "./journal.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { showView } from "./navigation.js";
-import { bookIndex, norm } from "./passage-picker.js";
+import {
+  chaptersOf,
+  drawPassagePick,
+  isPicked,
+  notePassage,
+  passageOrder,
+  pickedWords,
+} from "./note-passages.js";
+import { norm } from "./passage-picker.js";
 import { printPages } from "./printing.js";
 import { linkRefs, refButton, scanRefs } from "./scripture-links.js";
 
@@ -48,6 +58,11 @@ export function defaultHeading(e) {
 let notesFilter = "all",
   notesBy = "date",
   tappedNote = null;
+const undo = undoKeeper();
+const notesPick = { book: "", chapter: 0 }; // only the notes on this book or chapter
+
+// The passage to file a note under: the first it's about that fits the book or chapter picked.
+const aboutPicked = (e) => chaptersOf(e).find((r) => isPicked(r, notesPick)) || null;
 
 // Draws the My Notes page. Step by step:
 //   0. If the notes are locked, show only the number pad.
@@ -87,8 +102,15 @@ export function renderNotesList(justSaved = null) {
         renderNotesList();
       }),
     );
+  // After Undo, every list shows the note again.
+  const redraw = () => {
+    renderNotesList();
+    renderJournalList();
+  };
+  drawPassagePick($("#notesPick"), all.map(chaptersOf), notesPick, () => renderNotesList());
   if (!list.length) {
     el.innerHTML = `<p class="empty">${all.length ? "No notes match." : "No notes yet. Tap one of the buttons above to start one. Every note is dated, and you can give it a heading so it's easy to find."}</p>`;
+    undo.showIn(el, redraw);
     return;
   }
   let lastDay = "";
@@ -106,12 +128,9 @@ export function renderNotesList(justSaved = null) {
         ? `${PATH_BY_ID[e.path].name} study`
         : NOTE_LABEL[noteGroup(e.kind)] || NOTE_LABEL[e.kind] || "Notes"
       : by === "passage"
-        ? notePassage(e)?.name || "No passage named"
+        ? aboutPicked(e)?.name || "No passage named"
         : dayLabel(dayOf(e.created));
-  const order = (e) => {
-    const r = notePassage(e);
-    return r ? bookIndex(r.book) * 1000 + r.chapter : 1e9;
-  };
+  const order = (e) => passageOrder(aboutPicked(e));
   if (by === "study")
     list.sort(
       (a, b) => groupOf(a).localeCompare(groupOf(b)) || String(b.created).localeCompare(String(a.created)),
@@ -136,7 +155,7 @@ export function renderNotesList(justSaved = null) {
       );
       return `${head}<article class="note-card np-entry nk-${e.kind}${e.id === justSaved ? " just-saved" : ""}${open ? " tapped" : ""}" data-entry-id="${e.id}">
       ${choosing ? `<label class="nc-pick"><input type="checkbox" data-pick="${e.id}" ${picked.has(e.id) ? "checked" : ""}> Print this one</label>` : ""}
-      <button type="button" class="nc-open" data-note="${e.id}" aria-expanded="${open}"><span class="nc-kind">${k.icon} ${esc(NOTE_LABEL[e.kind])} · ${esc(timeOf(e.created))}${e.kind === "study" && PATH_BY_ID[e.path] ? `<small class="nc-path">${esc(PATH_BY_ID[e.path].name)} path</small>` : ""}</span><strong class="nc-title">${esc(e.title || defaultHeading(e))}</strong>${e.speaker ? `<span class="nc-sub">${esc(e.speaker)}</span>` : ""}</button>${e.id === justSaved ? `<p class="np-saved" role="status">Saved ✓</p>` : ""}
+      <button type="button" class="wr-trash np-bin" data-bin="${e.id}" aria-label="Delete ${esc(e.title || defaultHeading(e))}">🗑</button><button type="button" class="nc-open" data-note="${e.id}" aria-expanded="${open}"><span class="nc-kind">${k.icon} ${esc(NOTE_LABEL[e.kind])} · ${esc(timeOf(e.created))}${e.kind === "study" && PATH_BY_ID[e.path] ? `<small class="nc-path">${esc(PATH_BY_ID[e.path].name)} path</small>` : ""}</span><strong class="nc-title">${esc(e.title || defaultHeading(e))}</strong>${e.speaker ? `<span class="nc-sub">${esc(e.speaker)}</span>` : ""}</button>${e.id === justSaved ? `<p class="np-saved" role="status">Saved ✓</p>` : ""}
       ${refs.length ? `<p class="nc-refs">${refs.map((r) => refButton(r)).join(" ")}</p>` : ""}
       ${(e.quotes || []).map((q, i) => quoteCardHtml(q, i, false)).join("")}
       ${body ? `<div class="nc-snip nf-${esc(e.font || "classic")}">${body}</div>` : ""}
@@ -170,6 +189,16 @@ export function renderNotesList(justSaved = null) {
       if (!ev.target.closest("button, a, input, label, .ref-link, .np-edit")) pick(a.dataset.entryId);
     }),
   );
+  // The 🗑 on a note, or a swipe to the left: its buttons come out with Delete ready, one tap from gone.
+  const readyToDelete = (a) => {
+    if (tappedNote !== a.dataset.entryId) pick(a.dataset.entryId);
+    const del = a.querySelector("[data-del]");
+    if (del.dataset.sure !== "1") del.click(); // a second swipe never deletes by itself
+  };
+  el.querySelectorAll(".np-entry").forEach((a) => {
+    onSwipeLeft(a, () => readyToDelete(a));
+    a.querySelector("[data-bin]").addEventListener("click", () => readyToDelete(a));
+  });
   // ✏️ Change opens the note right there on the page, in its place.
   el.querySelectorAll("[data-change]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -196,11 +225,10 @@ export function renderNotesList(justSaved = null) {
         b.textContent = "Tap again to delete";
         return;
       }
-      store.deleteEntry(b.dataset.del);
+      undo.set(store.removeWritten("entries", b.dataset.del));
       tappedNote = null;
       renderNotesList();
       renderJournalList();
-      mascotSay("Deleted.");
     }),
   );
   el.querySelectorAll("[data-print1]").forEach((b) =>
@@ -218,6 +246,7 @@ export function renderNotesList(justSaved = null) {
     }),
   );
   syncPrintButtons();
+  undo.showIn(el, redraw);
 }
 
 // Choosing which notes to print: tick the ones you want, then print them (or save as a PDF).
@@ -262,8 +291,10 @@ const studyPathsLine = (list) => {
   return p.length ? ` · ${p.join(", ")} path${p.length > 1 ? "s" : ""}` : "";
 };
 
-// Notes on paper: each note with its heading, date, passage, verses, tables and pictures.
-export function printNotesBook(list, title = "My Notes") {
+// Notes on paper: each note with its heading, date, passage, verses, tables and pictures. They print
+// from the first written to the last or, with "byBook", in the Bible's order under each book's name.
+// "about" says which passage a note goes under.
+export function printNotesBook(list, title = "My Notes", { byBook = false, about = notePassage } = {}) {
   if (!list.length) {
     mascotSay("There are no notes to print here yet.");
     return;
@@ -276,6 +307,18 @@ export function printNotesBook(list, title = "My Notes") {
       .split(/\n{2,}/)
       .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
       .join("");
+  const passage = new Map(list.map((e) => [e, byBook ? about(e) : null]));
+  const inOrder = [...list].sort(
+    (a, b) =>
+      passageOrder(passage.get(a)) - passageOrder(passage.get(b)) || a.created.localeCompare(b.created),
+  );
+  // The book's name, above the first note about it
+  const bookHead = (e, i) => {
+    const name = (x) => (passage.get(x) ? BOOK_BY_ID[passage.get(x).book].name : "Other notes");
+    return byBook && (!i || name(e) !== name(inOrder[i - 1]))
+      ? `<h2 class="pn-book-name">${esc(name(e))}</h2>`
+      : "";
+  };
   // One note on paper
   const one = (e) => `<section class="pn-note nk-${e.kind}">
       <p class="pn-meta">${esc(NOTE_LABEL[e.kind] || KIND[e.kind]?.label || "Note")} · ${esc(stampNow(new Date(e.created)))}</p>
@@ -306,21 +349,8 @@ export function printNotesBook(list, title = "My Notes") {
       : `<section class="pn-cover"><div class="pb-art">${seaScene(store.get("style"), { height: 120 })}</div><p class="pb-orn" aria-hidden="true">❦</p><h1>${esc(title)}</h1>
       ${list.every((e) => e.kind === "study") && studyPathsLine(list) ? `<p class="pn-path">${esc(studyPathsLine(list).slice(3))}</p>` : ""}
       <p class="pb-by">${name ? esc(name) : ""}</p><p class="pb-range">${list.length} note${list.length === 1 ? "" : "s"} · ${days.length > 1 ? `${esc(dayLabel(days[0]))} to ${esc(dayLabel(days[days.length - 1]))}` : esc(dayLabel(days[0]))}</p></section>
-      <article class="pn-book">${[...list]
-        .sort((a, b) => a.created.localeCompare(b.created))
-        .map(one)
-        .join("")}</article>`;
+      <article class="pn-book">${inOrder.map((e, i) => bookHead(e, i) + one(e)).join("")}</article>`;
   printPages(html, "notes", title);
-}
-
-// The passage a note is about: its chapter, or the first verse named in it.
-function notePassage(e) {
-  if (e.ref) {
-    const r = keyRef(e.ref);
-    return { book: r.book, chapter: r.chapter, name: r.name };
-  }
-  const f = scanRefs(`${e.passage || ""} ${e.text || ""}`)[0];
-  return f ? { book: f.book, chapter: f.chapter, name: `${BOOK_BY_ID[f.book].name} ${f.chapter}` } : null;
 }
 
 // The notes that match the search box and the filter.
@@ -330,6 +360,7 @@ function shownNotes() {
     (e) =>
       NOTE_KINDS.includes(e.kind) &&
       (notesFilter === "all" || noteGroup(e.kind) === notesFilter) &&
+      (!notesPick.book || aboutPicked(e)) &&
       (!q ||
         norm(
           `${e.title || ""} ${e.text || ""} ${e.speaker || ""} ${e.passage || ""} ${e.ref ? keyRef(e.ref).name : ""} ${(e.quotes || []).map((x) => x.text).join(" ")} ${(
@@ -341,11 +372,6 @@ function shownNotes() {
         ).includes(q)),
   );
 }
-
-// Shows only one kind of note.
-export const setNotesFilter = (value) => {
-  notesFilter = value;
-};
 
 // Connects the buttons on the My Notes page. Runs once, when the app starts.
 export function initMyNotes() {
@@ -388,11 +414,15 @@ export function initMyNotes() {
     if (withJournal)
       list = [
         ...list,
-        ...openEntries().filter((e) => !NOTE_KINDS.includes(e.kind) && !KIND[e.kind]?.notesOnly),
+        ...openEntries().filter(
+          (e) =>
+            !NOTE_KINDS.includes(e.kind) && !KIND[e.kind]?.notesOnly && (!notesPick.book || aboutPicked(e)),
+        ),
       ].sort((a, b) => String(a.created).localeCompare(String(b.created)));
     printNotesBook(
       list,
-      withJournal ? "My Notes and Journal" : notesFilter === "all" ? "My Notes" : NOTE_LABEL[notesFilter],
+      `${withJournal ? "My Notes and Journal" : notesFilter === "all" ? "My Notes" : NOTE_LABEL[notesFilter]}${pickedWords(notesPick)}`,
+      { byBook: notesBy === "passage", about: aboutPicked },
     );
   });
   $("#chooseNotes")?.addEventListener("click", () => {

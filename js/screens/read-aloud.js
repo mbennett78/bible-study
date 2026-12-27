@@ -5,6 +5,7 @@ import { pathChapters } from "../core/paths.js";
 import { Commands, Reader, canListen, canSpeak, listVoices } from "../core/speech.js";
 import { store } from "../core/store.js";
 import { showView } from "./navigation.js";
+import { holdLine } from "./place.js";
 import { neighbors, openChapter, setAutoplayNext, setReadArmed, toggleRead } from "./reader.js";
 import { pauseSermon } from "./sermon-player.js";
 import { pathIndex } from "./study-paths.js";
@@ -174,7 +175,7 @@ export function initReadAloud() {
       el.classList.add("speaking");
       if (!$("#view-read").hidden) {
         const r = el.getBoundingClientRect();
-        if (r.top < 90 || r.bottom > window.innerHeight - 140)
+        if (r.top < Math.max(90, holdLine()) || r.bottom > window.innerHeight - 140)
           el.scrollIntoView({
             block: "center",
             behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",

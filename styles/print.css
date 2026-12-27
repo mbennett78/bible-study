@@ -710,3 +710,6 @@
   font: inherit;
 }
 .print-with { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
+
+/* Notes printed by book: the book's name above its first note */
+.pn-book-name { margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid currentColor; font-size: 1.5rem; break-after: avoid; }

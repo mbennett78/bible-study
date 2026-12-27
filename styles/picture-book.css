@@ -1,0 +1,111 @@
+/* The kids' picture books (js/art/picture-book.js). They move only with Lively pictures, and never
+   when the device asks for reduced motion. Only transform and opacity change, so phones stay cool. */
+.picture-book {
+  position: relative;
+  aspect-ratio: 360 / 200;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 0 0 14px;
+  background: #e9dcc0;
+  container-type: inline-size;
+  content-visibility: auto;
+}
+:root[data-graphics="none"] .picture-book { display: none; } /* Text only */
+.pb-page, .pb-part, .pb-move, .pb-look {
+  --u: calc(100cqw / 360); /* one unit of the scene */
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pb-page { opacity: 0; }
+.pb-page.rest { opacity: 1; }
+.pb-part, .pb-move { transform-origin: 50% 96%; }
+.pb-look { overflow: hidden; }
+.pb-look.flip { transform: scaleX(-1); }
+.pb-look img { display: block; width: 100%; height: 100%; max-width: none; border-radius: 0; }
+.pb-look.poses img { width: 300%; }
+/* A soft shadow on the ground, so people stand in the scene */
+.pb-part.shade::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  bottom: -2%;
+  width: 60%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(60 40 20 / .34), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Looking, a blink, talking, a blink */
+  [data-graphics="full"] .poses:not(.held) img { animation: pbPoses 7s step-end var(--wait) infinite; }
+  [data-graphics="full"] .do-breathe { animation: pbBreathe 3.4s ease-in-out infinite; }
+  [data-graphics="full"] .do-walk { animation: pbWalk .7s ease-in-out infinite; }
+  [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
+  [data-graphics="full"] .do-sway { animation: pbSway 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
+  [data-graphics="full"] .do-drift { animation: pbDrift 16s ease-in-out infinite; }
+}
+@keyframes pbPoses {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-66.667%); }
+  33% { transform: none; }
+  50% { transform: translateX(-33.333%); }
+  72% { transform: none; }
+  86% { transform: translateX(-66.667%); }
+  89% { transform: none; }
+}
+@keyframes pbBreathe { 50% { transform: scale(1.012, 1.03); } }
+@keyframes pbWalk {
+  0%, 100% { transform: rotate(-3deg); }
+  25%, 75% { transform: translateY(-3%); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes pbFloat { 50% { transform: translateY(-6%) rotate(1.5deg); } }
+@keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes pbTwinkle { 50% { opacity: .55; transform: scale(.97); } }
+@keyframes pbDrift { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
+
+/* The kids' story stays at the top of the page while the Bible text scrolls under it */
+#passageArt.pinned {
+  --art-top: var(--top-h, 60px);
+  position: sticky;
+  top: var(--art-top);
+  z-index: 3;
+  margin: 0 0 8px;
+  padding-top: 6px;
+  background: inherit; /* the page behind it, in any look */
+  transition: top .28s ease; /* along with the header */
+}
+body.bars-away #passageArt.pinned {
+  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + env(safe-area-inset-top));
+}
+/* Never more than about a third of the screen, however wide it is */
+#passageArt.pinned > :is(.picture-book, .moving-story, svg.storybook) {
+  width: min(100%, 64vh);
+  margin: 0 auto 4px;
+}
+#passageArt.pinned > .passage-caption { margin: 0; padding-bottom: 6px; }
+#passageArt.pinned > .story-bible { margin: 0; padding-bottom: 6px; }
+html:has(#view-read:not([hidden]) > #passageArt.pinned:not([hidden])) {
+  scroll-padding-top: calc(var(--top-h, 60px) + min(56vw, 36vh) + 30px);
+}
+/* No room to spare: it scrolls away with the page */
+@media (max-height: 560px) { #passageArt.pinned { position: static; } }
+body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned { position: static; }
+@media (prefers-reduced-motion: reduce) { #passageArt.pinned { transition: none; } }
+
+/* Tapping someone (js/screens/lively.js): a hop, and a twinkle under the finger */
+.pb-look.sb-hop { animation: sbHop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.pb-tapstar {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  background: #ffe680;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  animation: sbTapStar .9s ease-out forwards;
+  pointer-events: none;
+}

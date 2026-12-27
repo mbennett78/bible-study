@@ -3,6 +3,7 @@ import { stickerSvg } from "../art/stickers.js";
 import { $, esc } from "../core/dom.js";
 import { plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
+import { lineHtml, undoKeeper, wireDeleting } from "./delete-line.js";
 import { entryHost, openEntry } from "./entry-editor.js";
 import { refKeyName } from "./find-verse.js";
 import { onThisDay } from "./heart.js";
@@ -14,6 +15,7 @@ import {
   unlockForm,
   whatLocks,
 } from "./journal-lock.js";
+import { renderNotesList } from "./my-notes.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
@@ -21,6 +23,7 @@ import { PRINT_WHAT } from "./printing.js";
 import { refName } from "./reader.js";
 import { renderResolution } from "./resolution.js";
 import { notesTab, showRef } from "./resources.js";
+import { showMyNotesHere } from "./verse-tools.js";
 
 export const JOURNAL_BOXES = [
   {
@@ -49,6 +52,7 @@ export function renderJournal() {
   const { book, chapter } = store.get("last");
   const key = `${book}.${chapter}`;
   const inner = $("#journalInner");
+  showMyNotesHere(book, chapter);
   const locked = notesLocked();
   // The oldest chapter notes also hold prayers and thanks, so either lock keeps them in.
   const entry = locked || journalLocked() ? null : store.journalEntry(book, chapter);
@@ -317,6 +321,7 @@ export const dayOf = (iso) => {
 export const timeOf = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 export let editing = null; // { id, kind, ref, about } while the editor is open
 let journalFilter = "all";
+const undo = undoKeeper();
 
 // The card at the top of the Journal page, for starting today's entry.
 export function renderDiaryToday() {
@@ -500,7 +505,7 @@ export function renderJournalList(justSaved = null) {
       : "") +
     `<h3 class="journal-list-head">My entries</h3><div class="journal-filter">${filters.map(([v, l]) => `<button data-jf="${v}" aria-pressed="${journalFilter === v}">${esc(l)}</button>`).join("")}</div>` +
     (items.length
-      ? items.map(row).join("")
+      ? items.map((it) => lineHtml(row(it), it.type === "entry" ? entryLabel(it.e) : "this page")).join("")
       : `<p class="empty">${words.length ? "Nothing matches that search." : journalFilter === "all" ? "Nothing written yet. Tap one of the buttons above to write your first entry." : "Nothing here yet."}</p>`);
   // Connect the rows and the filter buttons.
   el.querySelectorAll("[data-entry]").forEach((b) =>
@@ -523,6 +528,22 @@ export function renderJournalList(justSaved = null) {
       if (notesTab === "mine") showRef();
     }),
   );
+  // Each entry's 🗑, and Undo once one is deleted.
+  wireDeleting(el, (b) => {
+    const { entry, day, key } = b.dataset;
+    if (editing?.id === entry && entryHost) {
+      setEditing(null); // it was open for writing: put that away, or it would save itself again
+      entryHost.innerHTML = "";
+    }
+    undo.set(store.removeWritten(entry ? "entries" : day ? "diary" : "journal", entry || day || key));
+    redraw();
+  });
+  const redraw = () => {
+    renderJournalList();
+    renderNotesList();
+    renderJournal();
+  };
+  undo.showIn(el, redraw);
   if (lockRow) el.prepend(lockRow);
 }
 

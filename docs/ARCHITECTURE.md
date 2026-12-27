@@ -35,7 +35,7 @@
 | `js/config.js` | Deploy settings (`window.BIBLE_CONFIG`), loaded before everything else |
 | `js/app.js` | Starts the app: signs the person in, sets up each screen in order, opens the last chapter |
 | `js/screens/` | One file per page or feature. Each file's first line says what it does, and its `init…()` function connects its buttons |
-| `js/core/dom.js`, `js/core/icons.js`, `js/core/richtext.js` | Small shared helpers: finding elements, icons, formatted notes |
+| `js/core/dom.js`, `js/core/icons.js`, `js/core/richtext.js`, `js/core/swipe.js` | Small shared helpers: finding elements, icons, formatted notes, swiping a row |
 | `js/core/away.js` | When the app has been left alone long enough to go back to Home |
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
 | `js/core/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
@@ -48,6 +48,8 @@
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
 | `js/screens/maps.js`, `js/screens/places.js`, `js/content/map-places.js` | The maps: drawing them, choosing each chapter's views, and the names, settings and routes they use |
+| `js/screens/everything-written.js` | My notes and Everything I've written: the list, and the box for a quick new note |
+| `js/screens/note-passages.js`, `js/screens/delete-line.js` | Which passages a note is about, and the 🗑, swipe and Undo that every list shares |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |
@@ -59,6 +61,7 @@
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
 | `js/art/painting-motion.js` | Birds, mist, lights and petals laid over the painted looks, only with Lively pictures |
+| `js/art/picture-book.js`, `scenery.js`, `pages-*.js`, `styles/picture-book.css`, `img/kids/` | Picture books for the kids' look: painted characters in drawn places, a few pages per story. Each story fetches only its own pictures |
 | `js/art/moving-*.js`, `styles/moving-stories.css` | Bible stories that move in the kids' look, built from layers that only slide and fade |
 | `sw.js` | Service worker: caches the app shell for offline use, never touches saved data |
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |

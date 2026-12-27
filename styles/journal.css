@@ -1044,22 +1044,27 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
   text-decoration: none;
   display: inline-block;
 }
+/* The small 📝 at the top right corner of a chapter with notes on it. It takes no room of its own. */
 .my-notes-here {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin: 0 0 12px;
-  padding: 10px 12px;
+  gap: 4px;
+  width: fit-content;
+  min-height: 34px;
+  margin: 0 8px -26px auto;
+  padding: 2px 11px;
   border: 1px solid #e3c77a;
-  border-radius: 12px;
+  border-radius: 999px;
   background: #fff7dc;
   color: #3d3215;
   font: inherit;
-  font-size: .95rem;
-  text-align: left;
+  font-size: .9rem;
+  font-weight: 700;
   cursor: pointer;
 }
+.my-notes-here::after { content: ""; position: absolute; inset: -6px; } /* a wider spot for a finger */
 .my-notes-here[hidden] { display: none; }
 :root[data-theme="dark"] .my-notes-here { background: #3a321c; color: #f3e6bf; border-color: #6d5a26; }
 
@@ -1318,6 +1323,68 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
   font-weight: 700;
 }
 .wr-undo [data-undo-x] { margin-left: auto; }
+
+/* Typing a new note at the top of My notes. 16px or larger, or an iPhone zooms in on the box. */
+.wr-add, .wr-save {
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wr-add { display: block; width: 100%; margin: 6px 0 10px; }
+.wr-new { margin: 4px 0 18px; padding: 12px 14px; border: 2px solid var(--gold, var(--accent)); border-radius: 16px; }
+.wr-about { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; }
+.wr-about select, .wr-pick select, .wr-print {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+#wrText {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: max(16px, 1.1rem);
+  line-height: 1.5;
+  resize: vertical;
+}
+.wr-new-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
+/* One line of the list: tap it to read, tap 🗑 or swipe left for a red Delete button. */
+.wr-line { display: flex; align-items: stretch; overflow: hidden; border-bottom: 1px solid var(--line); }
+.wr-line .wr-row { flex: 1; min-width: 0; border-bottom: 0; }
+.wr-line.just-saved { background: var(--accent-soft); }
+.wr-trash { flex: none; width: 44px; border: 0; background: none; color: #9b3b2e; font-size: 1.3rem; cursor: pointer; }
+.wr-gone { flex: none; padding: 0 18px; border: 0; background: #9b3b2e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.wr-gone[hidden] { display: none; }
+.written-sheet .ee-bar { top: 70px; } /* under the title and ✕ */
+.wr-undo { position: sticky; top: 72px; z-index: 2; }
+:is(#notesList, #journalList) > .wr-undo { top: calc(var(--top-h, 62px) + 8px); }
+.wr-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* The same 🗑 on the Journal and Notes pages */
+#journalList .wr-line { align-items: center; margin-bottom: 10px; padding-left: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+#journalList .wr-line .log-row { flex: 1; min-width: 0; margin-bottom: 0; border: 0; }
+.wr-line .wr-gone { min-height: 48px; }
+.note-card { position: relative; }
+.np-bin { position: absolute; z-index: 1; top: 2px; right: 0; min-height: 44px; }
+.note-card .nc-open { padding-right: 44px; }
 
 /* A New Year's resolution: one quiet line, or one folded row (see resolution.js) */
 .rs-offer { display: block; min-height: 44px; margin: 0 auto; font-weight: 400; }
