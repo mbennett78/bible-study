@@ -1,0 +1,69 @@
+/* The kids' picture books (js/art/picture-book.js). They move only with Lively pictures, and never
+   when the device asks for reduced motion. Only transform and opacity change, so phones stay cool. */
+.picture-book {
+  position: relative;
+  aspect-ratio: 360 / 200;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 0 0 14px;
+  background: #e9dcc0;
+  container-type: inline-size;
+  content-visibility: auto;
+}
+:root[data-graphics="none"] .picture-book { display: none; } /* Text only */
+.pb-page, .pb-part, .pb-move, .pb-look {
+  --u: calc(100cqw / 360); /* one unit of the scene */
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pb-page { opacity: 0; }
+.pb-page.rest { opacity: 1; }
+.pb-part, .pb-move { transform-origin: 50% 96%; }
+.pb-look { overflow: hidden; }
+.pb-look.flip { transform: scaleX(-1); }
+.pb-look img { display: block; width: 100%; height: 100%; max-width: none; border-radius: 0; }
+.pb-look.poses img { width: 300%; }
+/* A soft shadow on the ground, so people stand in the scene */
+.pb-part.shade::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  bottom: -2%;
+  width: 60%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(60 40 20 / .34), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Looking, a blink, talking, a blink */
+  [data-graphics="full"] .poses:not(.held) img { animation: pbPoses 7s step-end var(--wait) infinite; }
+  [data-graphics="full"] .do-breathe { animation: pbBreathe 3.4s ease-in-out infinite; }
+  [data-graphics="full"] .do-walk { animation: pbWalk .7s ease-in-out infinite; }
+  [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
+  [data-graphics="full"] .do-sway { animation: pbSway 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
+  [data-graphics="full"] .do-drift { animation: pbDrift 16s ease-in-out infinite; }
+}
+@keyframes pbPoses {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-66.667%); }
+  33% { transform: none; }
+  50% { transform: translateX(-33.333%); }
+  72% { transform: none; }
+  86% { transform: translateX(-66.667%); }
+  89% { transform: none; }
+}
+@keyframes pbBreathe { 50% { transform: scale(1.012, 1.03); } }
+@keyframes pbWalk {
+  0%, 100% { transform: rotate(-3deg); }
+  25%, 75% { transform: translateY(-3%); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes pbFloat { 50% { transform: translateY(-6%) rotate(1.5deg); } }
+@keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes pbTwinkle { 50% { opacity: .55; transform: scale(.97); } }
+@keyframes pbDrift { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
