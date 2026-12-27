@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v533";
+const VERSION = "bible-study-shell-v537";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -11,18 +11,18 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
-    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "home",
+    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
     "pictures", "moving-stories", "picture-book", "journal", "layout",
   ], "css"),
   ...inFolder("js/core", [
     "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),
   ...inFolder("js/screens", [
-    "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations",
+    "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
-    "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resources",
+    "popups", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "strongs",
     "sermon-player", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
@@ -35,8 +35,10 @@ const SHELL = [
     "buddy", "buddydays", "buddygrow", "buddyguide",
   ]),
   ...inFolder("js/games", [
-    "checks", "question-pool", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
+    "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
+    "trivia-bank3", "trivia-bank4",
   ]),
+  ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
     "bookstats", "daily", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
     "prompts", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",

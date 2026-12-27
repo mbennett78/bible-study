@@ -6,6 +6,7 @@ import { PATH_BY_ID, PATH_ORDER, expandReading, pathChapters, readingLabel } fro
 import { store } from "../core/store.js";
 import { shownLook } from "./appearance.js";
 import { celebrate } from "./celebrations.js";
+import { doneLineHtml, setDone } from "./completed.js";
 import { renderMargin } from "./drawers.js";
 import { PATH_ICONS, pathCardsHtml, wirePathCards } from "./home.js";
 import { archiveHtml, fmtDate, setSegment, wireArchive } from "./my-reading.js";
@@ -110,10 +111,11 @@ const wireMyBibleCard = () =>
   });
 
 // Draws the Bible study page. Before a study is chosen it shows the four to pick from. After that:
-//   1. The study they're on, with one Continue button.
+//   1. The study they're on: Continue, and a button to check that chapter off right here. `justDone` is
+//      the chapter they just checked off, shown with Undo.
 //   2. All four studies, to switch between.
 //   3. Every chapter of this study, folded into stages.
-export function renderPath() {
+export function renderPath(justDone = null) {
   const view = $("#pathView");
   const active = store.get("activePath");
   if (!active) {
@@ -152,6 +154,8 @@ export function renderPath() {
       <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${Math.round((done / list.length) * 100)}%</span></div>
       <div class="bar"><span style="width:${(done / list.length) * 100}%"></span></div>
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">Continue: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
+      ${justDone ? `<div class="done-line">${doneLineHtml(justDone.book, justDone.chapter)}</div>` : ""}
+      ${next ? `<button class="mark-read" id="pathDone"><span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter} completed</span></button>` : ""}
       ${next ? `<button class="sn-helps" id="pathHelps"><span aria-hidden="true">📚</span> Reference &amp; Resources for ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}</button>` : ""}
       ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong><span>${esc(plan.note)}</span></p>` : `<p class="sn-today"><span>${paceText}</span></p>`}
       <p class="muted small-print">${chapters(done)} of ${chapters(list.length)} chapters read · started ${fmtDate(started)}</p>
@@ -211,6 +215,15 @@ export function renderPath() {
   });
   $("#continuePath")?.addEventListener("click", () => {
     goPassage(next.book, next.chapter);
+  });
+  // Checks the next chapter off without opening it, for people who read it in a printed Bible.
+  $("#pathDone")?.addEventListener("click", () => {
+    setDone(next.book, next.chapter, true);
+    renderPath(next);
+  });
+  view.querySelector("[data-undo-done]")?.addEventListener("click", () => {
+    setDone(justDone.book, justDone.chapter, false);
+    renderPath();
   });
   // The same chapter, with its study helps already pulled out.
   $("#pathHelps")?.addEventListener("click", async () => {

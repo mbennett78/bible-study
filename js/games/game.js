@@ -6,6 +6,8 @@ import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { BOOKS } from "../core/books.js";
 import { gameQuestions, loadGameQuestions } from "./question-pool.js";
+import { loadSeasonQuestions, pickSeasonQuestions, seasonQuestions, sourceLink } from "./season-questions.js";
+import { SHAPES, dressForSeason, gameSeason, seasonBanner } from "./seasons.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
 export const MAX_PLAYERS = 20;
@@ -56,6 +58,12 @@ export const TOPICS = [
   ["connections", "Old and New connections", "🔗"],
 ];
 
+// The kinds to choose from today: during a season its own round comes first, named by its id.
+export function topicsNow() {
+  const season = gameSeason();
+  return season ? [[season.id, `${season.name} round`, season.icon], ...TOPICS] : TOPICS;
+}
+
 // The topic a question belongs to.
 export function topicOf(q) {
   if (q.topic) return q.topic;
@@ -83,6 +91,10 @@ export function topicOf(q) {
 // optionally of one kind.
 export function questionsIn(scopeId, topic = "any") {
   const inScope = (SCOPES.find(([id]) => id === scopeId) || SCOPES[0])[2];
+  if (topic !== "any" && topic === gameSeason()?.id)
+    return seasonQuestions().filter((q) =>
+      q.refs.length ? q.refs.every((r) => inScope(r.split(".")[0])) : scopeId === "all",
+    );
   return gameQuestions().filter(
     (q) => q.refs.every((r) => inScope(r.split(".")[0])) && (topic === "any" || topicOf(q) === topic),
   );
@@ -105,10 +117,19 @@ export function dealQuestions(scopeId, need, seen = [], topic = "any") {
     fresh.filter((q) => q.from),
   );
   const reuse = shuffle(pool.filter((q) => had.has(q.id)));
-  return shuffle([...mixed, ...reuse].slice(0, need)).map((q) => {
-    const order = shuffle(q.choices.map((_, i) => i));
-    return { ...q, choices: order.map((i) => q.choices[i]), a: order.indexOf(q.a) };
-  });
+  return shuffle([...mixed, ...reuse].slice(0, need)).map(mixChoices);
+}
+
+// The same question with its choices in a new order.
+function mixChoices(q) {
+  const order = shuffle(q.choices.map((_, i) => i));
+  return { ...q, choices: order.map((i) => q.choices[i]), a: order.indexOf(q.a) };
+}
+
+// During a season the golden questions are about it, when the whole Bible is in play.
+export function goldenForSeason(deck, seen = []) {
+  const golden = pickSeasonQuestions(deck.filter((_, turn) => isGolden(turn)).length, seen).map(mixChoices);
+  return deck.map((q, turn) => (isGolden(turn) && golden.shift()) || q);
 }
 
 // Final standings: highest score first; ties share a place.
@@ -392,7 +413,8 @@ export const SOUNDS = {
 };
 
 /* ---------- Confetti in the colors of the current look ---------- */
-// Drawn inside the game window (which sits above the rest of the app).
+// Drawn inside the game window (which sits above the rest of the app). During a season it comes in
+// the season's colors and shape: hearts, stars, petals or leaves.
 export function confetti(host, colors, count = 140) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = Object.assign(document.createElement("canvas"), { className: "g-confetti" });
@@ -403,6 +425,9 @@ export function confetti(host, colors, count = 140) {
   c.width = W * devicePixelRatio;
   c.height = H * devicePixelRatio;
   ctx.scale(devicePixelRatio, devicePixelRatio);
+  const season = gameSeason();
+  const shape = season && new Path2D(SHAPES[season.shape]);
+  if (season) colors = season.colors;
   const bits = Array.from({ length: count }, () => ({
     x: W / 2 + (Math.random() - 0.5) * 80,
     y: H / 3,
@@ -425,7 +450,10 @@ export function confetti(host, colors, count = 140) {
       ctx.translate(b.x, b.y);
       ctx.rotate(b.a);
       ctx.fillStyle = b.c;
-      ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
+      if (shape) {
+        ctx.scale(b.r / 9, b.r / 9);
+        ctx.fill(shape);
+      } else ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
       ctx.restore();
     }
     if (++frames < 170 && c.isConnected) requestAnimationFrame(tick);
@@ -525,6 +553,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
   // Puts a screen in the window.
   const paint = (html) => {
     dlg.classList.toggle("still", !lively());
+    dressForSeason(dlg);
     dlg.innerHTML = GRADIENTS + html;
     dlg.querySelector(".g-head .g-x")?.insertAdjacentHTML("beforebegin", sndBtn());
     paintSnd();
@@ -551,11 +580,11 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     const s = saved();
     setup = { mode: "solo", players: [], scope: "all", topic: "any", count: 10, timer: 30, ...s.last };
     setup.players = (setup.players || []).filter(Boolean).slice(0, MAX_PLAYERS);
-    if (!TOPICS.some(([id]) => id === setup.topic)) setup.topic = "any";
+    if (!topicsNow().some(([id]) => id === setup.topic)) setup.topic = "any";
     renderSetup();
     if (!dlg.open) dlg.showModal();
     // The chapter questions arrive a moment later; show the new count if a game hasn't started.
-    loadGameQuestions().then(() => {
+    Promise.all([loadGameQuestions(), loadSeasonQuestions()]).then(() => {
       const count = dlg.querySelector("#gAvail");
       if (dlg.open && count) count.textContent = availText();
     });
@@ -585,7 +614,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     const lv = levelFor(mine.stars);
     const here = scopeProgress(mine, setup.scope, setup.topic);
     const label =
-      nameOf(SCOPES, setup.scope) + (setup.topic === "any" ? "" : ` · ${nameOf(TOPICS, setup.topic)}`);
+      nameOf(SCOPES, setup.scope) + (setup.topic === "any" ? "" : ` · ${nameOf(topicsNow(), setup.topic)}`);
     const earned = BADGES.filter(([id]) => mine.badges[id]).length;
     const rows = SCOPES.map(([id, l]) => {
       const p = scopeProgress(mine, id);
@@ -615,6 +644,16 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
   }
 
   // 1. Setting up a game
+  // The season's painting, with a button to choose its questions.
+  function seasonCard() {
+    const season = gameSeason();
+    if (!season) return "";
+    const on = setup.topic === season.id;
+    return seasonBanner(
+      season,
+      `<button type="button" class="g-chip" data-topic="${season.id}" aria-pressed="${on}">${on ? "✓ These questions are chosen" : "Use these questions"}</button>`,
+    );
+  }
   function renderSetup() {
     stopTimer();
     const s = saved();
@@ -626,6 +665,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
       .slice(0, 10);
     paint(`<div class="g-head">${miniBuddy()}<h2>🎲 Bible games</h2><button type="button" class="g-x" data-close aria-label="Close">✕</button></div>
       <div class="g-body">
+        ${seasonCard()}
         <div class="g-seg" role="group" aria-label="How to play">
           <button type="button" data-mode="solo" aria-pressed="${!together}">🙋 Quiz myself</button>
           <button type="button" data-mode="group" aria-pressed="${together}">👨‍👩‍👧‍👦 Play together</button>
@@ -645,7 +685,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
           setup.scope,
           "data-scope",
         )}</div></section>
-        <section class="g-sec"><h3>What kind of questions?</h3><div class="g-chips g-topics">${chips(TOPICS, setup.topic, "data-topic")}</div>
+        <section class="g-sec"><h3>What kind of questions?</h3><div class="g-chips g-topics">${chips(topicsNow(), setup.topic, "data-topic")}</div>
           <p class="muted small-print" id="gAvail">${availText()}</p></section>
         <section class="g-sec"><h3>${together ? "Questions for each player" : "How many questions?"}</h3><div class="g-chips">${chips(
           (together ? [3, 5, 10] : [5, 10, 15, 20]).map((n) => [n, String(n)]),
@@ -791,7 +831,8 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
   function start(names) {
     const s = saved();
     const need = setup.count * names.length;
-    const deck = dealQuestions(setup.scope, need, s.seen, setup.topic);
+    let deck = dealQuestions(setup.scope, need, s.seen, setup.topic);
+    if (setup.scope === "all" && setup.topic === "any") deck = goldenForSeason(deck, s.seen);
     // Remember names (most recent first) and settings for next time.
     const players = [...new Set([...names, ...s.players])].slice(0, 60);
     save({
@@ -838,7 +879,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
         <div class="g-meta">${solo ? `<span class="g-dots" aria-hidden="true">${play.deck.map((_, i) => `<i class="${i < play.turn ? (play.results[i]?.right ? "r" : "w") : i === play.turn ? "now" : ""}"></i>`).join("")}</span>` : `<span class="muted small-print">Question ${play.turn + 1} of ${play.deck.length}</span>`}
           <span class="g-speed" title="Answer quickly for more stars">${starRow(3)}</span></div>
         ${setup.timer ? `<div class="g-timer" aria-hidden="true"><i></i></div>` : ""}
-        ${golden ? `<p class="g-golden-tag">✨ Golden question: double stars!</p>` : ""}
+        ${golden ? `<p class="g-golden-tag">${q.id.startsWith(`${gameSeason()?.id}-`) ? `${gameSeason().icon} ${gameSeason().name} golden question` : "✨ Golden question"}: double stars!</p>` : ""}
         <div class="g-card${golden ? " is-golden" : ""}"><span class="g-topic" aria-hidden="true">${topicIcon}</span>${q.from ? `<small class="g-from">${q.from}</small>` : ""}<p class="g-q">${esc(q.q)}</p></div>
         <div class="g-helps" role="group" aria-label="Helpers, one of each per game">
           <button type="button" class="g-help" data-help="fifty" ${who.fifty ? "" : "disabled"}>✂️ 50:50<small>${who.fifty ? "Take away two" : "Used"}</small></button>
@@ -885,7 +926,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
               ),
             ].join(" or ");
             // When the question already names the chapter, Pip gives the answer's first letter instead.
-            const named = q.from || q.refs.some((r) => q.q.includes(BOOK_NAME[r.split(".")[0]]));
+            const named = q.from || q.source || q.refs.some((r) => q.q.includes(BOOK_NAME[r.split(".")[0]]));
             const first = String(q.choices[q.a]).replace(/^[^A-Za-z0-9]+/, "")[0] || "";
             dlg.querySelector(".g-why").innerHTML =
               `<strong>Pip says:</strong> <span>${named ? `The answer starts with "${esc(first.toUpperCase())}".` : `Think about ${esc(where)}.`}</span>`;
@@ -953,7 +994,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     dlg.querySelector(".g-speed").innerHTML = right ? starRow(Math.min(stars, 6), golden ? 6 : 3, "won") : "";
     if (right && golden && lively()) confetti(dlg, ["#f6c445", "#ffd970", "#e0a82e", "#fff3c4"], 50);
     dlg.querySelector(".g-why").innerHTML =
-      `${shout ? `<strong class="g-streak">${shout}</strong> ` : ""}${choice === -1 ? "⏰ Time's up! " : right ? `✓ ${pick(CHEERS)} ${golden ? "Double stars! " : stars === 3 ? "Speedy! " : ""}` : `${pick(KIND)} `}${right ? "" : `The answer: <b>${esc(q.choices[q.a])}</b>. `}<span>${esc(q.why)}</span>`;
+      `${shout ? `<strong class="g-streak">${shout}</strong> ` : ""}${choice === -1 ? "⏰ Time's up! " : right ? `✓ ${pick(CHEERS)} ${golden ? "Double stars! " : stars === 3 ? "Speedy! " : ""}` : `${pick(KIND)} `}${right ? "" : `The answer: <b>${esc(q.choices[q.a])}</b>. `}<span>${esc(q.why)}${sourceLink(q, esc)}</span>`;
     const next = dlg.querySelector("#gNext");
     const last = play.turn + 1 >= play.deck.length;
     const nextWho = play.players[(play.turn + 1) % play.players.length];
@@ -992,7 +1033,7 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
     const winners = table.filter((p) => p.right === best.right);
     const here = got && scopeProgress(got.mine, setup.scope, setup.topic);
     const label =
-      nameOf(SCOPES, setup.scope) + (setup.topic === "any" ? "" : ` · ${nameOf(TOPICS, setup.topic)}`);
+      nameOf(SCOPES, setup.scope) + (setup.topic === "any" ? "" : ` · ${nameOf(topicsNow(), setup.topic)}`);
     const mineNotes = got
       ? [
           best.longest >= 3 && `🔥 Longest run: ${best.longest} in a row.`,
