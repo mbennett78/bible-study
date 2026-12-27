@@ -145,6 +145,8 @@
   -webkit-tap-highlight-color: transparent;
   filter: drop-shadow(0 0 1.5px var(--surface)) drop-shadow(0 0 1.5px var(--surface)) drop-shadow(0 2px 3px rgb(0 0 0 / .2));
 }
+html[data-buddy-size="small"] .buddy { width: 84px; height: 99px; }
+html[data-buddy-size="big"] .buddy { width: 150px; height: 177px; }
 .buddy[hidden] { display: none; }
 .buddy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
 .buddy.dragging { cursor: grabbing; transition: none; }

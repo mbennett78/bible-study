@@ -191,6 +191,10 @@
           <span class="tool-icon" aria-hidden="true">?</span>
           <span><strong>Quick check</strong><small id="triviaHint">A few questions on what you just read</small></span>
         </button>
+        <button class="tool-card" id="watchBtn" hidden>
+          <span class="tool-icon" aria-hidden="true">🎬</span>
+          <span><strong id="watchTitle">Videos</strong><small id="watchHint"></small></span>
+        </button>
         <details class="tool-card journal" id="journalBox">
           <summary><span class="tool-icon" aria-hidden="true">📝</span><span><strong>My notes on this chapter</strong><small id="journalHint">Study comments, research and verse cards</small></span></summary>
           <div id="journalInner"></div>
@@ -479,7 +483,7 @@
       <!-- Buddy: the study buddy -->
       <h2 class="settings-group" id="sg-buddy" tabindex="-1">Buddy</h2>
       <details class="card set-part" id="buddyCard" open>
-        <summary><h2>Name, show or quiet him</h2><small data-now="buddy">What he does</small></summary>
+        <summary><h2 data-find="buddy bigger smaller rename hide">Name, size, show or quiet him</h2><small data-now="buddy">What he does</small></summary>
         <p class="muted small-print">Tap him any time to ask a question. Drag him anywhere you like, and he stays there.</p>
         <div id="buddyToggles"></div>
       </details>

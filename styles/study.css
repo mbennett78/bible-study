@@ -361,6 +361,9 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 .sm-note { margin: 0; padding: 10px 14px; background: var(--accent-soft); }
 .sm-note[hidden] { display: none; }
 .sm-foot { display: grid; gap: 10px; padding: 12px; }
+/* One teacher's video: no lists to choose from, and no page of its own to go back to. */
+.is-one :is([data-list], [data-do="newer"], [data-do="older"], [data-do="big"]) { display: none !important; }
+.sm-note a { color: var(--accent); font-weight: 700; }
 .sm-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 body[data-view="sermons"] .sermon-player { position: relative; z-index: 1; width: min(100% - 52px, 960px); margin: 8px auto 6px; }
 body[data-view="sermons"] .sm-screen iframe { max-width: max(356px, 100dvh); } /* the buttons under it stay in view */
