@@ -1,6 +1,6 @@
 /* How the pieces fit together on each screen size. Loads last, because it adjusts parts from the files above. */
 
-/* Opened from the Home Screen, iPads blur a band that reaches below the status bar. Side panels keep their buttons clear of it. */
+/* Opened from the Home Screen, iPads blur a band that reaches below the status bar. The top bar and side panels keep their buttons clear of it. */
 :root { --top-clear: env(safe-area-inset-top, 0px); }
 @media (min-width: 700px) and (min-height: 500px) {
   :root { --top-clear: calc(env(safe-area-inset-top, 0px) + min(28px, env(safe-area-inset-top, 0px))); }
@@ -235,8 +235,24 @@ html[data-contrast] .sc-group > summary .count {
   .tabbar svg { width: 24px; height: 24px; }
 }
 
+/* The Bible version is chosen while reading. On other pages, phones and upright tablets need its room for the book's name and Close. */
+@media (max-width: 999.98px) {
+  body:not([data-view="read"], [data-view="path"]) .top-actions .version-switch { display: none; }
+}
+/* Upright tablets: beside Close, the page's name gives way (the lit button in the menu says it). Bible study
+   keeps the version list, since it shows Bible text too, so there Close is just its ✕. */
+@media (min-width: 700px) and (max-width: 999.98px) {
+  .top-left:has(.page-close:not([hidden])) .top-title, body[data-view="path"] .page-close span { display: none; }
+}
+
+/* The narrowest tablets, so the largest text fits too */
+@media (min-width: 700px) and (max-width: 743.98px) {
+  .page-close span { display: none; }
+  .topbar, .top-actions { column-gap: 4px; }
+}
+
 /* Closed and turned sideways: the book button shares one line, leaving room for the words. */
-@media (max-width: 699.98px) and (max-height: 499.98px) {
+@media (min-width: 500px) and (max-width: 699.98px) and (max-height: 499.98px) {
   .topbar { flex-wrap: nowrap; padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
   .top-ref { order: 1; flex: 1 1 0; min-width: 0; }
   .top-actions { order: 2; flex: 0 1 auto; }
@@ -742,6 +758,10 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 .pass-bar .note-btn { display: none; padding: 4px 14px; }
 @media (max-height: 430px) { .pass-bar .note-btn { display: flex; } }
 @media (max-width: 899.98px) { .jump-more { display: none; } } /* more room for the open passages */
+/* a big tablet with the book list open beside the page: the words stay, the little pictures go */
+@media (min-width: 1000px) and (max-width: 1199.98px) {
+  body.margin-open .pass-bar :is(.jump-more, .rm-pic, .split-mark) { display: none; }
+}
 @media (max-width: 599.98px) { .pass-bar { gap: 5px 6px; } }
 @media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
 @media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 8px; } }
