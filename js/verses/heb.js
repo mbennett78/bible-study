@@ -37,6 +37,7 @@ export default {
         ["spurgeon", "\"It is a dark room which you are going through, but Jesus went through it before.\""],
         ["johnson", "\"Christ makes himself the brother of the saved.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "Jesus became fully human and even lay in a grave. That is why He can be our high priest.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-christ-was-buried" }],
     },
   ],
   3: [
@@ -78,7 +79,7 @@ export default {
         ["gill", "The throne is there \"to encourage distressed souls to come unto him\""],
         ["moody", "When you send good wishes to a friend, \"send them via the throne of grace\""],
       ],
-      today: [{ who: "David Jeremiah", say: "Jesus understands how weak we feel. He was tempted too, and He never sinned.", url: "https://www.davidjeremiah.org/magazine/article/no-stone-unturned-388" }],
+      today: [{ who: "Max Lucado", say: "Jesus lived an ordinary, hard-working life. He knows what our weak days feel like.", url: "https://maxlucado.com/gods-greatest-surprise/" }, { who: "David Jeremiah", say: "Jesus understands how weak we feel. He was tempted too, and He never sinned.", url: "https://www.davidjeremiah.org/magazine/article/no-stone-unturned-388" }],
     },
   ],
   5: [
@@ -230,7 +231,7 @@ export default {
         ["johnson", "\"Faith is the foundation on which all our hopes for the future are built.\""],
         ["moody", "Faith is \"the golden link binding us to every promise of God\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Faith is confidence and conviction. It means being sure of things we hope for and cannot see yet.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_25.htm" }],
+      today: [{ who: "David Jeremiah", say: "Faith keeps trusting God while it waits, even when His answer isn't the one we hoped for.", url: "https://www.davidjeremiah.org/magazine/article/keep-the-faith-when-your-prayers-seem-to-go-unanswered-329" }, { who: "Mark Copeland", say: "Faith is confidence and conviction. It means being sure of things we hope for and cannot see yet.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_25.htm" }],
     },
     { v: [4, 7], head: "Abel, Enoch and Noah",
       text: "These three trusted God when the people around them did not.",
@@ -260,7 +261,7 @@ export default {
       old: [
         ["johnson", "\"Run the Christian race with steadfast perseverance.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The \"witnesses\" may not be spectators watching us. They are the people of chapter 11, whose lives bear witness that trusting God is worth it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_28.htm" }],
+      today: [{ who: "David Jeremiah", say: "Fear grows when we look at our troubles. Pray, hold on to God's promises, and keep looking at Jesus.", url: "https://www.davidjeremiah.org/magazine/article/overcoming-fear-and-worry-264" }, { who: "Mark Copeland", say: "The \"witnesses\" may not be spectators watching us. They are the people of chapter 11, whose lives bear witness that trusting God is worth it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_28.htm" }],
     },
     { v: [4, 11], head: "A Father who trains us",
       text: "Good parents teach their children, even when it isn't fun. God uses hard times to help us grow.",

@@ -21,6 +21,7 @@ export default {
       old: [
         ["johnson", "\"It is not food that makes one impure.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "What we say about God should match how we live. True faith changes a person.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/9/2025/" }],
     },
   ],
   2: [
@@ -55,7 +56,7 @@ export default {
         ["moody", "He told of a mother who would \"never speak ill of any one.\""],
         ["johnson", "\"Not by our righteousness, but by his mercy.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul asks for gentleness toward everyone, and gives the reason. We needed mercy too, and God saved us because He is kind, not because we had earned it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ti/ti_03.htm" }],
+      today: [{ who: "Alistair Begg", say: "We see how great God's mercy is when we see our own sin. So we keep turning back to Christ.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/16/2026/" }, { who: "Mark Copeland", say: "Paul asks for gentleness toward everyone, and gives the reason. We needed mercy too, and God saved us because He is kind, not because we had earned it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ti/ti_03.htm" }],
     },
     { v: [8, 11], head: "Skip the silly fights",
       text: "Put your energy into doing good. Arguments that go nowhere don't help anybody.",

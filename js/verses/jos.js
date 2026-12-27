@@ -6,7 +6,7 @@ export default {
       old: [
         ["spurgeon", "\"The Christian man ought to be of a courageous spirit\""],
       ],
-      today: [{ who: "Willard Winter", say: "Great dangers call for great courage, and God's word is a light for the path.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaone.pdf" }],
+      today: [{ who: "Max Lucado", say: "Joshua moved forward because God had given His word. We can face what scares us by remembering that we are God's children.", url: "https://maxlucado.com/listen/trust-your-inheritance/" }, { who: "Willard Winter", say: "Great dangers call for great courage, and God's word is a light for the path.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaone.pdf" }],
     },
     { v: [10, 18], head: "Everyone helps",
       text: "Some tribes already have their land, but they go along to help the others. They want for Joshua what God gave Moses.",

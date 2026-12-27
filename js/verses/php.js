@@ -77,6 +77,7 @@ export default {
         ["johnson", "\"His eye is upon the goal and he presses through every difficulty to reach it.\""],
         ["gill", "\"He had not attained to perfect knowledge.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Grown-up faith is humble and steady. It doesn't boast. It keeps going toward home.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/11/2026/" }],
     },
     { v: [17, 21], head: "Our home is in heaven",
       text: "Paul cries about people who have turned away from the cross. Then he looks up. We are citizens of heaven, and Jesus will make our weak bodies like His. Background tells why \"citizen\" meant so much in this town.",
