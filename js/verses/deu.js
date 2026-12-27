@@ -88,9 +88,10 @@ export default {
       text: "\"Hear, O Israel: The LORD our God, the LORD is One.\" Jesus called this the greatest command. Moses says to talk about it at home, on the road, at bedtime and in the morning.",
       sides: { ask: "What does \"the LORD is one\" mean?",
         share: "Christians agree that there is only one God, and that Jesus called loving Him the greatest command. The Hebrew here is short, and it can be read in more than one way.",
+        differ: "Is this mainly about who God is, or about who Israel will be loyal to?",
         views: [
-          { say: "The LORD is one", why: "Many read it as telling us who God is. There is one God, not many. Christians also know this one God as Father, Son and Holy Spirit.", old: [["gill", "God \"is but one in nature and essence\""]] },
-          { say: "The LORD alone", why: "Others read it as a promise to be loyal: the LORD is our God, and nobody else is.", old: [] },
+          { say: "It says there is only one God", why: "The LORD is one, not many. Christians know this one God as Father, Son and Holy Spirit.", old: [["gill", "God \"is but one in nature and essence\""]] },
+          { say: "It says the LORD alone is our God", why: "It is a promise to be loyal. Other nations had their gods, and Israel would worship no one but the LORD.", old: [] },
         ] },
       old: [
         ["gill", "God is to be loved for \"the works of his hand, of nature, providence, and grace\""],
@@ -257,9 +258,10 @@ export default {
       text: "God will send someone who speaks His words. In Acts 3:22 Peter says that this is Jesus.",
       sides: { ask: "Who is the prophet like Moses?",
         share: "Christians agree with Peter and Stephen, who both said that this promise is about Jesus (Acts 3:22 and 7:37).",
+        differ: "Was Moses speaking of one person, or of all the prophets, with Jesus as the greatest?",
         views: [
-          { say: "It means Jesus", why: "Some say that Moses was thinking of this one person all along.", old: [["gill", "Jesus was like Moses \"in the miracles which he wrought\""]] },
-          { say: "Many prophets, and then Jesus", why: "Others say that it first meant all the prophets God would send, such as Samuel and Isaiah, and that Jesus is the greatest of them.", old: [] },
+          { say: "Moses meant one person, Jesus", why: "He speaks of a single prophet, and Peter and Stephen both say who it is.", old: [["gill", "Jesus was like Moses \"in the miracles which he wrought\""]] },
+          { say: "Moses meant all of God's prophets, and Jesus above all", why: "Moses goes on to explain how to test any prophet. So the promise covers Samuel, Isaiah and the rest, and Jesus completes it.", old: [] },
         ] },
       old: [
         ["gill", "Jesus was like Moses \"in his familiar converse with God\""],
