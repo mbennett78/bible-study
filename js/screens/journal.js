@@ -86,7 +86,7 @@ export function renderJournal() {
   top.innerHTML = `<div class="add-entries"><button class="add-entry ae-note" data-add="note"><span aria-hidden="true">📝</span><b>＋ A note on ${esc(refName({ book, chapter }))}</b></button></div>
     <div class="entry-host" id="chapterEntryHost"></div>
     ${mine.length ? `<div class="chapter-entries">${mine.map((e) => `<button class="log-row entry-row er-${e.kind}" data-entry="${e.id}"><strong>${KIND[e.kind]?.icon || ""} ${esc(e.title || KIND[e.kind]?.label || "")}${e.answered ? " · answered ✓" : ""}</strong><small>${esc(stampNow(new Date(e.created)))}</small><span class="log-dates">${entrySnippet(e)}</span></button>`).join("")}</div>` : ""}
-    <p class="muted small-print">📝 Notes are for study: comments, research and verses. They're all in Notes in the menu. Personal reflections and prayers go in your <button type="button" class="quiet-link" data-to-journal>✎ Journal</button>.</p>`;
+    <p class="muted small-print">Prayers and personal thoughts go in your <button type="button" class="quiet-link" data-to-journal>✎ Journal</button>.</p>`;
   inner.append(top);
   top.querySelector("[data-to-journal]")?.addEventListener("click", () => showView("journal"));
   top
@@ -347,7 +347,7 @@ export function renderDiaryToday() {
   const name = (store.get("name") || "").trim();
   const card = Object.assign(document.createElement("div"), { className: "diary-card journey" });
   card.innerHTML = `<p class="diary-date">${esc(dayLabel(todayKey()))}</p>
-    <h2>My Journey</h2><p class="muted small-print">${name ? `A journal by ${esc(name)}. ` : ""}Tap what you'd like to write. Each entry is dated and saved, and you can read them all below.</p>
+    <h2>My Journey</h2>${name ? `<p class="muted small-print">A journal by ${esc(name)}.</p>` : ""}
     <div class="add-entries">${ENTRY_KINDS.filter((k) => !k.notesOnly && !k.past)
       .map(
         (k) =>
@@ -475,6 +475,8 @@ export function renderJournalList(justSaved = null) {
       j,
     })),
   ];
+  // Before the first entry, only the buttons for writing show (styles/journal.css).
+  $("#view-books").classList.toggle("nothing-written", !everything.length && !openEntries().length);
   // Prayer, Gratitude and Bible thoughts are offered only to someone who has written some.
   const written = new Set(everything.flatMap((it) => it.kinds));
   const kinds = ENTRY_KINDS.filter((k) => !k.notesOnly && (!k.past || written.has(k.kind)));

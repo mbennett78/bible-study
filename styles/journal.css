@@ -180,7 +180,9 @@ body.hide-journal.hide-diary .segments [data-seg="journal"] { display: none; }
 }
 .keypad button:active { background: var(--accent-soft); }
 .keypad [data-kp="✓"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
-#lockChange[hidden], .journal-find[hidden], .keepsake-row[hidden] { display: none; }
+#lockChange[hidden], #lockClear[hidden], .journal-find[hidden], .keepsake-row[hidden] { display: none; }
+/* Before the first entry, the Journal page shows only the buttons for writing. */
+#view-books.nothing-written :is(.written-go, .keepsake-row, .journal-find, .journal-filter, .journal-list-head) { display: none; }
 /* While the notes are locked, only the title and the number pad show. Before the first note, only
    ＋ New note and one line show. */
 #view-notes.is-empty .written-go { display: none; }

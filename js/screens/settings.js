@@ -130,6 +130,7 @@ function initPasscode() {
     $("#lockCode").placeholder = has ? "Saved (type a new one to change it)" : "4 to 8 digits";
     $("#lockShow").hidden = has && !store.get("journalCode") && !$("#lockCode").value;
     $("#lockSet").textContent = has ? "Save new passcode" : "Save passcode";
+    $("#lockClear").hidden = !has;
   };
   lockStatus();
   setPaintLock(lockStatus);

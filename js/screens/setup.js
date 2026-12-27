@@ -123,11 +123,11 @@ export function renderSetup() {
     `<div class="qm-chips">${list.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
   if (step.id === "welcome") {
     body.innerHTML = `${seaScene(shownLook())}<h2 class="setup-h">Welcome to your Bible study</h2>
-      <p class="muted">A few quick steps make the app yours. This only happens the first time. You can change any of it later in Settings.</p>
+      <p class="muted">A few quick steps make the app yours. You can change any of it later in Settings.</p>
       <label class="field">What should the app call you?<input id="setupName" type="text" autocomplete="given-name" value="${esc(store.get("name"))}" placeholder="Your first name"></label>
       <div class="setup-buddy"><span class="buddy buddy-inline" aria-hidden="true">${BUDDY_SVG}</span>
         <label class="field buddy-name-field">And what would you like to call your study buddy?<input id="setupBuddyName" type="text" autocomplete="off" maxlength="16" value="${esc(buddyName())}"></label></div>
-      <p class="muted small-print">He's the little friend at the side of the screen. Tap him any time to ask a question.</p>`;
+      <p class="muted small-print">Tap the little friend at the side of the screen to ask a question.</p>`;
     $("#setupName").addEventListener("input", (e) => {
       store.set("name", e.target.value.trim());
       $("#userName").value = e.target.value.trim();
