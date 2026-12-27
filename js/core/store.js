@@ -59,6 +59,7 @@ const defaults = {
   last: { book: "JHN", chapter: 1 },
   passTabs: null, // { list: [{ book, chapter, v, used }], at }: the passages open on this device
   splitSize: null, // the split screen's notes, as shares of the screen: { tall, wide }
+  splitSpots: null, // which side the split screen was moved to, for each kind of screen: { phone, duo, tall, wide, ... }: "side" or "below"
   refFolded: false, // Reference & Resources put away, giving the Bible text its room
   buddyMet: false, // Buddy has introduced himself (once ever)
   place: null, // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
@@ -102,7 +103,7 @@ const defaults = {
   journalCode: "", // the passcode itself, so its owner can look it up (Show)
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
-  graphics: "", // Pictures: "" (nobody chose: Animated looks move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
+  graphics: "", // Pictures: "" (nobody chose: For kids, Crosses and Fish Basket move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
   ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again

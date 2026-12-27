@@ -6,6 +6,9 @@ export const NEWS = [
     title: "What's new this week",
     items: [
       "🎨 Five new looks: Peacocks, Country Farms, Crosses, Woodland Trail and Rose Courtyard. They're in Settings, under Appearance.",
+      "✅ Check a chapter off with the big Mark completed button under the last verse. The top of the chapter shows it's done, with Undo.",
+      "🎉 Get every Quick check question right and confetti falls.",
+      "◫ Split screen opens below the text on phones and to the right on wider screens. One button moves it.",
       "📝 Quick notes: tap the ＋ Note tab beside the Bible text and start typing. A small 📝 shows on chapters you have notes on.",
       "🗂️ Sort or print your notes by date or by book and chapter, or show just one book. Tap 🗑 or swipe left to delete, with Undo.",
       "✕ Every page has a Close button that takes you back to where you were.",

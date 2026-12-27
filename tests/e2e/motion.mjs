@@ -77,11 +77,11 @@ try {
       [...lively.errors, ...still.errors].join(" | "),
     );
   }
-  // Until someone chooses, only the Animated looks move. ("full" is what the app saved for everyone
+  // Until someone chooses, only Crosses, Fish Basket and For kids move. ("full" is what the app saved for everyone
   // before, so it doesn't count as a choice.)
   for (const graphics of [undefined, "full"])
     for (const style of LOOKS) {
-      const animated = ["classic", "classic2", "masculine", "animated"].includes(style);
+      const animated = ["classic", "classic2", "animated"].includes(style);
       const { n } = await moving({ style, graphics });
       check(
         `${style}: starts ${animated ? "lively" : "still"} (saved: ${graphics || "nothing"})`,

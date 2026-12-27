@@ -185,16 +185,18 @@ export function isStill(style = store.get("style")) {
   ].includes(style);
 }
 
+// The only looks that move without being asked: Crosses, Fish Basket and For kids.
+const STARTS_LIVELY = ["classic", "classic2", "animated"];
+
 // Which pictures to show: "full" (lively), "still", "simple" or "none". What someone chose always wins,
-// whatever look they change to. Until they choose, the Animated looks move and every other look
+// whatever look they change to. Until they choose, three looks move (STARTS_LIVELY) and every other look
 // is "still": its pictures don't move, but Buddy and the games carry on as usual. ("simple" is
 // Still chosen on purpose, which quiets those too.)
 export function pictureMode(style = store.get("style")) {
   const chosen = store.get("graphics");
   if (chosen === "lively") return "full";
   if (chosen === "simple" || chosen === "none") return chosen;
-  const [, name] = LOOKS.find(([v]) => v === style) || LOOKS[0];
-  return name.startsWith("Animated: ") ? "full" : "still";
+  return STARTS_LIVELY.includes(style) ? "full" : "still";
 }
 
 // The Pictures button that is on right now (see GRAPHICS below).
@@ -296,7 +298,7 @@ export const GRAPHICS = [
   [
     "lively",
     "Lively",
-    "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks. Animated looks start this way.",
+    "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks. For kids, Animated: Crosses and Fish Basket start this way.",
   ],
   [
     "simple",
