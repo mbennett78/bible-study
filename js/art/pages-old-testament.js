@@ -138,17 +138,12 @@ const brothers = (chapter) =>
 // Jacob gives Joseph a special coat (37:3). His brothers throw him in an empty pit (37:23-24), and
 // he is taken to Egypt (37:28).
 const joseph = (chapter) =>
-  storybook(chapter, "coat", "Jacob gives Joseph a beautiful coat. Joseph's brothers are jealous. They put him in an empty pit, and he is afraid. Then traders with camels take him far away to Egypt.", [
-    { from: 1, words: "Jacob gives Joseph a beautiful coat, and his brothers are jealous.", seconds: 8, parts: [backdrop("hill_country_olive_fig_trees"), paint(tent(300, 170, 1.1)), someone("jacob_older_staff", 100), someone("joseph_colorful_coat", 194, { size: 104 }), put("lamb", 270, 196, 48, { loop: "breathe" })] },
-    { from: 18, words: "Joseph’s brothers put him in an empty pit.", seconds: 10, parts: [
-      backdrop("wilderness_desert_road"), put("stones", 330, 160, 60),
-      someone("samuel_boy_sad", 180, { ...air, y: 176, size: 88 }), put("cistern", 180, 198, 98),
-      someone("simeon", 70, { flip: true, size: 98, at: goes(-26, 50) }), someone("levi", 292, { size: 112, at: goes(26, 50) }), someone("dan", 340, { y: 178, size: 100, at: goes(26, 55) }),
-    ] },
-    { from: 25, words: "Traders with camels take Joseph far away to Egypt.", seconds: 12, parts: [
-      paint(sky("dusk")), paint(hills(116, DESERT)), put("sun", 300, 92, 58, { ...air, loop: "twinkle" }), put("palm_tree", 330, 160, 90, { loop: "sway" }),
-      put("camel", 246, 182, 106, { flip: true, loop: "walk", at: { "0": [-80], "100": [40] } }), someone("youth_rust", 176, { loop: "walk", size: 98, at: { "0": [-80], "100": [40] } }), someone("samuel_boy_sad", 110, { loop: "walk", size: 86, at: { "0": [-80], "100": [40] } }), put("camel", 38, 186, 100, { flip: true, loop: "walk", wait: 0.4, at: { "0": [-80], "100": [40] } }),
-    ] },
+  storybook(chapter, "coat", "Jacob gives Joseph a beautiful coat. Joseph's brothers are jealous. They put him in an empty pit, and he is afraid. Then traders with camels take him far away to Egypt. His father cries for him.", [
+    { from: 1, words: "Jacob gives Joseph a beautiful coat, and his brothers are jealous.", seconds: 9, parts: [backdrop("joseph_receives_colorful_coat")] },
+    { from: 5, words: "Joseph tells them his dream: their bundles of grain bowed down to his. His brothers are angry.", seconds: 10, parts: [backdrop("joseph_dreams_of_sheaves")] },
+    { from: 23, words: "Joseph’s brothers take his coat and put him in an empty pit.", seconds: 10, parts: [backdrop("joseph_in_the_pit")] },
+    { from: 25, words: "They sell Joseph to traders with camels, who take him far away to Egypt.", seconds: 11, parts: [backdrop("joseph_sold_to_travelers")] },
+    { from: 31, words: "The brothers dip the coat in goat’s blood and bring it to their father. Jacob thinks Joseph is dead, and he cries.", seconds: 11, parts: [backdrop("jacob_grieves_over_robe", { hush: true })] },
   ]);
 
 // A mother hides her baby in a basket among the reeds, and his sister watches (2:3-4). Pharaoh's
@@ -415,15 +410,15 @@ const dreams = (chapter) =>
       paint(room(["#4b5478", "#3a4163"], "#5a4a48")), someone("pharaoh_troubled", 74, { size: 116 }), paint(`<path d="M150 92 C 118 60, 160 14, 206 26 C 230 4, 296 6, 312 26 C 356 28, 368 86, 336 104 C 344 150, 280 164, 244 146 C 200 164, 144 146, 150 92 Z" fill="#dff0f4" stroke="#fff" stroke-width="3"/><circle cx="126" cy="104" r="7" fill="#dff0f4"/><circle cx="112" cy="112" r="4" fill="#dff0f4"/>`),
       ...herd("cow", 70, 0), ...herd("cow_thin", 118, 1).map((cow) => ({ ...cow, at: shows(38, 55) })),
     ] },
-    { from: 14, words: "Joseph tells him the meaning, which comes from God.", seconds: 9, parts: [paint(room(["#e8cf9a", "#c9a263"], "#8d5c4a")), someone("pharaoh_talking", 252, { flip: true, size: 118 }), someone("man_blue", 118, { size: 110, at: from(-120, 35) })] },
-    { from: 39, words: "Pharaoh puts Joseph in charge, and he stores up grain so people will have food.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), paint(grain(140), { loop: "sway" }), paint(house(270, 176, 1.05)), someone("man_blue", 130, { size: 114 }), someone("youth_rust", 48, { size: 92 }), ...[196, 226, 256, 286].map((x, i) => put("water_pitcher", x, 198, 38, { at: shows(15 + i * 12, 24 + i * 12) }))] },
+    { from: 14, words: "Joseph tells him the meaning, which comes from God.", seconds: 10, parts: [backdrop("joseph_interprets_pharaoh_dreams")] },
+    { from: 39, words: "Pharaoh puts Joseph in charge, and he stores up grain so people will have food.", seconds: 11, parts: [backdrop("joseph_governs_egypt_grain")] },
   ]);
 
 // Joseph weeps and tells his brothers who he is; they are afraid. He forgives them (45:1-15; 50:15-21).
 const forgive = (chapter) =>
-  storybook(chapter, "forgive", "Joseph's brothers are afraid when they learn who he is. Joseph cries. He tells them not to be afraid, for God used it all to save lives, and he hugs them.", [
-    { from: { "GEN.45": 1 }, words: "Joseph cries and tells his brothers who he is. They are afraid.", seconds: 9, parts: [paint(room(["#e8cf9a", "#c9a263"], "#8d5c4a")), someone("man_blue_sad", 262, { flip: true, size: 116 }), someone("man_green_sad", 126, { size: 104 }), someone("youth_rust_sad", 72, { size: 92 }), someone("joshua_sad", 28, { size: 104 })] },
-    { from: { "GEN.45": 4 }, words: "Joseph tells them God sent him ahead to save lives, and he hugs them.", seconds: 12, parts: [paint(room(["#e8cf9a", "#c9a263"], "#8d5c4a", [320, 74])), someone("joshua", 60, { size: 106 }), someone("man_green", 126, { size: 106 }), someone("youth_rust", 184, { size: 98, asleep: true }), someone("man_blue", 224, { flip: true, size: 114, asleep: true, at: from(60, 35) })] },
+  storybook(chapter, "forgive", "Joseph's brothers are afraid when they learn who he is. Joseph cries. He tells them not to be afraid, for God used it all to save lives, and he hugs them. Their father Jacob hears that Joseph is alive.", [
+    { from: 1, words: "Joseph cries and tells his brothers who he is. They are afraid, but he tells them God sent him ahead to save lives, and he hugs them.", seconds: 12, parts: [backdrop("joseph_reveals_himself")] },
+    { from: 25, words: "The brothers tell Jacob that Joseph is alive! He cannot believe it, until he sees the wagons Joseph sent.", seconds: 11, parts: [backdrop("jacob_learns_joseph_alive")] },
   ]);
 
 // Moses and Aaron ask Pharaoh to let the people go, and he will not (5:1-2). Trouble after trouble
@@ -799,7 +794,6 @@ const offering = (chapter) =>
   storybook(chapter, "offering", "A man brings a lamb to the priest beside the altar, at the tent where God's people worship.", [
     { from: 1, words: "God tells His people how to bring their offerings to Him. A man brings a lamb, and the priest prays beside the altar.", seconds: 11, parts: [backdrop("sacrificial_offering_temple", { hush: true })] },
   ]);
-
 const tabernacle = onePicture("The tabernacle stands finished in the desert, and a bright cloud covers it.", "The tabernacle, a tent for worshiping God, is finished. A cloud covers it, and the glory of the LORD fills it.", "tabernacle_cloud");
 const bronze = onePicture("Moses holds up a bronze snake on a pole, and the people look at it.", "Snakes bite the people, and they are sorry for what they said. God tells Moses to put a bronze snake on a pole. Everyone who looks at it lives.", "bronze_serpent_pole");
 const nebo = onePicture("Moses stands on a mountain and looks out over the land God promised.", "God shows Moses the whole land He promised to His people. Moses sees it from the mountain, and there he dies.", "moses_promised_land", { hush: true });
@@ -814,8 +808,20 @@ const ezra = onePicture("Ezra stands on a high wooden platform and reads the Law
 const seraphs = onePicture("In the temple, Isaiah sees a bright throne, smoke, and seraphs with six wings.", "Isaiah sees a vision of the LORD’s glory. Seraphs, each with six wings, call to one another that the LORD is holy.", "isaiah_temple_seraphs");
 const statue = onePicture("Daniel tells the king about his dream of a big statue made of gold, silver, bronze, iron and clay.", "The king has a dream that no one can explain. God shows it to Daniel, and Daniel tells the king about the big statue and what it means.", "daniel_interprets_statue_dream");
 const malachi = onePicture("The prophet Malachi teaches the people, with baskets of grain beside him.", "Malachi gives the people God’s message: come back to Me, and bring your whole gift.", "malachi_prophetic_teaching");
+const prisondreams = onePicture("Joseph sits in prison with Pharaoh's cupbearer and baker and listens to their dreams.", "Joseph is in prison in Egypt. Two men there have dreams, and Joseph says the meaning belongs to God.", "joseph_interprets_prison_dreams");
+const firsttrip = onePicture("Ten brothers bow down before Joseph in Egypt.", "There is no food at home, so ten of Joseph’s brothers come to Egypt for grain. Joseph knows them, but they do not know him.", "joseph_brothers_first_trip");
+const benjamin = onePicture("Joseph sees his younger brother Benjamin again.", "The brothers come back with Benjamin, the youngest. Joseph loves him so much that he hurries away to cry in private.", "joseph_meets_benjamin");
+const silvercup = onePicture("A servant finds a silver cup in Benjamin's sack, and the brothers are very upset.", "Joseph’s silver cup is found in Benjamin’s sack, just as Joseph planned. The brothers are very upset, and Judah offers to stay in Benjamin’s place.", "silver_cup_in_benjamins_sack");
+const reunion = onePicture("Joseph hugs his old father Jacob beside the wagons in Goshen.", "Joseph rides out to meet his father Jacob. He hugs him and cries for a long time.", "joseph_reunites_with_jacob");
+const kindness = onePicture("Joseph hugs his brothers and tells them not to be afraid.", "After their father dies, the brothers are afraid. Joseph speaks kindly to them. They meant to harm him, he says, but God meant it for good.", "joseph_reveals_himself");
 
 export const OLD_TESTAMENT_PAGES = {
+  prisondreams: { caption: "Joseph explains two dreams in prison", draw: prisondreams },
+  firsttrip: { caption: "Joseph’s brothers come for grain", draw: firsttrip },
+  benjamin: { caption: "Joseph sees Benjamin", draw: benjamin },
+  silvercup: { caption: "The silver cup", draw: silvercup },
+  reunion: { caption: "Jacob and Joseph together again", draw: reunion },
+  kindness: { caption: "Joseph is kind to his brothers", draw: kindness },
   blessing: { caption: "Jacob takes Esau’s blessing", draw: blessing },
   rachel: { caption: "Jacob meets Rachel", draw: rachel },
   tabernacle: { caption: "The cloud covers the tabernacle", draw: tabernacle },

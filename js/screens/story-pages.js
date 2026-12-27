@@ -10,6 +10,8 @@ import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
 const book = () => $("#passageArt:not([hidden]) .turning");
 const pagesOf = (el) => [...el.querySelectorAll(".pb-page")];
 const isStill = () => pictureMode() !== "full" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+// On a short screen the story scrolls away with the page (styles/picture-book.css).
+const stays = () => getComputedStyle($("#passageArt")).position === "sticky";
 let holding = 0; // until when a tapped page stays, while the text is still moving to it
 let settling = 0;
 
@@ -76,9 +78,16 @@ function fadeOthers(page) {
   CSS.highlights.set("story-rest", rest);
 }
 
+// Where the story scrolls away, Next keeps it in view instead of going down to the verses.
+function showStory() {
+  const gap = $("#passageArt").getBoundingClientRect().top - $(".topbar").getBoundingClientRect().bottom;
+  if (Math.abs(gap) > 4) window.scrollBy({ top: gap, behavior: isStill() ? "auto" : "smooth" });
+}
+
 function goTo(el, to) {
   turnTo(el, to);
   holding = Date.now() + 1200;
+  if (!stays()) return showStory();
   const from = Number(pagesOf(el)[to]?.dataset.from);
   const mark = from && verseMarkEls().find((m) => markNum(m) === from);
   if (!mark) return;
@@ -96,7 +105,7 @@ function goTo(el, to) {
 // The page for the first verse showing under the picture.
 function follow() {
   const el = book();
-  if (!el || Date.now() < holding) return;
+  if (!el || Date.now() < holding || !stays()) return;
   const line = holdLine();
   const mark = verseMarkEls().findLast((m) => m.getBoundingClientRect().top < line + 40);
   const verse = (mark && markNum(mark)) || 1;

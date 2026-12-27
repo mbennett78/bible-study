@@ -109,9 +109,9 @@
 .turning .pb-page.back { animation-direction: reverse; animation-timing-function: ease-in; }
 @keyframes pbTurn { to { transform: rotateY(-92deg); } }
 .story-words { min-height: 2.7em; text-wrap: balance; }
-.story-turn { display: flex; align-items: center; justify-content: center; gap: 14px; padding-bottom: 8px; }
+.story-turn { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 3vw, 14px); padding-bottom: 8px; }
 .story-turn button {
-  min-width: 108px;
+  min-width: min(108px, 27vw);
   min-height: 44px;
   border: 0;
   border-radius: 22px;
@@ -161,8 +161,8 @@ body.bars-away #passageArt.pinned {
 /* Room for the buttons under it */
 #passageArt.pinned > .picture-book.turning { width: min(100%, 52vh); }
 /* A wide screen: the words and the buttons go beside it */
-@media (orientation: landscape) and (min-width: 700px) {
-  #passageArt.pinned:has(> .turning) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; }
+@media (orientation: landscape) and (min-width: 560px) {
+  #passageArt.pinned:has(> .turning) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 18px; }
   #passageArt.pinned > .picture-book.turning { grid-row: span 2; width: min(48vh, 50vw); margin: 6px 0; }
   #passageArt.pinned > .story-words { align-self: end; }
   #passageArt.pinned > .story-turn { align-self: start; padding-right: 14px; }
@@ -173,8 +173,19 @@ body.bars-away #passageArt.pinned {
 html:has(#view-read:not([hidden]) > #passageArt.pinned:not([hidden])) {
   scroll-padding-top: calc(var(--top-h, 60px) + min(56vw, 36vh) + 30px);
 }
+/* Not wide enough for the page number between the buttons: it goes above them */
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 880px) {
+  #passageArt.pinned > .story-turn { flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
+  #passageArt.pinned .story-page { order: -1; flex-basis: 100%; }
+  #passageArt.pinned .story-turn button { min-width: 88px; }
+}
 /* No room to spare: it scrolls away with the page */
-@media (max-height: 560px) { #passageArt.pinned { position: static; } }
+@media (max-height: 560px) {
+  #passageArt.pinned { position: static; }
+  /* The whole story, with its buttons, fits between the menus */
+  #passageArt.pinned > .picture-book.turning { width: min(46vw, max(170px, calc((100vh - 200px) * 1.8))); }
+  #passageArt.pinned > .story-words { font-size: min(1em, 18px); }
+}
 body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned { position: static; }
 @media (prefers-reduced-motion: reduce) { #passageArt.pinned { transition: none; } }
 
