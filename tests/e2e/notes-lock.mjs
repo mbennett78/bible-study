@@ -119,6 +119,15 @@ try {
     const body = () => page.evaluate(() => document.body.textContent);
     await go("notes");
     says("Notes shows the number pad", await page.isVisible("#notesList .keypad"));
+    await page.evaluate(() => document.querySelector("[data-print-choose=journal]").click());
+    for (const pick of ["both", "each"]) await page.click(`.print-chooser [data-value=${pick}]`);
+    says(
+      "choosing what to print shows nothing that's locked, and offers to unlock",
+      !(await page.$(".print-chooser [data-each]")) &&
+        (await page.isVisible(".print-chooser [data-unlock]")) &&
+        (await page.isDisabled(".print-chooser [data-go]")),
+    );
+    await page.click(".print-chooser .ws-close");
     says(
       "searching, printing and adding are put away",
       !(await page.isVisible("#notesSearch")) &&
@@ -139,6 +148,12 @@ try {
     await go("read");
     await page.waitForTimeout(500);
     says("the chapter doesn't say how many notes there are", !(await page.isVisible("#myNotesHere")));
+    await page.$eval("#noteTab", (b) => b.click());
+    says(
+      "＋ Note asks for the passcode, and lists nothing",
+      (await page.isVisible(".written-sheet .keypad")) && !(await page.$(".written-sheet .wr-row, #wrText")),
+    );
+    await page.click(".written-sheet .ws-close");
     says("no dot on the verse", !(await page.$("#reader .has-mine")));
     says(
       "the chapter's own notes box is locked",

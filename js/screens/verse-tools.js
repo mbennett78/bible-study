@@ -1,10 +1,13 @@
 // What happens when a verse number is tapped: highlights, bookmarks, notes, cross-references.
+import { markNoteTab } from "./drawers.js";
+import { openMyNotes } from "./everything-written.js";
+import { aboutChapter } from "./note-passages.js";
 import { openVersePic } from "../art/versepic.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
-import { openEntries } from "./journal-lock.js";
+import { journalLocked, notesLocked, openEntries } from "./journal-lock.js";
 import { getChapter } from "../core/text.js";
 import { versionList } from "./bible-versions.js";
 import { entryHost, openEntry } from "./entry-editor.js";
@@ -124,8 +127,10 @@ export function applyVerseMarks(book, chapter) {
   }
 }
 
-// A 📝 note above the passage when you've written about it: tap to see those notes.
-function showMyNotesHere(book, chapter) {
+// A small 📝 at the top corner of the chapter, with how many notes they've written about it, in the
+// Study Bible and in Bible only. Tap it to read them. The ＋ Note tab shows the same number, so it's
+// still in view further down the chapter.
+export function showMyNotesHere(book, chapter) {
   let chip = $("#myNotesHere");
   if (!chip) {
     chip = Object.assign(document.createElement("button"), {
@@ -133,26 +138,19 @@ function showMyNotesHere(book, chapter) {
       id: "myNotesHere",
       className: "my-notes-here",
     });
-    $("#visitLine")?.after(chip);
-    chip.addEventListener("click", () => {
-      const { book: b, chapter: c } = store.get("last");
-      showRef();
-      setNotesTab("mine");
-      renderNotes(b, c);
-      $("#studyNotes")?.scrollIntoView({ block: "start", behavior: "smooth" });
-    });
+    $("#reader").before(chip);
+    chip.addEventListener("click", () => openMyNotes({ here: true }));
   }
-  const key = `${book}.${chapter}`;
-  const n = openEntries().filter(
-    (e) =>
-      e.ref === key ||
-      (e.quotes || []).some((q) => String(q.ref).startsWith(`${key}.`)) ||
-      scanRefs(`${e.passage || ""} ${e.text || ""}`).some((r) => r.book === book && r.chapter === chapter),
-  ).length;
+  const old = notesLocked() || journalLocked() ? null : store.journalEntry(book, chapter);
+  const n =
+    openEntries().filter((e) => e.kind !== "devotion" && aboutChapter(e, book, chapter)).length +
+    (["text", "prayer", "gratitude"].some((k) => old?.[k]?.trim()) ? 1 : 0);
+  const say = `${n} note${n === 1 ? "" : "s"} on ${refName({ book, chapter })}`;
   chip.hidden = !n;
-  chip.innerHTML = n
-    ? `<span aria-hidden="true">📝</span> You've written ${n === 1 ? "a note" : `${n} notes`} about ${esc(refName({ book, chapter }))}. <u>See ${n === 1 ? "it" : "them"}</u>`
-    : "";
+  chip.innerHTML = `<span aria-hidden="true">📝</span> ${n}`;
+  chip.setAttribute("aria-label", `Read my ${say}`);
+  chip.title = say;
+  markNoteTab(n);
 }
 
 // The verse-by-verse study note that covers a verse ("2:7", "2:1-3" or "2:1, 5"), if any.

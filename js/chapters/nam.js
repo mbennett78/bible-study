@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_shamash: { text: "Excavations at the Shamash Gate, led by Timothy Harrison, reported by Greek Reporter (2026)", url: "https://greekreporter.com/2026/04/30/shamash-gate-ancient-nineveh-battles/" },
   robertson: "O. Palmer Robertson, The Books of Nahum, Habakkuk, and Zephaniah, New International Commentary on the Old Testament (Eerdmans, 1990).",
   smithR: "Ralph L. Smith, Micah-Malachi, Word Biblical Commentary 32 (Word, 1984).",
   baker2: "David W. Baker, Nahum, Habakkuk and Zephaniah, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
@@ -61,6 +62,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
     bg: [
       ["Are you better than Thebes?", "\"Are you better than Thebes.\" (3:8). No-amon was Thebes, the great city of Egypt, protected by the Nile. Assyria itself had captured and plundered it in 663 BC. If Thebes fell, so could Nineveh.", "strong", ["robertson", "kitchen"]],
       ["A city that fell in three months", "Nineveh had walls wide enough for chariots, a moat and a huge store of food. Even so, it fell in the summer of 612 BC after about three months. The Babylonian record says that a great heap of plunder was carried away. Nahum had said its forts would drop like ripe figs when a tree is shaken (3:12).", "strong", ["cam_nam_3", "web_nineveh"]],
+      ["A recent find: the last battle at a gate", "Archaeologists have been digging at the Shamash Gate, one of Nineveh's great gates. In 2026 they reported arrowheads, ash, a smashed royal monument and the remains of several people, one of them a young child. They believe all this is from the battle of 612 BC. Nahum had seen such a day coming (3:1-3).", "good", ["web_shamash"]],
     ],
     refs: [["EZK.24", "Ezekiel 24:6-9", "Woe to the city of bloodshed"], ["REV.18", "Revelation 18", "The fall of a great proud city"], ["PSA.37", "Psalm 37:35-36", "The wicked pass away"]],
   },

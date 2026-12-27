@@ -526,12 +526,23 @@ try {
       "voice: a switch to have him talk out loud, off to start",
       await page.$eval('[data-buddy-feat="buddyvoice"]', (i) => !i.checked),
     );
+    await page.click('details[data-group="sg-buddy"] > summary');
+    await page.clock.runFor(500);
     check(
       "name box: big and easy to type in",
       await page.$eval(
         "#buddyNameInput",
         (i) => i.getBoundingClientRect().height >= 48 && i.getBoundingClientRect().width >= 240,
       ),
+    );
+    await page.selectOption("#buddySize", "big");
+    await page.clock.runFor(500);
+    check(
+      "size: he can be made bigger, and stays on the screen",
+      await page.$eval(".buddy", (b) => {
+        const r = b.getBoundingClientRect();
+        return b.offsetWidth === 150 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+      }),
     );
     check("tricks: no page errors", !errs.length, errs.join(" | "));
     await ctx.close();

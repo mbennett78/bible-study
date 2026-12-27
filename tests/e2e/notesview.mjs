@@ -78,7 +78,7 @@ try {
   await page.waitForTimeout(900);
   check(
     "a passage you've written about says so above it",
-    /written 2 notes about Genesis 12/.test(await page.textContent("#myNotesHere")),
+    (await page.getAttribute("#myNotesHere", "aria-label")) === "Read my 2 notes on Genesis 12",
     await page.textContent("#myNotesHere"),
   );
   check(
@@ -113,8 +113,9 @@ try {
       window.__cls = document.querySelector("#printBook").className;
     };
   });
-  await page.check("#printWithJournal");
-  await page.click("#printNotes");
+  await page.click("#chooseNotes");
+  await page.click(".print-chooser [data-value=both]");
+  await page.click(".print-chooser [data-go]");
   await page.waitForTimeout(200);
   check(
     "printing offers color or black and white, and a look first",

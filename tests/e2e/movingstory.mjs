@@ -8,7 +8,7 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 
-async function open(graphics, reducedMotion, width, book = "GEN", chapter = 7) {
+async function open(graphics, reducedMotion, width, book = "GEN", chapter = 41) {
   const ctx = await browser.newContext({
     viewport: { width, height: 844 },
     reducedMotion,
@@ -41,7 +41,9 @@ async function open(graphics, reducedMotion, width, book = "GEN", chapter = 7) {
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
   await page.waitForTimeout(1000);
   await page.evaluate(() =>
-    document.querySelector(".moving-story")?.scrollIntoView({ block: "center", behavior: "instant" }),
+    document
+      .querySelector(".moving-story, .picture-book")
+      ?.scrollIntoView({ block: "center", behavior: "instant" }),
   );
   await page.waitForTimeout(600);
   return { ctx, page, errors };
@@ -49,25 +51,23 @@ async function open(graphics, reducedMotion, width, book = "GEN", chapter = 7) {
 
 // What the story is doing: its size, how many movements are running, and what shows at rest.
 const look = () => {
-  const el = document.querySelector(".moving-story");
+  const el = document.querySelector(".moving-story, .picture-book");
   if (!el) return null;
   const box = el.getBoundingClientRect();
-  const shade = (s) => Number(getComputedStyle(el.querySelector(s)).opacity);
   return {
     width: box.width,
     ratio: box.width / box.height,
     wide: document.documentElement.scrollWidth > innerWidth,
     running: el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
-    dark: shade(".mv-storm") + shade(".mv-clouds") + shade(".mv-rain") + shade(".mv-veil"),
   };
 };
 
 try {
   await Promise.all(
     [
-      ["Lively", "full", "no-preference", 390],
-      ["Lively on a small phone", "full", "no-preference", 320],
-      ["Lively with reduced motion", "full", "reduce", 390],
+      ["Lively", "lively", "no-preference", 390],
+      ["Lively on a small phone", "lively", "no-preference", 320],
+      ["Lively with reduced motion", "lively", "reduce", 390],
       ["Still pictures", "simple", "no-preference", 390],
       ["Text only", "none", "no-preference", 390],
     ].map(async ([name, graphics, motion, width]) => {
@@ -80,60 +80,178 @@ try {
           got && Math.abs(got.ratio - 1.8) < 0.02 && !got.wide,
           JSON.stringify(got),
         );
-        const plays = graphics === "full" && motion !== "reduce";
+        const plays = graphics === "lively" && motion !== "reduce";
         check(
           `${name}: ${plays ? "it plays" : "nothing moves"}`,
           plays ? got?.running > 10 : got?.running === 0,
         );
-        if (!plays) check(`${name}: it rests in fair weather`, got?.dark === 0);
       }
       check(`${name}: no page errors`, !errors.length, errors.join(" | "));
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
       await ctx.close();
     }),
   );
-  // Every other moving story, in its chapter: it fits a small phone, plays, and rests when asked.
-  for (const [book, chapter, label] of [
+  // Every other moving story, in its chapter: it fits a small phone, plays, rests when asked, and
+  // all its pictures are there.
+  const stories = [
+    ["GEN", 1, "trees"],
+    ["GEN", 7, "olive leaf"],
+    ["GEN", 3, "serpent"],
+    ["GEN", 9, "rainbow"],
+    ["GEN", 11, "tower"],
+    ["GEN", 12, "Abram"],
+    ["GEN", 15, "stars"],
     ["GEN", 21, "Isaac"],
+    ["JDG", 13, "Samson"],
+    ["JDG", 16, "Samson"],
+    ["2SA", 6, "David"],
+    ["2SA", 12, "Nathan"],
+    ["GEN", 18, "Sarah"],
+    ["GEN", 22, "Isaac"],
+    ["GEN", 25, "stew"],
+    ["DAN", 1, "vegetables"],
     ["GEN", 24, "Rebekah"],
+    ["GEN", 28, "stairway"],
     ["GEN", 33, "Esau"],
+    ["GEN", 37, "coat"],
     ["GEN", 41, "Pharaoh"],
+    ["GEN", 45, "brothers"],
+    ["EXO", 2, "basket"],
+    ["EXO", 3, "bush"],
+    ["EXO", 5, "Pharaoh"],
+    ["EXO", 12, "doorframes"],
+    ["EXO", 14, "walls of water"],
     ["EXO", 15, "Miriam"],
+    ["EXO", 16, "flakes"],
+    ["EXO", 20, "Sinai"],
     ["JOS", 3, "Priests"],
+    ["JOS", 6, "Jericho"],
+    ["JDG", 7, "Gideon"],
+    ["RUT", 2, "Naomi"],
+    ["1SA", 1, "Hannah"],
+    ["1SA", 3, "Samuel"],
+    ["1SA", 16, "David"],
+    ["1KI", 3, "Solomon"],
+    ["1KI", 18, "Elijah"],
+    ["1SA", 17, "Goliath"],
+    ["2KI", 2, "whirlwind"],
+    ["2KI", 4, "jars"],
+    ["2KI", 5, "Naaman"],
+    ["2KI", 22, "Josiah"],
+    ["NEH", 4, "Nehemiah"],
+    ["EST", 5, "Esther"],
+    ["JOB", 2, "friends"],
+    ["JOB", 38, "storm"],
+    ["JOB", 42, "more than"],
+    ["DAN", 3, "furnace"],
+    ["DAN", 6, "Daniel"],
+    ["JON", 2, "Jonah"],
+    ["MAT", 1, "Joseph"],
+    ["MAT", 2, "Wise men"],
+    ["MAT", 3, "John the Baptist"],
+    ["MAT", 5, "hillside"],
+    ["MAT", 14, "walks on the water"],
+    ["MAT", 15, "seven loaves"],
+    ["MRK", 4, "storm"],
+    ["MRK", 10, "children"],
+    ["MAT", 18, "shepherd"],
+    ["MRK", 5, "Jairus"],
+    ["MRK", 12, "widow"],
+    ["LUK", 1, "angel"],
     ["LUK", 2, "Bethlehem"],
-    ["MAT", 1, "Bethlehem"],
-  ]) {
-    for (const motion of ["no-preference", "reduce"]) {
-      const { ctx, page, errors } = await open("full", motion, 320, book, chapter);
+    ["LUK", 5, "nets"],
+    ["LUK", 10, "Samaritan"],
+    ["LUK", 15, "father"],
+    ["LUK", 19, "Zacchaeus"],
+    ["JHN", 2, "wedding"],
+    ["JHN", 6, "lunch"],
+    ["JHN", 10, "lamb"],
+    ["JHN", 4, "well"],
+    ["JHN", 11, "Lazarus"],
+    ["JHN", 12, "donkey"],
+    ["JHN", 13, "supper"],
+    ["JHN", 19, "crosses"],
+    ["JHN", 20, "alive"],
+    ["JHN", 21, "breakfast"],
+    ["ACT", 2, "wind"],
+    ["ACT", 8, "Ethiopia"],
+    ["ACT", 9, "Damascus"],
+    ["LUK", 17, "Ten sick men"],
+    ["ACT", 1, "cloud"],
+    ["ACT", 3, "gate"],
+    ["ACT", 12, "prison"],
+    ["ACT", 16, "Silas"],
+    ["ACT", 27, "storm"],
+  ];
+  const cases = stories.flatMap((story) => ["no-preference", "reduce"].map((motion) => [...story, motion]));
+  const next = async () => {
+    for (let one = cases.shift(); one; one = cases.shift()) {
+      const [book, chapter, label, motion] = one;
+      const { ctx, page, errors } = await open("lively", motion, 320, book, chapter);
       const name = `${book} ${chapter}${motion === "reduce" ? " with reduced motion" : ""}`;
-      const got = await page.evaluate(() => {
-        const el = document.querySelector(".moving-story");
+      const got = await page.evaluate(async () => {
+        const found = document.querySelectorAll("#passageArt :is(.moving-story, .picture-book)");
+        const el = found[0];
         const box = el?.getBoundingClientRect();
+        const art = [...new Set([...(el?.querySelectorAll("img") || [])].map((i) => i.getAttribute("src")))];
+        const loaded = await Promise.all(
+          art.map((src) => fetch(src, { method: "HEAD" }).then((r) => (r.ok ? "" : src))),
+        );
         return {
+          stories: found.length,
+          turns: el?.classList.contains("turning"),
           label: el?.getAttribute("aria-label"),
           ratio: box?.width / box?.height,
           wide: document.documentElement.scrollWidth > innerWidth,
           running: el?.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
-          still: document.querySelectorAll("svg.storybook").length,
+          missing: loaded.filter(Boolean),
         };
       });
-      const fits = got.label?.includes(label) && Math.abs(got.ratio - 1.8) < 0.02 && !got.wide;
+      const fits =
+        got.stories === 1 && got.label?.includes(label) && Math.abs(got.ratio - 1.8) < 0.02 && !got.wide;
       check(`${name}: the right story, and it fits`, fits, JSON.stringify(got));
+      check(`${name}: every picture is there`, !got.missing.length, got.missing.join(" "));
       if (motion === "reduce") check(`${name}: nothing moves`, got.running === 0);
-      else check(`${name}: it plays`, got.running > 5, String(got.running));
-      if (book === "LUK") check(`${name}: the shepherds show too`, got.still === 1);
+      else check(`${name}: it plays`, got.running > (got.turns ? 0 : 5), String(got.running));
+      if (got.turns) {
+        // Next goes to the end, a page at a time, and only the open page moves.
+        const walk = await page.evaluate(async (quick) => {
+          const at = (what) => document.querySelector(`#passageArt ${what}`);
+          const next = at('[data-turn="1"]');
+          const seen = [];
+          for (let i = 0; i < 12; i++) {
+            const moving = document.getAnimations().map((a) => a.effect.target?.closest?.(".pb-page"));
+            seen.push({
+              words: at(".story-words").textContent,
+              open: document.querySelectorAll("#passageArt .pb-page.now").length,
+              others: moving.filter((p) => p && !p.matches(".now, .over")).length,
+            });
+            if (next.disabled) break;
+            next.click();
+            await new Promise((done) => setTimeout(done, quick ? 30 : 60));
+          }
+          return { seen, pages: document.querySelectorAll("#passageArt .pb-page").length };
+        }, motion === "reduce");
+        const good = walk.seen.every((p) => p.words && p.open === 1 && !p.others);
+        check(
+          `${name}: Next turns every page`,
+          good && walk.seen.length === walk.pages,
+          JSON.stringify(walk),
+        );
+      }
       check(`${name}: no page errors`, !errors.length, errors.join(" | "));
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
       await ctx.close();
     }
-  }
+  };
+  await Promise.all(Array.from({ length: 6 }, next));
 
   // A caption that quotes the Bible names the translation; one that doesn't stays bare.
   for (const [book, chapter, lines] of [
     ["JHN", 11, 1],
     ["GEN", 21, 0],
   ]) {
-    const { ctx, page } = await open("full", "reduce", 320, book, chapter);
+    const { ctx, page } = await open("lively", "reduce", 320, book, chapter);
     const got = await page.locator(".story-bible a[href='https://berean.bible']").count();
     check(`${book} ${chapter}: ${lines ? "names the Bible it quotes" : "no Bible line"}`, got === lines);
     if (SHOTS && got) {

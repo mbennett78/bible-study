@@ -3,6 +3,8 @@ import { stickerSvg } from "../art/stickers.js";
 import { $, esc } from "../core/dom.js";
 import { plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
+import { lineHtml, undoKeeper, wireDeleting } from "./delete-line.js";
+import { renderDevotional } from "./devotional.js";
 import { entryHost, openEntry } from "./entry-editor.js";
 import { refKeyName } from "./find-verse.js";
 import { onThisDay } from "./heart.js";
@@ -14,12 +16,16 @@ import {
   unlockForm,
   whatLocks,
 } from "./journal-lock.js";
+import { renderNotesList } from "./my-notes.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
 import { PRINT_WHAT } from "./printing.js";
 import { refName } from "./reader.js";
+import { renderResolution } from "./resolution.js";
 import { notesTab, showRef } from "./resources.js";
+import { renderSplitWriting } from "./split-writing.js";
+import { showMyNotesHere } from "./verse-tools.js";
 
 export const JOURNAL_BOXES = [
   {
@@ -48,6 +54,9 @@ export function renderJournal() {
   const { book, chapter } = store.get("last");
   const key = `${book}.${chapter}`;
   const inner = $("#journalInner");
+  showMyNotesHere(book, chapter);
+  renderDevotional();
+  renderSplitWriting();
   const locked = notesLocked();
   // The oldest chapter notes also hold prayers and thanks, so either lock keeps them in.
   const entry = locked || journalLocked() ? null : store.journalEntry(book, chapter);
@@ -182,6 +191,15 @@ const ENTRY_KINDS = [
     ph: "What is this chapter saying to you? How does it make you feel?",
     past: true,
   },
+  // Added from its own quiet line, only around New Year's (see resolution.js).
+  {
+    kind: "resolution",
+    label: "My resolution",
+    add: "My resolution",
+    icon: "🌱",
+    ph: "What would you like to do, or grow in, this year?",
+    past: true,
+  },
   // Called Church notes until Dec 25, 2026; the saved kind keeps its old name.
   {
     kind: "church",
@@ -214,6 +232,15 @@ const ENTRY_KINDS = [
     ph: "Anything you want to keep: a class outline, a list, ideas. Type a verse like Romans 8:28 and it becomes a link.",
     notesOnly: true,
   },
+  // Answers to a chapter's devotional (js/screens/devotional.js). They live with the chapter and in
+  // Everything I've written, and aren't listed on the Journal page.
+  {
+    kind: "devotion",
+    label: "Devotional",
+    icon: "💭",
+    ph: "Your answer",
+    notesOnly: true,
+  },
 ];
 
 // Notes (from the Journal page, reading, study path and general) live on their own page and are always open.
@@ -239,7 +266,9 @@ export const BOX_TONES = [
 ];
 
 export const NOTE_FONTS = [
-  ["classic", "Classic"],
+  ["classic", "Schoolbook"],
+  ["georgia", "Georgia"],
+  ["times", "Times"],
   ["clean", "Clean"],
   ["hand", "Handwritten"],
   ["big", "Big print"],
@@ -284,7 +313,10 @@ export const OPENERS = ["Today", "My Day", "This Week", "My Reflection", "Lately
 export const openerOf = (e) => (e?.kind === "day" ? e.opener || "My Day" : "");
 
 // What to call an entry in a list.
-export const entryLabel = (e) => openerOf(e) || KIND[e.kind]?.label || "Journal";
+export const entryLabel = (e) =>
+  e.kind === "resolution" && e.about
+    ? `My ${e.about} resolution`
+    : openerOf(e) || KIND[e.kind]?.label || "Journal";
 
 // The date an entry is filed under: the day they chose, at the time it was written.
 export const onDay = (day, from = new Date()) => {
@@ -302,8 +334,9 @@ export const dayOf = (iso) => {
 
 // The time of day, such as "8:15 PM".
 export const timeOf = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-export let editing = null; // { id, kind, ref } while the editor is open
+export let editing = null; // { id, kind, ref, about } while the editor is open
 let journalFilter = "all";
+const undo = undoKeeper();
 
 // The card at the top of the Journal page, for starting today's entry.
 export function renderDiaryToday() {
@@ -322,6 +355,7 @@ export function renderDiaryToday() {
       )
       .join("")}</div>
     <button type="button" class="written-go" data-written>📑 Everything I've written</button>
+    <div id="resolutionSpot"></div>
     <div id="entryEditor"></div>`;
   card
     .querySelectorAll("[data-add]")
@@ -381,6 +415,7 @@ function showDiaryDay(day) {
 export function renderJournalList(justSaved = null) {
   const el = $("#journalList");
   if (!el) return;
+  renderResolution();
   const keep = document.querySelector(".keepsake-row"),
     find = document.querySelector(".journal-find");
   if (keep) keep.hidden = journalLocked();
@@ -459,7 +494,7 @@ export function renderJournalList(justSaved = null) {
     if (it.type === "entry") {
       const e = it.e,
         k = KIND[e.kind] || KIND.day;
-      return `<button class="log-row entry-row er-${e.kind}${e.id === justSaved ? " just-saved" : ""}" data-entry="${e.id}"><strong>${k.icon} ${esc(entryLabel(e))}${e.ref ? ` · ${esc(keyRef(e.ref).name)}` : ""}${e.answered ? " · answered ✓" : ""}</strong><small>${esc(stampNow(new Date(e.created)))}</small><span class="log-dates">${entrySnippet(e)}</span>${e.prayer?.trim() ? `<span class="log-dates"><em>Prayer:</em> ${snip(e.prayer)}</span>` : ""}${e.gratitude?.trim() ? `<span class="log-dates"><em>Thankful for:</em> ${snip(e.gratitude)}</span>` : ""}</button>`;
+      return `<button class="log-row entry-row er-${e.kind}${e.id === justSaved ? " just-saved" : ""}" data-entry="${e.id}"><strong>${k.icon} ${esc(entryLabel(e))}${e.ref ? ` · ${esc(keyRef(e.ref).name)}` : ""}${e.answered ? " · answered ✓" : ""}${e.kind === "day" && e.about ? " · 🌱 my resolution" : ""}</strong><small>${esc(stampNow(new Date(e.created)))}</small><span class="log-dates">${entrySnippet(e)}</span>${e.prayer?.trim() ? `<span class="log-dates"><em>Prayer:</em> ${snip(e.prayer)}</span>` : ""}${e.gratitude?.trim() ? `<span class="log-dates"><em>Thankful for:</em> ${snip(e.gratitude)}</span>` : ""}</button>`;
     }
     if (it.type === "diary")
       return `<button class="log-row is-daily" data-day="${it.d.day}"><strong>✎ My day</strong><small>${esc(dayLabel(it.d.day))}</small>${DIARY_BOXES.filter(
@@ -485,7 +520,7 @@ export function renderJournalList(justSaved = null) {
       : "") +
     `<h3 class="journal-list-head">My entries</h3><div class="journal-filter">${filters.map(([v, l]) => `<button data-jf="${v}" aria-pressed="${journalFilter === v}">${esc(l)}</button>`).join("")}</div>` +
     (items.length
-      ? items.map(row).join("")
+      ? items.map((it) => lineHtml(row(it), it.type === "entry" ? entryLabel(it.e) : "this page")).join("")
       : `<p class="empty">${words.length ? "Nothing matches that search." : journalFilter === "all" ? "Nothing written yet. Tap one of the buttons above to write your first entry." : "Nothing here yet."}</p>`);
   // Connect the rows and the filter buttons.
   el.querySelectorAll("[data-entry]").forEach((b) =>
@@ -508,6 +543,22 @@ export function renderJournalList(justSaved = null) {
       if (notesTab === "mine") showRef();
     }),
   );
+  // Each entry's 🗑, and Undo once one is deleted.
+  wireDeleting(el, (b) => {
+    const { entry, day, key } = b.dataset;
+    if (editing?.id === entry && entryHost) {
+      setEditing(null); // it was open for writing: put that away, or it would save itself again
+      entryHost.innerHTML = "";
+    }
+    undo.set(store.removeWritten(entry ? "entries" : day ? "diary" : "journal", entry || day || key));
+    redraw();
+  });
+  const redraw = () => {
+    renderJournalList();
+    renderNotesList();
+    renderJournal();
+  };
+  undo.showIn(el, redraw);
   if (lockRow) el.prepend(lockRow);
 }
 

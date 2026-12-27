@@ -1,5 +1,6 @@
 // Gentle motion laid over the painted looks: Holy Land, Mountain Lake, Mountains, Purple Flowers,
-// Chapel, Lighthouse and Seasonal changes. The paintings themselves never move. Small lights,
+// Chapel, Lighthouse, Peacocks, Country Farms, Crosses (the painted one), Woodland Trail, Rose
+// Courtyard and Seasonal changes. The paintings themselves never move. Small lights,
 // birds, mist and petals are drawn on top, and only when Pictures is set to Lively and the device
 // allows motion; otherwise the whole layer is hidden (styles/pictures.css, "Motion over the paintings").
 
@@ -79,6 +80,39 @@ const MOTION = {
     stars: [[531, 142, 12], [757, 148, 11], [300, 180, 10], [180, 120, 11]],
     glints: [[20, 520, 600, 860, 18]],
     birds: [[480, 300, 1, 60, 14], [440, 322, .8, 60, 15]],
+  },
+  peacocks: {
+    frame: [1536, 1024],
+    lights: [[780, 400, 230]],
+    motes: [[640, 1180, 470, 860, 12]],
+    petals: [[250, 180], [560, 170], [1330, 330]],
+  },
+  farms: {
+    frame: [1536, 1024],
+    lights: [[428, 420, 210]],
+    clouds: [[900, 190, 1, 170, 60]],
+    birds: [[760, 300, .8, 70, 26], [724, 316, .6, 70, 27]],
+    motes: [[260, 1400, 640, 960, 12]],
+    leaves: [[330, 270], [620, 190]],
+  },
+  // Portrait: Crosses. Only the light moves; nothing passes in front of the cross.
+  sunrise: {
+    frame: [1536, 1024],
+    lights: [[446, 344, 260], [446, 344, 110]],
+    motes: [[120, 600, 620, 940, 6], [980, 1400, 640, 940, 6]],
+  },
+  woodland: {
+    frame: [1536, 1024],
+    lights: [[960, 180, 240]],
+    glints: [[120, 600, 800, 950, 12], [600, 780, 560, 690, 6]],
+    motes: [[860, 1160, 420, 800, 7]],
+    leaves: [[150, 420], [900, 230], [1080, 170]],
+  },
+  roses: {
+    frame: [1536, 1024],
+    lights: [[800, 420, 210]],
+    motes: [[620, 1000, 420, 820, 8]],
+    petals: [[480, 330], [640, 170], [900, 140], [1220, 330], [1290, 470]],
   },
   // Seasonal changes, one painting for each time of year
   "new-year": {

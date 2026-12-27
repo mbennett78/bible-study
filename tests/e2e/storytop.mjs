@@ -1,0 +1,106 @@
+// The kids' story stays at the top while the Bible text scrolls under it, and never covers the
+// verse someone comes back to. Run: node tests/e2e/storytop.mjs
+import { chromium, serve, check, finish } from "./harness.mjs";
+
+const SHOTS = process.env.SHOTS; // a folder to save pictures in
+const site = await serve();
+const browser = await chromium.launch();
+let stopped = null;
+const text = Array.from(
+  { length: 28 },
+  (_, i) => `<p><span class="v" data-number="${i + 1}">${i + 1}</span>${"Words to read. ".repeat(12)}</p>`,
+).join("");
+
+// Opens Daniel 6 at verse 15, and says where things are on the screen.
+async function open(name, size, saved = {}) {
+  const ctx = await browser.newContext({ viewport: size, serviceWorkers: "block" });
+  await ctx.route(/js\/config\.js/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+  );
+  await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: text } } }));
+  const all = {
+    apiBibleKey: "k",
+    nasbBibleId: "x",
+    setup: { done: true },
+    tourSeen: true,
+    wordTipSeen: true,
+    newsOff: true,
+    lookPicked: true,
+    style: "animated",
+    graphics: "lively",
+    last: { book: "DAN", chapter: 6 },
+    place: { book: "DAN", chapter: 6, v: 15, at: "2026-11-01T00:00:00Z" },
+    ...saved,
+  };
+  await ctx.addInitScript((s) => localStorage.setItem("bible-study:v1", s), JSON.stringify(all));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(site.url);
+  await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
+  await page.waitForTimeout(1200);
+  const where = () =>
+    page.evaluate(() => {
+      const box = (el) => el?.getBoundingClientRect();
+      const art = box(document.querySelector("#passageArt:not([hidden])"));
+      return {
+        bar: Math.round(box(document.querySelector(".topbar")).bottom),
+        top: art && Math.round(art.top),
+        bottom: art && Math.round(art.bottom),
+        picture: Math.round(box(document.querySelector("#passageArt:not([hidden]) > *"))?.width),
+        verse: Math.round(box(document.querySelector('#reader [data-number="15"]'))?.top),
+        stays: getComputedStyle(document.querySelector("#passageArt")).position === "sticky",
+        wide: document.documentElement.scrollWidth > innerWidth,
+        tall: innerHeight,
+      };
+    });
+  const first = await where();
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
+  await page.mouse.move(size.width / 2, size.height / 2);
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(700);
+  const later = await where();
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}-scrolled.png` });
+  check(`${name}: no page errors`, !errors.length, errors.join(" | "));
+  await ctx.close();
+  return { first, later };
+}
+
+try {
+  await Promise.all([
+    ...[
+      ["Small phone", { width: 320, height: 640 }],
+      ["Phone", { width: 390, height: 844 }],
+      ["iPad", { width: 820, height: 1180 }],
+      ["iPad on its side", { width: 1180, height: 820 }],
+    ].map(async ([name, size]) => {
+      const { first, later } = await open(name, size);
+      const facts = JSON.stringify({ first, later });
+      check(`${name}: the saved verse shows below the story`, first.verse >= first.bottom - 2, facts);
+      check(`${name}: the picture is there`, first.picture > size.width / 4, facts);
+      check(`${name}: and near the top`, first.verse < first.bottom + 120, facts);
+      check(`${name}: the story stays under the bar`, Math.abs(later.top - later.bar) <= 3, facts);
+      check(
+        `${name}: it leaves room to read`,
+        (later.bottom - later.top) / later.tall < 0.45 && !later.wide,
+        facts,
+      );
+    }),
+    open("Phone on its side", { width: 844, height: 390 }).then(({ first }) =>
+      check("Phone on its side: it scrolls away", !first.stays),
+    ),
+    open("Text only", { width: 390, height: 844 }, { graphics: "none" }).then(({ first }) =>
+      check("Text only: nothing stays", !first.stays && first.verse > 0),
+    ),
+    open("Another look", { width: 390, height: 844 }, { style: "golden" }).then(({ first }) =>
+      check("Another look: no story", first.top === null || first.top === undefined),
+    ),
+  ]);
+} catch (e) {
+  stopped = e;
+} finally {
+  await browser.close();
+  site.close();
+  finish(stopped);
+}

@@ -35,9 +35,10 @@ export default {
       text: "The Spirit comes with a sound like wind and what looks like flames. People from all over the world hear about God in their own languages.",
       sides: { ask: "Do Christians still speak in tongues?",
         share: "Christians agree that this was a real gift from God, that the Holy Spirit lives in every believer, and that love matters more than any gift.",
+        differ: "Did this gift stop after the time of the apostles, or does God still give it?",
         views: [
-          { say: "This gift did its job in those days", why: "It showed that the apostles' message was from God while the New Testament was being written. The Spirit works now through the Bible and in changed lives.", old: [["mcgacts", "He sees it as showing \"a divine power present with these men.\""]] },
-          { say: "God still gives it", why: "Many Christians believe that the Spirit gives all His gifts today, and that some people pray in tongues.", old: [] },
+          { say: "The gift of tongues has stopped", why: "It showed that the apostles' message came from God while the New Testament was being written. That work is finished. The Spirit now works through the Bible and in changed lives.", today: [{ who: "Thomas Schreiner", say: "Gifts like tongues and prophecy belonged to the founding of the church. God still heals and answers prayer.", url: "https://www.thegospelcoalition.org/article/why-i-am-a-cessationist/" }], old: [["mcgacts", "He sees it as showing \"a divine power present with these men.\""]] },
+          { say: "The Spirit still gives this gift today", why: "Peter said the Spirit was promised for the last days, and we are still in them. So the gifts go on until Jesus returns, and some people pray in tongues now.", today: [{ who: "Sam Storms", say: "Nothing in the New Testament says these gifts would end before Jesus returns.", url: "https://www.samstorms.org/enjoying-god-blog/post/why-i-am-a-continuationist" }], old: [] },
         ] },
       old: [
         ["moody", "\"The story of grace was told in the language of every nation under heaven.\""],
@@ -232,6 +233,7 @@ export default {
         ["johnson", "His touch was \"a friendly act, significant of God's blessing.\""],
         ["mcgacts", "\"The assurance given by the Lord was sufficient to remove his fears.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God used an ordinary man who was willing to go. Nothing done for Him is wasted.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/11/2026/" }],
     },
     { v: [20, 31], head: "Over the wall in a basket",
       text: "Saul begins to preach about Jesus, and now he is the one in danger. In Jerusalem everybody is afraid of him, until Barnabas stands up for him.",
@@ -352,9 +354,10 @@ export default {
       text: "Nearly the whole city comes the next week. Some are jealous and some are thrilled. Even when Paul and Barnabas are run out of town, the new believers are full of joy.",
       sides: { ask: "What does \"appointed for eternal life believed\" mean?",
         share: "Christians agree that faith is made possible by God's grace, that the good news is for everyone, and that these people truly believed.",
+        differ: "Which came first, God's choice or their readiness to believe?",
         views: [
-          { say: "God had chosen them", why: "He set His love on them first, and that is why they believed.", old: [["gill", "\"Faith is the gift of God.\""]] },
-          { say: "Their hearts were ready", why: "The word can mean \"set in order.\" These people were ready and willing to receive what others were turning down.", old: [["mcgacts", "\"Its generic sense is best represented by our phrase, set in order.\""]] },
+          { say: "They believed because God had already chosen them", why: "The appointing comes first in the sentence, and the believing follows. Their faith was God's gift.", today: [{ who: "John Piper", say: "God's choice comes before faith and is the reason a person believes.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [["gill", "\"Faith is the gift of God.\""]] },
+          { say: "They believed because their hearts were ready", why: "The word can also mean set in order. Others in the city had just turned the message down. These people were ready and willing to receive it.", old: [["mcgacts", "\"Its generic sense is best represented by our phrase, set in order.\""]] },
         ] },
       old: [
         ["gill", "They were \"filled with joy at the Gospel being preached unto them.\""],
@@ -445,9 +448,10 @@ export default {
       text: "They are sore and in the dark, and they are singing. After an earthquake, the jailer asks how to be saved. \"Believe in the Lord Jesus.\" He washes their wounds, and he is baptized with his family.",
       sides: { ask: "Who was baptized in that house?",
         share: "Christians agree that the good news was for the whole family, that baptism matters, and that children are precious to God.",
+        differ: "Were only believers baptized that night, or were babies and small children too?",
         views: [
-          { say: "Those who had heard and believed", why: "Paul spoke the word to everyone in the house and they all rejoiced, so these were people old enough to believe.", old: [["mcgacts", "The jailer was \"ready to receive as God's truth\" what he heard."]] },
-          { say: "The whole family, children too", why: "Many churches see God welcoming whole households, as He did with Abraham.", old: [] },
+          { say: "Only people old enough to believe were baptized", why: "Paul spoke the word to everyone in the house, and they all rejoiced. A baby could not do that.", today: [{ who: "Sam Storms", say: "Everyone baptized in this house had heard the word and was glad to believe.", url: "https://www.samstorms.org/enjoying-god-blog/post/a-brief-defense-of-believers-baptism" }], old: [["mcgacts", "The jailer was \"ready to receive as God's truth\" what he heard."]] },
+          { say: "The whole household was baptized, small children too", why: "A household then usually had children in it. God had always counted children in, as He did with Abraham's family, so these churches baptize babies.", today: [{ who: "Tabletalk magazine", say: "God's promise has always included the children of believers, and baptism is its sign now.", url: "https://learn.ligonier.org/devotionals/infant-baptism" }], old: [] },
         ] },
       old: [
         ["johnson", "\"Never before had such sounds at midnight been heard from that inner dungeon.\""],
@@ -482,7 +486,7 @@ export default {
         ["gill", "God is the \"Creator, and kind Benefactor.\""],
         ["moody", "\"Some mocked,\" \"some procrastinated,\" but \"some believed.\""],
       ],
-      today: [{ who: "Don DeWelt", say: "Some people say that Paul failed in Athens. He disagrees, and points out that the church there later became a strong one.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
+      today: [{ who: "Mark Scott", say: "Paul told Athens about the God who made everything and raised Jesus. It's a good time to ask what we treat as an idol.", url: "https://christianstandard.com/2018/11/lesson-for-november-25-2018-the-church-grows-in-greece-acts-1716-34/" }, { who: "Don DeWelt", say: "Some people say that Paul failed in Athens. He disagrees, and points out that the church there later became a strong one.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
   ],
   18: [

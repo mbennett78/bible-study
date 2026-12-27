@@ -6,7 +6,7 @@ export default {
       old: [
         ["spurgeon", "\"The Christian man ought to be of a courageous spirit\""],
       ],
-      today: [{ who: "Willard Winter", say: "Great dangers call for great courage, and God's word is a light for the path.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaone.pdf" }],
+      today: [{ who: "Max Lucado", say: "Joshua moved forward because God had given His word. We can face what scares us by remembering that we are God's children.", url: "https://maxlucado.com/listen/trust-your-inheritance/" }, { who: "Willard Winter", say: "Great dangers call for great courage, and God's word is a light for the path.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaone.pdf" }],
     },
     { v: [10, 18], head: "Everyone helps",
       text: "Some tribes already have their land, but they go along to help the others. They want for Joshua what God gave Moses.",
@@ -84,9 +84,10 @@ export default {
       text: "Joshua sees a man with a sword and asks whose side he is on. The man says that he has come as captain of the LORD's army, and Joshua bows down.",
       sides: { ask: "Who is the commander of the LORD's army?",
         share: "Christians agree that God came close to Joshua before a hard battle, and that Joshua was standing on holy ground.",
+        differ: "Was this God Himself, or an angel sent by God?",
         views: [
-          { say: "God the Son", why: "Many believe that this was Jesus, long before He was born in Bethlehem. Joshua bows down, and he isn't told to stop.", old: [] },
-          { say: "An angel", why: "Others believe that this was a mighty angel who spoke for God, as angels do in other parts of the Bible.", old: [] },
+          { say: "This was the Son of God, before He was born in Bethlehem", why: "Joshua bows down and isn't told to stop, though angels in the Bible refuse worship. The ground is holy, as it was for Moses at the burning bush.", today: [{ who: "David Guzik", say: "He accepted worship and made the ground holy, so this was God the Son.", url: "https://enduringword.com/bible-commentary/joshua-5/" }], old: [] },
+          { say: "This was a mighty angel who spoke for God", why: "The Bible shows angels leading God's armies, such as Michael. Joshua was honoring the One who sent him.", old: [] },
         ] },
       old: [
         ["gill", "\"though Joshua was general, Christ was Generalissimo\""],

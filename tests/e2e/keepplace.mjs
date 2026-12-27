@@ -73,7 +73,8 @@ try {
     const toVerse = async (v) => {
       await page.evaluate((n) => {
         const m = document.querySelector(`#reader [data-number="${n}"]`);
-        scrollTo(0, scrollY + m.getBoundingClientRect().top - 120);
+        const line = document.querySelector(".topbar").getBoundingClientRect().bottom;
+        scrollTo(0, scrollY + m.getBoundingClientRect().top - line - 20); // just below the header
       }, v);
       await page.waitForTimeout(150);
     };
@@ -176,13 +177,13 @@ try {
     });
     check(
       `${label}: scrolled down, Jump and the open passages are still at the top`,
-      row.y > 300 && row.top >= -1 && row.bottom <= 130 && row.h <= 56 && row.on && row.hit,
+      row.y > 300 && row.top >= -1 && row.bottom <= 170 && row.h <= 104 && row.on && row.hit,
       JSON.stringify(row),
     );
     if (label === "phone")
       check(
-        "phone: only that one slim row stays, so the text has the room",
-        row.bottom <= 56,
+        "phone: only that row and the three ways to read stay, so the text has the room",
+        row.bottom <= 104,
         String(row.bottom),
       );
 

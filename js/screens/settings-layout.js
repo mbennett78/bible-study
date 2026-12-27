@@ -1,18 +1,22 @@
-// How the Settings page is laid out: seven color buttons (groups), and inside each one a few
-// parts that open with a tap. Each part's title bar shows its current choice.
+// How the Settings page is laid out: a short list of color buttons (groups) under four headings.
+// Each button opens a page of its own with ✕ and Done at the top, and a few parts that open with a
+// tap. Each part's title bar shows its current choice. A box at the top finds a setting by name.
 // The settings themselves are wired up in settings.js.
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { whatLocks } from "./journal-lock.js";
 import { buddyName } from "./buddy-visits.js";
+import { showSavedLook } from "./settings.js";
 
-/* ---------- The seven groups ---------- */
+/* ---------- The groups ---------- */
 // Each group's icon, and the line under its name saying what's inside.
 const GROUP_HINTS = {
   "sg-look": ["🎨", "Looks, text size, light or dark"],
-  "sg-you": ["👤", "Password, email, passcode"],
-  "sg-buddy": ["🙂", "Rename, quiet or hide him"],
   "sg-reading": ["📖", "Bible version, read aloud"],
+  "sg-you": ["👤", "Password, email, your name"],
+  "sg-privacy": ["🔒", "Lock your journal or notes"],
+  "sg-family": ["👪", "For running the family"],
+  "sg-buddy": ["🙂", "Name, size, quiet or hide"],
   "sg-help": ["⭐", "Guides, the tour, what's new"],
   "sg-device": ["📱", "Home screen, backup, set up"],
   "sg-about": ["ℹ️", "Credits and privacy"],
@@ -29,7 +33,11 @@ function foldOthers(box) {
 function foldGroup(heading, i) {
   // 1. Collect the parts that belong to this heading.
   const parts = [];
-  for (let n = heading.nextElementSibling; n && !n.matches("h2.settings-group"); n = n.nextElementSibling)
+  for (
+    let n = heading.nextElementSibling;
+    n && !n.matches("h2.settings-group, h2.set-kind");
+    n = n.nextElementSibling
+  )
     parts.push(n);
 
   // 2. Make the button. The tone picks one of the look's four study colors.
@@ -43,29 +51,123 @@ function foldGroup(heading, i) {
   button.lastElementChild.prepend(heading);
   box.append(button, ...parts);
 
-  // 3. Add Done at the end, so changes feel finished (they are kept as they're made).
-  box.insertAdjacentHTML(
-    "beforeend",
-    `<div class="set-done"><button type="button" class="big-btn set-done-btn">✓ Done</button><small>Changes are saved the moment you make them.</small></div>`,
-  );
-  box.querySelector(".set-done-btn").addEventListener("click", () => {
-    box.open = false;
-    savedNote("All changes saved ✓");
-    button.scrollIntoView({ block: "nearest" });
-    button.focus?.();
-  });
+  // 3. The bar at the top of the open page: ✕, its name, and Done.
+  const bar = Object.assign(document.createElement("div"), { className: "set-bar" });
+  bar.innerHTML = `<button type="button" class="set-x" aria-label="Close ${esc(heading.textContent)}">✕</button><strong>${esc(heading.textContent)}</strong><button type="button" class="set-done-btn">✓ Done</button>`;
+  button.after(bar);
+  bar.querySelector(".set-x").addEventListener("click", () => leaveGroup(box));
+  bar.querySelector(".set-done-btn").addEventListener("click", () => closeGroup(box, "Saved ✓"));
 
   // 4. When it opens, close the others and start at its top.
   box.addEventListener("toggle", () => {
     if (!box.open) return;
     foldOthers(box);
+    if (box.dataset.group === "sg-look") lookBefore = lookNow();
     showChoices();
-    if (box.dataset.sought) {
-      delete box.dataset.sought;
-      return; // a link is taking them to one spot in it
-    }
-    if (box.getBoundingClientRect().top < 60) box.scrollIntoView({ block: "start" });
+    const inside = [...box.children].filter((n) => n.matches(".set-part") && !n.hidden);
+    if (inside.length === 1) inside[0].open = true;
+    if (box.dataset.sought)
+      delete box.dataset.sought; // a link is taking them to one spot in it
+    else window.scrollTo(0, 0);
   });
+}
+
+/* ---------- Leaving a group: Done and ✕ ---------- */
+// Everything under Appearance, and how it all was when Appearance was opened. A change shows right
+// away so people can see it; ✕ can still put it back.
+const LOOK_KEYS = [
+  "style",
+  "lookPicked", // after style on purpose: putting a style back marks it as picked
+  "graphics",
+  "buttonColor",
+  "textSize",
+  "uiScale",
+  "contrast",
+  "theme",
+  "pageWidth",
+  "focusRead",
+];
+let lookBefore = null;
+const lookNow = () => Object.fromEntries(LOOK_KEYS.map((k) => [k, store.get(k)]));
+
+// Did they change anything under Appearance since they opened it?
+const lookChanged = () => Boolean(lookBefore) && LOOK_KEYS.some((k) => lookBefore[k] !== store.get(k));
+
+// Back to the list of settings, with a short note if there is something to say.
+function closeGroup(box, note) {
+  box.open = false;
+  lookBefore = null;
+  if (note) savedNote(note);
+  const button = box.querySelector("summary");
+  button.scrollIntoView({ block: "center" });
+  button.focus({ preventScroll: true });
+}
+
+// ✕: closes quietly, unless something under Appearance was changed. Then it asks first.
+function leaveGroup(box) {
+  if (box.dataset.group !== "sg-look" || !lookChanged()) return closeGroup(box);
+  const sheet = $("#saveLook");
+  sheet.querySelector("[data-keep]").onclick = () => {
+    sheet.close();
+    closeGroup(box, "Saved ✓");
+  };
+  sheet.querySelector("[data-put-back]").onclick = () => {
+    sheet.close();
+    for (const k of LOOK_KEYS) store.set(k, lookBefore[k]);
+    showSavedLook();
+    closeGroup(box, "Put back how it was");
+  };
+  sheet.showModal(); // its own ✕ goes back to Appearance
+}
+
+// Leaving Settings by another button keeps what they chose, and next time starts at the list.
+export function closeSettingsGroups() {
+  foldOthers(null);
+  lookBefore = null;
+  $("#setFind").value = "";
+  $("#setFound").innerHTML = "";
+}
+
+/* ---------- Find a setting ---------- */
+// Lists the parts that have all the typed words in their title, hint or choices, titles first.
+function findSettings() {
+  const words = $("#setFind").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const has = (text) => words.every((w) => text.toLowerCase().includes(w));
+  const found = !words.length
+    ? []
+    : [...document.querySelectorAll("#view-settings .set-part")]
+        .filter((part) => !part.hidden && !part.parentElement.closest("[hidden]"))
+        .map((part) => {
+          const title = part.querySelector("summary h2");
+          const labels = [...part.querySelectorAll("label.field, .switch-row, button")].filter(
+            (n) => n.closest(".set-part") === part,
+          );
+          const top = `${title.textContent} ${title.dataset.find || ""} ${part.querySelector("summary small").textContent}`;
+          const all = `${top} ${labels.map((n) => n.textContent).join(" ")}`;
+          return { part, name: title.textContent, rank: has(top) ? 0 : has(all) ? 1 : 2 };
+        })
+        .filter((f) => f.rank < 2)
+        .sort((a, b) => a.rank - b.rank)
+        .slice(0, 6);
+  const out = $("#setFound");
+  out.innerHTML = found.length
+    ? found
+        .map(
+          (f) =>
+            `<button type="button"><strong>${esc(f.name)}</strong><small>${esc(f.part.closest(".set-group").querySelector(".settings-group").textContent)}</small></button>`,
+        )
+        .join("")
+    : words.length
+      ? `<p class="muted">Nothing by that name. Try another word, or look below.</p>`
+      : "";
+  out.querySelectorAll("button").forEach((b, i) =>
+    b.addEventListener("click", () => {
+      $("#setFind").value = "";
+      out.innerHTML = "";
+      revealSetting(found[i].part);
+      setTimeout(() => found[i].part.scrollIntoView({ block: "start" }), 60); // once the page is open
+    }),
+  );
 }
 
 /* ---------- The current choice on each part ---------- */
@@ -77,7 +179,7 @@ const howMany = (...sels) => `${sels.filter(isOn).length} of ${sels.length} on`;
 // One line for each data-now name in index.html. An empty answer keeps the line written there.
 const CHOICES = {
   look: () => picked("#lookSelect"),
-  words: () => `Text size ${$("#textSize").value}${isOn("#contrastHigh") ? ", high contrast" : ""}`,
+  words: () => `Size ${$("#textSize").value}${isOn("#contrastHigh") ? ", high contrast" : ""}`,
   screen: () => `${picked("#theme")}, ${picked("#pageWidth").split(" (")[0].toLowerCase()} page`,
   pictures: () => pressed("#lookGraphics"),
   buttons: () => pressed("#lookButtons"),
@@ -136,11 +238,17 @@ export function savedNote(text = "Saved ✓", ms = 1600) {
   savedNote.t = setTimeout(() => el.classList.remove("show"), ms);
 }
 
-// Set up the page: fold the groups, then keep the title bars and "Saved" note up to date.
+// Set up the page: make the buttons, then keep the title bars and "Saved" note up to date.
 export function initSettingsLayout() {
   const page = $("#view-settings");
   page.querySelectorAll("h2.settings-group").forEach(foldGroup);
+  const list = Object.assign(document.createElement("div"), { className: "set-list" });
+  page.querySelector("h2.set-kind").before(list);
+  list.append(...page.querySelectorAll(":scope > h2.set-kind, :scope > details.set-group"));
+  $("#setFind").addEventListener("input", findSettings);
   page.addEventListener("change", (e) => {
+    // Appearance is saved with Done, so it doesn't say Saved at every change.
+    if (e.target.closest('#setFind, [data-group="sg-look"]')) return showChoices();
     if (e.target.matches("input:not([type=file]):not([type=password]), select, textarea")) savedNote();
     showChoices();
   });

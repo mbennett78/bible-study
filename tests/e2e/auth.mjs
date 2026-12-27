@@ -177,7 +177,7 @@ try {
     await page.click("#acctBtn");
     await page.waitForTimeout(200);
     await page.click("#acctOut");
-    await page.waitForTimeout(1200);
+    await page.waitForSelector("#gate", { state: "visible", timeout: 15000 }).catch(() => {});
     const out = fake.calls.findLast((c) => c.path === "/auth/v1/logout");
     check("sign out only signs out this device", /scope=local/.test(out?.query || ""), out?.query);
     check("back to the sign-in screen after signing out", await visible(page, "#gate"));
@@ -317,17 +317,17 @@ try {
     await page.goto(site.url);
     await page.waitForTimeout(800);
     await signIn(page, "dad@example.com", "olive-tree-7");
-    await page.evaluate(() => {
-      const s = JSON.parse(localStorage.getItem("bible-study:v1"));
-      s.journal = { "JHN.3": { text: "Dad's private note", updated: new Date().toISOString() } };
-      localStorage.setItem("bible-study:v1", JSON.stringify(s));
+    // Written through the app itself: a note slipped straight into storage can be saved over.
+    await page.evaluate(async () => {
+      const { store } = await import("/js/core/store.js");
+      store.set("journal", { "JHN.3": { text: "Dad's private note", updated: new Date().toISOString() } });
     });
     await page.reload();
     await page.waitForTimeout(800);
     await page.click("#acctBtn");
     await page.waitForTimeout(200);
     await page.click("#acctOut");
-    await page.waitForTimeout(1200);
+    await page.waitForSelector("#gate", { state: "visible", timeout: 15000 });
     await signIn(page, "mary@example.com", "grace-2026");
     const melSees = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).journal);
     check(
@@ -341,7 +341,7 @@ try {
     await page.click("#acctBtn");
     await page.waitForTimeout(200);
     await page.click("#acctOut");
-    await page.waitForTimeout(1200);
+    await page.waitForSelector("#gate", { state: "visible", timeout: 15000 });
     await signIn(page, "dad@example.com", "olive-tree-7");
     const dadSees = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).journal);
     check(

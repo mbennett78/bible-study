@@ -21,6 +21,7 @@ import {
   NOTE_LABEL,
   OPENERS,
   dayOf,
+  entryLabel,
   guidesFor,
   onDay,
   renderJournal,
@@ -30,7 +31,8 @@ import {
   todayKey,
 } from "./journal.js";
 import { addMic } from "./microphone.js";
-import { defaultHeading, printNotesBook, renderNotesList } from "./my-notes.js";
+import { defaultHeading, renderNotesList } from "./my-notes.js";
+import { printEntries } from "./note-paper.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs } from "./passage-picker.js";
 import { mapSvg } from "./maps.js";
@@ -258,9 +260,11 @@ const verLabel = () => (versionList().find(([x]) => x === store.get("version")) 
 //   5. The toolbar: bold, highlights, fonts and things to add.
 //   6. Photos, whether chosen, pasted or dropped in.
 //   7. The Save, Close, Print and Delete buttons.
+// "onDone" runs after Save, Close or Delete, for a window that has something to go back to.
 export function openEntry(
-  { id = null, kind = "day", ref = null, addQuote = null } = {},
+  { id = null, kind = "day", ref = null, about = "", addQuote = null } = {},
   box = $("#entryEditor"),
+  onDone = () => {},
 ) {
   if (!box) return;
   if (entryHost && entryHost !== box) entryHost.innerHTML = "";
@@ -274,7 +278,9 @@ export function openEntry(
     const what = NOTE_KINDS.includes(kind) ? "notes" : "journal";
     box.parentElement?.querySelector(".wr-locked")?.remove(); // one way to unlock is enough
     box.replaceChildren(
-      unlockForm(what, () => openEntry({ id, kind, ref, addQuote }, document.getElementById(box.id) || box)),
+      unlockForm(what, () =>
+        openEntry({ id, kind, ref, about, addQuote }, document.getElementById(box.id) || box, onDone),
+      ),
     );
     box.scrollIntoView({ block: "center" });
     return;
@@ -288,11 +294,12 @@ export function openEntry(
       })();
   ref = ref || e?.ref || null;
   const newId = id || `e${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  setEditing({ id: newId, kind, ref });
+  about = e?.about || about; // the year of the resolution this is, or is about
+  setEditing({ id: newId, kind, ref, about });
   const draft = {
     quotes: [...(e?.quotes || [])],
     pics: [...(e?.pics || [])],
-    font: e?.font || "classic",
+    font: (e ? e.font : store.get("noteFont")) || "classic",
     opener: e?.opener || "My Day",
   };
   const wroteAt = e?.created ? new Date(e.created) : new Date();
@@ -310,7 +317,7 @@ export function openEntry(
     : stampNow();
   const church = kind === "church" || kind === "class";
   box.innerHTML = `<div class="entry-editor ee-${kind}">
-      <p class="ee-head"><span aria-hidden="true">${k.icon}</span> <b id="eeKindLabel">${esc(noteKind ? NOTE_LABEL[kind] : isDay ? draft.opener : k.label)}</b>${path && PATH_BY_ID[path] ? ` <span class="muted">· ${esc(PATH_BY_ID[path].name || "")}</span>` : ""}${ref && !church ? ` <span class="muted">· ${esc(keyRef(ref).name)}</span>` : ""}</p>
+      <p class="ee-head"><span aria-hidden="true">${k.icon}</span> <b id="eeKindLabel">${esc(noteKind ? NOTE_LABEL[kind] : isDay ? draft.opener : entryLabel({ kind, about }))}</b>${isDay && about ? ` <span class="muted">· 🌱 My ${esc(about)} resolution</span>` : ""}${path && PATH_BY_ID[path] ? ` <span class="muted">· ${esc(PATH_BY_ID[path].name || "")}</span>` : ""}${ref && !church ? ` <span class="muted">· ${esc(keyRef(ref).name)}</span>` : ""}</p>
       <div class="ee-when-row"><p class="ee-when">🕒 ${esc(when)}</p><label class="ee-date">📅 Date <input type="date" id="eeDate" value="${dayOf(wroteAt.toISOString())}" max="${todayKey()}"></label></div>
       ${isDay ? `<div class="ee-openers" role="group" aria-label="How this entry starts"><span class="muted small-print">Start with:</span> ${OPENERS.map((o) => `<button type="button" data-opener="${o}" aria-pressed="${draft.opener === o}">${o}</button>`).join("")}</div>` : ""}
       ${
@@ -325,7 +332,7 @@ export function openEntry(
       <div class="ee-quotes" id="eeQuotes"></div>
       <label class="ee-label" for="entryText" id="eeTextLabel">${church ? "Notes" : isDay ? `${esc(draft.opener)}…` : "Write here"}</label>
       ${
-        noteKind || church
+        noteKind || kind === "resolution"
           ? ""
           : `<div class="ee-idea"><button type="button" class="quiet-link" id="eeIdea">💭 Need an idea?</button><button type="button" class="quiet-link" id="eeGuide" aria-expanded="false">📋 Use a guide</button><p class="ee-prompt" id="eePrompt" hidden></p><div class="ee-guides" id="eeGuides" hidden>${guidesFor(
               kind,
@@ -530,6 +537,7 @@ export function openEntry(
     kind,
     text: ta.value.trim(),
     ...(ref ? { ref } : {}),
+    ...(about ? { about } : {}),
     quotes: draft.quotes,
     pics: draft.pics,
     created: onDay($("#eeDate")?.value || dayOf(wroteAt.toISOString()), wroteAt),
@@ -1127,6 +1135,7 @@ export function openEntry(
   box.querySelectorAll("[data-font]").forEach((b) =>
     b.addEventListener("click", () => {
       draft.font = b.dataset.font;
+      store.set("noteFont", draft.font);
       box.querySelectorAll("[data-font]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       ta.className = `nf-${draft.font}`;
       openMenu("");
@@ -1158,6 +1167,7 @@ export function openEntry(
       $("#chapterEntryHost").innerHTML =
         `<p class="ee-saved" role="status">Saved ✓ ${esc(stampNow())}. It's listed below, and in Notes.</p>`;
     }
+    onDone();
   });
   // Close: keep what's written, and put the window away.
   $("#entryCancel").addEventListener("click", () => {
@@ -1168,11 +1178,12 @@ export function openEntry(
     renderJournalList();
     renderNotesList();
     if (box.id === "chapterEntryHost") renderJournal();
+    onDone();
   });
   $("#entryPrint")?.addEventListener("click", () => {
     keep();
     const saved = store.entry(newId);
-    if (saved) printNotesBook([{ id: newId, ...saved }]);
+    if (saved) printEntries([{ id: newId, ...saved }]);
     else msg("Write something first, then print.");
   });
   // Delete: the first tap asks, the second one does it.
@@ -1190,6 +1201,7 @@ export function openEntry(
     renderJournalList();
     renderNotesList();
     if (box.id === "chapterEntryHost") renderJournal();
+    onDone();
   });
   box.scrollIntoView({ block: "start", behavior: "smooth" });
   if (!e && !addQuote) (church ? $("#eeTitle") : ta).focus();

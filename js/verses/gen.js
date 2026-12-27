@@ -7,7 +7,7 @@ export default {
         ["moody", "\"The Bible opens without an apology.\""],
         ["spurgeon", "He wanted people to enjoy the light and \"see more of God in it and by it\""],
       ],
-      today: [{ who: "C. C. Crawford", say: "\"In the beginning\" means the start of everything. There was a time when there was only God.", url: "https://www.abiblecommentary.com/thebeginningofthebeginnings.pdf" }],
+      today: [{ who: "Alistair Begg", say: "God made everything and rules over all of it. So we worship Him, and not the things He made.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/1/2026/" }, { who: "C. C. Crawford", say: "\"In the beginning\" means the start of everything. There was a time when there was only God.", url: "https://www.abiblecommentary.com/thebeginningofthebeginnings.pdf" }],
     },
     { v: [6, 25], head: "Making places and filling them",
       text: "God makes the sky, the sea and the land. Then He fills them with lights, fish, birds and animals, and He calls it good.",
@@ -19,6 +19,7 @@ export default {
         ["gill", "He looked it over \"as workmen do when they have finished their work\""],
         ["moody", "\"He made man by His breath\""],
       ],
+      today: [{ who: "Wes McAdams", say: "God made people to rule His world under Him. When Jesus saves us, He is putting creation back the way God meant it to be.", url: "https://www.radicallychristian.com/p/salvation-and-creation" }],
     },
   ],
   2: [
@@ -31,7 +32,7 @@ export default {
       old: [
         ["moody", "\"Eden is our home\""],
       ],
-      today: [{ who: "Bob Utley", say: "Utley points out that work was given before anything went wrong, so it isn't a punishment. People are meant to look after the earth, not use it up.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
+      today: [{ who: "Tim Barnett", say: "In the Bible, knowing good and evil can mean being wise. The tree was a choice: trust God for wisdom, or try to get it without Him.", url: "https://www.str.org/w/how-could-adam-and-eve-sin-if-they-didn-t-know-good-and-evil-" }, { who: "Bob Utley", say: "Utley points out that work was given before anything went wrong, so it isn't a punishment. People are meant to look after the earth, not use it up.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [18, 25], head: "It isn't good to be alone",
       text: "None of the animals is the right partner for the man, so God makes the woman. They belong together.",
@@ -361,14 +362,16 @@ export default {
       text: "Just in time, an angel calls out, and Abraham sees a ram caught in a bush. God never wanted children to be sacrificed. Christians also think here of God, who gave His own Son.",
       sides: { ask: "What do Christians see in this story?",
         share: "Christians agree that Abraham trusted God with the one he loved most, that God stopped him in time, and that God gave the ram. Many see both of these things in it.",
+        differ: "Some look first at what the story shows about Jesus. Others look first at what it shows about Abraham.",
         views: [
-          { say: "A picture of Jesus", why: "A father, a beloved son and a ram that dies in his place make many readers think of the cross. God gave His own Son for us.", old: [["gill", "The ram \"was a type of our Lord Jesus\""]] },
-          { say: "A lesson about trust", why: "Hebrews 11 and James 2 both look back to this day to show what real faith does. Abraham believed that God would keep His promise, even when he couldn't see how.", old: [["gill", "God wanted \"to prove him, and to know his faith in him\""]] },
+          { say: "It is first a picture of Jesus", why: "A father gives his beloved son, the son carries the wood, and a ram dies in his place. They believe God planned it to show us the cross.", old: [["gill", "The ram \"was a type of our Lord Jesus\""]] },
+          { say: "It is first a lesson about trust", why: "Hebrews 11 and James 2 both look back to this day to show what real faith does. Abraham believed that God would keep His promise, even when he couldn't see how.", old: [["gill", "God wanted \"to prove him, and to know his faith in him\""]] },
         ] },
       old: [
         ["moody", "\"The lamb was there, although they did not see it.\""],
         ["gill", "God \"out of his great love to men gave\" His Son."],
       ],
+      today: [{ who: "Alistair Begg", say: "Abraham's obedience points ahead to Jesus on the cross. Real faith obeys now and trusts God with the details.", url: "https://www.truthforlife.org/resources/sermon/faith-put-to-the-test-pt-2/" }],
     },
     { v: [20, 24], head: "News from home",
       text: "Abraham hears about his brother's family. One of the names is Rebekah, who will marry Isaac.",
@@ -609,6 +612,7 @@ export default {
         ["moody", "\"A plan is not right because it is easy.\""],
         ["mcgserm", "He thought that one thing kept Joseph going: \"My father loves me.\""],
       ],
+      today: [{ who: "Max Lucado", say: "The pit wasn't the end for Joseph. God can bring good out of the hardest places in our lives too.", url: "https://maxlucado.com/listen/a-mess-for-god-to-use/" }],
     },
   ],
   38: [

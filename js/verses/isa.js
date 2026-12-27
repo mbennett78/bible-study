@@ -138,9 +138,10 @@ export default {
       text: "God offers Ahaz a sign, but Ahaz has already made up his mind and says no. God gives one anyway: a young woman will have a son and call him Immanuel, which means \"God with us.\" Matthew 1 says that Jesus is the one this points to.",
       sides: { ask: "Who was the child in Isaiah 7?",
         share: "Christians agree with Matthew 1 that Jesus is Immanuel, God with us.",
+        differ: "Is this promise only about Jesus, or was there also a child in King Ahaz's own time?",
         views: [
-          { say: "Jesus only", why: "Some believe that Isaiah was looking straight ahead to Jesus, because only His birth fits a sign this great.", old: [] },
-          { say: "A child then, and Jesus later", why: "Others believe that a child was born in Ahaz's day to show him that God keeps His word, and that Jesus brought the full meaning later.", old: [] },
+          { say: "The child is Jesus and no one else", why: "Only a birth like His fits so great a sign. Isaiah spoke to the whole family of David, not just to Ahaz.", today: [{ who: "Timothy Little", say: "Isaiah gave one prophecy with one meaning, the virgin birth of the Messiah.", url: "https://faith.edu/faith-pulpit/posts/the-virgin-in-isaiah-714/" }], old: [] },
+          { say: "A child was born in Isaiah's day, and Jesus is the greater one", why: "Verse 16 speaks of what would happen while the child was still small. So Ahaz saw a sign in his own time, and Jesus brought the full meaning later.", old: [] },
         ] },
       old: [
         ["wesley", "\"God and man meeting in one person\""],
@@ -191,7 +192,7 @@ export default {
       old: [
         ["gill", "Christ has a \"fervent love for his own glory\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The word \"child\" comes first in the Hebrew sentence. God's great answer came as a baby.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
+      today: [{ who: "Alistair Begg", say: "People can't make lasting peace with God on their own. Jesus, the Prince of Peace, makes it through the cross.", url: "https://www.truthforlife.org/resources/sermon/prince-of-peace/" }, { who: "Paul T. Butler", say: "The word \"child\" comes first in the Hebrew sentence. God's great answer came as a baby.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
     },
     { v: [8, 12], head: "We'll build it back better",
       text: "The northern kingdom is proud. When their brick houses fall, they say that they'll build finer ones out of stone. They never ask why the trouble came.",
@@ -240,9 +241,10 @@ export default {
       text: "The wolf lies down with the lamb, and a little child leads them. Nobody gets hurt anymore, because the whole earth is full of knowing God.",
       sides: { ask: "When will the wolf live with the lamb?",
         share: "Christians agree that Jesus brings this peace, and that it isn't finished yet.",
+        differ: "Is this peace already here among God's people, or is it still ahead for the whole earth?",
         views: [
-          { say: "It has begun in people", why: "Some see a picture of the peace that Jesus makes now, when people who were enemies become family.", old: [] },
-          { say: "It is still ahead", why: "Others expect this peace on earth when Jesus returns, or in the new earth, with real animals at peace too.", old: [] },
+          { say: "It has begun, and the animals are a picture of people", why: "Jesus makes peace now, when people who were enemies become one family.", old: [] },
+          { say: "It is still ahead, and it will be real", why: "They expect this when Jesus returns, or on the new earth, with the animals at peace too.", old: [] },
         ] },
       old: [
         ["wesley", "these words show \"the nature of Christ's kingdom, that it is not of this world\""],
@@ -1204,6 +1206,7 @@ export default {
         ["moody", "\"To die, yet to live.\""],
         ["spurgeon", "\"He who is numbered with us cannot condemn us.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "What happened at the cross was not an accident. Isaiah wrote about it long before, because God had planned it.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/8/2025/" }],
     },
   ],
   54: [
@@ -1251,7 +1254,7 @@ export default {
       old: [
         ["gill", "God leads them on \"till he brings them to glory\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "God's plan to save the world is more than anyone could have thought up.", url: "https://www.abiblecommentary.com/commentaryonisaiah55.pdf" }],
+      today: [{ who: "David Jeremiah", say: "The world is full of words. Make time for God's words first, because they give life.", url: "https://www.davidjeremiah.org/magazine/article/god-speaks-through-his-word-302" }, { who: "Paul T. Butler", say: "God's plan to save the world is more than anyone could have thought up.", url: "https://www.abiblecommentary.com/commentaryonisaiah55.pdf" }],
     },
   ],
   56: [
@@ -1476,10 +1479,11 @@ export default {
       text: "God is making everything new. There'll be no more crying. People will build houses and enjoy them, and the wolf and the lamb will eat together. \"Before they call, I will answer.\"",
       sides: { ask: "What are the new heavens and new earth in Isaiah 65?",
         share: "Christians agree that God will make everything new, and that sadness won't last forever.",
+        differ: "Is Isaiah describing now, a thousand years on this earth, or the world to come?",
         views: [
-          { say: "The time since Jesus came", why: "Some think that these are pictures of the new life that began with Jesus and is made complete when He returns.", old: [] },
-          { say: "A time of peace on earth", why: "Others think that they show a long, happy time on this earth after Jesus returns, because verse 20 still speaks of people growing old.", old: [] },
-          { say: "The world to come", why: "Others see the final new earth of Revelation 21, told in words that people of Isaiah's day could picture.", old: [] },
+          { say: "It describes the new life Jesus has already started", why: "Paul says that anyone in Christ is a new creation. It began with Him, and it will be complete when He returns.", old: [] },
+          { say: "It describes a long time of peace on this earth after Jesus returns", why: "Verse 20 still speaks of people growing old and dying, so it can't yet be the final new earth.", old: [] },
+          { say: "It describes the final new earth, where no one dies", why: "This is Revelation 21, told in words that people of Isaiah's day could picture. The long lives are a way of saying that death no longer wins.", old: [] },
         ] },
       old: [
         ["moody", "\"God sometimes answers before we ask!\""],

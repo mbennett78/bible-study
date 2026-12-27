@@ -141,7 +141,7 @@ export default {
         ["gill", "\"he trusted the Lord, he committed himself to his power and providence\""],
         ["wesley", "\"See the care God takes of his faithful servants\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel stayed polite to the king, even when he called out from the den.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Daniel trusted God and was brought up out of the den alive. It makes us think of Jesus, who rose from the grave.", url: "https://www.truthforlife.org/resources/sermon/trusting-god-lions-den/" }, { who: "Paul T. Butler", say: "Daniel stayed polite to the king, even when he called out from the den.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   7: [
@@ -233,9 +233,10 @@ export default {
       text: "This king thinks that he's greater than any god. But in the end he falls, and nobody helps him.",
       sides: { ask: "Who is the king in verses 36-45?",
         share: "Christians agree that God knew about this ruler ahead of time, and that no cruel ruler lasts.",
+        differ: "Is this a king who has already come and gone, or one who is still ahead?",
         views: [
-          { say: "The same cruel king", why: "Some believe that these verses are still about Antiochus, the king in the verses just before.", old: [] },
-          { say: "Someone after him", why: "Some believe that they're about a Roman ruler. Others think that they're about someone who is still to come.", old: [] },
+          { say: "He is Antiochus, who lived before Jesus", why: "The verses just before are about him, and nothing says that a new king has come in.", old: [] },
+          { say: "He is a last great enemy of God, still to come", why: "Some of this doesn't match what we know of Antiochus, and the next chapter speaks of the dead being raised. So they look for a ruler near the end. A few think of a Roman ruler.", old: [] },
         ] },
       old: [
         ["wesley", "\"And when he destroys, who can help?\""],

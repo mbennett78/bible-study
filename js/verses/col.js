@@ -48,7 +48,7 @@ export default {
       old: [
         ["johnson", "\"We are buried with Christ, quickened with him, rise with him.\""],
       ],
-      today: [{ who: "David Guzik", say: "Someone who is sick may need a doctor, but we were worse off than sick, and we needed a Savior. Jesus paid what we owed and took the record against us away.", url: "https://enduringword.com/bible-commentary/colossians-2/" }],
+      today: [{ who: "Wes McAdams", say: "Jesus shared our death all the way to the grave. In baptism we are buried with Him, and death no longer owns us.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-christ-was-buried" }, { who: "David Guzik", say: "Someone who is sick may need a doctor, but we were worse off than sick, and we needed a Savior. Jesus paid what we owed and took the record against us away.", url: "https://enduringword.com/bible-commentary/colossians-2/" }],
     },
     { v: [16, 23], head: "Don't let anyone judge you",
       text: "Some people were adding rules about food and special days. Those things were like a shadow, and Jesus is the real thing. Rules like \"do not touch\" can look wise, but they can't change a heart. Background tells what these teachers may have been saying.",
@@ -75,7 +75,7 @@ export default {
       today: [{ who: "Thomas H. Olbricht", say: "Paul lists old habits to put to death, and Olbricht points out that greed is treated as a kind of idol worship.", url: "https://digitalcommons.pepperdine.edu/leaven/vol15/iss2/5" }],
     },
     { v: [12, 17], head: "Put on love",
-      text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful.",
+      text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful. For how churches see singing with instruments, look at Ephesians 5.",
       old: [
         ["gill", "Love is \"the upper garment.\""],
         ["johnson", "\"All the Christian graces are bound together in love.\""],
@@ -87,6 +87,7 @@ export default {
       old: [
         ["johnson", "\"Master and slave, stand upon the same footing.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Work was God's idea. Whatever our job is, we can do it well for Him.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/16/2026/" }],
     },
   ],
   4: [

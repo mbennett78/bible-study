@@ -49,6 +49,7 @@ export default {
     { v: [1, 6], head: "The bush that didn't burn up",
       text: "Moses sees a bush on fire, but it isn't burning up. God calls him by name. The ground is holy because God is there.",
       old: [],
+      today: [{ who: "Chuck Swindoll", say: "Moses stopped and turned aside to look. We can get stuck in our routines and miss what God is trying to say.", url: "https://insight.org/resources/daily-devotional/individual/turn-aside-to-see" }],
     },
     { v: [7, 12], head: "God sends Moses",
       text: "God has seen His people's pain, and He is sending Moses to help. Moses asks, \"Who am I?\" God answers, \"I will be with you.\"",
@@ -228,7 +229,7 @@ export default {
       old: [
         ["moody", "\"The blood of the lamb was safety.\""],
       ],
-      today: [{ who: "Wilbur Fields", say: "Just as Passover began a new year for Israel, trusting Jesus is the start of a new life for us.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwelve.pdf" }],
+      today: [{ who: "Greg Koukl", say: "The Passover blood points to Jesus, who took the punishment for our sin. The Father and the Son planned that rescue together.", url: "https://www.str.org/w/why-the-blood" }, { who: "Wilbur Fields", say: "Just as Passover began a new year for Israel, trusting Jesus is the start of a new life for us.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwelve.pdf" }],
     },
     { v: [14, 28], head: "A meal to remember",
       text: "God wants them to eat this meal every year. When the children ask what it means, their parents can tell them the story.",
@@ -242,9 +243,10 @@ export default {
       text: "After 430 years the people leave. Others who want to go with them come along too. Anyone who joins God's people can share the meal.",
       sides: { ask: "What does Passover mean to Christians?",
         share: "Christians agree that Passover remembers a real rescue, and that Jesus is our Passover Lamb (1 Corinthians 5:7). Jesus ate this meal with His friends the night before He died.",
+        differ: "Some read Passover mainly as a picture of the cross. Others also want its first meaning, slaves set free, to stay in view.",
         views: [
-          { say: "It points to Jesus", why: "Many see the lamb without a flaw, the blood on the door and the bones that aren't broken as pictures of the cross.", old: [["moody", "\"Kill it\" is a \"grand representation of the Lamb of God.\""]] },
-          { say: "It is also a story to live by", why: "Others also spend time on what it meant for slaves to be set free. God heard them, and He still cares about people who are hurting.", old: [["gill", "God \"saw all the hardships they laboured under\""]] },
+          { say: "Passover is most of all a picture of the cross", why: "The lamb without a flaw, the blood on the door and the bones that aren't broken all point to how Jesus died for us.", old: [["moody", "\"Kill it\" is a \"grand representation of the Lamb of God.\""]] },
+          { say: "Passover is also about God freeing people who are mistreated", why: "God heard slaves crying out and acted. They believe that this part of the story still tells us what He cares about.", old: [["gill", "God \"saw all the hardships they laboured under\""]] },
         ] },
       old: [
         ["gill", "This night \"is worthy the remembrance of all the spiritual Israel of God\""],
@@ -278,6 +280,7 @@ export default {
         ["moody", "\"Faith seems to be as feeble as a wall of waters\""],
         ["gill", "The people \"believed his promises, and the fulfilment of them\""],
       ],
+      today: [{ who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
     },
   ],
   15: [
@@ -368,10 +371,11 @@ export default {
       text: "The first commands are about God. Have no other gods, don't make idols, honor His name, and keep a day of rest. First, though, God reminds them that He already set them free.",
       sides: { ask: "What about the day of rest?",
         share: "Christians agree that God rested on the seventh day, that rest is a gift, and that it's good to worship God together.",
+        differ: "Does this command still bind Christians, and if it does, on which day?",
         views: [
-          { say: "Sunday is the Lord's Day", why: "Jesus rose on the first day of the week, and the first Christians met on that day (Acts 20:7). Many Christians see it as a day for worship, and not as the Sabbath under a new name.", old: [] },
-          { say: "Sunday is a Christian Sabbath", why: "Other Christians keep Sunday as a day set apart for rest and worship, because this command is one of the ten.", old: [] },
-          { say: "Saturday is still the Sabbath", why: "Some Christians rest and worship on the seventh day, just as this command says.", old: [] },
+          { say: "The Sabbath command does not bind Christians", why: "It was a shadow, and Jesus is the real rest it pointed to (Colossians 2:16-17). Christians meet on Sunday because Jesus rose on that day, and not because Sunday is the Sabbath (Acts 20:7).", today: [{ who: "Scott Hubbard", say: "Jesus gives the rest that the Sabbath pointed to. A weekly day of rest is still wise.", url: "https://www.desiringgod.org/articles/should-christians-keep-the-sabbath" }], old: [] },
+          { say: "The command still stands, and Sunday is now the day", why: "It is one of the ten, so one day in seven still belongs to God. The day moved when Jesus rose.", today: [{ who: "James Dennison Jr.", say: "The command asks for one day in seven. The resurrection made it the first day.", url: "https://learn.ligonier.org/articles/the-perpetuity-and-change-of-the-sabbath" }], old: [] },
+          { say: "The command still stands, and the day is still Saturday", why: "God blessed the seventh day at creation, and they find no verse that changes it. Seventh-day Adventists and some Baptists worship on Saturday.", old: [] },
         ] },
       old: [
         ["gill", "They were \"under great obligations to yield a ready and cheerful obedience\""],

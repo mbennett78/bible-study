@@ -4,8 +4,10 @@ import { $, esc } from "../core/dom.js";
 import { pathChapters } from "../core/paths.js";
 import { Commands, Reader, canListen, canSpeak, listVoices } from "../core/speech.js";
 import { store } from "../core/store.js";
+import { chapterDone, toggleRead } from "./completed.js";
 import { showView } from "./navigation.js";
-import { neighbors, openChapter, setAutoplayNext, setReadArmed, toggleRead } from "./reader.js";
+import { holdLine } from "./place.js";
+import { neighbors, openChapter, setAutoplayNext, setReadArmed } from "./reader.js";
 import { pauseSermon } from "./sermon-player.js";
 import { pathIndex } from "./study-paths.js";
 
@@ -65,7 +67,7 @@ const commands = new Commands([
     ["mark", "read it", "done"],
     () => {
       const { book, chapter } = store.get("last");
-      if (!store.isRead(book, chapter)) toggleRead();
+      if (!chapterDone(book, chapter)) toggleRead();
     },
   ],
 ]);
@@ -97,8 +99,9 @@ export function updateDrive(state) {
   if (state === "playing") $("#driveStatus").textContent = "Reading aloud…";
   else if (state === "ended") $("#driveStatus").textContent = "Finished this chapter";
   else if (state === "paused") $("#driveStatus").textContent = "Paused";
-  $("#driveMark").setAttribute("aria-pressed", String(store.isRead(book, chapter)));
-  $("#driveMark").textContent = store.isRead(book, chapter) ? "Read" : "Mark read";
+  const done = chapterDone(book, chapter);
+  $("#driveMark").setAttribute("aria-pressed", String(done));
+  $("#driveMark").textContent = done ? "✓ Completed" : "Mark completed";
   $("#driveListening").hidden = !(store.get("modes").voiceCommands && canListen);
   // The words, for a passenger reading along. Copied from the reader so no extra request is used.
   $("#driveText").innerHTML = $("#reader").innerHTML;
@@ -174,7 +177,7 @@ export function initReadAloud() {
       el.classList.add("speaking");
       if (!$("#view-read").hidden) {
         const r = el.getBoundingClientRect();
-        if (r.top < 90 || r.bottom > window.innerHeight - 140)
+        if (r.top < Math.max(90, holdLine()) || r.bottom > window.innerHeight - 140)
           el.scrollIntoView({
             block: "center",
             behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",

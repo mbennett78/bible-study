@@ -31,10 +31,9 @@ async function open(email) {
     document.querySelector(".tabbar [data-view=settings]").click();
   });
   await page.waitForTimeout(500);
-  await page.getByText("Password, email, passcode").first().click();
-  const tools = await page.$eval("#organizerBox", (d) => !d.hidden);
+  const tools = await page.isVisible('details[data-group="sg-family"]');
   if (tools) {
-    await page.evaluate(() => (document.querySelector("#organizerBox").open = true));
+    await page.click('details[data-group="sg-family"] > summary');
     await page.waitForSelector(".fam-list li");
   }
   return { ctx, page, tools };

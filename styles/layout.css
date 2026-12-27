@@ -276,8 +276,8 @@ dialog:modal:not(.quest, .side, .ink-sheet) {
   background: var(--surface);
 }
 
-/* Dark mode only darkens Sage, Animated and For kids (gray outlines there); every other look keeps its own color. */
-:root[data-style]:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
+/* Dark mode only darkens Fishing Boat and For kids (gray outlines there); every other look keeps its own color. */
+:root:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
 .listen-bar.is-folded { padding: 8px 12px; }
 .study-btns button, .pt, .listen-more {
   border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
@@ -665,8 +665,9 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
   order: 9;
   flex: 1 0 100%;
   min-width: 0;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 5px 8px;
   margin: 0 calc(-16px - env(safe-area-inset-right)) -10px calc(-16px - env(safe-area-inset-left));
   padding: 4px calc(12px + env(safe-area-inset-right)) 4px calc(12px + env(safe-area-inset-left));
   border-bottom: 3px solid var(--gold, var(--on-page-muted));
@@ -708,13 +709,37 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 .pass-bar .pass-tabs::-webkit-scrollbar { display: none; }
 .pass-bar .pt { flex: none; min-height: 40px; }
 .pass-bar .pt button { white-space: nowrap; }
-/* Split screen, at the far right of the row. While it is on, its little picture becomes an ✕. */
-.pass-bar .split-btn { padding: 4px 14px 4px 12px; }
-.pass-bar .split-mark { display: inline-block; font-size: .95rem; color: var(--page-deep); }
-.pass-bar .split-btn[aria-pressed="true"] .split-mark { width: auto; height: auto; border: 0; background: none; line-height: 1; }
-.pass-bar .split-btn[aria-pressed="true"] .split-mark::before { content: "✕"; font-weight: 700; }
+/* The three ways to read, in a bar of their own under the open passages. The one in use is filled in.
+   Wide screens, and phones held sideways, have room for it at the end of the same row. */
+.pass-bar .read-mode {
+  flex: 1 0 100%;
+  gap: 4px;
+  margin: 0;
+  padding: 3px;
+  background: color-mix(in srgb, var(--on-page) 16%, var(--page-deep));
+}
+.pass-bar .read-mode button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 2px 10px;
+  color: var(--on-page);
+  font-size: 1rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.pass-bar .read-mode button[aria-pressed="true"] { background: var(--on-page); color: var(--page-deep); }
+@media (min-width: 1000px), (min-width: 560px) and (max-height: 499.98px) {
+  .pass-bar { flex-wrap: nowrap; }
+  .pass-bar .read-mode { flex: none; }
+  .pass-bar .read-mode button { font-size: .95rem; }
+}
+@media (max-height: 499.98px) { .pass-bar .read-mode :is(.rm-pic, .split-mark) { display: none; } }
+/* largest text on a phone: as big as fits whole */
+@media (max-width: 559.98px) { .pass-bar .read-mode button { padding: 2px 4px; font-size: min(1rem, 4.9vw); } }
+.pass-bar .note-btn { display: none; padding: 4px 14px; }
+@media (max-height: 430px) { .pass-bar .note-btn { display: flex; } }
 @media (max-width: 899.98px) { .jump-more { display: none; } } /* more room for the open passages */
-@media (max-width: 599.98px) { .split-more { display: none; } .pass-bar { gap: 6px; } }
+@media (max-width: 599.98px) { .pass-bar { gap: 5px 6px; } }
 @media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
 @media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 388px) {

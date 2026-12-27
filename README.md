@@ -40,7 +40,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   privacy split on shared tablets.
 - **Accessibility**: text up to 36px, larger buttons, high contrast, captions while reading
   aloud, reduced motion respected, everything reachable without gestures.
-- **Looks**: sixteen themes in four groups (Animated, Classic, Portrait,
+- **Looks**: twenty themes in four groups (Animated, Classic, Portrait,
   Seasonal) with Lively, Still or Text-only pictures, and Bible stories that move in the kids' look.
 
 ## How the code is organized
@@ -59,6 +59,7 @@ js/
   chapters/         study notes, one file per book
   verses/           verse-by-verse notes, one file per book
   checks/           Quick check questions, one file per book
+  devotionals/      devotionals and thought questions, one file per book
 styles/             one style file per feature; layout.css loads last
 data/               Strong's numbers, cross-references and places, built by tools/
 supabase/           the back end: two small server functions and the database setup (sql/)

@@ -175,20 +175,20 @@ try {
     await page.waitForTimeout(400);
     check(
       `${name}: Change opens a note ready to write in`,
-      !(await page.$(".written-sheet[open]")) &&
+      Boolean(await page.$(".written-sheet[open] #writtenEditor")) &&
         (await page.inputValue("#entryText")) === "Nicodemus came at night.",
     );
-    await page.click("#entryCancel");
+    await page.click("#entryCancel"); // back to the list
     await page.waitForTimeout(200);
-    await page.click("#view-notes [data-written]");
     await page.click('.wr-row[data-key="p1"]');
     await page.click('[data-wr="change"]');
     await page.waitForTimeout(400);
     check(
-      `${name}: Change opens a journal entry, from the Notes page too`,
+      `${name}: Change opens a journal entry too`,
       (await page.inputValue("#entryText")) === "Peace for our family this week.",
     );
     await page.click("#entryCancel");
+    await page.click(".written-sheet .ws-close");
 
     // A locked journal stays hidden here.
     await go("settings");

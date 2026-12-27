@@ -24,9 +24,10 @@ export default {
       text: "Gabriel comes to a young woman in Nazareth. She will be the mother of God's Son, by the power of the Holy Spirit. Mary asks one honest question, and then she says yes. \"For no word from God will ever fail.\"",
       sides: { ask: "How do Christians honor Mary?",
         share: "Christians agree that Mary is the mother of our Lord, that she is blessed, that she trusted God with her whole heart, and that Jesus alone is the Savior.",
+        differ: "Should Christians honor Mary as an example only, or also ask her to pray for them?",
         views: [
-          { say: "As our example of faith", why: "She is a servant of the Lord who believed Him, and we follow her best by doing what Jesus says.", old: [["johnson", "To call her blessed is to call her \"highly favored, or happy in being the mother of the Messiah.\""]] },
-          { say: "As a mother who still prays for us", why: "Catholic and Orthodox Christians honor her above all the saints and ask her to pray for them. They worship God alone.", old: [] },
+          { say: "We honor her by following her example, and we pray only to God", why: "She believed Him and obeyed. They find no prayer to Mary in the Bible, and they go straight to Jesus.", old: [["johnson", "To call her blessed is to call her \"highly favored, or happy in being the mother of the Messiah.\""]] },
+          { say: "We also ask her to pray for us", why: "Catholic and Orthodox Christians believe that she is alive with God and still prays for His people. They ask for her prayers as you might ask a friend, and they worship God alone.", old: [] },
         ] },
       old: [
         ["fourfold", "\"She bowed to the will of God.\""],
@@ -225,6 +226,7 @@ export default {
       old: [
         ["moody", "\"If you live by the gospel precepts, you may live on the gospel promises.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Being left out for following Jesus doesn't mean that something has gone wrong. Jesus says that we can be glad.", url: "https://www.truthforlife.org/devotionals/alistair-begg/9/21/2026/" }],
     },
     { v: [27, 36], head: "Love your enemies",
       text: "Anyone can love people who love them back. Jesus asks for more: do good, bless, pray, lend. The reason is that God is like that. He is kind even to people who never say thank you.",
@@ -558,7 +560,7 @@ export default {
         ["fourfold", "It was \"as warm a welcome as if he had been a model son.\""],
         ["gill", "His father \"would hear nothing of it.\""],
       ],
-      today: [{ who: "John MacArthur", say: "The father runs to welcome his son before the son can do anything to earn it. That is a picture of grace, and of how glad God is when someone comes home.", url: "https://gty.org/library/sermons-library/42-202" }],
+      today: [{ who: "Max Lucado", say: "Sin can sneak up on anyone. God is still calling us home, and Jesus is able to get us there.", url: "https://maxlucado.com/come-home-god-is-calling/" }, { who: "John MacArthur", say: "The father runs to welcome his son before the son can do anything to earn it. That is a picture of grace, and of how glad God is when someone comes home.", url: "https://gty.org/library/sermons-library/42-202" }],
     },
     { v: [25, 32], head: "The one who stayed",
       text: "The older brother has done everything right, and he is angry. The father goes out to him too. Jesus ends the story there. We never hear whether he went in to the party.",
@@ -584,9 +586,10 @@ export default {
       text: "A rich man eats well every day and steps past Lazarus at his own gate. After they die, everything is turned around. The warning is for those of us who still have time to notice someone.",
       sides: { ask: "Is this a story or something that happened?",
         share: "Christians agree that life goes on after death, that how we treat people matters to God, and that the time to turn to Him is now.",
+        differ: "Did Jesus make up this story to teach a point, or was He telling what happened to two real people?",
         views: [
-          { say: "It is a parable", why: "It begins the way other stories in Luke do, and its details are pictures that make one strong point.", old: [["gill", "He says that it \"is not a history of matter of fact.\""]] },
-          { say: "It tells what really happens", why: "Jesus gives one of the men a name, which He does in no other parable, so many take it as a true look at what comes after death.", old: [["moody", "\"In only one parable did Jesus use a proper name.\""]] },
+          { say: "It is a parable", why: "It begins the way other stories in Luke do. It has one strong point, and its details aren't meant to be a map of life after death.", old: [["gill", "He says that it \"is not a history of matter of fact.\""]] },
+          { say: "It really happened", why: "Jesus names Lazarus, and He names no one in any other parable. So they take it as a true look at what comes after death.", old: [["moody", "\"In only one parable did Jesus use a proper name.\""]] },
         ] },
       old: [
         ["moody", "\"Be sure you do not stumble over some Lazarus.\""],
@@ -636,6 +639,7 @@ export default {
         ["johnson", "\"Prayer is the utterance of faith.\""],
         ["gill", "It was told \"to encourage them to prayer, with perseverance in it.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Prayer is an act of faith. Keep praying, and trust God whether He says yes, no or wait.", url: "https://www.davidjeremiah.org/magazine/article/keep-the-faith-when-your-prayers-seem-to-go-unanswered-329" }],
     },
     { v: [9, 14], head: "God, be merciful to me",
       text: "One man tells God how good he is. The other can't even look up, and asks for mercy. It is the second man who goes home right with God.",
@@ -672,7 +676,7 @@ export default {
         ["fourfold", "\"He knew the feeling of Zacchaeus toward him as well as he knew his name.\""],
         ["gill", "\"Christ knows where his people are, and where to find them.\""],
       ],
-      today: [{ who: "T. R. Applebury", say: "Luke doesn't say why Zacchaeus wanted to see Jesus. We do know that being short didn't stop him. He ran ahead and climbed a tree.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
+      today: [{ who: "Max Lucado", say: "Jesus kept stopping for lonely people nobody else wanted. With Him, no one has to travel alone.", url: "https://maxlucado.com/listen/never-travel-alone/" }, { who: "T. R. Applebury", say: "Luke doesn't say why Zacchaeus wanted to see Jesus. We do know that being short didn't stop him. He ran ahead and climbed a tree.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [11, 27], head: "Until I come back",
       text: "A nobleman leaves money with his servants and goes away. Two put it to work, and one hides it because he is afraid. Jesus wants us busy with what He gave us. The harsh king belongs to the story, and Background tells who people may have thought of.",
@@ -777,9 +781,10 @@ export default {
       text: "Jesus tells Peter that he is going to be shaken. \"But I have prayed for you, Simon, that your faith will not fail.\" He is already planning for the day when Peter comes back.",
       sides: { ask: "What does this say about falling and coming back?",
         share: "Christians agree that even a sincere follower can stumble badly, that Jesus prays for His people, and that He gladly takes them back.",
+        differ: "Was Peter's return certain because Jesus prayed, or could he have refused?",
         views: [
-          { say: "Jesus keeps His own", why: "He prayed for Peter's faith, and His prayers are answered. Peter fell hard, but he was never lost to Jesus.", old: [["gill", "Jesus prayed for Peter \"because he was in the greatest danger.\""]] },
-          { say: "Peter had to turn back", why: "Jesus prayed, and Peter still had a real choice to make. That is why we are told to stay awake and to help each other.", old: [["fourfold", "The test \"would leave him in need of repentance.\""]] },
+          { say: "Peter could not have been lost, because Jesus had prayed for him", why: "His prayers are always answered. Peter fell hard, but his faith never fully died.", old: [["gill", "Jesus prayed for Peter \"because he was in the greatest danger.\""]] },
+          { say: "Peter really could have turned away for good", why: "Jesus prayed for him, and Peter still had to choose to come back. That is why we are told to stay awake and to help each other.", old: [["fourfold", "The test \"would leave him in need of repentance.\""]] },
         ] },
       old: [
         ["fourfold", "He prayed that \"Peter might be enabled to endure the trial.\""],
@@ -835,9 +840,10 @@ export default {
       text: "One criminal joins in the mocking. The other says that they deserve this and Jesus doesn't. He asks only to be remembered. Jesus promises him much more than that, and He promises it for today.",
       sides: { ask: "What does this man teach us about being saved?",
         share: "Christians agree that he was saved by the mercy of Jesus and not by anything he had done, and that it is never too late to turn to Him.",
+        differ: "Does this man show that baptism isn't needed for anyone, or was his case different from ours?",
         views: [
-          { say: "Trust in Jesus is enough", why: "He had no time for good works or for baptism. He asked, and Jesus welcomed him. Baptism follows as a glad first step.", old: [["moody", "\"The dying thief believed on Jesus at His worst.\""]] },
-          { say: "Jesus saved him, and later told us to be baptized", why: "He could forgive anyone He chose. After He rose, He told His followers to baptize, so we gladly do that and leave special cases to His mercy.", old: [] },
+          { say: "He shows that trusting Jesus is enough", why: "He had no time for good works or for baptism. He asked, and Jesus welcomed him. Baptism follows for the rest of us as a glad first step.", today: [{ who: "Alistair Begg", say: "He had nothing to bring but his need. He was welcomed because Jesus said that he could come.", url: "https://blog.truthforlife.org/the-man-on-the-middle-cross" }], old: [["moody", "\"The dying thief believed on Jesus at His worst.\""]] },
+          { say: "He was a special case, before Jesus told everyone to be baptized", why: "Jesus could forgive anyone He chose. After He rose, He told His followers to baptize, so the pattern for us is in Acts and not at the cross.", today: [{ who: "Wayne Jackson", say: "Jesus forgave this man in person. The command to be baptized came later, and it is for us.", url: "https://christiancourier.com/articles/what-about-the-thief-on-the-cross" }], old: [] },
         ] },
       old: [
         ["moody", "\"One repentance at death that none may despair; only one that none may presume.\""],
@@ -886,6 +892,7 @@ export default {
         ["johnson", "\"His body retained the marks of his suffering.\""],
         ["moody", "\"As the grave of Jesus is empty, so shall all graves one day be.\""],
       ],
+      today: [{ who: "Tim Barnett", say: "Jesus showed His wounds and ate a meal. The body that died on the cross is the body that rose.", url: "https://www.str.org/w/did-jesus-rise-physically-from-the-dead-" }],
     },
     { v: [44, 49], head: "You are witnesses",
       text: "He opens their minds to understand the Scriptures. The news of forgiveness is for all nations, starting right there in Jerusalem. First they are to wait for the Holy Spirit.",

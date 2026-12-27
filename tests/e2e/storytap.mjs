@@ -7,9 +7,12 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 try {
-  for (const [graphics, lively] of [
-    ["full", true],
-    ["simple", false],
+  // The last number is how far across the picture to tap, where someone stands. Daniel 6 is a picture book (js/art/picture-book.js); Genesis 2 is a single storybook picture.
+  for (const [graphics, lively, book, chapter, picture, across] of [
+    ["lively", true, "DAN", 6, ".picture-book", 0.5],
+    ["simple", false, "DAN", 6, ".picture-book", 0.5],
+    ["lively", true, "GEN", 2, "svg.storybook", 0.65],
+    ["simple", false, "GEN", 2, "svg.storybook", 0.65],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) =>
@@ -19,7 +22,7 @@ try {
       r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>Text</p>' } } }),
     );
     await ctx.addInitScript(
-      (graphics) =>
+      ([graphics, book, chapter]) =>
         localStorage.setItem(
           "bible-study:v1",
           JSON.stringify({
@@ -30,10 +33,10 @@ try {
             newsOff: true,
             style: "animated",
             graphics,
-            last: { book: "DAN", chapter: 6 },
+            last: { book, chapter },
           }),
         ),
-      graphics,
+      [graphics, book, chapter],
     );
     const page = await ctx.newPage();
     const errors = [];
@@ -42,28 +45,35 @@ try {
     await page.waitForTimeout(900);
     await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
     await page.waitForTimeout(800);
-    const has = await page.$("svg.storybook");
-    if (lively) check("Daniel 6 shows its storybook picture", Boolean(has));
+    const has = await page.$(picture);
+    if (lively) check(`${book} ${chapter} shows its story picture`, Boolean(has));
     if (has) {
-      const hit = await page.evaluate(() => {
-        const svg = document.querySelector("svg.storybook");
-        svg.scrollIntoView({ block: "center" });
-        const r = svg.getBoundingClientRect();
-        const el = document.elementFromPoint(r.left + r.width * 0.5, r.top + r.height * 0.6);
-        el.dispatchEvent(
-          new MouseEvent("click", {
-            bubbles: true,
-            clientX: r.left + r.width * 0.5,
-            clientY: r.top + r.height * 0.6,
-          }),
-        );
-        return [Boolean(svg.querySelector(".sb-hop")), Boolean(svg.querySelector(".sb-tapstar"))];
-      });
+      const hit = await page.evaluate(
+        ([picture, across]) => {
+          const svg = document.querySelector(picture);
+          svg.scrollIntoView({ block: "center" });
+          const r = svg.getBoundingClientRect();
+          const [x, y] = [r.left + r.width * across, r.top + r.height * 0.7];
+          const el = document.elementFromPoint(x, y);
+          el.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              clientX: x,
+              clientY: y,
+            }),
+          );
+          return [
+            Boolean(svg.querySelector(".sb-hop")),
+            Boolean(svg.querySelector(".sb-tapstar, .pb-tapstar")),
+          ];
+        },
+        [picture, across],
+      );
       if (lively)
         check("tapping the picture makes someone hop with a twinkle", hit[0] && hit[1], JSON.stringify(hit));
       else check("with still pictures, tapping does nothing", !hit[0] && !hit[1]);
     } else if (!lively) check("with still pictures, tapping does nothing", true);
-    check(`no page errors (${graphics})`, !errors.length, errors.join(" | "));
+    check(`no page errors (${book}, ${graphics})`, !errors.length, errors.join(" | "));
     await ctx.close();
   }
 } catch (e) {

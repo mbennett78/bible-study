@@ -1,9 +1,11 @@
 # Written content and data, laid out for the people who edit it
 js/chapters/
 js/checks/
+js/devotionals/
 js/verses/
 js/content/
 js/games/trivia-bank*.js
+js/games/seasons/
 js/art/
 data/
 # Other people's code

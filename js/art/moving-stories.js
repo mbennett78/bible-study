@@ -5,6 +5,8 @@
 // Every scene is 360 x 200, like the storybook pictures, and follows what the passage says.
 import { NEW_TESTAMENT } from "./moving-new-testament.js";
 import { OLD_TESTAMENT } from "./moving-old-testament.js";
+import { NEW_TESTAMENT_PAGES } from "./pages-new-testament.js";
+import { OLD_TESTAMENT_PAGES } from "./pages-old-testament.js";
 import {
   L, L2, ark, basket, camel, defs, dove, elephant, flip, g, giraffe, goat, hills, jar, loaf, person, sheep, sky, stick,
   sunW,
@@ -108,4 +110,6 @@ export const MOVING_STORIES = {
   ark: { caption: "Noah's ark", draw: noahsArk },
   ...OLD_TESTAMENT,
   ...NEW_TESTAMENT,
+  ...OLD_TESTAMENT_PAGES,
+  ...NEW_TESTAMENT_PAGES,
 };

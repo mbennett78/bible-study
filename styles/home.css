@@ -265,6 +265,11 @@
 :root[data-style="golden"] { --s1: #3c1f33; --s2: #5f5270; --s3: #6b5a35; --s4: #414c50; }
 :root[data-style="chapel"] { --s1: #39465a; --s2: #4a6672; --s3: #59644f; --s4: #63424a; }
 :root[data-style="lighthouse"] { --s1: #345567; --s2: #5d5470; --s3: #52644a; --s4: #6b5c3c; }
+:root[data-style="peacocks"] { --s1: #17505a; --s2: #2f4f7d; --s3: #5b4a76; --s4: #6a5a34; }
+:root[data-style="farms"] { --s1: #4a3a2b; --s2: #55633f; --s3: #4c5a7c; --s4: #6b5a34; }
+:root[data-style="sunrise"] { --s1: #4c4a36; --s2: #5f6040; --s3: #64526e; --s4: #705a38; }
+:root[data-style="woodland"] { --s1: #344d46; --s2: #4a5f6b; --s3: #5f6340; --s4: #665640; }
+:root[data-style="roses"] { --s1: #785563; --s2: #566650; --s3: #5f567a; --s4: #6f5f4a; }
 :root[data-style="nativity"] { --s1: #2f4264; --s2: #633f48; --s3: #3d5c60; --s4: #6b5a38; }
 :root[data-style="easter"] { --s1: #5f567a; --s2: #4c6679; --s3: #56694f; --s4: #7d5464; }
 :root[data-style="fall"] { --s1: #4a2f22; --s2: #5c6140; --s3: #735a33; --s4: #574358; }
