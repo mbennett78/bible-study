@@ -53,7 +53,7 @@ export default {
     { v: [13, 18], head: "Two kinds of smart",
       text: "One kind of wisdom is jealous and pushy. God's kind is gentle, fair and full of kindness.",
       old: [],
-      today: [{ who: "Mark Copeland", say: "There are two kinds of wisdom. We can tell them apart by where they come from, what they are like and what they produce.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_12.htm" }],
+      today: [{ who: "Wes McAdams", say: "God's wisdom is peaceable and humble. Many church fights would end if we had more of it.", url: "https://www.radicallychristian.com/p/the-sin-of-division" }, { who: "Mark Copeland", say: "There are two kinds of wisdom. We can tell them apart by where they come from, what they are like and what they produce.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_12.htm" }],
     },
   ],
   4: [
@@ -69,7 +69,7 @@ export default {
         ["gill", "\"no man can secure a day, an hour, a moment\""],
         ["moody", "\"The sins of ignorance are most numerous: but the sins of knowledge are most dangerous.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Making plans is good. James asks us to hold them humbly, remembering that God has the last word about tomorrow.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_14.htm" }],
+      today: [{ who: "Alistair Begg", say: "Making plans is fine. Leaving God out of them isn't. We don't know what tomorrow holds, and He does.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/27/2026/" }, { who: "Mark Copeland", say: "Making plans is good. James asks us to hold them humbly, remembering that God has the last word about tomorrow.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_14.htm" }],
     },
   ],
   5: [

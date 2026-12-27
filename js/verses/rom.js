@@ -140,7 +140,9 @@ export default {
       old: [
         ["ironside", "In that humble place, he says, \"grace can meet him.\""],
         ["johnson", "The law \"reveals to us that we are transgressors.\""],
-      ] },
+      ],
+      today: [{ who: "Ray Comfort", say: "God's law is like lightning that lights up a dark night. It shows us our sin, so that we can see our need for mercy.", url: "https://livingwaters.com/the-lightning-and-thunder-of-god/" }],
+    },
     { v: [21, 23], head: "But now", text: "Two small words turn the whole letter. God has made a way to be right with Him that does not depend on keeping the Law, though the Law and the Prophets pointed to it all along. It comes through faith in Jesus, and it is for everyone, because everyone needs it.",
       old: [
         ["ironside", "\"All need it alike, for all have sinned.\""],
@@ -252,7 +254,9 @@ export default {
         ["mcgarvey", "Trouble can teach a steadiness \"which endures without flinching.\""],
         ["ironside", "\"In suffering and sorrow we learn\" the power of the God who carries us through."],
         ["johnson", "\"The Christian can even exult in present sufferings.\""],
-      ] },
+      ],
+      today: [{ who: "Alistair Begg", say: "Hard times test our faith and make it stronger. That is often how God helps us grow.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/17/2026/" }],
+    },
     { v: [6, 8], head: "Loved before we were good", text: "Someone might die to save a good friend. Christ died for people who were weak, wrong, and far from God. He did not wait for us to get better first. When you wonder whether God loves you, Paul says to look at the cross.",
       old: [
         ["johnson", "\"Christ died, not for friends, but for enemies.\""],
@@ -424,7 +428,7 @@ export default {
         ["johnson", "\"This blessed condition depends on a vital union with Christ.\" Being in Him, we must also walk in Him."],
         ["ironside", "It rests on being in Christ, not on how well we walk. \"It is not how I feel but it is what God says.\""],
       ],
-      today: [{ who: "Alistair Begg", say: "Feeling sure doesn't come from weighing our good deeds against our bad ones. It comes from looking at Jesus instead of ourselves.", url: "https://www.truthforlife.org/devotionals/alistair-begg/9/4/2025/" }],
+      today: [{ who: "Max Lucado", say: "Paul has just told us how sin sneaks up on him. Then he says that no one in Christ is condemned.", url: "https://maxlucado.com/come-home-god-is-calling/" }, { who: "Alistair Begg", say: "Feeling sure doesn't come from weighing our good deeds against our bad ones. It comes from looking at Jesus instead of ourselves.", url: "https://www.truthforlife.org/devotionals/alistair-begg/9/4/2025/" }],
     },
     { v: [2, 2], head: "Two laws, one set free", text: "\"Law\" here means a ruling power, something that governs a life. Sin and death once held that power. The Spirit, who gives life, has broken it. Paul speaks of being set free as something already done.",
       old: [
@@ -792,7 +796,7 @@ export default {
         ["ironside", "As we fill our minds with Christ, \"we become like Him who has won our hearts.\""],
         ["spurgeon", "Small things matter: \"Little thorns make great blisters.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "After eleven chapters about what God has done, Paul asks for a response: a whole life offered to God and a mind that is being made new.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_12.htm" }],
+      today: [{ who: "Alistair Begg", say: "How we think shapes what we do. Notice where the world is pressing on you, and let God's truth change your mind.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/17/2026/" }, { who: "Mark Copeland", say: "After eleven chapters about what God has done, Paul asks for a response: a whole life offered to God and a mind that is being made new.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_12.htm" }],
     },
     { v: [3, 8], head: "One body, many gifts", text: "Think honestly about yourself, Paul says, not too highly. A body needs hands and feet and eyes, and no part can do everything. Some people teach. Some give. Some cheer others on. Some are good at being kind to people who hurt. Whatever God gave you, use it.",
       old: [
@@ -814,7 +818,9 @@ export default {
         ["mcgarvey", "\"Simply to forbear from avenging is only half a victory. The full conquest is to return good for evil.\""],
         ["johnson", "\"Sometimes it is impossible.\" But \"we are to be peacemakers.\""],
         ["ironside", "It is \"to act upon\" these verses, trusting that God will work things out for good."],
-      ] },
+      ],
+      today: [{ who: "Alistair Begg", say: "More evil never beats evil. Jesus overcame it with good at the cross, and His Spirit helps us do the same.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/30/2026/" }],
+    },
   ],
   13: [
     { v: [1, 5], head: "Living under a government", text: "These believers lived in Nero's city. Paul asks them to respect those in charge, because God uses good order to protect people. He is giving the usual rule. The Bible also tells of brave people who kindly said no when a ruler told them to disobey God (Exodus 1:17; Daniel 3; Acts 5:29).",
@@ -822,7 +828,9 @@ export default {
         ["johnson", "This \"does not imply that we shall obey wicked magistrates when they command us to disobey God.\""],
         ["ironside", "\"His rule ever should be: 'We must obey God rather than man.'\" Still, a believer does not live as a rebel."],
         ["mcgarvey", "\"One can render, and must render, what is due to each,\" to God and to the state."],
-      ] },
+      ],
+      today: [{ who: "Wes McAdams", say: "Read this along with chapter 12. Christians live at peace, pay their taxes and leave revenge to God.", url: "https://www.radicallychristian.com/p/romans-13-re-examined-obey-the-government" }],
+    },
     { v: [6, 7], head: "Paying what we owe", text: "Taxes were a sore subject in Rome just then, as the Background notes explain. Paul says to pay them honestly, and to give people the respect they are due. It sounds like what Jesus said about Caesar's coin (Matthew 22:21).",
       old: [
         ["johnson", "\"Every obligation must be discharged\" (on 13:8)."],
@@ -851,7 +859,9 @@ export default {
         ["johnson", "\"Disputes over doubtful questions must not be in the way of Christian fellowship.\""],
         ["ironside", "\"All those who are children of God are to be recognized.\""],
         ["mcgarvey", "The welcome \"ought to be to him a blessing,\" and not an argument."],
-      ] },
+      ],
+      today: [{ who: "Wes McAdams", say: "Christians shouldn't write each other off over opinions. Bear with one another in love.", url: "https://www.radicallychristian.com/p/the-sin-of-division" }],
+    },
     { v: [5, 9], head: "We belong to the Lord", text: "They also disagreed about special days. Paul lets each person decide, as long as it is done to honor God. Two people can do opposite things, and both can be thanking Him. What matters most is whose we are, in life and in death.",
       old: [
         ["mcgarvey", "\"The object of each was the same; that is, to serve God.\""],

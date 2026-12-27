@@ -24,6 +24,7 @@ export default {
       old: [
         ["moody", "\"I went out.\" \"The Lord hath brought me home.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God was at work in Naomi's plain and painful days. An ordinary life isn't a useless one.", url: "https://www.truthforlife.org/resources/sermon/god-of-the-ordinary/" }],
     },
   ],
   2: [

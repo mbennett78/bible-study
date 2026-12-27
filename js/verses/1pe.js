@@ -22,7 +22,7 @@ export default {
         ["johnson", "\"Every Christian can offer up spiritual sacrifices.\""],
         ["gill", "Christians \"are compared to stones\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The same stone can be a cornerstone to build on or something people trip over. Peter invites us to build our lives on Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_10.htm" }],
+      today: [{ who: "Wes McAdams", say: "God saves us so that people will see how great He is. Our lives are meant to show Him.", url: "https://www.radicallychristian.com/p/that-he-may-be-glorified" }, { who: "Mark Copeland", say: "The same stone can be a cornerstone to build on or something people trip over. Peter invites us to build our lives on Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_10.htm" }],
     },
     { v: [11, 17], head: "Good neighbors",
       text: "Some people told lies about Christians. Peter says that the best answer is to do good and to show respect to everyone.",

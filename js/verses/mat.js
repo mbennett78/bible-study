@@ -286,7 +286,7 @@ export default {
       old: [
         ["moody", "\"He that blows into a heap of dust is in danger\" of \"putting out his own eyes.\""],
       ],
-      today: [{ who: "Harold Fowler", say: "Being honest about our own faults makes us kinder judges. People who know they need mercy are slower to be hard on others.", url: "https://archive.org/details/GospelOfMatthewV1" }],
+      today: [{ who: "Tim Barnett", say: "Jesus doesn't forbid every kind of judging. He forbids the proud kind that ignores our own sin.", url: "https://www.str.org/w/-jesus-said-you-shouldn-t-judge-" }, { who: "Harold Fowler", say: "Being honest about our own faults makes us kinder judges. People who know they need mercy are slower to be hard on others.", url: "https://archive.org/details/GospelOfMatthewV1" }],
     },
     { v: [6, 6], head: "Pearls",
       text: "This balances the verses before it. We shouldn't condemn people, but we can be wise about when to share something precious, and with whom.",
@@ -566,6 +566,7 @@ export default {
       old: [
         ["fourfold", "\"The roots of wheat and darnel so intertwine that they can not be separated without pulling up both.\""],
       ],
+      today: [{ who: "Tim Barnett", say: "God's kingdom is already here through Jesus, and it isn't complete until He comes back. We enter it with simple trust.", url: "https://www.str.org/w/what-is-the-kingdom-of-heaven-" }],
     },
     { v: [31, 35], head: "Small beginnings",
       text: "A mustard seed is tiny, and a pinch of yeast disappears into the dough. God's kingdom often looks like nothing much at first. Give it time.",
@@ -707,6 +708,7 @@ export default {
       old: [
         ["johnson", "It was \"to reveal to the disciples his Divine glory before they beheld his humiliation upon the cross.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "For a moment they saw how glorious Jesus is. We come to Him with awe, and then hear Him tell us not to be afraid.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/12/2026/" }],
     },
     { v: [5, 8], head: "Listen to Him",
       text: "The Father says again what He said at the baptism, and He adds, \"Listen to Him!\" The men fall down in fear, and Jesus touches them and says not to be afraid. When they look up, only Jesus is there.",
