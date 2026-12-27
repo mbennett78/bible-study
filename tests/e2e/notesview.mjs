@@ -78,7 +78,7 @@ try {
   await page.waitForTimeout(900);
   check(
     "a passage you've written about says so above it",
-    /written 2 notes about Genesis 12/.test(await page.textContent("#myNotesHere")),
+    (await page.getAttribute("#myNotesHere", "aria-label")) === "Read my 2 notes on Genesis 12",
     await page.textContent("#myNotesHere"),
   );
   check(

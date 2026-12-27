@@ -19,6 +19,44 @@ import { renderSermons } from "./sunday-sermons.js";
 //   2. Hide every page but this one, and light up its button.
 //   3. Draw the page fresh.
 export function showView(name) {
+  rememberPage(name);
+  drawView(name);
+}
+
+// The pages opened one after another, so ✕ Close can go back to the one before, at the same spot.
+// Home and Read are where people start from, so arriving at either begins the trail again.
+const STARTS = ["home", "read"];
+let trail = [], // [{ name: "read", y: 1200 }, { name: "notes", y: 0 }]
+  pageNow = "";
+
+// Adds the page being left to the trail, and shows ✕ Close on every page but the two starting ones.
+function rememberPage(name) {
+  if (name !== pageNow) {
+    const before = trail.findIndex((p) => p.name === name);
+    if (STARTS.includes(name)) trail = [];
+    else if (before >= 0) trail.length = before;
+    else if (pageNow) trail.push({ name: pageNow, y: window.scrollY });
+  }
+  pageNow = name;
+  $("#pageClose").hidden = STARTS.includes(name);
+}
+
+// ✕ Close: back to the page before, right where they were on it.
+function closePage() {
+  const back = trail.pop() || { name: "home", y: 0 };
+  pageNow = ""; // the page being closed isn't part of the trail
+  if (back.name === "read") {
+    const was = store.get("last");
+    goToPlace();
+    const now = store.get("last");
+    if (now.book !== was.book || now.chapter !== was.chapter) return; // read further on another device
+  } else showView(back.name);
+  window.scrollTo(0, back.y);
+  lastY = window.scrollY; // the app moved the page, not the reader
+}
+
+// Draws the page itself.
+function drawView(name) {
   if (name !== "settings") closeLockCard();
   document.querySelector(".written-sheet[open]")?.close();
   savePlace();
@@ -27,7 +65,7 @@ export function showView(name) {
   // The Journal button opens straight onto the journal, without the rest of My reading above it.
   if (name === "journal") {
     setSegment("journal");
-    showView("books");
+    drawView("books");
     markNav("journal");
     document.body.classList.add("journal-only");
     $("#topTitle").textContent = "Journal";
@@ -184,6 +222,7 @@ export function initNavigation() {
       b.addEventListener("click", () => (b.dataset.view === "read" ? goToPlace() : showView(b.dataset.view))),
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
+  $("#pageClose").addEventListener("click", closePage);
   // Scrolling down hides the bars; scrolling back up brings them out.
   window.addEventListener(
     "scroll",
