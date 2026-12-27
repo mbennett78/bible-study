@@ -1,5 +1,5 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
-import { BOOK_BY_ID } from "../core/books.js";
+import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { MOVING_STORIES } from "./moving-stories.js";
 import { paintingMotion } from "./painting-motion.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
@@ -1210,6 +1210,17 @@ const STORIES = {
   annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], solomon: ["1KI.3"],
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
 };
+
+// The next chapter, in Bible order, that has a kids' story of its own. Null where this one has none.
+export function nextStory(book, chapter) {
+  const told = new Set(Object.values(STORIES).flat());
+  if (!told.has(`${book}.${chapter}`)) return null;
+  const from = BOOKS.findIndex(({ id }) => id === book);
+  for (const { id, chapters } of BOOKS.slice(from))
+    for (let c = id === book ? chapter + 1 : 1; c <= chapters; c++)
+      if (told.has(`${id}.${c}`)) return { book: id, chapter: c };
+  return null;
+}
 
 /* ---------- Lovely little animations for the kids' pictures ---------- */
 // Small, calm movements layered over each story picture: birds crossing the sky, butterflies,

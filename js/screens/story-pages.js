@@ -5,6 +5,7 @@ import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { pictureMode } from "./looks.js";
 import { holdLine } from "./place.js";
+import { openChapter } from "./reader.js";
 import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
 
 const book = () => $("#passageArt:not([hidden]) .turning");
@@ -15,11 +16,20 @@ const stays = () => getComputedStyle($("#passageArt")).position === "sticky";
 let holding = 0; // until when a tapped page stays, while the text is still moving to it
 let settling = 0;
 
-// The line of words and the buttons, for under the picture.
+const moreButton = (next, hidden = "") =>
+  next
+    ? `<button type="button" class="story-more" data-story="${next.book}.${next.chapter}"${hidden}>Next story ›</button>`
+    : "";
+
+// Under a story with one picture: only the way to the next story.
+export const nextStoryButton = (next) => (next ? `<div class="story-turn">${moreButton(next)}</div>` : "");
+
+// The line of words and the buttons, for under the picture. On the last page, Next goes to the next story.
 export const turnButtons = (
   words,
+  next,
 ) => `<p class="passage-caption story-words" aria-live="polite">${esc(words)}</p>
-  <div class="story-turn"><button type="button" data-turn="-1" disabled>‹ Back</button><span class="story-page"></span><button type="button" data-turn="1">Next ›</button></div>
+  <div class="story-turn"><button type="button" data-turn="-1" disabled>‹ Back</button><span class="story-page"></span><button type="button" data-turn="1">Next ›</button>${moreButton(next, " hidden")}</div>
   <button type="button" class="story-gentle" data-gentle hidden></button>`;
 
 // Opens page `to`, turning the old page over like paper.
@@ -49,7 +59,11 @@ function label(el) {
   $(".story-words").textContent = pages[at].dataset.words;
   $(".story-page").textContent = `${at + 1} of ${pages.length}`;
   $('.story-turn [data-turn="-1"]').disabled = at === 0;
-  $('.story-turn [data-turn="1"]').disabled = at === pages.length - 1;
+  const last = at === pages.length - 1;
+  const more = $(".story-more");
+  $('.story-turn [data-turn="1"]').disabled = last;
+  $('.story-turn [data-turn="1"]').hidden = last && Boolean(more);
+  if (more) more.hidden = !last;
   gentler(el, pages[at]);
   fadeOthers(pages[at]);
 }
@@ -125,6 +139,12 @@ export function storyReady() {
 
 export function initStoryPages() {
   document.addEventListener("click", (e) => {
+    const more = e.target.closest?.("[data-story]");
+    if (more) {
+      const [id, chapter] = more.dataset.story.split(".");
+      openChapter(id, Number(chapter)).then(showStory);
+      return;
+    }
     const turn = e.target.closest?.("[data-turn]");
     const el = turn && book();
     if (e.target.closest?.("[data-gentle]")) {
