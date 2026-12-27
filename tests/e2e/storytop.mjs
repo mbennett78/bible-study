@@ -27,7 +27,7 @@ async function open(name, size, saved = {}) {
     newsOff: true,
     lookPicked: true,
     style: "animated",
-    graphics: "full",
+    graphics: "lively",
     last: { book: "DAN", chapter: 6 },
     place: { book: "DAN", chapter: 6, v: 15, at: "2026-11-01T00:00:00Z" },
     ...saved,

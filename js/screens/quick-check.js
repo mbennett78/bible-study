@@ -133,7 +133,7 @@ async function startTrivia(mode = "new") {
       block: "nearest",
       behavior:
         matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        document.documentElement.dataset.graphics !== "full"
+        ["simple", "none"].includes(document.documentElement.dataset.graphics)
           ? "auto"
           : "smooth",
     });

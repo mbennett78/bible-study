@@ -65,12 +65,6 @@ export const LOOKS = [
     ["#2f4f64", "#e8f0f4", "#e0b070"],
   ],
   [
-    "sage",
-    "Animated: Spring Garden",
-    "A spring garden with olive trees, blossoms, doves and three crosses. Doves fly and petals fall in Lively pictures.",
-    ["#46604f", "#fbfaf6", "#f2c9cf"],
-  ],
-  [
     "nativity",
     "Nativity",
     "Navy night sky, desert browns and a star over Bethlehem. Good all year.",
@@ -151,11 +145,28 @@ export function isStill(style = store.get("style")) {
     "chapel",
     "lighthouse",
     "seasons",
-    "sage",
     "easter",
     "fall",
   ].includes(style);
 }
+
+// Which pictures to show: "full" (lively), "still", "simple" or "none". What someone chose always wins,
+// whatever look they change to. Until they choose, the Animated looks move and every other look
+// is "still": its pictures don't move, but Buddy and the games carry on as usual. ("simple" is
+// Still chosen on purpose, which quiets those too.)
+export function pictureMode(style = store.get("style")) {
+  const chosen = store.get("graphics");
+  if (chosen === "lively") return "full";
+  if (chosen === "simple" || chosen === "none") return chosen;
+  const [, name] = LOOKS.find(([v]) => v === style) || LOOKS[0];
+  return name.startsWith("Animated: ") ? "full" : "still";
+}
+
+// The Pictures button that is on right now (see GRAPHICS below).
+export const pictureChoice = () => ({ full: "lively", still: "simple" })[pictureMode()] || pictureMode();
+
+// True when someone chose less movement themselves: no confetti, and a quieter Buddy.
+export const wantsCalm = () => ["simple", "none"].includes(store.get("graphics"));
 
 // A drop-down of looks with a live picture of the chosen one right beside it, so people can
 // see what they're picking (used in Settings).
@@ -216,7 +227,7 @@ export function renderLookCard() {
   if (!grid) return;
   grid.innerHTML = lookPickerHtml("lookSelect");
   wireLookPicker(grid, "lookSelect", renderLookCard);
-  const g = store.get("graphics") || "full";
+  const g = pictureChoice();
   $("#lookGraphics").innerHTML = GRAPHICS.map(
     ([v, l]) => `<button data-set-gfx="${v}" aria-pressed="${g === v}">${l}</button>`,
   ).join("");
@@ -248,14 +259,14 @@ export function renderLookCard() {
 
 export const GRAPHICS = [
   [
-    "full",
+    "lively",
     "Lively",
-    "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks.",
+    "Gentle motion in every look: birds and doves in flight, branches and flowers in the breeze, fish swimming, twinkling stars. Plus friendly characters and confetti in the playful looks. Animated looks start this way.",
   ],
   [
     "simple",
     "Still",
-    "The same scenes, maps and borders, drawn still and elegant: no cartoon faces, no motion and no confetti. A good fit for anyone who'd rather not have cartoons.",
+    "The same scenes, maps and borders, drawn still and elegant: no cartoon faces, no motion and no confetti. A good fit for anyone who'd rather not have cartoons. Every other look starts with its pictures still.",
   ],
   ["none", "Text only", "Just the Bible text and tools, no pictures."],
 ];
