@@ -4,13 +4,18 @@ const KEY = "bible-study:v1";
 
 // Bump DATA_VERSION and add a step to MIGRATIONS whenever saved data changes shape.
 // Steps only ever add or rename; they never drop anyone's progress, journal or notes.
-const DATA_VERSION = 2;
+const DATA_VERSION = 3;
+
+// Looks that are gone, and the one that took their place. The Spring Garden ("sage") became Crosses,
+// the closest to it: the same soft greens, olive branches and three crosses.
+const RETIRED_LOOKS = { feminine: "classic", wood: "classic", sage: "classic" };
 
 const MIGRATIONS = {
-  // 1 → 2: retired looks (Feminine became Sage, the Wooden Cross photo became Classic).
-  2: (s) => {
-    if (s.style === "feminine") s.style = "sage";
-    if (s.style === "wood") s.style = "classic";
+  // 2 → 3: retired looks. Someone who had picked one still counts as having picked.
+  3: (s) => {
+    if (!RETIRED_LOOKS[s.style]) return;
+    s.style = RETIRED_LOOKS[s.style];
+    s.lookPicked = true;
   },
 };
 
@@ -98,7 +103,7 @@ const defaults = {
   journalCode: "", // the passcode itself, so its owner can look it up (Show)
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
-  graphics: "full", // "full" | "simple" (no cartoon faces or characters) | "none"
+  graphics: "", // Pictures: "" (nobody chose: Animated looks move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
   ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again
@@ -652,7 +657,7 @@ export const store = {
     // Picked a look on another device but not on this one? Use it here too. A look picked on this device stays.
     const newLook = pickedLook(data) && !pickedLook(state);
     if (newLook) {
-      state.style = data.style;
+      state.style = RETIRED_LOOKS[data.style] || data.style;
       state.lookPicked = true;
     }
     if (!state.activePath && data.activePath) state.activePath = data.activePath;

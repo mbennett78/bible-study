@@ -6,7 +6,7 @@ import { createGame } from "../games/game.js";
 import { createQuest } from "../games/quest.js";
 import { buddyTogether } from "./buddy-chat.js";
 import { buddy, buddyAfterDialogs, buddyName } from "./buddy-visits.js";
-import { LOOKS } from "./looks.js";
+import { LOOKS, wantsCalm } from "./looks.js";
 
 let game;
 // Bible Spin is the main game; the older quiz stays as "Practice one part of the Bible".
@@ -15,8 +15,8 @@ export let quest;
 // In the middle of a game that would be lost by leaving.
 export const gamePlaying = () => game.playing() || quest.playing();
 
-// Do the games move and drop confetti? Not with Still pictures.
-export const lively = () => (store.get("graphics") || "full") === "full";
+// Do the games move and drop confetti? Yes, unless someone chose Still pictures themselves.
+export const lively = () => !wantsCalm();
 
 // Confetti in the look's own colors (its swatches plus the accent color in use).
 export function lookColors() {

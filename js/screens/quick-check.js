@@ -6,7 +6,7 @@ import { CHECK_BOOKS, loadChecks } from "../games/checks.js";
 import { confetti } from "../games/game.js";
 import { knowledgeRating, planRound } from "../games/trivia.js";
 import { quietCheck } from "./celebrations.js";
-import { lookColors } from "./games.js";
+import { lively, lookColors } from "./games.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
 
@@ -135,7 +135,7 @@ async function startTrivia(mode = "new") {
       block: "nearest",
       behavior:
         matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        document.documentElement.dataset.graphics !== "full"
+        ["simple", "none"].includes(document.documentElement.dataset.graphics)
           ? "auto"
           : "smooth",
     });
@@ -175,13 +175,10 @@ async function startTrivia(mode = "new") {
   body.querySelector(".trivia-q")?.focus(); // start on the question, not the Close button
 }
 
-// Did they turn moving pictures off themselves? A look that only starts out Still doesn't count.
-const choseStill = () => ["simple", "none"].includes(store.get("graphics"));
-
 // Every answer right: confetti over the score, in the season's colors during a season. People who chose Still
 // pictures, or whose device asks for less motion, get a quiet gold check instead.
 function celebratePerfect() {
-  if (choseStill() || matchMedia("(prefers-reduced-motion: reduce)").matches) quietCheck(triviaDlg);
+  if (!lively() || matchMedia("(prefers-reduced-motion: reduce)").matches) quietCheck(triviaDlg);
   else confetti(triviaDlg, lookColors());
 }
 

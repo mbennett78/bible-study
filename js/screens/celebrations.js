@@ -13,17 +13,13 @@ import { store } from "../core/store.js";
 import { shownLook } from "./appearance.js";
 import { buddy } from "./buddy-visits.js";
 import { renderHome } from "./home.js";
-import { isStill } from "./looks.js";
+import { isStill, pictureMode, wantsCalm } from "./looks.js";
 import { renderPassageArt } from "./reader.js";
 
 /* ---------- Celebrations ---------- */
 // Lively pictures get confetti. Still pictures and the Classic look get a quiet gold check instead.
 export function celebrate(size = "big") {
-  if (
-    (store.get("graphics") || "full") !== "full" ||
-    isStill() ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  if (wantsCalm() || isStill() || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     quietCheck();
     return;
   }
@@ -84,7 +80,7 @@ export let friendWhich = "lamb";
 export function updateMascot() {
   $("#mascot").hidden =
     store.get("style") !== "animated" ||
-    store.get("graphics") !== "full" ||
+    pictureMode() !== "full" ||
     (store.get("show") || {}).mascot === false;
   buddy.place(); // keeps the study buddy away from the corner friend
   if (store.get("last")) renderPassageArt(store.get("last").book, store.get("last").chapter);

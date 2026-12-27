@@ -1,13 +1,13 @@
 // Small extra motion in Lively pictures, and tap surprises in the kids' pictures.
 import { flock } from "../art/art.js";
-import { store } from "../core/store.js";
+import { pictureMode } from "./looks.js";
 
 /* ---------- Lively pictures: now and then, a little more ---------- */
 // Something small is always moving; every half minute or so a flock of birds passes over the
 // picture on screen, so the motion varies instead of running constantly at full strength.
 function passingFlock() {
   if (
-    (store.get("graphics") || "full") !== "full" ||
+    pictureMode() !== "full" ||
     document.visibilityState !== "visible" ||
     matchMedia("(prefers-reduced-motion: reduce)").matches
   )
@@ -72,11 +72,7 @@ export function initLively() {
   document.addEventListener("click", (e) => {
     const svg = e.target.closest?.("svg.storybook"),
       book = e.target.closest?.(".picture-book");
-    if (
-      !(svg || book) ||
-      (store.get("graphics") || "full") !== "full" ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
+    if (!(svg || book) || pictureMode() !== "full" || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     if (book) {
       hopInBook(book, e.clientX, e.clientY);
