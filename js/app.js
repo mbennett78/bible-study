@@ -44,6 +44,7 @@ import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
 import { initJournalLock } from "./screens/journal-lock.js";
 import { initLively } from "./screens/lively.js";
+import { initStoryPages } from "./screens/story-pages.js";
 import { initMicrophone } from "./screens/microphone.js";
 import { initMyNotes } from "./screens/my-notes.js";
 import { initMyReading } from "./screens/my-reading.js";
@@ -158,6 +159,7 @@ initUpdates();
 initSermonPlayer({ whenPlaying: () => reader.playing && reader.pause() });
 initInstall();
 initLively();
+initStoryPages();
 afterSignIn();
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.

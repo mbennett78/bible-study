@@ -29,6 +29,7 @@ import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
+import { storyReady, turnButtons } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
@@ -188,6 +189,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
         : null;
     syncNarrator(null);
     applyVerseMarks(book, chapter);
+    storyReady();
     restorePlace();
     setFollowKey("");
     setTimeout(updateFollow, 60);
@@ -388,7 +390,8 @@ export function renderPassageArt(book, chapter) {
   const quoted = /“/.test(svg + caption)
     ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
     : "";
-  el.innerHTML = `${svg}<p class="passage-caption">${esc(caption)}</p>${quoted}`;
+  const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
+  el.innerHTML = `${svg}${turning ? turnButtons(turning[1]) : `<p class="passage-caption">${esc(caption)}</p>`}${quoted}`;
   el.classList.toggle(
     "pinned",
     el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,

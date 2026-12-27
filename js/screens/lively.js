@@ -72,6 +72,10 @@ const giveHop = (el) => {
   el.addEventListener("animationend", (e) => e.target === el && el.classList.remove("sb-hop"));
 };
 
+// Sad, frightening and prayerful pages stay calm: nobody hops there.
+const SOLEMN =
+  /_(sad|weak|grief|sorrow|solemn|chained|imprisoned|cross|prayer|weeping|mourning|grieving|worried|troubled|afraid|frightened|kneeling|praying|carrying|fierce|angry)/;
+
 // In a picture book (js/art/picture-book.js), whoever is nearest the finger on the page that is
 // showing gives the hop.
 function hopInBook(book, x, y) {
@@ -79,9 +83,10 @@ function hopInBook(book, x, y) {
     const look = getComputedStyle(el);
     return look.visibility !== "hidden" && look.opacity > 0.5;
   });
+  if (!page || [...page.querySelectorAll("img")].some((img) => SOLEMN.test(img.getAttribute("src")))) return;
   let near = null,
     best = Infinity;
-  page?.querySelectorAll(".pb-look").forEach((el) => {
+  page.querySelectorAll(".pb-look").forEach((el) => {
     const r = el.getBoundingClientRect();
     const far = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2);
     if (far < r.height * 0.6 && far < best) [near, best] = [el, far];
