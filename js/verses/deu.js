@@ -88,7 +88,7 @@ export default {
       text: "\"Hear, O Israel: The LORD our God, the LORD is One.\" Jesus called this the greatest command. Moses says to talk about it at home, on the road, at bedtime and in the morning.",
       sides: { ask: "What does \"the LORD is one\" mean?",
         share: "Christians agree that there is only one God, and that Jesus called loving Him the greatest command. The Hebrew here is short, and it can be read in more than one way.",
-        differ: "Is this mainly about who God is, or about who Israel will be loyal to?",
+        differ: "One view says the verse is about who God is: there is only one. The other says it is about loyalty: Israel will have no other God.",
         views: [
           { say: "It says there is only one God", why: "The LORD is one, not many. Christians know this one God as Father, Son and Holy Spirit.", old: [["gill", "God \"is but one in nature and essence\""]] },
           { say: "It says the LORD alone is our God", why: "It is a promise to be loyal. Other nations had their gods, and Israel would worship no one but the LORD.", old: [] },
@@ -258,7 +258,7 @@ export default {
       text: "God will send someone who speaks His words. In Acts 3:22 Peter says that this is Jesus.",
       sides: { ask: "Who is the prophet like Moses?",
         share: "Christians agree with Peter and Stephen, who both said that this promise is about Jesus (Acts 3:22 and 7:37).",
-        differ: "Was Moses speaking of one person, or of all the prophets, with Jesus as the greatest?",
+        differ: "One view says Moses meant one person, Jesus. The other says he meant all the prophets, with Jesus as the greatest.",
         views: [
           { say: "Moses meant one person, Jesus", why: "He speaks of a single prophet, and Peter and Stephen both say who it is.", old: [["gill", "Jesus was like Moses \"in the miracles which he wrought\""]] },
           { say: "Moses meant all of God's prophets, and Jesus above all", why: "Moses goes on to explain how to test any prophet. So the promise covers Samuel, Isaiah and the rest, and Jesus completes it.", old: [] },

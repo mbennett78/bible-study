@@ -27,9 +27,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
     ],
     why: "Some readers find Nahum's celebration over an enemy's fall hard to square with Jonah's message of mercy for Nineveh.",
     views: [
-      ["Two sides of one God", "Many note that Nineveh repented under Jonah but returned to great cruelty. Nahum shows that God's patience has a limit and that He defends the oppressed.", ["robertson", "baker2"]],
-      ["Comfort for victims", "Others stress that Nahum (whose name means \"comfort\") wrote for a people crushed by Assyria; the book assures victims that evil will not have the last word.", ["smithR"]],
-    ],
+      ["Mercy first, then justice", "Nineveh turned to God in Jonah's day, then went back to great cruelty. Nahum says that God's patience has a limit. That was a comfort to the people Assyria had crushed.", ["robertson", "baker2"]]],
     common: "Both books affirm God is \"slow to anger\" (Jonah 4:2; Nahum 1:3) and both mercy and justice belong to Him.",
     bg: [
       ["The fall of Nineveh", "Nahum announces the end of Nineveh, Assyria's capital, which had crushed many nations. It fell to the Babylonians and Medes in 612 BC. Yet Nahum also says, \"The LORD is good, a stronghold in the day of distress\" (1:7).", "strong", ["robertson", "kitchen"]],

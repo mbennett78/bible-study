@@ -172,9 +172,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
     ],
     why: "The book ends not in triumph but with the people falling back into the same sins. Scholars discuss what the ending is meant to teach.",
     views: [
-      ["Reform must keep going", "Many read the ending as a realistic picture: renewal is not a one-time event, and faithful leaders must keep calling God's people back.", ["kidner", "breneman"]],
-      ["Pointing beyond itself", "Others see the unfinished ending as showing that walls and laws alone cannot change hearts, preparing for the new covenant promised by the prophets.", ["williamsonEN", "fensham"]],
-    ],
+      ["People keep needing God to change them", "The walls were up and the promises were made, but the people slipped back. Leaders have to keep calling people back to God. Christians also see it pointing to the new covenant, when God writes His law on hearts (Jeremiah 31:33).", ["kidner", "breneman"]]],
     common: "Both readings agree that Nehemiah's faithfulness is an example and that true change needs God's work in the heart.",
     bg: [
       ["Back to old ways", "When Nehemiah returned after a time away, he found Tobiah, an enemy, living in a temple storeroom, the Levites unpaid, and merchants selling on the Sabbath. He threw out Tobiah's things and shut the city gates on the Sabbath (13:8, 19). Reform needs to be kept up.", "good", ["williamsonEN", "fensham"]],

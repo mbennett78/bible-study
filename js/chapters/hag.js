@@ -41,9 +41,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["verhoef", "baldwin"] }
     ],
     why: "Haggai 2:7 is translated in two ways.",
     views: [
-      ["\"The desire of all nations\"", "Older translations read it as a person, \"the nations, and they will come,\" and many have seen a promise of the Messiah.", ["baldwin"]],
+      ["\"The desire of all nations\"", "The King James Version reads \"the desire of all nations shall come.\" Many read that as a person, and see a promise of the Messiah.", ["baldwin"]],
       ["\"The treasures of all the nations\"", "Many newer translations read \"the treasures of all nations,\" since the verb is plural and verse 8 speaks of silver and gold.", ["verhoef", "smithR"]],
     ],
+    differ: "One view says the verse points to a person, the Messiah. The other says it means the treasures nations will bring to the temple.",
     common: "Both readings agree God would fill the rebuilt temple with a glory greater than Solomon's.",
     bg: [
       ["The glory of the latter house", "Older people who remembered Solomon's temple saw the new one as \"nothing\" (2:3). God promised, \"The latter glory of this house will be greater than the former\" (2:9). Jesus Himself later taught in this rebuilt temple, expanded by Herod.", "good", ["verhoef", "baldwin"]],

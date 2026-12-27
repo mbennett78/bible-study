@@ -397,6 +397,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["Both are true", "Many hold that Chronicles adds a real episode Kings left out, noting that Assyrian records list \"Manasseh king of Judah\" as a vassal, so a summons to Babylon fits.", ["thompson", "selman", "kitchen"]],
       ["Chronicles' theme of repentance", "Others think the Chronicler shaped the account to show his main theme, that God forgives those who humble themselves, while drawing on older sources.", ["japhet", "williamson"]],
     ],
+    differ: "One view says Manasseh really was captured and repented, and Kings just left it out. The other says the writer of Chronicles shaped the story to teach about repentance.",
     common: "All agree on the message: God hears even the worst sinner who humbles himself, though the damage done to others can last.",
     bg: [
       ["Manasseh's prayer", "Chronicles alone tells that Manasseh, taken captive, humbled himself and prayed, and God restored him (33:12-13). His prayer was \"written in the Records of the Seers\" (33:19). A later writing called the Prayer of Manasseh, included in some Bibles' Apocrypha, imagines its words.", "good", ["selman", "japhet"]],
