@@ -153,7 +153,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
     if (!store.get("wordTipSeen") && store.get("wordTap") !== false) {
       readerEl.insertAdjacentHTML(
         "afterbegin",
-        `<p class="word-tip">💡 Tap any word to see what it means and the ${BOOK_BY_ID[book].testament === "OT" ? "Hebrew" : "Greek"} behind it. Tap a verse number to highlight or bookmark the verse. <button type="button" class="quiet-link">Got it</button></p>`,
+        `<p class="word-tip">💡 Tap any word for its meaning, or a verse number to highlight the verse. <button type="button" class="quiet-link">Got it</button></p>`,
       );
       readerEl.querySelector(".word-tip button").addEventListener("click", () => {
         store.set("wordTipSeen", true);
@@ -355,7 +355,7 @@ export function notesFor(book, chapter) {
         ref: x.ref,
         head: x.head,
         html: x.html,
-        text: `What they share: ${ways[i].sides.share} Where they differ: ${ways[i].sides.differ} ${ways[i].sides.views.map((w) => `${w.say}.`).join(" ")}`,
+        text: `${ways[i].sides.views.map((w) => w.say.replace(/\.?$/, ".")).join(" ")} Where they agree: ${ways[i].sides.share} Where they differ: ${ways[i].sides.differ}`,
       })),
     };
     // The chapter's own views stay, unless a fuller note takes up the same question (`replaces`).

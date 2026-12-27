@@ -453,10 +453,10 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
       .join("");
   const today = (list) =>
     list?.length ? `<details><summary>Free teaching online</summary>${lessons(list)}</details>` : "";
-  // What the writers share comes first, then the difference in a sentence, then each view in turn.
+  // Each view in turn, then where they agree, then where they differ.
   const sides = (s) =>
     s
-      ? `<div class="sp-sides"><h4>What they share</h4><p>${esc(s.share)}</p><h4>Where they differ</h4><p>${esc(s.differ)}</p>${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}${lessons(w.today)}${more(w.src)}</details>`).join("")}</div>`
+      ? `<div class="sp-sides">${s.views.map((w) => `<details><summary>${esc(w.say)}</summary><p>${esc(w.why)}</p>${quotes(w.old)}${lessons(w.today)}${more(w.src)}</details>`).join("")}<h4>Where they agree</h4><p>${esc(s.share)}</p><h4>Where they differ</h4><p>${esc(s.differ)}</p></div>`
       : "";
   const refOf = (n) => `${chapter}:${n.v[0]}${n.v[1] > n.v[0] ? `-${n.v[1]}` : ""}`;
   const keys = (n) => [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])].map(([k]) => k);

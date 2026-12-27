@@ -36,7 +36,7 @@ export default {
       sides: {
         ask: "What does \"from faith to faith\" mean?",
         share: "All of these writers agree on the main point. We are made right with God by trusting Him, and not by earning it. They differ only on how to explain a short phrase.",
-        differ: "Is Paul talking about how one person is made right with God, or about how faith spreads from person to person?",
+        differ: "One view says Paul means how one person is made right with God, by faith from start to finish. The other says he means faith spreading from person to person.",
         views: [
           { say: "It means faith from start to finish", why: "Faith is the only way in, and it is open to all who have faith. Paul goes on to say that God's righteousness comes \"through faith in Jesus Christ to all who believe\" (3:22).", old: [
             ["ironside", "\"On the principle of faith to those who have faith.\""],
@@ -95,7 +95,7 @@ export default {
       sides: {
         ask: "Who are the Gentiles who do what the Law says?",
         share: "All agree that God has given every person some sense of right and wrong, and that He will be perfectly fair to people who never had the Bible.",
-        differ: "Are these people who don't know Christ, or people who do?",
+        differ: "One view says these people don't know Christ. The other says they already trust Him.",
         views: [
           { say: "They are people who have never had the Bible, but have a conscience", why: "They sometimes do what is right without being told. Paul says they do it \"by nature\" and calls their conscience a witness (2:14-15).", old: [
             ["ironside", "\"Men will be judged by the light they have had, not by the light they never knew.\""],
@@ -159,7 +159,7 @@ export default {
       sides: {
         ask: "If we are saved by faith, where do obeying and baptism fit?",
         share: "All of these writers agree that Christ's death saves us, that it is God's gift, and that we could never earn it. They also agree that real faith does not stay still. It leads a person to follow Jesus.",
-        differ: "Are we made right with God before we are baptized, or as we are baptized?",
+        differ: "One view says we are made right with God before we are baptized. The other says it happens as we are baptized.",
         views: [
           { say: "We are made right with God the moment we trust Christ", why: "Obeying Him, with baptism, comes next because we belong to Him. Paul says a person is justified by faith \"apart from works of the Law\" (3:28).", old: [
             ["ironside", "\"God justifies first, then He enables the justified one to walk in practical righteousness\" (on 3:24)."],
@@ -187,7 +187,7 @@ export default {
       sides: {
         ask: "Do Paul and James agree about Abraham?",
         share: "Yes, these writers say they do. Paul and James both quote Genesis 15:6. Both say Abraham truly trusted God, and that his trust showed in his life (James 2:21-23).",
-        differ: "Does obeying come after saving faith, or is it inside it?",
+        differ: "One view says obeying comes after saving faith and shows that it is real. The other says obeying is already inside the faith that saves.",
         views: [
           { say: "Faith alone makes us right with God, and obeying shows it is real", why: "Paul speaks of the first and James of the second. Abraham was counted righteous in Genesis 15, years before he offered Isaac in Genesis 22.", old: [
             ["wesley", "Abraham \"was not justified by works, but by faith only\" (on 4:5)."],
@@ -273,7 +273,7 @@ export default {
       sides: {
         ask: "What did we receive from Adam?",
         share: "All of these writers agree that sin and death came into the world through Adam, that every person needs a Savior, and that what Jesus did is greater than what Adam did. They also have a tender hope for little children who die.",
-        differ: "Are we born guilty of Adam's sin, or only responsible for our own?",
+        differ: "One view says we are born sinful and share in Adam's fall. The other says we are responsible only for our own sins.",
         views: [
           { say: "We are born sinful, and we share in Adam's fall", why: "He stood for the whole human family, and we sin because of the nature we got from him. Paul says that \"through the disobedience of the one man the many were made sinners\" (5:19).", old: [
             ["ironside", "All were \"part of a fallen race.\" Of children who died he quotes, \"They died, for Adam sinned; they live, for Jesus died.\""],
@@ -316,7 +316,7 @@ export default {
         replaces: true,
         ask: "What does baptism do?",
         share: "All of these writers take baptism seriously, because Jesus told us to do it (Matthew 28:19). They agree that it joins us to the story of His death and rising, that Christ is the one who saves, and that it should lead to a new way of living.",
-        differ: "Does baptism show that we have been joined to Christ, or is it when we are joined to Him?",
+        differ: "One view says baptism shows that we have already been joined to Christ. The other says it is when we are joined to Him.",
         views: [
           { say: "Baptism shows what God has already done", why: "A person is joined to Christ by trusting Him, and baptism acts it out for everyone to see. Paul has just said that we are made right with God by faith (5:1).", today: [{ who: "John Piper", say: "We are joined to Christ through faith, and baptism is the picture that follows.", url: "https://www.desiringgod.org/interviews/is-baptism-necessary-for-salvation" }], old: [
             ["ironside", "\"In my baptism I confess that I have died to the old life.\""],
@@ -390,7 +390,7 @@ export default {
         replaces: true,
         ask: "Who is Paul describing here?",
         share: "All of these writers agree that knowing what is right does not give us the power to do it. Trying harder is not enough. The rescue comes through Jesus, by His Spirit.",
-        differ: "Is this a person without Christ, a Christian, or the whole nation of Israel?",
+        differ: "The question is who is speaking. The answers are Paul before he was a Christian, Paul as a Christian, a Christian who leans on rules, or the nation of Israel.",
         views: [
           { say: "This is Paul before he was a Christian", why: "He was trying to keep the Law by himself. He says he was \"sold as a slave to sin\" (7:14), but in chapter 6 believers have been set free from sin.", today: [{ who: "Thomas Schreiner", say: "This person is completely defeated, and the Spirit isn't mentioned, so it isn't the Christian life.", url: "https://www.thegospelcoalition.org/article/romans-7-does-not-describe-your-christian-experience/" }], old: [
             ["johnson", "Paul \"describes his condition before he became a Christian.\""],
@@ -493,7 +493,7 @@ export default {
       sides: {
         ask: "How does the Spirit show us we are God's children?",
         share: "All of these writers believe the Holy Spirit truly comforts God's children and helps them know whose they are. All of them expect a person led by the Spirit to live differently. They differ on how He tells us, and on how certain we can be in this life.",
-        differ: "Does the Spirit tell us through the Bible, by a direct sense in the heart, or in a way that gives hope but not certainty?",
+        differ: "The first view says the Spirit tells us through the Bible. The second says He also speaks directly to the heart. The third says He gives us hope, but not complete certainty.",
         views: [
           { say: "He tells us through the Bible and our changed lives", why: "We compare the two, and we can be sure. The Spirit gave us the Scriptures, and His fruit can be seen (Galatians 5:22-23).", old: [
             ["johnson", "The Spirit bears witness in the words of Scripture and by His fruit in our lives. Our own spirit then agrees."],
@@ -562,13 +562,13 @@ export default {
       sides: {
         ask: "Does God choose us, or do we choose Him?",
         share: "All of these writers believe Christ is the one who saves, by grace, through faith. All of them see God's plan here as sure, and its goal as making us like Jesus. They differ on what \"foreknew\" means.",
-        differ: "Did God's choice lead to our faith, did He see our faith ahead of time, or did He choose a people and invite everyone in?",
+        differ: "Calvinists say God's choice comes first and leads to faith. Arminians say God saw our faith ahead of time. The third view says He chose a people and invites everyone in, and the fourth says His choice and ours work together. Calvinists are named for John Calvin (1509 to 1564), and Arminians for Jacob Arminius (1560 to 1609). Many Churches of Christ and nondenominational readers use neither name.",
         views: [
-          { say: "God chose who would believe, and their faith comes from His choice", why: "He chose out of love alone, not because of anything He saw in them. In the Bible, \"know\" can mean to love and choose, as in Amos 3:2. No one drops out of the chain in these verses.", src: ["schreiner"], today: [{ who: "John Piper", say: "God's choice isn't based on faith He foresaw. It is what brings faith about.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [
+          { say: "Calvinist view: God chose who would believe, and their faith comes from His choice", why: "He chose out of love alone, not because of anything He saw in them. In the Bible, \"know\" can mean to love and choose, as in Amos 3:2. No one drops out of the chain in these verses.", src: ["schreiner"], today: [{ who: "John Piper", say: "God's choice isn't based on faith He foresaw. It is what brings faith about.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [
             ["calvin", "God's foreknowledge \"is not a bare prescience,\" only knowing ahead. It is His adopting of His children."],
             ["gill", "God's choice came first. It was not based on any \"foresight of the good works, holiness, faith, and perseverance of men,\" but on His own good pleasure."],
           ] },
-          { say: "God saw ahead who would choose to believe, and planned their future", why: "\"Foreknew\" can simply mean to know ahead of time, and Paul names it before \"predestined.\" Each person's answer to God is really their own.", src: ["dunn", "moo"], old: [
+          { say: "Arminian view: God saw ahead who would choose to believe, and planned their future", why: "\"Foreknew\" can simply mean to know ahead of time, and Paul names it before \"predestined.\" Each person's answer to God is really their own.", src: ["dunn", "moo"], old: [
             ["johnson", "God saw ahead who would love Him. \"The only thing predestinated, or foreordained, is that those who love God as revealed in Christ shall become Christlike.\""],
             ["mcgarvey", "God foreknew that \"a certain class yet to be born would accept\" His salvation, and planned glory for them."],
           ] },
@@ -625,7 +625,7 @@ export default {
         replaces: true,
         ask: "Can a believer turn away and be lost?",
         share: "All of these writers believe Christ is the one who saves, by grace, through faith, and that no person, power or hardship can take us from His love. They also agree that a saved person keeps turning from sin and following Him. That changed life grows out of His grace. It does not earn it. They differ on what it means when someone who once believed turns back to a life of sin and stays there.",
-        differ: "When someone who believed turns away for good, were they never saved, or were they saved and then lost it?",
+        differ: "One view says a person who turns away for good was never saved. The other says the person was saved and then lost it. Calvinists hold the first, and so do many Baptists. Many Arminians and many in Churches of Christ hold the second.",
         views: [
           { say: "That person was never truly saved, because Jesus keeps everyone He saves", why: "Real faith lasts. Jesus said no one can snatch His sheep out of His hand (John 10:28), and John wrote of some who left, \"they did not belong to us\" (1 John 2:19).", today: [{ who: "John Piper", say: "Those who are truly born again hold on to the end, because God holds on to them.", url: "https://www.desiringgod.org/messages/when-is-saving-repentance-impossible" }], old: [
             ["spurgeon", "Of those God has called he says, \"nothing can divide thee from His love.\" A person God has called, he adds, can say, \"Lord, help me to be holy\" (on 8:30)."],
@@ -665,9 +665,9 @@ export default {
         replaces: true,
         ask: "What kind of choosing is Paul talking about?",
         share: "Everyone here agrees that God is always fair, that no one can demand His mercy or earn it, and that all who call on Jesus will be saved (10:13). Christians who love the Bible have read this chapter differently for a very long time.",
-        differ: "Is God choosing who will be saved, choosing people for a task, or choosing everyone who believes?",
+        differ: "Calvinists say God is choosing who will be saved. The second view says He is choosing nations and people for a task. Arminians say He is choosing everyone who believes. Many Churches of Christ and nondenominational readers use neither name.",
         views: [
-          { say: "God chooses who will be saved, only because of His mercy", why: "No one deserves it, so no one is treated unfairly. Paul says \"it does not depend on man's desire or effort, but on God's mercy\" (9:16).", today: [{ who: "John Piper", say: "God's mercy is His to give freely, and that is why anyone at all is saved.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [
+          { say: "Calvinist view: God chooses who will be saved, only because of His mercy", why: "No one deserves it, so no one is treated unfairly. Paul says \"it does not depend on man's desire or effort, but on God's mercy\" (9:16).", today: [{ who: "John Piper", say: "God's mercy is His to give freely, and that is why anyone at all is saved.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [
             ["spurgeon", "If God looks on us, \"it will be His own free act of undeserved goodness.\""],
             ["gill", "God's purpose \"stands firm.\" It does not rest on our works."],
           ] },
@@ -675,7 +675,7 @@ export default {
             ["johnson", "\"This election was not to eternal salvation, but to become the head of a people.\""],
             ["ironside", "\"The passage has to do entirely with privilege here on earth.\""],
           ] },
-          { say: "God chooses everyone who believes", why: "He is free to decide whom He will have mercy on, and He has told us who that is. Paul ends the chapter with faith (9:30-33), and chapter 10 invites everyone.", old: [
+          { say: "Arminian view: God chooses everyone who believes", why: "He is free to decide whom He will have mercy on, and He has told us who that is. Paul ends the chapter with faith (9:30-33), and chapter 10 invites everyone.", old: [
             ["wesley", "The vessel for honor is \"the believer\" (on 9:21)."],
           ] },
         ],
@@ -712,7 +712,7 @@ export default {
       sides: {
         ask: "When someone says yes to Jesus, what does that look like?",
         share: "Everyone here agrees that Jesus is Lord, that God raised Him from the dead, and that anyone who truly trusts Him will be saved. They all want faith that is real, not just words.",
-        differ: "Is a person saved when they believe and say so, or when that faith goes on to baptism?",
+        differ: "One view says a person is saved when they believe and say so. The other says it is when that faith goes on to baptism.",
         views: [
           { say: "You are saved when you trust Jesus and tell Him so", why: "Many people do this in a prayer. Paul puts it in one sentence: confess, believe, \"you will be saved\" (10:9).", old: [
             ["ironside", "It is \"the soul's confession to God Himself that he takes Jesus as Lord.\""],
@@ -771,7 +771,7 @@ export default {
         replaces: true,
         ask: "What does \"all Israel will be saved\" mean?",
         share: "Everyone here agrees that God keeps His promises, that He has not stopped loving the Jewish people, and that all who are saved are saved through Jesus.",
-        differ: "Does Israel here mean the Jewish people in the future, all of God's people, or Jewish believers in every age?",
+        differ: "The question is who Israel is here. The answers are the Jewish people in the future, all of God's people, or Jewish believers in every age.",
         views: [
           { say: "A great many Jewish people will come to trust Jesus one day", why: "Israel means the nation, as it does in the verse before. Paul speaks of a \"hardening in part\" that lasts only \"until\" the fullness of the Gentiles comes in (11:25).", today: [{ who: "John Piper", say: "Paul means a future turning of Israel as a people to Jesus.", url: "https://www.desiringgod.org/articles/five-reasons-i-believe-romans-11-26-means-a-future-conversion-for-israel" }], old: [
             ["johnson", "\"Finally all Israel would come to Christ\" (on 11:1)."],

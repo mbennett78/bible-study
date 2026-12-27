@@ -4,7 +4,6 @@ import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { onSwipeLeft } from "../core/swipe.js";
 import { undoKeeper } from "./delete-line.js";
-import { setMargin } from "./drawers.js";
 import { loosePics, openEntry, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
 import { quest } from "./games.js";
 import { lockNowButton, notesLocked, openEntries, unlockForm, whatLocks } from "./journal-lock.js";
@@ -20,7 +19,6 @@ import {
   timeOf,
 } from "./journal.js";
 import { fmtDate, keyRef } from "./my-reading.js";
-import { showView } from "./navigation.js";
 import { printEntries } from "./note-paper.js";
 import { chaptersOf, drawPassagePick, isPicked, passageOrder, pickedWords } from "./note-passages.js";
 import { norm } from "./passage-picker.js";
@@ -323,11 +321,4 @@ export function initMyNotes() {
   document
     .querySelectorAll("[data-open-games]")
     .forEach((b) => b.addEventListener("click", () => quest.open()));
-  // Quick links at the top of the side margin: notes, journal and games one tap away.
-  document.querySelectorAll("[data-margin-go]").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (window.innerWidth < 1000) setMargin(false);
-      if (b.dataset.marginGo) showView(b.dataset.marginGo);
-    }),
-  );
 }

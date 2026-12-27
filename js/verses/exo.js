@@ -371,7 +371,7 @@ export default {
       text: "The first commands are about God. Have no other gods, don't make idols, honor His name, and keep a day of rest. First, though, God reminds them that He already set them free.",
       sides: { ask: "What about the day of rest?",
         share: "Christians agree that God rested on the seventh day, that rest is a gift, and that it's good to worship God together.",
-        differ: "Does this command still bind Christians, and if it does, on which day?",
+        differ: "The first view says the Sabbath command ended with the Law of Moses. The other two say it still stands, and they disagree about the day: Sunday or Saturday.",
         views: [
           { say: "The Sabbath command does not bind Christians", why: "It was a shadow, and Jesus is the real rest it pointed to (Colossians 2:16-17). Christians meet on Sunday because Jesus rose on that day, and not because Sunday is the Sabbath (Acts 20:7).", today: [{ who: "Scott Hubbard", say: "Jesus gives the rest that the Sabbath pointed to. A weekly day of rest is still wise.", url: "https://www.desiringgod.org/articles/should-christians-keep-the-sabbath" }], old: [] },
           { say: "The command still stands, and Sunday is now the day", why: "It is one of the ten, so one day in seven still belongs to God. The day moved when Jesus rose.", today: [{ who: "James Dennison Jr.", say: "The command asks for one day in seven. The resurrection made it the first day.", url: "https://learn.ligonier.org/articles/the-perpetuity-and-change-of-the-sabbath" }], old: [] },

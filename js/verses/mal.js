@@ -42,7 +42,7 @@ export default {
       text: "God says, \"Return to Me, and I will return to you.\" The people had stopped bringing a tenth of what they had, which fed the priests and people in need. God says to try Him and see if He won't open the windows of heaven.",
       sides: { ask: "Should Christians give a tenth today?",
         share: "Christians agree that everything we have comes from God, and that He loves it when people give gladly.",
-        differ: "Does God still ask for a tenth, or does He leave the amount to each person?",
+        differ: "One view says God still asks for a tenth. The other says He leaves the amount to each person.",
         views: [
           { say: "Yes, a tenth is still what God asks, as a place to start", why: "Abraham gave a tenth long before the law of Moses, and Jesus spoke of it with approval (Matthew 23:23).", today: [{ who: "William Barcley", say: "The tenth is older than the law, and Jesus never set it aside.", url: "https://www.thegospelcoalition.org/article/bible-commands-christians-to-tithe/" }], old: [] },
           { say: "No, Christians have no set amount", why: "The tenth was part of Israel's law and paid for its priests. The New Testament asks each person to decide and to give gladly (2 Corinthians 9:7). For some that will be more than a tenth.", today: [{ who: "Thomas Schreiner", say: "Tithing isn't commanded for Christians, but generous giving is. Many should give more than a tenth.", url: "https://www.thegospelcoalition.org/article/7-reasons-christians-not-required-to-tithe/" }], old: [] },

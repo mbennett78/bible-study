@@ -8,10 +8,10 @@
 // with a Baptist, Church of Christ or nondenominational voice where there is a real one.
 //
 //   v:     [first verse, last verse]
-//   sides: where faithful writers differ. What they share comes first, then each side in its own
-//          words, with no winner named:
+//   sides: where faithful writers differ. Each side comes in its own words, then where they agree
+//          and where they differ, with no winner named:
 //          { ask, share, differ, views: [{ say, why, src, today, old }] }.
-//          `differ` puts the difference in one sentence. `say` is the whole view in one plain
+//          `differ` says where the views part, plainly and not as a question. `say` is the whole view in one plain
 //          sentence, clear enough to tell apart from the others without opening it, and `why` is
 //          its reason. These same entries make up the chapter's Scholars and views.
 //          src names today's scholars from the chapter's own source list in notes.js.

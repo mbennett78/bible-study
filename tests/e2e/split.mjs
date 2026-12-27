@@ -363,9 +363,14 @@ try {
       await tap('[data-tab="views"]');
       await page.waitForTimeout(200);
       check(
-        `${label}: Scholars and views starts with what they share`,
+        `${label}: Scholars and views gives each view, then where they agree and differ`,
         (await page.$$("#refPanel .sp-sides")).length === 3 &&
-          /What they share/.test(await page.textContent("#refPanel .sp-sides h4")),
+          /^Where they agree$/.test(await page.textContent("#refPanel .sp-sides h4")) &&
+          (
+            await page.textContent(
+              "#refPanel .sp-sides > :first-child summary, #refPanel .sp-sides > summary",
+            )
+          ).length > 0,
       );
       check(
         `${label}: the top line sits at the top, alone, then Different Christian views`,

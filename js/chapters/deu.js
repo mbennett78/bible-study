@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_jews_jesus: { text: "What Do Jews Believe About Jesus?, My Jewish Learning", url: "https://www.myjewishlearning.com/article/what-do-jews-believe-about-jesus/" },
   web_yale_hammurabi: { text: "The Code of Hammurabi, in English, Yale Law School", url: "https://avalon.law.yale.edu/ancient/hamcode.asp" },
   web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
   web_shema: { text: "The Shema, My Jewish Learning", url: "https://www.myjewishlearning.com/article/the-shema/" },
@@ -127,7 +128,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
     bg: [
       ["A small, very old paper", "People have carried these words for a long time. A scrap called the Nash Papyrus, from Egypt, has the Ten Commandments and \"Hear, O Israel\" on it (6:4). It is about 2,100 years old. Before the Dead Sea Scrolls were found, it was the oldest piece of Hebrew Bible text known.", "strong", ["web_nash"]],
     ],
-    views: [["The Shema (6:4-9)", "Jewish people call these verses the Shema, from the Hebrew word for \"hear.\" Many say them every morning and evening, as verse 7 describes, and often again at bedtime. For many Jewish people these are the most important words of their faith.", ["web_shema"], true]],
+    views: [["The Shema (6:4-9)", "Jewish people call these verses the Shema, from the Hebrew word for \"hear.\" Many say them every morning and evening, as verse 7 describes. For many Jewish people these are the most important words of their faith. They believe that God is one and could not also be a man. Christians also believe in one God, and believe that He is Father, Son and Holy Spirit.", ["web_shema", "web_jews_jesus"], true]],
     v: [
       ["6:4", "The Shema", "\"Hear\" (shema) begins Judaism's central confession, still prayed morning and evening."],
       ["6:5", "With all your heart", "Jesus calls this the great and foremost commandment (Matthew 22:37-38)."],
@@ -212,6 +213,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
       ["From Moses", "Others hold the book records Moses' own words, noting its treaty form, its setting before the conquest, and that it does not name Jerusalem.", ["kitchen", "merrill"]],
       ["Found and renewed under Josiah", "Many hold that the \"book of the law\" found in Josiah's day was Deuteronomy, at least in its main form, written or edited not long before.", ["wright"]],
     ],
+    differ: "One view says these are Moses' own words from before Israel entered the land. The other says most of the book was written about 600 years later, near King Josiah's time.",
     common: "Both views agree Deuteronomy shaped Israel's worship deeply, that Josiah's reform rested on it, and that Jesus quoted it more than almost any other book.",
     bg: [
       ["The place God chooses", "Instead of worshiping at every hilltop shrine like the Canaanites, Israel was to bring offerings to \"the place the LORD your God will choose\" (12:5). Later this became Jerusalem, where Solomon built the temple.", "good", ["craigie", "merrill"]],
@@ -288,7 +290,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
   },
   18: {
     intro: "The priests and Levites live from the offerings. Israel must not practice the occult ways of Canaan: divination, sorcery, mediums or consulting the dead. Instead, God will raise up a prophet like Moses: \"I will put My words in his mouth.\" A prophet whose words do not come true has not spoken for God.",
-    views: [["A prophet like Moses (18:15-18)", "Some Muslim writers understand this promise to be about Muhammad, whom Muslims honor as a prophet along with Moses and Jesus.", ["web_prophet"], true]],
+    views: [["What some Muslim writers believe", "Some Muslim writers say that this prophet is Muhammad. Muslims believe that Moses and Jesus were prophets too. The New Testament says that the prophet is Jesus (Acts 3:22-26).", ["web_prophet"], true]],
     v: [
       ["18:10-11", "Detestable things", "Fortune-telling and contacting the dead are forbidden."],
       ["18:15", "A prophet like me", "Peter and Stephen say this prophet is Jesus (Acts 3:22; 7:37)."],
@@ -511,6 +513,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
       ["Added by Joshua or another", "Most who hold that Moses wrote the Torah say Joshua or another inspired writer added this final chapter, and perhaps a few notes like \"to this day.\"", ["merrill", "craigie"]],
       ["Written much later", "Others see the phrase \"since that time no prophet has risen in Israel like Moses\" as written long afterward, as part of a later final edition.", ["wright"]],
     ],
+    differ: "One view says Moses wrote the rest, and someone like Joshua added this chapter soon after he died. The other says it was written much later.",
     common: "All agree the chapter honors Moses as the greatest prophet of the old covenant and points ahead to the greater Prophet God promised.",
     bg: [
       ["Moses' death on Nebo", "From Mount Nebo, across the Jordan from Jericho, Moses saw the promised land, and there he died. God buried him, \"and no one to this day knows the location of his grave\" (34:6). Jewish tradition says Joshua wrote this last chapter.", "good", ["craigie", "merrill"]],
