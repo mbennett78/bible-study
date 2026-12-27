@@ -200,18 +200,16 @@ try {
   );
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
-  // Phone: the bottom bar stays the same; Notes is in the ☰ menu.
+  // Phone: Notes is on the bottom bar.
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await setup(c2);
   const p2 = await c2.newPage();
   await p2.goto(site.url);
   await p2.waitForTimeout(900);
   check("Notes is on the phone's bottom menu", await p2.isVisible(".tabbar [data-view=notes]"));
-  await p2.click("#menuBtn");
-  await p2.waitForTimeout(300);
-  await p2.click("[data-go-view=notes]");
+  await p2.click(".tabbar [data-view=notes]");
   await p2.waitForTimeout(400);
-  check("phone: Notes opens from the menu", await p2.isVisible("#view-notes"));
+  check("phone: Notes opens from there", await p2.isVisible("#view-notes"));
   await c2.close();
 } catch (e) {
   stopped = e;

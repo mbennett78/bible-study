@@ -126,7 +126,7 @@ try {
     ["stage", /Written by/],
     ["xref", /Key passages/],
     ["strongs", /Names of God/],
-    ["search", /what a verse is about/],
+    ["search", /the lost sheep/],
     ["sources", /Look it up/],
     ["words", /Strong's/],
   ]) {
