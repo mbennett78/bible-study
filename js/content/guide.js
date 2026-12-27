@@ -70,7 +70,7 @@ export const GUIDE = [
     "📑 Everything I've written, on the Journal and Notes pages, lists it all by date like a table of contents. Search it, or put the oldest first. Tap one to read it, change it or print it. Tap its 🗑, or swipe it left, to delete it. Deleted something by mistake? Tap Undo. Print prints just what's on the list.",
     "Your words save as you type, even without a signal.",
     "Print your journal or notes as a little book, or send a copy to Google Docs.",
-    "Want privacy? Set a passcode in Settings, under Account, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
+    "Want privacy? Set a passcode in Settings, under Privacy, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
     "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My reading there for what you've read, your history and your saved verses.",
@@ -89,7 +89,7 @@ export const GUIDE = [
     "Sign in on any device and your reading, journal and notes follow you.",
     "The first time you tap a microphone button, your device asks to use the microphone. Tap Allow. It asks only once.",
     "Reading aloud and Buddy's voice need no permission. The app never asks for your location, contacts, camera or notifications.",
-    "Settings is a list of color buttons. Tap one, then tap the part you want. Each part shows what it's set to now, and this guide is under Help.",
+    "Settings is a short list of buttons, or type what you want in Find a setting. Under Appearance you see each change right away: tap Done to keep it, or ✕ to be asked first. This guide is under Help.",
     "Bigger words, bigger buttons and high contrast are under Appearance in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look there too: they come in groups, Animated (moving scenes), Classic, Portrait (calm paintings) and Seasonal. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
     "There is nothing to buy, ever. The app never sells anything.",
   ] },

@@ -15,7 +15,7 @@ export const LIBRARY = [
     people: [
       { id: "bibleproject", name: "BibleProject", who: "Short animated overviews", channel: "@bibleproject" },
       { id: "swindoll", name: "Chuck Swindoll", who: "A sermon on each book", channel: "@pastorchuckswindoll" },
-      { id: "wvbs", name: "World Video Bible School", who: "Half-hour lessons", channel: "worldvbs" },
+      { id: "wvbs", name: "World Video Bible School", who: "Half-hour lessons", channel: "@wvbs" },
     ],
   },
   {
@@ -26,7 +26,7 @@ export const LIBRARY = [
       { id: "comfort", name: "Ray Comfort", who: "Evangelist and author, Living Waters", channel: "@livingwaters" },
       { id: "redpen", name: "Red Pen Logic", who: "Tim Barnett answers online claims", channel: "@RedPenLogic" },
       { id: "mcadams", name: "Wes McAdams", who: "Minister and podcast host", channel: "@radicallychristian" },
-      { id: "wvbs", name: "World Video Bible School", who: "Bible classes, book by book", channel: "worldvbs" },
+      { id: "wvbs", name: "World Video Bible School", who: "Bible classes, book by book", channel: "@wvbs" },
       { id: "wretched", name: "Wretched", who: "Todd Friel, pastor and show host", channel: "@WretchedNetwork" },
     ],
   },

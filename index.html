@@ -289,18 +289,26 @@
       <div class="art-slot" data-art="scene"></div>
       <h1>Settings</h1>
 
-      <!-- Settings has seven groups. Each group holds a few parts that open with a tap.
-           js/screens/settings-layout.js folds the groups and fills in each part's current choice. -->
+      <!-- Settings is a short list of buttons (groups), sorted under four headings. A button opens a
+           page of its own, with a few parts that open with a tap. js/screens/settings-layout.js
+           makes the buttons and fills in each part's current choice. -->
+      <label class="set-find">
+        <span class="sr-only">Find a setting</span>
+        <input id="setFind" type="search" autocomplete="off" placeholder="Find a setting, like text size">
+      </label>
+      <div id="setFound" class="set-found" aria-live="polite"></div>
 
-      <!-- 1. Appearance: how everything looks -->
+      <h2 class="set-kind">Looks and reading</h2>
+
+      <!-- Appearance: how everything looks -->
       <h2 class="settings-group" id="sg-look" tabindex="-1">Appearance</h2>
       <details class="card set-part" id="lookCard" open>
-        <summary><h2>Look</h2><small data-now="look">Colors and pictures</small></summary>
+        <summary><h2 data-find="theme colors background">Look</h2><small data-now="look">Colors and pictures</small></summary>
         <div class="look-grid" id="lookGrid"></div>
       </details>
 
       <details class="card set-part">
-        <summary><h2>Words and buttons</h2><small data-now="words">Text size, bigger buttons</small></summary>
+        <summary><h2 data-find="font words letters">Text and button size</h2><small data-now="words">Bigger words and buttons</small></summary>
         <label class="field">Text size
           <input id="textSize" type="range" min="15" max="36" step="1">
         </label>
@@ -315,7 +323,7 @@
       </details>
 
       <details class="card set-part">
-        <summary><h2>Screen</h2><small data-now="screen">Light or dark, page width</small></summary>
+        <summary><h2 data-find="dark mode night">Light or dark, page width</h2><small data-now="screen">Light or dark, page width</small></summary>
         <label class="field">Light or dark screen
           <select id="theme">
             <option value="auto">Match my device</option>
@@ -334,7 +342,7 @@
       </details>
 
       <details class="card set-part">
-        <summary><h2>Pictures and motion</h2><small data-now="pictures">Lively, still or text only</small></summary>
+        <summary><h2 data-find="animation graphics">Pictures and motion</h2><small data-now="pictures">Lively, still or text only</small></summary>
         <div class="qm-chips" id="lookGraphics"></div>
         <p class="muted small-print" id="lookGraphicsNote"></p>
       </details>
@@ -345,65 +353,7 @@
         <p class="muted small-print">The color of the big buttons, like Continue and Read aloud.</p>
       </details>
 
-      <!-- 2. Account: password, name, passcode, and the organizer's family tools -->
-      <h2 class="settings-group" id="sg-you" tabindex="-1">Account</h2>
-      <details class="card set-part" id="accountCard" open>
-        <summary><h2>Password and sign-in</h2><small>Password, email, sign out, delete</small></summary>
-        <div id="accountBody"><p class="muted small-print">Family sign-in isn't switched on yet. Once it is, everyone signs in with their own email, and this is where you'll see who's signed in and sign out.</p></div>
-      </details>
-
-      <details class="card set-part">
-        <summary><h2>Your name</h2><small data-now="you">What the app calls you</small></summary>
-        <label class="field">Your name
-          <span class="key-row"><input id="userName" type="text" autocomplete="given-name" placeholder="So the app can greet you" maxlength="40"><button type="button" class="small" id="saveUserName">Save</button></span>
-        </label>
-        <p class="small-print key-status" id="userNameMsg" role="status"></p>
-      </details>
-
-      <details class="card set-part" id="lockCard">
-        <summary><h2>Privacy and passcode</h2><small data-now="lock">Lock your journal or notes</small></summary>
-        <p class="small-print lock-status" id="lockStatus" role="status"></p>
-        <button type="button" class="small" id="lockChange" hidden>See, change or remove passcode</button>
-        <div id="lockFields">
-        <label class="field"><span id="lockLabel">New passcode</span>
-          <span class="key-row"><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" placeholder="4 to 8 digits" maxlength="8"><button type="button" class="small" id="lockShow" aria-pressed="false">Show</button></span>
-        </label>
-        <p class="lock-what">What it locks</p>
-        <label class="switch-row"><span>Lock my journal<small>Your days, prayers and thanks</small></span><input type="checkbox" role="switch" id="lockJournal"></label>
-        <label class="switch-row"><span>Lock my notes<small>Your study notes, class notes and notes on chapters</small></span><input type="checkbox" role="switch" id="lockNotes"></label>
-        <div class="row">
-          <button class="small" id="lockSet">Save passcode</button>
-          <button class="small" id="lockClear">Remove passcode</button>
-        </div>
-        </div>
-        <p class="muted small-print">The passcode hides what you lock on screen, so nobody else using this device can read, change or delete it here. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
-      </details>
-
-      <details class="card set-part" id="organizerBox" hidden>
-        <summary><h2>Family tools</h2><small>Only you can see these</small></summary>
-        <div id="organizerBody"></div>
-      </details>
-
-      <!-- 3. Buddy: the study buddy -->
-      <h2 class="settings-group" id="sg-buddy" tabindex="-1">Buddy</h2>
-      <details class="card set-part" id="buddyCard" open>
-        <summary><h2>Name, show or quiet him</h2><small data-now="buddy">What he does</small></summary>
-        <p class="muted small-print">Tap him any time to ask a question. Drag him anywhere you like, and he stays there.</p>
-        <div id="buddyToggles"></div>
-      </details>
-
-      <details class="card set-part">
-        <summary><h2>How he answers</h2><small data-now="answers">Regular, simple or deep</small></summary>
-        <label class="field">His answers
-          <select id="helperStyle">
-            <option value="">Regular</option>
-            <option value="simple">Simple words, short answers</option>
-            <option value="deep">More depth for serious study</option>
-          </select>
-        </label>
-      </details>
-
-      <!-- 4. Reading: what happens on the Read page -->
+      <!-- Reading: what happens on the Read page -->
       <h2 class="settings-group" id="sg-reading" tabindex="-1">Reading</h2>
       <details class="card set-part" id="versionCard" open>
         <summary><h2>Bible version</h2><small data-now="version">The one you read</small></summary>
@@ -440,7 +390,7 @@
         <button type="button" class="small" id="clearKnowledge">Clear my knowledge record</button>
       </details>
 
-      <!-- The organizer's app moves this part into Family tools (under Account); other members never see it. -->
+      <!-- The organizer's app moves this part into Family tools; other members never see it. -->
       <details class="card set-part" id="bibleTextCard">
         <summary><h2>Bible keys and versions</h2><small>Set up once</small></summary>
         <label class="field">API.Bible key
@@ -479,7 +429,73 @@
         </details>
       </details>
 
-      <!-- 5. Help: the guides and the tour -->
+      <h2 class="set-kind">You and your privacy</h2>
+
+      <!-- Account: password, email and name -->
+      <h2 class="settings-group" id="sg-you" tabindex="-1">Account</h2>
+      <details class="card set-part" id="accountCard" open>
+        <summary><h2>Password and sign-in</h2><small>Password, email, sign out, delete</small></summary>
+        <div id="accountBody"><p class="muted small-print">Family sign-in isn't switched on yet. Once it is, everyone signs in with their own email, and this is where you'll see who's signed in and sign out.</p></div>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>Your name</h2><small data-now="you">What the app calls you</small></summary>
+        <label class="field">Your name
+          <span class="key-row"><input id="userName" type="text" autocomplete="given-name" placeholder="So the app can greet you" maxlength="40"><button type="button" class="small" id="saveUserName">Save</button></span>
+        </label>
+        <p class="small-print key-status" id="userNameMsg" role="status"></p>
+      </details>
+
+      <!-- Privacy: the passcode, and what it locks -->
+      <h2 class="settings-group" id="sg-privacy" tabindex="-1">Privacy</h2>
+      <details class="card set-part" id="lockCard">
+        <summary><h2 data-find="lock private hide">Passcode</h2><small data-now="lock">Lock your journal or notes</small></summary>
+        <p class="small-print lock-status" id="lockStatus" role="status"></p>
+        <button type="button" class="small" id="lockChange" hidden>See, change or remove passcode</button>
+        <div id="lockFields">
+        <label class="field"><span id="lockLabel">New passcode</span>
+          <span class="key-row"><input id="lockCode" type="password" inputmode="numeric" autocomplete="off" placeholder="4 to 8 digits" maxlength="8"><button type="button" class="small" id="lockShow" aria-pressed="false">Show</button></span>
+        </label>
+        <p class="lock-what">What it locks</p>
+        <label class="switch-row"><span>Lock my journal<small>Your days, prayers and thanks</small></span><input type="checkbox" role="switch" id="lockJournal"></label>
+        <label class="switch-row"><span>Lock my notes<small>Your study notes, class notes and notes on chapters</small></span><input type="checkbox" role="switch" id="lockNotes"></label>
+        <div class="row">
+          <button class="small" id="lockSet">Save passcode</button>
+          <button class="small" id="lockClear">Remove passcode</button>
+        </div>
+        </div>
+        <p class="muted small-print">The passcode hides what you lock on screen, so nobody else using this device can read, change or delete it here. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
+      </details>
+
+      <!-- Family tools: only the organizer sees this button -->
+      <h2 class="settings-group" id="sg-family" tabindex="-1">Family tools</h2>
+      <details class="card set-part" id="organizerBox" hidden>
+        <summary><h2>Family tools</h2><small>Only you can see these</small></summary>
+        <div id="organizerBody"></div>
+      </details>
+
+      <h2 class="set-kind">Help and your study buddy</h2>
+
+      <!-- Buddy: the study buddy -->
+      <h2 class="settings-group" id="sg-buddy" tabindex="-1">Buddy</h2>
+      <details class="card set-part" id="buddyCard" open>
+        <summary><h2>Name, show or quiet him</h2><small data-now="buddy">What he does</small></summary>
+        <p class="muted small-print">Tap him any time to ask a question. Drag him anywhere you like, and he stays there.</p>
+        <div id="buddyToggles"></div>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2>How he answers</h2><small data-now="answers">Regular, simple or deep</small></summary>
+        <label class="field">His answers
+          <select id="helperStyle">
+            <option value="">Regular</option>
+            <option value="simple">Simple words, short answers</option>
+            <option value="deep">More depth for serious study</option>
+          </select>
+        </label>
+      </details>
+
+      <!-- Help: the guides and the tour -->
       <h2 class="settings-group" id="sg-help" tabindex="-1">Help</h2>
       <details class="card set-part guide-card" id="quickGuideCard" open>
         <summary><h2>Quick guide</h2><small>The few things you need</small></summary>
@@ -504,7 +520,9 @@
         <div id="newsList"></div>
       </details>
 
-      <!-- 6. This device: home screen, backup and set up -->
+      <h2 class="set-kind">The app</h2>
+
+      <!-- This device: home screen, backup and set up -->
       <h2 class="settings-group" id="sg-device" tabindex="-1">This device</h2>
       <details class="card set-part" id="installCard">
         <summary><h2>Home screen</h2><small>Open it like any other app</small></summary>
@@ -529,7 +547,7 @@
         <div id="setupCard"></div>
       </details>
 
-      <!-- 7. About: credits and privacy -->
+      <!-- About: credits and privacy -->
       <h2 class="settings-group" id="sg-about" tabindex="-1">About</h2>
       <details class="card set-part about-card" id="aboutCard" open>
         <summary><h2>About this app</h2><small>Credits and privacy</small></summary>
@@ -547,6 +565,14 @@
 
     </section>
   </main>
+
+  <!-- Asked when ✕ is tapped on Appearance after a change -->
+  <dialog id="saveLook" class="welcome-back" aria-labelledby="saveLookTitle">
+    <h2 id="saveLookTitle">Save your changes?</h2>
+    <p>You changed how the app looks.</p>
+    <button type="button" class="big-btn" data-keep>Save changes</button>
+    <button type="button" class="wb-new" data-put-back>Don't save</button>
+  </dialog>
 
   <!-- Book & chapter picker -->
   <dialog id="picker" aria-label="Choose a passage">
