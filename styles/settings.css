@@ -449,29 +449,55 @@ html[data-page-width="narrow"] { --reader-max: 30em; }
 .looks-count .bar { height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
 .looks-count .bar span { display: block; height: 100%; background: var(--accent); }
 
-/* Settings groups fold away: one tidy row each, with what's inside underneath. */
-details.set-group { margin: 0 0 10px; scroll-margin-top: 130px; }
+/* The list of settings: buttons in twos under a heading. One opened fills the page by itself. */
+.set-find { display: block; }
+.set-find input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.set-found { display: grid; gap: 6px; }
+.set-found:not(:empty) { margin-top: 8px; }
+.set-found p { margin: 4px; }
+.set-found button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.set-found small { color: var(--muted); }
+.set-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(8.4rem, 50% - 5px), 1fr)); gap: 10px; }
+.set-kind { grid-column: 1 / -1; margin: 14px 2px 0; font-size: 1.02rem; font-weight: 700; color: var(--text); }
+details.set-group { min-width: 0; }
+details.set-group:has(> #organizerBox[hidden]) { display: none; }
 details.set-group > summary {
   list-style: none;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: 10px 14px;
+  gap: 10px;
+  height: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
   border-radius: 16px;
   background: var(--tone);
   color: #fff;
 }
 details.set-group > summary::-webkit-details-marker { display: none; }
-details.set-group > summary::after {
-  content: "›";
-  margin-left: auto;
-  font-size: 1.6rem;
-  line-height: 1;
-  transition: transform .2s;
-}
-details.set-group[open] > summary::after { transform: rotate(90deg); }
 .sg-icon {
   flex: none;
   display: grid;
@@ -485,23 +511,53 @@ details.set-group[open] > summary::after { transform: rotate(90deg); }
 .sg-words { min-width: 0; }
 details.set-group > summary .settings-group {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
+  line-height: 1.2;
   text-transform: none;
   letter-spacing: 0;
   color: #fff;
   font-weight: 700;
-  scroll-margin-top: 80px;
 }
-details.set-group > summary small {
-  display: block;
+details.set-group > summary small { display: block; color: #fff; font-size: .84rem; line-height: 1.25; margin-top: 2px; }
+@media (max-width: 480px) {
+  details.set-group > summary { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .sg-icon { width: 34px; height: 34px; font-size: 1.2rem; }
+}
+
+/* A group that's open: only it shows, with ✕, its name and Done staying at the top. */
+.set-list:has(> details[open]) > :not(details[open]) { display: none; }
+#view-settings:has(.set-group[open]) > :not(.set-list) { display: none; }
+body[data-view="settings"]:has(.set-group[open]) #pageClose { display: none; } /* one ✕ at a time */
+details.set-group[open] { grid-column: 1 / -1; padding-bottom: 14px; }
+details.set-group[open] > summary { display: none; }
+.set-bar {
+  position: sticky;
+  top: var(--top-h, 60px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--tone);
   color: #fff;
-  font-size: .88rem;
-  line-height: 1.3;
-  margin-top: 2px;
 }
-details.set-group[open] { padding-bottom: 4px; }
-details.set-group[open] > summary { margin-bottom: 12px; }
-@media print { details.set-group > summary::after { display: none; } }
+.set-bar strong { flex: 1; min-width: 0; text-align: center; font-size: 1.12rem; }
+.set-bar button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / .18);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.set-bar .set-done-btn { padding: 0 14px; background: #fff; color: var(--tone); }
+.set-group .set-part { scroll-margin-top: calc(var(--top-h, 60px) + 76px); }
 
 /* Inside a group: a few parts, each a titled bar that opens. The bar shows the current choice. */
 .set-part { margin: 0 0 10px; padding: 0 14px; border: 2px solid var(--tone); border-radius: 16px; background: var(--surface); box-shadow: none; }
@@ -534,10 +590,7 @@ details.set-group[open] > summary { margin-bottom: 12px; }
 .set-part > summary h2 { margin: 0; font-size: 1.05rem; line-height: 1.25; align-self: end; }
 .set-part > summary small { grid-column: 1; align-self: start; font-size: .92rem; line-height: 1.3; overflow-wrap: anywhere; }
 
-/* Settings: Done at the end of each group, and a short "Saved ✓" note */
-.set-done { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 14px; }
-.set-done .set-done-btn { min-width: 10em; }
-.set-done small { color: var(--muted); font-size: .85rem; }
+/* Settings: a short "Saved ✓" note */
 .saved-note {
   position: fixed;
   left: 50%;
@@ -612,3 +665,6 @@ details.set-group[open] > summary { margin-bottom: 12px; }
   user-select: all;
   -webkit-user-select: all;
 }
+
+/* The question ✕ asks on Appearance: room for the pop-up's own ✕ beside the title */
+#saveLook h2 { padding: 0 48px; }

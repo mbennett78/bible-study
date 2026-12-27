@@ -12,6 +12,7 @@ import { markSplitBtn } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
 import { renderPath } from "./study-paths.js";
+import { closeSettingsGroups } from "./settings-layout.js";
 import { renderSermons } from "./sunday-sermons.js";
 
 // Shows one of the main pages. Step by step:
@@ -57,7 +58,10 @@ function closePage() {
 
 // Draws the page itself.
 function drawView(name) {
-  if (name !== "settings") closeLockCard();
+  if (name !== "settings") {
+    closeLockCard();
+    closeSettingsGroups();
+  }
   document.querySelector(".written-sheet[open]")?.close();
   savePlace();
   setRefDrawer(false);
