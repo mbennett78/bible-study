@@ -1,4 +1,4 @@
-// The reading page: opens a chapter, cleans up its text and marks it read.
+// The reading page: opens a chapter, and cleans up its text.
 import { friend, passageStrip } from "../art/art.js";
 import {
   bookNotesReady,
@@ -17,8 +17,9 @@ import { store } from "../core/store.js";
 import { bibleGatewayUrl, esvAudioUrl, getChapter, reportFums, saveAhead } from "../core/text.js";
 import { signedInUser } from "./account.js";
 import { resetChat } from "./buddy-chat.js";
-import { buddy, buddyFeelsPassage } from "./buddy-visits.js";
-import { celebrate, friendWhich, setFriendWhich } from "./celebrations.js";
+import { buddyFeelsPassage } from "./buddy-visits.js";
+import { friendWhich, setFriendWhich } from "./celebrations.js";
+import { initCompleted, updateDone } from "./completed.js";
 import { renderMargin } from "./drawers.js";
 import { setFollowKey, updateFollow } from "./follow-along.js";
 import { revealSetting } from "./settings-layout.js";
@@ -29,7 +30,7 @@ import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
 import { updateTriviaHint } from "./quick-check.js";
-import { driveOn, reader, syncNarrator, syncPlayBtn, updateDrive } from "./read-aloud.js";
+import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
 import { renderNotes } from "./resources.js";
 import { splitContent } from "./split.js";
@@ -100,7 +101,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
   document.title = `${BOOK_BY_ID[book].name} ${chapter} · Bible Study`;
   $("#gatewayLink").href = bibleGatewayUrl(version, book, chapter);
-  updateMarkRead();
+  updateDone();
   updateFavorite();
   updateVisitLine();
   updatePathBits();
@@ -286,34 +287,6 @@ export function sanitize(html) {
   return tpl.innerHTML;
 }
 
-// The Mark chapter read button shows whether it's been read.
-function updateMarkRead() {
-  const { book, chapter } = store.get("last");
-  const on = store.isRead(book, chapter);
-  $("#markRead").setAttribute("aria-pressed", String(on));
-  $("#markRead span").textContent = on ? "Read" : "Mark chapter read";
-}
-
-// Marks a chapter read, or not read, here and in the study they're following.
-export function toggleRead() {
-  const { book, chapter } = store.get("last");
-  const on = !store.isRead(book, chapter);
-  store.setRead(book, chapter, on);
-  const path = store.get("activePath");
-  if (path && pathIndex(path, book, chapter) >= 0) store.setPathRead(path, book, chapter, on);
-  updateMarkRead();
-  updatePathBits();
-  updateDrive();
-  renderMargin();
-  if (on && store.readCount(book) === BOOK_BY_ID[book].chapters) {
-    $("#triviaHint").textContent =
-      `You finished ${BOOK_BY_ID[book].name}! Take a quick check on ${BOOK_BY_ID[book].name}`;
-    $("#triviaBtn").classList.add("glow");
-    buddy.celebrate(`You finished ${BOOK_BY_ID[book].name}! I'm SO proud of you! 🎉`);
-  }
-  if (on) celebrate(store.readCount(book) === BOOK_BY_ID[book].chapters ? "big" : "small");
-}
-
 // Three ways to read: "Bible only" (the words, read-aloud and Mark read, nothing else),
 // "Study Bible" (study notes, the book introduction, pictures, trivia, journal and helper), or
 // "Split screen" (the words, with verse-by-verse notes beside or below them; see split.js).
@@ -432,8 +405,8 @@ export const setReadArmed = (value) => {
   readArmed = value;
 };
 
-// Connects the Mark chapter read button. Runs once, when the app starts.
+// Connects the Completed button and sets up the text. Runs once, when the app starts.
 export function initReader() {
-  $("#markRead").addEventListener("click", toggleRead);
+  initCompleted();
   syncStudyWords();
 }

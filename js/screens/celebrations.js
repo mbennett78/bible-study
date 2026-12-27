@@ -30,10 +30,11 @@ export function celebrate(size = "big") {
   confetti(size === "small" ? 50 : 120);
 }
 
-// A simple check mark, for people who have turned the animations off.
-function quietCheck() {
+// A simple check mark, for people who have turned the animations off. `host` is the open window, if there is
+// one, because nothing outside it can be seen.
+export function quietCheck(host = document.body) {
   const el = Object.assign(document.createElement("div"), { className: "quiet-check", textContent: "✓" });
-  document.body.append(el);
+  host.append(el);
   setTimeout(() => el.remove(), 1400);
 }
 
