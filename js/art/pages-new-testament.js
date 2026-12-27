@@ -405,12 +405,15 @@ const jairus = (chapter) =>
   ]);
 
 // Jesus rests by Jacob's well and asks a Samaritan woman for a drink (John 4:6-7). He tells her about
-// living water (4:14). She leaves her jar and tells the town, and they come (4:28-30).
+// living water (4:14). She leaves her jar and tells the town, and they come (4:28-30). An
+// official believes Jesus, and his son is healed from far away (4:46-53).
 const WELL = `<path d="M146 192 v-34 q 38 -12 76 0 v34 q -38 12 -76 0 Z" fill="#b5a692" stroke="#5b3a1e" stroke-width="2.2"/><ellipse cx="184" cy="158" rx="38" ry="9" fill="#4f7f97" stroke="#5b3a1e" stroke-width="2.2"/><path d="M148 174 q 36 12 72 0 M166 164 v12 M202 164 v12 M184 180 v14" fill="none" stroke="#7d6f5e" stroke-width="2"/>`;
 const well = (chapter) =>
-  storybook(chapter, "well", "Jesus is tired and rests beside a well. A woman comes for water, and He asks her for a drink. He tells her about living water that lasts forever. She leaves her jar and hurries to tell everyone, and they come to see Him.", [
+  storybook(chapter, "well", "Jesus is tired and rests beside a well. A woman comes for water, and He asks her for a drink. He tells her about living water that lasts forever. She leaves her jar and hurries to tell everyone, and they come to see Him. Later a father asks Jesus to heal his son, who is ill in another town. Jesus says the boy will live, and that very hour he gets better.", [
     { from: 1, words: "Jesus is tired and rests beside a well. He asks a woman for a drink, and tells her about living water.", seconds: 12, parts: [backdrop("woman_at_jacobs_well")] },
     { from: 28, words: "She leaves her jar and hurries to tell everyone, and they come to see Him.", seconds: 11, parts: [paint(sky("dusk")), paint(hills(110)), paint(cityWall(330, 146, 100, 48)), someone("jesus", 76, { size: 108 }), paint(`<g transform="translate(-40 0)">${WELL}</g>`), put("water_pitcher", 196, 198, 40), someone("mary_magdalene", 240, { size: 108, at: from(110, 45) }), someone("man_blue", 296, { flip: true, size: 98, y: 180, loop: "walk", at: from(110, 55) }), someone("youth_rust", 338, { flip: true, size: 92, y: 184, loop: "walk", wait: 1, at: from(110, 60) })] },
+    { from: 46, words: "In Cana, a royal official begs Jesus to come and heal his son, who is close to death in Capernaum.", seconds: 10, parts: [backdrop("official_pleads_for_son")] },
+    { from: 50, words: "Jesus tells him his son will live. The father believes Him and starts for home. The boy got well at that very hour, and the whole household believed.", seconds: 11, parts: [backdrop("official_son_recovers")] },
   ]);
 
 // One sheep of a hundred goes astray, and the shepherd looks for it and rejoices (Matthew 18:12-14).
