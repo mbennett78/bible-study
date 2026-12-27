@@ -6,7 +6,7 @@
 // Characters whose file holds three poses side by side: looking, talking, eyes closed.
 const POSES = new Set([
   "adam", "daniel", "daniel_worried", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
-  "jonah", "joseph", "lamb", "lion", "lion_fierce", "mary", "moses", "noah", "paul", "peter", "whale",
+  "jonah", "joseph", "lamb", "lion", "lion_fierce", "lion_calm", "mary", "moses", "noah", "paul", "peter", "whale",
 ]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
@@ -112,3 +112,7 @@ export function storybook(chapter, name, label, pages, rest) {
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
+
+// A chapter with one picture: a letter, a teaching, or one moment.
+export const onePicture = (label, words, place, options) => (chapter) =>
+  storybook(chapter, place, label, [{ from: 1, words, seconds: 11, parts: [backdrop(place, options)] }]);

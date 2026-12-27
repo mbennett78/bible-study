@@ -56,6 +56,7 @@
 | `js/screens/completed.js` | Checking a chapter off as completed, the sign at the top, and Undo |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
+| `js/buddy/buddybank.js`, `js/buddy/common-questions.js` | Buddy's saved answers, used when the month's questions run out or there's no internet: the app's own notes, places, word meanings and checked questions |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |
 | `js/screens/account-changes.js` | Changing the sign-in email, signing out everywhere, and deleting an account |
 | `js/screens/sermon-player.js` | Plays YouTube videos (sermons and the video library) inside the app, with a small window on the other pages |
