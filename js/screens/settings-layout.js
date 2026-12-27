@@ -111,7 +111,7 @@ function leaveGroup(box) {
     sheet.close();
     closeGroup(box, "Saved ✓");
   };
-  sheet.querySelector("[data-undo]").onclick = () => {
+  sheet.querySelector("[data-put-back]").onclick = () => {
     sheet.close();
     for (const k of LOOK_KEYS) store.set(k, lookBefore[k]);
     showSavedLook();

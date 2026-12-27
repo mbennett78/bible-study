@@ -156,7 +156,7 @@ try {
     !(await isShut()) && (await page.isVisible("#lookSelect")),
   );
   await page.click(x);
-  await page.click("#saveLook [data-undo]");
+  await page.click("#saveLook [data-put-back]");
   check(
     "Don't save puts everything back",
     (await isShut()) &&
