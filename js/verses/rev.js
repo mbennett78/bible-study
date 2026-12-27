@@ -5,11 +5,12 @@ export default {
       text: "John is given a message from Jesus for seven churches. God promises to bless people who read it and take it to heart.",
       sides: { replaces: true, ask: "How should we read this book?",
         share: "Christians agree on the main thing. Jesus wins, evil doesn't last, and God will live with His people. Faithful Christians read the pictures in different ways, and many use more than one of these.",
+        differ: "Is this book about the past, all of history, the future, or every age?",
         views: [
-          { say: "It was for John's own time", why: "The pictures were about Rome and the troubles that John's first readers were living through, and we learn from how God helped them.", old: [] },
-          { say: "It tells the story of the church", why: "The pictures follow the history of the church from John's day until Jesus comes back.", old: [["johnson", "\"The series of events began to unfold in a few years after John wrote, and has rolled on through all the centuries.\""]] },
-          { say: "It is mostly still ahead", why: "From chapter 4 on, most of the book is about what will happen just before Jesus returns.", src: ["thomasR"], old: [] },
-          { say: "It is true in every age", why: "The pictures show the fight between good and evil that every generation sees, and they show that God wins it.", src: ["beale"], old: [] },
+          { say: "Most of it has already happened", why: "The pictures were about Rome and the troubles that John's first readers were living through. We learn from how God helped them.", old: [] },
+          { say: "It has been happening all through history", why: "The pictures follow the story of the church in order, from John's day until Jesus comes back.", old: [["johnson", "\"The series of events began to unfold in a few years after John wrote, and has rolled on through all the centuries.\""]] },
+          { say: "Most of it is still ahead", why: "From chapter 4 on, the book tells what will happen just before Jesus returns.", src: ["thomasR"], old: [] },
+          { say: "It is true in every age", why: "The pictures aren't a timeline. They show the fight between good and evil that every generation sees, and they show that God wins it.", src: ["beale"], old: [] },
         ] },
       old: [
         ["johnson", "\"The numeral seven indicates fulness, perfection.\""],
@@ -310,10 +311,11 @@ export default {
       text: "Satan is locked up, and then he is gone for good.",
       sides: { replaces: true, ask: "What are the thousand years?",
         share: "Christians agree that Jesus is King, that He is coming back, that the dead will be raised, and that Satan will lose. The thousand years are only talked about in this one chapter.",
+        differ: "Does Jesus return before the thousand years, after them, or are they a picture of now?",
         views: [
-          { say: "Jesus comes first, and then He reigns", why: "Jesus returns, and after that He rules on the earth for a thousand years.", src: ["thomasR", "osborne"], old: [["gill", "He called it \"Christ's kingdom on earth, which shall last a thousand years\""]] },
-          { say: "It is a picture of right now", why: "The number stands for the long time between Jesus' first coming and His return, while He rules from heaven.", src: ["beale"], old: [] },
-          { say: "A golden age comes first", why: "The good news will spread until the world is full of peace, and then Jesus will come.", old: [["johnson", "\"All men shall hear and obey the gospel\""]] },
+          { say: "Jesus returns first, and then He rules on earth for a thousand years", why: "They read the chapters in order. He comes back in chapter 19, and the thousand years follow in chapter 20.", src: ["thomasR", "osborne"], old: [["gill", "He called it \"Christ's kingdom on earth, which shall last a thousand years\""]] },
+          { say: "The thousand years are now, while Jesus rules from heaven", why: "Numbers in this book are often pictures. This one stands for the whole time between His first coming and His return.", src: ["beale"], today: [{ who: "Sam Storms", say: "He changed his mind and now sees the thousand years as Christ's reign in heaven today.", url: "https://www.thegospelcoalition.org/article/why-i-changed-my-mind-about-the-millennium/" }], old: [] },
+          { say: "The thousand years are a golden age on earth before He returns", why: "The good news will spread until the world is full of peace, and then Jesus will come.", old: [["johnson", "\"All men shall hear and obey the gospel\""]] },
         ] },
       old: [
         ["moody", "\"The devil entered at the beginning of the Bible, and is now cast out.\""],

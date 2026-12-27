@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mold: { text: "Rare First Temple Period Mold for Producing Figurines (2026), Friends of the Israel Antiquities Authority", url: "https://www.friendsofiaa.org/news-in-antiquities/2026/7/27/rare-first-temple-period-mold-for-producing-figurines-discovered-at-the-tower-of-david-jerusalem-museum-excavations" },
   web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
   bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/jeremiah/3.htm" },
   com_jeremiah_3_16: { text: "Commentaries on Jeremiah 3:16, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/jeremiah/3-16.htm" },
@@ -142,6 +143,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
     bg: [
       ["The temple sermon", "Jeremiah stood at the temple gate and warned that the building would not save people who stole, murdered and worshiped idols (7:9-11). God pointed to Shiloh, where the tabernacle once stood and which lay in ruins (7:12). Jesus quoted 7:11, \"a den of robbers,\" when He cleared the temple (Matthew 21:13).", "strong", ["thompsonJ", "huey"]],
       ["\"The temple of the LORD\"", "A hundred years earlier Jerusalem had been saved from Assyria (2 Kings 19). Many decided that no enemy could ever take the city, because the temple was there. They said \"the temple of the LORD\" three times, like a charm (7:4). Jeremiah had the hard job of saying that a building couldn't protect them.", "strong", ["cam_jer_7"]],
+      ["A recent find: a mold for clay figures", "Small clay figures of women are often found in homes from Jeremiah's Jerusalem. In July 2026 archaeologists announced the first mold for making their faces ever found in the city. No one is sure what the figures were for. Some link them to a goddess, and others think of a blessing for the home or even toys. Jeremiah speaks of families baking cakes for the Queen of Heaven (7:18).", "good", ["web_mold"]],
     ],
     refs: [["MAT.21", "Matthew 21:13", "A robbers' den"], ["JER.26", "Jeremiah 26", "The response to this sermon"], ["1SA.4", "1 Samuel 4", "Shiloh and the ark lost"]],
   },

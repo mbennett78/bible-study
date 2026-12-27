@@ -111,9 +111,10 @@ export default {
       text: "Christ set us free, so don't pick the heavy load back up. What counts is faith that shows itself in love.",
       sides: { ask: "What does \"you have fallen away from grace\" mean?",
         share: "Christians agree that we are saved by God's grace, that rules can't save us, and that Paul was worried because he loved them.",
+        differ: "Had these people been saved and then left, or had they left the right idea of how a person is saved?",
         views: [
-          { say: "A believer can walk away", why: "These people belonged to Christ, and Paul was afraid that they would let go of Him. That is why he warned them so strongly.", old: [["mcgarvey", "\"Though both covenants were of God, they could not be confused without disastrous results.\""]] },
-          { say: "They had left the way of grace", why: "He is talking about how they were trying to be right with God. They had gone from trusting to earning. God keeps the ones who are truly His.", old: [["gill", "These things have no \"influence at all on salvation.\""]] },
+          { say: "A saved person can leave grace and be lost", why: "You can't fall from a place where you never stood. These people belonged to Christ, and Paul was afraid that they would let go of Him.", today: [{ who: "Wes McAdams", say: "No one can take us from God, but Paul says here that some had walked away from His grace.", url: "https://www.radicallychristian.com/p/can-christians-lose-their-salvation-what-does-the-bible-say" }], old: [["mcgarvey", "\"Though both covenants were of God, they could not be confused without disastrous results.\""]] },
+          { say: "They had left the way of grace, not lost their salvation", why: "Paul is talking about how a person is made right with God. They had gone from trusting to earning. God keeps the ones who are truly His.", old: [["gill", "These things have no \"influence at all on salvation.\""]] },
         ] },
       old: [
         ["mcgarvey", "What God values is a faith \"which manifests itself in loving service to him.\""],
