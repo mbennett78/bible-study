@@ -111,7 +111,7 @@ terms, which don't allow giving a key to anyone else.
 - **The passcode** (for the journal, the notes or both) keeps a shared tablet private; it is not encryption. The code itself is
   saved with the person's own data, so they can look it up in Settings, and it is part of their
   account backup and export.
-- **The sermon player** loads only when someone taps a church. The app listens to messages only from
+- **The sermon player** loads only when someone taps a church or a video. The app listens to messages only from
   that frame and that address, and sends it nothing about the person.
 - **No third-party scripts, analytics or trackers in the app itself.** supabase-js is vendored at a pinned
   version. Cross-origin requests send only the origin as the referrer.
