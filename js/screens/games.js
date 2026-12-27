@@ -6,7 +6,7 @@ import { createGame } from "../games/game.js";
 import { createQuest } from "../games/quest.js";
 import { buddyTogether } from "./buddy-chat.js";
 import { buddy, buddyAfterDialogs, buddyName } from "./buddy-visits.js";
-import { LOOKS } from "./looks.js";
+import { LOOKS, wantsCalm } from "./looks.js";
 
 let game;
 // Bible Spin is the main game; the older quiz stays as "Practice one part of the Bible".
@@ -21,7 +21,7 @@ export function initGames() {
     store,
     esc,
     myName: () => store.get("name")?.trim() || "Me",
-    lively: () => (store.get("graphics") || "full") === "full",
+    lively: () => !wantsCalm(),
     // Confetti in the look's own colors (its swatches plus the accent color in use).
     lookColors: () => {
       const sw = (LOOKS.find(([v]) => v === store.get("style")) || LOOKS[0])[3];
@@ -33,7 +33,7 @@ export function initGames() {
     store,
     esc,
     myName: () => store.get("name")?.trim() || "Me",
-    lively: () => (store.get("graphics") || "full") === "full",
+    lively: () => !wantsCalm(),
     lookColors: () => ["#ffcf3f", "#ff7a59", "#5cc46b", "#3d8bb0", "#8e6bb5"],
     practice: () => game.open(),
     buddyName: () => buddyName(),

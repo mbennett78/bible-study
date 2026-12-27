@@ -5,11 +5,11 @@ import { paintingMotion } from "./painting-motion.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
 // Hand-drawn style illustrations as inline SVG. Colors come from CSS classes
-// (styles/pictures.css, "Illustrations"), so each look (Sage, Fishing Boat, For kids)
+// (styles/pictures.css, "Illustrations"), so each look (Fishing Boat, For kids)
 // recolors the same drawings. The Classic look swaps in still olive-and-cross art. No image files are needed.
 
 // Still looks drawn by themeScene() instead of the sea.
-export const THEME_LOOKS = ["sage", "nativity", "easter", "fall", "christmas"];
+export const THEME_LOOKS = ["nativity", "easter", "fall", "christmas"];
 
 // The small pieces the looks share: leaves, branches and trees.
 const leaf = (x, y, r, s = 1) => `<ellipse class="leaf" cx="0" cy="0" rx="${9 * s}" ry="${3.6 * s}" transform="translate(${x} ${y}) rotate(${r})"/>`;
@@ -408,7 +408,6 @@ function across(list, draw, width = 360) {
 
 const cloud = (sc = 1) => `<g class="cl-cloud" transform="scale(${sc})"><ellipse cx="0" cy="0" rx="22" ry="7"/><ellipse cx="-8" cy="-5" rx="10" ry="7"/><ellipse cx="6" cy="-7" rx="12" ry="9"/></g>`;
 const birds = (list, width) => across(list, bird, width);
-const doves = (list, width) => across(list, (sc) => dove(0, 0, sc), width);
 
 // Petals or leaves drifting down from a point: [x, y, seconds, head start].
 const drift = (list, cls) => list.map(([x, y, dur, lead]) => `<g class="m-drift" style="--dd:${dur}s;--md:${-lead}s"><ellipse class="${cls}" cx="${x}" cy="${y}" rx="2.4" ry="1.5"/></g>`).join("");
@@ -547,15 +546,8 @@ function landscapeStrip(style = "classic4") {
 }
 
 
-/* ---------- Still and seasonal looks: Sage, Nativity, Easter, Thanksgiving, Christmas ---------- */
+/* ---------- Still and seasonal looks: Nativity, Easter, Thanksgiving, Christmas ---------- */
 // Drawn still. Only the Nativity and Christmas star twinkles, and only with Lively pictures on.
-const dove = (x, y, s = 1, flip = false) => `<g class="dove" transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
-  <path d="M0 0 C 6 -3, 14 -2, 18 2 C 22 0, 26 0, 28 2 C 25 3, 23 5, 20 6 C 14 9, 5 8, 0 0 Z"/>
-  <path d="M8 1 C 10 -9, 18 -15, 26 -14 C 21 -10, 17 -5, 15 2 Z"/>
-  <path d="M10 2 C 6 -6, 0 -10, -6 -10 C -2 -6, 2 -2, 4 3 Z" opacity=".8"/>
-  <circle class="dove-eye" cx="24" cy="1.6" r=".7"/></g>`;
-
-
 const star = (x, y, r = 10) => { const gid = `sg${++uid}`; return `<g class="nat-star" transform="translate(${x} ${y})">
   <defs><radialGradient id="${gid}"><stop offset="0" stop-color="#fff2c4" stop-opacity=".75"/><stop offset=".35" stop-color="#ffe7a0" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient></defs>
   <circle class="star-glow" r="${r * 3.2}" fill="url(#${gid})"/>
@@ -590,17 +582,6 @@ const holly = (x, y, s = 1, flip = false) => `<g transform="translate(${x} ${y})
   <path class="holly-leaf" d="M0 0 C 4 -2, 6 -6, 10 -6 C 9 -3, 12 -1, 14 -2 C 13 1, 15 4, 18 4 C 14 6, 10 6, 8 8 C 7 5, 3 4, 0 0 Z"/>
   <path class="holly-leaf" d="M0 0 C 2 -4, 1 -8, 3 -12 C 5 -9, 8 -9, 9 -11 C 10 -8, 12 -6, 15 -6 C 12 -3, 9 -1, 8 2 C 5 0, 2 1, 0 0 Z" transform="rotate(-50)"/>
   <circle class="holly-berry" cx="2" cy="-2" r="2.4"/><circle class="holly-berry" cx="5" cy="1" r="2.2"/><circle class="holly-berry" cx="-1" cy="2" r="2"/></g>`;
-
-// Spring garden pieces for Sage
-const blossomTree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="trunk" d="M-2.5 0 C -2 -10, -4 -18, 0 -28 C 3 -18, 2 -10, 2.5 0 Z"/>
-  <circle class="blossom a" cx="-11" cy="-32" r="11"/><circle class="blossom b" cx="9" cy="-35" r="12"/><circle class="blossom a" cx="-1" cy="-45" r="10"/><circle class="blossom c" cx="1" cy="-30" r="8"/>
-  ${[[-14, -38], [-4, -50], [8, -44], [14, -30], [-8, -26], [4, -36]].map(([a, b]) => `<circle class="petal-dot" cx="${a}" cy="${b}" r="1.6"/>`).join("")}</g>`;
-
-
-const olive2 = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="trunk" d="M-3 0 C -1 -8, -6 -14, -2 -24 M 3 0 C 2 -10, 6 -16, 2 -24" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <ellipse class="olive-canopy" cx="-8" cy="-30" rx="13" ry="9"/><ellipse class="olive-canopy" cx="9" cy="-32" rx="12" ry="9"/><ellipse class="olive-canopy hi" cx="0" cy="-40" rx="11" ry="8"/></g>`;
-
-const bloom = (x, y, c = "a") => `<g transform="translate(${x} ${y})"><path class="lily-stem" d="M0 0 L 0 -8" stroke-width="1" fill="none"/><circle class="spring-bloom ${c}" cx="0" cy="-9" r="2.6"/></g>`;
 
 // Lord's Supper pieces for Thanksgiving
 // The upper room, as it might have looked in Jerusalem (Luke 22:12): plaster and stone,
@@ -677,7 +658,6 @@ const garland = (W) => `<path class="garland" d="M-4 4 Q 45 26, 90 6 Q 135 26, 1
   ${[30, 60, 120, 150, 210, 240, 300, 330].map((x, i) => `<circle class="holly-berry" cx="${x}" cy="${14 + (i % 2) * 2}" r="2.2"/>`).join("")}`;
 
 const SCENE_LABELS = {
-  sage: "A spring garden with olive trees, doves and three crosses on a hill",
   nativity: "Wise men on camels crossing the desert to the inn and the stable, under the star over Bethlehem",
   easter: "The empty tomb at sunrise, with lilies",
   fall: "The Lord's Supper in the upper room: bread and cup by lamplight",
@@ -702,18 +682,7 @@ function themeScene(theme, { height = 170 } = {}) {
   const W = 360, H = height, id = ++uid, g = H - 30;
   const grad = (stops) => `<linearGradient id="tg${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
   let defs = "", art = "";
-  if (theme === "sage") {
-    defs = grad([[0, "#dcebe0"], [.7, "#f4f6ea"], [1, "#fbf8ef"]]);
-    art = `<circle class="spring-sun" cx="290" cy="34" r="16"/>
-      <path class="th-hill far" d="M0 ${g - 14} C 70 ${g - 30}, 130 ${g - 34}, 180 ${g - 50} C 230 ${g - 34}, 300 ${g - 28}, 360 ${g - 16} L 360 ${H} L 0 ${H} Z"/>
-      ${cross(160, g - 42, 26)}${cross(200, g - 42, 26)}${cross(180, g - 48, 40)}
-      <path class="th-hill" d="M0 ${g + 4} C 80 ${g - 10}, 150 ${g - 6}, 200 ${g - 4} C 260 ${g - 12}, 320 ${g - 6}, 360 ${g} L 360 ${H} L 0 ${H} Z"/>
-      ${breeze(olive2(44, g + 2, 1.15), 1)}${breeze(blossomTree(96, g - 2, .9), 2)}${breeze(blossomTree(274, g, .95), 3.5)}${breeze(olive2(322, g + 4, 1.05), 4.5)}
-      ${drift([[92, g - 36, 9, 0], [104, g - 40, 11, 4], [270, g - 34, 10, 2], [282, g - 38, 12, 7], [266, g - 30, 9, 5]], "m-petal")}
-      <path class="stream" d="M120 ${H} C 140 ${H - 10}, 200 ${H - 6}, 230 ${H - 16} S 300 ${H - 20}, 340 ${H - 18}" fill="none" stroke-width="5" stroke-linecap="round"/>
-      ${[[24, H - 8, "a"], [70, H - 6, "b"], [150, H - 22, "a"], [176, H - 18, "c"], [252, H - 26, "b"], [300, H - 10, "a"], [346, H - 6, "c"], [206, H - 30, "b"]].map(([a, b, c]) => bloom(a, b, c)).join("")}
-      ${doves([[214, 44, .8, 46, 18], [150, 60, .62, 52, 2]], W)}`;
-  } else if (theme === "christmas") {
+  if (theme === "christmas") {
     defs = grad([[0, "#0e1a2c"], [.55, "#1b3340"], [1, "#2c4a3a"]]);
     art = `${sky(22)}
       <path class="star-beam" d="M180 30 L 160 ${g - 80} L 200 ${g - 80} Z"/>
@@ -826,8 +795,7 @@ export function christmasStrip(book, chapter, style = "christmas") {
 
 function themeStrip(theme) {
   const id = ++uid;
-  const inner = theme === "sage" ? `${blossomTree(110, 52, .5)}${cross(160, 46, 24)}${cross(200, 46, 24)}${cross(180, 46, 34)}${dove(212, 16, .5)}${olive2(250, 52, .6)}`
-    : theme === "nativity" ? `${sky(10)}${star(180, 22, 6)}${camel(112, 50, .42)}${camel(136, 50, .4)}${stable(240, 52, .55, false)}`
+  const inner = theme === "nativity" ? `${sky(10)}${star(180, 22, 6)}${camel(112, 50, .42)}${camel(136, 50, .4)}${stable(240, 52, .55, false)}`
     : theme === "christmas" ? `${sky(10)}${star(180, 14, 5)}${holly(96, 44, .9)}${holly(264, 44, .9, true)}${sheep(136, 52, .6)}${nativityBig(180, 54, .42)}${sheep(222, 52, .6, true)}`
     : theme === "easter" ? `${lily(120, 52, .8)}${lily(134, 52, .7)}${cross(180, 48, 34)}${lily(226, 52, .7)}${lily(240, 52, .8)}`
     : `${wheat(112, 50, .7)}${flatbread(156, 46, .7)}${clayCup(198, 47, .8)}${grapeBowl(228, 48, .6)}${wheat(252, 50, .7)}`;
