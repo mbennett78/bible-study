@@ -578,6 +578,10 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
 @media (prefers-reduced-motion: reduce) { .buddy-point { animation: none; } }
 .chat-show { margin-top: .5em; }
 
+/* The passages that go with one of his saved answers. */
+.chat-refs { margin-top: .5em; white-space: normal; }
+.chat-refs > div { margin-top: .45em; }
+
 /* A little shiver in a scary story (still the same size, never bigger). */
 .buddy.scared .buddy-body, .buddy.scared svg { animation: buddy-shiver .18s linear 12; }
 @keyframes buddy-shiver { 25% { transform: translateX(-1px); } 75% { transform: translateX(1px); } }
