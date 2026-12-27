@@ -336,12 +336,9 @@ const jonah = (chapter) =>
       paint(sky("storm")), put("rain_cloud", 80, 82, 92, { ...air, loop: "drift" }), put("thunderstorm", 296, 84, 92, { ...air, loop: "drift", wait: 6 }), paint(water(130, ...STORMY), { loop: "drift" }),
       put("jonah_worried", 150, 158, 86, { ...air, loop: "float" }), put("man_blue_sad", 214, 158, 80, { ...air, loop: "float" }), paint(SHIP, { loop: "float" }), paint(water(172, ...STORMY), { loop: "drift", wait: 8 }),
     ] },
-    { from: { "JON.1": 17, "JON.2": 1 }, words: "A great fish swallows Jonah. He is inside it for three days and nights.", seconds: 11, parts: [
-      paint(`<rect width="360" height="200" fill="#2f6f93"/><path d="M60 0 L 20 200 M150 0 L 130 200 M250 0 L 262 200" stroke="#8fc6dd" stroke-width="20" opacity=".16"/>`),
-      put("whale", 200, 192, 190, { ...air, loop: "float" }), paint(`<ellipse cx="216" cy="140" rx="34" ry="33" fill="#ffe9b4" opacity=".92" stroke="#fff7dd" stroke-width="3"/>`, { loop: "float", at: shows(25, 45) }), put("jonah_praying_eyes_closed", 216, 168, 56, { ...air, loop: "float", at: shows(28, 48) }),
-      put("fish", 44, 90, 36, { ...air, loop: "float", wait: 2 }), put("fish", 330, 186, 32, { ...air, flip: true, loop: "float", wait: 1 }),
-    ] },
-    { from: { "JON.2": 10 }, words: "God speaks to the fish, and it brings Jonah back to dry land.", seconds: 8, parts: [paint(sky("dawn")), paint(water(104), { loop: "drift" }), put("whale", 270, 158, 100, { ...air, flip: true, loop: "float", at: goes(80, 40) }), paint(hills(134, SEA)), put("sun", 60, 74, 60, { ...air, loop: "twinkle" }), someone("jonah_relieved", 124, { size: 110 })] },
+    { from: { "JON.1": 17 }, words: "The LORD sends a great fish, and it swallows Jonah.", seconds: 9, parts: [backdrop("jonah_great_fish")] },
+    { from: { "JON.2": 1 }, words: "Inside the fish, Jonah prays to God. He is there for three days and three nights.", seconds: 10, parts: [backdrop("jonah_prays_in_fish")] },
+    { from: { "JON.2": 10 }, words: "God speaks to the fish, and it brings Jonah back to dry land.", seconds: 9, parts: [backdrop("jonah_on_shore")] },
     { seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), paint(cityWall(250, 158, 220, 100)), someone("jonah_repentant", 82, { size: 114 }), someone("king_red_sad", 196, { size: 100 }), someone("man_green_sad", 260, { size: 92, flip: true }), someone("ruth_sad", 322, { size: 100, flip: true })] },
   ]);
 const SHIP = `<path d="M84 128 C 92 168, 130 178, 182 178 C 236 178, 270 166, 284 122 C 262 138, 226 142, 182 142 C 138 142, 104 140, 84 128 Z" fill="#a86d3c" stroke="#5b3a1e" stroke-width="2.4" stroke-linejoin="round"/><path d="M92 146 C 130 160, 236 160, 276 142" fill="none" stroke="#6f4424" stroke-width="2"/>`;
