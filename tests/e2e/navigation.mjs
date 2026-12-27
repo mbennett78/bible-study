@@ -176,7 +176,7 @@ try {
   // Looks: a drop-down with a picture of the chosen look right under it.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=settings]").click());
   await page.waitForTimeout(400);
-  check("Settings picks a look from a drop-down", (await page.$$("#lookSelect option")).length === 15);
+  check("Settings picks a look from a drop-down", (await page.$$("#lookSelect option")).length === 20);
   await page.evaluate((s) => {
     for (let d = document.querySelector(s); d; d = d.parentElement?.closest("details"))
       if (d.matches("details")) d.open = true;
