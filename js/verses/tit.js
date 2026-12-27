@@ -46,7 +46,7 @@ export default {
       text: "Be good to everyone, and don't talk badly about people. We were a mess once too. God didn't save us because we were good. He did it because He is kind.",
       sides: { replaces: true, ask: "What is \"the washing of new birth\"?",
         share: "Christians agree that we are saved by God's mercy and not by our good works, that the Holy Spirit makes us new, and that Jesus asked His followers to be baptized.",
-        differ: "Is this washing baptism itself, or what the Spirit does inside us?",
+        differ: "One view says the washing is baptism itself. The other says it is what the Spirit does inside us.",
         views: [
           { say: "The washing is baptism", why: "It is when God gives the new life He promised. The Spirit is the one who does it, and the water is where He does it.", src: ["towner", "mounce"], old: [["johnson", "\"Regeneration is due to the Holy Spirit, but baptism is an outward act that God requires to complete the fact.\""]] },
           { say: "The washing is what the Spirit does inside us when we believe", why: "Baptism is the picture of it that everyone can see. Some say that Paul ties the two closely together without making the water the cause.", src: ["knight"], old: [["gill", "Salvation isn't by \"any works, even the best works of men.\""]] },

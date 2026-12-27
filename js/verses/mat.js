@@ -321,7 +321,7 @@ export default {
       text: "These people called Him Lord and did impressive things, but there was no real relationship. It is a sober warning about pretending. It isn't meant to frighten someone who honestly wants to follow Jesus.",
       sides: { ask: "What does this say about being sure we are saved?",
         share: "Christians agree that words alone don't save, that Jesus wants us to know Him, and that real faith shows in how we live.",
-        differ: "Were these people never saved, or is this a warning that saved people can drift away?",
+        differ: "One view says these people were never saved. The other says this warns saved people that they can drift away.",
         views: [
           { say: "These people had never belonged to Jesus", why: "He says that He never knew them, not that He once did. So those who truly know Him don't need to be afraid of this.", old: [["gill", "He hears Jesus saying that He never counted them \"as mine, as belonging to me.\""]] },
           { say: "It warns believers to keep obeying", why: "Jesus says that the one who does the Father's will enters the kingdom. Calling Him Lord at the start isn't enough if we stop following.", old: [["johnson", "Jesus \"now shows more particularly what is needed to enter.\""]] },
@@ -518,7 +518,7 @@ export default {
       text: "First comes a wide promise: \"every sin and blasphemy will be forgiven men.\" Then comes a warning to people who saw God's Spirit doing good and called it evil. Many tender hearts have worried over this verse. If you are worried about it, that is a good sign that you have not done it.",
       sides: { ask: "What is the unforgivable sin?",
         share: "Christians agree that anyone who turns to Jesus is welcomed, and that no sorry heart has ever been turned away.",
-        differ: "Can this still happen today, or was it only possible while Jesus was on earth?",
+        differ: "One view says this sin can still happen today. The other says it could happen only while Jesus was on earth.",
         views: [
           { say: "It can still happen, as a heart that says a final no to God", why: "It isn't one bad word or thought. It is seeing clearly what God is doing and hardening against it for good. A person who worries about it shows that their heart isn't hard.", today: [{ who: "Alistair Begg", say: "It is a deliberate, lasting refusal of God. Worry about it is a sign that you haven't done it.", url: "https://blog.truthforlife.org/the-sin-that-cannot-be-forgiven-understanding-jesus-warning" }], old: [["henry", "Those who \"repent and believe the gospel, have not committed\" it."], ["moody", "\"Those who think they have committed the unpardonable sin seldom worry themselves about other sins.\""]] },
           { say: "It only happened then, when people saw Jesus' miracles in person", why: "They watched the Spirit work with their own eyes and called it the devil's work. No one today can stand where they stood.", old: [] },
@@ -583,7 +583,7 @@ export default {
       text: "One man stumbles on treasure, and another has been searching for years. Both are so glad that they sell everything they own to have it. It isn't a sad sacrifice. It is joy.",
       sides: { ask: "What is the pearl?",
         share: "Everyone agrees that this is a picture of something worth giving everything for, and that God's kingdom is a joy to find.",
-        differ: "Who is the merchant, us or Jesus?",
+        differ: "One view says we are the merchant. The other says Jesus is.",
         views: [
           { say: "We are the merchant, and Jesus and His kingdom are the pearl", why: "Nothing else we own compares, so we gladly give up everything to have Him.", old: [["fourfold", "\"Some find without seeking,\" and \"some only after diligent search.\""]] },
           { say: "Jesus is the merchant, and His people are the pearl", why: "We have nothing to buy Him with. He gave all that He had for us.", old: [["moody", "\"Jesus Christ is the merchantman and gave all.\""]] },
@@ -777,7 +777,7 @@ export default {
       text: "A man is forgiven a debt too big to repay in many lifetimes, and then he grabs someone who owes him a few months' pay. Background works out the numbers. God's mercy to us is the reason we show mercy.",
       sides: { ask: "What is Jesus warning about at the end of this story?",
         share: "Christians agree that we can't earn God's forgiveness, that it comes first, and that forgiven people are called to forgive.",
-        differ: "Had this servant never truly received mercy, or did he receive it and then lose it?",
+        differ: "One view says this servant had never truly received mercy. The other says he did, and then lost it.",
         views: [
           { say: "He had never truly received mercy", why: "Being forgiven changes a person. A heart that will never forgive shows that it hasn't really taken hold of God's forgiveness.", old: [] },
           { say: "He was forgiven, and then he lost it", why: "The king really did cancel the debt, and then he put it back. So the warning is for forgiven people: keep living in the mercy you were given.", old: [["johnson", "God wants His children to \"emulate his spirit of mercy.\""]] },
@@ -796,7 +796,7 @@ export default {
       text: "Moses allowed divorce papers because people were hurting each other, and a wife needed protection. It was never the dream. Background tells about the debate between the teachers of the day.",
       sides: { ask: "When may a marriage end?",
         share: "Christians agree that God loves marriage and grieves over broken ones, that He welcomes people who have been through divorce, and that no one has to stay in danger.",
-        differ: "How many reasons for divorce does the Bible allow, and may a person marry again?",
+        differ: "The first view allows one reason for divorce. The second allows more than one. The third says no reason allows a person to marry again while both are living.",
         views: [
           { say: "There is one reason, unfaithfulness", why: "It is the only exception Jesus names here. Many who hold this say that the wronged person may marry again.", src: ["carson"], old: [["johnson", "The one cause is \"unfaithfulness to the marriage relation.\""]] },
           { say: "There are a few reasons: unfaithfulness, being deserted and, for many, abuse", why: "Paul adds someone whose husband or wife has left (1 Corinthians 7:15). Many pastors say that abuse breaks the promise in the same way.", src: ["keener"], today: [{ who: "Jim Newheiser", say: "Unfaithfulness and desertion are grounds for divorce. Serious abuse can count too, with wise help.", url: "https://www.thegospelcoalition.org/article/bible-divorce-remarriage/" }], old: [] },
@@ -912,7 +912,7 @@ export default {
       text: "A king gives a feast, and the people he invited can't be bothered. So he sends out to the streets and fills the hall with whoever will come, \"both evil and good.\" The man without wedding clothes wanted the party but not the host's kindness. Everyone is invited, and nobody has to bring their own goodness.",
       sides: { ask: "What does \"many are called, but few are chosen\" mean?",
         share: "Christians agree that God invites everyone, that He is kind to the undeserving, and that His invitation should not be brushed aside.",
-        differ: "Does God's choice decide who comes, or does our answer decide who is chosen?",
+        differ: "One view says God's choice decides who comes. The other says our answer decides who is chosen.",
         views: [
           { say: "God chose first, and that is why some come", why: "Everyone is invited, but on our own we would all say no. Those who come do so because He drew them.", old: [["gill", "They are \"called by the powerful grace of God, out of darkness into marvellous light.\""]] },
           { say: "The chosen are the people who said yes", why: "The king really wanted all of the guests. The only difference was how they answered him.", old: [["johnson", "The many who are called \"embrace all who hear the gospel.\""]] },
@@ -1054,7 +1054,7 @@ export default {
       text: "The King thanks people for feeding, welcoming, clothing and visiting Him, and they can't remember doing it. They were only being kind. He takes it as done to Himself.",
       sides: { ask: "Are we saved by helping people?",
         share: "Christians agree that we are saved by God's grace, that Jesus cares deeply about people in need, and that real faith shows itself in love.",
-        differ: "Is their kindness the proof that they were saved, or part of what faith is?",
+        differ: "One view says their kindness proves they were already saved. The other says it is part of the faith that saves.",
         views: [
           { say: "Their kindness is proof that they already belonged to Jesus", why: "It isn't what saved them. It is the fruit that shows on a living tree.", old: [] },
           { say: "Their kindness is part of what saving faith is", why: "Faith that doesn't act isn't faith at all (James 2:17). Jesus judges by what they did because we meet Him in the hungry and the lonely.", old: [["johnson", "\"They had ministered unto the Savior.\""]] },
@@ -1091,7 +1091,7 @@ export default {
       text: "Jesus takes the Passover bread and wine and gives them new meaning: His body, and His blood \"which is poured out for many for the forgiveness of sins.\" Christians have shared this meal ever since. They finish by singing a hymn, on that of all nights.",
       sides: { ask: "What did Jesus mean by \"this is My body\"?",
         share: "Christians agree that Jesus gave us this meal, that it looks back to His death and forward to His return, and that it should be shared with thankful hearts.",
-        differ: "Are the bread and cup a reminder, a meeting with Jesus by His Spirit, or truly His body and blood?",
+        differ: "The first view says the bread and cup are a reminder. The second says Jesus is there by His Spirit. The third says they truly are His body and blood.",
         views: [
           { say: "The bread and cup are symbols that help us remember", why: "Jesus also said that He is the gate, and no one takes that as a real gate. We remember His death and give thanks.", today: [{ who: "Wayne Jackson", say: "The bread and the cup stand for Jesus' body and blood, and the first Christians shared them every Sunday.", url: "https://christiancourier.com/articles/the-weekly-observance-of-the-lords-supper" }], old: [["johnson", "Jesus \"points them to a future reunion at the marriage supper.\""]] },
           { say: "Jesus is really there, by His Spirit", why: "The bread stays bread. But it is more than a reminder, because He meets His people and feeds them in the meal.", old: [] },
@@ -1166,7 +1166,7 @@ export default {
       text: "It goes dark at noon. Jesus prays the first line of Psalm 22, a psalm that begins in pain and ends in hope. He felt the very worst of being alone, so there is no dark place where He can't find us.",
       sides: { ask: "How should we understand this cry?",
         share: "Christians agree that Jesus truly suffered, that He did it for us out of love, and that the Father raised Him.",
-        differ: "Was Jesus truly left alone by His Father, or was He praying a psalm of trust?",
+        differ: "One view says His Father truly left Him alone. The other says His Father never did, and Jesus was praying a psalm of trust.",
         views: [
           { say: "The Father turned away while Jesus carried our sin", why: "He took what our sins deserved, and part of that was being without His Father's comfort.", old: [["johnson", "\"The cry shows that he still clung to the Father as his own.\""]] },
           { say: "The Father never left Him, and Jesus was praying Psalm 22", why: "Naming the first line of a psalm called the whole of it to mind. That psalm begins in pain and ends in trust.", old: [["gill", "\"He expressed strong faith and confidence\" in His Father."]] },
@@ -1220,7 +1220,7 @@ export default {
       text: "All authority belongs to Jesus, so He sends His friends to every nation to make disciples, baptize and teach. The book began with \"God with us,\" and it ends with \"I am with you always, even to the end of the age.\"",
       sides: { ask: "What does baptism mean for someone who believes?",
         share: "Christians agree that Jesus told us to baptize, that we are saved by His grace through faith, and that baptism matters because He asked for it.",
-        differ: "Does baptism come after we are saved, is it part of being saved, or is it also for babies?",
+        differ: "The first view says baptism comes after we are saved. The second says it is part of being saved. The third says it is for the babies of believers too.",
         views: [
           { say: "We are saved first, and baptism shows it", why: "God saves us when we trust Jesus. Baptism is the first step of obedience, telling everyone that we belong to Him.", today: [{ who: "John Piper", say: "Faith alone joins us to Christ. Baptism follows as the way we show it.", url: "https://www.desiringgod.org/interviews/is-baptism-necessary-for-salvation" }], old: [["gill", "Those to be baptized are \"such as are taught, and made disciples by teaching.\""]] },
           { say: "We are saved in being baptized, as we trust Jesus", why: "Faith, turning to God and baptism belong together. In baptism God meets us and forgives us. It is trusting Him, not earning anything.", today: [{ who: "Wes McAdams", say: "Baptism is faith reaching out to Jesus. It is not a good work that we do to earn His love.", url: "https://www.radicallychristian.com/p/what-does-baptism-have-to-do-with-salvation" }], old: [["johnson", "The Father is there \"to receive him as a child, the Son to welcome him as a brother.\""]] },
