@@ -1,6 +1,7 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { MOVING_STORIES } from "./moving-stories.js";
+import { SHORT_STORIES } from "./pages-short-stories.js";
 import { paintingMotion } from "./painting-motion.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
@@ -1192,6 +1193,8 @@ const STORY_ART = {
 
 
 const STORIES = {
+  // The stories in one scene go by their chapter.
+  ...Object.fromEntries(Object.keys(SHORT_STORIES).map((chapter) => [chapter, [chapter]])),
   offering: ["LEV.1"], nicodemus: ["JHN.3"], asks: ["MAT.11"], forgiven: ["LUK.7"], creatures: ["REV.4"], greatest: ["MAT.22"], gamaliel: ["ACT.5"], corinth: ["ACT.18", "1CO.1"], chains: ["PHP.1", "COL.4", "PHM.1"],
   love: ["1CO.13"], marriage: ["EPH.5"], home: ["COL.3"], armor: ["EPH.6"], beast: ["REV.13"],
   blessing: ["GEN.27"], rachel: ["GEN.29"], tabernacle: ["EXO.40"], bronze: ["NUM.21"], nebo: ["DEU.34"], rahab: ["JOS.2"], deborah: ["JDG.4"], friends: ["1SA.18"], temple: ["1KI.8", "2CH.5"], sheba: ["1KI.10", "2CH.9"], chariots: ["2KI.6"], hezekiah: ["2KI.19", "ISA.37"], ezra: ["NEH.8"], seraphs: ["ISA.6"], statue: ["DAN.2"], malachi: ["MAL.3"],
@@ -1379,10 +1382,9 @@ function kidsStory(book, chapter) {
   // picture (js/art/storybook.js). A chapter with two stories shows both, in order, each above
   // its own caption.
   if (names.length && names.every((n) => MOVING_STORIES[n] || STORYBOOK[n])) {
-    const captions = names.map((n) => (MOVING_STORIES[n] || STORYBOOK[n]).caption);
-    const svg = names
-      .map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)))
-      .reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
+    const drawings = names.map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)));
+    const captions = names.map((n, i) => /<!--told:(.*?)-->/.exec(drawings[i])?.[1] || (MOVING_STORIES[n] || STORYBOOK[n]).caption);
+    const svg = drawings.reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
     return { kind: name, caption: captions.at(-1), svg };
   }
   const [caption, draw, [a, b]] = name ? STORY_ART[name] : bookScene(book);

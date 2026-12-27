@@ -98,7 +98,11 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
 export function storybook(chapter, name, label, pages, rest) {
   const startOf = ({ from }) => (typeof from === "object" ? from[chapter] : from);
   const here = pages.filter(startOf);
-  if (here.length < 2) return pictureBook(name, label, pages, rest);
+  if (here.length < 2) {
+    // With a single page, its words go under the picture (kidsStory in js/art/art.js reads them).
+    const told = here.length ? `<!--told:${here[0].words}-->` : "";
+    return pictureBook(name, label, pages, rest) + told;
+  }
   let css = "";
   const sheets = here.map((page, p) => {
     const id = `${name}-${p}`;
