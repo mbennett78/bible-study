@@ -66,7 +66,7 @@ export const tent = (x, y, s = 1) => place(x, y, s, `<path d="M-78 0 L -58 -66 C
 // A strong city wall, `w` wide, with a gate.
 export const cityWall = (x, y, w = 200, h = 84, gate = true) => {
   const teeth = "h10 v10 h10 v-10 ".repeat(Math.round(w / 20));
-  const bricks = Array.from({ length: Math.round((w * h) / 700) }, (_, i) => `M${x - w / 2 + 8 + ((i * 47) % (w - 24))} ${y - h + 20 + ((i * 29) % (h - 26))} h13`).join(" ");
+  const bricks = Array.from({ length: Math.round((w * h) / 700) }, (_, i) => `M${x - w / 2 + 8 + ((i * 47) % (w - 24))} ${y - h + 20 + ((i * 29) % Math.max(h - 26, 4))} h13`).join(" ");
   return `<path d="M${x - w / 2} ${y} V ${y - h} ${teeth} V ${y} Z" fill="#d8bb86" ${line}/><path d="${bricks}" stroke="#a9834f" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${gate ? `<path d="M${x - 17} ${y} v-34 a17 17 0 0 1 34 0 v34 Z" fill="#7a5230" ${line}/>` : ""}`;
 };
 
@@ -94,3 +94,15 @@ export const grain = (y = 160) => Array.from({ length: 26 }, (_, i) => `<path d=
 
 // Darkness, to lift or fall over a whole scene.
 export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#1b2142" opacity="${opacity}"/>`;
+
+// A small house with a flat roof and an open door; `mark` paints the doorframe, as on Passover night.
+export const house = (x, y, s = 1, mark = "") => place(x, y, s, `<path d="M-62 0 V -84 H 62 V 0 Z" fill="#ead3a4" ${line}/><path d="M-68 -84 h136 v-9 h-136 Z" fill="#c9a263" ${line}/><path d="M-20 0 V -50 H 20 V 0 Z" fill="#6b4630" ${line}/>${mark ? `<path d="M-24 0 V -54 H 24 V 0" fill="none" stroke="${mark}" stroke-width="6"/>` : ""}<path d="M36 -62 h14 v16 h-14 Z M-50 -62 h14 v16 h-14 Z" fill="#ffd98a" ${line}/>`);
+
+// A mountain, with cloud to gather on it.
+export const mountain = (x, y, s = 1) => place(x, y, s, `<path d="M-150 0 C -100 -40, -70 -110, -34 -126 C -14 -136, 20 -134, 36 -122 C 74 -100, 100 -36, 150 0 Z" fill="#a08a72" ${line}/><path d="M-60 -60 l18 22 M-10 -100 l-10 26 M50 -80 l14 26 M84 -34 l12 16" stroke="#7d6a56" stroke-width="3" stroke-linecap="round"/>`);
+
+// A brick tower, `n` steps high.
+export const tower = (x, y, n = 5) => Array.from({ length: n }, (_, i) => {
+  const w = 128 - i * 20;
+  return `<path d="M${x - w / 2} ${y - i * 24} v-24 h${w} v24 Z" fill="${i % 2 ? "#cf9a63" : "#dbac74"}" ${line}/><path d="M${x - w / 2 + 6} ${y - i * 24 - 12} h${w - 12}" stroke="#a9713f" stroke-width="1.6" stroke-dasharray="11 5"/>`;
+}).join("");

@@ -10,7 +10,7 @@ const POSES = new Set([
 ]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "abraham", "angel", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
+  "abraham", "angel", "king_red_angry", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
   "joseph_colorful_coat", "joshua", "king_red", "leah", "man_blue", "man_green", "mary_magdalene", "rachel", "rebekah",
   "ruth", "samuel_boy", "sarah", "solomon", "timothy", "youth_rust", "camel", "cow", "donkey_foal", "goat", "horse",
 ]);

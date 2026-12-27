@@ -322,6 +322,45 @@ const freed = () =>
     { seconds: 11, parts: [paint(room(["#c9a57c", "#a37e58"], "#7d5a40", [46, 70], true)), put("oil_lamp", 200, 78, 34, { ...air, loop: "twinkle" }), someone("mary", 120, { size: 104 }), someone("rebekah", 60, { size: 108 }), someone("man_green", 190, { size: 102 }), someone("peter", 288, { flip: true, at: from(110, 40) })] },
   ]);
 
+// Mary weeps, and Jesus weeps too (John 11:32-35). He calls Lazarus, who comes out still wrapped in
+// linen, and he is unwrapped (11:43-44).
+const LINEN = `<path d="M-17 0 C -22 -30, -20 -52, -14 -60 C -18 -84, 18 -84, 14 -60 C 20 -52, 22 -30, 17 0 Z" fill="#f7efdc" stroke="#5b3a1e" stroke-width="2"/><path d="M-19 -14 L 18 -22 M-20 -30 L 19 -38 M-17 -46 L 17 -52 M-14 -62 L 14 -68" stroke="#cdbb94" stroke-width="2"/>`;
+const lazarus = () =>
+  pictureBook("lazarus", "Lazarus has died, and his sisters are very sad. Jesus cries too. Then He calls Lazarus out of the tomb. He comes out wrapped in linen, alive, and they unwrap him.", [
+    { seconds: 10, parts: [paint(sky("dusk")), paint(hills(112)), paint(tomb(290, 178, 1.05, false)), someone("jesus_sad", 176, { size: 112 }), someone("rebekah_sad", 40, { size: 108 }), someone("leah_sad", 104, { size: 108 })] },
+    { seconds: 14, parts: [
+      paint(sky("dawn")), paint(hills(112)), paint(tomb(262, 178, 1.15)), someone("jesus", 134, { size: 112 }), paint(`<g transform="translate(262 176)">${LINEN}</g>`, { at: { "0-18": [0, -4, 0], "35-55": [0, 6, 1], "65-100": [0, 6, 0] } }), someone("timothy", 262, { size: 92, y: 182, at: shows(56, 66) }),
+      someone("leah", 46, { size: 108 }), someone("rebekah", 336, { flip: true, size: 100 }),
+    ] },
+  ]);
+
+// Rich people give large amounts; a poor widow gives two small coins, all she has (Mark 12:41-44).
+const coin = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#c9853c" stroke="#5b3a1e" stroke-width="1.6"/>`;
+const chest = `<path d="M150 190 v-34 h56 v34 Z" fill="#a86d3c" stroke="#5b3a1e" stroke-width="2.2"/><path d="M146 156 h64 v-9 h-64 Z" fill="#d9a266" stroke="#5b3a1e" stroke-width="2.2"/><path d="M168 151 h20" stroke="#4e3527" stroke-width="4"/>`;
+const mite = () =>
+  pictureBook("mite", "At the temple, rich people drop in lots of money. Then a poor widow gives two small coins. Jesus tells His disciples that she gave more than all the others, for it was all she had.", [
+    { seconds: 8, parts: [paint(room(["#efe0c4", "#dcc094"], "#a98763")), paint(chest), someone("king_red", 96, { size: 112 }), paint([0, 1, 2, 3, 4].map((i) => `<circle cx="${160 + i * 9}" cy="${132 - (i % 2) * 9}" r="6" fill="#f2c94c" stroke="#a97a1f" stroke-width="1.6"/>`).join(""), { at: { "0-20": [-14, -20, 0], "35": [0, -10, 1], "60-100": [0, 18, 0] } }), someone("jesus", 300, { flip: true, size: 108 }) ] },
+    { seconds: 13, parts: [paint(room(["#efe0c4", "#dcc094"], "#a98763")), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest), someone("naomi", 92, { size: 124 }), paint(coin(168, 130) + coin(186, 124), { at: { "0-12": [-26, -4, 0], "24": [-14, -8, 1], "50-100": [0, 22, 0] } }), someone("jesus", 270, { flip: true, size: 112 }), someone("peter", 332, { flip: true, size: 102 })] },
+  ]);
+
+// Paul and Silas sing at midnight (Acts 16:25). An earthquake opens the doors (16:26). The jailer is
+// afraid, then believes, and takes them home for a meal (16:29-34).
+const prison = () =>
+  pictureBook("singing", "Paul and Silas are locked in prison, and at midnight they sing and pray to God. The ground shakes and the doors fly open. The jailer is afraid, but Paul tells him no one has left. The jailer believes in Jesus and feeds them at his home.", [
+    { seconds: 9, parts: [paint(cave("#33477a")), paint(bars), someone("paul", 142, { size: 106 }), someone("man_green", 222, { flip: true, size: 106 }), paint([[96, 70], [182, 56], [268, 74]].map(([x, y]) => `<path d="M${x} ${y} v-20 l14 -4 v20" fill="none" stroke="#ffe9a8" stroke-width="3"/><circle cx="${x - 4}" cy="${y}" r="5" fill="#ffe9a8"/><circle cx="${x + 10}" cy="${y - 4}" r="5" fill="#ffe9a8"/>`).join(""), { loop: "float" })] },
+    { seconds: 10, parts: [paint(cave("#33477a"), { at: { "0": [0], "4": [4], "8": [-4], "12": [4], "16": [-4], "20-100": [0] } }), paint(bars, { at: { "0-10": [0], "35-100": [-190] } }), paint(beam(180, 190), { at: shows(15, 35) }), someone("paul", 120, { size: 106 }), someone("man_green", 190, { size: 104 }), someone("joshua_sad", 300, { flip: true, size: 104, at: from(90, 55) })] },
+    { seconds: 10, parts: [paint(room(undefined, undefined, [320, 72], true)), put("oil_lamp", 180, 74, 34, { ...air, loop: "twinkle" }), someone("paul", 84, { ...air, size: 106 }), someone("man_green", 146, { ...air, size: 104 }), someone("joshua", 246, { ...air, size: 106, flip: true }), paint(table(180, 198, 230)), someone("leah", 326, { size: 98, flip: true })] },
+  ]);
+
+// Many days of storm (Acts 27:20); an angel tells Paul that everyone will live (27:23-25). The ship
+// breaks up, and all reach land (27:41-44).
+const ship = () =>
+  pictureBook("shipwreck", "Paul sails through a terrible storm, and the people on the ship are afraid. At night an angel tells Paul that everyone will live. The ship breaks apart on the sand, and every person gets safely to shore.", [
+    { seconds: 9, parts: [paint(sky("storm")), put("thunderstorm", 60, 84, 92, { ...air, loop: "drift" }), put("rain_cloud", 304, 80, 90, { ...air, loop: "drift", wait: 6 }), paint(water(124, ...STORMY), { loop: "drift" }), paint(sail(180, 140, 0.95), { loop: "sway" }), put("paul_sad", 144, 164, 84, { ...air, loop: "sway" }), put("joshua_sad", 218, 164, 82, { ...air, flip: true, loop: "sway" }), put("youth_rust_sad", 98, 160, 66, { ...air, loop: "sway" }), paint(boat(180, 136, 1.1), { loop: "sway" }), paint(water(172, ...STORMY), { loop: "drift", wait: 8 }), put("ocean_wave", 334, 200, 84, { ...air, flip: true, loop: "float" })] },
+    { seconds: 10, parts: [paint(sky("night")), paint(water(124, "#2f4a78", "#6d8bb8"), { loop: "drift" }), paint(beam(236, 130), { at: shows(10, 30) }), put("angel", 236, 142, 90, { ...air, loop: "float", at: { "0-10": [0, -20, 0], "34-100": [0, 0, 1] } }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(water(174, "#2f4a78", "#6d8bb8"), { loop: "drift", wait: 8 })] },
+    { seconds: 11, parts: [paint(sky("dawn")), put("sun", 54, 72, 56, { ...air, loop: "twinkle" }), paint(water(106), { loop: "drift" }), paint(`<g transform="rotate(-14 282 116)">${boat(282, 112, 0.6)}</g>`, { loop: "sway" }), paint(hills(134, ["#d9bd85", "#c9b27c", "#ecd3a0"])), someone("paul", 176, { size: 110 }), someone("joshua", 246, { flip: true, size: 102, at: from(90, 35) }), someone("youth_rust", 108, { size: 92, at: from(-90, 40) }), someone("man_blue", 312, { flip: true, size: 98, at: from(110, 50) }), put("campfire", 50, 196, 42, { ...air, loop: "flicker", at: shows(55, 70) })] },
+  ]);
+
 export const NEW_TESTAMENT_PAGES = {
   annunciation: { caption: "An angel brings Mary good news", draw: annunciation },
   manger: { caption: "Jesus is born, just as the angel said", draw: josephsDream },
@@ -341,6 +380,8 @@ export const NEW_TESTAMENT_PAGES = {
   prodigal: { caption: "The father runs to welcome his son home", draw: prodigal },
   sheep: { caption: "The good shepherd cares for his sheep", draw: sheep },
   cana: { caption: "Jesus turns water into wine", draw: cana },
+  lazarus: { caption: "Jesus calls, “Lazarus, come out!”", draw: lazarus },
+  mite: { caption: "A poor widow gives all she has, two small coins", draw: mite },
   palms: { caption: "Jesus rides into Jerusalem", draw: palms },
   supper: { caption: "Jesus shares the last supper", draw: supper },
   cross: { caption: "Jesus gives His life for us", draw: cross },
@@ -349,4 +390,6 @@ export const NEW_TESTAMENT_PAGES = {
   philip: { caption: "Philip shares the good news about Jesus", draw: philip },
   damascus: { caption: "Jesus speaks to Saul on the road", draw: damascus },
   peter: { caption: "An angel leads Peter out of prison", draw: freed },
+  prison: { caption: "Paul and Silas sing to God in prison", draw: prison },
+  ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: ship },
 };

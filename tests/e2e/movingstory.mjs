@@ -51,7 +51,7 @@ async function open(graphics, reducedMotion, width, book = "GEN", chapter = 41) 
 
 // What the story is doing: its size, how many movements are running, and what shows at rest.
 const look = () => {
-  const el = document.querySelector(".moving-story");
+  const el = document.querySelector(".moving-story, .picture-book");
   if (!el) return null;
   const box = el.getBoundingClientRect();
   return {
@@ -96,6 +96,9 @@ try {
   const stories = [
     ["GEN", 1, "trees"],
     ["GEN", 7, "olive leaf"],
+    ["GEN", 3, "serpent"],
+    ["GEN", 9, "rainbow"],
+    ["GEN", 11, "tower"],
     ["GEN", 15, "stars"],
     ["GEN", 21, "Isaac"],
     ["GEN", 24, "Rebekah"],
@@ -103,19 +106,34 @@ try {
     ["GEN", 33, "Esau"],
     ["GEN", 37, "coat"],
     ["GEN", 41, "Pharaoh"],
+    ["GEN", 45, "brothers"],
     ["EXO", 2, "basket"],
     ["EXO", 3, "bush"],
+    ["EXO", 5, "Pharaoh"],
+    ["EXO", 12, "doorframes"],
     ["EXO", 14, "walls of water"],
     ["EXO", 15, "Miriam"],
+    ["EXO", 16, "flakes"],
+    ["EXO", 20, "Sinai"],
     ["JOS", 3, "Priests"],
     ["JOS", 6, "Jericho"],
+    ["JDG", 7, "Gideon"],
     ["RUT", 2, "Naomi"],
     ["1SA", 1, "Hannah"],
     ["1SA", 3, "Samuel"],
     ["1SA", 16, "David"],
     ["1KI", 3, "Solomon"],
     ["1KI", 18, "Elijah"],
+    ["2KI", 2, "whirlwind"],
+    ["2KI", 4, "jars"],
+    ["2KI", 5, "Naaman"],
+    ["2KI", 22, "Josiah"],
+    ["NEH", 4, "Nehemiah"],
     ["EST", 5, "Esther"],
+    ["JOB", 2, "friends"],
+    ["JOB", 38, "storm"],
+    ["JOB", 42, "more than"],
+    ["DAN", 3, "furnace"],
     ["DAN", 6, "Daniel"],
     ["JON", 2, "Jonah"],
     ["MAT", 1, "Joseph"],
@@ -126,6 +144,7 @@ try {
     ["MAT", 15, "seven loaves"],
     ["MRK", 4, "storm"],
     ["MRK", 10, "children"],
+    ["MRK", 12, "widow"],
     ["LUK", 1, "angel"],
     ["LUK", 2, "Bethlehem"],
     ["LUK", 5, "nets"],
@@ -135,6 +154,7 @@ try {
     ["JHN", 2, "wedding"],
     ["JHN", 6, "lunch"],
     ["JHN", 10, "lamb"],
+    ["JHN", 11, "Lazarus"],
     ["JHN", 12, "donkey"],
     ["JHN", 13, "supper"],
     ["JHN", 19, "crosses"],
@@ -144,6 +164,8 @@ try {
     ["ACT", 8, "Ethiopia"],
     ["ACT", 9, "Damascus"],
     ["ACT", 12, "prison"],
+    ["ACT", 16, "Silas"],
+    ["ACT", 27, "storm"],
   ];
   const cases = stories.flatMap((story) => ["no-preference", "reduce"].map((motion) => [...story, motion]));
   const next = async () => {
@@ -179,7 +201,7 @@ try {
       await ctx.close();
     }
   };
-  await Promise.all([next(), next(), next(), next()]);
+  await Promise.all(Array.from({ length: 6 }, next));
 
   // A caption that quotes the Bible names the translation; one that doesn't stays bare.
   for (const [book, chapter, lines] of [
