@@ -35,6 +35,8 @@ export const someone = (name, x, options = {}) => {
 };
 // Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
 export const paint = (svg, options = {}) => ({ svg, ...options });
+// A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
+export const backdrop = (place, { hush = false } = {}) => ({ place, hush }); // hush: a sad scene, held completely still
 
 function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, wait = 0 }) {
   const width = wide ? size * 1.2 : size;
@@ -49,6 +51,7 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
   return parts.map((item, i) => {
+    if (item.place) return `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
       const { box = "", art, shade } = item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
       const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       if (times.length) {
@@ -90,7 +93,8 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
 // A storybook a child turns page by page (js/screens/story-pages.js). Each page also says which verse
 // it starts from, and its words. A story told in more than one chapter gives a verse for each one,
 // { "MAT.28": 1, "MRK.16": 1 }, and a chapter with only one page of it plays the whole story instead.
-// Each page plays once when it opens, and then only breathes and blinks.
+// Each page plays once when it opens, and then only breathes and blinks. A page with blood or death may
+// give a gentler picture too (gentle: parts), which the "Gentler picture" button shows instead.
 export function storybook(chapter, name, label, pages, rest) {
   const startOf = ({ from }) => (typeof from === "object" ? from[chapter] : from);
   const here = pages.filter(startOf);
@@ -99,9 +103,12 @@ export function storybook(chapter, name, label, pages, rest) {
   const sheets = here.map((page, p) => {
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
-    const inside = drawParts(id, page.parts, (line) => (css += line), { runs, when: ".now " });
+    const draw = (parts, name) => drawParts(name, parts, (line) => (css += line), { runs, when: ".now " }).join("");
+    const inside = page.gentle
+      ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
+      : draw(page.parts, id);
     const last = p + 1 < here.length ? startOf(here[p + 1]) - 1 : 999;
-    return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside.join("")}</div>`;
+    return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside}</div>`;
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
