@@ -7,6 +7,24 @@ const fade = (colors, y = 0, h = 200) => {
   const id = `pbf${++used}`;
   return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect y="${y}" width="360" height="${h}" fill="url(#${id})"/>`;
 };
+// Colors for one shape, light to dark. Every shape gets its own, because a page that is put away also
+// puts away the colors it holds.
+const shades = (colors, { round = false, x2 = 0, y2 = 1 } = {}) => {
+  const id = `pbf${++used}`;
+  const stops = colors.map((c, i) => {
+    const [color, opacity = 1] = [c].flat();
+    return `<stop offset="${num(i / (colors.length - 1))}" stop-color="${color}" stop-opacity="${opacity}"/>`;
+  }).join("");
+  return [`url(#${id})`, `<defs>${round ? `<radialGradient id="${id}">${stops}</radialGradient>` : `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops}</linearGradient>`}</defs>`];
+};
+const num = (n) => +n.toFixed(2);
+// A shape filled with those colors; `draw` gets the fill to use.
+export const shaded = (colors, draw, options) => {
+  const [fill, defs] = shades(colors, options);
+  return defs + draw(fill);
+};
+export const WOOD = ["#b97b45", "#8f5a30", "#5a371f"];
+
 const SKIES = {
   day: ["#a9d8ee", "#e4f3ee", "#fbf1d8"],
   dawn: ["#f2b98a", "#f9d9a8", "#fdf0cf"],
@@ -31,35 +49,49 @@ export const cave = (opening = "#fbe9b8") => `${fade(["#7b6050", "#5f4a40"])}
   <path d="M0 150 C 90 138, 270 138, 360 150 L 360 200 L 0 200 Z" fill="#a98766"/>
   <path d="M0 176 C 90 168, 270 168, 360 176 L 360 200 L 0 200 Z" fill="#bb9973"/>`;
 
-// A beam of light from (x, 0) to the ground, `w` wide.
-export const beam = (x = 180, w = 150, color = "#fff3c4") => `<path d="M${x - w * 0.24} 0 L ${x + w * 0.24} 0 L ${x + w / 2} 176 L ${x - w / 2} 176 Z" fill="${color}" opacity=".34"/><ellipse cx="${x}" cy="176" rx="${w / 2}" ry="10" fill="${color}" opacity=".3"/>`;
+// Soft light resting on (x, ground), `w` wide, with no edges.
+export const beam = (x = 180, w = 150, color = "#fff3c4") =>
+  shaded([[color, 0.62], [color, 0.4], [color, 0]], (fill) => `<ellipse cx="${x}" cy="92" rx="${num(w * 0.62)}" ry="132" fill="${fill}"/>`, { round: true });
+
+// The sun or the moon in the sky, with its soft light around it.
+export const sun = (x, y, r = 15, color = "#fff1b0") =>
+  shaded([[color, 0.95], [color, 0.32], [color, 0]], (fill) => `<circle cx="${x}" cy="${y}" r="${r * 3.4}" fill="${fill}"/>`, { round: true }) + `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffbe6"/>`;
+export const moon = (x, y, r = 12) => sun(x, y, r, "#dfe6ff");
+// Small stars across the sky, in front of a night scene.
+export const starlight = (n = 26, bottom = 78) =>
+  Array.from({ length: n }, (_, i) => `<circle cx="${(i * 83 + 17) % 352}" cy="${6 + ((i * 47) % bottom)}" r="${0.8 + (i % 3) * 0.45}" fill="#fff8dc" opacity="${0.55 + (i % 4) * 0.14}"/>`).join("");
 
 /* ---------- Pieces to stand in a scene ---------- */
 const line = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
 const place = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 
 // A wooden fishing boat; (x, y) is the middle of its rim, so people stand behind it.
-export const boat = (x, y, s = 1) => place(x, y, s, `<path d="M-104 -14 C -96 40, -60 48, 0 48 C 60 48, 96 40, 108 -18 C 90 -4, 60 0, 0 0 C -60 0, -90 -2, -104 -14 Z" fill="#a86d3c" ${line}/>
-  <path d="M-94 10 C -50 22, 50 22, 97 6 M-80 28 C -40 38, 40 38, 84 25" fill="none" stroke="#6f4424" stroke-width="1.8"/><path d="M-104 -14 C -90 -2, -60 0, 0 0 C 60 0, 90 -4, 108 -18" fill="none" stroke="#d9a266" stroke-width="4"/>`);
+export const boat = (x, y, s = 1) => place(x, y, s, shaded(WOOD, (wood) => `<path d="M-104 -14 C -96 40, -60 48, 0 48 C 60 48, 96 40, 108 -18 C 90 -4, 60 0, 0 0 C -60 0, -90 -2, -104 -14 Z" fill="${wood}" ${line}/>
+  <path d="M-94 10 C -50 22, 50 22, 97 6 M-80 28 C -40 38, 40 38, 84 25" fill="none" stroke="#5a371f" stroke-width="1.6" opacity=".7"/><path d="M-90 4 C -48 15, 48 15, 95 0 M-86 21 C -44 32, 44 32, 90 16" fill="none" stroke="#d29a62" stroke-width="1.4" opacity=".45"/><path d="M-104 -14 C -90 -2, -60 0, 0 0 C 60 0, 90 -4, 108 -18" fill="none" stroke="#d9a266" stroke-width="4"/>`));
 // Its mast and sail, to go behind the people.
 export const sail = (x, y, s = 1) => place(x, y, s, `<path d="M0 6 V -128" stroke="#6f4424" stroke-width="6"/><path d="M4 -122 C 58 -108, 64 -60, 56 -32 L 4 -26 Z" fill="#f6ead0" ${line}/><path d="M4 -90 C 34 -84, 50 -82, 61 -80 M4 -58 C 34 -54, 48 -54, 60 -55" fill="none" stroke="#c9853c" stroke-width="4" opacity=".7"/>`);
 
 // Painted waves to go in front of a boat, on the painted storm_sea or calm_sea.
 export const waves = (kind, y = 158) => `<image href="img/kids/${kind}.webp" x="-28" y="${y}" width="416" height="76" preserveAspectRatio="none"/>`;
 
+// Rain, drawn twice as tall as the scene so that it can fall without an end (do-rain in picture-book.css).
+export const rain = Array.from({ length: 2 }, (_, half) =>
+  Array.from({ length: 34 }, (_, i) => `<path d="M${(i * 67) % 372} ${((i * 41) % 200) - half * 200} l-3 ${11 + (i % 4) * 2}"/>`).join(""),
+).join("").replace(/^/, '<g stroke="#dcebf7" stroke-width="1.3" stroke-linecap="round" opacity=".6">') + "</g>";
+
 // A goat-hair tent, open at the front.
-export const tent = (x, y, s = 1) => place(x, y, s, `<path d="M-78 0 L -58 -66 C -30 -92, 30 -92, 58 -66 L 78 0 Z" fill="#8d6748" ${line}/><path d="M-30 0 C -24 -40, -10 -62, 0 -76 C 10 -62, 24 -40, 30 0 Z" fill="#4e3527"/><path d="M-58 -66 L -46 0 M58 -66 L 46 0" stroke="#b98d5c" stroke-width="5" opacity=".7"/>`);
+export const tent = (x, y, s = 1) => place(x, y, s, shaded(["#a98058", "#8d6748", "#64452e"], (hair) => `<path d="M-78 0 L -58 -66 C -30 -92, 30 -92, 58 -66 L 78 0 Z" fill="${hair}" ${line}/><path d="M-30 0 C -24 -40, -10 -62, 0 -76 C 10 -62, 24 -40, 30 0 Z" fill="#4e3527"/><path d="M-58 -66 L -46 0 M58 -66 L 46 0" stroke="#b98d5c" stroke-width="5" opacity=".7"/>`));
 
 // A strong city wall, `w` wide, with a gate.
 export const cityWall = (x, y, w = 200, h = 84, gate = true) => {
   const teeth = "h10 v10 h10 v-10 ".repeat(Math.round(w / 20));
   const bricks = Array.from({ length: Math.round((w * h) / 700) }, (_, i) => `M${x - w / 2 + 8 + ((i * 47) % (w - 24))} ${y - h + 20 + ((i * 29) % Math.max(h - 26, 4))} h13`).join(" ");
-  return `<path d="M${x - w / 2} ${y} V ${y - h} ${teeth} V ${y} Z" fill="#d8bb86" ${line}/><path d="${bricks}" stroke="#a9834f" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${gate ? `<path d="M${x - 17} ${y} v-34 a17 17 0 0 1 34 0 v34 Z" fill="#7a5230" ${line}/>` : ""}`;
+  return shaded(["#e3c893", "#d0ae78", "#a9834f"], (stone) => `<path d="M${x - w / 2} ${y} V ${y - h} ${teeth} V ${y} Z" fill="${stone}" ${line}/><path d="${bricks}" stroke="#a9834f" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>${gate ? `<path d="M${x - 17} ${y} v-34 a17 17 0 0 1 34 0 v34 Z" fill="#7a5230" ${line}/>` : ""}`);
 };
 
 // An altar of rough stones.
-export const altar = (x, y, s = 1) => place(x, y, s, `<path d="M-40 0 L -36 -40 L 36 -40 L 40 0 Z" fill="#a89a88" ${line}/><path d="M-38 -20 h76 M-14 -40 v20 M14 -40 v20 M-24 -20 v20 M2 -20 v20 M24 -20 v20" stroke="${INK}" stroke-width="1.6" opacity=".7"/><path d="M-32 -44 h64 M-26 -50 h52" stroke="#7a4c28" stroke-width="7" stroke-linecap="round"/>`);
-export const flames = (x, y, s = 1) => place(x, y, s, `<path d="M0 0 C -34 -4, -30 -34, -16 -48 C -16 -34, -8 -34, -6 -44 C -8 -62, 0 -76, 8 -86 C 8 -66, 22 -58, 20 -40 C 26 -44, 26 -50, 26 -54 C 40 -30, 34 -2, 0 0 Z" fill="#f08a24"/><path d="M0 -2 C -20 -6, -16 -26, -6 -36 C -2 -28, 4 -36, 6 -50 C 16 -36, 24 -8, 0 -2 Z" fill="#ffd55a"/>`);
+export const altar = (x, y, s = 1) => place(x, y, s, shaded(["#c2b5a2", "#a89a88", "#7d7062"], (stone) => `<path d="M-40 0 L -36 -40 L 36 -40 L 40 0 Z" fill="${stone}" ${line}/><path d="M-38 -20 h76 M-14 -40 v20 M14 -40 v20 M-24 -20 v20 M2 -20 v20 M24 -20 v20" stroke="${INK}" stroke-width="1.6" opacity=".7"/><path d="M-32 -44 h64 M-26 -50 h52" stroke="#7a4c28" stroke-width="7" stroke-linecap="round"/>`));
+export const flames = (x, y, s = 1) => place(x, y, s, shaded(["#ffb03a", "#f28a22", "#d9531c"], (outer) => shaded(["#ffd45a", "#ffe58a", "#fff6cf"], (inner) => `<path d="M0 0 C -34 -4, -30 -34, -16 -48 C -16 -34, -8 -34, -6 -44 C -8 -62, 0 -76, 8 -86 C 8 -66, 22 -58, 20 -40 C 26 -44, 26 -50, 26 -54 C 40 -30, 34 -2, 0 0 Z" fill="${outer}"/><path d="M0 -2 C -20 -6, -16 -26, -6 -36 C -2 -28, 4 -36, 6 -50 C 16 -36, 24 -8, 0 -2 Z" fill="${inner}"/>`)));
 
 // A low table with bread and a cup.
 export const table = (x, y, w = 200) => `<path d="M${x - w / 2} ${y - 26} h${w} v9 h-${w} Z" fill="#a86d3c" ${line}/><path d="M${x - w / 2 + 16} ${y - 17} v17 M${x + w / 2 - 16} ${y - 17} v17" stroke="#7a4c28" stroke-width="7"/>
@@ -72,10 +104,10 @@ export const grain = (y = 160) => Array.from({ length: 26 }, (_, i) => `<path d=
 export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#1b2142" opacity="${opacity}"/>`;
 
 // A small house with a flat roof and an open door; `mark` paints the doorframe, as on Passover night.
-export const house = (x, y, s = 1, mark = "") => place(x, y, s, `<path d="M-62 0 V -84 H 62 V 0 Z" fill="#ead3a4" ${line}/><path d="M-68 -84 h136 v-9 h-136 Z" fill="#c9a263" ${line}/><path d="M-20 0 V -50 H 20 V 0 Z" fill="#6b4630" ${line}/>${mark ? `<path d="M-24 0 V -54 H 24 V 0" fill="none" stroke="${mark}" stroke-width="6"/>` : ""}<path d="M36 -62 h14 v16 h-14 Z M-50 -62 h14 v16 h-14 Z" fill="#ffd98a" ${line}/>`);
+export const house = (x, y, s = 1, mark = "") => place(x, y, s, shaded(["#f2dfb6", "#e3c893", "#c2a06a"], (clay) => `<path d="M-62 0 V -84 H 62 V 0 Z" fill="${clay}" ${line}/><path d="M-68 -84 h136 v-9 h-136 Z" fill="#c9a263" ${line}/><path d="M-20 0 V -50 H 20 V 0 Z" fill="#6b4630" ${line}/>${mark ? `<path d="M-24 0 V -54 H 24 V 0" fill="none" stroke="${mark}" stroke-width="6"/>` : ""}<path d="M36 -62 h14 v16 h-14 Z M-50 -62 h14 v16 h-14 Z" fill="#ffd98a" ${line}/>`));
 
 // A brick tower, `n` steps high.
 export const tower = (x, y, n = 5) => Array.from({ length: n }, (_, i) => {
   const w = 128 - i * 20;
-  return `<path d="M${x - w / 2} ${y - i * 24} v-24 h${w} v24 Z" fill="${i % 2 ? "#cf9a63" : "#dbac74"}" ${line}/><path d="M${x - w / 2 + 6} ${y - i * 24 - 12} h${w - 12}" stroke="#a9713f" stroke-width="1.6" stroke-dasharray="11 5"/>`;
+  return shaded(["#b98450", "#e0b47c", "#a8713f"], (brick) => `<path d="M${x - w / 2} ${y - i * 24} v-24 h${w} v24 Z" fill="${brick}" ${line}/><path d="M${x - w / 2 + 2} ${y - i * 24 - 8} h${w - 4} m0 -8 h${4 - w}" stroke="#8f5f34" stroke-width="1.1" opacity=".55"/><path d="M${x - w / 2 + 2} ${y - i * 24 - 4} h${w - 4} M${x - w / 2 + 9} ${y - i * 24 - 12} h${w - 11} M${x - w / 2 + 2} ${y - i * 24 - 20} h${w - 4}" stroke="#8f5f34" stroke-width="8" stroke-dasharray="1.1 13" opacity=".55"/>`, { x2: 1, y2: 0 });
 }).join("");

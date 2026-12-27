@@ -3,16 +3,12 @@
 // someone reads. Phones fetch only the pictures of the story on the screen, when it comes near.
 // styles/picture-book.css does the moving; without it, the book rests open at one still page.
 
-// Characters whose file holds three poses side by side: looking, talking, eyes closed.
-const POSES = new Set([
-  "adam", "daniel", "daniel_worried", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
-  "jonah", "joseph", "lamb", "lion", "lion_fierce", "lion_calm", "mary", "moses", "noah", "paul", "peter", "whale",
-]);
+// Characters whose file holds three poses side by side: looking, talking, eyes closed. The poses are
+// one drawing with only the face changed; two different drawings would make the whole body jump.
+const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "abraham", "angel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "king_red_angry", "jesus_manger", "job_kneeling", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
-  "joseph_colorful_coat", "joshua", "king_red", "leah", "man_blue", "man_green", "mary_magdalene", "rachel", "rebekah",
-  "ruth", "samuel_boy", "sarah", "solomon", "timothy", "youth_rust", "camel", "cow", "donkey_foal", "goat", "horse",
+  "abraham", "adam", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_foal", "elder_red", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joshua", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_green", "mary", "mary_magdalene", "moses", "noah", "paul", "peter", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "solomon", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
