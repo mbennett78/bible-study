@@ -47,6 +47,8 @@
   /* Looking, a blink, talking, a blink */
   [data-graphics="full"] .poses:not(.held, .asleep) img { animation: pbPoses 7s step-end var(--wait) infinite; }
   [data-graphics="full"] .two:not(.held, .asleep) img { animation-name: pbBlink; }
+  [data-graphics="full"] .now .pb-drip { animation: pbDrip 6s ease-in infinite both; }
+  [data-graphics="full"] .now .pb-tongue { animation: pbTongue 5s linear infinite; }
   [data-graphics="full"] .do-breathe { animation: pbBreathe 3.4s ease-in-out infinite; }
   [data-graphics="full"] .do-walk { animation: pbWalk .7s ease-in-out infinite; }
   [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
@@ -73,6 +75,8 @@
   88% { transform: translateX(-50%); }
   91% { transform: none; }
 }
+@keyframes pbDrip { 0% { transform: translateY(-1px); opacity: 0; } 15%, 70% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+@keyframes pbTongue { 0%, 78%, 86%, 94%, 100% { opacity: 0; } 80%, 84%, 88%, 92% { opacity: 1; } }
 @keyframes pbBreathe { 50% { transform: scale(1.012, 1.03); } }
 @keyframes pbWalk {
   0%, 100% { transform: rotate(-3deg); }
@@ -115,6 +119,21 @@
   font-weight: 700;
 }
 .story-turn button:disabled { opacity: .35; }
+.story-gentle {
+  display: block;
+  min-height: 44px;
+  margin: -6px auto 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: .92em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story-gentle[hidden] { display: none; }
+.pb-told, .pb-gentle { position: absolute; inset: 0; }
+.picture-book:not(.gentler) .pb-gentle, .gentler .pb-told { display: none; }
 .story-page { min-width: 4em; text-align: center; }
 ::highlight(story-rest) { color: color-mix(in srgb, currentColor 38%, transparent); }
 

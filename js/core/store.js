@@ -103,6 +103,7 @@ const defaults = {
   journalCode: "", // the passcode itself, so its owner can look it up (Show)
   trivia: { answered: 0, correct: 0, sessions: [], recent: [] },
   setup: { done: false, skipped: false }, // first-time setup
+  gentleStories: false, // kids' storybooks: show the gentler picture on pages with blood or death
   graphics: "", // Pictures: "" (nobody chose: Animated looks move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to

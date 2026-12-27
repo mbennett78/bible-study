@@ -98,6 +98,20 @@ try {
     ["GEN", 7, "olive leaf"],
     ["GEN", 3, "serpent"],
     ["GEN", 2, "garden"],
+    ["LEV", 1, "lamb"],
+    ["JHN", 3, "Nicodemus"],
+    ["MAT", 11, "prison"],
+    ["LUK", 7, "forgives"],
+    ["MAT", 22, "greatest"],
+    ["ACT", 5, "Gamaliel"],
+    ["ACT", 18, "Corinth"],
+    ["PHP", 1, "chains"],
+    ["1CO", 13, "patient"],
+    ["EPH", 5, "wife"],
+    ["COL", 3, "family"],
+    ["EPH", 6, "armor"],
+    ["REV", 13, "vision"],
+    ["REV", 4, "throne"],
     ["GEN", 4, "Abel"],
     ["EXO", 17, "rock"],
     ["NUM", 13, "grapes"],
@@ -227,6 +241,7 @@ try {
         return {
           stories: found.length,
           turns: el?.classList.contains("turning"),
+          pages: el?.querySelectorAll(".pb-page").length,
           label: el?.getAttribute("aria-label"),
           ratio: box?.width / box?.height,
           wide: document.documentElement.scrollWidth > innerWidth,
@@ -239,7 +254,7 @@ try {
       check(`${name}: the right story, and it fits`, fits, JSON.stringify(got));
       check(`${name}: every picture is there`, !got.missing.length, got.missing.join(" "));
       if (motion === "reduce") check(`${name}: nothing moves`, got.running === 0);
-      else check(`${name}: it plays`, got.running > (got.turns ? 0 : 5), String(got.running));
+      else check(`${name}: it plays`, got.running > (got.turns || got.pages === 1 ? 0 : 5), String(got.running));
       if (got.turns) {
         // Next goes to the end, a page at a time, and only the open page moves.
         const walk = await page.evaluate(async (quick) => {
@@ -272,6 +287,23 @@ try {
     }
   };
   await Promise.all(Array.from({ length: 6 }, next));
+
+  // A page with blood or death offers a gentler picture, and the choice is kept.
+  {
+    const { ctx, page } = await open("lively", "reduce", 320, "GEN", 4);
+    const button = page.locator(".story-gentle");
+    const shown = () => page.evaluate(() => [...document.querySelectorAll(".pb-page.now :is(.pb-told, .pb-gentle)")].filter((e) => e.offsetParent).map((e) => e.className).join());
+    check("Gentler picture: not offered on other pages", !(await button.isVisible()));
+    await page.click('[data-turn="1"]');
+    check("Gentler picture: offered where someone dies", (await button.isVisible()) && (await shown()) === "pb-told");
+    await button.click();
+    check("Gentler picture: one tap shows it", (await shown()) === "pb-gentle");
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).gentleStories);
+    check("Gentler picture: the choice is kept", kept === true, String(kept));
+    await button.click();
+    check("Gentler picture: and back again", (await shown()) === "pb-told");
+    await ctx.close();
+  }
 
   // A caption that quotes the Bible names the translation; one that doesn't stays bare.
   for (const [book, chapter, lines] of [

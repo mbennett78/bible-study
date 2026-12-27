@@ -1175,6 +1175,8 @@ const STORY_ART = {
 
 
 const STORIES = {
+  offering: ["LEV.1"], nicodemus: ["JHN.3"], asks: ["MAT.11"], forgiven: ["LUK.7"], creatures: ["REV.4"], greatest: ["MAT.22"], gamaliel: ["ACT.5"], corinth: ["ACT.18", "1CO.1"], chains: ["PHP.1", "COL.4", "PHM.1"],
+  love: ["1CO.13"], marriage: ["EPH.5"], home: ["COL.3"], armor: ["EPH.6"], beast: ["REV.13"],
   creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
   basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.34", "DEU.5"],
   jordan: ["JOS.3"], walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
