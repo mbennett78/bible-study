@@ -50,6 +50,7 @@
 | `js/screens/maps.js`, `js/screens/places.js`, `js/content/map-places.js` | The maps: drawing them, choosing each chapter's views, and the names, settings and routes they use |
 | `js/screens/everything-written.js` | My notes and Everything I've written: the list, and the box for a quick new note |
 | `js/screens/note-passages.js`, `js/screens/delete-line.js` | Which passages a note is about, and the 🗑, swipe and Undo that every list shares |
+| `js/screens/completed.js` | Checking a chapter off as completed, the sign at the top, and Undo |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |
