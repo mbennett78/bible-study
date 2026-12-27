@@ -11,7 +11,7 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
-    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "home",
+    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
     "pictures", "moving-stories", "picture-book", "journal", "layout",
   ], "css"),
   ...inFolder("js/core", [
@@ -35,8 +35,10 @@ const SHELL = [
     "buddy", "buddydays", "buddygrow", "buddyguide",
   ]),
   ...inFolder("js/games", [
-    "checks", "question-pool", "game", "quest", "trivia", "trivia-bank", "trivia-bank2", "trivia-bank3", "trivia-bank4",
+    "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
+    "trivia-bank3", "trivia-bank4",
   ]),
+  ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
     "bookstats", "daily", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
     "prompts", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
