@@ -150,12 +150,12 @@ const joseph = (chapter) =>
 const babyMoses = (chapter) =>
   storybook(chapter, "basket", "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.", [
     { from: 1, words: "A mother sets her baby in a basket among the reeds, and his sister watches.", seconds: 9, parts: [
-      backdrop("nile_bank"), someone("rachel_sad", 322, { ...air, y: 172, size: 84, flip: true }), put("grass", 300, 186, 66, { loop: "sway", wait: 1 }), put("grass", 340, 192, 72, { loop: "sway", wait: 3 }),
-      put("grass", 170, 132, 60, { ...air, loop: "sway", wait: 2 }), put("baby_moses", 216, 132, 66, { ...air, loop: "float" }), put("grass", 262, 136, 58, { ...air, loop: "sway" }), someone("leah_sad", 92, { size: 132 }),
+      backdrop("nile_bank"), someone("rachel_sad", 322, { ...air, y: 172, size: 84, flip: true }), put("papyrus_reeds", 300, 186, 66, { loop: "sway", wait: 1 }), put("papyrus_reeds", 340, 192, 72, { loop: "sway", wait: 3 }),
+      put("papyrus_reeds", 170, 132, 60, { ...air, loop: "sway", wait: 2 }), put("baby_moses_in_reed_basket", 216, 132, 66, { ...air, loop: "float" }), put("papyrus_reeds", 262, 136, 58, { ...air, loop: "sway" }), someone("leah_sad", 92, { size: 132 }),
     ] },
     { from: 5, words: "Pharaoh’s daughter finds the baby crying, and she feels sorry for him.", seconds: 9, parts: [
-      backdrop("nile_shore"), put("palm_tree", 334, 158, 124, { loop: "sway" }), put("grass", 92, 116, 62, { ...air, loop: "sway" }), put("grass", 196, 118, 56, { ...air, loop: "sway", wait: 2 }),
-      put("baby_moses", 146, 122, 74, { ...air, loop: "float", at: from(-60, 60) }), someone("esther", 250, { flip: true, size: 130, at: from(130, 45) }), put("grass", 36, 194, 84, { loop: "sway", wait: 1 }),
+      backdrop("nile_shore"), put("palm_tree", 334, 158, 124, { loop: "sway" }), put("papyrus_reeds", 92, 116, 62, { ...air, loop: "sway" }), put("papyrus_reeds", 196, 118, 56, { ...air, loop: "sway", wait: 2 }),
+      put("baby_moses_in_reed_basket", 146, 122, 74, { ...air, loop: "float", at: from(-60, 60) }), someone("esther", 250, { flip: true, size: 130, at: from(130, 45) }), put("papyrus_reeds", 36, 194, 84, { loop: "sway", wait: 1 }),
     ] },
     { from: 7, words: "His own mother gets to take care of him.", seconds: 11, parts: [
       backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
