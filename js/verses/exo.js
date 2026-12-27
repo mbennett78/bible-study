@@ -279,6 +279,7 @@ export default {
         ["moody", "\"Faith seems to be as feeble as a wall of waters\""],
         ["gill", "The people \"believed his promises, and the fulfilment of them\""],
       ],
+      today: [{ who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
     },
   ],
   15: [

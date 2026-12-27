@@ -233,6 +233,7 @@ export default {
         ["johnson", "His touch was \"a friendly act, significant of God's blessing.\""],
         ["mcgacts", "\"The assurance given by the Lord was sufficient to remove his fears.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God used an ordinary man who was willing to go. Nothing done for Him is wasted.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/11/2026/" }],
     },
     { v: [20, 31], head: "Over the wall in a basket",
       text: "Saul begins to preach about Jesus, and now he is the one in danger. In Jerusalem everybody is afraid of him, until Barnabas stands up for him.",
