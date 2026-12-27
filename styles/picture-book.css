@@ -151,7 +151,7 @@
   transition: top .28s ease; /* along with the header */
 }
 body.bars-away #passageArt.pinned {
-  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + env(safe-area-inset-top));
+  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + var(--top-clear));
 }
 /* Never more than about a third of the screen, however wide it is */
 #passageArt.pinned > :is(.picture-book, .moving-story, svg.storybook) {
