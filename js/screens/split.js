@@ -500,7 +500,7 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
           ref: refOf(n),
           head: n.head,
           voice: true,
-          agree: Boolean(n.agree),
+          agree: n.agree || "",
           html: `${n.agree ? `<p class="voices-agree">${esc(n.agree)}</p>` : ""}${quotes(n.old)}${lessons(n.today)}`,
           text: [
             ...(n.agree ? [n.agree] : []),
