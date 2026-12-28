@@ -337,6 +337,7 @@ export default {
   11: [
     { v: [1, 16], head: "The one You love is sick",
       text: "Two sisters send for Jesus, and He waits two days. It isn't because He doesn't care. John says that He loved all three of them. He is going to do something bigger than they asked.",
+      agree: "Jesus loved this family. He waited because He was going to show God's glory.",
       old: [
         ["johnson", "\"Death shall not prevail, but God shall be glorified.\""],
         ["moody", "Raising Lazarus is \"a parable of spiritual life.\""],
@@ -344,12 +345,15 @@ export default {
     },
     { v: [17, 27], head: "I am the resurrection and the life",
       text: "Martha is hurting, and she tells Jesus so. She believes that her brother will rise someday. Jesus tells her that the resurrection is standing in front of her.",
+      agree: "Jesus has power over death, and people who believe in Him will live.",
       old: [
+        ["jfb", "\"The believer's death shall be swallowed up in life\""],
         ["gill", "Her words show \"much faith, but with a mixture of weakness.\""],
       ],
     },
     { v: [28, 37], head: "Jesus wept",
       text: "Jesus knows what He is about to do, and He cries anyway. He doesn't hurry past anybody's sadness.",
+      agree: "Jesus truly shared their sadness, even though He knew what He was about to do.",
       old: [
         ["johnson", "It is \"the shortest verse in the Bible and one of the most touching.\""],
         ["fourfold", "He was there \"as a friend.\""],
@@ -358,6 +362,7 @@ export default {
     },
     { v: [38, 44], head: "Lazarus, come forth",
       text: "Lazarus has been dead for four days. Jesus prays out loud so that the people will believe, and then He calls him by name. Lazarus walks out, still wrapped up.",
+      agree: "Jesus brought Lazarus back to life.",
       old: [
         ["gill", "He was \"now made alive, and raised up, and set on his feet.\""],
       ],

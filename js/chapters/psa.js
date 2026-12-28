@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_ps22: { text: "Psalm 22, Queen Esther and Us, My Jewish Learning", url: "https://www.myjewishlearning.com/article/psalm-22-queen-esther-and-us/" },
   web_bm_cyrus: { text: "The Cyrus Cylinder, British Museum", url: "https://www.britishmuseum.org/collection/object/W_1880-0617-1941" },
   web_psalm2: { text: "Psalm 2, Wikipedia", url: "https://en.wikipedia.org/wiki/Psalm_2" },
   web_laments: { text: "What are the Psalms of Lament? Bible Hub", url: "https://biblehub.com/q/what_are_the_psalms_of_lament.htm" },
@@ -276,6 +277,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     views: [
       ["\"They have pierced\"", "Many follow the oldest Greek translation and a Dead Sea Scrolls fragment, which read \"they pierced (or dug) my hands and my feet,\" a striking picture of crucifixion centuries before it was used.", ["craigie", "vangemeren", "kidner"]],
       ["\"Like lions\"", "The standard Hebrew text reads \"like a lion, my hands and my feet,\" a broken phrase that some read as lions mauling; translators who follow it often still see the psalm as pointing to Christ's suffering.", ["wilson"]],
+      ["How some Jewish readers hear this psalm", "One Jewish tradition says that Queen Esther prayed these words on her way to see the king, when she felt that God had left her. Some Jewish communities read the psalm at Purim, the feast that remembers her. Christians hear it as the prayer of Jesus on the cross (Matthew 27:46).", ["web_mjl_ps22"], true],
     ],
     differ: "The old copies don't match. One reading has hands and feet pierced, which sounds like the cross. The other has a lion.",
     common: "All agree the Gospels use Psalm 22 to describe Jesus' death, and that the psalm moves from abandonment to worldwide praise.",

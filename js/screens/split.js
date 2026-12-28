@@ -404,14 +404,49 @@ export function createSplit({
   };
 }
 
+// The parts of a chapter's Scholars and views, in order, for the panel and the split screen: what most
+// Christians agree on, then views that differ, then other faiths. Each opens with a line that says what
+// it holds, so nobody expects a comparison where there isn't one. A part with nothing in it is left out.
+export const viewParts = (items) => {
+  const voices = items.filter((x) => x.voice),
+    differ = items.filter((x) => !x.other && !x.voice);
+  return [
+    voices.length && voices.every((x) => x.agree)
+      ? {
+          title: "Where most Christians agree",
+          line: "Most Christians understand this passage the same way:",
+          items: voices,
+        }
+      : {
+          title: "What preachers and teachers say",
+          line: "These are comments on each part of the chapter. They aren't opposing views.",
+          items: voices,
+        },
+    {
+      title: "Where Christians differ",
+      line: "Christians understand this passage in different ways:",
+      items: differ,
+    },
+    {
+      title: "Other religious perspectives",
+      line: "What people of other faiths, or of no faith, believe:",
+      items: items.filter((x) => x.other),
+    },
+  ].filter((p) => p.items.length);
+};
+
 // A chapter's Scholars and views, as the pane shows them. Questions about certain verses keep up with
 // the reader. Views on the whole chapter come after them, and other religious perspectives last.
-export function viewsContent({ section, intro, more }) {
+export function viewsContent({ section, more }) {
   const rows = section?.items || [],
     whole = rows.filter((x) => !x.ref),
-    part = (title, list) =>
+    verses = rows.filter((x) => x.ref),
+    // Notes on certain verses are all one part, unless some of each kind are here
+    onVerses = viewParts(verses),
+    top = ({ title, line }) => `<h3 class="sp-part">${title}</h3><p class="sp-line">${line}</p>`,
+    part = ({ title, line, items: list }) =>
       list.length
-        ? `<h3 class="sp-part">${title}</h3>${list
+        ? `${top({ title, line })}${list
             .map(
               (x) =>
                 `<article class="sp-note"><h3>${esc(x.head)}</h3>${x.who ? `<p class="muted">${esc(x.who)}</p>` : ""}<p>${esc(x.text)}</p>${x.ask ? `<p><b>Questions raised:</b> ${esc(x.ask)}</p>` : ""}${more(x.src)}</article>`,
@@ -420,22 +455,12 @@ export function viewsContent({ section, intro, more }) {
         : "";
   return {
     gaps: true,
-    intro: `<p class="sp-intro">${esc(intro)}</p>`,
-    items: rows
-      .filter((x) => x.ref)
-      .map((x) => {
-        const [, start, end] = x.ref.match(/:(\d+)(?:-(\d+))?/).map(Number);
-        return { start, end: end || start, ref: x.ref, head: x.head, html: x.html };
-      }),
-    after:
-      part(
-        "Different Christian views",
-        whole.filter((x) => !x.other),
-      ) +
-      part(
-        "Other religious perspectives",
-        whole.filter((x) => x.other),
-      ),
+    intro: onVerses.length === 1 ? top(onVerses[0]) : "",
+    items: verses.map((x) => {
+      const [, start, end] = x.ref.match(/:(\d+)(?:-(\d+))?/).map(Number);
+      return { start, end: end || start, ref: x.ref, head: x.head, html: x.html };
+    }),
+    after: viewParts(whole).map(part).join(""),
     foot: section?.foot,
   };
 }
@@ -467,14 +492,18 @@ export function splitContent({ title, chapter, full, books, usual, more = () => 
       views: full
         .filter((n) => n.sides)
         .map((n) => ({ start: n.v[0], ref: refOf(n), head: n.sides.ask, html: sides(n.sides) })),
-      // What each writer and teacher says, for chapters where no question divides readers.
+      // What each writer and teacher says about the parts of the chapter with no differing views.
+      // `agree` opens with how most Christians read it, where the sources bear that out.
       voices: full
-        .filter((n) => n.old?.length || n.today?.length)
+        .filter((n) => !n.sides && (n.agree || n.old?.length || n.today?.length))
         .map((n) => ({
           ref: refOf(n),
           head: n.head,
-          html: `${quotes(n.old)}${today(n.today)}`,
+          voice: true,
+          agree: Boolean(n.agree),
+          html: `${n.agree ? `<p class="voices-agree">${esc(n.agree)}</p>` : ""}${quotes(n.old)}${lessons(n.today)}`,
           text: [
+            ...(n.agree ? [n.agree] : []),
             ...(n.old || []).map(([k, t]) => `${books[k].who}: ${t}`),
             ...(n.today || []).map((x) => `${x.who}: ${x.say}`),
           ].join(" "),

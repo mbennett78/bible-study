@@ -58,13 +58,16 @@ export default {
   3: [
     { v: [1, 12], head: "A golden statue",
       text: "The king builds a golden statue about ninety feet tall. When the music plays, everyone has to bow. Three friends stay standing.",
+      agree: "The three friends wouldn't bow to the statue, because they would worship only God.",
       old: [
+        ["mhenry", "the friends were put in the furnace \"for not committing a known sin.\""],
         ["gill", "the king made it \"in the pride of his heart\""],
       ],
       today: [{ who: "Paul T. Butler", say: "The king probably wasn't trying to hurt anyone for their faith. He wanted everyone to honor Babylon's god.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [13, 18], head: "But if not",
       text: "The king is furious. The three friends tell him that God can save them. \"But if not,\" they still won't bow. They'll trust God either way.",
+      agree: "They knew that God could save them, and they would stay faithful to Him even if He didn't.",
       old: [
         ["spurgeon", "\"Follow the right at all hazards.\""],
         ["wesley", "\"Indeed if God be for us, we need not fear what man can do unto us\""],
@@ -73,6 +76,7 @@ export default {
     },
     { v: [19, 30], head: "A fourth man in the fire",
       text: "They're thrown into a very hot furnace. The king looks in and sees four people walking around, and the fourth is like someone from heaven. The friends come out, and they don't even smell like smoke.",
+      agree: "God was with them in the fire, and He brought them out safe.",
       old: [
         ["gill", "because of this, \"faith is strengthened, hope is encouraged\""],
       ],
@@ -123,20 +127,25 @@ export default {
   6: [
     { v: [1, 9], head: "A trap for Daniel",
       text: "Daniel is an old man now, and he's so good at his job that others are jealous. They can't find anything wrong with him, so they get the king to make a law against praying to anyone but the king.",
+      agree: "Daniel had done nothing wrong. These men were jealous, and they used his faith in God against him.",
       old: [
         ["gill", "what they wanted was \"not his honour and glory, but the destruction of Daniel\""],
+        ["clarke", "Daniel \"was faithful to his king.\" He \"was also faithful to his God,\" and that is what they tried to turn into a crime."],
       ],
       today: [{ who: "Mark Copeland", say: "Daniel was honest in his work and loyal to the people over him. That isn't easy, even for grown-ups.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/dan/dan_06.htm" }],
     },
     { v: [10, 17], head: "He prayed anyway",
       text: "Daniel goes home, opens his window and prays three times that day, the same as always. The king is very sad, but he can't change the law. Daniel is put in with the lions.",
+      agree: "Daniel was right to keep praying, even though the king's new law said no. He put God first, and he did what he had always done.",
       old: [
+        ["mhenry", "Daniel was put in with the lions \"for not omitting a known duty.\""],
         ["gill", "\"kneeling is a prayer gesture, a token of reverence and humility\""],
       ],
       today: [{ who: "Paul T. Butler", say: "Daniel wasn't looking for trouble. But if he'd hidden, it would have looked as if he only trusted God when it was easy.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [18, 28], head: "Shut mouths",
       text: "The king doesn't sleep all night. In the morning he runs to the den. Daniel calls out that God sent an angel to shut the lions' mouths. There isn't a scratch on him.",
+      agree: "This is about trusting God. He sent His angel and kept Daniel alive, and Hebrews 11:33 remembers it as an example of faith.",
       old: [
         ["gill", "\"he trusted the Lord, he committed himself to his power and providence\""],
         ["wesley", "\"See the care God takes of his faithful servants\""],

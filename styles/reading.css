@@ -562,6 +562,9 @@ mark.hl {
   background: color-mix(in srgb, #3f8f8a 12%, var(--surface));
   border-radius: 12px;
   box-shadow: inset 4px 0 0 #3f8f8a;
+  /* The box reaches past the words, so its edge never covers a letter and nothing moves */
+  margin-inline: -12px;
+  padding-inline: 12px;
   transition: background .3s;
 }
 .vs-note {
