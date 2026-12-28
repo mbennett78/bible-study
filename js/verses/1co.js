@@ -14,6 +14,7 @@ export default {
         ["johnson", "\"The cross binds us to Christ alone.\""],
         ["mcgarvey", "\"Perfection of knowledge brings unity of thought and action.\""],
       ],
+      today: [{ who: "David Guzik", say: "Bragging about our favorite teacher is often a way of bragging about ourselves. Christ isn't divided.", url: "https://enduringword.com/bible-commentary/1-corinthians-1/" }],
     },
     { v: [18, 25], head: "The cross looks foolish",
       text: "A Savior who died on a cross sounded silly to clever people and weak to strong people. It is how God saves us.",
@@ -27,7 +28,6 @@ export default {
       old: [
         ["johnson", "These are \"people that the world would call nobodies.\""],
       ],
-      today: [{ who: "David Guzik", say: "Bragging about our favorite teacher is often a way of bragging about ourselves. Christ isn't divided.", url: "https://enduringword.com/bible-commentary/1-corinthians-1/" }],
     },
   ],
   2: [
@@ -36,6 +36,7 @@ export default {
       old: [
         ["johnson", "Their faith was \"not produced by the triumphs of oratory or philosophy.\""],
       ],
+      today: [{ who: "David Guzik", say: "Paul kept it plain on purpose. He wanted their faith to rest on God's power.", url: "https://enduringword.com/bible-commentary/1-corinthians-2/" }],
     },
     { v: [6, 9], head: "More than we can imagine",
       text: "Nobody has seen or heard or dreamed up what God has ready for the people who love Him.",
@@ -49,7 +50,6 @@ export default {
         ["mcgarvey", "\"As a man alone knows himself, so God alone knows himself.\""],
         ["gill", "Even a new believer has \"a taste\" for spiritual things, and grows."],
       ],
-      today: [{ who: "David Guzik", say: "Paul kept it plain on purpose. He wanted their faith to rest on God's power.", url: "https://enduringword.com/bible-commentary/1-corinthians-2/" }],
     },
   ],
   3: [
@@ -115,6 +115,7 @@ export default {
         ["mcgarvey", "\"Leaven is a type of evil, illustrating the hidden constant way in which it spreads.\""],
         ["gill", "The Passover \"was a type of Christ.\""],
       ],
+      today: [{ who: "David Guzik", say: "The point of correcting someone is to bring them back. They are still to be treated as a brother and not as an enemy.", url: "https://enduringword.com/bible-commentary/1-corinthians-5/" }],
     },
     { v: [9, 13], head: "Paul doesn't mean everybody",
       text: "He isn't telling them to stay away from neighbors who don't know God. They would have to leave the world! He means someone who says he follows Jesus and won't stop hurting people. A second letter shows Paul asking them to forgive and comfort someone (2 Corinthians 2).",
@@ -122,7 +123,6 @@ export default {
         ["johnson", "\"The authority of the church is over those who have been united with it.\""],
         ["mcgarvey", "\"The individual must put away every sinful habit of the old life.\""],
       ],
-      today: [{ who: "David Guzik", say: "The point of correcting someone is to bring them back. They are still to be treated as a brother and not as an enemy.", url: "https://enduringword.com/bible-commentary/1-corinthians-5/" }],
     },
   ],
   6: [

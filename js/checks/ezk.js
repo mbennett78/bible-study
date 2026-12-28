@@ -209,7 +209,7 @@ export default {
   ],
   24: [
     ["What was Ezekiel told to write down?", "The date", "His name", "A song", "A price", "2"],
-    ["What did God tell Ezekiel to set on?", "A pot", "A lamp", "A table", "A crown", "3"],
+    ["What did God tell Ezekiel to put on the fire?", "A pot", "A lamp", "A table", "A crown", "3"],
     ["What was wrong with the pot?", "It had rust in it", "It was too small", "It was stolen", "It was gold", "6"],
     ["Who died in this chapter?", "Ezekiel's wife", "Ezekiel", "The king", "A priest", "18"],
     ["What was Ezekiel told not to do?", "Weep openly", "Speak ever again", "Eat for a year", "Leave home", "16"],

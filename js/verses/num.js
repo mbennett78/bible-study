@@ -4,7 +4,7 @@ export default {
     { v: [1, 19], head: "Counting the people",
       text: "God asks Moses to count the men who can serve in the army, tribe by tribe. Every family is on the list.",
       old: [
-        ["gill", "Moses counted \"by an express command from God, and in obedience to it\""],
+        ["gill", "Moses counted \"by an express command from God, and in obedience to it.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "God kept these words for us so that we could find answers to life's biggest questions. All of it leads us to Jesus.", url: "https://www.abiblecommentary.com/thegeneralcensus.pdf" }],
     },
@@ -15,7 +15,7 @@ export default {
     { v: [47, 54], head: "The Levites",
       text: "The tribe of Levi isn't counted with the army. Their job is to take care of God's tent.",
       old: [
-        ["moody", "He thought of our own family list: \"Children of God by faith\""],
+        ["moody", "He thought of our own family list: \"Children of God by faith.\""],
       ],
     },
   ],
@@ -23,7 +23,7 @@ export default {
     { v: [1, 34], head: "God in the middle",
       text: "The tribes camp on all four sides, with God's tent in the center. Each family knows where it belongs.",
       old: [
-        ["gill", "Each one \"pitched by the standard to which they belonged\""],
+        ["gill", "Each one \"pitched by the standard to which they belonged.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty suggests the camp was often stretched out long and thin, because so much flat land was hard to find in the desert valleys.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -32,7 +32,7 @@ export default {
     { v: [1, 13], head: "Helpers for the priests",
       text: "The Levites belong to God in a special way. They stand in for all the firstborn sons He saved in Egypt.",
       old: [
-        ["gill", "God gave them \"to assist them in their work, which was for him and his glory\""],
+        ["gill", "God gave them \"to assist them in their work, which was for him and his glory.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains that the Hebrew word for \"consecrate\" means \"to fill the hand.\" The priests' lives were to be full of this one work.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -49,13 +49,13 @@ export default {
     { v: [1, 20], head: "Carrying the holy things",
       text: "When the camp moves, the priests cover everything first. The Levites carry it on poles and never touch it.",
       old: [
-        ["gill", "They weren't to \"make use of wagons to carry them\""],
+        ["gill", "They weren't to \"make use of wagons to carry them.\""],
       ],
     },
     { v: [21, 49], head: "Everyone has a job",
       text: "Some carry curtains and some carry posts. Each person gets his own work, and all of it matters.",
       old: [
-        ["gill", "The work was given to \"everyone according to his service\""],
+        ["gill", "The work was given to \"everyone according to his service.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains what this family carried: the curtains, coverings, screens and cords of the tabernacle.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -64,7 +64,7 @@ export default {
     { v: [1, 10], head: "Making things right",
       text: "When you hurt someone, you say so, give back what you took, and add a fifth more.",
       old: [
-        ["gill", "It meant \"paying the whole of whatsoever he had in any manner defrauded his neighbour of\""],
+        ["gill", "It meant \"paying the whole of whatsoever he had in any manner defrauded his neighbour of.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty finds three steps for putting a wrong right: admit it, pay it back in full, and look to God for atonement.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -77,15 +77,15 @@ export default {
     { v: [1, 21], head: "A special promise",
       text: "A man or woman could make a Nazirite promise for a time. They didn't drink wine, cut their hair or go near a dead body.",
       old: [
-        ["gill", "Some people \"were appointed by God, as Samson\""],
+        ["gill", "Some people \"were appointed by God, as Samson.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains that a Nazirite was set apart for a special service to God, for a time or for life, as Samuel, Samson and John the Baptist were.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [22, 27], head: "A blessing to keep",
       text: "\"The LORD bless you, and keep you.\" People have said these words over each other for more than 3,000 years.",
       old: [
-        ["moody", "\"every letter may conclude with it\""],
-        ["gill", "\"Jehovah the Son blesses particularly with redeeming grace\""],
+        ["moody", "He loved this blessing. \"Every letter may conclude with it.\""],
+        ["gill", "\"Jehovah the Son blesses particularly with redeeming grace.\""],
       ],
     },
   ],
@@ -102,7 +102,7 @@ export default {
     { v: [89, 89], head: "God speaks to Moses",
       text: "Moses hears God's voice from above the ark, between the two cherubim.",
       old: [
-        ["gill", "He thought of Jesus, who came \"to be made flesh, and dwell among men\""],
+        ["gill", "He thought of Jesus, who came \"to be made flesh, and dwell among men.\""],
       ],
     },
   ],
@@ -110,14 +110,14 @@ export default {
     { v: [1, 4], head: "The lamps",
       text: "Aaron sets the seven lamps so that they light up the space in front.",
       old: [
-        ["gill", "He thought of \"Christ, the light of the world\""],
+        ["gill", "He thought of \"Christ, the light of the world.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Christians have seen God's Word in these lamps, as in Psalm 119: \"Your word is a lamp to my feet.\"", url: "https://www.abiblecommentary.com/assortedlawsandinstructions.pdf" }],
     },
     { v: [5, 26], head: "The Levites start work",
       text: "They wash, and the people lay hands on them. They serve from age 25 to 50, and after that they can still help.",
       old: [
-        ["gill", "They were \"in a special and peculiar manner devoted to his service\""],
+        ["gill", "They were \"in a special and peculiar manner devoted to his service.\""],
       ],
     },
   ],
@@ -130,7 +130,7 @@ export default {
     { v: [15, 23], head: "Following the cloud",
       text: "When the cloud moves, they move. When it stays, they stay, even for a year.",
       old: [
-        ["gill", "\"happy are they who have God to be their guide\""],
+        ["gill", "They moved when God moved, and they stopped when He stopped. \"Happy are they who have God to be their guide.\""],
       ],
     },
   ],
@@ -142,7 +142,7 @@ export default {
     { v: [11, 36], head: "On the road at last",
       text: "After almost a year at Sinai, they set out. Moses asks his wife's family to come along too, and he prays each time the ark moves.",
       old: [
-        ["gill", "God had promised it, \"and it might be depended upon\""],
+        ["gill", "God had promised it, \"and it might be depended upon.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty thinks Hobab probably did go along, since Judges 1:16 places his family among the people of Judah.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -156,7 +156,7 @@ export default {
     { v: [10, 30], head: "Moses has had enough",
       text: "Moses tells God that the job is too heavy for him. God doesn't scold him. He gives him seventy helpers.",
       old: [
-        ["gill", "\"yet all is overlooked\""],
+        ["gill", "Moses complained to God, \"yet all is overlooked.\""],
       ],
     },
     { v: [31, 35], head: "Too much",
@@ -168,14 +168,14 @@ export default {
     { v: [1, 3], head: "A family fight",
       text: "Miriam and Aaron complain about Moses and his wife. Moses is a humble man, and he doesn't fight back.",
       old: [
-        ["gill", "Moses \"himself would pass it by without taking notice of it\""],
+        ["gill", "Moses \"himself would pass it by without taking notice of it.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty notes that readers explain this line in different ways. God may have told Moses to write it, or someone may have added it later.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [4, 16], head: "Moses prays for his sister",
       text: "Miriam becomes sick, and Moses begs God to heal her. The whole camp waits seven days for her.",
       old: [
-        ["gill", "Moses' prayer \"shows his earnestness\""],
+        ["gill", "Moses' prayer \"shows his earnestness.\""],
         ["moody", "Trouble among God's people \"still hinders the progress of his cause.\""],
       ],
     },
@@ -189,7 +189,7 @@ export default {
       text: "They all agree that the land is good. Ten men are afraid, but Caleb says, \"We must go up.\"",
       old: [
         ["moody", "\"Faith says\" that we are able. \"Unbelief says\" that we aren't."],
-        ["gill", "Caleb was \"trusting to the promise of God, who is faithful\""],
+        ["gill", "Caleb was \"trusting to the promise of God, who is faithful.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "It isn't surprising that people listened to ten scared voices instead of two brave ones.", url: "https://www.abiblecommentary.com/thepromisedlandreviewandrejected.pdf" }],
     },
@@ -203,13 +203,13 @@ export default {
     { v: [11, 25], head: "Moses prays for them",
       text: "Moses reminds God of His own words: He is slow to anger and full of love. God forgives them.",
       old: [
-        ["gill", "\"though the sin of this people was great, the mercy of God to pardon was greater\""],
+        ["gill", "Moses asked God to forgive them. \"Though the sin of this people was great, the mercy of God to pardon was greater.\""],
       ],
     },
     { v: [26, 45], head: "Forty years",
       text: "The adults won't go in, but their children will. Then the people try to go without God, and it goes badly.",
       old: [
-        ["moody", "Some Christians \"wander about, and call it Christian progress\""],
+        ["moody", "Some Christians \"wander about, and call it Christian progress.\""],
       ],
     },
   ],
@@ -225,7 +225,7 @@ export default {
     { v: [37, 41], head: "Tassels",
       text: "Blue threads on their clothes helped the people to remember God's words.",
       old: [
-        ["gill", "The threads \"might put them in mind of the many precepts they were to observe\""],
+        ["gill", "The threads \"might put them in mind of the many precepts they were to observe.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty gives the tassels two purposes: to remind people of their bond with God, and to show others whose people they were.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -233,15 +233,12 @@ export default {
   16: [
     { v: [1, 35], head: "Korah wants more",
       text: "Korah says that everybody is holy, so why should Moses be in charge? God shows whom He chose, and the ground opens up.",
-      old: [
-        ["gill", "\"They met together by appointment, and went up in a body to Moses and Aaron\""],
-      ],
       today: [{ who: "Brant Lee Doty", say: "Doty says Moses and Aaron prayed this because they knew God sees every heart and wouldn't let the innocent suffer with the guilty.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [36, 50], head: "Aaron runs to help",
       text: "The people blame Moses, and a sickness starts. Aaron runs into the middle of the crowd to save them.",
       old: [
-        ["gill", "It stopped \"where Aaron stood and offered his incense, and made atonement\""],
+        ["gill", "It stopped \"where Aaron stood and offered his incense, and made atonement.\""],
       ],
     },
   ],
@@ -249,7 +246,7 @@ export default {
     { v: [1, 13], head: "A stick that bloomed",
       text: "Each tribe gives a wooden staff. By morning Aaron's has buds, flowers and almonds. It settles the question without anyone getting hurt.",
       old: [
-        ["gill", "It was \"like a dry stick, but becomes a fruitful\" one"],
+        ["gill", "It was \"like a dry stick, but becomes a fruitful\" one."],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty thinks these were probably the staffs the leaders used every day, so each man would have known his own.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -258,8 +255,8 @@ export default {
     { v: [1, 20], head: "Gifts for the priests",
       text: "The priests don't get land. God tells them that He is their share.",
       old: [
-        ["moody", "\"a perpetuity of God's covenant mercies.\""],
-        ["gill", "They \"had no share in the distribution of the land of Canaan\""],
+        ["moody", "He says that the salt stands for \"a perpetuity of God's covenant mercies.\""],
+        ["gill", "They \"had no share in the distribution of the land of Canaan.\""],
       ],
     },
     { v: [21, 32], head: "The Levites give too",
@@ -272,7 +269,7 @@ export default {
     { v: [1, 22], head: "Water for washing",
       text: "This special water was for people who had touched a dead body. Hebrews 9:13-14 says that Jesus makes us clean deep inside.",
       old: [
-        ["gill", "The one who gathered the ashes washed, too, \"to be clean from all ceremonial pollution\""],
+        ["gill", "The one who gathered the ashes washed, too, \"to be clean from all ceremonial pollution.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains that a death reminded people of sin entering the world, so God gave them a way to be made clean.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
@@ -281,7 +278,7 @@ export default {
     { v: [1, 13], head: "Moses loses his temper",
       text: "Miriam dies, and there is no water. God says to speak to the rock, but Moses shouts and hits it. Water still comes, but Moses won't lead them into the land.",
       old: [
-        ["gill", "Moses and Aaron did something \"displeasing to the Lord\""],
+        ["gill", "Moses and Aaron did something \"displeasing to the Lord.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "God still gave the people water, even though Moses did the wrong thing.", url: "https://www.abiblecommentary.com/kadeshtoheshbon.pdf" }],
     },
@@ -292,7 +289,7 @@ export default {
     { v: [22, 29], head: "Goodbye to Aaron",
       text: "Aaron dies on a mountain, and his son takes over his work. Everyone mourns for thirty days.",
       old: [
-        ["gill", "His son took \"the office of high priest in his father's room\""],
+        ["gill", "His son took \"the office of high priest in his father's room.\""],
       ],
     },
   ],
@@ -301,14 +298,14 @@ export default {
       text: "Snakes bite the people. God tells Moses to put a bronze snake on a pole, and anyone who looks at it lives. Jesus said that this was a picture of Him (John 3:14-15).",
       old: [
         ["moody", "God \"did not remove the fiery serpents, but provided a remedy.\""],
-        ["gill", "\"everyone that is bitten, when he looketh upon it, shall live\""],
+        ["gill", "God told Moses that \"everyone that is bitten, when he looketh upon it, shall live.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "It took trust to do something so simple. The snake on the pole points us to Jesus.", url: "https://www.abiblecommentary.com/kadeshtoheshbon.pdf" }],
     },
     { v: [10, 35], head: "Songs and battles",
       text: "They sing about a well, and they win battles against two kings, Sihon and Og.",
       old: [
-        ["gill", "They sang about it \"believing in the promise of God, that it would spring up\""],
+        ["gill", "They sang about it \"believing in the promise of God, that it would spring up.\""],
       ],
     },
   ],
@@ -322,7 +319,7 @@ export default {
       text: "Balaam's donkey sees an angel that he can't see, and she talks! God can use anyone to get our attention.",
       old: [
         ["moody", "\"His eyes were blinded by the dust of covetousness.\""],
-        ["gill", "Balaam \"could see other objects, as his ass, but he could not see that\""],
+        ["gill", "Balaam \"could see other objects, as his ass, but he could not see that.\""],
       ],
     },
   ],
@@ -337,7 +334,7 @@ export default {
     { v: [13, 30], head: "God keeps His word",
       text: "Balak tries another place, but God doesn't lie or change His mind. When He says something, He does it.",
       old: [
-        ["gill", "\"he is God, that cannot lie\""],
+        ["gill", "People change their minds and break promises. But \"he is God, that cannot lie.\""],
       ],
     },
   ],
@@ -350,7 +347,7 @@ export default {
     { v: [15, 25], head: "A star",
       text: "Balaam sees a king who will come one day, \"but not now.\" Many Jewish and Christian readers have seen a promise of the Messiah here.",
       old: [
-        ["gill", "\"the whole undoubtedly agrees with Christ\""],
+        ["gill", "Many readers have seen Jesus in this star. He writes that \"the whole undoubtedly agrees with Christ.\""],
       ],
     },
   ],
@@ -358,7 +355,7 @@ export default {
     { v: [1, 18], head: "Trouble at Peor",
       text: "Some of the men worship another god, and many people die. This is one of the hard stories in the book.",
       old: [
-        ["gill", "God promised Phinehas \"all peace and happiness\""],
+        ["gill", "God promised Phinehas \"all peace and happiness.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "We shouldn't judge what happened then by the way we live today.", url: "https://www.abiblecommentary.com/inmoab.pdf" }],
     },
@@ -386,7 +383,7 @@ export default {
     { v: [12, 23], head: "A new leader",
       text: "Moses will die soon. He isn't thinking about himself, but about who will care for the people. God chooses Joshua.",
       old: [
-        ["gill", "Joshua had \"the Spirit of God, and that not only as a spirit of grace and sanctification\""],
+        ["gill", "Joshua had \"the Spirit of God, and that not only as a spirit of grace and sanctification.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Moses cared more about the people than about himself.", url: "https://www.abiblecommentary.com/inmoab.pdf" }],
     },
@@ -395,14 +392,14 @@ export default {
     { v: [1, 15], head: "Every day, week and month",
       text: "There are offerings for each morning and evening, each Sabbath and each new month.",
       old: [
-        ["moody", "\"Daily.\" \"Weekly.\" \"Monthly.\""],
+        ["moody", "He marked the pattern in his Bible: \"Daily,\" \"Weekly,\" \"Monthly.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "These gifts reminded people often that their lives came from God's kindness.", url: "https://www.abiblecommentary.com/reviewandadditionstothelaw.pdf" }],
     },
     { v: [16, 31], head: "Spring holidays",
       text: "These are the offerings for Passover and the Feast of Weeks.",
       old: [
-        ["gill", "God speaks of \"his acceptance of them\""],
+        ["gill", "God speaks of \"his acceptance of them.\""],
       ],
     },
   ],
@@ -423,7 +420,7 @@ export default {
     { v: [1, 16], head: "Keep your word",
       text: "A promise to God should be kept. In that world a father or husband could cancel a promise, but he had to do it the same day. A widow's own word was enough.",
       old: [
-        ["gill", "He thinks of promises about things that can be done \"without offence to God or man\""],
+        ["gill", "He thinks of promises about things that can be done \"without offence to God or man.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "This chapter doesn't tell us what people promised, only that promises matter.", url: "https://www.abiblecommentary.com/reviewandadditionstothelaw.pdf" }],
     },
@@ -444,7 +441,7 @@ export default {
     { v: [25, 54], head: "Sharing what was taken",
       text: "Everything is shared between the soldiers and the people at home. The officers are thankful that all their men came back, and they bring a gift.",
       old: [
-        ["gill", "It was \"a very surprising one\""],
+        ["gill", "It was \"a very surprising one.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Some people believe the men came home safe because God protected them.", url: "https://www.abiblecommentary.com/reviewandadditionstothelaw.pdf" }],
     },
@@ -453,8 +450,8 @@ export default {
     { v: [1, 27], head: "Two tribes want to stay",
       text: "Reuben and Gad like the land they're in now. Moses worries that everyone else will lose heart. They promise to help the others first.",
       old: [
-        ["gill", "They wanted to \"free themselves from the charge of cowardice\""],
-        ["moody", "\"You cannot bury your sins so deep but they will have a resurrection by and by\""],
+        ["gill", "They wanted to \"free themselves from the charge of cowardice.\""],
+        ["moody", "\"You cannot bury your sins so deep but they will have a resurrection by and by.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Later on, their choice turned out not to be the best one.", url: "https://www.abiblecommentary.com/lasteventsinthetransjordan.pdf" }],
     },
@@ -467,7 +464,7 @@ export default {
     { v: [1, 49], head: "The whole trip",
       text: "This list has all the places where they camped, from Egypt to the edge of the land. God was with them at every stop.",
       old: [
-        ["gill", "The journeys \"were by the commandment of the Lord\""],
+        ["gill", "The journeys \"were by the commandment of the Lord.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "The main lesson is that God led them the whole way.", url: "https://www.abiblecommentary.com/reviewoftheroutefromegypttocanaan.pdf" }],
     },
@@ -494,7 +491,7 @@ export default {
     { v: [9, 34], head: "Safe cities",
       text: "If someone kills a person by accident, there are six cities where he can be safe until there is a fair trial.",
       old: [
-        ["gill", "There \"was plenty of water, and a multitude of people\""],
+        ["gill", "There \"was plenty of water, and a multitude of people.\""],
       ],
     },
   ],
@@ -502,7 +499,7 @@ export default {
     { v: [1, 13], head: "The sisters again",
       text: "If the five sisters marry into another tribe, their family's land goes with them. So they choose husbands from their own tribe, and the book ends well.",
       old: [
-        ["gill", "The sisters could marry \"whom they like best\""],
+        ["gill", "The sisters could marry \"whom they like best.\""],
       ],
       today: [{ who: "Brant Lee Doty", say: "Doty says this answer kept each family's land safe and still cared for the daughters.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },

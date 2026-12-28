@@ -10,6 +10,7 @@ export default {
     },
     { v: [5, 9], head: "Good leaders for every town",
       text: "Titus is on the island of Crete, helping new churches get started. He should look for leaders who are kind, honest and steady.",
+      agree: "A church leader should love people and live well.",
       old: [
         ["johnson", "\"An elder and bishop were then different names for the same office.\""],
         ["gill", "\"If he does not love the souls of men, he will not naturally care for their state.\""],
@@ -27,6 +28,7 @@ export default {
   2: [
     { v: [1, 10], head: "Every age can help",
       text: "Older people can teach younger ones by how they live. Everyone has a part, and that includes people who were slaves. How we live can make God's message look beautiful.",
+      agree: "Older people can help younger people by the way they live.",
       old: [
         ["johnson", "\"How beautiful is an aged Christian woman of saintly life!\""],
         ["gill", "Titus should be \"a pattern of every good work unto them.\""],
@@ -34,6 +36,7 @@ export default {
     },
     { v: [11, 15], head: "Grace teaches us",
       text: "God's kindness saves us, and then it teaches us how to live. We are waiting for Jesus, who gave Himself for us.",
+      agree: "God's grace saves us, and it teaches us how to live.",
       old: [
         ["moody", "\"Grace hath appeared.\" Then: \"Glory shall appear.\""],
         ["johnson", "\"The Lord who will appear gave the greatest of all things, himself, for us.\""],

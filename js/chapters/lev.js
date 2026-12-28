@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_chabad_atone: { text: "How Do Jews Atone For Their Sins Today?, Chabad.org", url: "https://www.chabad.org/library/article_cdo/aid/630900/jewish/Atonement-in-the-Absence-of-Sacrifices.htm" },
   web_mjl_yom: { text: "Prayer Services for Yom Kippur, My Jewish Learning", url: "https://www.myjewishlearning.com/article/prayer-services-for-yom-kippur/" },
   web_yale_hammurabi: { text: "The Code of Hammurabi, in English, Yale Law School", url: "https://avalon.law.yale.edu/ancient/hamcode.asp" },
   web_fedgods: { text: "Mesopotamian gods and their statues, The Collector", url: "https://www.thecollector.com/ancient-mesopotamian-patron-gods/" },
@@ -270,6 +271,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
     ],
     w: [["עֲזָאזֵל", "azazel", "H5799", "scapegoat; or the name of a place or being", "The meaning is uncertain. It may mean \"the goat that goes away,\" \"complete removal,\" or a wilderness place or demon. All agree the goat carries sin far away.", ["halot", "milgrom"]]],
     refs: [["HEB.9", "Hebrews 9:6-14", "He entered the Most Holy Place once for all"], ["HEB.10", "Hebrews 10:1-4", "Reminders of sins year by year"], ["PSA.103", "Psalm 103:12", "As far as the east is from the west"]],
+    views: [
+      ["The Day of Atonement today", "Jewish people still keep this day, called Yom Kippur. There is no temple now, so there are no sacrifices. Jewish teaching says that people find atonement by turning back to God, and also by prayer, by studying God's law and by giving to others. Christians believe that Jesus' death was the one sacrifice for sin, made once for all (Hebrews 9:11-14).", ["web_chabad_atone"], true],
+    ],
   },
   17: {
     intro: "All sacrifices must be brought to the tabernacle, not offered in the open fields, where people had been offering to goat demons. No one may eat blood, \"for the life of the flesh is in the blood, and I have given it to you to make atonement.\"",

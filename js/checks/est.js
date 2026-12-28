@@ -2,7 +2,7 @@
 export default {
   1: [
     "y-est1", "z-pl18",
-    ["Over how many provinces did King Ahasuerus rule?", "127", "12", "40", "70", "1"],
+    ["Over how many provinces did King Ahasuerus (also called Xerxes) rule?", "127", "12", "40", "70", "1"],
     ["How many days did the king show off his riches?", "180", "7", "40", "30", "4"],
     ["Who gave a banquet for the women?", "Queen Vashti", "Esther", "The king's mother", "Zeresh", "9"],
     ["Why did the king want the queen to come?", "To show off her beauty", "To sing", "To judge a case", "To meet her brother", "11"],
@@ -73,7 +73,7 @@ export default {
     ["What did the new order allow the Jews to do?", "Gather and defend themselves", "Leave Persia at once", "Choose a new king", "Stop paying taxes", "11"],
     ["How were the letters sent?", "On fast horses", "On large ships", "By doves", "On foot", "10"],
     ["What did Mordecai wear as he left the king?", "Royal robes of blue and white", "Sackcloth", "Armor", "A shepherd's cloak", "15"],
-    ["How did the Jews feel?", "Full of joy", "Full of anger", "Angry", "Tired", "16"],
+    ["How did the Jews feel?", "Full of joy", "Full of fear", "Angry", "Tired", "16"],
     ["Which line best sums up Esther 8?", "A new order lets the Jews defend themselves", "Ruth stays with Naomi instead of going home", "Families each repair a part of the wall", "Nehemiah stops the rich from charging the poor", "1-17"],
   ],
   9: [
@@ -87,7 +87,7 @@ export default {
     ["Which line best sums up Esther 9?", "The Jews win, and the feast of Purim begins", "Boaz marries Ruth, and Obed is born", "The wall is dedicated with two choirs", "Ezra reads the law, and the people celebrate", "1-32"],
   ],
   10: [
-    ["What did King Ahasuerus put on the land and the coastlands?", "A tax", "A curse", "A wall", "A flag", "1"],
+    ["What did King Ahasuerus (also called Xerxes) put on the land and its shores?", "A tax", "A curse", "A wall", "A flag", "1"],
     ["Where were Mordecai's great deeds written?", "In the records of the kings", "On the door of the palace", "In a letter sent to Egypt", "On a gold ring", "2"],
     ["What rank did Mordecai have?", "Second only to the king", "Captain of the guard", "High priest", "Keeper of the horses", "3"],
     ["How did his own people feel about Mordecai?", "They thought well of him", "They feared him", "They forgot him", "They were jealous", "3"],

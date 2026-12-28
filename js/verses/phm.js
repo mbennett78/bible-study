@@ -10,6 +10,7 @@ export default {
     },
     { v: [8, 16], head: "More than a slave, a brother",
       text: "Onesimus was Philemon's slave, and he had left him. Then he met Paul and became a Christian. Paul could give an order, and he asks instead. Take him back as a brother, he says, someone you love. Background shows how another Roman wrote a letter like this one.",
+      agree: "In Christ, Onesimus was a brother, not just a slave.",
       old: [
         ["johnson", "\"Yet he does not come thus with commands, but as beseeching for love's sake.\""],
         ["gill", "He is \"a brother in Christ, and to be beloved on that account.\""],

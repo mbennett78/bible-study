@@ -338,7 +338,9 @@ const LIONS_DEN = [
     someone("man_green", 222, { size: 112, flip: true }), someone("elder_red", 278, { size: 116, flip: true, wait: 2 }), someone("man_blue", 322, { size: 110, flip: true, wait: 4 }),
   ] },
   { from: 16, words: "Daniel is thrown into the lions’ den, and a stone covers the opening.", seconds: 9, parts: [
-    backdrop("lions_den"), paint(`<rect width="360" height="200" fill="#1c1a33" opacity=".45"/>`, { at: { "0-40": [0, 0, 0.3], "80-100": [0, 0, 1] } }),
+    // The stone slides over the opening, behind the rim of rock, and the light goes out (6:17).
+    backdrop("lions_den"), put("den_stone", 175.7, 67.5, 97, { ...air, at: { "0-22": [-84], "62-100": [0] } }),
+    backdrop("lions_den_rim"), backdrop("lions_den_covered", { at: { "0-38": [0, 0, 0], "66-100": [0, 0, 1] } }),
     put("lion_fierce", 92, 146, 88, { loop: "breathe", wait: 2 }), put("lion_fierce", 270, 146, 86, { flip: true, loop: "breathe", wait: 4.4 }),
     put("daniel_afraid", 180, 184, 114, { wait: 1, at: leaves(46, 54) }),
     put("daniel_troubled", 180, 184, 114, { loop: "breathe", wait: 3, at: shows(46, 54) }),
@@ -351,7 +353,7 @@ const LIONS_DEN = [
     backdrop("desert_road_dawn"), someone("darius_worried", 150, { size: 140 }), put("stones", 288, 194, 118), put("stones", 334, 182, 84, { flip: true }),
   ] },
   { from: 21, words: "Daniel is alive! He tells the king that God sent His angel and shut the lions’ mouths.", seconds: 9, parts: [
-    backdrop("lions_den"), ...calmed(84, 148, 84, 3), ...calmed(296, 146, 82, 1, true),
+    backdrop("lions_den_covered"), ...calmed(84, 148, 84, 3), ...calmed(296, 146, 82, 1, true),
     put("angel_standing", 232, 176, 126, { ...air, flip: true, loop: "breathe", at: shows(10, 45) }), someone("daniel_joyful", 150, { size: 118 }),
     ...calmed(56, 201, 108, 5), ...calmed(306, 201, 106, 2, true),
   ] },

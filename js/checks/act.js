@@ -195,7 +195,7 @@ export default {
     ["Which line best sums up Acts 20?", "Eutychus falls from a window, and Paul says goodbye", "Ananias and Sapphira lie, and an angel opens the prison", "Lydia believes, and a jailer in Philippi is saved", "Peter visits Cornelius after a vision of a sheet", "1-38"],
   ],
   21: [
-    ["Whose house did Paul stay at in Caesarea?", "Philip the evangelist's", "Cornelius the centurion's", "Lydia the merchant's", "Lydia's", "8"],
+    ["Whose house did Paul stay at in Caesarea?", "Philip the evangelist's", "Cornelius the centurion's", "Lydia the merchant's", "Simon the tanner's", "8"],
     ["What did Agabus use to show what would happen to Paul?", "Paul's belt", "A clay jar", "A sword", "A scroll", "11"],
     ["What did Agabus say would happen in Jerusalem?", "Paul would be bound", "Paul would be made a priest", "There would be a famine", "Paul would be king", "11"],
     ["What did Paul say he was ready to do?", "Even die for the name of the Lord Jesus", "Go back to Tarsus and live in peace", "Hide in Caesarea until spring came", "Stop preaching", "13"],

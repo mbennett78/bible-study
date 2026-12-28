@@ -290,9 +290,19 @@ function chapterAnswer(q, at, notes) {
     // Every view is named and none is told more fully than another. The panel gives each one in full.
     const items = part("views");
     const heads = items
-      .filter((x) => !x.part && !x.extra && x.head && !NAMES_CHURCHES.test(x.head))
+      .filter((x) => !x.part && !x.extra && !x.voice && x.head && !NAMES_CHURCHES.test(x.head))
       .map((x) => `• ${x.head}`);
-    if (!heads.length) return null;
+    // No views that differ: up to three verses, each with how most Christians read it
+    const shared = items
+      .filter((x) => x.agree && !NAMES_CHURCHES.test(x.agree))
+      .slice(0, 3)
+      .map((x) => `• ${x.ref}, ${x.head}: ${x.agree}`);
+    if (!heads.length)
+      return shared.length
+        ? {
+            say: `Where most Christians agree on ${name}:\n${shared.join("\n")}\n\nThe writers and teachers are under Scholars and views, in Reference & Resources.`,
+          }
+        : null;
     // Then what the views share and where they part ways, when the notes say
     const sums = items.filter((x) => x.part && fair(x)).map((x) => `${x.head}: ${x.text}`);
     return {

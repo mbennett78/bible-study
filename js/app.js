@@ -44,7 +44,7 @@ import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
 import { initJournalLock } from "./screens/journal-lock.js";
 import { initLively } from "./screens/lively.js";
-import { initStoryPages } from "./screens/story-pages.js";
+import { initStoryPages, storyHasRoom } from "./screens/story-pages.js";
 import { initMicrophone } from "./screens/microphone.js";
 import { initMyNotes } from "./screens/my-notes.js";
 import { initMyReading } from "./screens/my-reading.js";
@@ -146,7 +146,7 @@ if (!store.get("place"))
 openChapter(start.book, start.chapter);
 
 updateMascot();
-setMargin(store.get("margin") && window.innerWidth >= 1000);
+if (!storyHasRoom()) setMargin(store.get("margin") && window.innerWidth >= 1000);
 showView("home"); // the app always opens on Home
 openFirstWindow();
 wireShareKey();

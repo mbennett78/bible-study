@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_ps22: { text: "Psalm 22, Queen Esther and Us, My Jewish Learning", url: "https://www.myjewishlearning.com/article/psalm-22-queen-esther-and-us/" },
   web_bm_cyrus: { text: "The Cyrus Cylinder, British Museum", url: "https://www.britishmuseum.org/collection/object/W_1880-0617-1941" },
   web_psalm2: { text: "Psalm 2, Wikipedia", url: "https://en.wikipedia.org/wiki/Psalm_2" },
   web_laments: { text: "What are the Psalms of Lament? Bible Hub", url: "https://biblehub.com/q/what_are_the_psalms_of_lament.htm" },
@@ -276,6 +277,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     views: [
       ["\"They have pierced\"", "Many follow the oldest Greek translation and a Dead Sea Scrolls fragment, which read \"they pierced (or dug) my hands and my feet,\" a striking picture of crucifixion centuries before it was used.", ["craigie", "vangemeren", "kidner"]],
       ["\"Like lions\"", "The standard Hebrew text reads \"like a lion, my hands and my feet,\" a broken phrase that some read as lions mauling; translators who follow it often still see the psalm as pointing to Christ's suffering.", ["wilson"]],
+      ["How some Jewish readers hear this psalm", "One Jewish tradition says that Queen Esther prayed these words on her way to see the king, when she felt that God had left her. Some Jewish communities read the psalm at Purim, the feast that remembers her. Christians hear it as the prayer of Jesus on the cross (Matthew 27:46).", ["web_mjl_ps22"], true],
     ],
     differ: "The old copies don't match. One reading has hands and feet pierced, which sounds like the cross. The other has a lion.",
     common: "All agree the Gospels use Psalm 22 to describe Jesus' death, and that the psalm moves from abandonment to worldwide praise.",
@@ -1240,7 +1242,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     ],
     bg: [["Four rescues", "Psalm 107 opens Book 5 with four pictures of people in trouble: lost travelers, prisoners, the sick and sailors in a storm. Each time \"they cried out to the LORD in their trouble,\" and He saved them. Sailors on the Sea of Galilee saw Jesus do just what 107:29 says.", "good", ["allen", "kidner"]]],
     w: [["גָּאַל", "ga'al", "H1350", "to redeem", "To buy back or rescue a family member as their close relative. \"Let the redeemed of the LORD say so\" (107:2).", ["halot", "allen"]]],
-    refs: [["MRK.4", "Mark 4:39", "Hush, be still"], ["LUK.4", "Luke 4:18", "Release to the captives"]],
+    refs: [["MRK.4", "Mark 4:39", "Silence! Be still!"], ["LUK.4", "Luke 4:18", "Release to the captives"]],
   },
   108: {
     intro: "David combines parts of two earlier psalms (57:7-11 and 60:5-12). \"My heart is steadfast, O God; I will sing.\" \"Be exalted, O God, above the heavens.\" \"With God we will perform with valor.\"",

@@ -87,7 +87,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "kidner"] }, 
     why: "Readers have always asked where Cain's wife came from, and who Cain feared would kill him (4:14). Genesis does not say, so scholars weigh the clues differently.",
     views: [
       ["A sister or close relative", "Genesis 5:4 says Adam \"had other sons and daughters.\" Many hold that Cain married a sister or niece, before God later forbade close marriages (Leviticus 18), when the human family was still new.", ["mathews", "kidner"]],
-      ["Others outside the story", "Some suggest Genesis 4 tells only the line that matters to its story, and that the narrative is selective. Most careful readers still hold that all people descend from Adam and Eve (Acts 17:26).", ["walton"]],
+      ["Others outside the story", "Some suggest Genesis 4 tells only the line that matters to its story, and that the narrative is selective. Many still hold that all people descend from Adam and Eve (Acts 17:26).", ["walton"]],
     ],
     differ: "One view says Cain married a sister or niece. The other says Genesis leaves other people out of the story, so we can't tell who she was.",
     common: "Everyone agrees on the chapter's point: sin spreads fast once it enters the world, yet God still speaks, warns, protects and keeps a faithful line.",

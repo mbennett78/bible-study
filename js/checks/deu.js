@@ -33,7 +33,7 @@ export default {
     ["What did the people hear at Horeb but not see?", "A voice, but no form", "An army", "An angel's face", "A lion", "12"],
     ["To whom were they to teach what they had seen?", "Their children and grandchildren", "Only the priests and Levites", "Only the king and his sons", "No one", "9"],
     ["How would they find God if they turned to Him?", "By seeking with all their heart", "By climbing a tower", "By paying gold", "By traveling far", "29"],
-    ["How does Moses describe God in verse 31?", "Compassionate", "Forgetful", "Weary", "Distant", "31"],
+    ["How does Moses describe God in this chapter?", "Compassionate", "Forgetful", "Weary", "Distant", "31"],
     ["How many other gods are there beside the LORD?", "None", "One", "Seven", "Many", "35, 39"],
     ["Which line best sums up Deuteronomy 4?", "Do not forget what you saw, and do not make idols", "Every seventh year, cancel debts and free servants", "Honest weights, and marrying a brother's widow", "A choice between a blessing and a curse", "1-49"],
   ],
@@ -154,7 +154,7 @@ export default {
     ["Who would choose Israel's king?", "The LORD", "The richest man", "Egypt", "The army", "15"],
     ["What was the king not to gather for himself?", "Horses, wives and gold", "Books, maps and scrolls", "Bread, fruit and oil", "Friends", "16-17"],
     ["What was the king to write for himself?", "A copy of the law", "A list of enemies", "A song", "A map", "18"],
-    ["How often was the king to read the law?", "All the days of his life", "Once a year", "Once", "On feast days only", "19"],
+    ["How often was the king to read the law?", "All the days of his life", "Once a year", "Only when he was old", "On feast days only", "19"],
     ["Which line best sums up Deuteronomy 17?", "Rules for judges and for a future king", "Leave some of the harvest for the poor", "A long list of blessings and curses", "Clean and unclean food, and giving a tenth", "1-20"],
   ],
   18: [

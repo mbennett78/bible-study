@@ -69,7 +69,7 @@ export default {
     ["What did Moses pour on Aaron's head?", "Anointing oil", "Water", "Wine", "Milk", "12"],
     ["What were put in the breastpiece?", "The Urim and Thummim", "The two stone tablets", "Seven silver coins", "Seeds", "8"],
     ["How long did Aaron and his sons stay at the door of the tent?", "Seven days", "One hour", "Forty days", "One night", "35"],
-    ["Did Aaron and his sons obey?", "Yes, in everything", "No, not at all", "Only for one day", "No", "36"],
+    ["Did Aaron and his sons obey?", "Yes, in everything", "No, not at all", "Only for one day", "Only Aaron did", "36"],
     ["Which line best sums up Leviticus 8?", "Moses anoints Aaron and his sons as priests", "Which animals Israel may eat and may not eat", "Offerings for guilt, with cheaper gifts allowed for the poor", "The Day of Atonement, once each year", "1-36"],
   ],
   9: [
@@ -171,7 +171,7 @@ export default {
     ["Whom should each person respect?", "His mother and father", "Only the king", "Only soldiers", "Only priests", "3"],
     ["What was left at the edges of the field?", "Grain for the poor", "Tools for the workers", "Stones for a wall", "Scarecrows", "9-10"],
     ["What was not to be put in front of the blind?", "Something to trip over", "A plate of food", "A lamp that is lit", "A chair", "14"],
-    ["What does verse 32 say to do before the aged?", "Stand up and honor them", "Speak loudly to them", "Sit down before they do", "Run past", "32"],
+    ["What does God tell people to do when an older person is near?", "Stand up and honor them", "Speak loudly to them", "Sit down before they do", "Run past", "32"],
     ["What kind of scales should people use?", "Honest ones", "Golden ones", "Tiny ones", "None", "36"],
     ["Which line best sums up Leviticus 19?", "Be holy, and love your neighbor as yourself", "Moses anoints Aaron and his sons as priests", "Rules for the grain offering, made without yeast", "Vows, and what they are worth in silver", "1-37"],
   ],
@@ -186,7 +186,7 @@ export default {
   ],
   21: [
     ["Whom are the rules in this chapter for?", "The priests", "The soldiers", "The children", "The farmers", "1"],
-    ["What were priests to be?", "Holy to their God", "Richer than others", "Kings over the people", "Rich", "6"],
+    ["What were priests to be?", "Holy to their God", "Richer than others", "Kings over the people", "Strong in battle", "6"],
     ["What was on the high priest's head?", "Anointing oil", "A helmet", "Ashes", "A basket", "10"],
     ["What was the high priest not to do in sorrow?", "Tear his clothes", "Pray at the altar", "Eat with his family", "Speak", "10"],
     ["Could a priest with a defect eat the holy food?", "Yes", "No", "Only once a year", "Only at night", "22"],
