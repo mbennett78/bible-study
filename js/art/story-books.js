@@ -12,7 +12,8 @@ export function storyChapter(key) {
   const [book, chapter] = key.split(".");
   const { svg, caption } = passageStrip(book, Number(chapter), "animated");
   const words = [...svg.matchAll(/data-words="([^"]*)"/g)].map((m) => m[1]);
-  return { svg, words: words.length ? words : [caption] };
+  const sentence = /[.!?”]$/.test(caption) ? caption : `${caption}.`;
+  return { svg, words: words.length ? words : [sentence] };
 }
 
 // "GEN 37, GEN 40-41" → [["GEN", 37, 37], ["GEN", 40, 41]]

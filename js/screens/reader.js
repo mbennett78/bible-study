@@ -25,6 +25,7 @@ import { setFollowKey, updateFollow } from "./follow-along.js";
 import { revealSetting } from "./settings-layout.js";
 import { applyInvite } from "./invite.js";
 import { renderJournal } from "./journal.js";
+import { isKidsLook } from "./looks.js";
 import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
@@ -302,13 +303,25 @@ export function syncStudyWords() {
 // Remembers the way of reading, and lights up its button.
 export function setReadMode(mode) {
   store.set("readMode", mode);
-  document.body.classList.toggle("plain-reading", mode !== "study");
+  showReadMode();
+}
+
+// The way they are reading now. The For kids look has no split screen, so someone who chose it in
+// another look reads the Animated Bible here, and finds the split screen again when they go back.
+export function readingMode() {
+  const mode = store.get("readMode");
+  return mode === "split" && isKidsLook() ? "study" : mode;
+}
+
+// Matches the page to the way they are reading.
+export function showReadMode() {
+  document.body.classList.toggle("plain-reading", readingMode() !== "study");
   markReadMode();
 }
 
 // Lights up the way they are reading now. On the Bible study pages nothing is lit: no chapter is open.
 export function markReadMode() {
-  const now = $("#view-read").hidden ? "" : store.get("readMode");
+  const now = $("#view-read").hidden ? "" : readingMode();
   document
     .querySelectorAll("[data-readmode]")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === now)));

@@ -55,7 +55,7 @@ function readyNext() {
 }
 
 const coverWords = () =>
-  `<h2>${esc(book.title)}</h2><p>${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button>`;
+  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button>`;
 const endWords = () =>
   `<h2>The End</h2><p>${esc(book.title)}<br>${esc(book.place)}</p><button type="button" class="sb-main" data-stories>📖 All stories</button><button type="button" data-again>Read it again</button>`;
 

@@ -10,7 +10,7 @@ export const pagesOf = (picture) => [...picture.querySelectorAll(".pb-page")];
 export const openPage = (picture) => pagesOf(picture).findIndex((p) => p.classList.contains("now"));
 
 // Opens page `to` of a picture. "turn" folds the old page over like paper, and "fade" lets the new
-// one come up softly over it.
+// one come up softly over it, and "none" just shows it.
 export function showPage(picture, to, how) {
   const pages = pagesOf(picture);
   const at = openPage(picture);
@@ -19,7 +19,7 @@ export function showPage(picture, to, how) {
   pages[at].classList.remove("now");
   pages[to].classList.add("now");
   pages[to + 1]?.classList.add("next"); // kept ready
-  if (isStill()) return true;
+  if (how === "none" || isStill()) return true;
   const forward = to > at;
   const sheet = how === "fade" ? pages[to] : pages[forward ? at : to]; // going back, the earlier page folds in again
   if (how === "fade") pages[at].classList.add("under");

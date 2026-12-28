@@ -12,7 +12,16 @@ import { railMode } from "./navigation.js";
 import { passTabs, tabFor } from "./open-passages.js";
 import { openPicker } from "./passage-picker.js";
 import { goToPlace } from "./place.js";
-import { fullNotes, notesFor, readMoreHtml, refName, sanitize, setReadMode } from "./reader.js";
+import {
+  fullNotes,
+  notesFor,
+  readMoreHtml,
+  refName,
+  readingMode,
+  sanitize,
+  setReadMode,
+  showReadMode,
+} from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { leaveSplitWriting, drawWriting } from "./split-writing.js";
 import { createSplit, splitContent, viewsContent } from "./split.js";
@@ -220,5 +229,9 @@ export function initReadModes() {
     .querySelectorAll("[data-readmode]")
     .forEach((b) => b.addEventListener("click", () => tapReadMode(b.dataset.readmode)));
   setReadMode(["plain", "split"].includes(store.get("readMode")) ? store.get("readMode") : "study");
-  split.setOpen(store.get("readMode") === "split");
+  split.setOpen(readingMode() === "split");
+  document.addEventListener("look-changed", () => {
+    showReadMode();
+    split.setOpen(readingMode() === "split");
+  });
 }

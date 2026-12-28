@@ -3,7 +3,7 @@
 // other chapter with enough pages is a book of its own (js/art/story-books.js), so this only needs a
 // line when a story runs on, or when a single chapter wants another name or cover.
 export const STORY_BOOKS = [
-  ["The story of creation", "GEN 1"],
+  ["The story of creation", "GEN 1", 7],
   ["The garden of Eden", "GEN 2-3"],
   ["The story of Cain and Abel", "GEN 4", 2],
   ["The tower of Babel", "GEN 11", 4],
@@ -19,7 +19,7 @@ export const STORY_BOOKS = [
   ["Joseph forgives his brothers", "GEN 42-45"],
   ["Jacob’s family moves to Egypt", "GEN 46-47"],
   ["Jacob blesses his sons", "GEN 48-50"],
-  ["The story of baby Moses", "EXO 1-2", 7],
+  ["The story of baby Moses", "EXO 1-2", 6],
   ["Moses and the burning bush", "EXO 3-4"],
   ["The story of Moses and Pharaoh", "EXO 5-12"],
   ["Crossing the Red Sea", "EXO 13-15", 7],
