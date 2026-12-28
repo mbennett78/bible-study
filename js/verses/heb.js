@@ -47,7 +47,9 @@ export default {
   3: [
     { v: [1, 6], head: "Moses the servant, Jesus the Son",
       text: "Moses was faithful as a servant in God's house. Jesus is the Son who is over the house, and we are that house.",
+      agree: "Moses served faithfully in God's house, and Jesus is greater still.",
       old: [
+        ["mhenry", "\"Christ was a maker of the house, Moses but a member in it.\""],
         ["johnson", "\"As Moses was faithful to his trust, so has Christ been.\""],
       ],
     },
@@ -115,7 +117,9 @@ export default {
   6: [
     { v: [1, 3], head: "Build on the foundation",
       text: "Once the foundation is laid, you build the house. Keep learning.",
+      agree: "Learn the first lessons well, and then keep growing.",
       old: [
+        ["mhenry", "\"In order to their growth, Christians must leave the principles of the doctrine of Christ.\""],
         ["johnson", "\"To lay the foundation once is enough, if it is laid right.\""],
       ],
     },
@@ -162,7 +166,10 @@ export default {
     },
     { v: [23, 28], head: "He always prays for us",
       text: "Other priests died and had to be replaced. Jesus lives forever, and He is always speaking to God for us. He gave Himself once, and that was enough.",
+      agree: "Jesus is just the helper we need.",
       old: [
+        ["clarke", "The old priests \"were fallible and sinful men; but Christ was holy and undefiled.\""],
+        ["mhenry", "\"The Lord Jesus was exactly such a high priest as we wanted.\""],
         ["gill", "The old priests couldn't do it, and \"men cannot save themselves.\""],
       ],
     },
@@ -222,7 +229,10 @@ export default {
     },
     { v: [19, 25], head: "Keep meeting together",
       text: "We can come close to God now. So hold on to hope, and help each other to love and do good.",
+      agree: "We can come close to God, because Jesus opened the way.",
       old: [
+        ["mhenry", "\"His death is to us the way of life.\""],
+        ["jfb", "\"We may come boldly with loving confidence, not with slavish fear.\""],
         ["gill", "When others are weak, \"make allowance for them.\""],
       ],
     },
@@ -249,7 +259,9 @@ export default {
     },
     { v: [4, 7], head: "Abel, Enoch and Noah",
       text: "These three trusted God when the people around them did not.",
+      agree: "Noah believed what God told him.",
       old: [
+        ["mhenry", "Noah had \"a warning he had received from God of things as yet not seen.\""],
         ["johnson", "\"When he was divinely warned of a coming deluge he believed it, simply upon the word of God.\""],
       ],
     },

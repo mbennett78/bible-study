@@ -30,7 +30,9 @@ export default {
   2: [
     { v: [1, 4], head: "A letter with tears on it",
       text: "Paul had written them a hard letter, and he had cried while he was writing it. He wanted them to know how much he loved them.",
+      agree: "Paul wrote with tears because he loved them.",
       old: [
+        ["mhenry", "\"He had written with tears, that they might know his abundant love to them.\""],
         ["mcgarvey", "He imagines Paul asking, \"If I make you sorry, who will make me glad ?\""],
       ],
     },
@@ -46,7 +48,10 @@ export default {
     },
     { v: [12, 17], head: "A sweet smell",
       text: "Paul pictures a victory parade with incense in the air. Wherever he goes, he hopes that people catch the scent of Jesus. Background tells about those parades.",
+      agree: "God gets the thanks when people hear about Jesus.",
       old: [
+        ["jfb", "\"Our only true triumphs are God's triumphs over us.\""],
+        ["mhenry", "\"All our sufficiency is of God.\""],
         ["johnson", "\"So, through them everywhere, the knowledge of God was made known.\""],
       ],
     },
@@ -75,7 +80,9 @@ export default {
   4: [
     { v: [1, 6], head: "Light in our hearts",
       text: "Paul has nothing to hide, and he doesn't preach about himself. God said, \"Let there be light,\" and He has turned a light on in us.",
+      agree: "We learn what God is like by looking at Jesus.",
       old: [
+        ["mhenry", "Jesus came \"to make a glorious discovery of God to the minds of men.\""],
         ["johnson", "\"He who would see God may see him in the face of Christ.\""],
       ],
     },
@@ -183,7 +190,9 @@ export default {
   8: [
     { v: [1, 7], head: "They begged to give",
       text: "The churches up north were very poor, and they begged for a chance to help. They had given themselves to the Lord first.",
+      agree: "They gave more than anyone expected, because they had given themselves to God first.",
       old: [
+        ["mhenry", "\"We should give ourselves to God; we cannot bestow ourselves better.\""],
         ["johnson", "\"They insisted on doing more than the apostle felt that they ought to do.\""],
       ],
     },
@@ -207,7 +216,9 @@ export default {
   9: [
     { v: [1, 5], head: "No surprises",
       text: "Paul has been bragging about how ready they are. He sends some friends ahead so that they won't be embarrassed.",
+      agree: "Paul wanted them to have time to get ready, so they could give gladly.",
       old: [
+        ["mhenry", "We should act toward people \"prudently and tenderly, and give them time.\""],
         ["johnson", "He wanted it \"as a free gift, cheerfully bestowed.\""],
       ],
     },

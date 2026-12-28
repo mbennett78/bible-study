@@ -27,7 +27,9 @@ export default {
     },
     { v: [26, 31], head: "God chose the nobodies",
       text: "Not many of them were rich or important. God picked them anyway. If we are going to brag, we can brag about Him.",
+      agree: "God likes to choose people that others overlook.",
       old: [
+        ["mhenry", "God \"is a better judge than we what instruments and measures will best serve the purposes of his glory.\""],
         ["johnson", "These are \"people that the world would call nobodies.\""],
       ],
     },
@@ -43,7 +45,9 @@ export default {
     },
     { v: [6, 9], head: "More than we can imagine",
       text: "Nobody has seen or heard or dreamed up what God has ready for the people who love Him.",
+      agree: "God's plan is better than anything we could think up.",
       old: [
+        ["mhenry", "\"How different is the judgment of God from that of the world!\""],
         ["johnson", "That glory is \"beyond the power of mere human conception.\""],
       ],
     },
@@ -135,7 +139,9 @@ export default {
   6: [
     { v: [1, 8], head: "Can't you work it out?",
       text: "Believers are taking each other to court over small things. Paul asks if there isn't one wise person among them who could help. Sometimes it is better to lose a little than to fight.",
+      agree: "Christians should try to work things out with each other.",
       old: [
+        ["mhenry", "\"The ties of mutual love ought to be stronger between them than between others.\""],
         ["johnson", "He wanted \"a man of prudent judgment, capable of settling differences among them.\""],
       ],
     },
@@ -281,7 +287,9 @@ export default {
     },
     { v: [17, 22], head: "Some went home hungry",
       text: "The church ate a meal together. The rich ones came early and had plenty, and the poor ones got nothing. Paul is upset about it. Background tells how a house church worked.",
+      agree: "They were forgetting about the people who were poor.",
       old: [
+        ["mhenry", "Paul speaks about their \"neglect and contempt of the poor.\""],
         ["johnson", "It was \"a selfish feast, where some ate luxuriously.\""],
       ],
     },
@@ -331,7 +339,9 @@ export default {
     },
     { v: [27, 31], head: "A better way still",
       text: "Not everybody is a teacher or a healer. There is something that everybody can have, and it is better than all of them.",
+      agree: "Love is the better way.",
       old: [
+        ["mhenry", "The \"more excellent way\" is the way \"of charity, of mutual love and good-will.\""],
         ["johnson", "\"This best of all things is shown in the next chapter.\""],
       ],
     },
