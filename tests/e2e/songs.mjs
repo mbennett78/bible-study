@@ -141,7 +141,7 @@ try {
     await ctx.close();
   }
   {
-    const { ctx, page } = await visit({ book: "MAT", chapter: 7 }, phone, { style: "kids" });
+    const { ctx, page } = await visit({ book: "MAT", chapter: 7 }, phone, { style: "animated" });
     await page.click('.ref-tile[data-tab="songs"]');
     check(
       "the kids' look puts the children's song first",
