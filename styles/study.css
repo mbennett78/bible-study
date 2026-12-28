@@ -1407,3 +1407,22 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .sp-write-about { display: block; margin-bottom: 6px; font-weight: 700; }
 .sp-write h3 { margin: 18px 0 4px; font-size: 1.1rem; }
 .sp-write .wr-new-row { margin-top: 8px; }
+
+/* Songs and radio: each song opens to its story, its passages and who to hear, with a heart beside it. */
+.song-shelves { display: grid; grid-template-columns: 1fr 1fr; }
+.lib-shelf .song { position: relative; }
+.song summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 52px 8px 2px; }
+.song p { margin: 0 0 10px; line-height: 1.5; }
+.song-heart { position: absolute; top: 0; right: -8px; width: 48px; min-height: 56px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 1.5rem; }
+.song-verses { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.song-verses button { min-height: 44px; }
+.lib-shelf .song-listen a { justify-content: flex-start; min-height: 48px; margin-bottom: 8px; padding: 6px 14px; border-radius: 14px; background: var(--s3); color: #fff; font: 600 .95rem var(--sans); }
+.song :is(.song-words, .song-grownups) summary { min-height: 48px; padding: 4px 2px; font: 600 .95rem var(--sans); }
+.song-out { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0 0 10px; }
+.lib-shelf .song-out a { min-height: 48px; padding: 4px 2px; color: var(--accent); font: 600 .95rem var(--sans); }
+.lib-shelf .song p.song-buy { margin: 6px 0 0; }
+.lib-shelf .song-topic .lib-shelf { padding: 0 0 0 10px; }
+.song-radio > summary { min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; }
+.song-radio > summary::-webkit-details-marker { display: none; }
+.song-radio > summary::after { content: " ▾"; }
+.song-radio[open] > summary::after { content: " ▴"; }
