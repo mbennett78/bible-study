@@ -380,20 +380,24 @@ export async function signOut() {
 // app_metadata (supabase/sql/organizer.sql). Only Supabase admins can set app_metadata, so nobody can
 // make themselves the organizer from the app. The database checks the same mark before
 // anyone can change the family's Bible settings.
-export async function isOrganizer() {
-  if (!authEnabled) return false;
+export const isOrganizer = async () => (await familyRole()) === "organizer";
+
+// "organizer"; "admin", shown as Coordinator (someone the organizer chose to help run the family, with a few of the same
+// tools); or "" for everyone else. It only decides what the app shows: Supabase checks every request.
+export async function familyRole() {
+  if (!authEnabled) return "";
   try {
     const c = await sb();
     const { data: s } = await c.auth.getSession();
-    if (!s.session) return false;
+    if (!s.session) return "";
     const { data, error } = await c.auth.getUser(); // fresh from the server
     const role = (error ? s.session.user : data.user)?.app_metadata?.role;
     // Marked just now? Refresh the sign-in so the database sees the mark too.
     if (role === "organizer" && s.session.user?.app_metadata?.role !== "organizer")
       await c.auth.refreshSession().catch(() => {});
-    return role === "organizer";
+    return ["organizer", "admin"].includes(role) ? role : "";
   } catch {
-    return false;
+    return "";
   }
 }
 
