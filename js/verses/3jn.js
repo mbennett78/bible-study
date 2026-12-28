@@ -11,7 +11,7 @@ export default {
     { v: [5, 8], head: "Thank you for the welcome",
       text: "Gaius took care of traveling teachers he had never met. When we help people like that, we share in their work.",
       old: [
-        ["gill", "He did it \"from a principle of love\""],
+        ["gill", "He did it \"from a principle of love.\""],
       ],
       today: [{ who: "David Guzik", say: "Opening your home to people is a way of putting love into action.", url: "https://enduringword.com/bible-commentary/3-john-1/" }],
     },

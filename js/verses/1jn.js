@@ -14,7 +14,7 @@ export default {
       agree: "When we tell God what we did wrong, He forgives us and makes us clean.",
       old: [
         ["johnson", "\"Light represents truth, knowledge and holiness.\""],
-        ["gill", "\"he is faithful to his word of promise\""],
+        ["gill", "When God forgives, \"he is faithful to his word of promise.\""],
         ["moody", "\"Unconfessed sin in the soul is like a bullet in the body.\""],
       ],
       today: [{ who: "Mark Copeland", say: "Walking in the light does not mean never sinning. It means being honest about our sins and letting Jesus keep on making us clean.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_02.htm" }],
@@ -25,7 +25,7 @@ export default {
       text: "John doesn't want us to sin. If we do, Jesus speaks up for us.",
       old: [
         ["johnson", "\"Christ is our mercy seat, where God meets us in mercy and forgiveness.\""],
-        ["spurgeon", "\"though we sin, we have Him still\""],
+        ["spurgeon", "John says that we have someone on our side. Yes, \"though we sin, we have Him still.\""],
         ["moody", "\"A saint is not free from sin — that is his burden; but he is not free to sin — that is his blessing.\""],
       ],
     },
@@ -43,7 +43,7 @@ export default {
     { v: [1, 3], head: "God's children",
       text: "God calls us His children, and that is what we are. One day we will be like Jesus.",
       old: [
-        ["gill", "\"what an instance of matchless love\""],
+        ["gill", "John wants us to look and wonder. \"What an instance of matchless love.\""],
         ["johnson", "\"What greater glory than to be acknowledged as sons of the King of Kings!\""],
         ["moody", "\"Hope is too pure a plant to grow or flourish in an impure soul.\""],
       ],
@@ -51,7 +51,7 @@ export default {
     { v: [4, 12], head: "A changed life",
       text: "People who belong to God don't make a habit of doing wrong. John isn't saying that they never slip, because he has just told us what to do when we sin.",
       old: [
-        ["johnson", "\"Whosoever sinneth, that is, sins habitually\""],
+        ["johnson", "\"Whosoever sinneth, that is, sins habitually.\""],
       ],
     },
     { v: [13, 24], head: "Love that does something",
@@ -69,16 +69,18 @@ export default {
     },
     { v: [7, 12], head: "God is love",
       text: "We didn't love God first. He loved us and sent His Son, so we can love each other.",
+      agree: "God loved us first, and that is why we love each other.",
       old: [
-        ["gill", "It is \"love that cannot be matched\""],
+        ["gill", "It is \"love that cannot be matched.\""],
       ],
       today: [{ who: "David Guzik", say: "We don't love people to earn God's love. We love because He already loves us.", url: "https://enduringword.com/bible-commentary/1-john-4/" }],
     },
     { v: [13, 21], head: "Nothing to be afraid of",
       text: "Love like God's pushes fear away. If we love God, we will love the people we can see too.",
+      agree: "God's love takes our fear away.",
       old: [
-        ["gill", "\"God's love to us is prior to our love to him\""],
-        ["spurgeon", "\"There is no light in the planet but that which proceedeth from the sun\""],
+        ["gill", "\"God's love to us is prior to our love to him.\""],
+        ["spurgeon", "\"There is no light in the planet but that which proceedeth from the sun.\""],
       ],
       today: [{ who: "Max Lucado", say: "The fear of being alone can make us chase love in the wrong places. God's love tells us we are not alone.", url: "https://maxlucado.com/listen/love-that-casts-out-fear/" }],
     },
@@ -87,7 +89,7 @@ export default {
     { v: [1, 5], head: "Faith wins",
       text: "Loving God means doing what He says, and His ways aren't a heavy load.",
       old: [
-        ["gill", "\"Keeping of the commandments of God is an evidence of love to God\""],
+        ["gill", "\"Keeping of the commandments of God is an evidence of love to God.\""],
         ["johnson", "\"As faith gains in strength the world loses its power.\""],
       ],
     },

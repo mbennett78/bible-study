@@ -8,7 +8,7 @@ export default {
       ],
       today: [{ who: "Max Lucado", say: "Jesus told His friends to wait. When God seems quiet, waiting can be part of His plan too.", url: "https://maxlucado.com/listen/respond-gods-promptings/" }],
     },
-    { v: [6, 11], head: "You shall be My witnesses",
+    { v: [6, 11], head: "You will be My witnesses",
       text: "They ask about dates. Jesus gives them a job and the power to do it, starting at home and going on to the ends of the earth. Then He goes up into heaven, and angels promise that He will come back.",
       old: [
         ["johnson", "It was \"not temporal power,\" but \"spiritual and moral power.\""],
@@ -656,7 +656,7 @@ export default {
         ["gill", "Hope in the resurrection \"promotes and engages to a holy life.\""],
       ],
     },
-    { v: [22, 27], head: "When I find time",
+    { v: [22, 27], head: "When I find the time",
       text: "Felix likes to listen to Paul, until it gets too close to home. He says that he will send for him later. Two years go by.",
       old: [
         ["johnson", "Paul \"spoke of the life that ought to be lived.\""],
@@ -695,7 +695,7 @@ export default {
         ["moody", "\"God first forgives; then He gives.\""],
       ],
     },
-    { v: [24, 32], head: "I would to God",
+    { v: [24, 32], head: "I wish to God",
       text: "Festus thinks Paul is out of his mind. Agrippa jokes that Paul will soon have him a Christian. Paul says that he wishes everybody there were like him, except for the chains.",
       old: [
         ["johnson", "\"His reply is courteous, but of intense earnestness.\""],

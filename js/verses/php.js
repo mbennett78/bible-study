@@ -34,6 +34,7 @@ export default {
   2: [
     { v: [1, 4], head: "Look out for each other",
       text: "Don't do things just to win or to look good. Think about what the other person needs too.",
+      agree: "Think of other people first.",
       old: [
         ["johnson", "\"Instead of exalting himself, each is to exalt others in his esteem.\""],
       ],
@@ -58,7 +59,9 @@ export default {
     },
     { v: [19, 30], head: "Two good friends",
       text: "Timothy truly cares about people. Epaphroditus got so sick that he almost died, and he was worried because his friends had heard about it. Paul wants everyone to thank people like these.",
+      agree: "Timothy and Epaphroditus show what it looks like to care about others.",
       old: [
+        ["clarke", "He calls Epaphroditus \"an affectionate friend to the apostle.\""],
         ["johnson", "\"God in his mercy spared him.\""],
         ["johnson", "\"Timothy was his convert, and showed him a tender reverence.\""],
       ],

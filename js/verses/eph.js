@@ -89,6 +89,7 @@ export default {
   4: [
     { v: [1, 6], head: "Keep the peace",
       text: "Be humble, gentle and patient, and put up with each other in love. We don't have to make this unity. God's Spirit already gave it to us, and our part is to take care of it.",
+      agree: "God gives His people unity, and it takes humility and patience to keep it.",
       old: [
         ["gill", "Humility means thinking \"the best of others.\""],
         ["johnson", "\"If the heart is filled with love, the other qualities will be shown forth.\""],
@@ -98,6 +99,7 @@ export default {
     },
     { v: [7, 16], head: "Everybody has a gift",
       text: "Jesus gives different people different gifts, so that all of us can grow up together. We tell each other the truth, and we say it with love.",
+      agree: "God gives different gifts to different people, and all of them are for helping each other grow.",
       old: [
         ["johnson", "\"Some cling to the truth tenaciously, but forget to speak it in love.\""],
         ["moody", "\"Dead men need evangelists. Living men need pastors and teachers.\""],
@@ -111,6 +113,7 @@ export default {
     },
     { v: [25, 32], head: "What the new life looks like",
       text: "Tell the truth. Settle it before the sun goes down. Work, and share. Say things that build people up. Forgive each other the way God forgave you in Christ.",
+      agree: "New life shows in how we talk, how we work and how we forgive.",
       old: [
         ["johnson", "\"Let there be no long continuance of your wrathful mind.\""],
         ["gill", "Kindness shows in \"looking pleasantly on each other, speaking kindly to one another.\""],
@@ -160,6 +163,7 @@ export default {
   6: [
     { v: [1, 4], head: "Children and parents",
       text: "Children, obey your parents and honor them. Fathers, don't make your children angry. Teach them kindly, the way the Lord teaches us.",
+      agree: "Children should obey and honor their parents, and parents should be kind when they teach them.",
       old: [
         ["johnson", "\"The Lord holds all parties responsible for a Christian training of their children.\""],
         ["gill", "He says parents should not do it \"by unjust and, unreasonable commands.\""],
@@ -173,6 +177,7 @@ export default {
     },
     { v: [10, 17], head: "God's armor",
       text: "Our real fight isn't against people. God gives us what we need to stand: truth, what is right, peace, faith, being saved, and His word. Background tells about the soldier Paul may have been looking at.",
+      agree: "People aren't the real enemy, and God gives us what we need to stand firm.",
       old: [
         ["johnson", "\"So truth holds the Christian armor and supports the sword of the Spirit.\""],
         ["moody", "He passed along a line from Bunyan: \"The Christian has no armor for his back.\""],
@@ -181,6 +186,7 @@ export default {
     },
     { v: [18, 24], head: "Pray for each other",
       text: "Pray about everything, and pray for everybody. Paul asks for prayer too. He doesn't ask to get out of prison. He asks to be brave.",
+      agree: "We should pray about everything, and for everyone.",
       old: [
         ["gill", "\"A man should pray as often as he has an opportunity.\""],
         ["johnson", "\"Our supplications are not to be for ourselves only, but for all the people of God.\""],

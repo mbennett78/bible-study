@@ -128,6 +128,7 @@ export default {
   4: [
     { v: [1, 4], head: "Not by bread alone",
       text: "Right after the voice from heaven comes the desert. Jesus has eaten nothing for forty days, and the tempter starts there. Jesus answers from Deuteronomy 8:3. Israel grumbled when it was hungry in the wilderness. Jesus trusts His Father.",
+      agree: "Jesus was really tempted, and He didn't give in. He answered with God's word.",
       old: [["truettw", "\"The only difference between His experience and ours is that we yield often to temptation, while He yielded never.\""], 
         ["spurgeon", "\"A holy character does not avert temptation--Jesus was tempted.\""],
         ["fourfold", "Jesus \"used the written Word as the lamp for his feet.\""],
@@ -136,31 +137,42 @@ export default {
     },
     { v: [5, 7], head: "When Scripture is twisted",
       text: "This time the devil quotes the Bible himself, from Psalm 91, to talk Jesus into a dangerous stunt. Jesus answers with another verse, Deuteronomy 6:16. Trusting God is not the same as daring Him.",
+      agree: "A Bible verse can be used wrongly, so it helps to know what the rest of the Bible says.",
       old: [
+        ["clarke", "He noticed that Satan left some words out of the psalm, \"as quite unsuitable to his design.\""],
         ["moody", "\"Do not blot out one passage of Scripture, but set another alongside of it.\""],
       ],
     },
     { v: [8, 11], head: "A crown without a cross",
       text: "The devil offers the kingdoms of the world for one bow. Jesus came to be King, but by His Father's road, not by a shortcut. He sends the devil away, and angels come to care for Him.",
+      agree: "Jesus wouldn't take the easy way. He worshiped only His Father.",
       old: [
+        ["mhenry", "\"Christ was tempted, that he might overcome the tempter.\""],
         ["moody", "\"The first Adam was tempted in a garden, and fell,\" but the second Adam came through victorious."],
       ],
     },
     { v: [12, 17], head: "Light in Galilee",
       text: "When John is put in prison, Jesus moves to Capernaum, a fishing town by a busy road. Isaiah 9:1-2 had promised light for that very region. Many people looked down on Galilee, and God began there.",
+      agree: "Jesus began in Galilee, just as Isaiah had said.",
       old: [
+        ["clarke", "He tells about an old Jewish tradition, \"that the Messiah should begin his ministry in Galilee.\""],
         ["fourfold", "When John \"was silenced, the King became his own herald.\""],
       ],
     },
     { v: [18, 22], head: "Follow Me",
       text: "Jesus walks up to working men and invites them. He doesn't ask for their education. He says, \"I will make you fishers of men,\" so the making is His job and the following is theirs. They leave the nets at once.",
+      agree: "Jesus called ordinary working men, and they left everything to go with Him.",
       old: [
+        ["mhenry", "They were busy working. He says that \"when Christ comes, it is good to be found doing.\""],
         ["moody", "\"If you would be fishers of men, you must leave your old nets.\""],
       ],
     },
     { v: [23, 25], head: "Teaching, preaching, healing",
       text: "Matthew sums up months of work in three verses. Jesus goes to the towns, and the sick are carried to Him from as far away as Syria. He cares for whole people, body and soul.",
-      old: [],
+      agree: "Jesus cared about people's bodies and their hearts.",
+      old: [
+        ["clarke", "Jesus healed people \"either with a word or a touch; and thus proved that all nature was under his control.\""],
+        ["mhenry", "\"What we hear of Christ from others, should invite us to him.\""],],
     },
   ],
   5: [
@@ -455,13 +467,17 @@ export default {
   11: [
     { v: [1, 6], head: "John has a question",
       text: "John the Baptist is in prison, and he sends to ask whether Jesus is really the One. Jesus doesn't scold him. He tells him what is happening, in words from Isaiah: the blind see, the lame walk, and the poor hear good news. It is all right to bring our questions to Jesus.",
+      agree: "John brought his question to Jesus, and Jesus answered it kindly.",
       old: [
+        ["mhenry", "Jesus answers John with what He is doing. He says that faith gets people ready for \"the blessings of the kingdom of heaven, which Christ gives.\""],
         ["johnson", "\"The Lord does not upbraid, but gives in this way a tender rebuke.\""],
       ],
     },
     { v: [7, 15], head: "More than a prophet",
       text: "As soon as John's friends leave, Jesus praises him to the crowd. He is the messenger promised in Malachi 3:1. Yet the least person in God's kingdom has something John only saw coming.",
+      agree: "John was a great prophet, and his job was to get people ready for Jesus.",
       old: [
+        ["mhenry", "\"He owned himself inferior to Christ, and Christ owned him superior to all other prophets.\""],
         ["fourfold", "\"All true greatness arises from association, relation and contact with Jesus Christ.\""],
       ],
     },
@@ -481,6 +497,7 @@ export default {
     },
     { v: [28, 30], head: "Come to Me",
       text: "This may be the kindest invitation in the Bible. He is speaking to people worn out by rules, work, guilt or worry. A yoke joined two animals to pull together, so we don't carry it alone.",
+      agree: "Jesus invites everyone who is worn out to come to Him and rest.",
       old: [
         ["johnson", "\"This is one of the sweetest passages in the New Testament.\""],
         ["moody", "\"If Christ is with us, we are blessed.\""],
@@ -606,24 +623,31 @@ export default {
   14: [
     { v: [1, 12], head: "The death of John",
       text: "Herod Antipas was a son of the Herod in chapter 2. John had told him the truth about his marriage, and it cost John his life. Herod was \"grieved,\" but he cared more about what his guests thought. Background shows the fortress.",
+      agree: "John told the truth, and it cost him his life.",
       old: [
+        ["clarke", "He says that telling leaders the truth takes \"plainness, mildness, and modesty.\""],
         ["moody", "\"John the Baptist was an uncompromising preacher.\""],
       ],
     },
     { v: [13, 21], head: "Five loaves and two fish",
       text: "Jesus wanted to be alone after the news about John. The crowd followed Him, and He felt compassion for them instead of annoyance. The disciples have too little, and He asks them to bring it to Him. Everyone eats, and there are twelve baskets left.",
+      agree: "Jesus cared about the hungry crowd, and He fed them all.",
       old: [
+        ["clarke", "\"Here then is one miracle of our Lord attested by at least five thousand persons!\""],
         ["fourfold", "\"He blessed the loaves and fishes by returning thanks for them.\""],
       ],
     },
     { v: [22, 27], head: "It is I",
       text: "Jesus finally goes up the hill to pray. In the middle of the night He comes to His friends across the water, in the storm. \"It is I\" is literally \"I am,\" which is how God gave His name to Moses.",
+      agree: "Jesus came to His friends in the storm.",
       old: [
+        ["mhenry", "\"Christ can take what way he pleases to save his people.\""],
         ["fourfold", "\"His voice brought great assurance.\""],
       ],
     },
     { v: [28, 33], head: "Peter gets out of the boat",
       text: "Peter really does walk on water, until he looks at the wind. His prayer is three words long, and Jesus catches him right away. Then the men in the boat worship Him.",
+      agree: "Peter did well while he looked at Jesus, and Jesus caught him when he sank.",
       old: [
         ["spurgeon", "\"Short prayers are long enough.\""],
         ["moody", "\"Peter had enough faith to keep him from drowning, but not from doubting.\""],
@@ -632,7 +656,10 @@ export default {
     },
     { v: [34, 36], head: "Even the edge of His cloak",
       text: "Word gets around quickly. People bring their sick and ask only to touch the fringe of His cloak, and all who do are made well.",
-      old: [],
+      agree: "Everyone who reached out to Jesus was made well.",
+      old: [
+        ["clarke", "\"Jesus received and healed every man and woman of them.\""],
+        ["mhenry", "\"Whithersoever Christ went, he was doing good.\""],],
     },
   ],
   15: [
@@ -673,7 +700,7 @@ export default {
         ["johnson", "\"They could read the weather, but were blind\" to the signs around them."],
       ],
     },
-    { v: [13, 17], head: "Who do you say that I am?",
+    { v: [13, 17], head: "Who do you say I am?",
       text: "They were near Caesarea Philippi, a city full of temples to other gods. Jesus asks what people think, and then asks them directly. Peter answers for them all: \"You are the Christ, the Son of the living God.\" Jesus says that only the Father could have shown him that.",
       old: [
         ["moody", "It matters less what others think of Jesus \"than what he thinks\" for himself."],
@@ -1010,7 +1037,7 @@ export default {
         ["johnson", "\"The believers will be in all countries.\""],
       ],
     },
-    { v: [32, 35], head: "My words will not pass away",
+    { v: [32, 35], head: "My words will never pass away",
       text: "When the fig tree puts out leaves, summer is near. \"This generation\" is one of the most discussed phrases in the Gospels, and it is all right not to be sure. What He says next is plain: His words will outlast heaven and earth.",
       old: [
         ["fourfold", "\"Commentators differ widely as to the import of these words.\""],

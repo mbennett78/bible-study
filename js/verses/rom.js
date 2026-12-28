@@ -412,7 +412,7 @@ export default {
         ["mcgarvey", "\"I not only approve, but actually delight in, the law of God.\""],
         ["johnson", "\"The inner man, the better nature, our spiritual being,\" loves God's law."],
       ] },
-    { v: [24, 25], head: "Who will set me free?", text: "Paul does not ask, \"What should I do?\" He asks, \"Who will rescue me from this body of death?\" And he knows the answer: \"Thanks be to God through Jesus Christ our Lord!\" The next line in the letter is the start of chapter 8: \"There is now no condemnation.\"",
+    { v: [24, 25], head: "Who will rescue me?", text: "Paul does not ask, \"What should I do?\" He asks, \"Who will rescue me from this body of death?\" And he knows the answer: \"Thanks be to God through Jesus Christ our Lord!\" The next line in the letter is the start of chapter 8: \"There is now no condemnation.\"",
       old: [
         ["ironside", "\"He alone is the Deliverer from Sin's power, as well as the Saviour from the penalty of guilt.\""],
         ["johnson", "\"Through him the deliverance comes.\""],

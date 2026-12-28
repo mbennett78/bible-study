@@ -105,6 +105,7 @@ export default {
     },
     { v: [12, 22], head: "Little ways to live every day",
       text: "Be patient with everyone. Help people who are weak or scared. Be joyful, keep praying, and say thank you in every kind of day. Check what you hear, and keep what is good.",
+      agree: "Be patient, be thankful, and keep on praying.",
       old: [
         ["mcgarvey", "\"Confidence in the good providence of God made such joy possible.\""],
         ["johnson", "\"Always be thankful for God's benefits, and always express your thanks.\""],
@@ -113,6 +114,7 @@ export default {
     },
     { v: [23, 28], head: "He will do it",
       text: "God Himself will finish making you holy. He called you, and He keeps His word.",
+      agree: "God will finish the good work that He started in us.",
       old: [
         ["johnson", "\"He who has called you is faithful.\""],
         ["mcgarvey", "\"We feel that we obey Paul when we shake hands with holiness.\""],

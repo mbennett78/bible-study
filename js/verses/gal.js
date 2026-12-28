@@ -143,6 +143,7 @@ export default {
   6: [
     { v: [1, 5], head: "Help carry the load",
       text: "If somebody stumbles, help them up gently. It could be you next time. We carry our own part, and we help with the parts that are too heavy.",
+      agree: "When someone stumbles, we help them up gently, and we remember that we need help too.",
       old: [
         ["moody", "\"If you love me, lean hard.\""],
         ["johnson", "\"If you see one about to stumble under his burden, hold him up.\""],
@@ -152,6 +153,7 @@ export default {
     },
     { v: [6, 10], head: "Don't get tired of doing good",
       text: "What we plant is what comes up. It can take a long time to see anything, so don't give up.",
+      agree: "What we do matters, so it's worth it to keep doing good.",
       old: [
         ["moody", "\"Do all the good you can.\""],
         ["johnson", "\"We are sure to reap in due season.\""],
@@ -161,6 +163,7 @@ export default {
     },
     { v: [11, 18], head: "In big letters",
       text: "Paul picks up the pen himself. He won't brag about anything except the cross of Jesus. What matters is being made new. Background tells about his large letters.",
+      agree: "The cross of Jesus is the only thing that Paul will brag about.",
       old: [
         ["mcgarvey", "\"The word of grace rests on the spirit of the Galatians.\""],
         ["johnson", "\"He had the brand of Christ upon him in his scars.\""],

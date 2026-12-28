@@ -5,9 +5,9 @@ export default {
       text: "Hard times can make our trust in God stronger. If you don't know what to do, ask Him. He is happy to help.",
       agree: "Hard times can make faith stronger, and God gives wisdom to people who ask for it.",
       old: [
-        ["gill", "\"Saints have need of wisdom in things spiritual\""],
+        ["gill", "\"Saints have need of wisdom in things spiritual.\""],
         ["johnson", "\"Instead of murmuring over trials and temptations, rejoice in them.\""],
-        ["moody", "He said that troubles are \"like winds that more firmly root the tree\""],
+        ["moody", "He said that troubles are \"like winds that more firmly root the tree.\""],
       ],
       today: [{ who: "Mark Copeland", say: "James does not say \"if\" trials come but \"when.\" He gives four steps for them: count, know, let and ask.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_03.htm" }],
     },
@@ -24,7 +24,7 @@ export default {
       text: "Be quick to listen and slow to get angry. Don't only hear God's word. Do what it says, and take care of people who need help.",
       agree: "Hearing God's word isn't enough. We need to do what it says.",
       old: [
-        ["jfb", "\"in the very doing there is blessedness\""],],
+        ["jfb", "The blessing isn't only for later. \"In the very doing there is blessedness.\""],],
       today: [{ who: "Alistair Begg", say: "Holding on to what we know is wrong makes it hard to listen. A humble heart has room for God's word.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/19/2025/" }],
     },
   ],
@@ -33,14 +33,14 @@ export default {
       text: "Don't give the best seat to the rich person and the floor to the poor one. God loves them both.",
       old: [
         ["johnson", "\"God respects character, not dress, or wealth, or earthly rank.\""],
-        ["gill", "\"the saints are all brethren, they are children of the same Father\""],
+        ["gill", "James says not to have favorites, because \"the saints are all brethren, they are children of the same Father.\""],
       ],
     },
     { v: [14, 26], head: "Faith you can see",
       text: "If a friend is cold and hungry, kind words aren't enough. Real faith does something. James points to Abraham and Rahab.",
       old: [
         ["moody", "\"Faith without works is like a man putting all his money into the foundation of his house.\""],
-        ["gill", "Abraham's works were \"Not as causes procuring his justification, but as effects declaring it\""],
+        ["gill", "Abraham's works were \"Not as causes procuring his justification, but as effects declaring it.\""],
       ],
       today: [{ who: "Wes McAdams", say: "Paul and James agree. Real faith is loyal trust in Jesus, and it moves us to act, like caring for people in need.", url: "https://www.radicallychristian.com/p/are-we-saved-by-faith-alone" }, { who: "Mark Copeland", say: "James looks at more than one kind of faith. The kind that saves is alive, and it shows itself in what a person does.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_10.htm" }],
     },
@@ -50,7 +50,7 @@ export default {
       text: "A small spark can burn down a forest, and a few words can do a lot of harm. The same mouth shouldn't both bless God and hurt people.",
       old: [
         ["johnson", "\"As a spark may burn a house, a little thing like the tongue may stir up great trouble.\""],
-        ["gill", "\"no man lives without sin\""],
+        ["gill", "Everybody makes mistakes. \"No man lives without sin.\""],
         ["moody", "\"His heart cannot be pure whose tongue is not clean.\""],
       ],
     },
@@ -70,7 +70,7 @@ export default {
     { v: [11, 17], head: "If the Lord wants",
       text: "Don't talk badly about each other. When you make plans, remember that God knows about tomorrow and you don't.",
       old: [
-        ["gill", "\"no man can secure a day, an hour, a moment\""],
+        ["gill", "We make plans for next year, but \"no man can secure a day, an hour, a moment.\""],
         ["moody", "\"The sins of ignorance are most numerous: but the sins of knowledge are most dangerous.\""],
       ],
       today: [{ who: "Alistair Begg", say: "Making plans is fine. Leaving God out of them isn't. We don't know what tomorrow holds, and He does.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/27/2026/" }, { who: "Mark Copeland", say: "Making plans is good. James asks us to hold them humbly, remembering that God has the last word about tomorrow.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_14.htm" }],
@@ -89,7 +89,7 @@ export default {
       text: "Pray when you are sad, sing when you are happy, and ask others to pray when you are sick. Elijah was a person like us, and God answered him.",
       old: [
         ["johnson", "\"Elijah was a man like ourselves, yet great results followed his prayer.\""],
-        ["gill", "Admitting our wrongs to each other helps \"mutual forgiveness and reconciliation\""],
+        ["gill", "Admitting our wrongs to each other helps \"mutual forgiveness and reconciliation.\""],
         ["moody", "\"Flies never settle on a boiling pot.\""],
       ],
       today: [{ who: "Mark Copeland", say: "People read parts of this passage differently, but the main point is clear. Whatever the day brings, prayer and praise belong in it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_17.htm" }],

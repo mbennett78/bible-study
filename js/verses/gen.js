@@ -5,7 +5,7 @@ export default {
       text: "The Bible doesn't argue that God is real. It simply starts with Him. He spoke, and there was light.",
       old: [
         ["moody", "\"The Bible opens without an apology.\""],
-        ["spurgeon", "He wanted people to enjoy the light and \"see more of God in it and by it\""],
+        ["spurgeon", "He wanted people to enjoy the light and \"see more of God in it and by it.\""],
       ],
       today: [{ who: "Alistair Begg", say: "God made everything and rules over all of it. So we worship Him, and not the things He made.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/1/2026/" }, { who: "C. C. Crawford", say: "\"In the beginning\" means the start of everything. There was a time when there was only God.", url: "https://www.abiblecommentary.com/thebeginningofthebeginnings.pdf" }],
     },
@@ -16,8 +16,8 @@ export default {
     { v: [26, 31], head: "Made to be like God",
       text: "People are made in God's image, both men and women. That is why every person matters. God looks at all of it and says that it's very good.",
       old: [
-        ["gill", "He looked it over \"as workmen do when they have finished their work\""],
-        ["moody", "\"He made man by His breath\""],
+        ["gill", "He looked it over \"as workmen do when they have finished their work.\""],
+        ["moody", "\"He made man by His breath.\""],
       ],
       today: [{ who: "Wes McAdams", say: "God made people to rule His world under Him. When Jesus saves us, He is putting creation back the way God meant it to be.", url: "https://www.radicallychristian.com/p/salvation-and-creation" }],
     },
@@ -30,15 +30,15 @@ export default {
     { v: [4, 17], head: "A garden to look after",
       text: "God shapes the first man from the ground and breathes life into him. He gives him a beautiful garden, a job to do, and one rule.",
       old: [
-        ["moody", "\"Eden is our home\""],
+        ["moody", "\"Eden is our home; we are exiles now.\""],
       ],
       today: [{ who: "Tim Barnett", say: "In the Bible, knowing good and evil can mean being wise. The tree was a choice: trust God for wisdom, or try to get it without Him.", url: "https://www.str.org/w/how-could-adam-and-eve-sin-if-they-didn-t-know-good-and-evil-" }, { who: "Bob Utley", say: "Utley points out that work was given before anything went wrong, so it isn't a punishment. People are meant to look after the earth, not use it up.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [18, 25], head: "It isn't good to be alone",
       text: "None of the animals is the right partner for the man, so God makes the woman. They belong together.",
       old: [
-        ["gill", "Being alone was \"not pleasant and comfortable to himself\""],
-        ["moody", "She was taken \"from near his heart so that he should love and cherish her\""],
+        ["gill", "Being alone was \"not pleasant and comfortable to himself.\""],
+        ["moody", "She was taken \"from near his heart so that he should love and cherish her.\""],
       ],
       today: [{ who: "Bob Utley", say: "Utley notes that this is the one thing in the opening chapters God calls \"not good.\" People were made to need each other.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
@@ -54,14 +54,14 @@ export default {
     { v: [8, 13], head: "Where are you?",
       text: "God comes looking for them. Adam blames Eve, and Eve blames the snake.",
       old: [
-        ["gill", "God asked, but \"not as ignorant of the place where he was\""],
+        ["gill", "God asked, but \"not as ignorant of the place where he was.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "God already knew the answers. His questions gave Adam a chance to tell the truth.", url: "https://www.abiblecommentary.com/thebeginningofmoralevilonearth.pdf" }],
     },
     { v: [14, 19], head: "Hard things, and a promise",
       text: "Life will be hard now. But God promises that a child of the woman will crush the snake one day, and Christians see Jesus in that promise.",
       old: [
-        ["moody", "Thorns are \"the curse of man, the crown of Christ\""],
+        ["moody", "Thorns are \"the curse of man, the crown of Christ.\""],
       ],
     },
     { v: [20, 24], head: "God made them clothes",
@@ -75,13 +75,13 @@ export default {
     { v: [1, 8], head: "Two brothers",
       text: "Cain is angry because God is pleased with Abel's gift. God warns him that sin is waiting at the door, but Cain doesn't listen, and he kills his brother.",
       old: [
-        ["gill", "\"God is to be served with the best we have\""],
+        ["gill", "\"God is to be served with the best we have.\""],
       ],
     },
     { v: [9, 16], head: "Am I my brother's keeper?",
       text: "God asks Cain where Abel is. Even after what Cain did, God puts a mark on him to keep him safe.",
       old: [
-        ["gill", "The question was asked \"to touch his conscience\""],
+        ["gill", "The question was asked \"to touch his conscience.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "Cain's question is one that every person has to answer by how they live.", url: "https://www.abiblecommentary.com/the%20beginning%20of%20true%20religion.pdf" }],
     },
@@ -100,14 +100,14 @@ export default {
     { v: [21, 24], head: "Enoch walked with God",
       text: "The others on the list all died. Enoch walked with God, and God took him.",
       old: [
-        ["moody", "\"Walking with God is a condition of life consistently lived through years\""],
+        ["moody", "\"Walking with God is a condition of life consistently lived through years.\""],
       ],
       today: [{ who: "Alistair Begg", say: "Enoch turned to God, and then he kept walking with Him all his life. Walking with God now gets us ready to be with Him forever.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/7/2026/" }, { who: "Bob Utley", say: "Utley explains that walking with God is a picture of close friendship, almost like living with Him.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [25, 32], head: "Noah is born",
       text: "Noah's father hopes that this baby will bring people some rest from hard work.",
       old: [
-        ["gill", "Noah would \"be a public good in his day and generation\""],
+        ["gill", "Noah would \"be a public good in his day and generation.\""],
       ],
     },
   ],
@@ -122,7 +122,7 @@ export default {
     { v: [9, 22], head: "Build a boat",
       text: "God tells Noah to build a huge boat and says how to do it. Noah does all of it.",
       old: [
-        ["gill", "\"he made the ark according to the pattern God gave him\""],
+        ["gill", "Noah didn't change the plan. \"He made the ark according to the pattern God gave him.\""],
       ],
     },
   ],
@@ -143,7 +143,7 @@ export default {
     { v: [1, 14], head: "God remembered Noah",
       text: "The rain stops. Noah sends out a raven and a dove, and the dove comes back with a green olive leaf.",
       old: [
-        ["gill", "\"Not that God had forgotten Noah\""],
+        ["gill", "When it says that God remembered, it's \"not that God had forgotten Noah.\""],
         ["spurgeon", "\"Noah has been looking out for his dove all day long, and is ready to receive her.\""],
       ],
       today: [{ who: "Bob Utley", say: "Utley explains that when the Bible says God \"remembered\" someone, it means He is about to act for them, not that He had forgotten.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
@@ -151,8 +151,8 @@ export default {
     { v: [15, 22], head: "The first thing Noah did",
       text: "Noah steps out and thanks God. God promises that summer and winter, and day and night, will keep coming.",
       old: [
-        ["gill", "\"Noah's view was to renew the worship of God\""],
-        ["moody", "\"there was a church before there was a house\""],
+        ["gill", "\"Noah's view was to renew the worship of God.\""],
+        ["moody", "After the flood, Noah built an altar first. So \"there was a church before there was a house.\""],
       ],
     },
   ],
@@ -164,7 +164,7 @@ export default {
     { v: [8, 17], head: "The rainbow promise",
       text: "God promises never to destroy the earth with a flood again. The rainbow is the sign of it.",
       old: [
-        ["spurgeon", "The promise depends on \"God's memory, which is infinite and immutable\""],
+        ["spurgeon", "The promise depends on \"God's memory, which is infinite and immutable.\""],
         ["moody", "\"Old forms may be put to new uses.\""],
       ],
       today: [{ who: "Bob Utley", say: "Utley notes that a bow hung up was a sign of peace. God may have given a familiar sight a new meaning.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
@@ -182,9 +182,6 @@ export default {
     },
     { v: [21, 32], head: "Shem's family",
       text: "Abraham will come from this family. The list shows that all people belong to one big family.",
-      old: [
-        ["gill", "\"This is the account of their families\""],
-      ],
     },
   ],
   11: [
@@ -203,16 +200,18 @@ export default {
   12: [
     { v: [1, 9], head: "Go",
       text: "God asks Abram to leave home without telling him where he is going. He promises to bless every family on earth through him.",
+      agree: "Abram trusted God and went, and God promised to bless the whole world through his family.",
       old: [
-        ["gill", "\"he immediately prepared and got all things ready for his journey\""],
+        ["gill", "Abram didn't put it off. \"He immediately prepared and got all things ready for his journey.\""],
         ["moody", "\"Abram was the minister of God to all around him.\""],
       ],
       today: [{ who: "Max Lucado", say: "God kept this promise through Abraham's family, the prophets and the psalms, and most of all through Jesus.", url: "https://maxlucado.com/listen/the-seed-promise/" }, { who: "C. C. Crawford", say: "God promised Abraham the land, but the only part he ever owned was a place to bury his family.", url: "https://www.abiblecommentary.com/thestoryofabrahampilgrimageoffaith.pdf" }],
     },
     { v: [10, 20], head: "Abram gets scared",
       text: "In Egypt Abram says that Sarai is his sister, because he's afraid. It causes trouble, and God protects Sarai.",
+      agree: "Abram told a lie because he was afraid, and God still took care of Sarai.",
       old: [
-        ["moody", "God \"forgave his weakness\""],
+        ["moody", "God \"forgave his weakness.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "Good men can still tell lies, and this really was one.", url: "https://www.abiblecommentary.com/thestoryofabrahampilgrimageoffaith.pdf" }],
     },
@@ -221,7 +220,7 @@ export default {
     { v: [1, 13], head: "You choose first",
       text: "Abram and Lot have too many animals for one place. Abram lets Lot pick first, and Lot takes the best-looking land, near Sodom.",
       old: [
-        ["gill", "\"This was an instance of the peaceable disposition of Abram\""],
+        ["gill", "\"This was an instance of the peaceable disposition of Abram.\""],
         ["moody", "\"A great estate, but bad neighbors.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says Abram could let Lot choose first because he trusted God whichever way it went.", url: "https://enduringword.com/bible-commentary/genesis-13/" }],
@@ -239,7 +238,7 @@ export default {
     { v: [17, 24], head: "A king who was also a priest",
       text: "Melchizedek brings out bread and wine and blesses Abram. Abram won't keep even a string from the king of Sodom.",
       old: [
-        ["gill", "Whoever helped to win, \"God was the efficient cause\""],
+        ["gill", "Whoever helped to win, \"God was the efficient cause.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik pictures Abram and Melchizedek almost trying to outdo each other in blessing.", url: "https://enduringword.com/bible-commentary/genesis-14/" }],
     },
@@ -248,7 +247,7 @@ export default {
     { v: [1, 6], head: "Count the stars",
       text: "Abram still has no child. God shows him the stars and says that his family will be like that. Abram believes Him.",
       old: [
-        ["gill", "\"This is the first time we read of believing\""],
+        ["gill", "\"This is the first time we read of believing.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "To believe means to trust. Abram kept on trusting God, and not only on that one night.", url: "https://www.abiblecommentary.com/abrahamandthecovenant.pdf" }],
     },
@@ -265,7 +264,7 @@ export default {
     { v: [7, 16], head: "The God who sees me",
       text: "God finds Hagar by a spring. She gives Him a name that means \"the God who sees.\"",
       old: [
-        ["gill", "\"she perceived by experience his eye was upon her wherever she was\""],
+        ["gill", "Hagar had been alone in the desert. Now \"she perceived by experience his eye was upon her wherever she was.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "When Hagar said that God sees, she was also saying that God cares.", url: "https://www.abiblecommentary.com/thesonofthebondwoman.pdf" }],
     },
@@ -274,13 +273,13 @@ export default {
     { v: [1, 14], head: "New names",
       text: "Abram becomes Abraham, which sounds like \"father of many.\" Circumcision is the sign of God's covenant with his family.",
       old: [
-        ["moody", "He noted God's name here: \"El Shaddai\""],
+        ["moody", "He noted God's name here: \"El Shaddai.\""],
       ],
     },
     { v: [15, 27], head: "Abraham laughs",
       text: "Sarai becomes Sarah. Abraham laughs, because he is almost a hundred and she is ninety. God says that the baby's name will be Isaac, which means \"he laughs.\"",
       old: [
-        ["gill", "\"he was amazed at the grace of God that gave him such a promise\""],
+        ["gill", "He thinks that Abraham laughed because he was so happy. \"He was amazed at the grace of God that gave him such a promise.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "Until now Abraham had probably thought that God's promise would come through Ishmael.", url: "https://www.abiblecommentary.com/theoldcovenant.pdf" }],
     },
@@ -289,7 +288,7 @@ export default {
     { v: [1, 15], head: "Three visitors",
       text: "Abraham runs to welcome three strangers and gives them a big meal. One of them says that Sarah will have a son, and this time she laughs.",
       old: [
-        ["gill", "He hurried \"to show how ready he was to entertain them\""],
+        ["gill", "He hurried \"to show how ready he was to entertain them.\""],
         ["moody", "\"Abraham took God at his word, and so he became the friend of God.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "People who live in tents in that part of the world still welcome visitors the way Abraham did.", url: "https://www.abiblecommentary.com/abrahamasanintercessor.pdf" }],
@@ -297,7 +296,7 @@ export default {
     { v: [16, 33], head: "Abraham asks for mercy",
       text: "Abraham asks God to spare the city if there are fifty good people, then forty-five, and all the way down to ten. God says yes each time.",
       old: [
-        ["gill", "Being unfair would be \"contrary to the nature and perfections of God\""],
+        ["gill", "Being unfair would be \"contrary to the nature and perfections of God.\""],
         ["moody", "\"Abraham ceased asking before God ceased giving.\""],
       ],
     },
@@ -310,7 +309,7 @@ export default {
     { v: [15, 29], head: "Don't look back",
       text: "Lot is slow to go, so the angels take him by the hand. The city is destroyed, and Lot's wife looks back.",
       old: [
-        ["gill", "Leaving \"was a temptation to her to look back\""],
+        ["gill", "Leaving \"was a temptation to her to look back.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik thinks Lot was slow to leave because so much of his heart was still in the city.", url: "https://enduringword.com/bible-commentary/genesis-19/" }],
     },
@@ -327,7 +326,7 @@ export default {
     { v: [8, 18], head: "An honest king",
       text: "King Abimelech is upset, and he has a good reason. He gives Sarah back, and Abraham prays for him.",
       old: [
-        ["gill", "Nothing happens without God's knowing: \"there is nothing done but what is done by divine permission\""],
+        ["gill", "Nothing happens without God's knowing: \"there is nothing done but what is done by divine permission.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik points out the surprise in this story: the foreign king was in the right, and Abraham was in the wrong.", url: "https://enduringword.com/bible-commentary/genesis-20/" }],
     },
@@ -336,14 +335,14 @@ export default {
     { v: [1, 7], head: "Isaac at last",
       text: "God keeps His promise, and Sarah has a baby. She laughs again, and this time it's for joy.",
       old: [
-        ["gill", "God \"is always faithful to his word\""],
-        ["spurgeon", "\"aged Sarah should be honoured with a son\""],
+        ["gill", "God \"is always faithful to his word.\""],
+        ["spurgeon", "It was beyond the power of nature that \"aged Sarah should be honoured with a son.\""],
       ],
     },
     { v: [8, 21], head: "Water in the desert",
       text: "Hagar and Ishmael are sent away and run out of water. God hears the boy crying and shows Hagar a well.",
       old: [
-        ["gill", "God \"regards the prayer of the destitute\""],
+        ["gill", "God \"regards the prayer of the destitute.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that Ishmael wasn't the son of the covenant promise, but God was not against him.", url: "https://enduringword.com/bible-commentary/genesis-21/" }],
     },
@@ -382,14 +381,14 @@ export default {
     { v: [1, 9], head: "Abraham cries",
       text: "Sarah dies, and Abraham cries for her. He asks to buy a cave to bury her in.",
       old: [
-        ["gill", "He came \"to indulge his passion of grief and sorrow for her\""],
+        ["gill", "He came \"to indulge his passion of grief and sorrow for her.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says Abraham's tears were real grief, and not a sign of weak faith.", url: "https://enduringword.com/bible-commentary/genesis-23/" }],
     },
     { v: [10, 20], head: "The first piece of land",
       text: "Ephron politely offers the land for nothing, but Abraham pays the full price. It is the first part of the promised land that he owns.",
       old: [
-        ["gill", "\"He agreed at once to give him the sum proposed\""],
+        ["gill", "\"He agreed at once to give him the sum proposed.\""],
       ],
     },
   ],
@@ -397,7 +396,7 @@ export default {
     { v: [1, 27], head: "A prayer at the well",
       text: "Abraham's servant travels a long way to find a wife for Isaac. He asks God for a sign, and Rebekah comes before he has finished praying.",
       old: [
-        ["moody", "He called this man \"A model servant\""],
+        ["moody", "He called this man \"A model servant.\""],
       ],
     },
     { v: [28, 61], head: "I will go",
@@ -409,7 +408,7 @@ export default {
     { v: [62, 67], head: "Isaac and Rebekah",
       text: "Isaac is out in the field when the camels come. He marries Rebekah, and he loves her.",
       old: [
-        ["gill", "He loved her \"as a man ought to love his wife\""],
+        ["gill", "He loved her \"as a man ought to love his wife.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "Isaac had been very sad since his mother died, and Rebekah was a comfort to him.", url: "https://www.abiblecommentary.com/abrahamsposterity.pdf" }],
     },
@@ -439,7 +438,7 @@ export default {
     { v: [12, 25], head: "Isaac keeps digging",
       text: "People keep taking his wells, and Isaac moves on and digs another one. In the end there is room for everyone.",
       old: [
-        ["gill", "\"for now hath the Lord made room for us\""],
+        ["gill", "Isaac gave the well a name that means \"room,\" \"for now hath the Lord made room for us.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik reads this as God telling Isaac to put his fears away and trust in His protection.", url: "https://enduringword.com/bible-commentary/genesis-26/" }],
     },
@@ -452,14 +451,14 @@ export default {
     { v: [1, 29], head: "A trick",
       text: "Rebekah and Jacob fool Isaac so that Jacob gets the blessing. It wasn't right to lie, and everyone in the family got hurt.",
       old: [
-        ["moody", "Jacob went wrong by taking God's plan \"into his own hands and pushing it\""],
+        ["moody", "Jacob went wrong by taking God's plan \"into his own hands and pushing it.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "The parents were more to blame for this than the sons were.", url: "https://www.abiblecommentary.com/twinsandisaac.pdf" }],
     },
     { v: [30, 46], head: "Esau cries",
       text: "Esau begs for a blessing too. He is so angry that Jacob has to run away.",
       old: [
-        ["gill", "He cried \"as loud as he possibly could\""],
+        ["gill", "He cried \"as loud as he possibly could.\""],
       ],
     },
   ],
@@ -471,7 +470,7 @@ export default {
     { v: [10, 22], head: "A stairway to heaven",
       text: "Jacob is alone and uses a stone for a pillow. In a dream he sees angels going up and down, and God promises to stay with him.",
       old: [
-        ["gill", "\"he did not think or expect to meet with God in such a place\""],
+        ["gill", "Jacob was surprised, because \"he did not think or expect to meet with God in such a place.\""],
         ["moody", "\"None of the angels on the ladder stood still.\""],
       ],
       today: [{ who: "Max Lucado", say: "Jacob had plenty of faults, and God used him anyway. Grace followed him into the desert and never gave up on him.", url: "https://maxlucado.com/listen/grace-came-after-jacob/" }, { who: "David Guzik", say: "Guzik says Jacob was right to sense that the Lord was there.", url: "https://enduringword.com/bible-commentary/genesis-28/" }],
@@ -486,7 +485,7 @@ export default {
     { v: [15, 30], head: "Now Jacob is tricked",
       text: "He works seven years to marry Rachel, and his uncle gives him Leah instead. Then he works seven more.",
       old: [
-        ["gill", "\"he thought that seven years' service was a trifle\""],
+        ["gill", "To Jacob, the years went by quickly. \"He thought that seven years' service was a trifle.\""],
       ],
     },
     { v: [31, 35], head: "God sees Leah",
@@ -498,7 +497,7 @@ export default {
     { v: [1, 24], head: "Two sad sisters",
       text: "Leah has children and wants to be loved. Rachel is loved and wants children. At last Rachel has a son and names him Joseph.",
       old: [
-        ["gill", "God remembered Rachel, \"whom he seemed to have forgotten\""],
+        ["gill", "God remembered Rachel, \"whom he seemed to have forgotten.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik is careful here. Why one person is given children and another is not may be something we can't know.", url: "https://enduringword.com/bible-commentary/genesis-30/" }],
     },
@@ -516,13 +515,13 @@ export default {
     { v: [22, 42], head: "Laban catches up",
       text: "Laban is angry, but God warns him not to hurt Jacob. Jacob says what he has wanted to say for twenty years.",
       old: [
-        ["gill", "God saw \"what hardships he endured in Laban's service\""],
+        ["gill", "God saw \"what hardships he endured in Laban's service.\""],
       ],
     },
     { v: [43, 55], head: "A pile of stones",
       text: "They agree to leave each other alone, and they set up stones to mark the promise.",
       old: [
-        ["gill", "God would watch \"when being at a distance, they could not see each other\""],
+        ["gill", "God would watch \"when being at a distance, they could not see each other.\""],
       ],
     },
   ],
@@ -530,8 +529,8 @@ export default {
     { v: [1, 21], head: "Jacob is afraid",
       text: "Esau is coming with four hundred men. Jacob prays, and he reminds God of what He promised.",
       old: [
-        ["spurgeon", "\"He was holding God to His word\""],
-        ["gill", "Jacob felt that \"he was not worthy of the least mercy and favour that had been bestowed upon him\""],
+        ["spurgeon", "\"He was holding God to His word.\""],
+        ["gill", "Jacob felt that \"he was not worthy of the least mercy and favour that had been bestowed upon him.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik points to the humility and thanks in this prayer. Jacob knows he hasn't earned God's kindness, and he leans on God's promises.", url: "https://enduringword.com/bible-commentary/genesis-32/" }],
     },
@@ -547,8 +546,8 @@ export default {
     { v: [1, 11], head: "A hug",
       text: "Jacob expects a fight. Esau runs to him, hugs him, and they both cry.",
       old: [
-        ["gill", "He ran \"to show the greatness of his affection\""],
-        ["moody", "Esau said that he had enough, \"the first man who ever said so\""],
+        ["gill", "He ran \"to show the greatness of his affection.\""],
+        ["moody", "Esau said that he had enough, \"the first man who ever said so.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik sees these generous gifts as Jacob's way of telling Esau he was sorry.", url: "https://enduringword.com/bible-commentary/genesis-33/" }],
     },
@@ -566,7 +565,7 @@ export default {
     { v: [25, 31], head: "Too much revenge",
       text: "Two of her brothers kill the men of the town. Being angry was right, but what they did was cruel, and Jacob is upset.",
       old: [
-        ["gill", "Jacob wondered \"what course to take to wipe off the scandal\""],
+        ["gill", "Jacob wondered \"what course to take to wipe off the scandal.\""],
       ],
     },
   ],
@@ -580,7 +579,7 @@ export default {
       text: "Rachel dies when Benjamin is born, near Bethlehem. Isaac dies too, and Jacob and Esau bury him together.",
       old: [
         ["spurgeon", "\"To every matter there is a bright as well as a dark side.\""],
-        ["moody", "\"This chapter recounts four burials\""],
+        ["moody", "\"This chapter recounts four burials.\""],
       ],
     },
   ],
@@ -588,7 +587,7 @@ export default {
     { v: [1, 19], head: "Esau's family",
       text: "Esau has a big family and moves to the hills of Seir. His people are called Edom.",
       old: [
-        ["gill", "Esau went to that land, and \"he seized upon and dwelt in it\""],
+        ["gill", "Esau went to that land, and \"he seized upon and dwelt in it.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "Esau had grown very rich by this time.", url: "https://www.abiblecommentary.com/edomitegenealogies.pdf" }],
     },
@@ -602,7 +601,7 @@ export default {
       text: "Jacob loves Joseph best and gives him a special coat. Joseph tells his brothers that he dreamed they bowed to him, and they hate him for it.",
       old: [
         ["mcgserm", "Many a family trouble \"is traceable to jealousy springing from parental partiality.\""],
-        ["gill", "Jacob remembered the dream: \"he laid it up in his mind and kept it there\""],
+        ["gill", "Jacob remembered the dream: \"he laid it up in his mind and kept it there.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik gives two reasons for the brothers' hatred: their father's favoritism, and Joseph's reports about them.", url: "https://enduringword.com/bible-commentary/genesis-37/" }],
     },
@@ -624,7 +623,7 @@ export default {
     { v: [12, 30], head: "Judah tells the truth",
       text: "Tamar tricks Judah, and he finds out that he was the one in the wrong. He admits it. Tamar is one of the women named in Jesus' family in Matthew 1.",
       old: [
-        ["gill", "\"he had not fulfilled his promise\""],
+        ["gill", "Judah had told Tamar to wait for his youngest son. But \"he had not fulfilled his promise.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik calls this a wonderful example of grace. God gave this family a place in the line of the Messiah in spite of what they had done.", url: "https://enduringword.com/bible-commentary/genesis-38/" }],
     },
@@ -650,7 +649,7 @@ export default {
     { v: [1, 19], head: "Two dreams in jail",
       text: "Joseph notices that two other prisoners look sad, and he asks why. He tells them that God knows what dreams mean.",
       old: [
-        ["gill", "\"none can foretell future events but he\""],
+        ["gill", "Joseph gave God the credit, because \"none can foretell future events but he.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik calls this question a window into Joseph's heart. He noticed other people's sadness even in prison.", url: "https://enduringword.com/bible-commentary/genesis-40/" }],
     },
@@ -667,14 +666,14 @@ export default {
       text: "Two years later Pharaoh dreams of fat cows and skinny ones. Joseph says that he can't explain dreams, but God can.",
       old: [
         ["mcgserm", "A young person like Joseph \"is like a cork; you may press it under the water, but it will soon pop up again.\""],
-        ["gill", "Joseph knew that \"what he had was a gift of God\""],
+        ["gill", "Joseph knew that \"what he had was a gift of God.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that Pharaoh gave Joseph a chance to take the credit, and Joseph turned it down.", url: "https://enduringword.com/bible-commentary/genesis-41/" }],
     },
     { v: [37, 57], head: "From jail to the palace",
       text: "Joseph is put in charge of Egypt's food. He saves grain for seven years, and then hungry people come from everywhere.",
       old: [
-        ["moody", "\"it was a great dream, and God took time to work it out\""],
+        ["moody", "Joseph's dreams came true at last. \"It was a great dream, and God took time to work it out.\""],
       ],
       today: [{ who: "Voddie Baucham", say: "Baucham notices that Joseph gave his sons Hebrew names. Even with all that power, he didn't see Egypt as his reward.", url: "https://www.ligonier.org/posts/2011-fall-conference-session-4-voddie-baucham" }],
     },
@@ -688,8 +687,8 @@ export default {
       text: "They still remember what they did more than twenty years before. Joseph has to turn away, because he is crying.",
       old: [
         ["mcgserm", "He thought Joseph put the money back to learn \"if they are as dishonest as they were then.\""],
-        ["gill", "\"length of time neither makes sin less\""],
-        ["moody", "Hard years \"had not destroyed the tender feelings of Joseph's heart\""],
+        ["gill", "The brothers still felt guilty after more than twenty years. \"Length of time neither makes sin less.\""],
+        ["moody", "Hard years \"had not destroyed the tender feelings of Joseph's heart.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik calls the returned money an unexpected and wonderful blessing.", url: "https://enduringword.com/bible-commentary/genesis-42/" }],
     },
@@ -698,13 +697,13 @@ export default {
     { v: [1, 14], head: "Judah steps up",
       text: "The food runs out. Judah promises to keep Benjamin safe, and Jacob finally lets him go.",
       old: [
-        ["gill", "God \"has the hearts of all men in his hands\""],
+        ["gill", "God \"has the hearts of all men in his hands.\""],
       ],
     },
     { v: [15, 34], head: "Dinner with Joseph",
       text: "Joseph sees Benjamin and hurries out of the room to cry. Then he seats all the brothers in order of age, and they can't work out how he knew.",
       old: [
-        ["gill", "He found \"a proper place to vent his passion in tears of joy\""],
+        ["gill", "He found \"a proper place to vent his passion in tears of joy.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik links Joseph's tears to all the years with Benjamin he had missed.", url: "https://enduringword.com/bible-commentary/genesis-43/" }],
     },
@@ -728,8 +727,8 @@ export default {
       text: "Joseph tells them who he is. He isn't out to get even. He says that God used it to save lives.",
       agree: "Joseph forgave his brothers. He saw that God had used even their wrong to save lives.",
       old: [
-        ["mcgserm", "\"He sees now God's hand all through this strange, sad experience\""],
-        ["gill", "Joseph kissed them \"to testify his real affection for them\""],
+        ["mcgserm", "\"He sees now God's hand all through this strange, sad experience.\""],
+        ["gill", "Joseph kissed them \"to testify his real affection for them.\""],
       ],
       today: [{ who: "C. C. Crawford", say: "Joseph forgave the brothers who sold him, and that is a lot like what Jesus did on the cross.", url: "https://www.abiblecommentary.com/thestoryofjoseph.pdf" }],
     },
@@ -737,8 +736,8 @@ export default {
       text: "Pharaoh sends wagons to bring the whole family. Jacob can't believe it until he sees them.",
       agree: "Jacob could hardly believe the news, and then he was full of joy.",
       old: [
-        ["moody", "\"Jacob always had an eye for the practical\""],
-        ["gill", "\"he became lively and cheerful\""],
+        ["moody", "\"Jacob always had an eye for the practical.\""],
+        ["gill", "When Jacob saw the wagons and believed it, \"he became lively and cheerful.\""],
       ],
     },
   ],
@@ -746,7 +745,7 @@ export default {
     { v: [1, 7], head: "Don't be afraid to go",
       text: "Jacob stops to worship, and God tells him that He will go with him to Egypt.",
       old: [
-        ["gill", "With God beside him \"he had nothing to fear from any quarter\""],
+        ["gill", "With God beside him \"he had nothing to fear from any quarter.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik compares Egypt to a mother's womb, where Israel grew from something small into a nation.", url: "https://enduringword.com/bible-commentary/genesis-46/" }],
     },
@@ -763,7 +762,7 @@ export default {
     { v: [1, 12], head: "Jacob blesses the king",
       text: "Pharaoh gives the family good land, and an old shepherd blesses the most powerful man in Egypt.",
       old: [
-        ["gill", "\"Jacob's life was very emphatically and literally a pilgrimage\""],
+        ["gill", "\"Jacob's life was very emphatically and literally a pilgrimage.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik hears a sober look back over a hard life in Jacob's words, not bitterness.", url: "https://enduringword.com/bible-commentary/genesis-47/" }],
     },
@@ -784,7 +783,7 @@ export default {
     { v: [13, 22], head: "He crossed his hands",
       text: "Jacob puts his right hand on the younger boy. He does it on purpose, and he was a younger son himself.",
       old: [
-        ["gill", "\"this was not done accidentally\""],
+        ["gill", "Jacob crossed his hands on purpose. \"This was not done accidentally.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that Jacob's story, as he tells it, is about God's grace and not his own goodness.", url: "https://enduringword.com/bible-commentary/genesis-48/" }],
     },
@@ -816,8 +815,8 @@ export default {
       text: "The brothers are scared that Joseph will pay them back now. He tells them that they meant to hurt him, but God used it for good.",
       agree: "The brothers did wrong, and God still brought good out of it.",
       old: [
-        ["mcgserm", "\"wait a little longer, and you will look up and say it was God\""],
-        ["gill", "God \"designed good should come by it\""],
+        ["mcgserm", "When everything seems to be against you, \"wait a little longer, and you will look up and say it was God.\""],
+        ["gill", "God \"designed good should come by it.\""],
       ],
       today: [{ who: "Max Lucado", say: "Lucado pictures God as a weaver, who can work even painful events into something good.", url: "https://maxlucado.com/listen/the-master-weaver/" }],
     },

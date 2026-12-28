@@ -1242,7 +1242,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     ],
     bg: [["Four rescues", "Psalm 107 opens Book 5 with four pictures of people in trouble: lost travelers, prisoners, the sick and sailors in a storm. Each time \"they cried out to the LORD in their trouble,\" and He saved them. Sailors on the Sea of Galilee saw Jesus do just what 107:29 says.", "good", ["allen", "kidner"]]],
     w: [["גָּאַל", "ga'al", "H1350", "to redeem", "To buy back or rescue a family member as their close relative. \"Let the redeemed of the LORD say so\" (107:2).", ["halot", "allen"]]],
-    refs: [["MRK.4", "Mark 4:39", "Hush, be still"], ["LUK.4", "Luke 4:18", "Release to the captives"]],
+    refs: [["MRK.4", "Mark 4:39", "Silence! Be still!"], ["LUK.4", "Luke 4:18", "Release to the captives"]],
   },
   108: {
     intro: "David combines parts of two earlier psalms (57:7-11 and 60:5-12). \"My heart is steadfast, O God; I will sing.\" \"Be exalted, O God, above the heavens.\" \"With God we will perform with valor.\"",

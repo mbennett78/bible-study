@@ -130,6 +130,7 @@ export default {
     },
     { v: [26, 29], head: "It grows while he sleeps",
       text: "Only Mark tells this story. The farmer plants, goes to bed, gets up, and the seed grows without his knowing how. We do our small part, and God does the growing.",
+      agree: "The seed grows by God's power, not by the farmer's.",
       old: [
         ["johnson", "\"Some growths are quicker than others.\""],
         ["moody", "\"Blade of thought. Green ear of conviction. Full ear of faith.\""],
@@ -139,8 +140,9 @@ export default {
       text: "A mustard seed is hardly bigger than a speck, and it grows into a plant that birds can shelter under. God often starts like that. Afterward Jesus explains everything to His friends.",
       old: [],
     },
-    { v: [35, 41], head: "Hush, be still",
-      text: "The storm is so bad that fishermen are afraid. Jesus is asleep on a cushion, a small detail that sounds like someone who was there. \"Do You not care?\" they ask. He does, and the sea goes quiet. Background tells about storms on this lake.",
+    { v: [35, 41], head: "Silence! Be still!",
+      text: "The storm is so bad that fishermen are afraid. Jesus is asleep on a cushion, a small detail that sounds like someone who was there. They ask, \"don't You care that we are perishing?\" He does, and the sea goes quiet. Background tells about storms on this lake.",
+      agree: "Even the wind and the sea obey Jesus, and He was with His friends the whole time.",
       old: [
         ["gill", "\"Faith they had, but it was very small.\""],
         ["fourfold", "\"They had some faith, else they would not have appealed to Jesus.\""],
@@ -408,7 +410,7 @@ export default {
       text: "The coin has Caesar's face on it, so give it back to him. People have God's image on them. Give Him yourself.",
       old: [],
     },
-    { v: [18, 27], head: "You are greatly mistaken",
+    { v: [18, 27], head: "You are badly mistaken",
       text: "The Sadducees think that death is the end. Jesus says they have forgotten both the Scriptures and God's power. God still calls Himself the God of Abraham, Isaac and Jacob, so they must be alive to Him.",
       old: [],
     },
@@ -452,7 +454,7 @@ export default {
       text: "After the dark, He comes with power and glory, and He gathers His own from the ends of the earth. Christians understand the timing differently. Scholars and views explains how.",
       old: [],
     },
-    { v: [28, 32], head: "My words will not pass away",
+    { v: [28, 32], head: "My words will never pass away",
       text: "Learn from the fig tree: leaves mean that summer is close. Yet the day itself is known only to the Father. Jesus tells us what we can know and what we don't need to know.",
       old: [
         ["gill", "He applies it to the fall of Jerusalem, and notes that even those who lived through it \"are not agreed about the particular day.\""],

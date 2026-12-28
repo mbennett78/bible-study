@@ -62,12 +62,15 @@ export default {
     },
     { v: [10, 13], head: "You have seen how I live",
       text: "Timothy had been with Paul through the hard parts. He had also seen that the Lord brought Paul through every one of them.",
+      agree: "Following Jesus can be hard, and the Lord doesn't leave His people alone in it.",
       old: [
+        ["mhenry", "He says of Paul that \"as he never failed his cause, so his God never failed him.\""],
         ["johnson", "\"Timothy had known his teaching and manner of life, and followed it.\""],
       ],
     },
     { v: [14, 17], head: "The Bible is God's breath",
       text: "Timothy had known the Bible since he was little. It comes from God. It shows us how to be saved through faith in Jesus, and it helps us grow.",
+      agree: "The Bible comes from God, and it teaches us how to live.",
       old: [
         ["gill", "\"The Scriptures are the breath of God.\""],
         ["moody", "\"Scripture knowledge is the candle without which faith cannot see to do its work.\""],

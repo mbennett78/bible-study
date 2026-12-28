@@ -11,7 +11,7 @@ export default {
     { v: [10, 17], head: "A gift anyone can bring",
       text: "Someone with less money can bring a sheep, a goat or a bird. God is pleased with each one.",
       old: [
-        ["gill", "He saw here a picture of Jesus, who \"became an offering for sin\""],
+        ["gill", "He saw here a picture of Jesus, who \"became an offering for sin.\""],
       ],
     },
   ],
@@ -30,7 +30,7 @@ export default {
     { v: [1, 17], head: "The peace offering",
       text: "This gift is a way to say thank you and to enjoy being at peace with God. It is shared, a little like a meal together.",
       old: [
-        ["moody", "\"Christ our peace.\""],
+        ["moody", "He sees the peace offering as a picture of \"Christ our peace.\""],
       ],
       today: [{ who: "Don DeWelt", say: "This offering makes us think of the peace we have with God through Jesus.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
@@ -39,7 +39,7 @@ export default {
     { v: [1, 12], head: "When a priest makes a mistake",
       text: "People can do wrong without meaning to, even leaders. God gives them a way to make it right.",
       old: [
-        ["gill", "Some sins \"were done through error and mistake\""],
+        ["gill", "Some sins \"were done through error and mistake.\""],
       ],
     },
     { v: [13, 26], head: "The whole group, or a ruler",
@@ -49,7 +49,7 @@ export default {
     { v: [27, 35], head: "An ordinary person",
       text: "Again and again the chapter says, \"and he will be forgiven.\" God wants to forgive.",
       old: [
-        ["moody", "\"Christ the sin-bearer.\""],
+        ["moody", "He sees the sin offering as a picture of \"Christ the sin-bearer.\""],
       ],
       today: [{ who: "Don DeWelt", say: "We can do wrong without even noticing it. That's why we need God's help to see it.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
@@ -58,7 +58,7 @@ export default {
     { v: [1, 13], head: "Say what you did",
       text: "The person has to say out loud what they did wrong. Someone who can't afford a lamb may bring two birds, or even some flour.",
       old: [
-        ["gill", "\"without confession his offering would be of no avail\""],
+        ["gill", "The person had to say what they had done, because \"without confession his offering would be of no avail.\""],
       ],
       today: [{ who: "Don DeWelt", say: "Speaking up when we know the truth matters every day, not only in a courtroom.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
@@ -71,14 +71,14 @@ export default {
     { v: [1, 7], head: "Make it right with people too",
       text: "If you cheat or steal, you give it back, plus a fifth more. Then you come to God.",
       old: [
-        ["gill", "\"the whole of that was to be restored\""],
+        ["gill", "Being sorry wasn't the only step. Whatever was taken, \"the whole of that was to be restored.\""],
       ],
       today: [{ who: "Don DeWelt", say: "Some of these sins hurt a person who trusted us.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
     { v: [8, 13], head: "Keep the fire burning",
       text: "The fire on the altar must never go out. The priests add wood every morning.",
       old: [
-        ["gill", "He thought of Jesus, whose \"love is fervent towards them, and always the same\""],
+        ["gill", "He thought of Jesus, whose \"love is fervent towards them, and always the same.\""],
       ],
     },
     { v: [14, 30], head: "Rules for the priests",
@@ -94,7 +94,7 @@ export default {
     { v: [11, 21], head: "Saying thank you",
       text: "A person who is thankful brings bread along with the offering, and everybody eats it the same day.",
       old: [
-        ["gill", "The meal was shared \"partly by the poor he was to invite to eat thereof\""],
+        ["gill", "The meal was shared \"partly by the poor he was to invite to eat thereof.\""],
       ],
       today: [{ who: "Don DeWelt", say: "God Himself made clothes of skin for Adam and Eve. He has been covering people since the beginning.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
@@ -107,7 +107,7 @@ export default {
     { v: [1, 13], head: "Aaron becomes a priest",
       text: "Moses washes Aaron and his sons, dresses them and pours oil on Aaron's head. Everyone is there to see it.",
       old: [
-        ["gill", "The oil showed \"that he was set apart and devoted to the sacred office of the priesthood\""],
+        ["gill", "The oil showed \"that he was set apart and devoted to the sacred office of the priesthood.\""],
       ],
     },
     { v: [14, 36], head: "Seven days",
@@ -120,8 +120,8 @@ export default {
     { v: [1, 21], head: "Aaron's first day",
       text: "Aaron makes an offering for himself first, because he needs forgiveness too. Then he makes one for the people.",
       old: [
-        ["gill", "Aaron did it \"first for himself, and then for the people\""],
-        ["moody", "\"Burnt-offering: Consecration.\""],
+        ["gill", "Aaron did it \"first for himself, and then for the people.\""],
+        ["moody", "He says that the burnt offering stands for \"consecration,\" which means giving all of ourselves to God."],
       ],
     },
     { v: [22, 24], head: "God's glory",
@@ -134,7 +134,7 @@ export default {
     { v: [1, 7], head: "A very sad day",
       text: "Aaron's two oldest sons do something God hadn't told them to do, and they die. Aaron says nothing. This is hard to read, and the Bible doesn't explain everything about it.",
       old: [
-        ["gill", "He says these words were meant \"to quiet and humble him under the mighty hand of God\""],
+        ["gill", "He says these words were meant \"to quiet and humble him under the mighty hand of God.\""],
       ],
       today: [{ who: "Don DeWelt", say: "Aaron and his other sons must have been hurting terribly, even though they couldn't show it.", url: "https://www.abiblecommentary.com/historicalsectionofleviticus.pdf" }],
     },
@@ -154,7 +154,7 @@ export default {
     { v: [24, 47], head: "Be holy",
       text: "Touching a dead animal meant washing and waiting until evening. God says why it matters: \"And be holy, because I am holy.\"",
       old: [
-        ["gill", "God \"had a right to enjoin them what laws he pleased concerning their food\""],
+        ["gill", "God \"had a right to enjoin them what laws he pleased concerning their food.\""],
       ],
     },
   ],
@@ -162,7 +162,7 @@ export default {
     { v: [1, 8], head: "After a baby is born",
       text: "A new mother has weeks set apart before she goes back to the tent. If she can't afford a lamb, two birds are fine. Mary, the mother of Jesus, brought two birds (Luke 2:24).",
       old: [
-        ["gill", "This \"shows the state of poverty in which she was\""],
+        ["gill", "This \"shows the state of poverty in which she was.\""],
       ],
       today: [{ who: "Don DeWelt", say: "These rules showed that God cares about ordinary, everyday life.", url: "https://www.abiblecommentary.com/lawsofpurityinleviticus.pdf" }],
     },
@@ -171,7 +171,7 @@ export default {
     { v: [1, 46], head: "Checking a skin problem",
       text: "The priest looks carefully and doesn't rush. Someone who might make others unclean has to live apart, which must have been very lonely. Later, Jesus touched people like this and healed them.",
       old: [
-        ["gill", "\"none were allowed to come near him\""],
+        ["gill", "It was a lonely time. \"None were allowed to come near him.\""],
       ],
       today: [{ who: "Don DeWelt", say: "The people learned that God cared about the small things of every day.", url: "https://www.abiblecommentary.com/lawsofpurityinleviticus.pdf" }],
     },
@@ -185,7 +185,7 @@ export default {
       text: "When someone gets well, there is a special way to bring them back. One bird dies and one flies free.",
       old: [
         ["moody", "\"One bird loosed — Christ risen and ascended on high.\""],
-        ["gill", "It was \"a token of the freedom of the leper\""],
+        ["gill", "It was \"a token of the freedom of the leper.\""],
       ],
       today: [{ who: "Don DeWelt", say: "The two birds make him think of Jesus' death and the open tomb.", url: "https://www.abiblecommentary.com/lawsofpurityinleviticus.pdf" }],
     },
@@ -205,13 +205,13 @@ export default {
     { v: [1, 19], head: "One day each year",
       text: "Once a year Aaron goes behind the curtain, into the most holy place. He takes off his fancy clothes and wears plain white.",
       old: [
-        ["gill", "\"only faith, hope, and love, enter within the vail\""],
+        ["gill", "He sees the inner room as a picture of heaven. For now, \"only faith, hope, and love, enter within the vail.\""],
       ],
     },
     { v: [20, 28], head: "The goat that is sent away",
       text: "Aaron puts his hands on a goat's head and says what the people have done wrong. Then the goat carries it all far away.",
       old: [
-        ["gill", "He was \"hereby transferring their sins\""],
+        ["gill", "He was \"hereby transferring their sins.\""],
       ],
       today: [{ who: "Don DeWelt", say: "Jesus was crucified outside the city gate, and that connects Him to this day (Hebrews 13:11-12).", url: "https://www.abiblecommentary.com/thedayofatonement.pdf" }],
     },
@@ -236,7 +236,7 @@ export default {
     { v: [10, 16], head: "Life is in the blood",
       text: "Blood stands for life, so it's treated with great respect.",
       old: [
-        ["gill", "The sacrifices were given \"to atone for them\""],
+        ["gill", "The sacrifices were given \"to atone for them.\""],
       ],
     },
   ],
@@ -244,7 +244,7 @@ export default {
     { v: [1, 5], head: "Don't copy Egypt or Canaan",
       text: "God's people are asked to live in a different way from the nations around them.",
       old: [
-        ["gill", "God was \"their sovereign Lord and King\""],
+        ["gill", "God was \"their sovereign Lord and King.\""],
       ],
     },
     { v: [6, 30], head: "Rules that protect families",
@@ -257,13 +257,13 @@ export default {
     { v: [1, 8], head: "Be holy",
       text: "\"Holy\" means set apart for God. The rest of the chapter shows what that looks like every day.",
       old: [
-        ["gill", "\"the more holy they were, the more like they would be to him\""],
+        ["gill", "God told them to be holy because He is holy. \"The more holy they were, the more like they would be to him.\""],
       ],
     },
     { v: [9, 18], head: "Love your neighbor",
       text: "Leave some food in your field for poor people. Pay workers on time. Don't trick someone who can't see or hear. Then come the famous words: \"love your neighbor as yourself.\"",
       old: [
-        ["gill", "God shows \"concern for the poor, and that he is the father and patron of them\""],
+        ["gill", "God shows \"concern for the poor, and that he is the father and patron of them.\""],
       ],
       today: [{ who: "Don DeWelt", say: "When I believe that God loves me, it's much easier to love my neighbor.", url: "https://www.abiblecommentary.com/holinessandthenationofisrael.pdf" }],
     },
@@ -283,7 +283,7 @@ export default {
     { v: [32, 37], head: "Older people and newcomers",
       text: "Stand up to show respect to older people. Love the stranger as yourself, because you were strangers in Egypt.",
       old: [
-        ["gill", "Do for him \"all the good things for him they would have done for themselves\""],
+        ["gill", "Do for him \"all the good things for him they would have done for themselves.\""],
       ],
     },
   ],
@@ -291,7 +291,7 @@ export default {
     { v: [1, 8], head: "Protecting children",
       text: "People in some nations gave their children to an idol called Molech. God says never to do this.",
       old: [
-        ["gill", "God makes people holy on the inside \"by his Spirit and grace\""],
+        ["gill", "God makes people holy on the inside \"by his Spirit and grace.\""],
       ],
     },
     { v: [9, 27], head: "Serious warnings",
@@ -304,7 +304,7 @@ export default {
     { v: [1, 15], head: "Rules for priests",
       text: "The priests have extra rules, because they serve close to God. The high priest has the most.",
       old: [
-        ["gill", "\"he ought to be holy that drew nigh to God\""],
+        ["gill", "The priests stood close to God for everyone else. \"He ought to be holy that drew nigh to God.\""],
       ],
     },
     { v: [16, 24], head: "Priests with a disability",
@@ -321,7 +321,7 @@ export default {
     { v: [17, 33], head: "Bring your best",
       text: "An offering shouldn't be an animal nobody wants. It should be a good one. There is kindness here too: a mother animal and her baby aren't killed on the same day.",
       old: [
-        ["gill", "God says, \"I am the Lord which hallowed you\""],
+        ["gill", "God says, \"I am the Lord which hallowed you.\""],
       ],
       today: [{ who: "Don DeWelt", say: "People brought these gifts to keep a promise, or just to thank and praise God.", url: "https://www.abiblecommentary.com/theholinessofoldtestamentpriestsandofferings.pdf" }],
     },
@@ -331,7 +331,7 @@ export default {
       text: "God gives His people days to rest, remember and celebrate. The year begins with Passover.",
       old: [
         ["moody", "\"Sabbath — Rest.\" \"Passover — Death of Christ.\""],
-        ["gill", "The Sabbath was \"typical of rest by Christ and in him\""],
+        ["gill", "The Sabbath was \"typical of rest by Christ and in him.\""],
       ],
     },
     { v: [9, 22], head: "The first of the harvest",
@@ -354,7 +354,7 @@ export default {
     { v: [1, 9], head: "Light and bread",
       text: "The lamps burn every night, and there is fresh bread every Sabbath. These show that God is always with His people.",
       old: [
-        ["gill", "The oil was there \"that they might burn always, night and day\""],
+        ["gill", "The oil was there \"that they might burn always, night and day.\""],
       ],
       today: [{ who: "Don DeWelt", say: "The lamps make him think of Jesus' words, \"Let your light shine\" (Matthew 5:16).", url: "https://www.abiblecommentary.com/sanctificationandoldtestamentfeasts.pdf" }],
     },
@@ -372,13 +372,13 @@ export default {
       text: "Every fifty years families get their land back, and servants go free. God promises that there will be enough food.",
       old: [
         ["moody", "These words about liberty are \"Inscribed on the Independence Bell\" in Philadelphia."],
-        ["gill", "\"the jubilee year put an end to their servitude\""],
+        ["gill", "Some people had sold themselves to pay what they owed, but \"the jubilee year put an end to their servitude.\""],
       ],
     },
     { v: [23, 38], head: "Help someone who is struggling",
       text: "If someone falls on hard times, help them. Don't make money from their trouble.",
       old: [
-        ["gill", "Help him \"not merely by sympathizing with him, but by communicating to him\""],
+        ["gill", "Help him \"not merely by sympathizing with him, but by communicating to him.\""],
       ],
       today: [{ who: "Don DeWelt", say: "A stranger watching Israel rest and still have enough food would learn a lot about God.", url: "https://www.abiblecommentary.com/sanctificationandoldtestamentfeasts.pdf" }],
     },
@@ -391,7 +391,7 @@ export default {
     { v: [1, 13], head: "If you listen",
       text: "God promises rain, food, peace and His own company. \"I will walk among you and be your God.\"",
       old: [
-        ["gill", "God is there \"to provide for them, and supply them with all the blessings of his goodness\""],
+        ["gill", "God is there \"to provide for them, and supply them with all the blessings of his goodness.\""],
       ],
     },
     { v: [14, 39], head: "If you turn away",
@@ -408,7 +408,7 @@ export default {
     { v: [1, 25], head: "Keeping a promise",
       text: "If someone makes a special promise to God, there is a fair way to keep it. The poor pay only what they can.",
       old: [
-        ["gill", "Someone might do this \"through uncommon zeal for God\""],
+        ["gill", "Someone might do this \"through uncommon zeal for God.\""],
       ],
       today: [{ who: "Don DeWelt", say: "Some promises could be paid with money, but God's own rules about life and death couldn't be bought off.", url: "https://www.abiblecommentary.com/promisesandwarningstothenationofisrael.pdf" }],
     },

@@ -61,6 +61,7 @@ export default {
   3: [
     { v: [1, 4], head: "Look up",
       text: "You belong to Jesus now, so set your mind on what matters to Him. Your real life is safe with Christ in God.",
+      agree: "If we belong to Christ, what matters to Him should matter most to us.",
       old: [
         ["johnson", "\"The risen Christ ascended; let your aspirations ascend also.\""],
       ],
@@ -68,6 +69,7 @@ export default {
     },
     { v: [5, 11], head: "Let the old things go",
       text: "Greed, anger, lying and hurtful talk belong to the old life. In the new one, it doesn't matter where you come from. Christ is in all of us. Background tells who the Scythians were.",
+      agree: "The old ways don't fit any more, and in Christ nobody is worth less than anybody else.",
       old: [
         ["johnson", "\"The new man has a new heart, new thoughts, a new life.\""],
         ["johnson", "\"In Christ there can be no distinction of race, or of caste.\""],
@@ -76,6 +78,7 @@ export default {
     },
     { v: [12, 17], head: "Put on love",
       text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful. For how churches see singing with instruments, look at Ephesians 5.",
+      agree: "Love holds everything else together.",
       old: [
         ["gill", "Love is \"the upper garment.\""],
         ["johnson", "\"All the Christian graces are bound together in love.\""],
@@ -84,6 +87,7 @@ export default {
     },
     { v: [18, 25], head: "At home and at work",
       text: "Paul talks to wives and husbands, children and fathers. Love each other, and don't be harsh. He speaks to slaves too. He tells them that the Lord sees their work, and that anyone who does wrong will answer to God, masters included. For more on marriage, see Ephesians 5.",
+      agree: "People at home and at work should treat each other the way the Lord wants them to.",
       old: [
         ["johnson", "\"Master and slave, stand upon the same footing.\""],
       ],
