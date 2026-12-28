@@ -305,7 +305,7 @@ try {
               open: document.querySelectorAll("#passageArt .pb-page.now").length,
               others: moving.filter((p) => p && !p.matches(".now, .over")).length,
             });
-            if (next.disabled) break;
+            if (next.disabled || next.hidden) break;
             next.click();
             await new Promise((done) => setTimeout(done, quick ? 30 : 60));
           }
@@ -343,6 +343,40 @@ try {
     check("Next story: Daniel 6 leads to Daniel 7", label?.includes("dream"), label);
     check("Next story: no page errors", !errors.length, errors.join(" | "));
     await ctx.close();
+  }
+
+  // Beside it, the next chapter of the Bible; and the list of all the stories, hidden until it's asked for.
+  {
+    const { ctx, page, errors } = await open("lively", "reduce", 320, "DAN", 6);
+    const title = () => page.title();
+    check("All stories: hidden until it is tapped", !(await page.$("dialog.story-list")));
+    await page.click(".story-corner [data-stories]");
+    const list = page.locator("dialog.story-list[open]");
+    check("All stories: one tap opens it", await list.isVisible());
+    const books = await list.locator(".sl-book").count();
+    const rows = await list.locator(".sl-story").count();
+    check("All stories: many books and stories", books > 50 && rows > 400, `${books} ${rows}`);
+    const current = await list.locator("[aria-current]").textContent();
+    check("All stories: marks the one that is open", /lions/.test(current), current);
+    await list.locator(".ws-close").click();
+    check("All stories: the ✕ closes it", !(await list.isVisible()));
+    await page.click(".story-corner [data-stories]");
+    await page.fill(".sl-find", "zzz");
+    check("All stories: says when nothing matches", /No story/.test(await list.textContent()));
+    await page.fill(".sl-find", "Goliath");
+    await list.locator(".sl-story").first().click();
+    await page.waitForTimeout(900);
+    check("All stories: finds a story and opens it", /1 Samuel 17/.test(await title()), await title());
+    check("All stories: closes when a story opens", !(await list.isVisible()));
+    await ctx.close();
+    const psalm = await open("lively", "reduce", 320, "DAN", 8);
+    const chapter = psalm.page.locator(".story-on .story-chapter");
+    check("Next chapter: offered without a story too", await chapter.isVisible());
+    await chapter.click();
+    await psalm.page.waitForTimeout(900);
+    check("Next chapter: opens the next chapter", /Daniel 9/.test(await psalm.page.title()));
+    check("Next chapter: no page errors", !errors.length && !psalm.errors.length);
+    await psalm.ctx.close();
   }
 
   // A page with blood or death offers a gentler picture, and the choice is kept.

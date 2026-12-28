@@ -4,7 +4,7 @@ import { storyList } from "../art/art.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 
-export const storiesButton = `<button type="button" class="story-all" data-stories>📖 All stories</button>`;
+export const storiesButton = `<button type="button" class="story-all" data-stories aria-label="All stories">📖 <span>All stories</span><b>Stories</b></button>`;
 
 const sheet = document.createElement("dialog");
 let books = [];
@@ -54,6 +54,7 @@ function open() {
   if (!sheet.isConnected) document.body.append(sheet);
   fill();
   sheet.showModal();
+  sheet.style.setProperty("--sl-head", `${sheet.querySelector(".ws-head").offsetHeight}px`);
   sheet.querySelector("[aria-current]")?.scrollIntoView({ block: "center" });
   sheet.querySelector(".ws-close").focus({ preventScroll: true });
 }
@@ -61,7 +62,10 @@ function open() {
 export function initStoryList() {
   sheet.className = "word-sheet story-list";
   sheet.setAttribute("aria-label", "All stories");
-  sheet.addEventListener("input", (e) => fill(e.target.value));
+  sheet.addEventListener("input", (e) => {
+    fill(e.target.value);
+    sheet.scrollTop = 0;
+  });
   sheet.addEventListener("click", (e) => {
     if (e.target === sheet || e.target.closest(".ws-close, [data-story]")) sheet.close();
   });

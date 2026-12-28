@@ -124,7 +124,8 @@ async function tryOn(name, size, touch) {
   );
 
   await page.click(".story-expand");
-  for (let i = 0; i < 8; i++) {
+  await page.waitForSelector(".story-full[open]");
+  while (await page.isVisible('.story-full [data-turn="1"]')) {
     await page.click('.story-full [data-turn="1"]');
     await page.waitForTimeout(150);
   }
