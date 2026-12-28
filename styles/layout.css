@@ -114,8 +114,8 @@ body[data-view="read"] .buddy.in-rail:not(.dragging) { width: 76px; height: 90px
 }
 .segments { flex-wrap: wrap; }
 .segments button { flex: 1 1 auto; min-width: 0; }
-.ref-head { flex-wrap: wrap; }
-.ref-head > div { flex: 1 1 11rem; min-width: 0; }
+.ref-head > div { flex: 1 1 0; min-width: 0; }
+.ref-head h2, .ref-all { white-space: normal; } /* words wrap, so Close keeps its corner */
 
 /* A clear, matching focus ring for anyone using a keyboard (computers, iPads with keyboards). */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -242,7 +242,7 @@ html[data-contrast] .sc-group > summary .count {
 /* Upright tablets: beside Close, the page's name gives way (the lit button in the menu says it). Bible study
    keeps the version list, since it shows Bible text too, so there Close is just its ✕. */
 @media (min-width: 700px) and (max-width: 999.98px) {
-  .top-left:has(.page-close:not([hidden])) .top-title, body[data-view="path"] .page-close span { display: none; }
+  .topbar:has(.page-close:not([hidden])) .top-title, body[data-view="path"] .page-close span { display: none; }
 }
 
 /* The narrowest tablets, so the largest text fits too */
