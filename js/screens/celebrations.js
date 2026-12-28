@@ -16,6 +16,7 @@ import { buddy } from "./buddy-visits.js";
 import { renderHome } from "./home.js";
 import { isStill, pictureMode, wantsCalm } from "./looks.js";
 import { renderPassageArt } from "./reader.js";
+import { storyReady } from "./story-pages.js";
 
 /* ---------- Celebrations ---------- */
 // Lively pictures get confetti. Still pictures and the Classic look get a quiet gold check instead.
@@ -50,7 +51,10 @@ export function updateMascot() {
     pictureMode() !== "full" ||
     (store.get("show") || {}).mascot === false;
   buddy.place(); // keeps the study buddy away from the corner friend
-  if (store.get("last")) renderPassageArt(store.get("last").book, store.get("last").chapter);
+  if (store.get("last")) {
+    renderPassageArt(store.get("last").book, store.get("last").chapter);
+    storyReady();
+  }
   $("#friendSlot").innerHTML = friend(friendWhich);
   $("#flourish").innerHTML =
     isStill() || THEME_LOOKS.includes(store.get("style")) ? classicFlourish() : fishFlourish();

@@ -249,6 +249,8 @@ try {
     [375, 100, "LEV", 3],
     [390, 125, "SNG", 8],
     [430, 100, "PSA", 119],
+    [774, 100, "DEU", 34],
+    [774, 125, "DEU", 34],
     [820, 100, "SNG", 8],
   ]) {
     const ctx = await browser.newContext({ viewport: { width, height: 800 } });
@@ -308,10 +310,36 @@ try {
       else
         check(
           `iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages and the three ways to read under it" : ""}, and the book name shows whole`,
-          m.bar < (view === "read" ? 170 : 70) && m.hit && m.cut <= 0 && m.menu <= width,
+          m.bar < ((view === "read" ? 170 : 70) * uiScale) / 100 && m.hit && m.cut <= 0 && m.menu <= width,
           JSON.stringify(m),
         );
     }
+    // Pages with a Close button, where the top bar is fullest.
+    for (const view of ["journal", "path"]) {
+      await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view);
+      await page.waitForTimeout(300);
+      const touching = await page.evaluate(() => {
+        const parts = [...document.querySelectorAll(".topbar :is(button, select)")]
+          .filter((el) => !el.closest(".pass-bar") && el.checkVisibility())
+          .map((el) => [el.id || "version", el.getBoundingClientRect()])
+          .filter(([, r]) => r.width > 1);
+        return parts.flatMap(([a, p], i) =>
+          parts
+            .slice(i + 1)
+            .filter(
+              ([, q]) =>
+                p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1,
+            )
+            .map(([b]) => `${a} and ${b}`),
+        );
+      });
+      check(
+        `${width}px, text ${uiScale}%, ${view}: no buttons at the top overlap`,
+        !touching.length,
+        touching.join(", "),
+      );
+    }
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
     await page.click("#refButton");
     await page.waitForTimeout(300);
     check(

@@ -72,7 +72,7 @@ body.hide-journal.hide-diary .segments [data-seg="journal"] { display: none; }
 .log-row.is-daily strong { color: var(--accent); }
 
 /* ---------- My Journey: the journal ---------- */
-.journey h2 { font-family: var(--serif); font-size: 1.6rem; margin: 2px 0 4px; }
+.journey h1 { font-size: 1.6rem; margin: 2px 0 4px; }
 .add-entries {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));

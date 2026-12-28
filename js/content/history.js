@@ -63,37 +63,6 @@ export function eraFor(book, chapter) {
   return { id: e, title, dates: e === "letters" && bd ? bd[0] : dates, debated: e === "letters" && bd ? bd[1] : debated, world, written: e !== "letters" && bd ? bd[0] : "", writtenDebated: bd?.[1] || false };
 }
 
-// Regions of the Bible world, as rough boxes: [Bible-times name, today, lat range, lon range].
-const REGIONS = [
-  ["Galilee", "Northern Israel", [32.55, 33.3], [35.05, 35.68]],
-  ["Samaria", "Central West Bank and northern Israel", [32.05, 32.55], [34.9, 35.58]],
-  ["Judea", "Jerusalem and the hills around it", [31.2, 32.05], [34.85, 35.5]],
-  ["The coastal plain (Philistia)", "Israel's southern coast and Gaza", [31.2, 32.4], [34.2, 34.85]],
-  ["The Negev", "Southern Israel", [30.3, 31.2], [34.2, 35.45]],
-  ["Gilead, Ammon and Moab (east of the Jordan)", "Jordan", [30.6, 32.75], [35.5, 36.6]],
-  ["Bashan and Golan", "Golan Heights and southern Syria", [32.75, 33.4], [35.68, 36.6]],
-  ["Phoenicia (Tyre and Sidon)", "Lebanon", [33.0, 34.7], [35.05, 36.2]],
-  ["Cyprus", "Cyprus", [34.5, 35.75], [32.2, 34.65]],
-  ["Edom", "Southern Jordan", [29.5, 30.6], [35.2, 36.2]],
-  ["Aram (Syria)", "Syria", [33.0, 37.0], [35.7, 38.6]],
-  ["Egypt", "Egypt", [22.0, 31.7], [24.0, 32.6]],
-  ["The Sinai wilderness", "Sinai Peninsula, Egypt", [27.5, 31.3], [32.6, 35.0]],
-  ["Arabia", "Saudi Arabia", [16.0, 29.5], [35.0, 50.0]],
-  ["Mesopotamia (Assyria and Babylonia)", "Iraq and eastern Syria", [29.5, 37.5], [38.6, 48.5]],
-  ["Persia and Media", "Iran", [25.0, 40.0], [48.5, 62.0]],
-  ["Asia Minor", "Turkey", [36.0, 42.5], [26.0, 44.5]],
-  ["Macedonia and Greece", "Greece", [34.8, 42.0], [19.0, 26.0]],
-  ["Italy", "Italy", [36.5, 47.0], [6.5, 18.6]],
-  ["Crete", "Crete, Greece", [34.8, 35.7], [23.4, 26.4]],
-];
-
-
-// The part of the Bible lands a place is in.
-export function regionOf(lat, lon) {
-  const r = REGIONS.find(([, , la, lo]) => lat >= la[0] && lat <= la[1] && lon >= lo[0] && lon <= lo[1]);
-  return r ? { then: r[0], now: r[1] } : null;
-}
-
 // The twelve tribes of Israel: Jacob's sons (Joseph's line counts as two tribes, Ephraim and
 // Manasseh; Levi received no land, only towns). [name, mother, where they settled, key passages, people]
 export const TRIBES = [

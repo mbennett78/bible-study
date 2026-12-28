@@ -30,6 +30,7 @@ export default {
     },
     { v: [20, 21], head: "You are to give Him the name Jesus",
       text: "An angel tells Joseph the child is from the Holy Spirit. The name Jesus means \"the Lord saves,\" and the angel says what He saves us from: our sins. By naming the child, Joseph takes Him into David's family as his own.",
+      agree: "The baby was from the Holy Spirit, and He came to save people from their sins.",
       old: [
         ["spurgeon", "He calls the name of Jesus \"the life of all our joys.\""],
         ["fourfold", "Jesus saves from the guilt of sin, from its power, and at last from its punishment."],
@@ -58,6 +59,7 @@ export default {
     },
     { v: [9, 12], head: "They bowed down",
       text: "The star leads them to a house, not the stable. They find a child in an ordinary home, and they kneel. Gold, frankincense and myrrh were gifts fit for a king. Then God warns them in a dream not to go back to Herod.",
+      agree: "The wise men came to worship Jesus.",
       old: [
         ["fourfold", "\"When we come to Christ, let us come to worship.\""],
         ["gill", "They went in \"being fully assured\" that this was the right house."],
@@ -84,6 +86,7 @@ export default {
   3: [
     { v: [1, 3], head: "A voice in the wilderness",
       text: "After about four hundred years without a new prophet, John appears in the desert by the Jordan. Isaiah 40:3 had promised a voice that would get the road ready for the Lord. John's word for getting ready is \"repent\": turn around and come back to God.",
+      agree: "John told people to turn away from sin and start a new life.",
       old: [
         ["johnson", "\"Repentance is more than a sorrow for sin; it is a determination to abandon it and live a new life.\""],
         ["moody", "\"Repentance is the tear in the eye of faith.\""],
@@ -95,6 +98,7 @@ export default {
     },
     { v: [7, 10], head: "Fruit that shows it",
       text: "John tells the religious leaders that having Abraham in the family isn't enough. God looks for a changed life. The words are stern, but they are an invitation too: there is still time to turn around.",
+      agree: "A changed heart shows in a changed life.",
       old: [
         ["johnson", "\"The change of life is the proof of the change of heart.\""],
       ],
@@ -128,6 +132,7 @@ export default {
   4: [
     { v: [1, 4], head: "Not by bread alone",
       text: "Right after the voice from heaven comes the desert. Jesus has eaten nothing for forty days, and the tempter starts there. Jesus answers from Deuteronomy 8:3. Israel grumbled when it was hungry in the wilderness. Jesus trusts His Father.",
+      agree: "Jesus was really tempted, and He didn't give in. He answered with God's word.",
       old: [["truettw", "\"The only difference between His experience and ours is that we yield often to temptation, while He yielded never.\""], 
         ["spurgeon", "\"A holy character does not avert temptation--Jesus was tempted.\""],
         ["fourfold", "Jesus \"used the written Word as the lamp for his feet.\""],
@@ -136,31 +141,42 @@ export default {
     },
     { v: [5, 7], head: "When Scripture is twisted",
       text: "This time the devil quotes the Bible himself, from Psalm 91, to talk Jesus into a dangerous stunt. Jesus answers with another verse, Deuteronomy 6:16. Trusting God is not the same as daring Him.",
+      agree: "A Bible verse can be used wrongly, so it helps to know what the rest of the Bible says.",
       old: [
+        ["clarke", "He noticed that Satan left some words out of the psalm, \"as quite unsuitable to his design.\""],
         ["moody", "\"Do not blot out one passage of Scripture, but set another alongside of it.\""],
       ],
     },
     { v: [8, 11], head: "A crown without a cross",
       text: "The devil offers the kingdoms of the world for one bow. Jesus came to be King, but by His Father's road, not by a shortcut. He sends the devil away, and angels come to care for Him.",
+      agree: "Jesus wouldn't take the easy way. He worshiped only His Father.",
       old: [
+        ["mhenry", "\"Christ was tempted, that he might overcome the tempter.\""],
         ["moody", "\"The first Adam was tempted in a garden, and fell,\" but the second Adam came through victorious."],
       ],
     },
     { v: [12, 17], head: "Light in Galilee",
       text: "When John is put in prison, Jesus moves to Capernaum, a fishing town by a busy road. Isaiah 9:1-2 had promised light for that very region. Many people looked down on Galilee, and God began there.",
+      agree: "Jesus began in Galilee, just as Isaiah had said.",
       old: [
+        ["clarke", "He tells about an old Jewish tradition, \"that the Messiah should begin his ministry in Galilee.\""],
         ["fourfold", "When John \"was silenced, the King became his own herald.\""],
       ],
     },
     { v: [18, 22], head: "Follow Me",
       text: "Jesus walks up to working men and invites them. He doesn't ask for their education. He says, \"I will make you fishers of men,\" so the making is His job and the following is theirs. They leave the nets at once.",
+      agree: "Jesus called ordinary working men, and they left everything to go with Him.",
       old: [
+        ["mhenry", "They were busy working. He says that \"when Christ comes, it is good to be found doing.\""],
         ["moody", "\"If you would be fishers of men, you must leave your old nets.\""],
       ],
     },
     { v: [23, 25], head: "Teaching, preaching, healing",
       text: "Matthew sums up months of work in three verses. Jesus goes to the towns, and the sick are carried to Him from as far away as Syria. He cares for whole people, body and soul.",
-      old: [],
+      agree: "Jesus cared about people's bodies and their hearts.",
+      old: [
+        ["clarke", "Jesus healed people \"either with a word or a touch; and thus proved that all nature was under his control.\""],
+        ["mhenry", "\"What we hear of Christ from others, should invite us to him.\""],],
     },
   ],
   5: [
@@ -170,6 +186,7 @@ export default {
     },
     { v: [3, 6], head: "Blessed are the poor in spirit",
       text: "These are the people the world calls losers: those who know they need God, those who grieve, the gentle, and those who long for what is right. Jesus says God is on their side. Nobody has to be impressive to come in.",
+      agree: "God is close to people who know how much they need Him.",
       old: [
         ["fourfold", "\"There must be emptiness before there can be fullness.\""],
         ["johnson", "\"Happiness comes from earthly things; blessedness comes from God.\""],
@@ -178,6 +195,7 @@ export default {
     },
     { v: [7, 12], head: "Mercy, clean hearts and peace",
       text: "The people who receive God's kindness begin to look like Him. They show mercy, want one thing with their whole heart, and make peace. Sometimes they are treated badly for it. Jesus says to be glad, because the prophets were treated that way too.",
+      agree: "God blesses people who try to make peace, and people whose hearts are pure.",
       old: [
         ["fourfold", "God's blessing \"includes even those who worthily endeavor to make peace, though they fail of success.\""],
         ["moody", "\"You must pass through the narrow gate of purity before you can see the King.\""],
@@ -223,6 +241,7 @@ export default {
     },
     { v: [43, 48], head: "Love your enemies",
       text: "God sends sunshine and rain to everyone, and His children should have the same big heart. \"Perfect\" here means complete, grown up in love. It is a goal to keep walking toward, with His help.",
+      agree: "God is kind to everyone, and He wants us to love even our enemies.",
       old: [
         ["moody", "\"To do good for evil is Christian perfection.\""],
         ["spurgeon", "\"Love thy neighbour even though he be in rags.\""],
@@ -244,6 +263,7 @@ export default {
     },
     { v: [9, 13], head: "The Lord's Prayer",
       text: "Jesus gives a short pattern anyone can learn. It starts with God: His name, His kingdom, His will. Then it brings Him our needs: bread, forgiveness and protection. Notice that it says \"our\" and \"us\" all the way through.",
+      agree: "Jesus gave us a way to pray that anyone can learn.",
       old: [
         ["johnson", "It is \"a proper example of prayer, simple, brief, condensed, yet all-embracing.\""],
         ["spurgeon", "\"This prayer begins where all true prayer must commence\": with \"Our Father.\""],
@@ -267,6 +287,7 @@ export default {
     },
     { v: [25, 30], head: "Look at the birds",
       text: "Jesus points to things His listeners could see from where they sat: birds overhead and wildflowers on the hill. God cares for them, and you are worth far more to Him.",
+      agree: "God takes care of the birds, and we matter to Him even more.",
       old: [
         ["moody", "\"Oh, for the simplicity of Christ in all our instructions.\""],
       ],
@@ -274,6 +295,7 @@ export default {
     },
     { v: [31, 34], head: "One day at a time",
       text: "Your Father already knows what you need. Put His kingdom first and leave tomorrow with Him. This isn't a scolding for people who feel anxious. It is a promise that a kind Father takes care of us.",
+      agree: "Put God first today, and trust Him with tomorrow.",
       old: [
         ["fourfold", "\"It must be kept ever first in our thoughts after it is found.\""],
       ],
@@ -283,6 +305,7 @@ export default {
   7: [
     { v: [1, 5], head: "The speck and the log",
       text: "Jesus uses a funny picture: a man with a beam in his eye trying to get a speck out of someone else's. He doesn't say to ignore what is wrong. He says to start with ourselves, and then help gently.",
+      agree: "Look at your own faults before you talk about someone else's.",
       old: [
         ["moody", "\"He that blows into a heap of dust is in danger\" of \"putting out his own eyes.\""],
       ],
@@ -296,6 +319,7 @@ export default {
     },
     { v: [7, 11], head: "Ask, seek, knock",
       text: "The Greek means keep on asking, seeking and knocking. If ordinary parents know how to give good gifts, how much more does God. Sometimes His answer is different from what we asked, but it is never a stone in place of bread.",
+      agree: "God is a good Father, and He wants us to ask Him.",
       old: [
         ["johnson", "\"Knock shows perseverance in spite of hindrances.\""],
         ["moody", "\"Many pray like boys who knock at doors and then run away.\""],
@@ -344,6 +368,7 @@ export default {
   8: [
     { v: [1, 4], head: "He touched him",
       text: "People with leprosy had to live apart, and no one was supposed to touch them. Jesus reaches out His hand first and then says the words. Imagine how long it had been since anyone had done that.",
+      agree: "Jesus wasn't afraid to touch someone whom nobody else would touch.",
       old: [
         ["johnson", "\"At the touch of Jesus the source of the defilement fled.\""],
         ["gill", "In touching the man, \"he expresses at once his willingness.\""],
@@ -388,6 +413,7 @@ export default {
     },
     { v: [9, 13], head: "Matthew's own story",
       text: "The writer of this book was a tax collector, a job most people despised. Jesus says \"Follow Me,\" then eats dinner with Matthew's friends. He quotes Hosea 6:6: God wants compassion more than ceremony.",
+      agree: "Jesus welcomes people whom others look down on.",
       old: [
         ["moody", "He calls it \"a great victory to win a promising business man.\""],
         ["johnson", "\"Kind hearts and helpful deeds are more pleasing to God\" than sacrifices."],
@@ -434,13 +460,14 @@ export default {
       ],
     },
     { v: [24, 31], head: "Worth more than sparrows",
-      text: "Sparrows were the cheapest food in the market, two for a small coin. God notices when even one of them falls, and He has counted the hairs on your head. So three times in this chapter Jesus says, \"Do not fear.\"",
+      text: "Sparrows were the cheapest food in the market, two for a small coin. God notices when even one of them falls, and He has counted the hairs on your head. So three times in this chapter Jesus says, \"Do not be afraid.\"",
       old: [
         ["johnson", "\"So cheap as to be offered in pairs for an insignificant coin, but God notes the fall of one.\""],
       ],
     },
     { v: [32, 39], head: "When following divides a home",
       text: "Jesus isn't telling people to fight. \"Sword\" is a picture of what sometimes happens when one person in a family follows Him and another doesn't. He asks to come first, even then. He is worth it, and He never tells us to stop loving them.",
+      agree: "Jesus comes first, even when that is hard at home.",
       old: [
         ["spurgeon", "A Christian tries to make no enemies: \"It will be one of his objects to make none.\""],
         ["moody", "\"A saint is often under a cross; never under a curse.\""],
@@ -455,13 +482,17 @@ export default {
   11: [
     { v: [1, 6], head: "John has a question",
       text: "John the Baptist is in prison, and he sends to ask whether Jesus is really the One. Jesus doesn't scold him. He tells him what is happening, in words from Isaiah: the blind see, the lame walk, and the poor hear good news. It is all right to bring our questions to Jesus.",
+      agree: "John brought his question to Jesus, and Jesus answered it kindly.",
       old: [
+        ["mhenry", "Jesus answers John with what He is doing. He says that faith gets people ready for \"the blessings of the kingdom of heaven, which Christ gives.\""],
         ["johnson", "\"The Lord does not upbraid, but gives in this way a tender rebuke.\""],
       ],
     },
     { v: [7, 15], head: "More than a prophet",
       text: "As soon as John's friends leave, Jesus praises him to the crowd. He is the messenger promised in Malachi 3:1. Yet the least person in God's kingdom has something John only saw coming.",
+      agree: "John was a great prophet, and his job was to get people ready for Jesus.",
       old: [
+        ["mhenry", "\"He owned himself inferior to Christ, and Christ owned him superior to all other prophets.\""],
         ["fourfold", "\"All true greatness arises from association, relation and contact with Jesus Christ.\""],
       ],
     },
@@ -481,6 +512,7 @@ export default {
     },
     { v: [28, 30], head: "Come to Me",
       text: "This may be the kindest invitation in the Bible. He is speaking to people worn out by rules, work, guilt or worry. A yoke joined two animals to pull together, so we don't carry it alone.",
+      agree: "Jesus invites everyone who is worn out to come to Him and rest.",
       old: [
         ["johnson", "\"This is one of the sweetest passages in the New Testament.\""],
         ["moody", "\"If Christ is with us, we are blessed.\""],
@@ -498,6 +530,7 @@ export default {
     },
     { v: [9, 14], head: "Doing good is always allowed",
       text: "Any farmer would pull a sheep out of a hole on the Sabbath. Surely a man with a crippled hand matters more. Jesus heals him, and it makes some leaders so angry that they start planning to kill Him.",
+      agree: "It's always right to help someone.",
       old: [
         ["fourfold", "\"The most valuable sheep is not to be weighed in the balance against a man.\""],
       ],
@@ -505,6 +538,7 @@ export default {
     },
     { v: [15, 21], head: "A bruised reed He will not break",
       text: "Matthew stops to describe what Jesus is like, using Isaiah 42. A bent reed is easy to snap, and a smoking wick is easy to put out. Jesus is gentle with people who feel like that.",
+      agree: "Jesus is gentle with people who are hurting.",
       old: [["truettw", "\"Jesus does not cast us off and destroy us because of our weakness.\""], 
         ["johnson", "\"The tender Savior will not break, but heal.\""],
         ["spurgeon", "\"He was ready for every new shape of the monster evil, and was victor over it.\""],
@@ -570,6 +604,7 @@ export default {
     },
     { v: [31, 35], head: "Small beginnings",
       text: "A mustard seed is tiny, and a pinch of yeast disappears into the dough. God's kingdom often looks like nothing much at first. Give it time.",
+      agree: "God's kingdom starts small and grows big.",
       old: [
         ["fourfold", "Leaven pictures the \"quickness, quietness, thoroughness, and sureness\" of the gospel at work."],
       ],
@@ -606,24 +641,31 @@ export default {
   14: [
     { v: [1, 12], head: "The death of John",
       text: "Herod Antipas was a son of the Herod in chapter 2. John had told him the truth about his marriage, and it cost John his life. Herod was \"grieved,\" but he cared more about what his guests thought. Background shows the fortress.",
+      agree: "John told the truth, and it cost him his life.",
       old: [
+        ["clarke", "He says that telling leaders the truth takes \"plainness, mildness, and modesty.\""],
         ["moody", "\"John the Baptist was an uncompromising preacher.\""],
       ],
     },
     { v: [13, 21], head: "Five loaves and two fish",
       text: "Jesus wanted to be alone after the news about John. The crowd followed Him, and He felt compassion for them instead of annoyance. The disciples have too little, and He asks them to bring it to Him. Everyone eats, and there are twelve baskets left.",
+      agree: "Jesus cared about the hungry crowd, and He fed them all.",
       old: [
+        ["clarke", "\"Here then is one miracle of our Lord attested by at least five thousand persons!\""],
         ["fourfold", "\"He blessed the loaves and fishes by returning thanks for them.\""],
       ],
     },
     { v: [22, 27], head: "It is I",
       text: "Jesus finally goes up the hill to pray. In the middle of the night He comes to His friends across the water, in the storm. \"It is I\" is literally \"I am,\" which is how God gave His name to Moses.",
+      agree: "Jesus came to His friends in the storm.",
       old: [
+        ["mhenry", "\"Christ can take what way he pleases to save his people.\""],
         ["fourfold", "\"His voice brought great assurance.\""],
       ],
     },
     { v: [28, 33], head: "Peter gets out of the boat",
       text: "Peter really does walk on water, until he looks at the wind. His prayer is three words long, and Jesus catches him right away. Then the men in the boat worship Him.",
+      agree: "Peter did well while he looked at Jesus, and Jesus caught him when he sank.",
       old: [
         ["spurgeon", "\"Short prayers are long enough.\""],
         ["moody", "\"Peter had enough faith to keep him from drowning, but not from doubting.\""],
@@ -632,7 +674,10 @@ export default {
     },
     { v: [34, 36], head: "Even the edge of His cloak",
       text: "Word gets around quickly. People bring their sick and ask only to touch the fringe of His cloak, and all who do are made well.",
-      old: [],
+      agree: "Everyone who reached out to Jesus was made well.",
+      old: [
+        ["clarke", "\"Jesus received and healed every man and woman of them.\""],
+        ["mhenry", "\"Whithersoever Christ went, he was doing good.\""],],
     },
   ],
   15: [
@@ -650,6 +695,7 @@ export default {
     },
     { v: [21, 28], head: "A mother who wouldn't give up",
       text: "A Canaanite mother begs for her daughter. First there is silence, and then a hard answer about children's bread and pets under the table. She answers with humor and trust, and Jesus praises her great faith and heals the girl. Readers still wonder about His words. Many think He was drawing out her faith, for her and for the disciples watching.",
+      agree: "This mother kept trusting Jesus, and He helped her.",
       old: [
         ["spurgeon", "\"Although it is true that faith brings peace, yet it does not always bring it instantaneously.\""],
         ["fourfold", "\"She persisted when he was silent.\""],
@@ -673,8 +719,9 @@ export default {
         ["johnson", "\"They could read the weather, but were blind\" to the signs around them."],
       ],
     },
-    { v: [13, 17], head: "Who do you say that I am?",
+    { v: [13, 17], head: "Who do you say I am?",
       text: "They were near Caesarea Philippi, a city full of temples to other gods. Jesus asks what people think, and then asks them directly. Peter answers for them all: \"You are the Christ, the Son of the living God.\" Jesus says that only the Father could have shown him that.",
+      agree: "Jesus is the Christ, the Son of God.",
       old: [
         ["moody", "It matters less what others think of Jesus \"than what he thinks\" for himself."],
         ["fourfold", "Peter says it \"as an assured fact and not as a mere opinion.\""],
@@ -690,6 +737,7 @@ export default {
     },
     { v: [21, 23], head: "Not that way, Lord",
       text: "Now Jesus begins to say plainly that He must suffer, be killed, and rise on the third day. Peter loves Him and can't bear it. But a Messiah without a cross was exactly what the tempter had offered in the desert.",
+      agree: "Peter had just said something wonderful, and then he couldn't accept that Jesus would die.",
       old: [
         ["moody", "\"A great confession,\" and then \"a great collapse.\""],
       ],
@@ -705,6 +753,7 @@ export default {
   17: [
     { v: [1, 4], head: "His face shone like the sun",
       text: "For a few moments three friends see who Jesus really is. Moses and Elijah stand with Him, the Law and the Prophets together. Peter wants to put up tents and stay. Background tells which mountains people suggest.",
+      agree: "For a moment, His friends saw how great Jesus is.",
       old: [
         ["johnson", "It was \"to reveal to the disciples his Divine glory before they beheld his humiliation upon the cross.\""],
       ],
@@ -712,6 +761,7 @@ export default {
     },
     { v: [5, 8], head: "Listen to Him",
       text: "The Father says again what He said at the baptism, and He adds, \"Listen to Him!\" The men fall down in fear, and Jesus touches them and says not to be afraid. When they look up, only Jesus is there.",
+      agree: "God wants us to listen to His Son.",
       old: [
         ["moody", "\"Christ was manifested in glory and peace.\""],
         ["gill", "The voice was \"directing him and his fellow disciples, to attend to Jesus only.\""],
@@ -744,6 +794,7 @@ export default {
   18: [
     { v: [1, 5], head: "Who is the greatest?",
       text: "The disciples want to know who is most important. Jesus calls a little child over to stand in the middle of them. Children had no rank or power in that world. That is how we come in: small, trusting, and glad to be brought.",
+      agree: "In God's kingdom, being great means being humble.",
       old: [
         ["moody", "\"Not foolish, not playful; but gentle, obedient, truthful, pure, trusting.\""],
       ],
@@ -761,6 +812,7 @@ export default {
     },
     { v: [15, 20], head: "Making things right",
       text: "When someone hurts you, go to that person first, alone. Bring others in only if it doesn't work. The aim is to win a brother or sister back, not to win the argument. Jesus promises to be with even two or three who meet in His name. If someone is being harmed, it is right to get help straight away.",
+      agree: "When someone hurts us, we should try to make peace.",
       old: [
         ["fourfold", "The point is \"gaining him--not from a desire to humiliate him.\""],
         ["gill", "Jesus is there \"giving a blessing and success to all they are engaged in.\""],
@@ -768,6 +820,7 @@ export default {
     },
     { v: [21, 22], head: "Seventy times seven",
       text: "Peter thinks seven times is generous. Jesus gives a number nobody could keep track of, and that is the point.",
+      agree: "We should keep on forgiving, because God has forgiven us so much.",
       old: [
         ["fourfold", "\"Forgiveness, prayer, and charity know no arithmetic.\""],
       ],
@@ -810,6 +863,7 @@ export default {
     },
     { v: [13, 15], head: "Let the children come",
       text: "The disciples think Jesus is too busy for children. He isn't. He lays His hands on them and says the kingdom belongs to people like that.",
+      agree: "Jesus loves children.",
       old: [
         ["johnson", "\"Whatever mortal, young or old, wishes to come to Christ should be encouraged.\""],
         ["gill", "Jesus \"wished all kind of prosperity to them.\""],
@@ -817,6 +871,7 @@ export default {
     },
     { v: [16, 22], head: "The one thing in the way",
       text: "A good young man asks what he still needs to do. Jesus sees what has hold of him and asks him to let go of it, and to come. He leaves sad. It is worth asking what it might be for us.",
+      agree: "Nothing should matter to us more than Jesus.",
       old: [
         ["moody", "\"Wealth is no harm: but the inability to give it up is deadly.\""],
       ],
@@ -852,6 +907,7 @@ export default {
     },
     { v: [20, 28], head: "Great people serve",
       text: "The mother of James and John asks for the best seats for her sons. Jesus isn't harsh with her. He says that in His kingdom the great ones serve, and that He came to do just that: \"to give His life as a ransom for many.\"",
+      agree: "Jesus came to serve, and He wants us to serve too.",
       old: [
         ["moody", "\"A humble saint looks most like a citizen of heaven.\""],
         ["johnson", "\"He became our ransom.\""],
@@ -869,6 +925,7 @@ export default {
   21: [
     { v: [1, 7], head: "A King on a donkey",
       text: "A king riding to war came on a horse. A donkey meant peace. Zechariah 9:9 had pictured this very thing hundreds of years before. The Mount of Olives is on the map in When and where.",
+      agree: "Jesus came as a humble king, as the prophet had said.",
       old: [
         ["fourfold", "\"He entered in meekness, for the ass was a symbol of peace.\""],
       ],
@@ -934,6 +991,7 @@ export default {
     },
     { v: [34, 40], head: "The greatest commandment",
       text: "Of 613 commandments, which matters most? Jesus chooses two, from Deuteronomy 6:5 and Leviticus 19:18: love God with all you are, and love your neighbor as yourself. Everything else hangs from these.",
+      agree: "Love God with everything you have, and love other people.",
       old: [
         ["fourfold", "\"Love is the cure for sin, for we can not sin against those whom we truly love.\""],
         ["gill", "\"Christ reduces all to two, love to God, and love to the neighbour.\""],
@@ -960,6 +1018,7 @@ export default {
     },
     { v: [23, 28], head: "Clean on the inside",
       text: "They counted out a tenth of their herbs and forgot justice, mercy and faithfulness. Swallowing a camel while straining out a gnat is meant to be funny, and to sting. Jesus wants us to start with the inside of the cup.",
+      agree: "God cares more about what's inside us than about how we look.",
       old: [
         ["moody", "\"Whitewashed, not washed white in the blood.\""],
       ],
@@ -971,6 +1030,7 @@ export default {
     },
     { v: [37, 39], head: "Like a hen with her chicks",
       text: "After all those hard words, His heart shows. He had longed to gather them, the way a mother hen covers her chicks. \"But you were unwilling!\" He speaks as someone who loves the people He is warning.",
+      agree: "Jesus was sad, because He loved these people and they didn't want Him.",
       old: [
         ["johnson", "He hears \"intense feeling\" in the way Jesus says the city's name twice."],
         ["gill", "The name is repeated \"to show our Lord's affection and concern for that city.\""],
@@ -1010,7 +1070,7 @@ export default {
         ["johnson", "\"The believers will be in all countries.\""],
       ],
     },
-    { v: [32, 35], head: "My words will not pass away",
+    { v: [32, 35], head: "My words will never pass away",
       text: "When the fig tree puts out leaves, summer is near. \"This generation\" is one of the most discussed phrases in the Gospels, and it is all right not to be sure. What He says next is plain: His words will outlast heaven and earth.",
       old: [
         ["fourfold", "\"Commentators differ widely as to the import of these words.\""],
@@ -1019,6 +1079,7 @@ export default {
     },
     { v: [36, 44], head: "No one knows the day",
       text: "Only the Father knows when. So we can put away the charts and the predictions. In Noah's time people were busy with ordinary life and weren't ready. Jesus asks us to stay awake, not to guess.",
+      agree: "Nobody knows when Jesus will come, so we should be ready.",
       old: [
         ["johnson", "\"How foolish then to be figuring out the time of the Lord's coming.\""],
         ["moody", "\"We know the duty,\" to watch, \"but not the day.\""],
@@ -1037,6 +1098,7 @@ export default {
     },
     { v: [14, 23], head: "Well done",
       text: "A talent was a huge amount, about twenty years' pay. The master gives different amounts, but the man with two hears the very same words as the man with five. God isn't comparing us with each other.",
+      agree: "God wants us to use what He has given us.",
       old: [
         ["moody", "God praises \"not 'well done good and successful' servant,\" but the faithful one."],
         ["fourfold", "The master's joy pictures \"the joy of Christ in the Father's house.\""],
@@ -1108,6 +1170,7 @@ export default {
     },
     { v: [36, 46], head: "Gethsemane",
       text: "Jesus is \"deeply grieved,\" and He wants His friends near. He asks if there is another way. Then He gives Himself to His Father's will. He knows what it is to dread something and pray about it. His friends fall asleep, and He is gentle with them.",
+      agree: "Jesus prayed alone in a very hard hour, while His sad, tired friends slept.",
       old: [
         ["spurgeon", "He points out that it was \"lonely prayer\" and \"humble prayer.\""],
         ["fourfold", "The friends slept not \"through indifference,\" but from \"the prostration of grief.\""],
@@ -1115,6 +1178,7 @@ export default {
     },
     { v: [47, 56], head: "Put your sword away",
       text: "Judas uses a kiss as the signal, and Jesus still calls him \"friend.\" He could have called for armies of angels. He tells Peter to put away the sword, and then everyone runs.",
+      agree: "Jesus could have fought back, and He didn't.",
       old: [
         ["spurgeon", "\"He never deserted them,\" even when they ran from Him."],
         ["fourfold", "\"The sword is not to be used either to defend the truth or to advance his kingdom.\""],
@@ -1175,6 +1239,7 @@ export default {
     },
     { v: [51, 54], head: "The curtain tore",
       text: "The heavy temple curtain kept everyone out of the Most Holy Place. It tears from the top down, as if God Himself had opened the way. The first to say who Jesus is, after He dies, is a Roman soldier.",
+      agree: "The way Jesus died changed the officer's mind, and he said who Jesus is.",
       old: [
         ["spurgeon", "\"When Jesus died, the sacrifices were all finished, because all fulfilled in Him.\""],
         ["fourfold", "The officer decides that Jesus is \"all that he professed to be--the Son of God.\""],
@@ -1197,6 +1262,7 @@ export default {
   28: [
     { v: [1, 7], head: "He is not here",
       text: "At dawn on Sunday two women named Mary come to the grave. The stone is already rolled back, not to let Jesus out, but to let them see in. \"He is not here; He has risen, just as He said!\" Background tells why it matters that women were the first to know.",
+      agree: "Jesus rose from the dead, just as He said He would.",
       old: [
         ["spurgeon", "He says Mary Magdalene sought the Lord \"very early\" and \"with very great boldness.\""],
         ["johnson", "\"Christ had risen as he said.\""],

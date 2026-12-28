@@ -22,7 +22,7 @@ export default {
     { v: [1, 24], head: "David's sons",
       text: "This list goes from David to the time after Babylon. The kings lost their throne, but the family went on.",
       old: [
-        ["gill", "One of them was given \"honour and dignity\" in Babylon"],
+        ["gill", "One of them was given \"honour and dignity\" in Babylon."],
       ],
       today: [{ who: "Robert E. Black", say: "Black points out Zerubbabel in this list, the prince from David's family who led people home from Babylon.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
@@ -35,14 +35,14 @@ export default {
     { v: [9, 10], head: "Jabez prays",
       text: "Jabez's name sounds like the word for pain. He asks God to bless him and keep him from harm, and God says yes.",
       old: [
-        ["gill", "God \"does whatever is asked in faith, according to his will\""],
+        ["gill", "God \"does whatever is asked in faith, according to his will.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says one way to honor in God's kingdom is prayer, instead of ambition and achievement.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
     { v: [11, 23], head: "Workers for the king",
       text: "Some of them made linen, and some made pots. Their work counted too.",
       old: [
-        ["spurgeon", "\"they also were doing the king's work\""],
+        ["spurgeon", "The potters didn't have a grand job, but \"they also were doing the king's work.\""],
       ],
     },
     { v: [24, 43], head: "Simeon's family",
@@ -54,7 +54,7 @@ export default {
     { v: [1, 26], head: "Two and a half tribes",
       text: "Reuben, Gad and half of Manasseh asked God for help in a battle, and He gave it. Later they forgot Him, and Assyria took them away.",
       old: [
-        ["spurgeon", "\"our confidence must rest in the Lord alone\""],
+        ["spurgeon", "We use every good means that we have, but \"our confidence must rest in the Lord alone.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik thinks living far from the nation's worship may have weakened these families' devotion to God.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
@@ -68,7 +68,7 @@ export default {
     { v: [54, 81], head: "Where they lived",
       text: "The Levites had towns all over the land, so everyone had someone close by to teach them about God.",
       old: [
-        ["gill", "\"others had the care of the vessels\""],
+        ["gill", "Everyone had a job. Some were at the gates, and \"others had the care of the vessels.\""],
       ],
     },
   ],
@@ -76,7 +76,7 @@ export default {
     { v: [1, 40], head: "Six more tribes",
       text: "There are soldiers here, and a father named Ephraim who lost his sons. There is also a woman named Sheerah who built three towns.",
       old: [
-        ["gill", "Ephraim's \"grief and sorrow in part at least had subsided\""],
+        ["gill", "Ephraim's \"grief and sorrow in part at least had subsided.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that this is the Zelophehad whose daughters asked Moses about their inheritance in Numbers.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
@@ -85,7 +85,7 @@ export default {
     { v: [1, 40], head: "Benjamin's family",
       text: "King Saul came from this small tribe. The apostle Paul did too, many years later.",
       old: [
-        ["gill", "They were \"Men of great fortitude and courage\""],
+        ["gill", "They were \"Men of great fortitude and courage.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik suggests Benjamin gets more space here because many of its towns were near Jerusalem, where the people settled after the exile.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
@@ -94,8 +94,8 @@ export default {
     { v: [1, 34], head: "Home again",
       text: "These are the first people to come back from Babylon. Some watched the gates, some baked bread, and some sang day and night.",
       old: [
-        ["spurgeon", "\"God's praise is constant in heaven\""],
-        ["gill", "They set \"about the service of God with cheerfulness\""],
+        ["spurgeon", "\"God's praise is constant in heaven.\""],
+        ["gill", "They set \"about the service of God with cheerfulness.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that caring for God's house takes strength and courage.", url: "https://enduringword.com/bible-commentary/1-chronicles-9/" }],
     },
@@ -108,7 +108,7 @@ export default {
     { v: [1, 14], head: "Saul dies",
       text: "Saul and his sons die in battle. The writer says why it ended this way: Saul didn't keep God's word, and he didn't ask God for help.",
       old: [
-        ["wesley", "\"Great men should in an especial manner, take heed of provoking God's wrath\""],
+        ["wesley", "\"Great men should in an especial manner, take heed of provoking God's wrath.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Saul started out so well, but he didn't do what God wanted.", url: "https://www.abiblecommentary.com/genealogyfromadamtodavidpart4.pdf" }],
     },
@@ -121,7 +121,7 @@ export default {
     { v: [10, 47], head: "David's brave men",
       text: "Three of them risk their lives to bring David a drink of water. He pours it out for God, because it cost them so much.",
       old: [
-        ["wesley", "God's \"presence with us is all in all\""],
+        ["wesley", "God's \"presence with us is all in all.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Benaiah was faithful in every job he was given.", url: "https://www.abiblecommentary.com/thelifeofdavidandhiswarriors.pdf" }],
     },
@@ -130,14 +130,14 @@ export default {
     { v: [1, 22], head: "People keep coming",
       text: "Men from every side join David, even some from Saul's own family.",
       old: [
-        ["gill", "They came with \"zeal and ardour to assist David\""],
+        ["gill", "They came with \"zeal and ardour to assist David.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik finds it remarkable that people from Saul's own tribe sided with David because they saw that God was with him.", url: "https://enduringword.com/bible-commentary/1-chronicles-12/" }],
     },
     { v: [23, 40], head: "One heart",
       text: "Thousands of soldiers come, and the neighbors bring food on donkeys. Everybody is happy.",
       old: [
-        ["gill", "They were \"quite hearty and sincere in fixing David on the throne\""],
+        ["gill", "They were \"quite hearty and sincere in fixing David on the throne.\""],
       ],
     },
   ],
@@ -145,7 +145,7 @@ export default {
     { v: [1, 14], head: "A good idea done the wrong way",
       text: "David wants to bring the ark home, but nobody checks how God said to carry it. Uzza touches it and dies, and David is afraid.",
       old: [
-        ["wesley", "\"As soon as David had power in his hand, he would use it for the advancement of religion\""],
+        ["wesley", "\"As soon as David had power in his hand, he would use it for the advancement of religion.\""],
       ],
       today: [{ who: "Robert E. Black", say: "David wanted to build his nation on finding out what God wants and doing it.", url: "https://www.abiblecommentary.com/davidandthearkofthecovenant.pdf" }],
     },
@@ -161,13 +161,13 @@ export default {
     { v: [1, 24], head: "The right way this time",
       text: "David says that last time they didn't ask God how. Now the Levites carry the ark on their shoulders, and there is a choir and a band.",
       old: [
-        ["gill", "It was \"performed with all tokens of inward joy and gladness\""],
+        ["gill", "It was \"performed with all tokens of inward joy and gladness.\""],
       ],
     },
     { v: [25, 29], head: "David dances",
       text: "There is shouting and music. Michal looks out of the window and isn't happy about it.",
       old: [
-        ["wesley", "\"In all our religious exercises, we must derive help from heaven\""],
+        ["wesley", "\"In all our religious exercises, we must derive help from heaven.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says worship done God's way was full of joy, not stiff or sad.", url: "https://enduringword.com/bible-commentary/1-chronicles-15/" }],
     },
@@ -176,14 +176,14 @@ export default {
     { v: [1, 36], head: "A thank-you song",
       text: "Everyone gets bread and something sweet. Then they sing. The song says to remember what God has done and to tell the whole world. It is made from parts of three psalms.",
       old: [
-        ["gill", "They would \"praise him for his benefits, flowing from his grace and mercy continually\""],
+        ["gill", "They would \"praise him for his benefits, flowing from his grace and mercy continually.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that this wasn't meant to be a one-day high point. It was the start of worship that went on day after day.", url: "https://enduringword.com/bible-commentary/1-chronicles-16/" }],
     },
     { v: [37, 43], head: "Every day",
       text: "Some people stay to sing and serve every morning and evening. Everyone else goes home.",
       old: [
-        ["wesley", "\"Between common mirth and holy joy, there is a vast difference\""],
+        ["wesley", "\"Between common mirth and holy joy, there is a vast difference.\""],
       ],
     },
   ],
@@ -236,7 +236,7 @@ export default {
     { v: [1, 19], head: "Getting ready for the temple",
       text: "David can't build the temple himself, so he gets everything ready for his son. He tells Solomon to be strong, because God is with him.",
       old: [
-        ["wesley", "\"because he is with us, we must rise and be doing\""],
+        ["wesley", "God's help isn't a reason to sit still. \"Because he is with us, we must rise and be doing.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Moses led God's people out of Egypt. Now it was Solomon's turn to lead them, without being afraid.", url: "https://www.abiblecommentary.com/militarycensusandplague.pdf" }],
     },
@@ -245,7 +245,7 @@ export default {
     { v: [1, 32], head: "Jobs for the Levites",
       text: "They don't need to carry the tent any more. Now they help the priests, keep things clean, bake, and thank God every morning and evening.",
       old: [
-        ["gill", "Moses \"sought no honour for his posterity\""],
+        ["gill", "Moses \"sought no honour for his posterity.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Four thousand of the Levites looked after the music.", url: "https://www.abiblecommentary.com/levitesandtheirduties.pdf" }],
     },
@@ -254,7 +254,7 @@ export default {
     { v: [1, 31], head: "Taking turns",
       text: "The priests are put into twenty-four groups. In Luke 1, John the Baptist's father is in the group of Abijah, and it is his turn.",
       old: [
-        ["gill", "The leaders were \"to take care they should be done\""],
+        ["gill", "The leaders were \"to take care they should be done.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Black notes that Abijah's group comes up again in Luke 1:5. The father of John the Baptist served in it.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
@@ -263,7 +263,7 @@ export default {
     { v: [1, 31], head: "The singers",
       text: "Fathers, sons and daughters play and sing for God. Young and old, teachers and students, all take turns.",
       old: [
-        ["wesley", "\"Let each in his day do what he can for God\""],
+        ["wesley", "\"Let each in his day do what he can for God.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Music was a very important part of worship, and the people who led it were trained with care.", url: "https://www.abiblecommentary.com/theappointmentofmusiciansdoorkeepersandtempletreasurystewards.pdf" }],
     },
@@ -272,7 +272,7 @@ export default {
     { v: [1, 32], head: "Gatekeepers and treasurers",
       text: "Some people guard the gates, and some look after the gifts. These quiet jobs mattered too.",
       old: [
-        ["gill", "One man \"had a great trust committed to him, with his brethren\""],
+        ["gill", "One man \"had a great trust committed to him, with his brethren.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Black says keeping the doors may look like a small job, but Psalm 84 shows how these families felt about it.", url: "https://archive.org/details/BibleStudyTextbookSeriesChronicles" }],
     },
@@ -281,7 +281,7 @@ export default {
     { v: [1, 34], head: "The king's team",
       text: "Army leaders, farmers, shepherds, a camel keeper and good friends are all in the list. Nobody can run a country alone.",
       old: [
-        ["gill", "Jonathan was \"a counseller, a wise man\""],
+        ["gill", "Jonathan was \"a counseller, a wise man.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says David was wise to stop short of a full count and trust God to make the nation grow.", url: "https://enduringword.com/bible-commentary/1-chronicles-27/" }],
     },
@@ -290,7 +290,7 @@ export default {
     { v: [1, 10], head: "Serve Him with a willing heart",
       text: "David tells everyone that God chose Solomon to build. He tells his son that if he looks for God, he will find Him.",
       old: [
-        ["gill", "David spoke \"to show his modesty and humility\""],
+        ["gill", "David spoke \"to show his modesty and humility.\""],
       ],
       today: [{ who: "Robert E. Black", say: "A willing mind keeps on wanting to do what God wants, in God's way.", url: "https://www.abiblecommentary.com/militaryorganization.pdf" }],
     },
@@ -304,8 +304,8 @@ export default {
       text: "David gives his own gold, and then everybody gives gladly. He says that it all came from God in the first place.",
       old: [
         ["moody", "\"A thankful heart, a prepared heart.\""],
-        ["gill", "They gave \"with a pure view to the honour and glory of God\""],
-        ["wesley", "\"The more we do for God, the more we are indebted to him\""],
+        ["gill", "They gave \"with a pure view to the honour and glory of God.\""],
+        ["wesley", "\"The more we do for God, the more we are indebted to him.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says David knew that being able to give, and wanting to give, were both gifts from God.", url: "https://enduringword.com/bible-commentary/1-chronicles-29/" }],
     },

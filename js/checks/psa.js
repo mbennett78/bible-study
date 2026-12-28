@@ -21,7 +21,7 @@ export default {
   3: [
     ["From whom was David running when he wrote this psalm?", "Absalom, his son", "Goliath", "King Saul", "Pharaoh", "1"],
     ["What were many people saying about David?", "There is no help for him in God", "He is the strongest king", "He will win tomorrow", "He is a great singer", "2"],
-    ["What does David call the LORD?", "A shield about me", "A river beside me", "A lamp in my house", "A road before me", "3"],
+    ["What does David call the LORD?", "A shield around me", "A river beside me", "A lamp in my house", "A road before me", "3"],
     ["What was David able to do, because the LORD kept him?", "Lie down, sleep and wake again", "Climb a high wall", "Build a palace", "Cross the sea", "5"],
     ["How many people did David say he would not be afraid of?", "Ten thousands", "Ten", "Seven", "Forty", "6"],
     ["To whom does salvation belong?", "The LORD", "The king", "The strong", "The army", "8"],
@@ -68,7 +68,7 @@ export default {
     ["From whose mouths has God established strength?", "Children", "Teachers", "Soldiers", "Kings", "2"],
     ["What does David look at that makes him wonder?", "The moon and stars", "The temple gates", "His own army", "The city walls", "3"],
     ["What does David call the heavens?", "The work of God's fingers", "A dark cave", "The home of birds", "A great sea", "3"],
-    ["What question does David ask?", "What is man, that You think of him?", "When will the rain come to the land?", "Who built the walls of this city?", "Where is my shepherd?", "4"],
+    ["What question does David ask?", "What is man that You are mindful of him?", "When will the rain come to the land?", "Who built the walls of this city?", "Where is my shepherd?", "4"],
     ["With what has God crowned people?", "Glory and honor", "Gold and jewels", "Flowers", "Thorns", "5"],
     ["What did God put people in charge of?", "The works of His hands", "The stars alone", "The angels", "Nothing at all", "6-8"],
     ["Which line best sums up Psalm 8?", "Why does God care for people, so small under the stars?", "Betrayed by a friend: oh, for wings like a dove!", "God seemed to reject us: give us help against the enemy", "God kept His promise from Abraham to the exodus", "1-9"],
@@ -404,7 +404,7 @@ export default {
     ["Where will God's light and truth bring him?", "To God's holy hill", "To Egypt", "To the sea", "To the king's palace", "3"],
     ["What does he call God when he comes to the altar?", "My exceeding joy", "My great fear", "My old friend", "My long road", "4"],
     ["With what will he praise God?", "A harp, or lyre", "A drum", "A trumpet", "A bell", "4"],
-    ["What question does he ask his own soul?", "Why are you cast down?", "Where are you going?", "Who made you?", "What is your name?", "5"],
+    ["What question does he ask his own soul?", "Why are you downcast?", "Where are you going?", "Who made you?", "What is your name?", "5"],
     ["Which line best sums up Psalm 43?", "Send out Your light and truth to lead me", "Lift up the gates for the King of glory", "A long poem of love for God's word", "God chose David's family and a home in Zion", "1-5"],
   ],
   44: [

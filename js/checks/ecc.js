@@ -48,7 +48,7 @@ export default {
     ["Which line best sums up Ecclesiastes 5?", "Keep your promises to God, and riches never satisfy", "Learn from the ant, and seven things God hates", "Two invitations to a meal: one from Wisdom, one from Folly", "A warning against being unfaithful in marriage", "1-20"],
   ],
   6: [
-    ["What trouble did the Preacher see?", "A rich man who could not enjoy it", "A king who could not find a wife", "A city that had lost its wall", "A man with no name", "2"],
+    ["What trouble did the Preacher see?", "A rich man who could not enjoy his wealth", "A king who could not find a wife", "A city that had lost its wall", "A man with no name", "2"],
     ["What is not satisfied, though a man works?", "His appetite", "His eyes only", "His feet", "His neighbor", "7"],
     ["What is better than wandering desire?", "What the eyes see", "A long road", "A new house", "Many words", "9"],
     ["What do many words bring?", "More emptiness", "More wisdom", "More friends", "Riches", "11"],

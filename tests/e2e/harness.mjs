@@ -134,7 +134,7 @@ function fakeFamilyGames() {
 }
 
 // family: { code, ready } turns on the family code and the shared Bible text; { refresh } answers
-// when the app renews a sign-in.
+// when the app renews a sign-in; { helper } answers for the AI helper.
 export function fakeSupabase(people, family = {}) {
   const calls = [];
   const backups = {};
@@ -377,6 +377,8 @@ export function fakeSupabase(people, family = {}) {
     }
     if (url.pathname === "/functions/v1/game-alerts")
       return json(200, body.action === "key" ? { key: ALERT_KEY } : { sent: 1 });
+    if (url.pathname === "/functions/v1/study-partner" && family.helper)
+      return family.helper(route, { json, body });
     if (url.pathname.startsWith("/functions/v1/"))
       return json(200, { status: { ok: true, warn: false, pct: 5, mine: 0, per_person: 100 } });
     return json(200, {});

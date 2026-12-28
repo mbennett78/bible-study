@@ -9,8 +9,9 @@ export default {
     },
     { v: [4, 6], head: "Walk in love",
       text: "John is so happy that some of her children are living God's way. Love means doing what He says.",
+      agree: "Loving God means living the way He tells us to.",
       old: [
-        ["gill", "In doing what God asks, \"love is shown to God\""],
+        ["gill", "In doing what God asks, \"love is shown to God.\""],
         ["johnson", "\"Keeping the commandments is the demonstration of love.\""],
       ],
       today: [{ who: "David Guzik", say: "You can see how someone's life is going by how well they love.", url: "https://enduringword.com/bible-commentary/2-john-1/" }],

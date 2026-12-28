@@ -1,5 +1,5 @@
 // The reading page: opens a chapter, and cleans up its text.
-import { friend, passageStrip } from "../art/art.js";
+import { friend, nextStory, passageStrip } from "../art/art.js";
 import {
   bookNotesReady,
   loadBookNotes,
@@ -29,7 +29,7 @@ import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
-import { storyReady, turnButtons } from "./story-pages.js";
+import { nextStoryButton, storyReady, turnButtons } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
@@ -362,9 +362,10 @@ export function notesFor(book, chapter) {
     if (!ways.some((r) => r.sides.replaces))
       items.views.unshift(...(n.sections.find((s) => s.id === "views")?.items || []));
     const sections = [...n.sections];
-    // No question that readers answer differently here: show what the writers and teachers say instead,
-    // above any view from another faith.
-    if (!ways.length && items.views.every((x) => x.other)) items.views.unshift(...c.voices);
+    // Where most Christians agree, that comes after any views that differ. A chapter with neither shows
+    // what the writers and teachers say.
+    const differ = items.views.some((x) => !x.other);
+    items.views.push(...c.voices.filter((x) => x.agree || !differ));
     if (!sections.some((s) => s.id === "views"))
       sections.push({ id: "views", title: "Scholars and views", items: [] });
     return {
@@ -390,8 +391,9 @@ export function renderPassageArt(book, chapter) {
   const quoted = /“/.test(svg + caption)
     ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
     : "";
+  const next = nextStory(book, chapter);
   const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
-  el.innerHTML = `${svg}${turning ? turnButtons(turning[1]) : `<p class="passage-caption">${esc(caption)}</p>`}${quoted}`;
+  el.innerHTML = `${svg}${turning ? turnButtons(turning[1], next) : `<p class="passage-caption">${esc(caption)}</p>${nextStoryButton(next)}`}${quoted}`;
   el.classList.toggle(
     "pinned",
     el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,

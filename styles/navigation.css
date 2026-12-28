@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  padding: calc(10px + var(--top-clear)) 16px 10px;
   background: var(--page); /* solid, so the header always matches the page edges and status bar */
   color: var(--on-page);
 }
@@ -330,7 +330,7 @@ body.hide-journal #journalBox, body.hide-vines #vines, body.hide-pathmargin #mar
 .topbar, .tabbar { transition: translate .28s ease; }
 
 /* Only Open passages stays, just under the top edge. */
-body.bars-away .topbar { translate: 0 calc(env(safe-area-inset-top) - var(--top-slide, 110%)); }
+body.bars-away .topbar { translate: 0 calc(var(--top-clear) - var(--top-slide, 110%)); }
 .topbar > :not(.pass-bar) { transition: opacity .2s ease; }
 body.bars-away .topbar > :not(.pass-bar), body.bars-away .top-left > * { opacity: 0; pointer-events: none; }
 body.bars-away .tabbar { translate: 0 calc(100% + 12px); }

@@ -105,6 +105,10 @@ recipes, how to use a phone), and keeps every answer family-safe.
    `ai_month()` in `supabase/sql/supabase-setup.sql`, which holds the family's ceiling. Set them with `supabase secrets set` or in the dashboard
    under Edge Functions, Secrets.
 
+Nobody is held back while the family is well under its limits. `PER_PERSON` is a promise, not a
+cap: people can ask more than that until what's left is needed for everyone else's share. When the
+limits are reached, Buddy says so and answers from the app's own notes until the 1st.
+
 ## 6b. The family panel (optional)
 
 The organizer's "My family" panel (Settings, Account, Family tools) lists everyone, shows

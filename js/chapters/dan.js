@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_finley: { text: "Tom Finley, Who Wrote the Book of Daniel? Part 2: Who Was Darius the Mede?, The Good Book Blog, Biola University (2022)", url: "https://www.biola.edu/blogs/good-book-blog/2022/who-wrote-the-book-of-daniel-part-2-who-was-darius-the-mede1" },
   baldwinD: "Joyce G. Baldwin, Daniel, Tyndale Old Testament Commentaries (InterVarsity Press, 1978).",
   miller: "Stephen R. Miller, Daniel, New American Commentary 18 (Broadman & Holman, 1994).",
   longmanD: "Tremper Longman III, Daniel, NIV Application Commentary (Zondervan, 1999).",
@@ -121,6 +122,14 @@ export default makeBook({ lang: "Hebrew and Aramaic", sources, use: ["baldwinD",
       ["Darius the Mede and Persian law", "Daniel 6 is set under \"Darius the Mede,\" a ruler not yet named in other records. Scholars have suggested he was Cyrus's governor Gubaru, or Cyrus himself under another title. The idea that a Persian king's decree could not be changed appears also in Esther 8:8.", "good", ["baldwinD", "kitchen"]],
       ["A pit for lions", "Kings in Assyria and Persia kept lions and hunted them to show their strength. The den was probably a pit, closed with a stone that was marked with the king's seal and those of his nobles (6:17), so that no one could move it in secret. Daniel was over eighty by then. He prayed at his open window, as he always had.", "good", ["cam_dan_6"]],
     ],
+    why: "Who was King Darius the Mede? Daniel says he became king after Babylon fell (5:31), but no record from outside the Bible has been found that names him.", whySrc: ["web_finley", "baldwinD"],
+    views: [
+      ["Darius was another name for King Cyrus", "Some kings had two names. Cyrus had already taken over the land of the Medes, and the last verse can be read to mean that the two are one king. D. J. Wiseman argued for this, and Tom Finley thinks it is the best answer we have.", ["web_finley"]],
+      ["Darius was a governor who ruled for Cyrus", "Old records name a man called Gubaru, whom Cyrus put in charge of Babylon. John Whitcomb argued that he is Daniel's Darius.", ["web_finley"]],
+      ["The writer mixed up the kings", "Some scholars, such as H. H. Rowley, say that no king like this ruled Babylon, and that the writer borrowed the name from Darius the Great, a later king of Persia.", ["web_finley"]],
+    ],
+    common: "Whoever the king was, readers agree on what the story says: Daniel kept praying, and God rescued him from the lions.", commonSrc: ["web_finley", "baldwinD"],
+    differ: "The first two views say that Darius was a real person we know by another name. They disagree about which one. The third says that the writer made a mistake.",
     refs: [["HEB.11", "Hebrews 11:33", "Shut the mouths of lions"], ["PSA.55", "Psalm 55:17", "Evening, morning and noon I pray"], ["ACT.5", "Acts 5:29", "We must obey God rather than men"]],
   },
   7: {

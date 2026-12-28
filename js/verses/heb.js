@@ -3,16 +3,18 @@ export default {
   1: [
     { v: [1, 4], head: "God spoke through His Son",
       text: "God used to speak through prophets, a piece at a time. Now He has spoken through Jesus, who shows us exactly what God is like.",
+      agree: "Jesus shows us what God is like, better than anyone else ever could.",
       old: [
         ["johnson", "\"While God spoke through them, the prophets were only men.\""],
-        ["moody", "\"Sin is met by Atonement\""],
+        ["moody", "He sees good news in the first lines of Hebrews: \"Sin is met by Atonement.\""],
       ],
       today: [{ who: "Alistair Begg", say: "The prophets spoke for God, but Jesus is God's last and greatest word to us. He shows us what God is like.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/2/2025/" }],
     },
     { v: [5, 14], head: "Greater than the angels",
       text: "Angels are wonderful, but they are helpers. Jesus is the Son. The writer lines up seven Old Testament quotes to show it.",
+      agree: "Jesus is God's Son, and He is greater than the angels.",
       old: [
-        ["spurgeon", "\"Angels are the unseen attendants of the saints of God\""],
+        ["spurgeon", "\"Angels are the unseen attendants of the saints of God.\""],
         ["johnson", "\"To none of them did he ever use such language as follows.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The name \"Son\" sets Jesus apart. The writer quotes the Old Testament to show that no angel was ever called this.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_03.htm" }],
@@ -21,6 +23,7 @@ export default {
   2: [
     { v: [1, 4], head: "Don't drift",
       text: "A boat that isn't tied up floats away without anyone noticing. That is how people can lose hold of the good news, so pay close attention to it.",
+      agree: "We need to pay attention, so that we don't drift away.",
       old: [
         ["moody", "\"How can you keep a leaky vessel full? Keep it under a flowing fountain.\""],
         ["johnson", "\"Not a temporal, but an eternal salvation, the salvation of the gospel.\""],
@@ -33,6 +36,7 @@ export default {
     },
     { v: [14, 18], head: "He knows what it's like",
       text: "Jesus shared our life and even our death, so that we don't have to be afraid of dying. He was tempted too, so He can help.",
+      agree: "Jesus became like us, so He understands, and He can help.",
       old: [
         ["spurgeon", "\"It is a dark room which you are going through, but Jesus went through it before.\""],
         ["johnson", "\"Christ makes himself the brother of the saved.\""],
@@ -49,10 +53,11 @@ export default {
     },
     { v: [7, 15], head: "Listen today",
       text: "The people of Israel saw God's help in the desert and still wouldn't trust Him. If you hear God's voice, don't put it off. Cheer each other on every day.",
+      agree: "Listen to God today, and encourage each other.",
       old: [
         ["moody", "\"The to-morrow of eternity is decided by the to-day, when we hear His voice.\""],
         ["johnson", "\"So today, and ever, God wishes us to hear him, today, not tomorrow.\""],
-        ["gill", "Christians should \"comfort one another\""],
+        ["gill", "Christians should \"comfort one another.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The writer uses Psalm 95 to look back at Israel in the wilderness. Their story became a warning not to let the heart grow hard.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_07.htm" }],
     },
@@ -70,14 +75,16 @@ export default {
     },
     { v: [12, 13], head: "A word that sees inside",
       text: "God's word is alive. It reaches the thoughts we hide, and nothing is a secret from Him.",
+      agree: "God's word shows us what is really in our hearts.",
       old: [],
       today: [{ who: "Ray Comfort", say: "God's Word should touch our hearts and leave us thankful, humble and loving.", url: "https://livingwaters.com/are-we-truly-moved-by-the-word-of-god/" }, { who: "Mark Copeland", say: "God's word is alive because God is alive. It reaches past the surface to what we really think and intend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_09.htm" }],
     },
     { v: [14, 16], head: "Come close",
       text: "Jesus was tempted in every way that we are, and He never sinned. So we can come to God boldly and ask for help.",
+      agree: "Jesus understands us, so we can come to God and ask for help.",
       old: [
-        ["gill", "The throne is there \"to encourage distressed souls to come unto him\""],
-        ["moody", "When you send good wishes to a friend, \"send them via the throne of grace\""],
+        ["gill", "The throne is there \"to encourage distressed souls to come unto him.\""],
+        ["moody", "When you send good wishes to a friend, \"send them via the throne of grace.\""],
       ],
       today: [{ who: "Max Lucado", say: "Jesus lived an ordinary, hard-working life. He knows what our weak days feel like.", url: "https://maxlucado.com/gods-greatest-surprise/" }, { who: "David Jeremiah", say: "Jesus understands how weak we feel. He was tempted too, and He never sinned.", url: "https://www.davidjeremiah.org/magazine/article/no-stone-unturned-388" }],
     },
@@ -85,14 +92,16 @@ export default {
   5: [
     { v: [1, 4], head: "What a high priest does",
       text: "A high priest spoke to God for the people. He could be gentle with them, because he was weak too.",
+      agree: "A priest spoke to God for the people, and that helps us to understand Jesus.",
       old: [
         ["johnson", "\"God did not need the high priest, but men needed him.\""],
-        ["gill", "He \"pities them, and sympathizes with them\""],
+        ["gill", "He \"pities them, and sympathizes with them.\""],
       ],
       today: [{ who: "David Guzik", say: "A good priest cared about people, because he knew that he was weak too.", url: "https://enduringword.com/bible-commentary/hebrews-5/" }],
     },
     { v: [5, 10], head: "Jesus prayed with tears",
       text: "God chose Jesus to be our priest forever. Jesus cried out to God, and He obeyed even when it hurt.",
+      agree: "Jesus will be our high priest forever.",
       old: [
         ["johnson", "\"Christ's priesthood continues while time endures.\""],
         ["moody", "\"His salvation is eternal.\""],
@@ -124,14 +133,15 @@ export default {
     { v: [9, 12], head: "Better things",
       text: "God doesn't forget the love you have shown. Don't give up.",
       old: [
-        ["moody", "\"Patience quietly awaits it\""],
+        ["moody", "\"God makes a promise. Faith believes it. Hope anticipates it. Patience quietly awaits it.\""],
       ],
       today: [{ who: "Mark Copeland", say: "After a stern warning comes comfort. God forgets our sins, but He does not forget the love we show by helping His people.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_14.htm" }],
     },
     { v: [13, 20], head: "An anchor for the soul",
       text: "God made a promise to Abraham and kept it. His promise holds us steady, the way an anchor holds a ship.",
+      agree: "God always keeps His promises, so our hope is safe.",
       old: [
-        ["gill", "\"Christ is the pilot, and hope is the anchor\""],
+        ["gill", "\"Christ is the pilot, and hope is the anchor.\""],
         ["moody", "\"Hope is a good anchor, but it needs something to grip. Anchor to the throne and then shorten the rope.\""],
       ],
     },
@@ -147,13 +157,13 @@ export default {
     { v: [11, 22], head: "A new kind of priest",
       text: "Priests in Israel came from the family of Levi. Jesus came from Judah, so He is a different kind of priest. He holds the job because His life can never end.",
       old: [
-        ["moody", "\"Better hope.\""],
+        ["moody", "He counted the \"better things\" in Hebrews, and one of them is a \"better hope.\""],
       ],
     },
     { v: [23, 28], head: "He always prays for us",
       text: "Other priests died and had to be replaced. Jesus lives forever, and He is always speaking to God for us. He gave Himself once, and that was enough.",
       old: [
-        ["gill", "\"men cannot save themselves\""],
+        ["gill", "The old priests couldn't do it, and \"men cannot save themselves.\""],
       ],
     },
   ],
@@ -162,13 +172,14 @@ export default {
       text: "The tent that Moses built was a copy. Jesus serves in the true one, in heaven.",
       old: [
         ["johnson", "\"The earthly high priest was a type of the great high priest in the heavens.\""],
-        ["moody", "\"Better covenant.\""],
+        ["moody", "He counted the \"better things\" in Hebrews, and one of them is a \"better covenant.\""],
       ],
     },
     { v: [7, 13], head: "Written on hearts",
       text: "The writer quotes Jeremiah 31. God promised to write His ways inside His people and to forget their sins.",
+      agree: "God promised to change people on the inside and to forgive them.",
       old: [
-        ["gill", "God's \"mercy is the spring and original of pardon\""],
+        ["gill", "God's \"mercy is the spring and original of pardon.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The new covenant was not an afterthought. God had promised it long before, through Jeremiah, and it rests on better promises.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_19.htm" }],
     },
@@ -186,9 +197,10 @@ export default {
     },
     { v: [23, 28], head: "Once for all",
       text: "Jesus came once to take away sin. He is with God for us now, and He is coming again.",
+      agree: "Jesus gave Himself once, and that was enough.",
       old: [
         ["moody", "He counted \"Three appearances of Jesus\" here."],
-        ["gill", "\"Christ was offered but once\""],
+        ["gill", "\"Christ was offered but once.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The tent on earth was a copy. Christ went into heaven itself, into God's own presence, on our behalf.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_21.htm" }],
     },
@@ -196,6 +208,7 @@ export default {
   10: [
     { v: [1, 10], head: "Only a shadow",
       text: "A shadow shows you the shape of something, but it isn't the real thing. The old sacrifices were the shadow, and Jesus is the real thing.",
+      agree: "The old sacrifices were pointing to Jesus.",
       old: [
         ["johnson", "\"It did not contain the good things, but only the shadow of them.\""],
       ],
@@ -210,7 +223,7 @@ export default {
     { v: [19, 25], head: "Keep meeting together",
       text: "We can come close to God now. So hold on to hope, and help each other to love and do good.",
       old: [
-        ["gill", "When others are weak, \"make allowance for them\""],
+        ["gill", "When others are weak, \"make allowance for them.\""],
       ],
     },
     { v: [26, 31], head: "Don't throw it away",
@@ -227,9 +240,10 @@ export default {
   11: [
     { v: [1, 3], head: "What faith is",
       text: "Faith is being sure of what God has promised, even before we can see it.",
+      agree: "Faith means trusting God for what we can't see yet.",
       old: [
         ["johnson", "\"Faith is the foundation on which all our hopes for the future are built.\""],
-        ["moody", "Faith is \"the golden link binding us to every promise of God\""],
+        ["moody", "Faith is \"the golden link binding us to every promise of God.\""],
       ],
       today: [{ who: "David Jeremiah", say: "Faith keeps trusting God while it waits, even when His answer isn't the one we hoped for.", url: "https://www.davidjeremiah.org/magazine/article/keep-the-faith-when-your-prayers-seem-to-go-unanswered-329" }, { who: "Mark Copeland", say: "Faith is confidence and conviction. It means being sure of things we hope for and cannot see yet.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_25.htm" }],
     },
@@ -241,14 +255,17 @@ export default {
     },
     { v: [8, 16], head: "Going without a map",
       text: "Abraham left home because God asked him to. He lived in tents and looked forward to a city that God had built.",
+      agree: "Abraham trusted God enough to go before he knew where.",
       old: [
+        ["jfb", "The family didn't get everything in their lifetime. They \"were content to wait for their good things hereafter.\""],
         ["moody", "\"Abraham did not know whither he went; but he knew with whom he went.\""],
-        ["spurgeon", "\"In faith they lived\""],
       ],
     },
     { v: [17, 31], head: "Faith in hard places",
       text: "Abraham, Isaac, Jacob, Joseph, Moses and Rahab all did hard things because they believed God.",
-      old: [],
+      agree: "These people did hard things because they believed what God had said.",
+      old: [
+        ["clarke", "\"They believed, did as they were commanded, and the promise was fulfilled.\""],],
       today: [{ who: "Alistair Begg", say: "Joseph's coffin reminded Israel of what God had promised. The empty tomb of Jesus does that for us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/19/2026/" }],
     },
     { v: [32, 40], head: "Some won and some suffered",
@@ -259,6 +276,7 @@ export default {
   12: [
     { v: [1, 3], head: "Run the race",
       text: "Picture a stadium full of people who finished before you. Drop anything that slows you down, and keep your eyes on Jesus.",
+      agree: "Keep your eyes on Jesus, and don't give up.",
       old: [
         ["johnson", "\"Run the Christian race with steadfast perseverance.\""],
       ],
@@ -266,6 +284,7 @@ export default {
     },
     { v: [4, 11], head: "A Father who trains us",
       text: "Good parents teach their children, even when it isn't fun. God uses hard times to help us grow.",
+      agree: "When God corrects us, it's because He loves us.",
       old: [
         ["johnson", "\"The chastening hand does not show the anger of God, but his love.\""],
         ["spurgeon", "\"No calm more deep than that which succeeds a storm.\""],
@@ -284,8 +303,9 @@ export default {
   13: [
     { v: [1, 6], head: "Love in everyday life",
       text: "Welcome strangers, remember people in prison, keep your marriage promises, and be happy with what you have. God will never leave you.",
+      agree: "Love shows in ordinary things, like being kind to strangers.",
       old: [
-        ["gill", "\"all strangers in distress are meant\""],
+        ["gill", "This is about more than our friends. \"All strangers in distress are meant.\""],
         ["spurgeon", "He said this promise is for everyone: \"When He opens a well for one, it is that all may drink.\""],
         ["johnson", "\"With such an assurance we may well be content with what we have.\""],
       ],

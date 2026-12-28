@@ -286,7 +286,9 @@ html:not([data-wordtap="off"]) #reader { cursor: pointer; }
 /* Sermons: one plain row for each church, with a small icon in the look's own colors. */
 .ch-list, .ch-removes { margin: 14px 0; padding: 0; list-style: none; }
 .ch-list { display: grid; gap: 10px; }
-.ch-list li { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ch-line { margin: 20px 4px; border: 0; border-top: 2.5px solid var(--muted); border-radius: 2px; }
+.ch-full { flex-basis: 100%; margin: 0; padding: 0 14px 12px; font-size: .9rem; }
+.ch-list li { display: flex; flex-wrap: wrap; align-items: center; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); }
 .ch-watch {
   flex: 1;
   min-width: 0;
@@ -692,6 +694,8 @@ details.read-more a { display: block; padding: 6px 0; line-height: 1.4; }
 #refPanel { scroll-margin-top: 80px; }
 .ref-journal .add-entries { margin-top: 6px; }
 .views-part { margin: 14px 0 8px; font-size: 1.1rem; }
+.views-line { margin: 0 0 6px; }
+.voices-agree { font-weight: 600; }
 .view-item { border-left: 3px solid var(--line); padding-left: 12px; }
 .view-item p { line-height: 1.6; }
 .view-item.common-ground {
@@ -868,17 +872,6 @@ html { background: var(--page); }
 .where-era h3, #wherePlaces h3 { margin: 0 0 6px; }
 .where-era p, #wherePlaces p { margin: 4px 0; }
 .where-title { font-size: 1.05rem; }
-.where-regions { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
-.where-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.where-chip {
-  font-size: .85rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line, #ddd);
-  text-decoration: none;
-  color: inherit;
-}
 .where-tribes summary { cursor: pointer; font-weight: 600; }
 .tribes-list {
   list-style: none;
@@ -1220,7 +1213,7 @@ body.split-side .sp-move-pic { background: linear-gradient(currentColor, current
   overscroll-behavior: contain;
   padding: 2px 14px calc(24px + env(safe-area-inset-bottom));
 }
-.sp-intro { padding: 4px 12px 0; }
+.sp-line { margin: 0 12px 8px; }
 .sp-part { margin: 16px 12px 8px; font-size: 1.1rem; }
 .sp-note { padding: 8px 12px 10px; margin: 0 0 6px; border-radius: 12px; border-left: 4px solid transparent; }
 .sp-note.is-now { border-left-color: #3f8f8a; background: color-mix(in srgb, #3f8f8a 10%, var(--surface)); }
@@ -1270,7 +1263,7 @@ body.split-side .split-pane {
 }
 /* the row under the header stays, so the notes start below it */
 body.split-side.bars-away .split-pane {
-  top: calc(env(safe-area-inset-top) + var(--top-h, 0px) - var(--top-slide, 0px));
+  top: calc(var(--top-clear) + var(--top-h, 0px) - var(--top-slide, 0px));
 }
 body.split-side .sp-bar {
   top: 0;

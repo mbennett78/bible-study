@@ -51,11 +51,13 @@ export const MORE_NOTES = {
       { id: "views", title: "Scholars and views", items: [
         { head: "A prophecy only of Jesus", who: "Direct prophecy", src: ["motyer"], text: "Some scholars read 7:14 as pointing only to the virgin birth of Christ. They note that God calls it a sign \"whether from the depths of Sheol or the heights of heaven,\" that the child is called \"God with us,\" and that the same child appears again as \"Mighty God\" in 9:6. An ordinary birth would hardly be such a sign." },
         { head: "A sign then, fulfilled fully in Jesus", who: "Double fulfillment", src: ["oswalt", "france"], text: "Others hold that a child was born in Ahaz's day as a near sign (7:16 ties the timing to that child's growing up), and that the promise was filled to the full in Jesus, as Matthew says. Some suggest Isaiah's own son (8:3) or a son of Ahaz, Hezekiah." },
-        { head: "Where they agree", part: "agree", src: ["oswalt", "motyer"], text: "Careful readers agree that Isaiah spoke a real word to a real king in a real crisis, that the promise reaches beyond Ahaz to the coming King of chapters 9 and 11, and that Matthew rightly sees it fulfilled in Jesus, born of the virgin Mary: God with us." },
+        { head: "Where they agree", part: "agree", src: ["oswalt", "motyer"], text: "These Christian readers agree that Isaiah spoke a real word to a real king in a real crisis, that the promise reaches beyond Ahaz to the coming King of chapters 9 and 11, and that it was fulfilled in Jesus, as Matthew says, born of the virgin Mary: God with us." },
         { head: "Where they differ", part: "differ", src: [], text: "One view says Isaiah was speaking only about Jesus. The other says a child born in Ahaz's own day was the first sign, and Jesus was the full one." },
+        { head: "What Jewish teachers say about this child", other: true, src: ["web_aish_almah"], text: "Jewish teachers say that the Hebrew word almah means a young woman, and doesn't say whether she is a virgin. They say that the child was born in King Ahaz's own time, as a sign to him, and that the verse is not about Jesus. Christians believe that it points to Jesus, born of the virgin Mary (Matthew 1:22-23)." },
       ] },
     ],
-    sources: { oswalt: OSWALT1, motyer: MOTYER, halot: HALOT, france: FRANCE, tiglath: TIGLATH },
+    sources: {
+      web_aish_almah: { text: "Does Isaiah 7:14 Refer to a Virgin Birth?, Aish", url: "https://aish.com/does-isaiah-714-refer-to-a-virgin-birth/" }, oswalt: OSWALT1, motyer: MOTYER, halot: HALOT, france: FRANCE, tiglath: TIGLATH },
   },
 
   "ISA.9": {

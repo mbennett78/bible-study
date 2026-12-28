@@ -12,7 +12,7 @@ import { linkRefs } from "./scripture-links.js";
 let placesData = null;
 
 // Loads the list of Bible places, once.
-function loadPlaces() {
+export function loadPlaces() {
   if (!placesData)
     placesData = fetch("data/places.json")
       .then((r) => (r.ok ? r.json() : null))
