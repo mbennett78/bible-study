@@ -24,6 +24,7 @@ export default {
     { v: [21, 28], head: "A voice with authority",
       text: "On the Sabbath Jesus teaches in the synagogue at Capernaum. A troubled man cries out, and Jesus frees him with a few words. People had never heard teaching that could do that. Background describes this synagogue.",
       old: [
+        ["clarke", "His authority was \"from God, to do what he was doing.\""],
         ["moody", "\"There is an awful possibility of being 'astonished,' without being convinced.\""],
       ],
     },
@@ -311,7 +312,9 @@ export default {
   8: [
     { v: [1, 10], head: "Bread for four thousand",
       text: "This time the crowd has been with Him three days, probably in an area where many weren't Jewish. He worries about them fainting on the way home. Seven loaves are enough.",
-      old: [],
+      old: [
+        ["mhenry", "\"Christ knows and considers our frame.\""],
+      ],
       today: [{ who: "David Guzik", say: "This time Jesus asked the disciples to give up their own food. They handed Him the little they had, and He fed the crowd with it.", url: "https://enduringword.com/bible-commentary/mark-8/" }],
     },
     { v: [11, 21], head: "Do you not yet understand?",
@@ -431,6 +434,7 @@ export default {
     { v: [46, 52], head: "What do you want Me to do for you?",
       text: "Bartimaeus is blind and begging, and he shouts louder when he is told to hush. Jesus stops. He asks the same question He had asked James and John. Bartimaeus knows exactly what he needs. Background describes the road from Jericho.",
       old: [
+        ["mhenry", "\"Christ encouraged him to hope that he should find mercy.\""],
         ["gill", "He hears Bartimaeus call Jesus the \"great master in Israel, and Lord, of the whole world.\""],
       ],
     },
@@ -561,6 +565,7 @@ export default {
     { v: [22, 26], head: "This is My body",
       text: "During the Passover meal, which remembered how God set Israel free, Jesus gives bread and wine a new meaning. His blood is \"this is My blood of the covenant, which is poured out for many.\" Matthew 26 has more on how Christians understand these words.",
       old: [
+        ["mhenry", "\"How comfortable is this to poor repenting sinners, that the blood of Christ is shed for many!\""],
         ["fourfold", "Jesus \"makes the cup the symbol of that blood.\""],
       ],
     },
@@ -589,6 +594,7 @@ export default {
     { v: [66, 72], head: "Peter broke down",
       text: "Peter had followed at a distance and was warming himself by the fire. Three times he says that he doesn't know Jesus. When the rooster crows he remembers, and he weeps. Mark may have heard this from Peter himself, who didn't hide it.",
       old: [
+        ["mhenry", "\"It is not a transient thought of that which is humbling, that will suffice, but we must dwell upon it.\""],
         ["fourfold", "He \"remembered the loving tenderness of Jesus.\""],
       ],
     },
@@ -621,6 +627,7 @@ export default {
     { v: [40, 47], head: "They watched from a distance",
       text: "The women who had cared for Him in Galilee stay to the end. Joseph of Arimathea \"boldly went to Pilate\" and asks for the body. Two of the women see where He is laid, and so they know where to come on Sunday.",
       old: [
+        ["mhenry", "\"Every circumstance of Christ's dying was marvellous.\""],
         ["gill", "Joseph was waiting \"for the coming and kingdom of the Messiah.\""],
       ],
     },
@@ -629,6 +636,7 @@ export default {
     { v: [1, 4], head: "Who will roll the stone away?",
       text: "Three women come at sunrise with spices. They are worried about the stone, and they go anyway. When they look up, it has already been moved. Background tells about stones like this.",
       old: [
+        ["mhenry", "\"The respect which others have showed to Christ's name, should not hinder us from showing our respect to it.\""],
         ["gill", "The sight was a \"matter of rejoicing to them.\""],
       ],
     },

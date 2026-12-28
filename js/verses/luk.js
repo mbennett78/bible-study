@@ -123,6 +123,7 @@ export default {
     { v: [39, 40], head: "He grew",
       text: "Jesus grew up in a small town the way children do, getting stronger and wiser. God the Son truly became one of us.",
       old: [
+        ["clarke", "\"The reader should never forget that Jesus was perfect man, as well as God.\""],
         ["johnson", "He was \"a child that grew in heart, in intellect, in size, in grace.\""],
       ],
     },
@@ -154,6 +155,7 @@ export default {
     { v: [15, 20], head: "One who is mightier",
       text: "People wonder if John is the Messiah. He says that he isn't fit to untie the sandals of the One who is coming. John tells the truth to a king, too, and goes to prison for it.",
       old: [
+        ["mhenry", "\"When we press duty upon people, we must direct them to Christ.\""],
         ["jfb", "\"Beautiful spirit, distinguishing this servant of Christ throughout!\""],
       ],
     },
@@ -203,6 +205,7 @@ export default {
     { v: [38, 41], head: "He laid His hands on each one",
       text: "Peter's mother-in-law is healed and gets right up to look after everybody. At sunset the whole town brings its sick. Jesus doesn't wave at the crowd. He touches each person.",
       old: [
+        ["mhenry", "\"We must study to be grateful to those that have prayed for us.\""],
         ["clarke", "\"As soon as Peter began to follow Christ, his family began to benefit by it.\""],
       ],
     },
@@ -228,6 +231,7 @@ export default {
     { v: [12, 16], head: "I am willing",
       text: "A man covered with leprosy is sure that Jesus can. He isn't sure that Jesus wants to. Jesus touches him and says, \"I am willing.\" Then He goes off alone to pray.",
       old: [
+        ["mhenry", "\"We shall find him all-sufficient, and able to heal and cleanse us.\""],
         ["gill", "He went that He \"might have an opportunity for private prayer to God.\""],
       ],
     },
@@ -257,7 +261,9 @@ export default {
   6: [
     { v: [1, 11], head: "A day for doing good",
       text: "Twice Jesus is watched on the Sabbath, once over a handful of grain and once over a man's withered hand. He asks whether it is a day to do good or to do harm. Then He heals him.",
-      old: [],
+      old: [
+        ["mhenry", "\"How well is it for us that men are not to be our judges, and that Christ will be our Advocate!\""],
+      ],
       today: [{ who: "T. R. Applebury", say: "It was as simple as that: the man stretched out his hand, and it was well. The Sabbath was a good day for doing good.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [12, 16], head: "All night in prayer",
@@ -402,6 +408,7 @@ export default {
     { v: [23, 27], head: "Daily",
       text: "Luke is the one who adds the word \"daily.\" Following Jesus isn't one brave moment. It is choosing Him again each morning.",
       old: [
+        ["mhenry", "\"We must prefer the salvation and happiness of our souls before any secular concern whatsoever.\""],
         ["fourfold", "\"The cross is a symbol for duty which is to be performed.\""],
       ],
     },
@@ -438,6 +445,7 @@ export default {
     { v: [57, 62], head: "Hand to the plow",
       text: "Three people want to follow Jesus, and each has something that comes first. He is honest with them about the cost.",
       old: [
+        ["mhenry", "\"We may well be content to fare as Christ did.\""],
         ["johnson", "\"The plowman must look ahead instead of back.\""],
       ],
     },
@@ -588,7 +596,9 @@ export default {
     },
     { v: [10, 17], head: "She stood up straight",
       text: "A woman has been bent over for eighteen years. Jesus sees her, calls her over and calls her a daughter of Abraham. When someone objects to the day, He reminds them that they would water a donkey.",
+      agree: "Jesus did this woman real good.",
       old: [
+        ["clarke", "\"Her soul partook of the good done to her body.\""],
         ["fourfold", "\"He had blessed the woman instead of an ox.\""],
       ],
     },
@@ -626,6 +636,7 @@ export default {
     { v: [12, 14], head: "Guests who can't pay you back",
       text: "It is easy to invite people who will invite us. Jesus says to invite those who can't. God will take care of the rest.",
       old: [
+        ["mhenry", "The kindness that \"Christ's gospel gives to the poor should engage us to be charitable to them.\""],
         ["johnson", "\"To give dinners for the sake of earthly reward is worldly.\""],
       ],
     },
@@ -795,6 +806,7 @@ export default {
     { v: [35, 43], head: "What do you want Me to do for you?",
       text: "A blind man by the road shouts for Jesus. People tell him to be quiet, so he shouts louder. Jesus stops and asks him what he wants.",
       old: [
+        ["jfb", "Jesus asked the question \"to draw out their faith in Him.\""],
         ["mhenry", "\"Christ has more tenderness and compassion for distressed supplicants than any of his followers have.\""],
       ],
     },
@@ -912,6 +924,7 @@ export default {
     { v: [14, 23], head: "Given for you",
       text: "Jesus has been longing to eat this meal with them. He gives them bread and a cup, and says, \"This is My body, given for you; do this in remembrance of Me.\" Matthew 26 tells how different churches understand it.",
       old: [
+        ["clarke", "\"Such love did the holy Jesus bear to the human race.\""],
         ["gill", "He \"gave it to his disciples, bidding them drink of it.\""],
       ],
     },
@@ -943,6 +956,7 @@ export default {
     { v: [39, 46], head: "Not My will, but Yours",
       text: "Jesus kneels and asks His Father if there is another way. An angel gives Him strength. His sweat is like drops of blood. Then He gets up and goes. Some old copies don't have verses 43 and 44.",
       old: [
+        ["mhenry", "\"There appeared to him an angel from heaven, strengthening him.\""],
         ["johnson", "It \"portrays, as language could not, the agony of our Lord's struggle.\""],
       ],
     },
