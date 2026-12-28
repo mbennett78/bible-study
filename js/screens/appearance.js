@@ -44,9 +44,11 @@ function applyButtonColor() {
     c = (BUTTON_COLORS.find(([v]) => v && v === store.get("buttonColor")) || [])[2];
   root.style.removeProperty("--accent");
   root.style.removeProperty("--accent-soft");
+  root.style.removeProperty("--button-art");
   root.style.setProperty("--look-accent", getComputedStyle(root).getPropertyValue("--accent").trim()); // for the "look's own" swatch
   if (!c) return;
   root.style.setProperty("--accent", c);
+  root.style.setProperty("--button-art", "none"); // their color, without the look's own finish
   root.style.setProperty("--accent-soft", `color-mix(in srgb, ${c} 12%, #fffdf8)`);
 }
 

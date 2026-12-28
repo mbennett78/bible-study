@@ -88,10 +88,6 @@
 :root[data-style="classic2"] .classic-strip .cl-cross rect { fill: #3a2c22; }
 :root[data-style="classic2"] .classic-flourish .cl-cross rect { fill: #8a96a8; }
 :root[data-style="classic2"] .cl-birds .m-bird { stroke: #2c3e5c; }
-:root[data-style="classic2"] .vine { opacity: .5; }
-:root[data-style="classic2"] .vine .leaf { fill: #8a96a8; }
-:root[data-style="classic"] .vine { opacity: .5; }
-:root[data-style="classic"] .vine .leaf { fill: #8f8a80; }
 :root[data-still] .reader { font-family: var(--serif); }
 :root[data-still] .notes-card { border-top: 3px solid var(--accent); }
 @media (prefers-color-scheme: dark) {
@@ -273,10 +269,6 @@
 :root[data-style="nativity"] .notes-card, :root[data-style="christmas"] .notes-card {
   border-top: 3px solid var(--gold);
 }
-:root[data-style="nativity"] .vine .leaf { fill: #7b7a5e; }
-:root[data-style="christmas"] .vine .leaf { fill: #3f6b4f; }
-:root[data-style="easter"] .vine .leaf { fill: #9aa889; }
-:root[data-style="fall"] .vine .leaf { fill: #b9773c; }
 
 /* Classic 2: the loaves and fish, softly lit; the light breathes gently in Lively pictures. */
 .lf-loaf { fill: #c99a5b; stroke: #8a6236; stroke-width: .8; }
@@ -322,8 +314,6 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
-:root[data-style="classic3"] .vine { opacity: .45; }
-:root[data-style="classic3"] .vine .leaf { fill: #a3967f; }
 :root[data-style="classic3"] .cl-cross rect { fill: #6b5238; }
 :root[data-style="classic3"] .cl-leaf { fill: #9a9a7c; stroke: #77775c; }
 :root[data-style="classic3"] .notes-card { border-color: var(--gold); }
@@ -425,8 +415,6 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
-:root[data-style="classic4"] .vine { opacity: .35; }
-:root[data-style="classic4"] .vine .leaf { fill: #5d6f8f; }
 :root[data-style="classic4"] .cl-cross rect { fill: #1f3355; }
 :root[data-style="classic4"] .cl-leaf { fill: #7f8ea8; stroke: #5d6f8f; }
 :root[data-style="classic4"] .notes-card { border-color: var(--gold); }
@@ -537,8 +525,6 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --far-hill: #6a6470;
   color-scheme: light;
 }
-:root[data-style="summit"] .vine { opacity: .3; }
-:root[data-style="summit"] .vine .leaf { fill: #5a6172; }
 :root[data-style="summit"] .cl-cross rect { fill: #1c2230; }
 :root[data-style="summit"] .cl-leaf { fill: #7d8494; stroke: #5a6172; }
 :root[data-style="summit"] .notes-card { border-color: var(--gold); }
@@ -610,10 +596,6 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
-:root[data-style="chapel"] .vine { opacity: .35; }
-:root[data-style="chapel"] .vine .leaf { fill: #8f9a7c; }
-:root[data-style="lighthouse"] .vine { opacity: .3; }
-:root[data-style="lighthouse"] .vine .leaf { fill: #7f95a3; }
 :root[data-style="chapel"] .notes-card, :root[data-style="lighthouse"] .notes-card {
   border-color: var(--gold);
 }
@@ -663,34 +645,35 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --far-hill: #7d7c9c;
   color-scheme: light;
 }
-:root[data-style="peacocks"] .vine .leaf { fill: #4f7a5c; }
 :root[data-style="peacocks"] .cl-leaf { fill: #4f7a5c; stroke: #2f5f50; }
 :root[data-style="peacocks"] .cl-cross rect { fill: #0b2f35; }
 
-/* Country Farms: dark chocolate, sage and wheat gold */
+/* Country Farms: fence brown, barn red, meadow green, bluebonnet blue and sunset gold */
 :root[data-style="farms"] {
-  --page: #403326;
-  --page-deep: #30261c;
-  --on-page: #faf5e8;
-  --on-page-muted: #d8cdb6;
-  --bg: #fcf9f0;
-  --surface: #ffffff;
-  --text: #382e24;
-  --muted: #665a4b;
-  --line: #e5dcc8;
-  --accent: #55633f;
-  --accent-soft: #eef0e2;
-  --warm: #96683a;
-  --gold: #c6a46b;
-  --verse: #8a8268;
+  --page: #46331f;
+  --page-deep: #322313;
+  --on-page: #fdf3dc;
+  --on-page-muted: #dccdab;
+  --bg: #fdf4e0;
+  --surface: #fffcf4;
+  --text: #33271a;
+  --muted: #62543f;
+  --line: #e6d6b2;
+  --accent: #7f2c20;
+  --accent-soft: #f8e6c4;
+  --warm: #9c4a26;
+  --gold: #d9a441;
+  --verse: #7d6a45;
   --sky-top: #bccbe0;
   --sky-low: #f5dfbd;
   --far-hill: #8a94a0;
+  /* The barn's boards, for the big buttons, and the meadow, for Today */
+  --button-art: repeating-linear-gradient(90deg, rgb(0 0 0 / .16) 0 1.5px, transparent 1.5px 21px), linear-gradient(180deg, #96382a, #74261b);
+  --card-art: linear-gradient(120deg, #44561f, #5a6a2c 55%, #3f501f);
   color-scheme: light;
 }
-:root[data-style="farms"] .vine .leaf { fill: #8b9670; }
-:root[data-style="farms"] .cl-leaf { fill: #8b9670; stroke: #6b7752; }
-:root[data-style="farms"] .cl-cross rect { fill: #4a3a2b; }
+:root[data-style="farms"] .cl-leaf { fill: #7f8f4a; stroke: #5a6a2c; }
+:root[data-style="farms"] .cl-cross rect { fill: #46331f; }
 
 /* Crosses, painted: olive, weathered wood and sunrise gold */
 :root[data-style="sunrise"] {
@@ -713,7 +696,6 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --far-hill: #9a8a94;
   color-scheme: light;
 }
-:root[data-style="sunrise"] .vine .leaf { fill: #9a9a72; }
 :root[data-style="sunrise"] .cl-leaf { fill: #9a9a72; stroke: #777750; }
 :root[data-style="sunrise"] .cl-cross rect { fill: #5b4c3b; }
 
@@ -738,7 +720,6 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --far-hill: #7d8f98;
   color-scheme: light;
 }
-:root[data-style="woodland"] .vine .leaf { fill: #7f9580; }
 :root[data-style="woodland"] .cl-leaf { fill: #7f9580; stroke: #596d61; }
 :root[data-style="woodland"] .cl-cross rect { fill: #2b3f39; }
 
@@ -763,14 +744,193 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --far-hill: #9a93a8;
   color-scheme: light;
 }
-:root[data-style="roses"] .vine .leaf { fill: #94a088; }
 :root[data-style="roses"] .cl-leaf { fill: #94a088; stroke: #6f7e66; }
 :root[data-style="roses"] .cl-cross rect { fill: #533b44; }
 
-:root:is([data-style="peacocks"], [data-style="farms"], [data-style="sunrise"], [data-style="woodland"], [data-style="roses"]) .vine { opacity: .35; }
 :root:is([data-style="peacocks"], [data-style="farms"], [data-style="sunrise"], [data-style="woodland"], [data-style="roses"]) .notes-card { border-color: var(--gold); }
 .landscape-scene.whole-scene { aspect-ratio: 3 / 2; height: auto; }
 .landscape-scene.extra-wide-scene { aspect-ratio: 360 / 151; height: auto; }
+
+/* ---------- A look's painting carried onto every page ----------
+   Each look names its --painting. It shows softly at the top and bottom of every page, and the
+   header melts into the page. The border down both sides is cut from the same painting
+   (tools/make-look-edges.py). A dark painting gets a thicker --veil, so words stay easy to read, and
+   --tall is a painting's height as a share of its width, when it isn't two thirds.
+   Purple Flowers, where the idea began, has its own version above. */
+:root[data-style="classic"] {
+  --painting: url(../img/looks/pages/classic.webp);
+  --tall: .47;
+}
+:root[data-style="classic2"] {
+  --painting: url(../img/looks/pages/classic2.webp);
+  --tall: .47;
+}
+:root[data-style="easter"] {
+  --painting: url(../img/looks/pages/easter.webp);
+  --tall: .47;
+  --edge-left: url(../img/looks/edges/easter-left.webp);
+  --edge-right: url(../img/looks/edges/easter-right.webp);
+}
+:root[data-style="fall"] {
+  --painting: url(../img/looks/pages/fall.webp);
+  --tall: .47;
+  --edge-left: url(../img/looks/edges/fall-left.webp);
+  --edge-right: url(../img/looks/edges/fall-right.webp);
+}
+:root[data-style="christmas"] {
+  --painting: url(../img/looks/pages/christmas.webp);
+  --tall: .47;
+  --edge-left: url(../img/looks/edges/christmas-left.webp);
+  --edge-right: url(../img/looks/edges/christmas-right.webp);
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="masculine"] {
+  --painting: url(../img/looks/pages/masculine.webp);
+  --tall: .47;
+  --edge-left: url(../img/looks/edges/masculine-left.webp);
+  --edge-right: url(../img/looks/edges/masculine-right.webp);
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="animated"] {
+  --painting: url(../img/looks/pages/animated.webp);
+  --tall: .47;
+  --edge-left: url(../img/looks/edges/animated-left.webp);
+  --edge-right: url(../img/looks/edges/animated-right.webp);
+}
+:root[data-style="nativity"] {
+  --painting: url(../img/looks/pages/nativity.webp);
+  --tall: .47;
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="classic3"] {
+  --painting: url(../img/looks/roberts-jerusalem-south.jpg);
+  --edge-left: url(../img/looks/edges/classic3-left.webp);
+  --edge-right: url(../img/looks/edges/classic3-right.webp);
+}
+:root[data-style="classic4"] {
+  --painting: url(../img/looks/evening-lake.jpg);
+  --tall: .62;
+  --edge-left: url(../img/looks/edges/classic4-left.webp);
+  --edge-right: url(../img/looks/edges/classic4-right.webp);
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="summit"] {
+  --painting: url(../img/looks/summit.jpg);
+  --tall: .56;
+  --edge-left: url(../img/looks/edges/summit-left.webp);
+  --edge-right: url(../img/looks/edges/summit-right.webp);
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="chapel"] {
+  --painting: url(../img/looks/chapel.jpg);
+  --tall: .56;
+  --edge-left: url(../img/looks/edges/chapel-left.webp);
+  --edge-right: url(../img/looks/edges/chapel-right.webp);
+}
+:root[data-style="lighthouse"] {
+  --painting: url(../img/looks/lighthouse.jpg);
+  --tall: .56;
+  --edge-left: url(../img/looks/edges/lighthouse-left.webp);
+  --edge-right: url(../img/looks/edges/lighthouse-right.webp);
+}
+:root[data-style="peacocks"] {
+  --painting: url(../img/looks/peacocks.webp);
+  --edge-left: url(../img/looks/edges/peacocks-left.webp);
+  --edge-right: url(../img/looks/edges/peacocks-right.webp);
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="farms"] {
+  --painting: url(../img/looks/country-farms.webp);
+  --edge-left: url(../img/looks/edges/farms-left.webp);
+  --edge-right: url(../img/looks/edges/farms-right.webp);
+}
+:root[data-style="sunrise"] {
+  --painting: url(../img/looks/three-crosses.webp);
+  --tall: .41;
+  --edge-left: url(../img/looks/edges/sunrise-left.webp);
+  --edge-right: url(../img/looks/edges/sunrise-right.webp);
+}
+:root[data-style="woodland"] {
+  --painting: url(../img/looks/woodland-trail.webp);
+  --edge-left: url(../img/looks/edges/woodland-left.webp);
+  --edge-right: url(../img/looks/edges/woodland-right.webp);
+  --veil-top: .76;
+  --veil-end: .5;
+}
+:root[data-style="roses"] {
+  --painting: url(../img/looks/rose-courtyard.webp);
+  --edge-left: url(../img/looks/edges/roses-left.webp);
+  --edge-right: url(../img/looks/edges/roses-right.webp);
+}
+:root[data-style="seasons"] { --painting: var(--season-img, none); --tall: .56; }
+@media (min-width: 700px) { :root { --sides: 130px; } }
+
+:root:not([data-style="golden"], [data-graphics="none"]) {
+  & .view {
+    --veil: var(--veil-top, .62);
+    --melt: min((100vw - var(--sides, 60px)) * var(--tall, .66), 420px); /* where the painting is gone: just inside its own edge */
+    padding-bottom: clamp(90px, 26vw, 190px);
+    background:
+      linear-gradient(color-mix(in srgb, var(--bg) calc(var(--veil) * 100%), transparent), var(--bg) var(--melt), var(--bg) calc(100% - var(--melt)), color-mix(in srgb, var(--bg) calc(var(--veil-end, .3) * 100%), transparent)),
+      var(--painting) center top / 100% auto no-repeat,
+      var(--painting) center bottom / 100% auto no-repeat,
+      var(--bg);
+  }
+  /* Under a header the page starts plain, so the painting never shows twice in one place. */
+  & .view:has(.scene-band, .nat-scene) { --veil: 1; }
+  & .corner-sprig { display: none; }
+  & :is(.open-bible, .mybible-go, .listen-play) {
+    background: var(--button-art, linear-gradient(180deg, color-mix(in srgb, var(--accent) 94%, #fff), var(--accent))) var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--gold);
+  }
+  & .daily-card .dy-head { background: var(--card-art, linear-gradient(120deg, var(--page-deep), var(--page) 55%, var(--page-deep))); }
+  & :is(.daily-card, .listen-bar, .open-bible, .mybible-go, .notes-card) { border-color: var(--gold); }
+  & .topbar { background: linear-gradient(180deg, var(--page-deep), var(--page)); }
+  & .tabbar { background: linear-gradient(0deg, var(--page-deep), var(--page)); border-color: var(--gold); }
+  & .visit-line {
+    width: fit-content;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+  }
+  & #copyright:not(:empty) { padding: 8px 12px; border-radius: 12px; background: var(--surface); }
+}
+/* The painted border. Crosses and Fish Basket keep the olive branches from their pictures. */
+:root:not([data-style="golden"], [data-graphics="none"]):not(:is([data-style="classic"], [data-style="classic2"], [data-style="nativity"], [data-style="seasons"])) {
+  & .vine {
+    width: 26px;
+    opacity: 1;
+    background: linear-gradient(90deg, transparent 60%, rgb(0 0 0 / .4)), var(--edge-left) left top / 100% auto repeat-y;
+  }
+  & .vine > * { display: none; }
+  & .vine-right {
+    transform: none;
+    background: linear-gradient(270deg, transparent 60%, rgb(0 0 0 / .4)), var(--edge-right) left top / 100% auto repeat-y;
+  }
+}
+:root:is([data-style="classic"], [data-style="classic2"]) .vine { opacity: 1; }
+:root[data-style="classic"] .vine .leaf { fill: #8f9d7a; }
+:root[data-style="classic2"] .vine .leaf { fill: #7fa0a3; }
+
+/* No hard line under a header: phones melt the picture itself, wider screens the band around it. */
+@media (max-width: 699.98px), (max-height: 499.98px) {
+  .view :is(.scene-band > .scene, .nat-scene, .landscape-scene):not(.look-preview .scene):not(.print-book .scene) {
+    -webkit-mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+}
+@media (min-width: 700px) {
+  .view :is(.scene-band, .nat-scene, .landscape-scene:not(.scene-band > *)):not(.look-preview *):not(.print-book *) {
+    -webkit-mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+}
 
 /* ---------- Button color choice (Settings, Bible Appearance) ---------- */
 .btn-colors button { display: inline-flex; align-items: center; gap: 6px; }

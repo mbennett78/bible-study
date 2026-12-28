@@ -6,6 +6,8 @@ when something on the page needs them.
 | Folder | What's in it | Where it's used |
 | --- | --- | --- |
 | `looks/` | One painting for each painted look (theme), and four David Roberts lithographs (`roberts-…`, 1839) for Holy Land | `js/art/art.js`, `styles/looks.css` |
+| `looks/edges/` | The border down each side of the screen, cut from that look's own picture by `tools/make-look-edges.py` | `styles/looks.css` |
+| `looks/pages/` | Pictures of the drawn looks' headers, shown softly behind their pages. `tools/make-look-pages.mjs` takes them, then `tools/make-look-edges.py` shrinks them | `styles/looks.css` |
 | `nativity/` | The Nativity look and Christmas card, in layers so the star can sparkle: the land, the star and the borders. `tools/paint-nativity.py` cuts them from the full artwork | `js/art/art.js`, `js/art/christmas.js`, `styles/looks.css` |
 | `season/` | The paintings of the look that changes through the year | `seasonSrc()` in `js/art/art.js` |
 | `holidays/` | Characters, frames and trims for the games, one folder per season. `…-lids` is the same character with its eyes closed, so it can blink | `js/games/season-art.js` |
