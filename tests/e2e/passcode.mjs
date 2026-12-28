@@ -91,7 +91,7 @@ try {
   await page.evaluate(() => window.scrollBy(0, 160));
   check(
     "locked: search and print are put away too",
-    !(await page.isVisible("#journalSearch")) && !(await page.isVisible("#makeBook")),
+    !(await page.isVisible("#journalSearch")) && !(await page.isVisible(".keepsake-row")),
   );
   await shot("lock-screen");
   await page.click("#journalList .kp-forgot");
