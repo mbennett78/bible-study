@@ -9,6 +9,7 @@ import { setLastY } from "./navigation.js";
 import { artBeside, holdLine } from "./place.js";
 import { openChapter } from "./reader.js";
 import { foldForStory } from "./resources.js";
+import { initStoryFull, isFull, wholePicture } from "./story-full.js";
 import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
 
 const book = () => $("#passageArt:not([hidden]) .turning");
@@ -56,6 +57,7 @@ function turnTo(el, to) {
     );
   }
   label(el);
+  wholePicture();
   if (!isStill()) $(".story-words").animate(POP, { duration: 320, easing: "cubic-bezier(.3, 1.5, .5, 1)" });
 }
 
@@ -112,7 +114,7 @@ function showStory() {
 // study buttons are just above it.
 export function openAtStory() {
   const art = $("#passageArt.pinned:not([hidden])");
-  if (!art || !verseMarkEls().length || pictureMode() === "none" || window.scrollY > 4) return;
+  if (isFull() || !art || !verseMarkEls().length || pictureMode() === "none" || window.scrollY > 4) return;
   if (document.body.classList.contains("split-on")) return;
   window.scrollBy(
     0,
@@ -137,6 +139,12 @@ function roomLeft() {
 
 function goTo(el, to) {
   turnTo(el, to);
+  if (isFull()) return; // the page catches up when the story closes
+  bringVerses(el, to);
+}
+
+// Moves the text to the verses of page `to`.
+function bringVerses(el, to) {
   holding = Date.now() + 1200;
   const from = Number(pagesOf(el)[to]?.dataset.from);
   const mark = from && verseMarkEls().find((m) => markNum(m) === from);
@@ -161,7 +169,7 @@ const pageFor = (el, verse) => pagesOf(el).findIndex((p) => verse >= p.dataset.f
 // The page for the first verse showing under the picture.
 function follow() {
   const el = book();
-  if (!el || Date.now() < holding || !stays()) return;
+  if (!el || isFull() || Date.now() < holding || !stays()) return;
   const line = holdLine();
   const mark = verseMarkEls().findLast((m) => m.getBoundingClientRect().top < line + 56);
   const verse = (mark && markNum(mark)) || 1;
@@ -193,7 +201,20 @@ export function storyReady() {
   if (el) label(el);
 }
 
+// Back from full screen: the text comes to the page the story is on.
+function backOnPage() {
+  const el = book();
+  const at = el ? pagesOf(el).findIndex((p) => p.classList.contains("now")) : 0;
+  if (at > 0) {
+    bringVerses(el, at);
+    return;
+  }
+  window.scrollTo(0, 0);
+  openAtStory();
+}
+
 export function initStoryPages() {
+  initStoryFull(backOnPage);
   // Marking a word or a verse rewrites the text, so the pale verses are worked out again.
   let fading = 0;
   new MutationObserver(() => {
@@ -209,7 +230,7 @@ export function initStoryPages() {
     const more = e.target.closest?.("[data-story]");
     if (more) {
       const [id, chapter] = more.dataset.story.split(".");
-      openChapter(id, Number(chapter)).then(showStory);
+      openChapter(id, Number(chapter)).then(() => (isFull() ? wholePicture() : showStory()));
       return;
     }
     const turn = e.target.closest?.("[data-turn]");
