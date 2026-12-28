@@ -29,6 +29,7 @@ export default {
   3: [
     { v: [1, 17], head: "The peace offering",
       text: "This gift is a way to say thank you and to enjoy being at peace with God. It is shared, a little like a meal together.",
+      agree: "The peace offering makes us think of Jesus, who gives us peace with God.",
       old: [
         ["moody", "He sees the peace offering as a picture of \"Christ our peace.\""],
       ],
@@ -48,6 +49,7 @@ export default {
     },
     { v: [27, 35], head: "An ordinary person",
       text: "Again and again the chapter says, \"and he will be forgiven.\" God wants to forgive.",
+      agree: "Everyone does wrong, and we need God's help with it.",
       old: [
         ["moody", "He sees the sin offering as a picture of \"Christ the sin-bearer.\""],
       ],
@@ -183,6 +185,7 @@ export default {
   14: [
     { v: [1, 32], head: "Welcome home",
       text: "When someone gets well, there is a special way to bring them back. One bird dies and one flies free.",
+      agree: "The bird that flies free makes people think of Jesus rising from the dead.",
       old: [
         ["moody", "\"One bird loosed — Christ risen and ascended on high.\""],
         ["gill", "It was \"a token of the freedom of the leper.\""],
@@ -262,6 +265,7 @@ export default {
     },
     { v: [9, 18], head: "Love your neighbor",
       text: "Leave some food in your field for poor people. Pay workers on time. Don't trick someone who can't see or hear. Then come the famous words: \"love your neighbor as yourself.\"",
+      agree: "God cares about people, and He wants us to care about them too.",
       old: [
         ["gill", "God shows \"concern for the poor, and that he is the father and patron of them.\""],
       ],

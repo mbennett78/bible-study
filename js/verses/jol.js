@@ -26,6 +26,7 @@ export default {
     },
     { v: [12, 17], head: "Tear your heart",
       text: "In those days people tore their clothes when they were sad. God says, \"Rend your hearts and not your garments.\" He's kind and slow to get angry, and He loves to forgive.",
+      agree: "Being sorry has to be real, on the inside.",
       old: [
         ["spurgeon", "Tearing your clothes is easy, but \"to feel true repentance is far more difficult.\""],
         ["gill", "we can come \"in the view of pardoning grace and mercy.\""],

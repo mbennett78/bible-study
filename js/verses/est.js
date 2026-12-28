@@ -41,6 +41,7 @@ export default {
   4: [
     { v: [1, 17], head: "For such a time as this",
       text: "Mordecai asks Esther to go to the king. She could die for it. He says that maybe she became queen for a time like this. She asks everyone to fast for three days, and she says that she'll go.",
+      agree: "God may have put you where you are for a reason.",
       old: [
         ["wesley", "\"We should every one of us consider, for what end God has put us in the place where we are?\""],
         ["gill", "Esther asked everyone to fast. \"Prayer was the principal thing, fasting only an accessory to it.\""],
@@ -57,6 +58,7 @@ export default {
     },
     { v: [9, 14], head: "Haman can't be happy",
       text: "Haman has money, a big family and an invitation from the queen, but one man won't bow to him. He builds a place to hang Mordecai.",
+      agree: "Haman's pride took away his happiness.",
       old: [
         ["gill", "Haman had everything, but Mordecai wouldn't bow. \"This single circumstance spoiled all his joy and pleasure.\""],
       ],

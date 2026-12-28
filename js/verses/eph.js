@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 2], head: "Hello from Paul",
       text: "Paul writes to God's people and wishes them grace and peace. That is how he starts nearly every letter, and he means it.",
+      agree: "Paul calls every one of these Christians a saint.",
       old: [
+        ["clarke", "Saints are \"those who in that place professed Christianity, and were members of the Christian Church.\""],
         ["johnson", "\"All Christians were called saints in the early church.\""],
       ],
     },
@@ -58,7 +60,9 @@ export default {
     },
     { v: [19, 22], head: "You belong in this house",
       text: "Nobody is a stranger here now. We are God's family, and we are like stones being built into a home for Him. Jesus is the cornerstone.",
+      agree: "Jesus holds the whole building together.",
       old: [
+        ["jfb", "\"Christ Himself, the only true Foundation, was the grand subject of their ministry.\""],
         ["johnson", "\"He is the foundation-stone on which the building rests, and the stone of union.\""],
       ],
     },
@@ -176,7 +180,9 @@ export default {
     },
     { v: [5, 9], head: "You both have the same Master",
       text: "Many people in that church were slaves, and slavery was cruel. Paul speaks to them as people who matter. Then he tells the masters to treat them the same way and to stop the threats, because God has no favorites. Paul describes the world they lived in. He isn't calling slavery good.",
+      agree: "Everybody has the same Master in heaven, and He treats people fairly.",
       old: [
+        ["jfb", "\"Christ does not regard such distinctions in His present dealings of grace.\""],
         ["johnson", "\"Christianity at once put Christian masters under restraint.\""],
       ],
     },

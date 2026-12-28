@@ -8,6 +8,7 @@ export default {
     },
     { v: [7, 17], head: "Horses among the trees",
       text: "One night Zechariah sees eight pictures from God. First, riders on horses have looked all over the earth. God tells them that He still loves Jerusalem and that His house will be built.",
+      agree: "This picture was given to comfort God's people.",
       old: [
         ["spurgeon", "God spoke kind and comforting words. We can \"under the darkness still trust in God, for His love burneth towards thee.\""],
         ["gill", "it was given for \"their comfort and encouragement.\""],
@@ -16,7 +17,10 @@ export default {
     },
     { v: [18, 21], head: "Four horns and four workers",
       text: "Four horns stand for the nations that hurt God's people. Four workers come to stop them.",
+      agree: "God's people have enemies, and God sends help.",
       old: [
+        ["mhenry", "\"God calls those to serve the interests of his church whom he either finds, or makes, fit for it.\""],
+        ["jfb", "\"For every enemy of God's people, God has provided a counteracting power.\""],
         ["spurgeon", "There were four horns, because \"the church is attacked from all quarters.\""],
       ],
     },
@@ -24,7 +28,10 @@ export default {
   2: [
     { v: [1, 5], head: "A city without walls",
       text: "A man goes to measure Jerusalem. An angel says that so many people will live there that walls won't fit. God will be like a wall of fire around it.",
-      old: [],
+      agree: "God Himself would keep the city safe.",
+      old: [
+        ["mhenry", "\"It shall be safe, for God himself will be a wall of fire round about it.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "The city would be full to overflowing, and God would keep it safe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_20.htm" }],
     },
     { v: [6, 13], head: "The apple of His eye",
@@ -38,6 +45,7 @@ export default {
   3: [
     { v: [1, 5], head: "Clean clothes",
       text: "Joshua, the high priest, stands in dirty clothes while Satan accuses him. God tells Satan to stop. He takes the dirty clothes away and gives Joshua clean ones.",
+      agree: "God makes His people clean. They don't earn it.",
       old: [
         ["spurgeon", "\"In Joshua the high priest we see a picture of each and every child of God.\""],
       ],
@@ -45,12 +53,17 @@ export default {
     },
     { v: [6, 10], head: "My servant the Branch",
       text: "God promises to send His servant, called the Branch. Many Christians believe that this is Jesus. He'll take away the land's sin in one day, and neighbors will sit together under the fig trees.",
+      agree: "The Branch is Jesus, the Messiah.",
+      old: [
+        ["clarke", "\"The word cannot apply to Zerubbabel, except as a type of Christ.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "The Branch is the Messiah who was coming.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_20.htm" }],
     },
   ],
   4: [
     { v: [1, 7], head: "Not by power",
       text: "Zechariah sees a gold lampstand and two olive trees that keep it full of oil. God says, \"Not by might, nor by power, but by my spirit.\"",
+      agree: "The work gets done by God's Spirit, and not by people's own power.",
       old: [
         ["gill", "It isn't by our own power. He says that \"it is he that begins the work of grace on the heart.\""],
       ],
@@ -58,6 +71,7 @@ export default {
     },
     { v: [8, 14], head: "Small beginnings",
       text: "Zerubbabel started the temple, and he'll finish it. \"Who has despised the day of small things?\" God is glad to see the work begin.",
+      agree: "God can do big things that start out small.",
       old: [
         ["spurgeon", "\"Small things marked the beginning of the work.\""],
         ["wesley", "\"God often chuses weak instruments, to bring about mighty things\" (Chuses is the old spelling of chooses.)"],
@@ -87,6 +101,7 @@ export default {
     },
     { v: [9, 15], head: "A crown for a priest",
       text: "They make a crown and put it on Joshua the priest. Someone called the Branch will build God's temple and be both a priest and a king.",
+      agree: "This crown points ahead to Jesus, the King.",
       old: [
         ["spurgeon", "\"Christ Himself is the builder of His spiritual temple.\""],
         ["gill", "He's \"a King crowned with glory and honour.\""],

@@ -7,6 +7,7 @@ export default {
     },
     { v: [17, 27], head: "A song for Saul and Jonathan",
       text: "David sings about how brave they were. He says only good things about Saul, and he misses Jonathan very much.",
+      agree: "David remembered what was good about Saul, and he forgot the bad.",
       old: [
         ["gill", "David is remembering his friend. \"Many a pleasant hour had they spent together.\""],
         ["meyer", "\"He forgets all he had suffered at the hands of Saul.\""],
@@ -59,6 +60,7 @@ export default {
     },
     { v: [13, 25], head: "He asks again",
       text: "The Philistines come back, and David asks God what to do both times. The second plan is different from the first.",
+      agree: "David asked God what to do every time.",
       old: [
         ["spurgeon", "\"Learn from David to take no step without God.\""],
         ["meyer", "\"The aid which was given yesterday in one form, will be given to-morrow in another.\""],
@@ -117,6 +119,7 @@ export default {
   9: [
     { v: [1, 13], head: "A seat at the table",
       text: "David looks for someone from Saul's family to be kind to, because of Jonathan. He finds Mephibosheth, who can't walk, and he eats with the king every day.",
+      agree: "David was kind to Mephibosheth because he had loved Jonathan.",
       old: [
         ["spurgeon", "Mephibosheth had a place at the table because \"the king could see in his face the features of the beloved Jonathan.\""],
         ["gill", "David did it \"for Jonathan's sake, his dear friend, whose memory was precious to him.\""],
@@ -136,6 +139,7 @@ export default {
   11: [
     { v: [1, 5], head: "David stays home",
       text: "David isn't where he should be. He sees Bathsheba, takes another man's wife, and she is going to have a baby.",
+      agree: "Anyone can be tempted, so be careful when things are easy.",
       old: [
         ["spurgeon", "\"We are never out of the reach of temptation.\""],
         ["meyer", "\"Let us beware of our light, unguarded hours.\""],
@@ -245,6 +249,7 @@ export default {
     },
     { v: [19, 33], head: "My son, my son",
       text: "Two men run with the news. David doesn't care that he won. He only wants to know about his son, and he cries that he wishes he had died in his place.",
+      agree: "David was a father who loved his son, and his heart was broken.",
       old: [
         ["gill", "David was a father first. \"He was greatly troubled, distressed, and grieved.\""],
       ],
@@ -258,6 +263,7 @@ export default {
     },
     { v: [16, 43], head: "People he meets on the way home",
       text: "David forgives Shimei, hears from Mephibosheth, and thanks an old man named Barzillai. The tribes start to argue again.",
+      agree: "David forgave Shimei.",
       old: [
         ["gill", "He tells Shimei \"that he should not die for that offence.\""],
       ],
@@ -280,6 +286,7 @@ export default {
   21: [
     { v: [1, 14], head: "Rizpah",
       text: "Saul had broken an old promise, and seven men from his family die because of it. Rizpah, a mother, stays by them for months. David hears about it and has everyone buried with care. It is a very sad story.",
+      agree: "Rizpah loved her children very much.",
       old: [
         ["spurgeon", "\"Behold how she loved her children!\""],
       ],
@@ -325,6 +332,7 @@ export default {
     },
     { v: [15, 25], head: "It has to cost me something",
       text: "Many people get sick and die, and David asks God to stop. A man offers him everything free, but David pays for it. Later the temple is built in this place.",
+      agree: "David wanted to pay for what he gave to God.",
       old: [
         ["gill", "David would \"give him as much for it as it was worth.\""],
       ],

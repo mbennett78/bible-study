@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 3], head: "The wrong way",
       text: "God tells Jonah to go to Nineveh, a city full of cruel enemies. Jonah gets on a ship going the other way.",
+      agree: "Running away from God doesn't work, and it cost Jonah a lot.",
       old: [
         ["moody", "\"Sin is an expensive business.\" Jonah paid for his ticket, he says, and never got his money back."],
         ["spurgeon", "\"He lost the presence and comfortable enjoyment of God's love.\""],
@@ -19,6 +20,7 @@ export default {
     },
     { v: [17, 17], head: "A great fish",
       text: "God sends a huge fish to swallow Jonah. He's inside for three days and three nights. Jesus talked about this when He spoke of dying and rising again.",
+      agree: "The fish was sent by God.",
       old: [
         ["wesley", "\"God has the command of all his creatures.\""],
       ],
@@ -52,6 +54,7 @@ export default {
     },
     { v: [5, 10], head: "The whole city listens",
       text: "Everyone is sorry, from the king to the smallest person. Even the animals wear rough cloth. God sees that they've turned around, and He doesn't destroy the city.",
+      agree: "The people of Nineveh listened to Jonah and turned around.",
       old: [
         ["gill", "The people of Nineveh believed what Jonah told them. \"Faith came by hearing the word.\""],
         ["wesley", "Jonah's message sounded final. \"There was a reserve with God, on condition of repentance.\""],
@@ -70,6 +73,7 @@ export default {
     },
     { v: [5, 11], head: "The plant and the worm",
       text: "God grows a plant to give Jonah shade, and then a worm eats it. Jonah is sad about the plant. God asks if He shouldn't care about a whole city, with all its children and animals. The book ends with that question.",
+      agree: "God was teaching Jonah to care about other people.",
       old: [
         ["moody", "\"Unbelief in the heart is like the worm in Jonah's gourd — an unseen adversary.\""],
         ["wesley", "God is teaching him \"to be more tender of the life of others.\""],

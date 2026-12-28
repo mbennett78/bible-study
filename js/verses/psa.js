@@ -769,7 +769,9 @@ export default {
     },
     { v: [19, 35], head: "He carries us every day",
       text: "Singers, drummers and leaders from all the tribes walk in the parade together. God carries what is heavy for us, every day.",
+      agree: "God keeps on taking care of His people.",
       old: [
+        ["mhenry", "\"God will not fail the expectations of those who by faith take him for their God.\""],
         ["gill", "He hears good news in God's voice. \"It is a voice of love, grace, and mercy.\""],
       ],
     },
@@ -822,7 +824,9 @@ export default {
   73: [
     { v: [1, 14], head: "It isn't fair",
       text: "Asaph sees that proud people are healthy and rich. He has tried to be good, and he wonders if it was worth it.",
+      agree: "Even people with strong faith have hard questions sometimes.",
       old: [
+        ["mhenry", "\"The faith even of strong believers may sometimes be sorely shaken.\""],
         ["spurgeon", "\"Asaph was a seer, but he could not see when reason left him in the dark.\""],
       ],
     },

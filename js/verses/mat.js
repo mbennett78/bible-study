@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 1], head: "The son of David, the son of Abraham",
       text: "Matthew's first sentence ties Jesus to two old promises. God told Abraham that all nations would be blessed through his family (Genesis 22:18), and told David that his throne would last forever (2 Samuel 7:16). The whole book shows how Jesus keeps both.",
+      agree: "Jesus comes from a royal family.",
       old: [
+        ["clarke", "\"No person ever born could boast, in a direct line, a more illustrious ancestry than Jesus Christ.\""],
         ["moody", "Matthew gives a family tree because \"a king must have a genealogy.\""],
       ],
     },
@@ -24,7 +26,9 @@ export default {
     },
     { v: [18, 19], head: "Joseph's hard choice",
       text: "A betrothal was as binding as a marriage, so Joseph thought his heart had been broken. He could have shamed Mary in public. He planned to part from her quietly instead. Background tells more about what betrothal meant.",
+      agree: "Joseph stopped to think, and he chose to be kind.",
       old: [
+        ["mhenry", "If people thought longer before they judged, \"there would be more of mercy and moderation in them.\""],
         ["fourfold", "\"As a merciful man he did not wish to openly disgrace the one to whom he was so fondly attached.\""],
       ],
     },
@@ -176,7 +180,8 @@ export default {
       agree: "Jesus cared about people's bodies and their hearts.",
       old: [
         ["clarke", "Jesus healed people \"either with a word or a touch; and thus proved that all nature was under his control.\""],
-        ["mhenry", "\"What we hear of Christ from others, should invite us to him.\""],],
+        ["mhenry", "\"What we hear of Christ from others, should invite us to him.\""],
+      ],
     },
   ],
   5: [
@@ -203,13 +208,18 @@ export default {
     },
     { v: [13, 16], head: "Salt and light",
       text: "Salt kept food from spoiling, and a small oil lamp could light a one-room house. Jesus tells ordinary people that they do that for the world. The point of shining is that others will look past us and thank God.",
+      agree: "The way we live should help other people see God.",
       old: [
+        ["clarke", "\"It is not sufficient to have light - we must walk in the light, and by the light.\""],
+        ["mhenry", "\"We must do all we can to bring others to glorify him.\""],
         ["moody", "\"The brighter the light, the less people remark about the lamp.\""],
       ],
     },
     { v: [17, 20], head: "Not to abolish, but to fulfill",
       text: "Some feared that Jesus was throwing out the Scriptures. He says He came to fulfill them, down to the smallest pen stroke. Then He asks for something deeper than rule keeping: a heart that is right with God.",
+      agree: "Jesus didn't throw the law away. He completed it.",
       old: [
+        ["clarke", "\"In a word, Christ completed the law.\""],
         ["fourfold", "\"Jesus came to fulfill all the types\" of the law and the promises of the prophets."],
       ],
     },
@@ -235,7 +245,9 @@ export default {
     },
     { v: [38, 42], head: "Go the second mile",
       text: "\"Eye for eye\" kept revenge from growing. Jesus goes further and says to let it go. A slap with the back of the hand was an insult, and a Roman soldier could make anyone carry his pack for a mile. Answer with surprising goodness.",
+      agree: "Don't pay people back for being mean.",
       old: [
+        ["clarke", "\"Do not repel one outrage by another.\""],
         ["johnson", "\"Jesus does not forbid the judicial application of the law, but personal revenge.\""],
       ],
     },
@@ -251,13 +263,19 @@ export default {
   6: [
     { v: [1, 4], head: "Giving in secret",
       text: "Jesus isn't against people seeing good works (5:16). He is asking why we do them. Give quietly, and let your Father be the one who notices. Background explains the word \"hypocrite.\"",
+      agree: "Give for God, and not so that people will notice.",
       old: [
+        ["clarke", "Gifts \"are given to God, and should be hidden in Him.\""],
+        ["jfb", "\"All they wanted was human applause, and they have it.\""],
         ["moody", "\"The harp sounds sweetly, yet it hears not its own melody.\""],
       ],
     },
     { v: [5, 8], head: "A room with the door shut",
       text: "Prayer isn't a performance, and God doesn't need to be talked into listening. He knows what you need before you ask. A few honest words in a quiet place are enough.",
+      agree: "We can talk to God quietly, from the heart.",
       old: [
+        ["mhenry", "\"Pray to him as a Father, as thy Father, ready to hear and answer.\""],
+        ["clarke", "\"Prayer requires more of the heart than of the tongue.\""],
         ["fourfold", "\"Jesus found a prayer-chamber upon the mountain-top and in the garden.\""],
       ],
     },
@@ -281,7 +299,10 @@ export default {
     },
     { v: [19, 24], head: "Where your treasure is",
       text: "Fine clothes get moths, metal rusts, and thieves could dig through a mud wall. What we give to God is safe. Our hearts follow our treasure, so Jesus asks which master we want.",
+      agree: "Our hearts go wherever our treasure is.",
       old: [
+        ["clarke", "\"If God be the treasure of our souls,\" our hearts \"will be placed on things above.\""],
+        ["mhenry", "\"The heart follows the treasure, as the needle follows the loadstone, or the sunflower the sun.\" (A loadstone is a magnet.)"],
         ["johnson", "Of laying up treasure in heaven, \"This is the only way to save our wealth.\""],
       ],
     },
@@ -327,7 +348,10 @@ export default {
     },
     { v: [12, 12], head: "The Golden Rule",
       text: "Other teachers had said, \"Don't do to others what you hate.\" Jesus says it as something to do. Think about how you'd want to be treated, and go first.",
+      agree: "This one rule covers how to treat everybody, and it comes from love.",
       old: [
+        ["clarke", "Only someone \"whose heart is filled with love to God and all mankind can keep this precept.\""],
+        ["mhenry", "\"This is grounded upon that great commandment, Thou shalt love thy neighbor as thyself.\""],
         ["fourfold", "It holds \"the underlying and governing principle of all morality.\""],
       ],
     },
@@ -337,7 +361,9 @@ export default {
     },
     { v: [15, 20], head: "Known by their fruit",
       text: "Some teachers sound right and do harm. Jesus says to watch what grows in their lives over time. Good fruit can't be faked forever.",
+      agree: "What a person does shows what is inside.",
       old: [
+        ["clarke", "\"Love to God and man is the root of the good tree.\""],
         ["moody", "\"When the wheels of a clock move within, the hands on the dial move without.\""],
       ],
     },
@@ -382,13 +408,18 @@ export default {
     },
     { v: [14, 17], head: "At Peter's house",
       text: "Jesus heals Peter's mother-in-law with a touch, and by evening the sick of the whole town are at the door. Matthew remembers Isaiah 53:4: He took our sicknesses on Himself. Background tells about Capernaum, where this happened.",
+      agree: "Jesus made her well, and she got up to serve Him. People He has helped want to help too.",
       old: [
+        ["clarke", "Serving Christ \"is the best proof we can give to others of our being soundly restored to spiritual health.\""],
+        ["mhenry", "\"It is very fit that they whom Christ hath healed should minister unto him.\""],
         ["moody", "He calls Isaiah's words \"the key to Christ's atoning death.\""],
       ],
     },
     { v: [18, 22], head: "Counting the cost",
       text: "One man offers to follow anywhere, and Jesus is honest that He has no home of His own. Another asks to wait until his father is buried, which could have meant years. Jesus isn't against caring for parents. He is saying that following Him can't always be put off.",
+      agree: "Jesus wants people to know what following Him will be like.",
       old: [
+        ["mhenry", "\"It is no advantage to religion, to take men by surprise.\""],
         ["johnson", "Jesus \"will have him know what he is doing and count the cost.\""],
       ],
     },
@@ -407,7 +438,9 @@ export default {
   9: [
     { v: [1, 8], head: "Forgiven, then healed",
       text: "Friends carry in a man who can't walk. Jesus deals with the deeper need first: \"Your sins are forgiven.\" Anyone could say that, so He heals the man as well, to show that He has the right to say it.",
+      agree: "Jesus can forgive sins, and He can heal too.",
       old: [
+        ["clarke", "Jesus \"first forgives the sins, and then heals the body.\""],
         ["spurgeon", "\"He has power to forgive sin!\""],
       ],
     },
@@ -436,7 +469,9 @@ export default {
     },
     { v: [35, 38], head: "Sheep without a shepherd",
       text: "When Jesus looked at a crowd He didn't see a problem. He saw tired, lost people, and it moved Him. He asks His friends to pray for more workers, and in the next chapter they become the answer to that prayer.",
+      agree: "Jesus cares about hurting people. We can pray for them and help.",
       old: [
+        ["mhenry", "\"Jesus Christ is a very compassionate friend to precious souls.\" He adds, \"Those we pity we should pray for.\""],
         ["johnson", "\"If we pray for laborers, we must be willing to become laborers.\""],
       ],
     },
@@ -524,7 +559,9 @@ export default {
   12: [
     { v: [1, 8], head: "Lord of the Sabbath",
       text: "The disciples were hungry and picked a little grain, which some teachers counted as work. Jesus reminds them of David, and of Hosea 6:6 again. God gave the Sabbath as a gift, and Jesus knows what it is for.",
+      agree: "Jesus is Lord of the Sabbath.",
       old: [
+        ["mhenry", "\"If Christ be the Lord of the sabbath, it is fit the day and all the work of it should be dedicated to him.\""],
         ["johnson", "\"Because the Sabbath is made for humanity, the Lord of humanity is the Lord of the Sabbath.\""],
       ],
     },
@@ -635,7 +672,11 @@ export default {
     },
     { v: [53, 58], head: "Too familiar to see",
       text: "The people in Nazareth had known Jesus since He was a boy, and that got in their way. \"Isn't this the carpenter's son?\" We can stand very close to Jesus and still miss who He is.",
-      old: [],
+      agree: "The people thought they already knew Jesus, so they didn't believe Him.",
+      old: [
+        ["jfb", "He has the neighbors say, \"Has He not grown up in the midst of us?\""],
+        ["clarke", "\"Unbelief and contempt drive Christ out of the heart, as they did out of his own country.\""],
+      ],
     },
   ],
   14: [
@@ -677,7 +718,8 @@ export default {
       agree: "Everyone who reached out to Jesus was made well.",
       old: [
         ["clarke", "\"Jesus received and healed every man and woman of them.\""],
-        ["mhenry", "\"Whithersoever Christ went, he was doing good.\""],],
+        ["mhenry", "\"Whithersoever Christ went, he was doing good.\""],
+      ],
     },
   ],
   15: [
@@ -786,7 +828,9 @@ export default {
     },
     { v: [24, 27], head: "A coin in a fish",
       text: "Every Jewish man paid a yearly tax for the temple. As God's Son, Jesus didn't owe it, but He pays so as not to cause trouble, and He covers Peter too. He knew when not to insist on His rights.",
+      agree: "Jesus is in charge of nature, even the fish.",
       old: [
+        ["mhenry", "\"Christ made the fish his cash-keeper.\""],
         ["fourfold", "It showed \"that the whole realm of nature was tributary to him.\""],
       ],
     },
@@ -806,7 +850,9 @@ export default {
     },
     { v: [10, 14], head: "One lost sheep",
       text: "The shepherd leaves ninety-nine to look for one, and he is happier over that one than the rest. Your Father doesn't want a single little one to be lost. Verse 11 is in a note in some Bibles; Luke 19:10 says the same thing.",
+      agree: "God doesn't give up on people who are lost.",
       old: [
+        ["clarke", "\"How hardly does Christ give them up!\" (Here hardly means that it's hard for Him to do.)"],
         ["johnson", "Like the shepherd, \"the Father above seeks the salvation of all.\""],
       ],
     },
@@ -841,7 +887,9 @@ export default {
   19: [
     { v: [1, 6], head: "From the beginning",
       text: "Some leaders want to draw Jesus into an argument about divorce. He goes back before the argument, to Genesis, where God joined two people into one. Marriage was His good idea.",
+      agree: "God made marriage to join two people together.",
       old: [
+        ["jfb", "\"This being God's constitution, let not man break it up by causeless divorces.\""],
         ["johnson", "\"Two lives joined into one.\""],
       ],
     },
@@ -879,7 +927,10 @@ export default {
     },
     { v: [23, 26], head: "Through the eye of a needle",
       text: "A camel was the biggest animal around, and a needle's eye the smallest opening. It is a funny picture of something nobody can do. The disciples are shocked, because they thought riches were a sign of God's favor. Then who can be saved? God can do what we can't.",
+      agree: "People can't save themselves, but God can save them.",
       old: [
+        ["mhenry", "Who can be saved? \"None, saith Christ, by any created power.\""],
+        ["clarke", "\"God alone can take the love of the world out of the human heart.\""],
         ["johnson", "\"Human efforts alone cannot save a man.\""],
       ],
     },
@@ -917,7 +968,10 @@ export default {
     },
     { v: [29, 34], head: "He stopped",
       text: "Two blind men shout, and the crowd tells them to be quiet. Jesus is on His way to the cross, and He stops for them. He asks what they want, touches their eyes, and they follow Him.",
+      agree: "These men had faith, and Jesus was glad to help them.",
       old: [
+        ["clarke", "\"They ask for mercy, conscious that they deserve nothing, and they ask with faith.\""],
+        ["mhenry", "\"The multitude rebuked them; but Christ encouraged them.\""],
         ["fourfold", "\"Faith and gratitude prompted him to follow Jesus.\""],
       ],
     },
@@ -954,7 +1008,11 @@ export default {
     },
     { v: [28, 32], head: "Two sons",
       text: "One son says no and then goes. The other says yes and doesn't. Tax collectors and women with bad reputations had said no to God for years, and now they were coming home. It is never too late to change our answer.",
-      old: [],
+      agree: "What we do matters more than what we say we'll do.",
+      old: [
+        ["mhenry", "\"One of the sons did better than he said, proved better than he promised.\""],
+        ["clarke", "\"He promised well, but did not perform.\""],
+      ],
     },
     { v: [33, 46], head: "The son they threw out",
       text: "The vineyard is a picture of Israel from Isaiah 5, and the servants are the prophets. Last of all the owner sends his son. Jesus is telling them what is about to happen to Him. But the stone the builders threw away becomes the most important one.",
@@ -1000,7 +1058,9 @@ export default {
     },
     { v: [41, 46], head: "Whose son is He?",
       text: "Now Jesus asks a question. In Psalm 110 David calls the Messiah \"my Lord.\" How can He be David's son and David's Lord? The answer is standing in front of them, and no one dares to say it.",
+      agree: "Everyone has to think about who Jesus is.",
       old: [
+        ["mhenry", "\"It concerns each of us seriously to ask ourselves, What think we of Christ?\""],
         ["spurgeon", "\"The great test of your soul's health is, What think you of Christ?\""],
       ],
     },
@@ -1094,7 +1154,11 @@ export default {
   25: [
     { v: [1, 13], head: "Lamps and oil",
       text: "In a village wedding, friends waited with lamps to walk the couple home, and it could get very late. All ten girls fell asleep, so it isn't about never being tired. Five had come prepared. Some things can't be borrowed at the last minute. Background tells more about weddings.",
-      old: [],
+      agree: "The bridegroom in this story is Jesus.",
+      old: [
+        ["mhenry", "\"The Bridegroom is our Lord Jesus Christ.\""],
+        ["clarke", "\"The bridegroom is generally understood to mean Jesus Christ.\""],
+      ],
     },
     { v: [14, 23], head: "Well done",
       text: "A talent was a huge amount, about twenty years' pay. The master gives different amounts, but the man with two hears the very same words as the man with five. God isn't comparing us with each other.",
@@ -1108,7 +1172,9 @@ export default {
     },
     { v: [24, 30], head: "The buried talent",
       text: "The third man was afraid of his master and hid the money. He had decided the master was hard, and he never found out how generous he was. How we picture God shapes what we do with what He gives us.",
+      agree: "God has given each of us something, and He wants us to use it.",
       old: [
+        ["mhenry", "\"A soul of our own is the one talent we are every one of us entrusted with, and it will find us with work.\""],
         ["moody", "\"See that you improve faithfully the talent God has given you.\""],
       ],
     },
@@ -1138,7 +1204,11 @@ export default {
     },
     { v: [6, 13], head: "A beautiful thing",
       text: "A woman pours out perfume worth about a year's pay. The disciples call it a waste. Jesus calls it beautiful, and He says that her story will be told wherever the gospel goes. You are reading it now.",
-      old: [],
+      agree: "Nothing given to Jesus out of love is wasted.",
+      old: [
+        ["clarke", "People may blame a kind act, but \"God takes delight to distinguish and record\" it."],
+        ["mhenry", "\"We must take heed of thinking any thing waste, which is bestowed upon the Lord Jesus.\""],
+      ],
     },
     { v: [14, 16], head: "Thirty pieces of silver",
       text: "Judas had walked with Jesus for years. Thirty pieces of silver was the price for a slave in Exodus 21:32. It is one of the saddest trades in the Bible.",
@@ -1166,7 +1236,11 @@ export default {
     },
     { v: [31, 35], head: "Peter's promise",
       text: "Peter means every word. He doesn't know himself as well as Jesus does. In the same breath as the warning comes a promise: after He is raised, He will go ahead of them to Galilee. He already plans to meet them again.",
-      old: [],
+      agree: "Peter meant it, but he didn't know how weak he was.",
+      old: [
+        ["mhenry", "Peter \"fancied himself better armed against temptation than any one else.\""],
+        ["clarke", "\"He had never been put to a sore trial, and did not know his own strength.\""],
+      ],
     },
     { v: [36, 46], head: "Gethsemane",
       text: "Jesus is \"deeply grieved,\" and He wants His friends near. He asks if there is another way. Then He gives Himself to His Father's will. He knows what it is to dread something and pray about it. His friends fall asleep, and He is gentle with them.",
@@ -1196,7 +1270,11 @@ export default {
   27: [
     { v: [1, 10], head: "Judas is sorry",
       text: "Judas sees what he has done, brings the money back, and gets no kindness from the men who paid him. The saddest part is that he went to them and not to Jesus, who would forgive Peter a few days later. If you ever feel as hopeless as Judas did, please tell someone you trust. There is always a way back.",
-      old: [],
+      agree: "Even Judas knew that Jesus hadn't done anything wrong.",
+      old: [
+        ["jfb", "\"What a testimony this to Jesus!\""],
+        ["mhenry", "\"He pronounces his blood innocent.\""],
+      ],
     },
     { v: [11, 18], head: "Silent before Pilate",
       text: "Pilate can tell this isn't a real crime. He is amazed that Jesus won't defend Himself. Isaiah 53:7 had pictured someone silent, like a lamb. Background shows a stone with Pilate's name on it.",
@@ -1222,7 +1300,9 @@ export default {
     },
     { v: [38, 44], head: "He saved others",
       text: "People passing by dare Him to come down. \"He saved others, but He cannot save Himself.\" They had it nearly right. He could have, but then He couldn't have saved us.",
+      agree: "Jesus stayed on the cross because He loves us.",
       old: [
+        ["mhenry", "\"Let us in that behold with what manner of love he loved us.\""],
         ["johnson", "\"If Christ had saved himself he could not have saved others.\""],
       ],
     },
@@ -1248,7 +1328,9 @@ export default {
     },
     { v: [55, 61], head: "The ones who stayed",
       text: "Most of the men were gone. The women who had taken care of Jesus stayed and watched. Joseph of Arimathea, a rich man, finds the courage to ask for His body and gives Him his own new tomb.",
+      agree: "Joseph did a brave thing, and people still remember it.",
       old: [
+        ["clarke", "\"He now acted a more honorable part than all the disciples of our Lord.\""],
         ["moody", "\"None of the Gospels forget to mention Joseph.\""],
       ],
     },

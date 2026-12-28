@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v568";
+const VERSION = "bible-study-shell-v574";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -26,11 +26,11 @@ const SHELL = [
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
-    "sermon-player", "songs", "story-pages", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
+    "sermon-player", "songs", "story-full", "story-pages", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [
-    "art", "christmas", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "moving-stories", "pages-new-testament", "pages-old-testament", "pages-short-stories", "painting-motion", "picture-book", "scenery", "stickers",
+    "art", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
+    "moving-stories", "pages-full-stories", "pages-full-stories-new", "pages-new-testament", "pages-old-testament", "pages-short-stories", "painting-motion", "picture-book", "scenery", "stickers",
     "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [

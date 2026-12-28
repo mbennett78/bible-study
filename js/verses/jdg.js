@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 20], head: "Who goes first?",
       text: "Joshua has died. The people ask God what to do next, and He sends Judah first.",
+      agree: "The people asked God first.",
       old: [
         ["gill", "The people had to ask God who would go first, \"for they had no commander in chief.\""],
       ],
@@ -26,6 +27,7 @@ export default {
     },
     { v: [11, 23], head: "Round and round",
       text: "The people forget God, get into trouble and cry out. He sends a helper, called a judge, and then it starts again. The whole book goes around like this.",
+      agree: "God felt sorry for His people when they were hurting.",
       old: [
         ["gill", "God \"had compassion upon them, when they groaned under their oppressions.\""],
       ],
@@ -125,6 +127,7 @@ export default {
   8: [
     { v: [1, 21], head: "Tired, but still going",
       text: "Gideon calms angry people with kind words. He and his men are very tired, but they keep going. Some of what he does next is harsh.",
+      agree: "Gideon's men were tired, and they kept going.",
       old: [
         ["gill", "Gideon's men had been up all night. But \"though they were so faint, they did not leave off the pursuit.\""],
       ],
@@ -303,6 +306,7 @@ export default {
     },
     { v: [18, 28], head: "Crying and praying",
       text: "Israel loses two battles. The people cry, stop eating for a day and ask God if they should stop.",
+      agree: "The people cried and asked God what to do.",
       old: [
         ["gill", "They \"not only wept, but continued weeping,\" and they were sorry for what they had done wrong too."],
       ],
@@ -316,6 +320,7 @@ export default {
   21: [
     { v: [1, 15], head: "What have we done?",
       text: "The people cry because one of their twelve tribes is almost gone.",
+      agree: "The people were sad about the tribe that was almost gone.",
       old: [
         ["gill", "One tribe was almost gone, and \"they express great concern.\""],
       ],

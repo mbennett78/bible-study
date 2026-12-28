@@ -29,6 +29,7 @@ import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
+import { fullButton } from "./story-full.js";
 import { nextStoryButton, storyReady, turnButtons } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
@@ -393,7 +394,7 @@ export function renderPassageArt(book, chapter) {
     : "";
   const next = nextStory(book, chapter);
   const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
-  el.innerHTML = `${svg}${turning ? turnButtons(turning[1], next) : `<p class="passage-caption">${esc(caption)}</p>${nextStoryButton(next)}`}${quoted}`;
+  el.innerHTML = `${svg}${/<svg|picture-book|moving-story/.test(svg) ? fullButton : ""}${turning ? turnButtons(turning[1], next) : `<p class="passage-caption">${esc(caption)}</p>${nextStoryButton(next)}`}${quoted}`;
   el.classList.toggle(
     "pinned",
     el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,

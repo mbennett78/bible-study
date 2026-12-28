@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 8], head: "The good news begins",
       text: "Mark doesn't start with a baby or a family tree. He starts with an announcement: this is good news about Jesus Christ, the Son of God. John is the voice in the desert that Isaiah promised, getting people ready. Background tells who Mark was.",
+      agree: "John got people ready for the good news about Jesus.",
       old: [
+        ["mhenry", "\"The preaching of Christ is pure gospel, and that was John Baptist's preaching.\""],
         ["fourfold", "John's work was \"the dawn of that gospel of which Christ's preaching was the sunrise.\""],
       ],
     },
@@ -40,7 +42,9 @@ export default {
     },
     { v: [40, 45], head: "I am willing",
       text: "A man with leprosy says, \"If You are willing, You can make me clean.\" He is sure of Jesus' power and not of His kindness. Jesus is moved, touches him, and answers the real question: \"I am willing.\"",
+      agree: "Jesus was able to heal the man, and He wanted to.",
       old: [
+        ["clarke", "\"He proves at once his infinite love and unlimited power, by his word and by his act.\""],
         ["fourfold", "\"Touching defiled not the toucher, and healed the touched.\""],
       ],
     },
@@ -61,7 +65,9 @@ export default {
     },
     { v: [13, 17], head: "Dinner at Levi's house",
       text: "Levi, also called Matthew, sat in a tax booth by the lake. Jesus calls him and then eats with his friends. When people complain, He says that a doctor goes to the sick. It is a good place for anyone who knows they need help.",
+      agree: "Jesus came to help people who need Him.",
       old: [
+        ["mhenry", "\"With God, through Christ, there is mercy to pardon the greatest sins.\""],
         ["gill", "By this picture He was \"signifying that he was a physician.\""],
       ],
     },
@@ -71,7 +77,9 @@ export default {
     },
     { v: [23, 28], head: "Made for people",
       text: "The Sabbath was a gift, not a test to pass. Jesus says it was made for us and not the other way around. And He is Lord of it.",
+      agree: "God made the day of rest for our good.",
       old: [
+        ["mhenry", "\"God never designed it to be an imposition upon us.\""],
         ["gill", "It was \"for the good of his soul\" and \"for the good of his body, that he might have rest from his labour.\""],
       ],
     },
@@ -91,7 +99,9 @@ export default {
     },
     { v: [13, 19], head: "With Him, then sent",
       text: "Jesus chooses twelve for two reasons: \"to accompany Him,\" and so that He could send them out. Being with Him comes first.",
+      agree: "First the twelve were to be with Jesus. Then He sent them out.",
       old: [
+        ["clarke", "\"Christ simply appointed them to be with him; and that he might send them occasionally to preach.\""],
         ["gill", "They were to \"hear all his discourses, and see his miracles.\""],
       ],
     },
@@ -109,7 +119,9 @@ export default {
     },
     { v: [31, 35], head: "Who is My family?",
       text: "His mother and brothers are waiting outside. Jesus looks at the people sitting around Him and says that whoever does God's will is His family. That circle has room for you.",
+      agree: "Jesus counts the people who do God's will as His family.",
       old: [
+        ["mhenry", "He points to \"the respect which Christ showed to his spiritual kindred.\""],
         ["gill", "Those who do God's will \"are as dear to him\" as family."],
       ],
     },
@@ -156,7 +168,10 @@ export default {
   5: [
     { v: [1, 13], head: "A man nobody could help",
       text: "This man lived among graves. People had tried chains, and nothing worked. He is in such pain that he hurts himself. Jesus talks with him, asks his name, and sets him free. Background explains the pigs.",
+      agree: "Jesus is stronger than evil.",
       old: [
+        ["mhenry", "Jesus, \"by rescuing souls out of Satan's power, saves the living from among the dead.\""],
+        ["clarke", "He says that Satan is \"obliged to acknowledge the superiority of Christ.\""],
         ["moody", "He writes that \"Satan as a master is bad; his work worse; his wages worst of all.\""],
       ],
     },
@@ -176,7 +191,9 @@ export default {
     },
     { v: [25, 34], head: "Who touched Me?",
       text: "For twelve years she had spent all she had on doctors and only got worse. She hopes to touch His cloak and slip away. Jesus stops, not to shame her, but so that everyone knows she is well. He calls her \"Daughter.\"",
+      agree: "Jesus was gentle with her, and He was glad of her faith.",
       old: [
+        ["mhenry", "\"Christ puts honour upon faith, because faith gives honour to Christ.\""],
         ["gill", "He speaks to her \"in a very soft, kind, and tender manner.\""],
       ],
     },
@@ -229,7 +246,10 @@ export default {
     },
     { v: [45, 52], head: "He saw them straining",
       text: "Jesus is praying on the hill, and He sees them fighting the wind. He comes to them across the water. They think He is a ghost, and He says, \"Take courage; it is I, do not be afraid.\"",
+      agree: "Jesus saw that His friends were in trouble, and He came to them.",
       old: [
+        ["mhenry", "\"No difficulties can obstruct Christ's gracious appearances for his people.\""],
+        ["jfb", "Jesus thought it enough \"to let them know that He was there.\""],
         ["fourfold", "\"The eyes of the Lord will behold their distresses.\""],
       ],
     },
@@ -245,7 +265,11 @@ export default {
     },
     { v: [9, 13], head: "Caring for parents",
       text: "Someone could promise his money to the temple and then tell his parents there was nothing left for them. Jesus is not impressed. Honoring God never means neglecting our family.",
-      old: [],
+      agree: "God's Word comes before people's rules.",
+      old: [
+        ["mhenry", "\"Where will men stop, when once they have made the word of God give way to their tradition?\""],
+        ["clarke", "\"God's law was nothing to these men, in comparison of their own.\""],
+      ],
     },
     { v: [14, 23], head: "From the inside",
       text: "It isn't what goes in that spoils a person. It is what grows in the heart. Mark adds that this is how Jesus made all foods clean. Verse 16 isn't in the oldest copies, so some Bibles put it in a note.",
@@ -282,7 +306,9 @@ export default {
     },
     { v: [22, 26], head: "A blind man sees in steps",
       text: "At first people look like trees walking. Jesus touches him again, and everything is clear. It is the only healing told this way, and it comes just before Peter half understands who Jesus is. Learning to see can take time.",
+      agree: "Jesus healed the man a step at a time.",
       old: [
+        ["mhenry", "\"The cure was wrought gradually, which was not usual in Christ's miracles.\""],
         ["johnson", "He takes it as \"an example of progressive faith.\""],
       ],
     },
@@ -324,13 +350,17 @@ export default {
     },
     { v: [30, 37], head: "The greatest and the least",
       text: "Jesus is talking about His death, and His friends are arguing about which of them is most important. He sits down, puts His arms around a child, and says that to welcome a little one is to welcome Him.",
+      agree: "Jesus wants His friends to be humble.",
       old: [
+        ["mhenry", "\"Those who are most humble and self-denying, do most resemble Christ.\""],
         ["fourfold", "Pride turns \"love into envy, humility into pride, generosity into selfishness.\""],
       ],
     },
     { v: [38, 41], head: "He is not one of us",
       text: "John wants to stop a man who is helping people in Jesus' name, because he isn't part of their group. Jesus says to leave him alone. \"Whoever is not against us is for us.\" It is a good word for Christians from different churches.",
+      agree: "Jesus notices even a small kindness.",
       old: [
+        ["mhenry", "There is a reward for \"all those that are any way kind to his disciples.\""],
         ["gill", "Even the least kindness \"will be sooner or later taken notice of by him.\""],
       ],
     },
@@ -355,7 +385,9 @@ export default {
     },
     { v: [17, 22], head: "Jesus loved him",
       text: "A rich man runs up and kneels. Only Mark tells us that Jesus looked at him and \"loved him.\" The hard thing Jesus asked came from love. The man had many things, or they had him.",
+      agree: "Jesus loved this man.",
       old: [
+        ["mhenry", "\"Christ particularly loves to see young people, and rich people, asking the way to heaven.\""],
         ["moody", "\"Jesus's first look was one of love.\""],
       ],
     },

@@ -209,7 +209,7 @@ const prodigal = (chapter) =>
   storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
     { from: 1, words: "Jesus tells of a shepherd who has a hundred sheep and loses one. He looks until he finds it, and carries it home with joy.", seconds: 11, parts: [backdrop("lost_sheep")] },
     { from: 11, words: "Jesus tells a story. A son takes his share of the money, goes far away and wastes it all.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elder_red_sad", 60, { size: 108 }), someone("youth_rust", 250, { size: 98 })] },
-    { from: 14, words: "Now he has nothing. He feeds pigs, and he is so hungry that their food looks good to him.", seconds: 9, parts: [backdrop("desert_dusk"), put("pig_adult", 66, 178, 80, { loop: "breathe" }), put("pig_adult", 300, 182, 86, { flip: true, loop: "breathe", wait: 2 }), someone("youth_rust_sad", 178, { size: 104 }), put("piglet", 116, 198, 54, { loop: "breathe", wait: 1 }), put("piglet", 246, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
+    { from: 14, words: "Now he has nothing. He feeds pigs, and he is so hungry that their food looks good to him.", seconds: 9, parts: [backdrop("desert_dusk"), put("pig_adult", 66, 178, 80, { loop: "breathe" }), put("pig_adult", 300, 182, 86, { flip: true, loop: "breathe", wait: 2 }), someone("youth_rust_sad", 178, { mood: "cry", size: 104 }), put("piglet", 116, 198, 54, { loop: "breathe", wait: 1 }), put("piglet", 246, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
     { from: 20, words: "The son goes home. His father sees him far away, runs to him and hugs him.", seconds: 11, parts: [backdrop("prodigal_son_returning")] },
     { from: 22, words: "The family celebrates, for the son who was lost has come home.", seconds: 9, parts: [backdrop("home_room"), someone("elder_red", 128, { size: 112 }), someone("youth_rust", 204, { size: 98 }), paint(table(284, 192, 120)), someone("ruth", 310, { flip: true, size: 104 })] },
   ]);
@@ -274,7 +274,7 @@ const cross = (chapter) =>
     { from: { "MAT.27": 24 }, words: "Pilate washes his hands in front of the crowd, but he hands Jesus over.", seconds: 9, parts: [backdrop("stone_hall"), someone("pontius_pilate_handwashing", 150, { size: 120 }), someone("jesus", 250, { size: 112, flip: true })] },
     { from: { "MAT.27": 27, "MRK.15": 16 }, words: "Soldiers press a crown of thorns onto His head and make fun of Him. It hurts Jesus very much.", seconds: 11, parts: [backdrop("jesus_mocked_soldiers", { hush: true })], gentle: [backdrop("stone_hall"), someone("jesus_adult_solemn", 180, { size: 118 })] },
     { from: { "JHN.19": 2 }, words: "Soldiers press a crown of thorns onto His head and hurt Him. Pilate brings Jesus out to the people.", seconds: 11, parts: [backdrop("jesus_pilate_after_mistreatment", { hush: true })], gentle: [backdrop("stone_hall"), someone("jesus_adult_solemn", 180, { size: 118 })] },
-    { from: { "MAT.27": 31, "MRK.15": 20, "LUK.23": 26, "JHN.19": 17 }, words: "Jesus is led away to the cross.", seconds: 9, parts: [town(), paint(shadow(0.4)), someone("mary_grieving", 60, { size: 98 }), someone("john_apostle_sorrow", 322, { flip: true, size: 90 }), someone("jesus_carrying_cross_thorns", 176, { size: 128 })] },
+    { from: { "MAT.27": 31, "MRK.15": 20, "LUK.23": 26, "JHN.19": 17 }, words: "Jesus is led away to the cross.", seconds: 9, parts: [town(), paint(shadow(0.4)), someone("mary_grieving", 60, { mood: "cry", size: 98 }), someone("john_apostle_sorrow", 322, { flip: true, size: 90 }), someone("jesus_carrying_cross_thorns", 176, { size: 128 })] },
     { from: { "MAT.27": 33, "MRK.15": 22, "LUK.23": 33 }, words: "Jesus is put on a cross, with another man on each side of Him. Later the sky grows dark.", seconds: 12, parts: [backdrop("crucifixion_witnesses", { hush: true })] },
     { from: { "JHN.19": 25 }, words: "Jesus’ mother stands near the cross, with other women and the disciple He loves. Jesus asks him to take care of her.", seconds: 12, parts: [backdrop("crucifixion_witnesses", { hush: true })] },
     { from: { "MAT.27": 48, "MRK.15": 36, "JHN.19": 28 }, words: "Someone lifts a sponge of sour wine up to Jesus.", seconds: 11, parts: [backdrop("cross_sour_wine", { hush: true }), paint(night, { at: shows(10, 90) })], gentle: [backdrop("crucifixion_witnesses", { hush: true })] },
@@ -344,7 +344,7 @@ const freed = (chapter) =>
 // linen, and he is unwrapped (11:43-44).
 const lazarus = (chapter) =>
   storybook(chapter, "lazarus", "Lazarus has died, and his sisters are very sad. Jesus cries too. Then He calls Lazarus out of the tomb. He comes out wrapped in linen, alive, and they unwrap him.", [
-    { from: 1, words: "Lazarus has died, and his sisters are very sad. Jesus cries too.", seconds: 10, parts: [backdrop("tomb_closed"), someone("jesus_weeping", 186, { size: 124, y: 190 }), someone("mary_of_bethany_grieving", 104, { size: 112 }), someone("martha_concerned", 42, { size: 112 })] },
+    { from: 1, words: "Lazarus has died, and his sisters are very sad. Jesus cries too.", seconds: 10, parts: [backdrop("tomb_closed"), someone("jesus_weeping", 186, { mood: "cry", size: 124, y: 190 }), someone("mary_of_bethany_grieving", 104, { mood: "cry", size: 112 }), someone("martha_concerned", 42, { size: 112 })] },
     { from: 38, words: "Jesus calls Lazarus out of the tomb, and he comes out alive, still wrapped in linen!", seconds: 12, parts: [backdrop("lazarus_raised")] },
     { from: 45, words: "They have unwrapped him. His sisters have their brother back, and many people believe in Jesus.", seconds: 10, parts: [backdrop("flat_roof_home"), someone("jesus", 76, { size: 112 }), someone("lazarus_alive_joyful", 180, { size: 114 }), put("martha_serving", 262, 188, 112, { flip: true }), someone("mary_of_bethany_listening", 322, { size: 108, flip: true })] },
   ]);
@@ -384,9 +384,9 @@ const ship = (chapter) =>
 const jairus = (chapter) =>
   storybook(chapter, "jairus", "Jesus sets a troubled man free beside the sea. Then Jairus begs Jesus to help his little girl, who is very sick. Sad news comes that she has died. Jesus tells him not to be afraid. He takes her hand and tells her to get up, and she does. Then He asks them to give her something to eat.", [
     { from: 1, words: "Jesus sets a troubled man free, and the man wants to stay with Him. A herd of pigs rushes down into the sea.", seconds: 11, parts: [backdrop("pigs_and_restored_man")] },
-    { from: 21, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("man_green", 320, { size: 92, flip: true }), someone("jesus", 236, { size: 114, flip: true }), someone("elder_red_sad", 132, { size: 106 })] },
+    { from: 21, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("man_green", 320, { size: 92, flip: true }), someone("jesus", 236, { size: 114, flip: true }), someone("elder_red_sad", 132, { mood: "cry", size: 106 })] },
     { from: 25, words: "On the way, a woman who has been ill for twelve years touches His cloak, and she is healed.", seconds: 11, parts: [backdrop("woman_touches_cloak")] },
-    { from: 35, words: "Sad news comes that she has died. Jesus tells Jairus not to be afraid.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green_sad", 320, { size: 98, flip: true }), someone("elder_red_sad", 226, { size: 106, flip: true }), someone("jesus", 126, { size: 114 })] },
+    { from: 35, words: "Sad news comes that she has died. Jesus tells Jairus not to be afraid.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green_sad", 320, { size: 98, flip: true }), someone("elder_red_sad", 226, { mood: "cry", size: 106, flip: true }), someone("jesus", 126, { size: 114 })] },
     { from: 41, words: "Jesus takes her hand and tells her to get up, and she does!", seconds: 10, parts: [backdrop("jairus_daughter_restored")] },
   ]);
 
@@ -443,7 +443,7 @@ const roof = (chapter) =>
   storybook(chapter, "roof", "The house is so full that no one else can get in. Four friends open the roof and lower down a man who cannot walk. Jesus forgives his sins and tells him to get up, and the man walks.", [
     { from: 1, words: "So many people come to hear Jesus that the house is full.", seconds: 8, parts: [backdrop("home_room"), someone("young_man_standing", 112, { size: 94, y: 176 }), someone("elder_red", 304, { size: 96, y: 176, flip: true }), someone("jesus", 208, { size: 112 }), someone("young_woman_standing_gold", 44, { size: 98 }), someone("isaac", 150, { size: 76, y: 198 }), someone("man_blue", 325, { size: 100, flip: true }), someone("girl_standing", 266, { size: 74, y: 198, flip: true })] },
     { from: 3, words: "Four friends open the roof and lower down a man who cannot walk.", seconds: 12, parts: [backdrop("paralytic_lowered_roof")] },
-    { from: 5, words: "Jesus forgives his sins and tells him to get up. The man stands, takes his mat and walks!", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 118, { size: 98, y: 176 }), someone("young_woman_standing_gold", 46, { size: 98 }), someone("jesus", 292, { size: 114, flip: true }), put("sick_man_lying_on_mat", 202, 194, 100, { at: leaves(20, 30) }), someone("sick_man_standing_joyful", 202, { size: 108, at: shows(26, 36) })] },
+    { from: 5, words: "Jesus forgives his sins and tells him to get up. The man stands, takes his mat and walks!", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 118, { size: 98, y: 176 }), someone("young_woman_standing_gold", 46, { size: 98 }), someone("jesus", 292, { size: 114, flip: true }), put("sick_man_lying_on_mat", 202, 194, 100, { mood: "pale", at: leaves(20, 30) }), someone("sick_man_standing_joyful", 202, { size: 108, at: shows(26, 36) })] },
   ]);
 
 // Jesus is tempted in the wilderness, and answers with Scripture (Matthew 4:1-11). By the sea He calls
@@ -476,7 +476,7 @@ const mercy = (chapter) =>
 // tells him to pick up his mat and walk (5:8-9).
 const bethesda = (chapter) =>
   storybook(chapter, "bethesda", "A man who has been ill for thirty-eight years lies near a pool in Jerusalem. Jesus tells him to get up, and he is well.", [
-    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112 }), put("sick_man_lying_on_mat", 224, 192, 118)] },
+    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112 }), put("sick_man_lying_on_mat", 224, 192, 118, { mood: "pale" })] },
     { from: 8, words: "Jesus tells him to get up, pick up his mat and walk. At once the man is well!", seconds: 11, parts: [backdrop("pool_of_bethesda")] },
   ]);
 
@@ -505,7 +505,7 @@ const mountain = (chapter) =>
 // cloak (9:20-22), and takes a girl by the hand, and she gets up (9:23-25).
 const healings = (chapter) =>
   storybook(chapter, "healings", "Jesus tells a man who cannot walk to get up, and he does. He calls Matthew to follow Him. A woman touches His cloak and is made well. He takes a little girl by the hand, and she gets up.", [
-    { from: 1, words: "Friends bring a man who cannot walk. Jesus forgives his sins and tells him to get up, and he goes home.", seconds: 11, parts: [backdrop("ancient_city_street"), someone("young_man_standing", 326, { size: 98, flip: true }), someone("jesus", 96, { size: 114 }), put("sick_man_lying_on_mat", 214, 194, 104, { at: leaves(35, 45) }), someone("sick_man_standing_joyful", 214, { size: 108, at: shows(41, 51) })] },
+    { from: 1, words: "Friends bring a man who cannot walk. Jesus forgives his sins and tells him to get up, and he goes home.", seconds: 11, parts: [backdrop("ancient_city_street"), someone("young_man_standing", 326, { size: 98, flip: true }), someone("jesus", 96, { size: 114 }), put("sick_man_lying_on_mat", 214, 194, 104, { mood: "pale", at: leaves(35, 45) }), someone("sick_man_standing_joyful", 214, { size: 108, at: shows(41, 51) })] },
     { from: 9, words: "Jesus sees Matthew collecting taxes and tells him to follow Him. Matthew gets up and goes with Him.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("jesus", 110, { size: 114 }), someone("matthew", 246, { size: 106, flip: true })] },
     { from: 20, words: "A woman who has been ill for twelve years touches His cloak, and she is healed.", seconds: 11, parts: [backdrop("woman_touches_cloak")] },
     { from: 23, words: "A leader’s little girl has died. Jesus takes her by the hand, and she gets up.", seconds: 11, parts: [backdrop("jairus_daughter_restored")] },
@@ -517,7 +517,7 @@ const eutychus = (chapter) =>
   storybook(chapter, "eutychus", "Paul talks late into the night. A young man named Eutychus falls asleep in the window and falls. Paul runs down and puts his arms around him, and he is alive. Everyone is comforted.", [
     { from: 1, words: "Paul talks with the believers until midnight. A young man named Eutychus is sitting in the window, and he falls asleep.", seconds: 11, parts: [backdrop("eutychus_upper_room")] },
     { from: 9, words: "Eutychus falls from the window and dies. Paul hurries down and puts his arms around him, and he is alive!", seconds: 11, parts: [backdrop("eutychus_restored")] },
-    { from: 36, words: "Before Paul sails away, he kneels and prays with his friends. They hug him and cry.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("paul_praying", 180, { size: 108 }), someone("young_man_kneeling_rust", 92, { size: 92 }), someone("young_woman_crying_plum", 282, { size: 100, flip: true })] },
+    { from: 36, words: "Before Paul sails away, he kneels and prays with his friends. They hug him and cry.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("paul_praying", 180, { size: 108 }), someone("young_man_kneeling_rust", 92, { size: 92 }), someone("young_woman_crying_plum", 282, { mood: "cry", size: 100, flip: true })] },
   ]);
 
 // Jesus puts mud on the eyes of a man born blind and sends him to wash in the pool of Siloam (John 9:1-7).

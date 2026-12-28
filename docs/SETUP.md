@@ -124,6 +124,9 @@ supabase functions deploy family-admin --no-verify-jwt
 The same function lets people delete their own account, after it checks their password. The
 organizer's account can't be deleted that way.
 
+To let someone help run the family, tap "Make a coordinator" beside their name in My family. They get a smaller
+"Family tools" (see docs/SECURITY.md), and you can stop it any time.
+
 (`--no-verify-jwt` lets someone who has no account yet join with the family code. The function checks
 the sign-in or the code itself on every request.) If you haven't yet, put your own sign-in email in
 `supabase/sql/organizer.sql` and run it once in the Supabase SQL Editor, so the app knows who the organizer

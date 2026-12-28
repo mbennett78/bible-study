@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 8], head: "Slow to anger",
       text: "Nahum writes about Nineveh, the city Jonah went to more than a hundred years before. It's become cruel again. God is slow to anger, and He's also strong. He's a safe place for people who trust Him.",
+      agree: "God is very strong, and He is also slow to get angry.",
       old: [
         ["spurgeon", "\"He is truly great in power who hath power over himself.\""],
         ["gill", "God \"gives men space for repentance.\""],
@@ -39,6 +40,7 @@ export default {
     },
     { v: [8, 19], head: "Even strong cities fall",
       text: "A great city in Egypt had water all around it, and it still fell. Nineveh's leaders will fly away like locusts when the sun comes up.",
+      agree: "Being strong before won't keep a city safe.",
       old: [
         ["wesley", "\"Yet all her power was broken, her riches spoiled, and her glory buried in ruins.\""],
       ],

@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 9], head: "Be strong and courageous",
       text: "Moses has died, and Joshua has a big job ahead. God says \"be strong and courageous\" again and again, and He promises to stay close.",
+      agree: "God's people can be brave, because God has given His word.",
       old: [
         ["spurgeon", "\"The Christian man ought to be of a courageous spirit.\""],
       ],
@@ -94,6 +95,7 @@ export default {
   6: [
     { v: [1, 7], head: "A strange plan",
       text: "There is no attack. God tells the people to walk around the city with the ark and the trumpets.",
+      agree: "This plan came from God, and nobody else would have thought of it.",
       old: [
         ["gill", "It would \"clearly appear to be of the Lord, and not men.\""],
       ],
@@ -122,6 +124,7 @@ export default {
     },
     { v: [16, 26], head: "What Achan took",
       text: "Achan saw, wanted, took and hid. His choice hurt many people besides himself. It is a sad ending, and the place was called the Valley of Trouble.",
+      agree: "Achan saw something, and he wanted it so much that he took it.",
       old: [
         ["gill", "Achan says that he saw, he wanted, and he took. \"It began with his eyes.\""],
         ["moody", "He marked the steps: \"I saw,\" \"I coveted,\" \"I took.\""],
@@ -336,6 +339,7 @@ export default {
     },
     { v: [43, 45], head: "Not one promise failed",
       text: "God did everything that He said He would do. This is what the whole book has been leading up to.",
+      agree: "God keeps His promises.",
       old: [
         ["gill", "Every good thing that \"the Lord had spoken to the house of Israel.\""],
       ],

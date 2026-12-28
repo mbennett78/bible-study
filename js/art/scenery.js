@@ -53,6 +53,17 @@ export const cave = (opening = "#fbe9b8") => `${fade(["#7b6050", "#5f4a40"])}
 export const beam = (x = 180, w = 150, color = "#fff3c4") =>
   shaded([[color, 0.62], [color, 0.4], [color, 0]], (fill) => `<ellipse cx="${x}" cy="92" rx="${num(w * 0.62)}" ry="132" fill="${fill}"/>`, { round: true });
 
+// Light around something holy or bright, brighter and softer in turn: paint(shine(x, y, r), { loop: "shine" }).
+export const shine = (x, y, r, color = "#fff6cf", strength = 0.6) =>
+  shaded([[color, strength], [color, strength * 0.45], [color, 0]], (fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`, { round: true });
+// The shadow of a cloud, passing over the land at height y: loop "clouds".
+export const cloudShadow = (y, dark = 0.16) =>
+  shaded([["#3a3350", dark], ["#3a3350", dark * 0.7], ["#3a3350", 0]], (fill) => `<ellipse cx="180" cy="${y}" rx="170" ry="46" fill="${fill}"/>`, { round: true });
+// Color rising in an angry face in a painted place.
+export const flush = (x, y, r) => shaded([["#d23c2c", 0.4], ["#d23c2c", 0]], (fill) => `<circle class="pb-blush" cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`, { round: true });
+// A tear on a face in a painted place, starting at (x, y).
+export const tear = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="pb-drop" d="M0 0 C 1.3 2.2, 1.6 3.4, 0 4 C -1.6 3.4, -1.3 2.2, 0 0 Z" fill="#eaf7ff" stroke="#8fb9d3" stroke-width=".3"/></g>`;
+
 // The sun or the moon in the sky, with its soft light around it.
 export const sun = (x, y, r = 15, color = "#fff1b0") =>
   shaded([[color, 0.95], [color, 0.32], [color, 0]], (fill) => `<circle cx="${x}" cy="${y}" r="${r * 3.4}" fill="${fill}"/>`, { round: true }) + `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffbe6"/>`;
