@@ -12,8 +12,22 @@ const text = Array.from(
     `<p><span class="v" data-number="${i + 1}">${i + 1}</span>${"Words for the king to read. ".repeat(8)}</p>`,
 ).join("");
 
-// Opens Daniel 6 at verse 15, and says where things are on the screen.
-async function open(name, size, saved = {}, hiccup = false) {
+// A long verse can have more than one page, and the open one stays when the text moves a little.
+async function twoPages(page) {
+  const at = async (turn) => {
+    await page.click(`[data-turn="${turn}"]`);
+    await page.waitForTimeout(3200);
+    await page.mouse.wheel(0, 2);
+    await page.waitForTimeout(400);
+    return page.textContent(".story-page");
+  };
+  for (let i = 0; i < 3; i++) await page.click('[data-turn="1"]');
+  const seen = [await at(1), await at(1), await at(-1)].map((words) => words.split(" ")[0]);
+  check("Two pages for one verse: each stays open", seen.join() === "5,6,5", seen.join());
+}
+
+// Opens Daniel 6 at verse 15, and says where things are on the screen; or does `during` with the page.
+async function open(name, size, saved = {}, hiccup = false, during = null) {
   const ctx = await browser.newContext({ viewport: size, serviceWorkers: "block" });
   await ctx.route(/js\/config\.js/, (r) =>
     r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
@@ -65,6 +79,10 @@ async function open(name, size, saved = {}, hiccup = false) {
         tall: innerHeight,
       };
     });
+  if (during) {
+    await during(page);
+    return ctx.close();
+  }
   const first = await where();
   const opened = await page.evaluate(() => {
     const box = (q) => document.querySelector(q)?.getBoundingClientRect();
@@ -190,6 +208,13 @@ try {
     ),
     open("Website hiccup", { width: 390, height: 844 }, {}, true).then(({ missing }) =>
       check("Website hiccup: every picture on the page still comes", missing === 0, missing),
+    ),
+    open(
+      "Psalm 23",
+      { width: 390, height: 844 },
+      { last: { book: "PSA", chapter: 23 }, place: { book: "PSA", chapter: 23, v: 1 } },
+      false,
+      twoPages,
     ),
     open("Text only", { width: 390, height: 844 }, { graphics: "none" }).then(({ first }) =>
       check("Text only: nothing stays", !first.stays && first.verse > 0),
