@@ -49,14 +49,16 @@
   [data-graphics="full"] .two:not(.held, .asleep) img { animation-name: pbBlink; }
   [data-graphics="full"] .now .pb-drip { animation: pbDrip 6s ease-in infinite both; }
   [data-graphics="full"] .now .pb-tongue { animation: pbTongue 5s linear infinite; }
-  [data-graphics="full"] .do-breathe { animation: pbBreathe 3.4s ease-in-out infinite; }
+  [data-graphics="full"] .do-breathe { animation: pbBreathe 4.2s ease-in-out infinite; }
   [data-graphics="full"] .do-roll { transform-origin: 50% 50%; animation: pbRoll 13s ease-in-out both; } /* the stone at the tomb */
-  [data-graphics="full"] .do-walk { animation: pbWalk .7s ease-in-out infinite; }
   [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
   [data-graphics="full"] .do-sway { animation: pbSway 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-glow { animation: pbGlow 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-rain { animation: pbRain 1.4s linear infinite; }
   [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
   [data-graphics="full"] .do-flicker { animation: pbFlicker 1.1s ease-in-out infinite; }
   [data-graphics="full"] .do-drift { animation: pbDrift 16s ease-in-out infinite; }
+  [data-graphics="full"] svg.do-drift { animation-name: pbDriftScene; }
   [data-graphics="full"] .now > .pb-place:only-child:not(.hush) { animation: pbCloser 12s ease-out both; } /* a finished scene */
 }
 @keyframes pbCloser { to { transform: scale(1.04); } }
@@ -79,14 +81,12 @@
 @keyframes pbRoll { 0%, 30% { transform: rotate(0); } 62%, 100% { transform: rotate(130deg); } }
 @keyframes pbDrip { 0% { transform: translateY(-1px); opacity: 0; } 15%, 70% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
 @keyframes pbTongue { 0%, 78%, 86%, 94%, 100% { opacity: 0; } 80%, 84%, 88%, 92% { opacity: 1; } }
-@keyframes pbBreathe { 50% { transform: scale(1.012, 1.03); } }
-@keyframes pbWalk {
-  0%, 100% { transform: rotate(-3deg); }
-  25%, 75% { transform: translateY(-3%); }
-  50% { transform: rotate(3deg); }
-}
-@keyframes pbFloat { 50% { transform: translateY(-6%) rotate(1.5deg); } }
+@keyframes pbBreathe { 50% { transform: scale(1.005, 1.018); } }
+@keyframes pbFloat { 50% { transform: translateY(-3%) rotate(1deg); } }
 @keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes pbGlow { 50% { transform: scale(1.025); } }
+@keyframes pbRain { to { transform: translateY(100%); } }
+@keyframes pbDriftScene { 0%, 100% { transform: translateX(-4%); } 50% { transform: translateX(4%); } } /* never past its own edges */
 @keyframes pbTwinkle { 50% { opacity: .55; transform: scale(.97); } }
 @keyframes pbFlicker { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2%) skewX(1.2deg); } }
 @keyframes pbDrift { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
@@ -151,7 +151,7 @@
   transition: top .28s ease; /* along with the header */
 }
 body.bars-away #passageArt.pinned {
-  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + env(safe-area-inset-top));
+  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + var(--top-clear));
 }
 /* Never more than about a third of the screen, however wide it is */
 #passageArt.pinned > :is(.picture-book, .moving-story, svg.storybook) {
@@ -181,6 +181,8 @@ body.bars-away #passageArt.pinned {
 }
 /* On a phone, the corner friend would stand on the Next button */
 @media (max-width: 699.98px) { body:has(#view-read:not([hidden]) .turning) #mascot { display: none; } }
+/* The words of the story, big enough for a child who is learning to read */
+#passageArt > .passage-caption { font: .95rem/1.35 var(--serif); color: inherit; text-wrap: balance; }
 #passageArt.pinned > .passage-caption { margin: 0; padding-bottom: 6px; }
 #passageArt.pinned > .story-bible { margin: 0; padding-bottom: 6px; }
 html:has(#view-read:not([hidden]) > #passageArt.pinned:not([hidden])) {

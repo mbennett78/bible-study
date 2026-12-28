@@ -253,6 +253,12 @@ try {
     ["ACT", 12, "prison"],
     ["ACT", 16, "Silas"],
     ["ACT", 27, "storm"],
+    ["EXO", 13, "way"],
+    ["2SA", 9, "Mephibosheth"],
+    ["PSA", 104, "cares"],
+    ["ISA", 11, "wolf"],
+    ["LUK", 13, "stands up"],
+    ["REV", 3, "knocks"],
   ];
   const cases = stories.flatMap((story) => ["no-preference", "reduce"].map((motion) => [...story, motion]));
   const next = async () => {
@@ -334,7 +340,7 @@ try {
     await more.click();
     await page.waitForTimeout(900);
     const label = await page.locator("#passageArt .picture-book").getAttribute("aria-label");
-    check("Next story: Daniel 6 leads to Jonah 1", label?.includes("Jonah"), label);
+    check("Next story: Daniel 6 leads to Daniel 7", label?.includes("dream"), label);
     check("Next story: no page errors", !errors.length, errors.join(" | "));
     await ctx.close();
   }
