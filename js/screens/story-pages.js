@@ -162,9 +162,11 @@ function bringVerses(el, to) {
   const from = Number(pagesOf(el)[to]?.dataset.from);
   const mark = from && verseMarkEls().find((m) => markNum(m) === from);
   if (stays() && !mark) return;
-  // The menus slide away while the page moves, so look again once it has settled.
-  const move = () => {
+  // The menus slide in and out while the page moves, so look again until it has settled.
+  const move = (looks) => {
     holding = Date.now() + 1200;
+    clearTimeout(settling);
+    if (looks) settling = setTimeout(move, 700, looks - 1);
     if (!stays()) return showStory();
     const gap = Math.min(
       to ? mark.getBoundingClientRect().top - holdLine() - 10 : -window.scrollY,
@@ -172,9 +174,7 @@ function bringVerses(el, to) {
     );
     if (Math.abs(gap) > 4) window.scrollBy({ top: gap, behavior: isStill() ? "auto" : "smooth" });
   };
-  move();
-  clearTimeout(settling);
-  settling = setTimeout(move, 700);
+  move(2);
 }
 
 const pageFor = (el, verse) => pagesOf(el).findIndex((p) => verse >= p.dataset.from && verse <= p.dataset.to);
@@ -189,7 +189,10 @@ function follow() {
   const pages = pagesOf(el);
   // Beside the text, the last verses never reach the top: the end of the chapter opens the last page.
   const ended = roomLeft() < 4;
-  turnTo(el, ended ? pages.length - 1 : pageFor(el, verse));
+  const to = ended ? pages.length - 1 : pageFor(el, verse);
+  // Where one verse has several pages, the open one stays.
+  const open = pages.find((p) => p.classList.contains("now"));
+  if (open?.dataset.from !== pages[to]?.dataset.from) turnTo(el, to);
 }
 
 // On a wide screen a story puts My Bible and Reference & Resources away, so the picture is large and

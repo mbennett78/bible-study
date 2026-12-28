@@ -6,6 +6,7 @@
 import { storybook } from "./picture-book.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { drawScene } from "./pages-short-stories.js";
+import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import { altar, cityWall, flames, shaded, table, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -943,7 +944,7 @@ const pagesOf = (pages) =>
 
 // By chapter, for STORIES (js/art/art.js) and MOVING_STORIES (moving-stories.js).
 export const FULL_STORIES = Object.fromEntries(
-  Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT }).map(([chapter, [caption, pages]]) => {
+  Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT, ...WHOLE_PASSAGES }).map(([chapter, [caption, pages]]) => {
     const name = `full-${chapter.replace(".", "-").toLowerCase()}`;
     const words = pages.map(([from, said]) => ({ from, words: said }));
     return [chapter, { title: caption, caption, pages: words, draw: () => storybook(chapter, name, caption, pagesOf(pages)) }];

@@ -349,15 +349,22 @@ test("the kids' full storybooks are complete: pages in verse order, every pictur
   const { existsSync } = await import("node:fs");
   const { FULL_STORIES } = await import("../../js/art/pages-full-stories.js");
   const { SHORT_STORIES } = await import("../../js/art/pages-short-stories.js");
+  const { WHOLE_PASSAGES } = await import("../../js/art/pages-whole-passages.js");
   for (const [chapter, story] of Object.entries(FULL_STORIES)) {
+    const whole = chapter in WHOLE_PASSAGES; // in the Bible's own words, so a long verse has several pages
     const [book, number] = chapter.split(".");
     assert.ok(Number(number) >= 1 && Number(number) <= BOOK_BY_ID[book]?.chapters, chapter);
     assert.ok(!SHORT_STORIES[chapter], `${chapter}: told only once`);
     assert.ok(story.pages.length >= 3, `${chapter}: ${story.pages.length} pages`);
     story.pages.forEach(({ from, words }, i) => {
-      assert.ok(i === 0 || from > story.pages[i - 1].from, `${chapter}: page ${i + 1} is in order`);
-      assert.ok(words.length > 30 && words.length < 220, `${chapter}: ${words.length} letters`);
-      assert.ok(!/["“&<]/.test(words), `${chapter}: the words are our own, with no quotation marks`);
+      const before = i ? story.pages[i - 1].from : 0;
+      assert.ok(whole ? from >= before : from > before, `${chapter}: page ${i + 1} is in order`);
+      assert.ok(
+        words.length > (whole ? 10 : 30) && words.length < 220,
+        `${chapter}: ${words.length} letters`,
+      );
+      assert.ok(!/["&<]/.test(words), `${chapter}: only curly quotation marks`);
+      if (!whole) assert.ok(!/“/.test(words), `${chapter}: the words are our own, with no quotation marks`);
     });
     for (const [, file] of story.draw(chapter).matchAll(/src="([^"]+)"/g))
       assert.ok(existsSync(file), `${chapter}: ${file}`);

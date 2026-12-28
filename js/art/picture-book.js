@@ -135,7 +135,8 @@ export function storybook(chapter, name, label, pages, rest) {
     const inside = page.gentle
       ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
       : draw(page.parts, id);
-    const last = p + 1 < here.length ? startOf(here[p + 1]) - 1 : 999;
+    // A long verse can have more than one page.
+    const last = p + 1 < here.length ? Math.max(startOf(page), startOf(here[p + 1]) - 1) : 999;
     return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside}</div>`;
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
