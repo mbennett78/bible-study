@@ -24,6 +24,7 @@ export default {
     },
     { v: [15, 23], head: "Paul's prayer for them",
       text: "He asks God to open the eyes of their hearts. He wants them to see the hope they have and how strong God is. It is the same power that raised Jesus from the dead.",
+      agree: "God wants us to know the hope and the power that He gives.",
       old: [
         ["johnson", "\"However the power works, it is the same power that raised Jesus.\""],
         ["gill", "They had begun to see \"the beauty, glory, fulness, and suitableness of Christ, as a Saviour.\""],
@@ -38,8 +39,8 @@ export default {
         ["johnson", "\"By their trespasses and sins they were separated from God.\""],
       ],
     },
-    { v: [4, 10], head: "God",
-      text: "Those two words change everything. God is rich in mercy, and He made us alive with Christ. We are saved by grace, through faith, and it is a gift. We don't do good works to be saved. We were made new so that we can do them.",
+    { v: [4, 10], head: "Rich in mercy",
+      text: "This is where everything changes. God loves us, He is \"rich in mercy,\" and He made us alive with Christ. We are saved by grace, through faith, and it is a gift. We don't do good works to be saved. We were made new so that we can do them.",
       old: [
         ["gill", "God is rich in mercy \"because he is free and liberal in dispensing it.\""],
         ["johnson", "\"The salvation is not due to ourselves, but is God's gift.\""],
@@ -49,6 +50,7 @@ export default {
     },
     { v: [11, 18], head: "The wall came down",
       text: "Jewish people and everyone else had been kept apart. Jesus made peace between them, and He made peace between all of us and God. There was a real wall like this at the temple. You can read about it in History and culture.",
+      agree: "Jesus made peace between people who had been kept apart.",
       old: [
         ["johnson", "\"Both pray to one Father; hence, all are brethren.\""],
       ],
@@ -64,6 +66,7 @@ export default {
   3: [
     { v: [1, 13], head: "The secret is out",
       text: "For a long time people didn't see how big God's plan was. Now Paul can tell it: people from every nation share the same promise in Jesus. He is in prison for saying so, and he still calls it a gift to be able to tell them.",
+      agree: "God's plan was always for people from every nation.",
       old: [
         ["johnson", "\"He was ever humbled by remembering that he had been a persecutor.\""],
         ["johnson", "\"All, both Jew and Gentile alike, can come boldly to God.\""],
@@ -73,6 +76,7 @@ export default {
     },
     { v: [14, 19], head: "Wide, long, high and deep",
       text: "Paul gets down on his knees. He prays that Christ will feel at home in their hearts, and that they will know a love too big to measure.",
+      agree: "Christ's love is bigger than we can measure.",
       old: [
         ["gill", "It is \"the greatest love that ever was heard of.\""],
         ["johnson", "\"They could know something of the love of Christ.\""],
@@ -89,6 +93,7 @@ export default {
   4: [
     { v: [1, 6], head: "Keep the peace",
       text: "Be humble, gentle and patient, and put up with each other in love. We don't have to make this unity. God's Spirit already gave it to us, and our part is to take care of it.",
+      agree: "God gives His people unity, and it takes humility and patience to keep it.",
       old: [
         ["gill", "Humility means thinking \"the best of others.\""],
         ["johnson", "\"If the heart is filled with love, the other qualities will be shown forth.\""],
@@ -98,6 +103,7 @@ export default {
     },
     { v: [7, 16], head: "Everybody has a gift",
       text: "Jesus gives different people different gifts, so that all of us can grow up together. We tell each other the truth, and we say it with love.",
+      agree: "God gives different gifts to different people, and all of them are for helping each other grow.",
       old: [
         ["johnson", "\"Some cling to the truth tenaciously, but forget to speak it in love.\""],
         ["moody", "\"Dead men need evangelists. Living men need pastors and teachers.\""],
@@ -111,6 +117,7 @@ export default {
     },
     { v: [25, 32], head: "What the new life looks like",
       text: "Tell the truth. Settle it before the sun goes down. Work, and share. Say things that build people up. Forgive each other the way God forgave you in Christ.",
+      agree: "New life shows in how we talk, how we work and how we forgive.",
       old: [
         ["johnson", "\"Let there be no long continuance of your wrathful mind.\""],
         ["gill", "Kindness shows in \"looking pleasantly on each other, speaking kindly to one another.\""],
@@ -121,6 +128,7 @@ export default {
   5: [
     { v: [1, 14], head: "Live like children of light",
       text: "Children copy the people who love them, so copy God. Walk in love, the way Jesus loved us. Some things belong to the dark, and we don't live there now.",
+      agree: "God's children should love the way Jesus loved.",
       old: [
         ["johnson", "\"As beloved children seek to do like their father.\""],
         ["gill", "We owe Him this love because of \"the goodness of God, and the discoveries of his love.\""],
@@ -160,6 +168,7 @@ export default {
   6: [
     { v: [1, 4], head: "Children and parents",
       text: "Children, obey your parents and honor them. Fathers, don't make your children angry. Teach them kindly, the way the Lord teaches us.",
+      agree: "Children should obey and honor their parents, and parents should be kind when they teach them.",
       old: [
         ["johnson", "\"The Lord holds all parties responsible for a Christian training of their children.\""],
         ["gill", "He says parents should not do it \"by unjust and, unreasonable commands.\""],
@@ -173,6 +182,7 @@ export default {
     },
     { v: [10, 17], head: "God's armor",
       text: "Our real fight isn't against people. God gives us what we need to stand: truth, what is right, peace, faith, being saved, and His word. Background tells about the soldier Paul may have been looking at.",
+      agree: "People aren't the real enemy, and God gives us what we need to stand firm.",
       old: [
         ["johnson", "\"So truth holds the Christian armor and supports the sword of the Spirit.\""],
         ["moody", "He passed along a line from Bunyan: \"The Christian has no armor for his back.\""],
@@ -181,6 +191,7 @@ export default {
     },
     { v: [18, 24], head: "Pray for each other",
       text: "Pray about everything, and pray for everybody. Paul asks for prayer too. He doesn't ask to get out of prison. He asks to be brave.",
+      agree: "We should pray about everything, and for everyone.",
       old: [
         ["gill", "\"A man should pray as often as he has an opportunity.\""],
         ["johnson", "\"Our supplications are not to be for ourselves only, but for all the people of God.\""],

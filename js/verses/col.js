@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 8], head: "News from a small town",
       text: "Paul has never met these people. Epaphras told him about their faith and their love, and Paul thanked God for them. The good news was growing there and all over the world.",
+      agree: "When people trust Jesus, it shows in how they love others.",
       old: [
         ["johnson", "\"It always bears fruit in holy lives wherever received.\""],
         ["moody", "There is a \"heavenly hope\" that is \"laid up for the youngest believer.\""],
@@ -16,6 +17,7 @@ export default {
     },
     { v: [15, 20], head: "Jesus comes first",
       text: "If you want to know what God is like, look at Jesus. Everything was made through Him and for Him, and He holds it all together. He made peace by His cross.",
+      agree: "Jesus shows us God, and everything was made through Him.",
       old: [
         ["gill", "\"He is before them in existence, as he must needs be, since they are all made by him.\""],
         ["johnson", "\"He came in order to reveal the Father in his own person.\""],
@@ -38,6 +40,7 @@ export default {
   2: [
     { v: [1, 7], head: "Put down roots",
       text: "Everything wise and worth knowing is found in Christ. You started out by trusting Him, so keep walking with Him the same way, like a tree with deep roots.",
+      agree: "Keep following Jesus the same way that you started: by trusting Him.",
       old: [
         ["gill", "\"Their root is Christ.\""],
         ["johnson", "\"Your life growing out of Christ as a tree out of the soil.\""],
@@ -61,6 +64,7 @@ export default {
   3: [
     { v: [1, 4], head: "Look up",
       text: "You belong to Jesus now, so set your mind on what matters to Him. Your real life is safe with Christ in God.",
+      agree: "If we belong to Christ, what matters to Him should matter most to us.",
       old: [
         ["johnson", "\"The risen Christ ascended; let your aspirations ascend also.\""],
       ],
@@ -68,6 +72,7 @@ export default {
     },
     { v: [5, 11], head: "Let the old things go",
       text: "Greed, anger, lying and hurtful talk belong to the old life. In the new one, it doesn't matter where you come from. Christ is in all of us. Background tells who the Scythians were.",
+      agree: "The old ways don't fit any more, and in Christ nobody is worth less than anybody else.",
       old: [
         ["johnson", "\"The new man has a new heart, new thoughts, a new life.\""],
         ["johnson", "\"In Christ there can be no distinction of race, or of caste.\""],
@@ -76,6 +81,7 @@ export default {
     },
     { v: [12, 17], head: "Put on love",
       text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful. For how churches see singing with instruments, look at Ephesians 5.",
+      agree: "Love holds everything else together.",
       old: [
         ["gill", "Love is \"the upper garment.\""],
         ["johnson", "\"All the Christian graces are bound together in love.\""],
@@ -84,6 +90,7 @@ export default {
     },
     { v: [18, 25], head: "At home and at work",
       text: "Paul talks to wives and husbands, children and fathers. Love each other, and don't be harsh. He speaks to slaves too. He tells them that the Lord sees their work, and that anyone who does wrong will answer to God, masters included. For more on marriage, see Ephesians 5.",
+      agree: "People at home and at work should treat each other the way the Lord wants them to.",
       old: [
         ["johnson", "\"Master and slave, stand upon the same footing.\""],
       ],
@@ -93,6 +100,7 @@ export default {
   4: [
     { v: [1, 6], head: "Keep praying",
       text: "Masters, be fair, because you have a Master in heaven too. Everyone, keep praying and stay thankful. When you talk to people who don't believe, be kind and wise.",
+      agree: "Keep praying, and be kind when you talk about your faith.",
       old: [
         ["gill", "\"Let grace be the subject matter of your speech.\""],
         ["johnson", "\"Use courteous speech, calculated to attract rather than to repel.\""],

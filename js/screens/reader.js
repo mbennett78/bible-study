@@ -362,9 +362,10 @@ export function notesFor(book, chapter) {
     if (!ways.some((r) => r.sides.replaces))
       items.views.unshift(...(n.sections.find((s) => s.id === "views")?.items || []));
     const sections = [...n.sections];
-    // No question that readers answer differently here: show what the writers and teachers say instead,
-    // above any view from another faith.
-    if (!ways.length && items.views.every((x) => x.other)) items.views.unshift(...c.voices);
+    // Where most Christians agree, that comes after any views that differ. A chapter with neither shows
+    // what the writers and teachers say.
+    const differ = items.views.some((x) => !x.other);
+    items.views.push(...c.voices.filter((x) => x.agree || !differ));
     if (!sections.some((s) => s.id === "views"))
       sections.push({ id: "views", title: "Scholars and views", items: [] });
     return {

@@ -514,7 +514,7 @@ try {
       (await page.$eval(".buddy", (b) => b.classList.contains("sleeping"))) &&
         /z z z/.test(await page.textContent(".buddy-pop")),
     );
-    await page.mouse.click(200, 400);
+    await page.mouse.click(200, 200); // on the header picture, which opens nothing
     await page.clock.runFor(300);
     check(
       "nap: a tap anywhere wakes him up",

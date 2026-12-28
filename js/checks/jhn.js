@@ -3,7 +3,7 @@ export default {
   1: [
     "jhn1a", "jhn1b",
     ["Who was sent from God to tell people about the Light?", "John", "Moses", "Nathanael", "Isaiah", "6-7"],
-    ["What did John use to describe himself?", "A voice crying in the wilderness", "A shepherd with his flock", "A lamp on a hill", "A king's soldier", "23"],
+    ["How did John describe himself?", "A voice crying in the wilderness", "A shepherd with his flock", "A lamp on a hill", "A king's soldier", "23"],
     ["What did John say he was not worthy to untie?", "The strap of Jesus' sandal", "A fishing net", "The gate of the temple", "A donkey", "27"],
     ["How did the Spirit come down on Jesus?", "Like a dove", "Like a cloud", "Like rain", "Like a flame", "32"],
     ["Who brought his brother Simon to Jesus?", "Andrew", "Philip", "James", "Nathanael", "40-42"],
@@ -28,7 +28,7 @@ export default {
     ["What did Moses lift up in the wilderness?", "The serpent", "A lamb", "A lamp", "A golden cup", "14"],
     ["Why did God send His Son, according to John 3:17?", "So the world might be saved through Him", "To judge the world", "To build a kingdom with an army", "To write a new law on stone", "17"],
     ["What did people love instead of the Light?", "Darkness", "Money", "Music", "Bread", "19"],
-    ["What did John the Baptist say about himself and Jesus?", "He must increase, but I must decrease", "We are equal", "I must go before kings", "He must wait until I am done", "30"],
+    ["What did John the Baptist say about himself and Jesus?", "He must increase; I must decrease", "We are equal", "I must go before kings", "He must wait until I am done", "30"],
     ["John the Baptist said he was like whom at a wedding?", "The friend of the bridegroom", "The bride's father", "A guest who came late", "The cook", "29"],
     ["Which line best sums up John 3?", "Jesus tells Nicodemus he must be born again", "Jesus prays for Himself and His followers", "Jesus is crucified and says, It is finished", "Jesus raises Lazarus from the dead", "1-36"],
   ],
@@ -45,7 +45,7 @@ export default {
   ],
   5: [
     "jhn5a", "y-jhn5",
-    ["What did Jesus ask the man by the pool?", "Do you wish to get well?", "Where is your family?", "Can you swim?", "Who sinned?", "6"],
+    ["What did Jesus ask the man by the pool?", "Do you want to get well?", "Where is your family?", "Can you swim?", "Who sinned?", "6"],
     ["Why had the man not been able to get into the pool?", "Someone else always got in first", "The gate was locked", "He was afraid of water", "It had dried up", "7"],
     ["What did Jesus tell the man to pick up?", "His mat, and walk", "A stone", "His fishing net", "A water jar", "8"],
     ["Why were the leaders upset about the healing?", "It was done on the Sabbath", "It was done at night", "The man was a foreigner", "The man had not paid", "9-10, 16"],
@@ -62,7 +62,7 @@ export default {
     ["How did Jesus come to the disciples that night?", "Walking on the sea", "In another boat", "Riding a donkey", "Along the shore with a lamp", "19"],
     ["What did Jesus say when the disciples were frightened?", "It is I; do not be afraid", "Why did you leave?", "Row faster", "Go back to the shore", "20"],
     ["What had the people's ancestors eaten in the wilderness?", "Manna", "Barley loaves", "Figs", "Fish", "31"],
-    ["When many left, what did Peter say?", "Lord, to whom shall we go?", "I will leave too", "I am going fishing", "Let us call them back", "66-68"],
+    ["When many left, what did Peter say?", "Lord, to whom would we go?", "I will leave too", "I am going fishing", "Let us call them back", "66-68"],
     ["Which line best sums up John 6?", "Jesus feeds five thousand and says He is the bread of life", "Jesus makes breakfast and asks if Peter loves Him", "Jesus promises the Helper, and sorrow turned to joy", "Mary anoints Jesus, and He enters Jerusalem", "1-71"],
   ],
   7: [
@@ -146,7 +146,7 @@ export default {
   ],
   14: [
     "jhn14a", "jhn14b",
-    ["How does this chapter begin?", "Do not let your heart be troubled", "In the beginning was the Word", "A certain man had two sons", "Now it was winter", "1"],
+    ["How does this chapter begin?", "Do not let your hearts be troubled", "In the beginning was the Word", "A certain man had two sons", "Now it was winter", "1"],
     ["What are there many of in the Father's house?", "Dwelling places", "Servants", "Gates", "Treasures", "2"],
     ["Which disciple asked, \"How can we know the way?\"", "Thomas", "Philip", "Peter", "Matthew", "5"],
     ["Which disciple asked Jesus to show them the Father?", "Philip", "Thomas", "Judas", "Andrew", "8"],
@@ -190,7 +190,7 @@ export default {
     "jhn18a", "y-jhn18",
     ["Where did Jesus go with His disciples in this chapter?", "Across the Kidron, to a garden", "Up Mount Sinai", "To a house in Bethany", "To the Sea of Galilee", "1"],
     ['What happened when Jesus said, "I am He"?', "The soldiers drew back and fell to the ground", "The disciples cheered and lit more lamps", "It began to rain and the torches went out", "The soldiers let everyone go home", "6"],
-    ["What was the name of the slave whose ear was cut off?", "Malchus", "Annas", "Barabbas", "Cleopas", "10"],
+    ["What was the name of the servant whose ear was cut off?", "Malchus", "Annas", "Barabbas", "Cleopas", "10"],
     ["Where was Peter standing when he was asked about Jesus?", "By a charcoal fire", "On the wall", "In the temple", "By a well", "18, 25"],
     ["What happened right after Peter denied Jesus the third time?", "A rooster crowed", "The sun set", "Soldiers arrested him", "The ground shook", "27"],
     ["What did Jesus tell Pilate about His kingdom?", "It is not of this world", "It is in Galilee", "It is as large as Rome", "It has not begun", "36"],

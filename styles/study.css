@@ -694,6 +694,8 @@ details.read-more a { display: block; padding: 6px 0; line-height: 1.4; }
 #refPanel { scroll-margin-top: 80px; }
 .ref-journal .add-entries { margin-top: 6px; }
 .views-part { margin: 14px 0 8px; font-size: 1.1rem; }
+.views-line { margin: 0 0 6px; }
+.voices-agree { font-weight: 600; }
 .view-item { border-left: 3px solid var(--line); padding-left: 12px; }
 .view-item p { line-height: 1.6; }
 .view-item.common-ground {
@@ -1211,7 +1213,7 @@ body.split-side .sp-move-pic { background: linear-gradient(currentColor, current
   overscroll-behavior: contain;
   padding: 2px 14px calc(24px + env(safe-area-inset-bottom));
 }
-.sp-intro { padding: 4px 12px 0; }
+.sp-line { margin: 0 12px 8px; }
 .sp-part { margin: 16px 12px 8px; font-size: 1.1rem; }
 .sp-note { padding: 8px 12px 10px; margin: 0 0 6px; border-radius: 12px; border-left: 4px solid transparent; }
 .sp-note.is-now { border-left-color: #3f8f8a; background: color-mix(in srgb, #3f8f8a 10%, var(--surface)); }

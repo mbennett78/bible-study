@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 7], head: "Faith that came through the family",
       text: "This may be Paul's last letter. He remembers Timothy's tears, and he remembers Timothy's mom and grandma, who believed first. God didn't make you to be afraid. He gives you power, love and a clear mind.",
+      agree: "Faith can be passed down in a family.",
       old: [
         ["johnson", "\"His grandmother and mother had been converted before him, and he had followed them into the kingdom.\""],
         ["gill", "\"Such a spirit is not from God.\""],
@@ -26,6 +27,7 @@ export default {
   2: [
     { v: [1, 7], head: "Pass it on",
       text: "What you have learned, teach to others who will teach it too. It takes hard work, like being a soldier, a runner or a farmer. Background tells about the rules at the games.",
+      agree: "What we've learned about Jesus, we should teach to others.",
       old: [
         ["johnson", "\"As Paul prepared Timothy to preach the gospel, so he is to prepare other men.\""],
         ["gill", "\"Christ is the Captain of salvation.\""],
@@ -34,6 +36,7 @@ export default {
     },
     { v: [8, 13], head: "God's word isn't chained",
       text: "Paul is locked up, but the good news isn't. He ends with lines that may come from an early song. Even when we aren't faithful, Jesus is.",
+      agree: "People can lock up a preacher, but they can't lock up God's word.",
       old: [
         ["johnson", "\"It was being preached abroad by thousands of tongues.\""],
         ["gill", "\"He will abide faithful to his word.\""],
@@ -62,12 +65,15 @@ export default {
     },
     { v: [10, 13], head: "You have seen how I live",
       text: "Timothy had been with Paul through the hard parts. He had also seen that the Lord brought Paul through every one of them.",
+      agree: "Following Jesus can be hard, and the Lord doesn't leave His people alone in it.",
       old: [
+        ["mhenry", "He says of Paul that \"as he never failed his cause, so his God never failed him.\""],
         ["johnson", "\"Timothy had known his teaching and manner of life, and followed it.\""],
       ],
     },
     { v: [14, 17], head: "The Bible is God's breath",
       text: "Timothy had known the Bible since he was little. It comes from God. It shows us how to be saved through faith in Jesus, and it helps us grow.",
+      agree: "The Bible comes from God, and it teaches us how to live.",
       old: [
         ["gill", "\"The Scriptures are the breath of God.\""],
         ["moody", "\"Scripture knowledge is the candle without which faith cannot see to do its work.\""],
@@ -85,6 +91,7 @@ export default {
     },
     { v: [6, 8], head: "I finished the race",
       text: "Paul knows that he is going to die soon. He isn't afraid. He kept the faith, and there is a crown waiting for him and for everyone who loves Jesus.",
+      agree: "Paul was faithful to the end, and he looked forward to seeing Jesus.",
       old: [
         ["johnson", "\"In spite of every opposition and affliction he has remained true.\""],
         ["gill", "\"His last sands were dropping.\""],
@@ -94,6 +101,7 @@ export default {
     },
     { v: [9, 18], head: "Please come soon",
       text: "Paul is cold and lonely. He asks for his coat, his books and his friends, and he wants Mark to come. People had left him, but the Lord stood by him. Background tells about the cloak and the books.",
+      agree: "Even Paul needed his friends, and the Lord never left him.",
       old: [
         ["gill", "\"Though friends fail, and enemies rage, he has nothing to fear.\""],
         ["johnson", "\"He had an assurance that the Lord was with him.\""],

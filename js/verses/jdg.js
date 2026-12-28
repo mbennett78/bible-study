@@ -4,7 +4,7 @@ export default {
     { v: [1, 20], head: "Who goes first?",
       text: "Joshua has died. The people ask God what to do next, and He sends Judah first.",
       old: [
-        ["gill", "\"for they had no commander in chief\""],
+        ["gill", "The people had to ask God who would go first, \"for they had no commander in chief.\""],
       ],
       today: [{ who: "Willard Winter", say: "They did well to ask God first. It's a good way to begin any day.", url: "https://www.abiblecommentary.com/judges1.pdf" }],
     },
@@ -17,7 +17,7 @@ export default {
     { v: [1, 5], head: "God kept His side",
       text: "An angel tells the people that God never broke His promise. They were the ones who walked away, and they cry when they hear it.",
       old: [
-        ["gill", "\"it should not begin with him, it would be their own fault\""],
+        ["gill", "God had kept His promise. If it was ever broken, \"it should not begin with him, it would be their own fault.\""],
       ],
     },
     { v: [6, 10], head: "A new generation",
@@ -27,7 +27,7 @@ export default {
     { v: [11, 23], head: "Round and round",
       text: "The people forget God, get into trouble and cry out. He sends a helper, called a judge, and then it starts again. The whole book goes around like this.",
       old: [
-        ["gill", "God \"had compassion upon them, when they groaned under their oppressions\""],
+        ["gill", "God \"had compassion upon them, when they groaned under their oppressions.\""],
       ],
       today: [{ who: "Willard Winter", say: "The God of the Old Testament is the same God who sent His Son. He was hurt by what they did, but He didn't leave them.", url: "https://www.abiblecommentary.com/judges2.pdf" }],
     },
@@ -36,7 +36,7 @@ export default {
     { v: [1, 11], head: "Othniel",
       text: "Othniel is Caleb's relative, and he is the first judge. God's Spirit helps him, and there is peace for forty years.",
       old: [
-        ["gill", "\"he heard their cry, and sent them a saviour\""],
+        ["gill", "God didn't leave them there. \"He heard their cry, and sent them a saviour.\""],
       ],
       today: [{ who: "Willard Winter", say: "If we learned from the people who came before us, we would stay close to God.", url: "https://www.abiblecommentary.com/judges3.pdf" }],
     },
@@ -47,7 +47,7 @@ export default {
     { v: [31, 31], head: "Shamgar",
       text: "He has one verse and a farm tool. It was enough, because God was helping.",
       old: [
-        ["gill", "\"with no other weapon than this\""],
+        ["gill", "Shamgar had a farmer's stick, and \"with no other weapon than this\" he beat the enemy."],
       ],
     },
   ],
@@ -55,7 +55,7 @@ export default {
     { v: [1, 10], head: "Deborah",
       text: "Deborah is a prophet and a judge, and people come to her for help. She gives Barak God's message, and he asks her to come with him.",
       old: [
-        ["gill", "She \"agreed at once to go with him for his encouragement\""],
+        ["gill", "She \"agreed at once to go with him for his encouragement.\""],
       ],
       today: [{ who: "Willard Winter", say: "Deborah was a leader when her people needed one. Good women have been a gift to God's people in every age.", url: "https://www.abiblecommentary.com/judges4.pdf" }],
     },
@@ -81,7 +81,7 @@ export default {
     { v: [24, 31], head: "Like the sun",
       text: "The song thinks of the enemy's mother, waiting at the window. It ends with a prayer for the people who love God to shine like the sun.",
       old: [
-        ["gill", "They love the Lord \"superlatively and sincerely, with all their heart and soul\""],
+        ["gill", "They love the Lord \"superlatively and sincerely, with all their heart and soul.\""],
       ],
     },
   ],
@@ -93,7 +93,7 @@ export default {
     { v: [11, 24], head: "Who, me?",
       text: "Gideon is hiding too. He asks why these bad things are happening, and he says that he is the smallest in his family. God says, \"I will be with you.\"",
       old: [
-        ["gill", "God is \"the author and giver of peace\""],
+        ["gill", "God is \"the author and giver of peace.\""],
       ],
       today: [{ who: "Willard Winter", say: "Gideon asked why, and we ask it too when life hurts. God was patient with him.", url: "https://www.abiblecommentary.com/judges6.pdf" }],
     },
@@ -107,16 +107,18 @@ export default {
   7: [
     { v: [1, 8], head: "Too many soldiers",
       text: "Gideon has 32,000 men, and God says that is too many. He sends home all but 300, so that everyone will know who won.",
+      agree: "God made the army small, so that everyone would know who won.",
       old: [
-        ["gill", "Israel would \"ascribe the victory to themselves, and not to the Lord\""],
+        ["gill", "Israel would \"ascribe the victory to themselves, and not to the Lord.\""],
       ],
       today: [{ who: "Willard Winter", say: "It doesn't matter to God whether He saves with many people or just a few.", url: "https://www.abiblecommentary.com/judges7.pdf" }],
     },
     { v: [9, 25], head: "Jars, torches and trumpets",
       text: "God lets Gideon hear an enemy soldier's dream, and he isn't afraid any more. Then the 300 break their jars, blow their trumpets and shout.",
+      agree: "God knew that Gideon was afraid, and He helped him to be brave.",
       old: [
-        ["spurgeon", "\"break the pitcher and let the light shine\""],
-        ["moody", "\"Empty pitchers\""],
+        ["spurgeon", "Gideon told his men, at the signal, to \"break the pitcher and let the light shine.\""],
+        ["moody", "He pictures it like this: \"Empty pitchers — light shining in them — trumpets to proclaim. Such should Christians be.\""],
       ],
     },
   ],
@@ -124,14 +126,14 @@ export default {
     { v: [1, 21], head: "Tired, but still going",
       text: "Gideon calms angry people with kind words. He and his men are very tired, but they keep going. Some of what he does next is harsh.",
       old: [
-        ["gill", "\"though they were so faint, they did not leave off the pursuit\""],
+        ["gill", "Gideon's men had been up all night. But \"though they were so faint, they did not leave off the pursuit.\""],
       ],
       today: [{ who: "Willard Winter", say: "Sometimes serving God makes us tired. We can be tired and still keep going.", url: "https://www.abiblecommentary.com/judges8.pdf" }],
     },
     { v: [22, 28], head: "Not a king",
       text: "The people want Gideon to be king, and he says that the LORD is their king. But then he makes something out of gold, and people start to worship it.",
       old: [
-        ["gill", "\"their government was a theocracy\""],
+        ["gill", "Gideon said that the Lord would rule them. \"Their government was a theocracy.\""],
       ],
     },
     { v: [29, 35], head: "They forgot",
@@ -160,9 +162,6 @@ export default {
     },
     { v: [6, 18], head: "We have sinned",
       text: "The people have left God again. This time they say so, and they throw away their idols. God can't bear to see them hurting.",
-      old: [
-        ["gill", "\"a love and affection\""],
-      ],
       today: [{ who: "Willard Winter", say: "\"We have sinned\" may be the hardest words to say. They didn't only say it. They did something about it.", url: "https://www.abiblecommentary.com/judges10.pdf" }],
     },
   ],
@@ -179,7 +178,7 @@ export default {
     { v: [29, 40], head: "A promise he shouldn't have made",
       text: "Jephthah makes a promise to God that God never asked for, and it breaks his heart and his daughter's. The Bible doesn't praise it. Scholars and views tells how people read this.",
       old: [
-        ["gill", "\"what he did is a question, and which is not easily resolved\""],
+        ["gill", "About Jephthah and his daughter, \"what he did is a question, and which is not easily resolved.\""],
       ],
     },
   ],
@@ -187,7 +186,7 @@ export default {
     { v: [1, 7], head: "One little word",
       text: "Ephraim is angry about being left out, and Israel fights against Israel. People are killed because of how they say one word.",
       old: [
-        ["gill", "They couldn't help it, \"being used to pronounce otherwise\""],
+        ["gill", "They couldn't help it, \"being used to pronounce otherwise.\""],
       ],
       today: [{ who: "Willard Winter", say: "It's a shame when God's people are divided only because some don't \"talk right.\"", url: "https://www.abiblecommentary.com/judges12.pdf" }],
     },
@@ -205,13 +204,13 @@ export default {
     { v: [8, 14], head: "Teach us",
       text: "Her husband, Manoah, prays for help in raising the boy. God listens and sends the angel again.",
       old: [
-        ["gill", "Manoah prayed, \"let the man of God which thou didst send unto us\" come again"],
+        ["gill", "Manoah prayed, \"let the man of God which thou didst send unto us\" come again."],
       ],
     },
     { v: [15, 25], head: "A wonderful name",
       text: "The angel says that his name is too wonderful to tell. Manoah is afraid, but his wife says that God has been good to them. Samson is born, and God blesses him.",
       old: [
-        ["gill", "Christ \"is wonderful in his person, as God and man\""],
+        ["gill", "Christ \"is wonderful in his person, as God and man.\""],
       ],
     },
   ],
@@ -219,7 +218,7 @@ export default {
     { v: [1, 9], head: "The lion",
       text: "Samson wants to marry a Philistine woman, and his parents are worried. On the way a lion attacks him, and God's Spirit makes him strong.",
       old: [
-        ["gill", "Samson did it \"with as much ease as if he had had only a kid to deal with\""],
+        ["gill", "Samson did it \"with as much ease as if he had had only a kid to deal with.\""],
       ],
     },
     { v: [10, 20], head: "The riddle",
@@ -237,8 +236,8 @@ export default {
     { v: [9, 20], head: "Thirsty",
       text: "Samson wins a big fight, and then he is so thirsty that he thinks he will die. He prays, and God gives him water.",
       old: [
-        ["spurgeon", "\"find a little trouble too much for them\""],
-        ["gill", "The victory \"was of the Lord, and he only his servant and instrument in it\""],
+        ["spurgeon", "God had just helped Samson win, and then Samson was thirsty. It's common for people to \"find a little trouble too much for them.\""],
+        ["gill", "The victory \"was of the Lord, and he only his servant and instrument in it.\""],
       ],
     },
   ],
@@ -247,14 +246,14 @@ export default {
       text: "Delilah asks for the secret of Samson's strength until he tells her. His hair is cut, and he doesn't know that God has left him. But then his hair begins to grow again.",
       old: [
         ["moody", "\"Sleeping in the lap of temptation.\""],
-        ["gill", "God \"accepted of his repentance\""],
+        ["gill", "God \"accepted of his repentance.\""],
       ],
       today: [{ who: "Willard Winter", say: "Samson didn't even notice that God's Spirit was gone. It's good to stay close to God every day.", url: "https://www.abiblecommentary.com/judges16.pdf" }],
     },
     { v: [23, 31], head: "One last prayer",
       text: "Samson is blind and in chains. He asks God to remember him, and God does. The New Testament lists him with people who had faith.",
       old: [
-        ["gill", "\"remember thy lovingkindness, formerly expressed to me\""],
+        ["gill", "Samson asked God to \"remember thy lovingkindness, formerly expressed to me.\""],
       ],
     },
   ],
@@ -262,7 +261,7 @@ export default {
     { v: [1, 6], head: "A homemade religion",
       text: "Micah steals from his mother and gives the money back, and she has an idol made. They think that they are honoring God, but He never asked for this.",
       old: [
-        ["gill", "\"a mixture of the worship of God, and of the worship of images\""],
+        ["gill", "It was \"a mixture of the worship of God, and of the worship of images,\" and that isn't what God had asked for."],
       ],
     },
     { v: [7, 13], head: "A priest for hire",
@@ -279,7 +278,7 @@ export default {
     { v: [14, 31], head: "Stolen gods",
       text: "The men of Dan take Micah's idols and his priest. A god that can be stolen can't help anyone. Then they attack a quiet town and live there.",
       old: [
-        ["gill", "Micah's words were \"a very poor one in favour of their deity\""],
+        ["gill", "Micah's words were \"a very poor one in favour of their deity.\""],
       ],
       today: [{ who: "Willard Winter", say: "The Levite was glad to go along, because the new job was better for him.", url: "https://www.abiblecommentary.com/judges18.pdf" }],
     },
@@ -293,7 +292,7 @@ export default {
     { v: [16, 30], head: "A terrible night",
       text: "This is one of the saddest stories in the Bible. The woman is hurt so badly that she dies. God doesn't approve of any of it, and the people say that nothing like it has ever happened.",
       old: [
-        ["gill", "\"well weigh and think of the matter within yourselves\""],
+        ["gill", "The people had to stop and think. He puts it like this: \"well weigh and think of the matter within yourselves.\""],
       ],
     },
   ],
@@ -305,7 +304,7 @@ export default {
     { v: [18, 28], head: "Crying and praying",
       text: "Israel loses two battles. The people cry, stop eating for a day and ask God if they should stop.",
       old: [
-        ["gill", "\"not only wept, but continued weeping\""],
+        ["gill", "They \"not only wept, but continued weeping,\" and they were sorry for what they had done wrong too."],
       ],
       today: [{ who: "Willard Winter", say: "Before each battle, they asked God what to do.", url: "https://www.abiblecommentary.com/judges20.pdf" }],
     },
@@ -318,7 +317,7 @@ export default {
     { v: [1, 15], head: "What have we done?",
       text: "The people cry because one of their twelve tribes is almost gone.",
       old: [
-        ["gill", "\"they express great concern\""],
+        ["gill", "One tribe was almost gone, and \"they express great concern.\""],
       ],
       today: [{ who: "Willard Winter", say: "They took no joy in the punishment, and they went to make peace.", url: "https://www.abiblecommentary.com/judges21.pdf" }],
     },
@@ -329,7 +328,7 @@ export default {
     { v: [25, 25], head: "No king",
       text: "Everyone did what seemed right to them. The book ends here, with people who need a good king. The next book tells about Ruth, whose family would give them one.",
       old: [
-        ["gill", "\"there being none to restrain him from it\""],
+        ["gill", "There was no king. Everyone did what they wanted, \"there being none to restrain him from it.\""],
       ],
     },
   ],

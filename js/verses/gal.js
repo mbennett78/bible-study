@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 5], head: "He gave Himself for us",
       text: "Paul gets to the point quickly. God sent him, and nobody else did. Jesus gave Himself for our sins to rescue us.",
+      agree: "Jesus gave Himself for our sins.",
       old: [
         ["johnson", "\"It was not Moses, but Christ who gave himself for them.\""],
         ["mcgarvey", "\"Paul's call, on the contrary, was from the lips of Jesus himself.\""],
@@ -10,6 +11,7 @@ export default {
     },
     { v: [6, 10], head: "There is only one good news",
       text: "Someone has been telling them that Jesus isn't enough. Paul is shocked at how fast they believed it. He loves them too much to be polite about it.",
+      agree: "There is only one good news, and nobody should change it.",
       old: [
         ["mcgarvey", "\"There is and must ever be but one gospel.\""],
         ["johnson", "\"Paul was only the instrument that God used.\""],
@@ -17,6 +19,7 @@ export default {
     },
     { v: [11, 24], head: "How Paul got here",
       text: "He used to hurt Christians, and Jesus stopped him. He didn't get this message from other people. The ones he had tried to destroy ended up thanking God for him.",
+      agree: "Paul's message came from Jesus, and it changed his life.",
       old: [
         ["johnson", "\"He made a determined effort to destroy Christianity.\""],
         ["mcgarvey", "\"Jesus revealed himself to Paul on the way to Damascus.\""],
@@ -41,6 +44,7 @@ export default {
     },
     { v: [15, 21], head: "Christ lives in me",
       text: "Nobody is made right with God by keeping rules. It comes by trusting Jesus, \"who loved me and gave Himself up for me.\"",
+      agree: "We're made right with God by trusting Jesus.",
       old: [
         ["moody", "\"There are two centers of being — the self-life, and the Christ-life.\""],
         ["johnson", "\"Faith is the bond that binds him to Christ.\""],
@@ -52,6 +56,7 @@ export default {
   3: [
     { v: [1, 9], head: "Remember how it began",
       text: "How did you get God's Spirit, he asks. Did you earn Him? Abraham trusted God long before there was a law to keep.",
+      agree: "Abraham was made right with God because he believed.",
       old: [
         ["johnson", "\"Abraham's faith made him righteous; he is the spiritual father of believers.\""],
         ["mcgarvey", "\"I will refer you to your own experience.\""],
@@ -60,6 +65,7 @@ export default {
     },
     { v: [10, 14], head: "He took our place",
       text: "No one can keep every rule, so the law leaves us in trouble. Jesus took that trouble on Himself.",
+      agree: "Jesus took our place on the cross.",
       old: [
         ["moody", "\"Christ on the cross delivers from the penalty of sin.\""],
         ["johnson", "\"He took our curse on himself and suffered in our stead.\""],
@@ -67,6 +73,7 @@ export default {
     },
     { v: [15, 25], head: "What was the law for?",
       text: "God's promise came first, and nothing could cancel it. The law was a good gift. It took care of people and pointed them to Jesus. Jewish people still love God's law as a gift, and Paul calls it holy (Romans 7:12).",
+      agree: "The law was good, and it pointed people to Jesus.",
       old: [
         ["mcgarvey", "The law \"emphasized and revealed the blessedness of the gospel.\""],
         ["johnson", "It is \"a guide to lead us to the school of Christ.\""],
@@ -85,6 +92,7 @@ export default {
   4: [
     { v: [1, 7], head: "You can call Him Abba",
       text: "At just the right time, God sent His Son. We aren't servants in the house now. We are sons and daughters, and we can call God \"Abba,\" the way a child in that world said \"Father.\"",
+      agree: "God sent His Son so that we could be His children.",
       old: [
         ["johnson", "\"This adoption of sons is bestowed as a gift.\""],
         ["gill", "It is owing \"to the free rich sovereign grace of God.\""],
@@ -94,6 +102,7 @@ export default {
     },
     { v: [8, 20], head: "What happened to your joy?",
       text: "They used to love Paul so much that they would have given him their own eyes. Now they are pulling away. He aches for them like a mother.",
+      agree: "Paul loved these people, and he was worried about them.",
       old: [
         ["moody", "\"Truth is not always relished where sin is nourished.\""],
         ["mcgarvey", "\"Though I have spoken severely to you, it is for no personal reasons.\""],
@@ -124,6 +133,7 @@ export default {
     },
     { v: [13, 15], head: "Free to love",
       text: "Being free doesn't mean that we do whatever we want. It means that we can serve each other. Love your neighbor as yourself.",
+      agree: "We're free, so that we can love and help each other.",
       old: [
         ["mcgarvey", "\"Do not think because you are free that you are therefore free to do evil.\""],
         ["johnson", "\"Mutual anger and hate must result in mutual destruction.\""],
@@ -132,6 +142,7 @@ export default {
     },
     { v: [16, 26], head: "What God grows in us",
       text: "There is a tug-of-war inside us. When we walk with God's Spirit, good things begin to grow: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control.",
+      agree: "God's Spirit helps good things to grow in us.",
       old: [
         ["moody", "\"Joy is love exulting. Peace is love reposing.\""],
         ["johnson", "\"The fruits named are not our fruits, but of the Spirit in us.\""],
@@ -143,6 +154,7 @@ export default {
   6: [
     { v: [1, 5], head: "Help carry the load",
       text: "If somebody stumbles, help them up gently. It could be you next time. We carry our own part, and we help with the parts that are too heavy.",
+      agree: "When someone stumbles, we help them up gently, and we remember that we need help too.",
       old: [
         ["moody", "\"If you love me, lean hard.\""],
         ["johnson", "\"If you see one about to stumble under his burden, hold him up.\""],
@@ -152,6 +164,7 @@ export default {
     },
     { v: [6, 10], head: "Don't get tired of doing good",
       text: "What we plant is what comes up. It can take a long time to see anything, so don't give up.",
+      agree: "What we do matters, so it's worth it to keep doing good.",
       old: [
         ["moody", "\"Do all the good you can.\""],
         ["johnson", "\"We are sure to reap in due season.\""],
@@ -161,6 +174,7 @@ export default {
     },
     { v: [11, 18], head: "In big letters",
       text: "Paul picks up the pen himself. He won't brag about anything except the cross of Jesus. What matters is being made new. Background tells about his large letters.",
+      agree: "The cross of Jesus is the only thing that Paul will brag about.",
       old: [
         ["mcgarvey", "\"The word of grace rests on the spirit of the Galatians.\""],
         ["johnson", "\"He had the brand of Christ upon him in his scars.\""],

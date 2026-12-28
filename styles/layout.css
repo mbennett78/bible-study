@@ -40,7 +40,7 @@ main { container-type: inline-size; }
     column-gap: 28px;
     align-items: start;
   }
-  #view-read > * { grid-column: 1; min-width: 0; }
+  #view-read > *, .story-row > * { grid-column: 1; min-width: 0; }
   #view-read > #studyNotes {
     grid-column: 2;
     grid-row: 1 / span 30;

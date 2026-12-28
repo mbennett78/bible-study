@@ -18,6 +18,9 @@
 //   old:   what an older commentator said, [source key, text]. The text is our summary, except
 //          for words inside quotation marks, which are the commentator's own.
 //          `replaces: true` where these views take the place of the chapter's shorter ones.
+//   agree: how most Christians read this part, in a sentence or two, following the line
+//          "Most Christians understand this passage the same way:". Only where several writers from
+//          different churches really say so. It opens the note in Scholars and views.
 //   today: free teaching on another website, { who, say, url }, for a note or for one view. Always our own short summary and
 //          a link, never their words: their sites say how their work may be used.
 //
@@ -45,6 +48,7 @@ export const OLD_BOOKS = {
   haydock: { who: "Haydock's Bible notes", text: "George Leo Haydock, Catholic Bible Commentary (1811-1814), with notes by earlier teachers.", url: "https://biblehub.com/commentaries/haydock/" },
   clarke: { who: "Adam Clarke", text: "Adam Clarke, Commentary on the Bible (1810-1826).", url: "https://biblehub.com/commentaries/clarke/" },
   henry: { who: "Matthew Henry", text: "Matthew Henry's Concise Commentary on the Whole Bible (early 1700s; shortened edition).", url: "https://biblehub.com/commentaries/mhcw/" },
+  mhenry: { who: "Matthew Henry", text: "Matthew Henry, An Exposition of the Old and New Testament (1708-1714), the full edition.", url: "https://biblehub.com/commentaries/mhcw/" },
   jfb: { who: "Jamieson, Fausset & Brown", text: "Robert Jamieson, A. R. Fausset and David Brown, A Commentary, Critical and Explanatory, on the Old and New Testaments (1871).", url: "https://biblehub.com/commentaries/jfb/" },
 };
 

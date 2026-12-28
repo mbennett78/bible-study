@@ -40,13 +40,13 @@ export default {
         ["johnson", "\"The offender should be restored.\""],
         ["mcgarvey", "\"He forgives the sinner for the sake of the church.\""],
       ],
+      today: [{ who: "David Guzik", say: "A person who is truly sorry needs to hear that he is loved and wanted back. A church can be too easy on wrong, and it can also be too hard on someone who has turned around.", url: "https://enduringword.com/bible-commentary/2-corinthians-2/" }],
     },
     { v: [12, 17], head: "A sweet smell",
       text: "Paul pictures a victory parade with incense in the air. Wherever he goes, he hopes that people catch the scent of Jesus. Background tells about those parades.",
       old: [
         ["johnson", "\"So, through them everywhere, the knowledge of God was made known.\""],
       ],
-      today: [{ who: "David Guzik", say: "A person who is truly sorry needs to hear that he is loved and wanted back. A church can be too easy on wrong, and it can also be too hard on someone who has turned around.", url: "https://enduringword.com/bible-commentary/2-corinthians-2/" }],
     },
   ],
   3: [
@@ -174,6 +174,7 @@ export default {
       old: [
         ["johnson", "\"They insisted on doing more than the apostle felt that they ought to do.\""],
       ],
+      today: [{ who: "David Guzik", say: "Jesus was rich in heaven, and He chose a humble life for our sake. It shows how much God loves to give.", url: "https://enduringword.com/bible-commentary/2-corinthians-8/" }],
     },
     { v: [8, 15], head: "He became poor for you",
       text: "Paul doesn't order them to give. He points to Jesus, who gave up everything to make us rich. Give what you can. God doesn't ask for what you don't have.",
@@ -188,7 +189,6 @@ export default {
       old: [
         ["mcgarvey", "\"Paul is commending those whom he sent to gather the collections.\""],
       ],
-      today: [{ who: "David Guzik", say: "Jesus was rich in heaven, and He chose a humble life for our sake. It shows how much God loves to give.", url: "https://enduringword.com/bible-commentary/2-corinthians-8/" }],
     },
   ],
   9: [
@@ -205,6 +205,7 @@ export default {
         ["mcgarvey", "\"Let each man give as his own heart prompts him.\""],
         ["gill", "It should come from the heart, \"not as directed and forced by others.\""],
       ],
+      today: [{ who: "David Guzik", say: "God wants us to give gladly, because that is how He gives. It makes the giver happy too.", url: "https://enduringword.com/bible-commentary/2-corinthians-9/" }],
     },
     { v: [10, 15], head: "Thank You",
       text: "Help sent to hungry people turns into thank-you prayers to God. And the best gift of all is the one God gave us.",
@@ -212,7 +213,6 @@ export default {
         ["mcgarvey", "\"The Christ himself is God's great gift to man.\""],
         ["johnson", "\"The faithful steward will be trusted with more.\""],
       ],
-      today: [{ who: "David Guzik", say: "God wants us to give gladly, because that is how He gives. It makes the giver happy too.", url: "https://enduringword.com/bible-commentary/2-corinthians-9/" }],
     },
   ],
   10: [

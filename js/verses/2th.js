@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 4], head: "You are growing",
       text: "Life was hard for them, and their faith and love were getting bigger anyway. Paul told the other churches about it.",
+      agree: "Hard times can make our faith stronger.",
       old: [
         ["johnson", "\"Though persecuted, their faith did not fail, but became stronger.\""],
         ["gill", "God \"is ever giving out fresh favours.\""],
@@ -11,6 +12,7 @@ export default {
     },
     { v: [5, 10], head: "God will make it right",
       text: "These are strong words, and they were written to people who were being hurt. God sees it. He will be fair, and He will give them rest when Jesus comes. We can leave getting even to Him.",
+      agree: "God will give rest to His people who have been hurt.",
       old: [
         ["johnson", "\"That rest would come when there would be no persecutors, no stripes, no stonings, no prisons.\""],
         ["mcgarvey", "Rest is \"the quiet haven of the storm-tossed bark.\""],
@@ -33,6 +35,7 @@ export default {
     },
     { v: [13, 17], head: "Stand firm",
       text: "God loves you and chose you, so hold on to what you were taught. Paul asks Jesus and the Father to comfort them and make them strong.",
+      agree: "God loves us, and we can hold on to what is true.",
       old: [
         ["gill", "He prays \"that they might be comforted and established.\""],
         ["mcgarvey", "\"If one would hold the gospel salvation he must hold the gospel truths.\""],
@@ -43,6 +46,7 @@ export default {
   3: [
     { v: [1, 5], head: "Pray for us",
       text: "Paul asks them to pray that the good news will spread fast. God is faithful, and He will keep them safe.",
+      agree: "Paul asked them to pray that the good news would spread.",
       old: [
         ["mcgarvey", "\"He asks nothing for himself, but desires that the truth may prosper.\""],
         ["johnson", "\"How often Paul makes this request in his letters!\""],
@@ -50,6 +54,7 @@ export default {
     },
     { v: [6, 15], head: "Do your part",
       text: "Some people had quit working and were living off everyone else. Paul says to work and to keep doing good. He is talking about people who won't work. He isn't talking about people who can't. If someone won't listen, treat them like family, and never like an enemy.",
+      agree: "People who can work should do their part.",
       old: [
         ["mcgarvey", "\"It is medicine for curing, not poison for killing.\""],
         ["johnson", "\"Give him kind and brotherly admonition.\""],
