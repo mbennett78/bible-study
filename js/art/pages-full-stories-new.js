@@ -11,6 +11,13 @@ const COIN = shaded(["#f4f1ea", "#c9c4b8", "#8f897c"], (silver) => `<circle cx="
 
 export const NEW_TESTAMENT = {
   // Matthew
+  "MAT.10": ["Jesus sends out the twelve", [
+    [1, "Jesus calls His twelve friends. He gives them power to heal people who are sick.", "hill_country_olive_fig_trees", [["andrew", 38, 100], ["peter", 90, 106], ["jesus", 180, 122], ["john_apostle", 252, 104, LEFT], ["philip_apostle", 300, 102, LEFT], ["matthew", 328, 100, LEFT]]],
+    [7, "He sends them to tell people that the kingdom of heaven is near. They were given so much, so they should give freely too.", "ancient_city_street", [["peter", 88, 110], ["andrew", 150, 106], ["old_woman_standing", 236, 106, LEFT], ["boy_standing", 290, 84, LEFT]]],
+    [16, "Some people will not be kind to them. Jesus says not to worry about what to say, for God will give them the words.", "hills_dusk", [["jesus_adult_solemn", 180, 122], ["james_son_of_zebedee", 88, 106], ["thomas", 272, 106, LEFT]]],
+    [29, "Not one sparrow falls without the Father knowing. So do not be afraid. You are worth more than many sparrows!", "green_pasture", [["jesus", 156, 122], ["sparrow", 236, 34, { y: 96, shade: false }], ["sparrow", 282, 36, { y: 192 }]]],
+    [42, "Even giving someone a cup of cold water matters to God.", "ancient_city_street", [["girl_standing", 128, 90], ["water_pitcher", 180, 48, { y: 194, loop: "" }], ["philip_apostle", 242, 108, LEFT]]],
+  ]],
   "MAT.12": ["Jesus does good on the Sabbath", [
     [1, "On the Sabbath, the day of rest, Jesus’ friends are hungry. They pick some grain to eat, and some leaders say that is wrong.", "green_pasture", [["wheat_and_barley", 40, 92, { y: 194, loop: "sway" }], ["peter", 106, 108], ["john_apostle", 160, 104], ["jesus", 226, 120], ["zechariah_priest_neutral", 312, 110, LEFT]]],
     [9, "Then Jesus sees a man whose hand does not work. People watch to see if He will heal on the Sabbath.", "stone_hall", [["jesus", 126, 122], ["young_man_troubled_blue", 212, 112, LEFT], ["zechariah_priest_neutral", 306, 112, LEFT]]],
@@ -58,6 +65,14 @@ export const NEW_TESTAMENT = {
     [9, "Jesus says to keep asking, keep looking and keep knocking. God hears.", "flat_roof_home", [["jesus", 232, 122, LEFT]]],
     [11, "A good father gives his child good food, not a snake. Our Father in heaven gives even better, the Holy Spirit, to those who ask.", "home_room", [["man_green", 120, 116], ["boy_standing", 226, 84, LEFT], ["flatbread_plate", 174, 44, { loop: "" }]]],
   ]],
+  "LUK.12": ["Do not worry", [
+    [13, "A man wants Jesus to tell his brother to share with him. Jesus says that life is more than the things we have.", "ancient_city_street", [["jesus", 116, 122], ["man_green", 226, 110, LEFT], ["youth_rust", 292, 96, LEFT]]],
+    [16, "He tells a story. A rich man grows so much food that he plans to build bigger barns and keep it all for himself.", "hill_country_olive_fig_trees", [["wheat_and_barley", 62, 100, { y: 194, loop: "sway" }], ["young_man_standing_gold", 166, 116], ["vegetable_basket", 242, 58, { y: 194, loop: "" }], ["wheat_and_barley", 304, 92, { y: 194, loop: "sway" }]]],
+    [20, "But that night the man dies, and he can take none of it with him. He was not rich toward God.", "hills_night", [["wheat_and_barley", 180, 100, { y: 194, loop: "" }]], { hush: true }],
+    [22, "Jesus says not to worry. God feeds the birds, and you are worth much more than birds!", "green_pasture", [["jesus_sitting_talking", 150, 118], ["sparrow", 238, 34, { y: 96, shade: false }], ["sparrow", 288, 36, { y: 190 }]]],
+    [27, "God dresses the wildflowers more beautifully than King Solomon. He will take care of you too.", "green_pasture", [["jesus_sitting_talking", 180, 116], ["wildflowers", 74, 80, { y: 194, loop: "sway" }], ["wildflowers", 300, 84, { y: 196, loop: "sway" }]]],
+    [35, "Be ready, like servants who keep their lamps burning until their master comes home.", "home_night", [["servant_male_jug", 116, 110], ["oil_lamp", 180, 44, { y: 190, loop: "" }], ["servant_female_basket", 244, 108, LEFT]], { light: 180 }],
+  ]],
   "LUK.13": ["A woman stands up straight", [
     [6, "Jesus tells a story about a fig tree with no fruit. The gardener asks for one more year to take care of it.", "hill_country_olive_fig_trees", [["man_blue", 118, 114], ["youth_rust", 222, 100, LEFT]]],
     [10, "On the Sabbath, Jesus sees a woman who has been bent over for eighteen years. She cannot stand up straight.", "stone_hall", [["jesus", 124, 122], ["old_woman_grieving", 226, 104, LEFT]]],
@@ -102,6 +117,25 @@ export const NEW_TESTAMENT = {
     [37, "On the last day He stands and calls out that anyone who is thirsty may come to Him and drink.", "temple_courtyard", [["jesus", 176, 124], ["man_green", 72, 104], ["young_woman_standing_gold", 268, 108, LEFT], ["youth_rust", 326, 94, LEFT]], { light: 176 }],
     [45, "The guards sent to arrest Him come back without Him. They say that nobody ever talked like this man.", "stone_hall", [["soldier_standing", 90, 112], ["soldier_standing", 158, 112], ["zechariah_priest_neutral", 270, 114, LEFT]]],
     [50, "Nicodemus, one of the leaders, says that they should listen to Jesus before they judge Him.", "stone_hall", [["elder_red", 122, 116], ["zechariah_priest_neutral", 226, 114, LEFT], ["levi", 298, 110, LEFT]]],
+  ]],
+  "JHN.14": ["A place for you", [
+    [1, "Jesus tells His friends not to be troubled. He is going to get a place ready for them, and He will come back.", "home_night", [["jesus", 180, 124], ["thomas", 90, 108], ["philip_apostle", 266, 108, LEFT], ["peter", 36, 102], ["john_apostle", 324, 102, LEFT]]],
+    [5, "Thomas asks how they can know the way. Jesus says that He is the way, the truth and the life.", "home_night", [["thomas", 122, 112], ["jesus", 230, 122, LEFT]], { light: 230 }],
+    [8, "Philip asks to see the Father. Jesus says that anyone who has seen Him has seen the Father.", "home_night", [["jesus", 126, 122], ["philip_apostle", 234, 112, LEFT]], { light: 126 }],
+    [16, "Jesus promises that they will not be left alone. The Father will send the Holy Spirit to help them and teach them.", "home_night", [["jesus", 180, 122], ["john_apostle", 94, 106], ["matthew", 268, 106, LEFT]]],
+    [27, "He gives them His peace, so their hearts do not need to be afraid.", "home_night", [["jesus", 180, 124]], { light: 180 }],
+  ]],
+  "JHN.15": ["The vine and the branches", [
+    [1, "Jesus says that He is the true vine, and His Father takes care of it, like a gardener.", "hills_dusk", [["grapevine", 270, 130, { y: 190, loop: "sway" }], ["jesus", 166, 122], ["peter", 78, 108]]],
+    [5, "His friends are the branches. If they stay close to Him, they will grow good fruit.", "hill_country_olive_fig_trees", [["grapevine", 180, 136, { y: 194, loop: "sway" }]]],
+    [9, "Jesus loves them, just as the Father loves Him. He tells them to love one another the same way.", "hills_dusk", [["jesus", 180, 122], ["james_son_of_zebedee", 92, 108], ["john_apostle", 266, 106, LEFT]]],
+    [13, "The greatest love is to give your life for your friends. Jesus calls them His friends.", "hills_dusk", [["jesus_adult_solemn", 180, 124]], { light: 180 }],
+    [26, "Some people will not like them. But the Holy Spirit will come, and they will tell others about Jesus.", "hills_night", [["jesus", 140, 122], ["peter", 226, 108, LEFT], ["andrew", 282, 104, LEFT]]],
+  ]],
+  "JHN.17": ["Jesus prays for us", [
+    [1, "Jesus prays to His Father in heaven. He has finished the work His Father gave Him.", "hills_night", [["jesus_praying", 180, 126]], { light: 180 }],
+    [9, "He prays for His friends. He asks the Father to keep them safe, and to fill them with joy.", "hills_night", [["jesus_praying", 126, 122], ["peter", 226, 106, LEFT], ["john_apostle", 282, 104, LEFT], ["andrew", 328, 100, LEFT]], { light: 126 }],
+    [20, "He prays for everyone who will believe in Him one day. He asks that they will all be one, and that they will be with Him.", "hills_night", [["stars", 180, 60], ["jesus_praying", 180, 126]], { light: 180 }],
   ]],
   // Acts
   "ACT.4": ["Peter and John will not stop telling about Jesus", [
@@ -197,5 +231,15 @@ export const NEW_TESTAMENT = {
     [16, "Jesus sent him to help people turn from darkness to light, so that God would forgive their sins.", "palace_throne", [["paul", 180, 122]], { light: 180 }],
     [24, "Festus shouts that Paul is out of his mind. Paul says that his words are true.", "palace_throne", [["pontius_pilate_stern_questioning", 112, 118], ["paul", 236, 118, LEFT]]],
     [28, "Paul wishes that everyone listening would believe too. The king says that Paul has done nothing wrong.", "palace_throne", [["paul", 112, 118], ["king_red", 226, 120, LEFT], ["young_woman_standing_gold", 302, 110, LEFT]]],
+  ]],
+  // Hebrews
+  "HEB.11": ["People who trusted God", [
+    [1, "Faith is being sure of what we hope for, even when we cannot see it yet.", "hills_night", [["stars", 180, 60], ["abraham", 180, 122]]],
+    [7, "By faith, Noah built an ark before the flood came, and his family was saved.", "hills_dusk", [["noahs_ark", 226, 176, { y: 190, loop: "" }], ["noah", 72, 114]]],
+    [8, "By faith, Abraham went where God sent him, though he did not know where he was going.", "wilderness_desert_road", [["abraham", 214, 120], ["sarah_older_neutral", 140, 110], ["camel", 60, 100]]],
+    [11, "Sarah was too old to have a baby. But God kept His promise, and she had a son.", "home_room", [["sarah_infant_isaac", 180, 120]], { light: 180 }],
+    [24, "By faith, Moses chose to be with God’s people instead of living like a prince in Egypt.", "wilderness_desert_road", [["moses_staff_solemn", 128, 120], ["man_green", 228, 108, LEFT], ["young_woman_standing_gold", 290, 106, LEFT]]],
+    [30, "By faith, the walls of Jericho fell. And Rahab was kept safe, because she welcomed the spies.", "rahab_two_spies_roof", []],
+    [32, "There is no time to tell about them all: Gideon, Samson, David, Samuel and many more. They trusted God!", "hills_dusk", [["samson_strong", 76, 116], ["david", 160, 106], ["joshua_armored_neutral", 236, 112, LEFT], ["elder_red", 308, 110, LEFT]]],
   ]],
 };
