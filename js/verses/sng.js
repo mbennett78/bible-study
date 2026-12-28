@@ -4,7 +4,7 @@ export default {
     { v: [1, 8], head: "A love song",
       text: "This book is a poem about two people who love each other and get married. The bride has been working in the sun, and she's a little shy about how she looks. He thinks that she's beautiful.",
       old: [
-        ["gill", "Christ's love \"is remembered when thought of and meditated upon\""],
+        ["gill", "Christ's love \"is remembered when thought of and meditated upon.\""],
         ["spurgeon", "\"Jesus will not let His people forget His love.\""],
       ],
       today: [{ who: "Don DeWelt", say: "This song can help married people love each other well, and it can also make us think about loving Jesus.", url: "https://www.abiblecommentary.com/section1songofsolomon.pdf" }],
@@ -21,13 +21,13 @@ export default {
     { v: [1, 7], head: "Like a lily",
       text: "She says that she's just an ordinary flower. He says that she's like a lily among thorns. She tells her friends not to rush love, but to wait for the right time.",
       old: [
-        ["gill", "Christ is \"full of the fruits and blessings of grace\""],
+        ["gill", "Christ is \"full of the fruits and blessings of grace.\""],
       ],
     },
     { v: [8, 13], head: "Spring is here",
       text: "He comes running over the hills to see her. Winter is gone, the flowers are out and the birds are singing.",
       old: [
-        ["spurgeon", "\"Sweet is the season of spring\""],
+        ["spurgeon", "\"Sweet is the season of spring.\""],
       ],
     },
     { v: [14, 17], head: "Little foxes",
@@ -49,9 +49,6 @@ export default {
     },
     { v: [6, 11], head: "A wedding parade",
       text: "Here comes King Solomon in a beautiful chair, with sixty soldiers around him. His mother gave him a crown for his wedding day.",
-      old: [
-        ["gill", "\"every act of faith on Christ is putting the crown upon his head\""],
-      ],
       today: [{ who: "Don DeWelt", say: "The clothes, the food and the people are what a bride remembers about her wedding.", url: "https://www.abiblecommentary.com/section2songofsolomon.pdf" }],
     },
   ],
@@ -59,14 +56,14 @@ export default {
     { v: [1, 7], head: "He thinks she's lovely",
       text: "He tells her how pretty she is, using things he knows, like goats on a hill and a tower. It sounds funny to us, but it was a big compliment back then.",
       old: [
-        ["spurgeon", "Christ sees His church as \"full of comeliness and beauty\""],
+        ["spurgeon", "Christ sees His church as \"full of comeliness and beauty.\""],
       ],
       today: [{ who: "Don DeWelt", say: "When you look at someone with love, you see good things that other people might miss.", url: "https://www.abiblecommentary.com/section3songofsolomon.pdf" }],
     },
     { v: [8, 16], head: "A garden",
       text: "He calls her a garden with a wall around it. She has saved her love for him, and now she shares it with him.",
       old: [
-        ["gill", "\"this shows how free and unmerited the love of Christ is\""],
+        ["gill", "Many Christians see Jesus and His people in this song. To him, \"this shows how free and unmerited the love of Christ is.\""],
         ["spurgeon", "\"Anything is better than the dead calm of indifference.\""],
       ],
     },
@@ -81,7 +78,7 @@ export default {
     { v: [2, 8], head: "Too late to the door",
       text: "In a dream, he knocks while she's in bed, and she's too slow to get up. When she opens the door, he's gone. She looks for him, and the guards hurt her. It's a sad dream.",
       old: [
-        ["spurgeon", "\"the spouse was asleep, and yet she was awake\""],
+        ["spurgeon", "It sounds like a riddle: \"the spouse was asleep, and yet she was awake.\""],
       ],
       today: [{ who: "Don DeWelt", say: "She worried about getting her feet dirty, but having him there mattered more.", url: "https://www.abiblecommentary.com/section4songofsolomon.pdf" }],
     },
@@ -89,7 +86,7 @@ export default {
       text: "Her friends ask why he's better than anybody else. She tells them all about him, and then she says that he's her friend.",
       old: [
         ["spurgeon", "\"He is more than pleasant and fair, He is lovely.\""],
-        ["gill", "His voice is \"a voice of love, grace\""],
+        ["gill", "His voice is \"a voice of love, grace.\""],
       ],
       today: [{ who: "Don DeWelt", say: "A husband can work on being kind, cheerful and helpful, and not just good-looking.", url: "https://www.abiblecommentary.com/section4songofsolomon.pdf" }],
     },
@@ -102,7 +99,7 @@ export default {
     { v: [4, 10], head: "The only one",
       text: "There may be many queens, but for him she's the only one. She's as bright as the moon and the sun.",
       old: [
-        ["gill", "\"Christ has a kind of pride as well as pleasure in his church\""],
+        ["gill", "\"Christ has a kind of pride as well as pleasure in his church.\""],
       ],
       today: [{ who: "Don DeWelt", say: "A husband who has eyes only for his wife gives her a wonderful gift.", url: "https://www.abiblecommentary.com/section4songofsolomon.pdf" }],
     },
@@ -116,7 +113,7 @@ export default {
     { v: [1, 9], head: "From head to toe",
       text: "He tells her again how beautiful she is. This part is about how a husband and wife enjoy each other.",
       old: [
-        ["gill", "The church has \"zeal and courage\""],
+        ["gill", "The church has \"zeal and courage.\""],
       ],
       today: [{ who: "Don DeWelt", say: "A wife shouldn't have to guess. Her husband should tell her that he thinks she's beautiful.", url: "https://www.abiblecommentary.com/section4songofsolomon.pdf" }],
     },
@@ -131,21 +128,20 @@ export default {
     { v: [1, 4], head: "Don't rush love",
       text: "She wishes that she could show everybody how much she loves him. For the third time she says not to wake up love before it's ready.",
       old: [
-        ["gill", "She trusts in \"Christ, whom her soul loved\""],
+        ["gill", "She trusts in \"Christ, whom her soul loved.\""],
       ],
     },
     { v: [5, 7], head: "Strong as death",
       text: "This is the most famous part. Love is like a fire that a flood can't put out. You can't buy it, even with everything you own.",
       old: [
         ["moody", "\"Leaning, not leading.\""],
-        ["spurgeon", "\"Whose love can this be which is as mighty as the conqueror of monarchs\""],
+        ["spurgeon", "\"Whose love can this be which is as mighty as the conqueror of monarchs?\""],
       ],
       today: [{ who: "Don DeWelt", say: "Love is something we choose to do, and not only something we feel.", url: "https://www.abiblecommentary.com/section5songofsolomon.pdf" }],
     },
     { v: [8, 14], head: "Growing up",
       text: "Her brothers looked after her when she was little. Now she's grown up, and she has peace. The song ends with the two of them calling to each other.",
       old: [
-        ["gill", "\"peace being made by the blood of Christ\""],
         ["spurgeon", "\"That voice of love with which He speaks to His beloved is more musical than the harps of heaven.\""],
       ],
       today: [{ who: "Don DeWelt", say: "Married people can plan another honeymoon and remember how it all started.", url: "https://www.abiblecommentary.com/section5songofsolomon.pdf" }],

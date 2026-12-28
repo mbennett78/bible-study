@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_aish_covenant: { text: "Jeremiah 31 and the New Covenant, Aish", url: "https://aish.com/jeremiah-31-and-the-new-covenant/" },
   web_mold: { text: "Rare First Temple Period Mold for Producing Figurines (2026), Friends of the Israel Antiquities Authority", url: "https://www.friendsofiaa.org/news-in-antiquities/2026/7/27/rare-first-temple-period-mold-for-producing-figurines-discovered-at-the-tower-of-david-jerusalem-museum-excavations" },
   web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
   bible3: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/jeremiah/3.htm" },
@@ -324,6 +325,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
       ["Joseph's legal line, Mary's natural line", "Many note that Matthew traces Joseph's legal line, while Jesus was not Joseph's biological son, and that Luke traces another branch of David's family, so the curse on Jehoiachin's physical descendants is not broken.", ["huey", "harrison"]],
       ["Judgment later softened", "Others point out that the curse applied to Jehoiachin's own sons in his lifetime, and that God later honored his grandson Zerubbabel (Haggai 2:23), showing God's grace beyond judgment.", ["thompsonJ", "lundbom"]],
     ],
+    differ: "One view says the curse still stands, and Jesus isn't under it because Joseph was not His father by birth. The other says the curse was only for Jehoiachin's own time, and God later lifted it.",
     common: "All agree that God kept His promise to David through Jesus, and that Jehoiachin's own sons did not reign.",
     bg: [
       ["Enroll this man as childless", "God said of King Jehoiachin (Coniah) that none of his descendants would sit on David's throne (22:30). Matthew's genealogy lists him (Matthew 1:12) in Joseph's line. Many interpreters note that Jesus was Joseph's legal heir but not his physical son, so the curse did not block His kingship.", "good", ["thompsonJ", "harrison"]],
@@ -441,6 +443,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
     bg: [["Why Ramah?", "Ramah was a town about five miles north of Jerusalem. When Babylon captured the city, the prisoners were gathered there before the long walk to Babylon, and Jeremiah was with them (40:1). Rachel was the mother of Joseph and Benjamin. Jeremiah pictures her crying as her children are led past, and God telling her, \"Then your children will return\" (31:16).", "good", ["com_jeremiah_31_15", "dict_ramah"]]],
     w: [["בְּרִית חֲדָשָׁה", "berit chadashah", "H1285, H2319", "new covenant", "The only place in the Old Testament with this exact phrase. Hebrews 8 quotes it in full, and \"New Testament\" comes from the Latin for \"new covenant.\"", ["halot", "thompsonJ"]]],
     refs: [["LUK.22", "Luke 22:20", "The new covenant in My blood"], ["HEB.8", "Hebrews 8:8-12", "The new covenant quoted"], ["MAT.2", "Matthew 2:18", "Rachel weeping"]],
+    views: [
+      ["What Jewish teachers say about the new covenant", "A rabbi writing for the Jewish site Aish says that this covenant is with the people of Israel, not with all nations. He says that it renews the covenant God already made with them, and that the Law of Moses stays in force. He says that it will be complete at the end of days. Christians believe that Jesus began the new covenant with His death (Luke 22:20; Hebrews 8:6-13).", ["web_aish_covenant"], true],
+    ],
   },
   32: {
     intro: "While Babylon besieges Jerusalem and Jeremiah is in prison, God tells him to buy a field in Anathoth from his cousin. He signs the deed before witnesses and seals it in a clay jar. \"Houses, fields, and vineyards will again be bought in this land.\" Jeremiah prays, \"Nothing is too difficult for You.\" God answers, \"Is anything too difficult for Me?\"",

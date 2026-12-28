@@ -9,13 +9,13 @@ export default {
     { v: [9, 18], head: "Fair judges",
       text: "Moses chose helpers to listen to people's problems. They were to be fair to everyone, big or small.",
       old: [
-        ["gill", "They weren't to judge people as \"rich or poor, old or young, men or women\""],
+        ["gill", "They weren't to judge people as \"rich or poor, old or young, men or women.\""],
       ],
     },
     { v: [19, 46], head: "The day they said no",
       text: "Moses remembers how God had carried them \"as a man carries his son.\" The people were still too afraid to go in.",
       old: [
-        ["gill", "God carried them \"in his arms, in his bosom, with great care and tenderness\""],
+        ["gill", "God carried them \"in his arms, in his bosom, with great care and tenderness.\""],
       ],
     },
   ],
@@ -23,7 +23,7 @@ export default {
     { v: [1, 23], head: "Leave these lands alone",
       text: "God gave land to other nations too, so Israel isn't to take it. In forty years they never ran out of what they needed.",
       old: [
-        ["gill", "God knew \"every step they took\""],
+        ["gill", "God knew \"every step they took.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik describes these years as a time of getting by, with little progress made.", url: "https://enduringword.com/bible-commentary/deuteronomy-2/" }],
     },
@@ -38,7 +38,7 @@ export default {
     { v: [1, 22], head: "King Og",
       text: "Og was known for his size, and even his bed was huge. Moses tells Joshua not to be afraid.",
       old: [
-        ["gill", "\"in all their battles it was he that gave them success and victory\""],
+        ["gill", "Israel had God to thank, because \"in all their battles it was he that gave them success and victory.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Big or small, it's all the same to God. When we look at Him, our troubles look smaller.", url: "https://www.abiblecommentary.com/commentaryondeuteronomythree.pdf" }],
     },
@@ -53,13 +53,13 @@ export default {
     { v: [1, 24], head: "Don't forget",
       text: "Moses asks the people to remember what they saw, and to tell their children and grandchildren. No statue could ever look like God.",
       old: [
-        ["gill", "Nobody should \"make new laws of their own, and join them to the law of God\""],
+        ["gill", "Nobody should \"make new laws of their own, and join them to the law of God.\""],
       ],
     },
     { v: [25, 31], head: "You can always come back",
       text: "Even if they go far away from God, they will find Him when they look for Him with all their heart.",
       old: [
-        ["gill", "God is \"gracious and merciful, ready to help and deliver\""],
+        ["gill", "God is \"gracious and merciful, ready to help and deliver.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "It's good for every one of us to stop and think back on what God has done.", url: "https://www.abiblecommentary.com/commentaryondeuteronomychapterfour.pdf" }],
     },
@@ -72,14 +72,14 @@ export default {
     { v: [1, 21], head: "The Ten Commandments again",
       text: "Moses says them again for people who were small, or not yet born, the first time. Here the reason for the day of rest is that they were once slaves who never got one.",
       old: [
-        ["gill", "\"they were the same people to whom it was given\""],
+        ["gill", "Many of these people had been children when the law was first given. \"They were the same people to whom it was given.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Jesus kept these commands Himself while He lived on earth.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyfive.pdf" }],
     },
     { v: [22, 33], head: "\"If only\"",
       text: "The people promise to obey. God wishes that their hearts would always feel this way, because then it would go well for them.",
       old: [
-        ["gill", "God was \"approving of those things they spoke\""],
+        ["gill", "God was \"approving of those things they spoke.\""],
       ],
     },
   ],
@@ -88,13 +88,13 @@ export default {
       text: "\"Hear, O Israel: The LORD our God, the LORD is One.\" Jesus called this the greatest command. Moses says to talk about it at home, on the road, at bedtime and in the morning.",
       sides: { ask: "What does \"the LORD is one\" mean?",
         share: "Christians agree that there is only one God, and that Jesus called loving Him the greatest command. The Hebrew here is short, and it can be read in more than one way.",
-        differ: "Is this mainly about who God is, or about who Israel will be loyal to?",
+        differ: "One view says the verse is about who God is: there is only one. The other says it is about loyalty: Israel will have no other God.",
         views: [
           { say: "It says there is only one God", why: "The LORD is one, not many. Christians know this one God as Father, Son and Holy Spirit.", old: [["gill", "God \"is but one in nature and essence\""]] },
           { say: "It says the LORD alone is our God", why: "It is a promise to be loyal. Other nations had their gods, and Israel would worship no one but the LORD.", old: [] },
         ] },
       old: [
-        ["gill", "God is to be loved for \"the works of his hand, of nature, providence, and grace\""],
+        ["gill", "God is to be loved for \"the works of his hand, of nature, providence, and grace.\""],
         ["moody", "\"Consecration in the heart first.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Families who talk about God at home can help the whole world to be a better place.", url: "https://www.abiblecommentary.com/commentaryondeuteronomysix.pdf" }],
@@ -102,7 +102,7 @@ export default {
     { v: [10, 25], head: "When life gets easy",
       text: "They will have houses they didn't build and wells they didn't dig. That's when it's easy to forget who gave them everything.",
       old: [
-        ["moody", "\"prosperity often proves a danger to piety.\""],
+        ["moody", "He warns that \"prosperity often proves a danger to piety.\""],
       ],
     },
   ],
@@ -110,7 +110,7 @@ export default {
     { v: [1, 11], head: "Why God chose them",
       text: "God didn't choose Israel for being big or strong. He chose them because He loved them.",
       old: [
-        ["gill", "\"he loved them, and therefore he chose them\""],
+        ["gill", "God didn't choose Israel for its size. \"He loved them, and therefore he chose them.\""],
       ],
     },
     { v: [12, 26], head: "Little by little",
@@ -123,14 +123,14 @@ export default {
     { v: [1, 10], head: "More than bread",
       text: "The hungry days taught them to trust God. Jesus used these words when He was hungry in the desert (Matthew 4:4).",
       old: [
-        ["gill", "God was looking for \"an opportunity of showing his mercy, and exerting his power\""],
+        ["gill", "God was looking for \"an opportunity of showing his mercy, and exerting his power.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "If we live only for things we can touch and taste, our hearts will stay hungry.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyeight.pdf" }],
     },
     { v: [11, 20], head: "Remember who gave it",
       text: "When they're full and rich, they may think that they did it all. Moses says to remember who made them strong enough to do it.",
       old: [
-        ["gill", "\"it is the blessing of God that makes rich\""],
+        ["gill", "Hard work matters, but \"it is the blessing of God that makes rich.\""],
       ],
     },
   ],
@@ -138,7 +138,7 @@ export default {
     { v: [1, 6], head: "Not because you're so good",
       text: "God is giving them the land, but not as a prize for being better than others.",
       old: [
-        ["gill", "It is \"to be ascribed not to them, but to the Lord\""],
+        ["gill", "It is \"to be ascribed not to them, but to the Lord.\""],
       ],
     },
     { v: [7, 29], head: "Remember the calf",
@@ -155,7 +155,7 @@ export default {
     { v: [12, 22], head: "What does God want?",
       text: "Moses says it simply: respect God, love Him, and serve Him with all your heart. God loves strangers, so love them too.",
       old: [
-        ["gill", "He describes a stranger as far \"from his native land, and destitute of friends\""],
+        ["gill", "He describes a stranger as far \"from his native land, and destitute of friends.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Oberst calls this one of the most moving passages in the book. God wanted people's hearts, not just habits.", url: "https://archive.org/details/BibleStudyTextbookSeriesDeuteronomy" }],
     },
@@ -164,7 +164,7 @@ export default {
     { v: [1, 17], head: "A land that drinks rain",
       text: "In Egypt they had to water the fields themselves. In the new land they will need to trust God for rain.",
       old: [
-        ["gill", "\"his providential care reaches everywhere\""],
+        ["gill", "God watched over this land in a special way, and \"his providential care reaches everywhere.\""],
       ],
     },
     { v: [18, 32], head: "A choice",
@@ -177,7 +177,7 @@ export default {
     { v: [1, 14], head: "One place to worship",
       text: "God will choose a place, and families will come there to eat and be glad together.",
       old: [
-        ["gill", "All of them come, \"their wives, sons, daughters, men and maid servants\""],
+        ["gill", "All of them come, \"their wives, sons, daughters, men and maid servants.\""],
       ],
     },
     { v: [15, 32], head: "Eating at home",
@@ -190,7 +190,7 @@ export default {
     { v: [1, 18], head: "If someone says, \"Let us go and worship other gods\"",
       text: "Even if a person does amazing things, or is someone you love, don't follow them away from God. The punishments here were for Israel at that time.",
       old: [
-        ["gill", "This is so \"Even though he does give the sign, and work the wonder\""],
+        ["gill", "This is so \"Even though he does give the sign, and work the wonder.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "It's good to be curious, and it's good to be careful too.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyten.pdf" }],
     },
@@ -199,7 +199,7 @@ export default {
     { v: [1, 21], head: "Different for God",
       text: "These are the food rules again. They helped Israel to remember that they belonged to God. Christians believe that these rules have done their job (Mark 7:19).",
       old: [
-        ["gill", "They were God's children \"by national adoption\""],
+        ["gill", "They were God's children \"by national adoption.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Oberst explains that nearby nations seem to have cut themselves and shaved their heads when someone died. Israel was to be different.", url: "https://archive.org/details/BibleStudyTextbookSeriesDeuteronomy" }],
     },
@@ -217,7 +217,7 @@ export default {
     { v: [12, 23], head: "Set them free",
       text: "A servant goes free after six years, and doesn't leave with empty hands. They were slaves once too.",
       old: [
-        ["gill", "In Egypt \"they were used hardly, and their lives were made bitter in hard bondage\""],
+        ["gill", "In Egypt \"they were used hardly, and their lives were made bitter in hard bondage.\""],
       ],
     },
   ],
@@ -225,7 +225,7 @@ export default {
     { v: [1, 17], head: "Three trips a year",
       text: "Everyone gathers for Passover, the Feast of Weeks and the Feast of Booths. Servants, strangers, widows and children without a father are all invited.",
       old: [
-        ["gill", "A family's helpers and guests \"were all to come with him to Jerusalem at this feast\""],
+        ["gill", "A family's helpers and guests \"were all to come with him to Jerusalem at this feast.\""],
         ["moody", "The feasts helped \"keep afoot the remembrance of the benefits already received.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "We can be thankful that Jesus' perfect gift makes up for all the ways we aren't perfect.", url: "https://www.abiblecommentary.com/commentaryondeuteronomythirteen.pdf" }],
@@ -244,7 +244,7 @@ export default {
     { v: [14, 20], head: "A different kind of king",
       text: "A king mustn't have too many horses, wives or piles of gold. He has to write out God's law and read it every day, so he doesn't think he's better than anyone.",
       old: [
-        ["gill", "A king should \"meditate on it night and day, as a good man does\""],
+        ["gill", "A king should \"meditate on it night and day, as a good man does.\""],
       ],
     },
   ],
@@ -258,13 +258,13 @@ export default {
       text: "God will send someone who speaks His words. In Acts 3:22 Peter says that this is Jesus.",
       sides: { ask: "Who is the prophet like Moses?",
         share: "Christians agree with Peter and Stephen, who both said that this promise is about Jesus (Acts 3:22 and 7:37).",
-        differ: "Was Moses speaking of one person, or of all the prophets, with Jesus as the greatest?",
+        differ: "One view says Moses meant one person, Jesus. The other says he meant all the prophets, with Jesus as the greatest.",
         views: [
           { say: "Moses meant one person, Jesus", why: "He speaks of a single prophet, and Peter and Stephen both say who it is.", old: [["gill", "Jesus was like Moses \"in the miracles which he wrought\""]] },
           { say: "Moses meant all of God's prophets, and Jesus above all", why: "Moses goes on to explain how to test any prophet. So the promise covers Samuel, Isaiah and the rest, and Jesus completes it.", old: [] },
         ] },
       old: [
-        ["gill", "Jesus was like Moses \"in his familiar converse with God\""],
+        ["gill", "Jesus was like Moses \"in his familiar converse with God.\""],
       ],
     },
   ],
@@ -272,7 +272,7 @@ export default {
     { v: [1, 13], head: "Safe places",
       text: "Someone who kills by accident can run to a safe city. Someone who did it on purpose can't hide there.",
       old: [
-        ["gill", "On the road to safety, \"every obstruction was removed out of the way\""],
+        ["gill", "On the road to safety, \"every obstruction was removed out of the way.\""],
         ["moody", "\"God's strict justice\" and mercy meet in laws like this."],
       ],
     },
@@ -286,7 +286,7 @@ export default {
     { v: [1, 9], head: "Who can go home",
       text: "A priest tells the soldiers not to be afraid. Anyone with a new house, a new vineyard or someone to marry can go home, and so can anyone who is scared.",
       old: [
-        ["gill", "\"they have nothing to fear from enemies, though ever so many and mighty\""],
+        ["gill", "If God is on the side of His people, \"they have nothing to fear from enemies, though ever so many and mighty.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "One person's fear can spread to everybody, so it was better to let him go home.", url: "https://www.abiblecommentary.com/commentaryondeuteronomysixteen.pdf" }],
     },
@@ -312,7 +312,7 @@ export default {
     { v: [1, 12], head: "Help your neighbor",
       text: "Bring back a lost animal. Leave the mother bird. Put a rail around your roof, so nobody falls off.",
       old: [
-        ["gill", "A fall \"might have been prevented\""],
+        ["gill", "A fall \"might have been prevented.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Here we help a man with his animal. Jesus wants us to do even more to help each other.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyseventeen.pdf" }],
     },
@@ -325,7 +325,7 @@ export default {
     { v: [1, 14], head: "Who can join in",
       text: "Some people couldn't join the gathering, but others could after a while. Later in the Bible, God welcomes many of the same people (Isaiah 56:3-7), and Ruth came from Moab.",
       old: [
-        ["gill", "\"for whom the Lord loves they are blessed\""],
+        ["gill", "God turned Balaam's curse into a blessing, \"for whom the Lord loves they are blessed.\""],
       ],
     },
     { v: [15, 25], head: "Kindness every day",
@@ -342,7 +342,7 @@ export default {
     { v: [6, 22], head: "Look out for people",
       text: "Don't take what someone needs to live. Pay workers the same day. Leave some grain for people who are hungry.",
       old: [
-        ["gill", "He tells of people \"purposely leaving the sheaf for the poor\""],
+        ["gill", "He tells of people \"purposely leaving the sheaf for the poor.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "God judges each person for what he has done himself, and we should do that too.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyeighteen.pdf" }],
     },
@@ -351,7 +351,7 @@ export default {
     { v: [1, 10], head: "Limits and family duty",
       text: "Punishment has a limit, so that nobody is shamed. Let an ox eat while it works. A brother can help to keep a family name alive, which matters in the story of Ruth.",
       old: [
-        ["gill", "The law about the ox \"was not made for the creatures only, but for men also\""],
+        ["gill", "The law about the ox \"was not made for the creatures only, but for men also.\""],
       ],
     },
     { v: [11, 19], head: "Honest weights",
@@ -364,14 +364,14 @@ export default {
     { v: [1, 11], head: "Tell your story",
       text: "Each family brings the first fruit and says, \"My father was a wandering Aramean.\" They tell the story of how God brought them home.",
       old: [
-        ["gill", "The person speaks \"not to the priest, but to the Lord himself\""],
+        ["gill", "The person speaks \"not to the priest, but to the Lord himself.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says receiving from God and giving back to Him should both bring joy.", url: "https://enduringword.com/bible-commentary/deuteronomy-26/" }],
     },
     { v: [12, 19], head: "God's treasure",
       text: "Every third year they share with people in need. Then God and the people promise themselves to each other.",
       old: [
-        ["gill", "They said \"that the Lord was their God, and him only\""],
+        ["gill", "They said \"that the Lord was their God, and him only.\""],
       ],
     },
   ],
@@ -379,7 +379,7 @@ export default {
     { v: [1, 10], head: "Words on stones",
       text: "When they cross the river, they'll write God's words on big stones, so that everyone can see them.",
       old: [
-        ["gill", "The offerings there were \"typical of Christ, the true sacrifice\""],
+        ["gill", "The offerings there were \"typical of Christ, the true sacrifice.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Long after this, a Samaritan woman told Jesus that her people had worshiped on the mountain here (John 4:20).", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentyone.pdf" }],
     },
@@ -392,13 +392,13 @@ export default {
     { v: [1, 14], head: "Blessings",
       text: "If they follow God, there will be good things in the city, in the field, at home and on the road.",
       old: [
-        ["gill", "The land \"abounded with all good things\""],
+        ["gill", "The land \"abounded with all good things.\""],
       ],
     },
     { v: [15, 68], head: "Warnings",
       text: "This is a long, sad list. Much of it came true when Israel was attacked and taken away. It isn't a rule that people who suffer must have done wrong. Job and Jesus both show that (John 9:3).",
       old: [
-        ["moody", "Verse 65 is \"The case of every backslider\""],
+        ["moody", "Verse 65 is \"The case of every backslider.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "We often talk about luck, when it's really God's kindness.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentyone.pdf" }],
     },
@@ -408,7 +408,7 @@ export default {
       text: "Moses looks back over forty years. God took care of even the little things.",
       old: [
         ["moody", "\"When the Lord leads, he provides shoe-leather.\""],
-        ["gill", "Their clothes and shoes \"were not worn out, which was really miraculous\""],
+        ["gill", "Their clothes and shoes \"were not worn out, which was really miraculous.\""],
       ],
     },
     { v: [16, 29], head: "What we know and don't know",
@@ -421,13 +421,13 @@ export default {
     { v: [1, 10], head: "God will bring you home",
       text: "Even if they're scattered to the ends of the earth, God will gather them. He will change their hearts so that they can love Him.",
       old: [
-        ["gill", "\"the graces of the Spirit will be implanted in them\""],
+        ["gill", "God would change their hearts. He says that \"the graces of the Spirit will be implanted in them.\""],
       ],
     },
     { v: [11, 20], head: "Choose life",
       text: "God's word isn't too hard or too far away. \"Choose life,\" Moses says.",
       old: [
-        ["gill", "\"the commandments of Christ are not grievous\""],
+        ["gill", "What God asks isn't out of reach. \"The commandments of Christ are not grievous.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "These verses almost sum up the whole book.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentytwo.pdf" }],
     },
@@ -436,7 +436,7 @@ export default {
     { v: [1, 13], head: "Be strong",
       text: "Moses is 120. He tells the people and Joshua that God will never leave them. Every seven years everyone, even the children, will hear the law read out loud.",
       old: [
-        ["gill", "God would \"give him counsel and direction, to afford him strength, and to fill him with courage\""],
+        ["gill", "God would \"give him counsel and direction, to afford him strength, and to fill him with courage.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "At 120 years old, Moses called everyone together to give them courage.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentythree.pdf" }],
     },
@@ -449,7 +449,7 @@ export default {
     { v: [1, 14], head: "Like an eagle",
       text: "The song calls God the Rock. It says that He cared for Israel the way an eagle cares for her chicks.",
       old: [
-        ["gill", "He is \"the rock of ages that will endure forever\""],
+        ["gill", "He is \"the rock of ages that will endure forever.\""],
         ["moody", "He put this next to a prayer: \"Keep me as the apple of thine eye.\""],
       ],
     },
@@ -467,15 +467,13 @@ export default {
     { v: [1, 25], head: "A blessing for each tribe",
       text: "Before he dies, Moses blesses the people like a father. Each tribe hears its own words.",
       old: [
-        ["moody", "\"Shoulders\" mean \"Power.\""],
-        ["gill", "God's people are \"in the hands of Christ, as dear to him as his right hand\""],
+        ["gill", "God's people are \"in the hands of Christ, as dear to him as his right hand.\""],
       ],
     },
     { v: [26, 29], head: "Everlasting arms",
       text: "\"The eternal God is your dwelling place, and underneath are the everlasting arms.\"",
       old: [
-        ["gill", "\"God is eternal, from everlasting to everlasting\""],
-        ["moody", "\"Arms\" mean \"Rest.\""],
+        ["gill", "\"God is eternal, from everlasting to everlasting.\""],
       ],
       today: [{ who: "Bruce Oberst", say: "Oberst calls this ending a beautiful song of praise, full of the assurance of God's blessing.", url: "https://archive.org/details/BibleStudyTextbookSeriesDeuteronomy" }],
     },
@@ -484,7 +482,7 @@ export default {
     { v: [1, 8], head: "Moses sees the land",
       text: "God shows Moses the whole land, and then Moses dies. God buries him Himself. Many years later Moses stands on a mountain in that land with Jesus (Luke 9:30).",
       old: [
-        ["gill", "He was strong to the end: \"his intellectuals were not decayed, his memory and judgment\""],
+        ["gill", "He was strong to the end: \"his intellectuals were not decayed, his memory and judgment.\""],
         ["moody", "\"This was Moses's second great disappointment.\""],
       ],
     },

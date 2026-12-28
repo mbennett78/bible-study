@@ -6,7 +6,7 @@ export default {
     ["What new name was Daniel given?", "Belteshazzar", "Shadrach", "Meshach", "Arioch", "7"],
     ["How long did Daniel ask to be tested?", "Ten days", "One day", "Three years", "Forty days", "12"],
     ["How did Daniel and his friends look at the end of the test?", "Healthier than the others", "Weak and thin", "The same as before", "Tired", "15"],
-    ["What did God give the four young men?", "Knowledge and skill", "Horses and gold", "Horses", "New homes", "17"],
+    ["What did God give the four young men?", "Knowledge and skill", "Horses and gold", "Crowns and rings", "New homes", "17"],
     ["How much better did the king find them than his magicians?", "Ten times", "Twice", "Three times", "A hundred times", "20"],
     ["Which line best sums up Daniel 1?", "Daniel and his friends eat vegetables and stay healthy", "A shining messenger comes after three weeks of fasting", "Nebuchadnezzar loses his mind until he honors God", "Many who sleep in the dust will awake", "1-21"],
   ],
@@ -28,7 +28,7 @@ export default {
     ["What did the three friends tell the king?", "Our God can save us, but even if not, we will not bow", "We are tired today, but tomorrow we will come and bow", "We did not hear the music, so please have it played again", "We are sorry", "17-18"],
     ["How much hotter did the king have the furnace made?", "Seven times", "Twice", "Ten times", "Three times", "19"],
     ["What was missing from the three men when they came out?", "Even the smell of fire", "The shoes on their feet", "The names they were given", "Their hats", "27"],
-    ["What did the king do for the three men afterward?", "Gave them success in Babylon", "Sent them to Egypt", "Put them in prison", "Made them soldiers", "30"],
+    ["What did the king do for the three men afterward?", "Promoted them in Babylon", "Sent them to Egypt", "Put them in prison", "Made them soldiers", "30"],
     ["Which line best sums up Daniel 3?", "Three friends are kept safe in a fiery furnace", "Daniel is thrown to the lions for praying", "Daniel tells the king his dream of a great statue", "Nebuchadnezzar loses his mind until he honors God", "1-30"],
   ],
   4: [

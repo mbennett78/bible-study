@@ -5,7 +5,7 @@ export default {
       text: "Proverbs are short sayings that help us live wisely. Solomon wrote them for young people and for grown-ups who want to keep learning. It all starts with respecting God.",
       old: [
         ["moody", "\"He that would be wise, let him read Proverbs. He that would be holy, let him read Psalms.\""],
-        ["gill", "The fear of the Lord is \"a holy, humble, fiducial fear of God\""],
+        ["gill", "The fear of the Lord is \"a holy, humble, fiducial fear of God.\""],
       ],
       today: [{ who: "Mark Copeland", say: "Wisdom means seeing why things happen and then using what you know in the best way.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_01.htm" }],
     },
@@ -16,8 +16,8 @@ export default {
     { v: [20, 33], head: "Wisdom calls out",
       text: "Wisdom is pictured as a woman calling in the busy street. She'll teach anyone who listens. People who keep ignoring her will have to live with what they choose.",
       old: [
-        ["wesley", "She calls loudly \"to intimate God's earnestness in inviting sinners to repentance\""],
-        ["spurgeon", "\"Fair is that lone star which smiles through the rifts of the thunder clouds\""],
+        ["wesley", "She calls loudly \"to intimate God's earnestness in inviting sinners to repentance.\""],
+        ["spurgeon", "\"Fair is that lone star which smiles through the rifts of the thunder clouds.\""],
       ],
       today: [{ who: "Donald Hunt", say: "When God corrects us, He is hoping that we'll turn around.", url: "https://www.abiblecommentary.com/commentaryonproverbs1.pdf" }],
     },
@@ -31,28 +31,34 @@ export default {
     { v: [10, 22], head: "Wisdom keeps you safe",
       text: "Wisdom works like a guard. It helps you say no to people who lie, and to people who don't keep their marriage promises.",
       old: [
-        ["wesley", "Marriage is called God's covenant \"because God is called to be the witness and judge of that solemn promise\""],
-        ["gill", "Those who walk in good paths \"walk by faith on Christ\""],
+        ["wesley", "Marriage is called God's covenant \"because God is called to be the witness and judge of that solemn promise.\""],
+        ["gill", "Those who walk in good paths \"walk by faith on Christ.\""],
       ],
     },
   ],
   3: [
     { v: [1, 12], head: "Trust God with all your heart",
       text: "Don't lean only on what you can figure out. Ask God in everything, and give Him your first and best. When He corrects you, it's because He loves you, like a good father.",
+      agree: "God knows more than we do, so we can trust Him with everything.",
       old: [
-        ["gill", "\"all power and strength are in him to help\""],
-        ["wesley", "\"esteem it a privilege and favour from God\""],
+        ["gill", "There is a good reason to trust God: \"all power and strength are in him to help.\""],
+        ["wesley", "Being corrected isn't fun, but we can \"esteem it a privilege and favour from God.\""],
       ],
       today: [{ who: "Donald Hunt", say: "It's easy to feel proud of what we have and forget to pray and depend on God.", url: "https://www.abiblecommentary.com/commentaryonproverbs3.pdf" }],
     },
     { v: [13, 26], head: "Better than gold",
       text: "Wisdom is worth more than silver, gold and jewels. God used wisdom to make the world. If you hold on to it, you can lie down and sleep without being afraid.",
-      old: [],
+      agree: "Wisdom is worth more than money.",
+      old: [
+        ["mhenry", "He says that \"wisdom is his everlasting glory and blessedness.\""],],
       today: [{ who: "David Jeremiah", say: "We don't have to dread sudden trouble, because our confidence is in God.", url: "https://www.davidjeremiah.org/magazine/article/overcoming-fear-and-worry-264" }],
     },
     { v: [27, 35], head: "Be a good neighbor",
       text: "If you can help somebody today, don't tell them to come back tomorrow. Don't start fights for no reason, and don't wish you were like a bully.",
-      old: [],
+      agree: "If we can help someone today, we shouldn't put it off.",
+      old: [
+        ["jfb", "\"Promptly fulfil all obligations both of justice and charity.\""],
+        ["clarke", "He warns against taking revenge. We should \"avoid all enmity, and do nothing in a spirit of revenge.\""],],
     },
   ],
   4: [
@@ -64,7 +70,7 @@ export default {
       text: "One path gets brighter and brighter, like the sun coming up. The other is so dark that people trip and don't even know what they tripped on.",
       old: [
         ["moody", "\"I am walking toward a great light, and the nearer I get, the brighter it is.\""],
-        ["gill", "Faith \"grows and increases more and more\""],
+        ["gill", "Faith \"grows and increases more and more.\""],
       ],
       today: [{ who: "Donald Hunt", say: "Starting on God's path is like seeing the first light of morning.", url: "https://www.abiblecommentary.com/commentaryonproverbs4.pdf" }],
     },
@@ -77,7 +83,7 @@ export default {
     { v: [1, 14], head: "Smooth words can fool you",
       text: "Some people use sweet words to talk others into breaking their marriage promises. The father says to stay far away, because it ends in sadness and regret.",
       old: [
-        ["gill", "The man at the end is sorry, but \"not so much on account of the evil of sin\""],
+        ["gill", "The man at the end is sorry, but \"not so much on account of the evil of sin.\""],
       ],
       today: [{ who: "Mark Copeland", say: "It can look exciting and harmless at first, but it isn't.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_01.htm" }],
     },
@@ -91,7 +97,7 @@ export default {
     { v: [1, 5], head: "Be careful what you promise",
       text: "Don't promise to pay for somebody else's debt if you can't. If you already did, be humble and try to fix it right away.",
       old: [
-        ["wesley", "A promise like that could \"expose thee to the payment of the debt\""],
+        ["wesley", "A promise like that could \"expose thee to the payment of the debt.\""],
       ],
     },
     { v: [6, 11], head: "Go watch an ant",
@@ -102,7 +108,7 @@ export default {
     { v: [12, 19], head: "Things God hates",
       text: "A troublemaker lies and stirs up fights. Then comes a list of seven things that God hates, such as a proud look, lies, hurting innocent people and turning friends against each other.",
       old: [
-        ["gill", "\"the pride of the heart shows itself in the eyes\""],
+        ["gill", "He says that \"the pride of the heart shows itself in the eyes.\""],
       ],
       today: [{ who: "Mark Copeland", say: "A wise person learns what God hates and stays away from it.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_07.htm" }],
     },
@@ -122,8 +128,7 @@ export default {
     { v: [6, 27], head: "He followed along",
       text: "Solomon tells about a foolish young man who let a married woman talk him into going home with her. He didn't see that it was a trap. The way to stay safe is not to start down that street.",
       old: [
-        ["moody", "\"Like a faithless wife, the world takes advantage of the Lord's absence to seek guilty pleasure\""],
-        ["gill", "This is for all who would be \"the followers of wisdom\""],
+        ["gill", "This is for all who would be \"the followers of wisdom.\""],
       ],
     },
   ],
@@ -131,8 +136,8 @@ export default {
     { v: [1, 21], head: "Everyone can hear her",
       text: "Wisdom stands where everybody walks by, and she speaks plainly. What she gives is better than gold. Good rulers need her too.",
       old: [
-        ["wesley", "Is Wisdom God's own wisdom, or Jesus? \"Possibly both may be joined together\""],
-        ["gill", "Fearing God goes together with \"strong faith, great joy\""],
+        ["wesley", "Is Wisdom God's own wisdom, or Jesus? \"Possibly both may be joined together.\""],
+        ["gill", "Fearing God goes together with \"strong faith, great joy.\""],
       ],
     },
     { v: [22, 31], head: "There at the beginning",
@@ -151,8 +156,8 @@ export default {
     { v: [1, 12], head: "Come to dinner",
       text: "Wisdom has built a house, cooked a feast and invited everybody. A wise person is glad to be corrected. A person who makes fun of everything just gets mad.",
       old: [
-        ["gill", "The fear of God is \"an awe and reverence of the divine Being, joined with love to him, trust in him\""],
-        ["wesley", "Wisdom is \"compared to a great princess\""],
+        ["gill", "The fear of God is \"an awe and reverence of the divine Being, joined with love to him, trust in him.\""],
+        ["wesley", "Wisdom is \"compared to a great princess.\""],
       ],
       today: [{ who: "Donald Hunt", say: "A wise person will love you for telling the truth, even when it's hard to hear.", url: "https://www.abiblecommentary.com/commentaryonproverbs9.pdf" }],
     },
@@ -165,7 +170,7 @@ export default {
     { v: [1, 5], head: "Hard work helps",
       text: "This is where the short sayings begin. A wise child makes the whole family happy. People who work hard usually do better than people who sleep through the harvest.",
       old: [
-        ["wesley", "He \"improved the opportunities of doing good to himself and others\""],
+        ["wesley", "He \"improved the opportunities of doing good to himself and others.\""],
       ],
     },
     { v: [6, 14], head: "Words like a spring of water",
@@ -182,7 +187,7 @@ export default {
       text: "God's blessing is the best kind of riches. A storm can blow bad people away, but those who love God have a strong place to stand.",
       old: [
         ["moody", "\"The blessings we enjoy are not the fruit of our own merit, but the fruit of God's mercy.\""],
-        ["gill", "Christ is \"the foundation of their faith, hope, love, peace, joy\""],
+        ["gill", "Christ is \"the foundation of their faith, hope, love, peace, joy.\""],
       ],
     },
   ],
@@ -195,7 +200,7 @@ export default {
     { v: [9, 15], head: "Good for the whole town",
       text: "Good people make a town better, and cruel words can tear it down. A good friend can keep a secret. It's smart to ask several wise people before you decide something big.",
       old: [
-        ["gill", "Someone who looks down on a neighbor needs \"grace in his heart\""],
+        ["gill", "Someone who looks down on a neighbor needs \"grace in his heart.\""],
       ],
     },
     { v: [16, 23], head: "Kindness comes back",
@@ -205,7 +210,7 @@ export default {
     { v: [24, 31], head: "Give and grow",
       text: "Some people give a lot away and still have more. Others hold on tight and end up with less. Whoever waters others will be watered too.",
       old: [
-        ["spurgeon", "\"to make ourselves happy, we must make others happy\""],
+        ["spurgeon", "When we help someone else, we're helped too. \"To make ourselves happy, we must make others happy.\""],
       ],
       today: [{ who: "Donald Hunt", say: "Jesus taught this too. \"Give, and it will be given to you\" (Luke 6:38).", url: "https://www.abiblecommentary.com/commentaryonproverbs11.pdf" }],
     },
@@ -224,8 +229,8 @@ export default {
     { v: [20, 28], head: "A kind word",
       text: "Worry makes a heart heavy, but a kind word can cheer it up. God is happy with people who tell the truth.",
       old: [
-        ["wesley", "\"they who by good counsels labour to promote peace, shall reap the comfort of it themselves\""],
-        ["gill", "The way of goodness has \"true spiritual peace and comfort\""],
+        ["wesley", "\"They who by good counsels labour to promote peace, shall reap the comfort of it themselves.\""],
+        ["gill", "The way of goodness has \"true spiritual peace and comfort.\""],
       ],
     },
   ],
@@ -238,14 +243,14 @@ export default {
     { v: [7, 14], head: "Hope that has to wait",
       text: "Some rich people have nothing that matters, and some poor people are truly rich. It hurts to wait and wait for something you hope for. When it comes, it's like a tree full of life.",
       old: [
-        ["gill", "\"great peace have they which love the law of God\""],
+        ["gill", "Doing what is right brings peace with it. \"Great peace have they which love the law of God.\""],
       ],
       today: [{ who: "Donald Hunt", say: "Think of how Jacob felt when he had worked seven years and still couldn't marry Rachel.", url: "https://www.abiblecommentary.com/commentaryonproverbs13.pdf" }],
     },
     { v: [15, 20], head: "Pick good friends",
       text: "If you walk with wise people, you'll become wise. If you hang around with fools, you'll get hurt.",
       old: [
-        ["moody", "The way of doing wrong is hard, because \"Sin begets sin\""],
+        ["moody", "The way of doing wrong is hard, because \"Sin begets sin.\""],
       ],
     },
     { v: [21, 25], head: "Loving enough to correct",
@@ -273,7 +278,7 @@ export default {
     { v: [28, 35], head: "Slow to get mad",
       text: "A person who doesn't get angry quickly is very wise. How we treat someone poor shows what we think of the God who made them. Doing right makes a whole country better.",
       old: [
-        ["gill", "A good person who dies has hope because \"he dies in Christ, in the faith of him\""],
+        ["gill", "A good person who dies has hope because \"he dies in Christ, in the faith of him.\""],
       ],
     },
   ],
@@ -281,7 +286,7 @@ export default {
     { v: [1, 9], head: "A soft answer",
       text: "A gentle answer calms people down, and harsh words make it worse. God sees everything, everywhere, and He loves to hear His people pray.",
       old: [
-        ["gill", "God loves \"the prayer of faith, the cry of the humble\""],
+        ["gill", "God loves \"the prayer of faith, the cry of the humble.\""],
       ],
       today: [{ who: "Mark Copeland", say: "When you have a problem with a friend, speak gently and don't be in a hurry to answer.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_05.htm" }],
     },
@@ -307,7 +312,7 @@ export default {
     { v: [1, 9], head: "God guides the steps",
       text: "We make our plans, but God leads the way. Give Him what you're doing, and trust Him with how it turns out.",
       old: [
-        ["wesley", "\"depend upon God's providence for success\""],
+        ["wesley", "Tell God about your plans, and \"depend upon God's providence for success.\""],
       ],
       today: [{ who: "Donald Hunt", say: "God's blessing is what makes our plans work.", url: "https://www.abiblecommentary.com/commentaryonproverbs16.pdf" }],
     },
@@ -319,14 +324,14 @@ export default {
       text: "Pride comes right before a fall. Being humble is better than being rich with proud people. Kind words are like honey.",
       old: [
         ["moody", "\"Be humble or you'll stumble.\""],
-        ["spurgeon", "\"Wisdom is man's true strength\""],
+        ["spurgeon", "\"Wisdom is man's true strength.\""],
       ],
     },
     { v: [25, 33], head: "Stronger than a soldier",
       text: "Someone who can control their temper is stronger than someone who can capture a city. Gray hair is like a crown on a person who has lived a good life. Even when it looks like luck, God is in charge.",
       old: [
-        ["spurgeon", "\"how much more the events of our entire life\""],
-        ["gill", "Ruling your own heart \"requires the grace of God\""],
+        ["spurgeon", "If God is over something as small as tossing a coin, \"how much more the events of our entire life.\""],
+        ["gill", "Ruling your own heart \"requires the grace of God.\""],
       ],
       today: [{ who: "Donald Hunt", say: "A person who is slow to get mad looks for a good reason why the other person did it.", url: "https://www.abiblecommentary.com/commentaryonproverbs16.pdf" }],
     },
@@ -335,7 +340,7 @@ export default {
     { v: [1, 9], head: "A dry piece of bread",
       text: "Plain bread in a peaceful house is better than a feast with fighting. Grandchildren make grandparents proud. Making fun of someone poor is an insult to God. A good friend forgives and doesn't keep bringing it up.",
       old: [
-        ["gill", "\"peace and joy in the Holy Ghost are better than meats and drinks\""],
+        ["gill", "A quiet, simple meal is better than a feast with fighting. He adds that \"peace and joy in the Holy Ghost are better than meats and drinks.\""],
       ],
       today: [{ who: "Mark Copeland", say: "If a family fights all the time, having a lot of money doesn't help.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_04.htm" }],
     },
@@ -363,14 +368,14 @@ export default {
     { v: [10, 15], head: "A strong tower",
       text: "God is like a tall, strong tower that you can run to. Money only seems like a high wall. Listen to the whole story before you answer.",
       old: [
-        ["spurgeon", "\"Pride is as safely the sign of destruction as the change of mercury in the weather-glass is the sign of rain\""],
+        ["spurgeon", "\"Pride is as safely the sign of destruction as the change of mercury in the weather-glass is the sign of rain.\""],
       ],
       today: [{ who: "Donald Hunt", say: "In a war, if the enemy broke through the gates, people ran to the tower to be safe.", url: "https://www.abiblecommentary.com/commentaryonproverbs18.pdf" }, { who: "Mark Copeland", say: "Being slow to answer can keep you from losing a friend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_05.htm" }],
     },
     { v: [16, 21], head: "Hear both sides",
       text: "The first person to tell a story sounds right, until you hear from the other one. It's hard to win back a friend you've hurt. Our words can help or hurt a lot.",
       old: [
-        ["gill", "A good person has \"the peace of conscience he feels within\""],
+        ["gill", "A good person has \"the peace of conscience he feels within.\""],
       ],
     },
     { v: [22, 24], head: "Closer than a brother",
@@ -384,7 +389,7 @@ export default {
     { v: [1, 7], head: "Poor and honest",
       text: "It's better to be poor and honest than to tell lies. Sometimes people make a bad choice and then get mad at God about it. Rich people seem to have lots of friends, and that isn't fair to people who are poor.",
       old: [
-        ["gill", "A poor person can be \"a truly gracious good man, honest, sincere\""],
+        ["gill", "A poor person can be \"a truly gracious good man, honest, sincere.\""],
       ],
     },
     { v: [8, 15], head: "Let it go",
@@ -407,13 +412,13 @@ export default {
       text: "Drinking too much wine makes people do silly and mean things. Staying out of a fight is a good thing to do. When parents are honest, it's a blessing to their children.",
       sides: { ask: "Is it all right for a Christian to drink alcohol?",
         share: "Christians agree that getting drunk is wrong and that alcohol has hurt many families. Nobody should be pushed to drink.",
-        differ: "Should Christians never drink, or may they drink a little?",
+        differ: "One view says Christians should never drink. The other says they may drink a little, but never get drunk.",
         views: [
           { say: "No, Christians should not drink at all", why: "The Bible warns strongly here and in chapter 23. Alcohol harms many people, and our choice could cause someone else to stumble (Romans 14:21).", today: [{ who: "Mark Creech", say: "Alcohol itself is the problem, not only drinking too much, so the wise choice is none at all.", url: "https://www.christianpost.com/news/christians-and-alcohol-an-abstinent-view-113253/" }], old: [] },
           { say: "Yes, a little is allowed, but never getting drunk", why: "The Bible also speaks of wine as a gift (Psalm 104:15), and Jesus made it at a wedding (John 2). Not drinking is a good choice, but it isn't a rule for everyone.", today: [{ who: "Wayne Grudem", say: "The Bible forbids getting drunk, not every drink. No one should be pushed either way.", url: "https://www.crossway.org/articles/should-christians-practice-total-abstinence-from-alcoholic-beverages/" }], old: [] },
         ] },
       old: [
-        ["gill", "The honest person \"is made righteous by the obedience of Christ\""],
+        ["gill", "The honest person \"is made righteous by the obedience of Christ.\""],
       ],
       today: [{ who: "Donald Hunt", say: "We should try to live in peace, but we don't have to give up what God says to do it.", url: "https://www.abiblecommentary.com/commentaryonproverbs20.pdf" }],
     },
@@ -425,14 +430,11 @@ export default {
     { v: [15, 21], head: "Honest gain",
       text: "Wise words are worth more than jewels. Things you get by cheating may taste sweet, but then it's like having a mouth full of gravel.",
       old: [
-        ["gill", "\"sin promises pleasure, profit, honour, liberty, peace\""],
+        ["gill", "It tastes sweet at first. \"Sin promises pleasure, profit, honour, liberty, peace.\""],
       ],
     },
     { v: [22, 30], head: "Don't get even",
       text: "Don't say, \"I will avenge this evil!\" Wait for God to help you. He sees deep inside us, like a lamp in a dark room. Young people are strong, and older people have beautiful gray hair.",
-      old: [
-        ["wesley", "\"The belly is here put for the heart\""],
-      ],
     },
   ],
   21: [
@@ -449,7 +451,7 @@ export default {
     { v: [20, 26], head: "Keep your words safe",
       text: "Wise people save some of what they have. A person who watches what they say stays out of trouble. A lazy person wants things all day long, while a good person gives.",
       old: [
-        ["gill", "Life with God comes from \"the grace and mercy of God\""],
+        ["gill", "Life with God comes from \"the grace and mercy of God.\""],
       ],
     },
     { v: [27, 31], head: "God gives the win",
@@ -467,7 +469,7 @@ export default {
       text: "Teach children the right way, and it will stay with them when they're old. Many people take this as what usually happens, and not as a promise that nothing will ever go wrong. If your child has wandered, this verse isn't here to blame you.",
       old: [
         ["moody", "\"Happy are they who learn their first lessons in their mother's arms!\""],
-        ["gill", "A pure heart has \"pure love to God, Christ\""],
+        ["gill", "A pure heart has \"pure love to God, Christ.\""],
       ],
       today: [{ who: "Focus on the Family", say: "Their answer calls this a general truth, not a guarantee. Children make their own choices, so parents shouldn't blame themselves.", url: "https://www.focusonthefamily.com/family-qa/what-does-proverbs-22-6-mean/" }, { who: "Donald Hunt", say: "Teaching a child takes patience, time and love.", url: "https://www.abiblecommentary.com/commentaryonproverbs22.pdf" }],
     },
@@ -486,13 +488,13 @@ export default {
     { v: [9, 18], head: "God stands up for orphans",
       text: "Moving a boundary stone was a way to steal land from children who had no father. God will defend them. Parents should correct their children because they want them to live. Don't wish that you were like people who do wrong.",
       old: [
-        ["gill", "Fearing God \"is attended with faith and trust in the Lord\""],
+        ["gill", "Fearing God \"is attended with faith and trust in the Lord.\""],
       ],
     },
     { v: [19, 28], head: "Buy the truth",
       text: "Don't eat and drink too much. Listen to your father, and respect your mother when she's old. Get hold of the truth and never sell it.",
       old: [
-        ["gill", "God wants \"a heart to know him, fear him, love him\""],
+        ["gill", "God wants \"a heart to know him, fear him, love him.\""],
       ],
       today: [{ who: "Mark Copeland", say: "It isn't wise to pick friends who are always drinking.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_05.htm" }],
     },
@@ -506,7 +508,7 @@ export default {
     { v: [1, 9], head: "Building with wisdom",
       text: "You need wisdom to build a house and a family. Being wise makes you stronger than having big muscles.",
       old: [
-        ["gill", "Wisdom goes with \"the work of grace in his heart\""],
+        ["gill", "Wisdom goes with \"the work of grace in his heart.\""],
       ],
     },
     { v: [10, 14], head: "Speak up",
@@ -526,7 +528,7 @@ export default {
     { v: [30, 34], head: "The lazy man's field",
       text: "Solomon walks by a field full of weeds with a broken wall. He learns something from it. A little nap, and another little nap, and soon it's all gone.",
       old: [
-        ["spurgeon", "\"Yet by these littles the day ebbs out\""],
+        ["spurgeon", "\"Yet by these littles the day ebbs out.\""],
       ],
     },
   ],
@@ -534,8 +536,8 @@ export default {
     { v: [1, 7], head: "Copied by Hezekiah's men",
       text: "More than 200 years after Solomon, King Hezekiah's helpers copied down more of his sayings. One of them says not to push your way to the front. Jesus taught this too (Luke 14:7-11).",
       old: [
-        ["wesley", "God's ways show \"his infinite wisdom\""],
-        ["gill", "They show \"the glory of his grace and mercy\""],
+        ["wesley", "God's ways show \"his infinite wisdom.\""],
+        ["gill", "They show \"the glory of his grace and mercy.\""],
       ],
     },
     { v: [8, 15], head: "Golden apples",
@@ -551,7 +553,7 @@ export default {
     { v: [21, 28], head: "Feed your enemy",
       text: "If your enemy is hungry, give him something to eat. Paul repeats this in Romans 12:20. Someone who can't control themselves is like a city with no walls.",
       old: [
-        ["wesley", "\"Thou shalt melt him into repentance, and love\""],
+        ["wesley", "\"Thou shalt melt him into repentance, and love.\""],
       ],
       today: [{ who: "Donald Hunt", say: "God gave you the job of saying yes to Him and no to what's wrong.", url: "https://www.abiblecommentary.com/commentaryonproverbs25.pdf" }],
     },
@@ -574,7 +576,7 @@ export default {
     { v: [23, 28], head: "Nice words, mean heart",
       text: "Some people talk sweetly while they plan to hurt you. The truth will come out. If you dig a pit for someone else, you may fall in it.",
       old: [
-        ["gill", "The best thing is to be \"wise in a spiritual sense\""],
+        ["gill", "The best thing is to be \"wise in a spiritual sense.\""],
       ],
     },
   ],
@@ -582,8 +584,8 @@ export default {
     { v: [1, 10], head: "Real friends",
       text: "Don't brag about tomorrow, because you don't know what it will bring. Let other people say nice things about you. A real friend will tell you the truth, even when it hurts.",
       old: [
-        ["wesley", "God is the one who brings tomorrow \"by his almighty power\""],
-        ["gill", "\"the wise and cordial counsel of a man's friend, rejoice his heart\""],
+        ["wesley", "God is the one who brings tomorrow \"by his almighty power.\""],
+        ["gill", "A real friend tells us the truth. He says that \"the wise and cordial counsel of a man's friend, rejoice his heart.\""],
       ],
       today: [{ who: "Donald Hunt", say: "Judas greeted Jesus with a kiss, but he wasn't being a friend.", url: "https://www.abiblecommentary.com/commentaryonproverbs27.pdf" }],
     },
@@ -599,8 +601,8 @@ export default {
     { v: [23, 27], head: "Take care of what you have",
       text: "Know how your sheep and goats are doing. If you care for them, they'll give you milk and wool.",
       old: [
-        ["spurgeon", "A wise person will \"set apart special seasons for self-examination\""],
-        ["wesley", "\"without care and diligence it would be brought to nothing\""],
+        ["spurgeon", "A wise person will \"set apart special seasons for self-examination.\""],
+        ["wesley", "Even if someone had a whole kingdom, \"without care and diligence it would be brought to nothing.\""],
       ],
     },
   ],
@@ -608,14 +610,14 @@ export default {
     { v: [1, 12], head: "Brave as a lion",
       text: "People who did wrong run away when nobody's chasing them. People who do right can be brave. It's better to be poor and good than rich and crooked.",
       old: [
-        ["gill", "They can be brave because \"they are confident of the love of God\""],
+        ["gill", "They can be brave because \"they are confident of the love of God.\""],
       ],
       today: [{ who: "Donald Hunt", say: "If you have nothing to be ashamed of, you don't have to run.", url: "https://www.abiblecommentary.com/commentaryonproverbs28.pdf" }],
     },
     { v: [13, 18], head: "Don't hide it",
       text: "If you hide what you did wrong, it won't go well. If you say so and stop doing it, you'll be forgiven.",
       old: [
-        ["gill", "A person confesses \"in the faith of Christ, as a sacrifice for it\""],
+        ["gill", "A person confesses \"in the faith of Christ, as a sacrifice for it.\""],
       ],
       today: [{ who: "Donald Hunt", say: "Hiding a sin is like leaving a thorn in your hand.", url: "https://www.abiblecommentary.com/commentaryonproverbs28.pdf" }],
     },
@@ -629,7 +631,7 @@ export default {
     { v: [1, 11], head: "Good leaders",
       text: "Everybody is happy when good people are in charge. Good people care about what's fair for the poor. A fool lets all his anger out, but a wise person holds it back.",
       old: [
-        ["gill", "\"he has peace of conscience now, fears no enemy\""],
+        ["gill", "A good person can sing. \"He has peace of conscience now, fears no enemy.\""],
       ],
     },
     { v: [12, 17], head: "Teach them well",
@@ -645,7 +647,7 @@ export default {
     { v: [22, 27], head: "Afraid of what people think",
       text: "Being afraid of what others think is like stepping in a trap. Trusting God keeps you safe. Pride will bring you down, and being humble will lift you up.",
       old: [
-        ["gill", "Humble people \"give all the glory of salvation to the grace of God\""],
+        ["gill", "Humble people \"give all the glory of salvation to the grace of God.\""],
       ],
       today: [{ who: "Donald Hunt", say: "Peter was scared of what people would think, and he said that he didn't know Jesus.", url: "https://www.abiblecommentary.com/commentaryonproverbs29.pdf" }],
     },
@@ -665,7 +667,7 @@ export default {
     { v: [11, 17], head: "People who take and take",
       text: "Agur lists people who are rude to their parents, who think they're perfect, and who hurt the poor. Some things never say, \"That's enough.\"",
       old: [
-        ["gill", "They have \"no reverence of them, love to them\""],
+        ["gill", "They have \"no reverence of them, love to them.\""],
       ],
     },
     { v: [18, 23], head: "Things to wonder at",
@@ -675,7 +677,7 @@ export default {
     { v: [24, 33], head: "Small but smart",
       text: "Ants, rock badgers, locusts and lizards are little, and they're very wise. If you've been showing off, stop and put your hand over your mouth.",
       old: [
-        ["spurgeon", "\"be willing to gather a lesson from these feeble folk\""],
+        ["spurgeon", "He told himself, \"be willing to gather a lesson from these feeble folk.\""],
       ],
       today: [{ who: "Donald Hunt", say: "An ant isn't strong, but it's wise enough to get ready for winter.", url: "https://www.abiblecommentary.com/commentaryonproverbs30.pdf" }],
     },
@@ -683,6 +685,7 @@ export default {
   31: [
     { v: [1, 9], head: "What his mother taught him",
       text: "King Lemuel's mother tells him not to waste his life on women or strong drink. A king needs a clear head. She tells him to speak up for people who can't speak for themselves.",
+      agree: "Leaders should use their power to help people who can't speak up for themselves.",
       old: [
         ["wesley", "\"My heart is full, but where shall I begin?\""],
       ],
@@ -690,8 +693,9 @@ export default {
     },
     { v: [10, 31], head: "A strong and good woman",
       text: "This is a poem from A to Z in Hebrew. It's about a wife who works hard, runs a business, helps the poor and laughs without being afraid of the future. In many Jewish homes, families sing it at the Friday night meal. It isn't a list that anybody has to finish in one day!",
+      agree: "What matters most about this woman isn't how she looks. She loves and respects God.",
       old: [
-        ["gill", "She has \"the fear of God, humility, faith, hope, love\""],
+        ["gill", "She has \"the fear of God, humility, faith, hope, love.\""],
       ],
       today: [{ who: "Mark Copeland", say: "Her husband can trust her, and she does him good all her life.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_03.htm" }, { who: "Donald Hunt", say: "Looks don't last. Loving and respecting God does.", url: "https://www.abiblecommentary.com/commentaryonproverbs31.pdf" }],
     },

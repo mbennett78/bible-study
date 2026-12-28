@@ -276,11 +276,18 @@ test("fuller notes cover every verse in order, stay short, and name the books th
         `${key}:${n.v[1]}`,
       );
       assert.ok(n.head && n.text, `${key}:${n.v[0]}`);
+      // "Most Christians understand this passage the same way" needs more than one person behind it
+      if (n.agree)
+        assert.ok(
+          new Set([...(n.old || []).map(([k]) => k), ...(n.today || []).map((x) => x.who)]).size > 1,
+          `${key}:${n.v[0]} agree`,
+        );
       if (n.sides)
         assert.ok(
           n.sides.ask &&
             n.sides.share &&
             n.sides.differ &&
+            !n.sides.differ.includes("?") && // says where they part, and doesn't ask
             n.sides.views.length > 1 &&
             n.sides.views.every((w) => w.say && w.why),
           `${key}:${n.v[0]} sides`,
@@ -319,5 +326,21 @@ test("every chapter has Verse by verse, Scholars and views, and Background notes
         `${b.id}.${c}: views`,
       );
     }
+  }
+});
+
+test("the kids' one-scene stories are complete: a real chapter, every picture, short words", async () => {
+  const { existsSync } = await import("node:fs");
+  const { SHORT_STORIES } = await import("../../js/art/pages-short-stories.js");
+  for (const [chapter, story] of Object.entries(SHORT_STORIES)) {
+    const [book, number] = chapter.split(".");
+    assert.ok(Number(number) >= 1 && Number(number) <= BOOK_BY_ID[book]?.chapters, chapter);
+    assert.ok(
+      story.caption.length > 40 && story.caption.length < 220,
+      `${chapter}: ${story.caption.length} letters`,
+    );
+    assert.ok(!/["“&<]/.test(story.caption), `${chapter}: the words are our own, with no quotation marks`);
+    for (const [, file] of story.draw(chapter).matchAll(/src="([^"]+)"/g))
+      assert.ok(existsSync(file), `${chapter}: ${file}`);
   }
 });

@@ -4,7 +4,7 @@ import { TALK_ICON } from "../core/icons.js";
 import { showView } from "./navigation.js";
 import { checkRefSide } from "./resources.js";
 
-// It never opens by itself: only when someone taps "Take the tour" in Settings, the ⋮ menu or ❓.
+// It never opens by itself: only when someone taps "Take the tour" in Settings or ❓.
 // "Skip" ends it any time.
 // Short on purpose: six stops. Everything else is in ❓ help on each screen.
 const TOUR = [

@@ -5,7 +5,7 @@ export default {
       text: "John is given a message from Jesus for seven churches. God promises to bless people who read it and take it to heart.",
       sides: { replaces: true, ask: "How should we read this book?",
         share: "Christians agree on the main thing. Jesus wins, evil doesn't last, and God will live with His people. Faithful Christians read the pictures in different ways, and many use more than one of these.",
-        differ: "Is this book about the past, all of history, the future, or every age?",
+        differ: "The views put the book in different times: mostly the past, all through history, mostly the future, or every age.",
         views: [
           { say: "Most of it has already happened", why: "The pictures were about Rome and the troubles that John's first readers were living through. We learn from how God helped them.", old: [] },
           { say: "It has been happening all through history", why: "The pictures follow the story of the church in order, from John's day until Jesus comes back.", old: [["johnson", "\"The series of events began to unfold in a few years after John wrote, and has rolled on through all the centuries.\""]] },
@@ -21,8 +21,8 @@ export default {
       text: "John was a prisoner on an island named Patmos. He saw Jesus shining like the sun, and he fell down. Jesus touched him and told him not to be afraid.",
       old: [
         ["johnson", "He had been \"Banished on account of preaching the word of God.\""],
-        ["spurgeon", "\"Jesus is never an idler\""],
-        ["gill", "\"the sight was so amazing and terrible\""],
+        ["spurgeon", "\"Jesus is never an idler.\""],
+        ["gill", "John fell down when he saw Jesus. \"The sight was so amazing and terrible.\""],
       ],
     },
   ],
@@ -31,15 +31,15 @@ export default {
       text: "This church worked hard, but their love had cooled off. Jesus asks them to love the way they did at first.",
       old: [
         ["johnson", "\"The Christian life is a battle and must also be a victory.\""],
-        ["spurgeon", "He remembered when he first loved Jesus: \"It was spring time in the soul\""],
-        ["moody", "\"not he that sets out, but he that holds out\""],
+        ["spurgeon", "He remembered when he first loved Jesus: \"It was spring time in the soul.\""],
+        ["moody", "He admired people who keep going: \"not he that sets out, but he that holds out.\""],
       ],
       today: [{ who: "Alistair Begg", say: "Jesus praised this church for not giving up and for caring about the truth. We can hold on to both.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/13/2023/" }, { who: "Mark Copeland", say: "This church stood firm for the truth, but it had let its first love go. Each letter ends by calling everyone to listen, so all seven are for us too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_02.htm" }],
     },
     { v: [8, 11], head: "Smyrna: be faithful",
       text: "These Christians were poor and in danger, and Jesus has nothing bad to say to them. Background tells about a brave man from this church.",
       old: [
-        ["gill", "\"Suffering times are trying times\""],
+        ["gill", "\"Suffering times are trying times.\""],
       ],
     },
     { v: [12, 29], head: "Pergamum and Thyatira",
@@ -52,13 +52,13 @@ export default {
       text: "Everyone thought this church was lively, but it was nearly asleep. Jesus knows the few who stayed true.",
       old: [
         ["johnson", "\"Though nominally Christian and living the Christian life, they were really spiritually dead.\""],
-        ["gill", "Jesus \"knows them by name\""],
+        ["gill", "Jesus \"knows them by name.\""],
       ],
     },
     { v: [7, 13], head: "Philadelphia: an open door",
       text: "They weren't very strong, but they kept His word. Jesus opened a door for them that nobody can shut.",
       old: [
-        ["johnson", "\"The open door means great opportunities\""],
+        ["johnson", "\"The open door means great opportunities.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The church in Philadelphia had little strength, but it kept Jesus' word. He set in front of them a door that no one could shut.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_03.htm" }],
     },
@@ -83,8 +83,8 @@ export default {
     { v: [1, 7], head: "The Lion is a Lamb",
       text: "John hears about a lion, and when he looks he sees a Lamb that had been killed and is alive. Jesus won by giving His life.",
       old: [
-        ["spurgeon", "\"The wounds of Jesus are His glories\""],
-        ["moody", "Heaven will keep \"the sweet recollection of its forgiveness\""],
+        ["spurgeon", "\"The wounds of Jesus are His glories.\""],
+        ["moody", "Heaven will keep \"the sweet recollection of its forgiveness.\""],
         ["johnson", "\"He only, to whom all power in heaven and earth has been given, can control the events of earth.\""],
       ],
       today: [{ who: "Mark Copeland", say: "Chapter 4 says that God is on His throne. Chapter 5 adds that the Lamb is worthy. John hears about a lion, then turns and sees a Lamb.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_05.htm" }],
@@ -106,7 +106,7 @@ export default {
     { v: [9, 17], head: "How long?",
       text: "People who had died for Jesus ask God how long it will be until He puts things right. It is all right to ask Him that.",
       old: [
-        ["gill", "They prayed \"With great ardour and fervency\""],
+        ["gill", "They prayed \"With great ardour and fervency.\""],
       ],
       today: [{ who: "David Guzik", say: "It isn't wrong to ask God to do what He has promised to do.", url: "https://enduringword.com/bible-commentary/revelation-6/" }],
     },
@@ -120,7 +120,7 @@ export default {
       text: "They come from every country and language. The Lamb is their shepherd, and God wipes away every tear.",
       old: [
         ["moody", "\"Washed white, not whitewashed.\""],
-        ["gill", "\"they were brought through them, and out of them, by the grace and power of God\""],
+        ["gill", "These people had been through terrible trouble, and \"they were brought through them, and out of them, by the grace and power of God.\""],
         ["johnson", "\"God and the Lamb shall bestow upon them every blessing and remove every sorrow.\""],
       ],
       today: [{ who: "Mark Copeland", say: "Chapter 6 ended by asking who can stand. These two visions may be the answer: God knows His people, and a crowd from every nation stands before Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_07.htm" }],
@@ -131,7 +131,7 @@ export default {
       text: "Everything stops, and the prayers of God's people go up to Him. He hears each one.",
       old: [
         ["johnson", "\"It is designed to emphasize the events that follow.\""],
-        ["gill", "This shows \"the wonderful affection of Christ for his church and people\""],
+        ["gill", "This shows \"the wonderful affection of Christ for his church and people.\""],
       ],
       today: [{ who: "David Guzik", say: "The prayers of God's people really matter in how the story ends.", url: "https://enduringword.com/bible-commentary/revelation-8/" }],
     },
@@ -144,7 +144,6 @@ export default {
     { v: [1, 12], head: "Strange locusts",
       text: "This is one of the scariest pictures in the book. God sets a limit on it, and His own people are kept safe.",
       old: [
-        ["gill", "\"Christ takes care of these\""],
         ["johnson", "\"The destroying locusts symbolize destroying armies.\""],
       ],
     },
@@ -166,7 +165,7 @@ export default {
       text: "John eats a little scroll. It tastes like honey and then upsets his stomach. God's message is good, and some of it is hard to say.",
       old: [
         ["johnson", "\"To prophesy is not only to foretell future events, but to declare the message of God.\""],
-        ["gill", "He would be \"delivering more prophecies out of the open little book\""],
+        ["gill", "He would be \"delivering more prophecies out of the open little book.\""],
       ],
     },
   ],
@@ -194,7 +193,7 @@ export default {
     { v: [7, 17], head: "The dragon has lost",
       text: "Michael and his angels throw the dragon out of heaven. He is angry because he knows that he doesn't have much time.",
       old: [
-        ["spurgeon", "\"Jesus will always be the dragon's foe\""],
+        ["spurgeon", "\"Jesus will always be the dragon's foe.\""],
         ["johnson", "\"He is not only vanquished, but humiliated, cast out.\""],
       ],
       today: [{ who: "David Guzik", say: "When Satan blames God's people, the answer is what Jesus did for them.", url: "https://enduringword.com/bible-commentary/revelation-12/" }],
@@ -218,8 +217,8 @@ export default {
     { v: [1, 5], head: "A new song",
       text: "The Lamb is standing with His people, and they wear His name.",
       old: [
-        ["spurgeon", "\"that Lamb is heaven itself\""],
-        ["moody", "\"no one must be ashamed of God's mark\""],
+        ["spurgeon", "People ask what heaven will be like. \"That Lamb is heaven itself.\""],
+        ["moody", "\"No one must be ashamed of God's mark.\""],
       ],
     },
     { v: [6, 13], head: "Good news for everyone",
@@ -238,7 +237,7 @@ export default {
     { v: [1, 8], head: "Singing by the sea",
       text: "Long ago Israel sang when God brought them through the sea. Here God's people sing again, because He has brought them through.",
       old: [
-        ["gill", "\"they sung a song like that of Moses\""],
+        ["gill", "God had saved them, like the people at the Red Sea. \"They sung a song like that of Moses.\""],
         ["johnson", "\"The ground of their rejoicing is also recorded.\""],
       ],
       today: [{ who: "David Guzik", say: "They were killed for their faith, but they are the winners, and their song is all about God.", url: "https://enduringword.com/bible-commentary/revelation-15/" }],
@@ -248,7 +247,7 @@ export default {
     { v: [1, 11], head: "Bowls poured out",
       text: "These are more pictures like the plagues in Egypt. God is fair, and He doesn't let evil go on forever.",
       old: [
-        ["gill", "\"plagues or judgments are from God\""],
+        ["gill", "He says that \"plagues or judgments are from God.\""],
       ],
     },
     { v: [12, 21], head: "Stay ready",
@@ -269,7 +268,7 @@ export default {
     { v: [7, 18], head: "The Lamb will win",
       text: "The angel explains some of the picture, but not all of it. The most important part is plain. Jesus is Lord of lords.",
       old: [
-        ["gill", "Nothing can \"separate them from the love of Christ\""],
+        ["gill", "Nothing can \"separate them from the love of Christ.\""],
       ],
       today: [{ who: "David Guzik", say: "We can't be certain who the ten kings are. We do know that God can use even bad rulers in His plan.", url: "https://enduringword.com/bible-commentary/revelation-17/" }],
     },
@@ -278,7 +277,7 @@ export default {
     { v: [1, 8], head: "Come away from her",
       text: "God tells His people not to join in with what the proud city is doing.",
       old: [
-        ["gill", "God's people shouldn't be \"conniving at them, or committing the same\""],
+        ["gill", "God's people shouldn't be \"conniving at them, or committing the same.\""],
       ],
     },
     { v: [9, 24], head: "It was gone in an hour",
@@ -293,7 +292,7 @@ export default {
     { v: [1, 10], head: "A wedding party",
       text: "Heaven shouts \"Hallelujah!\" Jesus and His people are together at last, like a bride and groom.",
       old: [
-        ["gill", "They all \"lift up their voices in praise to God\""],
+        ["gill", "They all \"lift up their voices in praise to God.\""],
         ["johnson", "\"The blessing is upon those who have a part in the blessedness of this holy union.\""],
       ],
       today: [{ who: "David Guzik", say: "Even a mighty angel won't let John worship him, because worship is only for God.", url: "https://enduringword.com/bible-commentary/revelation-19/" }],
@@ -301,7 +300,7 @@ export default {
     { v: [11, 21], head: "The King on a white horse",
       text: "Jesus comes as King. His only weapon is the word He speaks, and the fight is over.",
       old: [
-        ["gill", "King of kings shows \"the perpetuity of Christ's name, power, and dominion\""],
+        ["gill", "King of kings shows \"the perpetuity of Christ's name, power, and dominion.\""],
         ["johnson", "\"All kingly authority is concentrated in his hands.\""],
       ],
     },
@@ -311,7 +310,7 @@ export default {
       text: "Satan is locked up, and then he is gone for good.",
       sides: { replaces: true, ask: "What are the thousand years?",
         share: "Christians agree that Jesus is King, that He is coming back, that the dead will be raised, and that Satan will lose. The thousand years are only talked about in this one chapter.",
-        differ: "Does Jesus return before the thousand years, after them, or are they a picture of now?",
+        differ: "The first view says Jesus returns before the thousand years. The second says the thousand years are a picture of now. The third says He returns after them.",
         views: [
           { say: "Jesus returns first, and then He rules on earth for a thousand years", why: "They read the chapters in order. He comes back in chapter 19, and the thousand years follow in chapter 20.", src: ["thomasR", "osborne"], old: [["gill", "He called it \"Christ's kingdom on earth, which shall last a thousand years\""]] },
           { say: "The thousand years are now, while Jesus rules from heaven", why: "Numbers in this book are often pictures. This one stands for the whole time between His first coming and His return.", src: ["beale"], today: [{ who: "Sam Storms", say: "He changed his mind and now sees the thousand years as Christ's reign in heaven today.", url: "https://www.thegospelcoalition.org/article/why-i-changed-my-mind-about-the-millennium/" }], old: [] },
@@ -334,7 +333,7 @@ export default {
       text: "God comes to live with people. Nobody will cry or be hurt, and nobody will die.",
       old: [
         ["johnson", "\"The new Jerusalem will be painless, tearless, deathless, because it will be a sinless city.\""],
-        ["gill", "\"nor will they die a natural death any more\""],
+        ["gill", "God wipes away every tear. \"Nor will they die a natural death any more.\""],
       ],
       today: [{ who: "David Jeremiah", say: "God will renew the earth until there is no sin or death in it. We will have real bodies and good things to do.", url: "https://www.davidjeremiah.org/age-of-signs/new-heaven-and-new-earth" }, { who: "Mark Copeland", say: "New heavens and a new earth are described in a way that gives hope. The best part is that God lives with His people and comforts them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_21.htm" }],
     },
@@ -351,8 +350,8 @@ export default {
     { v: [1, 5], head: "The garden again",
       text: "The Bible starts in a garden with a tree of life, and here the tree is back. This time nothing will go wrong.",
       old: [
-        ["moody", "\"The River of God is full of water\""],
-        ["gill", "The people there \"will always do the will of God\""],
+        ["moody", "\"The River of God is full of water.\""],
+        ["gill", "The people there \"will always do the will of God.\""],
         ["johnson", "\"Even the leaves are for the healing of the nations.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The river and the tree of life show that God provides for His people. Best of all, they will see His face.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_22.htm" }],
@@ -360,7 +359,7 @@ export default {
     { v: [6, 21], head: "Come",
       text: "Jesus says that He is coming soon. Anyone who is thirsty is invited, and it's free.",
       old: [
-        ["spurgeon", "\"Come just as you are\""],
+        ["spurgeon", "\"Come just as you are.\""],
         ["moody", "\"The Bible closes with a personal, individual appeal.\""],
         ["johnson", "\"Let all thirsty for the water of life come and partake of it freely.\""],
       ],

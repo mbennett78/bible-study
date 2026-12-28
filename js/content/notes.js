@@ -20,7 +20,6 @@ export const ABOUT = {
   history: "Background: the history, culture and archaeology behind the chapter. Each note is labeled with how firm the evidence is.",
   geography: "Geography: the land itself, and how it shapes the story.",
   words: "Key words: important words in the original language, what they mean, and how they're used elsewhere in the Bible.",
-  views: "These are different perspectives and interpretations of this passage.", // stands on its own line
   watch: "Free videos from YouTube. They play here, so you can keep reading.",
   xref: "Cross-references: other passages on the same subject. Scripture is the best explainer of Scripture.",
   search: "Find a verse: type what it's about (a story, or a topic like baptism or worry) or the words you remember. You'll get a list of passages, and your Bible helper can find the rest.",
@@ -90,7 +89,8 @@ export const NOTES = {
         { head: "About 6 to 4 BC", who: "Most historians", src: ["marshall", "bock"], text: "Jesus was born shortly before King Herod died, which most date to 4 BC (Matthew 2:19). Our calendar's year 1 was worked out by a monk in the 500s and is a few years off." },
         { head: "December 25", who: "Church tradition", src: ["marshall"], text: "Christians were celebrating the birth on December 25 in Rome by the 300s, and many churches still do. The Bible does not give the day." },
         { head: "Spring or fall", who: "Some interpreters", src: ["bock"], text: "Some suggest a warmer season because the shepherds were out at night. Others answer that flocks near Bethlehem could be kept outdoors in winter too." },
-        { head: "What all of them agree on", who: "Common ground", src: ["green"], text: "The exact date is not given; the fact is. God's Son was born in Bethlehem, laid in a manger, and announced as Savior, Christ and Lord." },
+        { head: "Where they agree", part: "agree", src: ["green"], text: "The exact date is not given; the fact is. God's Son was born in Bethlehem, laid in a manger, and announced as Savior, Christ and Lord." },
+        { head: "Where they differ", part: "differ", src: [], text: "One view looks for the year Jesus was born, and the others for the time of year. December 25 is a very old church tradition. Others think spring or fall fits the shepherds better." },
       ] },
     ],
     sources: {
@@ -147,7 +147,8 @@ export const NOTES = {
         { head: "Water means baptism", who: "Baptism reading", src: ["cottrell", "justin"], text: "\"Born of water and the Spirit\" (3:5) points to baptism, the moment a believer is born again. Those who read it this way point to Acts 2:38 (\"Repent and be baptized, every one of you... and you will receive the gift of the Holy Spirit\"), to Titus 3:5 (\"through the washing of new birth and renewal by the Holy Spirit\") and to 1 Peter 3:21. John's own setting supports it: right after this conversation, Jesus and His disciples are baptizing in Judea (3:22), and John the Baptist is baptizing nearby \"because the water was plentiful there\" (3:23).\n\nIt is also the oldest reading on record. Around AD 155, Justin Martyr described a new believer's baptism and quoted Jesus' words, \"Unless you are born again, you will not enter the kingdom of heaven\" (First Apology 61).", ask: "Others ask how Nicodemus could be expected to understand Christian baptism before it began (3:10). Supporters answer that he already knew John's baptism of repentance and the washings of the Law." },
         { head: "Water means natural birth", who: "Two-births reading", src: ["schreiner"], text: "\"Water\" is the first, physical birth, and \"Spirit\" the second, spiritual birth. Nicodemus has just asked whether a man can enter his mother's womb a second time (3:4), and the very next verse sets the two births side by side: \"Flesh is born of flesh, but spirit is born of the Spirit\" (3:6). In this reading the new birth is the Spirit's inner work, and baptism follows it as the believer's act of obedience.", ask: "Critics note that in Greek \"water and the Spirit\" share a single preposition (ex hydatos kai pneumatos), which reads most naturally as one birth seen two ways, not two births." },
         { head: "God's promised cleansing", who: "Prophecy reading", src: ["carson", "kostenberger"], text: "\"Water and the Spirit\" together recall Ezekiel 36:25-27: \"I will also sprinkle clean water on you, and you will be clean... I will give you a new heart and put a new spirit within you.\" D. A. Carson argues that this is why Jesus could scold \"Israel's teacher\" for not understanding (3:10): the prophets had already promised a day when God would wash His people and give them His Spirit. Water and Spirit describe one new birth from two sides, cleansing from sin and new life from God." },
-        { head: "What all of them agree on", who: "Common ground", src: ["morris"], text: "New birth is God's work by His Spirit, and no one sees the kingdom of God without it. Jesus commands baptism (Matthew 28:19). Whoever believes in Him has eternal life (3:16). Readers who differ on verse 5 can study it side by side, Bibles open, as Nicodemus did." },
+        { head: "Where they agree", part: "agree", src: ["morris"], text: "New birth is God's work by His Spirit, and no one sees the kingdom of God without it. Jesus commands baptism (Matthew 28:19). Whoever believes in Him has eternal life (3:16). Readers who differ on verse 5 can study it side by side, Bibles open, as Nicodemus did." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is what \"water\" means. One view says it is baptism, so baptism is when a person is born again. Another says it is natural birth, so baptism comes after the new birth. A third says it is God washing the heart, as Ezekiel promised." },
       ] },
     ],
     sources: {
@@ -208,10 +209,15 @@ export const NOTES = {
       { id: "views", title: "How Christians read it", items: [
         { head: "\"One and only Son\": eternal Sonship", who: "Nicene Creed, many traditions", src: ["carson"], text: "The Son is eternally \"begotten of the Father before all ages\" (Nicene Creed, AD 381): the Son is from the Father, without having a beginning in time." },
         { head: "\"One and only\": unique Son", who: "Many modern scholars", src: ["bdag", "kostenberger"], text: "Monogenēs stresses that the Son is one of a kind. These scholars still hold that He is fully and eternally God; they read the word as being about His uniqueness more than His origin." },
-        { head: "What all of them agree on", who: "Common ground", src: ["morris"], text: "The Word is eternal, fully God and fully man. He made all things, became flesh to make the Father known, and gives the right to become God's children to all who believe in His name (1:12)." },
+        { head: "Where they agree", part: "agree", src: ["morris"], text: "The Word is eternal, fully God and fully man. He made all things, became flesh to make the Father known, and gives the right to become God's children to all who believe in His name (1:12)." },
+        { head: "Where they differ", part: "differ", src: [], text: "Both views say Jesus is fully God and has no beginning. One says the Greek word means the Son comes from the Father eternally. The other says it only means there is no one else like Him." },
+        { head: "What Muslims believe about Jesus", other: true, src: ["web_quran_4b"], text: "Muslims honor Jesus as the Messiah and a messenger from God, born to Mary. They don't believe that He is God or the Son of God. The Quran says that God is one and doesn't have a son. Christians believe what this chapter says: the Word was God, and became flesh." },
+        { head: "What Jewish people believe about Jesus", other: true, src: ["web_jews_jesus"], text: "Jewish people don't believe that Jesus is God or the Messiah. Some see Him as a Jewish teacher of His day. Judaism teaches that God is one, and the idea that a man was also God doesn't fit with that." },
       ] },
     ],
     sources: {
+      web_quran_4b: { text: "The Quran, chapter 4, verse 171, in English, Quran.com", url: "https://legacy.quran.com/4/171" },
+      web_jews_jesus: { text: "What Do Jews Believe About Jesus?, My Jewish Learning", url: "https://www.myjewishlearning.com/article/what-do-jews-believe-about-jesus/" },
       carson: "D. A. Carson, The Gospel According to John, Pillar New Testament Commentary (Eerdmans, 1991).",
       kostenberger: "Andreas J. Köstenberger, John, Baker Exegetical Commentary on the New Testament (Baker Academic, 2004).",
       morris: "Leon Morris, The Gospel According to John, rev. ed., New International Commentary (Eerdmans, 1995).",
@@ -259,7 +265,8 @@ export const NOTES = {
         { head: "One picture all the way through", who: "Some commentators", src: ["keller"], text: "The shepherd picture continues to the end: the \"table\" is a pasture the shepherd has cleared for the flock, and the oil is what shepherds rubbed on sheep's heads to protect them from insects." },
         { head: "Shepherd, then host", who: "Most commentators", src: ["craigie", "kidner"], text: "The psalm changes pictures at verse 5, from a shepherd in the field to a host at a banquet. Both show the same God from two sides: He leads, and He welcomes." },
         { head: "Pointing to Jesus", who: "Christian reading", src: ["vangemeren"], text: "Christians hear this psalm in light of Jesus, who said, \"I am the good shepherd; the good shepherd lays down His life for the sheep\" (John 10:11)." },
-        { head: "What all of them agree on", who: "Common ground", src: ["kidner"], text: "The LORD personally cares for His people, provides for them, stays with them in the darkest valley, and brings them home." },
+        { head: "Where they agree", part: "agree", src: ["kidner"], text: "The LORD personally cares for His people, provides for them, stays with them in the darkest valley, and brings them home." },
+        { head: "Where they differ", part: "differ", src: [], text: "One view says the whole psalm is about a shepherd and sheep. The other says it changes at verse 5 to a host welcoming a guest. Reading it about Jesus fits with either one." },
       ] },
     ],
     sources: {
@@ -340,10 +347,13 @@ export const NOTES = {
         { head: "A framework", who: "Literary framework", src: ["blocher", "kline", "kline96"], text: "The six days form a frame of two matching sets of three. Days 1 to 3 make realms: light, then sky and seas, then land. Days 4 to 6 fill them with rulers: the lights, then birds and fish, then animals and people. Day 1 pairs with day 4, day 2 with day 5, day 3 with day 6. Henri Blocher and Meredith Kline argue that this arrangement is by topic, not by clock, much as the Gospel writers sometimes group events by theme.\n\nKline points to Genesis 2:5: no plant had yet sprung up \"for the LORD God had not yet sent rain upon the earth.\" If God was working through ordinary means like rain while He made the world, the days were not a rush of miracles in a few hours.", ask: "Critics answer that Genesis 1 reads like a straightforward account, numbered days and all, and that a beautiful pattern doesn't rule out a real sequence." },
         { head: "A cosmic temple", who: "Functional view", src: ["walton"], text: "John Walton reads Genesis 1 against the ancient Near East, where people cared most about what a thing does, its function. In his reading the seven days describe God giving the world its working order (time, weather, food) and then taking up His rest in it, the way a king sits on his throne in a finished temple (Psalm 132:7-8, 13-14; Isaiah 66:1). The chapter tells us that the whole world is God's dwelling place and why it exists, not how old it is.", ask: "Critics say the word bara (create) is about bringing things into being, not only giving them roles, and that Hebrews 11:3 teaches the world was made out of what is not visible." },
         { head: "Light before the sun", who: "A question every view answers", extra: true, src: ["collins", "ross", "morris"], text: "Light appears on day 1 (1:3), but the sun, moon and stars on day 4 (1:14-19). Some say God Himself lit the first days, as He will light the new creation, where \"they will have no need for the light of a lamp or of the sun\" (Revelation 22:5). Some say the sun already shone and became visible from the surface on day 4 as the sky cleared. Others say the days are arranged by topic, so day 4 tells more about the light of day 1." },
-        { head: "What all of them agree on", who: "Common ground", src: ["mathews", "planck"], text: "God alone made everything, and He made it from nothing visible (Hebrews 11:3). The universe had a beginning, which science now affirms as well. Creation is good, orderly and dependable. Every person, male and female, bears God's image and has great worth. The week of work and rest is God's gift. Believers who differ about the days stand together on the first words of the Bible: \"In the beginning God created the heavens and the earth.\"" },
+        { head: "Where they agree", part: "agree", src: ["mathews", "planck"], text: "God alone made everything, and He made it from nothing visible (Hebrews 11:3). The universe had a beginning, which science now affirms as well. Creation is good, orderly and dependable. Every person, male and female, bears God's image and has great worth. The week of work and rest is God's gift. Believers who differ about the days stand together on the first words of the Bible: \"In the beginning God created the heavens and the earth.\"" },
+        { head: "Where they differ", part: "differ", src: [], text: "The main question is how long the days were. Two views say ordinary days, and most of those who hold them say the earth is young. Another says each day was a long age. The rest say the days are a pattern and were never meant to tell us how old the earth is." },
+        { head: "What many agnostics and atheists believe", other: true, src: ["web_humanism"], text: "An atheist doesn't believe in God, and an agnostic isn't sure or thinks we can't know. Humanists are one group made up of both. They believe that the universe and life came about naturally, with no creator, and that science is the way to learn how. Christians and humanists can agree on much of the science and still disagree about whether God is behind it." },
       ] },
     ],
     sources: {
+      web_humanism: { text: "Understanding Humanism, a student handout from Humanists UK", url: "https://understandinghumanism.org.uk/wp-content/uploads/2022/06/2022-Understanding-Humanism-student-handout-Secondary.pdf" },
       com_genesis_1_2: { text: "Commentaries on Genesis 1:2, Bible Hub (Ellicott, Benson and others)", url: "https://biblehub.com/commentaries/genesis/1-2.htm" },
       bible1: { text: "The Bible itself, in the verses named in this note", url: "https://biblehub.com/genesis/1.htm" },
       dalley: "Stephanie Dalley, Myths from Mesopotamia (Oxford University Press, 1989), the Epic of Creation (Enuma Elish).",
@@ -420,7 +430,8 @@ export const NOTES = {
         { head: "In the mountains where the rivers begin", who: "Northern view", src: ["wenham", "rohl"], text: "If the river flowed out of Eden and then divided into four \"headwaters\" (2:10), Eden sounds like high ground where rivers start. The Tigris and Euphrates both rise in the highlands of eastern Turkey, near Lake Van, not far from the mountains of Ararat where the ark came to rest (8:4). Some match the other two rivers with streams of the same region, such as the Aras, which flows to the Caspian Sea. Historian David Rohl placed Eden in a valley near Tabriz, Iran.", ask: "Critics reply that no single spring feeds all four rivers in those mountains, and the Pishon and Gihon are still guesses." },
         { head: "Reshaped by the flood", who: "Lost geography", src: ["morris"], text: "If Noah's flood changed the face of the earth, the rivers Noah's family later named may have carried the old names to new rivers, the way settlers in America named new towns after old ones. On this view, the original Eden can't be found on any modern map.", ask: "Others point out that Genesis 2 speaks of Assyria and Cush in the writer's own day, as if readers could still find the rivers." },
         { head: "A real place that points beyond itself", who: "Theological geography", src: ["wenham2", "walton"], text: "Many scholars stress what Eden means more than where it was. Ezekiel calls it \"the garden of God\" on \"the holy mountain of God\" (Ezekiel 28:13-14). Rivers flowing out of God's place return in Ezekiel 47 and Revelation 22:1-2, where the river of life flows from God's throne past the tree of life. Eden is the first place God lived with His people, and the Bible ends with that home restored." },
-        { head: "What all of them agree on", who: "Common ground", src: ["mathews"], text: "Genesis presents Eden as a real place in a real world, named with rivers its first readers knew. People were made to live with God, to work and to keep His garden. The way back was closed (3:24), and Jesus opens it again: \"To the one who overcomes, I will grant the right to eat from the tree of life in the Paradise of God\" (Revelation 2:7)." },
+        { head: "Where they agree", part: "agree", src: ["mathews"], text: "Genesis presents Eden as a real place in a real world, named with rivers its first readers knew. People were made to live with God, to work and to keep His garden. The way back was closed (3:24), and Jesus opens it again: \"To the one who overcomes, I will grant the right to eat from the tree of life in the Paradise of God\" (Revelation 2:7)." },
+        { head: "Where they differ", part: "differ", src: [], text: "One view puts Eden near the Persian Gulf, and another in the mountains of Turkey and Iran. A third says the flood changed the land, so it can't be found. The last says what Eden means matters more than where it was." },
       ] },
     ],
     sources: {
@@ -504,7 +515,8 @@ export const NOTES = {
       { id: "views", title: "How Christians read it", items: [
         { head: "Two separate catches", who: "Most readers", src: ["bock"], text: "Luke 5 at the start of Jesus' ministry and John 21 after the resurrection are two different events. The second deliberately echoes the first as Jesus restores Peter." },
         { head: "One story told two ways", who: "Some scholars", src: ["brown"], text: "Some scholars, such as Raymond Brown, think Luke 5 and John 21 come from one remembered event that the Gospel writers placed differently." },
-        { head: "Called to leave everything", who: "Common ground", src: ["green", "bock"], text: "Whatever their view of the details, readers agree on the heart of it: Jesus calls ordinary working people, and they leave everything to follow Him (5:11, 5:28)." },
+        { head: "Where they agree", part: "agree", src: ["green", "bock"], text: "Whatever their view of the details, readers agree on the heart of it: Jesus calls ordinary working people, and they leave everything to follow Him (5:11, 5:28)." },
+        { head: "Where they differ", part: "differ", src: [], text: "One view says Jesus gave two great catches of fish, one here and one after He rose (John 21). The other says there was one catch, and the two Gospel writers placed it at different times." },
       ] },
     ],
     sources: {
@@ -558,9 +570,15 @@ export const NOTES = {
         { head: "A real first couple in history", who: "Historical reading", src: ["collins", "mathews"], text: "Many scholars read Adam and Eve as real people whose choice brought sin and death into the world. They point to the family line from Adam to Abraham (Genesis 5; 11), and to Jesus and Paul, who speak of Adam as a real person (Matthew 19:4; Romans 5:14)." },
         { head: "History told in picture language", who: "Literary-historical reading", src: ["wenham", "walton"], text: "Others say Genesis 3 tells something that truly happened using symbols ancient readers knew well: a talking serpent, sacred trees and guardian cherubim. The point is real: people turned from God and the world was changed. The details are painted, not photographed." },
         { head: "Every person's story", who: "Representative reading", src: ["walton"], text: "Some scholars stress that \"Adam\" means \"human,\" so the chapter is also the story of every one of us: tempted, doubting God's goodness, hiding, blaming. Most who hold this still see a real beginning to human sin behind it." },
+        { head: "Where they agree", part: "agree", src: ["collins", "mathews"], text: "All agree that people turned away from God, that sin brought death and brokenness, and that God promised to deal with the serpent (3:15)." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is how literally to read the chapter. One view says Adam and Eve were real people and it happened as written. Another says it really happened but is told in symbols. A third reads it mainly as the story of every person." },
+        { head: "What Jewish teaching says about sin", other: true, src: ["web_jewish_sin"], text: "Judaism teaches that people are not born sinful and don't inherit sin from Adam and Eve. Each person has a pull toward good and a pull toward evil, and has to choose. God forgives people who turn back to Him. Many Christians say instead that Adam's sin affected everyone, and that people need Jesus to save them from it." },
+        { head: "What Muslims believe about Adam", other: true, src: ["web_yaqeen"], text: "Muslims believe that Adam and Eve sinned, asked God to forgive them, and were forgiven. They believe that no one is born sinful, and that no one can carry another person's sin. Forgiveness comes straight from God when a person repents. Christians believe that Jesus carried our sins on the cross." },
       ] },
     ],
     sources: {
+      web_jewish_sin: { text: "The Jewish View of Sin, My Jewish Learning", url: "https://www.myjewishlearning.com/article/the-jewish-view-of-sin/" },
+      web_yaqeen: { text: "Repentance, Redemption, and Salvation: An Islamic Framework, Yaqeen Institute", url: "https://yaqeeninstitute.org/amp/read/paper/repentance-redemption-salvation-an-islamic-framework" },
       wenham: "Gordon J. Wenham, Genesis 1-15, Word Biblical Commentary 1 (Word, 1987).",
       wenham2: "Gordon J. Wenham, \"Sanctuary Symbolism in the Garden of Eden Story,\" Proceedings of the Ninth World Congress of Jewish Studies (1986): 19-25.",
       mathews: "Kenneth A. Mathews, Genesis 1-11:26, New American Commentary (Broadman & Holman, 1996).",
@@ -621,6 +639,8 @@ export const NOTES = {
         { head: "A miracle that used nature", who: "Providential view", src: ["stuart", "drews"], text: "Many scholars stress that the text itself names the means: a strong east wind all night (14:21). The miracle is in the timing, the place and the outcome: the sea opens when Moses lifts his staff and closes on the army at dawn." },
         { head: "A miracle beyond nature", who: "Supernatural view", src: ["durham", "kitchen"], text: "Others point out that walls of water standing on both sides (14:22) go beyond what any wind alone could do. On this view, the wind is part of the story, but the event is a direct act of God that cannot be explained by natural forces." },
         { head: "Where it happened", who: "Location debate", src: ["hoffmeier", "kitchen"], text: "Scholars who accept the event still disagree on the place: the lakes along today's Suez Canal, the Gulf of Suez, or less often the Gulf of Aqaba. The map shows each. Exodus gives local place names that were clear to its first readers but have not been found for certain." },
+        { head: "Where they agree", part: "agree", src: ["stuart", "drews"], text: "All agree that God saved Israel at the sea, and that Israel could not have saved itself." },
+        { head: "Where they differ", part: "differ", src: [], text: "One view says God used the wind, and the miracle was the timing. The other says wind alone could not make walls of water, so God acted directly. A separate question is which sea it was." },
       ] },
     ],
     sources: {
@@ -698,8 +718,10 @@ export const NOTES = {
       ] },
       { id: "views", title: "Scholars and views", items: [
         { head: "One person, the coming Messiah", who: "Messianic reading", src: ["motyer", "oswalt"], text: "Many scholars read the servant as one individual. He suffers for \"my people\" (53:8), is innocent (53:9), and is silent in his suffering, things the prophets never say of the nation. Some ancient Jewish writings, such as the Aramaic Targum of Isaiah, also applied parts of this song to the Messiah. The New Testament writers read it as fulfilled in Jesus." },
-        { head: "The people of Israel", who: "Corporate reading", other: true, src: ["web_rashi_53", "oswalt"], text: "Other interpreters, including the medieval Jewish scholar Rashi and many modern scholars, read the servant as Israel, the faithful nation suffering in exile among the nations, who will one day see that Israel suffered for them." },
+        { head: "What many Jewish readers believe", who: "Corporate reading", other: true, src: ["web_rashi_53", "oswalt"], text: "Many Jewish readers say that the servant is the people of Israel, and not Jesus. Rashi, a Jewish teacher in the Middle Ages, read it this way: Israel suffers among the nations, and one day the nations will see that Israel suffered for them. Many modern scholars also read it as Israel. The New Testament says that the servant is Jesus (Acts 8:32-35)." },
         { head: "Both at once", who: "Combined reading", src: ["motyer"], text: "Some see a pattern in Isaiah: the servant begins as the nation (41:8), but Israel fails, so one true Israelite fulfills Israel's calling. On this view, the servant is the One who embodies His people." },
+        { head: "Where they agree", part: "agree", src: ["motyer", "oswalt"], text: "All agree that the servant suffers for others, that God honors him in the end, and that the New Testament says this is Jesus." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is who the servant is. Christians have mostly said it is one person, Jesus. Many Jewish readers say it is the people of Israel. Some say it is both, with Jesus finishing what Israel was called to do." },
       ] },
     ],
     sources: {
@@ -744,9 +766,13 @@ export const NOTES = {
         { head: "A way of life for every follower", who: "Discipleship reading", src: ["france", "keener"], text: "Most scholars read the sermon as Jesus' description of life in God's kingdom for all His disciples now: hard, but meant to be lived, with God's help and forgiveness when we fall short." },
         { head: "A mirror that shows our need", who: "Law-and-grace reading", src: ["davies"], text: "Others stress that no one keeps these words perfectly (who has never been angry?), so the sermon also shows our need for grace and points us to Jesus, who fulfilled the law (5:17)." },
         { head: "Taken word for word", who: "Literal-ethics reading", src: ["davies"], text: "Some read commands like \"not to resist an evil person\" and \"turn to him the other also\" as strict rules, refusing all violence. Others read them as vivid sayings about giving up revenge, while still allowing just government and self-defense." },
+        { head: "Where they agree", part: "agree", src: ["france", "keener"], text: "All agree that Jesus calls His followers to a changed heart, and that no one lives this way without God's help." },
+        { head: "Where they differ", part: "differ", src: [], text: "One view says Jesus expects His followers to live this way now. Another says no one can, so the sermon shows us that we need grace. They also part over force: some say Christians may never use it, and others say Jesus was ruling out revenge, not self-defense or police." },
+        { head: "What Gandhi said about this sermon", other: true, src: ["web_gandhi"], text: "Mahatma Gandhi, a Hindu leader in India, said that the Sermon on the Mount \"went straight to my heart.\" He admired Jesus as one of the great teachers, but he said that he was not a Christian. Christians believe that Jesus is more than a teacher: He is the Son of God." },
       ] },
     ],
     sources: {
+      web_gandhi: { text: "Mahatma Gandhi and Sermon on the Mount, mkgandhi.org", url: "https://www.mkgandhi.org/articles/mahatma-gandhi-and-sermon-on-the-mount.php" },
       france: "R. T. France, The Gospel of Matthew, New International Commentary on the New Testament (Eerdmans, 2007).",
       davies: "W. D. Davies and Dale C. Allison, The Gospel According to Saint Matthew, vol. 1, International Critical Commentary (T&T Clark, 1988).",
       keener: "Craig S. Keener, The Gospel of Matthew: A Socio-Rhetorical Commentary (Eerdmans, 2009).",
@@ -861,7 +887,8 @@ export const NOTES = {
       { id: "views", title: "Scholars and views", items: [
         { head: "Baptism as the appointed meeting place", who: "Instrumental reading", src: ["bock", "marcus"], text: "Many scholars read \"for the forgiveness of sins\" (Greek eis) as purpose: be baptized in order to receive forgiveness. Classicist Ralph Marcus argued in the Journal of Biblical Literature (1951-52) that the Greek evidence for a \"because of\" meaning is weak. On this reading, God gives forgiveness to those who repent and are baptized, as the promised response of faith." },
         { head: "Baptism as the response to forgiveness", who: "Declarative reading", src: ["mantey", "bock"], text: "Greek scholar Julius Mantey argued in the same journal (1951) that eis can sometimes mean \"because of\" or \"with reference to\": be baptized because your sins are forgiven. Others note that \"repent\" and \"forgiveness\" are linked elsewhere without baptism (Acts 3:19; 10:43). On this reading, forgiveness comes through faith and repentance, and baptism is the public sign of it." },
-        { head: "What both agree on", who: "Common ground", src: ["bruce"], text: "Both readings agree that the first Christians were baptized right away, that baptism was in Jesus' name, that it was joined with repentance and faith, and that it was never treated as optional in Acts. The question is how the parts fit together, not whether baptism matters." },
+        { head: "Where they agree", part: "agree", src: ["bruce"], text: "Both readings agree that the first Christians were baptized right away, that baptism was in Jesus' name, that it was joined with repentance and faith, and that it was never treated as optional in Acts. The question is how the parts fit together, not whether baptism matters." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is when sins are forgiven. One view says it is when a believer repents and is baptized. The other says it is when a person repents and believes, and baptism then shows it." },
       ] },
     ],
     sources: {
@@ -950,6 +977,8 @@ export const NOTES = {
         { head: "When Christ returns", who: "Eschatological view", src: ["fee", "thiselton"], text: "Most commentators read \"the perfect\" as the end of the age, when Christ returns. Verse 12 says that then we will see \"face to face\" and know fully, which sounds like heaven. On this view, gifts like prophecy and tongues serve the church until then." },
         { head: "When the New Testament was complete", who: "Completed-revelation view", src: ["thiselton"], text: "Other interpreters read \"the perfect\" as the completed revelation of the New Testament. Partial gifts of revelation like prophecy and tongues would stop once God's written word was complete; love continues." },
         { head: "When the church is mature", who: "Maturity view", src: ["thiselton"], text: "Some point to Paul's picture of a child growing up (13:11) and read \"the perfect\" as the maturity of the church. A few combine this with one of the other views." },
+        { head: "Where they agree", part: "agree", src: ["fee", "thiselton"], text: "All agree that love lasts longer than any gift, and that without love the gifts are worth nothing." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is when gifts like tongues and prophecy stop. One view says when Christ returns, so they may continue today. Another says they stopped when the New Testament was finished. A third says they fade as the church grows up." },
       ] },
     ],
     sources: {
@@ -993,6 +1022,8 @@ export const NOTES = {
         { head: "His return at the end of the age", who: "Second coming view", src: ["carson"], text: "Many read \"I will come back and welcome you into My presence\" (14:3) as Christ's return, when believers will be with Him forever (1 Thessalonians 4:17). The going away is His death, resurrection and ascension; the coming back is His return." },
         { head: "His coming to the believer now", who: "Present coming view", src: ["keener"], text: "Others point to the rest of the chapter: \"I will come to you\" (14:18) and \"We will come to him and make Our home with him\" (14:23). On this view Jesus comes after the resurrection and through the Spirit, and the believer is already at home with God." },
         { head: "Both, now and later", who: "Combined view", src: ["kostenberger", "carson"], text: "Many scholars hold that John deliberately holds both together: Christ comes to His people now by the Spirit, and will come for them at the end. What starts now is completed then." },
+        { head: "Where they agree", part: "agree", src: ["carson"], text: "All agree that Jesus is the way to the Father, that He has not left His people alone, and that they will be with Him." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is when Jesus comes back for His people in verse 3. One view says at the end of the age. Another says He already came, through the Holy Spirit. The third says both." },
       ] },
     ],
     sources: {
@@ -1036,6 +1067,8 @@ export const NOTES = {
         { head: "Shame that leads to change", who: "Repentance view", src: ["moo", "schreiner"], text: "Most commentators read the burning coals as the painful sense of shame an enemy feels when repaid with kindness, a shame that may lead to a change of heart. Kindness wins the enemy rather than defeating him." },
         { head: "A sign of repentance", who: "Ancient custom view", src: ["dunn"], text: "Some scholars connect Proverbs with an Egyptian text in which a penitent carried a dish of burning coals on the head as a sign of sorrow. On this view kindness invites the enemy to show repentance. Others think the parallel is too distant to be sure." },
         { head: "Leaving judgment to God", who: "Judgment view", src: ["dunn", "moo"], text: "Some early writers read the coals as God's judgment on an enemy who refuses kindness, since in the Old Testament coals often picture judgment. Most modern scholars find this hard to fit with verse 21. All agree on the command itself: feed the hungry enemy." },
+        { head: "Where they agree", part: "agree", src: ["moo", "schreiner"], text: "All agree on the command itself: don't take revenge, feed a hungry enemy, and overcome evil with good." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is what the burning coals stand for. One view says the shame an enemy feels, another says a sign that the enemy is sorry, and the last says God's judgment." },
       ] },
     ],
     sources: {
@@ -1079,7 +1112,8 @@ export const NOTES = {
       { id: "views", title: "Scholars and views", items: [
         { head: "The whole of salvation is the gift", who: "Salvation as gift view", src: ["hoehner", "arnold", "lincoln"], text: "In Greek, \"that\" (touto) is neuter, while \"grace\" and \"faith\" are both feminine. So most commentators read \"that\" as pointing to the whole idea just stated: being saved by grace through faith is not our own doing but God's gift." },
         { head: "Faith itself is the gift", who: "Faith as gift view", src: ["hoehner"], text: "Others, including many older interpreters, read \"that\" as including faith: even the faith by which we receive salvation is given by God. They note that Greek sometimes uses a neuter word to sum up a feminine idea." },
-        { head: "Grace, faith and works together", who: "Common ground", src: ["arnold", "lincoln"], text: "Both views agree that salvation is God's work and not something we earn, and that it leads to good works (2:10). How grace, faith, baptism and obedience fit together is discussed across the whole New Testament (for example Titus 3:5, James 2:14-26). Readers should compare those passages too." },
+        { head: "Where they agree", part: "agree", src: ["arnold", "lincoln"], text: "Both views agree that salvation is God's work and not something we earn, and that it leads to good works (2:10). How grace, faith, baptism and obedience fit together is discussed across the whole New Testament (for example Titus 3:5, James 2:14-26). Readers should compare those passages too." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is what the gift is. One view says the whole of being saved is God's gift, and faith is our response. The other says even our faith is something God gives us. Calvinists often hold the second view." },
       ] },
     ],
     sources: {
@@ -1126,6 +1160,8 @@ export const NOTES = {
       { id: "views", title: "Scholars and views", items: [
         { head: "A name, or a description?", who: "The true companion", src: ["fee", "hawthorne"], text: "Since Paul does not name the \"true yokefellow,\" scholars offer guesses, each with reasons: Luke, who was with Paul at Philippi's founding (the \"we\" passages of Acts 16 stop there); Epaphroditus, who carried the letter; or Syzygus as a personal name, with Paul punning on it. Scripture is silent, and nothing in the passage depends on it." },
         { head: "Rome, Ephesus or Caesarea", who: "Where Paul wrote", src: ["hawthorne", "bockmuehl"], text: "Those who favor Rome point to the praetorian guard (1:13) and Caesar's household (4:22). Those who favor Ephesus point to the distance: Rome is far from Philippi, and the letter implies several journeys back and forth. Both sides agree Paul was in real danger of death." },
+        { head: "Where they agree", part: "agree", src: ["fee", "hawthorne"], text: "All agree that Paul wrote from prison, in real danger, and still told his friends to rejoice. Nothing in the chapter depends on the answers." },
+        { head: "Where they differ", part: "differ", src: [], text: "There are two questions here. One is who Paul's \"true yokefellow\" was. The other is where Paul was in prison: most say Rome, and some say Ephesus or Caesarea." },
       ] },
     ],
     sources: {
@@ -1169,6 +1205,8 @@ export const NOTES = {
         { head: "Future events, described in symbols", who: "Futurist approach", src: ["mounce", "beale"], text: "Many read Revelation 21 as describing the final state after Christ's return. The city may be described in symbols, but it points to a real future home for God's people." },
         { head: "The story of every age", who: "Idealist approach", src: ["beale"], text: "Others read Revelation's visions as pictures of the ongoing struggle between God and evil in every age, ending in God's victory. On this view the New Jerusalem is the people of God themselves, the bride, seen in their final glory." },
         { head: "Written for the first readers", who: "Historical approach", src: ["bauckham"], text: "Others stress what the visions meant to churches under Roman pressure in the first century, who needed to know that Rome's \"Babylon\" would fall and God's city would last. Most scholars combine this with one of the other views." },
+        { head: "Where they agree", part: "agree", src: ["mounce", "beale"], text: "All agree that God will live with His people, and that death, crying and pain will end." },
+        { head: "Where they differ", part: "differ", src: [], text: "The question is what the city is. One view says a real place still to come. Another says it is a picture of God's people themselves. The third starts with what it meant to Christians under Rome." },
       ] },
     ],
     sources: {

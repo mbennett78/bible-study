@@ -268,9 +268,38 @@ try {
       await pick("views");
       check(
         `${label}: Scholars and views can be read beside the text`,
-        (await showing()) === "Scholars and views" &&
-          /different perspectives/.test(await page.textContent(".sp-intro")) &&
-          (await page.$$(".sp-note")).length > 0,
+        (await showing()) === "Scholars and views" && (await page.$$(".sp-note")).length > 0,
+      );
+      check(
+        `${label}: each kind of view has its own heading there, in the order of the verses`,
+        await page.evaluate(() => {
+          const notes = [];
+          let part = "";
+          for (const el of document.querySelectorAll(".sp-body .sp-part, .sp-body .sp-note[data-i]"))
+            if (el.matches(".sp-part")) part = el.textContent;
+            else
+              notes.push({
+                part,
+                sides: Boolean(el.querySelector(".sp-sides")),
+                verse: Number(el.querySelector(".sp-ref").dataset.go),
+              });
+          return (
+            new Set(notes.map((n) => n.part)).size === 2 &&
+            notes.every(
+              (n, i) =>
+                n.part === (n.sides ? "Where Christians differ" : "Where most Christians agree") &&
+                (!i || n.verse >= notes[i - 1].verse),
+            )
+          );
+        }),
+      );
+      check(
+        `${label}: the first heading is in sight`,
+        await page.evaluate(
+          () =>
+            document.querySelector(".sp-part").getBoundingClientRect().top >=
+            document.querySelector(".sp-body").getBoundingClientRect().top,
+        ),
       );
       const from = await page.$eval(".sp-note[data-i] .sp-ref", (b) => Number(b.dataset.go));
       await read(from);
@@ -363,16 +392,30 @@ try {
       await tap('[data-tab="views"]');
       await page.waitForTimeout(200);
       check(
-        `${label}: Scholars and views starts with what they share`,
+        `${label}: Scholars and views gives each view, then where they agree and differ`,
         (await page.$$("#refPanel .sp-sides")).length === 3 &&
-          /What they share/.test(await page.textContent("#refPanel .sp-sides h4")),
+          /^Where they agree$/.test(await page.textContent("#refPanel .sp-sides h4")) &&
+          (
+            await page.textContent(
+              "#refPanel .sp-sides > :first-child summary, #refPanel .sp-sides > summary",
+            )
+          ).length > 0,
       );
       check(
-        `${label}: the top line sits at the top, alone, then Different Christian views`,
-        (await page.textContent("#refPanel .views-part")) === "Different Christian views" &&
-          (await page.textContent("#refPanel .notes-about")) ===
-            "These are different perspectives and interpretations of this passage." &&
-          !(await page.$("#refPanel .views-count")),
+        `${label}: each part has a heading and one line saying what it holds, and nothing above them`,
+        (await page.$$eval("#refPanel .views-part", (l) => l.map((x) => x.textContent).join())) ===
+          "Where most Christians agree,Where Christians differ" &&
+          (await page.$$eval("#refPanel .views-line", (l) => l.map((x) => x.textContent).join())) ===
+            "Most Christians understand this passage the same way:,Christians understand this passage in different ways:" &&
+          !(await page.$("#refPanel .notes-about, #refPanel .views-count")),
+      );
+      check(
+        `${label}: the highlight on the verse being read never covers a letter`,
+        await page.evaluate(() => {
+          const note = document.querySelector("#refPanel .verse-note");
+          note.classList.add("is-now");
+          return parseFloat(getComputedStyle(note).paddingLeft) >= 10;
+        }),
       );
       check(
         `${label}: other websites open only on a tap, in their own tab`,

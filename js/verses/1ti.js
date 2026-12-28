@@ -9,6 +9,7 @@ export default {
     },
     { v: [12, 17], head: "The worst of sinners",
       text: "Paul had hurt Christians, and he never forgot that God was kind to him anyway. If God could save him, He can save anyone.",
+      agree: "If God could forgive Paul, He can forgive anyone.",
       old: [
         ["gill", "This is \"the sum and substance of the Gospel.\""],
         ["johnson", "\"He forgave, saved and blessed the bitter enemy.\""],
@@ -35,7 +36,7 @@ export default {
       text: "Paul asks the men to pray without fighting. He asks the women to care more about doing good than about showing off gold and fancy clothes. He also says that women should learn, and in that world not everyone thought so. The rest of this part is hard, and Christians who love the Bible read it in different ways.",
       sides: { replaces: true, ask: "What does Paul say about women teaching?",
         share: "Christians agree that women and men are equally loved, saved and gifted, and that many women worked right beside Paul.",
-        differ: "Is this a rule for every church in every age, or an answer to a problem in one church?",
+        differ: "One view says this is a rule for every church in every age. The other says Paul was answering a problem in one church.",
         views: [
           { say: "Only men should be pastors or elders, in every age", why: "Paul's reason goes back to Adam and Eve, before any local problem, so the rule still stands. Women teach and serve in many other ways.", src: ["knight", "mounce"], today: [{ who: "Andreas Köstenberger & Thomas Schreiner", say: "Paul keeps teaching with authority over the whole church for men, and churches should honor the many ministries of women.", url: "https://www.crossway.org/articles/women-in-the-church-interview-questions/" }], old: [["johnson", "He called this \"a work confined to presbyters.\""]] },
           { say: "Women may teach and lead, because Paul was fixing a local problem", why: "False teachers in Ephesus were misleading women who had never been taught. They needed to learn first. In other places women prayed, prophesied and helped to teach (Acts 18:26, 1 Corinthians 11:5).", src: ["towner"], today: [{ who: "Craig Keener", say: "Paul's limit was for that moment. His lasting answer was to let the women learn.", url: "https://craigkeener.com/women-in-ministry/" }], old: [] },
@@ -48,6 +49,7 @@ export default {
   3: [
     { v: [1, 7], head: "What a leader should be like",
       text: "Most of this list is about what kind of person someone is. A leader should be kind, honest and not a bully, and people outside the church should be able to trust him.",
+      agree: "A church leader should be a good person whom people can trust.",
       old: [
         ["johnson", "\"Elders or presbyters, and bishops were only different designations for the same office.\""],
         ["gill", "It can't \"be expected that such an one should be entirely free from sin.\""],
@@ -83,6 +85,7 @@ export default {
     },
     { v: [11, 16], head: "You're not too young",
       text: "Don't let anyone look down on you for being young. Show them how it's done by how you talk, love and live. Read the Bible out loud to people, and don't let your gift go to waste.",
+      agree: "Young people can show everyone else how to live.",
       old: [
         ["gill", "\"Young men are sometimes honoured by God with great gifts, for usefulness both in church and state.\""],
         ["johnson", "\"The preacher must be heart and soul in his work.\""],
@@ -97,6 +100,7 @@ export default {
     },
     { v: [3, 16], head: "Taking care of widows",
       text: "A widow with no family could end up with nothing. Families should take care of their own, and the church helps the ones who are all alone. Background tells more about this.",
+      agree: "Families should take care of their own, and the church should help people who are alone.",
       old: [
         ["gill", "\"The tie of nature obliges him to take care of them.\""],
         ["johnson", "\"Children and grandchildren must support their aged parents.\""],
@@ -120,6 +124,7 @@ export default {
     },
     { v: [3, 10], head: "Being content",
       text: "We came into the world with nothing, and we can't take anything with us. Money isn't the problem. Loving it is.",
+      agree: "Loving money gets us into trouble. We can be happy with what we have.",
       old: [
         ["gill", "\"A man possessed of true godliness is a gaining, thriving, man.\""],
         ["moody", "\"He is not a poor man that hath but little, but he is a poor man that wants much.\""],
@@ -135,6 +140,7 @@ export default {
     },
     { v: [17, 21], head: "If you have a lot",
       text: "People with money can do a lot of good with it. Be generous, be ready to share, and put your hope in God.",
+      agree: "People who have a lot should be generous.",
       old: [
         ["moody", "\"Not riches, but trust in riches.\""],
         ["johnson", "\"Their trust must be in God, rather than in uncertain riches.\""],

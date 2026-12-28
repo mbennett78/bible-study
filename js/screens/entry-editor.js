@@ -376,7 +376,7 @@ export function openEntry(
       <div class="ee-pics" id="eePics"></div>
       ${kind === "prayer" ? `<label class="answered"><input type="checkbox" id="entryAnswered" ${e?.answered ? "checked" : ""}> God answered this prayer${e?.answered ? ` <span class="muted">· ${fmtDate(e.answered)}</span>` : ""}</label>` : ""}
       <div class="ee-acts ee-main-acts"><button class="ee-save" id="entrySave">💾 Save entry</button><button class="small" id="entryPrint">🖨 Print, PDF or Google Docs</button><button class="small" id="entryCancel">✕ Close</button>${e ? `<button class="small danger" id="entryDelete">🗑 Delete</button>` : ""}</div>
-      <p class="muted small-print ee-save-note">Your words are kept as you type. 💾 Save entry finishes it; then it's listed ${noteKind ? "in My Notes" : "in your journal"}, where you can open it again to read, change, print or delete it.</p>
+      <p class="muted small-print ee-save-note">Your words are kept as you type.</p>
       <p class="ee-msg" id="entryMsg" role="status"></p></div>`;
   const panel = $("#eePanel"),
     msg = (t) => {
@@ -840,7 +840,7 @@ export function openEntry(
     verse() {
       panel.hidden = false;
       panel.innerHTML = `<form class="jump-row" id="eeVerseForm"><input id="eeVerseIn" type="text" placeholder="John 3:16, or Psalm 23:1-3" autocomplete="off"><button class="small" type="submit">Add</button></form>
-        <p class="muted small-print">Type where it is, and its words are copied into your entry from your Bible. Or, while you read, tap a verse number and choose Add to notes.</p>`;
+        <p class="muted small-print">Type where it is, and its words are copied in from your Bible.</p>`;
       $("#eeVerseIn").focus();
       $("#eeVerseForm").addEventListener("submit", async (ev) => {
         ev.preventDefault();

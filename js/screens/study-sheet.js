@@ -99,26 +99,10 @@ export function renderBookIntro(book, chapter) {
 // window over the passage, with ✕ and "Back to <passage>" so nobody loses their place.
 // A cross-reference opens right in the window; "Open beside my place" adds it as a tab.
 export const SHEETS = {
-  stage: [
-    "📜",
-    "Setting the stage",
-    "The big picture first: who wrote this book, when, for whom, what it's about, and what happens in this chapter.",
-  ],
-  history: [
-    "🏛️",
-    "Background",
-    "The history, culture and archaeology behind this chapter: what life was like then, and what was going on in the world. Each note says how firm the evidence is, and lists its sources.",
-  ],
-  xref: [
-    "🔗",
-    "Cross-references",
-    "Other places in the Bible on the same subject. Scripture is the best explainer of Scripture. Tap one to read it right here; your place stays put.",
-  ],
-  where: [
-    "🧭",
-    "When and where",
-    "When this happened, the world around it, and the places it names: a map with their Bible-times names (brown) and today's names (blue), and where each is today.",
-  ],
+  stage: ["📜", "Setting the stage", ""],
+  history: ["🏛️", "Background", "Each note says how firm the evidence is, and lists its sources."],
+  xref: ["🔗", "Cross-references", "Tap one to read it right here."],
+  where: ["🧭", "When and where", "On the map, Bible-time names are brown and today's names are blue."],
 };
 
 export const studySheet = document.createElement("dialog");

@@ -72,7 +72,12 @@ export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] },
     ],
     bg: [["The mercy seat", "The ark of the covenant was a gold-covered chest that held God's Law. Its lid was called the mercy seat. Once a year, on the Day of Atonement, the high priest sprinkled blood there for the sins of the people (Leviticus 16). By Paul's time the ark had been gone for hundreds of years, but every Jewish reader knew what it meant. Paul says Jesus is now the place where God and people meet.", "good", ["cranfield", "mooR"]], ["Bought and set free", "\"Redemption\" was an everyday word. Prisoners of war and slaves could be freed when someone paid the price. For Israel it also recalled how God brought them out of slavery in Egypt.", "strong", ["bruceR", "mooR"]]],
     w: [["justified", "dikaioō", "G1344", "declared righteous", "A courtroom word: the judge declares a person in the right. Paul says God does this as a gift for those who believe in Jesus.", ["bdag", "mooR"]], ["propitiation", "hilastērion", "G2435", "mercy seat, atoning sacrifice", "The same word names the lid of the ark in the Greek Old Testament, where blood was sprinkled on the Day of Atonement. Jesus is the place where sin is dealt with.", ["bdag", "cranfield"]]],
-    views: [["What \"the righteousness of God\" means", "Many readers say it is the right standing God gives to believers as a gift. Others stress that it is God's own faithfulness to save as He promised, which then reaches people. Many scholars combine both: God is faithful, and He shares His righteousness with those who believe.", ["mooR", "schreinerR"]]],
+    why: "What does Paul mean by the righteousness of God (3:21-22)?",
+    views: [
+      ["A right standing that God gives us", "People who trust in Jesus are declared right with God. It is a gift (3:22-24).", ["mooR", "schreinerR"]],
+      ["God's own faithfulness", "God keeps His promise to save, and He shows everyone that He does what is right (3:25-26).", ["mooR", "schreinerR"]]],
+    common: "Many scholars say both are true: God is faithful, and He makes people right with Him.",
+    differ: "One view says it is something God gives us: a right standing with Him. The other says it is something God is: faithful to His promise to save.",
     refs: [["PSA.14", "Psalm 14:1-3", "None does good"], ["LEV.16", "Leviticus 16", "The Day of Atonement"], ["EPH.2", "Ephesians 2:8-9", "Saved by grace through faith"]],
   },
   4: {

@@ -14,7 +14,7 @@ export default {
     { v: [15, 22], head: "Two brave women",
       text: "Shiphrah and Puah won't hurt the baby boys. They respect God more than they fear the king, and God is kind to them.",
       old: [
-        ["gill", "They knew that \"it was right to obey God rather than man\""],
+        ["gill", "They knew that \"it was right to obey God rather than man.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "God rewarded the women for saving the babies, not for what they told Pharaoh.", url: "https://www.abiblecommentary.com/biblecommentaryexodusone.pdf" }],
     },
@@ -22,13 +22,15 @@ export default {
   2: [
     { v: [1, 10], head: "A baby in a basket",
       text: "A mother hides her baby in a basket on the river, and his big sister watches. Pharaoh's own daughter finds him and saves him. She names him Moses.",
+      agree: "His mother trusted God to take care of him.",
       old: [
         ["moody", "His mother laid the basket by the river, \"but first she laid it on the heart of God.\""],
-        ["gill", "She was \"committing it to the care and providence of God\""],
+        ["gill", "She was \"committing it to the care and providence of God.\""],
       ],
     },
     { v: [11, 15], head: "Moses makes a terrible mistake",
       text: "Moses sees a slave being beaten, and he kills the man who did it. Then he has to run for his life.",
+      agree: "Moses acted too fast, and he had to learn God's way of doing it.",
       old: [
         ["moody", "\"Rashness makes work for repentance.\""],
       ],
@@ -41,7 +43,7 @@ export default {
     { v: [23, 25], head: "God hears them",
       text: "The people cry out, and God hears, remembers and cares. He is about to act.",
       old: [
-        ["gill", "God looked on them \"With an eye of pity and compassion\""],
+        ["gill", "God looked on them \"With an eye of pity and compassion.\""],
       ],
     },
   ],
@@ -54,13 +56,13 @@ export default {
     { v: [7, 12], head: "God sends Moses",
       text: "God has seen His people's pain, and He is sending Moses to help. Moses asks, \"Who am I?\" God answers, \"I will be with you.\"",
       old: [
-        ["moody", "God could have used an angel, \"but he uses men to speak to men\""],
+        ["moody", "God could have used an angel, \"but he uses men to speak to men.\""],
       ],
     },
     { v: [13, 15], head: "God tells His name",
       text: "God says, \"I AM WHO I AM.\" He has always been, and He always will be. He is also the God of Abraham, Isaac and Jacob, who keeps His promises.",
       old: [
-        ["gill", "The name shows \"that he is the Being of beings\""],
+        ["gill", "The name shows \"that he is the Being of beings.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Jesus used this name for Himself in John 8:58 when He said, \"I am.\"", url: "https://www.abiblecommentary.com/biblecommentaryonexodusthree.pdf" }],
     },
@@ -78,8 +80,9 @@ export default {
     },
     { v: [10, 17], head: "Moses asks God to send someone else",
       text: "Moses says he isn't a good speaker. God made his mouth and will help him talk. God is upset, but He sends Aaron to help him too.",
+      agree: "God can use people who feel weak.",
       old: [
-        ["gill", "God \"did not reject him from his service as he might have done\""],
+        ["gill", "God \"did not reject him from his service as he might have done.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "When we feel weak, it can be easier to see that the power is God's.", url: "https://www.abiblecommentary.com/biblecommentaryexodusfour.pdf" }],
     },
@@ -100,7 +103,7 @@ export default {
     { v: [1, 9], head: "\"Who is the LORD?\"",
       text: "Moses asks Pharaoh to let the people go and worship. Pharaoh says no, and he makes their work even harder.",
       old: [
-        ["gill", "They came \"as ambassadors of him, who is King of kings, and Lord of lords\""],
+        ["gill", "They came \"as ambassadors of him, who is King of kings, and Lord of lords.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "One Pharaoh, Amenhotep II, left writings that boast about himself. Reading them helps us to understand a king who talked this way.", url: "https://www.abiblecommentary.com/biblecommentaryexodusfive.pdf" }],
     },
@@ -111,7 +114,7 @@ export default {
     { v: [22, 23], head: "Moses asks why",
       text: "Moses did what God said, and things got worse. He tells God honestly how he feels.",
       old: [
-        ["gill", "God \"has always wise reasons for what he does\""],
+        ["gill", "God \"has always wise reasons for what he does.\""],
       ],
     },
   ],
@@ -119,14 +122,14 @@ export default {
     { v: [1, 8], head: "\"I will\"",
       text: "God promises to bring them out, set them free and make them His own people. He says \"I will\" again and again.",
       old: [
-        ["gill", "God is \"faithful to his covenant, and able to fulfil it\""],
+        ["gill", "God is \"faithful to his covenant, and able to fulfil it.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "The way God rescued Israel is a picture of how He rescues us through Jesus.", url: "https://www.abiblecommentary.com/biblecommentaryexodussix.pdf" }],
     },
     { v: [9, 13], head: "Too sad to listen",
       text: "The people are so tired and hurt that they can't take in the good news. God still sends Moses.",
       old: [
-        ["gill", "They had \"trouble of mind and grief of heart\""],
+        ["gill", "They had \"trouble of mind and grief of heart.\""],
       ],
     },
     { v: [14, 27], head: "Moses and Aaron's family",
@@ -152,7 +155,7 @@ export default {
     { v: [14, 25], head: "The river turns to blood",
       text: "Egypt depended on the Nile for everything. Now nobody can drink from it.",
       old: [
-        ["moody", "\"The first miracle of Jesus was to turn water into wine\""],
+        ["moody", "\"The first miracle of Jesus was to turn water into wine.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "The Bible doesn't tell us how the magicians did their tricks, so we can say that we don't know.", url: "https://www.abiblecommentary.com/biblecommentaryexodusseven.pdf" }],
     },
@@ -161,13 +164,13 @@ export default {
     { v: [1, 15], head: "Frogs everywhere",
       text: "Frogs get into the beds and the ovens. Pharaoh asks for help and promises to let the people go. When the frogs are gone, he changes his mind.",
       old: [
-        ["moody", "He was \"Like the newsboy who only said his prayers at night\""],
+        ["moody", "He was \"Like the newsboy who only said his prayers at night.\""],
       ],
     },
     { v: [16, 19], head: "Tiny bugs",
       text: "The magicians can't copy this one. They tell Pharaoh that it's the finger of God.",
       old: [
-        ["gill", "\"they own the effects of a superior power\""],
+        ["gill", "The magicians had to give up. \"They own the effects of a superior power.\""],
       ],
     },
     { v: [20, 32], head: "Flies, but not in Goshen",
@@ -195,7 +198,7 @@ export default {
     { v: [27, 35], head: "\"I have sinned\"",
       text: "Pharaoh says that he was wrong. When the storm stops, he goes right back to his old ways.",
       old: [
-        ["gill", "Pharaoh's words came \"from the fright he was in\""],
+        ["gill", "Pharaoh's words came \"from the fright he was in.\""],
       ],
     },
   ],
@@ -203,7 +206,7 @@ export default {
     { v: [1, 20], head: "Locusts",
       text: "Locusts eat everything that the hail left. Pharaoh's own helpers beg him to give in. God wants parents to tell this story to their children and grandchildren.",
       old: [
-        ["gill", "Pharaoh \"had humbled himself for a moment, but then this did not continue\""],
+        ["gill", "Pharaoh \"had humbled himself for a moment, but then this did not continue.\""],
       ],
     },
     { v: [21, 29], head: "Three days of darkness",
@@ -218,7 +221,7 @@ export default {
     { v: [1, 10], head: "One last warning",
       text: "God says that one more plague is coming, the saddest one of all. After it, Pharaoh will let the people go. Moses is angry when he leaves, because Pharaoh won't listen.",
       old: [
-        ["gill", "Moses spoke to Pharaoh \"with so much confidence and assurance\""],
+        ["gill", "Moses spoke to Pharaoh \"with so much confidence and assurance.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "God told Moses ahead of time that only one more plague was left.", url: "https://www.abiblecommentary.com/biblecommentaryexoduseleven.pdf" }],
     },
@@ -226,6 +229,7 @@ export default {
   12: [
     { v: [1, 13], head: "The Passover lamb",
       text: "Each family puts a lamb's blood around the door. Death will pass over that house. The people eat dressed and ready to go.",
+      agree: "The lamb kept the people safe, and it points to Jesus.",
       old: [
         ["moody", "\"The blood of the lamb was safety.\""],
       ],
@@ -249,7 +253,7 @@ export default {
           { say: "Passover is also about God freeing people who are mistreated", why: "God heard slaves crying out and acted. They believe that this part of the story still tells us what He cares about.", old: [["gill", "God \"saw all the hardships they laboured under\""]] },
         ] },
       old: [
-        ["gill", "This night \"is worthy the remembrance of all the spiritual Israel of God\""],
+        ["gill", "This night \"is worthy the remembrance of all the spiritual Israel of God.\""],
       ],
     },
   ],
@@ -262,7 +266,7 @@ export default {
     { v: [17, 22], head: "The long way around",
       text: "God doesn't take them on the short road, because they would meet war there and want to turn back. He leads them with a pillar of cloud by day and fire by night.",
       old: [
-        ["moody", "\"the only way to walk is to follow the cloud of glory.\""],
+        ["moody", "He says that \"the only way to walk is to follow the cloud of glory.\""],
       ],
     },
   ],
@@ -270,15 +274,15 @@ export default {
     { v: [1, 14], head: "Trapped at the sea",
       text: "The sea is in front of them and Pharaoh's army is behind them. They're terrified. Moses tells them not to be afraid, because God will fight for them.",
       old: [
-        ["gill", "Moses answered them \"very coolly and sedately\""],
+        ["gill", "Moses answered them \"very coolly and sedately.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Someone who has just started following Jesus may miss the old life when things get hard, just as Israel did.", url: "https://www.abiblecommentary.com/biblecommentaryonexodusfourteen.pdf" }],
     },
     { v: [15, 31], head: "A path through the sea",
       text: "God sends a strong wind, and the people walk across on dry ground. The army that chased them is gone. Now the people trust God and Moses.",
       old: [
-        ["moody", "\"Faith seems to be as feeble as a wall of waters\""],
-        ["gill", "The people \"believed his promises, and the fulfilment of them\""],
+        ["moody", "\"Faith seems to be as feeble as a wall of waters.\""],
+        ["gill", "The people \"believed his promises, and the fulfilment of them.\""],
       ],
       today: [{ who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
     },
@@ -286,9 +290,10 @@ export default {
   15: [
     { v: [1, 21], head: "A song of thanks",
       text: "Moses and the people sing about what God did. Miriam leads the women with tambourines and dancing.",
+      agree: "God had saved them, so they sang.",
       old: [
         ["moody", "\"There was no song in Egypt.\""],
-        ["gill", "God \"is not only their Saviour, but salvation itself\""],
+        ["gill", "God \"is not only their Saviour, but salvation itself.\""],
       ],
     },
     { v: [22, 27], head: "Bitter water",
@@ -302,12 +307,15 @@ export default {
   16: [
     { v: [1, 12], head: "Hungry and grumbling",
       text: "The people miss the food in Egypt and forget how bad it was there. God hears them, and He promises them bread and meat.",
+      agree: "The people grumbled, and God was kind and fed them.",
       old: [
-        ["gill", "\"the Lord dealt kindly and bountifully with them\""],
+        ["mhenry", "They were upset with Moses and Aaron. \"They thought they reflected only upon Moses and Aaron,\" but it was God they were complaining about."],
+        ["gill", "The people grumbled, and still \"the Lord dealt kindly and bountifully with them.\""],
       ],
     },
     { v: [13, 21], head: "Bread from heaven",
       text: "In the morning there is something new on the ground. They ask, \"What is it?\" Everyone has enough, and it comes fresh each day.",
+      agree: "God gave them just what they needed, one day at a time.",
       old: [
         ["moody", "\"Seek the heavenly manna in the morning of your life.\""],
       ],
@@ -319,8 +327,10 @@ export default {
     },
     { v: [31, 36], head: "A jar to remember",
       text: "They keep some manna in a jar so that later families can see how God fed them. He fed them this way for forty years.",
+      agree: "God wanted their children to remember how He had fed them.",
       old: [
-        ["moody", "\"keep a retentive memory in the heart.\""],
+        ["mhenry", "\"Israel was very provoking in the wilderness, yet the manna never failed them.\""],
+        ["moody", "He says that we should \"keep a retentive memory in the heart.\""],
       ],
     },
   ],
@@ -328,14 +338,14 @@ export default {
     { v: [1, 7], head: "Water from a rock",
       text: "The people are thirsty and angry. God tells Moses to hit a rock, and water comes out.",
       old: [
-        ["gill", "\"God showed himself gracious and merciful to a murmuring and ungrateful people\""],
+        ["gill", "\"God showed himself gracious and merciful to a murmuring and ungrateful people.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Paul says in 1 Corinthians 10:4 that the rock was Christ. He is always there to give us what we need.", url: "https://www.abiblecommentary.com/biblecommentaryexodusseventeen.pdf" }],
     },
     { v: [8, 16], head: "Friends hold up his arms",
       text: "The Amalekites attack. Israel does well while Moses holds up his hands, but he gets tired. Aaron and Hur help him until the sun goes down.",
       old: [
-        ["gill", "The altar's name means \"the Lord is my banner\""],
+        ["gill", "The altar's name means \"the Lord is my banner.\""],
       ],
     },
   ],
@@ -347,8 +357,9 @@ export default {
     },
     { v: [13, 27], head: "Good advice",
       text: "Moses is trying to do everything alone, and he's worn out. Jethro tells him to choose good people to help. Moses listens.",
+      agree: "It was good advice, and it let other people help.",
       old: [
-        ["gill", "Moses \"judged it good advice, and determined to follow it\""],
+        ["gill", "Moses \"judged it good advice, and determined to follow it.\""],
         ["moody", "He had been \"letting the talents of others lie idle.\""],
       ],
     },
@@ -371,15 +382,15 @@ export default {
       text: "The first commands are about God. Have no other gods, don't make idols, honor His name, and keep a day of rest. First, though, God reminds them that He already set them free.",
       sides: { ask: "What about the day of rest?",
         share: "Christians agree that God rested on the seventh day, that rest is a gift, and that it's good to worship God together.",
-        differ: "Does this command still bind Christians, and if it does, on which day?",
+        differ: "The first view says the Sabbath command ended with the Law of Moses. The other two say it still stands, and they disagree about the day: Sunday or Saturday.",
         views: [
           { say: "The Sabbath command does not bind Christians", why: "It was a shadow, and Jesus is the real rest it pointed to (Colossians 2:16-17). Christians meet on Sunday because Jesus rose on that day, and not because Sunday is the Sabbath (Acts 20:7).", today: [{ who: "Scott Hubbard", say: "Jesus gives the rest that the Sabbath pointed to. A weekly day of rest is still wise.", url: "https://www.desiringgod.org/articles/should-christians-keep-the-sabbath" }], old: [] },
           { say: "The command still stands, and Sunday is now the day", why: "It is one of the ten, so one day in seven still belongs to God. The day moved when Jesus rose.", today: [{ who: "James Dennison Jr.", say: "The command asks for one day in seven. The resurrection made it the first day.", url: "https://learn.ligonier.org/articles/the-perpetuity-and-change-of-the-sabbath" }], old: [] },
           { say: "The command still stands, and the day is still Saturday", why: "God blessed the seventh day at creation, and they find no verse that changes it. Seventh-day Adventists and some Baptists worship on Saturday.", old: [] },
         ] },
       old: [
-        ["gill", "They were \"under great obligations to yield a ready and cheerful obedience\""],
-        ["moody", "\"under grace we first find rest in Jesus, and then work.\""],
+        ["gill", "They were \"under great obligations to yield a ready and cheerful obedience.\""],
+        ["moody", "He says that now, \"under grace we first find rest in Jesus, and then work.\""],
       ],
     },
     { v: [12, 17], head: "Loving other people",
@@ -407,7 +418,7 @@ export default {
     { v: [28, 36], head: "Be careful with what you own",
       text: "If your ox is dangerous and you know it, you have to keep people safe from it. We are responsible for what our things and animals do.",
       old: [
-        ["moody", "The Ten Commandments show \"God's strict justice\""],
+        ["moody", "The Ten Commandments show \"God's strict justice.\""],
       ],
     },
   ],
@@ -423,7 +434,7 @@ export default {
     { v: [21, 31], head: "Be kind to people who need it",
       text: "Be good to strangers, widows and children without a father. If you lend to a poor person, don't be hard on them. God hears them when they cry out.",
       old: [
-        ["gill", "They should treat others \"as they would that men should have done to them\""],
+        ["gill", "They should treat others \"as they would that men should have done to them.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "God's people should have nothing to do with witchcraft, not even out of curiosity.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentytwo.pdf" }],
     },
@@ -432,7 +443,7 @@ export default {
     { v: [1, 9], head: "Tell the truth and be fair",
       text: "Don't spread lies, and don't go along with a crowd that is doing wrong. Help even your enemy when his donkey falls down.",
       old: [
-        ["gill", "He asks if anyone could be so \"cruel and hardhearted, though he is thine enemy\""],
+        ["gill", "He asks if anyone could be so \"cruel and hardhearted, though he is thine enemy.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "A gift can change how we see right and wrong, so we need to be careful about bribes. God sees every court.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentythree.pdf" }],
     },
@@ -443,7 +454,7 @@ export default {
     { v: [20, 33], head: "An angel to guide them",
       text: "God sends His angel ahead of them to keep them safe. He will bring them into the land little by little.",
       old: [
-        ["gill", "He believed this angel was the Lord \"who saved, redeemed, bore, and carried them all the days of old\""],
+        ["gill", "He believed this angel was the Lord \"who saved, redeemed, bore, and carried them all the days of old.\""],
       ],
     },
   ],
@@ -451,7 +462,7 @@ export default {
     { v: [1, 8], head: "The people say yes",
       text: "Moses reads God's words, and everyone promises to obey. The blood shows how serious the promise is. At the Last Supper Jesus spoke of His own blood of the covenant.",
       old: [
-        ["gill", "The people meant \"they would be careful to observe all the laws\""],
+        ["gill", "The people meant \"they would be careful to observe all the laws.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "God didn't give the law of Moses as a way to earn being right with Him. It shows us what sin is.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentyfour.pdf" }],
     },
@@ -465,8 +476,9 @@ export default {
   25: [
     { v: [1, 9], head: "Gifts from the heart",
       text: "God asks for gifts to build Him a tent, but only from people who want to give. He wants to live among His people.",
+      agree: "God wants gifts that people are glad to give.",
       old: [
-        ["gill", "\"God loves a cheerful giver\""],
+        ["gill", "\"God loves a cheerful giver.\""],
         ["moody", "God's house uses \"only willing hands to carry out God's plans.\""],
       ],
     },
@@ -500,7 +512,7 @@ export default {
     { v: [31, 37], head: "The veil",
       text: "A thick curtain closes off the most holy place. When Jesus died, the curtain in the temple tore from top to bottom (Matthew 27:51).",
       old: [
-        ["gill", "The tent was where \"Jehovah dwells, grants his presence to his people, and comes and blesses them\""],
+        ["gill", "The tent was where \"Jehovah dwells, grants his presence to his people, and comes and blesses them.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Because the curtain was torn, we can come close to God without being afraid.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentysix.pdf" }],
     },
@@ -508,8 +520,9 @@ export default {
   27: [
     { v: [1, 8], head: "The altar",
       text: "This is the first thing people see when they come in. It is where sacrifices are burned.",
+      agree: "The altar helps us to understand Jesus and the cross.",
       old: [
-        ["gill", "He saw the altar as a picture \"of Christ himself\""],
+        ["gill", "He saw the altar as a picture \"of Christ himself.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "The altar helps us to understand the cross. Jesus loved us and gave Himself for us.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentyseven.pdf" }],
     },
@@ -532,7 +545,7 @@ export default {
     { v: [15, 30], head: "Names over his heart",
       text: "Twelve jewels, one for each tribe, sit over his heart. The Urim and Thummim were used to ask God for answers, but nobody knows just what they looked like.",
       old: [
-        ["gill", "Jesus is the source of \"all light and knowledge in divine things\""],
+        ["gill", "Jesus is the source of \"all light and knowledge in divine things.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Jesus is our high priest. Because of Him, God thinks of us with kindness.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentyeight.pdf" }],
     },
@@ -552,7 +565,7 @@ export default {
     { v: [38, 46], head: "Every morning and evening",
       text: "A lamb is offered at the start and the end of each day. God says, \"I will dwell among the Israelites and be their God.\"",
       old: [
-        ["gill", "God is \"their covenant God, their King and their God\""],
+        ["gill", "God is \"their covenant God, their King and their God.\""],
       ],
     },
   ],
@@ -560,7 +573,7 @@ export default {
     { v: [1, 10], head: "Sweet-smelling incense",
       text: "Incense burns every morning and evening. In the Bible, incense is often a picture of prayer (Psalm 141:2).",
       old: [
-        ["gill", "Jesus \"ever lives to make intercession\""],
+        ["gill", "Jesus \"ever lives to make intercession.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "This altar was right next to the curtain. We're never closer to God than when we pray.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirty.pdf" }],
     },
@@ -582,8 +595,9 @@ export default {
   31: [
     { v: [1, 11], head: "God gives people talents",
       text: "God chooses Bezalel by name and fills him with His Spirit, so he can make beautiful things. Art and good work can be ways to serve God.",
+      agree: "When God gives people work, He helps them to do it.",
       old: [
-        ["gill", "\"God never calls any to any work or service of his but he qualifies for it\""],
+        ["gill", "\"God never calls any to any work or service of his but he qualifies for it.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "God knows each of us by name, and He can use each of us.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirtyone.pdf" }],
     },
@@ -596,14 +610,14 @@ export default {
     { v: [1, 6], head: "The golden calf",
       text: "Moses is gone a long time, and the people get tired of waiting. Aaron makes them a gold calf to worship.",
       old: [
-        ["gill", "\"they could scarcely believe that he was alive\""],
+        ["gill", "Moses had been gone so long that \"they could scarcely believe that he was alive.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "We can be fair to Aaron and still say that he was wrong. Love tries to believe the best.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirtytwo.pdf" }],
     },
     { v: [7, 14], head: "Moses prays for them",
       text: "God is angry, and Moses begs Him to forgive. He reminds God of His promises.",
       old: [
-        ["moody", "Moses pleaded \"only in the glory of God, the vindication of his holy name\""],
+        ["moody", "Moses pleaded \"only in the glory of God, the vindication of his holy name.\""],
       ],
     },
     { v: [15, 29], head: "Broken tablets",
@@ -619,7 +633,7 @@ export default {
     { v: [1, 11], head: "Talking like friends",
       text: "Moses sets up a tent where he meets with God. The LORD speaks to him \"as a man speaks to his friend.\"",
       old: [
-        ["gill", "God spoke to Moses \"Not by an angel, but he himself in person\""],
+        ["gill", "God spoke to Moses \"Not by an angel, but he himself in person.\""],
       ],
     },
     { v: [12, 23], head: "\"Show me Your glory\"",
@@ -634,7 +648,7 @@ export default {
     { v: [1, 9], head: "What God is like",
       text: "God tells Moses who He is: kind, patient, full of love, forgiving, and fair. The rest of the Bible comes back to these words again and again.",
       old: [
-        ["gill", "God \"is rich and plenteous in mercy, freely giving it\""],
+        ["gill", "God \"is rich and plenteous in mercy, freely giving it.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "We can be thankful that God described Himself to us, and we can worship Him for it.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirtyfour.pdf" }],
     },
@@ -657,23 +671,25 @@ export default {
     },
     { v: [20, 29], head: "Everyone brings something",
       text: "Men and women bring gold, yarn, wood, jewels and oil. They all give because they want to.",
+      agree: "God welcomes any gift that is given gladly.",
       old: [
-        ["gill", "\"God loves a willing and cheerful giver\""],
+        ["gill", "\"God loves a willing and cheerful giver.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says a gift of goats' hair could be as welcome to God as a gift of gold.", url: "https://enduringword.com/bible-commentary/exodus-35/" }],
     },
     { v: [30, 35], head: "Bezalel and Oholiab",
       text: "God gives them skill, and He helps them to teach others.",
       old: [
-        ["moody", "They had willing hearts, wise hearts and a \"Heart to teach\""],
+        ["moody", "They had willing hearts, wise hearts and a \"Heart to teach.\""],
       ],
     },
   ],
   36: [
     { v: [1, 7], head: "Too many gifts!",
       text: "The people give so much that Moses has to tell them to stop.",
+      agree: "The workers and Moses were honest about having enough.",
       old: [
-        ["gill", "The workers \"agree as one man to let Moses know how the state of things was\""],
+        ["gill", "The workers \"agree as one man to let Moses know how the state of things was.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik admires Moses' honesty here. He didn't collect more than the work needed.", url: "https://enduringword.com/bible-commentary/exodus-36/" }],
     },
@@ -686,7 +702,7 @@ export default {
     { v: [1, 29], head: "The furniture",
       text: "Bezalel makes the ark, the table, the lampstand and the incense altar. These are the same things God described in chapters 25 and 30.",
       old: [
-        ["moody", "\"Fitted for the work\""],
+        ["moody", "He wrote of the workers that they were \"fitted for the work.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Fields notes that a lampstand like this is carved on the Arch of Titus in Rome. That one came from a later temple, but it probably looked much the same.", url: "https://archive.org/details/BibleStudyTextbookSeriesExodus" }],
     },
@@ -711,8 +727,9 @@ export default {
     },
     { v: [32, 43], head: "The work is done",
       text: "Moses looks at everything. They did it right, and he blesses them.",
+      agree: "The people did just what God had asked.",
       old: [
-        ["gill", "They did it \"just as they were ordered and directed\""],
+        ["gill", "They did it \"just as they were ordered and directed.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik calls this wonderful obedience, and says it's no wonder Moses blessed the people.", url: "https://enduringword.com/bible-commentary/exodus-39/" }],
     },
@@ -725,7 +742,7 @@ export default {
     { v: [34, 38], head: "God moves in",
       text: "The cloud covers the tent, and God's glory fills it. The book began with slaves crying out, and it ends with God living among them.",
       old: [
-        ["gill", "\"this cloud was the same with the pillar of cloud that went before the Israelites\""],
+        ["gill", "God had been with them all along. \"This cloud was the same with the pillar of cloud that went before the Israelites.\""],
       ],
       today: [{ who: "Wilbur Fields", say: "Exodus ends with God's house full of His glory.", url: "https://www.abiblecommentary.com/biblecommentaryexodusforty.pdf" }],
     },

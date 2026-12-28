@@ -1,6 +1,7 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
-import { BOOK_BY_ID } from "../core/books.js";
+import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { MOVING_STORIES } from "./moving-stories.js";
+import { SHORT_STORIES } from "./pages-short-stories.js";
 import { paintingMotion } from "./painting-motion.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
@@ -170,7 +171,7 @@ function swimmer({ x, y, s = 1, dir = 1, dur = 20, delay = 0, kind = "a", width 
   const id = `${++uid}`;
   const from = dir > 0 ? -60 - x : width + 60 - x;
   const to = dir > 0 ? width + 60 - x : -60 - x;
-  return `<g class="across" style="--from:${from}px;--to:${to}px;--dur:${dur}s;--delay:${-delay}s">
+  return `<g class="across" style="--from:${from}px;--to:${to}px;--dir:${dir};--dur:${dur}s;--delay:${-delay}s">
     <g transform="translate(${x} ${y}) scale(${dir * s} ${s})"><g class="fish-bob" style="--bob:${2.6 + (uid % 5) * .4}s">${fishBody(kind, id)}</g></g></g>`;
 }
 
@@ -185,53 +186,106 @@ const bubbles = (n, width, top, bottom) => Array.from({ length: n }, (_, i) => {
 
 const grass = (x, h, bottom) => `<path class="sea-grass" style="--gd:${3 + (x % 3)}s" d="M${x} ${bottom} C ${x - 4} ${bottom - h / 3}, ${x + 4} ${bottom - (2 * h) / 3}, ${x} ${bottom - h}"/>`;
 
-// The header at the top of a page. On iPads and computers the whole picture shows, and a soft,
-// blurred copy of it, stretched so the horizon lines up, fills the sides (styles/looks.css, "Whole header pictures"). Phones show only the picture.
+// How far a drawn scene goes on past its usual 360-wide frame, for the header on wide screens.
+const WIDE_LEFT = -520, WIDE_RIGHT = 880;
+
+// A line of rolling hills from one point to another, for the land beyond the frame.
+const roll = (x0, y0, x1, y1, rise) => {
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, step = (mx - x0) * .3;
+  return `C ${x0 + step} ${y0 - rise}, ${mx - step} ${my - rise}, ${mx} ${my} C ${mx + step} ${my - rise * .8}, ${x1 - step} ${y1 - rise * .8}, ${x1} ${y1}`;
+};
+
+// Land across a scene. `curve` is its shape inside the frame, from (0, left) to (360, right).
+// 1. Usually it stops at the frame.  2. In a wide scene, hills roll on past both sides.
+const land = (cls, { left, right, curve, rise = 14, floor, wide }) => wide
+  ? `<path class="${cls}" d="M${WIDE_LEFT} ${left} ${roll(WIDE_LEFT, left, 0, left, rise)} ${curve} 360 ${right} ${roll(360, right, WIDE_RIGHT, right, rise)} L ${WIDE_RIGHT} ${floor} L ${WIDE_LEFT} ${floor} Z"/>`
+  : `<path class="${cls}" d="M0 ${left} ${curve} 360 ${right} L 360 ${floor} L 0 ${floor} Z"/>`;
+
+// What a wide scene shows beyond the frame: one group for each side, or nothing.
+const beyond = (wide, left, right) => wide ? `<g>${left}</g><g>${right}</g>` : "";
+
+const DRAWN = ["animated", "masculine", "classic", "classic2", "easter", "fall", "christmas"];
+
+// Where each painting sits in a header wider than it is, so its main subject stays in view
+// (0 shows the top of the painting, 1 the bottom).
+const WIDE_FOCUS = {
+  classic3: 0.45,
+  classic4: 0.6,
+  summit: 0.6,
+  chapel: 0.15,
+  lighthouse: 0.2,
+  peacocks: 0.42,
+  farms: 0.42,
+  sunrise: 0.1,
+  woodland: 0.5,
+  roses: 0.25,
+};
+
+// The header at the top of a page. It fills the width on every screen, and is never stretched
+// (styles/looks.css, "Wide headers"). On screens wider than the picture:
 export function headerScene(style) {
-  const own = style === "nativity" || style === "seasons" || style === "golden"; // these fit wide screens their own way
-  return own ? seaScene(style) : `<div class="scene-band">${seaScene(style)}<div class="scene-fill" aria-hidden="true">${seaScene(style).replace("xMidYMid slice", "none").replace(/ role="img"| aria-label="[^"]*"/g, "")}</div></div>`;
+  // 1. These two fit wide screens their own way.
+  if (style === "nativity" || style === "golden") return seaScene(style);
+  // 2. A drawing goes on past its frame, so nothing in it is cut off.
+  if (DRAWN.includes(style)) return `<div class="scene-band open">${seaScene(style, { wide: true })}</div>`;
+  // 3. A painting is trimmed a little at the top and bottom, around its main subject.
+  const focus = style === "seasons" ? SEASONS[seasonOf()][2] : WIDE_FOCUS[style];
+  return `<div class="scene-band" style="--focus:${focus}">${seaScene(style)}</div>`;
 }
 
 
 // The wide banner for Home and the study pages, in each look's colors.
-export function seaScene(style, { height = 170 } = {}) {
+export function seaScene(style, { height = 170, wide = false } = {}) {
   if (style === "classic3") return paintingScene({ height });
   if (LANDSCAPES[style]) return landscapeScene({ height, style });
   if (style === "seasons") return seasonScene();
-  if (style === "classic" || style === "classic2") return classicScene({ height, style });
-  if (THEME_LOOKS.includes(style)) return themeScene(style, { height });
+  if (style === "classic" || style === "classic2") return classicScene({ height, style, wide });
+  if (THEME_LOOKS.includes(style)) return themeScene(style, { height, wide });
   const W = 360, H = height, surf = 58, bottom = H - 8;
+  const L = wide ? WIDE_LEFT : 0, across = wide ? WIDE_RIGHT - WIDE_LEFT : W;
   const id = ++uid;
-  const waveLine = (y, cls) => `<path class="${cls}" d="M-60 ${y} ${Array.from({ length: 16 }, () => "q 7.5 -4 15 0 t 15 0").join(" ")}"/>`;
+  const waveLine = (y, cls) => `<path class="${cls}" d="M${L - 60} ${y} ${Array.from({ length: wide ? 50 : 16 }, () => "q 7.5 -4 15 0 t 15 0").join(" ")}"/>`;
   const shore = style === "animated"
     ? `<path class="shore" d="M0 ${surf + 2} C 50 ${surf - 8}, 100 ${surf - 6}, 150 ${surf + 2} Z"/>${oliveTree(26, surf - 1, .8)}<g class="critter">${lamb(64, surf - 10, .5)}${donkey(112, surf - 11, .42)}</g>${boat(285, surf - 2, .5)}`
     : `${boat(style === "masculine" ? 220 : 240, surf - 3, .78)}`;
+  const fish = beyond(wide,
+    `${swimmer({ x: -70, y: surf + 74, s: .9, dir: 1, dur: 26, delay: 5, kind: "b" })}${swimmer({ x: -160, y: surf + 34, s: .8, dir: -1, dur: 32, delay: 12, kind: "c" })}${swimmer({ x: -270, y: surf + 66, s: .95, dir: 1, dur: 30, delay: 2, kind: "a" })}${swimmer({ x: -400, y: surf + 40, s: .7, dir: 1, dur: 27, delay: 20, kind: "b" })}`,
+    `${swimmer({ x: 425, y: surf + 38, s: .85, dir: -1, dur: 29, delay: 9, kind: "a" })}<g transform="translate(320 26)">${school(surf + 30, -1, 31, 18)}</g>${swimmer({ x: 590, y: surf + 44, s: .85, dir: 1, dur: 25, delay: 14, kind: "c" })}${swimmer({ x: 690, y: surf + 78, s: .8, dir: -1, dur: 33, delay: 4, kind: "a" })}${swimmer({ x: 800, y: surf + 40, s: .65, dir: 1, dur: 28, delay: 22, kind: "b" })}`);
+  const rays = (x) => `<g transform="translate(${x} 0)"><path fill="url(#ray${id})" d="M60 ${surf} L 90 ${surf} L 70 ${H} L 20 ${H} Z"/><path fill="url(#ray${id})" d="M190 ${surf} L 214 ${surf} L 230 ${H} L 180 ${H} Z"/></g>`;
+  const reeds = (xs) => xs.map((x, i) => grass(x, 16 + (i % 3) * 7, bottom - 2)).join("");
+  const stones = (x) => `<circle class="pebble" cx="${x}" cy="${bottom - 3}" r="3"/><circle class="pebble" cx="${x + 9}" cy="${bottom - 2}" r="1.8"/>`;
+  const banks = style !== "animated" ? "" : beyond(wide,
+    `<path class="shore" d="M-330 ${surf + 2} C -270 ${surf - 10}, -130 ${surf - 10}, -60 ${surf + 2} Z"/>${figTree(-250, surf - 5, .62)}<g class="critter">${lamb(-200, surf - 12, .5)}${lamb(-160, surf - 11, .4)}</g>${oliveTree(-110, surf - 3, .62)}${oliveTree(-420, surf, .7)}`,
+    `<path class="shore" d="M440 ${surf + 2} C 500 ${surf - 11}, 640 ${surf - 9}, 710 ${surf + 2} Z"/>${oliveTree(490, surf - 5, .75)}<g class="critter">${donkey(550, surf - 14, .42)}${lamb(596, surf - 12, .46)}</g>${figTree(650, surf - 3, .6)}${oliveTree(800, surf, .7)}`);
   return `<svg class="scene sea" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="Fish swimming in the Sea of Galilee">
     <defs>
       <linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset="1" class="sky-low"/></linearGradient>
       <linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea-top"/><stop offset="1" class="sea-deep"/></linearGradient>
       <linearGradient id="ray${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <clipPath id="water${id}"><rect y="${surf}" width="${W}" height="${H - surf}"/></clipPath>
+      <clipPath id="water${id}"><rect x="${L}" y="${surf}" width="${across}" height="${H - surf}"/></clipPath>
     </defs>
-    <rect width="${W}" height="${surf + 2}" fill="url(#sky${id})"/>
+    <rect x="${L}" width="${across}" height="${surf + 2}" fill="url(#sky${id})"/>
     <circle class="sun" cx="300" cy="24" r="13"/>
-    <path class="far-hill" d="M0 ${surf} C 50 ${surf - 16}, 110 ${surf - 10}, 160 ${surf - 4} C 220 ${surf - 18}, 290 ${surf - 14}, 360 ${surf - 2} L 360 ${surf + 1} L 0 ${surf + 1} Z"/>
-    <rect y="${surf}" width="${W}" height="${H - surf}" fill="url(#sea${id})"/>
+    ${land("far-hill", { left: surf, right: surf - 2, curve: `C 50 ${surf - 16}, 110 ${surf - 10}, 160 ${surf - 4} C 220 ${surf - 18}, 290 ${surf - 14},`, floor: surf + 1, wide })}
+    <rect x="${L}" y="${surf}" width="${across}" height="${H - surf}" fill="url(#sea${id})"/>
     <g clip-path="url(#water${id})">
-      <g class="rays"><path fill="url(#ray${id})" d="M60 ${surf} L 90 ${surf} L 70 ${H} L 20 ${H} Z"/><path fill="url(#ray${id})" d="M170 ${surf} L 192 ${surf} L 200 ${H} L 150 ${H} Z"/><path fill="url(#ray${id})" d="M280 ${surf} L 300 ${surf} L 330 ${H} L 290 ${H} Z"/></g>
+      <g class="rays"><path fill="url(#ray${id})" d="M60 ${surf} L 90 ${surf} L 70 ${H} L 20 ${H} Z"/><path fill="url(#ray${id})" d="M170 ${surf} L 192 ${surf} L 200 ${H} L 150 ${H} Z"/><path fill="url(#ray${id})" d="M280 ${surf} L 300 ${surf} L 330 ${H} L 290 ${H} Z"/>${beyond(wide, rays(-250) + rays(-520), rays(360) + rays(620))}</g>
       ${bubbles(9, W, surf + 6, bottom)}
+      ${beyond(wide, `<g transform="translate(-440 0)">${bubbles(9, 430, surf + 6, bottom)}</g>`, `<g transform="translate(365 0)">${bubbles(9, 430, surf + 6, bottom)}</g>`)}
+      <g class="fish-beyond">${fish}</g>
       ${swimmer({ x: 250, y: surf + 62, s: .55, dir: -1, dur: 34, delay: 6, kind: "c" })}
       ${school(surf + 30, 1, 26, 10)}
       ${swimmer({ x: 90, y: surf + 36, s: .8, dir: 1, dur: 22, delay: 3, kind: "a" })}
-      ${swimmer({ x: 300, y: surf + 80, s: .95, dir: -1, dur: 28, delay: 15, kind: "b" })}
-      ${swimmer({ x: 150, y: surf + 92, s: .65, dir: 1, dur: 30, delay: 20, kind: "c" })}
-      <path class="seabed" d="M0 ${bottom - 2} C 60 ${bottom - 10}, 120 ${bottom}, 180 ${bottom - 6} C 240 ${bottom - 12}, 300 ${bottom - 2}, 360 ${bottom - 8} L 360 ${H} L 0 ${H} Z"/>
+      ${swimmer({ x: 300, y: surf + 74, s: .95, dir: -1, dur: 28, delay: 15, kind: "b" })}
+      ${swimmer({ x: 150, y: surf + 82, s: .65, dir: 1, dur: 30, delay: 20, kind: "c" })}
+      ${land("seabed", { left: bottom - 2, right: bottom - 8, curve: `C 60 ${bottom - 10}, 120 ${bottom}, 180 ${bottom - 6} C 240 ${bottom - 12}, 300 ${bottom - 2},`, rise: 6, floor: H, wide })}
       ${[24, 30, 112, 118, 214, 300, 306, 312].map((x, i) => grass(x, 16 + (i % 3) * 7, bottom - 2)).join("")}
       <circle class="pebble" cx="70" cy="${bottom - 3}" r="3"/><circle class="pebble" cx="250" cy="${bottom - 5}" r="2.4"/><circle class="pebble" cx="258" cy="${bottom - 4}" r="1.6"/>
+      ${beyond(wide, reeds([-40, -34, -130, -216, -222, -228, -330, -440, -446]) + stones(-90) + stones(-290), reeds([410, 416, 500, 580, 586, 592, 680, 770, 776]) + stones(455) + stones(640))}
     </g>
     <g class="wave-move">${waveLine(surf, "wave")}</g>
     <g class="wave-move slow">${waveLine(surf + 6, "wave faint")}</g>
-    ${shore}
+    ${banks}${shore}
   </svg>`;
 }
 
@@ -432,23 +486,26 @@ function loavesAndFish(x, y, id) {
 }
 
 
-function classicScene({ height = 170, style = "classic" } = {}) {
+function classicScene({ height = 170, style = "classic", wide = false } = {}) {
   const W = 360, H = height, id = ++uid, ground = H - 34;
+  const L = wide ? WIDE_LEFT : 0, R = wide ? WIDE_RIGHT : W;
   return `<svg class="scene classic-scene" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="Three crosses on a hill, framed by olive branches">
     <defs><linearGradient id="cls${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cl-sky-top"/><stop offset="1" class="cl-sky-low"/></linearGradient>
       <radialGradient id="clg${id}" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-    <rect width="${W}" height="${H}" fill="url(#cls${id})"/>
+    <rect x="${L}" width="${R - L}" height="${H}" fill="url(#cls${id})"/>
     <circle class="cl-sun m-glow" cx="292" cy="38" r="20"/>
     ${across([[40, 30, 1, 120, 10], [210, 52, .8, 150, 70], [320, 22, .65, 130, 40]], cloud)}
+    ${beyond(wide, across([[-90, 48, .9, 140, 30], [-250, 28, 1.1, 150, 90]], cloud), across([[470, 34, 1, 135, 55], [620, 54, .75, 145, 20]], cloud))}
     <ellipse class="m-glow" cx="180" cy="${ground - 40}" rx="120" ry="70" fill="url(#clg${id})"/>
-    <g class="cl-birds">${birds([[70, 40, 1.3, 34, 12], [96, 30, 1.05, 34, 12.6], [250, 50, 1.15, 40, 26]], W)}</g>
-    <path class="cl-hill far" d="M0 ${ground - 6} C 70 ${ground - 26}, 120 ${ground - 18}, 180 ${ground - 30} C 240 ${ground - 18}, 300 ${ground - 24}, 360 ${ground - 8} L 360 ${H} L 0 ${H} Z"/>
-    <path class="cl-hill" d="M0 ${ground + 10} C 90 ${ground - 4}, 140 ${ground - 2}, 180 ${ground - 14} C 220 ${ground - 2}, 280 ${ground - 2}, 360 ${ground + 12} L 360 ${H} L 0 ${H} Z"/>
+    <g class="cl-birds">${birds([[70, 40, 1.3, 34, 12], [96, 30, 1.05, 34, 12.6], [250, 50, 1.15, 40, 26]], W)}${beyond(wide, birds([[-180, 58, 1.1, 38, 8]], W), birds([[520, 60, 1.1, 36, 18], [544, 50, .9, 36, 18.6]], W))}</g>
+    ${land("cl-hill far", { left: ground - 6, right: ground - 8, curve: `C 70 ${ground - 26}, 120 ${ground - 18}, 180 ${ground - 30} C 240 ${ground - 18}, 300 ${ground - 24},`, rise: 24, floor: H, wide })}
+    ${beyond(wide, oliveTree(-150, ground - 12, .7) + oliveTree(-118, ground - 8, .5) + oliveTree(-390, ground - 12, .7), oliveTree(500, ground - 13, .7) + oliveTree(468, ground - 12, .5) + oliveTree(750, ground - 12, .7))}
+    ${land("cl-hill", { left: ground + 10, right: ground + 12, curve: `C 90 ${ground - 4}, 140 ${ground - 2}, 180 ${ground - 14} C 220 ${ground - 2}, 280 ${ground - 2},`, floor: H, wide })}
     ${style === "classic2" ? `<radialGradient id="lfg${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
       ${loavesAndFish(180, ground + 10, id)}`
     : `${cross(136, ground - 6, 54)}${cross(224, ground - 6, 54)}${cross(180, ground - 12, 92)}`}
     ${breeze(clBranch(0, H - 6, 1.25), 0, "m-sway m-branch")}${breeze(clBranch(W, H - 6, 1.25, true), 2.5, "m-sway m-branch")}
-    <path class="cl-rule" d="M0 ${H - .5} H ${W}"/>
+    <path class="cl-rule" d="M${L} ${H - .5} H ${R}"/>
   </svg>`;
 }
 
@@ -475,10 +532,10 @@ export function classicFlourish() {
 // "The Holy Land" (1842-49). Cleveland Museum of Art, Open Access (public domain, CC0).
 // [file, title, where to center a thin strip (0 top, 1 bottom)]
 const PAINTINGS = {
-  "jerusalem-south": ["img/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
-  jerusalem: ["img/roberts-jerusalem.jpg", "Jerusalem", .42],
-  tiberias: ["img/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
-  tabor: ["img/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
+  "jerusalem-south": ["img/looks/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
+  jerusalem: ["img/looks/roberts-jerusalem.jpg", "Jerusalem", .42],
+  tiberias: ["img/looks/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
+  tabor: ["img/looks/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
 };
 
 // Galilee for Jesus' ministry there, Mount Tabor where Deborah's army gathered and for
@@ -527,37 +584,41 @@ function paintingStrip(id) {
 // meadow at sunset, and Mountains (… summit), mountain ridges at dusk with a hiker and map lines.
 // [file, title, where to center a thin strip (0 top, 1 bottom), fill color while it loads]
 const LANDSCAPES = {
-  classic4: ["img/classic4-evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
-  golden: ["img/look-purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
-  summit: ["img/look-summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
+  classic4: ["img/looks/evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
+  golden: ["img/looks/purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
+  summit: ["img/looks/summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
   // The Chapel and Lighthouse looks, painted like warm oil paintings (tools/paint-chapel-lighthouse.py).
-  chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
-  lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
+  chapel: ["img/looks/chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
+  lighthouse: ["img/looks/lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
   // Five more paintings, shown whole (see WHOLE below).
-  peacocks: ["img/look-peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
-  farms: ["img/look-country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
-  sunrise: ["img/look-crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
-  woodland: ["img/look-woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
-  roses: ["img/look-rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
+  peacocks: ["img/looks/peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
+  farms: ["img/looks/country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
+  sunrise: ["img/looks/three-crosses.webp", "Three crosses on a hill at sunrise, the tallest in the middle", .42, "#c79f7c"],
+  woodland: ["img/looks/woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
+  roses: ["img/looks/rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
 };
 
 // Paintings with something to see right to every edge, so they are shown whole (3 wide, 2 tall)
 // instead of being trimmed to the usual wide banner.
-const WHOLE = ["golden", "peacocks", "farms", "sunrise", "woodland", "roses"];
+const WHOLE = ["golden", "peacocks", "farms", "woodland", "roses"];
+// Crosses is an extra-wide painting, also shown whole.
+const EXTRA_WIDE = ["sunrise"];
 
 
 function landscapeScene({ height = 170, style = "classic4" } = {}) {
   const whole = WHOLE.includes(style);
+  const extraWide = EXTRA_WIDE.includes(style);
   if (whole) height = 240;
+  if (extraWide) height = 151;
   const [src, title, , fill] = LANDSCAPES[style];
-  return `<svg class="scene painting-scene landscape-scene${whole ? " whole-scene" : ""}" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
+  return `<svg class="scene painting-scene landscape-scene${whole ? " whole-scene" : ""}${extraWide ? " extra-wide-scene" : ""}" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="${height}" fill="${fill}"/><g class="painting"><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/>${paintingMotion(style)}</g></svg>`;
 }
 
 
 function landscapeStrip(style = "classic4") {
   const [src, title, y, fill] = LANDSCAPES[style];
-  const h = 225, top = -(h * y - 27);
+  const h = EXTRA_WIDE.includes(style) ? 151 : 225, top = -(h * y - 27);
   return `<svg class="fish-strip passage-art painting-strip" viewBox="0 0 360 54" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="54" fill="${fill}"/><image href="${src}" x="0" y="${top.toFixed(1)}" width="360" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
@@ -685,7 +746,7 @@ const SCENE_LABELS = {
 // The Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
 // land, and the big star, which sparkles. The Merry Christmas card (js/art/christmas.js) uses them too.
 export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
-export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
+export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity/star.webp" alt=""><img class="flare" src="img/nativity/star.webp" alt=""></div>`;
 const NAT_DOTS = [[8, 13, 4], [18, 30, 6], [29, 12, 4], [37, 34, 4], [45, 16, 5], [54, 40, 4], [90, 14, 5], [95, 38, 4], [11, 46, 4], [61, 11, 4]];
 
 function nativityScene() {
@@ -694,33 +755,39 @@ function nativityScene() {
 }
 
 
-function themeScene(theme, { height = 170 } = {}) {
+function themeScene(theme, { height = 170, wide = false } = {}) {
   if (theme === "nativity") return nativityScene();
   const W = 360, H = height, id = ++uid, g = H - 30;
+  const L = wide ? WIDE_LEFT : 0, R = wide ? WIDE_RIGHT : W;
+  const shift = (x, svg) => `<g transform="translate(${x} 0)">${svg}</g>`;
   const grad = (stops) => `<linearGradient id="tg${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
   let defs = "", art = "";
   if (theme === "christmas") {
     defs = grad([[0, "#0e1a2c"], [.55, "#1b3340"], [1, "#2c4a3a"]]);
-    art = `${sky(22)}
+    art = `${sky(22)}${beyond(wide, shift(-360, sky(22)) + shift(-720, sky(22)), shift(360, sky(22)) + shift(720, sky(22)))}
       <path class="star-beam" d="M180 30 L 160 ${g - 80} L 200 ${g - 80} Z"/>
       ${star(180, 28, 10)}
-      <path class="xmas-hill far" d="M0 ${g - 20} C 60 ${g - 36}, 120 ${g - 28}, 180 ${g - 24} C 240 ${g - 30}, 300 ${g - 36}, 360 ${g - 18} L 360 ${H} L 0 ${H} Z"/>
-      <path class="xmas-hill" d="M0 ${g + 2} C 80 ${g - 8}, 280 ${g - 8}, 360 ${g + 2} L 360 ${H} L 0 ${H} Z"/>
+      ${land("xmas-hill far", { left: g - 20, right: g - 18, curve: `C 60 ${g - 36}, 120 ${g - 28}, 180 ${g - 24} C 240 ${g - 30}, 300 ${g - 36},`, rise: 18, floor: H, wide })}
+      ${beyond(wide, house(-190, g - 24, 26, 18) + house(-160, g - 24, 20, 26) + house(-136, g - 23, 28, 16) + house(-440, g - 26, 26, 18), house(500, g - 25, 24, 16) + house(528, g - 25, 20, 24) + house(552, g - 25, 26, 18) + house(790, g - 26, 26, 18))}
+      ${land("xmas-hill", { left: g + 2, right: g + 2, curve: `C 80 ${g - 8}, 280 ${g - 8},`, rise: 12, floor: H, wide })}
+      ${beyond(wide, sheep(-60, g + 6, 1.1) + sheep(-96, g + 2, .95, true) + sheep(-250, g + 6, 1.1) + kneelShepherd(-290, g + 8, 1.1), sheep(430, g + 6, 1.1, true) + sheep(470, g + 2, .95) + camel(620, g + 4, 1.1) + camel(670, g + 6, 1.1))}
       ${nativityBig(180, g + 6, 1.05)}
       ${ox(110, g + 6, 1)}${donkey2(258, g + 6, 1)}${breeze(sheep(78, g + 8, 1.1), 0, "m-graze")}${breeze(sheep(296, g + 10, 1, true), 1.4, "m-graze")}${breeze(sheep(318, g + 6, .85, true), 2.6, "m-graze")}
       ${kneelShepherd(46, g + 8, 1.1)}
       ${holly(10, H - 6, 1.6)}${holly(W - 10, H - 6, 1.6, true)}
-      ${breeze(garland(W), 0, "m-garland")}`;
+      ${breeze(garland(W) + beyond(wide, shift(-360, garland(W)) + shift(-720, garland(W)), shift(360, garland(W)) + shift(720, garland(W))), 0, "m-garland")}`;
   } else if (theme === "easter") {
     defs = grad([[0, "#d9d3ea"], [.55, "#f5d9c4"], [1, "#fbefc9"]]);
     art = `<circle class="sunrise m-glow" cx="250" cy="${g - 22}" r="26"/>
-      <g class="easter-birds">${birds([[150, 30, .8, 38, 10], [172, 22, .65, 38, 10.5], [40, 46, .7, 44, 30]], W)}</g>
-      <path class="th-hill far" d="M0 ${g - 10} C 50 ${g - 34}, 100 ${g - 30}, 130 ${g - 18} C 200 ${g - 26}, 300 ${g - 22}, 360 ${g - 12} L 360 ${H} L 0 ${H} Z"/>
+      <g class="easter-birds">${birds([[150, 30, .8, 38, 10], [172, 22, .65, 38, 10.5], [40, 46, .7, 44, 30]], W)}${beyond(wide, birds([[-140, 40, .8, 42, 12], [-162, 48, .65, 42, 12.5]], W), birds([[480, 36, .8, 40, 22]], W))}</g>
+      ${land("th-hill far", { left: g - 10, right: g - 12, curve: `C 50 ${g - 34}, 100 ${g - 30}, 130 ${g - 18} C 200 ${g - 26}, 300 ${g - 22},`, rise: 20, floor: H, wide })}
+      ${beyond(wide, oliveTree(-130, g - 10, .8) + oliveTree(-96, g - 8, .6) + oliveTree(-330, g - 8, .8), oliveTree(470, g - 10, .8) + oliveTree(508, g - 10, .6) + oliveTree(700, g - 8, .8))}
       <g class="far-crosses">${cross(62, g - 26, 26)}${cross(80, g - 30, 32)}${cross(98, g - 26, 26)}</g>
       <path class="tomb-rock" d="M196 ${g + 6} C 200 ${g - 40}, 260 ${g - 52}, 330 ${g - 30} C 352 ${g - 20}, 360 ${g - 6}, 360 ${g + 6} Z"/>
       <path class="tomb-door" d="M262 ${g + 4} L 262 ${g - 14} C 262 ${g - 26}, 284 ${g - 26}, 284 ${g - 14} L 284 ${g + 4} Z"/>
       <circle class="tomb-stone" cx="236" cy="${g - 10}" r="15"/>
-      <path class="th-hill" d="M0 ${g + 10} C 100 ${g}, 220 ${g + 2}, 360 ${g + 8} L 360 ${H} L 0 ${H} Z"/>
+      ${land("th-hill", { left: g + 10, right: g + 8, curve: `C 100 ${g}, 220 ${g + 2},`, rise: 10, floor: H, wide })}
+      ${beyond(wide, [-40, -58, -180, -240, -258, -400].map((x, i) => breeze(lily(x, H - 5, .8 + (i % 3) * .1), i)).join(""), [410, 428, 560, 610, 628, 790].map((x, i) => breeze(lily(x, H - 5, .8 + (i % 3) * .1), i)).join(""))}
       ${breeze(lily(28, H - 6, 1), 0)}${breeze(lily(44, H - 4, .85), 1.5)}${breeze(lily(160, H - 4, .9), 3)}${breeze(lily(330, H - 4, .95), .8)}${breeze(lily(346, H - 6, .8), 2.2)}`;
   } else if (theme === "fall") {
     const wid = `fw${id}`;
@@ -728,23 +795,27 @@ function themeScene(theme, { height = 170 } = {}) {
     const top = H - 52;
     const stones = [];
     for (let row = 0, y = 22; y < top - 4; row++, y += 16) {
-      stones.push(`M0 ${y} H 360`);
-      for (let x = (row % 2) * 24 + 12; x < 360; x += 48) stones.push(`M${x} ${y} V ${Math.min(y + 16, top)}`);
+      stones.push(`M${L} ${y} H ${R}`);
+      for (let x = (row % 2) * 24 + 12 - (wide ? 528 : 0); x < R; x += 48) stones.push(`M${x} ${y} V ${Math.min(y + 16, top)}`);
     }
     art = `<path class="wall-stone" d="${stones.join(" ")}" fill="none" stroke-width=".8"/>
-      <rect class="beam" x="0" y="0" width="360" height="10"/>${[40, 120, 240, 320].map((x) => `<rect class="beam-end" x="${x - 5}" y="9" width="10" height="5" rx="1"/>`).join("")}
+      <rect class="beam" x="${L}" y="0" width="${R - L}" height="10"/>${[40, 120, 240, 320, ...(wide ? [-480, -400, -320, -240, -160, -80, 440, 520, 600, 680, 760, 840] : [])].map((x) => `<rect class="beam-end" x="${x - 5}" y="9" width="10" height="5" rx="1"/>`).join("")}
       ${openWindow(96, 28, top - 26, wid)}${openWindow(264, 28, top - 26, wid, true)}
       ${hangingLamp(180, 10, 36)}
-      <rect class="table-top" x="0" y="${top}" width="360" height="10"/>
-      <path class="cloth" d="M0 ${top + 8} H 360 V ${H} H 0 Z"/>
+      ${beyond(wide, openWindow(-120, 28, top - 26, wid) + openWindow(-330, 28, top - 26, wid) + hangingLamp(-225, 10, 36), openWindow(480, 28, top - 26, wid, true) + openWindow(690, 28, top - 26, wid, true) + hangingLamp(585, 10, 36))}
+      <rect class="table-top" x="${L}" y="${top}" width="${R - L}" height="10"/>
+      <path class="cloth" d="M${L} ${top + 8} H ${R} V ${H} H ${L} Z"/>
       <path class="runner" d="M150 ${top + 8} H 210 V ${H - 8} L 180 ${H - 2} L 150 ${H - 8} Z"/>
-      <path class="cloth-fold" d="M60 ${top + 12} L 56 ${H} M 120 ${top + 12} L 118 ${H} M 240 ${top + 12} L 242 ${H} M 300 ${top + 12} L 304 ${H}" stroke-width="1" fill="none"/>
+      <path class="cloth-fold" d="M60 ${top + 12} L 56 ${H} M 120 ${top + 12} L 118 ${H} M 240 ${top + 12} L 242 ${H} M 300 ${top + 12} L 304 ${H}${wide ? [-60, -180, -300, -420, 420, 540, 660, 780].map((x) => ` M ${x} ${top + 12} L ${x + 3} ${H}`).join("") : ""}" stroke-width="1" fill="none"/>
+      ${beyond(wide,
+        flatbread(-46, top + 4, 1) + clayCup(-84, top + 4, .95) + oilLamp(-120, top + 4, 1) + grapeBowl(-170, top + 4, 1) + clayCup(-206, top + 4, .95) + flatbread(-244, top + 4, 1) + oliveBowl(-296, top + 4, 1) + pitcher(-340, top + 4, 1) + clayCup(-400, top + 4, .95),
+        clayCup(396, top + 4, .95) + flatbread(432, top + 4, 1) + oliveBowl(484, top + 4, 1) + oilLamp(524, top + 4, 1) + clayCup(566, top + 4, .95) + flatbread(604, top + 4, 1) + grapeBowl(656, top + 4, 1) + pitcher(700, top + 4, 1) + clayCup(760, top + 4, .95))}
       ${breeze(wheat(17, top - 19, .95), 0)}${pitcher(16, top + 4, 1)}${oliveBowl(50, top + 4, 1)}${oilLamp(80, top + 4, 1)}${clayCup(112, top + 4, .95)}${flatbread(140, top + 4, 1.05)}${clayCup(186, top + 4, 1.45)}
       ${grapeBowl(230, top + 4, 1)}${clayCup(260, top + 4, .95)}${oilLamp(284, top + 4, 1)}${pomegranate(310, top + 4, 5)}${pomegranate(322, top + 4, 6)}${breeze(wheat(345, top - 19, .95), 3)}${pitcher(344, top + 4, 1)}
       ${drift([[22, top - 44, 10, 0], [340, top - 42, 12, 5]], "fall-leaf b")}`;
   }
   return `<svg class="scene theme-scene theme-${theme}" viewBox="0 0 ${W} ${H}" role="img" preserveAspectRatio="xMidYMid slice" aria-label="${SCENE_LABELS[theme] || ""}">
-    <defs>${defs}</defs><rect width="${W}" height="${H}" fill="url(#tg${id})"/>${art}<path class="cl-rule" d="M0 ${H - .5} H ${W}"/></svg>`;
+    <defs>${defs}</defs><rect x="${L}" width="${R - L}" height="${H}" fill="url(#tg${id})"/>${art}<path class="cl-rule" d="M${L} ${H - .5} H ${R}"/></svg>`;
 }
 
 /* ---------- Christmas pictures that change as you read ---------- */
@@ -1192,20 +1263,37 @@ const STORY_ART = {
 
 
 const STORIES = {
+  // The stories in one scene go by their chapter.
+  ...Object.fromEntries(Object.keys(SHORT_STORIES).map((chapter) => [chapter, [chapter]])),
+  offering: ["LEV.1"], nicodemus: ["JHN.3"], asks: ["MAT.11"], forgiven: ["LUK.7"], creatures: ["REV.4"], greatest: ["MAT.22"], gamaliel: ["ACT.5"], corinth: ["ACT.18", "1CO.1"], chains: ["PHP.1", "COL.4", "PHM.1"],
+  love: ["1CO.13"], marriage: ["EPH.5"], home: ["COL.3"], armor: ["EPH.6"], beast: ["REV.13"],
+  blessing: ["GEN.27"], rachel: ["GEN.29"], tabernacle: ["EXO.40"], bronze: ["NUM.21"], nebo: ["DEU.34"], rahab: ["JOS.2"], deborah: ["JDG.4"], friends: ["1SA.18"], temple: ["1KI.8", "2CH.5"], sheba: ["1KI.10", "2CH.9"], chariots: ["2KI.6"], hezekiah: ["2KI.19", "ISA.37"], ezra: ["NEH.8"], seraphs: ["ISA.6"], statue: ["DAN.2"], malachi: ["MAL.3"],
+  stephen: ["ACT.7"], cornelius: ["ACT.10"], athens: ["ACT.17"], malta: ["ACT.28"], lamb: ["REV.5"], shore: ["MRK.3"],
   creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
-  basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.32", "EXO.34", "DEU.5"],
+  basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.34", "DEU.5"],
   jordan: ["JOS.3"], walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
   manger: ["MAT.1"], magi: ["MAT.2"], storm: ["MAT.8", "MRK.4", "LUK.8"], water: ["MAT.14"], loaves: ["MRK.6", "LUK.9", "JHN.6"], fourthousand: ["MAT.15", "MRK.8"], breakfast: ["JHN.21"],
   nets: ["LUK.5"], zacchaeus: ["LUK.19"], prodigal: ["LUK.15"], sheep: ["PSA.23", "JHN.10"], samaritan: ["LUK.10"],
   cross: ["MAT.27", "MRK.15", "LUK.23", "JHN.19"], tomb: ["MAT.28", "MRK.16", "LUK.24", "JHN.20"], pentecost: ["ACT.2"], ship: ["ACT.27"],
   baptism: ["MAT.3", "MRK.1", "LUK.3"], cana: ["JHN.2"], lazarus: ["JHN.11"], palms: ["MAT.21", "MRK.11", "JHN.12"], supper: ["MAT.26", "MRK.14", "LUK.22", "JHN.13"], damascus: ["ACT.9"],
   esther: ["EST.2", "EST.4", "EST.5", "EST.7", "EST.8"], samson: ["JDG.13", "JDG.14", "JDG.15", "JDG.16"], elisha: ["2KI.2"], naaman: ["2KI.5"], wall: ["NEH.2", "NEH.3", "NEH.4", "NEH.6"],
-  sermon: ["MAT.5", "MAT.6", "MAT.7", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45", "GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
-  abram: ["GEN.12"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
+  sermon: ["MAT.5", "MAT.6", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45"], prisondreams: ["GEN.40"], firsttrip: ["GEN.42"], benjamin: ["GEN.43"], silvercup: ["GEN.44"], reunion: ["GEN.46"], kindness: ["GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
+  abram: ["GEN.12"], ravens: ["1KI.17"], bones: ["EZK.37"], roof: ["MRK.2"], healings: ["MAT.9"], mountain: ["MAT.17", "MRK.9"], arrest: ["JHN.18"], eutychus: ["ACT.20"], blind: ["JHN.9"], cain: ["GEN.4"], rock: ["EXO.17"], spies: ["NUM.13"], balaam: ["NUM.22"], writing: ["DAN.5"], potter: ["JER.18"], whisper: ["1KI.19"], newearth: ["REV.21", "REV.22"], bethesda: ["JHN.5"], mercy: ["JHN.8"], calling: ["MAT.4"], houses: ["MAT.7"], parables: ["MAT.13"], ready: ["MAT.25"], patmos: ["REV.1"], calf: ["EXO.32"], rooftop: ["2SA.11"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
   jairus: ["MRK.5"], well: ["JHN.4"], lostsheep: ["MAT.18"], lepers: ["LUK.17"], ascension: ["ACT.1"], gate: ["ACT.3"],
   annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], solomon: ["1KI.3"],
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
 };
+
+// The next chapter, in Bible order, that has a kids' story of its own. Null where this one has none.
+export function nextStory(book, chapter) {
+  const told = new Set(Object.values(STORIES).flat());
+  if (!told.has(`${book}.${chapter}`)) return null;
+  const from = BOOKS.findIndex(({ id }) => id === book);
+  for (const { id, chapters } of BOOKS.slice(from))
+    for (let c = id === book ? chapter + 1 : 1; c <= chapters; c++)
+      if (told.has(`${id}.${c}`)) return { book: id, chapter: c };
+  return null;
+}
 
 /* ---------- Lovely little animations for the kids' pictures ---------- */
 // Small, calm movements layered over each story picture: birds crossing the sky, butterflies,
@@ -1364,10 +1452,9 @@ function kidsStory(book, chapter) {
   // picture (js/art/storybook.js). A chapter with two stories shows both, in order, each above
   // its own caption.
   if (names.length && names.every((n) => MOVING_STORIES[n] || STORYBOOK[n])) {
-    const captions = names.map((n) => (MOVING_STORIES[n] || STORYBOOK[n]).caption);
-    const svg = names
-      .map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)))
-      .reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
+    const drawings = names.map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)));
+    const captions = names.map((n, i) => /<!--told:(.*?)-->/.exec(drawings[i])?.[1] || (MOVING_STORIES[n] || STORYBOOK[n]).caption);
+    const svg = drawings.reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
     return { kind: name, caption: captions.at(-1), svg };
   }
   const [caption, draw, [a, b]] = name ? STORY_ART[name] : bookScene(book);
@@ -1378,21 +1465,21 @@ function kidsStory(book, chapter) {
 
 /* ---------- Seasonal changes: 13 painted backgrounds through the year (opt-in only) ---------- */
 // Warm, glowing painted scenes, drawn for this app by tools/build-seasons.mjs.
-// [title, where to center a thin strip (0 top, 1 bottom)]
+// [title, where to center a thin strip, where to sit in a wide header (both 0 top, 1 bottom)]
 export const SEASONS = {
-  "new-year": ["New Year: a fresh dawn and fireworks of light", .62],
-  winter: ["New beginnings: a quiet winter sunrise", .6],
-  angels: ["Angels in soft light", .36],
-  march: ["A spring garden with gentle rain and a rainbow", .64],
-  easter: ["The empty tomb behind the three crosses", .58],
-  april: ["Spring gardens and the cross", .6],
-  may: ["Flowers and flowering trees", .7],
-  june: ["Daily life in Bible times at the town well", .66],
-  summer: ["The Sea of Galilee and the town below", .56],
-  learning: ["Learning: scrolls by lamplight", .74],
-  psalm23: ["Psalm 23: through the valley, with His rod and staff", .62],
-  harvest: ["Harvest and thanksgiving", .82],
-  advent: ["Advent: the star over Bethlehem", .66],
+  "new-year": ["New Year: a fresh dawn and fireworks of light", .62, 0.3],
+  winter: ["New beginnings: a quiet winter sunrise", .6, 0.7],
+  angels: ["Angels in soft light", .36, 0.2],
+  march: ["A spring garden with gentle rain and a rainbow", .64, 0.5],
+  easter: ["The empty tomb behind the three crosses", .58, 0.7],
+  april: ["Spring gardens and the cross", .6, 0.9],
+  may: ["Flowers and flowering trees", .7, 1],
+  june: ["Daily life in Bible times at the town well", .66, 1],
+  summer: ["The Sea of Galilee and the town below", .56, 0.6],
+  learning: ["Learning: scrolls by lamplight", .74, 0.55],
+  psalm23: ["Psalm 23: through the valley, with His rod and staff", .62, 0.8],
+  harvest: ["Harvest and thanksgiving", .82, 1],
+  advent: ["Advent: the star over Bethlehem", .66, 0.3],
 };
 
 
@@ -1429,10 +1516,8 @@ export function seasonOf(now = new Date()) {
 export const seasonSrc = (k = seasonOf()) => `img/season/${k}.jpg`;
 
 function seasonScene({ key = seasonOf() } = {}) {
-  // The whole painting always shows, nothing cut off: it keeps its own shape, and when the band
-  // is wider than the painting a soft, blurred copy fills the sides.
+  // The whole painting always shows, nothing cut off.
   return `<div class="scene painting-scene season-scene" role="img" aria-label="${SEASONS[key][0]}">
-    <img class="season-fill" src="${seasonSrc(key)}" alt="" aria-hidden="true">
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <image href="${seasonSrc(key)}" width="1600" height="900"/>${paintingMotion(key)}</svg></div>`;
 }

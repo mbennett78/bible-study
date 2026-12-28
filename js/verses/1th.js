@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 5], head: "We remember you",
       text: "Paul thanks God for them every time he prays. He remembers their faith, their love and their hope, and how those things showed in what they did.",
+      agree: "Paul was thankful for these people, and he kept on praying for them.",
       old: [
         ["mcgarvey", "\"Silas is mentioned before Timothy because he is older, both in years and in service.\""],
         ["gill", "\"They bore them on their minds at other times also.\""],
@@ -11,6 +12,7 @@ export default {
     },
     { v: [6, 10], head: "Everybody has heard about you",
       text: "They believed the good news when it was hard to believe it, and they had joy anyway. People all over were talking about how they had turned from idols to the living God, and how they were waiting for Jesus.",
+      agree: "People could see how much God had changed them.",
       old: [
         ["johnson", "\"Their earnestness was such that they were worthy of imitation.\""],
         ["moody", "\"At His first coming, Christ was a babe.\""],
@@ -21,6 +23,7 @@ export default {
   2: [
     { v: [1, 12], head: "Like a mother and a father",
       text: "Paul wasn't trying to trick anyone or get their money. He was as gentle as a mother with her baby, and he cheered them on like a good father. He worked with his own hands so that he wouldn't be a burden.",
+      agree: "Paul loved these people like his own family.",
       old: [
         ["johnson", "\"Instead, they worked at Thessalonica with their own hands for a support.\""],
         ["gill", "They were \"harmless and modest, and disinterested.\""],
@@ -49,6 +52,7 @@ export default {
     },
     { v: [6, 10], head: "Good news at last",
       text: "Timothy came back and said that they were doing well and that they missed Paul too. It was as if Paul could breathe again.",
+      agree: "It helps to hear that our friends are still trusting God.",
       old: [
         ["gill", "\"It was like life from the dead unto them.\""],
         ["johnson", "\"The good tidings of the faithfulness of the saints filled him with joy.\""],
@@ -57,6 +61,7 @@ export default {
     },
     { v: [11, 13], head: "May your love overflow",
       text: "Paul prays that he can visit, that their love will grow for each other and for everyone, and that God will make their hearts strong.",
+      agree: "God can make our love for each other grow.",
       old: [
         ["mcgarvey", "\"The love which Paul here asks for is Christian love.\""],
         ["johnson", "\"Love shed abroad in their hearts would have this effect.\""],
@@ -66,6 +71,7 @@ export default {
   4: [
     { v: [1, 8], head: "Live to please God",
       text: "God wants us to be holy, and that means our bodies too. Paul asks them to be faithful and to treat each other with honor. God gives us His Spirit to help.",
+      agree: "God wants us to be holy and to treat other people with honor.",
       old: [
         ["mcgarvey", "\"In all his Epistles to the Gentile churches Paul introduces exhortations to purity of life.\""],
         ["johnson", "\"The temple of the Holy Spirit must be holy.\""],
@@ -73,6 +79,7 @@ export default {
     },
     { v: [9, 12], head: "A quiet life",
       text: "They were already good at loving each other, and Paul says to do it even more. Live quietly, take care of your own work, and people will respect you.",
+      agree: "Love each other, and take care of your own work.",
       old: [
         ["mcgarvey", "\"These Thessalonians were mostly of the laboring class.\""],
         ["johnson", "\"As Christ loved the brethren, so must you if you follow him.\""],
@@ -82,7 +89,7 @@ export default {
       text: "Some of their friends had died, and they were afraid that those friends would miss out. Paul says no. They will be raised first, and we will all be with the Lord forever. We can be sad when someone dies, and we still have hope. Background tells about the word \"meet.\"",
       sides: { replaces: true, ask: "When will believers be caught up?",
         share: "Christians agree that Jesus is coming back, that the dead in Christ will rise, and that we will always be with Him. They agree that Paul wrote this to comfort people.",
-        differ: "Is this one return of Jesus, or two separate events with a time of trouble between them?",
+        differ: "One view says there are two events, with a time of trouble between them. The other says there is one, on the one day Jesus returns.",
         views: [
           { say: "Believers are taken before a time of great trouble", why: "This is called the rapture. Jesus gathers His people first, then come years of great tribulation. After that He returns for everyone to see.", today: [{ who: "David Jeremiah", say: "The rapture comes before the tribulation, and it is a different event from Jesus' return to earth.", url: "https://www.davidjeremiah.org/rapture" }], old: [] },
           { say: "Believers meet Jesus on the one day He returns", why: "There is no separate, earlier coming. Believers rise to meet Him the way a city went out to welcome its king, and they come back with Him.", src: ["weima", "green", "fee12"], today: [{ who: "Sam Storms", say: "After years of study he left the view that a separate rapture comes first. He now expects one return of Jesus.", url: "https://www.thegospelcoalition.org/article/why-i-changed-my-mind-about-the-millennium/" }], old: [["johnson", "\"All the church, the saints of past ages, and the saints of the last age, shall ascend together to meet the Lord.\""]] },
@@ -97,6 +104,7 @@ export default {
   5: [
     { v: [1, 11], head: "Awake and ready",
       text: "Nobody knows when Jesus will come. That doesn't have to scare us, because we belong to the day. Keep each other going.",
+      agree: "Nobody knows the day, so we should live ready for it.",
       old: [
         ["mcgarvey", "\"There was no need, therefore, that their spiritual faculties should be asleep.\""],
         ["johnson", "\"Whether we are alive, or sleep in death, we shall live together with Christ.\""],
@@ -105,6 +113,7 @@ export default {
     },
     { v: [12, 22], head: "Little ways to live every day",
       text: "Be patient with everyone. Help people who are weak or scared. Be joyful, keep praying, and say thank you in every kind of day. Check what you hear, and keep what is good.",
+      agree: "Be patient, be thankful, and keep on praying.",
       old: [
         ["mcgarvey", "\"Confidence in the good providence of God made such joy possible.\""],
         ["johnson", "\"Always be thankful for God's benefits, and always express your thanks.\""],
@@ -113,6 +122,7 @@ export default {
     },
     { v: [23, 28], head: "He will do it",
       text: "God Himself will finish making you holy. He called you, and He keeps His word.",
+      agree: "God will finish the good work that He started in us.",
       old: [
         ["johnson", "\"He who has called you is faithful.\""],
         ["mcgarvey", "\"We feel that we obey Paul when we shake hands with holiness.\""],

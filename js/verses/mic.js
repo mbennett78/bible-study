@@ -9,7 +9,7 @@ export default {
     { v: [8, 16], head: "Micah cries",
       text: "Micah is so sad that he cries out loud. He names town after town. In Hebrew, many of the names are plays on words.",
       old: [
-        ["gill", "he speaks of what \"increased his grief and sorrow\""],
+        ["gill", "he speaks of what \"increased his grief and sorrow.\""],
       ],
       today: [{ who: "Mark Copeland", say: "One town's name means \"house of dust,\" and he tells the people there to roll in the dust.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_13.htm" }],
     },
@@ -18,7 +18,7 @@ export default {
     { v: [1, 11], head: "Taking other people's land",
       text: "Some people lie awake planning how to take fields and houses. They tell the prophets to be quiet. God is making plans too.",
       old: [
-        ["spurgeon", "\"The hour is approaching when the message will come to us, as it comes to all\""],
+        ["spurgeon", "\"The hour is approaching when the message will come to us, as it comes to all.\""],
       ],
       today: [{ who: "Bob Utley", say: "What we look at and think about turns into what we do.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
@@ -34,14 +34,14 @@ export default {
     { v: [1, 7], head: "Leaders who hurt people",
       text: "The leaders should know what's fair, but they hurt the people they're meant to look after. Some prophets say nice things to anyone who feeds them.",
       old: [
-        ["gill", "they \"promise all kind of prosperity and plenty\""],
+        ["gill", "they \"promise all kind of prosperity and plenty.\""],
       ],
       today: [{ who: "Bob Utley", say: "They changed God's message to get what they wanted.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [8, 12], head: "Full of courage",
       text: "Micah isn't like that. God's Spirit makes him brave enough to tell the truth. He says that even the temple hill will be covered with trees.",
       old: [
-        ["wesley", "\"yea, they repented and so the execution of it did not come in their days\""],
+        ["wesley", "This hard message did some good. King Hezekiah and his leaders listened, and \"yea, they repented and so the execution of it did not come in their days.\""],
       ],
       today: [{ who: "Mark Copeland", say: "The leaders did everything for money, and still said that God was with them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_14.htm" }],
     },
@@ -50,8 +50,8 @@ export default {
     { v: [1, 8], head: "Swords into plows",
       text: "One day people from many nations will go up to God's house to learn His ways. They'll turn swords into plows, and nobody will have to be afraid.",
       old: [
-        ["wesley", "it came true \"when Christ established his church by the preaching of the gospel\""],
-        ["gill", "he sees here \"the word of peace and righteousness, of life and salvation, by Jesus Christ\""],
+        ["wesley", "it came true \"when Christ established his church by the preaching of the gospel.\""],
+        ["gill", "he sees here \"the word of peace and righteousness, of life and salvation, by Jesus Christ.\""],
       ],
       today: [{ who: "Mark Copeland", say: "He thinks that part of this has happened, part is happening now, and part is still to come.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_14.htm" }],
     },
@@ -66,7 +66,7 @@ export default {
       text: "Bethlehem is a tiny town, but a great ruler will come from it. He'll be like a shepherd, and \"he will be our peace.\" Seven hundred years later, Jesus was born there.",
       old: [
         ["spurgeon", "\"He rules by the force of love and the energy of goodness.\""],
-        ["wesley", "it speaks of the \"stability of Christ, his government, and kingdom\""],
+        ["wesley", "it speaks of the \"stability of Christ, his government, and kingdom.\""],
       ],
       today: [{ who: "Mark Copeland", say: "Matthew shows that this came true in Jesus.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_14.htm" }],
     },
@@ -74,7 +74,7 @@ export default {
       text: "God's people will be like dew, good for everyone around them. God will take away the things they trusted instead of Him.",
       old: [
         ["wesley", "\"God's remnant shall be a blessing to the places they live in\" (A remnant is the small group that's left.)"],
-        ["gill", "they \"shall trust alone in Christ for salvation\""],
+        ["gill", "they \"shall trust alone in Christ for salvation.\""],
       ],
       today: [{ who: "Bob Utley", say: "War horses here can stand for any kind of army that people trust.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
@@ -82,11 +82,14 @@ export default {
   6: [
     { v: [1, 5], head: "What have I done to you?",
       text: "God asks His people what He's done to make them tired of Him. He brought them out of Egypt and gave them Moses, Aaron and Miriam.",
-      old: [],
+      agree: "God had been good to His people again and again, and they had forgotten it.",
+      old: [
+        ["clarke", "He hears God ask, \"have I wearied you by a fatiguing round of difficult duties?\""],],
       today: [{ who: "Mark Copeland", say: "God reminds them of all the times that He took care of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_15.htm" }],
     },
     { v: [6, 8], head: "What does God want?",
-      text: "Does He want thousands of animals? No. He wants us \"to love mercy, and to walk humbly with your God?\"",
+      text: "Does He want thousands of animals? No. He wants us to do what is right, \"to love mercy, and to walk humbly with your God.\"",
+      agree: "God cares more about how we live than about what we bring Him.",
       old: [
         ["moody", "he calls this \"A trinity of precepts\" (That's three rules that belong together.)"],
       ],
@@ -94,8 +97,9 @@ export default {
     },
     { v: [9, 16], head: "Cheating at the market",
       text: "People use bags of false weights to cheat. It won't make them happy. They'll eat and still be hungry.",
+      agree: "God cares about honest weights and fair prices, not only about worship.",
       old: [
-        ["gill", "a wise person will \"discern the power and providence of God\""],
+        ["gill", "a wise person will \"discern the power and providence of God.\""],
       ],
       today: [{ who: "Bob Utley", say: "Faith is for every day, and it shows in how we treat other people.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
@@ -104,14 +108,14 @@ export default {
     { v: [1, 7], head: "Nobody left to trust",
       text: "Micah feels like someone looking for fruit after it's all been picked. He can't find an honest person. But he says, \"I will wait for the God of my salvation.\"",
       old: [
-        ["wesley", "\"just, compassionate and humble men, are as grapes after the vintage is gathered\""],
+        ["wesley", "Micah is looking for even one good person. \"Just, compassionate and humble men, are as grapes after the vintage is gathered.\""],
       ],
       today: [{ who: "Mark Copeland", say: "When he couldn't trust anybody else, Micah could still trust God.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_15.htm" }],
     },
     { v: [8, 20], head: "Into the deepest sea",
       text: "\"Though I have fallen, I will arise.\" Micah asks who else is a God like this, who forgives and loves to show mercy. He throws our sins into the bottom of the sea.",
       old: [
-        ["gill", "it's \"in a view of pardoning grace and mercy\" that he says this"],
+        ["gill", "it's \"in a view of pardoning grace and mercy\" that he says this."],
       ],
       today: [{ who: "Mark Copeland", say: "Each of Micah's three messages ends with hope.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_15.htm" }],
     },

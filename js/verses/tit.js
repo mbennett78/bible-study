@@ -10,6 +10,7 @@ export default {
     },
     { v: [5, 9], head: "Good leaders for every town",
       text: "Titus is on the island of Crete, helping new churches get started. He should look for leaders who are kind, honest and steady.",
+      agree: "A church leader should love people and live well.",
       old: [
         ["johnson", "\"An elder and bishop were then different names for the same office.\""],
         ["gill", "\"If he does not love the souls of men, he will not naturally care for their state.\""],
@@ -27,6 +28,7 @@ export default {
   2: [
     { v: [1, 10], head: "Every age can help",
       text: "Older people can teach younger ones by how they live. Everyone has a part, and that includes people who were slaves. How we live can make God's message look beautiful.",
+      agree: "Older people can help younger people by the way they live.",
       old: [
         ["johnson", "\"How beautiful is an aged Christian woman of saintly life!\""],
         ["gill", "Titus should be \"a pattern of every good work unto them.\""],
@@ -34,6 +36,7 @@ export default {
     },
     { v: [11, 15], head: "Grace teaches us",
       text: "God's kindness saves us, and then it teaches us how to live. We are waiting for Jesus, who gave Himself for us.",
+      agree: "God's grace saves us, and it teaches us how to live.",
       old: [
         ["moody", "\"Grace hath appeared.\" Then: \"Glory shall appear.\""],
         ["johnson", "\"The Lord who will appear gave the greatest of all things, himself, for us.\""],
@@ -46,7 +49,7 @@ export default {
       text: "Be good to everyone, and don't talk badly about people. We were a mess once too. God didn't save us because we were good. He did it because He is kind.",
       sides: { replaces: true, ask: "What is \"the washing of new birth\"?",
         share: "Christians agree that we are saved by God's mercy and not by our good works, that the Holy Spirit makes us new, and that Jesus asked His followers to be baptized.",
-        differ: "Is this washing baptism itself, or what the Spirit does inside us?",
+        differ: "One view says the washing is baptism itself. The other says it is what the Spirit does inside us.",
         views: [
           { say: "The washing is baptism", why: "It is when God gives the new life He promised. The Spirit is the one who does it, and the water is where He does it.", src: ["towner", "mounce"], old: [["johnson", "\"Regeneration is due to the Holy Spirit, but baptism is an outward act that God requires to complete the fact.\""]] },
           { say: "The washing is what the Spirit does inside us when we believe", why: "Baptism is the picture of it that everyone can see. Some say that Paul ties the two closely together without making the water the cause.", src: ["knight"], old: [["gill", "Salvation isn't by \"any works, even the best works of men.\""]] },

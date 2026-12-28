@@ -8,8 +8,8 @@ export default {
     { v: [17, 27], head: "A song for Saul and Jonathan",
       text: "David sings about how brave they were. He says only good things about Saul, and he misses Jonathan very much.",
       old: [
-        ["gill", "\"many a pleasant hour had they spent together\""],
-        ["meyer", "\"He forgets all he had suffered at the hands of Saul\""],
+        ["gill", "David is remembering his friend. \"Many a pleasant hour had they spent together.\""],
+        ["meyer", "\"He forgets all he had suffered at the hands of Saul.\""],
       ],
       today: [{ who: "Willard Winter", say: "There is some good in everyone. David remembered the good in Saul.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -23,7 +23,7 @@ export default {
     { v: [8, 32], head: "Two kings",
       text: "Saul's son is king in the north. The two sides fight, and many people die. At last someone asks how long this has to go on.",
       old: [
-        ["gill", "The fight lasted only a few hours, but \"it seemed long to him\""],
+        ["gill", "The fight lasted only a few hours, but \"it seemed long to him.\""],
       ],
     },
   ],
@@ -35,7 +35,7 @@ export default {
     { v: [22, 39], head: "Joab gets even",
       text: "Joab kills Abner because Abner had killed his brother. David had nothing to do with it. He walks behind the body and cries, and everyone can see that he means it.",
       old: [
-        ["gill", "He \"had no hand in his death\""],
+        ["gill", "He \"had no hand in his death.\""],
       ],
       today: [{ who: "Willard Winter", say: "David called Abner a prince and a great man, even though they had been on different sides.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -44,7 +44,7 @@ export default {
     { v: [1, 12], head: "Not that way",
       text: "Two men kill Saul's son and think that David will be pleased. He is angry. God has always taken care of him, and he doesn't need help like that.",
       old: [
-        ["gill", "David answered them \"In a manner they did not expect\""],
+        ["gill", "David answered them \"In a manner they did not expect.\""],
       ],
       today: [{ who: "Willard Winter", say: "A little boy named Mephibosheth is in this chapter too. Everyone counts with God.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -53,7 +53,7 @@ export default {
     { v: [1, 12], head: "King of everyone",
       text: "All the tribes ask David to be their king. He takes Jerusalem and makes it his city. He knows that God did this for His people, not just for him.",
       old: [
-        ["gill", "\"as a shepherd feeds his flock\""],
+        ["gill", "The king was to care for the people \"as a shepherd feeds his flock.\""],
       ],
       today: [{ who: "Willard Winter", say: "The people could see that God was with David, and they came together.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -74,7 +74,7 @@ export default {
     { v: [12, 23], head: "Dancing",
       text: "David tries again, the right way this time. He is so happy that he dances. His wife is ashamed of him, but he says that he did it for God.",
       old: [
-        ["gill", "Being chosen as king \"was a high honour conferred upon him, and required the utmost gratitude\""],
+        ["gill", "Being chosen as king \"was a high honour conferred upon him, and required the utmost gratitude.\""],
       ],
     },
   ],
@@ -83,21 +83,21 @@ export default {
       text: "David wants to build God a house. God says no, and then gives him something bigger: a family whose kingdom will last forever.",
       sides: { ask: "What does \"forever\" mean here?",
         share: "Christians agree that this promise leads to Jesus, who was born in David's family (Luke 1:32-33).",
-        differ: "Is Jesus on David's throne now, or is that still to come?",
+        differ: "One view says Jesus is already on David's throne, in heaven. The other says He will also rule on earth, from Jerusalem.",
         views: [
           { say: "Jesus is on David's throne now, in heaven", why: "Solomon built the temple, but only Jesus reigns forever. Peter tied this promise to His rising and to His place at God's right hand (Acts 2:30-36).", old: [] },
           { say: "Jesus will also rule from Jerusalem one day", why: "He is King already, but the promise was about a throne and a land on earth. So they expect Him to rule there when He returns.", old: [] },
         ] },
       old: [
-        ["meyer", "\"God has a reason in every No which He speaks\""],
-        ["gill", "God calls them \"my\" house, and \"my\" kingdom"],
+        ["meyer", "\"God has a reason in every No which He speaks.\""],
+        ["gill", "God calls them \"my\" house, and \"my\" kingdom."],
       ],
       today: [{ who: "Willard Winter", say: "When God says no, He has something better in mind for us.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [18, 29], head: "Who am I?",
       text: "David sits down in front of God and says thank you. He asks God to do just what He has promised.",
       old: [
-        ["spurgeon", "\"He loves to see His children bring them up to Him\""],
+        ["spurgeon", "\"He loves to see His children bring them up to Him.\""],
       ],
     },
   ],
@@ -105,7 +105,7 @@ export default {
     { v: [1, 14], head: "David wins",
       text: "God helps David everywhere he goes. The Bible doesn't hide how rough these wars were.",
       old: [
-        ["gill", "God \"covered his head in the day of battle\""],
+        ["gill", "God \"covered his head in the day of battle.\""],
       ],
     },
     { v: [15, 18], head: "A fair king",
@@ -118,8 +118,8 @@ export default {
     { v: [1, 13], head: "A seat at the table",
       text: "David looks for someone from Saul's family to be kind to, because of Jonathan. He finds Mephibosheth, who can't walk, and he eats with the king every day.",
       old: [
-        ["spurgeon", "\"the king could see in his face the features of the beloved Jonathan\""],
-        ["gill", "\"for Jonathan's sake, his dear friend, whose memory was precious to him\""],
+        ["spurgeon", "Mephibosheth had a place at the table because \"the king could see in his face the features of the beloved Jonathan.\""],
+        ["gill", "David did it \"for Jonathan's sake, his dear friend, whose memory was precious to him.\""],
       ],
       today: [{ who: "Willard Winter", say: "David kept his promise to Jonathan as soon as he could.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -128,7 +128,7 @@ export default {
     { v: [1, 19], head: "A kindness turned away",
       text: "David sends men to comfort a king whose father died. The king thinks that they are spies and shames them, and a war starts.",
       old: [
-        ["gill", "It was \"a friendly compliment of condolence on the death of his father\""],
+        ["gill", "It was \"a friendly compliment of condolence on the death of his father.\""],
       ],
       today: [{ who: "Willard Winter", say: "Joab told his men to be brave for their people, even with enemies on both sides.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -148,18 +148,18 @@ export default {
     },
   ],
   12: [
-    { v: [1, 14], head: "You are the man",
+    { v: [1, 14], head: "You are that man",
       text: "Nathan tells a story about a stolen lamb. David is angry, and then he learns that the story is about him. He tells God that he was wrong, and God forgives him.",
       old: [
-        ["gill", "God would \"never more bring it against him\""],
-        ["meyer", "Our sorry words are met by \"a love which, whilst it hates sin, has never ceased to yearn\""],
+        ["gill", "God would \"never more bring it against him.\""],
+        ["meyer", "Our sorry words are met by \"a love which, whilst it hates sin, has never ceased to yearn.\""],
       ],
       today: [{ who: "Willard Winter", say: "David was ready to punish someone else before he saw his own sin.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [15, 25], head: "David's little boy",
       text: "The baby gets sick and dies. David believes that he will go to him one day. Later Solomon is born, and God loves him.",
       old: [
-        ["gill", "David hoped to go \"to heaven and eternal happiness, where his soul was\""],
+        ["gill", "David hoped to go \"to heaven and eternal happiness, where his soul was.\""],
       ],
     },
     { v: [26, 31], head: "The war ends",
@@ -171,7 +171,7 @@ export default {
     { v: [1, 22], head: "Tamar is hurt",
       text: "Tamar's half brother does something terrible to her. She said no, and it wasn't her fault. David is angry, but he doesn't do anything about it, and he should have.",
       old: [
-        ["gill", "Tamar said that \"she would never freely yield\""],
+        ["gill", "Tamar said that \"she would never freely yield.\""],
       ],
       today: [{ who: "Willard Winter", say: "David hadn't lived well, and now his children were hurting each other.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -190,7 +190,7 @@ export default {
     { v: [25, 33], head: "Two more years",
       text: "Absalom comes back, but his father won't see him. After two years David finally kisses him.",
       old: [
-        ["gill", "The kiss was \"in token of his reconciliation to him\""],
+        ["gill", "The kiss was \"in token of his reconciliation to him.\""],
       ],
       today: [{ who: "Willard Winter", say: "It took a long time. Some hurts need time to heal.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -199,7 +199,7 @@ export default {
     { v: [1, 12], head: "Stealing hearts",
       text: "Absalom stands at the gate and tells people that he would be a better king. Little by little he turns them against his father.",
       old: [
-        ["gill", "Absalom did it \"in a private and clandestine manner\""],
+        ["gill", "Absalom did it \"in a private and clandestine manner.\""],
       ],
     },
     { v: [13, 37], head: "David runs away",
@@ -214,7 +214,7 @@ export default {
     { v: [1, 14], head: "Stones and mean words",
       text: "Shimei throws stones and says awful things. David won't let his men hurt him. Maybe God will turn it into something good.",
       old: [
-        ["gill", "David \"does not speak with assurance, yet with hope\""],
+        ["gill", "David \"does not speak with assurance, yet with hope.\""],
       ],
       today: [{ who: "Willard Winter", say: "David trusted that God could see what was happening to him.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -232,7 +232,7 @@ export default {
     { v: [15, 29], head: "Beds, bowls and bread",
       text: "A message reaches David just in time. Three kind men bring food, beds and everything his tired people need.",
       old: [
-        ["gill", "They came \"When he first came thither\""],
+        ["gill", "They came \"When he first came thither.\""],
       ],
     },
   ],
@@ -240,13 +240,13 @@ export default {
     { v: [1, 18], head: "Be gentle with him",
       text: "David begs his generals not to hurt Absalom. Absalom gets caught in a tree, and Joab kills him anyway.",
       old: [
-        ["gill", "\"his request is, that they would spare him\""],
+        ["gill", "David calls Absalom \"the young man,\" and \"his request is, that they would spare him.\""],
       ],
     },
     { v: [19, 33], head: "My son, my son",
       text: "Two men run with the news. David doesn't care that he won. He only wants to know about his son, and he cries that he wishes he had died in his place.",
       old: [
-        ["gill", "\"he was greatly troubled, distressed, and grieved\""],
+        ["gill", "David was a father first. \"He was greatly troubled, distressed, and grieved.\""],
       ],
       today: [{ who: "Willard Winter", say: "David wished that he could have died for his son. God loves us like that, and He did die for us.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -259,7 +259,7 @@ export default {
     { v: [16, 43], head: "People he meets on the way home",
       text: "David forgives Shimei, hears from Mephibosheth, and thanks an old man named Barzillai. The tribes start to argue again.",
       old: [
-        ["gill", "He tells Shimei \"that he should not die for that offence\""],
+        ["gill", "He tells Shimei \"that he should not die for that offence.\""],
       ],
       today: [{ who: "Willard Winter", say: "David knew how much God had forgiven him, so he forgave other people.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -272,7 +272,7 @@ export default {
     { v: [14, 26], head: "A wise woman saves her town",
       text: "Joab is about to break down a city wall. A wise woman talks to him, the trouble ends, and the city is safe.",
       old: [
-        ["gill", "\"she cried with a loud voice, upon the wall of the city\""],
+        ["gill", "One wise woman stopped a war. \"She cried with a loud voice, upon the wall of the city.\""],
       ],
       today: [{ who: "Willard Winter", say: "These were peaceful people, and a town like that is a blessing.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -311,7 +311,7 @@ export default {
     { v: [8, 39], head: "David's brave men",
       text: "Three men break through enemy lines to bring David a drink from Bethlehem's well. He pours it out for God, because they had risked their lives. The list ends with Uriah.",
       old: [
-        ["moody", "\"Shammah was fighting on the right side\""],
+        ["moody", "\"The patch of lentils was a small thing to fight for; but Shammah was fighting on the right side.\""],
       ],
       today: [{ who: "Willard Winter", say: "David didn't do it alone. God's work takes many helpers.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
@@ -320,13 +320,13 @@ export default {
     { v: [1, 14], head: "Counting soldiers",
       text: "David wants to know how big his army is, and then he feels bad about it. He asks God to forgive him and trusts God to be kind.",
       old: [
-        ["gill", "\"now he began to see the pride and haughtiness of his heart\""],
+        ["gill", "For months David hadn't felt that it was wrong. \"Now he began to see the pride and haughtiness of his heart.\""],
       ],
     },
     { v: [15, 25], head: "It has to cost me something",
       text: "Many people get sick and die, and David asks God to stop. A man offers him everything free, but David pays for it. Later the temple is built in this place.",
       old: [
-        ["gill", "David would \"give him as much for it as it was worth\""],
+        ["gill", "David would \"give him as much for it as it was worth.\""],
       ],
       today: [{ who: "Willard Winter", say: "David wouldn't give God something that had cost him nothing.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },

@@ -15,7 +15,7 @@ export default {
     { v: [1, 18], head: "Help from a friend",
       text: "Solomon knows that no house is big enough for God. King Hiram sends wood and a skilled worker.",
       old: [
-        ["gill", "The worker was sent \"to help and assist them in what they can\""],
+        ["gill", "The worker was sent \"to help and assist them in what they can.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says Solomon was building for the living God, not just for a name.", url: "https://enduringword.com/bible-commentary/2-chronicles-2/" }],
     },
@@ -24,7 +24,7 @@ export default {
     { v: [1, 17], head: "Building begins",
       text: "Solomon builds on the hill where Abraham once took Isaac, and where David met the angel. The inside is gold.",
       old: [
-        ["wesley", "\"at the death of Christ this veil was rent\""],
+        ["wesley", "A veil hid the holiest room. But \"at the death of Christ this veil was rent.\""],
       ],
       today: [{ who: "Robert E. Black", say: "The big winged figures were a sign of God's holy presence.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
     },
@@ -47,7 +47,7 @@ export default {
     { v: [1, 42], head: "Solomon's prayer",
       text: "Solomon gets down on his knees in front of everybody. He asks God to hear, to forgive and to help, and he doesn't forget people from other countries.",
       old: [
-        ["wesley", "\"This must be all our desire, all our hope, all our prayer, and all our plea\""],
+        ["wesley", "\"This must be all our desire, all our hope, all our prayer, and all our plea.\""],
       ],
       today: [{ who: "Robert E. Black", say: "One of the best things about this prayer is that it makes room for foreigners.", url: "https://www.abiblecommentary.com/thearkandthetemple.pdf" }],
     },
@@ -61,7 +61,7 @@ export default {
       text: "God promises that if His people are humble, pray and turn back to Him, He will hear and forgive. Christians love this promise. It was made to Israel first.",
       sides: { ask: "Who is this promise for?",
         share: "God spoke these words to Israel, about their temple and their land. Christians agree that God still hears people who are humble and turn to Him (James 4:6-10).",
-        differ: "Is this a promise only to Israel, or one that any nation can claim?",
+        differ: "One view says God made this promise to Israel and no one else. The other says any people can claim it.",
         views: [
           { say: "It was a promise to Israel only", why: "It belongs to God's covenant with Israel, about its temple and its land. No other nation has that covenant. We still learn what God is like, and churches can still repent.", today: [{ who: "Steve Bateman", say: "God made this promise to Israel, not to the United States. It still calls the church to repent.", url: "https://www.thegospelcoalition.org/article/god-promise-bless-america/" }], old: [] },
           { say: "Any people who humble themselves can claim it", why: "God doesn't change. If His people in any country humble themselves, pray and turn from evil, they can ask Him to heal their land too.", old: [] },
@@ -83,7 +83,7 @@ export default {
     { v: [1, 12], head: "A queen comes to see",
       text: "The queen of Sheba hears about Solomon and doesn't believe it until she sees it. She thanks God for him.",
       old: [
-        ["wesley", "Good things are sweeter when \"we can taste the kindness and good will of God\""],
+        ["wesley", "Good things are sweeter when \"we can taste the kindness and good will of God.\""],
       ],
     },
     { v: [13, 31], head: "Solomon's riches",
@@ -108,7 +108,7 @@ export default {
     { v: [18, 23], head: "A big family",
       text: "Rehoboam gives his sons jobs in different cities.",
       old: [
-        ["gill", "He put them \"in whose hands he could better trust them than in any other\""],
+        ["gill", "He put them \"in whose hands he could better trust them than in any other.\""],
       ],
     },
   ],
@@ -116,7 +116,7 @@ export default {
     { v: [1, 16], head: "When he got strong",
       text: "As soon as Rehoboam feels strong, he forgets God. Egypt attacks. The leaders say that God is right, and He goes easy on them.",
       old: [
-        ["gill", "He was \"trusting to his strength\""],
+        ["gill", "He was \"trusting to his strength.\""],
       ],
       today: [{ who: "Robert E. Black", say: "God was merciful to them one more time.", url: "https://www.abiblecommentary.com/theinvasionofisraelbyegypt.pdf" }],
     },
@@ -125,7 +125,7 @@ export default {
     { v: [1, 22], head: "Trapped",
       text: "Abijah's army is caught between two sides. They cry out to God and blow the trumpets, and God saves them.",
       old: [
-        ["gill", "\"God was with them and they need not be afraid\""],
+        ["gill", "\"God was with them and they need not be afraid.\""],
       ],
       today: [{ who: "Robert E. Black", say: "The trumpets and the shouting remind us of Jericho.", url: "https://www.abiblecommentary.com/theinvasionofisraelbyegypt.pdf" }],
     },
@@ -134,7 +134,7 @@ export default {
     { v: [1, 15], head: "Asa prays",
       text: "A huge army comes. Asa tells God that he has no strength of his own, and that he is counting on Him.",
       old: [
-        ["gill", "\"nothing can hinder from helping, his power being superior to all others\""],
+        ["gill", "Asa knew who he was asking for help. \"Nothing can hinder from helping, his power being superior to all others.\""],
         ["moody", "\"Confession of weakness. Confidence in His help.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik notes that a king could give the command, but he couldn't make anyone seek the LORD from the heart.", url: "https://enduringword.com/bible-commentary/2-chronicles-14/" }],
@@ -144,7 +144,7 @@ export default {
     { v: [1, 19], head: "A fresh start",
       text: "A prophet tells Asa not to give up. The people promise to look for God with all their hearts, and they are happy.",
       old: [
-        ["gill", "They came \"with all the demonstrations of joy and gladness imaginable\""],
+        ["gill", "They came \"with all the demonstrations of joy and gladness imaginable.\""],
       ],
       today: [{ who: "Robert E. Black", say: "When a king led the people well, it helped them to do what was right.", url: "https://www.abiblecommentary.com/kingjehoshaphat.pdf" }],
     },
@@ -153,7 +153,7 @@ export default {
     { v: [1, 14], head: "Asa forgets",
       text: "Asa is in trouble again, and this time he pays another king to help. A prophet tells him that God looks everywhere for people to help. Asa puts him in jail.",
       old: [
-        ["gill", "God is glad \"to protect and defend them who are sincere and upright in heart\""],
+        ["gill", "God is glad \"to protect and defend them who are sincere and upright in heart.\""],
       ],
       today: [{ who: "David Jeremiah", say: "God is looking over the whole world for people to strengthen, those whose hearts belong to Him.", url: "https://www.davidjeremiah.org/magazine/article/our-energy-supply-385" }, { who: "Robert E. Black", say: "When Asa was sick he went only to doctors and forgot to pray.", url: "https://www.abiblecommentary.com/kingjehoshaphat.pdf" }],
     },
@@ -162,7 +162,7 @@ export default {
     { v: [1, 19], head: "Teachers on the road",
       text: "Jehoshaphat sends teachers from town to town with the book of God's law.",
       old: [["truettq", "\"Amasiah put God's cause as the first thing in his life.\""], 
-        ["gill", "\"he walked in them with great pleasure and cheerfulness\""],
+        ["gill", "God's ways were a joy to Jehoshaphat. \"He walked in them with great pleasure and cheerfulness.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says God lifted Jehoshaphat up because he trusted God.", url: "https://enduringword.com/bible-commentary/2-chronicles-17/" }],
     },
@@ -180,7 +180,7 @@ export default {
     { v: [1, 11], head: "Fair judges",
       text: "A prophet tells Jehoshaphat that he was wrong to help Ahab. He goes back to work and picks judges who won't take gifts or play favorites.",
       old: [
-        ["gill", "His heart was set \"to seek his honour and glory\""],
+        ["gill", "His heart was set \"to seek his honour and glory.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says God didn't want this rebuke to crush Jehoshaphat, so He added a word of encouragement.", url: "https://enduringword.com/bible-commentary/2-chronicles-19/" }],
     },
@@ -189,7 +189,7 @@ export default {
     { v: [1, 19], head: "We don't know what to do",
       text: "Three armies are coming. Jehoshaphat prays in front of all the families, and he says that they don't know what to do, but they are looking to God.",
       old: [
-        ["gill", "\"therefore they had nothing to fear\""],
+        ["gill", "God said that the battle was His, and \"therefore they had nothing to fear.\""],
       ],
       today: [{ who: "Robert E. Black", say: "Jehoshaphat's prayer is worth reading slowly.", url: "https://www.abiblecommentary.com/ahabandjehoshaphat.pdf" }],
     },
@@ -218,7 +218,7 @@ export default {
     { v: [1, 21], head: "The boy king",
       text: "Jehoiada the priest makes a brave plan. Seven-year-old Joash is crowned, and the city is quiet again.",
       old: [
-        ["wesley", "When Jesus is king in a person's heart, \"all therein is quiet, and springs of joy are opened\""],
+        ["wesley", "When Jesus is king in a person's heart, \"all therein is quiet, and springs of joy are opened.\""],
       ],
       today: [{ who: "Robert E. Black", say: "It was the start of a new time for God's people, and a chance to grow.", url: "https://www.abiblecommentary.com/kingjehoram.pdf" }],
     },
@@ -227,7 +227,7 @@ export default {
     { v: [1, 16], head: "Joash fixes the temple",
       text: "As long as Jehoiada is alive, Joash does well. People are glad to put money in the box.",
       old: [
-        ["gill", "Jehoiada was \"the preserver of the king\""],
+        ["gill", "Jehoiada was \"the preserver of the king.\""],
       ],
     },
     { v: [17, 27], head: "He listens to the wrong people",
@@ -240,14 +240,14 @@ export default {
     { v: [1, 13], head: "Is it worth the money?",
       text: "Amaziah has already paid for soldiers when God says to send them home. He asks about the money. God can give him much more than that.",
       old: [
-        ["spurgeon", "\"To lose money is at no times pleasant\""],
+        ["spurgeon", "\"To lose money is at no times pleasant.\""],
       ],
       today: [{ who: "Robert E. Black", say: "God promised that he would win if he obeyed, but it was going to cost him a lot of money.", url: "https://www.abiblecommentary.com/thereignofjoashandtheriseandfallofamaziah.pdf" }],
     },
     { v: [14, 28], head: "Silly idols",
       text: "He brings home the idols of the people he just beat, and he worships them. Then he gets proud and loses.",
       old: [
-        ["gill", "\"since they could not save them, what help could he expect from them\""],
+        ["gill", "Amaziah brought home the gods of the people he had beaten. But \"since they could not save them, what help could he expect from them.\""],
       ],
     },
   ],
@@ -255,7 +255,7 @@ export default {
     { v: [1, 15], head: "God helped him",
       text: "Uzziah is king at sixteen. He looks for God, and things go well. He builds towers and loves farming.",
       old: [
-        ["gill", "He won \"by the help of God\""],
+        ["gill", "He won \"by the help of God.\""],
       ],
     },
     { v: [16, 23], head: "Then he got proud",
@@ -268,7 +268,7 @@ export default {
     { v: [1, 9], head: "A steady king",
       text: "Jotham does what is right and gets strong. The people around him keep doing wrong.",
       old: [
-        ["gill", "He \"walked as in the sight of God\""],
+        ["gill", "He \"walked as in the sight of God.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik calls it a relief to read of a king whose story doesn't end in disappointment.", url: "https://enduringword.com/bible-commentary/2-chronicles-27/" }],
     },
@@ -277,7 +277,7 @@ export default {
     { v: [1, 15], head: "Kindness from the other side",
       text: "Ahaz worships idols and loses a war. A prophet tells the winners to let the prisoners go. They give them clothes, food and shoes, and they put the weak ones on donkeys.",
       old: [
-        ["wesley", "\"you are undone, unless God shew you mercy\""],
+        ["wesley", "The prophet told the soldiers to show mercy to their prisoners, for \"you are undone, unless God shew you mercy.\""],
       ],
     },
     { v: [16, 27], head: "Ahaz won't turn back",
@@ -290,14 +290,14 @@ export default {
     { v: [1, 19], head: "Open the doors",
       text: "In his very first month Hezekiah opens the temple. It takes sixteen days to clean it.",
       old: [
-        ["wesley", "\"Those that begin with God, begin at the right end of their work\""],
+        ["wesley", "\"Those that begin with God, begin at the right end of their work.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says it takes a wise and godly person to admit that things have gone wrong and then act on it.", url: "https://enduringword.com/bible-commentary/2-chronicles-29/" }],
     },
     { v: [20, 36], head: "Singing again",
       text: "They worship with music and offerings, and everyone is glad, because it happened so fast.",
       old: [
-        ["gill", "They showed \"their sincere and cordial thankfulness\""],
+        ["gill", "They showed \"their sincere and cordial thankfulness.\""],
       ],
     },
   ],
@@ -318,8 +318,8 @@ export default {
     { v: [1, 21], head: "Piles of gifts",
       text: "The people give so much that it's stacked up in heaps. Hezekiah works for God with his whole heart.",
       old: [
-        ["spurgeon", "\"let it be done with all your heart\""],
-        ["gill", "He worked \"as in the presence of the omniscient God\""],
+        ["spurgeon", "If you want your work for Jesus to do well, \"let it be done with all your heart.\""],
+        ["gill", "He worked \"as in the presence of the omniscient God.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says Hezekiah didn't let the great Passover be a one-time event.", url: "https://enduringword.com/bible-commentary/2-chronicles-31/" }],
     },
@@ -328,15 +328,15 @@ export default {
     { v: [1, 23], head: "More are with us",
       text: "Assyria comes. Hezekiah tells the people to be brave, because God is on their side. He and Isaiah pray, and God saves the city.",
       old: [
-        ["gill", "\"though not in number, yet in power and might\""],
+        ["gill", "Hezekiah said that there was more on their side, \"though not in number, yet in power and might.\""],
       ],
       today: [{ who: "David Guzik", say: "Guzik says Hezekiah knew walls and water supplies could only do so much. Courage and trust in the LORD mattered too.", url: "https://enduringword.com/bible-commentary/2-chronicles-32/" }],
     },
     { v: [24, 33], head: "A proud heart",
       text: "Hezekiah gets well and gets proud. Then he is sorry. God lets him see what is in his own heart.",
       old: [
-        ["spurgeon", "\"Like the moon, we borrow our light\""],
-        ["gill", "It was so that he \"might know the pride lurking in his heart\""],
+        ["spurgeon", "\"Like the moon, we borrow our light.\""],
+        ["gill", "It was so that he \"might know the pride lurking in his heart.\""],
       ],
     },
   ],
@@ -344,7 +344,7 @@ export default {
     { v: [1, 20], head: "Even Manasseh",
       text: "Manasseh does terrible things. Then he is dragged off to Babylon, and there he prays. God hears him and brings him home. Nobody is too far gone.",
       old: [
-        ["gill", "God was \"gracious and merciful in forgiving his sins\""],
+        ["gill", "God was \"gracious and merciful in forgiving his sins.\""],
       ],
       today: [{ who: "Robert E. Black", say: "People thought Manasseh's prayer was very important, and they wrote it down.", url: "https://www.abiblecommentary.com/hezekiahandthepassover.pdf" }],
     },
@@ -357,7 +357,7 @@ export default {
     { v: [1, 13], head: "A young king looks for God",
       text: "At sixteen Josiah starts to look for God. At twenty he starts to clean out the idols.",
       old: [
-        ["gill", "He began \"to pray unto him, to seek after the knowledge of him\""],
+        ["gill", "He began \"to pray unto him, to seek after the knowledge of him.\""],
       ],
     },
     { v: [14, 33], head: "The book is found",
@@ -375,7 +375,7 @@ export default {
     { v: [20, 27], head: "Josiah doesn't listen",
       text: "He goes into a battle that wasn't his, and he dies. Jeremiah writes sad songs for him.",
       old: [
-        ["gill", "Many people \"were sincere in their mourning\""],
+        ["gill", "Many people \"were sincere in their mourning.\""],
       ],
     },
   ],
@@ -383,7 +383,7 @@ export default {
     { v: [1, 21], head: "God kept sending messengers",
       text: "God felt sorry for His people and sent one prophet after another. They made fun of them. At last Babylon burned the city and took them away.",
       old: [
-        ["gill", "God was \"like the master of a family, solicitous for the good of it\""],
+        ["gill", "God was \"like the master of a family, solicitous for the good of it.\""],
       ],
     },
     { v: [22, 23], head: "You can go home",

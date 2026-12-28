@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_mjl_ps22: { text: "Psalm 22, Queen Esther and Us, My Jewish Learning", url: "https://www.myjewishlearning.com/article/psalm-22-queen-esther-and-us/" },
   web_bm_cyrus: { text: "The Cyrus Cylinder, British Museum", url: "https://www.britishmuseum.org/collection/object/W_1880-0617-1941" },
   web_psalm2: { text: "Psalm 2, Wikipedia", url: "https://en.wikipedia.org/wiki/Psalm_2" },
   web_laments: { text: "What are the Psalms of Lament? Bible Hub", url: "https://biblehub.com/q/what_are_the_psalms_of_lament.htm" },
@@ -276,7 +277,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     views: [
       ["\"They have pierced\"", "Many follow the oldest Greek translation and a Dead Sea Scrolls fragment, which read \"they pierced (or dug) my hands and my feet,\" a striking picture of crucifixion centuries before it was used.", ["craigie", "vangemeren", "kidner"]],
       ["\"Like lions\"", "The standard Hebrew text reads \"like a lion, my hands and my feet,\" a broken phrase that some read as lions mauling; translators who follow it often still see the psalm as pointing to Christ's suffering.", ["wilson"]],
+      ["How some Jewish readers hear this psalm", "One Jewish tradition says that Queen Esther prayed these words on her way to see the king, when she felt that God had left her. Some Jewish communities read the psalm at Purim, the feast that remembers her. Christians hear it as the prayer of Jesus on the cross (Matthew 27:46).", ["web_mjl_ps22"], true],
     ],
+    differ: "The old copies don't match. One reading has hands and feet pierced, which sounds like the cross. The other has a lion.",
     common: "All agree the Gospels use Psalm 22 to describe Jesus' death, and that the psalm moves from abandonment to worldwide praise.",
     bg: [["Psalm 22 at the cross", "Jesus cried the first line from the cross in Aramaic: \"Eli, Eli, lema sabachthani?\" (Matthew 27:46; Mark 15:34). The Gospels also see the mocking crowd (22:7-8) and the dividing of His clothes by lot (22:18; John 19:24) in this psalm. It ends in praise.", "strong", ["craigie", "kidner"]]],
     w: [["עָזַב", "azab", "H5800", "to forsake, abandon", "\"My God, my God, why have You forsaken me?\" (22:1). It is the cry of one who still says \"my God\" even when God feels far away.", ["halot", "vangemeren"]]],
@@ -677,9 +680,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     why: "Psalm 58 is one of the imprecatory psalms, which ask God to judge enemies in strong language. Believers have long asked how to read them.",
     whySrc: ["kidner", "wilson"],
     views: [
-      ["Prayers for God's justice", "Many see them as honest cries that hand vengeance over to God rather than taking it oneself, longing for evil to be stopped, as in Romans 12:19.", ["kidner", "vangemeren"]],
-      ["Honest prayers we learn from", "Others stress that they show the real anger of the oppressed and teach us to bring even our anger to God, while Jesus also calls us to love and pray for enemies.", ["wilson", "tate"]],
-    ],
+      ["Christians can still pray these psalms", "They hand revenge over to God and ask Him to stop evil. Paul says the same: leave it to God (Romans 12:19).", ["kidner", "vangemeren"]],
+      ["They show real anger, but Jesus gives a better way", "They teach us to bring even our anger to God. But Jesus tells us to love our enemies and pray for them (Matthew 5:44), so we shouldn't ask for their harm.", ["kidner", "vangemeren"]]],
+    differ: "One view says Christians can still pray these psalms, because they ask God to bring justice. The other says Jesus gave us a better way, which is to pray for our enemies.",
     common: "All agree these psalms leave judgment in God's hands and that Christians read them in light of Jesus' command to love enemies.",
     bg: [["Rulers who will not listen", "Psalm 58 speaks to unjust rulers, called \"gods\" or \"mighty ones,\" who should be judging rightly. They are like a cobra that will not listen to the snake charmer (58:4-5). The psalm ends sure that \"there is surely a God who judges the earth!\" (58:11).", "good", ["tate", "kidner"]]],
     refs: [["ROM.12", "Romans 12:19", "Vengeance is Mine"], ["MAT.5", "Matthew 5:44", "Love your enemies"], ["REV.6", "Revelation 6:10", "How long, O Lord, until You judge"]],
@@ -955,6 +958,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["Human judges", "Many read the \"gods\" as Israel's rulers and judges, who stood in God's place to give justice; Jesus' use in John 10:34-35 fits this reading.", ["kidner", "vangemeren"]],
       ["Heavenly beings", "Others see them as spiritual powers in God's heavenly council who were given authority over nations and abused it, comparing Deuteronomy 32:8 and Daniel 10.", ["tate"]],
     ],
+    differ: "One view says the \"gods\" are human judges. The other says they are spiritual beings.",
     common: "All agree the psalm shows God as the supreme Judge who demands justice for the weak and will judge all who rule unjustly.",
     bg: [["God among the \"gods\"", "God stands in the assembly and judges the \"gods\" who have judged unjustly (82:1-2). Readers differ on whether these are human judges and rulers or heavenly powers. Jesus quoted 82:6, \"I have said you are gods?\" in a debate with His opponents (John 10:34-36).", "good", ["tate", "kidner"]]],
     refs: [["JHN.10", "John 10:34-36", "Jesus quotes Psalm 82"], ["ISA.1", "Isaiah 1:17", "Defend the orphan"]],
@@ -1238,7 +1242,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     ],
     bg: [["Four rescues", "Psalm 107 opens Book 5 with four pictures of people in trouble: lost travelers, prisoners, the sick and sailors in a storm. Each time \"they cried out to the LORD in their trouble,\" and He saved them. Sailors on the Sea of Galilee saw Jesus do just what 107:29 says.", "good", ["allen", "kidner"]]],
     w: [["גָּאַל", "ga'al", "H1350", "to redeem", "To buy back or rescue a family member as their close relative. \"Let the redeemed of the LORD say so\" (107:2).", ["halot", "allen"]]],
-    refs: [["MRK.4", "Mark 4:39", "Hush, be still"], ["LUK.4", "Luke 4:18", "Release to the captives"]],
+    refs: [["MRK.4", "Mark 4:39", "Silence! Be still!"], ["LUK.4", "Luke 4:18", "Release to the captives"]],
   },
   108: {
     intro: "David combines parts of two earlier psalms (57:7-11 and 60:5-12). \"My heart is steadfast, O God; I will sing.\" \"Be exalted, O God, above the heavens.\" \"With God we will perform with valor.\"",
@@ -1576,6 +1580,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["Honest grief handed to God", "Many read these lines as the raw cry of people who had seen their own children killed, asking God to repay Babylon as the prophets foretold (Isaiah 13:16), rather than taking revenge themselves.", ["kidner", "allen"]],
       ["Recorded, not commanded", "Others stress that Scripture faithfully records these feelings without approving them as models, and that Jesus teaches love for enemies, so the psalm shows how deep the wound was.", ["wilson", "vangemeren"]],
     ],
+    differ: "One view says it is right to give God a prayer this angry. The other says the Bible records it without telling us to pray this way.",
     common: "All agree the psalm shows the deep pain of exile, and that Christians bring such anger to God and read it in light of the cross.",
     bg: [
       ["By the rivers of Babylon", "Babylon was crossed by the Euphrates and many canals. The exiles hung up their harps on the poplar trees and could not sing the LORD's song in a foreign land (137:1-4). The psalm's bitter ending is an honest cry, handed to God, about the violence they had suffered (137:7-9).", "strong", ["allen", "kidner"]],

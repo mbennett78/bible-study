@@ -72,7 +72,7 @@
     <button class="icon-btn gear-btn" id="gearBtn" data-view="settings" aria-label="Settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 5.6L10.6 2.9L13.4 2.9L13.7 5.6L15.3 6.3L17.4 4.6L19.4 6.6L17.7 8.7L18.4 10.3L21.1 10.6L21.1 13.4L18.4 13.7L17.7 15.3L19.4 17.4L17.4 19.4L15.3 17.7L13.7 18.4L13.4 21.1L10.6 21.1L10.3 18.4L8.7 17.7L6.6 19.4L4.6 17.4L6.3 15.3L5.6 13.7L2.9 13.4L2.9 10.6L5.6 10.3L6.3 8.7L4.6 6.6L6.6 4.6L8.7 6.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu: look, graphics and features">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Show or hide parts of the app">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></svg>
     </button>
     </div>
@@ -96,12 +96,6 @@
     <div class="margin-head">
       <strong id="marginTitle">Learning path</strong>
       <button class="quiet-link close-x" id="marginClose" aria-label="Close My Bible">✕ Close</button>
-    </div>
-    <div class="margin-quick" aria-label="Quick links">
-      <button type="button" data-margin-go="notes">📝<span>My notes</span></button>
-      <button type="button" data-margin-go="journal">📔<span>Journal</span></button>
-      <button type="button" data-open-games data-margin-go="">🎡<span>Games</span></button>
-      <button type="button" data-margin-go="settings">⚙️<span>Settings</span></button>
     </div>
     <div class="margin-key"><span class="st done">✓</span> Done <span class="st part">◐</span> Started <span class="st none">○</span> Not yet</div>
     <div id="marginBody"></div>
@@ -168,8 +162,10 @@
       </div>
       <p class="visit-line" id="visitLine"></p>
       <details class="book-intro" id="bookIntro" hidden></details>
-      <div id="passageArt" hidden></div>
-      <article class="reader" id="reader" aria-live="polite"></article>
+      <div class="story-row">
+        <div id="passageArt" hidden></div>
+        <article class="reader" id="reader" aria-live="polite"></article>
+      </div>
       <div id="flourish"></div>
       <button type="button" class="mark-read" id="markRead">
         <span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark chapter completed</span>
@@ -230,7 +226,7 @@
     <section id="view-books" class="view" aria-label="Books" hidden>
       <div id="studyScene"></div>
       <h1>My reading</h1>
-      <p class="muted mybible-sub">Tap any book, then a chapter, to read it. Chapters you finish are checked off here.</p>
+      <p class="muted mybible-sub">Chapters you finish are checked off here.</p>
       <button class="mybible-go" id="myBibleGo"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Keep reading</strong><small id="myBibleGoRef">John 1</small></span><span aria-hidden="true">›</span></button>
       <button class="mybible-go find-go" id="findGo"><span class="mbg-icon" aria-hidden="true">🔍</span><span><strong>Find a verse</strong><small>By what it's about, or the words you remember</small></span><span aria-hidden="true">›</span></button>
       <div class="segments" role="tablist">
@@ -251,7 +247,7 @@
       <div data-seg-panel="favorites" hidden><div id="verseMarksList"></div><div id="favList"></div></div>
       <div data-seg-panel="journal" hidden>
         <div id="diaryToday"></div>
-        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><button type="button" class="small" data-print-choose="journal">☑ Choose what to print</button><span class="muted small-print">A little book with a title page, one page for each day, and that day's verse at the bottom. Print it, or save it as a PDF.</span></div>
+        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><button type="button" class="small" data-print-choose="journal">☑ Choose what to print</button></div>
         <label class="notes-find journal-find"><span class="sr-only">Search my journal</span><input id="journalSearch" type="search" placeholder="🔍 Search my journal" autocomplete="off"></label>
         <div id="journalList"></div>
       </div>
@@ -260,14 +256,14 @@
     <!-- Sermons -->
     <section id="view-sermons" class="view" aria-label="Sermons" hidden>
       <h1>Sermons</h1>
-      <p class="muted">Watch church from home, live or whenever you like. Tap a church to see its newest video.</p>
+      <p class="muted">Tap a church to see its newest video.</p>
       <div id="sundayPage"></div>
     </section>
 
     <!-- My Notes -->
     <section id="view-notes" class="view" aria-label="My Notes" hidden>
       <h1>My Notes</h1>
-      <p class="muted mybible-sub">Tap a note to change or print it. Tap its 🗑, or swipe it left, to delete it.</p>
+      <p class="muted mybible-sub">Tap a note to change or print it.</p>
       <div id="notesLockSlot"></div>
       <button type="button" class="wr-add" data-quick-note>＋ New note</button>
       <button type="button" class="written-go" data-written>📑 Everything I've written</button>
@@ -360,7 +356,6 @@
       <details class="card set-part">
         <summary><h2>Button color</h2><small data-now="buttons">The big buttons</small></summary>
         <div class="qm-chips btn-colors" id="lookButtons"></div>
-        <p class="muted small-print">The color of the big buttons, like Continue and Read aloud.</p>
       </details>
 
       <!-- Reading: what happens on the Read page -->
@@ -413,18 +408,18 @@
         <button class="small" id="loadVersions">Check my plan for versions</button>
         <div id="extraVersions" class="extra-versions" hidden>
           <h3 class="extra-head">Versions the family can switch to</h3>
-          <p class="muted small-print">Everything that's on shows in the version button at the top of the Read page for everyone. Each person picks their own favorite there, or in Settings, under Bible version.</p>
+          <p class="muted small-print">Everyone in the family can choose from the versions that are on.</p>
           <div id="extraVersionList"></div>
         </div>
         <p class="muted small-print" id="extraVersionsNow"></p>
         <label class="field">ESV key <span class="muted">(optional)</span>
           <span class="key-row"><input id="esvKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"><button type="button" class="small" id="saveEsvKey">Save</button></span>
         </label>
-        <p class="muted small-print">Signed in as the family organizer, tapping Save shares the ESV key with the whole family. Family members never see it, and keys are never put in backups. Until an ESV key is saved, everyone reads the NASB and the other versions as usual, and the ESV simply doesn't appear in the version switch.</p>
+        <p class="muted small-print">Saving turns on the ESV for the whole family. They never see the key.</p>
         <details class="share-key" id="shareKeyBox">
           <summary>Invite a brother or sister</summary>
           <p class="small-print"><strong>To add someone to your family, use the Family code below instead.</strong></p>
-          <p class="muted small-print">This makes an invite link for their own phone or iPad. It sets up the app with their name and the look you pick. Your Bible key is never in the link: each person gets their own free key from API.Bible (API.Bible's rules don't allow sharing one), and the app shows them how, step by step, in about 5 minutes. Send it by text or email.</p>
+          <p class="muted small-print">For someone outside your family. The link sets up the app with their name and the look you pick. Your Bible key is never in it: the app helps them get their own free one.</p>
           <label class="field">Their name <span class="muted">(optional)</span><input id="shareName" type="text" autocomplete="off" placeholder="Their first name"></label>
           <label class="field">Start them in this look
             <select id="shareLook"><option value="">Let them choose</option></select>
@@ -474,7 +469,7 @@
           <button class="small" id="lockClear">Remove passcode</button>
         </div>
         </div>
-        <p class="muted small-print">The passcode hides what you lock on screen, so nobody else using this device can read, change or delete it here. It isn't encryption: someone with your unlocked device and technical know-how could still reach the saved text.</p>
+        <p class="muted small-print">This hides your writing from others using this device. It isn't encryption: someone with technical know-how could still reach it.</p>
       </details>
 
       <!-- Family tools: only the organizer and coordinators see this button -->
@@ -490,7 +485,7 @@
       <h2 class="settings-group" id="sg-buddy" tabindex="-1">Buddy</h2>
       <details class="card set-part" id="buddyCard" open>
         <summary><h2 data-find="buddy bigger smaller rename hide">Name, size, show or quiet him</h2><small data-now="buddy">What he does</small></summary>
-        <p class="muted small-print">Tap him any time to ask a question. Drag him anywhere you like, and he stays there.</p>
+        <p class="muted small-print">Tap him to ask a question. Drag him anywhere.</p>
         <div id="buddyToggles"></div>
       </details>
 
@@ -521,7 +516,6 @@
 
       <details class="card set-part tour-card-settings">
         <summary><h2>Take the tour</h2><small>A short, friendly look around</small></summary>
-        <p class="muted small-print">Take it as often as you like.</p>
         <button type="button" class="big-btn" data-tour>🧭 Take the tour</button>
       </details>
 
@@ -545,7 +539,7 @@
 
       <details class="card set-part" id="backupCard">
         <summary><h2>Backup file</h2><small>Save or bring back your progress</small></summary>
-        <p class="muted small-print">Save your progress to a file, then open it on your other device. Bible keys come from your family sign-in, not this file.</p>
+        <p class="muted small-print">Save a file here, then open it on your other device.</p>
         <div class="row">
           <button class="small" id="exportBtn">Save backup file</button>
           <label class="small button-like">Restore from file<input id="importFile" type="file" accept="application/json" hidden></label>
@@ -604,17 +598,12 @@
   </dialog>
 
   <!-- Quick menu: look, graphics and which features to show -->
-  <dialog id="quickMenu" aria-label="Menu">
+  <dialog id="quickMenu" aria-label="Show or hide">
     <div class="picker-head">
       <span></span>
-      <h2>Menu</h2>
+      <h2>Show or hide</h2>
       <button class="quiet-link close-x" id="menuClose" aria-label="Close the menu">✕ Close</button>
     </div>
-    <div class="qm-nav">
-      <button data-go-view="home">Home</button><button data-go-view="read">Read</button><button data-go-view="path">Bible study</button><button data-go-view="notes">📝 My notes</button><button data-go-view="settings">Settings</button><button type="button" class="games-entry" id="qmGames">🎲 Bible games</button><button data-tour>🧭 Take the tour</button>
-    </div>
-    <p class="muted small-print">To change the look or pictures, go to Settings, under Look.</p>
-    <h3 class="qm-h">Show or hide</h3>
     <div id="qmToggles"></div>
   </dialog>
 

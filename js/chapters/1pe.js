@@ -89,8 +89,12 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["When being a Christian was hard", "In AD 64 a big fire burned much of Rome, and the emperor Nero blamed the Christians for it. The Roman writer Tacitus tells about it. Peter may have written near that time. Peter's own letter talks about neighbors who spoke badly of Christians and insulted them (4:4, 14). Peter tells them they are not alone.", "good", ["web_tacitus", "bible4"]],
       ["The old crowd", "Public feasts for the gods meant wine, parades and parties that ran late into the night. Many of these believers used to go along (4:3). When they stopped, old friends were surprised and then unkind (4:4). It was one of the everyday costs of following Jesus, long before anyone was arrested for it.", "good", ["cam_1pe_4"]],
     ],
-    views: [["Good news for people who have died (4:6)", "Many scholars think Peter means Christians who heard the good news while they were alive and have died since then. They are safe with God. Others connect this verse with the time between Jesus' death and His resurrection, when He was among the dead and brought them good news.", ["jobes", "schreinerP", "web_ccc632"]],
+    why: "Peter says the good news was preached even to those who are now dead (4:6). Readers ask when they heard it.",
+    views: [
+      ["They heard it while they were alive", "These were Christians who believed the good news and have died since then. They are safe with God.", ["jobes", "schreinerP", "web_ccc632"]],
+      ["They heard it after they had died", "Between His death and His resurrection, Jesus was among the dead and told them the good news. This view connects the verse with 3:19.", ["jobes", "schreinerP", "web_ccc632"]],
       ["Teaching in the spirit world (3:19 and 4:6)", "Members of the Church of Jesus Christ of Latter-day Saints believe that between His death and His resurrection Jesus sent messengers to teach people who had died without hearing the good news. They also draw on their own scripture, Doctrine and Covenants 138.", ["web_dc138"]]],
+    differ: "The question is when these people heard the good news. One view says while they were still alive. Another says after they had died, from Jesus Himself. Latter-day Saints say it is still being taught to those who have died.",
     w: [["Christian", "Christianos", "G5546", "Christian, a follower of Christ", "A nickname outsiders gave believers, first in Antioch (Acts 11:26). It appears only three times in the New Testament.", ["bdag", "jobes"]]],
     refs: [["PRO.10", "Proverbs 10:12", "Love covers all transgressions"], ["ROM.12", "Romans 12:6-13", "Gifts and hospitality"], ["ACT.5", "Acts 5:41", "Rejoicing to suffer for His name"]],
   },

@@ -56,16 +56,23 @@
 | `js/screens/completed.js` | Checking a chapter off as completed, the sign at the top, and Undo |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
+| `js/buddy/buddybank.js`, `js/buddy/common-questions.js` | Buddy's saved answers, used when the month's questions run out or there's no internet: the app's own notes, places, word meanings and checked questions |
 | `js/core/books.js` | The 66 books: USFM id, name, chapter count |
 | `js/screens/account-changes.js` | Changing the sign-in email, signing out everywhere, and deleting an account |
-| `js/screens/sermon-player.js` | Plays a church's YouTube videos inside the app, with a small window on the other pages |
+| `js/screens/sermon-player.js` | Plays YouTube videos (sermons and the video library) inside the app, with a small window on the other pages |
 | `js/screens/sunday-sermons.js` | Sermons: the family's private list of churches, read from Supabase |
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
+| `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
+| `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and Find a setting |
+| `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
+| `img/` | Pictures, one folder per kind; [img/README.md](../img/README.md) says what is where |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |
 | `js/art/painting-motion.js` | Birds, mist, lights and petals laid over the painted looks, only with Lively pictures |
 | `js/art/picture-book.js`, `scenery.js`, `pages-*.js`, `styles/picture-book.css`, `img/kids/` | Picture books for the kids' look: painted characters in drawn places, a few pages per story. Each story fetches only its own pictures |
+| `js/screens/story-pages.js` | Turning a kids' storybook page by page, with its verses under the picture |
+| `js/screens/lively.js` | Small extra motion in Lively pictures; pictures nobody can see hold still |
 | `js/art/moving-*.js`, `styles/moving-stories.css` | Bible stories that move in the kids' look, built from layers that only slide and fade |
 | `sw.js` | Service worker: caches the app shell for offline use, never touches saved data |
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
@@ -133,7 +140,7 @@ backup and export.
   imported `let` can only be changed by the file that owns it.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
-- With no build step, a first visit fetches about 120 small files (under 1 MB). After that the service
+- With no build step, a first visit fetches about 150 small files (about 1 MB). After that the service
   worker opens the app from the device. Loading the games only when they are opened would trim the
   first visit further.
 - Verse-by-verse notes sit one book to a file (`js/verses`), and each book loads only when it is

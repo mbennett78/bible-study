@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 5], head: "In the beginning was the Word",
       text: "John starts before Bethlehem, before the world was made. Jesus was already there. He was with God, and He was God. Everything was made through Him, and no darkness has ever put out His light.",
+      agree: "Jesus was there before the world was made, and He is God.",
       old: [
         ["fourfold", "He was \"not going before nor coming after God, but with Him at the beginning.\""],
         ["moody", "\"God heard\" is the Word, \"God felt\" is the life, and \"God seen\" is the light."],
@@ -16,6 +17,7 @@ export default {
     },
     { v: [14, 18], head: "He lived among us",
       text: "The Word became a person we could see and touch, \"full of grace and truth.\" No one has seen God, and Jesus shows us what He is like.",
+      agree: "Jesus became a real person, and He shows us what God is like.",
       old: [
         ["johnson", "\"The Word assumed a human form and became incarnate as the child of Mary.\""],
         ["fourfold", "His glory \"was not in pomp and worldly grandeur.\""],
@@ -30,8 +32,9 @@ export default {
       text: "John sees Jesus coming and points. Lambs had been given for sins for hundreds of years. This is the Lamb who takes away the sin of the world.",
       old: [],
     },
-    { v: [35, 42], head: "Come, and you will see",
+    { v: [35, 42], head: "Come and see",
       text: "Two men follow Jesus, and He asks what they are looking for. They stay all day. Then Andrew runs to get his brother, and that is how Peter meets Jesus.",
+      agree: "When we find something this good, we want to share it.",
       old: [["truettq", "\"The bringing of a soul to Jesus is the highest achievement possible to a human life.\""], 
         ["moody", "\"Christ's first words to his disciples\" were \"What seek ye?\" and His last were \"Follow me.\""],
         ["gill", "Andrew showed \"great affection to his brother.\""],
@@ -48,6 +51,7 @@ export default {
   2: [
     { v: [1, 12], head: "The wine runs out",
       text: "At a wedding, the family is about to be embarrassed. Mary tells Jesus, and then she tells the servants to do whatever He says. He quietly makes far more wine than they need, and it is the best of the day.",
+      agree: "Jesus cared about a family's trouble, and His first sign helped His friends to believe.",
       old: [
         ["moody", "\"It is good to run short that we may be driven to Christ with our necessity.\""],
         ["fourfold", "Mary's words \"will prove of untold profit to us if we obey them.\""],
@@ -57,11 +61,16 @@ export default {
     },
     { v: [13, 17], head: "My Father's house",
       text: "Jesus finds a market in the temple and drives it out. He cares about the place where people come to meet with God.",
-      old: [],
+      agree: "God's house is for meeting with God, not for making money.",
+      old: [
+        ["clarke", "He noticed that only John tells about \"the casting out of the sheep and oxen.\""],
+        ["mhenry", "He says that Jesus wants \"all who come to him\" to \"reform their hearts and lives.\""],],
     },
     { v: [18, 25], head: "This temple",
       text: "They ask for a sign. \"Destroy this temple, and in three days I will raise it up.\" He means His own body, and His friends understand that only after He is alive again.",
+      agree: "The temple that Jesus meant was His own body, and He rose on the third day.",
       old: [
+        ["mhenry", "\"We know what is done by men; Christ knows what is in them.\""],
         ["johnson", "\"The sign that he would give the Jewish nation was his Resurrection.\""],
       ],
     },
@@ -82,6 +91,7 @@ export default {
     },
     { v: [16, 21], head: "God so loved the world",
       text: "God gave His Son because He loves us. He didn't send Him to condemn the world but to save it. The light has come, and we can step into it.",
+      agree: "God sent His Son because He loves the world.",
       old: [
         ["johnson", "\"There is no sweeter verse in the Bible.\""],
         ["fourfold", "\"Luther calls this verse\" the \"Bible in miniature.\""],
@@ -102,6 +112,7 @@ export default {
   4: [
     { v: [1, 15], head: "Living water",
       text: "Jesus is tired and thirsty, and He asks a Samaritan woman for a drink. Most men wouldn't have spoken to her. Then He offers her a drink of something that never runs out.",
+      agree: "Jesus gives a life that never runs out, and He offered it to someone whom others avoided.",
       old: [
         ["moody", "She \"was interested in the water business; so Christ spoke to her about that.\""],
         ["johnson", "\"The great gift of God\" is \"Christ himself, God's unspeakable gift.\""],
@@ -110,6 +121,7 @@ export default {
     },
     { v: [16, 26], head: "In spirit and truth",
       text: "Jesus knows her whole story, and He keeps talking with her. She asks which mountain is the right one. He says that God is looking for people who worship Him from the heart. Then He tells her who He is.",
+      agree: "Jesus knew all about her, and He was still glad to talk with her.",
       old: [
         ["moody", "\"She asked in ignorance, and He met her in mercy.\""],
         ["johnson", "God \"is everywhere present.\""],
@@ -117,6 +129,7 @@ export default {
     },
     { v: [27, 38], head: "She left her water jar",
       text: "She runs to tell the town, and she forgets her jar. The disciples are worried about lunch. Jesus tells them to look up, because the fields are ready.",
+      agree: "She couldn't keep the good news to herself.",
       old: [
         ["fourfold", "\"To publish Christ is one of the first impulses of those who feel Christ's gracious power.\""],
         ["gill", "\"Come, go along with me, and see him,\" he hears her say."],
@@ -125,10 +138,14 @@ export default {
     },
     { v: [39, 42], head: "We have heard for ourselves",
       text: "Many people believe because of what she said. Then they spend two days with Jesus and know it for themselves. They call Him \"the Savior of the world.\"",
-      old: [],
+      agree: "Jesus didn't come for one group only. He is the Savior of the world.",
+      old: [
+        ["jfb", "\"These Samaritans were the foundation of the Church afterwards built up there.\""],
+        ["clarke", "Jesus is Savior, he says, \"Not of the Jews only, but of the Samaritans, and of the whole Gentile world.\""],],
     },
     { v: [43, 54], head: "Your son lives",
       text: "A worried father has walked all day to find Jesus. Jesus only gives him a sentence to take home. He believes it, and his boy got better at that very hour.",
+      agree: "Jesus only had to say the word, even from far away.",
       old: [
         ["gill", "He hears Jesus say, \"leave it with me, I will take care of it.\""],
         ["fourfold", "\"His words take effect without regard to distance.\""],
@@ -155,6 +172,7 @@ export default {
     },
     { v: [31, 47], head: "The Scriptures point to Me",
       text: "John spoke for Jesus, and so do His works, His Father and Moses. It is possible to study the Bible for years and miss the One it is about. He wants us to come to Him.",
+      agree: "The Bible is meant to lead us to Jesus.",
       old: [
         ["gill", "\"Christ is no accuser of men.\""],
         ["johnson", "The Scriptures were \"full of testimony of Christ.\""],
@@ -184,10 +202,10 @@ export default {
       text: "Jesus says that He is what we are really hungry for. \"The one who comes to Me I will never drive away.\"",
       sides: { ask: "How do people come to Jesus?",
         share: "Christians agree that we could never find our own way to God, that the Father draws people to His Son, and that Jesus turns away no one who comes.",
-        differ: "Will everyone the Father draws surely come, or can a person say no?",
+        differ: "Calvinists say everyone the Father draws will surely come. Arminians, and many who use neither name, say a person can say no.",
         views: [
-          { say: "Everyone the Father draws will come", why: "God chose His people in love and gave them to His Son. No one comes unless He draws them, and none of them will be lost.", today: [{ who: "John Piper", say: "The Father gives people to Jesus first. That is why they come.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [["gill", "By \"all\" Jesus doesn't mean \"every individual of mankind.\""]] },
-          { say: "God draws everyone, and each person can say yes or no", why: "Verse 45 says how He draws, by teaching. Jesus also said that He would draw everyone to Himself (John 12:32). The first move is God's, and the answer is ours.", today: [{ who: "Jack Cottrell", say: "God's drawing is real and we need it, but He draws all people, and we can refuse.", url: "https://jackcottrell.com/john-665-and-calvinism/" }], old: [["johnson", "There are \"the human will to come and the divine drawing.\""]] },
+          { say: "Calvinist view: Everyone the Father draws will come", why: "God chose His people in love and gave them to His Son. No one comes unless He draws them, and none of them will be lost.", today: [{ who: "John Piper", say: "The Father gives people to Jesus first. That is why they come.", url: "https://www.desiringgod.org/articles/five-reasons-to-embrace-unconditional-election" }], old: [["gill", "By \"all\" Jesus doesn't mean \"every individual of mankind.\""]] },
+          { say: "Arminian view, and others: God draws everyone, and each person can say yes or no", why: "Verse 45 says how He draws, by teaching. Jesus also said that He would draw everyone to Himself (John 12:32). The first move is God's, and the answer is ours.", today: [{ who: "Jack Cottrell", say: "God's drawing is real and we need it, but He draws all people, and we can refuse.", url: "https://jackcottrell.com/john-665-and-calvinism/" }], old: [["johnson", "There are \"the human will to come and the divine drawing.\""]] },
         ] },
       old: [
         ["moody", "Bread is \"the commonest article of food on our tables.\""],
@@ -199,8 +217,9 @@ export default {
         ["gill", "He reads it as eating \"spiritually by faith.\""],
       ],
     },
-    { v: [60, 71], head: "To whom shall we go?",
+    { v: [60, 71], head: "To whom would we go?",
       text: "Many people decide that this is too hard, and they leave. Jesus asks the twelve if they want to go too. Peter doesn't say that he understands it all. He says there is nobody else like Jesus.",
+      agree: "Even when it's hard to understand, there is nobody else like Jesus to go to.",
       old: [
         ["johnson", "\"If we should turn from Christ, to whom should we go?\""],
         ["gill", "Peter was \"full of zeal for him, and love to him.\""],
@@ -255,7 +274,7 @@ export default {
       text: "Jesus says that they will know who He is when He has been lifted up. He is never alone, because He always does what pleases His Father.",
       old: [],
     },
-    { v: [31, 47], head: "The truth will make you free",
+    { v: [31, 47], head: "The truth will set you free",
       text: "Freedom comes from staying with what Jesus says. If the Son sets you free, you really are free. Jesus is speaking here to a group who wanted Him dead. These words must never be used against Jewish people. Jesus and His first followers were Jewish.",
       old: [
         ["johnson", "\"The way to know the truth is to obey the truth.\""],
@@ -263,7 +282,7 @@ export default {
       ],
       today: [{ who: "Mark Copeland", say: "This line is often quoted about politics. In its setting, Jesus is talking about a deeper freedom, which is freedom from sin.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn8_31.htm" }],
     },
-    { v: [48, 59], head: "Before Abraham was, I am",
+    { v: [48, 59], head: "Before Abraham was born, I am",
       text: "Jesus doesn't say \"I was.\" He says \"I am,\" the name God had given Moses at the burning bush. They understand Him, and they pick up stones.",
       old: [
         ["fourfold", "\"I am,\" he says, \"marks timeless existence.\""],
@@ -273,6 +292,7 @@ export default {
   9: [
     { v: [1, 5], head: "Whose fault is it?",
       text: "The disciples see a blind man and want to know who sinned. Jesus says it was nobody's fault. He sees somebody God is about to help.",
+      agree: "When someone suffers, it doesn't mean that they did something wrong.",
       old: [
         ["johnson", "\"We are not justified in asserting that the sufferer is a sinner.\""],
         ["moody", "Jesus \"revealed himself to people without sight.\""],
@@ -309,6 +329,7 @@ export default {
     },
     { v: [11, 21], head: "The good shepherd",
       text: "A hired man runs when the wolf comes. The good shepherd gives his life for the sheep. He has other sheep as well, from every nation, and He will bring them together into one flock.",
+      agree: "Jesus is the good shepherd, and He gave His life for His sheep.",
       old: [
         ["johnson", "\"This title, applied to Jehovah,\" is one that Jesus \"here applies to himself.\""],
         ["gill", "Jesus was the one \"to whom the care of all his sheep\" was given."],
@@ -316,11 +337,11 @@ export default {
       ],
       today: [{ who: "Paul T. Butler", say: "The Shepherd knows us better than we know ourselves, even the hurts and hopes that nobody else sees. The hard part for us is trusting Him to lead.", url: "https://archive.org/details/TheGospelOfJohnVol2" }],
     },
-    { v: [22, 30], head: "No one will snatch them",
+    { v: [22, 30], head: "No one can snatch them",
       text: "It is winter, at the Feast of Dedication. Jesus says that His sheep hear His voice, and that no one can pull them out of His hand or His Father's. \"I and the Father are one.\"",
       sides: { ask: "What does this promise mean?",
         share: "Christians agree that nothing and no one is strong enough to take us from Jesus, that eternal life is His gift, and that His sheep listen to Him and follow.",
-        differ: "Both agree that no one can take us from Jesus. They differ on whether we can walk away ourselves.",
+        differ: "Both agree that no one can take us from Jesus. The first view says we can't walk away and be lost. The second says we can. Calvinists and many Baptists hold the first. Many Arminians and many in Churches of Christ hold the second.",
         views: [
           { say: "A true believer can never be lost", why: "Eternal life doesn't end. Both the Son and the Father are holding on, and that holds us even against ourselves.", today: [{ who: "Adrian Rogers", say: "Satan can't snatch a believer from God's hand. If he could, he would have done it already.", url: "https://www.lwf.org/daily-devotions/satan-cannot-snatch-you" }], old: [["gill", "This life of grace \"issues in eternal life.\""]] },
           { say: "A believer is safe while following Jesus, but can choose to leave", why: "No enemy can take us away. But His sheep are the ones who keep listening and following, and He doesn't force anyone to stay.", today: [{ who: "Wes McAdams", say: "This is a promise about outside enemies. It doesn't say that we can't walk away.", url: "https://www.radicallychristian.com/p/can-christians-lose-their-salvation-what-does-the-bible-say" }], old: [["johnson", "The promise is \"to his sheep.\""]] },
@@ -337,6 +358,7 @@ export default {
   11: [
     { v: [1, 16], head: "The one You love is sick",
       text: "Two sisters send for Jesus, and He waits two days. It isn't because He doesn't care. John says that He loved all three of them. He is going to do something bigger than they asked.",
+      agree: "Jesus loved this family. He waited because He was going to show God's glory.",
       old: [
         ["johnson", "\"Death shall not prevail, but God shall be glorified.\""],
         ["moody", "Raising Lazarus is \"a parable of spiritual life.\""],
@@ -344,12 +366,15 @@ export default {
     },
     { v: [17, 27], head: "I am the resurrection and the life",
       text: "Martha is hurting, and she tells Jesus so. She believes that her brother will rise someday. Jesus tells her that the resurrection is standing in front of her.",
+      agree: "Jesus has power over death, and people who believe in Him will live.",
       old: [
+        ["jfb", "\"The believer's death shall be swallowed up in life.\""],
         ["gill", "Her words show \"much faith, but with a mixture of weakness.\""],
       ],
     },
     { v: [28, 37], head: "Jesus wept",
       text: "Jesus knows what He is about to do, and He cries anyway. He doesn't hurry past anybody's sadness.",
+      agree: "Jesus truly shared their sadness, even though He knew what He was about to do.",
       old: [
         ["johnson", "It is \"the shortest verse in the Bible and one of the most touching.\""],
         ["fourfold", "He was there \"as a friend.\""],
@@ -358,6 +383,7 @@ export default {
     },
     { v: [38, 44], head: "Lazarus, come forth",
       text: "Lazarus has been dead for four days. Jesus prays out loud so that the people will believe, and then He calls him by name. Lazarus walks out, still wrapped up.",
+      agree: "Jesus brought Lazarus back to life.",
       old: [
         ["gill", "He was \"now made alive, and raised up, and set on his feet.\""],
       ],
@@ -371,6 +397,7 @@ export default {
   12: [
     { v: [1, 11], head: "The house was filled with the smell",
       text: "Mary pours out perfume worth a year's pay on Jesus' feet. Judas complains about the waste. Jesus takes her side. She has understood what is coming.",
+      agree: "Mary did what she could to show her love, and Jesus took her side.",
       old: [
         ["gill", "He hears Jesus say, \"do not disturb her in what she does.\""],
       ],
@@ -402,6 +429,7 @@ export default {
   13: [
     { v: [1, 11], head: "He washed their feet",
       text: "Jesus knows that everything is in His hands, and He uses those hands to wash dirty feet. Even Judas's feet. Peter can't stand it, until Jesus tells him that he needs it.",
+      agree: "Jesus is Lord, and He served His friends. He wants us to serve each other.",
       old: [
         ["fourfold", "It was \"at once an example of humility and a symbol of the purification.\""],
         ["moody", "\"You may wash the saints' feet, but not with scalding water.\""],
@@ -412,7 +440,7 @@ export default {
       text: "If our Lord got down on His knees to serve, none of us is too important to do it.",
       sides: { ask: "Should Christians still wash each other's feet?",
         share: "Christians agree that Jesus gave us an example, that no job is beneath us, and that love shows itself in serving.",
-        differ: "Did Jesus mean the act itself, or what the act stood for?",
+        differ: "One view says Jesus wants churches to wash feet. The other says He wants us to serve, and washing feet was His example.",
         views: [
           { say: "Yes, churches should really wash feet", why: "Jesus said to do as He had done. Some churches do it at their regular worship, and many do it on the Thursday before Easter.", old: [] },
           { say: "No, He meant that we should serve each other humbly", why: "Washing feet was a needed kindness when people walked dusty roads in sandals. We obey Him by doing the humble jobs people need now.", today: [{ who: "Wayne Jackson", say: "Foot washing was the everyday kindness of that time. The lasting lesson is humble service.", url: "https://christiancourier.com/articles/did-jesus-institute-ceremonial-feet-washing" }], old: [] },
@@ -429,6 +457,7 @@ export default {
     },
     { v: [31, 35], head: "A new commandment",
       text: "\"Love one another. As I have loved you.\" He says that this is how people will know that we belong to Him. He doesn't say it will be by our winning arguments.",
+      agree: "People should be able to tell that we follow Jesus by how we love each other.",
       old: [
         ["johnson", "\"Such love as Christ commanded was new.\""],
         ["gill", "He speaks \"as parents, when they take their leave of their children.\""],
@@ -445,6 +474,7 @@ export default {
   14: [
     { v: [1, 7], head: "A place for you",
       text: "They are frightened, and Jesus comforts them. There is plenty of room in His Father's house, and He is getting a place ready. Thomas says that they don't know the way. Jesus says, \"I am the way, and the truth, and the life.\"",
+      agree: "Jesus is getting a place ready for His people, and He is the way there.",
       old: [
         ["gill", "\"I will take you up with me to heaven.\""],
         ["moody", "Those who look for heaven \"will live as though they were already in heaven.\""],
@@ -466,6 +496,7 @@ export default {
     },
     { v: [25, 31], head: "My peace I give to you",
       text: "He is hours away from the cross, and He is giving peace away. It isn't like the world's peace, which depends on how things are going.",
+      agree: "Jesus gave His friends peace as He was leaving them.",
       old: [
         ["gill", "It was \"the best legacy he could leave them.\""],
         ["johnson", "It was \"a parting benediction.\""],
@@ -476,6 +507,7 @@ export default {
   15: [
     { v: [1, 11], head: "Stay close to the vine",
       text: "A branch doesn't strain to grow grapes. It stays joined to the vine. Jesus asks us to stay close to Him in the same way. For verse 6, on whether a branch can be lost, see Scholars and views in chapter 10.",
+      agree: "Everything good in us comes from staying close to Jesus.",
       old: [
         ["johnson", "\"Every disciple is a branch of the Vine.\""],
         ["moody", "\"Fruitful branches bend low.\""],
@@ -485,6 +517,7 @@ export default {
     },
     { v: [12, 17], head: "I have called you friends",
       text: "Nobody can love more than by giving his life for his friends. That is what He is about to do, and He calls us His friends.",
+      agree: "Jesus showed the greatest love when He gave His life for His friends.",
       old: [
         ["johnson", "\"Their service is not bondage, but that of love.\""],
         ["gill", "Laying down one's life is \"the highest instance of love among men.\""],
@@ -492,13 +525,16 @@ export default {
     },
     { v: [18, 27], head: "If they don't like you",
       text: "Some people didn't like Jesus, so we shouldn't be surprised if they don't always like us. We won't be alone in it, because the Helper is coming.",
-      old: [],
+      agree: "Some people will turn against us for following Jesus, and He went through it first.",
+      old: [
+        ["mhenry", "\"A malicious, spiteful, envious spirit, is not the spirit of Christ, but of the world.\""],],
       today: [{ who: "Voddie Baucham", say: "Don't be surprised when following Jesus is unpopular. He was hated first, and He went through it out of love for us.", url: "https://learn.ligonier.org/podcasts/ask-ligonier/how-can-christians-patiently-endure-the-hatred-of-the-world" }],
     },
   ],
   16: [
     { v: [1, 15], head: "He will guide you",
       text: "It is hard to believe that it is better for Jesus to go. But when He goes, the Holy Spirit comes, and He can be with all of them everywhere. He will show them the truth a bit at a time.",
+      agree: "It was hard to believe, but it was good for them that Jesus went, because the Holy Spirit would come.",
       old: [
         ["johnson", "\"What seemed then a crushing sorrow was a real blessing.\""],
         ["moody", "Much of the Bible is \"invisible until the time is ripe.\""],
@@ -512,6 +548,7 @@ export default {
     },
     { v: [25, 33], head: "I have overcome the world",
       text: "He tells them honestly that they will have trouble. He also tells them to take heart. He has already won.",
+      agree: "We will have trouble, but Jesus has already won.",
       old: [
         ["johnson", "\"The world can only afflict for a season; it is a conquered world.\""],
       ],
@@ -521,12 +558,15 @@ export default {
   17: [
     { v: [1, 5], head: "Jesus prays for Himself",
       text: "He looks up and talks to His Father. He says what eternal life is, and it is knowing God.",
+      agree: "Eternal life means knowing God and the One He sent.",
       old: [
+        ["mhenry", "When we pray, he says, we can \"call God as we hope to find him.\" Jesus calls Him Father."],
         ["johnson", "\"They key to that knowledge is faith and love.\""],
       ],
     },
     { v: [6, 19], head: "Jesus prays for His friends",
       text: "They have let Him down before, and they will again tonight. He tells His Father that they belong to Him. He doesn't ask for them to be taken out of the world. He asks for them to be kept safe in it.",
+      agree: "Jesus asked His Father to keep His friends safe in the world, not to take them out of it.",
       old: [
         ["gill", "\"He had much work for them to do, by preaching the Gospel.\""],
         ["moody", "He calls this the \"true conception\" of being separate, to be kept from evil and not taken from the world."],
@@ -535,6 +575,7 @@ export default {
     },
     { v: [20, 26], head: "Jesus prays for us",
       text: "This is the part about you. Jesus prays for everyone who will ever believe, and what He asks is that we will be one. When Christians love each other across their differences, His prayer is being answered.",
+      agree: "Jesus prayed for everyone who would ever believe in Him, and He asked for them to be one.",
       old: [
         ["johnson", "\"This is a prayer for the unity of the saints.\""],
         ["gill", "\"They are converted by the same Spirit.\""],
@@ -562,6 +603,7 @@ export default {
     },
     { v: [28, 40], head: "What is truth?",
       text: "Pilate asks if He is a king. Jesus says that His kingdom isn't like the ones here. Pilate asks what truth is, and then he walks out without waiting. Background tells about a scrap of these very verses, copied long ago.",
+      agree: "The truth was standing right in front of Pilate.",
       old: [
         ["johnson", "\"Truth sat embodied and bound before him.\""],
         ["moody", "In Latin the letters of Pilate's question can be moved around to answer it, \"It is the man who is before you.\""],
@@ -572,7 +614,9 @@ export default {
   19: [
     { v: [1, 16], head: "Behold, the Man",
       text: "Soldiers dress Jesus up as a king to make fun of Him. Pilate says over and over that He has done nothing wrong. He is afraid of losing his job, so he gives in.",
+      agree: "Pilate knew that Jesus had done nothing wrong, and he gave in anyway.",
       old: [
+        ["mhenry", "\"We deserved to have been condemned, but Christ was condemned for us.\""],
         ["johnson", "Pilate, \"it is probable, hoped to arouse pity.\""],
       ],
     },
@@ -582,6 +626,7 @@ export default {
     },
     { v: [25, 27], head: "Behold, your mother",
       text: "Even on the cross, Jesus makes sure that His mother will be looked after.",
+      agree: "Even while He was dying, Jesus took care of His mother.",
       old: [
         ["johnson", "\"In his mortal agony, Jesus does not forget his bereaved mother.\""],
         ["gill", "He \"showed a concern for her temporal, as well as for her eternal good.\""],
@@ -589,6 +634,7 @@ export default {
     },
     { v: [28, 37], head: "It is finished",
       text: "It isn't a cry of giving up. The work He came to do is done. John was there, and he tells us so in order that we will believe.",
+      agree: "Jesus finished what He came to do.",
       old: [
         ["gill", "He means \"the whole will of God.\""],
         ["fourfold", "\"He had come, had ministered, had suffered, and had conquered.\""],
@@ -609,6 +655,7 @@ export default {
     },
     { v: [11, 18], head: "Mary!",
       text: "She thinks He is the gardener, until He says her name. He sends her to tell the others. She is the first to say, \"I have seen the Lord.\"",
+      agree: "Jesus is alive. He knew Mary's name, and He sent her to tell the others.",
       old: [
         ["fourfold", "It was \"the same name by which he used to call her.\""],
         ["gill", "Christ \"can call them by name.\""],
@@ -619,7 +666,7 @@ export default {
       text: "The doors are locked, and suddenly Jesus is there. He doesn't scold them for running away. He gives them peace, and a job to do.",
       sides: { ask: "What does verse 23 say about forgiving sins?",
         share: "Christians agree that only God can forgive sins, that forgiveness comes through Jesus, and that He sent His followers out with that good news.",
-        differ: "Does the church announce God's forgiveness, or did Jesus also give some ministers the authority to forgive in His name?",
+        differ: "One view says the church only announces God's forgiveness. The other, held by Catholics, says Jesus also gave priests the authority to forgive in His name.",
         views: [
           { say: "The church announces it, and God does the forgiving", why: "All His followers can promise that God forgives anyone who turns to Him. No one needs a priest in between.", old: [["fourfold", "They were to \"go forth and proclaim its provisions.\""]] },
           { say: "Priests forgive in Jesus' name, with authority He gave", why: "Catholic and Orthodox Christians, and some others, believe that He gave this to the apostles to pass on. They hear these words when they confess their sins to a priest.", old: [] },
@@ -628,6 +675,7 @@ export default {
     },
     { v: [24, 31], head: "My Lord and my God",
       text: "Thomas missed it, and he wants to see for himself. Jesus comes back for him, and doesn't turn him away for asking. Then He gives a blessing to all of us who haven't seen Him and still believe. John says that this is why he wrote his book.",
+      agree: "Jesus was kind to Thomas, and Thomas believed.",
       old: [
         ["moody", "\"Thomas was an honest doubter.\""],
         ["fourfold", "\"If his doubts were heaviest, his confession of faith was fullest.\""],
@@ -639,6 +687,7 @@ export default {
   21: [
     { v: [1, 14], head: "Come and have breakfast",
       text: "They have fished all night and caught nothing. Someone on the beach tells them where to throw the net. It is Jesus, and He has a fire going and breakfast ready.",
+      agree: "Jesus was really alive. He cooked breakfast, and they ate it with Him.",
       old: [
         ["moody", "\"Who but a fisherman would have counted the fish?\""],
         ["fourfold", "\"He had not come to buy, but to supply.\""],
@@ -648,13 +697,17 @@ export default {
     },
     { v: [15, 19], head: "Do you love Me?",
       text: "Peter had said three times, beside a fire, that he didn't know Jesus. Now, beside another fire, Jesus asks him three times if he loves Him. Each time He gives him work to do. Peter is forgiven, and he is trusted.",
+      agree: "Jesus forgave Peter, and He trusted him with important work.",
       old: [
+        ["mhenry", "\"If we would try whether we are Christ's disciples indeed, this must be the enquiry, Do we love him?\""],
         ["gill", "\"He did not interrupt them whilst they were eating.\""],
       ],
     },
     { v: [20, 25], head: "You follow Me",
       text: "Peter wants to know what will happen to John. Jesus tells him not to worry about that. We each have our own road to walk with Him. John ends by saying that the world couldn't hold all the books it would take to tell everything Jesus did.",
+      agree: "Each of us has our own way to follow Jesus, and we don't need to compare.",
       old: [
+        ["clarke", "He says that the last line, about all the books, is \"a very strong eastern expression.\""],
         ["johnson", "It shows \"how little comparatively of the words and works of that wonderful life have been recorded.\""],
       ],
     },

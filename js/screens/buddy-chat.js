@@ -1,5 +1,6 @@
 // The chat with the study buddy: questions, answers and his mood while talking.
 import { BUDDY_ACTIONS, BUDDY_SVG, buddyCommand, seat } from "../buddy/buddy.js";
+import { bankAnswer, careFirst, freshStart } from "../buddy/buddybank.js";
 import {
   ASK_MEMORY,
   FORGET_ALL,
@@ -15,6 +16,8 @@ import {
 } from "../buddy/buddygrow.js";
 import { guideAnswer, seasonNow, timeAnswer } from "../buddy/buddyguide.js";
 import { askHelper, helperStatus } from "../core/auth.js";
+import { fetchNotes, loadBookNotes } from "../content/notes.js";
+import { loadVerseNotes } from "../content/verse-notes.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc, pick } from "../core/dom.js";
 import { MIC, SPEAKER, SPEAKER_ON, TALK_ICON } from "../core/icons.js";
@@ -26,7 +29,9 @@ import { quest } from "./games.js";
 import { revealSetting } from "./settings-layout.js";
 import { explainMic, hush, micTrouble } from "./microphone.js";
 import { railMode, showView } from "./navigation.js";
-import { openChapter } from "./reader.js";
+import { loadPlaces } from "./places.js";
+import { notesFor, openChapter } from "./reader.js";
+import { refButton, scanRefs } from "./scripture-links.js";
 import { easterOf } from "./seasonal-prayers.js";
 
 // The chat uses only the family's shared Bible helper, paid for by the family's prepaid AI credits
@@ -80,19 +85,67 @@ let chatBusy = false;
 const HELPER_SAYS = {
   signin: "Please sign in first (Settings, then Account) so I can answer you here.",
   setup: "The built-in helper isn't turned on yet. Whoever set up the app can switch it on.",
-  monthly:
-    "The family has used all of this month's questions, so I'm resting until the 1st. These questions are a gift for the family.",
-  credits: "The family's question credits are used up for now. These questions are a gift for the family.",
-  offline: "I couldn't connect. Check your internet and try again.",
   refused:
     "I'm not able to help with that one. Try asking another way, or talk it over with someone you trust.",
   busy: "I'm a little busy right now. Please try again in a minute.",
 };
 
+// Why he is answering from his saved answers, for the times the AI helper can't. Used-up credits
+// have no date, because they come back only when the family adds more.
+const BANK_SAYS = {
+  monthly: () =>
+    `I've used up this month's questions, so my answers are limited until ${freshStart()}. Until then I'll use my saved ones.`,
+  shared: () =>
+    `What's left of this month's questions is saved for the rest of the family. Until ${freshStart()}, I'll use my saved answers with you.`,
+  credits: () => "The family's questions are used up for now, so I'll use my saved answers.",
+  offline: () => "I can't connect to the internet, so I'll use my saved answers.",
+};
+let bankTold = ""; // the reason he gave last, so he says each one only once
+
+// Says why his answers are limited, once.
+function tellLimited(why) {
+  if (bankTold === why) return;
+  bankTold = why;
+  chatBubble("them", BANK_SAYS[why](), "notice");
+}
+
+// Looks for an answer in the app's own notes and checked questions. Null when nothing fits.
+const findSaved = (q) =>
+  bankAnswer(q, {
+    here: store.get("last"),
+    refs: scanRefs(q),
+    notesFor: async (book, chapter) => {
+      await Promise.all([loadBookNotes(book), loadVerseNotes(book, fetchNotes)]);
+      return notesFor(book, chapter);
+    },
+    loadPlaces: async () => (await loadPlaces())?.places,
+  }).catch(() => null);
+
+// Shows a saved answer, with buttons to its passages. When there is none, he says so instead of
+// guessing.
+function showSaved(found, why) {
+  tellLimited(why);
+  const later = why === "monthly" || why === "shared" ? `on ${freshStart()}` : "later";
+  const say =
+    found?.say ||
+    `I don't have a saved answer for that one, and I don't want to guess. Please ask me again ${later}.`;
+  const row = chatBubble("them", say);
+  if (found?.refs?.length) {
+    const list = Object.assign(document.createElement("div"), { className: "chat-refs" });
+    list.innerHTML = found.refs
+      .map((r) => `<div>${refButton(r)}${r.about ? ` ${esc(r.about)}` : ""}</div>`)
+      .join("");
+    row.querySelector(".chat-bubble").append(list);
+    row.scrollIntoView({ block: "nearest" });
+  }
+  buddySpeak(say);
+}
+
 // Sends a question to the AI helper and shows the answer. Step by step:
 //   1. Show the question's "thinking" bubble and have Buddy look something up.
 //   2. Send the conversation, along with the chapter being read.
-//   3. Show the answer, or a kind explanation if it couldn't be had.
+//   3. Show the answer. If the month's questions are used up or there's no internet, look in his
+//      saved answers. Otherwise explain kindly.
 async function askBuiltIn(q) {
   const { book, chapter } = store.get("last");
   const ver = (versionList().find(([v]) => v === store.get("version")) || ["", "NASB"])[1];
@@ -121,6 +174,8 @@ async function askBuiltIn(q) {
     mood: buddy.feeling(),
     day: buddy.today(),
   });
+  const limited = Boolean(BANK_SAYS[r?.error]);
+  const saved = limited ? await findSaved(q) : null;
   wait.remove();
   buddy.thinking(false);
   chatAnswered();
@@ -128,6 +183,7 @@ async function askBuiltIn(q) {
   $("#partnerGo").disabled = false;
   // It answered: tidy the text and show it
   if (r && r.text) {
+    bankTold = "";
     // The helper can ask him to act something out: [[do:dance]] at the end of its answer.
     let doIt = null;
     const text = String(r.text)
@@ -147,26 +203,26 @@ async function askBuiltIn(q) {
   }
   // It didn't answer: take the question back out, and say why in plain words
   chatTurns.pop();
-  const why = r?.error || "busy";
-  chatBubble(
-    "them",
-    why === "shared"
-      ? `You've had your ${r.per_person || 100} questions this month and some extras. What's left is saved so everyone else in the family gets their ${r.per_person || 100} too. Your questions come back on the 1st.`
-      : HELPER_SAYS[why] || HELPER_SAYS.busy,
-  );
+  if (limited) showSaved(saved, r.error);
+  else chatBubble("them", careFirst(q) || HELPER_SAYS[r?.error] || HELPER_SAYS.busy);
 }
 
 // Once a session, when the family has used 70% of the month's helper budget.
 let helperWarned = false;
 
-// Says once that the family's questions for this month are running low.
+// Says once that the family's questions for this month are running low, or used up.
 function helperWarning(s) {
-  if (helperWarned || !s || !s.warn) return;
+  if (helperWarned || !s) return;
+  if (s.ok === false && BANK_SAYS[s.why]) {
+    helperWarned = true;
+    tellLimited(s.why);
+    return;
+  }
+  if (!s.warn) return;
   helperWarned = true;
-  const each = s.per_person || 100;
   chatBubble(
     "them",
-    `Heads up: the family has used most of this month's Bible helper questions. Everyone is still guaranteed ${each} a month${typeof s.mine === "number" ? ` (you've asked ${s.mine})` : ""}. Extra questions past that are first come, first served, and everything resets on the 1st.`,
+    `Heads up: we're getting close to this month's question limit. It starts fresh on ${freshStart()}.`,
     "notice",
   );
 }

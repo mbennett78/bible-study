@@ -114,6 +114,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["A sign of the Messiah", "Many read the crowning as a symbolic act pointing to a coming Branch who unites king and priest, which the New Testament sees in Jesus (Hebrews 7).", ["baldwin", "boda"]],
       ["About Zerubbabel and Joshua working together", "Others note the crown was kept in the temple as a memorial (6:14) and see the sign first about the governor and priest sharing leadership in harmony (6:13), with a fuller hope beyond them.", ["smithR", "boda"]],
     ],
+    differ: "One view says the crown points to the Messiah, who is both king and priest. The other says it was first about two leaders of that day, Zerubbabel and Joshua.",
     common: "Both readings agree the passage promises a coming ruler who will build God's house and bring peace.",
     bg: [["A crown for the high priest", "Zechariah is told to make a crown and set it on Joshua the high priest, saying, \"Here is a man whose name is the Branch... He will be a priest on His throne\" (6:12-13). Priest and king were usually separate; here they are joined in one.", "good", ["boda", "baldwin"]]],
     w: [["צֶמַח", "tsemach", "H6780", "Branch, sprout", "A title for the coming King from David's line (Jeremiah 23:5; Zechariah 3:8). Christians see Jesus as both Priest and King.", ["halot", "smithR"]]],
@@ -190,6 +191,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["Matthew blends two prophets", "Many hold that Matthew combines Zechariah 11 with Jeremiah's potter and field passages (Jeremiah 18-19, 32) and names the more prominent prophet, a known Jewish practice.", ["boda", "baldwin"]],
       ["Jeremiah heads the scroll", "Others note that some ancient lists placed Jeremiah first among the prophets, so his name could stand for the whole prophetic collection.", ["smithR"]],
     ],
+    differ: "One view says Matthew joined two prophets and named the better-known one. The other says \"Jeremiah\" was a name for all the books of the prophets.",
     common: "All agree Zechariah's thirty pieces of silver thrown to the potter are fulfilled in Judas's betrayal money buying a potter's field.",
     bg: [["Thirty pieces of silver", "The shepherd is paid thirty shekels of silver, an insulting wage, and throws it to the potter in the house of the LORD (11:12-13). Matthew sees this fulfilled when Judas's money was used to buy the potter's field (Matthew 27:9-10).", "strong", ["boda", "baldwin"]]],
     refs: [["MAT.26", "Matthew 26:15", "Thirty pieces of silver"], ["MAT.27", "Matthew 27:3-10", "The potter's field"], ["EXO.21", "Exodus 21:32", "The price of a slave"], ["JHN.10", "John 10:11-13", "The good shepherd and the hired hand"]],
@@ -234,6 +236,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
       ["A future, literal fulfillment", "Some read the chapter as describing events at Christ's return, when He stands on the Mount of Olives and reigns on earth.", ["smithR"]],
       ["A picture of God's final victory", "Others read the battle, the split mountain and the flowing waters as rich prophetic pictures, drawn from earlier Scripture, of God's complete victory and the new creation described in Revelation 21-22.", ["baldwin", "boda"]],
     ],
+    differ: "One view says this will happen just as written, with Jesus reigning on earth. The other says it is a picture of God winning completely.",
     common: "All agree the chapter promises that the LORD will defeat every enemy, reign over all the earth and make everything holy.",
     bg: [
       ["Holy to the LORD", "In Zechariah's final picture, even the bells on the horses and the cooking pots in Jerusalem will be inscribed \"Holy to the LORD\" (14:20-21), words once engraved only on the high priest's turban (Exodus 28:36). Everything ordinary will be set apart for God.", "good", ["boda", "baldwin"]],
