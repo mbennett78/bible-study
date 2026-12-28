@@ -25,7 +25,7 @@ export const FEATURES = [
   {
     id: "diary",
     label: "Daily life journal",
-    hint: "A dated page for each day, and the keepsake journal book, in Journal",
+    hint: "A dated page for each day, and your journal as a book, in Journal",
   },
   {
     id: "buddy",

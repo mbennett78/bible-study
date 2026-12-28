@@ -2,58 +2,71 @@
 // chapters, or one by one. Opened by any button with data-print-choose="notes", "journal" or "both".
 import { BOOKS } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
-import { store } from "../core/store.js";
-import { journalLocked, notesLocked, openEntries, unlockForm } from "./journal-lock.js";
-import { KIND, NOTE_KINDS, dayLabel, dayOf, entryLabel, onDay } from "./journal.js";
+import {
+  BOOK_TITLES,
+  DESIGNS,
+  LETTERS,
+  bookDesign,
+  bookLetters,
+  isNote,
+  lockedWords,
+  printBook,
+  writtenEntries,
+} from "./journal-book.js";
+import { unlockForm } from "./journal-lock.js";
+import { dayLabel, dayOf, entryLabel } from "./journal.js";
 import { defaultHeading } from "./my-notes.js";
-import { keyRef } from "./my-reading.js";
 import { printEntries } from "./note-paper.js";
 import { chaptersOf } from "./note-passages.js";
 import { groupOf, tileName } from "./passage-picker.js";
 
 const sheet = document.createElement("dialog");
 
+// The order to start with: a journal by date, notes by book and chapter.
+const USUAL_ORDER = { journal: "date", notes: "book", both: "usual" };
+
 // What is chosen just now.
 //   what:  "notes", "journal" or "both"
-//   from:  "all", "books" or "each"
-//   order: "date" or "book"
+//   from:  "all", "books", "each", or one of the PARTS below
+//   order: "date", "book" or "usual" (the journal by date, then notes by book and chapter)
 //   books: each book picked, with its chapters; an empty set means the whole book
 //   each:  the entries ticked one by one
-const start = (what) => ({ what, from: "all", order: "date", books: new Map(), each: new Set() });
+//   look:  "olive" or "trad" (the book, in one of its designs) or "plain" (closer together, saves paper)
+//   letters: "hand" or "typed", for the book
+// "asBook" is for someone already looking at the book, who wants the same pages on paper.
+const start = (what, asBook = what !== "notes") => ({
+  what,
+  from: "all",
+  order: USUAL_ORDER[what],
+  look: asBook ? bookDesign() : "plain",
+  letters: bookLetters(),
+  books: new Map(),
+  each: new Set(),
+});
 let choice = start("notes");
 
 const TITLES = { notes: "My Notes", journal: "My Journal", both: "My Notes and Journal" };
 
-// Journal pages from before entries existed (a day's page, a chapter's page), in the shape of an entry.
-const olderPages = () => [
-  ...store.allDiary().map((d) => ({
-    ...d,
-    id: `day-${d.day}`,
-    kind: "day",
-    created: onDay(d.day, d.created || `${d.day}T12:00:00`),
-  })),
-  ...store.allJournal().map((j) => ({
-    ...j,
-    id: `chapter-${j.key}`,
-    kind: "day",
-    title: `Thoughts on ${keyRef(j.key).name}`,
-    ref: j.key,
-    created: j.created || j.updated,
-  })),
+// The parts of a journal that can be printed by themselves, for anyone who has written some.
+const PARTS = [
+  ["prayer", "Prayers", "My Prayers"],
+  ["gratitude", "Thankful for", "Thankful"],
+  ["resolution", "Resolutions", "My Resolution"],
 ];
+const partOf = (id) => PARTS.find(([part]) => part === id);
 
-// Everything of the kind chosen, oldest first. Whatever is locked is left out.
-function entriesToPrint() {
-  const written = openEntries();
-  const notes = written.filter((e) => NOTE_KINDS.includes(e.kind));
-  const journal = journalLocked()
-    ? []
-    : [...written.filter((e) => !NOTE_KINDS.includes(e.kind) && !KIND[e.kind]?.notesOnly), ...olderPages()];
-  const list = { notes, journal, both: [...notes, ...journal] }[choice.what];
-  return list
-    .map((e) => ({ e, chapters: chaptersOf(e) }))
-    .sort((a, b) => String(a.e.created).localeCompare(String(b.e.created)));
-}
+// Only the prayers, only the thanks, or only the resolutions, out of everything written.
+const onlyPart = (list, part) =>
+  list
+    .filter((e) => e.kind === part || e[part]?.trim?.())
+    .map((e) =>
+      e.kind === part
+        ? e
+        : { ...e, text: "", prayer: "", gratitude: "", quotes: [], pics: [], [part]: e[part] },
+    );
+
+// Everything of the kind chosen, oldest first, with the chapters each one is about.
+const entriesToPrint = () => writtenEntries(choice.what).map((e) => ({ e, chapters: chaptersOf(e) }));
 
 // Is this chapter one of those picked?
 const isChosen = ({ book, chapter }) => {
@@ -65,6 +78,11 @@ const isChosen = ({ book, chapter }) => {
 function chosenEntries(all) {
   if (choice.from === "each") return all.filter((it) => choice.each.has(it.e.id));
   if (choice.from === "books") return all.filter((it) => it.chapters.some(isChosen));
+  if (partOf(choice.from))
+    return onlyPart(
+      all.map((it) => it.e),
+      choice.from,
+    ).map((e) => ({ e, chapters: chaptersOf(e) }));
   return all;
 }
 
@@ -116,19 +134,10 @@ const eachHtml = (all) =>
   [...all]
     .reverse()
     .map(({ e }) => {
-      const title = e.title || (NOTE_KINDS.includes(e.kind) ? defaultHeading(e) : entryLabel(e));
+      const title = e.title || (isNote(e) ? defaultHeading(e) : entryLabel(e));
       return `<label class="pc-each"><input type="checkbox" data-each="${esc(e.id)}"${choice.each.has(e.id) ? " checked" : ""}><span><b>${esc(title)}</b><small>${esc(dayLabel(dayOf(e.created)))}</small></span></label>`;
     })
     .join("");
-
-// What is locked and wanted, such as "journal", or "" when nothing is.
-const lockedWords = () =>
-  [
-    choice.what !== "notes" && journalLocked() && "journal",
-    choice.what !== "journal" && notesLocked() && "notes",
-  ]
-    .filter(Boolean)
-    .join(" and ");
 
 const headHtml = (title) =>
   `<div class="ws-head"><h2>${title}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>`;
@@ -138,7 +147,17 @@ function draw() {
   const scroll = sheet.scrollTop;
   const all = entriesToPrint();
   const count = chosenEntries(all).length;
-  const shut = lockedWords();
+  const parts =
+    choice.what === "journal"
+      ? PARTS.filter(
+          ([part]) =>
+            onlyPart(
+              all.map((it) => it.e),
+              part,
+            ).length,
+        )
+      : [];
+  const shut = lockedWords(choice.what);
   sheet.innerHTML = `${headHtml("Choose what to print")}
     ${buttonRow("what", "Print", [
       ["notes", "📝 Notes"],
@@ -150,9 +169,13 @@ function draw() {
       ["all", "Everything"],
       ["books", "Books and chapters"],
       ["each", "One by one"],
+      ...parts.map(([part, words]) => [part, words]),
     ])}
     ${choice.from === "books" ? booksHtml(all) : choice.from === "each" ? eachHtml(all) : ""}
+    ${buttonRow("look", "Design", [...DESIGNS, ["plain", "Plain, uses less paper"]])}
+    ${choice.look === "plain" ? "" : buttonRow("letters", "Lettering", LETTERS)}
     ${buttonRow("order", "In order", [
+      ...(choice.what === "both" ? [["usual", "Journal by date, notes by book"]] : []),
       ["date", "By date"],
       ["book", "By book and chapter"],
     ])}
@@ -177,16 +200,27 @@ function printChosen() {
   const list = chosenEntries(entriesToPrint()).map((it) => it.e);
   const some = choice.from === "books";
   sheet.close();
-  printEntries(list, TITLES[choice.what], {
-    byBook: choice.order === "book",
-    about: (e) => chaptersOf(e).find((r) => !some || isChosen(r)) || null,
-    on: some ? passagesPicked() : "",
-  });
+  const title = partOf(choice.from)?.[2] || (choice.look === "plain" ? TITLES : BOOK_TITLES)[choice.what];
+  const passage = (e) => chaptersOf(e).find((r) => !some || isChosen(r)) || null;
+  if (choice.look !== "plain")
+    printBook(list, title, {
+      order: choice.order,
+      about: passage,
+      design: choice.look,
+      letters: choice.letters,
+    });
+  else
+    printEntries(list, title, {
+      byBook: choice.order !== "date",
+      about: passage,
+      journalFirst: choice.order === "usual",
+      on: some ? passagesPicked() : "",
+    });
 }
 
 // Shows the number pad, then comes back here.
 function unlock() {
-  const shut = lockedWords();
+  const shut = lockedWords(choice.what);
   sheet.innerHTML = headHtml(`Unlock my ${shut}`);
   sheet.append(unlockForm(shut, draw));
 }
@@ -201,8 +235,15 @@ function onTap(event) {
   if ("unlock" in button.dataset) return unlock();
   if (name) {
     choice[name] = value;
+    // Until they choose the lettering themselves, each design brings its own.
+    if (name === "look" && value !== "plain") choice.letters = bookLetters(value);
+    if (name === "what") {
+      choice.look = start(value).look;
+      if (partOf(choice.from)) choice.from = "all";
+    }
     // Someone picking books most likely wants them in the Bible's order. They can still change it.
-    if (name === "from") choice.order = value === "books" ? "book" : "date";
+    if (name === "what" || name === "from")
+      choice.order = choice.from === "books" ? "book" : USUAL_ORDER[choice.what];
   } else if (book) toggleBook(book);
   else if (inBook) toggleChapter(inBook, Number(chapter));
   else return;
@@ -231,7 +272,7 @@ export function initPrintChooser() {
   document.addEventListener("click", (e) => {
     const opener = e.target.closest?.("[data-print-choose]");
     if (!opener) return;
-    choice = start(opener.dataset.printChoose);
+    choice = start(opener.dataset.printChoose, opener.dataset.printLook === "book" || undefined);
     draw();
     sheet.showModal();
   });
