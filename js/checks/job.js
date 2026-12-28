@@ -91,7 +91,7 @@ export default {
     ["What did Job ask God to tell him?", "Why God was contending with him", "Where his camels were", "When the rain would come", "Which friend was right", "2"],
     ["Job said God made him out of what?", "Clay", "Gold", "Stone", "Wood", "9"],
     ["What did Job say God had knit him together with?", "Bones and sinews", "Wool and linen", "Reeds and rope", "Silver threads", "11"],
-    ["Job said God had given him life and what else?", "Lovingkindness", "A great name", "A long journey", "Many brothers", "12"],
+    ["Job said God had given him life and what else?", "His love", "A great name", "A long journey", "Many brothers", "12"],
     ["Job said that if he lifted his head, God would hunt him like what?", "A lion", "A lost sheep", "A bird", "A fox", "16"],
     ["Which line best sums up Job 10?", "Job asks God why He made him only to suffer", "Eliphaz lists wrongs he thinks Job has done", "Job humbles himself, and God restores him", "Elihu describes God's voice in the storm", "1-22"],
   ],

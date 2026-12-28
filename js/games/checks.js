@@ -6,8 +6,8 @@
 //   "job1a"                                  a question already in trivia-bank.js, by its id
 //   [question, right, wrong, wrong, wrong, verse]
 //                                            verse is "7" or "3-5"; the game shuffles the choices
-// Every question is about the chapter itself, with one right answer in its words, true in both
-// the NASB and the ESV, and none on a point where churches differ. At least six to a chapter, so
+// Every question is about the chapter itself, with one right answer. Quotes follow the Berean
+// Standard Bible, and none is on a point where churches differ. At least six to a chapter, so
 // two rounds in a row are always different (tests/unit/trivia.test.js). Each set ends with one
 // question on what the whole chapter is about; its wrong answers describe other chapters.
 import { TRIVIA } from "./trivia-bank.js";

@@ -161,7 +161,7 @@ export default {
     ["For how many days did Goliath come out?", "Forty", "Seven", "Three", "Twelve", "16"],
     ["What animals had David fought as a shepherd?", "A lion and a bear", "A wolf and a fox", "A snake and an eagle", "A bull and a boar", "34-36"],
     ["Why did David not wear Saul's armor?", "He was not used to it", "It was broken", "It was stolen", "It was too old", "39"],
-    ["In whose name did David come to fight?", "The LORD of armies", "Saul", "His father", "Samuel", "45"],
+    ["In whose name did David come to fight?", "The LORD of Hosts", "Saul", "His father", "Samuel", "45"],
     ["Whose battle did David say it was?", "The LORD's", "Saul's", "His own", "Goliath's", "47"],
     ["Which line best sums up 1 Samuel 17?", "David defeats Goliath with a sling and a stone", "The ark comes home on a cart pulled by cows", "Jonathan attacks the Philistines and tastes honey", "Samuel's farewell speech to Israel", "1-58"],
   ],

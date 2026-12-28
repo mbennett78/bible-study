@@ -23,7 +23,7 @@ export default {
       {
         about: "What a study found",
         blip: {
-          text: "In a 1970s experiment, students training to be ministers were sent to give a talk on the good Samaritan. Each passed a man slumped in a doorway. About 6 in 10 of those with time to spare stopped. Of those told they were late, about 1 in 10 did.",
+          text: "In a 1970s experiment, trainee ministers were sent to give a short talk, some on the good Samaritan. Each passed a man slumped in a doorway. About 6 in 10 of those with time to spare stopped. Of those told they were late, about 1 in 10 did.",
           from: "Stanford SPARQ",
           date: "a 1970s study",
           url: "https://sparq.stanford.edu/solutions/take-time-be-good-samaritan",

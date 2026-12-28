@@ -12,7 +12,7 @@ export default {
   ],
   2: [
     ["What did David tell Solomon to be?", "Strong", "Rich", "Silent", "Feared", "2"],
-    ["What was Solomon to keep?", "God's commands", "The king's gold", "The city wall", "His brothers away", "3"],
+    ["What was Solomon to keep?", "God's commands", "The king's gold", "The city wall", "The old idols", "3"],
     ["For how many years had David been king?", "Forty", "Seven", "Twenty", "Seventy", "11"],
     ["Where was David buried?", "In the city of David", "In Hebron", "In Bethlehem", "In Egypt", "10"],
     ["Who came to Bathsheba with a request?", "Adonijah", "Joab", "Shimei", "Nathan", "13"],
@@ -141,7 +141,7 @@ export default {
     ["Which king did what was right, like David?", "Asa", "Abijam", "Nadab", "Baasha", "11"],
     ["What did Asa remove?", "The idols", "The city walls", "The temple doors", "The soldiers", "12"],
     ["Why did Asa remove his grandmother from being queen mother?", "She had made an idol", "She was old", "She was ill", "She asked to go", "13"],
-    ["What was Asa's heart like all his days?", "Fully the LORD's", "Cold and proud", "Divided", "Afraid of the LORD", "14"],
+    ["What was Asa's heart like all his days?", "Fully the LORD's", "Cold and proud", "Divided", "Far from the LORD", "14"],
     ["Which king of Israel fought with Asa?", "Baasha", "Ahab", "Omri", "Jehu", "16"],
     ["Who became king of Judah after Asa?", "Jehoshaphat", "Nadab", "Ahab", "Joash", "24"],
     ["Which line best sums up 1 Kings 15?", "Asa does right, and several kings rule in turn", "Solomon's officials, daily food and great wisdom", "Fire from heaven answers Elijah on Mount Carmel", "Ahab and Jezebel take Naboth's vineyard", "1-34"],
