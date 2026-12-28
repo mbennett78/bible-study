@@ -782,7 +782,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --tall: .47;
   --edge-left: url(../img/looks/edges/christmas-left.webp);
   --edge-right: url(../img/looks/edges/christmas-right.webp);
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="masculine"] {
@@ -790,7 +790,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --tall: .47;
   --edge-left: url(../img/looks/edges/masculine-left.webp);
   --edge-right: url(../img/looks/edges/masculine-right.webp);
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="animated"] {
@@ -802,7 +802,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
 :root[data-style="nativity"] {
   --painting: url(../img/looks/pages/nativity.webp);
   --tall: .47;
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="classic3"] {
@@ -815,7 +815,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --tall: .62;
   --edge-left: url(../img/looks/edges/classic4-left.webp);
   --edge-right: url(../img/looks/edges/classic4-right.webp);
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="summit"] {
@@ -823,7 +823,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --tall: .56;
   --edge-left: url(../img/looks/edges/summit-left.webp);
   --edge-right: url(../img/looks/edges/summit-right.webp);
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="chapel"] {
@@ -842,7 +842,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --painting: url(../img/looks/peacocks.webp);
   --edge-left: url(../img/looks/edges/peacocks-left.webp);
   --edge-right: url(../img/looks/edges/peacocks-right.webp);
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="farms"] {
@@ -860,15 +860,16 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   --painting: url(../img/looks/woodland-trail.webp);
   --edge-left: url(../img/looks/edges/woodland-left.webp);
   --edge-right: url(../img/looks/edges/woodland-right.webp);
-  --veil-top: .76;
+  --veil-top: .82;
   --veil-end: .5;
 }
 :root[data-style="roses"] {
   --painting: url(../img/looks/rose-courtyard.webp);
   --edge-left: url(../img/looks/edges/roses-left.webp);
   --edge-right: url(../img/looks/edges/roses-right.webp);
+  --veil-top: .72;
 }
-:root[data-style="seasons"] { --painting: var(--season-img, none); --tall: .56; }
+:root[data-style="seasons"] { --painting: var(--season-img, none); --tall: .56; --veil-top: .76; }
 @media (min-width: 700px) { :root { --sides: 130px; } }
 
 :root:not([data-style="golden"], [data-graphics="none"]) {
