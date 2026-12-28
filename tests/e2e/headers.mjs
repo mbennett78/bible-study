@@ -1,4 +1,4 @@
-// On iPads and computers every look's header shows its whole picture, in the middle, and the
+// Every look's header fills the width, is never stretched or trimmed more than it needs, and the
 // verse of the day holds only the verse, not the section title that follows it.
 // Run: node tests/e2e/headers.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
@@ -25,18 +25,25 @@ const LOOKS = [
   "masculine",
   "animated",
   "seasons",
+  "golden",
+  "nativity",
 ];
+// Drawings go on past their frame, so nothing in them is cut off; paintings are trimmed to fit.
+const DRAWN = ["classic", "classic2", "easter", "fall", "christmas", "masculine", "animated"];
 // These paintings are 3 wide by 2 tall; the rest are wide banners.
 const WHOLE = ["peacocks", "farms", "sunrise", "woodland", "roses"];
 try {
   for (const [label, width, height] of [
     ["computer", 1904, 870],
+    ["laptop", 1366, 650],
     ["iPad sideways", 1180, 820],
     ["iPad upright", 820, 1180],
     ["phone", 390, 844],
+    ["phone sideways", 844, 390],
   ]) {
     const cut = [],
       gaps = [],
+      low = [],
       wide = [];
     let verse = "";
     for (const style of LOOKS) {
@@ -82,26 +89,54 @@ try {
       const box = await page.evaluate(() => {
         const scene = document.querySelector("#homeView .scene");
         const r = scene.getBoundingClientRect();
-        const band = scene.closest(".scene-band").getBoundingClientRect(); // empty on phones
-        const inside = (a, b) => a.top >= b.top - 1 && a.bottom <= b.bottom + 1;
+        const view = document.querySelector("#homeView").closest(".view").getBoundingClientRect();
+        const band = scene.closest(".scene-band")?.getBoundingClientRect();
+        const head = band?.width ? band : r; // on phones the picture is the header
+        // A drawing's sky or wall runs on past the frame.
+        const art = Math.max(
+          ...[...scene.querySelectorAll("rect")].map((x) => +x.getAttribute("width") || 0),
+        );
+        const wide = (r.width * art) / 360;
+        const button = document.querySelector("#homeView .open-bible").getBoundingClientRect();
         return {
-          band: band.width > 0,
-          centered: Math.abs(r.left - band.left - (band.right - r.right)) < 2,
-          whole: inside(r, band),
+          fills:
+            innerWidth < 700
+              ? head.left <= 0 && head.right >= innerWidth
+              : head.left <= view.left + 1 && head.right >= view.right - 1,
+          covered:
+            r.top <= head.top + 1 && r.bottom >= head.bottom - 1 && Math.max(r.width, wide) >= head.width - 1,
+          whole: r.top >= head.top - 1 && r.bottom <= head.bottom + 1,
+          // On a phone held sideways, the whole picture shows above the bottom menu instead.
+          button:
+            innerHeight < 500
+              ? head.bottom <= document.querySelector(".tabbar").getBoundingClientRect().top
+              : button.bottom <= innerHeight,
           ratio: r.width / r.height,
           h: r.height,
           over: document.documentElement.scrollWidth > innerWidth,
         };
       });
       const shape = WHOLE.includes(style) ? 3 / 2 : style === "seasons" ? 16 / 9 : 360 / 170;
-      if (Math.abs(box.ratio - shape) > 0.03 || box.h < 100) cut.push(`${style} ${box.ratio.toFixed(2)}`);
-      if (box.band && !(box.whole && box.centered)) gaps.push(style);
+      const own = style === "golden" || style === "nativity"; // these two set their own shape
+      if ((!own && Math.abs(box.ratio - shape) > 0.03) || box.h < 100)
+        cut.push(`${style} ${box.ratio.toFixed(2)}`);
+      if (!box.fills || !box.covered || (DRAWN.includes(style) && !box.whole)) gaps.push(style);
+      if (!box.button) low.push(style);
       if (box.over) wide.push(style);
       verse = await page.locator("#dailyVerseText").textContent();
       await ctx.close();
     }
     check(`${label}: no header picture is stretched`, cut.length === 0, cut.join(", "));
-    check(`${label}: every picture shows whole, in the middle`, gaps.length === 0, gaps.join(", "));
+    check(
+      `${label}: every header fills the width, and no drawing is cut off`,
+      gaps.length === 0,
+      gaps.join(", "),
+    );
+    check(
+      `${label}: Read the Bible (or on a sideways phone, the whole picture) shows without scrolling`,
+      low.length === 0,
+      low.join(", "),
+    );
     check(`${label}: nothing slides sideways`, wide.length === 0, wide.join(", "));
     check(`${label}: the verse of the day is only the verse`, verse === "First line, second line.", verse);
   }
