@@ -10,6 +10,7 @@ export default {
     },
     { v: [10, 14], head: "They stood and watched",
       text: "Edom came from Esau, Jacob's twin, so they were like cousins. When Jerusalem was robbed, Edom watched, laughed and helped the robbers.",
+      agree: "Edom should have been kind to Israel, because they were family.",
       old: [
         ["spurgeon", "\"Brotherly kindness was due from Edom to Israel in the time of need.\""],
       ],

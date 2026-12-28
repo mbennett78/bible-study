@@ -24,7 +24,8 @@ export default {
       text: "Be quick to listen and slow to get angry. Don't only hear God's word. Do what it says, and take care of people who need help.",
       agree: "Hearing God's word isn't enough. We need to do what it says.",
       old: [
-        ["jfb", "The blessing isn't only for later. \"In the very doing there is blessedness.\""],],
+        ["jfb", "The blessing isn't only for later. \"In the very doing there is blessedness.\""],
+      ],
       today: [{ who: "Alistair Begg", say: "Holding on to what we know is wrong makes it hard to listen. A humble heart has room for God's word.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/19/2025/" }],
     },
   ],

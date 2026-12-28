@@ -19,6 +19,7 @@ export default {
   2: [
     { v: [1, 3], head: "Seek what is right",
       text: "Before that day comes, there's still time. Zephaniah tells people to look for God, for what's right, and for a humble heart.",
+      agree: "God wants people to be humble and turn to Him.",
       old: [
         ["gill", "Being humble is what God is looking for. \"They are humble under the mighty hand of God.\""],
       ],

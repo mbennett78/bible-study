@@ -7,7 +7,8 @@ import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { BOOKS } from "../core/books.js";
 import { gameQuestions, loadGameQuestions } from "./question-pool.js";
 import { loadSeasonQuestions, pickSeasonQuestions, seasonQuestions, sourceLink } from "./season-questions.js";
-import { SHAPES, dressForSeason, gameSeason, seasonBanner } from "./seasons.js";
+import { confetti } from "./confetti.js";
+import { dressForSeason, gameSeason, seasonBanner } from "./seasons.js";
 import { BUDDY_SVG } from "../buddy/buddy.js";
 
 export const MAX_PLAYERS = 20;
@@ -391,6 +392,33 @@ function tone(notes, { type = "sine", gap = 0.12, length = 0.18, volume = 0.18 }
   }
 }
 
+// A short burst of clapping: a lot of tiny, soft crackles that swell and fade.
+function applause(seconds = 2.2) {
+  try {
+    const rate = audio.sampleRate;
+    const clip = audio.createBuffer(1, rate * seconds, rate);
+    const wave = clip.getChannelData(0);
+    for (let n = 0; n < 260; n++) {
+      const at = Math.random() * seconds;
+      const loud = Math.sin((Math.PI * at) / seconds) * (0.3 + Math.random() * 0.7);
+      const from = Math.floor(at * rate);
+      for (let i = 0; i < rate * 0.012 && from + i < wave.length; i++)
+        wave[from + i] += (Math.random() * 2 - 1) * loud * Math.exp(-i / (rate * 0.003));
+    }
+    const player = audio.createBufferSource(),
+      soften = audio.createBiquadFilter(),
+      volume = audio.createGain();
+    player.buffer = clip;
+    soften.type = "bandpass";
+    soften.frequency.value = 1500;
+    volume.gain.value = 0.22;
+    player.connect(soften).connect(volume).connect(audio.destination);
+    player.start(audio.currentTime + 0.5);
+  } catch {
+    /* no sound on this device */
+  }
+}
+
 // The sound for each moment in the games.
 export const SOUNDS = {
   right: () => tone([784, 1047], { type: "triangle" }),
@@ -409,57 +437,13 @@ export const SOUNDS = {
     });
     tone([131, [], [], 165, [], [], 196], { type: "sine", gap: 0.13, length: 0.35, volume: 0.2 });
   },
+  // Beating someone in the family: the fanfare, with a little crowd clapping behind it.
+  hooray: () => {
+    SOUNDS.fanfare();
+    applause();
+  },
   done: () => tone([523, 659, 784], { type: "triangle", gap: 0.14, length: 0.3, volume: 0.14 }),
 };
-
-/* ---------- Confetti in the colors of the current look ---------- */
-// Drawn inside the game window (which sits above the rest of the app). During a season it comes in
-// the season's colors and shape: hearts, stars, petals or leaves.
-export function confetti(host, colors, count = 140) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = Object.assign(document.createElement("canvas"), { className: "g-confetti" });
-  host.append(c);
-  const ctx = c.getContext("2d"),
-    W = innerWidth,
-    H = innerHeight;
-  c.width = W * devicePixelRatio;
-  c.height = H * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  const season = gameSeason();
-  const shape = season && new Path2D(SHAPES[season.shape]);
-  if (season) colors = season.colors;
-  const bits = Array.from({ length: count }, () => ({
-    x: W / 2 + (Math.random() - 0.5) * 80,
-    y: H / 3,
-    vx: (Math.random() - 0.5) * 13,
-    vy: Math.random() * -13 - 4,
-    r: Math.random() * 7 + 4,
-    a: Math.random() * 6,
-    c: colors[Math.floor(Math.random() * colors.length)],
-  }));
-  let frames = 0;
-  (function tick() {
-    ctx.clearRect(0, 0, W, H);
-    for (const b of bits) {
-      b.vy += 0.32;
-      b.vx *= 0.99;
-      b.x += b.vx;
-      b.y += b.vy;
-      b.a += 0.2;
-      ctx.save();
-      ctx.translate(b.x, b.y);
-      ctx.rotate(b.a);
-      ctx.fillStyle = b.c;
-      if (shape) {
-        ctx.scale(b.r / 9, b.r / 9);
-        ctx.fill(shape);
-      } else ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
-      ctx.restore();
-    }
-    if (++frames < 170 && c.isConnected) requestAnimationFrame(tick);
-    else c.remove();
-  })();
-}
 
 /* ---------- Drawn pieces: medals, laurel emblems, stars ---------- */
 // Colors come from the look (CSS variables), so every badge matches the theme.

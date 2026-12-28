@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { TRIVIA } from "../../js/games/trivia-bank.js";
 import { gameQuestions, loadGameQuestions, suitsGames } from "../../js/games/question-pool.js";
 import { questionsIn, dealQuestions, SCOPES } from "../../js/games/game.js";
-import { CATEGORIES, questionsFor, pickQuestion, duelQuestions } from "../../js/games/quest.js";
+import { CATEGORIES, questionsFor, pickQuestion, roundQuestions } from "../../js/games/quest.js";
 
 const ask = (q, choices = ["One", "Two", "Four", "Ten"]) => ({ q, choices, a: 0 });
 
@@ -39,5 +39,5 @@ test("games mix the bank with chapter questions, and never repeat one in a game"
 test("family duels use only the bank, which every device has", async () => {
   await loadGameQuestions();
   const bank = new Set(TRIVIA.map((q) => q.id));
-  for (let i = 0; i < 20; i++) assert.ok(duelQuestions().every((id) => bank.has(id)));
+  for (let i = 0; i < 20; i++) assert.ok(roundQuestions("hard").every((id) => bank.has(id)));
 });

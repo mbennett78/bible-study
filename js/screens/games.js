@@ -1,5 +1,6 @@
 // Connects the Bible games to the rest of the app.
-import { authEnabled, duels } from "../core/auth.js";
+import { drawAlertSwitch, tellPlayers } from "../core/alerts.js";
+import { authEnabled, duels, familyGames } from "../core/auth.js";
 import { esc, pick } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { createGame } from "../games/game.js";
@@ -44,6 +45,8 @@ export function initGames() {
     buddyName: () => buddyName(),
     // Family duels: only when the family signs in (each person has their own account).
     duels: authEnabled ? duels : null,
+    familyGames: authEnabled ? familyGames : null,
+    alerts: { draw: drawAlertSwitch, tell: tellPlayers },
     // A win at trivia: he can hardly contain himself (once the game window closes).
     onWin: (mode) =>
       buddyAfterDialogs(() => {
@@ -86,5 +89,16 @@ export function initGames() {
           "party",
         ),
       ),
+  });
+}
+
+// Tapping an alert about a game opens Bible Spin: at once if the app is open, or once it has started.
+export function initGameAlerts() {
+  if (location.hash === "#games") {
+    history.replaceState(null, "", location.pathname + location.search);
+    quest.open();
+  }
+  navigator.serviceWorker?.addEventListener("message", (e) => {
+    if (e.data?.open === "games" && !quest.el.open) quest.open();
   });
 }

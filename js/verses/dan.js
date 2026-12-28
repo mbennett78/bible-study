@@ -30,6 +30,7 @@ export default {
     },
     { v: [17, 30], head: "Daniel prays first",
       text: "Daniel asks his friends to pray with him. God shows him the dream that night, and he says thank you before he does anything else. He tells the king that the answer came from God.",
+      agree: "Daniel and his friends prayed because they trusted God, and God gets the credit for the answer.",
       old: [
         ["gill", "Daniel had \"strength of faith in prayer to God.\""],
         ["wesley", "\"Daniel here attributes that to God, which Heathens attributed to nature, or chance.\""],
@@ -38,6 +39,7 @@ export default {
     },
     { v: [31, 45], head: "The statue and the stone",
       text: "The king saw a huge statue made of gold, silver, bronze, iron and clay. A stone hit its feet, and it fell. The stone grew until it filled the earth. Kingdoms come and go, but God's kingdom lasts forever.",
+      agree: "The stone points to Jesus and to His kingdom.",
       old: [
         ["wesley", "\"Christ is a stone that grinds to powder those it falls on.\""],
       ],
@@ -86,6 +88,7 @@ export default {
     },
     { v: [19, 27], head: "Daniel tells him gently",
       text: "Daniel is upset by what the dream means. The king is the tree, and he'll lose everything for a while. Daniel begs him to do what's right and be kind to poor people.",
+      agree: "Daniel told the king hard news in a kind way, because he cared about him.",
       old: [
         ["wesley", "\"With what wisdom and tenderness does he speak!\""],
       ],
@@ -93,6 +96,7 @@ export default {
     },
     { v: [28, 37], head: "The king who acted like an animal",
       text: "A year later the king is bragging about his city. Right then he loses his mind and lives outside like an animal. When he looks up to heaven, he gets well, and he praises God.",
+      agree: "The king was very proud, and God humbled him.",
       old: [
         ["wesley", "\"This doxology proceeds from his heart\" (A doxology is a song of praise.)"],
         ["gill", "God can \"stain the pride of all glory.\""],
@@ -159,6 +163,7 @@ export default {
     },
     { v: [15, 28], head: "God's people win",
       text: "Daniel feels troubled, and he asks what it means. One ruler will be very cruel for a while. In the end, God's people will share in the kingdom forever.",
+      agree: "God's people win in the end.",
       old: [
         ["gill", "in the end, \"Christ and his people will reign to all eternity.\""],
       ],
@@ -184,6 +189,7 @@ export default {
   9: [
     { v: [1, 19], head: "Daniel says sorry for everyone",
       text: "Daniel reads in Jeremiah that the time away will be seventy years. So he prays. He says \"we have sinned\" and puts himself in with everyone else. He asks for help because God is kind, and not because they've earned it.",
+      agree: "We can ask God to forgive us because He is merciful.",
       old: [
         ["gill", "they were \"throwing themselves upon the abundant grace and mercy of God in Christ.\""],
         ["spurgeon", "\"Admire the grace which saves thee--the mercy which spares thee--the love which pardons thee!\""],

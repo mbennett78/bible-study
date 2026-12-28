@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 11], head: "The city that sits alone",
       text: "Lamentations is five sad songs about the fall of Jerusalem. The city is like a woman who lost everyone she loved. She cries at night, and nobody comes to comfort her.",
+      agree: "The city had been full of good things, and now it was sad and empty.",
       old: [
         ["wesley", "\"The things of the sanctuary were always pleasant things to those that feared God.\""],
         ["gill", "the city had once been full of \"joy and pleasure, peace and comfort.\""],

@@ -32,6 +32,7 @@ export default {
     },
     { v: [14, 17], head: "Little foxes",
       text: "Little foxes can ruin a whole field of grapes, and little problems can hurt love. \"My beloved is mine, and I am his.\"",
+      agree: "Small things can hurt love.",
       old: [
         ["moody", "\"Selfishness spoils love.\""],
         ["spurgeon", "\"A little thorn may cause much suffering.\""],
@@ -55,6 +56,7 @@ export default {
   4: [
     { v: [1, 7], head: "He thinks she's lovely",
       text: "He tells her how pretty she is, using things he knows, like goats on a hill and a tower. It sounds funny to us, but it was a big compliment back then.",
+      agree: "Love sees what is beautiful in the other person.",
       old: [
         ["spurgeon", "Christ sees His church as \"full of comeliness and beauty.\""],
       ],

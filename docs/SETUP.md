@@ -143,6 +143,22 @@ A church plays inside the app when its link is a channel ID (`youtube.com/channe
 ID). It starts with the newest live or full service. Add `"first": "sermons"` to a church in the
 table to start with its newest sermon instead.
 
+## 6d. The family game and game alerts (optional)
+
+1. Run `supabase/sql/family-games.sql` once in the Supabase SQL Editor. That turns on the family
+   game with a code in Bible Spin.
+2. For alerts, deploy one more function. It makes its own keys, so there are no secrets to add:
+
+```sh
+supabase functions deploy game-alerts --no-verify-jwt
+```
+
+Or in the dashboard: Edge Functions, Deploy a new function, Via Editor, name it exactly
+`game-alerts`, paste `supabase/functions/game-alerts/index.ts`, Deploy, then turn "Verify JWT" off
+in its settings. The function checks the sign-in itself on every request.
+
+On iPhone and iPad, alerts only work in the app opened from its Home Screen icon.
+
 ## 7. Bible versions
 
 1. **API.Bible** (NASB and others): sign up at scripture.api.bible, create an app and copy

@@ -5,8 +5,9 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "🎉 Family game in Bible Spin: share a game code, and everyone plays the same questions on their own phone or tablet. Family duel now has Easy, Medium and Challenging too.",
       "🎨 Five new looks: Peacocks, Country Farms, Crosses, Woodland Trail and Rose Courtyard. They're in Settings, under Appearance.",
-      "📖 For kids look: Bible stories now turn like a storybook. Tap Next, and the picture changes with the verses. More than 400 chapters have a story, and the last page leads to the next one. Sad pages have a gentler picture you can choose.",
+      "📖 For kids look: Bible stories now turn like a storybook. Tap Next, and the picture changes with the verses. More than 500 chapters have a story, and the last page leads to the next one. Tap Full screen, or pinch the picture, to zoom in and look around.",
       "🎵 Songs and radio, in Reference & Resources: hymns, a cappella singing, songs of today and kids' songs, by chapter or topic. Tap ♡ to keep a favorite.",
       "✅ Check a chapter off with the big Mark completed button under the last verse. The top of the chapter shows it's done, with Undo.",
       "💭 Devotional: a few thought questions and a short story from the news, just below Quick check. Six chapters to start: Genesis 1, Ruth 2, Psalm 23, Daniel 6, Luke 10 and Philippians 4.",
