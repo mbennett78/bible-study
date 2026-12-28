@@ -1,5 +1,6 @@
-// Tools only the family organizer sees: Bible versions, the family code and the member list.
-import { authEnabled, familyAdmin, isOrganizer, setFamilyKey } from "../core/auth.js";
+// Family tools. The organizer sees them all: the member list, the family code, the Bible versions and
+// the looks. A coordinator the organizer chose sees the member list and the family code.
+import { authEnabled, familyAdmin, familyRole, setFamilyKey } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { FAMILY } from "../core/text.js";
@@ -41,15 +42,17 @@ export async function saveForFamily() {
 /* ---------- Opening the tools ---------- */
 
 // Decides whether to show the organizer's tools.
-//   1. Ask the account whether this is the organizer. For everyone else, hide them.
+//   1. Ask the account whether this is the organizer or a coordinator (marked "admin" in Supabase). For everyone else, hide them.
 //   2. Draw the parts: the family, the family code and the looks count.
 //   3. Move the Bible keys here from Reading.
 //   4. Load the lists when the tools are opened, not before.
 export async function organizerGate(org) {
   org.dataset.ready = "1";
-  if (!(await isOrganizer())) {
-    $("#organizerBox").hidden = true;
+  const role = await familyRole();
+  if (role !== "organizer") {
+    $("#organizerBox").hidden = role !== "admin";
     $("#bibleTextCard").hidden = true;
+    if (role === "admin") showAdminTools(org);
     return;
   }
   organizerHere = true;
@@ -97,6 +100,21 @@ export async function organizerGate(org) {
   });
 }
 
+// The smaller set of tools for a coordinator.
+function showAdminTools(org) {
+  org.innerHTML = `
+      <p class="muted small-print">You can help people get in. The organizer looks after everything else.</p>
+      <details class="set-part" id="familyPanel" open><summary><h2>My family</h2><small>Add someone, or help them sign in</small></summary>
+        <div id="familyPanelBody"><p class="muted small-print">Loading…</p></div></details>
+      <details class="set-part" id="familyCode"><summary><h2>Family code</h2><small>Invite someone new</small></summary>
+        <div id="familyCodeBody"><p class="muted small-print">Loading…</p></div></details>`;
+  $("#organizerBox").addEventListener("toggle", () => {
+    if (!$("#organizerBox").open) return;
+    renderFamilyCode();
+    renderFamilyPanel();
+  });
+}
+
 /* ---------- Looks in use ---------- */
 
 // Family-level look counts: one bar per look, most used first. Counts come from everyone's
@@ -128,7 +146,7 @@ async function renderFamilyLooks() {
 const ADMIN_SAYS = {
   setup:
     "The family panel isn't switched on yet. In Supabase, add the Edge Function named family-admin (see docs/SETUP.md), then tap Try again.",
-  not_allowed: "Only the family organizer's account can use this.",
+  not_allowed: "Only the family organizer can do that.",
   signin: "Please sign in again, then try once more.",
   gate: 'Supabase is stopping the family panel before it starts. In Supabase, open Edge Functions, then family-admin, then Details. Turn OFF "Verify JWT with legacy secret" (it may say "Enforce JWT verification"), tap Save changes, then tap Try again here. The panel still checks that it\'s you on every request.',
   busy: "The family panel ran into a problem inside Supabase. Please tap Try again in a minute.",
@@ -137,6 +155,7 @@ const ADMIN_SAYS = {
   password: "Temporary passwords need at least 6 characters.",
   exists: "Someone with that email is already in the family.",
   self: "You can't remove your own account here.",
+  protected: "Only the family organizer can change that account.",
   joinsetup:
     "The family code isn't switched on yet. In Supabase, open SQL Editor and run the newest supabase-setup.sql, then tap Try again.",
   code_short: "Please use at least 8 letters and numbers, so it can't be guessed.",
@@ -191,11 +210,9 @@ async function renderFamilyCode(res) {
       ? `<p class="fam-code" id="famCodeNow">${esc(showCode(r.code))}</p>
       <button class="small" id="codeSend">${navigator.share ? "Send it to someone" : "Copy a message with the code"}</button>`
       : `<p class="small-print">No code yet, so nobody new can join.</p>`
-  }
-    <label class="field">${r.code ? "Change the code" : "Your family code"}<input id="codeNew" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" value="${r.code ? "" : newFamilyCode()}" placeholder="At least 8 letters and numbers"></label>
-    <div class="row"><button class="small" id="codeSave">Save this code</button>${r.code ? `<button class="small quiet-link" id="codeOff">Turn the code off</button>` : ""}</div>
-    <p class="small-print" id="codeMsg" role="status"></p>
-    <p class="muted small-print">Changing the code or turning it off doesn't affect anyone who already joined.</p>`;
+  }${organizerHere ? codeChanger(r.code) : `<p class="small-print" id="codeMsg" role="status"></p>`}`;
+  $("#codeSend")?.addEventListener("click", (e) => sendFamilyCode(e.target, r.code, url));
+  if (!organizerHere) return;
   const save = async (code) => {
     const out = $("#codeMsg");
     out.textContent = "Saving…";
@@ -215,23 +232,32 @@ async function renderFamilyCode(res) {
     else $("#codeMsg").textContent = "Type the new code first.";
   };
   $("#codeOff")?.addEventListener("click", () => save(""));
-  $("#codeSend")?.addEventListener("click", async (e) => {
-    const text = `Here is our family Bible study app: ${url}\nTap "New here? Start with the family code" and type ${showCode(r.code)}. Then use your own email and pick a password.`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-      } catch {
-        /* cancelled */
-      }
-      return;
-    }
+}
+
+// The part that changes the code or turns it off. Only the organizer gets it.
+const codeChanger = (code) => `
+    <label class="field">${code ? "Change the code" : "Your family code"}<input id="codeNew" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" value="${code ? "" : newFamilyCode()}" placeholder="At least 8 letters and numbers"></label>
+    <div class="row"><button class="small" id="codeSave">Save this code</button>${code ? `<button class="small quiet-link" id="codeOff">Turn the code off</button>` : ""}</div>
+    <p class="small-print" id="codeMsg" role="status"></p>
+    <p class="muted small-print">Changing the code or turning it off doesn't affect anyone who already joined.</p>`;
+
+// Sends an invitation with the code, or copies it where the device can't share.
+async function sendFamilyCode(button, code, url) {
+  const text = `Here is our family Bible study app: ${url}\nTap "New here? Start with the family code" and type ${showCode(code)}. Then use your own email and pick a password.`;
+  if (navigator.share) {
     try {
-      await navigator.clipboard.writeText(text);
-      e.target.textContent = "Copied ✓";
+      await navigator.share({ text });
     } catch {
-      $("#codeMsg").textContent = text;
+      /* cancelled */
     }
-  });
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "Copied ✓";
+  } catch {
+    $("#codeMsg").textContent = text;
+  }
 }
 
 /* ---------- My family ---------- */
@@ -254,6 +280,7 @@ async function renderFamilyPanel() {
     return;
   }
   const h = r.helper;
+  const mayHelp = (p) => organizerHere || (!p.organizer && !p.admin); // a coordinator helps ordinary members
   const people = Array.isArray(r.people) ? r.people : [];
   // The family list still shows when the helper's usage can't be read.
   body.innerHTML = `${
@@ -262,16 +289,18 @@ async function renderFamilyPanel() {
       <div class="bar"><span style="width:${h.pct}%"></span></div>
       <p><strong>${h.left.toLocaleString()}</strong> of ${h.limit.toLocaleString()} questions left · about $${(h.cents / 100).toFixed(2)} of $${(h.centsLimit / 100).toFixed(2)} used</p>
       <p class="muted small-print">Everyone is guaranteed ${h.perPerson} questions a month. It all starts fresh on ${esc(when(h.resets))}.</p></div>`
-      : `<p class="muted small-print">Bible helper use can't be counted yet${r.usageProblem ? ` (${esc(r.usageProblem)})` : ""}. The family list below still works.</p>`
+      : !organizerHere
+        ? ""
+        : `<p class="muted small-print">Bible helper use can't be counted yet${r.usageProblem ? ` (${esc(r.usageProblem)})` : ""}. The family list below still works.</p>`
   }
     <h3>Family members (${people.length})</h3>
     <p class="muted small-print">Someone forgot their password? They can tap "Forgot your password?" on the sign-in screen and we email them a link and code. Or tap New password here and tell them a temporary one.</p>
     <ul class="fam-list">${people
       .map(
         (p) => `<li data-id="${p.id}">
-      <div class="fam-who"><strong>${esc(p.name || String(p.email || "").split("@")[0])}</strong>${p.organizer ? ` <span class="pc-badge">Organizer</span>` : ""}
+      <div class="fam-who"><strong>${esc(p.name || String(p.email || "").split("@")[0])}</strong>${p.organizer ? ` <span class="pc-badge">Organizer</span>` : p.admin ? ` <span class="pc-badge">Coordinator</span>` : ""}
         <small>${esc(p.email)} · last signed in ${esc(when(p.lastSignIn))}${typeof p.asked === "number" ? ` · ${p.asked} helper question${p.asked === 1 ? "" : "s"} this month` : ""}${p.tempPassword ? " · has a temporary password" : ""}</small></div>
-      <div class="fam-acts"><button class="small" data-fam-pw>New password</button><button class="small" data-fam-email>New email</button>${p.organizer ? "" : `<button class="small danger" data-fam-rm>Remove</button>`}</div>
+      <div class="fam-acts">${mayHelp(p) ? `<button class="small" data-fam-pw>New password</button><button class="small" data-fam-email>New email</button>` : ""}${organizerHere && !p.organizer ? `<button class="small" data-fam-admin="${p.admin ? "stop" : "make"}">${p.admin ? "Stop being a coordinator" : "Make a coordinator"}</button><button class="small danger" data-fam-rm>Remove</button>` : ""}</div>
       <div class="fam-form" hidden></div></li>`,
       )
       .join("")}</ul>
@@ -286,16 +315,17 @@ async function renderFamilyPanel() {
   each("[data-fam-pw]", newPasswordFor);
   each("[data-fam-email]", newEmailFor);
   each("[data-fam-rm]", removeFromFamily);
+  each("[data-fam-admin]", changeAdmin);
   $("#famAddGo").addEventListener("click", addToFamily);
 }
 
 // Opens a small form under someone's name, with Save and Cancel. Save calls send(). When
 // that works, it shows the words in done; otherwise it says what went wrong.
-function openPersonForm(li, fields, send, done) {
+function openPersonForm(li, fields, send, done, go = "Save") {
   const f = li.querySelector(".fam-form");
   f.hidden = false;
   f.innerHTML = `${fields}
-      <button class="small" data-go>Save</button> <button class="quiet-link" data-cancel>Cancel</button><p class="small-print" data-msg></p>`;
+      <button class="small" data-go>${go}</button> <button class="quiet-link" data-cancel>Cancel</button><p class="small-print" data-msg></p>`;
   f.querySelector("[data-cancel]").onclick = () => {
     f.hidden = true;
   };
@@ -332,6 +362,28 @@ function newEmailFor(li) {
       return res;
     },
     "Saved ✓ Tell them to sign in with the new email.",
+  );
+}
+
+// Makes someone a coordinator, or stops it, after saying what that means.
+function changeAdmin(li) {
+  const who = esc(li.querySelector("strong").textContent),
+    make = li.querySelector("[data-fam-admin]").dataset.famAdmin === "make";
+  openPersonForm(
+    li,
+    make
+      ? `<p><strong>Make ${who} a coordinator?</strong></p>
+      <p class="small-print"><strong>They can:</strong> see everyone's name and email, see and send the family code, add someone, and give a regular member a new password or email.</p>
+      <p class="small-print"><strong>They can't:</strong> change your account or another coordinator's, remove anyone, choose coordinators, change the family code, or see the Bible keys.</p>
+      <p class="muted small-print">Choose someone you trust: a new password or email would let them into that person's account. You can stop it any time.</p>`
+      : `<p><strong>Stop ${who} being a coordinator?</strong></p><p class="small-print">Family tools goes away for them. Their own reading, notes and journal stay.</p>`,
+    async () => {
+      const res = await familyAdmin("role", { id: li.dataset.id, admin: make });
+      if (res?.ok) setTimeout(renderFamilyPanel, 1800); // time to read the message first
+      return res;
+    },
+    make ? "Done ✓ They'll see Family tools the next time they open the app." : "Done ✓",
+    make ? "Make a coordinator" : "Stop",
   );
 }
 

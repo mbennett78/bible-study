@@ -15,7 +15,7 @@ const GROUP_HINTS = {
   "sg-reading": ["📖", "Bible version, read aloud"],
   "sg-you": ["👤", "Password, email, your name"],
   "sg-privacy": ["🔒", "Lock your journal or notes"],
-  "sg-family": ["👪", "Only you can see these"],
+  "sg-family": ["👪", "For running the family"],
   "sg-buddy": ["🙂", "Name, size, quiet or hide"],
   "sg-help": ["⭐", "Guides, the tour, what's new"],
   "sg-device": ["📱", "Home screen, backup, set up"],
