@@ -18,7 +18,9 @@ export default {
   2: [
     { v: [1, 10], head: "Even his health",
       text: "Now Job is covered in sores. His wife is hurting too, and she tells him to give up. He asks her if we should only take good things from God.",
+      agree: "Job lost a great deal, but he still loved God.",
       old: [
+        ["clarke", "\"His soul was filled with gratitude to God.\""],
         ["gill", "Job had \"sincere affection for God.\""],
       ],
     },
@@ -176,7 +178,10 @@ export default {
   16: [
     { v: [1, 5], head: "You're no help",
       text: "Job calls them terrible comforters. He says that if they were the ones hurting, he would try to make them feel better.",
-      old: [],
+      agree: "When people are hurting, we should feel it with them.",
+      old: [
+        ["mhenry", "\"Whatever our brethren's sorrows are, we ought by sympathy to make them our own.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Job had wanted somebody who would speak up for him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/job/job_05.htm" }],
     },
     { v: [6, 22], head: "A friend in heaven",
