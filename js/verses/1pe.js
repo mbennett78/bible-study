@@ -3,10 +3,11 @@ export default {
   1: [
     { v: [1, 12], head: "A living hope",
       text: "Peter writes to Christians who are scattered and having a hard time. Because Jesus is alive, they have a hope that nothing can spoil.",
+      agree: "Because Jesus is alive, we have a hope that nothing can take away.",
       old: [
         ["johnson", "\"As children we have a glorious hope of eternal life through the resurrection of Jesus.\""],
         ["moody", "He made a list of the things Peter calls precious, and \"Trial of faith\" was first."],
-        ["spurgeon", "He said of faith: \"tempests are her trainers\""],
+        ["spurgeon", "He said of faith: \"tempests are her trainers.\""],
       ],
       today: [{ who: "Bob Russell", say: "It's natural to feel uneasy about a new year. God shields us, and He uses the hard things He allows to refine our faith.", url: "https://bobrussell.org/facing-2026-with-faith-not-fear/" }, { who: "Mark Copeland", say: "This hope is \"living\" because Jesus is alive. It rests on God's mercy, and what He has promised is kept safe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_03.htm" }],
     },
@@ -18,9 +19,10 @@ export default {
   2: [
     { v: [1, 10], head: "Living stones",
       text: "Jesus is the most important stone in the building. We are living stones, and God is putting us together.",
+      agree: "Jesus is the most important stone, and we're part of what God is building.",
       old: [
         ["johnson", "\"Every Christian can offer up spiritual sacrifices.\""],
-        ["gill", "Christians \"are compared to stones\""],
+        ["gill", "Christians \"are compared to stones.\""],
       ],
       today: [{ who: "Wes McAdams", say: "God saves us so that people will see how great He is. Our lives are meant to show Him.", url: "https://www.radicallychristian.com/p/that-he-may-be-glorified" }, { who: "Mark Copeland", say: "The same stone can be a cornerstone to build on or something people trip over. Peter invites us to build our lives on Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_10.htm" }],
     },
@@ -30,9 +32,10 @@ export default {
     },
     { v: [18, 25], head: "In His steps",
       text: "Peter speaks to servants, and some of them had cruel masters. He doesn't say that cruelty is right. He says that Jesus was hurt unfairly too, and that He understands.",
+      agree: "Jesus was hurt unfairly too, and He shows us how to live through it.",
       old: [
         ["moody", "\"The Christian's death is when he dies to sin.\""],
-        ["gill", "\"Christ is an example to his people\""],
+        ["gill", "\"Christ is an example to his people.\""],
       ],
       today: [{ who: "Alistair Begg", say: "God judges fairly, so we don't have to get even. Jesus shows us how to bless and pray for people who hurt us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/12/2026/" }],
     },
@@ -58,7 +61,7 @@ export default {
         differ: "One view says God saves us when we are baptized. The other says He has already saved us, and baptism shows it.",
         views: [
           { say: "God saves us in baptism", why: "They take Peter's words just as they stand. Baptism is when a believer asks God for a clean conscience and God gives it, because Jesus rose. The power is God's and not the water's.", today: [{ who: "Wes McAdams", say: "Baptism isn't a work added to faith. It is how a person who believes calls on the Lord.", url: "https://www.radicallychristian.com/p/what-does-baptism-have-to-do-with-salvation" }], old: [["johnson", "\"He who obeys the word of the Lord has the inquiry answered in baptism.\""]] },
-          { say: "Faith saves us, and baptism shows it", why: "Noah's family was safe because they were in the ark, and the water was the danger they came through. In the same way we are safe in Christ by trusting Him. Baptism shows that trust to everyone.", src: ["schreinerP", "grudem"], today: [{ who: "Joshua Greever", say: "Baptism saves in the sense that it expresses faith in Jesus. He is the ark who carries us safely through.", url: "https://www.desiringgod.org/articles/baptism-now-saves-you" }], old: [["gill", "\"as the ark was God's ordinance, and not man's invention, so is baptism\""]] },
+          { say: "Faith saves us, and baptism shows it", why: "Noah's family was safe because they were in the ark, and the water was the danger they came through. In the same way we are safe in Christ by trusting Him. Baptism shows that trust to everyone.", src: ["schreinerP", "grudem"], today: [{ who: "Joshua Greever", say: "Baptism saves in the sense that it expresses faith in Jesus. He is the ark who carries us safely through.", url: "https://www.desiringgod.org/articles/baptism-now-saves-you" }], old: [["gill", "He says that \"as the ark was God's ordinance, and not man's invention, so is baptism.\""]] },
         ] },
       old: [],
     },
@@ -72,8 +75,9 @@ export default {
     },
     { v: [7, 11], head: "Use your gift",
       text: "Love each other deeply, open your home without grumbling, and use what God gave you to help others.",
+      agree: "Use what God gave you to help other people.",
       old: [
-        ["gill", "\"one man has one gift, and another has another\""],
+        ["gill", "Gifts aren't all alike. \"One man has one gift, and another has another.\""],
       ],
       today: [{ who: "Mark Copeland", say: "If time is short, what matters most? Peter's answer is prayer, love, an open home and using our gifts to serve.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1pe/1pe_21.htm" }],
     },

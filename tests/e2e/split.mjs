@@ -268,9 +268,38 @@ try {
       await pick("views");
       check(
         `${label}: Scholars and views can be read beside the text`,
-        (await showing()) === "Scholars and views" &&
-          (await page.textContent(".sp-part")) === "Where Christians differ" &&
-          (await page.$$(".sp-note")).length > 0,
+        (await showing()) === "Scholars and views" && (await page.$$(".sp-note")).length > 0,
+      );
+      check(
+        `${label}: each kind of view has its own heading there, in the order of the verses`,
+        await page.evaluate(() => {
+          const notes = [];
+          let part = "";
+          for (const el of document.querySelectorAll(".sp-body .sp-part, .sp-body .sp-note[data-i]"))
+            if (el.matches(".sp-part")) part = el.textContent;
+            else
+              notes.push({
+                part,
+                sides: Boolean(el.querySelector(".sp-sides")),
+                verse: Number(el.querySelector(".sp-ref").dataset.go),
+              });
+          return (
+            new Set(notes.map((n) => n.part)).size === 2 &&
+            notes.every(
+              (n, i) =>
+                n.part === (n.sides ? "Where Christians differ" : "Where most Christians agree") &&
+                (!i || n.verse >= notes[i - 1].verse),
+            )
+          );
+        }),
+      );
+      check(
+        `${label}: the first heading is in sight`,
+        await page.evaluate(
+          () =>
+            document.querySelector(".sp-part").getBoundingClientRect().top >=
+            document.querySelector(".sp-body").getBoundingClientRect().top,
+        ),
       );
       const from = await page.$eval(".sp-note[data-i] .sp-ref", (b) => Number(b.dataset.go));
       await read(from);
@@ -374,9 +403,10 @@ try {
       );
       check(
         `${label}: each part has a heading and one line saying what it holds, and nothing above them`,
-        (await page.textContent("#refPanel .views-part")) === "Where Christians differ" &&
-          (await page.textContent("#refPanel .views-line")) ===
-            "Christians understand this passage in different ways:" &&
+        (await page.$$eval("#refPanel .views-part", (l) => l.map((x) => x.textContent).join())) ===
+          "Where most Christians agree,Where Christians differ" &&
+          (await page.$$eval("#refPanel .views-line", (l) => l.map((x) => x.textContent).join())) ===
+            "Most Christians understand this passage the same way:,Christians understand this passage in different ways:" &&
           !(await page.$("#refPanel .notes-about, #refPanel .views-count")),
       );
       check(

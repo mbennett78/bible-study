@@ -9,6 +9,7 @@ export default {
     },
     { v: [5, 17], head: "Your prayer has been heard",
       text: "Zacharias and Elizabeth are good, faithful people, and they have been disappointed for years. While Zacharias is serving in the temple, an angel tells him that they will have a son named John, who will get people ready for the Lord.",
+      agree: "God had heard Zacharias and Elizabeth, even after so many years.",
       old: [
         ["johnson", "It is \"one of cheer. Thy prayer is heard.\""],
         ["fourfold", "John's name means \"the Lord is gracious.\""],
@@ -20,7 +21,7 @@ export default {
         ["fourfold", "It was \"a sign; and also a punishment for having sought a sign.\""],
       ],
     },
-    { v: [26, 38], head: "May it be done to me",
+    { v: [26, 38], head: "May it happen to me",
       text: "Gabriel comes to a young woman in Nazareth. She will be the mother of God's Son, by the power of the Holy Spirit. Mary asks one honest question, and then she says yes. \"For no word from God will ever fail.\"",
       sides: { ask: "How do Christians honor Mary?",
         share: "Christians agree that Mary is the mother of our Lord, that she is blessed, that she trusted God with her whole heart, and that Jesus alone is the Savior.",
@@ -43,6 +44,7 @@ export default {
     },
     { v: [46, 56], head: "Mary's song",
       text: "Mary sings, and her song is full of the Old Testament, especially Hannah's prayer in 1 Samuel 2. God lifts up the humble, fills the hungry and remembers His promises.",
+      agree: "God lifts up humble people, and He keeps His promises.",
       old: [
         ["moody", "\"Christ sends none empty away but those who are full of themselves.\""],
         ["johnson", "\"She obtained salvation, not from herself, but from Jesus.\""],
@@ -54,6 +56,7 @@ export default {
     },
     { v: [67, 80], head: "The sunrise from on high",
       text: "Zacharias sings about what God is starting to do. His own son will go ahead of the Lord, and the Lord will come like a sunrise to people sitting in the dark.",
+      agree: "John would get people ready, and Jesus would bring light.",
       old: [
         ["johnson", "\"Christ is the morning light, the rising sun.\""],
         ["fourfold", "\"Christ's coming was the dawn of a new day.\""],
@@ -63,6 +66,7 @@ export default {
   2: [
     { v: [1, 7], head: "No room",
       text: "A ruler far away orders a count of his people, and it brings Mary and Joseph to Bethlehem, just where the prophet Micah had said. Her baby is born where animals are fed. The King of heaven begins with nothing.",
+      agree: "God brought Mary to Bethlehem, and her baby was born in a humble place.",
       old: [
         ["moody", "\"God put the whole world in motion to bring Mary to Bethlehem.\""],
         ["fourfold", "\"Having none to help her, she swathed him in bands with her own hands.\""],
@@ -70,6 +74,7 @@ export default {
     },
     { v: [8, 14], head: "Good news of great joy",
       text: "The first people to hear are shepherds working the night shift. The news is \"for all the people,\" and the sky fills with angels praising God.",
+      agree: "The good news about Jesus is for everybody, and shepherds heard it first.",
       old: [
         ["moody", "\"Heaven's choir came down to sing when Heaven's King came down to save.\""],
         ["gill", "The angel was \"not a messenger of bad, but of good tidings.\""],
@@ -78,6 +83,7 @@ export default {
     },
     { v: [15, 20], head: "Mary treasured these things",
       text: "The shepherds go to see, and then they tell everyone. Mary is quiet. She keeps it all in her heart and thinks about it. There is room for both ways of loving Jesus.",
+      agree: "We can tell people about Jesus, and we can also think about Him quietly.",
       old: [
         ["johnson", "\"A mother forgets none of those things which occur respecting her children.\""],
         ["moody", "\"Go and see,\" he says, is \"a sure cure for doubt.\""],
@@ -120,8 +126,9 @@ export default {
         ["fourfold", "Luke \"loves to dwell upon the universality of Christ's gospel.\""],
       ],
     },
-    { v: [7, 14], head: "What shall we do?",
+    { v: [7, 14], head: "What should we do?",
       text: "John says that a family name won't save anyone. When people ask what to do, his answers are down to earth: share your extra coat, be fair, don't bully, and be content.",
+      agree: "Turning back to God shows in how we treat people.",
       old: [
         ["gill", "He points them to \"acts of beneficence and kindness, to fellow creatures.\""],
         ["fourfold", "\"He that would obtain mercy from it must show mercy.\""],
@@ -148,6 +155,7 @@ export default {
   4: [
     { v: [1, 13], head: "It is written",
       text: "Jesus is hungry and alone. Three times the devil offers Him an easier way, and three times He answers from Deuteronomy. Where Israel had failed in the desert, He stays faithful.",
+      agree: "Jesus was tempted, and He stayed faithful to His Father.",
       old: [
         ["moody", "\"Beware of the 'if's' of the devil.\""],
         ["fourfold", "He \"trusted that as God had provided for Israel in its helplessness, so would he now provide for him.\""],
@@ -181,7 +189,8 @@ export default {
   ],
   5: [
     { v: [1, 11], head: "From now on",
-      text: "Peter is a tired fisherman with empty nets, and a carpenter tells him where to fish. He does it anyway. When the nets fill up, he falls on his knees, and Jesus says, \"Do not fear.\"",
+      text: "Peter is a tired fisherman with empty nets, and a carpenter tells him where to fish. He does it anyway. When the nets fill up, he falls on his knees, and Jesus says, \"Do not be afraid.\"",
+      agree: "Peter did what Jesus said, and it changed his whole life.",
       old: [
         ["moody", "\"Peter was an experienced fisherman and knew the best fishing grounds: yet he obeyed Christ.\""],
         ["johnson", "\"Though he had fished all night in vain, at Christ's word he would try again.\""],
@@ -223,6 +232,7 @@ export default {
     },
     { v: [17, 26], head: "Blessed are you who are poor",
       text: "Jesus looks at His own followers and calls the poor, the hungry and the sad blessed. He warns the comfortable. God sees things differently from the way we do.",
+      agree: "Living for Jesus can be hard, and He promises that God will bless us.",
       old: [
         ["moody", "\"If you live by the gospel precepts, you may live on the gospel promises.\""],
       ],
@@ -248,6 +258,7 @@ export default {
   7: [
     { v: [1, 10], head: "Just say the word",
       text: "A Roman officer loves his servant and doesn't feel worthy to have Jesus in his house. He believes a word will be enough. Jesus is amazed at him.",
+      agree: "The officer trusted that a word from Jesus was enough.",
       old: [
         ["gill", "He speaks of the man's \"great humility and modesty, and the strength of his faith.\""],
       ],
@@ -255,6 +266,7 @@ export default {
     },
     { v: [11, 17], head: "Do not weep",
       text: "A widow is walking behind her only son's coffin. Nobody asks Jesus for anything. He sees her, and His heart goes out to her. Then He gives her boy back.",
+      agree: "Jesus saw a sad mother, and He cared.",
       old: [
         ["johnson", "\"Sorrow or need always touched his loving heart.\""],
         ["moody", "She was \"the saddest woman in all the city until she met Jesus.\""],
@@ -270,6 +282,7 @@ export default {
     },
     { v: [36, 50], head: "Loved much",
       text: "A woman with a bad name cries at Jesus' feet and wipes them with her hair. Simon, the host, sees a sinner. Jesus sees someone who knows how much she has been forgiven.",
+      agree: "People who know how much they've been forgiven love Jesus very much.",
       old: [
         ["johnson", "She \"shows that she is forgiven by her great love.\""],
         ["gill", "It was \"not because she had washed Christ's feet with tears.\""],
@@ -283,6 +296,7 @@ export default {
     },
     { v: [4, 15], head: "Four kinds of soil",
       text: "The seed is the same each time. The difference is the ground. A good heart hears the word, holds on to it and keeps going.",
+      agree: "What matters is how we listen to God's word.",
       old: [
         ["moody", "\"The wayside may be broken up; the rocky ground blasted; the thorns uprooted.\""],
         ["fourfold", "It takes \"a sower, good seed or a pure gospel, and an honest hearer.\""],
@@ -319,7 +333,7 @@ export default {
       text: "The disciples say to send the crowd away. Jesus says to feed them. They hand Him the little they have, and there is more left over than they started with.",
       old: [],
     },
-    { v: [18, 22], head: "Who do you say that I am?",
+    { v: [18, 22], head: "Who do you say I am?",
       text: "Jesus has been praying. Peter answers, \"The Christ of God.\" Right away Jesus tells them that He is going to suffer, die and be raised.",
       old: [],
     },
@@ -346,6 +360,7 @@ export default {
     },
     { v: [51, 56], head: "Not with fire",
       text: "A Samaritan village turns Jesus away, and James and John want to call down fire. Jesus turns and corrects them, and they simply go on to another village.",
+      agree: "Jesus didn't want His friends to hurt people who turned Him away.",
       old: [
         ["johnson", "\"He was not a destroyer, but a Savior.\""],
         ["gill", "He \"sharply reproved them for their intemperate zeal.\""],
@@ -367,9 +382,11 @@ export default {
       text: "Towns that saw the most were not changed by it. Jesus is sad and stern about that. Listening to His messengers is listening to Him.",
       old: [],
     },
-    { v: [17, 20], head: "Your names are recorded in heaven",
+    { v: [17, 20], head: "Your names are written in heaven",
       text: "They come back thrilled that even demons obeyed. Jesus gives them a better reason to be happy, and it is one that never changes.",
+      agree: "Being God's own is a better reason to be happy than anything we can do.",
       old: [
+        ["mhenry", "\"He directed them to turn their joy into the right channel.\""],
         ["johnson", "\"The greatness of all subjects of rejoicing is that we are the children of God.\""],
       ],
     },
@@ -379,6 +396,7 @@ export default {
     },
     { v: [25, 37], head: "Who is my neighbor?",
       text: "A man who knows the law wants to know how far love has to go. Jesus tells about a traveler, two religious people who walk by, and a Samaritan who stops. Then He asks who acted like a neighbor. Background tells about that road.",
+      agree: "A neighbor is anyone who needs our help, and love does something about it.",
       old: [
         ["moody", "\"The lawyer lacked, not knowledge, but the willingness to do what he knew to be his duty.\""],
         ["gill", "The man helped \"though of another country and religion.\""],
@@ -388,7 +406,9 @@ export default {
     },
     { v: [38, 42], head: "Martha and Mary",
       text: "Martha is working hard because she loves Jesus. She is also worn out and upset. He says her name twice, kindly. Being with Him comes first.",
+      agree: "Work is good, but time with Jesus comes first.",
       old: [
+        ["jfb", "They don't want us to look down on either sister. Neither one \"would willingly neglect, the other's occupation.\""],
         ["johnson", "\"The important thing was the bread of life. That, Mary had chosen.\""],
       ],
     },
@@ -403,6 +423,7 @@ export default {
     },
     { v: [5, 13], head: "How much more",
       text: "If a sleepy neighbor will get up, and if ordinary parents give good things, how much more will God? So keep asking, seeking and knocking.",
+      agree: "God is good, so we can keep on asking Him.",
       old: [
         ["fourfold", "\"The Holy Spirit is the best of all gifts.\""],
         ["moody", "\"We knock for that from which we are shut out.\""],
@@ -414,6 +435,7 @@ export default {
     },
     { v: [27, 28], head: "Even more blessed",
       text: "A woman calls out a blessing on Jesus' mother. He doesn't take it away. He opens it up to everyone who hears God's word and keeps it.",
+      agree: "What counts most is to hear God's word and do it.",
       old: [
         ["fourfold", "It was \"the higher honor of being a disciple which was attainable by every one.\""],
         ["gill", "He was \"not denying it, nor reproving her for it, but improving upon it.\""],
@@ -439,6 +461,7 @@ export default {
     },
     { v: [13, 21], head: "Bigger barns",
       text: "A man has such a good year that he plans for a long, easy life. That night it ends. He had thought of everything except God and his neighbors.",
+      agree: "Life is about more than how much we own.",
       old: [
         ["moody", "\"He thought he could fill his soul with the food his body enjoyed.\""],
         ["fourfold", "\"Ownership of goods deceived him into thinking that he owned time also.\""],
@@ -446,6 +469,7 @@ export default {
     },
     { v: [22, 34], head: "Little flock",
       text: "Look at the ravens and the lilies. They don't worry, and God looks after them. \"Do not be afraid, little flock.\" He is glad to give you the kingdom.",
+      agree: "God takes care of the birds and the flowers, and He cares about us even more.",
       old: [
         ["johnson", "\"The flock is safe only because of the Shepherd's care.\""],
       ],
@@ -453,6 +477,7 @@ export default {
     },
     { v: [35, 48], head: "Dressed and ready",
       text: "Jesus tells us to be like servants waiting up for their master. Then comes a surprise: when he gets home, he puts on an apron and serves them. Those who have been given a lot will be asked for a lot.",
+      agree: "Jesus will come back, and He wants to find us ready.",
       old: [
         ["moody", "\"Watching\" means \"conduct governed by the constant expectation of the Lord's return.\""],
         ["fourfold", "\"We are stewards, and it is the steward's duty to know his master's will.\""],
@@ -528,6 +553,7 @@ export default {
     },
     { v: [25, 35], head: "Count the cost",
       text: "\"Hate\" is a strong way of saying that Jesus comes first, even before family. He told us to honor our parents. He would rather have us think it through than start and stop.",
+      agree: "Jesus comes first, and following Him costs something.",
       old: [
         ["johnson", "It is \"in just the same sense that he hates his own life also.\""],
         ["gill", "To come to Him is to believe in Him and apply \"to him for grace, pardon, righteousness.\""],
@@ -552,7 +578,7 @@ export default {
       text: "A younger son takes his share and wastes it all. When he is hungry enough to want pig food, he remembers his father. He gets his apology ready.",
       agree: "The son left home and wasted everything. Then he turned around, and that is what it means to repent.",
       old: [
-        ["jfb", "the son is a picture of someone \"desiring to be independent of God\""],
+        ["jfb", "the son is a picture of someone \"desiring to be independent of God.\""],
         ["johnson", "\"This resolve is repentance, the change of purpose and heart.\""],
       ],
     },
@@ -570,7 +596,7 @@ export default {
       text: "The older brother has done everything right, and he is angry. The father goes out to him too. Jesus ends the story there. We never hear whether he went in to the party.",
       agree: "The father loved the older son too, and he asked him to share the joy.",
       old: [
-        ["jfb", "the father's kindness to the younger son is \"the same paternal compassion\" that he shows to the older one"],
+        ["jfb", "the father's kindness to the younger son is \"the same paternal compassion\" that he shows to the older one."],
         ["johnson", "\"The father pleads with the envious brother.\""],
       ],
     },
@@ -578,6 +604,7 @@ export default {
   16: [
     { v: [1, 13], head: "A clever manager",
       text: "A dishonest manager is about to lose his job, so he makes friends fast. Jesus isn't praising the cheating. He is saying to be that smart about using money for good, because we can't serve both God and money.",
+      agree: "We should use money wisely, and not let it be our master.",
       old: [
         ["johnson", "He \"commended not his faithfulness, but his wisdom.\""],
         ["fourfold", "\"God does not judge by the magnitude of an act.\""],
@@ -641,6 +668,7 @@ export default {
   18: [
     { v: [1, 8], head: "Don't lose heart",
       text: "A widow keeps coming until a bad judge gives in. God isn't like that judge. He loves His people, so how much more will He listen? Keep praying.",
+      agree: "Keep on praying. God is much kinder than that judge.",
       old: [
         ["johnson", "\"Prayer is the utterance of faith.\""],
         ["gill", "It was told \"to encourage them to prayer, with perseverance in it.\""],
@@ -649,6 +677,7 @@ export default {
     },
     { v: [9, 14], head: "God, be merciful to me",
       text: "One man tells God how good he is. The other can't even look up, and asks for mercy. It is the second man who goes home right with God.",
+      agree: "God welcomes people who are humble and ask for mercy.",
       old: [
         ["fourfold", "\"He makes full confession of his sin without excuse or justification.\""],
         ["johnson", "\"With his sins forgiven. His prayer was answered.\""],
@@ -677,6 +706,7 @@ export default {
   19: [
     { v: [1, 10], head: "Zaccheus, hurry and come down",
       text: "A rich tax collector is up in a tree, trying to see. Jesus knows his name and invites Himself to stay. By the end of the visit, Zaccheus is giving his money away.",
+      agree: "Jesus went looking for Zaccheus, and Zaccheus changed.",
       old: [
         ["moody", "\"Curiosity took Zacchaeus up the tree, but Love brought him down.\""],
         ["fourfold", "\"He knew the feeling of Zacchaeus toward him as well as he knew his name.\""],
@@ -776,8 +806,9 @@ export default {
         ["gill", "He \"gave it to his disciples, bidding them drink of it.\""],
       ],
     },
-    { v: [24, 30], head: "I am among you as the one who serves",
+    { v: [24, 30], head: "I am among you as one who serves",
       text: "On that night, of all nights, they argue about who is the greatest. Jesus doesn't walk out. He tells them that in His kingdom the great ones serve.",
+      agree: "In Jesus' kingdom, the great people are the ones who serve.",
       old: [
         ["johnson", "\"He is greatest who serves the world best.\""],
       ],
@@ -816,7 +847,7 @@ export default {
         ["moody", "\"One look from Christ undid all the devil's work.\""],
       ],
     },
-    { v: [63, 71], head: "Are You the Son of God?",
+    { v: [63, 71], head: "Are You then the Son of God?",
       text: "They blindfold Him and hit Him and make fun of Him. In the morning the council asks who He is. He tells them the truth, and He knows what it will cost Him.",
       old: [],
     },
@@ -837,6 +868,7 @@ export default {
     },
     { v: [32, 38], head: "Father, forgive them",
       text: "They are gambling for His clothes and laughing at Him. He prays for them. Some old copies don't have this prayer, but Christians have treasured it from very early on.",
+      agree: "Jesus loved even the people who were hurting Him.",
       old: [
         ["johnson", "\"What divine love in a prayer springing right out of\" His pain."],
         ["fourfold", "\"It accords with his own teachings.\""],
@@ -872,6 +904,7 @@ export default {
   24: [
     { v: [1, 12], head: "Why look for the living here?",
       text: "The women come early with spices, and the stone has been moved. \"He is not here; He has risen!\" The apostles think it sounds like nonsense. Peter runs to see for himself.",
+      agree: "Nobody expected it, and the women were the first to tell that Jesus was alive.",
       old: [
         ["moody", "\"Women were the first evangelists of the resurrection.\""],
         ["fourfold", "\"They were not expecting it.\""],
@@ -886,6 +919,7 @@ export default {
     },
     { v: [28, 35], head: "Stay with us",
       text: "They ask Him to stay for supper. When He breaks the bread, they see who He is. They are too happy to be tired, and they walk seven miles back in the dark to tell the others.",
+      agree: "Jesus was really alive, and His friends couldn't wait to tell everyone.",
       old: [
         ["fourfold", "\"The joy of beholding the risen Lord was but the consummation of a joy already begun.\""],
         ["gill", "\"They were very urgent and importunate with him, that he would stay.\""],
@@ -894,6 +928,7 @@ export default {
     },
     { v: [36, 43], head: "Have you anything to eat?",
       text: "They think He is a ghost. He says, \"Peace be with you,\" shows them His hands and feet, and eats a piece of fish. He is really alive, with a real body.",
+      agree: "Jesus rose with a real body.",
       old: [
         ["johnson", "\"His body retained the marks of his suffering.\""],
         ["moody", "\"As the grave of Jesus is empty, so shall all graves one day be.\""],
@@ -906,6 +941,7 @@ export default {
     },
     { v: [50, 53], head: "He lifted up His hands",
       text: "The last time they see Him, He is blessing them. They go back with great joy. Luke ends his book where it began, with people worshiping in the temple.",
+      agree: "Jesus blessed His friends and went up to heaven, and they were full of joy.",
       old: [
         ["johnson", "\"The last act of the Savior upon the earth was a blessing.\""],
         ["fourfold", "His last gesture \"was one of blessing.\""],

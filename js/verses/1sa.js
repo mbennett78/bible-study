@@ -8,14 +8,14 @@ export default {
     { v: [9, 18], head: "Hannah tells God everything",
       text: "Hannah cries and prays without making a sound. Eli the priest thinks that she has been drinking, but then he blesses her, and she isn't so sad.",
       old: [
-        ["meyer", "\"God's greatest gifts to man come through travail\""],
+        ["meyer", "\"God's greatest gifts to man come through travail.\""],
       ],
       today: [{ who: "Willard Winter", say: "Some problems are too big for us alone. Hannah took hers to God.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelone.pdf" }],
     },
     { v: [19, 28], head: "Asked of God",
       text: "God remembers Hannah, and Samuel is born. She keeps her promise and brings him to serve God.",
       old: [
-        ["spurgeon", "\"That which we win by prayer we should dedicate to God\""],
+        ["spurgeon", "\"That which we win by prayer we should dedicate to God.\""],
       ],
     },
   ],
@@ -29,7 +29,7 @@ export default {
     { v: [12, 26], head: "Two kinds of sons",
       text: "Eli's sons take whatever they want and don't care about God. Samuel is growing up in the same place, and he is kind and good. His mother makes him a little robe every year.",
       old: [
-        ["gill", "Samuel \"grew more and more in all respects, and better and better\""],
+        ["gill", "Samuel \"grew more and more in all respects, and better and better.\""],
       ],
       today: [{ who: "Willard Winter", say: "We can't give more than God gives. Hannah gave Him one child, and He gave her five more.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamueltwo.pdf" }],
     },
@@ -41,15 +41,16 @@ export default {
   3: [
     { v: [1, 10], head: "Samuel, Samuel!",
       text: "God calls Samuel in the night, and Samuel thinks that it's Eli. Eli teaches him to say that he is listening.",
+      agree: "God spoke to a boy, and He was patient while the boy learned to listen.",
       old: [
-        ["gill", "God was \"repeating his name, in order the more to excite his attention\""],
+        ["gill", "God was \"repeating his name, in order the more to excite his attention.\""],
       ],
       today: [{ who: "Willard Winter", say: "God has always had work for people to do. When He calls, we can answer.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelthree.pdf" }],
     },
     { v: [11, 21], head: "A hard thing to say",
       text: "The first message is bad news for Eli, and Samuel is afraid to tell him. He does, and Eli takes it well. Soon everyone knows that Samuel speaks for God.",
       old: [
-        ["gill", "Samuel was \"a faithful prophet of God\""],
+        ["gill", "Samuel was \"a faithful prophet of God.\""],
       ],
     },
   ],
@@ -62,7 +63,7 @@ export default {
     { v: [12, 22], head: "A sad day",
       text: "Eli hears the news and dies. His son's wife names her baby Ichabod, because she thinks that God's glory is gone.",
       old: [
-        ["gill", "The ark was \"the symbol of his presence\""],
+        ["gill", "The ark was \"the symbol of his presence.\""],
       ],
     },
   ],
@@ -70,7 +71,7 @@ export default {
     { v: [1, 5], head: "The idol falls down",
       text: "The Philistines put the ark next to their god Dagon. In the morning Dagon is on his face, and the next day he is broken.",
       old: [
-        ["gill", "The idol lay there \"as if he was subject to it\""],
+        ["gill", "The idol lay there \"as if he was subject to it.\""],
         ["moody", "\"When Christ enters the heart, all idols fall before him.\""],
       ],
       today: [{ who: "Willard Winter", say: "Only God is God. The idols people make can't even stand up by themselves.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelfive.pdf" }],
@@ -84,14 +85,14 @@ export default {
     { v: [1, 12], head: "Two cows and a cart",
       text: "The Philistines want to know if this is really from God. They let two mother cows pull the cart, and the cows go straight to Israel and leave their calves behind.",
       old: [
-        ["gill", "\"they kept going straight on in the road\""],
+        ["gill", "The cows had calves at home, and still \"they kept going straight on in the road.\""],
       ],
       today: [{ who: "Willard Winter", say: "Even the animals went where God led them.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelsix.pdf" }],
     },
     { v: [13, 21], head: "Home again",
       text: "The people are happy to see the ark. But some of them treat it carelessly, and people die. They learn that God is holy.",
       old: [
-        ["gill", "They were \"acknowledging their imperfection, sin, and guilt\""],
+        ["gill", "They were \"acknowledging their imperfection, sin, and guilt.\""],
       ],
     },
   ],
@@ -106,7 +107,7 @@ export default {
     { v: [7, 17], head: "Stone of help",
       text: "The people are afraid, and Samuel prays for them. God answers with thunder. Samuel sets up a stone to remember that God has helped them until now.",
       old: [
-        ["spurgeon", "\"Through poverty, through wealth, through sickness, through health\""],
+        ["spurgeon", "God had helped them, and He helps us, \"through poverty, through wealth, through sickness, through health.\""],
         ["meyer", "\"As God has helped, so He will help.\""],
       ],
     },
@@ -115,7 +116,7 @@ export default {
     { v: [1, 9], head: "We want a king",
       text: "Samuel is old, and the people want a king like everyone else. It hurts Samuel's feelings, but God says that they are really turning Him away.",
       old: [
-        ["gill", "These words were \"spoken to comfort Samuel\""],
+        ["gill", "These words were \"spoken to comfort Samuel.\""],
       ],
       today: [{ who: "Willard Winter", say: "It's easy to want what everyone else has. God was still patient with them.", url: "https://www.abiblecommentary.com/biblecommentaryonfirstsamueleight.pdf" }],
     },
@@ -134,7 +135,7 @@ export default {
     { v: [15, 27], head: "Why me?",
       text: "God has already told Samuel that Saul is coming. Saul is surprised, because he thinks that his family isn't important.",
       old: [
-        ["meyer", "\"Be faithful in a little, and God will promote thee\""],
+        ["meyer", "\"Be faithful in a little, and God will promote thee.\""],
       ],
       today: [{ who: "Willard Winter", say: "Saul was humble then. If he had stayed that way, he might have been a great leader.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelnine.pdf" }],
     },
@@ -143,7 +144,7 @@ export default {
     { v: [1, 16], head: "A new heart",
       text: "Samuel pours oil on Saul's head in private. Everything Samuel says comes true, and God changes Saul's heart.",
       old: [
-        ["gill", "Saul was \"filled with wisdom and prudence to rule a people\""],
+        ["gill", "Saul was \"filled with wisdom and prudence to rule a people.\""],
       ],
     },
     { v: [17, 27], head: "Hiding with the bags",
@@ -161,22 +162,19 @@ export default {
     { v: [12, 15], head: "No revenge today",
       text: "Some people want to punish the ones who had laughed at Saul. He says no, because this is God's day.",
       old: [
-        ["gill", "This came from \"his lenity as well as his prudence,\" his mercy and his good sense"],
+        ["gill", "This came from \"his lenity as well as his prudence,\" his mercy and his good sense."],
       ],
     },
   ],
   12: [
     { v: [1, 15], head: "Samuel says goodbye",
       text: "Samuel asks if he ever cheated anyone, and nobody can think of a time. He tells them how good God has been.",
-      old: [
-        ["moody", "\"Stand and listen.\""],
-      ],
       today: [{ who: "Alistair Begg", say: "Many of our troubles start when we forget to remember. Israel forgot God, and He was still faithful and kind to them.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/14/2025/" }],
     },
     { v: [16, 25], head: "I will keep praying",
       text: "The people see that they were wrong to ask for a king. Samuel tells them not to be afraid, because God won't leave them. He will never stop praying for them.",
       old: [["truettw", "\"The text suggests the measureless importance of intercessory prayer.\""], 
-        ["gill", "\"it was of free grace and favour that they were taken into covenant with him\""],
+        ["gill", "Israel hadn't earned it. \"It was of free grace and favour that they were taken into covenant with him.\""],
         ["meyer", "\"Samuel viewed prayer as a trusteeship.\""],
       ],
       today: [{ who: "Willard Winter", say: "It didn't matter how they had treated him. Samuel kept praying for them.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel12.pdf" }],
@@ -185,15 +183,12 @@ export default {
   13: [
     { v: [1, 14], head: "Saul can't wait",
       text: "Saul's soldiers are leaving, and Samuel is late. Saul gets scared and does the priest's job himself. Samuel says that God wants a king after His own heart.",
-      old: [
-        ["meyer", "\"Man becomes so weary of waiting\""],
-      ],
       today: [{ who: "Willard Winter", say: "Saul waited until the last day, but not until it was over.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel13.pdf" }],
     },
     { v: [15, 23], head: "Hardly any swords",
       text: "Israel has only two swords, because the enemy won't let them make any. It looks hopeless.",
       old: [
-        ["spurgeon", "\"Every weapon within our reach must be used\""],
+        ["spurgeon", "\"Every weapon within our reach must be used.\""],
       ],
     },
   ],
@@ -201,14 +196,14 @@ export default {
     { v: [1, 23], head: "Two against many",
       text: "Jonathan and his helper climb up to the enemy camp alone. Jonathan says that God can save with many people or with a few.",
       old: [
-        ["meyer", "Jonathan had \"the greatest faith in God\""],
+        ["meyer", "Jonathan had \"the greatest faith in God.\""],
       ],
       today: [{ who: "Willard Winter", say: "Jonathan trusted God, and he wasn't afraid to do what was right.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel14.pdf" }],
     },
     { v: [24, 46], head: "A foolish rule",
       text: "Saul says that nobody may eat until evening. Jonathan doesn't know, and he eats some honey. The people won't let him be punished.",
       old: [
-        ["gill", "The people were \"expressing their firm resolution to stand by him, and preserve his life\""],
+        ["gill", "The people were \"expressing their firm resolution to stand by him, and preserve his life.\""],
       ],
     },
     { v: [47, 52], head: "Saul's family",
@@ -239,7 +234,7 @@ export default {
     { v: [1, 13], head: "God looks at the heart",
       text: "Samuel thinks that the tall, strong brother must be the one. God picks the youngest, who is out with the sheep.",
       old: [
-        ["gill", "\"man only sees what is without, but the Lord sees what is within\""],
+        ["gill", "God doesn't choose the way we do. \"Man only sees what is without, but the Lord sees what is within.\""],
       ],
       today: [{ who: "Willard Winter", say: "God knows why we do things. That matters much more to Him than how we look.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel16.pdf" }],
     },
@@ -265,7 +260,7 @@ export default {
     { v: [41, 58], head: "The battle is God's",
       text: "David runs toward the giant with a sling. He wants the whole world to know that there is a God.",
       old: [
-        ["gill", "God \"can save as well without them as with them\""],
+        ["gill", "God \"can save as well without them as with them.\""],
       ],
       today: [{ who: "Max Lucado", say: "David says little about Goliath and a lot about God. By his count it's nine thoughts about God to two about the giant.", url: "https://maxlucado.com/listen/first-and-most/" }],
     },
@@ -275,7 +270,7 @@ export default {
       text: "Jonathan could have been jealous. He gives David his robe and his sword instead.",
       old: [
         ["moody", "\"Saul took David to his home, but Jonathan took him to his heart.\""],
-        ["meyer", "\"Jonathan was every inch a man\""],
+        ["meyer", "\"Jonathan was every inch a man.\""],
       ],
     },
     { v: [5, 16], head: "A jealous king",
@@ -292,7 +287,7 @@ export default {
     { v: [1, 17], head: "Help from Saul's own family",
       text: "Jonathan speaks up for David. Later Michal helps him climb out of a window at night.",
       old: [
-        ["gill", "David had faced the giant \"unarmed, only with his sling and stones\""],
+        ["gill", "David had faced the giant \"unarmed, only with his sling and stones.\""],
       ],
     },
     { v: [18, 24], head: "Safe with Samuel",
@@ -311,7 +306,7 @@ export default {
     { v: [24, 42], head: "Goodbye, friend",
       text: "Saul is so angry that he throws a spear at his own son. Jonathan and David cry and promise to be friends forever.",
       old: [
-        ["gill", "They promised \"in the name and presence of God as a witness\""],
+        ["gill", "They promised \"in the name and presence of God as a witness.\""],
       ],
       today: [{ who: "Willard Winter", say: "Jonathan helped David even when it was dangerous. That's what a good friend is like.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuel20.pdf" }],
     },
@@ -325,7 +320,7 @@ export default {
     { v: [10, 15], head: "David pretends",
       text: "David is so scared that he hides among his enemies and acts as if he is crazy. Even brave people have days like this.",
       old: [
-        ["gill", "\"this stratagem he used to get himself out of their hands\""],
+        ["gill", "David acted as if he had lost his mind. \"This stratagem he used to get himself out of their hands.\""],
       ],
     },
   ],
@@ -339,7 +334,7 @@ export default {
     { v: [6, 23], head: "A terrible thing",
       text: "Saul thinks that everyone is against him, and he has the priests killed. One gets away, and David keeps him safe. Saul was very wrong to do this.",
       old: [
-        ["gill", "David \"would be as careful of him as of himself\""],
+        ["gill", "David \"would be as careful of him as of himself.\""],
       ],
       today: [{ who: "Willard Winter", say: "Saul's worst enemy was in his own mind. He imagined that everybody was against him.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel22.pdf" }],
     },
@@ -348,13 +343,13 @@ export default {
     { v: [1, 14], head: "David asks God first",
       text: "David asks God if he should help a town, and he saves it. Then he asks if the people there will give him to Saul, and God says yes, so he leaves.",
       old: [
-        ["gill", "David wanted \"to inquire of the Lord what was his mind and will in this matter\""],
+        ["gill", "David wanted \"to inquire of the Lord what was his mind and will in this matter.\""],
       ],
     },
     { v: [15, 29], head: "Jonathan finds him",
       text: "Jonathan comes to the woods to help David be strong in God. It is the last time that the Bible shows them together. Saul almost catches David, but he is called away just in time.",
       old: [
-        ["gill", "Jonathan told him to trust the \"promises of God\""],
+        ["gill", "Jonathan told him to trust the \"promises of God.\""],
       ],
       today: [{ who: "Willard Winter", say: "David must have longed to see his friend. Jonathan came, and David was strong again.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel23.pdf" }],
     },
@@ -363,7 +358,7 @@ export default {
     { v: [1, 7], head: "In the cave",
       text: "Saul walks into the very cave where David is hiding. David could kill him, but he only cuts off a corner of his robe, and he feels bad even about that.",
       old: [
-        ["meyer", "\"He refused to admit the specious argument that opportunity meant permission\""],
+        ["meyer", "\"He refused to admit the specious argument that opportunity meant permission.\""],
       ],
     },
     { v: [8, 22], head: "You are better than I am",
@@ -382,7 +377,7 @@ export default {
     { v: [14, 35], head: "Abigail",
       text: "Nabal's wife, Abigail, hurries out with food and kind words. She keeps David from doing something he would be sorry for, and he thanks God for her.",
       old: [
-        ["gill", "Her advice was \"wise, good, and seasonable\""],
+        ["gill", "Her advice was \"wise, good, and seasonable.\""],
       ],
       today: [{ who: "Willard Winter", say: "Abigail's words were wise, and David was wise to listen.", url: "https://www.abiblecommentary.com/biblecommentaryonfirstsamuel25.pdf" }],
     },
@@ -399,7 +394,7 @@ export default {
     { v: [13, 25], head: "I was wrong",
       text: "David shouts from far away, and Saul says that he has been foolish. They go their own ways and don't meet again.",
       old: [
-        ["gill", "\"David doubted not that, though Saul might fail, yet God could not\""],
+        ["gill", "\"David doubted not that, though Saul might fail, yet God could not.\""],
       ],
       today: [{ who: "Willard Winter", say: "David forgave Saul again and again.", url: "https://www.abiblecommentary.com/biblecommentaryonfirstsamuel26.pdf" }],
     },
@@ -408,7 +403,7 @@ export default {
     { v: [1, 4], head: "David gets tired",
       text: "David is worn out and thinks that Saul will get him one day. He goes to live with the Philistines.",
       old: [
-        ["spurgeon", "\"On no one occasion had the Lord deserted His servant\""],
+        ["spurgeon", "\"On no one occasion had the Lord deserted His servant.\""],
       ],
     },
     { v: [5, 12], head: "A bad year",
@@ -432,7 +427,7 @@ export default {
     { v: [1, 11], head: "Sent home",
       text: "The Philistine leaders don't trust David, so they send him home. It gets him out of a terrible spot. He won't have to fight his own people.",
       old: [
-        ["gill", "The king called him \"sincere, honest, faithful, and just\""],
+        ["gill", "The king called him \"sincere, honest, faithful, and just.\""],
       ],
       today: [{ who: "Willard Winter", say: "God kept David from going too far the wrong way.", url: "https://www.abiblecommentary.com/biblecommentaryonfirstsameul29.pdf" }],
     },
@@ -441,14 +436,14 @@ export default {
     { v: [1, 20], head: "Strong in God",
       text: "David comes home to find the town burned and all the families gone. His men want to hurt him. He turns to God for strength, and he gets everyone back.",
       old: [
-        ["gill", "\"he encouraged himself in the power and providence of God\""],
+        ["gill", "David had lost everything, and \"he encouraged himself in the power and providence of God.\""],
       ],
       today: [{ who: "Willard Winter", say: "When nobody else could help David, God was right there.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuel30.pdf" }],
     },
     { v: [21, 31], head: "Everyone shares",
       text: "Some men were too tired to fight and stayed with the bags. David says that they get the same share as everyone else.",
       old: [
-        ["gill", "\"it was not want of will in them\""],
+        ["gill", "The tired men deserved a share, because \"it was not want of will in them\" that they stayed behind."],
       ],
     },
   ],
@@ -460,7 +455,7 @@ export default {
     { v: [8, 13], head: "One kind act",
       text: "The town that Saul saved long ago remembers him. Brave men walk all night to bring him and his sons home and bury them.",
       old: [
-        ["gill", "The men of the town were \"fired with indignation\""],
+        ["gill", "The men of the town were \"fired with indignation.\""],
       ],
       today: [{ who: "Willard Winter", say: "Saul had helped them once, and they never forgot it.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuel31.pdf" }],
     },

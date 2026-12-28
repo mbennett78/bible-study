@@ -4,14 +4,14 @@ export default {
     { v: [1, 9], head: "Be strong and courageous",
       text: "Moses has died, and Joshua has a big job ahead. God says \"be strong and courageous\" again and again, and He promises to stay close.",
       old: [
-        ["spurgeon", "\"The Christian man ought to be of a courageous spirit\""],
+        ["spurgeon", "\"The Christian man ought to be of a courageous spirit.\""],
       ],
       today: [{ who: "Max Lucado", say: "Joshua moved forward because God had given His word. We can face what scares us by remembering that we are God's children.", url: "https://maxlucado.com/listen/trust-your-inheritance/" }, { who: "Willard Winter", say: "Great dangers call for great courage, and God's word is a light for the path.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaone.pdf" }],
     },
     { v: [10, 18], head: "Everyone helps",
       text: "Some tribes already have their land, but they go along to help the others. They want for Joshua what God gave Moses.",
       old: [
-        ["gill", "They would obey \"in all things that were according to the laws and will of God\""],
+        ["gill", "They would obey \"in all things that were according to the laws and will of God.\""],
       ],
     },
   ],
@@ -23,7 +23,7 @@ export default {
     { v: [8, 14], head: "What Rahab believes",
       text: "Rahab has heard what God did at the Red Sea. She says that He is God in heaven and on earth, and she asks for her family to be safe.",
       old: [
-        ["gill", "God is \"the Governor of the whole universe\""],
+        ["gill", "God is \"the Governor of the whole universe.\""],
       ],
       today: [{ who: "Willard Winter", say: "Nobody expected such faith from Rahab, but she had heard what God did and she believed it.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuatwo.pdf" }],
     },
@@ -42,7 +42,7 @@ export default {
     { v: [7, 13], head: "God is with Joshua",
       text: "God will show the people that He is with Joshua, just as He was with Moses.",
       old: [
-        ["gill", "God had been with Moses at the Red Sea, and \"this would be a like token of it with Joshua\""],
+        ["gill", "God had been with Moses at the Red Sea, and \"this would be a like token of it with Joshua.\""],
       ],
     },
     { v: [14, 17], head: "Feet in the water",
@@ -55,14 +55,14 @@ export default {
     { v: [1, 9], head: "Twelve stones",
       text: "One man from each tribe carries a stone out of the river. One day children will ask what the stones mean, and their parents can tell them.",
       old: [
-        ["gill", "The children will ask, \"what is the reason of setting them up, and in this place\""],
+        ["gill", "The children will ask, \"what is the reason of setting them up, and in this place.\""],
       ],
       today: [{ who: "Willard Winter", say: "Parents are teachers. The stones gave them a story to tell.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuafour.pdf" }],
     },
     { v: [10, 18], head: "Everyone is across",
       text: "The priests stand in the middle of the river until everyone is safe. When they step out, the water comes back.",
       old: [
-        ["gill", "The people \"had a reverend esteem of him, and affection for him\""],
+        ["gill", "The people \"had a reverend esteem of him, and affection for him.\""],
       ],
     },
     { v: [19, 24], head: "So everyone will know",
@@ -89,16 +89,13 @@ export default {
           { say: "This was the Son of God, before He was born in Bethlehem", why: "Joshua bows down and isn't told to stop, though angels in the Bible refuse worship. The ground is holy, as it was for Moses at the burning bush.", today: [{ who: "David Guzik", say: "He accepted worship and made the ground holy, so this was God the Son.", url: "https://enduringword.com/bible-commentary/joshua-5/" }], old: [] },
           { say: "This was a mighty angel who spoke for God", why: "The Bible shows angels leading God's armies, such as Michael. Joshua was honoring the One who sent him.", old: [] },
         ] },
-      old: [
-        ["gill", "\"though Joshua was general, Christ was Generalissimo\""],
-      ],
     },
   ],
   6: [
     { v: [1, 7], head: "A strange plan",
       text: "There is no attack. God tells the people to walk around the city with the ark and the trumpets.",
       old: [
-        ["gill", "It would \"clearly appear to be of the Lord, and not men\""],
+        ["gill", "It would \"clearly appear to be of the Lord, and not men.\""],
       ],
       today: [{ who: "Willard Winter", say: "God's ways aren't our ways. Joshua must have been surprised by these directions.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuasix.pdf" }],
     },
@@ -120,14 +117,14 @@ export default {
     { v: [10, 15], head: "Get up",
       text: "God tells Joshua to get up. Something is wrong in the camp, and it has to be made right.",
       old: [
-        ["gill", "\"there was sin committed among them, and it must be discovered\""],
+        ["gill", "Only one man had done it, but \"there was sin committed among them, and it must be discovered.\""],
       ],
     },
     { v: [16, 26], head: "What Achan took",
       text: "Achan saw, wanted, took and hid. His choice hurt many people besides himself. It is a sad ending, and the place was called the Valley of Trouble.",
       old: [
-        ["gill", "\"it began with his eyes\""],
-        ["moody", "\"Steps in Achan's sin\""],
+        ["gill", "Achan says that he saw, he wanted, and he took. \"It began with his eyes.\""],
+        ["moody", "He marked the steps: \"I saw,\" \"I coveted,\" \"I took.\""],
       ],
       today: [{ who: "Willard Winter", say: "Coveting is wanting something so much that it takes over.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaseven.pdf" }],
     },
@@ -159,7 +156,7 @@ export default {
     { v: [16, 27], head: "A promise is a promise",
       text: "Israel finds out the truth three days later. The leaders keep their word anyway, and the people of Gibeon live and work among them.",
       old: [
-        ["gill", "\"an oath is a solemn sacred thing, and not to be broken\""],
+        ["gill", "Israel had been tricked, but a promise is a promise. \"An oath is a solemn sacred thing, and not to be broken.\""],
       ],
     },
   ],
@@ -171,7 +168,7 @@ export default {
     { v: [12, 15], head: "The day the sun stood still",
       text: "Joshua prays out loud in front of everyone, and God listens. The Bible says there was never another day like it.",
       old: [
-        ["gill", "Joshua's \"prayer was a prayer of faith\""],
+        ["gill", "Joshua's \"prayer was a prayer of faith.\""],
       ],
       today: [{ who: "Willard Winter", say: "The One who put the sun, moon and stars in place is able to make them stop.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaten.pdf" }],
     },
@@ -188,13 +185,13 @@ export default {
     { v: [1, 15], head: "The north",
       text: "A huge army comes with horses and chariots. God tells Joshua not to be afraid of them. Joshua does everything that God told Moses.",
       old: [
-        ["gill", "God \"appeared and spoke to him for his encouragement\""],
+        ["gill", "God \"appeared and spoke to him for his encouragement.\""],
       ],
     },
     { v: [16, 23], head: "Rest at last",
       text: "The fighting takes a long time. Then the land has rest from war.",
       old: [
-        ["gill", "Joshua \"failed not in any of his attempts\""],
+        ["gill", "Joshua \"failed not in any of his attempts.\""],
       ],
       today: [{ who: "Willard Winter", say: "Even the people who had frightened the spies years before couldn't stop God's plan.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaeleven.pdf" }],
     },
@@ -223,7 +220,7 @@ export default {
     { v: [33, 33], head: "God is enough",
       text: "The tribe of Levi gets no land of its own. The LORD Himself is what they are given.",
       old: [
-        ["gill", "Moses \"faithfully observed the orders and instructions the Lord gave him\""],
+        ["gill", "Moses \"faithfully observed the orders and instructions the Lord gave him.\""],
       ],
     },
   ],
@@ -235,7 +232,7 @@ export default {
     { v: [6, 15], head: "Caleb at eighty-five",
       text: "Caleb trusted God when he was forty, and he still does. He asks for the hard part, the hill country where the giants live.",
       old: [["truettw", "\"Caleb had the noble genius for putting heart into men.\""], 
-        ["gill", "The others were afraid, \"being told what stout and gigantic men the inhabitants of it were\""],
+        ["gill", "The others were afraid, \"being told what stout and gigantic men the inhabitants of it were.\""],
       ],
       today: [{ who: "Willard Winter", say: "Joshua and Caleb stood together when nobody else would. Following God together makes strong friendships.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuafourteen.pdf" }],
     },
@@ -248,7 +245,7 @@ export default {
     { v: [13, 19], head: "A daughter asks for water",
       text: "Caleb gives his daughter dry land, so she asks for springs too. He gladly gives them to her.",
       old: [
-        ["gill", "\"he seems to have given more than she requested\""],
+        ["gill", "Caleb's daughter asked for a field with water, and \"he seems to have given more than she requested.\""],
       ],
     },
     { v: [20, 62], head: "Towns and more towns",
@@ -291,9 +288,6 @@ export default {
   18: [
     { v: [1, 10], head: "What are you waiting for?",
       text: "The tent of meeting is set up at Shiloh. Seven tribes still have no land, and Joshua asks how long they will wait.",
-      old: [
-        ["gill", "\"how long are you slack to go to possess the land\""],
-      ],
       today: [{ who: "Willard Winter", say: "Every family had a home waiting in the land, and Jesus said that He has gone to prepare a place for us.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuaeighteen.pdf" }],
     },
     { v: [11, 28], head: "Benjamin's land",
@@ -305,7 +299,7 @@ export default {
     { v: [1, 9], head: "Simeon shares with Judah",
       text: "Judah had more land than it needed, so Simeon's towns are inside Judah's borders.",
       old: [
-        ["gill", "\"more land than they could cultivate\""],
+        ["gill", "Judah shared its land with Simeon, because it had \"more land than they could cultivate.\""],
       ],
     },
     { v: [10, 48], head: "Five more tribes",
@@ -315,7 +309,7 @@ export default {
     { v: [49, 51], head: "Joshua goes last",
       text: "Joshua waits until everyone else has a home. Then the people give him the town he asked for.",
       old: [
-        ["gill", "Joshua didn't \"take any part to himself, it was given to him by the people\""],
+        ["gill", "Joshua didn't \"take any part to himself, it was given to him by the people.\""],
       ],
       today: [{ who: "Willard Winter", say: "Last but not least! After years of serving, Joshua was given a place among his people.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuanineteen.pdf" }],
     },
@@ -324,8 +318,8 @@ export default {
     { v: [1, 6], head: "A safe place",
       text: "If someone caused a death by accident, there was a city to run to. They would be safe there and get a fair hearing.",
       old: [
-        ["spurgeon", "\"Jesus is a present Saviour, and the way to Him is short\""],
-        ["gill", "They were to \"give him a place, that he might dwell among them\""],
+        ["spurgeon", "\"Jesus is a present Saviour, and the way to Him is short.\""],
+        ["gill", "They were to \"give him a place, that he might dwell among them.\""],
       ],
     },
     { v: [7, 9], head: "Six cities",
@@ -343,7 +337,7 @@ export default {
     { v: [43, 45], head: "Not one promise failed",
       text: "God did everything that He said He would do. This is what the whole book has been leading up to.",
       old: [
-        ["gill", "Every good thing that \"the Lord had spoken to the house of Israel\""],
+        ["gill", "Every good thing that \"the Lord had spoken to the house of Israel.\""],
       ],
       today: [{ who: "Max Lucado", say: "Joshua's story shows that God keeps His promises. When we could believe or doubt, he encourages us to believe.", url: "https://maxlucado.com/listen/choose-belief/" }],
     },
@@ -352,7 +346,7 @@ export default {
     { v: [1, 9], head: "Going home",
       text: "The eastern tribes kept their word and helped until the end. Joshua blesses them and sends them home.",
       old: [
-        ["gill", "Love is what makes for \"hearty, sincere, and cheerful obedience\""],
+        ["gill", "Love is what makes for \"hearty, sincere, and cheerful obedience.\""],
       ],
     },
     { v: [10, 20], head: "A big altar",
@@ -363,22 +357,19 @@ export default {
     { v: [21, 34], head: "It was all a mistake",
       text: "The altar isn't for sacrifices. It is there so that their children won't be forgotten. Once everyone listens, there is peace.",
       old: [
-        ["gill", "\"They were quite satisfied with the account of things\""],
+        ["gill", "\"They were quite satisfied with the account of things.\""],
       ],
     },
   ],
   23: [
     { v: [1, 13], head: "Hold on to God",
       text: "Joshua is old now, and he calls everyone together. He tells them to love God and stay close to Him.",
-      old: [
-        ["moody", "\"Courage in obedience\""],
-      ],
       today: [{ who: "Willard Winter", say: "A little time spent remembering the good things God has done helps us stay close to Him.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentythree.pdf" }],
     },
     { v: [14, 16], head: "Every promise came true",
       text: "Joshua knows that he will die soon. He asks them to look back and see that God never broke a promise.",
       old: [
-        ["gill", "\"Death is a journey from this world to another\""],
+        ["gill", "\"Death is a journey from this world to another.\""],
       ],
     },
   ],
@@ -389,8 +380,9 @@ export default {
     },
     { v: [14, 28], head: "Choose today",
       text: "Joshua asks the people to choose who they will serve. He has already chosen for himself and his family. The people say that they will serve the LORD too.",
+      agree: "Everybody has to choose who they will serve.",
       old: [
-        ["gill", "Fear the Lord \"for his goodness sake\""],
+        ["gill", "Fear the Lord \"for his goodness sake.\""],
       ],
       today: [{ who: "Willard Winter", say: "Joshua put the choice in front of everyone. Each person had to decide.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentyfour.pdf" }],
     },
