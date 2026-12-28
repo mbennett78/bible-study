@@ -811,7 +811,11 @@ export const store = {
       forgetOlderAccounts(gone);
       if (state.owner !== id) return;
       const device = Object.fromEntries(DEVICE_KEYS.map((k) => [k, state[k]]));
-      state = fromSaved({ dataVersion: DATA_VERSION }, { ...device, owner: NOBODY });
+      const { style, lookPicked, lookPickedAt } = state; // only the sign-in page wears it from here
+      state = fromSaved(
+        { dataVersion: DATA_VERSION },
+        { ...device, style, lookPicked, lookPickedAt, owner: NOBODY },
+      );
       closed = closing;
       localStorage.removeItem(`${KEY}:safety`);
       localStorage.removeItem(`${KEY}:safety-day`);
@@ -819,6 +823,22 @@ export const store = {
     } catch {
       /* storage blocked */
     }
+  },
+  // The look for the sign-in page: the last one somebody chose on this device. A new person who only
+  // had the starting look, or an account that was deleted, doesn't take it away.
+  signInLook() {
+    if (pickedLook(state)) return state.style;
+    try {
+      const last = Object.keys(localStorage)
+        .filter((k) => k.startsWith(`${KEY}:person:`))
+        .map((k) => JSON.parse(localStorage.getItem(k)))
+        .filter((d) => d && pickedLook(d))
+        .sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || ""))[0];
+      if (last) return RETIRED_LOOKS[last.style] || last.style;
+    } catch {
+      /* storage blocked */
+    }
+    return store.get("style");
   },
   // Remembers the email of whoever is signed in here.
   setOwnerEmail(email) {
