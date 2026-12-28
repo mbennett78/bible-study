@@ -157,7 +157,7 @@ export default {
     ["Who risked their lives for Paul?", "Prisca and Aquila", "Peter and John", "Ananias and Sapphira", "Mary and Martha", "3-4"],
     ["Where did a church in Rome meet?", "In the house of Prisca and Aquila", "In the palace of the Roman ruler", "In a ship tied up at the harbor", "In the temple", "5"],
     ["Who was the first convert to Christ from Asia?", "Epaenetus", "Timothy", "Gaius", "Erastus", "5"],
-    ["Whom did Paul warn them to watch out for?", "People who cause divisions", "People who collect taxes", "People who make tents", "Tentmakers", "17"],
+    ["Whom did Paul warn them to watch out for?", "People who cause divisions", "People who collect taxes", "People who make tents", "People who sail ships", "17"],
     ["Who wrote down this letter for Paul?", "Tertius", "Luke", "Silas", "Titus", "22"],
     ["What did Paul say God would soon crush under their feet?", "Satan", "Rome", "The sea", "A stone", "20"],
     ["Which line best sums up Romans 16?", "Paul greets many friends by name", "Dead to sin and alive to God", "God judges fairly, with no favorites", "Nothing can separate us from the love of God", "1-27"],

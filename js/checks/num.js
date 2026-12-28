@@ -193,7 +193,7 @@ export default {
   21: [
     "law15",
     ["What did the people call the manna?", "Worthless food", "Sweet cakes", "A great gift", "Bread of kings", "5"],
-    ["What came among the people when they complained?", "Fiery serpents", "Lions", "Locusts", "Wolves", "6"],
+    ["What came among the people when they complained?", "Venomous snakes", "Lions", "Locusts", "Wolves", "6"],
     ["What did the people ask Moses to do?", "Pray for them", "Leave them", "Fight for them", "Sing to them", "7"],
     ["What did Israel sing to?", "A well", "A mountain", "The moon", "A tree", "17"],
     ["Which king of the Amorites fought Israel?", "Sihon", "Balak", "Pharaoh", "Eglon", "21-23"],
@@ -224,7 +224,7 @@ export default {
     ["What did Balaam call beautiful?", "Jacob's tents", "Balak's palace", "The mountains", "His donkey", "5"],
     ["What did Balak do in his anger?", "Clapped his hands", "Tore up a scroll", "Broke an altar", "Fell asleep", "10"],
     ["What did Balak tell Balaam to do?", "Go home", "Stay for a feast", "Try again tomorrow", "Join the army", "11"],
-    ["What would Balaam not go against, even for a house of gold?", "The LORD's command", "His family's wishes", "His donkey's warning", "His family", "13"],
+    ["What would Balaam not go against, even for a house of gold?", "The LORD's command", "His family's wishes", "His donkey's warning", "King Balak's orders", "13"],
     ["What did Balaam say would come out of Jacob?", "A star", "A river", "A tree", "A ship", "17"],
     ["Which line best sums up Numbers 24?", "Balaam speaks of a star that will come from Jacob", "Offerings for the new land, and tassels as reminders", "Aaron's staff grows buds and almonds", "Israel fights Midian and shares what was taken", "1-25"],
   ],

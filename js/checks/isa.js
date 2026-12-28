@@ -144,7 +144,7 @@ export default {
   16: [
     ["What was Moab told to send?", "Lambs", "Gold", "Ships", "Books", "1"],
     ["What are the daughters of Moab like?", "Birds with no nest", "Lions with no food", "Tall trees", "Stars", "2"],
-    ["In what will a throne be set up?", "Steadfast love", "Deep secrecy", "War", "Secret", "5"],
+    ["In what will a throne be set up?", "Steadfast love", "Great wealth", "War", "Fear", "5"],
     ["What was Moab known for?", "Pride", "Kindness", "Wisdom", "Songs", "6"],
     ["For what does Isaiah weep?", "The vines of Sibmah", "The ships of Tyre", "The gates of Zion", "The horses of Egypt", "9"],
     ["What is gone from the fields?", "Joy", "Birds", "Stones", "Weeds", "10"],
@@ -162,7 +162,7 @@ export default {
   18: [
     ["What land lies beyond the rivers in this message?", "Cush", "Greece", "Persia", "Moab", "1"],
     ["What are the boats made of?", "Papyrus reeds", "Iron", "Cedar", "Gold", "2"],
-    ["How are the people described?", "Tall and smooth", "Short and slow", "Old and tired", "Few and poor", "2"],
+    ["How are the people described?", "Tall and smooth-skinned", "Short and slow", "Old and tired", "Few and poor", "2"],
     ["What should people do when a trumpet is blown?", "Listen", "Sleep", "Run away", "Sing", "3"],
     ["What does God say He will do from His place?", "Look on quietly", "Shout loudly", "Leave", "Sleep", "4"],
     ["What will this people bring to the LORD?", "A gift", "A complaint", "An army", "A question", "7"],
@@ -272,7 +272,7 @@ export default {
     ["To which country did the people go for help?", "Egypt", "Assyria", "Tyre", "Greece", "2"],
     ["What was Egypt's help like?", "Worthless", "Strong", "Quick", "Free", "7"],
     ["What did the people ask prophets to tell them?", "Pleasant things", "The truth", "God's law", "Hard words", "10"],
-    ["In what would the people be saved and strong?", "Rest and trust", "Horses and gold", "High walls", "A strong wall", "15"],
+    ["In what would the people be saved and strong?", "Rest and trust", "Horses and gold", "High walls", "Egypt's army", "15"],
     ["Why does the LORD wait?", "To be gracious to you", "To test His strength", "To rest", "To hide", "18"],
     ["What will a voice behind you say?", "This is the way", "Run much faster", "Go back", "Be silent", "21"],
     ["Which line best sums up Isaiah 30?", "Do not run to Egypt: rest and trust in God", "A watchman reports that Babylon has fallen", "Moab's pride brings an end to its vineyards", "A child is born who will rule with peace", "1-33"],
@@ -575,7 +575,7 @@ export default {
   ],
   63: [
     ["From where does the one in red clothes come?", "Edom", "Egypt", "Zion", "Tyre", "1"],
-    ["What does Isaiah tell of?", "The LORD's loving-kindness", "His own strength", "Edom's gold", "A new road", "7"],
+    ["What does Isaiah tell of?", "The LORD's kindness", "His own strength", "Edom's gold", "A new road", "7"],
     ["What did God feel when His people suffered?", "He suffered with them", "Nothing", "He was glad", "He was tired", "9"],
     ["What did the people do to God's Holy Spirit?", "Grieved Him", "Thanked Him", "Paid Him", "Sang to Him", "10"],
     ["Who divided the waters before Israel?", "God", "Moses alone", "The wind only", "An army", "12"],

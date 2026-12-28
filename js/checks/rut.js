@@ -25,7 +25,7 @@ export default {
     ["What did Naomi want to find for Ruth?", "A good home", "A royal job", "A ship to Moab", "A field to plow", "1"],
     ["What was Boaz doing that night?", "Winnowing barley at the threshing floor", "Feeding his sheep", "Building a house", "Sitting at the city gate", "2"],
     ["Where did Ruth lie down?", "At Boaz's feet", "By the well", "In the field", "At the gate", "7"],
-    ["What did Boaz say everyone in the town knew about Ruth?", "She was a woman of excellence", "She was very rich", "She was a stranger", "She was a good singer", "11"],
+    ["What did Boaz say everyone in the town knew about Ruth?", "She was a woman of noble character", "She was very rich", "She was a stranger", "She was a good singer", "11"],
     ["Why could Boaz not promise to marry Ruth right away?", "There was a closer relative", "He was going on a trip", "He had no land", "Naomi said no", "12"],
     ["What did Boaz give Ruth to take home?", "Six measures of barley", "A gold ring", "A lamb", "Two loaves of bread", "15"],
     ["Which line best sums up Ruth 3?", "Ruth asks Boaz to be her family's redeemer", "Queen Vashti refuses to come to the king's feast", "Haman must honor Mordecai in the city square", "Haman plans to destroy the Jews", "1-18"],

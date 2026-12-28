@@ -13,7 +13,7 @@ export default {
   ],
   2: [
     "x-mrk2",
-    ["In which town did this healing happen?", "Capernaum", "Nazareth", "Jericho", "Bethany", "1"],
+    ["In which town was Jesus when the paralyzed man was brought to Him?", "Capernaum", "Nazareth", "Jericho", "Bethany", "1"],
     ["What did Jesus see in the friends who lowered the man?", "Their faith", "Their fear", "Their anger", "Their strength", "5"],
     ["What was the paralyzed man told to pick up?", "His mat", "His cloak", "A stone", "The broken roof", "9-12"],
     ["What was Levi's job when Jesus called him?", "Tax collector", "Fisherman", "Carpenter", "Shepherd", "14"],
