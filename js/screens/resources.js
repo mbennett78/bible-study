@@ -17,6 +17,7 @@ import { goToVerse } from "./passage-picker.js";
 import { printNotes } from "./printing.js";
 import { loadChapterNotes, notesFailed, notesFor, refName } from "./reader.js";
 import { openTeacherVideo } from "./sermon-player.js";
+import { songsHint, songsHtml, wireSongs } from "./songs.js";
 import { fillStrongs } from "./strongs.js";
 import { viewParts } from "./split.js";
 import { SHEETS, shortParas, sourcesFold, studyPart, studySheet, wireStudyPart } from "./study-sheet.js";
@@ -66,6 +67,7 @@ const REF_TILES = {
   words: ["✍️", "Key words"],
   views: ["🎓", "Scholars and views"],
   watch: ["🎬", "Video library"],
+  songs: ["🎵", "Songs and radio"],
   xref: ["🔗", "Cross-references"],
   where: ["🗺️", "Maps: When and where"],
   search: ["🔍", "Find a verse"],
@@ -208,7 +210,7 @@ function myNotesCount(book, chapter) {
 const REF_MAIN = ["history", "where", "stage"];
 
 const REF_GROUPS = [
-  ["Learn from others", "Teachers and scholars", ["views", "watch"], 3],
+  ["Learn from others", "Teachers and scholars", ["views", "watch", "songs"], 3],
   ["Study the verses", "What the words mean", ["verses", "xref", "words", "strongs", "geography"], 4],
   ["Notes and tools", "Write, look up and print", ["mine", "search", "sources"], 2],
 ];
@@ -291,6 +293,7 @@ function wireRef(el, book, chapter) {
       openPassageTab(r.book, r.chapter, r.verse || 0);
     }),
   );
+  if (notesTab === "songs") wireSongs(el, () => renderNotes(book, chapter));
   wireWordSearch(el);
   wireOpenIn(el);
   fillStrongs(el, book, chapter);
@@ -367,11 +370,11 @@ function loadVideosWhenQuiet() {
 }
 
 // A link to one video. It plays inside the app (see playHere); "name" is what the player says on top.
-const videoLink = (code, name, inside) =>
+export const videoLink = (code, name, inside) =>
   `<a href="${esc(videoUrl(code))}" data-video="${esc(code)}" data-name="${esc(name)}" target="_blank" rel="noopener">${inside}</a>`;
 
 // Plays a tapped video in the small window, and puts the panel away on a phone so the Bible shows.
-function playHere(e) {
+export function playHere(e) {
   const link = e.target.closest("[data-video]");
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return; // those open a new tab, as usual
   e.preventDefault();
@@ -529,7 +532,7 @@ export function renderNotes(book, chapter) {
   const secFor = (id) => (id === "words" ? n?.sections.find((x) => x.lang) : sec(id));
   const has = (id) =>
     SHEETS[id] ||
-    ["strongs", "search", "mine", "watch"].includes(id) ||
+    ["strongs", "search", "mine", "watch", "songs"].includes(id) ||
     Boolean(id === "sources" ? n : secFor(id));
   // Notes still on their way keep the open page; it fills in when they arrive.
   const waiting = notesTab && !n && !has(notesTab);
@@ -542,6 +545,7 @@ export function renderNotes(book, chapter) {
     const watch = teachersOn(book, chapter);
     const subs = {
       watch: watch?.names.length ? someNames(watch.names) : "Today's teachers",
+      songs: songsHint(book, chapter),
       history: past.length
         ? `${past[0].head}${past.length > 1 ? `, and ${past.length - 1} more` : ""}`
         : "What was going on at the time",
@@ -573,6 +577,7 @@ export function renderNotes(book, chapter) {
           teacherVideos === null
             ? `<p class="notes-wait" role="status" data-videos-wait>Getting the list of videos…</p>`
             : libraryHtml(book, chapter),
+        songs: () => songsHtml(book, chapter),
         search: wordSearchHtml,
       }[notesTab];
   if (plain) {
