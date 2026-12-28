@@ -1,3 +1,4 @@
+import { CHAPTER_TITLES, STORY_TITLES } from "../content/story-titles.js";
 import { STICKERS, BOOK_ART } from "./stickers.js";
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { MOVING_STORIES } from "./moving-stories.js";
@@ -1285,15 +1286,33 @@ const STORIES = {
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
 };
 
-// The next chapter, in Bible order, that has a kids' story of its own. Null where this one has none.
+// The next chapter, in Bible order, that has a kids' story of its own.
 export function nextStory(book, chapter) {
   const told = new Set(Object.values(STORIES).flat());
-  if (!told.has(`${book}.${chapter}`)) return null;
   const from = BOOKS.findIndex(({ id }) => id === book);
   for (const { id, chapters } of BOOKS.slice(from))
     for (let c = id === book ? chapter + 1 : 1; c <= chapters; c++)
       if (told.has(`${id}.${c}`)) return { book: id, chapter: c };
   return null;
+}
+
+// Every kids' story in Bible order, by book: [{ id, name, testament, stories: [{ from, to, title }] }].
+// Chapters in a row that share a story are one entry. For the All stories list.
+export function storyList() {
+  const names = new Map();
+  for (const [name, chapters] of Object.entries(STORIES)) for (const key of chapters) if (!names.has(key)) names.set(key, name);
+  return BOOKS.map(({ id, name, testament, chapters }) => {
+    const stories = [];
+    for (let c = 1; c <= chapters; c++) {
+      const drawing = names.get(`${id}.${c}`);
+      if (!drawing) continue;
+      const title = CHAPTER_TITLES[`${id}.${c}`] || MOVING_STORIES[drawing]?.title || STORY_TITLES[drawing];
+      const last = stories.at(-1);
+      if (last?.title === title && last.to === c - 1) last.to = c;
+      else stories.push({ from: c, to: c, title });
+    }
+    return { id, name, testament, stories };
+  }).filter(({ stories }) => stories.length);
 }
 
 /* ---------- Lovely little animations for the kids' pictures ---------- */

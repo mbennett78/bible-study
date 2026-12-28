@@ -946,6 +946,6 @@ export const FULL_STORIES = Object.fromEntries(
   Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT }).map(([chapter, [caption, pages]]) => {
     const name = `full-${chapter.replace(".", "-").toLowerCase()}`;
     const words = pages.map(([from, said]) => ({ from, words: said }));
-    return [chapter, { caption, pages: words, draw: () => storybook(chapter, name, caption, pagesOf(pages)) }];
+    return [chapter, { title: caption, caption, pages: words, draw: () => storybook(chapter, name, caption, pagesOf(pages)) }];
   }),
 );

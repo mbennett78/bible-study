@@ -328,7 +328,7 @@ try {
   // The last page leads to the next story, and it fits a small phone.
   {
     const { ctx, page, errors } = await open("lively", "reduce", 320, "DAN", 6);
-    const more = page.locator(".story-more");
+    const more = page.locator(".story-on .story-story");
     check("Next story: not offered before the end", !(await more.isVisible()));
     for (let i = 1; i < 10; i++) await page.click('[data-turn="1"]');
     const box = await more.boundingBox();

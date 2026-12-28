@@ -1,5 +1,5 @@
 // The reading page: opens a chapter, and cleans up its text.
-import { friend, nextStory, passageStrip } from "../art/art.js";
+import { friend, passageStrip } from "../art/art.js";
 import {
   bookNotesReady,
   loadBookNotes,
@@ -30,7 +30,7 @@ import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
 import { fullButton } from "./story-full.js";
-import { nextStoryButton, storyReady, turnButtons } from "./story-pages.js";
+import { storyReady, turnButtons, waysOn } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
@@ -392,9 +392,8 @@ export function renderPassageArt(book, chapter) {
   const quoted = /“/.test(svg + caption)
     ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
     : "";
-  const next = nextStory(book, chapter);
   const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
-  el.innerHTML = `${svg}${/<svg|picture-book|moving-story/.test(svg) ? fullButton : ""}${turning ? turnButtons(turning[1], next) : `<p class="passage-caption">${esc(caption)}</p>${nextStoryButton(next)}`}${quoted}`;
+  el.innerHTML = `${svg}${/<svg|picture-book|moving-story/.test(svg) ? fullButton : ""}${turning ? turnButtons(turning[1], book, chapter) : `<p class="passage-caption">${esc(caption)}</p>${waysOn(book, chapter)}`}${quoted}`;
   el.classList.toggle(
     "pinned",
     el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,

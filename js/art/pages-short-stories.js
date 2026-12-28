@@ -191,6 +191,6 @@ export const SHORT_STORIES = Object.fromEntries(
   SCENES.map((scene) => {
     const [chapter, label, words, ...drawn] = scene;
     const name = `short-${chapter.replace(".", "-").toLowerCase()}`;
-    return [chapter, { caption: words, draw: () => storybook(chapter, name, label, [{ from: 1, words, seconds: 10, parts: drawScene(drawn) }]) }];
+    return [chapter, { title: label, caption: words, draw: () => storybook(chapter, name, label, [{ from: 1, words, seconds: 10, parts: drawScene(drawn) }]) }];
   }),
 );
