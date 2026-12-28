@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 4], head: "Dear Gaius",
       text: "John prays for his friend's health and is glad to hear good news about him.",
+      agree: "It's good to pray for our friends and to be glad for them.",
       old: [
         ["johnson", "\"He wishes Gaius all good things, but most of all prosperity of soul.\""],
         ["spurgeon", "\"The truth was in Gaius, and Gaius walked in the truth.\""],
@@ -10,6 +11,7 @@ export default {
     },
     { v: [5, 8], head: "Thank you for the welcome",
       text: "Gaius took care of traveling teachers he had never met. When we help people like that, we share in their work.",
+      agree: "When we help people who teach about Jesus, we share in their work.",
       old: [
         ["gill", "He did it \"from a principle of love.\""],
       ],

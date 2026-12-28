@@ -23,6 +23,7 @@ export default {
   2: [
     { v: [1, 6], head: "Someone on our side",
       text: "John doesn't want us to sin. If we do, Jesus speaks up for us.",
+      agree: "When we sin, Jesus speaks up for us.",
       old: [
         ["johnson", "\"Christ is our mercy seat, where God meets us in mercy and forgiveness.\""],
         ["spurgeon", "John says that we have someone on our side. Yes, \"though we sin, we have Him still.\""],
@@ -42,6 +43,7 @@ export default {
   3: [
     { v: [1, 3], head: "God's children",
       text: "God calls us His children, and that is what we are. One day we will be like Jesus.",
+      agree: "God loves us so much that He calls us His children.",
       old: [
         ["gill", "John wants us to look and wonder. \"What an instance of matchless love.\""],
         ["johnson", "\"What greater glory than to be acknowledged as sons of the King of Kings!\""],
@@ -88,6 +90,7 @@ export default {
   5: [
     { v: [1, 5], head: "Faith wins",
       text: "Loving God means doing what He says, and His ways aren't a heavy load.",
+      agree: "Loving God means doing what He says.",
       old: [
         ["gill", "\"Keeping of the commandments of God is an evidence of love to God.\""],
         ["johnson", "\"As faith gains in strength the world loses its power.\""],

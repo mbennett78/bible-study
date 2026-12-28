@@ -31,6 +31,7 @@ export default {
   2: [
     { v: [1, 13], head: "No favorites",
       text: "Don't give the best seat to the rich person and the floor to the poor one. God loves them both.",
+      agree: "Rich or poor, everybody should be treated the same.",
       old: [
         ["johnson", "\"God respects character, not dress, or wealth, or earthly rank.\""],
         ["gill", "James says not to have favorites, because \"the saints are all brethren, they are children of the same Father.\""],
@@ -48,6 +49,7 @@ export default {
   3: [
     { v: [1, 12], head: "Watch your words",
       text: "A small spark can burn down a forest, and a few words can do a lot of harm. The same mouth shouldn't both bless God and hurt people.",
+      agree: "Words are powerful, so we should be careful with them.",
       old: [
         ["johnson", "\"As a spark may burn a house, a little thing like the tongue may stir up great trouble.\""],
         ["gill", "Everybody makes mistakes. \"No man lives without sin.\""],
@@ -56,6 +58,7 @@ export default {
     },
     { v: [13, 18], head: "Two kinds of smart",
       text: "One kind of wisdom is jealous and pushy. God's kind is gentle, fair and full of kindness.",
+      agree: "God's kind of wisdom is gentle and kind.",
       old: [],
       today: [{ who: "Wes McAdams", say: "God's wisdom is peaceable and humble. Many church fights would end if we had more of it.", url: "https://www.radicallychristian.com/p/the-sin-of-division" }, { who: "Mark Copeland", say: "There are two kinds of wisdom. We can tell them apart by where they come from, what they are like and what they produce.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ja/ja_12.htm" }],
     },
@@ -69,6 +72,7 @@ export default {
     },
     { v: [11, 17], head: "If the Lord wants",
       text: "Don't talk badly about each other. When you make plans, remember that God knows about tomorrow and you don't.",
+      agree: "We can make plans, but God knows what will happen.",
       old: [
         ["gill", "We make plans for next year, but \"no man can secure a day, an hour, a moment.\""],
         ["moody", "\"The sins of ignorance are most numerous: but the sins of knowledge are most dangerous.\""],

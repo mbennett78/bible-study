@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 12], head: "A living hope",
       text: "Peter writes to Christians who are scattered and having a hard time. Because Jesus is alive, they have a hope that nothing can spoil.",
+      agree: "Because Jesus is alive, we have a hope that nothing can take away.",
       old: [
         ["johnson", "\"As children we have a glorious hope of eternal life through the resurrection of Jesus.\""],
         ["moody", "He made a list of the things Peter calls precious, and \"Trial of faith\" was first."],
@@ -18,6 +19,7 @@ export default {
   2: [
     { v: [1, 10], head: "Living stones",
       text: "Jesus is the most important stone in the building. We are living stones, and God is putting us together.",
+      agree: "Jesus is the most important stone, and we're part of what God is building.",
       old: [
         ["johnson", "\"Every Christian can offer up spiritual sacrifices.\""],
         ["gill", "Christians \"are compared to stones.\""],
@@ -30,6 +32,7 @@ export default {
     },
     { v: [18, 25], head: "In His steps",
       text: "Peter speaks to servants, and some of them had cruel masters. He doesn't say that cruelty is right. He says that Jesus was hurt unfairly too, and that He understands.",
+      agree: "Jesus was hurt unfairly too, and He shows us how to live through it.",
       old: [
         ["moody", "\"The Christian's death is when he dies to sin.\""],
         ["gill", "\"Christ is an example to his people.\""],
@@ -72,6 +75,7 @@ export default {
     },
     { v: [7, 11], head: "Use your gift",
       text: "Love each other deeply, open your home without grumbling, and use what God gave you to help others.",
+      agree: "Use what God gave you to help other people.",
       old: [
         ["gill", "Gifts aren't all alike. \"One man has one gift, and another has another.\""],
       ],

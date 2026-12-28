@@ -13,6 +13,7 @@ export default {
     },
     { v: [17, 23], head: "Keep yourselves in God's love",
       text: "Pray, wait for Jesus, and be kind to people who have doubts.",
+      agree: "Stay close to God, and be kind to people who have doubts.",
       old: [
         ["gill", "We don't have to grow alone. \"It becomes the saints to build up one another.\""],
         ["gill", "Some people have doubts, and \"compassion is to be shown.\""],
@@ -21,6 +22,7 @@ export default {
     },
     { v: [24, 25], head: "He can keep you from falling",
       text: "Jude ends with praise. God is strong enough to hold us up and to bring us home with joy.",
+      agree: "God is strong enough to hold us up.",
       old: [
         ["spurgeon", "We're like children who are learning to walk. \"Our heavenly Father holds us by the arms or we should soon be down.\""],
         ["moody", "He asked people who worry, \"Perhaps he won't hold out,\" if they also \"cannot rejoice at the birth of a babe.\""],

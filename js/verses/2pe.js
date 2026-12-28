@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 11], head: "Keep adding",
       text: "Start with faith, and then add goodness, self-control, patience, kindness and love, one on top of another.",
+      agree: "Faith is the start, and then we keep growing.",
       old: [
         ["moody", "Self-control is \"the silken string running through the pearl chain of all the virtues.\""],
         ["gill", "Peter's readers \"had a faith of the right kind.\""],
@@ -20,6 +21,7 @@ export default {
   2: [
     { v: [1, 9], head: "God knows how to rescue",
       text: "Some teachers will tell lies to get money. God will stop them, and He knows how to keep His people safe, the way He did for Noah and Lot.",
+      agree: "God knows how to keep His people safe.",
       old: [
         ["gill", "The verse shows \"both the mercy and justice of God.\""],
         ["johnson", "\"The saving of the righteous is as marked as the punishment of the wicked.\""],

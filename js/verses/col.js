@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 8], head: "News from a small town",
       text: "Paul has never met these people. Epaphras told him about their faith and their love, and Paul thanked God for them. The good news was growing there and all over the world.",
+      agree: "When people trust Jesus, it shows in how they love others.",
       old: [
         ["johnson", "\"It always bears fruit in holy lives wherever received.\""],
         ["moody", "There is a \"heavenly hope\" that is \"laid up for the youngest believer.\""],
@@ -16,6 +17,7 @@ export default {
     },
     { v: [15, 20], head: "Jesus comes first",
       text: "If you want to know what God is like, look at Jesus. Everything was made through Him and for Him, and He holds it all together. He made peace by His cross.",
+      agree: "Jesus shows us God, and everything was made through Him.",
       old: [
         ["gill", "\"He is before them in existence, as he must needs be, since they are all made by him.\""],
         ["johnson", "\"He came in order to reveal the Father in his own person.\""],
@@ -38,6 +40,7 @@ export default {
   2: [
     { v: [1, 7], head: "Put down roots",
       text: "Everything wise and worth knowing is found in Christ. You started out by trusting Him, so keep walking with Him the same way, like a tree with deep roots.",
+      agree: "Keep following Jesus the same way that you started: by trusting Him.",
       old: [
         ["gill", "\"Their root is Christ.\""],
         ["johnson", "\"Your life growing out of Christ as a tree out of the soil.\""],
@@ -97,6 +100,7 @@ export default {
   4: [
     { v: [1, 6], head: "Keep praying",
       text: "Masters, be fair, because you have a Master in heaven too. Everyone, keep praying and stay thankful. When you talk to people who don't believe, be kind and wise.",
+      agree: "Keep praying, and be kind when you talk about your faith.",
       old: [
         ["gill", "\"Let grace be the subject matter of your speech.\""],
         ["johnson", "\"Use courteous speech, calculated to attract rather than to repel.\""],

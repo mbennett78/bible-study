@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 5], head: "Wait for the promise",
       text: "Luke picks up where his Gospel stopped. For forty days Jesus has been showing His friends that He is really alive. Before they do anything, He tells them to wait for the Holy Spirit.",
+      agree: "Jesus told them to wait, and waiting was part of the plan.",
       old: [
         ["moody", "\"Tarry at a promise till God meets you there.\""],
       ],
@@ -23,6 +24,7 @@ export default {
     },
     { v: [15, 26], head: "Someone to take Judas's place",
       text: "They need another person who had been with Jesus from the start and had seen Him alive again. They pray, and Matthias is chosen.",
+      agree: "They prayed before they chose.",
       old: [
         ["mcgacts", "Their prayer \"is a model of its kind.\""],
         ["gill", "Asking God first is \"a method to be taken in all cases.\""],
@@ -74,10 +76,12 @@ export default {
   3: [
     { v: [1, 10], head: "Walking and leaping",
       text: "A man who has never walked is asking for coins. Peter hasn't any money, and he gives him something better, in Jesus' name. The man goes into the temple jumping.",
+      agree: "The man was completely healed, and he was full of joy.",
       old: [
         ["gill", "He had \"a perfect cure.\""],
         ["johnson", "\"His alacrity and eagerness are shown in the language used.\""],
       ],
+      today: [{ who: "David Guzik", say: "The man hoped for a coin and got a new life. Peter had no power of his own to give him. It was all from Jesus.", url: "https://enduringword.com/bible-commentary/acts-3/" }],
     },
     { v: [11, 16], head: "It wasn't us",
       text: "Everybody stares at Peter and John. Peter won't take the credit. He says that it was Jesus, the one they had turned away.",
@@ -87,16 +91,17 @@ export default {
     },
     { v: [17, 26], head: "Times of refreshing",
       text: "Peter is kind. He says that he knows they hadn't understood. They can turn around now and have their sins wiped away, and be refreshed.",
+      agree: "Turning back to God means more than being sorry. It means living in a new way.",
       old: [
         ["johnson", "\"Repentance is not sorrow, but the fruit of sorrow.\""],
         ["mcgacts", "God's promise is about \"turning living men away from their iniquities.\""],
       ],
-      today: [{ who: "David Guzik", say: "The man hoped for a coin and got a new life. Peter had no power of his own to give him. It was all from Jesus.", url: "https://enduringword.com/bible-commentary/acts-3/" }],
     },
   ],
   4: [
     { v: [1, 12], head: "No other name",
       text: "Peter and John are locked up and asked whose power they had used. Peter is glad that they asked. Nobody else can save us, only Jesus.",
+      agree: "Jesus is the only one who can save us.",
       old: [
         ["gill", "\"Christ is the only Saviour and Redeemer.\""],
         ["mcgacts", "They couldn't \"have asked a question which suited Peter any better.\""],
@@ -104,11 +109,12 @@ export default {
     },
     { v: [13, 22], head: "They had been with Jesus",
       text: "The leaders are surprised that ordinary men can talk like that. Then they realize that these two had been with Jesus. Told to keep quiet, they say that they can't.",
+      agree: "They were brave, because they had to tell what they had seen and heard.",
       old: [
         ["johnson", "\"They had a Divine message, and must tell it.\""],
         ["gill", "They noticed \"with what courage and intrepidity they stood before them.\""],
       ],
-      today: [{ who: "David Jeremiah", say: "Peter and John couldn't keep quiet about what they had seen and heard for themselves.", url: "https://www.davidjeremiah.org/magazine/article/the-courage-of-ones-own-convictions-finding-your-roar-377" }],
+      today: [{ who: "David Jeremiah", say: "Peter and John couldn't keep quiet about what they had seen and heard for themselves.", url: "https://www.davidjeremiah.org/magazine/article/the-courage-of-ones-own-convictions-finding-your-roar-377" }, { who: "David Guzik", say: "Peter and John hadn't been to the best schools, but they knew the Scriptures and they knew Jesus. That is where their courage came from.", url: "https://enduringword.com/bible-commentary/acts-4/" }],
     },
     { v: [23, 31], head: "They prayed for courage",
       text: "They don't ask God to make it safe. They ask Him to make them brave, and the room shakes.",
@@ -121,7 +127,6 @@ export default {
       old: [
         ["johnson", "They were \"perfectly united as one body and with one life.\""],
       ],
-      today: [{ who: "David Guzik", say: "Peter and John hadn't been to the best schools, but they knew the Scriptures and they knew Jesus. That is where their courage came from.", url: "https://enduringword.com/bible-commentary/acts-4/" }],
     },
   ],
   5: [
@@ -130,6 +135,7 @@ export default {
       old: [
         ["gill", "He \"might have kept it as his own property.\""],
       ],
+      today: [{ who: "David Guzik", say: "Keeping the money wasn't the main trouble. They wanted to look more generous than they were.", url: "https://enduringword.com/bible-commentary/acts-5/" }],
     },
     { v: [12, 16], head: "Out in the streets",
       text: "People bring their sick friends out on beds and mats, and all of them are healed.",
@@ -137,6 +143,7 @@ export default {
     },
     { v: [17, 32], head: "We must obey God",
       text: "They are put in jail, and an angel lets them out. By morning they are teaching again. They say that they have to obey God rather than people.",
+      agree: "We obey God first.",
       old: [
         ["mcgacts", "They \"candidly and fearlessly respond.\""],
         ["gill", "Peter was \"very bold and zealous.\""],
@@ -148,12 +155,12 @@ export default {
       old: [
         ["johnson", "\"It gave them joy to suffer for one who had suffered for them.\""],
       ],
-      today: [{ who: "David Guzik", say: "Keeping the money wasn't the main trouble. They wanted to look more generous than they were.", url: "https://enduringword.com/bible-commentary/acts-5/" }],
     },
   ],
   6: [
     { v: [1, 7], head: "Everyone gets fed",
       text: "Some widows are being missed when food is given out. Nobody pretends that it isn't happening. The church chooses seven good men to put it right.",
+      agree: "The church dealt with the problem quickly and kindly.",
       old: [
         ["mcgacts", "\"They acted promptly.\""],
         ["johnson", "\"The apostles regard prayer of equal importance with preaching.\""],
@@ -189,6 +196,7 @@ export default {
     },
     { v: [54, 60], head: "Do not hold this against them",
       text: "As they throw the stones, Stephen sees Jesus standing. He prays for the people who are killing him. A young man named Saul is watching.",
+      agree: "Stephen died the way Jesus did, by forgiving the people who hurt him.",
       old: [
         ["moody", "\"Augustine says the Church owes Paul to the prayers of Stephen.\""],
         ["johnson", "\"In his sufferings, like his Master, he prayed for his enemies.\""],
@@ -229,6 +237,7 @@ export default {
     },
     { v: [10, 19], head: "Brother Saul",
       text: "Ananias is afraid to go, and he goes anyway. The first word he says to his enemy is \"Brother.\" Saul can see again, and he is baptized.",
+      agree: "Ananias was brave, and he welcomed Saul as a brother.",
       old: [
         ["johnson", "His touch was \"a friendly act, significant of God's blessing.\""],
         ["mcgacts", "\"The assurance given by the Lord was sufficient to remove his fears.\""],
@@ -237,6 +246,7 @@ export default {
     },
     { v: [20, 31], head: "Over the wall in a basket",
       text: "Saul begins to preach about Jesus, and now he is the one in danger. In Jerusalem everybody is afraid of him, until Barnabas stands up for him.",
+      agree: "Barnabas believed in Saul when other people were afraid of him.",
       old: [
         ["johnson", "\"When he vouched for him to the apostles, their distrust ended.\""],
         ["moody", "Paul saw visions \"for his conversion,\" \"for his work\" and \"for his strengthening.\""],
@@ -254,6 +264,7 @@ export default {
   10: [
     { v: [1, 8], head: "A soldier who prayed",
       text: "Cornelius isn't Jewish, but he prays and he gives to the poor. God has noticed.",
+      agree: "God noticed how Cornelius prayed and how he gave.",
       old: [
         ["gill", "He was \"a truly religious person.\""],
         ["mcgacts", "\"Such a prayer, offered by such a man, is always acceptable to God.\""],
@@ -273,20 +284,22 @@ export default {
     },
     { v: [34, 43], head: "God doesn't have favorites",
       text: "Peter says out loud what he has just learned. God welcomes people from every nation. Then he tells them about Jesus.",
+      agree: "The good news is for every nation.",
       old: [
         ["gill", "God doesn't go by \"the outward state and condition\" of people."],
         ["mcgacts", "\"God respects not persons but character.\""],
       ],
+      today: [{ who: "David Guzik", say: "God looks at the heart. Nobody should feel left out because of the country they come from.", url: "https://enduringword.com/bible-commentary/acts-10/" }],
     },
     { v: [44, 48], head: "The Spirit came on them too",
       text: "Before Peter is done, the Holy Spirit comes on everybody listening. They are baptized that same day.",
       old: [],
-      today: [{ who: "David Guzik", say: "God looks at the heart. Nobody should feel left out because of the country they come from.", url: "https://enduringword.com/bible-commentary/acts-10/" }],
     },
   ],
   11: [
     { v: [1, 18], head: "Who was I to stand in God's way?",
       text: "Some believers are upset that Peter ate with outsiders. He doesn't get angry. He tells them what happened from the beginning, and they end up praising God.",
+      agree: "The church saw that God was welcoming everyone, and they were glad.",
       old: [
         ["johnson", "\"They were convinced by the account.\""],
         ["gill", "They stopped \"contending and disputing with Peter.\""],
@@ -295,6 +308,7 @@ export default {
     },
     { v: [19, 26], head: "First called Christians",
       text: "In Antioch, people from every background are coming to Jesus. Barnabas sees it and is glad, and he goes to find Saul to help. This is where we first got our name.",
+      agree: "Barnabas was happy to see what God was doing, and he helped it to grow.",
       old: [
         ["gill", "Barnabas \"was very kind, and generous, and charitable.\""],
         ["mcgacts", "\"An act of kindness often makes as deep an impression on the heart of the benefactor.\""],
@@ -318,18 +332,19 @@ export default {
     },
     { v: [6, 19], head: "Rhoda leaves him at the door",
       text: "Peter is asleep between two guards when an angel wakes him. He knocks at the house where they are praying for him, and they can't believe it. The servant girl is so happy that she forgets to let him in.",
+      agree: "God heard the church's prayers, even when they could hardly believe it.",
       old: [
         ["gill", "He had \"nothing to ruffle and disturb his mind.\""],
         ["johnson", "\"They could hardly believe their own eyes.\""],
         ["mcgacts", "Doubt like that shouldn't \"check the fervency of our prayers.\""],
       ],
+      today: [{ who: "David Guzik", say: "They prayed hard, and they still had trouble believing the answer. Even a little faith can do great things when it is placed in a great God.", url: "https://enduringword.com/bible-commentary/acts-12/" }],
     },
     { v: [20, 25], head: "But the word of the Lord grew",
       text: "Herod lets people call him a god, and he dies. God's word goes right on spreading. Background tells what Josephus wrote about it.",
       old: [
         ["johnson", "\"Its influence kept extending.\""],
       ],
-      today: [{ who: "David Guzik", say: "They prayed hard, and they still had trouble believing the answer. Even a little faith can do great things when it is placed in a great God.", url: "https://enduringword.com/bible-commentary/acts-12/" }],
     },
   ],
   13: [
@@ -345,10 +360,12 @@ export default {
     },
     { v: [13, 41], head: "A promise kept",
       text: "In the synagogue, Paul tells the story from Egypt to King David to Jesus. Through Jesus there is forgiveness, and the law of Moses couldn't give that.",
+      agree: "Jesus does for us what the law could never do.",
       old: [
         ["johnson", "\"He will do for you what the law could never do.\""],
         ["mcgacts", "He spoke like \"one who knows what he is about to say.\""],
       ],
+      today: [{ who: "David Guzik", say: "To be forgiven is to have the debt cleared. To be justified is even more, because God puts something good on our account.", url: "https://enduringword.com/bible-commentary/acts-13/" }],
     },
     { v: [42, 52], head: "A light for the nations",
       text: "Nearly the whole city comes the next week. Some are jealous and some are thrilled. Even when Paul and Barnabas are run out of town, the new believers are full of joy.",
@@ -362,7 +379,6 @@ export default {
       old: [
         ["gill", "They were \"filled with joy at the Gospel being preached unto them.\""],
       ],
-      today: [{ who: "David Guzik", say: "To be forgiven is to have the debt cleared. To be justified is even more, because God puts something good on our account.", url: "https://enduringword.com/bible-commentary/acts-13/" }],
     },
   ],
   14: [
@@ -372,6 +388,7 @@ export default {
     },
     { v: [8, 18], head: "We are only human",
       text: "A man who couldn't walk is healed, and the crowd decides that Paul and Barnabas are gods. They are horrified. They tell the people about the God who sends rain and good food.",
+      agree: "It was an honest mistake, and Paul and Barnabas put it right at once.",
       old: [
         ["johnson", "\"See in this protest the unfaltering devotion to truth of these men.\""],
         ["mcgacts", "\"It was an honest mistake, committed through ignorance.\""],
@@ -379,18 +396,20 @@ export default {
     },
     { v: [19, 23], head: "He got up",
       text: "Paul is stoned and left for dead. He gets up and goes back into the city. Later he goes back again, to encourage the new believers.",
+      agree: "Paul didn't give up, and he went back to help the new believers.",
       old: [
         ["johnson", "They gave \"words of cheer that strengthened their souls.\""],
         ["mcgacts", "\"The mob left him, thinking he was dead.\""],
       ],
+      today: [{ who: "David Guzik", say: "Paul could tell people to hold on through hard times, because he had just done it himself.", url: "https://enduringword.com/bible-commentary/acts-14/" }],
     },
     { v: [24, 28], head: "Home with good news",
       text: "They come back to the church that had sent them, and tell all that God had done.",
+      agree: "God had done it, and they wanted to tell everyone.",
       old: [
         ["johnson", "\"It was a very cheering report.\""],
         ["gill", "They went home and gave \"an account of the issue of their work.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul could tell people to hold on through hard times, because he had just done it himself.", url: "https://enduringword.com/bible-commentary/acts-14/" }],
     },
   ],
   15: [
@@ -402,6 +421,7 @@ export default {
     },
     { v: [6, 21], head: "Saved by grace",
       text: "Peter reminds them that God gave His Spirit to everyone alike. We are all saved the same way, by the grace of the Lord Jesus. James finds it in the prophets as well.",
+      agree: "Everyone is saved in the same way, by the grace of Jesus.",
       old: [
         ["johnson", "\"This is the hope of both Jew and Gentile.\""],
         ["moody", "\"Saved by grace,\" he writes here, and then \"stand in grace\" and \"grow in grace.\""],
@@ -416,6 +436,7 @@ export default {
     },
     { v: [36, 41], head: "They went separate ways",
       text: "Paul and Barnabas have a sharp disagreement about Mark. The Bible doesn't hide it. God uses both teams, and years later Paul asks for Mark to come (2 Timothy 4:11).",
+      agree: "Good people can disagree, and God can still use them.",
       old: [
         ["johnson", "\"Neither would yield, so they determined to work separately.\""],
         ["gill", "Mark was \"a relation\" of Barnabas."],
@@ -426,6 +447,7 @@ export default {
   16: [
     { v: [1, 10], head: "Come over and help us",
       text: "Timothy joins them. Doors keep closing, until Paul dreams of a man asking for help. They leave at once.",
+      agree: "God led Paul, sometimes by closing a door.",
       old: [
         ["moody", "He repeats a friend's remark that the \"man of Macedonia\" turned \"out to be a woman.\""],
         ["mcgacts", "\"Paul was often guided merely by the indications of Providence.\""],
@@ -434,6 +456,7 @@ export default {
     },
     { v: [11, 15], head: "Lydia opens her home",
       text: "By a river they meet a group of women praying. Lydia runs a business selling purple cloth. The Lord opens her heart, and then she opens her house.",
+      agree: "God opened Lydia's heart, and she opened her home.",
       old: [
         ["moody", "\"First the heart, then the home.\""],
         ["johnson", "\"She was probably a convert to Judaism.\""],
@@ -481,6 +504,7 @@ export default {
     },
     { v: [22, 34], head: "To an unknown god",
       text: "Paul finds something to be kind about first. He says that they are looking for God, and that He isn't far from any of us. Some laugh, some want to hear more, and some believe.",
+      agree: "Paul was respectful, and he told them about the God who made everything.",
       old: [
         ["johnson", "He tells them of One \"whose presence they felt, but whom they did not comprehend.\""],
         ["gill", "God is the \"Creator, and kind Benefactor.\""],
@@ -492,6 +516,7 @@ export default {
   18: [
     { v: [1, 11], head: "Do not be afraid",
       text: "Paul makes tents with Aquila and Priscilla, and he teaches when he can. He must have been scared, because the Lord tells him not to be. \"I am with you.\"",
+      agree: "God was with Paul when he was afraid.",
       old: [
         ["moody", "\"The Lord sees and knows you, especially if you are weak and fainting.\""],
         ["johnson", "\"Every Jewish boy was taught a trade.\""],
@@ -510,6 +535,7 @@ export default {
     },
     { v: [24, 28], head: "They took him aside",
       text: "Apollos is a wonderful speaker, and he doesn't know the whole story yet. Priscilla and Aquila don't correct him in public. They invite him over.",
+      agree: "Apollos knew part of the good news, and there was more for him to learn.",
       old: [
         ["johnson", "\"He had the gospel in part.\""],
         ["gill", "He was \"using great freedom of speech.\""],
@@ -526,6 +552,7 @@ export default {
     },
     { v: [8, 20], head: "A very expensive bonfire",
       text: "For two years Paul teaches every day in a borrowed hall. People who had trusted in magic bring their books and burn them, even though they are worth a fortune.",
+      agree: "The change in these people was real, and the whole city could see it.",
       old: [
         ["gill", "The gospel can soften or harden, \"as the sun melts the wax, and hardens the clay.\""],
         ["mcgacts", "\"The effects upon the public mind were immense and astonishing.\""],
@@ -534,6 +561,7 @@ export default {
     },
     { v: [21, 41], head: "Great is Artemis!",
       text: "The silversmiths are losing sales, so they start a riot. For two hours a crowd shouts in the theater, and most of them don't know why they are there. A town official calms them down. Background tells about the theater.",
+      agree: "Demetrius seems to have cared more about his money than about the goddess.",
       old: [
         ["moody", "It was his \"silver shrines, not her temple,\" that Demetrius loved."],
         ["mcgacts", "Paul \"could not endure to remain inactive at such a crisis.\""],
@@ -572,10 +600,12 @@ export default {
   21: [
     { v: [1, 16], head: "Ready for whatever comes",
       text: "At every stop, friends beg Paul not to go to Jerusalem. He loves them, and it breaks his heart. He goes. At last they say, \"The Lord's will be done.\"",
+      agree: "It was a sad goodbye. They prayed, and they trusted God with it.",
       old: [
         ["mcgacts", "Their tears \"were sanctified and made a blessing to each heart, by prayer.\""],
         ["gill", "Their crying \"affected him, and gave him great uneasiness.\""],
       ],
+      today: [{ who: "David Guzik", say: "God was getting Paul ready for what was coming, and wasn't telling him to stop. His friends learned to trust God with it.", url: "https://enduringword.com/bible-commentary/acts-21/" }],
     },
     { v: [17, 26], head: "Trying to keep the peace",
       text: "Paul is glad to follow the customs of his own people if that will help them trust him.",
@@ -588,7 +618,6 @@ export default {
       old: [
         ["mcgacts", "\"The Roman authorities came to Paul's rescue.\""],
       ],
-      today: [{ who: "David Guzik", say: "God was getting Paul ready for what was coming, and wasn't telling him to stop. His friends learned to trust God with it.", url: "https://enduringword.com/bible-commentary/acts-21/" }],
     },
   ],
   22: [
@@ -598,6 +627,7 @@ export default {
         ["gill", "He sees \"how ready the apostle was to put up with affronts, and to forgive injuries done him.\""],
         ["johnson", "He shows them \"his education under their venerated doctor of the law, Gamaliel.\""],
       ],
+      today: [{ who: "David Guzik", say: "Paul begins with what he shares with the crowd. He shows them that he still serves the God of their fathers.", url: "https://enduringword.com/bible-commentary/acts-22/" }],
     },
     { v: [17, 21], head: "Far away to the nations",
       text: "Paul had wanted to stay in Jerusalem. The Lord had sent him out to everybody else.",
@@ -610,7 +640,6 @@ export default {
       old: [
         ["mcgacts", "The commander \"was disposed to do his duty.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul begins with what he shares with the crowd. He shows them that he still serves the God of their fathers.", url: "https://enduringword.com/bible-commentary/acts-22/" }],
     },
   ],
   23: [
@@ -622,10 +651,12 @@ export default {
     },
     { v: [11, 11], head: "Take courage",
       text: "That night the Lord stands beside him. He says that Paul will get to Rome.",
+      agree: "Jesus stood by Paul on a hard night.",
       old: [
         ["johnson", "\"Paul's conditions seemed most forlorn.\""],
         ["gill", "Jesus \"appeared in a vision to him, and stood very near him.\""],
       ],
+      today: [{ who: "David Guzik", say: "It had been a lonely, discouraging day. Jesus knew just where Paul was, and He came and stood with him in it.", url: "https://enduringword.com/bible-commentary/acts-23/" }],
     },
     { v: [12, 22], head: "The boy who overheard",
       text: "Forty men have promised not to eat until Paul is dead. His nephew hears about it and speaks up, and it saves Paul's life.",
@@ -639,7 +670,6 @@ export default {
       old: [
         ["mcgacts", "He chose \"the course which both justice and prudence dictated.\""],
       ],
-      today: [{ who: "David Guzik", say: "It had been a lonely, discouraging day. Jesus knew just where Paul was, and He came and stood with him in it.", url: "https://enduringword.com/bible-commentary/acts-23/" }],
     },
   ],
   24: [
@@ -651,6 +681,7 @@ export default {
     },
     { v: [10, 21], head: "A clear conscience",
       text: "Paul answers cheerfully, and he sticks to what is true. He tries to keep his conscience clear before God and people.",
+      agree: "What Paul believed changed how he lived.",
       old: [
         ["johnson", "\"His belief was not a theory, but a life.\""],
         ["gill", "Hope in the resurrection \"promotes and engages to a holy life.\""],
@@ -697,6 +728,7 @@ export default {
     },
     { v: [24, 32], head: "I wish to God",
       text: "Festus thinks Paul is out of his mind. Agrippa jokes that Paul will soon have him a Christian. Paul says that he wishes everybody there were like him, except for the chains.",
+      agree: "Paul answered respectfully, because he cared about these people.",
       old: [
         ["johnson", "\"His reply is courteous, but of intense earnestness.\""],
         ["gill", "It \"shows his affection for the souls of men.\""],
@@ -713,6 +745,7 @@ export default {
     },
     { v: [13, 26], head: "An angel in the storm",
       text: "For days they can't see the sun or the stars, and they give up hope. Paul tells them to take heart. God has promised that every one of them will live.",
+      agree: "God kept His promise, even in the storm.",
       old: [
         ["gill", "\"True faith lays hold and, settles upon the word and promises of God.\""],
         ["johnson", "\"Whose I am, and whom I serve,\" Paul says. \"This short sentence is a sermon.\""],
@@ -720,6 +753,7 @@ export default {
     },
     { v: [27, 44], head: "Everyone made it to land",
       text: "Paul gets them to eat, and he gives thanks in front of them all. The ship breaks up on a sandbar. Some swim and some float in on boards, and all 276 are safe. Background tells about a sailor who checked Luke's story.",
+      agree: "Paul trusted God, and that helped everyone else to be brave.",
       old: [
         ["johnson", "He ate \"to encourage them by his example.\""],
         ["mcgacts", "\"It was a period of fearful suspense.\""],
@@ -730,6 +764,7 @@ export default {
   28: [
     { v: [1, 10], head: "Unusual kindness",
       text: "The people of Malta light a fire for the cold, wet strangers. A snake bites Paul and he isn't hurt. He goes on to help the sick on the island.",
+      agree: "The people of Malta were kind, and kindness like that is never wasted.",
       old: [
         ["gill", "They were \"a civil and cultivated people.\""],
         ["mcgacts", "\"No man ever loses by such hospitality.\""],

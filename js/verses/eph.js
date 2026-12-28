@@ -24,6 +24,7 @@ export default {
     },
     { v: [15, 23], head: "Paul's prayer for them",
       text: "He asks God to open the eyes of their hearts. He wants them to see the hope they have and how strong God is. It is the same power that raised Jesus from the dead.",
+      agree: "God wants us to know the hope and the power that He gives.",
       old: [
         ["johnson", "\"However the power works, it is the same power that raised Jesus.\""],
         ["gill", "They had begun to see \"the beauty, glory, fulness, and suitableness of Christ, as a Saviour.\""],
@@ -38,8 +39,8 @@ export default {
         ["johnson", "\"By their trespasses and sins they were separated from God.\""],
       ],
     },
-    { v: [4, 10], head: "God",
-      text: "Those two words change everything. God is rich in mercy, and He made us alive with Christ. We are saved by grace, through faith, and it is a gift. We don't do good works to be saved. We were made new so that we can do them.",
+    { v: [4, 10], head: "Rich in mercy",
+      text: "This is where everything changes. God loves us, He is \"rich in mercy,\" and He made us alive with Christ. We are saved by grace, through faith, and it is a gift. We don't do good works to be saved. We were made new so that we can do them.",
       old: [
         ["gill", "God is rich in mercy \"because he is free and liberal in dispensing it.\""],
         ["johnson", "\"The salvation is not due to ourselves, but is God's gift.\""],
@@ -49,6 +50,7 @@ export default {
     },
     { v: [11, 18], head: "The wall came down",
       text: "Jewish people and everyone else had been kept apart. Jesus made peace between them, and He made peace between all of us and God. There was a real wall like this at the temple. You can read about it in History and culture.",
+      agree: "Jesus made peace between people who had been kept apart.",
       old: [
         ["johnson", "\"Both pray to one Father; hence, all are brethren.\""],
       ],
@@ -64,6 +66,7 @@ export default {
   3: [
     { v: [1, 13], head: "The secret is out",
       text: "For a long time people didn't see how big God's plan was. Now Paul can tell it: people from every nation share the same promise in Jesus. He is in prison for saying so, and he still calls it a gift to be able to tell them.",
+      agree: "God's plan was always for people from every nation.",
       old: [
         ["johnson", "\"He was ever humbled by remembering that he had been a persecutor.\""],
         ["johnson", "\"All, both Jew and Gentile alike, can come boldly to God.\""],
@@ -73,6 +76,7 @@ export default {
     },
     { v: [14, 19], head: "Wide, long, high and deep",
       text: "Paul gets down on his knees. He prays that Christ will feel at home in their hearts, and that they will know a love too big to measure.",
+      agree: "Christ's love is bigger than we can measure.",
       old: [
         ["gill", "It is \"the greatest love that ever was heard of.\""],
         ["johnson", "\"They could know something of the love of Christ.\""],
@@ -124,6 +128,7 @@ export default {
   5: [
     { v: [1, 14], head: "Live like children of light",
       text: "Children copy the people who love them, so copy God. Walk in love, the way Jesus loved us. Some things belong to the dark, and we don't live there now.",
+      agree: "God's children should love the way Jesus loved.",
       old: [
         ["johnson", "\"As beloved children seek to do like their father.\""],
         ["gill", "We owe Him this love because of \"the goodness of God, and the discoveries of his love.\""],

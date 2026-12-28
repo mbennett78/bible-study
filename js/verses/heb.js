@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 4], head: "God spoke through His Son",
       text: "God used to speak through prophets, a piece at a time. Now He has spoken through Jesus, who shows us exactly what God is like.",
+      agree: "Jesus shows us what God is like, better than anyone else ever could.",
       old: [
         ["johnson", "\"While God spoke through them, the prophets were only men.\""],
         ["moody", "He sees good news in the first lines of Hebrews: \"Sin is met by Atonement.\""],
@@ -11,6 +12,7 @@ export default {
     },
     { v: [5, 14], head: "Greater than the angels",
       text: "Angels are wonderful, but they are helpers. Jesus is the Son. The writer lines up seven Old Testament quotes to show it.",
+      agree: "Jesus is God's Son, and He is greater than the angels.",
       old: [
         ["spurgeon", "\"Angels are the unseen attendants of the saints of God.\""],
         ["johnson", "\"To none of them did he ever use such language as follows.\""],
@@ -21,6 +23,7 @@ export default {
   2: [
     { v: [1, 4], head: "Don't drift",
       text: "A boat that isn't tied up floats away without anyone noticing. That is how people can lose hold of the good news, so pay close attention to it.",
+      agree: "We need to pay attention, so that we don't drift away.",
       old: [
         ["moody", "\"How can you keep a leaky vessel full? Keep it under a flowing fountain.\""],
         ["johnson", "\"Not a temporal, but an eternal salvation, the salvation of the gospel.\""],
@@ -33,6 +36,7 @@ export default {
     },
     { v: [14, 18], head: "He knows what it's like",
       text: "Jesus shared our life and even our death, so that we don't have to be afraid of dying. He was tempted too, so He can help.",
+      agree: "Jesus became like us, so He understands, and He can help.",
       old: [
         ["spurgeon", "\"It is a dark room which you are going through, but Jesus went through it before.\""],
         ["johnson", "\"Christ makes himself the brother of the saved.\""],
@@ -49,6 +53,7 @@ export default {
     },
     { v: [7, 15], head: "Listen today",
       text: "The people of Israel saw God's help in the desert and still wouldn't trust Him. If you hear God's voice, don't put it off. Cheer each other on every day.",
+      agree: "Listen to God today, and encourage each other.",
       old: [
         ["moody", "\"The to-morrow of eternity is decided by the to-day, when we hear His voice.\""],
         ["johnson", "\"So today, and ever, God wishes us to hear him, today, not tomorrow.\""],
@@ -70,11 +75,13 @@ export default {
     },
     { v: [12, 13], head: "A word that sees inside",
       text: "God's word is alive. It reaches the thoughts we hide, and nothing is a secret from Him.",
+      agree: "God's word shows us what is really in our hearts.",
       old: [],
       today: [{ who: "Ray Comfort", say: "God's Word should touch our hearts and leave us thankful, humble and loving.", url: "https://livingwaters.com/are-we-truly-moved-by-the-word-of-god/" }, { who: "Mark Copeland", say: "God's word is alive because God is alive. It reaches past the surface to what we really think and intend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/he/he_09.htm" }],
     },
     { v: [14, 16], head: "Come close",
       text: "Jesus was tempted in every way that we are, and He never sinned. So we can come to God boldly and ask for help.",
+      agree: "Jesus understands us, so we can come to God and ask for help.",
       old: [
         ["gill", "The throne is there \"to encourage distressed souls to come unto him.\""],
         ["moody", "When you send good wishes to a friend, \"send them via the throne of grace.\""],
@@ -85,6 +92,7 @@ export default {
   5: [
     { v: [1, 4], head: "What a high priest does",
       text: "A high priest spoke to God for the people. He could be gentle with them, because he was weak too.",
+      agree: "A priest spoke to God for the people, and that helps us to understand Jesus.",
       old: [
         ["johnson", "\"God did not need the high priest, but men needed him.\""],
         ["gill", "He \"pities them, and sympathizes with them.\""],
@@ -93,6 +101,7 @@ export default {
     },
     { v: [5, 10], head: "Jesus prayed with tears",
       text: "God chose Jesus to be our priest forever. Jesus cried out to God, and He obeyed even when it hurt.",
+      agree: "Jesus will be our high priest forever.",
       old: [
         ["johnson", "\"Christ's priesthood continues while time endures.\""],
         ["moody", "\"His salvation is eternal.\""],
@@ -130,6 +139,7 @@ export default {
     },
     { v: [13, 20], head: "An anchor for the soul",
       text: "God made a promise to Abraham and kept it. His promise holds us steady, the way an anchor holds a ship.",
+      agree: "God always keeps His promises, so our hope is safe.",
       old: [
         ["gill", "\"Christ is the pilot, and hope is the anchor.\""],
         ["moody", "\"Hope is a good anchor, but it needs something to grip. Anchor to the throne and then shorten the rope.\""],
@@ -167,6 +177,7 @@ export default {
     },
     { v: [7, 13], head: "Written on hearts",
       text: "The writer quotes Jeremiah 31. God promised to write His ways inside His people and to forget their sins.",
+      agree: "God promised to change people on the inside and to forgive them.",
       old: [
         ["gill", "God's \"mercy is the spring and original of pardon.\""],
       ],
@@ -186,6 +197,7 @@ export default {
     },
     { v: [23, 28], head: "Once for all",
       text: "Jesus came once to take away sin. He is with God for us now, and He is coming again.",
+      agree: "Jesus gave Himself once, and that was enough.",
       old: [
         ["moody", "He counted \"Three appearances of Jesus\" here."],
         ["gill", "\"Christ was offered but once.\""],
@@ -196,6 +208,7 @@ export default {
   10: [
     { v: [1, 10], head: "Only a shadow",
       text: "A shadow shows you the shape of something, but it isn't the real thing. The old sacrifices were the shadow, and Jesus is the real thing.",
+      agree: "The old sacrifices were pointing to Jesus.",
       old: [
         ["johnson", "\"It did not contain the good things, but only the shadow of them.\""],
       ],
@@ -290,6 +303,7 @@ export default {
   13: [
     { v: [1, 6], head: "Love in everyday life",
       text: "Welcome strangers, remember people in prison, keep your marriage promises, and be happy with what you have. God will never leave you.",
+      agree: "Love shows in ordinary things, like being kind to strangers.",
       old: [
         ["gill", "This is about more than our friends. \"All strangers in distress are meant.\""],
         ["spurgeon", "He said this promise is for everyone: \"When He opens a well for one, it is that all may drink.\""],

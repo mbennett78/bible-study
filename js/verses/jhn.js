@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 5], head: "In the beginning was the Word",
       text: "John starts before Bethlehem, before the world was made. Jesus was already there. He was with God, and He was God. Everything was made through Him, and no darkness has ever put out His light.",
+      agree: "Jesus was there before the world was made, and He is God.",
       old: [
         ["fourfold", "He was \"not going before nor coming after God, but with Him at the beginning.\""],
         ["moody", "\"God heard\" is the Word, \"God felt\" is the life, and \"God seen\" is the light."],
@@ -16,6 +17,7 @@ export default {
     },
     { v: [14, 18], head: "He lived among us",
       text: "The Word became a person we could see and touch, \"full of grace and truth.\" No one has seen God, and Jesus shows us what He is like.",
+      agree: "Jesus became a real person, and He shows us what God is like.",
       old: [
         ["johnson", "\"The Word assumed a human form and became incarnate as the child of Mary.\""],
         ["fourfold", "His glory \"was not in pomp and worldly grandeur.\""],
@@ -32,6 +34,7 @@ export default {
     },
     { v: [35, 42], head: "Come and see",
       text: "Two men follow Jesus, and He asks what they are looking for. They stay all day. Then Andrew runs to get his brother, and that is how Peter meets Jesus.",
+      agree: "When we find something this good, we want to share it.",
       old: [["truettq", "\"The bringing of a soul to Jesus is the highest achievement possible to a human life.\""], 
         ["moody", "\"Christ's first words to his disciples\" were \"What seek ye?\" and His last were \"Follow me.\""],
         ["gill", "Andrew showed \"great affection to his brother.\""],
@@ -88,6 +91,7 @@ export default {
     },
     { v: [16, 21], head: "God so loved the world",
       text: "God gave His Son because He loves us. He didn't send Him to condemn the world but to save it. The light has come, and we can step into it.",
+      agree: "God sent His Son because He loves the world.",
       old: [
         ["johnson", "\"There is no sweeter verse in the Bible.\""],
         ["fourfold", "\"Luther calls this verse\" the \"Bible in miniature.\""],
@@ -168,6 +172,7 @@ export default {
     },
     { v: [31, 47], head: "The Scriptures point to Me",
       text: "John spoke for Jesus, and so do His works, His Father and Moses. It is possible to study the Bible for years and miss the One it is about. He wants us to come to Him.",
+      agree: "The Bible is meant to lead us to Jesus.",
       old: [
         ["gill", "\"Christ is no accuser of men.\""],
         ["johnson", "The Scriptures were \"full of testimony of Christ.\""],
@@ -214,6 +219,7 @@ export default {
     },
     { v: [60, 71], head: "To whom would we go?",
       text: "Many people decide that this is too hard, and they leave. Jesus asks the twelve if they want to go too. Peter doesn't say that he understands it all. He says there is nobody else like Jesus.",
+      agree: "Even when it's hard to understand, there is nobody else like Jesus to go to.",
       old: [
         ["johnson", "\"If we should turn from Christ, to whom should we go?\""],
         ["gill", "Peter was \"full of zeal for him, and love to him.\""],
@@ -286,6 +292,7 @@ export default {
   9: [
     { v: [1, 5], head: "Whose fault is it?",
       text: "The disciples see a blind man and want to know who sinned. Jesus says it was nobody's fault. He sees somebody God is about to help.",
+      agree: "When someone suffers, it doesn't mean that they did something wrong.",
       old: [
         ["johnson", "\"We are not justified in asserting that the sufferer is a sinner.\""],
         ["moody", "Jesus \"revealed himself to people without sight.\""],
@@ -322,6 +329,7 @@ export default {
     },
     { v: [11, 21], head: "The good shepherd",
       text: "A hired man runs when the wolf comes. The good shepherd gives his life for the sheep. He has other sheep as well, from every nation, and He will bring them together into one flock.",
+      agree: "Jesus is the good shepherd, and He gave His life for His sheep.",
       old: [
         ["johnson", "\"This title, applied to Jehovah,\" is one that Jesus \"here applies to himself.\""],
         ["gill", "Jesus was the one \"to whom the care of all his sheep\" was given."],
@@ -389,6 +397,7 @@ export default {
   12: [
     { v: [1, 11], head: "The house was filled with the smell",
       text: "Mary pours out perfume worth a year's pay on Jesus' feet. Judas complains about the waste. Jesus takes her side. She has understood what is coming.",
+      agree: "Mary did what she could to show her love, and Jesus took her side.",
       old: [
         ["gill", "He hears Jesus say, \"do not disturb her in what she does.\""],
       ],
@@ -420,6 +429,7 @@ export default {
   13: [
     { v: [1, 11], head: "He washed their feet",
       text: "Jesus knows that everything is in His hands, and He uses those hands to wash dirty feet. Even Judas's feet. Peter can't stand it, until Jesus tells him that he needs it.",
+      agree: "Jesus is Lord, and He served His friends. He wants us to serve each other.",
       old: [
         ["fourfold", "It was \"at once an example of humility and a symbol of the purification.\""],
         ["moody", "\"You may wash the saints' feet, but not with scalding water.\""],
@@ -447,6 +457,7 @@ export default {
     },
     { v: [31, 35], head: "A new commandment",
       text: "\"Love one another. As I have loved you.\" He says that this is how people will know that we belong to Him. He doesn't say it will be by our winning arguments.",
+      agree: "People should be able to tell that we follow Jesus by how we love each other.",
       old: [
         ["johnson", "\"Such love as Christ commanded was new.\""],
         ["gill", "He speaks \"as parents, when they take their leave of their children.\""],
@@ -463,6 +474,7 @@ export default {
   14: [
     { v: [1, 7], head: "A place for you",
       text: "They are frightened, and Jesus comforts them. There is plenty of room in His Father's house, and He is getting a place ready. Thomas says that they don't know the way. Jesus says, \"I am the way, and the truth, and the life.\"",
+      agree: "Jesus is getting a place ready for His people, and He is the way there.",
       old: [
         ["gill", "\"I will take you up with me to heaven.\""],
         ["moody", "Those who look for heaven \"will live as though they were already in heaven.\""],
@@ -484,6 +496,7 @@ export default {
     },
     { v: [25, 31], head: "My peace I give to you",
       text: "He is hours away from the cross, and He is giving peace away. It isn't like the world's peace, which depends on how things are going.",
+      agree: "Jesus gave His friends peace as He was leaving them.",
       old: [
         ["gill", "It was \"the best legacy he could leave them.\""],
         ["johnson", "It was \"a parting benediction.\""],
@@ -521,6 +534,7 @@ export default {
   16: [
     { v: [1, 15], head: "He will guide you",
       text: "It is hard to believe that it is better for Jesus to go. But when He goes, the Holy Spirit comes, and He can be with all of them everywhere. He will show them the truth a bit at a time.",
+      agree: "It was hard to believe, but it was good for them that Jesus went, because the Holy Spirit would come.",
       old: [
         ["johnson", "\"What seemed then a crushing sorrow was a real blessing.\""],
         ["moody", "Much of the Bible is \"invisible until the time is ripe.\""],
@@ -534,6 +548,7 @@ export default {
     },
     { v: [25, 33], head: "I have overcome the world",
       text: "He tells them honestly that they will have trouble. He also tells them to take heart. He has already won.",
+      agree: "We will have trouble, but Jesus has already won.",
       old: [
         ["johnson", "\"The world can only afflict for a season; it is a conquered world.\""],
       ],
@@ -588,6 +603,7 @@ export default {
     },
     { v: [28, 40], head: "What is truth?",
       text: "Pilate asks if He is a king. Jesus says that His kingdom isn't like the ones here. Pilate asks what truth is, and then he walks out without waiting. Background tells about a scrap of these very verses, copied long ago.",
+      agree: "The truth was standing right in front of Pilate.",
       old: [
         ["johnson", "\"Truth sat embodied and bound before him.\""],
         ["moody", "In Latin the letters of Pilate's question can be moved around to answer it, \"It is the man who is before you.\""],
@@ -639,6 +655,7 @@ export default {
     },
     { v: [11, 18], head: "Mary!",
       text: "She thinks He is the gardener, until He says her name. He sends her to tell the others. She is the first to say, \"I have seen the Lord.\"",
+      agree: "Jesus is alive. He knew Mary's name, and He sent her to tell the others.",
       old: [
         ["fourfold", "It was \"the same name by which he used to call her.\""],
         ["gill", "Christ \"can call them by name.\""],
@@ -658,6 +675,7 @@ export default {
     },
     { v: [24, 31], head: "My Lord and my God",
       text: "Thomas missed it, and he wants to see for himself. Jesus comes back for him, and doesn't turn him away for asking. Then He gives a blessing to all of us who haven't seen Him and still believe. John says that this is why he wrote his book.",
+      agree: "Jesus was kind to Thomas, and Thomas believed.",
       old: [
         ["moody", "\"Thomas was an honest doubter.\""],
         ["fourfold", "\"If his doubts were heaviest, his confession of faith was fullest.\""],

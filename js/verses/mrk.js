@@ -13,6 +13,7 @@ export default {
     },
     { v: [14, 20], head: "Leaving the nets",
       text: "Jesus' first message is short: God's kingdom is near, so turn around and believe the good news. Then He calls four fishermen while they are at work. James and John leave their father with the hired men, and go.",
+      agree: "When Jesus calls, it's worth leaving everything to follow Him.",
       old: [
         ["fourfold", "\"God calls the busy to his business.\""],
         ["gill", "Caring for people is \"much more excellent and honourable employment.\""],
@@ -30,6 +31,7 @@ export default {
     },
     { v: [35, 39], head: "Up before dawn",
       text: "After a day like that, Jesus gets up while it is still dark and finds a quiet place to pray. Everyone is looking for Him. He listens to His Father first, and then He knows where to go next.",
+      agree: "Jesus made time to pray, and we need to do that too.",
       old: [
         ["fourfold", "\"Jesus being in all things like men,\" except without sin, \"must have found prayer a real necessity.\""],
         ["gill", "He got up early \"notwithstanding the fatigue of the former day.\""],
@@ -46,6 +48,7 @@ export default {
   2: [
     { v: [1, 5], head: "Through the roof",
       text: "The house is so full that four friends carry a man up and dig through the roof. It was made of branches and packed clay, so it could be mended. Jesus sees faith in what they did. Background shows how these roofs were built.",
+      agree: "These friends didn't give up, and Jesus gave the man even more than they had asked for.",
       old: [
         ["moody", "\"Four men thought it worth while to bring one man to Christ.\""],
         ["fourfold", "To these friends \"it seemed a case of now or never.\""],
@@ -165,6 +168,7 @@ export default {
     },
     { v: [21, 24], head: "A father at His feet",
       text: "Jairus was an important man in the synagogue, and he falls down in front of everyone and begs. \"My little daughter is near death.\" Jesus goes with him.",
+      agree: "Jairus was desperate, and Jesus went with him.",
       old: [
         ["moody", "He calls it \"a short prayer, and to the point.\""],
       ],
@@ -217,6 +221,7 @@ export default {
     },
     { v: [35, 44], head: "You give them something to eat",
       text: "The disciples count the cost, and Jesus asks what they have. Five loaves and two fish become enough for thousands, with leftovers. Mark remembers that the grass was green, which means it was spring. Background says more.",
+      agree: "A little is enough when we give it to Jesus.",
       old: [
         ["moody", "\"Christ uses us and our resources.\""],
       ],
@@ -248,6 +253,7 @@ export default {
     },
     { v: [24, 30], head: "A clever, trusting mother",
       text: "She isn't Jewish, and she has no claim on Him, and she doesn't argue about it. She only asks for a crumb. Jesus is glad of her answer, and her little girl is well when she gets home.",
+      agree: "This mother trusted Jesus, and He helped her little girl.",
       old: [
         ["moody", "She \"did what the lawyers and scribes could not do\" in talking with Jesus."],
       ],
@@ -255,6 +261,7 @@ export default {
     },
     { v: [31, 37], head: "Be opened",
       text: "Jesus takes a deaf man away from the noisy crowd. He touches his ears and his tongue so the man can understand what is about to happen. Then He sighs, looks up, and says one word: \"Ephphatha.\"",
+      agree: "Jesus cared about this man, and He used signs to help him understand.",
       old: [
         ["fourfold", "His sigh was \"doubtless an expression of sympathy.\""],
         ["gill", "He looked up to teach the man \"that every good gift, blessing, mercy\" comes from God."],
@@ -308,6 +315,7 @@ export default {
     },
     { v: [14, 29], head: "I do believe; help my unbelief",
       text: "A worn-out father says, \"If You can do anything.\" Then he prays one of the most honest prayers in the Bible: \"I do believe; help my unbelief.\" Jesus doesn't send him away until he has more faith. He helps him right then.",
+      agree: "We can be honest with Jesus when our faith is weak.",
       old: [
         ["fourfold", "\"He confessed his faith,\" and \"therefore asked for more faith.\""],
         ["gill", "He speaks of the father \"grieved at the present weakness of his faith.\""],
@@ -338,6 +346,7 @@ export default {
     },
     { v: [13, 16], head: "In His arms",
       text: "The disciples scold the parents, and Jesus is indignant with the disciples. He takes the children in His arms and blesses them. No one is too small to matter to Him.",
+      agree: "Jesus loves children, and He wants them to come to Him.",
       old: [
         ["fourfold", "God's kingdom is for \"such as are childlike in their nature.\""],
         ["gill", "The disciples \"ought first, to have known their master's will.\""],
@@ -360,6 +369,7 @@ export default {
     },
     { v: [35, 45], head: "Not to be served, but to serve",
       text: "James and John want the best seats. Jesus asks if they can drink His cup. Then He explains His whole life in one sentence: He came to serve, \"and to give His life as a ransom for many.\"",
+      agree: "Jesus came to serve and to give His life for us.",
       old: [
         ["moody", "He notes that Jesus gave \"his life a ransom for many,\" and \"himself for me.\""],
         ["gill", "\"Christ adds his own example, to teach his disciples humility.\""],
@@ -383,7 +393,7 @@ export default {
       old: [],
     },
     { v: [15, 19], head: "For all the nations",
-      text: "Jesus clears out the sellers and quotes Isaiah 56:7: \"My house will be called a house of prayer for all the nations?\" The outer court was as close as people from other nations could come, and it had been turned into a market. Background shows the sign that kept them out.",
+      text: "Jesus clears out the sellers and quotes Isaiah 56:7: \"My house will be called a house of prayer for all the nations.\" The outer court was as close as people from other nations could come, and it had been turned into a market. Background shows the sign that kept them out.",
       old: [
         ["fourfold", "The noise of the market was \"not unlike the grumbling and quarreling of thieves.\""],
       ],
@@ -391,6 +401,7 @@ export default {
     },
     { v: [20, 26], head: "Pray, and forgive",
       text: "\"This mountain\" was a way of speaking about something impossible. Jesus invites big prayers, and in the same breath He asks us to forgive whoever we are holding something against. Verse 26 isn't in the oldest copies; Matthew 6:15 says the same thing.",
+      agree: "Trust God when you pray, and forgive other people.",
       old: [
         ["gill", "He thinks of it coming to mind, \"while a man is praying,\" that someone has wronged him."],
         ["fourfold", "\"Here our Lord emphasizes the need of forgiveness.\""],
@@ -427,6 +438,7 @@ export default {
     },
     { v: [38, 44], head: "Two small coins",
       text: "Rich people put in large amounts. A widow puts in two of the smallest coins there were, everything she had. Jesus calls His disciples over to see her. He notices what nobody else does. Background shows how small the coins were.",
+      agree: "God sees how much love is in a gift, not how big it is.",
       old: [
         ["fourfold", "Her gift was measured \"not by quantity, but its quality.\""],
         ["gill", "The others \"had enough remaining,\" but she gave \"her whole substance.\""],
@@ -461,7 +473,8 @@ export default {
       ],
     },
     { v: [33, 37], head: "Stay awake",
-      text: "A man goes on a trip and leaves everyone in the house with something to do. That is our time. Jesus says to all of us, \"Be on the alert!\"",
+      text: "A man goes on a trip and leaves everyone in the house with something to do. That is our time. Jesus says to all of us, \"Keep watch!\"",
+      agree: "Nobody knows when Jesus will come, so we should be ready.",
       old: [
         ["fourfold", "\"This warning message was not for the apostles alone, but for all disciples.\""],
         ["moody", "A watchman was asked what he did when he felt sleepy: \"I clean the lamp.\""],
@@ -471,6 +484,7 @@ export default {
   14: [
     { v: [1, 9], head: "She has done what she could",
       text: "A woman breaks open a costly jar of perfume and pours it over Jesus' head. People scold her. \"Leave her alone,\" He says. \"She has done what she could.\" He asks no more of us than that.",
+      agree: "She gave Jesus the best that she had, and people still talk about it.",
       old: [
         ["gill", "\"She hath done according to her ability, and her good will.\""],
         ["fourfold", "She wanted \"to cheer me with the evidence of love and gratitude,\" as it pictures Jesus saying."],
@@ -498,6 +512,7 @@ export default {
     },
     { v: [32, 42], head: "Abba! Father!",
       text: "In the garden Jesus says \"Abba,\" a warm family word for Father. He asks for another way, honestly, and then trusts. His friends can't keep their eyes open.",
+      agree: "Jesus told His Father how He felt, and then He trusted Him.",
       old: [
         ["gill", "He hears in it Jesus' \"strong confidence in God, as his Father, amidst his distress.\""],
       ],
@@ -557,6 +572,7 @@ export default {
     },
     { v: [5, 8], head: "And Peter",
       text: "\"He has risen; He is not here.\" The angel tells them to go and tell the disciples \"and Peter.\" Peter must have thought he was finished. He was mentioned by name. The women run away trembling, too amazed to speak.",
+      agree: "Jesus rose from the dead, and He still wanted Peter.",
       old: [
         ["fourfold", "\"Peter was mentioned by name that he might know that he was not cast off.\""],
         ["gill", "It was \"to comfort him in his great sorrow.\""],

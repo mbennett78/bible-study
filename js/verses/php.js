@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 11], head: "I thank God for you",
       text: "Paul is a prisoner, and he is happy when he thinks about these friends. God started something good in them, and Paul is sure that He will finish it.",
+      agree: "God started something good in us, and He will finish it.",
       old: [
         ["johnson", "\"Their faithfulness had engraven them on his heart.\""],
       ],
@@ -10,6 +11,7 @@ export default {
     },
     { v: [12, 18], head: "Good came out of it",
       text: "Being locked up didn't stop the good news. The guards heard it. Some preachers were jealous of Paul, and he was still glad, because people were hearing about Jesus.",
+      agree: "God can bring good out of a hard time.",
       old: [
         ["johnson", "\"As a prisoner he preached and defended the gospel.\""],
       ],
@@ -17,6 +19,7 @@ export default {
     },
     { v: [19, 26], head: "To live is Christ",
       text: "Paul may live or he may die, and he isn't afraid of either one. If he lives, he gets to help them. If he dies, he gets to be with Jesus.",
+      agree: "Paul wasn't afraid to live or to die, because he belonged to Jesus.",
       old: [
         ["gill", "\"Christ was his life.\""],
         ["moody", "He kept a martyr's words: \"You take a life from me that I cannot keep.\""],
@@ -42,6 +45,7 @@ export default {
     },
     { v: [5, 11], head: "How low Jesus came",
       text: "Jesus had everything, and He came down to serve us, all the way to the cross. Then God lifted Him up higher than anyone. Background tells why some people think this was an early song.",
+      agree: "Jesus humbled Himself for us, and God lifted Him up.",
       old: [
         ["gill", "\"Though he took that which he had not before, he lost nothing of what he had.\""],
         ["johnson", "\"The divine glory was exchanged for human lowliness.\""],
@@ -50,6 +54,7 @@ export default {
     },
     { v: [12, 18], head: "God is working in you",
       text: "We have a part to do, and God is the one working inside us so that we can do it. Do it without grumbling, and you will shine like stars.",
+      agree: "God works in us, and we have a part to do too.",
       old: [
         ["moody", "\"Unless God has first worked it into you, you cannot work it out.\""],
         ["johnson", "\"God works in the converted person by his word and Spirit.\""],
@@ -70,6 +75,7 @@ export default {
   3: [
     { v: [1, 11], head: "What is really worth having",
       text: "Paul had a lot to brag about. He would trade every bit of it to know Jesus. Being right with God isn't something he earned. It comes through faith.",
+      agree: "Knowing Jesus is worth more than anything else.",
       old: [["truettq", "\"If we are to know Jesus better, then we are to be busy for Him.\""], 
         ["johnson", "\"The one word Christ in itself embraces every real blessing.\""],
         ["moody", "Our own goodness \"will never make a covering for mine.\""],
@@ -77,6 +83,7 @@ export default {
     },
     { v: [12, 16], head: "Keep going",
       text: "Paul says that he isn't there yet. He leaves the past behind him and keeps running toward Jesus, like a runner who has his eyes on the finish line.",
+      agree: "Nobody is finished yet, so we keep going.",
       old: [["truettq", "\"We ought every one to learn how practically to forget our blunders.\""], 
         ["johnson", "\"His eye is upon the goal and he presses through every difficulty to reach it.\""],
         ["gill", "\"He had not attained to perfect knowledge.\""],
@@ -85,6 +92,7 @@ export default {
     },
     { v: [17, 21], head: "Our home is in heaven",
       text: "Paul cries about people who have turned away from the cross. Then he looks up. We are citizens of heaven, and Jesus will make our weak bodies like His. Background tells why \"citizen\" meant so much in this town.",
+      agree: "Heaven is our real home.",
       old: [
         ["gill", "\"Heaven is the saints' city.\""],
         ["moody", "\"Grace teaches men to live like God.\""],
@@ -102,6 +110,7 @@ export default {
     },
     { v: [4, 9], head: "Pray instead of worrying",
       text: "Be glad in the Lord. When something worries you, tell God about it and thank Him. His peace will stand guard over your heart. Fill your mind with what is good and true.",
+      agree: "When we're worried, we can pray, and God gives us peace.",
       old: [
         ["johnson", "\"Lay the case before God, and trust him to do all things well.\""],
         ["moody", "\"Our great matters are little to His power; our little matters are great to His love.\""],
@@ -111,6 +120,7 @@ export default {
     },
     { v: [10, 13], head: "The secret of being content",
       text: "Paul has been hungry, and he has been full. He learned how to be all right either way, because Christ gives him strength.",
+      agree: "Christ gives us strength when we have a lot and when we have a little.",
       old: [
         ["gill", "\"He could be content in every state.\""],
         ["johnson", "\"He had Christ, and to him Christ was all in all.\""],
