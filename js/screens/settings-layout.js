@@ -1,5 +1,5 @@
 // How the Settings page is laid out: a short list of color buttons (groups) under four headings.
-// Each button opens a page of its own with ✕ and Done at the top, and a few parts that open with a
+// Each button opens a page of its own with Done and ✕ at the top, and a few parts that open with a
 // tap. Each part's title bar shows its current choice. A box at the top finds a setting by name.
 // The settings themselves are wired up in settings.js.
 import { $, esc } from "../core/dom.js";
@@ -49,11 +49,13 @@ function foldGroup(heading, i) {
   heading.before(box);
   button.innerHTML = `<span class="sg-icon" aria-hidden="true">${icon}</span><span class="sg-words"><small>${esc(hint)}</small></span>`;
   button.lastElementChild.prepend(heading);
-  box.append(button, ...parts);
+  // The empty space at the end lets the bar with ✕ stay in view to the very bottom of the page.
+  const end = Object.assign(document.createElement("div"), { className: "set-end" });
+  box.append(button, ...parts, end);
 
-  // 3. The bar at the top of the open page: ✕, its name, and Done.
+  // 3. The bar at the top of the open page: its name, Done, and ✕ in the right corner, like every window.
   const bar = Object.assign(document.createElement("div"), { className: "set-bar" });
-  bar.innerHTML = `<button type="button" class="set-x" aria-label="Close ${esc(heading.textContent)}">✕</button><strong>${esc(heading.textContent)}</strong><button type="button" class="set-done-btn">✓ Done</button>`;
+  bar.innerHTML = `<strong>${esc(heading.textContent)}</strong><button type="button" class="set-done-btn">✓ Done</button><button type="button" class="set-x" aria-label="Close ${esc(heading.textContent)}">✕<span> Close</span></button>`;
   button.after(bar);
   bar.querySelector(".set-x").addEventListener("click", () => leaveGroup(box));
   bar.querySelector(".set-done-btn").addEventListener("click", () => closeGroup(box, "Saved ✓"));

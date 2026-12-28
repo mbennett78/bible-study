@@ -217,6 +217,11 @@ export const setLastY = (value) => {
   lastY = value;
 };
 
+// ✕ Close is always at the far right: after the round buttons where the top bar is one line, and beside
+// the book's name on phones, where that name has a line of its own.
+const oneLineBar = matchMedia("(min-width: 700px), (min-width: 500px) and (max-height: 499.98px)");
+const placeClose = () => $(oneLineBar.matches ? ".top-actions" : ".top-ref").append($("#pageClose"));
+
 // Connects the menu, and keeps it in place as the page scrolls or turns.
 // Runs once, when the app starts.
 export function initNavigation() {
@@ -227,6 +232,8 @@ export function initNavigation() {
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
   $("#pageClose").addEventListener("click", closePage);
+  placeClose();
+  oneLineBar.addEventListener("change", placeClose);
   // Scrolling down hides the bars; scrolling back up brings them out.
   window.addEventListener(
     "scroll",
