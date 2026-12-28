@@ -7,6 +7,7 @@ export default {
     },
     { v: [6, 15], head: "Go back home",
       text: "Naomi hears that there is food at home again. She tells her sons' wives to stay with their own families, and she prays for God to be kind to them.",
+      agree: "Naomi told the two women that they could go home, and it was hard for them all to part.",
       old: [
         ["gill", "It was hard \"to think they must part, and never see one another more\""],
         ["spurgeon", "It is one thing to love God's ways \"when all is fair, and quite another to cleave to them under all discouragements\""],
@@ -14,6 +15,7 @@ export default {
     },
     { v: [16, 18], head: "Where you go, I will go",
       text: "Ruth won't leave. She chooses Naomi, Naomi's people and Naomi's God, for the rest of her life.",
+      agree: "Ruth chose to stay with Naomi, and she chose Naomi's God too.",
       old: [
         ["gill", "\"She was determined to abide with her unto death\""],
       ],
@@ -21,6 +23,7 @@ export default {
     },
     { v: [19, 22], head: "Call me bitter",
       text: "Naomi tells her old friends that life has been bitter. She is honest about how much it hurts. But she isn't alone, because Ruth is with her.",
+      agree: "Naomi was honest about her pain, and God was still at work in her life.",
       old: [
         ["moody", "\"I went out.\" \"The Lord hath brought me home.\""],
       ],

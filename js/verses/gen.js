@@ -726,6 +726,7 @@ export default {
   45: [
     { v: [1, 15], head: "I am Joseph",
       text: "Joseph tells them who he is. He isn't out to get even. He says that God used it to save lives.",
+      agree: "Joseph forgave his brothers. He saw that God had used even their wrong to save lives.",
       old: [
         ["mcgserm", "\"He sees now God's hand all through this strange, sad experience\""],
         ["gill", "Joseph kissed them \"to testify his real affection for them\""],
@@ -734,6 +735,7 @@ export default {
     },
     { v: [16, 28], head: "Wagons for Jacob",
       text: "Pharaoh sends wagons to bring the whole family. Jacob can't believe it until he sees them.",
+      agree: "Jacob could hardly believe the news, and then he was full of joy.",
       old: [
         ["moody", "\"Jacob always had an eye for the practical\""],
         ["gill", "\"he became lively and cheerful\""],
@@ -812,6 +814,7 @@ export default {
     },
     { v: [15, 21], head: "God meant it for good",
       text: "The brothers are scared that Joseph will pay them back now. He tells them that they meant to hurt him, but God used it for good.",
+      agree: "The brothers did wrong, and God still brought good out of it.",
       old: [
         ["mcgserm", "\"wait a little longer, and you will look up and say it was God\""],
         ["gill", "God \"designed good should come by it\""],
@@ -820,6 +823,7 @@ export default {
     },
     { v: [22, 26], head: "A promise to remember",
       text: "Joseph is sure that God will take the family home one day, and he asks them to carry his bones with them. They do, in Exodus 13.",
+      agree: "Joseph trusted God's promise to take the family home.",
       old: [],
       today: [{ who: "Voddie Baucham", say: "Baucham follows Hebrews 11:22 here. What Joseph said about his bones shows faith that God would bring the family out of Egypt.", url: "https://monergism.com/thethreshold/sdg/lordstory.html" }, { who: "David Guzik", say: "Guzik says Joseph had brought the family to Egypt, but he knew from God's promise that it wouldn't be their home for good.", url: "https://enduringword.com/bible-commentary/genesis-50/" }],
     },

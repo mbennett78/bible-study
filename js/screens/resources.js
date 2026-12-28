@@ -18,6 +18,7 @@ import { printNotes } from "./printing.js";
 import { loadChapterNotes, notesFailed, notesFor, refName } from "./reader.js";
 import { openTeacherVideo } from "./sermon-player.js";
 import { fillStrongs } from "./strongs.js";
+import { viewParts } from "./split.js";
 import { SHEETS, shortParas, sourcesFold, studyPart, studySheet, wireStudyPart } from "./study-sheet.js";
 
 /* ---------- Study notes: map, history, science, words, views, sources ---------- */
@@ -623,13 +624,16 @@ export function renderNotes(book, chapter) {
           .join("")
           .replace(/<\/p>$/, "")}${cite(it.src)}</p></div>`
           : `<div class="note-item${it.part ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
-    // Different Christian views come first. Other religious perspectives (other: true) sit in their own part below.
-    const list = (items) => items.map(itemHtml).join(""),
-      other = s2.items.filter((it) => it.other);
+    const list = (items) => items.map(itemHtml).join("");
     body =
       s2.id !== "views"
         ? list(s2.items)
-        : `${other.length < s2.items.length ? `<h3 class="views-part">Different Christian views</h3>${list(s2.items.filter((it) => !it.other))}` : ""}${other.length ? `<h3 class="views-part">Other religious perspectives</h3>${list(other)}` : ""}`;
+        : viewParts(s2.items)
+            .map(
+              (p) =>
+                `<h3 class="views-part">${p.title}</h3><p class="views-line">${p.line}</p>${list(p.items)}`,
+            )
+            .join("");
     if (s2.foot) body += `<div class="full-note">${s2.foot}</div>`;
     if (s2.lang)
       body += `<p class="muted small-print">Strong's numbers follow James Strong's Exhaustive Concordance (1890). Counts are approximate and vary a little by edition and by how word forms are grouped.</p>`;
@@ -637,7 +641,9 @@ export function renderNotes(book, chapter) {
   el.innerHTML = panel(
     notesTab === "verses" && sec("verses").foot
       ? "A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches."
-      : ABOUT[notesTab],
+      : notesTab === "views"
+        ? "" // each part has its own line
+        : ABOUT[notesTab],
     body,
   );
   // Connect the buttons

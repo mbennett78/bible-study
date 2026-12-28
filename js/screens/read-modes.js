@@ -1,6 +1,6 @@
 // The three ways to read: Bible only, Study Bible and Split screen.
 import { devotionalFor, loadDevotionals } from "../content/devotionals.js";
-import { ABOUT, bookNotesReady } from "../content/notes.js";
+import { bookNotesReady } from "../content/notes.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { getChapter, reportFums } from "../core/text.js";
@@ -200,7 +200,6 @@ export function initReadModes() {
           ? {
               ...viewsContent({
                 section: n.sections.find((x) => x.id === "views"),
-                intro: ABOUT.views,
                 more: (ids) => readMoreHtml(ids, n.sources),
               }),
               value: "views",

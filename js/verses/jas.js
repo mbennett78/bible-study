@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 8], head: "Joy in hard times",
       text: "Hard times can make our trust in God stronger. If you don't know what to do, ask Him. He is happy to help.",
+      agree: "Hard times can make faith stronger, and God gives wisdom to people who ask for it.",
       old: [
         ["gill", "\"Saints have need of wisdom in things spiritual\""],
         ["johnson", "\"Instead of murmuring over trials and temptations, rejoice in them.\""],
@@ -12,6 +13,7 @@ export default {
     },
     { v: [9, 18], head: "God doesn't trick us",
       text: "God never tries to make us do wrong. Those pulls come from inside us. Every good gift comes from Him.",
+      agree: "God doesn't tempt anyone to do wrong. Every good gift comes from Him.",
       old: [
         ["johnson", "\"All gifts that truly bless us are God's gifts.\""],
         ["moody", "\"Sin is like a river, which begins in a quiet spring and ends in a stormy sea.\""],
@@ -20,7 +22,9 @@ export default {
     },
     { v: [19, 27], head: "Listen, then do it",
       text: "Be quick to listen and slow to get angry. Don't only hear God's word. Do what it says, and take care of people who need help.",
-      old: [],
+      agree: "Hearing God's word isn't enough. We need to do what it says.",
+      old: [
+        ["jfb", "\"in the very doing there is blessedness\""],],
       today: [{ who: "Alistair Begg", say: "Holding on to what we know is wrong makes it hard to listen. A humble heart has room for God's word.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/19/2025/" }],
     },
   ],

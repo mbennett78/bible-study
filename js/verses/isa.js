@@ -1237,6 +1237,7 @@ export default {
   55: [
     { v: [1, 5], head: "Come and drink",
       text: "God calls out like a seller at a market, but everything is free. He asks why people spend so much on things that don't fill them up.",
+      agree: "God offers His gift to everyone, and it is free.",
       old: [
         ["gill", "God wants to \"encourage sons to run to Christ\""],
       ],
@@ -1244,6 +1245,7 @@ export default {
     },
     { v: [6, 9], head: "Look for God now",
       text: "Isaiah says to look for God while He may be found. He'll forgive freely. His thoughts are as high above ours as the sky is above the ground.",
+      agree: "God is glad to forgive people who turn back to Him.",
       old: [
         ["moody", "\"God is glad to forgive.\""],
       ],
@@ -1251,6 +1253,7 @@ export default {
     },
     { v: [10, 13], head: "Like rain",
       text: "God's word is like rain. It always does what He sends it to do. The people will go home with joy, and the trees will clap their hands.",
+      agree: "God's word always does what He sends it to do.",
       old: [
         ["gill", "God leads them on \"till he brings them to glory\""],
       ],

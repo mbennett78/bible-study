@@ -87,6 +87,7 @@ export default {
   5: [
     { v: [1, 4], head: "Gentle shepherds",
       text: "Leaders should look after people the way a shepherd looks after sheep, and not be bossy.",
+      agree: "Church leaders should care for people gladly and gently.",
       old: [
         ["johnson", "\"Attend to the duties cheerfully, willingly.\""],
       ],
@@ -94,6 +95,7 @@ export default {
     },
     { v: [5, 7], head: "Give Him your worries",
       text: "Be humble, and hand your worries to God, because He cares about you.",
+      agree: "Be humble, and give your worries to God, because He cares about you.",
       old: [
         ["spurgeon", "\"It is a happy way of soothing sorrow when we can feel--\"HE careth for me.\"\""],
         ["johnson", "\"In God's own time; not our time, but God's.\""],
