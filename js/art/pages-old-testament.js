@@ -224,15 +224,6 @@ const walls = (chapter) =>
     ] },
   ]);
 
-// Ruth will not leave Naomi (1:16-17). She gathers grain, and Boaz is kind (2:8-16). A baby is born,
-// and Naomi holds him (4:13-16).
-const ruth = () =>
-  pictureBook("ruth", "Naomi is sad and far from home, and Ruth stays with her. Ruth gathers grain, and Boaz is kind to her. Later Ruth and Boaz have a baby, and Naomi holds him close.", [
-    { seconds: 9, parts: [backdrop("desert_dusk"), put("stones", 40, 176, 60), someone("naomi_sad", 210, { mood: "cry", size: 124 }), someone("ruth_sad", 128, { mood: "cry", size: 122 })] },
-    { seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), paint(grain(146), { loop: "sway" }), someone("man_green", 262, { flip: true, y: 184, size: 112 }), someone("ruth", 118, { size: 126 }), paint(grain(182))] },
-    { seconds: 12, parts: [backdrop("home_room"), someone("man_green", 296, { flip: true, size: 116 }), someone("ruth", 226, { flip: true, size: 120 }), someone("naomi", 96, { size: 130 }), put("baby_basket", 160, 200, 74, { loop: "sway" })] },
-  ]);
-
 // Hannah weeps and prays for a child (1:10-13), and Eli blesses her (1:17). Samuel is born (1:20).
 const hannah = (chapter) =>
   storybook(chapter, "hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
@@ -274,15 +265,6 @@ const elijah = (chapter) =>
       paint(flames(206, 130, 1.25), { loop: "flicker", at: { "0-18": [0, -190, 0], "34-100": [0, 0, 1] } }), someone("elijah_prayer", 100, { size: 110 }),
       someone("man_green", 296, { size: 90, flip: true }), someone("man_blue", 329, { size: 86, flip: true, y: 180 }),
     ] },
-  ]);
-
-// Mordecai, outside the palace, and Esther, inside, send word to each other (4:8-16). She goes to the king, and he holds out the scepter
-// (5:1-2). Her people are saved, with gladness and joy (8:16-17).
-const esther = () =>
-  pictureBook("esther", "Queen Esther, inside the palace, and Mordecai, outside, are worried for their people. Esther is brave and goes to the king, and he welcomes her. Her people are safe, and they are glad.", [
-    { seconds: 8, parts: [backdrop("persian_palace_room"), paint(shaded(["#b98f55", "#ecd5a0", "#a87d48"], (stone) => `<image href="img/kids/place_ancient_city_street.webp" width="360" height="202.67" y="-1.33" style="clip-path: inset(0 50% 0 0)"/><path d="M172 200 V 0 h16 V 200 Z" fill="${stone}"/>`, { x2: 1, y2: 0 })), someone("esther_worried", 268, { size: 116 }), someone("man_green_sad", 88, { size: 110 })] },
-    { seconds: 10, parts: [backdrop("persian_palace_room"), someone("king_red", 290, { flip: true, size: 118 }), paint(`<path d="M250 146 L 206 128" stroke="#e8b84a" stroke-width="5" stroke-linecap="round"/><circle cx="204" cy="127" r="6" fill="#ffd96a" stroke="#5b3a1e" stroke-width="1.6"/>`, { at: shows(45, 60) }), someone("esther_resolute", 118, { size: 112, at: { "0-50": [0, 0, 1], "62-100": [0, 0, 0] } }), someone("esther_relieved", 118, { size: 112, at: shows(50, 62) })] },
-    { seconds: 10, parts: [town(), someone("esther_relieved", 180, { size: 114 }), someone("man_green", 102, { size: 104 }), someone("youth_rust", 258, { size: 94, flip: true }), someone("ruth", 310, { size: 104, flip: true })] },
   ]);
 
 // Jonah sails the other way; a storm (1:3-4). A great fish swallows him, and he prays (1:17-2:1). On
@@ -804,46 +786,22 @@ const offering = (chapter) =>
 const tabernacle = onePicture("The tabernacle stands finished in the desert, and a bright cloud covers it.", "The tabernacle, a tent for worshiping God, is finished. A cloud covers it, and the glory of the LORD fills it.", "tabernacle_cloud");
 const bronze = onePicture("Moses holds up a bronze snake on a pole, and the people look at it.", "Snakes bite the people, and they are sorry for what they said. God tells Moses to put a bronze snake on a pole. Everyone who looks at it lives.", "bronze_serpent_pole");
 const nebo = onePicture("Moses stands on a mountain and looks out over the land God promised.", "God shows Moses the whole land He promised to His people. Moses sees it from the mountain, and there he dies.", "moses_promised_land", { hush: true });
-const rahab = onePicture("Rahab hides two men from Israel under stalks of flax on her roof.", "Rahab hides two men from Israel under stalks of flax on her roof. She believes in their God, and they promise to keep her family safe.", "rahab_two_spies_roof");
-const deborah = onePicture("Deborah sits under a palm tree, and people come to her for help.", "Deborah is a prophet and a judge. She sits under a palm tree, and people come to her to settle their questions.", "deborah_under_palm");
-const friends = onePicture("Jonathan gives his robe to his friend David.", "Jonathan loves David as much as he loves himself. He gives David his own robe, his sword, his bow and his belt.", "david_jonathan_friendship");
 const temple = onePicture("The ark is in the new temple, and a bright cloud fills it while King Solomon and the priests watch.", "The priests bring the ark into the new temple. A cloud fills it, for the glory of the LORD is there.", "solomon_temple_cloud");
 const sheba = onePicture("The queen of Sheba brings gifts to King Solomon and asks him questions.", "The queen of Sheba comes a long way to ask King Solomon hard questions. He answers them all, and she praises God.", "queen_sheba_visits_solomon");
-const chariots = onePicture("Elisha and his servant look up at hills full of horses and chariots of fire.", "An army is all around the city, and Elisha’s servant is afraid. Elisha prays, and the servant sees the hills full of horses and chariots of fire.", "elisha_servant_chariots_fire");
 const hezekiah = onePicture("King Hezekiah kneels in the temple with a letter spread out in front of him.", "King Hezekiah gets a letter with threats in it. He spreads it out before the LORD and prays, and God saves the city.", "hezekiah_prays_letter");
-const ezra = onePicture("Ezra stands on a high wooden platform and reads the Law of God to a big crowd.", "Ezra reads God’s Law out loud to all the people. They listen, and helpers explain what it means.", "ezra_reads_law");
 const seraphs = onePicture("In the temple, Isaiah sees a bright throne, smoke, and seraphs with six wings.", "Isaiah sees a vision of the LORD’s glory. Seraphs, each with six wings, call to one another that the LORD is holy.", "isaiah_temple_seraphs");
-const statue = onePicture("Daniel tells the king about his dream of a big statue made of gold, silver, bronze, iron and clay.", "The king has a dream that no one can explain. God shows it to Daniel, and Daniel tells the king about the big statue and what it means.", "daniel_interprets_statue_dream");
 const malachi = onePicture("The prophet Malachi teaches the people, with baskets of grain beside him.", "Malachi gives the people God’s message: come back to Me, and bring your whole gift.", "malachi_prophetic_teaching");
-const prisondreams = onePicture("Joseph sits in prison with Pharaoh's cupbearer and baker and listens to their dreams.", "Joseph is in prison in Egypt. Two men there have dreams, and Joseph says the meaning belongs to God.", "joseph_interprets_prison_dreams");
-const firsttrip = onePicture("Ten brothers bow down before Joseph in Egypt.", "There is no food at home, so ten of Joseph’s brothers come to Egypt for grain. Joseph knows them, but they do not know him.", "joseph_brothers_first_trip");
-const benjamin = onePicture("Joseph sees his younger brother Benjamin again.", "The brothers come back with Benjamin, the youngest. Joseph loves him so much that he hurries away to cry in private.", "joseph_meets_benjamin");
-const silvercup = onePicture("A servant finds a silver cup in Benjamin's sack, and the brothers are very upset.", "Joseph’s silver cup is found in Benjamin’s sack, just as Joseph planned. The brothers are very upset, and Judah offers to stay in Benjamin’s place.", "silver_cup_in_benjamins_sack");
-const reunion = onePicture("Joseph hugs his old father Jacob beside the wagons in Goshen.", "Joseph rides out to meet his father Jacob. He hugs him and cries for a long time.", "joseph_reunites_with_jacob");
-const kindness = onePicture("Joseph hugs his brothers and tells them not to be afraid.", "After their father dies, the brothers are afraid. Joseph speaks kindly to them. They meant to harm him, he says, but God meant it for good.", "joseph_reveals_himself");
 
 export const OLD_TESTAMENT_PAGES = {
-  prisondreams: { caption: "Joseph explains two dreams in prison", draw: prisondreams },
-  firsttrip: { caption: "Joseph’s brothers come for grain", draw: firsttrip },
-  benjamin: { caption: "Joseph sees Benjamin", draw: benjamin },
-  silvercup: { caption: "The silver cup", draw: silvercup },
-  reunion: { caption: "Jacob and Joseph together again", draw: reunion },
-  kindness: { caption: "Joseph is kind to his brothers", draw: kindness },
   blessing: { caption: "Jacob takes Esau’s blessing", draw: blessing },
   rachel: { caption: "Jacob meets Rachel", draw: rachel },
   tabernacle: { caption: "The cloud covers the tabernacle", draw: tabernacle },
   bronze: { caption: "People look at the bronze snake and live", draw: bronze },
   nebo: { caption: "Moses sees the promised land", draw: nebo },
-  rahab: { caption: "Rahab hides the two spies", draw: rahab },
-  deborah: { caption: "Deborah helps God’s people", draw: deborah },
-  friends: { caption: "David and Jonathan are friends", draw: friends },
   temple: { caption: "A cloud fills Solomon’s temple", draw: temple },
   sheba: { caption: "The queen of Sheba visits Solomon", draw: sheba },
-  chariots: { caption: "God’s army is all around Elisha", draw: chariots },
   hezekiah: { caption: "King Hezekiah prays", draw: hezekiah },
-  ezra: { caption: "Ezra reads God’s Law", draw: ezra },
   seraphs: { caption: "Isaiah sees the LORD’s glory", draw: seraphs },
-  statue: { caption: "God shows Daniel the king’s dream", draw: statue },
   malachi: { caption: "Malachi speaks for God", draw: malachi },
   offering: { caption: "Bringing an offering to God", draw: offering },
   ravens: { caption: "Ravens bring Elijah food, and a widow shares her last bread", draw: ravens },
@@ -890,7 +848,6 @@ export const OLD_TESTAMENT_PAGES = {
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
   walls: { caption: "The walls of Jericho fall down", draw: walls },
   gideon: { caption: "God helps Gideon and his few men", draw: gideon },
-  ruth: { caption: "Ruth stays with Naomi, and God cares for them", draw: ruth },
   hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannah },
   samuel: { caption: "Samuel listens when God calls", draw: samuel },
   anointing: { caption: "God chooses David", draw: anointing },
@@ -902,7 +859,6 @@ export const OLD_TESTAMENT_PAGES = {
   naaman: { caption: "Naaman dips seven times in the Jordan and is healed", draw: naaman },
   josiah: { caption: "King Josiah hears God’s Word read aloud", draw: josiah },
   wall: { caption: "Nehemiah and the people rebuild Jerusalem’s wall", draw: wall },
-  esther: { caption: "Esther is brave for her people", draw: esther },
   jobfriends: { caption: "Three friends come to sit with Job in his sadness", draw: jobFriends },
   jobstorm: { caption: "God speaks to Job out of the storm", draw: jobStorm },
   jobhappy: { caption: "God blesses Job again", draw: jobHappy },
