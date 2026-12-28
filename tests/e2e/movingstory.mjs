@@ -129,7 +129,7 @@ try {
     ["JON", 3, "Nineveh"],
     ["JON", 4, "Jonah"],
     ["LEV", 1, "lamb"],
-    ["JHN", 3, "Nicodemus"],
+    ["JHN", 3, "loved the world"],
     ["MAT", 11, "prison"],
     ["LUK", 7, "forgives"],
     ["MAT", 22, "greatest"],
@@ -167,7 +167,7 @@ try {
     ["1KI", 17, "ravens"],
     ["EZK", 37, "dry bones"],
     ["MAT", 4, "fishermen"],
-    ["MAT", 7, "rock"],
+    ["MAT", 7, "Ask"],
     ["MAT", 13, "mustard"],
     ["MAT", 25, "bridesmaids"],
     ["MRK", 2, "roof"],
@@ -194,7 +194,7 @@ try {
     ["EXO", 14, "walls of water"],
     ["EXO", 15, "Miriam"],
     ["EXO", 16, "flakes"],
-    ["EXO", 20, "Sinai"],
+    ["EXO", 20, "Ten Commandments"],
     ["JOS", 3, "Priests"],
     ["JOS", 6, "Jericho"],
     ["JDG", 7, "Gideon"],
@@ -220,7 +220,7 @@ try {
     ["MAT", 1, "Joseph"],
     ["MAT", 2, "Wise men"],
     ["MAT", 3, "John the Baptist"],
-    ["MAT", 5, "hillside"],
+    ["MAT", 5, "mountain"],
     ["MAT", 14, "walks on the water"],
     ["MAT", 15, "seven loaves"],
     ["MRK", 4, "storm"],
@@ -256,6 +256,8 @@ try {
     ["EXO", 13, "way"],
     ["2SA", 9, "Mephibosheth"],
     ["PSA", 104, "cares"],
+    ["PSA", 23, "shepherd"],
+    ["MAT", 6, "Prayer"],
     ["ISA", 11, "wolf"],
     ["LUK", 13, "stands up"],
     ["REV", 3, "knocks"],
@@ -298,7 +300,7 @@ try {
           const at = (what) => document.querySelector(`#passageArt ${what}`);
           const next = at('[data-turn="1"]');
           const seen = [];
-          for (let i = 0; i < 12; i++) {
+          for (let i = 0; i < 30; i++) {
             const moving = document.getAnimations().map((a) => a.effect.target?.closest?.(".pb-page"));
             seen.push({
               words: at(".story-words").textContent,

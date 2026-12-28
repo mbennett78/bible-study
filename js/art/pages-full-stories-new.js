@@ -58,13 +58,6 @@ export const NEW_TESTAMENT = {
     [38, "Peter’s mother-in-law has a high fever. Jesus tells the fever to go, and she gets up and takes care of everyone.", "home_room", [["jesus", 114, 120], ["old_woman_standing", 206, 112, { flip: true, mood: "mending" }], ["peter", 296, 110, LEFT]]],
     [40, "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.", "hills_dusk", [["jesus", 176, 122], ["sick_man_standing_joyful", 88, 110], ["boy_standing", 246, 82, LEFT], ["young_woman_joyful_blue", 308, 108, LEFT]], { light: 176 }],
   ]],
-  "LUK.11": ["Jesus teaches His friends to pray", [
-    [1, "Jesus is praying. When He finishes, one of His friends asks Him to teach them how to pray.", "hills_dusk", [["jesus_praying", 206, 120, LEFT], ["john_apostle", 108, 108], ["peter", 48, 106]]],
-    [2, "He teaches them to call God Father, to ask Him for bread each day, and to ask Him to forgive them.", "hills_dusk", [["jesus", 180, 122], ["peter", 88, 108], ["john_apostle", 268, 106, LEFT], ["andrew", 324, 100, LEFT]], { light: 180 }],
-    [5, "In His story, a man knocks at midnight to ask a friend for bread. He keeps asking, and he gets what he needs.", "home_night", [["man_blue", 124, 112], ["bread_on_table", 180, 58, { y: 194, loop: "" }], ["man_green", 236, 112, LEFT]]],
-    [9, "Jesus says to keep asking, keep looking and keep knocking. God hears.", "flat_roof_home", [["jesus", 232, 122, LEFT]]],
-    [11, "A good father gives his child good food, not a snake. Our Father in heaven gives even better, the Holy Spirit, to those who ask.", "home_room", [["man_green", 120, 116], ["boy_standing", 226, 84, LEFT], ["bread_on_table", 174, 58, { y: 194, loop: "" }]]],
-  ]],
   "LUK.12": ["Do not worry", [
     [13, "A man wants Jesus to tell his brother to share with him. Jesus says that life is more than the things we have.", "ancient_city_street", [["jesus", 116, 122], ["man_green", 226, 110, LEFT], ["youth_rust", 292, 96, LEFT]]],
     [16, "He tells a story. A rich man grows so much food that he plans to build bigger barns and keep it all for himself.", "hill_country_olive_fig_trees", [["wheat_and_barley", 62, 100, { y: 194, loop: "sway" }], ["young_man_standing_gold", 166, 116], ["vegetable_basket", 242, 58, { y: 194, loop: "" }], ["wheat_and_barley", 304, 92, { y: 194, loop: "sway" }]]],
