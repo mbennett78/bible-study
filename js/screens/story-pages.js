@@ -4,8 +4,11 @@
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { pictureMode } from "./looks.js";
-import { holdLine } from "./place.js";
+import { setMargin } from "./drawers.js";
+import { setLastY } from "./navigation.js";
+import { artBeside, holdLine } from "./place.js";
 import { openChapter } from "./reader.js";
+import { foldForStory } from "./resources.js";
 import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
 
 const book = () => $("#passageArt:not([hidden]) .turning");
@@ -13,6 +16,10 @@ const pagesOf = (el) => [...el.querySelectorAll(".pb-page")];
 const isStill = () => pictureMode() !== "full" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 // On a short screen the story scrolls away with the page (styles/picture-book.css).
 const stays = () => getComputedStyle($("#passageArt")).position === "sticky";
+const POP = [
+  { transform: "scale(.86)", opacity: 0 },
+  { transform: "none", opacity: 1 },
+]; // the bubble
 let holding = 0; // until when a tapped page stays, while the text is still moving to it
 let settling = 0;
 
@@ -49,6 +56,7 @@ function turnTo(el, to) {
     );
   }
   label(el);
+  if (!isStill()) $(".story-words").animate(POP, { duration: 320, easing: "cubic-bezier(.3, 1.5, .5, 1)" });
 }
 
 // The words, the page number, the buttons, and the page after this one kept ready.
@@ -99,6 +107,33 @@ function showStory() {
   if (Math.abs(gap) > 4) window.scrollBy({ top: gap, behavior: isStill() ? "auto" : "smooth" });
 }
 
+// A story opens with its picture, words, buttons and verses in view, right under the top bar. The
+// study buttons are just above it.
+export function openAtStory() {
+  const art = $("#passageArt.pinned:not([hidden])");
+  if (!art || !verseMarkEls().length || pictureMode() === "none" || window.scrollY > 4) return;
+  if (document.body.classList.contains("split-on")) return;
+  window.scrollBy(
+    0,
+    art.getBoundingClientRect().top - Math.max(0, $(".topbar").getBoundingClientRect().bottom),
+  );
+  setLastY(window.scrollY); // the app moved the page, not the reader: keep the menus showing
+}
+
+// Someone came back to a verse: open its page.
+export function storyAtVerse(verse) {
+  const el = book();
+  if (!el) return;
+  holding = Date.now() + 1200;
+  turnTo(el, pageFor(el, verse));
+}
+
+// How far the page can move before a picture beside the text is pushed up by the end of the chapter.
+function roomLeft() {
+  if (!artBeside()) return Infinity;
+  return $(".story-row").getBoundingClientRect().bottom - holdLine() - $("#passageArt").offsetHeight;
+}
+
 function goTo(el, to) {
   turnTo(el, to);
   holding = Date.now() + 1200;
@@ -109,7 +144,10 @@ function goTo(el, to) {
   const move = () => {
     holding = Date.now() + 1200;
     if (!stays()) return showStory();
-    const gap = to ? mark.getBoundingClientRect().top - holdLine() - 10 : -window.scrollY;
+    const gap = Math.min(
+      to ? mark.getBoundingClientRect().top - holdLine() - 10 : -window.scrollY,
+      roomLeft(),
+    );
     if (Math.abs(gap) > 4) window.scrollBy({ top: gap, behavior: isStill() ? "auto" : "smooth" });
   };
   move();
@@ -117,27 +155,45 @@ function goTo(el, to) {
   settling = setTimeout(move, 700);
 }
 
+const pageFor = (el, verse) => pagesOf(el).findIndex((p) => verse >= p.dataset.from && verse <= p.dataset.to);
+
 // The page for the first verse showing under the picture.
 function follow() {
   const el = book();
   if (!el || Date.now() < holding || !stays()) return;
   const line = holdLine();
-  const mark = verseMarkEls().findLast((m) => m.getBoundingClientRect().top < line + 40);
+  const mark = verseMarkEls().findLast((m) => m.getBoundingClientRect().top < line + 56);
   const verse = (mark && markNum(mark)) || 1;
-  turnTo(
-    el,
-    pagesOf(el).findIndex((p) => verse >= p.dataset.from && verse <= p.dataset.to),
-  );
+  const pages = pagesOf(el);
+  // Beside the text, the last verses never reach the top: the end of the chapter opens the last page.
+  const ended = roomLeft() < 4;
+  turnTo(el, ended ? pages.length - 1 : pageFor(el, verse));
+}
+
+// On a wide screen a story puts My Bible and Reference & Resources away, so the picture is large and
+// the Bible fits beside it. They come back as they were with the next chapter that has no story.
+const wide = matchMedia("(orientation: landscape) and (min-width: 1000px) and (min-height: 560.02px)");
+let madeRoom = false;
+export const storyHasRoom = () => madeRoom;
+function makeRoom() {
+  const room = wide.matches && Boolean($("#passageArt.pinned:not([hidden])"));
+  if (room === madeRoom) return;
+  madeRoom = room;
+  foldForStory(room);
+  if (room) setMargin(false, { save: false });
+  else if (store.get("margin") && window.innerWidth >= 1000) setMargin(true);
 }
 
 // A new chapter's text is on the page.
 export function storyReady() {
+  makeRoom();
   CSS.highlights?.delete("story-rest");
   const el = book();
   if (el) label(el);
 }
 
 export function initStoryPages() {
+  wide.addEventListener("change", makeRoom);
   document.addEventListener("click", (e) => {
     const more = e.target.closest?.("[data-story]");
     if (more) {
