@@ -344,3 +344,22 @@ test("the kids' one-scene stories are complete: a real chapter, every picture, s
       assert.ok(existsSync(file), `${chapter}: ${file}`);
   }
 });
+
+test("the kids' full storybooks are complete: pages in verse order, every picture, short words", async () => {
+  const { existsSync } = await import("node:fs");
+  const { FULL_STORIES } = await import("../../js/art/pages-full-stories.js");
+  const { SHORT_STORIES } = await import("../../js/art/pages-short-stories.js");
+  for (const [chapter, story] of Object.entries(FULL_STORIES)) {
+    const [book, number] = chapter.split(".");
+    assert.ok(Number(number) >= 1 && Number(number) <= BOOK_BY_ID[book]?.chapters, chapter);
+    assert.ok(!SHORT_STORIES[chapter], `${chapter}: told only once`);
+    assert.ok(story.pages.length >= 3, `${chapter}: ${story.pages.length} pages`);
+    story.pages.forEach(({ from, words }, i) => {
+      assert.ok(i === 0 || from > story.pages[i - 1].from, `${chapter}: page ${i + 1} is in order`);
+      assert.ok(words.length > 30 && words.length < 220, `${chapter}: ${words.length} letters`);
+      assert.ok(!/["“&<]/.test(words), `${chapter}: the words are our own, with no quotation marks`);
+    });
+    for (const [, file] of story.draw(chapter).matchAll(/src="([^"]+)"/g))
+      assert.ok(existsSync(file), `${chapter}: ${file}`);
+  }
+});
