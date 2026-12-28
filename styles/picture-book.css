@@ -31,6 +31,12 @@
 .pb-look.two img { width: 200%; }
 .pb-look.asleep img { transform: translateX(-66.667%); }
 .pb-look.two.asleep img { transform: translateX(-50%); }
+/* Faint changes on a face: tears, a blush, looking sick (cheeks in js/art/picture-book.js) */
+.pb-look i { position: absolute; display: block; }
+.pb-look svg { position: absolute; overflow: visible; }
+.pb-blush { border-radius: 50%; background: radial-gradient(closest-side, rgb(214 62 48 / .5), transparent); }
+.pb-pale, .pb-mending { border-radius: 50%; background: radial-gradient(closest-side, rgb(190 204 184 / .3) 30%, rgb(190 204 184 / .2) 65%, transparent); }
+.pb-mending { opacity: 0; }
 /* A soft shadow on the ground, so people stand in the scene */
 .pb-part.shade::before {
   content: "";
@@ -49,6 +55,12 @@
   [data-graphics="full"] .two:not(.held, .asleep) img { animation-name: pbBlink; }
   [data-graphics="full"] .now .pb-drip { animation: pbDrip 6s ease-in infinite both; }
   [data-graphics="full"] .now .pb-tongue { animation: pbTongue 5s linear infinite; }
+  [data-graphics="full"] .pb-drop { transform-box: fill-box; animation: pbTear 7s ease-in 1.5s infinite both; }
+  [data-graphics="full"] .pb-blush { animation: pbAppear 5s ease-out 1s both; }
+  [data-graphics="full"] .pb-mending { animation: pbAppear 6s ease-in-out 2s reverse both; }
+  [data-graphics="full"] .do-ember { animation: pbEmber 3.4s ease-in-out infinite; }
+  [data-graphics="full"] .do-clouds { animation: pbClouds 38s ease-in-out infinite; }
+  [data-graphics="full"] .do-shine { transform-origin: 50% 50%; animation: pbShine 7s ease-in-out infinite; }
   [data-graphics="full"] .do-breathe { animation: pbBreathe 4.2s ease-in-out infinite; }
   [data-graphics="full"] .do-roll { transform-origin: 50% 50%; animation: pbRoll 13s ease-in-out both; } /* the stone at the tomb */
   [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
@@ -79,6 +91,11 @@
   91% { transform: none; }
 }
 @keyframes pbRoll { 0%, 30% { transform: rotate(0); } 62%, 100% { transform: rotate(130deg); } }
+@keyframes pbAppear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pbShine { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes pbEmber { 0%, 100% { opacity: .55; } 40% { opacity: 1; } 65% { opacity: .75; } }
+@keyframes pbClouds { 0%, 100% { transform: translateX(-60%); } 50% { transform: translateX(60%); } }
+@keyframes pbTear { 0% { transform: none; opacity: 0; } 12%, 26% { transform: none; opacity: 1; } 50% { opacity: .9; } 62%, 100% { transform: translateY(210%); opacity: 0; } }
 @keyframes pbDrip { 0% { transform: translateY(-1px); opacity: 0; } 15%, 70% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
 @keyframes pbTongue { 0%, 78%, 86%, 94%, 100% { opacity: 0; } 80%, 84%, 88%, 92% { opacity: 1; } }
 @keyframes pbBreathe { 50% { transform: scale(1.005, 1.018); } }

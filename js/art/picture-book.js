@@ -3,6 +3,10 @@
 // someone reads. Phones fetch only the pictures of the story on the screen, when it comes near.
 // styles/picture-book.css does the moving; without it, the book rests open at one still page.
 
+import { FACES } from "./faces.js";
+import { LIVING_PLACES } from "./living-places.js";
+import { tear } from "./scenery.js";
+
 // Characters whose file holds three poses side by side: looking, talking, eyes closed. The poses are
 // one drawing with only the face changed; two different drawings would make the whole body jump.
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
@@ -23,34 +27,56 @@ const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
 // wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
 // asleep (hold the closed eyes), shade (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
 // page, { "percent" or "from-to": [x, y, opacity, scale, turn] }.
+// mood: "cry" (a small tear), "blush" (angry or embarrassed), "pale" (sick) or "mending" (pale at first,
+// then well). Always faint; js/art/faces.js says where the cheeks are.
 export const put = (name, x, y, size, options = {}) => ({ name, x, y, size, ...options });
 // Someone standing at x, breathing, each in their own time.
 export const someone = (name, x, options = {}) => {
   const [y, size] = HALF.has(name.replace("_sad", "")) ? [204, 112] : [187, 108];
   return put(name, x, options.y || y, options.size || size, { loop: "breathe", wait: (x * 0.037) % 6, ...options });
 };
+// Someone whose face changes on the page, from one drawing to another of the same body, so only the
+// eyebrows and mouth move. at: when, in percent of the page.
+export const changes = (name, later, x, at = 40, { mood, ...options } = {}) => [
+  someone(name, x, options),
+  someone(later, x, { ...options, mood, shade: false, at: { [`0-${at}`]: [0, 0, 0], [`${at + 9}-100`]: [0, 0, 1] } }),
+];
 // Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
 export const paint = (svg, options = {}) => ({ svg, ...options });
 // A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
 // hush: a sad scene, held completely still. at: a second look of the place, fading in over the first.
 export const backdrop = (place, { hush = false, at } = {}) => ({ place, hush, at });
 
-function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, wait = 0 }) {
+function cheeks(name, mood) {
+  const face = FACES[name.replace("_sad", "")];
+  if (!mood || !face) return "";
+  const [x1, y1, x2, y2] = face;
+  const mark = (kind, x, y, w, h) => `<i class="pb-${kind}" style="left:${num(x - w / 2)}%;top:${num(y)}%;width:${num(w)}%;height:${num(h)}%"></i>`;
+  const apart = x2 - x1;
+  if (mood === "cry") return `<svg class="pb-tear" viewBox="-2 0 4 4.4" style="left:${num(x1 - apart * 0.1 - 1.3)}%;top:${num(y1)}%;width:2.6%;height:2.9%">${tear(0, 0)}</svg>`;
+  if (mood === "blush") return mark("blush", x1 - apart * 0.1, y1 - 1, apart * 0.75, 8) + mark("blush", x2 + apart * 0.05, y2 - 1, apart * 0.6, 8);
+  return mark(mood, (x1 + x2) / 2, (y1 + y2) / 2 - apart, apart * 2.4, apart * 1.9);
+}
+
+function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, mood, wait = 0 }) {
   const width = wide ? size * 1.2 : size;
   const box = `left:${num((x - width / 2) / 3.6)}%;top:${num((y - size) / 2)}%;width:${num(width / 3.6)}%;height:${num(size / 2)}%;`;
   const two = TWO_POSES.has(name) || name.endsWith("_sad");
   const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
-  const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s"></span>`;
+  const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">${cheeks(name, mood)}</span>`;
   return { box, art: `<span class="pb-move${loop ? ` do-${loop}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
 }
+
+// Shapes drawn in code, the size of the whole scene.
+const scene = (svg, loop) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>`;
 
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
   return parts.map((item, i) => {
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
-    if (place && !item.at) return place;
-      const { box = "", art, shade } = place ? { art: place } : item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
+    if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map(([svg, loop]) => scene(svg, loop)).join("");
+      const { box = "", art, shade } = place ? { art: place } : item.svg ? { art: scene(item.svg, item.loop) } : picture(item);
       const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
