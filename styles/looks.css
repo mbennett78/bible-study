@@ -898,6 +898,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
    the picture, a drawing (.open) goes on past its frame to both edges, and a painting is as wide
    as the header, with its top and bottom trimmed around its --focus. */
 .scene-band { display: contents; }
+.fish-beyond { display: none; } /* the extra fish of a wide sea */
 /* Phones, either way up: out past the page's own edges, to both sides of the screen. */
 @media (max-width: 699.98px), (max-height: 499.98px) {
   .view :is(.scene-band > .scene, .nat-scene, .landscape-scene):not(.look-preview .scene):not(.print-book .scene) {
@@ -966,6 +967,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   }
   /* Fish, birds and clouds cross the whole width of a drawing, at the same speed. */
   @container (min-aspect-ratio: 11 / 5) {
+    .scene-band.open .fish-beyond { display: inline; }
     .scene-band.open .across:not(.scene-sky *) {
       animation-name: acrossWide;
       animation-duration: calc(var(--dur) * 3);
