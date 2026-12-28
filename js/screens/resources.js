@@ -145,17 +145,26 @@ export function checkRefSide() {
   return side;
 }
 
+let awayForStory = false; // put away to give a kids' story its room; the person's own choice is kept
+const refFolded = () => awayForStory || Boolean(store.get("refFolded"));
+
+export function foldForStory(away) {
+  awayForStory = away;
+  syncRefFold();
+}
+
 // Matches the page to whether the panel beside the text is folded away.
 function syncRefFold() {
-  const folded = Boolean(store.get("refFolded"));
+  const folded = refFolded();
   document.body.classList.toggle("ref-folded", folded);
   nameTab(refTab, !folded, "Reference & Resources");
 }
 
 // Folds or unfolds the panel beside the text, keeping the reading place.
 function foldRef(folded) {
-  if (Boolean(store.get("refFolded")) === folded) return;
+  if (refFolded() === folded) return;
   keepingVerse(() => {
+    awayForStory = false;
     store.set("refFolded", folded);
     syncRefFold();
   });
@@ -658,7 +667,7 @@ export function initResources() {
   refTab = pullTab(
     "refTab",
     "Reference &amp; Resources",
-    () => !store.get("refFolded"),
+    () => !refFolded(),
     (out) => foldRef(!out),
   );
   $("#studyNotes").before(refTab);

@@ -5,6 +5,7 @@ import { buddy } from "./buddy-visits.js";
 import { railMode, setBarsAway, setLastY, showView } from "./navigation.js";
 import { keepOldTab, readingNow, tabVerse } from "./open-passages.js";
 import { openChapter } from "./reader.js";
+import { openAtStory, storyAtVerse } from "./story-pages.js";
 import { markNum, verseMarkEls } from "./verse-tools.js";
 
 // Saved as you scroll, and shared between a person's devices (the newest one wins), so Read
@@ -69,14 +70,18 @@ export function goToPlace() {
   restorePlace();
 }
 
-// Goes back to the saved verse, once the text is on the page.
+// Goes back to the saved verse, once the text is on the page. A kids' story read from the start opens
+// at its picture.
 export function restorePlace() {
-  if (!placeVerse || !readingNow()) return;
+  if (!readingNow()) return;
   const v = placeVerse;
   placeVerse = 0;
-  if (v < 2) return;
-  const m = verseMarkEls().find((x) => markNum(x) === v);
-  if (!m) return;
+  const m = v > 1 && verseMarkEls().find((x) => markNum(x) === v);
+  if (!m) {
+    openAtStory();
+    return;
+  }
+  storyAtVerse(v); // first, because longer words make the story taller
   window.scrollTo(
     0,
     window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - pinnedArt() - 12,
@@ -98,8 +103,11 @@ export const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().
 // How much room the kids' story picture takes, when it stays at the top (styles/picture-book.css).
 function pinnedArt() {
   const art = $("#passageArt");
-  return art && getComputedStyle(art).position === "sticky" ? art.offsetHeight : 0;
+  return art && !artBeside() && getComputedStyle(art).position === "sticky" ? art.offsetHeight : 0;
 }
+
+// On a wide screen the story picture is beside the text instead of above it.
+export const artBeside = () => getComputedStyle($(".story-row")).display === "grid";
 
 // Remembers exactly what is at the top of the screen, in case the page changes size.
 function noteSpot() {
