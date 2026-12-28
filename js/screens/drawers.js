@@ -91,9 +91,9 @@ export function markNoteTab(count) {
 const syncBooksTab = () => nameTab(booksTab, !$("#margin").hidden, "My Bible");
 
 // Opens or closes the My Bible drawer.
-export function setMargin(open) {
+export function setMargin(open, { save = true } = {}) {
   if (open) setRefDrawer(false); // one at a time on small screens
-  store.set("margin", open);
+  if (save) store.set("margin", open);
   $("#margin").hidden = !open;
   document.body.classList.toggle("margin-open", open);
   $("#marginBtn").setAttribute("aria-expanded", String(open));

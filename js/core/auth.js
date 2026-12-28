@@ -548,7 +548,7 @@ export async function askHelper({ messages, ref, version, name, style, status, b
         return { error: res.status === 401 ? "signin" : "busy" };
       }
     }
-    return { error: /fetch|network|relay/i.test(String(error.message)) ? "offline" : "setup" };
+    return { error: /fetch|network|relay/i.test(`${error.name} ${error.message}`) ? "offline" : "setup" };
   } catch {
     return { error: "offline" };
   }
@@ -582,7 +582,7 @@ export async function familyAdmin(action, data = {}) {
       return { error: "busy", detail: `${res.status} ${said}`.trim() };
     }
     return {
-      error: /fetch|network|relay/i.test(String(error.message)) ? "offline" : "setup",
+      error: /fetch|network|relay/i.test(`${error.name} ${error.message}`) ? "offline" : "setup",
       detail: String(error.message || ""),
     };
   } catch {

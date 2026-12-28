@@ -3,16 +3,12 @@
 // someone reads. Phones fetch only the pictures of the story on the screen, when it comes near.
 // styles/picture-book.css does the moving; without it, the book rests open at one still page.
 
-// Characters whose file holds three poses side by side: looking, talking, eyes closed.
-const POSES = new Set([
-  "adam", "daniel", "daniel_worried", "david", "donkey", "esther", "eve", "goliath", "jesus", "job", "john_the_baptist",
-  "jonah", "joseph", "lamb", "lion", "lion_fierce", "mary", "moses", "noah", "paul", "peter", "whale",
-]);
+// Characters whose file holds three poses side by side: looking, talking, eyes closed. The poses are
+// one drawing with only the face changed; two different drawings would make the whole body jump.
+const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "abraham", "angel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "king_red_angry", "jesus_manger", "job_kneeling", "deborah", "elder_red", "elijah", "elisha", "ethiopian_eunuch", "isaac", "jacob", "jesus_boy",
-  "joseph_colorful_coat", "joshua", "king_red", "leah", "man_blue", "man_green", "mary_magdalene", "rachel", "rebekah",
-  "ruth", "samuel_boy", "sarah", "solomon", "timothy", "youth_rust", "camel", "cow", "donkey_foal", "goat", "horse",
+  "abraham", "adam", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_foal", "elder_red", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joshua", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_green", "mary", "mary_magdalene", "moses", "noah", "paul", "peter", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "solomon", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
@@ -36,7 +32,8 @@ export const someone = (name, x, options = {}) => {
 // Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
 export const paint = (svg, options = {}) => ({ svg, ...options });
 // A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
-export const backdrop = (place, { hush = false } = {}) => ({ place, hush }); // hush: a sad scene, held completely still
+// hush: a sad scene, held completely still. at: a second look of the place, fading in over the first.
+export const backdrop = (place, { hush = false, at } = {}) => ({ place, hush, at });
 
 function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, wait = 0 }) {
   const width = wide ? size * 1.2 : size;
@@ -51,8 +48,9 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
   return parts.map((item, i) => {
-    if (item.place) return `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
-      const { box = "", art, shade } = item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
+    const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
+    if (place && !item.at) return place;
+      const { box = "", art, shade } = place ? { art: place } : item.svg ? { art: `<svg class="pb-move${item.loop ? ` do-${item.loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${item.svg}</svg>` } : picture(item);
       const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
@@ -98,7 +96,11 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
 export function storybook(chapter, name, label, pages, rest) {
   const startOf = ({ from }) => (typeof from === "object" ? from[chapter] : from);
   const here = pages.filter(startOf);
-  if (here.length < 2) return pictureBook(name, label, pages, rest);
+  if (here.length < 2) {
+    // With a single page, its words go under the picture (kidsStory in js/art/art.js reads them).
+    const told = here.length ? `<!--told:${here[0].words}-->` : "";
+    return pictureBook(name, label, pages, rest) + told;
+  }
   let css = "";
   const sheets = here.map((page, p) => {
     const id = `${name}-${p}`;
@@ -112,3 +114,7 @@ export function storybook(chapter, name, label, pages, rest) {
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
+
+// A chapter with one picture: a letter, a teaching, or one moment.
+export const onePicture = (label, words, place, options) => (chapter) =>
+  storybook(chapter, place, label, [{ from: 1, words, seconds: 11, parts: [backdrop(place, options)] }]);

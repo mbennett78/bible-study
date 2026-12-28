@@ -142,26 +142,6 @@
 }
 .invite-toast p { margin: 0 0 8px; }
 
-.photo-scene {
-  position: relative;
-  display: block;
-  width: calc(100% + 36px);
-  margin: -22px -18px 16px;
-  border-radius: 24px 24px 0 0;
-  overflow: hidden;
-  aspect-ratio: 360 / 170;
-  background: #e9e4de;
-}
-.photo-scene > svg, .photo-scene > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  margin: 0;
-  border-radius: 0;
-}
-
 /* ---------- Still and seasonal looks: Nativity, Easter, Thanksgiving, Christmas ---------- */
 :root[data-style="nativity"] {
   /* navy night, desert beige, stable brown, palm green, star gold */
@@ -412,14 +392,6 @@
 .season-scene image, .season-strip image { filter: none; }
 div.season-scene { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #3a2e22; }
 div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-div.season-scene .season-fill {
-  position: absolute;
-  inset: -20px;
-  width: calc(100% + 40px);
-  height: calc(100% + 40px);
-  object-fit: cover;
-  filter: blur(14px) brightness(.85);
-}
 @media (prefers-color-scheme: dark) {
   :root[data-style="seasons"]:not([data-theme="light"]) {
     --bg: #fffaf2;
@@ -490,7 +462,7 @@ div.season-scene .season-fill {
   --gold: #c9b06c;
   --verse: #7f6a78;
   --velvet: linear-gradient(120deg, #2b1230 0%, #35152e 30%, #4a2341 46%, #35152e 62%, #24101f 100%);
-  --meadow: url(../img/look-purple-flowers.webp);
+  --meadow: url(../img/looks/purple-flowers.webp);
   color-scheme: light;
 }
 
@@ -883,7 +855,7 @@ div.season-scene .season-fill {
   bottom: 0;
   width: 100%;
   aspect-ratio: 953 / 376;
-  background: url(../img/nativity-land-home.webp) center bottom / 100% 100% no-repeat;
+  background: url(../img/nativity/land-home.webp) center bottom / 100% 100% no-repeat;
 }
 .nat-land .stable { left: 68%; top: 62%; width: 34%; height: 62%; }
 .nat-land .inn { left: 46.8%; top: 61%; width: 16%; height: 26%; }
@@ -893,13 +865,13 @@ div.season-scene .season-fill {
   position: absolute;
   inset: 0;
   border: 24px solid transparent;
-  border-image: url(../img/nativity-border.svg) 27 round;
+  border-image: url(../img/nativity/border.svg) 27 round;
   background: linear-gradient(rgb(8 20 48 / .01), rgb(8 20 48 / .01));
   /* Safari skips a border image over moving pictures unless the box paints something */
   pointer-events: none;
 }
 @container (min-width: 600px) {
-  .nat-land { aspect-ratio: 1859 / 376; background-image: url(../img/nativity-land.webp); }
+  .nat-land { aspect-ratio: 1859 / 376; background-image: url(../img/nativity/land.webp); }
   .nat-land .stable { left: 83.6%; width: 17%; }
   .nat-land .inn { left: 72.7%; width: 8%; }
   .nat-scene .nat-bigstar { left: 79.4%; top: 5%; width: 14%; margin-left: -7%; }
@@ -917,17 +889,27 @@ div.season-scene .season-fill {
 /* The thin border down both sides of the app, in place of the olive branches. */
 :root[data-style="nativity"] .vine {
   opacity: 1;
-  background: url(../img/nativity-edge.svg) 6px 0 / 14px 72px repeat-y;
+  background: url(../img/nativity/edge.svg) 6px 0 / 14px 72px repeat-y;
 }
 :root[data-style="nativity"] .vine > * { display: none; }
 
-/* ---------- Whole header pictures ----------
-   Phones: just the picture. iPads and computers: the whole picture, as tall as fits, with a
-   blurred copy of itself filling the sides when the page is wider than the picture. */
+/* ---------- Wide headers ----------
+   Phones: just the picture. iPads and computers: the header fills the width. When it is wider than
+   the picture, a drawing (.open) goes on past its frame to both edges, and a painting is as wide
+   as the header, with its top and bottom trimmed around its --focus. */
 .scene-band { display: contents; }
-.scene-fill { display: none; }
-@media (min-width: 700px) {
+.fish-beyond { display: none; } /* the extra fish of a wide sea */
+/* Phones, either way up: out past the page's own edges, to both sides of the screen. */
+@media (max-width: 699.98px), (max-height: 499.98px) {
+  .view :is(.scene-band > .scene, .nat-scene, .landscape-scene):not(.look-preview .scene):not(.print-book .scene) {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+}
+@media (min-width: 700px), (min-width: 500px) and (max-height: 499.98px) {
   .scene-band {
+    --shape: 360 / 170;
     display: block;
     position: relative;
     overflow: hidden;
@@ -935,44 +917,79 @@ div.season-scene .season-fill {
     width: calc(100% + 36px);
     margin: -22px -18px 16px;
     border-radius: 24px 24px 0 0;
-    aspect-ratio: 360 / 170;
+    aspect-ratio: var(--shape);
     max-height: max(300px, 46vh);
   }
-  .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) {
-    position: relative;
-    z-index: 1;
-    width: auto;
-    height: 100%;
-    max-height: none;
-    aspect-ratio: 360 / 170;
-    margin: 0 auto;
-    border-radius: 0;
+  .scene-band:has(> .whole-scene) { --shape: 3 / 2; }
+  .scene-band:has(> .season-scene) { --shape: 16 / 9; }
+  /* On Home the picture is as tall as it can be with Read the Bible still in sight below it. */
+  @media (min-height: 500px) {
+    #homeView > .scene-band,
+    :root[data-style="golden"] #homeView > .landscape-scene.landscape-scene {
+      max-height: max(300px, min(68vh, 100vh - 220px));
+    }
   }
-  /* Paintings that are 3 wide by 2 tall get a band and a picture of that shape. */
-  .scene-band:has(> .whole-scene) { aspect-ratio: 3 / 2; }
-  .view .scene-band > .whole-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3 / 2; }
-  .scene-fill { display: block; position: absolute; inset: -26px -60px; filter: blur(26px); }
-  .view .scene-fill > .scene:not(.look-preview .scene):not(.print-book .scene) {
+  .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) {
+    position: absolute;
+    left: 0;
+    top: calc((100cqh - 100cqw / (var(--shape))) * var(--focus, .5));
     width: 100%;
-    height: 100%;
+    height: auto;
     max-height: none;
-    aspect-ratio: auto;
+    aspect-ratio: var(--shape);
     margin: 0;
     border-radius: 0;
   }
-  .scene-fill * { animation: none !important; }
-  .scene-fill .pm { display: none !important; }
-  @container (min-aspect-ratio: 9 / 4) {
-    .scene-band > .scene {
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-    }
+  /* The old Holy Land prints have a paper edge, which stays just out of sight. */
+  .view .scene-band > svg.painting-scene:not(.landscape-scene):not(.look-preview .scene):not(.print-book .scene) {
+    left: -1.5%;
+    width: 103%;
   }
+  .view .scene-band.open > .scene:not(.look-preview .scene):not(.print-book .scene) {
+    position: static;
+    width: auto;
+    height: 100%;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  /* A phone held sideways: the whole header shows between the top bar and the bottom menu. */
+  @media (max-height: 499.98px) {
+    .scene-band {
+      width: 100vw;
+      margin-inline: calc(50% - 50vw);
+      border-radius: 0;
+    }
+    .scene-band.scene-band,
+    :root[data-style="golden"] .view .landscape-scene.landscape-scene:not(.look-preview .scene):not(.print-book .scene) {
+      max-height: max(150px, 100vh - 170px);
+    }
+    .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3.8 / 1; }
+  }
+  /* Fish, birds and clouds cross the whole width of a drawing, at the same speed. */
+  @container (min-aspect-ratio: 11 / 5) {
+    .scene-band.open .fish-beyond { display: inline; }
+    .scene-band.open .across:not(.scene-sky *) {
+      animation-name: acrossWide;
+      animation-duration: calc(var(--dur) * 3);
+      animation-delay: calc(var(--delay) * 3);
+    }
+    /* A passing flock fades in and out, since the frame's edge is out in the open sky. */
+    .scene-band.open .m-flock:not(.scene-sky *) { animation-name: flockWide; }
+  }
+}
+@keyframes flockWide {
+  from { transform: translate(-160px, 8px); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  to { transform: translate(520px, -16px); opacity: 0; }
+}
+@keyframes acrossWide {
+  from { transform: translateX(calc(var(--from) - var(--dir, 1) * 520px)); }
+  to { transform: translateX(calc(var(--to) + var(--dir, 1) * 520px)); }
 }
 :root[data-graphics="none"] .scene-band { display: none; }
 
 /* Purple Flowers fills the width, so on wide screens it slides down to keep the sunset in view. */
-@media (min-width: 1000px) and (min-aspect-ratio: 13 / 10) {
+@media (min-width: 1000px) and (min-aspect-ratio: 16 / 10), (min-width: 640px) and (max-height: 499.98px) {
   :root[data-style="golden"] .view .landscape-scene .painting { transform: translateY(32px); }
 }
 

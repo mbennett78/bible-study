@@ -347,7 +347,7 @@ export function renderDiaryToday() {
   const name = (store.get("name") || "").trim();
   const card = Object.assign(document.createElement("div"), { className: "diary-card journey" });
   card.innerHTML = `<p class="diary-date">${esc(dayLabel(todayKey()))}</p>
-    <h2>My Journey</h2>${name ? `<p class="muted small-print">A journal by ${esc(name)}.</p>` : ""}
+    <h1>My Journey</h1>${name ? `<p class="muted small-print">A journal by ${esc(name)}.</p>` : ""}
     <div class="add-entries">${ENTRY_KINDS.filter((k) => !k.notesOnly && !k.past)
       .map(
         (k) =>
