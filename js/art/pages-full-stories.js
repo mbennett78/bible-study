@@ -241,7 +241,7 @@ const OLD_TESTAMENT = {
     [1, "God said not to take anything from Jericho for themselves. But a man named Achan does.", "desert_night", [["man_blue_sad", 126, 112]], { behind: tent(250, 172, 1) }],
     [4, "Israel loses its next battle, at a town called Ai. The people are very afraid.", "desert_dusk", [["soldier_standing", 90, 110], ["man_green_sad", 180, 108], ["youth_rust_sad", 256, 96, LEFT]], { hush: true }],
     [6, "Joshua falls down and prays. God tells him that somebody has stolen and lied.", "desert_dusk", [["joshua_armored_prayer", 180, 116]], { light: 180 }],
-    [19, "Joshua asks Achan to tell the truth. He says that he hid a robe, silver and gold under his tent.", "desert_dusk", [["joshua_sad", 112, 116], ["man_blue_sad", 214, 108, LEFT]], { hush: true, behind: tent(306, 172, 0.8) }],
+    [19, "Joshua asks Achan to tell the truth. He says that he hid a robe, silver and gold under his tent.", "desert_dusk", [["joshua_sad", 78, 116], ["man_blue_sad", 170, 108, LEFT]], { hush: true, behind: tent(276, 172, 0.8) }],
     [24, "Achan is punished for the wrong he did. It is a very sad day.", "desert_dusk", [["stones", 180, 120, { loop: "" }]], { hush: true, dark: 0.15 }],
   ]],
   "JOS.9": ["A trick with old bread", [
