@@ -29,8 +29,7 @@ import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
-import { fullButton } from "./story-full.js";
-import { storyReady, turnButtons, waysOn } from "./story-pages.js";
+import { enlargeButton, storyReady } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
@@ -387,17 +386,11 @@ export function renderPassageArt(book, chapter) {
     el.innerHTML = "";
     return;
   }
-  const { svg, caption } = passageStrip(book, chapter, store.get("style"));
-  // A caption that quotes the Bible says which Bible it is.
-  const quoted = /“/.test(svg + caption)
-    ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
-    : "";
-  const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
-  el.innerHTML = `${svg}${/<svg|picture-book|moving-story/.test(svg) ? fullButton : ""}${turning ? turnButtons(turning[1], book, chapter) : `<p class="passage-caption">${esc(caption)}</p>${waysOn(book, chapter)}`}${quoted}`;
-  el.classList.toggle(
-    "pinned",
-    el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,
-  );
+  // Its words are in the story library, so here there is only the Bible to read.
+  el.innerHTML = passageStrip(book, chapter, store.get("style")).svg;
+  const one = el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1;
+  el.classList.toggle("pinned", one);
+  if (one && el.querySelector(".picture-book")) el.insertAdjacentHTML("beforeend", enlargeButton);
 }
 
 // Other screens can't change this file's own values, so they use these.

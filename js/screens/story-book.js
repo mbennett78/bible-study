@@ -1,0 +1,268 @@
+// A kids' story book, in full screen: a cover, its pages with their words in a bubble, and The End.
+// The picture above the Bible text opens here too, larger and by itself.
+// Zoom with two fingers, a mouse wheel, a trackpad or the − and + buttons, and drag to look around.
+import { storyBooks, storyChapter } from "../art/story-books.js";
+import { $, esc } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { askAgain, isStill, openPage, showGentle, showPage } from "./story-picture.js";
+
+const MOST = 3; // past this the paintings turn blurry
+const POP = [
+  { transform: "scale(.86)", opacity: 0 },
+  { transform: "none", opacity: 1 },
+]; // the bubble
+
+let sheet = null;
+let book = null;
+let at = 0; // 0 is the cover, then the pages, and after the last page The End
+let shown = ""; // the chapter whose picture is on the page
+let zoom = 1;
+let [panX, panY] = [0, 0];
+
+const isOpen = () => Boolean(sheet?.open);
+const picture = () => sheet.querySelector(".picture-book");
+
+/* ---------- The pages ---------- */
+
+// Puts page `n`'s picture up. In the same chapter the page turns; another chapter is a new picture.
+function draw(n) {
+  const { key, page } = book.pages[n];
+  if (shown === key) {
+    showPage(picture(), page, "turn");
+    return;
+  }
+  shown = key;
+  $("#storyArt").innerHTML = storyChapter(key).svg;
+  if (openPage(picture()) >= 0) {
+    showPage(picture(), page, "none");
+    picture().querySelector(".pb-page.now + .pb-page")?.classList.add("next");
+  }
+  if (!isStill()) picture().animate({ opacity: [0, 1] }, 500);
+}
+
+// Asks for the next chapter's first pictures early, so its page opens whole.
+function readyNext() {
+  const next = book.pages[at]?.key;
+  if (!next || next === shown) return;
+  const first = document.createElement("template");
+  first.innerHTML = storyChapter(next).svg;
+  first.content
+    .querySelector(".pb-page")
+    ?.querySelectorAll("img")
+    .forEach((img) => {
+      new Image().src = img.getAttribute("src");
+    });
+}
+
+const coverWords = () =>
+  `<h2>${esc(book.title)}</h2><p>${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button>`;
+const endWords = () =>
+  `<h2>The End</h2><p>${esc(book.title)}<br>${esc(book.place)}</p><button type="button" class="sb-main" data-stories>📖 All stories</button><button type="button" data-again>Read it again</button>`;
+
+function show() {
+  const last = book.pages.length;
+  const [cover, end] = [at === 0, at > last];
+  sheet.dataset.at = cover ? "cover" : end ? "end" : "page";
+  draw(cover ? book.cover : Math.min(at, last) - 1);
+  $("#storySide").innerHTML = cover ? coverWords() : end ? endWords() : "";
+  const words = $("#storyWords");
+  words.textContent = cover || end ? "" : book.pages[at - 1].words;
+  if (!cover && !end && !isStill())
+    words.animate(POP, { duration: 320, easing: "cubic-bezier(.3, 1.5, .5, 1)" });
+  $("#storyPage").textContent = `Page ${Math.min(at, last)} of ${last}`;
+  $("#storyQuote").hidden = !/“/.test(words.textContent);
+  gentler();
+  wholePicture();
+  readyNext();
+}
+
+function goTo(to) {
+  if (to < 0 || to > book.pages.length + 1) return;
+  at = to;
+  show();
+  // The button that was pressed may be gone: the keyboard goes on from the one that takes its place.
+  if (!sheet.contains(document.activeElement) || !document.activeElement.offsetParent)
+    [...sheet.querySelectorAll('.sb-main, .sb-turn [data-turn="1"]')].find((b) => b.offsetParent)?.focus();
+}
+
+// On a page with blood or death, a small button changes to a gentler picture.
+function gentler() {
+  showGentle(picture());
+  const button = $("#storyGentle");
+  button.hidden = sheet.dataset.at !== "page" || !picture().querySelector(".pb-page.now .pb-gentle");
+  button.textContent = store.get("gentleStories") ? "Show the first picture" : "Show a gentler picture";
+}
+
+/* ---------- Zoom ---------- */
+
+// Shows the zoom, never letting the picture be dragged off the screen.
+function place() {
+  const el = $("#storyArt");
+  const [farX, farY] = [(el.offsetWidth * (zoom - 1)) / 2, (el.offsetHeight * (zoom - 1)) / 2];
+  panX = Math.max(-farX, Math.min(farX, panX));
+  panY = Math.max(-farY, Math.min(farY, panY));
+  el.style.transform = zoom > 1 ? `translate(${panX}px, ${panY}px) scale(${zoom})` : "";
+  sheet.classList.toggle("zoomed", zoom > 1);
+  sheet.querySelector("[data-zoom=out]").disabled = zoom <= 1;
+  sheet.querySelector("[data-zoom=in]").disabled = zoom >= MOST;
+}
+
+// Zooms to `to`, keeping the spot at (x, y) under the finger or the mouse.
+function zoomTo(to, x, y) {
+  if (!/page|look/.test(sheet.dataset.at)) return;
+  to = Math.max(1, Math.min(MOST, to));
+  const r = $("#storyArt").getBoundingClientRect();
+  const [fromX, fromY] = [
+    (x ?? innerWidth / 2) - r.left - r.width / 2,
+    (y ?? innerHeight / 2) - r.top - r.height / 2,
+  ];
+  panX -= fromX * (to / zoom - 1);
+  panY -= fromY * (to / zoom - 1);
+  zoom = to;
+  place();
+}
+
+// Every page starts with the whole picture.
+function wholePicture() {
+  zoom = 1;
+  place();
+}
+
+// One finger or the mouse drags a zoomed picture; two fingers zoom.
+function fingers() {
+  const down = new Map();
+  let far = 0;
+  let dragged = false;
+  const spread = () => {
+    const [a, b] = [...down.values()];
+    return { far: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
+  sheet.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, a")) return;
+    if (!down.size) dragged = false;
+    down.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (down.size === 2) far = spread().far;
+  });
+  sheet.addEventListener("pointermove", (e) => {
+    const last = down.get(e.pointerId);
+    if (!last) return;
+    const middle = down.size === 2 && spread();
+    down.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (down.size === 1 && zoom === 1) return;
+    if (Math.hypot(e.clientX - last.x, e.clientY - last.y) > 2 || middle) dragged = true;
+    if (middle) {
+      const now = spread();
+      panX += now.x - middle.x;
+      panY += now.y - middle.y;
+      if (far) zoomTo((zoom * now.far) / far, now.x, now.y);
+      far = now.far;
+      return;
+    }
+    if (down.size > 1) return;
+    panX += e.clientX - last.x;
+    panY += e.clientY - last.y;
+    place();
+  });
+  const up = (e) => down.delete(e.pointerId);
+  ["pointerup", "pointercancel", "pointerleave"].forEach((t) => sheet.addEventListener(t, up));
+  // The end of a drag isn't a tap on someone in the picture.
+  sheet.addEventListener(
+    "click",
+    (e) => {
+      if (dragged && !e.target.closest("button, a")) e.stopPropagation();
+      dragged = false;
+    },
+    true,
+  );
+}
+
+/* ---------- Opening and closing ---------- */
+
+function taps(e) {
+  const button = e.target.closest("button");
+  if (!button) return;
+  const { turn, zoom: step } = button.dataset;
+  if (turn) goTo(at + Number(turn));
+  if (step) zoomTo(step === "in" ? zoom + 0.5 : zoom - 0.5);
+  if ("again" in button.dataset) goTo(1);
+  if (button.id === "storyGentle") {
+    store.set("gentleStories", !store.get("gentleStories"));
+    gentler();
+  }
+  if (button.matches(".ws-close, [data-stories]")) sheet.close(); // All stories opens the library
+}
+
+function keys(e) {
+  if (book && e.key === "ArrowRight") goTo(at + 1);
+  if (book && e.key === "ArrowLeft") goTo(at - 1);
+  if (e.key === "+" || e.key === "=") zoomTo(zoom + 0.5);
+  if (e.key === "-") zoomTo(zoom - 0.5);
+}
+
+function build() {
+  sheet = document.createElement("dialog");
+  sheet.className = "story-book";
+  sheet.innerHTML = `<div class="sb-top"><p id="storyName"></p><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" class="ws-close">✕ Close</button></div>
+    <div class="sb-stage"><div class="sb-card"><div id="storyArt"></div><div class="sb-side" id="storySide"></div></div>
+    <p class="sb-words" id="storyWords" aria-live="polite"></p>
+    <div class="sb-turn"><button type="button" data-turn="-1">‹ Back</button><span id="storyPage"></span><button type="button" data-turn="1">Next ›</button></div>
+    <button type="button" class="sb-gentle" id="storyGentle" hidden></button>
+    <p class="sb-quote" id="storyQuote" hidden>Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></div>`;
+  document.body.append(sheet);
+  askAgain(sheet);
+  sheet.addEventListener("click", taps);
+  sheet.addEventListener("keydown", keys);
+  sheet.addEventListener("close", () => {
+    $("#storyArt").innerHTML = ""; // nothing keeps moving behind the Bible
+    shown = "";
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  });
+  // A wheel or a trackpad. A trackpad's pinch arrives as a wheel with ctrlKey, in small steps.
+  sheet.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      zoomTo(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), e.clientX, e.clientY);
+    },
+    { passive: false },
+  );
+  fingers();
+  // Leaving the computer's own full screen (Escape) closes the book too.
+  document.addEventListener(
+    "fullscreenchange",
+    () => !document.fullscreenElement && isOpen() && sheet.close(),
+  );
+  window.addEventListener("resize", () => isOpen() && place());
+}
+
+// Opens a book by its id, the first chapter it covers ("JON.1").
+export function openBook(id) {
+  book = storyBooks().find((b) => b.id === id);
+  if (!book) return;
+  if (!sheet) build();
+  sheet.setAttribute("aria-label", book.title);
+  $("#storyName").textContent = book.title;
+  at = 0;
+  sheet.showModal();
+  show();
+  sheet.querySelector(".sb-main").focus();
+  // A computer gives the book its whole screen. A phone or an iPad fills the app instead: an iPhone
+  // has no full screen for pages, and on an iPad a finger dragging down would leave it.
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !document.fullscreenElement)
+    document.documentElement.requestFullscreen?.().catch(() => {});
+}
+
+// Opens one picture by itself: page `page` of the story of chapter `key` ("JON.1"). The Bible page
+// stays where it was behind it.
+export function openPicture(key, page) {
+  if (!sheet) build();
+  book = null;
+  sheet.setAttribute("aria-label", "The picture, larger");
+  sheet.dataset.at = "look";
+  shown = key;
+  $("#storyArt").innerHTML = storyChapter(key).svg;
+  showPage(picture(), page, "none");
+  showGentle(picture());
+  sheet.showModal();
+  wholePicture();
+}

@@ -8,7 +8,9 @@ import { OLD_TESTAMENT } from "./moving-old-testament.js";
 import { NEW_TESTAMENT_PAGES } from "./pages-new-testament.js";
 import { OLD_TESTAMENT_PAGES } from "./pages-old-testament.js";
 import { FULL_STORIES } from "./pages-full-stories.js";
+import { moreScenes } from "./pages-more-scenes.js";
 import { SHORT_STORIES } from "./pages-short-stories.js";
+import { joinScenes } from "./picture-book.js";
 import {
   L, L2, ark, basket, camel, defs, dove, elephant, flip, g, giraffe, goat, hills, jar, loaf, person, sheep, sky, stick,
   sunW,
@@ -106,6 +108,8 @@ function noahsArk() {
   <div class="mv mv-dove"><div class="mv mv-glide">${bit("", [104, 60, 76, 56], sticker(g(134, 92, 0.8, bird.replace(wing, ""))))}${bit("mv-flap", [104, 60, 76, 56], g(134, 92, 0.88, wing))}</div></div>
   <div class="mv mv-veil"></div></div>`;
 }
+
+joinScenes(moreScenes);
 
 // By the story's name in STORIES (js/art/art.js).
 export const MOVING_STORIES = {

@@ -5,7 +5,8 @@
 //   (js/art/pages-short-stories.js)
 import { storybook } from "./picture-book.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
-import { drawScene } from "./pages-short-stories.js";
+import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
+import { pagesOf } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import { altar, cityWall, flames, shaded, table, tent } from "./scenery.js";
 
@@ -601,6 +602,17 @@ const OLD_TESTAMENT = {
     [17, "God sends Elijah to tell Ahab that he has done a terrible wrong. God saw it all.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["king_red", 136, 118], ["elijah_staff_serious", 246, 118, LEFT]]],
     [27, "Ahab is very sorry. God sees it, and holds back the trouble for a time.", "stone_hall", [["king_red_sad", 180, 120, cries]]],
   ]],
+  "2KI.5": ["Naaman washes in the river", [
+    [1, "Naaman is a great army commander in the land of Aram. But he has a disease on his skin.", "palace_windows", [["young_man_troubled_blue", 180, 120]]],
+    [2, "A young girl from Israel works for Naaman’s wife. She was taken away from her home. She says that God’s prophet could make Naaman well.", "home_room", [["girl_standing", 134, 90], ["young_woman_standing_gold", 226, 112, LEFT]]],
+    [5, "Naaman goes to Israel with silver, gold and a letter. The king of Israel is upset. He says that he is not God, and he cannot heal anyone!", "palace_throne", [["king_red_sad", 118, 122], ["young_man_troubled_blue", 238, 114, LEFT]]],
+    [9, "Naaman comes to Elisha’s house. Elisha sends someone out to tell him to wash seven times in the Jordan River.", "flat_roof_home", [["youth_rust", 112, 100], ["young_man_troubled_blue", 206, 114, LEFT], ["horse", 304, 104, LEFT]]],
+    [11, "Naaman is angry. He thought that Elisha would come out and pray for him. He starts to go home.", "wilderness_desert_road", [["young_man_troubled_blue", 180, 118]]],
+    [13, "His servants say that he would have done something hard, so why not do this easy thing?", "wilderness_desert_road", [["servant_male_jug", 98, 110], ["youth_rust", 164, 98], ["young_man_troubled_blue", 250, 114, LEFT]]],
+    [14, "Naaman goes down and dips in the river seven times, just as God’s prophet said. His skin is like a child’s, and he is well!", "nile_bank", [["servant_male_jug", 84, 106], ["young_man_standing_blue", 210, 116, LEFT]], { light: 210 }],
+    [15, "Naaman goes back to Elisha. He says that there is no God in all the earth except in Israel. Elisha will not take any gifts.", "flat_roof_home", [["elisha", 118, 118], ["young_man_standing_blue", 226, 114, LEFT]]],
+    [20, "But Elisha’s servant Gehazi runs after Naaman and asks for gifts. Then he lies to Elisha about it, and he gets the skin disease.", "home_room", [["elisha_sad", 116, 118], ["youth_rust_sad", 226, 100, LEFT]]],
+  ]],
   "2KI.6": ["God’s army of fire is all around Elisha", [
     [1, "Elisha’s friends are cutting down trees by the Jordan River. An iron ax head falls in, and it was borrowed!", "nile_shore", [["youth_rust_sad", 118, 100], ["elisha", 214, 114, LEFT], ["young_man_standing", 290, 108, LEFT]]],
     [6, "Elisha throws a stick into the water, and the iron floats! The man picks it up.", "nile_shore", [["elisha", 126, 116], ["youth_rust", 226, 100, LEFT]]],
@@ -774,6 +786,15 @@ const OLD_TESTAMENT = {
     [3, "The news is sad. The walls of Jerusalem are broken down, and the gates are burned. Nehemiah sits down and cries.", "palace_night", [["man_green_sad", 126, 122, cries], ["man_blue_sad", 242, 110, LEFT]]],
     [5, "For days he does not eat, and he prays. He asks God to forgive His people, and to help him when he talks to the king.", "palace_night", [["man_green_sad", 180, 122]], { light: 180 }],
   ]],
+  "NEH.4": ["Building with a guard", [
+    [1, "Sanballat hears that the wall is being built again. He is very angry, and he makes fun of the builders.", "ancient_fortress_gate", [["man_blue_angry", 116, 114, angry], ["elder_red", 208, 112, LEFT]]],
+    [4, "Nehemiah prays. The people keep on working hard, and soon the wall is half as high as it should be.", "ancient_city_street", [["man_green", 92, 114], ["stones", 190, 108, { loop: "" }], ["youth_rust", 288, 98, LEFT]], { light: 92 }],
+    [7, "Their enemies plan to come and fight. So the people pray to God, and they put guards on watch day and night.", "hills_night", [["young_man_kneeling_rust", 104, 100], ["man_green", 184, 114], ["young_man_standing", 264, 110, LEFT]], { light: 184 }],
+    [14, "Nehemiah tells everyone not to be afraid, but to remember the Lord, who is great.", "ancient_fortress_gate", [["man_green", 92, 116], ["young_man_standing", 182, 108, LEFT], ["young_woman_standing_rust", 244, 106, LEFT], ["boy_standing", 298, 84, LEFT]]],
+    [16, "Half of the workers build, and half of them stand guard.", "ancient_city_street", [["young_man_standing", 70, 108], ["stones", 176, 104, { loop: "" }], ["youth_rust", 256, 98, LEFT], ["man_green", 318, 108, LEFT]]],
+    [20, "When they hear the horn, they are to run to that place. Nehemiah says that God will fight for them.", "hills_dusk", [["man_green", 180, 120]], { light: 180 }],
+    [21, "They work from the first light of dawn until the stars come out.", "hills_night", [["stars", 180, 60], ["youth_rust", 92, 98], ["stones", 180, 98, { loop: "" }], ["man_green", 272, 112, LEFT]]],
+  ]],
   "NEH.5": ["Nehemiah helps the poor", [
     [1, "Some families are so poor that they have to sell their fields and houses to buy food.", "ancient_city_street", [["young_woman_crying_rust", 110, 108, cries], ["boy_standing", 172, 82], ["man_blue_sad", 256, 108, LEFT]]],
     [6, "Nehemiah is angry when he hears about it. He thinks it over, and then he speaks to the rich people.", "ancient_city_street", [["man_green_sad", 180, 120, { mood: "blush" }]]],
@@ -910,6 +931,14 @@ const OLD_TESTAMENT = {
     [8, "The river flows to the salty sea and makes it fresh. There are many kinds of fish, and people come to catch them.", "lake_dawn", [["man_blue", 104, 108], ["fish", 178, 40, { y: 192, loop: "" }], ["youth_rust", 252, 96, LEFT]]],
     [12, "Fruit trees grow on both sides. They have fruit every month, and their leaves are for healing.", "nile_shore", [["ezekiel_prophet", 110, 116], ["fruit_tree", 294, 130, { y: 184, loop: "sway" }]]],
   ]],
+  "JOB.1": ["Job loses everything", [
+    [1, "Job is a good man. He honors God and stays away from evil.", "hills_dusk", [["job_neutral", 180, 122]]],
+    [2, "He has seven sons and three daughters, and many sheep, camels, oxen and donkeys.", "green_pasture", [["job_neutral", 70, 116], ["camel", 160, 98], ["ox", 246, 88], ["donkey", 318, 84, LEFT], ["lamb", 116, 50, { y: 198 }]]],
+    [6, "Satan says that Job only honors God because God gives him good things. God lets Job be tested.", "desert_night", [["job_neutral", 180, 118]], { hush: true }],
+    [13, "One sad day, men come running with bad news. Robbers have taken Job’s animals, and many of his servants are dead.", "wilderness_desert_road", [["job_grieving", 116, 116], ["man_blue_sad", 226, 110, LEFT], ["youth_rust_sad", 296, 98, LEFT]]],
+    [18, "Another man says that a strong wind blew down the house, and all Job’s children have died.", "desert_dusk", [["job_grieving", 118, 116, cries], ["man_green_sad", 240, 112, LEFT]], { hush: true }],
+    [20, "Job is very, very sad. But he bows down and worships God. “Blessed be the name of the LORD,” he says.", "hills_dusk", [["job_kneeling", 180, 108]], { light: 180, hush: true }],
+  ]],
   "DAN.2": ["God shows Daniel the king’s dream", [
     [1, "King Nebuchadnezzar has a dream that troubles him. He wants his wise men to tell him what he dreamed, and what it means.", "palace_night", [["nebuchadnezzar_startled", 180, 122]]],
     [10, "Nobody can do it! The king is so angry that he orders all the wise men to be killed, and that means Daniel too.", "palace_throne", [["nebuchadnezzar_angry", 122, 124, { mood: "blush" }], ["elder_red_sad", 236, 110, LEFT], ["man_green_sad", 302, 108, LEFT]]],
@@ -939,12 +968,9 @@ const OLD_TESTAMENT = {
   ]],
 };
 
-const pagesOf = (pages) =>
-  pages.map(([from, words, ...scene]) => ({ from, words, seconds: Math.max(8, Math.round(words.length / 13)), parts: drawScene(scene) }));
-
 // By chapter, for STORIES (js/art/art.js) and MOVING_STORIES (moving-stories.js).
 export const FULL_STORIES = Object.fromEntries(
-  Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT, ...WHOLE_PASSAGES }).map(([chapter, [caption, pages]]) => {
+  Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT, ...PSALMS_AND_LETTERS, ...WHOLE_PASSAGES }).map(([chapter, [caption, pages]]) => {
     const name = `full-${chapter.replace(".", "-").toLowerCase()}`;
     const words = pages.map(([from, said]) => ({ from, words: said }));
     return [chapter, { title: caption, caption, pages: words, draw: () => storybook(chapter, name, caption, pagesOf(pages)) }];

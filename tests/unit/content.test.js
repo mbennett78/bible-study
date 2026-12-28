@@ -329,8 +329,9 @@ test("every chapter has Verse by verse, Scholars and views, and Background notes
   }
 });
 
-// Jesus' own words are quoted in the Gospel stories, from the Berean Standard Bible.
-const mayQuote = (chapter) => /^(MAT|MRK|LUK|JHN)\./.test(chapter);
+// Jesus' own words are quoted in the Gospel stories, and psalms and letters are told in their own words,
+// all from the Berean Standard Bible.
+const mayQuote = (chapter) => /^(MAT|MRK|LUK|JHN|PSA|ISA|PHP|1JN|JOB)\./.test(chapter);
 
 test("the kids' one-scene stories are complete: a real chapter, every picture, short words", async () => {
   const { existsSync } = await import("node:fs");
