@@ -95,11 +95,11 @@ const MOTION = {
     motes: [[260, 1400, 640, 960, 12]],
     leaves: [[330, 270], [620, 190]],
   },
-  // Portrait: Crosses. Only the light moves; nothing passes in front of the cross.
+  // Portrait: Crosses. Only the light moves; nothing passes in front of the crosses.
   sunrise: {
-    frame: [1536, 1024],
-    lights: [[446, 344, 260], [446, 344, 110]],
-    motes: [[120, 600, 620, 940, 6], [980, 1400, 640, 940, 6]],
+    frame: [1938, 811],
+    lights: [[570, 362, 230], [570, 362, 110]],
+    motes: [[300, 720, 600, 780, 6], [1340, 1700, 610, 780, 6]],
   },
   woodland: {
     frame: [1536, 1024],

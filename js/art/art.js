@@ -216,7 +216,7 @@ const WIDE_FOCUS = {
   lighthouse: 0.2,
   peacocks: 0.42,
   farms: 0.42,
-  sunrise: 0.2,
+  sunrise: 0.1,
   woodland: 0.5,
   roses: 0.25,
 };
@@ -593,28 +593,32 @@ const LANDSCAPES = {
   // Five more paintings, shown whole (see WHOLE below).
   peacocks: ["img/looks/peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
   farms: ["img/looks/country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
-  sunrise: ["img/looks/crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
+  sunrise: ["img/looks/three-crosses.webp", "Three crosses on a hill at sunrise, the tallest in the middle", .42, "#c79f7c"],
   woodland: ["img/looks/woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
   roses: ["img/looks/rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
 };
 
 // Paintings with something to see right to every edge, so they are shown whole (3 wide, 2 tall)
 // instead of being trimmed to the usual wide banner.
-const WHOLE = ["golden", "peacocks", "farms", "sunrise", "woodland", "roses"];
+const WHOLE = ["golden", "peacocks", "farms", "woodland", "roses"];
+// Crosses is an extra-wide painting, also shown whole.
+const EXTRA_WIDE = ["sunrise"];
 
 
 function landscapeScene({ height = 170, style = "classic4" } = {}) {
   const whole = WHOLE.includes(style);
+  const extraWide = EXTRA_WIDE.includes(style);
   if (whole) height = 240;
+  if (extraWide) height = 151;
   const [src, title, , fill] = LANDSCAPES[style];
-  return `<svg class="scene painting-scene landscape-scene${whole ? " whole-scene" : ""}" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
+  return `<svg class="scene painting-scene landscape-scene${whole ? " whole-scene" : ""}${extraWide ? " extra-wide-scene" : ""}" viewBox="0 0 360 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="${height}" fill="${fill}"/><g class="painting"><image href="${src}" width="360" height="${height}" preserveAspectRatio="xMidYMid slice"/>${paintingMotion(style)}</g></svg>`;
 }
 
 
 function landscapeStrip(style = "classic4") {
   const [src, title, y, fill] = LANDSCAPES[style];
-  const h = 225, top = -(h * y - 27);
+  const h = EXTRA_WIDE.includes(style) ? 151 : 225, top = -(h * y - 27);
   return `<svg class="fish-strip passage-art painting-strip" viewBox="0 0 360 54" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${title}">
     <rect width="360" height="54" fill="${fill}"/><image href="${src}" x="0" y="${top.toFixed(1)}" width="360" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }

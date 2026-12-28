@@ -30,8 +30,8 @@ const LOOKS = [
 ];
 // Drawings go on past their frame, so nothing in them is cut off; paintings are trimmed to fit.
 const DRAWN = ["classic", "classic2", "easter", "fall", "christmas", "masculine", "animated"];
-// These paintings are 3 wide by 2 tall; the rest are wide banners.
-const WHOLE = ["peacocks", "farms", "sunrise", "woodland", "roses"];
+// These paintings are 3 wide by 2 tall, and Crosses is extra wide; the rest are wide banners.
+const WHOLE = ["peacocks", "farms", "woodland", "roses"];
 try {
   for (const [label, width, height] of [
     ["computer", 1904, 870],
@@ -116,7 +116,13 @@ try {
           over: document.documentElement.scrollWidth > innerWidth,
         };
       });
-      const shape = WHOLE.includes(style) ? 3 / 2 : style === "seasons" ? 16 / 9 : 360 / 170;
+      const shape = WHOLE.includes(style)
+        ? 3 / 2
+        : style === "sunrise"
+          ? 360 / 151
+          : style === "seasons"
+            ? 16 / 9
+            : 360 / 170;
       const own = style === "golden" || style === "nativity"; // these two set their own shape
       if ((!own && Math.abs(box.ratio - shape) > 0.03) || box.h < 100)
         cut.push(`${style} ${box.ratio.toFixed(2)}`);
