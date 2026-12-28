@@ -272,7 +272,7 @@ export function seaScene(style, { height = 170, wide = false } = {}) {
       <g class="rays"><path fill="url(#ray${id})" d="M60 ${surf} L 90 ${surf} L 70 ${H} L 20 ${H} Z"/><path fill="url(#ray${id})" d="M170 ${surf} L 192 ${surf} L 200 ${H} L 150 ${H} Z"/><path fill="url(#ray${id})" d="M280 ${surf} L 300 ${surf} L 330 ${H} L 290 ${H} Z"/>${beyond(wide, rays(-250) + rays(-520), rays(360) + rays(620))}</g>
       ${bubbles(9, W, surf + 6, bottom)}
       ${beyond(wide, `<g transform="translate(-440 0)">${bubbles(9, 430, surf + 6, bottom)}</g>`, `<g transform="translate(365 0)">${bubbles(9, 430, surf + 6, bottom)}</g>`)}
-      ${fish}
+      <g class="fish-beyond">${fish}</g>
       ${swimmer({ x: 250, y: surf + 62, s: .55, dir: -1, dur: 34, delay: 6, kind: "c" })}
       ${school(surf + 30, 1, 26, 10)}
       ${swimmer({ x: 90, y: surf + 36, s: .8, dir: 1, dur: 22, delay: 3, kind: "a" })}

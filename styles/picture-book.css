@@ -137,7 +137,7 @@
 .pb-told, .pb-gentle { position: absolute; inset: 0; }
 .picture-book:not(.gentler) .pb-gentle, .gentler .pb-told { display: none; }
 .story-page { min-width: 4em; text-align: center; }
-::highlight(story-rest) { color: color-mix(in srgb, currentColor 38%, transparent); }
+::highlight(story-rest) { color: var(--muted); }
 
 /* The kids' story stays at the top of the page while the Bible text scrolls under it */
 #passageArt.pinned {

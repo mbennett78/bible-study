@@ -85,7 +85,8 @@ function gentler(el, page) {
   button.textContent = on ? "Show the first picture" : "Show a gentler picture";
 }
 
-// The verses of the other pages turn pale, so a child sees which ones go with the picture.
+// The verses of the other pages turn softer, still easy to read, so a child sees which ones go
+// with the picture.
 function fadeOthers(page) {
   if (!window.Highlight || !CSS.highlights) return;
   const [from, to] = [Number(page.dataset.from), Number(page.dataset.to)];
@@ -193,6 +194,16 @@ export function storyReady() {
 }
 
 export function initStoryPages() {
+  // Marking a word or a verse rewrites the text, so the pale verses are worked out again.
+  let fading = 0;
+  new MutationObserver(() => {
+    if (!book()) return;
+    cancelAnimationFrame(fading);
+    fading = requestAnimationFrame(() => {
+      const page = book()?.querySelector(".pb-page.now");
+      if (page) fadeOthers(page);
+    });
+  }).observe($("#reader"), { childList: true, subtree: true });
   wide.addEventListener("change", makeRoom);
   document.addEventListener("click", (e) => {
     const more = e.target.closest?.("[data-story]");

@@ -8,7 +8,8 @@ const browser = await chromium.launch();
 let stopped = null;
 const text = Array.from(
   { length: 28 },
-  (_, i) => `<p><span class="v" data-number="${i + 1}">${i + 1}</span>${"Words to read. ".repeat(12)}</p>`,
+  (_, i) =>
+    `<p><span class="v" data-number="${i + 1}">${i + 1}</span>${"Words for the king to read. ".repeat(8)}</p>`,
 ).join("");
 
 // Opens Daniel 6 at verse 15, and says where things are on the screen.
@@ -70,6 +71,29 @@ async function open(name, size, saved = {}) {
     };
   });
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
+  // This page's verses are plain and all the others soft, also after key words are marked.
+  const softness = () =>
+    page.evaluate(() => {
+      const soft = new Set(
+        [...(CSS.highlights.get("story-rest") || [])]
+          .filter((r) => !r.collapsed)
+          .map((r) => r.startContainer),
+      );
+      const { from = 0, to = 0 } = document.querySelector(".pb-page.now")?.dataset || {};
+      const verses = [...document.querySelectorAll("#reader p")].map((p) => {
+        const parts = [];
+        const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode())
+          if (n.textContent.trim() && !n.parentElement.closest(".v")) parts.push(soft.has(n));
+        return parts;
+      });
+      return {
+        marked: document.querySelectorAll("#reader .sw").length,
+        soft: soft.size,
+        wrong: verses.filter((v, i) => v.some((isSoft) => isSoft === (i + 1 >= from && i + 1 <= to))).length,
+      };
+    });
+  const atOpen = await softness();
   // Next leaves the whole story on the screen, with its buttons.
   await page.evaluate(() => document.querySelector('[data-turn="1"]')?.click());
   await page.waitForTimeout(1600);
@@ -88,6 +112,12 @@ async function open(name, size, saved = {}) {
       saved.graphics === "none" ||
       (turned.top >= turned.bar - 2 && turned.low <= size.height && Math.abs(turned.shape - 1.8) < 0.03),
     JSON.stringify(turned),
+  );
+  const after = await softness();
+  check(
+    `${name}: only this page's verses stand out`,
+    !turned || [atOpen, after].every((m) => m.marked > 0 && m.soft > 0 && m.wrong === 0),
+    JSON.stringify({ atOpen, after }),
   );
   await page.mouse.move(size.width / 2, size.height / 2);
   await page.mouse.wheel(0, 400);
