@@ -2,7 +2,17 @@
 // chapters, or one by one. Opened by any button with data-print-choose="notes", "journal" or "both".
 import { BOOKS } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
-import { BOOK_TITLES, isNote, lockedWords, printBook, writtenEntries } from "./journal-book.js";
+import {
+  BOOK_TITLES,
+  DESIGNS,
+  LETTERS,
+  bookDesign,
+  bookLetters,
+  isNote,
+  lockedWords,
+  printBook,
+  writtenEntries,
+} from "./journal-book.js";
 import { unlockForm } from "./journal-lock.js";
 import { dayLabel, dayOf, entryLabel } from "./journal.js";
 import { defaultHeading } from "./my-notes.js";
@@ -21,12 +31,15 @@ const USUAL_ORDER = { journal: "date", notes: "book", both: "usual" };
 //   order: "date", "book" or "usual" (the journal by date, then notes by book and chapter)
 //   books: each book picked, with its chapters; an empty set means the whole book
 //   each:  the entries ticked one by one
-//   look:  "hand" (the handwritten book) or "typed" (closer together, saves paper)
-const start = (what, look = what === "notes" ? "typed" : "hand") => ({
+//   look:  "olive" or "trad" (the book, in one of its designs) or "plain" (closer together, saves paper)
+//   letters: "hand" or "typed", for the book
+// "asBook" is for someone already looking at the book, who wants the same pages on paper.
+const start = (what, asBook = what !== "notes") => ({
   what,
   from: "all",
   order: USUAL_ORDER[what],
-  look,
+  look: asBook ? bookDesign() : "plain",
+  letters: bookLetters(),
   books: new Map(),
   each: new Set(),
 });
@@ -159,10 +172,8 @@ function draw() {
       ...parts.map(([part, words]) => [part, words]),
     ])}
     ${choice.from === "books" ? booksHtml(all) : choice.from === "each" ? eachHtml(all) : ""}
-    ${buttonRow("look", "How it looks", [
-      ["hand", "✍ Handwritten, with olive trees"],
-      ["typed", "Aa Typed, uses less paper"],
-    ])}
+    ${buttonRow("look", "Design", [...DESIGNS, ["plain", "Plain, uses less paper"]])}
+    ${choice.look === "plain" ? "" : buttonRow("letters", "Lettering", LETTERS)}
     ${buttonRow("order", "In order", [
       ...(choice.what === "both" ? [["usual", "Journal by date, notes by book"]] : []),
       ["date", "By date"],
@@ -189,9 +200,15 @@ function printChosen() {
   const list = chosenEntries(entriesToPrint()).map((it) => it.e);
   const some = choice.from === "books";
   sheet.close();
-  const title = partOf(choice.from)?.[2] || (choice.look === "hand" ? BOOK_TITLES : TITLES)[choice.what];
+  const title = partOf(choice.from)?.[2] || (choice.look === "plain" ? TITLES : BOOK_TITLES)[choice.what];
   const passage = (e) => chaptersOf(e).find((r) => !some || isChosen(r)) || null;
-  if (choice.look === "hand") printBook(list, title, { order: choice.order, about: passage });
+  if (choice.look !== "plain")
+    printBook(list, title, {
+      order: choice.order,
+      about: passage,
+      design: choice.look,
+      letters: choice.letters,
+    });
   else
     printEntries(list, title, {
       byBook: choice.order !== "date",
@@ -218,6 +235,8 @@ function onTap(event) {
   if ("unlock" in button.dataset) return unlock();
   if (name) {
     choice[name] = value;
+    // Until they choose the lettering themselves, each design brings its own.
+    if (name === "look" && value !== "plain") choice.letters = bookLetters(value);
     if (name === "what") {
       choice.look = start(value).look;
       if (partOf(choice.from)) choice.from = "all";
@@ -253,7 +272,7 @@ export function initPrintChooser() {
   document.addEventListener("click", (e) => {
     const opener = e.target.closest?.("[data-print-choose]");
     if (!opener) return;
-    choice = start(opener.dataset.printChoose, opener.dataset.printLook);
+    choice = start(opener.dataset.printChoose, opener.dataset.printLook === "book" || undefined);
     draw();
     sheet.showModal();
   });

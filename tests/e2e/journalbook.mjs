@@ -67,12 +67,20 @@ try {
     ["We baked bread", "For Grandma", "An older page"].every((t) => day.includes(t)),
   );
   check("Next stops at the last page", await page.isDisabled('[data-page="1"]'));
-  await page.click("[data-look=typed]");
+  await page.selectOption("[data-set=letters]", "typed");
   check(
     "Typed changes the lettering and keeps the page",
     /Schoolbook/.test(await lettering()) && /We baked bread/.test(await inBook(".jv-stage")),
   );
-  await page.click("[data-look=hand]");
+  await page.selectOption("[data-set=letters]", "hand");
+  check("Olive Grove has the olive branch", Boolean(await page.$(".jv-stage .paper-sprig")));
+  await page.selectOption("[data-set=design]", "trad");
+  check(
+    "Traditional has its border, and no trees or crosses",
+    /border\.svg/.test(
+      await page.$eval(".jv-stage .jb-page", (el) => getComputedStyle(el).borderImageSource),
+    ) && !(await page.$(".jv-stage .paper-sprig, .jv-stage [src*=grove], .jv-stage [src*=cover]")),
+  );
   await page.click("[data-what=both]");
   check(
     "Both: the journal by date, then notes by book and chapter",
@@ -94,7 +102,7 @@ try {
       const words = (sel) => [...doc.querySelectorAll(sel)].map((n) => n.textContent).join("|");
       return {
         pages: words(".jb-head h2"),
-        hand: Boolean(doc.querySelector(".jb-hand .jb-cover")),
+        book: doc.querySelector(".jb")?.className,
         typed: words(".pn-note h2"),
         books: words(".pn-book-name"),
       };
@@ -104,22 +112,24 @@ try {
   let paper = await printed();
   check(
     "Print makes the same pages in the same order",
-    paper.hand && paper.pages.endsWith("November 24, 2026|Genesis 12|Romans 4"),
+    paper.book === "jb jb-trad jb-hand" && paper.pages.endsWith("November 24, 2026|Genesis 12|Romans 4"),
     paper.pages,
   );
   await page.click(".jv-print");
+  await page.click(".print-chooser [data-value=olive]");
   await page.click(".print-chooser [data-value=date]");
   paper = await printed();
   check(
-    "the order can be changed before printing",
-    paper.pages.startsWith("Monday, November 2, 2026|Tuesday, November 3, 2026"),
+    "the design and the order can be changed before printing",
+    paper.book === "jb jb-olive jb-hand" &&
+      paper.pages.startsWith("Monday, November 2, 2026|Tuesday, November 3, 2026"),
     paper.pages,
   );
   await page.click(".jv-print");
-  await page.click(".print-chooser [data-value=typed]");
+  await page.click(".print-chooser [data-value=plain]");
   paper = await printed();
   check(
-    "typed: the journal first, then notes by book",
+    "plain: the journal first, then notes by book",
     paper.books === "My journal|Genesis|Romans" && paper.typed.endsWith("On Genesis|On Romans"),
     `${paper.books} / ${paper.typed}`,
   );

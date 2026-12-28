@@ -113,7 +113,7 @@ try {
   await open("notes", "#chooseNotes");
   await tapAll(
     "[data-value=both]",
-    "[data-value=typed]",
+    "[data-value=plain]",
     "[data-value=books]",
     "[data-book=GEN]",
     '[data-in=GEN][data-chapter="15"]',

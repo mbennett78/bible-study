@@ -15,7 +15,7 @@ const SHELL = [
     "pictures", "moving-stories", "picture-book", "journal", "journal-book", "layout",
   ], "css"),
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
-  ...inFolder("img/journal", ["cover", "grove"], "svg"),
+  ...inFolder("img/journal", ["cover", "grove", "border", "scroll", "rule"], "svg"),
   ...inFolder("js/core", [
     "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),

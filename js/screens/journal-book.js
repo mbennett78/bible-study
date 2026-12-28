@@ -1,5 +1,6 @@
 // The journal as a little book: "See my journal" opens it on the screen, a page at a time, and
-// Print makes the same pages on paper. Handwritten or typed, with olive trees and crosses.
+// Print makes the same pages on paper. Two designs: Olive Grove, with olive trees and crosses, and
+// Traditional, with an old Greek key border and a scroll. Either can be handwritten or typed.
 // Journal pages go by date, one for each day. Notes go by book and chapter. Printing can change that.
 import { oliveSprig } from "../art/art.js";
 import { dailyToday } from "../content/daily.js";
@@ -87,13 +88,13 @@ function entryHtml(e, under) {
 
 const art = (name, words) => `<img class="jb-art" src="img/journal/${name}.svg" alt="${words}">`;
 
-// The first page: the crosses and olive trees, the title, whose it is and the dates it covers.
-function coverHtml(list, title) {
+// The first page: its picture, the title, whose it is and the dates it covers.
+function coverHtml(list, title, trad) {
   const name = (store.get("name") || "").trim();
   const first = dayLabel(dayOf(list[0].created)),
     last = dayLabel(dayOf(list[list.length - 1].created));
   return `<section class="jb-page jb-cover">
-      ${art("cover", "Three crosses on a hill between two olive trees")}
+      ${trad ? art("scroll", "An open scroll") : art("cover", "Three crosses on a hill between two olive trees")}
       <h1>${esc(title)}</h1>${name ? `<p class="jb-by">by ${esc(name)}</p>` : ""}
       <p class="jb-dates">${first === last ? esc(first) : `${esc(first)}<br>to ${esc(last)}`}</p>
       <blockquote>“His compassions fail not. They are new every morning: great is thy faithfulness.”<cite>Lamentations 3:22-23, KJV</cite></blockquote>
@@ -117,8 +118,9 @@ function pageFor(e, order, about) {
 // The whole book, as a list of { label, html() }, so only the page that's open gets drawn. Step by step:
 //   1. Sort the entries onto pages, each kept in the order it was written.
 //   2. Put the pages in order.
-//   3. Lay each one out, with ruled lines left for writing by hand, and the trees at the foot.
-function bookPages(list, title, { order, about = notePassage }) {
+//   3. Lay each one out, with ruled lines left for writing by hand, and the design's picture at the foot.
+function bookPages(list, title, { order, design, about = notePassage }) {
+  const trad = design === "trad";
   const pages = new Map();
   for (const e of list) {
     const page = pageFor(e, order, about);
@@ -127,14 +129,14 @@ function bookPages(list, title, { order, about = notePassage }) {
   }
   const inOrder = [...pages.values()].sort((a, b) => a.sort.localeCompare(b.sort));
   return [
-    { label: "Cover", html: () => coverHtml(list, title) },
+    { label: "Cover", html: () => coverHtml(list, title, trad) },
     ...inOrder.map(({ label, day, entries }) => ({
       label,
       html: () => `<article class="jb-page">
-        <header class="jb-head">${oliveSprig}<h2>${esc(label)}</h2></header>
+        <header class="jb-head">${trad ? "" : oliveSprig}<h2>${esc(label)}</h2></header>
         ${entries.map((e) => entryHtml(e, label)).join("")}
         <div class="jb-blank" aria-hidden="true"></div>
-        <footer>${day ? `<p class="jb-verse" data-verse-day="${day}"></p>` : ""}${art("grove", "")}</footer>
+        <footer>${day ? `<p class="jb-verse" data-verse-day="${day}"></p>` : ""}${art(trad ? "rule" : "grove", "")}</footer>
       </article>`,
     })),
   ];
@@ -158,7 +160,8 @@ const fillVerses = (root) =>
 
 /* ---------- On paper ---------- */
 
-// Prints these entries as a handwritten book, a page for each day or chapter.
+// Prints these entries as a book, a page for each day or chapter.
+//   choices: { order, about, design: "olive" or "trad", letters: "hand" or "typed" }
 export async function printBook(list, title, choices) {
   if (!list.length) {
     mascotSay("There's nothing of that kind to print yet.");
@@ -168,7 +171,7 @@ export async function printBook(list, title, choices) {
   const pages = bookPages(list, title, choices);
   const box = document.createElement("div");
   // One entry by itself doesn't need a cover.
-  box.innerHTML = `<div class="jb jb-hand">${(list.length === 1 ? pages.slice(1) : pages).map((p) => p.html()).join("")}</div>`;
+  box.innerHTML = `<div class="jb jb-${choices.design} jb-${choices.letters}">${(list.length === 1 ? pages.slice(1) : pages).map((p) => p.html()).join("")}</div>`;
   await fillVerses(box);
   printPages(box.innerHTML, "journal", title);
 }
@@ -181,7 +184,19 @@ let what = "journal", // or "notes" or "both"
   at = 0, // the page that's open
   pages = [];
 
-const handwritten = () => store.get("journalHand") !== false;
+// The design and lettering last chosen. Until someone chooses the lettering, Olive Grove is
+// handwritten and Traditional is typed.
+export const bookDesign = () => store.get("journalDesign") || "olive";
+export const bookLetters = (design = bookDesign()) =>
+  store.get("journalLetters") || (design === "trad" ? "typed" : "hand");
+export const DESIGNS = [
+  ["olive", "🌿 Olive Grove"],
+  ["trad", "📜 Traditional"],
+];
+export const LETTERS = [
+  ["hand", "✍ Handwritten"],
+  ["typed", "Aa Typed"],
+];
 
 // A row of buttons where one is always pressed.
 const toggle = (name, label, options, now) =>
@@ -192,13 +207,20 @@ const toggle = (name, label, options, now) =>
     )
     .join("")}</div>`;
 
+// A small menu for one choice.
+const menu = (name, label, options, now) =>
+  `<select data-set="${name}" aria-label="${label}">${options
+    .map(([value, words]) => `<option value="${value}"${value === now ? " selected" : ""}>${words}</option>`)
+    .join("")}</select>`;
+
 // Draws the window: the choices along the top, the open page, and the buttons for turning pages.
 function draw() {
+  const design = bookDesign(),
+    letters = bookLetters();
   const shut = lockedWords(what);
   const list = shut ? [] : writtenEntries(what);
-  pages = list.length ? bookPages(list, BOOK_TITLES[what], { order: "usual" }) : [];
+  pages = list.length ? bookPages(list, BOOK_TITLES[what], { order: "usual", design }) : [];
   at = Math.min(at, Math.max(0, pages.length - 1));
-  const look = handwritten() ? "hand" : "typed";
   viewer.innerHTML = `<div class="ws-head"><h2>📖 My journal</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
     <div class="jv-choices">${toggle(
       "what",
@@ -209,22 +231,14 @@ function draw() {
         ["both", "Both"],
       ],
       what,
-    )}${toggle(
-      "look",
-      "Lettering",
-      [
-        ["hand", "✍ Handwritten"],
-        ["typed", "Aa Typed"],
-      ],
-      look,
-    )}</div>
-    <div class="jv-stage jb jb-${look}" tabindex="0" role="region" aria-label="The open page"></div>
+    )}<div class="jv-row">${menu("design", "Design", DESIGNS, design)}${menu("letters", "Lettering", LETTERS, letters)}</div></div>
+    <div class="jv-stage jb jb-${design} jb-${letters}" tabindex="0" role="region" aria-label="The open page"></div>
     ${
       pages.length
         ? `<div class="jv-turn"><button type="button" data-page="-1">‹ Back</button>
       <label><span class="sr-only">Go to a page</span><select id="jvGo">${pages.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join("")}</select></label>
       <button type="button" data-page="1">Next ›</button>
-      <button type="button" class="jv-print" data-print-choose="${what}" data-print-look="${look}">🖨 Print</button></div>`
+      <button type="button" class="jv-print" data-print-choose="${what}" data-print-look="book">🖨 Print</button></div>`
         : ""
     }`;
   const stage = viewer.querySelector(".jv-stage");
@@ -256,19 +270,15 @@ function onTap(event) {
   if (event.target.closest(".ws-close")) return viewer.close();
   const button = event.target.closest("button");
   if (!button) return;
-  const { page, look } = button.dataset;
+  const { page } = button.dataset;
   const kind = button.dataset.what;
   if (page) return turn(Number(page));
-  if (look) store.set("journalHand", look === "hand");
-  else if (kind) {
-    what = kind;
-    at = 0;
-  } else return;
+  if (!kind) return;
+  what = kind;
+  at = 0;
   draw();
   // The window was drawn again, so put the keyboard's place back on the same button.
-  viewer
-    .querySelector(look ? `[data-look="${look}"]` : `[data-what="${kind}"]`)
-    .focus({ preventScroll: true });
+  viewer.querySelector(`[data-what="${kind}"]`).focus({ preventScroll: true });
 }
 
 // Sliding a finger across the page turns it. Mostly up and down is scrolling.
@@ -298,6 +308,13 @@ export function initJournalBook() {
   document.body.append(viewer);
   viewer.addEventListener("click", onTap);
   viewer.addEventListener("change", (e) => {
+    const { set } = e.target.dataset;
+    if (set) {
+      store.set(set === "design" ? "journalDesign" : "journalLetters", e.target.value);
+      draw();
+      viewer.querySelector(`[data-set="${set}"]`).focus({ preventScroll: true });
+      return;
+    }
     if (e.target.id !== "jvGo") return;
     at = Number(e.target.value);
     showPage();

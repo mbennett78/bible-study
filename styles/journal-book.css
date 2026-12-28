@@ -49,11 +49,19 @@
 .jb-cover blockquote { max-width: 28em; margin: 1em 0 0; line-height: 1.5; color: #4a3d30; }
 .jb-cover cite { display: block; font-size: .85em; font-style: normal; color: var(--brown); }
 
+/* The Traditional design: an old Greek key border, a scroll, and no other pictures */
+.jb-trad { --ink: #3d2c1c; --brown: #6b4524; --rule: #dccba8; }
+.jb-trad .jb-page { border: 1.7em solid transparent; border-image: url("../img/journal/border.svg") 80 / 1.7em round; border-radius: 0; outline: 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.jb-trad .jb-head { justify-content: center; border-bottom: 0; }
+.jb-trad .jb-head h2 { text-align: center; }
+.jb-trad .jb-cover .jb-art { max-width: 17em; }
+.jb-trad .jb-page:not(.jb-cover) footer .jb-art { width: min(80%, 16em); }
+
 /* ---------- See my journal: the window ---------- */
 .journal-viewer[open] { display: flex; flex-direction: column; width: min(760px, 100vw); height: 94vh; height: 94dvh; max-height: none; overflow: hidden; padding-bottom: 0; }
 .jv-choices { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
 .jv-row { display: flex; gap: 6px; }
-.journal-viewer :is(.jv-row, .jv-turn) button, .jv-turn select { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
+.journal-viewer :is(.jv-row, .jv-turn) button, .journal-viewer select { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
 .jv-row button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--surface); font-weight: 600; }
 .jv-stage { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -20px; padding: 14px; background: #d9d0bf; font-size: 1.2rem; overscroll-behavior: contain; }
 .jv-stage .jb-page { box-sizing: border-box; min-height: 100%; padding: 1.1em clamp(16px, 5vw, 2.4em); border-radius: 6px 14px 14px 6px; background: #fffdf6; box-shadow: inset 14px 0 14px -14px rgb(90 60 30 / .45), 0 2px 10px rgb(60 40 20 / .3); }
@@ -63,6 +71,7 @@
 .jv-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
 .jv-turn label { flex: 1 1 8rem; min-width: 0; }
 .jv-turn select { width: 100%; }
+.jv-choices select { flex: 1 1 auto; min-width: 0; }
 .journal-viewer :is(.jv-row, .jv-turn) button { white-space: nowrap; }
 .jv-row { flex-wrap: wrap; }
 .jv-turn button:disabled { opacity: .45; }
@@ -78,5 +87,8 @@
 .print-book :is(.ee-pic, .ee-quote) { break-inside: avoid; }
 .print-preview .jb-page { min-height: 0; margin-bottom: .6in; }
 .print-preview .jb-blank { flex-basis: calc(var(--row) * 4); }
+.jv-stage.jb-trad .jb-page { padding: .9em clamp(10px, 3vw, 1.6em); background: #fbf3df; }
+.print-book .jb-trad .jb-page { box-sizing: border-box; min-height: 9.75in; margin: 0; padding: 1em 1.2em; }
+
 /* On a short screen the choices scroll away with the page, so the page keeps its room */
 @media (max-height: 600px) { .journal-viewer[open] { display: block; overflow-y: auto; } .jv-turn { position: sticky; bottom: 0; margin: 0 -20px; padding-inline: 20px; background: var(--surface); } }
