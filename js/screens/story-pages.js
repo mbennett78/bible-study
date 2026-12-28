@@ -213,6 +213,16 @@ function backOnPage() {
   openAtStory();
 }
 
+// The website sometimes misses a picture for a moment, and then someone would be missing from the
+// story. So a picture that didn't load is asked for again, up to three times.
+function tryAgain(e) {
+  const picture = e.target;
+  const tries = Number(picture.dataset.tries || 0);
+  if (picture.tagName !== "IMG" || tries >= 3) return;
+  picture.dataset.tries = tries + 1;
+  setTimeout(() => (picture.src = picture.getAttribute("src")), 1500 * (tries + 1));
+}
+
 export function initStoryPages() {
   initStoryFull(backOnPage);
   // Marking a word or a verse rewrites the text, so the pale verses are worked out again.
@@ -225,6 +235,8 @@ export function initStoryPages() {
       if (page) fadeOthers(page);
     });
   }).observe($("#reader"), { childList: true, subtree: true });
+  // "error" doesn't bubble, so it's caught on the way down.
+  $("#passageArt").addEventListener("error", tryAgain, true);
   wide.addEventListener("change", makeRoom);
   document.addEventListener("click", (e) => {
     const more = e.target.closest?.("[data-story]");
