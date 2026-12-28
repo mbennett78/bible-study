@@ -1066,4 +1066,211 @@ Yes, Jesus loves me,
 Yes, Jesus loves me,
 Yes, Jesus loves me,
 The Bible tells me so.`,
+
+  tie: `Blest be the tie that binds
+Our hearts in Christian love;
+The fellowship of kindred minds
+Is like to that above.
+
+Before our Father's throne
+We pour our ardent prayers;
+Our fears, our hopes, our aims are one,
+Our comforts and our cares.
+
+We share our mutual woes,
+Our mutual burdens bear;
+And often for each other flows
+The sympathizing tear.
+
+When we asunder part,
+It gives us inward pain;
+But we shall still be joined in heart,
+And hope to meet again.`,
+
+  count: `When upon life's billows you are tempest-tossed,
+When you are discouraged, thinking all is lost,
+Count your many blessings, name them one by one,
+And it will surprise you what the Lord hath done.
+
+Chorus
+Count your blessings, name them one by one;
+Count your blessings, see what God hath done;
+Count your blessings, name them one by one;
+Count your many blessings, see what God hath done.
+
+Are you ever burdened with a load of care?
+Does the cross seem heavy you are called to bear?
+Count your many blessings, every doubt will fly,
+And you will be singing as the days go by.
+
+When you look at others with their lands and gold,
+Think that Christ has promised you His wealth untold;
+Count your many blessings, money cannot buy
+Your reward in heaven, nor your home on high.
+
+So, amid the conflict, whether great or small,
+Do not be discouraged, God is over all;
+Count your many blessings, angels will attend,
+Help and comfort give you to your journey's end.`,
+
+  tellstory: `I love to tell the story
+Of unseen things above,
+Of Jesus and His glory,
+Of Jesus and His love.
+I love to tell the story,
+Because I know 'tis true;
+It satisfies my longings
+As nothing else can do.
+
+Chorus
+I love to tell the story;
+'Twill be my theme in glory
+To tell the old, old story
+Of Jesus and His love.
+
+I love to tell the story;
+'Tis pleasant to repeat
+What seems, each time I tell it,
+More wonderfully sweet.
+I love to tell the story,
+For some have never heard
+The message of salvation
+From God's own holy word.
+
+I love to tell the story;
+For those who know it best
+Seem hungering and thirsting
+To hear it like the rest.
+And when, in scenes of glory,
+I sing the new, new song,
+'Twill be the old, old story
+That I have loved so long.`,
+
+  needthee: `I need Thee every hour,
+Most gracious Lord;
+No tender voice like Thine
+Can peace afford.
+
+Chorus
+I need Thee, O I need Thee,
+Every hour I need Thee;
+O bless me now, my Savior,
+I come to Thee.
+
+I need Thee every hour,
+Stay Thou near by;
+Temptations lose their power
+When Thou art nigh.
+
+I need Thee every hour,
+In joy or pain;
+Come quickly and abide,
+Or life is vain.
+
+I need Thee every hour,
+Teach me Thy will;
+And Thy rich promises
+In me fulfill.`,
+
+  surrender: `All to Jesus I surrender,
+All to Him I freely give;
+I will ever love and trust Him,
+In His presence daily live.
+
+Chorus
+I surrender all,
+I surrender all;
+All to Thee, my blessed Savior,
+I surrender all.
+
+All to Jesus I surrender,
+Humbly at His feet I bow;
+Worldly pleasures all forsaken,
+Take me, Jesus, take me now.
+
+All to Jesus I surrender,
+Make me, Savior, wholly Thine;
+Let the Holy Spirit witness
+I am Thine and Thou art mine.
+
+All to Jesus I surrender,
+Lord, I give myself to Thee;
+Fill me with Thy love and power,
+Let Thy blessing rest on me.`,
+
+  paidall: `I hear the Savior say,
+"Thy strength indeed is small;
+Child of weakness, watch and pray,
+Find in Me thine all in all."
+
+Chorus
+Jesus paid it all,
+All to Him I owe;
+Sin had left a crimson stain,
+He washed it white as snow.
+
+Lord, now indeed I find
+Thy power, and Thine alone,
+Can change the leper's spots,
+And melt the heart of stone.
+
+For nothing good have I
+Whereby Thy grace to claim;
+I'll wash my garments white
+In the blood of Calvary's Lamb.
+
+And when before the throne
+I stand in Him complete,
+I'll lay my trophies down,
+All down at Jesus' feet.`,
+
+  happyday: `O happy day that fixed my choice
+On Thee, my Savior and my God!
+Well may this glowing heart rejoice,
+And tell its raptures all abroad.
+
+Chorus
+Happy day, happy day,
+When Jesus washed my sins away!
+He taught me how to watch and pray,
+And live rejoicing every day;
+Happy day, happy day,
+When Jesus washed my sins away!
+
+'Tis done, the great transaction's done;
+I am my Lord's, and He is mine;
+He drew me, and I followed on,
+Charmed to confess the voice divine.
+
+High heaven, that heard the solemn vow,
+That vow renewed shall daily hear,
+Till in life's latest hour I bow,
+And bless in death a bond so dear.`,
+
+  sweethour: `Sweet hour of prayer, sweet hour of prayer,
+That calls me from a world of care,
+And bids me, at my Father's throne,
+Make all my wants and wishes known;
+In seasons of distress and grief,
+My soul has often found relief,
+And oft escaped the tempter's snare,
+By thy return, sweet hour of prayer.
+
+Sweet hour of prayer, sweet hour of prayer,
+Thy wings shall my petition bear
+To Him whose truth and faithfulness
+Engage the waiting soul to bless;
+And since He bids me seek His face,
+Believe His word and trust His grace,
+I'll cast on Him my every care,
+And wait for thee, sweet hour of prayer.
+
+Sweet hour of prayer, sweet hour of prayer,
+May I thy consolation share,
+Till from Mount Pisgah's lofty height
+I view my home, and take my flight:
+This robe of flesh I'll drop, and rise
+To seize the everlasting prize,
+And shout, while passing through the air,
+Farewell, farewell, sweet hour of prayer.`,
 };
