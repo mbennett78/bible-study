@@ -1,6 +1,8 @@
 // The kids' storybooks that turn page by page (turningBook in js/art/picture-book.js). Each page has
 // its own few verses: Next turns the picture and brings those verses up under it, and scrolling
 // through the text turns the pages too.
+import { nextStory } from "../art/art.js";
+import { BOOK_BY_ID, BOOKS } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { pictureMode } from "./looks.js";
@@ -9,7 +11,8 @@ import { setLastY } from "./navigation.js";
 import { artBeside, holdLine } from "./place.js";
 import { openChapter } from "./reader.js";
 import { foldForStory } from "./resources.js";
-import { initStoryFull, isFull, wholePicture } from "./story-full.js";
+import { initStoryList, storiesButton } from "./story-list.js";
+import { closeFull, initStoryFull, isFull, wholePicture } from "./story-full.js";
 import { markNum, verseMarkEls, verseTextNodes } from "./verse-tools.js";
 
 const book = () => $("#passageArt:not([hidden]) .turning");
@@ -24,20 +27,32 @@ const POP = [
 let holding = 0; // until when a tapped page stays, while the text is still moving to it
 let settling = 0;
 
-const moreButton = (next, hidden = "") =>
-  next
-    ? `<button type="button" class="story-more" data-story="${next.book}.${next.chapter}"${hidden}>Next story ›</button>`
+// The chapter after this one in the Bible, whether or not it has a story.
+function nextChapter(book, chapter) {
+  if (chapter < BOOK_BY_ID[book].chapters) return { book, chapter: chapter + 1 };
+  const after = BOOKS[BOOKS.findIndex(({ id }) => id === book) + 1];
+  return after && { book: after.id, chapter: 1 };
+}
+
+// Two ways on, side by side, each naming where it goes: the next story, or the next chapter of the Bible.
+const onButton = (what, name, to) =>
+  to
+    ? `<button type="button" class="story-${what}" data-${what}="${to.book}.${to.chapter}">${name} ›<small>${esc(BOOK_BY_ID[to.book].name)} ${to.chapter}</small></button>`
     : "";
+const onButtons = (book, chapter) =>
+  `${onButton("story", "Next story", nextStory(book, chapter))}${onButton("chapter", "Next chapter", nextChapter(book, chapter))}`;
 
-// Under a story with one picture: only the way to the next story.
-export const nextStoryButton = (next) => (next ? `<div class="story-turn">${moreButton(next)}</div>` : "");
+// Under a chapter with one picture. The list of stories is here too, where the picture has no corner for it.
+export const waysOn = (book, chapter) =>
+  `<div class="story-turn"><div class="story-on">${onButtons(book, chapter)}</div>${storiesButton}</div>`;
 
-// The line of words and the buttons, for under the picture. On the last page, Next goes to the next story.
+// The line of words and the buttons, for under the picture. The last page has the ways on.
 export const turnButtons = (
   words,
-  next,
+  book,
+  chapter,
 ) => `<p class="passage-caption story-words" aria-live="polite">${esc(words)}</p>
-  <div class="story-turn"><button type="button" data-turn="-1" disabled>‹ Back</button><span class="story-page"></span><button type="button" data-turn="1">Next ›</button>${moreButton(next, " hidden")}</div>
+  <div class="story-turn"><button type="button" data-turn="-1" disabled>‹ Back</button><span class="story-page"></span><button type="button" data-turn="1">Next ›</button><div class="story-on" hidden>${onButtons(book, chapter)}</div></div>
   <button type="button" class="story-gentle" data-gentle hidden></button>`;
 
 // Opens page `to`, turning the old page over like paper.
@@ -70,10 +85,8 @@ function label(el) {
   $(".story-page").textContent = `${at + 1} of ${pages.length}`;
   $('.story-turn [data-turn="-1"]').disabled = at === 0;
   const last = at === pages.length - 1;
-  const more = $(".story-more");
-  $('.story-turn [data-turn="1"]').disabled = last;
-  $('.story-turn [data-turn="1"]').hidden = last && Boolean(more);
-  if (more) more.hidden = !last;
+  $('.story-turn [data-turn="1"]').hidden = last;
+  $(".story-on").hidden = !last;
   gentler(el, pages[at]);
   fadeOthers(pages[at]);
 }
@@ -225,6 +238,7 @@ function tryAgain(e) {
 
 export function initStoryPages() {
   initStoryFull(backOnPage);
+  initStoryList();
   // Marking a word or a verse rewrites the text, so the pale verses are worked out again.
   let fading = 0;
   new MutationObserver(() => {
@@ -243,6 +257,13 @@ export function initStoryPages() {
     if (more) {
       const [id, chapter] = more.dataset.story.split(".");
       openChapter(id, Number(chapter)).then(() => (isFull() ? wholePicture() : showStory()));
+      return;
+    }
+    const on = e.target.closest?.("[data-chapter]")?.dataset.chapter;
+    if (on && e.target.closest(".story-on")) {
+      closeFull(); // reading on, so the Bible text is wanted
+      const [id, chapter] = on.split(".");
+      openChapter(id, Number(chapter));
       return;
     }
     const turn = e.target.closest?.("[data-turn]");

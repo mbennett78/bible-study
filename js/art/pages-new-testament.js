@@ -27,7 +27,7 @@ const josephsDream = (chapter) =>
   storybook(chapter, "dream", "Joseph is worried. While he sleeps, an angel tells him not to be afraid to take Mary as his wife. Then baby Jesus is born, and Joseph gives Him His name.", [
     { from: 1, words: "In a dream, an angel tells Joseph not to be afraid to take Mary as his wife.", seconds: 11, parts: [
       backdrop("home_night"), paint(beam(250, 160), { at: shows(15, 40) }),
-      someone("joseph_sad", 120, { asleep: true, size: 112 }), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("oil_lamp", 330, 188, 38),
+      someone("joseph_sad", 120, { asleep: true, size: 112 }), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
     ] },
     { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
   ]);
@@ -73,7 +73,7 @@ const baptism = (chapter) =>
 const sermon = () =>
   pictureBook("sermon", "Jesus goes up on a hillside and teaches many people. He tells them to look at the birds and the wildflowers, which God cares for.", [
     { seconds: 11, parts: [backdrop("sermon_on_mount")] },
-    { seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 180, { size: 112 }), put("wildflowers", 86, 196, 88, { loop: "sway" }), put("wildflowers", 288, 194, 80, { loop: "sway", wait: 2 }), put("sparrow", 270, 76, 46, { ...air }), put("sparrow", 84, 92, 40, { ...air, flip: true, wait: 2 })] },
+    { seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 180, { size: 112 }), put("wildflowers", 86, 196, 88, { loop: "sway" }), put("wildflowers", 288, 194, 80, { loop: "sway", wait: 2 }), put("sparrow", 236, 190, 28), put("sparrow", 130, 194, 26, { flip: true })] },
   ]);
 
 // Ask, and it will be given (Matthew 7:7-11). The house on the rock stands, and the house on the sand

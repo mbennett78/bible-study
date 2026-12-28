@@ -2,13 +2,14 @@
 // buttons, words and pages work the same in both places (js/screens/story-pages.js). Zoom with two
 // fingers, a mouse wheel, a trackpad or the − and + buttons, and drag to look around.
 import { $ } from "../core/dom.js";
+import { storiesButton } from "./story-list.js";
 
 const MOST = 3; // past this the paintings turn blurry
 const PICTURE = "#passageArt > :is(.picture-book, .moving-story, svg.storybook)";
 const EXPAND = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>`;
 
 // For the corner of the story's picture on the page.
-export const fullButton = `<div class="story-corner"><button type="button" class="story-expand" data-story-full aria-label="Full screen">${EXPAND}<span>Full screen</span></button></div>`;
+export const fullButton = `<div class="story-corner"><button type="button" class="story-expand" data-story-full aria-label="Full screen">${EXPAND}<span>Full screen</span></button>${storiesButton}</div>`;
 
 let sheet = null;
 let gap = null; // keeps the story's place on the page while it is away
@@ -17,6 +18,7 @@ let zoom = 1;
 let [panX, panY] = [0, 0];
 
 export const isFull = () => Boolean(sheet?.open);
+export const closeFull = () => isFull() && sheet.close();
 
 // Shows the zoom, never letting the picture be dragged off the screen.
 function show() {
@@ -153,7 +155,9 @@ async function open() {
   sheet.append(art);
   sheet.showModal();
   sheet
-    .querySelector('[data-turn="1"]:not([hidden], :disabled), .story-more:not([hidden]), [data-full-close]')
+    .querySelector(
+      '[data-turn="1"]:not([hidden], :disabled), .story-on:not([hidden]) button, [data-full-close]',
+    )
     ?.focus();
   wholePicture();
 }

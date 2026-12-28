@@ -137,6 +137,14 @@
   font: inherit;
   font-weight: 700;
 }
+/* The last page: the next story, or the next chapter of the Bible, each with its name */
+.story-turn:has(.story-on:not([hidden])) { flex-wrap: wrap; row-gap: 6px; }
+.story-on { display: flex; justify-content: center; gap: 8px; }
+.story-on[hidden] { display: none; }
+.story-on button { min-width: 0; padding: 5px clamp(9px, 3vw, 16px); font-size: min(1em, 17px); line-height: 1.2; white-space: nowrap; }
+.story-on small { display: block; font-size: .8em; font-weight: 500; }
+.story-on .story-chapter { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.story-full .story-on .story-chapter { background: none; color: #fffdf6; box-shadow: inset 0 0 0 2px #fffdf6; }
 .story-turn button:disabled { opacity: .35; }
 .story-gentle {
   display: block;
@@ -225,9 +233,10 @@ body.bars-away #passageArt.pinned {
     align-items: center;
     column-gap: 14px;
   }
-  #passageArt.pinned > .picture-book.turning { grid-row: span 2; width: 100%; margin: 6px 0; }
-  #passageArt.pinned > .story-words { align-self: end; padding-right: 14px; }
-  #passageArt.pinned > .story-turn { align-self: start; flex-wrap: wrap; gap: 2px 8px; padding-right: 14px; }
+  #passageArt.pinned > .picture-book.turning { grid-area: 1 / 1 / span 2; width: 100%; margin: 6px 0; }
+  #passageArt.pinned:has(> .turning) > .story-corner { grid-area: 1 / 1 / span 2; align-self: end; width: 100%; margin-bottom: 6px; }
+  #passageArt.pinned > .story-words { grid-area: 1 / 2; align-self: end; padding-right: 14px; }
+  #passageArt.pinned > .story-turn { grid-area: 2 / 2; align-self: start; flex-wrap: wrap; gap: 2px 8px; padding-right: 14px; }
   #passageArt.pinned .story-page { order: -1; flex-basis: 100%; }
   #passageArt.pinned > .story-turn button { min-width: 88px; }
 }
@@ -389,3 +398,36 @@ body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned
   .story-full #passageArt.pinned > :not(.picture-book, .moving-story, svg) { grid-column: 2; }
   .story-full #passageArt.pinned > .passage-caption { margin-top: 54px; }
 }
+
+/* The All stories list (js/screens/story-list.js), and its button on the picture's other corner */
+.story-corner .story-all {
+  position: absolute;
+  left: 8px;
+  bottom: 12px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 22px;
+  background: rgb(255 253 246 / .92);
+  color: #2c2118;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 1px 5px rgb(0 0 0 / .35);
+}
+.story-all b { display: none; } /* a shorter name on phones, to cover less of the picture */
+@media (max-width: 699.98px), (max-height: 560px) { .story-corner .story-all span { display: none; } .story-corner .story-all b { display: inline; } }
+.story-turn .story-all { padding: 0 18px; background: none; color: var(--accent); }
+.pinned > .story-turn .story-all { display: none; }
+.story-list { width: min(34rem, 100vw); }
+.sl-find { position: sticky; top: var(--sl-head, 62px); z-index: 1; width: 100%; min-height: 48px; margin: 6px 0 4px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card, #fff); color: inherit; font: inherit; }
+.story-list h3 { margin: 16px 2px 6px; font-family: var(--serif); font-size: 1.3rem; }
+.sl-book { border-bottom: 1px solid var(--line); }
+.sl-book summary { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 6px; font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.sl-book summary::before { content: "›"; width: .8em; color: var(--accent); font-size: 1.4em; transition: transform .15s; }
+.sl-book[open] summary::before { transform: rotate(90deg); }
+.sl-count { margin-left: auto; color: var(--muted); font-size: .85em; font-weight: 400; }
+.sl-story { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: 1.05rem; text-align: left; }
+.sl-story[aria-current] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.sl-story[aria-current] { font-weight: 700; }
+@media (hover: hover) { .sl-story:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); } }
+.sl-chapter { flex: none; min-width: 2.9em; color: var(--accent); font-weight: 700; text-align: center; }

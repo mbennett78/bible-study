@@ -7,7 +7,7 @@ const angry = { mood: "blush" };
 const angryLeft = { flip: true, mood: "blush" };
 
 // A Roman silver coin, large enough to see (Luke 20:24).
-const COIN = shaded(["#f4f1ea", "#c9c4b8", "#8f897c"], (silver) => `<circle cx="186" cy="176" r="15" fill="${silver}" stroke="#5b3a1e" stroke-width="1.8"/><circle cx="186" cy="176" r="11.5" fill="none" stroke="#6f695d" stroke-width="1"/><path d="M181 184 q 1 -5 -1 -7 q -2 -6 4 -8 q 6 -1 6 4 l 2 3 l -2 1 q 0 3 -3 3 l 1 4 Z" fill="#7d7769"/>`);
+const COIN = shaded(["#f4f1ea", "#c9c4b8", "#8f897c"], (silver) => `<circle cx="150" cy="142" r="6.5" fill="${silver}" stroke="#5b3a1e" stroke-width="1.3"/><path d="M148 145 q .5 -2 -.5 -3 q -1 -3 2 -3.5 q 2.5 0 2.5 2 l 1 1 l -1 .5 q 0 1.5 -1.5 1.5 l .5 1.5 Z" fill="#7d7769"/>`);
 
 export const NEW_TESTAMENT = {
   // Matthew
@@ -15,7 +15,7 @@ export const NEW_TESTAMENT = {
     [1, "Jesus calls His twelve friends. He gives them power to heal people who are sick.", "hill_country_olive_fig_trees", [["andrew", 38, 100], ["peter", 90, 106], ["jesus", 180, 122], ["john_apostle", 252, 104, LEFT], ["philip_apostle", 300, 102, LEFT], ["matthew", 328, 100, LEFT]]],
     [7, "He sends them to tell people that the kingdom of heaven is near. They were given so much, so they should give freely too.", "ancient_city_street", [["peter", 88, 110], ["andrew", 150, 106], ["old_woman_standing", 236, 106, LEFT], ["boy_standing", 290, 84, LEFT]]],
     [16, "Some people will not be kind to them. Jesus says not to worry about what to say, for God will give them the words.", "hills_dusk", [["jesus_adult_solemn", 180, 122], ["james_son_of_zebedee", 88, 106], ["thomas", 272, 106, LEFT]]],
-    [29, "Not one sparrow falls without the Father knowing. So do not be afraid. You are worth more than many sparrows!", "green_pasture", [["jesus", 156, 122], ["sparrow", 236, 34, { y: 96, shade: false }], ["sparrow", 282, 36, { y: 192 }]]],
+    [29, "Not one sparrow falls without the Father knowing. So do not be afraid. You are worth more than many sparrows!", "green_pasture", [["jesus", 156, 122], ["sparrow", 236, 28, { y: 188 }], ["sparrow", 282, 36, { y: 192 }]]],
     [42, "Even giving someone a cup of cold water matters to God.", "ancient_city_street", [["girl_standing", 128, 90], ["water_pitcher", 180, 48, { y: 194, loop: "" }], ["philip_apostle", 242, 108, LEFT]]],
   ]],
   "MAT.12": ["Jesus does good on the Sabbath", [
@@ -33,7 +33,7 @@ export const NEW_TESTAMENT = {
     [24, "He says that following Him means giving up our own way. A person’s soul is worth more than the whole world.", "hills_dusk", [["jesus_sitting_talking", 180, 118], ["peter", 78, 106], ["andrew", 276, 104, LEFT], ["matthew", 326, 100, LEFT]]],
   ]],
   "MAT.20": ["The workers in the vineyard", [
-    [1, "Jesus tells a story. Early in the morning a farmer hires workers for his vineyard, and they agree on a day’s pay.", "hill_country_olive_fig_trees", [["grapevine", 38, 92, { y: 190, loop: "sway" }], ["old_man_joyful", 118, 116], ["man_blue", 216, 110, LEFT], ["young_man_standing", 282, 108, LEFT]]],
+    [1, "Jesus tells a story. Early in the morning a farmer hires workers for his vineyard, and they agree on a day’s pay.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["old_man_joyful", 118, 116], ["man_blue", 216, 110, LEFT], ["young_man_standing", 282, 108, LEFT]]],
     [3, "All through the day he goes back and hires more. Even late in the afternoon he finds people with no work, and he sends them too.", "ancient_city_street", [["old_man_joyful", 112, 116], ["youth_rust", 214, 98, LEFT], ["man_green", 284, 108, LEFT]]],
     [8, "In the evening everyone gets the same pay. The ones who worked all day grumble.", "hills_dusk", [["old_man_joyful", 92, 114], ["youth_rust", 166, 96, LEFT], ["man_blue_angry", 250, 110, angryLeft], ["levi", 318, 108, LEFT]]],
     [13, "The farmer says he has been fair, and he may be generous with what is his. God is generous like that.", "hills_dusk", [["old_man_joyful", 132, 118], ["man_blue", 236, 110, LEFT]], { light: 132 }],
@@ -61,17 +61,17 @@ export const NEW_TESTAMENT = {
   "LUK.11": ["Jesus teaches His friends to pray", [
     [1, "Jesus is praying. When He finishes, one of His friends asks Him to teach them how to pray.", "hills_dusk", [["jesus_praying", 206, 120, LEFT], ["john_apostle", 108, 108], ["peter", 48, 106]]],
     [2, "He teaches them to call God Father, to ask Him for bread each day, and to ask Him to forgive them.", "hills_dusk", [["jesus", 180, 122], ["peter", 88, 108], ["john_apostle", 268, 106, LEFT], ["andrew", 324, 100, LEFT]], { light: 180 }],
-    [5, "In His story, a man knocks at midnight to ask a friend for bread. He keeps asking, and he gets what he needs.", "home_night", [["man_blue", 124, 112], ["flatbread_plate", 180, 44, { loop: "" }], ["man_green", 236, 112, LEFT]]],
+    [5, "In His story, a man knocks at midnight to ask a friend for bread. He keeps asking, and he gets what he needs.", "home_night", [["man_blue", 124, 112], ["bread_on_table", 180, 58, { y: 194, loop: "" }], ["man_green", 236, 112, LEFT]]],
     [9, "Jesus says to keep asking, keep looking and keep knocking. God hears.", "flat_roof_home", [["jesus", 232, 122, LEFT]]],
-    [11, "A good father gives his child good food, not a snake. Our Father in heaven gives even better, the Holy Spirit, to those who ask.", "home_room", [["man_green", 120, 116], ["boy_standing", 226, 84, LEFT], ["flatbread_plate", 174, 44, { loop: "" }]]],
+    [11, "A good father gives his child good food, not a snake. Our Father in heaven gives even better, the Holy Spirit, to those who ask.", "home_room", [["man_green", 120, 116], ["boy_standing", 226, 84, LEFT], ["bread_on_table", 174, 58, { y: 194, loop: "" }]]],
   ]],
   "LUK.12": ["Do not worry", [
     [13, "A man wants Jesus to tell his brother to share with him. Jesus says that life is more than the things we have.", "ancient_city_street", [["jesus", 116, 122], ["man_green", 226, 110, LEFT], ["youth_rust", 292, 96, LEFT]]],
     [16, "He tells a story. A rich man grows so much food that he plans to build bigger barns and keep it all for himself.", "hill_country_olive_fig_trees", [["wheat_and_barley", 62, 100, { y: 194, loop: "sway" }], ["young_man_standing_gold", 166, 116], ["vegetable_basket", 242, 58, { y: 194, loop: "" }], ["wheat_and_barley", 304, 92, { y: 194, loop: "sway" }]]],
-    [20, "But that night the man dies, and he can take none of it with him. He was not rich toward God.", "hills_night", [["wheat_and_barley", 180, 100, { y: 194, loop: "" }]], { hush: true }],
-    [22, "Jesus says not to worry. God feeds the birds, and you are worth much more than birds!", "green_pasture", [["jesus_sitting_talking", 150, 118], ["sparrow", 238, 34, { y: 96, shade: false }], ["sparrow", 288, 36, { y: 190 }]]],
+    [20, "But that night the man dies, and he can take none of it with him. He was not rich toward God.", "hills_night", [["grain_basket", 118, 60, { y: 190, loop: "" }], ["vegetable_basket", 180, 60, { y: 194, loop: "" }], ["grain_basket", 242, 60, { y: 190, loop: "" }]], { hush: true }],
+    [22, "Jesus says not to worry. God feeds the birds, and you are worth much more than birds!", "green_pasture", [["jesus_sitting_talking", 150, 118], ["sparrow", 238, 28, { y: 188 }], ["sparrow", 288, 36, { y: 190 }]]],
     [27, "God dresses the wildflowers more beautifully than King Solomon. He will take care of you too.", "green_pasture", [["jesus_sitting_talking", 180, 116], ["wildflowers", 74, 80, { y: 194, loop: "sway" }], ["wildflowers", 300, 84, { y: 196, loop: "sway" }]]],
-    [35, "Be ready, like servants who keep their lamps burning until their master comes home.", "home_night", [["servant_male_jug", 116, 110], ["oil_lamp", 180, 44, { y: 190, loop: "" }], ["servant_female_basket", 244, 108, LEFT]], { light: 180 }],
+    [35, "Be ready, like servants who keep their lamps burning until their master comes home.", "home_night", [["servant_male_jug", 116, 110], ["lamp_on_table", 180, 56, { y: 194, loop: "" }], ["servant_female_basket", 244, 108, LEFT]], { light: 180 }],
   ]],
   "LUK.13": ["A woman stands up straight", [
     [6, "Jesus tells a story about a fig tree with no fruit. The gardener asks for one more year to take care of it.", "hill_country_olive_fig_trees", [["man_blue", 118, 114], ["youth_rust", 222, 100, LEFT]]],
@@ -93,7 +93,7 @@ export const NEW_TESTAMENT = {
     [20, "At his gate lies a poor man named Lazarus. He is sick and hungry, and he would be glad to have the crumbs.", "ancient_city_street", [["young_man_standing_gold", 262, 114], ["sick_man_sitting_begging", 124, 112, { mood: "pale" }]]],
     [22, "Lazarus dies, and angels carry him to Abraham’s side. There he is comforted.", "hills_dusk", [["abraham", 126, 120], ["sick_man_standing_joyful", 208, 112, LEFT], ["angel_standing", 300, 122, LEFT]], { light: 180 }],
     [23, "The rich man dies too, and he is in pain. A great space is between them, and no one can cross it.", "desert_night", [["young_man_troubled_gold", 180, 114]], { hush: true, dark: 0.25 }],
-    [27, "He wants his brothers to be warned. Abraham says that they have God’s Word, and they should listen to it.", "home_night", [["scroll_open", 180, 74, { y: 190, loop: "" }], ["oil_lamp", 262, 50, { y: 192, loop: "" }]], { light: 180 }],
+    [27, "He wants his brothers to be warned. Abraham says that they have God’s Word, and they should listen to it.", "home_night", [["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 262, 56, { y: 194, loop: "" }]], { light: 180 }],
   ]],
   "LUK.20": ["Leaders ask Jesus hard questions", [
     [1, "Jesus is teaching in the temple. The leaders want to know who said that He could do these things.", "temple_courtyard", [["jesus", 116, 122], ["zechariah_priest_neutral", 218, 114, LEFT], ["elder_red", 290, 110, LEFT]]],
@@ -126,8 +126,8 @@ export const NEW_TESTAMENT = {
     [27, "He gives them His peace, so their hearts do not need to be afraid.", "home_night", [["jesus", 180, 124]], { light: 180 }],
   ]],
   "JHN.15": ["The vine and the branches", [
-    [1, "Jesus says that He is the true vine, and His Father takes care of it, like a gardener.", "hills_dusk", [["grapevine", 270, 130, { y: 190, loop: "sway" }], ["jesus", 166, 122], ["peter", 78, 108]]],
-    [5, "His friends are the branches. If they stay close to Him, they will grow good fruit.", "hill_country_olive_fig_trees", [["grapevine", 180, 136, { y: 194, loop: "sway" }]]],
+    [1, "Jesus says that He is the true vine, and His Father takes care of it, like a gardener.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["jesus", 166, 122], ["peter", 78, 108]]],
+    [5, "His friends are the branches. If they stay close to Him, they will grow good fruit.", "hill_country_olive_fig_trees", [["jesus", 180, 122], ["john_apostle", 92, 108], ["philip_apostle", 262, 106, LEFT], ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }]]],
     [9, "Jesus loves them, just as the Father loves Him. He tells them to love one another the same way.", "hills_dusk", [["jesus", 180, 122], ["james_son_of_zebedee", 92, 108], ["john_apostle", 266, 106, LEFT]]],
     [13, "The greatest love is to give your life for your friends. Jesus calls them His friends.", "hills_dusk", [["jesus_adult_solemn", 180, 124]], { light: 180 }],
     [26, "Some people will not like them. But the Holy Spirit will come, and they will tell others about Jesus.", "hills_night", [["jesus", 140, 122], ["peter", 226, 108, LEFT], ["andrew", 282, 104, LEFT]]],
@@ -148,7 +148,7 @@ export const NEW_TESTAMENT = {
   "ACT.6": ["Seven helpers are chosen", [
     [1, "More and more people believe in Jesus. But some of the widows are not getting their share of food each day.", "ancient_city_street", [["old_woman_grieving", 122, 108], ["old_woman_standing", 196, 110], ["man_green", 286, 110, LEFT]]],
     [2, "The apostles ask the people to choose seven good, wise men to help. Stephen is one of them.", "ancient_city_street", [["peter", 70, 112], ["john_apostle", 128, 106], ["young_man_standing_blue", 214, 110, LEFT], ["philip_apostle", 276, 108, LEFT], ["man_blue", 330, 104, LEFT]]],
-    [6, "The apostles pray and lay their hands on them. Now everyone is cared for, and more people believe.", "home_room", [["peter", 104, 114], ["young_man_standing_blue", 180, 110, LEFT], ["old_woman_standing", 256, 108, LEFT], ["flatbread_plate", 308, 44, { loop: "" }]], { light: 180 }],
+    [6, "The apostles pray and lay their hands on them. Now everyone is cared for, and more people believe.", "home_room", [["peter", 104, 114], ["young_man_standing_blue", 180, 110, LEFT], ["old_woman_standing", 256, 108, LEFT], ["bread_on_table", 308, 58, { y: 194, loop: "" }]], { light: 180 }],
     [8, "Stephen does wonderful things by God’s power. Some men tell lies about him and take him to the leaders.", "stone_hall", [["man_blue_angry", 72, 112], ["young_man_troubled_blue", 164, 112], ["zechariah_priest_neutral", 278, 114, LEFT]]],
     [15, "Everyone there looks at Stephen. His face is like the face of an angel.", "stone_hall", [["young_man_standing_blue", 180, 122], ["zechariah_startled", 300, 112, LEFT]], { light: 180 }],
   ]],
@@ -180,7 +180,7 @@ export const NEW_TESTAMENT = {
     [1, "Some people say that believers who are not Jewish must keep the law of Moses to be saved. Paul and Barnabas do not agree.", "home_room_2", [["zechariah_priest_neutral", 86, 114], ["levi", 152, 110], ["paul", 242, 116, LEFT], ["man_blue", 310, 110, LEFT]]],
     [6, "The leaders meet in Jerusalem. Peter says that we are all saved in the same way, through the grace of the Lord Jesus.", "home_room", [["peter", 124, 118], ["elder_red", 224, 112, LEFT], ["man_green", 294, 110, LEFT]], { light: 124 }],
     [12, "Everyone is quiet while Barnabas and Paul tell about the wonders God has done.", "home_room", [["man_blue", 82, 112], ["paul", 152, 116], ["elder_red", 246, 112, LEFT], ["peter", 314, 110, LEFT]]],
-    [22, "James agrees, and they write a letter. Judas and Silas help take it to Antioch.", "home_room", [["reuben", 100, 114], ["scroll_open", 164, 48, { y: 192, loop: "" }], ["silas", 226, 112, LEFT], ["paul", 298, 114, LEFT]]],
+    [22, "James agrees, and they write a letter. Judas and Silas help take it to Antioch.", "home_room", [["reuben", 100, 114], ["scroll_on_reading_stand", 164, 62, { y: 194, loop: "" }], ["silas", 226, 112, LEFT], ["paul", 298, 114, LEFT]]],
     [30, "The people read the letter, and it makes them very glad.", "ancient_city_street", [["silas", 84, 112], ["young_woman_joyful_gold", 168, 108, LEFT], ["old_man_joyful", 236, 108, LEFT], ["girl_joyful", 296, 82, LEFT]]],
     [36, "Later, Paul and Barnabas do not agree about taking John Mark along. Barnabas and Mark sail to Cyprus, and Paul goes with Silas.", "sea_of_galilee", [["youth_rust", 62, 96], ["man_blue_sad", 126, 110, LEFT], ["paul_sad", 232, 114], ["silas", 302, 110]]],
   ]],
@@ -217,7 +217,7 @@ export const NEW_TESTAMENT = {
     [1, "The leaders come to Governor Felix. They blame Paul for things he did not do.", "stone_hall", [["pontius_pilate_stern_questioning", 78, 118], ["zechariah_priest_neutral", 184, 114, LEFT], ["levi", 246, 110, LEFT], ["paul", 318, 112, LEFT]]],
     [10, "Paul answers calmly. He worships God, and he believes that the dead will be raised.", "stone_hall", [["paul", 126, 120], ["soldier_standing", 50, 112], ["pontius_pilate_stern_questioning", 248, 118, LEFT]]],
     [24, "Felix and his wife, Drusilla, listen to Paul talk about faith in Jesus. Felix gets scared and sends him away.", "palace_windows", [["paul", 104, 118], ["pontius_pilate_stern_questioning", 216, 118, LEFT], ["young_woman_standing_plum", 294, 110, LEFT]]],
-    [27, "Felix leaves Paul under guard for two years. Paul’s friends are allowed to take care of him.", "stone_hall", [["paul", 122, 116], ["timothy", 198, 104, LEFT], ["flatbread_plate", 160, 42, { loop: "" }], ["soldier_standing", 298, 114, LEFT]]],
+    [27, "Felix leaves Paul under guard for two years. Paul’s friends are allowed to take care of him.", "stone_hall", [["paul", 122, 116], ["timothy", 198, 104, LEFT], ["bread_on_table", 160, 58, { y: 194, loop: "" }], ["soldier_standing", 298, 114, LEFT]]],
   ]],
   "ACT.25": ["Paul asks to see Caesar", [
     [1, "There is a new governor, named Festus. The leaders ask him to send Paul to Jerusalem, because they plan to kill him on the way.", "palace_windows", [["zechariah_priest_neutral", 84, 114], ["levi", 150, 110], ["pontius_pilate_stern_questioning", 262, 118, LEFT]]],

@@ -54,7 +54,7 @@ async function tryOn(name, size, touch) {
       return {
         open: Boolean(document.querySelector(".story-full[open]")),
         picture: box("#passageArt .picture-book"),
-        next: box('[data-turn="1"]:not([hidden]), .story-more:not([hidden])'),
+        next: box('[data-turn="1"]:not([hidden]), .story-on:not([hidden])'),
         words: box(".story-words"),
         close: box("[data-full-close]"),
         page: document.querySelector(".story-page")?.textContent,
@@ -124,11 +124,12 @@ async function tryOn(name, size, touch) {
   );
 
   await page.click(".story-expand");
-  for (let i = 0; i < 8; i++) {
+  await page.waitForSelector(".story-full[open]");
+  while (await page.isVisible('.story-full [data-turn="1"]')) {
     await page.click('.story-full [data-turn="1"]');
     await page.waitForTimeout(150);
   }
-  await page.click(".story-full .story-more");
+  await page.click(".story-full .story-story");
   await page.waitForTimeout(1500);
   const after = await now();
   check(
