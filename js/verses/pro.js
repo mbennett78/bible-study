@@ -70,7 +70,9 @@ export default {
   4: [
     { v: [1, 9], head: "What my father taught me",
       text: "Solomon learned this from his own dad, David, and now he passes it on. Getting wisdom is the most important thing.",
-      old: [],
+      old: [
+        ["clarke", "This is how \"he ensured their attention, and made his way to their heart.\""],
+      ],
     },
     { v: [10, 19], head: "Two paths",
       text: "One path gets brighter and brighter, like the sun coming up. The other is so dark that people trip and don't even know what they tripped on.",
@@ -83,7 +85,11 @@ export default {
     },
     { v: [20, 27], head: "Guard your heart",
       text: "Take care of what goes into your heart, because everything you say and do comes out of it.",
-      old: [],
+      agree: "What is in the heart shows in everything else.",
+      old: [
+        ["jfb", "\"A life of integrity requires attention to heart, speech, eyes, and conduct.\""],
+        ["clarke", "\"If the heart be pure and holy, all its purposes will be just and good.\""],
+      ],
     },
   ],
   5: [
@@ -273,7 +279,9 @@ export default {
   14: [
     { v: [1, 9], head: "Building or tearing down",
       text: "A wise woman builds up her family, and a foolish one tears it down. A barn with no oxen stays clean, but you won't get much work done.",
-      old: [],
+      old: [
+        ["mhenry", "\"Much increase is by the strength of the ox.\""],
+      ],
     },
     { v: [10, 18], head: "It looked right",
       text: "Only you know everything that's in your heart. Some paths look right but end badly, so a careful person thinks about where they're going.",
@@ -376,7 +384,9 @@ export default {
     },
     { v: [23, 28], head: "Knowing when to be quiet",
       text: "Judges must not take money to be unfair. A wise person doesn't use a lot of words. Even a fool can look smart by being quiet!",
-      old: [],
+      old: [
+        ["mhenry", "\"A cool head with a warm heart is an admirable composition.\""],
+      ],
     },
   ],
   18: [
@@ -464,6 +474,9 @@ export default {
     },
     { v: [22, 30], head: "Don't get even",
       text: "Don't say, \"I will avenge this evil!\" Wait for God to help you. He sees deep inside us, like a lamp in a dark room. Young people are strong, and older people have beautiful gray hair.",
+      old: [
+        ["mhenry", "\"We have a necessary and constant dependence upon God.\""],
+      ],
     },
   ],
   21: [
@@ -485,7 +498,11 @@ export default {
     },
     { v: [27, 31], head: "God gives the win",
       text: "Bringing God a gift doesn't work if you plan to keep doing wrong. An army can get its horses ready, but winning is up to God.",
-      old: [],
+      agree: "God is the one who gives the win.",
+      old: [
+        ["clarke", "People may praise a man for it, but those who look closely \"see that it came from God.\""],
+        ["mhenry", "\"There can be no success without God.\""],
+      ],
     },
   ],
   22: [
@@ -546,7 +563,9 @@ export default {
     },
     { v: [10, 14], head: "Speak up",
       text: "If someone is in danger, help them. We can't say, \"We did not know about this,\" because God knows. Wisdom is sweet, like honey.",
-      old: [],
+      old: [
+        ["mhenry", "\"Be of good courage therefore, and God shall strengthen thy heart.\""],
+      ],
     },
     { v: [15, 22], head: "Seven times down",
       text: "A good person may fall down seven times, and they get back up every time. Don't be happy when somebody you don't like gets hurt.",
@@ -599,7 +618,9 @@ export default {
     },
     { v: [13, 16], head: "More about being lazy",
       text: "The lazy man says there's a lion in the street, so he can't go to work. He rolls over in bed like a door on its hinge.",
-      old: [],
+      old: [
+        ["mhenry", "\"A conceit of the sufficiency of our attainments is a great enemy to our improvement.\""],
+      ],
     },
     { v: [17, 22], head: "Put out the fire",
       text: "Getting into somebody else's fight is like grabbing a dog by the ears. Hurting someone and then saying \"I was only joking!\" isn't funny. When there's no more wood, a fire goes out, and when there's no more gossip, a fight stops.",

@@ -11,7 +11,9 @@ export default {
     },
     { v: [21, 36], head: "Half finished",
       text: "One tribe after another stops before the job is done. It doesn't seem to matter much yet, but it will.",
-      old: [],
+      old: [
+        ["mhenry", "\"Distrust of the power and promise of God lost them their advantages.\""],
+      ],
     },
   ],
   2: [
@@ -67,7 +69,11 @@ export default {
     },
     { v: [11, 16], head: "Nine hundred chariots",
       text: "The enemy has iron chariots, and Israel doesn't. God wins the battle for them.",
-      old: [],
+      agree: "God won this battle.",
+      old: [
+        ["clarke", "\"God sent his angel and confounded them.\""],
+        ["mhenry", "\"God himself routs the enemy's army.\""],
+      ],
     },
     { v: [17, 24], head: "Jael",
       text: "The enemy general runs to Jael's tent, and he dies there. It is a hard story. It came out just as Deborah had said.",
@@ -77,7 +83,9 @@ export default {
   5: [
     { v: [1, 11], head: "A song to remember",
       text: "Deborah and Barak sing about what God did. Songs like this one helped people remember.",
-      old: [],
+      old: [
+        ["mhenry", "\"God is pleased to reckon himself glorified by our joy in him.\""],
+      ],
     },
     { v: [12, 23], head: "Who came to help",
       text: "The song thanks the tribes that came and is sad about the ones that stayed home.",
@@ -94,7 +102,9 @@ export default {
   6: [
     { v: [1, 10], head: "Hiding in caves",
       text: "Enemies steal the food every year, and the people hide in caves. When they cry out, God first sends a prophet to tell them why.",
-      old: [],
+      old: [
+        ["clarke", "Prophets \"were raised up from time to time to declare the counsel of God.\""],
+      ],
     },
     { v: [11, 24], head: "Who, me?",
       text: "Gideon is hiding too. He asks why these bad things are happening, and he says that he is the smallest in his family. God says, \"I will be with you.\"",
@@ -185,7 +195,9 @@ export default {
     },
     { v: [12, 28], head: "Words before war",
       text: "Jephthah tries to talk first. He sends messages to the king and tells him the history of the land, but the king won't listen.",
-      old: [],
+      old: [
+        ["mhenry", "\"A sense of justice should guide and govern us in all our undertakings.\""],
+      ],
     },
     { v: [29, 40], head: "A promise he shouldn't have made",
       text: "Jephthah makes a promise to God that God never asked for, and it breaks his heart and his daughter's. The Bible doesn't praise it. Scholars and views tells how people read this.",
@@ -315,7 +327,9 @@ export default {
   20: [
     { v: [1, 17], head: "Everyone comes together",
       text: "All Israel meets to ask how this could happen. The tribe of Benjamin won't hand over the men who did it.",
-      old: [],
+      old: [
+        ["mhenry", "\"All methods of accommodation must be used before we go to war.\""],
+      ],
     },
     { v: [18, 28], head: "Crying and praying",
       text: "Israel loses two battles. The people cry, stop eating for a day and ask God if they should stop.",

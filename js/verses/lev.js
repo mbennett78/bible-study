@@ -25,7 +25,9 @@ export default {
     },
     { v: [11, 16], head: "Always add salt",
       text: "Salt goes on every offering. It keeps food from spoiling, so it was a sign of a promise that lasts.",
-      old: [],
+      old: [
+        ["mhenry", "\"Whatever was brought for an offering to God must be the best in its kind.\""],
+      ],
     },
   ],
   3: [
@@ -95,7 +97,9 @@ export default {
   7: [
     { v: [1, 10], head: "The guilt offering",
       text: "The priests who serve get a share of the offerings. This is how they are fed.",
-      old: [],
+      old: [
+        ["mhenry", "\"The more diligent we are in the services of religion the more we shall reap of the advantages of it.\""],
+      ],
     },
     { v: [11, 21], head: "Saying thank you",
       text: "A person who is thankful brings bread along with the offering, and everybody eats it the same day.",
@@ -106,7 +110,9 @@ export default {
     },
     { v: [22, 38], head: "What not to eat",
       text: "The fat and the blood aren't eaten. The chapter ends by going back over all the offerings.",
-      old: [],
+      old: [
+        ["mhenry", "\"God will take care that those who are employed for him be well paid and well provided for.\""],
+      ],
     },
   ],
   8: [
@@ -146,7 +152,11 @@ export default {
     },
     { v: [8, 20], head: "Moses listens",
       text: "Aaron is too sad to eat the offering. Moses is upset at first, but then he hears why, and he understands.",
-      old: [],
+      agree: "God understands when people are sad.",
+      old: [
+        ["clarke", "\"To human nature God has given the privilege to weep in times of affliction and distress.\""],
+        ["mhenry", "\"God by Moses showed that he considered his frame.\""],
+      ],
     },
   ],
   11: [
@@ -406,7 +416,9 @@ export default {
     },
     { v: [39, 55], head: "God's own servants",
       text: "Israelites aren't to treat each other as slaves, because God already bought them out of Egypt. The laws about people from other nations are harder for us to read. Later, many of the Christians who worked to end slavery found their reasons in the Bible too.",
-      old: [],
+      old: [
+        ["mhenry", "\"God does not make his servants slaves, and therefore their brethren must not.\""],
+      ],
     },
   ],
   26: [

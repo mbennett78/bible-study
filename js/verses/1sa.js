@@ -3,7 +3,11 @@ export default {
   1: [
     { v: [1, 8], head: "A sad family dinner",
       text: "Hannah wants a baby very much and doesn't have one. The other wife in the family is mean to her about it, year after year.",
-      old: [],
+      agree: "Elkanah loved Hannah, and he wanted to cheer her up.",
+      old: [
+        ["clarke", "Her gift \"was intended as a proof of his especial love to her.\""],
+        ["mhenry", "\"He studied to show his love so much the more because she was afflicted.\""],
+      ],
     },
     { v: [9, 18], head: "Hannah tells God everything",
       text: "Hannah cries and prays without making a sound. Eli the priest thinks that she has been drinking, but then he blesses her, and she isn't so sad.",
@@ -133,7 +137,9 @@ export default {
     },
     { v: [10, 22], head: "Be careful what you ask for",
       text: "Samuel warns them that a king will take their sons, daughters, fields and animals. They still say yes, and God lets them have a king.",
-      old: [],
+      old: [
+        ["clarke", "Samuel \"laid the whole business before God.\""],
+      ],
     },
   ],
   9: [
@@ -252,7 +258,9 @@ export default {
     },
     { v: [32, 35], head: "Samuel is sad",
       text: "Samuel never goes to see Saul again, but he cries for him.",
-      old: [],
+      old: [
+        ["mhenry", "\"Samuel mourns day and night for him.\""],
+      ],
     },
   ],
   16: [
@@ -304,7 +312,9 @@ export default {
     },
     { v: [5, 16], head: "A jealous king",
       text: "The women sing that David did more than Saul, and Saul can't stand it. He throws a spear at David.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those are truly great and to be reverenced that have God with them.\""],
+      ],
     },
     { v: [17, 30], head: "A wedding and a trick",
       text: "Saul hopes that the enemy will kill David. It doesn't work. David marries Michal, Saul's daughter, who loves him.",
@@ -408,7 +418,9 @@ export default {
   25: [
     { v: [1, 13], head: "A rude answer",
       text: "Samuel dies, and everyone is sad. David asks a rich man named Nabal for food, and Nabal insults him. David is so angry that he takes his sword.",
-      old: [],
+      old: [
+        ["mhenry", "\"We mistake if we think we are absolute lords of what we have.\""],
+      ],
     },
     { v: [14, 35], head: "Abigail",
       text: "Nabal's wife, Abigail, hurries out with food and kind words. She keeps David from doing something he would be sorry for, and he thanks God for her.",
@@ -420,13 +432,17 @@ export default {
     },
     { v: [36, 44], head: "God took care of it",
       text: "Nabal dies a few days later. David is glad that he didn't hurt anyone. Later he marries Abigail.",
-      old: [],
+      old: [
+        ["mhenry", "\"Joy in God makes the heart always light.\""],
+      ],
     },
   ],
   26: [
     { v: [1, 12], head: "The spear and the water jug",
       text: "David creeps into Saul's camp at night. He could end it all, but he won't. He takes Saul's spear and water jug and leaves.",
-      old: [],
+      old: [
+        ["mhenry", "David knew that, \"if he left it to him to avenge him, he would do it in due time.\""],
+      ],
     },
     { v: [13, 25], head: "I was wrong",
       text: "David shouts from far away, and Saul says that he has been foolish. They go their own ways and don't meet again.",

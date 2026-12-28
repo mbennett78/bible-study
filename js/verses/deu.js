@@ -77,7 +77,9 @@ export default {
     },
     { v: [32, 49], head: "Has anything like this ever happened?",
       text: "Moses asks if any other people ever heard God speak from fire. God did it because He loved them.",
-      old: [],
+      old: [
+        ["clarke", "God \"came, not to destroy, but to save.\""],
+      ],
     },
   ],
   5: [
@@ -171,7 +173,9 @@ export default {
   10: [
     { v: [1, 11], head: "New tablets",
       text: "God writes the Ten Commandments again. He is giving them another chance.",
-      old: [],
+      old: [
+        ["mhenry", "\"The written word is as truly the word of God as that which he spoke to his servants the prophets.\""],
+      ],
     },
     { v: [12, 22], head: "What does God want?",
       text: "Moses says it simply: respect God, love Him, and serve Him with all your heart. God loves strangers, so love them too.",
@@ -232,7 +236,9 @@ export default {
     },
     { v: [22, 29], head: "A party with God",
       text: "Part of each harvest paid for a big meal with God. Every third year the food went to people in need.",
-      old: [],
+      old: [
+        ["mhenry", "\"God has a particular care for widows and fatherless.\""],
+      ],
     },
   ],
   15: [
@@ -333,7 +339,9 @@ export default {
     },
     { v: [10, 20], head: "Offer peace first",
       text: "Israel has to offer peace before a fight. Fruit trees aren't to be cut down. The rules about Canaan are hard to read, and there is more about them at Numbers 31.",
-      old: [],
+      old: [
+        ["mhenry", "\"We may live to want what we carelessly waste.\""],
+      ],
     },
   ],
   21: [
@@ -499,7 +507,9 @@ export default {
     },
     { v: [15, 43], head: "They forgot",
       text: "The people got comfortable and forgot the Rock who made them. God is sad and angry, and in the end He has mercy.",
-      old: [],
+      old: [
+        ["mhenry", "\"There is nothing got by forgetting God.\""],
+      ],
     },
     { v: [44, 52], head: "Up the mountain",
       text: "Moses says that these words are \"your life.\" Then God tells him to climb Mount Nebo.",

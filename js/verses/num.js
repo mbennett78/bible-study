@@ -10,7 +10,9 @@ export default {
     },
     { v: [20, 46], head: "The numbers",
       text: "Each tribe gives its total. It started with one family of seventy people, and now it's a nation.",
-      old: [],
+      old: [
+        ["mhenry", "\"What a great and good housekeeper is our God.\""],
+      ],
     },
     { v: [47, 54], head: "The Levites",
       text: "The tribe of Levi isn't counted with the army. Their job is to take care of God's tent.",
@@ -38,7 +40,9 @@ export default {
     },
     { v: [14, 39], head: "Three families, three jobs",
       text: "Each part of the Levite family has its own things to look after: the curtains, the furniture or the frames.",
-      old: [],
+      old: [
+        ["mhenry", "\"Every one knew his place.\""],
+      ],
     },
     { v: [40, 51], head: "One for one",
       text: "Every Levite takes the place of a firstborn son. There are 273 more sons than Levites, so money is given for them.",
@@ -94,7 +98,9 @@ export default {
   7: [
     { v: [1, 9], head: "Wagons for the work",
       text: "The leaders bring wagons and oxen. The families with heavy loads get them.",
-      old: [],
+      old: [
+        ["mhenry", "\"God wisely and graciously ordered the most strength to those that had the most work.\""],
+      ],
     },
     { v: [10, 88], head: "Twelve days of gifts",
       text: "Every tribe brings exactly the same gift, and the Bible writes each one down. God notices every gift.",
@@ -174,7 +180,9 @@ export default {
     },
     { v: [31, 35], head: "Too much",
       text: "God sends birds, and people grab far more than they need. Many get sick and die.",
-      old: [],
+      old: [
+        ["clarke", "\"Many times our prayers and desires are such that, were they answered, our ruin would be inevitable.\""],
+      ],
     },
   ],
   12: [
@@ -301,7 +309,9 @@ export default {
     },
     { v: [14, 21], head: "Edom says no",
       text: "Edom comes from Jacob's brother Esau. They won't let their relatives pass through, so Israel goes around.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is our wisdom and duty to be kind to those whom God is pleased to own.\""],
+      ],
     },
     { v: [22, 29], head: "Goodbye to Aaron",
       text: "Aaron dies on a mountain, and his son takes over his work. Everyone mourns for thirty days.",
