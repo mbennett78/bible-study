@@ -66,26 +66,30 @@ function summaryLine(list) {
 }
 
 // Prints notes and journal entries. Step by step:
-//   1. Put them in order: first written to last or, with "byBook", in the Bible's order.
+//   1. Put them in order: first written to last or, with "byBook", in the Bible's order. With
+//      "journalFirst", the journal comes first, by date, and only the notes go by book.
 //   2. By book, put the book's name above its first entry, and the chapter above each chapter's first.
 //   3. Add the title, and open the Print or Send window.
 // "about" says which passage an entry goes under. "on" is a line naming the passages picked.
 export function printEntries(
   list,
   title = "My Notes",
-  { byBook = false, about = notePassage, on = "" } = {},
+  { byBook = false, journalFirst = false, about = notePassage, on = "" } = {},
 ) {
   if (!list.length) {
     mascotSay("There are no notes to print here yet.");
     return;
   }
-  const passage = new Map(list.map((e) => [e, byBook ? about(e) : null]));
+  const inJournal = (e) => journalFirst && !NOTE_KINDS.includes(e.kind);
+  const passage = new Map(list.map((e) => [e, byBook && !inJournal(e) ? about(e) : null]));
   const inOrder = [...list].sort(
     (a, b) =>
+      inJournal(b) - inJournal(a) ||
       passageOrder(passage.get(a)) - passageOrder(passage.get(b)) ||
       String(a.created).localeCompare(String(b.created)),
   );
-  const bookOf = (e) => (passage.get(e) ? BOOK_BY_ID[passage.get(e).book].name : "Other notes");
+  const bookOf = (e) =>
+    inJournal(e) ? "My journal" : passage.get(e) ? BOOK_BY_ID[passage.get(e).book].name : "Other notes";
   const chapterOf = (e) => passage.get(e)?.name || "";
   // Whatever headings go above this entry
   const headings = (e, i) => {

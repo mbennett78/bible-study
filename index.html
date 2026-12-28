@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="styles/moving-stories.css">
   <link rel="stylesheet" href="styles/picture-book.css">
   <link rel="stylesheet" href="styles/journal.css">
+  <link rel="stylesheet" href="styles/journal-book.css">
   <link rel="stylesheet" href="styles/layout.css">
   <script src="js/config.js"></script>
 </head>
@@ -247,7 +248,7 @@
       <div data-seg-panel="favorites" hidden><div id="verseMarksList"></div><div id="favList"></div><div id="savedSongs"></div></div>
       <div data-seg-panel="journal" hidden>
         <div id="diaryToday"></div>
-        <div class="row keepsake-row"><button class="small" id="makeBook">📖 Print my book</button><label class="book-what">of <select id="bookWhat" aria-label="What to print"><option value="all">everything</option><option value="day">journal</option><option value="church">notes</option></select></label><button type="button" class="small" data-print-choose="journal">☑ Choose what to print</button></div>
+        <div class="row keepsake-row"><button type="button" class="small" data-print-choose="journal">🖨 Print my journal</button></div>
         <label class="notes-find journal-find"><span class="sr-only">Search my journal</span><input id="journalSearch" type="search" placeholder="🔍 Search my journal" autocomplete="off"></label>
         <div id="journalList"></div>
       </div>
