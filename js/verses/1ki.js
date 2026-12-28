@@ -314,7 +314,8 @@ export default {
       agree: "Elisha left a good job behind to follow God's call.",
       old: [
         ["mhenry", "\"We love God, and choose him, because he chose us, and loved us, first.\""],
-        ["clarke", "He says that serving God \"never supersedes the duties of filial affection.\" That means love for our parents."],],
+        ["clarke", "He says that serving God \"never supersedes the duties of filial affection.\" That means love for our parents."],
+      ],
     },
   ],
   20: [

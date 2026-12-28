@@ -265,7 +265,8 @@ export default {
       text: "Abraham, Isaac, Jacob, Joseph, Moses and Rahab all did hard things because they believed God.",
       agree: "These people did hard things because they believed what God had said.",
       old: [
-        ["clarke", "\"They believed, did as they were commanded, and the promise was fulfilled.\""],],
+        ["clarke", "\"They believed, did as they were commanded, and the promise was fulfilled.\""],
+      ],
       today: [{ who: "Alistair Begg", say: "Joseph's coffin reminded Israel of what God had promised. The empty tomb of Jesus does that for us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/12/19/2026/" }],
     },
     { v: [32, 40], head: "Some won and some suffered",

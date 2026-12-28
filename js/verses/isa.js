@@ -121,14 +121,16 @@ export default {
       text: "Isaiah is afraid, because he knows that he and his people have said wrong things. An angel touches his lips with a coal from the altar and tells him that his sin is taken away.",
       agree: "Isaiah was honest about his sin, and God took it away.",
       old: [
-        ["clarke", "He puts Isaiah's fear into words: \"They are holy; I am not so.\""],],
+        ["clarke", "He puts Isaiah's fear into words: \"They are holy; I am not so.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "Isaiah told the truth about himself, and God answered with grace.", url: "https://www.abiblecommentary.com/commentaryonisaiah6.pdf" }],
     },
     { v: [8, 13], head: "Here am I; send me",
       text: "God asks, \"Whom shall I send?\" Isaiah says, \"Here am I; send me.\" It'll be a hard job, because most people won't listen. But a small piece will be left, like a tree stump that can grow again.",
       agree: "Isaiah said yes before he knew how hard the job would be.",
       old: [
-        ["jfb", "He sees in Isaiah's answer \"prompt zeal, now that he has been specially qualified for it.\""],],
+        ["jfb", "He sees in Isaiah's answer \"prompt zeal, now that he has been specially qualified for it.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "It would look as though Isaiah had failed, but God saved some people through his patient work.", url: "https://www.abiblecommentary.com/commentaryonisaiah6.pdf" }],
     },
   ],

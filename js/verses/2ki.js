@@ -84,7 +84,8 @@ export default {
       agree: "Naaman came to believe in the God of Israel.",
       old: [
         ["mhenry", "Naaman understood \"not only that he is God, but that he is God alone.\""],
-        ["clarke", "He sums up what Naaman learned: \"the God of Israel is sole God in all the earth.\""],],
+        ["clarke", "He sums up what Naaman learned: \"the God of Israel is sole God in all the earth.\""],
+      ],
     },
     { v: [20, 27], head: "Gehazi's lie",
       text: "Elisha's helper runs after Naaman and lies to get the gifts. He gets the disease too.",

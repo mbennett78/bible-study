@@ -51,7 +51,8 @@ export default {
       text: "Wisdom is worth more than silver, gold and jewels. God used wisdom to make the world. If you hold on to it, you can lie down and sleep without being afraid.",
       agree: "Wisdom is worth more than money.",
       old: [
-        ["mhenry", "He says that \"wisdom is his everlasting glory and blessedness.\""],],
+        ["mhenry", "He says that \"wisdom is his everlasting glory and blessedness.\""],
+      ],
       today: [{ who: "David Jeremiah", say: "We don't have to dread sudden trouble, because our confidence is in God.", url: "https://www.davidjeremiah.org/magazine/article/overcoming-fear-and-worry-264" }],
     },
     { v: [27, 35], head: "Be a good neighbor",
@@ -59,7 +60,8 @@ export default {
       agree: "If we can help someone today, we shouldn't put it off.",
       old: [
         ["jfb", "\"Promptly fulfil all obligations both of justice and charity.\""],
-        ["clarke", "He warns against taking revenge. We should \"avoid all enmity, and do nothing in a spirit of revenge.\""],],
+        ["clarke", "He warns against taking revenge. We should \"avoid all enmity, and do nothing in a spirit of revenge.\""],
+      ],
     },
   ],
   4: [

@@ -87,7 +87,8 @@ export default {
       text: "God asks His people what He's done to make them tired of Him. He brought them out of Egypt and gave them Moses, Aaron and Miriam.",
       agree: "God had been good to His people again and again, and they had forgotten it.",
       old: [
-        ["clarke", "He hears God ask, \"have I wearied you by a fatiguing round of difficult duties?\""],],
+        ["clarke", "He hears God ask, \"have I wearied you by a fatiguing round of difficult duties?\""],
+      ],
       today: [{ who: "Mark Copeland", say: "God reminds them of all the times that He took care of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_15.htm" }],
     },
     { v: [6, 8], head: "What does God want?",
