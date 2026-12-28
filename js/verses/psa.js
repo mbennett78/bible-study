@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 6], head: "Two ways to live",
       text: "Someone who loves God's word is like a tree by a stream. It has what it needs, and it grows fruit. Someone who doesn't care about God is like dry husks that blow away.",
+      agree: "There are two ways to live. The one who loves God's word is the one who is blessed.",
       old: [
         ["spurgeon", "\"Our worst things are often our best things.\""],
         ["rotherham", "\"He is like a well-planted tree\""],
@@ -189,6 +190,7 @@ export default {
   19: [
     { v: [1, 6], head: "The sky talks",
       text: "The sky never says a word, and it still tells everyone how great God is.",
+      agree: "The sky shows everyone how great God is.",
       old: [
         ["spurgeon", "\"Sun, moon, and stars are God's travelling preachers\""],
         ["gill", "They \"declare the glory of his perfections, especially his wisdom and power\""],
@@ -197,6 +199,7 @@ export default {
     },
     { v: [7, 14], head: "God's words are sweet",
       text: "God's word makes people wise and glad. It's better than gold and sweeter than honey. David asks God to like what he says and what he thinks.",
+      agree: "God's word is good for us, and it changes us on the inside.",
       old: [
         ["spurgeon", "\"he who was converted was next made wise and is now made happy\""],
         ["rotherham", "\"as the sun searches all, so in a higher sense does God\""],
@@ -283,6 +286,7 @@ export default {
   27: [
     { v: [1, 6], head: "I'm not afraid",
       text: "God is David's light. What he wants most is to be close to God.",
+      agree: "When God is our light, we don't have to be afraid.",
       old: [
         ["spurgeon", "\"Salvation finds us in the dark, but it does not leave us there\""],
         ["moody", "\"A man must have both feet firmly planted on the Rock\""],
@@ -291,6 +295,7 @@ export default {
     },
     { v: [7, 14], head: "Wait for God",
       text: "Even if his mother and father left him, God would take care of him. He tells himself to be brave and wait.",
+      agree: "God doesn't leave His people, so they can be brave and wait for Him.",
       old: [
         ["spurgeon", "\"If the Lord had meant to leave us, why did he begin with us?\""],
         ["rotherham", "\"his thoughts flow with ease\""],
@@ -504,6 +509,7 @@ export default {
   46: [
     { v: [1, 11], head: "Be still",
       text: "Even if the mountains fell into the sea, God would still be with us. He can stop wars. He says to be still and know that He is God.",
+      agree: "God is with His people in trouble, so they don't have to be afraid.",
       old: [
         ["spurgeon", "\"We are slow to meet him, but he is never tardy in helping us.\""],
         ["rotherham", "\"The God of the mighty sea is also the God of the springs\""],
@@ -1094,6 +1100,7 @@ export default {
   100: [
     { v: [1, 5], head: "Come in singing",
       text: "Be glad when you come to God. He made us, we belong to Him, and He's good.",
+      agree: "Everyone is invited to worship God with joy, because He made us and He is good.",
       old: [
         ["spurgeon", "\"Our happy God should be worshipped by a happy people\""],
         ["rotherham", "\"He made us, and His are we\""],
@@ -1131,6 +1138,7 @@ export default {
   103: [
     { v: [1, 22], head: "Don't forget",
       text: "David makes a list of good things that God has done. God takes our sins as far away as the east is from the west. He knows that we're made of dust, and He's gentle with us.",
+      agree: "God forgives, and He is as gentle with His people as a good father.",
       old: [
         ["spurgeon", "\"his pity never fails to flow, and we never cease to need it\""],
         ["moody", "\"Fatherly pity — filial fear.\""],
@@ -1374,6 +1382,7 @@ export default {
   121: [
     { v: [1, 8], head: "He never sleeps",
       text: "A traveler looks up at the hills. God made them, and God is watching him. God doesn't get sleepy.",
+      agree: "God never stops watching over His people.",
       old: [
         ["spurgeon", "\"He will never suffer the house to be broken up by the silent thief\""],
         ["rotherham", "The first friend \"renews his assurances of Jehovah's help\""],
@@ -1556,6 +1565,7 @@ export default {
   139: [
     { v: [1, 12], head: "God knows me",
       text: "God knows when I sit down and when I get up. He knows what I'm going to say. There's nowhere I could go where He isn't.",
+      agree: "God knows everything about us, and there is nowhere that He isn't.",
       old: [
         ["spurgeon", "\"He is intimately at home with us.\""],
         ["rotherham", "\"We are not going too far when we individualise\""],
@@ -1564,6 +1574,7 @@ export default {
     },
     { v: [13, 24], head: "God made me",
       text: "God put each of us together before we were born. He thinks about us more times than there are grains of sand. David asks God to look inside him and lead him.",
+      agree: "God made each of us, and He never stops thinking about us.",
       old: [
         ["spurgeon", "\"The task of counting God's thoughts of love would be a never-ending one.\""],
         ["rotherham", "\"his power and wisdom and love are operative in the production of our individual bodies\""],

@@ -276,6 +276,12 @@ test("fuller notes cover every verse in order, stay short, and name the books th
         `${key}:${n.v[1]}`,
       );
       assert.ok(n.head && n.text, `${key}:${n.v[0]}`);
+      // "Most Christians understand this passage the same way" needs more than one person behind it
+      if (n.agree)
+        assert.ok(
+          new Set([...(n.old || []).map(([k]) => k), ...(n.today || []).map((x) => x.who)]).size > 1,
+          `${key}:${n.v[0]} agree`,
+        );
       if (n.sides)
         assert.ok(
           n.sides.ask &&

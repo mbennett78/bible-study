@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_karma: { text: "Karma, Encyclopedia.com", url: "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/karma" },
   com_john_19_39: { text: "Commentaries on John 19:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/john/19-39.htm" },
   dict_burial: { text: "Bible dictionaries on \"Burial\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/burial.htm" },
   dict_myrrh: { text: "Bible dictionaries on \"Myrrh\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/m/myrrh.htm" },
@@ -161,6 +162,9 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["Is suffering a punishment?", "The disciples ask whose sin made the man blind (9:2). Many people then believed that every illness was the result of some sin, by the person or the parents, and Job's friends had said much the same. Jesus says plainly that it was neither this man nor his parents.", "strong", ["cam_jhn_9"]],
     ],
     refs: [["ISA.35", "Isaiah 35:5", "The eyes of the blind opened"], ["JOB.2", "Job 2", "Suffering not caused by sin"], ["2CO.4", "2 Corinthians 4:6", "Light shining in our hearts"]],
+    views: [
+      ["What Hindus and Buddhists believe about suffering", "The disciples ask whose sin made this man blind (9:2). Hindus and Buddhists believe in karma: what a person does shapes this life and the lives after it. Many believe that a sickness can come from something done in a past life. In this story Jesus says that the man's blindness didn't come from his sin or his parents' sin (9:3). Christians believe that each person lives on earth once (Hebrews 9:27).", ["web_karma"], true],
+    ],
   },
   10: {
     intro: "Jesus describes the sheepfold: the shepherd enters by the door, calls his own sheep by name, and they follow because they know his voice. \"I am the gate.\" \"I have come that they may have life, and have it in all its fullness.\" \"I am the good shepherd; the good shepherd lays down His life for the sheep.\" He has other sheep, not of this fold, who will become one flock. \"My sheep listen to My voice; I know them, and they follow Me. I give them eternal life... no one can snatch them out of My hand.\" \"I and the Father are one.\"",

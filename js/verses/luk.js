@@ -538,6 +538,7 @@ export default {
   15: [
     { v: [1, 7], head: "He goes after the one",
       text: "The leaders grumble that Jesus welcomes sinners. He tells them a story. A shepherd leaves ninety-nine sheep to look for one, and he carries it home on his shoulders, happy.",
+      agree: "God goes looking for people who are lost, and He is glad when one is found.",
       old: [
         ["fourfold", "It suggests \"the weakness of the sheep and the willing affection of the shepherd.\""],
         ["johnson", "\"Every servant of God should rejoice at the return of a sinner.\""],
@@ -549,12 +550,15 @@ export default {
     },
     { v: [11, 19], head: "A long way from home",
       text: "A younger son takes his share and wastes it all. When he is hungry enough to want pig food, he remembers his father. He gets his apology ready.",
+      agree: "The son left home and wasted everything. Then he turned around, and that is what it means to repent.",
       old: [
+        ["jfb", "the son is a picture of someone \"desiring to be independent of God\""],
         ["johnson", "\"This resolve is repentance, the change of purpose and heart.\""],
       ],
     },
     { v: [20, 24], head: "His father saw him",
       text: "His father has been watching the road. He runs, hugs him and won't let him finish the speech. There are a robe, a ring, sandals and supper.",
+      agree: "The father is a picture of God, who is glad to welcome anyone who comes home.",
       old: [
         ["moody", "\"God was in a hurry to welcome the returning prodigal.\""],
         ["fourfold", "It was \"as warm a welcome as if he had been a model son.\""],
@@ -564,7 +568,9 @@ export default {
     },
     { v: [25, 32], head: "The one who stayed",
       text: "The older brother has done everything right, and he is angry. The father goes out to him too. Jesus ends the story there. We never hear whether he went in to the party.",
+      agree: "The father loved the older son too, and he asked him to share the joy.",
       old: [
+        ["jfb", "the father's kindness to the younger son is \"the same paternal compassion\" that he shows to the older one"],
         ["johnson", "\"The father pleads with the envious brother.\""],
       ],
     },

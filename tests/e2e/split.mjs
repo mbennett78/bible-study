@@ -269,7 +269,7 @@ try {
       check(
         `${label}: Scholars and views can be read beside the text`,
         (await showing()) === "Scholars and views" &&
-          /different perspectives/.test(await page.textContent(".sp-intro")) &&
+          (await page.textContent(".sp-part")) === "Where Christians differ" &&
           (await page.$$(".sp-note")).length > 0,
       );
       const from = await page.$eval(".sp-note[data-i] .sp-ref", (b) => Number(b.dataset.go));
@@ -373,11 +373,19 @@ try {
           ).length > 0,
       );
       check(
-        `${label}: the top line sits at the top, alone, then Different Christian views`,
-        (await page.textContent("#refPanel .views-part")) === "Different Christian views" &&
-          (await page.textContent("#refPanel .notes-about")) ===
-            "These are different perspectives and interpretations of this passage." &&
-          !(await page.$("#refPanel .views-count")),
+        `${label}: each part has a heading and one line saying what it holds, and nothing above them`,
+        (await page.textContent("#refPanel .views-part")) === "Where Christians differ" &&
+          (await page.textContent("#refPanel .views-line")) ===
+            "Christians understand this passage in different ways:" &&
+          !(await page.$("#refPanel .notes-about, #refPanel .views-count")),
+      );
+      check(
+        `${label}: the highlight on the verse being read never covers a letter`,
+        await page.evaluate(() => {
+          const note = document.querySelector("#refPanel .verse-note");
+          note.classList.add("is-now");
+          return parseFloat(getComputedStyle(note).paddingLeft) >= 10;
+        }),
       );
       check(
         `${label}: other websites open only on a tap, in their own tab`,

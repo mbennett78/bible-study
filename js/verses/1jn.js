@@ -3,12 +3,15 @@ export default {
   1: [
     { v: [1, 4], head: "We touched Him",
       text: "John heard Jesus, saw Him and touched Him. He writes so that we can be friends with God too.",
+      agree: "John had seen Jesus for himself, and he tells us about it so that we can know God too.",
       old: [
+        ["clarke", "John had \"the fullest certainty\" of all that he wrote."],
         ["johnson", "\"This assurance of the divine fellowship is given in order that your joy may be full.\""],
       ],
     },
     { v: [5, 10], head: "God is light",
       text: "Nobody is perfect, and we don't have to pretend. When we tell God what we did wrong, He forgives us.",
+      agree: "When we tell God what we did wrong, He forgives us and makes us clean.",
       old: [
         ["johnson", "\"Light represents truth, knowledge and holiness.\""],
         ["gill", "\"he is faithful to his word of promise\""],
