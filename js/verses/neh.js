@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 11], head: "Bad news from home",
       text: "Nehemiah works for the king of Persia. He hears that Jerusalem's walls are broken down, and he cries. Then he prays for days before he does anything else.",
+      agree: "Nehemiah prayed, and he remembered what God is like.",
       old: [
         ["gill", "Knowing what God is like \"animates and encourages good men in prayer.\""],
         ["moody", "Nehemiah did \"not cease at the end of his work\" to pray."],
@@ -28,6 +29,7 @@ export default {
   3: [
     { v: [1, 32], head: "Everyone builds",
       text: "Priests, goldsmiths, perfume makers, shopkeepers and a man with his daughters all work on the wall. Many of them fix the part right by their own house.",
+      agree: "There is work for everybody to do.",
       old: [
         ["wesley", "The leaders went first, but nobody has to wait for them. He says that \"in doing that which is good, we need not stay to see our betters go before us.\""],
         ["moody", "\"There is work for Christ at home, as well as in foreign lands.\""],
@@ -44,6 +46,7 @@ export default {
     },
     { v: [7, 23], head: "A tool in one hand",
       text: "The enemies plan to attack. The people pray and also set a guard. They work with a tool in one hand and a weapon in the other.",
+      agree: "They prayed, they kept watch, and they kept on working.",
       old: [
         ["moody", "\"Walk, war, and work.\""],
         ["wesley", "Nehemiah prayed before he did anything else. \"All his fears he spread before God.\""],
@@ -97,6 +100,7 @@ export default {
   8: [
     { v: [1, 12], head: "Listening all morning",
       text: "Ezra reads God's law aloud from sunrise to noon, and helpers explain it. The people cry, but they are told to be happy, because God's joy makes them strong.",
+      agree: "They understood God's word, and it made them glad.",
       old: [
         ["gill", "It was \"set apart for joy and gladness.\""],
         ["wesley", "The Levites helped everyone follow along. \"They expounded the mind and will of God in what they read.\""],
@@ -105,6 +109,7 @@ export default {
     },
     { v: [13, 18], head: "Little shelters",
       text: "They read about a feast that they had forgotten. They build shelters out of branches and live in them for a week.",
+      agree: "They did what they had read, and they were happy about it.",
       old: [
         ["gill", "They did it \"with such joy and gladness.\""],
       ],
@@ -114,6 +119,7 @@ export default {
   9: [
     { v: [1, 38], head: "The long story",
       text: "The people pray and tell their whole story. Again and again they walked away from God, and again and again He was kind.",
+      agree: "God stayed faithful, even when His people didn't.",
       old: [
         ["gill", "God is \"faithful to his promise, a covenant keeping God.\""],
         ["spurgeon", "God's Spirit is \"tenderly bearing with our waywardness.\""],
@@ -124,6 +130,7 @@ export default {
   10: [
     { v: [1, 39], head: "They sign their names",
       text: "Leaders and families promise to follow God's law, to keep the Sabbath and to take care of the temple.",
+      agree: "This promise was for everybody.",
       old: [
         ["wesley", "Leaders and families made this promise side by side. He writes that \"in the things of God, rich and poor, high and low meet together.\""],
       ],

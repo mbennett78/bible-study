@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 2], head: "A shepherd from Tekoa",
       text: "Amos takes care of sheep. God calls him to leave his home in the south and speak to the rich northern kingdom.",
+      agree: "God picked an ordinary working man to speak for Him.",
       old: [
         ["gill", "God shows His grace \"in calling so mean a person to such a high office\" (In his day, mean meant ordinary or poor.)"],
       ],
@@ -31,6 +32,7 @@ export default {
   3: [
     { v: [1, 8], head: "The lion has roared",
       text: "Can two people walk together unless they've agreed to? Does a lion roar for nothing? Amos has to speak, because God has spoken.",
+      agree: "When God speaks, a prophet passes it on.",
       old: [
         ["gill", "God \"discloses the secrets of his heart\" to His prophets."],
       ],
@@ -60,6 +62,7 @@ export default {
   5: [
     { v: [1, 17], head: "Seek Me and live",
       text: "\"Seek the LORD and live.\" He made the stars. He wants honest courts and food for people who are poor.",
+      agree: "Loving God goes together with loving what's good.",
       old: [
         ["wesley", "Loving good means standing up for it. \"Let your heart be toward good things, and good men.\""],
       ],
@@ -67,6 +70,7 @@ export default {
     },
     { v: [18, 27], head: "Let justice roll",
       text: "God is tired of their songs and parties, because they aren't fair to people. \"Let justice roll on like a river, and righteousness like an ever-flowing stream.\" Martin Luther King Jr. quoted this verse.",
+      agree: "God isn't pleased with worship when people's hearts and lives don't match it.",
       old: [
         ["gill", "they had their offerings, but \"not in the faith of the great sacrifice, Christ.\""],
       ],
@@ -92,6 +96,7 @@ export default {
   7: [
     { v: [1, 9], head: "Locusts, fire and a string",
       text: "Amos sees locusts and then fire. Both times he begs God to stop, and God does. Then he sees God holding a string with a weight on it. Builders use one to check if a wall is straight.",
+      agree: "Amos asked God to be merciful, and God listened.",
       old: [
         ["gill", "\"He heard the prophet's prayer.\""],
       ],
@@ -124,6 +129,7 @@ export default {
   9: [
     { v: [1, 10], head: "No place to hide",
       text: "Nobody can hide from God, up high or down deep. He'll shake the people like grain in a sieve, but not one good grain will be lost.",
+      agree: "God keeps His people safe, even the small ones.",
       old: [
         ["spurgeon", "\"Precious, but much sifted corn of the Lord's floor, be comforted.\""],
         ["gill", "his people \"are kept by his power, according to his promise, which never fails.\""],

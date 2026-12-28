@@ -21,6 +21,7 @@ export default {
   2: [
     { v: [1, 12], head: "A father's last words",
       text: "David tells Solomon to be strong and to walk with God. After forty years as king, David dies.",
+      agree: "David wanted Solomon to count on God first.",
       old: [
         ["gill", "David was dying, but Joshua's God was still there: \"the Lord can give thee wisdom and counsel, assistance and strength.\""],
       ],
@@ -154,6 +155,7 @@ export default {
   11: [
     { v: [1, 13], head: "Solomon's heart turns",
       text: "Solomon marries hundreds of women, and they lead him to other gods. The wisest man wasn't careful with his heart.",
+      agree: "Solomon was a great man, and he still went wrong.",
       old: [
         ["gill", "Loving his own wife was fine; the trouble was \"others with her.\""],
       ],
@@ -212,6 +214,7 @@ export default {
   15: [
     { v: [1, 24], head: "Asa is a good king",
       text: "Abijam doesn't follow God with his whole heart. His son Asa does. He throws out the idols, even his grandmother's.",
+      agree: "Asa really wanted to serve God, even though he missed some things.",
       old: [
         ["gill", "Asa missed some things, but \"he was sincere in the worship of God.\""],
       ],
@@ -240,6 +243,7 @@ export default {
   17: [
     { v: [1, 7], head: "Fed by birds",
       text: "Elijah tells Ahab that it won't rain. God hides him by a stream, and ravens bring him bread and meat.",
+      agree: "God led Elijah one step at a time.",
       old: [
         ["meyer", "\"God's servants must learn to take one step at a time.\""],
         ["gill", "This \"shows the power and providence of God in it.\""],
@@ -338,6 +342,7 @@ export default {
     },
     { v: [17, 29], head: "Caught",
       text: "Elijah meets Ahab in the garden and tells him that God saw it all. Ahab is sorry, and God is patient even with him.",
+      agree: "Ahab had done terrible things, and God still noticed that he was sorry.",
       old: [
         ["gill", "God noticed that Ahab was sorry. \"This may be an encouragement to those who are truly humbled for their sins.\""],
         ["wesley", "\"It teaches us to take notice of that which is good, even in the worst of men.\""],
@@ -348,6 +353,7 @@ export default {
   22: [
     { v: [1, 28], head: "One honest man",
       text: "Four hundred prophets tell Ahab that he will win. Micaiah tells him the truth, and he is slapped and put in prison for it.",
+      agree: "A real friend tells the truth, even when it's hard to hear.",
       old: [
         ["moody", "\"Ahab had his preachers and prophets.\""],
         ["wesley", "\"The greatest kindness we can do to one that is walking in a dangerous way, is to tell him of his danger.\""],

@@ -34,6 +34,7 @@ export default {
     },
     { v: [9, 13], head: "Broken water jars",
       text: "God is like a spring of fresh water. His people left Him and dug their own water tanks, and those are cracked and can't hold water.",
+      agree: "God's people had left Him, and He was the one who had taken care of them.",
       old: [
         ["meyerjer", "God's people dug wells that couldn't hold water. But \"the fountain of God's love is flowing through the channel of the Divine Man.\""],
         ["wesley", "God \"was not only their defence, but their glory.\""],
@@ -63,6 +64,7 @@ export default {
     },
     { v: [11, 18], head: "Come home",
       text: "God says, \"Return.\" He isn't going to stay angry forever. All they need to do is admit that they were wrong. He'll give them kind leaders, and one day all nations will come to Jerusalem to worship Him.",
+      agree: "God wants His people to come home to Him.",
       old: [
         ["gill", "God offers \"his free favour to his people.\""],
         ["spurgeon", "\"Christ Jesus is joined unto His people in marriage-union.\""],
@@ -125,6 +127,7 @@ export default {
     },
     { v: [16, 21], head: "The old good road",
       text: "God tells them to stop at the crossroads and ask for the good old way. If they walk on it, they'll find rest. They say, \"We will not walk in it!\"",
+      agree: "God showed them the good way, and they wouldn't take it.",
       old: [
         ["gill", "The old road leads to rest, because \"wisdom's ways are ways of peace.\""],
       ],
@@ -205,6 +208,7 @@ export default {
   10: [
     { v: [1, 16], head: "A scarecrow in a garden",
       text: "Idols are like scarecrows. They can't walk or talk, and somebody has to carry them. The Lord made the earth and the sky, and He's alive.",
+      agree: "Idols can't do anything. Nobody is like God.",
       old: [
         ["gill", "There are wise people in every country, but \"there is none like unto God for wisdom, or for glory and majesty.\""],
         ["wesley", "copying these customs \"doth not become God's people.\""],
@@ -251,6 +255,7 @@ export default {
   12: [
     { v: [1, 6], head: "Why do bad people do well?",
       text: "Jeremiah asks God an honest question: why do people who do wrong have such easy lives? God's answer is surprising. If running with people wears you out, how will you race against horses? Harder days are coming, and Jeremiah needs to be ready.",
+      agree: "We can tell God how we really feel.",
       old: [
         ["meyerjer", "\"It is thus that the soul discourses with God.\""],
         ["gill", "Jeremiah's \"heart was found towards God.\""],
@@ -350,6 +355,7 @@ export default {
   17: [
     { v: [1, 8], head: "A bush or a tree",
       text: "Someone who only trusts people is like a dry bush in the desert. Someone who trusts God is like a tree by a river, whose leaves stay green even when it's hot.",
+      agree: "A person who trusts the Lord has what they need to stay strong.",
       old: [
         ["moody", "\"Strong faith can live in any climate.\""],
         ["gill", "the water is like \"the fulness of grace in Christ.\""],
@@ -494,6 +500,7 @@ export default {
   24: [
     { v: [1, 7], head: "Good figs",
       text: "Jeremiah sees two baskets of figs. The good ones are the people who've been taken to Babylon. It looks as if they lost, but God will watch over them, bring them home and give them a heart to know Him.",
+      agree: "God sees two groups of people, and He keeps His promises.",
       old: [
         ["gill", "God is \"faithful and true to his promises.\""],
       ],
@@ -559,6 +566,7 @@ export default {
   28: [
     { v: [1, 9], head: "Good news that wasn't true",
       text: "A prophet named Hananiah says that everything will be fixed in two years. Jeremiah says, \"Amen,\" because he wishes that it were true. But a message of peace has to come true before you can trust it.",
+      agree: "Hananiah's message was nice to hear, but it wasn't true.",
       old: [
         ["gill", "a prophet warns people \"in order to bring men to repentance.\""],
       ],
@@ -581,6 +589,7 @@ export default {
     },
     { v: [10, 14], head: "A future and a hope",
       text: "After seventy years, God will bring them home. He tells them that His thoughts toward them are thoughts of peace, to give them a good end. When they look for Him with all their heart, they'll find Him.",
+      agree: "God was planning good for His people, even far from home.",
       old: [
         ["gill", "God \"has taken up many thoughts in a way of love.\""],
       ],
@@ -595,6 +604,7 @@ export default {
   30: [
     { v: [1, 11], head: "Write it in a book",
       text: "Chapters 30 to 33 are full of hope. God tells Jeremiah to write them down. A very hard time is coming, but God will save His people from it, and nobody will make them afraid.",
+      agree: "These words were written to comfort God's people.",
       old: [
         ["gill", "it was written to \"be read to the use, comfort\" of God's people."],
       ],
@@ -614,6 +624,7 @@ export default {
   31: [
     { v: [1, 14], head: "A love that never ends",
       text: "God says, \"I have loved you with an everlasting love.\" He'll gather everyone home, including people who can't see or walk well, and mothers with babies. There'll be dancing.",
+      agree: "God hadn't left His people, and He would bring them back.",
       old: [
         ["spurgeon", "\"What Moses with the tablets of stone could never do, Christ does with His pierced hand.\""],
         ["wesley", "this pictures \"the deliverance of God's people, by Christ.\""],
@@ -650,6 +661,7 @@ export default {
   32: [
     { v: [1, 15], head: "Buying a field in a war",
       text: "Jerusalem is surrounded and Jeremiah is locked up. Then his cousin asks him to buy a field! He buys it and has the papers put in a clay jar to keep them safe. It's his way of saying that people will live there again.",
+      agree: "Buying the field was a strange thing to do, and Jeremiah did it because he believed God.",
       old: [
         ["spurgeon", "\"This was a strange purchase for a rational man to make.\""],
         ["meyerjer", "\"His belief in Israel was part of his belief in God.\""],
@@ -674,6 +686,7 @@ export default {
   33: [
     { v: [1, 13], head: "Call to me",
       text: "Jeremiah is still locked up. God says, \"Call to Me, and I will answer.\" The empty streets will hear wedding music again.",
+      agree: "God wants us to talk to Him, and He listens.",
       old: [
         ["spurgeon", "\"When you open the window on your side, it will not be bolted on the other.\""],
         ["gill", "Christ is like a bridegroom, he says, and treats His people with \"all tenderness, care, love.\""],
@@ -713,6 +726,7 @@ export default {
     },
     { v: [12, 19], head: "If they can do it",
       text: "God says that this family listens to a great-great-grandfather, but His people won't listen to Him. He promises that the family will always have someone who serves Him.",
+      agree: "The family obeyed, and God was asking His own people to do the same.",
       old: [
         ["gill", "God asked His people to \"repent of their sins, refrain from them.\""],
       ],
@@ -825,6 +839,7 @@ export default {
   42: [
     { v: [1, 6], head: "Please ask God for us",
       text: "The people ask Jeremiah to pray for them. They promise to do whatever God says, whether they like it or not.",
+      agree: "They said they would do whatever God told them.",
       old: [
         ["meyerjer", "\"They professed their willingness to be guided entirely by the voice of God, though in this they were probably not sincere.\""],
         ["gill", "they seemed \"very hearty and sincere in their request.\""],
@@ -871,6 +886,7 @@ export default {
   45: [
     { v: [1, 5], head: "A word for Baruch",
       text: "Jeremiah's helper Baruch is worn out and sad. God gently tells him not to look for great things for himself. God will keep him safe wherever he goes.",
+      agree: "Baruch was sad, and God had kind words for him.",
       old: [
         ["gill", "Baruch felt \"sorrow upon sorrow, an abundance of it.\""],
         ["meyerjer", "\"God, who comforteth those that are cast down, must have spoken words of balm and tender peace.\""],
@@ -956,6 +972,7 @@ export default {
   50: [
     { v: [1, 10], head: "Babylon's turn",
       text: "Now it's Babylon's turn to fall. God's people will come home crying happy tears and asking for the way. They're called lost sheep.",
+      agree: "God's people will be sorry, and they'll come home to Him.",
       old: [
         ["wesley", "they weep \"for their sins, or for joy that God should shew them such mercy.\""],
         ["gill", "God has \"a store of mercy for them.\""],

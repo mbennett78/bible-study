@@ -48,6 +48,7 @@ export default {
   5: [
     { v: [1, 27], head: "Say you're sorry",
       text: "Eliphaz tells Job to ask God to forgive him, and then everything will be fine. Some of what he says about God is beautiful, but it doesn't fit Job.",
+      agree: "God forgives people who turn back to Him.",
       old: [
         ["gill", "A person can \"implore his pardoning grace and mercy.\""],
         ["moody", "Trouble can be like a teacher. He thinks that, by it, \"the Lord separates the sin that he hates, from the sinner whom he loves.\""],
@@ -108,6 +109,7 @@ export default {
   10: [
     { v: [1, 22], head: "Tell me why",
       text: "Job asks God straight out what he did. He remembers that God made him with His own hands, and he can't understand it.",
+      agree: "It's hard to trust God when we can't see what He's doing, but we still can.",
       old: [
         ["spurgeon", "It's hard to trust God when life is cold and dark. But \"faith never looks so grand in summer weather as it does in winter.\""],
         ["gill", "God doesn't see us the way that people do. \"He has eyes of love.\""],
@@ -154,6 +156,7 @@ export default {
   14: [
     { v: [1, 22], head: "A flower and a tree",
       text: "Our lives are short, like a flower. A tree that is cut down can grow again. Job wonders if a person can too.",
+      agree: "Even here there's a little hope of life after death.",
       old: [
         ["moody", "\"They looked for resurrection before Christ's time.\""],
         ["spurgeon", "\"Our dear relations are but loaned to us.\""],
@@ -178,6 +181,7 @@ export default {
     },
     { v: [6, 22], head: "A friend in heaven",
       text: "Job feels as if God is against him. Even so, he believes that someone in heaven is on his side.",
+      agree: "Job kept on praying, even while he was hurting.",
       old: [
         ["gill", "His prayer \"was put up in the faith of Christ.\""],
         ["wesley", "\"I do still pray and worship God, and my prayer is accompanied with a sincere heart.\""],
@@ -187,6 +191,7 @@ export default {
   17: [
     { v: [1, 16], head: "Where is my hope?",
       text: "Job is worn out, and people make jokes about him. He thinks that he's going to die soon.",
+      agree: "Job was sad enough to talk about his grave, and he was still praying.",
       old: [
         ["gill", "Even now \"his prayer was the prayer of faith.\""],
         ["wesley", "Job talks about the grave as if it were his house. \"If the grave be ready for us, it concerns us, to be ready for the grave.\""],
@@ -213,6 +218,7 @@ export default {
     },
     { v: [23, 29], head: "I know that my Redeemer lives",
       text: "In the middle of all this, Job says that someone will rescue him, and that he'll see God. Many Christians love these words because they make them think of Jesus.",
+      agree: "Job had lost almost everything, and he still trusted his Redeemer.",
       old: [
         ["spurgeon", "\"The marrow of Job's comfort lies in that little word 'My.'\""],
         ["wesley", "It \"fitly agrees to Christ, who is our nearest kinsman and brother.\""],
@@ -258,6 +264,7 @@ export default {
   23: [
     { v: [1, 17], head: "I can't find Him",
       text: "Job looks everywhere for God and can't see Him. But he is sure of one thing: God knows where Job is.",
+      agree: "Job can't find God, and he still wants to be close to Him.",
       old: [
         ["spurgeon", "\"God's children run home when the storm comes on.\""],
         ["moody", "\"God's furnaces are still burning.\""],
@@ -268,6 +275,7 @@ export default {
   24: [
     { v: [1, 25], head: "Why doesn't God stop it?",
       text: "People steal animals, push poor people off the road and hurt others at night. Job asks why God doesn't do something now.",
+      agree: "God sees the wrong things people do, and one day they'll answer for them.",
       old: [
         ["wesley", "It may look as if nobody notices, but \"he sees and observes them all, and will in due time punish them.\""],
         ["gill", "God's people \"know him so as to love him, believe in him.\""],
@@ -296,6 +304,7 @@ export default {
   27: [
     { v: [1, 23], head: "I won't lie",
       text: "Job won't say that he did something bad just to make his friends happy. He'll tell the truth as long as he's alive.",
+      agree: "Job was an honest man, and he wouldn't say something that wasn't true.",
       old: [
         ["gill", "\"Job was an upright man both in heart and life.\""],
         ["wesley", "\"Those who do not delight in God, will not always, will not long, call upon him.\""],
@@ -306,6 +315,7 @@ export default {
   28: [
     { v: [1, 28], head: "Digging for treasure",
       text: "People dig deep into the ground for gold and jewels. But where do you find wisdom? You can't dig it up or buy it. It starts with respecting God.",
+      agree: "Wisdom comes from God, and He shows people where to find it.",
       old: [
         ["gill", "There is a lot that nobody can dig up, but \"he reveals the secrets of his love and grace to them that fear him.\""],
       ],
@@ -387,6 +397,7 @@ export default {
   36: [
     { v: [1, 33], head: "How great He is",
       text: "God cares about people who are hurting, and He teaches them. Then Elihu looks up at the clouds and the lightning.",
+      agree: "Elihu wanted to say good things about God.",
       old: [
         ["gill", "God is great \"in his truth and faithfulness, in his love.\""],
         ["spurgeon", "Elihu had good things to say about God. We can \"tell to others what Christ has told to you.\""],
@@ -442,6 +453,7 @@ export default {
   41: [
     { v: [1, 34], head: "Leviathan",
       text: "Here is an even scarier creature, with hard scales. You can't catch it on a hook or keep it for a pet! If Job can't stand up to that, he can't stand up to the God who made it.",
+      agree: "If this animal is so strong, the God who made it is much stronger.",
       old: [
         ["gill", "If this animal is so strong, think about the One who made it. We can \"be humble under his mighty hand.\""],
       ],

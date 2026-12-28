@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 7], head: "The God of all comfort",
       text: "God comforts us when life is hard. Then we know how to comfort somebody else. Paul has been through something terrible, and this is where he starts.",
+      agree: "God comforts us, and then we can comfort other people.",
       old: [
         ["johnson", "Someone who \"has learned the comfort of faith in God is best fitted to comfort others.\""],
         ["mcgarvey", "\"The measure of affliction becomes also the measure of comfort.\""],
@@ -35,6 +36,7 @@ export default {
     },
     { v: [5, 11], head: "Now forgive him",
       text: "A man had done wrong, and the church had dealt with it. He is sorry. That is enough, Paul says. Forgive him and comfort him, or he may be swallowed up by sadness.",
+      agree: "When someone is truly sorry, forgive them and welcome them back.",
       old: [
         ["gill", "Too much sorrow could leave him \"overwhelmed with trouble, engulfed in despair.\""],
         ["johnson", "\"The offender should be restored.\""],
@@ -52,6 +54,7 @@ export default {
   3: [
     { v: [1, 6], head: "You are my letter",
       text: "Other teachers carried letters to prove who they were. Paul points to the people. Anybody can see what Jesus has written on their hearts.",
+      agree: "Christians are like a letter that Christ wrote to the world.",
       old: [
         ["moody", "We ought to be \"love-letters from Jesus to the world.\""],
         ["johnson", "\"Christ is the author of the letter.\""],
@@ -60,6 +63,7 @@ export default {
     },
     { v: [7, 18], head: "More and more like Him",
       text: "Moses' face shone, and he covered it. We can look at Jesus with nothing in the way. The more we look, the more we become like Him, and He does it little by little.",
+      agree: "The more we look to Jesus, the more we become like Him.",
       old: [
         ["johnson", "\"If we gaze upon him, we will become like him.\""],
         ["gill", "God's image in us \"shows itself in acts of grace, and a discharge of duty.\""],
@@ -77,6 +81,7 @@ export default {
     },
     { v: [7, 15], head: "Treasure in clay pots",
       text: "We are ordinary, and we crack easily. God puts His treasure in us anyway. Paul gets knocked down over and over, and he isn't finished.",
+      agree: "The good news is the treasure, and people are only the clay jars.",
       old: [
         ["mcgarvey", "\"We, in our mortal bodies, hold the divine and heavenly truth.\""],
         ["johnson", "\"A splendid treasure was placed in a fragile, cheap earthen vessel.\""],
@@ -86,6 +91,7 @@ export default {
     },
     { v: [16, 18], head: "We do not lose heart",
       text: "Our bodies get older, but inside we can be made new every day. Next to what is coming, these troubles are light and short.",
+      agree: "Our troubles won't last, and what God gives us will.",
       old: [
         ["moody", "\"The darker the night, the brighter the stars.\""],
         ["johnson", "\"Bearing the cross weaves an eternal crown.\""],
@@ -97,6 +103,7 @@ export default {
   5: [
     { v: [1, 10], head: "A house that lasts",
       text: "Our bodies are like tents. They are fine for a trip, and God has a real house waiting. When we are away from the body, we are at home with the Lord.",
+      agree: "These bodies are only for a while, and our real home is with God.",
       old: [
         ["moody", "\"As you live, you'll die ; and as you die, you'll live forever.\""],
         ["johnson", "It is \"a temporary abode, in which we are camping during a journey.\""],
@@ -106,6 +113,7 @@ export default {
     },
     { v: [11, 17], head: "Brand new",
       text: "Christ's love is what keeps Paul going. If you belong to Jesus, you are somebody new. The old things have gone.",
+      agree: "Belonging to Christ changes a person's whole life.",
       old: [
         ["moody", "\"If the love of God sets us to work, the God of love will find us the wages.\""],
         ["johnson", "It means \"the affections, the motives, the thoughts, the hopes, the whole life.\""],
@@ -114,6 +122,7 @@ export default {
     },
     { v: [18, 21], head: "Come back to God",
       text: "God made peace with us through Jesus, and He sends us out to tell people. An ambassador speaks for his king. Paul says \"we implore you.\"",
+      agree: "God is bringing people back to Himself through Christ, and He sends people to tell others.",
       old: [
         ["johnson", "\"In Christ it is offered peace and shown the love of God.\""],
         ["gill", "\"We are ambassadors for him.\""],
@@ -124,6 +133,7 @@ export default {
   6: [
     { v: [1, 10], head: "Now is the time",
       text: "Don't put God off, Paul says. Then he tells what it has cost him. He has been sad and still full of joy, and he has been poor and has made many people rich.",
+      agree: "Paul had troubles and very little money, and he was still glad.",
       old: [
         ["moody", "\"Outward trouble — inward joy.\""],
         ["johnson", "\"Without worldly wealth, but carrying the riches of Christ to men.\""],
@@ -132,6 +142,7 @@ export default {
     },
     { v: [11, 13], head: "My heart is wide open",
       text: "Paul has told them everything. He asks them to open their hearts to him too.",
+      agree: "Paul's heart was wide open to these people.",
       old: [
         ["johnson", "\"Our heart is large enough to embrace you all.\""],
       ],
@@ -154,6 +165,7 @@ export default {
     },
     { v: [8, 13], head: "The good kind of sorry",
       text: "There is a kind of sorry that only feels bad. There is another kind that turns around and comes home to God. He was glad for that one.",
+      agree: "Being truly sorry leads to a changed life.",
       old: [
         ["moody", "\"Godly sorrow\" is \"Godward and God-wrought.\""],
         ["gill", "It is \"attended with faith in the Lord Jesus Christ.\""],
@@ -174,15 +186,16 @@ export default {
       old: [
         ["johnson", "\"They insisted on doing more than the apostle felt that they ought to do.\""],
       ],
-      today: [{ who: "David Guzik", say: "Jesus was rich in heaven, and He chose a humble life for our sake. It shows how much God loves to give.", url: "https://enduringword.com/bible-commentary/2-corinthians-8/" }],
     },
     { v: [8, 15], head: "He became poor for you",
       text: "Paul doesn't order them to give. He points to Jesus, who gave up everything to make us rich. Give what you can. God doesn't ask for what you don't have.",
+      agree: "Jesus gave up so much for us, and that shows us how to give.",
       old: [
         ["mcgarvey", "\"What Christ gave up for us becomes to us a criterion for giving.\""],
         ["johnson", "\"If he gave himself for us, what shall we give for him?\""],
         ["gill", "It is about \"the wonderful grace and love of Christ.\""],
       ],
+      today: [{ who: "David Guzik", say: "Jesus was rich in heaven, and He chose a humble life for our sake. It shows how much God loves to give.", url: "https://enduringword.com/bible-commentary/2-corinthians-8/" }],
     },
     { v: [16, 24], head: "Careful with money",
       text: "Several trusted people will carry the gift together, so that nobody has to wonder where it went.",
@@ -200,6 +213,7 @@ export default {
     },
     { v: [6, 9], head: "A cheerful giver",
       text: "Giving is like planting seeds. Nobody should be pushed into it. God loves it when we are glad to give.",
+      agree: "God wants people to give because they want to, and not because someone makes them.",
       old: [
         ["johnson", "\"Giving is not a sacrifice, but rather a sowing.\""],
         ["mcgarvey", "\"Let each man give as his own heart prompts him.\""],
@@ -218,6 +232,7 @@ export default {
   10: [
     { v: [1, 6], head: "A different kind of fight",
       text: "Some people say that Paul is only brave in his letters. He would rather be gentle, like Jesus. He fights with truth, and he brings every thought to Christ.",
+      agree: "Paul didn't fight with real weapons. He wanted to win people to the good news.",
       old: [
         ["johnson", "He \"does not use fleshly weapons in his warfare.\""],
         ["gill", "This work is \"in defence of the truths and liberty of the Gospel.\""],
@@ -227,6 +242,7 @@ export default {
     },
     { v: [7, 18], head: "Don't compare",
       text: "People were measuring themselves against each other, and Paul says that it isn't wise. If we want to boast, let's boast about the Lord. Background tells what people thought Paul looked like.",
+      agree: "The way we live says more about us than bragging does.",
       old: [
         ["moody", "\"Love will stammer rather than be dumb.\""],
         ["johnson", "\"Let our works and life speak for us, not our lips.\""],
@@ -244,6 +260,7 @@ export default {
     },
     { v: [16, 29], head: "What it cost him",
       text: "He feels silly talking about himself. Then he gives the list: beatings, shipwrecks, hunger, cold, and being chased. On top of it all, he worries about the churches every day.",
+      agree: "Paul loved these people, and caring for them cost him a lot.",
       old: [
         ["johnson", "\"Nothing but overwhelming conviction and love could have led him to this.\""],
         ["gill", "There was \"the continual coming of brethren to him, either for advice, or comfort.\""],
@@ -252,6 +269,7 @@ export default {
     },
     { v: [30, 33], head: "The great escape in a basket",
       text: "Of everything he could brag about, he picks the night that he was let down a wall in a basket.",
+      agree: "Paul told about an embarrassing escape instead of something that made him look strong.",
       old: [
         ["mcgarvey", "\"An apostle in a basket seemed the depth of humiliation.\""],
       ],
@@ -267,6 +285,7 @@ export default {
     },
     { v: [7, 10], head: "My grace is enough",
       text: "Paul had a \"thorn,\" something that hurt and wouldn't go away. He begged God three times to take it. God didn't, and He said, \"My grace is sufficient for you.\" On what the thorn was, see Scholars and views.",
+      agree: "God's strength helps us when we feel weak.",
       old: [
         ["moody", "\"In the divine partnership we contribute weakness.\""],
         ["johnson", "\"It is when we feel our weakness that God strengthens us.\""],
@@ -276,6 +295,7 @@ export default {
     },
     { v: [11, 21], head: "I don't want your things, I want you",
       text: "He is coming again, and he won't ask for money. He would gladly give everything he has for them, the way a parent would.",
+      agree: "Paul was glad to give them everything he had.",
       old: [
         ["johnson", "He would do it \"even without the return of his love.\""],
         ["mcgarvey", "He imagines Paul saying, \"I will gladly spend all that I have and all that I am.\""],
@@ -285,6 +305,7 @@ export default {
   13: [
     { v: [1, 10], head: "Look at your own hearts",
       text: "They have been asking Paul to prove himself. He asks them to look at themselves. Jesus is in them! He would rather build them up than scold them.",
+      agree: "It's good to take an honest look at ourselves.",
       old: [
         ["moody", "\"Examination is a looking-glass to see ourselves by.\""],
         ["mcgarvey", "\"We are powerless against anything which is right and true.\""],

@@ -63,6 +63,7 @@ export default {
   5: [
     { v: [1, 10], head: "Making things right",
       text: "When you hurt someone, you say so, give back what you took, and add a fifth more.",
+      agree: "When you've done wrong to someone, pay back all of it.",
       old: [
         ["gill", "It meant \"paying the whole of whatsoever he had in any manner defrauded his neighbour of.\""],
       ],
@@ -76,6 +77,7 @@ export default {
   6: [
     { v: [1, 21], head: "A special promise",
       text: "A man or woman could make a Nazirite promise for a time. They didn't drink wine, cut their hair or go near a dead body.",
+      agree: "Some people were set apart to serve God in a special way.",
       old: [
         ["gill", "Some people \"were appointed by God, as Samson.\""],
       ],
@@ -187,6 +189,7 @@ export default {
     },
     { v: [25, 33], head: "Good land, big people",
       text: "They all agree that the land is good. Ten men are afraid, but Caleb says, \"We must go up.\"",
+      agree: "Two of the spies trusted God, and the others were afraid.",
       old: [
         ["moody", "\"Faith says\" that we are able. \"Unbelief says\" that we aren't."],
         ["gill", "Caleb was \"trusting to the promise of God, who is faithful.\""],
@@ -224,6 +227,7 @@ export default {
     },
     { v: [37, 41], head: "Tassels",
       text: "Blue threads on their clothes helped the people to remember God's words.",
+      agree: "The tassels helped people remember what God had told them.",
       old: [
         ["gill", "The threads \"might put them in mind of the many precepts they were to observe.\""],
       ],
@@ -296,6 +300,7 @@ export default {
   21: [
     { v: [1, 9], head: "Look and live",
       text: "Snakes bite the people. God tells Moses to put a bronze snake on a pole, and anyone who looks at it lives. Jesus said that this was a picture of Him (John 3:14-15).",
+      agree: "God gave the people a way to be healed, and all they had to do was trust Him and look.",
       old: [
         ["moody", "God \"did not remove the fiery serpents, but provided a remedy.\""],
         ["gill", "God told Moses that \"everyone that is bitten, when he looketh upon it, shall live.\""],
@@ -463,6 +468,7 @@ export default {
   33: [
     { v: [1, 49], head: "The whole trip",
       text: "This list has all the places where they camped, from Egypt to the edge of the land. God was with them at every stop.",
+      agree: "God led them the whole way.",
       old: [
         ["gill", "The journeys \"were by the commandment of the Lord.\""],
       ],

@@ -15,6 +15,7 @@ export default {
     },
     { v: [20, 33], head: "Wisdom calls out",
       text: "Wisdom is pictured as a woman calling in the busy street. She'll teach anyone who listens. People who keep ignoring her will have to live with what they choose.",
+      agree: "God wants people to turn around, and that is why Wisdom calls to them.",
       old: [
         ["wesley", "She calls loudly \"to intimate God's earnestness in inviting sinners to repentance.\""],
         ["spurgeon", "\"Fair is that lone star which smiles through the rifts of the thunder clouds.\""],
@@ -68,6 +69,7 @@ export default {
     },
     { v: [10, 19], head: "Two paths",
       text: "One path gets brighter and brighter, like the sun coming up. The other is so dark that people trip and don't even know what they tripped on.",
+      agree: "God's path gets brighter as you go.",
       old: [
         ["moody", "\"I am walking toward a great light, and the nearer I get, the brighter it is.\""],
         ["gill", "Faith \"grows and increases more and more.\""],
@@ -209,6 +211,7 @@ export default {
     },
     { v: [24, 31], head: "Give and grow",
       text: "Some people give a lot away and still have more. Others hold on tight and end up with less. Whoever waters others will be watered too.",
+      agree: "Helping other people does us good too.",
       old: [
         ["spurgeon", "When we help someone else, we're helped too. \"To make ourselves happy, we must make others happy.\""],
       ],
@@ -311,6 +314,7 @@ export default {
   16: [
     { v: [1, 9], head: "God guides the steps",
       text: "We make our plans, but God leads the way. Give Him what you're doing, and trust Him with how it turns out.",
+      agree: "Make your plans, and trust God with how they turn out.",
       old: [
         ["wesley", "Tell God about your plans, and \"depend upon God's providence for success.\""],
       ],
@@ -339,6 +343,7 @@ export default {
   17: [
     { v: [1, 9], head: "A dry piece of bread",
       text: "Plain bread in a peaceful house is better than a feast with fighting. Grandchildren make grandparents proud. Making fun of someone poor is an insult to God. A good friend forgives and doesn't keep bringing it up.",
+      agree: "A little food in a peaceful house is better than a lot with fighting.",
       old: [
         ["gill", "A quiet, simple meal is better than a feast with fighting. He adds that \"peace and joy in the Holy Ghost are better than meats and drinks.\""],
       ],
@@ -350,6 +355,7 @@ export default {
     },
     { v: [17, 22], head: "A true friend",
       text: "A friend loves you all the time, even on your worst days. A happy heart is like medicine.",
+      agree: "A true friend stays close when things are hard.",
       old: [
         ["moody", "\"A true friend is like ivy — the greater the ruin, the closer he clings.\""],
       ],
@@ -467,6 +473,7 @@ export default {
     },
     { v: [6, 16], head: "Start when they're little",
       text: "Teach children the right way, and it will stay with them when they're old. Many people take this as what usually happens, and not as a promise that nothing will ever go wrong. If your child has wandered, this verse isn't here to blame you.",
+      agree: "It's good to start teaching children when they're little.",
       old: [
         ["moody", "\"Happy are they who learn their first lessons in their mother's arms!\""],
         ["gill", "A pure heart has \"pure love to God, Christ.\""],
@@ -616,6 +623,7 @@ export default {
     },
     { v: [13, 18], head: "Don't hide it",
       text: "If you hide what you did wrong, it won't go well. If you say so and stop doing it, you'll be forgiven.",
+      agree: "It's better to admit a sin than to hide it.",
       old: [
         ["gill", "A person confesses \"in the faith of Christ, as a sacrifice for it.\""],
       ],
@@ -676,6 +684,7 @@ export default {
     },
     { v: [24, 33], head: "Small but smart",
       text: "Ants, rock badgers, locusts and lizards are little, and they're very wise. If you've been showing off, stop and put your hand over your mouth.",
+      agree: "We can learn something from small animals.",
       old: [
         ["spurgeon", "He told himself, \"be willing to gather a lesson from these feeble folk.\""],
       ],

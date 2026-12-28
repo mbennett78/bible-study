@@ -70,6 +70,7 @@ export default {
   5: [
     { v: [1, 5], head: "The idol falls down",
       text: "The Philistines put the ark next to their god Dagon. In the morning Dagon is on his face, and the next day he is broken.",
+      agree: "Idols can't stand up to God.",
       old: [
         ["gill", "The idol lay there \"as if he was subject to it.\""],
         ["moody", "\"When Christ enters the heart, all idols fall before him.\""],
@@ -106,6 +107,7 @@ export default {
     },
     { v: [7, 17], head: "Stone of help",
       text: "The people are afraid, and Samuel prays for them. God answers with thunder. Samuel sets up a stone to remember that God has helped them until now.",
+      agree: "God has helped us before, and He'll keep on helping.",
       old: [
         ["spurgeon", "God had helped them, and He helps us, \"through poverty, through wealth, through sickness, through health.\""],
         ["meyer", "\"As God has helped, so He will help.\""],
@@ -173,6 +175,7 @@ export default {
     },
     { v: [16, 25], head: "I will keep praying",
       text: "The people see that they were wrong to ask for a king. Samuel tells them not to be afraid, because God won't leave them. He will never stop praying for them.",
+      agree: "Praying for other people is important, and Samuel wouldn't stop.",
       old: [["truettw", "\"The text suggests the measureless importance of intercessory prayer.\""], 
         ["gill", "Israel hadn't earned it. \"It was of free grace and favour that they were taken into covenant with him.\""],
         ["meyer", "\"Samuel viewed prayer as a trusteeship.\""],
@@ -195,6 +198,7 @@ export default {
   14: [
     { v: [1, 23], head: "Two against many",
       text: "Jonathan and his helper climb up to the enemy camp alone. Jonathan says that God can save with many people or with a few.",
+      agree: "Jonathan trusted God, and that made him brave.",
       old: [
         ["meyer", "Jonathan had \"the greatest faith in God.\""],
       ],
@@ -220,6 +224,7 @@ export default {
     },
     { v: [10, 31], head: "God wants our hearts",
       text: "Saul says that he kept the best animals for God. Samuel tells him that listening to God is better than any sacrifice.",
+      agree: "God wants us to do what He says. A gift can't take the place of that.",
       old: [
         ["moody", "\"Sacrifice without obedience is sacrilege.\""],
       ],
@@ -233,6 +238,7 @@ export default {
   16: [
     { v: [1, 13], head: "God looks at the heart",
       text: "Samuel thinks that the tall, strong brother must be the one. God picks the youngest, who is out with the sheep.",
+      agree: "God sees what a person is like on the inside.",
       old: [
         ["gill", "God doesn't choose the way we do. \"Man only sees what is without, but the Lord sees what is within.\""],
       ],
@@ -259,6 +265,7 @@ export default {
     },
     { v: [41, 58], head: "The battle is God's",
       text: "David runs toward the giant with a sling. He wants the whole world to know that there is a God.",
+      agree: "David was counting on God to win this fight.",
       old: [
         ["gill", "God \"can save as well without them as with them.\""],
       ],
@@ -376,6 +383,7 @@ export default {
     },
     { v: [14, 35], head: "Abigail",
       text: "Nabal's wife, Abigail, hurries out with food and kind words. She keeps David from doing something he would be sorry for, and he thanks God for her.",
+      agree: "Abigail gave good and wise advice.",
       old: [
         ["gill", "Her advice was \"wise, good, and seasonable.\""],
       ],
@@ -393,6 +401,7 @@ export default {
     },
     { v: [13, 25], head: "I was wrong",
       text: "David shouts from far away, and Saul says that he has been foolish. They go their own ways and don't meet again.",
+      agree: "David knew he could trust God, even when he couldn't trust Saul.",
       old: [
         ["gill", "\"David doubted not that, though Saul might fail, yet God could not.\""],
       ],
@@ -435,6 +444,7 @@ export default {
   30: [
     { v: [1, 20], head: "Strong in God",
       text: "David comes home to find the town burned and all the families gone. His men want to hurt him. He turns to God for strength, and he gets everyone back.",
+      agree: "David had nobody else to help him, and he got his strength from God.",
       old: [
         ["gill", "David had lost everything, and \"he encouraged himself in the power and providence of God.\""],
       ],
@@ -454,6 +464,7 @@ export default {
     },
     { v: [8, 13], head: "One kind act",
       text: "The town that Saul saved long ago remembers him. Brave men walk all night to bring him and his sons home and bury them.",
+      agree: "These men couldn't stand what had been done to Saul, and they helped.",
       old: [
         ["gill", "The men of the town were \"fired with indignation.\""],
       ],

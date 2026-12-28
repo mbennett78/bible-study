@@ -24,6 +24,7 @@ export default {
     },
     { v: [12, 13], head: "The one who opens the way",
       text: "God will gather His people like sheep. Someone will go ahead of them and break open the way, and their King will lead them.",
+      agree: "God promises a king who goes ahead of His people and leads them.",
       old: [
         ["spurgeon", "\"He has conquered every foe that obstructed the way.\""],
       ],
@@ -49,6 +50,7 @@ export default {
   4: [
     { v: [1, 8], head: "Swords into plows",
       text: "One day people from many nations will go up to God's house to learn His ways. They'll turn swords into plows, and nobody will have to be afraid.",
+      agree: "This promise is about the good news of Jesus and the peace that He brings.",
       old: [
         ["wesley", "it came true \"when Christ established his church by the preaching of the gospel.\""],
         ["gill", "he sees here \"the word of peace and righteousness, of life and salvation, by Jesus Christ.\""],
@@ -64,6 +66,7 @@ export default {
   5: [
     { v: [1, 5], head: "Little Bethlehem",
       text: "Bethlehem is a tiny town, but a great ruler will come from it. He'll be like a shepherd, and \"he will be our peace.\" Seven hundred years later, Jesus was born there.",
+      agree: "This promise is about Jesus.",
       old: [
         ["spurgeon", "\"He rules by the force of love and the energy of goodness.\""],
         ["wesley", "it speaks of the \"stability of Christ, his government, and kingdom.\""],
@@ -107,6 +110,7 @@ export default {
   7: [
     { v: [1, 7], head: "Nobody left to trust",
       text: "Micah feels like someone looking for fruit after it's all been picked. He can't find an honest person. But he says, \"I will wait for the God of my salvation.\"",
+      agree: "It was hard to find even one good person.",
       old: [
         ["wesley", "Micah is looking for even one good person. \"Just, compassionate and humble men, are as grapes after the vintage is gathered.\""],
       ],
@@ -114,6 +118,7 @@ export default {
     },
     { v: [8, 20], head: "Into the deepest sea",
       text: "\"Though I have fallen, I will arise.\" Micah asks who else is a God like this, who forgives and loves to show mercy. He throws our sins into the bottom of the sea.",
+      agree: "Micah is counting on God's mercy, so he has hope.",
       old: [
         ["gill", "it's \"in a view of pardoning grace and mercy\" that he says this."],
       ],

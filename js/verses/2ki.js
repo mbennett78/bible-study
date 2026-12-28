@@ -104,6 +104,7 @@ export default {
     },
     { v: [8, 23], head: "Open his eyes",
       text: "An army surrounds the town, and Elisha's helper is scared. Then he sees the hills full of God's horses and chariots. Elisha gives the enemy lunch and sends them home.",
+      agree: "Elisha's servant needed God to help him see.",
       old: [["truettw", "\"How like Elisha's servant are we all at times!\""], 
         ["moody", "\"The eye of faith could see them.\""],
         ["gill", "They were caught \"by the power and providence of God.\""],
@@ -275,6 +276,7 @@ export default {
     },
     { v: [13, 37], head: "Big scary words",
       text: "Assyria's army comes. Their speaker shouts that no god can save Jerusalem. The people don't say a word.",
+      agree: "We can trust God, even when people let us down.",
       old: [
         ["gill", "Paying them off showed \"weakness and distrust of the power and providence of God.\""],
         ["wesley", "Whoever trusts only in people leans on a broken reed, \"but God is the rock of ages.\""],
@@ -284,6 +286,7 @@ export default {
   19: [
     { v: [1, 19], head: "He spreads out the letter",
       text: "A scary letter comes. Hezekiah takes it to the temple, spreads it out in front of God and prays.",
+      agree: "Hezekiah took his trouble to God and prayed.",
       old: [
         ["gill", "He went to \"the temple, to pray unto him.\""],
       ],
@@ -297,6 +300,7 @@ export default {
   20: [
     { v: [1, 11], head: "Fifteen more years",
       text: "Hezekiah is very sick. He turns to the wall, cries and prays. God says that He has seen his tears, and He gives him fifteen years.",
+      agree: "God heard Hezekiah's prayer and made him well.",
       old: [
         ["gill", "The king was too sick for any doctor. \"None but God could heal him.\""],
         ["wesley", "\"This is noted to shew God's great readiness to hear the prayers of his children.\""],
@@ -323,6 +327,7 @@ export default {
   22: [
     { v: [1, 13], head: "A lost book",
       text: "Josiah becomes king when he is eight. Workers fixing the temple find the book of God's law. When Josiah hears it, he tears his clothes, because nobody has been doing what it says.",
+      agree: "Finding God's word again was a very big thing.",
       old: [
         ["gill", "It showed \"the rending of his heart.\""],
         ["wesley", "He was amazed that the book was found. \"What a providence, that the whole book of God is preserved to us.\""],
@@ -339,6 +344,7 @@ export default {
   23: [
     { v: [1, 28], head: "Cleaning house",
       text: "Josiah reads the book to everybody and gets rid of the idols. They have the best Passover in hundreds of years.",
+      agree: "Josiah did this with his whole heart.",
       old: [
         ["gill", "He did it \"with such sincerity, heartiness, zeal.\""],
       ],
@@ -371,6 +377,7 @@ export default {
     },
     { v: [27, 30], head: "A little bit of kindness",
       text: "Years later, the king of Babylon lets King Jehoiachin out of prison and gives him a place at his table. David's family is still alive.",
+      agree: "This bit of kindness shows that God was still taking care of His people.",
       old: [
         ["spurgeon", "The king got his food one day at a time. For us too, \"if we have enough for each day as the days arrive we shall never know want.\""],
         ["wesley", "\"Thus providence sometimes humbles the proud, and favours them of low degree.\""],

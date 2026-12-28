@@ -10,6 +10,7 @@ export default {
     },
     { v: [12, 18], head: "Being smart isn't enough",
       text: "He was very wise, and he studied everything. It still didn't make him happy. Knowing more made him sad about more things.",
+      agree: "Being smart can't make a person happy without God.",
       old: [
         ["spurgeon", "\"Nothing can satisfy the entire man but the Lord's love and the Lord's own self.\""],
         ["wesley", "\"The more we know, the more we see of our own ignorance.\""],
@@ -51,6 +52,7 @@ export default {
     },
     { v: [16, 22], head: "When it isn't fair",
       text: "Sometimes there is wrong even in a courtroom. God will judge what's right. People die just as animals do, and the Preacher asks who can see what comes next. Later he says that our spirit goes back to God (12:7).",
+      agree: "This is what life looks like when God is left out.",
       old: [
         ["wesley", "He says that Solomon is showing us that \"every thing in this world without the fear of God is vanity.\""],
       ],
@@ -99,6 +101,7 @@ export default {
   6: [
     { v: [1, 6], head: "Having it and not enjoying it",
       text: "A man might have money, children and a long life and still not be happy. The Preacher says something very sad here, that a baby who died before being born is more at rest than that man.",
+      agree: "A person can have everything and still not enjoy it.",
       old: [
         ["wesley", "He has it all \"without any comfort or benefit by it.\""],
       ],
@@ -115,6 +118,7 @@ export default {
   7: [
     { v: [1, 10], head: "Better than",
       text: "The Preacher says that a good name is better than perfume, and a funeral can teach you more than a party. Being patient is better than being proud. Don't keep saying that the old days were better.",
+      agree: "Sad times can teach us something about how to live.",
       old: [
         ["spurgeon", "\"You must bear the cross, or you shall never wear the crown.\""],
       ],
@@ -193,6 +197,7 @@ export default {
   11: [
     { v: [1, 6], head: "Share and plant",
       text: "Be generous, because you don't know what's coming. If you wait for perfect weather, you'll never plant anything. Do some good in the morning and some in the evening.",
+      agree: "We can't understand everything God is doing, and we can keep on doing good.",
       old: [
         ["gill", "There is a lot that we can't know, and we can \"leave them with God, who brings them about by his secret power and providence.\""],
         ["spurgeon", "\"Have I no evening work for Jesus?\""],
@@ -208,6 +213,7 @@ export default {
   12: [
     { v: [1, 8], head: "Remember God while you're young",
       text: "This is a poem about getting old. The arms shake, the back bends, the teeth are few, the eyes get dim and the hair turns white like almond blossoms. Then the body goes back to dust, and the spirit goes back to God.",
+      agree: "It's good to serve God while you're young.",
       old: [
         ["moody", "\"God prizes a Christian in the bud.\""],
       ],
