@@ -44,7 +44,7 @@ export default {
     ["What does a little leaven do?", "Leavens the whole lump", "Nothing", "Sweetens the bread", "Goes to waste", "9"],
     ["What counts in Christ Jesus?", "Faith working through love", "A good and old family name", "Great wisdom and learning", "Strong arms", "6"],
     ["How should we use our freedom?", "To serve one another through love", "To please ourselves", "To win arguments", "To travel", "13"],
-    ["In what one word is the whole law fulfilled?", "You shall love your neighbor as yourself", "You shall honor the king and his sons", "You shall keep silent before the wise", "You shall work hard and save your gold", "14"],
+    ["In what one word is the whole law fulfilled?", "Love your neighbor as yourself", "You shall honor the king and his sons", "You shall keep silent before the wise", "You shall work hard and save your gold", "14"],
     ["What is the first fruit of the Spirit in the list?", "Love", "Peace", "Patience", "Joy", "22"],
     ["What have those who belong to Christ done with the flesh?", "Crucified it", "Fed it", "Hidden it", "Praised it", "24"],
     ["Which line best sums up Galatians 5?", "Live by the Spirit, and the Spirit's fruit", "No longer slaves but children, and Hagar and Sarah", "The law was a guardian until Christ came", "Paul corrects Peter at Antioch", "1-26"],

@@ -129,7 +129,7 @@ export default {
     ["What did the wise woman say our lives are like?", "Water spilled on the ground", "A tower built on a rock", "A cup made of pure gold", "A long song", "14"],
     ["What did David not let Absalom do when he came back?", "See his face", "Eat", "Sleep", "Have a house", "24"],
     ["What was Absalom known for?", "His good looks", "His kindness", "His wisdom", "His singing", "25-26"],
-    ["What did Absalom do to make Joab come to him?", "Set his barley field on fire", "Send him a letter and gold", "Blew a trumpet at his gate", "Moved into Joab's house", "30"],
+    ["What did Absalom do to make Joab come to him?", "Set his barley field on fire", "Sent him a letter and gold", "Blew a trumpet at his gate", "Moved into Joab's house", "30"],
     ["Which line best sums up 2 Samuel 14?", "A wise woman persuades David to bring Absalom home", "Ammon shames David's messengers, and a war follows", "David counts the people and buys a threshing floor", "God promises that David's house will last forever", "1-33"],
   ],
   15: [
