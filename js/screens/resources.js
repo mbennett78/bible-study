@@ -618,7 +618,7 @@ export function renderNotes(book, chapter) {
         ${paras(it.text)
           .join("")
           .replace(/<\/p>$/, "")}${cite(it.src)}</p></div>`
-          : `<div class="note-item${it.who === "Common ground" ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
+          : `<div class="note-item${it.part ? " common-ground" : ""}${s2.id === "views" ? " view-item" : ""}"><div class="note-head"><strong>${esc(it.head)}</strong>${it.who ? `<span class="who">${esc(it.who)}</span>` : ev(it.ev)}</div>${paras(it.text).join("")}${it.ask ? `<p class="view-ask"><strong>Questions raised:</strong> ${esc(it.ask)}</p>` : ""}${readMore(it.src)}</div>`;
     // Different Christian views come first. Other religious perspectives (other: true) sit in their own part below.
     const list = (items) => items.map(itemHtml).join(""),
       other = s2.items.filter((it) => it.other);

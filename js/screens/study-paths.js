@@ -120,7 +120,7 @@ export function renderPath(justDone = null) {
   const active = store.get("activePath");
   if (!active) {
     view.innerHTML = `${headerScene(shownLook())}<h1>Bible study</h1>
-      <p class="muted">Four ways through the whole Bible. Pick one to start. You can switch any time, and each one keeps your place.</p>
+      <p class="muted">Four ways through the whole Bible. Pick one to start.</p>
       ${pathCardsHtml()}${myBibleCardHtml()}${archiveHtml()}`;
     wireMyBibleCard();
     wirePathCards(view);

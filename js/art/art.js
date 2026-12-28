@@ -1,6 +1,7 @@
 import { STICKERS, BOOK_ART } from "./stickers.js";
-import { BOOK_BY_ID } from "../core/books.js";
+import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { MOVING_STORIES } from "./moving-stories.js";
+import { SHORT_STORIES } from "./pages-short-stories.js";
 import { paintingMotion } from "./painting-motion.js";
 import { STORYBOOK, storybookSvg, lion as sbLion } from "./storybook.js";
 
@@ -475,10 +476,10 @@ export function classicFlourish() {
 // "The Holy Land" (1842-49). Cleveland Museum of Art, Open Access (public domain, CC0).
 // [file, title, where to center a thin strip (0 top, 1 bottom)]
 const PAINTINGS = {
-  "jerusalem-south": ["img/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
-  jerusalem: ["img/roberts-jerusalem.jpg", "Jerusalem", .42],
-  tiberias: ["img/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
-  tabor: ["img/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
+  "jerusalem-south": ["img/looks/roberts-jerusalem-south.jpg", "Jerusalem from the south", .42],
+  jerusalem: ["img/looks/roberts-jerusalem.jpg", "Jerusalem", .42],
+  tiberias: ["img/looks/roberts-tiberias.jpg", "Tiberias on the Sea of Galilee", .55],
+  tabor: ["img/looks/roberts-mount-tabor.jpg", "Mount Tabor from the plain of Esdraelon", .52],
 };
 
 // Galilee for Jesus' ministry there, Mount Tabor where Deborah's army gathered and for
@@ -527,18 +528,18 @@ function paintingStrip(id) {
 // meadow at sunset, and Mountains (… summit), mountain ridges at dusk with a hiker and map lines.
 // [file, title, where to center a thin strip (0 top, 1 bottom), fill color while it loads]
 const LANDSCAPES = {
-  classic4: ["img/classic4-evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
-  golden: ["img/look-purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
-  summit: ["img/look-summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
+  classic4: ["img/looks/evening-lake.jpg", "Evening on a mountain lake", .62, "#1b2c4a"],
+  golden: ["img/looks/purple-flowers.webp", "Deep plum irises and peonies around a wildflower meadow at sunset", .5, "#b9a3b4"],
+  summit: ["img/looks/summit.jpg", "Mountain ridges at dusk", .55, "#2a3042"],
   // The Chapel and Lighthouse looks, painted like warm oil paintings (tools/paint-chapel-lighthouse.py).
-  chapel: ["img/look-chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
-  lighthouse: ["img/look-lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
+  chapel: ["img/looks/chapel.jpg", "A chapel by a river at sunrise", .55, "#8a9a7c"],
+  lighthouse: ["img/looks/lighthouse.jpg", "A lighthouse at dusk", .5, "#7d8fb0"],
   // Five more paintings, shown whole (see WHOLE below).
-  peacocks: ["img/look-peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
-  farms: ["img/look-country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
-  sunrise: ["img/look-crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
-  woodland: ["img/look-woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
-  roses: ["img/look-rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
+  peacocks: ["img/looks/peacocks.webp", "Two peacocks in a flowering garden at sunset", .5, "#8f7f9c"],
+  farms: ["img/looks/country-farms.webp", "A red barn, grazing cattle and bluebonnets at sunrise", .52, "#b9a88a"],
+  sunrise: ["img/looks/crosses-sunrise.webp", "Three crosses on a hill at sunrise", .4, "#c79f7c"],
+  woodland: ["img/looks/woodland-trail.webp", "A trail beside a clear creek under tall pines", .55, "#4c5a45"],
+  roses: ["img/looks/rose-courtyard.webp", "A stone garden arch covered in climbing roses", .3, "#cfc0b2"],
 };
 
 // Paintings with something to see right to every edge, so they are shown whole (3 wide, 2 tall)
@@ -685,7 +686,7 @@ const SCENE_LABELS = {
 // The Nativity artwork, in the layers tools/paint-nativity.py cut it into: a night sky, the
 // land, and the big star, which sparkles. The Merry Christmas card (js/art/christmas.js) uses them too.
 export const twinkle = ([x, y, size], i) => `<svg viewBox="-5 -5 10 10" style="left:${x}%;top:${y}%;width:${size * 1.7}px;height:${size * 1.7}px;--tw:${3 + (i % 4)}s;--td:${(-i * 1.3).toFixed(1)}s"><path d="M0 -5 L.9 -.9 L5 0 L.9 .9 L0 5 L-.9 .9 L-5 0 L-.9 -.9 Z"/></svg>`;
-export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity-star.webp" alt=""><img class="flare" src="img/nativity-star.webp" alt=""></div>`;
+export const natStar = `<div class="nat-bigstar" aria-hidden="true"><img src="img/nativity/star.webp" alt=""><img class="flare" src="img/nativity/star.webp" alt=""></div>`;
 const NAT_DOTS = [[8, 13, 4], [18, 30, 6], [29, 12, 4], [37, 34, 4], [45, 16, 5], [54, 40, 4], [90, 14, 5], [95, 38, 4], [11, 46, 4], [61, 11, 4]];
 
 function nativityScene() {
@@ -1192,8 +1193,12 @@ const STORY_ART = {
 
 
 const STORIES = {
+  // The stories in one scene go by their chapter.
+  ...Object.fromEntries(Object.keys(SHORT_STORIES).map((chapter) => [chapter, [chapter]])),
   offering: ["LEV.1"], nicodemus: ["JHN.3"], asks: ["MAT.11"], forgiven: ["LUK.7"], creatures: ["REV.4"], greatest: ["MAT.22"], gamaliel: ["ACT.5"], corinth: ["ACT.18", "1CO.1"], chains: ["PHP.1", "COL.4", "PHM.1"],
   love: ["1CO.13"], marriage: ["EPH.5"], home: ["COL.3"], armor: ["EPH.6"], beast: ["REV.13"],
+  blessing: ["GEN.27"], rachel: ["GEN.29"], tabernacle: ["EXO.40"], bronze: ["NUM.21"], nebo: ["DEU.34"], rahab: ["JOS.2"], deborah: ["JDG.4"], friends: ["1SA.18"], temple: ["1KI.8", "2CH.5"], sheba: ["1KI.10", "2CH.9"], chariots: ["2KI.6"], hezekiah: ["2KI.19", "ISA.37"], ezra: ["NEH.8"], seraphs: ["ISA.6"], statue: ["DAN.2"], malachi: ["MAL.3"],
+  stephen: ["ACT.7"], cornelius: ["ACT.10"], athens: ["ACT.17"], malta: ["ACT.28"], lamb: ["REV.5"], shore: ["MRK.3"],
   creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], samuel: ["1SA.3"], elijah: ["1KI.18"],
   basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.20", "EXO.31", "EXO.34", "DEU.5"],
   jordan: ["JOS.3"], walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
@@ -1202,12 +1207,23 @@ const STORIES = {
   cross: ["MAT.27", "MRK.15", "LUK.23", "JHN.19"], tomb: ["MAT.28", "MRK.16", "LUK.24", "JHN.20"], pentecost: ["ACT.2"], ship: ["ACT.27"],
   baptism: ["MAT.3", "MRK.1", "LUK.3"], cana: ["JHN.2"], lazarus: ["JHN.11"], palms: ["MAT.21", "MRK.11", "JHN.12"], supper: ["MAT.26", "MRK.14", "LUK.22", "JHN.13"], damascus: ["ACT.9"],
   esther: ["EST.2", "EST.4", "EST.5", "EST.7", "EST.8"], samson: ["JDG.13", "JDG.14", "JDG.15", "JDG.16"], elisha: ["2KI.2"], naaman: ["2KI.5"], wall: ["NEH.2", "NEH.3", "NEH.4", "NEH.6"],
-  sermon: ["MAT.5", "MAT.6", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45", "GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
+  sermon: ["MAT.5", "MAT.6", "LUK.6"], children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.45"], prisondreams: ["GEN.40"], firsttrip: ["GEN.42"], benjamin: ["GEN.43"], silvercup: ["GEN.44"], reunion: ["GEN.46"], kindness: ["GEN.50"], hannah: ["1SA.1"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
   abram: ["GEN.12"], ravens: ["1KI.17"], bones: ["EZK.37"], roof: ["MRK.2"], healings: ["MAT.9"], mountain: ["MAT.17", "MRK.9"], arrest: ["JHN.18"], eutychus: ["ACT.20"], blind: ["JHN.9"], cain: ["GEN.4"], rock: ["EXO.17"], spies: ["NUM.13"], balaam: ["NUM.22"], writing: ["DAN.5"], potter: ["JER.18"], whisper: ["1KI.19"], newearth: ["REV.21", "REV.22"], bethesda: ["JHN.5"], mercy: ["JHN.8"], calling: ["MAT.4"], houses: ["MAT.7"], parables: ["MAT.13"], ready: ["MAT.25"], patmos: ["REV.1"], calf: ["EXO.32"], rooftop: ["2SA.11"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
   jairus: ["MRK.5"], well: ["JHN.4"], lostsheep: ["MAT.18"], lepers: ["LUK.17"], ascension: ["ACT.1"], gate: ["ACT.3"],
   annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], solomon: ["1KI.3"],
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
 };
+
+// The next chapter, in Bible order, that has a kids' story of its own. Null where this one has none.
+export function nextStory(book, chapter) {
+  const told = new Set(Object.values(STORIES).flat());
+  if (!told.has(`${book}.${chapter}`)) return null;
+  const from = BOOKS.findIndex(({ id }) => id === book);
+  for (const { id, chapters } of BOOKS.slice(from))
+    for (let c = id === book ? chapter + 1 : 1; c <= chapters; c++)
+      if (told.has(`${id}.${c}`)) return { book: id, chapter: c };
+  return null;
+}
 
 /* ---------- Lovely little animations for the kids' pictures ---------- */
 // Small, calm movements layered over each story picture: birds crossing the sky, butterflies,
@@ -1366,10 +1382,9 @@ function kidsStory(book, chapter) {
   // picture (js/art/storybook.js). A chapter with two stories shows both, in order, each above
   // its own caption.
   if (names.length && names.every((n) => MOVING_STORIES[n] || STORYBOOK[n])) {
-    const captions = names.map((n) => (MOVING_STORIES[n] || STORYBOOK[n]).caption);
-    const svg = names
-      .map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)))
-      .reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
+    const drawings = names.map((n) => (MOVING_STORIES[n] ? MOVING_STORIES[n].draw(key) : storybookSvg(n, ++uid)));
+    const captions = names.map((n, i) => /<!--told:(.*?)-->/.exec(drawings[i])?.[1] || (MOVING_STORIES[n] || STORYBOOK[n]).caption);
+    const svg = drawings.reduce((all, next, i) => `${all}<p class="passage-caption">${captions[i - 1]}</p>${next}`);
     return { kind: name, caption: captions.at(-1), svg };
   }
   const [caption, draw, [a, b]] = name ? STORY_ART[name] : bookScene(book);

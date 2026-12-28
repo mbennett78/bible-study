@@ -226,36 +226,43 @@ try {
     await ctx.close();
   }
   {
-    const five = ["Alder", "Birch", "Cedar", "Dogwood", "Elm"].map((name) => ({
+    const six = ["Alder", "Birch", "Cedar", "Dogwood", "Elm", "Fir"].map((name) => ({
       id: name[0],
       name,
       link: "https://a.example",
     }));
     seed.myChurch = "D"; // starred back when there was only one star
-    const { ctx, page } = await visit("ann@example.com", { churches: five });
+    const { ctx, page } = await visit("ann@example.com", { churches: six });
     delete seed.myChurch;
-    const order = async () => (await names(page)).map((n) => n[0]).join("");
-    check("a star from before still counts", (await order()) === "DABCE", await order());
-    await page.click('[data-pick="E"]');
-    await page.click('[data-pick="B"]');
+    // The first letters in order, with "|" where the line is.
+    const order = () =>
+      page.$$eval("#sundayPage :is(.ch-list strong, .ch-line)", (a) =>
+        a.map((x) => (x.matches("hr") ? "|" : x.textContent[0])).join(""),
+      );
+    check("a star from before still counts", (await order()) === "D|ABCEF", await order());
+    for (const id of ["E", "B", "F"]) await page.click(`[data-pick="${id}"]`);
     check(
-      "three can be starred, A to Z at the top, then the rest",
-      (await order()) === "BDEAC",
+      "four can be starred, A to Z above the line, with the rest below it",
+      (await order()) === "BDEF|AC",
       await order(),
     );
-    await page.click('[data-pick="A"]');
+    await page.click('[data-pick="C"]');
     check(
-      "a fourth is turned down kindly",
-      (await order()) === "BDEAC" && /three churches/.test(await page.textContent("#chStars")),
+      "a fifth is turned down kindly, right under the church they tapped",
+      (await order()) === "BDEF|AC" &&
+        /already have four/.test(await page.textContent('li:has([data-pick="C"]) .ch-full')),
     );
     await page.click('[data-pick="D"]');
+    check("taking a star off moves it below the line", (await order()) === "BEF|ACD", await order());
     await page.click('[data-pick="A"]');
-    check("taking one off makes room for another", (await order()) === "ABECD", await order());
+    check("and makes room for another", (await order()) === "ABEF|CD", await order());
     await page.reload();
     await page.waitForTimeout(900);
     await page.click(".tabbar [data-view=sermons]");
     await page.waitForTimeout(500);
-    check("the stars are kept", (await order()) === "ABECD", await order());
+    check("the stars are kept", (await order()) === "ABEF|CD", await order());
+    for (const id of ["A", "B", "E", "F"]) await page.click(`[data-pick="${id}"]`);
+    check("with no stars there's no line", (await order()) === "ABCDEF", await order());
     await ctx.close();
   }
   {

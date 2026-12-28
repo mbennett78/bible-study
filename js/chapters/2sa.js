@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_jews_jesus: { text: "What Do Jews Believe About Jesus?, My Jewish Learning", url: "https://www.myjewishlearning.com/article/what-do-jews-believe-about-jesus/" },
   web_messiah: { text: "Jewish Messianism, My Jewish Learning", url: "https://www.myjewishlearning.com/article/jewish-messianism/" },
   bergen: "Robert D. Bergen, 1, 2 Samuel, New American Commentary 7 (Broadman & Holman, 1996).",
   baldwin: "Joyce G. Baldwin, 1 and 2 Samuel, Tyndale Old Testament Commentaries (InterVarsity Press, 1988).",
@@ -116,7 +117,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     bg: [["\"The house of Your servant David\" in stone", "God promised David a lasting house, a dynasty (7:16). In 1993, a stone inscription found at Tel Dan in northern Israel, from the 800s BC, mentions a king of \"the house of David.\" It is the earliest mention of David outside the Bible.", "strong", ["bergen", "kitchen"]]],
     w: [["בַּיִת", "bayit", "H1004", "house", "A wordplay runs through the chapter. David wants to build God a house (a temple), but God says He will build David a house (a family line of kings).", ["halot", "gordon"]]],
     refs: [["LUK.1", "Luke 1:32-33", "The throne of His father David"], ["PSA.89", "Psalm 89:3-4", "I have sworn to David"], ["ACT.2", "Acts 2:29-36", "Peter on David's descendant"], ["HEB.1", "Hebrews 1:5", "I will be a Father to Him"]],
-    views: [["A king from David's family", "Jewish tradition has long hoped for the Messiah, a king from David's family. Jewish people understand that hope in different ways today, and some don't expect one particular person.", ["web_messiah"], true]],
+    views: [["What Jewish people believe about this king", "Jewish tradition has long hoped for the Messiah, a king from David's family. Jewish people don't believe that Jesus was that king. The Jewish teacher Maimonides said that the Messiah would restore David's kingdom, rebuild the temple and bring the exiles home, and that Jesus did not do these things. Today, some Jewish people don't expect one particular person. Christians believe that Jesus is the king God promised (Luke 1:32-33).", ["web_messiah", "web_jews_jesus"], true]],
   },
   8: {
     intro: "David defeats the Philistines, Moabites, Arameans, Edomites and others, and his kingdom expands. \"The LORD made David victorious wherever he went.\" He reigns with justice and righteousness for all his people. His officials are listed.",
@@ -295,6 +296,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
       ["Goliath's brother", "1 Chronicles 20:5 says Elhanan killed \"Lahmi the brother of Goliath.\" Many hold that 2 Samuel's copy lost a word in copying.", ["bergen", "kitchen"]],
       ["Another giant with the same name", "Others suggest Goliath was a family name or title, used for more than one giant from Gath.", ["baldwin"]],
     ],
+    differ: "One view says a word dropped out, and Elhanan killed Goliath's brother. The other says there was a second giant who was also called Goliath.",
     common: "Both views hold that David killed the giant of 1 Samuel 17, and that God gave David's men victory over the giants of Gath.",
     bg: [
       ["Rizpah's vigil", "Saul had broken Israel's old oath to the Gibeonites (Joshua 9). After seven of Saul's descendants were executed, Rizpah, a mother of two of them, kept watch over their bodies from the barley harvest until the rains, driving away birds and animals (21:10). Her faithfulness moved David to bury Saul's family with honor.", "good", ["bergen", "baldwin"]],
@@ -338,9 +340,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     ],
     why: "2 Samuel 24:1 says the LORD incited David to take the census, while 1 Chronicles 21:1 says Satan did. How do these fit?",
     views: [
-      ["Both true at different levels", "Many hold that God allowed Satan to tempt David as judgment on Israel, as with Job. Satan intended evil; God remained sovereign.", ["bergen", "baldwin"]],
-      ["Different emphases", "Others note that Chronicles, written later, makes clear what Samuel assumed: God permits, but evil itself comes from the tempter (James 1:13).", ["anderson", "gordon"]],
-    ],
+      ["God allowed it, and Satan did it", "Samuel tells us who was in charge, and Chronicles tells us who did the tempting. God let Satan test David, as He did with Job. Chronicles was written later and spells out what Samuel left unsaid.", ["bergen", "baldwin"]]],
     common: "All agree that David was responsible for his sin, that God does not tempt anyone to do evil, and that God showed mercy at the place where the temple would stand.",
     bg: [
       ["Araunah's threshing floor", "After the census and the plague, David bought the threshing floor of Araunah and built an altar there (24:24-25). 2 Chronicles 3:1 says Solomon built the temple on that very spot, on Mount Moriah.", "strong", ["bergen", "baldwin"]],

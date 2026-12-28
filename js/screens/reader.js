@@ -1,5 +1,5 @@
 // The reading page: opens a chapter, and cleans up its text.
-import { friend, passageStrip } from "../art/art.js";
+import { friend, nextStory, passageStrip } from "../art/art.js";
 import {
   bookNotesReady,
   loadBookNotes,
@@ -29,7 +29,7 @@ import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
-import { storyReady, turnButtons } from "./story-pages.js";
+import { nextStoryButton, storyReady, turnButtons } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
@@ -153,7 +153,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
     if (!store.get("wordTipSeen") && store.get("wordTap") !== false) {
       readerEl.insertAdjacentHTML(
         "afterbegin",
-        `<p class="word-tip">💡 Tap any word to see what it means and the ${BOOK_BY_ID[book].testament === "OT" ? "Hebrew" : "Greek"} behind it. Tap a verse number to highlight or bookmark the verse. <button type="button" class="quiet-link">Got it</button></p>`,
+        `<p class="word-tip">💡 Tap any word for its meaning, or a verse number to highlight the verse. <button type="button" class="quiet-link">Got it</button></p>`,
       );
       readerEl.querySelector(".word-tip button").addEventListener("click", () => {
         store.set("wordTipSeen", true);
@@ -355,7 +355,7 @@ export function notesFor(book, chapter) {
         ref: x.ref,
         head: x.head,
         html: x.html,
-        text: `What they share: ${ways[i].sides.share} Where they differ: ${ways[i].sides.differ} ${ways[i].sides.views.map((w) => `${w.say}.`).join(" ")}`,
+        text: `${ways[i].sides.views.map((w) => w.say.replace(/\.?$/, ".")).join(" ")} Where they agree: ${ways[i].sides.share} Where they differ: ${ways[i].sides.differ}`,
       })),
     };
     // The chapter's own views stay, unless a fuller note takes up the same question (`replaces`).
@@ -390,8 +390,9 @@ export function renderPassageArt(book, chapter) {
   const quoted = /“/.test(svg + caption)
     ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
     : "";
+  const next = nextStory(book, chapter);
   const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
-  el.innerHTML = `${svg}${turning ? turnButtons(turning[1]) : `<p class="passage-caption">${esc(caption)}</p>`}${quoted}`;
+  el.innerHTML = `${svg}${turning ? turnButtons(turning[1], next) : `<p class="passage-caption">${esc(caption)}</p>${nextStoryButton(next)}`}${quoted}`;
   el.classList.toggle(
     "pinned",
     el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,

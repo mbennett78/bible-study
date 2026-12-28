@@ -40,7 +40,13 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["2:15", "Stand firm and cling to the traditions we taught you", "\"Traditions\" here means the apostles' teaching, given by word of mouth and by letter. Believers hold on to it."],
       ["2:16", "Given us eternal comfort and good hope", "God loved us and gave eternal comfort and good hope as a gift of grace, not something earned."],
     ],
-    views: [["Who or what is the \"restrainer\" (2:6-7)?", "Some think it is the Holy Spirit working through the church. Others think it is the rule of law and government that holds back chaos. Others think it is an angel such as Michael, or the preaching of the gospel. Paul says the readers already knew what he meant, but we do not know for sure. All agree that God is in control and that Christ will defeat evil.", ["weima", "green", "fee12"]]],
+    why: "Who or what is holding back the man of lawlessness (2:6-7)?",
+    views: [
+      ["The Holy Spirit", "The Spirit, working through the church, holds evil back. Many who hold this view expect the church to be taken up before the man of lawlessness appears.", ["weima", "green", "fee12"]],
+      ["Government and law", "Rulers keep order and punish wrong (Romans 13:1-4). In Paul's day that was the Roman Empire.", ["weima", "green", "fee12"]],
+      ["An angel, or the preaching of the good news", "Some point to Michael, who guards God's people in Daniel 12:1. Others say the end waits until the good news has reached every nation (Matthew 24:14).", ["weima", "green", "fee12"]]],
+    common: "Paul's readers knew what he meant, but we don't know for sure. All agree that Christ will defeat evil.",
+    differ: "The question is what is holding evil back. The answers are the Holy Spirit, government and law, or an angel or the preaching of the good news.",
     bg: [
       ["A letter \"from us\"", "Some in Thessalonica had been upset by a message, perhaps a letter claiming to be from Paul, saying the day of the Lord had already come (2:2). That is why Paul closes by pointing to his own handwriting (3:17).", "good", ["weima", "fee12"]],
       ["Rulers who claimed to be gods", "People who heard this letter knew of rulers who had acted like gods. In 167 BC Antiochus, king of Syria, set up a pagan altar in the temple. In AD 40, only about ten years before this letter, the emperor Caligula ordered his own statue put there, and died before it was done. Who the \"man of lawlessness\" is remains debated.", "good", ["cam_2th_2"]],

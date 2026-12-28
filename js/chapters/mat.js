@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_ehrman: { text: "Bart Ehrman interviewed on NPR's Fresh Air, 2014, transcript", url: "https://www.npr.org/transcripts/300246095" },
+  web_quran_4: { text: "The Quran, chapter 4, verses 157 and 158, in English, Quran.com", url: "https://legacy.quran.com/4/157-158" },
   web_im_pilate: { text: "Inscription naming Pontius Pilate, Israel Museum, on Google Arts and Culture", url: "https://artsandculture.google.com/asset/latin-dedicatory-inscription-mentioning-pontius-pilate-the-procurator-of-judea-unknown/SgGV0ad7K8m3BQ?hl=en" },
   dict_hypocrite: { text: "Bible dictionaries on \"Hypocrite\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/h/hypocrite.htm" },
   com_matthew_6_2: { text: "Commentaries on Matthew 6:2, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/matthew/6-2.htm" },
@@ -109,6 +111,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["Added in worship", "Most textual scholars note the oldest manuscripts end at verse 13. The doxology was likely added from church worship, following David's prayer in 1 Chronicles 29:11.", ["france", "carson"]],
       ["Kept in many traditions", "Many churches keep it as a fitting, biblical close, and the King James and New King James Versions include it.", ["blomberg"]],
     ],
+    differ: "One view says Matthew did not write this ending, and churches added it as they prayed. The other keeps it as part of the prayer.",
     common: "Everyone agrees the words are true and biblical; the question is only where they first appeared.",
     refs: [["LUK.11", "Luke 11:1-4", "Teach us to pray"], ["1CH.29", "1 Chronicles 29:11", "Yours is the kingdom"], ["PHP.4", "Philippians 4:6-7", "Be anxious for nothing"], ["1TI.6", "1 Timothy 6:17-19", "Rich in good works"]],
   },
@@ -279,6 +282,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["Peter as the first leader", "Others note the wordplay (Peter, Petros; rock, petra) and see Peter himself, as the confessing apostle, as the foundation stone. In Acts he preaches first to Jews and to Gentiles.", ["france", "carson", "keener"]],
       ["Christ Himself", "Some point to passages where Christ is the cornerstone and only foundation (1 Corinthians 3:11; 1 Peter 2:4-8).", ["carson"]],
     ],
+    differ: "The question is what the rock is. One view says what Peter believed about Jesus. Another says Peter himself. The third says Jesus.",
     common: "All agree Jesus is the builder and owner of His church (\"My church\"), and that it rests on the truth that He is the Christ.",
     refs: [["MRK.8", "Mark 8:27-38", "Peter's confession"], ["JON.1", "Jonah 1:17", "The sign of Jonah"], ["EPH.2", "Ephesians 2:20", "Apostles and Christ the cornerstone"], ["1CO.3", "1 Corinthians 3:11", "No other foundation"]],
   },
@@ -409,6 +413,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["AD 70 first, then the end", "Some read verses 4-35 as mainly about AD 70, using Old Testament picture language for judgment, and verses 36 onward as about His final return.", ["france"]],
       ["Mostly the future", "Others read much of the chapter as describing a time of trouble just before Christ's return.", ["keener"]],
     ],
+    differ: "The question is how much has already happened. One view says the chapter is about AD 70 and Jesus' return together. Another says verses 4 to 35 have already happened. The third says most of it is still to come.",
     common: "All agree the temple fell as Jesus said, He will return visibly in glory, no one knows the day, and His followers should live ready and faithful.",
     bg: [
       ["The temple stones", "Herod's temple was one of the wonders of its time, built of huge white stones, some weighing many tons. In AD 70 Roman soldiers under Titus burned it. Stones thrown down from the temple walls still lie on the ancient street below, near the southwest corner of the Temple Mount.", "strong", ["france", "keener"]],
@@ -465,6 +470,9 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     ],
     w: [["Γολγοθᾶ", "Golgotha", "G1115", "Golgotha, place of a skull", "An Aramaic name meaning \"skull.\" The Latin word for skull, calvaria, gives us the name Calvary.", ["bdag", "france"]]],
     refs: [["PSA.22", "Psalm 22", "Forsaken, pierced, mocked"], ["ISA.53", "Isaiah 53:7-9", "Silent like a lamb; buried with the rich"], ["MRK.15", "Mark 15", "The crucifixion"], ["HEB.10", "Hebrews 10:19-22", "Through the veil"]],
+    views: [
+      ["What Muslims believe about the cross", "Muslims don't believe that Jesus died on the cross. The Quran says that He was not killed or crucified, that it only seemed so to the people there, and that God raised Him up to Himself. Christians believe that Jesus really died, as all four Gospels say, and that His death paid for our sins.", ["web_quran_4"], true],
+    ],
   },
   28: {
     intro: "At dawn on the first day of the week, Mary Magdalene and the other Mary come to the tomb. An earthquake; an angel rolls back the stone and sits on it, and the guards shake with fear. \"Do not be afraid... He is not here; He has risen, just as He said!\" Running to tell the disciples, the women meet Jesus Himself: \"Greetings,\" and they worship Him. The guards are paid to say the disciples stole the body. On a mountain in Galilee Jesus gives the Great Commission: \"Go and make disciples of all nations... and surely I am with you always, even to the end of the age.\"",
@@ -479,5 +487,8 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     bg: [["Women as the first witnesses", "In that culture, a woman's testimony counted for little in court. Historians note that no one inventing a story would choose women as the first witnesses, which suggests the Gospels report what happened.", "good", ["bauckham", "keener"]],
       ["The stone at the door", "Rich families around Jerusalem buried their dead in caves cut into the rock, with a stone across a low doorway. A few had a large round stone that rolled in a groove. Most had a square one that fit like a plug, which could still be rolled or pushed away. Either was too heavy to move easily, so an open tomb was a shock.", "strong", ["kloner"]]],
     refs: [["MRK.16", "Mark 16", "The resurrection"], ["LUK.24", "Luke 24", "On the road and in the room"], ["1CO.15", "1 Corinthians 15:3-8", "The witnesses"], ["ACT.1", "Acts 1:8", "To the ends of the earth"]],
+    views: [
+      ["What an agnostic historian says", "Bart Ehrman is a New Testament scholar who calls himself an agnostic. He says that some of Jesus' followers really did have visions of Him after He died, and came to believe that God had raised Him. He says that people often have visions of loved ones who have died, and he leaves open what caused these. Christians believe that Jesus rose in His body, and that the tomb was empty.", ["web_ehrman"], true],
+    ],
   },
 });

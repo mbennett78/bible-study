@@ -98,6 +98,36 @@ try {
     ["GEN", 7, "olive leaf"],
     ["GEN", 3, "serpent"],
     ["GEN", 2, "garden"],
+    ["GEN", 40, "Joseph"],
+    ["GEN", 42, "Ten"],
+    ["GEN", 43, "Joseph"],
+    ["GEN", 44, "A"],
+    ["GEN", 46, "Joseph"],
+    ["GEN", 50, "Joseph"],
+    ["GEN", 27, "Isaac"],
+    ["GEN", 29, "Rachel"],
+    ["EXO", 40, "it"],
+    ["NUM", 21, "it"],
+    ["DEU", 34, "promised"],
+    ["JOS", 2, "roof"],
+    ["JDG", 4, "help"],
+    ["1SA", 18, "David"],
+    ["1KI", 8, "watch"],
+    ["1KI", 10, "questions"],
+    ["2KI", 6, "fire"],
+    ["2KI", 19, "him"],
+    ["NEH", 8, "crowd"],
+    ["ISA", 6, "wings"],
+    ["DAN", 2, "clay"],
+    ["MAL", 3, "him"],
+    ["ACT", 7, "shines"],
+    ["ACT", 10, "listen"],
+    ["ACT", 17, "God"],
+    ["ACT", 28, "watch"],
+    ["REV", 5, "throne"],
+    ["MRK", 3, "crowd"],
+    ["JON", 3, "Nineveh"],
+    ["JON", 4, "Jonah"],
     ["LEV", 1, "lamb"],
     ["JHN", 3, "Nicodemus"],
     ["MAT", 11, "prison"],
@@ -223,6 +253,12 @@ try {
     ["ACT", 12, "prison"],
     ["ACT", 16, "Silas"],
     ["ACT", 27, "storm"],
+    ["EXO", 13, "way"],
+    ["2SA", 9, "Mephibosheth"],
+    ["PSA", 104, "cares"],
+    ["ISA", 11, "wolf"],
+    ["LUK", 13, "stands up"],
+    ["REV", 3, "knocks"],
   ];
   const cases = stories.flatMap((story) => ["no-preference", "reduce"].map((motion) => [...story, motion]));
   const next = async () => {
@@ -254,7 +290,8 @@ try {
       check(`${name}: the right story, and it fits`, fits, JSON.stringify(got));
       check(`${name}: every picture is there`, !got.missing.length, got.missing.join(" "));
       if (motion === "reduce") check(`${name}: nothing moves`, got.running === 0);
-      else check(`${name}: it plays`, got.running > (got.turns || got.pages === 1 ? 0 : 5), String(got.running));
+      else
+        check(`${name}: it plays`, got.running > (got.turns || got.pages === 1 ? 0 : 5), String(got.running));
       if (got.turns) {
         // Next goes to the end, a page at a time, and only the open page moves.
         const walk = await page.evaluate(async (quick) => {
@@ -288,14 +325,43 @@ try {
   };
   await Promise.all(Array.from({ length: 6 }, next));
 
+  // The last page leads to the next story, and it fits a small phone.
+  {
+    const { ctx, page, errors } = await open("lively", "reduce", 320, "DAN", 6);
+    const more = page.locator(".story-more");
+    check("Next story: not offered before the end", !(await more.isVisible()));
+    for (let i = 1; i < 10; i++) await page.click('[data-turn="1"]');
+    const box = await more.boundingBox();
+    check(
+      "Next story: offered on the last page",
+      box && box.x >= 0 && box.x + box.width <= 320,
+      JSON.stringify(box),
+    );
+    await more.click();
+    await page.waitForTimeout(900);
+    const label = await page.locator("#passageArt .picture-book").getAttribute("aria-label");
+    check("Next story: Daniel 6 leads to Daniel 7", label?.includes("dream"), label);
+    check("Next story: no page errors", !errors.length, errors.join(" | "));
+    await ctx.close();
+  }
+
   // A page with blood or death offers a gentler picture, and the choice is kept.
   {
     const { ctx, page } = await open("lively", "reduce", 320, "GEN", 4);
     const button = page.locator(".story-gentle");
-    const shown = () => page.evaluate(() => [...document.querySelectorAll(".pb-page.now :is(.pb-told, .pb-gentle)")].filter((e) => e.offsetParent).map((e) => e.className).join());
+    const shown = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll(".pb-page.now :is(.pb-told, .pb-gentle)")]
+          .filter((e) => e.offsetParent)
+          .map((e) => e.className)
+          .join(),
+      );
     check("Gentler picture: not offered on other pages", !(await button.isVisible()));
     await page.click('[data-turn="1"]');
-    check("Gentler picture: offered where someone dies", (await button.isVisible()) && (await shown()) === "pb-told");
+    check(
+      "Gentler picture: offered where someone dies",
+      (await button.isVisible()) && (await shown()) === "pb-told",
+    );
     await button.click();
     check("Gentler picture: one tap shows it", (await shown()) === "pb-gentle");
     const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).gentleStories);

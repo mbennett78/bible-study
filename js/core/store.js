@@ -77,7 +77,7 @@ const defaults = {
   pathStarted: {}, // { chronological: iso }
   pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
-  myChurches: null, // the ids of the churches they starred on Sermons, up to three; null before the first tap
+  myChurches: null, // the ids of the churches they starred on Sermons, up to four; null before the first tap
   myChurch: "", // the one church they could star before that; still counted until myChurches is set
   pageWidth: "medium", // narrow | medium | wide: how wide the Bible text runs on bigger screens
   uiScale: 100, // 100 | 112 | 125: bigger labels and buttons

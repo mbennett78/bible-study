@@ -22,7 +22,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
   map data. No map service or tracking.
 - **Video library and Sermons**: teachers with a video on the passage being read, by chapter
   or book, and a family's own private list of churches to watch from home.
-  Sermons play inside the app, in YouTube's own player; library videos open on their own site.
+  Videos play inside the app, in YouTube's own player, which loads only when someone taps one.
 - **Songs and radio**: hymns, a cappella singing, songs of today and children's songs, by chapter or
   topic, with favorites, the words of old hymns, and links to radio stations.
 - **Read to me**: speech synthesis with highlighting, speed control, and a single switch
@@ -43,7 +43,8 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 - **Accessibility**: text up to 36px, larger buttons, high contrast, captions while reading
   aloud, reduced motion respected, everything reachable without gestures.
 - **Looks**: twenty themes in four groups (Animated, Classic, Portrait,
-  Seasonal) with Lively, Still or Text-only pictures, and Bible stories that move in the kids' look.
+  Seasonal) with Lively, Still or Text-only pictures. The kids' look turns Bible stories into picture
+  books with Next and Back.
 
 ## How the code is organized
 
@@ -62,6 +63,7 @@ js/
   verses/           verse-by-verse notes, one file per book
   checks/           Quick check questions, one file per book
   devotionals/      devotionals and thought questions, one file per book
+img/                pictures, sorted by where they are used (see img/README.md)
 styles/             one style file per feature; layout.css loads last
 data/               Strong's numbers, cross-references and places, built by tools/
 supabase/           the back end: two small server functions and the database setup (sql/)
@@ -140,6 +142,7 @@ touched by an update ([docs/DATA-SAFETY.md](docs/DATA-SAFETY.md)).
 - [docs/DATA-SAFETY.md](docs/DATA-SAFETY.md): how everyone's place and journals survive updates
 - [docs/STUDY-GUIDELINES.md](docs/STUDY-GUIDELINES.md): the content rules for notes, intros and the helper
 - [docs/SETUP.md](docs/SETUP.md): setting up your own family's copy
+- [img/README.md](img/README.md): what each picture folder holds, and how to add a picture
 
 ## Data sources and licenses
 

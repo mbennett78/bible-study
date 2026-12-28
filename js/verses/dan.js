@@ -233,7 +233,7 @@ export default {
       text: "This king thinks that he's greater than any god. But in the end he falls, and nobody helps him.",
       sides: { ask: "Who is the king in verses 36-45?",
         share: "Christians agree that God knew about this ruler ahead of time, and that no cruel ruler lasts.",
-        differ: "Is this a king who has already come and gone, or one who is still ahead?",
+        differ: "One view says this king has come and gone. The other says he is still ahead.",
         views: [
           { say: "He is Antiochus, who lived before Jesus", why: "The verses just before are about him, and nothing says that a new king has come in.", old: [] },
           { say: "He is a last great enemy of God, still to come", why: "Some of this doesn't match what we know of Antiochus, and the next chapter speaks of the dead being raised. So they look for a ruler near the end. A few think of a Roman ruler.", old: [] },

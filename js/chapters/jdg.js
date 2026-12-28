@@ -182,6 +182,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
       ["A real sacrifice", "Many hold he did offer her, a terrible act the law forbade (Deuteronomy 12:31), showing how far Israel had fallen.", ["block", "webb"]],
       ["Lifelong service", "Others note she mourned her virginity, not her death, and suggest she was dedicated to lifelong unmarried service at the tabernacle.", ["younger"]],
     ],
+    differ: "One view says Jephthah killed his daughter. The other says she lived, and never married.",
     common: "All agree the story is a warning: God never wanted the vow, His law forbids human sacrifice, and faith does not make bargains with God.",
     bg: [["Jephthah the outcast", "Jephthah was driven from home because his mother was a harlot, and he led a band of rough men (11:1-3). When Ammon attacked, the elders begged him to return. His message to Ammon recounts Israel's history, saying Israel had lived there three hundred years (11:26).", "good", ["block", "webb"]]],
     refs: [["DEU.12", "Deuteronomy 12:31", "They even burn their sons and daughters"], ["ECC.5", "Ecclesiastes 5:2-6", "Do not be hasty in word"], ["HEB.11", "Hebrews 11:32", "Jephthah"]],

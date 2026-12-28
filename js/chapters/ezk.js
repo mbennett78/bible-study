@@ -357,6 +357,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["Fulfilled in stages", "Many note the shift from \"he\" (Nebuchadnezzar, 26:7-11) to \"they\" (many nations, 26:12), and see fulfillment in stages: Nebuchadnezzar's 13-year siege of the mainland city, then Alexander the Great in 332 BC throwing the old city's rubble into the sea to build a causeway to the island.", ["cooper", "taylor"]],
       ["A partial fulfillment Ezekiel acknowledged", "Others point out that Ezekiel himself later says Nebuchadnezzar got no reward from Tyre (29:18), and read the prophecy as poetic judgment language whose full force came over time.", ["block", "duguidE"]],
     ],
+    differ: "One view says every part came true, in stages, and Alexander finished what Nebuchadnezzar began. The other says it is poetry about judgment and was never meant to be matched detail by detail.",
     common: "All agree Tyre's proud commercial power was broken as God said, and that Ezekiel openly recorded how events unfolded.",
     bg: [
       ["Tyre, queen of the sea", "Tyre was the leading Phoenician trading city, built partly on an island just off the coast. Its merchants sailed the whole Mediterranean, sold famous purple dye and founded colonies such as Carthage. Its wealth made it proud and secure in its own eyes.", "good", ["block", "taylor"]],
@@ -391,6 +392,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["The king of Tyre in vivid imagery", "Many scholars read it as a lament over the human king, using Eden and cherub imagery to describe his privileged position and his fall through pride.", ["block", "duguidE"]],
       ["Also a picture of Satan's fall", "Many church fathers and later teachers saw behind the king the fall of Satan, since the language goes beyond any human, comparing Isaiah 14 and Luke 10:18.", ["cooper", "taylor"]],
     ],
+    differ: "One view says this is only about the king of Tyre, told in colorful language. The other says it is also about Satan, because no human king was ever in Eden.",
     common: "All agree the passage shows how pride corrupts even great gifts and leads to a fall.",
     bg: [
       ["Wiser than Daniel", "God mocks the king of Tyre: \"You are wiser than Daniel\" (28:3). Ezekiel also names Daniel with Noah and Job as righteous men (14:14). Readers differ: some take him to be Ezekiel's contemporary in Babylon, others an ancient wise man named Danel known from Canaanite poems.", "good", ["block", "duguidE"]],
@@ -525,6 +527,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["A future literal battle", "Some read it as a specific future invasion of Israel by a northern coalition before or during the end times, often linked to Revelation's timeline.", ["cooper"]],
       ["A symbolic picture of God's final victory", "Others read Gog as a symbol of all the forces that oppose God's people, gathered in one great final attack and defeated, as Revelation 20:8 uses \"Gog and Magog\" for the nations of the whole earth.", ["block", "taylor", "duguidE"]],
     ],
+    differ: "One view expects a real war against Israel in the future. The other says Gog stands for everyone who fights God, and no single war is meant.",
     common: "All agree that God will protect His people and finally defeat every enemy, so that all nations will know He is the LORD.",
     bg: [
       ["Gog and Magog", "Magog is named as a son of Japheth in Genesis 10:2, a people of the far north. Some scholars connect Gog with Gyges, a seventh-century king of Lydia. Translations also differ over \"Rosh\": a title, \"chief prince,\" or the name of a place. Readers differ on how the whole prophecy will be fulfilled.", "good", ["block", "taylor", "cooper"]],
@@ -554,6 +557,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["A future temple", "Some expect a literal temple to be built in a future age, with these chapters as its blueprint.", ["cooper"]],
       ["A picture of God dwelling with His people", "Many read the vision as symbolic, using the familiar language of temple and land to show perfect worship and God's presence fulfilled in Christ and the church and finally in the new creation, which Revelation 21-22 describes with Ezekiel's images.", ["block", "taylor", "duguidE"]],
     ],
+    differ: "One view says this temple will really be built one day. The other says it never will be, because it is a picture of God living with His people.",
     common: "All agree the vision promises that God's glory will return and dwell with a cleansed, restored people, and that life will flow from His presence.",
     bg: [
       ["The long cubit", "The guide's rod measured six long cubits, each a cubit plus a handbreadth (40:5), about 20.5 inches instead of the common 17.5. The same royal cubit was used in Egypt. Ezekiel's temple vision is full of exact numbers that stress order and holiness.", "good", ["block", "kitchen"]],
