@@ -63,6 +63,21 @@ test("where Christians differ he gives passages or names every view, and never n
   assert.ok(views.match(/•/g).length >= 3, views);
 });
 
+test("comments on a passage are never listed as differing views", async () => {
+  const about = (items) =>
+    bankAnswer("What do scholars say about this chapter?", {
+      here: { book: "GEN", chapter: 24 },
+      notesFor: async () => ({ sections: [{ id: "views", items }], sources: {} }),
+      loadPlaces: async () => [],
+    });
+  const comment = { ref: "24:1-9", head: "The oath", voice: true, agree: "God keeps His promise." };
+  const both = await about([{ head: "One view", text: "It says this." }, comment]);
+  assert.match(both.say, /• One view/);
+  assert.doesNotMatch(both.say, /The oath/);
+  assert.match((await about([comment])).say, /most Christians agree[^]*24:1-9, The oath: God keeps/);
+  assert.equal(await about([{ ...comment, agree: "" }]), null);
+});
+
 test("when nothing saved fits he has no answer, rather than a wrong one", async () => {
   for (const q of [
     "how do I bake bread?",
