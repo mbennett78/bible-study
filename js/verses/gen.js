@@ -3,6 +3,7 @@ export default {
   1: [
     { v: [1, 5], head: "In the beginning",
       text: "The Bible doesn't argue that God is real. It simply starts with Him. He spoke, and there was light.",
+      agree: "God was there before anything else, and He made everything.",
       old: [
         ["moody", "\"The Bible opens without an apology.\""],
         ["spurgeon", "He wanted people to enjoy the light and \"see more of God in it and by it.\""],
@@ -36,6 +37,7 @@ export default {
     },
     { v: [18, 25], head: "It isn't good to be alone",
       text: "None of the animals is the right partner for the man, so God makes the woman. They belong together.",
+      agree: "People were made to love and need each other.",
       old: [
         ["gill", "Being alone was \"not pleasant and comfortable to himself.\""],
         ["moody", "She was taken \"from near his heart so that he should love and cherish her.\""],
@@ -53,6 +55,7 @@ export default {
     },
     { v: [8, 13], head: "Where are you?",
       text: "God comes looking for them. Adam blames Eve, and Eve blames the snake.",
+      agree: "God asked, even though He already knew.",
       old: [
         ["gill", "God asked, but \"not as ignorant of the place where he was.\""],
       ],
@@ -80,6 +83,7 @@ export default {
     },
     { v: [9, 16], head: "Am I my brother's keeper?",
       text: "God asks Cain where Abel is. Even after what Cain did, God puts a mark on him to keep him safe.",
+      agree: "God's question was meant to make Cain think.",
       old: [
         ["gill", "The question was asked \"to touch his conscience.\""],
       ],
@@ -99,6 +103,7 @@ export default {
     },
     { v: [21, 24], head: "Enoch walked with God",
       text: "The others on the list all died. Enoch walked with God, and God took him.",
+      agree: "Walking with God is something that we do all our lives.",
       old: [
         ["moody", "\"Walking with God is a condition of life consistently lived through years.\""],
       ],
@@ -142,6 +147,7 @@ export default {
   8: [
     { v: [1, 14], head: "God remembered Noah",
       text: "The rain stops. Noah sends out a raven and a dove, and the dove comes back with a green olive leaf.",
+      agree: "\"Remembered\" doesn't mean that God had forgotten.",
       old: [
         ["gill", "When it says that God remembered, it's \"not that God had forgotten Noah.\""],
         ["spurgeon", "\"Noah has been looking out for his dove all day long, and is ready to receive her.\""],
@@ -150,6 +156,7 @@ export default {
     },
     { v: [15, 22], head: "The first thing Noah did",
       text: "Noah steps out and thanks God. God promises that summer and winter, and day and night, will keep coming.",
+      agree: "Noah worshiped God first.",
       old: [
         ["gill", "\"Noah's view was to renew the worship of God.\""],
         ["moody", "After the flood, Noah built an altar first. So \"there was a church before there was a house.\""],
@@ -219,6 +226,7 @@ export default {
   13: [
     { v: [1, 13], head: "You choose first",
       text: "Abram and Lot have too many animals for one place. Abram lets Lot pick first, and Lot takes the best-looking land, near Sodom.",
+      agree: "Abram let Lot choose, because he wanted peace and he trusted God.",
       old: [
         ["gill", "\"This was an instance of the peaceable disposition of Abram.\""],
         ["moody", "\"A great estate, but bad neighbors.\""],
@@ -246,6 +254,7 @@ export default {
   15: [
     { v: [1, 6], head: "Count the stars",
       text: "Abram still has no child. God shows him the stars and says that his family will be like that. Abram believes Him.",
+      agree: "Abram believed God, and that means he trusted Him.",
       old: [
         ["gill", "\"This is the first time we read of believing.\""],
       ],
@@ -263,6 +272,7 @@ export default {
     },
     { v: [7, 16], head: "The God who sees me",
       text: "God finds Hagar by a spring. She gives Him a name that means \"the God who sees.\"",
+      agree: "God sees us, and He cares.",
       old: [
         ["gill", "Hagar had been alone in the desert. Now \"she perceived by experience his eye was upon her wherever she was.\""],
       ],
@@ -287,6 +297,7 @@ export default {
   18: [
     { v: [1, 15], head: "Three visitors",
       text: "Abraham runs to welcome three strangers and gives them a big meal. One of them says that Sarah will have a son, and this time she laughs.",
+      agree: "Abraham was quick to welcome his visitors.",
       old: [
         ["gill", "He hurried \"to show how ready he was to entertain them.\""],
         ["moody", "\"Abraham took God at his word, and so he became the friend of God.\""],
@@ -308,6 +319,7 @@ export default {
     },
     { v: [15, 29], head: "Don't look back",
       text: "Lot is slow to go, so the angels take him by the hand. The city is destroyed, and Lot's wife looks back.",
+      agree: "It was hard for Lot's family to leave.",
       old: [
         ["gill", "Leaving \"was a temptation to her to look back.\""],
       ],
@@ -334,6 +346,7 @@ export default {
   21: [
     { v: [1, 7], head: "Isaac at last",
       text: "God keeps His promise, and Sarah has a baby. She laughs again, and this time it's for joy.",
+      agree: "Only God could do this, and He kept His promise.",
       old: [
         ["gill", "God \"is always faithful to his word.\""],
         ["spurgeon", "It was beyond the power of nature that \"aged Sarah should be honoured with a son.\""],
@@ -341,6 +354,7 @@ export default {
     },
     { v: [8, 21], head: "Water in the desert",
       text: "Hagar and Ishmael are sent away and run out of water. God hears the boy crying and shows Hagar a well.",
+      agree: "God cared about Ishmael too.",
       old: [
         ["gill", "God \"regards the prayer of the destitute.\""],
       ],
@@ -380,6 +394,7 @@ export default {
   23: [
     { v: [1, 9], head: "Abraham cries",
       text: "Sarah dies, and Abraham cries for her. He asks to buy a cave to bury her in.",
+      agree: "Abraham was really sad. It's all right to cry.",
       old: [
         ["gill", "He came \"to indulge his passion of grief and sorrow for her.\""],
       ],
@@ -407,6 +422,7 @@ export default {
     },
     { v: [62, 67], head: "Isaac and Rebekah",
       text: "Isaac is out in the field when the camels come. He marries Rebekah, and he loves her.",
+      agree: "Isaac loved Rebekah, and she comforted him.",
       old: [
         ["gill", "He loved her \"as a man ought to love his wife.\""],
       ],
@@ -437,6 +453,7 @@ export default {
     },
     { v: [12, 25], head: "Isaac keeps digging",
       text: "People keep taking his wells, and Isaac moves on and digs another one. In the end there is room for everyone.",
+      agree: "God took care of Isaac and made room for him.",
       old: [
         ["gill", "Isaac gave the well a name that means \"room,\" \"for now hath the Lord made room for us.\""],
       ],
@@ -469,6 +486,7 @@ export default {
     },
     { v: [10, 22], head: "A stairway to heaven",
       text: "Jacob is alone and uses a stone for a pillow. In a dream he sees angels going up and down, and God promises to stay with him.",
+      agree: "God came to Jacob when he wasn't expecting it.",
       old: [
         ["gill", "Jacob was surprised, because \"he did not think or expect to meet with God in such a place.\""],
         ["moody", "\"None of the angels on the ladder stood still.\""],
@@ -528,6 +546,7 @@ export default {
   32: [
     { v: [1, 21], head: "Jacob is afraid",
       text: "Esau is coming with four hundred men. Jacob prays, and he reminds God of what He promised.",
+      agree: "Jacob knew that he hadn't earned God's kindness.",
       old: [
         ["spurgeon", "\"He was holding God to His word.\""],
         ["gill", "Jacob felt that \"he was not worthy of the least mercy and favour that had been bestowed upon him.\""],
@@ -536,6 +555,7 @@ export default {
     },
     { v: [22, 32], head: "Wrestling until morning",
       text: "Jacob wrestles all night and won't let go until he is blessed. He gets a new name, Israel, and he walks away with a limp.",
+      agree: "God keeps working with people who aren't perfect.",
       old: [
         ["moody", "\"On this side of eternity we shall never be perfect.\""],
       ],
@@ -599,6 +619,7 @@ export default {
   37: [
     { v: [1, 11], head: "A coat and two dreams",
       text: "Jacob loves Joseph best and gives him a special coat. Joseph tells his brothers that he dreamed they bowed to him, and they hate him for it.",
+      agree: "Having a favorite child hurt this family.",
       old: [
         ["mcgserm", "Many a family trouble \"is traceable to jealousy springing from parental partiality.\""],
         ["gill", "Jacob remembered the dream: \"he laid it up in his mind and kept it there.\""],
@@ -631,6 +652,7 @@ export default {
   39: [
     { v: [1, 18], head: "Joseph says no",
       text: "Joseph works hard, and his master trusts him. His master's wife wants him to do wrong, and he runs. She lies about him.",
+      agree: "Joseph did what was right, even when it was hard.",
       old: [
         ["mcgserm", "He pictured Joseph saying, \"I will do my duty like a man.\""],
         ["moody", "\"It is Joseph who blesses the house of Potiphar.\""],
@@ -639,6 +661,7 @@ export default {
     },
     { v: [19, 23], head: "God was with him in jail",
       text: "Joseph did the right thing and still went to jail. God was with him there.",
+      agree: "Joseph did his best, and God helped him.",
       old: [
         ["mcgserm", "He pictured Joseph saying, \"I will be the best prisoner in this jail.\""],
         ["gill", "\"God so wrought upon the heart of this man\" that the jailer was kind."],
@@ -655,6 +678,7 @@ export default {
     },
     { v: [20, 23], head: "Forgotten",
       text: "The dreams come true, just as Joseph said. The man he helped goes home and forgets all about him.",
+      agree: "God had not forgotten Joseph. He was working in His own time.",
       old: [
         ["mcgserm", "Even being forgotten \"was a necessary link in the chain.\""],
         ["moody", "\"God will answer your cry in His own good time.\""],
@@ -664,6 +688,7 @@ export default {
   41: [
     { v: [1, 36], head: "Pharaoh's dream",
       text: "Two years later Pharaoh dreams of fat cows and skinny ones. Joseph says that he can't explain dreams, but God can.",
+      agree: "Joseph gave God the credit.",
       old: [
         ["mcgserm", "A young person like Joseph \"is like a cork; you may press it under the water, but it will soon pop up again.\""],
         ["gill", "Joseph knew that \"what he had was a gift of God.\""],
@@ -702,6 +727,7 @@ export default {
     },
     { v: [15, 34], head: "Dinner with Joseph",
       text: "Joseph sees Benjamin and hurries out of the room to cry. Then he seats all the brothers in order of age, and they can't work out how he knew.",
+      agree: "Joseph loved Benjamin so much that he cried.",
       old: [
         ["gill", "He found \"a proper place to vent his passion in tears of joy.\""],
       ],
@@ -716,6 +742,7 @@ export default {
     },
     { v: [18, 34], head: "Take me instead",
       text: "Judah was the one who said to sell Joseph. Now he offers to be a slave so that Benjamin can go home. He has changed.",
+      agree: "Judah had changed. Now he would give himself up for his brother.",
       old: [
         ["mcgserm", "\"What a change!\""],
         ["gill", "He \"became the surety\" for his brother."],
@@ -744,6 +771,7 @@ export default {
   46: [
     { v: [1, 7], head: "Don't be afraid to go",
       text: "Jacob stops to worship, and God tells him that He will go with him to Egypt.",
+      agree: "God took care of the family in Egypt.",
       old: [
         ["gill", "With God beside him \"he had nothing to fear from any quarter.\""],
       ],
@@ -761,6 +789,7 @@ export default {
   47: [
     { v: [1, 12], head: "Jacob blesses the king",
       text: "Pharaoh gives the family good land, and an old shepherd blesses the most powerful man in Egypt.",
+      agree: "Jacob had lived a long life, and much of it was hard.",
       old: [
         ["gill", "\"Jacob's life was very emphatically and literally a pilgrimage.\""],
       ],
@@ -795,6 +824,7 @@ export default {
     },
     { v: [13, 28], head: "A blessing for each one",
       text: "Joseph is called a fruitful branch that grows over the wall.",
+      agree: "God was the one who helped Joseph.",
       old: [
         ["moody", "\"If we are overflowing, the world around will get some of the benefit.\""],
         ["spurgeon", "He asked how Joseph stood up to temptation, and answered, \"Because God gives him aid.\""],

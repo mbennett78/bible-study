@@ -22,6 +22,7 @@ export default {
   2: [
     { v: [1, 10], head: "A baby in a basket",
       text: "A mother hides her baby in a basket on the river, and his big sister watches. Pharaoh's own daughter finds him and saves him. She names him Moses.",
+      agree: "His mother trusted God to take care of him.",
       old: [
         ["moody", "His mother laid the basket by the river, \"but first she laid it on the heart of God.\""],
         ["gill", "She was \"committing it to the care and providence of God.\""],
@@ -29,6 +30,7 @@ export default {
     },
     { v: [11, 15], head: "Moses makes a terrible mistake",
       text: "Moses sees a slave being beaten, and he kills the man who did it. Then he has to run for his life.",
+      agree: "Moses acted too fast, and he had to learn God's way of doing it.",
       old: [
         ["moody", "\"Rashness makes work for repentance.\""],
       ],
@@ -78,6 +80,7 @@ export default {
     },
     { v: [10, 17], head: "Moses asks God to send someone else",
       text: "Moses says he isn't a good speaker. God made his mouth and will help him talk. God is upset, but He sends Aaron to help him too.",
+      agree: "God can use people who feel weak.",
       old: [
         ["gill", "God \"did not reject him from his service as he might have done.\""],
       ],
@@ -226,6 +229,7 @@ export default {
   12: [
     { v: [1, 13], head: "The Passover lamb",
       text: "Each family puts a lamb's blood around the door. Death will pass over that house. The people eat dressed and ready to go.",
+      agree: "The lamb kept the people safe, and it points to Jesus.",
       old: [
         ["moody", "\"The blood of the lamb was safety.\""],
       ],
@@ -286,6 +290,7 @@ export default {
   15: [
     { v: [1, 21], head: "A song of thanks",
       text: "Moses and the people sing about what God did. Miriam leads the women with tambourines and dancing.",
+      agree: "God had saved them, so they sang.",
       old: [
         ["moody", "\"There was no song in Egypt.\""],
         ["gill", "God \"is not only their Saviour, but salvation itself.\""],
@@ -352,6 +357,7 @@ export default {
     },
     { v: [13, 27], head: "Good advice",
       text: "Moses is trying to do everything alone, and he's worn out. Jethro tells him to choose good people to help. Moses listens.",
+      agree: "It was good advice, and it let other people help.",
       old: [
         ["gill", "Moses \"judged it good advice, and determined to follow it.\""],
         ["moody", "He had been \"letting the talents of others lie idle.\""],
@@ -470,6 +476,7 @@ export default {
   25: [
     { v: [1, 9], head: "Gifts from the heart",
       text: "God asks for gifts to build Him a tent, but only from people who want to give. He wants to live among His people.",
+      agree: "God wants gifts that people are glad to give.",
       old: [
         ["gill", "\"God loves a cheerful giver.\""],
         ["moody", "God's house uses \"only willing hands to carry out God's plans.\""],
@@ -513,6 +520,7 @@ export default {
   27: [
     { v: [1, 8], head: "The altar",
       text: "This is the first thing people see when they come in. It is where sacrifices are burned.",
+      agree: "The altar helps us to understand Jesus and the cross.",
       old: [
         ["gill", "He saw the altar as a picture \"of Christ himself.\""],
       ],
@@ -587,6 +595,7 @@ export default {
   31: [
     { v: [1, 11], head: "God gives people talents",
       text: "God chooses Bezalel by name and fills him with His Spirit, so he can make beautiful things. Art and good work can be ways to serve God.",
+      agree: "When God gives people work, He helps them to do it.",
       old: [
         ["gill", "\"God never calls any to any work or service of his but he qualifies for it.\""],
       ],
@@ -662,6 +671,7 @@ export default {
     },
     { v: [20, 29], head: "Everyone brings something",
       text: "Men and women bring gold, yarn, wood, jewels and oil. They all give because they want to.",
+      agree: "God welcomes any gift that is given gladly.",
       old: [
         ["gill", "\"God loves a willing and cheerful giver.\""],
       ],
@@ -677,6 +687,7 @@ export default {
   36: [
     { v: [1, 7], head: "Too many gifts!",
       text: "The people give so much that Moses has to tell them to stop.",
+      agree: "The workers and Moses were honest about having enough.",
       old: [
         ["gill", "The workers \"agree as one man to let Moses know how the state of things was.\""],
       ],
@@ -716,6 +727,7 @@ export default {
     },
     { v: [32, 43], head: "The work is done",
       text: "Moses looks at everything. They did it right, and he blesses them.",
+      agree: "The people did just what God had asked.",
       old: [
         ["gill", "They did it \"just as they were ordered and directed.\""],
       ],

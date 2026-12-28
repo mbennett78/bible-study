@@ -14,6 +14,7 @@ export default {
   2: [
     { v: [1, 12], head: "God's chosen King",
       text: "Kings and nations want to be free of God, and He isn't worried. He has already chosen His King. The New Testament says that this King is Jesus (Acts 13:33).",
+      agree: "God has already chosen His King, and people are safe with Him.",
       old: [
         ["spurgeon", "\"In him is Zion's best safeguard.\""],
         ["rotherham", "God isn't worried, because \"he has already installed his King on Zion his holy mountain!\""],
@@ -24,6 +25,7 @@ export default {
   3: [
     { v: [1, 8], head: "I slept well",
       text: "David is running away from his own son, and people say that God won't help him. He prays, lies down and goes to sleep. God keeps him safe.",
+      agree: "God protects His people, so they don't have to be afraid.",
       old: [
         ["spurgeon", "\"We need not fear a frowning world while we rejoice in a prayer-hearing God.\""],
         ["rotherham", "\"He can by faith behold Jehovah about him as a shield.\""],
@@ -44,6 +46,7 @@ export default {
   5: [
     { v: [1, 12], head: "A prayer for the morning",
       text: "David prays first thing in the morning and then waits to see what God will do. He asks God to show him the right way, because some people are lying about him.",
+      agree: "The morning is a good time to pray.",
       old: [
         ["spurgeon", "\"Let us give to God the mornings of our days and the morning of our lives.\""],
         ["rotherham", "\"The danger prompting the prayer was evidently most serious.\""],
@@ -54,6 +57,7 @@ export default {
   6: [
     { v: [1, 10], head: "Crying all night",
       text: "David is sick and sad, and he has cried until his bed is wet. By the end he is sure that God heard him.",
+      agree: "God hears us, even when we're crying too hard to talk.",
       old: [
         ["spurgeon", "\"Is it not sweet to believe that our tears are understood even when words fail!\""],
         ["rotherham", "\"Somehow, the petitioner knows in a moment that he is heard.\""],
@@ -94,6 +98,7 @@ export default {
   10: [
     { v: [1, 18], head: "Why do You stand far away?",
       text: "Bullies hurt poor people and think that God can't see. The writer asks God to do something, and he remembers that God does see. He helps children who have no father.",
+      agree: "God can seem far away, but He hasn't forgotten people who are hurting.",
       old: [
         ["spurgeon", "\"We are never safe, save when the Lord is with us.\""],
         ["gill", "People who are hurting may feel forgotten, but they aren't. \"This prayer for the humble is a prayer of faith.\""],
@@ -104,6 +109,7 @@ export default {
   11: [
     { v: [1, 7], head: "Don't fly away",
       text: "Friends tell David to run to the mountains like a bird. He says that he's already safe with God, who sees everything.",
+      agree: "God is near, even when everything around us shakes.",
       old: [
         ["spurgeon", "\"The God of the believer is never far from him.\""],
         ["gill", "It will \"encourage the saints' trust and confidence in him.\""],
@@ -123,6 +129,7 @@ export default {
   13: [
     { v: [1, 6], head: "How long?",
       text: "David asks \"How long?\" four times. He feels forgotten. He tells God all about it, and he ends up singing.",
+      agree: "The psalm starts out sad, and it ends with trust.",
       old: [
         ["spurgeon", "\"Above all, can Jehovah's heart forget his own beloved child?\""],
         ["rotherham", "The psalm starts out sad, but by the end \"he is letting his heart ascend to the altitude of joy.\""],
@@ -143,6 +150,7 @@ export default {
   15: [
     { v: [1, 5], head: "Who can live near God?",
       text: "Someone who tells the truth, doesn't gossip, keeps promises even when it's hard, and is fair with money.",
+      agree: "It matters how we live and how we treat people.",
       old: [
         ["spurgeon", "\"God's house is a hive for workers, not a nest for drones.\""],
         ["moody", "This is about doing what is right \"in word, act, and thought.\""],
@@ -153,6 +161,7 @@ export default {
   16: [
     { v: [1, 11], head: "God is all I need",
       text: "David is happy with what God gives him. He believes that God won't leave him in the grave. Peter says that these words came true when Jesus rose (Acts 2:25-31).",
+      agree: "God is all we need.",
       old: [
         ["spurgeon", "\"Faith gives us living joy, and bestows dying rest.\""],
         ["rotherham", "\"Jehovah is his portion and in his portion he delights.\""],
@@ -163,6 +172,7 @@ export default {
   17: [
     { v: [1, 15], head: "Hide me under Your wings",
       text: "David asks God to keep him safe, the way a bird hides its babies. He looks forward to seeing God.",
+      agree: "God cares about His people and keeps them close.",
       old: [
         ["spurgeon", "\"Let the lion spring upon us, if Jehovah steps between we need no better defence.\""],
       ],
@@ -226,6 +236,7 @@ export default {
   22: [
     { v: [1, 21], head: "Why have You left me?",
       text: "David feels alone, and people make fun of him. Jesus said the first line on the cross (Matthew 27:46). Christians see Jesus in many of these lines, such as the one about the soldiers sharing His clothes.",
+      agree: "This psalm tells us about Jesus on the cross.",
       old: [
         ["spurgeon", "\"We have followed him through the gloom, let us attend him in the returning light.\""],
         ["rotherham", "\"The Sufferer feels himself to be forsaken.\""],
@@ -243,6 +254,7 @@ export default {
   23: [
     { v: [1, 6], head: "The Lord is my shepherd",
       text: "God takes care of us like a shepherd with his sheep. He gives us food and rest, and He stays with us in the dark places. Then He's like a friend who has set the table and is glad that we came.",
+      agree: "The Lord takes care of us, in life and in death.",
       old: [
         ["spurgeon", "\"We go through the dark tunnel of death and emerge into the light of immortality.\""],
         ["rotherham", "\"Still he is with me, my companion as well as my guide.\""],
@@ -304,6 +316,7 @@ export default {
   28: [
     { v: [1, 9], head: "Please don't be silent",
       text: "David begs God to answer, and then he thanks Him for hearing. God carries His people like a shepherd.",
+      agree: "People who trust God find help.",
       old: [
         ["spurgeon", "\"Faith must come before help, but help will never be long behind.\""],
         ["rotherham", "\"The feeling for the personality of Jehovah is intense.\""],
@@ -315,6 +328,7 @@ export default {
   29: [
     { v: [1, 11], head: "A thunderstorm",
       text: "Seven times David says \"the voice of the LORD.\" The storm shakes the trees. At the end God gives His people strength and peace.",
+      agree: "A thunderstorm shows us how mighty God is.",
       old: [
         ["spurgeon", "\"If his voice be thus mighty, what must his hand be!\""],
         ["rotherham", "\"The thunder of the tempest is his voice.\""],
@@ -351,6 +365,7 @@ export default {
   32: [
     { v: [1, 11], head: "I told God",
       text: "When David hid what he had done, he felt sick inside. When he told God, God forgave him. He tells us not to be stubborn like a mule.",
+      agree: "It's good to tell God what we did wrong and to be forgiven.",
       old: [
         ["spurgeon", "\"He who is saved from sin has no need to fear anything else.\""],
         ["moody", "He counted \"seven steps to blessedness of forgiven sin,\" from admitting it to joy."],
@@ -419,6 +434,7 @@ export default {
   38: [
     { v: [1, 22], head: "Too heavy for me",
       text: "David is sick, and he is sorry about what he did. He says that it's like carrying something much too heavy. He tells God everything.",
+      agree: "The writer is sorry for his sin, and he still hopes in God.",
       old: [
         ["spurgeon", "\"A man is near to the end of his trouble when he comes to an end with his sins.\""],
         ["gill", "It was \"a godly sorrow, a sorrow for sin.\""],
@@ -466,6 +482,7 @@ export default {
   42: [
     { v: [1, 11], head: "As thirsty as a deer",
       text: "The writer is far from God's house, and he misses it. He talks to himself: \"Why are you downcast, O my soul?\" Then he answers, \"Hope in God.\"",
+      agree: "When we're sad, we can tell God and keep on hoping in Him.",
       old: [
         ["spurgeon", "\"David talks like a sick child to its mother, and we should learn to imitate him.\""],
         ["rotherham", "\"To thirst for God as a living God, we must first know him to be such.\""],
@@ -477,6 +494,7 @@ export default {
   43: [
     { v: [1, 5], head: "Send Your light",
       text: "This goes with Psalm 42. He asks God to send light and truth to lead him home.",
+      agree: "God is our strength when there is trouble all around.",
       old: [
         ["spurgeon", "\"One good word from God outweighs ten thousand railing speeches of men.\""],
         ["gill", "God \"was the strength of his heart, life and salvation.\""],
@@ -517,6 +535,7 @@ export default {
   47: [
     { v: [1, 9], head: "Clap your hands!",
       text: "God is King of the whole earth. It's a happy, noisy song with shouting and trumpets.",
+      agree: "The whole world can praise God.",
       old: [
         ["spurgeon", "\"He never ceases to be good, let us never cease to be grateful.\""],
         ["rotherham", "\"Jehovah is their overlord.\""],
@@ -537,6 +556,7 @@ export default {
   49: [
     { v: [1, 20], head: "You can't take it with you",
       text: "Rich people and poor people all die, and nobody can pay God to live forever. But the writer says that God will take him.",
+      agree: "Money can't save anyone, but God can.",
       old: [
         ["spurgeon", "\"Our Elder Brother has given to God a ransom, and we are the redeemed of the Lord.\""],
         ["rotherham", "He isn't afraid, and \"the poet counsels others to be equally bold.\""],
@@ -548,6 +568,7 @@ export default {
   50: [
     { v: [1, 15], head: "God doesn't need your cows",
       text: "God owns all the animals on all the hills. He doesn't need presents from us. He wants us to thank Him and to call Him when we're in trouble.",
+      agree: "God doesn't need our gifts. He wants us to be thankful.",
       old: [
         ["spurgeon", "\"Even if God cared for these things, he could supply himself.\""],
         ["rotherham", "\"What he desires is men's gratitude.\""],
@@ -564,6 +585,7 @@ export default {
   51: [
     { v: [1, 19], head: "Make my heart clean",
       text: "David did something terrible (2 Samuel 11). He doesn't make excuses. He asks God to wash him and give him a new heart. God doesn't turn away someone who is truly sorry.",
+      agree: "We can ask God to forgive us and to make our hearts clean.",
       old: [
         ["spurgeon", "\"When we deal seriously with our sin, God will deal gently with us.\""],
         ["rotherham", "\"His need is for a heart — mind, inner man — that is pure.\""],
@@ -616,6 +638,7 @@ export default {
   56: [
     { v: [1, 13], head: "When I'm afraid",
       text: "David is afraid, and he trusts God anyway. He says that God keeps all his tears in a bottle.",
+      agree: "When we're afraid, we can trust God.",
       old: [
         ["spurgeon", "\"Unregenerate fear drives from God, gracious fear drives to him.\""],
         ["moody", "\"Fear should lead to faith.\""],
@@ -626,6 +649,7 @@ export default {
   57: [
     { v: [1, 11], head: "Hiding in a cave",
       text: "David hides from Saul in a cave, and he sings there. He wants to wake up the morning with his song.",
+      agree: "God is a safe place to hide.",
       old: [
         ["spurgeon", "\"When we are under the divine shadow, the passing over of trouble cannot harm us.\""],
         ["rotherham", "\"He is not in a fighting mood.\""],
@@ -655,6 +679,7 @@ export default {
   60: [
     { v: [1, 12], head: "We lost",
       text: "It's been a hard war, and it feels as if God has left them. They ask Him to come back, because people can't help them the way that God can.",
+      agree: "The people can't win without God.",
       old: [
         ["spurgeon", "\"God with us is better than strong battalions.\""],
       ],
@@ -674,6 +699,7 @@ export default {
   62: [
     { v: [1, 12], head: "Only God",
       text: "David waits quietly for God. People can let you down, and so can money. God is strong, and He is kind.",
+      agree: "God is the one to trust, in good times and hard times.",
       old: [
         ["spurgeon", "\"We should trust when we can see, as well as when we are utterly in the dark.\""],
         ["moody", "We say that somebody owns millions, but \"most frequently the millions own the man.\""],
@@ -695,6 +721,7 @@ export default {
   64: [
     { v: [1, 10], head: "Words like arrows",
       text: "People are saying cruel things in secret. God hears them, and their words will come back to them.",
+      agree: "We can take our worries to God.",
       old: [
         ["spurgeon", "\"However, in all cases, let us fly to the Lord for help.\""],
       ],
@@ -724,6 +751,7 @@ export default {
   67: [
     { v: [1, 7], head: "So everyone will know",
       text: "They ask God to bless them so that people everywhere will know Him.",
+      agree: "God blesses His people so that the whole world will know Him.",
       old: [
         ["spurgeon", "\"We are blessed for the sake of others as well as ourselves.\""],
         ["rotherham", "\"His way is seen in his dealings with the nation of Israel.\""],
@@ -800,6 +828,7 @@ export default {
     },
     { v: [15, 28], head: "Then I understood",
       text: "He goes to God's house, and he sees how the story ends. God is holding his hand. Being near God is enough.",
+      agree: "Being near God helped the writer to understand.",
       old: [
         ["spurgeon", "\"Our former mistakes are a blessing, when they drive us to this.\""],
         ["rotherham", "\"Perfect love to a perfect God gives the victory.\""],
@@ -810,6 +839,7 @@ export default {
   74: [
     { v: [1, 23], head: "They burned the temple",
       text: "Enemies have broken and burned God's house. The people ask Him how long it will be. They remember that He made the day, the night, the summer and the winter.",
+      agree: "Remembering what God has done helps us when times are hard.",
       old: [
         ["spurgeon", "\"Our faith as to the present is revived by glad memories of the past.\""],
         ["gill", "God \"gives both the light of grace and glory to his people.\""],
@@ -820,6 +850,7 @@ export default {
   75: [
     { v: [1, 10], head: "God decides",
       text: "God picks the right time to judge. People shouldn't show off, because He is the one who puts one person down and lifts another up.",
+      agree: "God holds things steady, and He judges fairly.",
       old: [
         ["spurgeon", "\"How calm is he, how quiet are his words, yet how divine the rebuke.\""],
         ["rotherham", "When everything shakes, God holds it steady. \"He has adjusted the pillars of the social structure.\""],
@@ -830,6 +861,7 @@ export default {
   76: [
     { v: [1, 12], head: "The fighting stops",
       text: "God breaks the arrows and the swords. When He stands up to save people who are hurting, everything goes quiet.",
+      agree: "God takes care of His people.",
       old: [
         ["spurgeon", "\"He who saves his people is the same God who overthrew their enemies.\""],
       ],
@@ -839,6 +871,7 @@ export default {
   77: [
     { v: [1, 20], head: "I couldn't sleep",
       text: "Asaph is so upset that he can't talk. He wonders if God has stopped being kind. Then he makes himself remember what God did at the sea.",
+      agree: "It's all right to ask God hard questions.",
       old: [
         ["spurgeon", "\"He drove his foes before him, but went before his people.\""],
         ["rotherham", "\"He can at least ask questions.\""],
@@ -878,6 +911,7 @@ export default {
   80: [
     { v: [1, 19], head: "Bring us back",
       text: "Israel is like a vine that God planted, and now the wall around it is broken. Three times they ask God to bring them back and smile at them again.",
+      agree: "Only God could bring the people back.",
       old: [
         ["spurgeon", "\"Men can do little with their arm, but God can do all things with a glance.\""],
         ["gill", "Help \"must be effected by the grace of God.\""],
@@ -917,6 +951,7 @@ export default {
   84: [
     { v: [1, 12], head: "I'd rather be at the door",
       text: "The writer misses God's house. Even little birds have a nest there! One day there is better than a thousand anywhere else.",
+      agree: "Being near God is better than anything else.",
       old: [
         ["spurgeon", "\"If we spend our strength in God's ways we shall find it increase.\""],
         ["rotherham", "He \"spent a happy day in Jehovah's service.\""],
@@ -939,6 +974,7 @@ export default {
   86: [
     { v: [1, 17], head: "One heart",
       text: "David asks God for a heart that isn't pulled two ways. God is kind, and He is slow to get angry.",
+      agree: "God wants our whole heart.",
       old: [
         ["spurgeon", "\"God has never done blessing us, let us never have done blessing him.\""],
         ["gill", "David wants \"a single and a sincere heart.\""],
@@ -949,6 +985,7 @@ export default {
   87: [
     { v: [1, 7], head: "They were born there",
       text: "People from Egypt, Babylon and other places that used to be enemies are listed as if they had been born in God's city. There's room for everybody.",
+      agree: "God knows each one of His people, and they come from every nation.",
       old: [
         ["spurgeon", "God doesn't lose anyone in the crowd. \"They are each one precious in his sight.\""],
         ["rotherham", "\"He is the Son of God as well as the Son of David.\""],
@@ -959,6 +996,7 @@ export default {
   88: [
     { v: [1, 18], head: "The saddest psalm",
       text: "Other sad psalms have a happy part, but this one ends in the dark. God let it be in the Bible, so you can tell Him when you feel like this. It helps to tell a person you trust too.",
+      agree: "We can keep on praying, even when God seems far away.",
       old: [
         ["spurgeon", "\"A true-born child of God may be known by his continuing to cry.\""],
         ["rotherham", "God seems far away, but \"he still clings to him.\""],
@@ -995,6 +1033,7 @@ export default {
   91: [
     { v: [1, 16], head: "Under His wings",
       text: "God is like a mother bird who covers her babies. This isn't a promise that nothing will ever hurt us. Satan tried to use it that way with Jesus, and Jesus said no (Matthew 4:5-7).",
+      agree: "God takes tender care of His people.",
       old: [
         ["spurgeon", "\"God is always near in sympathy and in power to help his tried ones.\""],
         ["moody", "\"The feathers of God's wings are his tender mercies.\""],
@@ -1015,6 +1054,7 @@ export default {
   93: [
     { v: [1, 5], head: "Louder than the sea",
       text: "The waves are loud and strong, and God is stronger. He has always been King.",
+      agree: "God is King, and we can trust what He says.",
       old: [
         ["spurgeon", "We haven't believed a made-up story. \"Our faith is grounded upon the eternal truth of the Most High.\""],
         ["gill", "God keeps His people \"by his power, through faith, unto salvation.\""],
@@ -1025,6 +1065,7 @@ export default {
   94: [
     { v: [1, 23], head: "Doesn't God see?",
       text: "Cruel people hurt widows and children and say that God doesn't notice. He made our eyes, so of course He can see! When the writer nearly fell, God held him up.",
+      agree: "When life isn't fair, we can turn to God.",
       old: [
         ["spurgeon", "\"If we could find friends elsewhere, it may be our God would not be so dear to us.\""],
         ["gill", "God \"teaches many lessons of faith, patience, humility.\""],
@@ -1046,6 +1087,7 @@ export default {
   96: [
     { v: [1, 13], head: "Tell everyone",
       text: "Tell people in every country how wonderful God is. Even the sea, the fields and the trees are happy that He's coming.",
+      agree: "This song is for the whole world.",
       old: [
         ["spurgeon", "\"All the earth Jehovah made, and all the earth must sing to him.\""],
         ["gill", "We see His glory \"especially in the work of redemption.\""],
@@ -1066,6 +1108,7 @@ export default {
   98: [
     { v: [1, 9], head: "Make some noise!",
       text: "Bring harps and trumpets, and shout for joy. The rivers clap their hands. The Christmas song \"Joy to the World\" comes from this psalm.",
+      agree: "God is the one who saved us, so we sing.",
       old: [
         ["spurgeon", "\"Do we sing enough unto the Lord?\""],
         ["gill", "\"This was done by him alone, by his right hand of power.\""],
@@ -1076,6 +1119,7 @@ export default {
   99: [
     { v: [1, 9], head: "God is holy",
       text: "Three times this song says that God is holy. Moses, Aaron and Samuel talked to Him, and He answered.",
+      agree: "God wants His people to pray to Him.",
       old: [
         ["spurgeon", "God talks with us, and we can talk with Him. \"He has revealed his mind to us, let us then pour out our hearts before him.\""],
         ["gill", "It is there \"to encourage the people of God, in all ages, to pray unto him.\""],
@@ -1136,6 +1180,7 @@ export default {
   104: [
     { v: [1, 18], head: "Water, grass and trees",
       text: "God stretched out the sky like a tent. He gives water to wild donkeys, and He gives the birds a place for their nests.",
+      agree: "God takes care of what He made.",
       old: [
         ["spurgeon", "\"When we magnify the Lord, let us do it heartily.\""],
         ["rotherham", "God puts on light like a coat. \"Light is the mantle in which he enwraps himself.\""],
@@ -1144,6 +1189,7 @@ export default {
     },
     { v: [19, 35], head: "Lions and whales",
       text: "Lions hunt at night, and people work in the daytime. The sea is full of big animals and little ones, and all of them wait for God to feed them.",
+      agree: "Everything that lives depends on God's power.",
       old: [
         ["rotherham", "\"God holds all life in his own hand.\""],
         ["gill", "\"This is an instance of the mighty power of Christ.\""],
@@ -1153,6 +1199,7 @@ export default {
   105: [
     { v: [1, 45], head: "God keeps His promises",
       text: "Here is the story from Abraham to Joseph to Moses. God remembered His promise the whole time.",
+      agree: "God took care of His people on the way.",
       old: [
         ["spurgeon", "\"When God means to enlarge his prisoners, kings become his turnkeys.\""],
         ["rotherham", "\"A sense of the value of these historical psalms grows upon us.\""],
@@ -1174,6 +1221,7 @@ export default {
   107: [
     { v: [1, 22], head: "Lost, locked up and sick",
       text: "Some people were lost in the desert. Some were in prison. Some were very sick. Each time they called to God, and He helped them.",
+      agree: "God helps people who cry out to Him.",
       old: [
         ["spurgeon", "\"Hungry souls make sweet music when the Lord fills them with his gracious gifts.\""],
         ["rotherham", "\"In no case are we debarred from recognising his hand.\""],
@@ -1183,6 +1231,7 @@ export default {
     },
     { v: [23, 43], head: "In a storm at sea",
       text: "Sailors were so scared that they shook. God made the storm quiet and brought them safely home.",
+      agree: "God can calm a storm.",
       old: [
         ["spurgeon", "\"God will hear us amid the thunder and answer us out of the storm.\""],
         ["rotherham", "\"He still liveth who can still the storm to a whisper.\""],
@@ -1192,6 +1241,7 @@ export default {
   108: [
     { v: [1, 13], head: "Two songs in one",
       text: "David put together pieces of Psalm 57 and Psalm 60. He thanks God first, and then he asks for help.",
+      agree: "We need God's help most of all.",
       old: [
         ["spurgeon", "\"When the help of man is vain, we shall not find it vain to seek the help of God.\""],
       ],
@@ -1211,6 +1261,7 @@ export default {
   110: [
     { v: [1, 7], head: "My Lord",
       text: "God tells a king to sit at His right hand, and says that he'll be a priest forever. Jesus asked people who this king was (Matthew 22:41-45). No psalm is quoted more often in the New Testament.",
+      agree: "This psalm tells us about Jesus, who rules with God.",
       old: [
         ["spurgeon", "\"Our Lord Jesus is a Priest-King by the ancient oath of Jehovah.\""],
         ["rotherham", "It is \"to be exalted to the right hand of Jehovah in heaven.\""],
@@ -1232,6 +1283,7 @@ export default {
   112: [
     { v: [1, 10], head: "Someone who loves God",
       text: "This one is an ABC poem too. A person who loves God is kind, shares, and isn't afraid of bad news.",
+      agree: "A person who trusts God stands firm.",
       old: [
         ["spurgeon", "\"He is not a rolling stone, but a pillar in the house of the Lord.\""],
         ["gill", "Bad news doesn't knock this person over. \"His heart is established in the exercise of grace.\""],
@@ -1242,6 +1294,7 @@ export default {
   113: [
     { v: [1, 9], head: "He bends down",
       text: "God is higher than the sky, and He bends down to lift up a poor person from the dust. Jewish families sing Psalms 113 to 118 at Passover.",
+      agree: "God is very great, and He helps people who have no power.",
       old: [
         ["spurgeon", "\"When no hand but his can help he interposes, and the work is done.\""],
       ],
@@ -1261,6 +1314,7 @@ export default {
   115: [
     { v: [1, 18], head: "Idols can't hear",
       text: "A statue has ears and can't hear. It has feet and can't walk. God is alive, and He thinks about us.",
+      agree: "Idols can't do anything, but God takes care of His people.",
       old: [
         ["spurgeon", "\"How strange that a man should think that he can make a god!\""],
         ["gill", "God \"liberally supplies their wants, both in providence and grace.\""],
@@ -1271,6 +1325,7 @@ export default {
   116: [
     { v: [1, 19], head: "He listened to me",
       text: "The writer nearly died. God heard him, so he'll talk to God as long as he lives. He wonders how he could ever pay Him back.",
+      agree: "God saved the writer, and that is why he loves God and serves Him.",
       old: [
         ["spurgeon", "\"When a man's prayers are answered, love is the natural result.\""],
         ["moody", "God loosed his chains. He calls it \"Freedom under Christ.\""],
@@ -1281,6 +1336,7 @@ export default {
   117: [
     { v: [1, 2], head: "The shortest one",
       text: "This is the shortest chapter in the Bible, and it's for the whole world. God loves us a lot, and He always keeps His word.",
+      agree: "Everybody is invited to praise God.",
       old: [
         ["spurgeon", "\"The multitude of the common folk shall bless the Lord.\""],
         ["rotherham", "This is the shortest psalm, but \"its appeal for universal praise to Jehovah is unequivocal.\""],
@@ -1316,6 +1372,7 @@ export default {
     },
     { v: [25, 48], head: "Help me understand",
       text: "He's tired and sad, and he asks God to teach him. Then he can talk about it, even to kings.",
+      agree: "We all need God to teach us.",
       old: [
         ["spurgeon", "God doesn't only tell us things. \"We follow his way when he teaches us.\""],
       ],
@@ -1358,6 +1415,7 @@ export default {
   120: [
     { v: [1, 7], head: "I want peace",
       text: "This is the first of fifteen songs that people sang on the way up to Jerusalem. The writer lives with people who lie and fight, and he's tired of it.",
+      agree: "When people are unkind, we can pray.",
       old: [
         ["spurgeon", "\"Silence to man and prayer to God are the best cures for the evil of slander.\""],
       ],
@@ -1388,6 +1446,7 @@ export default {
   123: [
     { v: [1, 4], head: "Looking up",
       text: "They watch God the way a helper watches for a sign. People have made fun of them long enough.",
+      agree: "When life is hard, we can look to God and wait.",
       old: [
         ["spurgeon", "\"If we cannot see God, at least we will look towards him.\""],
         ["rotherham", "It is a picture that is \"homely, beautiful and suggestive.\""],
@@ -1398,6 +1457,7 @@ export default {
   124: [
     { v: [1, 8], head: "We got away",
       text: "If God hadn't been with them, they would have been swept away. They're like a bird that got out of a trap.",
+      agree: "God is the one who set His people free.",
       old: [
         ["spurgeon", "\"When we worship the Creator let us increase our trust in our Comforter.\""],
         ["gill", "They got free \"through the power of divine grace.\""],
@@ -1418,6 +1478,7 @@ export default {
   126: [
     { v: [1, 6], head: "Like a dream",
       text: "When God brought them home, they laughed out loud. People who cry while they plant will sing when they bring in the harvest.",
+      agree: "God brought them home, and they were full of joy.",
       old: [
         ["spurgeon", "God brought them home, and they laughed and sang. \"When he fills us with grace we are filled with gratitude.\""],
         ["gill", "They \"could scarcely believe it for joy.\""],
@@ -1468,6 +1529,7 @@ export default {
   131: [
     { v: [1, 3], head: "Like a child with its mother",
       text: "David doesn't need to understand everything. He is quiet inside, like a little child leaning on its mother.",
+      agree: "A humble heart can rest, the way a little child does.",
       old: [
         ["spurgeon", "\"Lord, make us lowly, keep us lowly, fix us for ever in lowliness.\""],
         ["rotherham", "\"He had had to smooth and soothe his ruffled soul.\""],
@@ -1516,6 +1578,7 @@ export default {
   136: [
     { v: [1, 26], head: "Say it again",
       text: "Every line ends by saying that God's love lasts forever. One person probably sang the first part, and everybody else sang the answer.",
+      agree: "God feeds everything that lives.",
       old: [
         ["spurgeon", "\"We thank our parents, let us praise our heavenly Father.\""],
         ["gill", "God gives food to every living thing. \"He is ever mindful of his covenant of grace and mercy.\""],
@@ -1578,6 +1641,7 @@ export default {
   141: [
     { v: [1, 10], head: "A guard for my mouth",
       text: "David asks God to watch what he says. If a good friend tells him that he's wrong, he'll listen.",
+      agree: "It's a gift when a good person tells us that we're wrong.",
       old: [
         ["spurgeon", "\"My friend must love me well if he will tell me of my faults.\""],
         ["rotherham", "\"Like Daniel, at a later time, David feels that he must needs be circumspect even in his prayers.\""],
@@ -1607,6 +1671,7 @@ export default {
   144: [
     { v: [1, 15], head: "Why do You think about us?",
       text: "God taught David how to fight, but David knows that people are like a breath. He asks for strong children, full barns and no crying in the streets.",
+      agree: "We can depend on God for what we need.",
       old: [
         ["spurgeon", "David calls God his rock, his fort and his shield. \"He never fails us, and we feel boundless confidence in him.\""],
         ["gill", "David \"depended on him for all supplies of grace and strength.\""],
@@ -1638,6 +1703,7 @@ export default {
   147: [
     { v: [1, 20], head: "He counts the stars",
       text: "God knows the name of every star. He also puts bandages on broken hearts. He sends the snow, and then He melts it.",
+      agree: "God is kind to everything that He made.",
       old: [
         ["spurgeon", "\"All that he does is gracious, every movement of his hand is goodness.\""],
         ["gill", "God's heart is \"full of love, pity.\""],
@@ -1648,6 +1714,7 @@ export default {
   148: [
     { v: [1, 14], head: "Everybody praise Him",
       text: "Angels, stars, sea animals, snow, cows, kings and children are all asked to praise God.",
+      agree: "Everybody can praise God, old and young.",
       old: [
         ["spurgeon", "\"Old men should by their experience teach children to praise.\""],
         ["rotherham", "\"As we voice their joys, they share our sorrows.\""],
@@ -1668,6 +1735,7 @@ export default {
   150: [
     { v: [1, 6], head: "One last song",
       text: "Trumpets, harps, drums and loud cymbals! Everything that breathes should praise God. That's how the whole book ends.",
+      agree: "God gave us breath, so we can use it to praise Him.",
       old: [
         ["spurgeon", "\"He gave them breath, let them breathe his praise.\""],
         ["rotherham", "\"He who is aged and infirm is, with others, invited to sing.\""],

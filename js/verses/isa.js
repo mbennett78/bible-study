@@ -15,6 +15,7 @@ export default {
     },
     { v: [16, 20], head: "White as snow",
       text: "God asks for a real change: stop doing wrong, and stand up for orphans and widows. Then He makes a wonderful offer. Sins as dark as red dye can be made as white as snow.",
+      agree: "God can forgive any sin.",
       old: [
         ["moody", "\"No matter how fast the color is, the blood of Jesus Christ can wash it out.\""],
       ],
@@ -312,6 +313,7 @@ export default {
     },
     { v: [24, 32], head: "Assyria and Philistia",
       text: "God will also break Assyria, and nobody can cancel His plan. The Philistines shouldn't celebrate too soon. God's own people will be safe in Zion.",
+      agree: "God is the one who keeps His people safe.",
       old: [
         ["gill", "they will lie down \"like a flock of sheep, secure from beasts of prey.\""],
       ],
@@ -533,6 +535,7 @@ export default {
   26: [
     { v: [1, 6], head: "Perfect peace",
       text: "This is a song for the strong city of God. He keeps people in perfect peace when their minds are fixed on Him, because they trust Him.",
+      agree: "We can rest on God, because He is as steady as a rock.",
       old: [
         ["moody", "\"The tree of peace strikes its roots\" into the Rock of Ages."],
         ["spurgeon", "\"Seeing that we have such a God to trust to, let us rest upon Him with all our weight.\""],
@@ -596,6 +599,7 @@ export default {
     },
     { v: [14, 22], head: "A stone you can stand on",
       text: "The leaders think that they've made a deal that will keep them safe. God says that He's laying a precious stone in Zion for a sure foundation. The New Testament says that this stone is Jesus.",
+      agree: "God gives us something solid to stand on.",
       old: [
         ["gill", "Jesus is the stone, and He is \"a sure foundation of faith and hope, of peace, joy.\""],
         ["wesley", "\"I will direct you to a surer refuge.\""],
@@ -692,6 +696,7 @@ export default {
     },
     { v: [15, 20], head: "Quiet resting places",
       text: "Then God's Spirit will be poured out. The desert will become a garden. Doing right brings peace, and God's people will live in quiet, safe homes.",
+      agree: "God's Spirit is the one who brings real peace.",
       old: [
         ["spurgeon", "\"The God of Peace gives perfect peace to those whose hearts are stayed upon Him.\""],
         ["gill", "they \"shall dwell in peace and love one with another.\""],
@@ -759,6 +764,7 @@ export default {
     },
     { v: [8, 10], head: "The road home",
       text: "There's a road called \"The way of holiness.\" No lions are on it, and nobody who walks it can get lost. God's people come home singing, and sorrow runs away.",
+      agree: "God leads His people home.",
       old: [
         ["wesley", "it's for \"the weak, and blind, and lame, whom God will lead and save.\""],
       ],
@@ -794,6 +800,7 @@ export default {
     },
     { v: [8, 20], head: "He spread out the letter",
       text: "Assyria sends a scary letter. Hezekiah takes it to the temple, spreads it out in front of God and prays. He asks God to save them, so that every kingdom will know that He is God.",
+      agree: "Hezekiah took his trouble to God.",
       old: [
         ["gill", "the names he uses for God \"strengthen faith in prayer.\""],
       ],
@@ -801,6 +808,7 @@ export default {
     },
     { v: [21, 35], head: "God answers",
       text: "God answers because Hezekiah prayed. The proud king won't even shoot an arrow into the city. God says that He'll guard it Himself.",
+      agree: "No king is bigger than God.",
       old: [
         ["spurgeon", "\"Strong faith enables the servants of God to look with calm contempt upon their most haughty foes.\""],
       ],
@@ -822,6 +830,7 @@ export default {
     },
     { v: [9, 15], head: "An honest song",
       text: "Hezekiah writes about how he felt. He says that he chattered like a bird and moaned like a dove. God doesn't mind honest words like these.",
+      agree: "Hezekiah was honest with God, and he thanked Him.",
       old: [
         ["gill", "\"I want words to express the gratitude of my heart.\""],
       ],
@@ -873,6 +882,7 @@ export default {
     },
     { v: [12, 26], head: "Who is like God?",
       text: "God holds the oceans in His hand and knows every star by name. All the nations together are like a drop in a bucket. No statue could ever show what He's like.",
+      agree: "Nothing and nobody is as great as God.",
       old: [
         ["gill", "Next to God, even great nations are small. \"This serves to humble the pride of men.\""],
       ],
@@ -896,6 +906,7 @@ export default {
     },
     { v: [8, 13], head: "I am with you",
       text: "\"Do not fear, for I am with you.\" God chose Israel, and He won't throw them away. He'll hold them by the hand.",
+      agree: "God is with His people, so they don't have to be afraid.",
       old: [
         ["moody", "\"Fear and despair are high points of atheism.\""],
         ["gill", "God will help with \"every mercy, temporal and spiritual.\""],
@@ -1130,6 +1141,7 @@ export default {
     },
     { v: [10, 11], head: "Walking in the dark",
       text: "Sometimes a person who loves God still has to walk in the dark. Isaiah says to trust Him and lean on Him. People who only trust their own little fires will be sorry.",
+      agree: "When we can't see the way, we can keep trusting God.",
       old: [["truettq", "\"Take one step at a time, and then take another step...\""], 
         ["gill", "a person may be \"without the light of spiritual joy and comfort.\""],
       ],
@@ -1183,6 +1195,7 @@ export default {
   53: [
     { v: [1, 3], head: "Nobody noticed Him",
       text: "The servant grows up like a small plant in dry ground. He isn't handsome or famous. People turn away from Him, and He knows what sadness is.",
+      agree: "People didn't see who Jesus really was.",
       old: [
         ["moody", "Jesus was, \"in the sight of God, a tender plant; in the sight of man, a root out of a dry ground.\""],
         ["gill", "people didn't see \"with an eye of faith his glory.\""],
@@ -1191,6 +1204,7 @@ export default {
     },
     { v: [4, 6], head: "For us",
       text: "People thought that God was punishing Him for something He'd done. Isaiah says that it was for us. We all wandered off like sheep, and God put our wrongs on Him.",
+      agree: "Jesus was hurt for us.",
       old: [
         ["spurgeon", "\"My soul, stand here and weep over His poor stricken body.\""],
       ],
@@ -1198,6 +1212,7 @@ export default {
     },
     { v: [7, 9], head: "Like a lamb",
       text: "He's treated unfairly, but He doesn't fight back or say a word. He's buried with a rich man, though He never did anything wrong. In Acts 8, Philip starts from these verses and tells a traveler about Jesus.",
+      agree: "Jesus gave Himself up quietly and willingly.",
       old: [
         ["wesley", "Nobody forced Jesus. \"He willingly yielded up himself to death.\""],
       ],
@@ -1205,6 +1220,7 @@ export default {
     },
     { v: [10, 12], head: "He'll see the light",
       text: "It isn't the end. He'll live and be glad about what He has done, because many people will be made right with God.",
+      agree: "Jesus' death was part of God's plan, and it wasn't the end.",
       old: [
         ["gill", "honor is \"promised as a reward of his sufferings.\""],
         ["moody", "\"To die, yet to live.\""],
@@ -1223,6 +1239,7 @@ export default {
     },
     { v: [4, 10], head: "A kindness that lasts",
       text: "God is like a husband who takes his wife back. He was angry for a moment, but His kindness lasts forever. Mountains may move, but His love won't.",
+      agree: "God's love for His people lasts.",
       old: [
         ["spurgeon", "\"Jesus, the Redeemer, is altogether ours and ours for ever.\""],
         ["gill", "God won't stop caring. \"This mercy flows from his love and kindness to them.\""],
@@ -1294,6 +1311,7 @@ export default {
     },
     { v: [14, 19], head: "High and close",
       text: "God lives in a high and holy place, and He also lives with people who feel crushed and sorry. He has seen what they did, and He'll heal them.",
+      agree: "God wants to heal people and bring them back.",
       old: [
         ["spurgeon", "\"It is the sole prerogative of God to remove spiritual disease.\""],
         ["wesley", "\"The doubling of the word signifies the certainty and abundance\" of this peace."],
@@ -1314,6 +1332,7 @@ export default {
     },
     { v: [6, 12], head: "What God wants",
       text: "God tells them the kind of fast He likes: free people who are mistreated, share your food, and give clothes and a home to someone without them. Then your light will shine like the morning.",
+      agree: "God wants us to care for people in need.",
       old: [
         ["gill", "When we care for people in need, \"a dark night of sorrow and distress become a clear day of peace and comfort.\""],
         ["spurgeon", "\"He goes not amiss who goes in the company of God.\""],
@@ -1370,6 +1389,7 @@ export default {
   61: [
     { v: [1, 3], head: "Good news for the poor",
       text: "Someone sent by God brings good news to poor people, mends broken hearts and sets prisoners free. In Luke 4, Jesus reads these words out loud and says that they've come true that day.",
+      agree: "Isaiah is telling about Jesus.",
       old: [
         ["wesley", "\"The prophet describes first, who Christ is, and then what are his offices.\""],
         ["gill", "God gives them something beautiful to wear in place of a heavy heart. For \"as joy enlarges the heart, sorrow contracts it.\""],
@@ -1415,6 +1435,7 @@ export default {
   63: [
     { v: [1, 6], head: "Mighty to save",
       text: "Someone strong walks up from Edom in red-stained clothes. He has fought evil all by Himself, and He is \"mighty to save.\" It's a hard picture, and it means that evil won't win.",
+      agree: "The one who comes is strong enough to save.",
       old: [
         ["spurgeon", "He loves the words \"mighty to save\": \"Here is all mercy in one word.\""],
       ],
@@ -1452,6 +1473,7 @@ export default {
     },
     { v: [6, 7], head: "Like a dry leaf",
       text: "They say that they've all become dirty, and that they're blown away like leaves. Even their best efforts are like dirty rags.",
+      agree: "We can't make our own hearts clean. We need God to do it.",
       old: [
         ["spurgeon", "\"How priceless a gift is His perfect righteousness!\""],
         ["gill", "Nobody can make their own heart clean. \"There is no cleansing from it but by the grace of God.\""],
