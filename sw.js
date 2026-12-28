@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v567";
+const VERSION = "bible-study-shell-v568";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -17,7 +17,7 @@ const SHELL = [
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
   ...inFolder("img/journal", ["cover", "grove", "border", "scroll", "rule"], "svg"),
   ...inFolder("js/core", [
-    "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
+    "alerts", "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),
   ...inFolder("js/screens", [
     "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
@@ -38,7 +38,7 @@ const SHELL = [
   ]),
   ...inFolder("js/games", [
     "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
-    "trivia-bank3", "trivia-bank4",
+    "trivia-bank3", "trivia-bank4", "trivia-bank5", "trivia-levels", "confetti", "family-game",
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
@@ -116,5 +116,36 @@ self.addEventListener("fetch", (e) => {
         return res;
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true })),
+  );
+});
+
+// An alert about a game (js/core/alerts.js), for people who turned them on. The words come from the
+// game-alerts function.
+self.addEventListener("push", (e) => {
+  let alert = {};
+  try {
+    alert = e.data.json();
+  } catch {
+    /* no words: show the plain ones below */
+  }
+  e.waitUntil(
+    self.registration.showNotification("Bible Study", {
+      body: alert.body || "Something is waiting for you in Bible Spin.",
+      tag: alert.tag || "game",
+      icon: "icons/icon-192.png",
+    }),
+  );
+});
+
+// Tapping it opens the games, in the app if it's already open (js/screens/games.js).
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      const [open] = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      if (!open) return self.clients.openWindow("./#games");
+      open.postMessage({ open: "games" });
+      return open.focus();
+    })(),
   );
 });

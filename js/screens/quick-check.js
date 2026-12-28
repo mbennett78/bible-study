@@ -3,7 +3,7 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { CHECK_BOOKS, loadChecks } from "../games/checks.js";
-import { confetti } from "../games/game.js";
+import { confetti } from "../games/confetti.js";
 import { knowledgeRating, planRound } from "../games/trivia.js";
 import { quietCheck } from "./celebrations.js";
 import { lively, lookColors } from "./games.js";

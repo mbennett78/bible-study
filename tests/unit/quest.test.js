@@ -213,7 +213,7 @@ test("levels, daily missions, the chest and reported questions", async () => {
 
 test("family duels: fair questions, points and who won", async () => {
   const {
-    duelQuestions,
+    roundQuestions,
     duelPoints,
     duelView,
     DUEL_QS,
@@ -222,12 +222,15 @@ test("family duels: fair questions, points and who won", async () => {
   const { TRIVIA } = await import("../../js/games/trivia-bank.js");
   let s = 1;
   const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const ids = duelQuestions(rand);
+  const ids = roundQuestions("medium", { rand });
   assert.equal(ids.length, DUEL_QS);
   assert.equal(new Set(ids).size, DUEL_QS);
   const cats = new Set(ids.map((id) => cat(TRIVIA.find((q) => q.id === id)).id));
-  assert.equal(cats.size, 7, "one from every category");
-  assert.ok(!duelQuestions(rand, [ids[0]]).includes(ids[0]), "a reported question is left out");
+  assert.ok(cats.size >= 6, "from all over the Bible");
+  assert.ok(
+    !roundQuestions("medium", { rand, reported: [ids[0]] }).includes(ids[0]),
+    "a reported question is left out",
+  );
   assert.equal(duelPoints(false, 9000, 20000), 0);
   assert.equal(duelPoints(true, 20000, 20000), 20);
   assert.equal(duelPoints(true, 0, 20000), 10);
@@ -249,4 +252,6 @@ test("family duels: fair questions, points and who won", async () => {
   assert.equal(duelView(done, "a").result, "lose");
   assert.equal(duelView(done, "a").myRight, 6);
   assert.equal(duelView({ ...done, to_score: 120 }, "a").result, "tie");
+  const slow = { ...done, from_score: 78, from_marks: "1111111000" };
+  assert.equal(duelView(slow, "a").result, "win", "more right beats quicker");
 });

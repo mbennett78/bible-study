@@ -42,8 +42,12 @@
 | `js/core/text.js` | Fetching Scripture from API.Bible and the ESV API, with a 14-day device cache |
 | `js/core/speech.js` | Read aloud (speech synthesis with highlighting) and dictation (speech recognition) |
 | `js/buddy/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
-| `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds, confetti |
+| `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds |
 | `js/games/quest.js` | Bible Spin, with family duels |
+| `js/games/family-game.js` | The family game with a code: waiting together, the countdown and the scoreboard |
+| `js/games/trivia-levels.js` | Which questions are easy and hard, and how a round of ten is mixed for each level |
+| `js/games/confetti.js` | Confetti for the whole app, with shapes that follow the time of year |
+| `js/core/alerts.js` | The switch for game alerts, and telling the server when something happens in a game |
 | `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/devotionals.js`, `js/devotionals/`, `js/screens/devotional.js` | The devotional under a chapter: its questions, one file per book, loaded on demand, and the page that saves the answers |
@@ -80,8 +84,10 @@
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
 | `supabase/functions/family-admin` | Edge Function for the family code, the organizer's tools and fetching Bible text |
 | `supabase/functions/study-partner` | Edge Function that calls Claude for the built-in helper |
+| `supabase/functions/game-alerts` | Edge Function that sends game alerts to the people who turned them on |
 | `supabase/sql/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
 | `supabase/sql/family-churches.sql` | The private list for Sermons |
+| `supabase/sql/family-games.sql` | The family game with a code, and the devices that asked for game alerts |
 | `supabase/sql/organizer.sql` | Marks one account as the family organizer |
 | `tools/build-strongs.py` | Rebuilds `data/` from STEPBible and Open Scriptures sources |
 
