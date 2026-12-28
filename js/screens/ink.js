@@ -238,7 +238,7 @@ export function openInk(start) {
             `<button type="button" class="ink-sw" data-${attr}="${c}" style="--sw:${c}" aria-label="${l}" aria-pressed="${c === cur}"></button>`,
         )
         .join("");
-    dlg.innerHTML = `<div class="ink-top"><button type="button" class="small" data-x="cancel">Cancel</button><b>${pic.page ? "Handwriting page" : "Draw or write"}</b><button type="button" class="ink-done" data-x="done">Done</button></div>
+    dlg.innerHTML = `<div class="ink-top"><button type="button" class="small" data-x="cancel">✕ Cancel</button><b>${pic.page ? "Handwriting page" : "Draw or write"}</b><button type="button" class="ink-done" data-x="done">Done</button></div>
       <div class="ink-bar" role="toolbar" aria-label="Drawing tools">
         <div class="ink-group" role="group" aria-label="Tool"><button type="button" data-tool="pen" aria-pressed="true">✒️ Pen</button><button type="button" data-tool="hl" aria-pressed="false">🖍 Highlight</button><button type="button" data-tool="erase" aria-pressed="false">🧽 Eraser</button></div>
         <div class="ink-group ink-colors" role="group" aria-label="Color"></div>
