@@ -38,7 +38,9 @@ export default {
     },
     { v: [16, 22], head: "A new home in Midian",
       text: "Moses helps some sisters at a well. He marries one of them, Zipporah, and becomes a shepherd.",
-      old: [],
+      old: [
+        ["mhenry", "This should \"encourage us to trust Providence, and to follow it.\""],
+      ],
     },
     { v: [23, 25], head: "God hears them",
       text: "The people cry out, and God hears, remembers and cares. He is about to act.",
@@ -72,7 +74,9 @@ export default {
     },
     { v: [16, 22], head: "What will happen",
       text: "God tells Moses that Pharaoh will say no at first. In the end the people will go free, and they won't leave with empty hands.",
-      old: [],
+      old: [
+        ["mhenry", "\"With us saying and doing are two things, but they are not so with God.\""],
+      ],
     },
   ],
   4: [
@@ -100,7 +104,11 @@ export default {
     },
     { v: [27, 31], head: "The people believe",
       text: "Aaron meets Moses, and they tell the leaders everything. When the people hear that God cares about them, they bow down and worship.",
-      old: [],
+      agree: "The brothers were glad to be together again.",
+      old: [
+        ["jfb", "\"After a separation of forty years, their meeting would be mutually happy.\""],
+        ["mhenry", "\"The providence of God is to be acknowledged in the comfortable meeting of relations and friends.\""],
+      ],
     },
   ],
   5: [
@@ -113,7 +121,9 @@ export default {
     },
     { v: [10, 21], head: "Bricks without straw",
       text: "The slaves have to find their own straw and still make just as many bricks. They blame Moses and Aaron.",
-      old: [],
+      old: [
+        ["mhenry", "\"God's time to help is when things are at the worst.\""],
+      ],
     },
     { v: [22, 23], head: "Moses asks why",
       text: "Moses did what God said, and things got worse. He tells God honestly how he feels.",
@@ -142,7 +152,9 @@ export default {
     },
     { v: [28, 30], head: "Moses is still unsure",
       text: "Moses says again that he can't speak well. God already has a plan for that.",
-      old: [],
+      old: [
+        ["mhenry", "\"His strength is made perfect in our weakness.\""],
+      ],
     },
   ],
   7: [
@@ -245,7 +257,9 @@ export default {
     },
     { v: [14, 28], head: "A meal to remember",
       text: "God wants them to eat this meal every year. When the children ask what it means, their parents can tell them the story.",
-      old: [],
+      old: [
+        ["mhenry", "\"When he speaks, we must bow our heads and worship.\""],
+      ],
     },
     { v: [29, 36], head: "The night they were set free",
       text: "There is great sadness in every Egyptian home. Pharaoh tells the people to go right away.",
@@ -464,7 +478,9 @@ export default {
     },
     { v: [10, 19], head: "Rest and celebrate",
       text: "The land rests every seventh year, and people and animals rest every seventh day. Three times a year everyone celebrates with God.",
-      old: [],
+      old: [
+        ["clarke", "One reason for these holidays was \"to give them instruction.\""],
+      ],
     },
     { v: [20, 33], head: "An angel to guide them",
       text: "God sends His angel ahead of them to keep them safe. He will bring them into the land little by little.",
@@ -504,7 +520,9 @@ export default {
     },
     { v: [23, 30], head: "The table",
       text: "Twelve loaves of bread sit on this table all the time, one for each tribe.",
-      old: [],
+      old: [
+        ["mhenry", "\"In our Father's house there is bread enough and to spare, a loaf for every tribe.\""],
+      ],
     },
     { v: [31, 40], head: "The lampstand",
       text: "This is a gold lamp with seven lights, shaped like an almond tree in bloom. God showed Moses just how to make it.",
@@ -568,7 +586,11 @@ export default {
     },
     { v: [31, 43], head: "Bells and a gold sign",
       text: "Little bells ring as Aaron walks. A gold plate on his forehead says \"Holy to the LORD.\"",
-      old: [],
+      agree: "The priests had to be holy, because God is holy.",
+      old: [
+        ["clarke", "Aaron \"was the representative of a holy God.\""],
+        ["mhenry", "\"Aaron must hereby be reminded that God is holy, and that his priests must be holy.\""],
+      ],
     },
   ],
   29: [
@@ -608,7 +630,9 @@ export default {
     },
     { v: [22, 38], head: "Oil and incense",
       text: "These special mixtures are only for God's tent. They aren't for everyday use.",
-      old: [],
+      old: [
+        ["mhenry", "\"That which is God's peculiar must not be used as a common thing.\""],
+      ],
     },
   ],
   31: [
@@ -622,7 +646,11 @@ export default {
     },
     { v: [12, 18], head: "Remember to rest",
       text: "Even while they build for God, they still have to rest on the seventh day. God gives Moses the two stone tablets.",
-      old: [],
+      agree: "God wrote the tablets, and He showed people how to rest.",
+      old: [
+        ["clarke", "\"This writing was properly and literally the writing of God himself.\""],
+        ["mhenry", "\"God's own example is the great reason.\""],
+      ],
     },
   ],
   32: [
@@ -673,7 +701,9 @@ export default {
     },
     { v: [10, 28], head: "Starting over",
       text: "God gives them another chance and makes the covenant again. He tells them to stay away from idols.",
-      old: [],
+      old: [
+        ["mhenry", "\"If there be quarrels, we must bear all the blame; if there be peace, God must have all the glory.\""],
+      ],
     },
     { v: [29, 35], head: "His face shines",
       text: "Moses has been with God, and his face glows. He doesn't even know it.",
@@ -761,7 +791,9 @@ export default {
   40: [
     { v: [1, 33], head: "Setting up the tent",
       text: "It has been almost a year since they left Egypt. Moses puts everything in its place.",
-      old: [],
+      old: [
+        ["mhenry", "\"When a new year begins, we should think of serving God more and better than we did the year before.\""],
+      ],
     },
     { v: [34, 38], head: "God moves in",
       text: "The cloud covers the tent, and God's glory fills it. The book began with slaves crying out, and it ends with God living among them.",

@@ -40,7 +40,9 @@ export default {
   3: [
     { v: [1, 6], head: "Follow the ark",
       text: "The people have never gone this way before. They are told to keep their eyes on the ark and follow it.",
-      old: [],
+      old: [
+        ["mhenry", "\"If God be ours, we need not fear any evil.\""],
+      ],
     },
     { v: [7, 13], head: "God is with Joshua",
       text: "God will show the people that He is with Joshua, just as He was with Moses.",
@@ -72,7 +74,11 @@ export default {
     },
     { v: [19, 24], head: "So everyone will know",
       text: "Joshua sets up the stones at Gilgal. They are there so that the whole earth can know how strong God is.",
-      old: [],
+      agree: "The stones were there to teach people about God.",
+      old: [
+        ["clarke", "Of our children he says, \"we should lead them unto God by means of his word and ordinances.\""],
+        ["mhenry", "\"Later mercies should bring to remembrance former mercies.\""],
+      ],
     },
   ],
   5: [
@@ -107,7 +113,9 @@ export default {
     },
     { v: [8, 21], head: "The walls fall",
       text: "They walk around once a day for six days, and seven times on the last day. Then they shout, and the walls come down. It is a hard story to read, and Scholars and views tells how Christians think about it.",
-      old: [],
+      old: [
+        ["mhenry", "\"By this faith the walls were thrown down.\""],
+      ],
     },
     { v: [22, 27], head: "Rahab is safe",
       text: "Joshua keeps the promise. Rahab and her whole family are brought out, and they live with Israel from then on.",
@@ -118,7 +126,9 @@ export default {
   7: [
     { v: [1, 9], head: "A lost battle",
       text: "Israel loses at a small town called Ai. Joshua falls on his face and asks God why. He doesn't know yet that someone took things from Jericho.",
-      old: [],
+      old: [
+        ["mhenry", "\"God knows what he does, though we do not.\""],
+      ],
     },
     { v: [10, 15], head: "Get up",
       text: "God tells Joshua to get up. Something is wrong in the camp, and it has to be made right.",
@@ -177,7 +187,9 @@ export default {
   10: [
     { v: [1, 11], head: "Help for Gibeon",
       text: "Five kings attack Gibeon, so Joshua marches all night to help. Israel had made them a promise, and it still counts.",
-      old: [],
+      old: [
+        ["jfb", "Joshua seems \"to have asked the counsel of God\" before he set out."],
+      ],
     },
     { v: [12, 15], head: "The day the sun stood still",
       text: "Joshua prays out loud in front of everyone, and God listens. The Bible says there was never another day like it.",
@@ -243,7 +255,11 @@ export default {
   14: [
     { v: [1, 5], head: "Sharing the land",
       text: "The land is shared by drawing lots, so nobody can say that it was unfair.",
-      old: [],
+      agree: "God had told them how to share the land.",
+      old: [
+        ["clarke", "He says, \"we discern the finger of God in it.\""],
+        ["mhenry", "\"God had given Moses directions how this distribution should be made.\""],
+      ],
     },
     { v: [6, 15], head: "Caleb at eighty-five",
       text: "Caleb trusted God when he was forty, and he still does. He asks for the hard part, the hill country where the giants live.",
@@ -402,7 +418,9 @@ export default {
   24: [
     { v: [1, 13], head: "The whole story",
       text: "God tells the story from Abraham until now. Again and again He tells them what He did for them. They live in houses that they didn't build.",
-      old: [],
+      old: [
+        ["mhenry", "This is \"a history of the great things God had done for his people.\""],
+      ],
     },
     { v: [14, 28], head: "Choose today",
       text: "Joshua asks the people to choose who they will serve. He has already chosen for himself and his family. The people say that they will serve the LORD too.",
@@ -414,7 +432,9 @@ export default {
     },
     { v: [29, 33], head: "Three graves",
       text: "Joshua dies at 110. Joseph's bones, carried all the way from Egypt, are buried at last in the land that God promised.",
-      old: [],
+      old: [
+        ["jfb", "He says that the \"brief but noble\" words about Joshua are these: \"the servant of the Lord.\""],
+      ],
     },
   ],
 };

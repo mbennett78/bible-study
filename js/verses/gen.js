@@ -12,7 +12,11 @@ export default {
     },
     { v: [6, 25], head: "Making places and filling them",
       text: "God makes the sky, the sea and the land. Then He fills them with lights, fish, birds and animals, and He calls it good.",
-      old: [],
+      agree: "God made everything, and His work shows how great He is.",
+      old: [
+        ["clarke", "\"Light is one of the most astonishing productions of the creative skill and power of God.\""],
+        ["mhenry", "\"All these are the work of God's hands.\""],
+      ],
     },
     { v: [26, 31], head: "Made to be like God",
       text: "People are made in God's image, both men and women. That is why every person matters. God looks at all of it and says that it's very good.",
@@ -26,7 +30,9 @@ export default {
   2: [
     { v: [1, 3], head: "He rested from all His work",
       text: "God wasn't tired. He stopped because the work was done, and He made the seventh day special.",
-      old: [],
+      old: [
+        ["mhenry", "God \"took a satisfaction in the work of his own hands.\""],
+      ],
     },
     { v: [4, 17], head: "A garden to look after",
       text: "God shapes the first man from the ground and breathes life into him. He gives him a beautiful garden, a job to do, and one rule.",
@@ -91,7 +97,9 @@ export default {
     },
     { v: [17, 26], head: "Music, tools and prayer",
       text: "Cain's family builds a city and makes music and metal tools. Adam and Eve have another son, named Seth, and people start to call on God's name.",
-      old: [],
+      old: [
+        ["clarke", "\"As the power to get wealth is from God, so also is the invention of useful arts.\""],
+      ],
     },
   ],
   5: [
@@ -168,7 +176,9 @@ export default {
   9: [
     { v: [1, 7], head: "A new start",
       text: "God blesses Noah's family. He says that every person's life is precious, because people are made in His image.",
-      old: [],
+      old: [
+        ["mhenry", "\"All God's promises of good flow from his purposes of love.\""],
+      ],
     },
     { v: [8, 17], head: "The rainbow promise",
       text: "God promises never to destroy the earth with a flood again. The rainbow is the sign of it.",
@@ -237,7 +247,9 @@ export default {
     },
     { v: [14, 18], head: "Look around",
       text: "After Lot leaves, God tells Abram to look in every direction, because all of it will belong to his family.",
-      old: [],
+      old: [
+        ["mhenry", "\"The same God that provides the inheritance provides the heirs.\""],
+      ],
     },
   ],
   14: [
@@ -264,13 +276,21 @@ export default {
     },
     { v: [7, 21], head: "God makes a covenant",
       text: "In those days two people who made a deal would walk between the pieces of an animal. Here only the fire of God passes through, because it is God who makes this promise.",
-      old: [],
+      agree: "God gave Abram a sign so that he could be sure.",
+      old: [
+        ["jfb", "\"God was pleased to give him a sign.\""],
+        ["mhenry", "\"God gives him a sign upon a sacrifice.\""],
+      ],
     },
   ],
   16: [
     { v: [1, 6], head: "Tired of waiting",
       text: "Sarai asks Abram to have a child with her servant Hagar. It leads to hurt feelings, and Hagar runs away.",
-      old: [],
+      agree: "Abram and Sarai tried to do it their own way, and it hurt people.",
+      old: [
+        ["jfb", "\"It was a wrong step.\""],
+        ["mhenry", "\"God's commands consult our comfort and honour much better than our own contrivances do.\""],
+      ],
     },
     { v: [7, 16], head: "The God who sees me",
       text: "God finds Hagar by a spring. She gives Him a name that means \"the God who sees.\"",
@@ -338,7 +358,9 @@ export default {
   20: [
     { v: [1, 7], head: "The same mistake again",
       text: "Abraham says again that Sarah is his sister, and a king takes her. God warns the king in a dream before anything happens.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is God that restrains men from doing the ill they would do.\""],
+      ],
     },
     { v: [8, 18], head: "An honest king",
       text: "King Abimelech is upset, and he has a good reason. He gives Sarah back, and Abraham prays for him.",
@@ -367,7 +389,9 @@ export default {
     },
     { v: [22, 34], head: "A promise at the well",
       text: "Abraham and Abimelech agree to be fair to each other. The place is called Beersheba.",
-      old: [],
+      old: [
+        ["mhenry", "\"The interchanging of kind offices is the improving of love.\""],
+      ],
     },
   ],
   22: [
@@ -464,7 +488,9 @@ export default {
   26: [
     { v: [1, 11], head: "Like his father",
       text: "Isaac tells the same lie about his wife that Abraham told. God still keeps His promises to him.",
-      old: [],
+      old: [
+        ["mhenry", "We have \"an aptness\" to \"imitate even the weaknesses and infirmities of those we have a value for.\""],
+      ],
     },
     { v: [12, 25], head: "Isaac keeps digging",
       text: "People keep taking his wells, and Isaac moves on and digs another one. In the end there is room for everyone.",
@@ -476,7 +502,9 @@ export default {
     },
     { v: [26, 35], head: "Eating with old enemies",
       text: "The king who sent Isaac away comes to make peace, and Isaac makes him dinner.",
-      old: [],
+      old: [
+        ["mhenry", "\"Religion teaches us to be neighbourly.\""],
+      ],
     },
   ],
   27: [
@@ -525,7 +553,9 @@ export default {
     },
     { v: [31, 35], head: "God sees Leah",
       text: "Leah feels unloved, but God notices her. One of her sons is Judah, and King David and Jesus come from his family.",
-      old: [],
+      old: [
+        ["mhenry", "Leah \"thankfully acknowledges the kind providence of God.\""],
+      ],
     },
   ],
   30: [
@@ -538,7 +568,9 @@ export default {
     },
     { v: [25, 43], head: "Speckled sheep",
       text: "Laban tries to cheat, but Jacob's flock keeps growing. In the next chapter Jacob says that it was God who did it.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our rule is to do as we would be done by, not as we are done by.\""],
+      ],
     },
   ],
   31: [
@@ -595,7 +627,9 @@ export default {
     },
     { v: [12, 20], head: "Different roads",
       text: "The brothers go their own ways in peace. Jacob buys some land and builds an altar.",
-      old: [],
+      old: [
+        ["clarke", "\"When Jacob had got reconciled to God, God reconciled his brother to him.\""],
+      ],
     },
   ],
   34: [
@@ -728,7 +762,9 @@ export default {
   42: [
     { v: [1, 17], head: "The brothers come",
       text: "Joseph's brothers bow down in front of him and don't know who he is. It's his dream, coming true.",
-      old: [],
+      old: [
+        ["mhenry", "One place can help another, \"for we are all brethren.\""],
+      ],
     },
     { v: [18, 38], head: "Guilty hearts",
       text: "They still remember what they did more than twenty years before. Joseph has to turn away, because he is crying.",
@@ -829,7 +865,9 @@ export default {
   48: [
     { v: [1, 12], head: "Two more sons",
       text: "Jacob treats Joseph's boys, Ephraim and Manasseh, as if they were his own sons.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our comforts are then doubly sweet to us when we see them coming from God's hand.\""],
+      ],
     },
     { v: [13, 22], head: "He crossed his hands",
       text: "Jacob puts his right hand on the younger boy. He does it on purpose, and he was a younger son himself.",
@@ -842,7 +880,9 @@ export default {
   49: [
     { v: [1, 12], head: "Words for his sons",
       text: "Jacob speaks to each son. Judah's family will have the ruler's staff, and many Christians and Jews have seen a promise of the Messiah here.",
-      old: [],
+      old: [
+        ["mhenry", "\"Dying Jacob, at a great distance, saw Christ's day.\""],
+      ],
     },
     { v: [13, 28], head: "A blessing for each one",
       text: "Joseph is called a fruitful branch that grows over the wall.",
@@ -855,7 +895,11 @@ export default {
     },
     { v: [29, 33], head: "Jacob dies",
       text: "He asks to be buried with Abraham, Sarah, Isaac, Rebekah and Leah.",
-      old: [],
+      agree: "Jacob died at peace with God.",
+      old: [
+        ["clarke", "\"His last days were his brightest and his best.\""],
+        ["mhenry", "\"He freely resigned his spirit into the hand of God.\""],
+      ],
     },
   ],
   50: [
