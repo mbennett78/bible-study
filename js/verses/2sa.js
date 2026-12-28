@@ -18,7 +18,10 @@ export default {
   2: [
     { v: [1, 7], head: "King of Judah",
       text: "David asks God where to go. He becomes king of one tribe, and he thanks the men who buried Saul.",
-      old: [],
+      agree: "God led David to Hebron.",
+      old: [
+        ["mhenry", "\"By direction from God he went up to Hebron.\""],
+      ],
       today: [{ who: "Willard Winter", say: "David waited many years for this. God led him one step at a time.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [8, 32], head: "Two kings",

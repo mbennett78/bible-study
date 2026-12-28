@@ -54,7 +54,9 @@ export default {
     },
     { v: [14, 17], head: "Feet in the water",
       text: "The river is flooding, and the priests step in first. Then the water stops, and everyone walks across on dry ground.",
-      old: [],
+      old: [
+        ["clarke", "\"The same God who is over all is rich in mercy to all that call upon him.\""],
+      ],
       today: [{ who: "Willard Winter", say: "The priests had to step into the water before it moved. Sometimes God asks us to do something before we can see how it will work out.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuathree.pdf" }],
     },
   ],
@@ -114,6 +116,7 @@ export default {
     { v: [8, 21], head: "The walls fall",
       text: "They walk around once a day for six days, and seven times on the last day. Then they shout, and the walls come down. It is a hard story to read, and Scholars and views tells how Christians think about it.",
       old: [
+        ["mhenry", "\"If we persevere in the way of duty, we shall lose nothing by it in the long run.\""],
         ["mhenry", "\"By this faith the walls were thrown down.\""],
       ],
     },
@@ -127,6 +130,7 @@ export default {
     { v: [1, 9], head: "A lost battle",
       text: "Israel loses at a small town called Ai. Joshua falls on his face and asks God why. He doesn't know yet that someone took things from Jericho.",
       old: [
+        ["jfb", "Joshua did not understand what had gone wrong, but \"he owned the hand of God.\""],
         ["mhenry", "\"God knows what he does, though we do not.\""],
       ],
     },
@@ -238,7 +242,9 @@ export default {
   13: [
     { v: [1, 7], head: "There is still more to do",
       text: "Joshua is old, and there is still land left. God says that He will take care of it, and He tells Joshua to share out the land.",
-      old: [],
+      old: [
+        ["mhenry", "\"God considers the frame of his people, and would not have them burdened with work above their strength.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It may look slow to us, but no promise of God has ever failed.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuathirteen.pdf" }],
     },
     { v: [8, 32], head: "Land across the river",
@@ -277,6 +283,7 @@ export default {
     { v: [13, 19], head: "A daughter asks for water",
       text: "Caleb gives his daughter dry land, so she asks for springs too. He gladly gives them to her.",
       old: [
+        ["jfb", "This was \"the reward of his trust in God.\""],
         ["gill", "Caleb's daughter asked for a field with water, and \"he seems to have given more than she requested.\""],
       ],
     },
@@ -313,7 +320,9 @@ export default {
     },
     { v: [14, 18], head: "We need more room",
       text: "Joseph's family says that they need more land. Joshua tells them to clear the forest and use what they have.",
-      old: [],
+      old: [
+        ["mhenry", "\"What can be insuperable to faith and holy resolution?\""],
+      ],
       today: [{ who: "Willard Winter", say: "\"Stir what you have,\" a waitress once told a preacher who wanted more sugar. Use what God has already given you.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaseventeen.pdf" }],
     },
   ],
@@ -384,12 +393,15 @@ export default {
     { v: [1, 9], head: "Going home",
       text: "The eastern tribes kept their word and helped until the end. Joshua blesses them and sends them home.",
       old: [
+        ["clarke", "They were to love God with \"all their affections and passions sanctified and united to him.\""],
         ["gill", "Love is what makes for \"hearty, sincere, and cheerful obedience.\""],
       ],
     },
     { v: [10, 20], head: "A big altar",
       text: "The eastern tribes build an altar by the river. The others think that they are turning away from God, and they almost go to war.",
-      old: [],
+      old: [
+        ["mhenry", "\"God does, and men should, overlook the weakness of an honest zeal.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It's good to care about what's right, but it's easy to judge too soon.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentytwo.pdf" }],
     },
     { v: [21, 34], head: "It was all a mistake",

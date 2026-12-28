@@ -58,6 +58,7 @@ export default {
     { v: [11, 21], head: "A hard thing to say",
       text: "The first message is bad news for Eli, and Samuel is afraid to tell him. He does, and Eli takes it well. Soon everyone knows that Samuel speaks for God.",
       old: [
+        ["clarke", "The Lord was \"teaching him, and filling him with grace and holiness.\""],
         ["gill", "Samuel was \"a faithful prophet of God.\""],
       ],
     },
@@ -106,6 +107,7 @@ export default {
     { v: [13, 21], head: "Home again",
       text: "The people are happy to see the ark. But some of them treat it carelessly, and people die. They learn that God is holy.",
       old: [
+        ["mhenry", "\"God visits industrious men with his favours.\""],
         ["gill", "They were \"acknowledging their imperfection, sin, and guilt.\""],
       ],
     },
@@ -231,6 +233,7 @@ export default {
     { v: [24, 46], head: "A foolish rule",
       text: "Saul says that nobody may eat until evening. Jonathan doesn't know, and he eats some honey. The people won't let him be punished.",
       old: [
+        ["mhenry", "\"Daily work cannot be done without daily bread.\""],
         ["gill", "The people were \"expressing their firm resolution to stand by him, and preserve his life.\""],
       ],
     },
@@ -329,12 +332,15 @@ export default {
     { v: [1, 17], head: "Help from Saul's own family",
       text: "Jonathan speaks up for David. Later Michal helps him climb out of a window at night.",
       old: [
+        ["mhenry", "David \"had learned to render good for evil, and to trust God with his safety.\""],
         ["gill", "David had faced the giant \"unarmed, only with his sling and stones.\""],
       ],
     },
     { v: [18, 24], head: "Safe with Samuel",
       text: "David runs to Samuel. Everyone Saul sends to catch him ends up praising God, and so does Saul.",
-      old: [],
+      old: [
+        ["mhenry", "\"God has many ways of preserving his people.\""],
+      ],
       today: [{ who: "Willard Winter", say: "When David needed a friend, Samuel was there.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuel19.pdf" }],
     },
   ],
@@ -499,7 +505,9 @@ export default {
     },
     { v: [21, 31], head: "Everyone shares",
       text: "Some men were too tired to fight and stayed with the bags. David says that they get the same share as everyone else.",
+      agree: "Those who stayed behind should share too.",
       old: [
+        ["mhenry", "\"What God gives us he designs we should do good with.\""],
         ["gill", "The tired men deserved a share, because \"it was not want of will in them\" that they stayed behind."],
       ],
     },

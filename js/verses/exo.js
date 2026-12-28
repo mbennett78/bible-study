@@ -54,7 +54,9 @@ export default {
   3: [
     { v: [1, 6], head: "The bush that didn't burn up",
       text: "Moses sees a bush on fire, but it isn't burning up. God calls him by name. The ground is holy because God is there.",
-      old: [],
+      old: [
+        ["mhenry", "\"Retirement is a good friend to our communion with God.\""],
+      ],
       today: [{ who: "Chuck Swindoll", say: "Moses stopped and turned aside to look. We can get stuck in our routines and miss what God is trying to say.", url: "https://insight.org/resources/daily-devotional/individual/turn-aside-to-see" }],
     },
     { v: [7, 12], head: "God sends Moses",
@@ -83,6 +85,7 @@ export default {
     { v: [1, 9], head: "Three signs",
       text: "Moses worries that nobody will believe him. God gives him signs to show: a staff that becomes a snake, a sick hand made well, and water turned to blood.",
       old: [
+        ["mhenry", "\"The most fit for service are the least forward.\""],
         ["moody", "\"We are not told to be successful, but to be obedient.\""],
       ],
     },
@@ -143,6 +146,7 @@ export default {
     { v: [9, 13], head: "Too sad to listen",
       text: "The people are so tired and hurt that they can't take in the good news. God still sends Moses.",
       old: [
+        ["mhenry", "\"With God all things are possible.\""],
         ["gill", "They had \"trouble of mind and grief of heart.\""],
       ],
     },
@@ -210,7 +214,9 @@ export default {
     },
     { v: [13, 26], head: "A terrible hailstorm",
       text: "God gives a warning first, and the Egyptians who listen bring their workers and animals inside. God wants the whole earth to know His name.",
-      old: [],
+      old: [
+        ["clarke", "\"In the midst of judgment, God remembered mercy.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "We can still tell people about the great things God did in Egypt, so that His name is honored everywhere.", url: "https://www.abiblecommentary.com/biblecommentaryexodusnine.pdf" }],
     },
     { v: [27, 35], head: "\"I have sinned\"",
@@ -258,6 +264,7 @@ export default {
     { v: [14, 28], head: "A meal to remember",
       text: "God wants them to eat this meal every year. When the children ask what it means, their parents can tell them the story.",
       old: [
+        ["clarke", "It was \"to keep up a remembrance\" of the \"justice and mercy, of God.\""],
         ["mhenry", "\"When he speaks, we must bow our heads and worship.\""],
       ],
     },
@@ -485,6 +492,7 @@ export default {
     { v: [20, 33], head: "An angel to guide them",
       text: "God sends His angel ahead of them to keep them safe. He will bring them into the land little by little.",
       old: [
+        ["mhenry", "\"The wisdom of God is to be observed in the gradual advances of the church.\""],
         ["gill", "He believed this angel was the Lord \"who saved, redeemed, bore, and carried them all the days of old.\""],
       ],
     },
@@ -539,6 +547,7 @@ export default {
     { v: [15, 30], head: "The frames",
       text: "Boards covered in gold stand in silver bases. The whole thing can be taken apart and carried.",
       old: [
+        ["mhenry", "\"God took care to have every thing strong, as well as fine, in his tabernacle.\""],
         ["moody", "\"Christians stand on the redemption of Christ.\""],
       ],
     },
@@ -702,6 +711,7 @@ export default {
     { v: [10, 28], head: "Starting over",
       text: "God gives them another chance and makes the covenant again. He tells them to stay away from idols.",
       old: [
+        ["clarke", "\"They who have God for their protector have a sure refuge.\""],
         ["mhenry", "\"If there be quarrels, we must bear all the blame; if there be peace, God must have all the glory.\""],
       ],
     },
@@ -717,7 +727,9 @@ export default {
   35: [
     { v: [1, 19], head: "An invitation to help",
       text: "Moses starts with the day of rest. Then he invites everyone who wants to give or help.",
-      old: [],
+      old: [
+        ["mhenry", "\"God loves a cheerful giver.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik notes that the idea of this offering came from God's command. It wasn't a clever way for Moses to raise money.", url: "https://enduringword.com/bible-commentary/exodus-35/" }],
     },
     { v: [20, 29], head: "Everyone brings something",
@@ -792,6 +804,7 @@ export default {
     { v: [1, 33], head: "Setting up the tent",
       text: "It has been almost a year since they left Egypt. Moses puts everything in its place.",
       old: [
+        ["clarke", "\"The people had a mind to work.\""],
         ["mhenry", "\"When a new year begins, we should think of serving God more and better than we did the year before.\""],
       ],
     },

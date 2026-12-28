@@ -89,7 +89,9 @@ export default {
     },
     { v: [12, 23], head: "Who came to help",
       text: "The song thanks the tribes that came and is sad about the ones that stayed home.",
-      old: [],
+      old: [
+        ["mhenry", "\"God himself fought for them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Some tribes were glad to come, and others couldn't decide.", url: "https://www.abiblecommentary.com/judges5.pdf" }],
     },
     { v: [24, 31], head: "Like the sun",
@@ -184,6 +186,9 @@ export default {
     },
     { v: [6, 18], head: "We have sinned",
       text: "The people have left God again. This time they say so, and they throw away their idols. God can't bear to see them hurting.",
+      old: [
+        ["clarke", "\"God grieves for the miseries to which his creatures are reduced by their own sins.\""],
+      ],
       today: [{ who: "Willard Winter", say: "\"We have sinned\" may be the hardest words to say. They didn't only say it. They did something about it.", url: "https://www.abiblecommentary.com/judges10.pdf" }],
     },
   ],
@@ -236,6 +241,7 @@ export default {
     { v: [15, 25], head: "A wonderful name",
       text: "The angel says that his name is too wonderful to tell. Manoah is afraid, but his wife says that God has been good to them. Samson is born, and God blesses him.",
       old: [
+        ["mhenry", "\"God often sends in comfort to his people very seasonably.\""],
         ["gill", "Christ \"is wonderful in his person, as God and man.\""],
       ],
     },
@@ -244,6 +250,7 @@ export default {
     { v: [1, 9], head: "The lion",
       text: "Samson wants to marry a Philistine woman, and his parents are worried. On the way a lion attacks him, and God's Spirit makes him strong.",
       old: [
+        ["mhenry", "\"It is good thus to remind ourselves of God's former favours to us.\""],
         ["gill", "Samson did it \"with as much ease as if he had had only a kid to deal with.\""],
       ],
     },
@@ -278,7 +285,9 @@ export default {
     },
     { v: [23, 31], head: "One last prayer",
       text: "Samson is blind and in chains. He asks God to remember him, and God does. The New Testament lists him with people who had faith.",
+      agree: "God heard Samson's prayer.",
       old: [
+        ["jfb", "His prayer was \"approved and accepted of God.\""],
         ["gill", "Samson asked God to \"remember thy lovingkindness, formerly expressed to me.\""],
       ],
     },

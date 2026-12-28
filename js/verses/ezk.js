@@ -48,6 +48,7 @@ export default {
     { v: [4, 15], head: "Sent to his own people",
       text: "People in faraway lands might have listened, but his own people won't. God makes him strong enough for it. Ezekiel goes and sits quietly with them for seven days.",
       old: [
+        ["jfb", "God tells him to take it patiently, \"for I thy Lord bear it along with thee.\""],
         ["spurgeon", "\"O that my heart would melt at the recital of my Saviour's sufferings and death.\""],
       ],
     },
@@ -67,7 +68,9 @@ export default {
   4: [
     { v: [1, 8], head: "A city made of clay",
       text: "God has Ezekiel act out his message. He draws Jerusalem on a clay brick and sets up a tiny battle around it. Then he lies on his side for many days.",
-      old: [],
+      old: [
+        ["mhenry", "He did it so \"that the eye may affect the heart.\""],
+      ],
       today: [{ who: "F. Furman Kearley", say: "Ezekiel acted out what would happen to Jerusalem so that the people would see where they'd gone wrong and turn around.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [9, 17], head: "Not much food",
@@ -82,7 +85,9 @@ export default {
   5: [
     { v: [1, 4], head: "Hair on a scale",
       text: "Ezekiel cuts his hair and weighs it into three piles. They show what will happen to the people. He tucks a few hairs into his robe, because a few people will be kept safe.",
-      old: [],
+      old: [
+        ["mhenry", "\"God would have done well for them if they would have done well for themselves.\""],
+      ],
       today: [{ who: "Bob Utley", say: "The scale is a picture of God weighing how His people had lived.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [5, 17], head: "Set in the middle",
@@ -127,7 +132,9 @@ export default {
   8: [
     { v: [1, 6], head: "A trip in a vision",
       text: "In a vision, God carries Ezekiel to the temple in Jerusalem. An idol is standing at the gate, right where people come to worship God.",
-      old: [],
+      old: [
+        ["mhenry", "\"God is not tied to places or persons.\""],
+      ],
       today: [{ who: "F. Furman Kearley", say: "The leaders in Babylon were sitting at Ezekiel's house. Some people think that meetings like this were how synagogues began.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [7, 18], head: "Behind the wall",
@@ -150,7 +157,9 @@ export default {
     },
     { v: [8, 11], head: "Is there anyone left?",
       text: "Ezekiel cries out for the people. God says that the land is full of cruelty. The man with the pen comes back and says that his job is done.",
-      old: [],
+      old: [
+        ["mhenry", "Ezekiel was thankful, \"attributing it to God's goodness, not his own deserts.\""],
+      ],
       today: [{ who: "Bob Utley", say: "The picture is strong because worshiping idols had done so much harm to God's own people.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
   ],
@@ -491,7 +500,9 @@ export default {
   29: [
     { v: [1, 16], head: "A crocodile in the river",
       text: "Egypt's king says that he made the Nile himself. God says that he's like a great river monster that's about to be caught. After forty years, Egypt will be a small kingdom.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our river is not our own, for its springs are in God.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Every human being is made in God's image. That's true of the people of Egypt too.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [17, 21], head: "Paid for his work",
@@ -512,6 +523,7 @@ export default {
     { v: [20, 26], head: "A broken arm",
       text: "God says that He's broken the arm of Egypt's king, and it hasn't been set. He'll make the arms of Babylon's king strong.",
       old: [
+        ["mhenry", "\"God's judgments come upon a people by steps, that they may meet him repenting.\""],
         ["gill", "Egypt would lose \"his whole power, strength.\""],
       ],
     },
@@ -612,7 +624,9 @@ export default {
     },
     { v: [16, 23], head: "For My name",
       text: "God isn't doing this because the people earned it. He's doing it so that everyone will know what He's really like.",
+      agree: "God would show them mercy.",
       old: [
+        ["mhenry", "\"God would glorify himself in showing mercy to them.\""],
         ["gill", "he does it \"in a way of special grace and mercy to his people.\""],
       ],
     },
@@ -679,6 +693,7 @@ export default {
     { v: [21, 29], head: "I will not hide My face",
       text: "God explains why His people were sent away. Now He'll bring every one of them home and pour out His Spirit on them.",
       old: [
+        ["mhenry", "\"God's present mercies are pledges and assurances of further mercies.\""],
         ["gill", "he expects them to come \"to faith in Christ, as they will be in the latter day.\""],
       ],
     },
@@ -694,6 +709,7 @@ export default {
     { v: [17, 37], head: "Courtyards and gates",
       text: "Ezekiel is taken through the outer yard and the inner yard. The gates have palm trees carved on them.",
       old: [
+        ["mhenry", "\"The faith of all the saints is alike precious, though it be not alike strong.\""],
         ["wesley", "the different yards may remind us \"of the diversity of gifts, graces and offices in the church.\""],
       ],
     },
@@ -740,12 +756,15 @@ export default {
   44: [
     { v: [1, 14], head: "The closed gate",
       text: "The east gate stays shut, because God came in through it. Some helpers had followed idols, so they get simpler jobs now, but they still get to serve.",
-      old: [],
+      old: [
+        ["mhenry", "\"The more we see of the glory of God the more low we shall lie in our own eyes.\""],
+      ],
       today: [{ who: "Bob Utley", say: "The One who came in through this gate is God Himself.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [15, 31], head: "The faithful family",
       text: "Zadok's family had stayed true to God, so they serve close to Him. They teach people what's right, and God says that He's all they need.",
       old: [
+        ["mhenry", "\"If we keep close to God, God will keep us close to him.\""],
         ["gill", "they bring \"their spiritual sacrifices of prayer and praise, unto God by Christ.\""],
       ],
     },
@@ -787,7 +806,9 @@ export default {
     },
     { v: [13, 23], head: "Room for strangers",
       text: "The land is shared fairly. People from other countries who live there get a share too, just like everyone else.",
-      old: [],
+      old: [
+        ["mhenry", "\"Male and female, Jew and Gentile, bond and free, are all alike welcome to Christ.\""],
+      ],
       today: [{ who: "Bob Utley", say: "This picture shows the good things God had promised long ago coming true.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
   ],
@@ -801,7 +822,9 @@ export default {
     },
     { v: [30, 35], head: "The LORD is there",
       text: "The city has twelve gates, one for each tribe. The book started with God's glory leaving, and it ends with the city's new name: \"The LORD is there.\"",
+      agree: "The best thing about this city is that God is there.",
       old: [
+        ["mhenry", "\"The glory and happiness of heaven should consist chiefly in this, that the Lord is there.\""],
         ["wesley", "\"This God will by his favour and presence, bring the confluence of all good to persons, families, and cities.\""],
       ],
     },

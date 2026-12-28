@@ -31,6 +31,7 @@ export default {
     { v: [1, 3], head: "He rested from all His work",
       text: "God wasn't tired. He stopped because the work was done, and He made the seventh day special.",
       old: [
+        ["clarke", "\"God has spoken well of the Sabbath, and good to them who conscientiously observe it.\""],
         ["mhenry", "God \"took a satisfaction in the work of his own hands.\""],
       ],
     },
@@ -76,6 +77,7 @@ export default {
     { v: [20, 24], head: "God made them clothes",
       text: "They have to leave the garden, but God takes care of them first.",
       old: [
+        ["jfb", "God spoke these words \"in deep compassion.\""],
         ["moody", "\"Jesus opened a new and living way.\""],
       ],
     },
@@ -135,6 +137,7 @@ export default {
     { v: [9, 22], head: "Build a boat",
       text: "God tells Noah to build a huge boat and says how to do it. Noah does all of it.",
       old: [
+        ["mhenry", "\"God looks down upon those with an eye of favour who sincerely look up to him with an eye of faith.\""],
         ["gill", "Noah didn't change the plan. \"He made the ark according to the pattern God gave him.\""],
       ],
     },
@@ -248,6 +251,7 @@ export default {
     { v: [14, 18], head: "Look around",
       text: "After Lot leaves, God tells Abram to look in every direction, because all of it will belong to his family.",
       old: [
+        ["mhenry", "\"God often brings good out of evil.\""],
         ["mhenry", "\"The same God that provides the inheritance provides the heirs.\""],
       ],
     },
@@ -453,6 +457,7 @@ export default {
     { v: [28, 61], head: "I will go",
       text: "The family asks Rebekah if she wants to go. She says yes.",
       old: [
+        ["clarke", "She said, in his words, \"It fully appears to be the will of God that it should be so, and I consent.\""],
         ["moody", "\"Decide for yourself.\""],
       ],
     },
@@ -503,6 +508,7 @@ export default {
     { v: [26, 35], head: "Eating with old enemies",
       text: "The king who sent Isaac away comes to make peace, and Isaac makes him dinner.",
       old: [
+        ["clarke", "\"A good man has a right to expect God's blessing on his honest industry.\""],
         ["mhenry", "\"Religion teaches us to be neighbourly.\""],
       ],
     },
@@ -540,7 +546,9 @@ export default {
   29: [
     { v: [1, 14], head: "Rachel at the well",
       text: "Jacob meets his cousin Rachel, moves a heavy stone, and waters her sheep.",
-      old: [],
+      old: [
+        ["mhenry", "\"It becomes us to speak civilly and respectfully to strangers.\""],
+      ],
       today: [{ who: "C. C. Crawford", say: "Jacob cried because he was so happy that his long trip was over.", url: "https://www.abiblecommentary.com/jacobinpaddenaram.pdf" }],
     },
     { v: [15, 30], head: "Now Jacob is tricked",
@@ -569,6 +577,7 @@ export default {
     { v: [25, 43], head: "Speckled sheep",
       text: "Laban tries to cheat, but Jacob's flock keeps growing. In the next chapter Jacob says that it was God who did it.",
       old: [
+        ["clarke", "\"Even with the little we know, how apt are we to be puffed up!\""],
         ["mhenry", "\"Our rule is to do as we would be done by, not as we are done by.\""],
       ],
     },
@@ -585,6 +594,7 @@ export default {
     { v: [22, 42], head: "Laban catches up",
       text: "Laban is angry, but God warns him not to hurt Jacob. Jacob says what he has wanted to say for twenty years.",
       old: [
+        ["mhenry", "\"God sometimes appears wonderfully for the deliverance of his people when they are upon the very brink of ruin.\""],
         ["gill", "God saw \"what hardships he endured in Laban's service.\""],
       ],
     },
@@ -628,6 +638,7 @@ export default {
     { v: [12, 20], head: "Different roads",
       text: "The brothers go their own ways in peace. Jacob buys some land and builds an altar.",
       old: [
+        ["mhenry", "\"There may be those with whom we cannot fall in and yet with whom we need not fall out by the way.\""],
         ["clarke", "\"When Jacob had got reconciled to God, God reconciled his brother to him.\""],
       ],
     },
@@ -648,7 +659,9 @@ export default {
   35: [
     { v: [1, 15], head: "Back to Bethel",
       text: "The family gets rid of its idols. Jacob goes back to the place of his dream, and God blesses him again.",
-      old: [],
+      old: [
+        ["mhenry", "\"As many as God loves he will remind of neglected duties.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says the best thing parents can do for their children is choose God's path themselves and lead by example.", url: "https://enduringword.com/bible-commentary/genesis-35/" }],
     },
     { v: [16, 29], head: "Saying goodbye",
@@ -780,6 +793,7 @@ export default {
     { v: [1, 14], head: "Judah steps up",
       text: "The food runs out. Judah promises to keep Benjamin safe, and Jacob finally lets him go.",
       old: [
+        ["mhenry", "About giving the money back: \"If we keep it when the oversight is discovered, it is kept by deceit.\""],
         ["gill", "God \"has the hearts of all men in his hands.\""],
       ],
     },

@@ -110,12 +110,15 @@ export default {
     { v: [1, 5], head: "Be careful what you promise",
       text: "Don't promise to pay for somebody else's debt if you can't. If you already did, be humble and try to fix it right away.",
       old: [
+        ["mhenry", "\"It is better to humble ourselves for an accommodation than to ruin ourselves by our stiffness.\""],
         ["wesley", "A promise like that could \"expose thee to the payment of the debt.\""],
       ],
     },
     { v: [6, 11], head: "Go watch an ant",
       text: "Ants work hard, and nobody has to tell them to. They store up food before they need it.",
-      old: [],
+      old: [
+        ["mhenry", "\"We must take pains, and labour in our business.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "An ant doesn't need a boss to make it work.", url: "https://www.abiblecommentary.com/commentaryonproverbs6.pdf" }],
     },
     { v: [12, 19], head: "Things God hates",
@@ -163,6 +166,7 @@ export default {
     { v: [32, 36], head: "Find me and live",
       text: "Whoever finds wisdom finds life. The happy person is the one who listens and waits by her door every day.",
       old: [
+        ["mhenry", "\"We must be diligent hearers of the word.\""],
         ["moody", "\"Willing, watching, waiting.\""],
       ],
     },
@@ -197,7 +201,9 @@ export default {
     },
     { v: [15, 21], head: "Think before you talk",
       text: "The more we talk, the easier it is to say something wrong. Kind and honest words are like silver.",
-      old: [],
+      old: [
+        ["mhenry", "\"Taking pains is really the way to make ourselves and our families easy.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "People who never stop talking miss the times when they should be listening.", url: "https://www.abiblecommentary.com/commentaryonproverbs10.pdf" }],
     },
     { v: [22, 32], head: "What lasts",
@@ -236,12 +242,16 @@ export default {
   12: [
     { v: [1, 11], head: "Willing to learn",
       text: "It's wise to be glad when someone corrects you. A good person takes care of their animals, and somebody who works their land will have food.",
-      old: [],
+      old: [
+        ["mhenry", "\"We mistake if we imagine that thoughts are free.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "This is a good saying for farmers. Children should learn never to hurt an animal.", url: "https://www.abiblecommentary.com/commentaryonproverbs12.pdf" }],
     },
     { v: [12, 19], head: "Words can hurt or heal",
       text: "Careless words can cut like a sword. A wise person's words help people get better. The truth lasts, and lies don't.",
-      old: [],
+      old: [
+        ["mhenry", "\"While we are teaching others we may ourselves learn.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Almost everyone has been hurt by words that someone said without thinking.", url: "https://www.abiblecommentary.com/commentaryonproverbs12.pdf" }],
     },
     { v: [20, 28], head: "A kind word",
@@ -292,7 +302,9 @@ export default {
     },
     { v: [19, 27], head: "Be kind to people in need",
       text: "Being kind to someone poor makes you happy. Respecting God gives you a safe place to run to, and so do His words.",
-      old: [],
+      old: [
+        ["mhenry", "People with money \"will have a great opportunity of honouring God and doing good in the world.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Every day can be a new start, because God forgives.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_07.htm" }],
     },
     { v: [28, 35], head: "Slow to get mad",
@@ -422,6 +434,7 @@ export default {
     { v: [1, 7], head: "Poor and honest",
       text: "It's better to be poor and honest than to tell lies. Sometimes people make a bad choice and then get mad at God about it. Rich people seem to have lots of friends, and that isn't fair to people who are poor.",
       old: [
+        ["mhenry", "\"How earnest then should we be for the favour of God.\""],
         ["gill", "A poor person can be \"a truly gracious good man, honest, sincere.\""],
       ],
     },
@@ -469,6 +482,7 @@ export default {
     { v: [15, 21], head: "Honest gain",
       text: "Wise words are worth more than jewels. Things you get by cheating may taste sweet, but then it's like having a mouth full of gravel.",
       old: [
+        ["mhenry", "\"There is gold in many a man's pocket that has no grace in his heart.\""],
         ["gill", "It tastes sweet at first. \"Sin promises pleasure, profit, honour, liberty, peace.\""],
       ],
     },
@@ -482,7 +496,9 @@ export default {
   21: [
     { v: [1, 8], head: "What God wants most",
       text: "God can guide even a king, the way a farmer guides water. He looks at our hearts. He'd rather have us be fair and kind than bring Him gifts.",
-      old: [],
+      old: [
+        ["mhenry", "\"Whatever our judgment is concerning ourselves, the Lord ponders the heart.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Some people are careful about church but not careful about doing right. This saying is for them.", url: "https://www.abiblecommentary.com/commentaryonproverbs21.pdf" }],
     },
     { v: [9, 19], head: "Listening to people who need help",
@@ -493,6 +509,7 @@ export default {
     { v: [20, 26], head: "Keep your words safe",
       text: "Wise people save some of what they have. A person who watches what they say stays out of trouble. A lazy person wants things all day long, while a good person gives.",
       old: [
+        ["mhenry", "\"By a constant watchfulness over our words we shall prevent abundance of mischiefs.\""],
         ["gill", "Life with God comes from \"the grace and mercy of God.\""],
       ],
     },
@@ -508,7 +525,9 @@ export default {
   22: [
     { v: [1, 5], head: "A good name",
       text: "It's better for people to trust you than for you to be rich. God made rich people and poor people. A smart person sees trouble coming and gets out of the way.",
-      old: [],
+      old: [
+        ["mhenry", "\"All stand upon the same level before God.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Having lots of things and no friends would be very lonely.", url: "https://www.abiblecommentary.com/commentaryonproverbs22.pdf" }],
     },
     { v: [6, 16], head: "Start when they're little",
@@ -522,7 +541,9 @@ export default {
     },
     { v: [17, 29], head: "Thirty wise sayings",
       text: "A new part starts here. Don't take from the poor, because God will stand up for them. Don't be best friends with someone who is always mad, or you may learn to act that way. People notice good work.",
-      old: [],
+      old: [
+        ["mhenry", "\"The ear will not serve without the heart.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Get good at what you do. Somebody will notice.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_06.htm" }],
     },
   ],
@@ -538,6 +559,7 @@ export default {
     { v: [9, 18], head: "God stands up for orphans",
       text: "Moving a boundary stone was a way to steal land from children who had no father. God will defend them. Parents should correct their children because they want them to live. Don't wish that you were like people who do wrong.",
       old: [
+        ["clarke", "\"God takes up, vindicates, and avenges their cause.\""],
         ["gill", "Fearing God \"is attended with faith and trust in the Lord.\""],
       ],
     },
@@ -558,6 +580,7 @@ export default {
     { v: [1, 9], head: "Building with wisdom",
       text: "You need wisdom to build a house and a family. Being wise makes you stronger than having big muscles.",
       old: [
+        ["mhenry", "\"In our spiritual conflicts we need wisdom.\""],
         ["gill", "Wisdom goes with \"the work of grace in his heart.\""],
       ],
     },
@@ -569,7 +592,9 @@ export default {
     },
     { v: [15, 22], head: "Seven times down",
       text: "A good person may fall down seven times, and they get back up every time. Don't be happy when somebody you don't like gets hurt.",
-      old: [],
+      old: [
+        ["mhenry", "\"Even that which grieves us must not fret us.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "David cried when Saul died, and Saul had been trying to kill him.", url: "https://www.abiblecommentary.com/commentaryonproverbs24.pdf" }],
     },
     { v: [23, 29], head: "Be fair",
@@ -580,6 +605,7 @@ export default {
     { v: [30, 34], head: "The lazy man's field",
       text: "Solomon walks by a field full of weeds with a broken wall. He learns something from it. A little nap, and another little nap, and soon it's all gone.",
       old: [
+        ["mhenry", "\"Our souls are our fields and vineyards, which we are every one of us to take care of.\""],
         ["spurgeon", "\"Yet by these littles the day ebbs out.\""],
       ],
     },
@@ -599,7 +625,9 @@ export default {
     },
     { v: [16, 20], head: "Not too much",
       text: "Too much honey will make you sick, and too many visits will wear out your neighbor. When someone is sad, don't sing happy songs at them. Be sad with them.",
-      old: [],
+      old: [
+        ["mhenry", "He says it is out of place to be \"singing songs to a heavy heart.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Don't stay too long when you visit a friend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_05.htm" }],
     },
     { v: [21, 28], head: "Feed your enemy",
@@ -645,7 +673,9 @@ export default {
     },
     { v: [11, 18], head: "Iron sharpens iron",
       text: "Good friends make each other better, the way one piece of iron sharpens another. If you take care of a fig tree, you get to eat the figs.",
-      old: [],
+      old: [
+        ["mhenry", "\"We do well for ourselves when we provide for hereafter.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We become more like the people we spend time with.", url: "https://www.abiblecommentary.com/commentaryonproverbs27.pdf" }],
     },
     { v: [19, 22], head: "Like looking in water",
@@ -678,7 +708,9 @@ export default {
     },
     { v: [19, 28], head: "Trust God, and share",
       text: "Hard work is better than trying to get rich fast. Someone who tells you the truth is a better friend than someone who only says nice things. People who share with the poor will have what they need.",
-      old: [],
+      old: [
+        ["mhenry", "\"None live so easily, so pleasantly, as those who live by faith.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We'll always be able to find someone who needs our help.", url: "https://www.abiblecommentary.com/commentaryonproverbs28.pdf" }],
     },
   ],
