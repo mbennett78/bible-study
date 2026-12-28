@@ -8,13 +8,17 @@ export default {
     },
     { v: [9, 18], head: "Fair judges",
       text: "Moses chose helpers to listen to people's problems. They were to be fair to everyone, big or small.",
+      agree: "Judges must be fair to everyone.",
       old: [
+        ["clarke", "\"Be uncorrupt and incorruptible, for the judgment is God's.\""],
         ["gill", "They weren't to judge people as \"rich or poor, old or young, men or women.\""],
       ],
     },
     { v: [19, 46], head: "The day they said no",
       text: "Moses remembers how God had carried them \"as a man carries his son.\" The people were still too afraid to go in.",
+      agree: "God had carried them the whole way.",
       old: [
+        ["mhenry", "God \"was present with them, and president among them, and would certainly fight for them.\""],
         ["gill", "God carried them \"in his arms, in his bosom, with great care and tenderness.\""],
       ],
     },
@@ -29,7 +33,9 @@ export default {
     },
     { v: [24, 37], head: "The first battle",
       text: "Moses offers peace to King Sihon first. The king says no, and Israel wins the battle that follows.",
+      agree: "God gives, and His people still have to act.",
       old: [
+        ["mhenry", "\"What God gives we must endeavour to get.\""],
         ["moody", "\"It is according to our readiness to take that he gives.\""],
       ],
     },
@@ -45,7 +51,9 @@ export default {
     },
     { v: [23, 29], head: "God says no to Moses",
       text: "Moses begs to see the land. God lets him look at it from a mountain, but He doesn't change His answer.",
+      agree: "God hears our prayers, even when His answer is no.",
       old: [
+        ["mhenry", "\"God may accept our prayers, and yet not grant us the very thing we pray for.\""],
         ["moody", "Moses, Elijah and Paul \"all prayed; but God answered\" in His own way."],
       ],
     },
@@ -53,7 +61,9 @@ export default {
   4: [
     { v: [1, 24], head: "Don't forget",
       text: "Moses asks the people to remember what they saw, and to tell their children and grandchildren. No statue could ever look like God.",
+      agree: "God's words are to be kept just as He gave them, and remembered.",
       old: [
+        ["clarke", "\"It is not sufficient to lay up Divine things in the memory, they must be laid up in the heart.\""],
         ["gill", "Nobody should \"make new laws of their own, and join them to the law of God.\""],
       ],
     },
@@ -103,7 +113,9 @@ export default {
     },
     { v: [10, 25], head: "When life gets easy",
       text: "They will have houses they didn't build and wells they didn't dig. That's when it's easy to forget who gave them everything.",
+      agree: "It's easy to forget God when life is going well.",
       old: [
+        ["clarke", "\"In earthly prosperity men are apt to forget heavenly things.\""],
         ["moody", "He warns that \"prosperity often proves a danger to piety.\""],
       ],
     },
@@ -131,7 +143,9 @@ export default {
     },
     { v: [11, 20], head: "Remember who gave it",
       text: "When they're full and rich, they may think that they did it all. Moses says to remember who made them strong enough to do it.",
+      agree: "People work hard, but God is the one who gives the strength.",
       old: [
+        ["mhenry", "\"The blessing of the Lord on the hand of the diligent makes rich.\""],
         ["gill", "Hard work matters, but \"it is the blessing of God that makes rich.\""],
       ],
     },
@@ -139,13 +153,18 @@ export default {
   9: [
     { v: [1, 6], head: "Not because you're so good",
       text: "God is giving them the land, but not as a prize for being better than others.",
+      agree: "God gave them the land because of who He is, not because they were so good.",
       old: [
+        ["mhenry", "\"It is for the wickedness of these nations that God drives them out.\""],
         ["gill", "It is \"to be ascribed not to them, but to the Lord.\""],
       ],
     },
     { v: [7, 29], head: "Remember the calf",
       text: "Moses reminds them of the golden calf and other times they turned away. He prayed for them for forty days.",
-      old: [],
+      agree: "Remembering what went wrong helps people to stay humble.",
+      old: [
+        ["mhenry", "\"Let them not think that God overlooked what they did amiss, and gave them Canaan for what was good among them.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says God wanted them to remember this so they would see their own weakness and trust in Him.", url: "https://enduringword.com/bible-commentary/deuteronomy-9/" }],
     },
   ],
@@ -166,19 +185,25 @@ export default {
     { v: [1, 17], head: "A land that drinks rain",
       text: "In Egypt they had to water the fields themselves. In the new land they will need to trust God for rain.",
       old: [
+        ["mhenry", "\"The closer dependence we have upon God the more cheerful we should be in our obedience to him.\""],
         ["gill", "God watched over this land in a special way, and \"his providential care reaches everywhere.\""],
       ],
     },
     { v: [18, 32], head: "A choice",
       text: "Moses says to keep God's words close and teach them to the children. There is a blessing and a curse, and they can choose.",
-      old: [],
+      agree: "God's words belong in our hearts and in our talk.",
+      old: [
+        ["mhenry", "\"Let our tongues be employed about the word of God.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik suggests a good question for today: how much is God's word part of our everyday talk?", url: "https://enduringword.com/bible-commentary/deuteronomy-11/" }],
     },
   ],
   12: [
     { v: [1, 14], head: "One place to worship",
       text: "God will choose a place, and families will come there to eat and be glad together.",
+      agree: "Whole families came to worship, and they were glad.",
       old: [
+        ["mhenry", "\"Work for God should be done with holy joy and cheerfulness.\""],
         ["gill", "All of them come, \"their wives, sons, daughters, men and maid servants.\""],
       ],
     },
@@ -213,12 +238,17 @@ export default {
   15: [
     { v: [1, 11], head: "Let it go",
       text: "Every seven years, loans are forgiven. Moses says not to be stingy when the seventh year is close. Open your hand.",
-      old: [],
+      agree: "God wants His people to give gladly to people in need.",
+      old: [
+        ["clarke", "God lets us \"exercise the feelings of compassion, tenderness, mercy.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "Jesus goes even further. He tells us to give to people in need out of love, whether or not they can pay it back.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwelve.pdf" }],
     },
     { v: [12, 23], head: "Set them free",
       text: "A servant goes free after six years, and doesn't leave with empty hands. They were slaves once too.",
+      agree: "They had been slaves, so they were to be kind.",
       old: [
+        ["mhenry", "\"God's tender care of us and kindness to us oblige us to be careful of, and kind to, those that have a dependence upon us.\""],
         ["gill", "In Egypt \"they were used hardly, and their lives were made bitter in hard bondage.\""],
       ],
     },
@@ -240,12 +270,17 @@ export default {
   17: [
     { v: [1, 13], head: "Two or three witnesses",
       text: "Nobody can be punished because of just one person's word. Hard cases go to the priests and the judge.",
-      old: [],
+      agree: "One person's word wasn't enough to punish somebody.",
+      old: [
+        ["mhenry", "They must not \"wrong an innocent man.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "A person who accused someone had to be sure enough to stand behind it.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyfourteen.pdf" }],
     },
     { v: [14, 20], head: "A different kind of king",
       text: "A king mustn't have too many horses, wives or piles of gold. He has to write out God's law and read it every day, so he doesn't think he's better than anyone.",
+      agree: "Even the king had to read God's law and obey it.",
       old: [
+        ["mhenry", "\"He must carefully apply himself to the law of God, and make that his rule.\""],
         ["gill", "A king should \"meditate on it night and day, as a good man does.\""],
       ],
     },
@@ -280,7 +315,10 @@ export default {
     },
     { v: [14, 21], head: "Tell the truth in court",
       text: "If a person lies to get someone in trouble, he gets the punishment that he wanted for the other person.",
-      old: [],
+      agree: "Moving a boundary stone was stealing.",
+      old: [
+        ["mhenry", "\"Let every man be content with his own lot, and just to his neighbours.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik explains that moving a neighbor's boundary stone was a way of stealing the neighbor's land.", url: "https://enduringword.com/bible-commentary/deuteronomy-19/" }],
     },
   ],
@@ -333,7 +371,9 @@ export default {
     },
     { v: [15, 25], head: "Kindness every day",
       text: "Don't send a runaway slave back to his master. Keep your promises. You can eat your neighbor's grapes, but don't fill a basket.",
-      old: [],
+      old: [
+        ["mhenry", "This law \"teaches us to be kind to such.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "He thinks this law was for slaves who had run away from other nations.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyeighteen.pdf" }],
     },
   ],

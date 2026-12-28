@@ -14,7 +14,9 @@ export default {
     },
     { v: [19, 28], head: "Asked of God",
       text: "God remembers Hannah, and Samuel is born. She keeps her promise and brings him to serve God.",
+      agree: "Hannah prayed for Samuel, and she gave him to God.",
       old: [
+        ["mhenry", "She came \"with a grateful acknowledgement of God's goodness in answer to prayer.\""],
         ["spurgeon", "\"That which we win by prayer we should dedicate to God.\""],
       ],
     },
@@ -22,7 +24,9 @@ export default {
   2: [
     { v: [1, 11], head: "Hannah's song",
       text: "Hannah sings because God lifts up people who are low. Mary's song in Luke 1 sounds a lot like hers.",
+      agree: "Hannah was full of thanks because God had answered her.",
       old: [
+        ["mhenry", "\"In every address to God we must express a grateful regard to him as our benefactor.\""],
         ["moody", "\"The heart is at rest after answered prayer.\""],
       ],
     },
@@ -57,12 +61,17 @@ export default {
   4: [
     { v: [1, 11], head: "A box can't save them",
       text: "Israel loses a battle, so they bring the ark, as if it were a good luck charm. They lose again, and the ark is taken.",
-      old: [],
+      agree: "Carrying the ark into battle was not the same as trusting God.",
+      old: [
+        ["mhenry", "\"Instead of honouring God by what they did, they really affronted him.\""],
+      ],
       today: [{ who: "Willard Winter", say: "The ark was only a sign that God was with them. God can't be kept in a box.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelfour.pdf" }],
     },
     { v: [12, 22], head: "A sad day",
       text: "Eli hears the news and dies. His son's wife names her baby Ichabod, because she thinks that God's glory is gone.",
+      agree: "The ark was a sign that God was with them, so losing it broke their hearts.",
       old: [
+        ["mhenry", "\"If God go, the glory goes, and all good goes.\""],
         ["gill", "The ark was \"the symbol of his presence.\""],
       ],
     },
@@ -130,7 +139,9 @@ export default {
   9: [
     { v: [1, 14], head: "Lost donkeys",
       text: "Saul goes to look for his father's donkeys. He can't find them, so he goes to ask a man of God.",
+      agree: "Saul was only looking for donkeys when he found out that he would be king.",
       old: [
+        ["mhenry", "\"Promotion comes not by chance nor human probabilities, but God is the Judge.\""],
         ["moody", "\"Saul went out after asses and found a nation of them ready to make him king.\""],
       ],
     },
@@ -151,7 +162,10 @@ export default {
     },
     { v: [17, 27], head: "Hiding with the bags",
       text: "Saul is chosen in front of everyone, and he is hiding! Some people cheer, and some complain, but he keeps quiet.",
-      old: [],
+      agree: "God had touched the hearts of the people who went with Saul.",
+      old: [
+        ["mhenry", "\"Whatever good there is in us, or is done by us, at any time, it must be ascribed to the grace of God.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Some people were against Saul, but God had touched the hearts of others, and they went with him.", url: "https://www.abiblecommentary.com/abiblecommentaryonfirstsamuelten.pdf" }],
     },
   ],
@@ -186,6 +200,10 @@ export default {
   13: [
     { v: [1, 14], head: "Saul can't wait",
       text: "Saul's soldiers are leaving, and Samuel is late. Saul gets scared and does the priest's job himself. Samuel says that God wants a king after His own heart.",
+      agree: "Saul didn't wait as he had been told.",
+      old: [
+        ["mhenry", "This teaches \"how necessary it is that we wait on our God continually.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Saul waited until the last day, but not until it was over.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel13.pdf" }],
     },
     { v: [15, 23], head: "Hardly any swords",
@@ -218,7 +236,9 @@ export default {
   15: [
     { v: [1, 9], head: "Only part of it",
       text: "God gives Saul a job, and Saul does only the part he likes. The war against Amalek is hard to read about. Joshua 6 tells how Christians think about wars like this.",
+      agree: "Saul obeyed only part of what God said.",
       old: [
+        ["jfb", "Saul's own view \"was his rule, not the command of God.\""],
         ["meyer", "\"We are prepared to obey the Divine commands up to a certain point, and there we stay.\""],
       ],
     },
@@ -252,7 +272,9 @@ export default {
   17: [
     { v: [1, 30], head: "A giant and a delivery boy",
       text: "Goliath shouts at Israel for forty days, and everyone is scared. David comes with bread and cheese for his brothers and asks why nobody will fight.",
+      agree: "David cared about God's honor.",
       old: [
+        ["mhenry", "David wanted \"to assert the honour of God and Israel.\""],
         ["meyer", "\"The living God was a reality to him.\""],
       ],
     },
@@ -286,7 +308,10 @@ export default {
     },
     { v: [17, 30], head: "A wedding and a trick",
       text: "Saul hopes that the enemy will kill David. It doesn't work. David marries Michal, Saul's daughter, who loves him.",
-      old: [],
+      agree: "Saul was cruel, and David behaved well.",
+      old: [
+        ["mhenry", "\"God will own and bless those that behave themselves wisely.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Two wrongs don't make a right. Saul was cruel, but David didn't pay him back.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel18.pdf" }],
     },
   ],
@@ -349,7 +374,9 @@ export default {
   23: [
     { v: [1, 14], head: "David asks God first",
       text: "David asks God if he should help a town, and he saves it. Then he asks if the people there will give him to Saul, and God says yes, so he leaves.",
+      agree: "David asked God before he acted.",
       old: [
+        ["mhenry", "He was \"willing to enquire of the Lord concerning it.\""],
         ["gill", "David wanted \"to inquire of the Lord what was his mind and will in this matter.\""],
       ],
     },
@@ -364,7 +391,9 @@ export default {
   24: [
     { v: [1, 7], head: "In the cave",
       text: "Saul walks into the very cave where David is hiding. David could kill him, but he only cuts off a corner of his robe, and he feels bad even about that.",
+      agree: "David would not hurt the king, even when he had the chance.",
       old: [
+        ["clarke", "\"He is the Lord's anointed, and therefore sacred as to his person in the Lord's sight.\""],
         ["meyer", "\"He refused to admit the specious argument that opportunity meant permission.\""],
       ],
     },
@@ -411,7 +440,9 @@ export default {
   27: [
     { v: [1, 4], head: "David gets tired",
       text: "David is worn out and thinks that Saul will get him one day. He goes to live with the Philistines.",
+      agree: "David was tired and afraid, even though God had always kept him safe.",
       old: [
+        ["mhenry", "\"Long trials are in danger of tiring the faith and patience even of very good men.\""],
         ["spurgeon", "\"On no one occasion had the Lord deserted His servant.\""],
       ],
     },

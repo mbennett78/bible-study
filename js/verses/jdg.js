@@ -17,7 +17,9 @@ export default {
   2: [
     { v: [1, 5], head: "God kept His side",
       text: "An angel tells the people that God never broke His promise. They were the ones who walked away, and they cry when they hear it.",
+      agree: "God had kept His promise.",
       old: [
+        ["clarke", "\"Nor did God ever break it.\""],
         ["gill", "God had kept His promise. If it was ever broken, \"it should not begin with him, it would be their own fault.\""],
       ],
     },
@@ -48,7 +50,9 @@ export default {
     },
     { v: [31, 31], head: "Shamgar",
       text: "He has one verse and a farm tool. It was enough, because God was helping.",
+      agree: "God can use a small and simple thing.",
       old: [
+        ["mhenry", "\"It is no matter how weak the weapon is if God direct and strengthen the arm.\""],
         ["gill", "Shamgar had a farmer's stick, and \"with no other weapon than this\" he beat the enemy."],
       ],
     },
@@ -135,13 +139,18 @@ export default {
     },
     { v: [22, 28], head: "Not a king",
       text: "The people want Gideon to be king, and he says that the LORD is their king. But then he makes something out of gold, and people start to worship it.",
+      agree: "Gideon said that the Lord was their king.",
       old: [
+        ["jfb", "\"The Lord alone was King of Israel.\""],
         ["gill", "Gideon said that the Lord would rule them. \"Their government was a theocracy.\""],
       ],
     },
     { v: [29, 35], head: "They forgot",
       text: "Gideon dies, and the people forget God and forget Gideon's family too.",
-      old: [],
+      agree: "The people forgot God, and they forgot Gideon too.",
+      old: [
+        ["mhenry", "\"No wonder if those who forget their God forget their friends.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Not being thankful is a sad thing. They forgot everything that Gideon had done for them.", url: "https://www.abiblecommentary.com/judges8.pdf" }],
     },
   ],
@@ -206,7 +215,9 @@ export default {
     },
     { v: [8, 14], head: "Teach us",
       text: "Her husband, Manoah, prays for help in raising the boy. God listens and sends the angel again.",
+      agree: "Manoah asked God to teach them how to bring up their son.",
       old: [
+        ["mhenry", "He puts the prayer this way: \"Lord, teach us how we may order our children.\""],
         ["gill", "Manoah prayed, \"let the man of God which thou didst send unto us\" come again."],
       ],
     },
@@ -263,7 +274,9 @@ export default {
   17: [
     { v: [1, 6], head: "A homemade religion",
       text: "Micah steals from his mother and gives the money back, and she has an idol made. They think that they are honoring God, but He never asked for this.",
+      agree: "They mixed the worship of God with things that He hadn't asked for.",
       old: [
+        ["jfb", "\"Their faith was blended with a sad amount of ignorance and delusion.\""],
         ["gill", "It was \"a mixture of the worship of God, and of the worship of images,\" and that isn't what God had asked for."],
       ],
     },
@@ -332,7 +345,9 @@ export default {
     },
     { v: [25, 25], head: "No king",
       text: "Everyone did what seemed right to them. The book ends here, with people who need a good king. The next book tells about Ruth, whose family would give them one.",
+      agree: "Everyone did as they pleased.",
       old: [
+        ["mhenry", "\"Though God was their King, every man would be his own master, as if there was no king.\""],
         ["gill", "There was no king. Everyone did what they wanted, \"there being none to restrain him from it.\""],
       ],
     },

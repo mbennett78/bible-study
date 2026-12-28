@@ -26,7 +26,10 @@ export default {
   2: [
     { v: [1, 9], head: "Look for it like treasure",
       text: "If you listen, ask questions and search for wisdom the way you'd hunt for hidden treasure, God will give it to you.",
-      old: [],
+      agree: "Wisdom is something to keep looking for and to hold on to.",
+      old: [
+        ["mhenry", "\"We must not only receive, but retain, the word of God, and lodge it in our hearts.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Learning grows with us. A child listens and remembers, a young person starts to understand, and a grown-up keeps searching.", url: "https://www.abiblecommentary.com/commentaryonproverbs2.pdf" }],
     },
     { v: [10, 22], head: "Wisdom keeps you safe",
@@ -118,7 +121,9 @@ export default {
     },
     { v: [20, 35], head: "A light to walk by",
       text: "Remember what your father and mother taught you. It will guide you by day and watch over you at night. It will also keep you from breaking up someone's marriage, which is like carrying fire in your lap.",
+      agree: "God's word shows us how to live.",
       old: [
+        ["mhenry", "\"We must look upon the word of God both as a light\" and \"as a law.\""],
         ["moody", "\"Shall lead — shall keep — shall talk.\""],
       ],
     },
@@ -173,7 +178,9 @@ export default {
   10: [
     { v: [1, 5], head: "Hard work helps",
       text: "This is where the short sayings begin. A wise child makes the whole family happy. People who work hard usually do better than people who sleep through the harvest.",
+      agree: "Working hard and being honest are good for people.",
       old: [
+        ["mhenry", "\"That which is honestly got will turn to a good account.\""],
         ["wesley", "He \"improved the opportunities of doing good to himself and others.\""],
       ],
     },
@@ -282,7 +289,9 @@ export default {
     },
     { v: [28, 35], head: "Slow to get mad",
       text: "A person who doesn't get angry quickly is very wise. How we treat someone poor shows what we think of the God who made them. Doing right makes a whole country better.",
+      agree: "People who trust God have hope, even when they die.",
       old: [
+        ["mhenry", "\"Though they have pain, and some dread of death, yet they have hope.\""],
         ["gill", "A good person who dies has hope because \"he dies in Christ, in the faith of him.\""],
       ],
     },
@@ -308,7 +317,9 @@ export default {
     },
     { v: [25, 33], head: "Think first",
       text: "God looks after widows and hears the prayers of people who love Him. A good person thinks about how to answer. Being humble comes before being honored.",
+      agree: "God wants us to be humble.",
       old: [
+        ["clarke", "\"The Lord hates pride.\""],
         ["spurgeon", "\"If we empty our hearts of self God will fill them with His love.\""],
       ],
     },
@@ -382,13 +393,17 @@ export default {
     },
     { v: [16, 21], head: "Hear both sides",
       text: "The first person to tell a story sounds right, until you hear from the other one. It's hard to win back a friend you've hurt. Our words can help or hurt a lot.",
+      agree: "It's a good thing to feel at peace inside.",
       old: [
+        ["mhenry", "\"Our comfort depends very much upon the testimony of our own consciences.\""],
         ["gill", "A good person has \"the peace of conscience he feels within.\""],
       ],
     },
     { v: [22, 24], head: "Closer than a brother",
       text: "A good husband or wife is a gift from God. And there is a friend who sticks closer than a brother. Many Christians think of Jesus here.",
+      agree: "Many Christians think of Jesus as the friend who stays closest.",
       old: [
+        ["mhenry", "\"Christ is a friend to all believers that sticks closer than a brother.\""],
         ["moody", "\"We have not to hold on to Christ; he sticks to us.\""],
       ],
     },
@@ -407,7 +422,10 @@ export default {
     },
     { v: [16, 23], head: "Lending to God",
       text: "When you give to somebody poor, it's as if you were lending to God, and He'll pay you back. We make many plans, but what God wants is what lasts.",
-      old: [],
+      agree: "Helping people in need matters to God.",
+      old: [
+        ["clarke", "\"God makes himself debtor for every thing that is given to the poor!\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Caring means that you stop what you're doing and help.", url: "https://www.abiblecommentary.com/commentaryonproverbs19.pdf" }],
     },
     { v: [24, 29], head: "Too lazy to eat",
@@ -432,7 +450,10 @@ export default {
     },
     { v: [8, 14], head: "Who can say it?",
       text: "Nobody can say, \"I have kept my heart pure; I am cleansed from my sin?\" Even a child shows what they're like by what they do. God made our ears and our eyes.",
-      old: [],
+      agree: "Nobody can make their own heart clean.",
+      old: [
+        ["mhenry", "\"We cannot say, We have made our hearts clean.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We can't wash away our own sin. We need God's mercy.", url: "https://www.abiblecommentary.com/commentaryonproverbs20.pdf" }],
     },
     { v: [15, 21], head: "Honest gain",
@@ -491,7 +512,10 @@ export default {
   23: [
     { v: [1, 8], head: "Money can fly away",
       text: "Watch your manners when you eat with someone important. Don't wear yourself out trying to get rich, because money can grow wings and fly away like an eagle.",
-      old: [],
+      agree: "Money doesn't last.",
+      old: [
+        ["mhenry", "\"The more we cause our eyes to fly upon them the more likely they are to fly away from us.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Getting rich and staying rich can bring many tired years.", url: "https://www.abiblecommentary.com/commentaryonproverbs23.pdf" }],
     },
     { v: [9, 18], head: "God stands up for orphans",
@@ -665,12 +689,17 @@ export default {
   30: [
     { v: [1, 6], head: "Agur's words",
       text: "We don't know much about Agur. He says he isn't very smart, and he asks who could go up to heaven and hold the wind in His hands. Every word that God says is true.",
-      old: [],
+      agree: "Agur knew how little he knew, and that God had to teach him.",
+      old: [
+        ["mhenry", "\"It becomes us to have low thoughts of ourselves.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We can be thankful that God tells us about Himself, because we couldn't find it all out alone.", url: "https://www.abiblecommentary.com/commentaryonproverbs30.pdf" }],
     },
     { v: [7, 10], head: "Not too much, not too little",
       text: "Agur asks God for just two things. He wants help to never lie, and he wants enough to live on, not too much and not too little.",
+      agree: "Being close to God is better than having a lot.",
       old: [
+        ["clarke", "\"Let me not set my heart on any thing that is not solid, true, durable, and eternal.\""],
         ["spurgeon", "\"The happiest state of a Christian is the holiest state.\""],
       ],
     },

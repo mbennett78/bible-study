@@ -134,7 +134,9 @@ export default {
   7: [
     { v: [1, 16], head: "Come inside",
       text: "Noah's family and the animals go into the ark, and God shuts the door Himself.",
+      agree: "God looked after Noah and his family.",
       old: [
+        ["mhenry", "\"It is very comfortable to follow the calls of Providence, and to see God going before us in every step we take.\""],
         ["spurgeon", "\"Noah was shut in away from all the world by the hand of divine love.\""],
       ],
     },
@@ -282,7 +284,10 @@ export default {
   17: [
     { v: [1, 14], head: "New names",
       text: "Abram becomes Abraham, which sounds like \"father of many.\" Circumcision is the sign of God's covenant with his family.",
+      agree: "This name of God tells us that He is strong and generous.",
       old: [
+        ["mhenry", "\"He is a God that is enough.\""],
+        ["clarke", "\"I am that God who pours out blessings, who gives them richly, abundantly, continually.\""],
         ["moody", "He noted God's name here: \"El Shaddai.\""],
       ],
     },
@@ -368,7 +373,10 @@ export default {
   22: [
     { v: [1, 8], head: "The hardest test",
       text: "God asks Abraham to give up Isaac, the son he had waited for. This is a hard story. The first verse tells us that it is a test, and God stops it before Isaac is hurt.",
-      old: [],
+      agree: "Abraham trusted God in the hardest test of his life.",
+      old: [
+        ["mhenry", "\"Strong faith is often exercised with strong trials.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik hears faith in Abraham's words to the young men, since he told them that both he and Isaac would come back.", url: "https://enduringword.com/bible-commentary/genesis-22/" }],
     },
     { v: [9, 19], head: "God provides",
@@ -402,7 +410,9 @@ export default {
     },
     { v: [10, 20], head: "The first piece of land",
       text: "Ephron politely offers the land for nothing, but Abraham pays the full price. It is the first part of the promised land that he owns.",
+      agree: "Abraham was fair, and he paid what was asked.",
       old: [
+        ["mhenry", "We ought \"to be fair, and open, and above-board, in our dealings.\""],
         ["gill", "\"He agreed at once to give him the sum proposed.\""],
       ],
     },
@@ -410,7 +420,9 @@ export default {
   24: [
     { v: [1, 27], head: "A prayer at the well",
       text: "Abraham's servant travels a long way to find a wife for Isaac. He asks God for a sign, and Rebekah comes before he has finished praying.",
+      agree: "Abraham's servant was a man who could be trusted.",
       old: [
+        ["jfb", "\"The servant appears worthy of the master he served.\""],
         ["moody", "He called this man \"A model servant.\""],
       ],
     },
@@ -436,7 +448,10 @@ export default {
     },
     { v: [19, 26], head: "Twins",
       text: "Rebekah's babies push each other even before they are born. Esau comes first, and Jacob is holding on to his heel.",
-      old: [],
+      agree: "Isaac prayed, and God answered him.",
+      old: [
+        ["mhenry", "\"God often outdoes our prayers, and gives more than we are able to ask or think.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik observes that Isaac was the promised son, yet even he had to wait and pray for the promise to go on.", url: "https://enduringword.com/bible-commentary/genesis-25/" }],
     },
     { v: [27, 34], head: "A very expensive bowl of soup",
@@ -502,7 +517,9 @@ export default {
     },
     { v: [15, 30], head: "Now Jacob is tricked",
       text: "He works seven years to marry Rachel, and his uncle gives him Leah instead. Then he works seven more.",
+      agree: "Jacob loved Rachel, so the long years felt short.",
       old: [
+        ["jfb", "\"Even severe and difficult duties become light when love is the spring of action.\""],
         ["gill", "To Jacob, the years went by quickly. \"He thought that seven years' service was a trifle.\""],
       ],
     },
@@ -527,7 +544,10 @@ export default {
   31: [
     { v: [1, 21], head: "Time to go home",
       text: "God tells Jacob to go back. He leaves in secret, and Rachel takes her father's little idols.",
-      old: [],
+      agree: "God was leading Jacob home.",
+      old: [
+        ["mhenry", "\"He would not quit his place till God bade him.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says God had been getting Jacob ready for this moment, even if Jacob didn't notice.", url: "https://enduringword.com/bible-commentary/genesis-31/" }],
     },
     { v: [22, 42], head: "Laban catches up",
@@ -538,7 +558,9 @@ export default {
     },
     { v: [43, 55], head: "A pile of stones",
       text: "They agree to leave each other alone, and they set up stones to mark the promise.",
+      agree: "God would watch over the promise they made.",
       old: [
+        ["mhenry", "\"God is Judge between contending parties, and he will judge righteously.\""],
         ["gill", "God would watch \"when being at a distance, they could not see each other.\""],
       ],
     },

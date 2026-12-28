@@ -42,7 +42,9 @@ export default {
     },
     { v: [23, 25], head: "God hears them",
       text: "The people cry out, and God hears, remembers and cares. He is about to act.",
+      agree: "God heard His people, and He cared.",
       old: [
+        ["mhenry", "\"It is a good sign that God is coming towards us with deliverance when he inclines and enables us to cry to him for it.\""],
         ["gill", "God looked on them \"With an eye of pity and compassion.\""],
       ],
     },
@@ -55,7 +57,9 @@ export default {
     },
     { v: [7, 12], head: "God sends Moses",
       text: "God has seen His people's pain, and He is sending Moses to help. Moses asks, \"Who am I?\" God answers, \"I will be with you.\"",
+      agree: "God knew that His people were hurting, and He sent a person to help them.",
       old: [
+        ["mhenry", "\"Even the secret sorrows of God's people are known to him.\""],
         ["moody", "God could have used an angel, \"but he uses men to speak to men.\""],
       ],
     },
@@ -169,7 +173,9 @@ export default {
     },
     { v: [16, 19], head: "Tiny bugs",
       text: "The magicians can't copy this one. They tell Pharaoh that it's the finger of God.",
+      agree: "Even the magicians could tell that God was doing this.",
       old: [
+        ["clarke", "\"The power and skill of God are here evident.\""],
         ["gill", "The magicians had to give up. \"They own the effects of a superior power.\""],
       ],
     },
@@ -197,7 +203,9 @@ export default {
     },
     { v: [27, 35], head: "\"I have sinned\"",
       text: "Pharaoh says that he was wrong. When the storm stops, he goes right back to his old ways.",
+      agree: "Pharaoh said that he was sorry, but he didn't change.",
       old: [
+        ["clarke", "\"Who could have imagined that after such an acknowledgment and confession, Pharaoh should have again hardened his heart?\""],
         ["gill", "Pharaoh's words came \"from the fright he was in.\""],
       ],
     },
@@ -265,7 +273,9 @@ export default {
     },
     { v: [17, 22], head: "The long way around",
       text: "God doesn't take them on the short road, because they would meet war there and want to turn back. He leads them with a pillar of cloud by day and fire by night.",
+      agree: "God's way is the best way, even when it's longer.",
       old: [
+        ["mhenry", "\"God's way is the right way, though it seem about.\""],
         ["moody", "He says that \"the only way to walk is to follow the cloud of glory.\""],
       ],
     },
@@ -344,7 +354,9 @@ export default {
     },
     { v: [8, 16], head: "Friends hold up his arms",
       text: "The Amalekites attack. Israel does well while Moses holds up his hands, but he gets tired. Aaron and Hur help him until the sun goes down.",
+      agree: "The people fought, but God gave them the win.",
       old: [
+        ["mhenry", "He imagines Moses asking, \"Is not the battle the Lord's?\""],
         ["gill", "The altar's name means \"the Lord is my banner.\""],
       ],
     },
@@ -352,7 +364,10 @@ export default {
   18: [
     { v: [1, 12], head: "A family visit",
       text: "Jethro brings Moses' wife and sons to him. He's happy to hear what God has done, and he worships God.",
-      old: [],
+      agree: "Jethro came from another nation, and he was glad about what God had done.",
+      old: [
+        ["mhenry", "\"Here was a Midianite rejoicing.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "God promised Abraham that all nations would be blessed. Jethro, who came from another nation, is a part of that.", url: "https://www.abiblecommentary.com/biblecommentaryexoduseighteen.pdf" }],
     },
     { v: [13, 27], head: "Good advice",
@@ -538,7 +553,9 @@ export default {
   28: [
     { v: [1, 14], head: "Special clothes",
       text: "Aaron and his sons will be priests. Aaron wears the names of the twelve tribes on his shoulders.",
+      agree: "The priest's clothes make Christians think of Jesus.",
       old: [
+        ["mhenry", "Jesus is \"girt with strength for the work of our salvation.\""],
         ["moody", "\"Aaron bore the names of the twelve tribes on his shoulders. So Christ bears the church.\""],
       ],
     },
@@ -564,7 +581,9 @@ export default {
     },
     { v: [38, 46], head: "Every morning and evening",
       text: "A lamb is offered at the start and the end of each day. God says, \"I will dwell among the Israelites and be their God.\"",
+      agree: "God wants to live with His people and to be their God.",
       old: [
+        ["clarke", "\"Thus then God dwells among men that they may know him.\""],
         ["gill", "God is \"their covenant God, their King and their God.\""],
       ],
     },
@@ -658,7 +677,9 @@ export default {
     },
     { v: [29, 35], head: "His face shines",
       text: "Moses has been with God, and his face glows. He doesn't even know it.",
+      agree: "Moses had been with God, and people could see it in his face.",
       old: [
+        ["mhenry", "\"It was the effect of his sight of God.\""],
         ["moody", "\"The face is often a better witness than the lips.\""],
       ],
     },
@@ -679,7 +700,10 @@ export default {
     },
     { v: [30, 35], head: "Bezalel and Oholiab",
       text: "God gives them skill, and He helps them to teach others.",
+      agree: "God gave these workers what they needed for the job.",
       old: [
+        ["clarke", "God could have done it without them, \"but he condescended to employ him.\""],
+        ["mhenry", "\"Those whom God called by name to this service he filled with the Spirit of God, to qualify them for it.\""],
         ["moody", "They had willing hearts, wise hearts and a \"Heart to teach.\""],
       ],
     },

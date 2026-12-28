@@ -98,12 +98,17 @@ export default {
     },
     { v: [10, 88], head: "Twelve days of gifts",
       text: "Every tribe brings exactly the same gift, and the Bible writes each one down. God notices every gift.",
-      old: [],
+      agree: "Every tribe gave, and God was pleased with each gift.",
+      old: [
+        ["mhenry", "\"In works of piety and charity we ought to be generous according as our ability is.\""],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty says the repeated list makes a point. Big tribe or small, rich or poor, all brought the same gift, because all were equal before God.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [89, 89], head: "God speaks to Moses",
       text: "Moses hears God's voice from above the ark, between the two cherubim.",
+      agree: "God spoke with Moses, and Christians see this fully in Jesus.",
       old: [
+        ["clarke", "\"In and by whom God speaks unto man.\""],
         ["gill", "He thought of Jesus, who came \"to be made flesh, and dwell among men.\""],
       ],
     },
@@ -118,7 +123,9 @@ export default {
     },
     { v: [5, 26], head: "The Levites start work",
       text: "They wash, and the people lay hands on them. They serve from age 25 to 50, and after that they can still help.",
+      agree: "The Levites were set apart for God's work.",
       old: [
+        ["mhenry", "\"All that are employed for God must be dedicated to him.\""],
         ["gill", "They were \"in a special and peculiar manner devoted to his service.\""],
       ],
     },
@@ -131,7 +138,9 @@ export default {
     },
     { v: [15, 23], head: "Following the cloud",
       text: "When the cloud moves, they move. When it stays, they stay, even for a year.",
+      agree: "It's good to wait for God and to follow where He leads.",
       old: [
+        ["mhenry", "\"There is no time lost while we are waiting God's time.\""],
         ["gill", "They moved when God moved, and they stopped when He stopped. \"Happy are they who have God to be their guide.\""],
       ],
     },
@@ -157,7 +166,9 @@ export default {
     },
     { v: [10, 30], head: "Moses has had enough",
       text: "Moses tells God that the job is too heavy for him. God doesn't scold him. He gives him seventy helpers.",
+      agree: "Moses was worn out, and God was patient with him.",
       old: [
+        ["mhenry", "\"The best have their infirmities.\""],
         ["gill", "Moses complained to God, \"yet all is overlooked.\""],
       ],
     },
@@ -205,7 +216,9 @@ export default {
     },
     { v: [11, 25], head: "Moses prays for them",
       text: "Moses reminds God of His own words: He is slow to anger and full of love. God forgives them.",
+      agree: "Moses asked God to forgive, because God is good.",
       old: [
+        ["mhenry", "\"God's honour lay nearer to his heart than any interests of his own.\""],
         ["gill", "Moses asked God to forgive them. \"Though the sin of this people was great, the mercy of God to pardon was greater.\""],
       ],
     },
@@ -309,7 +322,9 @@ export default {
     },
     { v: [10, 35], head: "Songs and battles",
       text: "They sing about a well, and they win battles against two kings, Sihon and Og.",
+      agree: "God gave them water, and they sang.",
       old: [
+        ["mhenry", "\"Before they prayed, God granted, and anticipated them with the blessings of his goodness.\""],
         ["gill", "They sang about it \"believing in the promise of God, that it would spring up.\""],
       ],
     },

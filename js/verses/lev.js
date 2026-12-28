@@ -10,7 +10,9 @@ export default {
     },
     { v: [10, 17], head: "A gift anyone can bring",
       text: "Someone with less money can bring a sheep, a goat or a bird. God is pleased with each one.",
+      agree: "God made a way for everyone to bring a gift, rich or poor.",
       old: [
+        ["mhenry", "\"God, in his law and in his gospel, as well as in his providence, considers the poor.\""],
         ["gill", "He saw here a picture of Jesus, who \"became an offering for sin.\""],
       ],
     },
@@ -79,7 +81,9 @@ export default {
     },
     { v: [8, 13], head: "Keep the fire burning",
       text: "The fire on the altar must never go out. The priests add wood every morning.",
+      agree: "The fire that never went out is a picture of steady love.",
       old: [
+        ["mhenry", "\"We must keep the fire of holy love always burning.\""],
         ["gill", "He thought of Jesus, whose \"love is fervent towards them, and always the same.\""],
       ],
     },
@@ -155,7 +159,9 @@ export default {
     },
     { v: [24, 47], head: "Be holy",
       text: "Touching a dead animal meant washing and waiting until evening. God says why it matters: \"And be holy, because I am holy.\"",
+      agree: "God asked His people to be holy because He is holy.",
       old: [
+        ["mhenry", "\"If God be holy, we must be so.\""],
         ["gill", "God \"had a right to enjoin them what laws he pleased concerning their food.\""],
       ],
     },
@@ -233,7 +239,10 @@ export default {
   17: [
     { v: [1, 9], head: "One place to worship",
       text: "The people had been offering sacrifices to false gods. Now they bring them to God's tent.",
-      old: [],
+      agree: "God wanted His people to worship Him alone, at His altar.",
+      old: [
+        ["mhenry", "The law obliged them \"to bring all their sacrifices to God's altar, to be offered there.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "It's hard for us to understand how people who had seen God's help could still turn to other gods.", url: "https://www.abiblecommentary.com/holinessandthenationofisrael.pdf" }],
     },
     { v: [10, 16], head: "Life is in the blood",
@@ -246,7 +255,9 @@ export default {
   18: [
     { v: [1, 5], head: "Don't copy Egypt or Canaan",
       text: "God's people are asked to live in a different way from the nations around them.",
+      agree: "God is the Lord, so His people follow His ways.",
       old: [
+        ["mhenry", "He calls this \"the great rule of our obedience.\""],
         ["gill", "God was \"their sovereign Lord and King.\""],
       ],
     },
@@ -259,7 +270,9 @@ export default {
   19: [
     { v: [1, 8], head: "Be holy",
       text: "\"Holy\" means set apart for God. The rest of the chapter shows what that looks like every day.",
+      agree: "God's people are to be holy because God is holy.",
       old: [
+        ["mhenry", "God requires \"that Israel be a holy people, because the God of Israel is a holy God.\""],
         ["gill", "God told them to be holy because He is holy. \"The more holy they were, the more like they would be to him.\""],
       ],
     },
@@ -286,7 +299,10 @@ export default {
     },
     { v: [32, 37], head: "Older people and newcomers",
       text: "Stand up to show respect to older people. Love the stranger as yourself, because you were strangers in Egypt.",
+      agree: "God asks for kindness to older people and to people from other lands.",
       old: [
+        ["clarke", "These rules \"are worthy of our most serious regard.\""],
+        ["mhenry", "\"God then favoured you, therefore do you now favour the strangers.\""],
         ["gill", "Do for him \"all the good things for him they would have done for themselves.\""],
       ],
     },
@@ -350,7 +366,9 @@ export default {
     },
     { v: [33, 44], head: "A week in little shelters",
       text: "Families live in shelters made of branches for a week. It helps them to remember how God took care of them in the desert.",
-      old: [],
+      old: [
+        ["mhenry", "\"God's former mercies to us and our fathers ought to be kept in everlasting remembrance.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "He quotes a writer who called this one of the deepest chapters in the Bible, and worth praying over.", url: "https://www.abiblecommentary.com/sanctificationandoldtestamentfeasts.pdf" }],
     },
   ],
@@ -394,7 +412,9 @@ export default {
   26: [
     { v: [1, 13], head: "If you listen",
       text: "God promises rain, food, peace and His own company. \"I will walk among you and be your God.\"",
+      agree: "God promised good things to His people if they listened.",
       old: [
+        ["mhenry", "\"The favour of God\" is \"the fountain of all good.\""],
         ["gill", "God is there \"to provide for them, and supply them with all the blessings of his goodness.\""],
       ],
     },
@@ -404,7 +424,11 @@ export default {
     },
     { v: [40, 46], head: "God doesn't give up",
       text: "Even then, if they tell Him they're sorry, He will remember His promise.",
-      old: [],
+      agree: "Even after they did wrong, God left the way open to come back.",
+      old: [
+        ["clarke", "\"How unwilling is God to cast off his people!\""],
+        ["mhenry", "God speaks \"as a tender Father.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "It helps to listen when good friends try to warn us.", url: "https://www.abiblecommentary.com/promisesandwarningstothenationofisrael.pdf" }],
     },
   ],

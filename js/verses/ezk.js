@@ -40,7 +40,9 @@ export default {
   3: [
     { v: [1, 3], head: "Sweet as honey",
       text: "Ezekiel eats the scroll in his vision, and it's as sweet as honey. He has to take in God's words before he can share them.",
-      old: [],
+      old: [
+        ["mhenry", "\"What we find set before us in the scripture, that we must eat.\""],
+      ],
       today: [{ who: "Bob Utley", say: "It's amazing that a holy God would be this involved with people.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [4, 15], head: "Sent to his own people",
@@ -70,7 +72,9 @@ export default {
     },
     { v: [9, 17], head: "Not much food",
       text: "He eats a little bread and drinks a little water each day. It shows how hungry people will be inside the city. When one part is too much for him, God listens and changes it.",
+      agree: "God listened to Ezekiel.",
       old: [
+        ["mhenry", "Ezekiel asked, and \"God dispensed with him in this matter.\""],
         ["gill", "\"The Lord hearkened to the prophet's prayer and argument.\""],
       ],
     },
@@ -138,7 +142,9 @@ export default {
   9: [
     { v: [1, 7], head: "A mark on the forehead",
       text: "Before the trouble comes, a man with a pen puts a mark on everyone who's sad about the wrong things being done. God knows who they are, and they'll be safe.",
+      agree: "God takes care of the people who love Him.",
       old: [
+        ["jfb", "\"When all things else on earth are confounded, God will secure His people from the common ruin.\""],
         ["gill", "Before anything else happened, someone was sent to mark the faithful. \"He was sent out first to take care of the righteous.\""],
       ],
     },
@@ -157,14 +163,20 @@ export default {
     },
     { v: [18, 22], head: "God's glory moves to the door",
       text: "God's bright glory leaves the inside of the temple and stops at the gate. It's a very sad moment.",
-      old: [],
+      agree: "God's glory was leaving the temple.",
+      old: [
+        ["jfb", "\"The departure of the symbol of God's presence from the temple.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Losing the building was hard. God leaving it was much worse.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
   ],
   11: [
     { v: [1, 13], head: "The people in the pot",
       text: "Leaders in Jerusalem say that they're as safe as meat in a pot. God knows what they're thinking, and He says that they're wrong.",
-      old: [],
+      agree: "God knows what we think.",
+      old: [
+        ["mhenry", "\"He knows us better than we know ourselves.\""],
+      ],
       today: [{ who: "Bob Utley", say: "God knows what people think and why they do things.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [14, 21], head: "A soft heart",
@@ -192,7 +204,9 @@ export default {
     },
     { v: [17, 28], head: "It won't be long",
       text: "Ezekiel shakes while he eats. People say that his messages are about a time far away. God says that He won't wait any longer.",
+      agree: "God will do what He says.",
       old: [
+        ["mhenry", "God will \"accomplish every word that he has spoken.\""],
         ["gill", "God is \"true and faithful to his word.\""],
       ],
     },
@@ -251,12 +265,17 @@ export default {
     },
     { v: [15, 43], head: "She forgot",
       text: "She became proud and forgot who had saved her. She gave God's gifts to idols. This part uses very strong words, because God was so deeply hurt.",
-      old: [],
+      agree: "The people turned away from God.",
+      old: [
+        ["jfb", "\"Israel forgot her deliverance by God in the infancy of her national life.\""],
+      ],
       today: [{ who: "Bob Utley", say: "The point here is that the people kept turning to idols.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [44, 58], head: "The sisters",
       text: "Jerusalem looks down on the cities around her, but she's been worse than they were. God plans to bring them back too.",
+      agree: "Being brought back is a gift from God.",
       old: [
+        ["jfb", "This shows \"how entirely of grace was to be their restoration.\""],
         ["gill", "if God restores anyone, it's \"by virtue of the covenant of grace made with Christ.\""],
       ],
     },
@@ -279,7 +298,9 @@ export default {
     },
     { v: [22, 24], head: "A tiny twig",
       text: "God will plant a small twig on a high mountain. It'll grow into a great tree, and all kinds of birds will nest in it. Many Christians see Jesus and His kingdom in this.",
-      old: [],
+      old: [
+        ["mhenry", "\"Who can pluck up what God will plant?\""],
+      ],
       today: [{ who: "Bob Utley", say: "God's plan is for everyone, and not only for one family.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
   ],
@@ -528,7 +549,9 @@ export default {
   33: [
     { v: [1, 9], head: "The watchman again",
       text: "God tells Ezekiel again that he's a watchman. A good one blows his trumpet when he sees danger.",
+      agree: "A watchman has to warn people.",
       old: [
+        ["jfb", "The job is \"derived from God, not from the people.\""],
         ["moody", "he lists four trumpet calls in the Bible: \"Beware,\" \"Be glad,\" \"Be useful\" and \"Be ready.\""],
       ],
     },

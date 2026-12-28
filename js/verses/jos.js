@@ -11,7 +11,9 @@ export default {
     },
     { v: [10, 18], head: "Everyone helps",
       text: "Some tribes already have their land, but they go along to help the others. They want for Joshua what God gave Moses.",
+      agree: "The people were ready to follow Joshua, because God was with him.",
       old: [
+        ["mhenry", "\"Those that we have reason to think have favour from God should have honour and respect from us.\""],
         ["gill", "They would obey \"in all things that were according to the laws and will of God.\""],
       ],
     },
@@ -42,7 +44,9 @@ export default {
     },
     { v: [7, 13], head: "God is with Joshua",
       text: "God will show the people that He is with Joshua, just as He was with Moses.",
+      agree: "God showed everyone that He was with Joshua, as He had been with Moses.",
       old: [
+        ["mhenry", "\"Those are truly great with whom God is and whom he employs and owns in his service.\""],
         ["gill", "God had been with Moses at the Red Sea, and \"this would be a like token of it with Joshua.\""],
       ],
     },
@@ -118,7 +122,9 @@ export default {
     },
     { v: [10, 15], head: "Get up",
       text: "God tells Joshua to get up. Something is wrong in the camp, and it has to be made right.",
+      agree: "God told them that something wrong had been done, and that they had to deal with it.",
       old: [
+        ["clarke", "\"It is impossible that God should turn against his people, if they had not turned away from him.\""],
         ["gill", "Only one man had done it, but \"there was sin committed among them, and it must be discovered.\""],
       ],
     },
@@ -144,7 +150,10 @@ export default {
     },
     { v: [30, 35], head: "Everyone hears God's words",
       text: "Joshua builds an altar and reads the whole law out loud. Men, women, children and visitors all get to hear it.",
-      old: [],
+      agree: "After the win, they stopped to thank God.",
+      old: [
+        ["mhenry", "\"It was fit that God should have the praise of them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "After the victory, Joshua stopped to worship and to give God the thanks.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaeight.pdf" }],
     },
   ],
@@ -158,7 +167,9 @@ export default {
     },
     { v: [16, 27], head: "A promise is a promise",
       text: "Israel finds out the truth three days later. The leaders keep their word anyway, and the people of Gibeon live and work among them.",
+      agree: "A promise should be kept.",
       old: [
+        ["mhenry", "\"Oaths are not to be jested with.\""],
         ["gill", "Israel had been tricked, but a promise is a promise. \"An oath is a solemn sacred thing, and not to be broken.\""],
       ],
     },
@@ -187,7 +198,9 @@ export default {
   11: [
     { v: [1, 15], head: "The north",
       text: "A huge army comes with horses and chariots. God tells Joshua not to be afraid of them. Joshua does everything that God told Moses.",
+      agree: "God gave Joshua courage before the battle.",
       old: [
+        ["mhenry", "\"God proportions our trials to our strength and our strength to our trials.\""],
         ["gill", "God \"appeared and spoke to him for his encouragement.\""],
       ],
     },
@@ -301,7 +314,9 @@ export default {
   19: [
     { v: [1, 9], head: "Simeon shares with Judah",
       text: "Judah had more land than it needed, so Simeon's towns are inside Judah's borders.",
+      agree: "Judah had plenty, and it shared.",
       old: [
+        ["mhenry", "\"We must look on the things of others, and not on our own only.\""],
         ["gill", "Judah shared its land with Simeon, because it had \"more land than they could cultivate.\""],
       ],
     },
@@ -327,7 +342,10 @@ export default {
     },
     { v: [7, 9], head: "Six cities",
       text: "There are three on each side of the river, so nobody is too far away. They are for Israel and for visitors too.",
-      old: [],
+      agree: "The safe cities make Christians think of Jesus.",
+      old: [
+        ["mhenry", "\"Kedesh signifies holy, and our refuge is the holy Jesus.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It's hard for a Christian to read this without thinking of running to Jesus.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwenty.pdf" }],
     },
   ],
@@ -368,6 +386,10 @@ export default {
   23: [
     { v: [1, 13], head: "Hold on to God",
       text: "Joshua is old now, and he calls everyone together. He tells them to love God and stay close to Him.",
+      agree: "Joshua asked the people to remember what God had done, and to stay close to Him.",
+      old: [
+        ["mhenry", "\"Joshua reminds them of what God had done for them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "A little time spent remembering the good things God has done helps us stay close to Him.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentythree.pdf" }],
     },
     { v: [14, 16], head: "Every promise came true",
