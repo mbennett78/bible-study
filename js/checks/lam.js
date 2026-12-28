@@ -20,7 +20,7 @@ export default {
   ],
   3: [
     ["How does the writer feel at first?", "As if walking in darkness", "As if dancing at a feast", "As if resting in a garden", "Proud", "2"],
-    ["What never ends, or ceases?", "The LORD's loving-kindness", "The noise of the battle", "The rain of the winter", "War", "22"],
+    ["What never ends, or ceases?", "The LORD's love", "The noise of the battle", "The rain of the winter", "War", "22"],
     ["How often are God's mercies new?", "Every morning", "Once a year", "Every month", "Never", "23"],
     ["What is great, the writer says?", "God's faithfulness", "His own strength", "The city wall", "The sea", "23"],
     ["To whom is the LORD good?", "Those who wait for Him", "Only kings", "Only the strong", "No one", "25"],

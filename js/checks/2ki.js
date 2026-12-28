@@ -72,7 +72,7 @@ export default {
   ],
   8: [
     ["How long was the famine to last?", "Seven years", "Three days", "Forty years", "One year", "1"],
-    ["Where did the woman from Shunem go?", "The land of the Philistines", "The land of the Egyptians", "The mountains of Moab", "Egypt", "2"],
+    ["Where did the woman from Shunem go?", "The land of the Philistines", "The land of the Persians", "The mountains of Moab", "Egypt", "2"],
     ["Who was telling the king about Elisha's great deeds?", "Gehazi", "Naaman", "Hazael", "Joram", "4"],
     ["What did the king give back to the woman?", "Her house and land", "Her son", "Her sheep only", "A crown", "6"],
     ["Why did Elisha weep?", "He knew what Hazael would do", "He was sick and near to death", "He had not eaten for days", "He missed Elijah", "11-12"],

@@ -1,6 +1,6 @@
 // A fourth batch, filling out Bible Spin's thinner categories (Arts & Music, History,
 // Books & Verses, STEM and Places) so a long game doesn't repeat. Every answer is checked
-// against the verse or the well-known record named in "why". Quotes follow the NASB.
+// against the verse or the well-known record named in "why". Quotes follow the Berean Standard Bible.
 const t = (topic, id, refs, q, choices, why) => ({ id, refs: Array.isArray(refs) ? refs : [refs], kind: "fact", topic, q, choices, a: 0, why });
 // One short name for each topic, so every question below fits on a line or two.
 const arts = (...a) => t("arts", ...a), hist = (...a) => t("history", ...a), books = (...a) => t("books", ...a);
@@ -14,7 +14,6 @@ export const TRIVIA4 = [
   arts("z-ar11", "1KI.5", "King Hiram of Tyre sent Solomon logs of which tree for the temple?", ["Cedar", "Oak", "Palm", "Willow"], "1 Kings 5:6-10. The cedars of Lebanon were famous."),
   arts("z-ar12", "1KI.7", "What were the names of the two bronze pillars at the front of Solomon's temple?", ["Jachin and Boaz", "Gog and Magog", "Urim and Thummim", "Ebal and Gerizim"], "1 Kings 7:21."),
   arts("z-ar13", "1KI.7", "The temple's huge bronze basin, called \"the sea,\" rested on how many bronze oxen?", ["12", "4", "7", "40"], "1 Kings 7:23-25. Three faced each direction."),
-  arts("z-ar14", "EXO.25", "What golden figures with outstretched wings sat on top of the ark of the covenant?", ["Two cherubim", "Two lions", "Two eagles", "Two doves"], "Exodus 25:18-20."),
   arts("z-ar15", "EXO.25", "How many lamps did the golden lampstand in the tabernacle hold?", ["Seven", "Three", "Ten", "Twelve"], "Exodus 25:31-37."),
   arts("z-ar16", "EXO.26", "What figures were woven into the tabernacle's linen curtains?", ["Cherubim", "Lions", "Palm trees", "Stars"], "Exodus 26:1. Woven in blue, purple and scarlet."),
   arts("z-ar17", "EXO.37", "What kind of wood did Bezalel use to make the ark of the covenant?", ["Acacia", "Cedar", "Olive", "Cypress"], "Exodus 37:1. Then he covered it with pure gold."),
@@ -47,7 +46,7 @@ export const TRIVIA4 = [
   arts("z-ar50", "PSA.4", "Many psalms have a heading. Which words begin dozens of them?", ["\"For the choirmaster\"", "\"Once upon a time\"", "\"Hear ye, hear ye\"", "\"Thus says the king\""], "Psalm 4 is one. The headings gave directions for singing in worship."),
   arts("z-ar51", "LUK.15", "Rembrandt's famous painting of a father hugging his kneeling son shows which parable?", ["The prodigal son", "The good Samaritan", "The lost sheep", "The sower"], "Luke 15:20. Painted around 1668. It hangs in St. Petersburg, Russia."),
   arts("z-ar52", "1CO.10", "J. S. Bach often signed his music \"S.D.G.\" What did it stand for?", ["Soli Deo Gloria, \"to God alone be the glory\"", "Sing, dance, give", "Sunday Day of God", "His initials"], "1 Corinthians 10:31, \"Do it all to the glory of God.\""),
-  arts("z-ar53", "PHP.4", "Horatio Spafford wrote \"It Is Well with My Soul\" after what happened?", ["His four daughters died in a shipwreck", "He won a contest", "He was healed of blindness", "He moved to Jerusalem"], "In 1873. He wrote the hymn as his ship passed near the place where they were lost."),
+  arts("z-ar53", "PHP.4", "Horatio Spafford wrote \"It Is Well with My Soul\" after what happened?", ["His four daughters died in a shipwreck", "He won a contest", "He was healed of blindness", "He moved to Jerusalem"], "In 1873. The hymn came from that loss; accounts differ on just when he wrote it."),
   arts("z-ar54", "REV.4", "The hymn \"Holy, Holy, Holy! Lord God Almighty\" echoes which book's song around God's throne?", ["Revelation", "Genesis", "Ruth", "Acts"], "Revelation 4:8. Reginald Heber wrote the hymn."),
   arts("z-ar55", "LUK.2", "Who wrote the Christmas carol \"Hark! The Herald Angels Sing\"?", ["Charles Wesley", "Isaac Watts", "Martin Luther", "John Newton"], "Published in 1739. Wesley wrote thousands of hymns."),
   arts("z-ar56", "LUK.2", "The carol \"O Come, All Ye Faithful\" was first written in what language?", ["Latin", "German", "Hebrew", "Spanish"], "Its Latin title is \"Adeste Fideles.\""),
@@ -59,7 +58,7 @@ export const TRIVIA4 = [
   hist("z-hi8", "2KI.10", "The Black Obelisk of Assyria shows which king of Israel (or his messenger) bowing to the Assyrian king?", ["Jehu", "Ahab", "Jeroboam", "Hezekiah"], "2 Kings 9-10. It's in the British Museum."),
   hist("z-hi10", "2KI.18", "Huge stone carvings of the Assyrian siege of which Judean city now hang in the British Museum?", ["Lachish", "Jericho", "Bethlehem", "Hebron"], "2 Kings 18:14. They came from Sennacherib's palace in Nineveh."),
   hist("z-hi12", "MAT.26", "A bone box found in Jerusalem in 1990 is inscribed with the name of which high priest?", ["Caiaphas", "Annas", "Aaron", "Eli"], "Matthew 26:57. Called the Caiaphas ossuary."),
-  hist("z-hi13", "NUM.6", "Two tiny silver scrolls from about 600 BC hold the oldest known Bible words. Which words?", ["The priestly blessing, \"The LORD bless you, and keep you\"", "The Ten Commandments", "Psalm 23", "Genesis 1:1"], "Numbers 6:24-26. Found at Ketef Hinnom in Jerusalem in 1979."),
+  hist("z-hi13", "NUM.6", "Two tiny silver scrolls from about 600 BC hold the oldest known Bible words. Which words?", ["The priestly blessing, \"May the LORD bless you and keep you\"", "The Ten Commandments", "Psalm 23", "Genesis 1:1"], "Numbers 6:24-26. Found at Ketef Hinnom in Jerusalem in 1979."),
   hist("z-hi14", "EXO.1", "The Merneptah Stele from Egypt (about 1208 BC) is famous for what?", ["The oldest mention of \"Israel\" outside the Bible", "Naming Moses", "Showing the Red Sea", "Listing the plagues"], "Pharaoh Merneptah boasted that Israel was laid waste. Israel survived; he is long gone."),
   hist("z-hi15", "GEN.11", "Which archaeologist dug up Ur, Abraham's home city, in the 1920s and 1930s?", ["Leonard Woolley", "Howard Carter", "Indiana Jones", "Charles Darwin"], "Genesis 11:31. Woolley's team found royal tombs and a great ziggurat."),
   hist("z-hi16", "JHN.9", "The pool of Siloam, where Jesus sent a blind man to wash, was found by workers in 2004 doing what?", ["Fixing a sewer pipe", "Building a hotel", "Digging a well", "Planting olive trees"], "John 9:7. Its broad steps had been buried for centuries."),
@@ -101,7 +100,6 @@ export const TRIVIA4 = [
 
   books("z-bk36", "MAT.11", "Where does Jesus say, \"Come to Me, all you who are weary and burdened, and I will give you rest\"?", ["Matthew 11:28", "John 14:1", "Psalm 23:2", "Isaiah 40:29"], "Matthew 11:28-30. \"For My yoke is easy and My burden is light.\""),
   books("z-bk37", "1TI.1", "Which three letters are called the Pastoral Letters, written to young church leaders?", ["1 Timothy, 2 Timothy and Titus", "Romans, Galatians and Hebrews", "1, 2 and 3 John", "James, Peter and Jude"], "Paul wrote them to guide Timothy and Titus as they led churches."),
-  books("z-bk38", "EPH.2", "\"For it is by ___ you have been saved through faith, and this not from yourselves; it is the gift of God.\"", ["Grace", "Works", "Law", "Wisdom"], "Ephesians 2:8-9."),
 
   // STEM with Bolt
   num("z-st2", "EXO.25", "How long was the ark of the covenant?", ["Two and a half cubits", "Ten cubits", "One cubit", "Forty cubits"], "Exodus 25:10. About 3 feet 9 inches long."),

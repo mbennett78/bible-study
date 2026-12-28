@@ -60,8 +60,8 @@ export default {
     ["What did the people do when they saw the fire?", "Bowed down and gave thanks", "Ran away to their homes", "Threw water on the flames", "Fell asleep", "3"],
     ["How did the people go home?", "Happy", "Hungry", "Angry", "Sad", "10"],
     ["When did the LORD appear to Solomon?", "At night", "At noon", "At breakfast", "During a battle", "12"],
-    ["What does God ask His people to do in verse 14?", "Be humble, pray and turn from evil", "Build another temple in the north", "Travel far and sing much louder", "Give more gold to the king", "14"],
-    ["What does God promise if His people humble themselves and pray?", "Forgive and heal their land", "Make them kings", "Give them gold", "Send them away", "14"],
+    ["What did God ask His people to do when trouble comes?", "Be humble, pray and turn from evil", "Build another temple in the north", "Travel far and sing much louder", "Give more gold to the king", "14"],
+    ["What does God promise to do if His people humble themselves and pray?", "Forgive and heal their land", "Make them kings", "Give them gold", "Send them away", "14"],
     ["Which line best sums up 2 Chronicles 7?", "Fire falls, and God answers Solomon's prayer", "Jehoshaphat appoints judges and is corrected", "Uzziah grows proud and burns incense in the temple", "God saves Jerusalem from Sennacherib", "1-22"],
   ],
   8: [
@@ -129,7 +129,7 @@ export default {
   ],
   15: [
     ["Upon whom did the Spirit of God come?", "Azariah son of Oded", "Jeroboam son of Nebat", "Zerah the Ethiopian", "Asa's cook", "1"],
-    ["What did Azariah tell Asa?", "The LORD is with you when you are with Him", "You will be richer than Solomon ever was", "You must leave the land before winter comes", "You will be rich", "2"],
+    ["What did Azariah tell Asa?", "The LORD is with you when you are with Him", "You will be richer than Solomon ever was", "You must leave the land before winter comes", "You will lose the war", "2"],
     ["What did Azariah tell the people?", "Be strong; your work will be rewarded", "Rest now; your work has come to an end", "Give up; your enemies are far too strong", "Go to war", "7"],
     ["What did Asa repair?", "The LORD's altar", "The king's palace", "A boat", "A bridge", "8"],
     ["What did the people promise?", "To seek the LORD fully", "To serve Asa forever", "To pay a yearly tax", "To build a wall", "12"],
@@ -176,7 +176,7 @@ export default {
     "x-2ch20",
     ["Who came against Jehoshaphat?", "Moab and Ammon", "Egypt", "Greece", "Tyre", "1"],
     ["What did Jehoshaphat do when he was afraid?", "Sought the LORD", "Paid them gold", "Ran to Egypt", "Hid", "3"],
-    ["What did Jehoshaphat pray?", "We do not know what to do, but we look to You", "We do not need any help, for we are strong", "We do not want to fight, so let us all sleep", "Send us horses", "12"],
+    ["What did Jehoshaphat pray?", "We do not know what to do, but our eyes are on You", "We do not need any help, for we are strong", "We do not want to fight, so let us all sleep", "Send us horses", "12"],
     ["On whom did the Spirit come?", "Jahaziel", "Micaiah", "Asaph", "Hanani", "14"],
     ["What did God say about the battle?", "It is God's, not yours", "It is lost already", "It is still a year away", "Fight harder", "15"],
     ["What did Judah find when they looked?", "The enemy lay dead", "A feast", "An empty city", "A flood", "24"],

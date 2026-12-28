@@ -4,7 +4,7 @@ export default {
     ["What does Habakkuk ask God at first?", "How long will I call for help?", "Where is my house?", "Who is king?", "When is the feast?", "2"],
     ["What did Habakkuk see around him?", "Violence and wrong", "Peace", "A new temple", "A wedding", "3"],
     ["What did God say He was doing?", "A work you would not believe", "A wall that would never fall", "Nothing at all in those days", "Making it rain", "5"],
-    ["Which nation was God raising up?", "The Chaldeans", "The Greeks", "The Moabites", "Moab", "6"],
+    ["Which nation was God raising up?", "The Chaldeans", "The Greeks", "The Moabites", "The Egyptians", "6"],
     ["What are the Chaldeans' horses faster than?", "Leopards", "Lions", "Eagles", "Deer", "8"],
     ["What does Habakkuk say about God's eyes?", "Too pure to look on evil", "Closed and fast asleep", "Too old to see clearly", "Too far away to see us", "13"],
     ["Which line best sums up Habakkuk 1?", "Habakkuk asks why God allows wrong", "A gold lampstand and two olive trees", "Four chariots, and a crown for Joshua", "Two staffs, and thirty pieces of silver", "1-17"],

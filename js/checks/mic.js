@@ -33,7 +33,7 @@ export default {
     ["What will the nations say?", "Let us go up to the mountain of the LORD", "Let us build a tower up to the sky", "Let us hide ourselves from the LORD", "Let us go down to the land of Egypt", "2"],
     ["What will swords be made into?", "Plowshares", "Crowns", "Coins", "Gates", "3"],
     ["What will nations no longer learn?", "War", "Songs", "Farming", "Reading", "3"],
-    ["In whose name will God's people walk?", "The LORD their God's", "The king of Assyria's", "The prophet Micah's", "The king's", "5"],
+    ["In whose name will God's people walk?", "The LORD their God's", "The king of Assyria's", "The prophet Micah's", "The idol Baal's", "5"],
     ["Who will rule in Mount Zion?", "The LORD", "Babylon", "Assyria", "Edom", "7"],
     ["Which line best sums up Micah 4?", "Swords become plowshares, and nations come to Zion", "Leaders and prophets who work only for money", "Micah waits for God, who throws sins into the sea", "What God wants: justice, kindness and a humble walk", "1-13"],
   ],
