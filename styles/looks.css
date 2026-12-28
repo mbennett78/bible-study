@@ -392,14 +392,6 @@
 .season-scene image, .season-strip image { filter: none; }
 div.season-scene { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #3a2e22; }
 div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-div.season-scene .season-fill {
-  position: absolute;
-  inset: -20px;
-  width: calc(100% + 40px);
-  height: calc(100% + 40px);
-  object-fit: cover;
-  filter: blur(14px) brightness(.85);
-}
 @media (prefers-color-scheme: dark) {
   :root[data-style="seasons"]:not([data-theme="light"]) {
     --bg: #fffaf2;
@@ -902,12 +894,13 @@ div.season-scene .season-fill {
 :root[data-style="nativity"] .vine > * { display: none; }
 
 /* ---------- Whole header pictures ----------
-   Phones: just the picture. iPads and computers: the whole picture, as tall as fits, with a
-   blurred copy of itself filling the sides when the page is wider than the picture. */
+   Phones: just the picture. iPads and computers: the whole picture, as tall as fits. When the page
+   is wider than the picture, the sides take the look's own color, with an olive branch on each. */
 .scene-band { display: contents; }
-.scene-fill { display: none; }
+.scene-side { display: none; }
 @media (min-width: 700px) {
   .scene-band {
+    --shape: 360 / 170;
     display: block;
     position: relative;
     overflow: hidden;
@@ -915,38 +908,40 @@ div.season-scene .season-fill {
     width: calc(100% + 36px);
     margin: -22px -18px 16px;
     border-radius: 24px 24px 0 0;
-    aspect-ratio: 360 / 170;
+    aspect-ratio: var(--shape);
     max-height: max(300px, 46vh);
+    background: radial-gradient(ellipse at center, var(--page), var(--page-deep));
   }
+  /* Paintings that are 3 wide by 2 tall get a header of that shape. */
+  .scene-band:has(> .whole-scene) { --shape: 3 / 2; }
+  .scene-band:has(> .season-scene) { --shape: 16 / 9; }
   .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) {
-    position: relative;
-    z-index: 1;
+    display: block;
     width: auto;
     height: 100%;
     max-height: none;
-    aspect-ratio: 360 / 170;
+    aspect-ratio: var(--shape);
     margin: 0 auto;
     border-radius: 0;
   }
-  /* Paintings that are 3 wide by 2 tall get a band and a picture of that shape. */
-  .scene-band:has(> .whole-scene) { aspect-ratio: 3 / 2; }
-  .view .scene-band > .whole-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3 / 2; }
-  .scene-fill { display: block; position: absolute; inset: -26px -60px; filter: blur(26px); }
-  .view .scene-fill > .scene:not(.look-preview .scene):not(.print-book .scene) {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    aspect-ratio: auto;
-    margin: 0;
-    border-radius: 0;
+  /* A thin gold edge where the picture meets its sides. */
+  @container (min-aspect-ratio: 11 / 5) {
+    .scene-band > .scene { box-shadow: 0 0 0 2px var(--gold), 0 0 26px rgb(0 0 0 / .35); }
   }
-  .scene-fill * { animation: none !important; }
-  .scene-fill .pm { display: none !important; }
-  @container (min-aspect-ratio: 9 / 4) {
-    .scene-band > .scene {
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  /* The olive branches, each in the middle of its side, when there is room for them. */
+  @container (min-aspect-ratio: 13 / 5) {
+    .scene-side {
+      --room: calc((100cqw - 100cqh * var(--shape)) / 2);
+      display: block;
+      position: absolute;
+      top: 50%;
+      width: min(var(--room) * .55, 300px);
+      opacity: .8;
     }
+    .scene-side.left { left: calc(var(--room) / 2); transform: translate(-50%, -50%); }
+    .scene-side.right { right: calc(var(--room) / 2); transform: translate(50%, -50%) scaleX(-1); }
+    .scene-side :is(.leaf, .olive) { fill: var(--gold); }
+    .scene-side .stem { fill: none; stroke: var(--gold); stroke-width: 2; }
   }
 }
 :root[data-graphics="none"] .scene-band { display: none; }

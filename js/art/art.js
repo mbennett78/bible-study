@@ -186,11 +186,12 @@ const bubbles = (n, width, top, bottom) => Array.from({ length: n }, (_, i) => {
 
 const grass = (x, h, bottom) => `<path class="sea-grass" style="--gd:${3 + (x % 3)}s" d="M${x} ${bottom} C ${x - 4} ${bottom - h / 3}, ${x + 4} ${bottom - (2 * h) / 3}, ${x} ${bottom - h}"/>`;
 
-// The header at the top of a page. On iPads and computers the whole picture shows, and a soft,
-// blurred copy of it, stretched so the horizon lines up, fills the sides (styles/looks.css, "Whole header pictures"). Phones show only the picture.
+// The header at the top of a page. The whole picture always shows. When the page is wider than
+// the picture, an olive branch sits on each side (styles/looks.css, "Whole header pictures").
 export function headerScene(style) {
-  const own = style === "nativity" || style === "seasons" || style === "golden"; // these fit wide screens their own way
-  return own ? seaScene(style) : `<div class="scene-band">${seaScene(style)}<div class="scene-fill" aria-hidden="true">${seaScene(style).replace("xMidYMid slice", "none").replace(/ role="img"| aria-label="[^"]*"/g, "")}</div></div>`;
+  if (style === "nativity" || style === "golden") return seaScene(style); // these fit wide screens their own way
+  const side = (which) => oliveSprig.replace("paper-sprig", `scene-side ${which}`);
+  return `<div class="scene-band">${side("left")}${seaScene(style)}${side("right")}</div>`;
 }
 
 
@@ -1446,10 +1447,8 @@ export function seasonOf(now = new Date()) {
 export const seasonSrc = (k = seasonOf()) => `img/season/${k}.jpg`;
 
 function seasonScene({ key = seasonOf() } = {}) {
-  // The whole painting always shows, nothing cut off: it keeps its own shape, and when the band
-  // is wider than the painting a soft, blurred copy fills the sides.
+  // The whole painting always shows, nothing cut off.
   return `<div class="scene painting-scene season-scene" role="img" aria-label="${SEASONS[key][0]}">
-    <img class="season-fill" src="${seasonSrc(key)}" alt="" aria-hidden="true">
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <image href="${seasonSrc(key)}" width="1600" height="900"/>${paintingMotion(key)}</svg></div>`;
 }
