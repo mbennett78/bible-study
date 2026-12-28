@@ -5,6 +5,7 @@
 import { TRIVIA2 } from "./trivia-bank2.js";
 import { TRIVIA3 } from "./trivia-bank3.js";
 import { TRIVIA4 } from "./trivia-bank4.js";
+import { TRIVIA5 } from "./trivia-bank5.js";
 
 export const TRIVIA = [
   // Genesis
@@ -492,7 +493,7 @@ export const TRIVIA = [
   { id: "ar39", refs: ["EXO.25"], kind: "fact", topic: "arts", q: "On the ark of the covenant, which way did the two gold cherubim face?", choices: ["Toward each other", "Up to the sky", "Toward the door", "Away from each other"], a: 0, why: "Exodus 25:20. They looked down toward the mercy seat, with wings spread over it." },
   { id: "ar40", refs: ["PSA.150"], kind: "fact", topic: "arts", q: "Psalm 150 says, \"Praise Him with strings and ___.\"", choices: ["Flute", "Trumpet", "Bells", "Drum"], a: 0, why: "Psalm 150:4. The psalm also names the horn, harp, lyre, tambourine and cymbals." },
 ];
-TRIVIA.push(...TRIVIA2, ...TRIVIA3, ...TRIVIA4);
+TRIVIA.push(...TRIVIA2, ...TRIVIA3, ...TRIVIA4, ...TRIVIA5);
 // The later banks repeat a few questions word for word (with slightly different answers).
 // Keep only the first, so nobody gets the same question twice in one game.
 {

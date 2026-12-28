@@ -107,7 +107,7 @@ try {
   await shot(dad.page, "duel-challenge");
   check(
     "the challenge explains the rules",
-    /one from every friend on the wheel/.test(await text(dad.page, "dialog.quest")),
+    /questions from all over the Bible/.test(await text(dad.page, "dialog.quest")),
   );
   await tap(dad.page, "[data-go]");
   const dadQs = await playAll(dad.page, true);

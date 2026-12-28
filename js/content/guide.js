@@ -86,6 +86,8 @@ export const GUIDE = [
     "In Split screen, the list at the top also has Devotional, Quick check, My notes and My journal, so you can write with the Bible open beside you.",
     "🎲 Games: Bible Spin and the other games are behind the Games button. Bible Spin plays like a game show, with a lamp to fill, jewels to win and a bonus round. Open the daily treasure chest, try the three daily missions, and level up from Seeker to Wise elder. Your scores are only yours.",
     "⚔️ Family duel in Bible Spin: challenge someone in the family to the same 10 questions on their own phone or iPad. Only your first name is shown, and only the two of you see the scores.",
+    "🎉 Family game in Bible Spin: one person starts a game and shares its code. Everyone types the code and plays the same 10 questions on their own phone or tablet, with 45 seconds for each. Join late if you like: a game stays open for a day.",
+    "Family duel and Family game come in Easy, Medium and Challenging. 🔔 Tell me when it's my turn, in the same place, sends you an alert. It's off until you turn it on.",
   ] },
   { id: "offline", icon: "📶", title: "No signal?", tips: [
     "Chapters you opened recently, plus the next two ahead, are saved for reading offline.",

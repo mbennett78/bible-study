@@ -24,8 +24,11 @@
 import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { TRIVIA } from "./trivia-bank.js";
+import { LEVELS, levelOfRound, pickRound } from "./trivia-levels.js";
+import { createFamilyGame } from "./family-game.js";
 import { gameQuestions, loadGameQuestions } from "./question-pool.js";
-import { topicOf, SOUNDS, medal, confetti } from "./game.js";
+import { topicOf, SOUNDS, medal } from "./game.js";
+import { confetti } from "./confetti.js";
 import { loadSeasonQuestions, pickSeasonQuestions, seasonQuestions, sourceLink } from "./season-questions.js";
 import { crewTrim } from "./crew-trims.js";
 import { seasonHero, seasonPeek } from "./season-art.js";
@@ -247,27 +250,15 @@ export function chestCoins(daysInRow, rand = Math.random) {
   return 20 + Math.floor(rand() * 4) * 10 + Math.min(7, Math.max(1, daysInRow)) * 10;
 }
 
-// Family duels: two people on their own devices play the same 10 questions in the same order:
-// one from every category, plus three more. No helps, so it's fair. A right answer scores 10,
-// plus up to 10 for speed, so a tie on right answers goes to the quicker player.
+// Family duels: two people on their own devices play the same 10 questions in the same order, at the
+// level the challenger picks. No helps, so it's fair. Whoever gets more right wins. Each right answer
+// also scores 10, plus up to 10 for speed, so a tie on right answers goes to the quicker player.
 export const DUEL_QS = 10;
 
-// The ten questions for a family duel. Both players get the same ones, so they come from the bank,
-// which every device has.
-export function duelQuestions(rand = Math.random, reported = []) {
-  const cats = CATEGORIES.map((c) => c.id);
-  while (cats.length < DUEL_QS) cats.push(CATEGORIES[Math.floor(rand() * CATEGORIES.length)].id);
-  for (let i = cats.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [cats[i], cats[j]] = [cats[j], cats[i]];
-  }
-  const ids = [];
-  for (const c of cats) {
-    const pool = questionsFor(c, TRIVIA).filter((q) => !reported.includes(q.id) && !ids.includes(q.id));
-    ids.push(pool[Math.floor(rand() * pool.length)].id);
-  }
-  return ids;
-}
+// The ten questions for a round between devices. Everyone gets the same ones, so they come from the
+// bank, which every device has. `seen` are the ones from this person's last few rounds.
+export const roundQuestions = (level = "medium", { seen = [], reported = [], rand = Math.random } = {}) =>
+  pickRound({ level, bank: TRIVIA, categoryOf, seen, reported, rand });
 
 // Points for one duel question. A quicker answer earns more.
 export const duelPoints = (right, msLeft, totalMs) =>
@@ -292,7 +283,8 @@ export function duelView(d, uid) {
     theirMarks: d[`${them}_marks`] || "",
   };
   v.state = mine == null ? "play" : theirs == null ? "waiting" : "done";
-  if (v.state === "done") v.result = mine > theirs ? "win" : mine < theirs ? "lose" : "tie";
+  const lead = v.myRight - v.theirRight || mine - theirs;
+  if (v.state === "done") v.result = lead > 0 ? "win" : lead < 0 ? "lose" : "tie";
   return v;
 }
 
@@ -491,7 +483,8 @@ const lampHtml = (p) =>
 //   2. board and spin: the jewels and the wheel.
 //   3. ask and feedback: a question, then how it went.
 //   4. bonusIntro, bonusQ and bonusEnd: a quick extra round. seasonRound: a season's own round.
-//   5. duelHome to duelResult: playing someone in the family.
+//   5. duelHome to duelResult: playing someone in the family. A game for the whole family, with a
+//      code, is in family-game.js.
 //   6. end: who won, and what was earned.
 export function createQuest({
   store,
@@ -504,6 +497,8 @@ export function createQuest({
   onWin,
   onBuddyWin = null,
   duels = null,
+  familyGames = null,
+  alerts = null,
 }) {
   const B = () => buddyName(); // the name each person gave their study buddy (plain text)
   const BH = () => esc(buddyName()); // the same, ready for HTML
@@ -633,7 +628,8 @@ export function createQuest({
     dlg.innerHTML = `<div class="q-top"><span class="q-coins" aria-label="${mine().coins} coins">🪙 <b>${mine().coins.toLocaleString()}</b></span><span class="q-title">Bible Spin</span>${sndBtn()}<button type="button" class="q-x" data-close aria-label="Close">×</button></div><div class="q-body">${html}</div>`;
     wireSnd();
     dlg.querySelector("[data-close]").onclick = () => {
-      if (!game || game.over || confirm("Leave this game? It won't be saved.")) {
+      // A family game keeps its place, so there's nothing to warn about.
+      if (!game || game.over || game.mode === "group" || confirm("Leave this game? It won't be saved.")) {
         stop();
         game = null;
         dlg.close();
@@ -666,6 +662,7 @@ export function createQuest({
       <button class="q-big q-family" data-mode="family"><span>👨‍👩‍👧</span><b>Play with family</b><small>Take turns on this device</small></button>
       <button class="q-big q-buddy" data-mode="buddy">${buddyFace()}<b>Challenge ${BH()}</b><small>He plays fair, so you can beat him!</small></button>
       ${duels ? `<button class="q-big q-duel" data-duel><span>⚔️</span><b>Family duel${m.duelTurn ? ` <i class="q-due">${m.duelTurn} waiting</i>` : ""}</b><small>Same questions, each on your own device</small></button>` : ""}
+      ${familyGame ? `<button class="q-big q-group" data-group><span>🎉</span><b>Family game${m.groupTurn ? ` <i class="q-due">${m.groupTurn} to play</i>` : ""}</b><small>Everyone joins with a game code</small></button>` : ""}
       <button class="q-howto-btn" data-howto>❓ How to play, how to win and how to get better</button>
       <div class="q-foot"><button class="q-link" data-badges>🏅 My badges (${earned} of ${QUEST_BADGES.length}) · ${m.won} win${m.won === 1 ? "" : "s"}</button>
       ${practice ? `<button class="q-link" data-practice>📖 Practice one part of the Bible</button>` : ""}
@@ -674,6 +671,8 @@ export function createQuest({
     dlg.querySelector("[data-season-round]")?.addEventListener("click", seasonRound);
     dlg.querySelector("[data-duel]")?.addEventListener("click", duelHome);
     if (duels) refreshDuelCount();
+    dlg.querySelector("[data-group]")?.addEventListener("click", () => familyGame.home());
+    familyGame?.refreshCount();
     dlg.querySelector("[data-badges]").onclick = badges;
     dlg.querySelector("[data-howto]").onclick = howTo;
     dlg.querySelector("[data-chest]")?.addEventListener("click", (e) => {
@@ -712,7 +711,8 @@ export function createQuest({
       <ul><li><b>Play solo:</b> collect all ${CATEGORIES.length} jewels before you lose your ${HEARTS} hearts. A wrong answer, or letting the candle go out, costs a heart.</li>
       <li><b>Play with family:</b> pass the phone or iPad around. A right answer keeps your turn; a wrong one passes it on. First to collect every jewel wins. If nobody has them all after ${MAX_ROUNDS} turns, whoever has the most jewels wins (then most right answers).</li>
       <li><b>Challenge ${BH()}:</b> the same, against ${BH()}. He thinks for a moment and gets some wrong: about ${Math.round(BUDDY_LEVELS[0][2] * 10)} in 10 right on Easy, ${Math.round(BUDDY_LEVELS[1][2] * 10)} on Fair and ${Math.round(BUDDY_LEVELS[2][2] * 10)} on Tough.</li>
-      ${duels ? `<li><b>Family duel:</b> you and someone in the family each answer the same ${DUEL_QS} questions on your own devices, whenever it suits you. More right wins; if it's a tie, the faster one wins.</li>` : ""}</ul>
+      ${duels ? `<li><b>Family duel:</b> you and someone in the family each answer the same ${DUEL_QS} questions on your own devices, whenever it suits you. More right wins; if it's a tie, the faster one wins.</li>` : ""}
+      ${familyGame ? `<li><b>Family game:</b> one person starts a game and shares its code. Everyone answers the same ${DUEL_QS} questions on their own device, and the scoreboard fills in as they go.</li>` : ""}</ul>
       <h3>🪔 Helps along the way</h3>
       <ul><li><b>The lamp:</b> every right answer adds oil. When it's full (${LAMP_FULL} right), you choose any jewel you still need and get one question for it.</li>
       <li><b>Streaks:</b> ${STREAK_REWARDS.map(([n, , c]) => `${n} in a row earns ${c}`).join(", ")} extra coins.</li>
@@ -1204,7 +1204,11 @@ export function createQuest({
     const p = mine().duelPending;
     if (!p) return null;
     const r = p.duel ? await duels.score(p.duel, p.uid, p.score, p.marks) : await duels.create(p.row);
-    if (!r.error) save({ duelPending: null });
+    if (!r.error) {
+      save({ duelPending: null });
+      if (p.duel) alerts?.tell("duel-done", p.duel.id);
+      else if (r.data?.id) alerts?.tell("duel", r.data.id);
+    }
     return r.error || null;
   }
   // The duel page: duels waiting, finished ones, and who to challenge.
@@ -1255,10 +1259,14 @@ export function createQuest({
       done = all.filter((x) => x.v.state === "done").slice(0, 8);
     save({ duelTurn: turn.length });
     const others = pl.data.filter((x) => x.user_id !== uid);
+    const levelName = (d) => {
+      const level = levelOfRound(d.questions);
+      return level ? ` <small>${level.icon} ${level.name}</small>` : "";
+    };
     const resultLine = (v) =>
       v.result === "win" ? "You won! 🏆" : v.result === "lose" ? `${esc(v.them)} won` : "A tie!";
     paint(`<div class="q-duels"><h2>⚔️ Family duel</h2>
-      ${turn.length ? `<h3>Your turn</h3><ul class="q-dlist">${turn.map(({ v }) => `<li><span><b>${esc(v.them)}</b> challenged you</span><button class="q-dgo" data-play="${esc(v.id)}">Play</button></li>`).join("")}</ul>` : ""}
+      ${turn.length ? `<h3>Your turn</h3><ul class="q-dlist">${turn.map(({ d, v }) => `<li><span><b>${esc(v.them)}</b> challenged you${levelName(d)}</span><button class="q-dgo" data-play="${esc(v.id)}">Play</button></li>`).join("")}</ul>` : ""}
       <h3>Challenge someone</h3>
       ${
         others.length
@@ -1267,7 +1275,9 @@ export function createQuest({
       }
       ${waiting.length ? `<h3>Waiting for them</h3><ul class="q-dlist">${waiting.map(({ v }) => `<li><span>Waiting for <b>${esc(v.them)}</b> · you got ${v.myRight} of ${DUEL_QS}</span><button class="q-link" data-cancel="${esc(v.id)}">Cancel</button></li>`).join("")}</ul>` : ""}
       ${done.length ? `<h3>Results</h3><ul class="q-dlist">${done.map(({ v }) => `<li class="q-d-${v.result}"><span>You ${v.myRight} · ${esc(v.them)} ${v.theirRight}</span><b>${resultLine(v)}</b><button class="q-link" data-see="${esc(v.id)}">See</button></li>`).join("")}</ul>` : ""}
+      <div data-alerts></div>
       <button class="q-link" data-home>Back to Bible Spin</button><button class="q-link q-small" data-leave>Leave family duels</button></div>`);
+    alerts?.draw(dlg.querySelector("[data-alerts]"));
     dlg.querySelector("[data-home]").onclick = home;
     dlg.querySelectorAll("[data-play]").forEach(
       (b) =>
@@ -1309,21 +1319,54 @@ export function createQuest({
       });
     };
   }
-  // Before a duel: how it works.
+  // Easy, Medium or Challenging: the choices to show, and what's picked. It starts on Medium.
+  const levelChoices = () =>
+    `<fieldset class="q-levelpick"><legend>How hard?</legend>${LEVELS.map(
+      (l) =>
+        `<label><input type="radio" name="qLevel" value="${l.id}"${l.id === "medium" ? " checked" : ""}><span><b>${l.icon} ${l.name}</b><small>${l.about}</small></span></label>`,
+    ).join("")}</fieldset>`;
+  const chosenLevel = () => dlg.querySelector("[name=qLevel]:checked")?.value || "medium";
+
+  // Ten questions at a level, leaving out the ones from this person's last few rounds.
+  function newRound(level) {
+    const m = mine();
+    const ids = roundQuestions(level, { seen: m.roundSeen || [], reported: m.reported || [] });
+    save({ roundSeen: [...ids, ...(m.roundSeen || [])].slice(0, 120) });
+    return ids;
+  }
+
+  // Before a duel: how hard it should be, and how it works.
   function duelIntro(o, uid) {
     paint(`<div class="q-duels q-dintro"><p class="q-bonus-star" aria-hidden="true">⚔️</p><h2>Challenge ${esc(o.name)}?</h2>
-      <p class="q-tag">${DUEL_QS} questions: one from every friend on the wheel, plus three more. No helps, so it's fair. ${esc(o.name)} gets the same questions on their own device.</p>
-      <div class="q-crew">${CATEGORIES.map((c, i) => critter(c, "", i)).join("")}</div>
+      <p class="q-tag">${DUEL_QS} questions from all over the Bible. No helps, so it's fair. ${esc(o.name)} gets the same questions on their own device.</p>
+      ${levelChoices()}
       <button class="q-btn" data-go>Start</button><button class="q-link" data-back>Back</button></div>`);
     dlg.querySelector("[data-back]").onclick = duelHome;
     dlg.querySelector("[data-go]").onclick = () =>
-      duelPlay({ ids: duelQuestions(Math.random, mine().reported || []), them: o.name, to: o.user_id, uid });
+      duelPlay({ ids: newRound(chosenLevel()), them: o.name, to: o.user_id, uid });
   }
-  // One question of a duel.
+
+  // One question of a duel, then the next.
   function duelPlay(ctx, n = 0, marks = "", score = 0) {
-    game = { mode: "duel", over: false };
-    const q = TRIVIA.find((x) => x.id === ctx.ids[n]);
-    if (!q) return duelPlay(ctx, n + 1, marks + "0", score); // a question that's since been removed counts as missed for both
+    askTogether({
+      mode: "duel",
+      id: ctx.ids[n],
+      label: `⚔️ vs ${ctx.them} · ${n + 1} of ${DUEL_QS}`,
+      secs: CANDLE_SECS,
+      then: (right, points) => {
+        const all = [ctx, n + 1, marks + (right ? "1" : "0"), score + points];
+        if (n + 1 < DUEL_QS) duelPlay(...all);
+        else duelDone(ctx, all[2], all[3]);
+      },
+    });
+  }
+
+  // Asks one question in a game between devices, with the candle burning down for `secs` seconds.
+  // Shows the right answer for a moment, then calls then(right, points).
+  function askTogether({ mode, id, label, secs, then }) {
+    game = { mode, over: false };
+    const q = TRIVIA.find((x) => x.id === id);
+    if (!q) return then(false, 0); // a question that's since been removed counts as missed for everyone
     const cat = categoryOf(q),
       order = q.choices.map((_, k) => k);
     for (let i = order.length - 1; i > 0; i--) {
@@ -1331,20 +1374,21 @@ export function createQuest({
       [order[i], order[j]] = [order[j], order[i]];
     }
     paint(`<div class="q-ask" style="--cc:${cat.color}">
-      <div class="q-cat">${critter(cat, "big")}<div class="q-catname">${esc(cat.name)} <i class="q-who">with ${esc(cat.who)}</i></div><small>⚔️ vs ${esc(ctx.them)} · ${n + 1} of ${DUEL_QS}</small></div>
-      <div class="q-row">${candle()}<div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
+      <div class="q-cat">${critter(cat, "big")}<div class="q-catname">${esc(cat.name)} <i class="q-who">with ${esc(cat.who)}</i></div><small>${esc(label)}</small></div>
+      <div class="q-row"><div class="q-timer">${candle()}<b class="q-secs" aria-hidden="true">${secs}</b></div><div class="q-card">${fromLabel(q)}<p>${esc(q.q)}</p></div></div>
       <div class="q-choices">${order.map((k, i) => `<button class="q-choice" data-k="${k}" style="--d:${0.2 + i * 0.07}s"><span class="q-letter">${"ABCD"[i]}</span>${esc(q.choices[k])}</button>`).join("")}</div></div>`);
-    const total = CANDLE_SECS * 1000,
+    const total = secs * 1000,
       deadline = Date.now() + total;
     let done = false;
     const wax = dlg.querySelector(".qc-wax"),
-      flameBox = dlg.querySelector(".q-candle");
+      flameBox = dlg.querySelector(".q-candle"),
+      clock = dlg.querySelector(".q-secs");
     const answered = (k) => {
       if (done) return;
       done = true;
       stop();
       const right = k === q.a,
-        pts = duelPoints(right, deadline - Date.now(), total);
+        points = duelPoints(right, deadline - Date.now(), total);
       dlg.querySelectorAll(".q-choice").forEach((b) => {
         b.disabled = true;
         if (+b.dataset.k === q.a) b.classList.add("right");
@@ -1358,13 +1402,7 @@ export function createQuest({
         progress(`cat-${cat.id}`);
         save({ coins: mine().coins + 10, earned: mine().earned + 10 });
       }
-      later(
-        () =>
-          n + 1 < DUEL_QS
-            ? duelPlay(ctx, n + 1, marks + (right ? "1" : "0"), score + pts)
-            : duelDone(ctx, marks + (right ? "1" : "0"), score + pts),
-        1200,
-      );
+      later(() => then(right, points), 1200);
     };
     const burn = () => {
       const left = Math.max(0, deadline - Date.now()),
@@ -1373,12 +1411,21 @@ export function createQuest({
       wax.setAttribute("y", String(26 + 58 * (1 - f)));
       flameBox.style.setProperty("--fy", `${58 * (1 - f)}px`);
       flameBox.classList.toggle("low", left < 5000);
+      clock.textContent = Math.ceil(left / 1000);
       if (left <= 0) answered(null);
     };
     tick = setInterval(burn, 100);
     burn();
     dlg.querySelectorAll(".q-choice").forEach((b) => (b.onclick = () => answered(+b.dataset.k)));
   }
+
+  // Beating someone in the family: confetti, a fanfare and clapping. With motion turned off the trophy
+  // on the screen stands still, and the sound follows the games' own switch.
+  function hooray() {
+    if (lively()) confetti(dlg, ["#f4d35e", ...lookColors()], 180);
+    sound("hooray");
+  }
+
   // All ten answered: send the score.
   async function duelDone(ctx, marks, score) {
     game.over = true;
@@ -1447,10 +1494,8 @@ export function createQuest({
       }
       ${err ? `<p class="q-small" role="alert">No internet just now, so your score is saved here and goes next time you open Family duel.</p>` : ""}
       ${notes()}<button class="q-btn" data-again>Back to Family duel</button><button class="q-link" data-home>Back to Bible Spin</button></div>`);
-    if (v.result === "win" && lively()) {
-      confetti(dlg, lookColors());
-      sound("fanfare");
-    } else sound("done");
+    if (v.result === "win") hooray();
+    else sound("done");
     dlg.querySelector("[data-again]").onclick = duelHome;
     dlg.querySelector("[data-home]").onclick = home;
   }
@@ -1539,6 +1584,16 @@ export function createQuest({
           );
     dlg.querySelector("[data-home]").onclick = home;
   }
+
+  // The game for the whole family, with a code (family-game.js). Made last, since it uses the helpers above.
+  const familyGame =
+    familyGames &&
+    createFamilyGame({
+      dlg, api: familyGames, alerts, esc, myName, mine, save, paint, stop, sound,
+      askTogether, newRound, levelChoices, chosenLevel, hooray, notes, onWin,
+      back: () => home(),
+      idle: () => (game = null),
+    }); // prettier-ignore
 
   return {
     open() {
