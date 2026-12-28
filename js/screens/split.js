@@ -10,7 +10,7 @@
 //   reader()     the element holding the Bible text
 //   top()        where the readable part of the page starts, in pixels from the top
 //   left()       how much of the left edge a side menu takes, in pixels
-//   content()    { title, items: [{ start, end, ref, html }], intro, after, foot } or null while loading,
+//   content()    { title, items: [{ start, end, ref, html, top }], after, foot } or null while loading,
 //                (`gaps`: a note is only lit up on its own verses),
 //                or { key, words, at, value }: another passage to read, opened at verse `at`
 //                or { key, draw, value }: a page of its own, such as the devotional; draw(element) fills it in
@@ -174,7 +174,10 @@ export function createSplit({
       jump ||
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       document.documentElement.dataset.motion === "off";
-    body.scrollTo({ top: el ? el.offsetTop - 6 : 0, behavior: still ? "auto" : "smooth" });
+    // A note with a part's heading above it stops at that heading
+    let from = el;
+    while (from?.previousElementSibling?.matches(".sp-part, .sp-line")) from = from.previousElementSibling;
+    body.scrollTo({ top: from ? from.offsetTop - 6 : 0, behavior: still ? "auto" : "smooth" });
   }
   // Follows the reader, or lets them look around the notes on their own.
   function setFollowing(on) {
@@ -222,11 +225,10 @@ export function createSplit({
     body.innerHTML = !c
       ? `<p class="muted">Loading the notes…</p>`
       : items.length || c.after
-        ? (c.intro || "") +
-          items
+        ? items
             .map(
               (x, i) =>
-                `<article class="sp-note" data-i="${i}"><h3><button type="button" class="sp-ref" data-go="${x.start}" aria-label="Go to verse ${esc(x.ref)}">${esc(x.ref)}</button> ${esc(x.head)}</h3>${x.html}</article>`,
+                `${x.top || ""}<article class="sp-note" data-i="${i}"><h3><button type="button" class="sp-ref" data-go="${x.start}" aria-label="Go to verse ${esc(x.ref)}">${esc(x.ref)}</button> ${esc(x.head)}</h3>${x.html}</article>`,
             )
             .join("") +
           (c.after || "") +
@@ -405,27 +407,24 @@ export function createSplit({
 }
 
 // The parts of a chapter's Scholars and views, in order, for the panel and the split screen: what most
-// Christians agree on, then views that differ, then other faiths. Each opens with a line that says what
-// it holds, so nobody expects a comparison where there isn't one. A part with nothing in it is left out.
+// Christians agree on, then views that differ, then comments, then other faiths. Each opens with a line
+// that says what it holds, so nobody expects a comparison where there is none. Empty parts are left out.
 export const viewParts = (items) => {
-  const voices = items.filter((x) => x.voice),
-    differ = items.filter((x) => !x.other && !x.voice);
   return [
-    voices.length && voices.every((x) => x.agree)
-      ? {
-          title: "Where most Christians agree",
-          line: "Most Christians understand this passage the same way:",
-          items: voices,
-        }
-      : {
-          title: "What preachers and teachers say",
-          line: "These are comments on each part of the chapter. They aren't opposing views.",
-          items: voices,
-        },
+    {
+      title: "Where most Christians agree",
+      line: "Most Christians understand this passage the same way:",
+      items: items.filter((x) => x.voice && x.agree),
+    },
     {
       title: "Where Christians differ",
       line: "Christians understand this passage in different ways:",
-      items: differ,
+      items: items.filter((x) => !x.other && !x.voice),
+    },
+    {
+      title: "What preachers and teachers say",
+      line: "These are comments on each part of the chapter. They aren't opposing views.",
+      items: items.filter((x) => x.voice && !x.agree),
     },
     {
       title: "Other religious perspectives",
@@ -440,10 +439,11 @@ export const viewParts = (items) => {
 export function viewsContent({ section, more }) {
   const rows = section?.items || [],
     whole = rows.filter((x) => !x.ref),
-    verses = rows.filter((x) => x.ref),
-    // Notes on certain verses are all one part, unless some of each kind are here
+    span = (x) => x.ref.match(/:(\d+)(?:-(\d+))?/).map(Number),
+    verses = rows.filter((x) => x.ref).sort((a, b) => span(a)[1] - span(b)[1]),
     onVerses = viewParts(verses),
-    top = ({ title, line }) => `<h3 class="sp-part">${title}</h3><p class="sp-line">${line}</p>`,
+    partOf = (x) => onVerses.find((p) => p.items.includes(x)),
+    top = ({ title, line }) => `<h3 class="sp-part">${title}</h3>${line && `<p class="sp-line">${line}</p>`}`,
     part = ({ title, line, items: list }) =>
       list.length
         ? `${top({ title, line })}${list
@@ -455,10 +455,20 @@ export function viewsContent({ section, more }) {
         : "";
   return {
     gaps: true,
-    intro: onVerses.length === 1 ? top(onVerses[0]) : "",
-    items: verses.map((x) => {
-      const [, start, end] = x.ref.match(/:(\d+)(?:-(\d+))?/).map(Number);
-      return { start, end: end || start, ref: x.ref, head: x.head, html: x.html };
+    // These stay in verse order, so a part's heading comes back whenever the kind of note changes. Its
+    // line is said once.
+    items: verses.map((x, i) => {
+      const [, start, end] = span(x),
+        part = partOf(x),
+        said = verses.slice(0, i).some((y) => partOf(y) === part);
+      return {
+        start,
+        end: end || start,
+        ref: x.ref,
+        head: x.head,
+        html: x.html,
+        top: i && partOf(verses[i - 1]) === part ? "" : top({ ...part, line: said ? "" : part.line }),
+      };
     }),
     after: viewParts(whole).map(part).join(""),
     foot: section?.foot,
