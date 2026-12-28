@@ -1,19 +1,14 @@
-// Printed pages: the journal book and notes.
-import { oliveSprig, seaScene } from "../art/art.js";
-import { dailyToday } from "../content/daily.js";
+// Printed pages: the Print or Send window for any pages, and the study notes for a chapter.
+import { seaScene } from "../art/art.js";
 import { INTROS } from "../content/intros.js";
 import { EVIDENCE, quotedBibleHtml, sourceText } from "../content/notes.js";
-import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { getChapter } from "../core/text.js";
 import { mascotSay } from "./celebrations.js";
 import { INK_SEEN, loosePics, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
-import { verseFromHtml } from "./home.js";
 import { inkPng } from "./ink.js";
-import { journalLocked, openEntries } from "./journal-lock.js";
-import { KIND, NOTE_KINDS, dayLabel, dayOf, entryLabel, openerOf, timeOf } from "./journal.js";
-import { fmtDate, keyRef } from "./my-reading.js";
+import { openEntries } from "./journal-lock.js";
+import { KIND, NOTE_KINDS, dayLabel, dayOf } from "./journal.js";
 import { loadMapShapes, mapSvg } from "./maps.js";
 import { notesFor, refName } from "./reader.js";
 
@@ -68,7 +63,7 @@ async function sendDocument(html, title) {
         }),
       );
   });
-  box.querySelectorAll("svg, button, .pb-art, .pb-blank, script, style").forEach((n) => n.remove());
+  box.querySelectorAll("svg, button, .pb-art, .jb-art, .jb-blank, script, style").forEach((n) => n.remove());
   const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>body{font-family:Georgia,serif;font-size:13pt;line-height:1.5;max-width:42em;margin:2em auto;color:#222}h1,h2,h3{font-family:Arial,sans-serif;color:#333}blockquote,q{display:block;margin:.6em 0;padding-left:1em;border-left:3px solid #bbb;font-style:italic}cite{display:block;font-size:.9em;color:#555}</style></head>
 <body>${box.innerHTML}<p style="color:#777;font-size:10pt">From the Family Bible Study app, ${esc(new Date().toLocaleDateString())}.</p></body></html>`;
@@ -144,178 +139,14 @@ function printNow(html, kind) {
   };
   const later = () => back();
   window.addEventListener("afterprint", later, { once: true });
-  // The Schoolbook letters are fetched only when needed, so have them ready before the paper is drawn.
+  // The lettering and pictures are fetched only when needed, so have them ready before the paper is drawn.
   const letters = ["", "italic ", "bold ", "italic bold "].map((s) =>
     document.fonts.load(`${s}12pt Schoolbook`),
   );
-  Promise.allSettled(letters).then(() => setTimeout(() => window.print(), 80));
-}
-
-const BOOK_KINDS = {
-  all: ["My Journey", "a journal"],
-  prayer: ["My Prayers", "prayers"],
-  day: ["My Days", "a daily journal"],
-  gratitude: ["Thankful", "a gratitude journal"],
-  bible: ["Bible Thoughts", "a Bible journal"],
-  church: ["My Notes", "notes"],
-  resolution: ["My Resolution", "a resolution"],
-};
-
-// The choices beside "Print my book".
-export const PRINT_WHAT = {
-  day: "journal",
-  prayer: "prayers",
-  gratitude: "thankful for",
-  bible: "Bible thoughts",
-  church: "notes",
-  resolution: "resolution",
-};
-
-// Makes a printed journal. Step by step:
-//   1. Gather what was written, by day.
-//   2. Find each day's verse.
-//   3. Lay out a title page, then a page for each day.
-async function makeJournalBook() {
-  await loadMapShapes();
-  if (journalLocked()) {
-    mascotSay("Unlock your journal first.");
-    return;
-  }
-  const only = $("#bookWhat")?.value || "all";
-  const want = (k) => only === "all" || only === k;
-  const name = (store.get("name") || "").trim();
-  const para = (t) =>
-    esc(t)
-      .split(/\n{2,}/)
-      .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
-      .join("");
-  // Everything written, by day: new entries, older daily pages, and chapter journals.
-  const days = {};
-  const add = (day, item) => {
-    if (item.parts.some(([, t]) => (t || "").trim()) || item.extra || item.head)
-      (days[day] ||= []).push(item);
-  };
-  for (const e of openEntries())
-    if (
-      (want(e.kind) && e.kind !== "devotion") ||
-      (only === "prayer" && e.prayer?.trim()) ||
-      (only === "gratitude" && e.gratitude?.trim())
-    )
-      add(dayOf(e.created), {
-        at: e.created,
-        kind: entryLabel(e),
-        k: e.kind,
-        ref: e.ref,
-        parts:
-          e.kind === "day"
-            ? [
-                [openerOf(e), want("day") ? e.text : ""],
-                ["Prayer", want("prayer") ? e.prayer : ""],
-                ["Thankful for", want("gratitude") ? e.gratitude : ""],
-              ]
-            : [["", e.text]],
-        answered: e.answered,
-        pics: e.pics,
-        head:
-          e.title || e.speaker || e.passage
-            ? `<p class="pb-lesson">${e.title ? `<b>${esc(e.title)}</b>` : ""}${e.speaker ? `<span>${esc(e.speaker)}</span>` : ""}${e.passage ? `<span>${esc(e.passage)}</span>` : ""}</p>`
-            : "",
-        extra:
-          (e.quotes || []).map((q, i) => quoteCardHtml(q, i, false)).join("") +
-          (loosePics(e).length
-            ? `<div class="ee-pics">${loosePics(e)
-                .map((pc, i) => picHtml(pc, i, false))
-                .join("")}</div>`
-            : ""),
-      });
-  for (const d of store.allDiary()) {
-    const parts = [
-      ["My day", d.text, "day"],
-      ["Prayers", d.prayer, "prayer"],
-      ["Thankful for", d.gratitude, "gratitude"],
-    ].filter(([, , k]) => want(k));
-    add(d.day, {
-      at: d.created || `${d.day}T12:00:00`,
-      kind: only === "all" ? "My day" : BOOK_KINDS[only][0],
-      k: only === "all" ? "day" : only,
-      parts,
-      answered: d.answered,
-    });
-  }
-  for (const j of store.allJournal()) {
-    const parts = [
-      ["Thoughts", j.text, "bible"],
-      ["Prayers", j.prayer, "prayer"],
-      ["Thankful for", j.gratitude, "gratitude"],
-    ].filter(([, , k]) => want(k));
-    add(dayOf(j.created || j.updated), {
-      at: j.created || j.updated,
-      kind: "Bible thoughts",
-      k: "bible",
-      ref: j.key,
-      parts,
-      answered: j.answered,
-    });
-  }
-  const order = Object.keys(days).sort();
-  if (!order.length) {
-    mascotSay("There's nothing of that kind to print yet.");
-    return;
-  }
-  // That day's verse of the day, in their own version when it can be fetched.
-  const verses = {};
-  await Promise.all(
-    order.map(async (day) => {
-      const v = dailyToday(new Date(`${day}T12:00:00`)).verse;
-      const ref = `${BOOK_BY_ID[v.book].name} ${v.chapter}:${v.verse}`;
-      let words = "";
-      try {
-        words =
-          verseFromHtml((await getChapter(store.get("version"), v.book, v.chapter)).html, v.verse) || "";
-      } catch {
-        /* the reference alone */
-      }
-      verses[day] = { ref, words, theme: v.theme };
-    }),
-  );
-  const [title, sub] = BOOK_KINDS[only] || BOOK_KINDS.all;
-  const style = store.get("style");
-  const dateParts = (day) => {
-    const d = new Date(`${day}T12:00:00`);
-    return [
-      d.toLocaleDateString([], { weekday: "long" }),
-      d.getDate(),
-      d.toLocaleDateString([], { month: "long", year: "numeric" }),
-    ];
-  };
-  const html = `<section class="pb-title"><div class="pb-frame">
-      <div class="pb-art">${seaScene(style)}</div>
-      <p class="pb-orn" aria-hidden="true">❦</p>
-      <h1>${esc(title)}</h1><p class="pb-by">${name ? `${esc(sub)} by ${esc(name)}` : esc(sub)}</p>
-      <p class="pb-range">${order.length > 1 ? `${esc(dayLabel(order[0]))} to ${esc(dayLabel(order[order.length - 1]))}` : esc(dayLabel(order[0]))}</p>
-      <blockquote class="pb-epi">“His compassions fail not. They are new every morning: great is thy faithfulness.”<cite>Lamentations 3:22-23</cite></blockquote>
-    </div></section>
-    ${order
-      .map((day) => {
-        const [dow, dnum, month] = dateParts(day);
-        return `<article class="pb-day">
-      <header class="pb-dayhead">${oliveSprig}<div class="pb-when"><span class="pb-dnum">${dnum}</span><span class="pb-dow">${esc(dow)}</span><span class="pb-month">${esc(month)}</span></div></header>
-      ${days[day]
-        .sort((a, b) => String(a.at).localeCompare(String(b.at)))
-        .map((it) => {
-          const filled = it.parts.filter(([, t]) => (t || "").trim());
-          return `<section class="pb-entry pk-${it.k}">
-        <h3><span class="pb-kind">${esc(it.kind)}${it.ref ? ` · ${esc(keyRef(it.ref).name)}` : ""}</span><span class="pb-time">${esc(timeOf(it.at))}</span></h3>${it.head || ""}${it.extra || ""}
-        <div class="pb-lines">${filled.map(([label, t]) => `${label && filled.length > 1 ? `<h4>${esc(label)}</h4>` : ""}${paraInk(t, it.pics, para)}`).join("")}</div>
-        ${it.answered ? `<p class="pb-answered">Answered ✓ ${esc(fmtDate(it.answered))}</p>` : ""}</section>`;
-        })
-        .join("")}
-      <div class="pb-blank" aria-hidden="true"></div>
-      <footer class="pb-verse"><span class="pb-vlabel">The verse for ${esc(dow)}</span>${verses[day].words ? `<q>${esc(verses[day].words)}</q>` : `<q>${esc(verses[day].theme)}</q>`}<cite>${esc(verses[day].ref)}</cite></footer>
-    </article>`;
-      })
-      .join("")}`;
-  printPages(html, "journal", title);
+  if (book.querySelector(".jb-hand"))
+    letters.push(...["", "bold "].map((s) => document.fonts.load(`${s}12pt Kalam`)));
+  const pictures = [...book.querySelectorAll("img")].map((img) => img.decode());
+  Promise.allSettled([...letters, ...pictures]).then(() => setTimeout(() => window.print(), 80));
 }
 
 // The study notes for a chapter, with your own notes on it, laid out for paper.
@@ -378,9 +209,4 @@ export async function printNotes(book, chapter) {
     }
     ${n ? `<section class="pn-sec pn-sources"><h2>Sources</h2><ol>${srcKeys.map((k) => `<li>${esc(sourceText(n.sources[k]))}</li>`).join("")}</ol>${quotedBibleHtml}</section>` : ""}`;
   printPages(html, "notes", `Study notes: ${name}`);
-}
-
-// Connects the print button on the Journal page. Runs once, when the app starts.
-export function initPrinting() {
-  $("#makeBook").addEventListener("click", makeJournalBook);
 }

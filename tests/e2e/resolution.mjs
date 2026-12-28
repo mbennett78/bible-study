@@ -100,7 +100,9 @@ try {
   await page.click("[data-written]");
   check("it's in Everything I've written", /every evening/.test(await page.textContent("#wrList")));
   await page.click(".written-sheet .ws-close");
-  await page.selectOption("#bookWhat", "resolution");
+  await page.click(".keepsake-row [data-print-choose]");
+  check("it can be printed by itself", await page.isVisible(".print-chooser [data-value=resolution]"));
+  await page.click(".print-chooser .ws-close");
 
   // Through the year, and into the next season
   await openOn("2027-08-10");

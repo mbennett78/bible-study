@@ -57,6 +57,7 @@
 | `js/screens/everything-written.js` | My notes and Everything I've written: the list, and the box for a quick new note |
 | `js/screens/note-passages.js`, `js/screens/delete-line.js` | Which passages a note is about, and the 🗑, swipe and Undo that every list shares |
 | `js/screens/print-chooser.js`, `js/screens/note-paper.js` | Choosing which notes and journal entries to print, and how they look on paper |
+| `js/screens/journal-book.js` | See my journal: the journal as a book of pages, handwritten or typed, on the screen and on paper |
 | `js/screens/completed.js` | Checking a chapter off as completed, the sign at the top, and Undo |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
@@ -66,6 +67,7 @@
 | `js/screens/sermon-player.js` | Plays YouTube videos (sermons and the video library) inside the app, with a small window on the other pages |
 | `js/screens/sunday-sermons.js` | Sermons: the family's private list of churches, read from Supabase |
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
+| `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
 | `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and Find a setting |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
