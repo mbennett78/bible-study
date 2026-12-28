@@ -898,15 +898,15 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
    the picture, a drawing (.open) goes on past its frame to both edges, and a painting is as wide
    as the header, with its top and bottom trimmed around its --focus. */
 .scene-band { display: contents; }
-@media (max-width: 699px) {
-  /* Out past the page's own edges, to both sides of the screen. */
+/* Phones, either way up: out past the page's own edges, to both sides of the screen. */
+@media (max-width: 699.98px), (max-height: 499.98px) {
   .view :is(.scene-band > .scene, .nat-scene, .landscape-scene):not(.look-preview .scene):not(.print-book .scene) {
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     border-radius: 0;
   }
 }
-@media (min-width: 700px) {
+@media (min-width: 700px), (min-width: 500px) and (max-height: 499.98px) {
   .scene-band {
     --shape: 360 / 170;
     display: block;
@@ -922,9 +922,11 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   .scene-band:has(> .whole-scene) { --shape: 3 / 2; }
   .scene-band:has(> .season-scene) { --shape: 16 / 9; }
   /* On Home the picture is as tall as it can be with Read the Bible still in sight below it. */
-  #homeView > .scene-band,
-  :root[data-style="golden"] #homeView > .landscape-scene.landscape-scene {
-    max-height: max(300px, min(68vh, 100vh - 220px));
+  @media (min-height: 500px) {
+    #homeView > .scene-band,
+    :root[data-style="golden"] #homeView > .landscape-scene.landscape-scene {
+      max-height: max(300px, min(68vh, 100vh - 220px));
+    }
   }
   .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) {
     position: absolute;
@@ -949,6 +951,19 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
     margin: 0 auto;
     overflow: visible;
   }
+  /* A phone held sideways: the whole header shows between the top bar and the bottom menu. */
+  @media (max-height: 499.98px) {
+    .scene-band {
+      width: 100vw;
+      margin-inline: calc(50% - 50vw);
+      border-radius: 0;
+    }
+    .scene-band.scene-band,
+    :root[data-style="golden"] .view .landscape-scene.landscape-scene:not(.look-preview .scene):not(.print-book .scene) {
+      max-height: max(150px, 100vh - 170px);
+    }
+    .view .nat-scene:not(.look-preview .scene):not(.print-book .scene) { aspect-ratio: 3.8 / 1; }
+  }
   /* Fish, birds and clouds cross the whole width of a drawing, at the same speed. */
   @container (min-aspect-ratio: 11 / 5) {
     .scene-band.open .across:not(.scene-sky *) {
@@ -965,7 +980,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
 :root[data-graphics="none"] .scene-band { display: none; }
 
 /* Purple Flowers fills the width, so on wide screens it slides down to keep the sunset in view. */
-@media (min-width: 1000px) and (min-aspect-ratio: 16 / 10) {
+@media (min-width: 1000px) and (min-aspect-ratio: 16 / 10), (min-width: 640px) and (max-height: 499.98px) {
   :root[data-style="golden"] .view .landscape-scene .painting { transform: translateY(32px); }
 }
 

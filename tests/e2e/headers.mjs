@@ -39,6 +39,7 @@ try {
     ["iPad sideways", 1180, 820],
     ["iPad upright", 820, 1180],
     ["phone", 390, 844],
+    ["phone sideways", 844, 390],
   ]) {
     const cut = [],
       gaps = [],
@@ -105,7 +106,11 @@ try {
           covered:
             r.top <= head.top + 1 && r.bottom >= head.bottom - 1 && Math.max(r.width, wide) >= head.width - 1,
           whole: r.top >= head.top - 1 && r.bottom <= head.bottom + 1,
-          button: button.bottom <= innerHeight,
+          // On a phone held sideways, the whole picture shows above the bottom menu instead.
+          button:
+            innerHeight < 500
+              ? head.bottom <= document.querySelector(".tabbar").getBoundingClientRect().top
+              : button.bottom <= innerHeight,
           ratio: r.width / r.height,
           h: r.height,
           over: document.documentElement.scrollWidth > innerWidth,
@@ -127,7 +132,11 @@ try {
       gaps.length === 0,
       gaps.join(", "),
     );
-    check(`${label}: Read the Bible shows without scrolling`, low.length === 0, low.join(", "));
+    check(
+      `${label}: Read the Bible (or on a sideways phone, the whole picture) shows without scrolling`,
+      low.length === 0,
+      low.join(", "),
+    );
     check(`${label}: nothing slides sideways`, wide.length === 0, wide.join(", "));
     check(`${label}: the verse of the day is only the verse`, verse === "First line, second line.", verse);
   }
