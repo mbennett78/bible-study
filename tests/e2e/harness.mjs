@@ -83,6 +83,56 @@ export function finish(error) {
 
 // A pretend Supabase that keeps a list of family members and records what the app asked for.
 export const SUPA = "https://family-test.supabase.co"; // matches the app's content security policy
+// A public key like the one the game-alerts function makes.
+const ALERT_KEY = "BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8";
+
+// The functions in supabase/sql/family-games.sql, pretending: the same answers, kept in memory.
+function fakeFamilyGames() {
+  const list = [];
+  const state = (g, me) =>
+    g?.players.some((p) => p.id === me)
+      ? {
+          id: g.id,
+          code: g.code,
+          questions: g.questions,
+          closes_at: new Date(g.closes).toISOString(),
+          host: g.host === me,
+          open: g.closes > Date.now(),
+          starts_in: g.starts ? g.starts - Date.now() : null,
+          players: g.players.map((p) => ({ ...p, id: undefined, me: p.id === me, host: p.id === g.host })),
+        }
+      : { error: "gone" };
+  const join = (g, id, name) =>
+    g.players.some((p) => p.id === id) || g.players.push({ id, name, marks: "", score: 0 });
+  function call(name, me, b) {
+    const g = list.find((x) => x.id === b.game);
+    if (name === "game_new") {
+      const n = list.length + 1;
+      const made = { id: `game-${n}`, code: String(4826 + n), host: me, questions: b.questions, closes: Date.now() + 864e5, players: [] }; // prettier-ignore
+      list.push(made);
+      join(made, me, b.my_name);
+      return state(made, me);
+    }
+    if (name === "game_join") {
+      const found = list.find((x) => x.code === b.typed && x.closes > Date.now());
+      if (!found) return { error: "code" };
+      join(found, me, b.my_name);
+      return state(found, me);
+    }
+    if (name === "game_list") return list.map((x) => state(x, me)).filter((x) => !x.error);
+    if (name === "game_begin" && g.host === me) g.starts ||= Date.now() + 1500;
+    if (name === "game_end" && g.host === me) g.closes = Date.now();
+    if (name === "game_answer") {
+      const p = g.players.find((x) => x.id === me);
+      if (b.my_marks.length > p.marks.length && b.my_marks.startsWith(p.marks))
+        Object.assign(p, { marks: b.my_marks, score: b.my_score });
+    }
+    if (name.startsWith("alerts_")) return { ok: true };
+    return state(g, me);
+  }
+  return { list, call };
+}
+
 // family: { code, ready } turns on the family code and the shared Bible text; { refresh } answers
 // when the app renews a sign-in; { helper } answers for the AI helper.
 export function fakeSupabase(people, family = {}) {
@@ -91,6 +141,7 @@ export function fakeSupabase(people, family = {}) {
   const gone = []; // accounts deleted by their owners
   const duelPlayers = [],
     duelRows = []; // family duels
+  const games = fakeFamilyGames(); // family games with a code
   const session = (u) => ({
     access_token: `tok-${u.id}`,
     token_type: "bearer",
@@ -180,6 +231,8 @@ export function fakeSupabase(people, family = {}) {
       if (m === "POST") family.churches = body.list;
       return json(200, family.churches ? { list: family.churches } : null);
     }
+    if (/\/rpc\/(game|alerts)_/.test(url.pathname) && !family.old)
+      return json(200, games.call(url.pathname.split("/").pop(), bearer(req), body));
     if (url.pathname === "/rest/v1/duel_players") {
       const id = bearer(req);
       if (m === "POST") {
@@ -330,13 +383,15 @@ export function fakeSupabase(people, family = {}) {
       }
       return json(200, { ok: true });
     }
+    if (url.pathname === "/functions/v1/game-alerts")
+      return json(200, body.action === "key" ? { key: ALERT_KEY } : { sent: 1 });
     if (url.pathname === "/functions/v1/study-partner" && family.helper)
       return family.helper(route, { json, body });
     if (url.pathname.startsWith("/functions/v1/"))
       return json(200, { status: { ok: true, warn: false, pct: 5, mine: 0, per_person: 100 } });
     return json(200, {});
   }
-  return { calls, backups, duelPlayers, duelRows, handle };
+  return { calls, backups, duelPlayers, duelRows, games, handle };
 }
 
 // A browser page with sign-in turned on and pretend Bible text.

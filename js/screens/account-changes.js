@@ -1,5 +1,6 @@
 // Changing the email someone signs in with, and deleting their account. Both ask for their password.
 import {
+  alertDevices,
   authEnabled,
   changeEmail,
   checkPassword,
@@ -219,6 +220,7 @@ export function askSignOutAll() {
     try {
       await soon(backupNow(), 6000);
       await signOutOtherDevices(); // the others first: if it can't connect, nothing has changed
+      await soon(alertDevices.remove(null), 4000).catch(() => {}); // no more game alerts on any of them
       await signOut();
       location.reload();
     } catch (x) {

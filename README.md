@@ -23,6 +23,8 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 - **Video library and Sermons**: teachers with a video on the passage being read, by chapter
   or book, and a family's own private list of churches to watch from home.
   Videos play inside the app, in YouTube's own player, which loads only when someone taps one.
+- **Songs and radio**: hymns, a cappella singing, songs of today and children's songs, by chapter or
+  topic, with favorites, the words of old hymns, and links to radio stations.
 - **Read to me**: speech synthesis with highlighting, speed control, and a single switch
   that keeps reading chapter after chapter.
 - **Journal and notes**: a daily journal and notes on any chapter, one dated list of everything

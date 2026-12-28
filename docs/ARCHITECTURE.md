@@ -42,8 +42,12 @@
 | `js/core/text.js` | Fetching Scripture from API.Bible and the ESV API, with a 14-day device cache |
 | `js/core/speech.js` | Read aloud (speech synthesis with highlighting) and dictation (speech recognition) |
 | `js/buddy/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
-| `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds, confetti |
+| `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds |
 | `js/games/quest.js` | Bible Spin, with family duels |
+| `js/games/family-game.js` | The family game with a code: waiting together, the countdown and the scoreboard |
+| `js/games/trivia-levels.js` | Which questions are easy and hard, and how a round of ten is mixed for each level |
+| `js/games/confetti.js` | Confetti for the whole app, with shapes that follow the time of year |
+| `js/core/alerts.js` | The switch for game alerts, and telling the server when something happens in a game |
 | `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/devotionals.js`, `js/devotionals/`, `js/screens/devotional.js` | The devotional under a chapter: its questions, one file per book, loaded on demand, and the page that saves the answers |
@@ -53,6 +57,7 @@
 | `js/screens/everything-written.js` | My notes and Everything I've written: the list, and the box for a quick new note |
 | `js/screens/note-passages.js`, `js/screens/delete-line.js` | Which passages a note is about, and the 🗑, swipe and Undo that every list shares |
 | `js/screens/print-chooser.js`, `js/screens/note-paper.js` | Choosing which notes and journal entries to print, and how they look on paper |
+| `js/screens/journal-book.js` | See my journal: the journal as a book of pages, handwritten or typed, on the screen and on paper |
 | `js/screens/completed.js` | Checking a chapter off as completed, the sign at the top, and Undo |
 | `js/screens/split.js` | The split screen beside the Bible text |
 | `js/content/guide.js`, `js/buddy/buddyguide.js`, `js/content/whatsnew.js` | The user guide, Buddy's how-to answers and the list of updates |
@@ -62,6 +67,7 @@
 | `js/screens/sermon-player.js` | Plays YouTube videos (sermons and the video library) inside the app, with a small window on the other pages |
 | `js/screens/sunday-sermons.js` | Sermons: the family's private list of churches, read from Supabase |
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
+| `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
 | `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and Find a setting |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
@@ -78,8 +84,10 @@
 | `data/strongs`, `data/lex` | Strong's tagging and lexicon, split per chapter and per entry, loaded on demand |
 | `supabase/functions/family-admin` | Edge Function for the family code, the organizer's tools and fetching Bible text |
 | `supabase/functions/study-partner` | Edge Function that calls Claude for the built-in helper |
+| `supabase/functions/game-alerts` | Edge Function that sends game alerts to the people who turned them on |
 | `supabase/sql/supabase-setup.sql` | Tables, row-level security policies and the helper's budget functions |
 | `supabase/sql/family-churches.sql` | The private list for Sermons |
+| `supabase/sql/family-games.sql` | The family game with a code, and the devices that asked for game alerts |
 | `supabase/sql/organizer.sql` | Marks one account as the family organizer |
 | `tools/build-strongs.py` | Rebuilds `data/` from STEPBible and Open Scriptures sources |
 

@@ -682,3 +682,35 @@ export const duels = {
     ),
   remove: (id) => tableCall((c) => c.from("duels").delete().eq("id", id)),
 };
+
+// The family game in Bible Spin, joined with a code (supabase/sql/family-games.sql). Every call
+// answers with the game as it stands, or { error }: "code" (no open game has it), "wait" (too many
+// wrong codes), "gone" (not in that game), or one of tableCall's words.
+async function gameCall(name, details = {}) {
+  const r = await tableCall((c) => c.rpc(name, details));
+  return r.error ? { error: r.error } : (r.data ?? { error: "busy" });
+}
+export const familyGames = {
+  create: (name, questions) => gameCall("game_new", { my_name: name, questions }),
+  join: (code, name) => gameCall("game_join", { typed: code, my_name: name }),
+  state: (id) => gameCall("game_state", { game: id }),
+  list: () => gameCall("game_list"),
+  begin: (id) => gameCall("game_begin", { game: id }),
+  answer: (id, marks, score) => gameCall("game_answer", { game: id, my_marks: marks, my_score: score }),
+  end: (id) => gameCall("game_end", { game: id }),
+};
+
+// Alerts about games (js/core/alerts.js): the database keeps which devices want them, and the
+// game-alerts function sends them.
+export const alertDevices = {
+  add: (device) => gameCall("alerts_on", device),
+  remove: (endpoint) => gameCall("alerts_off", { device: endpoint }), // null: all of this person's devices
+};
+export async function gameAlerts(body) {
+  try {
+    const { data, error } = await (await sb()).functions.invoke("game-alerts", { body });
+    return error ? null : data;
+  } catch {
+    return null; // offline, or not set up
+  }
+}

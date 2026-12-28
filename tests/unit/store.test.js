@@ -176,3 +176,13 @@ test("the look chosen last wins, whichever device or backup it came from", async
   store.mergeFrom({ style: "summit", lookPicked: true, lookPickedAt: "2999-01-01T00:00:00.000Z" });
   assert.equal(store.get("style"), "summit");
 });
+
+test("favorite songs follow someone to their other devices, and stay off once taken off", async () => {
+  const { store } = await import(`../../js/core/store.js?songs=${Date.now()}`);
+  store.toggleSong("amazing");
+  store.mergeFrom({ songs: { abide: "2026-01-01T00:00:00.000Z" } });
+  assert.deepEqual(store.allSongs(), ["amazing", "abide"]);
+  store.toggleSong("abide");
+  store.mergeFrom({ songs: { abide: "2026-01-01T00:00:00.000Z" } });
+  assert.deepEqual(store.allSongs(), ["amazing"]);
+});

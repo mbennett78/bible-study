@@ -23,6 +23,7 @@ export default {
   3: [
     { v: [1, 7], head: "The altar first",
       text: "They're afraid of the people around them. The first thing they build is the place where they can worship God.",
+      agree: "Being afraid didn't stop them. They got started.",
       old: [
         ["gill", "They hoped that God would \"help them against their enemies.\""],
         ["wesley", "\"Apprehension of dangers should quicken us in our duty.\""],
@@ -79,6 +80,7 @@ export default {
   7: [
     { v: [1, 10], head: "Ezra",
       text: "Many years later a teacher named Ezra comes. He has made up his mind to study God's law, to live by it, and to teach it.",
+      agree: "Ezra got his heart ready to learn from God's word.",
       old: [
         ["gill", "Ezra wanted to know God's law, and to live it. \"He had set his heart upon this, bent his studies this way.\""],
         ["moody", "\"Ezra prepared his heart, not his head.\""],
@@ -99,6 +101,7 @@ export default {
     },
     { v: [21, 36], head: "No soldiers",
       text: "Ezra had told the king that God takes care of His people, so he is embarrassed to ask for guards. They fast and pray instead, and they arrive safely with all the gold.",
+      agree: "They trusted God to keep them safe on the road.",
       old: [
         ["gill", "They were \"relying on his goodness and power.\""],
         ["spurgeon", "They were \"guarded by Him who is the sword and shield of His people.\""],

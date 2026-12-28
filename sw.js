@@ -12,20 +12,21 @@ const SHELL = [
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
-    "pictures", "moving-stories", "picture-book", "journal", "layout",
+    "pictures", "moving-stories", "picture-book", "journal", "journal-book", "layout",
   ], "css"),
-  ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic"], "woff2"),
+  ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
+  ...inFolder("img/journal", ["cover", "grove", "border", "scroll", "rule"], "svg"),
   ...inFolder("js/core", [
-    "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
+    "alerts", "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),
   ...inFolder("js/screens", [
     "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
+    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
-    "sermon-player", "story-pages", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
+    "sermon-player", "songs", "story-pages", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "moving-kit", "moving-new-testament", "moving-old-testament",
@@ -37,12 +38,12 @@ const SHELL = [
   ]),
   ...inFolder("js/games", [
     "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
-    "trivia-bank3", "trivia-bank4",
+    "trivia-bank3", "trivia-bank4", "trivia-bank5", "trivia-levels", "confetti", "family-game",
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
     "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
-    "prompts", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
+    "prompts", "song-words", "songs", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
   ...inFolder("js/chapters", [
@@ -115,5 +116,36 @@ self.addEventListener("fetch", (e) => {
         return res;
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true })),
+  );
+});
+
+// An alert about a game (js/core/alerts.js), for people who turned them on. The words come from the
+// game-alerts function.
+self.addEventListener("push", (e) => {
+  let alert = {};
+  try {
+    alert = e.data.json();
+  } catch {
+    /* no words: show the plain ones below */
+  }
+  e.waitUntil(
+    self.registration.showNotification("Bible Study", {
+      body: alert.body || "Something is waiting for you in Bible Spin.",
+      tag: alert.tag || "game",
+      icon: "icons/icon-192.png",
+    }),
+  );
+});
+
+// Tapping it opens the games, in the app if it's already open (js/screens/games.js).
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      const [open] = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      if (!open) return self.clients.openWindow("./#games");
+      open.postMessage({ open: "games" });
+      return open.focus();
+    })(),
   );
 });

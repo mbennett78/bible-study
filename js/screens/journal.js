@@ -20,7 +20,6 @@ import { renderNotesList } from "./my-notes.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
-import { PRINT_WHAT } from "./printing.js";
 import { refName } from "./reader.js";
 import { renderResolution } from "./resolution.js";
 import { notesTab, showRef } from "./resources.js";
@@ -154,8 +153,8 @@ const DIARY_BOXES = [
 ];
 /* ---------- My Journey: the journal ----------
    A notes-style journal: tap "Add" for Journal or Notes. Each entry is dated and timed, saved with a big
-   Save button, and listed below to read again. "Make my journal book" prints them all as a
-   keepsake titled "My Journey". */
+   Save button, and listed below to read again. "See my journal" opens them all as a book
+   titled "My Journey" (journal-book.js). */
 
 // "past" kinds no longer have an Add button (Dec 25, 2026). Entries people already wrote with
 // them still open, change, search and print like any other.
@@ -354,6 +353,7 @@ export function renderDiaryToday() {
           `<button class="add-entry ae-${k.kind}" data-add="${k.kind}"><span aria-hidden="true">${k.icon}</span><b>＋ ${esc(k.add)}</b></button>`,
       )
       .join("")}</div>
+    <button type="button" class="written-go" data-see-journal>📖 See my journal</button>
     <button type="button" class="written-go" data-written>📑 Everything I've written</button>
     <div id="resolutionSpot"></div>
     <div id="entryEditor"></div>`;
@@ -485,12 +485,6 @@ export function renderJournalList(justSaved = null) {
     .filter((it) => (journalFilter === "all" || it.kinds.includes(journalFilter)) && found(it))
     .sort((a, b) => String(b.at).localeCompare(String(a.at)));
   const filters = [["all", "All"], ...kinds.map((k) => [k.kind, k.label])];
-  const what = $("#bookWhat"),
-    picked = what.value;
-  what.innerHTML = [["all", "everything"], ...kinds.map((k) => [k.kind, PRINT_WHAT[k.kind]])]
-    .map(([v, l]) => `<option value="${v}">${l}</option>`)
-    .join("");
-  what.value = [...what.options].some((o) => o.value === picked) ? picked : "all";
   // One row in the list. The three kinds look slightly different.
   const row = (it) => {
     if (it.type === "entry") {

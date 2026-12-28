@@ -10,6 +10,7 @@ import {
 } from "../art/art.js";
 import { $, pick } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { dropConfetti } from "../games/confetti.js";
 import { shownLook } from "./appearance.js";
 import { buddy } from "./buddy-visits.js";
 import { renderHome } from "./home.js";
@@ -24,7 +25,11 @@ export function celebrate(size = "big") {
     quietCheck();
     return;
   }
-  confetti(size === "small" ? 50 : 120);
+  dropConfetti(
+    $("#confetti"),
+    ["#46604f", "#c8a55a", "#c9826b", "#9cc0a8", "#f4f1e8"],
+    size === "small" ? 50 : 120,
+  );
 }
 
 // A simple check mark, for people who have turned the animations off. `host` is the open window, if there is
@@ -33,44 +38,6 @@ export function quietCheck(host = document.body) {
   const el = Object.assign(document.createElement("div"), { className: "quiet-check", textContent: "✓" });
   host.append(el);
   setTimeout(() => el.remove(), 1400);
-}
-
-// Drops confetti down the screen. Skipped when someone has asked for less motion.
-function confetti(count = 120) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c = $("#confetti"),
-    ctx = c.getContext("2d");
-  c.width = innerWidth * devicePixelRatio;
-  c.height = innerHeight * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
-  const colors = ["#46604f", "#c8a55a", "#c9826b", "#9cc0a8", "#f4f1e8"];
-  const bits = Array.from({ length: count }, () => ({
-    x: innerWidth / 2,
-    y: innerHeight / 3,
-    vx: (Math.random() - 0.5) * 12,
-    vy: Math.random() * -12 - 4,
-    r: Math.random() * 6 + 3,
-    a: Math.random() * 6,
-    c: pick(colors),
-  }));
-  let frames = 0;
-  (function tick() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    bits.forEach((b) => {
-      b.vy += 0.35;
-      b.x += b.vx;
-      b.y += b.vy;
-      b.a += 0.2;
-      ctx.save();
-      ctx.translate(b.x, b.y);
-      ctx.rotate(b.a);
-      ctx.fillStyle = b.c;
-      ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
-      ctx.restore();
-    });
-    if (++frames < 140) requestAnimationFrame(tick);
-    else ctx.clearRect(0, 0, innerWidth, innerHeight);
-  })();
 }
 
 /* ---------- Friendly lamb (Animated style) ---------- */

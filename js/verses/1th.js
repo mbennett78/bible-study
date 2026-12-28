@@ -38,7 +38,9 @@ export default {
     },
     { v: [17, 20], head: "We miss you",
       text: "Paul tried more than once to come back. They are his joy, and he can't wait to see them.",
+      agree: "Paul was far away, but he still loved them.",
       old: [
+        ["mhenry", "\"Though he was absent in body, yet he was present in heart.\""],
         ["johnson", "\"Forced away from them, his heart remained with them.\""],
       ],
     },
@@ -46,7 +48,9 @@ export default {
   3: [
     { v: [1, 5], head: "Paul couldn't stand not knowing",
       text: "He was so worried about them that he sent Timothy, even though it left him alone in Athens. He wanted someone there to help them stay strong.",
+      agree: "Paul cared about them so much that he sent Timothy to help them.",
       old: [
+        ["mhenry", "\"His love was such that he could not forbear sending Timothy to them.\""],
         ["johnson", "\"Timothy had been sent to strengthen the new church at Thessalonica.\""],
       ],
     },

@@ -12,6 +12,7 @@ export default {
     },
     { v: [10, 11], head: "The names will change",
       text: "Then God promises that things will turn around. The same people will be called \"sons of the living God.\"",
+      agree: "God's people will belong to Christ, from every nation.",
       old: [
         ["wesley", "\"And so Christ is appointed by the Father, head of his church.\""],
       ],
@@ -28,6 +29,7 @@ export default {
     },
     { v: [14, 23], head: "A door of hope",
       text: "God will speak kindly to her in the desert and win her back. The valley of trouble will become \"a gateway of hope,\" and He'll promise Himself to her forever.",
+      agree: "God would be kind to His people and give them hope again.",
       old: [
         ["wesley", "\"It is a full and gracious promise of abundance of peace, safety, and love.\""],
         ["gill", "this is about \"free grace, unmerited love.\""],
@@ -68,6 +70,7 @@ export default {
     },
     { v: [8, 15], head: "I will wait",
       text: "Trouble is coming, and the king of Assyria can't fix it. God says that He'll go back to His place and wait until they look for Him.",
+      agree: "God can use hard times to bring people back.",
       old: [
         ["spurgeon", "\"Losses and adversities are frequently the means which the great Shepherd uses to fetch home His wandering sheep.\""],
       ],
@@ -84,6 +87,7 @@ export default {
     },
     { v: [4, 11], head: "Mercy, and not just offerings",
       text: "Their love is like morning mist that's soon gone. God says, \"I desire mercy, not sacrifice.\" Jesus said these words too.",
+      agree: "God wants people to know Him and to love Him, and not only to bring offerings.",
       old: [
         ["gill", "knowing God \"includes in it faith and hope in God, love to him.\""],
       ],
@@ -98,6 +102,7 @@ export default {
     },
     { v: [8, 16], head: "A pancake nobody turned",
       text: "Israel is like a pancake that's burned on one side and raw on the other. She's like a silly dove, flying to one country and then another for help. They cry, but not to God.",
+      agree: "The people weren't truly sorry, and they didn't see how weak they were.",
       old: [
         ["spurgeon", "\"A cake not turned is uncooked on one side.\""],
         ["gill", "they only \"said they repented of their sins.\""],
@@ -121,6 +126,7 @@ export default {
   9: [
     { v: [1, 9], head: "No more parties",
       text: "The harvest parties will stop, because the people will be taken far away. They call God's prophet a fool.",
+      agree: "The people had been glad, and now trouble was coming.",
       old: [
         ["gill", "Israel was having a party, but \"your joy will be turned into mourning.\""],
       ],
@@ -152,6 +158,7 @@ export default {
   11: [
     { v: [1, 7], head: "Teaching a child to walk",
       text: "God is like a father who remembers his little boy. He taught him to walk, picked him up and fed him. The child ran away. Matthew uses the words \"out of Egypt\" about Jesus.",
+      agree: "God takes care of His people the way a father teaches a child to walk.",
       old: [
         ["moody", "\"Guidance step by step.\" That's his note on verse 3."],
         ["spurgeon", "\"He draws us to exercise a more simple faith in Him.\""],
@@ -209,6 +216,7 @@ export default {
     },
     { v: [4, 9], head: "Like dew on a garden",
       text: "\"I will heal their apostasy; I will freely love them.\" God will be like dew, and they'll grow like lilies and strong trees. Hosea ends by telling wise people to think it over.",
+      agree: "God loves people who haven't earned it.",
       old: [
         ["spurgeon", "this is \"a spontaneous love flowing forth to those who neither deserved it, purchased it, nor sought after it.\""],
         ["gill", "people grow \"under the dews of divine grace.\""],

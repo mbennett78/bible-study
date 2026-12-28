@@ -29,6 +29,7 @@ export default {
   2: [
     { v: [1, 7], head: "Ephesus: remember your first love",
       text: "This church worked hard, but their love had cooled off. Jesus asks them to love the way they did at first.",
+      agree: "Jesus is glad when His people keep going and don't give up.",
       old: [
         ["johnson", "\"The Christian life is a battle and must also be a victory.\""],
         ["spurgeon", "He remembered when he first loved Jesus: \"It was spring time in the soul.\""],
@@ -72,6 +73,7 @@ export default {
   4: [
     { v: [1, 11], head: "The throne in heaven",
       text: "Before anything hard happens, John sees that God is on His throne. There is a rainbow around it, and everyone is singing.",
+      agree: "God is on His throne in heaven.",
       old: [
         ["spurgeon", "\"There is an equality among the saints.\""],
         ["johnson", "\"The throne of God was revealed and One sat on the throne.\""],
@@ -82,6 +84,7 @@ export default {
   5: [
     { v: [1, 7], head: "The Lion is a Lamb",
       text: "John hears about a lion, and when he looks he sees a Lamb that had been killed and is alive. Jesus won by giving His life.",
+      agree: "Jesus, the Lamb, is the only one who is worthy.",
       old: [
         ["spurgeon", "\"The wounds of Jesus are His glories.\""],
         ["moody", "Heaven will keep \"the sweet recollection of its forgiveness.\""],
@@ -118,6 +121,7 @@ export default {
     },
     { v: [9, 17], head: "More people than anyone could count",
       text: "They come from every country and language. The Lamb is their shepherd, and God wipes away every tear.",
+      agree: "God brought these people through terrible trouble, and now He takes care of them.",
       old: [
         ["moody", "\"Washed white, not whitewashed.\""],
         ["gill", "These people had been through terrible trouble, and \"they were brought through them, and out of them, by the grace and power of God.\""],
@@ -192,6 +196,7 @@ export default {
     },
     { v: [7, 17], head: "The dragon has lost",
       text: "Michael and his angels throw the dragon out of heaven. He is angry because he knows that he doesn't have much time.",
+      agree: "The dragon loses because of Jesus.",
       old: [
         ["spurgeon", "\"Jesus will always be the dragon's foe.\""],
         ["johnson", "\"He is not only vanquished, but humiliated, cast out.\""],
@@ -236,6 +241,7 @@ export default {
   15: [
     { v: [1, 8], head: "Singing by the sea",
       text: "Long ago Israel sang when God brought them through the sea. Here God's people sing again, because He has brought them through.",
+      agree: "These people have won, and their song praises God.",
       old: [
         ["gill", "God had saved them, like the people at the Red Sea. \"They sung a song like that of Moses.\""],
         ["johnson", "\"The ground of their rejoicing is also recorded.\""],
@@ -299,6 +305,7 @@ export default {
     },
     { v: [11, 21], head: "The King on a white horse",
       text: "Jesus comes as King. His only weapon is the word He speaks, and the fight is over.",
+      agree: "Jesus is King over every other king.",
       old: [
         ["gill", "King of kings shows \"the perpetuity of Christ's name, power, and dominion.\""],
         ["johnson", "\"All kingly authority is concentrated in his hands.\""],
@@ -331,6 +338,7 @@ export default {
   21: [
     { v: [1, 8], head: "Everything new",
       text: "God comes to live with people. Nobody will cry or be hurt, and nobody will die.",
+      agree: "God will make everything new, with no more tears or death.",
       old: [
         ["johnson", "\"The new Jerusalem will be painless, tearless, deathless, because it will be a sinless city.\""],
         ["gill", "God wipes away every tear. \"Nor will they die a natural death any more.\""],
@@ -349,6 +357,7 @@ export default {
   22: [
     { v: [1, 5], head: "The garden again",
       text: "The Bible starts in a garden with a tree of life, and here the tree is back. This time nothing will go wrong.",
+      agree: "God gives His people everything that they need.",
       old: [
         ["moody", "\"The River of God is full of water.\""],
         ["gill", "The people there \"will always do the will of God.\""],
@@ -358,6 +367,7 @@ export default {
     },
     { v: [6, 21], head: "Come",
       text: "Jesus says that He is coming soon. Anyone who is thirsty is invited, and it's free.",
+      agree: "Everyone who wants to come to Jesus is invited.",
       old: [
         ["spurgeon", "\"Come just as you are.\""],
         ["moody", "\"The Bible closes with a personal, individual appeal.\""],
