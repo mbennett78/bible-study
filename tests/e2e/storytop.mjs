@@ -13,12 +13,20 @@ const text = Array.from(
 ).join("");
 
 // Opens Daniel 6 at verse 15, and says where things are on the screen.
-async function open(name, size, saved = {}) {
+async function open(name, size, saved = {}, hiccup = false) {
   const ctx = await browser.newContext({ viewport: size, serviceWorkers: "block" });
   await ctx.route(/js\/config\.js/, (r) =>
     r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
   );
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: text } } }));
+  // The first answer for every picture is "try later", as the website gives once in a while.
+  const asked = new Set();
+  if (hiccup)
+    await ctx.route(/img\/kids\//, (r) => {
+      const again = asked.has(r.request().url());
+      asked.add(r.request().url());
+      return again ? r.continue() : r.fulfill({ status: 503, body: "" });
+    });
   const all = {
     apiBibleKey: "k",
     nasbBibleId: "x",
@@ -125,8 +133,12 @@ async function open(name, size, saved = {}) {
   const later = await where();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}-scrolled.png` });
   check(`${name}: no page errors`, !errors.length, errors.join(" | "));
+  if (hiccup) await page.waitForTimeout(2500);
+  const missing = await page.evaluate(
+    () => [...document.querySelectorAll(".pb-page.now img")].filter((i) => !i.naturalWidth).length,
+  );
   await ctx.close();
-  return { first, later, opened };
+  return { missing, first, later, opened };
 }
 
 try {
@@ -175,6 +187,9 @@ try {
     }),
     open("Phone on its side", { width: 844, height: 390 }).then(({ first }) =>
       check("Phone on its side: it scrolls away", !first.stays),
+    ),
+    open("Website hiccup", { width: 390, height: 844 }, {}, true).then(({ missing }) =>
+      check("Website hiccup: every picture on the page still comes", missing === 0, missing),
     ),
     open("Text only", { width: 390, height: 844 }, { graphics: "none" }).then(({ first }) =>
       check("Text only: nothing stays", !first.stays && first.verse > 0),
