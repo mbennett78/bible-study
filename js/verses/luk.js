@@ -758,7 +758,6 @@ export default {
     },
     { v: [35, 43], head: "What do you want Me to do for you?",
       text: "A blind man by the road shouts for Jesus. People tell him to be quiet, so he shouts louder. Jesus stops and asks him what he wants.",
-      agree: "Jesus is kind to people who call out to Him.",
       old: [
         ["mhenry", "\"Christ has more tenderness and compassion for distressed supplicants than any of his followers have.\""],
       ],
