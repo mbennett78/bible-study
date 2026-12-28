@@ -126,8 +126,10 @@ try {
     const { ctx, page } = await visit({ book: "JOB", chapter: 5 }, { width: 1180, height: 820 });
     await page.click('.ref-tile[data-tab="songs"]');
     check(
-      "a chapter with no song says so, and offers the book's others",
-      /No song here for Job 5/.test(await page.textContent("#refPanel")) &&
+      "a chapter with no song of its own offers some on its theme, and the book's others",
+      /go well with Job 5/.test(await page.textContent("#refPanel")) &&
+        /Comfort in hard times/.test(await page.textContent("#refPanel")) &&
+        (await titles(page)).length === 6 &&
         (await titles(page)).includes("Blessed Be Your Name"),
     );
     await page.click('[data-song-shelf="kids"]');
