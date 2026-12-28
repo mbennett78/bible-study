@@ -133,6 +133,7 @@ export default {
   14: [
     { v: [1, 15], head: "Asa prays",
       text: "A huge army comes. Asa tells God that he has no strength of his own, and that he is counting on Him.",
+      agree: "Asa knew that he was weak and that God is strong.",
       old: [
         ["gill", "Asa knew who he was asking for help. \"Nothing can hinder from helping, his power being superior to all others.\""],
         ["moody", "\"Confession of weakness. Confidence in His help.\""],
@@ -152,6 +153,7 @@ export default {
   16: [
     { v: [1, 14], head: "Asa forgets",
       text: "Asa is in trouble again, and this time he pays another king to help. A prophet tells him that God looks everywhere for people to help. Asa puts him in jail.",
+      agree: "God looks for people whose hearts belong to Him.",
       old: [
         ["gill", "God is glad \"to protect and defend them who are sincere and upright in heart.\""],
       ],
@@ -317,6 +319,7 @@ export default {
   31: [
     { v: [1, 21], head: "Piles of gifts",
       text: "The people give so much that it's stacked up in heaps. Hezekiah works for God with his whole heart.",
+      agree: "Hezekiah did his work for God with all his heart.",
       old: [
         ["spurgeon", "If you want your work for Jesus to do well, \"let it be done with all your heart.\""],
         ["gill", "He worked \"as in the presence of the omniscient God.\""],
@@ -327,6 +330,7 @@ export default {
   32: [
     { v: [1, 23], head: "More are with us",
       text: "Assyria comes. Hezekiah tells the people to be brave, because God is on their side. He and Isaiah pray, and God saves the city.",
+      agree: "Hezekiah was counting on God's power, not only on his walls.",
       old: [
         ["gill", "Hezekiah said that there was more on their side, \"though not in number, yet in power and might.\""],
       ],

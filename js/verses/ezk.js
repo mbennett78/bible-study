@@ -97,6 +97,7 @@ export default {
     },
     { v: [8, 14], head: "Some will remember",
       text: "Some people will be far away, and they'll remember God there. They'll be sorry. God says that His heart was hurt when they left Him.",
+      agree: "Turning away from God matters, and the people will be sorry for it.",
       old: [
         ["gill", "The people see what they did, and they're sorry. \"Where all this is there is true repentance.\""],
       ],
@@ -168,6 +169,7 @@ export default {
     },
     { v: [14, 21], head: "A soft heart",
       text: "God says that He's been like a little temple for His people far away. He'll bring them home and trade their hard hearts for soft ones.",
+      agree: "God can make a hard heart soft.",
       old: [
         ["moody", "\"Israel, though dispersed, would find God even among the heathen.\""],
         ["gill", "God \"melts the heart that is harder than the nether millstone.\""],
@@ -213,6 +215,7 @@ export default {
   14: [
     { v: [1, 11], head: "Idols inside",
       text: "Leaders come to ask God a question, but they have idols in their hearts. God wants their hearts back, and He asks them to turn around.",
+      agree: "An idol can be something that a person loves more than God.",
       old: [
         ["wesley", "An idol doesn't have to be a statue. It means that \"some creature has gained that place in the heart, which belongs to none but God.\""],
       ],
@@ -229,6 +232,7 @@ export default {
   15: [
     { v: [1, 8], head: "What good is a vine?",
       text: "A grapevine is for growing grapes. Its wood is no use for building, not even for a peg. God's people were like a vine without any fruit.",
+      agree: "God's people had nothing to brag about.",
       old: [
         ["gill", "all they had came from \"the grace and goodness of God.\""],
         ["spurgeon", "\"Whatever thou art, thou hast nothing to make thee proud.\""],
@@ -289,6 +293,7 @@ export default {
     },
     { v: [21, 32], head: "Turn and live",
       text: "If a person who's done wrong turns around, God won't hold the past against them. He asks, \"Why should you die.\" He isn't happy when anyone dies.",
+      agree: "When a person turns back to God, He is ready to forgive.",
       old: [
         ["gill", "his sins \"shall not be charged upon his conscience.\""],
       ],
@@ -444,6 +449,7 @@ export default {
   28: [
     { v: [1, 10], head: "You are not a god",
       text: "The ruler of Tyre was so rich and clever that he said, \"I am a God.\" God tells him that he's only a man.",
+      agree: "The king of Tyre was much too proud.",
       old: [
         ["gill", "he was proud \"on account of his wisdom and knowledge, wealth and riches.\""],
       ],
@@ -589,6 +595,7 @@ export default {
     },
     { v: [24, 32], head: "A new heart",
       text: "God will wash them clean. He'll take away their heart of stone and give them a soft one, and He'll put His Spirit in them.",
+      agree: "God gives people a new heart, and changes them on the inside.",
       old: [
         ["spurgeon", "\"The heart of stone calls a great iniquity nothing, but not so the heart of flesh.\""],
         ["wesley", "this is \"A sanctified heart, in which the almighty grace of God is victorious.\""],
@@ -606,6 +613,7 @@ export default {
   37: [
     { v: [1, 14], head: "Dry bones",
       text: "Ezekiel sees a valley full of dry bones. He speaks God's words, and the bones come together. Then God breathes life into them, and they stand up. The people had said that their hope was gone. God says that He'll bring them home.",
+      agree: "God was promising new life to people who had lost their hope.",
       old: [
         ["moody", "\"Preaching to dry bones!\" and then \"Preaching to the wind!\" That's what he wrote beside verses 4 and 9."],
         ["wesley", "it's a picture of coming \"from an afflicted state, to liberty and peace.\""],
@@ -614,6 +622,7 @@ export default {
     },
     { v: [15, 28], head: "Two sticks",
       text: "Ezekiel holds two sticks together so that they look like one. The two kingdoms will be one again, with one king. God will live with them forever.",
+      agree: "God would make the two kingdoms one, and give them peace.",
       old: [
         ["wesley", "\"God will make the two kingdoms one in his hand, as I make these two sticks one in my hand.\""],
         ["gill", "God promises a covenant of peace. He reads it as pointing to Jesus: \"peace is made for them by the blood of Christ.\""],
@@ -746,6 +755,7 @@ export default {
   47: [
     { v: [1, 12], head: "A river that heals",
       text: "Water trickles out from under the temple. It gets deeper and deeper until it's a river too wide to cross. Wherever it goes, things live. Even the salty sea fills up with fish. Revelation 22 has a river much like this one.",
+      agree: "The river is a picture of God's grace at work.",
       old: [
         ["gill", "He sees the river as a picture of God's Spirit at work in people. \"And this flows from the God of all grace through Christ.\""],
         ["wesley", "\"Thus is the fruitfulness of the grace of God in the church set forth.\""],

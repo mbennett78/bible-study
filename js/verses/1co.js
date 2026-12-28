@@ -10,6 +10,7 @@ export default {
     },
     { v: [10, 17], head: "Please don't split up",
       text: "People are choosing sides over their favorite teachers. Paul doesn't even want a side of his own. Was Paul crucified for you?",
+      agree: "A favorite teacher shouldn't divide Christians. We belong to Christ.",
       old: [
         ["johnson", "\"The cross binds us to Christ alone.\""],
         ["mcgarvey", "\"Perfection of knowledge brings unity of thought and action.\""],
@@ -18,6 +19,7 @@ export default {
     },
     { v: [18, 25], head: "The cross looks foolish",
       text: "A Savior who died on a cross sounded silly to clever people and weak to strong people. It is how God saves us.",
+      agree: "The center of the good news is Jesus dying on the cross.",
       old: [
         ["johnson", "Paul preached \"Not merely Christ, but Christ Crucified; a Crucified Savior.\""],
         ["gill", "It is \"the doctrine of peace and reconciliation by the blood of his cross.\""],
@@ -25,7 +27,9 @@ export default {
     },
     { v: [26, 31], head: "God chose the nobodies",
       text: "Not many of them were rich or important. God picked them anyway. If we are going to brag, we can brag about Him.",
+      agree: "God likes to choose people that others overlook.",
       old: [
+        ["mhenry", "God \"is a better judge than we what instruments and measures will best serve the purposes of his glory.\""],
         ["johnson", "These are \"people that the world would call nobodies.\""],
       ],
     },
@@ -33,6 +37,7 @@ export default {
   2: [
     { v: [1, 5], head: "He was scared too",
       text: "Corinth loved a fancy speaker. Paul came in weakness and fear and talked about Jesus. That way their faith would rest on God and not on how well he spoke.",
+      agree: "Paul spoke plainly, so that their faith wouldn't rest on clever speaking.",
       old: [
         ["johnson", "Their faith was \"not produced by the triumphs of oratory or philosophy.\""],
       ],
@@ -40,7 +45,9 @@ export default {
     },
     { v: [6, 9], head: "More than we can imagine",
       text: "Nobody has seen or heard or dreamed up what God has ready for the people who love Him.",
+      agree: "God's plan is better than anything we could think up.",
       old: [
+        ["mhenry", "\"How different is the judgment of God from that of the world!\""],
         ["johnson", "That glory is \"beyond the power of mere human conception.\""],
       ],
     },
@@ -55,6 +62,7 @@ export default {
   3: [
     { v: [1, 9], head: "God makes it grow",
       text: "Paul planted and Apollos watered. A farmer can't make a seed grow, and a preacher can't either. God does that.",
+      agree: "Teachers each do their part, and God is the one who makes things grow.",
       old: [
         ["moody", "\"God rewards according to the work done, not according to the harvest.\""],
         ["gill", "\"Some are planters, others waterers.\""],
@@ -94,6 +102,7 @@ export default {
     },
     { v: [6, 13], head: "What do you have that you weren't given?",
       text: "They are proud, and Paul teases them a little. Everything good that they have was a gift. Meanwhile he is hungry, tired and working with his own hands.",
+      agree: "Everything we have comes from God, so there's no reason to brag.",
       old: [
         ["gill", "\"Whatever difference is made among men, is of God.\""],
         ["johnson", "\"Though receiving all the grace they had,\" he says, \"they boasted as if they had it of themselves.\""],
@@ -101,6 +110,7 @@ export default {
     },
     { v: [14, 21], head: "Like a father",
       text: "He isn't trying to embarrass them. He loves them like his own children, and he hopes to come to them gently.",
+      agree: "Paul talked to them the way a father talks to his children.",
       old: [
         ["mcgarvey", "They had \"many waterers, but one planter; many tutors, but one father.\""],
       ],
@@ -110,6 +120,7 @@ export default {
   5: [
     { v: [1, 8], head: "They looked the other way",
       text: "A man in the church is living with his father's wife, and nobody has said a word. Paul tells them to act. He hopes that the man will be saved in the end. Jesus is our Passover Lamb, so we can start fresh.",
+      agree: "Correcting someone is meant to help bring them back.",
       old: [
         ["johnson", "Paul's aim here \"is the object of all true discipline.\""],
         ["mcgarvey", "\"Leaven is a type of evil, illustrating the hidden constant way in which it spreads.\""],
@@ -128,12 +139,15 @@ export default {
   6: [
     { v: [1, 8], head: "Can't you work it out?",
       text: "Believers are taking each other to court over small things. Paul asks if there isn't one wise person among them who could help. Sometimes it is better to lose a little than to fight.",
+      agree: "Christians should try to work things out with each other.",
       old: [
+        ["mhenry", "\"The ties of mutual love ought to be stronger between them than between others.\""],
         ["johnson", "He wanted \"a man of prudent judgment, capable of settling differences among them.\""],
       ],
     },
     { v: [9, 11], head: "That is what you were",
       text: "Paul lists some of the ways people had been living, and then he says one of the most hopeful things in the letter: \"That is what some of you were. But you were washed.\"",
+      agree: "People who used to do very wrong things had come to God.",
       old: [
         ["johnson", "\"Some of the worst classes had been converted.\""],
         ["gill", "\"Among these wicked people God had some chosen vessels of salvation.\""],
@@ -141,6 +155,7 @@ export default {
     },
     { v: [12, 20], head: "Your body matters",
       text: "Some people said that it didn't matter what they did with their bodies. Paul says that it does. God's Spirit lives in us, and Jesus paid a great price for us.",
+      agree: "Our bodies belong to God, so what we do with them matters.",
       old: [
         ["moody", "A girl was told that she could not sell herself, \"for she was not her own.\""],
         ["mcgarvey", "\"Since our bodies belong to God, they should be used to glorify him.\""],
@@ -172,6 +187,7 @@ export default {
     },
     { v: [25, 40], head: "Good advice for a hard time",
       text: "Trouble was coming, and Paul thought that single people would have less to worry about. He is careful to say that this is his advice. Getting married is not a sin.",
+      agree: "Paul isn't saying that single people are better than married people. He is giving advice.",
       old: [
         ["mcgarvey", "\"He merely states that unmarried people are less encumbered.\""],
         ["gill", "We should use the things of this world \"in a moderate and temperate manner.\""],
@@ -182,6 +198,7 @@ export default {
   8: [
     { v: [1, 6], head: "Being right isn't everything",
       text: "Could they eat meat that had been offered to an idol? Paul says that idols aren't real, so the meat is only meat. But he starts somewhere else. Knowing a lot can puff us up, and love builds other people up.",
+      agree: "Knowing what's right needs love to go with it.",
       old: [
         ["johnson", "\"Love, too, is a source of true knowledge.\""],
         ["mcgarvey", "\"There is no inherent virtue either in eating or fasting.\""],
@@ -190,6 +207,7 @@ export default {
     },
     { v: [7, 13], head: "I would give it up for you",
       text: "Some new believers felt awful about eating it. Paul would rather never have meat again than hurt one of them.",
+      agree: "It's better to give something up than to make another believer stumble.",
       old: [
         ["moody", "\"Better deny yourself of anything than make your brother to offend.\""],
         ["mcgarvey", "\"The world had never before heard any such reason why mercy should be shown to the weak.\""],
@@ -200,6 +218,7 @@ export default {
   9: [
     { v: [1, 14], head: "A worker should be paid",
       text: "Soldiers get paid, farmers eat what they grow, and even an ox gets to eat while it works. People who teach God's word should be cared for as well.",
+      agree: "People who tell the good news can be paid for their work.",
       old: [
         ["johnson", "\"Human affairs teach our right to be sustained.\""],
         ["mcgarvey", "\"All free men were entitled to wages for work done.\""],
@@ -213,6 +232,7 @@ export default {
     },
     { v: [19, 23], head: "He would meet people where they were",
       text: "Paul never changed the message. He did change his habits, over and over, so that other people could hear it.",
+      agree: "Paul gave up his own rights to reach people, and he still lived the way Christ wants.",
       old: [
         ["moody", "\"Use bait that the fish like.\""],
         ["johnson", "He did it \"while steadfastly keeping Christ's law.\""],
@@ -222,6 +242,7 @@ export default {
     },
     { v: [24, 27], head: "Run to win",
       text: "Corinth had famous games, and the winner got a wreath that dried up in a few days. Ours lasts forever. Background tells about the games.",
+      agree: "The Christian life is like a race, and the prize is in heaven.",
       old: [
         ["mcgarvey", "\"The Christian race is not competitive : each may win a prize.\""],
         ["moody", "\"The high prize of heavenly bliss is at the end of the gospel race.\""],
@@ -232,6 +253,7 @@ export default {
   10: [
     { v: [1, 13], head: "There is always a way out",
       text: "Israel saw wonders in the desert, and many of them still turned away. It could happen to us. When we are tempted, we aren't the only ones, and God makes a way out.",
+      agree: "God helps us when we're tempted.",
       old: [
         ["moody", "\"To be tempted is not to sin.\""],
         ["mcgarvey", "\"God permits temptation for our strengthening, not for our destruction.\""],
@@ -247,6 +269,7 @@ export default {
     },
     { v: [23, 33], head: "Whatever you do",
       text: "You may be allowed to do something, but does it help anybody? Eat, drink, or do anything at all in a way that honors God.",
+      agree: "Whatever we do can be done for God's glory, and we should think about other people too.",
       old: [
         ["moody", "\"My business is to glorify God. I earn my bread by making shoes.\""],
         ["johnson", "\"In asserting rights, consider the interests of others.\""],
@@ -264,12 +287,15 @@ export default {
     },
     { v: [17, 22], head: "Some went home hungry",
       text: "The church ate a meal together. The rich ones came early and had plenty, and the poor ones got nothing. Paul is upset about it. Background tells how a house church worked.",
+      agree: "They were forgetting about the people who were poor.",
       old: [
+        ["mhenry", "Paul speaks about their \"neglect and contempt of the poor.\""],
         ["johnson", "It was \"a selfish feast, where some ate luxuriously.\""],
       ],
     },
     { v: [23, 26], head: "Do this in remembrance of Me",
       text: "Paul repeats what Jesus had said on His last night. When we eat the bread and drink the cup, we look back to His death and ahead to His coming.",
+      agree: "The Lord's Supper remembers Jesus, and it also looks ahead to the day He comes back.",
       old: [
         ["mcgarvey", "\"The supper looks forward, as well as backward.\""],
         ["johnson", "\"The observance is to continue till he come.\""],
@@ -296,6 +322,7 @@ export default {
     },
     { v: [12, 20], head: "An eye can't be a hand",
       text: "A body needs all its parts. If you feel as though you don't matter much, Paul says that you do. God put you where He wanted you.",
+      agree: "We're all different, and every person is needed.",
       old: [
         ["mcgarvey", "\"The glory of all organism is its diversity.\""],
         ["johnson", "\"Every member of the body has its place and is needed by every other member.\""],
@@ -304,6 +331,7 @@ export default {
     },
     { v: [21, 26], head: "We hurt together",
       text: "No one can say, \"I do not need you.\" When one of us hurts, everyone hurts, and when something good happens to one of us, we are all glad.",
+      agree: "When one person hurts, the others hurt too.",
       old: [
         ["mcgarvey", "\"The parts suffer or rejoice as a whole.\""],
         ["gill", "We should \"weep with them that weep, and bear a part with them in their sorrows.\""],
@@ -311,7 +339,9 @@ export default {
     },
     { v: [27, 31], head: "A better way still",
       text: "Not everybody is a teacher or a healer. There is something that everybody can have, and it is better than all of them.",
+      agree: "Love is the better way.",
       old: [
+        ["mhenry", "The \"more excellent way\" is the way \"of charity, of mutual love and good-will.\""],
         ["johnson", "\"This best of all things is shown in the next chapter.\""],
       ],
     },
@@ -319,6 +349,7 @@ export default {
   13: [
     { v: [1, 3], head: "Nothing without love",
       text: "You could speak like an angel, know everything and give away all you own. If you don't love people, it adds up to nothing.",
+      agree: "Without love, even the best things we do don't help us.",
       old: [
         ["moody", "\"Love alone buildeth up.\""],
         ["johnson", "Even giving away everything is \"profitless\" without love."],
@@ -327,6 +358,7 @@ export default {
     },
     { v: [4, 7], head: "Love is patient, love is kind",
       text: "Paul was writing to a church that couldn't get along. Try reading it with Jesus' name in place of the word \"love,\" and then try it with your own.",
+      agree: "Jesus shows us what this kind of love looks like.",
       old: [
         ["johnson", "\"Love bears up against the tide of evil, as the rock against the waves.\""],
         ["gill", "A loving person \"is ready to forgive.\""],
@@ -336,6 +368,7 @@ export default {
     },
     { v: [8, 13], head: "Love never ends",
       text: "Now it is like looking in a cloudy mirror. One day we will see Him face to face. Faith, hope and love last, and love is the greatest.",
+      agree: "Other things come to an end, and love stays.",
       old: [
         ["moody", "\"Faith ends in sight. Hope ends in presence. Charity — love — never ends.\""],
         ["mcgarvey", "\"Faith and hope are human, but God himself is love.\""],
@@ -347,6 +380,7 @@ export default {
   14: [
     { v: [1, 19], head: "Say it so people can understand",
       text: "They were proud of speaking in tongues. Paul was glad that they could. In church, though, he would rather say five words that help somebody than ten thousand that nobody understands. For how Christians see this gift today, see Scholars and views in Acts 2.",
+      agree: "What's said in church should be easy to understand.",
       old: [
         ["mcgarvey", "Sound without sense was \"like a blare of the trumpet which gave no order.\""],
         ["johnson", "There is \"a lesson here to preachers who are so learned\" that people cannot follow them."],
@@ -377,6 +411,7 @@ export default {
     },
     { v: [12, 19], head: "What if He hadn't risen?",
       text: "Paul follows the thought all the way to the end. If Jesus is still dead, our faith is no use and we have no hope. A lot depends on this.",
+      agree: "The good news depends on Jesus rising from the dead.",
       old: [
         ["mcgarvey", "It was \"the very heart of the gospel.\""],
         ["johnson", "Without it He is one \"who could not even save himself.\""],
@@ -384,6 +419,7 @@ export default {
     },
     { v: [20, 28], head: "The first of many",
       text: "But He did rise. The first ripe grain meant that the rest was coming, and Jesus rising means that we will too.",
+      agree: "Jesus rose first, and His people will rise too.",
       old: [
         ["gill", "The firstfruits \"were soonest ripe, and were first reaped and gathered in.\""],
         ["moody", "\"The first Adam was for self-advancement ; the second Adam for self-abasement.\""],
@@ -400,6 +436,7 @@ export default {
     },
     { v: [35, 49], head: "Like a seed",
       text: "You put a dry little seed in the ground, and something green and alive comes up. Our bodies will be like that. They will still be ours, and so much better.",
+      agree: "Our new bodies will be real bodies, and better than the ones we have now.",
       old: [
         ["johnson", "\"It shall be like Christ's glorious body.\""],
         ["mcgarvey", "\"Man may still be man, and yet be vastly improved.\""],
@@ -408,6 +445,7 @@ export default {
     },
     { v: [50, 58], head: "Death has lost",
       text: "It will happen in the blink of an eye. We will all be changed, and nobody will ever die again. So keep going, because what you do for the Lord is never wasted.",
+      agree: "Because Jesus rose, death isn't the end, and we have hope.",
       old: [
         ["moody", "\"A believer may feel the stroke of death, but he shall never feel the sting of death.\""],
         ["mcgarvey", "This chapter has been read \"at millions of funerals.\""],
@@ -432,6 +470,7 @@ export default {
     },
     { v: [13, 24], head: "Do everything in love",
       text: "Be strong, he says, and in the same breath, be loving. Then he sends greetings from friends, and signs it himself.",
+      agree: "Whatever we do should be done with love.",
       old: [
         ["gill", "It should all \"spring from, and be done in love to him.\""],
         ["mcgarvey", "\"It was dictated by love, and not by hatred.\""],

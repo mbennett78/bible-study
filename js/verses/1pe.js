@@ -43,7 +43,9 @@ export default {
   3: [
     { v: [1, 7], head: "Kindness at home",
       text: "Peter speaks to wives whose husbands didn't believe, and then he tells husbands to treat their wives with honor. Nobody should ever use these words to excuse hurting someone.",
+      agree: "What we're like on the inside matters more than how we look.",
       old: [
+        ["mhenry", "The part to dress up is \"the soul; the hidden, the inner man.\""],
         ["johnson", "\"Seek after inward rather than outward adorning.\""],
       ],
     },

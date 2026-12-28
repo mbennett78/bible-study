@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 11], head: "Teach what leads to love",
       text: "Timothy stays in Ephesus to help a church where some people are arguing over made-up stories. Good teaching has a goal, and the goal is love.",
+      agree: "Good teaching leads people to love.",
       old: [
+        ["clarke", "He calls love to God and people \"the grand issue of the grace of Christ here below.\""],
         ["johnson", "\"Instead of teaching foolish fables they must inculcate love.\""],
       ],
     },
@@ -73,7 +75,9 @@ export default {
   4: [
     { v: [1, 5], head: "God's gifts are good",
       text: "Some teachers were saying that people shouldn't marry or eat certain foods. Paul says that what God made is good, and we can enjoy it and thank Him. Christians who fast, or who stay single for God, do it for love of Him, and Paul was single himself (1 Corinthians 7:7-8).",
+      agree: "Food is a good gift from God.",
       old: [
+        ["mhenry", "\"We are to look upon our food as that which God has created.\""],
         ["johnson", "\"Everything God had created is good and has its proper use.\""],
       ],
     },

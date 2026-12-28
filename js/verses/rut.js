@@ -60,6 +60,7 @@ export default {
     },
     { v: [10, 18], head: "A good man keeps his word",
       text: "Boaz is careful to protect Ruth's good name. He promises to do what is right, and Naomi knows that he won't wait.",
+      agree: "Ruth was a good woman, and people knew it.",
       old: [
         ["gill", "Ruth was \"a good woman, possessed of grace and virtue.\""],
       ],

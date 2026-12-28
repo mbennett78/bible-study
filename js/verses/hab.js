@@ -10,6 +10,7 @@ export default {
     },
     { v: [12, 17], head: "But they are worse!",
       text: "Habakkuk asks another question. Babylon is even worse than we are, so how can God use them? It's all right to bring God our hardest questions.",
+      agree: "Habakkuk didn't understand, and he still counted on God.",
       old: [
         ["gill", "God \"is faithful to his covenant and promise.\""],
       ],
@@ -35,6 +36,7 @@ export default {
   3: [
     { v: [1, 15], head: "Remember mercy",
       text: "Habakkuk sings a prayer. He remembers what God did long ago, when the hills shook and the sea moved. He asks God to do it again, and to be merciful.",
+      agree: "What God has done before helps us trust Him for what is coming.",
       old: [
         ["spurgeon", "\"What He hath done at one time, He will do yet again.\""],
         ["wesley", "Moses' face shone after he had been with God. Here, \"the face, yea, hands of our God, shine with glorious light.\""],

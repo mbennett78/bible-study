@@ -19,6 +19,7 @@ export default {
   2: [
     { v: [1, 9], head: "It looks so small",
       text: "Some older people remember the first temple, and this one looks like nothing. God tells them to be strong and get to work. He'll fill this house with glory, and He'll give peace there.",
+      agree: "God told them not to be afraid, because He was with them.",
       old: [
         ["gill", "He hears God telling them to \"be of good courage, do not be dismayed at these things.\""],
         ["wesley", "Jesus Himself \"appeared in this second temple.\""],

@@ -34,6 +34,7 @@ export default {
     },
     { v: [9, 10], head: "Jabez prays",
       text: "Jabez's name sounds like the word for pain. He asks God to bless him and keep him from harm, and God says yes.",
+      agree: "God hears people who pray to Him.",
       old: [
         ["gill", "God \"does whatever is asked in faith, according to his will.\""],
       ],
@@ -120,6 +121,7 @@ export default {
     },
     { v: [10, 47], head: "David's brave men",
       text: "Three of them risk their lives to bring David a drink of water. He pours it out for God, because it cost them so much.",
+      agree: "David had God with him, and he had faithful helpers too.",
       old: [
         ["wesley", "God's \"presence with us is all in all.\""],
       ],
@@ -235,6 +237,7 @@ export default {
   22: [
     { v: [1, 19], head: "Getting ready for the temple",
       text: "David can't build the temple himself, so he gets everything ready for his son. He tells Solomon to be strong, because God is with him.",
+      agree: "God would be with Solomon, so it was time to get to work.",
       old: [
         ["wesley", "God's help isn't a reason to sit still. \"Because he is with us, we must rise and be doing.\""],
       ],
@@ -262,6 +265,7 @@ export default {
   25: [
     { v: [1, 31], head: "The singers",
       text: "Fathers, sons and daughters play and sing for God. Young and old, teachers and students, all take turns.",
+      agree: "These singers served God by doing what they did well.",
       old: [
         ["wesley", "\"Let each in his day do what he can for God.\""],
       ],
@@ -302,6 +306,7 @@ export default {
   29: [
     { v: [1, 20], head: "Everyone gives",
       text: "David gives his own gold, and then everybody gives gladly. He says that it all came from God in the first place.",
+      agree: "Being able to give, and wanting to give, both come from God.",
       old: [
         ["moody", "\"A thankful heart, a prepared heart.\""],
         ["gill", "They gave \"with a pure view to the honour and glory of God.\""],

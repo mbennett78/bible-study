@@ -37,6 +37,7 @@ export default {
   3: [
     { v: [1, 22], head: "King Og",
       text: "Og was known for his size, and even his bed was huge. Moses tells Joshua not to be afraid.",
+      agree: "Israel won because God helped them.",
       old: [
         ["gill", "Israel had God to thank, because \"in all their battles it was he that gave them success and victory.\""],
       ],
@@ -58,6 +59,7 @@ export default {
     },
     { v: [25, 31], head: "You can always come back",
       text: "Even if they go far away from God, they will find Him when they look for Him with all their heart.",
+      agree: "God is kind, and He helps people who come back to Him.",
       old: [
         ["gill", "God is \"gracious and merciful, ready to help and deliver.\""],
       ],
@@ -285,6 +287,7 @@ export default {
   20: [
     { v: [1, 9], head: "Who can go home",
       text: "A priest tells the soldiers not to be afraid. Anyone with a new house, a new vineyard or someone to marry can go home, and so can anyone who is scared.",
+      agree: "God's people didn't have to be afraid, but fear can spread.",
       old: [
         ["gill", "If God is on the side of His people, \"they have nothing to fear from enemies, though ever so many and mighty.\""],
       ],
@@ -435,6 +438,7 @@ export default {
   31: [
     { v: [1, 13], head: "Be strong",
       text: "Moses is 120. He tells the people and Joshua that God will never leave them. Every seven years everyone, even the children, will hear the law read out loud.",
+      agree: "Moses wanted to give Joshua and the people courage.",
       old: [
         ["gill", "God would \"give him counsel and direction, to afford him strength, and to fill him with courage.\""],
       ],
