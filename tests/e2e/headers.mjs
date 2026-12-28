@@ -1,5 +1,5 @@
-// Every look's header shows its whole picture on iPads and computers, and the verse of the day
-// holds only the verse, not the section title that follows it.
+// On iPads and computers every look's header shows its whole picture, in the middle, and the
+// verse of the day holds only the verse, not the section title that follows it.
 // Run: node tests/e2e/headers.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
@@ -24,6 +24,7 @@ const LOOKS = [
   "christmas",
   "masculine",
   "animated",
+  "seasons",
 ];
 // These paintings are 3 wide by 2 tall; the rest are wide banners.
 const WHOLE = ["peacocks", "farms", "sunrise", "woodland", "roses"];
@@ -35,6 +36,7 @@ try {
     ["phone", 390, 844],
   ]) {
     const cut = [],
+      gaps = [],
       wide = [];
     let verse = "";
     for (const style of LOOKS) {
@@ -78,20 +80,28 @@ try {
       await page.goto(site.url);
       await page.waitForTimeout(700);
       const box = await page.evaluate(() => {
-        const r = document.querySelector("#homeView .scene").getBoundingClientRect();
+        const scene = document.querySelector("#homeView .scene");
+        const r = scene.getBoundingClientRect();
+        const band = scene.closest(".scene-band").getBoundingClientRect(); // empty on phones
+        const inside = (a, b) => a.top >= b.top - 1 && a.bottom <= b.bottom + 1;
         return {
+          band: band.width > 0,
+          centered: Math.abs(r.left - band.left - (band.right - r.right)) < 2,
+          whole: inside(r, band),
           ratio: r.width / r.height,
           h: r.height,
           over: document.documentElement.scrollWidth > innerWidth,
         };
       });
-      const shape = WHOLE.includes(style) ? 3 / 2 : 360 / 170;
+      const shape = WHOLE.includes(style) ? 3 / 2 : style === "seasons" ? 16 / 9 : 360 / 170;
       if (Math.abs(box.ratio - shape) > 0.03 || box.h < 100) cut.push(`${style} ${box.ratio.toFixed(2)}`);
+      if (box.band && !(box.whole && box.centered)) gaps.push(style);
       if (box.over) wide.push(style);
       verse = await page.locator("#dailyVerseText").textContent();
       await ctx.close();
     }
-    check(`${label}: every header shows its whole picture`, cut.length === 0, cut.join(", "));
+    check(`${label}: no header picture is stretched`, cut.length === 0, cut.join(", "));
+    check(`${label}: every picture shows whole, in the middle`, gaps.length === 0, gaps.join(", "));
     check(`${label}: nothing slides sideways`, wide.length === 0, wide.join(", "));
     check(`${label}: the verse of the day is only the verse`, verse === "First line, second line.", verse);
   }
