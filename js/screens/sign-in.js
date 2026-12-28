@@ -4,6 +4,7 @@ import { preloadChristmas } from "../art/christmas.js";
 import { changePassword, emailSignInLink, joinFamily, signIn, verifyEmailCode } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { christmasWeek, store } from "../core/store.js";
+import { applyAppearance } from "./appearance.js";
 import { setupSet } from "./setup.js";
 
 export const standalone =
@@ -42,7 +43,9 @@ export function showGate(note = "") {
       codeForm = $("#gateCodeForm"),
       err = $("#gateErr"),
       msg = $("#gateMsg");
-    $("#gateArt").innerHTML = seaScene(store.get("style"));
+    const look = store.signInLook();
+    applyAppearance(look);
+    $("#gateArt").innerHTML = seaScene(look);
     if (note) err.textContent = note;
     // Apple keeps the Home Screen icon's sign-in apart from Safari's, so signing in to one
     // doesn't sign in the other. Say so before anyone signs in twice.

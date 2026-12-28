@@ -187,7 +187,8 @@ async function startAccount() {
     if ($("#gate").hidden) location.reload();
   });
   // A shared tablet: keep each person's reading and journal apart.
-  if (store.switchPerson(signedInUser.id)) applyAppearance(); // and their own look
+  store.switchPerson(signedInUser.id);
+  applyAppearance(); // their own look, in place of the sign-in page's
   store.setOwnerEmail(signedInUser.email);
   // Already has their own password (set on another device, or signed in with it)? Don't ask again.
   if (

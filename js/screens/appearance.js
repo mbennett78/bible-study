@@ -62,7 +62,8 @@ export const shownLook = () => document.documentElement.dataset.style || "classi
 //   3. The look, and whether its pictures move.
 //   4. The season's painting, for the look that changes through the year.
 //   5. The phone's status bar, contrast and button color, which depend on the look.
-export function applyAppearance() {
+// The sign-in page names its own look; everywhere else it's the one this person has.
+export function applyAppearance(style = store.get("style")) {
   const root = document.documentElement;
   const theme = store.get("theme");
   if (theme === "auto") delete root.dataset.theme;
@@ -71,13 +72,12 @@ export function applyAppearance() {
   const width = store.get("pageWidth");
   root.dataset.pageWidth = ["narrow", "wide"].includes(width) ? width : "medium";
   root.style.fontSize = store.get("uiScale") > 100 ? `${store.get("uiScale")}%` : "";
-  root.dataset.graphics = pictureMode();
+  root.dataset.graphics = pictureMode(style);
   root.dataset.buddySize = store.get("buddySize") || "";
 
   const shown = store.get("show") || {};
   for (const f of FEATURES) document.body.classList.toggle(`hide-${f.id}`, shown[f.id] === false);
 
-  const style = store.get("style");
   root.dataset.style = style;
   if (isStill(style)) root.dataset.still = "1";
   else delete root.dataset.still;
