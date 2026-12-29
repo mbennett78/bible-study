@@ -12,23 +12,34 @@ export function storyChapter(key) {
   const [book, chapter] = key.split(".");
   const { svg, caption } = passageStrip(book, Number(chapter), "animated");
   const words = [...svg.matchAll(/data-words="([^"]*)"/g)].map((m) => m[1]);
+  const verses = [...svg.matchAll(/data-from="(\d+)"/g)].map((m) => Number(m[1]));
   const sentence = /[.!?”]$/.test(caption) ? caption : `${caption}.`;
-  return { svg, words: words.length ? words : [sentence] };
+  return { svg, verses, words: words.length ? words : [sentence] };
 }
 
-// "GEN 37, GEN 40-41" → [["GEN", 37, 37], ["GEN", 40, 41]]
+// "GEN 37, GEN 40-41, DEU 10:5-12" → [["GEN", 37, 37], ["GEN", 40, 41], ["DEU", 10, 10, [5, 12]]]
 const spansOf = (chapters) =>
   chapters.split(", ").map((span) => {
-    const [book, range] = span.split(" ");
-    const [from, to = from] = range.split("-").map(Number);
-    return [book, from, to];
+    const [book, place] = span.split(" ");
+    const [chapters, verses] = place.split(":").map((range) => range.split("-").map(Number));
+    const [from, to = from] = chapters;
+    return verses ? [book, from, from, [verses[0], verses.at(-1)]] : [book, from, to];
   });
+
+// Chapters that follow each other become one range.
+const joined = (spans) =>
+  spans.reduce((all, [book, from, to]) => {
+    const before = all.at(-1);
+    if (before?.[0] === book && from <= before[2] + 1) before[2] = to;
+    else all.push([book, from, to]);
+    return all;
+  }, []);
 
 // The same, for people: "Genesis 37, 40–41".
 const placeName = (spans) =>
-  spans
-    .map(([book, from, to], i) => {
-      const name = i && spans[i - 1][0] === book ? "" : `${BOOK_BY_ID[book].name} `;
+  joined(spans)
+    .map(([book, from, to], i, all) => {
+      const name = i && all[i - 1][0] === book ? "" : `${BOOK_BY_ID[book].name} `;
       return `${name}${from}${to > from ? `–${to}` : ""}`;
     })
     .join(", ");
@@ -36,12 +47,15 @@ const placeName = (spans) =>
 function makeBook(title, spans, cover = 1) {
   const pages = [];
   const told = new Set();
-  for (const [book, from, to] of spans)
+  for (const [book, from, to, [first, last] = [1, 999]] of spans)
     for (let chapter = from; chapter <= to; chapter++) {
       const key = `${book}.${chapter}`;
       if (!storyTitle(key)) continue;
       // Some neighbors share one picture; a book shows it once.
-      storyChapter(key).words.forEach((words, page) => {
+      const { words: lines, verses } = storyChapter(key);
+      lines.forEach((words, page) => {
+        const verse = verses[page] || 1;
+        if (verse < first || verse > last) return;
         if (!told.has(words)) pages.push({ key, page, words });
         told.add(words);
       });
@@ -61,7 +75,7 @@ export function storyBooks() {
     const spans = spansOf(chapters);
     const [book, chapter] = spans[0];
     starts.set(`${book}.${chapter}`, [title, spans, cover]);
-    for (const [id, from, to] of spans) for (let c = from; c <= to; c++) taken.add(`${id}.${c}`);
+    for (const [id, from, to, verses] of spans) for (let c = from; c <= to && !verses; c++) taken.add(`${id}.${c}`);
   }
   books = storyChapters()
     .filter((key) => starts.has(key) || !taken.has(key))

@@ -17,6 +17,7 @@ let sheet = null;
 let book = null;
 let at = 0; // 0 is the cover, then the pages, and after the last page The End
 let shown = ""; // the chapter whose picture is on the page
+let leaving = false; // the full screen is ending because a book was closed
 let aloud = false; // "Read it to me": every page is read as it opens
 let zoom = 1;
 let [panX, panY] = [0, 0];
@@ -261,7 +262,10 @@ function build() {
     stopStory();
     $("#storyArt").innerHTML = ""; // nothing keeps moving behind the Bible
     shown = "";
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (document.fullscreenElement) {
+      leaving = true;
+      document.exitFullscreen().catch(() => (leaving = false));
+    }
   });
   // A wheel or a trackpad. A trackpad's pinch arrives as a wheel with ctrlKey, in small steps.
   sheet.addEventListener(
@@ -273,11 +277,13 @@ function build() {
     { passive: false },
   );
   fingers();
-  // Leaving the computer's own full screen (Escape) closes the book too.
-  document.addEventListener(
-    "fullscreenchange",
-    () => !document.fullscreenElement && isOpen() && sheet.close(),
-  );
+  // Leaving the computer's own full screen (Escape) closes the book too. It takes a moment to end after
+  // a book is closed, and by then another one may be open: that one stays.
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement) return;
+    if (!leaving && isOpen()) sheet.close();
+    leaving = false;
+  });
   window.addEventListener("resize", () => isOpen() && place());
 }
 

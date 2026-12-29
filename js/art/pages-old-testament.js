@@ -2,6 +2,7 @@
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
+import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import { WOOD, altar, beam, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
@@ -693,9 +694,10 @@ const ravens = (chapter) =>
 const calf = (chapter) =>
   storybook(chapter, "calf", "While Moses is on the mountain with God, the people make a gold calf and worship it. Moses comes down with the two stone tablets. When he sees the calf, he throws the tablets down, and they break. Then he goes back up to ask God to forgive the people.", [
     { from: 1, words: "Moses starts down the mountain. He is carrying two stone tablets with God’s own writing on them.", seconds: 10, parts: [backdrop("moses_descends_with_tablets")] },
-    { from: 19, words: "When Moses sees the calf, he is angry. He throws the tablets down, and they break.", seconds: 9, parts: [backdrop("moses_releases_tablets_at_mountain_base")] },
-    { from: 21, words: "The people have done a great wrong.", seconds: 8, parts: [backdrop("moses_broken_tablets_on_ground")] },
-    { from: 30, words: "Moses goes back up to ask God to forgive them.", seconds: 9, parts: [backdrop("moses_ascends_sinai")] },
+    { from: 19, words: "When Moses comes near the camp, he sees the calf and the dancing. Now he is very angry!", seconds: 10, parts: [backdrop("wilderness_desert_road"), someone("moses_angry_tablets", 76, { size: 128 }), someone("young_woman_joyful_gold", 160, { size: 92 }), put("gold_calf", 226, 190, 92, { shade: true }), someone("young_man_joyful_rust", 288, { size: 96, flip: true }), someone("young_woman_joyful_blue", 330, { size: 90, flip: true })] },
+    { from: 19, words: "Moses throws the tablets out of his hands, and they break at the bottom of the mountain!", seconds: BREAK_SECONDS, parts: tabletsBreak() },
+    { from: 19, words: "The stone tablets lie in pieces. The people have done a great wrong.", seconds: 8, parts: [backdrop("moses_broken_tablets_on_ground", { hush: true })] },
+    { from: 31, words: "Moses goes back up to ask God to forgive them.", seconds: 9, parts: [backdrop("moses_ascends_sinai")] },
   ]);
 
 // David stays home from the war and takes Bathsheba, the wife of Uriah (2 Samuel 11:1-5). He has Uriah

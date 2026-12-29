@@ -8,7 +8,8 @@ import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
-import { altar, cityWall, dreamCloud, flames, shaded, table, tent, waves } from "./scenery.js";
+import { altar, cityWall, dreamCloud, flames, shaded, shine, table, tent, waves } from "./scenery.js";
+
 
 const LEFT = { flip: true };
 const cries = { mood: "cry" };
@@ -247,9 +248,9 @@ const OLD_TESTAMENT = {
     [4, "Early in the morning Moses climbs Mount Sinai all alone, with the two tablets in his hands.", "desert_road_dawn", [["mount_sinai", 252, 186, { y: 172, loop: "" }], ["moses", 104, 116]]],
     [5, "The LORD comes down in a cloud. He says that He is kind and forgiving, slow to get angry, and full of love that never ends.", "desert_road_dawn", [["white_cloud", 180, 110, { y: 84, loop: "", shade: false }], ["moses_kneeling_prayer", 180, 104]], { light: 180 }],
     [8, "Moses bows down and worships. He asks God to forgive the people and to go with them, and God makes a promise to His people.", "desert_road_dawn", [["moses_kneeling_prayer", 180, 114]], { light: 180 }],
-    [28, "Moses stays there for forty days and forty nights. The Ten Commandments are written on the tablets.", "desert_night", [["moses", 180, 118]], { light: 180 }],
-    [29, "When Moses comes down, his face is shining, because he has been talking with the LORD!", "desert_road_dawn", [["moses", 180, 124]], { light: 180 }],
-    [30, "At first Aaron and the people are afraid to come near. Moses calls to them, and they come back and listen.", "wilderness_desert_road", [["moses", 96, 120], ["elder_red", 200, 110, LEFT], ["young_woman_worried_rust", 262, 104, LEFT], ["man_green_sad", 322, 106, LEFT]], { light: 96 }],
+    [28, "Moses stays there for forty days and forty nights. The Ten Commandments are written on the tablets.", "desert_night", [["moses_written_tablets", 180, 118]], { light: 180 }],
+    [29, "When Moses comes down, his face is shining, because he has been talking with the LORD!", "desert_road_dawn", [["moses_written_tablets", 180, 124]], { light: 180, behind: shine(180, 100, 84, "#fff9c4", 1), front: shine(180, 108, 36, "#ffe08a", 0.34) }],
+    [30, "At first Aaron and the people are afraid to come near. Moses calls to them, and they come back and listen.", "wilderness_desert_road", [["moses_written_tablets", 96, 120], ["elder_red", 200, 110, LEFT], ["young_woman_worried_rust", 262, 104, LEFT], ["man_green_sad", 322, 106, LEFT]], { light: 96, behind: shine(96, 102, 80, "#fff9c4", 1), front: shine(96, 111, 35, "#ffe08a", 0.34) }],
   ]],
   "EXO.35": ["Everyone brings a gift", [
     [1, "Moses calls everyone together. God wants them to work for six days and rest on the seventh.", "wilderness_desert_road", [["moses_staff_solemn", 100, 120], ["man_blue", 206, 108, LEFT], ["young_woman_standing_rust", 268, 106, LEFT], ["boy_standing", 324, 82, LEFT]]],
@@ -323,6 +324,14 @@ const OLD_TESTAMENT = {
     [18, "God chooses Joshua. In front of everyone, Moses lays his hands on him.", "wilderness_desert_road", [["wilderness_tents", 180, 104, { y: 142, shade: false, loop: "" }], ["moses_staff_solemn", 146, 124], ["joshua", 224, 116, LEFT], ["elder_red", 310, 106, LEFT], ["man_blue", 56, 104]]],
     [21, "Joshua will stand before the priest, who will ask the LORD what to do. All the people will follow Joshua.", "wilderness_desert_road", [["joshua", 124, 118], ["zechariah_priest_neutral", 226, 116, LEFT]], { behind: tent(316, 168, 0.8) }],
     [22, "Moses does just what the LORD told him. Now the people will have a leader to take care of them.", "wilderness_desert_road", [["moses_staff_solemn", 76, 118], ["joshua", 152, 116], ["man_green", 236, 108, LEFT], ["young_woman_joyful_gold", 296, 108, LEFT]]],
+  ]],
+  "DEU.10": ["The new tablets go into the ark", [
+    [1, "Moses tells the people about the time after the first tablets broke. God told him to cut two new ones, and to make an ark, a special wooden box, to keep them in.", "wilderness_desert_road", [["moses_staff_solemn", 92, 120], ["man_blue", 196, 108, LEFT], ["young_woman_standing_rust", 258, 106, LEFT], ["boy_standing", 314, 82, LEFT]]],
+    [4, "The LORD wrote on the new tablets what He had written before. They were the Ten Commandments.", "desert_night", [["moses_written_tablets", 180, 120]], { light: 180 }],
+    [5, "Moses came down the mountain and put the tablets inside the ark, just as God had told him. And that is where they stayed.", "desert_road_dawn", [["moses_written_tablets", 104, 120], ["ark_of_covenant_gold", 236, 116, { y: 190, loop: "" }]], { light: 236 }],
+    [12, "What does God ask of His people? He asks them to walk in His ways, to love Him, and to serve Him with all their heart.", "hill_country_olive_fig_trees", [["moses_staff_solemn", 82, 120], ["old_man_joyful", 176, 108, LEFT], ["young_woman_joyful_gold", 238, 106, LEFT], ["girl_standing", 296, 84, LEFT]], { light: 180 }],
+    [18, "God cares for children who have no father, and for widows. He loves people from other lands, and He gives them food and clothes.", "ancient_city_street", [["old_woman_standing", 88, 106], ["girl_standing", 150, 84], ["vegetable_basket", 206, 54, { y: 194, loop: "" }], ["ethiopian_eunuch", 272, 114, LEFT]]],
+    [19, "So God’s people must love those who come from other lands too. They remember how it was to be strangers in Egypt.", "wilderness_desert_road", [["man_green", 118, 110], ["ethiopian_eunuch", 206, 114, LEFT], ["boy_standing", 274, 84, LEFT]]],
   ]],
   "DEU.8": ["Remember how God cared for you", [
     [2, "Moses tells the people to remember all forty years in the desert, and how God led them.", "wilderness_desert_road", [["wilderness_tents", 180, 104, { y: 142, shade: false, loop: "" }], ["moses_staff_solemn", 110, 122], ["man_blue", 220, 108, LEFT], ["young_woman_standing_rust", 280, 108, LEFT], ["boy_standing", 328, 82, LEFT]]],

@@ -1,7 +1,9 @@
 // The kids' story books that are told in more than one chapter: [name, its chapters, cover]. The cover
 // is the number of the page whose picture goes on the front; without one it's the first page. Every
 // other chapter with enough pages is a book of its own (js/art/story-books.js), so this only needs a
-// line when a story runs on, or when a single chapter wants another name or cover.
+// line when a story runs on, or when a single chapter wants another name or cover. A story may be
+// finished much later in the Bible, and it may take only some verses from a chapter: "DEU 10:5-12"
+// brings the pages that start in those verses, and the chapter can still have a book of its own.
 export const STORY_BOOKS = [
   ["The story of creation", "GEN 1", 7],
   ["The garden of Eden", "GEN 2-3"],
@@ -25,7 +27,7 @@ export const STORY_BOOKS = [
   ["Crossing the Red Sea", "EXO 13-15", 7],
   ["Bread from heaven, water from a rock", "EXO 16-17"],
   ["The Ten Commandments", "EXO 19-20"],
-  ["The gold calf and the new tablets", "EXO 31-32, EXO 34"],
+  ["The gold calf and the new tablets", "EXO 31-32, EXO 33:4, EXO 33:12, EXO 34, DEU 10:5-12"],
   ["A tent for God", "EXO 25-26, EXO 28, EXO 35-40"],
   ["Following the cloud", "NUM 9-10"],
   ["Moses and the grumbling people", "NUM 11-12"],
