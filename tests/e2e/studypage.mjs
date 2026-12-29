@@ -46,6 +46,21 @@ try {
     await page.click(`.tabbar [data-view=${v}]`);
     await page.waitForTimeout(400);
   };
+  // Someone new starts a study, then comes back: the page shows that study, not the four to pick from.
+  {
+    const { ctx, page } = await open();
+    await tab(page, "path");
+    await page.click("[data-read-now]");
+    await page.waitForTimeout(700);
+    await page.click("#wayBack");
+    await page.waitForTimeout(500);
+    check(
+      "the way back shows the study just started",
+      await page.isVisible("#continuePath"),
+      page.errors.join(),
+    );
+    await ctx.close();
+  }
   // In each of the four studies, the resources open for the chapter they're on and keep their place.
   for (const activePath of ["general", "chronological", "themes", "audience"]) {
     const { ctx, page } = await open({ activePath, pathStarted: { [activePath]: "2026-11-20T00:00:00Z" } });
