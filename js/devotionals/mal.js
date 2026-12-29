@@ -12,4 +12,16 @@ export default {
     reflect: "What do you hope God overhears?",
     extra: [{ about: "Money", ask: "God invites them to test Him in giving (verse 10). What has giving taught you?" }],
   },
+  4: {
+    think: [
+      { about: "Family", ask: "Which parent or child does your heart need to turn toward?" },
+      { about: "Nature", ask: "What do you see animals do when they're set free?" },
+    ],
+    title: "The sun will rise",
+    verse: "2",
+    quote: "the sun of righteousness will rise with healing in its wings",
+    read: "This is the last page of the Old Testament. It talks about a day that burns like a furnace, and for those who honor God, about a sunrise that heals. They'll jump like calves let out of the barn. The very last lines are about parents and children turning their hearts to each other.",
+    reflect: "Where do you need the sun to come up?",
+    extra: [{ about: "Songs", ask: "“Hark! the Herald Angels Sing” borrows a line from verse 2. Can you find it?" }],
+  },
 };

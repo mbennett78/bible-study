@@ -307,6 +307,20 @@ export default {
     reflect: "Who is up a tree near you, hoping that nobody sees them?",
     extra: [{ about: "Family", ask: "If Jesus were coming to your house today, what would you hurry to do?" }],
   },
+  20: {
+    think: [
+      { about: "Hope", ask: "Whom do you love who has died? What does “to Him all are alive” mean to you?" },
+      { about: "Thinking it through", ask: "When did someone ask you a question without wanting an answer?" },
+    ],
+    title: "God of the living",
+    verse: "38",
+    quote: "He is not the God of the dead, but of the living, for to Him all are alive.",
+    read: "Jesus is teaching, and people keep trying to catch Him out. One group brings a riddle about a woman who was married seven times. They don't believe that anybody will rise. Jesus reminds them of the burning bush, where God says that He is the God of Abraham. To God, He says, they're all alive.",
+    reflect: "Give “to God what is God’s,” says Jesus (verse 25). What has His image on it?",
+    extra: [
+      { about: "With others", ask: "The chapter ends with leaders who take widows' houses. Who takes advantage of people today? Who protects them?" },
+    ],
+  },
   21: {
     think: [
       { about: "In the news", ask: "How do you follow the news without being frightened by it?" },

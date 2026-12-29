@@ -12,6 +12,20 @@ export default {
     reflect: "What have you been through that could help somebody else?",
     extra: [{ about: "Prayer", ask: "“You help us by your prayers” (verse 11). Whom are you helping that way?" }],
   },
+  2: {
+    think: [
+      { about: "Second chances", ask: "When have you needed someone to say, “That's enough now, come back”?" },
+      { about: "With others", ask: "Whom could you comfort who has already been punished enough?" },
+    ],
+    title: "Reaffirm your love",
+    verse: "7",
+    quote: "you ought to forgive and comfort him, so that he will not be overwhelmed by excessive sorrow.",
+    read: "Someone in the church had done wrong, and the others had made it clear to him. Now, says Paul, that's enough. Forgive him, or he may drown in his sorrow. Paul had cried as he wrote them his last letter. He says that people who belong to Christ carry a sweet smell with them.",
+    reflect: "What smell takes you straight back to someone who loved you?",
+    extra: [
+      { about: "Everyday life", ask: "Paul couldn't rest because his friend didn't come (verse 13). Who gives you peace just by being there?" },
+    ],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "If your life were a letter, what would people read in the first line?" },
@@ -54,6 +68,30 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "A new creation", url: "https://followthebible.com/devotional/a-new-creation" }],
   },
+  6: {
+    think: [
+      { about: "Hard times", ask: "When have you been sad and joyful together?" },
+      { about: "Money", ask: "Who do you know who has little and makes others rich?" },
+    ],
+    title: "Having nothing, and yet",
+    verse: "10",
+    quote: "sorrowful, yet always rejoicing; poor, yet making many rich; having nothing, and yet possessing everything.",
+    read: "Paul describes his life, and it's a list of opposites: honored and insulted, unknown and well known, sad and always joyful. He's been through beatings and nights without sleep. Then he says to his friends that his heart is wide open to them. Won't you open yours?",
+    reflect: "To whom is your heart wide open? Where is it half closed?",
+    extra: [{ about: "Everyday life", ask: "“Now is the time of favor” (verse 2). What is good about right now?" }],
+  },
+  7: {
+    think: [
+      { about: "With others", ask: "When have you told someone a hard truth and then worried about it?" },
+      { about: "Feelings", ask: "How can you tell the sadness that helps you change from the kind that just crushes you?" },
+    ],
+    title: "A hard letter",
+    verse: "10",
+    quote: "Godly sorrow brings repentance that leads to salvation without regret, but worldly sorrow brings death.",
+    read: "Paul had sent his friends a hard letter, and then he worried about it. Was he too strong? He couldn't rest until Titus came with news. The letter had hurt them, but it had also helped. There's a sadness, he says, that turns us around, and another kind that only pulls us down.",
+    reflect: "Whose arrival has been God's comfort to you?",
+    extra: [{ about: "Everyday life", ask: "Is there a hard letter that you're glad someone sent you?" }],
+  },
   8: {
     think: [
       { about: "Money", ask: "Have you ever been helped by someone who had less than you?" },
@@ -78,6 +116,30 @@ export default {
     reflect: "What makes the difference for you between giving gladly and giving because you have to?",
     extra: [{ about: "Everyday life", ask: "What do you have plenty of besides money?" }],
   },
+  10: {
+    think: [
+      { about: "Online", ask: "Are you the same person on a screen as you are face to face?" },
+      { about: "Everyday life", ask: "With whom do you compare yourself? What does it do to you?" },
+    ],
+    title: "Better in letters",
+    verse: "12",
+    quote: "When they measure themselves by themselves and compare themselves with themselves, they show their ignorance.",
+    read: "People are saying that Paul writes strong letters but isn't much in person. He could show off in return. Instead he starts with the gentleness of Christ. His weapons aren't the usual ones, he says. And measuring yourself against other people isn't wise.",
+    reflect: "Which thought would you like to “take captive” this week, before it runs away with you?",
+    extra: [{ about: "With others", ask: "When has gentleness turned out to be stronger than force?" }],
+  },
+  11: {
+    think: [
+      { about: "Everyday life", ask: "What would be on your list of weaknesses that God has used?" },
+      { about: "At work", ask: "What do we usually brag about? What would be more honest?" },
+    ],
+    title: "Let down in a basket",
+    verse: "30",
+    quote: "If I must boast, I will boast of the things that show my weakness.",
+    read: "Other teachers have been bragging, so Paul says that he'll play the fool and brag, too. Then he lists shipwrecks, beatings, hunger and cold. He finishes with the night he left a city hidden in a basket. Nobody puts that on a résumé. And on top of it all, he worries about his friends.",
+    reflect: "Who lowered the rope for you when you had to get away from something?",
+    extra: [{ about: "With others", ask: "“I face daily the pressure of my concern” (verse 28). Whom do you carry around in your heart?" }],
+  },
   12: {
     think: [
       { about: "Health", ask: "What have you had to learn to live with?" },
@@ -90,5 +152,17 @@ export default {
     reflect: "Where might weakness be letting something good in?",
     extra: [{ about: "With others", ask: "How do you like to be treated when you're not at your strongest?" }],
     more: [{ who: "Orange View Church of Christ", what: "Sustained by God", url: "https://followthebible.com/devotional/sustained-by-god" }],
+  },
+  13: {
+    think: [
+      { about: "With others", ask: "How do you end a hard conversation well?" },
+      { about: "Everyday life", ask: "If you took an honest look at yourself, what would you be glad to see?" },
+    ],
+    title: "Live in peace",
+    verse: "11",
+    quote: "Aim for perfect harmony, encourage one another, be of one mind, live in peace.",
+    read: "It hasn't been an easy friendship. Paul has had to be strict, and people have questioned him. He asks them to take a good look at themselves and not at him. Then he ends as warmly as he can. The last verse is a blessing that many churches still use.",
+    reflect: "Grace, love and fellowship (verse 14): which do you need most today?",
+    extra: [{ about: "Family", ask: "Which of the four things in verse 11 would help most in your home?" }],
   },
 };

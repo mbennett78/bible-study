@@ -57,9 +57,15 @@ test("every devotional is complete, short and sourced", async () => {
   }
 });
 
-test("a book without devotionals has none, and doesn't break", async () => {
-  await loadDevotionals("OBA");
-  assert.equal(devotionalFor("OBA", 1), null);
+// Every book has at least one now, so this uses a made-up book, and a chapter that is still without one.
+test("a book or a chapter without a devotional has none, and doesn't break", async () => {
+  await loadDevotionals("XYZ");
+  assert.equal(devotionalFor("XYZ", 1), null);
+  await loadDevotionals("LEV");
+  const without = [...Array(BOOK_BY_ID.LEV.chapters).keys()]
+    .map((i) => i + 1)
+    .find((ch) => !DEVOTIONAL_CHAPTERS.LEV.includes(ch));
+  if (without) assert.equal(devotionalFor("LEV", without), null);
 });
 
 test("every part of every study has a devotional, and none is left over", async () => {

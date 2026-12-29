@@ -12,6 +12,18 @@ export default {
     reflect: "What would you have to let go of to be on better terms with someone?",
     extra: [{ about: "A closer look", ask: "The cross looked like foolishness to many people. Why do you think it did?" }],
   },
+  2: {
+    think: [
+      { about: "At work", ask: "When have you done something important while your knees were shaking?" },
+      { about: "Thinking it through", ask: "What do you know that you couldn't have learned from a book?" },
+    ],
+    title: "No eye has seen",
+    verse: "9",
+    quote: "No eye has seen, no ear has heard, no heart has imagined, what God has prepared for those who love Him.",
+    read: "Paul remembers how he felt when he first came to Corinth: weak, scared and shaking. He didn't try to impress anybody. He talked about Jesus and the cross. There is a deep wisdom, he says, but you can't work it out by being clever. God's Spirit shows it to people.",
+    reflect: "What do you imagine when you read verse 9? What would you hope for?",
+    extra: [{ about: "With others", ask: "What impresses you about a speaker? What actually helps you?" }],
+  },
   3: {
     think: [
       { about: "Family", ask: "Who planted something in you? Who watered it?" },
@@ -24,6 +36,42 @@ export default {
     reflect: "What are you watering that you didn't plant?",
     extra: [{ about: "Everyday life", ask: "What have you made that will last a long time?" }],
   },
+  4: {
+    think: [
+      { about: "Thanks", ask: "Name three good things in your life. Who gave you each one?" },
+      { about: "At work", ask: "What does “faithful” look like in the job that you've been given?" },
+    ],
+    title: "What do you have that you did not receive?",
+    verse: "7",
+    quote: "What do you have that you did not receive?",
+    read: "People in Corinth are taking sides over which leader is best. Paul says that leaders are only servants, looking after something that belongs to God. He doesn't worry much about what people think of him. He even leaves the judging of himself to God. And everything we have, he says, was given to us.",
+    reflect: "Whose opinion of you weighs too much? What would it be like to leave that to God?",
+    extra: [{ about: "With others", ask: "“When we are slandered, we answer gently” (verse 13). Whom have you seen do that?" }],
+  },
+  6: {
+    think: [
+      { about: "Health", ask: "How do you treat your body: like a temple, a machine or a problem?" },
+      { about: "With others", ask: "Is there a quarrel that would be better settled by a wise friend?" },
+    ],
+    title: "Bought at a price",
+    verse: "20",
+    quote: "you were bought at a price. Therefore glorify God with your body.",
+    read: "Church members are taking each other to court, and Paul is upset. Couldn't somebody help you make peace? Then he writes about the body. Some people thought that it didn't matter what they did with it. He says that it matters a great deal. God's Spirit lives there, as in a temple.",
+    reflect: "“I will not be mastered by anything” (verse 12). What has too much control over you?",
+    extra: [{ about: "Second chances", ask: "“That is what some of you were” (verse 11). What does that past tense mean to you?" }],
+  },
+  8: {
+    think: [
+      { about: "With others", ask: "When have you been right in a way that hurt somebody?" },
+      { about: "Everyday life", ask: "What would you be willing to give up for a while, for the sake of someone else?" },
+    ],
+    title: "Love builds up",
+    verse: "1",
+    quote: "Knowledge puffs up, but love builds up.",
+    read: "The question was about meat that had been offered to idols. Some people knew that idols aren't real, so they ate it. Others were hurt by that. Paul agrees with the first group, and then he says that being right isn't enough. He'd give up meat forever to avoid harming a friend's faith.",
+    reflect: "Does what you know make you prouder or kinder?",
+    extra: [{ about: "Online", ask: "How might we argue differently if love came first?" }],
+  },
   9: {
     think: [
       { about: "Sports", ask: "What have you trained for? What did you have to give up?" },
@@ -35,6 +83,18 @@ export default {
     read: "Paul has every right to be paid, and he has chosen not to ask for it. He'd rather have nothing in the way of the good news. Corinth was near a stadium with famous games, and he talks about runners and boxers. They train hard for a crown of leaves that will wither.",
     reflect: "What are you running for these days?",
     extra: [{ about: "Money", ask: "What right have you given up because something else mattered more?" }],
+  },
+  10: {
+    think: [
+      { about: "Everyday life", ask: "When are you most easily tempted: tired, lonely, bored or angry?" },
+      { about: "With others", ask: "Who could you call when you need “a way out”?" },
+    ],
+    title: "A way out",
+    verse: "13",
+    quote: "But when you are tempted, He will also provide an escape, so that you can stand up under it.",
+    read: "Paul goes back to Israel in the desert. They'd seen amazing things, and they still went wrong, so he tells us to be careful when we feel sure of ourselves. Then he's kind about it. Everybody is tempted. You aren't strange. God is faithful, and there's a way out.",
+    reflect: "Does it help you to know that others face the same thing?",
+    extra: [{ about: "Food", ask: "“Whether you eat or drink or whatever you do” (verse 31). How could a meal be for the glory of God?" }],
   },
   12: {
     think: [
@@ -80,5 +140,17 @@ export default {
         url: "https://followthebible.com/devotional/the-hope-of-resurrection",
       },
     ],
+  },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "Which chore or errand tomorrow could you do “in love”?" },
+      { about: "With others", ask: "Whose visit has refreshed you? Have you told them?" },
+    ],
+    title: "Do everything in love",
+    verse: "14",
+    quote: "Do everything in love.",
+    read: "The letter ends with practical things: money for people in need, travel plans, a young man who might be nervous. Paul is staying in Ephesus because a door has opened, though many people are against him. He's thankful for three visitors who cheered him up. And he puts a whole life in four words.",
+    reflect: "“A great door for effective work has opened to me” (verse 9). What door is open for you, even if it isn't easy?",
+    extra: [{ about: "Young people", ask: "Paul asks them to put Timothy at ease (verse 10). How could you do that for someone who's new?" }],
   },
 };

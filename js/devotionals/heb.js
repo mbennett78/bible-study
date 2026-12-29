@@ -24,6 +24,20 @@ export default {
     reflect: "What does it mean to you that Jesus isn't ashamed to call you family?",
     extra: [{ about: "Hard times", ask: "How do you talk about death in your family? What helps?" }],
   },
+  3: {
+    think: [
+      { about: "With others", ask: "Who encourages you often? Whom could you encourage before tonight?" },
+      { about: "Everyday life", ask: "How does a heart get hard? What are the first signs?" },
+    ],
+    title: "As long as it is called today",
+    verse: "13",
+    quote: "But exhort one another daily, as long as it is called today",
+    read: "Moses was a good servant in God's house, says the writer, and Jesus is the Son. And we are the house. Then come some lines from Psalm 95 about people who saw God's works for forty years and still wouldn't trust Him. Hearts get hard a little at a time. So encourage each other today.",
+    reflect: "What would you do about it if today were the only day you had?",
+    extra: [
+      { about: "Family", ask: "“Every house is built by someone” (verse 4). Who built the home that you grew up in, and what was it made of?" },
+    ],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "Whom do you go to when you've made a mistake? What makes them safe?" },
@@ -37,6 +51,18 @@ export default {
     extra: [{ about: "Reading", ask: "“The word of God is living and active” (verse 12). When has something you read seemed to read you?" }],
     more: [{ who: "Orange View Church of Christ", what: "Coming boldly", url: "https://followthebible.com/devotional/coming-boldly" }],
   },
+  5: {
+    think: [
+      { about: "Prayer", ask: "Does it surprise you that Jesus prayed with tears? How do you pray when you're desperate?" },
+      { about: "With others", ask: "How has a hard time made you gentler with other people?" },
+    ],
+    title: "He deals gently",
+    verse: "7",
+    quote: "He offered up prayers and petitions with loud cries and tears",
+    read: "A good priest is gentle with people, because he knows his own weakness. The writer says that Jesus understands from the inside. He prayed with loud cries and tears. Then the writer sighs a little. You should be teachers by now, it says, and you still need milk.",
+    reflect: "What part of your faith is ready for “solid food”?",
+    extra: [{ about: "Growing older", ask: "What could you teach someone that you once had to be taught?" }],
+  },
   6: {
     think: [
       { about: "Everyday life", ask: "An anchor works where nobody can see it. What holds you?" },
@@ -48,6 +74,42 @@ export default {
     read: "This chapter has a warning that readers have wrestled with for a long time, and Christians understand it in different ways. The writer goes right on to say that he expects better things of his friends. God won't forget the love they've shown. Then he gives them a picture to keep: hope is an anchor.",
     reflect: "What is pulling at your boat right now?",
     extra: [{ about: "A closer look", ask: "Early Christians carved anchors on tombs. Why do you think they chose that?" }],
+  },
+  7: {
+    think: [
+      { about: "Prayer", ask: "Who prays for you? How does it feel to know that?" },
+      { about: "Hard times", ask: "Whom did you count on who is gone now? What did they leave you?" },
+    ],
+    title: "He always lives to pray for us",
+    verse: "25",
+    quote: "He always lives to intercede for them.",
+    read: "This chapter starts with Melchizedek, a mysterious king who blessed Abraham and then left the story. His name means king of righteousness, and he was king of peace. Israel's priests grew old and died, one after another. Jesus lives forever, says the writer, so He never stops praying for His people.",
+    reflect: "What would you like Jesus to be praying for you today?",
+    extra: [{ about: "A closer look", ask: "Read Genesis 14:18 to 20. What do you notice about this king?" }],
+  },
+  8: {
+    think: [
+      { about: "Everyday life", ask: "What do you know “by heart,” so that you do it without thinking?" },
+      { about: "Second chances", ask: "God says that He will remember their sins no more. Which ones do you keep remembering?" },
+    ],
+    title: "Written on their hearts",
+    verse: "10",
+    quote: "I will put My laws in their minds and inscribe them on their hearts.",
+    read: "The writer quotes a long piece of Jeremiah. God had once taken His people by the hand to lead them out of Egypt. Now He promises something new. He won't write on stone this time, but on hearts. Everyone will know Him, from the least to the greatest, and He won't remember their sins.",
+    reflect: "What would you like God to write on your heart?",
+    extra: [{ about: "Family", ask: "Who took you by the hand when you were learning something new?" }],
+  },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "Which place feels holy to you? How do you act there?" },
+      { about: "Second chances", ask: "What do you keep trying to make up for, over and over?" },
+    ],
+    title: "Once for all",
+    verse: "26",
+    quote: "But now He has appeared once for all at the end of the ages to do away with sin by the sacrifice of Himself.",
+    read: "The writer walks us through the old tent of worship: the lamp, the table, the bread, and a curtain. Behind it was a room that one man could enter on one day a year. Now, says the writer, Christ has gone into heaven itself for us, once for all. He'll come again for those who are waiting.",
+    reflect: "“Once for all.” What could you stop carrying if that's true?",
+    extra: [{ about: "Hope", ask: "What are you eagerly waiting for?" }],
   },
   10: {
     think: [

@@ -149,6 +149,20 @@ export default {
     reflect: "What are you carrying that you could set down tonight?",
     extra: [{ about: "Everyday life", ask: "A yoke lets two pull together. Who helps you to pull?" }],
   },
+  12: {
+    think: [
+      { about: "With others", ask: "When has a rule got in the way of helping someone?" },
+      { about: "Everyday life", ask: "“Out of the overflow of the heart, the mouth speaks” (verse 34). What has been spilling out of you lately?" },
+    ],
+    title: "Lawful to do good",
+    verse: "12",
+    quote: "Therefore it is lawful to do good on the Sabbath.",
+    read: "Hungry friends pick some grain, and a man with a bad hand comes to worship. Both times people are watching Jesus for a mistake. He asks what they'd do if their sheep fell in a pit. Then He heals the man. Matthew says that Jesus won't break a reed that's already bent.",
+    reflect: "Do people feel safe or watched when they're around you?",
+    extra: [
+      { about: "Family", ask: "Jesus calls His followers His family (verses 48 to 50). Who feels like family to you, though you're not related?" },
+    ],
+  },
   13: {
     think: [
       { about: "Nature", ask: "What have you planted, in soil or in someone's life, that took a long time to show?" },
@@ -175,6 +189,30 @@ export default {
     extra: [
       { about: "At the table", ask: "Earlier that day He fed a crowd with five loaves and two fish. What small thing have you seen go a long way?" },
     ],
+  },
+  15: {
+    think: [
+      { about: "Prayer", ask: "What do you do when it seems as if God isn't answering?" },
+      { about: "Family", ask: "For whom would you keep asking, no matter what anyone said?" },
+    ],
+    title: "Crumbs from the table",
+    verse: "28",
+    quote: "your faith is great!",
+    read: "People complain that Jesus' friends don't wash their hands the traditional way. He says that what's in the heart matters more. Then a mother from another country begs for her daughter. He's silent, and His answer sounds hard, but she won't give up. He praises her faith, and the girl is healed.",
+    reflect: "What tradition do you love? Has it ever become more important than a person?",
+    extra: [{ about: "Hard questions", ask: "What surprises or bothers you in this conversation? What do you think the mother heard in His voice?" }],
+  },
+  16: {
+    think: [
+      { about: "Thinking it through", ask: "How would you answer the question in verse 15, in your own words?" },
+      { about: "Everyday life", ask: "When have you been very right and very wrong on the same day?" },
+    ],
+    title: "Who do you say I am?",
+    verse: "15",
+    quote: "Who do you say I am?",
+    read: "People have a lot of opinions about Jesus, and the disciples can list them. Then He asks what they think. Peter gives a wonderful answer, and a few verses later he gets it badly wrong. Jesus doesn't send him away. He tells them all what following Him will cost.",
+    reflect: "What would it do for a person to gain the whole world and lose themselves (verse 26)?",
+    extra: [{ about: "In the news", ask: "We can read the sky, says Jesus, but not the times. What do you notice about our times?" }],
   },
   17: {
     think: [
@@ -249,6 +287,30 @@ export default {
     read: "Jesus rides into Jerusalem on a borrowed donkey, and people put their cloaks on the road for Him. The next stop is the temple, where He turns over tables. Then the blind and the lame come to Him there, and children are shouting. Some people are happy that day, and some are furious.",
     reflect: "What would you lay down on the road for Him?",
     extra: [{ about: "With others", ask: "The children were too loud for some people. What have you learned from a child's noise?" }],
+  },
+  22: {
+    think: [
+      { about: "Everyday life", ask: "What invitation have you been too busy to accept?" },
+      { about: "With others", ask: "Which neighbor is the hardest for you to love? What would one small step look like?" },
+    ],
+    title: "The greatest commandment",
+    verse: "37",
+    quote: "Love the Lord your God with all your heart and with all your soul and with all your mind.",
+    read: "Jesus tells a story about a wedding feast that people were too busy to attend. Then one group after another tries to trap Him with questions, about taxes, marriage and the law. He gives an answer that a child could learn: love God with all you are, and love your neighbor as yourself.",
+    reflect: "Heart, soul, mind: with which one do you find it easiest to love God?",
+    extra: [{ about: "In the news", ask: "How do you tell a real question from a trap? How does Jesus treat each one?" }],
+  },
+  23: {
+    think: [
+      { about: "Everyday life", ask: "Which part of your life gets cleaned up only when company is coming?" },
+      { about: "With others", ask: "Teachers were tying heavy loads on people. Whose load could you help to lift?" },
+    ],
+    title: "As a hen gathers her chicks",
+    verse: "37",
+    quote: "how often I have longed to gather your children together, as a hen gathers her chicks under her wings",
+    read: "These are the strongest words that Jesus speaks to anyone, and they're for religious teachers who look good and make life hard for others. They clean the outside of the cup. Then His voice changes. He looks at the city, and He says that He has longed to hold it close.",
+    reflect: "What do you feel when you picture Jesus as a mother hen?",
+    extra: [{ about: "At work", ask: "“The greatest among you shall be your servant” (verse 11). Who leads like that?" }],
   },
   24: {
     think: [

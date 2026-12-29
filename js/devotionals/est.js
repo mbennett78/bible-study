@@ -1,5 +1,22 @@
 // Esther: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "Family", ask: "Who raised you, or helped to? What do you want to thank them for?" },
+      { about: "With others", ask: "Whom could you check on, even if you can't fix anything?" },
+    ],
+    title: "Every day he walked by",
+    verse: "11",
+    quote: "every day Mordecai would walk back and forth in front of the court of the harem to learn about Esther’s welfare",
+    read: "Esther has lost her parents, and her cousin Mordecai has raised her. Now she's taken to the palace, and nobody asks what she wants. He can't go in, but every day he walks past to find out how she is. Later he overhears a plot, and together they save the king's life.",
+    reflect: "When have you been somewhere you didn't choose? Who was watching out for you?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Mordecai's good deed was written down and then forgotten for a while. How do you feel when nobody thanks you?",
+      },
+    ],
+  },
   4: {
     think: [
       { about: "At work or school", ask: "When have you had to decide whether to speak up or stay quiet?" },
