@@ -99,7 +99,7 @@ function openHelp() {
     <ul class="help-tips">${tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     <button type="button" class="big-btn" id="helpTour">🧭 Take the tour</button>
     <button type="button" class="wb-new" id="helpClose">Close</button>
-    <p class="muted small-print">Still stuck? Ask the person who gave you the app, or ask the Bible helper under any chapter.</p>`;
+    <p class="muted small-print">Still stuck? Ask the person who gave you the app, or ask your study buddy, like “Where are my notes?”</p>`;
   helpSheet.showModal();
   helpSheet.scrollTop = 0; // on a short screen, start at the top, not at the first button
   $("#helpClose").addEventListener("click", () => helpSheet.close());
