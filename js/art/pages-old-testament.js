@@ -188,7 +188,7 @@ const sea = (chapter) =>
       someone("moses_staff_raised", 70, { y: 197, size: 116 }),
     ] },
     { from: 23, words: "Pharaoh’s army follows them into the sea with horses and chariots.", seconds: 10, parts: [backdrop("red_sea_chariots_pursue")] },
-    { from: 25, words: "God makes the chariot wheels wobble, and the soldiers can hardly drive. They say that “the LORD is fighting for them.” They want to turn back!", seconds: WOBBLE_SECONDS, parts: wheelsWobble() },
+    { from: 25, words: "God makes the chariot wheels wobble. The soldiers say that “the LORD is fighting for them,” and they want to turn back!", seconds: WOBBLE_SECONDS, parts: wheelsWobble() },
     { from: 26, words: "In the morning, Moses stretches out his hand again. The walls of water come crashing down!", seconds: RETURNS_SECONDS, parts: seaReturns() },
     { from: 28, words: "The water covers the whole army. God has saved His people.", seconds: 11, parts: [backdrop("red_sea_waters_return")] },
     { from: 31, words: "The people see how powerful the LORD is. They trust Him, and they trust Moses too.", seconds: 9, parts: [backdrop("lake_dawn"), paint(beam(180, 170)), someone("moses_staff_solemn", 92, { size: 116 }), someone("old_man_joyful", 168, { size: 104 }), someone("girl_joyful", 218, { size: 80, flip: true }), someone("young_woman_joyful_gold", 268, { size: 102, flip: true }), someone("youth_rust", 320, { size: 94, flip: true })] },
@@ -290,7 +290,7 @@ const jonah = (chapter) =>
     ] },
     { from: { "JON.1": 4 }, words: "God sends a great storm. The sailors are afraid, and Jonah knows it is because he ran away.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
     { from: { "JON.1": 5 }, words: "The sailors throw their jars and baskets into the sea, to make the ship lighter. And where is Jonah? He is fast asleep down below!", seconds: CARGO_SECONDS, parts: cargo() },
-    { from: { "JON.1": 9 }, words: "Jonah tells the sailors, “I worship the LORD, the God of the heavens, who made the sea and the dry land.” Throw me into the sea, he says, and it will grow calm.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
+    { from: { "JON.1": 9 }, words: "Jonah says he worships the LORD, “who made the sea and the dry land.” Throw me in, he says, and the sea will grow calm.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
     { from: { "JON.1": 13 }, words: "The sailors do not want to do that. They row as hard as they can! But the storm only gets worse.", seconds: STORM_SECONDS, parts: rowing() },
     { from: { "JON.1": 15 }, words: "So they pick Jonah up and throw him into the sea. And the wild sea grows calm!", seconds: OVERBOARD_SECONDS, parts: jonahOverboard() },
     { from: { "JON.1": 16 }, words: "The sailors see how great the LORD is, and they make promises to Him.", seconds: 9, parts: [
