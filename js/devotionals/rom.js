@@ -1,0 +1,34 @@
+// Romans: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
+export default {
+  8: {
+    think: [
+      { about: "Everyday life", ask: "What would you add to Paul's list?" },
+      {
+        about: "Prayer",
+        ask: "Paul says that when we don't know what to pray, the Spirit prays for us (verse 26). When have you run out of words?",
+      },
+    ],
+    title: "Nothing on the list",
+    verse: "38-39",
+    quote:
+      "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.",
+    read: "Paul makes a long list of things that people are afraid of. He has met some of them himself: trouble, hunger, danger. He doesn't say that they won't come. He says what they can't do.",
+    reflect: "Which line in this chapter would you want to remember on a bad day?",
+    extra: [{ about: "Nature", ask: "Paul pictures all creation groaning and waiting. Where do you see that?" }],
+  },
+  12: {
+    think: [
+      {
+        about: "Everyday life",
+        ask: "Which is harder for you: being glad with someone who got what you wanted, or sitting with someone who is sad?",
+      },
+      { about: "Online", ask: "“Do not repay anyone evil for evil.” How would that change what people post?" },
+    ],
+    title: "What love looks like on Tuesday",
+    verse: "15",
+    quote: "Rejoice with those who rejoice; weep with those who weep.",
+    read: "After eleven chapters of deep teaching, Paul turns to daily life in short, plain lines. Share. Be patient. Open your home. Live at peace, “if it is possible on your part.”",
+    reflect: "Pick one short line from verses 9 to 18. What would it look like for you this week?",
+    extra: [{ about: "At work or church", ask: "Paul says that we have different gifts. What do people come to you for?" }],
+  },
+};

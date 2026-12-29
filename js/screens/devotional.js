@@ -8,7 +8,7 @@
 // Answers save by themselves as journal-style entries of their own kind ("devotion"), one for each
 // question, so they back up and sync like everything else. The journal passcode covers them. They stay
 // out of the Journal and Notes lists unless someone adds a copy there.
-import { devotionalFor, loadDevotionals } from "../content/devotionals.js";
+import { devotionalFor, loadDevotionals, studyGuide } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { undoLine } from "./delete-line.js";
@@ -138,7 +138,7 @@ function devotionalHtml(ref, d, { close, locked }) {
     ${show({ about: "To reflect on", ask: d.reflect })}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>More questions, if you'd like them</summary>${d.extra.map(show).join("")}
-      <p class="dv-more"><b>Go further:</b> ${d.more.map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
+      <p class="dv-more"><b>Go further:</b> ${[...(d.more || []), studyGuide(keyRef(ref).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
       <p class="dv-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></details>
     <div class="dv-end">${locked ? "" : ENDING}</div>`;
 }

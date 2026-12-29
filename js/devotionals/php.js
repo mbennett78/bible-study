@@ -12,7 +12,10 @@ export default {
         },
         ask: "Paul names worry, and then gives it somewhere to go. What do you usually do with yours? Who could you talk to?",
       },
-      { about: "Everyday life", ask: "Look back at what you watched, read and listened to this week. How much of it would fit the list in verse 8?" },
+      {
+        about: "Everyday life",
+        ask: "Look back at what you watched, read and listened to this week. How much of it would fit the list in verse 8?",
+      },
     ],
     title: "Something he learned",
     verse: "11",
@@ -32,8 +35,6 @@ export default {
       },
       { about: "Enough", ask: "What is one thing you have right now that is enough?" },
     ],
-    more: [
-      { who: "BibleProject", what: "Guide to Philippians", url: "https://bibleproject.com/guides/book-of-philippians/" },
-    ],
+    more: [{ who: "BibleProject", what: "Guide to Philippians", url: "https://bibleproject.com/guides/book-of-philippians/" }],
   },
 };
