@@ -12,7 +12,10 @@ export default {
         },
         ask: "Daniel's rivals searched his work for something wrong and found nothing. Who do you trust like that? What did they do to earn it?",
       },
-      { about: "Everyday life", ask: "The king is talked into signing an order, then wishes he hadn't. What helps you slow down before you say yes?" },
+      {
+        about: "Everyday life",
+        ask: "The king is talked into signing an order, then wishes he hadn't. What helps you slow down before you say yes?",
+      },
     ],
     title: "Just as he had done before",
     verse: "10",
@@ -20,7 +23,10 @@ export default {
     read: "Daniel didn't start praying because of the lions. He prayed on the day the order was signed the same way he had prayed on the quiet days before it. When trouble came, the habit was already there.",
     reflect: "What do you do on ordinary days that would help hold you up on a hard one?",
     extra: [
-      { about: "Movies and books", ask: "Think of a story where someone keeps doing what they believe is right, even when it costs them. How are they like Daniel? How are they different?" },
+      {
+        about: "Movies and books",
+        ask: "Think of a story where someone keeps doing what they believe is right, even when it costs them. How are they like Daniel? How are they different?",
+      },
       { about: "Thanks", ask: "Daniel gave thanks on a frightening day. What could you give thanks for today?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Daniel", url: "https://bibleproject.com/guides/book-of-daniel/" }],

@@ -3,7 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { BOOK_BY_ID } from "../../js/core/books.js";
-import { DEVOTIONAL_BOOKS, devotionalFor, loadDevotionals } from "../../js/content/devotionals.js";
+import {
+  DEVOTIONAL_BOOKS,
+  DEVOTIONAL_CHAPTERS,
+  devotionalFor,
+  loadDevotionals,
+} from "../../js/content/devotionals.js";
 
 const words = (t) => t.split(/\s+/).length;
 
@@ -17,12 +22,12 @@ test("the list of books matches the files", () => {
 test("every devotional is complete, short and sourced", async () => {
   for (const book of DEVOTIONAL_BOOKS) {
     await loadDevotionals(book);
-    let found = 0;
+    const found = [];
     for (let ch = 1; ch <= BOOK_BY_ID[book].chapters; ch++) {
       const d = devotionalFor(book, ch),
         at = `${book} ${ch}`;
       if (!d) continue;
-      found++;
+      found.push(ch);
       assert.equal(d.think.length, 2, `${at}: two thought questions`);
       assert.ok(d.extra.length <= 2, `${at}: at most two more`);
       const rows = [...d.think, ...d.extra],
@@ -40,10 +45,10 @@ test("every devotional is complete, short and sourced", async () => {
           assert.ok(blip.url.startsWith("https://"), `${at}: a blip needs its link`);
           assert.ok(words(blip.text) <= 50, `${at}: too long: ${blip.text}`);
         }
-      for (const m of d.more)
+      for (const m of d.more || [])
         assert.ok(m.who && m.what && m.url.startsWith("https://"), `${at}: a link is missing a part`);
     }
-    assert.ok(found, `${book}: its file has no chapters`);
+    assert.deepEqual(DEVOTIONAL_CHAPTERS[book], found, `${book}: its list of chapters`);
   }
 });
 
