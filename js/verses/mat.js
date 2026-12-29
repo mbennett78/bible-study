@@ -628,7 +628,7 @@ export default {
         ["mhenry", "\"We may take great encouragement in looking upward to God, when round about us we see nothing but what is discouraging.\""],
         ["spurgeon", "\"Jesus had constant fellowship with His Father.\""],
       ],
-      today: [{ who: "Ray Comfort", say: "Comfort names Jesus himself as the greatest example of thankfulness, and points to this prayer to the Father.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }],
+      today: [{ who: "Ray Comfort", say: "Comfort names Jesus Himself as the greatest example of thankfulness, and points to this prayer to the Father.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }],
     },
     { v: [28, 30], head: "Come to Me",
       text: "This may be the kindest invitation in the Bible. He is speaking to people worn out by rules, work, guilt or worry. A yoke joined two animals to pull together, so we don't carry it alone.",

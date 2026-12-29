@@ -355,7 +355,7 @@ export default {
         ["moody", "\"Faith seems to be as feeble as a wall of waters.\""],
         ["gill", "The people \"believed his promises, and the fulfilment of them.\""],
       ],
-      today: [{ who: "David Jeremiah", say: "No one could have guessed that God would open a road through the sea. Jeremiah says God is able to act for his people in ways that have never been seen before.", url: "https://www.davidjeremiah.org/magazine/article/i-didnt-see-that-coming-236" }, { who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
+      today: [{ who: "David Jeremiah", say: "No one could have guessed that God would open a road through the sea. Jeremiah says God is able to act for His people in ways that have never been seen before.", url: "https://www.davidjeremiah.org/magazine/article/i-didnt-see-that-coming-236" }, { who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
     },
   ],
   15: [

@@ -294,7 +294,7 @@ export default {
       old: [
         ["gill", "God doesn't choose the way we do. \"Man only sees what is without, but the Lord sees what is within.\""],
       ],
-      today: [{ who: "Max Lucado", say: "People looked past the youngest son, and God saw a heart that was seeking him. Lucado says the same Father knows your heart and has a place for you.", url: "https://maxlucado.com/listen/your-father-knows-your-heart/" }, { who: "Willard Winter", say: "God knows why we do things. That matters much more to Him than how we look.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel16.pdf" }],
+      today: [{ who: "Max Lucado", say: "People looked past the youngest son, and God saw a heart that was seeking Him. Lucado says the same Father knows your heart and has a place for you.", url: "https://maxlucado.com/listen/your-father-knows-your-heart/" }, { who: "Willard Winter", say: "God knows why we do things. That matters much more to Him than how we look.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel16.pdf" }],
     },
     { v: [14, 23], head: "Music for a troubled king",
       text: "Saul is often upset now. David comes to play the harp for him, and it helps. Neither of them knows what is coming.",
@@ -312,7 +312,6 @@ export default {
         ["mhenry", "David wanted \"to assert the honour of God and Israel.\""],
         ["meyer", "\"The living God was a reality to him.\""],
       ],
-      today: [{ who: "Max Lucado", say: "He counts David's thoughts in this story: nine about God, two about Goliath. Look at God first, he says, and let your blessings outnumber your complaints.", url: "https://maxlucado.com/listen/how-to-face-your-giants/" }],
     },
     { v: [31, 40], head: "Five smooth stones",
       text: "Saul's armor doesn't fit. David takes what he knows how to use. God helped him with a lion and a bear, so He will help him now.",
@@ -327,7 +326,7 @@ export default {
       old: [
         ["gill", "God \"can save as well without them as with them.\""],
       ],
-      today: [{ who: "Max Lucado", say: "Nobody who trusts God faces a giant alone, he says. When doubts get loud about the size of the trouble, listen for God's reassurance.", url: "https://maxlucado.com/listen/the-battle-belongs-to-the-lord/" }, { who: "Max Lucado", say: "David says little about Goliath and a lot about God. By his count it's nine thoughts about God to two about the giant.", url: "https://maxlucado.com/listen/first-and-most/" }],
+      today: [{ who: "Max Lucado", say: "David says little about Goliath and a lot about God. By his count it's nine thoughts about God to two about the giant.", url: "https://maxlucado.com/listen/first-and-most/" }],
     },
   ],
   18: [

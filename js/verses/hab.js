@@ -48,7 +48,7 @@ export default {
       old: [
         ["gill", "God gives strength to our \"faith, hope, love, patience.\""],
       ],
-      today: [{ who: "Alistair Begg", say: "Habakkuk's joy holds even when everything around him fails, Begg says, because God's work and his power to save are reason enough to rejoice.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/26/2025/" }, { who: "Mark Copeland", say: "He calls this one of the greatest expressions of faith anywhere.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_18.htm" }],
+      today: [{ who: "Alistair Begg", say: "Habakkuk's joy holds even when everything around him fails, Begg says, because God's work and His power to save are reason enough to rejoice.", url: "https://www.truthforlife.org/devotionals/alistair-begg/11/26/2025/" }, { who: "Mark Copeland", say: "He calls this one of the greatest expressions of faith anywhere.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_18.htm" }],
     },
   ],
 };

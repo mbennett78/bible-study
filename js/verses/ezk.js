@@ -185,7 +185,7 @@ export default {
       old: [
         ["jfb", "\"The departure of the symbol of God's presence from the temple.\""],
       ],
-      today: [{ who: "Mark Scott", say: "God's glory leaves the temple before the city falls. Scott says God does not stay where he is not wanted, and urges readers to treasure his presence.", url: "https://christianstandard.com/2022/08/august-28-gods-glory-departs/" }, { who: "Bob Utley", say: "Losing the building was hard. God leaving it was much worse.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
+      today: [{ who: "Mark Scott", say: "God's glory leaves the temple before the city falls. Scott says God does not stay where He is not wanted, and urges readers to treasure His presence.", url: "https://christianstandard.com/2022/08/august-28-gods-glory-departs/" }, { who: "Bob Utley", say: "Losing the building was hard. God leaving it was much worse.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
   ],
   11: [

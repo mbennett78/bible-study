@@ -1235,7 +1235,7 @@ export default {
         ["rotherham", "\"In no case are we debarred from recognising his hand.\""],
         ["moody", "\"Till the end of the creature is reached, men will not seek the Creator.\""],
       ],
-      today: [{ who: "Wes McAdams", say: "The hungry, the bound, the perishing and the storm-tossed each have a before and after. He says people God has rescued should thank him out loud.", url: "https://www.radicallychristian.com/p/psalm-107" }, { who: "Bob Utley", say: "Israel's story here can be anyone's story: trouble, a cry for help, and a rescue.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Wes McAdams", say: "The hungry, the bound, the perishing and the storm-tossed each have a before and after. He says people God has rescued should thank Him out loud.", url: "https://www.radicallychristian.com/p/psalm-107" }, { who: "Bob Utley", say: "Israel's story here can be anyone's story: trouble, a cry for help, and a rescue.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [23, 43], head: "In a storm at sea",
       text: "Sailors were so scared that they shook. God made the storm quiet and brought them safely home.",
