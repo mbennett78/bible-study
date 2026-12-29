@@ -103,6 +103,7 @@ export const STORY_BOOKS = [
   ["Paul’s shipwreck", "ACT 27-28"],
   ["Paul writes to Timothy", "2TI 1, 2TI 3-4", 1],
   ["A letter about a friend", "PHM 1"],
+  ["A letter from James", "JAS 1-3, JAS 5"],
   ["The Lamb and the scroll", "REV 4-5, REV 7", 1],
   ["What John saw in heaven", "REV 1, REV 21-22"],
 ];
