@@ -17,6 +17,7 @@ import { applyInvite, readInviteCode } from "./invite.js";
 import { GRAPHICS, LOOKS, LOOK_GROUPS, lookTilesHtml, pictureChoice, wireLookTiles } from "./looks.js";
 import { showView } from "./navigation.js";
 import { setBuddyName } from "./quick-menu.js";
+import { startSimply } from "./read-modes.js";
 import { openChapter } from "./reader.js";
 import { RESET_KEY, STARTER_KEY, flag, passwordProblem } from "./sign-in.js";
 import { updatePathBits } from "./study-paths.js";
@@ -98,6 +99,7 @@ export function openSetup(at = 0) {
 // Finishes setup, or skips it for now, and goes Home. The first time it's finished, asks about a tour.
 function closeSetup(finished) {
   const firstTime = finished && !store.get("setup").done;
+  if (!store.get("setup").done) startSimply();
   if (finished) setupSet({ done: true, look: true });
   else setupSet({ skipped: true });
   $("#setup").close();

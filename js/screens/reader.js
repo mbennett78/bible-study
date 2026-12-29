@@ -308,9 +308,11 @@ export function setReadMode(mode) {
 
 // The way they are reading now. The For kids look has no split screen, so someone who chose it in
 // another look reads the Animated Bible here, and finds the split screen again when they go back.
+// Someone new who hasn't picked a way to read gets the Animated Bible there too, for the pictures.
 export function readingMode() {
   const mode = store.get("readMode");
-  return mode === "split" && isKidsLook() ? "study" : mode;
+  const notForKids = mode === "split" || (mode === "plain" && store.get("startedPlain"));
+  return notForKids && isKidsLook() ? "study" : mode;
 }
 
 // Matches the page to the way they are reading.
