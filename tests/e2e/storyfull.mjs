@@ -277,7 +277,7 @@ async function gentler() {
     );
   await page.click(".sb-main");
   check("Gentler picture: not offered on other pages", !(await button.isVisible()));
-  for (let i = 0; i < 4 && !(await button.isVisible()); i++) {
+  for (let i = 0; i < 20 && !(await button.isVisible()); i++) {
     await page.click('.sb-turn [data-turn="1"]');
     await page.waitForTimeout(300);
   }

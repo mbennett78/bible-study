@@ -5,6 +5,7 @@ import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-f
 import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm } from "./noah-and-the-ark.js";
 import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
+import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
@@ -14,6 +15,7 @@ const from = (dx, by = 45) => ({ "0": [dx], [`${by}-100`]: [0] });
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
+const HOPS = { at: { "0-14": [0, 0], 18: [0, -8], "22-40": [0, 0], 44: [0, -7], "48-70": [0, 0], 74: [0, -8], "78-100": [0, 0] } }; // small jumps for joy
 const town = () => backdrop("ancient_city_street");
 
 // Six days of making (Genesis 1): light, sky, land and plants, sun, moon and stars, fish and birds,
@@ -21,14 +23,26 @@ const town = () => backdrop("ancient_city_street");
 // Soft mist lying across the scene at height y.
 const mist = (y, light) => shaded([["#fff", light], ["#fff", 0]], (soft) => `${[[60, 130, 16], [200, 160, 13], [330, 120, 18]].map(([x, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${soft}"/>`).join("")}`, { round: true });
 const creation = (chapter) =>
-  storybook(chapter, "making", "Light shines over dark waters. Then come the sky, the land and the trees, the sun, moon and stars, the fish and the birds, and all the animals.", [
+  storybook(chapter, "making", "Light shines over dark waters. Then come the sky, the land and the trees, the sun, moon and stars, the fish and the birds, and all the animals. Last of all, God makes people.", [
     { from: 1, words: "In the beginning everything is dark, and there is only deep water. The Spirit of God is there, over the waters.", seconds: 10, parts: [backdrop("creation_waters_spirit_hovering"), paint(mist(92, 0.2), { loop: "drift" })] },
-    { from: 3, words: "God says, “Let there be light,” and there is light. He separates the light from the darkness.", seconds: 9, parts: [backdrop("creation_day1_light")] },
-    { from: 6, words: "God makes the sky, with waters below it and waters above it.", seconds: 9, parts: [backdrop("creation_day2_sky_waters"), paint(mist(24, 0.3), { loop: "drift" }), paint(mist(176, 0.22), { loop: "float" })] },
-    { from: 9, words: "God makes the dry land and the sea, and all the plants and trees.", seconds: 9, parts: [backdrop("creation_day3_land_plants")] },
-    { from: 14, words: "God makes the sun, the moon and the stars.", seconds: 9, parts: [backdrop("creation_day4_lights")] },
-    { from: 20, words: "God fills the sea with fish and the sky with birds.", seconds: 10, parts: [backdrop("creation_day5_fish_birds")] },
-    { from: 24, words: "God makes all the animals, and He makes people. Everything He made is very good.", seconds: 12, parts: [backdrop("creation_day6_animals_people")] },
+    { from: 3, words: "God says, “Let there be light,” and there is light!", seconds: LIGHT_SECONDS, parts: lightComes() },
+    { from: 4, words: "God sees that the light is good. He calls the light “day,” and He calls the darkness “night.” That is the very first day.", seconds: 10, parts: [backdrop("creation_day1_light"), paint(mist(150, 0.18), { loop: "drift" })] },
+    { from: 6, words: "On the second day, God makes the sky, with waters below it and waters above it.", seconds: 9, parts: [backdrop("creation_day2_sky_waters"), paint(mist(24, 0.3), { loop: "drift" }), paint(mist(176, 0.22), { loop: "float" })] },
+    { from: 9, words: "On the third day, God gathers the water into one place, and up comes the dry land! He calls the land “earth” and the water “seas.”", seconds: LAND_SECONDS, parts: landRises() },
+    { from: 11, words: "Then God tells the land to grow plants. Up come trees with fruit, and grain, and flowers!", seconds: GROW_SECONDS, parts: plantsGrow() },
+    { from: 12, words: "Every plant has its own kind of seed, so that more can grow. God sees that it is good.", seconds: 9, parts: [backdrop("creation_day3_land_plants")] },
+    { from: 14, words: "On the fourth day, God makes the sun, the moon and the stars.", seconds: 9, parts: [backdrop("creation_day4_lights")] },
+    { from: 17, words: "The big light shines in the day, and the smaller light shines at night. They help us count the days and the years.", seconds: DAY_SECONDS, parts: dayAndNight() },
+    { from: 20, words: "On the fifth day, God fills the sea with fish and the sky with birds.", seconds: 10, parts: [backdrop("creation_day5_fish_birds")] },
+    { from: 22, words: "God blesses them. He wants fish to fill the sea, and birds to fill the earth. Splash!", seconds: LEAP_SECONDS, parts: fishAndBirds() },
+    { from: 24, words: "On the sixth day, God makes the animals: big ones, little ones, and even the ones that crawl on the ground.", seconds: 11, parts: [
+      backdrop("green_pasture"), put("camel", 58, 166, 92, { loop: "breathe" }), put("cow", 148, 172, 84, { loop: "breathe", wait: 2 }), put("lion_calm", 246, 172, 90, { loop: "breathe", wait: 1 }), put("donkey", 322, 172, 88, { flip: true, loop: "breathe", wait: 3 }),
+      put("lamb", 104, 198, 48, HOPS), put("fox", 196, 198, 50, { loop: "breathe", wait: 1 }), put("goat", 292, 200, 54, { flip: true, loop: "breathe", wait: 2 }),
+    ] },
+    { from: 26, words: "Then God makes people, a man and a woman. He makes them in His own image, and He blesses them.", seconds: 12, parts: [backdrop("creation_day6_animals_people")] },
+    { from: 29, words: "God gives them plants and fruit to eat. He looks at everything He has made, and it is very good!", seconds: 11, parts: [
+      backdrop("green_pasture"), paint(beam(180, 230)), put("fruit_tree", 82, 178, 128, { loop: "sway" }), put("fig_tree", 278, 178, 122, { loop: "sway", wait: 2 }), put("wheat_and_barley", 176, 184, 82, { loop: "sway", wait: 1 }), put("wildflowers", 136, 200, 48, { loop: "sway" }), put("lamb", 218, 200, 48, HOPS),
+    ] },
   ]);
 
 // Noah and the ark (6:5-8:19). Everyone does wrong, but Noah walks with God. He builds, loads food, and
@@ -37,7 +51,6 @@ const creation = (chapter) =>
 const pair = (name, x, y, size) => [0, 1].map((n) => put(name, x + n * size * 0.42, y + n * 5, size, { loop: "breathe", wait: x * 0.03 + n }));
 // Day, then evening, again and again.
 const mornings = { "0-14": [0, 0, 0], "24-38": [0, 0, 1], "48-62": [0, 0, 0], "76-100": [0, 0, 1] };
-const HOPS = { at: { "0-14": [0, 0], 18: [0, -8], "22-40": [0, 0], 44: [0, -7], "48-70": [0, 0], 74: [0, -8], "78-100": [0, 0] } }; // small jumps for joy
 const noah = (chapter) =>
   storybook(chapter, "ark", "Noah builds a great ark. His family loads food, and the animals come two by two. Rain clouds roll in and the ark floats on the flood, safe. A dove brings an olive leaf. Then Noah, his family and the animals come out onto dry ground.", [
     { from: { "GEN.6": 5 }, words: "Long ago, people everywhere are doing bad things, all the time. They hurt each other, and it makes God very sad.", seconds: 10, parts: [
@@ -397,13 +410,39 @@ const lions = (chapter) =>
 // The serpent's tongue flicks in and out now and then.
 const tongue = `<path class="pb-tongue" d="M253.6 32.4 l -1.6 3.6 l -2 1.4 m 2 -1.4 l .4 2.4" fill="none" stroke="#b3262a" stroke-width=".9" stroke-linecap="round"/>`;
 const fall = (chapter) =>
-  storybook(chapter, "hiding", "In the garden, a serpent tricks Eve, and she and Adam eat the fruit God told them not to eat. They cover themselves with fig leaves. Now they are afraid, and they hide among the trees. God comes and calls to them.", [
-    { from: 1, words: "A serpent talks to Eve. He tricks her about the fruit God told them not to eat.", seconds: 10, parts: [backdrop("eden_serpent"), paint(tongue)] },
-    { from: 6, words: "Eve eats the fruit, and so does Adam. Now they know they have no clothes, and they cover themselves with fig leaves.", seconds: 11, parts: [backdrop("eden_after_fall", { hush: true })] },
-    { from: 8, words: "Now they are afraid, and they hide among the trees. God calls to them.", seconds: 13, parts: [
-      backdrop("hills_dusk"), put("tree_grove", 60, 176, 130, { loop: "sway" }), put("tree_grove", 316, 172, 120, { loop: "sway", wait: 2 }), paint(beam(60, 120), { at: shows(30, 60) }),
-      someone("adam_sad", 164, { ...air, size: 100 }), someone("eve_sad", 226, { ...air, size: 98 }), put("tree_grove", 196, 206, 92, air), put("grass", 130, 202, 74, { ...air, loop: "sway" }), put("grass", 264, 202, 74, { ...air, loop: "sway", wait: 2 }),
+  storybook(chapter, "hiding", "In the garden, a serpent tricks Eve, and she and Adam eat the fruit God told them not to eat. They cover themselves with fig leaves, and they hide. God comes and calls to them. He makes them clothes, and they have to leave the garden.", [
+    { from: 1, words: "The serpent is trickier than all the other animals. “Did God really say, ‘You must not eat from any tree in the garden?’” he asks the woman.", seconds: 11, parts: [
+      backdrop("garden_eden_four_rivers"), put("fruit_tree", 262, 186, 166, { loop: "sway" }), put("serpent", 246, 200, 66, { loop: "sway", wait: 1 }), someone("eve_bare", 118, { size: 114 }), put("tree_grove", 118, 212, 112, air),
     ] },
+    { from: 2, words: "“We may eat the fruit of the trees of the garden,” she says. But God has told them not to eat from the tree in the middle, or they will die.", seconds: 11, parts: [
+      backdrop("garden_eden_four_rivers"), put("serpent", 292, 196, 82, { loop: "sway" }), someone("eve_bare", 126, { size: 120 }), put("tree_grove", 126, 212, 112, air), put("wildflowers", 206, 200, 54, { loop: "sway" }),
+    ] },
+    { from: 4, words: "“You will not surely die,” the serpent says. That is a lie! He tells her that the fruit will make her like God.", seconds: 10, parts: [backdrop("eden_serpent"), paint(tongue)] },
+    { from: 6, words: "The fruit looks so good. Eve takes some and eats it. She gives some to Adam, and he eats it too.", seconds: 10, parts: [
+      backdrop("garden_eden_four_rivers"), put("fruit_tree", 60, 184, 158, { loop: "sway" }), someone("eve_with_fruit", 158, { size: 116 }), someone("adam_bare", 262, { size: 118, flip: true }), put("tree_grove", 158, 225, 112, air), put("tree_grove", 262, 212, 112, air),
+    ] },
+    { from: 7, words: "Right away, everything feels different. They see that they have no clothes on, so they sew fig leaves together to cover themselves.", seconds: 11, parts: [backdrop("eden_after_fall", { hush: true })] },
+    { from: 8, words: "Then they hear God in the garden. They are afraid, and they hide among the trees.", seconds: 13, parts: [
+      backdrop("hills_dusk"), put("tree_grove", 60, 176, 130, { loop: "sway" }), put("tree_grove", 316, 172, 120, { loop: "sway", wait: 2 }), paint(beam(60, 120), { at: shows(30, 60) }),
+      someone("adam_sad", 164, { ...air, size: 100 }), someone("eve_empty_hands_sad", 226, { ...air, size: 98 }), put("tree_grove", 196, 206, 92, air), put("grass", 130, 202, 74, { ...air, loop: "sway" }), put("grass", 264, 202, 74, { ...air, loop: "sway", wait: 2 }),
+    ] },
+    { from: 9, words: "“Where are you?” God calls. Adam says that he was afraid, so he hid.", seconds: 11, parts: [
+      backdrop("hills_dusk"), put("tree_grove", 60, 176, 130, { loop: "sway" }), put("tree_grove", 316, 172, 120, { loop: "sway", wait: 2 }), paint(beam(180, 170)), someone("adam_sad", 150, { size: 116 }), someone("eve_empty_hands_sad", 226, { size: 112 }), put("grass", 270, 202, 66, { ...air, loop: "sway" }),
+    ] },
+    { from: 11, words: "God asks if they ate from the tree. Adam says Eve gave him the fruit. Eve says, “The serpent deceived me.”", seconds: 11, parts: [
+      backdrop("hills_dusk"), paint(beam(140, 170)), someone("adam_sad", 96, { size: 116 }), someone("eve_empty_hands_sad", 176, { size: 112 }), put("serpent", 292, 198, 70, { loop: "sway" }),
+    ] },
+    { from: 14, words: "God tells the serpent that it will crawl in the dust from now on. One day, a child from the woman’s family will crush its head.", seconds: 11, parts: [
+      backdrop("desert_dusk"), paint(beam(180, 150)), put("serpent", 180, 198, 92, { loop: "sway" }), put("stones_bare", 62, 200, 70), put("grass", 300, 202, 66, { loop: "sway" }),
+    ] },
+    { from: 17, words: "Now life will be harder, God tells them. Thorns will grow, and Adam will have to work hard for their food.", seconds: 10, parts: [
+      backdrop("desert_road_dawn"), someone("adam_sad", 142, { size: 116 }), someone("eve_empty_hands_sad", 214, { size: 112 }), put("grass", 62, 200, 78, { loop: "sway" }), put("grass", 292, 200, 82, { loop: "sway", wait: 2 }), put("stones_bare", 330, 202, 62),
+    ] },
+    { from: 21, words: "But God still takes care of them. He makes warm clothes of animal skin for Adam and Eve, and He dresses them.", seconds: 11, parts: [
+      backdrop("green_pasture"), paint(beam(180, 190)), someone("adam_skins", 142, { size: 120 }), someone("eve_skins", 220, { size: 116 }),
+    ] },
+    { from: 23, words: "Then Adam and Eve have to leave the beautiful garden. God sends them out to work the ground.", seconds: SWORD_SECONDS, parts: theyLeave() },
+    { from: 24, words: "God puts angels called cherubim by the garden, with a sword of fire that turns every way. They guard the way to the tree of life.", seconds: SWORD_SECONDS, parts: guardedGarden() },
   ]);
 
 // Noah builds an altar (8:20), and God's bow in the cloud is the sign of His promise (9:12-16).
@@ -784,20 +823,61 @@ const bones = (chapter) =>
 // God rests on the seventh day (Genesis 2:1-3). He plants a garden and puts the man there, and Adam names
 // the animals (2:8, 15, 19-20). God makes the woman, and brings her to him (2:21-23).
 const eden = (chapter) =>
-  storybook(chapter, "eden", "God rests, for all His work is done. He plants a garden in Eden and puts Adam there to take care of it. Adam names the animals. Then God makes Eve, so Adam is not alone.", [
-    { from: 1, words: "God has finished making everything. On the seventh day He rests.", seconds: 10, parts: [backdrop("creation_day7_rest")] },
+  storybook(chapter, "eden", "God rests, for all His work is done. He makes a man and plants a garden in Eden for him to take care of. Adam names the animals. Then God makes Eve, so Adam is not alone.", [
+    { from: 1, words: "God has finished making everything. On the seventh day He rests, and He makes that day special.", seconds: 10, parts: [backdrop("creation_day7_rest")] },
+    { from: 7, words: "God forms the first man out of dust from the ground. He breathes life into him, and the man is alive!", seconds: DUST_SECONDS, parts: dustToMan() },
     { from: 8, words: "God plants a garden in Eden. It has every kind of beautiful tree, and a river that divides into four.", seconds: 10, parts: [backdrop("garden_eden_four_rivers")] },
-    { from: 15, words: "God puts Adam in the garden to take care of it. God brings the animals to him, and Adam names them all.", seconds: 11, parts: [backdrop("garden_eden_four_rivers"), put("fruit_tree", 40, 168, 120, { loop: "sway" }), someone("adam", 132, { size: 108 }), put("tree_grove", 132, 214, 74, air), put("camel", 226, 172, 84, { flip: true, loop: "breathe" }), put("lamb", 196, 198, 48, { flip: true, loop: "breathe", wait: 2 }), put("cow", 310, 178, 82, { flip: true, loop: "breathe", wait: 1 }), put("fox", 266, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
-    { from: 18, words: "God says it is not good for Adam to be alone, so He makes Eve.", seconds: 10, parts: [backdrop("adam_eve_eden")] },
+    { from: 9, words: "Two special trees grow in the middle. One is the tree of life. The other is the tree of the knowledge of good and evil.", seconds: 11, parts: [
+      together([backdrop("garden_eden_four_rivers")], { around: [172, 48], at: { "0-10": [0, 0, 1, 1], "70-100": [0, 0, 1, 1.75] }, held: [0, 0, 1, 1.75] }),
+    ] },
+    { from: 15, words: "God puts the man in the garden to take care of it.", seconds: 10, parts: [
+      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }), put("vegetable_basket", 296, 196, 48),
+    ] },
+    { from: 16, words: "“You may eat freely from every tree of the garden,” God tells him. But there is one tree he must not eat from: the tree of the knowledge of good and evil.", seconds: 12, parts: [
+      backdrop("garden_eden_four_rivers"), paint(beam(112, 130)), someone("adam_bare", 112, { size: 114 }), put("tree_grove", 112, 212, 112, air), put("fruit_tree", 268, 188, 156, { loop: "sway" }),
+    ] },
+    { from: 19, words: "God brings the animals and the birds to Adam, to see what he will call them. Adam gives every one of them a name!", seconds: 11, parts: [backdrop("garden_eden_four_rivers"), put("fruit_tree", 40, 168, 120, { loop: "sway" }), someone("adam_bare", 132, { size: 108 }), put("tree_grove", 132, 212, 108, air), put("camel", 226, 172, 84, { flip: true, loop: "breathe" }), put("lamb", 196, 198, 48, { flip: true, ...HOPS }), put("cow", 310, 178, 82, { flip: true, loop: "breathe", wait: 1 }), put("fox", 266, 199, 50, { flip: true, loop: "breathe", wait: 3 }), put("dove", 176, 74, 34, { loop: "float" })] },
+    { from: 21, words: "But not one of them is the right helper for Adam. So God makes him fall into a deep sleep. He takes one of Adam’s ribs, and from it He makes a woman.", seconds: 12, parts: [
+      backdrop("garden_eden_four_rivers"), paint(shadow(0.32)), paint(beam(190, 150)), put("adam_asleep", 150, 200, 108, { ...air, loop: "breathe" }), put("tree_grove", 208, 214, 92, air), put("tree_grove", 280, 218, 78, air), put("grass", 86, 210, 52, { ...air, loop: "sway" }), put("wildflowers", 280, 202, 54, { loop: "sway" }),
+    ] },
+    { from: 22, words: "God brings her to Adam, and Adam is so glad! “This is now bone of my bones and flesh of my flesh,” he says.", seconds: 10, parts: [backdrop("adam_eve_eden")] },
   ]);
 
 // Cain and Abel bring gifts to God, and Cain is angry (Genesis 4:3-7). He takes his brother's life, and God
 // calls to him (4:8-10). Seth is born (4:25).
 const cain = (chapter) =>
-  storybook(chapter, "cain", "Two brothers, Cain and Abel, bring gifts to God. Cain is jealous and very angry, and he does a terrible thing to his brother. God asks him where Abel is. Later God gives Adam and Eve another son, Seth.", [
-    { from: 1, words: "Cain and Abel bring gifts to God. God is pleased with Abel’s gift but not with Cain’s, and Cain is very angry.", seconds: 11, parts: [backdrop("cain_abel_offerings")] },
-    { from: 8, words: "Cain takes his brother’s life. God asks him, “Where is your brother Abel?”", seconds: 10, parts: [backdrop("cain_abel_aftermath", { hush: true })], gentle: [backdrop("green_pasture", { hush: true })] },
+  storybook(chapter, "cain", "Adam and Eve have two sons, Cain and Abel. The brothers bring gifts to God. Cain is very angry, and he does a terrible thing to his brother. God asks him where Abel is, and Cain has to go away. Later God gives Adam and Eve another son, Seth.", [
+    { from: 1, words: "Adam and Eve have a son, and they name him Cain. “With the help of the LORD I have brought forth a man,” Eve says. Later his brother Abel is born.", seconds: 11, parts: [
+      backdrop("green_pasture"), paint(tent(300, 168, 0.75)), someone("adam_skins", 76, { size: 118 }), someone("boy_standing", 134, { size: 76, y: 192 }), someone("samuel_boy", 176, { size: 64, y: 194 }), someone("eve_skins", 230, { size: 114 }),
+    ] },
+    { from: 2, words: "The boys grow up. Abel takes care of sheep.", seconds: 10, parts: [
+      backdrop("green_pasture"), someone("reuben", 120, { size: 118 }), put("lamb", 196, 192, 58, HOPS), put("lamb", 252, 176, 48, { flip: true, loop: "breathe", wait: 2 }), put("goat", 306, 196, 66, { flip: true, loop: "breathe", wait: 1 }), put("lamb", 50, 196, 52, { loop: "breathe", wait: 3 }),
+    ] },
+    { from: 2, words: "Cain works in the field and grows food.", seconds: 10, parts: [
+      backdrop("hill_country_olive_fig_trees"), put("wheat_and_barley", 70, 186, 104, { loop: "sway" }), put("wheat_and_barley", 286, 186, 108, { loop: "sway", wait: 2 }), someone("james_son_of_zebedee", 168, { size: 118 }), put("vegetable_basket", 226, 198, 54), put("wheat_and_barley", 334, 200, 86, { loop: "sway", wait: 1 }),
+    ] },
+    { from: 3, words: "Cain and Abel bring gifts to God. Cain brings some of his crops. Abel brings the very best of his flock. God is pleased with Abel’s gift, but not with Cain’s.", seconds: 11, parts: [backdrop("cain_abel_offerings")] },
+    { from: 5, words: "Cain is so angry that his face falls.", seconds: 9, parts: [backdrop("hills_dusk"), someone("james_son_of_zebedee_angry", 112, { size: 114, mood: "blush" }), someone("reuben", 262, { size: 112, flip: true })] },
+    { from: 6, words: "“Why are you angry?” God asks. If Cain does what is right, all will be well. But wrong is waiting for him, like something crouching at his door.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), paint(beam(180, 150)), someone("james_son_of_zebedee_angry", 180, { size: 116 })] },
+    { from: 8, words: "Cain does not listen. “Let us go out to the field,” he says to his brother Abel.", seconds: 10, parts: [
+      backdrop("wilderness_desert_road"), put("grass", 58, 198, 76, { loop: "sway" }), someone("james_son_of_zebedee_angry", 136, { size: 116 }), someone("reuben", 220, { size: 114 }), put("grass", 304, 200, 72, { loop: "sway", wait: 2 }),
+    ] },
+    { from: 8, words: "Out in the field, Cain takes his brother’s life.", seconds: 10, parts: [backdrop("cain_abel_aftermath", { hush: true })], gentle: [backdrop("green_pasture", { hush: true })] },
+    { from: 9, words: "“Where is your brother Abel?” God asks. “I do not know!” Cain answers. “Am I my brother’s keeper?”", seconds: 10, parts: [backdrop("desert_dusk"), paint(beam(180, 150)), someone("james_son_of_zebedee_angry", 180, { size: 114 })] },
+    { from: 10, words: "But God knows what Cain has done. Now the ground will not grow food for him, and he must wander from place to place.", seconds: 11, parts: [
+      backdrop("desert_dusk"), someone("james_son_of_zebedee_worried", 178, { size: 116 }), put("stones_bare", 76, 200, 82), put("grass", 292, 202, 58),
+    ] },
+    { from: 13, words: "“My punishment is greater than I can bear,” Cain says. He is afraid that someone will hurt him. So God puts a mark on him, to keep him safe.", seconds: 11, parts: [
+      backdrop("desert_dusk"), paint(beam(180, 170)), someone("james_son_of_zebedee_worried", 180, { size: 118 }),
+    ] },
+    { from: 16, words: "Cain goes away and lives in a land called Nod, east of Eden.", seconds: 10, parts: [backdrop("wilderness_desert_road"), someone("james_son_of_zebedee_worried", 236, { size: 104 })] },
+    { from: 17, words: "Cain has a son named Enoch. Then he builds a city, and he names it after his son.", seconds: 10, parts: [
+      backdrop("desert_road_dawn"), paint(house(254, 172, 0.85)), paint(house(326, 180, 0.75)), someone("james_son_of_zebedee", 88, { size: 112 }), someone("samuel_boy", 146, { size: 70, y: 192 }), put("stones_bare", 190, 200, 58),
+    ] },
     { from: 25, words: "God gives Adam and Eve another son. They name him Seth.", seconds: 10, parts: [backdrop("adam_eve_seth")] },
+    { from: 26, words: "Seth grows up and has a son named Enosh. At that time, people begin to pray to the LORD and call on His name.", seconds: 10, parts: [
+      backdrop("hills_dusk"), paint(beam(180, 230)), someone("adam_skins", 64, { size: 110, asleep: true }), someone("eve_skins", 124, { size: 106, asleep: true }), someone("young_man_kneeling_rust", 206, { size: 104 }), someone("samuel_boy", 280, { size: 72, y: 192, asleep: true }),
+    ] },
   ]);
 
 // The people are thirsty, and God tells Moses to strike the rock (Exodus 17:1-6). In the battle, Aaron and Hur
