@@ -30,6 +30,8 @@
 /* While reading, the corner lamb or donkey fits in the margin, so it never covers the words */
 body[data-view="read"] .mascot { right: env(safe-area-inset-right); }
 body[data-view="read"] .mascot .friend { width: 44px; height: 36px; }
+/* On a short screen the pull-out tabs need that margin, so the friend stays away */
+@media (max-height: 770px) { body[data-view="read"] .mascot { display: none; } }
 
 #storiesTab { min-height: 0; }
 #storiesTab .po-arrow::before { content: "📖"; font-size: 1.15rem; }

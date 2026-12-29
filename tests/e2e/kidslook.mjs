@@ -185,12 +185,21 @@ async function visit(size, viewport) {
     }),
   );
   say(
-    "the corner friend stands clear of the words",
+    "the corner friend stands clear of the words and the tabs, or stays away on a short screen",
     await page.evaluate(() => {
       const [friend, text] = ["#friendSlot svg", "#reader"].map((x) =>
         document.querySelector(x).getBoundingClientRect(),
       );
-      return friend.width > 0 && friend.left >= text.right - 1 && friend.right <= innerWidth + 1; // it sways a little
+      if (innerHeight <= 770) return !friend.width;
+      const tabs = [...document.querySelectorAll(".pull-tabs > *, #refTab")].map(
+        (x) => x.getBoundingClientRect().bottom,
+      );
+      return (
+        friend.width > 0 &&
+        friend.top >= Math.max(...tabs) &&
+        friend.left >= text.right - 1 &&
+        friend.right <= innerWidth + 1
+      ); // it sways a little
     }),
   );
   // Reference & Resources is in both ways of reading; the story books go with the Animated Bible
