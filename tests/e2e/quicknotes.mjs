@@ -204,6 +204,7 @@ async function run([label, viewport]) {
     await page.evaluate((y) => scrollTo(0, y), spot);
     await page.waitForTimeout(100);
     await view(v);
+    await page.waitForTimeout(400); // the menus slide back in first
     says(`${v}: ✕ Close is in reach`, await inReach("#pageClose"));
     await page.click("#pageClose");
     await page.waitForTimeout(400);

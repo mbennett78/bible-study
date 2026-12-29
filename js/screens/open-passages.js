@@ -53,6 +53,8 @@ export function tabVerse(book, chapter, v) {
 // Where a passage is in the tabs, or -1 when it isn't open.
 export const tabFor = (t, book, chapter) => t.list.findIndex((x) => x.book === book && x.chapter === chapter);
 
+export const isOpenPassage = ({ book, chapter }) => tabFor(passTabs(), book, chapter) >= 0;
+
 // Makes this passage the open tab, adding it beside the others if it isn't there yet.
 export function addTab(book, chapter, verse = 0) {
   const t = passTabs(),
@@ -128,7 +130,7 @@ async function switchPassageTab(i) {
   const t = passTabs();
   if (!t.list[i]) return;
   if (i === t.at) {
-    if ($("#view-read").hidden) goToPlace(); // from a Bible study page: back to the reading
+    if ($("#view-read").hidden) goToPlace({ fresh: true }); // from a Bible study page: back to the reading
     return;
   }
   t.at = i;
