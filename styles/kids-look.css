@@ -6,6 +6,9 @@
   /* The pull-out tabs: Stories, and no ＋ Note */
   body:is([data-view="read"], [data-view="path"]) #storiesTab { display: flex; }
   body[data-view] #noteTab, .note-btn { display: none; }
+  /* The story books go with the Animated Bible; Reference & Resources is there in Bible only too */
+  body[data-view="read"].plain-reading #storiesTab { display: none; }
+  body[data-view="read"] #refEdge { display: flex; }
   /* The way of reading: no split screen */
   [data-readmode="split"] { display: none; }
   /* Reference & Resources: one button to a row */
@@ -17,6 +20,19 @@
   .full-note :is(.sp-sides, details:not(.sp-sources), h4) { display: none; }
   .reader .sw { text-decoration: none; }
 }
+
+/* Bible only: fish swim above the words (drawn by updateMascot in js/screens/celebrations.js) */
+.kids-fish { display: none; }
+:root[data-style="animated"] body.plain-reading .kids-fish { display: block; }
+.kids-fish .fish-strip { max-height: min(130px, 20vh); }
+.kids-fish .fish-strip > g { clip-path: none; } /* when it's trimmed to that height, its own corners round it */
+
+/* While reading, the corner lamb or donkey fits in the margin, so it never covers the words */
+body[data-view="read"] .mascot { right: env(safe-area-inset-right); }
+body[data-view="read"] .mascot .friend { width: 44px; height: 36px; }
+/* On a short screen the pull-out tabs need that margin, so the friend stays away */
+@media (max-height: 770px) { body[data-view="read"] .mascot { display: none; } }
+
 #storiesTab { min-height: 0; }
 #storiesTab .po-arrow::before { content: "📖"; font-size: 1.15rem; }
 @media not ((min-width: 700px) and (min-height: 500px)) { #storiesTab { min-height: 0; padding: 8px 0 10px; gap: 4px; } }
@@ -30,6 +46,7 @@
 @media (max-height: 430px) {
   :root[data-style="animated"] body[data-view] #storiesTab { display: none; }
   :root[data-style="animated"] .pass-bar .stories-btn { display: inline-flex; }
+  :root[data-style="animated"] body[data-view="read"].plain-reading .stories-btn { display: none; }
 }
 
 .lib-shelf.kids-on { padding: 12px 12px 0; }
