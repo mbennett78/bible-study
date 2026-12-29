@@ -25,8 +25,7 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
   <g class="buddy-pillow"><path d="M55 84.6q-1-5.4 3.4-6.2q9-1.2 18 0q4.4.8 3.4 6.2q-12.4 1.2-24.8 0z"/><path class="buddy-pillow-crease" d="M60 81.6q7.4-.8 14.8 0"/></g>
   <g class="buddy-body">
     <g class="buddy-packpole"><path d="M19 46L6.5 7"/><path class="buddy-fishline" d="M6.5 7q-2 3-1.2 7"/><circle class="buddy-bobber" cx="5.3" cy="15" r="1.6"/></g>
-    <g class="buddy-pack"><rect x="13.5" y="33" width="9.5" height="14" rx="3.2"/><path d="M15.5 38h5.5"/></g>
-    <g class="buddy-table"><path class="buddy-table-top" d="M37 59h26"/><path class="buddy-table-leg" d="M41 59v14M59 59v14"/><ellipse class="buddy-plate" cx="46" cy="57.6" rx="5.4" ry="1.4"/><ellipse class="buddy-bread" cx="45.5" cy="55.9" rx="3.6" ry="2"/><circle class="buddy-apple" cx="53.5" cy="56" r="2.3"/><path class="buddy-cup" d="M57 51.5h4l-.6 6h-2.8z"/></g>
+    <g class="buddy-pack"><rect x="15.6" y="33" width="9.5" height="14" rx="3.2"/><path d="M17.6 40h5.5"/><path class="buddy-strap" d="M22 34.6q7.6-.4 7.2 7.6q-.4 2.4-3.4 3"/></g>
     <g class="buddy-trash"><path d="M50 48h10l-1.5 11h-7z"/><path d="M49 48h12"/></g>
     <g class="buddy-crumple"><circle cx="44" cy="58" r="2.3"/><circle cx="49" cy="59" r="1.9"/><circle cx="40" cy="59.3" r="1.6"/></g>
     <g class="buddy-chair"><path d="M15.5 34v34M14 55.5h17M29.5 55.5v12.5"/></g>
@@ -48,6 +47,7 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
     <g class="buddy-arm-r"><path class="buddy-line" d="M26 38l10 9"/><g class="buddy-flower"><path class="buddy-stem" d="M36 47.5L43.5 36"/><path class="buddy-leaf" d="M39.6 42q3.4-.4 4.2 1.8q-3 .9-4.2-1.8z"/><circle cx="44" cy="32.6" r="2.3"/><circle cx="47.2" cy="35" r="2.3"/><circle cx="46" cy="38.6" r="2.3"/><circle cx="42" cy="38.4" r="2.3"/><circle cx="40.8" cy="34.8" r="2.3"/><circle class="buddy-flower-mid" cx="43.9" cy="35.9" r="1.9"/></g></g>
     <g class="buddy-legs-stand"><path class="buddy-line" d="M26 54l-8 18M26 54l8 18"/></g>
     <g class="buddy-hips"><path class="buddy-line" d="M26 38L36.5 43.5L28.6 50M26 38L15.5 43.5L23.4 50"/></g>
+    <g class="buddy-prayhands"><path class="buddy-line" d="M26 38L32 46.4L37 36.6M26 38L34.6 45L38.4 37"/></g>
     <g class="buddy-heart"><path class="buddy-line" d="M26 38L36 44.6L27.6 42.6"/></g>
     <g class="buddy-readhold"><path class="buddy-line" d="M26 38L15.5 48.6L18.2 51.6M26 38L36.5 48.6L33.8 51.6"/></g>
     <g class="buddy-book"><path class="buddy-book-page" d="M17 44.5l9 2.2l9-2.2v9l-9 2.2l-9-2.2z"/><path class="buddy-book-spine" d="M26 46.7v9"/></g>
@@ -60,16 +60,16 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
     <g class="buddy-bowl"><circle cx="37" cy="48.5" r="3.4"/><circle cx="36.2" cy="47.4" r=".55"/><circle cx="37.6" cy="47.2" r=".55"/><circle cx="37" cy="48.6" r=".55"/></g>
     <g class="buddy-pins">${[57, 62, 67].map((x, i) => `<g class="buddy-pin pin${i + 1}" style="transform-origin:${x}px 72px"><path d="M${x - 1.6} 72q-.6-4 .5-6.2q-1-1.6 0-3.2q.6-.9 1.1-.9q.5 0 1.1.9q1 1.6 0 3.2q1.1 2.2.5 6.2z"/><path class="buddy-pin-band" d="M${x - 1} 66.6h2"/></g>`).join("")}</g>
     <g class="buddy-carrypole"><path d="M33 51L54 22"/><path class="buddy-fishline" d="M54 22q1.6 4 .8 8"/><circle class="buddy-bobber" cx="54.8" cy="31" r="1.8"/></g>
-    <g class="buddy-catch"><path class="buddy-catchline" d="M58 25.6V30.4"/><path class="buddy-hook buddy-catchhook" d="M58 30.4v3.6q0 2.2-2 2.2t-1.9-1.8M54.1 34.4l-.4-1.9 1.6.9"/><g class="buddy-fish"><path d="M58 30.2q3.9 4.8 0 11.1q-3.9-6.3 0-11.1z"/><path class="buddy-fish-tail" d="M58 40.5l-3.3 4.2h6.6z"/><circle class="buddy-fish-eye" cx="59" cy="33.4" r=".8"/><path class="buddy-fish-fin" d="M60 35.6l2.2 1.2-2.2 1"/></g></g>
+    <g class="buddy-catch"><clipPath id="buddyRodTip"><rect x="50" y="25.6" width="16" height="60"/></clipPath><g clip-path="url(#buddyRodTip)"><path class="buddy-catchline" d="M58 -20V30.4"/></g><path class="buddy-hook buddy-catchhook" d="M58 30.4v3.6q0 2.2-2 2.2t-1.9-1.8M54.1 34.4l-.4-1.9 1.6.9"/><g class="buddy-fish"><path d="M58 30.2q3.9 4.8 0 11.1q-3.9-6.3 0-11.1z"/><path class="buddy-fish-tail" d="M58 40.5l-3.3 4.2h6.6z"/><circle class="buddy-fish-eye" cx="59" cy="33.4" r=".8"/><path class="buddy-fish-fin" d="M60 35.6l2.2 1.2-2.2 1"/></g></g>
     <g class="buddy-pole"><path class="buddy-rod" d="M36 47L58 19"/><path class="buddy-rod-bent" d="M36 47Q50 25 59.4 25.6"/><g class="buddy-reel"><circle cx="40.6" cy="41.4" r="2.3"/><path class="buddy-reel-handle" d="M40.6 41.4l2.4 1.6"/></g><path class="buddy-biteline" d="M59.4 25.6L61.2 60.6"/><g class="buddy-tackle"><path class="buddy-fishline" d="M58 19Q63 36 61 56.4"/><circle class="buddy-bobber" cx="61" cy="57.6" r="2.1"/><path class="buddy-hook buddy-linehook" d="M61 59.7v3.4q0 2.1-1.9 2.1t-1.8-1.7M57.3 63.5l-.4-1.8 1.5.8"/></g></g>
     <g class="buddy-castfly"><path class="buddy-castline" pathLength="100" d="M58 19Q72 -6 61 57.6"/><g class="buddy-flytackle"><circle class="buddy-bobber" cx="61" cy="57.6" r="2.1"/><path class="buddy-hook" d="M61 59.7v3.4q0 2.1-1.9 2.1t-1.8-1.7M57.3 63.5l-.4-1.8 1.5.8"/></g></g>
     <g class="buddy-splash"><ellipse cx="61" cy="59" rx="3" ry=".9"/><ellipse class="sp2" cx="61" cy="59" rx="5.5" ry="1.6"/><path class="sp-drops" d="M58.6 56.9l-1.4-2.6M61 56.3v-3M63.4 56.9l1.4-2.6"/></g>
-    <g class="buddy-utensils"><path d="M36 47l2.5-6.5M37.4 40.2l.6-2.2M38.6 40.6l.6-2.2M39.8 41l.6-2.2"/><path d="M16 47l-2.2-6.3"/><ellipse cx="13.4" cy="39.6" rx="1.4" ry="2"/></g>
     <g class="buddy-balls"><circle class="bb1" cx="16" cy="40" r="2.4"/><circle class="bb2" cx="26" cy="36" r="2.4"/><circle class="bb3" cx="36" cy="40" r="2.4"/></g>
     <g class="buddy-bball"><circle cx="38" cy="58" r="3.6"/><path d="M34.4 58h7.2M38 54.4v7.2"/></g>
     <g class="buddy-legs-chair"><path class="buddy-line" d="M26 54h10.5v13.5h3"/></g>
     <g class="buddy-desk"><path d="M32 48h30M40 48v20M59 48v20"/></g>
     <g class="buddy-deskwork"><path class="buddy-desk-paper" d="M36 47.2h15.5l-2.4-3.4h-11z"/><path class="buddy-paper-lines" d="M39.5 45.1h8M38.5 46.3h7"/><path class="buddy-line" d="M26 38l5 7.6l6.5 1.4"/><g class="buddy-desk-hand"><path class="buddy-line" d="M26 38l7.5 6.6l7.5.4"/><path class="buddy-pencil" d="M41.4 44.6l5-6.4"/><path class="buddy-pencil-tip" d="M41.4 44.6l-.6 1.6 1.4-.9z"/></g></g>
+    <g class="buddy-meal"><ellipse class="buddy-plate" cx="44.5" cy="45.9" rx="5.6" ry="1.3"/><ellipse class="buddy-bread" cx="45.6" cy="44.4" rx="3.2" ry="1.7"/><circle class="buddy-apple" cx="53.4" cy="44.3" r="2.3"/><path class="buddy-cup" d="M57 40h4l-.6 6.4h-2.8z"/><path class="buddy-line" d="M26 38l4.6 7.4l5.6 1"/><g class="buddy-eat-arm"><path class="buddy-line" d="M26 38L33.5 44"/><g class="buddy-eat-hand"><path class="buddy-line" d="M33.5 44L41 44.2"/><ellipse class="buddy-bread" cx="43" cy="43" rx="2.4" ry="1.7"/></g></g></g>
     <g class="buddy-legs-knees"><path class="buddy-line" d="M26 54l-11 5l9.5 11M26 54l-9 7.5l9 8.5"/></g>
     <path class="buddy-tangle" d="M56 20q4 1 2 4t-3-1t4 3t-1 4q-3-2 1-3"/>
     <g class="buddy-legs-sit"><path class="buddy-line" d="M26 54l15 2l4 2M26 54l11-5l4 9"/></g>
@@ -96,10 +96,10 @@ const LATE_NAP_MS = 45000;
 // The calm ones are all he does beside the Bible text, where he moves least.
 const REST_MS = [14000, 30000]; // sitting still between two things: at least, and up to this much more
 const REST_READING_MS = [45000, 60000];
-const CALM_LIFE = ["read", "read", "fish-sit", "doze", "wait", "think", "write", "swing", "lean"];
+const CALM_LIFE = ["read", "read", "fish-sit", "doze", "wait", "think", "write"];
 const QUIET_LIFE = [
   ...["fish-go", "fish-catch", "fish-sit", "read", "read", "doze", "writeTidy", "wait", "think", "stars"],
-  ...["pray", "whistle", "swing", "lean", "stroll", "eat", "hike", "juggle", "ball", "search"],
+  ...["pray", "whistle", "stroll", "eat", "hike", "ball"],
 ];
 const SIT_AFTER_MS = 12000;
 // Keeps a number between lo and hi.
@@ -185,10 +185,10 @@ export const BUDDY_ACTIONS = {
     say: ["Reading time! 📖 I love this part.", "Let me read my little Bible with you. 📖"],
   },
   think: { ms: 5000, pop: "💭", say: ["Hmm, let me think... 🤔", "*thinking hard* 💭"] },
-  write: { ms: 7000, pop: "✏️", say: ["Taking notes! ✏️", "Writing this down so I remember. ✏️"] },
+  write: { ms: 7000, pop: "", say: ["Taking notes! ✏️", "Writing this down so I remember. ✏️"] },
   eat: {
-    ms: 7000,
-    pop: "🍞",
+    ms: 10600,
+    pop: "",
     say: [
       "Snack time! 🍞🍎 Mmm, bread and an apple.",
       "Yum! *munch munch* Want some? 🍎",
@@ -206,7 +206,7 @@ export const BUDDY_ACTIONS = {
   },
   fish: {
     ms: 9000,
-    pop: "🎣",
+    pop: "",
     say: [
       "Gone fishing! 🎣 Like Peter by the Sea of Galilee.",
       "Shh... I think I've got a bite! 🎣",
@@ -215,12 +215,12 @@ export const BUDDY_ACTIONS = {
   },
   hike: {
     ms: 6000,
-    pop: "🎒",
+    pop: "",
     say: ["Backpack on! Let's go hiking! 🎒", "Off to explore! 🥾", "Climbing a mountain, like Moses! ⛰️"],
   },
   juggle: {
     ms: 4500,
-    pop: "🤹",
+    pop: "",
     say: ["Juggling! 🤹 One, two, three... don't drop it!", "Look, three balls at once! 🤹"],
   },
   basketball: {
@@ -1030,7 +1030,7 @@ export function createBuddy({
     stopScene();
     if (also) also.classList.remove(...SCENE_CLASSES);
     // He reads, writes, eats and fishes sitting down; for the rest he gets up first.
-    const place = { read: pick(["chair", "ground"]), write: "desk", eat: "ground", fish: "ground" }[name];
+    const place = { read: pick(["chair", "ground"]), write: "desk", eat: "desk", fish: "ground" }[name];
     const wait = getReady(place || "stand", ms + 700);
     if (also && !place) standUp(also);
     if (also && place) seat(also, place, ms);
@@ -1183,7 +1183,6 @@ export function createBuddy({
       const gear = [Math.random() < 0.5 && "packed", Math.random() < 0.4 && "capped"].filter(Boolean);
       later(() => {
         el.classList.add("carrying", ...gear);
-        popUp("🎣", 2600);
       }, rise);
       later(() => el.classList.add("outing", "walking"), rise + 900);
       later(() => {
@@ -1510,15 +1509,14 @@ export function createBuddy({
     // down, gets up, and tidies the paper into the trash.
     if (what === "writeTidy") {
       const wait = getReady("desk", 15000);
-      trickUntil = Date.now() + wait + 20500;
+      trickUntil = Date.now() + wait + 21200;
       later(() => el.classList.add("writing"), wait + 300);
       later(() => el.classList.add("crumpled"), wait + 6000);
       later(() => el.classList.remove("writing"), wait + 13500);
       later(() => {
         el.classList.add("tidying");
-        popUp("🗑️", 1800);
       }, wait + 16800);
-      later(() => el.classList.remove("crumpled", "tidying"), wait + 19400);
+      later(() => el.classList.remove("crumpled", "tidying"), wait + 20300);
       return what;
     }
     if (what === "fish") return fishing();
@@ -1548,7 +1546,6 @@ export function createBuddy({
       const rise = getReady("stand");
       later(() => {
         el.classList.add("geared");
-        popUp("🎒", 2200);
       }, rise);
       trickUntil = Date.now() + rise + 11000;
       later(() => el.classList.add("hiking", "outing"), rise + 1100);
