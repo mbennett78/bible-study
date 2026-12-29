@@ -97,6 +97,7 @@ export const STORY_BOOKS = [
   ["A busy day with Jesus", "LUK 8", 5],
   ["The widow’s two coins", "LUK 21", 1],
   ["John gets the people ready", "LUK 3"],
+  ["The good Samaritan", "LUK 10", 9],
   ["The road to Emmaus", "LUK 24", 6],
   ["The Last Supper with Jesus’ friends", "JHN 13-14"],
   ["Mary’s gift for Jesus", "JHN 12"],
