@@ -82,12 +82,16 @@
     <!-- Jump, the open passages, and the three ways to read: this stays in view while reading and on
          the Bible study pages, like frozen rows. -->
     <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and how to read">
+      <!-- Only while reading a chapter picked on another page, such as My reading -->
+      <button type="button" class="jump-btn way-back" id="wayBack" hidden><strong></strong></button>
       <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to another passage"><svg class="jump-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><strong>Jump<span class="jump-more"> to another passage</span></strong></button>
       <div class="pass-tabs" id="passTabs"></div>
       <!-- Only on phones held sideways, where the ＋ Note tab has no room on the right edge -->
       <button type="button" class="jump-btn note-btn" data-note-here aria-label="Add a note"><strong>＋ Note</strong></button>
       <!-- The same, for the Stories tab of the For kids look -->
       <button type="button" class="jump-btn stories-btn" data-stories><strong>📖 Stories</strong></button>
+      <!-- Full screen: puts the look's picture in this bar, and the painted sides, away or back -->
+      <button type="button" class="icon-btn plain-btn" id="plainBar" aria-pressed="false" aria-label="Full screen: hide the picture around the page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="arrows-out" d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/><path class="arrows-in" d="M13 5v6h6M13 11l7-7M11 19v-6H5M11 13l-7 7"/></svg></button>
       <!-- How to read: a bar of its own under the row on phones and upright tablets, and at its right end on wide screens -->
       <div class="read-mode" role="group" aria-label="How to read">
         <button type="button" data-readmode="plain" aria-pressed="false"><span class="rm-pic" aria-hidden="true">📖</span> Bible only</button>

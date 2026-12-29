@@ -133,10 +133,23 @@ export function closeSettingsGroups() {
 }
 
 /* ---------- Find a setting, or a place in the app ---------- */
+// Words that only hold a question together, so they aren't looked for.
+const FILLER = new Set(
+  "a an the my is are was do does did can could i t s it to of in on for how where what find get see show open go me please want need change".split(
+    " ",
+  ),
+);
+
 // Lists the places in the app with the typed words in their name, then the parts of Settings that
 // have them in their title, hint or choices, titles first.
+// Whole questions work too: "where are my notes?" looks for "notes".
 function findSettings() {
-  const words = $("#setFind").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const typed =
+    $("#setFind")
+      .value.toLowerCase()
+      .match(/[\p{L}\p{N}]+/gu) || [];
+  const real = typed.filter((w) => !FILLER.has(w));
+  const words = real.length ? real : typed;
   const has = (text) => words.every((w) => text.toLowerCase().includes(w));
   const places = !words.length
     ? []

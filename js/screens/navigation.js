@@ -6,8 +6,11 @@ import { buddy, showPassageMood } from "./buddy-visits.js";
 import { renderHome } from "./home.js";
 import { closeLockCard } from "./journal-lock.js";
 import { renderNotesList } from "./my-notes.js";
-import { renderMyStudy, segment, setSegment } from "./my-reading.js";
+import { renderMyStudy, segment, setSegment, showKeepReading } from "./my-reading.js";
+import { goPassage, isOpenPassage } from "./open-passages.js";
+import { chooseSegment, sameAsLeft, settleAt, spotOn } from "./page-spot.js";
 import { goToPlace, savePlace } from "./place.js";
+import { samePlace } from "./read-modes.js";
 import { markReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
@@ -19,31 +22,64 @@ import { renderSermons } from "./sunday-sermons.js";
 //   1. Put away anything open, and save the reading place.
 //   2. Hide every page but this one, and light up its button.
 //   3. Draw the page fresh.
-export function showView(name) {
-  rememberPage(name);
+// `fresh` is for the Read button: it goes to the Bible text itself, not on from the page being left.
+export function showView(name, { fresh = false } = {}) {
+  rememberPage(name, fresh);
   drawView(name);
 }
 
-// The pages opened one after another, so ✕ Close can go back to the one before, at the same spot.
-// Home and Read are where people start from, so arriving at either begins the trail again.
-const STARTS = ["home", "read"];
-let trail = [], // [{ name: "read", y: 1200 }, { name: "notes", y: 0 }]
+// The pages opened one after another, and how each was left, so ✕ Close and the way back beside Jump
+// can go to the one before. Home is where people start from, so arriving there begins the trail again.
+let trail = [], // [{ name: "read", y: 1200, passage }, { name: "notes", y: 0, ... }] (see page-spot.js)
   pageNow = "";
 
-// Adds the page being left to the trail, and shows ✕ Close on every page but the two starting ones.
-function rememberPage(name) {
-  if (name !== pageNow) {
-    const before = trail.findIndex((p) => p.name === name);
-    if (STARTS.includes(name)) trail = [];
-    else if (before >= 0) trail.length = before;
-    else if (pageNow) trail.push({ name: pageNow, y: window.scrollY });
+const NAMES = {
+  books: "My reading",
+  path: "Bible study",
+  journal: "Journal",
+  notes: "My Notes",
+  sermons: "Sermons",
+  settings: "Settings",
+};
+
+// Adds the page being left to the trail, unless it's a page they were already on, or it's closing.
+//   To Home: the trail begins again.
+//   To the Bible text: from the Read button it goes back to how it was when they were last reading.
+//     From anywhere else a chapter was picked there, so that page is the way back.
+//   To a page already on the trail: back to that point. From the Bible text, that chapter is the way back.
+function rememberPage(name, fresh) {
+  if (name !== pageNow && pageNow) {
+    const left = spotOn(pageNow),
+      reading = trail.map((p) => p.name).lastIndexOf("read"),
+      before = trail.findIndex((p) => p.name === name);
+    if (name === "home" || (name === "read" && pageNow === "home")) trail = [];
+    else if (name === "read" && fresh) trail.length = Math.max(reading, 0);
+    else if (name === "read" || before < 0) trail.push(left);
+    else {
+      trail.length = before;
+      if (left.name === "read") {
+        if (trail.at(-1)?.name === "read") trail.pop();
+        trail.push(left);
+      }
+    }
   }
   pageNow = name;
-  $("#pageClose").hidden = STARTS.includes(name);
+  $("#pageClose").hidden = name === "home" || name === "read";
+  showWayBack();
+}
+
+// While reading a chapter picked on another page: "‹ My reading", first in the row under the header.
+function showWayBack() {
+  const to = pageNow === "read" && NAMES[trail.at(-1)?.name],
+    button = $("#wayBack");
+  button.hidden = !to;
+  if (!to) return;
+  button.querySelector("strong").textContent = `‹ ${to}`;
+  button.setAttribute("aria-label", `Back to ${to}`);
 }
 
 // Where someone is now, for something that leads them around the app and then brings them back.
-export const whereNow = () => ({ trail: [...trail], here: { name: pageNow, y: window.scrollY } });
+export const whereNow = () => ({ trail: [...trail], here: spotOn(pageNow) });
 
 // Brings them back to a place kept by whereNow.
 export function goBackTo({ trail: before, here }) {
@@ -51,22 +87,45 @@ export function goBackTo({ trail: before, here }) {
   closePage();
 }
 
-// ✕ Close: back to the page before, right where they were on it.
+// ✕ Close, and the way back: to the page before, just as they left it.
 function closePage() {
   const back = trail.pop() || { name: "home", y: 0 };
   pageNow = ""; // the page being closed isn't part of the trail
-  if (back.name === "read") {
-    const was = store.get("last");
-    goToPlace();
-    const now = store.get("last");
-    if (now.book !== was.book || now.chapter !== was.chapter) return; // read further on another device
-  } else showView(back.name);
+  if (back.name === "home") showView("home");
+  else if (back.name === "read") {
+    backToReading(back);
+    return;
+  } else {
+    const same = sameAsLeft(back); // asked first: choosing the tab changes the answer
+    chooseSegment(back);
+    rememberPage(back.name);
+    drawView(back.name, same);
+    settleAt(back);
+  }
   window.scrollTo(0, back.y);
   lastY = window.scrollY; // the app moved the page, not the reader
 }
 
-// Draws the page itself.
-function drawView(name) {
+// Back to the Bible text. If another chapter was opened since, from a list, the one they left is still
+// open beside it.
+function backToReading({ passage, y }) {
+  const was = store.get("last");
+  if (!samePlace(passage, was) && isOpenPassage(passage)) {
+    goPassage(passage.book, passage.chapter).then(() => {
+      if (!samePlace(store.get("last"), passage)) return; // gone on to another already
+      window.scrollTo(0, y);
+      lastY = window.scrollY;
+    });
+    return;
+  }
+  goToPlace();
+  if (!samePlace(store.get("last"), was) || !samePlace(passage, was)) return; // read further, maybe on another device
+  window.scrollTo(0, y);
+  lastY = window.scrollY;
+}
+
+// Draws the page itself, or with `asLeft`, shows it again as it was.
+function drawView(name, asLeft = false) {
   if (name !== "settings") {
     closeLockCard();
     closeSettingsGroups();
@@ -78,7 +137,7 @@ function drawView(name) {
   // The Journal button opens straight onto the journal, without the rest of My reading above it.
   if (name === "journal") {
     setSegment("journal");
-    drawView("books");
+    drawView("books", asLeft);
     markNav("journal");
     document.body.classList.add("journal-only");
     $("#topTitle").textContent = "Journal";
@@ -107,15 +166,9 @@ function drawView(name) {
       /* he isn't here yet */
     }
   }, 1800);
-  $("#topTitle").textContent =
-    {
-      home: "Home",
-      books: "My reading",
-      path: "Bible study",
-      settings: "Settings",
-      notes: "My Notes",
-      sermons: "Sermons",
-    }[name] || "";
+  $("#topTitle").textContent = name === "home" ? "Home" : NAMES[name] || "";
+  if (name === "books") showKeepReading();
+  if (asLeft) return;
   if (name === "notes") renderNotesList();
   if (name === "read") showPassageMood();
   if (name === "home") renderHome();
@@ -231,16 +284,46 @@ export const setLastY = (value) => {
 const oneLineBar = matchMedia("(min-width: 700px), (min-width: 500px) and (max-height: 499.98px)");
 const placeClose = () => $(oneLineBar.matches ? ".top-actions" : ".top-ref").append($("#pageClose"));
 
+// A little of the look's picture shows in the top bar once the page's own has scrolled out of sight
+// (.past-picture in styles/looks.css). Read's picture is behind its first lines, not in a header.
+const PICTURE_ON_READ = 260;
+const watchPicture = () => {
+  const scene = [...document.querySelectorAll("main .view:not([hidden]) :is(.scene-band, .scene)")].find(
+    (el) => el.offsetHeight,
+  );
+  const past = scene
+    ? scene.getBoundingClientRect().bottom <= document.querySelector(".topbar").getBoundingClientRect().bottom
+    : window.scrollY > PICTURE_ON_READ;
+  document.body.classList.toggle("past-picture", past);
+  showPlainBar();
+};
+
+// The full screen button beside the open passages: puts the look's picture away, or brings it back.
+// The choice is saved, so it stays that way the next time.
+function showPlainBar() {
+  const plain = store.get("plainBar") === true;
+  document.body.classList.toggle("plain-bar", plain);
+  $("#plainBar").setAttribute("aria-pressed", String(plain));
+}
+
 // Connects the menu, and keeps it in place as the page scrolls or turns.
 // Runs once, when the app starts.
 export function initNavigation() {
   document
     .querySelectorAll(".tabbar button[data-view]")
     .forEach((b) =>
-      b.addEventListener("click", () => (b.dataset.view === "read" ? goToPlace() : showView(b.dataset.view))),
+      b.addEventListener("click", () =>
+        b.dataset.view === "read" ? goToPlace({ fresh: true }) : showView(b.dataset.view),
+      ),
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
   $("#pageClose").addEventListener("click", closePage);
+  $("#plainBar").addEventListener("click", () => {
+    store.set("plainBar", store.get("plainBar") !== true);
+    showPlainBar();
+  });
+  showPlainBar();
+  $("#wayBack").addEventListener("click", closePage);
   placeClose();
   oneLineBar.addEventListener("change", placeClose);
   // Scrolling down hides the bars; scrolling back up brings them out.
@@ -286,6 +369,7 @@ export function initNavigation() {
   window.visualViewport?.addEventListener("resize", pinSoon);
   window.visualViewport?.addEventListener("scroll", pinSoon);
   addEventListener("scroll", pinSoon, { passive: true });
+  addEventListener("scroll", watchPicture, { passive: true });
   addEventListener("resize", pinSoon);
   addEventListener("orientationchange", () => [100, 400, 900].forEach((ms) => setTimeout(pinTabbar, ms)));
   addEventListener("pageshow", pinSoon);

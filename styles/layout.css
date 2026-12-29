@@ -714,6 +714,14 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
   border-radius: 999px;
 }
 .pass-bar .jump-btn strong { font-size: .92rem; white-space: nowrap; }
+.pass-bar .way-back { padding-left: 14px; }
+.pass-bar .way-back[hidden] { display: none; }
+.way-back:not([hidden]) + .jump-btn .jump-more { display: none; }
+/* on a phone, Jump is just its bookmark while the way back is showing, so the passages keep their room */
+@media (max-width: 559.98px) {
+  .way-back:not([hidden]) + .jump-btn strong { display: none; }
+  .way-back:not([hidden]) + .jump-btn { padding: 4px 12px; }
+}
 .pass-bar .pass-tabs {
   position: relative;
   display: flex;

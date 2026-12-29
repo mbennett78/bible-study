@@ -124,6 +124,44 @@ try {
   await page.waitForTimeout(300);
   await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
 
+  // Everyday questions: each answer has a tap that goes to the place.
+  const askFor = async (q) => {
+    await page.evaluate(() => {
+      document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+      document.querySelector(".tabbar [data-view=home]").click();
+    });
+    await page.waitForTimeout(200);
+    await page.tap(".buddy:not(.buddy-inline)");
+    await page.waitForTimeout(400);
+    await page.fill("#partnerQ", q);
+    await page.click("#partnerGo");
+    await page.waitForTimeout(250);
+    const seen = await page.$eval("#chatLog .chat-row.them:last-child .chat-show", (b) => {
+      const r = b.getBoundingClientRect();
+      return b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    });
+    check(`${q} shows its button without scrolling`, seen);
+    await page.click("#chatLog .chat-row.them:last-child .chat-show");
+    await page.waitForTimeout(700);
+    return page.evaluate(() => ({
+      view: document.body.dataset.view,
+      chat: document.querySelector("#chatSheet").open,
+      open: [...document.querySelectorAll("dialog[open]")].map((d) => d.textContent).join(" "),
+      ref: document.querySelector("#view-read .ref-panel, #refPanel, #notes")?.textContent || "",
+    }));
+  };
+  let went = await askFor("where are my notes?");
+  check("where are my notes? opens Notes", went.view === "notes" && !went.chat, JSON.stringify(went));
+  went = await askFor("I'm lost");
+  check("I'm lost goes back to the chapter", went.view === "read" && !went.chat, went.view);
+  went = await askFor("how do I print?");
+  check("how do I print? opens Notes, where Print is", went.view === "notes", went.view);
+  went = await askFor("where are the maps");
+  check("where are the maps opens them beside the chapter", went.view === "read", went.view);
+  went = await askFor("how do I find a verse");
+  check("how do I find a verse opens the search", /What is it about|lost sheep/.test(went.open), went.open);
+  await page.evaluate(() => document.querySelectorAll("dialog[open]").forEach((d) => d.close()));
+
   // After half an hour on screen: a gentle stretch suggestion (not over the Bible).
   await page.evaluate(() => {
     document.querySelector(".tabbar [data-view=home]").click();

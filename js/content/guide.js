@@ -52,7 +52,7 @@ export const GUIDE = [
   { id: "buddy", icon: "🙂", title: "Your study buddy", tips: [
     "Tap the little stick-figure friend and ask him anything. Bible questions are his favorite, but he fully answers any question, like homework, a recipe or how to use your phone, and always keeps it family-friendly.",
     "Ask him simple things too, like \"jump rope,\" \"dance\" or \"do a cartwheel.\"",
-    "Ask him where things are, like \"Where is text size?\" or \"How do I lock my journal?\" He answers right away, even with no signal, and can show you the spot.",
+    "Ask him where things are, like \"Where are my notes?\" or \"How do I print?\" He answers right away, even with no signal, and can show you the spot.",
     "He stays quiet until you tap him. If you'd like him to say hi, do tricks and celebrate holidays, turn that on in Settings.",
     "Teach him things, like \"My favorite verse is John 3:16\" or \"Remember that I love horses.\" Ask \"What do you remember about me?\" any time, or say \"forget that.\" Only you can see what you teach him.",
     "In scary stories (like the lions' den) he gets a little scared. Ask \"Are you okay?\" and he feels better. The more time you spend with him, the more story props he finds, like Zacchaeus' tree.",

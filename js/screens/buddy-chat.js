@@ -16,6 +16,7 @@ import {
 } from "../buddy/buddygrow.js";
 import { guideAnswer, seasonNow, timeAnswer } from "../buddy/buddyguide.js";
 import { askHelper, helperStatus } from "../core/auth.js";
+import { PLACES } from "../content/app-places.js";
 import { fetchNotes, loadBookNotes } from "../content/notes.js";
 import { loadVerseNotes } from "../content/verse-notes.js";
 import { BOOK_BY_ID } from "../core/books.js";
@@ -23,12 +24,14 @@ import { $, esc, pick } from "../core/dom.js";
 import { MIC, SPEAKER, SPEAKER_ON, TALK_ICON } from "../core/icons.js";
 import { canListen, canSpeak, dictateInto, readyVoice, stopSaying } from "../core/speech.js";
 import { store } from "../core/store.js";
+import { openPlace, placeFits } from "./app-places.js";
 import { versionList } from "./bible-versions.js";
 import { buddy, buddyName, buddySpeak, studyMs } from "./buddy-visits.js";
 import { quest } from "./games.js";
 import { revealSetting } from "./settings-layout.js";
 import { explainMic, hush, micTrouble } from "./microphone.js";
 import { railMode, showView } from "./navigation.js";
+import { goToPlace } from "./place.js";
 import { loadPlaces } from "./places.js";
 import { notesFor, openChapter } from "./reader.js";
 import { refButton, scanRefs } from "./scripture-links.js";
@@ -501,7 +504,7 @@ export async function sendChat() {
     return;
   }
   // "Where do I change the text size?": he answers and offers to show them the spot.
-  const how = guideAnswer(q);
+  const how = guideAnswer(q, PLACES.filter(placeFits));
   if (how) {
     const row = chatBubble("them", how.say);
     buddySpeak(how.say);
@@ -513,6 +516,7 @@ export async function sendChat() {
       });
       b.addEventListener("click", () => buddyShowPlace(how.go));
       row.querySelector(".chat-bubble").append(document.createElement("br"), b);
+      row.scrollIntoView({ block: "nearest" }); // the button too, not only the words
     }
     return;
   }
@@ -538,11 +542,11 @@ function buddyPropNews() {
 // Takes them to a place in the app and points it out with a soft glow (no tour, no popups).
 function buddyShowPlace(go) {
   if (chatSheet.open) chatSheet.close();
-  if (go === "games") {
-    quest.open();
-    return;
-  }
+  if (go === "games") return quest.open();
+  if (go === "place") return goToPlace();
+  if (typeof go === "string") return openPlace({ go }); // a place from the Find box's list
   const [view, sel] = go;
+  if (view === "read" && !sel) return goToPlace();
   if (view === "read") {
     const { book, chapter } = store.get("last");
     showView("read");
