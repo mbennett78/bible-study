@@ -24,7 +24,7 @@ export const KIDS_GROUPS = [["Learn about the story", "", ["verses", "stage", "h
 /* ---------- Videos for kids ---------- */
 
 // Does "EXO.19-20,EXO.32" take in this chapter?
-export const tellsChapter = (at, book, chapter) =>
+const tellsChapter = (at, book, chapter) =>
   at.split(",").some((part) => {
     const [b, chapters] = part.split(".");
     const [from, to = from] = chapters.split("-").map(Number);

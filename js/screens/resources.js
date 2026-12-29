@@ -358,7 +358,7 @@ const someNames = (names) =>
 
 // The card under the chapter that says who has a video on it. Tapping it opens the video library.
 // Only names are shown: nothing comes from YouTube until someone opens a video there.
-export function showWatchCard(book, chapter) {
+function showWatchCard(book, chapter) {
   const card = $("#watchBtn"),
     on = isKidsLook() ? { names: kidsVideoNames(book, chapter) } : teachersOn(book, chapter);
   card.hidden = !on?.names.length;

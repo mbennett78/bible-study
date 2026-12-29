@@ -23,7 +23,7 @@ const idFor = (year) => `resolution-${year}`;
 
 // The year someone could add a resolution for right now, such as "2027", or "" outside the season.
 // The last days of December are for the year ahead.
-export function resolutionSeason(now = today()) {
+function resolutionSeason(now = today()) {
   const year = now.getFullYear();
   if (now.getMonth() === 11 && now.getDate() >= 26) return String(year + 1);
   return now.getMonth() === 0 ? String(year) : "";

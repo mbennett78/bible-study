@@ -12,7 +12,7 @@ import { easterOf } from "../art/art.js";
 import { seasonFrame, seasonScene } from "./season-art.js";
 
 // The nth of a weekday in a month: the 3rd Monday (1) of January (0) is Martin Luther King Jr. Day.
-export function nthWeekday(year, month, weekday, nth) {
+function nthWeekday(year, month, weekday, nth) {
   const first = new Date(year, month, 1).getDay();
   return new Date(year, month, 1 + ((weekday - first + 7) % 7) + (nth - 1) * 7);
 }
