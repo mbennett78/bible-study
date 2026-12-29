@@ -288,6 +288,28 @@ export const setLastY = (value) => {
 const oneLineBar = matchMedia("(min-width: 700px), (min-width: 500px) and (max-height: 499.98px)");
 const placeClose = () => $(oneLineBar.matches ? ".top-actions" : ".top-ref").append($("#pageClose"));
 
+// A little of the look's picture shows in the top bar once the page's own has scrolled out of sight
+// (.past-picture in styles/looks.css). Read's picture is behind its first lines, not in a header.
+const PICTURE_ON_READ = 260;
+const watchPicture = () => {
+  const scene = [...document.querySelectorAll("main .view:not([hidden]) :is(.scene-band, .scene)")].find(
+    (el) => el.offsetHeight,
+  );
+  const past = scene
+    ? scene.getBoundingClientRect().bottom <= document.querySelector(".topbar").getBoundingClientRect().bottom
+    : window.scrollY > PICTURE_ON_READ;
+  document.body.classList.toggle("past-picture", past);
+  showPlainBar();
+};
+
+// The full screen button beside the open passages: puts the look's picture away, or brings it back.
+// The choice is saved, so it stays that way the next time.
+function showPlainBar() {
+  const plain = store.get("plainBar") === true;
+  document.body.classList.toggle("plain-bar", plain);
+  $("#plainBar").setAttribute("aria-pressed", String(plain));
+}
+
 // Connects the menu, and keeps it in place as the page scrolls or turns.
 // Runs once, when the app starts.
 export function initNavigation() {
@@ -300,6 +322,11 @@ export function initNavigation() {
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
   $("#pageClose").addEventListener("click", closePage);
+  $("#plainBar").addEventListener("click", () => {
+    store.set("plainBar", store.get("plainBar") !== true);
+    showPlainBar();
+  });
+  showPlainBar();
   $("#wayBack").addEventListener("click", closePage);
   placeClose();
   oneLineBar.addEventListener("change", placeClose);
@@ -346,6 +373,7 @@ export function initNavigation() {
   window.visualViewport?.addEventListener("resize", pinSoon);
   window.visualViewport?.addEventListener("scroll", pinSoon);
   addEventListener("scroll", pinSoon, { passive: true });
+  addEventListener("scroll", watchPicture, { passive: true });
   addEventListener("resize", pinSoon);
   addEventListener("orientationchange", () => [100, 400, 900].forEach((ms) => setTimeout(pinTabbar, ms)));
   addEventListener("pageshow", pinSoon);

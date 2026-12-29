@@ -149,6 +149,16 @@ try {
         };
       });
       if (!joined.faded) hard.push(style);
+      const study = await page.evaluate(() => {
+        document.querySelector(".tabbar [data-view=path]").click();
+        const view = document.querySelector("#view-path");
+        const scene = view.querySelector(".scene");
+        const band = scene.closest(".scene-band")?.getBoundingClientRect();
+        const head = band?.width ? band : scene.getBoundingClientRect();
+        const edge = innerWidth < 700 ? { left: 0, right: innerWidth } : view.getBoundingClientRect();
+        return head.left <= edge.left + 1 && head.right >= edge.right - 1;
+      });
+      if (!study) gaps.push(`${style} on Bible study`);
       // Crosses and Fish Basket keep drawn olive branches, which are in their pictures.
       if (!joined.behind || !(joined.side || ["classic", "classic2"].includes(style))) plain.push(style);
       // Notes has nothing in it yet, but its page still reaches down to the bottom menu.
@@ -182,6 +192,84 @@ try {
     );
     check(`${label}: nothing slides sideways`, wide.length === 0, wide.join(", "));
     check(`${label}: the verse of the day is only the verse`, verse === "First line, second line.", verse);
+  }
+  // The bar that stays at the top: a slice of the picture once the page's own has scrolled away, without
+  // taking any room from reading. Small phones go without.
+  for (const [label, width, height, shows] of [
+    ["iPad", 774, 1032, true],
+    ["phone", 393, 852, true],
+    ["small phone", 360, 640, false],
+    ["phone sideways", 844, 390, false],
+  ]) {
+    const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: "block" });
+    await ctx.route(/js\/config\.js/, (r) =>
+      r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+    );
+    await ctx.addInitScript(() =>
+      localStorage.setItem(
+        "bible-study:v1",
+        JSON.stringify({ setup: { done: true }, buddyMet: true, style: "farms", lookPicked: true }),
+      ),
+    );
+    const page = await ctx.newPage();
+    await page.goto(site.url);
+    await page.waitForTimeout(500);
+    const wrong = [],
+      stuck = [];
+    for (const view of ["path", "read"]) {
+      await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view);
+      const bar = () =>
+        page.evaluate(() => {
+          const row = innerWidth < 700 ? [".pass-bar", "::before"] : [".topbar", "::after"];
+          const css = getComputedStyle(document.querySelector(row[0]), row[1]);
+          return {
+            on:
+              css.opacity === "1" && css.display !== "none" && css.backgroundImage.includes("country-farms"),
+            tall: document.querySelector(".topbar").offsetHeight,
+          };
+        });
+      await page.waitForTimeout(500);
+      const before = await bar();
+      await page.evaluate(() => {
+        document.querySelector("main").style.minHeight = "4000px";
+        window.scrollTo(0, 900);
+      });
+      await page.waitForTimeout(600);
+      const after = await bar();
+      if (before.on || after.on !== shows || after.tall !== before.tall)
+        wrong.push(`${view} ${JSON.stringify([before, after])}`);
+      // The full screen button puts the picture and the painted sides away, even after opening the
+      // app again, and a second tap brings them back.
+      if (!shows) {
+        if (await page.isVisible("#plainBar")) stuck.push(`${view}: a button with nothing to put away`);
+        continue;
+      }
+      const sides = () =>
+        page.evaluate(() => getComputedStyle(document.querySelector("main")).backgroundImage);
+      await page.click("#plainBar");
+      await page.waitForTimeout(400);
+      const away = await bar();
+      if (away.on || away.tall !== before.tall || (await sides()).includes("url("))
+        stuck.push(`${view}: not put away`);
+      if (!(await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).plainBar)))
+        stuck.push(`${view}: not saved`);
+      await page.click("#plainBar");
+      await page.waitForTimeout(400);
+      if (!(await bar()).on) stuck.push(`${view}: didn't come back`);
+    }
+    check(
+      `${label}: full screen puts the picture away and brings it back`,
+      stuck.length === 0,
+      stuck.join(", "),
+    );
+    check(
+      shows
+        ? `${label}: scrolled down, the bar shows a little of the picture and is no taller`
+        : `${label}: the bar stays plain`,
+      wrong.length === 0,
+      wrong.join(", "),
+    );
+    await ctx.close();
   }
 } catch (e) {
   stopped = e;

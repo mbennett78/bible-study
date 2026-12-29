@@ -192,6 +192,10 @@ try {
   check("Find a setting lists it", /Passcode/.test(await page.textContent("#setFound button")));
   await page.fill("#setFind", "family tools");
   check("it never lists the organizer's part for others", !(await page.$("#setFound button")));
+  await page.fill("#setFind", "Where are my notes?");
+  check("a whole question works too", /My notes/.test(await page.textContent("#setFound button")));
+  await page.fill("#setFind", "how do I print");
+  check("so does how do I print", /^Print/.test(await page.textContent("#setFound button")));
   await page.fill("#setFind", "dark");
   await page.click("#setFound button");
   await page.waitForTimeout(400);

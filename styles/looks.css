@@ -924,6 +924,87 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
 :root[data-style="classic"] .vine .leaf { fill: #8f9d7a; }
 :root[data-style="classic2"] .vine .leaf { fill: #7fa0a3; }
 
+/* ---------- A little of the picture in the bar that stays at the top ----------
+   Once a page's own picture has scrolled away (.past-picture, js/screens/navigation.js), a slice of it
+   shows in the bar. It lies behind the buttons, so it takes no room from reading. --peek is how far
+   down the picture the slice is cut, and --bar-veil how much of the bar's color lies over it, so the
+   words on it stay easy to read. On phones, where only the open passages stay in view, it's behind
+   that row. Small phones, and phones held sideways, go without. The small full screen button
+   (body.plain-bar) puts the picture and the painted sides away for people who like it plain.
+   Where a picture has a cross, a steeple or a basket, --peek is set so its top shows. */
+:root[data-style="golden"] { --painting: var(--meadow); }
+:root:is([data-style="classic"], [data-style="classic2"], [data-style="easter"], [data-style="fall"], [data-style="masculine"], [data-style="animated"], [data-style="roses"], [data-style="classic3"]) { --bar-veil: 66%; }
+:root[data-style="classic"] { --peek: 16%; }
+:root[data-style="sunrise"] { --peek: 6%; }
+:root[data-style="chapel"] { --peek: 9%; }
+:root[data-style="lighthouse"] { --peek: 12%; }
+:root[data-style="classic2"] { --peek: 57%; }
+:root[data-style="easter"] { --peek: 54%; }
+@media (min-width: 1000px) {
+  :root[data-style="classic2"] { --peek: 51%; }
+  :root[data-style="easter"] { --peek: 47%; }
+}
+:root[data-style="nativity"] { --peek: 86%; }
+:root:is([data-style="christmas"], [data-style="seasons"]) { --peek: 70%; }
+:root:is([data-style="animated"], [data-style="masculine"]) { --peek: 18%; }
+.topbar::after, .pass-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(transparent 60%, var(--page-deep)),
+    linear-gradient(color-mix(in srgb, var(--page-deep) var(--bar-veil, 54%), transparent) 0 0),
+    var(--painting) center var(--peek, 42%) / cover no-repeat;
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.topbar::after { bottom: auto; height: var(--top-slide, 100%); }
+.pass-bar { position: relative; }
+.pass-bar::before { display: none; }
+@media (min-width: 390px) and (min-height: 500px) {
+  :root:not([data-graphics="none"]) body.past-picture:not(.plain-bar) {
+    & .topbar::after, & .pass-bar::before { opacity: 1; }
+    & .topbar .icon-btn { color: var(--on-page); }
+    & .topbar :is(.step-btn, .ref-button, .top-title) { text-shadow: 0 0 4px var(--page-deep), 0 0 9px var(--page-deep); }
+  }
+}
+@media (max-width: 699.98px) {
+  .topbar::after { display: none; }
+  .pass-bar { z-index: 0; }
+  .pass-bar::before { display: block; }
+}
+/* The full screen button, at the end of the row: only where there is a picture to put away. */
+.pass-bar .plain-btn { display: none; }
+@media (min-width: 390px) and (min-height: 500px) {
+  :root:not([data-graphics="none"]) .pass-bar .plain-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -2px 0 -2px auto; /* a finger's width to tap, without making the row taller */
+    visibility: hidden;
+    color: var(--on-page);
+    background: none;
+  }
+  :root:not([data-graphics="none"]) body.past-picture .pass-bar .plain-btn { visibility: visible; }
+  .plain-btn svg { width: 20px; height: 20px; }
+}
+.plain-btn .arrows-in, body.plain-bar .plain-btn .arrows-out { display: none; }
+body.plain-bar .plain-btn .arrows-in { display: inline; }
+@media (prefers-reduced-motion: reduce) { .topbar::after, .pass-bar::before { transition: none; } }
+
+/* iPads and computers: the painted border shows in the slim gap on both sides of the page. */
+@media (min-width: 700px) and (min-height: 500px) {
+  :root:not([data-graphics="none"]) body:not(.hide-vines, .plain-bar) main {
+    background:
+      var(--edge-left, none) left top / 26px auto repeat-y,
+      var(--edge-right, none) right top / 26px auto repeat-y;
+  }
+}
+
 /* No hard line under a header: phones melt the picture itself, wider screens the band around it. */
 @media (max-width: 699.98px), (max-height: 499.98px) {
   .view :is(.scene-band > .scene, .nat-scene, .landscape-scene):not(.look-preview .scene):not(.print-book .scene) {
@@ -1090,6 +1171,12 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   .scene-band:has(> .whole-scene) { --shape: 3 / 2; }
   .scene-band:has(> .extra-wide-scene) { --shape: 360 / 151; }
   .scene-band:has(> .season-scene) { --shape: 16 / 9; }
+  /* Bible study keeps a strip on the right clear for the pull-out tabs; its picture goes behind them. */
+  @media (min-width: 700px) and (min-height: 500px) {
+    #view-path :is(.scene-band, .nat-scene.nat-scene, .landscape-scene.landscape-scene:not(.scene-band > *)):not(.look-preview *) {
+      width: calc(100% + 58px);
+    }
+  }
   /* On Home the picture is as tall as it can be with Read the Bible still in sight below it. */
   @media (min-height: 500px) {
     #homeView > .scene-band,
