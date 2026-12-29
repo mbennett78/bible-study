@@ -8,6 +8,7 @@ import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
+import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
@@ -741,20 +742,6 @@ const vegetables = (chapter) =>
     { from: 17, words: "God gives them wisdom. The king talks with them and finds no one else like them.", seconds: 11, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 62, { size: 122 }), someone("daniel_relief", 148, { size: 108 }), ...[["shadrach_joyful", 212], ["meshach_joyful", 270], ["abednego_joyful", 328]].map(([n, x], i) => someone(n, x, { size: 98, wait: i * 2, flip: true }))] },
   ]);
 
-// Samson: the angel's promise and his birth (Judges 13:2-5, 24), his strength (14:5-6), his hair is
-// cut and his strength is gone (16:17-21), and his last prayer (16:28).
-const samson = (chapter) =>
-  storybook(chapter, "samson", "An angel promises a baby boy who will be set apart for God. Samson grows up, and God makes him very strong. His enemies trick him and cut his hair, and his strength is gone. He prays, and God makes him strong once more.", [
-    { from: { "JDG.13": 1 }, words: "The angel of the LORD tells a husband and wife that they will have a son, set apart for God.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), paint(beam(262, 170), { at: shows(5, 25) }), put("angel_standing", 262, 180, 112, { ...air, at: shows(5, 25) }), someone("man_blue", 58, { size: 106 }), someone("young_woman_standing_gold", 140, { size: 104 })] },
-    { from: { "JDG.13": 24 }, words: "Baby Samson is born. He grows up, and the LORD blesses him.", seconds: 9, parts: [backdrop("home_room"), someone("man_blue", 92, { size: 108 }), someone("young_woman_joyful_gold", 268, { size: 108, flip: true }), put("baby_in_basket", 180, 198, 78, { loop: "sway" })] },
-    { from: { "JDG.14": 1, "JDG.15": 1, "JDG.16": 1 }, words: "God makes Samson very strong. His enemies want to find out why.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), put("stones", 60, 188, 80), someone("samson_strong", 180, { size: 122 })] },
-    { from: { "JDG.16": 4 }, words: "Delilah asks him again and again for the secret of his strength, and at last he tells her.", seconds: 9, parts: [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), someone("samson_strong", 246, { size: 122, flip: true })] },
-    { from: { "JDG.16": 18 }, words: "While Samson sleeps, his hair is cut. His strength is gone, and his enemies take him away to prison.", seconds: 11, parts: [backdrop("lions_den"), paint(shadow(0.42)), someone("samson_weak", 180, { size: 114 }), put("chain_shackles", 268, 192, 56)] },
-    { from: { "JDG.16": 28 }, words: "Samson prays to the LORD to remember him and make him strong once more.", seconds: 11, parts: [backdrop("stone_hall"), paint(beam(180, 110), { at: shows(20, 45) }), someone("samson_praying", 180, { size: 118 })] },
-    { from: { "JDG.16": 29 }, words: "He pushes the two great pillars with all his might, and the building falls.", seconds: 9, parts: [backdrop("samson_pillars")] },
-    { from: { "JDG.16": 31 }, words: "Samson has died, and so have his enemies. His family comes and takes him home to be buried.", seconds: 9, parts: [backdrop("samson_temple_ruins")] },
-  ], 2);
-
 // David brings the ark to Jerusalem and dances before the Lord (2 Samuel 6:12-15).
 const kingDavid = (chapter) =>
   storybook(chapter, "dancing", "King David brings the ark of God to Jerusalem. The people shout and blow horns, and David dances before the Lord with all his might.", [
@@ -971,7 +958,7 @@ export const OLD_TESTAMENT_PAGES = {
   isaac: { caption: "God keeps Isaac safe", draw: moriah },
   stew: { caption: "Esau trades his birthright for stew", draw: stew },
   vegetables: { caption: "Daniel and his friends ask for vegetables", draw: vegetables },
-  samson: { caption: "God makes Samson strong", draw: samson },
+  samson: { caption: "God makes Samson strong", draw: samsonStory },
   kingdavid: { caption: "David dances before the Lord", draw: kingDavid },
   nathan: { caption: "David tells God he is sorry", draw: nathan },
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },

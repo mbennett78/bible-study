@@ -43,7 +43,7 @@ export const STORY_BOOKS = [
   ["The walls of Jericho", "JOS 5-6", 5],
   ["The story of Deborah", "JDG 4-5"],
   ["The story of Gideon", "JDG 6-8", 6],
-  ["The story of Samson", "JDG 13-16"],
+  ["The story of Samson", "JDG 13-16", 5],
   ["The story of Ruth", "RUT 1-4"],
   ["Hannah and young Samuel", "1SA 1-3"],
   ["The ark is taken and comes home", "1SA 4-7"],
