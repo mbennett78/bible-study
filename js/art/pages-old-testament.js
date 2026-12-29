@@ -449,10 +449,10 @@ const rainbow = (chapter) =>
     ] },
     { from: 12, words: "God puts a rainbow in the clouds. It is the sign of His promise never to flood the whole earth again.", seconds: 12, parts: [backdrop("noah_rainbow")] },
     { from: 20, words: "After the flood, Noah becomes a farmer. He plants a vineyard, and big bunches of grapes grow there.", seconds: 10, parts: [
-      backdrop("hill_country_olive_fig_trees"), ...[196, 252, 308].map((x, i) => put("grapevine", x, 190 - (i % 2) * 8, 78, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
+      backdrop("hill_country_olive_fig_trees"), ...[186, 252, 318].map((x, i) => put("grapevine_growing", x, 190 - (i % 2) * 8, 92, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
     ] },
     { from: 21, words: "One day Noah drinks too much of the wine. He falls asleep in his tent, and he is not covered up.", seconds: 10, parts: [
-      backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine", 60, 190, 66, { loop: "sway" }),
+      backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
       backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("youth_rust", 214, { size: 100, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
@@ -823,7 +823,7 @@ const eden = (chapter) =>
       together([backdrop("garden_eden_four_rivers")], { around: [172, 48], at: { "0-10": [0, 0, 1, 1], "70-100": [0, 0, 1, 1.75] }, held: [0, 0, 1, 1.75] }),
     ] },
     { from: 15, words: "God puts the man in the garden to take care of it.", seconds: 10, parts: [
-      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }), put("vegetable_basket", 296, 196, 48),
+      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }),
     ] },
     { from: 16, words: "“You may eat freely from every tree of the garden,” God tells him. But there is one tree he must not eat from: the tree of the knowledge of good and evil.", seconds: 12, parts: [
       backdrop("garden_eden_four_rivers"), paint(beam(112, 130)), someone("adam_bare", 112, { size: 114 }), put("tree_grove", 112, 212, 112, air), put("fruit_tree", 268, 188, 156, { loop: "sway" }),

@@ -177,7 +177,12 @@ const nets = (chapter) =>
       paint(`<path d="M34 150 Q 40 214 180 204 Q 320 214 326 150" fill="none" stroke="#f0e3c4" stroke-width="2.6"/><path d="${Array.from({ length: 14 }, (_, i) => `M${44 + i * 21} ${168 + Math.abs(i - 6.5) * -1} l 21 34 m0 -34 l -21 34`).join(" ")}" stroke="#f0e3c4" stroke-width="1.4" opacity=".75"/>`, { at: shows(6, 26) }),
       ...[[52, 176, 36], [88, 192, 34], [124, 198, 30], [230, 198, 32], [270, 188, 36], [312, 176, 34], [178, 199, 34]].map(([x, y, size], i) => put("fish", x, y, size, { ...air, flip: x > 180, loop: "float", wait: i * 0.6, at: shows(14 + i * 5, 24 + i * 5) })),
     ] },
-    { from: 8, words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”", seconds: 9, parts: drawScene(["sea_of_galilee", [["jesus", 116, 120], ["peter_sad", 220, 100, { flip: true }], ["fish", 288, 44, { y: 194, loop: "" }], ["fish", 326, 36, { y: 198, loop: "" }]]]) },
+    { from: 8, words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”", seconds: 9, parts: [
+      // on his knees in the boat, with the fish piled up around them (5:7)
+      backdrop("calm_sea"), put("jesus", 134, 162, 100, { ...air, loop: "breathe" }), put("peter_sad", 200, 178, 90, { ...air, flip: true, loop: "breathe" }),
+      ...[[84, 142], [236, 145], [254, 142], [271, 138], [246, 136], [262, 132]].map(([x, y], i) => put("fish", x, y, 30, { ...air, flip: i % 2 > 0, loop: "float", wait: i * 0.7 })),
+      paint(boat(180, 138, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
+    ] },
     { from: 10, words: "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.", seconds: 11, parts: [backdrop("calling_fishermen")] },
   ]);
 
