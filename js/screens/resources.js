@@ -145,10 +145,10 @@ export function setRefDrawer(out) {
 }
 
 // Is there room beside the text? (The page's own width decides, as in styles/layout.css.) In Bible only
-// the words keep the whole page, so the For kids look's panel slides over it instead.
+// the words keep the whole page, so the panel slides over it instead.
 export function checkRefSide() {
   if ($("#view-read").hidden) return false;
-  const overWords = isKidsLook() && document.body.classList.contains("plain-reading");
+  const overWords = document.body.classList.contains("plain-reading");
   const side = !overWords && getComputedStyle($("#view-read")).display === "grid";
   document.body.classList.toggle("ref-side", side);
   if (side) setRefDrawer(false);
