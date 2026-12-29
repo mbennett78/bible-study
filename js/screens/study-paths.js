@@ -13,8 +13,10 @@ import { archiveHtml, fmtDate, setSegment, wireArchive } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
 import { chapterButtons } from "./passage-picker.js";
+import { startTrivia } from "./quick-check.js";
 import { openChapter } from "./reader.js";
 import { showRefList } from "./resources.js";
+import { myAnswersHtml, partDevotionsHtml, wireStudyDevotionals } from "./study-devotionals.js";
 import { audienceNoteHtml } from "./study-sheet.js";
 
 /* ---------- Progress tracker ---------- */
@@ -110,11 +112,18 @@ const wireMyBibleCard = () =>
     showView("books");
   });
 
+// Quick check on the last chapter read in a part. Nothing until one has been read.
+const partCheckHtml = (c) =>
+  c
+    ? `<button type="button" class="part-check" data-check="${c.book}.${c.chapter}"><strong>Quick check</strong><span class="count">${esc(BOOK_BY_ID[c.book].name)} ${c.chapter} ›</span></button>`
+    : "";
+
 // Draws the Bible study page. Before a study is chosen it shows the four to pick from. After that:
 //   1. The study they're on: Continue, and a button to check that chapter off right here. `justDone` is
 //      the chapter they just checked off, shown with Undo.
 //   2. All four studies, to switch between.
-//   3. Every chapter of this study, folded into stages.
+//   3. The parts of this study. Each opens to the same three things, in order: its books and chapters, a
+//      Quick check, and devotionals to answer right there (js/screens/study-devotionals.js).
 export function renderPath(justDone = null) {
   const view = $("#pathView");
   const active = store.get("activePath");
@@ -144,7 +153,7 @@ export function renderPath(justDone = null) {
   const switcher = `<div class="path-switch" aria-label="All my studies">${PATH_ORDER.map((id) => {
     const d = store.pathReadCount(id),
       t = pathChapters(id).length;
-    return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="bar"><span style="width:${(d / t) * 100}%"></span></span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
+    return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name)}</span><span class="ps-pct">${Math.round((d / t) * 100)}%</span></button>`;
   }).join("")}</div>`;
   const chapters = (n) => n.toLocaleString("en-US");
   // The study they're on comes first, with one big button. Then the four studies, then this study's
@@ -160,16 +169,17 @@ export function renderPath(justDone = null) {
       ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong><span>${esc(plan.note)}</span></p>` : `<p class="sn-today"><span>${paceText}</span></p>`}
       <p class="muted small-print">${chapters(done)} of ${chapters(list.length)} chapters read · started ${fmtDate(started)}</p>
     </section>
+    ${myAnswersHtml(active)}
     <h2 class="study-h">My four studies</h2>
     ${switcher}
-    ${myBibleCardHtml()}
-    <h2 class="study-h">Everything in this study</h2>
+    <h2 class="study-h">The ${p.stages.length} parts of this study</h2>
     <div id="stageList" data-study="${active}">${p.stages
       .map((s, si) => {
         const chs = list.filter((c) => c.stage === si);
         const n = chs.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
         return `<details class="stage${n === chs.length ? " is-done" : ""}" ${next && next.stage === si ? "open" : ""}>
-        <summary><span class="stage-n" aria-hidden="true">${n === chs.length ? "✓" : si + 1}</span><strong>${esc(s.title)}</strong><span class="count">${n} of ${chs.length}</span><span class="about">${esc(s.about)}</span></summary>
+        <summary><span class="stage-n" aria-hidden="true">${n === chs.length ? "✓" : si + 1}</span><strong>${esc(s.title)}</strong><span class="count">${n} of ${chs.length}</span></summary>
+        <p class="about">${esc(s.about)}</p>
         ${s.readings
           .map((r) => {
             const rc = expandReading(r),
@@ -189,15 +199,25 @@ export function renderPath(justDone = null) {
               .join("")}</div></details>`;
           })
           .join("")}
+        ${partCheckHtml(chs.filter((c) => store.isPathRead(active, c.book, c.chapter)).at(-1))}
+        ${partDevotionsHtml(active, si)}
       </details>`;
       })
       .join("")}</div>
+    ${myBibleCardHtml()}
     <p class="path-note">${esc(p.note)}</p>
     <div class="walk-again"><button class="small" id="walkAgain">Start this study over</button></div>
     <div id="walkConfirm"></div>
     ${archiveHtml()}`;
   wireMyBibleCard();
   wireArchive(view);
+  wireStudyDevotionals(view);
+  view.querySelectorAll("[data-check]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const [book, chapter] = b.dataset.check.split(".");
+      startTrivia("new", { book, chapter: Number(chapter) });
+    }),
+  );
   // Starting over asks first, and keeps the finished read-through.
   $("#walkAgain").addEventListener("click", () => {
     $("#walkConfirm").innerHTML =

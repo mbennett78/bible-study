@@ -1,0 +1,197 @@
+// Devotionals on the Bible study page: one in every part, answered right there; the answers stay with the
+// part, gather in "My answers in this study", and match the ones under a chapter.
+// Run: node tests/e2e/studydevotionals.mjs
+import { chromium, serve, check, finish } from "./harness.mjs";
+
+const SAVED = {
+  apiBibleKey: "k",
+  nasbBibleId: "x",
+  setup: { done: true },
+  buddyMet: true,
+  wordTipSeen: true,
+  style: "chapel",
+  lookPicked: true,
+  activePath: "chronological",
+  pathStarted: { chronological: "2026-11-20T00:00:00Z" },
+  pathRead: { chronological: { "GEN.1": "2026-11-20T00:00:00Z", "GEN.2": "2026-11-20T00:00:00Z" } },
+  last: { book: "GEN", chapter: 1 },
+};
+const site = await serve();
+const browser = await chromium.launch();
+let stopped = null;
+
+async function run([label, viewport, uiScale]) {
+  const ctx = await browser.newContext({ viewport, hasTouch: true });
+  await ctx.route(/js\/config\.js/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+  );
+  await ctx.route(/api\.bible/, (r) =>
+    r.fulfill({ json: { data: { content: '<p><span class="v" data-number="1">1</span>Words.</p>' } } }),
+  );
+  await ctx.addInitScript(
+    (s) => {
+      if (!localStorage.getItem("bible-study:v1")) localStorage.setItem("bible-study:v1", JSON.stringify(s));
+    },
+    { ...SAVED, uiScale },
+  );
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const says = (what, ok, detail) => check(`${label}: ${what}`, ok, detail);
+  const view = async (v) => {
+    await page.evaluate((x) => document.querySelector(`.tabbar [data-view=${x}]`).click(), v);
+    await page.waitForTimeout(500);
+  };
+  const saved = () =>
+    page.evaluate(() =>
+      Object.values(JSON.parse(localStorage.getItem("bible-study:v1")).entries || {}).filter((e) => e.text),
+    );
+  const stage = (n) => page.locator("#stageList > .stage").nth(n);
+  const answer = async (row, n, text) => {
+    const q = row.locator(".dv-q").nth(n);
+    await q.locator("[data-dv-write]").click();
+    await q.locator("textarea").fill(text);
+    await page.waitForTimeout(600);
+  };
+
+  await page.goto(site.url);
+  await page.waitForTimeout(700);
+  await view("path");
+  const one = stage(0);
+  says("no answers yet, so no list of them", !(await page.isVisible("#myAnswers")));
+  says(
+    "in a part: books, then Quick check, then the devotionals",
+    await one.evaluate((s) => {
+      const top = (x) => s.querySelector(x).getBoundingClientRect().top;
+      return (
+        top(".reading:last-of-type") < top(".part-check") &&
+        top(".part-check") < top(".sd-row") &&
+        top(".sd-row") < top(".sd-more")
+      );
+    }),
+  );
+  await one.locator(".part-check").click();
+  await page.waitForTimeout(400);
+  says(
+    "Quick check opens on the last chapter read, without leaving the page",
+    (await page.isVisible("#trivia[open]")) &&
+      (await page.isVisible("#view-path")) &&
+      /Genesis 2/.test(await page.textContent("#triviaBody")),
+  );
+  await page.click("#triviaClose");
+
+  // 1. Answering the part's devotional
+  const part = one.locator(".sd-row").first();
+  await part.locator("summary").first().click();
+  await part.locator(".dv-q").first().waitFor();
+  says("a part's devotional has three questions", (await part.locator(".dv-q").count()) === 3);
+  await answer(part, 0, "Our first house on Elm Street.");
+  says(
+    "the answer saves with the part",
+    (await saved()).some((e) => e.part === "part:beginnings" && e.ref === "GEN.28"),
+    JSON.stringify(await saved()),
+  );
+  says(
+    "and the line says Started",
+    (await part.locator("summary .count").first().textContent()) === "Started",
+  );
+  await part.locator(".sd-close").click();
+  says("Close folds it", !(await part.evaluate((r) => r.open)));
+
+  // 2. A chapter's devotional, answered in the path, is the same one that's under the chapter
+  await one.locator(".sd-more > summary").click();
+  const gen1 = one.locator('[data-devotion="GEN.1"]');
+  await gen1.locator("summary").first().click();
+  await answer(gen1, 1, "The garden, before anyone is up.");
+  says("My answers counts both", /2/.test(await page.textContent("#myAnswers summary .count")));
+  await gen1.locator(".sd-read").click();
+  await page.waitForTimeout(700);
+  await page.evaluate(() => (document.querySelector("#devotionBox").open = true));
+  says(
+    "the answer is under the chapter too",
+    await page.$$eval("#devotionInner textarea", (all) => all.some((t) => t.value.startsWith("The garden"))),
+  );
+  says(
+    "but the part's answer isn't",
+    !(await page.$$eval("#devotionInner textarea", (all) => all.some((t) => t.value.includes("Elm")))),
+  );
+
+  // 3. Coming back later: after a restart, the answers are in the path
+  await page.reload();
+  await page.waitForTimeout(700);
+  await view("path");
+  await page.click("#myAnswers > summary");
+  const list = await page.textContent("#myAnswers");
+  says("My answers has them after a restart", /Elm Street/.test(list) && /The garden/.test(list), list);
+  await stage(0).evaluate((s) => (s.open = false));
+  await page.click('[data-answer-go="part:beginnings"]');
+  await page.waitForTimeout(500);
+  says(
+    "Open or change goes to that answer",
+    (await part.locator("textarea").first().inputValue()) === "Our first house on Elm Street." &&
+      (await part.locator("textarea").first().isVisible()),
+  );
+  await part.locator("textarea").first().fill("Our first apartment.");
+  await page.waitForTimeout(600);
+  says("a change shows in My answers", /first apartment/.test(await page.textContent("#myAnswers")));
+
+  // 4. Every part has one, in every study
+  for (const id of ["general", "audience", "themes", "chronological"]) {
+    await page.click(`[data-switch=${id}]`);
+    await page.waitForTimeout(150);
+    await page.$$eval("#stageList .stage", (all) => all.forEach((s) => (s.open = true)));
+    await page.waitForTimeout(500);
+    says(
+      `${id}: every part has a devotional`,
+      await page.$$eval("#stageList .stage", (all) =>
+        all.every((s) => s.querySelector(".part-devotions > .sd-row small")?.textContent),
+      ),
+    );
+  }
+  const cut = await page.evaluate(() => [
+    ...(document.documentElement.scrollWidth > innerWidth ? ["the page"] : []),
+    ...[...document.querySelectorAll("#pathView :is(.ps-row, summary, .part-check)")]
+      .filter((b) =>
+        [...b.children].some((c) => c.getBoundingClientRect().right > b.getBoundingClientRect().right + 1),
+      )
+      .map((b) => b.textContent),
+  ]);
+  says("nothing slides sideways or is cut off", !cut.length, cut.slice(0, 4).join(" | "));
+
+  // 5. Locked with the journal
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("bible-study:v1"));
+    localStorage.setItem(
+      "bible-study:v1",
+      JSON.stringify({ ...s, journalLock: "x", lockJournal: true, savedAt: "2999" }),
+    );
+  });
+  await page.reload();
+  await page.waitForTimeout(700);
+  await view("path");
+  await part.locator("summary").first().click();
+  await part.locator(".dv-q").first().waitFor();
+  says(
+    "locked: the questions show, the answers don't",
+    (await part.locator(".dv-q").count()) === 3 &&
+      !(await page.isVisible("#myAnswers")) &&
+      !/first apartment/.test(await page.innerHTML("#pathView")),
+  );
+  says("no errors", !errors.length, errors.join("; "));
+  await ctx.close();
+}
+
+try {
+  await Promise.all(
+    [
+      ["small phone, largest text", { width: 320, height: 640 }, 150],
+      ["phone", { width: 390, height: 844 }, 100],
+      ["iPad", { width: 820, height: 1180 }, 100],
+    ].map(run),
+  );
+} catch (e) {
+  stopped = e;
+}
+await browser.close();
+site.close();
+finish(stopped);

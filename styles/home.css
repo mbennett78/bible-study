@@ -169,7 +169,6 @@
   box-shadow: inset 0 0 0 1px var(--accent);
   font-weight: 700;
 }
-.ps-row .bar { margin: 0; }
 .ps-pct { color: var(--muted); font-size: .9rem; min-width: 3ch; text-align: right; }
 
 /* Today: daily study on Home */
@@ -281,7 +280,6 @@
 [data-study="themes"] { --st: var(--s3); }
 [data-study="audience"] { --st: var(--s4); }
 #pathView#pathView .ps-row[data-study] {
-  grid-template-columns: auto minmax(0, 1fr) clamp(36px, 30%, 260px) auto;
   background: var(--st);
   border: 2px solid var(--st);
   color: #fff;
@@ -291,8 +289,6 @@
 #pathView#pathView .ps-row .pc-icon { width: 30px; height: 30px; display: grid; place-items: center; }
 #pathView#pathView .ps-row .pc-icon svg { width: 26px; height: 26px; }
 #pathView#pathView .ps-row[data-study] .ps-pct { color: #fff; }
-#pathView#pathView .ps-row[data-study] .bar { background: rgb(255 255 255 / .3); }
-#pathView#pathView .ps-row[data-study] .bar span { background: #fff; }
 
 /* The one you're in has a light ring inside its color. */
 #pathView#pathView .ps-row[data-study].is-active {
@@ -322,10 +318,6 @@
 .setup-path[data-study][aria-pressed="true"] small { color: #fff; }
 .path-card[data-study] .bar span { background: var(--st); }
 .continue-btn[data-study] { background: var(--st); color: #fff; }
-@container (max-width: 345px) {
-  #pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) auto; }
-  #pathView#pathView .ps-row[data-study] .bar { display: none; }
-}
 
 /* ---------- Bible study page: the study you're on first, the rest folded ---------- */
 .study-h { margin: 22px 0 8px; font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
@@ -412,7 +404,7 @@
   color: #fff;
   font-weight: 700;
 }
-#stageList .stage > summary .about { grid-column: 2 / -1; font-size: .92rem; }
+#stageList .about { margin: 0; padding: 0 14px 12px; color: var(--muted); font-size: .95rem; }
 #stageList .count { font-size: .9rem; white-space: nowrap; }
 .reading { border-top: 1px solid var(--line); padding: 0 14px; }
 .reading > summary {
@@ -431,5 +423,67 @@
 #stageList .chapter-grid button.is-read { background: var(--st); color: #fff; }
 #stageList .chapter-grid button.is-here { outline-color: var(--st); outline-width: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  #stageList .stage > summary::after, .reading > summary::after { transition: none; }
+  #pathView summary::after { transition: none; }
 }
+
+/* Inside a part, below its books: Quick check, then the devotionals. Every line looks the same. */
+.part-check, .sd-row > summary, .sd-more > summary, .my-answers > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+.part-check, .sd-row, .sd-more { border-top: 1px solid var(--line); }
+#pathView :is(.sd-row, .sd-more, .my-answers) > summary::-webkit-details-marker { display: none; }
+:is(.part-check, .sd-row > summary, .sd-more > summary, .my-answers > summary) .count { flex: none; margin-left: auto; color: var(--muted); font-size: .9rem; }
+.sd-row > summary::after, .sd-more > summary::after, .my-answers > summary::after {
+  content: "›";
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform .2s;
+}
+:is(.sd-row, .sd-more, .my-answers)[open] > summary::after { transform: rotate(90deg); }
+.sd-name { min-width: 0; }
+.sd-name small { display: block; color: var(--muted); font-size: .95rem; }
+.sd-more .sd-row > summary { padding-left: 28px; }
+/* Yellow once it's started, green when it's finished, like the card under a chapter */
+.sd-row[data-status="started"] { background: color-mix(in srgb, #e3b341 15%, var(--surface)); }
+.sd-row[data-status="done"] { background: color-mix(in srgb, #4c9a5f 15%, var(--surface)); }
+.sd-page { padding: 0 14px 16px; }
+:is(.sd-read, .sd-close) { min-height: 44px; margin: 0 0 8px; padding: 6px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+
+.sd-close { display: block; margin: 14px auto 0; }
+
+/* Everything they've answered in this study */
+.my-answers { margin: 12px 0 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.my-answers[hidden] { display: none; }
+.ma-list { padding: 0 14px 14px; }
+.ma-list section { padding: 12px 0; border-top: 1px solid var(--line); }
+.ma-list h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ma-list .ma-ask { margin: 8px 0 2px; color: var(--muted); }
+.ma-list .ma-text { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.ma-list button { min-height: 44px; }
+
+/* The four studies, two to a row */
+.path-switch { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); gap: 8px; }
+#pathView#pathView .ps-row[data-study] {
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 4px 8px;
+  padding: 10px 12px;
+}
+#pathView#pathView .ps-row[data-study] .ps-pct { justify-self: end; }
+#pathView#pathView .ps-row[data-study] .ps-name { grid-row: 2; grid-column: 1 / -1; line-height: 1.25; }
+
+/* A long book name on a small phone with the largest text: its count goes under it */
+@container (max-width: 345px) { .reading > summary { flex-wrap: wrap; gap: 4px 10px; } }

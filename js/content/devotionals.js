@@ -75,3 +75,31 @@ export const loadDevotionals = (book) =>
         },
         () => {},
       );
+
+/* ----- One for each part of a study path ----- */
+
+let parts = null; // js/content/part-devotionals.js, once it has loaded
+
+// Loads the devotionals for the parts of the four studies.
+export const loadParts = () =>
+  parts
+    ? Promise.resolve()
+    : import("./part-devotionals.js").then(
+        (m) => {
+          parts = m;
+        },
+        () => {},
+      );
+
+// Where a part's devotional and its answers are kept, such as "part:land". Null until they've loaded.
+export const partKey = (pathId, stage) => (parts ? `part:${parts.PART_ORDER[pathId][stage]}` : null);
+
+// The devotional kept under a key: a chapter ("RUT.2") or a part of a study ("part:land").
+export function devotionalAt(key) {
+  if (key.startsWith("part:")) return parts?.PARTS[key.slice(5)] || null;
+  const [book, chapter] = key.split(".");
+  return devotionalFor(book, Number(chapter));
+}
+
+// The chapter a devotional's verse comes from. For a chapter's own devotional, that's the chapter.
+export const chapterOf = (key) => (key.startsWith("part:") ? devotionalAt(key).at : key);
