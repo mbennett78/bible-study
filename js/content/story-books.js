@@ -92,7 +92,7 @@ export const STORY_BOOKS = [
   ["Jesus loves the little children", "MRK 10", 2],
   ["On the mountain with Jesus", "MRK 9"],
   ["Jesus comes to the temple", "MRK 11", 2],
-  ["The birth of Jesus", "LUK 1-2", 7],
+  ["The birth of Jesus", "LUK 1-2", 15],
   ["Jesus helps an officer and a mother", "LUK 7"],
   ["A busy day with Jesus", "LUK 8", 5],
   ["The widow’s two coins", "LUK 21", 1],

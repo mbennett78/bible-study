@@ -134,7 +134,7 @@ export const WHOLE_PASSAGES = {
   ]],
   "ECC.3": ["A time for everything", [
     [1, "“To everything there is a season, and a time for every purpose under heaven:”", "green_pasture", [["fruit_tree", 280, 130, { y: 180, loop: "sway" }], ["solomon", 126, 120]]],
-    [2, "“a time to be born and a time to die,”", "hills_dusk", [["young_woman_joyful_blue", 104, 108], ["baby_basket", 162, 62, { y: 196, loop: "" }], ["old_man_joyful", 252, 108, LEFT]]],
+    [2, "“a time to be born and a time to die,”", "hills_dusk", [["young_woman_joyful_blue", 104, 108], ["baby_in_basket", 162, 62, { y: 196, loop: "" }], ["old_man_joyful", 252, 108, LEFT]]],
     [2, "“a time to plant and a time to uproot,”", "green_pasture", [["man_green", 124, 112], ["grass", 184, 48, { y: 196, loop: "sway" }], ["vegetable_basket", 240, 56, { y: 194, loop: "" }]]],
     [3, "“a time to kill and a time to heal, a time to break down and a time to build,”", "ancient_city_street", [["man_blue", 104, 112], ["stones_bare", 190, 84, { y: 194, loop: "" }], ["youth_rust", 276, 98, LEFT]]],
     [4, "“a time to weep and a time to laugh,”", "home_room", [["young_woman_crying_plum", 116, 110, { mood: "cry" }], ["young_man_joyful_rust", 240, 112, LEFT]]],

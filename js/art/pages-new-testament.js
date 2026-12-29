@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
@@ -10,19 +11,6 @@ const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
 const town = () => backdrop("ancient_city_street");
-
-// The angel tells Mary she will have a son, Jesus; she is troubled, then believes (1:26-38). She
-// visits Elizabeth, who is full of joy (1:39-45).
-const annunciation = (chapter) =>
-  storybook(chapter, "news", "An angel tells Zechariah that he will have a son, John. The angel comes to Mary too. She is troubled at first, and the angel tells her not to be afraid. She will have a son, Jesus. Then Mary visits Elizabeth, and they are full of joy.", [
-    { from: 1, words: "An angel tells Zechariah that he and Elizabeth will have a son, and his name will be John.", seconds: 12, parts: [
-      backdrop("ancient_temple_interior"), paint(beam(254, 170), { at: shows(8, 25) }), put("angel_standing", 254, 168, 112, { ...air, at: shows(8, 30) }),
-      someone("zechariah_priest_neutral", 116, { size: 114, at: leaves(24, 30) }), someone("zechariah_startled", 116, { size: 114, at: shows(22, 28) }),
-    ] },
-    { from: 26, words: "An angel comes to Mary and tells her not to be afraid. She will have a son, Jesus.", seconds: 12, parts: [backdrop("mary_angel_annunciation")] },
-    { from: 39, words: "Mary visits Elizabeth, and Elizabeth is full of joy.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("mary", 128, { size: 112 }), someone("elizabeth_greeting_mary", 236, { flip: true, size: 114 })] },
-    { from: 57, words: "Elizabeth’s baby is born. Zechariah writes that his name is John, and then he can talk again.", seconds: 11, parts: [backdrop("home_room"), someone("zechariah_writing_tablet", 98, { size: 114, at: leaves(55, 62) }), someone("zechariah_thankful", 98, { size: 114, at: shows(53, 60) }), someone("elizabeth_prayerful_gratitude", 268, { size: 112 }), put("baby_basket", 182, 198, 74, { loop: "sway" })] },
-  ]);
 
 // People seated on the floor behind a low table with bread, fruit and clay cups.
 const atTable = (...people) => [
@@ -39,19 +27,6 @@ const josephsDream = (chapter) =>
     ] },
     { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
   ]);
-
-// Mary and Joseph travel to Bethlehem (2:4-5). Jesus is born and laid in a manger (2:7). Shepherds
-// are afraid, and the angel brings good news (2:8-14). They hurry to see Him (2:16). At twelve, He
-// listens to the teachers in the temple (2:46-47).
-const birth = (chapter) =>
-  storybook(chapter, "birth", "Mary and Joseph travel to Bethlehem. Baby Jesus is born and laid in a manger. Shepherds in the fields are afraid when an angel comes, but the news is good, and they hurry to see the baby. Simeon and Anna thank God for Him. Later, when He is twelve, Jesus sits with the teachers in the temple.", [
-    { from: 1, words: "Mary and Joseph travel to Bethlehem.", seconds: 9, parts: [backdrop("mary_joseph_journey_bethlehem")] },
-    { from: 6, words: "Baby Jesus is born, and Mary lays Him in a manger.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
-    { from: 8, words: "Shepherds in the fields are afraid when an angel comes, but the news is good!", seconds: 12, parts: [backdrop("shepherds_hear_angel")] },
-    { from: 15, words: "The shepherds hurry to see the baby, and they praise God.", seconds: 11, parts: [backdrop("shepherds_visit_baby_jesus")] },
-    { from: 21, words: "Mary and Joseph bring Jesus to the temple. Simeon has waited a long time to see Him. He and Anna thank God.", seconds: 11, parts: [backdrop("simeon_anna_baby")] },
-    { from: 41, words: "When Jesus is twelve, He sits with the teachers in the temple. He asks Mary and Joseph, “Did you not know that I had to be in My Father’s house?”", seconds: 11, parts: [backdrop("boy_jesus_temple")] },
-  ], 1);
 
 // Wise men follow the star to Jerusalem and on to the house (2:1-11); they bow and give gold,
 // frankincense and myrrh. Warned in a dream, the family leaves for Egypt by night (2:13-14).
@@ -640,9 +615,9 @@ export const NEW_TESTAMENT_PAGES = {
   patmos: { caption: "John writes down what Jesus shows him", draw: patmos },
   mercy: { caption: "Jesus shows mercy to a woman", draw: mercy },
   bethesda: { caption: "Jesus heals a man by the pool", draw: bethesda },
-  annunciation: { caption: "An angel brings Mary good news", draw: annunciation },
+  annunciation: { caption: "An angel brings Mary good news", draw: beforeTheBirth },
   manger: { caption: "Jesus is born, just as the angel said", draw: josephsDream },
-  shepherds: { caption: "Jesus is born, and shepherds come to see Him", draw: birth },
+  shepherds: { caption: "Jesus is born, and shepherds come to see Him", draw: jesusIsBorn },
   magi: { caption: "Wise men follow the star to Jesus", draw: magi },
   baptism: { caption: "Jesus is baptized in the Jordan", draw: baptism },
   sermon: { caption: "Jesus teaches the people on the mountain", draw: sermon },
