@@ -9,12 +9,11 @@ export const canListen = Boolean(Recognition);
 export function chunksFrom(readerEl) {
   const pick = (root) =>
     [...root.querySelectorAll("p, h2, h3, .s, .s1, .q1, .q2, .line")].filter((el) => !el.querySelector("p"));
+  const notScripture = ".offline-note, .word-tip, .footnotes";
   const clone = readerEl.cloneNode(true);
-  clone
-    .querySelectorAll(".offline-note, .v, sup, .verse-num, .chapter-num, .footnotes")
-    .forEach((n) => n.remove());
+  clone.querySelectorAll(`${notScripture}, .v, sup, .verse-num, .chapter-num`).forEach((n) => n.remove());
   const blocks = pick(clone),
-    live = pick(readerEl);
+    live = pick(readerEl).filter((el) => !el.closest(notScripture));
   const parts = (blocks.length ? blocks.map((b, i) => [b.textContent, i]) : [[clone.textContent, -1]])
     .map(([t, i]) => [t.replace(/\s+/g, " ").trim(), i])
     .filter(([t]) => t);
@@ -55,10 +54,127 @@ function pickVoice(name) {
   );
 }
 
+/* ---------- The device's voice ---------- */
+
+// iPhones and iPads (an iPad may call itself a Mac).
+export const onApple =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// iPhones and iPads mute the reading voice in Silent Mode. Someone who taps Read aloud wants to
+// hear it, so ask to be treated like a video, which plays either way. Older versions only switch
+// over once a sound plays, so a blink of silence is played too.
+function openSpeaker() {
+  if (!onApple) return;
+  try {
+    if (navigator.audioSession) {
+      if (navigator.audioSession.type === "playback") return;
+      navigator.audioSession.type = "playback";
+    }
+    new Audio(silentClip()).play()?.catch(() => {});
+  } catch {
+    /* the voice still reads when Silent Mode is off */
+  }
+}
+
+// Hands the speaker back, so game sounds follow Silent Mode and the microphone can listen.
+function closeSpeaker() {
+  if (navigator.audioSession?.type === "playback") navigator.audioSession.type = "auto";
+}
+
+// A twentieth of a second of silence, as a small sound file.
+function silentClip() {
+  const size = 400;
+  const wav = new DataView(new ArrayBuffer(44 + size));
+  const word = (at, text) => [...text].forEach((c, i) => wav.setUint8(at + i, c.charCodeAt(0)));
+  word(0, "RIFF");
+  wav.setUint32(4, 36 + size, true);
+  word(8, "WAVEfmt ");
+  wav.setUint32(16, 16, true);
+  wav.setUint16(20, 1, true); // plain samples
+  wav.setUint16(22, 1, true); // one channel
+  wav.setUint32(24, 8000, true); // samples a second
+  wav.setUint32(28, 8000, true);
+  wav.setUint16(32, 1, true);
+  wav.setUint16(34, 8, true); // 8 bits each
+  word(36, "data");
+  wav.setUint32(40, size, true);
+  for (let i = 0; i < size; i++) wav.setUint8(44 + i, 128); // 128 is silence
+  return `data:audio/wav;base64,${btoa(String.fromCharCode(...new Uint8Array(wav.buffer)))}`;
+}
+
+const AFTER_CANCEL = 250; // Safari drops words spoken in the same moment as a cancel
+const START_LIMIT = 2500; // how long the voice has to start before we try again
+let saying = null; // the piece being said now (kept here, or Safari can lose it partway)
+let cancelledAt = 0;
+
+// Says one piece of text. Step by step:
+//   1. Wait a moment if something was just cancelled; otherwise start inside the tap.
+//   2. If the voice hasn't started in time, try once more.
+//   3. Call done("ended"), done("error"), done("silent") if it never started, or
+//      done("stopped") if the device or the app cut it off. It's called once.
+function say(text, { voiceName = "", rate = 1, pitch = 1, volume = 1 }, done) {
+  const job = { tries: 0, timer: 0 };
+  saying = job;
+  job.finish = (how) => {
+    if (saying !== job) return;
+    clearTimeout(job.timer);
+    saying = null;
+    done(how);
+  };
+  const begin = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    const voice = pickVoice(voiceName);
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    }
+    Object.assign(u, { rate, pitch, volume });
+    job.u = u;
+    const mine = (fn) => (e) => {
+      if (saying === job && job.u === u) fn(e);
+    };
+    u.onstart = u.onboundary = mine(() => clearTimeout(job.timer));
+    u.onend = mine(() => job.finish("ended"));
+    u.onerror = mine((e) => {
+      if (e.error === "interrupted" || e.error === "canceled") job.finish("stopped");
+      else job.finish(e.error === "not-allowed" ? "silent" : "error");
+    });
+    if (speechSynthesis.paused) speechSynthesis.resume(); // can be left paused after leaving the app
+    job.timer = setTimeout(late, START_LIMIT);
+    speechSynthesis.speak(u);
+  };
+  const late = () => {
+    job.u = null; // ignore anything the first try still sends
+    cancelVoice();
+    if (job.tries++) job.finish("silent");
+    else job.timer = setTimeout(begin, AFTER_CANCEL);
+  };
+  const wait = cancelledAt + AFTER_CANCEL - Date.now();
+  if (wait > 0) job.timer = setTimeout(begin, wait);
+  else begin();
+}
+
+// Empties the device's queue, and remembers when.
+function cancelVoice() {
+  speechSynthesis.cancel();
+  cancelledAt = Date.now();
+}
+
+// Stops anything being spoken, and hands the speaker back.
+export function stopSaying() {
+  if (!canSpeak) return;
+  const busy = saying || speechSynthesis.speaking || speechSynthesis.pending;
+  const job = saying;
+  if (busy) cancelVoice();
+  job?.finish("stopped");
+  closeSpeaker();
+}
+
 // Reads a chapter aloud, one piece at a time. It plays a recorded narrator when there is one, and
 // otherwise uses the device's own voice. The screen listens through onState, onChunk and onEnd.
 export class Reader {
-  constructor({ onState, onEnd, onChunk, onSource }) {
+  constructor({ onState, onEnd, onChunk, onSource, onSilent }) {
     this.onState = onState;
     this.onChunk = onChunk;
     this.onEnd = onEnd;
@@ -75,6 +191,7 @@ export class Reader {
     this.audioUrl = null;
     this.usingAudio = false;
     this.onSource = onSource; // called with "recorded" or "device"
+    this.onSilent = onSilent; // called when the device's voice wouldn't start
   }
   // Gets a new chapter ready to read, and lets go of the last one.
   load(chunks, intro) {
@@ -95,6 +212,8 @@ export class Reader {
   // Starts reading: try the recording first, then fall back to the device's voice.
   play() {
     if (!this.chunks.length) return;
+    stopSaying(); // one voice at a time
+    openSpeaker();
     if (this.audioFor && !this.audioTried) {
       this.#startAudio();
       return;
@@ -136,6 +255,7 @@ export class Reader {
       this.audio.addEventListener("timeupdate", () => this.#followAudio());
       this.audio.addEventListener("ended", () => {
         this.playing = false;
+        closeSpeaker();
         this.onChunk?.(-1);
         this.onState?.("ended");
         this.onEnd?.();
@@ -206,34 +326,30 @@ export class Reader {
     if (!this.playing) return;
     if (this.index >= this.chunks.length) {
       this.playing = false;
+      closeSpeaker();
       this.onState?.("ended");
       this.onEnd?.();
       return;
     }
     this.onChunk?.(this.index);
-    const u = new SpeechSynthesisUtterance(this.chunks[this.index]);
-    const voice = pickVoice(this.voiceName);
-    if (voice) u.voice = voice;
-    u.rate = this.rate;
-    u.volume = this.volume;
-    u.onend = () => {
+    const { rate, volume, voiceName } = this;
+    say(this.chunks[this.index], { rate, volume, voiceName }, (how) => {
       if (!this.playing) return;
-      this.index += 1;
-      this.#speakNext();
-    };
-    u.onerror = (e) => {
-      if (e.error !== "interrupted" && e.error !== "canceled") {
+      if (how === "ended" || how === "error") {
         this.index += 1;
         this.#speakNext();
+        return;
       }
-    };
-    speechSynthesis.speak(u);
+      // Cut off, or it never started: keep the place, and let the button say Read aloud again.
+      this.pause();
+      if (how === "silent") this.onSilent?.();
+    });
   }
   // Stops for now and remembers the place.
   pause() {
     this.playing = false;
     if (this.usingAudio && this.audio) this.audio.pause();
-    else if (canSpeak) speechSynthesis.cancel(); // cancel + resume-from-chunk is more reliable than pause() on iOS
+    stopSaying(); // stopping, then starting again from the same piece, is more reliable than pause() on iOS
     this.onState?.("paused");
   }
   setRate(r) {
@@ -274,7 +390,7 @@ export class Reader {
       this.audio.pause();
       if (this.audio.duration) this.audio.currentTime = 0;
     }
-    if (canSpeak) speechSynthesis.cancel();
+    stopSaying();
   }
 }
 
@@ -452,20 +568,19 @@ export function dictateInto(field, button, { before, onStart, onError, live = fa
 let voiceReady = false; // a tap has already let the app talk
 
 // Says one short piece of text aloud (an answer from the study buddy), in the chosen voice.
-export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, onDone } = {}) {
+//   unasked: true when nobody tapped to hear it, so it stays quiet in Silent Mode.
+export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, unasked = false, onDone } = {}) {
   if (!canSpeak) {
     onDone?.();
     return;
   }
   voiceReady = true;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const voice = pickVoice(voiceName);
-  if (voice) u.voice = voice;
-  u.rate = rate;
-  u.pitch = pitch;
-  u.onend = u.onerror = () => onDone?.();
-  speechSynthesis.speak(u);
+  stopSaying();
+  if (!unasked) openSpeaker();
+  say(text, { voiceName, rate, pitch }, () => {
+    closeSpeaker();
+    onDone?.();
+  });
 }
 
 // iPhones and iPads only let an app talk after a tap has started it once. Buddy's answers come
@@ -476,11 +591,6 @@ export function readyVoice() {
   const u = new SpeechSynthesisUtterance(" ");
   u.volume = 0;
   speechSynthesis.speak(u);
-}
-
-// Stops anything being spoken.
-export function stopSaying() {
-  if (canSpeak) speechSynthesis.cancel();
 }
 
 // Listens for a few short commands. Pauses itself while the app is speaking

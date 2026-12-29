@@ -31,6 +31,7 @@ function buddyOutLoud(text) {
       voiceName: store.get("voiceName") || "",
       rate: Math.min(1.15, (store.get("voiceRate") || 1) * 1.05),
       pitch: 1.35,
+      unasked: true,
     });
 }
 
