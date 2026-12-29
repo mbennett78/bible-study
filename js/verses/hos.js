@@ -6,6 +6,7 @@ export default {
       old: [
         ["gill", "Hosea's name \"is the same with Joshua and Jesus, and signifies a saviour\"."],
       ],
+      today: [{ who: "David Guzik", say: "Hosea's name means salvation. His book shows that it is found in turning to the Lord.", url: "https://enduringword.com/bible-commentary/hosea-1/" }],
     },
     { v: [2, 9], head: "A family with a message",
       text: "God tells Hosea to marry Gomer, who won't be faithful to him. Their three children get names that are messages to Israel. The saddest one means \"not my people.\"",
@@ -62,6 +63,7 @@ export default {
       old: [
         ["gill", "He says that people had turned \"from the true God, who stood in the relation of a husband to them\"."],
       ],
+      today: [{ who: "David Guzik", say: "Worshipping idols was like breaking a marriage promise to God. Judah is warned not to follow the same path.", url: "https://enduringword.com/bible-commentary/hosea-4/" }],
     },
   ],
   5: [
@@ -122,6 +124,7 @@ export default {
       old: [
         ["gill", "he says that their first king came to the throne \"by his overruling providence,\" but the people hadn't asked God."],
       ],
+      today: [{ who: "David Guzik", say: "The people said \"We know You,\" but they didn't really know God. The idols they made couldn't last.", url: "https://enduringword.com/bible-commentary/hosea-8/" }],
     },
     { v: [7, 14], head: "Sowing the wind",
       text: "\"They sow the wind, and they shall reap the whirlwind.\" Small wrong choices can grow into a big storm. God wrote them His law, and they treat it like something strange.",

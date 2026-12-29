@@ -23,6 +23,7 @@ export default {
       old: [
         ["gill", "Christ is \"full of the fruits and blessings of grace.\""],
       ],
+      today: [{ who: "David Guzik", say: "She sees herself differently now. She feels safe because he says openly that he prefers her.", url: "https://enduringword.com/bible-commentary/song-of-solomon-2/" }],
     },
     { v: [8, 13], head: "Spring is here",
       text: "He comes running over the hills to see her. Winter is gone, the flowers are out and the birds are singing.",
@@ -51,7 +52,7 @@ export default {
     },
     { v: [6, 11], head: "A wedding parade",
       text: "Here comes King Solomon in a beautiful chair, with sixty soldiers around him. His mother gave him a crown for his wedding day.",
-      today: [{ who: "Don DeWelt", say: "The clothes, the food and the people are what a bride remembers about her wedding.", url: "https://www.abiblecommentary.com/section2songofsolomon.pdf" }],
+      today: [{ who: "David Guzik", say: "The guards show honor to the bride. They tell her that he can protect her.", url: "https://enduringword.com/bible-commentary/song-of-solomon-3/" }, { who: "Don DeWelt", say: "The clothes, the food and the people are what a bride remembers about her wedding.", url: "https://www.abiblecommentary.com/section2songofsolomon.pdf" }],
     },
   ],
   4: [
@@ -100,6 +101,7 @@ export default {
       old: [
         ["gill", "He says the friends were \"desirous of knowing more of him and of being better acquainted with him\"."],
       ],
+      today: [{ who: "David Guzik", say: "She thinks it over and remembers that they still belong to each other, even while they're apart.", url: "https://enduringword.com/bible-commentary/song-of-solomon-6/" }],
     },
     { v: [4, 10], head: "The only one",
       text: "There may be many queens, but for him she's the only one. She's as bright as the moon and the sun.",
@@ -138,6 +140,7 @@ export default {
       old: [
         ["gill", "She trusts in \"Christ, whom her soul loved.\""],
       ],
+      today: [{ who: "David Guzik", say: "He reads this as advice not to hurry. Love needs time to grow.", url: "https://enduringword.com/bible-commentary/song-of-solomon-8/" }],
     },
     { v: [5, 7], head: "Strong as death",
       text: "This is the most famous part. Love is like a fire that a flood can't put out. You can't buy it, even with everything you own.",

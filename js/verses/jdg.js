@@ -127,7 +127,7 @@ export default {
       old: [
         ["gill", "God is \"the author and giver of peace.\""],
       ],
-      today: [{ who: "Willard Winter", say: "Gideon asked why, and we ask it too when life hurts. God was patient with him.", url: "https://www.abiblecommentary.com/judges6.pdf" }],
+      today: [{ who: "Alistair Begg", say: "God can be with us and life can still be hard. When Gideon said that he was too weak, that was the place where God began.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/8/2026/" }, { who: "Willard Winter", say: "Gideon asked why, and we ask it too when life hurts. God was patient with him.", url: "https://www.abiblecommentary.com/judges6.pdf" }],
     },
     { v: [25, 40], head: "Wool on the ground",
       text: "Gideon is still unsure, so he asks for a sign, and then for another one. God is kind and gives him both.",
@@ -144,7 +144,7 @@ export default {
       old: [
         ["gill", "Israel would \"ascribe the victory to themselves, and not to the Lord.\""],
       ],
-      today: [{ who: "Willard Winter", say: "It doesn't matter to God whether He saves with many people or just a few.", url: "https://www.abiblecommentary.com/judges7.pdf" }],
+      today: [{ who: "Alistair Begg", say: "God made the army small so that everyone would lean on Him and not on themselves.", url: "https://www.truthforlife.org/resources/sermon/dwindling-numbers/" }, { who: "Willard Winter", say: "It doesn't matter to God whether He saves with many people or just a few.", url: "https://www.abiblecommentary.com/judges7.pdf" }],
     },
     { v: [9, 25], head: "Jars, torches and trumpets",
       text: "God lets Gideon hear an enemy soldier's dream, and he isn't afraid any more. Then the 300 break their jars, blow their trumpets and shout.",

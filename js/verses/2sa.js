@@ -205,7 +205,7 @@ export default {
       old: [
         ["gill", "Tamar said that \"she would never freely yield.\""],
       ],
-      today: [{ who: "Willard Winter", say: "David hadn't lived well, and now his children were hurting each other.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Sin does terrible harm, and it spread through David's family. We need good advice, and a better King than David.", url: "https://www.truthforlife.org/resources/sermon/what-tangled-web/" }, { who: "Willard Winter", say: "David hadn't lived well, and now his children were hurting each other.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [23, 39], head: "Absalom gets even",
       text: "Tamar's brother Absalom waits two years, and then he has Amnon killed. He runs away, and David misses him every day.",
@@ -362,6 +362,7 @@ export default {
       old: [
         ["mhenry", "\"Though he was bred up to the crook, he was well instructed in the arts of war.\""],
       ],
+      today: [{ who: "David Guzik", say: "David isn't saying that he never sinned. He knew that he stood before God because of God's great mercy.", url: "https://enduringword.com/bible-commentary/2-samuel-22/" }],
     },
   ],
   23: [
