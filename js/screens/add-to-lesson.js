@@ -69,6 +69,14 @@ function fromDevotional(ref) {
     ...lessonParts(`${name}:${d.verse}`),
     words(d.read),
     question({ ask: d.reflect }),
+    // The fuller study, for a chapter that has one.
+    ...(d.parts || []).flatMap((p) => [
+      heading(p.title),
+      ...lessonParts(`${name}:${p.verses}`),
+      words(p.read),
+      ...p.asks.map((ask) => question({ ask })),
+    ]),
+    ...(d.today ? [heading(d.today.title), words(d.today.read), question({ ask: d.today.ask })] : []),
   ];
 }
 
