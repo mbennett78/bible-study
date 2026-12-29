@@ -90,6 +90,14 @@ try {
       (await page.$eval(".buddy", (b) => b.classList.contains("scared"))),
     await page.textContent(".buddy-pop"),
   );
+  // He's on his feet for it: a shiver in his seat used to look like bouncing.
+  await page.evaluate(() => scrollBy(0, 60));
+  await page.waitForTimeout(300);
+  check(
+    "he stands up to be scared, and scrolling doesn't sit him down in the middle",
+    await page.$eval(".buddy", (b) => b.matches(".scared:not(.sitting, .chair, .reading)")),
+    await page.$eval(".buddy", (b) => b.className),
+  );
   check("no words over the Bible while he's scared", await page.$eval(".buddy-say", (el) => el.hidden));
   check(
     "he never gets bigger on screen",

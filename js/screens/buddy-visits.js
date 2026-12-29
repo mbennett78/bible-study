@@ -35,11 +35,14 @@ function buddyOutLoud(text) {
     });
 }
 
-// He keeps to himself until someone taps him. Hellos, check-ins, tricks and holiday surprises
-// are for people who turn on "says hi now and then".
+// He never speaks until someone taps him. Hellos, check-ins and holiday surprises are for people
+// who turn on "says hi now and then". What he does without a word (fishing, reading) is his quiet
+// life, on unless someone turns it off.
 function buddyChatty() {
   return (store.get("show") || {}).buddyvisits === true;
 }
+
+const buddyLively = () => (store.get("show") || {}).buddylife !== false;
 
 // Scholarly things (Strong's, Greek and Hebrew, the scholars, sources): on go his nerd glasses,
 // now and then, never more than once every couple of minutes.
@@ -414,6 +417,7 @@ export function initBuddyVisits() {
     sayOutLoud: (t) => buddyOutLoud(t),
     sleepy: () => (store.get("show") || {}).buddysleepy === true,
     chatty: buddyChatty,
+    lively: buddyLively,
     userName: () => store.get("name") || "",
   });
 
