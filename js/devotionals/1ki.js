@@ -1,5 +1,36 @@
 // 1 Kings: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  3: {
+    think: [
+      { about: "At work", ask: "What part of your job do you still not feel ready for?" },
+      {
+        about: "Making choices",
+        ask: "Two women came to Solomon, each telling a different story. How do you decide when you can't tell who is right?",
+      },
+    ],
+    title: "A listening heart",
+    verse: "9",
+    quote: "Therefore give Your servant an understanding heart to judge Your people and to discern between good and evil.",
+    read: "Solomon says he is only a little child who doesn't know how to go out or come in. He asks for help to do his job well. God is pleased that he didn't ask for a long life, for riches, or for his enemies to die.",
+    reflect: "What would you ask for if you thought only about the people who depend on you?",
+    extra: [{ about: "Prayer", ask: "What do you ask God for most often?" }],
+  },
+  18: {
+    think: [
+      { about: "Making choices", ask: "What have you been going back and forth about?" },
+      {
+        about: "Everyday life",
+        ask: "Time after time the servant said, “There is nothing there.” What have you kept on praying about or looking for?",
+      },
+    ],
+    title: "Between two opinions",
+    verse: "21",
+    quote: "How long will you waver between two opinions? If the LORD is God, follow Him. But if Baal is God, follow him.",
+    read: "On Mount Carmel, Elijah stands on one side and 450 prophets stand on the other. He asks the people a question, and they don't answer. Later in the chapter he prays for rain, and sends his servant to look at the sky seven times.",
+    reflect: "What is the cost of not deciding?",
+    extra: [{ about: "With others", ask: "The people were silent. When does a group go quiet when somebody ought to speak?" }],
+    more: [{ who: "Orange View Church of Christ", what: "Elijah", url: "https://followthebible.com/devotional/elijah-standing-alone" }],
+  },
   19: {
     think: [
       { about: "Health", ask: "When you're worn out, what do you need most: food, sleep, quiet or company?" },

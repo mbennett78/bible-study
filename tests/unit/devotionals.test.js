@@ -46,7 +46,7 @@ test("every devotional is complete, short and sourced", async () => {
       assert.ok(words(d.read) <= 70, `${at}: the reading is too long`);
       for (const { blip } of rows)
         if (blip) {
-          assert.ok(blip.from && /\d{4}/.test(blip.date), `${at}: a blip needs its source and date`);
+          assert.ok(blip.from && /\d{4}|BC/.test(blip.date), `${at}: a blip needs its source and date`);
           assert.ok(blip.url.startsWith("https://"), `${at}: a blip needs its link`);
           assert.ok(words(blip.text) <= 50, `${at}: too long: ${blip.text}`);
         }

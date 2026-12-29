@@ -32,6 +32,18 @@ export default {
     reflect: "How do you tell the difference between a time to be still and a time to move?",
     extra: [{ about: "With others", ask: "Who has stayed calm for you when you couldn't?" }],
   },
+  16: {
+    think: [
+      { about: "Food", ask: "What meal have you been most thankful for in your life?" },
+      { about: "Money", ask: "What do you store up in case there isn't enough? When is that wise, and when is it worry?" },
+    ],
+    title: "Enough for today",
+    verse: "4",
+    quote: "Behold, I will rain down bread from heaven for you. Each day the people are to go out and gather enough for that day.",
+    read: "The people are hungry, and they complain. In the morning there is something on the ground that they have never seen. They call it manna. Those who try to save it overnight find that it has spoiled, except before the Sabbath.",
+    reflect: "What is “enough for today” for you?",
+    extra: [{ about: "Rest", ask: "On the seventh day there was nothing to gather. What could you leave undone for one day?" }],
+  },
   20: {
     think: [
       {

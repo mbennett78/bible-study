@@ -1,5 +1,17 @@
 // Revelation: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  3: {
+    think: [
+      { about: "Everyday life", ask: "When have you been neither hot nor cold about something that used to matter to you?" },
+      { about: "At home", ask: "Who can walk into your house without knocking? What does that say about them?" },
+    ],
+    title: "A knock at the door",
+    verse: "20",
+    quote: "Behold, I stand at the door and knock. If anyone hears My voice and opens the door, I will come in and dine with him, and he with Me.",
+    read: "These are letters to real churches in cities you can still find on a map. Laodicea thinks that it has everything it needs. Jesus speaks to it firmly, and He says that He corrects those He loves. Then comes this picture of a knock and a shared meal.",
+    reflect: "If a letter came to your church or your family, what might it praise? What might it ask?",
+    extra: [{ about: "Art", ask: "A famous painting of this verse shows a door with no handle on the outside. What do you make of that?" }],
+  },
   21: {
     think: [
       { about: "Everyday life", ask: "What would you be most glad to see gone?" },
