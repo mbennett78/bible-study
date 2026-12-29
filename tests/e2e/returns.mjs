@@ -580,6 +580,8 @@ async function visit(size, viewport, look) {
       await settle(p);
       say("a video tour: closing it stops the video", !(await p.$(".film-sheet video")));
       say("a video tour: and goes back to the same spot", Math.abs((await spot()) - was) < 4);
+      await tap(p, '[data-group="sg-help"] .set-x');
+      await settle(p);
     });
     await part("a page of Settings", async () => {
       await tap(p, "#gearBtn");
