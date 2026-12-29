@@ -26,6 +26,18 @@ export default {
     reflect: "What are you still turning over in your heart?",
     extra: [{ about: "Growing older", ask: "Simeon and Anna had waited for many years (verses 25 to 38). What have you waited a long time to see?" }],
   },
+  3: {
+    think: [
+      { about: "At work", ask: "If you had asked John about your own job, what might he have told you?" },
+      { about: "Everyday life", ask: "What do you have two of?" },
+    ],
+    title: "What then should we do?",
+    verse: "10",
+    quote: "What then should we do?",
+    read: "John is a fiery preacher, and people ask him to be practical. His answers are plain ones. If you have two shirts, share. If you collect taxes, don't take extra. If you're a soldier, don't bully people. He doesn't tell any of them to leave their work. He tells them how to do it.",
+    reflect: "What would you ask God to make straight in your life?",
+    extra: [{ about: "Family", ask: "The chapter ends with a family list that goes back to Adam. How far back can you go?" }],
+  },
   4: {
     think: [
       { about: "Family", ask: "Why is it sometimes hardest to be heard by the people who have known you longest?" },
@@ -59,6 +71,18 @@ export default {
     reflect: "What would you try again if He asked you?",
     extra: [{ about: "Everyday life", ask: "Peter says, “Go away from me, Lord” (verse 8). Why would he say that just when things went well?" }],
   },
+  6: {
+    think: [
+      { about: "At work", ask: "What would change where you spend your days if everyone lived by verse 31?" },
+      { about: "Hard choices", ask: "What did you last think about for a whole night?" },
+    ],
+    title: "Do to others",
+    verse: "31",
+    quote: "Do to others as you would have them do to you.",
+    read: "Jesus spends a whole night in prayer, and in the morning He chooses twelve friends. Then He stands on level ground with a crowd around Him and says some of the hardest things anyone has said. Love your enemies. Lend and don't expect it back. Be merciful, just as your Father is.",
+    reflect: "Who is hard for you to pray for? What would a first prayer sound like?",
+    extra: [{ about: "Everyday life", ask: "“Give, and it will be given to you” (verse 38). When have you seen that come true?" }],
+  },
   7: {
     think: [
       { about: "With others", ask: "What is the difference between looking at someone and seeing them?" },
@@ -75,6 +99,33 @@ export default {
         ask: "Earlier Jesus meets a mother at her son's funeral and stops for her (verse 13). When has someone stopped for you?",
       },
     ],
+  },
+  8: {
+    think: [
+      { about: "Family", ask: "Why might home be the hardest place to tell your story?" },
+      { about: "Everyday life", ask: "When has a “no” sent you where you were needed?" },
+    ],
+    title: "Go home and tell",
+    verse: "39",
+    quote: "Return home and describe how much God has done for you.",
+    read: "A man who had lived among the tombs is sitting there, dressed and calm. He begs to go along with Jesus. It's the one thing in the story that Jesus says no to, and He gives him something else to do. He sends him home, to the people who had known him at his worst.",
+    reflect: "What would you tell the people at home that God has done for you?",
+    extra: [{ about: "With others", ask: "The people were afraid when they saw him well. Why might it be hard to let someone be different?" }],
+  },
+  9: {
+    think: [
+      { about: "With others", ask: "What need have you hoped that somebody else would take care of?" },
+      {
+        about: "Everyday life",
+        ask: "The friends argue about who's the greatest, and Jesus has a child stand beside Him. What was He showing them?",
+      },
+    ],
+    title: "You give them something",
+    verse: "13",
+    quote: "You give them something to eat.",
+    read: "It's getting late, and the disciples have a sensible idea: send everybody away to find food. Jesus hands the problem back to them. They count what they have, five loaves and two fish. They put the people in groups and pass the bread along. At the end there's a basket for each of the Twelve.",
+    reflect: "What do you have that seems too small to offer?",
+    extra: [{ about: "A closer look", ask: "“Take up his cross daily” (verse 23). What might that look like on a plain weekday?" }],
   },
   10: {
     think: [
@@ -110,6 +161,18 @@ export default {
     ],
     more: [{ who: "BibleProject", what: "Guide to Luke", url: "https://bibleproject.com/guides/book-of-luke/" }],
   },
+  11: {
+    think: [
+      { about: "Family", ask: "Who taught you to pray, if anyone did? What words did they use?" },
+      { about: "Friends", ask: "Whom could you call at midnight?" },
+    ],
+    title: "Teach us to pray",
+    verse: "1",
+    quote: "Lord, teach us to pray",
+    read: "The disciples had seen Jesus feed crowds and calm the sea, and this is what they ask Him to teach them. He gives them a prayer so short that you can say it in one breath or two. Then He tells a story about a man who knocks on a friend's door at midnight and keeps on knocking.",
+    reflect: "Which line of this prayer do you need today?",
+    extra: [{ about: "Everyday life", ask: "Is it easy or hard for you to ask twice for the same thing?" }],
+  },
   12: {
     think: [
       { about: "Money", ask: "What does enough look like? Would you know it if you had it?" },
@@ -121,6 +184,37 @@ export default {
     read: "A man wants Jesus to settle a quarrel with his brother over money. Jesus tells the crowd about a farmer whose barns weren't big enough. Then He talks to His friends about birds and wildflowers, and He says “do not be afraid, little flock.”",
     reflect: "What would you do tomorrow if you weren't worried?",
     extra: [{ about: "Nature", ask: "What bird do you see most often? What could it teach you?" }],
+  },
+  13: {
+    think: [
+      { about: "Nature", ask: "What plant, project or person have you refused to give up on?" },
+      { about: "Health", ask: "What do you think she saw first when she stood up?" },
+    ],
+    title: "One more year",
+    verse: "8",
+    quote: "leave it alone again this year, until I dig around it and fertilize it.",
+    read: "A fig tree hasn't had fruit for three years, and the owner wants it cut down. The man who takes care of it asks for a little more time, and he offers to do the digging himself. Later Jesus sees a woman who has been bent over for eighteen years. He calls her over, and she stands up straight.",
+    reflect: "Where would you like one more year?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Jesus says He longed to gather people “as a hen gathers her chicks” (verse 34). What does that picture say to you?",
+      },
+    ],
+  },
+  14: {
+    think: [
+      { about: "Everyday life", ask: "Where do you like to sit in a room full of people? Why?" },
+      { about: "Food", ask: "Whom could you invite who could never return the favor?" },
+    ],
+    title: "Move up to a better place",
+    verse: "10",
+    quote: "Friend, move up to a better place.",
+    read: "Jesus is a guest at dinner, and He's watching where people sit. He gives advice to the guests, and then to the host: invite the ones who can't invite you back. Then He tells about a great party. The people on the list are too busy, so the doors are opened to everyone in the streets.",
+    reflect: "What good invitation have you been too busy for?",
+    extra: [
+      { about: "At work", ask: "Jesus talks about counting the cost before building a tower (verse 28). What cost more than you'd counted on?" },
+    ],
   },
   15: {
     think: [
@@ -147,6 +241,23 @@ export default {
         who: "Orange View Church of Christ",
         what: "The younger brother",
         url: "https://followthebible.com/devotional/the-prodigal-son-the-younger-brother",
+      },
+    ],
+  },
+  16: {
+    think: [
+      { about: "Money", ask: "What do you think your bank statement would say matters to you?" },
+      { about: "At work", ask: "What small thing do you do well, although nobody checks?" },
+    ],
+    title: "Faithful with very little",
+    verse: "10",
+    quote: "Whoever is faithful with very little will also be faithful with much",
+    read: "Jesus tells two stories about money. In one, a manager is about to lose his job and thinks fast. In the other, a rich man has a feast every day, and a poor man lies at his gate. Only one of them is given a name, and it isn't the rich one. His name is Lazarus.",
+    reflect: "Who is lying at your gate? Do you know their name?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "The manager's story has puzzled readers for a long time. What do you think Jesus wanted people to learn from it?",
       },
     ],
   },
@@ -195,6 +306,18 @@ export default {
     read: "Zacchaeus is rich, short and not at all popular. He climbs a tree to see over the crowd. Jesus stops under it, calls him by name and invites Himself to dinner. The crowd grumbles. Zacchaeus starts giving his money away.",
     reflect: "Who is up a tree near you, hoping that nobody sees them?",
     extra: [{ about: "Family", ask: "If Jesus were coming to your house today, what would you hurry to do?" }],
+  },
+  21: {
+    think: [
+      { about: "In the news", ask: "How do you follow the news without being frightened by it?" },
+      { about: "Nature", ask: "Jesus points to a tree putting out leaves (verse 30). What tells you that something good is coming?" },
+    ],
+    title: "Lift up your heads",
+    verse: "28",
+    quote: "stand up and lift up your heads",
+    read: "Some people are admiring the temple, and Jesus says that one day it will all come down. He talks about wars and earthquakes and hard times. Christians have understood the details in different ways. What He asks of His friends is plain: don't be fooled, don't panic, keep watch and pray.",
+    reflect: "What weighs your heart down that you could hand over?",
+    extra: [{ about: "Everyday life", ask: "What building or place did you think would always be there?" }],
   },
   22: {
     think: [

@@ -157,6 +157,23 @@ export default {
       },
     ],
   },
+  12: {
+    think: [
+      { about: "Everyday life", ask: "What smell takes you right back to a person or a place?" },
+      { about: "Money", ask: "When is something “too much,” and when is it just right?" },
+    ],
+    title: "The house was filled",
+    verse: "3",
+    quote: "And the house was filled with the fragrance of the perfume.",
+    read: "It's six days before the Passover. Lazarus, who had been dead, is at the table. Martha is serving again. Mary pours out perfume that was worth about a year's wages, and she wipes Jesus' feet with her hair. One person there can only see what it cost.",
+    reflect: "What would you do for Jesus, if you didn't worry about what people thought?",
+    extra: [
+      {
+        about: "Nature",
+        ask: "A kernel of wheat has to go into the ground before it bears fruit (verse 24). Where have you seen something like that?",
+      },
+    ],
+  },
   13: {
     think: [
       { about: "At home", ask: "What is the job at your house that nobody wants? Who does it?" },
@@ -203,6 +220,18 @@ export default {
       },
     ],
   },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "When has sadness turned to joy for you? How long did it take?" },
+      { about: "With others", ask: "What do you do when you don't understand: ask, whisper or keep quiet?" },
+    ],
+    title: "A little while",
+    verse: "22",
+    quote: "So also you have sorrow now, but I will see you again and your hearts will rejoice",
+    read: "The friends are whispering to each other, “We do not understand what He is saying.” Jesus knows, and He isn't annoyed. He tells them that they'll cry, and that it won't be the end. He speaks of a mother who forgets the pain when she holds her child. Then He says, “take courage.”",
+    reflect: "Where do you need to hear “take courage” today?",
+    extra: [{ about: "Prayer", ask: "“In the world you will have tribulation” (verse 33). Does it help you that He said it plainly?" }],
+  },
   17: {
     think: [
       { about: "Prayer", ask: "How does it feel to think that Jesus prayed for you?" },
@@ -214,6 +243,23 @@ export default {
     read: "On His last night Jesus prays, and we get to listen. He prays for the friends in the room. Then He prays for those who will believe because of what they say. If that is you, then you're in this prayer.",
     reflect: "What would you ask for the people you love, if you had one night left?",
     extra: [{ about: "Everyday life", ask: "Whom could you be “one” with, that you've been keeping at a distance?" }],
+  },
+  18: {
+    think: [
+      { about: "In the news", ask: "How do you decide what's true when people tell you different things?" },
+      { about: "With others", ask: "Peter was cold, tired and afraid. When have you kept quiet about what you believe?" },
+    ],
+    title: "Pilate's question",
+    verse: "38",
+    quote: "What is truth?",
+    read: "In the garden Jesus steps forward and asks the soldiers to let His friends go. In the courtyard Peter stands by a fire and says that he isn't one of them. Inside, a Roman governor asks one of the oldest questions there is. He doesn't wait for an answer. He goes back out to the crowd.",
+    reflect: "If you had asked Pilate's question, would you have stayed to listen? What might you have heard?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Even while He's being arrested, Jesus is looking after His friends (verse 8). What does that tell you about Him?",
+      },
+    ],
   },
   19: {
     think: [

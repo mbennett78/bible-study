@@ -1,5 +1,29 @@
 // 1 Thessalonians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "What good thing have you heard about somebody lately? Did you tell them?" },
+      { about: "At work", ask: "What makes work a “labor of love”?" },
+    ],
+    title: "Faith, love and hope",
+    verse: "3",
+    quote: "your work of faith, your labor of love, and your enduring hope",
+    read: "Paul starts by saying thank you. These people had a rough beginning, and they were joyful anyway. News of them has traveled so far that wherever he goes, people already know. He doesn't say that they're perfect. He says that people can see their faith at work.",
+    reflect: "Whose example have you followed?",
+    extra: [{ about: "With others", ask: "What would you like to be known for in the next town?" }],
+  },
+  2: {
+    think: [
+      { about: "Family", ask: "Who was gentle with you when you were small?" },
+      { about: "Everyday life", ask: "What is the difference between flattery and encouragement?" },
+    ],
+    title: "Our own lives as well",
+    verse: "8",
+    quote: "to share with you not only the gospel of God, but our own lives as well.",
+    read: "Paul reminds them how he lived among them. He was as gentle as a nursing mother, and as encouraging as a father with his own children. He worked night and day so that he wouldn't cost them anything. He didn't flatter them. He misses them, and he says so.",
+    reflect: "With whom do you share your life, and not only your news?",
+    extra: [{ about: "With others", ask: "Whom do you miss seeing face to face?" }],
+  },
   4: {
     think: [
       { about: "Grief", ask: "Whom do you miss? What would you like people to know about them?" },

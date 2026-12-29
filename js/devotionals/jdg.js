@@ -12,6 +12,20 @@ export default {
     reflect: "Who may need you to say, “I will certainly go with you”?",
     extra: [{ about: "With others", ask: "Where do people in your life go when they need something settled fairly?" }],
   },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "Has anyone ever seen something in you that you didn't see?" },
+      { about: "Prayer", ask: "Gideon asks where God's wonders have gone. Have you ever asked that?" },
+    ],
+    title: "The strength you have",
+    verse: "14",
+    quote: "Go in the strength you have",
+    read: "Gideon is hiding in a winepress, threshing wheat where nobody will see him. The angel calls him a mighty man of valor. Gideon answers with hard questions: if God is with us, why has all this happened? God doesn't scold him for asking. He gives him something to do.",
+    reflect: "What could you do with the strength you have today, and not the strength you wish you had?",
+    extra: [
+      { about: "Hard choices", ask: "Gideon does the first job at night because he's afraid (verse 27). Does it still count? What do you think?" },
+    ],
+  },
   7: {
     think: [
       { about: "At work", ask: "When have you had to do a job with less than you thought you needed?" },

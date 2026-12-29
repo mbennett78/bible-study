@@ -32,6 +32,18 @@ export default {
       { about: "Hard questions", ask: "Rahab told a lie to protect two people. Readers have disagreed about it for centuries. What do you think?" },
     ],
   },
+  3: {
+    think: [
+      { about: "Everyday life", ask: "What have you started before you could see how it would work out?" },
+      { about: "With others", ask: "The priests stood still until everyone was over. Who has waited like that for you?" },
+    ],
+    title: "Feet in the water",
+    verse: "4",
+    quote: "since you have never traveled this way before.",
+    read: "The river is over its banks, and they have to cross it. The water doesn't stop while they stand and look. It stops when the priests carrying the ark put their feet in. Then the priests stand in the middle of the riverbed until every last person is across.",
+    reflect: "Where are you now that you've never been before?",
+    extra: [{ about: "Prayer", ask: "What would it be to put one foot in the water this week?" }],
+  },
   4: {
     think: [
       { about: "At home", ask: "What thing in your house would make a visitor ask for the story?" },

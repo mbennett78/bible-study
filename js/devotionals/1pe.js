@@ -12,6 +12,18 @@ export default {
     reflect: "What has a hard time burned away, and what was left?",
     extra: [{ about: "Thinking it through", ask: "Peter had seen Jesus, and his readers hadn't. How can someone love a person they've never seen?" }],
   },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "A stone in a wall has others above, below and beside it. Who are those people for you?" },
+      { about: "With others", ask: "How do you keep from answering an insult with an insult?" },
+    ],
+    title: "Living stones",
+    verse: "5",
+    quote: "you also, like living stones, are being built into a spiritual house",
+    read: "Peter's own name means “rock,” and here he gives that picture to everybody. One stone was turned down by the builders and became the cornerstone. The rest of us are stones, too, and we're being fitted together. Later he writes about Jesus, who was insulted and didn't insult anyone back.",
+    reflect: "Where do you fit in what God is building?",
+    extra: [{ about: "A closer look", ask: "“Out of darkness into His marvelous light” (verse 9). When have you felt that kind of change?" }],
+  },
   3: {
     think: [
       { about: "Thinking it through", ask: "If someone asked you why you have hope, what would you say?" },
@@ -31,6 +43,18 @@ export default {
     more: [
       { who: "Orange View Church of Christ", what: "Ready to give an answer", url: "https://followthebible.com/devotional/ready-to-give-an-answer" },
     ],
+  },
+  4: {
+    think: [
+      { about: "Family", ask: "What have you decided to overlook because you love someone?" },
+      { about: "Food", ask: "What makes you feel welcome in someone's home?" },
+    ],
+    title: "Love covers",
+    verse: "8",
+    quote: "love one another deeply, because love covers over a multitude of sins.",
+    read: "Peter's advice for hard times is surprisingly homey. Keep a clear head so that you can pray. Love each other. Have people over, and don't grumble about it. Use whatever gift you've been given to serve someone. And don't be surprised when faith costs you something.",
+    reflect: "What gift have you been given that could serve someone this week?",
+    extra: [{ about: "With others", ask: "Is there ever a time when love shouldn't cover something up? How would you know?" }],
   },
   5: {
     think: [
