@@ -11,6 +11,62 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "JHN.16": { starts: { 1: 20 }, pages: [
+    [5, "Jesus tells His friends that He is going back to the Father. Their hearts are full of sadness.", "home_night", [["jesus_adult_solemn", 104, 120], ["peter_open_sad", 200, 108, LEFT], ["james_son_of_zebedee_worried", 266, 108, LEFT]]],
+    [7, "But Jesus will send them a Helper, the Holy Spirit. “He will guide you into all truth,” Jesus says.", "home_night", [["jesus", 180, 122]], { light: 180 }],
+    [18, "Jesus says that soon they will not see Him, and then they will see Him again. “We do not understand what He is saying,” they say to each other.", "home_night", [["thomas", 92, 110], ["philip_apostle_worried", 168, 108], ["peter_open_sad", 250, 108, LEFT]]],
+    [22, "“I will see you again and your hearts will rejoice, and no one will take away your joy,” Jesus says.", "home_night", [["jesus", 120, 122], ["john_apostle", 216, 108, LEFT], ["peter_open", 282, 108, LEFT]], { light: 120 }],
+    [27, "“The Father Himself loves you, because you have loved Me,” Jesus tells them.", "home_night", [["jesus", 180, 124]], { light: 180 }],
+    [33, "“In the world you will have tribulation. But take courage; I have overcome the world!” Jesus says. Tribulation means trouble.", "home_night", [["jesus", 180, 122], ["john_apostle", 84, 106], ["thomas", 282, 108, LEFT]], { light: 180 }],
+  ] },
+  "ROM.12": { starts: { 1: 10 }, pages: [
+    [2, "Paul says not to just copy the world around us. Let God change the way we think.", "ancient_city_street", [["paul", 180, 118]], { light: 180 }],
+    [6, "God gives each of us different gifts. Some people serve, some teach, some cheer others up, and some give.", "flat_roof_home", [["servant_female_basket", 78, 108], ["old_man_joyful", 152, 110], ["boy_standing", 212, 84, LEFT], ["young_woman_joyful_plum", 284, 108, LEFT]]],
+    [15, "“Rejoice with those who rejoice; weep with those who weep.”", "home_room_2", [["young_woman_crying_plum", 138, 108], ["old_woman_grieving", 222, 104, LEFT]]],
+    [18, "Do your best to live at peace with everyone.", "green_pasture", [["man_green", 106, 110], ["boy_standing", 170, 86], ["man_blue", 244, 110, LEFT]]],
+    [20, "If someone is your enemy, be kind anyway. Give them food when they are hungry, and a drink when they are thirsty.", "wilderness_desert_road", [["young_woman_standing_gold", 104, 110], ["bread_basket", 166, 50, { y: 196, loop: "" }], ["water_pitcher", 210, 46, { y: 196, loop: "" }], ["man_blue", 276, 112, LEFT]]],
+    [21, "“Do not be overcome by evil, but overcome evil with good.”", "hills_dusk", [["paul", 180, 118]], { light: 180 }],
+  ] },
+  "1CO.12": { starts: { 1: 14 }, pages: [
+    [4, "God’s Spirit gives people different gifts, so that they can help each other. All the gifts come from the same Spirit.", "early_believers_corinth_home", []],
+    [15, "What if a foot said, “Because I am not a hand, I do not belong to the body”? It would still be part of the body!", "flat_roof_home", [["boy_standing", 180, 98]]],
+    [21, "“The eye cannot say to the hand, ‘I do not need you.’” Every part is needed.", "home_room", [["girl_standing", 132, 90], ["old_woman_standing", 222, 108, LEFT]]],
+    [26, "When one person is sad, everyone is sad with them. When something good happens to one person, everyone is glad!", "home_room_2", [["man_blue_sad", 100, 110], ["young_woman_crying_rust", 182, 108], ["old_woman_grieving", 262, 104, LEFT]]],
+    [27, "“Now you are the body of Christ, and each of you is a member of it,” Paul writes.", "ancient_city_street", [["old_man_joyful", 56, 108], ["young_woman_joyful_gold", 124, 106], ["girl_joyful", 182, 84], ["man_blue", 244, 108, LEFT], ["ethiopian_eunuch", 312, 110, LEFT]], { light: 180 }],
+  ] },
+  "PHP.3": { starts: { 1: 14 }, pages: [
+    [8, "Paul says that knowing Jesus is better than anything else he ever had.", "stone_hall", [["paul", 180, 118]], { dark: 0.15, light: 180 }],
+    [20, "“Our citizenship is in heaven,” Paul writes. One day Jesus will come from there, and we are waiting for Him.", "hills_dusk", [["young_woman_standing_gold", 104, 108], ["girl_joyful", 164, 86], ["man_blue", 236, 110, LEFT]], { light: 180 }],
+  ] },
+  "PHP.2": { starts: { 1: 5 }, pages: [
+    [14, "“Do everything without complaining or arguing,” Paul writes. Then you will shine like lights in the world.", "hills_night", [["boy_standing", 128, 92], ["lamp_on_table", 184, 60, { y: 194, loop: "" }], ["girl_joyful", 242, 90, LEFT]], { light: 184 }],
+    [25, "Epaphroditus brought help to Paul. Then he got so sick that he almost died. But God was kind to him, and he got well! Now Paul is sending him home.", "stone_hall", [["paul", 126, 114], ["young_man_joyful_rust", 232, 110, LEFT]]],
+  ] },
+  "PHP.1": { pages: [
+    [3, "Paul thanks God every time he remembers his friends in Philippi, and he prays for them with joy.", "stone_hall", [["paul_praying", 180, 114]], { dark: 0.25, light: 180 }],
+    [6, "He is sure that God, who began a good work in them, will keep on until it is finished.", "ancient_city_street", [["young_woman_joyful_plum", 92, 110], ["joshua", 164, 112], ["man_green", 238, 110, LEFT], ["girl_joyful", 298, 84, LEFT]]],
+    [14, "Paul is in chains because he tells people about Jesus. When other believers see how brave he is, they get braver too!", "stone_hall", [["paul", 128, 114], ["soldier_standing", 246, 114, LEFT]], { dark: 0.2 }],
+  ] },
+  "PRO.17": { starts: { 1: 9 }, pages: [
+    [14, "Starting a fight is like letting out a flood of water. Stop before it begins.", "rocky_spring_oasis", [["boy_standing", 150, 90], ["youth_rust", 226, 98, LEFT]]],
+    [22, "A happy heart is good medicine!", "home_room_2", [["girl_joyful", 130, 90], ["old_man_joyful", 220, 112, LEFT]], { light: 180 }],
+  ] },
+  "PRO.15": { pages: [
+    [13, "When your heart is happy, it shows on your face!", "green_pasture", [["girl_joyful", 180, 98]], { light: 180 }],
+    [17, "A little dish of vegetables with people who love you is better than a big feast with people who hate each other.", "home_room", [["old_woman_standing", 84, 106], ["vegetable_basket", 170, 60, { y: 194, loop: "" }], ["girl_joyful", 238, 86, LEFT], ["boy_standing", 292, 84, LEFT]]],
+  ] },
+  "PRO.3": { starts: { 1: 5 }, pages: [
+    [9, "Honor the LORD by giving Him the first and best of what you have.", "hill_country_olive_fig_trees", [["man_blue", 112, 112], ["grain_basket", 186, 66, { y: 194, loop: "" }], ["vegetable_basket", 254, 58, { y: 194, loop: "" }]], { light: 186 }],
+    [28, "If you can help your neighbor today, do not say, Come back tomorrow.", "flat_roof_home", [["young_woman_standing_gold", 140, 110], ["bread_basket", 204, 52, { y: 194, loop: "" }], ["old_woman_standing", 268, 106, LEFT]]],
+  ] },
+  "DEU.15": { starts: { 1: 8 }, pages: [
+    [14, "When a servant goes free, God’s people must not send that person away with nothing. They should share their animals, their grain and their wine.", "wilderness_desert_road", [["young_man_joyful_rust", 96, 110], ["lamb", 160, 56, { y: 194 }], ["grain_basket", 218, 58, { y: 194, loop: "" }], ["man_blue", 286, 110, LEFT]]],
+  ] },
+  "DEU.6": { starts: { 1: 5 }, pages: [
+    [9, "They can even write God’s words beside the doors of their houses, so that they see them every day.", "flat_roof_home", [["man_blue", 176, 112], ["girl_standing", 246, 86, LEFT], ["boy_standing", 300, 84, LEFT]]],
+    [12, "One day they will have good houses, water to drink and plenty to eat. Then they must be careful not to forget the LORD.", "home_room_2", [["man_blue", 84, 110], ["bread_on_table", 170, 66, { y: 194, loop: "" }], ["young_woman_joyful_gold", 252, 108, LEFT], ["girl_joyful", 312, 84, LEFT]]],
+    [20, "When children ask what God’s laws mean, their parents can tell them how the LORD brought them out of Egypt with His mighty hand.", "desert_night", [["boy_standing", 106, 88], ["campfire", 170, 56, { y: 194, loop: "flicker" }], ["old_man_joyful", 244, 112, LEFT]], { light: 170 }],
+  ] },
   "JAS.5": { starts: { 1: 17 }, pages: [
     [7, "Be patient, like a farmer. He plants his field, and then he waits for the rain and for the food to grow.", "green_pasture", [["man_green", 124, 112], ["grass", 220, 60, { y: 194, loop: "" }], ["grass", 282, 56, { y: 192, loop: "" }]]],
     [14, "If someone is sick, the leaders of the church should come and pray for them.", "home_room", [["old_man_worried", 70, 110], ["sick_man_ill", 188, 144, { y: 198, loop: "" }], ["man_blue_sad", 300, 110, LEFT]], { light: 188 }],
