@@ -427,7 +427,7 @@ try {
   await page.$eval('[data-seg="favorites"]', (b) => b.click());
   await page.waitForTimeout(200);
   check(
-    "saved verses are listed in My reading",
+    "saved verses are listed in My history",
     /Genesis 2:2/.test(await page.textContent("#verseMarksList")) &&
       /Genesis 2:3/.test(await page.textContent("#verseMarksList")),
   );

@@ -108,7 +108,7 @@ try {
     await page.evaluate(() => import("/js/screens/navigation.js").then((m) => m.showView("books")));
     await page.waitForTimeout(400);
     check(
-      "and in My reading, under Saved",
+      "and in My history, under Saved",
       /Great Is Thy Faithfulness/.test(await page.textContent("#savedSongs")),
     );
     await page.click("#savedSongs .song-heart");

@@ -96,7 +96,7 @@ try {
     );
     await page.click("#markRead");
     check(
-      `${label}: one tap checks it off, in the study and in My reading`,
+      `${label}: one tap checks it off, in the study and in My history`,
       (await path()).join() === "GEN.1" && (await read()).join() === "GEN.1",
     );
     check(
@@ -139,12 +139,15 @@ try {
     );
     await page.$eval("#continuePath", (b) => b.scrollIntoView({ block: "center" }));
     await shot(page, `${label}-4-study`);
+    await page.$eval("#myPath", (d) => (d.open = true));
+    await page.$eval("#stageList .stage", (d) => (d.open = true));
+    await page.$eval("#stageList .reading", (d) => (d.open = true));
     await page.$eval("#stageList .chapter-grid", (b) => b.scrollIntoView({ block: "center" }));
     await shot(page, `${label}-5-tiles`);
     await page.click("#pathView [data-undo-done]");
     check(
       `${label}: with its own Undo`,
-      /Continue: Genesis 1/.test(await page.textContent("#continuePath")) && !(await path()).length,
+      /Start reading: Genesis 1/.test(await page.textContent("#continuePath")) && !(await path()).length,
     );
     check(
       `${label}: nothing runs off the side`,

@@ -27,7 +27,7 @@ export const PLACES = [
     name: "Devotionals",
     words: "devotional devotion prompts think",
     where: "Bible study",
-    say: "Devotionals are on the Bible study page, in each part of your study. Many chapters have one too, just below Quick check.",
+    say: "Devotionals are in Bible study, under My study path, in each part of your study. Many chapters have one too, just below Quick check.",
     go: "path",
   },
   {
@@ -43,8 +43,15 @@ export const PLACES = [
     go: "path",
   },
   {
-    name: "My reading",
-    words: "progress history books read saved verses favorites highlights",
+    name: "My study path",
+    words: "completed checked off parts chapters done finished progress",
+    where: "Bible study",
+    say: "My study path is on the Bible study page, just under You're on. Tap it to see every part of your study and what you've checked off.",
+    go: "path",
+  },
+  {
+    name: "My history",
+    words: "my reading progress history books read saved verses favorites highlights",
     where: "Bible study",
     go: "books",
   },

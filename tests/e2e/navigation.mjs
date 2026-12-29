@@ -161,8 +161,16 @@ try {
   await page.mouse.wheel(0, 600);
   await page.waitForTimeout(500);
   check(
-    "the buddy sits and fades a little while you read",
-    await page.$eval(".buddy", (b) => b.classList.contains("tucked") && b.classList.contains("sitting")),
+    "the buddy fades a little while you read",
+    await page.$eval(".buddy", (b) => b.classList.contains("tucked")),
+  );
+  // Genesis 3 gives him a fright (the serpent): he gets over it, then sits again.
+  check(
+    "and he sits, once his fright has passed",
+    await page
+      .waitForSelector(".buddy.tucked.sitting:not(.scared)", { timeout: 12000 })
+      .then(() => true)
+      .catch(() => false),
   );
   await page.click(".buddy", { position: { x: 12, y: 30 } });
   await page.waitForTimeout(400);
