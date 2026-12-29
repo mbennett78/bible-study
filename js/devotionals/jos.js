@@ -18,4 +18,16 @@ export default {
       },
     ],
   },
+  24: {
+    think: [
+      { about: "Family", ask: "What does your household stand for? How would a visitor be able to tell?" },
+      { about: "Everyday life", ask: "What is something you've chosen more than once?" },
+    ],
+    title: "Choose today",
+    verse: "15",
+    quote: "As for me and my house, we will serve the LORD!",
+    read: "Joshua is old, and this is his goodbye. He tells the whole story again, from Abraham on, and then he asks people to choose. When they answer quickly, he slows them down and asks if they really mean it.",
+    reflect: "What are you choosing today, in small ways, without thinking about it?",
+    extra: [{ about: "Looking back", ask: "If you told your own story from the beginning, where would you start?" }],
+  },
 };

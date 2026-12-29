@@ -1,0 +1,74 @@
+// The places in the app that the Find box in Settings can take someone to. (It finds the settings
+// themselves on its own.) Each one has:
+//   name    what the result says
+//   words   other words people might type for it
+//   where   the small line under the name, which teaches them the way there
+//   go      a page ("notes"), "ref:" and a part of Reference & Resources, or "tap:" and a button to press
+export const PLACES = [
+  { name: "Read the Bible", words: "chapter verse text open", where: "Read", go: "read" },
+  { name: "Find a verse", words: "search look up word topic", where: "🔍 at the top", go: "tap:#findTop" },
+  { name: "Journal", words: "diary prayer gratitude write entry", where: "Journal", go: "journal" },
+  { name: "My notes", words: "write study note", where: "Notes", go: "notes" },
+  {
+    name: "Bible study",
+    words: "plan traditional chronological theme audience path studies",
+    where: "Bible study",
+    go: "path",
+  },
+  {
+    name: "My reading",
+    words: "progress history books read saved verses favorites highlights",
+    where: "Bible study",
+    go: "books",
+  },
+  { name: "Sermons", words: "church live service sunday watch", where: "Sermons", go: "sermons" },
+  {
+    name: "Games",
+    words: "bible spin trivia quiz family game duel play code",
+    where: "Games",
+    go: "tap:.tabbar [data-open-games]",
+  },
+  {
+    name: "Songs",
+    words: "music hymns radio sing kids",
+    where: "Read, Reference & Resources",
+    go: "ref:songs",
+  },
+  {
+    name: "Videos",
+    words: "video library teachers watch cartoons youtube kids",
+    where: "Read, Reference & Resources",
+    go: "ref:watch",
+  },
+  {
+    name: "Maps",
+    words: "where places geography timeline when",
+    where: "Read, Reference & Resources",
+    go: "ref:where",
+  },
+  {
+    name: "Background and history",
+    words: "culture archaeology customs",
+    where: "Read, Reference & Resources",
+    go: "ref:history",
+  },
+  {
+    name: "Verse by verse",
+    words: "commentary notes explain meaning",
+    where: "Read, Reference & Resources",
+    go: "ref:verses",
+  },
+  {
+    name: "Cross-references",
+    words: "related passages",
+    where: "Read, Reference & Resources",
+    go: "ref:xref",
+  },
+  {
+    name: "Story books",
+    words: "kids children stories animated library picture",
+    where: "Read, Stories",
+    go: "tap:#storiesTab",
+    kids: true,
+  },
+];

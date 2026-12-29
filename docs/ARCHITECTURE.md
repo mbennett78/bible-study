@@ -51,6 +51,7 @@
 | `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/devotionals.js`, `js/devotionals/`, `js/screens/devotional.js` | The devotional under a chapter: its questions, one file per book, loaded on demand, and the page that saves the answers |
+| `js/content/part-devotionals.js`, `js/screens/study-devotionals.js` | One devotional for each part of the four studies, answered on the Bible study page, and "My answers in this study" |
 | `js/screens/split-writing.js` | Writing notes and journal entries in the split screen |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
 | `js/screens/maps.js`, `js/screens/places.js`, `js/content/map-places.js` | The maps: drawing them, choosing each chapter's views, and the names, settings and routes they use |
@@ -70,7 +71,7 @@
 | `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/screens/kids-look.js`, `js/content/kids-videos.js`, `styles/kids-look.css` | The lighter app in the For kids look: its Stories tab, its Reference & Resources, and cartoons by chapter |
 | `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
-| `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and Find a setting |
+| `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and the Find box |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
 | `img/` | Pictures, one folder per kind; [img/README.md](../img/README.md) says what is where |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |

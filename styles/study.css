@@ -542,7 +542,7 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 .ref-group small { display: block; font-size: .85rem; font-weight: 500; }
 .ref-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px; }
 .ref-more > * { grid-column: span 2; }
-.ref-more > :last-child:nth-child(odd) { grid-column: 2 / span 2; }
+.ref-more > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 480px) {
   .ref-more .ref-tile {
     flex-direction: column;
@@ -1235,7 +1235,7 @@ body.split-side .sp-move-pic { background: linear-gradient(currentColor, current
 
 /* The page around it: only the Bible words, with room to scroll the last verse clear of the notes. */
 body.split-on .pull-tabs, body.split-on #pullTab, body.split-on #marginBtn { display: none; }
-body.split-on #view-read#view-read:not([hidden]) { display: block; padding-right: 0; }
+body.split-on #view-read#view-read:not([hidden]) { display: block; padding-right: 18px; }
 body.split-on[data-view="read"]:not(.split-side) main { padding-bottom: calc(var(--split) + 24px); }
 body.split-side .split-pane {
   left: auto;
@@ -1377,7 +1377,7 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 :is(.dv-extra, .dv-keep) > summary { display: list-item !important; min-height: 44px; padding: 10px 0; list-style: disclosure-closed inside !important; color: var(--accent); font-weight: 700; cursor: pointer; }
 :is(.dv-extra, .dv-keep)[open] > summary { list-style-type: disclosure-open !important; }
 .dv-row [role="status"] { margin-right: auto; color: var(--muted); font-size: .92rem; }
-.dv-trash { min-height: 44px; padding: 6px 12px; border: 0; background: none; color: #9b3b2e; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.dv-trash { min-height: 44px; padding: 6px 12px; border: 0; background: none; color: color-mix(in srgb, #c0503f 70%, var(--text)); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
 .dv-row .wr-gone { min-height: 44px; border-radius: 999px; }
 .dv-q .wr-undo { position: static; }
 .dv-read { margin: 22px 0 0; padding: 16px; border-radius: 14px; background: var(--accent-soft); }

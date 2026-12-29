@@ -85,6 +85,7 @@ html { touch-action: pan-y; }
   }
   .vine { display: none; }
   #view-read.view { padding-left: 28px; padding-right: 28px; }
+  body.split-on #view-read#view-read:not([hidden]) { padding-right: 28px; }
 }
 .chat-sheet.side { border-radius: 22px 0 0 22px; }
 @media (prefers-reduced-motion: no-preference) { .chat-sheet.side[open] { animation: chatIn .25s ease-out; } }

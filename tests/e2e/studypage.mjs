@@ -103,6 +103,53 @@ try {
       "every chapter is still there",
       (await page.$$eval("#stageList [data-b]", (b) => b.length)) === 1189,
     );
+    check(
+      "one piece in the bar per part, and the current part says so",
+      await page.evaluate(() => {
+        const parts = document.querySelectorAll("#stageList .stage"),
+          pieces = [...document.querySelectorAll(".parts-bar span")];
+        return (
+          pieces.length === parts.length &&
+          pieces.findIndex((x) => x.matches(".is-here")) === 0 &&
+          /You're here/.test(parts[0].querySelector("summary").textContent)
+        );
+      }),
+    );
+    // Moving between parts: one is open at a time, and its name stays below the bars.
+    const openNow = async () => {
+      await page.waitForTimeout(500);
+      return page.evaluate(() => {
+        const all = [...document.querySelectorAll("#stageList .stage")],
+          open = all.filter((x) => x.open),
+          name = open[0]?.querySelector("summary").getBoundingClientRect();
+        return {
+          open: open.map((x) => all.indexOf(x)).join(),
+          seen:
+            !name ||
+            document.elementFromPoint(name.left + 60, name.top + 12)?.closest("summary") ===
+              open[0].querySelector("summary"),
+        };
+      });
+    };
+    const goes = async (what, tap, want) => {
+      await tap();
+      const now = await openNow();
+      check(what, now.open === want && now.seen, JSON.stringify(now));
+    };
+    const foot = (words) => page.click(`#stageList .stage[open] .part-foot button:text("${words}")`);
+    await goes(
+      "tapping a part folds the one before",
+      () => page.locator(".stage > summary").nth(3).click(),
+      "3",
+    );
+    await goes("the next part is one tap away", () => foot("Part 5"), "4");
+    await goes("so is the part before", () => foot("Part 4"), "3");
+    await goes("All parts folds them up", () => foot("All parts"), "");
+    await goes("a part opens again", () => page.locator(".stage > summary").first().click(), "0");
+    check(
+      "the sides are plain on this page",
+      await page.$$eval(".vine", (all) => all.every((v) => getComputedStyle(v).visibility === "hidden")),
+    );
     await page.click("#stageList .reading summary");
     await page.click("#stageList .reading [data-c='5']");
     await page.waitForTimeout(500);

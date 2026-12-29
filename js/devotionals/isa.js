@@ -1,5 +1,17 @@
 // Isaiah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  6: {
+    think: [
+      { about: "Everyday life", ask: "When have you volunteered before you knew what the job was?" },
+      { about: "Places", ask: "Where have you felt that you were standing somewhere holy?" },
+    ],
+    title: "Here am I",
+    verse: "8",
+    quote: "Whom shall I send? Who will go for Us?",
+    read: "Isaiah sees the LORD on a high throne, and his first words are “Woe is me.” A coal touches his lips. Then he hears a question that isn't aimed at him by name, and he answers it anyway: “Here am I. Send me!”",
+    reflect: "What need keeps catching your attention?",
+    extra: [{ about: "A closer look", ask: "Isaiah is told that people won't listen. Would you still have said yes?" }],
+  },
   40: {
     think: [
       { about: "Health", ask: "What has been tiring you out lately? Is it your body, your mind or your heart?" },
@@ -12,6 +24,21 @@ export default {
     read: "The chapter opens with the word “comfort,” said twice, to people who had been through a great deal. Near the end it admits that even young people grow tired and fall. The strength it promises isn't their own.",
     reflect: "What are you waiting for? What is the waiting like?",
     extra: [{ about: "Nature", ask: "Verse 26 says to look up and see who made the stars. When did you last stop to look at them?" }],
+  },
+  43: {
+    think: [
+      { about: "Names", ask: "Who says your name in a way you love to hear?" },
+      { about: "Hard times", ask: "Verse 2 says “when,” not “if.” How does that sit with you?" },
+    ],
+    title: "Called by name",
+    verse: "1",
+    quote: "Do not fear, for I have redeemed you; I have called you by your name; you are Mine!",
+    read: "These words are for people far from home who may have thought that God had forgotten them. God speaks of water, fire and long roads. Later He says that He is doing “a new thing,” and asks if they can see it.",
+    reflect: "Do you notice anything new growing in your life?",
+    extra: [
+      { about: "Memory", ask: "God tells them not to dwell on the past (verse 18). When is it good to remember, and when is it better not to?" },
+    ],
+    more: [{ who: "Orange View Church of Christ", what: "He knows your name", url: "https://followthebible.com/devotional/he-knows-your-name" }],
   },
   53: {
     think: [

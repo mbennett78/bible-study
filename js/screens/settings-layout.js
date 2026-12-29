@@ -1,9 +1,11 @@
 // How the Settings page is laid out: a short list of color buttons (groups) under four headings.
 // Each button opens a page of its own with Done and ✕ at the top, and a few parts that open with a
-// tap. Each part's title bar shows its current choice. A box at the top finds a setting by name.
+// tap. Each part's title bar shows its current choice. A box at the top finds a setting, or a place in the app, by name.
 // The settings themselves are wired up in settings.js.
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { PLACES } from "../content/app-places.js";
+import { openPlace, placeFits } from "./app-places.js";
 import { whatLocks } from "./journal-lock.js";
 import { buddyName } from "./buddy-visits.js";
 import { showSavedLook } from "./settings.js";
@@ -130,11 +132,17 @@ export function closeSettingsGroups() {
   $("#setFound").innerHTML = "";
 }
 
-/* ---------- Find a setting ---------- */
-// Lists the parts that have all the typed words in their title, hint or choices, titles first.
+/* ---------- Find a setting, or a place in the app ---------- */
+// Lists the places in the app with the typed words in their name, then the parts of Settings that
+// have them in their title, hint or choices, titles first.
 function findSettings() {
   const words = $("#setFind").value.toLowerCase().split(/\s+/).filter(Boolean);
   const has = (text) => words.every((w) => text.toLowerCase().includes(w));
+  const places = !words.length
+    ? []
+    : PLACES.filter((p) => placeFits(p) && has(`${p.name} ${p.words}`))
+        .slice(0, 4)
+        .map((place) => ({ place, name: place.name, where: place.where }));
   const found = !words.length
     ? []
     : [...document.querySelectorAll("#view-settings .set-part")]
@@ -146,17 +154,24 @@ function findSettings() {
           );
           const top = `${title.textContent} ${title.dataset.find || ""} ${part.querySelector("summary small").textContent}`;
           const all = `${top} ${labels.map((n) => n.textContent).join(" ")}`;
-          return { part, name: title.textContent, rank: has(top) ? 0 : has(all) ? 1 : 2 };
+          const where = part.closest(".set-group").querySelector(".settings-group").textContent;
+          return {
+            part,
+            where: `Settings, ${where}`,
+            name: title.textContent,
+            rank: has(top) ? 0 : has(all) ? 1 : 2,
+          };
         })
         .filter((f) => f.rank < 2)
         .sort((a, b) => a.rank - b.rank)
         .slice(0, 6);
+  found.unshift(...places);
   const out = $("#setFound");
   out.innerHTML = found.length
     ? found
         .map(
           (f) =>
-            `<button type="button"><strong>${esc(f.name)}</strong><small>${esc(f.part.closest(".set-group").querySelector(".settings-group").textContent)}</small></button>`,
+            `<button type="button"><strong>${esc(f.name)}</strong><small>${esc(f.where)}</small></button>`,
         )
         .join("")
     : words.length
@@ -166,6 +181,7 @@ function findSettings() {
     b.addEventListener("click", () => {
       $("#setFind").value = "";
       out.innerHTML = "";
+      if (found[i].place) return openPlace(found[i].place);
       revealSetting(found[i].part);
       setTimeout(() => found[i].part.scrollIntoView({ block: "start" }), 60); // once the page is open
     }),

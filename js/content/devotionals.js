@@ -23,32 +23,49 @@ import { BOOK_BY_ID } from "../core/books.js";
 
 // The chapters that have a devotional, so a page can list them without loading every book.
 export const DEVOTIONAL_CHAPTERS = {
-  GEN: [1, 3, 12, 50],
-  EXO: [3, 14, 20],
-  JOS: [1],
-  RUT: [2],
-  "1SA": [17],
-  "1KI": [19],
+  GEN: [1, 2, 3, 6, 12, 22, 32, 37, 45, 50],
+  EXO: [3, 14, 16, 20],
+  NUM: [13],
+  DEU: [6],
+  JOS: [1, 24],
+  JDG: [7],
+  RUT: [1, 2],
+  "1SA": [3, 16, 17],
+  "2SA": [12],
+  "1KI": [3, 18, 19],
+  "2KI": [5, 20],
+  EZR: [1],
   NEH: [2],
   EST: [4],
-  PSA: [1, 23, 51, 121, 139],
-  PRO: [3],
+  JOB: [38],
+  PSA: [1, 8, 19, 23, 27, 34, 46, 51, 90, 91, 103, 121, 139],
+  PRO: [3, 15, 31],
   ECC: [3],
-  ISA: [40, 53],
+  ISA: [6, 40, 43, 53],
   JER: [29],
-  DAN: [6],
-  JON: [4],
-  MAT: [5, 6],
-  LUK: [10],
-  JHN: [3, 15],
-  ACT: [2],
-  ROM: [8, 12],
-  "1CO": [13],
-  EPH: [4],
-  PHP: [4],
-  HEB: [11],
-  JAS: [1],
-  REV: [21],
+  LAM: [3],
+  EZK: [37],
+  DAN: [3, 5, 6],
+  JON: [1, 4],
+  MIC: [6],
+  MAT: [5, 6, 7, 13, 18, 25, 28],
+  MRK: [4, 10],
+  LUK: [2, 10, 15, 24],
+  JHN: [1, 3, 4, 9, 11, 15, 20],
+  ACT: [2, 17],
+  ROM: [5, 8, 12],
+  "1CO": [12, 13, 15],
+  "2CO": [12],
+  GAL: [5],
+  EPH: [2, 4, 6],
+  PHP: [2, 4],
+  COL: [3],
+  "2TI": [1],
+  HEB: [11, 12],
+  JAS: [1, 3],
+  "1PE": [3],
+  "1JN": [4],
+  REV: [3, 21],
 };
 export const DEVOTIONAL_BOOKS = new Set(Object.keys(DEVOTIONAL_CHAPTERS));
 
@@ -75,3 +92,31 @@ export const loadDevotionals = (book) =>
         },
         () => {},
       );
+
+/* ----- One for each part of a study path ----- */
+
+let parts = null; // js/content/part-devotionals.js, once it has loaded
+
+// Loads the devotionals for the parts of the four studies.
+export const loadParts = () =>
+  parts
+    ? Promise.resolve()
+    : import("./part-devotionals.js").then(
+        (m) => {
+          parts = m;
+        },
+        () => {},
+      );
+
+// Where a part's devotional and its answers are kept, such as "part:land". Null until they've loaded.
+export const partKey = (pathId, stage) => (parts ? `part:${parts.PART_ORDER[pathId][stage]}` : null);
+
+// The devotional kept under a key: a chapter ("RUT.2") or a part of a study ("part:land").
+export function devotionalAt(key) {
+  if (key.startsWith("part:")) return parts?.PARTS[key.slice(5)] || null;
+  const [book, chapter] = key.split(".");
+  return devotionalFor(book, Number(chapter));
+}
+
+// The chapter a devotional's verse comes from. For a chapter's own devotional, that's the chapter.
+export const chapterOf = (key) => (key.startsWith("part:") ? devotionalAt(key).at : key);

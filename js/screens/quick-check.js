@@ -34,10 +34,10 @@ function isReadKey(k) {
   return store.isRead(b, Number(c));
 }
 
+// Opens Quick check on a chapter: the one being read, unless another is named.
 // mode: "new" questions on this chapter, "others" from other chapters, or the same ones "again".
-async function startTrivia(mode = "new") {
-  const { book, chapter } = store.get("last"),
-    current = { book, chapter };
+export async function startTrivia(mode = "new", { book, chapter } = store.get("last")) {
+  const current = { book, chapter };
   const where = `${BOOK_BY_ID[book].name} ${chapter}`;
   $("#triviaTitle").textContent = "Quick check";
   if (!triviaDlg.open) {
@@ -100,7 +100,7 @@ async function startTrivia(mode = "new") {
   function wireNext() {
     body
       .querySelectorAll("[data-round]")
-      .forEach((b) => b.addEventListener("click", () => startTrivia(b.dataset.round)));
+      .forEach((b) => b.addEventListener("click", () => startTrivia(b.dataset.round, current)));
   }
   // Marks the answer, explains it, and offers the next question.
   function answer(k) {

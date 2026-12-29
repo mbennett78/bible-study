@@ -42,6 +42,15 @@ function rememberPage(name) {
   $("#pageClose").hidden = STARTS.includes(name);
 }
 
+// Where someone is now, for something that leads them around the app and then brings them back.
+export const whereNow = () => ({ trail: [...trail], here: { name: pageNow, y: window.scrollY } });
+
+// Brings them back to a place kept by whereNow.
+export function goBackTo({ trail: before, here }) {
+  trail = [...before, here];
+  closePage();
+}
+
 // ✕ Close: back to the page before, right where they were on it.
 function closePage() {
   const back = trail.pop() || { name: "home", y: 0 };

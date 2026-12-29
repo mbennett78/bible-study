@@ -17,7 +17,7 @@ const YOUTUBE = "https://www.youtube-nocookie.com";
 const LISTS = { services: "UULV", sermons: "UULF" };
 const PLAYING = 1; // YouTube's number for "playing"
 
-let church = null, // the church that's open: { name, link, first }, or a teacher's video: { name, link, code }
+let church = null, // the church that's open: { name, link, first }, or a teacher's video: { name, link, code, whenClosed }
   list = "services",
   onPlay = () => {},
   playing = false,
@@ -151,8 +151,10 @@ function open(chosen) {
 }
 
 // Opens a church's newest video at the top of the Sermons page.
+// Closing it there goes back down to where it was picked.
 export function openSermon(chosen) {
-  open(chosen);
+  const y = church?.pickedAt ?? window.scrollY;
+  open({ ...chosen, pickedAt: y });
   window.scrollTo(0, 0);
 }
 
@@ -160,13 +162,16 @@ export function openSermon(chosen) {
 // { name: "Red Pen Logic: Doubting Thomas", link: its page on YouTube, code: its YouTube code }
 export const openTeacherVideo = (video) => open(video);
 
-// Closes the player. The page underneath stays where it was.
+// Closes the player, back to where the video was picked.
 function closeSermon() {
+  const { whenClosed, pickedAt } = church || {};
   church = null;
   playing = false;
   box().hidden = true;
   box().querySelector(".sm-screen").replaceChildren();
   document.body.classList.remove("sermon-on");
+  whenClosed?.();
+  if (pickedAt !== undefined && document.body.dataset.view === "sermons") window.scrollTo(0, pickedAt);
 }
 
 // On a bigger screen the small window can be dragged by its title, and never leaves the screen.
