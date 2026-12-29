@@ -96,7 +96,7 @@ export default {
         ["moody", "Heaven will keep \"the sweet recollection of its forgiveness.\""],
         ["johnson", "\"He only, to whom all power in heaven and earth has been given, can control the events of earth.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Chapter 4 says that God is on His throne. Chapter 5 adds that the Lamb is worthy. John hears about a lion, then turns and sees a Lamb.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_05.htm" }],
+      today: [{ who: "Alistair Begg", say: "John cried because he'd forgotten something that he already knew: Jesus has won. When we're discouraged, we can remember it too.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/18/2026/" }, { who: "Mark Copeland", say: "Chapter 4 says that God is on His throne. Chapter 5 adds that the Lamb is worthy. John hears about a lion, then turns and sees a Lamb.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_05.htm" }],
     },
     { v: [8, 14], head: "Everyone sings",
       text: "People from every nation are there, and all of creation joins in.",

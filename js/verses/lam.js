@@ -52,7 +52,7 @@ export default {
         ["gill", "God's people were still here, and that was because of His kindness. \"There is an abundance of mercy, grace, and goodness in God.\""],
         ["wesley", "\"Hence judgment is called God's strange work.\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik says each new day brings hope, because God's mercies are fresh every morning.", url: "https://enduringword.com/bible-commentary/lamentations-3/" }],
+      today: [{ who: "Alistair Begg", say: "Jeremiah's feelings said that there was no hope. He made himself remember God's love, and hope came back.", url: "https://www.truthforlife.org/resources/sermon/new-every-morning/" }, { who: "David Guzik", say: "Guzik says each new day brings hope, because God's mercies are fresh every morning.", url: "https://enduringword.com/bible-commentary/lamentations-3/" }],
     },
     { v: [40, 54], head: "Let's go back to God",
       text: "He asks everyone to look at how they've lived and to turn back to God. They should lift up their hearts along with their hands.",

@@ -351,7 +351,7 @@ export default {
         ["moody", "He counted three times that Elijah said \"I\" in his complaint."],
         ["meyer", "Elijah felt alone. But remember, \"though forsaken by man, you are not forgotten of God.\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik says God already knew the answer. It was good for Elijah to speak freely and unburden his heart.", url: "https://enduringword.com/bible-commentary/1-kings-19/" }],
+      today: [{ who: "Max Lucado", say: "God spoke to Elijah when he was discouraged. Open your Bible and listen, because God still has a word for you.", url: "https://maxlucado.com/listen/the-lord-gives-a-word/" }, { who: "David Guzik", say: "Guzik says God already knew the answer. It was good for Elijah to speak freely and unburden his heart.", url: "https://enduringword.com/bible-commentary/1-kings-19/" }],
     },
     { v: [19, 21], head: "Elisha",
       text: "Elijah puts his coat on a farmer named Elisha. Elisha throws a goodbye party for his family and goes with him.",

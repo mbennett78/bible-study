@@ -13,7 +13,7 @@ export default {
       old: [
         ["wesley", "Daniel felt \"how unsuitable delicate fare would be to the afflicted state of God's people.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Someone can hold on to what's right without being rude about it. Daniel was young, and he'd already made up his mind.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/dan/dan_01.htm" }],
+      today: [{ who: "David Jeremiah", say: "Daniel held on to what he believed, and he was creative and respectful about it. He offered another way that worked.", url: "https://www.davidjeremiah.org/magazine/article/the-courage-of-ones-own-convictions-finding-your-roar-377" }, { who: "Mark Copeland", say: "Someone can hold on to what's right without being rude about it. Daniel was young, and he'd already made up his mind.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/dan/dan_01.htm" }],
     },
     { v: [17, 21], head: "Ten times wiser",
       text: "God gives the four friends learning and wisdom. The king finds that they're ten times better than all his wise men.",
@@ -145,7 +145,7 @@ export default {
         ["mhenry", "Daniel was put in with the lions \"for not omitting a known duty.\""],
         ["gill", "Daniel got down on his knees. \"Kneeling is a prayer gesture, a token of reverence and humility.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel wasn't looking for trouble. But if he'd hidden, it would have looked as if he only trusted God when it was easy.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Praying was already Daniel's habit before the trouble came. Good habits help us to live for God.", url: "https://www.truthforlife.org/resources/sermon/daniel-in-the-den-of-lions/" }, { who: "Paul T. Butler", say: "Daniel wasn't looking for trouble. But if he'd hidden, it would have looked as if he only trusted God when it was easy.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [18, 28], head: "Shut mouths",
       text: "The king doesn't sleep all night. In the morning he runs to the den. Daniel calls out that God sent an angel to shut the lions' mouths. There isn't a scratch on him.",

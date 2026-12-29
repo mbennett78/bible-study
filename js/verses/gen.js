@@ -137,7 +137,7 @@ export default {
       old: [
         ["moody", "\"There are good men in the worst of times.\""],
       ],
-      today: [{ who: "Bob Utley", say: "Utley says the Hebrew words here are strong ones. They show how deeply God was grieved.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
+      today: [{ who: "Alistair Begg", say: "Noah was an ordinary person who needed God's grace. That grace is what moved him to walk with God.", url: "https://www.truthforlife.org/devotionals/alistair-begg/8/27/2024/" }, { who: "Bob Utley", say: "Utley says the Hebrew words here are strong ones. They show how deeply God was grieved.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [9, 22], head: "Build a boat",
       text: "God tells Noah to build a huge boat and says how to do it. Noah does all of it.",

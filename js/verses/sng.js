@@ -140,7 +140,7 @@ export default {
       old: [
         ["gill", "She trusts in \"Christ, whom her soul loved.\""],
       ],
-      today: [{ who: "David Guzik", say: "He takes \"don't wake up love\" to mean \"don't let us go too fast.\" Love needs time to grow.", url: "https://enduringword.com/bible-commentary/song-of-solomon-8/" }],
+      today: [{ who: "David Guzik", say: "He reads this as advice not to hurry. Love needs time to grow.", url: "https://enduringword.com/bible-commentary/song-of-solomon-8/" }],
     },
     { v: [5, 7], head: "Strong as death",
       text: "This is the most famous part. Love is like a fire that a flood can't put out. You can't buy it, even with everything you own.",

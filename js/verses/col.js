@@ -16,6 +16,7 @@ export default {
         ["mhenry", "He prays that they may be \"knowing intelligent Christians\"."],
         ["johnson", "\"Nothing requires more grace than patience and long-suffering under wrong.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "We can thank God for who He is, and not only for what He gives. That kind of thanks lasts through hard times.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/20/2020/" }],
     },
     { v: [15, 20], head: "Jesus comes first",
       text: "If you want to know what God is like, look at Jesus. Everything was made through Him and for Him, and He holds it all together. He made peace by His cross.",

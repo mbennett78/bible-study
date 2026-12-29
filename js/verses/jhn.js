@@ -508,6 +508,7 @@ export default {
         ["clarke", "\"They were as yet weak in the faith.\""],
         ["johnson", "\"We have the names of two, Joseph of Arimathea and Nicodemus.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Jesus often said why He had come. Here He says that He came as a light, and to save the world.", url: "https://www.davidjeremiah.org/magazine/article/the-reason-christ-came-292" }],
     },
   ],
   13: [
@@ -806,7 +807,7 @@ export default {
         ["fourfold", "\"He had not come to buy, but to supply.\""],
         ["gill", "The fire was there \"to their great surprise.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Going fishing doesn't have to mean they had given up. They were hardworking men with families, and they were waiting in Galilee as Jesus had asked.", url: "https://archive.org/details/TheGospelOfJohnVol2" }],
+      today: [{ who: "Alistair Begg", say: "Jesus asked if they had caught anything, and they had to say no. We start with empty hands, and He fills them.", url: "https://www.truthforlife.org/resources/sermon/breakfast-meeting-a/" }, { who: "Paul T. Butler", say: "Going fishing doesn't have to mean they had given up. They were hardworking men with families, and they were waiting in Galilee as Jesus had asked.", url: "https://archive.org/details/TheGospelOfJohnVol2" }],
     },
     { v: [15, 19], head: "Do you love Me?",
       text: "Peter had said three times, beside a fire, that he didn't know Jesus. Now, beside another fire, Jesus asks him three times if he loves Him. Each time He gives him work to do. Peter is forgiven, and he is trusted.",
