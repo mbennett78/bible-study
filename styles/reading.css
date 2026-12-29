@@ -199,6 +199,7 @@ body.drive-open { overflow: hidden; }
 .listen-ctl input[type="range"] { width: 92px; accent-color: var(--accent); }
 .listen-ctl svg { width: 18px; height: 18px; }
 .listen-note { font-size: .78rem; color: var(--muted); }
+.sound-hint { font-size: .95rem; color: var(--text); margin: 0 0 10px; }
 .drive-switch {
   margin-left: auto;
   display: flex;

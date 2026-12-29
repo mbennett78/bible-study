@@ -92,8 +92,7 @@ export function openHeart({ ref, text, ver = "" }) {
     }
     const h = b.dataset.h;
     if (h === "hear") {
-      speech().then(({ sayAloud, stopSaying }) => {
-        stopSaying();
+      speech().then(({ sayAloud }) => {
         sayAloud(`${text}. ${ref}.`, { rate: 0.9 });
       });
       return;
@@ -113,7 +112,7 @@ export function openHeart({ ref, text, ver = "" }) {
     paint();
   });
   dlg.addEventListener("close", () => {
-    if (canSpeak) speechSynthesis.cancel();
+    if (canSpeak) speech().then(({ stopSaying }) => stopSaying());
     dlg.remove();
   });
   paint();

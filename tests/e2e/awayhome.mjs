@@ -43,7 +43,12 @@ try {
       // Speech that keeps going until stopped, like a long chapter being read aloud.
       Object.defineProperty(window, "speechSynthesis", {
         configurable: true,
-        value: { speak() {}, cancel() {}, getVoices: () => [], addEventListener() {} },
+        value: {
+          speak: (u) => setTimeout(() => u.onstart?.({}), 5),
+          cancel() {},
+          getVoices: () => [],
+          addEventListener() {},
+        },
       });
       window.SpeechSynthesisUtterance = function (t) {
         this.text = t;
