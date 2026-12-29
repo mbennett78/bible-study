@@ -30,7 +30,7 @@ const SHELL = [
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "goliath-falls", "jonah-at-sea", "lions-den", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "scenery", "stickers", "tablets-break",
+    "goliath-falls", "in-the-beginning", "jonah-at-sea", "lions-den", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "scenery", "stickers", "tablets-break",
     "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [

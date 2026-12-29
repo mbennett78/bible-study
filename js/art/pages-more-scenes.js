@@ -793,14 +793,6 @@ const MORE_SCENES = {
     [13, "Jesus says, “But when you host a banquet, invite the poor, the crippled, the lame, and the blind, and you will be blessed.”", "home_room", [["jesus", 104, 120], ["elder_red", 214, 112, LEFT], ["reuben", 288, 108, LEFT]]],
     [18, "One says he must go and see a field that he bought. Another wants to try out his new oxen. Another has just gotten married. They all say, “Please excuse me.”", "hill_country_olive_fig_trees", [["man_green", 66, 110], ["ox", 158, 96], ["reuben", 246, 108], ["young_woman_joyful_gold", 306, 104, LEFT]]],
   ] },
-  "GEN.4": { starts: { 1: 3 }, pages: [
-    [5, "Cain is so angry that his face falls.", "hills_dusk", [["james_son_of_zebedee_angry", 112, 114], ["reuben", 262, 112, LEFT]]],
-    [9, "“I do not know!” Cain answers. “Am I my brother’s keeper?” But God knows what Cain has done.", "desert_dusk", [["james_son_of_zebedee_angry", 180, 114]], { light: 180 }],
-    [13, "Now the ground will not grow food for Cain, and he must wander from place to place. Cain is afraid. So God puts a mark on him, to keep others from hurting him.", "desert_dusk", [["james_son_of_zebedee_worried", 180, 114]]],
-    [16, "Cain goes away and lives in a land called Nod, east of Eden.", "wilderness_desert_road", [["james_son_of_zebedee_worried", 236, 104]]],
-    [1, "Adam and Eve have two sons, Cain and Abel. Cain grows food in the field, and Abel takes care of sheep.", "green_pasture", [["james_son_of_zebedee", 84, 112], ["vegetable_basket", 142, 52, { y: 194, loop: "" }], ["reuben", 236, 114, LEFT], ["lamb", 296, 58, { y: 194 }]]],
-    [6, "God asks Cain why he is angry. He tells Cain to do what is right.", "hill_country_olive_fig_trees", [["james_son_of_zebedee_angry", 180, 116]], { light: 180 }],
-  ] },
   "GEN.11": { starts: { 1: 4, 5: 7 }, pages: [
     [5, "The LORD comes down to see the city and the tower that the people are building.", "desert_road_dawn", [["stones_bare", 84, 70, { y: 194, loop: "" }], ["man_blue", 276, 108, LEFT], ["youth_rust", 326, 94, LEFT]], { light: 180, behind: TOWER }],
     [8, "So they stop building. God sends them out to live all over the earth.", "wilderness_desert_road", [["man_green", 64, 108], ["young_woman_standing_gold", 124, 104], ["camel", 208, 96], ["joshua", 302, 110]]],

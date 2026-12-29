@@ -1,7 +1,7 @@
 // Noah's ark (Genesis 6-8), from the first boards to the mountain: it is built from the bottom up, the
 // door shuts, the water lifts it off the ground, the storm tosses it, and it comes to rest again.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { MOMENT, fromTo, puff, shaking, splash, timeline } from "./real-motion.js";
+import { MOMENT, flying, fromTo, puff, shaking, splash, timeline } from "./real-motion.js";
 import { rain, shaded, tent, waves } from "./scenery.js";
 
 export const BUILD_SECONDS = 14;
@@ -187,17 +187,6 @@ export const comesToRest = () => {
   ];
 };
 
-// A bird in the air: along a line of places [time, x, y], with a beat of its wings all the way.
-const flying = (name, seconds, size, places, flip) => {
-  const [, sx, sy] = places[0];
-  const where = (t) => {
-    const i = Math.max(1, places.findIndex(([when]) => when >= t));
-    const [[t0, x0, y0], [t1, x1, y1]] = [places[i - 1], places[i]];
-    const s = (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - t0) / (t1 - t0))))) / 2;
-    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - 2.6 * Math.sin(t * 8), 1, 1, 5 * Math.sin(t * 8 + 1)];
-  };
-  return put(name, sx, sy, size, { ...air, flip, pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 12), where) });
-};
 // One way, then the other; it turns around out of sight.
 export const ravenFlies = () => onTheMountain(
   flying("raven_flying", RAVEN_SECONDS, 44, [[0, 210, 74], [3.2, 410, 40], [12, 410, 40]]),

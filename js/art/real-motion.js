@@ -1,6 +1,6 @@
 // Movement with weight, for the pages that play out a whole moment (js/art/goliath-falls.js,
 // js/art/tablets-break.js): timelines written in seconds, dust that puffs up, and ground that shakes.
-import { paint } from "./picture-book.js";
+import { paint, put } from "./picture-book.js";
 
 export const MOMENT = 0.002;
 export const radians = (turn) => (turn * Math.PI) / 180;
@@ -68,3 +68,15 @@ export const shaking = (seconds, when, strong = 3) => ({
     return [strength * 0.5 * Math.sin(s * 47), strength * Math.sin(s * 38), 1, LARGER];
   }),
 });
+
+// A bird in the air: along a line of places [time, x, y], with a beat of its wings all the way.
+export const flying = (name, seconds, size, places, flip) => {
+  const [, sx, sy] = places[0];
+  const where = (t) => {
+    const i = Math.max(1, places.findIndex(([when]) => when >= t));
+    const [[t0, x0, y0], [t1, x1, y1]] = [places[i - 1], places[i]];
+    const s = (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - t0) / (t1 - t0))))) / 2;
+    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - 2.6 * Math.sin(t * 8), 1, 1, 5 * Math.sin(t * 8 + 1)];
+  };
+  return put(name, sx, sy, size, { shade: false, flip, pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 12), where) });
+};

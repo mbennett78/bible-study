@@ -5,9 +5,9 @@
 // finished much later in the Bible, and it may take only some verses from a chapter: "DEU 10:5-12"
 // brings the pages that start in those verses, and the chapter can still have a book of its own.
 export const STORY_BOOKS = [
-  ["The story of creation", "GEN 1", 7],
-  ["The garden of Eden", "GEN 2-3"],
-  ["The story of Cain and Abel", "GEN 4", 2],
+  ["The story of creation", "GEN 1, GEN 2:1-3", 13],
+  ["Adam and Eve", "GEN 2:4-25, GEN 3", 8],
+  ["The story of Cain and Abel", "GEN 4", 4],
   ["The tower of Babel", "GEN 11", 4],
   ["The story of Noah", "GEN 6-8, GEN 9:1-17", 9],
   ["Noah and his sons", "GEN 9:20-28"],
