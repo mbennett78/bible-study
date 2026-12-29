@@ -9,7 +9,7 @@ export const STORY_BOOKS = [
   ["Adam and Eve", "GEN 2:4-25, GEN 3", 8],
   ["The story of Cain and Abel", "GEN 4", 4],
   ["The tower of Babel", "GEN 11", 4],
-  ["The story of Noah", "GEN 6-8, GEN 9:1-17", 9],
+  ["The story of Noah", "GEN 6-8, GEN 9:1-17", 10],
   ["Noah and his sons", "GEN 9:20-28"],
   ["Abram trusts God", "GEN 12, GEN 15"],
   ["Abram and his nephew Lot", "GEN 13-14"],
