@@ -21,7 +21,12 @@ const base = {
   merryChristmas: true,
   last: { book: "JHN", chapter: 1, v: 1 },
   entries: {
-    e1: { id: "e1", kind: "note", at: 1767000000000, text: "A note about John 3:16 and Romans 8:28." },
+    e1: {
+      id: "e1",
+      kind: "note",
+      created: "2026-10-01T12:00:00Z",
+      text: "A note about John 3:16 and Romans 8:28.",
+    },
     e2: {
       id: "e2",
       kind: "lesson",
@@ -74,7 +79,7 @@ const POPUPS = [
     "adding to a lesson",
     async (p) => {
       await view(p, "teaching");
-      await tap(p, "[data-lesson]");
+      await p.evaluate(() => document.querySelector("[data-lesson]")?.click()); // it stays open after
       await tap(p, "[data-add-content]");
     },
     ".add-sheet",

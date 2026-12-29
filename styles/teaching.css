@@ -106,7 +106,8 @@ dialog.word-sheet.teach-sheet > .ws-head { position: static; flex: none; margin:
 
 /* With every button on, the smallest phones slide the toolbar sideways */
 .tabbar button[hidden] { display: none; }
-@media (max-width: 351.98px) { .tabbar { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; } .tabbar button { flex-shrink: 0; min-width: 44px; } }
+/* The smallest phones, with every button on: all the same width, so none is hidden or squeezed */
+@media (max-width: 351.98px) { .tabbar:not(:has(button:not(.rail-only)[hidden])) button { flex: 1 1 0; min-width: 0; padding-inline: 0; } .tabbar:not(:has(button:not(.rail-only)[hidden])) button span { font-size: .56rem; letter-spacing: -.02em; } }
 @media (max-width: 379.98px) { .tc-size span { display: none; } }
 
 .ls-video { margin: 6px 0 0; font-weight: 600; }
