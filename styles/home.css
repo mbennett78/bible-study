@@ -319,7 +319,7 @@
 .path-card[data-study] .bar span { background: var(--st); }
 .continue-btn[data-study] { background: var(--st); color: #fff; }
 
-/* ---------- Bible study page: the study you're on first, the rest folded ---------- */
+/* ---------- Bible study page: the four studies, the one you're on, then the rest folded ---------- */
 .study-h { margin: 22px 0 8px; font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
 .study-now {
   margin: 14px 0 0;
@@ -477,16 +477,32 @@
 .ma-list .ma-text { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
 .ma-list button { min-height: 44px; }
 
-/* The four studies, two to a row */
-.path-switch { grid-template-columns: repeat(auto-fit, minmax(min(8.5em, 100%), 1fr)); gap: 8px; }
+/* The four studies, set apart between two lines like the study buttons on Read. They sit two by
+   two, four across where there's room, or one to a line on a small phone. */
+.four-studies {
+  container-type: inline-size;
+  margin: 14px 0 0;
+  padding: 10px 0 12px;
+  border: solid color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
+  border-width: 2px 0;
+}
+.four-studies .study-h { margin-top: 0; }
+.path-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
 #pathView#pathView .ps-row[data-study] {
   grid-template-columns: auto 1fr;
   align-content: start;
   gap: 4px 8px;
-  padding: 10px 12px;
+  padding: 10px;
+  font-size: .94rem;
 }
 #pathView#pathView .ps-row[data-study] .ps-pct { justify-self: end; }
 #pathView#pathView .ps-row[data-study] .ps-name { grid-row: 2; grid-column: 1 / -1; line-height: 1.25; }
+@container (min-width: 36em) { .path-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 17em) {
+  .path-switch { grid-template-columns: minmax(0, 1fr); }
+  #pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 8px; font-size: .92rem; }
+  #pathView#pathView .ps-row[data-study] .ps-name { grid-row: 1; grid-column: 2; }
+}
 
 /* A long book name on a small phone with the largest text: its count goes under it */
 @container (max-width: 345px) { .reading > summary { flex-wrap: wrap; gap: 4px 10px; } }
