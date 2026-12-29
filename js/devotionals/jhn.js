@@ -228,14 +228,17 @@ export default {
     extra: [
       {
         about: "Everyday life",
-        ask: "Joseph and Nicodemus had kept their faith a secret, and now they step forward. What brings people out into the open?",
+        ask: "Joseph had followed Jesus in secret, and Nicodemus first came to Him at night. Now they both step forward. What brings people out into the open?",
       },
     ],
   },
   20: {
     think: [
       { about: "Thinking it through", ask: "Is Thomas's question a fair one? What would you have wanted to see?" },
-      { about: "Everyday life", ask: "The first words Jesus says to His friends are “Peace be with you.” Where do you need peace?" },
+      {
+        about: "Everyday life",
+        ask: "When Jesus comes into the locked room, the first thing He says is “Peace be with you.” Where do you need peace?",
+      },
     ],
     title: "Called by her name",
     verse: "29",

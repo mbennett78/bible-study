@@ -37,7 +37,7 @@ export default {
     title: "Hungry",
     verse: "4",
     quote: "Man shall not live on bread alone, but on every word that comes from the mouth of God.",
-    read: "Jesus has not eaten for forty days, and the first temptation is about bread. Each time He answers with something He had learned from Scripture. Soon after that He's walking by a lake, calling fishermen by name.",
+    read: "Jesus has not eaten for forty days, and the first temptation is about bread. Each time He answers with something He had learned from Scripture. Soon after that He's walking by a lake, calling fishermen to follow Him.",
     reflect: "What are you hungry for that isn't food?",
     extra: [{ about: "At work", ask: "The fishermen left their nets. What would be hard for you to leave?" }],
   },
