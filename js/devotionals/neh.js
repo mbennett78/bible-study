@@ -1,5 +1,17 @@
 // Nehemiah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "In the news", ask: "What news from far away has made you want to sit down and cry?" },
+      { about: "At work", ask: "Nehemiah was a cupbearer. How could your job, or your place in life, help someone?" },
+    ],
+    title: "He sat down and wept",
+    verse: "4",
+    quote: "When I heard these words, I sat down and wept.",
+    read: "Nehemiah has a good job in a palace, far from Jerusalem. He asks his brother, who has just come from there, how things are. The walls are broken down, and the people are in trouble. He cries, and he prays for days before he does anything. Then he asks God for help with one conversation.",
+    reflect: "What problem keeps coming back to your mind? Could that be a nudge?",
+    extra: [{ about: "Prayer", ask: "Which conversation could you pray about before you have it?" }],
+  },
   2: {
     think: [
       { about: "At work", ask: "Nehemiah looked over the broken walls at night before he told anyone. How do you get ready before you speak up?" },
@@ -11,6 +23,18 @@ export default {
     read: "The king asks Nehemiah what he wants. Before he answers, he prays. There can't have been time for more than a few words. Then he tells the king his plan, right down to the timber he will need.",
     reflect: "What is something broken near you that you'd like to help mend?",
     extra: [{ about: "With others", ask: "The people answer, “Let us start rebuilding.” What have you built or fixed together with other people?" }],
+  },
+  3: {
+    think: [
+      { about: "With others", ask: "Who works next to you? What would you miss if they weren't there?" },
+      { about: "Everyday life", ask: "What needs repair right in front of your own house?" },
+    ],
+    title: "Next to him",
+    verse: "28",
+    quote: "each of the priests made repairs in front of his own house.",
+    read: "It looks like a list of names, and it's a wonderful one. Priests, goldsmiths, a perfume maker, rulers and one man's daughters all work on the wall, side by side. “Next to him” comes up again and again. Many of them fix the part in front of their own house. Some important men won't help, and the work goes on without them.",
+    reflect: "What small section could you take care of, without trying to do the whole wall?",
+    extra: [{ about: "Work", ask: "What job have you done that had nothing to do with your training?" }],
   },
   4: {
     think: [
@@ -31,6 +55,42 @@ export default {
       },
     ],
   },
+  5: {
+    think: [
+      { about: "Money", ask: "What does it do to a family to be in debt they can't get out of?" },
+      { about: "Everyday life", ask: "Nehemiah spoke “after serious thought”. What helps you think before you speak when you're angry?" },
+    ],
+    title: "This isn't right",
+    verse: "9",
+    quote: "What you are doing is not right.",
+    read: "The wall is going up, but there's trouble inside it. Families have mortgaged their fields to buy grain, and some have had to give up their children. Their own neighbors are charging them interest. Nehemiah gets angry, thinks it over and then speaks up. They give it back. Nehemiah doesn't take the governor's food allowance either.",
+    reflect: "Where could you use what you have to lighten someone's load?",
+    extra: [{ about: "Work", ask: "Nehemiah gave up something he had a right to. When have you seen a leader do that?" }],
+  },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "What pulls you away from the work that matters to you?" },
+      { about: "With others", ask: "How do you answer a rumor about yourself? What does Nehemiah do?" },
+    ],
+    title: "I cannot come down",
+    verse: "3",
+    quote: "I am doing a great work and cannot come down.",
+    read: "The wall is almost done. Nehemiah's enemies ask him to a meeting, and he says no. They ask four times, and then they try rumors, and then a false friend who tells him to hide. He keeps working and he prays, “Strengthen my hands.” The wall is finished in fifty-two days.",
+    reflect: "What is your “great work” right now, even if it looks small to others?",
+    extra: [{ about: "At work", ask: "Is there something you need to say no to more than once?" }],
+  },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "Finishing the wall wasn't the end. What came after something you thought was finished?" },
+      { about: "Work", ask: "Hananiah was chosen because he was faithful. What do you look for in someone you put in charge?" },
+    ],
+    title: "A big city with few people",
+    verse: "2",
+    quote: "he was a faithful man who feared God more than most.",
+    read: "The wall is done, but the city is mostly empty, and the houses aren't rebuilt. Nehemiah puts good people in charge and sets guards, some of them at their own homes. Then he finds the list of the families who first came back. The names and numbers go on and on. Each one was somebody who came home.",
+    reflect: "How does it feel to think that God knows your name in a very long list?",
+    extra: [{ about: "Family", ask: "What list or record holds the names of your family?" }],
+  },
   8: {
     think: [
       { about: "Reading", ask: "Who has helped you to understand something in the Bible?" },
@@ -42,5 +102,41 @@ export default {
     read: "Everybody gathers in the square, and Ezra reads aloud from early morning until noon. Helpers explain it as he goes. People begin to cry. They're told to go home, eat something good, and send some to those who have nothing.",
     reflect: "When has joy given you strength?",
     extra: [{ about: "Everyday life", ask: "Have words you heard read aloud ever made you cry? Which ones?" }],
+  },
+  9: {
+    think: [
+      { about: "Looking back", ask: "If you prayed your life story, which part would you start with?" },
+      { about: "Family", ask: "Which hard part of your family's story is it good to be honest about?" },
+    ],
+    title: "You did not forsake them",
+    verse: "17",
+    quote: "But You are a forgiving God, gracious and compassionate, slow to anger and rich in loving devotion",
+    read: "The people gather to listen, confess and worship, for a good part of the day. The Levites pray through the whole story, from creation to Abram to the wilderness. They don't leave out the bad parts. Again and again, the people turned away, and again and again God didn't leave them.",
+    reflect: "What does “slow to anger” mean to you, when you think about God?",
+    extra: [{ about: "Thanks", ask: "Their clothes didn't wear out in forty years. What small daily thing could you thank God for?" }],
+  },
+  12: {
+    think: [
+      { about: "Music", ask: "When have you sung or made music with a lot of people? What was it like?" },
+      { about: "Thanks", ask: "What have you finished that deserves a party?" },
+    ],
+    title: "Heard from far away",
+    verse: "43",
+    quote: "The women and children also rejoiced, so that the joy of Jerusalem was heard from afar.",
+    read: "It's time to dedicate the wall. Singers and musicians come in from the villages. Nehemiah sends two big choirs along the top of the wall in opposite directions, and they meet at the house of God. They're walking on the wall that people had laughed at. People far away can hear how happy they are.",
+    reflect: "What would you like people to hear coming from your home?",
+    extra: [{ about: "With others", ask: "Children were part of the celebration. How do you include them in the big moments?" }],
+  },
+  13: {
+    think: [
+      { about: "Everyday life", ask: "Which good habit slips as soon as nobody's watching?" },
+      { about: "Church life", ask: "The singers had to go back to their fields. How are the people who serve your church taken care of?" },
+    ],
+    title: "While I was away",
+    verse: "31",
+    quote: "Remember me, O my God, with favor.",
+    read: "Nehemiah goes away for a while, and when he comes back, things have slipped. An old opponent has a room in the temple. The singers haven't been given their food, so they've gone home to farm. People are doing business on the Sabbath. Nehemiah gets angry, sometimes very angry, and starts setting things right again.",
+    reflect: "What would you like God to remember about you?",
+    extra: [{ about: "Work", ask: "What do you think of the way Nehemiah handled it? What would you have done the same, or differently?" }],
   },
 };

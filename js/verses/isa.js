@@ -155,7 +155,7 @@ export default {
       old: [
         ["clarke", "He puts Isaiah's fear into words: \"They are holy; I am not so.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Isaiah told the truth about himself, and God answered with grace.", url: "https://www.abiblecommentary.com/commentaryonisaiah6.pdf" }],
+      today: [{ who: "Max Lucado", say: "A glimpse of God's holiness ends all boasting, he says. God's mercy then makes Isaiah clean, and the man who was undone volunteers to go.", url: "https://maxlucado.com/listen/isaiah/" }, { who: "Paul T. Butler", say: "Isaiah told the truth about himself, and God answered with grace.", url: "https://www.abiblecommentary.com/commentaryonisaiah6.pdf" }],
     },
     { v: [8, 13], head: "Here am I; send me",
       text: "God asks, \"Whom shall I send?\" Isaiah says, \"Here am I; send me.\" It'll be a hard job, because most people won't listen. But a small piece will be left, like a tree stump that can grow again.",
@@ -226,7 +226,7 @@ export default {
       old: [
         ["wesley", "God's word is \"a witness between God and man, of God's will, and of man's duty.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Isaiah stopped trying to win over the crowd and taught a small group who would listen.", url: "https://www.abiblecommentary.com/commentaryonisaiah8.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Many voices want to shape how we think. He urges readers to let Scripture be the main one, and to read it, think about it and memorize it.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/21/2025/" }, { who: "Paul T. Butler", say: "Isaiah stopped trying to win over the crowd and taught a small group who would listen.", url: "https://www.abiblecommentary.com/commentaryonisaiah8.pdf" }],
     },
   ],
   9: [
@@ -1145,6 +1145,7 @@ export default {
         ["spurgeon", "\"Jesus gave His blood for us, what shall we give to Him?\""],
         ["gill", "this shows God's \"faithfulness, as well as grace and mercy.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "The God who remembers everything chooses not to remember His people's sins. Begg sees this pointing ahead to the cross.", url: "https://www.truthforlife.org/resources/sermon/god-who-forgets-the/" }],
     },
   ],
   44: [
@@ -1288,7 +1289,7 @@ export default {
       old: [
         ["spurgeon", "\"He keeps His promise a thousand times, and yet the next trial makes us doubt Him.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The sad city will soon be amazed at how many children she has.", url: "https://www.abiblecommentary.com/commentaryonisaiah49.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Feeling forgotten by God does not make it true, he says. God has His people engraved on His hands.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/10/2024/" }, { who: "Paul T. Butler", say: "The sad city will soon be amazed at how many children she has.", url: "https://www.abiblecommentary.com/commentaryonisaiah49.pdf" }],
     },
     { v: [22, 26], head: "Carried home",
       text: "Nations will carry God's children home on their shoulders. No one is too strong for God to rescue people from.",

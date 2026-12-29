@@ -29,6 +29,7 @@ export default {
         ["spurgeon", "John says that we have someone on our side. Yes, \"though we sin, we have Him still.\""],
         ["moody", "\"A saint is not free from sin — that is his burden; but he is not free to sin — that is his blessing.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Christians who sin still have someone to speak for them, he says. Christ stands before the Father on their behalf.", url: "https://www.truthforlife.org/resources/sermon/three-spurious-claims/" }],
     },
     { v: [7, 17], head: "Love is the light",
       text: "If you hate someone, it's like walking around in the dark. Things in this world don't last, but doing what God wants does.",
@@ -70,7 +71,7 @@ export default {
       old: [
         ["johnson", "\"Our love must not show itself in empty professions.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "John defines love by what Jesus did, and then brings it close to home. Love is something we do, not only something we say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_12.htm" }],
+      today: [{ who: "Wes McAdams", say: "He points out that John ties love to action. To love people is to see what they need and help.", url: "https://www.radicallychristian.com/p/how-to-love-one-another-do-good-to-people" }, { who: "Mark Copeland", say: "John defines love by what Jesus did, and then brings it close to home. Love is something we do, not only something we say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_12.htm" }],
     },
   ],
   4: [

@@ -39,4 +39,30 @@ export default {
     extra: [{ about: "With others", ask: "Three hundred people had to act together. When have you seen a few people do something big?" }],
     more: [{ who: "Orange View Church of Christ", what: "Gideon", url: "https://followthebible.com/devotional/gideon-strength-in-weakness" }],
   },
+  13: {
+    think: [
+      { about: "Family", ask: "What do you wish someone had taught you about raising children, or being raised?" },
+      { about: "With others", ask: "Who is the calm one in your home when things get scary?" },
+    ],
+    title: "Teach us how to raise him",
+    verse: "8",
+    quote: "let the man of God You sent us come to us again to teach us how to raise the boy who is to be born.",
+    read: "An angel tells Manoah's wife that she'll have a son. She tells her husband, and he prays for the messenger to come back and teach them how to raise the child. When they see who it was, Manoah is sure they'll die. His wife thinks it through and calms him. Then Samson is born.",
+    reflect: "What do you need God to teach you for someone who depends on you?",
+    extra: [{ about: "A closer look", ask: "The Bible doesn't give the name of Manoah's wife. Whose quiet good sense goes without credit?" }],
+  },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What warning sign have you noticed and walked past?" },
+      { about: "With others", ask: "How can you tell when someone who says they love you is using you?" },
+    ],
+    title: "Samson's last prayer",
+    verse: "28",
+    quote: "O Lord GOD, please remember me. Strengthen me, O God, just once more",
+    read: "Samson is the strongest man around, and he keeps walking into the same trap. Delilah asks him for his secret again and again, until he tells her. He loses his strength, his eyes and his freedom. In the prison his hair starts to grow, and at the end he prays.",
+    reflect: "Is there something you'd like to ask God for “just once more”?",
+    extra: [
+      { about: "Second chances", ask: "“The hair of his head began to grow back” (verse 22). Where do you see something starting to grow back?" },
+    ],
+  },
 };

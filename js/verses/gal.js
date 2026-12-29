@@ -35,6 +35,7 @@ export default {
         ["mcgarvey", "Titus was \"a living witness of Paul's success.\""],
         ["johnson", "\"The motive of his firmness was to make the future safe.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "He explains that circumcision marked who belonged to God's people. Gentiles who trust Christ are full members of the family without it.", url: "https://www.radicallychristian.com/p/circumcision-and-citizenship" }],
     },
     { v: [11, 14], head: "Two good men disagree",
       text: "Peter had been eating with everyone. When some visitors came, he got nervous and moved to another table. Paul spoke up. Peter wasn't a bad man. He had been afraid, and it was hurting people. Background tells why sharing a table meant so much.",

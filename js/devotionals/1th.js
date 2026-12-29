@@ -24,6 +24,18 @@ export default {
     reflect: "With whom do you share your life, and not only your news?",
     extra: [{ about: "With others", ask: "Whom do you miss seeing face to face?" }],
   },
+  3: {
+    think: [
+      { about: "Family", ask: "When were you waiting for news of someone? What was it like when it came?" },
+      { about: "With others", ask: "Whom could you check on today? What would a short message mean to them?" },
+    ],
+    title: "I could bear it no longer",
+    verse: "7",
+    quote: "in all our distress and persecution, we have been reassured about you, because of your faith.",
+    read: "Paul had to leave this young church in a hurry, and he hasn't heard from them. He can't stand it, so he sends Timothy. Then the news comes: they're all right, and they miss him, too. You can almost hear him breathe out. “Now we can go on living,” he says.",
+    reflect: "Who would be glad to know that you're standing firm?",
+    extra: [{ about: "Prayer", ask: "Paul prays that their love will overflow (verse 12). For whom would you pray that?" }],
+  },
   4: {
     think: [
       { about: "Grief", ask: "Whom do you miss? What would you like people to know about them?" },

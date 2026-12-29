@@ -1,5 +1,17 @@
 // Job: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Hard times", ask: "What do you remember about the day that changed everything for you, or for someone you love?" },
+      { about: "With others", ask: "If you were Job's neighbor, what would you do that evening?" },
+    ],
+    title: "The LORD gave",
+    verse: "21",
+    quote: "The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.",
+    read: "Job is a good man with a large family and a good life. In a single day the messengers come, one after another, and it's all gone. We're told about a conversation in heaven, but Job never is. He tears his robe, falls to the ground, and worships.",
+    reflect: "Job grieved and worshiped at the same time. Have you ever done both?",
+    extra: [{ about: "Hard questions", ask: "Satan asks if anyone loves God for nothing. How would you answer?" }],
+  },
   2: {
     think: [
       { about: "With others", ask: "When you were hurting, what did someone do that helped, and what didn't?" },
@@ -12,6 +24,42 @@ export default {
     reflect: "Who could use your company more than your advice?",
     extra: [{ about: "Hard questions", ask: "Job asks if we should accept only good from God, and not adversity. What would you answer?" }],
   },
+  3: {
+    think: [
+      { about: "Hard times", ask: "What do people say to someone in pain that doesn't help? What does?" },
+      { about: "With others", ask: "If a friend talked like Job, how could you stay with them and get them help?" },
+    ],
+    title: "When you wish it would stop",
+    verse: "26",
+    quote: "I am not at ease or quiet; I have no rest, for trouble has come.",
+    read: "Job has sat in silence for a week. When he finally speaks, he wishes that he had never been born. He doesn't pretend, and the Bible keeps every word. He asks why, over and over. He gets no answer in this chapter.",
+    reflect: "If you feel this way yourself, please don't carry it alone. Whom could you call or text today?",
+    extra: [{ about: "Prayer", ask: "Does it surprise you that words this dark are in the Bible? What does it tell you?" }],
+  },
+  4: {
+    think: [
+      { about: "With others", ask: "When did someone explain your pain to you? What did you need instead?" },
+      { about: "Everyday life", ask: "Whom have you steadied, and who steadies you?" },
+    ],
+    title: "Good words at the wrong time",
+    verse: "4",
+    quote: "Your words have steadied those who stumbled; you have braced the knees that were buckling.",
+    read: "Eliphaz is the first friend to speak. He starts well: Job has helped so many people. Then he says that good people don't come to ruin, as far as he has seen. He means to help, but he's talking to a man who has lost his children. Later God tells Eliphaz that he hasn't spoken rightly (Job 42:7).",
+    reflect: "What do you believe about why bad things happen? How sure are you?",
+    extra: [{ about: "Prayer", ask: "Before you visit someone who's hurting, what could you ask God for?" }],
+  },
+  14: {
+    think: [
+      { about: "Nature", ask: "Where have you seen something green come back after you thought it was dead?" },
+      { about: "Grief", ask: "Which question about death would you most like answered?" },
+    ],
+    title: "Hope for a tree",
+    verse: "14",
+    quote: "When a man dies, will he live again?",
+    read: "Job thinks about how short life is. A person is like a flower or a passing shadow. A tree can be cut down and still sprout when it smells water, but what about a man? He longs for God to hide him for a while and then remember him. The hope flickers, and then the sadness comes back.",
+    reflect: "What would it mean to you for God to call and for you to answer?",
+    extra: [{ about: "A closer look", ask: "John 11:25-26 gives Jesus' words about this question. How do the two passages speak to each other?" }],
+  },
   19: {
     think: [
       { about: "Music", ask: "These words are sung in Handel's “Messiah” and in a well-known hymn. What song says what you believe?" },
@@ -23,6 +71,18 @@ export default {
     read: "Job has just finished listing everyone who has turned away: his brothers, his friends, even the children in the street. He begs for pity. Then, out of the middle of all that, come these words. He wished they could be cut in rock.",
     reflect: "How would you finish the sentence, “But I know...”?",
     extra: [{ about: "Everyday life", ask: "If you could have one sentence cut in stone, what would it say?" }],
+  },
+  23: {
+    think: [
+      { about: "Prayer", ask: "When has God seemed hard to find? What did you do?" },
+      { about: "Hard times", ask: "What would you say to God if you had an appointment with Him this afternoon?" },
+    ],
+    title: "He knows the way I take",
+    verse: "10",
+    quote: "Yet He knows the way I have taken; when He has tested me, I will come forth as gold.",
+    read: "Job wants to talk to God, and he can't find Him. He looks east, west, north and south. It's one of the most honest chapters in the Bible about how far away God can seem. Yet Job is sure of one thing: God knows where Job is.",
+    reflect: "Which means more to you today: that you know the way, or that God knows it?",
+    extra: [{ about: "Everyday life", ask: "Gold is made pure in a fire. What has a hard time made stronger in you?" }],
   },
   28: {
     think: [

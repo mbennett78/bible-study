@@ -103,7 +103,7 @@ export default {
         ["spurgeon", "\"We are never safe, save when the Lord is with us.\""],
         ["gill", "People who are hurting may feel forgotten, but they aren't. \"This prayer for the humble is a prayer of faith.\""],
       ],
-      today: [{ who: "Bob Utley", say: "Faithful people in a hard world have always asked why God seems far away. The feeling is real, even when He is near.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "God sees the trouble of His people and will settle every wrong in the end. Begg says that gives hope while the suffering is still going on.", url: "https://www.truthforlife.org/devotionals/alistair-begg/5/2/2025/" }, { who: "Bob Utley", say: "Faithful people in a hard world have always asked why God seems far away. The feeling is real, even when He is near.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   11: [
@@ -114,7 +114,7 @@ export default {
         ["spurgeon", "\"The God of the believer is never far from him.\""],
         ["gill", "It will \"encourage the saints' trust and confidence in him.\""],
       ],
-      today: [{ who: "Bob Utley", say: "When everything shakes, what a person has left is God Himself: He is real, and He is there.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "God is both righteous and merciful, he says. So look for what is right more than what is easy, and come to Him for mercy.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/29/2023/" }, { who: "Bob Utley", say: "When everything shakes, what a person has left is God Himself: He is real, and He is there.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   12: [
@@ -134,7 +134,7 @@ export default {
         ["spurgeon", "\"Above all, can Jehovah's heart forget his own beloved child?\""],
         ["rotherham", "The psalm starts out sad, but by the end \"he is letting his heart ascend to the altitude of joy.\""],
       ],
-      today: [{ who: "Bob Utley", say: "The writer is so sure God will help that he speaks as if it has already happened.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "David's situation is the same at the end of the psalm as at the start, he says. What changed was David, once he had prayed.", url: "https://www.truthforlife.org/resources/sermon/trusting-god-dark/" }, { who: "Bob Utley", say: "The writer is so sure God will help that he speaks as if it has already happened.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   14: [
@@ -1142,7 +1142,7 @@ export default {
         ["spurgeon", "\"Our happy God should be worshipped by a happy people.\""],
         ["rotherham", "\"He made us, and His are we.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Read it slowly, as if you were singing it, and make its thanks your own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_04.htm" }],
+      today: [{ who: "Alistair Begg", say: "Thanksgiving rests on who God is, he says, not on how we feel. He made us, we belong to Him, and His love lasts.", url: "https://www.truthforlife.org/resources/sermon/a-psalm-for-giving-thanks/" }, { who: "Mark Copeland", say: "Read it slowly, as if you were singing it, and make its thanks your own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_04.htm" }],
     },
   ],
   101: [
@@ -1182,7 +1182,7 @@ export default {
         ["moody", "\"Fatherly pity — filial fear.\""],
         ["gill", "God gives \"spiritual joy and comfort.\""],
       ],
-      today: [{ who: "Bob Utley", say: "God's love is pictured as a father's love for his children.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Ray Comfort", say: "David lists what God has done for him, forgiveness and healing among them. Comfort calls the psalm full of thanksgiving.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }, { who: "Bob Utley", say: "God's love is pictured as a father's love for his children.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   104: [
@@ -1235,7 +1235,7 @@ export default {
         ["rotherham", "\"In no case are we debarred from recognising his hand.\""],
         ["moody", "\"Till the end of the creature is reached, men will not seek the Creator.\""],
       ],
-      today: [{ who: "Bob Utley", say: "Israel's story here can be anyone's story: trouble, a cry for help, and a rescue.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Wes McAdams", say: "The hungry, the bound, the perishing and the storm-tossed each have a before and after. He says people God has rescued should thank Him out loud.", url: "https://www.radicallychristian.com/p/psalm-107" }, { who: "Bob Utley", say: "Israel's story here can be anyone's story: trouble, a cry for help, and a rescue.", url: "https://archive.org/details/Psalms1150" }],
     },
     { v: [23, 43], head: "In a storm at sea",
       text: "Sailors were so scared that they shook. God made the storm quiet and brought them safely home.",

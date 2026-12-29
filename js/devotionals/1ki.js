@@ -27,6 +27,35 @@ export default {
     reflect: "Where do you go to pray? What makes it a good place?",
     extra: [{ about: "In your words", ask: "“Know the hearts of all men” (verse 39). Is it a comfort to you, or not, that God knows yours?" }],
   },
+  10: {
+    think: [
+      { about: "Everyday life", ask: "What turned out to be even better than people told you?" },
+      { about: "Money", ask: "When does having more stop making life better?" },
+    ],
+    title: "Not even half",
+    verse: "7",
+    quote: "Indeed, not even half was told to me.",
+    read: "The queen of Sheba has heard about Solomon, and she wants to see for herself. She brings hard questions, and he answers them all. It takes her breath away, and she praises God. The rest of the chapter counts up the gold, the ivory and the horses, more than anyone could need.",
+    reflect: "What hard question would you bring, if you could ask it freely?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Deuteronomy 17 says that a king shouldn't gather many horses or much gold. How do you read this chapter next to that?",
+      },
+    ],
+  },
+  12: {
+    think: [
+      { about: "At work", ask: "What is the best thing a boss ever did for you when you were worn out?" },
+      { about: "With others", ask: "Whom do you ask for advice? Do they ever disagree with you?" },
+    ],
+    title: "Bad advice",
+    verse: "7",
+    quote: "respond by speaking kind words to them",
+    read: "The people ask their new king for one thing: a lighter load. The older men tell Rehoboam to serve them and speak kindly. His friends tell him to sound tough. He listens to his friends, and in one conversation he loses most of the kingdom.",
+    reflect: "Whose load could you make lighter this week?",
+    extra: [{ about: "Everyday life", ask: "When has a harsh answer cost you more than you expected?" }],
+  },
   17: {
     think: [
       { about: "Money", ask: "When have you shared something you weren't sure you could spare?" },
@@ -71,5 +100,17 @@ export default {
         ask: "Elijah thinks he is the only one left, and learns there are 7,000 more. When have you felt alone and found out you weren't?",
       },
     ],
+  },
+  21: {
+    think: [
+      { about: "Everyday life", ask: "How do you act when you hear “no”? How would your family describe it?" },
+      { about: "Work", ask: "Many people went along with Jezebel's letters. What makes it hard to be the one who refuses?" },
+    ],
+    title: "The vineyard next door",
+    verse: "3",
+    quote: "The LORD forbid that I should give you the inheritance of my fathers.",
+    read: "King Ahab wants Naboth's vineyard for a vegetable garden. Naboth says no, because it belonged to his family. Ahab goes to bed sulking and won't eat. Jezebel has Naboth falsely accused and killed, and Ahab goes to take the land. God sends Elijah to meet him there. When Ahab humbles himself, God notices that, too.",
+    reflect: "What do you own that you wouldn't sell at any price? Why?",
+    extra: [{ about: "With others", ask: "God saw what happened to Naboth. Who needs someone to notice what was done to them?" }],
   },
 };

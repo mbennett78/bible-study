@@ -6,7 +6,7 @@ export default {
       old: [
         ["spurgeon", "\"Everything sublunary is on the move, time knows nothing of rest.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The Preacher often says \"under the sun.\" He means life when you only look at this world and leave God out.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_01.htm" }],
+      today: [{ who: "Wes McAdams", say: "Seen only from our side, life looks like a circle that goes nowhere. He reads Ecclesiastes as getting us ready for the gospel, which shows God's side of the story.", url: "https://www.radicallychristian.com/p/stop-wasting-your-life-what-i-noticed-when-i-read-ecclesiastes" }, { who: "Mark Copeland", say: "The Preacher often says \"under the sun.\" He means life when you only look at this world and leave God out.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_01.htm" }],
     },
     { v: [12, 18], head: "Being smart isn't enough",
       text: "He was very wise, and he studied everything. It still didn't make him happy. Knowing more made him sad about more things.",
@@ -79,7 +79,7 @@ export default {
       old: [
         ["mhenry", "\"It is our own fault if we do not enjoy ourselves.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Friends help each other work, get up again and stay strong.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
+      today: [{ who: "Bob Russell", say: "He uses these verses to urge people not to go it alone. A good friend helps you up and keeps you honest.", url: "https://bobrussell.org/as-iron-sharpens-iron/" }, { who: "Mark Copeland", say: "Friends help each other work, get up again and stay strong.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
     },
     { v: [13, 16], head: "People forget",
       text: "A poor child who is wise is better than an old king who won't listen. But crowds forget their heroes fast.",
@@ -253,7 +253,7 @@ export default {
       old: [
         ["gill", "God is \"in Christ a God gracious, merciful.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Respecting God and obeying Him is what we were made for.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_11.htm" }],
+      today: [{ who: "Wes McAdams", say: "God sees the bigger picture that we can't, he says, so fearing Him and keeping His commandments is still worthwhile.", url: "https://www.radicallychristian.com/p/stop-wasting-your-life-what-i-noticed-when-i-read-ecclesiastes" }, { who: "Mark Copeland", say: "Respecting God and obeying Him is what we were made for.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_11.htm" }],
     },
   ],
 };

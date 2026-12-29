@@ -91,6 +91,30 @@ export default {
       { who: "Orange View Church of Christ", what: "Noah", url: "https://followthebible.com/devotional/noah-obedience-in-the-face-of-ridicule" },
     ],
   },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "How do you spend the last few days before something big?" },
+      { about: "Hard times", ask: "What have you had to ride out, with no way to speed it up?" },
+    ],
+    title: "Then the LORD shut him in",
+    verse: "16",
+    quote: "Then the LORD shut him in.",
+    read: "The ark is built, and the animals have come. God tells Noah that the rain will start in seven days, so there's a last week of getting ready. Then the family goes in, and it's God who closes the door. The rain falls for forty days, and the ark is lifted up on the water.",
+    reflect: "What door has closed behind you? Can you imagine that God closed it kindly?",
+    extra: [{ about: "Family", ask: "If your family were shut in together for months, what would each person bring?" }],
+  },
+  8: {
+    think: [
+      { about: "Waiting", ask: "The leaf was a small sign. What small sign has given you hope?" },
+      { about: "Nature", ask: "God promises seedtime and harvest, summer and winter. Which season do you love, and why?" },
+    ],
+    title: "But God remembered Noah",
+    verse: "1",
+    quote: "But God remembered Noah and all the animals and livestock that were with him in the ark.",
+    read: "The rain has stopped, but Noah can't leave yet. He sends out a raven, and then a dove. The dove comes back with nothing, and a week later it brings a fresh olive leaf. When Noah finally steps out, the first thing he does is build an altar.",
+    reflect: "What would you do first if a long, hard stretch ended today?",
+    extra: [{ about: "A closer look", ask: "The olive leaf is still a sign of peace. Where have you seen one?" }],
+  },
   9: {
     think: [
       { about: "Nature", ask: "When did you last stop to look at a rainbow? Who was with you?" },
@@ -147,6 +171,30 @@ export default {
     reflect: "Is there an argument you could end by giving up your turn?",
     extra: [{ about: "A closer look", ask: "Lot chose by what he could see. What didn't he know, or didn't he mind?" }],
   },
+  14: {
+    think: [
+      { about: "Family", ask: "Who would drop everything to come and get you? Whom would you go and get?" },
+      { about: "Money", ask: "When did you turn something down because of the strings attached?" },
+    ],
+    title: "Not even a thread",
+    verse: "20",
+    quote: "blessed be God Most High, who has delivered your enemies into your hand.",
+    read: "Four kings beat five in battle, and Lot is carried off with everything he owns. Abram takes 318 men, goes after them by night and brings everyone home. Melchizedek, a king and priest, meets him with bread and wine and a blessing. Then the king of Sodom offers Abram the goods, and Abram won't keep even a strap of a sandal.",
+    reflect: "Abram gave God the credit for the win. What recent good thing could you thank Him for?",
+    extra: [{ about: "Hard times", ask: "Melchizedek brought food to tired people. What has someone brought you at the end of a long day?" }],
+  },
+  15: {
+    think: [
+      { about: "Nature", ask: "When did you last stand outside and look at the stars? How did it make you feel?" },
+      { about: "Prayer", ask: "Abram believed, and he still had questions. How do those two fit together for you?" },
+    ],
+    title: "Count the stars",
+    verse: "6",
+    quote: "Abram believed the LORD, and it was credited to him as righteousness.",
+    read: "God tells Abram not to be afraid, and Abram answers honestly: he still has no child. God takes him outside and tells him to count the stars, if he can. His family will be like that. Abram believes Him, and he also asks how he can know. God answers with a covenant.",
+    reflect: "What would you say to God if you were as honest as Abram?",
+    extra: [{ about: "Waiting", ask: "What are you still hoping for after a long time?" }],
+  },
   16: {
     think: [
       { about: "Everyday life", ask: "How would you answer those two questions: where have you come from, and where are you going?" },
@@ -161,6 +209,18 @@ export default {
       { about: "A closer look", ask: "She is told to go back, and that's hard to read. What questions would you like to ask about this chapter?" },
     ],
   },
+  17: {
+    think: [
+      { about: "Names", ask: "What does your name mean, and who gave it to you?" },
+      { about: "Growing older", ask: "What do people assume you're too old, or too young, to do?" },
+    ],
+    title: "A new name",
+    verse: "5",
+    quote: "No longer will you be called Abram, but your name will be Abraham, for I have made you a father of many nations.",
+    read: "Abram is ninety-nine, and God gives him a new name that means father of many. Sarai gets one, too. Abraham falls on his face and laughs, because he's nearly a hundred and she's ninety. God keeps the promise, and He names the baby Isaac, which means “he laughs.”",
+    reflect: "Is there a promise that sounds too good to you? Could you be honest with God about that?",
+    extra: [{ about: "Prayer", ask: "Abraham also prayed for Ishmael, and God said, “I have heard you” (verse 20). Which child will you pray for?" }],
+  },
   18: {
     think: [
       { about: "Everyday life", ask: "When has good news seemed too good to believe?" },
@@ -172,6 +232,18 @@ export default {
     read: "Three strangers come by in the heat of the day, and Abraham runs to feed them. Sarah is listening from the tent when they say that she'll have a son. She laughs to herself. Later the baby is named Isaac, which means “he laughs.”",
     reflect: "What have you quietly stopped hoping for?",
     extra: [{ about: "Prayer", ask: "Abraham bargains with God for a whole city. Have you ever argued with God for somebody else?" }],
+  },
+  20: {
+    think: [
+      { about: "Everyday life", ask: "Which old habit comes back when you're scared?" },
+      { about: "With others", ask: "When did you expect the worst of someone and turn out to be wrong?" },
+    ],
+    title: "The same mistake again",
+    verse: "11",
+    quote: "Surely there is no fear of God in this place.",
+    read: "Abraham moves to Gerar and tells people that Sarah is his sister. He did the same thing in Egypt years before. King Abimelech takes her into his house, and God warns him in a dream. Abimelech is upset, and rightly so. Abraham had guessed wrong about these people. Abimelech gives Sarah back, and Abraham prays for him.",
+    reflect: "Is there a half-truth you'd like to be free of?",
+    extra: [{ about: "Work", ask: "Abimelech asked, “What have you done to us?” Who has paid for a choice that wasn't theirs?" }],
   },
   21: {
     think: [
@@ -200,6 +272,21 @@ export default {
       { who: "Orange View Church of Christ", what: "Abraham and Isaac", url: "https://followthebible.com/devotional/abraham-the-offering-of-isaac" },
     ],
   },
+  23: {
+    think: [
+      { about: "Grief", ask: "What practical jobs came after a loss in your life? Did they help, or make it harder?" },
+      {
+        about: "With others",
+        ask: "Abraham's neighbors were kind to him in his grief. What's the kindest thing people have done for you at a time like that?",
+      },
+    ],
+    title: "A place to bury Sarah",
+    verse: "2",
+    quote: "Abraham went out to mourn and to weep for her.",
+    read: "Sarah dies at 127, and Abraham cries for her. Then he gets up, because there are things to be done. He calls himself a foreigner who owns no place to bury his wife. The Hittites treat him with respect. Ephron offers the field and cave as a gift, but Abraham pays the full four hundred shekels.",
+    reflect: "Whom do you miss today? What would you like to say to God about them?",
+    extra: [{ about: "Family", ask: "Is there a grave or a place that holds your family's story?" }],
+  },
   24: {
     think: [
       { about: "Everyday life", ask: "How do you ask God about a decision? What do you look for?" },
@@ -211,6 +298,33 @@ export default {
     read: "A servant has been sent to find a wife for Isaac, and he hardly knows how to begin. He stops at a well and prays about the next few minutes. He's looking for kindness: someone who will offer water to a stranger, and to ten thirsty camels, too.",
     reflect: "Looking back, when were you led without knowing it?",
     extra: [{ about: "At work", ask: "He won't eat until he has said why he came (verse 33). What helps you to stay with a job until it's done?" }],
+  },
+  25: {
+    think: [
+      { about: "Everyday life", ask: "What have you bought, said or agreed to because you were hungry or tired?" },
+      { about: "Family", ask: "What does it do to children when a parent has a favorite?" },
+    ],
+    title: "A bowl of stew",
+    verse: "32",
+    quote: "so what good is a birthright to me?",
+    read: "Twins are born, and they couldn't be more different. Esau loves the outdoors, and Jacob likes to stay at home. Each parent has a favorite. One day Esau comes in starving, and he trades away his birthright, his rights as the oldest son, for bread and lentil stew.",
+    reflect: "What do you have that is worth much more than it feels like on a bad day?",
+    extra: [{ about: "With others", ask: "Isaac and Ishmael buried their father together (verse 9). What has brought your family back together?" }],
+  },
+  26: {
+    think: [
+      { about: "Work", ask: "When is it wise to walk away from an argument, even if you're right?" },
+      {
+        about: "Family",
+        ask: "Isaac reopened his father's wells and used the old names. What from your parents or grandparents would you like to bring back?",
+      },
+    ],
+    title: "Dig another well",
+    verse: "22",
+    quote: "At last the LORD has made room for us, and we will be fruitful in the land.",
+    read: "Isaac does well in Gerar, and his neighbors envy him and fill his family's wells with dirt. He moves and digs again. Twice others claim the water, and twice he moves on. Nobody fights over the next well. Later the king who sent him away comes to make peace, and Isaac makes him a feast.",
+    reflect: "Where do you need God to make room for you?",
+    extra: [{ about: "With others", ask: "Could you eat a meal with someone who once pushed you out? What would it take?" }],
   },
   27: {
     think: [
@@ -248,6 +362,18 @@ export default {
     reflect: "Who near you may feel like Leah?",
     extra: [{ about: "A closer look", ask: "Jesus comes from the family of Judah, Leah's son. What do you make of that?" }],
   },
+  31: {
+    think: [
+      { about: "Work", ask: "How do you know when it's time to leave a job or a place?" },
+      { about: "Family", ask: "What is one hard talk that did some good in the end?" },
+    ],
+    title: "Time to go home",
+    verse: "49",
+    quote: "May the LORD keep watch between you and me when we are absent from each other.",
+    read: "Laban has changed Jacob's wages ten times, and the mood has turned sour. God tells Jacob to go home. He leaves without a word, and Laban chases him for seven days. They both say what has been bothering them. Then they pile up stones, eat together and agree to leave each other in peace.",
+    reflect: "Whom do you want God to watch over while you're apart?",
+    extra: [{ about: "Everyday life", ask: "Jacob left in secret because he was afraid. What makes honesty easier when you're leaving?" }],
+  },
   32: {
     think: [
       { about: "Family", ask: "Is there a meeting you're dreading, or a call you've been putting off?" },
@@ -272,6 +398,18 @@ export default {
     reflect: "What might it take for you to go first?",
     extra: [{ about: "A closer look", ask: "Jacob says that seeing his brother's face is like seeing the face of God. What do you think he means?" }],
   },
+  35: {
+    think: [
+      { about: "Looking back", ask: "What place would you go back to, to say thank you?" },
+      { about: "Hard times", ask: "This chapter holds a birth and a death. When have joy and grief come to you together?" },
+    ],
+    title: "Back to Bethel",
+    verse: "3",
+    quote: "He has been with me wherever I have gone.",
+    read: "Years ago Jacob slept at Bethel with a stone under his head, on the run. Now God tells him to go back. He asks his household to leave their idols behind, and he builds an altar. On the road Rachel dies giving birth to Benjamin, and Jacob sets up a pillar at her grave.",
+    reflect: "What would you leave behind before you took that trip?",
+    extra: [{ about: "With others", ask: "Jacob marked Rachel's grave. How do you remember someone you love?" }],
+  },
   37: {
     think: [
       { about: "Family", ask: "Where have you seen jealousy grow in a family? What started it?" },
@@ -295,6 +433,18 @@ export default {
     read: "Joseph does the right thing, and he goes to jail for it. The chapter says more than once that the LORD was with him: in a rich man's house, and again behind bars. His address changes. That doesn't.",
     reflect: "What would you do well, even if nobody ever knew?",
     extra: [{ about: "Thinking it through", ask: "If God was with Joseph, why was he in prison? What would you say to someone who asked that?" }],
+  },
+  40: {
+    think: [
+      { about: "Everyday life", ask: "Joseph asked, “Why are your faces so downcast today?” Whom could you ask how they're really doing?" },
+      { about: "Hard times", ask: "When did you help someone who then forgot you? How did you get past it?" },
+    ],
+    title: "Forgotten",
+    verse: "14",
+    quote: "But when it goes well for you, please remember me and show me kindness",
+    read: "Joseph is in prison for something he didn't do, and he still notices when two prisoners look sad one morning. He asks what's wrong, and he helps them with their dreams, saying that the answers belong to God. He asks the cupbearer to remember him. The cupbearer gets his job back and forgets all about Joseph.",
+    reflect: "How might God be with you in a place where you feel forgotten?",
+    extra: [{ about: "With others", ask: "Who helped you once and never got a thank-you? Could you tell them now?" }],
   },
   41: {
     think: [
@@ -364,6 +514,30 @@ export default {
     reflect: "Is there someone you'd like to say “please come near” to?",
     extra: [{ about: "Movies and books", ask: "What reunion scene always gets to you?" }],
   },
+  46: {
+    think: [
+      { about: "Moving", ask: "What was hard about a move you've made? Who made it easier?" },
+      { about: "Family", ask: "Whom would you travel a long way to hug?" },
+    ],
+    title: "Do not be afraid to go",
+    verse: "3",
+    quote: "Do not be afraid to go down to Egypt, for I will make you into a great nation there.",
+    read: "Jacob is old, and he's moving to another country to see the son he had given up for dead. He stops on the way to worship, and God tells him not to be afraid. “I will go down with you.” Then Joseph comes out in his chariot, holds his father, and cries for a long time.",
+    reflect: "Where do you need to hear, “I will go down with you”?",
+    extra: [{ about: "Everyday life", ask: "Jacob's whole family came along. Who are the people you'd never move without?" }],
+  },
+  47: {
+    think: [
+      { about: "Growing older", ask: "If someone asked how your years have been, what would you say?" },
+      { about: "Money", ask: "People gave up almost everything to eat. How does a hard economy change what people will agree to?" },
+    ],
+    title: "Few and hard years",
+    verse: "9",
+    quote: "My years have been few and hard, and they have not matched the years of the travels of my fathers.",
+    read: "Joseph brings his father to meet Pharaoh. Jacob is 130, a shepherd and a refugee from a famine, and he blesses the most powerful man in Egypt. Then the famine gets worse, until people have sold their animals and their land for bread. Jacob lives seventeen more years, and he asks to be buried at home.",
+    reflect: "Jacob had a hard life, and he still gave a blessing. Whom could you bless today?",
+    extra: [{ about: "A closer look", ask: "Jacob wanted to be buried with his fathers. What place feels like home to you, wherever you live?" }],
+  },
   48: {
     think: [
       { about: "Family", ask: "What do you remember about a grandparent's hands, voice or house?" },
@@ -375,6 +549,20 @@ export default {
     read: "Jacob is old and ill, and he can hardly see. When he hears that Joseph has come, he finds the strength to sit up. He thought that he'd never see his son again, and now he has two grandsons at his knees. He looks back over a hard life, and he calls God his shepherd.",
     reflect: "If you looked back over your life today, what word would you use for God?",
     extra: [{ about: "With others", ask: "What blessing would you like to give a child in your life?" }],
+  },
+  49: {
+    think: [
+      { about: "Family", ask: "What words from a parent or grandparent have stayed with you?" },
+      { about: "Everyday life", ask: "Jacob warned about anger. What helps you when yours is strong?" },
+    ],
+    title: "A father's last words",
+    verse: "18",
+    quote: "I await Your salvation, O LORD.",
+    read: "Jacob gathers his twelve sons around his bed. He knows them well, and some of his words are hard to hear. He speaks of Reuben's wrong and of the anger of Simeon and Levi. He gives Judah a promise about a scepter, and he calls Joseph a fruitful vine. Then he asks to be buried with his family.",
+    reflect: "What would you want to say to the people you love, and why wait?",
+    extra: [
+      { about: "A closer look", ask: "Many Christians connect verse 10 with Jesus, who came from Judah. What do you notice when you read it?" },
+    ],
   },
   50: {
     think: [

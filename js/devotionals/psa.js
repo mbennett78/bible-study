@@ -12,6 +12,78 @@ export default {
     reflect: "What season would you say you're in right now?",
     extra: [{ about: "With others", ask: "The first verse talks about walking, standing and sitting with others. Who shapes the way you think?" }],
   },
+  2: {
+    think: [
+      { about: "In the news", ask: "What do you do with the feeling that the world is coming apart?" },
+      { about: "Everyday life", ask: "Who is calm when everyone around them is shouting? How do they do it?" },
+    ],
+    title: "Why do the nations rage?",
+    verse: "1",
+    quote: "Why do the nations rage and the peoples plot in vain?",
+    read: "The psalm opens with a noisy world: kings making plans and rulers holding meetings. Then it looks up, and Someone is on a throne who isn't worried. The first Christians prayed these words when they were threatened (Acts 4:25). It ends with a blessing on everyone who takes shelter in God's Son.",
+    reflect: "What would it be to “take refuge” today?",
+    extra: [{ about: "A closer look", ask: "Read Acts 4:23 to 31. How did this psalm help people who were frightened?" }],
+  },
+  3: {
+    think: [
+      { about: "Rest", ask: "What helps you fall asleep when your mind is busy?" },
+      { about: "Family", ask: "What is hard about trouble that comes from inside a family?" },
+    ],
+    title: "I lie down and sleep",
+    verse: "5",
+    quote: "I lie down and sleep; I wake again, for the LORD sustains me.",
+    read: "The heading says that David wrote this while he was running from his own son. People are telling him that even God won't help. He says that God is a shield around him, and the One who lifts his head. Then, with all of that going on, he lies down and goes to sleep.",
+    reflect: "Who, or what, has lifted your head when it was hanging low?",
+    extra: [{ about: "Everyday life", ask: "Waking up is a small gift. What did you wake up to today?" }],
+  },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "What do you go over in your mind when you're lying in bed?" },
+      { about: "With others", ask: "How can you be angry and still not do wrong?" },
+    ],
+    title: "In peace I will lie down",
+    verse: "8",
+    quote: "I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety.",
+    read: "This is an evening prayer. Something has upset David, and people are saying untrue things about him. His advice to himself is to be angry without doing wrong, to search his heart, and to be still. He finds more joy than people have at harvest time, and then he sleeps.",
+    reflect: "What could you put down before you go to sleep tonight?",
+    extra: [{ about: "Thanks", ask: "What has filled your heart lately more than a good meal or a good paycheck could?" }],
+  },
+  5: {
+    think: [
+      { about: "Everyday life", ask: "What is the first thing you do when you wake up? What would you like it to be?" },
+      { about: "Prayer", ask: "Have you ever prayed with only a sigh or a groan?" },
+    ],
+    title: "In the morning",
+    verse: "3",
+    quote: "In the morning, O LORD, You hear my voice; at daybreak I lay my plea before You and wait in expectation.",
+    read: "Psalm 4 is for bedtime, and this one is for the morning. David starts with a groan, and God listens to that, too. He lays out what's on his mind, and then he does something we may forget to do. He waits to see what will happen.",
+    reflect: "What are you waiting for with expectation?",
+    extra: [{ about: "A closer look", ask: "David asks God to make the way straight in front of him (verse 8). Where do you need that?" }],
+  },
+  6: {
+    think: [
+      { about: "Hard times", ask: "What are your nights like when something is wrong?" },
+      { about: "Prayer", ask: "David's prayer is mostly tears. Have you ever prayed without words?" },
+    ],
+    title: "He heard my weeping",
+    verse: "8",
+    quote: "for the LORD has heard my weeping.",
+    read: "David is worn out. He hurts in body and soul, and he has cried all night until his bed is wet. He asks how long it will last, and he doesn't even finish the question. Then something shifts. Nothing around him has changed yet, but he's sure that God has heard him.",
+    reflect: "How would it feel to know that God had heard you, before anything changed?",
+    extra: [{ about: "With others", ask: "Who might be crying at night without telling anyone? How could you let them know that you care?" }],
+  },
+  7: {
+    think: [
+      { about: "With others", ask: "What have you been blamed for that you didn't do?" },
+      { about: "Everyday life", ask: "David checked himself first. How do you find out whether a criticism is fair?" },
+    ],
+    title: "If I have done this",
+    verse: "10",
+    quote: "My shield is with God, who saves the upright in heart.",
+    read: "Someone has accused David, and he runs to God. First he looks honestly at himself: if I've done this, let me face it. Then he leaves the judging to God, who searches hearts. He has noticed that a person who digs a pit for others tends to fall into it.",
+    reflect: "What would you like God, who knows the whole story, to look at with you?",
+    extra: [{ about: "Work", ask: "When is it better to defend yourself, and when is it better to let time show the truth?" }],
+  },
   8: {
     think: [
       {
@@ -33,6 +105,78 @@ export default {
     reflect: "How would you treat a stranger if you remembered that they are crowned “with glory and honor”?",
     extra: [{ about: "Children", ask: "The psalm mentions the mouths of children. What has a child said that stayed with you?" }],
   },
+  9: {
+    think: [
+      { about: "Thanks", ask: "If you tried to recount what God has done for you, what would be first?" },
+      { about: "The news", ask: "Who seems to be forgotten in the news right now?" },
+    ],
+    title: "The needy are not forgotten",
+    verse: "9",
+    quote: "The LORD is a refuge for the oppressed, a stronghold in times of trouble.",
+    read: "David begins with thanks and means to tell of everything God has done. He has seen powerful enemies come and go, until even their memory was gone. God stays, and He doesn't ignore people who are hurting. David asks Him to remind the nations that they're only human.",
+    reflect: "Where do you go when trouble comes? What makes it feel safe?",
+    extra: [{ about: "History", ask: "Which name was once feared everywhere and is hardly known now?" }],
+  },
+  10: {
+    think: [
+      { about: "Hard times", ask: "When has God seemed far away? What did you do?" },
+      { about: "With others", ask: "What do people get away with because they think nobody is watching?" },
+    ],
+    title: "Why do You stand far off?",
+    verse: "17",
+    quote: "You have heard, O LORD, the desire of the humble; You will strengthen their hearts.",
+    read: "The psalm starts with a hard question: why does God seem far away when people are in trouble? It describes a bully who picks on the weak and is sure that nobody sees. Then the writer turns to God and says that He has seen it. God is the helper of the fatherless, and He listens.",
+    reflect: "Would you dare to begin a prayer with why?",
+    extra: [{ about: "Family", ask: "Which child without a parent close by could use a steady grown-up? What could you offer?" }],
+  },
+  11: {
+    think: [
+      { about: "The news", ask: "What feels shaky to you these days?" },
+      { about: "Everyday life", ask: "How do you decide whether to leave a hard place or to stay?" },
+    ],
+    title: "If the foundations are destroyed",
+    verse: "1",
+    quote: "In the LORD I take refuge.",
+    read: "People are telling David to run. The danger is real, and everything he counted on seems to be coming apart. If the foundations go, they ask, what can good people do? David's answer is that God is still on His throne, and that He's watching closely.",
+    reflect: "What in your life is solid, even if everything else moves?",
+    extra: [{ about: "With others", ask: "David's friends gave advice out of fear. How can you tell when advice comes from fear?" }],
+  },
+  12: {
+    think: [
+      { about: "Everyday life", ask: "How do you tell flattery from a real compliment?" },
+      { about: "The news", ask: "What helps you decide which words to trust, online or on TV?" },
+    ],
+    title: "Words you can trust",
+    verse: "6",
+    quote: "The words of the LORD are flawless, like silver refined in a furnace, like gold purified sevenfold.",
+    read: "David feels as if there's no one honest left. People flatter, brag and say one thing while they mean another. God answers that He'll stand up for those who are groaning. His words aren't like that. They're like silver that has been through the fire until only silver is left.",
+    reflect: "Which words from the Bible have proved true for you?",
+    extra: [{ about: "With others", ask: "Who is someone whose word you never have to doubt?" }],
+  },
+  13: {
+    think: [
+      { about: "Hard times", ask: "What have you asked “how long” about?" },
+      { about: "Prayer", ask: "Does it surprise you that someone could speak to God this way? Would you?" },
+    ],
+    title: "How long, O LORD?",
+    verse: "1",
+    quote: "How long, O LORD? Will You forget me forever?",
+    read: "This psalm has only six verses. In the first two, David asks “how long” four times. Then he asks God to look at him and answer. By the last verse he's singing. We aren't told that anything around him changed. He remembers that God has been good to him.",
+    reflect: "Where are you in this psalm today: the first verse, the middle or the last?",
+    extra: [{ about: "Thanks", ask: "How has God been good to you, even in a year like this one?" }],
+  },
+  15: {
+    think: [
+      { about: "At work", ask: "Whose word do you trust completely? What did they do to earn that?" },
+      { about: "Money", ask: "When has keeping a promise cost you something?" },
+    ],
+    title: "Someone you can count on",
+    verse: "2",
+    quote: "He who walks with integrity and practices righteousness, who speaks the truth from his heart",
+    read: "The psalm asks who may stay in God's tent, and the answer isn't about rank or money. It describes a good neighbor: someone who tells the truth, doesn't gossip, and keeps a promise after it has become expensive. Most of it is about how we treat other people.",
+    reflect: "Which line of this psalm would you like to grow into?",
+    extra: [{ about: "With others", ask: "How do you change the subject when people start talking about someone who isn't there?" }],
+  },
   16: {
     think: [
       { about: "Everyday life", ask: "What about your life would you not trade?" },
@@ -45,6 +189,30 @@ export default {
     reflect: "Where do you find joy that lasts longer than a day?",
     extra: [{ about: "Reading", ask: "Look at Acts 2:25 to 28. What does Peter see in David's words?" }],
   },
+  17: {
+    think: [
+      { about: "Nature", ask: "Where have you seen an animal protect its young?" },
+      { about: "Family", ask: "Whom would you protect without stopping to think?" },
+    ],
+    title: "The apple of Your eye",
+    verse: "8",
+    quote: "Keep me as the apple of Your eye; hide me in the shadow of Your wings",
+    read: "David is surrounded by people who want to hurt him, and he prays with two pictures. One is the pupil of an eye, which we protect without thinking. The other is a mother bird's wings. His enemies want what this life can give. David looks forward to waking up and seeing God.",
+    reflect: "What would change today if you knew that you were that precious to God?",
+    extra: [{ about: "Everyday life", ask: "What does it take for you to be satisfied at the end of a day?" }],
+  },
+  18: {
+    think: [
+      { about: "Nature", ask: "What storm do you remember best?" },
+      { about: "Everyday life", ask: "Which name for God would you choose from your own life?" },
+    ],
+    title: "Out into the open",
+    verse: "19",
+    quote: "He brought me out into the open; He rescued me because He delighted in me.",
+    read: "David looks back over years of danger. He gives God one strong name after another: rock, fortress, shield. When he called, he says, God came like a storm, reached down and pulled him out of deep water. In the middle of all that thunder he remembers something else, and it's God's gentleness.",
+    reflect: "What does it do to you to hear that God delights in you?",
+    extra: [{ about: "Hard times", ask: "“My God lights up my darkness” (verse 28). Where have you known that?" }],
+  },
   19: {
     think: [
       { about: "Nature", ask: "Have you ever felt that something outdoors was telling you something? What was it?" },
@@ -56,6 +224,30 @@ export default {
     read: "The psalm has two halves. In the first, the sky speaks all day and night without using words. In the second, God's words are sweeter than honey. David ends by thinking about his own words.",
     reflect: "Which of your words today would you like to be pleasing to God?",
     extra: [{ about: "Everyday life", ask: "David asks about faults he can't see in himself. How do you find out about yours?" }],
+  },
+  20: {
+    think: [
+      { about: "Everyday life", ask: "What are your chariots, the things you count on to keep you safe?" },
+      { about: "With others", ask: "It's a blessing prayed over someone who's facing a hard day. Who has one coming up?" },
+    ],
+    title: "Chariots and horses",
+    verse: "7",
+    quote: "Some trust in chariots and others in horses, but we trust in the name of the LORD our God.",
+    read: "This is a prayer that people prayed for their king before a battle. May God answer you, may He send you help, may your plans succeed. An army would usually count its chariots and horses. These people say that they trust in God's name.",
+    reflect: "Could you pray verses 1 to 4 for that person, using their name?",
+    extra: [{ about: "Work", ask: "How do you prepare well and still trust God with the result?" }],
+  },
+  21: {
+    think: [
+      { about: "Thanks", ask: "Which prayer of yours was answered, and did you ever go back to say thank you?" },
+      { about: "Everyday life", ask: "What do you do to celebrate when something good happens?" },
+    ],
+    title: "Thanks for the answer",
+    verse: "2",
+    quote: "You have granted his heart’s desire and have not withheld the request of his lips.",
+    read: "Psalm 20 asked God to help the king. This one gives thanks, because the help came. The king is glad because of what God has done, not because of how strong he is. The second half trusts God with enemies who are still making plans, and it ends in singing.",
+    reflect: "What makes it easy to ask and hard to remember to give thanks?",
+    extra: [{ about: "With others", ask: "Whom could you tell about something God has done for you?" }],
   },
   22: {
     think: [
@@ -111,6 +303,30 @@ export default {
     reflect: "If it all belongs to God, what does that change about your day?",
     extra: [{ about: "Music", ask: "What makes you want to open the doors and let the music out?" }],
   },
+  25: {
+    think: [
+      { about: "Everyday life", ask: "How do you act when you're lost: do you ask, or keep driving?" },
+      { about: "Growing older", ask: "What would you tell the person you were when you were young?" },
+    ],
+    title: "Teach me Your paths",
+    verse: "4",
+    quote: "Show me Your ways, O LORD; teach me Your paths.",
+    read: "David asks for directions. He admits that he's lonely, and he worries about things that he did when he was young. He asks God not to remember those, but to remember him. In Hebrew this is an alphabet psalm, so it may have been learned by heart, one letter at a time.",
+    reflect: "Which path do you need God to show you now?",
+    extra: [{ about: "With others", ask: "“I am lonely and afflicted” (verse 16). Who might be saying that near you?" }],
+  },
+  26: {
+    think: [
+      { about: "Everyday life", ask: "How do the people you spend time with change you?" },
+      { about: "Work", ask: "What does honesty cost, where you work or go to school?" },
+    ],
+    title: "Look me over",
+    verse: "2",
+    quote: "Test me, O LORD, and try me; examine my heart and mind.",
+    read: "David asks God to look closely at him. He has tried to live honestly, and he has stayed away from people who lie and take bribes. He isn't claiming that he needs nothing, because he also asks for mercy. What he loves most is being in God's house, saying thank you aloud.",
+    reflect: "Would you like God to examine your heart and mind? What might He find that would make Him smile?",
+    extra: [{ about: "Church life", ask: "Which place helps you worship?" }],
+  },
   27: {
     think: [
       { about: "Everyday life", ask: "If you could ask for only one thing, what would it be?" },
@@ -123,6 +339,54 @@ export default {
     reflect: "What does waiting look like for you right now?",
     extra: [{ about: "Family", ask: "Verse 10 speaks about being left by a father and mother. What would you say to someone who has been?" }],
   },
+  28: {
+    think: [
+      { about: "Prayer", ask: "What does silence from God feel like to you?" },
+      { about: "Music", ask: "David gave thanks with a song. Which one says it best for you?" },
+    ],
+    title: "Carry them forever",
+    verse: "7",
+    quote: "The LORD is my strength and my shield; my heart trusts in Him, and I am helped.",
+    read: "David's greatest fear here is that God won't answer. He begs Him not to be silent. He's hurt by people who talk of peace while they plan harm. Partway through, the prayer turns to thanks: God has heard. At the end David prays for everyone, asking God to carry them like a shepherd.",
+    reflect: "Who needs to be carried right now? Is it you?",
+    extra: [{ about: "With others", ask: "How do you deal with someone who's nice to your face and unkind behind your back?" }],
+  },
+  29: {
+    think: [
+      { about: "Nature", ask: "What's the biggest storm you remember? Were you scared, amazed or both?" },
+      { about: "Family", ask: "How do you calm someone who's afraid of thunder?" },
+    ],
+    title: "The voice in the storm",
+    verse: "11",
+    quote: "The LORD gives His people strength; the LORD blesses His people with peace.",
+    read: "Read this one aloud during a thunderstorm. It says “the voice of the LORD” seven times, as the storm rolls in from the sea, breaks the cedars and shakes the desert. Everyone in the temple cries out, “Glory!” The last word, after all that noise, is peace.",
+    reflect: "Would you rather meet God in something loud or in something quiet? Why?",
+    extra: [{ about: "Hard times", ask: "Which storm in your life would you like to end with peace?" }],
+  },
+  30: {
+    think: [
+      { about: "Health", ask: "What did you learn from getting well, or from helping someone who was ill?" },
+      { about: "Hard times", ask: "What was your longest night? What did the morning look like?" },
+    ],
+    title: "Joy in the morning",
+    verse: "5",
+    quote: "Weeping may stay the night, but joy comes in the morning.",
+    read: "David had been so sick that he thought he'd die. He admits that when things were going well he thought nothing could shake him. Then he was shaken, and he called for help. Now he's dancing. He says that God took off his mourning clothes and dressed him in joy.",
+    reflect: "Is it night or morning for you right now?",
+    extra: [{ about: "Everyday life", ask: "When did you last dance, even in the kitchen?" }],
+  },
+  31: {
+    think: [
+      { about: "Everyday life", ask: "What do you hold on to tightly that isn't really in your hands?" },
+      { about: "With others", ask: "People avoided David. Whom could you cross the street to see?" },
+    ],
+    title: "My times are in Your hands",
+    verse: "15",
+    quote: "My times are in Your hands",
+    read: "David is worn out. His eyes hurt from crying, his friends cross the street, and he feels like a broken pot. In the middle of it he puts himself in God's hands. Jesus prayed a line from this psalm on the cross: “Into Your hands I commit my spirit.”",
+    reflect: "What would you like to put into God's hands today?",
+    extra: [{ about: "Prayer", ask: "Many people have learned verse 5 as a bedtime prayer. What prayer did you learn as a child, if you had one?" }],
+  },
   32: {
     think: [
       { about: "Health", ask: "What does keeping a secret do to your body?" },
@@ -134,6 +398,18 @@ export default {
     read: "David remembers what it was like to keep something hidden. He felt it in his bones. Then he said it out loud to God. The psalm opens with the word “blessed,” and he means the person who has been forgiven.",
     reflect: "What would you feel lighter without?",
     extra: [{ about: "Home", ask: "David calls God his “hiding place.” Where did you hide as a child?" }],
+  },
+  33: {
+    think: [
+      { about: "Nature", ask: "What in the sky or the sea amazes you most?" },
+      { about: "Everyday life", ask: "What do people count on today, the way kings counted on horses?" },
+    ],
+    title: "He spoke, and it came to be",
+    verse: "9",
+    quote: "For He spoke, and it came to be; He commanded, and it stood firm.",
+    read: "This is a song about God's word. The stars were made by it, and it can be trusted. Then it talks about what can't be trusted: big armies and fast horses. God is looking, it says, at those who hope in His love. It ends by waiting.",
+    reflect: "What are you putting your hope in this week?",
+    extra: [{ about: "With others", ask: "Whose word is as good as done, when they say it?" }],
   },
   34: {
     think: [
@@ -148,6 +424,30 @@ export default {
     extra: [{ about: "Everyday life", ask: "“Seek peace and pursue it” (verse 14). What is the difference between wanting peace and pursuing it?" }],
     more: [{ who: "Orange View Church of Christ", what: "Delivered by God", url: "https://followthebible.com/devotional/delivered-by-god" }],
   },
+  35: {
+    think: [
+      { about: "With others", ask: "Who hurt you after you had been good to them?" },
+      { about: "Everyday life", ask: "How do you feel when somebody you don't like is in trouble?" },
+    ],
+    title: "Paid back evil for good",
+    verse: "18",
+    quote: "Then I will give You thanks in the great assembly; I will praise You among many people.",
+    read: "When these people were sick, David prayed and went without food for them, as he would for a friend or a brother. When he stumbled, they laughed. He's hurt and angry, and he asks God to fight for him. He doesn't hide how he feels, and he leaves the outcome with God.",
+    reflect: "What could you say to God about that hurt, just as it is?",
+    extra: [{ about: "Family", ask: "What helps you stay kind and not turn bitter?" }],
+  },
+  36: {
+    think: [
+      { about: "Nature", ask: "What is the biggest thing you've ever stood in front of?" },
+      { about: "Everyday life", ask: "How do you keep one person's meanness from filling up your whole day?" },
+    ],
+    title: "The shadow of Your wings",
+    verse: "7",
+    quote: "How precious is Your loving devotion, O God, that the children of men take refuge in the shadow of Your wings!",
+    read: "David starts with a person who lies awake planning to do wrong and thinks very well of himself. Then he looks up, and the psalm opens wide. God's love goes up to the sky. His fairness is like the mountains and like the deepest sea. People and animals both are in His care.",
+    reflect: "“In Your light we see light.” What would you like to see more clearly?",
+    extra: [{ about: "Animals", ask: "God cares for people and animals. What animal has God put in your care?" }],
+  },
   37: {
     think: [
       { about: "In the news", ask: "What do you fret about when you follow the news? What helps you to put it down?" },
@@ -159,6 +459,30 @@ export default {
     read: "David says that he was young and now he's old, and he has watched for a long time. His advice for people who are upset by the news of the day is short, and he gives it three times: “do not fret.”",
     reflect: "What are you waiting for that you can't hurry?",
     extra: [{ about: "Everyday life", ask: "“Delight yourself in the LORD” (verse 4). What delights you?" }],
+  },
+  38: {
+    think: [
+      { about: "Hard times", ask: "Who stayed close when you were ill or ashamed? Who kept their distance?" },
+      { about: "With others", ask: "Whom could you visit or call who might be feeling avoided?" },
+    ],
+    title: "Nothing hidden from You",
+    verse: "9",
+    quote: "O Lord, my every desire is before You; my groaning is not hidden from You.",
+    read: "David is sick, ashamed and alone. Friends stand at a distance. He believes that his own wrongs are part of it, and he says so. He doesn't argue with the people who talk about him. He waits for God and asks Him to come quickly. Not all sickness comes from sin (see John 9:3), but guilt can weigh like a sickness.",
+    reflect: "What would you like to stop hiding from God?",
+    extra: [{ about: "Everyday life", ask: "When is it wise to say nothing back?" }],
+  },
+  39: {
+    think: [
+      { about: "Everyday life", ask: "What do you keep inside until it has to come out?" },
+      { about: "Growing older", ask: "If you knew how many days you had, what would you change?" },
+    ],
+    title: "Only a breath",
+    verse: "7",
+    quote: "And now, O Lord, for what do I wait? My hope is in You.",
+    read: "David tries hard to say nothing, because he's afraid that he'll say something wrong. The feelings build up until he has to speak. He asks God to show him how short life is. We rush around and store things up, and we don't know who will get them. Then he asks what he's waiting for, and he has an answer.",
+    reflect: "What are you waiting for? Where is your hope?",
+    extra: [{ about: "Money", ask: "Who will get the things you're storing up, and what would you like them to know?" }],
   },
   40: {
     think: [
@@ -172,6 +496,18 @@ export default {
     reflect: "Does it help you to know that David had to ask more than once?",
     extra: [{ about: "Memory", ask: "“Many, O LORD my God, are the wonders You have done” (verse 5). What would be first on your list?" }],
   },
+  41: {
+    think: [
+      { about: "With others", ask: "What makes a good visitor when someone is sick?" },
+      { about: "Hard times", ask: "How do you learn to trust again after a friend lets you down?" },
+    ],
+    title: "The friend who shared my bread",
+    verse: "1",
+    quote: "Blessed is the one who cares for the poor; the LORD will deliver him in the day of trouble.",
+    read: "David is ill, and his visitors aren't kind. They act concerned and then go out and gossip. The worst of it is a close friend, someone he trusted and ate with, who has turned against him. Jesus quoted that line on the night He was betrayed (John 13:18). David still trusts that God will hold him up.",
+    reflect: "How does it feel that Jesus knew this kind of hurt, too?",
+    extra: [{ about: "Everyday life", ask: "The psalm begins with people who care for the poor. Who around you does that well?" }],
+  },
   42: {
     think: [
       { about: "Health", ask: "What do you say to yourself when you're low? Would you say it to a friend?" },
@@ -183,6 +519,42 @@ export default {
     read: "The writer misses the days when he walked with the crowd to God's house. He is thirsty, like a deer. Then he does something many of us do: he talks to himself. He asks his own soul what's wrong, and reminds it to hope.",
     reflect: "If you asked your soul this question today, what would it say?",
     extra: [{ about: "Nature", ask: "What sound of water do you love? What does it do for you?" }],
+  },
+  43: {
+    think: [
+      { about: "Everyday life", ask: "What place would you ask to be led back to?" },
+      { about: "With others", ask: "Who has been a light for you when you couldn't see your way?" },
+    ],
+    title: "Send out Your light",
+    verse: "3",
+    quote: "Send out Your light and Your truth; let them lead me.",
+    read: "This little psalm may once have been part of Psalm 42, because it has the same refrain. The singer feels turned away and far from home. He asks for two guides, light and truth, to walk him back to the place where he used to be happy. Then he talks to his own soul again.",
+    reflect: "What would you say to your own soul today?",
+    extra: [{ about: "A closer look", ask: "Read Psalm 42 with this one. What do you hear when you put them together?" }],
+  },
+  44: {
+    think: [
+      { about: "Hard times", ask: "Have you done your best and still seen it go wrong? What did you do with that?" },
+      { about: "Family", ask: "What stories of God's help have you heard from older people?" },
+    ],
+    title: "We haven't forgotten You",
+    verse: "26",
+    quote: "Rise up; be our help! Redeem us on account of Your loving devotion.",
+    read: "The people have heard the old stories of how God helped their families. Now they've lost, and they don't know why. They say that they've been faithful. They even ask God to wake up. There's no answer in the psalm. It ends with a plea for God to help because of His love.",
+    reflect: "Is there a question you've been too polite to ask God?",
+    extra: [{ about: "A closer look", ask: "Paul quotes verse 22 in Romans 8:36. What does he say right after it?" }],
+  },
+  45: {
+    think: [
+      { about: "Family", ask: "What do you remember best from a wedding you've been to?" },
+      { about: "Everyday life", ask: "The king rides out for truth, humility and justice. Which of those do you admire most in a person?" },
+    ],
+    title: "A wedding song",
+    verse: "1",
+    quote: "My heart is stirred by a noble theme as I recite my verses to the king",
+    read: "This is a love song for a royal wedding. There's a handsome king who stands up for truth, humility and justice, and there's a bride in a gown with gold thread. There's music, perfume and joy. The New Testament uses verses 6 and 7 to speak of Jesus (Hebrews 1:8-9).",
+    reflect: "What would you write if you had to put your love for someone, or for God, into a few lines?",
+    extra: [{ about: "Moving", ask: "The bride is told to leave her old home behind. What is hard about starting a new life, even a happy one?" }],
   },
   46: {
     think: [
@@ -197,6 +569,59 @@ export default {
     extra: [{ about: "Music", ask: "Martin Luther based the hymn “A Mighty Fortress Is Our God” on this psalm. What song makes you feel safe?" }],
     more: [{ who: "Orange View Church of Christ", what: "Be still", url: "https://followthebible.com/devotional/be-still" }],
   },
+  47: {
+    think: [
+      { about: "Music", ask: "What gets you clapping or singing along?" },
+      { about: "Church life", ask: "Are you more comfortable with quiet worship or with loud? What do you enjoy about the other kind?" },
+    ],
+    title: "Clap your hands",
+    verse: "1",
+    quote: "Clap your hands, all you peoples; shout unto God with a voice of triumph.",
+    read: "This psalm isn't quiet. It asks everyone, everywhere, to clap, shout and sing, because God is King of the whole earth. Verse 6 says “sing praises” four times. At the end, leaders of many nations stand together as the people of the God of Abraham.",
+    reflect: "What would you clap for, if you thought about what God has done this month?",
+    extra: [
+      {
+        about: "With others",
+        ask: "The psalm pictures nations together. Who worships very differently from you, and what could you learn from them?",
+      },
+    ],
+  },
+  48: {
+    think: [
+      { about: "Family", ask: "Which place would you like to walk through with a child or grandchild, telling them its story?" },
+      { about: "Everyday life", ask: "What do you love about the place where you live?" },
+    ],
+    title: "Tell the next generation",
+    verse: "14",
+    quote: "For this God is our God forever and ever; He will be our guide even till death.",
+    read: "The people love their city, and they love that God is in it. They're told to take a walk around it, to count the towers and to look at the walls, so that they can tell their children. In the end, it isn't really about the walls. It's about the God who'll guide them all their lives.",
+    reflect: "Where has God guided you so far?",
+    extra: [{ about: "Growing older", ask: "What does it mean to have a guide all the way to the end?" }],
+  },
+  49: {
+    think: [
+      { about: "Money", ask: "How do you feel around people who have much more than you, or much less?" },
+      { about: "Family", ask: "What would you like to leave behind that isn't money?" },
+    ],
+    title: "You can't take it with you",
+    verse: "17",
+    quote: "For when he dies, he will carry nothing away; his abundance will not follow him down.",
+    read: "The writer calls everyone to listen, rich and poor alike. Why be afraid of people with money? It can't buy a single extra day, and they leave it all behind like everybody else. No one can pay the price for a life. But God, he says, will redeem mine and take me to Himself.",
+    reflect: "What do you think is the most valuable thing about your life?",
+    extra: [{ about: "A closer look", ask: "Verses 7 and 15 speak of paying for a life. What do you hear when you read them together?" }],
+  },
+  50: {
+    think: [
+      { about: "Church life", ask: "When does worship become just going through the motions for you?" },
+      { about: "Thanks", ask: "What could you thank God for that you usually take as yours?" },
+    ],
+    title: "The cattle on a thousand hills",
+    verse: "15",
+    quote: "Call upon Me in the day of trouble; I will deliver you, and you will honor Me.",
+    read: "God has something to say to His own people. He doesn't need their bulls and goats, because every animal is already His. He'd like them to be thankful, to keep their promises and to call on Him. He has sharper words for people who recite His rules and then lie about their own brothers.",
+    reflect: "If God doesn't need anything from you, what do you think He wants?",
+    extra: [{ about: "With others", ask: "Verse 20 is about running down a brother. What helps you stop when talk turns that way?" }],
+  },
   51: {
     think: [
       { about: "Everyday life", ask: "Why is “I was wrong” so hard to say? When has someone said it to you?" },
@@ -208,6 +633,78 @@ export default {
     read: "The heading ties this psalm to the time after David sinned with Bathsheba. He offers no excuse. He asks to be washed, and then he asks for more than that: a new heart, and the joy he has lost.",
     reflect: "Is there something you'd like to set down and start fresh from?",
     extra: [{ about: "With others", ask: "What helps you believe someone who says they're sorry?" }],
+  },
+  52: {
+    think: [
+      { about: "Everyday life", ask: "When have words done real damage in your family, school or town?" },
+      { about: "Nature", ask: "Which tree would you like to be, and why?" },
+    ],
+    title: "Like an olive tree",
+    verse: "8",
+    quote: "But I am like an olive tree flourishing in the house of God",
+    read: "Doeg has told Saul where David went, and people died because of it (1 Samuel 22). David writes about a man whose tongue is as sharp as a razor, and who trusts in his money. That man will be pulled up by the roots. David would like to be an olive tree: green, useful and still there years from now.",
+    reflect: "What helps you put down deep roots?",
+    extra: [{ about: "With others", ask: "Doeg's report cost people their lives. How do you decide whether to pass something on?" }],
+  },
+  54: {
+    think: [
+      { about: "Prayer", ask: "What is the shortest prayer you've ever prayed? What was going on?" },
+      { about: "With others", ask: "Who has been a helper to you this year?" },
+    ],
+    title: "God is my helper",
+    verse: "4",
+    quote: "Surely God is my helper; the Lord is the sustainer of my soul.",
+    read: "David is hiding, and people from the area have told Saul where he is. It's a short prayer, only seven verses. He asks for help, he says who is after him, and then he says who God is. By the end he's already saying thank you.",
+    reflect: "What has kept your soul going lately?",
+    extra: [{ about: "Hard times", ask: "What helps you when people you should have been safe with let you down?" }],
+  },
+  55: {
+    think: [
+      { about: "Friends", ask: "Why does it hurt more when it's a friend?" },
+      { about: "Rest", ask: "If you could fly away for a day, where would you go?" },
+    ],
+    title: "Wings like a dove",
+    verse: "6",
+    quote: "Oh, that I had wings like a dove! I would fly away and find rest.",
+    read: "David wants to run away. It isn't an enemy who has hurt him this time, but a close friend, someone he used to walk to worship with. He says that he could have stood it from anyone else. He cries out morning, noon and night, and then he gives the weight of it to God.",
+    reflect: "What burden would you like to put down on Him today? (verse 22)",
+    extra: [{ about: "With others", ask: "What helps a person to trust again after they've been let down?" }],
+  },
+  56: {
+    think: [
+      { about: "Everyday life", ask: "What do you do first when you're afraid?" },
+      { about: "Hard times", ask: "What does it mean to you that someone would keep your tears?" },
+    ],
+    title: "My tears in Your bottle",
+    verse: "8",
+    quote: "Put my tears in Your bottle— are they not in Your book?",
+    read: "David has been captured, and he's afraid. He doesn't say that a brave person never is. He says, “When I am afraid, I put my trust in You.” He believes that God has kept count of everywhere he has wandered, and has saved up his tears as if they were worth something.",
+    reflect: "Finish this line for yourself: “When I am afraid, I...” What comes next?",
+    extra: [{ about: "With others", ask: "Whose tears have you been trusted with?" }],
+  },
+  57: {
+    think: [
+      { about: "Hard times", ask: "Where have you waited for something to pass?" },
+      { about: "Music", ask: "What song could you sing before the trouble is over?" },
+    ],
+    title: "Until the danger has passed",
+    verse: "1",
+    quote: "In the shadow of Your wings I will take shelter until the danger has passed.",
+    read: "The heading puts David in a cave, hiding from Saul. He says that he feels as if he's lying down among lions. Then something turns. He tells his harp to wake up, and he says that he'll wake the dawn himself. He starts singing before the sun comes up, and before the danger is over.",
+    reflect: "What would it look like to wake up the dawn tomorrow?",
+    extra: [{ about: "Everyday life", ask: "People's tongues are “sharp swords” (verse 4). How do you guard yourself against words that cut?" }],
+  },
+  61: {
+    think: [
+      { about: "Everyday life", ask: "When have you felt a long way from everything that you know?" },
+      { about: "With others", ask: "Who gives you a higher place to stand, so that you can see farther?" },
+    ],
+    title: "The rock that is higher than I",
+    verse: "2",
+    quote: "Lead me to the rock that is higher than I.",
+    read: "David feels as if he's calling from the end of the earth, and his heart is faint. He doesn't ask to be made taller. He asks to be led to a rock that he couldn't climb to alone. He thinks of a tent, of wings, and of a strong tower: all of them safe places.",
+    reflect: "What is over your head right now?",
+    extra: [{ about: "Prayer", ask: "What picture of safety means the most to you: a rock, a tent, wings or a tower?" }],
   },
   62: {
     think: [
@@ -221,6 +718,114 @@ export default {
     reflect: "When is your soul quiet? What helps it get there?",
     extra: [{ about: "With others", ask: "Who is somebody you can pour out your heart to?" }],
   },
+  63: {
+    think: [
+      { about: "Everyday life", ask: "When have you been really thirsty? What was that first drink like?" },
+      { about: "Rest", ask: "What do you think about through “the watches of the night”?" },
+    ],
+    title: "A dry and weary land",
+    verse: "1",
+    quote: "my soul thirsts for You",
+    read: "David is in the desert, where water is what everybody thinks about. He uses it to say how much he misses God. At night, when he can't sleep, he remembers. He holds on to God, he says, and God's right hand holds on to him.",
+    reflect: "What are you thirsty for these days?",
+    extra: [{ about: "Health", ask: "What feeds you in a way that food can't?" }],
+  },
+  64: {
+    think: [
+      { about: "Everyday life", ask: "How do people shoot words from hiding places today?" },
+      { about: "Family", ask: "What could you say to a young person who's being picked on, online or at school?" },
+    ],
+    title: "Arrows made of words",
+    verse: "10",
+    quote: "Let the righteous rejoice in the LORD and take refuge in Him",
+    read: "David asks God to hear him complain. People are sharpening their tongues like swords and shooting bitter words from hiding places. They think that nobody will ever know. David says that God knows, and that their own words will trip them up in the end.",
+    reflect: "Which words are still stuck in you like an arrow? Could you tell God about them?",
+    extra: [{ about: "With others", ask: "What kind words have stayed with you just as long?" }],
+  },
+  65: {
+    think: [
+      { about: "Nature", ask: "What do you love about the place where you live, when the season is at its best?" },
+      { about: "Food", ask: "Whose work put food on your table today? How many people can you think of?" },
+    ],
+    title: "You crown the year",
+    verse: "11",
+    quote: "You crown the year with Your bounty",
+    read: "This is a song for a good harvest. God listens to prayer and forgives, and He also waters the fields. He softens the ground with showers. By the end the hills are dressed in joy, the valleys are full of grain, and the whole countryside is singing.",
+    reflect: "If you crowned this year with one good thing, what would it be?",
+    extra: [{ about: "Everyday life", ask: "God makes “the dawn and sunset shout for joy” (verse 8). Which do you like better, and why?" }],
+  },
+  66: {
+    think: [
+      { about: "Family", ask: "What story of help does your family tell?" },
+      { about: "Hard times", ask: "Silver is refined in fire. What did a hard time take out of you, or bring out in you?" },
+    ],
+    title: "Come and listen",
+    verse: "16",
+    quote: "Come and listen, all you who fear God, and I will declare what He has done for me.",
+    read: "The psalm starts with the whole earth and ends with one person. First it says to come and see what God has done for His people. Then it says to come and hear what He has done for me. In between are hard years: fire, water and heavy loads, and a way out into plenty.",
+    reflect: "If someone said to you, “Come and tell me,” what would you tell?",
+    extra: [{ about: "Prayer", ask: "When have you made a promise in trouble, and kept it afterward?" }],
+  },
+  67: {
+    think: [
+      { about: "With others", ask: "When you've been given something good, whom do you think of sharing it with?" },
+      { about: "Everyday life", ask: "Whose face lights up when they see you?" },
+    ],
+    title: "His face to shine upon us",
+    verse: "1",
+    quote: "May God be gracious to us and bless us, and cause His face to shine upon us",
+    read: "It sounds like the blessing that Aaron spoke over the people (Numbers 6). But it doesn't stop with “us.” The reason for asking is that everyone else will know God, too. The word “all” comes again and again, and so do “peoples” and “nations.”",
+    reflect: "How might a blessing on you become a blessing for someone else?",
+    extra: [{ about: "In the world", ask: "Which people or country will you pray for today?" }],
+  },
+  69: {
+    think: [
+      { about: "Hard times", ask: "What makes you feel as if the water is up to your neck?" },
+      { about: "With others", ask: "David looked for comfort and found no one. Whom could you look for this week?" },
+    ],
+    title: "Up to my neck",
+    verse: "1",
+    quote: "Save me, O God, for the waters are up to my neck.",
+    read: "David feels like a man who's drowning. He's worn out from crying, and he's looked for someone to comfort him and found nobody. He knows he isn't perfect, and he tells God so. He says some very angry things, too. The New Testament quotes this psalm several times when it speaks of Jesus' suffering.",
+    reflect: "If you're in deep water now, what would you ask God for first, and whom else could you tell?",
+    extra: [{ about: "Prayer", ask: "What do you think of the angry lines? Would you say yours to God?" }],
+  },
+  70: {
+    think: [
+      { about: "Prayer", ask: "When did you last need to pray, “hurry to me, O God”?" },
+      { about: "Waiting", ask: "What's hard for you about help that comes slowly?" },
+    ],
+    title: "Hurry, please",
+    verse: "5",
+    quote: "You are my help and my deliverer; O LORD, do not delay.",
+    read: "There are only five verses here, and the first and the last both ask God to hurry. David doesn't have time for a long prayer. He needs help now. Still, he stops in the middle to pray that other people who look for God will be glad.",
+    reflect: "What would your five-line prayer say today?",
+    extra: [{ about: "With others", ask: "David thought of others in the middle of his own trouble. For whom could you do that?" }],
+  },
+  71: {
+    think: [
+      { about: "Growing older", ask: "What worries you about growing old? What do you look forward to?" },
+      { about: "Family", ask: "What do you want to be sure to tell the next generation?" },
+    ],
+    title: "Old and gray",
+    verse: "18",
+    quote: "Even when I am old and gray, do not forsake me, O God, until I proclaim Your power to the next generation",
+    read: "This is the prayer of somebody who has been leaning on God since birth and is getting old. The writer is afraid of being thrown aside when their strength is gone. But they aren't finished. There's something they still want to do, and it's to tell the ones who come after.",
+    reflect: "Looking back, how long has God been there for you?",
+    extra: [{ about: "With others", ask: "Which older person would be glad if you asked them for a story?" }],
+  },
+  72: {
+    think: [
+      { about: "Work", ask: "Who has led you in a way that felt like rain on dry ground?" },
+      { about: "The news", ask: "How could you pray for leaders, whether or not you agree with them?" },
+    ],
+    title: "Like rain on cut grass",
+    verse: "6",
+    quote: "May he be like rain that falls on freshly cut grass, like spring showers that water the earth.",
+    read: "This is a prayer for the king. It doesn't ask first that he'll be rich or strong. It asks for him to be fair, to help the poor and to stand up for people who have no one else. If he does, the whole land will flourish. Many Christians see Jesus in it as well.",
+    reflect: "Where do you have a little power? How could the weakest person there tell?",
+    extra: [{ about: "Family", ask: "What would you pray for a son or daughter who's starting something big?" }],
+  },
   73: {
     think: [
       { about: "Online", ask: "Whose life looks better than yours from the outside? What don't you see?" },
@@ -233,6 +838,66 @@ export default {
     reflect: "What place helps you to see things in their right size?",
     extra: [{ about: "Everyday life", ask: "“You hold my right hand” (verse 23). Who held your hand when you were small?" }],
   },
+  74: {
+    think: [
+      { about: "Hard times", ask: "Have you lost a place that mattered to you? What did you miss most?" },
+      { about: "Nature", ask: "What in nature reminds you that the world is still in God's hands?" },
+    ],
+    title: "When the sanctuary burned",
+    verse: "16",
+    quote: "The day is Yours, and also the night; You established the moon and the sun.",
+    read: "The temple has been smashed with axes and burned. The people don't know how long it will last, and there's no prophet to tell them. They ask God why. Then they remind themselves of what He has done: He split the sea, He set the sun and moon, and He made summer and winter. They ask Him to remember them.",
+    reflect: "What do you know about God that you can hold on to while you ask why?",
+    extra: [{ about: "With others", ask: "Who has lost a home or a church to fire or storm? What helps people like them?" }],
+  },
+  77: {
+    think: [
+      { about: "Hard times", ask: "Which of the questions in verses 7 to 9 have you asked?" },
+      { about: "Memory", ask: "What good thing from years ago helps you when you think of it?" },
+    ],
+    title: "I will remember",
+    verse: "11",
+    quote: "I will remember the works of the LORD; yes, I will remember Your wonders of old.",
+    read: "Asaph can't sleep. He asks one hard question after another. Has God forgotten to be kind? He doesn't get an answer in words. Instead he starts to remember, and he comes to the sea and the path through it. God's footprints couldn't be seen, he says. But the people got across.",
+    reflect: "Where has God led you without leaving footprints?",
+    extra: [{ about: "Rest", ask: "What do you do when you can't sleep?" }],
+  },
+  80: {
+    think: [
+      { about: "Family", ask: "Whose face lights up when you come in? Whose does yours light up for?" },
+      { about: "Nature", ask: "Have you brought a plant back from almost nothing? How?" },
+    ],
+    title: "Make Your face shine",
+    verse: "19",
+    quote: "Restore us, O LORD God of Hosts; cause Your face to shine upon us, that we may be saved.",
+    read: "The people pray to the Shepherd of Israel. They've had tears for bread. They remember that God brought them out of Egypt like a vine, planted them and watched them spread. Now the wall is down, and anyone can pick the grapes. Three times they ask for the same thing: restore us, and let Your face shine.",
+    reflect: "What would you like God to restore?",
+    extra: [{ about: "A closer look", ask: "Jesus called Himself the true vine (John 15:1). How does this psalm help you hear that?" }],
+  },
+  81: {
+    think: [
+      { about: "Everyday life", ask: "What load has been lifted from your shoulders?" },
+      { about: "Family", ask: "How does it feel when someone you love won't listen, and you only want good for them?" },
+    ],
+    title: "Honey from the rock",
+    verse: "10",
+    quote: "Open wide your mouth, and I will fill it.",
+    read: "It begins as a party, with tambourines, harps and horns. Then God speaks. He reminds His people that He took the load off their shoulders. He'd love to give them more, but they won't listen. You can hear how much He wants it: if only they would listen, I'd feed them with the best wheat and with honey.",
+    reflect: "What would you ask for if you opened your mouth wide?",
+    extra: [{ about: "Hard times", ask: "What makes it hard to trust that God wants to give you good things?" }],
+  },
+  82: {
+    think: [
+      { about: "With others", ask: "Who needs someone to speak up for them where you live?" },
+      { about: "Work", ask: "When have you had to be fair to two sides? What made it hard?" },
+    ],
+    title: "Stand up for the weak",
+    verse: "3",
+    quote: "Defend the cause of the weak and fatherless; uphold the rights of the afflicted and oppressed.",
+    read: "God stands up in a court and judges the ones who should have been judging fairly. They've been taking the side of the wicked. Readers have different views on who these “gods” are: human judges, or powers in heaven. What God wants from them is clear: rescue the weak and the needy.",
+    reflect: "Whom has God put within your reach to help?",
+    extra: [{ about: "A closer look", ask: "Jesus quotes verse 6 in John 10:34. What point is He making there?" }],
+  },
   84: {
     think: [
       { about: "Everyday life", ask: "Who opens doors for people where you go? Do you know their name?" },
@@ -244,6 +909,54 @@ export default {
     read: "The singer misses God's house so much that he envies the birds that nest there. He thinks of people on their way to it, walking through a dry valley and turning it into a place of springs.",
     reflect: "What dry place have you walked through that turned out to have water?",
     extra: [{ about: "Places", ask: "What house, not your own, have you loved the most?" }],
+  },
+  85: {
+    think: [
+      { about: "With others", ask: "When have you seen two people make peace? What did it take?" },
+      { about: "Prayer", ask: "The writer says “I will listen”. How do you listen when you pray?" },
+    ],
+    title: "Righteousness and peace have kissed",
+    verse: "10",
+    quote: "Loving devotion and faithfulness have joined together; righteousness and peace have kissed.",
+    read: "The people remember a time when God forgave them and brought them home. They need that again, and they ask Him to revive them. Then the writer stops talking and says that he'll listen. What he hears is peace. He pictures it as old friends meeting: love and faithfulness, righteousness and peace.",
+    reflect: "What in you, or in your home, needs to come alive again?",
+    extra: [{ about: "Family", ask: "Is it harder for you to be honest or to be gentle? How could the two meet?" }],
+  },
+  86: {
+    think: [
+      { about: "Everyday life", ask: "What pulls your heart in two directions?" },
+      { about: "Online", ask: "What divides your attention the most in a day?" },
+    ],
+    title: "An undivided heart",
+    verse: "11",
+    quote: "Give me an undivided heart, that I may fear Your name.",
+    read: "David needs help, and he asks for it in many small prayers: listen to me, be kind to me, make me glad, teach me. In the middle is one about his own heart. He knows that it's pulled in more than one direction. He asks God to make it whole.",
+    reflect: "What would you do with an undivided heart?",
+    extra: [{ about: "Prayer", ask: "Pick one short line from this psalm to carry today. Which one is it?" }],
+  },
+  87: {
+    think: [
+      { about: "With others", ask: "Who has made you feel at home, though you weren't from there?" },
+      { about: "Family", ask: "Do you know where your ancestors were born? What would you like to find out?" },
+    ],
+    title: "This one was born there",
+    verse: "6",
+    quote: "The LORD will record in the register of the peoples: “This one was born in Zion.”",
+    read: "God loves His city, and He keeps a list of who belongs to it. The names are a surprise. Egypt (called Rahab here), Babylon, Philistia: old enemies are written down as if they'd been born there. The singers say that all their springs of joy are in this city.",
+    reflect: "How does it feel to think that God would write your name down as one of His own?",
+    extra: [{ about: "Church life", ask: "Whom would it surprise you to see on that list?" }],
+  },
+  88: {
+    think: [
+      { about: "Hard times", ask: "Does it help you, or trouble you, that a prayer like this has no happy ending?" },
+      { about: "With others", ask: "How can you sit with someone in the dark without trying to fix it?" },
+    ],
+    title: "Darkness is my closest companion",
+    verse: "13",
+    quote: "But to You, O LORD, I cry for help; in the morning my prayer comes before You.",
+    read: "This may be the saddest psalm in the Bible. Most sad psalms turn toward hope, and this one doesn't. The last word is about darkness. The writer has been unwell since youth, and friends are gone. Still, day and night, he's talking to God. The Bible made room for this prayer.",
+    reflect: "If this sounds like you, whom could you tell today: a friend, a doctor, someone at church, a helpline?",
+    extra: [{ about: "Prayer", ask: "What does it say about God that He kept this in His book?" }],
   },
   90: {
     think: [
@@ -269,6 +982,54 @@ export default {
     reflect: "Who could you be a shelter for?",
     extra: [{ about: "Prayer", ask: "If you prayed this psalm for one person, who would it be?" }],
   },
+  92: {
+    think: [
+      { about: "Growing older", ask: "Who is still “green” at a great age? What do you think keeps them that way?" },
+      { about: "Rest", ask: "What would make one day a week feel different from the others?" },
+    ],
+    title: "They will still bear fruit",
+    verse: "14",
+    quote: "In old age they will still bear fruit; healthy and green they will remain",
+    read: "The heading says that this song is for the Sabbath, the day of rest. It suggests thanking God in the morning for His love, and at night for His faithfulness. It ends with trees: palms and cedars that go on giving fruit when they're very old.",
+    reflect: "What fruit would you like to be giving at eighty?",
+    extra: [{ about: "Everyday life", ask: "Try it today: what are you thankful for this morning, and what tonight?" }],
+  },
+  93: {
+    think: [
+      { about: "Nature", ask: "How do you feel when you stand by the sea, or by a big river?" },
+      { about: "The news", ask: "What sounds like pounding waves to you just now?" },
+    ],
+    title: "Above the waves",
+    verse: "4",
+    quote: "Above the roar of many waters— the mighty breakers of the sea— the LORD on high is majestic.",
+    read: "It's only five verses long. The sea is rising, and the waves are pounding. For people long ago, that was a picture of everything wild and frightening. The psalm doesn't say that the waves have stopped. It says that God is higher, and that He was there first.",
+    reflect: "What would it be like to look above the noise for one minute today?",
+    extra: [{ about: "Everyday life", ask: "What in your life has stayed the same through every change?" }],
+  },
+  94: {
+    think: [
+      { about: "Everyday life", ask: "What does your worry sound like at two in the morning?" },
+      { about: "Hard times", ask: "What, or who, has steadied you when your foot was slipping?" },
+    ],
+    title: "When anxiety overwhelms me",
+    verse: "19",
+    quote: "When anxiety overwhelms me, Your consolation delights my soul.",
+    read: "The writer has seen cruel people hurt widows, foreigners and orphans, and say that God doesn't notice. He answers with a question: does the One who made the ear not hear? He asks God to put things right. Then he talks about himself. His foot was slipping, his mind was full of worry, and God held him up.",
+    reflect: "What kind of comfort do you need from God today?",
+    extra: [{ about: "With others", ask: "The writer noticed who was being hurt. Whom do people around you tend not to notice?" }],
+  },
+  95: {
+    think: [
+      { about: "Everyday life", ask: "What do you keep putting off until tomorrow?" },
+      { about: "Nature", ask: "Mountains and deep places both belong to God. Which one draws you more?" },
+    ],
+    title: "Today, if you hear His voice",
+    verse: "7",
+    quote: "Today, if you hear His voice",
+    read: "It begins with singing and thanks. God made the mountains and the sea, and we're His sheep. Then the tone changes. The psalm remembers a time in the desert when people had seen what God could do and still didn't trust Him. It says that the day to listen is today.",
+    reflect: "What makes a heart grow hard? What softens it?",
+    extra: [{ about: "Prayer", ask: "The psalm says to kneel. Does the way you stand, sit or kneel change how you pray?" }],
+  },
   96: {
     think: [
       {
@@ -290,6 +1051,42 @@ export default {
     reflect: "What new thing would you like to sing about?",
     extra: [{ about: "Music", ask: "Do you like the old songs or the new ones better? What does each do that the other can't?" }],
   },
+  97: {
+    think: [
+      { about: "Nature", ask: "What in nature makes you feel small in a good way?" },
+      { about: "Everyday life", ask: "Is it possible to hate what's wrong and still be a joyful person? Whom do you know like that?" },
+    ],
+    title: "Light for the upright",
+    verse: "11",
+    quote: "Light shines on the righteous, gladness on the upright in heart.",
+    read: "God reigns, and even far-off shores can be glad. The psalm paints it with clouds, fire, lightning and mountains that melt like wax. He's mysterious and strong, and His throne stands on what is right and fair. People who love Him are told to hate evil and to be joyful.",
+    reflect: "Where have you seen a little light lately?",
+    extra: [{ about: "The news", ask: "What would be different if fairness were the foundation of everything?" }],
+  },
+  98: {
+    think: [
+      { about: "Music", ask: "What does “Joy to the World” bring back for you?" },
+      { about: "Nature", ask: "What is the most joyful sound you know outdoors?" },
+    ],
+    title: "Let the rivers clap their hands",
+    verse: "8",
+    quote: "Let the rivers clap their hands, let the mountains sing together for joy",
+    read: "Isaac Watts had this psalm in mind when he wrote “Joy to the World.” Everybody and everything is in it: people, the sea, the rivers and the hills. They're glad because God has kept His promise, and because He's coming to judge the world fairly.",
+    reflect: "What would make you want to clap your hands today?",
+    extra: [{ about: "In the world", ask: "Why would it be good news that someone is coming to judge fairly?" }],
+  },
+  99: {
+    think: [
+      { about: "Everyday life", ask: "What does the word holy make you think of?" },
+      { about: "Family", ask: "How can someone forgive you and still be honest about what you did?" },
+    ],
+    title: "Holy, and He answers",
+    verse: "6",
+    quote: "They called to the LORD and He answered.",
+    read: "Three times this psalm says that God is holy. He's great, and He loves justice. You might expect Him to be far away. But the psalm names Moses, Aaron and Samuel, who called to Him and were answered. He forgave them, and He didn't pretend that their wrongs didn't matter.",
+    reflect: "What would you like to call out to God about?",
+    extra: [{ about: "With others", ask: "Whose prayers do you remember being answered?" }],
+  },
   100: {
     think: [
       { about: "Everyday life", ask: "What is the first thing you say when you come in a door?" },
@@ -301,6 +1098,30 @@ export default {
     read: "This is a very short psalm, only five verses, and people have sung it for centuries. It asks us to make a joyful noise. It doesn't say that the noise has to be good.",
     reflect: "What three things would you give thanks for as you come in today?",
     extra: [{ about: "With others", ask: "“We are His people, and the sheep of His pasture.” What does it mean to you to belong to someone?" }],
+  },
+  101: {
+    think: [
+      { about: "Family", ask: "Are you the same person at home as you are outside? Where is it harder?" },
+      { about: "Movies", ask: "“I will set no worthless thing before my eyes.” What do you watch or scroll through that isn't worth it?" },
+    ],
+    title: "In my own house",
+    verse: "2",
+    quote: "I will walk in my house with integrity of heart.",
+    read: "David writes down what kind of king he'd like to be, and he starts at home. He'll watch what he looks at. He won't put up with gossip and lies around him, and he wants faithful people close by. It's a list of good intentions. We know from his story that he didn't always keep them.",
+    reflect: "What would be on your list, if you wrote one for this year?",
+    extra: [{ about: "Work", ask: "Whom would you want close to you if you were in charge?" }],
+  },
+  102: {
+    think: [
+      { about: "Hard times", ask: "What are the first signs that you're not doing well?" },
+      { about: "With others", ask: "Who near you may be as lonely as that bird? What could you do?" },
+    ],
+    title: "Like a lone bird on a housetop",
+    verse: "17",
+    quote: "He will turn toward the prayer of the destitute; He will not despise their prayer.",
+    read: "The heading says that this is a prayer for someone who's suffering and faint. He can't sleep, he forgets to eat, and he feels like a lone bird on a roof. His days go by like smoke. Then he looks up. God doesn't wear out as the earth does, and He'll listen to those who have nothing.",
+    reflect: "What helps you to know that God stays the same?",
+    extra: [{ about: "Family", ask: "Verse 18 is written for people who aren't born yet. What would you like to write down for them?" }],
   },
   103: {
     think: [
@@ -332,6 +1153,18 @@ export default {
     reflect: "What did you see today that you could say thank you for?",
     extra: [{ about: "Science", ask: "What have you learned about nature that made it more wonderful to you, not less?" }],
   },
+  105: {
+    think: [
+      { about: "Looking back", ask: "When you look back, where can you see that God had gone ahead of you?" },
+      { about: "Family", ask: "What story do you tell again and again so that it won't be forgotten?" },
+    ],
+    title: "Remember the wonders",
+    verse: "4",
+    quote: "Seek out the LORD and His strength; seek His face always.",
+    read: "The psalm tells the story from Abraham to the promised land. When they were only a few, wandering from place to place, God looked after them. Joseph was sold as a slave, and it turned out that God had sent him ahead. The writer wants people to remember, to sing and to tell others.",
+    reflect: "How could you look for God's face today, and not only for His help?",
+    extra: [{ about: "Hard times", ask: "Joseph's feet were in shackles before the good part came. Where are you in your story?" }],
+  },
   107: {
     think: [
       { about: "Everyday life", ask: "Which of the four would be your story?" },
@@ -343,6 +1176,107 @@ export default {
     read: "There are four stories here: people lost in the desert, people in prison, people who are sick and people at sea. Each time they cry out, and each time they're rescued. After every one comes the same line about giving thanks.",
     reflect: "Whom would you like to tell what God has done for you?",
     extra: [{ about: "With others", ask: "“Let the redeemed of the LORD say so” (verse 2). Is it easy or hard for you to say so?" }],
+  },
+  110: {
+    think: [
+      { about: "A closer look", ask: "Read Jesus' question in Matthew 22:41-46. How would you answer it?" },
+      { about: "Everyday life", ask: "A king gives orders, and a priest prays for people. Which do you think we need more?" },
+    ],
+    title: "Sit at My right hand",
+    verse: "1",
+    quote: "Sit at My right hand until I make Your enemies a footstool for Your feet.",
+    read: "This short psalm is quoted in the New Testament more than almost any other. A king is given the highest seat, and God swears that he'll be a priest forever, like Melchizedek (Genesis 14). Jesus asked the Pharisees about its first line, and they couldn't answer Him (Matthew 22:41-46).",
+    reflect: "What does it mean to you that someone is praying for you (Hebrews 7:25)?",
+    extra: [{ about: "Work", ask: "Whose right-hand person are you, or who is yours?" }],
+  },
+  111: {
+    think: [
+      { about: "Learning", ask: "What could you happily study for hours?" },
+      { about: "Thinking it through", ask: "How do wonder and learning help each other?" },
+    ],
+    title: "Worth thinking about",
+    verse: "2",
+    quote: "Great are the works of the LORD; they are pondered by all who delight in them.",
+    read: "This is another alphabet poem in Hebrew, one short line for each letter. It lists what God does: He feeds people, keeps promises and sets them free. People who love His works study them, it says. That line has been used over the doors of science laboratories in Cambridge.",
+    reflect: "Which of God's works would you like to think about longer?",
+    extra: [{ about: "Everyday life", ask: "“The fear of the LORD is the beginning of wisdom” (verse 10). How would you explain that to a child?" }],
+  },
+  112: {
+    think: [
+      { about: "In the news", ask: "How do you take bad news? What steadies you?" },
+      { about: "Money", ask: "Who do you know who gives easily? How does it seem to affect them?" },
+    ],
+    title: "Not afraid of bad news",
+    verse: "7",
+    quote: "He does not fear bad news; his heart is steadfast, trusting in the LORD.",
+    read: "Psalm 111 is about God, and this one is about a person who has begun to be a little like Him: generous, fair and kind. Such a person gets bad news like anybody else. It just doesn't knock them over. They lend freely, and when it's dark, a light comes up.",
+    reflect: "What would you like to be remembered for?",
+    extra: [{ about: "With others", ask: "For whom could you be a light in the dark this week?" }],
+  },
+  113: {
+    think: [
+      { about: "With others", ask: "Who has bent down to help you up?" },
+      { about: "Everyday life", ask: "“From where the sun rises to where it sets.” What in today, from morning to evening, was worth a thank-you?" },
+    ],
+    title: "He lifts the needy",
+    verse: "7",
+    quote: "He raises the poor from the dust and lifts the needy",
+    read: "God is so high, this psalm says, that He has to bend down even to look at the sky. And what does He do when He looks? He picks somebody up out of the dust and gives them a seat with princes. Jewish families sing this psalm at Passover, so Jesus and His friends may have sung it, too.",
+    reflect: "Who is sitting in the dust near you?",
+    extra: [{ about: "Thinking it through", ask: "How does it change your picture of greatness, that God bends down?" }],
+  },
+  114: {
+    think: [
+      { about: "Family", ask: "How would you tell this story to a small child?" },
+      { about: "Nature", ask: "If the hills around you could talk, what have they seen?" },
+    ],
+    title: "Why did the sea run away?",
+    verse: "7",
+    quote: "Tremble, O earth, at the presence of the Lord",
+    read: "This little poem tells of the escape from Egypt as if nature were alive. The sea looks and runs away. The hills jump like lambs. The poet teases them: what's the matter, sea? The answer is that God is there, the One who can turn hard rock into a pool of water.",
+    reflect: "Where would you like to see water come out of a rock?",
+    extra: [{ about: "Music", ask: "Which song or poem makes a big story feel playful?" }],
+  },
+  115: {
+    think: [
+      { about: "Work", ask: "How do you feel when someone else gets the credit?" },
+      { about: "Everyday life", ask: "People become like what they trust. What are you becoming like?" },
+    ],
+    title: "Not to us",
+    verse: "1",
+    quote: "Not to us, O LORD, not to us, but to Your name be the glory",
+    read: "People were asking Israel where their God was, since they had no statue to show. The answer is that He's in heaven, and that He made everything. Idols have mouths, eyes and hands that don't work, and people become like what they trust. So, the psalm says to one group after another, trust in the LORD.",
+    reflect: "What good thing in your life would you like to give God the credit for?",
+    extra: [{ about: "The news", ask: "What do people today look to for help that can't see or hear them?" }],
+  },
+  116: {
+    think: [
+      { about: "Rest", ask: "What would you say to your soul to help it rest?" },
+      { about: "Thanks", ask: "How do you thank someone for a thing you can never repay?" },
+    ],
+    title: "Return to your rest",
+    verse: "7",
+    quote: "Return to your rest, O my soul, for the LORD has been good to you.",
+    read: "Someone came very close to dying, and called out, and was heard. Now they love God for it, and they wonder what they could ever give back. The answer is small: to lift up a cup, to say thank you in front of people, and to keep their promises.",
+    reflect: "When did God lean down to listen to you?",
+    extra: [
+      {
+        about: "Hard times",
+        ask: "Verse 15 says that the death of God's people is precious to Him. What does that say to you about someone you've lost?",
+      },
+    ],
+  },
+  117: {
+    think: [
+      { about: "Everyday life", ask: "If you had only two lines to say what matters, what would you say?" },
+      { about: "In the world", ask: "How many countries can you think of where someone is praising God today?" },
+    ],
+    title: "Two verses",
+    verse: "1",
+    quote: "Praise the LORD, all you nations!",
+    read: "This is the shortest psalm, and the shortest chapter in the Bible. It has just two verses, and the whole world is invited into them. Paul quotes it to show that God had everyone in mind all along (Romans 15:11). The reason that it gives is God's love, which is great and goes on forever.",
+    reflect: "What is one short thing that you'd like to thank God for?",
+    extra: [{ about: "Learning", ask: "Could you learn this psalm by heart before tomorrow? Who could learn it with you?" }],
   },
   118: {
     think: [
@@ -369,6 +1303,18 @@ export default {
     extra: [{ about: "At night", ask: "The writer thinks about God's words while others sleep. What do you think about when you can't?" }],
     more: [{ who: "Orange View Church of Christ", what: "A lamp to my feet", url: "https://followthebible.com/devotional/a-lamp-to-my-feet" }],
   },
+  120: {
+    think: [
+      { about: "With others", ask: "What do you do when you want peace and the other person doesn't?" },
+      { about: "Travel", ask: "What was it that made you set out on a new road?" },
+    ],
+    title: "I am in favor of peace",
+    verse: "7",
+    quote: "I am in favor of peace; but when I speak, they want war.",
+    read: "This is the first of the fifteen songs that people sang on the way up to Jerusalem. It doesn't begin with joy. It begins with someone who's tired of living where people lie and fight. Sometimes a journey starts because you can't stay where you are.",
+    reflect: "What are you tired of? What are you looking for instead?",
+    extra: [{ about: "Online", ask: "How do lies travel now? What can one person do about it?" }],
+  },
   121: {
     think: [
       { about: "On the road", ask: "What is the longest or hardest trip you've taken? Who or what helped you?" },
@@ -380,6 +1326,54 @@ export default {
     read: "This is one of the songs of ascents, often thought to be sung by people walking up to Jerusalem. It begins with a question, and it's full of ordinary travel: feet that slip, hot sun, dark nights, going out and coming in.",
     reflect: "The psalm says God does not sleep. What could you hand over to Him tonight?",
     extra: [{ about: "Family", ask: "Who prays for you when you travel, or worries until you call?" }],
+  },
+  122: {
+    think: [
+      { about: "Travel", ask: "What place were you so glad to reach that you can still feel it?" },
+      { about: "With others", ask: "Who asked you to come along to something that turned out to be good for you?" },
+    ],
+    title: "I was glad",
+    verse: "1",
+    quote: "I was glad when they said to me, “Let us go to the house of the LORD.”",
+    read: "The travelers have arrived. You can almost see them stop inside the gate and look down at their feet: we're here! Jerusalem is where all the tribes come together. The singer prays for peace there, for the sake of brothers and friends.",
+    reflect: "Whom could you say “let us go” to?",
+    extra: [{ about: "In the world", ask: "People are still asked to pray for the peace of Jerusalem. What city will you pray for, too?" }],
+  },
+  123: {
+    think: [
+      { about: "At work", ask: "What does it do to a person to be treated with contempt day after day?" },
+      { about: "Everyday life", ask: "Whose hands do you know well enough to tell what they mean?" },
+    ],
+    title: "Our eyes are on the LORD",
+    verse: "2",
+    quote: "so our eyes are on the LORD our God until He shows us mercy.",
+    read: "People have been looking down on them, and they've had enough of it. So they look up. The psalm thinks of a servant who watches a hand for the smallest sign. It's a short prayer for people who are tired of being laughed at, and the word that it repeats is “mercy.”",
+    reflect: "Where do your eyes go when you've been put down?",
+    extra: [{ about: "With others", ask: "Who is treated as less than they are where you live? What could you do about it?" }],
+  },
+  124: {
+    think: [
+      { about: "Everyday life", ask: "When have you thought, “That was close”?" },
+      { about: "Family", ask: "Who in your family got away from something, so that you're here today?" },
+    ],
+    title: "If the LORD had not",
+    verse: "2",
+    quote: "if the LORD had not been on our side when men attacked us",
+    read: "They look back and shiver a little. It could have gone so differently. The psalm finds one picture after another: swallowed alive, swept away by a flood, caught in a trap. Then the net tears, and the bird is out. All they can say is where their help came from.",
+    reflect: "Finish the sentence: “If the LORD had not been...” What comes to mind?",
+    extra: [{ about: "Nature", ask: "What does it feel like to picture the bird flying free?" }],
+  },
+  125: {
+    think: [
+      { about: "Nature", ask: "What do you see when you look out as far as you can from your home?" },
+      { about: "Everyday life", ask: "What in your life hasn't moved in all these years?" },
+    ],
+    title: "Mountains all around",
+    verse: "2",
+    quote: "As the mountains surround Jerusalem, so the LORD surrounds His people",
+    read: "Jerusalem sits on hills, with higher hills around it. People who were walking there could look up and see them on every side. The psalm says that God is around His people like that. It doesn't pretend that there are no bad rulers. It says that they won't last.",
+    reflect: "What would you feel if you knew that you were surrounded by care on every side?",
+    extra: [{ about: "In the news", ask: "How do you go on doing good when people who don't are in charge?" }],
   },
   126: {
     think: [
@@ -405,6 +1399,30 @@ export default {
     reflect: "What are you building? Who is building it with you?",
     extra: [{ about: "Rest", ask: "Is it hard for you to stop working? What are you afraid would happen?" }],
   },
+  128: {
+    think: [
+      { about: "Family", ask: "Who sat around the table when you were growing up?" },
+      { about: "Hard times", ask: "This psalm can hurt if your table has an empty chair. What would you want someone to know about that?" },
+    ],
+    title: "Around your table",
+    verse: "3",
+    quote: "your sons like olive shoots sitting around your table.",
+    read: "This is a picture of an ordinary good life: work that feeds you, a family at the table, and living long enough to see your grandchildren. Not everybody is given all of these. The psalm is a blessing that people spoke over each other on the road, a way of saying, “I wish this for you.”",
+    reflect: "What good thing do you wish for someone else's home?",
+    extra: [{ about: "At work", ask: "What do you enjoy that your own hands have earned?" }],
+  },
+  129: {
+    think: [
+      { about: "Hard times", ask: "What have you come through that didn't beat you?" },
+      { about: "Family", ask: "What did your parents or grandparents survive?" },
+    ],
+    title: "They have not prevailed",
+    verse: "2",
+    quote: "many a time they have persecuted me from my youth, but they have not prevailed against me.",
+    read: "Pilgrims sang this on the way to Jerusalem. It remembers how badly they'd been treated, since they were young. It uses a picture from the farm: it's as if someone had plowed long furrows across their backs. But God cut the ropes. They're still here, and they're walking to worship.",
+    reflect: "Which old hurt would you like God to cut you free from?",
+    extra: [{ about: "With others", ask: "How can people talk about past wrongs without being ruled by them?" }],
+  },
   130: {
     think: [
       { about: "At work", ask: "Have you ever worked or stayed up all night? What was the first light like?" },
@@ -417,6 +1435,30 @@ export default {
     reflect: "What morning are you waiting for?",
     extra: [{ about: "Everyday life", ask: "“But with You there is forgiveness” (verse 4). What would you like to stop keeping a record of?" }],
   },
+  131: {
+    think: [
+      { about: "Everyday life", ask: "What are you trying to figure out that may be too big for you?" },
+      { about: "Rest", ask: "What quiets you down when you're worked up?" },
+    ],
+    title: "Like a weaned child",
+    verse: "2",
+    quote: "Surely I have stilled and quieted my soul",
+    read: "It's one of the shortest psalms, and a king's name is on it. David says that he doesn't have to understand everything. He has quieted himself, like a small child who isn't crying for milk any more and is content just to be held by his mother.",
+    reflect: "What would it be like to come to God without asking for anything?",
+    extra: [{ about: "Family", ask: "Whose lap or shoulder do you remember?" }],
+  },
+  132: {
+    think: [
+      { about: "Everyday life", ask: "What have you cared about so much that you couldn't sleep until it was done?" },
+      { about: "Family", ask: "What promise in your family has been kept for a long time?" },
+    ],
+    title: "A place for God",
+    verse: "7",
+    quote: "Let us go to His dwelling place; let us worship at His footstool.",
+    read: "David said that he wouldn't rest until the ark had a home. This song remembers that promise. Then it tells what God promised David in return: a son on his throne, bread for the poor and joy for His people. David wanted to do something for God, and God did more for him.",
+    reflect: "Where in your home, or in your day, could you make a place for God?",
+    extra: [{ about: "With others", ask: "God speaks of giving bread to the poor. How does your church or town do that?" }],
+  },
   133: {
     think: [
       { about: "Family", ask: "What is it like when your family is all in one place?" },
@@ -428,6 +1470,56 @@ export default {
     read: "It's only three verses, and people sang it on the road to Jerusalem, whole families and villages walking along together. Anyone who has taken a long trip with relatives knows why they might need this song.",
     reflect: "With whom would you like to be on better terms?",
     extra: [{ about: "Travel", ask: "What is your best story from a family trip?" }],
+  },
+  134: {
+    think: [
+      { about: "At work", ask: "Who is awake tonight so that others can sleep? How could you thank them?" },
+      { about: "Family", ask: "Who stayed up with you when you were small or sick?" },
+    ],
+    title: "You who serve by night",
+    verse: "1",
+    quote: "who serve by night in the house of the LORD!",
+    read: "This is the last of the songs for the road. It's late, and the travelers seem to be calling out to the ones who will be staying up in the temple all night. They bless them, and a blessing comes back. It's a good psalm for anyone who works while the rest of us are sleeping.",
+    reflect: "What would you like to say to God at the end of today?",
+    extra: [{ about: "Everyday life", ask: "How do you like to say goodnight, or goodbye, to people you love?" }],
+  },
+  136: {
+    think: [
+      { about: "Memory", ask: "What line or saying have you heard so often that it's part of you?" },
+      { about: "Family", ask: "If you told your own story this way, what would three of the lines be?" },
+    ],
+    title: "The line that keeps coming back",
+    verse: "1",
+    quote: "Give thanks to the LORD, for He is good. His loving devotion endures forever.",
+    read: "One voice may have sung the first half of each verse, and everyone answered with the same words. The words come twenty-six times. The psalm tells the story from the making of the stars to the bread on the table. After every part comes the same answer: His love goes on forever.",
+    reflect: "Where in your story is it hard to say, “His loving devotion endures forever”?",
+    extra: [
+      { about: "Thinking it through", ask: "The psalm praises God for hard and violent moments, too. What questions does that bring up for you?" },
+    ],
+  },
+  137: {
+    think: [
+      { about: "Grief", ask: "When have you not felt able to sing?" },
+      { about: "Moving", ask: "What do people who had to leave their country miss most? Whom could you ask?" },
+    ],
+    title: "By the rivers of Babylon",
+    verse: "4",
+    quote: "How can we sing a song of the LORD in a foreign land?",
+    read: "The people have been taken from their home. Their captors ask for a happy song, and they hang their harps in the trees and cry. They're afraid that they'll forget Jerusalem. The end of the psalm is terribly angry, and it's hard to read. It gives God the rage of people whose own children were killed.",
+    reflect: "What do you do with anger that frightens you? Could you give it to God and not act on it?",
+    extra: [{ about: "Music", ask: "Which song takes you home?" }],
+  },
+  138: {
+    think: [
+      { about: "Everyday life", ask: "What have you made that you couldn't bring yourself to throw away?" },
+      { about: "Prayer", ask: "David was made bold on the day he called. When did you get courage from somewhere?" },
+    ],
+    title: "The works of Your hands",
+    verse: "8",
+    quote: "The LORD will fulfill His purpose for me.",
+    read: "David is thankful with his whole heart. He called, and he was answered, and he was given courage. God is high up, he says, and He notices the lowly. Then he ends with a request that sounds like something half made asking to be finished: “do not abandon the works of Your hands.”",
+    reflect: "What do you hope God isn't finished with in you?",
+    extra: [{ about: "With others", ask: "Who notices people whom others don't? What have you learned from them?" }],
   },
   139: {
     think: [
@@ -443,6 +1535,66 @@ export default {
       { about: "Family", ask: "David says he was woven together in his mother's womb (verse 13). What were you told about the day you were born?" },
     ],
   },
+  140: {
+    think: [
+      { about: "Hard times", ask: "What makes you feel unsafe? If someone is hurting you, whom could you tell today?" },
+      { about: "Everyday life", ask: "God shields the head. Which thoughts would you like to be protected from?" },
+    ],
+    title: "Guard me",
+    verse: "7",
+    quote: "O GOD the Lord, the strength of my salvation, You shield my head in the day of battle.",
+    read: "David asks God to keep him from violent people who plan traps and whose words are like poison. He'd like their plans to fall back on them. He doesn't take revenge into his own hands, though. He ends by saying what he knows: God stands up for the poor and the needy.",
+    reflect: "What could you hand to God, and not try to pay back?",
+    extra: [{ about: "With others", ask: "Who works to keep people safe in your town? How could you thank them?" }],
+  },
+  141: {
+    think: [
+      { about: "Everyday life", ask: "What do you wish you hadn't said this week? What do you wish you had?" },
+      { about: "With others", ask: "Who can correct you in a way that feels like kindness?" },
+    ],
+    title: "A guard over my mouth",
+    verse: "3",
+    quote: "Set a guard, O LORD, over my mouth; keep watch at the door of my lips.",
+    read: "It's an evening prayer, and David wants it to go up like sweet smoke. He asks for something that most of us could use, a guard at the door of his mouth. He also asks to be corrected by a good person, and says that it's like oil on his head.",
+    reflect: "Where will you need a guard at the door tomorrow?",
+    extra: [{ about: "Online", ask: "What would a guard over your thumbs do, before you press Send?" }],
+  },
+  142: {
+    think: [
+      { about: "With others", ask: "How might you notice that someone feels this way, if they don't say so?" },
+      { about: "Prayer", ask: "What is the difference between complaining about God and complaining to God?" },
+    ],
+    title: "No one cares for my soul",
+    verse: "4",
+    quote: "There is no refuge for me; no one cares for my soul.",
+    read: "David is in a cave again, and he says what a lot of people have felt: nobody's looking out for me. He doesn't tidy it up. He pours it out to God, who knows the way he's going. And he pictures a day when people will gather around him.",
+    reflect: "Who has cared for your soul? Whom could you tell, if you felt like David?",
+    extra: [{ about: "Hard times", ask: "What helped you the last time you felt alone?" }],
+  },
+  143: {
+    think: [
+      { about: "Everyday life", ask: "What would you most like to hear first thing in the morning?" },
+      { about: "Making choices", ask: "How do you find out which way to go?" },
+    ],
+    title: "Your love in the morning",
+    verse: "8",
+    quote: "Let me hear Your loving devotion in the morning, for I have put my trust in You.",
+    read: "David doesn't say that he has earned an answer. Nobody could, he says. His spirit is failing, and he's sitting in the dark. He remembers the old days, he stretches out his hands, and he asks for three things: to hear of God's love, to know which way to go, and level ground.",
+    reflect: "Where would you be glad of some level ground?",
+    extra: [{ about: "Memory", ask: "What do you go back to when you “remember the days of old”?" }],
+  },
+  144: {
+    think: [
+      { about: "Family", ask: "What do you hope for the children in your life?" },
+      { about: "Everyday life", ask: "What skill have your hands been trained for? Who taught you?" },
+    ],
+    title: "What is man?",
+    verse: "3",
+    quote: "O LORD, what is man, that You regard him, the son of man that You think of him?",
+    read: "David is a fighter, and he thanks God for his strength. Then he wonders why God would even think of people, whose lives are like a breath. He asks for rescue, and he promises a new song. He ends with what he hopes for: children who grow strong, full barns and streets with no crying in them.",
+    reflect: "How does it feel to know that God thinks of you?",
+    extra: [{ about: "The news", ask: "What would a town without crying in its streets look like?" }],
+  },
   145: {
     think: [
       { about: "Family", ask: "Who told you about God first? What did they say?" },
@@ -454,5 +1606,65 @@ export default {
     read: "In Hebrew this is an alphabet song, with verses that begin with one letter after another. It praises God from A to Z, you might say. In the middle is the thought that someone will always have to pass the story on.",
     reflect: "What would you like the next generation to hear from you?",
     extra: [{ about: "Everyday life", ask: "“The LORD is near to all who call on Him.” When has He seemed near to you?" }],
+  },
+  146: {
+    think: [
+      { about: "In the news", ask: "How do you keep from putting too much hope, or too much fear, in one leader?" },
+      { about: "In the world", ask: "Who on this list lives near you?" },
+    ],
+    title: "Whom can you count on?",
+    verse: "3",
+    quote: "Put not your trust in princes, in mortal man, who cannot save.",
+    read: "Leaders come and go, says this psalm, and their plans go with them. God doesn't come and go. It gives a list of the people God helps: the hungry, prisoners, the blind, those who are bent low, foreigners, orphans and widows. That's the kind of king He is.",
+    reflect: "What has lifted you when you were weighed down?",
+    extra: [{ about: "Thinking it through", ask: "What does this list tell you about what matters to God?" }],
+  },
+  147: {
+    think: [
+      { about: "Nature", ask: "Have you ever tried to count the stars? Where were you?" },
+      { about: "Health", ask: "What helps a broken heart to heal? What doesn't?" },
+    ],
+    title: "He heals the brokenhearted",
+    verse: "3",
+    quote: "He heals the brokenhearted and binds up their wounds.",
+    read: "Two verses stand side by side here. In one, God bandages people whose hearts are broken. In the next, He counts the stars and calls each of them by name. The psalm sees no trouble in putting those together. It goes on to snow, frost, young ravens and warm wind.",
+    reflect: "Which do you need more today: a God who is great, or a God who is near?",
+    extra: [{ about: "With others", ask: "How could you help to bandage someone's hurt this week?" }],
+  },
+  148: {
+    think: [
+      { about: "Nature", ask: "If a tree or an animal could say thank you, what do you think it would say?" },
+      { about: "Family", ask: "What do the oldest and the youngest in your family enjoy doing together?" },
+    ],
+    title: "Everything joins in",
+    verse: "12",
+    quote: "young men and maidens, old and young together.",
+    read: "The psalm calls the roll. Angels, sun, moon, stars. Sea creatures, lightning, snow, wind. Fruit trees, cattle, birds. Kings and rulers. Young and old. It starts at the top of the sky and comes all the way down to us, and everyone has a part in the song.",
+    reflect: "What is your part in the song?",
+    extra: [{ about: "Everyday life", ask: "Step outside for a minute, or look out of a window. What do you see that's in this psalm?" }],
+  },
+  149: {
+    think: [
+      { about: "Everyday life", ask: "Who takes pleasure in just having you around?" },
+      { about: "Thinking it through", ask: "What do you do with the hard lines in a psalm like this one?" },
+    ],
+    title: "He takes pleasure in His people",
+    verse: "4",
+    quote: "For the LORD takes pleasure in His people; He adorns the afflicted with salvation.",
+    read: "There's dancing here, and singing even in bed. The reason is a surprising one: God enjoys His people. The second half is harder. It speaks of swords and judgment, and readers have understood it in different ways. The people singing had known what it was to be pushed around.",
+    reflect: "What is it like to think that God enjoys you?",
+    extra: [{ about: "Prayer", ask: "People who had been afflicted sang this. Whom would you like to see lifted up?" }],
+  },
+  150: {
+    think: [
+      { about: "Everyday life", ask: "Take one slow breath. What are you glad about?" },
+      { about: "Memory", ask: "Which psalm has stayed with you the most? Why that one?" },
+    ],
+    title: "Everything that has breath",
+    verse: "6",
+    quote: "Let everything that has breath praise the LORD!",
+    read: "The book of Psalms has been through everything: fear, anger, guilt, sickness, thanks and wonder. It ends like this, with praise and nothing else. Ten times in the first five verses it tells us to praise Him. The only thing you need in order to join in is breath.",
+    reflect: "What has made you want to praise God lately, even a little?",
+    extra: [{ about: "Family", ask: "If your family had a song for the last page of its book, what would it be?" }],
   },
 };

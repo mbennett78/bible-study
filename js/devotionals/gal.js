@@ -1,5 +1,29 @@
 // Galatians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "When do you say yes just so that people will like you?" },
+      { about: "Second chances", ask: "Whom do you know who has changed so much that it makes you thankful?" },
+    ],
+    title: "Whose approval?",
+    verse: "10",
+    quote: "If I were still trying to please men, I would not be a servant of Christ.",
+    read: "Paul usually starts his letters with thanks. In this one he goes straight to the problem: his friends are giving up the good news for something else. He tells them his own story. He had tried to destroy the church, and then God called him. People who had been afraid of him thanked God.",
+    reflect: "What would you do differently if only God were watching?",
+    extra: [{ about: "Quiet time", ask: "Paul went away to Arabia before he did anything else (verse 17). When do you need time alone?" }],
+  },
+  2: {
+    think: [
+      { about: "With others", ask: "When have you changed tables because of who was watching?" },
+      { about: "Everyday life", ask: "Who can tell you to your face that you're wrong, and still be your friend?" },
+    ],
+    title: "Loved me and gave Himself",
+    verse: "20",
+    quote: "The life I live in the body, I live by faith in the Son of God, who loved me and gave Himself up for me.",
+    read: "Peter used to eat with everyone. Then some important people came, and he moved to another table. Paul told him to his face that it wasn't right. Nobody earns a place with God by keeping rules, he says. Then he says why, and it's very personal: Jesus “loved me.”",
+    reflect: "Try saying it: “He loved me and gave Himself up for me.” Is that easy or hard to believe?",
+    extra: [{ about: "Money", ask: "The leaders asked Paul for one thing: to remember the poor (verse 10). How could you?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "Is it easier for you to accept a gift or to earn something?" },

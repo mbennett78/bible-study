@@ -42,6 +42,85 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "Samuel", url: "https://followthebible.com/devotional/samuel-listening-for-god-s-voice" }],
   },
+  7: {
+    think: [
+      { about: "Looking back", ask: "How far have you come since this time last year?" },
+      { about: "Everyday life", ask: "What do you keep on a shelf or a wall to remind you of help that came?" },
+    ],
+    title: "This far",
+    verse: "12",
+    quote: "Thus far the LORD has helped us.",
+    read: "Twenty years have gone by, and the people are sad and looking for God. Samuel gathers the people, and they put away their idols and say that they're sorry. An enemy army comes while they're still praying, and God sends it running with thunder. Samuel sets up a stone and calls it Ebenezer, “stone of help.”",
+    reflect: "Finish this sentence: “Thus far, the LORD has helped me by...” What would you say?",
+    extra: [{ about: "Songs", ask: "An old hymn says, “Here I raise my Ebenezer.” Did you know what that meant?" }],
+  },
+  8: {
+    think: [
+      { about: "Everyday life", ask: "What have you wanted mostly because everyone else had it?" },
+      { about: "Family", ask: "Samuel's sons didn't follow his ways. How can we be kind to parents who carry that pain?" },
+    ],
+    title: "Like everyone else",
+    verse: "20",
+    quote: "Then we will be like all the other nations",
+    read: "Samuel is old, and his sons take bribes. The elders want a king, like the nations around them. It hurts Samuel, and he prays. God tells him to listen to them, but to warn them first. A king will take, and take, and take. The people want one anyway, and God lets them have their way.",
+    reflect: "What do you hope a person or a leader will do for you that you could bring to God?",
+    extra: [
+      { about: "Work", ask: "God told Samuel that it wasn't him they had rejected. When have you taken something personally that wasn't about you?" },
+    ],
+  },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "When did an ordinary errand lead to something important?" },
+      { about: "With others", ask: "It was the servant who had the good idea. Whose advice do people overlook?" },
+    ],
+    title: "Looking for lost donkeys",
+    verse: "20",
+    quote: "As for the donkeys you lost three days ago, do not worry about them, for they have been found.",
+    read: "Saul goes out to look for his father's donkeys and can't find them anywhere. He's ready to give up when his servant suggests asking the man of God. The servant even has the silver for a gift. Samuel is expecting them, because God had told him the day before. Saul came about donkeys, and he'll be made king.",
+    reflect: "What lost donkeys are you worried about today?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Saul said that his family was the least in the smallest tribe. When have you felt too small for what was asked?",
+      },
+    ],
+  },
+  10: {
+    think: [
+      { about: "Everyday life", ask: "What have you wanted to hide from, even though it was a good thing?" },
+      { about: "With others", ask: "Some people despised Saul from the first day, and he said nothing. When is silence the wise answer?" },
+    ],
+    title: "Hiding in the baggage",
+    verse: "22",
+    quote: "Behold, he has hidden himself among the baggage.",
+    read: "Samuel pours oil on Saul's head and tells him what will happen on the way home, and it does. God changes Saul's heart. Yet Saul tells his uncle nothing about the kingship. When he's chosen in front of everyone, he can't be found. They run and get him, and some are glad and some aren't. Saul keeps quiet about that.",
+    reflect: "What would you do if you were sure that God was with you?",
+    extra: [{ about: "Work", ask: "How did you feel on your first day in a new role?" }],
+  },
+  12: {
+    think: [
+      { about: "Work", ask: "What would you like people to say about you when you leave a job?" },
+      { about: "Prayer", ask: "Who has prayed for you for years? Do they know that it mattered?" },
+    ],
+    title: "I won't stop praying",
+    verse: "23",
+    quote: "far be it from me that I should sin against the LORD by ceasing to pray for you.",
+    read: "Samuel hands over to the new king, and he asks if he has ever cheated anyone. Nobody can name a thing. He's honest that asking for a king was wrong, and the people are frightened. Then he tells them not to be afraid, and to keep following God. He'll keep on praying for them.",
+    reflect: "If you've made a wrong turn, what could it look like to serve God from right here?",
+    extra: [{ about: "With others", ask: "The people turned Samuel down, and he still prayed for them. Whom is it hard for you to pray for?" }],
+  },
+  15: {
+    think: [
+      { about: "Everyday life", ask: "When did something “bleat” and give you away?" },
+      { about: "At work", ask: "Why is it so easy to say “they did it” and so hard to say “I did it”?" },
+    ],
+    title: "What are those sheep I hear?",
+    verse: "22",
+    quote: "obedience is better than sacrifice",
+    read: "This is a hard chapter about war, and people have wrestled with it for a long time. Inside it is a very human moment. Saul says that he did everything he was told, and Samuel asks why he can hear sheep. First Saul blames the soldiers. Later he admits that he was afraid of the people.",
+    reflect: "Whose opinion are you most afraid of? What does it make you do?",
+    extra: [{ about: "Hard questions", ask: "What do you do with parts of the Bible that trouble you? Whom can you talk to about them?" }],
+  },
   16: {
     think: [
       { about: "At work or school", ask: "When have you been overlooked? When have you overlooked someone?" },
@@ -82,6 +161,18 @@ export default {
     reflect: "Whose success could you be glad about today?",
     extra: [{ about: "Everyday life", ask: "What have you given away that was worth more to you than money?" }],
   },
+  19: {
+    think: [
+      { about: "With others", ask: "When did someone put in a good word for you?" },
+      { about: "Family", ask: "Jonathan and Michal were caught between people they loved. Have you ever been in the middle like that?" },
+    ],
+    title: "He spoke well of David",
+    verse: "4",
+    quote: "Then Jonathan spoke well of David to his father Saul",
+    read: "Saul wants David dead. Jonathan speaks up for his friend, and for a while his father listens. Then the anger comes back, along with the spear. Michal, David's wife and Saul's daughter, lets him down from a window and buys him time. David runs to Samuel and tells him everything.",
+    reflect: "David ran to someone safe. Who is that person for you?",
+    extra: [{ about: "Hard times", ask: "If a home isn't safe, leaving isn't a failure. Whom could you help, or ask for help?" }],
+  },
   20: {
     think: [
       { about: "Friends", ask: "Who has stood by you when it cost them something?" },
@@ -93,6 +184,18 @@ export default {
     read: "Jonathan's father wants to kill Jonathan's best friend. Jonathan can hardly believe it at first. When he's sure, he goes out to the field and shoots his arrows as a warning. The boy who picks them up has no idea. Then the two friends cry together and say goodbye.",
     reflect: "Is there a friend you haven't spoken with for a long time? What would you say?",
     extra: [{ about: "Everyday life", ask: "What goodbye do you still think about?" }],
+  },
+  23: {
+    think: [
+      { about: "With others", ask: "Who has come to find you when you were low? What did they say or do?" },
+      { about: "Hard times", ask: "David helped people who wouldn't have protected him. Would you still help, knowing that?" },
+    ],
+    title: "He strengthened his hand",
+    verse: "16",
+    quote: "And Saul’s son Jonathan came to David in Horesh and strengthened his hand in God",
+    read: "David rescues the town of Keilah, and then he learns that its people would hand him over to Saul. He's on the move again, hiding in the wilderness. That's when Jonathan comes to find him. He tells David not to be afraid. Later Saul is closing in, and a messenger calls him away just in time.",
+    reflect: "David asked God about each step. What step would you like to ask about?",
+    extra: [{ about: "Everyday life", ask: "A message came at the last minute. When did help reach you just in time?" }],
   },
   24: {
     think: [
@@ -117,5 +220,37 @@ export default {
     read: "David has been insulted, and he's on his way to do something that he'd be sorry for. Abigail loads up donkeys with food and rides out to meet him. She is polite and quick, and she tells him the truth. He listens, and he thanks her for stopping him.",
     reflect: "Is there something you're about to do that could wait a day?",
     extra: [{ about: "Online", ask: "What have you nearly sent, and been glad that you didn't?" }],
+  },
+  26: {
+    think: [
+      { about: "With others", ask: "When could you have gotten even, and didn't? How do you feel about it now?" },
+      { about: "Everyday life", ask: "David forgave, and he still kept his distance. Why can both be wise?" },
+    ],
+    title: "The spear by his head",
+    verse: "24",
+    quote: "As surely as I valued your life today, so may the LORD value my life and rescue me from all trouble.",
+    read: "David and Abishai walk into Saul's camp at night. Saul is asleep, with his spear in the ground beside him. Abishai says that God has handed him over. David says no, and he takes only the spear and the water jug. From a safe distance he calls out. Saul admits he's been a fool, and David gives back the spear and goes on his way.",
+    reflect: "What would you like to leave in God's hands?",
+    extra: [{ about: "Work", ask: "A friend told David that this was his big chance. How do you tell a chance from a temptation?" }],
+  },
+  30: {
+    think: [
+      { about: "Hard times", ask: "Where do you find strength when no one around you has any left?" },
+      {
+        about: "Work",
+        ask: "The ones who stayed with the supplies got the same as those who fought. Whose behind-the-scenes work deserves more credit?",
+      },
+    ],
+    title: "Until there were no tears left",
+    verse: "6",
+    quote: "But David found strength in the LORD his God.",
+    read: "David and his men come home to a burned town, and their families are gone. They cry until they can't cry any more. The men are so bitter that they talk of stoning David. He turns to God, and he asks what to do. They get everyone back. Two hundred men were too tired to go on, and David gives them an equal share.",
+    reflect: "What could you ask God before you decide what to do next?",
+    extra: [
+      {
+        about: "With others",
+        ask: "They stopped to feed a sick man who had been left behind, and he led them there. When did a kindness come back to you?",
+      },
+    ],
   },
 };

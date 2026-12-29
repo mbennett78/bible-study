@@ -33,6 +33,7 @@ export default {
         ["mhenry", "\"In every address to God we must express a grateful regard to him as our benefactor.\""],
         ["moody", "\"The heart is at rest after answered prayer.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God knows our hearts and weighs what we do, he says. Hannah's words are a reason to be humble before Him.", url: "https://www.truthforlife.org/devotionals/alistair-begg/10/3/2025/" }, { who: "Ray Comfort", say: "God gives Hannah a son, and her prayer overflows with thanks. Comfort places her among the most thankful people in the Bible.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }],
     },
     { v: [12, 26], head: "Two kinds of sons",
       text: "Eli's sons take whatever they want and don't care about God. Samuel is growing up in the same place, and he is kind and good. His mother makes him a little robe every year.",
@@ -293,7 +294,7 @@ export default {
       old: [
         ["gill", "God doesn't choose the way we do. \"Man only sees what is without, but the Lord sees what is within.\""],
       ],
-      today: [{ who: "Willard Winter", say: "God knows why we do things. That matters much more to Him than how we look.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel16.pdf" }],
+      today: [{ who: "Max Lucado", say: "People looked past the youngest son, and God saw a heart that was seeking Him. Lucado says the same Father knows your heart and has a place for you.", url: "https://maxlucado.com/listen/your-father-knows-your-heart/" }, { who: "Willard Winter", say: "God knows why we do things. That matters much more to Him than how we look.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel16.pdf" }],
     },
     { v: [14, 23], head: "Music for a troubled king",
       text: "Saul is often upset now. David comes to play the harp for him, and it helps. Neither of them knows what is coming.",

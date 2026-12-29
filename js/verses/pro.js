@@ -15,6 +15,7 @@ export default {
         ["jfb", "\"Men warned ought to escape danger as birds instinctively avoid visibly spread nets.\""],
         ["mhenry", "\"Both the father and the mother must do all they can for the good education of their children.\""],
       ],
+      today: [{ who: "Bob Russell", say: "Parents can think too highly of how good a child already is and too little of what the child could become. He encourages steady discipline and high hopes.", url: "https://bobrussell.org/a-wise-mothers-great-expectations-cultivating-godly-potential-in-children/" }],
     },
     { v: [20, 33], head: "Wisdom calls out",
       text: "Wisdom is pictured as a woman calling in the busy street. She'll teach anyone who listens. People who keep ignoring her will have to live with what they choose.",
@@ -51,7 +52,7 @@ export default {
         ["gill", "There is a good reason to trust God: \"all power and strength are in him to help.\""],
         ["wesley", "Being corrected isn't fun, but we can \"esteem it a privilege and favour from God.\""],
       ],
-      today: [{ who: "Donald Hunt", say: "It's easy to feel proud of what we have and forget to pray and depend on God.", url: "https://www.abiblecommentary.com/commentaryonproverbs3.pdf" }],
+      today: [{ who: "Ray Comfort", say: "People become wise by admitting that they aren't, he says.", url: "https://livingwaters.com/comfort-in-trouble/" }, { who: "Donald Hunt", say: "It's easy to feel proud of what we have and forget to pray and depend on God.", url: "https://www.abiblecommentary.com/commentaryonproverbs3.pdf" }],
     },
     { v: [13, 26], head: "Better than gold",
       text: "Wisdom is worth more than silver, gold and jewels. God used wisdom to make the world. If you hold on to it, you can lie down and sleep without being afraid.",
@@ -732,7 +733,7 @@ export default {
       old: [
         ["mhenry", "\"We do well for ourselves when we provide for hereafter.\""],
       ],
-      today: [{ who: "Donald Hunt", say: "We become more like the people we spend time with.", url: "https://www.abiblecommentary.com/commentaryonproverbs27.pdf" }],
+      today: [{ who: "Bob Russell", say: "He says people need friends they can be honest with. Even Jesus wanted close friends near Him in His hardest hour.", url: "https://bobrussell.org/as-iron-sharpens-iron/" }, { who: "Donald Hunt", say: "We become more like the people we spend time with.", url: "https://www.abiblecommentary.com/commentaryonproverbs27.pdf" }],
     },
     { v: [19, 22], head: "Like looking in water",
       text: "You can see your face in still water, and you can see what someone is like by their heart. How a person acts when they're praised shows a lot about them.",
@@ -840,7 +841,7 @@ export default {
       old: [
         ["spurgeon", "He told himself, \"be willing to gather a lesson from these feeble folk.\""],
       ],
-      today: [{ who: "Donald Hunt", say: "An ant isn't strong, but it's wise enough to get ready for winter.", url: "https://www.abiblecommentary.com/commentaryonproverbs30.pdf" }],
+      today: [{ who: "Ray Comfort", say: "Each small creature has something to teach, he says: get ready ahead of time, build your life on the rock, move forward together, and don't give up.", url: "https://livingwaters.com/four-lessons-from-proverbs-30/" }, { who: "Donald Hunt", say: "An ant isn't strong, but it's wise enough to get ready for winter.", url: "https://www.abiblecommentary.com/commentaryonproverbs30.pdf" }],
     },
   ],
   31: [

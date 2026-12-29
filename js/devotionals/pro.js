@@ -1,5 +1,29 @@
 // Proverbs: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Family", ask: "What did a parent or grandparent tell you that you still hear in your head?" },
+      { about: "With others", ask: "When have you gone along with a group and wished you hadn't?" },
+    ],
+    title: "Wisdom calls in the street",
+    verse: "20",
+    quote: "Wisdom calls out in the street, she lifts her voice in the square",
+    read: "Proverbs begins with a parent talking to a child. Listen to us, it says, and be careful when a crowd wants you to come along and hurt someone. Then Wisdom herself stands in the busiest part of town and calls out. She isn't hiding. People just aren't stopping.",
+    reflect: "Where might wisdom be calling you right now, in a place too noisy to notice?",
+    extra: [{ about: "Growing older", ask: "What do you know now that you wouldn't listen to at eighteen?" }],
+  },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "What have you searched for as if it were treasure?" },
+      { about: "At work", ask: "What skill took you years to learn? How is wisdom like that?" },
+    ],
+    title: "Like hidden treasure",
+    verse: "4",
+    quote: "if you seek it like silver and search it out like hidden treasure",
+    read: "This chapter is full of verbs: accept, listen, call out, look, search. Wisdom is a gift from God, and it also takes some digging. The promise is that it will move into your heart, and that it will watch over you when someone smooth tries to lead you the wrong way.",
+    reflect: "What would you like to understand better about God?",
+    extra: [{ about: "With others", ask: "Who is the wisest person you know? What question could you ask them?" }],
+  },
   3: {
     think: [
       { about: "Making choices", ask: "What was the last big decision you made? What did you lean on?" },
@@ -26,6 +50,114 @@ export default {
     read: "A father is talking to his children about what his own father told him. He says to guard your heart, because everything you do flows from it. He says that a good path doesn't start out bright. It gets lighter as you go.",
     reflect: "What is clearer to you now than it was five years ago?",
     extra: [{ about: "Everyday life", ask: "“Make a level path for your feet” (verse 26). What would make your days a little more level?" }],
+  },
+  5: {
+    think: [
+      { about: "Family", ask: "What have you seen that keeps a couple close through the years?" },
+      { about: "Everyday life", ask: "“Do not go near the door.” Which door is it wise for you to stay away from?" },
+    ],
+    title: "Water from your own well",
+    verse: "15",
+    quote: "Drink water from your own cistern, and running water from your own well.",
+    read: "A father talks plainly with his son about faithfulness. An affair can look as sweet as honey, he says, and turn bitter in the end. He tells him to stay well away from that door. Then he talks about something better: a long, happy love with the person you married when you were young.",
+    reflect: "Who has taught you something you didn't listen to at first? What would you say to them now?",
+    extra: [{ about: "With others", ask: "How could you encourage a couple you know?" }],
+  },
+  6: {
+    think: [
+      { about: "Work", ask: "What gets done at your house only when someone reminds you?" },
+      { about: "Nature", ask: "What have you learned by watching an animal or an insect?" },
+    ],
+    title: "Look at the ant",
+    verse: "6",
+    quote: "Walk in the manner of the ant, O slacker; observe its ways and become wise.",
+    read: "This chapter gives advice about everyday trouble. If you've promised to pay someone else's debt, sort it out today. If you tend to put things off, go and watch an ant: nobody tells her what to do, and she gets ready for winter. There's also a list of things God hates, and most of them are about how we treat each other.",
+    reflect: "Look at the list in verses 16 to 19. Which one do you need to watch in yourself?",
+    extra: [{ about: "Money", ask: "When has a promise about money tied you up? What would you tell a younger person?" }],
+  },
+  8: {
+    think: [
+      { about: "Money", ask: "What do you own that you'd trade for good judgment on a hard day?" },
+      { about: "Nature", ask: "What in creation looks wise to you?" },
+    ],
+    title: "Better than rubies",
+    verse: "11",
+    quote: "For wisdom is more precious than rubies, and nothing you desire compares with her.",
+    read: "Wisdom speaks for herself in this chapter. She's at the crossroads and by the city gates, where everyone passes. She says that she was there when God set a limit for the sea. And she was happy. She was “rejoicing in His whole world,” and she enjoyed people.",
+    reflect: "Did you expect wisdom to be joyful? Who do you know who is both?",
+    extra: [{ about: "Everyday life", ask: "What crossroads are you standing at?" }],
+  },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "What sounded good at first, and where did it lead?" },
+      { about: "With others", ask: "“Rebuke a wise man, and he will love you.” Who can tell you the truth like that?" },
+    ],
+    title: "Two invitations",
+    verse: "10",
+    quote: "The fear of the LORD is the beginning of wisdom, and knowledge of the Holy One is understanding.",
+    read: "Two women call out an invitation. Wisdom has built a house, cooked a meal and set the table. Folly sits at her door and shouts. They begin with the very same words. One offers a feast, and the other offers something stolen. You have to look past the invitation to where it leads.",
+    reflect: "What is Wisdom inviting you to right now?",
+    extra: [{ about: "Family", ask: "Whose table has been a place where you learned about life?" }],
+  },
+  10: {
+    think: [
+      { about: "With others", ask: "What is the difference between covering a wrong with love and pretending it didn't happen?" },
+      { about: "Everyday life", ask: "“When words are many, sin is unavoidable” (verse 19). When do you talk too much?" },
+    ],
+    title: "Love covers",
+    verse: "12",
+    quote: "Hatred stirs up dissension, but love covers all transgressions.",
+    read: "From here on, most proverbs are only one sentence long, and each one can stand alone. Many in this chapter are about talking. A good person's mouth is like a fountain. When there are a lot of words, something will go wrong. Love doesn't keep stirring the pot.",
+    reflect: "Which single verse here would you put on your refrigerator?",
+    extra: [{ about: "At work", ask: "Whose steady work do you admire? Have you told them?" }],
+  },
+  11: {
+    think: [
+      { about: "Money", ask: "When did giving something away leave you happier than keeping it?" },
+      { about: "With others", ask: "A trustworthy person keeps a secret (verse 13). Who has kept yours?" },
+    ],
+    title: "The one who refreshes others",
+    verse: "25",
+    quote: "A generous soul will prosper, and he who refreshes others will himself be refreshed.",
+    read: "A fair scale makes God glad. That's how the chapter begins, in the market, where it was easy to cheat a little. It goes on to pride, gossip, kindness and money. Again and again it says that what we give away has a way of coming back.",
+    reflect: "Who refreshes you? Whom could you refresh today?",
+    extra: [{ about: "At work", ask: "Where is it easy to cheat a little? What would a “fair scale” look like there?" }],
+  },
+  12: {
+    think: [
+      { about: "Feelings", ask: "What good word has cheered you up when you were worried?" },
+      { about: "Nature", ask: "“A righteous man regards the life of his animal” (verse 10). What have animals taught you?" },
+    ],
+    title: "A good word",
+    verse: "25",
+    quote: "Anxiety weighs down the heart of a man, but a good word cheers it up.",
+    read: "Words can stab, or they can heal. This chapter says so several times. It also praises people who work hard, take advice, let an insult go by, and look after their animals. It's an ordinary kind of goodness that you can see from the kitchen window.",
+    reflect: "Who near you is weighed down? What good word could you give them?",
+    extra: [{ about: "Everyday life", ask: "A wise person can overlook an insult (verse 16). How do you do that?" }],
+  },
+  13: {
+    think: [
+      { about: "Waiting", ask: "What hope has been put off for you, or for someone you love?" },
+      { about: "With others", ask: "“He who walks with the wise will become wise” (verse 20). Whom do you walk with?" },
+    ],
+    title: "Hope that has to wait",
+    verse: "12",
+    quote: "Hope deferred makes the heart sick, but desire fulfilled is a tree of life.",
+    read: "This proverb doesn't tell anyone to cheer up. It simply says that waiting for something you hope for can make your heart sick. It's good to know that the Bible says so. The same chapter says that we grow like the people we walk with.",
+    reflect: "What helps your heart while you wait?",
+    extra: [{ about: "Money", ask: "Some people pretend to be rich, and some pretend to be poor (verse 7). Why do we do that?" }],
+  },
+  14: {
+    think: [
+      { about: "Feelings", ask: "When have you smiled while your heart ached? Who noticed?" },
+      { about: "Family", ask: "What mess in your house is a sign of something good?" },
+    ],
+    title: "The heart knows",
+    verse: "10",
+    quote: "The heart knows its own bitterness, and no stranger shares in its joy.",
+    read: "Some things inside us can't be fully explained to anyone. This chapter knows that. Someone can be laughing and still hurting (verse 13). It also knows that a barn without oxen stays clean, but nothing gets done. A full life makes a mess.",
+    reflect: "What does your heart know that you haven't told anyone? Could you tell God?",
+    extra: [{ about: "With others", ask: "Being kind to a person in need honors God (verse 31). Who comes to mind?" }],
   },
   15: {
     think: [
@@ -65,6 +197,54 @@ export default {
     reflect: "Whose heart could you make lighter today?",
     extra: [{ about: "Friends", ask: "Who has loved you “at all times”?" }],
   },
+  18: {
+    think: [
+      { about: "With others", ask: "When did you find out there was another side to the story?" },
+      { about: "In the news", ask: "How do you listen fairly to someone you disagree with?" },
+    ],
+    title: "Listen first",
+    verse: "13",
+    quote: "He who answers a matter before he hears it— this is folly and disgrace to him.",
+    read: "A lot of this chapter is about listening. Some people only want to give their opinions. The first person to tell a story sounds right, until you hear the other side. And words have the power to bring life or death. It ends with a friend who stays closer than a brother.",
+    reflect: "Who is the friend who sticks closer than family for you?",
+    extra: [{ about: "Everyday life", ask: "What would change if you waited three seconds before you answered?" }],
+  },
+  19: {
+    think: [
+      { about: "Money", ask: "When have you helped someone who couldn't pay you back?" },
+      { about: "Everyday life", ask: "Hurrying makes us miss the mark (verse 2). Where could you slow down?" },
+    ],
+    title: "A loan to the LORD",
+    verse: "17",
+    quote: "Kindness to the poor is a loan to the LORD, and He will repay the lender.",
+    read: "This is a surprising picture of money. When you help someone who can't pay you back, God takes the loan as His own. The chapter also says that being in a hurry makes us miss the way, and that it's to a person's credit to overlook an offense.",
+    reflect: "“Many plans are in a man’s heart” (verse 21). Which of yours has God changed?",
+    extra: [{ about: "With others", ask: "What offense could you let go of today?" }],
+  },
+  20: {
+    think: [
+      { about: "With others", ask: "Who asks you good questions? What makes them good?" },
+      { about: "Growing older", ask: "“Gray hair is the splendor of the old” (verse 29). What is good about getting older?" },
+    ],
+    title: "Deep waters",
+    verse: "5",
+    quote: "The intentions of a man’s heart are deep waters, but a man of understanding draws them out.",
+    read: "What people really want or fear often lies deep down, like water in a well. An understanding person knows how to draw it up, with patience and a good question. The chapter also thinks that gray hair is beautiful, and that anyone can start a quarrel.",
+    reflect: "What is down in your own well that you haven't looked at for a while?",
+    extra: [{ about: "Everyday life", ask: "“It is honorable for a man to resolve a dispute” (verse 3). Is there one you could end?" }],
+  },
+  21: {
+    think: [
+      { about: "Everyday life", ask: "When were you sure that you were right, and you weren't?" },
+      { about: "Family", ask: "What starts most of the quarrels in your home? What ends them?" },
+    ],
+    title: "The Lord weighs the heart",
+    verse: "2",
+    quote: "All a man’s ways seem right to him, but the LORD weighs the heart.",
+    read: "These are short sayings, and each could last you a day. Doing what's right matters more to God than sacrifices. Planning pays off, and rushing costs. It's better to live in a corner of the roof than in a house full of quarrels. You can get the horse ready, but the victory is God's.",
+    reflect: "Which one of these sayings would you like to keep for today?",
+    extra: [{ about: "With others", ask: "Verse 13 is about closing your ears to the poor. What makes people stop listening?" }],
+  },
   22: {
     think: [
       { about: "Parents", ask: "What did someone teach you as a child that you still do?" },
@@ -77,6 +257,54 @@ export default {
     reflect: "What would you like your name to mean to people?",
     extra: [{ about: "At work", ask: "“Do you see a man skilled in his work?” (verse 29). Whose skill do you admire?" }],
   },
+  23: {
+    think: [
+      { about: "Money", ask: "What have you worn yourself out for? Was it worth it?" },
+      { about: "Hard times", ask: "Do you know someone who can't stop drinking? Who helps you, or them, with that?" },
+    ],
+    title: "Money grows wings",
+    verse: "4",
+    quote: "Do not wear yourself out to get rich; be wise enough to restrain yourself.",
+    read: "Wealth makes itself wings, this chapter says, and flies off like an eagle. It warns about stingy hosts, about taking land from orphans and about drinking too much. That last part is an honest picture of someone who gets hurt and looks for another drink. It also asks us to honor parents when they're old.",
+    reflect: "“Your hope will not be cut off.” Where do you need to hear that?",
+    extra: [{ about: "Growing older", ask: "How can you show an older person that they still matter?" }],
+  },
+  24: {
+    think: [
+      { about: "Hard times", ask: "What helped you get up the last time you fell?" },
+      { about: "Family", ask: "What are the rooms of your home filled with, besides furniture?" },
+    ],
+    title: "Falls seven times and gets up",
+    verse: "16",
+    quote: "For though a righteous man may fall seven times, he still gets up",
+    read: "A home is built by wisdom, and its rooms are filled with good things. This chapter tells us not to look away when people are in danger, and not to be glad when an enemy falls. An honest answer is like a kiss. Good people fall, too, the chapter says, and they get up again.",
+    reflect: "Where do you need to try once more?",
+    extra: [{ about: "With others", ask: "Verse 12 says that we can't just claim we didn't know. What have you noticed that needs someone's help?" }],
+  },
+  25: {
+    think: [
+      { about: "With others", ask: "What did someone say to you at exactly the right time?" },
+      { about: "Hard times", ask: "What cheerful thing do people say that doesn't help at all?" },
+    ],
+    title: "The right word",
+    verse: "11",
+    quote: "A word fitly spoken is like apples of gold in settings of silver.",
+    read: "This chapter is full of pictures. Good news from far away is cold water when you're thirsty. An unreliable person is like a broken tooth. Singing songs to someone with a heavy heart is like taking away their coat in winter. Good words also need good timing.",
+    reflect: "“If your enemy is hungry, give him food” (verse 21). What would that look like for you?",
+    extra: [{ about: "Everyday life", ask: "Make up your own: “Good news is like...” How would you finish it?" }],
+  },
+  26: {
+    think: [
+      { about: "With others", ask: "Which argument would die down if people stopped talking about it?" },
+      { about: "Family", ask: "When does teasing stop being funny? How can you tell?" },
+    ],
+    title: "Without wood, the fire goes out",
+    verse: "20",
+    quote: "Without wood, a fire goes out; without gossip, a conflict ceases.",
+    read: "Much of this chapter is funny. The lazy man turns on his bed like a door on its hinges. Getting into someone else's quarrel is like grabbing a dog by the ears. Some of it is serious: a person who hurts others and then says that he was only joking is like a madman who shoots deadly arrows.",
+    reflect: "What bit of wood could you leave off the fire this week?",
+    extra: [{ about: "A closer look", ask: "Verses 4 and 5 seem to say opposite things. When would each be right?" }],
+  },
   27: {
     think: [
       { about: "Friends", ask: "Who tells you the truth when you'd rather not hear it?" },
@@ -88,6 +316,42 @@ export default {
     read: "Iron doesn't get sharp by lying next to something soft. The chapter also talks about the wounds of a friend, and about the neighbor who is loud too early in the morning. Solomon knew people.",
     reflect: "Whom do you make better, and who does that for you?",
     extra: [{ about: "In your words", ask: "What makes criticism feel like care, and what makes it feel like an attack?" }],
+  },
+  28: {
+    think: [
+      { about: "Everyday life", ask: "What does it feel like to carry a secret? What happened when you told someone?" },
+      { about: "Money", ask: "Whom do you know who chose honesty over money?" },
+    ],
+    title: "As bold as a lion",
+    verse: "13",
+    quote: "He who conceals his sins will not prosper, but whoever confesses and renounces them will find mercy.",
+    read: "Guilty people run even when nobody's chasing them, and good people can be as bold as lions. The chapter says that it's better to be poor and honest than rich and crooked. Hiding what we've done doesn't work. Telling the truth about it, and leaving it behind, opens the door to mercy.",
+    reflect: "Is there something you'd like to say aloud to God, or to someone you trust?",
+    extra: [{ about: "Work", ask: "Verse 23 speaks up for honest criticism over flattery. When has honest criticism helped you?" }],
+  },
+  29: {
+    think: [
+      { about: "Everyday life", ask: "How much do you decide by what other people might think?" },
+      { about: "Family", ask: "What do you do with anger in the first ten seconds?" },
+    ],
+    title: "The fear of man is a snare",
+    verse: "25",
+    quote: "The fear of man is a snare, but whoever trusts in the LORD is set securely on high.",
+    read: "A fool lets all his anger out, and a wise person holds it back. This chapter talks a lot about people with power: when they're fair, everyone breathes easier, and when they're not, people groan. It says that worrying about what others think is a trap, and that trusting God is a safe place.",
+    reflect: "What would you do this week if you weren't afraid of anyone's opinion?",
+    extra: [{ about: "Work", ask: "What is it like to work for someone who's fair?" }],
+  },
+  30: {
+    think: [
+      { about: "Money", ask: "How much is enough? Has your answer changed over the years?" },
+      { about: "Nature", ask: "Agur lists four things that amaze him (verses 18 and 19). What would be on your list?" },
+    ],
+    title: "Neither poverty nor riches",
+    verse: "8",
+    quote: "Give me neither poverty nor riches; feed me with the bread that is my portion.",
+    read: "Agur starts by saying that he's tired and doesn't know much. Then he asks God for just enough. With too much he might forget God, and with too little he might steal. After that he looks at small things, such as ants and lizards, and he's full of wonder.",
+    reflect: "What would it be like to pray for “just enough” today?",
+    extra: [{ about: "Everyday life", ask: "What small creature have you stopped to watch? What did it teach you?" }],
   },
   31: {
     think: [

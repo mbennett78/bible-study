@@ -24,6 +24,7 @@ export default {
         ["johnson", "Paul preached \"Not merely Christ, but Christ Crucified; a Crucified Savior.\""],
         ["gill", "It is \"the doctrine of peace and reconciliation by the blood of his cross.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God's plan to save people through the cross can look foolish, he says, and it is wiser than anything people could have come up with.", url: "https://www.truthforlife.org/resources/sermon/foolishness-god/" }],
     },
     { v: [26, 31], head: "God chose the nobodies",
       text: "Not many of them were rich or important. God picked them anyway. If we are going to brag, we can brag about Him.",
@@ -32,6 +33,7 @@ export default {
         ["mhenry", "God \"is a better judge than we what instruments and measures will best serve the purposes of his glory.\""],
         ["johnson", "These are \"people that the world would call nobodies.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God chose people who were not impressive so that nobody could boast, he says.", url: "https://www.truthforlife.org/resources/sermon/jesus-christ-and-him-crucified/" }],
     },
   ],
   2: [
@@ -41,7 +43,7 @@ export default {
       old: [
         ["johnson", "Their faith was \"not produced by the triumphs of oratory or philosophy.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul kept it plain on purpose. He wanted their faith to rest on God's power.", url: "https://enduringword.com/bible-commentary/1-corinthians-2/" }],
+      today: [{ who: "Alistair Begg", say: "He says the center of the message is Christ crucified, not the preacher's cleverness or personality.", url: "https://www.truthforlife.org/resources/sermon/jesus-christ-and-him-crucified/" }, { who: "David Guzik", say: "Paul kept it plain on purpose. He wanted their faith to rest on God's power.", url: "https://enduringword.com/bible-commentary/1-corinthians-2/" }],
     },
     { v: [6, 9], head: "More than we can imagine",
       text: "Nobody has seen or heard or dreamed up what God has ready for the people who love Him.",
@@ -161,7 +163,7 @@ export default {
         ["mcgarvey", "\"Since our bodies belong to God, they should be used to glorify him.\""],
         ["gill", "The Spirit \"takes possession of his whole person, soul and body.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "What we do with our bodies matters, because they belong to the Lord, His Spirit lives in us, and He will raise them one day.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_06.htm" }],
+      today: [{ who: "Wes McAdams", say: "He keeps this verse to Paul's own subject, sexual sin. Using it against tattoos, diet or lack of exercise goes further than Paul did, he says.", url: "https://www.radicallychristian.com/p/1-corinthians-619-re-examined-your-body-is-a-temple" }, { who: "Mark Copeland", say: "What we do with our bodies matters, because they belong to the Lord, His Spirit lives in us, and He will raise them one day.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_06.htm" }],
     },
   ],
   7: [
@@ -312,7 +314,7 @@ export default {
         ["mcgarvey", "\"The Lord's Supper is a spiritual feast.\""],
         ["johnson", "\"Let all wait, and let all eat and partake of the Lord's supper together.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul's words about looking at ourselves aren't there to keep us away from the table. They help us come the right way.", url: "https://enduringword.com/bible-commentary/1-corinthians-11/" }],
+      today: [{ who: "Wes McAdams", say: "He says Paul is speaking of the manner in which the Supper is taken, not of how worthy a person feels. Sorrow over sin is no reason to stay away.", url: "https://www.radicallychristian.com/p/should-you-take-the-lords-supper-if-you-feel-unworthy" }, { who: "David Guzik", say: "Paul's words about looking at ourselves aren't there to keep us away from the table. They help us come the right way.", url: "https://enduringword.com/bible-commentary/1-corinthians-11/" }],
     },
   ],
   12: [
@@ -446,7 +448,7 @@ export default {
         ["johnson", "\"It shall be like Christ's glorious body.\""],
         ["mcgarvey", "\"Man may still be man, and yet be vastly improved.\""],
       ],
-      today: [{ who: "Tim Barnett", say: "A spiritual body is still a real body. Paul means a body made ready for life with God's Spirit.", url: "https://www.str.org/w/did-jesus-rise-physically-from-the-dead-" }],
+      today: [{ who: "Wes McAdams", say: "A spiritual body does not mean one that isn't physical, he says. It is a real body, raised and made alive by God's Spirit, that can never die.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-the-dead-shall-be-made-alive" }, { who: "Tim Barnett", say: "A spiritual body is still a real body. Paul means a body made ready for life with God's Spirit.", url: "https://www.str.org/w/did-jesus-rise-physically-from-the-dead-" }],
     },
     { v: [50, 58], head: "Death has lost",
       text: "It will happen in the blink of an eye. We will all be changed, and nobody will ever die again. So keep going, because what you do for the Lord is never wasted.",

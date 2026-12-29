@@ -131,6 +131,7 @@ export default {
         ["gill", "Kindness shows in \"looking pleasantly on each other, speaking kindly to one another.\""],
         ["moody", "Be angry \"as Christ was, at nothing but sin.\""],
       ],
+      today: [{ who: "Bob Russell", say: "Christians answer a wrong with forgiveness, he says. That means letting go of revenge and working toward making things right.", url: "https://bobrussell.org/respond-to-personal-injustice/" }],
     },
   ],
   5: [
@@ -141,7 +142,7 @@ export default {
         ["johnson", "\"As beloved children seek to do like their father.\""],
         ["gill", "We owe Him this love because of \"the goodness of God, and the discoveries of his love.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "This chapter gives three ways to walk: in love, in light and in wisdom. Christ is the example for all of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ep/ep_05.htm" }],
+      today: [{ who: "Alistair Begg", say: "Paul is describing a change of heart, he says, and not only better behavior. God's Spirit is the one who turns on the light.", url: "https://www.truthforlife.org/resources/sermon/walk-light-part-one/" }, { who: "Mark Copeland", say: "This chapter gives three ways to walk: in love, in light and in wisdom. Christ is the example for all of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ep/ep_05.htm" }],
     },
     { v: [15, 20], head: "Be filled with the Spirit",
       text: "Use your time well. Don't get drunk. Let God's Spirit fill you, and you will find yourself singing and saying thank you.",
@@ -181,6 +182,7 @@ export default {
         ["johnson", "\"The Lord holds all parties responsible for a Christian training of their children.\""],
         ["gill", "He says parents should not do it \"by unjust and, unreasonable commands.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Paul gives fathers a gentle limit along with their authority. Begg calls raising children a long job that depends on God's grace, mistakes and all.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/9/2022/" }],
     },
     { v: [5, 9], head: "You both have the same Master",
       text: "Many people in that church were slaves, and slavery was cruel. Paul speaks to them as people who matter. Then he tells the masters to treat them the same way and to stop the threats, because God has no favorites. Paul describes the world they lived in. He isn't calling slavery good.",
@@ -207,6 +209,7 @@ export default {
         ["johnson", "\"Our supplications are not to be for ourselves only, but for all the people of God.\""],
         ["moody", "\"Begin, continue, and end everything with prayer.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "He encourages Christians to keep praying when God seems silent. God asks us to pray, and He keeps His promises in His own time.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/7/2023/" }],
     },
   ],
 };
