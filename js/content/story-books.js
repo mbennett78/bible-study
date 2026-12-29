@@ -47,7 +47,7 @@ export const STORY_BOOKS = [
   ["Hannah and young Samuel", "1SA 1-3"],
   ["The ark is taken and comes home", "1SA 4-7"],
   ["Israel’s first king", "1SA 8-10"],
-  ["The story of David and Goliath", "1SA 16-17", 4],
+  ["The story of David and Goliath", "1SA 16-17", 5],
   ["David and Jonathan", "1SA 18-20"],
   ["David will not hurt King Saul", "1SA 24, 1SA 26"],
   ["David becomes king", "2SA 1, 2SA 5-6"],

@@ -158,8 +158,10 @@ const MORE_SCENES = {
     [8, "God asks whom He should send with His message. Isaiah says, “Here am I. Send me!”", "temple_courtyard", [["isaiah", 180, 120]], { light: 180 }],
   ] },
   "1SA.17": { pages: [
-    [17, "David’s father sends him to the army with grain and bread for his brothers. David gets up early and goes.", "desert_road_dawn", [["david", 128, 112], ["grain_basket", 198, 58, { y: 194, loop: "" }], ["bread_basket", 250, 50, { y: 194, loop: "" }]]],
+    [15, "David’s three oldest brothers are in the army. David is the youngest. He goes back and forth, from King Saul to his father’s sheep.", "green_pasture", [["lamb", 62, 56, { y: 194 }], ["david", 146, 112], ["lamb", 224, 50, { y: 194, at: { "0-20": [0, 0], 24: [0, -9], "28-32": [0, 0], 36: [0, -7], "40-66": [0, 0], 70: [0, -9], "74-100": [0, 0] } }], ["lamb", 292, 58, { y: 190, flip: true }]]],
     [23, "David is talking with his brothers when Goliath shouts again. The soldiers run away. They are so scared!", "ancient_battle_armies_distance", [["david_determined_sling", 70, 100], ["man_blue_sad", 128, 98], ["man_green_sad", 180, 98], ["goliath", 294, 160, { y: 190, flip: true }]]],
+    [26, "David asks the soldiers about Goliath. Who is he, to “defy the armies of the living God”?", "wilderness_desert_road", [["david_determined_sling", 96, 100], ["campfire", 158, 50, { y: 195, loop: "flicker" }], ["soldier_standing", 216, 114, LEFT], ["youth_rust", 268, 98, LEFT], ["man_green_sad", 322, 106, LEFT]]],
+    [28, "Eliab, David’s oldest brother, is angry with him for coming. But David only asked a question.", "wilderness_desert_road", [["man_blue_angry", 124, 116, { mood: "blush" }], ["david_sad", 220, 98, LEFT]], { behind: tent(312, 170, 0.9) }],
     [34, "David has fought lions and bears to save his father’s lambs. The LORD kept him safe then, and He will keep him safe now.", "green_pasture", [["lamb", 60, 54, { y: 194 }], ["david_determined_sling", 130, 112], ["lion_fierce", 268, 108, { y: 194 }]]],
     [38, "Saul puts his own armor and bronze helmet on David. But David is not used to them, and he cannot walk! So he takes them off.", "wilderness_desert_road", [["david_determined_sling", 118, 104], ["saul_sad", 216, 120, LEFT]], { behind: tent(312, 170, 0.9) }],
   ] },
