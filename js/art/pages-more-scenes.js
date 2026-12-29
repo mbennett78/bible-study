@@ -11,6 +11,62 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "LUK.3": { starts: { 1: 3 }, pages: [
+    [2, "God’s word comes to John in the wilderness. John tells everyone to turn away from doing wrong, so that God will forgive them.", "wilderness_desert_road", [["john_the_baptist", 100, 118], ["man_blue", 208, 108, LEFT], ["young_woman_standing_gold", 268, 104, LEFT], ["old_man_joyful", 322, 106, LEFT]]],
+    [11, "“What then should we do?” the people ask. John tells them to share. If you have two coats, give one to someone who has none.", "ancient_city_street", [["man_blue", 128, 112], ["sick_man_standing_joyful", 234, 110, LEFT]]],
+    [13, "He tells the tax collectors to take only what is fair, and not any more.", "wilderness_desert_road", [["john_the_baptist", 112, 118], ["matthew", 232, 112, LEFT]]],
+    [14, "He tells the soldiers not to take money from people, and to be happy with their pay.", "wilderness_desert_road", [["john_the_baptist", 112, 118], ["soldier_standing", 232, 114, LEFT]]],
+    [16, "Some wonder if John is the Christ. He says no. “One more powerful than I will come,” he tells them.", "wilderness_desert_road", [["john_the_baptist", 110, 120], ["young_woman_standing_rust", 224, 104, LEFT], ["man_green", 286, 108, LEFT]], { light: 110 }],
+  ] },
+  "MAT.19": { pages: [
+    [15, "Jesus puts His hands on the children and blesses them.", "flat_roof_home", [["girl_joyful", 114, 86], ["jesus", 178, 122], ["boy_standing", 236, 84, LEFT], ["young_woman_joyful_gold", 300, 106, LEFT]], { light: 178 }],
+    [23, "“It is hard for a rich man to enter the kingdom of heaven,” Jesus tells His disciples.", "hill_country_olive_fig_trees", [["jesus_adult_solemn", 108, 120], ["peter_open", 220, 112, LEFT], ["john_apostle", 286, 108, LEFT]]],
+    [24, "He says it is easier for a camel to go through the eye of a needle!", "wilderness_desert_road", [["camel", 180, 126]]],
+    [26, "The disciples are amazed. Then who can be saved? Jesus says, “With man this is impossible, but with God all things are possible.”", "hill_country_olive_fig_trees", [["jesus", 112, 122], ["peter_open_sad", 224, 112, LEFT], ["john_apostle", 290, 108, LEFT]], { light: 112 }],
+    [29, "Peter says they have left everything to follow Him. Jesus promises them much more than they gave up, and life forever with God.", "sea_of_galilee", [["jesus", 106, 122], ["peter_open", 214, 112, LEFT], ["john_apostle", 278, 108, LEFT]]],
+  ] },
+  "PHM.1": { starts: { 1: 1 }, pages: [
+    [5, "The letter is for Philemon. Paul has heard how much he loves Jesus and all of God’s people.", "home_room", [["old_man_joyful", 108, 114], ["young_woman_standing_gold", 212, 106, LEFT], ["man_blue", 280, 108, LEFT]]],
+    [10, "Paul writes about a man named Onesimus. While Paul was in chains, Onesimus came to believe in Jesus.", "stone_hall", [["paul", 126, 114], ["young_man_standing", 236, 110, LEFT]], { dark: 0.2, light: 126 }],
+    [11, "Onesimus had been Philemon’s slave, and they have been apart for a while. Now he is a big help to Paul.", "stone_hall", [["young_man_standing", 120, 110], ["bread_on_table", 184, 54, { y: 196, loop: "" }], ["paul", 262, 114, LEFT]], { dark: 0.2 }],
+    [12, "Paul loves him very much. But he sends him back to Philemon with the letter.", "wilderness_desert_road", [["young_man_standing", 180, 114]]],
+    [16, "Paul asks Philemon to welcome him home, “no longer as a slave, but better than a slave, as a beloved brother.”", "flat_roof_home", [["old_man_joyful", 116, 114], ["young_man_joyful_rust", 226, 110, LEFT]], { light: 180 }],
+    [18, "If Onesimus did anything wrong or owes any money, Paul will pay for it himself. “I will repay it,” he writes.", "stone_hall", [["paul", 132, 116], ["scroll_on_reading_stand", 228, 84, { y: 196, loop: "" }]], { light: 180 }],
+    [22, "Paul asks Philemon to get a room ready, because he hopes to come and see them all.", "home_room_2", [["old_man_joyful", 92, 112], ["young_woman_joyful_gold", 158, 106], ["lamp_on_table", 262, 72, { y: 196, loop: "" }]]],
+  ] },
+  "MRK.9": { pages: [
+    [5, "Peter is so scared that he does not know what to say. “Rabbi, it is good for us to be here,” he says.", "hills_dusk", [["peter_open_sad", 106, 114], ["john_apostle", 176, 108], ["james_son_of_zebedee_worried", 242, 110]], { light: 340 }],
+    [7, "A cloud covers them, and a voice says, “This is My beloved Son. Listen to Him!” Then they see only Jesus.", "hills_dusk", [["jesus", 112, 122], ["peter_open", 222, 112, LEFT], ["john_apostle", 288, 108, LEFT]], { light: 112 }],
+    [23, "“All things are possible to him who believes!” Jesus says. “I do believe; help my unbelief!” the father cries.", "hill_country_olive_fig_trees", [["jesus_adult_solemn", 104, 120], ["man_green_sad", 216, 110, LEFT], ["boy_scared", 284, 82, LEFT]]],
+    [29, "Later, in the house, His disciples ask why they could not help the boy. Jesus tells them that it takes prayer.", "home_room", [["jesus", 104, 120], ["peter_open_sad", 216, 110, LEFT], ["john_apostle", 282, 106, LEFT]]],
+    [34, "On the way, the disciples argue about which one of them is the greatest. When Jesus asks about it, nobody says a word.", "home_room", [["jesus_adult_solemn", 96, 120], ["peter_open_sad", 204, 110, LEFT], ["john_apostle_sorrow", 262, 106, LEFT], ["philip_apostle_worried", 318, 108, LEFT]]],
+    [35, "“If anyone wants to be first, he must be the last of all and the servant of all,” Jesus says.", "home_room", [["jesus_sitting_talking", 108, 112], ["peter_open", 216, 110, LEFT], ["john_apostle", 280, 106, LEFT]]],
+    [37, "Jesus has a little child stand with them. “Whoever welcomes one of these little children in My name welcomes Me,” He says.", "home_room", [["boy_standing", 122, 84], ["jesus", 184, 122], ["peter_open", 282, 110, LEFT]], { light: 160 }],
+    [41, "Even giving someone a cup of water because they belong to Jesus is something God will not forget.", "ancient_city_street", [["girl_joyful", 126, 88], ["water_pitcher", 180, 48, { y: 196, loop: "" }], ["old_man_joyful", 244, 110, LEFT]]],
+  ] },
+  "JHN.12": { starts: { 1: 3 }, pages: [
+    [2, "Jesus comes to Bethany, and His friends make Him a dinner. Martha serves the food. Lazarus is there too!", "home_room", [["martha_serving", 66, 110], ["bread_on_table", 150, 62, { y: 196, loop: "" }], ["jesus", 228, 118, LEFT], ["lazarus_alive_joyful", 306, 110, LEFT]]],
+    [5, "Judas says the perfume should have been sold to help the poor. But he does not really care about the poor. He takes money from the money bag.", "home_room", [["judas_iscariot", 180, 118]]],
+    [7, "“Leave her alone,” Jesus says. He knows that He will die soon, and that Mary has done something good.", "home_room", [["jesus_adult_solemn", 122, 120], ["judas_iscariot", 246, 114, LEFT]]],
+    [9, "A big crowd comes to see Jesus. They want to see Lazarus too, because Jesus raised him from the dead.", "ancient_city_street", [["jesus", 72, 118], ["lazarus_alive_joyful", 144, 110], ["man_blue", 224, 108, LEFT], ["young_woman_joyful_gold", 282, 104, LEFT], ["boy_standing", 328, 80, LEFT]]],
+    [21, "Some Greeks come to Philip. “Sir, we want to see Jesus,” they say. Philip and Andrew go and tell Him.", "temple_courtyard", [["philip_apostle", 98, 114], ["young_man_standing_blue", 214, 110, LEFT], ["man_green", 280, 108, LEFT]]],
+    [24, "Jesus talks about one little seed of wheat. When it falls into the ground, it grows and makes many more. He is telling them about His death.", "green_pasture", [["jesus_adult_solemn", 126, 122], ["wheat_and_barley", 246, 98, { y: 194, loop: "sway" }]]],
+    [28, "“Father, glorify Your name!” Jesus prays. A voice from heaven answers Him. Some people think it is thunder.", "temple_courtyard", [["jesus_praying", 118, 118], ["man_blue", 230, 108, LEFT], ["old_woman_standing", 296, 104, LEFT]], { light: 118 }],
+    [46, "“I have come into the world as a light, so that no one who believes in Me should remain in darkness.”", "temple_courtyard", [["jesus", 180, 124], ["girl_joyful", 88, 86], ["old_man_joyful", 276, 108, LEFT]], { dark: 0.2, light: 180 }],
+  ] },
+  "DAN.10": { starts: { 1: 5 }, pages: [
+    [2, "Later, Daniel is sad for three whole weeks. He eats only plain food, with no meat or wine.", "home_room", [["daniel_troubled", 116, 118], ["bread_on_table", 224, 64, { y: 196, loop: "" }]]],
+    [7, "The men with Daniel do not see anything, but they are so scared that they run away and hide.", "nile_bank", [["youth_rust_sad", 74, 100], ["man_green_sad", 142, 108], ["daniel_afraid", 270, 114]], { light: 320 }],
+    [11, "A hand touches Daniel. The messenger tells him to stand up, and Daniel stands, shaking.", "nile_bank", [["daniel_pale", 120, 116], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
+    [12, "God heard Daniel’s words from the very first day, the messenger says. That is why he has come.", "nile_bank", [["daniel_worried", 120, 116], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
+    [19, "The messenger tells him to have peace and be strong. And Daniel feels strong again!", "nile_bank", [["daniel_relief", 124, 120], ["angel_standing", 246, 128, LEFT]], { light: 180 }],
+  ] },
+  "DAN.9": { starts: { 1: 21 }, pages: [
+    [2, "Daniel reads what the prophet Jeremiah wrote. Jerusalem will lie in ruins for seventy years.", "upper_room_windows", [["daniel_serious", 128, 122], ["scroll_on_reading_stand", 224, 84, { y: 196, loop: "" }]]],
+    [3, "So Daniel turns to God and prays. He does not eat, and he wears rough cloth to show how sad he is.", "home_night", [["daniel_kneeling_prayer", 180, 120]], { light: 180 }],
+    [18, "Daniel asks God to forgive them. He does not ask because the people are good, but because God is so kind.", "upper_room_windows", [["daniel_kneeling", 180, 118]], { light: 180 }],
+    [23, "Gabriel tells Daniel that he is very precious to God. God sent an answer as soon as Daniel began to pray!", "upper_room_windows", [["daniel_relief", 118, 120], ["angel_standing", 250, 128, LEFT]], { light: 250 }],
+  ] },
   "MAT.11": { starts: { 1: 2 }, pages: [
     [3, "John’s friends come to Jesus and ask, “Are You the One who was to come, or should we look for someone else?”", "hill_country_olive_fig_trees", [["jesus", 104, 122], ["man_blue", 220, 110, LEFT], ["man_green", 286, 108, LEFT]]],
     [5, "Go back and tell John what you hear and see, Jesus says. “The blind receive sight, the lame walk,” and “the deaf hear.”", "ancient_city_street", [["jesus", 88, 120], ["sick_man_standing_joyful", 190, 110, LEFT], ["young_woman_joyful_gold", 254, 106, LEFT], ["old_man_joyful", 316, 106, LEFT]]],
