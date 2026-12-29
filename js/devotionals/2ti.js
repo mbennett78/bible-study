@@ -12,6 +12,18 @@ export default {
     reflect: "What would you do this week if you were less afraid?",
     extra: [{ about: "Friends", ask: "Paul remembers Onesiphorus, who searched hard until he found him. Who has gone out of their way for you?" }],
   },
+  2: {
+    think: [
+      { about: "Family", ask: "What was taught to you that you've passed along to someone else?" },
+      { about: "Online", ask: "When is an argument worth having? When isn't it?" },
+    ],
+    title: "The word is not chained",
+    verse: "9",
+    quote: "But the word of God cannot be chained!",
+    read: "Paul is locked up like a criminal, and he's thinking about people he'll never meet. Teach others, he tells Timothy, who can teach others too. He talks about a soldier, an athlete and a farmer. Then he tells him to stay out of silly quarrels, and to be gentle with people who disagree.",
+    reflect: "Which are you most like now: the soldier, the athlete or the farmer?",
+    extra: [{ about: "With others", ask: "“If we are faithless, He remains faithful” (verse 13). Who has been faithful to you when you weren't?" }],
+  },
   3: {
     think: [
       { about: "Family", ask: "Who first read you a Bible story? Which one was it?" },

@@ -13,6 +13,23 @@ export default {
     extra: [{ about: "Reading", ask: "John says that he touched Him. Why do you think that mattered to him?" }],
     more: [{ who: "Orange View Church of Christ", what: "God is light", url: "https://followthebible.com/devotional/god-is-light" }],
   },
+  2: {
+    think: [
+      { about: "With others", ask: "What does holding on to anger do to the way you see?" },
+      {
+        about: "Everyday life",
+        ask: "“The world is passing away, along with its desires” (verse 17). What did you once want badly that doesn't matter now?",
+      },
+    ],
+    title: "The true light is already shining",
+    verse: "8",
+    quote: "For the darkness is fading and the true light is already shining.",
+    read: "John writes like a grandfather to his “little children.” He doesn't want them to do wrong, and he says that if they do, Jesus is there to speak up for them. Then he gives them a way to check whether they're in the light: look at how you treat your brother.",
+    reflect: "Where do you see the darkness fading?",
+    extra: [
+      { about: "Family", ask: "John has a word for children, for young men and for fathers. What word would you give to each age in your family?" },
+    ],
+  },
   3: {
     think: [
       { about: "Family", ask: "What does your family look like to someone outside of it?" },
@@ -38,5 +55,17 @@ export default {
     reflect: "Who is hard for you to love right now? What would one step be?",
     extra: [{ about: "Thinking it through", ask: "“God is love” (verse 8). How is that different from saying that love is God?" }],
     more: [{ who: "Orange View Church of Christ", what: "God is love", url: "https://followthebible.com/devotional/god-is-love" }],
+  },
+  5: {
+    think: [
+      { about: "Everyday life", ask: "What are you completely sure of? How did you get there?" },
+      { about: "Prayer", ask: "What is it like to talk to someone when you know that they're listening?" },
+    ],
+    title: "So that you may know",
+    verse: "13",
+    quote: "so that you may know that you have eternal life.",
+    read: "John tells us why he wrote. He wants people who believe to be sure, and not to go on guessing. He says that God hears us when we ask for what He wants, too. God's commands aren't a heavy load, he says. And he ends with a short, plain line to his children about idols.",
+    reflect: "What would you do today if you were sure of being loved?",
+    extra: [{ about: "A closer look", ask: "An idol today might not be a statue. What takes first place without our noticing?" }],
   },
 };

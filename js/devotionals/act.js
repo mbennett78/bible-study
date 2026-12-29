@@ -25,6 +25,61 @@ export default {
     reflect: "Who could you share a meal with this month?",
     extra: [{ about: "Language", ask: "Everyone heard in the language they grew up with. What words or sayings feel like home to you?" }],
   },
+  3: {
+    think: [
+      { about: "With others", ask: "What happens when you look someone in the eye?" },
+      { about: "Money", ask: "What do you have to give that isn't silver or gold?" },
+    ],
+    title: "What I have I give you",
+    verse: "6",
+    quote: "Silver or gold I do not have, but what I have I give you",
+    read: "A man who has never walked is carried to the same gate every day to beg. Most people would have looked past him. Peter and John look straight at him and ask him to look at them. Peter reaches out a hand. The man doesn't just walk home. He goes into the temple with them, leaping.",
+    reflect: "Whom do you pass every day?",
+    extra: [{ about: "Everyday life", ask: "Peter says that it wasn't his own power (verse 12). How do you take it when people praise you?" }],
+  },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "Can you tell whom a person spends time with? How?" },
+      { about: "At work", ask: "When have you had to say, politely, that you couldn't do what you were told?" },
+    ],
+    title: "They had been with Jesus",
+    verse: "13",
+    quote: "took note that these men had been with Jesus.",
+    read: "Peter had been afraid of a servant girl's question. Now he stands in front of the most powerful people in the city and answers plainly. They see that he and John are ordinary men without much schooling. When the two are let go, they go to their friends. The friends pray for boldness, and not for safety.",
+    reflect: "What might people take note of about you?",
+    extra: [{ about: "Friends", ask: "Joseph was called Barnabas, “Son of Encouragement” (verse 36). What nickname would you like to have earned?" }],
+  },
+  5: {
+    think: [
+      { about: "At work", ask: "Who is the calm voice in the room where you are?" },
+      { about: "Hard choices", ask: "“We must obey God rather than men” (verse 29). How would you know when that time had come?" },
+    ],
+    title: "If it is from God",
+    verse: "39",
+    quote: "But if it is from God, you will not be able to stop them.",
+    read: "This chapter starts with something frightening: a couple who lied about a gift, and died. Then the apostles are jailed, freed and arrested again. In a room full of angry people, one teacher named Gamaliel stands up and says to be careful. He asks them to wait and see.",
+    reflect: "Is there something you need to wait on before you judge it?",
+    extra: [
+      { about: "A closer look", ask: "Peter tells Ananias that the money was his own to use (verse 4). What do you think the real trouble was?" },
+    ],
+  },
+  6: {
+    think: [
+      { about: "At work", ask: "What gets overlooked when a group grows fast?" },
+      { about: "With others", ask: "How do you like people to bring a complaint to you?" },
+    ],
+    title: "The widows were being overlooked",
+    verse: "3",
+    quote: "select from among you seven men confirmed to be full of the Spirit and wisdom.",
+    read: "The church is growing, and somebody is being missed. Some widows aren't getting their share of the food. People complain, and the apostles listen. They don't tell anyone to be quiet. They ask the people to choose helpers they can trust, and the job gets done.",
+    reflect: "Who might be missed where you are, and who could speak up for them?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Stephen's first job was helping to see that people were fed. What “small” job have you seen matter a great deal?",
+      },
+    ],
+  },
   8: {
     think: [
       { about: "Reading", ask: "What part of the Bible do you wish that somebody would explain to you?" },
@@ -60,6 +115,54 @@ export default {
     read: "Peter has had rules about whom he can visit all his life. Then come a strange dream, a knock at the door and an invitation from a Roman officer. He goes, and he says out loud that he's learning something. It surprises everyone, and him most of all.",
     reflect: "What might God be trying to widen in you?",
     extra: [{ about: "Prayer", ask: "Cornelius's prayers and gifts to the poor had been noticed. What do you do that you think nobody sees?" }],
+  },
+  11: {
+    think: [
+      { about: "With others", ask: "When has hearing the whole story changed your mind?" },
+      { about: "At work", ask: "Barnabas brings in somebody with gifts he needs. When have you done that, or had it done for you?" },
+    ],
+    title: "First called Christians",
+    verse: "26",
+    quote: "The disciples were first called Christians at Antioch.",
+    read: "Peter is criticized for eating with the wrong people. He doesn't shout. He tells them what happened, step by step, and they come around. Up in Antioch the church is made up of all kinds of people. Barnabas goes to see it, and he's glad. Then he goes looking for Saul to help him.",
+    reflect: "If people gave your group a name because of how you live, what might it be?",
+    extra: [{ about: "Money", ask: "They send help “each according to his ability” (verse 29). How do you decide what you can give?" }],
+  },
+  12: {
+    think: [
+      { about: "Prayer", ask: "Have you ever prayed for something and been surprised to get it?" },
+      { about: "Hard times", ask: "Peter was freed, and James was not. What do you do with a question like that?" },
+    ],
+    title: "Rhoda at the gate",
+    verse: "14",
+    quote: "she was so overjoyed that she forgot to open the gate",
+    read: "Peter is in chains, sleeping between two soldiers. His friends are up praying for him. God answers, and Peter comes and knocks. Rhoda is so happy that she leaves him standing in the street, and the people who are praying tell her that she's out of her mind. James had been killed not long before.",
+    reflect: "What answer might be knocking at your door?",
+    extra: [{ about: "Everyday life", ask: "When were you so happy that you forgot what you were doing?" }],
+  },
+  13: {
+    think: [
+      { about: "Family", ask: "Whom have you had to send off with a hug and a prayer?" },
+      { about: "Everyday life", ask: "How do you shake off the dust after people turn you away?" },
+    ],
+    title: "Sent off",
+    verse: "3",
+    quote: "And after they had fasted and prayed, they laid their hands on them and sent them off.",
+    read: "The church in Antioch lets go of two of its best people. Barnabas and Saul sail to Cyprus, and later they travel inland. In one town almost everybody comes to listen, and soon afterward they're thrown out. They shake the dust off their feet. The new believers are full of joy.",
+    reflect: "What work might you be set apart for?",
+    extra: [{ about: "A closer look", ask: "David served God's purpose “in his own generation” (verse 36). What do you think yours needs?" }],
+  },
+  15: {
+    think: [
+      { about: "With others", ask: "What helps a group talk about something hard without breaking apart?" },
+      { about: "Friends", ask: "Have you and a friend ever gone separate ways? How do you feel about it now?" },
+    ],
+    title: "They talked it through",
+    verse: "11",
+    quote: "we believe it is through the grace of the Lord Jesus that we are saved, just as they are.",
+    read: "It's a real disagreement, and it could split the church. So they meet. People who see it differently get to speak, and everyone goes quiet to listen. They come to an answer and write a kind letter. Then, in the same chapter, Paul and Barnabas argue so sharply that they go separate ways.",
+    reflect: "Is there someone you'd give a second chance, as Barnabas gave Mark?",
+    extra: [{ about: "Everyday life", ask: "The letter made people glad. When have the right words come at the right time?" }],
   },
   16: {
     think: [
@@ -120,5 +223,17 @@ export default {
         ask: "A young man fell asleep during Paul's long sermon and fell from a third-story window (verse 9). He was picked up dead, and by the end he was taken home alive. What have you slept through?",
       },
     ],
+  },
+  27: {
+    think: [
+      { about: "Hard times", ask: "Who has kept you steady when things were falling apart?" },
+      { about: "Food", ask: "What simple thing helps you when you're frightened: food, a walk, a song?" },
+    ],
+    title: "Keep up your courage",
+    verse: "25",
+    quote: "So take courage, men, for I believe God that it will happen just as He told me.",
+    read: "Paul is a prisoner on a ship, and nobody took his advice. Now the storm has gone on for two weeks and they've given up hope. Paul stands up and tells them that they'll all live. Then he does something very ordinary. He takes bread, gives thanks and eats, and the others eat too.",
+    reflect: "What would you hold on to, if the ship went down?",
+    extra: [{ about: "With others", ask: "Paul had been right, and people hadn't listened. How do you help someone after that?" }],
   },
 };
