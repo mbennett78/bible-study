@@ -315,8 +315,8 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
-    keys: /tour|show me around/,
-    say: "The tour is in Settings, under Help. It's short, and you can stop any time.",
+    keys: /tour|show me around|demonstration|\bdemo\b/,
+    say: "The tour is in Settings, under Help, with two short videos beside it. You can stop any time.",
     go: ["settings", ".tour-card-settings"],
     label: "Show me",
   },
