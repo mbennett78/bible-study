@@ -89,7 +89,7 @@ const chapters = {
       ["103:15-17", "As for man, his days are like grass... from everlasting to everlasting the loving devotion of the LORD", "Human life is brief, like a wildflower in a hot wind, but God's loyal love outlasts every generation and reaches \"children's children.\"", "scripture", ["allen"]],
       ["103:19-22", "His kingdom rules over all", "The psalm widens from one soul (103:1) to angels, heavenly hosts and all creation, then comes back to \"my soul.\" Personal praise joins the whole universe.", "scripture", ["vangemeren"]],
     ],
-    bg: [["A psalm for remembering", "Psalm 103 is a favorite at funerals and in times of illness. Its picture of God as a father who \"he is mindful that we are dust\" (103:14) answers Genesis 2:7 and 3:19 with tenderness.", "good", ["kidner"]]],
+    bg: [["A psalm for remembering", "Psalm 103 is a favorite at funerals and in times of illness. Its picture of God as a father, \"mindful that we are dust\" (103:14), answers Genesis 2:7 and 3:19 with tenderness.", "good", ["kidner"]]],
     w: [["rachum", "rah-KHOOM", "H7349", "compassionate", "Related to the word for a mother's womb. It describes the deep, protective tenderness a parent feels for a child, which is why 103:13 follows naturally.", ["halot", "allen"]],
       ["chesed", "KHEH-sed", "H2617", "lovingkindness, steadfast love", "God's loyal, covenant love, used four times in this psalm (103:4, 8, 11, 17). It is love that keeps its promises even when the other side has failed.", ["halot"]]],
     refs: [["GEN.3", "Genesis 3:19", "You are dust"], ["1JN.1", "1 John 1:9", "He is faithful to forgive"], ["ISA.40", "Isaiah 40:6-8", "All flesh is grass"]],
@@ -243,7 +243,7 @@ const chapters = {
   "DEU.6": {
     v: [
       ["6:6", "These words... be upon your hearts", "God's word is meant to live inside us, not just on paper.", "scripture", ["craigieD"]],
-      ["6:8-9", "Tie them as reminders on your hands... write them on the doorposts of your houses... write them on the doorposts of your houses and on your gates", "Some take this literally, others as a picture of keeping God's word close in all you do and everywhere you go. Either way, faith shapes both work (hand), thought (forehead) and home (doorposts).", "good", ["blockD", "craigieD"]],
+      ["6:8-9", "Tie them as reminders on your hands... Write them on the doorposts of your houses and on your gates", "Some take this literally, others as a picture of keeping God's word close in all you do and everywhere you go. Either way, faith shapes work (hand), thought (forehead) and home (doorposts).", "good", ["blockD", "craigieD"]],
       ["6:10-12", "Great and splendid cities that you did not build", "Comfort is a danger. When life is easy, people forget the God who gave it.", "scripture", ["blockD"]],
       ["6:20-21", "In the future, when your son asks", "Children will ask why. Parents answer with a story: \"We were slaves... but the LORD brought us out.\" Faith is passed down by telling what God has done.", "scripture", ["craigieD"]],
     ],
