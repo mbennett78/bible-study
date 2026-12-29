@@ -15,6 +15,18 @@ export default {
     reflect: "What would you ask for if you thought only about the people who depend on you?",
     extra: [{ about: "Prayer", ask: "What do you ask God for most often?" }],
   },
+  17: {
+    think: [
+      { about: "Money", ask: "When have you shared something you weren't sure you could spare?" },
+      { about: "Everyday life", ask: "Have you ever had just enough, one day at a time? What was that like?" },
+    ],
+    title: "A handful of flour",
+    verse: "14",
+    quote: "The jar of flour will not be exhausted and the jug of oil will not run dry",
+    read: "A widow is gathering sticks to cook her last meal when a stranger asks her for bread. She tells him just how little she has. Elijah says not to be afraid. She shares it, and there is enough for that day, and for the next.",
+    reflect: "What is in your jar right now?",
+    extra: [{ about: "With others", ask: "Elijah had to ask for help from someone with less than he had. Is it easier for you to give or to ask?" }],
+  },
   18: {
     think: [
       { about: "Making choices", ask: "What have you been going back and forth about?" },

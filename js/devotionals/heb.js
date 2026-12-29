@@ -1,5 +1,18 @@
 // Hebrews: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  4: {
+    think: [
+      { about: "Everyday life", ask: "Whom do you go to when you've made a mistake? What makes them safe?" },
+      { about: "Rest", ask: "The chapter talks about a rest that is still open to us. What kind of rest does your week leave out?" },
+    ],
+    title: "Come boldly",
+    verse: "16",
+    quote: "Let us then approach the throne of grace with confidence",
+    read: "The writer says two things that don't often go together: a throne, and a friendly welcome. The One there has been tempted in every way, just as we are. He knows what it's like. So there's no need to stand outside the door.",
+    reflect: "What would you ask for, if you came with confidence?",
+    extra: [{ about: "Reading", ask: "“The word of God is living and active” (verse 12). When has something you read seemed to read you?" }],
+    more: [{ who: "Orange View Church of Christ", what: "Coming boldly", url: "https://followthebible.com/devotional/coming-boldly" }],
+  },
   11: {
     think: [
       { about: "Family", ask: "Whose picture would you hang in your own hallway of faith? What did they do?" },
@@ -30,6 +43,32 @@ export default {
     ],
     more: [
       { who: "Orange View Church of Christ", what: "The cloud of witnesses", url: "https://followthebible.com/devotional/the-cloud-of-witnesses" },
+    ],
+  },
+  13: {
+    think: [
+      {
+        about: "In the news",
+        blip: {
+          text: "In studies described by NPR, people were happier on days with more small chats: a barista, a neighbor, someone on the bus. One researcher says that most people respond well to being noticed.",
+          from: "NPR, on WCMU",
+          date: "May 2026",
+          url: "https://www.wcmu.org/national-world-news/2026-05-09/why-saying-hello-to-strangers-can-be-good-for-you",
+        },
+        ask: "When has a short talk with someone you didn't know made your day better?",
+      },
+      { about: "Money", ask: "“Be content with what you have” (verse 5). What does enough look like to you?" },
+    ],
+    title: "Strangers at the door",
+    verse: "2",
+    quote: "Do not neglect to show hospitality to strangers, for by so doing some people have entertained angels without knowing it.",
+    read: "After twelve chapters of deep thinking, the letter ends with everyday things: strangers, prisoners, marriage, money, leaders. The writer seems to be remembering Abraham, who ran out to feed three travelers and only later found out who they were.",
+    reflect: "Which stranger could you notice tomorrow?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "“Jesus Christ is the same yesterday and today and forever” (verse 8). What else in your life has never changed?",
+      },
     ],
   },
 };

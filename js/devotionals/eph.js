@@ -15,6 +15,18 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "God's workmanship", url: "https://followthebible.com/devotional/god-s-workmanship" }],
   },
+  3: {
+    think: [
+      { about: "Prayer", ask: "If someone prayed one thing for you tonight, what would you want it to be?" },
+      { about: "Nature", ask: "What place has made you feel small in a good way?" },
+    ],
+    title: "How wide, how long",
+    verse: "19",
+    quote: "to know this love that surpasses knowledge, that you may be filled with all the fullness of God.",
+    read: "Paul gets down on his knees for people he's writing to from prison. He prays that they'll understand how wide, long, high and deep the love of Christ is. Then he says that nobody can fully know it.",
+    reflect: "Which of the four do you need most today: a love that is wide, long, high or deep?",
+    extra: [{ about: "Family", ask: "Do you tell people that you pray for them? What stops you?" }],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "What is something kind that someone said to you years ago that you still remember?" },

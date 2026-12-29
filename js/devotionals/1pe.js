@@ -20,4 +20,25 @@ export default {
       { who: "Orange View Church of Christ", what: "Ready to give an answer", url: "https://followthebible.com/devotional/ready-to-give-an-answer" },
     ],
   },
+  5: {
+    think: [
+      { about: "Health", ask: "Where do you feel worry in your body?" },
+      {
+        about: "Growing older",
+        ask: "Peter asks younger people to listen to older ones, and everyone to be humble. How does that go in your family?",
+      },
+    ],
+    title: "Throw it over",
+    verse: "7",
+    quote: "Cast all your anxiety on Him, because He cares for you.",
+    read: "Peter had known what it was to be afraid, by a fire on the worst night of his life. He's older now, and he's writing to people who are suffering. He says that anxiety can be thrown onto Someone else. He gives a reason, too.",
+    reflect: "If you could throw one worry tonight, which would it be?",
+    extra: [
+      {
+        about: "With others",
+        ask: "“Your brothers throughout the world” are going through the same things (verse 9). Does it help you to know that you aren't the only one?",
+      },
+    ],
+    more: [{ who: "Orange View Church of Christ", what: "Cast your cares", url: "https://followthebible.com/devotional/cast-your-cares" }],
+  },
 };
