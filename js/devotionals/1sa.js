@@ -82,6 +82,18 @@ export default {
     reflect: "Whose success could you be glad about today?",
     extra: [{ about: "Everyday life", ask: "What have you given away that was worth more to you than money?" }],
   },
+  20: {
+    think: [
+      { about: "Friends", ask: "Who has stood by you when it cost them something?" },
+      { about: "Family", ask: "What do you do when loyalty to one person pulls against loyalty to another?" },
+    ],
+    title: "Whatever you desire",
+    verse: "4",
+    quote: "Whatever you desire, I will do for you.",
+    read: "Jonathan's father wants to kill Jonathan's best friend. Jonathan can hardly believe it at first. When he's sure, he goes out to the field and shoots his arrows as a warning. The boy who picks them up has no idea. Then the two friends cry together and say goodbye.",
+    reflect: "Is there a friend you haven't spoken with for a long time? What would you say?",
+    extra: [{ about: "Everyday life", ask: "What goodbye do you still think about?" }],
+  },
   24: {
     think: [
       { about: "Everyday life", ask: "When could you have gotten even, and you didn't?" },

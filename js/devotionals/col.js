@@ -12,6 +12,18 @@ export default {
     reflect: "What feels as if it's coming apart? What would it mean for it to be held?",
     extra: [{ about: "Thinking it through", ask: "“The image of the invisible God” (verse 15). How would you explain that in your own words?" }],
   },
+  2: {
+    think: [
+      { about: "Nature", ask: "What do roots do that nobody can see?" },
+      { about: "Everyday life", ask: "How do you tell when something only sounds wise?" },
+    ],
+    title: "Rooted",
+    verse: "7",
+    quote: "rooted and built up in Him",
+    read: "Paul has never met many of these people, and he's praying hard for them. He uses two pictures at once, a tree with roots and a house going up. Then he warns them about teaching that sounds clever and adds more and more rules. He says that they already have what they need in Christ.",
+    reflect: "What are you rooted in?",
+    extra: [{ about: "With others", ask: "For whom could you pray whom you've never met?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "Which of these five would you reach for first tomorrow morning?" },
@@ -24,5 +36,17 @@ export default {
     reflect: "What old way would you be glad to take off?",
     extra: [{ about: "Music", ask: "Verse 16 mentions psalms, hymns and spiritual songs. Which song taught you something about God?" }],
     more: [{ who: "Orange View Church of Christ", what: "Growing in patience", url: "https://followthebible.com/devotional/growing-in-patience" }],
+  },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "What does salt do for food? What might it mean for the way you talk?" },
+      { about: "With others", ask: "Whose names would you put at the end of a letter?" },
+    ],
+    title: "Seasoned with salt",
+    verse: "6",
+    quote: "Let your speech always be gracious, seasoned with salt",
+    read: "Paul is in chains, and he asks them to pray for an open door. He doesn't mean the prison door. He wants a chance to speak about Christ. The end of the letter is full of names: a doctor, a cousin, Onesimus, who is coming home as a beloved brother, and a woman with a church in her house.",
+    reflect: "What open door would you like people to pray for?",
+    extra: [{ about: "Prayer", ask: "Epaphras is “always wrestling in prayer” for them (verse 12). Who has done that for you?" }],
   },
 };

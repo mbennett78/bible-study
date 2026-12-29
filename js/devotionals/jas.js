@@ -42,6 +42,18 @@ export default {
     extra: [{ about: "With others", ask: "James says that wisdom from above is peace-loving and gentle (verse 17). Who sounds like that to you?" }],
     more: [{ who: "Orange View Church of Christ", what: "Taming the tongue", url: "https://followthebible.com/devotional/taming-the-tongue" }],
   },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "How did your plans for this year turn out?" },
+      { about: "Family", ask: "What do most of the arguments at your house come down to?" },
+    ],
+    title: "If the Lord is willing",
+    verse: "15",
+    quote: "If the Lord is willing, we will live and do this or that.",
+    read: "James asks where fights come from, and he says to look inside. Then he talks to people with big plans: a city, a year, a profit. You don't know about tomorrow, he says. Life is a mist. He isn't against planning. He wants us to remember who holds the calendar.",
+    reflect: "“Draw near to God, and He will draw near to you.” What would one step nearer be?",
+    extra: [{ about: "Hard choices", ask: "Verse 17 is about knowing the right thing and not doing it. What comes to your mind?" }],
+  },
   5: {
     think: [
       { about: "Health", ask: "When you're sick, do you call someone or keep it to yourself?" },

@@ -135,6 +135,32 @@ export default {
       },
     ],
   },
+  13: {
+    think: [
+      { about: "Family", ask: "When have you let someone else pick first? How did it turn out?" },
+      { about: "Money", ask: "Having more brought trouble to this family. Where have you seen that happen?" },
+    ],
+    title: "You choose first",
+    verse: "9",
+    quote: "If you go to the left, I will go to the right; if you go to the right, I will go to the left.",
+    read: "Abram and Lot have so many animals that the land can't feed them all, and their herdsmen are quarreling. Abram is the older one. He could have picked first, and he lets Lot do it. Lot takes the green valley. Afterward God tells Abram to look around in every direction.",
+    reflect: "Is there an argument you could end by giving up your turn?",
+    extra: [{ about: "A closer look", ask: "Lot chose by what he could see. What didn't he know, or didn't he mind?" }],
+  },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "How would you answer those two questions: where have you come from, and where are you going?" },
+      { about: "At work", ask: "Who works near you that people don't really see?" },
+    ],
+    title: "The One who sees me",
+    verse: "13",
+    quote: "You are the God who sees me",
+    read: "Hagar is a servant, she's pregnant, and she has run into the desert to get away from harsh treatment. Nobody in this story comes out looking good. The angel of the LORD finds her by a spring and calls her by name. He asks where she has come from and where she's going. She gives God a name of her own.",
+    reflect: "When have you felt seen?",
+    extra: [
+      { about: "A closer look", ask: "She is told to go back, and that's hard to read. What questions would you like to ask about this chapter?" },
+    ],
+  },
   18: {
     think: [
       { about: "Everyday life", ask: "When has good news seemed too good to believe?" },
@@ -185,6 +211,18 @@ export default {
     read: "A servant has been sent to find a wife for Isaac, and he hardly knows how to begin. He stops at a well and prays about the next few minutes. He's looking for kindness: someone who will offer water to a stranger, and to ten thirsty camels, too.",
     reflect: "Looking back, when were you led without knowing it?",
     extra: [{ about: "At work", ask: "He won't eat until he has said why he came (verse 33). What helps you to stay with a job until it's done?" }],
+  },
+  27: {
+    think: [
+      { about: "Family", ask: "What happens to a family when people make plans behind each other's backs?" },
+      { about: "Everyday life", ask: "When have you pretended to be someone you weren't to get something you wanted?" },
+    ],
+    title: "The voice and the hands",
+    verse: "22",
+    quote: "The voice is the voice of Jacob, but the hands are the hands of Esau.",
+    read: "Everybody in this family wants something, and nobody talks to anybody else about it. Isaac makes his plan with one son. Rebekah makes hers with the other. Jacob puts on his brother's clothes and lies to his father. By the end Esau is crying out loud, and Jacob has to leave home.",
+    reflect: "Is there someone whose blessing you've always wanted?",
+    extra: [{ about: "With others", ask: "Esau asks, “Do you have only one blessing, my father?” What would you say to a child who asked that?" }],
   },
   28: {
     think: [
@@ -272,6 +310,47 @@ export default {
       { about: "Family", ask: "Joseph names his son Manasseh because God had helped him to forget his hardship. What would you be glad to forget?" },
     ],
   },
+  42: {
+    think: [
+      { about: "Family", ask: "What old guilt can come up again when something goes wrong?" },
+      { about: "With others", ask: "When have you hidden your tears from people? Why?" },
+    ],
+    title: "He turned away and wept",
+    verse: "24",
+    quote: "And he turned away from them and wept.",
+    read: "Joseph's brothers bow down in front of him and don't know who he is. He knows them. He speaks roughly, and he uses an interpreter, so they think that he can't understand. Then he hears them admit what they did to the boy who begged them to stop.",
+    reflect: "Is there something you'd be glad to overhear someone say about the past?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Jacob says, “Everything is going against me!” He doesn't know that Joseph is alive. When did things look worse than they were?",
+      },
+    ],
+  },
+  43: {
+    think: [
+      { about: "Family", ask: "What is it like to let someone you love go when you can't protect them?" },
+      { about: "At work", ask: "Whom do you trust because they take responsibility?" },
+    ],
+    title: "I will guarantee his safety",
+    verse: "9",
+    quote: "You may hold me personally responsible.",
+    read: "The grain is gone, and Jacob has to let his youngest go. Years ago Judah said, “let us sell him,” about another brother. Now he puts himself on the line for this one. In Egypt they expect the worst, and they're given water for their feet and a seat at the table.",
+    reflect: "Is there something you need to hold loosely?",
+    extra: [{ about: "Food", ask: "They're afraid, and they're served dinner. When has a meal turned out better than you feared?" }],
+  },
+  44: {
+    think: [
+      { about: "Everyday life", ask: "How can you tell that a person has really changed?" },
+      { about: "Family", ask: "Judah thinks of what it would do to his father. Whom do you think of before you choose?" },
+    ],
+    title: "In place of the boy",
+    verse: "33",
+    quote: "Now please let your servant stay here as my lord’s slave in place of the boy.",
+    read: "The silver cup is in Benjamin's sack, just where Joseph had it hidden. The brothers could go home and leave him behind. They once did that to Joseph. This time they all turn around. Judah steps forward and offers to be a slave so that his brother can go free.",
+    reflect: "When has someone stood in for you?",
+    extra: [{ about: "A closer look", ask: "Jesus comes from the family of Judah. What do you notice about this offer when you know that?" }],
+  },
   45: {
     think: [
       { about: "Family", ask: "What is it like to see someone again after a long time apart?" },
@@ -284,6 +363,18 @@ export default {
     read: "Joseph cries so loudly that the whole house hears him. His brothers can't say a word. He could have kept his secret and sent them away with their grain. Instead he says, “Please come near me.”",
     reflect: "Is there someone you'd like to say “please come near” to?",
     extra: [{ about: "Movies and books", ask: "What reunion scene always gets to you?" }],
+  },
+  48: {
+    think: [
+      { about: "Family", ask: "What do you remember about a grandparent's hands, voice or house?" },
+      { about: "Health", ask: "Who makes you sit up and feel stronger when they walk in?" },
+    ],
+    title: "My shepherd all my life",
+    verse: "15",
+    quote: "the God who has been my shepherd all my life to this day",
+    read: "Jacob is old and ill, and he can hardly see. When he hears that Joseph has come, he finds the strength to sit up. He thought that he'd never see his son again, and now he has two grandsons at his knees. He looks back over a hard life, and he calls God his shepherd.",
+    reflect: "If you looked back over your life today, what word would you use for God?",
+    extra: [{ about: "With others", ask: "What blessing would you like to give a child in your life?" }],
   },
   50: {
     think: [

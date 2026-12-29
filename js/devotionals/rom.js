@@ -12,6 +12,32 @@ export default {
     reflect: "Who encourages your faith, and do they know it?",
     extra: [{ about: "Thinking it through", ask: "If a friend asked you what the gospel is, what would you say in two sentences?" }],
   },
+  3: {
+    think: [
+      { about: "Everyday life", ask: "How does it change a room when nobody has to pretend?" },
+      { about: "With others", ask: "Why do we like to find someone who's worse than we are?" },
+    ],
+    title: "There is no distinction",
+    verse: "24",
+    quote: "justified freely by His grace through the redemption that is in Christ Jesus.",
+    read: "Paul has been building a case, and it comes out even: nobody can look down on anybody. “All have sinned and fall short of the glory of God,” he says. The very same sentence goes on to grace, and it says that grace is free. Then he asks what's left to boast about.",
+    reflect: "What is it like for you to receive something you can't pay for?",
+    extra: [{ about: "A closer look", ask: "Read verses 23 and 24 together, slowly. What would be lost if you stopped after the first one?" }],
+  },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "When have you hoped for something that didn't look possible?" },
+      { about: "Health", ask: "How do you face the facts and keep hoping at the same time?" },
+    ],
+    title: "Against all hope",
+    verse: "18",
+    quote: "Against all hope, Abraham in hope believed",
+    read: "Paul goes back to an old man under the stars. Abraham knows very well how old he is, and how old Sarah is. He doesn't pretend otherwise. He trusts the One who promised. Paul says that the words about Abraham were written down for us, too.",
+    reflect: "What promise are you leaning on?",
+    extra: [
+      { about: "A closer look", ask: "Read Genesis 16 and 17. Abraham had his doubts along the way. Why might Paul still call him strong in faith?" },
+    ],
+  },
   5: {
     think: [
       { about: "Everyday life", ask: "Who is the most patient person you know? What do you suppose they've been through?" },
@@ -25,6 +51,18 @@ export default {
     extra: [{ about: "In your words", ask: "How would you explain to a child the difference between hoping and wishing?" }],
     more: [{ who: "Orange View Church of Christ", what: "Hope", url: "https://followthebible.com/devotional/hope-that-does-not-disappoint" }],
   },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "What old habit still talks to you as if it were in charge?" },
+      { about: "Family", ask: "What do you remember, or what have you been told, about a baptism in your family?" },
+    ],
+    title: "Newness of life",
+    verse: "4",
+    quote: "we too may walk in newness of life.",
+    read: "If grace is so big, somebody might ask, does it matter how I live? Paul says that it matters very much. He speaks of baptism, of being buried and raised with Christ. The old life isn't the boss anymore. He ends with a gift: eternal life in Christ Jesus our Lord.",
+    reflect: "What would walking in newness look like this afternoon?",
+    extra: [{ about: "Money", ask: "“Wages” and “gift” are both in verse 23. What is the difference between the two for you?" }],
+  },
   8: {
     think: [
       { about: "Everyday life", ask: "What would you add to Paul's list?" },
@@ -37,6 +75,18 @@ export default {
     read: "Paul makes a long list of things that people are afraid of. He has met some of them himself: trouble, hunger, danger. He doesn't say that they won't come. He says what they can't do.",
     reflect: "Which line in this chapter would you want to remember on a bad day?",
     extra: [{ about: "Nature", ask: "Paul pictures all creation groaning and waiting. Where do you see that?" }],
+  },
+  10: {
+    think: [
+      { about: "Family", ask: "For whom do you pray because you love them so much?" },
+      { about: "Everyday life", ask: "Whose feet brought good news to you?" },
+    ],
+    title: "The word is near you",
+    verse: "8",
+    quote: "The word is near you; it is in your mouth and in your heart",
+    read: "Paul's heart aches for his own people. He says that nobody has to climb to heaven or cross the deep to find God. Then he asks one question after another. How can they believe if they haven't heard? How can they hear if nobody tells them? Beautiful feet, he says, are the ones that bring good news.",
+    reflect: "What does it mean to you to call on the name of the Lord?",
+    extra: [{ about: "With others", ask: "What makes someone easy to listen to when they talk about faith?" }],
   },
   12: {
     think: [
@@ -52,6 +102,18 @@ export default {
     read: "After eleven chapters of deep teaching, Paul turns to daily life in short, plain lines. Share. Be patient. Open your home. Live at peace, “if it is possible on your part.”",
     reflect: "Pick one short line from verses 9 to 18. What would it look like for you this week?",
     extra: [{ about: "At work or church", ask: "Paul says that we have different gifts. What do people come to you for?" }],
+  },
+  14: {
+    think: [
+      { about: "With others", ask: "What do believers you know see differently, and still stay friends?" },
+      { about: "Food", ask: "When have you gone without something for someone else's sake?" },
+    ],
+    title: "What leads to peace",
+    verse: "19",
+    quote: "So then, let us pursue what leads to peace and to mutual edification.",
+    read: "Some of them eat meat and some won't. Some keep special days and some don't. Paul has his own opinion, and he says so. But he spends most of the chapter on something else: how they treat each other. Stop judging, he says, and don't put anything in the way that could trip someone up.",
+    reflect: "Is there an opinion that you could keep between yourself and God?",
+    extra: [{ about: "Everyday life", ask: "How do you tell the difference between something that matters most and something that matters less?" }],
   },
   15: {
     think: [
