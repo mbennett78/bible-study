@@ -25,4 +25,16 @@ export default {
     extra: [{ about: "With others", ask: "Is there someone who is in the hard part of their story? How could you sit with them?" }],
     more: [{ who: "Orange View Church of Christ", what: "Depending on God", url: "https://followthebible.com/devotional/depending-on-god" }],
   },
+  5: {
+    think: [
+      { about: "Hard times", ask: "What small, ordinary thing did you miss most during a hard time?" },
+      { about: "The news", ask: "Where do people have to live like this today? How could you pray for them?" },
+    ],
+    title: "Restore us",
+    verse: "21",
+    quote: "Restore us to Yourself, O LORD, so we may return; renew our days as of old",
+    read: "The city has fallen, and the people list what they've lost. They have to pay for water. Mothers are widows, and the young men have stopped their music. They ask God to look. They say that His throne will last, and then they ask why He has forgotten them. The book ends without an answer.",
+    reflect: "How can someone say that God reigns and ask why He has forgotten them in one prayer? Have you?",
+    extra: [{ about: "Music", ask: "What did it mean when the music stopped? What would start it again?" }],
+  },
 };

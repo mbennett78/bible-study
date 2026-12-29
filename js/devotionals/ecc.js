@@ -12,6 +12,18 @@ export default {
     reflect: "When do you feel that things have no point? What helps?",
     extra: [{ about: "Nature", ask: "The Teacher found the sun and the rivers tiring. Could the same things comfort you?" }],
   },
+  2: {
+    think: [
+      { about: "Money", ask: "What did you think would make you happy, and for how long did it?" },
+      { about: "Work", ask: "Which part of your work do you really enjoy?" },
+    ],
+    title: "I tried everything",
+    verse: "24",
+    quote: "Nothing is better for a man than to eat and drink and enjoy his work.",
+    read: "The Teacher has everything: houses, gardens, music, silver, gold. He doesn't say no to anything he wants. When he adds it all up, it feels like chasing the wind. He even lies awake at night. Then he notices something small: eating, drinking and enjoying your work are gifts from God's hand.",
+    reflect: "What small gift from God's hand did you have today?",
+    extra: [{ about: "Everyday life", ask: "What keeps your mind from resting at night?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "Which pair in the poem sounds most like your life this year?" },
@@ -51,6 +63,18 @@ export default {
     reflect: "What did you enjoy about your work, or your day, today?",
     extra: [{ about: "Rest", ask: "When did you last sleep really well? What had you done that day?" }],
   },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "What do you own that you've stopped noticing?" },
+      { about: "The news", ask: "How do ads, or other people's photos, make you want more?" },
+    ],
+    title: "Better what the eye can see",
+    verse: "9",
+    quote: "Better what the eye can see than the wandering of desire.",
+    read: "The Teacher has seen people who have everything and enjoy none of it. A person could have a hundred children and a very long life, he says, and still not be satisfied. The appetite is never full. It's better to look at what's in front of you than to keep wishing.",
+    reflect: "What is in front of your eyes right now that is good?",
+    extra: [{ about: "Family", ask: "When have you been completely content? Who was there?" }],
+  },
   7: {
     think: [
       { about: "Growing older", ask: "What do you miss about the old days? What don't you miss?" },
@@ -63,6 +87,18 @@ export default {
     reflect: "What is good about today that you might miss someday?",
     extra: [{ about: "With others", ask: "Don't take every word to heart, says verse 21. Which words could you let go of?" }],
   },
+  8: {
+    think: [
+      { about: "Hard times", ask: "What seems unfair to you that nobody can explain?" },
+      { about: "Everyday life", ask: "Whose face is bright with wisdom, or with kindness?" },
+    ],
+    title: "Nobody knows it all",
+    verse: "1",
+    quote: "A man’s wisdom brightens his face, and the sternness of his face is changed.",
+    read: "The Teacher looks at life with open eyes. Bad people sometimes get a fine funeral, and good people get what they don't deserve. He can't explain it. He believes that it will go well for those who honor God, and he says that even the wisest person can't understand it all. So enjoy the good day you've been given.",
+    reflect: "How do you live with questions that don't have answers yet?",
+    extra: [{ about: "Work", ask: "Verse 5 speaks of knowing the right time. What are you waiting for the right time to say?" }],
+  },
   9: {
     think: [
       { about: "Everyday life", ask: "What are you saving for a special day that you could use tonight?" },
@@ -74,6 +110,18 @@ export default {
     read: "Everyone dies, and the fastest runner doesn't always win. The Teacher is plain about that. So he says to eat your bread with joy, wear something nice, love the person you love, and put your whole heart into your work. Life is short, and it's a gift.",
     reflect: "Whom do you want to enjoy more while you can?",
     extra: [{ about: "With others", ask: "A poor man saved a city, and nobody remembered him (verse 15). Whom should we remember?" }],
+  },
+  10: {
+    think: [
+      { about: "Work", ask: "What would sharpening the axe mean for you: rest, training, better tools?" },
+      { about: "Everyday life", ask: "What small repair, at home or in a friendship, have you been putting off?" },
+    ],
+    title: "A sharper axe",
+    verse: "10",
+    quote: "If the axe is dull and the blade unsharpened, more strength must be exerted, but skill produces success.",
+    read: "One dead fly can spoil a whole jar of perfume, and a little foolishness can spoil a good name. The Teacher has practical advice: stay calm when the boss is angry, sharpen your axe before you chop, and fix the roof before it falls in. Watch what you say, he adds, because a little bird may repeat it.",
+    reflect: "What are you doing by force that could be done with more wisdom?",
+    extra: [{ about: "With others", ask: "What helps you stay calm when someone in charge loses their temper?" }],
   },
   11: {
     think: [
