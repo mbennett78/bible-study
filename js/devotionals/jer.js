@@ -1,5 +1,17 @@
 // Jeremiah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  18: {
+    think: [
+      { about: "Making things", ask: "What have you made that went wrong and turned into something else?" },
+      { about: "Everyday life", ask: "Clay has to stay soft to be shaped. What keeps a person that way?" },
+    ],
+    title: "In the potter's hand",
+    verse: "4",
+    quote: "But the vessel that he was shaping from the clay became flawed in his hand; so he formed it into another vessel",
+    read: "God sends Jeremiah to a workshop to watch a man at a wheel. The pot goes wrong. The potter doesn't throw the clay away. He keeps it in his hands and starts to shape it again.",
+    reflect: "What shape has your life taken that you didn't plan?",
+    extra: [{ about: "Learning", ask: "God taught Jeremiah by sending him to look at someone's work. Where have you learned by watching?" }],
+  },
   29: {
     think: [
       { about: "Where you live", ask: "Have you ever lived somewhere you didn't want to be? What made it better?" },

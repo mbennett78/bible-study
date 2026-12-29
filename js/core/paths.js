@@ -384,10 +384,12 @@ export function expandReading(r) {
   return Array.from({ length: to - from + 1 }, (_, i) => ({ book: id, chapter: from + i }));
 }
 
-// "GEN 1-11" becomes "Genesis 1–11", for showing on screen.
+// "GEN 1-11" becomes "Genesis 1–11", for showing on screen. One psalm by itself is "Psalm 90".
 export function readingLabel(r) {
   const [id, range] = r.split(" ");
-  return range ? `${BOOK_BY_ID[id].name} ${range.replace("-", "–")}` : BOOK_BY_ID[id].name;
+  if (!range) return BOOK_BY_ID[id].name;
+  const name = id === "PSA" && !range.includes("-") ? "Psalm" : BOOK_BY_ID[id].name;
+  return `${name} ${range.replace("-", "–")}`;
 }
 
 const cache = new Map();

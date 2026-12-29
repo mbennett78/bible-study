@@ -1,5 +1,17 @@
 // 2 Kings: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  4: {
+    think: [
+      { about: "Money", ask: "Have you or someone in your family ever been in debt? What did it feel like?" },
+      { about: "With others", ask: "She had to knock on every door and ask. What makes asking hard?" },
+    ],
+    title: "What do you have in the house?",
+    verse: "2",
+    quote: "Tell me, what do you have in the house?",
+    read: "A widow is about to lose her two sons to pay a debt. She says that she has nothing at all, and then she remembers a jar of oil. She's told to borrow jars from all her neighbors, and not just a few. The oil lasts as long as there are jars.",
+    reflect: "What do you have in the house that you might be overlooking?",
+    extra: [{ about: "At home", ask: "A couple in this chapter builds a small room for a traveler. Who has a place to stay with you?" }],
+  },
   5: {
     think: [
       { about: "Everyday life", ask: "When has the answer been simpler than you wanted it to be?" },
