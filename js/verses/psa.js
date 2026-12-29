@@ -249,6 +249,7 @@ export default {
         ["gill", "They \"should live by faith on Christ now.\""],
         ["moody", "It \"ends with the cry that indicated the finish of the atoning work.\""],
       ],
+      today: [{ who: "David Guzik", say: "The psalm turns from pain to praise, because God has answered. He sees this come true in Jesus, as the good news reaches every nation and the people not yet born.", url: "https://enduringword.com/bible-commentary/psalm-22/" }],
     },
   ],
   23: [
