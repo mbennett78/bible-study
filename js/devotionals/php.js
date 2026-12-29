@@ -1,5 +1,19 @@
 // Philippians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "At home", ask: "What unfinished project is waiting at your house? How do you feel when you walk past it?" },
+      { about: "Friends", ask: "Whom do you thank God for every time you think of them? Have you told them?" },
+    ],
+    title: "He will finish it",
+    verse: "6",
+    quote: "He who began a good work in you will carry it on to completion until the day of Christ Jesus.",
+    read: "This is a thank-you letter from a prisoner, and it's full of joy. Paul thinks of his friends one by one and thanks God for them. He is sure that they aren't finished yet, and also sure that they will be.",
+    reflect: "What good work in you isn't finished yet?",
+    extra: [
+      { about: "Everyday life", ask: "Paul found something good in being locked up (verse 12). What good have you seen come out of a bad place?" },
+    ],
+  },
   2: {
     think: [
       { about: "At home", ask: "Whose interests get forgotten at your house?" },

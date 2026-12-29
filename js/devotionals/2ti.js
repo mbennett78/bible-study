@@ -12,4 +12,23 @@ export default {
     reflect: "What would you do this week if you were less afraid?",
     extra: [{ about: "Friends", ask: "Paul remembers Onesiphorus, who searched hard until he found him. Who has gone out of their way for you?" }],
   },
+  4: {
+    think: [
+      { about: "Growing older", ask: "What do you hope to be able to say at the end?" },
+      { about: "Friends", ask: "Paul and Mark had a falling out, and here he calls Mark useful. Whom are you glad to have back?" },
+    ],
+    title: "Bring the cloak",
+    verse: "7",
+    quote: "I have fought the good fight, I have finished the race, I have kept the faith.",
+    read: "This may be Paul's last letter. He says that the end is near. Then he asks for his coat, because winter's coming, and for his books. He wants to see Mark again, too, the one he had once refused to travel with.",
+    reflect: "What would you ask someone to bring you?",
+    extra: [{ about: "Everyday life", ask: "“Make every effort to come to me before winter” (verse 21). Whom should you visit while you can?" }],
+    more: [
+      {
+        who: "Orange View Church of Christ",
+        what: "Faithful to the end",
+        url: "https://followthebible.com/devotional/faithful-to-the-end-2026-05-31",
+      },
+    ],
+  },
 };

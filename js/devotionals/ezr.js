@@ -24,4 +24,16 @@ export default {
     reflect: "What has stirred your heart lately?",
     extra: [{ about: "Family", ask: "If you had to choose between the place you know and a place your grandparents loved, what would pull at you?" }],
   },
+  3: {
+    think: [
+      { about: "Family", ask: "When have you been happy and sad at the same time, at a wedding or a graduation perhaps?" },
+      { about: "Growing older", ask: "What do older people remember that younger ones can't see?" },
+    ],
+    title: "Weeping and shouting",
+    verse: "13",
+    quote: "The people could not distinguish the shouts of joy from the sound of weeping",
+    read: "The foundation is laid at last. The young people cheer. The oldest ones, who remember the first temple, cry out loud. Nobody tells either group to stop. From far away it's all one sound.",
+    reflect: "What new beginning also makes you miss something?",
+    extra: [{ about: "With others", ask: "How do you make room for both when people feel differently about the same day?" }],
+  },
 };

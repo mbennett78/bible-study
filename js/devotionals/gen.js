@@ -64,6 +64,18 @@ export default {
     reflect: "If God asked you today, “Where are you?”, what would you tell Him?",
     extra: [{ about: "A closer look", ask: "Before they leave the garden, God makes clothes for them (verse 21). What do you notice about that?" }],
   },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "What helps you when you're angry and you know it?" },
+      { about: "Family", ask: "When has it been hard to be glad for a brother, a sister or a friend who did well?" },
+    ],
+    title: "My brother's keeper",
+    verse: "9",
+    quote: "Where is your brother Abel?",
+    read: "Two brothers bring gifts to God, and one goes home angry. God speaks to Cain before anything terrible happens, and asks him why he's upset. Afterward there's another question, and Cain answers it with a question of his own.",
+    reflect: "Who are you your brother's keeper for?",
+    extra: [{ about: "A closer look", ask: "God puts a mark on Cain so that nobody will kill him. What does that tell you?" }],
+  },
   6: {
     think: [
       { about: "At work", ask: "What is the longest job you've ever stuck with? What kept you going?" },
@@ -78,6 +90,30 @@ export default {
     more: [
       { who: "Orange View Church of Christ", what: "Noah", url: "https://followthebible.com/devotional/noah-obedience-in-the-face-of-ridicule" },
     ],
+  },
+  9: {
+    think: [
+      { about: "Nature", ask: "When did you last stop to look at a rainbow? Who was with you?" },
+      { about: "Everyday life", ask: "What helps you to remember a promise you've made?" },
+    ],
+    title: "A sign in the clouds",
+    verse: "13",
+    quote: "I have set My rainbow in the clouds, and it will be a sign of the covenant between Me and the earth.",
+    read: "After the flood God makes a promise, and He makes it to everybody: Noah's family, the birds, the animals and those not yet born. He says that when the bow appears He will see it and remember.",
+    reflect: "What promise are you holding on to?",
+    extra: [{ about: "A closer look", ask: "The promise includes “every living creature.” How might that change the way we look at animals?" }],
+  },
+  11: {
+    think: [
+      { about: "At work", ask: "What do people build to make a name for themselves today?" },
+      { about: "Online", ask: "We have more ways to talk than ever. When do we still not understand each other?" },
+    ],
+    title: "A name for ourselves",
+    verse: "4",
+    quote: "that we may make a name for ourselves and not be scattered over the face of all the earth.",
+    read: "The people have a new kind of brick, a big plan and a fear of being scattered. They want a tower that reaches the heavens. Genesis says that the LORD “came down” to see it. By the end they can't understand each other.",
+    reflect: "Whose name would you like to be remembered along with yours?",
+    extra: [{ about: "Languages", ask: "What word in another language do you love? What does it say that yours can't?" }],
   },
   12: {
     think: [
@@ -99,6 +135,30 @@ export default {
       },
     ],
   },
+  18: {
+    think: [
+      { about: "Everyday life", ask: "When has good news seemed too good to believe?" },
+      { about: "At the table", ask: "Abraham drops everything for people he doesn't know. When has a guest changed your day?" },
+    ],
+    title: "She laughed",
+    verse: "14",
+    quote: "Is anything too difficult for the LORD?",
+    read: "Three strangers come by in the heat of the day, and Abraham runs to feed them. Sarah is listening from the tent when they say that she'll have a son. She laughs to herself. Later she names him Isaac, which means “he laughs.”",
+    reflect: "What have you quietly stopped hoping for?",
+    extra: [{ about: "Prayer", ask: "Abraham bargains with God for a whole city. Have you ever argued with God for somebody else?" }],
+  },
+  21: {
+    think: [
+      { about: "Family", ask: "When has one person's happy news been hard for someone else?" },
+      { about: "Hard times", ask: "Have you ever found help that had been near you all along?" },
+    ],
+    title: "A well in the desert",
+    verse: "19",
+    quote: "Then God opened her eyes, and she saw a well of water.",
+    read: "There is laughter in one tent, and sorrow outside it. Hagar has been sent away with her boy and a skin of water, and the water is gone. She sits a little way off because she can't bear to watch. God asks her what's wrong.",
+    reflect: "Who may be sitting a little way off today, where nobody can see?",
+    extra: [{ about: "A closer look", ask: "God hears the boy's voice. The name Ishmael means “God hears.” When have you felt heard?" }],
+  },
   22: {
     think: [
       { about: "In your words", ask: "What questions does this chapter leave you with?" },
@@ -114,6 +174,18 @@ export default {
       { who: "Orange View Church of Christ", what: "Abraham and Isaac", url: "https://followthebible.com/devotional/abraham-the-offering-of-isaac" },
     ],
   },
+  28: {
+    think: [
+      { about: "Places", ask: "What ordinary place means more to you than anyone would guess?" },
+      { about: "Everyday life", ask: "When did you see only afterward that you hadn't been alone?" },
+    ],
+    title: "I was unaware of it",
+    verse: "16",
+    quote: "Surely the LORD is in this place, and I was unaware of it.",
+    read: "Jacob has cheated his brother, and he's running away. He sleeps on the ground with a stone under his head. That is where he dreams of a stairway, and where God makes him a promise. Nothing about the place looked special.",
+    reflect: "Where might God be right now that you haven't noticed?",
+    extra: [{ about: "Rest", ask: "Have you ever dreamed something that stayed with you? What was it?" }],
+  },
   32: {
     think: [
       { about: "Family", ask: "Is there a meeting you're dreading, or a call you've been putting off?" },
@@ -126,6 +198,18 @@ export default {
     reflect: "What hard thing left you with both a limp and a blessing?",
     extra: [{ about: "Names", ask: "Do you know why you were given your name, or what it means?" }],
   },
+  33: {
+    think: [
+      { about: "Family", ask: "Is there a meeting that you've been dreading for a long time?" },
+      { about: "Everyday life", ask: "When has something you feared turned out to be kind?" },
+    ],
+    title: "The brother he was afraid of",
+    verse: "4",
+    quote: "Esau, however, ran to him and embraced him, threw his arms around his neck, and kissed him.",
+    read: "Jacob has had twenty years to imagine this meeting. He sends presents ahead and he bows seven times. Esau has four hundred men with him, and all he does is run. Then the two of them stand there and cry.",
+    reflect: "What might it take for you to go first?",
+    extra: [{ about: "A closer look", ask: "Jacob says that seeing his brother's face is like seeing the face of God. What do you think he means?" }],
+  },
   37: {
     think: [
       { about: "Family", ask: "Where have you seen jealousy grow in a family? What started it?" },
@@ -137,6 +221,18 @@ export default {
     read: "It starts with small things: a special coat, a dream told at the wrong time, a parent's favorite. By the end of the chapter a boy has been sold, and a father is holding a torn robe and believing a lie.",
     reflect: "Is there an unkind word that you could stop before it grows?",
     extra: [{ about: "A closer look", ask: "God isn't mentioned by name in this chapter. What do you make of that?" }],
+  },
+  39: {
+    think: [
+      { about: "At work", ask: "Have you ever been blamed for something you didn't do? How did you carry it?" },
+      { about: "Everyday life", ask: "What helps you to walk away when staying would be easier?" },
+    ],
+    title: "With him in prison",
+    verse: "21",
+    quote: "the LORD was with him and extended kindness to him",
+    read: "Joseph does the right thing, and he goes to jail for it. The chapter says more than once that the LORD was with him: in a rich man's house, and again behind bars. His address changes. That doesn't.",
+    reflect: "What would you do well, even if nobody ever knew?",
+    extra: [{ about: "Thinking it through", ask: "If God was with Joseph, why was he in prison? What would you say to someone who asked that?" }],
   },
   45: {
     think: [

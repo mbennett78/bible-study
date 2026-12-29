@@ -1,5 +1,17 @@
 // 1 Samuel: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "When have people misread you when you were hurting?" },
+      { about: "Prayer", ask: "Have you ever prayed without being able to say it aloud?" },
+    ],
+    title: "Poured out",
+    verse: "15",
+    quote: "I have poured out my soul before the LORD.",
+    read: "Hannah is teased at home, and her husband means well but doesn't quite understand. When she prays, only her lips move, and the priest thinks that she's drunk. She explains herself. He listens, and he changes what he says.",
+    reflect: "What would you pour out, if you knew that you'd be heard?",
+    extra: [{ about: "With others", ask: "Eli got it wrong, and then he got it right. When have you had to take back a first impression?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "How do you know when to pay attention to something that keeps coming back to you?" },
@@ -45,5 +57,29 @@ export default {
     read: "Saul puts his own armor on David, but David isn't used to it and takes it off. He goes with what he knows: a staff, a sling and five smooth stones. And he goes in a name that isn't his own.",
     reflect: "David remembers the lion and the bear. What has helped you before that you could lean on now?",
     extra: [{ about: "Sports and movies", ask: "People love a story where the smaller one wins. Why do you think that is?" }],
+  },
+  18: {
+    think: [
+      { about: "Friends", ask: "Which friend of yours was a gift you didn't go looking for?" },
+      { about: "At work", ask: "What does jealousy sound like in your own head?" },
+    ],
+    title: "Friends",
+    verse: "1",
+    quote: "the souls of Jonathan and David were knit together, and Jonathan loved him as himself.",
+    read: "Jonathan is the king's son, and he gives his friend his own robe, his sword and his bow. His father hears the crowds singing about David and can't stand it. Two people look at the same young man, and one of them sees a friend.",
+    reflect: "Whose success could you be glad about today?",
+    extra: [{ about: "Everyday life", ask: "What have you given away that was worth more to you than money?" }],
+  },
+  24: {
+    think: [
+      { about: "Everyday life", ask: "When could you have gotten even, and you didn't?" },
+      { about: "With others", ask: "David's friends were pushing him to do it. How do you say no to people who are on your side?" },
+    ],
+    title: "In the cave",
+    verse: "10",
+    quote: "I will not lift my hand against my lord, since he is the LORD’s anointed.",
+    read: "Saul has been hunting David, and now he walks alone into the very cave where David is hiding. David's men say that this is his chance. He only cuts a corner off the robe, and even that bothers him afterward.",
+    reflect: "What small thing has your conscience been telling you about?",
+    extra: [{ about: "Thinking it through", ask: "When Saul hears what happened, he weeps. What can kindness do that winning can't?" }],
   },
 };

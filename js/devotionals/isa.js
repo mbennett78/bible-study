@@ -12,6 +12,18 @@ export default {
     reflect: "What need keeps catching your attention?",
     extra: [{ about: "A closer look", ask: "Isaiah is told that people won't listen. Would you still have said yes?" }],
   },
+  9: {
+    think: [
+      { about: "Music", ask: "What piece of music makes you think of Christmas, or of hope?" },
+      { about: "Everyday life", ask: "Which of these four names do you need most this year?" },
+    ],
+    title: "A light in the dark",
+    verse: "6",
+    quote: "And He will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.",
+    read: "Isaiah writes for people who are “walking in darkness.” He doesn't begin with an army. He begins with a child. Matthew quotes this chapter when Jesus starts to teach in Galilee, and Handel set it to music.",
+    reflect: "Where have you seen a light in a dark place?",
+    extra: [{ about: "Family", ask: "How does a new baby change a house?" }],
+  },
   40: {
     think: [
       { about: "Health", ask: "What has been tiring you out lately? Is it your body, your mind or your heart?" },
@@ -51,5 +63,32 @@ export default {
     read: "Isaiah describes a servant whom people turned away from. They thought they knew why he suffered, and they were mistaken. The New Testament writers saw Jesus in this chapter (Acts 8:32-35).",
     reflect: "What does it mean to you that he was “acquainted with grief”?",
     extra: [{ about: "A closer look", ask: "“We all like sheep have gone astray” (verse 6). Why do you think Isaiah picks sheep?" }],
+  },
+  55: {
+    think: [
+      { about: "Money", ask: "Why do we spend on things that don't satisfy? What have you bought that did?" },
+      { about: "Thinking it through", ask: "God's ways are higher than ours. Is that a comfort to you, or is it hard?" },
+    ],
+    title: "Without money",
+    verse: "8",
+    quote: "For My thoughts are not your thoughts, neither are your ways My ways",
+    read: "The chapter opens like a street seller calling out: come, everyone who is thirsty, buy without money. It ends with mountains singing and trees clapping their hands. In between, God says that His word does what He sends it to do, like rain.",
+    reflect: "What are you thirsty for?",
+    extra: [{ about: "Nature", ask: "What does it smell like where you live after it rains?" }],
+    more: [
+      { who: "Orange View Church of Christ", what: "God's plans are higher", url: "https://followthebible.com/devotional/god-s-plans-are-higher" },
+    ],
+  },
+  61: {
+    think: [
+      { about: "In the world", ask: "Who on this list do you think about most?" },
+      { about: "Hard times", ask: "Have you seen something beautiful come out of something burned down?" },
+    ],
+    title: "Beauty for ashes",
+    verse: "3",
+    quote: "to give them a crown of beauty for ashes, the oil of joy for mourning",
+    read: "In Luke 4, Jesus stands up in His hometown and reads from this page. It's a list of people He came for: the poor, the brokenhearted, captives, prisoners, those who mourn. At the end the mourners have become oaks.",
+    reflect: "What ashes would you like to trade?",
+    extra: [{ about: "Nature", ask: "Oaks take many years to grow. What in you has grown slowly and stands firm?" }],
   },
 };

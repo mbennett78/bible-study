@@ -1,5 +1,17 @@
 // Colossians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Science", ask: "What amazes you most about how the world is made?" },
+      { about: "Everyday life", ask: "Who holds things together in your family or at your work?" },
+    ],
+    title: "All things hold together",
+    verse: "17",
+    quote: "He is before all things, and in Him all things hold together.",
+    read: "Many scholars think that these lines may be from one of the earliest Christian hymns. They start before creation and go up to the stars and thrones. Paul puts them in a letter to a small church in a small town.",
+    reflect: "What feels as if it's coming apart? What would it mean for it to be held?",
+    extra: [{ about: "Thinking it through", ask: "“The image of the invisible God” (verse 15). How would you explain that in your own words?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "Which of these five would you reach for first tomorrow morning?" },
