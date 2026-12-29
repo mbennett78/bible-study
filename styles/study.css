@@ -771,7 +771,7 @@ html { background: var(--page); }
   max-width: 38em;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid #3f8f8a;
+  border-left: 4px solid var(--here);
   border-radius: 14px;
   box-shadow: 0 6px 22px rgb(0 0 0 / .14);
   font-family: var(--sans);
@@ -798,7 +798,7 @@ html { background: var(--page); }
   font-size: .8rem;
   font-weight: 700;
   color: #fff;
-  background: #3f8f8a;
+  background: var(--here-deep);
   border-radius: 999px;
   padding: 3px 9px;
 }
@@ -1201,7 +1201,7 @@ body.split-side .sp-move-pic { background: linear-gradient(currentColor, current
 .sp-line { margin: 0 12px 8px; }
 .sp-part { margin: 16px 12px 8px; font-size: 1.1rem; }
 .sp-note { padding: 8px 12px 10px; margin: 0 0 6px; border-radius: 12px; border-left: 4px solid transparent; }
-.sp-note.is-now { border-left-color: #3f8f8a; background: color-mix(in srgb, #3f8f8a 10%, var(--surface)); }
+.sp-note.is-now { border-left-color: var(--here); background: color-mix(in srgb, var(--here) 10%, var(--surface)); }
 .sp-note h3 { margin: 0 0 4px; font-size: 1.06rem; line-height: 1.35; }
 .sp-ref {
   min-height: 36px;
@@ -1377,7 +1377,7 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 :is(.dv-extra, .dv-keep) > summary { display: list-item !important; min-height: 44px; padding: 10px 0; list-style: disclosure-closed inside !important; color: var(--accent); font-weight: 700; cursor: pointer; }
 :is(.dv-extra, .dv-keep)[open] > summary { list-style-type: disclosure-open !important; }
 .dv-row [role="status"] { margin-right: auto; color: var(--muted); font-size: .92rem; }
-.dv-trash { min-height: 44px; padding: 6px 12px; border: 0; background: none; color: #9b3b2e; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.dv-trash { min-height: 44px; padding: 6px 12px; border: 0; background: none; color: color-mix(in srgb, #c0503f 70%, var(--text)); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
 .dv-row .wr-gone { min-height: 44px; border-radius: 999px; }
 .dv-q .wr-undo { position: static; }
 .dv-read { margin: 22px 0 0; padding: 16px; border-radius: 14px; background: var(--accent-soft); }

@@ -1,6 +1,7 @@
-// The Devotional under each chapter: a few questions and a short reading, for one person or a group.
-// Any question can be answered, skipped or just talked about; nothing has to be typed. It shows in two
-// places: the card below Quick check, and the split screen.
+// The Devotional: a few questions and a short reading, for one person or a group. Any question can be
+// answered, skipped or just talked about; nothing has to be typed. It shows in three places: the card below
+// Quick check, the split screen, and the Bible study page (js/screens/study-devotionals.js), which also has
+// one for each part of a study. "ref" below is a chapter ("RUT.2") or one of those parts ("part:land").
 //
 // The card turns soft yellow once it's started and soft green when it's finished: every question
 // answered or skipped, or "I've finished" tapped.
@@ -8,7 +9,13 @@
 // Answers save by themselves as journal-style entries of their own kind ("devotion"), one for each
 // question, so they back up and sync like everything else. The journal passcode covers them. They stay
 // out of the Journal and Notes lists unless someone adds a copy there.
-import { devotionalFor, loadDevotionals, studyGuide } from "../content/devotionals.js";
+import {
+  chapterOf,
+  devotionalAt,
+  devotionalFor,
+  loadDevotionals,
+  studyGuide,
+} from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { undoLine } from "./delete-line.js";
@@ -25,12 +32,20 @@ const answerId = (ref, ask) => {
   return `dv-${ref}-${h.toString(36)}`;
 };
 
-// Everything answered on one chapter, in the order it was first written.
-const answersOn = (ref) =>
+// Everything answered on one devotional, in the order it was first written.
+export const answersOn = (ref) =>
   store
     .allEntries()
-    .filter((e) => e.kind === "devotion" && e.ref === ref)
+    .filter((e) => e.kind === "devotion" && (e.part || e.ref) === ref)
     .reverse();
+
+// What every saved answer says about where it belongs. An answer about a part of a study is also filed under
+// the chapter its verse is from, so the lists of notes can name a passage.
+const filedUnder = (ref) => ({
+  kind: "devotion",
+  ref: chapterOf(ref),
+  ...(ref.startsWith("part:") ? { part: ref } : {}),
+});
 
 /* ----- Skipped, started, finished ----- */
 
@@ -40,12 +55,12 @@ const markId = (ref) => `dv-${ref}-marks`;
 const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref)) });
 const setMarks = (ref, changes) => {
   const { skipped, done } = { ...marksOn(ref), ...changes };
-  store.saveEntry(markId(ref), { kind: "devotion", ref, skipped, done });
+  store.saveEntry(markId(ref), { ...filedUnder(ref), skipped, done });
 };
 
-// "done", "started", or "" for a chapter's devotional. The questions behind "More questions" aren't
-// needed to finish.
-function statusOf(ref, d) {
+// "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
+export function statusOf(ref) {
+  const d = devotionalAt(ref);
   const { skipped, done } = marksOn(ref),
     answered = answersOn(ref).map((e) => e.id);
   if (done) return "done";
@@ -105,8 +120,8 @@ const ENDING = `<p class="dv-done" role="status" hidden><b>✓ Finished</b><butt
 
 // Brings the end of the page up to date without drawing it again. Leaving a box to tap a button saves the
 // answer first, and a button replaced in the middle of that tap would never hear it.
-function showEnding(host, ref, d) {
-  const done = statusOf(ref, d) === "done",
+function showEnding(host, ref) {
+  const done = statusOf(ref) === "done",
     end = host.querySelector(".dv-end");
   end.querySelector(".dv-done").hidden = !done;
   end.querySelector(".dv-finish").hidden = done;
@@ -116,7 +131,7 @@ function showEnding(host, ref, d) {
 // The whole devotional for one chapter. "close" adds a row on top with Quick check and an ✕, for the card
 // under the chapter; the split screen has its own.
 function devotionalHtml(ref, d, { close, locked }) {
-  const asks = [...d.think.map((x) => x.ask), d.reflect, ...d.extra.map((x) => x.ask)].map((ask) =>
+  const asks = [...d.think.map((x) => x.ask), d.reflect, ...(d.extra || []).map((x) => x.ask)].map((ask) =>
     answerId(ref, ask),
   );
   // A question that has been changed since they answered it: their answer still shows, with the old words.
@@ -133,22 +148,25 @@ function devotionalHtml(ref, d, { close, locked }) {
     ${locked ? `<div data-dv-lock></div>` : ""}
     ${d.think.map(show).join("")}
     <div class="dv-read"><h3>${esc(d.title)}</h3>
-      <blockquote>“${esc(d.quote)}” <cite>${esc(keyRef(ref).name)}:${esc(d.verse)}, BSB</cite></blockquote>
+      <blockquote>“${esc(d.quote)}” <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
       <p>${esc(d.read)}</p></div>
     ${show({ about: "To reflect on", ask: d.reflect })}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
-    <details class="dv-extra"><summary>More questions, if you'd like them</summary>${d.extra.map(show).join("")}
-      <p class="dv-more"><b>Go further:</b> ${[...(d.more || []), studyGuide(keyRef(ref).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
+    <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
+      <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
       <p class="dv-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></details>
     <div class="dv-end">${locked ? "" : ENDING}</div>`;
 }
 
 /* ----- Making it work ----- */
 
-// Puts a chapter's devotional ("RUT.2") inside an element, and connects it.
-export function drawDevotional(host, ref, { close = false } = {}) {
-  const { book, chapter } = keyRef(ref),
-    d = devotionalFor(book, chapter);
+const drawnWith = new WeakMap(); // each place one is showing -> how it was asked for, to draw it again
+
+// Puts a devotional ("RUT.2" or "part:land") inside an element, and connects it. "onChange" is told when
+// something is answered, skipped, finished or deleted.
+export function drawDevotional(host, ref, { close = false, onChange = () => {} } = {}) {
+  const d = devotionalAt(ref);
+  drawnWith.set(host, { close, onChange });
   host.classList.add("devotional");
   host.dataset.devotional = ref;
   if (!d) {
@@ -165,13 +183,17 @@ export function drawDevotional(host, ref, { close = false } = {}) {
   host.querySelector('[data-dv="close"]')?.addEventListener("click", closeCard);
   // "redraw" shows a skip, a finish or a delete everywhere the devotional is showing.
   const redraw = () => {
-    drawDevotional(host, ref, { close });
-    showHint();
+    drawDevotional(host, ref, { close, onChange });
+    changed();
   };
-  host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(host, ref, d, q, redraw));
+  const changed = () => {
+    showHint();
+    onChange();
+  };
+  host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(host, ref, q, redraw, changed));
   if (locked) return;
   wireEnding(host, ref, redraw);
-  showEnding(host, ref, d);
+  showEnding(host, ref);
 }
 
 // Connects the end of the page: finishing, copying, and deleting every answer at once.
@@ -210,7 +232,7 @@ function wireEnding(host, ref, redraw) {
 }
 
 // Connects one question: writing, skipping, and deleting with Undo.
-function wireAnswer(host, ref, d, q, redraw) {
+function wireAnswer(host, ref, q, redraw, changed) {
   const id = q.dataset.answer;
   const skip = (on) => () => {
     keepAnswers();
@@ -241,8 +263,8 @@ function wireAnswer(host, ref, d, q, redraw) {
   // Nothing is drawn again while they type, so the keyboard stays where it is.
   const refresh = () => {
     sure(false);
-    showEnding(host, ref, d);
-    showHint();
+    showEnding(host, ref);
+    changed();
   };
   q.querySelector("[data-dv-write]").addEventListener("click", () => {
     writing(true);
@@ -252,7 +274,7 @@ function wireAnswer(host, ref, d, q, redraw) {
     row.querySelector("[role=status]").textContent = "Saving…";
     saveSoon(() => {
       const text = box.value.trim();
-      if (text) store.saveEntry(id, { kind: "devotion", ref, title: ask, text });
+      if (text) store.saveEntry(id, { ...filedUnder(ref), title: ask, text });
       else if (store.entry(id)) store.deleteEntry(id);
       row.querySelector("[role=status]").textContent = text ? "Saved ✓" : "Saves by itself";
       refresh();
@@ -302,8 +324,10 @@ function copyAnswers(host, ref, kind) {
   if (was && was.text !== was.copied) id += `-${Date.now().toString(36)}`;
   store.saveEntry(id, {
     kind,
-    ref,
-    title: `${keyRef(ref).name} devotional`,
+    ref: chapterOf(ref),
+    title: ref.startsWith("part:")
+      ? `${devotionalAt(ref).title} (devotional)`
+      : `${keyRef(ref).name} devotional`,
     text,
     copied: text,
     ...(kind === "day" ? { opener: "My Reflection" } : {}),
@@ -325,7 +349,7 @@ function showHint() {
     ref = `${book}.${chapter}`,
     d = devotionalFor(book, chapter);
   if (!d) return;
-  const status = statusOf(ref, d),
+  const status = statusOf(ref),
     n = journalLocked() ? 0 : answersOn(ref).length,
     saved = n ? ` · ${n} answer${n === 1 ? "" : "s"} saved` : "";
   $("#devotionBox").dataset.status = status;
@@ -343,9 +367,9 @@ function closeCard() {
   $("#devotionBox").scrollIntoView({ block: "center" });
 }
 
-// Draws the card for the chapter being read, and the split screen's copy when that is showing. Called
-// whenever the chapter changes, or something they've written does.
-export function renderDevotional() {
+// Draws the card for the chapter being read, and every other copy that is showing. Called whenever the chapter
+// changes, or something they've written does. "except" is a copy to leave alone, because they're writing in it.
+export function renderDevotional({ except } = {}) {
   keepAnswers();
   const { book, chapter } = store.get("last"),
     ref = `${book}.${chapter}`,
@@ -353,9 +377,9 @@ export function renderDevotional() {
   $("#devotionBox").hidden = !ready;
   if ($("#devotionInner").dataset.devotional !== ref) $("#devotionBox").open = false;
   if (ready) drawDevotional($("#devotionInner"), ref, { close: true });
-  document
-    .querySelectorAll(".split-pane [data-devotional]")
-    .forEach((host) => drawDevotional(host, host.dataset.devotional));
+  document.querySelectorAll(":is(.split-pane, #pathView) [data-devotional]").forEach((host) => {
+    if (host !== except) drawDevotional(host, host.dataset.devotional, drawnWith.get(host));
+  });
   showHint();
   // The first chapter opened in a book: its devotionals are still on their way.
   if (!ready)

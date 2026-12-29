@@ -17,4 +17,17 @@ export default {
       },
     ],
   },
+  3: {
+    think: [
+      { about: "Everyday life", ask: "What is something small that somebody said that changed your direction?" },
+      { about: "Online", ask: "How far can a few words travel now? Have you ever wished that you could get some back?" },
+    ],
+    title: "A small spark",
+    verse: "5",
+    quote: "Consider how small a spark sets a great forest ablaze.",
+    read: "James uses one picture after another for the tongue: a bit in a horse's mouth, a rudder, a spark, a spring. All of them are small things that steer or change something large. He says the same mouth can bless and curse.",
+    reflect: "Is there a fire that you could help to put out?",
+    extra: [{ about: "With others", ask: "James says that wisdom from above is peace-loving and gentle (verse 17). Who sounds like that to you?" }],
+    more: [{ who: "Orange View Church of Christ", what: "Taming the tongue", url: "https://followthebible.com/devotional/taming-the-tongue" }],
+  },
 };

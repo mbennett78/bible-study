@@ -13,4 +13,21 @@ export default {
     reflect: "Who could you share a meal with this month?",
     extra: [{ about: "Language", ask: "Everyone heard in the language they grew up with. What words or sayings feel like home to you?" }],
   },
+  17: {
+    think: [
+      { about: "Thinking it through", ask: "What questions about God do people around you ask, or wish they could?" },
+      { about: "With others", ask: "Paul looked carefully before he spoke. How do you learn what matters to another person?" },
+    ],
+    title: "Looking at what people love",
+    verse: "27",
+    quote: "God intended that they would seek Him and perhaps reach out for Him and find Him, though He is not far from each one of us.",
+    read: "Paul walks around Athens, and he's troubled by what he sees. When he speaks, he begins with something of theirs: an altar “to an unknown god.” He quotes their own poets. Some laugh, some want to hear more, and a few believe.",
+    reflect: "When has God seemed “not far” from you?",
+    extra: [
+      {
+        about: "Reading",
+        ask: "The people of Berea checked for themselves to see if what they'd been told was true (verse 11). What have you looked into for yourself?",
+      },
+    ],
+  },
 };

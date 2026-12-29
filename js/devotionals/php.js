@@ -1,5 +1,18 @@
 // Philippians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "At home", ask: "Whose interests get forgotten at your house?" },
+      { about: "At work", ask: "What would change if everyone did “nothing out of selfish ambition”?" },
+    ],
+    title: "The other person's side",
+    verse: "4",
+    quote: "Each of you should look not only to your own interests, but also to the interests of others.",
+    read: "To show what humility looks like, Paul tells the story of Jesus, who emptied Himself and became a servant. Many scholars think that he may be quoting an early hymn. Afterward he talks about two friends, Timothy and Epaphroditus, who live this way.",
+    reflect: "Who has put you first? What did it cost them?",
+    extra: [{ about: "Everyday life", ask: "“Do everything without complaining or arguing” (verse 14). Could you go a day? What would be hardest?" }],
+    more: [{ who: "Orange View Church of Christ", what: "Growing in humility", url: "https://followthebible.com/devotional/growing-in-humility" }],
+  },
   4: {
     think: [
       {
@@ -12,10 +25,7 @@ export default {
         },
         ask: "Paul names worry, and then gives it somewhere to go. What do you usually do with yours? Who could you talk to?",
       },
-      {
-        about: "Everyday life",
-        ask: "Look back at what you watched, read and listened to this week. How much of it would fit the list in verse 8?",
-      },
+      { about: "Everyday life", ask: "Look back at what you watched, read and listened to this week. How much of it would fit the list in verse 8?" },
     ],
     title: "Something he learned",
     verse: "11",

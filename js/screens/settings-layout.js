@@ -203,7 +203,7 @@ const CHOICES = {
 };
 
 // Write each part's current choice in its title bar.
-export function showChoices() {
+function showChoices() {
   document.querySelectorAll("#view-settings [data-now]").forEach((line) => {
     line.dataset.first ??= line.textContent;
     line.textContent = CHOICES[line.dataset.now]() || line.dataset.first;

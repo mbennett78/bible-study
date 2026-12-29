@@ -22,6 +22,8 @@
   --accent-soft: #e5ede6;
   --warm: #c9826b; /* hearts, celebrations */
   --gold: #c8a55a;
+  --here: #3f8f8a; /* marks the verse someone is on, and its note */
+  --here-deep: #2f7773; /* the same, dark enough for white words */
   --verse: #9aa39b;
   --reading-size: 19px;
   --schoolbook: "Schoolbook", "Century Schoolbook", Georgia, serif; /* notes, on screen and on paper */
