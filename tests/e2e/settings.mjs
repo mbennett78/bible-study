@@ -121,7 +121,7 @@ try {
   );
   check(
     "each part has a title and shows its current choice",
-    parts.length === 5 && parts.every(([t, now]) => t && now) && /^Size \d+/.test(parts[1][1]),
+    parts.length === 6 && parts.every(([t, now]) => t && now) && /^Size \d+/.test(parts[1][1]),
     JSON.stringify(parts),
   );
   // Done and ✕ on Appearance.

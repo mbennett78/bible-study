@@ -21,7 +21,19 @@ const base = {
   merryChristmas: true,
   last: { book: "JHN", chapter: 1, v: 1 },
   entries: {
-    e1: { id: "e1", kind: "note", at: 1767000000000, text: "A note about John 3:16 and Romans 8:28." },
+    e1: {
+      id: "e1",
+      kind: "note",
+      created: "2026-10-01T12:00:00Z",
+      text: "A note about John 3:16 and Romans 8:28.",
+    },
+    e2: {
+      id: "e2",
+      kind: "lesson",
+      created: "2026-11-01T12:00:00Z",
+      title: "A lesson",
+      text: `## Read\n\nJohn 3:16\n\n${"Words to teach from. ".repeat(80)}`,
+    },
   },
 };
 const SIZES = [
@@ -54,6 +66,23 @@ const POPUPS = [
       await tap(p, "#view-notes [data-written]");
     },
     ".written-sheet",
+  ],
+  [
+    "presenting a lesson",
+    async (p) => {
+      await view(p, "teaching");
+      await tap(p, "[data-present]");
+    },
+    ".teach-sheet",
+  ],
+  [
+    "adding to a lesson",
+    async (p) => {
+      await view(p, "teaching");
+      await p.evaluate(() => document.querySelector("[data-lesson]")?.click()); // it stays open after
+      await tap(p, "[data-add-content]");
+    },
+    ".add-sheet",
   ],
   ["find a verse", (p) => tap(p, "#findTop"), ".find-sheet"],
   [

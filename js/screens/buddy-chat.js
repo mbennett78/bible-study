@@ -29,6 +29,7 @@ import { versionList } from "./bible-versions.js";
 import { buddy, buddyName, buddySpeak, studyMs } from "./buddy-visits.js";
 import { quest } from "./games.js";
 import { revealSetting } from "./settings-layout.js";
+import { isOff } from "./toolbar.js";
 import { explainMic, hush, micTrouble } from "./microphone.js";
 import { railMode, showView } from "./navigation.js";
 import { goToPlace } from "./place.js";
@@ -36,6 +37,14 @@ import { loadPlaces } from "./places.js";
 import { notesFor, openChapter } from "./reader.js";
 import { refButton, scanRefs } from "./scripture-links.js";
 import { easterOf } from "./seasonal-prayers.js";
+
+// A place whose toolbar button was taken off: he says how to put it back, not to tap it.
+const noteIfOff = (place) => {
+  const id = place.go.includes("data-open-games") ? "games" : place.go;
+  if (!isOff(id)) return place;
+  const say = `${place.where} isn't on your toolbar right now. You can put it back in Settings, under Appearance, Toolbar buttons.`;
+  return { ...place, say: `${say} Or I can take you there.` };
+};
 
 // The chat uses only the family's shared Bible helper, paid for by the family's prepaid AI credits
 // with a monthly limit (supabase/functions/study-partner). Nobody is sent off to other AI sites.
@@ -504,7 +513,7 @@ export async function sendChat() {
     return;
   }
   // "Where do I change the text size?": he answers and offers to show them the spot.
-  const how = guideAnswer(q, PLACES.filter(placeFits));
+  const how = guideAnswer(q, PLACES.filter(placeFits).map(noteIfOff));
   if (how) {
     const row = chatBubble("them", how.say);
     buddySpeak(how.say);

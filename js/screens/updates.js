@@ -5,6 +5,7 @@ import { gamePlaying } from "./games.js";
 import { showView, typingField } from "./navigation.js";
 import { reader } from "./read-aloud.js";
 import { sermonPlaying } from "./sermon-player.js";
+import { teachingNow } from "./teaching-view.js";
 import { tourAt } from "./tour.js";
 import { filmPlaying } from "./video-tours.js";
 
@@ -43,7 +44,7 @@ function goHomeQuietly() {
 
 export function initUpdates() {
   watchAway({
-    inUse: () => reader.playing || sermonPlaying() || filmPlaying(),
+    inUse: () => reader.playing || sermonPlaying() || teachingNow() || filmPlaying(),
     onQuiet: switchVersion,
     onHome: goHomeQuietly,
   });
