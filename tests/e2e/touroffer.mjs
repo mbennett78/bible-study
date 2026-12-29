@@ -1,5 +1,6 @@
-// After setup, new people are asked once whether they'd like a tour. Later asks one more time, the next
-// time the app opens. Yes, No, or a second Later, and it never asks again.
+// After setup, new people are offered a short video, once. When it's over, closed or skipped, they're asked
+// whether they'd like a tour. Later asks one more time, the next time the app opens. Yes, No, or a second
+// Later, and it never asks again.
 // Run: node tests/e2e/touroffer.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
@@ -7,7 +8,21 @@ const site = await serve();
 const browser = await chromium.launch();
 let stopped = null;
 
-const asking = (p) => p.locator("#tourOffer[open]").isVisible();
+const asking = (p) => p.locator("#tourOffer[open] [data-tour-yes]").isVisible();
+const offering = (p) => p.locator("#tourOffer[open] [data-video-watch]").isVisible();
+const watching = (p) => p.locator(".film-sheet[open] video").isVisible();
+// Every answer is on the screen and big enough to tap.
+const inReach = (p, count) =>
+  p.$$eval(
+    "#tourOffer button:not(.dlg-x)",
+    (all, n) =>
+      all.length === n &&
+      all.every((b) => {
+        const r = b.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight && r.height >= 44;
+      }),
+    count,
+  );
 const tap = (p, sel) => p.click(sel, { timeout: 5000 });
 const settle = (p) => p.waitForTimeout(500);
 
@@ -48,6 +63,7 @@ try {
   for (const [size, viewport] of [
     ["small phone", { width: 320, height: 568 }],
     ["phone", { width: 390, height: 844 }],
+    ["phone sideways", { width: 844, height: 390 }],
     ["iPad", { width: 774, height: 1032 }],
     ["computer", { width: 1280, height: 800 }],
   ]) {
@@ -55,25 +71,17 @@ try {
 
     // Later, twice
     let p = await open(viewport, null);
-    says("nothing asks during setup", !(await asking(p)));
+    says("nothing asks during setup", !(await asking(p)) && !(await offering(p)));
     await finishSetup(p);
-    says("finishing setup asks about a tour", await asking(p));
-    says(
-      "all three answers are on the screen",
-      await p.$$eval(
-        "#tourOffer button:not(.dlg-x)",
-        (all) =>
-          all.length === 3 &&
-          all.every((b) => {
-            const r = b.getBoundingClientRect();
-            return r.top >= 0 && r.bottom <= innerHeight && r.height >= 44;
-          }),
-      ),
-    );
+    says("finishing setup offers the video first", (await offering(p)) && !(await asking(p)));
+    says("Watch and Skip are on the screen", await inReach(p, 2));
+    await tap(p, "[data-video-skip]");
+    says("Skip goes on to the tour question", (await asking(p)) && !(await watching(p)));
+    says("all three answers are on the screen", await inReach(p, 3));
     await tap(p, "[data-tour-later]");
     says("Later puts it away", !(await asking(p)));
     await reopen(p);
-    says("it asks once more the next time", await asking(p));
+    says("it asks once more the next time, without the video", (await asking(p)) && !(await offering(p)));
     await tap(p, "[data-tour-later]");
     says(
       "a second Later says where the tour is",
@@ -89,11 +97,23 @@ try {
     // Yes
     p = await open(viewport, null);
     await finishSetup(p);
+    await tap(p, "[data-video-watch]");
+    says("Watch plays the video", await watching(p));
+    says(
+      "the study Bible's video, for this look",
+      /main\.mp4/.test(await p.getAttribute(".film-sheet video", "src")),
+    );
+    says("nothing else is in the way of it", !(await p.locator("#tourOffer[open]").count()));
+    await tap(p, ".film-sheet .ws-close");
+    await settle(p);
+    says("✕ on the video goes on to the tour question", (await asking(p)) && !(await watching(p)));
     await tap(p, "[data-tour-yes]");
     says("Yes starts the tour", await p.locator(".tour-card").isVisible());
     says(
       "the first stop says where the buttons are",
-      (await p.textContent("#tourText")).includes(viewport.width >= 700 ? "down the side" : "at the bottom"),
+      (await p.textContent("#tourText")).includes(
+        viewport.width >= 700 && viewport.height >= 500 ? "down the side" : "at the bottom",
+      ),
     );
     for (let i = 0; i < 6; i += 1) await tap(p, "#tourNext");
     says("the tour ends on Home", (await p.getAttribute("body", "data-view")) === "home");
@@ -104,6 +124,11 @@ try {
     // No, on the first question
     p = await open(viewport, null);
     await finishSetup(p);
+    await tap(p, "[data-video-watch]");
+    await tap(p, "[data-film-other]");
+    await tap(p, "[data-film-done]");
+    await settle(p);
+    says("Done, after the other video, goes on to the tour question", await asking(p));
     await tap(p, "[data-tour-no]");
     await reopen(p);
     says("after No it never asks again", !(await asking(p)));
@@ -113,6 +138,9 @@ try {
     p = await open(viewport, null);
     await finishSetup(p);
     await tap(p, "#tourOffer .dlg-x");
+    await settle(p);
+    says("closing the video's offer with ✕ goes on to the tour question", await asking(p));
+    await tap(p, "#tourOffer .dlg-x");
     await reopen(p);
     says("closing it with ✕ asks once more", await asking(p));
     await tap(p, "[data-tour-no]");
@@ -121,13 +149,59 @@ try {
     await p.context().close();
   }
 
+  // The For kids look has its own video
+  let p = await open({ width: 390, height: 844 }, { name: "Mary", style: "animated", lookPicked: true });
+  if (!(await p.locator("#setup[open]").count())) await p.click("#homeSetupGo");
+  await finishSetup(p);
+  await tap(p, "[data-video-watch]");
+  check(
+    "For kids look: plays the kids' video",
+    /kids\.mp4/.test(await p.getAttribute(".film-sheet video", "src")),
+  );
+  await p.keyboard.press("Escape");
+  await settle(p);
+  check("For kids look: Escape goes on to the tour question", await asking(p));
+  await p.context().close();
+
+  // The video won't load: closing it still goes on
+  p = await open({ width: 390, height: 844 }, null);
+  await p.context().route("**/*.mp4", (r) => r.abort());
+  await finishSetup(p);
+  await tap(p, "[data-video-watch]");
+  await settle(p);
+  check("no video: it says so", await p.isVisible("#filmTrouble"));
+  await tap(p, "[data-film-done]");
+  await settle(p);
+  check("no video: and goes on to the tour question", await asking(p));
+  await p.context().close();
+
+  // No internet at all: straight to the tour question
+  p = await open({ width: 390, height: 844 }, null);
+  await p.context().setOffline(true);
+  await finishSetup(p);
+  check("no internet: only the tour question", (await asking(p)) && !(await offering(p)));
+  await p.context().close();
+
+  // The app was put away while the video was on offer
+  p = await open({ width: 390, height: 844 }, null);
+  await finishSetup(p);
+  await reopen(p);
+  check(
+    "closed in the middle: the tour question comes next, not the video",
+    (await asking(p)) && !(await offering(p)),
+  );
+  await tap(p, "[data-tour-later]");
+  await reopen(p);
+  check("closed in the middle: and Later still asks once more", await asking(p));
+  await p.context().close();
+
   // Someone who set the app up before this question existed
-  const p = await open({ width: 390, height: 844 }, { name: "Mary", setup: { done: true } });
-  check("people already set up are never asked", !(await asking(p)));
+  p = await open({ width: 390, height: 844 }, { name: "Mary", setup: { done: true } });
+  check("people already set up are never asked", !(await asking(p)) && !(await offering(p)));
   await tap(p, "#gearBtn, .tabbar [data-view=settings]").catch(() => {});
   await p.evaluate(() => document.querySelector("[data-s-open]").click());
   await finishSetup(p);
-  check("not even after going through setup again", !(await asking(p)));
+  check("not even after going through setup again", !(await asking(p)) && !(await offering(p)));
 } catch (e) {
   stopped = e;
 } finally {
