@@ -1,5 +1,29 @@
 // Jeremiah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "When have you been told, or told yourself, that you were too young or too old?" },
+      { about: "Identity", ask: "What do you think it means to be known before you were born?" },
+    ],
+    title: "Too young",
+    verse: "5",
+    quote: "Before I formed you in the womb I knew you",
+    read: "God calls Jeremiah, and Jeremiah says that he's only a child and can't speak. God has heard that one before. He touches his mouth and tells him not to be afraid. He asks him what he sees, and Jeremiah sees an almond branch, the first tree to wake up in spring.",
+    reflect: "What excuse would you have given?",
+    extra: [{ about: "Learning", ask: "God starts by asking him what he sees. What do you see right now that others may be missing?" }],
+  },
+  17: {
+    think: [
+      { about: "Nature", ask: "What plant have you kept alive for a long time? What does it need?" },
+      { about: "Hard questions", ask: "“The heart is deceitful above all things” (verse 9). How do you check your own heart?" },
+    ],
+    title: "Roots",
+    verse: "8",
+    quote: "He is like a tree planted by the waters that sends out its roots toward the stream.",
+    read: "Jeremiah puts two plants side by side: a dry shrub in the desert and a tree by a stream. The heat comes to both. The tree isn't afraid of it, because of something that nobody can see from above the ground.",
+    reflect: "Where do your roots go for water?",
+    extra: [{ about: "Hard times", ask: "What got you through your driest year?" }],
+  },
   18: {
     think: [
       { about: "Making things", ask: "What have you made that went wrong and turned into something else?" },
@@ -24,5 +48,17 @@ export default {
     read: "Many people know verse 11, about a future and a hope. It comes from a letter to people who had been taken from home and wouldn't be going back for seventy years. Build houses, the letter says. Plant gardens. Pray for the city you didn't choose.",
     reflect: "How does it feel to hear verse 11 as a promise made to people who had a long wait ahead?",
     extra: [{ about: "With others", ask: "Letters mattered to people far from home. Who would be glad to hear from you?" }],
+  },
+  31: {
+    think: [
+      { about: "Everyday life", ask: "What is written on your heart that nobody had to make you learn?" },
+      { about: "Family", ask: "Rachel is weeping for her children (verse 15). Who weeps for children today, and who comforts them?" },
+    ],
+    title: "Written on the heart",
+    verse: "33",
+    quote: "I will put My law in their minds and inscribe it on their hearts.",
+    read: "Jeremiah wrote a lot of hard things, and in the middle of them is this. God says that He has loved them with an everlasting love. He promises something new, and He says that He'll remember their sins no more. Hebrews quotes this passage at length.",
+    reflect: "What would it be like to have something “remembered no more”?",
+    extra: [{ about: "Thinking it through", ask: "What is the difference between a rule on paper and one in your heart?" }],
   },
 };

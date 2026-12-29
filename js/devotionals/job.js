@@ -24,6 +24,18 @@ export default {
     reflect: "How would you finish the sentence, “But I know...”?",
     extra: [{ about: "Everyday life", ask: "If you could have one sentence cut in stone, what would it say?" }],
   },
+  28: {
+    think: [
+      { about: "At work", ask: "What do you know how to find, fix or make that few other people can?" },
+      { about: "Online", ask: "What is the difference between having information and being wise?" },
+    ],
+    title: "Where is wisdom?",
+    verse: "12",
+    quote: "But where can wisdom be found, and where does understanding dwell?",
+    read: "Job describes miners hanging from ropes in the dark, looking for silver and sapphires. People can find almost anything, he says. He's sure of one thing that nobody has ever dug up. It can't be bought, either.",
+    reflect: "Who is the wisest person you've known? How could you tell?",
+    extra: [{ about: "In your words", ask: "Read the last verse. How would you say it to a friend?" }],
+  },
   38: {
     think: [
       { about: "Nature", ask: "What in nature makes you feel small, in a good way?" },

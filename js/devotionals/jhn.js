@@ -27,6 +27,16 @@ export default {
     reflect: "Where has the best come later than you expected?",
     extra: [
       { about: "Thinking it through", ask: "In the same chapter Jesus turns over tables in the temple. How do you put those two scenes together?" },
+      {
+        about: "What was found",
+        blip: {
+          text: "In Jerusalem, archaeologists found a cave where people carved cups and bowls from soft stone about 2,000 years ago. Under the purity laws, stone stayed clean when pottery might not.",
+          from: "The Times of Israel",
+          date: "February 2026",
+          url: "https://www.timesofisrael.com/tailing-looters-archaeologists-find-2000-year-old-stone-vessel-factory-in-jerusalem/",
+        },
+        ask: "The water at Cana stood in six stone jars (verse 6). What everyday thing in your kitchen says something about what you believe?",
+      },
     ],
   },
   3: {
@@ -57,6 +67,18 @@ export default {
     read: "Jesus is tired, and He sits down by a well at noon. He starts by asking a favor of a woman whom others would have avoided. It becomes one of the longest talks with Him in the Gospels. She leaves her water jar behind and runs to tell the town.",
     reflect: "What are you thirsty for that water can't fix?",
     extra: [{ about: "A closer look", ask: "She says that He told her everything she ever did, and she sounds glad. Why might that be good news?" }],
+  },
+  5: {
+    think: [
+      { about: "Health", ask: "Why might someone find that question hard to answer?" },
+      { about: "With others", ask: "“I have no one to help me.” Who near you might say that?" },
+    ],
+    title: "Do you want to get well?",
+    verse: "6",
+    quote: "Do you want to get well?",
+    read: "The man has been sick for thirty-eight years. The question sounds almost strange. He doesn't say yes. He explains why it hasn't worked: he has no one to help him into the pool. Jesus doesn't use the pool.",
+    reflect: "How would you answer, if He asked you?",
+    extra: [{ about: "Everyday life", ask: "What habit or story about yourself have you carried for years?" }],
   },
   6: {
     think: [
@@ -178,6 +200,35 @@ export default {
       {
         about: "A closer look",
         ask: "The gardener prunes branches that are already bearing fruit (verse 2). When has losing something helped you grow?",
+      },
+    ],
+  },
+  17: {
+    think: [
+      { about: "Prayer", ask: "How does it feel to think that Jesus prayed for you?" },
+      { about: "With others", ask: "He asks that they may be one. What brings believers together, even when they don't agree about everything?" },
+    ],
+    title: "He prayed for you",
+    verse: "21",
+    quote: "that all of them may be one, as You, Father, are in Me, and I am in You.",
+    read: "On His last night Jesus prays, and we get to listen. He prays for the friends in the room. Then He prays for those who will believe because of what they say. If that is you, then you're in this prayer.",
+    reflect: "What would you ask for the people you love, if you had one night left?",
+    extra: [{ about: "Everyday life", ask: "Whom could you be “one” with, that you've been keeping at a distance?" }],
+  },
+  19: {
+    think: [
+      { about: "Family", ask: "Even then He was thinking of His mother. Who looks after the people you love?" },
+      { about: "In your words", ask: "What do you think was finished?" },
+    ],
+    title: "It is finished",
+    verse: "30",
+    quote: "It is finished.",
+    read: "John was there. He remembers the seamless robe, the sour wine, the garden nearby. He remembers that Jesus looked down and made sure that His mother would have someone to look after her. Then come three words in English, and only one in Greek.",
+    reflect: "What are you still trying to finish that He may have done already?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Joseph and Nicodemus had kept their faith a secret, and now they step forward. What brings people out into the open?",
       },
     ],
   },

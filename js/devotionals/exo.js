@@ -106,6 +106,23 @@ export default {
       { about: "Everyday life", ask: "The people were thirsty and asked, “Is the LORD among us or not?” (verse 7). When have you wondered that?" },
     ],
   },
+  18: {
+    think: [
+      { about: "At work", ask: "What are you doing that somebody else could do?" },
+      { about: "Family", ask: "Have you ever had good advice from an in-law? Did you take it?" },
+    ],
+    title: "You will wear yourself out",
+    verse: "18",
+    quote: "the task is too heavy for you. You cannot handle it alone.",
+    read: "Moses sits from morning until evening while people line up with their problems. His father-in-law watches for one day and says, “What you are doing is not good.” Then he suggests sharing the work. Moses listens to him.",
+    reflect: "What is too heavy for you to carry alone?",
+    extra: [
+      {
+        about: "With others",
+        ask: "Jethro listened to all the good news first (verse 9). Why might that matter when you have something hard to say?",
+      },
+    ],
+  },
   20: {
     think: [
       {
@@ -121,6 +138,18 @@ export default {
     reflect: "How does it change a rule when you know and trust the one who gave it?",
     extra: [{ about: "Family", ask: "What did your family teach you about right and wrong without ever saying it out loud?" }],
   },
+  32: {
+    think: [
+      { about: "Everyday life", ask: "What do you reach for when you're tired of waiting?" },
+      { about: "Family", ask: "What is the best excuse you ever heard, or gave?" },
+    ],
+    title: "While they waited",
+    verse: "1",
+    quote: "Now when the people saw that Moses was delayed in coming down from the mountain",
+    read: "It has been forty days, and nobody knows what has become of Moses. The people want something they can see. Aaron collects the earrings. Later, when he's asked about it, he says that he threw the gold into the fire, and “out came this calf!”",
+    reflect: "What can become a golden calf without anyone deciding that it should?",
+    extra: [{ about: "Prayer", ask: "Moses stands between God and the people and asks for mercy. Who has stood up for you?" }],
+  },
   33: {
     think: [
       { about: "Everyday life", ask: "Would you rather have a good place alone, or a hard place with someone you love?" },
@@ -132,5 +161,17 @@ export default {
     read: "The people have failed badly. Moses is told that they may still have the land, but he asks for something more. If God isn't going along, he says, he'd rather not go. Then he asks to see God's glory.",
     reflect: "Where are you headed that you wouldn't want to go alone?",
     extra: [{ about: "Rest", ask: "What does rest look like for you when you still have a long way to go?" }],
+  },
+  34: {
+    think: [
+      { about: "Everyday life", ask: "If you had to describe yourself in one honest sentence, what would it be?" },
+      { about: "Thinking it through", ask: "The verse goes on to speak of justice, too. How do you hold mercy and justice together?" },
+    ],
+    title: "How God describes Himself",
+    verse: "6",
+    quote: "The LORD, the LORD God, is compassionate and gracious, slow to anger, abounding in loving devotion and faithfulness",
+    read: "Moses had asked to see God's glory. What he's given is mostly words: a name, and what that name means. Israel will repeat this sentence for centuries, in psalms and prophets. It comes right after the worst thing they had done.",
+    reflect: "Which of these words do you most need to be true?",
+    extra: [{ about: "In your words", ask: "The first tablets were broken, and God wrote on new ones. What does a second chance look like to you?" }],
   },
 };

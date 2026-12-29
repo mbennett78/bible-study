@@ -10,11 +10,18 @@ export default {
     quote: "And who knows if perhaps you have come to the kingdom for such a time as this?",
     read: "Esther could lose her life for going to the king without being called. Mordecai doesn't tell her that he is sure of the answer. He says, “Who knows?” She asks everyone to fast with her for three days, and then she decides to go.",
     reflect: "Where has life put you that nobody else could stand in quite the same way?",
-    extra: [
-      {
-        about: "A closer look",
-        ask: "God isn't named anywhere in the book of Esther. Where, if anywhere, do you see Him in this chapter?",
-      },
+    extra: [{ about: "A closer look", ask: "God isn't named anywhere in the book of Esther. Where, if anywhere, do you see Him in this chapter?" }],
+  },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "What have you been working up the courage to say?" },
+      { about: "At the table", ask: "Why do you suppose she chose a meal?" },
     ],
+    title: "She finally says it",
+    verse: "3",
+    quote: "grant me my life as my petition, and the lives of my people as my request.",
+    read: "Esther has given two dinners, and the king has asked her three times what she wants. Now she tells him, and it could cost her everything. Haman, who built a gallows for another man, has no idea what's coming. God's name isn't mentioned.",
+    reflect: "For whom could you ask a favor from someone who'd listen to you?",
+    extra: [{ about: "Thinking it through", ask: "Where do you see God in a story that never says His name?" }],
   },
 };

@@ -1,5 +1,17 @@
 // 2 Corinthians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Health", ask: "Who understood what you were going through because they'd been there?" },
+      { about: "With others", ask: "What do people say to be comforting that doesn't help? What does?" },
+    ],
+    title: "Comfort passed along",
+    verse: "4",
+    quote: "who comforts us in all our troubles, so that we can comfort those in any trouble",
+    read: "Paul says that he had been under so much pressure that he didn't think he'd live. He isn't ashamed to say so. He has found that comfort doesn't stop with the person who gets it. It's meant to be handed on.",
+    reflect: "What have you been through that could help somebody else?",
+    extra: [{ about: "Prayer", ask: "“You help us by your prayers” (verse 11). Whom are you helping that way?" }],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "What plain thing do you own that holds something precious?" },
@@ -14,6 +26,33 @@ export default {
     read: "Clay jars were the cheap, everyday containers of Paul's world. They chipped and cracked. That, he says, is where God has put His treasure. He makes a list: pressed, but not crushed; perplexed, but not in despair.",
     reflect: "What treasure might people see through your cracks?",
     extra: [{ about: "In your words", ask: "Finish it for yourself: “I am ___, but not ___.” What would you put in?" }],
+  },
+  5: {
+    think: [
+      { about: "Growing older", ask: "What do you think about when your “tent” starts to creak?" },
+      { about: "Everyday life", ask: "Have you ever felt like a new person? What had happened?" },
+    ],
+    title: "Something new",
+    verse: "17",
+    quote: "Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!",
+    read: "Paul calls the body a tent, and he made tents. They wear out, and you don't live in them forever. Then he writes about being made new, and about being an ambassador, someone who carries a message of peace from one side to the other.",
+    reflect: "What old thing are you ready to call past?",
+    extra: [
+      { about: "With others", ask: "An ambassador speaks for someone else. If people knew God only through you, what would they think He's like?" },
+    ],
+    more: [{ who: "Orange View Church of Christ", what: "A new creation", url: "https://followthebible.com/devotional/a-new-creation" }],
+  },
+  9: {
+    think: [
+      { about: "Money", ask: "Who is the most cheerful giver you know?" },
+      { about: "Family", ask: "What did you learn about giving when you were growing up?" },
+    ],
+    title: "A cheerful giver",
+    verse: "7",
+    quote: "For God loves a cheerful giver.",
+    read: "Paul is collecting money for hungry people far away, and he doesn't want to push anybody. Decide in your own heart, he says. He talks about seed: a farmer who holds on to it all has a full bag and an empty field.",
+    reflect: "What makes the difference for you between giving gladly and giving because you have to?",
+    extra: [{ about: "Everyday life", ask: "What do you have plenty of besides money?" }],
   },
   12: {
     think: [

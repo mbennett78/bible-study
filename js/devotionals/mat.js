@@ -1,5 +1,17 @@
 // Matthew: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Family", ask: "Who is in your family tree that you'd like to have met?" },
+      { about: "Everyday life", ask: "Joseph wanted to do the right thing quietly. When is quiet the kindest way?" },
+    ],
+    title: "A family tree",
+    verse: "23",
+    quote: "they will call Him Immanuel",
+    read: "The New Testament begins with a long list of names. In it are kings and people nobody has heard of, some good and some not. There are women with hard stories, too. At the end stands Joseph, who had a dream and did what it said.",
+    reflect: "What does “God with us” mean to you today?",
+    extra: [{ about: "Reading", ask: "Which name on the list would you like to know more about?" }],
+  },
   2: {
     think: [
       { about: "Everyday life", ask: "When have you known the answer and still not gone?" },
@@ -75,6 +87,18 @@ export default {
       { who: "Orange View Church of Christ", what: "Built on the rock", url: "https://followthebible.com/devotional/built-on-the-rock-2026-06-30" },
     ],
   },
+  9: {
+    think: [
+      { about: "At work", ask: "If someone wrote about you at work on an ordinary day, what would they see?" },
+      { about: "At the table", ask: "Whom would you invite, if you wanted your friends to meet Jesus?" },
+    ],
+    title: "Follow Me",
+    verse: "9",
+    quote: "Matthew got up and followed Him.",
+    read: "Matthew is at his tax booth on an ordinary working day. People didn't like tax collectors. He gets up and goes, and the next thing we hear is that there's a dinner at his house and it's full of people like him. Some religious people don't care for it.",
+    reflect: "“I desire mercy, not sacrifice” (verse 13). Where could you choose mercy this week?",
+    extra: [{ about: "With others", ask: "Two blind men, a sick woman and a grieving father all come to Him. What do they have in common?" }],
+  },
   11: {
     think: [
       { about: "Health", ask: "What kind of tired are you: body, mind or heart?" },
@@ -139,6 +163,18 @@ export default {
     more: [
       { who: "Orange View Church of Christ", what: "The unforgiving servant", url: "https://followthebible.com/devotional/the-unforgiving-servant" },
     ],
+  },
+  19: {
+    think: [
+      { about: "Parents", ask: "What do children understand better than grown-ups do?" },
+      { about: "Money", ask: "What would be hard for you to let go of?" },
+    ],
+    title: "Let the children come",
+    verse: "14",
+    quote: "Let the little children come to Me, and do not hinder them!",
+    read: "People bring children to Jesus, and the disciples think that He's too busy. He isn't. Right afterward a young man with a great deal of money comes and asks what he still lacks. The children had nothing to offer, and they were welcomed.",
+    reflect: "How would you come to Him if you came like a child?",
+    extra: [{ about: "Everyday life", ask: "Who made time for you when you were little?" }],
   },
   20: {
     think: [

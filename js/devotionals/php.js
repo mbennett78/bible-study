@@ -27,6 +27,19 @@ export default {
     extra: [{ about: "Everyday life", ask: "“Do everything without complaining or arguing” (verse 14). Could you go a day? What would be hardest?" }],
     more: [{ who: "Orange View Church of Christ", what: "Growing in humility", url: "https://followthebible.com/devotional/growing-in-humility" }],
   },
+  3: {
+    think: [
+      { about: "Sports", ask: "What happens to a runner who keeps looking back?" },
+      { about: "Everyday life", ask: "What are you proud of that matters less to you than it used to?" },
+    ],
+    title: "One thing I do",
+    verse: "14",
+    quote: "I press on toward the goal to win the prize of God’s heavenly calling in Christ Jesus.",
+    read: "Paul lists everything that used to make him proud, and he puts it all in the loss column. He isn't finished, and he says so twice. He pictures a runner who doesn't look back over his shoulder.",
+    reflect: "What is the “one thing” for you right now?",
+    extra: [{ about: "Home", ask: "“Our citizenship is in heaven” (verse 20). Where do you feel most at home?" }],
+    more: [{ who: "Orange View Church of Christ", what: "Citizens of heaven", url: "https://followthebible.com/devotional/citizens-of-heaven" }],
+  },
   4: {
     think: [
       {

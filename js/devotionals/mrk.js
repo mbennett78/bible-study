@@ -60,6 +60,18 @@ export default {
       },
     ],
   },
+  9: {
+    think: [
+      { about: "Thinking it through", ask: "Can someone believe and doubt at the same time? Have you?" },
+      { about: "Parents", ask: "What would you do for your child, or for someone you love like one?" },
+    ],
+    title: "Help my unbelief",
+    verse: "24",
+    quote: "I do believe; help my unbelief!",
+    read: "A father has watched his son suffer for years. The disciples couldn't help him. He asks Jesus to do something, “if You can.” Then he says one of the most honest sentences in the Bible. Jesus doesn't send him away to come back with more faith.",
+    reflect: "What would you say after “I do believe”?",
+    extra: [{ about: "With others", ask: "The disciples had been arguing about who was the greatest (verse 34). What did Jesus do about it?" }],
+  },
   10: {
     think: [
       { about: "Everyday life", ask: "How would you answer that question today?" },

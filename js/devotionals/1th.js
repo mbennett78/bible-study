@@ -1,5 +1,22 @@
 // 1 Thessalonians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  4: {
+    think: [
+      { about: "Grief", ask: "Whom do you miss? What would you like people to know about them?" },
+      { about: "With others", ask: "What has someone said at a funeral that really helped?" },
+    ],
+    title: "Not without hope",
+    verse: "13",
+    quote: "so that you will not grieve like the rest, who are without hope.",
+    read: "Some believers there had lost people they loved, and they were worried about them. Paul doesn't tell them not to cry. He gives them something to hold while they do. Then he says to comfort one another with these words.",
+    reflect: "How is grief with hope different from grief without it?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Earlier Paul tells them to live quietly and work with their hands (verse 11). What does a quiet life look like to you?",
+      },
+    ],
+  },
   5: {
     think: [
       {

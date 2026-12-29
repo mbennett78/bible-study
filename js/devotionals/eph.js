@@ -1,5 +1,19 @@
 // Ephesians: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Identity", ask: "Chosen, adopted, forgiven: which of these words means the most to you?" },
+      { about: "Everyday life", ask: "What have you owned for years without really seeing it?" },
+    ],
+    title: "The eyes of your heart",
+    verse: "18",
+    quote: "I ask that the eyes of your heart may be enlightened, so that you may know the hope of His calling",
+    read: "In Greek, verses 3 to 14 are one very long sentence, as if Paul couldn't stop for breath. He is counting gifts: chosen, adopted, forgiven, sealed. Then he stops and prays that his friends will be able to see it.",
+    reflect: "What would you like the eyes of your heart to see?",
+    extra: [
+      { about: "Thinking it through", ask: "Christians have understood “chosen” in different ways. What questions does the word bring up for you?" },
+    ],
+  },
   2: {
     think: [
       { about: "Everyday life", ask: "What is the best gift you've ever been given that you couldn't pay back?" },
@@ -39,6 +53,18 @@ export default {
     read: "Paul writes as a prisoner, and he writes about talking. Tell the truth. Don't let the sun set on your anger. Say what builds others up. He seems to think that words can hold a church together, or pull it apart.",
     reflect: "Who needs a building-up word from you today? What would you say?",
     extra: [{ about: "Online", ask: "If you read verse 29 before you sent each message, what would change?" }],
+  },
+  5: {
+    think: [
+      { about: "Marriage and love", ask: "What have you learned about love from watching two people grow old together?" },
+      { about: "Everyday life", ask: "Verse 16 speaks of “redeeming the time.” Where does your time go?" },
+    ],
+    title: "Making music",
+    verse: "19",
+    quote: "Sing and make music in your hearts to the Lord",
+    read: "Walk in love, Paul says, and walk as children of light, and be careful how you walk. Then he talks about marriage, and says that he's speaking of Christ and the church. He asks everyone to give way to each other.",
+    reflect: "What is your heart humming these days?",
+    extra: [{ about: "With others", ask: "What does it look like when two people both try to put the other first?" }],
   },
   6: {
     think: [

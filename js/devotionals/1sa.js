@@ -12,6 +12,18 @@ export default {
     reflect: "What would you pour out, if you knew that you'd be heard?",
     extra: [{ about: "With others", ask: "Eli got it wrong, and then he got it right. When have you had to take back a first impression?" }],
   },
+  2: {
+    think: [
+      { about: "Family", ask: "Each year Hannah made him a little robe and took it to him. What did somebody make for you?" },
+      { about: "Everyday life", ask: "What promise has been hard for you to keep? Are you glad you did?" },
+    ],
+    title: "Hannah sings",
+    verse: "1",
+    quote: "My heart rejoices in the LORD",
+    read: "Hannah brings her little boy to God's house and leaves him there, as she had promised. Then she sings. Her song is about God turning things over: the hungry are fed and the poor are lifted up. Many years later Mary's song will sound a lot like it.",
+    reflect: "What would your own song be about?",
+    extra: [{ about: "Reading", ask: "Put this song next to Luke 1:46 to 55. What do they share?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "How do you know when to pay attention to something that keeps coming back to you?" },
@@ -81,5 +93,17 @@ export default {
     read: "Saul has been hunting David, and now he walks alone into the very cave where David is hiding. David's men say that this is his chance. He only cuts a corner off the robe, and even that bothers him afterward.",
     reflect: "What small thing has your conscience been telling you about?",
     extra: [{ about: "Thinking it through", ask: "When Saul hears what happened, he weeps. What can kindness do that winning can't?" }],
+  },
+  25: {
+    think: [
+      { about: "Everyday life", ask: "Who has talked you out of a mistake?" },
+      { about: "At work", ask: "What makes it possible to tell an angry person the truth?" },
+    ],
+    title: "A woman of good sense",
+    verse: "33",
+    quote: "Blessed is your discernment, and blessed are you, because today you kept me from bloodshed",
+    read: "David has been insulted, and he's on his way to do something that he'd be sorry for. Abigail loads up donkeys with food and rides out to meet him. She is polite and quick, and she tells him the truth. He listens, and he thanks her for stopping him.",
+    reflect: "Is there something you're about to do that could wait a day?",
+    extra: [{ about: "Online", ask: "What have you nearly sent, and been glad that you didn't?" }],
   },
 };
