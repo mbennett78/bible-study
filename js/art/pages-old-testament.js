@@ -2,7 +2,7 @@
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
-import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm } from "./noah-and-the-ark.js";
+import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, loadingFood, longWait, roofLifts, springsBurst, twoByTwo } from "./noah-and-the-ark.js";
 import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
@@ -48,7 +48,6 @@ const creation = (chapter) =>
 // Noah and the ark (6:5-8:19). Everyone does wrong, but Noah walks with God. He builds, loads food, and
 // the animals come. The LORD shuts the door, the water lifts the ark, and the storm tosses it. Then the
 // wind, the mountain, the raven and the dove, and they all come out. What moves: noah-and-the-ark.js.
-const pair = (name, x, y, size) => [0, 1].map((n) => put(name, x + n * size * 0.42, y + n * 5, size, { loop: "breathe", wait: x * 0.03 + n }));
 // Day, then evening, again and again.
 const mornings = { "0-14": [0, 0, 0], "24-38": [0, 0, 1], "48-62": [0, 0, 0], "76-100": [0, 0, 1] };
 const noah = (chapter) =>
@@ -63,44 +62,31 @@ const noah = (chapter) =>
       backdrop("hills_dusk"), paint(beam(180, 170)), someone("noah_worried_storm", 180, { size: 120 }),
     ] },
     { from: { "GEN.6": 15 }, words: "Noah gets to work. The ark is huge! It has three decks, lots of rooms, a roof, and a door in the side.", seconds: BUILD_SECONDS, parts: building() },
-    { from: { "GEN.6": 21 }, words: "God tells Noah to gather every kind of food, enough for his family and for all the animals.", seconds: 10, parts: [
-      backdrop("green_pasture"), put("noahs_ark", 270, 172, 158), someone("old_woman_standing", 62, { size: 102 }), put("grain_basket", 112, 194, 54), put("vegetable_basket", 162, 196, 52), put("bread_basket", 208, 194, 48), someone("young_woman_standing_gold", 252, { y: 194, size: 100, flip: true }), put("wheat_and_barley", 326, 196, 84, { loop: "sway" }),
-    ] },
+    { from: { "GEN.6": 21 }, words: "God tells Noah to gather every kind of food, enough for his family and for all the animals.", seconds: FOOD_SECONDS, parts: loadingFood() },
     { from: { "GEN.6": 22 }, words: "Noah does everything just as God told him. At last the great ark is finished!", seconds: 9, parts: [
-      backdrop("hill_country_olive_fig_trees"), put("noahs_ark", 230, 184, 178), someone("noah_relieved_joy", 84, { size: 114 }),
+      backdrop("hill_country_olive_fig_trees"), put("noahs_ark", 244, 184, 172), someone("noah_relieved_joy", 62, { size: 114 }), put("man_green", 122, 190, 100, HOPS), put("youth_rust", 166, 194, 86, { ...HOPS, wait: 1 }),
     ] },
-    { from: { "GEN.7": 1 }, words: "Noah’s whole family goes into the ark, with plenty of food.", seconds: 10, parts: [
-      backdrop("hill_country_olive_fig_trees"),
-      put("noahs_ark", 250, 172, 172),
-      someone("noah", 40, { y: 176, size: 92 }), someone("man_green", 104, { y: 174, size: 88 }), someone("man_blue", 158, { y: 176, size: 88 }), someone("youth_rust", 330, { y: 178, size: 84, flip: true }),
-      someone("old_woman_standing", 60, { size: 84 }), someone("rebekah_standing", 142, { size: 84 }), someone("young_woman_standing_gold", 226, { size: 84 }), someone("leah_standing", 304, { size: 84, flip: true }),
-    ] },
-    { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: 15, parts: [
-      backdrop("green_pasture"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0": [0, 0, 0], "80-100": [0, 0, 0.42] } }),
-      paint(rain, { loop: "rain", at: shows(45, 70) }),
-      put("noahs_ark", 246, 182, 184),
-      ...pair("camel", 39, 166, 78), ...pair("horse", 98, 166, 74), ...pair("goat", 160, 172, 56), ...pair("cow", 36, 192, 66), ...pair("lamb", 116, 193, 46),
-      someone("noah_worried_storm", 322, { flip: true, size: 104 }),
-    ] },
-    { from: { "GEN.7": 14 }, words: "Here come the lions, the foxes and the donkeys! Every kind of animal comes, and every kind of bird.", seconds: 11, parts: [
-      backdrop("green_pasture"), paint(`<rect width="360" height="200" fill="#27324f" opacity=".26"/>`), put("noahs_ark", 262, 180, 176),
-      ...pair("lion_calm", 40, 160, 80), ...pair("donkey", 128, 164, 62), ...pair("fox", 34, 194, 56), ...pair("goat", 100, 194, 54), put("lamb", 168, 194, 44, HOPS), put("lamb", 200, 197, 42, { ...HOPS, flip: true, wait: 1 }),
-      put("dove", 150, 66, 34, { ...air, loop: "float" }), put("dove", 186, 50, 32, { ...air, loop: "float", wait: 2 }), put("raven_flying", 62, 58, 38, { ...air, loop: "float", wait: 1 }), put("raven_flying", 100, 44, 34, { ...air, loop: "float", wait: 3 }),
-    ] },
+    { from: { "GEN.7": 4 }, words: "“For seven days from now I will send rain on the earth,” God tells Noah. It will rain for forty days and forty nights.", seconds: CALM_SECONDS, parts: cloudsGather() },
+    { from: { "GEN.7": 7 }, words: "Noah’s whole family goes into the ark, with plenty of food.", seconds: FAMILY_SECONDS, parts: familyGoesIn() },
+    { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: PARADE_SECONDS, parts: twoByTwo() },
+    { from: { "GEN.7": 14 }, words: "Here come the donkeys, the lions and the foxes! Every kind of animal comes, and every kind of bird.", seconds: PARADE_SECONDS, parts: everyKind() },
     { from: { "GEN.7": 16 }, words: "When everyone is safe inside, the LORD shuts the door.", seconds: SHUT_SECONDS, parts: doorShuts() },
+    { from: { "GEN.7": 17 }, words: "Then the flood begins! Water bursts up out of the ground, and rain pours down from the sky.", seconds: SPRINGS_SECONDS, parts: springsBurst() },
     { from: { "GEN.7": 17 }, words: "It rains for forty days and forty nights. The water gets deeper and deeper, until it lifts the ark right off the ground!", seconds: LIFT_SECONDS, parts: waterLifts() },
     { from: { "GEN.7": 18 }, words: "The water rises higher and higher, but the ark floats safely on top.", seconds: TOSS_SECONDS, parts: tossed() },
     { from: { "GEN.7": 23 }, words: "Water covers everything, even the tallest mountains. But Noah, his family and all the animals are safe inside the ark.", seconds: TOSS_SECONDS, parts: insideTheArk() },
+    { from: { "GEN.7": 24 }, words: "Days go by, and nights go by. For 150 days there is water everywhere, and the ark floats on and on.", seconds: WAIT_SECONDS, parts: longWait() },
     { from: { "GEN.8": 1 }, words: "God remembers Noah and all the animals. He sends a wind, and the rain stops. Little by little, the water goes down.", seconds: CALM_SECONDS, parts: windAndCalm() },
     { from: { "GEN.8": 4 }, words: "Bump! The ark comes to rest on the mountains of Ararat.", seconds: CALM_SECONDS, parts: comesToRest() },
     { from: { "GEN.8": 7 }, words: "Noah opens the window and lets a raven out. It flies back and forth, back and forth.", seconds: RAVEN_SECONDS, parts: ravenFlies() },
     { from: { "GEN.8": 8 }, words: "Then Noah sends out a dove. But there is water everywhere, and no place for her to rest. So she comes back to Noah.", seconds: DOVE_SECONDS, parts: doveComesBack() },
     { from: { "GEN.8": 10 }, words: "Noah waits seven days and sends the dove out again. This time she comes back with a fresh olive leaf!", seconds: 10, parts: [backdrop("noah_dove")] },
     { from: { "GEN.8": 12 }, words: "Seven days later, he sends her out one more time. She does not come back. The water is going away!", seconds: DOVE_SECONDS, parts: doveFliesAway() },
-    { from: { "GEN.8": 15 }, words: "Everyone comes out onto dry ground, and Noah thanks God.", seconds: 14, parts: [
-      backdrop("green_pasture"), put("noahs_ark", 282, 152, 142), someone("noah_relieved_joy", 176, { size: 118 }), someone("man_green", 108, { y: 180, size: 98 }), someone("youth_rust", 238, { y: 182, size: 94, flip: true }),
-      put("camel", 44, 178, 88, { loop: "breathe" }), put("lamb", 78, 199, 48, { loop: "breathe", wait: 2 }), put("fox", 292, 198, 52, { loop: "breathe", wait: 3 }), put("horse", 323, 192, 76, { loop: "breathe", wait: 1 }), put("dove", 66, 62, 44, { ...air, loop: "float" }),
+    { from: { "GEN.8": 13 }, words: "Noah takes the cover off the ark and looks out. The ground is dry!", seconds: ROOF_SECONDS, parts: roofLifts() },
+    { from: { "GEN.8": 16 }, words: "“Come out of the ark,” God tells Noah. It is time for his family and all the animals to come out!", seconds: 10, parts: [
+      backdrop("green_pasture"), paint(beam(130, 200)), put("noahs_ark", 266, 180, 170), someone("noah_relieved_joy", 118, { size: 118 }),
     ] },
+    { from: { "GEN.8": 18 }, words: "Out they all come, onto dry ground! First come the people, and then the animals, one kind after another.", seconds: PARADE_SECONDS, parts: everyoneOut() },
     { from: { "GEN.8": 20 }, words: "Noah builds an altar to the LORD, and he worships Him there. God is pleased.", seconds: 9, parts: [
       backdrop("hills_dusk"), paint(altar(214, 184, 1)), paint(flames(214, 140, 0.7), { loop: "flicker" }), someone("noah_praying", 116, { size: 116 }), someone("old_woman_standing", 304, { size: 100, flip: true }),
     ] },
@@ -459,14 +445,14 @@ const rainbow = (chapter) =>
       paint(altar(180, 180, 0.8)), paint(flames(180, 142, 0.5), { loop: "flicker" }), someone("noah_praying", 104, { size: 104 }), someone("man_green", 250, { flip: true, size: 98 }), someone("old_woman_standing", 40, { size: 92 }), someone("young_woman_standing_plum", 322, { size: 92, flip: true }),
     ] },
     { from: 8, words: "God makes a promise to Noah, to his family, and to every living creature. “Never again will there be a flood to destroy the earth.”", seconds: 11, parts: [
-      backdrop("green_pasture"), paint(beam(180, 190)), put("camel", 42, 180, 84, { loop: "breathe" }), someone("noah_relieved_joy", 128, { size: 114 }), someone("old_woman_standing", 192, { size: 100 }), someone("youth_rust", 244, { size: 94, flip: true }), put("lamb", 292, 196, 48, { ...HOPS }), put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
+      backdrop("green_pasture"), paint(beam(180, 190)), put("camel", 42, 180, 84, { loop: "breathe" }), someone("noah_relieved_joy", 128, { size: 114 }), someone("old_woman_standing", 192, { size: 100 }), someone("youth_rust", 244, { size: 94, flip: true }), put("lamb", 292, 196, 48, HOPS), put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
     ] },
     { from: 12, words: "God puts a rainbow in the clouds. It is the sign of His promise never to flood the whole earth again.", seconds: 12, parts: [backdrop("noah_rainbow")] },
     { from: 20, words: "After the flood, Noah becomes a farmer. He plants a vineyard, and big bunches of grapes grow there.", seconds: 10, parts: [
-      backdrop("hill_country_olive_fig_trees"), ...[196, 252, 308].map((x, i) => put("grapevine", x, 190 - (i % 2) * 8, 78, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
+      backdrop("hill_country_olive_fig_trees"), ...[186, 252, 318].map((x, i) => put("grapevine_growing", x, 190 - (i % 2) * 8, 92, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
     ] },
     { from: 21, words: "One day Noah drinks too much of the wine. He falls asleep in his tent, and he is not covered up.", seconds: 10, parts: [
-      backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine", 60, 190, 66, { loop: "sway" }),
+      backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
       backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("youth_rust", 214, { size: 100, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
@@ -837,7 +823,7 @@ const eden = (chapter) =>
       together([backdrop("garden_eden_four_rivers")], { around: [172, 48], at: { "0-10": [0, 0, 1, 1], "70-100": [0, 0, 1, 1.75] }, held: [0, 0, 1, 1.75] }),
     ] },
     { from: 15, words: "God puts the man in the garden to take care of it.", seconds: 10, parts: [
-      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }), put("vegetable_basket", 296, 196, 48),
+      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }),
     ] },
     { from: 16, words: "“You may eat freely from every tree of the garden,” God tells him. But there is one tree he must not eat from: the tree of the knowledge of good and evil.", seconds: 12, parts: [
       backdrop("garden_eden_four_rivers"), paint(beam(112, 130)), someone("adam_bare", 112, { size: 114 }), put("tree_grove", 112, 212, 112, air), put("fruit_tree", 268, 188, 156, { loop: "sway" }),

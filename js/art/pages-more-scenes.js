@@ -22,7 +22,7 @@ const MORE_SCENES = {
   "REV.3": { starts: { 1: 20 }, pages: [
     [8, "Jesus tells the church in Philadelphia, “I have placed before you an open door, which no one can shut.” They are not very strong, but they have stayed true to Him.", "flat_roof_home", [["young_man_joyful_rust", 124, 108], ["old_woman_standing", 192, 104], ["girl_joyful", 250, 86, LEFT]], { light: 180 }],
     [11, "“I am coming soon,” Jesus tells them. “Hold fast to what you have.”", "hills_dusk", [["jesus", 180, 122]], { light: 180 }],
-    [17, "The people in Laodicea think that they are rich and do not need anything. But they need Jesus, and He loves them enough to tell them.", "home_room_2", [["young_man_standing_gold", 110, 108], ["feast_table_2", 188, 120, { y: 204, loop: "", shade: false }], ["young_woman_standing_gold", 268, 106, LEFT]]],
+    [17, "The people in Laodicea think that they are rich and do not need anything. But they need Jesus, and He loves them enough to tell them.", "home_room_2", [...seated(["young_man_standing_gold", 122], ["young_woman_standing_gold", 236]), feast("feast_table_2")]],
   ] },
   "REV.2": { pages: [
     [4, "Jesus tells the church in Ephesus that He has seen their hard work. But they do not love Him the way they did at first. He asks them to come back.", "ancient_city_street", [["man_blue_sad", 122, 110], ["young_woman_worried_plum", 204, 106], ["old_woman_standing", 270, 104, LEFT]]],
@@ -368,7 +368,7 @@ const MORE_SCENES = {
   "PRO.31": { starts: { 1: 28 }, pages: [
     [10, "A good wife is worth far more than jewels. Her husband trusts her, and she is good to him every day.", "flat_roof_home", [["young_woman_joyful_gold", 118, 112], ["man_blue", 236, 112, LEFT]]],
     [15, "She gets up while it is still night to make food for everyone in her house.", "home_night", [["young_woman_standing_gold", 116, 112], ["bread_on_table", 206, 66, { y: 196, loop: "" }], ["lamp_on_table", 292, 66, { y: 196, loop: "" }]], { light: 292 }],
-    [16, "She buys a field, and she plants a vineyard with the money she has earned.", "hill_country_olive_fig_trees", [["grapevine", 82, 110, { y: 194, loop: "" }], ["young_woman_joyful_gold", 180, 114], ["grapevine", 280, 110, { y: 194, loop: "" }]]],
+    [16, "She buys a field, and she plants a vineyard with the money she has earned.", "hill_country_olive_fig_trees", [["grapevine_growing", 82, 122, { y: 194, loop: "" }], ["young_woman_joyful_gold", 180, 114], ["grapevine_growing", 284, 122, { y: 194, loop: "" }]]],
     [20, "She opens her arms to people who are poor, and she helps them.", "ancient_city_street", [["young_woman_standing_gold", 104, 112], ["bread_basket", 172, 50, { y: 196, loop: "" }], ["sick_man_sitting_begging", 262, 100, LEFT]]],
     [21, "When it snows, she is not worried. Everyone in her family has warm clothes to wear.", "home_room", [["girl_joyful", 98, 86], ["young_woman_joyful_gold", 180, 112], ["boy_standing", 260, 84, LEFT]]],
     [26, "She says wise things, and she teaches others to be kind.", "home_room_2", [["young_woman_standing_gold", 116, 112], ["girl_standing", 214, 86, LEFT], ["boy_standing", 276, 84, LEFT]]],
@@ -539,7 +539,7 @@ const MORE_SCENES = {
   ] },
   "MAT.25": { pages: [
     [5, "The bridegroom takes a long time to come. All of them get sleepy, and they fall asleep.", "hills_night", [["girl_asleep", 92, 128, { y: 178, loop: "" }], ["girl_asleep", 262, 134, { y: 196, flip: true, loop: "" }], ["oil_lamp", 176, 34, { y: 176, loop: "" }], ["oil_lamp", 128, 34, { y: 196, loop: "" }]]],
-    [6, "At midnight someone shouts, “Here is the bridegroom! Come out to meet him!” But five of the lamps are going out.", "hills_night", [["young_woman_joyful_gold", 78, 106], ["oil_lamp", 130, 32, { y: 194, loop: "" }], ["young_woman_worried_rust", 226, 106, LEFT], ["young_woman_worried_plum", 294, 106, LEFT]], { light: 90 }],
+    [6, "At midnight someone shouts, “Here is the bridegroom! Come out to meet him!” But five of the lamps are going out.", "hills_night", [["young_woman_joyful_gold", 78, 106], ["oil_lamp", 104, 26, { y: 152, loop: "", shade: false }], ["young_woman_worried_rust", 226, 106, LEFT], ["young_woman_worried_plum", 294, 106, LEFT]], { light: 90 }],
     [10, "While those five are away buying oil, the bridegroom comes. The five who are ready go in to the wedding feast, and the door is shut.", "home_night", [["young_man_joyful_rust", 82, 112], ["young_woman_joyful_gold", 158, 106], ["bread_on_table", 220, 54, { y: 196, loop: "" }], ["young_woman_joyful_blue", 288, 106, LEFT]]],
     [16, "The first servant goes to work with his five bags of money, and he makes five more. The second one turns two into four.", "ancient_city_street", [["man_blue", 108, 112], ["grain_basket", 176, 48, { y: 196, loop: "" }], ["man_green", 252, 112, LEFT]]],
     [18, "The last servant is afraid. He digs a hole and hides his master’s money.", "hills_night", [["youth_rust_sad", 150, 108], ["stones", 224, 66, { y: 196, loop: "" }]]],
@@ -694,7 +694,7 @@ const MORE_SCENES = {
     [15, "“What is it?” the people ask each other. They have never seen it before! Moses tells them, “It is the bread that the LORD has given you to eat.”", "wilderness_desert_road", [["moses_staff_solemn", 84, 118], ["young_woman_standing_gold", 182, 108, LEFT], ["man_green", 252, 108, LEFT], ["girl_standing", 314, 84, LEFT]], { behind: tent(330, 160, 0.8) }],
     [19, "Moses tells them not to keep any until morning. Some people do it anyway, and it goes bad and smells! Moses is upset with them.", "desert_road_dawn", [["moses_staff_solemn", 88, 118], ["bread_basket", 172, 48, { y: 194, loop: "" }], ["man_blue_sad", 240, 108, LEFT], ["youth_rust_sad", 306, 94, LEFT]]],
     [22, "On the sixth day they gather twice as much. The seventh day is the Sabbath, a day to rest. This time the bread stays good until morning!", "wilderness_desert_road", [["young_woman_joyful_blue", 92, 108], ["bread_basket", 152, 50, { y: 194, loop: "" }], ["bread_basket", 200, 50, { y: 194, loop: "" }], ["man_green", 262, 110, LEFT], ["girl_joyful", 322, 82, LEFT]], { behind: tent(50, 166, 0.9) }],
-    [31, "They call the bread manna. It is white, and it tastes like wafers made with honey.", "wilderness_desert_road", [["girl_joyful", 112, 88], ["flatbread_plate", 176, 52, { y: 194, loop: "" }], ["boy_standing", 238, 84, LEFT], ["old_woman_standing", 302, 106, LEFT]], { behind: tent(60, 166, 0.9) }],
+    [31, "They call the bread manna. It is white, and it tastes like wafers made with honey.", "wilderness_desert_road", [["girl_joyful", 112, 88], ["bread_basket", 176, 50, { y: 196, loop: "" }], ["boy_standing", 238, 84, LEFT], ["old_woman_standing", 302, 106, LEFT]], { behind: tent(60, 166, 0.9) }],
     [35, "God gives His people manna for forty years, until they come to the land where they will live.", "desert_road_dawn", [["moses_staff_solemn", 70, 118], ["elder_red", 148, 106], ["young_woman_standing_blue", 214, 106], ["boy_standing", 270, 82], ["man_green", 322, 104]], { light: 180 }],
   ] },
   "EXO.17": { starts: { 1: 5 }, pages: [

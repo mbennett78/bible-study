@@ -147,13 +147,22 @@ async function run([label, viewport, uiScale]) {
     await page.waitForTimeout(150);
     await page.click("#myPath > summary");
     await page.$$eval("#stageList .stage", (all) => all.forEach((s) => (s.open = true)));
-    await page.waitForTimeout(500);
-    says(
-      `${id}: every part has a devotional`,
-      await page.$$eval("#stageList .stage", (all) =>
-        all.every((s) => s.querySelector(".part-devotions > .sd-row small")?.textContent),
-      ),
-    );
+    // Their titles come from every book's devotionals, which a busy computer takes a while to load
+    const named = await page
+      .waitForFunction(
+        () => {
+          const all = [...document.querySelectorAll("#stageList .stage")];
+          return (
+            all.length > 0 &&
+            all.every((s) => s.querySelector(".part-devotions > .sd-row small")?.textContent)
+          );
+        },
+        null,
+        { timeout: 10000 },
+      )
+      .then(() => true)
+      .catch(() => false);
+    says(`${id}: every part has a devotional`, named);
   }
   const cut = await page.evaluate(() => [
     ...(document.documentElement.scrollWidth > innerWidth ? ["the page"] : []),

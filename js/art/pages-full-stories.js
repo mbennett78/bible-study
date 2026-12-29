@@ -22,6 +22,14 @@ const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 
 const WOOL = shaded(["#fffaf0", "#e2d2b4"], (fill) => `<path d="M196 184 q -8 -10 5 -12 q 2 -9 13 -6 q 8 -8 17 0 q 12 -4 14 6 q 13 1 7 11 q -4 7 -14 4 q -10 6 -20 1 q -15 4 -22 -4 Z" fill="${fill}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/>`);
 // The tall cloud that led God's people by day (Exodus 13:21).
 const CLOUD_PILLAR = shaded([["#fff", 0.95], ["#fff", 0.7], ["#fff", 0]], (soft) => [[276, 14, 56, 30], [262, 40, 44, 30], [284, 62, 46, 32], [266, 90, 42, 32], [280, 116, 44, 30], [270, 140, 52, 24]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${soft}"/>`).join(""), { round: true });
+// The new cart the Philistines made for the ark (1 Samuel 6:7), with its floor in the middle of x and a pole to the cows.
+const cart = (x) => shaded(["#d3a262", "#a06d36", "#7a4e24"], (wood) => `<g stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"><path d="M${x + 50} 163 L${x + 128} 158 l0 5 L${x + 50} 169 Z" fill="${wood}"/><path d="M${x - 58} 157 h116 v11 h-116 Z" fill="${wood}"/>${[-34, 34].map((side) => `<circle cx="${x + side}" cy="172" r="17" fill="${wood}"/><circle cx="${x + side}" cy="172" r="11.5" fill="none" stroke-width="1.2"/><path d="M${x + side - 12} 172 h24 M${x + side} 160 v24" stroke-width="2.4"/><circle cx="${x + side}" cy="172" r="3.6" fill="#5b3a1a"/>`).join("")}</g>`);
+// Dagon's stone statue, face down on the floor. The second morning its head and hands have broken off (1 Samuel 5:3-4).
+const idol = (x, { broken = false } = {}) => shaded(["#cfc7b8", "#a89e8d", "#7d7466"], (stone) => {
+  const head = broken ? `translate(${x - 74} 184) rotate(-24)` : `translate(${x - 47} 177) rotate(8)`;
+  const hand = (hx, hy) => `<ellipse cx="${hx}" cy="${hy}" rx="7" ry="5"/>`;
+  return `<g fill="${stone}" stroke="#4f473c" stroke-width="2" stroke-linejoin="round"><path d="M${x + 52} 160 h16 v34 h-16 Z"/><path d="M${x - 34} 172 C ${x - 26} 158, ${x + 18} 160, ${x + 54} 166 V190 C ${x + 18} 194, ${x - 26} 195, ${x - 34} 188 Z"/><path d="M${x - 24} 180 C ${x - 36} 184, ${x - 40} 190, ${x - 36} 193 L${x - 6} 193 C ${x - 4} 186, ${x - 14} 180, ${x - 24} 180 Z"/>${broken ? hand(x - 48, 192) + hand(x + 6, 197) : hand(x - 38, 192)}<g transform="${head}"><circle r="15"/><path d="M-13 -7 C -12 -24, 12 -24, 13 -7 Z"/><path d="M8 4 C 16 8, 16 16, 6 18 C -2 18, -8 14, -9 10 Z"/><path d="M-9 4 q 4 3 8 0" fill="none" stroke-width="1.6"/></g></g><path d="M${x + 14} 166 l5 9 l-3 7 M${x + 34} 168 l-4 10" fill="none" stroke="#4f473c" stroke-width="1.4"/>`;
+});
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
 
@@ -137,8 +145,8 @@ const OLD_TESTAMENT = {
     [1, "There is no food at home. Jacob sends ten of his sons to Egypt to buy grain. Benjamin, the youngest, stays with him.", "hills_dusk", [["jacob_older_staff", 96, 116], ["benjamin", 46, 88], ["judah", 196, 106], ["reuben", 262, 106], ["levi", 322, 104]]],
     [6, "The brothers bow down before the governor of Egypt. It is Joseph! He knows them, but they do not know him.", "joseph_brothers_first_trip", []],
     [21, "The brothers say they are being punished for what they did to Joseph. He understands them, and he turns away and cries.", "egypt_hall", [["joseph_egypt_sad", 292, 116, cries], ["reuben", 62, 106], ["judah", 126, 106], ["dan", 190, 104]]],
-    [24, "Joseph keeps Simeon in Egypt, and tells the others to come back with their youngest brother. He fills their sacks with grain.", "egypt_hall", [["joseph_egypt", 78, 116], ["wheat_and_barley", 156, 74, { y: 194, loop: "" }], ["servant_male_jug", 216, 106, LEFT], ["donkey", 304, 90, { y: 192 }]]],
-    [35, "At home they open the sacks and find their money inside! They are afraid, and Jacob is very sad.", "home_room", [["jacob_sad", 104, 118, cries], ["reuben", 206, 106, LEFT], ["asher", 272, 104, LEFT], ["wheat_and_barley", 326, 60, { y: 196, loop: "" }]]],
+    [24, "Joseph keeps Simeon in Egypt, and tells the others to come back with their youngest brother. He fills their sacks with grain.", "nile_shore", [["joseph_egypt", 78, 116], ["grain_basket", 154, 58, { y: 196, loop: "" }], ["servant_male_jug", 216, 106, LEFT], ["donkey", 304, 90, { y: 192 }]]],
+    [35, "At home they open the sacks and find their money inside! They are afraid, and Jacob is very sad.", "home_room", [["jacob_sad", 104, 118, cries], ["reuben", 206, 106, LEFT], ["asher", 272, 104, LEFT], ["grain_basket", 326, 54, { y: 196, loop: "" }]]],
   ]],
   "GEN.43": ["The brothers go back to Egypt with Benjamin, and Joseph gives them a feast", [
     [1, "The food is gone, and they are hungry again. Judah promises to take care of Benjamin, so Jacob lets him go.", "hills_dusk", [["jacob_older_staff", 104, 118], ["benjamin", 184, 94], ["judah", 256, 112, LEFT]]],
@@ -424,7 +432,7 @@ const OLD_TESTAMENT = {
   "JOS.24": ["Joshua asks the people to choose whom they will serve", [
     [1, "Joshua is old. He calls all the people together at Shechem.", "hill_country_olive_fig_trees", [["old_man_joyful", 104, 120], ["man_blue", 206, 108, LEFT], ["young_woman_standing_gold", 262, 106, LEFT], ["youth_rust", 318, 94, LEFT]]],
     [2, "He reminds them of all God has done: He led Abraham, He brought them out of Egypt, and He gave them this land.", "hills_dusk", [["old_man_joyful", 116, 120], ["girl_standing", 200, 86, LEFT], ["boy_standing", 250, 86, LEFT], ["man_green", 310, 110, LEFT]]],
-    [13, "God gave them cities that they did not build, and grapes and olives that they did not plant.", "hill_country_olive_fig_trees", [["grapevine", 74, 100, { y: 194, loop: "" }], ["old_man_joyful", 180, 120], ["olive_tree", 298, 128, { y: 190, loop: "" }]]],
+    [13, "God gave them cities that they did not build, and grapes and olives that they did not plant.", "hill_country_olive_fig_trees", [["grapevine_growing", 74, 116, { y: 194, loop: "" }], ["old_man_joyful", 180, 120], ["olive_tree", 298, 128, { y: 190, loop: "" }]]],
     [14, "Joshua says to choose today whom they will serve. He and his family will serve the LORD.", "hill_country_olive_fig_trees", [["old_man_joyful", 172, 120], ["old_woman_standing", 234, 108, LEFT], ["man_blue", 60, 106], ["youth_rust", 312, 96, LEFT]]],
     [16, "The people say that they will serve the LORD too. Joshua sets up a big stone under a tree to help them remember.", "hill_country_olive_fig_trees", [["stones", 188, 112, { loop: "" }], ["old_man_joyful", 92, 116], ["young_man_joyful_rust", 278, 110, LEFT], ["girl_joyful", 330, 82, LEFT]]],
     [19, "Joshua tells them that it is not easy. The LORD is holy, and they must serve only Him.", "hills_dusk", [["old_man_worried", 110, 120], ["man_green", 212, 110, LEFT], ["young_woman_standing_gold", 276, 106, LEFT]]],
@@ -511,16 +519,16 @@ const OLD_TESTAMENT = {
   ]],
   "1SA.5": ["The idol falls down", [
     [1, "The Philistines take the ark of God to the temple of their idol, Dagon.", "stone_hall", [["soldier_standing", 70, 112], ["ark_of_covenant_gold", 180, 112, { y: 186, loop: "" }], ["man_blue", 296, 108, LEFT]]],
-    [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", "stone_hall", [["ark_of_covenant_gold", 130, 116, { y: 188, loop: "" }], ["stones_bare", 252, 92, { loop: "" }]]],
-    [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 124, 116, { y: 188, loop: "" }], ["stones_bare", 222, 80, { loop: "" }], ["man_blue_sad", 304, 108, LEFT]], { light: 124 }],
+    [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", "stone_hall", [["ark_of_covenant_gold", 116, 116, { y: 188, loop: "" }]], { behind: idol(256) }],
+    [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 78, 112, { y: 186, loop: "" }], ["man_blue_sad", 324, 108, LEFT]], { behind: idol(232, { broken: true }), light: 78 }],
     [6, "The people there get sick, and they are afraid. They send the ark from city to city.", "ancient_city_street", [["man_blue_ill", 100, 110], ["old_woman_grieving", 184, 104], ["man_green_ill", 270, 108, LEFT]]],
     [11, "At last they say to send the ark of God back to its own place.", "ancient_fortress_gate", [["elder_red", 112, 114], ["man_blue_sad", 206, 110, LEFT], ["levi", 276, 110, LEFT]]],
   ]],
   "1SA.6": ["The ark comes home", [
     [1, "The ark has been with the Philistines for seven months. They ask how to send it back.", "stone_hall", [["elder_red", 104, 114], ["levi", 176, 110], ["man_blue", 262, 108, LEFT]]],
-    [7, "They put it on a new cart, with gifts of gold. Two mother cows will pull it, with nobody to lead them.", "ancient_fortress_gate", [["ark_of_covenant_gold", 104, 92, { y: 178, loop: "" }], ["cow", 192, 92, { y: 184 }], ["cow", 242, 96, { y: 194 }]]],
-    [12, "The cows go straight down the road to Israel. They do not turn to the right or to the left.", "wilderness_desert_road", [["ark_of_covenant_gold", 116, 92, { y: 178, loop: "" }], ["cow", 204, 92, { y: 184 }], ["cow", 254, 96, { y: 194 }]]],
-    [13, "People working in the wheat field look up and see the ark. They are full of joy!", "green_pasture", [["ark_of_covenant_gold", 180, 96, { y: 180, loop: "" }], ["wheat_and_barley", 36, 80, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 98, 108], ["young_woman_joyful_gold", 264, 106, LEFT], ["old_man_joyful", 324, 104, LEFT]]],
+    [7, "They put it on a new cart, with gifts of gold. Two mother cows will pull it, with nobody to lead them.", "ancient_fortress_gate", [["ark_of_covenant_gold", 96, 84, { y: 159, loop: "", shade: false }], ["cow", 222, 92, { y: 182 }], ["cow", 280, 96, { y: 194 }]], { behind: cart(96) }],
+    [12, "The cows go straight down the road to Israel. They do not turn to the right or to the left.", "wilderness_desert_road", [["ark_of_covenant_gold", 104, 84, { y: 159, loop: "", shade: false }], ["cow", 230, 92, { y: 182 }], ["cow", 288, 96, { y: 194 }]], { behind: cart(104) }],
+    [13, "People working in the wheat field look up and see the ark. They are full of joy!", "green_pasture", [["ark_of_covenant_gold", 180, 80, { y: 159, loop: "", shade: false }], ["wheat_and_barley", 36, 80, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 98, 108], ["young_woman_joyful_gold", 264, 106, LEFT], ["old_man_joyful", 324, 104, LEFT]], { behind: cart(180) }],
   ]],
   "1SA.7": ["A stone to say God helped us", [
     [3, "Samuel tells the people to put away their false gods and serve only the LORD, and they do.", "ancient_city_street", [["elder_red", 102, 118], ["man_green", 206, 108, LEFT], ["young_woman_standing_gold", 268, 106, LEFT], ["youth_rust", 322, 92, LEFT]]],
@@ -815,7 +823,7 @@ const OLD_TESTAMENT = {
     [1, "The army of Babylon camps all around Jerusalem. After a long time, there is no more food.", "ancient_fortress_gate", [["soldier_standing", 60, 110], ["man_green_sad", 190, 108], ["girl_scared", 250, 84], ["old_woman_grieving", 306, 102, LEFT]], { hush: true }],
     [8, "They burn God’s temple and the houses, and they break down the walls.", "ancient_battle_empty_aftermath", [], { hush: true }],
     [11, "The people are taken far away to Babylon. It is a very sad time.", "desert_dusk", [["elder_red_sad", 74, 108], ["young_woman_crying_rust", 146, 112, cries], ["boy_scared", 206, 84], ["man_blue_sad", 262, 106], ["youth_rust_sad", 316, 94]], { hush: true }],
-    [12, "A few very poor people are left behind to take care of the fields and the grapevines.", "hill_country_olive_fig_trees", [["grapevine", 72, 100, { y: 194, loop: "" }], ["man_green_sad", 164, 110], ["old_woman_standing", 236, 104, LEFT], ["wheat_and_barley", 314, 90, { y: 194, loop: "" }]]],
+    [12, "A few very poor people are left behind to take care of the fields and the grapevines.", "hill_country_olive_fig_trees", [["grapevine_growing", 72, 116, { y: 194, loop: "" }], ["man_green_sad", 164, 110], ["old_woman_standing", 236, 104, LEFT], ["wheat_and_barley", 314, 90, { y: 194, loop: "" }]]],
     [27, "Many years later, a new king of Babylon is kind to King Jehoiachin. He lets him out of prison, and he eats at the king’s table.", "palace_windows", [["king_red", 90, 118], ["man_green", 270, 110, LEFT]], { front: table(180, 198, 210) }],
     [29, "King Jehoiachin takes off his prison clothes. He eats with the king every day for the rest of his life.", "palace_windows", [["man_green", 96, 114], ["bread_on_table", 180, 60, { y: 196, loop: "" }], ["king_red", 266, 118, LEFT]]],
   ]],
@@ -931,7 +939,7 @@ const OLD_TESTAMENT = {
     [1, "Joash is only seven when he becomes king. While Jehoiada the priest teaches him, he does what is right.", "stone_hall", [["elder_red", 122, 118], ["samuel_boy", 218, 96, LEFT]]],
     [4, "When he is older, King Joash wants to fix God’s house. It needs a lot of work.", "temple_courtyard", [["king_red", 122, 118], ["elder_red", 230, 112, LEFT]]],
     [8, "A box is set by the gate, and the people gladly bring their gifts until it is full.", "temple_courtyard", [["king_red", 92, 116], ["elder_red", 172, 112], ["old_man_joyful", 256, 108, LEFT], ["girl_joyful", 312, 84, LEFT]]],
-    [12, "Workers fix the stone, the wood and the metal, and God’s house is strong again.", "temple_courtyard", [["man_green", 92, 110], ["stones", 170, 72, { loop: "" }], ["man_blue", 250, 108, LEFT], ["youth_rust", 312, 94, LEFT]]],
+    [12, "Workers fix the stone, the wood and the metal, and God’s house is strong again.", "temple_courtyard", [["man_green", 92, 110], ["stones_bare", 170, 72, { loop: "" }], ["man_blue", 250, 108, LEFT], ["youth_rust", 312, 94, LEFT]]],
     [17, "After Jehoiada dies, Joash listens to other people and forgets the LORD. It ends sadly for him.", "stone_hall", [["king_red_sad", 122, 118], ["levi", 226, 110, LEFT], ["man_blue", 294, 106, LEFT]], { hush: true }],
   ]],
   "2CH.30": ["Everyone is invited to Passover", [
@@ -1131,7 +1139,7 @@ const OLD_TESTAMENT = {
   "JER.36": ["The king burns Jeremiah’s scroll, and he writes it again", [
     [1, "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.", "home_room", [["elder_red", 118, 118], ["youth_rust", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }]]],
     [8, "Baruch reads the scroll in God’s temple, so that everyone can hear and turn back to God.", "temple_courtyard", [["youth_rust", 112, 106], ["man_blue", 214, 108, LEFT], ["young_woman_standing_rust", 272, 104, LEFT], ["man_green", 328, 106, LEFT]]],
-    [21, "The king sits by his fire. He cuts up the scroll and burns it, piece by piece. He is not afraid at all.", "stone_hall", [["king_red_angry", 110, 122, { mood: "blush" }], ["campfire", 180, 62, { y: 194, loop: "flicker" }], ["scroll_open", 226, 44, { y: 190, loop: "" }], ["youth_rust_sad", 286, 106]]],
+    [21, "The king sits by his fire. He cuts up the scroll and burns it, piece by piece. He is not afraid at all.", "stone_hall", [["king_red_angry", 110, 122, { mood: "blush" }], ["campfire", 180, 62, { y: 194, loop: "flicker" }], ["scroll_open", 180, 30, { y: 178, loop: "", shade: false }], ["youth_rust_sad", 286, 106]]],
     [27, "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.", "home_night", [["elder_red", 118, 118], ["youth_rust", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 306, 56, { y: 194, loop: "" }]], { light: 180 }],
   ]],
   "JER.38": ["Ebed-melech pulls Jeremiah out of the well", [
@@ -1156,7 +1164,7 @@ const OLD_TESTAMENT = {
   "EZK.47": ["A river that brings life", [
     [1, "In a vision, Ezekiel sees water flowing out from under the door of the temple.", "temple_courtyard", [["ezekiel_prophet", 110, 116]], { light: 180 }],
     [3, "He walks in the water. It comes up to his ankles, then his knees, then his waist. At last it is too deep to cross!", "nile_shore", [["ezekiel_prophet", 120, 116], ["young_man_standing_gold", 210, 112, LEFT]]],
-    [8, "The river flows to the salty sea and makes it fresh. There are many kinds of fish, and people come to catch them.", "lake_dawn", [["man_blue", 104, 108], ["fish", 178, 40, { y: 192, loop: "" }], ["youth_rust", 252, 96, LEFT]]],
+    [8, "The river flows to the salty sea and makes it fresh. There are many kinds of fish, and people come to catch them.", "lake_dawn", [["man_blue", 104, 108], ["fish", 178, 30, { y: 118, loop: "float", shade: false }], ["fish", 212, 24, { y: 104, loop: "float", shade: false, flip: true, wait: 2 }], ["youth_rust", 252, 96, LEFT]]],
     [12, "Fruit trees grow on both sides. They have fruit every month, and their leaves are for healing.", "nile_shore", [["ezekiel_prophet", 110, 116], ["fruit_tree", 294, 130, { y: 184, loop: "sway" }]]],
   ]],
   "JOB.1": ["Job loses everything", [

@@ -59,10 +59,13 @@ export const heIsCrying = () => [
   someone("esther_worried", 254, { flip: true, size: 130 }), ...reeds([36, 194, 84]),
 ];
 
+// Cut reeds in a bundle on the floor, ready to weave.
+const cutReeds = [0, 1, 2, 3, 4, 5].map((i) => `<path d="M${286 + (i % 2) * 5} ${196 - i * 3} L${344 - (i % 3) * 4} ${193 - i * 3.4}" stroke="#4f5a26" stroke-width="5.4" stroke-linecap="round"/><path d="M${286 + (i % 2) * 5} ${196 - i * 3} L${344 - (i % 3) * 4} ${193 - i * 3.4}" stroke="${i % 2 ? "#a3ad57" : "#8a9a45"}" stroke-width="3.4" stroke-linecap="round"/>`).join("") + `<path d="M313 178 L316 197" stroke="#6d4722" stroke-width="3" stroke-linecap="round"/>`;
+
 // A basket of reeds, open and empty, with a pot of tar beside it (2:3).
 const basket = shaded(["#d9a95f", "#b27d3c", "#8a5a28"], (reed) =>
   `<path d="M122 158 C 124 190, 134 198, 180 198 C 226 198, 236 190, 238 158 Z" fill="${reed}" stroke="#5b3a1a" stroke-width="2.2"/><ellipse cx="180" cy="158" rx="58" ry="11" fill="#6d4722" stroke="#5b3a1a" stroke-width="2.2"/>` +
   [170, 180, 190].map((y, i) => `<path d="M${125 + i * 3} ${y} Q 180 ${y + 10}, ${235 - i * 3} ${y}" fill="none" stroke="#7a4f24" stroke-width="1.4"/>`).join("") +
   Array.from({ length: 11 }, (_, i) => `<path d="M${130 + i * 10} ${166 + (i > 0 && i < 10 ? 2 : 0)} l ${(5 - i) * 1.1} ${[4, 20, 25, 27, 28, 28, 28, 27, 25, 20, 4][i]}" stroke="#7a4f24" stroke-width="1.2"/>`).join("") +
   `<path d="M268 176 C 262 196, 304 196, 298 176 Z" fill="#7c4a2c" stroke="#4b2a15" stroke-width="2"/><ellipse cx="283" cy="176" rx="15" ry="4.4" fill="#211812" stroke="#4b2a15" stroke-width="2"/>`);
-export const makingTheBasket = () => [backdrop("home_room"), someone("young_woman_worried_plum", 70, { size: 116 }), together([paint(basket)], { around: [190, 198], held: [0, 0, 1, 0.66], at: { "0-100": [0, 0, 1, 0.66] } }), ...reeds([326, 190, 70])];
+export const makingTheBasket = () => [backdrop("home_room"), someone("young_woman_worried_plum", 70, { size: 116 }), together([paint(basket)], { around: [190, 198], held: [0, 0, 1, 0.66], at: { "0-100": [0, 0, 1, 0.66] } }), paint(cutReeds)];
