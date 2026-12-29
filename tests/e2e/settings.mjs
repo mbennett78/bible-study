@@ -38,7 +38,8 @@ try {
   const groups = await page.$$eval("#view-settings .settings-group", (h) => h.map((x) => x.textContent));
   check(
     "settings are in groups with short names, the most used first",
-    groups.join() === "Appearance,Reading,Account,Privacy,Family tools,Buddy,Help,This device,About",
+    groups.join() ===
+      "Appearance,Reading,Lessons and toolbar,Account,Privacy,Family tools,Buddy,Help,This device,About",
     groups.join(" | "),
   );
   check(
@@ -58,7 +59,7 @@ try {
             x.closest("details").open === false &&
             (x.offsetHeight >= 56 || x.closest("details").dataset.group === "sg-family") &&
             getComputedStyle(x).color === "rgb(255, 255, 255)",
-        ) && l.length === 9,
+        ) && l.length === 10,
     ),
   );
   check(
@@ -88,10 +89,10 @@ try {
   );
   check(
     "each group says what's inside, and only the one tapped is open",
-    setGroups.length === 9 &&
+    setGroups.length === 10 &&
       setGroups.every((g) => g.hint.length > 5) &&
       setGroups.filter((g) => g.open).length === 1 &&
-      setGroups[6].open,
+      setGroups[7].open,
     JSON.stringify(setGroups),
   );
   check(
@@ -121,7 +122,7 @@ try {
   );
   check(
     "each part has a title and shows its current choice",
-    parts.length === 6 && parts.every(([t, now]) => t && now) && /^Size \d+/.test(parts[1][1]),
+    parts.length === 5 && parts.every(([t, now]) => t && now) && /^Size \d+/.test(parts[1][1]),
     JSON.stringify(parts),
   );
   // Done and ✕ on Appearance.
