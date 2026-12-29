@@ -37,6 +37,18 @@ export default {
     ],
     more: [{ who: "BibleProject", what: "Guide to Genesis", url: "https://bibleproject.com/guides/book-of-genesis/" }],
   },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "When do you enjoy being alone? When does it turn into being lonely?" },
+      { about: "At work", ask: "Adam is given a garden to work and care for before anything goes wrong. What work feels like a gift to you?" },
+    ],
+    title: "Not good to be alone",
+    verse: "18",
+    quote: "It is not good for the man to be alone.",
+    read: "In chapter 1, God looks at one thing after another and sees that it is good. Here, for the first time, something is “not good.” The garden is full of food and beauty, and still something is missing.",
+    reflect: "Who could use your company this week?",
+    extra: [{ about: "Rest", ask: "God rests on the seventh day. What helps you to really stop?" }],
+  },
   3: {
     think: [
       {
@@ -50,11 +62,21 @@ export default {
     quote: "Where are you?",
     read: "The first question God asks in the Bible is a short one. Adam and Eve are hiding among the trees, dressed in fig leaves, and God comes walking in the garden. He asks, and then He listens to what they say.",
     reflect: "If God asked you today, “Where are you?”, what would you tell Him?",
-    extra: [
-      {
-        about: "A closer look",
-        ask: "Before they leave the garden, God makes clothes for them (verse 21). What do you notice about that?",
-      },
+    extra: [{ about: "A closer look", ask: "Before they leave the garden, God makes clothes for them (verse 21). What do you notice about that?" }],
+  },
+  6: {
+    think: [
+      { about: "At work", ask: "What is the longest job you've ever stuck with? What kept you going?" },
+      { about: "Everyday life", ask: "Noah lived differently from the people around him. When have you had to do that?" },
+    ],
+    title: "A very long job",
+    verse: "22",
+    quote: "So Noah did everything precisely as God had commanded him.",
+    read: "The chapter tells us that the world was full of violence and that God was grieved in His heart. It gives the size of the ark and the number of its decks. It doesn't record one word from Noah. It says what he did.",
+    reflect: "What are you being faithful in that nobody else can see the point of yet?",
+    extra: [{ about: "A closer look", ask: "God was grieved (verse 6). How does it strike you that the Bible says that about Him?" }],
+    more: [
+      { who: "Orange View Church of Christ", what: "Noah", url: "https://followthebible.com/devotional/noah-obedience-in-the-face-of-ridicule" },
     ],
   },
   12: {
@@ -77,12 +99,61 @@ export default {
       },
     ],
   },
+  22: {
+    think: [
+      { about: "In your words", ask: "What questions does this chapter leave you with?" },
+      { about: "Family", ask: "Abraham and Isaac walk together without many words. Who have you shared a hard walk with?" },
+    ],
+    title: "The two walked on together",
+    verse: "8",
+    quote: "God Himself will provide the lamb for the burnt offering, my son.",
+    read: "This is one of the hardest chapters in Genesis, and people have wondered over it for thousands of years. It moves slowly: the wood, the knife, the three days. Isaac asks one question. In the end it's God who gives the ram.",
+    reflect: "Abraham names the place “The LORD Will Provide.” When have you been given what you needed at the last moment?",
+    extra: [{ about: "A closer look", ask: "Many Christians see a picture of Jesus in this chapter. Which details might make them think so?" }],
+    more: [
+      { who: "Orange View Church of Christ", what: "Abraham and Isaac", url: "https://followthebible.com/devotional/abraham-the-offering-of-isaac" },
+    ],
+  },
+  32: {
+    think: [
+      { about: "Family", ask: "Is there a meeting you're dreading, or a call you've been putting off?" },
+      { about: "Everyday life", ask: "What have you wrestled with that wouldn't let you sleep?" },
+    ],
+    title: "A limp and a new name",
+    verse: "26",
+    quote: "I will not let you go unless you bless me.",
+    read: "Jacob is about to meet the brother he cheated twenty years before, and he is afraid. He sends gifts ahead and prays. Then he spends the night wrestling with a stranger. He leaves with a blessing, a new name and a limp.",
+    reflect: "What hard thing left you with both a limp and a blessing?",
+    extra: [{ about: "Names", ask: "Do you know why you were given your name, or what it means?" }],
+  },
+  37: {
+    think: [
+      { about: "Family", ask: "Where have you seen jealousy grow in a family? What started it?" },
+      { about: "Everyday life", ask: "Reuben meant to come back and help. When have you meant to do the right thing and been too late?" },
+    ],
+    title: "The coat",
+    verse: "4",
+    quote: "When Joseph’s brothers saw that their father loved him more than any of them, they hated him and could not speak a kind word to him.",
+    read: "It starts with small things: a special coat, a dream told at the wrong time, a parent's favorite. By the end of the chapter a boy has been sold, and a father is holding a torn robe and believing a lie.",
+    reflect: "Is there an unkind word that you could stop before it grows?",
+    extra: [{ about: "A closer look", ask: "God isn't mentioned by name in this chapter. What do you make of that?" }],
+  },
+  45: {
+    think: [
+      { about: "Family", ask: "What is it like to see someone again after a long time apart?" },
+      { about: "Everyday life", ask: "Joseph had tested them first, over several visits. What helps you to trust someone again?" },
+    ],
+    title: "“I am Joseph”",
+    verse: "5",
+    quote:
+      "And now, do not be distressed or angry with yourselves that you sold me into this place, because it was to save lives that God sent me before you.",
+    read: "Joseph cries so loudly that the whole house hears him. His brothers can't say a word. He could have kept his secret and sent them away with their grain. Instead he says, “Please come near me.”",
+    reflect: "Is there someone you'd like to say “please come near” to?",
+    extra: [{ about: "Movies and books", ask: "What reunion scene always gets to you?" }],
+  },
   50: {
     think: [
-      {
-        about: "Family",
-        ask: "The brothers carried their worry for years. Is there something in your family that nobody has talked about yet?",
-      },
+      { about: "Family", ask: "The brothers carried their worry for years. Is there something in your family that nobody has talked about yet?" },
       { about: "Everyday life", ask: "Joseph asks, “Am I in the place of God?” When have you been tempted to settle a score yourself?" },
     ],
     title: "What his brothers were afraid of",

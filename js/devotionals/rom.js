@@ -1,12 +1,22 @@
 // Romans: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  5: {
+    think: [
+      { about: "Everyday life", ask: "Who is the most patient person you know? What do you suppose they've been through?" },
+      { about: "Sports", ask: "What have you gotten better at only because it was hard?" },
+    ],
+    title: "What hope can stand on",
+    verse: "3-4",
+    quote: "we also rejoice in our sufferings, because we know that suffering produces perseverance; perseverance, character; and character, hope.",
+    read: "Paul doesn't say that suffering is good. He describes a chain, one link leading to the next, with hope at the end. Then he gives his reason for hoping: Christ died for us “while we were still sinners.”",
+    reflect: "What has a hard season built in you?",
+    extra: [{ about: "In your words", ask: "How would you explain to a child the difference between hoping and wishing?" }],
+    more: [{ who: "Orange View Church of Christ", what: "Hope", url: "https://followthebible.com/devotional/hope-that-does-not-disappoint" }],
+  },
   8: {
     think: [
       { about: "Everyday life", ask: "What would you add to Paul's list?" },
-      {
-        about: "Prayer",
-        ask: "Paul says that when we don't know what to pray, the Spirit prays for us (verse 26). When have you run out of words?",
-      },
+      { about: "Prayer", ask: "Paul says that when we don't know what to pray, the Spirit prays for us (verse 26). When have you run out of words?" },
     ],
     title: "Nothing on the list",
     verse: "38-39",

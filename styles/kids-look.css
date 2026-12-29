@@ -14,7 +14,7 @@
   /* Reference & Resources: one button to a row */
   .ref-more > * { grid-column: 1 / -1; }
   /* Around the chapter: Quick check, the videos and Buddy's helper stay */
-  #studyBtns, #bookIntro, #visitLine, #devotionBox, #journalBox, #myNotesHere { display: none; }
+  #studyBtns, #bookIntro, #visitLine, #devotionBox, #journalBox, #myNotesHere, .part-devotions, #myAnswers { display: none; }
   /* In the notes and windows: no Hebrew, Greek or teachers' views, and nothing to write */
   :is(.ws-lang, .vs-orig, .reader .word-tip, [data-act="note"], [data-fl="note"]) { display: none; }
   .full-note :is(.sp-sides, details:not(.sp-sources), h4) { display: none; }
