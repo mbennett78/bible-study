@@ -56,7 +56,7 @@ const TOUR = [
     inView: true,
     icon: "🎛️",
     title: "Choose your buttons",
-    text: "Take buttons off or put them back. Turn on Create lessons to teach a class. It's in Settings, under Appearance.",
+    text: "Take buttons off or put them back. Turn on Create lessons to teach a class. It's in Settings, under Lessons and toolbar.",
   },
   {
     view: "home",

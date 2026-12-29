@@ -42,7 +42,7 @@ import { easterOf } from "./seasonal-prayers.js";
 const noteIfOff = (place) => {
   const id = place.go.includes("data-open-games") ? "games" : place.go;
   if (!isOff(id)) return place;
-  const say = `${place.where} isn't on your toolbar right now. You can put it back in Settings, under Appearance, Toolbar buttons.`;
+  const say = `${place.where} isn't on your toolbar right now. You can put it back in Settings, under Lessons and toolbar.`;
   return { ...place, say: `${say} Or I can take you there.` };
 };
 

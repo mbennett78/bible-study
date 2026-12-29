@@ -6,12 +6,12 @@ import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 
 const BUTTONS = [
+  ["teaching", "Create lessons", "An extra: plan and present a Bible class, devotional or sermon"],
   ["journal", "Journal", "Your days, prayers and thanks"],
   ["path", "Bible study", "The four studies, and My history"],
   ["notes", "Notes", "Everything you write as you study"],
   ["sermons", "Sermons", "Watch church from home"],
   ["games", "Games", "Bible Spin and quizzes"],
-  ["teaching", "Create lessons", "An extra: plan and present a Bible class, devotional or sermon"],
 ];
 // Has this button been taken off? By its page's name, or "games".
 export const isOff = (id) => (store.get("toolbarOff") || []).includes(id);
