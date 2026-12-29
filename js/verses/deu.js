@@ -124,6 +124,7 @@ export default {
         ["clarke", "\"In earthly prosperity men are apt to forget heavenly things.\""],
         ["moody", "He warns that \"prosperity often proves a danger to piety.\""],
       ],
+      today: [{ who: "David Guzik", say: "Good times can make people forget God, he says. So parents tell their children the story of what God did, and why His commands matter.", url: "https://enduringword.com/bible-commentary/deuteronomy-6/" }],
     },
   ],
   7: [
@@ -157,6 +158,7 @@ export default {
         ["mhenry", "\"The blessing of the Lord on the hand of the diligent makes rich.\""],
         ["gill", "Hard work matters, but \"it is the blessing of God that makes rich.\""],
       ],
+      today: [{ who: "David Guzik", say: "When life goes well, people can start taking the credit. He says even the ability to earn a living is a gift from God.", url: "https://enduringword.com/bible-commentary/deuteronomy-8/" }],
     },
   ],
   9: [
@@ -518,7 +520,7 @@ export default {
       old: [
         ["gill", "What God asks isn't out of reach. \"The commandments of Christ are not grievous.\""],
       ],
-      today: [{ who: "Bruce Oberst", say: "These verses almost sum up the whole book.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentytwo.pdf" }],
+      today: [{ who: "David Guzik", say: "God's word was close to Israel and not out of reach, he says. He points out that Paul uses these same lines in Romans 10.", url: "https://enduringword.com/bible-commentary/deuteronomy-30/" }, { who: "Bruce Oberst", say: "These verses almost sum up the whole book.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentytwo.pdf" }],
     },
   ],
   31: [
