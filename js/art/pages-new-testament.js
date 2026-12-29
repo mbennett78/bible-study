@@ -153,7 +153,7 @@ const loaves = (chapter) =>
 const fourThousand = () =>
   pictureBook("seven", "A big crowd has been with Jesus for three days, and they are hungry. Jesus cares about them. He gives thanks for seven loaves and a few fish, and everyone has enough.", [
     { seconds: 14, parts: [
-      backdrop("desert_dusk"), someone("jesus", 180, { y: 164, size: 104 }), someone("peter_open", 118, { y: 170, size: 86 }), someone("man_green", 54, { y: 172, size: 86 }), someone("elder_red", 250, { y: 170, size: 86, flip: true }), someone("youth_rust", 312, { y: 172, size: 78, flip: true }), someone("leah", 30, { size: 80 }), someone("ruth", 321, { size: 80, flip: true }),
+      backdrop("desert_dusk"), someone("jesus", 180, { y: 164, size: 104 }), someone("peter_open", 118, { y: 170, size: 86 }), someone("man_green", 54, { y: 172, size: 86 }), someone("elder_red", 250, { y: 170, size: 86, flip: true }), someone("youth_rust", 312, { y: 172, size: 78, flip: true }), someone("young_woman_standing_plum", 30, { size: 80 }), someone("young_woman_standing_gold", 321, { size: 80, flip: true }),
       ...[92, 150, 208, 266].map((x, i) => put("loaves_and_fish", x, 199, 48, { at: { [`0-${15 + i * 12}`]: [0, 6, 0, 0.6], [`${27 + i * 12}-100`]: [0, 0, 1, 1] } })),
     ] },
   ]);
@@ -338,7 +338,7 @@ const risen = (chapter) =>
 const pentecost = (chapter) =>
   storybook(chapter, "pentecost", "The friends of Jesus are together in one house. A sound like a strong wind fills it, and what looks like little flames rests on each of them. Then Peter goes out and tells the crowd about Jesus. Many believe and are baptized.", [
     { from: 1, words: "A sound like a strong wind fills the house, and what looks like little flames rests on each of them.", seconds: 12, parts: [backdrop("pentecost")] },
-    { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [town(), someone("peter_open", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("leah", 104, { size: 80 }), someone("ruth", 252, { size: 80, flip: true })] },
+    { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [town(), someone("peter_open", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("young_woman_standing_plum", 104, { size: 80 }), someone("young_woman_standing_gold", 252, { size: 80, flip: true })] },
     { from: 37, words: "Peter tells them to repent and be baptized. About three thousand people are baptized that day.", seconds: 12, parts: [backdrop("peter_baptizing_believers")] },
   ]);
 
@@ -583,7 +583,7 @@ const forgiven = (chapter) =>
 const gamaliel = (chapter) =>
   storybook(chapter, "gamaliel", "The leaders want to stop the apostles from teaching about Jesus. A wise teacher named Gamaliel tells them to be careful and let the apostles go. The apostles keep on teaching.", [
     { from: 33, words: "The leaders are angry with the apostles. A wise teacher named Gamaliel tells them to be careful and to let the apostles go.", seconds: 12, parts: [backdrop("gamaliel_council_counsel")] },
-    { from: 41, words: "The apostles keep on telling people the good news about Jesus, every day.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("peter_open", 150, { size: 110 }), someone("john_apostle", 214, { size: 102 }), someone("man_blue", 52, { size: 94 }), someone("ruth", 312, { flip: true, size: 92 })] },
+    { from: 41, words: "The apostles keep on telling people the good news about Jesus, every day.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("peter_open", 150, { size: 110 }), someone("john_apostle", 214, { size: 102 }), someone("man_blue", 52, { size: 94 }), someone("young_woman_standing_gold", 312, { flip: true, size: 92 })] },
   ]);
 
 // Chapters with one picture.

@@ -188,8 +188,8 @@ const MORE_SCENES = {
   ] },
   "GEN.24": { starts: { 1: 11 }, pages: [
     [1, "Abraham is very old. He sends his servant far away, to his own family, to find a wife for his son Isaac.", "hills_dusk", [["abraham", 172, 120], ["elder_red", 268, 112, LEFT]], { behind: tent(76, 170, 0.8) }],
-    [28, "Rebekah runs home and tells her family. Her brother Laban brings the servant to their house.", "home_room", [["rebekah", 84, 110], ["man_green", 186, 114, LEFT], ["elder_red", 284, 110, LEFT]]],
-    [58, "“Will you go with this man?” they ask Rebekah. “I will go,” she says.", "home_room_2", [["old_woman_standing", 78, 108], ["man_green", 156, 114], ["rebekah", 262, 112, LEFT]]],
+    [28, "Rebekah runs home and tells her family. Her brother Laban brings the servant to their house.", "home_room", [["rebekah_joyful", 84, 110], ["man_green", 186, 114, LEFT], ["elder_red", 284, 110, LEFT]]],
+    [58, "“Will you go with this man?” they ask Rebekah. “I will go,” she says.", "home_room_2", [["old_woman_standing", 78, 108], ["man_green", 156, 114], ["rebekah_standing", 262, 112, LEFT]]],
   ] },
   "NUM.22": { starts: { 21: 31 }, pages: [
     [7, "The men come to Balaam with money. King Balak wants him to put a curse on God’s people.", "flat_roof_home", [["joshua", 112, 114], ["man_green", 222, 110, LEFT], ["man_blue", 294, 108, LEFT]]],
