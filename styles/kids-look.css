@@ -12,7 +12,7 @@
   /* The way of reading: no split screen */
   [data-readmode="split"] { display: none; }
   /* Reference & Resources: one button to a row */
-  .ref-more > :is(*, :last-child:nth-child(odd)) { grid-column: 1 / -1; }
+  .ref-more > * { grid-column: 1 / -1; }
   /* Around the chapter: Quick check, the videos and Buddy's helper stay */
   #studyBtns, #bookIntro, #visitLine, #devotionBox, #journalBox, #myNotesHere, .part-devotions, #myAnswers { display: none; }
   /* In the notes and windows: no Hebrew, Greek or teachers' views, and nothing to write */
