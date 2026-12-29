@@ -58,6 +58,8 @@ const sources = {
   bar_exo_38: { text: "Barnes' Notes on Exodus 38, Bible Hub", url: "https://biblehub.com/commentaries/barnes/exodus/38.htm" },
   cam_exo_40: { text: "Cambridge Bible for Schools and Colleges on Exodus 40, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/exodus/40.htm" },
   web_purple: { text: "N. Sukenik and others, a study of dyed cloth from Timna, PLOS ONE (2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7842898" },
+  web_sinaiticus: { text: "Codex Sinaiticus, Smithsonian National Museum of Asian Art", url: "https://asia-archive.si.edu/exhibition/codex-sinaiticus/" },
+  web_sinailib: { text: "The oldest continuously operating library in the world, Aleteia (2019)", url: "https://aleteia.org/2019/08/19/the-oldest-continuously-operating-library-in-the-world-is-in-an-egyptian-monastery/" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
@@ -108,6 +110,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
     ],
     bg: [
       ["Take off your sandals", "Servants came before a master barefoot, and people took off their shoes in a holy place, as many still do. The name God gives, \"I AM WHO I AM\" (3:14), is linked with the Hebrew verb \"to be.\" In Egypt, gods had many names and images. Israel's God gives a name that no image could picture.", "strong", ["ben_exo_3", "cam_exo_3"]],
+      ["The oldest whole New Testament", "The monastery at the foot of the traditional Mount Sinai has one of the oldest libraries in the world. In the 1800s a Bible copied by hand in the 300s became known there, called Codex Sinaiticus. It has the oldest complete New Testament we know of. Most of it is now in London, and a few pages are still at the monastery.", "strong", ["web_sinaiticus", "web_sinailib"]],
     ],
     w: [["יהוה", "YHWH (often written Yahweh; \"the LORD\" in most Bibles)", "H3068", "the LORD, God's personal name", "Connected to the verb \"to be\" in 3:14. Out of reverence Jews read it aloud as Adonai, \"Lord,\" which is why many Bibles print LORD in small capitals.", ["halot", "durham"]]],
     why: "What does God's name \"I AM WHO I AM\" mean exactly? The Hebrew verb can be read as present or future.",

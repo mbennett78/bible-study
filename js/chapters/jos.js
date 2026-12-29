@@ -27,6 +27,10 @@ const sources = {
   cam_jos_20: { text: "Cambridge Bible for Schools and Colleges on Joshua 20, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/20.htm" },
   web_treaty: { text: "The covenant at Shechem compared with other ancient treaties, ESV Global Study Bible", url: "https://www.esv.org/resources/esv-global-study-bible/chart-06-05" },
   cam_jos_24: { text: "Cambridge Bible for Schools and Colleges on Joshua 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/joshua/24.htm" },
+  web_jordanbas: { text: "Report Discusses Dramatic Decline of Jordan River, Biblical Archaeology Society (2011)", url: "https://www.biblicalarchaeology.org/daily/news/report-discusses-dramatic-decline-of-jordan-river/" },
+  web_jordanvoa: { text: "Jordan River Water Levels Continue to Decrease, Voice of America (2022)", url: "https://learningenglish.voanews.com/amp/jordan-river-water-levels-continue-to-decrease-/6711369.html" },
+  web_jerichobas: { text: "Jericho Named UNESCO World Heritage Site, Biblical Archaeology Society (2023)", url: "https://www.biblicalarchaeology.org/daily/archaeology-today/jericho-named-unesco-world-heritage-site/" },
+  web_gibeonpenn: { text: "A Second Excavation at Gibeon, Penn Museum", url: "https://www.penn.museum/sites/bulletin/4439/" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
@@ -72,7 +76,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["3:15", "The Jordan overflows its banks", "The miracle happened at flood season, in spring."],
       ["3:16", "At Adam", "About 18 miles upstream. Landslides there have blocked the Jordan for hours in recorded history, as in 1927. God may have used such means, but the timing was His miracle.", "good", ["howard", "hess"]],
     ],
-    bg: [["The Jordan at flood stage", "Israel crossed the Jordan at harvest time, when it \"overflows its banks\" from the spring melt (3:15). The waters stood still \"at Adam,\" a town upstream. Mudslides there blocked the Jordan for hours in AD 1267 and again in 1927. However God did it, the timing was His, as the priests' feet touched the water.", "good", ["howard", "hess"]]],
+    bg: [
+      ["The Jordan at flood stage", "Israel crossed the Jordan at harvest time, when it \"overflows its banks\" from the spring melt (3:15). The waters stood still \"at Adam,\" a town upstream. Mudslides there blocked the Jordan for hours in AD 1267 and again in 1927. However God did it, the timing was His, as the priests' feet touched the water.", "good", ["howard", "hess"]],
+      ["The Jordan today", "The river Israel crossed is much smaller now. A report from 2011 said that about 97 percent of its water was being used before it could flow down to the Dead Sea, mostly for farms, fish ponds and industry in Israel, Jordan and Syria. Groups from the area are working to bring some of it back.", "strong", ["web_jordanbas", "web_jordanvoa"]],
+    ],
     refs: [["EXO.14", "Exodus 14:21-22", "The Red Sea crossing"], ["PSA.114", "Psalm 114:3-5", "The Jordan turned back"]],
   },
   4: {
@@ -111,7 +118,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["6:20", "The wall collapsed", "Hebrews 11:30: \"By faith the walls of Jericho fell.\""],
       ["6:25", "Rahab lives among the Israelites", "\"To this day\": her family joined God's people."],
     ],
-    bg: [["Jericho's walls", "Excavations at Jericho found collapsed walls, a burn layer and storage jars full of grain, meaning the city fell quickly in spring after harvest. But the dating is debated: Kathleen Kenyon dated the destruction to about 1550 BC, before the usual dates for Joshua, while others argue for about 1400 BC.", "debated", ["kitchen", "hess"]]],
+    bg: [
+      ["Jericho's walls", "Excavations at Jericho found collapsed walls, a burn layer and storage jars full of grain, meaning the city fell quickly in spring after harvest. But the dating is debated: Kathleen Kenyon dated the destruction to about 1550 BC, before the usual dates for Joshua, while others argue for about 1400 BC.", "debated", ["kitchen", "hess"]],
+      ["Jericho today", "You can still visit the hill of ancient Jericho, called Tell es-Sultan. People were living there thousands of years before Joshua. In the 1950s Kathleen Kenyon dug down to a great wall and tower in its oldest layers. In 2023 it was named a World Heritage Site, and UNESCO calls it the oldest fortified city in the world.", "strong", ["web_jerichobas"]],
+    ],
     why: "Why did God command the destruction of the Canaanite cities? This is one of the hardest questions in the Old Testament.",
     views: [
       ["Judgment on long, terrible sin", "God had waited over four hundred years, \"for the iniquity of the Amorites is not yet complete\" (Genesis 15:16). Child sacrifice and other practices brought judgment, as Israel itself would later be judged for the same sins.", ["wright", "howard"]],
@@ -178,7 +188,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
     ],
     differ: "One view says the day really got longer. Another says the sun was hidden, or gave a sign. The third says it is poetry about a great victory.",
     common: "All agree God answered Joshua's prayer and fought for Israel that day in a way no one had ever seen.",
-    bg: [["The sun stood still", "During the battle for Gibeon, Joshua prayed, and \"the sun stopped in the middle of the sky\" (10:13), a scene quoted from the lost Book of Jashar. Believers have explained it in different ways: a lengthened day, a darkened sky that brought relief from heat, or poetic language for a great victory. All agree God fought for Israel (10:14).", "good", ["howard", "hess"]]],
+    bg: [
+      ["The sun stood still", "During the battle for Gibeon, Joshua prayed, and \"the sun stopped in the middle of the sky\" (10:13), a scene quoted from the lost Book of Jashar. Believers have explained it in different ways: a lengthened day, a darkened sky that brought relief from heat, or poetic language for a great victory. All agree God fought for Israel (10:14).", "good", ["howard", "hess"]],
+      ["How Gibeon was found again", "For a long time people weren't sure where Gibeon was. Then in 1956 and 1957 a museum team dug at the village of el-Jib and found many clay jar handles with the name Gibeon scratched on them in Hebrew. The jars seem to have held wine. They come from long after Joshua, but they showed that this was the place.", "strong", ["web_gibeonpenn"]],
+    ],
     refs: [["HAB.3", "Habakkuk 3:11", "Sun and moon stood still in their places"], ["ISA.28", "Isaiah 28:21", "As in the valley of Gibeon"]],
   },
   11: {

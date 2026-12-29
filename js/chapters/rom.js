@@ -25,6 +25,7 @@ const sources = {
   cam_rom_15: { text: "Cambridge Bible for Schools and Colleges on Romans 15, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/romans/15.htm" },
   cam_rom_16: { text: "Cambridge Bible for Schools and Colleges on Romans 16, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/romans/16.htm" },
   web_erastus: { text: "Erastus of Corinth, Wikipedia", url: "https://en.wikipedia.org/wiki/Erastus_of_Corinth" },
+  web_arapacis: { text: "Ara Pacis Augustae, Encyclopaedia Romana, University of Chicago", url: "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/romanurbs/arapacis.html" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] }, {
@@ -107,7 +108,10 @@ export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] },
       ["5:12", "Sin entered the world through one man", "Sin and death came into the world through one man, Adam. Paul shows how Christ, the second Adam, brings life to many (5:15-19)."],
       ["5:20", "Where sin increased, grace increased all the more", "However much sin grew, God's grace grew even more. Paul answers the obvious next question in 6:1-2."],
     ],
-    bg: [["Jewish writers thought about Adam too", "Paul was not the only one asking about Adam. Two Jewish books written around AD 100 ask the same question. 2 Esdras 7 cries, \"O Adam, what have you done?\" and 2 Baruch 54 answers that each of us has become our own Adam. Paul's surprise is the second half: one Man undoes what the other did.", "good", ["mooR", "cranfield"]]],
+    bg: [
+      ["Jewish writers thought about Adam too", "Paul was not the only one asking about Adam. Two Jewish books written around AD 100 ask the same question. 2 Esdras 7 cries, \"O Adam, what have you done?\" and 2 Baruch 54 answers that each of us has become our own Adam. Paul's surprise is the second half: one Man undoes what the other did.", "good", ["mooR", "cranfield"]],
+      ["An altar to peace", "People in Rome heard a lot about peace. In 9 BC the city dedicated a marble Altar of Peace to honor the emperor Augustus, whose armies had won it. You can still see the altar in Rome today. Paul writes to believers in that city about another kind of peace: \"peace with God through our Lord Jesus Christ\" (5:1).", "strong", ["web_arapacis"]],
+    ],
     refs: [["GEN.3", "Genesis 3", "Sin enters"], ["1CO.15", "1 Corinthians 15:21-22", "In Adam all die, in Christ all live"], ["JAS.1", "James 1:2-4", "Joy in trials"]],
   },
   6: {
