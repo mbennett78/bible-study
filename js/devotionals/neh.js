@@ -43,6 +43,18 @@ export default {
       },
     ],
   },
+  5: {
+    think: [
+      { about: "Money", ask: "What does it do to a family to be in debt they can't get out of?" },
+      { about: "Everyday life", ask: "Nehemiah spoke “after serious thought”. What helps you think before you speak when you're angry?" },
+    ],
+    title: "This isn't right",
+    verse: "9",
+    quote: "What you are doing is not right.",
+    read: "The wall is going up, but there's trouble inside it. Families have mortgaged their fields to buy grain, and some have had to give up their children. Their own neighbors are charging them interest. Nehemiah gets angry, thinks it over and then speaks up. They give it back. Nehemiah doesn't take the governor's food allowance either.",
+    reflect: "Where could you use what you have to lighten someone's load?",
+    extra: [{ about: "Work", ask: "Nehemiah gave up something he had a right to. When have you seen a leader do that?" }],
+  },
   6: {
     think: [
       { about: "Everyday life", ask: "What pulls you away from the work that matters to you?" },
@@ -66,5 +78,17 @@ export default {
     read: "Everybody gathers in the square, and Ezra reads aloud from early morning until noon. Helpers explain it as he goes. People begin to cry. They're told to go home, eat something good, and send some to those who have nothing.",
     reflect: "When has joy given you strength?",
     extra: [{ about: "Everyday life", ask: "Have words you heard read aloud ever made you cry? Which ones?" }],
+  },
+  9: {
+    think: [
+      { about: "Looking back", ask: "If you prayed your life story, which part would you start with?" },
+      { about: "Family", ask: "Which hard part of your family's story is it good to be honest about?" },
+    ],
+    title: "You did not forsake them",
+    verse: "17",
+    quote: "But You are a forgiving God, gracious and compassionate, slow to anger and rich in loving devotion",
+    read: "The people gather to listen, confess and worship, for a good part of the day. The Levites pray through the whole story, from creation to Abram to the wilderness. They don't leave out the bad parts. Again and again, the people turned away, and again and again God didn't leave them.",
+    reflect: "What does “slow to anger” mean to you, when you think about God?",
+    extra: [{ about: "Thanks", ask: "Their clothes didn't wear out in forty years. What small daily thing could you thank God for?" }],
   },
 };

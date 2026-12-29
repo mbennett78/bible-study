@@ -56,6 +56,18 @@ export default {
     reflect: "If you set up a stone for something God has done, what would it be?",
     extra: [{ about: "In the world", ask: "What monument have you stood in front of that stayed with you?" }],
   },
+  5: {
+    think: [
+      { about: "Everyday life", ask: "The manna stopped when it was no longer needed. What help did you once need that you don't need now?" },
+      { about: "With others", ask: "How do you feel when each side of an argument is sure that God is on theirs?" },
+    ],
+    title: "Whose side are you on?",
+    verse: "14",
+    quote: "Neither,” He replied. “I have now come as Commander of the LORD’s army.",
+    read: "The people are across the river, with Jericho ahead. Before any battle, they stop to heal, and they keep the Passover. They eat food grown in the land, and the manna stops. Then Joshua meets a man with a drawn sword and asks whose side he's on. The answer is neither, and Joshua falls facedown.",
+    reflect: "What changes if you ask to be on God's side, and not the other way around?",
+    extra: [{ about: "Work", ask: "They stopped to rest and heal before a big task. When has a pause helped you?" }],
+  },
   6: {
     think: [
       { about: "Everyday life", ask: "What have you kept doing when it didn't seem to change anything?" },
@@ -84,6 +96,30 @@ export default {
     read: "Caleb has waited forty-five years. He was right when nearly everyone else was wrong, and he still had to walk through the desert with them. Now he's eighty-five. He asks for the hill country, where it won't be easy.",
     reflect: "What hill would you still like to climb?",
     extra: [{ about: "Work and rest", ask: "Caleb asked for something hard. When has something hard been good for you?" }],
+  },
+  22: {
+    think: [
+      { about: "Everyday life", ask: "When did you get upset over something and find out that you had the story wrong?" },
+      { about: "Family", ask: "What question could you ask someone, and not guess?" },
+    ],
+    title: "Ask before you fight",
+    verse: "27",
+    quote: "Rather, let it be a witness between us and you and the generations to come",
+    read: "The eastern tribes have kept their word, and they go home. On the way they build a large altar by the Jordan. The other tribes think that it's rebellion, and they get ready for war. First, though, they send people to ask. It turns out that the altar is a reminder that they all worship the same God, and there's no war.",
+    reflect: "Is there a person you've already judged in your mind? What would you like to ask God about that?",
+    extra: [{ about: "With others", ask: "The eastern tribes were afraid of being forgotten. Who near you might be feeling left out?" }],
+  },
+  23: {
+    think: [
+      { about: "Looking back", ask: "Looking back ten years, what turned out better than you feared?" },
+      { about: "Growing older", ask: "What do you want younger people to know about God, or about life?" },
+    ],
+    title: "Not one promise failed",
+    verse: "14",
+    quote: "Everything was fulfilled for you; not one promise has failed.",
+    read: "Joshua is old, and he calls the leaders together. He doesn't list his own victories. He tells them that God fought for them, and that every promise came true. He asks them to hold fast to God, and he warns them plainly about what will happen if they turn away.",
+    reflect: "Which promise are you holding on to? What makes it hard or easy to trust?",
+    extra: [{ about: "With others", ask: "Who has told you the truth plainly because they cared about you?" }],
   },
   24: {
     think: [

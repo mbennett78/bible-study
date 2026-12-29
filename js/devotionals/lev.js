@@ -12,4 +12,16 @@ export default {
     reflect: "Who is the neighbor that you find it hardest to love?",
     extra: [{ about: "Everyday life", ask: "The verse begins with not holding a grudge. Is there one you're tired of carrying?" }],
   },
+  25: {
+    think: [
+      { about: "Money", ask: "If every debt and loss were set right this year, what would change for people you know?" },
+      { about: "Work", ask: "Even the fields got a rest. What in your life needs one?" },
+    ],
+    title: "Proclaim liberty",
+    verse: "10",
+    quote: "So you are to consecrate the fiftieth year and proclaim liberty in the land for all its inhabitants.",
+    read: "Every seventh year, the land was to rest. Every fiftieth year was the Jubilee: family land went back to the family, and Israelites who had sold themselves because of debt went home. People were told not to take advantage of a neighbor who had fallen on hard times. The land was God's, and they were His guests on it.",
+    reflect: "If what you own is really God's, how does that feel: like a worry, or a relief?",
+    extra: [{ about: "History", ask: "The words “proclaim liberty” are on the Liberty Bell in Philadelphia. What does liberty mean to you?" }],
+  },
 };

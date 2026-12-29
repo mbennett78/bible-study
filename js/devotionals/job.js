@@ -24,6 +24,42 @@ export default {
     reflect: "Who could use your company more than your advice?",
     extra: [{ about: "Hard questions", ask: "Job asks if we should accept only good from God, and not adversity. What would you answer?" }],
   },
+  3: {
+    think: [
+      { about: "Hard times", ask: "What do people say to someone in pain that doesn't help? What does?" },
+      { about: "With others", ask: "If a friend talked like Job, how could you stay with them and get them help?" },
+    ],
+    title: "When you wish it would stop",
+    verse: "26",
+    quote: "I am not at ease or quiet; I have no rest, for trouble has come.",
+    read: "Job has sat in silence for a week. When he finally speaks, he wishes that he had never been born. He doesn't pretend, and the Bible keeps every word. He asks why, over and over. He gets no answer in this chapter.",
+    reflect: "If you feel this way yourself, please don't carry it alone. Whom could you call or text today?",
+    extra: [{ about: "Prayer", ask: "Does it surprise you that words this dark are in the Bible? What does it tell you?" }],
+  },
+  4: {
+    think: [
+      { about: "With others", ask: "When did someone explain your pain to you? What did you need instead?" },
+      { about: "Everyday life", ask: "Whom have you steadied, and who steadies you?" },
+    ],
+    title: "Good words at the wrong time",
+    verse: "4",
+    quote: "Your words have steadied those who stumbled; you have braced the knees that were buckling.",
+    read: "Eliphaz is the first friend to speak. He starts well: Job has helped so many people. Then he says that good people don't come to ruin, as far as he has seen. He means to help, but he's talking to a man who has lost his children. Later God tells Eliphaz that he hasn't spoken rightly (Job 42:7).",
+    reflect: "What do you believe about why bad things happen? How sure are you?",
+    extra: [{ about: "Prayer", ask: "Before you visit someone who's hurting, what could you ask God for?" }],
+  },
+  14: {
+    think: [
+      { about: "Nature", ask: "Where have you seen something green come back after you thought it was dead?" },
+      { about: "Grief", ask: "Which question about death would you most like answered?" },
+    ],
+    title: "Hope for a tree",
+    verse: "14",
+    quote: "When a man dies, will he live again?",
+    read: "Job thinks about how short life is. A person is like a flower or a passing shadow. A tree can be cut down and still sprout when it smells water, but what about a man? He longs for God to hide him for a while and then remember him. The hope flickers, and then the sadness comes back.",
+    reflect: "What would it mean to you for God to call and for you to answer?",
+    extra: [{ about: "A closer look", ask: "John 11:25-26 gives Jesus' words about this question. How do the two passages speak to each other?" }],
+  },
   19: {
     think: [
       { about: "Music", ask: "These words are sung in Handel's “Messiah” and in a well-known hymn. What song says what you believe?" },

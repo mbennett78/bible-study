@@ -56,6 +56,32 @@ export default {
     reflect: "What reason do you usually give for “not me”?",
     extra: [{ about: "With others", ask: "Moses gets Aaron. Who covers for what you find hard?" }],
   },
+  5: {
+    think: [
+      { about: "Work", ask: "When have you been asked to do the same job with less time or help?" },
+      { about: "Hard times", ask: "Have you ever done the right thing and seen it get harder first? What kept you going?" },
+    ],
+    title: "Bricks without straw",
+    verse: "22",
+    quote: "Lord, why have You brought trouble upon this people?",
+    read: "Moses does what God asked, and things get worse. Pharaoh makes the people find their own straw and still make the same number of bricks. The foremen are beaten, and they blame Moses. Moses takes his questions straight back to God.",
+    reflect: "What “why” would you like to bring to God?",
+    extra: [{ about: "With others", ask: "Pharaoh called tired people “slackers”. Who is worn out near you, and what would help them?" }],
+  },
+  6: {
+    think: [
+      { about: "Hard times", ask: "When were you too worn out to hear good news? What reached you in the end?" },
+      { about: "With others", ask: "How can you be there for someone who can't take in encouraging words yet?" },
+    ],
+    title: "Too tired to listen",
+    verse: "9",
+    quote: "on account of their broken spirit and cruel bondage, they did not listen to him.",
+    read: "God answers Moses with promise after promise: I will bring you out, I will redeem you, I will take you as My own people. Moses passes it on, but the people are too crushed to hear it. God doesn't scold them for that here. He sends Moses back to Pharaoh.",
+    reflect: "Which of the promises in verses 6 to 8 would you most like to hold on to?",
+    extra: [
+      { about: "Everyday life", ask: "Moses felt he was “unskilled in speech”. What do you put off because you don't feel good enough at it?" },
+    ],
+  },
   12: {
     think: [
       { about: "At the table", ask: "What meal in your family has a story behind it?" },
@@ -181,6 +207,18 @@ export default {
     reflect: "How does it change a rule when you know and trust the one who gave it?",
     extra: [{ about: "Family", ask: "What did your family teach you about right and wrong without ever saying it out loud?" }],
   },
+  24: {
+    think: [
+      { about: "Everyday life", ask: "What promise did you mean with all your heart and then find hard to keep?" },
+      { about: "With others", ask: "Why do you think people so often mark big moments with a meal?" },
+    ],
+    title: "We will do it",
+    verse: "7",
+    quote: "All that the LORD has spoken we will do, and we will be obedient.",
+    read: "Moses reads God's words aloud, and the people promise to keep them. The covenant is sealed with blood. Then Moses and more than seventy leaders go up the mountain, see the God of Israel, and eat and drink there. After that Moses goes up into the cloud and stays forty days.",
+    reflect: "What would you say to God about a promise you'd like to try again?",
+    extra: [{ about: "Waiting", ask: "The people had to wait forty days without news. What do you tend to do when you're left waiting?" }],
+  },
   32: {
     think: [
       { about: "Everyday life", ask: "What do you reach for when you're tired of waiting?" },
@@ -216,5 +254,17 @@ export default {
     read: "Moses had asked to see God's glory. What he's given is mostly words: a name, and what that name means. Israel will repeat this sentence for centuries, in psalms and prophets. It comes right after the worst thing they had done.",
     reflect: "Which of these words do you most need to be true?",
     extra: [{ about: "In your words", ask: "The first tablets were broken, and God wrote on new ones. What does a second chance look like to you?" }],
+  },
+  40: {
+    think: [
+      { about: "Work", ask: "What job have you finished that you're quietly proud of?" },
+      { about: "Everyday life", ask: "The people moved when the cloud moved, and stayed when it stayed. Which is harder for you, going or staying?" },
+    ],
+    title: "So Moses finished the work",
+    verse: "34",
+    quote: "Then the cloud covered the Tent of Meeting, and the glory of the LORD filled the tabernacle.",
+    read: "A year has nearly passed since they left Egypt. Moses sets up the tent piece by piece: the ark, the table, the lamps, the altar. Again and again the chapter says that he did it just as God commanded. When it's finished, God's glory fills it. From then on, the people travel only when the cloud lifts.",
+    reflect: "What helps you notice that God is near?",
+    extra: [{ about: "With others", ask: "Many people gave and made the pieces of this tent. What have you helped to build with others?" }],
   },
 };
