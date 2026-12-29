@@ -22,6 +22,7 @@ function play(words, next, missing) {
   audio ||= new Audio();
   audio.onended = once(next);
   audio.onerror = once(missing);
+  audio.onpause = () => audio.ended || settled || stopStory(); // a phone call, or headphones taken off
   audio.src = storyRecording(words);
   audio.play().catch(once(missing));
 }
@@ -56,7 +57,7 @@ export function stopStory() {
   const was = busy;
   turn++;
   if (audio) {
-    audio.onended = audio.onerror = null;
+    audio.onended = audio.onerror = audio.onpause = null;
     audio.pause();
   }
   if (was) {

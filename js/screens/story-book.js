@@ -5,7 +5,6 @@ import { storyBooks, storyChapter } from "../art/story-books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { askAgain, isStill, openPage, showGentle, showPage } from "./story-picture.js";
-import { hasRecording } from "../core/recordings.js";
 import { readStory, readyStory, stopStory, storyReading, whenReading } from "./story-voice.js";
 
 const MOST = 3; // past this the paintings turn blurry
@@ -60,7 +59,7 @@ function readyNext() {
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5z" fill="currentColor"/><path class="sb-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 const coverWords = () =>
-  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button>${hasRecording(book.id) ? `<button type="button" class="sb-listen" data-listen>${SPEAKER}Read it to me</button>` : ""}`;
+  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button><button type="button" class="sb-listen" data-listen>${SPEAKER}Read it to me</button>`;
 const endWords = () =>
   `<h2>The End</h2><p>${esc(book.title)}<br>${esc(book.place)}</p><button type="button" class="sb-main" data-stories>📖 All stories</button><button type="button" data-again>Read it again</button>`;
 
@@ -289,7 +288,6 @@ export function openBook(id) {
   if (!sheet) build();
   sheet.setAttribute("aria-label", book.title);
   $("#storyName").textContent = book.title;
-  $("#storySpeak").hidden = !hasRecording(id);
   at = 0;
   sheet.showModal();
   show();
