@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v574";
+const VERSION = "bible-study-shell-v583";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -12,7 +12,7 @@ const SHELL = [
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
-    "pictures", "moving-stories", "picture-book", "journal", "journal-book", "layout",
+    "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "layout",
   ], "css"),
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
   ...inFolder("img/journal", ["cover", "grove", "border", "scroll", "rule"], "svg"),
@@ -22,16 +22,16 @@ const SHELL = [
   ...inFolder("js/screens", [
     "account", "account-changes", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "lively", "looks", "maps", "microphone", "my-notes",
+    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
-    "sermon-player", "songs", "story-full", "story-pages", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
+    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "moving-stories", "pages-full-stories", "pages-full-stories-new", "pages-new-testament", "pages-old-testament", "pages-short-stories", "painting-motion", "picture-book", "scenery", "stickers",
-    "storybook", "versepic",
+    "moving-stories", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "scenery", "stickers",
+    "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
     "buddy", "buddybank", "buddydays", "buddygrow", "buddyguide", "common-questions",
@@ -42,8 +42,8 @@ const SHELL = [
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
-    "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "map-places", "notes", "notes-more", "outlines",
-    "prompts", "song-words", "songs", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
+    "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "kids-videos", "map-places", "notes", "notes-more", "outlines",
+    "prompts", "song-words", "songs", "story-books", "story-titles", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
   ...inFolder("js/chapters", [

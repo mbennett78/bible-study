@@ -108,13 +108,14 @@
 @keyframes pbFlicker { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2%) skewX(1.2deg); } }
 @keyframes pbDrift { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
 
-/* A storybook to turn page by page (js/screens/story-pages.js): only the open page and the next one load */
+/* A story of several pages (js/screens/story-picture.js): only the open page and the next one load */
 .turning { perspective: 1400px; }
 .turning .pb-page { display: none; }
-.turning .pb-page:is(.now, .next, .over, .back) { display: block; }
+.turning .pb-page:is(.now, .next, .over, .back, .under) { display: block; }
 .turning .pb-page.next { visibility: hidden; } /* loaded early, not moving yet */
 .turning .pb-page.next * { animation: none !important; }
-.turning .pb-page:is(.now, .over) { opacity: 1; }
+.turning .pb-page:is(.now, .over, .under) { opacity: 1; }
+.turning .pb-page.now { z-index: 1; }
 .turning .pb-page:is(.over, .back) {
   z-index: 2;
   opacity: 1;
@@ -125,36 +126,8 @@
 }
 .turning .pb-page.back { animation-direction: reverse; animation-timing-function: ease-in; }
 @keyframes pbTurn { to { transform: rotateY(-92deg); } }
-.story-words { min-height: 2.7em; text-wrap: balance; }
-.story-turn { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 3vw, 14px); padding-bottom: 8px; }
-.story-turn button {
-  min-width: min(108px, 27vw);
-  min-height: 44px;
-  border: 0;
-  border-radius: 22px;
-  background: var(--accent);
-  color: var(--on-accent, #fff);
-  font: inherit;
-  font-weight: 700;
-}
-.story-turn button:disabled { opacity: .35; }
-.story-gentle {
-  display: block;
-  min-height: 44px;
-  margin: -6px auto 4px;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: .92em;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.story-gentle[hidden] { display: none; }
 .pb-told, .pb-gentle { position: absolute; inset: 0; }
 .picture-book:not(.gentler) .pb-gentle, .gentler .pb-told { display: none; }
-.story-page { min-width: 4em; text-align: center; }
-::highlight(story-rest) { color: var(--muted); }
 
 /* The kids' story stays at the top of the page while the Bible text scrolls under it */
 #passageArt.pinned {
@@ -175,21 +148,31 @@ body.bars-away #passageArt.pinned {
   width: min(100%, 64vh);
   margin: 0 auto 4px;
 }
-/* Room for the buttons under it */
-#passageArt.pinned > .picture-book.turning { width: min(100%, 52vh); }
-/* A tablet or a computer: the picture is as large as the page allows, in the middle, with its bubble
-   and its buttons under it. A few lines of the Bible text always show below. */
+/* Makes the picture larger. Small, in its corner. */
+.story-corner { position: relative; z-index: 2; width: min(100%, 64vh); height: 0; margin: 0 auto; }
+.story-expand {
+  position: absolute;
+  right: 8px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 253 246 / .85);
+  color: #2c2118;
+}
+:root[data-graphics="none"] .story-corner { display: none; }
+/* A tablet or a computer: the picture is as large as the page allows, in the middle.
+   A few lines of the Bible text always show below. */
 @media (min-width: 520px) and (min-height: 560.02px) {
   body:not(.split-on) #passageArt.pinned { --story-w: min(100%, max(60vh, 180vh - 770px)); }
   body:not(.split-on) #passageArt.pinned > :is(.picture-book, .picture-book.turning, .moving-story, svg.storybook) {
     width: var(--story-w);
   }
-  body:not(.split-on) #passageArt.pinned > .passage-caption {
-    max-width: min(var(--story-w), 34em);
-    padding: 11px 24px 12px;
-    font-size: clamp(1.25rem, 2.9vh, 1.85rem);
-    font-weight: 600;
-  }
+  body:not(.split-on) .story-corner { width: var(--story-w); }
 }
 /* A computer or a sideways iPad: the picture on the left, and the Bible beside it on the right.
    Reference & Resources and My Bible fold to their tabs (js/screens/story-pages.js); someone who pulls
@@ -206,7 +189,7 @@ body.bars-away #passageArt.pinned {
     }
     body.ref-folded:not(.split-on, .plain-reading) .story-row:has(> .pinned:not([hidden])) > * { grid-column: 2; min-width: 0; }
     body.ref-folded:not(.split-on, .plain-reading) .story-row > #passageArt.pinned:not([hidden]) {
-      --story-w: min(100%, 180vh - 580px);
+      --story-w: min(100%, 180vh - 260px);
       grid-column: 1;
       grid-row: 1 / span 3;
       margin: 0;
@@ -216,63 +199,14 @@ body.bars-away #passageArt.pinned {
     body.ref-folded:not(.split-on, .plain-reading) .story-row:has(> .pinned:not([hidden])) > .reader { --col: 43cqi; margin-top: 10px; }
   }
 }
-/* A short, wide window: the words and the buttons go beside the picture, which gives up room first. */
-@media (orientation: landscape) and (min-width: 520px) and (max-height: 560px) {
-  #passageArt.pinned:has(> .turning) {
-    --pic: 76vh;
-    display: grid;
-    grid-template-columns: minmax(0, var(--pic)) minmax(212px, 1fr);
-    align-items: center;
-    column-gap: 14px;
-  }
-  #passageArt.pinned > .picture-book.turning { grid-row: span 2; width: 100%; margin: 6px 0; }
-  #passageArt.pinned > .story-words { align-self: end; padding-right: 14px; }
-  #passageArt.pinned > .story-turn { align-self: start; flex-wrap: wrap; gap: 2px 8px; padding-right: 14px; }
-  #passageArt.pinned .story-page { order: -1; flex-basis: 100%; }
-  #passageArt.pinned > .story-turn button { min-width: 88px; }
-}
-/* On a phone, the corner friend would stand on the Next button */
-@media (max-width: 699.98px) { body:has(#view-read:not([hidden]) .turning) #mascot { display: none; } }
-/* The words of the story, in a bubble that belongs to the picture, big enough for a child who is
-   learning to read */
-#passageArt.pinned > .passage-caption {
-  position: relative;
-  z-index: 1;
-  width: fit-content;
-  min-height: 0;
-  margin: 3px auto 8px;
-  padding: 7px 16px 8px;
-  border: 3px solid #4a3423;
-  border-radius: 26px;
-  background: #fffdf6;
-  color: #2c2118;
-  font: 1.08rem/1.32 var(--serif);
-  text-align: center;
-  text-wrap: balance;
-}
-#passageArt.pinned > .passage-caption::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - 13px);
-  top: -15px;
-  width: 22px;
-  height: 22px;
-  border: solid #4a3423;
-  border-width: 3px 0 0 3px;
-  border-radius: 5px 0 0;
-  background: linear-gradient(135deg, #fffdf6 54%, transparent 55%);
-  transform: rotate(45deg) skew(12deg, 12deg);
-}
-#passageArt.pinned > .story-bible { margin: 0; padding-bottom: 6px; }
 html:has(#view-read:not([hidden]) #passageArt.pinned:not([hidden])) {
   scroll-padding-top: calc(var(--top-h, 60px) + min(56vw, 36vh) + 30px);
 }
 /* No room to spare: it scrolls away with the page */
 @media (max-height: 560px) {
   #passageArt.pinned { position: static; }
-  #passageArt.pinned > .story-words { font-size: min(1em, 18px); }
 }
-/* The story has its own words, so the study note bar doesn't pop up over the verses as well */
+/* The picture is there to go with the verses, so the study note bar doesn't pop up over the verses as well */
 :root:not([data-graphics="none"]) body:has(#view-read:not([hidden]) .turning) .follow { display: none; }
 body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned { position: static; }
 @media (prefers-reduced-motion: reduce) { #passageArt.pinned { transition: none; } }
@@ -288,104 +222,4 @@ body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned
   clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
   animation: sbTapStar .9s ease-out forwards;
   pointer-events: none;
-}
-
-/* The Full screen button, on the bottom corner of the story's picture */
-.story-corner { display: none; }
-#passageArt.pinned > .story-corner { display: block; position: relative; z-index: 2; width: var(--story-w, min(100%, 52vh)); height: 0; margin: 0 auto; }
-.story-expand {
-  position: absolute;
-  right: 8px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 22px;
-  background: rgb(255 253 246 / .92);
-  color: #2c2118;
-  font: inherit;
-  font-weight: 700;
-  box-shadow: 0 1px 5px rgb(0 0 0 / .35);
-}
-@media (max-width: 699.98px), (max-height: 560px) { .story-expand span { display: none; } }
-:root[data-graphics="none"] .story-corner, dialog .story-corner { display: none !important; }
-.story-gap { grid-column: 1; grid-row: 1 / span 3; }
-
-/* A story in full screen (js/screens/story-full.js) */
-.story-full {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: calc(56px + var(--top-clear)) env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
-  overflow: hidden;
-  border: 0;
-  background: #2b2622;
-  color: #fffdf6;
-  touch-action: none;
-  overscroll-behavior: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.story-full[open] { display: grid; align-items: center; }
-.sf-tools {
-  position: absolute;
-  z-index: 4;
-  top: calc(6px + var(--top-clear));
-  right: calc(10px + env(safe-area-inset-right));
-  display: flex;
-  gap: 8px;
-}
-.sf-tools button {
-  min-width: 46px;
-  min-height: 44px;
-  border: 0;
-  border-radius: 22px;
-  background: #fffdf6;
-  color: #2c2118;
-  font: inherit;
-  font-weight: 700;
-}
-.sf-tools .ws-close { width: auto; padding: 0 16px; font-size: 1rem; white-space: nowrap; }
-.sf-tools [data-zoom] { font-size: 1.4rem; line-height: 1; }
-.sf-tools button:disabled { opacity: .45; }
-.story-full[open] #passageArt.pinned {
-  /* all the height that the buttons and up to two lines of words leave */
-  --story-w: min(100vw, 180dvh - 424px - 1.8 * (var(--top-clear) + env(safe-area-inset-bottom)));
-  position: static;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  background: none;
-}
-.story-full[open] #passageArt.pinned > :is(.picture-book, .picture-book.turning, .moving-story, svg.storybook) {
-  width: var(--story-w) !important;
-  margin: 0 auto 4px;
-}
-.story-full #passageArt.pinned > :is(.passage-caption, .story-turn, .story-gentle) { position: relative; z-index: 3; }
-@media (orientation: portrait) { .story-full #passageArt.pinned > .passage-caption { font-size: clamp(1.25rem, 5.4vw, 1.9rem); } }
-.story-full.zoomed #passageArt.pinned > :is(.picture-book, .moving-story, svg.storybook) { cursor: grab; }
-.story-full .story-turn button { background: #fffdf6; color: #2c2118; }
-.story-full :is(.story-gentle, .story-bible, .story-bible a) { color: inherit; }
-.story-full.zoomed .story-page { padding: 4px 8px; border-radius: 12px; background: rgb(43 38 34 / .8); }
-/* A phone on its side: the picture fills the height, with the words and buttons beside it */
-@media (orientation: landscape) and (max-height: 560px) {
-  .story-full { padding-top: calc(4px + env(safe-area-inset-top)); }
-  .story-full[open] #passageArt.pinned {
-    --pic: min(100vw - 250px - env(safe-area-inset-left) - env(safe-area-inset-right), 180dvh - 24px);
-    display: grid;
-    grid-template-columns: var(--pic) minmax(0, 1fr);
-    align-items: center;
-    column-gap: 14px;
-  }
-  .story-full[open] #passageArt.pinned > :is(.picture-book, .picture-book.turning, .moving-story, svg.storybook) { grid-row: 1 / span 3; width: 100% !important; margin: 0; }
-  .story-full #passageArt.pinned > :not(.picture-book, .moving-story, svg) { grid-column: 2; }
-  .story-full #passageArt.pinned > .passage-caption { margin-top: 54px; }
 }

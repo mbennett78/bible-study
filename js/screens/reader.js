@@ -1,5 +1,5 @@
 // The reading page: opens a chapter, and cleans up its text.
-import { friend, nextStory, passageStrip } from "../art/art.js";
+import { friend, passageStrip } from "../art/art.js";
 import {
   bookNotesReady,
   loadBookNotes,
@@ -25,12 +25,12 @@ import { setFollowKey, updateFollow } from "./follow-along.js";
 import { revealSetting } from "./settings-layout.js";
 import { applyInvite } from "./invite.js";
 import { renderJournal } from "./journal.js";
+import { isKidsLook } from "./looks.js";
 import { updateFavorite, updateVisitLine } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
-import { fullButton } from "./story-full.js";
-import { nextStoryButton, storyReady, turnButtons } from "./story-pages.js";
+import { enlargeButton, storyReady } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
 import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
@@ -303,13 +303,25 @@ export function syncStudyWords() {
 // Remembers the way of reading, and lights up its button.
 export function setReadMode(mode) {
   store.set("readMode", mode);
-  document.body.classList.toggle("plain-reading", mode !== "study");
+  showReadMode();
+}
+
+// The way they are reading now. The For kids look has no split screen, so someone who chose it in
+// another look reads the Animated Bible here, and finds the split screen again when they go back.
+export function readingMode() {
+  const mode = store.get("readMode");
+  return mode === "split" && isKidsLook() ? "study" : mode;
+}
+
+// Matches the page to the way they are reading.
+export function showReadMode() {
+  document.body.classList.toggle("plain-reading", readingMode() !== "study");
   markReadMode();
 }
 
 // Lights up the way they are reading now. On the Bible study pages nothing is lit: no chapter is open.
 export function markReadMode() {
-  const now = $("#view-read").hidden ? "" : store.get("readMode");
+  const now = $("#view-read").hidden ? "" : readingMode();
   document
     .querySelectorAll("[data-readmode]")
     .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.readmode === now)));
@@ -387,18 +399,11 @@ export function renderPassageArt(book, chapter) {
     el.innerHTML = "";
     return;
   }
-  const { svg, caption } = passageStrip(book, chapter, store.get("style"));
-  // A caption that quotes the Bible says which Bible it is.
-  const quoted = /“/.test(svg + caption)
-    ? `<p class="story-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p>`
-    : "";
-  const next = nextStory(book, chapter);
-  const turning = svg.match(/data-words="([^"]*)"/); // a storybook to turn page by page
-  el.innerHTML = `${svg}${/<svg|picture-book|moving-story/.test(svg) ? fullButton : ""}${turning ? turnButtons(turning[1], next) : `<p class="passage-caption">${esc(caption)}</p>${nextStoryButton(next)}`}${quoted}`;
-  el.classList.toggle(
-    "pinned",
-    el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1,
-  );
+  // Its words are in the story library, so here there is only the Bible to read.
+  el.innerHTML = passageStrip(book, chapter, store.get("style")).svg;
+  const one = el.querySelectorAll(".picture-book, .moving-story, svg.storybook").length === 1;
+  el.classList.toggle("pinned", one);
+  if (one && el.querySelector(".picture-book")) el.insertAdjacentHTML("beforeend", enlargeButton);
 }
 
 // Other screens can't change this file's own values, so they use these.

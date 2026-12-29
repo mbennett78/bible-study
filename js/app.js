@@ -43,6 +43,7 @@ import { initHelp } from "./screens/help.js";
 import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
 import { initJournalLock } from "./screens/journal-lock.js";
+import { initKidsLook } from "./screens/kids-look.js";
 import { initLively } from "./screens/lively.js";
 import { initStoryPages, storyHasRoom } from "./screens/story-pages.js";
 import { initMicrophone } from "./screens/microphone.js";
@@ -94,6 +95,7 @@ initVerseTools();
 initMyReading();
 initReadAloud();
 initDrawers();
+initKidsLook();
 initJournalLock();
 initGames();
 initBuddyVisits();
@@ -187,7 +189,8 @@ async function startAccount() {
     if ($("#gate").hidden) location.reload();
   });
   // A shared tablet: keep each person's reading and journal apart.
-  if (store.switchPerson(signedInUser.id)) applyAppearance(); // and their own look
+  store.switchPerson(signedInUser.id);
+  applyAppearance(); // their own look, in place of the sign-in page's
   store.setOwnerEmail(signedInUser.email);
   // Already has their own password (set on another device, or signed in with it)? Don't ask again.
   if (

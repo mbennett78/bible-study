@@ -1,5 +1,6 @@
 // Every look's header fills the width, is never stretched or trimmed more than it needs, and the
-// verse of the day holds only the verse, not the section title that follows it.
+// verse of the day holds only the verse, not the section title that follows it. The picture melts into
+// the page, and carries on down the sides and behind the other pages, so a look shows on every screen.
 // Run: node tests/e2e/headers.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
@@ -44,7 +45,9 @@ try {
     const cut = [],
       gaps = [],
       low = [],
-      wide = [];
+      wide = [],
+      hard = [],
+      plain = [];
     let verse = "";
     for (const style of LOOKS) {
       const ctx = await browser.newContext({
@@ -130,6 +133,23 @@ try {
       if (!box.button) low.push(style);
       if (box.over) wide.push(style);
       verse = await page.locator("#dailyVerseText").textContent();
+      const joined = await page.evaluate(() => {
+        const css = (el) => getComputedStyle(el);
+        const header =
+          document.querySelector("#homeView .scene-band") || document.querySelector("#homeView .scene");
+        const faded = [header, header.querySelector(".scene") || header].some((el) =>
+          (css(el).maskImage || css(el).webkitMaskImage).includes("gradient"),
+        );
+        const vine = css(document.querySelector(".vine-left"));
+        return {
+          faded,
+          behind: css(document.querySelector("#homeView").closest(".view")).backgroundImage.includes("url("),
+          side: vine.display === "none" || vine.backgroundImage.includes("url("),
+        };
+      });
+      if (!joined.faded) hard.push(style);
+      // Crosses and Fish Basket keep drawn olive branches, which are in their pictures.
+      if (!joined.behind || !(joined.side || ["classic", "classic2"].includes(style))) plain.push(style);
       await ctx.close();
     }
     check(`${label}: no header picture is stretched`, cut.length === 0, cut.join(", "));
@@ -142,6 +162,12 @@ try {
       `${label}: Read the Bible (or on a sideways phone, the whole picture) shows without scrolling`,
       low.length === 0,
       low.join(", "),
+    );
+    check(`${label}: every header melts into the page`, hard.length === 0, hard.join(", "));
+    check(
+      `${label}: every look's picture carries onto its pages and sides`,
+      plain.length === 0,
+      plain.join(", "),
     );
     check(`${label}: nothing slides sideways`, wide.length === 0, wide.join(", "));
     check(`${label}: the verse of the day is only the verse`, verse === "First line, second line.", verse);

@@ -1,5 +1,5 @@
-// The kids' story stays at the top while the Bible text scrolls under it, and never covers the
-// verse someone comes back to. Run: node tests/e2e/storytop.mjs
+// While reading the Bible in the kids' look, the picture stays at the top and changes by itself with
+// the verses. It has no words or page buttons, and never covers the verse someone comes back to. Run: node tests/e2e/storytop.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
 const SHOTS = process.env.SHOTS; // a folder to save pictures in
@@ -12,8 +12,44 @@ const text = Array.from(
     `<p><span class="v" data-number="${i + 1}">${i + 1}</span>${"Words for the king to read. ".repeat(8)}</p>`,
 ).join("");
 
-// Opens Daniel 6 at verse 15, and says where things are on the screen.
-async function open(name, size, saved = {}, hiccup = false) {
+// Scrolls verse `n` to the reading line, and says which page of the story is open.
+const read = async (page, n, part = 0) => {
+  await page.evaluate(
+    ([n, part]) => {
+      const verse = document
+        .querySelector(`#reader [data-number="${n}"]`)
+        .closest("p")
+        .getBoundingClientRect();
+      const art = document.querySelector("#passageArt").getBoundingClientRect();
+      const beside = getComputedStyle(document.querySelector(".story-row")).display === "grid";
+      const line = beside ? document.querySelector(".topbar").getBoundingClientRect().bottom : art.bottom;
+      window.scrollBy({ top: verse.top + verse.height * part - line - 20, behavior: "instant" });
+    },
+    [n, part],
+  );
+  await page.waitForTimeout(900);
+  return page.evaluate(() =>
+    [...document.querySelectorAll("#passageArt .pb-page")].findIndex((p) => p.classList.contains("now")),
+  );
+};
+
+// A long verse can have more than one picture: they follow one another through the verse.
+async function onePicturePerPart(page) {
+  const pages = await page.evaluate(() =>
+    [...document.querySelectorAll("#passageArt .pb-page")].map((p) => p.dataset.from),
+  );
+  const verse = pages.find((from, i) => pages[i + 1] === from);
+  const first = pages.indexOf(verse);
+  const seen = [await read(page, verse, 0.05), await read(page, verse, 0.9), await read(page, verse, 0.05)];
+  check(
+    "Two pictures for one verse: they follow the reader",
+    seen[0] === first && seen[1] > first && seen[2] === first,
+    `${seen} from ${first}`,
+  );
+}
+
+// Opens Daniel 6 at verse 15, and says where things are on the screen; or does `during` with the page.
+async function open(name, size, saved = {}, hiccup = false, during = null) {
   const ctx = await browser.newContext({ viewport: size, serviceWorkers: "block" });
   await ctx.route(/js\/config\.js/, (r) =>
     r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
@@ -65,68 +101,31 @@ async function open(name, size, saved = {}, hiccup = false) {
         tall: innerHeight,
       };
     });
+  if (during) {
+    await during(page);
+    return ctx.close();
+  }
   const first = await where();
   const opened = await page.evaluate(() => {
     const box = (q) => document.querySelector(q)?.getBoundingClientRect();
     const menu = box(".tabbar");
     return {
-      page: document.querySelector(".story-page")?.textContent,
+      page: [...document.querySelectorAll("#passageArt .pb-page")].findIndex((p) => p.matches(".now")),
       top: box("#passageArt").top,
       bar: box(".topbar").bottom,
-      next: box('[data-turn="1"]')?.bottom,
+      picture: box("#passageArt .picture-book")?.bottom,
       one: box('#reader [data-number="1"]').bottom,
       floor: menu.top > innerHeight / 2 ? menu.top : innerHeight, // the menu is at the side on wide screens
     };
   });
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
-  // This page's verses are plain and all the others soft, also after key words are marked.
-  const softness = () =>
-    page.evaluate(() => {
-      const soft = new Set(
-        [...(CSS.highlights.get("story-rest") || [])]
-          .filter((r) => !r.collapsed)
-          .map((r) => r.startContainer),
-      );
-      const { from = 0, to = 0 } = document.querySelector(".pb-page.now")?.dataset || {};
-      const verses = [...document.querySelectorAll("#reader p")].map((p) => {
-        const parts = [];
-        const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-        for (let n = walk.nextNode(); n; n = walk.nextNode())
-          if (n.textContent.trim() && !n.parentElement.closest(".v")) parts.push(soft.has(n));
-        return parts;
-      });
-      return {
-        marked: document.querySelectorAll("#reader .sw").length,
-        soft: soft.size,
-        wrong: verses.filter((v, i) => v.some((isSoft) => isSoft === (i + 1 >= from && i + 1 <= to))).length,
-      };
-    });
-  const atOpen = await softness();
-  // Next leaves the whole story on the screen, with its buttons.
-  await page.evaluate(() => document.querySelector('[data-turn="1"]')?.click());
-  await page.waitForTimeout(1600);
-  const turned = await page.evaluate(() => {
-    const [art, next] = ["#passageArt .turning", '[data-turn="1"]'].map((q) =>
-      document.querySelector(q)?.getBoundingClientRect(),
-    );
-    const bar = document.querySelector(".topbar").getBoundingClientRect().bottom;
-    return (
-      art && { bar, top: art.top, shape: art.width / art.height, low: Math.max(art.bottom, next.bottom) }
-    );
-  });
-  check(
-    `${name}: after Next the whole story shows`,
-    !turned ||
-      saved.graphics === "none" ||
-      (turned.top >= turned.bar - 2 && turned.low <= size.height && Math.abs(turned.shape - 1.8) < 0.03),
-    JSON.stringify(turned),
+  // Only the Bible: nothing to turn or tap but the small button that makes the picture larger.
+  const extras = await page.evaluate(
+    () =>
+      [...document.querySelectorAll("#passageArt :is(button, a, p)")].filter((e) => e.offsetParent).length,
   );
-  const after = await softness();
-  check(
-    `${name}: only this page's verses stand out`,
-    !turned || [atOpen, after].every((m) => m.marked > 0 && m.soft > 0 && m.wrong === 0),
-    JSON.stringify({ atOpen, after }),
-  );
+  const alone = saved.graphics === "none" || saved.style === "golden" ? 0 : 1;
+  check(`${name}: just the picture above the Bible`, extras === alone, String(extras));
   await page.mouse.move(size.width / 2, size.height / 2);
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(700);
@@ -176,12 +175,12 @@ try {
       const facts = JSON.stringify(opened);
       check(
         `${name}: opens on the first page, picture at the top`,
-        opened.page.startsWith("1 of") && Math.abs(opened.top - opened.bar) <= 3,
+        opened.page === 0 && Math.abs(opened.top - opened.bar) <= 3,
         facts,
       );
       check(
-        `${name}: Next and the first verse show`,
-        opened.next <= opened.floor && opened.one < opened.floor,
+        `${name}: the picture and the first verse show`,
+        opened.picture <= opened.floor && opened.one < opened.floor,
         facts,
       );
     }),
@@ -191,6 +190,19 @@ try {
     open("Website hiccup", { width: 390, height: 844 }, {}, true).then(({ missing }) =>
       check("Website hiccup: every picture on the page still comes", missing === 0, missing),
     ),
+    open(
+      "Psalm 23",
+      { width: 390, height: 844 },
+      { last: { book: "PSA", chapter: 23 }, place: { book: "PSA", chapter: 23, v: 1 } },
+      false,
+      onePicturePerPart,
+    ),
+    open("Reading along", { width: 390, height: 844 }, {}, false, async (page) => {
+      const seen = [];
+      for (const verse of [1, 10, 16, 22, 1]) seen.push(await read(page, verse));
+      const follows = seen[0] === 0 && seen[1] > 0 && seen[2] > seen[1] && seen[3] > seen[2] && seen[4] === 0;
+      check("Reading along: the pictures change with the verses", follows, seen.join());
+    }),
     open("Text only", { width: 390, height: 844 }, { graphics: "none" }).then(({ first }) =>
       check("Text only: nothing stays", !first.stays && first.verse > 0),
     ),

@@ -304,6 +304,25 @@ const runs = {
       (await look(page)) === "nativity",
       await look(page),
     );
+    // Signing out: the page wears the last look somebody chose here, not the starting one.
+    await page.evaluate(() => {
+      window.before = true;
+      document.querySelector("#acctBtn").onclick();
+      document.querySelector("#acctOut").click();
+    });
+    await page.waitForFunction(() => !window.before && document.querySelector("#gate")?.hidden === false);
+    const gate = await page.$eval("#gateArt .scene", (x) => x.getAttribute("class"));
+    check(
+      "the sign-in page keeps the last look someone chose on this device",
+      (await look(page)) === "lighthouse" && gate.includes("landscape-scene"),
+      `${await look(page)} with ${gate}`,
+    );
+    await signIn(page);
+    check(
+      "signing in again brings back their own look",
+      (await look(page)) === "nativity" && (await headers(page)).length === 0,
+      await look(page),
+    );
     await ctx.close();
   },
 };

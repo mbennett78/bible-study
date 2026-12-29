@@ -5,7 +5,9 @@
 //   (js/art/pages-short-stories.js)
 import { storybook } from "./picture-book.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
-import { drawScene } from "./pages-short-stories.js";
+import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
+import { pagesOf } from "./pages-short-stories.js";
+import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import { altar, cityWall, flames, shaded, table, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -35,7 +37,7 @@ const OLD_TESTAMENT = {
     [11, "There is a war between kings. Soldiers carry off Abram’s nephew Lot and all he has.", "desert_dusk", [["soldier_standing", 88, 116], ["man_blue_sad", 172, 110], ["soldier_standing", 256, 116]]],
     [13, "Someone gets away and tells Abram. Abram gathers his men and goes after them.", "hills_night", [["abraham", 118, 120], ["young_man_standing", 196, 110], ["joshua", 270, 112]]],
     [16, "Abram brings everyone home safely: Lot, the women and the other people, and all their things.", "desert_road_dawn", [["abraham", 262, 118], ["man_blue", 182, 110], ["young_woman_joyful_gold", 112, 106], ["girl_joyful", 56, 82]]],
-    [18, "Melchizedek, a king and priest of God, brings bread and wine. He blesses Abram and praises God.", "hill_country_olive_fig_trees", [["king_red", 122, 120], ["flatbread_plate", 178, 44, { loop: "" }], ["abraham", 236, 118, LEFT]]],
+    [18, "Melchizedek, a king and priest of God, brings bread and wine. He blesses Abram and praises God.", "hill_country_olive_fig_trees", [["king_red", 122, 120], ["bread_basket", 178, 48, { y: 194, loop: "" }], ["abraham", 236, 118, LEFT]]],
   ]],
   "GEN.16": ["Hagar runs away into the desert, and an angel finds her by a spring", [
     [1, "Sarai has no children. She gives her servant Hagar to Abram as a wife, so that Hagar can have a child for them.", "hills_dusk", [["sarah_older_neutral", 84, 112], ["abraham", 174, 116], ["young_woman_standing_plum", 260, 110, LEFT]], { behind: tent(316, 168, 0.7) }],
@@ -80,13 +82,13 @@ const OLD_TESTAMENT = {
   ]],
   "GEN.31": ["Jacob goes home with his family, and he and Laban make peace", [
     [3, "God tells Jacob to go back to his own land, and promises to be with him.", "green_pasture", [["jacob", 176, 118], ["lamb", 254, 56, { y: 194 }], ["goat", 86, 64, { y: 192 }]], { light: 176 }],
-    [17, "Jacob puts his children and his wives on camels and sets out for home. He does not tell his father-in-law, Laban.", "desert_road_dawn", [["camel", 48, 104], ["jacob", 122, 118], ["rachel", 200, 112], ["leah", 284, 112], ["lamb", 160, 46, { y: 198 }]]],
+    [17, "Jacob puts his children and his wives on camels and sets out for home. He does not tell his father-in-law, Laban.", "desert_road_dawn", [["camel", 48, 104], ["jacob", 122, 118], ["young_woman_standing_plum", 200, 110], ["young_woman_standing_rust", 284, 110], ["lamb", 160, 46, { y: 198 }]]],
     [22, "Laban chases after them for seven days. In a dream, God warns him to be careful what he says to Jacob.", "hills_night", [["elder_red_sad", 180, 120]], { behind: tent(296, 170, 0.8) }],
     [44, "Jacob and Laban pile up stones as a promise. Each one says he will not go past them to hurt the other.", "hill_country_olive_fig_trees", [["stones", 184, 108, { loop: "" }], ["jacob", 92, 118], ["elder_red", 276, 116, LEFT]]],
-    [54, "They eat together. In the morning Laban kisses his daughters and grandchildren, blesses them, and goes home.", "desert_road_dawn", [["elder_red", 96, 116], ["rachel", 196, 112, LEFT], ["leah", 288, 112, LEFT], ["boy_standing", 144, 78]]],
+    [54, "They eat together. In the morning Laban kisses his daughters and grandchildren, blesses them, and goes home.", "desert_road_dawn", [["elder_red", 96, 116], ["young_woman_standing_plum", 196, 110, LEFT], ["young_woman_standing_rust", 288, 110, LEFT], ["boy_standing", 144, 78]]],
   ]],
   "GEN.32": ["Jacob is afraid to meet Esau. He prays, and a man wrestles with him all night", [
-    [3, "Jacob hears that his brother Esau is coming with four hundred men. Jacob is very afraid.", "desert_dusk", [["youth_rust_sad", 92, 98], ["jacob", 204, 118, { flip: true, becomes: "jacob_sad" }], ["leah_sad", 296, 110, LEFT]]],
+    [3, "Jacob hears that his brother Esau is coming with four hundred men. Jacob is very afraid.", "desert_dusk", [["youth_rust_sad", 92, 98], ["jacob", 204, 118, { flip: true, becomes: "jacob_sad" }], ["young_woman_crying_rust", 296, 110, LEFT]]],
     [9, "Jacob prays. He asks God to keep him and his family safe, and remembers God’s promise.", "hills_dusk", [["jacob_sad", 180, 120]], { light: 180 }],
     [13, "He sends gifts ahead to Esau: goats, sheep, camels, cows and donkeys.", "wilderness_desert_road", [["youth_rust", 262, 98], ["camel", 196, 100, { y: 180 }], ["cow", 118, 84, { y: 188 }], ["goat", 60, 64, { y: 194 }], ["lamb", 152, 48, { y: 198 }]]],
     [24, "That night Jacob is alone, and a man wrestles with him until morning. Jacob will not let go until he is blessed.", "hills_night", [["jacob_sad", 146, 122], ["young_man_standing", 216, 120, LEFT]]],
@@ -169,7 +171,7 @@ const OLD_TESTAMENT = {
     [29, "They show the people the signs. The people believe, and they bow down, because God has seen how much they are hurting.", "wilderness_desert_road", [["moses_staff_raised", 88, 118], ["young_man_kneeling_rust", 188, 98, LEFT], ["paul_praying", 256, 100, LEFT], ["old_woman_standing", 322, 104, LEFT]]],
   ]],
   "EXO.13": ["God leads the way", [
-    [3, "Moses tells the people to remember the day God brought them out of Egypt. Every year they will eat bread made without yeast.", "wilderness_desert_road", [["moses_staff_solemn", 96, 118], ["flatbread_plate", 158, 44, { loop: "" }], ["man_blue", 222, 108, LEFT], ["boy_standing", 278, 84, LEFT], ["girl_standing", 324, 84, LEFT]]],
+    [3, "Moses tells the people to remember the day God brought them out of Egypt. Every year they will eat bread made without yeast.", "wilderness_desert_road", [["moses_staff_solemn", 96, 118], ["bread_basket", 158, 48, { y: 194, loop: "" }], ["man_blue", 222, 108, LEFT], ["boy_standing", 278, 84, LEFT], ["girl_standing", 324, 84, LEFT]]],
     [17, "God does not take them the short way, where they might see war and turn back. He leads them through the desert.", "wilderness_desert_road", [["moses_staff_solemn", 236, 118], ["man_green", 160, 108], ["young_woman_standing_gold", 100, 106], ["lamb", 44, 54, { y: 194 }]]],
     [19, "Moses takes the bones of Joseph along. Long ago, Joseph had asked to be carried home.", "desert_road_dawn", [["moses_staff_solemn", 180, 120]], { hush: true }],
     [21, "By day the LORD goes ahead of them in a tall cloud, to show them the way.", "wilderness_desert_road", [["moses_staff_solemn", 134, 116], ["man_green", 74, 106], ["young_woman_standing_gold", 28, 100], ["boy_standing", 186, 82]], { behind: CLOUD_PILLAR }],
@@ -266,14 +268,14 @@ const OLD_TESTAMENT = {
     [2, "Moses tells the people to remember all forty years in the desert, and how God led them.", "wilderness_desert_road", [["wilderness_tents", 180, 104, { y: 142, shade: false, loop: "" }], ["moses_staff_solemn", 110, 122], ["man_blue", 220, 108, LEFT], ["young_woman_standing_rust", 280, 108, LEFT], ["boy_standing", 328, 82, LEFT]]],
     [3, "When they were hungry, God fed them with manna. People need more than bread. They need every word God speaks.", "manna_morning", []],
     [4, "In all those years, their clothes did not wear out, and their feet did not swell.", "wilderness_desert_road", [["man_green", 110, 112], ["old_woman_standing", 180, 106], ["girl_standing", 246, 86, LEFT]]],
-    [7, "God is bringing them to a good land, with streams, wheat, grapes, figs and honey.", "hill_country_olive_fig_trees", [["grapevine", 292, 104, { y: 192, loop: "sway" }], ["wheat_and_barley", 72, 92, { y: 194, loop: "sway" }], ["young_woman_joyful_gold", 182, 112]]],
+    [7, "God is bringing them to a good land, with streams, wheat, grapes, figs and honey.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["wheat_and_barley", 72, 92, { y: 194, loop: "sway" }], ["young_woman_joyful_gold", 182, 112]]],
     [11, "When they have plenty to eat and nice houses, they must not forget God. All of it comes from Him.", "hills_dusk", [["moses_staff_solemn", 180, 122]], { light: 180 }],
   ]],
   "DEU.31": ["Be strong and brave", [
     [1, "Moses is one hundred and twenty years old. He tells the people that he will not cross the Jordan River with them.", "wilderness_desert_road", [["moses_staff_solemn", 104, 122], ["man_blue_sad", 212, 108, LEFT], ["young_woman_standing_rust", 276, 106, LEFT], ["boy_standing", 326, 82, LEFT]]],
     [6, "He tells them to be strong and brave. God will go with them, and He will never leave them.", "hills_dusk", [["moses_staff_raised", 180, 122]], { light: 180 }],
     [7, "In front of everyone, he tells Joshua to be strong and brave too, because he will lead them now.", "hills_dusk", [["moses_staff_solemn", 132, 122], ["joshua_armored_neutral", 226, 118, LEFT]]],
-    [9, "Moses writes down God’s law. He gives it to the priests, so that everyone will hear it read, even the children.", "desert_dusk", [["moses_staff_solemn", 90, 118], ["scroll_open", 150, 44, { y: 192, loop: "" }], ["elder_red", 220, 112, LEFT], ["girl_standing", 284, 84, LEFT], ["boy_standing", 326, 82, LEFT]]],
+    [9, "Moses writes down God’s law. He gives it to the priests, so that everyone will hear it read, even the children.", "desert_dusk", [["moses_staff_solemn", 90, 118], ["scroll_on_reading_stand", 150, 62, { y: 194, loop: "" }], ["elder_red", 220, 112, LEFT], ["girl_standing", 284, 84, LEFT], ["boy_standing", 326, 82, LEFT]]],
     [19, "God gives Moses a song to teach the people, to help them remember.", "hills_night", [["stars", 180, 60], ["moses_staff_solemn", 180, 122]], { light: 180 }],
   ]],
   "JOS.1": ["God tells Joshua to be strong and brave", [
@@ -297,7 +299,7 @@ const OLD_TESTAMENT = {
   ]],
   "JOS.5": ["Joshua meets the commander", [
     [10, "In the new land, God’s people keep the Passover. They remember how He brought them out of Egypt.", "hills_dusk", [["joshua", 96, 116], ["man_green", 200, 108, LEFT], ["young_woman_standing_gold", 260, 106, LEFT], ["boy_standing", 312, 82, LEFT]]],
-    [11, "The next day they eat food that grew there. The manna stops, because they do not need it now.", "green_pasture", [["wheat_and_barley", 60, 90, { y: 194, loop: "sway" }], ["man_blue", 144, 110], ["flatbread_plate", 202, 46, { loop: "" }], ["young_woman_joyful_gold", 262, 108, LEFT]]],
+    [11, "The next day they eat food that grew there. The manna stops, because they do not need it now.", "green_pasture", [["wheat_and_barley", 60, 90, { y: 194, loop: "sway" }], ["man_blue", 144, 110], ["bread_basket", 202, 48, { y: 194, loop: "" }], ["young_woman_joyful_gold", 262, 108, LEFT]]],
     [13, "Near Jericho, Joshua sees a man with a sword in his hand. Joshua asks whose side he is on.", "wilderness_desert_road", [["joshua_armored_neutral", 118, 118], ["soldier_standing", 242, 126, LEFT]]],
     [14, "He is the commander of the LORD’s army. Joshua bows down and takes off his sandals, for the place is holy.", "wilderness_desert_road", [["joshua_armored_prayer", 122, 118], ["soldier_standing", 242, 126, LEFT]], { light: 242 }],
   ]],
@@ -309,8 +311,8 @@ const OLD_TESTAMENT = {
     [24, "Achan is punished for the wrong he did. It is a very sad day.", "desert_dusk", [["stones", 180, 120, { loop: "" }]], { hush: true, dark: 0.15 }],
   ]],
   "JOS.9": ["A trick with old bread", [
-    [3, "The people of Gibeon are afraid of Israel. They put on old, patched clothes and pack dry, moldy bread.", "flat_roof_home", [["man_green", 166, 110], ["flatbread_plate", 222, 44, { loop: "" }], ["donkey", 300, 86, { y: 190 }]]],
-    [6, "They tell Joshua that they came from far away, and they ask for peace.", "wilderness_desert_road", [["joshua", 92, 118], ["flatbread_plate", 164, 44, { loop: "" }], ["man_green", 226, 108, LEFT], ["donkey", 304, 88]]],
+    [3, "The people of Gibeon are afraid of Israel. They put on old, patched clothes and pack dry, moldy bread.", "flat_roof_home", [["man_green", 166, 110], ["bread_basket", 222, 48, { y: 194, loop: "" }], ["donkey", 300, 86, { y: 190 }]]],
+    [6, "They tell Joshua that they came from far away, and they ask for peace.", "wilderness_desert_road", [["joshua", 92, 118], ["bread_basket", 164, 48, { y: 194, loop: "" }], ["man_green", 226, 108, LEFT], ["donkey", 304, 88]]],
     [14, "Israel’s leaders do not ask the LORD about it. Joshua makes a promise of peace.", "wilderness_desert_road", [["joshua", 120, 118], ["man_green", 222, 110, LEFT], ["elder_red", 296, 108, LEFT]]],
     [16, "Three days later they find out that these men live close by!", "wilderness_desert_road", [["joshua_sad", 122, 118], ["man_blue_angry", 224, 110, angryLeft], ["youth_rust", 294, 96, LEFT]]],
     [19, "But they keep the promise. The people of Gibeon are safe, and they cut wood and carry water for God’s altar.", "hill_country_olive_fig_trees", [["man_green", 118, 112], ["servant_male_jug", 192, 106], ["youth_rust", 268, 96, LEFT]]],
@@ -344,11 +346,11 @@ const OLD_TESTAMENT = {
   "JDG.4": ["Deborah tells Barak that God will help His people", [
     [1, "A cruel king has hurt God’s people for twenty years. His army has nine hundred iron chariots. The people cry out to God.", "desert_dusk", [["soldier_standing", 62, 116], ["chariot", 150, 104, { loop: "" }], ["man_blue_sad", 254, 106, LEFT], ["girl_scared", 316, 84, LEFT]]],
     [4, "Deborah is a prophet and a judge. She sits under a palm tree, and people come to her for help.", "deborah_under_palm", []],
-    [6, "She tells Barak that God wants him to lead the army. Barak will only go if she goes too, and Deborah says she will.", "hill_country_olive_fig_trees", [["deborah", 122, 120], ["joshua_armored_neutral", 240, 118, LEFT]]],
+    [6, "She tells Barak that God wants him to lead the army. Barak will only go if she goes too, and Deborah says she will.", "hill_country_olive_fig_trees", [["deborah_standing", 122, 110], ["joshua_armored_neutral", 240, 118, LEFT]]],
     [14, "The LORD goes ahead of them. The enemy army falls into confusion, and God’s people are free.", "hill_country_olive_fig_trees", [["joshua_armored_battle_ready", 120, 122], ["young_man_joyful_rust", 212, 108], ["man_green", 282, 108]], { light: 160 }],
   ]],
   "JDG.6": ["An angel visits Gideon, and God shows him signs", [
-    [1, "Enemies keep taking the people’s food and animals. They hide in caves, and they cry out to God for help.", "desert_dusk", [["man_green_sad", 92, 110], ["girl_scared", 156, 84], ["ruth_sad", 226, 108, LEFT], ["youth_rust_sad", 304, 94, LEFT]]],
+    [1, "Enemies keep taking the people’s food and animals. They hide in caves, and they cry out to God for help.", "desert_dusk", [["man_green_sad", 92, 110], ["girl_scared", 156, 84], ["young_woman_standing_blue", 226, 108, LEFT], ["youth_rust_sad", 304, 94, LEFT]]],
     [11, "Gideon is hiding while he beats out the wheat. An angel tells him that the LORD is with him, and that he is a mighty man.", "hill_country_olive_fig_trees", [["joshua", 122, 116, { becomes: "joshua_sad" }], ["wheat_and_barley", 62, 66, { y: 194, loop: "" }], ["angel_standing", 246, 126, LEFT]]],
     [17, "Gideon brings food and puts it on a rock. The angel touches it with his staff, and fire comes up from the rock!", "hill_country_olive_fig_trees", [["joshua_sad", 78, 114], ["stones", 184, 94, { y: 192, loop: "" }], ["campfire", 184, 60, { y: 160, shade: false, loop: "flicker" }], ["angel_standing", 288, 126, LEFT]], { light: 210 }],
     [25, "That night Gideon breaks down his town’s altar to a false god, and he builds an altar to the LORD.", "hills_night", [["joshua", 104, 116], ["youth_rust", 292, 94, LEFT]], { behind: altar(200, 186, 1) }],
@@ -363,37 +365,37 @@ const OLD_TESTAMENT = {
   ]],
   // Ruth
   "RUT.1": ["Ruth will not leave Naomi, and they go to Bethlehem together", [
-    [1, "There is no food in Bethlehem. Naomi moves to Moab with her husband and their two sons.", "wilderness_desert_road", [["naomi", 112, 118], ["man_green", 196, 114], ["young_man_standing", 262, 106], ["youth_rust", 318, 94]]],
-    [3, "Naomi’s husband dies, and later her sons die too. Naomi is left with her sons’ wives, Orpah and Ruth.", "hills_dusk", [["leah_sad", 74, 114], ["naomi_sad", 180, 120, cries], ["ruth_sad", 288, 114, LEFT]], { hush: true }],
-    [8, "Naomi tells them to go home to their families. They all cry. Orpah kisses her and goes.", "desert_dusk", [["leah_sad", 62, 110, cries], ["naomi_sad", 178, 118, cries], ["ruth_sad", 284, 114, criesLeft]]],
-    [16, "Ruth will not leave. She says that she will go where Naomi goes, and that Naomi’s God will be her God.", "desert_dusk", [["naomi_sad", 126, 122], ["ruth", 232, 120, LEFT]]],
-    [19, "The two of them come to Bethlehem together, just when the barley harvest is beginning.", "hill_country_olive_fig_trees", [["wheat_and_barley", 44, 96, { y: 190, loop: "sway" }], ["naomi", 146, 118], ["ruth", 246, 120], ["wheat_and_barley", 330, 90, { y: 188, loop: "sway" }]]],
+    [1, "There is no food in Bethlehem. Naomi moves to Moab with her husband and their two sons.", "wilderness_desert_road", [["old_woman_standing", 112, 110], ["man_green", 196, 114], ["young_man_standing", 262, 106], ["youth_rust", 318, 94]]],
+    [3, "Naomi’s husband dies, and later her sons die too. Naomi is left with her sons’ wives, Orpah and Ruth.", "hills_dusk", [["young_woman_crying_rust", 74, 110], ["old_woman_grieving", 180, 110, cries], ["young_woman_standing_blue", 288, 110, LEFT]], { hush: true }],
+    [8, "Naomi tells them to go home to their families. They all cry. Orpah kisses her and goes.", "desert_dusk", [["young_woman_crying_rust", 62, 110, cries], ["old_woman_grieving", 178, 110, cries], ["young_woman_standing_blue", 284, 110, criesLeft]]],
+    [16, "Ruth will not leave. She says that she will go where Naomi goes, and that Naomi’s God will be her God.", "desert_dusk", [["old_woman_grieving", 126, 110], ["young_woman_standing_blue", 232, 110, LEFT]]],
+    [19, "The two of them come to Bethlehem together, just when the barley harvest is beginning.", "hill_country_olive_fig_trees", [["wheat_and_barley", 44, 96, { y: 190, loop: "sway" }], ["old_woman_standing", 146, 110], ["young_woman_standing_blue", 246, 110], ["wheat_and_barley", 330, 90, { y: 188, loop: "sway" }]]],
   ]],
   "RUT.2": ["Ruth gathers grain, and Boaz is kind to her", [
-    [1, "Ruth goes out to pick up the grain that the workers leave behind, so that she and Naomi can eat.", "green_pasture", [["wheat_and_barley", 54, 100, { y: 190, loop: "sway" }], ["ruth", 156, 120], ["servant_female_basket", 262, 102, { y: 178 }], ["wheat_and_barley", 330, 96, { y: 188, loop: "sway" }]]],
-    [5, "The field belongs to Boaz. He asks who she is, and hears how good she has been to Naomi.", "green_pasture", [["man_green", 134, 116], ["youth_rust", 214, 98, LEFT], ["ruth", 312, 102], ["wheat_and_barley", 52, 96, { y: 190, loop: "sway" }]]],
-    [8, "Boaz tells Ruth to stay in his field, where she will be safe. He says she may drink from his water jars.", "green_pasture", [["man_green", 238, 118, LEFT], ["ruth", 112, 120], ["water_pitcher", 178, 50, { y: 192, loop: "" }], ["wheat_and_barley", 330, 96, { y: 190, loop: "sway" }]]],
-    [14, "At lunchtime he shares his bread with her. He tells his workers to leave extra grain for her to find.", "green_pasture", [["ruth", 92, 116], ["flatbread_plate", 182, 46, { y: 190, loop: "" }], ["man_green", 270, 116, LEFT]], { behind: CLOTH }],
-    [17, "Ruth brings a big load of barley home. Naomi is so glad! Boaz is a relative who can help them.", "home_room", [["ruth", 112, 120], ["wheat_and_barley", 182, 72, { y: 196, loop: "" }], ["naomi", 256, 122, LEFT]]],
+    [1, "Ruth goes out to pick up the grain that the workers leave behind, so that she and Naomi can eat.", "green_pasture", [["wheat_and_barley", 54, 100, { y: 190, loop: "sway" }], ["young_woman_standing_blue", 156, 110], ["servant_female_basket", 262, 102, { y: 178 }], ["wheat_and_barley", 330, 96, { y: 188, loop: "sway" }]]],
+    [5, "The field belongs to Boaz. He asks who she is, and hears how good she has been to Naomi.", "green_pasture", [["man_green", 134, 116], ["youth_rust", 214, 98, LEFT], ["young_woman_standing_blue", 312, 102], ["wheat_and_barley", 52, 96, { y: 190, loop: "sway" }]]],
+    [8, "Boaz tells Ruth to stay in his field, where she will be safe. He says she may drink from his water jars.", "green_pasture", [["man_green", 238, 118, LEFT], ["young_woman_standing_blue", 112, 110], ["water_pitcher", 178, 50, { y: 192, loop: "" }], ["wheat_and_barley", 330, 96, { y: 190, loop: "sway" }]]],
+    [14, "At lunchtime he shares his bread with her. He tells his workers to leave extra grain for her to find.", "green_pasture", [["young_woman_standing_blue", 92, 110], ["flatbread_plate", 182, 46, { y: 190, loop: "" }], ["man_green", 270, 116, LEFT]], { behind: CLOTH }],
+    [17, "Ruth brings a big load of barley home. Naomi is so glad! Boaz is a relative who can help them.", "home_room", [["young_woman_joyful_blue", 112, 110], ["grain_basket", 182, 62, { y: 194, loop: "" }], ["old_woman_standing", 256, 110, LEFT]]],
   ]],
   "RUT.3": ["Ruth asks Boaz to take care of her family", [
-    [1, "Naomi wants Ruth to have a home of her own. She tells Ruth to go and see Boaz.", "home_room", [["naomi", 126, 122], ["ruth", 238, 120, LEFT]]],
-    [6, "Boaz is sleeping beside his pile of grain. In the middle of the night he wakes up, and Ruth is there!", "hills_night", [["wheat_and_barley", 60, 104, { y: 192, loop: "" }], ["man_green", 148, 114], ["ruth", 262, 118, LEFT]]],
-    [9, "Ruth asks him to take care of her, as a close relative should. Boaz tells her not to be afraid. He will do all that he can.", "hills_night", [["man_green", 126, 118], ["ruth", 236, 122, LEFT]], { light: 180 }],
-    [15, "Early in the morning, he sends her home with barley for Naomi.", "desert_road_dawn", [["ruth", 122, 120], ["wheat_and_barley", 188, 66, { y: 196, loop: "" }], ["naomi", 262, 118, LEFT]]],
+    [1, "Naomi wants Ruth to have a home of her own. She tells Ruth to go and see Boaz.", "home_room", [["old_woman_standing", 126, 110], ["young_woman_joyful_blue", 238, 110, LEFT]]],
+    [6, "Boaz is sleeping beside his pile of grain. In the middle of the night he wakes up, and Ruth is there!", "hills_night", [["grain_basket", 60, 62, { y: 194, loop: "" }], ["man_green", 148, 114], ["young_woman_standing_blue", 262, 110, LEFT]]],
+    [9, "Ruth asks him to take care of her, as a close relative should. Boaz tells her not to be afraid. He will do all that he can.", "hills_night", [["man_green", 126, 118], ["young_woman_standing_blue", 236, 110, LEFT]], { light: 180 }],
+    [15, "Early in the morning, he sends her home with barley for Naomi.", "desert_road_dawn", [["young_woman_standing_blue", 122, 110], ["grain_basket", 188, 62, { y: 194, loop: "" }], ["old_woman_standing", 262, 110, LEFT]]],
   ]],
   "RUT.4": ["Ruth and Boaz have a baby, and Naomi holds him", [
     [1, "Boaz goes to the town gate and talks with the elders. He promises to care for Ruth and for Naomi’s family.", "ancient_fortress_gate", [["man_green", 110, 118], ["elder_red", 212, 112, LEFT], ["old_man_joyful", 274, 108, LEFT], ["man_blue", 328, 106, LEFT]]],
-    [13, "Boaz and Ruth are married, and the LORD gives them a baby boy.", "home_room", [["man_green", 262, 118, LEFT], ["ruth", 122, 122], ["baby_basket", 194, 72, { y: 198, loop: "" }]]],
+    [13, "Boaz and Ruth are married, and the LORD gives them a baby boy.", "home_room", [["man_green", 262, 118, LEFT], ["young_woman_joyful_blue", 122, 110], ["baby_basket", 194, 72, { y: 198, loop: "" }]]],
     [16, "Naomi holds the baby close and takes care of him. She was so sad, and now her neighbors are glad with her.", "home_room", [["sarah_infant_isaac", 170, 122], ["young_woman_joyful_blue", 74, 108], ["young_woman_joyful_gold", 268, 108, LEFT]]],
-    [17, "They name him Obed. When he grows up, he will be the grandfather of King David.", "hills_dusk", [["ruth", 104, 114], ["baby_basket", 178, 74, { y: 198, loop: "" }], ["man_green", 252, 116, LEFT]], { light: 178 }],
+    [17, "They name him Obed. When he grows up, he will be the grandfather of King David.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["baby_basket", 178, 74, { y: 198, loop: "" }], ["man_green", 252, 116, LEFT]], { light: 178 }],
   ]],
   // David and the kings
   "1SA.2": ["Hannah thanks God, and brings Samuel a little robe each year", [
     [1, "Hannah prays and thanks God. He heard her, and she is full of joy.", "ancient_temple_interior", [["hannah", 180, 124]], { light: 180 }],
     [11, "Young Samuel stays with Eli the priest and serves the LORD.", "ancient_temple_interior", [["elder_red", 124, 118], ["samuel_boy", 220, 98, LEFT]]],
-    [18, "Every year his mother makes him a little robe and brings it to him.", "ancient_temple_interior", [["hannah", 112, 118], ["samuel_boy", 214, 98, LEFT], ["elder_red", 300, 112, LEFT]]],
-    [21, "God gives Hannah three more sons and two daughters. Samuel grows up, and God and people are pleased with him.", "hills_dusk", [["hannah", 104, 118], ["boy_standing", 188, 84], ["girl_joyful", 236, 82], ["samuel_boy", 294, 98, LEFT]]],
+    [18, "Every year his mother makes him a little robe and brings it to him.", "ancient_temple_interior", [["young_woman_joyful_blue", 112, 110], ["samuel_boy", 214, 98, LEFT], ["elder_red", 300, 112, LEFT]]],
+    [21, "God gives Hannah three more sons and two daughters. Samuel grows up, and God and people are pleased with him.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["boy_standing", 188, 84], ["girl_joyful", 236, 82], ["samuel_boy", 294, 98, LEFT]]],
   ]],
   "1SA.4": ["The ark is taken", [
     [1, "Israel loses a battle with the Philistines. The leaders decide to bring the ark of God to the camp.", "desert_dusk", [["elder_red_sad", 110, 114], ["man_green_sad", 184, 108], ["soldier_standing", 270, 112, LEFT]]],
@@ -404,8 +406,8 @@ const OLD_TESTAMENT = {
   ]],
   "1SA.5": ["The idol falls down", [
     [1, "The Philistines take the ark of God to the temple of their idol, Dagon.", "stone_hall", [["soldier_standing", 70, 112], ["ark_of_covenant_gold", 180, 112, { y: 186, loop: "" }], ["man_blue", 296, 108, LEFT]]],
-    [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", "stone_hall", [["ark_of_covenant_gold", 130, 116, { y: 188, loop: "" }], ["stones", 252, 92, { loop: "" }]]],
-    [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 124, 116, { y: 188, loop: "" }], ["stones", 222, 80, { loop: "" }], ["man_blue_sad", 304, 108, LEFT]], { light: 124 }],
+    [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", "stone_hall", [["ark_of_covenant_gold", 130, 116, { y: 188, loop: "" }], ["stones_bare", 252, 92, { loop: "" }]]],
+    [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 124, 116, { y: 188, loop: "" }], ["stones_bare", 222, 80, { loop: "" }], ["man_blue_sad", 304, 108, LEFT]], { light: 124 }],
     [6, "The people there get sick, and they are afraid. They send the ark from city to city.", "ancient_city_street", [["man_blue_sad", 100, 110, { mood: "pale" }], ["old_woman_grieving", 184, 104], ["man_green_sad", 270, 108, { flip: true, mood: "pale" }]]],
     [11, "At last they say to send the ark of God back to its own place.", "ancient_fortress_gate", [["elder_red", 112, 114], ["man_blue_sad", 206, 110, LEFT], ["levi", 276, 110, LEFT]]],
   ]],
@@ -490,7 +492,7 @@ const OLD_TESTAMENT = {
   ]],
   "1SA.21": ["Holy bread for David", [
     [1, "David is running from Saul. He comes to a priest named Ahimelech, but he does not tell him the truth about why he is there.", "home_room", [["elder_red", 120, 118], ["david_sad", 232, 112, LEFT]]],
-    [3, "David is hungry, and the only bread there is the holy bread. The priest gives it to him.", "home_room", [["elder_red", 114, 116], ["flatbread_plate", 178, 46, { loop: "" }], ["david", 242, 112, LEFT]]],
+    [3, "David is hungry, and the only bread there is the holy bread. The priest gives it to him.", "home_room", [["elder_red", 114, 116], ["bread_on_table", 178, 58, { y: 194, loop: "" }], ["david", 242, 112, LEFT]]],
     [8, "David asks for a sword too. The priest gives him the one that was Goliath’s.", "home_room", [["elder_red", 124, 118], ["david_determined_sling", 232, 116, LEFT]]],
     [10, "David goes to another king, in the city of Gath. The people there know who he is, and David is afraid.", "ancient_fortress_gate", [["david_sad", 112, 114], ["king_red", 222, 118, LEFT], ["soldier_standing", 296, 112, LEFT]]],
     [13, "So he acts strangely and scribbles on the gate, and the king does not want him there.", "ancient_fortress_gate", [["king_red_angry", 104, 118], ["david", 258, 112]]],
@@ -512,7 +514,7 @@ const OLD_TESTAMENT = {
     [4, "David’s men have kept a rich man’s shepherds safe. They ask him for some food, but Nabal is rude and says no.", "hill_country_olive_fig_trees", [["youth_rust", 78, 98], ["man_blue", 142, 108], ["reuben", 262, 114, LEFT], ["lamb", 324, 48, { y: 194 }]]],
     [12, "David is angry. He takes four hundred men and sets off to fight Nabal.", "wilderness_desert_road", [["david_determined_sling", 118, 116], ["soldier_standing", 198, 108], ["man_blue", 266, 106]]],
     [18, "Nabal’s wife, Abigail, hurries. She loads donkeys with bread, figs, raisins and grain, and goes to meet David.", "wilderness_desert_road", [["young_woman_standing_plum", 126, 118], ["donkey", 222, 92, { y: 190 }], ["vegetable_basket", 292, 60, { y: 194, loop: "" }]]],
-    [23, "She bows down and asks David not to do something he will be sorry for. She says the LORD will take care of him.", "wilderness_desert_road", [["david", 112, 116], ["young_woman_standing_plum", 224, 116, LEFT], ["flatbread_plate", 170, 44, { loop: "" }], ["donkey_foal", 318, 82, { y: 184 }]]],
+    [23, "She bows down and asks David not to do something he will be sorry for. She says the LORD will take care of him.", "wilderness_desert_road", [["david", 112, 116], ["young_woman_standing_plum", 224, 116, LEFT], ["bread_basket", 170, 48, { y: 194, loop: "" }], ["donkey_foal", 318, 82, { y: 184 }]]],
     [32, "David thanks God for sending Abigail. He takes the food and tells her to go home in peace.", "hills_dusk", [["david", 118, 118], ["young_woman_joyful_plum", 230, 116, LEFT]], { light: 180 }],
   ]],
   "1SA.26": ["David takes Saul’s spear and water jug, and does not hurt him", [
@@ -524,7 +526,7 @@ const OLD_TESTAMENT = {
   "1SA.30": ["David wins everyone back", [
     [1, "David and his men come home. Their town is burned, and their families have been taken away.", "desert_dusk", [["david_sad", 116, 114, cries], ["man_green_sad", 204, 108], ["man_blue_sad", 276, 108, LEFT]], { hush: true }],
     [6, "David finds strength in the LORD. He asks God what to do, and God says to go after them.", "desert_dusk", [["david", 180, 118]], { light: 180 }],
-    [11, "They find a sick, hungry servant in a field and give him food and water. He shows them the way.", "wilderness_desert_road", [["david", 104, 114], ["flatbread_plate", 160, 44, { loop: "" }], ["sick_man_sitting_begging", 226, 106, { flip: true, mood: "mending" }]]],
+    [11, "They find a sick, hungry servant in a field and give him food and water. He shows them the way.", "wilderness_desert_road", [["david", 104, 114], ["bread_basket", 160, 48, { y: 194, loop: "" }], ["sick_man_sitting_begging", 226, 106, { flip: true, mood: "mending" }]]],
     [18, "David brings every single person home. Nobody is missing!", "wilderness_desert_road", [["david", 130, 118], ["young_woman_joyful_gold", 212, 110, LEFT], ["girl_joyful", 270, 86, LEFT], ["boy_standing", 316, 84, LEFT]]],
     [23, "Some men were too tired to go and stayed behind. David says that everyone will share the same.", "hill_country_olive_fig_trees", [["david", 112, 116], ["vegetable_basket", 172, 56, { y: 194, loop: "" }], ["man_green", 238, 108, LEFT], ["man_blue", 304, 106, LEFT]]],
   ]],
@@ -568,9 +570,9 @@ const OLD_TESTAMENT = {
   ]],
   "1KI.4": ["Solomon is very wise", [
     [20, "King Solomon has a big, happy kingdom. Everyone has plenty to eat and drink.", "ancient_city_street", [["old_man_joyful", 82, 110], ["young_woman_joyful_gold", 146, 106], ["vegetable_basket", 202, 50, { y: 194, loop: "" }], ["girl_joyful", 254, 84, LEFT], ["young_man_joyful_rust", 310, 108, LEFT]]],
-    [25, "There is peace all around. Families live safely, each with their own grapevine and fig tree.", "hill_country_olive_fig_trees", [["grapevine", 54, 104, { y: 192, loop: "sway" }], ["man_blue", 150, 110], ["young_woman_standing_gold", 216, 106, LEFT], ["boy_standing", 268, 84, LEFT]]],
+    [25, "There is peace all around. Families live safely, each with their own grapevine and fig tree.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["man_blue", 150, 110], ["young_woman_standing_gold", 216, 106, LEFT], ["boy_standing", 268, 84, LEFT]]],
     [29, "God gives Solomon great wisdom, more than anyone else.", "stone_hall", [["solomon", 180, 124]], { light: 180 }],
-    [32, "He makes up thousands of wise sayings, and more than a thousand songs.", "stone_hall", [["solomon", 146, 122], ["scroll_open", 216, 48, { y: 192, loop: "" }], ["harp", 276, 62, { y: 192, loop: "" }]]],
+    [32, "He makes up thousands of wise sayings, and more than a thousand songs.", "stone_hall", [["solomon", 146, 122], ["scroll_on_reading_stand", 216, 62, { y: 194, loop: "" }], ["harp", 276, 62, { y: 192, loop: "" }]]],
     [33, "He knows about trees, animals, birds and fish. People come from everywhere to listen.", "hill_country_olive_fig_trees", [["solomon", 132, 122], ["lamb", 200, 50, { y: 194 }], ["man_green", 252, 106, LEFT], ["young_woman_standing_rust", 312, 106, LEFT]]],
   ]],
   "1KI.6": ["Solomon builds the temple", [
@@ -594,11 +596,22 @@ const OLD_TESTAMENT = {
     [28, "The other king, Jeroboam, makes two golden calves and tells his people to worship them. That was very wrong.", "hills_dusk", [["man_blue", 104, 114], ["man_green_sad", 222, 108, LEFT], ["youth_rust_sad", 292, 94, LEFT]], { hush: true }],
   ]],
   "1KI.21": ["King Ahab takes Naboth’s vineyard", [
-    [1, "King Ahab wants Naboth’s vineyard for a vegetable garden. Naboth says no. This land has always been in his family.", "hill_country_olive_fig_trees", [["grapevine", 44, 96, { y: 190, loop: "sway" }], ["man_green", 126, 112], ["king_red", 244, 118, LEFT]]],
+    [1, "King Ahab wants Naboth’s vineyard for a vegetable garden. Naboth says no. This land has always been in his family.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["man_green", 126, 112], ["king_red", 244, 118, LEFT]]],
     [4, "Ahab goes home angry. He lies down on his bed and will not eat.", "palace_night", [["king_red_sad", 180, 120]]],
-    [7, "Queen Jezebel has people tell lies about Naboth, and he is killed. Then Ahab takes the vineyard.", "hill_country_olive_fig_trees", [["grapevine", 60, 104, { y: 190, loop: "" }], ["king_red", 186, 118]], { hush: true, dark: 0.25 }],
-    [17, "God sends Elijah to tell Ahab that he has done a terrible wrong. God saw it all.", "hill_country_olive_fig_trees", [["grapevine", 40, 90, { y: 190, loop: "sway" }], ["king_red", 136, 118], ["elijah_staff_serious", 246, 118, LEFT]]],
+    [7, "Queen Jezebel has people tell lies about Naboth, and he is killed. Then Ahab takes the vineyard.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["king_red", 186, 118]], { hush: true, dark: 0.25 }],
+    [17, "God sends Elijah to tell Ahab that he has done a terrible wrong. God saw it all.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["king_red", 136, 118], ["elijah_staff_serious", 246, 118, LEFT]]],
     [27, "Ahab is very sorry. God sees it, and holds back the trouble for a time.", "stone_hall", [["king_red_sad", 180, 120, cries]]],
+  ]],
+  "2KI.5": ["Naaman washes in the river", [
+    [1, "Naaman is a great army commander in the land of Aram. But he has a disease on his skin.", "palace_windows", [["young_man_troubled_blue", 180, 120]]],
+    [2, "A young girl from Israel works for Naaman’s wife. She was taken away from her home. She says that God’s prophet could make Naaman well.", "home_room", [["girl_standing", 134, 90], ["young_woman_standing_gold", 226, 112, LEFT]]],
+    [5, "Naaman goes to Israel with silver, gold and a letter. The king of Israel is upset. He says that he is not God, and he cannot heal anyone!", "palace_throne", [["king_red_sad", 118, 122], ["young_man_troubled_blue", 238, 114, LEFT]]],
+    [9, "Naaman comes to Elisha’s house. Elisha sends someone out to tell him to wash seven times in the Jordan River.", "flat_roof_home", [["youth_rust", 112, 100], ["young_man_troubled_blue", 206, 114, LEFT], ["horse", 304, 104, LEFT]]],
+    [11, "Naaman is angry. He thought that Elisha would come out and pray for him. He starts to go home.", "wilderness_desert_road", [["young_man_troubled_blue", 180, 118]]],
+    [13, "His servants say that he would have done something hard, so why not do this easy thing?", "wilderness_desert_road", [["servant_male_jug", 98, 110], ["youth_rust", 164, 98], ["young_man_troubled_blue", 250, 114, LEFT]]],
+    [14, "Naaman goes down and dips in the river seven times, just as God’s prophet said. His skin is like a child’s, and he is well!", "nile_bank", [["servant_male_jug", 84, 106], ["young_man_standing_blue", 210, 116, LEFT]], { light: 210 }],
+    [15, "Naaman goes back to Elisha. He says that there is no God in all the earth except in Israel. Elisha will not take any gifts.", "flat_roof_home", [["elisha", 118, 118], ["young_man_standing_blue", 226, 114, LEFT]]],
+    [20, "But Elisha’s servant Gehazi runs after Naaman and asks for gifts. Then he lies to Elisha about it, and he gets the skin disease.", "home_room", [["elisha_sad", 116, 118], ["youth_rust_sad", 226, 100, LEFT]]],
   ]],
   "2KI.6": ["God’s army of fire is all around Elisha", [
     [1, "Elisha’s friends are cutting down trees by the Jordan River. An iron ax head falls in, and it was borrowed!", "nile_shore", [["youth_rust_sad", 118, 100], ["elisha", 214, 114, LEFT], ["young_man_standing", 290, 108, LEFT]]],
@@ -610,7 +623,7 @@ const OLD_TESTAMENT = {
   "2KI.7": ["Four sick men bring good news to a hungry city", [
     [1, "Enemies are all around the city, and nobody has any food. Elisha says that tomorrow there will be plenty.", "ancient_fortress_gate", [["elisha", 92, 116], ["man_green_sad", 196, 110, LEFT], ["girl_scared", 258, 84, LEFT], ["elder_red_sad", 316, 108, LEFT]]],
     [3, "Four men with a skin disease sit by the gate. They are starving, so they go to the enemy camp to look for food.", "desert_dusk", [["man_blue_sad", 82, 108], ["youth_rust_sad", 148, 96], ["man_green_sad", 214, 108], ["elisha_sad", 284, 108]]],
-    [5, "Nobody is there! God made the enemy hear the sound of a great army, and they all ran away. The men eat and drink.", "hills_night", [["man_blue", 72, 106], ["flatbread_plate", 126, 46, { loop: "" }], ["young_man_joyful_rust", 184, 108, LEFT], ["youth_rust", 238, 96, LEFT]], { behind: tent(300, 170, 1) }],
+    [5, "Nobody is there! God made the enemy hear the sound of a great army, and they all ran away. The men eat and drink.", "hills_night", [["man_blue", 72, 106], ["bread_basket", 126, 48, { y: 194, loop: "" }], ["young_man_joyful_rust", 184, 108, LEFT], ["youth_rust", 238, 96, LEFT]], { behind: tent(300, 170, 1) }],
     [9, "They say that it is not right to keep good news to themselves. They hurry back, and soon there is food for everyone.", "ancient_fortress_gate", [["young_man_joyful_rust", 86, 112], ["man_green", 148, 106], ["man_blue", 210, 106], ["old_man_joyful", 272, 108]]],
   ]],
   "2KI.11": ["Little Joash is hidden, and he becomes king at seven", [
@@ -660,7 +673,7 @@ const OLD_TESTAMENT = {
   ]],
   "1CH.16": ["A song of thanks", [
     [1, "They set the ark inside the tent that David made for it, and they give gifts to God.", "hills_dusk", [["ark_of_covenant_gold", 250, 84, { y: 188, loop: "" }], ["david_king_standing", 134, 118], ["elder_red", 62, 110]], { behind: tent(250, 172, 1.15) }],
-    [2, "David blesses the people. He gives every man and woman a loaf of bread and cakes to eat.", "ancient_city_street", [["david_king_joyful", 100, 118], ["flatbread_plate", 166, 46, { loop: "" }], ["young_woman_joyful_gold", 226, 106, LEFT], ["old_man_joyful", 290, 108, LEFT]]],
+    [2, "David blesses the people. He gives every man and woman a loaf of bread and cakes to eat.", "ancient_city_street", [["david_king_joyful", 100, 118], ["bread_basket", 166, 48, { y: 194, loop: "" }], ["young_woman_joyful_gold", 226, 106, LEFT], ["old_man_joyful", 290, 108, LEFT]]],
     [7, "Then he gives them a song of thanks. It tells all the earth to sing to the LORD.", "ancient_city_street", [["david_king_joyful", 176, 122], ["harp", 238, 60, { y: 190, loop: "" }], ["young_woman_joyful_blue", 66, 112], ["man_green", 308, 106, LEFT]]],
     [34, "Give thanks to the LORD, for He is good, and His love lasts forever!", "hills_dusk", [["young_woman_joyful_blue", 92, 110], ["david_king_joyful", 180, 118], ["young_man_joyful_rust", 268, 108, LEFT]], { light: 180 }],
     [43, "Everyone goes home, and David goes home to bless his family.", "home_night", [["david_king_joyful", 126, 118], ["boy_standing", 212, 84, LEFT], ["girl_standing", 262, 84, LEFT]]],
@@ -719,7 +732,7 @@ const OLD_TESTAMENT = {
     [17, "After Jehoiada dies, Joash listens to other people and forgets the LORD. It ends sadly for him.", "stone_hall", [["king_red_sad", 122, 118], ["levi", 226, 110, LEFT], ["man_blue", 294, 106, LEFT]], { hush: true }],
   ]],
   "2CH.30": ["Everyone is invited to Passover", [
-    [1, "King Hezekiah sends letters all over the land. Everyone is invited to come and keep the Passover.", "stone_hall", [["king_red", 112, 120], ["scroll_open", 174, 44, { y: 192, loop: "" }], ["youth_rust", 238, 100, LEFT]]],
+    [1, "King Hezekiah sends letters all over the land. Everyone is invited to come and keep the Passover.", "stone_hall", [["king_red", 112, 120], ["scroll_on_reading_stand", 174, 62, { y: 194, loop: "" }], ["youth_rust", 238, 100, LEFT]]],
     [10, "Some people laugh at the messengers. But others are humble, and they come.", "hill_country_olive_fig_trees", [["youth_rust", 104, 100], ["levi", 196, 110, LEFT], ["man_green", 278, 108, LEFT]]],
     [18, "Some of them did not get ready the right way. Hezekiah prays for them, and God forgives them.", "temple_courtyard", [["king_red", 180, 122]], { light: 180 }],
     [21, "They sing and praise God for seven days. It is so good that they stay for seven more!", "ancient_city_street", [["king_red", 84, 116], ["young_woman_joyful_blue", 168, 110], ["young_man_joyful_rust", 236, 108, LEFT], ["girl_joyful", 294, 86, LEFT]]],
@@ -751,15 +764,15 @@ const OLD_TESTAMENT = {
     [12, "Some old people remember the first temple, and they cry. Others shout for joy, and you cannot tell one sound from the other.", "ancient_city_street", [["old_man_joyful", 72, 108], ["elder_red_sad", 136, 108, cries], ["stones", 212, 96, { loop: "" }], ["young_man_joyful_rust", 288, 108, LEFT]]],
   ]],
   "EZR.6": ["The temple is finished", [
-    [1, "King Darius has his helpers look for an old scroll. It says that King Cyrus told God’s people to build the temple.", "palace_throne", [["king_red", 116, 122], ["scroll_open", 176, 46, { y: 192, loop: "" }], ["youth_rust", 244, 100, LEFT]]],
+    [1, "King Darius has his helpers look for an old scroll. It says that King Cyrus told God’s people to build the temple.", "palace_throne", [["king_red", 116, 122], ["scroll_on_reading_stand", 176, 62, { y: 194, loop: "" }], ["youth_rust", 244, 100, LEFT]]],
     [6, "So the king says to let them work. He even pays for it!", "ancient_city_street", [["man_green", 92, 110], ["stones", 172, 92, { loop: "" }], ["man_blue", 262, 108, LEFT]]],
     [14, "The new temple is finished, and it is given to God!", "temple_courtyard", [["elder_red", 126, 114], ["man_green", 234, 110, LEFT]], { light: 180 }],
     [16, "Everyone is glad. They keep the Passover, for the LORD has filled them with joy.", "temple_courtyard", [["young_man_joyful_rust", 74, 110], ["elder_red", 146, 108], ["girl_joyful", 218, 86], ["young_woman_joyful_gold", 296, 112]]],
   ]],
   "EZR.7": ["Ezra the teacher", [
-    [6, "Ezra lives in Babylon. He is a teacher who knows God’s law very well.", "home_room", [["elder_red", 156, 120], ["scroll_open", 222, 46, { y: 192, loop: "" }]]],
-    [10, "He has made up his mind to study God’s law, to live by it and to teach it.", "home_night", [["elder_red", 156, 118], ["scroll_open", 222, 46, { y: 192, loop: "" }]], { light: 170 }],
-    [11, "King Artaxerxes gives Ezra a letter. Anyone who wants to may go with him to Jerusalem, and the king sends silver and gold.", "persian_palace_room", [["king_red", 118, 120], ["scroll", 180, 36, { y: 190, loop: "" }], ["elder_red", 240, 114, LEFT]]],
+    [6, "Ezra lives in Babylon. He is a teacher who knows God’s law very well.", "home_room", [["elder_red", 156, 120], ["scroll_on_reading_stand", 222, 62, { y: 194, loop: "" }]]],
+    [10, "He has made up his mind to study God’s law, to live by it and to teach it.", "home_night", [["elder_red", 156, 118], ["scroll_on_reading_stand", 222, 62, { y: 194, loop: "" }]], { light: 170 }],
+    [11, "King Artaxerxes gives Ezra a letter. Anyone who wants to may go with him to Jerusalem, and the king sends silver and gold.", "persian_palace_room", [["king_red", 118, 120], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["elder_red", 240, 114, LEFT]]],
     [27, "Ezra praises God for helping him. Now he is brave, and he gathers people to go home with him.", "desert_road_dawn", [["elder_red", 104, 118], ["man_blue", 202, 108, LEFT], ["young_woman_joyful_gold", 266, 106, LEFT], ["boy_standing", 316, 84, LEFT]], { light: 104 }],
   ]],
   "EZR.8": ["A long and safe trip", [
@@ -773,6 +786,15 @@ const OLD_TESTAMENT = {
     [3, "The news is sad. The walls of Jerusalem are broken down, and the gates are burned. Nehemiah sits down and cries.", "palace_night", [["man_green_sad", 126, 122, cries], ["man_blue_sad", 242, 110, LEFT]]],
     [5, "For days he does not eat, and he prays. He asks God to forgive His people, and to help him when he talks to the king.", "palace_night", [["man_green_sad", 180, 122]], { light: 180 }],
   ]],
+  "NEH.4": ["Building with a guard", [
+    [1, "Sanballat hears that the wall is being built again. He is very angry, and he makes fun of the builders.", "ancient_fortress_gate", [["man_blue_angry", 116, 114, angry], ["elder_red", 208, 112, LEFT]]],
+    [4, "Nehemiah prays. The people keep on working hard, and soon the wall is half as high as it should be.", "ancient_city_street", [["man_green", 92, 114], ["stones", 190, 108, { loop: "" }], ["youth_rust", 288, 98, LEFT]], { light: 92 }],
+    [7, "Their enemies plan to come and fight. So the people pray to God, and they put guards on watch day and night.", "hills_night", [["young_man_kneeling_rust", 104, 100], ["man_green", 184, 114], ["young_man_standing", 264, 110, LEFT]], { light: 184 }],
+    [14, "Nehemiah tells everyone not to be afraid, but to remember the Lord, who is great.", "ancient_fortress_gate", [["man_green", 92, 116], ["young_man_standing", 182, 108, LEFT], ["young_woman_standing_rust", 244, 106, LEFT], ["boy_standing", 298, 84, LEFT]]],
+    [16, "Half of the workers build, and half of them stand guard.", "ancient_city_street", [["young_man_standing", 70, 108], ["stones", 176, 104, { loop: "" }], ["youth_rust", 256, 98, LEFT], ["man_green", 318, 108, LEFT]]],
+    [20, "When they hear the horn, they are to run to that place. Nehemiah says that God will fight for them.", "hills_dusk", [["man_green", 180, 120]], { light: 180 }],
+    [21, "They work from the first light of dawn until the stars come out.", "hills_night", [["stars", 180, 60], ["youth_rust", 92, 98], ["stones", 180, 98, { loop: "" }], ["man_green", 272, 112, LEFT]]],
+  ]],
   "NEH.5": ["Nehemiah helps the poor", [
     [1, "Some families are so poor that they have to sell their fields and houses to buy food.", "ancient_city_street", [["young_woman_crying_rust", 110, 108, cries], ["boy_standing", 172, 82], ["man_blue_sad", 256, 108, LEFT]]],
     [6, "Nehemiah is angry when he hears about it. He thinks it over, and then he speaks to the rich people.", "ancient_city_street", [["man_green_sad", 180, 120, { mood: "blush" }]]],
@@ -783,7 +805,7 @@ const OLD_TESTAMENT = {
     [1, "Ezra reads God’s Law out loud from early morning until noon. Men, women and children stand and listen.", "ezra_reads_law", []],
     [7, "Helpers walk among the people and explain the words, so that everyone can understand.", "ancient_city_street", [["youth_rust", 84, 98], ["young_woman_standing_rust", 154, 106, LEFT], ["boy_standing", 206, 80, LEFT], ["elder_red", 268, 110], ["man_blue", 330, 104, LEFT]]],
     [9, "The people cry when they hear God’s words. Nehemiah and Ezra tell them not to be sad, for the joy of the LORD makes them strong.", "ancient_city_street", [["man_green", 68, 114], ["elder_red", 136, 112], ["young_woman_crying_plum", 228, 106, criesLeft], ["youth_rust_sad", 294, 94, criesLeft]]],
-    [12, "They go home to eat and drink, and to share with people who have nothing.", "flat_roof_home", [["young_woman_joyful_gold", 176, 106], ["flatbread_plate", 224, 44, { loop: "" }], ["old_woman_standing", 276, 106, LEFT], ["girl_joyful", 326, 82, LEFT]]],
+    [12, "They go home to eat and drink, and to share with people who have nothing.", "flat_roof_home", [["young_woman_joyful_gold", 176, 106], ["bread_basket", 224, 48, { y: 194, loop: "" }], ["old_woman_standing", 276, 106, LEFT], ["girl_joyful", 326, 82, LEFT]]],
     [14, "They make little huts out of branches and live in them for seven days, to remember how God cared for them. Everyone is very happy.", "hill_country_olive_fig_trees", [["old_man_joyful", 68, 108], ["tree_grove", 186, 110, { y: 178, loop: "sway" }], ["girl_joyful", 156, 84, { y: 196 }], ["boy_standing", 214, 82, { y: 196, flip: true }], ["young_woman_joyful_blue", 294, 108, LEFT]]],
   ]],
   "NEH.9": ["The people say they are sorry", [
@@ -792,7 +814,7 @@ const OLD_TESTAMENT = {
     [6, "They praise God, who made the heavens, the earth and the seas.", "hills_night", [["stars", 180, 60], ["elder_red", 180, 118]], { light: 180 }],
     [9, "They remember how He opened the sea, led their families with cloud and fire, and gave them bread and water.", "manna_morning", []],
     [17, "God is ready to forgive, and slow to get angry. He never left them, even when they turned away.", "desert_night", [["moses_staff_solemn", 100, 112], ["man_green", 48, 98], ["youth_rust", 150, 92]], { fire: true }],
-    [38, "They write down a promise to follow God, and the leaders sign it.", "stone_hall", [["elder_red", 100, 116], ["scroll_open", 172, 50, { y: 192, loop: "" }], ["man_blue", 242, 108, LEFT], ["man_green", 306, 108, LEFT]]],
+    [38, "They write down a promise to follow God, and the leaders sign it.", "stone_hall", [["elder_red", 100, 116], ["scroll_on_reading_stand", 172, 62, { y: 194, loop: "" }], ["man_blue", 242, 108, LEFT], ["man_green", 306, 108, LEFT]]],
   ]],
   "NEH.12": ["A happy day on the wall", [
     [27, "The wall of Jerusalem is finished. Singers and players come from all around to celebrate.", "ancient_fortress_gate", [["man_green", 92, 112], ["young_woman_joyful_blue", 168, 108], ["harp", 222, 50, { y: 192, loop: "" }], ["young_man_joyful_rust", 288, 108, LEFT]]],
@@ -851,13 +873,13 @@ const OLD_TESTAMENT = {
   "EST.9": ["Sadness turns to joy", [
     [1, "The day comes when enemies planned to hurt God’s people. But everything is turned around, and God’s people win.", "ancient_city_street", [["mordecai_royal", 110, 118], ["man_blue", 216, 108, LEFT], ["young_man_standing", 280, 108, LEFT]]],
     [17, "The next day they rest. It is a day of feasting and joy!", "ancient_city_street", [["old_man_joyful", 74, 108], ["girl_joyful", 128, 84], ["flatbread_plate", 182, 46, { y: 190, loop: "" }], ["young_woman_joyful_gold", 242, 106, LEFT], ["young_man_joyful_rust", 308, 108, LEFT]], { behind: CLOTH }],
-    [20, "Mordecai writes letters to God’s people near and far. They will keep these days every year, share food and give gifts to the poor.", "persian_palace_room", [["mordecai_royal", 154, 122], ["scroll_open", 226, 48, { y: 192, loop: "" }]]],
-    [29, "Queen Esther writes too. The days are called Purim, so no one will ever forget.", "persian_palace_room", [["esther_relieved", 124, 120], ["scroll", 184, 38, { y: 190, loop: "" }], ["mordecai_royal", 244, 118, LEFT]]],
+    [20, "Mordecai writes letters to God’s people near and far. They will keep these days every year, share food and give gifts to the poor.", "persian_palace_room", [["mordecai_royal", 154, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
+    [29, "Queen Esther writes too. The days are called Purim, so no one will ever forget.", "persian_palace_room", [["esther_relieved", 124, 120], ["scroll_on_reading_stand", 184, 62, { y: 194, loop: "" }], ["mordecai_royal", 244, 118, LEFT]]],
   ]],
   "PSA.104": ["God cares for all He made", [
     [1, "How great God is! He spreads out the sky like a tent, and light is like a robe around Him.", "creation_day1_light", [], { hush: true }],
     [10, "He makes springs flow in the valleys, so that the wild donkeys can drink.", "rocky_spring_oasis", [["donkey_foal", 120, 92], ["goat", 206, 72]]],
-    [16, "He gives the birds tall trees for their nests, and the high hills for the wild goats.", "hill_country_olive_fig_trees", [["sparrow", 206, 36, { y: 88, shade: false }], ["goat", 132, 76], ["goat", 252, 66, { y: 186, flip: true }]]],
+    [16, "He gives the birds tall trees for their nests, and the high hills for the wild goats.", "hill_country_olive_fig_trees", [["sparrow", 206, 28, { y: 188 }], ["goat", 132, 76], ["goat", 252, 66, { y: 186, flip: true }]]],
     [19, "He made the moon and the sun. At night, the young lions look to God for food.", "hills_night", [["full_moon", 280, 60], ["lion_calm", 160, 116]]],
     [24, "The sea is big and wide, and full of living things, large and small.", "creation_day5_fish_birds", []],
     [33, "I will sing to the LORD as long as I live!", "hills_dusk", [["david_king_joyful", 150, 120], ["harp", 222, 62, { y: 190, loop: "" }]], { light: 160 }],
@@ -878,17 +900,17 @@ const OLD_TESTAMENT = {
     [17, "He will make Jeremiah strong, like a city with a wall. People will fight against him, but they will not win.", "ancient_fortress_gate", [["youth_rust", 180, 118]]],
   ]],
   "JER.29": ["A letter to people far from home", [
-    [1, "Jeremiah writes a letter to the people who were taken away to Babylon.", "home_room", [["elder_red", 130, 118], ["scroll_open", 192, 46, { y: 192, loop: "" }], ["youth_rust", 254, 98, LEFT]]],
+    [1, "Jeremiah writes a letter to the people who were taken away to Babylon.", "home_room", [["elder_red", 130, 118], ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }], ["youth_rust", 254, 98, LEFT]]],
     [5, "He tells them to build houses, plant gardens and have families there.", "flat_roof_home", [["man_green", 130, 110], ["young_woman_joyful_gold", 206, 106, LEFT], ["vegetable_basket", 262, 58, { y: 194, loop: "" }], ["girl_joyful", 316, 82, LEFT]]],
     [7, "They should pray for the city where they live, and do good there.", "home_night", [["paul_praying", 136, 104], ["old_woman_standing", 230, 106, LEFT]], { light: 136 }],
     [10, "After seventy years, God will bring them home. He has good plans for them, to give them hope.", "desert_road_dawn", [["elder_red", 250, 110], ["young_woman_joyful_gold", 188, 106], ["girl_joyful", 134, 82], ["camel", 58, 104]]],
     [13, "When they look for God with all their heart, they will find Him.", "hills_dusk", [["young_man_kneeling_rust", 180, 116]], { light: 180 }],
   ]],
   "JER.36": ["The king burns Jeremiah’s scroll, and he writes it again", [
-    [1, "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.", "home_room", [["elder_red", 118, 118], ["youth_rust", 234, 106, LEFT], ["scroll_open", 180, 46, { y: 192, loop: "" }]]],
+    [1, "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.", "home_room", [["elder_red", 118, 118], ["youth_rust", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }]]],
     [8, "Baruch reads the scroll in God’s temple, so that everyone can hear and turn back to God.", "temple_courtyard", [["youth_rust", 112, 106], ["man_blue", 214, 108, LEFT], ["young_woman_standing_rust", 272, 104, LEFT], ["man_green", 328, 106, LEFT]]],
     [21, "The king sits by his fire. He cuts up the scroll and burns it, piece by piece. He is not afraid at all.", "stone_hall", [["king_red_angry", 110, 122, { mood: "blush" }], ["campfire", 180, 62, { y: 194, loop: "flicker" }], ["scroll_open", 226, 44, { y: 190, loop: "" }], ["youth_rust_sad", 286, 106]]],
-    [27, "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.", "home_night", [["elder_red", 118, 118], ["youth_rust", 234, 106, LEFT], ["scroll", 180, 44, { y: 192, loop: "" }], ["oil_lamp", 306, 44, { y: 190, loop: "" }]], { light: 180 }],
+    [27, "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.", "home_night", [["elder_red", 118, 118], ["youth_rust", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 306, 56, { y: 194, loop: "" }]], { light: 180 }],
   ]],
   "JER.38": ["Ebed-melech pulls Jeremiah out of the well", [
     [1, "Some leaders do not like what Jeremiah says. They let him down into a deep well with no water in it, only mud.", "ancient_city_street", [["cistern", 176, 104, { loop: "" }], ["elder_red_sad", 176, 88, { y: 150, shade: false }], ["reuben", 82, 108], ["levi", 278, 110, LEFT]]],
@@ -909,6 +931,14 @@ const OLD_TESTAMENT = {
     [8, "The river flows to the salty sea and makes it fresh. There are many kinds of fish, and people come to catch them.", "lake_dawn", [["man_blue", 104, 108], ["fish", 178, 40, { y: 192, loop: "" }], ["youth_rust", 252, 96, LEFT]]],
     [12, "Fruit trees grow on both sides. They have fruit every month, and their leaves are for healing.", "nile_shore", [["ezekiel_prophet", 110, 116], ["fruit_tree", 294, 130, { y: 184, loop: "sway" }]]],
   ]],
+  "JOB.1": ["Job loses everything", [
+    [1, "Job is a good man. He honors God and stays away from evil.", "hills_dusk", [["job_neutral", 180, 122]]],
+    [2, "He has seven sons and three daughters, and many sheep, camels, oxen and donkeys.", "green_pasture", [["job_neutral", 70, 116], ["camel", 160, 98], ["ox", 246, 88], ["donkey", 318, 84, LEFT], ["lamb", 116, 50, { y: 198 }]]],
+    [6, "Satan says that Job only honors God because God gives him good things. God lets Job be tested.", "desert_night", [["job_neutral", 180, 118]], { hush: true }],
+    [13, "One sad day, men come running with bad news. Robbers have taken Job’s animals, and many of his servants are dead.", "wilderness_desert_road", [["job_grieving", 116, 116], ["man_blue_sad", 226, 110, LEFT], ["youth_rust_sad", 296, 98, LEFT]]],
+    [18, "Another man says that a strong wind blew down the house, and all Job’s children have died.", "desert_dusk", [["job_grieving", 118, 116, cries], ["man_green_sad", 240, 112, LEFT]], { hush: true }],
+    [20, "Job is very, very sad. But he bows down and worships God. “Blessed be the name of the LORD,” he says.", "hills_dusk", [["job_kneeling", 180, 108]], { light: 180, hush: true }],
+  ]],
   "DAN.2": ["God shows Daniel the king’s dream", [
     [1, "King Nebuchadnezzar has a dream that troubles him. He wants his wise men to tell him what he dreamed, and what it means.", "palace_night", [["nebuchadnezzar_startled", 180, 122]]],
     [10, "Nobody can do it! The king is so angry that he orders all the wise men to be killed, and that means Daniel too.", "palace_throne", [["nebuchadnezzar_angry", 122, 124, { mood: "blush" }], ["elder_red_sad", 236, 110, LEFT], ["man_green_sad", 302, 108, LEFT]]],
@@ -924,7 +954,7 @@ const OLD_TESTAMENT = {
     [34, "At last he looks up to heaven, and his mind comes back. He praises God, the King of heaven, and he gets his kingdom back.", "desert_road_dawn", [["nebuchadnezzar_awed", 180, 122]], { light: 180 }],
   ]],
   "DAN.7": ["Daniel’s dream", [
-    [1, "One night Daniel has a dream, and he writes it down.", "home_night", [["daniel_troubled", 158, 122], ["scroll_open", 226, 46, { y: 192, loop: "" }]]],
+    [1, "One night Daniel has a dream, and he writes it down.", "home_night", [["daniel_troubled", 158, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
     [2, "He sees a stormy sea, and four great beasts coming up out of it. Each one is different.", "storm_sea", [], { hush: true }],
     [9, "Then he sees a throne like flames of fire, and thousands and thousands serving God.", "desert_night", [["stars", 180, 60]], { hush: true, light: 180 }],
     [13, "One like a son of man comes with the clouds of heaven. All nations will serve Him, and His kingdom will never end.", "desert_road_dawn", [["white_cloud", 130, 60], ["white_cloud", 246, 60]], { hush: true, light: 180 }],
@@ -938,14 +968,11 @@ const OLD_TESTAMENT = {
   ]],
 };
 
-const pagesOf = (pages) =>
-  pages.map(([from, words, ...scene]) => ({ from, words, seconds: Math.max(8, Math.round(words.length / 13)), parts: drawScene(scene) }));
-
 // By chapter, for STORIES (js/art/art.js) and MOVING_STORIES (moving-stories.js).
 export const FULL_STORIES = Object.fromEntries(
-  Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT }).map(([chapter, [caption, pages]]) => {
+  Object.entries({ ...OLD_TESTAMENT, ...NEW_TESTAMENT, ...PSALMS_AND_LETTERS, ...WHOLE_PASSAGES }).map(([chapter, [caption, pages]]) => {
     const name = `full-${chapter.replace(".", "-").toLowerCase()}`;
     const words = pages.map(([from, said]) => ({ from, words: said }));
-    return [chapter, { caption, pages: words, draw: () => storybook(chapter, name, caption, pagesOf(pages)) }];
+    return [chapter, { title: caption, caption, pages: words, draw: () => storybook(chapter, name, caption, pagesOf(pages)) }];
   }),
 );

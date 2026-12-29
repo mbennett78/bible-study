@@ -329,6 +329,10 @@ test("every chapter has Verse by verse, Scholars and views, and Background notes
   }
 });
 
+// Jesus' own words are quoted in the Gospel stories, and psalms and letters are told in their own words,
+// all from the Berean Standard Bible.
+const mayQuote = (chapter) => /^(MAT|MRK|LUK|JHN|PSA|ISA|PHP|1JN|JOB)\./.test(chapter);
+
 test("the kids' one-scene stories are complete: a real chapter, every picture, short words", async () => {
   const { existsSync } = await import("node:fs");
   const { SHORT_STORIES } = await import("../../js/art/pages-short-stories.js");
@@ -339,7 +343,8 @@ test("the kids' one-scene stories are complete: a real chapter, every picture, s
       story.caption.length > 40 && story.caption.length < 220,
       `${chapter}: ${story.caption.length} letters`,
     );
-    assert.ok(!/["“&<]/.test(story.caption), `${chapter}: the words are our own, with no quotation marks`);
+    assert.ok(!/["&<]/.test(story.caption), `${chapter}: only curly quotation marks`);
+    assert.ok(mayQuote(chapter) || !/“/.test(story.caption), `${chapter}: the words are our own`);
     for (const [, file] of story.draw(chapter).matchAll(/src="([^"]+)"/g))
       assert.ok(existsSync(file), `${chapter}: ${file}`);
   }
@@ -349,15 +354,23 @@ test("the kids' full storybooks are complete: pages in verse order, every pictur
   const { existsSync } = await import("node:fs");
   const { FULL_STORIES } = await import("../../js/art/pages-full-stories.js");
   const { SHORT_STORIES } = await import("../../js/art/pages-short-stories.js");
+  const { WHOLE_PASSAGES } = await import("../../js/art/pages-whole-passages.js");
+  const { PSALMS_AND_LETTERS } = await import("../../js/art/pages-psalms-and-letters.js");
   for (const [chapter, story] of Object.entries(FULL_STORIES)) {
+    const whole = chapter in WHOLE_PASSAGES || chapter in PSALMS_AND_LETTERS; // in the Bible's own words, so a long verse has several pages
     const [book, number] = chapter.split(".");
     assert.ok(Number(number) >= 1 && Number(number) <= BOOK_BY_ID[book]?.chapters, chapter);
     assert.ok(!SHORT_STORIES[chapter], `${chapter}: told only once`);
     assert.ok(story.pages.length >= 3, `${chapter}: ${story.pages.length} pages`);
     story.pages.forEach(({ from, words }, i) => {
-      assert.ok(i === 0 || from > story.pages[i - 1].from, `${chapter}: page ${i + 1} is in order`);
-      assert.ok(words.length > 30 && words.length < 220, `${chapter}: ${words.length} letters`);
-      assert.ok(!/["“&<]/.test(words), `${chapter}: the words are our own, with no quotation marks`);
+      const before = i ? story.pages[i - 1].from : 0;
+      assert.ok(whole ? from >= before : from > before, `${chapter}: page ${i + 1} is in order`);
+      assert.ok(
+        words.length > (whole ? 10 : 30) && words.length < 220,
+        `${chapter}: ${words.length} letters`,
+      );
+      assert.ok(!/["&<]/.test(words), `${chapter}: only curly quotation marks`);
+      assert.ok(whole || mayQuote(chapter) || !/“/.test(words), `${chapter}: the words are our own`);
     });
     for (const [, file] of story.draw(chapter).matchAll(/src="([^"]+)"/g))
       assert.ok(existsSync(file), `${chapter}: ${file}`);

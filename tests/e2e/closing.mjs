@@ -1,5 +1,5 @@
 // Everything that pops up can be closed: a Close button that stays on the screen (small phones and
-// large text too, even after scrolling to the end), the Escape key, and a tap outside.
+// large text too, even after scrolling to the end) in its top right corner, the Escape key, and a tap outside.
 // Run: node tests/e2e/closing.mjs            SHOTS=folder saves a picture of each one, scrolled down.
 import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
 
@@ -245,8 +245,13 @@ const closeSeen = (page, sel) =>
         b.contains(document.elementFromPoint(x, y))
       );
     });
+    const box = el.getBoundingClientRect();
     return {
       ok: ok.length > 0,
+      corner: ok.some((b) => {
+        const r = b.getBoundingClientRect();
+        return Math.min(box.right, innerWidth) - r.right < 48 && r.top - Math.max(box.top, 0) < 72;
+      }),
       why:
         list
           .map((b) => {
@@ -338,6 +343,7 @@ try {
           if (SHOTS)
             await page.screenshot({ path: `${SHOTS}/${size}-${name}.png`.replace(/[^\w/.-]+/g, "_") });
           check(say("Close is on the screen"), top.ok, top.why);
+          check(say("Close is in the top right corner"), how.corner === false || top.corner, top.why);
           check(say("Close is still there after scrolling to the end"), end.ok, end.why);
           await page.keyboard.press("Escape");
           await page.waitForTimeout(250);
@@ -365,6 +371,33 @@ try {
           document.querySelector(".margin-scrim:not([hidden])")?.click();
         });
         await page.waitForTimeout(100);
+      }
+      // Settings and each of its pages: ✕ in the top right corner, there after scrolling too.
+      if (!ONLY || "settings".includes(ONLY)) {
+        const seen = async (name, sel) => {
+          const top = await closeSeen(page, sel);
+          await page.evaluate(() => window.scrollTo(0, 1e6));
+          await page.waitForTimeout(250);
+          const end = await closeSeen(page, sel);
+          if (SHOTS)
+            await page.screenshot({ path: `${SHOTS}/${size}-${name}.png`.replace(/[^\w/.-]+/g, "_") });
+          check(`${size}: ${name}: ✕ is in the top right corner`, top.ok && top.corner, top.why);
+          check(`${size}: ${name}: ✕ is still there after scrolling down`, end.ok && end.corner, end.why);
+        };
+        await view(page, "settings");
+        await seen("Settings", ".topbar");
+        const groups = await page.$$eval("#view-settings details.set-group", (ds) =>
+          ds.filter((d) => d.getClientRects().length).map((d) => d.dataset.group),
+        );
+        for (const g of groups) {
+          const box = `details[data-group="${g}"]`;
+          await tap(page, `${box} > summary`);
+          await page.waitForTimeout(300);
+          await page.$$eval(`${box} > .set-part`, (parts) => parts.forEach((d) => (d.open = true)));
+          await seen(`Settings, ${g}`, `${box} > .set-bar`);
+          await tap(page, `${box} .set-x`);
+          await page.waitForTimeout(150);
+        }
       }
       check(`${size}: no page errors`, !page.errors.length, page.errors.join("; "));
       await ctx.close();

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BOOK_BY_ID } from "../../js/core/books.js";
-import { SONGS, STATIONS, TOPICS } from "../../js/content/songs.js";
+import { SONGS, STATIONS, THEMES, TOPICS } from "../../js/content/songs.js";
 import { WORDS } from "../../js/content/song-words.js";
 
 test("every song has its own id, a note, a topic and a video", () => {
@@ -23,6 +23,20 @@ test("every song points at a real chapter", () => {
       assert.ok(BOOK_BY_ID[book] && chapter >= 1 && chapter <= BOOK_BY_ID[book].chapters, `${s.id} ${at}`);
       assert.ok(verse === undefined || verse >= 1, `${s.id} ${at}`);
     }
+});
+
+test("every chapter of every book has a topic to offer songs from", () => {
+  const topics = new Set(TOPICS.map(([id]) => id));
+  for (const { id, chapters } of Object.values(BOOK_BY_ID)) {
+    const starts = THEMES[id].map(([from]) => from);
+    assert.ok(starts[0] === 1 && starts.at(-1) <= chapters, id);
+    assert.deepEqual(
+      starts,
+      [...new Set(starts)].sort((a, b) => a - b),
+      id,
+    );
+    for (const [, topic] of THEMES[id]) assert.ok(topics.has(topic), `${id} ${topic}`);
+  }
 });
 
 test("words are shown only for hymns printed before 1931", () => {

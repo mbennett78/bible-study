@@ -523,11 +523,14 @@ details.set-group > summary small { display: block; color: #fff; font-size: .84r
   .sg-icon { width: 34px; height: 34px; font-size: 1.2rem; }
 }
 
-/* A group that's open: only it shows, with ✕, its name and Done staying at the top. */
+/* A group that's open: only it shows, with its name, Done and ✕ staying at the top. */
 .set-list:has(> details[open]) > :not(details[open]) { display: none; }
 #view-settings:has(.set-group[open]) > :not(.set-list) { display: none; }
 body[data-view="settings"]:has(.set-group[open]) #pageClose { display: none; } /* one ✕ at a time */
-details.set-group[open] { grid-column: 1 / -1; padding-bottom: 14px; }
+/* The open page reaches the very bottom, picture and all, so its ✕ never scrolls away. */
+#view-settings:has(.set-group[open]) { padding-bottom: 0; }
+details.set-group[open] { grid-column: 1 / -1; }
+.set-end { height: clamp(104px, 26vw, 204px); }
 details.set-group[open] > summary { display: none; }
 .set-bar {
   position: sticky;
@@ -542,7 +545,7 @@ details.set-group[open] > summary { display: none; }
   background: var(--tone);
   color: #fff;
 }
-.set-bar strong { flex: 1; min-width: 0; text-align: center; font-size: 1.12rem; }
+.set-bar strong { flex: 1; min-width: 0; padding-left: 8px; font-size: 1.12rem; }
 .set-bar button {
   flex: none;
   min-width: 44px;
@@ -555,7 +558,12 @@ details.set-group[open] > summary { display: none; }
   font-weight: 700;
   cursor: pointer;
 }
-.set-bar .set-done-btn { padding: 0 14px; background: #fff; color: var(--tone); }
+.set-bar .set-done-btn { padding: 0 14px; }
+.set-bar .set-x { padding: 0 14px; border-radius: 999px; background: #fff; color: var(--tone); }
+/* When room is short, the name and the ✕ matter most. (✕ asks about saving, so nothing is lost without Done.) */
+.set-bar { container-type: inline-size; }
+@container (max-width: 25rem) { .set-bar .set-x span { display: none; } }
+@container (max-width: 15.5rem) { .set-bar .set-done-btn { display: none; } }
 .set-group .set-part { scroll-margin-top: calc(var(--top-h, 60px) + 76px); }
 
 /* Inside a group: a few parts, each a titled bar that opens. The bar shows the current choice. */

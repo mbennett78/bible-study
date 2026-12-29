@@ -44,9 +44,11 @@ function applyButtonColor() {
     c = (BUTTON_COLORS.find(([v]) => v && v === store.get("buttonColor")) || [])[2];
   root.style.removeProperty("--accent");
   root.style.removeProperty("--accent-soft");
+  root.style.removeProperty("--button-art");
   root.style.setProperty("--look-accent", getComputedStyle(root).getPropertyValue("--accent").trim()); // for the "look's own" swatch
   if (!c) return;
   root.style.setProperty("--accent", c);
+  root.style.setProperty("--button-art", "none"); // their color, without the look's own finish
   root.style.setProperty("--accent-soft", `color-mix(in srgb, ${c} 12%, #fffdf8)`);
 }
 
@@ -60,7 +62,8 @@ export const shownLook = () => document.documentElement.dataset.style || "classi
 //   3. The look, and whether its pictures move.
 //   4. The season's painting, for the look that changes through the year.
 //   5. The phone's status bar, contrast and button color, which depend on the look.
-export function applyAppearance() {
+// The sign-in page names its own look; everywhere else it's the one this person has.
+export function applyAppearance(style = store.get("style")) {
   const root = document.documentElement;
   const theme = store.get("theme");
   if (theme === "auto") delete root.dataset.theme;
@@ -69,13 +72,13 @@ export function applyAppearance() {
   const width = store.get("pageWidth");
   root.dataset.pageWidth = ["narrow", "wide"].includes(width) ? width : "medium";
   root.style.fontSize = store.get("uiScale") > 100 ? `${store.get("uiScale")}%` : "";
-  root.dataset.graphics = pictureMode();
+  root.dataset.graphics = pictureMode(style);
   root.dataset.buddySize = store.get("buddySize") || "";
 
   const shown = store.get("show") || {};
   for (const f of FEATURES) document.body.classList.toggle(`hide-${f.id}`, shown[f.id] === false);
 
-  const style = store.get("style");
+  const newLook = root.dataset.style !== style;
   root.dataset.style = style;
   if (isStill(style)) root.dataset.still = "1";
   else delete root.dataset.still;
@@ -99,4 +102,6 @@ export function applyAppearance() {
   applyContrast();
   applyButtonColor();
   updateMascot();
+  // The For kids look has fewer parts, so the panel and the reading bar are drawn again.
+  if (newLook) document.dispatchEvent(new Event("look-changed"));
 }

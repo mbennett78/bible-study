@@ -3,6 +3,7 @@ import { glossFor, stem } from "../content/glossary.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { isKidsLook } from "./looks.js";
 import { loadToken } from "./reader.js";
 import { loadLex, loadStrongs, strongsGroup } from "./strongs.js";
 
@@ -254,7 +255,8 @@ export function initWordStudy() {
     if (store.get("wordTap") === false || !window.getSelection().isCollapsed) return;
     if (e.target.closest(".v, .verse-num, .chapter-num, .message, .word-tip, button, a")) return;
     const hit = wordAt(e.clientX, e.clientY);
-    if (!hit) return;
+    // The For kids look leaves out the Hebrew and Greek, so only words with a plain meaning open.
+    if (!hit || (isKidsLook() && !glossFor(hit.word))) return;
     if (!store.get("wordTipSeen")) {
       store.set("wordTipSeen", true);
       $("#reader .word-tip")?.remove();

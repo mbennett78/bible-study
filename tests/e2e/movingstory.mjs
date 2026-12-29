@@ -120,16 +120,16 @@ try {
     ["ISA", 6, "wings"],
     ["DAN", 2, "dream"],
     ["MAL", 3, "him"],
-    ["ACT", 7, "shines"],
+    ["ACT", 7, "Stephen"],
     ["ACT", 10, "listen"],
     ["ACT", 17, "God"],
-    ["ACT", 28, "watch"],
+    ["ACT", 28, "Malta"],
     ["REV", 5, "throne"],
-    ["MRK", 3, "crowd"],
+    ["MRK", 3, "twelve"],
     ["JON", 3, "Nineveh"],
     ["JON", 4, "Jonah"],
     ["LEV", 1, "lamb"],
-    ["JHN", 3, "Nicodemus"],
+    ["JHN", 3, "loved the world"],
     ["MAT", 11, "prison"],
     ["LUK", 7, "forgives"],
     ["MAT", 22, "greatest"],
@@ -167,7 +167,7 @@ try {
     ["1KI", 17, "ravens"],
     ["EZK", 37, "dry bones"],
     ["MAT", 4, "fishermen"],
-    ["MAT", 7, "rock"],
+    ["MAT", 7, "Ask"],
     ["MAT", 13, "mustard"],
     ["MAT", 25, "bridesmaids"],
     ["MRK", 2, "roof"],
@@ -194,7 +194,7 @@ try {
     ["EXO", 14, "walls of water"],
     ["EXO", 15, "Miriam"],
     ["EXO", 16, "flakes"],
-    ["EXO", 20, "Sinai"],
+    ["EXO", 20, "Ten Commandments"],
     ["JOS", 3, "Priests"],
     ["JOS", 6, "Jericho"],
     ["JDG", 7, "Gideon"],
@@ -209,7 +209,7 @@ try {
     ["2KI", 4, "jars"],
     ["2KI", 5, "Naaman"],
     ["2KI", 22, "Josiah"],
-    ["NEH", 4, "Nehemiah"],
+    ["NEH", 4, "guard"],
     ["EST", 5, "Esther"],
     ["JOB", 2, "friends"],
     ["JOB", 38, "storm"],
@@ -220,9 +220,9 @@ try {
     ["MAT", 1, "Joseph"],
     ["MAT", 2, "Wise men"],
     ["MAT", 3, "John the Baptist"],
-    ["MAT", 5, "hillside"],
+    ["MAT", 5, "mountain"],
     ["MAT", 14, "walks on the water"],
-    ["MAT", 15, "seven loaves"],
+    ["MAT", 15, "four thousand"],
     ["MRK", 4, "storm"],
     ["MRK", 10, "children"],
     ["MAT", 18, "shepherd"],
@@ -236,7 +236,7 @@ try {
     ["LUK", 19, "Zacchaeus"],
     ["JHN", 2, "wedding"],
     ["JHN", 6, "lunch"],
-    ["JHN", 10, "lamb"],
+    ["JHN", 10, "shepherd"],
     ["JHN", 4, "well"],
     ["JHN", 11, "Lazarus"],
     ["JHN", 12, "donkey"],
@@ -256,6 +256,8 @@ try {
     ["EXO", 13, "way"],
     ["2SA", 9, "Mephibosheth"],
     ["PSA", 104, "cares"],
+    ["PSA", 23, "shepherd"],
+    ["MAT", 6, "Prayer"],
     ["ISA", 11, "wolf"],
     ["LUK", 13, "stands up"],
     ["REV", 3, "knocks"],
@@ -293,30 +295,26 @@ try {
       else
         check(`${name}: it plays`, got.running > (got.turns || got.pages === 1 ? 0 : 5), String(got.running));
       if (got.turns) {
-        // Next goes to the end, a page at a time, and only the open page moves.
+        // Every page opens by itself, with words for its story book, and only the open page moves.
         const walk = await page.evaluate(async (quick) => {
-          const at = (what) => document.querySelector(`#passageArt ${what}`);
-          const next = at('[data-turn="1"]');
+          const { showPage } = await import("/js/screens/story-picture.js");
+          const picture = document.querySelector("#passageArt .turning");
+          const pages = [...picture.querySelectorAll(".pb-page")];
           const seen = [];
-          for (let i = 0; i < 12; i++) {
+          for (const [i, one] of pages.entries()) {
+            showPage(picture, i, "turn");
+            await new Promise((done) => setTimeout(done, quick ? 10 : 60));
             const moving = document.getAnimations().map((a) => a.effect.target?.closest?.(".pb-page"));
             seen.push({
-              words: at(".story-words").textContent,
-              open: document.querySelectorAll("#passageArt .pb-page.now").length,
-              others: moving.filter((p) => p && !p.matches(".now, .over")).length,
+              words: one.dataset.words,
+              open: one.matches(".now") && picture.querySelectorAll(".now").length === 1,
+              others: moving.filter((p) => p && picture.contains(p) && !p.matches(".now, .over")).length,
             });
-            if (next.disabled) break;
-            next.click();
-            await new Promise((done) => setTimeout(done, quick ? 30 : 60));
           }
-          return { seen, pages: document.querySelectorAll("#passageArt .pb-page").length };
+          return seen;
         }, motion === "reduce");
-        const good = walk.seen.every((p) => p.words && p.open === 1 && !p.others);
-        check(
-          `${name}: Next turns every page`,
-          good && walk.seen.length === walk.pages,
-          JSON.stringify(walk),
-        );
+        const good = walk.every((p) => p.words && p.open && !p.others);
+        check(`${name}: every page opens`, good && walk.length === got.pages, JSON.stringify(walk));
       }
       check(`${name}: no page errors`, !errors.length, errors.join(" | "));
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}.png` });
@@ -324,67 +322,6 @@ try {
     }
   };
   await Promise.all(Array.from({ length: 6 }, next));
-
-  // The last page leads to the next story, and it fits a small phone.
-  {
-    const { ctx, page, errors } = await open("lively", "reduce", 320, "DAN", 6);
-    const more = page.locator(".story-more");
-    check("Next story: not offered before the end", !(await more.isVisible()));
-    for (let i = 1; i < 10; i++) await page.click('[data-turn="1"]');
-    const box = await more.boundingBox();
-    check(
-      "Next story: offered on the last page",
-      box && box.x >= 0 && box.x + box.width <= 320,
-      JSON.stringify(box),
-    );
-    await more.click();
-    await page.waitForTimeout(900);
-    const label = await page.locator("#passageArt .picture-book").getAttribute("aria-label");
-    check("Next story: Daniel 6 leads to Daniel 7", label?.includes("dream"), label);
-    check("Next story: no page errors", !errors.length, errors.join(" | "));
-    await ctx.close();
-  }
-
-  // A page with blood or death offers a gentler picture, and the choice is kept.
-  {
-    const { ctx, page } = await open("lively", "reduce", 320, "GEN", 4);
-    const button = page.locator(".story-gentle");
-    const shown = () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll(".pb-page.now :is(.pb-told, .pb-gentle)")]
-          .filter((e) => e.offsetParent)
-          .map((e) => e.className)
-          .join(),
-      );
-    check("Gentler picture: not offered on other pages", !(await button.isVisible()));
-    await page.click('[data-turn="1"]');
-    check(
-      "Gentler picture: offered where someone dies",
-      (await button.isVisible()) && (await shown()) === "pb-told",
-    );
-    await button.click();
-    check("Gentler picture: one tap shows it", (await shown()) === "pb-gentle");
-    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).gentleStories);
-    check("Gentler picture: the choice is kept", kept === true, String(kept));
-    await button.click();
-    check("Gentler picture: and back again", (await shown()) === "pb-told");
-    await ctx.close();
-  }
-
-  // A caption that quotes the Bible names the translation; one that doesn't stays bare.
-  for (const [book, chapter, lines] of [
-    ["JHN", 11, 1],
-    ["GEN", 21, 0],
-  ]) {
-    const { ctx, page } = await open("lively", "reduce", 320, book, chapter);
-    const got = await page.locator(".story-bible a[href='https://berean.bible']").count();
-    check(`${book} ${chapter}: ${lines ? "names the Bible it quotes" : "no Bible line"}`, got === lines);
-    if (SHOTS && got) {
-      await page.locator(".story-bible").scrollIntoViewIfNeeded();
-      await page.screenshot({ path: `${SHOTS}/${book}-${chapter}-line.png` });
-    }
-    await ctx.close();
-  }
 } catch (e) {
   stopped = e;
 } finally {

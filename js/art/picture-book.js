@@ -68,7 +68,11 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
 }
 
 // Shapes drawn in code, the size of the whole scene.
-const scene = (svg, loop) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>`;
+// The colors in a drawing have names (scenery.js). Each time it is drawn they get new ones: a drawing
+// that takes its colors from a copy on a hidden page would be empty.
+let drawn = 0;
+const ownColors = (svg) => (drawn++, svg.replace(/\bpbf\d+/g, `$&-${drawn}`));
+const scene = (svg, loop) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${ownColors(svg)}</svg>`;
 
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
 // place in the whole loop, in percent, and runs says how the moves play.
@@ -114,14 +118,22 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
   return `<div class="picture-book passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
 }
 
-// A storybook a child turns page by page (js/screens/story-pages.js). Each page also says which verse
+// Gives a chapter's extra pages (js/art/pages-more-scenes.js), once they are loaded.
+let moreScenes = () => ({ starts: {}, pages: [] });
+export const joinScenes = (scenes) => (moreScenes = scenes);
+
+// A storybook a child turns page by page (js/screens/story-book.js). Each page also says which verse
 // it starts from, and its words. A story told in more than one chapter gives a verse for each one,
 // { "MAT.28": 1, "MRK.16": 1 }, and a chapter with only one page of it plays the whole story instead.
 // Each page plays once when it opens, and then only breathes and blinks. A page with blood or death may
 // give a gentler picture too (gentle: parts), which the "Gentler picture" button shows instead.
 export function storybook(chapter, name, label, pages, rest) {
-  const startOf = ({ from }) => (typeof from === "object" ? from[chapter] : from);
-  const here = pages.filter(startOf);
+  const { starts, pages: more } = moreScenes(chapter);
+  const startOf = ({ from, joins }) => {
+    const verse = typeof from === "object" ? from[chapter] : from;
+    return joins ? verse : starts[verse] || verse;
+  };
+  const here = pages.length ? [...more, ...pages].filter(startOf).sort((a, b) => startOf(a) - startOf(b)) : [];
   if (here.length < 2) {
     // With a single page, its words go under the picture (kidsStory in js/art/art.js reads them).
     const told = here.length ? `<!--told:${here[0].words}-->` : "";
@@ -135,7 +147,8 @@ export function storybook(chapter, name, label, pages, rest) {
     const inside = page.gentle
       ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
       : draw(page.parts, id);
-    const last = p + 1 < here.length ? startOf(here[p + 1]) - 1 : 999;
+    // A long verse can have more than one page.
+    const last = p + 1 < here.length ? Math.max(startOf(page), startOf(here[p + 1]) - 1) : 999;
     return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside}</div>`;
   });
   return `<div class="picture-book turning passage-art" role="img" aria-label="${label}"><style>@media (prefers-reduced-motion: no-preference) {\n${css}}</style>${sheets.join("\n")}</div>`;
