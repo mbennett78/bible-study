@@ -4,6 +4,8 @@ import { $, esc } from "../core/dom.js";
 import { pathChapters } from "../core/paths.js";
 import { Commands, Reader, canListen, canSpeak, listVoices, onApple } from "../core/speech.js";
 import { store } from "../core/store.js";
+import { BEREAN, isRecorded, recordingUrl, verseStarts } from "../core/voices.js";
+import { syncVersionSwitch } from "./bible-versions.js";
 import { chapterDone, toggleRead } from "./completed.js";
 import { showView } from "./navigation.js";
 import { holdLine } from "./place.js";
@@ -108,14 +110,16 @@ export function updateDrive(state) {
 }
 
 /* ---------- Listen bar: read aloud, volume, speed, drive mode ---------- */
-// Who is reading: the recorded ESV narrator, or the device's voice.
+// Who is reading: the ESV's narrator, a natural voice, or the device's voice.
 export function syncNarrator(src) {
   const el = $("#narrator");
   if (!el) return;
   el.hidden = !src;
   el.textContent =
     src === "recorded"
-      ? "Read by a recorded narrator. ESV audio © Crossway."
+      ? store.get("version") === BEREAN
+        ? "Read in a natural voice, made by a computer."
+        : "Read by a recorded narrator. ESV audio © Crossway."
       : src === "device"
         ? "Read by this device's voice."
         : "";
@@ -126,8 +130,107 @@ export function syncPlayBtn(playing, loading = false) {
   const btn = $("#playBtn");
   btn.setAttribute("aria-pressed", String(playing));
   btn.querySelector("span").textContent = loading ? "Loading…" : playing ? "Pause" : "Read aloud";
+  offerNext(null);
   if (!playing) soundHint(false);
   $("#playIcon").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+}
+
+/* ---------- The natural voices ---------- */
+
+let readNext = null; // the chapter the button offers once this one has been read
+// Offers the next chapter, on the Read aloud button and in a big button under the last verse. Null: offers nothing.
+function offerNext(next) {
+  readNext = next;
+  $("#readOn").hidden = !next;
+  if (!next) return;
+  const words = `Read ${BOOK_BY_ID[next.book].name} ${next.chapter}`;
+  $("#playBtn span").textContent = words;
+  $("#readOn span").textContent = `${words} to me`;
+  if (!$("#view-read").hidden) $("#readOn").scrollIntoView({ block: "center" });
+}
+
+const naturalOn = () => store.get("version") === BEREAN && isRecorded(store.get("last").book);
+
+// Gives the reader the recording of the chapter that was just opened, and shows Male and Female in More.
+export function useNaturalVoice(version, book, chapter) {
+  $("#voicePick").hidden = !isRecorded(book);
+  syncVoicePick();
+  if (version !== BEREAN || !isRecorded(book)) return;
+  const voice = store.get("bibleVoice");
+  reader.audioFor = () => recordingUrl(voice, book, chapter);
+  reader.startsFor = () => verseStarts(voice, book, chapter);
+}
+
+// Marks the chosen voice. In a version these voices don't read, neither one is marked.
+function syncVoicePick() {
+  document
+    .querySelectorAll("#voicePick [data-voice]")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(naturalOn() && b.dataset.voice === store.get("bibleVoice"))),
+    );
+}
+
+// Male or Female was tapped in More.
+function pickVoice(voice) {
+  store.set("bibleVoice", voice);
+  if (!naturalOn()) {
+    offerBerean();
+    return;
+  }
+  const { book, chapter } = store.get("last");
+  syncVoicePick();
+  reader.changeRecording(
+    () => recordingUrl(voice, book, chapter),
+    () => verseStarts(voice, book, chapter),
+  );
+}
+
+// "Hear John 3 in a natural voice?" The voices read only the Berean, so a Yes switches to it.
+const offer = document.createElement("dialog");
+function offerBerean(ifNot = null) {
+  const { book, chapter } = store.get("last");
+  const mine = $("#myVersion")?.selectedOptions[0]?.textContent || "your version";
+  store.set("bereanOffered", true);
+  offer.innerHTML = `<h2>Hear ${esc(BOOK_BY_ID[book].name)} ${chapter} in a natural voice?</h2>
+    <p>The natural voices read the Berean Standard Bible. You can go back to the ${esc(mine)} any time.</p>
+    <button type="button" class="big-btn" data-yes>Yes, read me the Berean</button>
+    <button type="button" class="wb-new" data-no>Not now</button>`;
+  offer.querySelector("[data-yes]").addEventListener("click", () => {
+    offer.close();
+    store.set("version", BEREAN);
+    syncVersionSwitch();
+    openAndRead(book, chapter);
+  });
+  offer.querySelector("[data-no]").addEventListener("click", () => {
+    offer.close();
+    ifNot?.();
+  });
+  offer.showModal();
+}
+
+// Opens a chapter and starts reading it.
+function openAndRead(book, chapter) {
+  reader.readyPlayer();
+  setReadArmed(true);
+  setAutoplayNext(true);
+  openChapter(book, chapter);
+}
+
+// The big button. It starts and pauses, and after a chapter in a natural voice it reads the next one.
+function playTapped() {
+  if (readNext) {
+    openAndRead(readNext.book, readNext.chapter);
+    return;
+  }
+  const start = () => {
+    reader.toggle();
+    setReadArmed(reader.playing);
+  };
+  const { book } = store.get("last");
+  const askFirst =
+    !reader.playing && !store.get("bereanOffered") && isRecorded(book) && !naturalOn() && !reader.audioFor;
+  if (askFirst) offerBerean(start);
+  else start();
 }
 
 // A plain hint under the button, for when nothing can be heard. On an iPhone or iPad it shows the
@@ -230,14 +333,12 @@ export function initReadAloud() {
         return;
       }
       // In drive mode, keep going chapter after chapter (following the path if one is active).
-      if (!driveOn()) return;
-      const { book, chapter } = store.get("last");
-      const path = store.get("activePath");
-      let next = null;
-      if (path) {
-        const list = pathChapters(path);
-        next = list[pathIndex(path, book, chapter) + 1];
-      } else next = neighbors(book, chapter).next;
+      const next = nextTarget();
+      if (!driveOn()) {
+        // After a natural voice, the same button reads the next chapter: one easy tap.
+        if (next && naturalOn() && reader.usingAudio) offerNext(next);
+        return;
+      }
       if (next) {
         setAutoplayNext(true);
         openChapter(next.book, next.chapter);
@@ -285,11 +386,15 @@ export function initReadAloud() {
     setDrive(false);
     showView("settings");
   });
-  $("#playBtn").hidden = !canSpeak && !store.get("esvKey");
-  $("#playBtn").addEventListener("click", () => {
-    reader.toggle();
-    setReadArmed(reader.playing);
-  });
+  $("#playBtn").addEventListener("click", playTapped);
+  $("#readOn").addEventListener("click", playTapped);
+  document
+    .querySelectorAll("#voicePick [data-voice]")
+    .forEach((b) => b.addEventListener("click", () => pickVoice(b.dataset.voice)));
+  offer.id = "bereanOffer";
+  offer.className = "welcome-back";
+  offer.setAttribute("aria-label", "Natural voices");
+  document.body.append(offer);
   $("#quickRate").addEventListener("change", (e) => setRate(Number(e.target.value)));
   $("#sleepSel")?.addEventListener("change", (e) => {
     clearTimeout(sleepTimer);

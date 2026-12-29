@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bible Study">
   <!-- Only this site's own files run. Data comes only from the family's Supabase, API.Bible and the ESV API. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fums.api.bible; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://rest.api.bible https://api.scripture.api.bible https://api.esv.org https://*.esv.org; font-src 'self' data:; media-src 'self' data: blob: https://*.esv.org; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fums.api.bible; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://rest.api.bible https://api.scripture.api.bible https://api.esv.org https://*.esv.org https://voices.example; font-src 'self' data:; media-src 'self' data: blob: https://*.esv.org https://voices.example; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -150,6 +150,7 @@
         </button>
         <span class="text-btns" role="group" aria-label="Size of the Bible words"><button type="button" id="textLess" aria-label="A−, smaller words">A−</button><button type="button" id="textMore" aria-label="A+, larger words">A+</button></span>
         <button type="button" class="listen-more" id="listenMore" aria-expanded="false" aria-controls="listenBar">More <span aria-hidden="true">▾</span><span class="sr-only"> read-aloud choices: volume, speed, sleep timer, repeat, read to me</span></button>
+        <span class="listen-ctl voice-pick" id="voicePick" role="group" aria-label="Natural voice" hidden>Voice <button type="button" data-voice="male" aria-pressed="false">Male</button><button type="button" data-voice="female" aria-pressed="false">Female</button></span>
         <label class="listen-ctl" id="volumeCtl">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="sr-only">Volume</span>
@@ -179,6 +180,7 @@
         <article class="reader" id="reader" aria-live="polite"></article>
       </div>
       <div id="flourish"></div>
+      <button type="button" class="read-on" id="readOn" hidden>▶ <span></span></button>
       <button type="button" class="mark-read" id="markRead">
         <span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark chapter completed</span>
       </button>
@@ -586,7 +588,7 @@
         <summary><h2>About this app</h2><small>Credits and privacy</small></summary>
         <p>A free Bible study made for our family, not for sale.</p>
         <ul class="about-list">
-          <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible. Bible quotes in the notes, quizzes and games are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, which is free for anyone to use.</li>
+          <li><b>The Bible text</b> belongs to its publishers. Each chapter shows its copyright line at the bottom. The ESV is from Crossway, used with their permission for non-commercial use. The NASB is © The Lockman Foundation. Other versions come through API.Bible. The natural voices that read the Berean are made by a computer (Kokoro, Apache License 2.0). Bible quotes in the notes, quizzes and games are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>, which is free for anyone to use.</li>
           <li><b>Recorded ESV narration</b> is © Crossway.</li>
           <li><b>The study buddy</b> answers with AI (Claude, by Anthropic). It tries hard to be accurate, but it can make mistakes. Check what it says against the Bible, and ask a pastor or teacher about anything important.</li>
           <li><b>The study notes</b> show what respected Bible scholars have written, with their sources listed. Where scholars differ, more than one view is shown. They aren't any church's official teaching.</li>

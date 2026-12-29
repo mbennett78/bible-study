@@ -45,7 +45,9 @@ const NATIVITY_WEEK = christmasWeek();
 const defaults = {
   dataVersion: DATA_VERSION,
   savedAt: "",
-  version: "NASB", // "NASB" | "ESV" | "B:<API.Bible id>" for an extra version
+  version: "NASB", // "NASB" | "ESV" | "BSB" (Berean) | "B:<API.Bible id>" for an extra version
+  bibleVoice: "male", // the natural voice for the Berean: "male" | "female"
+  bereanOffered: false, // they were asked once if they'd like the Berean read in a natural voice
   extraBibles: [],
   teachSize: 24, // how big the words are while teaching from a note, in pixels
   toolbarOff: ["teaching"], // toolbar buttons that are hidden (js/screens/toolbar.js)
