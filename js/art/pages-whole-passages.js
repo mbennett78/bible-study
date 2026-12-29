@@ -84,13 +84,17 @@ export const WHOLE_PASSAGES = {
     [9, "“When you reap the harvest of your land, you are not to reap to the very edges of your field or gather the gleanings of your harvest.”", "green_pasture", [["wheat_and_barley", 54, 90, { y: 194, loop: "sway" }], ["man_green", 132, 112], ["grain_basket", 190, 54, { y: 194, loop: "" }], ["wheat_and_barley", 306, 94, { y: 194, loop: "sway" }]]],
     [10, "“You must not strip your vineyard bare or gather its fallen grapes. Leave them for the poor and the foreigner. I am the LORD your God.”", "hill_country_olive_fig_trees", [["old_woman_standing", 104, 106], ["bread_basket", 168, 52, { y: 194, loop: "" }], ["young_woman_joyful_gold", 236, 108, LEFT], ["boy_standing", 292, 84, LEFT]]],
     [11, "“You must not steal. You must not lie or deceive one another.”", "ancient_city_street", [["man_blue", 124, 112], ["youth_rust", 224, 98, LEFT]]],
+    [14, "“You must not curse the deaf or place a stumbling block before the blind, but you shall fear your God. I am the LORD.”", "ancient_city_street", [["sick_man_standing_worried", 144, 108], ["boy_standing", 212, 88, LEFT]]],
     [18, "“Do not seek revenge or bear a grudge against any of your people, but love your neighbor as yourself. I am the LORD.”", ...LOVE_NEIGHBOR],
+    [32, "“You are to rise in the presence of the elderly, honor the aged, and fear your God. I am the LORD.”", "home_room", [["youth_rust", 120, 98], ["girl_standing", 172, 86], ["old_woman_standing", 240, 106, LEFT]]],
+    [34, "“You must treat the foreigner living among you as native-born and love him as yourself, for you were foreigners in the land of Egypt.”", "green_pasture", [["man_blue", 112, 110], ["ethiopian_eunuch", 196, 112, LEFT], ["boy_standing", 256, 86, LEFT]]],
   ]],
   "NUM.6": ["Aaron’s blessing", [
     [22, "God tells Moses how Aaron and his sons are to bless the people.", "wilderness_desert_road", [["wilderness_tents", 180, 104, SKY], ["moses_staff_solemn", 122, 120], ["elder_red", 232, 114, LEFT]]],
     [24, "“May the LORD bless you and keep you;”", "wilderness_desert_road", [["wilderness_tents", 180, 104, SKY], ["elder_red", 82, 116], ["young_woman_standing_rust", 182, 108, LEFT], ["boy_standing", 234, 84, LEFT], ["man_green", 290, 110, LEFT]], { light: 210 }],
     [25, "“may the LORD cause His face to shine upon you and be gracious to you;”", "desert_road_dawn", [["sun", 180, 60], ["old_man_joyful", 84, 108], ["girl_joyful", 146, 88], ["man_green", 214, 112, LEFT], ["young_woman_joyful_gold", 278, 108, LEFT]], { light: 180 }],
     [26, "“may the LORD lift up His countenance toward you and give you peace.”", "hills_night", [["stars", 180, 60], ["man_green", 128, 112], ["girl_standing", 184, 86], ["young_woman_standing_rust", 238, 108, LEFT]], { light: 184 }],
+    [27, "“So they shall put My name on the Israelites, and I will bless them.”", "hill_country_olive_fig_trees", [["elder_red", 84, 112], ["young_man_joyful_rust", 160, 108], ["young_woman_joyful_plum", 224, 106], ["girl_joyful", 282, 84, LEFT]], { light: 180 }],
   ]],
   "DEU.5": ["Moses tells the Ten Commandments again", [
     by(1, "Moses calls all the people together. He tells them again the commandments God gave at the mountain.", "egypt"),
