@@ -287,7 +287,7 @@ export default {
       old: [
         ["moody", "\"Christ uses us and our resources.\""],
       ],
-      today: [{ who: "David Guzik", say: "Jesus gave more than enough for everyone, and still He had the leftovers picked up. He is generous, and He isn't wasteful.", url: "https://enduringword.com/bible-commentary/mark-6/" }],
+      today: [{ who: "Alistair Begg", say: "God can take a little and multiply it for the good of others, he says. Offer Him the time, gifts and money that you do have.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/18/2025/" }, { who: "David Guzik", say: "Jesus gave more than enough for everyone, and still He had the leftovers picked up. He is generous, and He isn't wasteful.", url: "https://enduringword.com/bible-commentary/mark-6/" }],
     },
     { v: [45, 52], head: "He saw them straining",
       text: "Jesus is praying on the hill, and He sees them fighting the wind. He comes to them across the water. They think He is a ghost, and He says, \"Take courage; it is I, do not be afraid.\"",

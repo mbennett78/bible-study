@@ -622,7 +622,7 @@ export default {
       old: [
         ["gill", "God remembered Rachel, \"whom he seemed to have forgotten.\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik is careful here. Why one person is given children and another is not may be something we can't know.", url: "https://enduringword.com/bible-commentary/genesis-30/" }],
+      today: [{ who: "Max Lucado", say: "Jacob's family was a troubled one. Lucado says God kept His promise anyway, and He works through people with flaws.", url: "https://maxlucado.com/listen/god-uses-flawed-people/" }, { who: "David Guzik", say: "Guzik is careful here. Why one person is given children and another is not may be something we can't know.", url: "https://enduringword.com/bible-commentary/genesis-30/" }],
     },
     { v: [25, 43], head: "Speckled sheep",
       text: "Laban tries to cheat, but Jacob's flock keeps growing. In the next chapter Jacob says that it was God who did it.",

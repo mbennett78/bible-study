@@ -142,7 +142,7 @@ export default {
         ["johnson", "\"As beloved children seek to do like their father.\""],
         ["gill", "We owe Him this love because of \"the goodness of God, and the discoveries of his love.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "This chapter gives three ways to walk: in love, in light and in wisdom. Christ is the example for all of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ep/ep_05.htm" }],
+      today: [{ who: "Alistair Begg", say: "Paul is describing a change of heart, he says, and not only better behavior. God's Spirit is the one who turns on the light.", url: "https://www.truthforlife.org/resources/sermon/walk-light-part-one/" }, { who: "Mark Copeland", say: "This chapter gives three ways to walk: in love, in light and in wisdom. Christ is the example for all of them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ep/ep_05.htm" }],
     },
     { v: [15, 20], head: "Be filled with the Spirit",
       text: "Use your time well. Don't get drunk. Let God's Spirit fill you, and you will find yourself singing and saying thank you.",
@@ -209,6 +209,7 @@ export default {
         ["johnson", "\"Our supplications are not to be for ourselves only, but for all the people of God.\""],
         ["moody", "\"Begin, continue, and end everything with prayer.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "He encourages Christians to keep praying when God seems silent. God asks us to pray, and He keeps His promises in His own time.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/7/2023/" }],
     },
   ],
 };
