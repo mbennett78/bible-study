@@ -7,7 +7,7 @@ import { store } from "../core/store.js";
 
 const BUTTONS = [
   ["journal", "Journal", "Your days, prayers and thanks"],
-  ["path", "Bible study", "The four studies, and My reading"],
+  ["path", "Bible study", "The four studies, and My history"],
   ["notes", "Notes", "Everything you write as you study"],
   ["sermons", "Sermons", "Watch church from home"],
   ["games", "Games", "Bible Spin and quizzes"],
