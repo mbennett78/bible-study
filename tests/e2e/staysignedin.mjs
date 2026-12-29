@@ -230,6 +230,21 @@ try {
     if (shows && process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
     await ctx.close();
   }
+
+  // A slow start says it's opening, and the message is gone once the sign-in page shows.
+  const slow = await browser.newContext({ serviceWorkers: "block" });
+  await slow.route(/js\/app\.js/, async (r) => {
+    await new Promise((done) => setTimeout(done, 2500));
+    await r.continue();
+  });
+  const opening = await slow.newPage();
+  await opening.goto(site.url, { waitUntil: "commit" });
+  await opening.waitForTimeout(1900);
+  const message = () => opening.evaluate(() => getComputedStyle(document.body, "::after").opacity);
+  check("a slow start says the Bible is opening", (await message()) === "1");
+  await opening.waitForSelector("#gate:not([hidden])");
+  check("then the sign-in page covers the whole screen", await opening.isVisible("#gate"));
+  await slow.close();
 } catch (e) {
   stopped = e;
 } finally {
