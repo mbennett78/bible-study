@@ -3,12 +3,33 @@
 //   name    what the result says
 //   words   other words people might type for it
 //   where   the small line under the name, which teaches them the way there
+//   say     what Buddy answers when asked for it, if the way there needs more than "where"
 //   go      a page ("notes"), "ref:" and a part of Reference & Resources, or "tap:" and a button to press
 export const PLACES = [
   { name: "Read the Bible", words: "chapter verse text open", where: "Read", go: "read" },
   { name: "Find a verse", words: "search look up word topic", where: "🔍 at the top", go: "tap:#findTop" },
   { name: "Journal", words: "diary prayer gratitude write entry", where: "Journal", go: "journal" },
-  { name: "My notes", words: "write study note", where: "Notes", go: "notes" },
+  {
+    name: "My notes",
+    words: "write study note class outline lesson lost",
+    where: "Notes",
+    say: "All your notes are on the Notes page: tap Notes in the menu. You can show them by date, by study, or by book and chapter.",
+    go: "notes",
+  },
+  {
+    name: "Print my notes or journal",
+    words: "printer printing paper pdf",
+    where: "Notes",
+    say: "On the Notes page, tap 🖨 Print all my notes, or ☑ Choose what to print.",
+    go: "notes",
+  },
+  {
+    name: "Devotionals",
+    words: "devotional devotion prompts think",
+    where: "Bible study",
+    say: "Devotionals are on the Bible study page, in each part of your study. Many chapters have one too, just below Quick check.",
+    go: "path",
+  },
   {
     name: "Bible study",
     words: "plan traditional chronological theme audience path studies",
@@ -36,7 +57,7 @@ export const PLACES = [
   },
   {
     name: "Videos",
-    words: "video library teachers watch cartoons youtube kids",
+    words: "video library teachers watch cartoons youtube kids apologetics red pen logic",
     where: "Read, Reference & Resources",
     go: "ref:watch",
   },

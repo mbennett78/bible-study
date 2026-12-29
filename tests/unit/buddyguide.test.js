@@ -16,7 +16,7 @@ test("app questions point to the right place", () => {
   assert.deepEqual(where("Where do I change the text size?"), ["settings", "#textSize"]);
   assert.deepEqual(where("how do I make the words bigger"), ["settings", "#textSize"]);
   assert.deepEqual(where("How do I lock my journal?"), ["settings", "#lockCard"]);
-  assert.deepEqual(where("where is my journal"), ["journal", null]);
+  assert.equal(where("where is my journal"), "journal");
   assert.equal(where("how do I play Bible Spin"), "games");
   assert.deepEqual(where("how can I hear the chapter read aloud"), ["read", "#playBtn"]);
   assert.deepEqual(where("how do I turn on dark mode"), ["settings", "#theme"]);
@@ -35,6 +35,18 @@ test("Bible questions are left for the helper", () => {
     "Who was Moses?",
     "how do I look up a word in Hebrew about grace",
     "find a verse about joy",
+    "I feel lost",
+    "I lost my mother",
+    "how do I get to heaven",
+    "how do I get back to God",
+    "how did Israel get back?",
+    "where is the Sermon on the Mount",
+    "where are the lost sheep",
+    "where did Paul go",
+    "help me pray",
+    "what notes did Paul write",
+    "how do I teach my son to pray",
+    "show me a map of Israel",
   ]) {
     const a = guideAnswer(q);
     assert.ok(!a || a.go?.[1] === "#wordTap", `${q} -> ${a?.say}`);
@@ -45,7 +57,40 @@ test("Bible questions are left for the helper", () => {
 
 test("every guide entry points at something", () => {
   for (const g of APP_GUIDE)
-    assert.ok(g.say && (g.go === "games" || (Array.isArray(g.go) && g.go[0])), g.say);
+    assert.ok(g.say && (g.go === null || typeof g.go === "string" || g.go[0]), g.say);
+});
+
+test("everyday questions get an answer right away, without the AI helper", () => {
+  const goes = {
+    place: [
+      "I'm lost",
+      "I’m stuck",
+      "how do I go back",
+      "I can't find my way back",
+      "take me back to where I was",
+    ],
+    notes: ["where are my notes?", "how do I print?", "print my notes", "how do I teach from my notes"],
+    journal: ["I lost my notes", "I can't find my journal"],
+    read: ["how do I highlight a verse", "how do I pick a book", "how do I use split screen"],
+    settings: ["the words are too small", "I forgot my password", "I need help", "how do I use this app"],
+    sermons: ["where are the sermons", "how do I watch church"],
+    path: ["how do I find the devotional"],
+    "ref:songs": ["where are the songs", "how do I play a hymn"],
+    "ref:watch": ["where is Red Pen Logic"],
+    "ref:where": ["where are the maps"],
+    "tap:#findTop": ["how do I find a verse", "how do I search the Bible"],
+  };
+  for (const [go, questions] of Object.entries(goes))
+    for (const q of questions) {
+      const a = guideAnswer(q);
+      assert.equal([a?.go].flat()[0], go, `${q} -> ${a?.say}`);
+    }
+  for (const q of ["how do I close this", "the app is frozen", "can I read without internet"])
+    assert.ok(guideAnswer(q)?.say, q);
+});
+
+test("a place the look leaves out isn't offered", () => {
+  assert.notEqual(guideAnswer("where are the songs", [])?.go, "ref:songs");
 });
 
 test("seasons fall on the right days", () => {
