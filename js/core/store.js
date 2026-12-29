@@ -98,6 +98,7 @@ const defaults = {
   lookPicked: false, // they chose a look themselves, so the Christmas week look leaves it alone
   lookPickedAt: "", // when they chose it, so the newest choice wins on every device
   merryChristmas: false, // the one-time Merry Christmas has been shown
+  welcomedBack: false, // answered the one-time "Welcome back!", or new since then and never asked
   margin: true, // learning path margin open
   yearPace: true, // suggest a daily reading to finish a path in a year
   journal: {}, // { "JHN.3": { text, prayer, gratitude, answered, created, updated } }
@@ -276,6 +277,7 @@ const keptOnRestore = () => ({
 
 // Combined piece by piece in mergeFrom, or true only of this device.
 const SYNCED_APART = [
+  "welcomedBack",
   "dataVersion",
   "savedAt",
   "last",
@@ -698,6 +700,7 @@ export const store = {
     )
       state.trivia = data.trivia;
     if (data.merryChristmas) state.merryChristmas = true;
+    if (data.welcomedBack) state.welcomedBack = true;
     // Chose a look on another device since choosing one here? Use it here too.
     const newLook = lookIsNewer(data, state);
     if (newLook) takeLook(data);

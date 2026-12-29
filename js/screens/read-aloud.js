@@ -2,7 +2,7 @@
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { pathChapters } from "../core/paths.js";
-import { Commands, Reader, canListen, canSpeak, listVoices } from "../core/speech.js";
+import { Commands, Reader, canListen, canSpeak, listVoices, onApple } from "../core/speech.js";
 import { store } from "../core/store.js";
 import { chapterDone, toggleRead } from "./completed.js";
 import { showView } from "./navigation.js";
@@ -126,7 +126,21 @@ export function syncPlayBtn(playing, loading = false) {
   const btn = $("#playBtn");
   btn.setAttribute("aria-pressed", String(playing));
   btn.querySelector("span").textContent = loading ? "Loading…" : playing ? "Pause" : "Read aloud";
+  if (!playing) soundHint(false);
   $("#playIcon").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+}
+
+// A plain hint under the button, for when nothing can be heard. On an iPhone or iPad it shows the
+// first time someone listens after opening the app; anywhere, it shows if the voice won't start.
+let hinted = false;
+function soundHint(show, failed = false) {
+  const el = $("#soundHint");
+  el.hidden = !show;
+  if (!show) return;
+  const start = failed ? "The voice didn't start. Tap Read aloud again." : "Can't hear it?";
+  el.textContent = onApple
+    ? `${start} Turn up the sound with the side buttons, and check that Silent Mode is off.`
+    : `${start} Check that this device's sound is turned up.`;
 }
 
 // Changes the reading speed everywhere it's shown.
@@ -186,6 +200,13 @@ export function initReadAloud() {
     },
     onSource(src) {
       syncNarrator(src);
+      if (src === "device" && onApple && !hinted) {
+        hinted = true;
+        soundHint(true);
+      }
+    },
+    onSilent() {
+      soundHint(true, true);
     },
     onState(state) {
       if (state === "playing" || state === "loading") pauseSermon(); // one voice at a time
@@ -224,7 +245,8 @@ export function initReadAloud() {
     },
   });
   reader.rate = store.get("voiceRate");
-  reader.volume = store.get("voiceVolume") ?? 1;
+  // The volume slider is hidden on an iPhone or iPad, so one set on another device is ignored there.
+  reader.volume = onApple ? 1 : (store.get("voiceVolume") ?? 1);
   reader.voiceName = store.get("voiceName") || "";
   document.querySelectorAll(".voice-select").forEach((sel) =>
     sel.addEventListener("change", () => {
@@ -302,11 +324,8 @@ export function initReadAloud() {
   });
   {
     // iPhone and iPad ignore the volume a web page asks for, so point to the side buttons instead.
-    const apple =
-      /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    $("#volumeCtl").hidden = apple || !canSpeak;
-    $("#volumeNote").hidden = !apple || !canSpeak;
+    $("#volumeCtl").hidden = onApple || !canSpeak;
+    $("#volumeNote").hidden = !onApple || !canSpeak;
     $("#volume").value = store.get("voiceVolume") ?? 1;
     $("#volume").addEventListener("input", (e) => {
       reader.setVolume(Number(e.target.value));

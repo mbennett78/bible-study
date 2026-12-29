@@ -372,14 +372,14 @@ try {
         const b = document.querySelector(".buddy").getBoundingClientRect();
         return [
           ...document.querySelectorAll(
-            "#homeBooks strong, #homeBooks small, #homeBooks svg, #resumeBtn strong, #resumeBtn small",
+            "#homeBooks strong, #homeBooks small, #homeBooks svg, #resumeBtn strong, #resumeBtn small, .dy-text",
           ),
         ].every((t) => {
           const r = t.getBoundingClientRect();
           return r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom;
         });
       });
-    check("phone: he isn't on top of Home's big buttons", await clear());
+    check("phone: he isn't on top of Home's big buttons or the verse of the day", await clear());
     await page.clock.runFor(14000);
     check("meeting: the bubble goes away by itself", await page.$eval(".buddy-say", (el) => el.hidden));
     await page.reload();

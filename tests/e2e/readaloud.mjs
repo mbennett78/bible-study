@@ -109,6 +109,120 @@ try {
   check("the switch still shows on", await page.$eval("#driveQuick", (i) => i.checked));
   check("no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
+
+  // On an iPad: a pretend voice with Safari's habits. It drops words spoken in the same moment as
+  // a cancel, sends nothing when it does, and is muted in Silent Mode unless asked to play anyway.
+  const ipad = await browser.newContext({
+    viewport: { width: 820, height: 1180 },
+    userAgent: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Safari/604.1",
+  });
+  await ipad.route(/js\/config\.js/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+  );
+  await ipad.route(/api\.bible/, (r) => {
+    const verses = "<p>First words.</p><p>Second words.</p><p>Third words.</p>";
+    r.fulfill({ json: { data: { content: verses } } });
+  });
+  await ipad.addInitScript(() => {
+    localStorage.setItem(
+      "bible-study:v1",
+      JSON.stringify({
+        apiBibleKey: "k",
+        nasbBibleId: "x",
+        setup: { done: true },
+        voiceVolume: 0.1, // set on another device
+        last: { book: "JHN", chapter: 1 },
+      }),
+    );
+    const session = { type: "auto" };
+    Object.defineProperty(navigator, "audioSession", { configurable: true, value: session });
+    window.__heard = [];
+    window.__dead = false; // true: the voice never starts
+    let cancelled = -1e9;
+    let now = null;
+    const voice = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      speak(u) {
+        if (window.__dead || performance.now() - cancelled < 100) return;
+        now = u;
+        voice.speaking = true;
+        window.__heard.push({ text: u.text, volume: u.volume, session: session.type });
+        setTimeout(() => u.onstart?.({}), 5);
+        setTimeout(() => {
+          if (now !== u) return;
+          voice.speaking = false;
+          u.onend?.({});
+        }, 400);
+      },
+      cancel() {
+        cancelled = performance.now();
+        now = null;
+        voice.speaking = false;
+      },
+      resume() {},
+      getVoices: () => [],
+      addEventListener() {},
+    };
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: voice });
+    window.SpeechSynthesisUtterance = function (t) {
+      this.text = t;
+    };
+  });
+  const pad = await ipad.newPage();
+  pad.on("pageerror", (e) => errors.push(e.message));
+  await pad.goto(site.url);
+  await pad.waitForTimeout(800);
+  await pad.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
+  await pad.waitForTimeout(500);
+  const heardOn = () => pad.evaluate(() => window.__heard);
+  const label = async () => (await pad.textContent("#playBtn span")).trim();
+  check("iPad: no sound hint until it's needed", await pad.$eval("#soundHint", (el) => el.hidden));
+  await pad.click("#playBtn");
+  await pad.waitForTimeout(150);
+  let list = await heardOn();
+  check("iPad: one tap starts the voice", list.length === 1, JSON.stringify(list));
+  check("iPad: it asks to be heard in Silent Mode", list[0]?.session === "playback");
+  check("iPad: a quiet volume from another device isn't used", list[0]?.volume === 1);
+  check(
+    "iPad: it says what to do if nothing is heard",
+    /Silent Mode/.test(await pad.textContent("#soundHint")),
+  );
+  await pad.click("#playBtn"); // pause
+  check(
+    "iPad: pausing hands the speaker back and hides the hint",
+    await pad.evaluate(
+      () => navigator.audioSession.type === "auto" && document.querySelector("#soundHint").hidden,
+    ),
+  );
+  await pad.click("#playBtn"); // and straight on again
+  await pad.waitForTimeout(500);
+  list = await heardOn();
+  check(
+    "iPad: pause then play straight away is still heard, from the same place",
+    list.length === 2 && list[1].text === list[0].text,
+    JSON.stringify(list),
+  );
+  await pad.waitForTimeout(1900);
+  list = await heardOn();
+  check("iPad: it reads through to the end", /Third/.test(list.at(-1).text), JSON.stringify(list));
+  check("iPad: the tip above the chapter isn't read", !/Tap any word/.test(JSON.stringify(list)));
+  check("iPad: the button says Read aloud at the end", (await label()) === "Read aloud", await label());
+  await pad.evaluate(() => {
+    window.__dead = true;
+  });
+  await pad.evaluate(() => document.querySelector("#nextCh").click());
+  await pad.waitForTimeout(700);
+  await pad.click("#playBtn");
+  await pad.waitForTimeout(6000);
+  check(
+    "iPad: a voice that won't start says so, and the button goes back",
+    (await label()) === "Read aloud" && /didn't start/.test(await pad.textContent("#soundHint")),
+    await label(),
+  );
+  check("iPad: no page errors", !errors.length, errors.join(" | "));
+  await ipad.close();
 } catch (e) {
   stopped = e;
 } finally {

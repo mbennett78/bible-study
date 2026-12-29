@@ -53,7 +53,7 @@ export const GUIDE = [
     "Tap the little stick-figure friend and ask him anything. Bible questions are his favorite, but he fully answers any question, like homework, a recipe or how to use your phone, and always keeps it family-friendly.",
     "Ask him simple things too, like \"jump rope,\" \"dance\" or \"do a cartwheel.\"",
     "Ask him where things are, like \"Where are my notes?\" or \"How do I print?\" He answers right away, even with no signal, and can show you the spot.",
-    "He stays quiet until you tap him. If you'd like him to say hi, do tricks and celebrate holidays, turn that on in Settings.",
+    "He never talks until you tap him. In between he lives his own life in the corner: fishing, reading, playing, napping. In Settings you can turn that off, or let him say hi first and celebrate holidays.",
     "Teach him things, like \"My favorite verse is John 3:16\" or \"Remember that I love horses.\" Ask \"What do you remember about me?\" any time, or say \"forget that.\" Only you can see what you teach him.",
     "In scary stories (like the lions' den) he gets a little scared. Ask \"Are you okay?\" and he feels better. The more time you spend with him, the more story props he finds, like Zacchaeus' tree.",
     "In the way? Drag him anywhere you like, and he stays there. In Settings, under Buddy, you can rename, resize, quiet or hide him.",
@@ -141,7 +141,7 @@ export const QUICK_GUIDE = [
   ] },
   { icon: "🙂", title: "Your study buddy", tips: [
     "The little stick figure is your study buddy. Tap him to ask any Bible question in your own words.",
-    "He stays quiet until you tap him. You can rename, resize, quiet or hide him in Settings, under Buddy.",
+    "He never talks until you tap him. He just lives his life in the corner: reading, fishing, napping. You can rename, resize, quiet or hide him in Settings, under Buddy.",
   ] },
   { icon: "🎲", title: "Games", tips: [
     "Tap Games at the bottom for Bible Spin. Play alone, with family on one device, or against your buddy.",

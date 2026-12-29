@@ -1,6 +1,8 @@
-// Once setup is finished, offers new people two short videos, and then a tour of the app.
+// Once setup is finished, offers new people two short videos, and then a tour of the app. People who were here
+// before get one "Welcome back!" instead.
+import { soon } from "../core/auth.js";
 import { store } from "../core/store.js";
-import { setupSet } from "./setup.js";
+import { setupSet, setupState } from "./setup.js";
 import { startTour } from "./tour.js";
 import { playTourVideo } from "./video-tours.js";
 
@@ -97,6 +99,36 @@ export function offerTourAgain() {
   if (document.querySelector("dialog[open]")) return;
   if (tour === "next") askAboutTour(false);
   if (tour === "later") askAboutTour(true);
+}
+
+// Once, for people who set the app up before the videos and the new tour existed: a look at what's new.
+// Any answer, or ✕, and it never comes back, on any of their devices. Someone new gets the offers after
+// setup instead, and nobody gets both.
+const NEW_SINCE = new Date(2026, 11, 29); // tests set __today
+export async function welcomeBack(synced) {
+  const waiting = () =>
+    setupState() === "done" &&
+    !store.get("setup").tour &&
+    !store.get("welcomedBack") &&
+    new Date(globalThis.__today || Date.now()) >= NEW_SINCE;
+  if (!waiting()) return;
+  await soon(synced, 3000); // it may have been answered on another device
+  const busy = document.body.dataset.view !== "home" || document.querySelector("dialog[open]");
+  if (!waiting() || busy) return; // already doing something: the next time the app opens is soon enough
+  const answered = () => {
+    store.set("welcomedBack", true);
+    setupSet({ tour: "done" });
+  };
+  ask(
+    `<h2>Welcome back!</h2>
+    <p>There are new features. Would you like to see them?</p>`,
+    [
+      ["▶ Watch the demo", () => [answered(), playTourVideo("main")], "back-watch"],
+      ["Take the quick tour", () => [answered(), startTour()], "back-tour"],
+      ["No, thank you", answered, "back-no"],
+    ],
+    answered,
+  );
 }
 
 // Adds the window to the page. Runs once, when the app starts.
