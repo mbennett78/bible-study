@@ -46,7 +46,10 @@ for (const mins of [5, 1]) {
 // He quietly lives his own life in the corner: fishing, reading, playing. That can be turned off too,
 // and he holds still for anyone who chose Still pictures.
 const LIFE =
-  /fishing|fishgo|reading|writing|pondering|juggling|tossing|dribbling|hiking|eating|strolling|swing|lean|whistle|glancing|praying|bowling|throwing|roping|exercising|dancing|cartwheel|stargazing|thinking/g;
+  /fishing|carrying|reading|writing|pondering|juggling|tossing|dribbling|hiking|eating|strolling|swing|lean|whistle|glancing|praying|bowling|throwing|roping|exercising|dancing|cartwheel|stargazing|thinking/g;
+// Things he does with his hands or lying down: never two of these at once.
+const ONE_AT_A_TIME =
+  /\b(fishing|carrying|reading|writing|sleeping|stargazing|juggling|tossing|eating|praying|hiking|tidying)\b/g;
 const watch = async (extra, view, minutes) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.route(/js\/config\.js/, (r) =>
@@ -74,7 +77,8 @@ const watch = async (extra, view, minutes) => {
   if (view !== "home") await page.click(`.tabbar [data-view=${view}]`);
   let said = "";
   const did = new Set(),
-    sizes = new Set();
+    sizes = new Set(),
+    both = new Set();
   for (let i = 0; i < minutes * 30; i++) {
     if (i % 60 === 59) await page.keyboard.press("Shift"); // they're still here, so he doesn't nap
     await page.clock.runFor(2000);
@@ -90,15 +94,18 @@ const watch = async (extra, view, minutes) => {
     said += b.say;
     sizes.add(b.size);
     for (const c of b.cls.match(LIFE) || []) did.add(c);
+    const now = b.cls.match(ONE_AT_A_TIME) || [];
+    if (now.length > 1) both.add(now.join("+"));
   }
-  return { ctx, page, said, did: [...did], sizes: [...sizes] };
+  return { ctx, page, said, did: [...did], sizes: [...sizes], both: [...both] };
 };
 await Promise.all([
-  watch({}, "home", 8).then(async ({ ctx, page, said, did }) => {
+  watch({}, "home", 8).then(async ({ ctx, page, said, did, both }) => {
     check("quiet by default: eight minutes on Christmas Day without a word", !said, said);
     check("but he lives his own life in the corner", did.length >= 4, did.join(" "));
     await page.evaluate(() => document.querySelector(".buddy").click());
     await page.clock.runFor(500);
+    check("one thing at a time: no book while he fishes or sleeps", !both.length, both.join(" "));
     check("and he's there as soon as he's tapped", await page.$eval("#chatSheet", (d) => d.open));
     check(
       "his settings show: busy on, talking first off",
@@ -107,13 +114,14 @@ await Promise.all([
     );
     await ctx.close();
   }),
-  watch({}, "read", 8).then(async ({ ctx, said, did, sizes }) => {
+  watch({}, "read", 8).then(async ({ ctx, said, did, sizes, both }) => {
     check("beside the Bible: not a word", !said, said);
     check(
       "beside the Bible: only calm things",
       did.length >= 1 && !/juggling|cartwheel|strolling|roping|dancing|hiking/.test(did.join(" ")),
       did.join(" "),
     );
+    check("beside the Bible: one thing at a time", !both.length, both.join(" "));
     check("beside the Bible: he stays the same size", sizes.length === 1, sizes.join(" "));
     await ctx.close();
   }),
