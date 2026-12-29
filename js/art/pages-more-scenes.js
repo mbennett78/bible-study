@@ -11,6 +11,67 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "2TI.3": { starts: { 1: 15 }, pages: [
+    [16, "“All Scripture is God-breathed,” Paul writes. It teaches us and helps us do what is right.", "home_room_2", [["timothy", 116, 116], ["scroll_on_reading_stand", 230, 90, { y: 196, loop: "" }]], { light: 230 }],
+  ] },
+  "2TI.4": { starts: { 1: 7 }, pages: [
+    [2, "“Preach the word,” Paul tells him. He should always be ready, and he should be patient with people.", "ancient_city_street", [["timothy", 96, 114], ["old_man_joyful", 206, 108, LEFT], ["young_woman_standing_gold", 268, 106, LEFT], ["boy_standing", 322, 82, LEFT]]],
+    [13, "Paul asks Timothy to come soon, and to bring his cloak and his scrolls.", "stone_hall", [["paul", 132, 116], ["scroll_on_reading_stand", 230, 84, { y: 196, loop: "" }]], { dark: 0.2 }],
+    [17, "Everyone left Paul alone, but the Lord stood by him and made him strong.", "stone_hall", [["paul_praying", 180, 116]], { dark: 0.2, light: 180 }],
+  ] },
+  "2TI.1": { starts: { 1: 5 }, pages: [
+    [3, "Paul writes a letter to Timothy. He prays for him night and day.", "stone_hall", [["paul_praying", 180, 114]], { dark: 0.3, light: 180 }],
+    [7, "“For God has not given us a spirit of fear,” Paul writes, “but of power, love, and self-control.”", "home_room_2", [["timothy", 180, 118]], { light: 180 }],
+    [16, "A friend named Onesiphorus was not ashamed that Paul was in chains. He looked and looked in Rome until he found him!", "stone_hall", [["paul", 126, 114], ["man_blue", 238, 112, LEFT]], { dark: 0.2, light: 180 }],
+  ] },
+  "PRO.31": { starts: { 1: 28 }, pages: [
+    [10, "A good wife is worth far more than jewels. Her husband trusts her, and she is good to him every day.", "flat_roof_home", [["young_woman_joyful_gold", 118, 112], ["man_blue", 236, 112, LEFT]]],
+    [15, "She gets up while it is still night to make food for everyone in her house.", "home_night", [["young_woman_standing_gold", 116, 112], ["bread_on_table", 206, 66, { y: 196, loop: "" }], ["lamp_on_table", 292, 66, { y: 196, loop: "" }]], { light: 292 }],
+    [16, "She buys a field, and she plants a vineyard with the money she has earned.", "hill_country_olive_fig_trees", [["grapevine", 82, 110, { y: 194, loop: "" }], ["young_woman_joyful_gold", 180, 114], ["grapevine", 280, 110, { y: 194, loop: "" }]]],
+    [20, "She opens her arms to people who are poor, and she helps them.", "ancient_city_street", [["young_woman_standing_gold", 104, 112], ["bread_basket", 172, 50, { y: 196, loop: "" }], ["sick_man_sitting_begging", 262, 100, LEFT]]],
+    [21, "When it snows, she is not worried. Everyone in her family has warm clothes to wear.", "home_room", [["girl_joyful", 98, 86], ["young_woman_joyful_gold", 180, 112], ["boy_standing", 260, 84, LEFT]]],
+    [26, "She says wise things, and she teaches others to be kind.", "home_room_2", [["young_woman_standing_gold", 116, 112], ["girl_standing", 214, 86, LEFT], ["boy_standing", 276, 84, LEFT]]],
+    [30, "Being pretty does not last. But a woman who honors the LORD should be praised!", "green_pasture", [["young_woman_joyful_gold", 180, 118]], { light: 180 }],
+  ] },
+  "REV.7": { starts: { 1: 9 }, pages: [
+    [17, "“The Lamb in the center of the throne will be their shepherd.” They will never be hungry or thirsty again.", "rocky_spring_oasis", [["ethiopian_eunuch", 82, 112], ["girl_joyful", 162, 86], ["old_man_joyful", 232, 108, LEFT], ["young_woman_joyful_blue", 302, 106, LEFT]], { light: 180 }],
+  ] },
+  "REV.5": { starts: { 1: 7 }, pages: [
+    [2, "“Who is worthy to break the seals and open the scroll?” a mighty angel asks. But nobody can, and John cries and cries.", "hills_night", [["stars", 180, 60], ["angel_standing_serious", 180, 126]], { light: 180 }],
+    [5, "“Do not weep!” one of the elders tells him. The Lion from the family of Judah has won, and He can open it.", "hills_night", [["stars", 180, 60], ["john_revelator_awe", 180, 120]], { light: 180 }],
+    [12, "More angels than anyone can count sing in a loud voice, “Worthy is the Lamb who was slain!”", "hills_night", [["angel_standing", 74, 112], ["angel_standing", 180, 126], ["angel_standing", 286, 112, LEFT]], { light: 180 }],
+  ] },
+  "REV.4": { starts: { 1: 3 }, pages: [
+    [1, "John sees a door standing open in heaven. A voice like a trumpet calls to him, “Come up here!”", "hills_night", [["stars", 180, 60], ["john_revelator_awe", 180, 120]], { light: 180 }],
+    [10, "“Worthy are You, our Lord and God,” the elders in heaven say, “for You created all things.”", "hills_night", [["stars", 180, 60], ["john_revelator_writing_scroll", 180, 120]], { light: 180 }],
+  ] },
+  "MRK.16": { starts: { 1: 4 }, pages: [
+    [3, "Mary Magdalene and her friends bring spices to the tomb. “Who will roll away the stone?” they wonder.", "hills_dusk", [["mary_magdalene_awe", 92, 110], ["young_woman_worried_blue", 180, 106], ["old_woman_standing", 262, 104]]],
+    [6, "“Do not be alarmed,” he says. “You are looking for Jesus the Nazarene, who was crucified. He has risen! He is not here!”", "tomb_open_without_stone", [["mary_magdalene_awe", 66, 110], ["angel_standing", 180, 122], ["young_woman_standing_blue", 296, 106, LEFT]], { light: 180 }],
+    [8, "The women run away from the tomb. They are shaking, and too scared to tell anyone.", "desert_road_dawn", [["young_woman_worried_blue", 122, 106], ["old_woman_grieving", 210, 104]]],
+    [10, "Mary goes to tell His friends, who are crying. She says that Jesus is alive, but they do not believe her!", "home_room", [["mary_magdalene_awe", 96, 112], ["peter_open_sad", 212, 110, LEFT], ["john_apostle_sorrow", 280, 106, LEFT]]],
+    [12, "Then Jesus comes to two of them while they are walking in the country.", "hill_country_olive_fig_trees", [["man_green", 92, 110], ["jesus", 178, 120], ["man_blue", 268, 110, LEFT]]],
+    [14, "Later, Jesus comes to the eleven while they are eating. He asks why they did not believe.", "home_room", [["jesus_adult_solemn", 90, 120], ["bread_on_table", 168, 58, { y: 196, loop: "" }], ["peter_open_sad", 240, 110, LEFT], ["philip_apostle_worried", 304, 108, LEFT]]],
+    [15, "“Go into all the world and preach the gospel to every creature,” Jesus tells them.", "hills_dusk", [["jesus", 104, 124], ["peter_open", 216, 112, LEFT], ["john_apostle", 282, 108, LEFT]], { light: 104 }],
+    [19, "Then Jesus is taken up into heaven, and He sits down at the right hand of God.", "ascension", []],
+    [20, "His friends go everywhere and tell the good news. The Lord is with them and helps them!", "ancient_city_street", [["peter_open", 78, 112], ["john_apostle", 140, 108], ["young_woman_joyful_gold", 222, 106, LEFT], ["old_man_joyful", 282, 106, LEFT], ["girl_joyful", 330, 82, LEFT]]],
+  ] },
+  "MRK.11": { pages: [
+    [4, "They find the young donkey tied at a doorway, just as Jesus said. The people there let them take it.", "ancient_city_street", [["peter_open", 82, 112], ["donkey_foal", 180, 86], ["john_apostle", 268, 108, LEFT]]],
+    [13, "The next day Jesus is hungry. He sees a fig tree with lots of leaves, but there is no fruit on it. He says that nobody will ever eat from it again.", "green_pasture", [["jesus_adult_solemn", 116, 120], ["fig_tree_leaves", 246, 132, { y: 192, loop: "" }]]],
+    [18, "The leaders do not like what Jesus says. But the crowd is amazed at His teaching.", "temple_courtyard", [["jesus", 96, 120], ["young_woman_joyful_gold", 184, 106, LEFT], ["man_blue_angry", 260, 110, LEFT], ["man_green_angry", 322, 110, LEFT]]],
+    [21, "In the morning, Peter sees the fig tree. It has dried up, all the way down to its roots! “Have faith in God,” Jesus tells them.", "wilderness_desert_road", [["jesus", 120, 122], ["peter_open", 236, 112, LEFT]]],
+    [25, "Jesus tells them to pray and believe. And when they pray, they should forgive anyone who has done them wrong.", "hills_dusk", [["jesus", 108, 122], ["john_apostle", 220, 108, LEFT], ["peter_open", 286, 110, LEFT]], { light: 108 }],
+    [28, "“Who gave You the authority to do them?” the leaders ask. Jesus asks them a question too, and they are afraid to answer.", "temple_courtyard", [["jesus_adult_solemn", 104, 120], ["man_blue_angry", 222, 110, LEFT], ["elder_red", 290, 112, LEFT]]],
+  ] },
+  "LUK.21": { pages: [
+    [5, "Some of the disciples say how beautiful the temple is. But Jesus tells them that one day it will all be torn down.", "temple_courtyard", [["jesus_adult_solemn", 104, 120], ["peter_open", 218, 110, LEFT], ["john_apostle", 284, 106, LEFT]]],
+    [14, "Hard times will come, Jesus tells them. But they do not need to worry about what to say. He will give them the words.", "temple_courtyard", [["jesus_adult_solemn", 104, 120], ["philip_apostle_worried", 218, 110, LEFT], ["john_apostle_sorrow", 284, 106, LEFT]]],
+    [27, "One day everyone will see Jesus coming in a cloud with great glory. “Stand up and lift up your heads,” He says.", "hill_country_olive_fig_trees", [["jesus", 104, 122], ["peter_open", 218, 110, LEFT], ["john_apostle", 284, 106, LEFT]], { light: 104 }],
+    [29, "“Look at the fig tree,” Jesus says. When the new leaves come out, you know that summer is near.", "green_pasture", [["fig_tree_leaves", 84, 130, { y: 192, loop: "" }], ["jesus", 192, 120], ["john_apostle", 290, 108, LEFT]]],
+    [33, "“Heaven and earth will pass away, but My words will never pass away.”", "hills_dusk", [["jesus", 180, 124]], { light: 180 }],
+    [38, "Every night Jesus stays on the Mount of Olives. Early in the morning, all the people come to the temple to hear Him.", "temple_courtyard", [["jesus", 88, 120], ["old_man_joyful", 194, 108, LEFT], ["young_woman_joyful_gold", 256, 106, LEFT], ["boy_standing", 312, 82, LEFT]]],
+  ] },
   "LUK.3": { starts: { 1: 3 }, pages: [
     [2, "God’s word comes to John in the wilderness. John tells everyone to turn away from doing wrong, so that God will forgive them.", "wilderness_desert_road", [["john_the_baptist", 100, 118], ["man_blue", 208, 108, LEFT], ["young_woman_standing_gold", 268, 104, LEFT], ["old_man_joyful", 322, 106, LEFT]]],
     [11, "“What then should we do?” the people ask. John tells them to share. If you have two coats, give one to someone who has none.", "ancient_city_street", [["man_blue", 128, 112], ["sick_man_standing_joyful", 234, 110, LEFT]]],
