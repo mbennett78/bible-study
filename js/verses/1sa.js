@@ -43,7 +43,10 @@ export default {
     },
     { v: [27, 36], head: "A hard message for Eli",
       text: "A man of God tells Eli that his family can't be priests for much longer. God will choose a faithful priest.",
-      old: [],
+      old: [
+        ["clarke", "He lists what was coming, with \"the capture of the ark\" and \"the death of his wicked sons\"."],
+        ["mhenry", "God had trusted Eli's family \"with honourable work, to offer on God's altar\"."],
+      ],
     },
   ],
   3: [
@@ -93,7 +96,11 @@ export default {
     },
     { v: [6, 12], head: "Send it away!",
       text: "People get sick in every town where the ark goes, and nobody wants to keep it.",
-      old: [],
+      agree: "They were learning how strong Israel's God is.",
+      old: [
+        ["mhenry", "\"If they will not see the glory, they shall feel the weight, of God's hand.\""],
+        ["clarke", "\"They now feel how easily this God can confound and destroy their whole nation.\""],
+      ],
     },
   ],
   6: [
@@ -239,7 +246,9 @@ export default {
     },
     { v: [47, 52], head: "Saul's family",
       text: "Saul fights all his life. This part lists his wife, his children and his general.",
-      old: [],
+      old: [
+        ["clarke", "\"Of the wars which are mentioned here we have no particulars.\""],
+      ],
     },
   ],
   15: [
@@ -277,7 +286,10 @@ export default {
     },
     { v: [14, 23], head: "Music for a troubled king",
       text: "Saul is often upset now. David comes to play the harp for him, and it helps. Neither of them knows what is coming.",
-      old: [],
+      old: [
+        ["gill", "He says that the power of music on people \"is certain from observation and experience in all ages.\""],
+        ["mhenry", "\"We have here Saul falling and David rising.\""],
+      ],
     },
   ],
   17: [
@@ -477,7 +489,10 @@ export default {
   28: [
     { v: [1, 6], head: "No answer",
       text: "A big battle is coming, and Saul is very afraid. He asks God what to do, but he hears nothing.",
-      old: [],
+      old: [
+        ["mhenry", "\"Saul, while he pursued David, left his people naked and exposed.\""],
+        ["jfb", "Saul, \"overwhelmed in perplexity and fear\", found every way of asking God closed."],
+      ],
     },
     { v: [7, 25], head: "A night visit",
       text: "Saul goes to a woman who says that she can talk to the dead. God had said never to do this. Saul hears that he will die the next day. Scholars and views tells what people think happened here.",
@@ -515,7 +530,9 @@ export default {
   31: [
     { v: [1, 7], head: "Saul's last battle",
       text: "Israel loses, and Saul and three of his sons die. One of them is Jonathan. Saul takes his own life, and it is a very sad end.",
-      old: [],
+      old: [
+        ["jfb", "Saul \"seems to have bravely maintained his ground for some time longer\"."],
+      ],
     },
     { v: [8, 13], head: "One kind act",
       text: "The town that Saul saved long ago remembers him. Brave men walk all night to bring him and his sons home and bury them.",

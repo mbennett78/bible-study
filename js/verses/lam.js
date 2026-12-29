@@ -28,7 +28,9 @@ export default {
     },
     { v: [11, 22], head: "Pour out your heart",
       text: "The writer has cried until he can't cry anymore. Children are hungry in the streets. He tells the city to pour out her heart to God like water, for the sake of the children.",
-      old: [],
+      old: [
+        ["gill", "Jeremiah \"had wept his eyes dry\"."],
+      ],
     },
   ],
   3: [

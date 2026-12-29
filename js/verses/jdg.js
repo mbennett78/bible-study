@@ -27,7 +27,9 @@ export default {
     },
     { v: [6, 10], head: "A new generation",
       text: "Joshua's friends grow old and die. Their children don't know God, or what He did for Israel.",
-      old: [],
+      old: [
+        ["mhenry", "He looks back on how the people kept \"the faith and fear of God's holy name as long as Joshua lived\"."],
+      ],
     },
     { v: [11, 23], head: "Round and round",
       text: "The people forget God, get into trouble and cry out. He sends a helper, called a judge, and then it starts again. The whole book goes around like this.",
@@ -48,7 +50,10 @@ export default {
     },
     { v: [12, 30], head: "Ehud",
       text: "Ehud frees Israel from a cruel king. The Bible tells the story just as it happened, and it doesn't say that everything Ehud did was good.",
-      old: [],
+      old: [
+        ["mhenry", "Israel \"neglected the service of God, and did not pay him his tribute.\""],
+        ["jfb", "The king \"was permitted, in the providence of God, to triumph for eighteen years.\""],
+      ],
     },
     { v: [31, 31], head: "Shamgar",
       text: "He has one verse and a farm tool. It was enough, because God was helping.",
@@ -77,7 +82,11 @@ export default {
     },
     { v: [17, 24], head: "Jael",
       text: "The enemy general runs to Jael's tent, and he dies there. It is a hard story. It came out just as Deborah had said.",
-      old: [],
+      agree: "Sisera thought that he was safe there.",
+      old: [
+        ["jfb", "He took the drink and the cover \"as a pledge of his safety\"."],
+        ["clarke", "\"Her friendship increased his confidence and security.\""],
+      ],
     },
   ],
   5: [
@@ -182,7 +191,10 @@ export default {
   10: [
     { v: [1, 5], head: "Two quiet judges",
       text: "Tola and Jair led Israel for forty-five years. Not much is told about them, but quiet years are a gift.",
-      old: [],
+      old: [
+        ["clarke", "\"There was both peace and prosperity during the time that Jair governed Israel.\""],
+        ["mhenry", "Tola \"saved them from themselves, and guarded them against their enemies.\""],
+      ],
     },
     { v: [6, 18], head: "We have sinned",
       text: "The people have left God again. This time they say so, and they throw away their idols. God can't bear to see them hurting.",
@@ -221,7 +233,9 @@ export default {
     },
     { v: [8, 15], head: "Three more judges",
       text: "Ibzan, Elon and Abdon each lead Israel for a few years. The Bible tells us about their families and where they were buried.",
-      old: [],
+      old: [
+        ["clarke", "\"God was at work among them, though there were none to record the operations either of his hand or his Spirit.\""],
+      ],
     },
   ],
   13: [
@@ -310,7 +324,9 @@ export default {
   18: [
     { v: [1, 13], head: "Looking for a home",
       text: "The tribe of Dan never settled in the land that they were given. Now they look for an easier place, far to the north.",
-      old: [],
+      old: [
+        ["jfb", "He calls the answer they got \"delusive, and really as ambiguous as those of the heathen oracles.\""],
+      ],
     },
     { v: [14, 31], head: "Stolen gods",
       text: "The men of Dan take Micah's idols and his priest. A god that can be stolen can't help anyone. Then they attack a quiet town and live there.",
@@ -350,7 +366,9 @@ export default {
     },
     { v: [29, 48], head: "A sad victory",
       text: "Israel wins, but almost a whole tribe is gone. Nobody is cheering, because these were their own brothers.",
-      old: [],
+      old: [
+        ["clarke", "\"The crime of the men of Gibeah was great,\" but he finds \"no adequate cause for this relentless extermination\"."],
+      ],
     },
   ],
   21: [
@@ -364,7 +382,9 @@ export default {
     },
     { v: [16, 24], head: "Making it worse",
       text: "The people try to fix one wrong by doing another, and young women are taken from their homes. The Bible doesn't say that this was right.",
-      old: [],
+      old: [
+        ["mhenry", "When it was over, \"they quietly departed in God's peace, every man to his family.\""],
+      ],
     },
     { v: [25, 25], head: "No king",
       text: "Everyone did what seemed right to them. The book ends here, with people who need a good king. The next book tells about Ruth, whose family would give them one.",

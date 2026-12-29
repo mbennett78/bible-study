@@ -193,7 +193,10 @@ export default {
     },
     { v: [18, 29], head: "Even Noah made mistakes",
       text: "Noah drinks too much wine, and one of his sons is disrespectful. The words that Noah says are about Canaan's family. They have nothing to do with the color of anyone's skin, and it was wrong when people used them that way.",
-      old: [],
+      old: [
+        ["clarke", "\"It is very probable that this was the first time the wine was cultivated.\""],
+        ["mhenry", "Noah was \"overtaken in this fault\"."],
+      ],
     },
   ],
   10: [
@@ -204,6 +207,11 @@ export default {
     },
     { v: [21, 32], head: "Shem's family",
       text: "Abraham will come from this family. The list shows that all people belong to one big family.",
+      agree: "Shem's family is the one that Abraham's people come from.",
+      old: [
+        ["jfb", "He calls Eber \"the ancestor of the Hebrews.\""],
+        ["mhenry", "\"God's covenant-people, not only descended from Heber, but from him were called Hebrews.\""],
+      ],
     },
   ],
   11: [
@@ -216,7 +224,10 @@ export default {
     },
     { v: [10, 32], head: "On the way to Abram",
       text: "The list leads to Abram and his wife Sarai, who can't have children. God is about to do something big with them.",
-      old: [],
+      old: [
+        ["mhenry", "\"In God's choices, the last are often first and the first last.\""],
+        ["clarke", "He points out that the lists don't always go by age: \"Moses is mentioned before his elder brother Aaron.\""],
+      ],
     },
   ],
   12: [
@@ -259,7 +270,9 @@ export default {
   14: [
     { v: [1, 16], head: "Abram rescues Lot",
       text: "Four kings carry off the people of Sodom, and Lot too. Abram goes after them and brings everyone home.",
-      old: [],
+      old: [
+        ["mhenry", "\"There was a great deal of bravery in the enterprise itself.\""],
+      ],
     },
     { v: [17, 24], head: "A king who was also a priest",
       text: "Melchizedek brings out bread and wine and blesses Abram. Abram won't keep even a string from the king of Sodom.",
@@ -344,7 +357,9 @@ export default {
   19: [
     { v: [1, 14], head: "A dangerous city",
       text: "Two angels come to Sodom, and a crowd tries to hurt them. The angels tell Lot to take his family and leave.",
-      old: [],
+      old: [
+        ["jfb", "He thinks that Lot \"was gradually drawn in\" to the life of the city."],
+      ],
     },
     { v: [15, 29], head: "Don't look back",
       text: "Lot is slow to go, so the angels take him by the hand. The city is destroyed, and Lot's wife looks back.",
@@ -356,7 +371,9 @@ export default {
     },
     { v: [30, 38], head: "A sad ending",
       text: "This is a sad story about Lot and his daughters, and the Bible doesn't hide it. Two of Israel's neighbors, Moab and Ammon, came from this family. So did Ruth, who was from Moab.",
-      old: [],
+      old: [
+        ["clarke", "\"Had he still dwelt at Zoar,\" he says, it would probably never have happened."],
+      ],
     },
   ],
   20: [
@@ -424,7 +441,9 @@ export default {
     },
     { v: [20, 24], head: "News from home",
       text: "Abraham hears about his brother's family. One of the names is Rebekah, who will marry Isaac.",
-      old: [],
+      old: [
+        ["clarke", "From Buz, \"one of the friends of Job, is thought to have descended.\""],
+      ],
     },
   ],
   23: [
@@ -473,7 +492,10 @@ export default {
   25: [
     { v: [1, 18], head: "Goodbye to Abraham",
       text: "Abraham dies after a long life. Isaac and Ishmael bury him together.",
-      old: [],
+      old: [
+        ["clarke", "\"His hope was crowned.\""],
+        ["mhenry", "His life \"was not extorted from him, but he cheerfully resigned it.\""],
+      ],
     },
     { v: [19, 26], head: "Twins",
       text: "Rebekah's babies push each other even before they are born. Esau comes first, and Jacob is holding on to his heel.",
@@ -531,7 +553,11 @@ export default {
   28: [
     { v: [1, 9], head: "Sent away",
       text: "Isaac blesses Jacob again and sends him to his mother's family. Esau tries to please his parents too.",
-      old: [],
+      agree: "This time Isaac knows that it is Jacob, and he blesses him gladly.",
+      old: [
+        ["jfb", "He gives it \"now designedly, and with a cordial spirit.\""],
+        ["clarke", "Isaac \"voluntarily and cheerfully confirmed to him the blessing\"."],
+      ],
     },
     { v: [10, 22], head: "A stairway to heaven",
       text: "Jacob is alone and uses a stone for a pillow. In a dream he sees angels going up and down, and God promises to stay with him.",
@@ -682,7 +708,9 @@ export default {
     },
     { v: [20, 43], head: "Kings before Israel had one",
       text: "Edom had kings long before Israel did. God had promised that Esau's family would be a nation too.",
-      old: [],
+      old: [
+        ["mhenry", "Anah looked after donkeys and later became a chief. \"An honourable descent should not keep men from an honest employment.\""],
+      ],
     },
   ],
   37: [
@@ -851,11 +879,17 @@ export default {
     },
     { v: [8, 27], head: "Seventy people",
       text: "This is the list of the family that went to Egypt. When they leave, they'll be a nation.",
-      old: [],
+      old: [
+        ["jfb", "\"Add Joseph and his two sons, and Jacob the head of the clan, and the whole number amounts to seventy.\""],
+      ],
     },
     { v: [28, 34], head: "A long hug",
       text: "Joseph and his father see each other again after more than twenty years.",
-      old: [],
+      agree: "The meeting was full of joy, and full of tears.",
+      old: [
+        ["mhenry", "\"When he embraced his father he wept upon his neck a good while.\""],
+        ["jfb", "\"The interview was a most affecting one.\""],
+      ],
     },
   ],
   47: [
@@ -869,11 +903,16 @@ export default {
     },
     { v: [13, 26], head: "Hard years in Egypt",
       text: "The people sell their animals and their land to get food. Some readers feel uneasy about this part, and that's a fair thing to talk about.",
-      old: [],
+      old: [
+        ["mhenry", "\"He approved himself wise and good, both in his private and in his public capacity.\""],
+        ["clarke", "\"For this part of Joseph's conduct he certainly deserves high praise and no censure.\""],
+      ],
     },
     { v: [27, 31], head: "Take me home",
       text: "Jacob asks to be buried in Canaan with his family.",
-      old: [],
+      old: [
+        ["jfb", "Only one of his last wishes is told, \"but that one reveals his whole character.\""],
+      ],
     },
   ],
   48: [
@@ -919,7 +958,11 @@ export default {
   50: [
     { v: [1, 14], head: "A long trip home",
       text: "Joseph and the Egyptians cry for Jacob and take him back to Canaan.",
-      old: [],
+      agree: "Joseph showed how much he loved his father.",
+      old: [
+        ["jfb", "He went with him to the grave, \"a journey of three hundred miles.\""],
+        ["mhenry", "Joseph kissed him, \"so giving an affectionate farewell.\""],
+      ],
     },
     { v: [15, 21], head: "God meant it for good",
       text: "The brothers are scared that Joseph will pay them back now. He tells them that they meant to hurt him, but God used it for good.",

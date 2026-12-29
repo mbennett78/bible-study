@@ -11,7 +11,10 @@ export default {
     },
     { v: [8, 19], head: "Don't go along with them",
       text: "A father warns his son about people who say, \"Come with us,\" and want to get rich by hurting others. He says not to take even one step with them. They only end up hurting themselves.",
-      old: [],
+      old: [
+        ["jfb", "\"Men warned ought to escape danger as birds instinctively avoid visibly spread nets.\""],
+        ["mhenry", "\"Both the father and the mother must do all they can for the good education of their children.\""],
+      ],
     },
     { v: [20, 33], head: "Wisdom calls out",
       text: "Wisdom is pictured as a woman calling in the busy street. She'll teach anyone who listens. People who keep ignoring her will have to live with what they choose.",
@@ -182,7 +185,9 @@ export default {
     },
     { v: [13, 18], head: "The other invitation",
       text: "Foolishness calls out too, and she says that stolen things taste sweeter. She doesn't tell her guests how it ends.",
-      old: [],
+      old: [
+        ["mhenry", "Foolishness \"pretends it is very charming\", but \"Solomon tells us what the reckoning will be.\""],
+      ],
     },
   ],
   10: [
@@ -228,7 +233,11 @@ export default {
     },
     { v: [16, 23], head: "Kindness comes back",
       text: "When you're kind to others, it does you good too. When you're cruel, you hurt yourself. Being pretty isn't worth much without good sense.",
-      old: [],
+      agree: "Being kind to others does the kind person good too.",
+      old: [
+        ["mhenry", "The kind person \"has the pleasure of doing his duty\"."],
+        ["clarke", "\"No man can show an act of disinterested mercy without benefiting his own soul.\""],
+      ],
     },
     { v: [24, 31], head: "Give and grow",
       text: "Some people give a lot away and still have more. Others hold on tight and end up with less. Whoever waters others will be watered too.",
@@ -283,7 +292,10 @@ export default {
     },
     { v: [21, 25], head: "Loving enough to correct",
       text: "Good parents leave good things for their children and grandchildren. They also teach them right from wrong. Verse 24 talks about a rod, and the point is that love takes the time to correct.",
-      old: [],
+      old: [
+        ["clarke", "\"Well-gotten goods are permanent.\""],
+        ["mhenry", "\"He trains up his children to this, that they may leave it to their children.\""],
+      ],
     },
   ],
   14: [
@@ -333,7 +345,9 @@ export default {
     },
     { v: [18, 24], head: "The right word at the right time",
       text: "Someone who stays calm can stop a fight. Plans work better when you ask for advice. It feels good to say just the right thing when a person needs it.",
-      old: [],
+      old: [
+        ["clarke", "The lazy man's troubles \"are all the creatures of his own imagination\"."],
+      ],
     },
     { v: [25, 33], head: "Think first",
       text: "God looks after widows and hears the prayers of people who love Him. A good person thinks about how to answer. Being humble comes before being honored.",
@@ -355,7 +369,9 @@ export default {
     },
     { v: [10, 15], head: "Good kings",
       text: "A good king is honest and hates evil. The people are glad when he smiles, the way farmers are glad to see rain clouds.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let them be just, and rule in the fear of God.\""],
+      ],
     },
     { v: [16, 24], head: "Pride and a fall",
       text: "Pride comes right before a fall. Being humble is better than being rich with proud people. Kind words are like honey.",
@@ -384,7 +400,11 @@ export default {
     },
     { v: [10, 16], head: "Stop before it starts",
       text: "A fight is like a little leak in a dam. Stop it before the water comes pouring out.",
-      old: [],
+      agree: "A wise person can learn from a few gentle words.",
+      old: [
+        ["mhenry", "\"A gentle reproof will enter not only into the head, but into the heart of a wise man.\""],
+        ["gill", "A reproof given \"gently, kindly, and prudently\" reaches the heart."],
+      ],
     },
     { v: [17, 22], head: "A true friend",
       text: "A friend loves you all the time, even on your worst days. A happy heart is like medicine.",
@@ -404,7 +424,10 @@ export default {
   18: [
     { v: [1, 9], head: "Deep water",
       text: "A fool doesn't want to understand. He only wants to talk. His words get him into fights. Gossip tastes good to people, but it goes down deep and hurts.",
-      old: [],
+      old: [
+        ["clarke", "\"A slothful man neglects his work, and the materials go to ruin.\""],
+        ["mhenry", "A wise person's words water \"those about him, as the brooks do the low grounds.\""],
+      ],
     },
     { v: [10, 15], head: "A strong tower",
       text: "God is like a tall, strong tower that you can run to. Money only seems like a high wall. Listen to the whole story before you answer.",
@@ -453,7 +476,11 @@ export default {
     },
     { v: [24, 29], head: "Too lazy to eat",
       text: "Here's a funny one. A lazy man puts his hand in the dish and is too tired to lift it to his mouth! Then come warnings about being mean to your parents and telling lies.",
-      old: [],
+      agree: "He is so lazy that he hurts himself.",
+      old: [
+        ["mhenry", "\"His sin is his punishment.\""],
+        ["clarke", "He \"would rather starve than put himself to the trouble to eat.\""],
+      ],
     },
   ],
   20: [
@@ -680,7 +707,10 @@ export default {
     },
     { v: [19, 22], head: "Like looking in water",
       text: "You can see your face in still water, and you can see what someone is like by their heart. How a person acts when they're praised shows a lot about them.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let a man examine his own conscience, his thoughts, affections, and intentions.\""],
+        ["clarke", "\"All men's hearts are pretty nearly alike.\""],
+      ],
     },
     { v: [23, 27], head: "Take care of what you have",
       text: "Know how your sheep and goats are doing. If you care for them, they'll give you milk and wool.",
@@ -764,7 +794,9 @@ export default {
     },
     { v: [18, 23], head: "Things to wonder at",
       text: "He can't get over how an eagle flies, how a snake moves on a rock, how a ship sails and how two people fall in love.",
-      old: [],
+      old: [
+        ["gill", "These things \"were above his reach and comprehension\"."],
+      ],
     },
     { v: [24, 33], head: "Small but smart",
       text: "Ants, rock badgers, locusts and lizards are little, and they're very wise. If you've been showing off, stop and put your hand over your mouth.",

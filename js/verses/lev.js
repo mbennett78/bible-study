@@ -49,7 +49,11 @@ export default {
     },
     { v: [13, 26], head: "The whole group, or a ruler",
       text: "The same is true for everyone together, and for someone in charge. Nobody is too important to say sorry.",
-      old: [],
+      agree: "Leaders answer to God just as everyone else does.",
+      old: [
+        ["clarke", "A ruler here means anyone \"who held any kind of political dignity among the people\"."],
+        ["mhenry", "\"Those who have power to call others to account are themselves accountable to the ruler of rulers.\""],
+      ],
     },
     { v: [27, 35], head: "An ordinary person",
       text: "Again and again the chapter says, \"and he will be forgiven.\" God wants to forgive.",
@@ -70,7 +74,9 @@ export default {
     },
     { v: [14, 19], head: "Pay back a little extra",
       text: "If you take something that belongs to God, you give it back and add a fifth.",
-      old: [],
+      old: [
+        ["clarke", "The person had to \"make restitution for the wrong he had done\"."],
+      ],
     },
   ],
   6: [
@@ -91,7 +97,9 @@ export default {
     },
     { v: [14, 30], head: "Rules for the priests",
       text: "The priests eat a part of some offerings, and they treat them with care.",
-      old: [],
+      old: [
+        ["clarke", "\"Our gratitude for the innumerable mercies of God should be perpetual.\""],
+      ],
     },
   ],
   7: [
@@ -195,7 +203,10 @@ export default {
     },
     { v: [47, 59], head: "Mold on clothes",
       text: "Clothes with a spreading spot are checked, washed or burned.",
-      old: [],
+      old: [
+        ["mhenry", "\"The garment suspected to be tainted was not to be burnt immediately.\""],
+        ["jfb", "\"It is well known that infectious diseases\" can be \"carried by the clothes.\""],
+      ],
     },
   ],
   14: [
@@ -210,7 +221,9 @@ export default {
     },
     { v: [33, 57], head: "Trouble in a house",
       text: "A house with mold is checked, scraped and cleaned, and torn down only if nothing else works.",
-      old: [],
+      old: [
+        ["mhenry", "He draws a lesson for homes: \"the same care should we take to reform whatever is amiss in our families\"."],
+      ],
     },
   ],
   15: [
@@ -346,7 +359,11 @@ export default {
   22: [
     { v: [1, 16], head: "Treat holy things with care",
       text: "Priests wait until they are clean before they eat the holy food. They share it with everyone in their home.",
-      old: [],
+      agree: "God's holy things are to be treated with care.",
+      old: [
+        ["mhenry", "\"The more we have to lose of comfort and honour by our defilement, the more careful we should be to preserve our purity.\""],
+        ["jfb", "Careless use of them \"tends to dishonor the name\" of God."],
+      ],
     },
     { v: [17, 33], head: "Bring your best",
       text: "An offering shouldn't be an animal nobody wants. It should be a good one. There is kindness here too: a mother animal and her baby aren't killed on the same day.",
@@ -372,7 +389,9 @@ export default {
     },
     { v: [23, 32], head: "Trumpets and the Day of Atonement",
       text: "Trumpets call everyone together, and then comes the most serious day of the year.",
-      old: [],
+      old: [
+        ["mhenry", "\"On that day God spoke peace unto his people.\""],
+      ],
     },
     { v: [33, 44], head: "A week in little shelters",
       text: "Families live in shelters made of branches for a week. It helps them to remember how God took care of them in the desert.",
@@ -392,13 +411,19 @@ export default {
     },
     { v: [10, 23], head: "The same law for everyone",
       text: "A man curses God's name, and he is put to death. It's a hard story. The law treats the newcomer and the Israelite the same way.",
-      old: [],
+      old: [
+        ["clarke", "For anyone who keeps the laws, \"his person and property are as sacred in the sight of justice as the person and property of the prince.\""],
+      ],
     },
   ],
   25: [
     { v: [1, 7], head: "A rest for the land",
       text: "Every seventh year the fields rest. Everybody can eat what grows by itself, and the animals can too.",
-      old: [],
+      agree: "The rest was good for the land, and good for the people.",
+      old: [
+        ["mhenry", "\"They were taught to consider how the poor lived.\""],
+        ["jfb", "\"This year of rest was to invigorate the productive powers of the land.\""],
+      ],
     },
     { v: [8, 22], head: "The year of Jubilee",
       text: "Every fifty years families get their land back, and servants go free. God promises that there will be enough food.",
@@ -432,7 +457,9 @@ export default {
     },
     { v: [14, 39], head: "If you turn away",
       text: "The warnings get stronger each time. God gives them many chances to come back.",
-      old: [],
+      old: [
+        ["mhenry", "He notes the way back that was always open: \"God had provided sacrifices for those.\""],
+      ],
     },
     { v: [40, 46], head: "God doesn't give up",
       text: "Even then, if they tell Him they're sorry, He will remember His promise.",
@@ -454,7 +481,11 @@ export default {
     },
     { v: [26, 34], head: "The tenth part",
       text: "A tenth of the crops and animals belongs to God. The book ends where it began, with gifts that show we love Him.",
-      old: [],
+      agree: "Giving a tenth is older than this law.",
+      old: [
+        ["mhenry", "Tithes \"were paid for the service of God before the law, as appears by Abraham's payment of them\"."],
+        ["jfb", "The law gave God's approval \"to an ancient usage\"."],
+      ],
     },
   ],
 };

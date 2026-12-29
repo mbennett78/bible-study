@@ -1601,7 +1601,11 @@ export default {
     },
     { v: [7, 9], head: "Words that are hard to read",
       text: "The last lines are full of pain and anger, because awful things were done to their own children. The Bible lets us hear it. It doesn't tell us to do it, and Jesus teaches us to love our enemies.",
-      old: [],
+      agree: "The writer leaves the punishing to God.",
+      old: [
+        ["jfb", "He puts it down to \"God's righteous judgment, and not the passions of the chafed Israelites\"."],
+        ["mhenry", "\"Far be it from us to avenge ourselves.\""],
+      ],
     },
   ],
   138: [

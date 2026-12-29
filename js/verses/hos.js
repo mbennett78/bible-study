@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 1], head: "God speaks to Hosea",
       text: "Hosea lives in the northern kingdom of Israel. God gives him a message of love, for people who have forgotten God.",
-      old: [],
+      old: [
+        ["gill", "Hosea's name \"is the same with Joshua and Jesus, and signifies a saviour\"."],
+      ],
     },
     { v: [2, 9], head: "A family with a message",
       text: "God tells Hosea to marry Gomer, who won't be faithful to him. Their three children get names that are messages to Israel. The saddest one means \"not my people.\"",

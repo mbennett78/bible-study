@@ -270,7 +270,9 @@ export default {
     },
     { v: [18, 22], head: "Be fair",
       text: "\"Pursue justice, and justice alone.\" A judge can't take a gift to change his mind.",
-      old: [],
+      old: [
+        ["gill", "Judges were to rule \"according to the laws of God, and the rules of justice and equity.\""],
+      ],
     },
   ],
   17: [
@@ -347,7 +349,9 @@ export default {
   21: [
     { v: [1, 14], head: "When nobody knows who did it",
       text: "If someone is found dead, the nearest town has to take it seriously. A woman taken in war is given time to cry and can't be sold as a slave.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those that escaped punishment from men will lie under the righteous judgment of God.\""],
+      ],
     },
     { v: [15, 23], head: "Hard family laws",
       text: "The oldest son is treated fairly, even if his mother isn't the favorite wife. The law about a rebel son needs the whole town's leaders, so an angry parent can't decide alone. Paul uses the last verse to talk about the cross (Galatians 3:13).",
@@ -367,7 +371,9 @@ export default {
     },
     { v: [13, 30], head: "Marriage laws",
       text: "These laws come from a very different time, and some are hard to read. They punish a man who lies about his wife or who attacks a woman, and they say plainly that she did nothing wrong (22:26).",
-      old: [],
+      old: [
+        ["mhenry", "\"The nearer any are in relation to us the greater sin it is to belie them and blemish their reputation.\""],
+      ],
     },
   ],
   23: [
@@ -388,7 +394,9 @@ export default {
   24: [
     { v: [1, 5], head: "Marriage and divorce",
       text: "If a man sent his wife away, he had to give her a written paper. Jesus says that this law was given because hearts were hard (Matthew 19:8). A new husband gets a year at home.",
-      old: [],
+      old: [
+        ["mhenry", "\"It was not sufficient to say that he did not like her, or that he liked another better.\""],
+      ],
     },
     { v: [6, 22], head: "Look out for people",
       text: "Don't take what someone needs to live. Pay workers the same day. Leave some grain for people who are hungry.",
@@ -436,7 +444,9 @@ export default {
     },
     { v: [11, 26], head: "\"Amen\"",
       text: "Two groups stand on two mountains. The people say \"Amen\" to warnings about secret wrongs, such as cheating a blind person.",
-      old: [],
+      old: [
+        ["mhenry", "He thinks that if this scene \"would not make a deep impression upon them\", nothing would."],
+      ],
     },
   ],
   28: [
@@ -494,7 +504,9 @@ export default {
     },
     { v: [14, 30], head: "A song to remember",
       text: "God knows that the people will turn away. He gives Moses a song, because songs are hard to forget.",
-      old: [],
+      old: [
+        ["mhenry", "\"Though we read the word in private, we must not think it needless to hear it read in public.\""],
+      ],
     },
   ],
   32: [

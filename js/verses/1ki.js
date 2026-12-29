@@ -16,6 +16,10 @@ export default {
     },
     { v: [38, 53], head: "Long live King Solomon!",
       text: "Solomon rides on David's own mule, and the crowd cheers so loudly that the ground shakes. Adonijah is afraid, and Solomon lets him go home.",
+      old: [
+        ["mhenry", "Solomon \"was not forced upon them, but cheerfully accepted by them.\""],
+        ["jfb", "\"The wicked and ambitious plot they had assembled to execute was dissipated.\""],
+      ],
     },
   ],
   2: [
@@ -77,13 +81,18 @@ export default {
     },
     { v: [13, 18], head: "Many workers",
       text: "Thousands of men cut wood and stone. Solomon made people do this work, and later they were unhappy about it.",
-      old: [],
+      old: [
+        ["mhenry", "\"Great men ought to consider that their servants must rest as well as they.\""],
+      ],
     },
   ],
   6: [
     { v: [1, 13], head: "Building God's house",
       text: "The temple goes up quietly. The stones are cut far away, so nobody hears a hammer. God tells Solomon that listening to Him matters more than the building.",
-      old: [],
+      old: [
+        ["clarke", "He asks if the quiet is a picture of how \"the souls of men are to be prepared here for that place of blessedness\"."],
+        ["mhenry", "\"It was to be the temple of God of peace, and therefore no iron tool must be heard in it.\""],
+      ],
     },
     { v: [14, 38], head: "Gold everywhere",
       text: "The inside is covered with cedar and gold, with angels, palm trees and flowers. It takes seven years.",
@@ -137,7 +146,9 @@ export default {
     },
     { v: [10, 28], head: "Towns, workers and ships",
       text: "Solomon gives Hiram some towns that he doesn't like. He builds cities and sends ships to bring back gold.",
-      old: [],
+      old: [
+        ["clarke", "\"Either Hiram did not accept them,\" or he later \"restored them to Solomon.\""],
+      ],
     },
   ],
   10: [
@@ -151,7 +162,9 @@ export default {
     },
     { v: [14, 29], head: "So much gold",
       text: "Solomon gets richer and richer. God had warned kings not to collect gold and horses (Deuteronomy 17), so this is a warning sign too.",
-      old: [],
+      old: [
+        ["mhenry", "He remembers that Solomon, in Ecclesiastes, \"so much exposed the folly of hoarding\"."],
+      ],
     },
   ],
   11: [
@@ -243,7 +256,11 @@ export default {
     },
     { v: [21, 34], head: "Ahab and Jezebel",
       text: "Omri builds the city of Samaria. His son Ahab marries Jezebel, builds a temple for Baal, and does more wrong than any king before him.",
-      old: [],
+      agree: "These kings led the people into worshiping idols.",
+      old: [
+        ["mhenry", "Ahab is introduced \"as the worst of all the kings\"."],
+        ["clarke", "Omri \"led the people to idolatry by precept and example.\""],
+      ],
     },
   ],
   17: [
@@ -371,7 +388,10 @@ export default {
     },
     { v: [29, 40], head: "An arrow finds Ahab",
       text: "Ahab wears a disguise, but an arrow hits him anyway. What the prophets said comes true.",
-      old: [],
+      old: [
+        ["clarke", "\"Probably he had heard of the orders given by Ben-hadad to his thirty-two captains.\""],
+        ["mhenry", "He knew that \"it must be the shepherd (so Micaiah had foretold)\" who would fall."],
+      ],
     },
     { v: [41, 53], head: "Two very different kings",
       text: "Jehoshaphat mostly does what is right. His ships break before they sail. Ahab's son is just like his father.",

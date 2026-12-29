@@ -120,6 +120,9 @@ export default {
     },
     { v: [20, 31], head: "Sand can stop the sea",
       text: "God set the sand as a line that the ocean can't cross. The sea obeys Him, but His people don't. They cheat orphans, and they like it when prophets lie to them.",
+      old: [
+        ["mhenry", "\"The revolting heart will produce a revolting life.\""],
+      ],
     },
   ],
   6: [
@@ -169,7 +172,9 @@ export default {
     },
     { v: [29, 34], head: "The saddest valley",
       text: "Some people were doing something terrible to their own children in the name of a false god. God says that it never even came into His mind. The happy sounds of weddings will stop.",
-      old: [],
+      old: [
+        ["mhenry", "\"The heart is the place which God has chosen to put his name there.\""],
+      ],
     },
   ],
   8: [
@@ -419,7 +424,11 @@ export default {
     },
     { v: [13, 17], head: "Off the road",
       text: "Snow stays on the mountains of Lebanon, and cold streams keep flowing. God's people aren't steady like that. They've left the good road.",
-      old: [],
+      agree: "Leaving God makes no sense when he has been so good to them.",
+      old: [
+        ["jfb", "\"Israel forsook the true God for foreign false gods.\""],
+        ["clarke", "\"Would any man in his senses abandon a farm that was always watered by the melted snows of Lebanon?\""],
+      ],
     },
     { v: [18, 23], head: "Mean words",
       text: "People plan to hurt Jeremiah with their words. He's angry, and he tells God exactly how he feels.",
@@ -483,7 +492,9 @@ export default {
   22: [
     { v: [1, 12], head: "What a king is for",
       text: "Jeremiah tells the king to protect strangers, orphans and widows. That's what makes a palace strong. King Shallum has been taken away and won't come home.",
-      old: [],
+      old: [
+        ["mhenry", "Rulers \"must be ministers of God for good.\""],
+      ],
     },
     { v: [13, 23], head: "A palace built on unfairness",
       text: "King Jehoiakim builds himself a big house and doesn't pay his workers. His father Josiah helped the poor, and God says, \"Is this not what it means to know Me?\"",
@@ -524,7 +535,10 @@ export default {
     },
     { v: [33, 40], head: "Stop joking about it",
       text: "People make fun of Jeremiah by asking for his \"burden.\" God tells them to stop, because they've twisted His words.",
-      old: [],
+      old: [
+        ["clarke", "He says that the word can mean \"burden, oracle, prophetic discourse\"."],
+        ["gill", "They used the word to tease him, \"as if he was always a bringer of evil tidings\"."],
+      ],
     },
   ],
   24: [
@@ -558,6 +572,9 @@ export default {
     },
     { v: [30, 38], head: "A roar like a lion",
       text: "God's voice is like a lion's roar. The leaders who should have been shepherds have nowhere to run.",
+      old: [
+        ["jfb", "\"God shows the whole world\" that his judgment is right."],
+      ],
     },
   ],
   26: [
@@ -800,7 +817,11 @@ export default {
     },
     { v: [27, 32], head: "Start again",
       text: "You can burn paper, but you can't burn what God has said. Jeremiah and Baruch write it all again, and they add even more.",
-      old: [],
+      agree: "A king can burn a scroll, but he can't stop what God has said.",
+      old: [
+        ["clarke", "\"God inspired the prophet with the same matter that he had given him before.\""],
+        ["mhenry", "\"Enemies may prevail to burn many a Bible, but they cannot abolish the word of God.\""],
+      ],
     },
   ],
   37: [
@@ -1007,7 +1028,9 @@ export default {
     },
     { v: [7, 22], head: "Edom",
       text: "Edom lived up in the rocky cliffs and felt safe there, like an eagle in its nest. God says that He'll bring it down. In the middle of that He says to leave the orphans and widows with Him.",
-      old: [],
+      old: [
+        ["clarke", "\"Widows and orphans are the peculiar care of God.\""],
+      ],
     },
     { v: [23, 33], head: "Damascus and the desert people",
       text: "Damascus is worried, like a stormy sea. The desert tribes of Kedar, with their tents and camels, have to run too.",
@@ -1074,7 +1097,11 @@ export default {
     },
     { v: [59, 64], head: "A scroll in the river",
       text: "Jeremiah sends a scroll to Babylon with a man named Seraiah. He's to read it aloud, tie a stone to it and throw it in the river. Babylon will sink like that stone.",
-      old: [],
+      agree: "The words on the scroll came from God.",
+      old: [
+        ["mhenry", "Seraiah carried it so \"that he might give it to all whom it might concern.\""],
+        ["jfb", "\"Not merely Jeremiah or any man is the author of this prophecy.\""],
+      ],
     },
   ],
   52: [

@@ -46,7 +46,11 @@ export default {
     },
     { v: [40, 51], head: "One for one",
       text: "Every Levite takes the place of a firstborn son. There are 273 more sons than Levites, so money is given for them.",
-      old: [],
+      agree: "The Levites belong to God in a special way.",
+      old: [
+        ["mhenry", "\"When we give ourselves to God, all we have passes\" to him too."],
+        ["gill", "They were God's \"in a special manner\", \"being devoted to his service.\""],
+      ],
     },
   ],
   4: [
@@ -75,7 +79,11 @@ export default {
     },
     { v: [11, 31], head: "A hard law about jealousy",
       text: "This is a law for a husband who suspected his wife but had no proof. It's painful to read. It did take the decision out of an angry husband's hands and leave it with God. The water had only dust and ink in it, so it wouldn't hurt anyone by itself.",
-      old: [],
+      agree: "The answer was left to God.",
+      old: [
+        ["mhenry", "It was \"a religious appeal to the omniscience and justice of God.\""],
+        ["clarke", "A trial like this \"always signified an appeal to the immediate interposition of God\"."],
+      ],
     },
   ],
   6: [
@@ -154,7 +162,9 @@ export default {
   10: [
     { v: [1, 10], head: "Silver trumpets",
       text: "Two trumpets call the people to gather, to move, to fight and to celebrate.",
-      old: [],
+      old: [
+        ["mhenry", "Even here Moses waited for God's directions, though \"his own reason might teach him the conveniency of trumpets\"."],
+      ],
     },
     { v: [11, 36], head: "On the road at last",
       text: "After almost a year at Sinai, they set out. Moses asks his wife's family to come along too, and he prays each time the ark moves.",
@@ -204,7 +214,10 @@ export default {
   13: [
     { v: [1, 24], head: "Twelve spies",
       text: "One man from each tribe goes to look at the land. They bring back a bunch of grapes so big that two men carry it.",
-      old: [],
+      old: [
+        ["mhenry", "\"They would not take God's word that it was a good land.\""],
+        ["gill", "The spies \"were unnecessary, if they would have fully trusted in the Lord\"."],
+      ],
     },
     { v: [25, 33], head: "Good land, big people",
       text: "They all agree that the land is good. Ten men are afraid, but Caleb says, \"We must go up.\"",
@@ -240,11 +253,17 @@ export default {
   15: [
     { v: [1, 21], head: "When you come into the land",
       text: "Right after that sad story, God says \"when you enter the land.\" He still means to take them there.",
-      old: [],
+      old: [
+        ["mhenry", "He says that it was right for God's table to be \"furnished with bread as well as flesh\"."],
+      ],
     },
     { v: [22, 36], head: "By accident and on purpose",
       text: "There is forgiveness for mistakes. Then comes a hard story about a man who broke the Sabbath.",
-      old: [],
+      agree: "A mistake and an act of defiance aren't the same thing.",
+      old: [
+        ["mhenry", "It is \"to sin designedly against God's will and glory.\""],
+        ["jfb", "The one who sins on purpose \"sets Him at open defiance and dishonors His majesty.\""],
+      ],
     },
     { v: [37, 41], head: "Tassels",
       text: "Blue threads on their clothes helped the people to remember God's words.",
@@ -400,7 +419,11 @@ export default {
     },
     { v: [52, 65], head: "Fair shares",
       text: "Bigger tribes will get more land. Of all the grown men who left Egypt, only Caleb and Joshua are still here.",
-      old: [],
+      agree: "The shares were fair, and God was the one who gave them.",
+      old: [
+        ["gill", "\"The people were certain that the disposition and division of the land was of God.\""],
+        ["mhenry", "\"The general rule of equity\" is \"that to many he should give more, and to few he should give less\"."],
+      ],
     },
   ],
   27: [
@@ -487,7 +510,9 @@ export default {
     },
     { v: [28, 42], head: "They get their land",
       text: "Moses agrees, and they build towns there for their families.",
-      old: [],
+      old: [
+        ["mhenry", "Moses \"gave it to them for a possession.\""],
+      ],
     },
   ],
   33: [
@@ -501,7 +526,11 @@ export default {
     },
     { v: [50, 56], head: "Ready to go in",
       text: "God tells them to clear out the idols, or they will have trouble later.",
-      old: [],
+      agree: "What they won't clear away will go on troubling them.",
+      old: [
+        ["jfb", "He turns it to our own sins: \"That spiritual enemy must be eradicated from our nature.\""],
+        ["mhenry", "\"That which we are willing should tempt us we shall find will vex us.\""],
+      ],
     },
   ],
   34: [

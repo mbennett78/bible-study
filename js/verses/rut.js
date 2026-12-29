@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 5], head: "A very hard time",
       text: "A family leaves Bethlehem because there is no food. In Moab, Naomi loses her husband and both of her sons.",
-      old: [],
+      old: [
+        ["jfb", "He explains the names: Naomi means \"fair or pleasant\"."],
+      ],
     },
     { v: [6, 15], head: "Go back home",
       text: "Naomi hears that there is food at home again. She tells her sons' wives to stay with their own families, and she prays for God to be kind to them.",
@@ -56,7 +58,10 @@ export default {
   3: [
     { v: [1, 9], head: "Ruth asks for help",
       text: "Naomi has a plan. Ruth goes to Boaz at night and asks him to take care of her as family. This was how someone could ask for marriage.",
-      old: [],
+      old: [
+        ["clarke", "He thinks that \"probably Naomi knew more than she revealed to her daughter-in-law.\""],
+        ["mhenry", "\"Neither our laws nor our times are the same that were then.\""],
+      ],
     },
     { v: [10, 18], head: "A good man keeps his word",
       text: "Boaz is careful to protect Ruth's good name. He promises to do what is right, and Naomi knows that he won't wait.",

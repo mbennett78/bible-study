@@ -8,7 +8,9 @@ export default {
     },
     { v: [28, 54], head: "Abraham's bigger family",
       text: "Ishmael's and Esau's families are here too. God didn't forget them.",
-      old: [],
+      old: [
+        ["mhenry", "God keeps an account of his people and \"knows them by name\"."],
+      ],
     },
   ],
   2: [
@@ -30,7 +32,9 @@ export default {
   4: [
     { v: [1, 8], head: "More names from Judah",
       text: "These families lived in many towns, and most of them were ordinary people.",
-      old: [],
+      old: [
+        ["jfb", "He says that \"sons of Judah\" here means \"the descendants,\" since most of these people came much later."],
+      ],
     },
     { v: [9, 10], head: "Jabez prays",
       text: "Jabez's name sounds like the word for pain. He asks God to bless him and keep him from harm, and God says yes.",
@@ -48,7 +52,9 @@ export default {
     },
     { v: [24, 43], head: "Simeon's family",
       text: "Simeon's family was small. They looked for good grass for their sheep.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those whom God increases ought to be thankful, though they see others that are more increased.\""],
+      ],
     },
   ],
   5: [
@@ -102,7 +108,9 @@ export default {
     },
     { v: [35, 44], head: "Saul's family again",
       text: "This list gets us ready for the next chapter.",
-      old: [],
+      old: [
+        ["gill", "He calls this \"a repetition of the ancestors and posterity of Saul king of Israel\"."],
+      ],
     },
   ],
   10: [
@@ -117,7 +125,9 @@ export default {
   11: [
     { v: [1, 9], head: "David's city",
       text: "All Israel makes David king, and he takes Jerusalem. God is with him.",
-      old: [],
+      old: [
+        ["jfb", "\"David built a new town to the north of the old one on Mount Zion.\""],
+      ],
     },
     { v: [10, 47], head: "David's brave men",
       text: "Three of them risk their lives to bring David a drink of water. He pours it out for God, because it cost them so much.",
@@ -242,7 +252,11 @@ export default {
     },
     { v: [18, 30], head: "He pays full price",
       text: "Ornan offers his land for free. David pays for it, because he won't give God something that cost him nothing. God answers with fire.",
-      old: [],
+      agree: "David was sorry, and God stopped the sickness.",
+      old: [
+        ["gill", "\"David saw that the Lord had answered him in the threshing floor.\""],
+        ["mhenry", "When David repented, God \"ordered the destroying angel to stay his hand and sheath his sword\"."],
+      ],
     },
   ],
   22: [
@@ -311,7 +325,10 @@ export default {
     },
     { v: [11, 21], head: "The plans",
       text: "David hands over the plans for the temple. He says to be brave and get to work, because God won't leave.",
-      old: [],
+      old: [
+        ["gill", "He likens it to how \"God showed to Moses the pattern of the tabernacle in the mount\"."],
+        ["mhenry", "David gave Solomon the plan so \"that he might know what to provide and might go by a certain rule.\""],
+      ],
     },
   ],
   29: [
@@ -327,7 +344,9 @@ export default {
     },
     { v: [21, 30], head: "A good long life",
       text: "Solomon is king now. David dies old and honored.",
-      old: [],
+      old: [
+        ["mhenry", "\"In token of their joy in God, and communion with him, they feasted.\""],
+      ],
     },
   ],
 };

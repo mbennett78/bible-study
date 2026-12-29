@@ -100,7 +100,9 @@ export default {
   8: [
     { v: [1, 20], head: "Who is coming?",
       text: "Ezra makes a list of the families and sees that no Levites have come. He sends for some.",
-      old: [],
+      old: [
+        ["mhenry", "\"Some went up from them at that time, more went up now, as God inclined their hearts.\""],
+      ],
     },
     { v: [21, 36], head: "No soldiers",
       text: "Ezra had told the king that God takes care of His people, so he is embarrassed to ask for guards. They fast and pray instead, and they arrive safely with all the gold.",

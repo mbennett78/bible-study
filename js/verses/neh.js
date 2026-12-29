@@ -157,7 +157,9 @@ export default {
   12: [
     { v: [1, 26], head: "Priests and Levites",
       text: "These are the names of the people who led the worship, from father to son.",
-      old: [],
+      old: [
+        ["mhenry", "\"As one generation of ministers passes away, another comes.\""],
+      ],
     },
     { v: [27, 47], head: "Two choirs on the wall",
       text: "Two choirs walk around the top of the wall in opposite directions. They are so loud and happy that people hear them far away.",

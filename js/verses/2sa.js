@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 16], head: "The news",
       text: "A man says that he killed Saul, and he hopes for a reward. David tears his clothes and cries. He never wanted Saul to die.",
-      old: [],
+      old: [
+        ["clarke", "He thinks that the man told a lie about killing Saul, \"merely to ingratiate himself with David.\""],
+      ],
     },
     { v: [17, 27], head: "A song for Saul and Jonathan",
       text: "David sings about how brave they were. He says only good things about Saul, and he misses Jonathan very much.",
@@ -34,7 +36,11 @@ export default {
   3: [
     { v: [1, 21], head: "Abner changes sides",
       text: "Saul's general quarrels with his king. He offers to bring all Israel to David.",
-      old: [],
+      agree: "Abner had known all along that God promised the kingdom to David.",
+      old: [
+        ["clarke", "\"Why did he not do this before, when he knew that God had given the kingdom to David?\""],
+        ["gill", "\"Abner knew of the promise and oath of God respecting this matter.\""],
+      ],
     },
     { v: [22, 39], head: "Joab gets even",
       text: "Joab kills Abner because Abner had killed his brother. David had nothing to do with it. He walks behind the body and cries, and everyone can see that he means it.",
@@ -179,7 +185,9 @@ export default {
     },
     { v: [26, 31], head: "The war ends",
       text: "Joab wins the long war and lets David finish it.",
-      old: [],
+      old: [
+        ["mhenry", "He sees it as a sign \"that God did not deal with David according to his sins.\""],
+      ],
     },
   ],
   13: [
@@ -192,7 +200,11 @@ export default {
     },
     { v: [23, 39], head: "Absalom gets even",
       text: "Tamar's brother Absalom waits two years, and then he has Amnon killed. He runs away, and David misses him every day.",
-      old: [],
+      agree: "Absalom hid his anger and waited.",
+      old: [
+        ["mhenry", "\"In time his hatred ripened to this, that he would be no less than the death of him.\""],
+        ["clarke", "\"He had disguised his resentment so well before.\""],
+      ],
     },
   ],
   14: [
@@ -235,7 +247,10 @@ export default {
     },
     { v: [15, 23], head: "In Jerusalem",
       text: "Absalom takes over the palace and does something shameful to show that he is king. David's friend Hushai is there in secret to help David.",
-      old: [],
+      old: [
+        ["mhenry", "Absalom \"consults not the ark, though he has that with him.\""],
+        ["clarke", "\"Hushai meant in his heart that God and all the people of Israel had chosen David.\""],
+      ],
     },
   ],
   17: [
@@ -270,7 +285,11 @@ export default {
   19: [
     { v: [1, 15], head: "Back to being king",
       text: "Joab tells David that his sadness makes his soldiers feel that they did something wrong. David gets up and goes to them.",
-      old: [],
+      agree: "Joab was right that the king had to go to his people, and wrong in how he said it.",
+      old: [
+        ["jfb", "He spoke in a way \"that ill became a subject to show towards his king.\""],
+        ["clarke", "\"Joab's firm reproof was necessary to arouse him to a sense of his duty to his people.\""],
+      ],
     },
     { v: [16, 43], head: "People he meets on the way home",
       text: "David forgives Shimei, hears from Mephibosheth, and thanks an old man named Barzillai. The tribes start to argue again.",
@@ -284,7 +303,9 @@ export default {
   20: [
     { v: [1, 13], head: "Trouble again",
       text: "Sheba tells the people to leave David. On the way to stop him, Joab kills another general, his own cousin.",
-      old: [],
+      old: [
+        ["mhenry", "\"We must not think it strange, while we are in this world, if the end of one trouble be the beginning of another.\""],
+      ],
     },
     { v: [14, 26], head: "A wise woman saves her town",
       text: "Joab is about to break down a city wall. A wise woman talks to him, the trouble ends, and the city is safe.",
@@ -305,7 +326,9 @@ export default {
     },
     { v: [15, 22], head: "David is getting old",
       text: "David gets too tired in battle, and his men won't let him fight any more. They finish off the last of the giants.",
-      old: [],
+      old: [
+        ["mhenry", "David's \"will was good, and he hoped he could do as at other\" times."],
+      ],
     },
   ],
   22: [
@@ -319,7 +342,9 @@ export default {
     },
     { v: [21, 51], head: "My lamp",
       text: "God lights up the dark, makes David's feet steady, and is kind to him. David wants every nation to know.",
-      old: [],
+      old: [
+        ["mhenry", "\"Though he was bred up to the crook, he was well instructed in the arts of war.\""],
+      ],
     },
   ],
   23: [

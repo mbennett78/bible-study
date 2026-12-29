@@ -41,7 +41,11 @@ export default {
   3: [
     { v: [1, 8], head: "A time for everything",
       text: "There's a time to cry and a time to laugh, a time to plant and a time to pick. Life has all kinds of days, and God knows about every one.",
-      old: [],
+      agree: "God is over all the times of our lives.",
+      old: [
+        ["mhenry", "Each season is \"determined by a supreme power\"."],
+        ["clarke", "God \"has determined particular things and operations to particular times.\""],
+      ],
     },
     { v: [9, 15], head: "God makes things beautiful",
       text: "God makes everything beautiful at the right time. He put forever in our hearts, so we want more than this world has. We can't see all that He's doing.",

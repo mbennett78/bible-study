@@ -8,7 +8,10 @@ export default {
     },
     { v: [14, 17], head: "Horses and gold",
       text: "Solomon gets very rich.",
-      old: [],
+      old: [
+        ["jfb", "\"His passion for horses was greater than that of any Israelitish monarch before or after him.\""],
+        ["mhenry", "\"We should endeavor to excel those that went before us in goodness rather than in grandeur.\""],
+      ],
     },
   ],
   2: [
@@ -58,7 +61,9 @@ export default {
   7: [
     { v: [1, 10], head: "Fire and singing",
       text: "Fire comes down, and the people bow and sing that God's love lasts forever.",
-      old: [],
+      old: [
+        ["gill", "The people \"worshipped him by praising him\"."],
+      ],
     },
     { v: [11, 22], head: "If my people pray",
       text: "God promises that if His people are humble, pray and turn back to Him, He will hear and forgive. Christians love this promise. It was made to Israel first.",
@@ -369,7 +374,11 @@ export default {
     },
     { v: [21, 25], head: "Amon",
       text: "Amon does wrong like his father, but he is never sorry.",
-      old: [],
+      agree: "He copied the worst of his father, and not the best.",
+      old: [
+        ["mhenry", "\"He did as Manasseh had done in the days of his apostasy.\""],
+        ["clarke", "\"He copies his father's vices, but not his repentance.\""],
+      ],
     },
   ],
   34: [

@@ -21,7 +21,9 @@ export default {
   2: [
     { v: [1, 7], head: "Rahab hides the spies",
       text: "Joshua sends two men to Jericho. Rahab hides them on her roof and sends the king's men the other way.",
-      old: [],
+      old: [
+        ["mhenry", "\"Joshua is sure he has God with him, and yet sends men before him.\""],
+      ],
     },
     { v: [8, 14], head: "What Rahab believes",
       text: "Rahab has heard what God did at the Red Sea. She says that He is God in heaven and on earth, and she asks for her family to be safe.",
@@ -86,7 +88,9 @@ export default {
   5: [
     { v: [1, 9], head: "A fresh start",
       text: "The people at last keep the sign of God's promise to Abraham. God says that He has rolled away the shame of Egypt.",
-      old: [],
+      old: [
+        ["mhenry", "Israel was \"a formidable body, and much more so when God was its head\"."],
+      ],
     },
     { v: [10, 12], head: "The manna stops",
       text: "They keep the Passover and eat food grown in the new land. The next day there is no manna, because they don't need it now.",
@@ -160,7 +164,9 @@ export default {
     },
     { v: [24, 29], head: "The battle ends",
       text: "The city falls, and it is left in ruins. The Bible tells about the war plainly, and it can be hard to read.",
-      old: [],
+      old: [
+        ["gill", "Joshua's hand stayed up \"just as the hand of Moses was held up\" in the fight with Amalek."],
+      ],
     },
     { v: [30, 35], head: "Everyone hears God's words",
       text: "Joshua builds an altar and reads the whole law out loud. Men, women, children and visitors all get to hear it.",
@@ -204,11 +210,16 @@ export default {
     },
     { v: [16, 28], head: "Don't be afraid",
       text: "Joshua tells his captains what God told him: be strong and courageous.",
-      old: [],
+      old: [
+        ["jfb", "It all happened \"because the Lord God of Israel fought for Israel.\""],
+        ["mhenry", "Joshua \"defers his triumphs till he has completed his conquests\"."],
+      ],
     },
     { v: [29, 43], head: "The south",
       text: "City after city falls. The writer gives God the credit, because He fought for Israel.",
-      old: [],
+      old: [
+        ["mhenry", "\"He flew like lightning from place to place.\""],
+      ],
     },
   ],
   11: [
@@ -231,7 +242,9 @@ export default {
   12: [
     { v: [1, 6], head: "Remembering Moses",
       text: "This list starts with the two kings from Moses' time. Joshua's work was built on what Moses had done.",
-      old: [],
+      old: [
+        ["mhenry", "On Og's two cities: \"One perhaps was his summer seat and the other his winter seat.\""],
+      ],
     },
     { v: [7, 24], head: "Thirty-one kings",
       text: "Each name is a place where God kept His word. The list helped Israel remember.",
@@ -249,7 +262,9 @@ export default {
     },
     { v: [8, 32], head: "Land across the river",
       text: "Moses had already given this land to Reuben, Gad and half of Manasseh. The borders are written down so that everyone knows what belongs to them.",
-      old: [],
+      old: [
+        ["gill", "\"Only unto the tribe of Levi he gave none inheritance.\""],
+      ],
     },
     { v: [33, 33], head: "God is enough",
       text: "The tribe of Levi gets no land of its own. The LORD Himself is what they are given.",
@@ -278,7 +293,11 @@ export default {
   15: [
     { v: [1, 12], head: "Judah's borders",
       text: "Judah gets land in the south. King David will come from this tribe, and so will Jesus.",
-      old: [],
+      agree: "Judah's lot came out first, a sign of how important the tribe would be.",
+      old: [
+        ["clarke", "\"Because of the importance and pre-eminence of this tribe, this lot is first described.\""],
+        ["jfb", "It came first \"in token of the pre-eminence of that tribe over all the others.\""],
+      ],
     },
     { v: [13, 19], head: "A daughter asks for water",
       text: "Caleb gives his daughter dry land, so she asks for springs too. He gladly gives them to her.",
@@ -289,7 +308,9 @@ export default {
     },
     { v: [20, 62], head: "Towns and more towns",
       text: "These are real places where real families lived. Bethlehem's hills are in this part of the land.",
-      old: [],
+      old: [
+        ["mhenry", "Bethlehem isn't on this list. \"Christ came to give honour to the places he was related to, not to receive honour from them.\""],
+      ],
     },
     { v: [63, 63], head: "One city left",
       text: "Judah couldn't take Jerusalem yet. Many years later, King David would.",
@@ -305,7 +326,11 @@ export default {
     },
     { v: [10, 10], head: "Not finished",
       text: "Ephraim didn't do all that God had said about Gezer. It is a small verse, but it hints at trouble to come.",
-      old: [],
+      agree: "They could have made them leave, but they took their money instead.",
+      old: [
+        ["clarke", "Ephraim had gone far enough \"to oblige them to pay tribute\"."],
+        ["gill", "\"They spared them for the sake of the tribute they received from them.\""],
+      ],
     },
   ],
   17: [
@@ -316,7 +341,9 @@ export default {
     },
     { v: [7, 13], head: "Manasseh's land",
       text: "Half of Manasseh settles on this side of the river. They don't push out the people who already live there.",
-      old: [],
+      old: [
+        ["jfb", "He puts the unfinished work down to \"indolence, a love of ease.\""],
+      ],
     },
     { v: [14, 18], head: "We need more room",
       text: "Joseph's family says that they need more land. Joshua tells them to clear the forest and use what they have.",
@@ -333,7 +360,9 @@ export default {
     },
     { v: [11, 28], head: "Benjamin's land",
       text: "Benjamin gets a small piece in the middle, and Jerusalem is on its list.",
-      old: [],
+      old: [
+        ["clarke", "He says of Jebusi, \"It is evident that it was the ancient name of Jerusalem.\""],
+      ],
     },
   ],
   19: [
@@ -347,7 +376,9 @@ export default {
     },
     { v: [10, 48], head: "Five more tribes",
       text: "Zebulun, Issachar, Asher, Naphtali and Dan get their land. Nazareth and the Sea of Galilee, where Jesus grew up and taught, are in this area.",
-      old: [],
+      old: [
+        ["mhenry", "He looks ahead to Capernaum and Bethsaida, \"in which Christ did so many mighty works.\""],
+      ],
     },
     { v: [49, 51], head: "Joshua goes last",
       text: "Joshua waits until everyone else has a home. Then the people give him the town he asked for.",

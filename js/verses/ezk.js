@@ -34,7 +34,11 @@ export default {
     },
     { v: [8, 10], head: "A scroll to eat",
       text: "A hand holds out a scroll with sad words on both sides. God tells Ezekiel to open his mouth.",
-      old: [],
+      agree: "The words had to come from God, not from Ezekiel.",
+      old: [
+        ["jfb", "\"So full was God's message\" that it was \"written also on the back.\""],
+        ["gill", "He was \"to speak not his own words, but the Lord's\"."],
+      ],
     },
   ],
   3: [
@@ -199,7 +203,10 @@ export default {
     },
     { v: [22, 25], head: "The glory goes to the hill",
       text: "God's glory leaves the city and stands on the hill to the east. Ezekiel goes back and tells everyone what he saw.",
-      old: [],
+      old: [
+        ["mhenry", "\"It was from this mountain that Christ beheld the city and wept over it.\""],
+        ["clarke", "\"He did not abandon this people all at once.\""],
+      ],
     },
   ],
   12: [
@@ -361,7 +368,10 @@ export default {
     },
     { v: [45, 49], head: "A fire in the forest",
       text: "God describes a fire burning a whole forest. People complain that Ezekiel only talks in riddles.",
-      old: [],
+      old: [
+        ["clarke", "The people \"turned aside what might have done them good\"."],
+        ["mhenry", "Ezekiel's message is severe, but \"he must deliver it with mildness and tenderness\"."],
+      ],
     },
   ],
   21: [
@@ -389,7 +399,10 @@ export default {
     },
     { v: [17, 22], head: "The furnace",
       text: "Silver is melted to get the bad parts out. God says that the city will be like that furnace.",
-      old: [],
+      old: [
+        ["clarke", "\"They are all like base metal.\""],
+        ["gill", "The good people in the city would \"be tried and purified by it\"."],
+      ],
     },
     { v: [23, 31], head: "Someone to stand in the gap",
       text: "Leaders, priests, prophets and ordinary people have all done wrong. God looked for one person to stand up for the land, and He didn't find anyone.",
@@ -586,6 +599,11 @@ export default {
   34: [
     { v: [1, 10], head: "Bad shepherds",
       text: "The leaders were meant to be like shepherds. They fed themselves and forgot the weak, sick and lost sheep.",
+      agree: "Leaders are there to take care of people.",
+      old: [
+        ["clarke", "\"If one be lost or strayed, he goes immediately and seeks it.\""],
+        ["jfb", "Their work, \"like that of a shepherd for his flock, is to guard and provide for his people.\""],
+      ],
     },
     { v: [11, 24], head: "I will look for My sheep",
       text: "God says that He'll be the shepherd Himself. He'll look for the lost ones, bandage the hurt ones and feed them all. Then He'll give them one shepherd, \"my servant David.\" Jesus said, \"I am the good shepherd.\"",
@@ -715,7 +733,9 @@ export default {
     },
     { v: [38, 49], head: "Rooms for the helpers",
       text: "There are rooms for the priests and the singers, and tables for the offerings.",
-      old: [],
+      old: [
+        ["mhenry", "\"Blessed are those that dwell in God's house, they will be still praising him.\""],
+      ],
     },
   ],
   41: [
@@ -779,6 +799,11 @@ export default {
     },
     { v: [9, 25], head: "Honest scales",
       text: "God tells the rulers to stop hurting people and to use honest scales. Then He gives plans for the holidays.",
+      agree: "God wants rulers to be fair.",
+      old: [
+        ["mhenry", "\"Godliness without honesty is but a form of godliness.\""],
+        ["clarke", "\"This is the voice of God to all the rulers of the earth.\""],
+      ],
     },
   ],
   46: [
@@ -791,7 +816,9 @@ export default {
     },
     { v: [19, 24], head: "The kitchens",
       text: "There are even kitchens, where food is cooked for the people.",
-      old: [],
+      old: [
+        ["mhenry", "\"He that kept such a plentiful table at his altar needed large kitchens.\""],
+      ],
     },
   ],
   47: [
