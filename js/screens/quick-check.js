@@ -159,7 +159,7 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
       <p class="big">${score}/${results.length}</p>
       <p>${score === results.length ? "Perfect! You got every one." : great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
       ${done ? `<p>You've now answered every question on ${esc(where)}.</p>` : ""}
-      ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My reading.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
+      ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My study path, My reading.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
       ${missedHtml(results)}
       ${nextButtons()}</div>`;
     wireNext();

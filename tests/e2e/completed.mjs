@@ -139,6 +139,9 @@ try {
     );
     await page.$eval("#continuePath", (b) => b.scrollIntoView({ block: "center" }));
     await shot(page, `${label}-4-study`);
+    await page.$eval("#myPath", (d) => (d.open = true));
+    await page.$eval("#stageList .stage", (d) => (d.open = true));
+    await page.$eval("#stageList .reading", (d) => (d.open = true));
     await page.$eval("#stageList .chapter-grid", (b) => b.scrollIntoView({ block: "center" }));
     await shot(page, `${label}-5-tiles`);
     await page.click("#pathView [data-undo-done]");

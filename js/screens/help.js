@@ -49,8 +49,9 @@ const HELP = {
     "Bible study",
     [
       "Pick one of the four studies. Each one keeps its own place, so you can switch any time.",
-      "Tap a chapter to read it.",
-      "My reading shows what you've read, your history and your saved verses.",
+      "Tap Continue to read on from where you are.",
+      "My study path opens every part, with what you've checked off. My reading, inside it, has your history and saved verses.",
+      "The ‹ You're on button at the top brings you back.",
     ],
   ],
   notes: [

@@ -14,7 +14,7 @@ import { samePlace } from "./read-modes.js";
 import { markReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
-import { renderPath } from "./study-paths.js";
+import { goToYoureOn, inStudyPath, renderPath } from "./study-paths.js";
 import { closeSettingsGroups } from "./settings-layout.js";
 import { renderSermons } from "./sunday-sermons.js";
 
@@ -41,6 +41,7 @@ const NAMES = {
   sermons: "Sermons",
   settings: "Settings",
 };
+const YOURE_ON = "You're on"; // the study they're on, at the top of Bible study
 
 // Adds the page being left to the trail, unless it's a page they were already on, or it's closing.
 //   To Home: the trail begins again.
@@ -49,7 +50,7 @@ const NAMES = {
 //   To a page already on the trail: back to that point. From the Bible text, that chapter is the way back.
 function rememberPage(name, fresh) {
   if (name !== pageNow && pageNow) {
-    const left = spotOn(pageNow),
+    const left = { ...spotOn(pageNow), inPath: pageNow === "path" && inStudyPath() },
       reading = trail.map((p) => p.name).lastIndexOf("read"),
       before = trail.findIndex((p) => p.name === name);
     if (name === "home" || (name === "read" && pageNow === "home")) trail = [];
@@ -68,14 +69,32 @@ function rememberPage(name, fresh) {
   showWayBack();
 }
 
-// While reading a chapter picked on another page: "‹ My reading", first in the row under the header.
+// The way back, first in the row under the header. It always says where it goes:
+//   While reading a chapter picked on another page: "‹ My reading". From Bible study it's "‹ You're on", or
+//     "‹ My study path" if they picked it further down in there.
+//   Down in My study path, or on My reading: "‹ You're on".
 function showWayBack() {
-  const to = pageNow === "read" && NAMES[trail.at(-1)?.name],
-    button = $("#wayBack");
+  const button = $("#wayBack"),
+    from = trail.at(-1),
+    studying = Boolean(store.get("activePath"));
+  let to = "";
+  if (pageNow === "read")
+    to = from?.name === "path" && studying ? (from.inPath ? "My study path" : YOURE_ON) : NAMES[from?.name];
+  else if (studying && (pageNow === "books" || (pageNow === "path" && inStudyPath()))) to = YOURE_ON;
   button.hidden = !to;
   if (!to) return;
   button.querySelector("strong").textContent = `‹ ${to}`;
   button.setAttribute("aria-label", `Back to ${to}`);
+}
+
+// What the way back does: from a chapter, to the page before; from anywhere else, to You're on.
+function goWayBack() {
+  if (pageNow === "read") {
+    closePage();
+    return;
+  }
+  if (pageNow !== "path") showView("path");
+  goToYoureOn();
 }
 
 // Where someone is now, for something that leads them around the app and then brings them back.
@@ -323,13 +342,15 @@ export function initNavigation() {
     showPlainBar();
   });
   showPlainBar();
-  $("#wayBack").addEventListener("click", closePage);
+  $("#wayBack").addEventListener("click", goWayBack);
+  $("#pathView").addEventListener("toggle", showWayBack, true); // folding My study path up or down
   placeClose();
   oneLineBar.addEventListener("change", placeClose);
   // Scrolling down hides the bars; scrolling back up brings them out.
   window.addEventListener(
     "scroll",
     () => {
+      if (pageNow === "path") showWayBack();
       const y = window.scrollY,
         dy = y - lastY;
       lastY = y;

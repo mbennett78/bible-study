@@ -356,6 +356,7 @@ async function visit(size, viewport, look) {
       const started = await place();
       const chapter = await p.textContent("#refLabel");
       await tap(p, ".tabbar [data-view=path]");
+      if (await p.locator("#myPath").count()) await tap(p, "#myPath > summary");
       await tap(p, "#toMyBible");
       await settle(p);
       await p.evaluate(() =>
@@ -411,17 +412,22 @@ async function visit(size, viewport, look) {
       await settle(p);
       if ((await page()).view !== "view-path") await tap(p, ".tabbar [data-view=path]");
       await settle(p);
+      await tap(p, "#myPath > summary");
       await tap(p, "#stageList .stage:nth-of-type(3) > summary");
       await settle(p, 600);
       await p.evaluate(
         () => (document.querySelectorAll("#stageList .stage")[2].querySelector(".reading").open = true),
       );
       await settle(p);
-      await picked("Bible study", "#stageList .stage:nth-of-type(3) .reading[open] [data-b]", "Bible study");
+      await picked(
+        "Bible study",
+        "#stageList .stage:nth-of-type(3) .reading[open] [data-b]",
+        "My study path",
+      );
       await picked(
         "Bible study, a second time",
         "#stageList .stage:nth-of-type(3) .reading[open] [data-b]",
-        "Bible study",
+        "My study path",
       );
       const row = p.locator("#stageList .stage:nth-of-type(3) .sd-row").first();
       await row.waitFor({ state: "attached" });
@@ -431,7 +437,7 @@ async function visit(size, viewport, look) {
         d.open = true;
       });
       await settle(p, 600);
-      if (await p.locator(".sd-read").count()) await picked("a devotional", ".sd-read", "Bible study");
+      if (await p.locator(".sd-read").count()) await picked("a devotional", ".sd-read", "My study path");
       // The Read button goes to the Bible itself
       await tap(p, ".tabbar [data-view=read]");
       await settle(p);

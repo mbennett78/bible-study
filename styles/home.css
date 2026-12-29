@@ -477,6 +477,44 @@
 .ma-list .ma-text { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
 .ma-list button { min-height: 44px; }
 
+/* The page opens on what they need to start: a shorter picture, no ways-to-read bar (that's for a chapter),
+   and one filled button. */
+#pathView > :is(.scene-band, .scene) { max-height: 210px; }
+@media (max-width: 699.98px) {
+  #pathView#pathView#pathView > .scene, #pathView#pathView#pathView > .scene-band > .scene { max-height: 130px; }
+}
+@media (max-width: 559.98px) {
+  #pathView#pathView .ps-row[data-study] { padding: 7px 10px; gap: 2px 8px; }
+  #pathView#pathView .ps-row[data-study] .pc-icon, #pathView#pathView .ps-row[data-study] .pc-icon svg { width: 22px; height: 22px; }
+}
+body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
+.study-now .mark-read { min-height: 52px; margin: 12px 0; border: 2px solid var(--st); background: none; color: var(--text); }
+.study-now .mr-box { border-color: var(--st); }
+.path-count { margin: 14px 0 0; font-size: 1.05rem; }
+
+/* My study path: one button under the study they're on. What's inside takes the full width of the page. */
+.my-path { margin: 14px 0 0; }
+.my-path > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 2px solid var(--st);
+  border-radius: 16px;
+  background: var(--surface);
+  cursor: pointer;
+  list-style: none;
+}
+.my-path > summary::-webkit-details-marker { display: none; }
+.my-path > summary > :first-child { font-size: 1.5rem; }
+.my-path > summary > :nth-child(2) { flex: 1; min-width: 0; }
+.my-path > summary strong { display: block; font-size: 1.1rem; }
+.my-path > summary small { display: block; color: var(--muted); font-size: .92rem; }
+.my-path > summary::after { content: "›"; color: var(--muted); font-size: 1.7rem; line-height: 1; transform: rotate(90deg); transition: transform .2s; }
+.my-path[open] > summary::after { transform: rotate(-90deg); }
+.study-now { scroll-margin-top: calc(var(--top-h, 60px) + 12px); }
+
 /* The four studies, set apart between two lines like the study buttons on Read. They sit two by
    two, four across where there's room, or one to a line on a small phone. */
 .four-studies {

@@ -197,7 +197,7 @@ export function openVerseSheet(v) {
       <button type="button" class="vs-act" data-act="share"><span aria-hidden="true">↗</span>Share</button>
     </div>
     <p class="vs-msg muted small-print" role="status"></p>
-    <p class="muted small-print">Find these again in Bible study, under My reading, Saved.</p>`;
+    <p class="muted small-print">Find these again in Bible study, under My study path, My reading, Saved.</p>`;
   const msg = verseSheet.querySelector(".vs-msg");
   verseSheet.querySelector(".ws-close").addEventListener("click", () => verseSheet.close());
   verseSheet.querySelectorAll("[data-color]").forEach((b) =>

@@ -93,6 +93,7 @@ try {
     );
     check(`${label}: with the menus showing`, t.bars);
     await go("path");
+    await page.click("#myPath > summary");
     await page.click("#toMyBible");
     await page.waitForTimeout(200);
     await page.click("#myBibleGo");

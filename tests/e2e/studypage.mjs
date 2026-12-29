@@ -1,5 +1,5 @@
-// The Bible study page: the four studies, the one you're on with one Continue button, My reading
-// with its numbers, and everything else folded. Also the phone fixes that shipped with it: the version's name is
+// The Bible study page: it opens with only the four studies and the one you're on. Everything else is
+// folded inside My study path, and one button goes back to You're on. Also the phone fixes that shipped with it: the version's name is
 // never cut off, and the Read page's three choices don't run together at the largest text size.
 // Run: node tests/e2e/studypage.mjs
 import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
@@ -84,11 +84,56 @@ try {
     await tab(page, "path");
     const top = (sel) => page.$eval(sel, (e) => e.getBoundingClientRect().top);
     check(
-      "in order: the four studies, the one you're on, My reading, then the parts",
+      "it opens with the four studies, the one you're on, and My study path folded",
       (await top(".four-studies")) < (await top(".study-now")) &&
-        (await top(".study-now")) < (await top("#toMyBible")) &&
-        (await top("#toMyBible")) < (await top("#partsTitle")),
+        (await top(".study-now")) < (await top("#myPath")) &&
+        !(await page.isVisible("#partsTitle")) &&
+        !(await page.isVisible("#toMyBible")) &&
+        !(await page.isVisible("#wayBack")),
     );
+    const back = async () =>
+      (await page.isVisible("#wayBack")) && (await page.textContent("#wayBack")).trim();
+    const onYoureOn = () =>
+      page.evaluate(() => {
+        const name = document.querySelector(".study-now h1").getBoundingClientRect();
+        return (
+          !document.querySelector("#view-path").hidden &&
+          !document.querySelector("#myPath").open &&
+          Boolean(document.elementFromPoint(name.left + 20, name.top + 8)?.closest(".sn-top"))
+        );
+      });
+    const goesBack = async (from) => {
+      const words = await back();
+      await page.click("#wayBack");
+      await page.waitForTimeout(500);
+      check(
+        `${from}: one tap goes back to You're on, with the path folded away`,
+        words === "‹ You're on" && (await onYoureOn()) && !(await back()),
+        String(words),
+      );
+    };
+    // Reading on from You're on, and back
+    await page.click("#continuePath");
+    await page.waitForTimeout(600);
+    check(
+      "the chapter from Continue says ‹ You're on",
+      (await back()) === "‹ You're on",
+      String(await back()),
+    );
+    await page.click("#wayBack");
+    await page.waitForTimeout(600);
+    check("and goes there", await onYoureOn());
+    // Down in the path, and back
+    await page.click("#myPath > summary");
+    await page.locator("#toMyBible").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await goesBack("in the path");
+    // One step further in: My reading, and back
+    await page.click("#myPath > summary");
+    await page.click("#toMyBible");
+    await page.waitForTimeout(400);
+    await goesBack("in My reading");
+    await page.click("#myPath > summary");
     check(
       "the four studies sit between two lines",
       await page.$eval(".four-studies", (e) => {
@@ -102,10 +147,10 @@ try {
     );
     check("it names the next chapter", /Continue: Job 1/.test(await page.textContent("#continuePath")));
     check(
-      "one part and one book are open, the rest folded",
-      (await page.$$eval("#stageList .stage[open]", (d) => d.length)) === 1 &&
-        (await page.$$eval("#stageList .reading[open] > summary strong", (d) =>
-          d.map((x) => x.textContent).join(),
+      "every part and book starts folded, and the ones they're in say so",
+      (await page.$$eval("#stageList details[open]", (d) => d.length)) === 0 &&
+        (await page.$$eval("#stageList .reading small", (d) =>
+          d.map((x) => x.closest("strong").firstChild.textContent).join(),
         )) === "Job",
     );
     check(
