@@ -43,18 +43,18 @@ function draw(n) {
   if (!isStill()) picture().animate({ opacity: [0, 1] }, 500);
 }
 
-// Asks for the next chapter's first pictures early, so its page opens whole.
+// Asks for the next page's pictures early, so it opens whole on a slow connection too.
 function readyNext() {
-  const next = book.pages[at]?.key;
-  if (!next || next === shown) return;
-  const first = document.createElement("template");
-  first.innerHTML = storyChapter(next).svg;
-  first.content
-    .querySelector(".pb-page")
-    ?.querySelectorAll("img")
-    .forEach((img) => {
-      new Image().src = img.getAttribute("src");
-    });
+  const next = book.pages[at];
+  if (!next) return;
+  let art = $("#storyArt");
+  if (next.key !== shown) {
+    const later = document.createElement("template");
+    later.innerHTML = storyChapter(next.key).svg;
+    art = later.content;
+  }
+  const page = [...art.querySelectorAll(".pb-page")].at(next.page);
+  page?.querySelectorAll("img").forEach((img) => (new Image().src = img.getAttribute("src")));
 }
 
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5z" fill="currentColor"/><path class="sb-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
