@@ -85,7 +85,7 @@ import { initTeachingView, resumeTeaching } from "./screens/teaching-view.js";
 import { initToolbar } from "./screens/toolbar.js";
 import { initTour } from "./screens/tour.js";
 import { initVideoTours } from "./screens/video-tours.js";
-import { initTourOffer, offerTourAgain } from "./screens/tour-offer.js";
+import { initTourOffer, offerTourAgain, welcomeBack } from "./screens/tour-offer.js";
 import { initSermonPlayer } from "./screens/sermon-player.js";
 import { initUpdates } from "./screens/updates.js";
 import { initVerseTools } from "./screens/verse-tools.js";
@@ -143,6 +143,7 @@ onStorageFull(() => {
   );
 });
 applyAppearance();
+let firstSync = null; // finishes once this device has what was saved on the others
 if (authEnabled) await startAccount();
 renderAccount();
 syncVersionSwitch();
@@ -178,6 +179,7 @@ initGameAlerts();
 afterSignIn();
 resumeTeaching();
 offerTourAgain();
+welcomeBack(firstSync);
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.
 async function startAccount() {
@@ -306,7 +308,7 @@ function keepBackedUp() {
     lastPull = Date.now();
     backupNow();
   });
-  backupNow();
+  firstSync = backupNow();
 }
 
 // What opens over Home at the start, if anything: first-time setup, the tour, or a new password.

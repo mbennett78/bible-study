@@ -89,7 +89,7 @@ try {
   {
     const p = await open(
       { width: 1366, height: 900 },
-      { setup: { done: true }, readMode: "plain", style: "chapel", lookPicked: true },
+      { setup: { done: true }, welcomedBack: true, readMode: "plain", style: "chapel", lookPicked: true },
     );
     await p.evaluate(async () => {
       const { openPlace } = await import("./js/screens/app-places.js");
