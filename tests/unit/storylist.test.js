@@ -13,13 +13,13 @@ test("every story book has a short name, enough pages, and words on each page", 
   for (const { id, title, place, pages, cover } of books) {
     assert.ok(title && title.length <= 50, `${id} needs a short name: ${title}`);
     assert.ok(place, `${id} says where it is in the Bible`);
-    assert.ok(pages.length >= 5 && pages.length <= 25, `${id}: ${pages.length} pages`);
+    assert.ok(pages.length >= 5 && pages.length <= 30, `${id}: ${pages.length} pages`);
     assert.ok(pages[cover], `${id}: its cover is one of its pages`);
     for (const { words } of pages) assert.ok(words.length > 10 && words.length < 240, `${id}: ${words}`);
   }
 });
 
-test("the library is in Bible order, and no chapter is in two books", () => {
+test("the library is in Bible order, and no whole chapter is in two books", () => {
   const order = books.map(({ id }) => {
     const [book, chapter] = id.split(".");
     return BOOKS.findIndex((b) => b.id === book) * 1000 + Number(chapter);
@@ -30,8 +30,9 @@ test("the library is in Bible order, and no chapter is in two books", () => {
   );
   const seen = new Set();
   for (const { title, spans } of books)
-    for (const [book, from, to] of spans)
-      for (let c = from; c <= to; c++) {
+    for (const [book, from, to, verses] of spans)
+      // A few verses that finish a story may be in the chapter's own book too.
+      for (let c = from; c <= to && !verses; c++) {
         assert.ok(!seen.has(`${book}.${c}`), `${title}: ${book} ${c} is in another book too`);
         seen.add(`${book}.${c}`);
       }

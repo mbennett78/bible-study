@@ -3,6 +3,7 @@
 // curve and hits. Goliath rocks, then falls like a giant: dust flies, the ground shakes and cracks. On
 // the next page the Philistines run away and Israel is glad.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
+import { MOMENT, fromTo, puff, radians, shaking, timeline } from "./real-motion.js";
 import { fallenGiant } from "./scenery.js";
 
 const INK = "#5b3a1e";
@@ -11,13 +12,8 @@ export const THROW_SECONDS = 15;
 export const FALL_SECONDS = 12;
 const [LIFT, GO, HIT, LAND, TIP, THUD] = [1.2, 5, 5.5, 6.05, 8.1, 8.95];
 
-const radians = (turn) => (turn * Math.PI) / 180;
-const fromTo = (from, to, steps) => Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps);
-// A timeline (see picture-book.js) from times in seconds.
-const at = (seconds, times, look) => Object.fromEntries(times.map((t) => [`${+((t * 100) / seconds).toFixed(2)}`, look(t)]));
-const throwing = (times, look) => at(THROW_SECONDS, times, look);
+const throwing = timeline(THROW_SECONDS);
 // Not there until `when`, or gone from then on.
-const MOMENT = 0.002;
 const appears = (when, look = [0, 0, 1]) => throwing([0, when - MOMENT, when, THROW_SECONDS], (t) => (t < when ? [0, 0, 0] : look));
 
 // --- David and his sling
@@ -102,21 +98,7 @@ const crackedGround = (x, y) => {
     <path d="M-110 3 C -96 34, 96 34, 110 3" stroke="#f0cf94" stroke-width="2.4" opacity=".8"/>
     <path d="${cracks}" stroke="#f0cf94" stroke-width="4" opacity=".55" transform="translate(.6 1.4)"/><path d="${cracks}" stroke="#4a2e18" stroke-width="2.2"/></g>`;
 };
-// Puffs of dust, side by side: [x, y, size].
-const dust = (puffs) => {
-  const round = (grow, color) => puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + grow}" fill="${color}"/>`).join("");
-  return round(1.5, "#b58d5e") + round(0, "#e9cfa0") + puffs.map(([x, y, r]) => `<circle cx="${x - r * 0.2}" cy="${y - r * 0.25}" r="${r * 0.62}" fill="#f6e4c0"/>`).join("");
-};
-const puff = (puffs, [x, y], [dx, dy], big, start = THUD - 0.12, long = 1.9) =>
-  paint(dust(puffs), {
-    pace: "linear",
-    around: [x, y],
-    at: throwing([0, ...fromTo(start, start + long, 14), THROW_SECONDS], (t) => {
-      const s = Math.min(1, Math.max(0, (t - start) / long));
-      const out = 1 - (1 - s) ** 3;
-      return [dx * out, dy * out, t < start || s === 1 ? 0 : Math.min(1, s * 14) * (1 - s ** 2), 0.7 + (big - 0.7) * out];
-    }),
-  });
+const dustAt = (...where) => puff(THROW_SECONDS, ...where, THUD - 0.12);
 
 function giant(x, y, size) {
   // Hit, he rocks back and forth, more and more; then he tips over, slowly at first.
@@ -137,13 +119,6 @@ function giant(x, y, size) {
   ];
 }
 
-// How the whole valley shakes when he lands. It is drawn a little larger, so its edges never show.
-const shaking = (t) => {
-  const s = t - THUD;
-  const strength = s < 0 ? 0 : 3 * Math.exp(-s / 0.28);
-  return [strength * 0.5 * Math.sin(s * 47), strength * Math.sin(s * 38), 1, 1.035];
-};
-
 const DOWN = [257, 191, 0.92]; // between his feet, once he lies there, and his size
 const MIDDLE = [257, 157];
 const hidden = [0, 0, 0];
@@ -156,20 +131,20 @@ export const stoneHits = () => [
       paint(crackedGround(...MIDDLE), { held: hidden, at: appears(THUD) }),
       ...giant(284, 192, 168),
       paint(fallenGiant(...DOWN), { held: hidden, at: appears(THUD) }),
-      puff([[170, 168, 17], [150, 176, 13], [188, 176, 15]], [170, 172], [-34, -6], 1.5),
-      puff([[318, 168, 17], [340, 176, 13], [300, 176, 15]], [318, 172], [30, -6], 1.5),
-      puff([[206, 150, 21], [238, 140, 25], [272, 146, 23], [224, 172, 18], [258, 174, 20], [290, 168, 17]], [246, 168], [0, -10], 1.45),
+      dustAt([[170, 168, 17], [150, 176, 13], [188, 176, 15]], [170, 172], [-34, -6], 1.5),
+      dustAt([[318, 168, 17], [340, 176, 13], [300, 176, 15]], [318, 172], [30, -6], 1.5),
+      dustAt([[206, 150, 21], [238, 140, 25], [272, 146, 23], [224, 172, 18], [258, 174, 20], [290, 168, 17]], [246, 168], [0, -10], 1.45),
       ...david(),
       stone([283, 58], 193),
     ],
-    { pace: "linear", around: [180, 100], held: [0, 0, 1, 1.035], at: throwing([0, ...fromTo(THUD, THUD + 1.3, 40), THROW_SECONDS], shaking) },
+    shaking(THROW_SECONDS, THUD),
   ),
 ];
 
 // --- The two armies, cut from the same painting
 // Above the hill on the right, so the Philistines run off behind it.
 const OVER_THE_HILL = [[235, 0], [360, 0], [360, 60.3], [333.5, 59.7], [314.5, 63.1], [301.3, 67.3], [284.2, 72.2], [271, 76.4], [257.7, 82], [239.1, 83.4], [235, 83.4]];
-const crowd = (times, look) => at(FALL_SECONDS, times, look);
+const crowd = timeline(FALL_SECONDS);
 // They jump, then turn and run.
 const fleeing = (t) => {
   if (t < 0.7) return hidden.with(2, 1);
