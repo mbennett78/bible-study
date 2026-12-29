@@ -316,7 +316,7 @@ const risen = (chapter) =>
       backdrop("tomb_open_without_stone"), paint(beam(200, 120), { at: shows(8, 22) }), put("angel_standing", 206, 142, 92, { ...air, at: shows(8, 24) }),
       put("tomb_round_stone", 257, 118, 84, { ...air, loop: "roll", at: { "0-30": [0], "62-100": [66] } }), someone("mary_magdalene_awe", 48, { size: 104 }), someone("young_woman_standing_blue", 118, { size: 98 }),
     ] },
-    { from: { "MRK.16": 1, "LUK.24": 1 }, words: "Early in the morning, the stone is rolled away from the tomb.", seconds: 13, parts: [
+    { from: { "MRK.16": 1 }, words: "Early in the morning, the stone is rolled away from the tomb.", seconds: 13, parts: [
       backdrop("empty_tomb_sunrise"), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, at: shows(20, 42) }),
       someone("mary_magdalene_awe", 48, { size: 108 }), someone("young_woman_standing_blue", 330, { flip: true, size: 104 }),
     ] },
@@ -346,7 +346,7 @@ const pentecost = (chapter) =>
 // goes on his way with joy (8:36-39).
 const philip = (chapter) =>
   storybook(chapter, "philip", "A man from Ethiopia reads a scroll in his chariot. Philip comes and tells him the good news about Jesus. They stop at some water, and the man is baptized, full of joy.", [
-    { from: 1, words: "A man from Ethiopia reads a scroll in his chariot, and Philip tells him the good news about Jesus.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("palm_tree", 30, 156, 100, { loop: "sway" }), someone("ethiopian_eunuch_questioning", 146, { ...air, y: 162, size: 98 }), put("chariot", 160, 194, 104, { flip: false }), put("horse", 248, 190, 92, { loop: "breathe" }), someone("philip_evangelist_scroll", 62, { size: 98 })] },
+    { from: 1, words: "On the road Philip meets an important man from Ethiopia. The man is riding home in his chariot, and he is reading a scroll.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("palm_tree", 30, 156, 100, { loop: "sway" }), someone("ethiopian_eunuch_questioning", 146, { ...air, y: 162, size: 98 }), put("chariot", 160, 194, 104, { flip: false }), put("horse", 248, 190, 92, { loop: "breathe" }), someone("philip_evangelist_scroll", 62, { size: 98 })] },
     { from: 36, words: "They come to some water, and both go down into it. Philip baptizes the man, and he goes on his way full of joy.", seconds: 12, parts: [backdrop("philip_and_ethiopian_baptism")] },
   ]);
 

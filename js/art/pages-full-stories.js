@@ -45,8 +45,12 @@ const OLD_TESTAMENT = {
   "GEN.16": ["Hagar runs away into the desert, and an angel finds her by a spring", [
     [1, "Sarai has no children. She gives her servant Hagar to Abram as a wife, so that Hagar can have a child for them.", "hills_dusk", [["sarah_older_neutral", 84, 112], ["abraham", 174, 116], ["young_woman_standing_plum", 260, 110, LEFT]], { behind: tent(316, 168, 0.7) }],
     [4, "Hagar is going to have a baby. She looks down on Sarai, and Sarai is harsh with her, so Hagar runs away.", "desert_dusk", [["young_woman_crying_plum", 180, 116, cries], ["stones", 300, 70, { loop: "" }]]],
-    [7, "An angel of the LORD finds her beside a spring in the desert. He tells her to go back, and promises her a very big family.", "rocky_spring_oasis", [["martha_concerned", 126, 114], ["angel_standing", 246, 128, LEFT]]],
-    [13, "Hagar gives God a name: the God who sees me. She goes home, and her son Ishmael is born.", "hills_dusk", [["abraham", 110, 118], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_basket", 168, 66, { y: 196, loop: "" }]]],
+    [7, "The angel of the LORD finds her beside a spring in the desert. He asks, “Where have you come from, and where are you going?”", "rocky_spring_oasis", [["young_woman_worried_plum", 126, 114], ["angel_standing", 246, 128, LEFT]]],
+    [8, "“I am running away,” Hagar says. The angel tells her to go back home to Sarai.", "rocky_spring_oasis", [["young_woman_worried_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
+    [10, "The angel makes her a promise. Her family will grow so big that nobody can count them all.", "rocky_spring_oasis", [["young_woman_standing_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
+    [11, "She will have a son, and she must name him Ishmael. The LORD has heard her crying.", "rocky_spring_oasis", [["young_woman_joyful_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 180 }],
+    [13, "Hagar gives the LORD a name. “You are the God who sees me,” she says.", "rocky_spring_oasis", [["young_woman_joyful_plum", 180, 122]], { light: 180 }],
+    [15, "Hagar goes home, and her baby boy is born. Abram names him Ishmael.", "hills_dusk", [["abraham", 110, 118], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_basket", 168, 66, { y: 196, loop: "" }]]],
   ]],
   "GEN.17": ["God gives Abraham a new name", [
     [1, "Abram is ninety-nine years old. God speaks to him, and Abram bows down to the ground.", "hills_dusk", [["abraham_praying", 180, 124]], { light: 180 }],
