@@ -199,7 +199,10 @@ try {
     );
     await page.click("[data-start=themes]");
     await page.waitForTimeout(400);
-    check("starting one makes it the study you're on", /Study by Theme/.test(await page.textContent(".study-now h1")));
+    check(
+      "starting one makes it the study you're on",
+      /Study by Theme/.test(await page.textContent(".study-now h1")),
+    );
     await ctx.close();
   }
   {
