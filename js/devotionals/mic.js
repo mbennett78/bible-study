@@ -1,5 +1,29 @@
 // Micah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "Money", ask: "What do people do simply because they have the power to?" },
+      { about: "Everyday life", ask: "What do you lie awake planning?" },
+    ],
+    title: "Plans made at night",
+    verse: "13",
+    quote: "One who breaks open the way will go up before them",
+    read: "Some people lie in bed planning how to get their neighbor's field, and in the morning they do it, because they can. They tell Micah to stop preaching. They'd rather have a preacher who talks about wine. Then, at the end, God promises to gather His people like sheep and to go out ahead of them.",
+    reflect: "Where would you like God to go ahead of you and break open the way?",
+    extra: [{ about: "With others", ask: "Who has lost a home, and what would it take to help them?" }],
+  },
+  3: {
+    think: [
+      { about: "Work", ask: "When have you been the only one in the room who said something?" },
+      { about: "The news", ask: "How does money change what people are willing to say?" },
+    ],
+    title: "Filled with courage",
+    verse: "8",
+    quote: "I am filled with power by the Spirit of the LORD, with justice and courage",
+    read: "The leaders should know what's fair, and they treat people like meat for the pot. Judges take bribes, and prophets say nice things to anyone who feeds them. They still tell themselves that God is with them. Micah stands almost alone. He tells the truth, and he says where his courage comes from.",
+    reflect: "What do you need courage for this week?",
+    extra: [{ about: "Everyday life", ask: "Is it possible to be sure that God is on your side and be wrong? How would you find out?" }],
+  },
   4: {
     think: [
       { about: "In the news", ask: "Where do you long for peace? Could you pray for that place by name?" },
