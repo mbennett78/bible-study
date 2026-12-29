@@ -289,7 +289,7 @@ export class Reader {
 // mostly when the app is opened from the Home Screen (WebKit bugs 225298 and 321436). So
 // nothing here waits on the device: every wait has a time limit, after which the microphone
 // lets go by itself. Returns { stop, cancel }; cancel also ignores words still on their way.
-export const LISTEN_LIMITS = { ask: 15e3, hear: 8e3, speech: 15e3, quiet: 20e3, finish: 2500 };
+const LISTEN_LIMITS = { ask: 15e3, hear: 8e3, speech: 15e3, quiet: 20e3, finish: 2500 };
 
 // Types what someone says into a box. Step by step:
 //   1. A tap on the microphone button starts listening (after an explanation, the first time).

@@ -18,6 +18,9 @@ main {
   padding-right: calc(26px + env(safe-area-inset-right));
 }
 
+/* A short page (Notes, Sermons) still reaches the bottom menu. 64px is the space around it. */
+.view { box-sizing: border-box; min-height: calc(100dvh - var(--top-h, 108px) - var(--tabbar-total) - 64px); }
+
 /* A slim colored border (about a quarter to half an inch) so the bright page fills the screen. */
 @media (min-width: 760px) {
   main {

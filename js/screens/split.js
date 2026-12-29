@@ -40,7 +40,7 @@ const numOf = (m) =>
 //   phone, phoneWide   a phone, or a closed iPhone Duo, upright and sideways
 //   duo                an open iPhone Duo held upright: nearly square, and narrower than a tablet
 //   tall, wide         a tablet or computer, upright and sideways (an open Duo lying flat is wide)
-export function screenKind(width, height) {
+function screenKind(width, height) {
   if (Math.min(width, height) < 500) return width > height ? "phoneWide" : "phone";
   if (width > height) return "wide";
   return width < 720 && width / height > 0.68 ? "duo" : "tall";
@@ -48,7 +48,7 @@ export function screenKind(width, height) {
 
 // Where the notes start out on each kind of screen, until someone moves them. A phone held sideways is too
 // short to have them below: no Bible text would show above them.
-export const splitStart = (kind) => (["phone", "tall"].includes(kind) ? "below" : "side");
+const splitStart = (kind) => (["phone", "tall"].includes(kind) ? "below" : "side");
 
 // Builds the split screen. The app tells it where the text is and what to show. In order:
 //   1. The size, and which way it's split.

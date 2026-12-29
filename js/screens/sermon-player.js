@@ -28,7 +28,7 @@ export const channelId = (link) =>
   /^https:\/\/(?:www\.|m\.)?youtube\.com\/channel\/UC([\w-]{22})(?:[/?#]|$)/.exec(link || "")?.[1] || "";
 
 // The address that plays one of a channel's lists, starting with the newest.
-export const playerUrl = (id, which, origin) =>
+const playerUrl = (id, which, origin) =>
   `${YOUTUBE}/embed/videoseries?${new URLSearchParams({
     listType: "playlist",
     list: LISTS[which] + id,
@@ -40,7 +40,7 @@ export const playerUrl = (id, which, origin) =>
   })}`;
 
 // The address that plays one video.
-export const oneVideoUrl = (code, origin) =>
+const oneVideoUrl = (code, origin) =>
   `${YOUTUBE}/embed/${code}?${new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin })}`;
 
 const box = () => $("#sermonPlayer");
@@ -161,7 +161,7 @@ export function openSermon(chosen) {
 export const openTeacherVideo = (video) => open(video);
 
 // Closes the player. The page underneath stays where it was.
-export function closeSermon() {
+function closeSermon() {
   church = null;
   playing = false;
   box().hidden = true;

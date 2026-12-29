@@ -309,7 +309,7 @@ export const guidesFor = (kind) =>
 export const OPENERS = ["Today", "My Day", "This Week", "My Reflection", "Lately"];
 
 // How a daily entry begins, such as "My Day". Other kinds have none.
-export const openerOf = (e) => (e?.kind === "day" ? e.opener || "My Day" : "");
+const openerOf = (e) => (e?.kind === "day" ? e.opener || "My Day" : "");
 
 // What to call an entry in a list.
 export const entryLabel = (e) =>
