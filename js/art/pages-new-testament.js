@@ -2,6 +2,7 @@
 // Each page follows its passage, in order. God the Father is never drawn as a person.
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { goodSamaritan } from "./good-samaritan.js";
+import { jesusIsAlive } from "./jesus-is-alive.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
@@ -281,10 +282,6 @@ const cross = (chapter) =>
 // Jesus speaks to her: He is alive (John 20:11-18).
 const risen = (chapter) =>
   storybook(chapter, "risen", "Early in the morning, women come to the tomb, sad. The stone is rolled away, and an angel tells them Jesus has risen. Then they see Jesus, alive, and they are full of joy." + (chapter === "LUK.24" ? " Jesus walks along the road with two of His friends, and they do not know Him until He breaks the bread." : ""), [
-    { from: { "MAT.28": 1 }, words: "Early in the morning, an angel comes down and rolls the stone away from the tomb. He tells the women that Jesus has risen.", seconds: 13, parts: [
-      backdrop("tomb_open_without_stone"), paint(beam(200, 120), { at: shows(8, 22) }), put("angel_standing", 206, 142, 92, { ...air, at: shows(8, 24) }),
-      put("tomb_round_stone", 257, 118, 84, { ...air, loop: "roll", at: { "0-30": [0], "62-100": [66] } }), someone("mary_magdalene_awe", 48, { size: 104 }), someone("young_woman_standing_blue", 118, { size: 98 }),
-    ] },
     { from: { "MRK.16": 1 }, words: "Early in the morning, the stone is rolled away from the tomb.", seconds: 13, parts: [
       backdrop("empty_tomb_sunrise"), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, at: shows(20, 42) }),
       someone("mary_magdalene_awe", 48, { size: 108 }), someone("young_woman_standing_blue", 330, { flip: true, size: 104 }),
@@ -295,10 +292,6 @@ const risen = (chapter) =>
     { from: { "LUK.24": 28 }, words: "At supper Jesus breaks the bread, and then they know Him. Jesus is alive!", seconds: 10, parts: [backdrop("home_night"), someone("man_green", 84, { ...air, y: 182, size: 104 }), someone("jesus", 180, { ...air, y: 180, size: 114 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }), paint(table(180, 198, 280))] },
     { from: { "MRK.16": 9, "JHN.20": 14 }, words: "Mary Magdalene sees Jesus. He is alive!", seconds: 13, parts: [backdrop("mary_magdalene_risen_jesus")] },
     { from: { "LUK.24": 36 }, words: "Jesus stands among His friends and shows them His hands and feet. He is really alive!", seconds: 11, parts: [backdrop("home_night"), someone("jesus", 180, { size: 118 }), someone("peter_open", 88, { size: 104 }), someone("john_apostle", 36, { size: 98 }), someone("man_blue", 270, { size: 102, flip: true }), someone("man_green", 326, { size: 98, flip: true })] },
-    { from: { "MAT.28": 9 }, words: "Jesus is alive! The women meet Him, and they worship Him. “Do not be afraid,” Jesus says.", seconds: 13, parts: [backdrop("risen_jesus_tomb_sunrise")] },
-    { from: { "MAT.28": 16 }, words: "The eleven disciples go to a mountain in Galilee, and Jesus comes to them. “All authority in heaven and on earth has been given to Me.”", seconds: 12, parts: drawScene(["hill_country_olive_fig_trees", [["jesus", 180, 124], ["peter_open", 92, 108], ["andrew", 42, 104], ["john_apostle", 262, 106, { flip: true }], ["matthew", 314, 104, { flip: true }]], { light: 180 }]) },
-    { from: { "MAT.28": 19 }, words: "“Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,”", seconds: 12, parts: [backdrop("peter_baptizing_believers")] },
-    { from: { "MAT.28": 20 }, words: "“and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.”", seconds: 12, parts: drawScene(["hill_country_olive_fig_trees", [["jesus", 180, 124], ["peter_open", 92, 108], ["andrew", 42, 104], ["john_apostle", 262, 106, { flip: true }], ["matthew", 314, 104, { flip: true }]], { light: 180 }]) },
     { from: { "JHN.20": 24 }, words: "Thomas does not believe it until he sees Jesus himself. “Stop doubting and believe,” Jesus says. Thomas answers, “My Lord and my God!”", seconds: 11, parts: [backdrop("jesus_and_thomas")] },
   ]);
 
@@ -631,7 +624,7 @@ export const NEW_TESTAMENT_PAGES = {
   palms: { caption: "Jesus rides into Jerusalem", draw: palms },
   supper: { caption: "Jesus shares the last supper", draw: supper },
   cross: { caption: "Jesus gives His life for us", draw: cross },
-  tomb: { caption: "Jesus is alive!", draw: risen },
+  tomb: { caption: "Jesus is alive!", draw: (chapter) => (chapter === "MAT.28" ? jesusIsAlive(chapter) : risen(chapter)) },
   ascension: { caption: "Jesus goes up to heaven", draw: ascension },
   pentecost: { caption: "The Holy Spirit comes", draw: pentecost },
   gate: { caption: "Peter helps a man walk, in the name of Jesus", draw: gate },
