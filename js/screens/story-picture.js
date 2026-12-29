@@ -14,7 +14,8 @@ export const openPage = (picture) => pagesOf(picture).findIndex((p) => p.classLi
 export function showPage(picture, to, how) {
   const pages = pagesOf(picture);
   const at = openPage(picture);
-  if (to < 0 || to >= pages.length || to === at) return false;
+  // A picture that moves by itself has no page marked as open, so there is nothing to turn.
+  if (at < 0 || to < 0 || to >= pages.length || to === at) return false;
   pages.forEach((p) => p.classList.remove("over", "back", "under", "next"));
   pages[at].classList.remove("now");
   pages[to].classList.add("now");

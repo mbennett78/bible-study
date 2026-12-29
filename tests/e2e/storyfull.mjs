@@ -309,6 +309,30 @@ async function quotes() {
   await ctx.close();
 }
 
+// Some first pages share the cover's picture, and some of those pictures move by themselves.
+async function firstPages() {
+  const { ctx, page, errors } = await start({ width: 820, height: 1180 }, true);
+  const { books, wrong } = await page.evaluate(async () => {
+    const { storyBooks } = await import("./js/art/story-books.js");
+    const { openBook } = await import("./js/screens/story-book.js");
+    const wrong = [];
+    for (const { id, title, pages } of storyBooks()) {
+      openBook(id);
+      document.querySelector(".sb-main").click();
+      if (document.querySelector("#storyWords").textContent !== pages[0].words) wrong.push(title);
+      const closed = new Promise((then) =>
+        document.querySelector(".story-book").addEventListener("close", then, { once: true }),
+      );
+      document.querySelector(".story-book .ws-close").click();
+      await closed;
+    }
+    return { books: storyBooks().length, wrong };
+  });
+  check("Every book: page 1 has its words", books > 200 && !wrong.length, `${books} ${wrong.join(", ")}`);
+  check("Every book: no page errors", !errors.length, errors.join(" | "));
+  await ctx.close();
+}
+
 try {
   await Promise.all([
     tryOn("Computer", { width: 1440, height: 900 }, false),
@@ -323,6 +347,7 @@ try {
     theLibrary(),
     gentler(),
     quotes(),
+    firstPages(),
   ]);
 } catch (e) {
   stopped = e;
