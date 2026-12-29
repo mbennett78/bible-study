@@ -7,6 +7,7 @@ import { PATH_BY_ID, PATH_ORDER, pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { getChapter } from "../core/text.js";
 import { shownLook } from "./appearance.js";
+import { buddy } from "./buddy-visits.js";
 import { renderMargin } from "./drawers.js";
 import { openEntry } from "./entry-editor.js";
 import { showView } from "./navigation.js";
@@ -214,6 +215,7 @@ function wireDaily(root) {
         if (words && box.isConnected) {
           box.textContent = words;
           box.classList.add("has-words");
+          buddy?.stepAside(); // off the words, now that they're here
         }
       })
       .catch(() => {

@@ -438,7 +438,7 @@ export function createBuddy({
     say.classList.toggle("below", below);
   }
   // On a phone he rests over the page's edge. Until someone picks a place for him, he steps up
-  // or down when he'd be sitting on a small button or on a button's words.
+  // or down when he'd be sitting on a small button or on the words of a button or the verse of the day.
   function stepAside(fresh = false) {
     if (fresh && !saved && !drag) {
       wanderY = null;
@@ -457,7 +457,7 @@ export function createBuddy({
       x = el.classList.contains("on-right") ? el.offsetLeft : b.left + 4;
     const spots = [];
     for (const t of document.querySelectorAll(
-      ".view:not([hidden]) :is(button, a[href], input, select, summary)",
+      ".view:not([hidden]) :is(button, a[href], input, select, summary, .dy-text)",
     )) {
       const r = t.getBoundingClientRect();
       if (!r.width || r.bottom < b.top || r.top > b.bottom) continue;
@@ -465,7 +465,7 @@ export function createBuddy({
         spots.push([r, 1]);
         continue;
       }
-      spots.push([r, 0.2]); // the empty part of a wide button matters less than its words
+      if (!t.matches(".dy-text")) spots.push([r, 0.2]); // the empty part of a wide button matters less than its words
       const range = document.createRange(),
         walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
       while (walk.nextNode())
