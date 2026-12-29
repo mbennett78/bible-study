@@ -32,7 +32,7 @@ export default {
     title: "Weeping and shouting",
     verse: "13",
     quote: "The people could not distinguish the shouts of joy from the sound of weeping",
-    read: "The foundation is laid at last. The young people cheer. The oldest ones, who remember the first temple, cry out loud. Nobody tells either group to stop. From far away it's all one sound.",
+    read: "The foundation is laid at last. Many people shout for joy. Many of the older ones, who remember the first temple, weep out loud. Nobody tells either group to stop. From far away it's all one sound.",
     reflect: "What new beginning also makes you miss something?",
     extra: [{ about: "With others", ask: "How do you make room for both when people feel differently about the same day?" }],
   },

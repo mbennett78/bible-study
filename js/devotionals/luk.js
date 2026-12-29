@@ -118,7 +118,7 @@ export default {
     title: "Worth more than sparrows",
     verse: "7",
     quote: "you are worth more than many sparrows.",
-    read: "Two brothers want Jesus to settle a quarrel over money. He tells them about a farmer whose barns weren't big enough. Then He talks to His friends about birds and wildflowers, and He says “do not be afraid, little flock.”",
+    read: "A man wants Jesus to settle a quarrel with his brother over money. Jesus tells the crowd about a farmer whose barns weren't big enough. Then He talks to His friends about birds and wildflowers, and He says “do not be afraid, little flock.”",
     reflect: "What would you do tomorrow if you weren't worried?",
     extra: [{ about: "Nature", ask: "What bird do you see most often? What could it teach you?" }],
   },

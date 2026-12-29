@@ -117,7 +117,7 @@ export default {
     extra: [
       {
         about: "Everyday life",
-        ask: "A young man fell asleep during Paul's long sermon and dropped out of a window (verse 9). He was all right. What have you slept through?",
+        ask: "A young man fell asleep during Paul's long sermon and fell from a third-story window (verse 9). He was picked up dead, and by the end he was taken home alive. What have you slept through?",
       },
     ],
   },
