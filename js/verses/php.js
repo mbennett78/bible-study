@@ -51,7 +51,7 @@ export default {
         ["gill", "\"Though he took that which he had not before, he lost nothing of what he had.\""],
         ["johnson", "\"The divine glory was exchanged for human lowliness.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The mind of Christ shows itself in humility, obedience and sacrifice. He did not cling to His own glory.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_09.htm" }],
+      today: [{ who: "Alistair Begg", say: "He calls \"Jesus is Lord\" the oldest Christian confession. It says that Jesus is fully God, and it invites us to ask if our lives match our words.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/13/2025/" }, { who: "Mark Copeland", say: "The mind of Christ shows itself in humility, obedience and sacrifice. He did not cling to His own glory.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ph/ph_09.htm" }],
     },
     { v: [12, 18], head: "God is working in you",
       text: "We have a part to do, and God is the one working inside us so that we can do it. Do it without grumbling, and you will shine like stars.",

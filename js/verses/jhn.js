@@ -728,6 +728,7 @@ export default {
         ["mhenry", "\"We deserved to have been condemned, but Christ was condemned for us.\""],
         ["johnson", "Pilate, \"it is probable, hoped to arouse pity.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Jesus bore the mocking and the unfair trial in silence, out of love. Begg invites us simply to look at Him.", url: "https://www.truthforlife.org/devotionals/alistair-begg/4/13/2026/" }],
     },
     { v: [17, 24], head: "The sign over His head",
       text: "The sign says \"THE KING OF THE JEWS,\" in three languages, so that everyone can read it. Pilate won't change it. He has written the truth without meaning to.",

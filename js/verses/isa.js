@@ -226,7 +226,7 @@ export default {
       old: [
         ["wesley", "God's word is \"a witness between God and man, of God's will, and of man's duty.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Isaiah stopped trying to win over the crowd and taught a small group who would listen.", url: "https://www.abiblecommentary.com/commentaryonisaiah8.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Many voices want to shape how we think. He urges readers to let Scripture be the main one, and to read it, think about it and memorize it.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/21/2025/" }, { who: "Paul T. Butler", say: "Isaiah stopped trying to win over the crowd and taught a small group who would listen.", url: "https://www.abiblecommentary.com/commentaryonisaiah8.pdf" }],
     },
   ],
   9: [
@@ -1289,7 +1289,7 @@ export default {
       old: [
         ["spurgeon", "\"He keeps His promise a thousand times, and yet the next trial makes us doubt Him.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "The sad city will soon be amazed at how many children she has.", url: "https://www.abiblecommentary.com/commentaryonisaiah49.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Feeling forgotten by God does not make it true, he says. God has His people engraved on His hands.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/10/2024/" }, { who: "Paul T. Butler", say: "The sad city will soon be amazed at how many children she has.", url: "https://www.abiblecommentary.com/commentaryonisaiah49.pdf" }],
     },
     { v: [22, 26], head: "Carried home",
       text: "Nations will carry God's children home on their shoulders. No one is too strong for God to rescue people from.",

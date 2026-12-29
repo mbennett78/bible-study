@@ -134,7 +134,7 @@ export default {
         ["spurgeon", "\"Above all, can Jehovah's heart forget his own beloved child?\""],
         ["rotherham", "The psalm starts out sad, but by the end \"he is letting his heart ascend to the altitude of joy.\""],
       ],
-      today: [{ who: "Bob Utley", say: "The writer is so sure God will help that he speaks as if it has already happened.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "David's situation is the same at the end of the psalm as at the start, he says. What changed was David, once he had prayed.", url: "https://www.truthforlife.org/resources/sermon/trusting-god-dark/" }, { who: "Bob Utley", say: "The writer is so sure God will help that he speaks as if it has already happened.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   14: [

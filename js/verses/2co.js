@@ -335,6 +335,7 @@ export default {
         ["mcgarvey", "It has \"three blessings respectively derived from the three divine sources.\""],
         ["gill", "Christ's love, \"as it is without beginning, will be without end.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "We see how wonderful Christ's grace is once we are honest about our own sin, he says. Then it becomes a great comfort.", url: "https://www.truthforlife.org/devotionals/alistair-begg/10/19/2025/" }],
     },
   ],
 };
