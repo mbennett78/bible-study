@@ -1,5 +1,17 @@
 // Deuteronomy: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  4: {
+    think: [
+      { about: "Family", ask: "What have you seen that your grandchildren, or the children you know, should hear about?" },
+      { about: "Everyday life", ask: "How do you keep hold of a memory: a photo, a notebook, a story?" },
+    ],
+    title: "Don't forget what you saw",
+    verse: "9",
+    quote: "so that you do not forget the things your eyes have seen",
+    read: "Moses is old, and he's talking to people who are about to go on without him. He asks them to remember: the mountain on fire, the voice, the way out of Egypt. They're to tell it to their children and grandchildren. If they ever wander far off, he says, they can still look for God and find Him.",
+    reflect: "What has God done for you that you don't want to forget?",
+    extra: [{ about: "Hope", ask: "“You will find Him if you seek Him with all your heart” (verse 29). What does that kind of looking look like?" }],
+  },
   6: {
     think: [
       { about: "At home", ask: "What is written, hung or framed on the walls of your home? What does it say about you?" },
@@ -29,6 +41,18 @@ export default {
     reflect: "What good thing in your life did you not earn?",
     extra: [{ about: "At the table", ask: "He says to eat, be satisfied and bless the LORD (verse 10). How do you give thanks at your table?" }],
   },
+  10: {
+    think: [
+      { about: "Second chances", ask: "When did someone let you start over with a clean copy?" },
+      { about: "With others", ask: "When have you been the new person, or the stranger? Who was kind?" },
+    ],
+    title: "What does God ask?",
+    verse: "12",
+    quote: "what does the LORD your God ask of you",
+    read: "Moses broke the first stone tablets, and God wrote them a second time. Then Moses says simply what God wants: respect, love, and a whole heart. He says that God cares for orphans, widows and foreigners. The people are to love the foreigner, because they know how that feels.",
+    reflect: "Moses says that God's commands are “for your own good.” Which one has been good for you?",
+    extra: [{ about: "Everyday life", ask: "Who is new where you live, work or worship? What would help them?" }],
+  },
   30: {
     think: [
       { about: "Everyday life", ask: "When have you looked far away for something that was close to home?" },
@@ -55,5 +79,17 @@ export default {
     read: "Moses is a hundred and twenty years old, and he won't be crossing the river. He hands everything over to Joshua in front of all the people, and he gives him these words to take along.",
     reflect: "What is ahead of you that you wish someone would go through first?",
     extra: [{ about: "Everyday life", ask: "What is hard about not getting to finish something yourself?" }],
+  },
+  34: {
+    think: [
+      { about: "Growing older", ask: "What have you worked on that someone else will finish?" },
+      { about: "Hard times", ask: "What dream have you seen from far away, but not walked into?" },
+    ],
+    title: "The view from the mountain",
+    verse: "4",
+    quote: "I have let you see it with your own eyes",
+    read: "Moses climbs a mountain, and God shows him the whole land that he has walked toward for forty years. He won't go in. He dies there at a hundred and twenty, and God buries him in a place that nobody knows. Then Joshua takes over, and the story goes on.",
+    reflect: "What would you like people to say you were faithful in?",
+    extra: [{ about: "With others", ask: "Moses had laid his hands on Joshua. Whom are you helping to get ready?" }],
   },
 };

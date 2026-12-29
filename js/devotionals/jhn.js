@@ -94,6 +94,18 @@ export default {
       { about: "Thinking it through", ask: "Later many people leave, and Jesus asks the Twelve if they want to go, too. What has made you stay?" },
     ],
   },
+  7: {
+    think: [
+      { about: "In the news", ask: "“Stop judging by outward appearances” (verse 24). Whom have you judged too fast?" },
+      { about: "Family", ask: "How do you live with people you love who don't believe what you believe?" },
+    ],
+    title: "If anyone is thirsty",
+    verse: "37",
+    quote: "If anyone is thirsty, let him come to Me and drink.",
+    read: "It's a big festival, and everybody has an opinion about Jesus. He's good, He's a liar, He can't be the one. Even His brothers don't believe in Him yet. On the last day He stands up and calls out to anyone who is thirsty. Later Nicodemus asks for something simple: shouldn't we hear Him first?",
+    reflect: "What are you thirsty for? Where do you usually go to drink?",
+    extra: [{ about: "With others", ask: "It took courage for Nicodemus to speak up. When have you asked for someone to be heard?" }],
+  },
   8: {
     think: [
       { about: "Online", ask: "How do people throw stones today?" },

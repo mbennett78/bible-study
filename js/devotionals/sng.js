@@ -17,4 +17,16 @@ export default {
       },
     ],
   },
+  8: {
+    think: [
+      { about: "Family", ask: "Which couple has shown you what lasting love looks like?" },
+      { about: "Hard times", ask: "What “mighty waters” has your love for someone come through?" },
+    ],
+    title: "Love is as strong as death",
+    verse: "7",
+    quote: "Mighty waters cannot quench love; rivers cannot sweep it away.",
+    read: "This song of two people in love ends with some of the best lines ever written about it. Love is as strong as death. Floods can't put it out, and nobody can buy it. If someone offered everything in the house for it, people would only shake their heads.",
+    reflect: "Whom do you love with a love that money couldn't buy? Have you said so lately?",
+    extra: [{ about: "Everyday life", ask: "“Do not arouse or awaken love until the time is right” (verse 4). What is worth waiting for?" }],
+  },
 };

@@ -1,5 +1,17 @@
 // Isaiah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "With others", ask: "What does it feel like when someone gives you a gift but won't treat you well?" },
+      { about: "Second chances", ask: "Which stain do you think can't come out?" },
+    ],
+    title: "White as snow",
+    verse: "18",
+    quote: "Though your sins are like scarlet, they will be as white as snow",
+    read: "God is like a parent whose children have left. Even an ox knows who feeds it, He says. The people still bring gifts to the temple, but they're hurting others, and He's tired of the show. Learn to do right, He says. Help the orphan and the widow. Then He says, let's talk.",
+    reflect: "“Come now, let us reason together.” What would you like to talk over with God?",
+    extra: [{ about: "In the news", ask: "Whose cause could you plead (verse 17)? Where would you start?" }],
+  },
   6: {
     think: [
       { about: "Everyday life", ask: "When have you volunteered before you knew what the job was?" },
@@ -36,6 +48,54 @@ export default {
     reflect: "What looks cut down in your life that may still have roots?",
     extra: [{ about: "Art", ask: "This scene has been painted many times. How would you paint it?" }],
   },
+  12: {
+    think: [
+      { about: "Everyday life", ask: "What do you turn on without thinking that others would be thrilled to have?" },
+      { about: "Songs", ask: "“The LORD GOD is my strength and my song” (verse 2). Which song gives you strength?" },
+    ],
+    title: "Water with joy",
+    verse: "3",
+    quote: "With joy you will draw water from the springs of salvation",
+    read: "This chapter is six verses long, and it's a song for a day that hasn't come yet. The singer says that God was angry, and now He comforts. In a dry country, a well meant life. So picture walking to the well every day and coming back glad.",
+    reflect: "What are you afraid of? What would it be to say, “I will trust and not be afraid”?",
+    extra: [{ about: "With others", ask: "Isaiah says to tell others what God has done. What would you tell?" }],
+  },
+  25: {
+    think: [
+      { about: "Hard times", ask: "Whose tears do you wish you could wipe away?" },
+      { about: "With others", ask: "Whom do you hope to sit next to at that table?" },
+    ],
+    title: "Every tear",
+    verse: "8",
+    quote: "The Lord GOD will wipe away the tears from every face",
+    read: "Isaiah sees a mountain with a table set on it. The best food is out, and it's for all peoples. There God takes away the cloth that covers everyone, and He swallows up death forever. He wipes the tears from every face. Then the people say, “We have waited for Him.”",
+    reflect: "What are you still waiting for God to make right?",
+    extra: [{ about: "A closer look", ask: "Read Revelation 21:4. What does John hear that sounds like Isaiah?" }],
+  },
+  26: {
+    think: [
+      { about: "Feelings", ask: "What does your mind go back to, over and over? What would you like it to rest on?" },
+      { about: "Prayer", ask: "When have you whispered a prayer because you couldn't do more?" },
+    ],
+    title: "Perfect peace",
+    verse: "3",
+    quote: "You will keep in perfect peace the steadfast of mind, because he trusts in You.",
+    read: "This is another song, about a strong city with open gates. In Hebrew, “perfect peace” is one word said twice: shalom, shalom. The song also remembers the hard nights, and prayers that were only whispered. Then comes a bright line: “Your dead will live.”",
+    reflect: "Where do you need “peace, peace” today?",
+    extra: [{ about: "Hope", ask: "What does the hope in verse 19 mean to you?" }],
+  },
+  35: {
+    think: [
+      { about: "Nature", ask: "Have you ever seen something bloom in a dry place?" },
+      { about: "Health", ask: "What healing do you long for, for yourself or someone else?" },
+    ],
+    title: "Streams in the desert",
+    verse: "6",
+    quote: "For waters will gush forth in the wilderness, and streams in the desert.",
+    read: "Everything dry comes to life. The desert blooms, weak knees get steady, and people who couldn't walk jump like deer. There's a safe road home, and everyone on it is singing. Isaiah wrote it for people with “anxious hearts,” and he tells them to be strong and not afraid.",
+    reflect: "Who has an anxious heart near you? What could you say to them?",
+    extra: [{ about: "Songs", ask: "What do you sing, or listen to, on the way home?" }],
+  },
   40: {
     think: [
       { about: "Health", ask: "What has been tiring you out lately? Is it your body, your mind or your heart?" },
@@ -48,6 +108,30 @@ export default {
     read: "The chapter opens with the word “comfort,” said twice, to people who had been through a great deal. Near the end it admits that even young people grow tired and fall. The strength it promises isn't their own.",
     reflect: "What are you waiting for? What is the waiting like?",
     extra: [{ about: "Nature", ask: "Verse 26 says to look up and see who made the stars. When did you last stop to look at them?" }],
+  },
+  41: {
+    think: [
+      { about: "Feelings", ask: "What are you afraid of at three in the morning?" },
+      { about: "Family", ask: "Whose hand did you hold when you were small? What did that feel like?" },
+    ],
+    title: "Do not fear",
+    verse: "10",
+    quote: "Do not fear, for I am with you; do not be afraid, for I am your God.",
+    read: "The nations are trembling, and people are telling each other to be strong while they nail down their idols. God speaks to His own people differently. He calls Abraham His friend. He says that He's holding them by the right hand, the way you'd hold a child's hand to cross a street.",
+    reflect: "God says I am with you, I will strengthen you, I will help you. Which one do you need the most?",
+    extra: [{ about: "With others", ask: "Whom could you hold by the hand this week?" }],
+  },
+  42: {
+    think: [
+      { about: "Hard times", ask: "Do you feel more like the bent reed or the wick that's almost out?" },
+      { about: "With others", ask: "Who has been gentle with you when you couldn't take any more?" },
+    ],
+    title: "A bruised reed",
+    verse: "3",
+    quote: "A bruised reed He will not break and a smoldering wick He will not extinguish",
+    read: "God introduces His Servant. He won't shout in the street, and He'll be gentle with people who are nearly broken or nearly burned out. He won't give up until there's justice. Matthew says that Jesus fits this picture (Matthew 12:18 to 21).",
+    reflect: "Who near you needs gentle handling right now?",
+    extra: [{ about: "In the news", ask: "How can someone work for justice without shouting? Have you seen it done?" }],
   },
   43: {
     think: [
@@ -64,6 +148,30 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "He knows your name", url: "https://followthebible.com/devotional/he-knows-your-name" }],
   },
+  49: {
+    think: [
+      { about: "Everyday life", ask: "What do you write down so that you won't forget it?" },
+      { about: "Hard times", ask: "When have you felt forgotten? Who remembered you?" },
+    ],
+    title: "Written on His hands",
+    verse: "16",
+    quote: "Behold, I have inscribed you on the palms of My hands",
+    read: "Zion says that God has forgotten her. He answers with a question: can a mother forget her baby? And even if she could, He says, “I will not forget you!” Then He holds out His hands and shows her what is written there.",
+    reflect: "What does it do for you to picture your name on God's hands?",
+    extra: [{ about: "With others", ask: "Who might be feeling forgotten? How could you let them know they aren't?" }],
+  },
+  52: {
+    think: [
+      { about: "Everyday life", ask: "What is the best news anyone ever brought you? Who brought it?" },
+      { about: "With others", ask: "What good news could your feet carry to someone?" },
+    ],
+    title: "Beautiful feet",
+    verse: "7",
+    quote: "How beautiful on the mountains are the feet of those who bring good news",
+    read: "Imagine a ruined city waiting for news. Someone on the wall sees a runner far off, and those dusty feet look beautiful, because of the message they carry: peace, and “Your God reigns!” Even the ruins are told to sing. The chapter ends with God's Servant, who suffers and is lifted up.",
+    reflect: "What in your life looks like a ruin that could sing?",
+    extra: [{ about: "A closer look", ask: "The end of this chapter leads into Isaiah 53. What do you notice when you read them together?" }],
+  },
   53: {
     think: [
       { about: "Everyday life", ask: "Whom do people look away from where you live?" },
@@ -75,6 +183,18 @@ export default {
     read: "Isaiah describes a servant whom people turned away from. They thought they knew why he suffered, and they were mistaken. The New Testament writers saw Jesus in this chapter (Acts 8:32-35).",
     reflect: "What does it mean to you that he was “acquainted with grief”?",
     extra: [{ about: "A closer look", ask: "“We all like sheep have gone astray” (verse 6). Why do you think Isaiah picks sheep?" }],
+  },
+  54: {
+    think: [
+      { about: "Everyday life", ask: "What has shifted under you that you thought would never move?" },
+      { about: "Family", ask: "“Enlarge the site of your tent.” Whom could you make room for?" },
+    ],
+    title: "Though the mountains move",
+    verse: "10",
+    quote: "Though the mountains may be removed and the hills may be shaken, My loving devotion will not depart from you",
+    read: "God speaks to someone who has been left alone and is ashamed. Make your tent bigger, He says, because more people are coming. He reminds her of His promise after the flood. Mountains may move, but His love for her won't.",
+    reflect: "What shame would you like to be able to forget?",
+    extra: [{ about: "Hope", ask: "What has stayed the same through every change in your life?" }],
   },
   55: {
     think: [
@@ -102,6 +222,18 @@ export default {
     read: "The people go without food, and they wonder why God doesn't notice. He says that they were still fighting, and still pushing their workers. The fast that He'd like is another kind: share your bread, bring in the homeless, don't turn away from your own family.",
     reflect: "“You will be like a well-watered garden” (verse 11). What waters you?",
     extra: [{ about: "With others", ask: "Is it harder to be kind to strangers or to your own relatives? Why?" }],
+  },
+  60: {
+    think: [
+      { about: "Nature", ask: "What is the best sunrise you've ever seen?" },
+      { about: "With others", ask: "Whose light do people walk toward? What makes them like that?" },
+    ],
+    title: "Arise, shine",
+    verse: "1",
+    quote: "Arise, shine, for your light has come, and the glory of the LORD rises upon you.",
+    read: "It's dark everywhere, and then the sun comes up on one city. People start walking toward it from far away, with their children in their arms and gifts of gold and frankincense. The gates stay open day and night. One day, it says, the days of sorrow will be over.",
+    reflect: "What would it take for you to get up and shine a little today?",
+    extra: [{ about: "A closer look", ask: "Read Matthew 2:11. What in Isaiah's picture does it remind you of?" }],
   },
   61: {
     think: [
