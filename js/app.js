@@ -80,6 +80,7 @@ import {
 import { RESET_KEY, STARTER_KEY, askNewPassword, flag, initSignIn, showGate } from "./screens/sign-in.js";
 import { initStudySheet } from "./screens/study-sheet.js";
 import { initTour } from "./screens/tour.js";
+import { initTourOffer, offerTourAgain } from "./screens/tour-offer.js";
 import { initSermonPlayer } from "./screens/sermon-player.js";
 import { initUpdates } from "./screens/updates.js";
 import { initVerseTools } from "./screens/verse-tools.js";
@@ -155,6 +156,7 @@ wireShareKey();
 setupAccountButton();
 inviteWelcome();
 initTour();
+initTourOffer();
 initHelp();
 initSettingsLayout();
 initUpdates();
@@ -164,6 +166,7 @@ initLively();
 initStoryPages();
 initGameAlerts();
 afterSignIn();
+offerTourAgain();
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.
 async function startAccount() {
