@@ -33,6 +33,18 @@ export default {
     reflect: "How would you treat a stranger if you remembered that they are crowned “with glory and honor”?",
     extra: [{ about: "Children", ask: "The psalm mentions the mouths of children. What has a child said that stayed with you?" }],
   },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What about your life would you not trade?" },
+      { about: "At night", ask: "“Even at night my conscience instructs me” (verse 7). What comes clear to you at night?" },
+    ],
+    title: "The path of life",
+    verse: "11",
+    quote: "You will fill me with joy in Your presence, with eternal pleasures at Your right hand.",
+    read: "David looks around at his life as you might look over a piece of land. The lines, he says, have fallen in pleasant places. On the day of Pentecost, Peter quotes the end of this psalm to talk about Jesus rising from the dead.",
+    reflect: "Where do you find joy that lasts longer than a day?",
+    extra: [{ about: "Reading", ask: "Look at Acts 2:25 to 28. What does Peter see in David's words?" }],
+  },
   19: {
     think: [
       { about: "Nature", ask: "Have you ever felt that something outdoors was telling you something? What was it?" },
@@ -98,6 +110,18 @@ export default {
     read: "David says he isn't afraid, and a few lines later he is asking God not to hide from him. Both are in the same song. He ends by telling himself to wait and be strong.",
     reflect: "What does waiting look like for you right now?",
     extra: [{ about: "Family", ask: "Verse 10 speaks about being left by a father and mother. What would you say to someone who has been?" }],
+  },
+  32: {
+    think: [
+      { about: "Health", ask: "What does keeping a secret do to your body?" },
+      { about: "Everyday life", ask: "Is it harder for you to say “I'm sorry” or “I forgive you”?" },
+    ],
+    title: "When I kept silent",
+    verse: "5",
+    quote: "I said, “I will confess my transgressions to the LORD,” and You forgave the guilt of my sin.",
+    read: "David remembers what it was like to keep something hidden. He felt it in his bones. Then he said it out loud to God. The psalm opens with the word “blessed,” and he means the person who has been forgiven.",
+    reflect: "What would you feel lighter without?",
+    extra: [{ about: "Home", ask: "David calls God his “hiding place.” Where did you hide as a child?" }],
   },
   34: {
     think: [
@@ -212,6 +236,18 @@ export default {
       { who: "Orange View Church of Christ", what: "A Father's compassion", url: "https://followthebible.com/devotional/a-father-s-compassion" },
     ],
   },
+  118: {
+    think: [
+      { about: "Everyday life", ask: "When has something that you turned down turned out to matter?" },
+      { about: "At work", ask: "Who gets passed over? What might people be missing?" },
+    ],
+    title: "The stone they didn't want",
+    verse: "22",
+    quote: "The stone the builders rejected has become the cornerstone.",
+    read: "Builders looked at a stone and set it aside, and it turned out to be the one that everything else rests on. Jesus quotes this verse about Himself. A little further on is a line that many people know: “This is the day that the LORD has made.”",
+    reflect: "What would change if you began tomorrow with “This is the day”?",
+    extra: [{ about: "Music", ask: "Which song did you learn first in church or as a child?" }],
+  },
   119: {
     think: [
       { about: "Everyday life", ask: "Would you rather see the whole road or just the next step?" },
@@ -262,5 +298,17 @@ export default {
     extra: [
       { about: "Family", ask: "David says he was woven together in his mother's womb (verse 13). What were you told about the day you were born?" },
     ],
+  },
+  145: {
+    think: [
+      { about: "Family", ask: "Who told you about God first? What did they say?" },
+      { about: "Learning", ask: "Try it: what are you thankful for that starts with A? With B? With C?" },
+    ],
+    title: "One generation to the next",
+    verse: "4",
+    quote: "One generation will commend Your works to the next",
+    read: "In Hebrew this is an alphabet song, with verses that begin with one letter after another. It praises God from A to Z, you might say. In the middle is the thought that someone will always have to pass the story on.",
+    reflect: "What would you like the next generation to hear from you?",
+    extra: [{ about: "Everyday life", ask: "“The LORD is near to all who call on Him.” When has He seemed near to you?" }],
   },
 };

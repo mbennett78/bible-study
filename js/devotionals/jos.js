@@ -18,6 +18,20 @@ export default {
       },
     ],
   },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "When have you been surprised by who had great faith?" },
+      { about: "Family", ask: "Rahab asks for her whole family to be saved. Whom would you ask for?" },
+    ],
+    title: "A cord in the window",
+    verse: "11",
+    quote: "for the LORD your God is God in the heavens above and on the earth below.",
+    read: "Rahab lives in the city wall, and most people there would not have called her respectable. She hides two strangers. She has only heard about what God did, and she believes it. Matthew puts her name in the family of Jesus.",
+    reflect: "What have you only heard about God that you'd like to see for yourself?",
+    extra: [
+      { about: "Hard questions", ask: "Rahab told a lie to protect two people. Readers have disagreed about it for centuries. What do you think?" },
+    ],
+  },
   4: {
     think: [
       { about: "At home", ask: "What thing in your house would make a visitor ask for the story?" },
@@ -46,6 +60,18 @@ export default {
         ask: "People have wrestled with the destruction in this chapter for a very long time. What do you do with a hard part of the Bible?",
       },
     ],
+  },
+  14: {
+    think: [
+      { about: "Growing older", ask: "Whom do you know who is still going strong? What keeps them going?" },
+      { about: "Everyday life", ask: "How do you stay kind when you have to pay for someone else's mistake?" },
+    ],
+    title: "Eighty-five and ready",
+    verse: "11",
+    quote: "As my strength was then, so it is now for war, for going out, and for coming in.",
+    read: "Caleb has waited forty-five years. He was right when nearly everyone else was wrong, and he still had to walk through the desert with them. Now he's eighty-five. He asks for the hill country, where it won't be easy.",
+    reflect: "What hill would you still like to climb?",
+    extra: [{ about: "Work and rest", ask: "Caleb asked for something hard. When has something hard been good for you?" }],
   },
   24: {
     think: [

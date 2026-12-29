@@ -12,6 +12,18 @@ export default {
     reflect: "Who could use your company more than your advice?",
     extra: [{ about: "Hard questions", ask: "Job asks if we should accept only good from God, and not adversity. What would you answer?" }],
   },
+  19: {
+    think: [
+      { about: "Music", ask: "These words are sung in Handel's “Messiah” and in a well-known hymn. What song says what you believe?" },
+      { about: "Hard times", ask: "What is it like to feel forgotten by people who used to come around?" },
+    ],
+    title: "But I know",
+    verse: "25",
+    quote: "But I know that my Redeemer lives, and in the end He will stand upon the earth.",
+    read: "Job has just finished listing everyone who has turned away: his brothers, his friends, even the children in the street. He begs for pity. Then, out of the middle of all that, come these words. He wished they could be cut in rock.",
+    reflect: "How would you finish the sentence, “But I know...”?",
+    extra: [{ about: "Everyday life", ask: "If you could have one sentence cut in stone, what would it say?" }],
+  },
   38: {
     think: [
       { about: "Nature", ask: "What in nature makes you feel small, in a good way?" },

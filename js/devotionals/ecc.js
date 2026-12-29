@@ -27,4 +27,16 @@ export default {
     reflect: "Who has fallen lately that you could help up?",
     extra: [{ about: "Everyday life", ask: "“A cord of three strands is not quickly broken.” What are the strands in your life?" }],
   },
+  12: {
+    think: [
+      { about: "Growing older", ask: "What do you wish you'd known at twenty? What do you hope you'll still know at eighty?" },
+      { about: "Reading", ask: "There is no end to the making of books, says verse 12. What are you glad that you read?" },
+    ],
+    title: "While you are young",
+    verse: "1",
+    quote: "Remember your Creator in the days of your youth",
+    read: "This is a picture of growing old, told as if a person were a house: the windows grow dim, the grinders are few, and people rise at the sound of a bird. It's sad, and it's a little funny. Then the Teacher gives his conclusion in one line.",
+    reflect: "If you had to put what matters into one line, what would it be?",
+    extra: [{ about: "With others", ask: "Which older person's stories should you be writing down?" }],
+  },
 };

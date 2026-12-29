@@ -26,6 +26,23 @@ export default {
     reflect: "What are you still turning over in your heart?",
     extra: [{ about: "Growing older", ask: "Simeon and Anna had waited for many years (verses 25 to 38). What have you waited a long time to see?" }],
   },
+  7: {
+    think: [
+      { about: "With others", ask: "What is the difference between looking at someone and seeing them?" },
+      { about: "At the table", ask: "How do you make a guest feel welcome? How can you tell when you aren't?" },
+    ],
+    title: "Do you see this woman?",
+    verse: "38",
+    quote: "she began to wet His feet with her tears and wipe them with her hair.",
+    read: "A woman comes in where she isn't welcome. The host sees what kind of person she has been. Jesus tells him a story about two debts, and then asks him a strange question: “Do you see this woman?”",
+    reflect: "How much have you been forgiven?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Earlier Jesus meets a mother at her son's funeral and stops for her (verse 13). When has someone stopped for you?",
+      },
+    ],
+  },
   10: {
     think: [
       {
@@ -87,6 +104,40 @@ export default {
         url: "https://followthebible.com/devotional/the-prodigal-son-the-younger-brother",
       },
     ],
+  },
+  17: {
+    think: [
+      {
+        about: "What a study found",
+        blip: {
+          text: "In a study of 335 adults, people watched a video of a worker who got help from a colleague. When the worker said “thank you,” the people watching thought better of them: more trustworthy, more helpful, better to work with.",
+          from: "Northeastern University",
+          date: "September 2026",
+          url: "https://news.northeastern.edu/2026/09/02/gratitude-expression-research/",
+        },
+        ask: "When did a “thank you” matter to you? Did you say so?",
+      },
+      { about: "Everyday life", ask: "What do you think kept the other nine?" },
+    ],
+    title: "One came back",
+    verse: "15",
+    quote: "When one of them saw that he was healed, he came back, praising God in a loud voice.",
+    read: "Ten men call out to Jesus from a distance, and all ten are healed as they go. One turns around. He is a Samaritan, somebody that people there looked down on. Jesus wonders aloud where the other nine are.",
+    reflect: "Whom have you never gone back to thank?",
+    extra: [{ about: "With others", ask: "The one who came back was an outsider. What have you learned from someone outside your own circle?" }],
+  },
+  18: {
+    think: [
+      { about: "Everyday life", ask: "When do you catch yourself thinking, “At least I'm not like that”?" },
+      { about: "Prayer", ask: "The chapter begins with a widow who won't stop asking. What have you kept praying for?" },
+    ],
+    title: "Two prayers",
+    verse: "13",
+    quote: "God, have mercy on me, a sinner!",
+    read: "Two men go up to pray. One tells God about his good habits, and how glad he is not to be like the other one. The other stands at a distance and can hardly look up. Jesus tells us which of them went home right with God.",
+    reflect: "If your prayer could be only one line, what would it be?",
+    extra: [{ about: "Family", ask: "People bring babies to Jesus, and the disciples try to stop them. What can we learn from small children?" }],
+    more: [{ who: "Orange View Church of Christ", what: "The persistent widow", url: "https://followthebible.com/devotional/the-persistent-widow" }],
   },
   19: {
     think: [

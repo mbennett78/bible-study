@@ -1,5 +1,22 @@
 // Mark: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "Where do you go to be alone? When did you last get there?" },
+      { about: "Health", ask: "A man with leprosy comes, and Jesus touches him. What can touch say that words can't?" },
+    ],
+    title: "While it was still dark",
+    verse: "35",
+    quote: "Jesus got up and slipped out to a solitary place to pray.",
+    read: "Mark is in a hurry. By the end of the first chapter Jesus has been baptized and tempted, has called four friends, and has healed many who were sick. The next morning He's missing. He has gone off by Himself, before it's light.",
+    reflect: "What would you have to slip away from to be quiet for ten minutes?",
+    extra: [
+      {
+        about: "At work",
+        ask: "Everyone was looking for Him, and He went somewhere else (verses 37 and 38). How do you decide which needs are yours?",
+      },
+    ],
+  },
   2: {
     think: [
       { about: "Friends", ask: "Who would carry you up onto a roof?" },
@@ -33,7 +50,7 @@ export default {
     ],
     title: "The whole story",
     verse: "34",
-    quote: "Daughter,” said Jesus, “your faith has healed you. Go in peace and be free of your affliction.",
+    quote: "your faith has healed you. Go in peace and be free of your affliction.",
     read: "Jesus is hurrying to a sick child when He stops for a woman in the crowd. She had been ill for twelve years, and had spent all she had on doctors. She hoped to go unnoticed. He waits while she tells Him everything, and He calls her daughter.",
     reflect: "What would you tell Him, if He stopped and waited for the whole story?",
     extra: [
@@ -55,5 +72,22 @@ export default {
     reflect: "Whose voice might you be hushing, or walking past?",
     extra: [{ about: "Money", ask: "A rich man goes away sad. What would be hardest for you to give up?" }],
     more: [{ who: "Orange View Church of Christ", what: "Servants of all", url: "https://followthebible.com/devotional/servants-of-all" }],
+  },
+  12: {
+    think: [
+      { about: "Money", ask: "What gift, small in size, has meant the most to you?" },
+      { about: "Everyday life", ask: "Who gives a great deal and is never noticed?" },
+    ],
+    title: "Two small coins",
+    verse: "43",
+    quote: "this poor widow has put more than all the others into the treasury.",
+    read: "Jesus sits down and watches people give. The rich put in a lot. A widow puts in two of the smallest coins there are. Nobody else would have noticed, and He calls His friends over to tell them about it.",
+    reflect: "What would Jesus have seen if He had been sitting near you this week?",
+    extra: [
+      {
+        about: "Thinking it through",
+        ask: "Heart, soul, mind and strength (verse 30): which of these comes easiest when you love God? Which is hardest?",
+      },
+    ],
   },
 };

@@ -12,6 +12,25 @@ export default {
     reflect: "What is something broken near you that you'd like to help mend?",
     extra: [{ about: "With others", ask: "The people answer, “Let us start rebuilding.” What have you built or fixed together with other people?" }],
   },
+  4: {
+    think: [
+      { about: "At work", ask: "What have you nearly quit when you were halfway through?" },
+      { about: "Everyday life", ask: "What do you do with people who make fun of something you care about?" },
+    ],
+    title: "One hand on the work",
+    verse: "6",
+    quote: "for the people had a mind to work.",
+    read: "People stand around and make jokes about the wall: even a fox could knock it down. Nehemiah prays, posts a guard and keeps building. Halfway is a hard place to be. They're tired, and there's still so much rubble.",
+    reflect: "What is the rubble in your way?",
+    extra: [{ about: "With others", ask: "They worked beside their own families, near their own homes. What needs building near yours?" }],
+    more: [
+      {
+        who: "Orange View Church of Christ",
+        what: "Building while others mock",
+        url: "https://followthebible.com/devotional/nehemiah-building-while-others-mock",
+      },
+    ],
+  },
   8: {
     think: [
       { about: "Reading", ask: "Who has helped you to understand something in the Bible?" },

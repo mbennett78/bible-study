@@ -41,4 +41,16 @@ export default {
     reflect: "Pick one short line from verses 9 to 18. What would it look like for you this week?",
     extra: [{ about: "At work or church", ask: "Paul says that we have different gifts. What do people come to you for?" }],
   },
+  15: {
+    think: [
+      { about: "With others", ask: "How do you stay close to someone who sees things differently?" },
+      { about: "In your words", ask: "What is the difference between accepting a person and agreeing with them?" },
+    ],
+    title: "Make room",
+    verse: "7",
+    quote: "Accept one another, then, just as Christ accepted you, in order to bring glory to God.",
+    read: "Paul has been writing about believers who don't agree: about food, about special days. He doesn't settle every question. He asks the strong to be patient with the weak, and he asks both of them to welcome each other.",
+    reflect: "Who made room for you when you weren't sure you belonged?",
+    extra: [{ about: "Everyday life", ask: "Paul ends with hope: that they “may overflow with hope” (verse 13). Who around you overflows with it?" }],
+  },
 };

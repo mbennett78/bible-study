@@ -15,6 +15,18 @@ export default {
     reflect: "What are you trying to figure out all on your own right now?",
     extra: [{ about: "With others", ask: "Verse 27 says not to hold back good when it's in your power to do it. What good is in your power today?" }],
   },
+  4: {
+    think: [
+      { about: "Family", ask: "What advice did you get from a parent or grandparent that you'd pass on?" },
+      { about: "Online", ask: "What do you let into your heart in a day? What would you like to let in less?" },
+    ],
+    title: "First light",
+    verse: "18",
+    quote: "The path of the righteous is like the first gleam of dawn, shining brighter and brighter until midday.",
+    read: "A father is talking to his children about what his own father told him. He says to guard your heart, because everything you do flows from it. He says that a good path doesn't start out bright. It gets lighter as you go.",
+    reflect: "What is clearer to you now than it was five years ago?",
+    extra: [{ about: "Everyday life", ask: "“Make a level path for your feet” (verse 26). What would make your days a little more level?" }],
+  },
   15: {
     think: [
       { about: "At home", ask: "When has someone's calm voice changed the whole room?" },

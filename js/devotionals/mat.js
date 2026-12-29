@@ -17,6 +17,18 @@ export default {
       },
     ],
   },
+  4: {
+    think: [
+      { about: "Health", ask: "When are you most easily tempted: hungry, tired, lonely or bored?" },
+      { about: "Learning", ask: "What verse, saying or song comes to you when you need it?" },
+    ],
+    title: "Hungry",
+    verse: "4",
+    quote: "Man shall not live on bread alone, but on every word that comes from the mouth of God.",
+    read: "Jesus has not eaten for forty days, and the first temptation is about bread. Each time He answers with something He had learned from Scripture. Soon after that He's walking by a lake, calling fishermen by name.",
+    reflect: "What are you hungry for that isn't food?",
+    extra: [{ about: "At work", ask: "The fishermen left their nets. What would be hard for you to leave?" }],
+  },
   5: {
     think: [
       { about: "Everyday life", ask: "Which of the blessings in verses 3 to 12 surprises you the most?" },
@@ -127,6 +139,18 @@ export default {
     more: [
       { who: "Orange View Church of Christ", what: "The unforgiving servant", url: "https://followthebible.com/devotional/the-unforgiving-servant" },
     ],
+  },
+  20: {
+    think: [
+      { about: "At work", ask: "Whose side are you on, honestly?" },
+      { about: "Family", ask: "Where did “it isn't fair” get said the most in your house?" },
+    ],
+    title: "It isn't fair",
+    verse: "15",
+    quote: "Or are you envious because I am generous?",
+    read: "Some workers start at dawn, and some in the last hour of the day. They're all paid the same. The early ones got exactly what they'd agreed on, and they were content until they saw what the others got.",
+    reflect: "When were you the one who came late and was paid in full?",
+    extra: [{ about: "Everyday life", ask: "How does comparing change the way you feel about what you have?" }],
   },
   25: {
     think: [

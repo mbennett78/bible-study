@@ -44,6 +44,18 @@ export default {
       },
     ],
   },
+  4: {
+    think: [
+      { about: "At work", ask: "What job have you tried to talk your way out of?" },
+      { about: "Everyday life", ask: "What do you have in your hand, so ordinary that you don't think it counts?" },
+    ],
+    title: "What is in your hand?",
+    verse: "10",
+    quote: "I am slow of speech and tongue.",
+    read: "Moses has one reason after another why it shouldn't be him. God asks what he's holding, and it's only a shepherd's staff. In the end God sends his brother along to help him with the talking.",
+    reflect: "What reason do you usually give for “not me”?",
+    extra: [{ about: "With others", ask: "Moses gets Aaron. Who covers for what you find hard?" }],
+  },
   12: {
     think: [
       { about: "At the table", ask: "What meal in your family has a story behind it?" },
@@ -79,6 +91,20 @@ export default {
     read: "The people are hungry, and they complain. In the morning there is something on the ground that they have never seen. They call it manna. Those who try to save it overnight find that it has spoiled, except before the Sabbath.",
     reflect: "What is “enough for today” for you?",
     extra: [{ about: "Rest", ask: "On the seventh day there was nothing to gather. What could you leave undone for one day?" }],
+  },
+  17: {
+    think: [
+      { about: "Friends", ask: "Who has held your arms up?" },
+      { about: "Health", ask: "How do you know when you've been carrying something too long?" },
+    ],
+    title: "Tired arms",
+    verse: "12",
+    quote: "Then Aaron and Hur held his hands up, one on each side, so that his hands remained steady until the sun went down.",
+    read: "The battle is in the valley, and Moses is on the hill with his hands raised. Nobody can hold their arms up all day. His friends don't take over, and they don't tell him to try harder. They find him a stone to sit on, and they each take a side.",
+    reflect: "Whose arms are getting tired near you?",
+    extra: [
+      { about: "Everyday life", ask: "The people were thirsty and asked, “Is the LORD among us or not?” (verse 7). When have you wondered that?" },
+    ],
   },
   20: {
     think: [

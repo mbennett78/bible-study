@@ -15,6 +15,20 @@ export default {
     reflect: "What would you like to come and see for yourself?",
     extra: [{ about: "Nature", ask: "“The Light shines in the darkness.” When has a small light made a big difference?" }],
   },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "What does it tell you that His first sign was at a party?" },
+      { about: "With others", ask: "Mary noticed the problem before most people did. Who in your family sees what's needed?" },
+    ],
+    title: "The best for last",
+    verse: "5",
+    quote: "Do whatever He tells you.",
+    read: "The first sign that John tells about isn't a healing. It's at a wedding, where the family has run out of wine and is about to be embarrassed. Hardly anyone finds out what happened. The servants who carried the water know.",
+    reflect: "Where has the best come later than you expected?",
+    extra: [
+      { about: "Thinking it through", ask: "In the same chapter Jesus turns over tables in the temple. How do you put those two scenes together?" },
+    ],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "Nicodemus asks, “How can this be?” What question about faith have you been slow to ask out loud?" },
@@ -57,6 +71,18 @@ export default {
     extra: [
       { about: "Thinking it through", ask: "Later many people leave, and Jesus asks the Twelve if they want to go, too. What has made you stay?" },
     ],
+  },
+  8: {
+    think: [
+      { about: "Online", ask: "How do people throw stones today?" },
+      { about: "Everyday life", ask: "Why do you suppose the older ones left first?" },
+    ],
+    title: "Stones on the ground",
+    verse: "7",
+    quote: "Let him who is without sin among you be the first to cast a stone at her.",
+    read: "They bring a woman and stand her in the middle, and she has no name in the story. Jesus bends down and writes on the ground. Then He says one sentence. They leave one at a time, the older ones first.",
+    reflect: "What stone could you put down?",
+    extra: [{ about: "Reading", ask: "Many Bibles have a note that the oldest copies don't have this story. What do you do with a note like that?" }],
   },
   9: {
     think: [

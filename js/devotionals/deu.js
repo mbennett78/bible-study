@@ -17,6 +17,21 @@ export default {
       },
     ],
   },
+  30: {
+    think: [
+      { about: "Everyday life", ask: "When have you looked far away for something that was close to home?" },
+      {
+        about: "Family",
+        ask: "Moses says to choose “so that you and your descendants may live.” Which of your choices will matter to people after you?",
+      },
+    ],
+    title: "Very near",
+    verse: "14",
+    quote: "But the word is very near you; it is in your mouth and in your heart, so that you may obey it.",
+    read: "Moses says that they don't have to climb up to heaven or cross the sea to find out what God wants. It's close to them already. Then he sets out a choice in the simplest words he can find: choose life.",
+    reflect: "What would choosing life look like in one small thing today?",
+    extra: [{ about: "Memory", ask: "What words are in your mouth and heart because someone put them there?" }],
+  },
   31: {
     think: [
       { about: "Growing older", ask: "What would you like to hand on to someone younger?" },

@@ -91,6 +91,30 @@ export default {
       { who: "Orange View Church of Christ", what: "Noah", url: "https://followthebible.com/devotional/noah-obedience-in-the-face-of-ridicule" },
     ],
   },
+  9: {
+    think: [
+      { about: "Nature", ask: "When did you last stop to look at a rainbow? Who was with you?" },
+      { about: "Everyday life", ask: "What helps you to remember a promise you've made?" },
+    ],
+    title: "A sign in the clouds",
+    verse: "13",
+    quote: "I have set My rainbow in the clouds, and it will be a sign of the covenant between Me and the earth.",
+    read: "After the flood God makes a promise, and He makes it to everybody: Noah's family, the birds, the animals and those not yet born. He says that when the bow appears He will see it and remember.",
+    reflect: "What promise are you holding on to?",
+    extra: [{ about: "A closer look", ask: "The promise includes “every living creature.” How might that change the way we look at animals?" }],
+  },
+  11: {
+    think: [
+      { about: "At work", ask: "What do people build to make a name for themselves today?" },
+      { about: "Online", ask: "We have more ways to talk than ever. When do we still not understand each other?" },
+    ],
+    title: "A name for ourselves",
+    verse: "4",
+    quote: "that we may make a name for ourselves and not be scattered over the face of all the earth.",
+    read: "The people have a new kind of brick, a big plan and a fear of being scattered. They want a tower that reaches the heavens. Genesis says that the LORD “came down” to see it. By the end they can't understand each other.",
+    reflect: "Whose name would you like to be remembered along with yours?",
+    extra: [{ about: "Languages", ask: "What word in another language do you love? What does it say that yours can't?" }],
+  },
   12: {
     think: [
       {
@@ -122,6 +146,18 @@ export default {
     read: "Three strangers come by in the heat of the day, and Abraham runs to feed them. Sarah is listening from the tent when they say that she'll have a son. She laughs to herself. Later she names him Isaac, which means “he laughs.”",
     reflect: "What have you quietly stopped hoping for?",
     extra: [{ about: "Prayer", ask: "Abraham bargains with God for a whole city. Have you ever argued with God for somebody else?" }],
+  },
+  21: {
+    think: [
+      { about: "Family", ask: "When has one person's happy news been hard for someone else?" },
+      { about: "Hard times", ask: "Have you ever found help that had been near you all along?" },
+    ],
+    title: "A well in the desert",
+    verse: "19",
+    quote: "Then God opened her eyes, and she saw a well of water.",
+    read: "There is laughter in one tent, and sorrow outside it. Hagar has been sent away with her boy and a skin of water, and the water is gone. She sits a little way off because she can't bear to watch. God asks her what's wrong.",
+    reflect: "Who may be sitting a little way off today, where nobody can see?",
+    extra: [{ about: "A closer look", ask: "God hears the boy's voice. The name Ishmael means “God hears.” When have you felt heard?" }],
   },
   22: {
     think: [
@@ -161,6 +197,18 @@ export default {
     read: "Jacob is about to meet the brother he cheated twenty years before, and he is afraid. He sends gifts ahead and prays. Then he spends the night wrestling with a stranger. He leaves with a blessing, a new name and a limp.",
     reflect: "What hard thing left you with both a limp and a blessing?",
     extra: [{ about: "Names", ask: "Do you know why you were given your name, or what it means?" }],
+  },
+  33: {
+    think: [
+      { about: "Family", ask: "Is there a meeting that you've been dreading for a long time?" },
+      { about: "Everyday life", ask: "When has something you feared turned out to be kind?" },
+    ],
+    title: "The brother he was afraid of",
+    verse: "4",
+    quote: "Esau, however, ran to him and embraced him, threw his arms around his neck, and kissed him.",
+    read: "Jacob has had twenty years to imagine this meeting. He sends presents ahead and he bows seven times. Esau has four hundred men with him, and all he does is run. Then the two of them stand there and cry.",
+    reflect: "What might it take for you to go first?",
+    extra: [{ about: "A closer look", ask: "Jacob says that seeing his brother's face is like seeing the face of God. What do you think he means?" }],
   },
   37: {
     think: [
