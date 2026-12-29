@@ -124,8 +124,9 @@ export let split;
 
 // Changes how they read, keeping the place in the text.
 function pickReadMode(mode) {
-  const was = store.get("readMode");
-  if (mode === was) return;
+  const was = readingMode();
+  store.set("startedPlain", false); // from here on, it's their choice
+  if (mode === was && mode === store.get("readMode")) return;
   if (mode === "split") {
     beforeSplit = was === "plain" ? "plain" : "study";
     splitWith = null;
@@ -139,6 +140,30 @@ function pickReadMode(mode) {
     checkRefSide();
   });
   updateFollow();
+}
+
+// Someone new, who has read nothing yet, starts on Bible only, so the first page isn't too much at once.
+// Study Bible is one tap away.
+export function startSimply() {
+  const { book, chapter } = store.get("last"); // the app itself opens one chapter, ready to read
+  if (store.totalRead() || Object.keys(store.get("visits")).some((k) => k !== `${book}.${chapter}`)) return;
+  store.set("startedPlain", true);
+  setReadMode("plain");
+  checkRefSide();
+}
+
+// The tour points at study helps, so it shows Study Bible. Returns what puts their own way back.
+export function showStudyBible() {
+  const was = store.get("readMode"),
+    started = store.get("startedPlain");
+  if (was !== "plain") return () => {};
+  setReadMode("study");
+  checkRefSide();
+  return () => {
+    store.set("startedPlain", started);
+    setReadMode(was);
+    checkRefSide();
+  };
 }
 
 // One of the three choices under the header was tapped: Bible only, Study Bible or Split screen.
