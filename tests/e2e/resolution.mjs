@@ -16,7 +16,12 @@ try {
     if (!localStorage.getItem("bible-study:v1"))
       localStorage.setItem(
         "bible-study:v1",
-        JSON.stringify({ setup: { done: true }, merryChristmas: true, show: { buddy: false } }),
+        JSON.stringify({
+          setup: { done: true },
+          welcomedBack: true,
+          merryChristmas: true,
+          show: { buddy: false },
+        }),
       );
   });
   const page = await ctx.newPage();

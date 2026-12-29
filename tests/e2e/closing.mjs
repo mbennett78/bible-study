@@ -499,6 +499,28 @@ try {
       await ctx.close();
     }
     {
+      const ctx = await browser.newContext({ viewport });
+      await ctx.route(/js\/config\.js/, (r) =>
+        r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+      );
+      await ctx.addInitScript(
+        (d) => {
+          window.__today = "2026-12-29T12:00:00";
+          localStorage.setItem("bible-study:v1", JSON.stringify(d));
+        },
+        { uiScale: 125, name: "Ann", setup: { done: true, shown: true } },
+      );
+      const page = await ctx.newPage();
+      await page.goto(site.url);
+      await page.waitForTimeout(900);
+      const seen = await closeSeen(page, "#tourOffer[open]");
+      check("Welcome back has an ✕ in the top right corner", seen.ok && seen.corner);
+      await page.click("#tourOffer .dlg-x");
+      await page.waitForTimeout(200);
+      check("and it closes, with nothing behind it", !(await page.$("dialog[open]")));
+      await ctx.close();
+    }
+    {
       const fake = fakeSupabase(ann(), { ready: true });
       const { ctx, page } = await signInPage(browser, site.url, fake, { viewport });
       await ctx.addInitScript(() => {

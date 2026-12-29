@@ -2,7 +2,7 @@
 // whether they'd like a tour. Later asks one more time, the next time the app opens. Yes, No, or a second
 // Later, and it never asks again.
 // Run: node tests/e2e/touroffer.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -11,6 +11,14 @@ let stopped = null;
 const asking = (p) => p.locator("#tourOffer[open] [data-tour-yes]").isVisible();
 const offering = (p) => p.locator("#tourOffer[open] [data-video-watch]").isVisible();
 const watching = (p) => p.locator(".film-sheet[open] video").isVisible();
+const TODAY = "2026-12-29"; // the day Welcome back begins
+const SIZES = [
+  ["small phone", { width: 320, height: 568 }],
+  ["phone", { width: 390, height: 844 }],
+  ["phone sideways", { width: 844, height: 390 }],
+  ["iPad", { width: 774, height: 1032 }],
+  ["computer", { width: 1280, height: 800 }],
+];
 // Every answer is on the screen and big enough to tap.
 const inReach = (p, count) =>
   p.$$eval(
@@ -45,8 +53,9 @@ const tap = (p, sel) => p.click(sel, { timeout: 5000 });
 const settle = (p) => p.waitForTimeout(500);
 
 // Opens the app on a new device, or as someone who already has things saved.
-async function open(viewport, saved) {
+async function open(viewport, saved, today = "2026-11-30") {
   const ctx = await browser.newContext({ viewport });
+  await ctx.addInitScript((day) => (window.__today = `${day}T12:00:00`), today);
   await ctx.route(/js\/config\.js/, (r) =>
     r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
   );
@@ -78,13 +87,7 @@ async function reopen(p) {
 }
 
 try {
-  for (const [size, viewport] of [
-    ["small phone", { width: 320, height: 568 }],
-    ["phone", { width: 390, height: 844 }],
-    ["phone sideways", { width: 844, height: 390 }],
-    ["iPad", { width: 774, height: 1032 }],
-    ["computer", { width: 1280, height: 800 }],
-  ]) {
+  for (const [size, viewport] of SIZES) {
     const says = (name, ok) => check(`${size}: ${name}`, ok);
 
     // Later, twice
@@ -256,6 +259,102 @@ try {
   await p.evaluate(() => document.querySelector("[data-s-open]").click());
   await finishSetup(p);
   check("not even after going through setup again", !(await asking(p)) && !(await offering(p)));
+  await p.context().close();
+
+  // Welcome back, once, for people who were here before
+  const before = { name: "Mary", setup: { done: true, shown: true } };
+  const greeting = (p) => p.locator("#tourOffer[open] [data-back-watch]").isVisible();
+  for (const [size, viewport] of SIZES) {
+    const says = (name, ok) => check(`${size}, welcome back: ${name}`, ok);
+    p = await open(viewport, before, TODAY);
+    says("shows on opening", (await greeting(p)) && /Welcome back/.test(await p.textContent("#tourOffer")));
+    says("all three answers are on the screen", await inReach(p, 3));
+    await tap(p, "[data-back-no]");
+    says("No puts it away", !(await p.locator("dialog[open]").count()));
+    await reopen(p);
+    says("and it never comes back", !(await greeting(p)) && !(await asking(p)));
+    await p.context().close();
+
+    p = await open(viewport, before, TODAY);
+    await tap(p, "[data-back-watch]");
+    says("the demo plays, with the kids' one a tap away", await watching(p));
+    await tap(p, "[data-film-other]");
+    await tap(p, ".film-sheet .ws-close");
+    await settle(p);
+    says(
+      "closing it leaves them on Home, with nothing else asked",
+      !(await p.locator("dialog[open]").count()),
+    );
+    await reopen(p);
+    says("watching ends it too", !(await greeting(p)) && !(await asking(p)));
+    await p.context().close();
+
+    p = await open(viewport, before, TODAY);
+    await tap(p, "[data-back-tour]");
+    says("the tour starts", await p.locator(".tour-card").isVisible());
+    await tap(p, "#tourSkip");
+    says("and ends back on Home", (await p.getAttribute("body", "data-view")) === "home");
+    await reopen(p);
+    says("the tour ends it too", !(await greeting(p)) && !(await asking(p)));
+    await p.context().close();
+
+    p = await open(viewport, before, TODAY);
+    await tap(p, "#tourOffer .dlg-x");
+    await reopen(p);
+    says("so does ✕", !(await greeting(p)));
+    says("no page errors", !p.errors.length);
+    await p.context().close();
+  }
+
+  // Nobody gets both
+  p = await open({ width: 390, height: 844 }, null, TODAY);
+  await finishSetup(p);
+  await tap(p, "[data-skip-all]");
+  await reopen(p);
+  check("someone new never gets Welcome back", !(await greeting(p)));
+  await p.context().close();
+  p = await open({ width: 390, height: 844 }, null, TODAY);
+  await tap(p, "#setupLater");
+  await reopen(p);
+  check("nor someone new who left setup for later", !(await greeting(p)));
+  await p.context().close();
+  p = await open({ width: 390, height: 844 }, { name: "Mary", setup: { done: true, tour: "later" } }, TODAY);
+  check(
+    "someone who chose Later is asked about the tour, and only that",
+    (await asking(p)) && !(await greeting(p)),
+  );
+  await p.context().close();
+
+  // Signed in on two devices: an answer on one is enough
+  {
+    const people = [
+      { id: "ann", email: "ann@example.com", password: "grace-2026", meta: { own_password: true } },
+    ];
+    const fake = fakeSupabase(people, { ready: true });
+    fake.backups.ann = { data: { ...before, read: { "JHN.1": "2026-12-01T00:00:00Z" } } };
+    const device = async () => {
+      const { ctx, page } = await signInPage(browser, site.url, fake, {
+        viewport: { width: 390, height: 844 },
+      });
+      await ctx.addInitScript((day) => (window.__today = `${day}T12:00:00`), TODAY);
+      await page.goto(site.url);
+      await settle(page);
+      await page.fill("#gateEmail", "ann@example.com");
+      await page.fill("#gatePassword", "grace-2026");
+      await page.click("#gateForm button[type=submit]");
+      await page.waitForTimeout(1500);
+      return page;
+    };
+    const phone = await device();
+    check("signing in: Welcome back shows once their things are here", await greeting(phone));
+    const tablet = await device();
+    check("signing in: on the other device too, until it's answered", await greeting(tablet));
+    await tap(phone, "[data-back-no]");
+    await phone.waitForTimeout(9000); // saved to the account a few seconds after
+    await tablet.reload();
+    await tablet.waitForTimeout(1500);
+    check("signing in: answered on the phone, it's gone from the tablet", !(await greeting(tablet)));
+  }
 } catch (e) {
   stopped = e;
 } finally {
