@@ -169,7 +169,7 @@ export default {
         ["johnson", "\"Christ on the Cross is our mercy seat. There we meet God who comes to us then in tender mercy.\""],
         ["ironside", "\"God freely offers a righteousness to all.\""],
       ],
-      today: [{ who: "David Guzik", say: "At the cross God stays completely fair and still says \"not guilty\" to everyone who trusts Jesus.", url: "https://enduringword.com/bible-commentary/romans-3/" }] },
+      today: [{ who: "Alistair Begg", say: "He sees justice and mercy meeting at the cross. Christ took the punishment, and those who trust Him are declared righteous.", url: "https://www.truthforlife.org/devotionals/alistair-begg/5/29/2026/" }, { who: "David Guzik", say: "At the cross God stays completely fair and still says \"not guilty\" to everyone who trusts Jesus.", url: "https://enduringword.com/bible-commentary/romans-3/" }] },
     { v: [27, 28], head: "Nothing left to brag about", text: "If being right with God is a gift, no one can boast, and no one has to feel less than anyone else. We all come the same way, by trusting Jesus.",
       sides: {
         ask: "If we are saved by faith, where do obeying and baptism fit?",

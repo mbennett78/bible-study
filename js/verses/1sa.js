@@ -33,7 +33,7 @@ export default {
         ["mhenry", "\"In every address to God we must express a grateful regard to him as our benefactor.\""],
         ["moody", "\"The heart is at rest after answered prayer.\""],
       ],
-      today: [{ who: "Ray Comfort", say: "God gives Hannah a son, and her prayer overflows with thanks. Comfort places her among the most thankful people in the Bible.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }],
+      today: [{ who: "Alistair Begg", say: "God knows our hearts and weighs what we do, he says. Hannah's words are a reason to be humble before Him.", url: "https://www.truthforlife.org/devotionals/alistair-begg/10/3/2025/" }, { who: "Ray Comfort", say: "God gives Hannah a son, and her prayer overflows with thanks. Comfort places her among the most thankful people in the Bible.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }],
     },
     { v: [12, 26], head: "Two kinds of sons",
       text: "Eli's sons take whatever they want and don't care about God. Samuel is growing up in the same place, and he is kind and good. His mother makes him a little robe every year.",

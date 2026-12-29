@@ -13,7 +13,7 @@ export default {
       old: [
         ["gill", "\"These false teachers looked like clouds, that promised rain\"."],
       ],
-      today: [{ who: "David Guzik", say: "Jude knew that he wasn't telling them anything new. He was reminding them.", url: "https://enduringword.com/bible-commentary/jude-1/" }],
+      today: [{ who: "Alistair Begg", say: "He says the old examples are given so that we remember. Christians take the warnings seriously and trust the promises.", url: "https://www.truthforlife.org/resources/sermon/dont-forget/" }, { who: "David Guzik", say: "Jude knew that he wasn't telling them anything new. He was reminding them.", url: "https://enduringword.com/bible-commentary/jude-1/" }],
     },
     { v: [17, 23], head: "Keep yourselves in God's love",
       text: "Pray, wait for Jesus, and be kind to people who have doubts.",

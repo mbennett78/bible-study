@@ -539,6 +539,7 @@ export default {
         ["mhenry", "\"Jesus Christ is a very compassionate friend to precious souls.\" He adds, \"Those we pity we should pray for.\""],
         ["johnson", "\"If we pray for laborers, we must be willing to become laborers.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Jesus sees people when they are helpless, he says, and so you are never alone.", url: "https://maxlucado.com/listen/stuck/" }],
     },
   ],
   10: [
