@@ -101,13 +101,15 @@ export function updatePathBits() {
   }
 }
 
-// The way into My reading, with its two main numbers. They count every study together.
-const myBibleCardHtml = () => {
-  const finished = BOOKS.filter((b) => store.readCount(b.id) === b.chapters).length;
-  return `<button class="mybible-go to-mybible" id="toMyBible"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>My reading</strong><small>${store.totalRead().toLocaleString("en-US")} of ${TOTAL_CHAPTERS.toLocaleString("en-US")} chapters read · ${finished} of ${BOOKS.length} books finished</small><small>Your books, history and saved verses</small></span><span aria-hidden="true">›</span></button>`;
-};
+// The way into My history: the numbers for every book, the chapters they've visited, and saved verses.
+const myBibleCardHtml = () =>
+  `<button class="mybible-go to-mybible" id="toMyBible"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>My history</strong><small>Your progress in every book, where you've been, and saved verses</small></span><span aria-hidden="true">›</span></button>`;
 
-// Opens My reading.
+// How far along a study is: nothing yet, "3 read", or once it's a whole percent, "4%".
+const howFar = (read, of) =>
+  !read ? "" : read / of < 0.01 ? `${read} read` : `${Math.floor((read / of) * 100)}%`;
+
+// Opens My history.
 const wireMyBibleCard = () =>
   $("#toMyBible").addEventListener("click", () => {
     setSegment("progress");
@@ -166,7 +168,7 @@ export function goToYoureOn() {
 //   2. The study they're on: Continue, and a button to check that chapter off right here. `justDone` is
 //      the chapter they just checked off, shown with Undo.
 //   3. My study path, folded until it's tapped, so the page opens calm: their answers in this study, its
-//      parts, and My reading with its numbers, history and saved verses. Every part starts folded too, and
+//      parts, and My history with its numbers, history and saved verses. Every part starts folded too, and
 //      opens to the same three things, in order: its books and chapters, a
 //      Quick check, and devotionals to answer right there (js/screens/study-devotionals.js).
 export function renderPath(justDone = null) {
@@ -202,7 +204,7 @@ export function renderPath(justDone = null) {
   const switcher = `<div class="path-switch" aria-label="All my studies">${PATH_ORDER.map((id) => {
     const d = store.pathReadCount(id),
       t = pathChapters(id).length;
-    return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name).replace("/", "/<wbr>")}</span><span class="ps-pct">${d ? `${Math.round((d / t) * 100)}%` : ""}</span></button>`;
+    return `<button class="ps-row${id === active ? " is-active" : ""}" data-study="${id}" data-switch="${id}" aria-pressed="${id === active}"><span class="pc-icon">${PATH_ICONS[id]}</span><span class="ps-name">${esc(PATH_BY_ID[id].name).replace("/", "/<wbr>")}</span><span class="ps-pct">${howFar(d, t)}</span></button>`;
   }).join("")}</div>`;
   const chapters = (n) => n.toLocaleString("en-US");
   const counts = p.stages.map((_, si) => {
@@ -218,7 +220,7 @@ export function renderPath(justDone = null) {
       ${switcher}
     </section>
     <section class="study-now" data-study="${active}" aria-label="The study you're on">
-      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${Math.round((done / list.length) * 100)}%</span></div>
+      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on</small><h1>${esc(p.name)}</h1></div><span class="sn-pct">${howFar(done, list.length)}</span></div>
       ${partsBarHtml(counts, next?.stage)}
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">${done ? "Continue" : "Start reading"}: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1} of ${p.stages.length}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
       ${justDone ? `<div class="done-line">${doneLineHtml(justDone.book, justDone.chapter)}</div>` : ""}

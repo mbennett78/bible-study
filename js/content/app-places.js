@@ -50,8 +50,8 @@ export const PLACES = [
     go: "path",
   },
   {
-    name: "My reading",
-    words: "progress history books read saved verses favorites highlights",
+    name: "My history",
+    words: "my reading progress history books read saved verses favorites highlights",
     where: "Bible study",
     go: "books",
   },

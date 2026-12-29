@@ -96,7 +96,7 @@ try {
     );
     await page.click("#markRead");
     check(
-      `${label}: one tap checks it off, in the study and in My reading`,
+      `${label}: one tap checks it off, in the study and in My history`,
       (await path()).join() === "GEN.1" && (await read()).join() === "GEN.1",
     );
     check(

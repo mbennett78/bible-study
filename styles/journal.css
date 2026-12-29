@@ -1214,7 +1214,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 .np-acts .np-del { color: #9b3b2e; }
 .np-acts .np-del[data-sure="1"] { background: #9b3b2e; color: #fff; border-color: #9b3b2e; }
 
-/* The Journal button: just the journal. My reading (books, history, saved) opens from Bible study. */
+/* The Journal button: just the journal. My history (books, history, saved) opens from Bible study. */
 body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { display: none; }
 
 /* Everything I've written: a table of contents of journal entries and notes */

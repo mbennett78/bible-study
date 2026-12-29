@@ -483,10 +483,6 @@
 @media (max-width: 699.98px) {
   #pathView#pathView#pathView > .scene, #pathView#pathView#pathView > .scene-band > .scene { max-height: 130px; }
 }
-@media (max-width: 559.98px) {
-  #pathView#pathView .ps-row[data-study] { padding: 7px 10px; gap: 2px 8px; }
-  #pathView#pathView .ps-row[data-study] .pc-icon, #pathView#pathView .ps-row[data-study] .pc-icon svg { width: 22px; height: 22px; }
-}
 body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 .study-now .mark-read { min-height: 52px; margin: 12px 0; border: 2px solid var(--st); background: none; color: var(--text); }
 .study-now .mr-box { border-color: var(--st); }
@@ -535,6 +531,10 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 }
 #pathView#pathView .ps-row[data-study] .ps-pct { justify-self: end; }
 #pathView#pathView .ps-row[data-study] .ps-name { grid-row: 2; grid-column: 1 / -1; line-height: 1.25; }
+@media (max-width: 559.98px) {
+  #pathView#pathView .ps-row[data-study] { padding: 7px 10px; gap: 2px 8px; }
+  #pathView#pathView .ps-row[data-study] .pc-icon, #pathView#pathView .ps-row[data-study] .pc-icon svg { width: 22px; height: 22px; }
+}
 @container (min-width: 36em) { .path-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container (max-width: 17em) {
   .path-switch { grid-template-columns: minmax(0, 1fr); }
@@ -543,7 +543,10 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 }
 
 /* A long book name on a small phone with the largest text: its count goes under it */
-@container (max-width: 345px) { .reading > summary { flex-wrap: wrap; gap: 4px 10px; } }
+@container (max-width: 345px) {
+  .reading > summary { flex-wrap: wrap; gap: 4px 10px; }
+  #stageList .stage > summary > .count { grid-row: 2; grid-column: 2; }
+}
 
 /* Finding the way around a study: where they are, and the parts before and after */
 #stageList .stage strong small { display: block; color: var(--muted); font-size: .9rem; font-weight: 500; }

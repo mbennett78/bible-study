@@ -203,12 +203,12 @@ try {
     });
     await page.waitForTimeout(200);
     check(
-      `${dev}: My reading is under Bible study, not in the menu`,
+      `${dev}: My history is under Bible study, not in the menu`,
       !(await page.$(".tabbar [data-view=books]")) &&
         (await page.$eval(".tabbar [data-view=path]", (b) => b.getAttribute("aria-current") === "page")),
     );
     check(
-      `${dev}: My reading goes back to the books`,
+      `${dev}: My history goes back to the books`,
       (await page.isVisible("#myBibleGo")) &&
         (await page.$eval('[data-seg="progress"]', (b) => b.getAttribute("aria-selected") === "true")),
     );

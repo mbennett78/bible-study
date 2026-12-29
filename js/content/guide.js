@@ -42,7 +42,7 @@ export const GUIDE = [
     "Want more room to read? There are two pull-out tabs on the right edge of the page: Reference & Resources, with the study helps for the chapter, and under it My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab, or drag it, to pull its panel out, and again to put it away.",
     "Where is the deeper research? Tap the Reference & Resources tab. It has 🏛️ Background and history, 📖 Verse by verse (a plain explanation of the key verses), 🎓 Scholars and views (where careful readers differ, each view explained fairly), ✍️ Key words, א Strong's concordance (every original word in the chapter), and 📚 Sources, the books behind it all, with links.",
     "Want to watch church from home? Tap Sermons on the main bar and pick a church. Tap ☆ to keep up to four at the top.",
-    "Looking for a song for a lesson, a devotional or the kids? Open Reference & Resources and tap 🎵 Songs and radio. Tap ♡ to keep a song; your favorites are also in My reading, under Saved.",
+    "Looking for a song for a lesson, a devotional or the kids? Open Reference & Resources and tap 🎵 Songs and radio. Tap ♡ to keep a song; your favorites are also in My history, under Saved.",
     "The For kids look is made for children under 12, so it's lighter: tap Stories on the right edge for the picture stories, and Reference & Resources for songs, cartoons, verse by verse, Setting the stage, history and maps. Notes, split screen and the deeper studies are waiting in every other look.",
     "Tap 🔍 at the top of any screen to find a verse by what it's about or the words you remember.",
     "Tap Read aloud to hear the chapter. The part being read is highlighted. Tap More beside it for the volume, speed, a sleep timer, Repeat, and Read to me (keeps reading chapter after chapter).",
@@ -83,7 +83,7 @@ export const GUIDE = [
     "Want privacy? Set a passcode in Settings, under Privacy, and choose whether it locks your journal, your notes or both. Forgot it? Tap Forgot passcode? under the number pad, type the password you sign in with, and pick a new one (this needs the internet).",
   ] },
   { id: "study", icon: "🗺️", title: "Bible studies and games", tips: [
-    "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My study path there to see what you've checked off and go back to it. My reading, inside it, has your numbers, your history and your saved verses.",
+    "Traditional Study reads straight through, Genesis to Revelation. Three other studies go through the Bible a different way. Tap My study path there to see what you've checked off and go back to it. My history, inside it, has your progress in every book, the chapters you've visited and your saved verses.",
     "Each study keeps its own place, so you can switch any time.",
     "✅ Quick check: after you read a chapter, a few questions on it, right under the chapter. Ask for more and they're always new ones; it tells you when you've answered them all.",
     "💭 Devotional: on some chapters, just below Quick check. A few questions about life today and a short reading, for you alone or a group to talk over. Write, skip or just think. The card turns soft yellow once you start and soft green when you finish. Your answers save with the chapter; copy them to your Journal or Notes, or delete them.",

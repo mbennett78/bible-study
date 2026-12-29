@@ -100,7 +100,7 @@ try {
     await page.waitForTimeout(500);
     t = await top();
     check(
-      `${label}: Keep reading on My reading does the same`,
+      `${label}: Keep reading on My history does the same`,
       t.ref === "Leviticus 7" && Math.abs(t.v - saved) <= 1,
       JSON.stringify(t),
     );

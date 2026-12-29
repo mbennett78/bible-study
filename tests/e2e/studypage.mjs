@@ -50,6 +50,7 @@ try {
   for (const activePath of ["general", "chronological", "themes", "audience"]) {
     const { ctx, page } = await open({ activePath, pathStarted: { [activePath]: "2026-11-20T00:00:00Z" } });
     await tab(page, "path");
+    await page.click("#myPath > summary");
     const chapter = (await page.textContent("#pathHelps")).split(" for ")[1].trim();
     await page.click("#pathHelps");
     await page.waitForTimeout(500);
@@ -108,7 +109,7 @@ try {
       await page.waitForTimeout(500);
       check(
         `${from}: one tap goes back to You're on, with the path folded away`,
-        words === "‹ You're on" && (await onYoureOn()) && !(await back()),
+        words === "‹ Bible study" && (await onYoureOn()) && !(await back()),
         String(words),
       );
     };
@@ -116,8 +117,8 @@ try {
     await page.click("#continuePath");
     await page.waitForTimeout(600);
     check(
-      "the chapter from Continue says ‹ You're on",
-      (await back()) === "‹ You're on",
+      "the chapter from Continue says ‹ Bible study",
+      (await back()) === "‹ Bible study",
       String(await back()),
     );
     await page.click("#wayBack");
@@ -128,11 +129,11 @@ try {
     await page.locator("#toMyBible").scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     await goesBack("in the path");
-    // One step further in: My reading, and back
+    // One step further in: My history, and back
     await page.click("#myPath > summary");
     await page.click("#toMyBible");
     await page.waitForTimeout(400);
-    await goesBack("in My reading");
+    await goesBack("in My history");
     await page.click("#myPath > summary");
     check(
       "the four studies sit between two lines",
@@ -140,10 +141,6 @@ try {
         const s = getComputedStyle(e);
         return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderBottomWidth) > 0;
       }),
-    );
-    check(
-      "My reading shows its numbers",
-      /\d of 1,189 chapters read · \d+ of 66 books finished/.test(await page.textContent("#toMyBible")),
     );
     check("it names the next chapter", /Continue: Job 1/.test(await page.textContent("#continuePath")));
     check(

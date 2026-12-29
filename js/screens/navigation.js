@@ -35,7 +35,7 @@ let trail = [], // [{ name: "read", y: 1200, passage }, { name: "notes", y: 0, .
   pageNow = "";
 
 const NAMES = {
-  books: "My reading",
+  books: "My history",
   path: "Bible study",
   journal: "Journal",
   notes: "My Notes",
@@ -43,7 +43,6 @@ const NAMES = {
   sermons: "Sermons",
   settings: "Settings",
 };
-const YOURE_ON = "You're on"; // the study they're on, at the top of Bible study
 
 // Adds the page being left to the trail, unless it's a page they were already on, or it's closing.
 //   To Home: the trail begins again.
@@ -72,24 +71,23 @@ function rememberPage(name, fresh) {
 }
 
 // The way back, first in the row under the header. It always says where it goes:
-//   While reading a chapter picked on another page: "‹ My reading". From Bible study it's "‹ You're on", or
-//     "‹ My study path" if they picked it further down in there.
-//   Down in My study path, or on My reading: "‹ You're on".
+//   While reading a chapter picked on another page: "‹ My history". From down in My study path it's
+//     "‹ My study path".
+//   Down in My study path, or on My history: "‹ Bible study", to the study they're on.
 function showWayBack() {
   const button = $("#wayBack"),
     from = trail.at(-1),
     studying = Boolean(store.get("activePath"));
   let to = "";
-  if (pageNow === "read")
-    to = from?.name === "path" && studying ? (from.inPath ? "My study path" : YOURE_ON) : NAMES[from?.name];
-  else if (studying && (pageNow === "books" || (pageNow === "path" && inStudyPath()))) to = YOURE_ON;
+  if (pageNow === "read") to = from?.inPath ? "My study path" : NAMES[from?.name];
+  else if (studying && (pageNow === "books" || (pageNow === "path" && inStudyPath()))) to = NAMES.path;
   button.hidden = !to;
   if (!to) return;
   button.querySelector("strong").textContent = `‹ ${to}`;
   button.setAttribute("aria-label", `Back to ${to}`);
 }
 
-// What the way back does: from a chapter, to the page before; from anywhere else, to You're on.
+// What the way back does: from a chapter, to the page before; from anywhere else, to the study they're on.
 function goWayBack() {
   if (pageNow === "read") {
     closePage();
@@ -156,7 +154,7 @@ function drawView(name, asLeft = false) {
   keepLesson();
   setRefDrawer(false);
   setBarsAway(false);
-  // The Journal button opens straight onto the journal, without the rest of My reading above it.
+  // The Journal button opens straight onto the journal, without the rest of My history above it.
   if (name === "journal") {
     setSegment("journal");
     drawView("books", asLeft);
@@ -207,7 +205,7 @@ function drawView(name, asLeft = false) {
 
 // Lights up the menu button for the page that's open.
 export function markNav(name) {
-  if (name === "books") name = "path"; // My reading lives under Bible study
+  if (name === "books") name = "path"; // My history lives under Bible study
   document.querySelectorAll(".tabbar button, #gearBtn").forEach((b) => {
     if (b.dataset.view === name) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");

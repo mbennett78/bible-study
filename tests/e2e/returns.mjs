@@ -351,7 +351,7 @@ async function visit(size, viewport, look) {
       );
       return { was, chapter };
     };
-    await part("picked in My reading", async () => {
+    await part("picked in My history", async () => {
       await toVerse();
       const started = await place();
       const chapter = await p.textContent("#refLabel");
@@ -365,10 +365,10 @@ async function visit(size, viewport, look) {
           .forEach((d) => (d.open = ["PSA", "ACT"].includes(d.dataset.book))),
       );
       await settle(p);
-      await picked("My reading", '#view-books [data-book=ACT] [data-ch="2"]', "My reading");
+      await picked("My history", '#view-books [data-book=ACT] [data-ch="2"]', "My history");
       await tap(p, "#view-books [data-seg=history]");
       await settle(p);
-      await picked("My reading's history", `#historyList [data-key="ACT.2"]`, "My reading");
+      await picked("My history's history", `#historyList [data-key="ACT.2"]`, "My history");
       // Marked as read on the way: the page is drawn again, and still at the same spot
       await tap(p, "#view-books [data-seg=progress]");
       await settle(p);
@@ -387,14 +387,14 @@ async function visit(size, viewport, look) {
       await settle(p, 700);
       const is = await page();
       say(
-        "My reading, after finishing the chapter: goes back to the same spot",
+        "My history, after finishing the chapter: goes back to the same spot",
         Math.abs(is.y - was.y) < 60 && is.open.join() === was.open.join(),
         JSON.stringify([was, is]),
       );
       // And on back, through Bible study, to the chapter they were reading first
       await tap(p, "#pageClose");
       await settle(p);
-      say("My reading: ✕ goes back to Bible study", (await page()).view === "view-path");
+      say("My history: ✕ goes back to Bible study", (await page()).view === "view-path");
       await tap(p, "#pageClose");
       await settle(p, 900);
       const now = await place();
