@@ -291,6 +291,7 @@ function drawWrittenList() {
   const items = writtenItems()
     .filter((it) => it.key !== written.compose?.id)
     .map((it) => ({ ...it, chapters: chaptersIn(it) }));
+  writtenSheet.classList.toggle("is-empty", !items.length && !shut); // nothing to search or sort yet
   drawPassagePick(
     $("#wrPick"),
     items.map((it) => it.chapters),

@@ -11,7 +11,10 @@ export default {
     },
     { v: [8, 19], head: "Don't go along with them",
       text: "A father warns his son about people who say, \"Come with us,\" and want to get rich by hurting others. He says not to take even one step with them. They only end up hurting themselves.",
-      old: [],
+      old: [
+        ["jfb", "\"Men warned ought to escape danger as birds instinctively avoid visibly spread nets.\""],
+        ["mhenry", "\"Both the father and the mother must do all they can for the good education of their children.\""],
+      ],
     },
     { v: [20, 33], head: "Wisdom calls out",
       text: "Wisdom is pictured as a woman calling in the busy street. She'll teach anyone who listens. People who keep ignoring her will have to live with what they choose.",
@@ -71,6 +74,7 @@ export default {
     { v: [1, 9], head: "What my father taught me",
       text: "Solomon learned this from his own dad, David, and now he passes it on. Getting wisdom is the most important thing.",
       old: [
+        ["jfb", "\"Not only accept but love wisdom, who will keep thee from evil, and evil from thee.\""],
         ["clarke", "This is how \"he ensured their attention, and made his way to their heart.\""],
       ],
     },
@@ -146,6 +150,7 @@ export default {
     { v: [6, 27], head: "He followed along",
       text: "Solomon tells about a foolish young man who let a married woman talk him into going home with her. He didn't see that it was a trap. The way to stay safe is not to start down that street.",
       old: [
+        ["clarke", "\"He had not wisdom to discern the evil intended\"."],
         ["gill", "This is for all who would be \"the followers of wisdom.\""],
       ],
     },
@@ -182,7 +187,10 @@ export default {
     },
     { v: [13, 18], head: "The other invitation",
       text: "Foolishness calls out too, and she says that stolen things taste sweeter. She doesn't tell her guests how it ends.",
-      old: [],
+      old: [
+        ["clarke", "He repeats an old saying: \"Wherever God erects a house of prayer, The devil surely builds a chapel there.\""],
+        ["mhenry", "Foolishness \"pretends it is very charming\", but \"Solomon tells us what the reckoning will be.\""],
+      ],
     },
   ],
   10: [
@@ -196,7 +204,9 @@ export default {
     },
     { v: [6, 14], head: "Words like a spring of water",
       text: "Good words give life, like fresh water. Hate starts fights, but love forgives.",
-      old: [],
+      old: [
+        ["clarke", "\"The upright man is always safe\"."],
+      ],
       today: [{ who: "Donald Hunt", say: "Love skips over the small things that hate would pick a fight about.", url: "https://www.abiblecommentary.com/commentaryonproverbs10.pdf" }],
     },
     { v: [15, 21], head: "Think before you talk",
@@ -217,18 +227,25 @@ export default {
   11: [
     { v: [1, 8], head: "Be fair",
       text: "In the market, some sellers used tricky scales to cheat people. God hates that. Being honest is safer than being rich.",
-      old: [],
+      old: [
+        ["clarke", "\"Hope is a great blessing to man in his present state of trial\"."],
+      ],
       today: [{ who: "Donald Hunt", say: "God cares if we're honest when we buy and sell.", url: "https://www.abiblecommentary.com/commentaryonproverbs11.pdf" }],
     },
     { v: [9, 15], head: "Good for the whole town",
       text: "Good people make a town better, and cruel words can tear it down. A good friend can keep a secret. It's smart to ask several wise people before you decide something big.",
       old: [
+        ["clarke", "\"A foolish man is generally abundant in his censures\"."],
         ["gill", "Someone who looks down on a neighbor needs \"grace in his heart.\""],
       ],
     },
     { v: [16, 23], head: "Kindness comes back",
       text: "When you're kind to others, it does you good too. When you're cruel, you hurt yourself. Being pretty isn't worth much without good sense.",
-      old: [],
+      agree: "Being kind to others does the kind person good too.",
+      old: [
+        ["mhenry", "The kind person \"has the pleasure of doing his duty\"."],
+        ["clarke", "\"No man can show an act of disinterested mercy without benefiting his own soul.\""],
+      ],
     },
     { v: [24, 31], head: "Give and grow",
       text: "Some people give a lot away and still have more. Others hold on tight and end up with less. Whoever waters others will be watered too.",
@@ -265,7 +282,9 @@ export default {
   13: [
     { v: [1, 6], head: "Watch your mouth",
       text: "Being careful about what you say can keep you out of a lot of trouble. Wishing for things doesn't help much if you never work.",
-      old: [],
+      old: [
+        ["mhenry", "\"Every man shall drink as he brews, eat as he speaks\"."],
+      ],
       today: [{ who: "Donald Hunt", say: "If we talk too much, sooner or later we'll say something we shouldn't.", url: "https://www.abiblecommentary.com/commentaryonproverbs13.pdf" }],
     },
     { v: [7, 14], head: "Hope that has to wait",
@@ -278,18 +297,23 @@ export default {
     { v: [15, 20], head: "Pick good friends",
       text: "If you walk with wise people, you'll become wise. If you hang around with fools, you'll get hurt.",
       old: [
+        ["clarke", "\"It is impossible not to imitate those we love.\""],
         ["moody", "The way of doing wrong is hard, because \"Sin begets sin.\""],
       ],
     },
     { v: [21, 25], head: "Loving enough to correct",
       text: "Good parents leave good things for their children and grandchildren. They also teach them right from wrong. Verse 24 talks about a rod, and the point is that love takes the time to correct.",
-      old: [],
+      old: [
+        ["clarke", "\"Well-gotten goods are permanent.\""],
+        ["mhenry", "\"He trains up his children to this, that they may leave it to their children.\""],
+      ],
     },
   ],
   14: [
     { v: [1, 9], head: "Building or tearing down",
       text: "A wise woman builds up her family, and a foolish one tears it down. A barn with no oxen stays clean, but you won't get much work done.",
       old: [
+        ["clarke", "He writes happily about the ox: \"He is steady, and always pulls fair in his gears.\""],
         ["mhenry", "\"Much increase is by the strength of the ox.\""],
       ],
     },
@@ -333,7 +357,10 @@ export default {
     },
     { v: [18, 24], head: "The right word at the right time",
       text: "Someone who stays calm can stop a fight. Plans work better when you ask for advice. It feels good to say just the right thing when a person needs it.",
-      old: [],
+      old: [
+        ["gill", "He describes a slow-to-anger person as \"a man of a quiet and peaceable disposition, possessed of the true grace of charity\"."],
+        ["clarke", "The lazy man's troubles \"are all the creatures of his own imagination\"."],
+      ],
     },
     { v: [25, 33], head: "Think first",
       text: "God looks after widows and hears the prayers of people who love Him. A good person thinks about how to answer. Being humble comes before being honored.",
@@ -355,7 +382,10 @@ export default {
     },
     { v: [10, 15], head: "Good kings",
       text: "A good king is honest and hates evil. The people are glad when he smiles, the way farmers are glad to see rain clouds.",
-      old: [],
+      old: [
+        ["clarke", "He says of a king close to God, \"Whatever judgment such a one pronounces, it may be considered as a decision from God.\""],
+        ["mhenry", "\"Let them be just, and rule in the fear of God.\""],
+      ],
     },
     { v: [16, 24], head: "Pride and a fall",
       text: "Pride comes right before a fall. Being humble is better than being rich with proud people. Kind words are like honey.",
@@ -384,7 +414,11 @@ export default {
     },
     { v: [10, 16], head: "Stop before it starts",
       text: "A fight is like a little leak in a dam. Stop it before the water comes pouring out.",
-      old: [],
+      agree: "A wise person can learn from a few gentle words.",
+      old: [
+        ["mhenry", "\"A gentle reproof will enter not only into the head, but into the heart of a wise man.\""],
+        ["gill", "A reproof given \"gently, kindly, and prudently\" reaches the heart."],
+      ],
     },
     { v: [17, 22], head: "A true friend",
       text: "A friend loves you all the time, even on your worst days. A happy heart is like medicine.",
@@ -397,6 +431,7 @@ export default {
     { v: [23, 28], head: "Knowing when to be quiet",
       text: "Judges must not take money to be unfair. A wise person doesn't use a lot of words. Even a fool can look smart by being quiet!",
       old: [
+        ["clarke", "A quiet fool \"has sense enough to keep from speaking.\""],
         ["mhenry", "\"A cool head with a warm heart is an admirable composition.\""],
       ],
     },
@@ -404,7 +439,10 @@ export default {
   18: [
     { v: [1, 9], head: "Deep water",
       text: "A fool doesn't want to understand. He only wants to talk. His words get him into fights. Gossip tastes good to people, but it goes down deep and hurts.",
-      old: [],
+      old: [
+        ["clarke", "\"A slothful man neglects his work, and the materials go to ruin.\""],
+        ["mhenry", "A wise person's words water \"those about him, as the brooks do the low grounds.\""],
+      ],
     },
     { v: [10, 15], head: "A strong tower",
       text: "God is like a tall, strong tower that you can run to. Money only seems like a high wall. Listen to the whole story before you answer.",
@@ -453,7 +491,11 @@ export default {
     },
     { v: [24, 29], head: "Too lazy to eat",
       text: "Here's a funny one. A lazy man puts his hand in the dish and is too tired to lift it to his mouth! Then come warnings about being mean to your parents and telling lies.",
-      old: [],
+      agree: "He is so lazy that he hurts himself.",
+      old: [
+        ["mhenry", "\"His sin is his punishment.\""],
+        ["clarke", "He \"would rather starve than put himself to the trouble to eat.\""],
+      ],
     },
   ],
   20: [
@@ -489,6 +531,7 @@ export default {
     { v: [22, 30], head: "Don't get even",
       text: "Don't say, \"I will avenge this evil!\" Wait for God to help you. He sees deep inside us, like a lamp in a dark room. Young people are strong, and older people have beautiful gray hair.",
       old: [
+        ["clarke", "He reads \"I will recompense evil\" this way: \"Wait on the Lord; judgment is his, and his judgments are sure.\""],
         ["mhenry", "\"We have a necessary and constant dependence upon God.\""],
       ],
     },
@@ -503,7 +546,9 @@ export default {
     },
     { v: [9, 19], head: "Listening to people who need help",
       text: "If we shut our ears when poor people cry, someday nobody may listen to us. A quiet corner is better than a big house full of fighting.",
-      old: [],
+      old: [
+        ["clarke", "\"Let every man learn from this, that he who shuts his ear against the cry of the poor, shall have the ear of God shut against his cry.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Someone who won't help today may need help tomorrow.", url: "https://www.abiblecommentary.com/commentaryonproverbs21.pdf" }],
     },
     { v: [20, 26], head: "Keep your words safe",
@@ -572,7 +617,9 @@ export default {
     },
     { v: [29, 35], head: "Red eyes and trouble",
       text: "This is what it's like to drink too much. There are fights, bruises and red eyes. It looks nice in the cup, but it bites like a snake. If someone in your family drinks too much, it isn't your fault, and you can ask for help.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let not the heart walk after the eye, for it is a deceitful guide.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Drinking hurts people's bodies, their families and their money.", url: "https://www.abiblecommentary.com/commentaryonproverbs23.pdf" }],
     },
   ],
@@ -587,6 +634,7 @@ export default {
     { v: [10, 14], head: "Speak up",
       text: "If someone is in danger, help them. We can't say, \"We did not know about this,\" because God knows. Wisdom is sweet, like honey.",
       old: [
+        ["clarke", "\"In times of trial we should endeavor to be doubly courageous\"."],
         ["mhenry", "\"Be of good courage therefore, and God shall strengthen thy heart.\""],
       ],
     },
@@ -599,7 +647,9 @@ export default {
     },
     { v: [23, 29], head: "Be fair",
       text: "Judges shouldn't have favorites. Get the field ready before you build the house. Don't say, \"I will do to him as he has done to me.\"",
-      old: [],
+      old: [
+        ["clarke", "He warns against getting even \"in a spirit of revenge, because he has injured thee before.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Many people want to get even right away. God tells us to leave that to Him.", url: "https://www.abiblecommentary.com/commentaryonproverbs24.pdf" }],
     },
     { v: [30, 34], head: "The lazy man's field",
@@ -620,7 +670,9 @@ export default {
     },
     { v: [8, 15], head: "Golden apples",
       text: "The right word at the right time is as pretty as gold apples in a silver bowl. If you have a problem with someone, talk to them about it and not to everyone else.",
-      old: [],
+      old: [
+        ["mhenry", "\"That is well given, we say, that is well taken\"."],
+      ],
       today: [{ who: "Donald Hunt", say: "It has to be the right thing, at the right time, said in the right way.", url: "https://www.abiblecommentary.com/commentaryonproverbs25.pdf" }],
     },
     { v: [16, 20], head: "Not too much",
@@ -641,12 +693,15 @@ export default {
   26: [
     { v: [1, 12], head: "How to answer a fool",
       text: "One saying tells you not to answer a fool, and the next one says that you should. Both are true at different times. Wisdom helps you to know which one to use.",
-      old: [],
+      old: [
+        ["mhenry", "\"If he rail and talk passionately, do not thou rail and talk passionately too.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Sometimes answering a silly argument just makes you sound silly too.", url: "https://www.abiblecommentary.com/commentaryonproverbs26.pdf" }],
     },
     { v: [13, 16], head: "More about being lazy",
       text: "The lazy man says there's a lion in the street, so he can't go to work. He rolls over in bed like a door on its hinge.",
       old: [
+        ["clarke", "The number seven here \"only means perfection, abundance, or multitude.\""],
         ["mhenry", "\"A conceit of the sufficiency of our attainments is a great enemy to our improvement.\""],
       ],
     },
@@ -658,6 +713,7 @@ export default {
     { v: [23, 28], head: "Nice words, mean heart",
       text: "Some people talk sweetly while they plan to hurt you. The truth will come out. If you dig a pit for someone else, you may fall in it.",
       old: [
+        ["mhenry", "\"Love (says one) is the best armour, but the worst cloak\"."],
         ["gill", "The best thing is to be \"wise in a spiritual sense.\""],
       ],
     },
@@ -680,7 +736,10 @@ export default {
     },
     { v: [19, 22], head: "Like looking in water",
       text: "You can see your face in still water, and you can see what someone is like by their heart. How a person acts when they're praised shows a lot about them.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let a man examine his own conscience, his thoughts, affections, and intentions.\""],
+        ["clarke", "\"All men's hearts are pretty nearly alike.\""],
+      ],
     },
     { v: [23, 27], head: "Take care of what you have",
       text: "Know how your sheep and goats are doing. If you care for them, they'll give you milk and wool.",
@@ -718,17 +777,22 @@ export default {
     { v: [1, 11], head: "Good leaders",
       text: "Everybody is happy when good people are in charge. Good people care about what's fair for the poor. A fool lets all his anger out, but a wise person holds it back.",
       old: [
+        ["clarke", "\"Beware of a flatterer\"."],
         ["gill", "A good person can sing. \"He has peace of conscience now, fears no enemy.\""],
       ],
     },
     { v: [12, 17], head: "Teach them well",
       text: "A king who is fair to poor people will last. Children need someone to teach them and correct them. A child who's left alone to do anything they like will end up sad, and so will their mother.",
-      old: [],
+      old: [
+        ["mhenry", "God \"causes his sun to shine upon both and gives them both the comforts of this life.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "When parents correct a child kindly now, it brings the whole family peace later.", url: "https://www.abiblecommentary.com/commentaryonproverbs29.pdf" }],
     },
     { v: [18, 21], head: "Listening to God's word",
       text: "When people don't hear from God, they run wild. The word \"vision\" here means a message from God.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is not having the law, but obeying it, and living up to it, that will entitle us to blessedness.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "In Eli's time there weren't many messages from God, and people did whatever they wanted.", url: "https://www.abiblecommentary.com/commentaryonproverbs29.pdf" }],
     },
     { v: [22, 27], head: "Afraid of what people think",
@@ -759,12 +823,16 @@ export default {
     { v: [11, 17], head: "People who take and take",
       text: "Agur lists people who are rude to their parents, who think they're perfect, and who hurt the poor. Some things never say, \"That's enough.\"",
       old: [
+        ["clarke", "\"In this and the three following verses the wise man points out four grand evils that prevailed in his time.\""],
         ["gill", "They have \"no reverence of them, love to them.\""],
       ],
     },
     { v: [18, 23], head: "Things to wonder at",
       text: "He can't get over how an eagle flies, how a snake moves on a rock, how a ship sails and how two people fall in love.",
-      old: [],
+      old: [
+        ["clarke", "\"If we take the four things which Agur says were too wonderful for him, in their obvious sense, there is little difficulty in them.\""],
+        ["gill", "These things \"were above his reach and comprehension\"."],
+      ],
     },
     { v: [24, 33], head: "Small but smart",
       text: "Ants, rock badgers, locusts and lizards are little, and they're very wise. If you've been showing off, stop and put your hand over your mouth.",

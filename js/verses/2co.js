@@ -158,6 +158,7 @@ export default {
     { v: [14, 18], head: "Going the same way",
       text: "Two animals in one yoke have to pull in the same direction. Paul tells believers to be careful about the ties that would pull them away from God. God says, \"I will be a father to you.\"",
       old: [
+        ["mhenry", "\"Those relations that are our choice must be chosen by rule.\""],
         ["johnson", "\"Saints should choose Christian alliances and associations.\""],
       ],
     },
@@ -183,6 +184,7 @@ export default {
     { v: [14, 16], head: "I knew you would",
       text: "Paul had told Titus how good these people were, and they didn't let him down.",
       old: [
+        ["clarke", "He says of Titus: \"He loved them because they so loved the apostle\"."],
         ["mcgarvey", "Paul had told Titus \"he would find the Corinthians true and loyal.\""],
       ],
     },
@@ -209,6 +211,7 @@ export default {
     { v: [16, 24], head: "Careful with money",
       text: "Several trusted people will carry the gift together, so that nobody has to wonder where it went.",
       old: [
+        ["mhenry", "We should \"act so prudently as to prevent, as far as we can, all unjust suspicions concerning us\"."],
         ["mcgarvey", "\"Paul is commending those whom he sent to gather the collections.\""],
       ],
     },
@@ -291,6 +294,7 @@ export default {
     { v: [1, 6], head: "Something he can't explain",
       text: "Fourteen years earlier, Paul had seen heaven. He tells it as if it had happened to someone else, and he won't make much of it.",
       old: [
+        ["mhenry", "\"Doubtless he himself is the man in Christ of whom he speaks.\""],
         ["mcgarvey", "He seeks \"only that goodwill and esteem which my conduct merits.\""],
       ],
     },

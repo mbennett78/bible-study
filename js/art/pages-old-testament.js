@@ -41,7 +41,7 @@ const noah = (chapter) =>
       backdrop("hill_country_olive_fig_trees"),
       put("noahs_ark", 250, 172, 172),
       someone("noah", 40, { y: 176, size: 92 }), someone("man_green", 104, { y: 174, size: 88 }), someone("man_blue", 158, { y: 176, size: 88 }), someone("youth_rust", 330, { y: 178, size: 84, flip: true }),
-      someone("sarah", 60, { size: 84 }), someone("rebekah", 142, { size: 84 }), someone("ruth", 226, { size: 84 }), someone("leah", 304, { size: 84, flip: true }),
+      someone("old_woman_standing", 60, { size: 84 }), someone("rebekah_standing", 142, { size: 84 }), someone("young_woman_standing_gold", 226, { size: 84 }), someone("leah_standing", 304, { size: 84, flip: true }),
     ] },
     { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: 15, parts: [
       backdrop("green_pasture"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0": [0, 0, 0], "80-100": [0, 0, 0.42] } }),
@@ -95,7 +95,7 @@ const rebekah = (chapter) =>
     { from: 15, words: "Rebekah comes with her jar. She gives him a drink and waters his camels too.", seconds: 11, parts: [backdrop("rebekah_well_camels")] },
     { from: 61, words: "Rebekah travels a long way and meets Isaac in the field at evening.", seconds: 11, parts: [
       backdrop("hills_dusk"), paint(grain(150)),
-      put("camel", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah", 236, { flip: true, size: 124 }),
+      put("camel", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah_joyful", 236, { flip: true, size: 110 }),
     ] },
   ]);
 
@@ -117,13 +117,13 @@ const brothers = (chapter) =>
   storybook(chapter, "brothers", "Jacob comes slowly toward his brother Esau, worried. Esau runs to meet him, and the two brothers hug.", [
     { from: 1, words: "Jacob comes to meet his brother Esau, and he bows down low.", seconds: 8, parts: [
       backdrop("hill_country_olive_fig_trees"),
-      someone("rachel_sad", 40, { size: 88 }), someone("leah_sad", 96, { size: 88 }), someone("jacob_sad", 172, { }),
+      someone("rachel_worried", 40, { size: 88 }), someone("leah_worried", 96, { size: 88 }), someone("jacob_sad", 172, { }),
       someone("esau_reunion", 316, { flip: true, y: 176, size: 74 }),
     ] },
     { from: 4, words: "Esau runs to meet him! The two brothers hug, and they cry.", seconds: 14, parts: [
       backdrop("hill_country_olive_fig_trees"),
       someone("esau_reunion", 206, { flip: true, size: 114 }), someone("jacob", 152, { size: 112, asleep: true }),
-      someone("rachel", 44, { size: 88 }), someone("leah", 94, { size: 88 }), put("lamb", 300, 194, 52, { loop: "breathe" }),
+      someone("rachel_joyful", 44, { size: 88 }), someone("leah_joyful", 94, { size: 88 }), put("lamb", 300, 194, 52, { loop: "breathe" }),
     ] },
   ]);
 
@@ -144,7 +144,7 @@ const babyMoses = (chapter) =>
   storybook(chapter, "basket", "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.", [
     { from: 1, words: "A mother sets her baby in a basket among the reeds, and his sister watches.", seconds: 9, parts: [
       backdrop("nile_bank"), put("girl_standing", 322, 184, 84, { ...air, flip: true, loop: "breathe" }), put("papyrus_reeds", 300, 186, 66, { loop: "sway", wait: 1 }), put("papyrus_reeds", 340, 192, 72, { loop: "sway", wait: 3 }),
-      put("papyrus_reeds", 170, 132, 60, { ...air, loop: "sway", wait: 2 }), put("baby_moses_in_reed_basket", 216, 132, 66, { ...air, loop: "float" }), put("papyrus_reeds", 262, 136, 58, { ...air, loop: "sway" }), someone("leah_sad", 92, { mood: "cry", size: 132 }),
+      put("papyrus_reeds", 170, 132, 60, { ...air, loop: "sway", wait: 2 }), put("baby_moses_in_reed_basket", 216, 132, 66, { ...air, loop: "float" }), put("papyrus_reeds", 262, 136, 58, { ...air, loop: "sway" }), someone("young_woman_crying_plum", 92, { mood: "cry", size: 110 }),
     ] },
     { from: 5, words: "Pharaoh’s daughter finds the baby crying, and she feels sorry for him.", seconds: 9, parts: [
       backdrop("nile_shore"), put("palm_tree", 334, 158, 124, { loop: "sway" }), put("papyrus_reeds", 92, 116, 62, { ...air, loop: "sway" }), put("papyrus_reeds", 196, 118, 56, { ...air, loop: "sway", wait: 2 }),
@@ -152,7 +152,7 @@ const babyMoses = (chapter) =>
     ] },
     { from: 7, words: "His own mother gets to take care of him.", seconds: 11, parts: [
       backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
-      someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("leah", 236, { flip: true, size: 132 }), put("baby_basket", 166, 197, 76, { loop: "breathe" }),
+      someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }), put("baby_basket", 166, 197, 76, { loop: "breathe" }),
     ] },
   ]);
 
@@ -170,7 +170,7 @@ const sea = (chapter) =>
     { from: 1, words: "The sea is in front of God’s people, and Pharaoh’s army is behind. They are very afraid.", seconds: 9, parts: [
       backdrop("lake_dawn"),
       put("chariot", 42, 150, 50, { flip: false }), put("horse", 84, 150, 40, { loop: "breathe" }),
-      someone("man_green_sad", 120, { size: 94 }), someone("moses_staff_solemn", 228, { size: 106 }), someone("ruth_sad", 60, { size: 94 }), someone("rachel_sad", 172, { size: 92 }),
+      someone("man_green_sad", 120, { size: 94 }), someone("moses_staff_solemn", 228, { size: 106 }), someone("young_woman_worried_rust", 60, { size: 94 }), someone("old_woman_grieving", 172, { size: 92 }),
     ] },
     { from: 15, words: "God opens the sea like two walls of water, and everyone walks through on dry ground.", seconds: 15, parts: [
       backdrop("desert_road_dawn"), put("parted_sea_left_wall", 60, 196, 200, { ...air, wide: true }), put("parted_sea_right_wall", 300, 196, 200, { ...air, wide: true }),
@@ -187,7 +187,7 @@ const miriam = () =>
     { seconds: 16, parts: [
       backdrop("lake_dawn"), put("palm_tree", 28, 168, 112, { loop: "sway" }),
       someone("moses_staff_solemn", 316, { y: 180, size: 88, flip: true }),
-      someone("leah", 78, { size: 108 }), someone("rebekah", 262, { flip: true, size: 108 }),
+      someone("young_woman_joyful_plum", 78, { size: 108 }), someone("young_woman_joyful_blue", 262, { flip: true, size: 108 }),
       someone("miriam", 172, { size: 136 }),
     ] },
   ]);
@@ -203,7 +203,7 @@ const jordan = (chapter) =>
     { from: 17, words: "The priests stand still in the middle, and all the people cross on dry ground.", seconds: 14, parts: [
       backdrop("wilderness_desert_road"), put("parted_sea_right_wall", 330, 192, 150, { ...air, wide: true }),
       someone("man_blue", 116, { y: 150, size: 76 }), someone("elder_red", 226, { y: 150, size: 76 }), put("ark_of_the_covenant", 172, 146, 64, air),
-      someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("ruth", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
+      someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("young_woman_standing_gold", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
     ] },
   ]);
 
@@ -375,7 +375,7 @@ const rainbow = (chapter) =>
   storybook(chapter, "bow", "Noah and his family stand on dry ground, and God blesses them. God puts a rainbow in the clouds, the sign of His promise never to flood the whole earth again.", [
     { from: 1, words: "Noah and his family are safe on dry ground, and God blesses them.", seconds: 9, parts: [
       backdrop("green_pasture"),
-      paint(altar(180, 180, 0.8)), paint(flames(180, 142, 0.5), { loop: "flicker" }), someone("noah_praying", 104, { size: 104 }), someone("man_green", 250, { flip: true, size: 98 }), someone("sarah", 40, { size: 92 }), someone("leah", 322, { size: 92, flip: true }),
+      paint(altar(180, 180, 0.8)), paint(flames(180, 142, 0.5), { loop: "flicker" }), someone("noah_praying", 104, { size: 104 }), someone("man_green", 250, { flip: true, size: 98 }), someone("old_woman_standing", 40, { size: 92 }), someone("young_woman_standing_plum", 322, { size: 92, flip: true }),
     ] },
     { from: 8, words: "God puts a rainbow in the clouds. It is the sign of His promise never to flood the whole earth again.", seconds: 12, parts: [backdrop("noah_rainbow")] },
     { from: 20, words: "Noah drinks too much wine and falls asleep in his tent. Two of his sons cover him with a blanket, and they look away to show him respect.", seconds: 10, parts: [backdrop("noah_tent")] },
@@ -388,7 +388,7 @@ const babel = (chapter) =>
     { from: 1, words: "People build a tall tower to make themselves famous.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tower(190, 170, 4)), someone("man_green", 62, { size: 98 }), someone("joshua", 306, { size: 98, flip: true }), put("stones", 122, 196, 40)] },
     { from: 5, words: "God mixes up their language. They cannot understand one another, and they scatter in every direction.", seconds: 12, parts: [
       backdrop("desert_dusk"), paint(tower(190, 170, 5)),
-      ...[["man_green_sad", 60, false], ["youth_rust_sad", 116, false], ["joshua_sad", 252, true], ["ruth_sad", 312, true]].map(([n, x, flip]) => someone(n, x, { flip: !flip, size: 92 })),
+      ...[["man_green_sad", 60, false], ["youth_rust_sad", 116, false], ["joshua_sad", 252, true], ["young_woman_worried_rust", 312, true]].map(([n, x, flip]) => someone(n, x, { flip: !flip, size: 92 })),
       ...[[92, "△ ○"], [168, "□ ~"], [246, "◇ +"], [306, "∩ ∴"]].map(([x, t], i) => paint(`<path d="M${x - 24} 46 q 0 -16 24 -16 t 24 16 t -24 16 q -4 0 -8 -1 l -8 10 l 1 -13 q -9 -4 -9 -12" fill="#fff" stroke="#5b3a1e" stroke-width="1.8"/><text x="${x}" y="52" font-size="17" text-anchor="middle" fill="#5b3a1e">${t}</text>`, { at: { "0-6": [0, 0, 0], [`${12 + i * 4}-34`]: [0, 0, 1], "42-100": [0, 0, 0] } })),
     ] },
   ], 0);
@@ -420,7 +420,7 @@ const pharaoh = (chapter) =>
     { from: { "EXO.5": 1 }, words: "Moses and Aaron ask Pharaoh to let God’s people go. Pharaoh says no.", seconds: 10, parts: [backdrop("egypt_hall"), someone("moses_staff_solemn", 128, { size: 112 }), someone("man_green", 58, { size: 104 }), someone("pharaoh_angry", 272, { mood: "blush", size: 120 })] },
     { from: { "EXO.5": 6 }, words: "Now Pharaoh makes God’s people work even harder. They are tired and sad, and Moses prays.", seconds: 10, parts: [backdrop("wilderness_desert_road"), put("stones", 318, 186, 90), someone("moses_kneeling_prayer", 92, { size: 108 }), someone("man_blue_sad", 206, { size: 98, flip: true }), someone("youth_rust_sad", 262, { mood: "cry", size: 92, flip: true })] },
     { from: { "EXO.6": 1 }, words: "God tells Moses that He has heard His people crying. He will bring them out of Egypt.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 170), { at: shows(10, 40) }), someone("moses_kneeling_prayer", 180, { size: 114 })] },
-    { from: { "EXO.6": 9 }, words: "Moses tells the people, but they are too sad and tired to listen.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("moses_staff_solemn", 98, { size: 114 }), someone("man_blue_sad", 214, { size: 98, flip: true }), someone("ruth_sad", 272, { mood: "cry", size: 98, flip: true }), someone("youth_rust_sad", 324, { size: 92, flip: true })] },
+    { from: { "EXO.6": 9 }, words: "Moses tells the people, but they are too sad and tired to listen.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("moses_staff_solemn", 98, { size: 114 }), someone("man_blue_sad", 214, { size: 98, flip: true }), someone("young_woman_crying_rust", 272, { mood: "cry", size: 98, flip: true }), someone("youth_rust_sad", 324, { size: 92, flip: true })] },
     { from: { "EXO.7": 1 }, words: "Aaron throws down his staff, and it becomes a snake. Pharaoh still will not listen.", seconds: 10, parts: [backdrop("egypt_hall"), someone("moses_staff_solemn", 48, { size: 112 }), someone("man_green", 112, { size: 104 }), put("serpent", 188, 194, 66, { loop: "breathe" }), someone("pharaoh_angry", 286, { mood: "blush", size: 120 })] },
     { from: { "EXO.7": 14 }, words: "The river turns to blood, and no one can drink from it. Pharaoh will not let the people go.", seconds: 11, parts: [backdrop("nile_turned_red")] },
     { from: { "EXO.8": 1 }, words: "Frogs come up from the river. They are in the houses, the beds and the bowls!", seconds: 11, parts: [backdrop("frogs")] },
@@ -439,7 +439,7 @@ const pharaoh = (chapter) =>
 const passover = (chapter) =>
   storybook(chapter, "passover", "It is night in Egypt. God's people have marked their doorframes, and God passes over their homes. Inside, a family eats together, dressed and ready for a long trip.", [
     { from: 1, words: "God’s people mark their doorframes, so God will pass over their homes.", seconds: 9, parts: [backdrop("passover_doorway")] },
-    { from: 8, words: "Each family eats together, dressed and ready for a long trip.", seconds: 12, parts: [backdrop("home_night"), someone("elder_red", 60, { ...air, size: 108 }), someone("girl_standing", 124, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("leah", 316, { size: 104, flip: true })] },
+    { from: 8, words: "Each family eats together, dressed and ready for a long trip.", seconds: 12, parts: [backdrop("home_night"), someone("elder_red", 60, { ...air, size: 108 }), someone("girl_standing", 124, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("young_woman_standing_plum", 316, { size: 104, flip: true })] },
     { from: 29, words: "In every home of Egypt someone has died, and there is loud crying. God’s people are safe. Pharaoh tells them to go.", seconds: 11, parts: [backdrop("passover_mourning", { hush: true })], gentle: [backdrop("passover_doorway", { hush: true })] },
   ]);
 
@@ -472,9 +472,9 @@ const tablets = () =>
   pictureBook("tablets", "Thunder and thick clouds cover Mount Sinai, and the people tremble. God gives Moses the Ten Commandments on two stone tablets, and Moses carries them down to the people.", [
     { seconds: 11, parts: [
       backdrop("desert_night"), put("mount_sinai", 190, 176, 168, { ...air, wide: true }), paint(beam(190, 90), { at: shows(25, 50) }), someone("moses_kneeling_prayer", 190, { ...air, y: 74, size: 46, at: shows(30, 48) }),
-      paint(rain, { loop: "rain" }), someone("man_green_sad", 60, { size: 88 }), someone("youth_rust_sad", 112, { size: 78 }), someone("ruth_sad", 316, { size: 90, flip: true }),
+      paint(rain, { loop: "rain" }), someone("man_green_sad", 60, { size: 88 }), someone("youth_rust_sad", 112, { size: 78 }), someone("young_woman_worried_rust", 316, { size: 90, flip: true }),
     ] },
-    { seconds: 12, parts: [backdrop("desert_road_dawn"), put("mount_sinai", 256, 158, 140, { ...air, wide: true }), paint(beam(180, 130)), someone("moses_reading_tablets", 180, { size: 120 }), someone("man_green", 62, { size: 98 }), someone("joshua", 300, { flip: true, size: 100 }), someone("leah", 112, { size: 78 })] },
+    { seconds: 12, parts: [backdrop("desert_road_dawn"), put("mount_sinai", 256, 158, 140, { ...air, wide: true }), paint(beam(180, 130)), someone("moses_reading_tablets", 180, { size: 120 }), someone("man_green", 62, { size: 98 }), someone("joshua", 300, { flip: true, size: 100 }), someone("young_woman_standing_plum", 112, { size: 78 })] },
   ]);
 
 // Three hundred men with horns, jars and torches; the jars break, they shout, and the army flees
@@ -502,9 +502,9 @@ const elisha = (chapter) =>
 // A widow is about to lose her sons (4:1). She pours, and the oil fills every jar (4:3-7).
 const oil = (chapter) =>
   storybook(chapter, "oil", "A widow may lose her two sons, for she cannot pay what she owes. Elisha tells her to borrow empty jars. She pours her little bit of oil, and it fills every jar.", [
-    { from: 1, words: "A widow cannot pay what she owes, and she may lose her two sons.", seconds: 9, parts: [backdrop("flat_roof_home"), someone("elisha", 240, { flip: true, size: 110 }), someone("rebekah_sad", 122, { mood: "cry", size: 122 }), someone("samuel_boy_sad", 36, { size: 74 }), someone("isaac_sad", 188, { size: 70, y: 180 })] },
+    { from: 1, words: "A widow cannot pay what she owes, and she may lose her two sons.", seconds: 9, parts: [backdrop("flat_roof_home"), someone("elisha", 240, { flip: true, size: 110 }), someone("young_woman_crying_rust", 122, { mood: "cry", size: 110 }), someone("samuel_boy_sad", 36, { size: 74 }), someone("isaac_sad", 188, { size: 70, y: 180 })] },
     { from: 5, words: "She pours her little bit of oil, and it fills every jar.", seconds: 14, parts: [
-      backdrop("home_room"), someone("rebekah", 92, { size: 128 }), someone("samuel_boy", 330, { size: 80, y: 172 }), someone("isaac", 196, { size: 78, y: 170 }),
+      backdrop("home_room"), someone("young_woman_standing_rust", 92, { size: 110 }), someone("samuel_boy", 330, { size: 80, y: 172 }), someone("isaac", 196, { size: 78, y: 170 }),
       ...[160, 198, 236, 274, 312].flatMap((x, i) => [put("water_pitcher", x, 198, 48), paint(`<ellipse cx="${x - 4}" cy="153" rx="9" ry="3.2" fill="#f2c94c"/><path d="M${x - 4} 144 v-10 M${x - 13} 147 l-5 -7 M${x + 5} 147 l5 -7" stroke="#ffe680" stroke-width="2.4" stroke-linecap="round"/>`, { at: shows(12 + i * 13, 20 + i * 13) })]),
     ] },
   ]);
@@ -532,7 +532,7 @@ const wall = (chapter) =>
     { from: { "NEH.2": 1 }, words: "Nehemiah rides around Jerusalem at night and looks over the broken wall.", seconds: 9, parts: [backdrop("hills_dusk"), paint(BROKEN_WALL + shadow(0.55)), paint(moon(300, 34)), put("stones", 136, 168, 56), put("stones", 262, 170, 60, { flip: true }), put("donkey_foal", 134, 196, 78, { loop: "breathe" }), someone("man_green_sad", 200, { size: 106 })] },
     { from: { "NEH.2": 17 }, words: "Nehemiah asks the people to help, and they start to build.", seconds: 14, parts: [
       backdrop("hill_country_olive_fig_trees"), paint(BROKEN_WALL),
-      someone("man_green", 60, { y: 194, size: 100 }), someone("youth_rust", 128, { y: 196, size: 84 }), put("stones", 176, 197, 40), someone("man_blue", 232, { y: 194, size: 96, flip: true }), someone("leah", 312, { size: 96, flip: true }),
+      someone("man_green", 60, { y: 194, size: 100 }), someone("youth_rust", 128, { y: 196, size: 84 }), put("stones", 176, 197, 40), someone("man_blue", 232, { y: 194, size: 96, flip: true }), someone("young_woman_standing_plum", 312, { size: 96, flip: true }),
     ] },
   ]);
 
@@ -542,7 +542,7 @@ const josiah = (chapter) =>
   storybook(chapter, "josiah", "A lost scroll of God's Law is found in the temple. King Josiah hears it and tears his robe, because the people have not obeyed God. He reads it to everyone, and they promise to follow the Lord.", [
     { from: { "2KI.22": 1 }, words: "A lost scroll of God’s Law is found in the temple.", seconds: 8, parts: [backdrop("ancient_temple_interior"), someone("elder_red", 112, { size: 110 }), put("scroll_on_reading_stand", 184, 194, 72), paint(beam(184, 90)), someone("man_blue", 254, { flip: true, size: 108 })] },
     { from: { "2KI.22": 11 }, words: "King Josiah hears it and tears his robe, because the people have not obeyed God.", seconds: 9, parts: [backdrop("stone_hall"), someone("youth_rust", 112, { size: 98 }), someone("solomon_sad", 246, { mood: "cry", flip: true, size: 120 })] },
-    { seconds: 11, parts: [town(), someone("solomon", 168, { y: 176, size: 118 }), put("scroll_on_reading_stand", 206, 192, 58), someone("elder_red", 60, { size: 98 }), someone("man_green", 300, { flip: true, size: 98 }), someone("ruth", 112, { size: 78 }), someone("samuel_boy", 246, { size: 72, y: 197, flip: true })] },
+    { seconds: 11, parts: [town(), someone("solomon", 168, { y: 176, size: 118 }), put("scroll_on_reading_stand", 206, 192, 58), someone("elder_red", 60, { size: 98 }), someone("man_green", 300, { flip: true, size: 98 }), someone("young_woman_standing_gold", 112, { size: 78 }), someone("samuel_boy", 246, { size: 72, y: 197, flip: true })] },
   ]);
 
 // Three friends come to sit with Job in his grief, and for seven days no one speaks (2:11-13).
@@ -564,7 +564,7 @@ const jobStorm = (chapter) =>
 // God blesses the end of Job's life more than the beginning (42:12-17).
 const jobHappy = () =>
   pictureBook("jobhappy", "God gives Job back more than he had before. His home is full of family, and his animals fill the fields.", [
-    { seconds: 16, parts: [backdrop("hill_country_olive_fig_trees"), paint(house(60, 160, 0.85)), put("camel", 316, 164, 84, { loop: "breathe" }), put("donkey_foal", 262, 160, 66, { loop: "breathe", wait: 2 }), someone("job", 170, { size: 116 }), someone("sarah", 96, { size: 98 }), someone("samuel_boy", 224, { size: 78 }), someone("rachel", 284, { size: 92, flip: true }), put("lamb", 334, 199, 42, { loop: "breathe" })] },
+    { seconds: 16, parts: [backdrop("hill_country_olive_fig_trees"), paint(house(60, 160, 0.85)), put("camel", 316, 164, 84, { loop: "breathe" }), put("donkey_foal", 262, 160, 66, { loop: "breathe", wait: 2 }), someone("job", 170, { size: 116 }), someone("old_woman_standing", 96, { size: 98 }), someone("samuel_boy", 224, { size: 78 }), someone("young_woman_standing_gold", 284, { size: 92, flip: true }), put("lamb", 334, 199, 42, { loop: "breathe" })] },
   ]);
 
 // The king's gold statue (3:1)
@@ -632,7 +632,7 @@ const moriah = (chapter) =>
 // The twins grow up (25:27). Esau comes in tired and hungry and trades his birthright for stew (25:29-34).
 const stew = (chapter) =>
   storybook(chapter, "stew", "Isaac and Rebekah have twin boys, Esau and Jacob. Esau loves to hunt, and Jacob stays by the tents. One day Esau is so hungry that he trades his birthright to Jacob for some stew.", [
-    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah", 264, { size: 116, flip: true }), put("baby_basket", 158, 197, 62, { loop: "sway" }), put("baby_basket", 208, 198, 62, { wait: 2 })] },
+    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_basket", 158, 197, 62, { loop: "sway" }), put("baby_basket", 208, 198, 62, { wait: 2 })] },
     { from: 29, words: "Esau comes home tired and very hungry. He trades his birthright to Jacob for a bowl of stew.", seconds: 11, parts: [backdrop("esau_sells_birthright")] },
   ]);
 
@@ -649,8 +649,8 @@ const vegetables = (chapter) =>
 // cut and his strength is gone (16:17-21), and his last prayer (16:28).
 const samson = (chapter) =>
   storybook(chapter, "samson", "An angel promises a baby boy who will be set apart for God. Samson grows up, and God makes him very strong. His enemies trick him and cut his hair, and his strength is gone. He prays, and God makes him strong once more.", [
-    { from: { "JDG.13": 1 }, words: "The angel of the LORD tells a husband and wife that they will have a son, set apart for God.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), paint(beam(262, 170), { at: shows(5, 25) }), put("angel_standing", 262, 180, 112, { ...air, at: shows(5, 25) }), someone("man_blue", 58, { size: 106 }), someone("ruth", 140, { size: 104 })] },
-    { from: { "JDG.13": 24 }, words: "Baby Samson is born. He grows up, and the LORD blesses him.", seconds: 9, parts: [backdrop("home_room"), someone("man_blue", 92, { size: 108 }), someone("ruth", 268, { size: 108, flip: true }), put("baby_basket", 180, 198, 78, { loop: "sway" })] },
+    { from: { "JDG.13": 1 }, words: "The angel of the LORD tells a husband and wife that they will have a son, set apart for God.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), paint(beam(262, 170), { at: shows(5, 25) }), put("angel_standing", 262, 180, 112, { ...air, at: shows(5, 25) }), someone("man_blue", 58, { size: 106 }), someone("young_woman_standing_gold", 140, { size: 104 })] },
+    { from: { "JDG.13": 24 }, words: "Baby Samson is born. He grows up, and the LORD blesses him.", seconds: 9, parts: [backdrop("home_room"), someone("man_blue", 92, { size: 108 }), someone("young_woman_joyful_gold", 268, { size: 108, flip: true }), put("baby_basket", 180, 198, 78, { loop: "sway" })] },
     { from: { "JDG.14": 1, "JDG.15": 1, "JDG.16": 1 }, words: "God makes Samson very strong. His enemies want to find out why.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), put("stones", 60, 188, 80), someone("samson_strong", 180, { size: 122 })] },
     { from: { "JDG.16": 4 }, words: "Delilah asks him again and again for the secret of his strength, and at last he tells her.", seconds: 9, parts: [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), someone("samson_strong", 246, { size: 122, flip: true })] },
     { from: { "JDG.16": 18 }, words: "While Samson sleeps, his hair is cut. His strength is gone, and his enemies take him away to prison.", seconds: 11, parts: [backdrop("lions_den"), paint(shadow(0.42)), someone("samson_weak", 180, { size: 114 }), put("chain_shackles", 268, 192, 56)] },
@@ -663,7 +663,7 @@ const samson = (chapter) =>
 const kingDavid = (chapter) =>
   storybook(chapter, "dancing", "King David brings the ark of God to Jerusalem. The people shout and blow horns, and David dances before the Lord with all his might.", [
     { from: 1, words: "King David wants to bring the ark of God to Jerusalem.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("david_king_standing", 92, { size: 118 }), put("ark_of_covenant_gold", 212, 190, 98), someone("man_green", 306, { size: 102, flip: true })] },
-    { from: 12, words: "The ark comes in with shouts of joy, and David dances before the LORD with all his might.", seconds: 11, parts: [town(), put("ark_of_covenant_gold", 270, 176, 82), someone("david_king_joyful", 156, { size: 122 }), someone("leah", 48, { size: 92 }), someone("youth_rust", 332, { size: 88, flip: true })] },
+    { from: 12, words: "The ark comes in with shouts of joy, and David dances before the LORD with all his might.", seconds: 11, parts: [town(), put("ark_of_covenant_gold", 270, 176, 82), someone("david_king_joyful", 156, { size: 122 }), someone("young_woman_joyful_plum", 48, { size: 92 }), someone("youth_rust", 332, { size: 88, flip: true })] },
   ]);
 
 // Nathan's story of the one little lamb, and David is sorry (2 Samuel 12:1-13).

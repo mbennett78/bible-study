@@ -43,7 +43,10 @@ export default {
     },
     { v: [27, 36], head: "A hard message for Eli",
       text: "A man of God tells Eli that his family can't be priests for much longer. God will choose a faithful priest.",
-      old: [],
+      old: [
+        ["clarke", "He lists what was coming, with \"the capture of the ark\" and \"the death of his wicked sons\"."],
+        ["mhenry", "God had trusted Eli's family \"with honourable work, to offer on God's altar\"."],
+      ],
     },
   ],
   3: [
@@ -93,7 +96,11 @@ export default {
     },
     { v: [6, 12], head: "Send it away!",
       text: "People get sick in every town where the ark goes, and nobody wants to keep it.",
-      old: [],
+      agree: "They were learning how strong Israel's God is.",
+      old: [
+        ["mhenry", "\"If they will not see the glory, they shall feel the weight, of God's hand.\""],
+        ["clarke", "\"They now feel how easily this God can confound and destroy their whole nation.\""],
+      ],
     },
   ],
   6: [
@@ -140,6 +147,7 @@ export default {
     { v: [10, 22], head: "Be careful what you ask for",
       text: "Samuel warns them that a king will take their sons, daughters, fields and animals. They still say yes, and God lets them have a king.",
       old: [
+        ["mhenry", "He describes life under a king: \"They must wait upon him, and be at his beck\"."],
         ["clarke", "Samuel \"laid the whole business before God.\""],
       ],
     },
@@ -165,6 +173,7 @@ export default {
     { v: [1, 16], head: "A new heart",
       text: "Samuel pours oil on Saul's head in private. Everything Samuel says comes true, and God changes Saul's heart.",
       old: [
+        ["mhenry", "He says of Saul: \"He would not execute the office of a king without a due regard to that of a prophet.\""],
         ["gill", "Saul was \"filled with wisdom and prudence to rule a people.\""],
       ],
     },
@@ -180,12 +189,15 @@ export default {
   11: [
     { v: [1, 11], head: "Saul helps a town",
       text: "A cruel king wants to hurt a whole town. God's Spirit comes on Saul, and he brings everyone together to save them.",
-      old: [],
+      old: [
+        ["clarke", "\"They found they were in no condition to risk a war\"."],
+      ],
       today: [{ who: "Willard Winter", say: "The people of this town never forgot how Saul helped them.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel11.pdf" }],
     },
     { v: [12, 15], head: "No revenge today",
       text: "Some people want to punish the ones who had laughed at Saul. He says no, because this is God's day.",
       old: [
+        ["clarke", "\"This was as much to Saul's credit as the lately proposed measure was to the discredit of his soldiers.\""],
         ["gill", "This came from \"his lenity as well as his prudence,\" his mercy and his good sense."],
       ],
     },
@@ -193,6 +205,9 @@ export default {
   12: [
     { v: [1, 15], head: "Samuel says goodbye",
       text: "Samuel asks if he ever cheated anyone, and nobody can think of a time. He tells them how good God has been.",
+      old: [
+        ["clarke", "He says of Samuel: \"No man was oppressed under his government, no man defrauded!\""],
+      ],
       today: [{ who: "Alistair Begg", say: "Many of our troubles start when we forget to remember. Israel forgot God, and He was still faithful and kind to them.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/14/2025/" }],
     },
     { v: [16, 25], head: "I will keep praying",
@@ -217,6 +232,7 @@ export default {
     { v: [15, 23], head: "Hardly any swords",
       text: "Israel has only two swords, because the enemy won't let them make any. It looks hopeless.",
       old: [
+        ["clarke", "He notes that \"the bow and the sling were the principal arms of the Israelites\"."],
         ["spurgeon", "\"Every weapon within our reach must be used.\""],
       ],
     },
@@ -239,7 +255,10 @@ export default {
     },
     { v: [47, 52], head: "Saul's family",
       text: "Saul fights all his life. This part lists his wife, his children and his general.",
-      old: [],
+      old: [
+        ["mhenry", "Of choosing his soldiers: \"it was his prudence to fill it up with the ablest men he could make choice of\""],
+        ["clarke", "\"Of the wars which are mentioned here we have no particulars.\""],
+      ],
     },
   ],
   15: [
@@ -262,6 +281,7 @@ export default {
     { v: [32, 35], head: "Samuel is sad",
       text: "Samuel never goes to see Saul again, but he cries for him.",
       old: [
+        ["clarke", "\"What Samuel did here he did in his magisterial capacity\"."],
         ["mhenry", "\"Samuel mourns day and night for him.\""],
       ],
     },
@@ -277,7 +297,10 @@ export default {
     },
     { v: [14, 23], head: "Music for a troubled king",
       text: "Saul is often upset now. David comes to play the harp for him, and it helps. Neither of them knows what is coming.",
-      old: [],
+      old: [
+        ["gill", "He says that the power of music on people \"is certain from observation and experience in all ages.\""],
+        ["mhenry", "\"We have here Saul falling and David rising.\""],
+      ],
     },
   ],
   17: [
@@ -316,6 +339,7 @@ export default {
     { v: [5, 16], head: "A jealous king",
       text: "The women sing that David did more than Saul, and Saul can't stand it. He throws a spear at David.",
       old: [
+        ["gill", "He says that David was \"abundantly qualified\" for his work with the army."],
         ["mhenry", "\"Those are truly great and to be reverenced that have God with them.\""],
       ],
     },
@@ -348,6 +372,7 @@ export default {
     { v: [1, 23], head: "A secret plan",
       text: "David is afraid for his life. Jonathan promises to find out if Saul means to hurt him, and to warn him with arrows.",
       old: [
+        ["mhenry", "He says of David and Jonathan, \"it was happy for him that he had such a friend at court, when he had such an enemy on the throne\"."],
         ["moody", "\"Under God's care, it was a long one.\""],
       ],
     },
@@ -362,12 +387,15 @@ export default {
   21: [
     { v: [1, 9], head: "Holy bread",
       text: "David is hungry, and the priest gives him the holy bread. David doesn't tell him the truth about why he is there. Jesus talked about this story in Matthew 12.",
-      old: [],
+      old: [
+        ["mhenry", "He says of David's untrue story: \"It is written, not for our imitation, no, not in the greatest straits, but for our admonition.\""],
+      ],
       today: [{ who: "Willard Winter", say: "When David was in trouble, he went to the place where people worshiped God.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuel21.pdf" }],
     },
     { v: [10, 15], head: "David pretends",
       text: "David is so scared that he hides among his enemies and acts as if he is crazy. Even brave people have days like this.",
       old: [
+        ["clarke", "\"He was undone as a wise man, he had a chance to escape as a madman\"."],
         ["gill", "David acted as if he had lost his mind. \"This stratagem he used to get himself out of their hands.\""],
       ],
     },
@@ -376,6 +404,7 @@ export default {
     { v: [1, 5], head: "A cave full of people",
       text: "People who are sad, in debt or in trouble come to David in a cave. He becomes their leader, and he finds a safe place for his parents.",
       old: [
+        ["mhenry", "David thought of his parents first: \"the first thing he does is to find them a quiet habitation, whatever became of himself\"."],
         ["moody", "\"Four years later he had 600 followers.\""],
       ],
     },
@@ -425,6 +454,7 @@ export default {
     { v: [1, 13], head: "A rude answer",
       text: "Samuel dies, and everyone is sad. David asks a rich man named Nabal for food, and Nabal insults him. David is so angry that he takes his sword.",
       old: [
+        ["clarke", "He describes Abigail as \"A woman of sense and beauty\"."],
         ["mhenry", "\"We mistake if we think we are absolute lords of what we have.\""],
       ],
     },
@@ -439,6 +469,7 @@ export default {
     { v: [36, 44], head: "God took care of it",
       text: "Nabal dies a few days later. David is glad that he didn't hurt anyone. Later he marries Abigail.",
       old: [
+        ["jfb", "\"The sheep-shearing season was always a very joyous occasion.\""],
         ["mhenry", "\"Joy in God makes the heart always light.\""],
       ],
     },
@@ -447,6 +478,7 @@ export default {
     { v: [1, 12], head: "The spear and the water jug",
       text: "David creeps into Saul's camp at night. He could end it all, but he won't. He takes Saul's spear and water jug and leaves.",
       old: [
+        ["clarke", "\"As David and his men knew the country, they had many advantages over Saul and his men\"."],
         ["mhenry", "David knew that, \"if he left it to him to avenge him, he would do it in due time.\""],
       ],
     },
@@ -470,18 +502,25 @@ export default {
     },
     { v: [5, 12], head: "A bad year",
       text: "David attacks towns and lies about it so that nobody will find out. The Bible tells the truth about him, and this isn't his best time.",
-      old: [],
+      old: [
+        ["clarke", "He explains why David asked for his own town: \"He seemed to intimate that two princely establishments in the same city were too many.\""],
+      ],
       today: [{ who: "Willard Winter", say: "David was a hero, but he was only human, and he got to the end of his strength.", url: "https://www.abiblecommentary.com/biblecommentaryonfirstsamuel27.pdf" }],
     },
   ],
   28: [
     { v: [1, 6], head: "No answer",
       text: "A big battle is coming, and Saul is very afraid. He asks God what to do, but he hears nothing.",
-      old: [],
+      old: [
+        ["mhenry", "\"Saul, while he pursued David, left his people naked and exposed.\""],
+        ["jfb", "Saul, \"overwhelmed in perplexity and fear\", found every way of asking God closed."],
+      ],
     },
     { v: [7, 25], head: "A night visit",
       text: "Saul goes to a woman who says that she can talk to the dead. God had said never to do this. Saul hears that he will die the next day. Scholars and views tells what people think happened here.",
-      old: [],
+      old: [
+        ["jfb", "\"To her house he repaired by night in disguise, accompanied by two faithful servants.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It's a lonely thing to turn away from God. He is close to everyone who comes close to Him.", url: "https://www.abiblecommentary.com/biblecommentaryonfirstsamuel28.pdf" }],
     },
   ],
@@ -515,7 +554,10 @@ export default {
   31: [
     { v: [1, 7], head: "Saul's last battle",
       text: "Israel loses, and Saul and three of his sons die. One of them is Jonathan. Saul takes his own life, and it is a very sad end.",
-      old: [],
+      old: [
+        ["clarke", "He pictures Israel's army: \"It seems as if they were thrown into confusion at the first onset\"."],
+        ["jfb", "Saul \"seems to have bravely maintained his ground for some time longer\"."],
+      ],
     },
     { v: [8, 13], head: "One kind act",
       text: "The town that Saul saved long ago remembers him. Brave men walk all night to bring him and his sons home and bury them.",

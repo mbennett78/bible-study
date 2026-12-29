@@ -28,7 +28,9 @@ export default {
     },
     { v: [11, 22], head: "Pour out your heart",
       text: "The writer has cried until he can't cry anymore. Children are hungry in the streets. He tells the city to pour out her heart to God like water, for the sake of the children.",
-      old: [],
+      old: [
+        ["gill", "Jeremiah \"had wept his eyes dry\"."],
+      ],
     },
   ],
   3: [
@@ -84,6 +86,7 @@ export default {
     { v: [21, 22], head: "It will end",
       text: "Edom laughed at Jerusalem, but its turn will come. And Jerusalem's time away from home will be over one day.",
       old: [
+        ["gill", "\"When God pardons sins, he is said to cover them\"."],
         ["wesley", "he says to Edom, \"but thy joy shall be but for a little time.\""],
       ],
     },

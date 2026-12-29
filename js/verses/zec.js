@@ -96,7 +96,11 @@ export default {
   6: [
     { v: [1, 8], head: "Four chariots",
       text: "Chariots with horses of different colors go out from between two mountains. God's work is going on all over the earth.",
-      old: [],
+      agree: "God is in charge of all the nations.",
+      old: [
+        ["clarke", "The mountains are \"the strong barriers of God's purposes\"."],
+        ["mhenry", "He sees God \"ruling the world by the ministry of angels, in the vision of the four chariots\"."],
+      ],
       today: [{ who: "Mark Copeland", say: "This last picture matches the first one, where the riders went out over the earth.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_21.htm" }],
     },
     { v: [9, 15], head: "A crown for a priest",
@@ -135,7 +139,10 @@ export default {
     },
     { v: [9, 17], head: "Don't be afraid",
       text: "\"Let your hands be strong.\" God wants to do them good. He asks them to tell the truth and not to plan to hurt each other.",
-      old: [],
+      old: [
+        ["clarke", "\"God will pour down his blessing on yourselves, your fields, and your vineyards.\""],
+        ["jfb", "Before this, \"no one could in safety do his business at home or abroad.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "God told the builders to take heart, because He'd make them a blessing.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_22.htm" }],
     },
     { v: [18, 23], head: "We want to come with you",
@@ -149,7 +156,9 @@ export default {
   9: [
     { v: [1, 8], head: "God guards His house",
       text: "God speaks to the rich cities along the coast. He'll guard His own house, and even old enemies will become part of His people.",
-      old: [],
+      old: [
+        ["mhenry", "God \"governs the world as well as the church\"."],
+      ],
       today: [{ who: "Bob Utley", say: "It's surprising that an old enemy is welcomed into the family.", url: "https://archive.org/details/OldTestamentApocalypsesDanielZechariah" }],
     },
     { v: [9, 17], head: "A king on a donkey",
@@ -178,7 +187,10 @@ export default {
   11: [
     { v: [1, 3], head: "Falling trees",
       text: "The big trees fall, and the shepherds cry. It's a picture of proud people losing what they had.",
+      agree: "The tall trees stand for powerful people.",
       old: [
+        ["gill", "\"Men of power and authority are doubtless intended.\""],
+        ["clarke", "\"This seems to point out the fall and destruction of all the mighty men.\""],
         ["spurgeon", "The big tree falls first, and the others should notice. For all of us, \"the appointed hour is stealing on apace.\""],
       ],
     },

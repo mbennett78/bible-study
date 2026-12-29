@@ -9,7 +9,9 @@ export default {
     },
     { v: [5, 16], head: "Clouds without rain",
       text: "Jude tells old stories of people who turned away from God. He says that the false teachers are like clouds that never give any rain.",
-      old: [],
+      old: [
+        ["gill", "\"These false teachers looked like clouds, that promised rain\"."],
+      ],
     },
     { v: [17, 23], head: "Keep yourselves in God's love",
       text: "Pray, wait for Jesus, and be kind to people who have doubts.",

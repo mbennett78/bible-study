@@ -45,8 +45,12 @@ const OLD_TESTAMENT = {
   "GEN.16": ["Hagar runs away into the desert, and an angel finds her by a spring", [
     [1, "Sarai has no children. She gives her servant Hagar to Abram as a wife, so that Hagar can have a child for them.", "hills_dusk", [["sarah_older_neutral", 84, 112], ["abraham", 174, 116], ["young_woman_standing_plum", 260, 110, LEFT]], { behind: tent(316, 168, 0.7) }],
     [4, "Hagar is going to have a baby. She looks down on Sarai, and Sarai is harsh with her, so Hagar runs away.", "desert_dusk", [["young_woman_crying_plum", 180, 116, cries], ["stones", 300, 70, { loop: "" }]]],
-    [7, "An angel of the LORD finds her beside a spring in the desert. He tells her to go back, and promises her a very big family.", "rocky_spring_oasis", [["martha_concerned", 126, 114], ["angel_standing", 246, 128, LEFT]]],
-    [13, "Hagar gives God a name: the God who sees me. She goes home, and her son Ishmael is born.", "hills_dusk", [["abraham", 110, 118], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_basket", 168, 66, { y: 196, loop: "" }]]],
+    [7, "The angel of the LORD finds her beside a spring in the desert. He asks where she came from, and where she is going.", "rocky_spring_oasis", [["young_woman_worried_plum", 126, 114], ["angel_standing", 246, 128, LEFT]]],
+    [8, "Hagar says that she is running away from Sarai. The angel tells her to go back home.", "rocky_spring_oasis", [["young_woman_worried_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
+    [10, "The angel makes her a promise. Her family will grow so big that nobody can count them all.", "rocky_spring_oasis", [["young_woman_standing_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
+    [11, "She will have a son, and she must name him Ishmael. The LORD has heard her crying.", "rocky_spring_oasis", [["young_woman_joyful_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 180 }],
+    [13, "Hagar gives the LORD a special name. She calls Him the God who sees her.", "rocky_spring_oasis", [["young_woman_joyful_plum", 180, 122]], { light: 180 }],
+    [15, "Hagar goes home, and her baby boy is born. Abram names him Ishmael.", "hills_dusk", [["abraham", 110, 118], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_basket", 168, 66, { y: 196, loop: "" }]]],
   ]],
   "GEN.17": ["God gives Abraham a new name", [
     [1, "Abram is ninety-nine years old. God speaks to him, and Abram bows down to the ground.", "hills_dusk", [["abraham_praying", 180, 124]], { light: 180 }],
@@ -294,8 +298,10 @@ const OLD_TESTAMENT = {
   ]],
   "NUM.17": ["Aaron’s staff blooms", [
     [1, "The people have been grumbling about who should lead. God asks for twelve staffs, one from each tribe, with a name on each.", "wilderness_desert_road", [["moses_staff_solemn", 90, 118], ["elder_red", 190, 114, LEFT], ["man_green", 262, 108, LEFT]]],
+    [5, "God says that one man’s staff will grow buds. Then everyone will know which man God has chosen.", "wilderness_desert_road", [["moses_staff_solemn", 180, 120]], { light: 180 }],
     [7, "Moses leaves the staffs in God’s tent overnight.", "desert_night", [["tabernacle_sanctuary", 220, 124, { y: 180, loop: "" }], ["moses_staff_solemn", 90, 114]]],
     [8, "In the morning, Aaron’s staff has buds, flowers and ripe almonds on it!", "wilderness_desert_road", [["moses_staff_solemn", 110, 116], ["elder_red", 208, 116, LEFT], ["wildflowers", 266, 60, { y: 194, loop: "sway" }]]],
+    [9, "Moses brings all the staffs out, so that everyone can see. Each leader takes back his own.", "wilderness_desert_road", [["moses_staff_solemn", 82, 118], ["man_blue", 186, 110, LEFT], ["man_green", 250, 110, LEFT], ["joshua", 312, 110, LEFT]]],
     [10, "God says to keep it as a sign, so that the people will stop grumbling.", "wilderness_desert_road", [["moses_staff_solemn", 86, 114], ["man_green", 186, 108, LEFT], ["young_woman_standing_gold", 250, 106, LEFT], ["boy_standing", 306, 82, LEFT]]],
   ]],
   "NUM.20": ["Water from the rock", [
@@ -401,14 +407,20 @@ const OLD_TESTAMENT = {
   "JOS.14": ["Caleb asks for his hill country", [
     [6, "Caleb comes to see Joshua. Long ago, they were two of the twelve men who went to look at the land.", "wilderness_desert_road", [["joshua", 112, 118], ["old_man_joyful", 222, 114, LEFT]]],
     [7, "Back then the others were afraid. Caleb trusted God with his whole heart.", "spies_giant_grapes", []],
+    [9, "That day Moses made a promise. The land that Caleb walked on would belong to him and his children.", "hill_country_olive_fig_trees", [["moses_staff_solemn", 110, 120], ["man_green", 236, 114, LEFT]]],
     [10, "Now Caleb is eighty-five years old, and he is as strong as he was then!", "hill_country_olive_fig_trees", [["old_man_joyful", 180, 122]]],
     [12, "He asks for the hill country God promised him. Joshua blesses him and gives him the land of Hebron.", "hill_country_olive_fig_trees", [["joshua", 124, 118], ["old_man_joyful", 228, 116, LEFT]], { light: 180 }],
+    [14, "So Hebron belongs to Caleb’s family, because he followed the LORD with his whole heart.", "hill_country_olive_fig_trees", [["old_man_joyful", 92, 114], ["young_woman_joyful_gold", 176, 108], ["boy_standing", 236, 82, LEFT], ["man_blue", 296, 108, LEFT]]],
   ]],
   "JOS.24": ["Joshua asks the people to choose whom they will serve", [
     [1, "Joshua is old. He calls all the people together at Shechem.", "hill_country_olive_fig_trees", [["old_man_joyful", 104, 120], ["man_blue", 206, 108, LEFT], ["young_woman_standing_gold", 262, 106, LEFT], ["youth_rust", 318, 94, LEFT]]],
     [2, "He reminds them of all God has done: He led Abraham, He brought them out of Egypt, and He gave them this land.", "hills_dusk", [["old_man_joyful", 116, 120], ["girl_standing", 200, 86, LEFT], ["boy_standing", 250, 86, LEFT], ["man_green", 310, 110, LEFT]]],
+    [13, "God gave them cities that they did not build, and grapes and olives that they did not plant.", "hill_country_olive_fig_trees", [["grapevine", 74, 100, { y: 194, loop: "" }], ["old_man_joyful", 180, 120], ["olive_tree", 298, 128, { y: 190, loop: "" }]]],
     [14, "Joshua says to choose today whom they will serve. He and his family will serve the LORD.", "hill_country_olive_fig_trees", [["old_man_joyful", 172, 120], ["old_woman_standing", 234, 108, LEFT], ["man_blue", 60, 106], ["youth_rust", 312, 96, LEFT]]],
     [16, "The people say that they will serve the LORD too. Joshua sets up a big stone under a tree to help them remember.", "hill_country_olive_fig_trees", [["stones", 188, 112, { loop: "" }], ["old_man_joyful", 92, 116], ["young_man_joyful_rust", 278, 110, LEFT], ["girl_joyful", 330, 82, LEFT]]],
+    [19, "Joshua tells them that it is not easy. The LORD is holy, and they must serve only Him.", "hills_dusk", [["old_man_worried", 110, 120], ["man_green", 212, 110, LEFT], ["young_woman_standing_gold", 276, 106, LEFT]]],
+    [21, "But the people say it again. They will serve the LORD!", "hill_country_olive_fig_trees", [["man_blue", 68, 110], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 194, 84], ["young_man_joyful_rust", 254, 108, LEFT], ["old_woman_standing", 316, 104, LEFT]]],
+    [27, "The big stone will remind them of what they said. Then Joshua sends everyone home.", "hill_country_olive_fig_trees", [["old_man_joyful", 108, 118], ["stones", 210, 112, { loop: "" }]]],
   ]],
   "JDG.2": ["The people forget God", [
     [1, "The angel of the LORD tells the people that they have not listened to God.", "hills_dusk", [["angel_standing_serious", 108, 128], ["man_blue_sad", 220, 108, LEFT], ["elder_red_sad", 288, 110, LEFT]]],
@@ -529,7 +541,9 @@ const OLD_TESTAMENT = {
   "1SA.12": ["Samuel says goodbye", [
     [1, "Samuel is old, with gray hair. He asks if he ever cheated anyone, and the people say no.", "hill_country_olive_fig_trees", [["elder_red", 104, 120], ["man_blue", 210, 108, LEFT], ["young_woman_standing_gold", 272, 108, LEFT], ["youth_rust", 324, 92, LEFT]]],
     [6, "He tells them all that God has done, ever since He brought their families out of Egypt.", "hill_country_olive_fig_trees", [["elder_red", 180, 122]]],
+    [13, "Now the people have a king, just as they asked. If they and their king follow the LORD, all will be well.", "hill_country_olive_fig_trees", [["elder_red", 104, 120], ["saul_talking", 206, 118, LEFT], ["man_blue", 290, 106, LEFT]]],
     [17, "It is time for the wheat harvest, when it does not rain. Samuel prays, and God sends thunder and rain!", "green_pasture", [["elder_red", 150, 118], ["wheat_and_barley", 268, 88, { y: 194, loop: "" }]], { dark: 0.3, wet: true }],
+    [19, "The people are afraid. They know it was wrong to ask for a king, and they beg Samuel to pray for them.", "green_pasture", [["elder_red", 90, 118], ["man_blue_sad", 194, 108, LEFT], ["young_woman_worried_rust", 256, 106, LEFT], ["man_green_sad", 316, 108, LEFT]], { dark: 0.25 }],
     [20, "Samuel tells the people not to be afraid. They should serve God with all their heart, and he will never stop praying for them.", "hills_dusk", [["elder_red", 120, 120], ["man_blue", 220, 108, LEFT], ["young_woman_standing_gold", 284, 106, LEFT]], { light: 120 }],
   ]],
   "1SA.13": ["Saul does not wait", [
@@ -792,7 +806,9 @@ const OLD_TESTAMENT = {
     [1, "The army of Babylon camps all around Jerusalem. After a long time, there is no more food.", "ancient_fortress_gate", [["soldier_standing", 60, 110], ["man_green_sad", 190, 108], ["girl_scared", 250, 84], ["old_woman_grieving", 306, 102, LEFT]], { hush: true }],
     [8, "They burn God’s temple and the houses, and they break down the walls.", "ancient_battle_empty_aftermath", [], { hush: true }],
     [11, "The people are taken far away to Babylon. It is a very sad time.", "desert_dusk", [["elder_red_sad", 74, 108], ["young_woman_crying_rust", 146, 112, cries], ["boy_scared", 206, 84], ["man_blue_sad", 262, 106], ["youth_rust_sad", 316, 94]], { hush: true }],
+    [12, "A few very poor people are left behind to take care of the fields and the grapevines.", "hill_country_olive_fig_trees", [["grapevine", 72, 100, { y: 194, loop: "" }], ["man_green_sad", 164, 110], ["old_woman_standing", 236, 104, LEFT], ["wheat_and_barley", 314, 90, { y: 194, loop: "" }]]],
     [27, "Many years later, a new king of Babylon is kind to King Jehoiachin. He lets him out of prison, and he eats at the king’s table.", "palace_windows", [["king_red", 90, 118], ["man_green", 270, 110, LEFT]], { front: table(180, 198, 210) }],
+    [29, "King Jehoiachin takes off his prison clothes. He eats with the king every day for the rest of his life.", "palace_windows", [["man_green", 96, 114], ["bread_on_table", 180, 60, { y: 196, loop: "" }], ["king_red", 266, 118, LEFT]]],
   ]],
   "1CH.11": ["David’s brave friends", [
     [1, "All Israel comes to David. They make a promise together, and he becomes their king.", "ancient_city_street", [["elder_red", 88, 114], ["david_king_standing", 172, 118], ["man_blue", 254, 108, LEFT], ["man_green", 314, 108, LEFT]]],
@@ -870,9 +886,11 @@ const OLD_TESTAMENT = {
   ]],
   "2CH.1": ["Solomon asks for wisdom", [
     [1, "Solomon is the new king, and God is with him. He takes the people to worship at God’s tent.", "hills_dusk", [["solomon", 88, 118], ["tabernacle_sanctuary", 226, 120, { y: 176, loop: "" }]]],
+    [6, "At God’s tent, Solomon gives a thousand offerings to the LORD.", "hills_dusk", [["solomon", 96, 118]], { behind: altar(216, 184, 1), front: flames(216, 142, 0.5) }],
     [7, "That night God comes to Solomon and asks what he would like.", "hills_night", [["solomon", 180, 122]], { light: 180 }],
     [8, "Solomon asks for wisdom, so that he can lead the people well.", "stone_hall", [["solomon", 100, 120], ["man_green", 212, 108, LEFT], ["young_woman_standing_gold", 276, 106, LEFT], ["boy_standing", 326, 82, LEFT]]],
     [11, "God is pleased. He gives him wisdom, and riches and honor too.", "palace_throne", [["solomon", 180, 124]], { light: 180 }],
+    [13, "Solomon goes back to Jerusalem and rules over Israel. Soon he has many chariots and horses, and lots of silver and gold.", "ancient_city_street", [["solomon", 92, 118], ["horse", 196, 88], ["chariot", 288, 90, { y: 192, loop: "" }]]],
   ]],
   "2CH.6": ["Solomon prays for everyone", [
     [1, "The temple is finished. Solomon thanks God for keeping His promise to David.", "temple_courtyard", [["solomon", 180, 124]], { light: 180 }],
@@ -909,15 +927,21 @@ const OLD_TESTAMENT = {
   ]],
   "2CH.30": ["Everyone is invited to Passover", [
     [1, "King Hezekiah sends letters all over the land. Everyone is invited to come and keep the Passover.", "stone_hall", [["king_red", 112, 120], ["scroll_on_reading_stand", 174, 62, { y: 194, loop: "" }], ["youth_rust", 238, 100, LEFT]]],
+    [6, "Messengers carry the letters from town to town. Come back to the LORD, the letters say. He is kind, and He will not turn away from you.", "ancient_city_street", [["youth_rust", 116, 100], ["man_blue", 220, 110, LEFT], ["young_woman_standing_gold", 284, 106, LEFT]]],
     [10, "Some people laugh at the messengers. But others are humble, and they come.", "hill_country_olive_fig_trees", [["youth_rust", 104, 100], ["levi", 196, 110, LEFT], ["man_green", 278, 108, LEFT]]],
+    [13, "A very big crowd comes to Jerusalem. They clear away the altars that were for false gods.", "ancient_fortress_gate", [["man_green", 78, 108], ["young_woman_standing_gold", 142, 106], ["boy_standing", 194, 82], ["man_blue", 254, 108, LEFT], ["old_man_joyful", 318, 106, LEFT]]],
     [18, "Some of them did not get ready the right way. Hezekiah prays for them, and God forgives them.", "temple_courtyard", [["king_red", 180, 122]], { light: 180 }],
     [21, "They sing and praise God for seven days. It is so good that they stay for seven more!", "ancient_city_street", [["king_red", 84, 116], ["young_woman_joyful_blue", 168, 110], ["young_man_joyful_rust", 236, 108, LEFT], ["girl_joyful", 294, 86, LEFT]]],
+    [26, "Everyone in Jerusalem is so happy! Nothing like this has happened since King Solomon’s time.", "temple_courtyard", [["old_man_joyful", 74, 108], ["harp", 134, 62, { y: 196, loop: "" }], ["young_woman_joyful_gold", 204, 108, LEFT], ["girl_joyful", 262, 84, LEFT], ["man_green", 320, 108, LEFT]]],
+    [27, "The priests bless the people, and God hears their prayer in heaven.", "temple_courtyard", [["zechariah_priest_neutral", 100, 116], ["young_man_kneeling_rust", 210, 98, LEFT], ["old_woman_standing", 286, 104, LEFT]], { light: 100 }],
   ]],
   "2CH.33": ["Manasseh says he is sorry", [
     [1, "Manasseh becomes king when he is twelve. He worships idols and does many terrible things.", "stone_hall", [["king_red_angry", 126, 120], ["man_green_sad", 238, 108, LEFT]], { hush: true }],
+    [4, "He even puts altars and an idol for false gods inside God’s own temple. He leads the people the wrong way.", "ancient_temple_interior", [["king_red_angry", 112, 120], ["man_blue_sad", 246, 110, LEFT]], { hush: true, behind: altar(180, 184, 0.7) }],
     [10, "God speaks to him, but he will not listen. Soldiers take him away in chains to Babylon.", "desert_dusk", [["soldier_standing", 88, 112], ["king_red_sad", 180, 116], ["soldier_standing", 272, 112]], { hush: true }],
     [12, "In his trouble he is very sorry, and he prays to God. God hears him and brings him home.", "home_night", [["king_red_sad", 180, 120, cries]], { light: 180 }],
     [14, "Manasseh knows now that the LORD is God. He takes away the idols and fixes God’s altar.", "temple_courtyard", [["king_red", 100, 118], ["man_blue", 292, 108, LEFT]], { behind: altar(204, 182, 0.9) }],
+    [16, "He tells all the people to serve the LORD, the God of Israel.", "temple_courtyard", [["king_red", 92, 118], ["elder_red", 198, 112, LEFT], ["young_woman_standing_gold", 260, 106, LEFT], ["boy_standing", 316, 82, LEFT]]],
   ]],
   "2CH.36": ["Jerusalem falls, and a king says go home", [
     [11, "Zedekiah is the last king of Judah. He does wrong, and he will not listen to Jeremiah the prophet.", "stone_hall", [["king_red_angry", 122, 120], ["youth_rust", 238, 104, LEFT]]],
@@ -1164,6 +1188,8 @@ const OLD_TESTAMENT = {
   "HAG.1": ["Time to build God’s house", [
     [2, "The people live in nice houses, but God’s house is still broken down. They say that it is not time to build it yet.", "ancient_city_street", [["man_blue", 94, 110], ["young_woman_standing_gold", 162, 106], ["stones", 270, 116, { loop: "" }]]],
     [5, "The prophet Haggai tells them to think about it. They plant a lot, but they never have enough.", "ancient_city_street", [["elder_red", 112, 118], ["man_blue_sad", 218, 108, LEFT], ["young_woman_standing_gold", 282, 106, LEFT]]],
+    [8, "God tells them to go up into the hills, bring back wood, and build His house.", "hill_country_olive_fig_trees", [["elder_red", 110, 118], ["man_green", 214, 110, LEFT], ["man_blue", 280, 108, LEFT]], { light: 110 }],
+    [10, "Because they forgot about God’s house, there has been no rain, and the crops do not grow.", "wilderness_desert_road", [["man_blue_sad", 114, 110], ["grass", 196, 34, { y: 192, loop: "" }], ["cow_thin", 278, 84]], { hush: true }],
     [12, "The people listen. God says that He is with them.", "ancient_city_street", [["elder_red", 104, 116], ["man_blue", 204, 108, LEFT], ["man_green", 272, 108, LEFT], ["youth_rust", 326, 94, LEFT]], { light: 180 }],
     [14, "Everyone goes to work on God’s house!", "ancient_city_street", [["stones", 196, 110, { loop: "" }], ["man_green", 96, 112], ["man_blue", 296, 108, LEFT]]],
   ]],

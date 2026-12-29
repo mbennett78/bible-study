@@ -12,6 +12,7 @@ export default {
     { v: [21, 36], head: "Half finished",
       text: "One tribe after another stops before the job is done. It doesn't seem to matter much yet, but it will.",
       old: [
+        ["jfb", "\"Israelites and natives must have been closely intermingled.\""],
         ["mhenry", "\"Distrust of the power and promise of God lost them their advantages.\""],
       ],
     },
@@ -27,7 +28,10 @@ export default {
     },
     { v: [6, 10], head: "A new generation",
       text: "Joshua's friends grow old and die. Their children don't know God, or what He did for Israel.",
-      old: [],
+      old: [
+        ["jfb", "He says that this part was put here \"to give the reader the reasons\" for the angel's words."],
+        ["mhenry", "He looks back on how the people kept \"the faith and fear of God's holy name as long as Joshua lived\"."],
+      ],
     },
     { v: [11, 23], head: "Round and round",
       text: "The people forget God, get into trouble and cry out. He sends a helper, called a judge, and then it starts again. The whole book goes around like this.",
@@ -48,7 +52,10 @@ export default {
     },
     { v: [12, 30], head: "Ehud",
       text: "Ehud frees Israel from a cruel king. The Bible tells the story just as it happened, and it doesn't say that everything Ehud did was good.",
-      old: [],
+      old: [
+        ["mhenry", "Israel \"neglected the service of God, and did not pay him his tribute.\""],
+        ["jfb", "The king \"was permitted, in the providence of God, to triumph for eighteen years.\""],
+      ],
     },
     { v: [31, 31], head: "Shamgar",
       text: "He has one verse and a farm tool. It was enough, because God was helping.",
@@ -77,13 +84,18 @@ export default {
     },
     { v: [17, 24], head: "Jael",
       text: "The enemy general runs to Jael's tent, and he dies there. It is a hard story. It came out just as Deborah had said.",
-      old: [],
+      agree: "Sisera thought that he was safe there.",
+      old: [
+        ["jfb", "He took the drink and the cover \"as a pledge of his safety\"."],
+        ["clarke", "\"Her friendship increased his confidence and security.\""],
+      ],
     },
   ],
   5: [
     { v: [1, 11], head: "A song to remember",
       text: "Deborah and Barak sing about what God did. Songs like this one helped people remember.",
       old: [
+        ["jfb", "\"Allusion is here made, in general terms, to God's interposition on behalf of His people.\""],
         ["mhenry", "\"God is pleased to reckon himself glorified by our joy in him.\""],
       ],
     },
@@ -97,6 +109,7 @@ export default {
     { v: [24, 31], head: "Like the sun",
       text: "The song thinks of the enemy's mother, waiting at the window. It ends with a prayer for the people who love God to shine like the sun.",
       old: [
+        ["clarke", "He thinks that Sisera \"was not only thirsty, but was also exhausted with fatigue\"."],
         ["gill", "They love the Lord \"superlatively and sincerely, with all their heart and soul.\""],
       ],
     },
@@ -105,6 +118,7 @@ export default {
     { v: [1, 10], head: "Hiding in caves",
       text: "Enemies steal the food every year, and the people hide in caves. When they cry out, God first sends a prophet to tell them why.",
       old: [
+        ["mhenry", "\"Let us take occasion from this to bless God for our national peace and tranquillity\"."],
         ["clarke", "Prophets \"were raised up from time to time to declare the counsel of God.\""],
       ],
     },
@@ -118,6 +132,7 @@ export default {
     { v: [25, 40], head: "Wool on the ground",
       text: "Gideon is still unsure, so he asks for a sign, and then for another one. God is kind and gives him both.",
       old: [
+        ["mhenry", "\"We put ourselves in the way of divine visits when we employ ourselves in honest business.\""],
         ["moody", "\"Gideon's power came through humiliation.\""],
       ],
     },
@@ -169,12 +184,15 @@ export default {
   9: [
     { v: [1, 21], head: "The king of the trees",
       text: "Gideon's son Abimelech kills his brothers to become king. Only the youngest, Jotham, gets away. He tells a story about trees that pick a thornbush to be their king.",
-      old: [],
+      old: [
+        ["mhenry", "\"God was not consulted whether they should have any king at all, much less who it should be\"."],
+      ],
       today: [{ who: "Willard Winter", say: "Gideon said no to being king because he loved his people. Abimelech loved himself.", url: "https://www.abiblecommentary.com/judges9.pdf" }],
     },
     { v: [22, 57], head: "How it ended",
       text: "The people who helped Abimelech turn on him, and a lot of people are hurt. He dies when a woman drops a stone from a tower.",
       old: [
+        ["jfb", "\"His reign did not, probably at first, extend beyond Shechem\"."],
         ["moody", "Weak things made strong: a \"Piece of millstone.\""],
       ],
     },
@@ -182,7 +200,10 @@ export default {
   10: [
     { v: [1, 5], head: "Two quiet judges",
       text: "Tola and Jair led Israel for forty-five years. Not much is told about them, but quiet years are a gift.",
-      old: [],
+      old: [
+        ["clarke", "\"There was both peace and prosperity during the time that Jair governed Israel.\""],
+        ["mhenry", "Tola \"saved them from themselves, and guarded them against their enemies.\""],
+      ],
     },
     { v: [6, 18], head: "We have sinned",
       text: "The people have left God again. This time they say so, and they throw away their idols. God can't bear to see them hurting.",
@@ -195,18 +216,22 @@ export default {
   11: [
     { v: [1, 11], head: "The one they sent away",
       text: "Jephthah's brothers made him leave home. Now they are in trouble, and they ask him to come back and lead them.",
-      old: [],
+      old: [
+        ["jfb", "\"His own high and energetic character rendered him early a person of note.\""],
+      ],
       today: [{ who: "Willard Winter", say: "He was sent away, and later he was the one they needed.", url: "https://www.abiblecommentary.com/judges11.pdf" }],
     },
     { v: [12, 28], head: "Words before war",
       text: "Jephthah tries to talk first. He sends messages to the king and tells him the history of the land, but the king won't listen.",
       old: [
+        ["clarke", "\"He wished the Ammonites to explain their own motives for undertaking a war against Israel\"."],
         ["mhenry", "\"A sense of justice should guide and govern us in all our undertakings.\""],
       ],
     },
     { v: [29, 40], head: "A promise he shouldn't have made",
       text: "Jephthah makes a promise to God that God never asked for, and it breaks his heart and his daughter's. The Bible doesn't praise it. Scholars and views tells how people read this.",
       old: [
+        ["mhenry", "\"There are some difficult questions that do arise upon this story which have very much employed the pens of learned men.\""],
         ["gill", "About Jephthah and his daughter, \"what he did is a question, and which is not easily resolved.\""],
       ],
     },
@@ -221,13 +246,18 @@ export default {
     },
     { v: [8, 15], head: "Three more judges",
       text: "Ibzan, Elon and Abdon each lead Israel for a few years. The Bible tells us about their families and where they were buried.",
-      old: [],
+      old: [
+        ["mhenry", "\"Thus was Bethlehem of old famous for increase\"."],
+        ["clarke", "\"God was at work among them, though there were none to record the operations either of his hand or his Spirit.\""],
+      ],
     },
   ],
   13: [
     { v: [1, 7], head: "Good news for a mother",
       text: "An angel visits a woman who can't have children. She will have a son who will start to set Israel free.",
-      old: [],
+      old: [
+        ["jfb", "He calls the angel's words about Samson \"a prophecy encouraging to a patriotic man\"."],
+      ],
       today: [{ who: "Willard Winter", say: "The good news came to his mother first. God had blessed Israel through mothers before.", url: "https://www.abiblecommentary.com/judges13.pdf" }],
     },
     { v: [8, 14], head: "Teach us",
@@ -256,14 +286,18 @@ export default {
     },
     { v: [10, 20], head: "The riddle",
       text: "Samson tells a riddle at his wedding. His bride is scared into finding out the answer, and he leaves in anger.",
-      old: [],
+      old: [
+        ["mhenry", "\"This riddle is applicable to many of the methods of divine providence and grace.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Samson was special to God, but he was careless with his promises.", url: "https://www.abiblecommentary.com/judges14.pdf" }],
     },
   ],
   15: [
     { v: [1, 8], head: "Getting even",
       text: "Someone gets hurt, and then someone hurts them back. It keeps growing, and nobody is better off.",
-      old: [],
+      old: [
+        ["mhenry", "\"It will never bear us out in doing ill to say, \"We thought others designed ill.\"\""],
+      ],
       today: [{ who: "Willard Winter", say: "Sin causes grief for everyone, even for people who had little to do with it.", url: "https://www.abiblecommentary.com/judges15.pdf" }],
     },
     { v: [9, 20], head: "Thirsty",
@@ -303,14 +337,19 @@ export default {
     },
     { v: [7, 13], head: "A priest for hire",
       text: "Micah pays a Levite to be his own priest. He is sure that God will bless him now.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those that forsake God's service will never better themselves, nor find a better master.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It looked a lot like true worship, and that's why it was hard to see what was wrong.", url: "https://www.abiblecommentary.com/judges17.pdf" }],
     },
   ],
   18: [
     { v: [1, 13], head: "Looking for a home",
       text: "The tribe of Dan never settled in the land that they were given. Now they look for an easier place, far to the north.",
-      old: [],
+      old: [
+        ["clarke", "\"They knew, by his dialect or mode of pronunciation, that he was not an Ephraimite.\""],
+        ["jfb", "He calls the answer they got \"delusive, and really as ambiguous as those of the heathen oracles.\""],
+      ],
     },
     { v: [14, 31], head: "Stolen gods",
       text: "The men of Dan take Micah's idols and his priest. A god that can be stolen can't help anyone. Then they attack a quiet town and live there.",
@@ -323,12 +362,15 @@ export default {
   19: [
     { v: [1, 15], head: "A long trip",
       text: "A Levite and the woman with him are going home. They stop for the night, and nobody in town asks them in.",
-      old: [],
+      old: [
+        ["mhenry", "\"A good man's heart is where his business is\"."],
+      ],
       today: [{ who: "Willard Winter", say: "An old man took these strangers in. The Bible asks us to welcome strangers too.", url: "https://www.abiblecommentary.com/judges19.pdf" }],
     },
     { v: [16, 30], head: "A terrible night",
       text: "This is one of the saddest stories in the Bible. The woman is hurt so badly that she dies. God doesn't approve of any of it, and the people say that nothing like it has ever happened.",
       old: [
+        ["jfb", "\"Both men ought to have protected the women in the house\"."],
         ["gill", "The people had to stop and think. He puts it like this: \"well weigh and think of the matter within yourselves.\""],
       ],
     },
@@ -337,6 +379,7 @@ export default {
     { v: [1, 17], head: "Everyone comes together",
       text: "All Israel meets to ask how this could happen. The tribe of Benjamin won't hand over the men who did it.",
       old: [
+        ["clarke", "\"Wherever God's people are, there is God himself\"."],
         ["mhenry", "\"All methods of accommodation must be used before we go to war.\""],
       ],
     },
@@ -350,7 +393,10 @@ export default {
     },
     { v: [29, 48], head: "A sad victory",
       text: "Israel wins, but almost a whole tribe is gone. Nobody is cheering, because these were their own brothers.",
-      old: [],
+      old: [
+        ["mhenry", "\"What evils may at any time be near us we cannot tell\"."],
+        ["clarke", "\"The crime of the men of Gibeah was great,\" but he finds \"no adequate cause for this relentless extermination\"."],
+      ],
     },
   ],
   21: [
@@ -364,7 +410,10 @@ export default {
     },
     { v: [16, 24], head: "Making it worse",
       text: "The people try to fix one wrong by doing another, and young women are taken from their homes. The Bible doesn't say that this was right.",
-      old: [],
+      old: [
+        ["clarke", "\"What this feast was is not known\"."],
+        ["mhenry", "When it was over, \"they quietly departed in God's peace, every man to his family.\""],
+      ],
     },
     { v: [25, 25], head: "No king",
       text: "Everyone did what seemed right to them. The book ends here, with people who need a good king. The next book tells about Ruth, whose family would give them one.",

@@ -21,6 +21,7 @@ export default {
     { v: [18, 20], head: "Hold on to your faith",
       text: "Paul cheers Timothy on. He is sad about two men who had wrecked their faith. He puts them out of the church for a while so that they will learn, and he hopes that they will come back.",
       old: [
+        ["mhenry", "\"We must hold both faith and a good conscience.\""],
         ["johnson", "\"Timothy was selected for the ministry by divine direction.\""],
       ],
     },
@@ -61,6 +62,7 @@ export default {
     { v: [8, 13], head: "People who serve",
       text: "Deacons are helpers in the church. They should be honest and faithful too. Verse 11 can mean the deacons' wives or women who served as deacons.",
       old: [
+        ["jfb", "\"He requires the same qualifications in female deacons as in deacons.\""],
         ["johnson", "\"Either deaconesses are meant, or the wives of bishops and deacons.\""],
       ],
     },
@@ -83,7 +85,9 @@ export default {
     },
     { v: [6, 10], head: "Exercise your faith",
       text: "Exercise is good for your body. Practice in living God's way is good for you now and forever.",
+      agree: "Faith needs practice, the same way the body needs exercise.",
       old: [
+        ["mhenry", "\"Those who would be godly must exercise themselves unto godliness.\""],
         ["johnson", "\"Let Christians display the same assiduity in training for godliness.\""],
       ],
     },
@@ -100,7 +104,11 @@ export default {
   5: [
     { v: [1, 2], head: "Treat them like family",
       text: "Talk to an older man the way you would talk to your dad, and to an older woman like your mom. Everyone else is a brother or a sister.",
-      old: [],
+      agree: "A church is a family, so correct people gently and with respect.",
+      old: [
+        ["gill", "Speak \"in a brotherly way, and with brotherly love.\""],
+        ["clarke", "He is to be \"entreated as a father, with great caution and respect.\""],
+      ],
     },
     { v: [3, 16], head: "Taking care of widows",
       text: "A widow with no family could end up with nothing. Families should take care of their own, and the church helps the ones who are all alone. Background tells more about this.",
@@ -123,6 +131,7 @@ export default {
     { v: [1, 2], head: "A hard place to live",
       text: "Many believers were slaves, and Paul tells them how to live for God in the place where they were. It isn't God's dream for anyone. In this same letter he puts people who kidnap and sell others on his list of terrible sins (1:10).",
       old: [
+        ["mhenry", "\"The faith and love that bespeak men Christians oblige them to do good.\""],
         ["johnson", "\"The slaves were as numerous as the free population.\""],
       ],
     },
@@ -139,6 +148,7 @@ export default {
     { v: [11, 16], head: "Run after the good things",
       text: "Go after faith, love, patience and gentleness. Hold on tight to the life God gives. He is the King of kings.",
       old: [
+        ["jfb", "\"Righteousness is more in relation to our fellow man.\""],
         ["johnson", "\"Oppose hurtful earthful lusts, but seize upon eternal life.\""],
       ],
     },

@@ -4,6 +4,7 @@ export default {
     { v: [1, 3], head: "To a lady and her children",
       text: "This may be a real woman and her family, or it may be a loving way to talk about a church. John loves them because of the truth.",
       old: [
+        ["gill", "John didn't love her \"for her high birth, nobility, or riches\"."],
         ["johnson", "\"Those who love in truth, love for the truth's sake.\""],
       ],
     },
@@ -18,11 +19,16 @@ export default {
     },
     { v: [7, 11], head: "Be careful who teaches you",
       text: "Traveling teachers stayed in people's homes. John says not to help the ones who teach that Jesus didn't really become human. He isn't telling us to be rude to people who see things differently.",
-      old: [],
+      old: [
+        ["johnson", "\"Let not these deceivers lead you astray.\""],
+      ],
     },
     { v: [12, 13], head: "I'd rather see you",
       text: "John has more to say, but he wants to say it face to face.",
-      old: [],
+      old: [
+        ["gill", "John wanted to \"freely and familiarly converse together\"."],
+        ["johnson", "\"He hopes soon to see her and speak face to face.\""],
+      ],
     },
   ],
 };

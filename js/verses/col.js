@@ -11,7 +11,9 @@ export default {
     },
     { v: [9, 14], head: "What Paul prays for them",
       text: "He asks God to help them know what He wants, live in a way that pleases Him, and be patient and thankful. God has moved us out of the dark and into the kingdom of His Son.",
+      agree: "Paul asks God to help them know His will, and to make them strong enough to live it.",
       old: [
+        ["mhenry", "He prays that they may be \"knowing intelligent Christians\"."],
         ["johnson", "\"Nothing requires more grace than patience and long-suffering under wrong.\""],
       ],
     },
@@ -26,13 +28,16 @@ export default {
     },
     { v: [21, 23], head: "You used to be far away",
       text: "God has made us His friends through the death of Jesus. So stay steady, and hold on to the hope you heard about.",
+      agree: "Jesus' death brings people who were far away back to God.",
       old: [
+        ["mhenry", "\"Christ has laid the foundation for our reconciliation.\""],
         ["johnson", "\"Christ has changed them by the gospel.\""],
       ],
     },
     { v: [24, 29], head: "Christ in you",
       text: "Paul is glad to go through hard things for the church. Nothing was missing from what Jesus did on the cross. Paul's part is to carry the news to people, and that costs him something. The secret he gets to tell is \"Christ in you, the hope of glory.\"",
       old: [
+        ["mhenry", "It isn't \"that the afflictions of Paul, or any other, were expiations for sin, as the sufferings of Christ were.\""],
         ["johnson", "\"Christ suffers with his afflicted people.\""],
       ],
     },

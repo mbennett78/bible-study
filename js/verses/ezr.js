@@ -4,6 +4,7 @@ export default {
     { v: [1, 4], head: "You may go home",
       text: "King Cyrus of Persia lets the Jewish people go home and build the temple again. The prophets had said that this would happen.",
       old: [
+        ["mhenry", "\"The Lord stirred up the spirit of Cyrus.\""],
         ["gill", "God would \"protect him in his journey.\""],
       ],
     },
@@ -19,7 +20,10 @@ export default {
   2: [
     { v: [1, 70], head: "Everyone who came",
       text: "This long list has priests, singers, gatekeepers and whole families. Somebody wrote down every group, because each one mattered.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is an honour to belong to God's house, though in the meanest office there.\""],
+        ["clarke", "\"God, in the midst of judgment, remembered mercy.\""],
+      ],
       today: [{ who: "Ruben Ratzlaff", say: "They were a small, brave band without much money and with plenty of danger ahead, and they still made the trip.", url: "https://www.abiblecommentary.com/biblecommentaryonezratwo.pdf" }],
     },
   ],
@@ -45,6 +49,8 @@ export default {
     { v: [1, 5], head: "No, thank you",
       text: "Some neighbors offer to help, but they don't really mean it. When they are told no, they make trouble for years.",
       old: [
+        ["jfb", "\"Though originally idolaters, they were instructed in the knowledge of God.\""],
+        ["mhenry", "\"They feared the Lord, and served their own gods too.\""],
         ["gill", "It would have been fine \"had they been sincere.\""],
       ],
     },
@@ -69,6 +75,8 @@ export default {
     { v: [1, 12], head: "The lost letter turns up",
       text: "King Darius finds the old order from Cyrus. Now the people who wanted to stop the work have to help pay for it!",
       old: [
+        ["mhenry", "The king ordered help for the builders \"out of his own revenue\"."],
+        ["clarke", "\"This is the first time we hear of a library.\""],
         ["gill", "They \"were so far from hindering the work going forward, that they encouraged it.\""],
       ],
     },
@@ -100,7 +108,10 @@ export default {
   8: [
     { v: [1, 20], head: "Who is coming?",
       text: "Ezra makes a list of the families and sees that no Levites have come. He sends for some.",
-      old: [],
+      old: [
+        ["jfb", "Iddo's help \"brought to the camp at Ahava thirty-eight Levites\"."],
+        ["mhenry", "\"Some went up from them at that time, more went up now, as God inclined their hearts.\""],
+      ],
     },
     { v: [21, 36], head: "No soldiers",
       text: "Ezra had told the king that God takes care of His people, so he is embarrassed to ask for guards. They fast and pray instead, and they arrive safely with all the gold.",

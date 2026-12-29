@@ -39,7 +39,11 @@ export default {
     },
     { v: [10, 10], head: "Back on land",
       text: "God speaks to the fish, and it puts Jonah out on dry ground.",
-      old: [],
+      agree: "Even the fish does what God says.",
+      old: [
+        ["gill", "\"All creatures are the servants of God, and do his will.\""],
+        ["mhenry", "\"God has all creatures at his command.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Jonah said all the right words. He still had to learn to live by them.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
   ],

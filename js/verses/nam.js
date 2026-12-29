@@ -35,7 +35,9 @@ export default {
   3: [
     { v: [1, 7], head: "A cruel city",
       text: "Nineveh was full of lies and stealing, and it hurt many people. Now nobody will be sorry for it. This is a chapter about war, and some of it is hard to read.",
-      old: [],
+      old: [
+        ["gill", "\"No man could trust another, or believe what he said.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Nineveh was judged for what it had done.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_17.htm" }],
     },
     { v: [8, 19], head: "Even strong cities fall",
