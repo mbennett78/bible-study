@@ -102,6 +102,7 @@ export default {
     { v: [17, 26], head: "Music, tools and prayer",
       text: "Cain's family builds a city and makes music and metal tools. Adam and Eve have another son, named Seth, and people start to call on God's name.",
       old: [
+        ["jfb", "He calls Lamech's words \"probably the fragment of an old poem, transmitted to the time of Moses.\""],
         ["clarke", "\"As the power to get wealth is from God, so also is the invention of useful arts.\""],
       ],
     },
@@ -380,6 +381,7 @@ export default {
     { v: [30, 38], head: "A sad ending",
       text: "This is a sad story about Lot and his daughters, and the Bible doesn't hide it. Two of Israel's neighbors, Moab and Ammon, came from this family. So did Ruth, who was from Moab.",
       old: [
+        ["mhenry", "\"No mountain, on this side the holy hill above, can set us out of the reach of Satan's fiery darts.\""],
         ["clarke", "\"Had he still dwelt at Zoar,\" he says, it would probably never have happened."],
       ],
     },
@@ -526,6 +528,7 @@ export default {
     { v: [1, 11], head: "Like his father",
       text: "Isaac tells the same lie about his wife that Abraham told. God still keeps His promises to him.",
       old: [
+        ["clarke", "\"In firmness and decision of character there was a wide difference between the two men.\""],
         ["mhenry", "We have \"an aptness\" to \"imitate even the weaknesses and infirmities of those we have a value for.\""],
       ],
     },
@@ -900,6 +903,7 @@ export default {
     { v: [8, 27], head: "Seventy people",
       text: "This is the list of the family that went to Egypt. When they leave, they'll be a nation.",
       old: [
+        ["mhenry", "When Jacob \"removed to a land of plenty, he would not leave any of his children behind him to starve in a barren land.\""],
         ["jfb", "\"Add Joseph and his two sons, and Jacob the head of the clan, and the whole number amounts to seventy.\""],
       ],
     },

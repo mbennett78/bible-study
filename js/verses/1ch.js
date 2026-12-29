@@ -58,6 +58,7 @@ export default {
     { v: [24, 43], head: "Simeon's family",
       text: "Simeon's family was small. They looked for good grass for their sheep.",
       old: [
+        ["gill", "He describes the leaders named here as \"The principal men of them, heads of their fathers' houses\"."],
         ["mhenry", "\"Those whom God increases ought to be thankful, though they see others that are more increased.\""],
       ],
     },
@@ -134,6 +135,7 @@ export default {
     { v: [1, 9], head: "David's city",
       text: "All Israel makes David king, and he takes Jerusalem. God is with him.",
       old: [
+        ["clarke", "He quotes an old Jewish retelling, which says that David was \"exercised in wisdom, prudent in counsel, and strong in virtue\"."],
         ["jfb", "\"David built a new town to the north of the old one on Mount Zion.\""],
       ],
     },
@@ -362,6 +364,7 @@ export default {
     { v: [21, 30], head: "A good long life",
       text: "Solomon is king now. David dies old and honored.",
       old: [
+        ["clarke", "\"David, at his death, had every thing that his heart could wish.\""],
         ["mhenry", "\"In token of their joy in God, and communion with him, they feasted.\""],
       ],
     },

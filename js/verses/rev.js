@@ -155,6 +155,7 @@ export default {
     { v: [6, 13], head: "Trumpets",
       text: "Trumpets were used as a warning. These pictures sound like the plagues in Egypt, when God was setting His people free.",
       old: [
+        ["clarke", "\"Each took up his trumpet, and stood prepared to blow his blast.\""],
         ["mhenry", "\"God gives warning to men of his judgments before he sends them.\""],
       ],
     },
@@ -203,6 +204,7 @@ export default {
     { v: [15, 19], head: "He will rule forever",
       text: "The last trumpet is a happy one. The whole world belongs to God and to Jesus.",
       old: [
+        ["mhenry", "\"They rejoice that this his reign shall never end\"."],
         ["johnson", "\"The mystery of God has been finished.\""],
       ],
     },
@@ -235,7 +237,9 @@ export default {
     },
     { v: [11, 18], head: "The number 666",
       text: "People have been guessing about this number for a very long time. Scholars and views tells about some of the ideas.",
-      old: [],
+      old: [
+        ["mhenry", "God \"has numbered their days, and they shall be finished, but his own kingdom shall endure for ever.\""],
+      ],
       today: [{ who: "David Guzik", say: "The guesses never end, and Christians don't need to be scared of the number.", url: "https://enduringword.com/bible-commentary/revelation-13/" }],
     },
   ],
@@ -257,6 +261,7 @@ export default {
     { v: [14, 20], head: "Harvest time",
       text: "Harvest is a picture of the day when God sorts out right from wrong.",
       old: [
+        ["mhenry", "\"Though it may seem to tarry, we are to wait for it.\""],
         ["johnson", "\"The harvest of souls is ended forever.\""],
       ],
     },
@@ -276,6 +281,7 @@ export default {
     { v: [1, 11], head: "Bowls poured out",
       text: "These are more pictures like the plagues in Egypt. God is fair, and He doesn't let evil go on forever.",
       old: [
+        ["clarke", "\"Nothing can be done without the permission of God\"."],
         ["gill", "He says that \"plagues or judgments are from God.\""],
       ],
     },
@@ -306,6 +312,7 @@ export default {
     { v: [1, 8], head: "Come away from her",
       text: "God tells His people not to join in with what the proud city is doing.",
       old: [
+        ["mhenry", "\"God's people shall be called out of Babylon, and called effectually.\""],
         ["gill", "God's people shouldn't be \"conniving at them, or committing the same.\""],
       ],
     },

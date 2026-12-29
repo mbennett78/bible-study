@@ -151,6 +151,7 @@ export default {
     { v: [1, 9], head: "Listen!",
       text: "Jesus teaches from a boat while the crowd sits on the shore. His first word is \"Listen.\" The same seed lands on four kinds of ground, and the harvest at the end is bigger than any farmer would expect.",
       old: [
+        ["jfb", "He pictures \"the hard path through the field, where the soil was not broken up.\""],
         ["mhenry", "\"The words of Christ demand attention.\""],
       ],
     },
@@ -358,6 +359,7 @@ export default {
     { v: [11, 21], head: "Do you not yet understand?",
       text: "The Pharisees want a sign, and Jesus sighs deeply. In the boat His friends are fretting that they have only one loaf. He reminds them of the baskets left over. We can forget very quickly too.",
       old: [
+        ["jfb", "\"These glimpses into the interior of the Redeemer's heart, in which our Evangelist abounds, are more precious than rubies.\""],
         ["fourfold", "\"It is useless to bestow new signs upon those who are blind as to the signs already existing.\""],
       ],
     },
@@ -396,6 +398,7 @@ export default {
     { v: [1, 8], head: "On the mountain",
       text: "Jesus' clothes shine whiter than anyone could wash them. Moses and Elijah talk with Him. Peter doesn't know what to say, so he offers to put up tents. The Father says, \"Listen to Him!\"",
       old: [
+        ["mhenry", "He says that John outlived the other apostles, \"to be the last eyewitness of this glory\"."],
         ["moody", "\"Jesus alone on the mount of transfiguration, and alone on the mount of suffering.\""],
       ],
     },
@@ -707,6 +710,7 @@ export default {
     { v: [1, 15], head: "The crowd's choice",
       text: "Pilate knows that the leaders are jealous. He offers to free Jesus, and the crowd asks for Barabbas. Pilate wanted to please them, so he let a guilty man go and handed over an innocent one.",
       old: [
+        ["gill", "He says that Pilate thought the danger \"might easily be avoided by answering\"."],
         ["mhenry", "\"Christ was bound, to make bonds easy to us.\""],
       ],
     },

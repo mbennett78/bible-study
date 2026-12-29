@@ -178,6 +178,7 @@ export default {
     { v: [29, 34], head: "The saddest valley",
       text: "Some people were doing something terrible to their own children in the name of a false god. God says that it never even came into His mind. The happy sounds of weddings will stop.",
       old: [
+        ["clarke", "He says of the things done in the valley, \"they must be horrible, when they move God to destroy the work of his own hands.\""],
         ["mhenry", "\"The heart is the place which God has chosen to put his name there.\""],
       ],
     },
@@ -508,6 +509,7 @@ export default {
     { v: [1, 12], head: "What a king is for",
       text: "Jeremiah tells the king to protect strangers, orphans and widows. That's what makes a palace strong. King Shallum has been taken away and won't come home.",
       old: [
+        ["jfb", "\"God swears because it seemed to them incredible that the family of David should be cast off.\""],
         ["mhenry", "Rulers \"must be ministers of God for good.\""],
       ],
     },
@@ -1006,7 +1008,9 @@ export default {
     },
     { v: [13, 26], head: "A pretty young cow",
       text: "Egypt is like a pretty young cow being chased by a fly from the north. Its great cities and its gods can't save it. Later on, people will live there in peace again.",
-      old: [],
+      old: [
+        ["clarke", "He says of the soldiers, \"The Lord panic-struck them, and drove them back.\""],
+      ],
       today: [{ who: "Jack P. Lewis", say: "Archaeologists have dug up parts of Memphis, which is called Noph here. Many of its stones were carried off to build Old Cairo.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [27, 28], head: "Don't be afraid, Jacob",

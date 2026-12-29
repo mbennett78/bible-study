@@ -4,6 +4,7 @@ export default {
     { v: [1, 8], head: "Isn't there a God in Israel?",
       text: "King Ahaziah falls and gets hurt. He sends to ask another god if he will get well. Elijah asks why he didn't go to God.",
       old: [
+        ["mhenry", "\"He that was clothed with the Spirit despised all rich and gay clothing.\""],
         ["gill", "Elijah wore rough clothes \"such as John the Baptist wore.\""],
       ],
     },
@@ -421,6 +422,7 @@ export default {
     { v: [1, 21], head: "The city falls",
       text: "Jerusalem is burned, and so is the temple. It is one of the saddest days in the Bible. The prophets had warned them for years.",
       old: [
+        ["jfb", "\"On this rampart were erected his military engines for throwing missiles into the city.\""],
         ["mhenry", "\"His guards were scattered from him, every man shifting for his own safety.\""],
       ],
     },

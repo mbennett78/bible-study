@@ -4,6 +4,7 @@ export default {
     { v: [1, 16], head: "The news",
       text: "A man says that he killed Saul, and he hopes for a reward. David tears his clothes and cries. He never wanted Saul to die.",
       old: [
+        ["mhenry", "\"He was very sincere, no question, in his mourning for Saul\"."],
         ["clarke", "He thinks that the man told a lie about killing Saul, \"merely to ingratiate himself with David.\""],
       ],
     },

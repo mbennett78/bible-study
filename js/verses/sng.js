@@ -110,7 +110,9 @@ export default {
     },
     { v: [11, 13], head: "Come back!",
       text: "She went down to see if the nut trees and vines were blooming. Her friends call for her to come back so they can see her again.",
-      old: [],
+      old: [
+        ["gill", "He says of the garden that its \"plants, trees, and vines, are pruned and kept in good order\"."],
+      ],
       today: [{ who: "Don DeWelt", say: "She was honest about how she got there, and she didn't say anything mean about the king.", url: "https://www.abiblecommentary.com/section4songofsolomon.pdf" }],
     },
   ],

@@ -175,6 +175,7 @@ export default {
     { v: [11, 22], head: "A new kind of priest",
       text: "Priests in Israel came from the family of Levi. Jesus came from Judah, so He is a different kind of priest. He holds the job because His life can never end.",
       old: [
+        ["mhenry", "\"We may now draw near with a true heart, and with the full assurance of faith\"."],
         ["moody", "He counted the \"better things\" in Hebrews, and one of them is a \"better hope.\""],
       ],
     },
@@ -267,6 +268,7 @@ export default {
     { v: [32, 39], head: "Remember how brave you were",
       text: "These friends had been laughed at and robbed, and they had still been kind to people in prison. The writer tells them to keep going.",
       old: [
+        ["mhenry", "God's people can live \"upon the assured persuasion they have of the truth of God's promises.\""],
         ["moody", "\"Inward light, then outward fight.\""],
       ],
     },

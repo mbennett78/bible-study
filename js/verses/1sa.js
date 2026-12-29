@@ -147,6 +147,7 @@ export default {
     { v: [10, 22], head: "Be careful what you ask for",
       text: "Samuel warns them that a king will take their sons, daughters, fields and animals. They still say yes, and God lets them have a king.",
       old: [
+        ["mhenry", "He describes life under a king: \"They must wait upon him, and be at his beck\"."],
         ["clarke", "Samuel \"laid the whole business before God.\""],
       ],
     },
@@ -188,7 +189,9 @@ export default {
   11: [
     { v: [1, 11], head: "Saul helps a town",
       text: "A cruel king wants to hurt a whole town. God's Spirit comes on Saul, and he brings everyone together to save them.",
-      old: [],
+      old: [
+        ["clarke", "\"They found they were in no condition to risk a war\"."],
+      ],
       today: [{ who: "Willard Winter", say: "The people of this town never forgot how Saul helped them.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel11.pdf" }],
     },
     { v: [12, 15], head: "No revenge today",
@@ -229,6 +232,7 @@ export default {
     { v: [15, 23], head: "Hardly any swords",
       text: "Israel has only two swords, because the enemy won't let them make any. It looks hopeless.",
       old: [
+        ["clarke", "He notes that \"the bow and the sling were the principal arms of the Israelites\"."],
         ["spurgeon", "\"Every weapon within our reach must be used.\""],
       ],
     },
@@ -390,6 +394,7 @@ export default {
     { v: [10, 15], head: "David pretends",
       text: "David is so scared that he hides among his enemies and acts as if he is crazy. Even brave people have days like this.",
       old: [
+        ["clarke", "\"He was undone as a wise man, he had a chance to escape as a madman\"."],
         ["gill", "David acted as if he had lost his mind. \"This stratagem he used to get himself out of their hands.\""],
       ],
     },

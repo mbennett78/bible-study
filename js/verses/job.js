@@ -471,6 +471,7 @@ export default {
     { v: [15, 24], head: "Behemoth",
       text: "God shows Job a huge, strong animal that eats grass and isn't afraid of a flood. Nobody knows for sure which animal it is. Many people think of a hippo.",
       old: [
+        ["mhenry", "\"This beast is here called the chief, in its kind, of the ways of God (v. 19), an eminent instance of the Creator's power and wisdom.\""],
         ["wesley", "\"His strength is too great for man to overcome.\""],
       ],
     },

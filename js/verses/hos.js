@@ -59,7 +59,9 @@ export default {
     },
     { v: [11, 19], head: "Asking a piece of wood",
       text: "The people ask wooden idols for advice. Hosea tells Judah, the kingdom next door, not to copy them.",
-      old: [],
+      old: [
+        ["gill", "He says that people had turned \"from the true God, who stood in the relation of a husband to them\"."],
+      ],
     },
   ],
   5: [

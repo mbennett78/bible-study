@@ -164,6 +164,7 @@ export default {
     { v: [1, 26], head: "Priests and Levites",
       text: "These are the names of the people who led the worship, from father to son.",
       old: [
+        ["clarke", "\"This is not the book of Chronicles which we have now, no such list being found in it\"."],
         ["mhenry", "\"As one generation of ministers passes away, another comes.\""],
       ],
     },

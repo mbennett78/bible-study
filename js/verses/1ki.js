@@ -35,6 +35,7 @@ export default {
     { v: [13, 46], head: "A hard beginning",
       text: "Solomon deals with the men who could take the kingdom away. Some lose their jobs, and some lose their lives. It was a rough time, and the Bible doesn't hide it.",
       old: [
+        ["clarke", "He says that Shimei's new home in the city \"certainly could have reduced him to no hardships.\""],
         ["moody", "\"God never forgets. One hundred and twenty years had elapsed since the sentence on Eli's house was pronounced.\""],
       ],
     },
@@ -174,6 +175,7 @@ export default {
     { v: [14, 29], head: "So much gold",
       text: "Solomon gets richer and richer. God had warned kings not to collect gold and horses (Deuteronomy 17), so this is a warning sign too.",
       old: [
+        ["clarke", "There was so much silver that Solomon \"destroyed its value by making it so exceedingly plenty.\""],
         ["mhenry", "He remembers that Solomon, in Ecclesiastes, \"so much exposed the folly of hoarding\"."],
       ],
     },
@@ -190,6 +192,7 @@ export default {
     { v: [14, 43], head: "The kingdom will split",
       text: "Enemies rise up. A prophet tears a coat into twelve pieces and gives ten to a man named Jeroboam. God keeps one tribe for David's family, because He promised.",
       old: [
+        ["mhenry", "\"It was Solomon's wisdom, when he had work to do, to employ proper persons in it.\""],
         ["wesley", "He asks what many readers ask about Solomon: \"Did he repent before he died?\""],
       ],
     },
@@ -239,7 +242,9 @@ export default {
     },
     { v: [21, 31], head: "Judah forgets God too",
       text: "Rehoboam's people worship idols. The king of Egypt takes the gold shields, and Rehoboam makes bronze ones instead.",
-      old: [],
+      old: [
+        ["mhenry", "\"Nothing less than the pouring out of the Spirit from on high will keep God's Israel in their allegiance to him.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "When the king and the leaders were sorry, God was merciful to them again.", url: "https://www.abiblecommentary.com/theinvasionofisraelbyegypt.pdf" }],
     },
   ],
@@ -369,6 +374,7 @@ export default {
     { v: [35, 43], head: "A message in disguise",
       text: "A prophet dresses up as a hurt soldier to show Ahab that he was wrong. Ahab goes home in a bad mood.",
       old: [
+        ["mhenry", "\"Good men can much more easily receive a wrongful blow than give one\"."],
         ["gill", "Ahab went home with a heavy heart, because \"the message of the prophet had spoiled the joy of his victory.\""],
       ],
     },

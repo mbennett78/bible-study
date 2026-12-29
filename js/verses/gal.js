@@ -39,6 +39,7 @@ export default {
     { v: [11, 14], head: "Two good men disagree",
       text: "Peter had been eating with everyone. When some visitors came, he got nervous and moved to another table. Paul spoke up. Peter wasn't a bad man. He had been afraid, and it was hurting people. Background tells why sharing a table meant so much.",
       old: [
+        ["mhenry", "\"Paul adhered resolutely to his principles, when others faltered in theirs\"."],
         ["mcgarvey", "\"The whole fate of the church, humanly speaking, rested on one man.\""],
       ],
     },

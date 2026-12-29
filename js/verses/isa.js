@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 9], head: "Children who walked away",
       text: "Isaiah preached in Jerusalem while four kings ruled, for about forty years or more. He starts with God speaking as a hurt Father. Even an ox knows who feeds it, but God's people have forgotten Him. The land is torn up by war, and only a few people are left.",
-      old: [],
+      old: [
+        ["jfb", "\"The prophets had now to interpret the judgments of the Lord\"."],
+      ],
       today: [{ who: "Paul T. Butler", say: "God speaks here as a Father who raised a small, unimportant people, and loved them, and was turned away.", url: "https://www.abiblecommentary.com/commentaryonisaiah1.pdf" }],
     },
     { v: [10, 15], head: "Worship without a heart in it",
@@ -253,7 +255,9 @@ export default {
     },
     { v: [13, 21], head: "Nobody turns back",
       text: "Even after trouble, the people don't turn to God. Their leaders lead them the wrong way, and in the end they fight each other. \"His hand is still upraised\" is said over and over.",
-      old: [],
+      old: [
+        ["mhenry", "\"Men's passion and cruelty one against another provoke God to be angry with them all\"."],
+      ],
       today: [{ who: "Paul T. Butler", say: "Wrongdoing spreads like fire through dry grass, and it doesn't stop at rich or poor.", url: "https://www.abiblecommentary.com/commentaryonisaiah9.pdf" }],
     },
   ],
@@ -350,7 +354,9 @@ export default {
     },
     { v: [9, 16], head: "The sky goes dark",
       text: "The sun, moon and stars go dark. Isaiah uses these big pictures to show how terrible war is, and that God is stopping people who were proud and cruel. These are sad verses.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is dangerous being in bad company, and helping those whom God is about to destroy.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "A whole way of life was about to disappear. That is what the darkness is about.", url: "https://www.abiblecommentary.com/commentaryonisaiah13.pdf" }],
     },
     { v: [17, 22], head: "An empty city",
@@ -665,7 +671,9 @@ export default {
     },
     { v: [19, 21], head: "The dead will live",
       text: "\"Your dead will live.\" Isaiah tells the people in the dust to wake up and sing. For a little while they should stay inside, until the trouble passes.",
-      old: [],
+      old: [
+        ["clarke", "He says that Israel's rescue \"is explained by images plainly taken from the resurrection of the dead.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "Readers don't agree on whether this is about people rising from the dead or the nation coming back to life. Either way, God brings life where there was none.", url: "https://www.abiblecommentary.com/commentaryonisaiah26.pdf" }],
     },
   ],
@@ -787,6 +795,7 @@ export default {
     { v: [27, 33], head: "A night of singing",
       text: "Assyria will be stopped by the voice of the Lord. God's people will sing, as they do on the night of a holy festival.",
       old: [
+        ["mhenry", "\"The great God can sift nations, for they are all before him as the small dust of the balance\"."],
         ["wesley", "God's judgment was \"firmly established.\""],
       ],
     },

@@ -4,6 +4,7 @@ export default {
     { v: [1, 5], head: "A very hard time",
       text: "A family leaves Bethlehem because there is no food. In Moab, Naomi loses her husband and both of her sons.",
       old: [
+        ["clarke", "\"We know not under what judge this happened\"."],
         ["jfb", "He explains the names: Naomi means \"fair or pleasant\"."],
       ],
     },

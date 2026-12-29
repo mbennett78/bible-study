@@ -143,6 +143,7 @@ export default {
     { v: [1, 6], head: "The word came in the wilderness",
       text: "Luke names an emperor, a governor, three rulers and two high priests. Then God's word comes to none of them. It comes to John, out in the desert.",
       old: [
+        ["mhenry", "\"As the word of the Lord is not bound in a prison, so it is not lost in a wilderness.\""],
         ["fourfold", "Luke \"loves to dwell upon the universality of Christ's gospel.\""],
       ],
     },
@@ -397,6 +398,7 @@ export default {
     { v: [26, 39], head: "Go home and tell them",
       text: "A man has been living among the tombs. When his neighbors find him, he is sitting at Jesus' feet, dressed and in his right mind. Jesus sends him home to tell what God has done.",
       old: [
+        ["mhenry", "\"O what a comfort is this to the Lord's people, that all the powers of darkness are under the check and control of the Lord Jesus!\""],
         ["fourfold", "He was \"a living monument bearing testimony to Christ's compassion and power.\""],
       ],
     },

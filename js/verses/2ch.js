@@ -315,6 +315,7 @@ export default {
     { v: [1, 15], head: "Kindness from the other side",
       text: "Ahaz worships idols and loses a war. A prophet tells the winners to let the prisoners go. They give them clothes, food and shoes, and they put the weak ones on donkeys.",
       old: [
+        ["mhenry", "\"It is a great honour for any man to yield to the authority of reason and religion against his interest.\""],
         ["wesley", "The prophet told the soldiers to show mercy to their prisoners, for \"you are undone, unless God shew you mercy.\""],
       ],
     },

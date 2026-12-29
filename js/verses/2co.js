@@ -210,6 +210,7 @@ export default {
     { v: [16, 24], head: "Careful with money",
       text: "Several trusted people will carry the gift together, so that nobody has to wonder where it went.",
       old: [
+        ["mhenry", "We should \"act so prudently as to prevent, as far as we can, all unjust suspicions concerning us\"."],
         ["mcgarvey", "\"Paul is commending those whom he sent to gather the collections.\""],
       ],
     },
@@ -292,6 +293,7 @@ export default {
     { v: [1, 6], head: "Something he can't explain",
       text: "Fourteen years earlier, Paul had seen heaven. He tells it as if it had happened to someone else, and he won't make much of it.",
       old: [
+        ["mhenry", "\"Doubtless he himself is the man in Christ of whom he speaks.\""],
         ["mcgarvey", "He seeks \"only that goodwill and esteem which my conduct merits.\""],
       ],
     },

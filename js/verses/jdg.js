@@ -94,6 +94,7 @@ export default {
     { v: [1, 11], head: "A song to remember",
       text: "Deborah and Barak sing about what God did. Songs like this one helped people remember.",
       old: [
+        ["jfb", "\"Allusion is here made, in general terms, to God's interposition on behalf of His people.\""],
         ["mhenry", "\"God is pleased to reckon himself glorified by our joy in him.\""],
       ],
     },
@@ -107,6 +108,7 @@ export default {
     { v: [24, 31], head: "Like the sun",
       text: "The song thinks of the enemy's mother, waiting at the window. It ends with a prayer for the people who love God to shine like the sun.",
       old: [
+        ["clarke", "He thinks that Sisera \"was not only thirsty, but was also exhausted with fatigue\"."],
         ["gill", "They love the Lord \"superlatively and sincerely, with all their heart and soul.\""],
       ],
     },
@@ -228,6 +230,7 @@ export default {
     { v: [29, 40], head: "A promise he shouldn't have made",
       text: "Jephthah makes a promise to God that God never asked for, and it breaks his heart and his daughter's. The Bible doesn't praise it. Scholars and views tells how people read this.",
       old: [
+        ["mhenry", "\"There are some difficult questions that do arise upon this story which have very much employed the pens of learned men.\""],
         ["gill", "About Jephthah and his daughter, \"what he did is a question, and which is not easily resolved.\""],
       ],
     },
@@ -291,7 +294,9 @@ export default {
   15: [
     { v: [1, 8], head: "Getting even",
       text: "Someone gets hurt, and then someone hurts them back. It keeps growing, and nobody is better off.",
-      old: [],
+      old: [
+        ["mhenry", "\"It will never bear us out in doing ill to say, \"We thought others designed ill.\"\""],
+      ],
       today: [{ who: "Willard Winter", say: "Sin causes grief for everyone, even for people who had little to do with it.", url: "https://www.abiblecommentary.com/judges15.pdf" }],
     },
     { v: [9, 20], head: "Thirsty",
@@ -331,7 +336,9 @@ export default {
     },
     { v: [7, 13], head: "A priest for hire",
       text: "Micah pays a Levite to be his own priest. He is sure that God will bless him now.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those that forsake God's service will never better themselves, nor find a better master.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It looked a lot like true worship, and that's why it was hard to see what was wrong.", url: "https://www.abiblecommentary.com/judges17.pdf" }],
     },
   ],
@@ -339,6 +346,7 @@ export default {
     { v: [1, 13], head: "Looking for a home",
       text: "The tribe of Dan never settled in the land that they were given. Now they look for an easier place, far to the north.",
       old: [
+        ["clarke", "\"They knew, by his dialect or mode of pronunciation, that he was not an Ephraimite.\""],
         ["jfb", "He calls the answer they got \"delusive, and really as ambiguous as those of the heathen oracles.\""],
       ],
     },
@@ -353,7 +361,9 @@ export default {
   19: [
     { v: [1, 15], head: "A long trip",
       text: "A Levite and the woman with him are going home. They stop for the night, and nobody in town asks them in.",
-      old: [],
+      old: [
+        ["mhenry", "\"A good man's heart is where his business is\"."],
+      ],
       today: [{ who: "Willard Winter", say: "An old man took these strangers in. The Bible asks us to welcome strangers too.", url: "https://www.abiblecommentary.com/judges19.pdf" }],
     },
     { v: [16, 30], head: "A terrible night",

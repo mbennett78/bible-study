@@ -125,6 +125,7 @@ export default {
     { v: [22, 38], head: "What not to eat",
       text: "The fat and the blood aren't eaten. The chapter ends by going back over all the offerings.",
       old: [
+        ["jfb", "\"The breast having been waved to and fro in a solemn manner as devoted to God, was given to the priests\"."],
         ["mhenry", "\"God will take care that those who are employed for him be well paid and well provided for.\""],
       ],
     },
@@ -352,12 +353,15 @@ export default {
     { v: [1, 8], head: "Protecting children",
       text: "People in some nations gave their children to an idol called Molech. God says never to do this.",
       old: [
+        ["mhenry", "God gave them \"his word and ordinances to be means of their sanctification\"."],
         ["gill", "God makes people holy on the inside \"by his Spirit and grace.\""],
       ],
     },
     { v: [9, 27], head: "Serious warnings",
       text: "These are the laws of chapter 18 again, with punishments for Israel at that time. God is making a people who belong to Him.",
-      old: [],
+      old: [
+        ["mhenry", "\"They were his, his care, his choice, his treasure, his jewels, his kingdom of priests\"."],
+      ],
       today: [{ who: "Don DeWelt", say: "Some of the people who did this still came to worship God. He wants our whole heart.", url: "https://www.abiblecommentary.com/holinessandthenationofisrael.pdf" }],
     },
   ],
@@ -434,6 +438,7 @@ export default {
     { v: [10, 23], head: "The same law for everyone",
       text: "A man curses God's name, and he is put to death. It's a hard story. The law treats the newcomer and the Israelite the same way.",
       old: [
+        ["mhenry", "\"Neither he nor his father is named, but his mother only, who was an Israelite.\""],
         ["clarke", "For anyone who keeps the laws, \"his person and property are as sacred in the sight of justice as the person and property of the prince.\""],
       ],
     },

@@ -80,6 +80,7 @@ export default {
     { v: [16, 22], head: "What will happen",
       text: "God tells Moses that Pharaoh will say no at first. In the end the people will go free, and they won't leave with empty hands.",
       old: [
+        ["clarke", "He says of Joseph that \"he desired that even his bones should be carried up out of Egypt.\""],
         ["mhenry", "\"With us saying and doing are two things, but they are not so with God.\""],
       ],
     },
@@ -389,6 +390,7 @@ export default {
     { v: [22, 30], head: "A day to rest",
       text: "On the sixth day there is twice as much, so nobody has to gather food on the seventh day. God is teaching them to rest and trust Him.",
       old: [
+        ["clarke", "\"By this series of miracles God showed his own power, presence, and goodness\"."],
         ["mhenry", "\"None ever will be losers by serving God.\""],
       ],
     },
@@ -494,6 +496,7 @@ export default {
     { v: [12, 27], head: "When someone is hurt",
       text: "A person's life matters to God. \"Eye for eye\" kept people from paying back more harm than they were given. Jesus later taught people not to pay back at all (Matthew 5:38-39).",
       old: [
+        ["clarke", "\"Before the cities of refuge were assigned, the altar of God was the common asylum.\""],
         ["mhenry", "\"God, who by his providence gives and maintains life, thus by his law protects it.\""],
       ],
     },
@@ -509,6 +512,7 @@ export default {
     { v: [1, 15], head: "Make it right",
       text: "Someone who steals or breaks something has to pay it back. Saying sorry is good, and fixing it is part of being sorry.",
       old: [
+        ["clarke", "He explains why daylight mattered: the thief \"might be known and taken, and the restitution made\"."],
         ["mhenry", "\"We should be more careful not to do wrong than not to suffer wrong.\""],
       ],
     },
@@ -711,6 +715,7 @@ export default {
     { v: [22, 38], head: "Oil and incense",
       text: "These special mixtures are only for God's tent. They aren't for everyday use.",
       old: [
+        ["clarke", "\"The call and unction of God alone can qualify the minister of the Gospel of Jesus Christ.\""],
         ["mhenry", "\"That which is God's peculiar must not be used as a common thing.\""],
       ],
     },
@@ -842,6 +847,7 @@ export default {
     { v: [8, 38], head: "Building the tent",
       text: "The workers make the curtains, frames and veil just as God showed Moses.",
       old: [
+        ["mhenry", "\"While we are in this present state, we must get as near to God as we can.\""],
         ["clarke", "Without all these details, \"we should not have known whether the work had ever been executed according to the directions given.\""],
       ],
     },

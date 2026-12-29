@@ -753,6 +753,7 @@ export default {
     { v: [38, 49], head: "Rooms for the helpers",
       text: "There are rooms for the priests and the singers, and tables for the offerings.",
       old: [
+        ["clarke", "\"This was the court of the priests.\""],
         ["mhenry", "\"Blessed are those that dwell in God's house, they will be still praising him.\""],
       ],
     },

@@ -230,6 +230,7 @@ export default {
     { v: [29, 43], head: "The south",
       text: "City after city falls. The writer gives God the credit, because He fought for Israel.",
       old: [
+        ["clarke", "Joshua took these cities \"but did not garrison any of them, for fear of weakening his army.\""],
         ["mhenry", "\"He flew like lightning from place to place.\""],
       ],
     },
@@ -401,6 +402,7 @@ export default {
     { v: [10, 48], head: "Five more tribes",
       text: "Zebulun, Issachar, Asher, Naphtali and Dan get their land. Nazareth and the Sea of Galilee, where Jesus grew up and taught, are in this area.",
       old: [
+        ["gill", "One hill here, he says, \"is generally supposed to be the mountain on which our Lord was transfigured, though it is not sufficiently evident\"."],
         ["mhenry", "He looks ahead to Capernaum and Bethsaida, \"in which Christ did so many mighty works.\""],
       ],
     },
@@ -490,6 +492,7 @@ export default {
     { v: [1, 13], head: "The whole story",
       text: "God tells the story from Abraham until now. Again and again He tells them what He did for them. They live in houses that they didn't build.",
       old: [
+        ["jfb", "\"It is generally assumed that the ark of the covenant had been transferred on this occasion to Shechem\"."],
         ["mhenry", "This is \"a history of the great things God had done for his people.\""],
       ],
     },

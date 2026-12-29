@@ -257,6 +257,7 @@ export default {
     { v: [26, 45], head: "Forty years",
       text: "The adults won't go in, but their children will. Then the people try to go without God, and it goes badly.",
       old: [
+        ["mhenry", "\"It is dangerous going where we cannot expect God should go along with us.\""],
         ["moody", "Some Christians \"wander about, and call it Christian progress.\""],
       ],
     },
@@ -346,6 +347,7 @@ export default {
     { v: [14, 21], head: "Edom says no",
       text: "Edom comes from Jacob's brother Esau. They won't let their relatives pass through, so Israel goes around.",
       old: [
+        ["jfb", "\"A churlish refusal obliged them to take another route.\""],
         ["mhenry", "\"It is our wisdom and duty to be kind to those whom God is pleased to own.\""],
       ],
     },
@@ -573,7 +575,9 @@ export default {
   35: [
     { v: [1, 8], head: "Towns for the Levites",
       text: "The Levites get forty-eight towns spread all over the country, so everyone lives near someone who can teach them.",
-      old: [],
+      old: [
+        ["mhenry", "He says that each tribe was to have Levites nearby \"to teach them the good knowledge of the Lord\"."],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains that other people lived in these towns too. The Levites were given homes there and pasture around the walls.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [9, 34], head: "Safe cities",

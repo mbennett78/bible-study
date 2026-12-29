@@ -119,6 +119,7 @@ export default {
     { v: [17, 24], head: "Take off the old, put on the new",
       text: "Paul talks about it like changing clothes. The old way of life comes off, and the new self that God made goes on.",
       old: [
+        ["jfb", "\"Spiritual life in believers is kindled from the life itself of God\"."],
         ["johnson", "\"He who has a new mind within him is a new man.\""],
       ],
     },

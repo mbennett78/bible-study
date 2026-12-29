@@ -700,6 +700,7 @@ export default {
     { v: [19, 27], head: "The rooster crowed",
       text: "Inside, Jesus answers calmly, and someone hits Him. Outside, by the fire, Peter says it twice more.",
       old: [
+        ["gill", "He notices that \"no disciple of his was allowed to speak for him.\""],
         ["clarke", "To hit a prisoner like this \"was an outrage to all justice\"."],
       ],
     },

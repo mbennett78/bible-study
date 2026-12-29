@@ -737,6 +737,7 @@ export default {
     { v: [1, 10], head: "Before the council",
       text: "Paul is hit and he snaps back. Then he says that he hadn't known he was talking to the high priest. The council starts arguing with itself about whether the dead will rise.",
       old: [
+        ["mhenry", "\"It is against all law, human and divine, natural and positive, to hinder a man from making his defense, and to condemn him unheard.\""],
         ["mcgacts", "\"His habitual self-control regained its ascendancy.\""],
       ],
     },

@@ -267,6 +267,7 @@ export default {
     { v: [31, 32], head: "Marriage matters",
       text: "In that day some teachers let a man send his wife away for almost any reason, and she could be left with nothing. Jesus stands up for marriage, and for her. He says more in chapter 19. If this has touched your own family, read it along with how gently He treats hurting people.",
       old: [
+        ["clarke", "\"God permitted this evil to prevent a greater\"."],
         ["mhenry", "The law \"had prevented rash and hasty divorces\"."],
       ],
     },
@@ -1269,18 +1270,21 @@ export default {
     { v: [4, 8], head: "Do not be frightened",
       text: "There will be false messiahs, wars, famines and earthquakes. Jesus says these are not the end, and He compares them to birth pains. His first advice is not to be fooled, and His second is not to be scared.",
       old: [
+        ["johnson", "He says that people did come in those years \"claiming to be sent of God.\""],
         ["mhenry", "He says to \"take heed that no man deceive you.\""],
       ],
     },
     { v: [9, 14], head: "Love that lasts",
       text: "Hard times will cool many people's love. Those who hold on will be saved, and the good news will reach every nation. That is still happening.",
       old: [
+        ["clarke", "\"We need go no farther than the Acts of the Apostles for the completion of these particulars.\""],
         ["johnson", "On holding out to the end, \"The principle is generally applicable.\""],
       ],
     },
     { v: [15, 22], head: "When to run",
       text: "The \"abomination of desolation\" comes from the book of Daniel. An early church historian, Eusebius, says that the Christians in Jerusalem left in time and were safe. Jesus feels for the mothers with little ones, and He asks them to pray about even the weather.",
       old: [
+        ["johnson", "\"All must be done without a moment's delay.\""],
         ["moody", "In the ruins of Pompeii a woman was found \"in the act of snatching\" her jewels."],
       ],
     },

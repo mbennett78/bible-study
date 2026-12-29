@@ -313,6 +313,7 @@ export default {
     { v: [1, 9], head: "Building or tearing down",
       text: "A wise woman builds up her family, and a foolish one tears it down. A barn with no oxen stays clean, but you won't get much work done.",
       old: [
+        ["clarke", "He writes happily about the ox: \"He is steady, and always pulls fair in his gears.\""],
         ["mhenry", "\"Much increase is by the strength of the ox.\""],
       ],
     },
@@ -357,6 +358,7 @@ export default {
     { v: [18, 24], head: "The right word at the right time",
       text: "Someone who stays calm can stop a fight. Plans work better when you ask for advice. It feels good to say just the right thing when a person needs it.",
       old: [
+        ["gill", "He describes a slow-to-anger person as \"a man of a quiet and peaceable disposition, possessed of the true grace of charity\"."],
         ["clarke", "The lazy man's troubles \"are all the creatures of his own imagination\"."],
       ],
     },
@@ -381,6 +383,7 @@ export default {
     { v: [10, 15], head: "Good kings",
       text: "A good king is honest and hates evil. The people are glad when he smiles, the way farmers are glad to see rain clouds.",
       old: [
+        ["clarke", "He says of a king close to God, \"Whatever judgment such a one pronounces, it may be considered as a decision from God.\""],
         ["mhenry", "\"Let them be just, and rule in the fear of God.\""],
       ],
     },
@@ -820,6 +823,7 @@ export default {
     { v: [11, 17], head: "People who take and take",
       text: "Agur lists people who are rude to their parents, who think they're perfect, and who hurt the poor. Some things never say, \"That's enough.\"",
       old: [
+        ["clarke", "\"In this and the three following verses the wise man points out four grand evils that prevailed in his time.\""],
         ["gill", "They have \"no reverence of them, love to them.\""],
       ],
     },
