@@ -93,13 +93,14 @@ try {
     );
     check(`${label}: with the menus showing`, t.bars);
     await go("path");
+    await page.click("#myPath > summary");
     await page.click("#toMyBible");
     await page.waitForTimeout(200);
     await page.click("#myBibleGo");
     await page.waitForTimeout(500);
     t = await top();
     check(
-      `${label}: Keep reading on My reading does the same`,
+      `${label}: Keep reading on My history does the same`,
       t.ref === "Leviticus 7" && Math.abs(t.v - saved) <= 1,
       JSON.stringify(t),
     );

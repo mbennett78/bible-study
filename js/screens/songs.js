@@ -213,7 +213,7 @@ export function songsHtml(book, chapter) {
   return `<div class="lib-reach song-shelves" role="group" aria-label="Which songs">${choices.join("")}</div>${page}${shelf === "kids" ? "" : radioHtml()}`;
 }
 
-// The favorites under My reading, Saved. Nothing shows until someone has marked a song.
+// The favorites under My history, Saved. Nothing shows until someone has marked a song.
 export function drawSavedSongs(el) {
   const mine = favorites();
   el.innerHTML = mine.length ? `<h2 class="home-h">Favorite songs</h2>${songList(mine)}` : "";

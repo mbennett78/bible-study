@@ -38,7 +38,7 @@ const HELP = {
     ],
   ],
   books: [
-    "My reading",
+    "My history",
     [
       "Keep reading goes back to where you were.",
       "Books shows how much of each book you've read. Tap one, then a chapter.",
@@ -49,8 +49,9 @@ const HELP = {
     "Bible study",
     [
       "Pick one of the four studies. Each one keeps its own place, so you can switch any time.",
-      "Tap a chapter to read it.",
-      "My reading shows what you've read, your history and your saved verses.",
+      "Tap Continue to read on from where you are.",
+      "My study path opens every part, with what you've checked off. My history, inside it, has the chapters you've visited and your saved verses.",
+      "The ‹ Bible study button at the top brings you back.",
     ],
   ],
   notes: [
@@ -92,7 +93,7 @@ const helpSheet = document.createElement("dialog");
 // The ? button: tips for the screen that's open, and a button for the tour.
 function openHelp() {
   let page = document.body.dataset.view || "home";
-  if (document.body.classList.contains("journal-only")) page = "journal"; // it shares a page with My reading
+  if (document.body.classList.contains("journal-only")) page = "journal"; // it shares a page with My history
   if (page === "read" && document.documentElement.dataset.style === "animated") page = "kids";
   const [title, tips] = HELP[page] || HELP.home;
   helpSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">❓</div><h2>Help: ${esc(title)}</h2>
