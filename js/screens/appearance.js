@@ -4,6 +4,7 @@ import { store } from "../core/store.js";
 import { updateMascot } from "./celebrations.js";
 import { isStill, pictureMode } from "./looks.js";
 import { FEATURES } from "./quick-menu.js";
+import { applyToolbar } from "./toolbar.js";
 
 const CONTRAST_VARS = ["--text", "--muted", "--line", "--verse"];
 
@@ -61,7 +62,8 @@ export const shownLook = () => document.documentElement.dataset.style || "classi
 //   2. Hide the parts they turned off.
 //   3. The look, and whether its pictures move.
 //   4. The season's painting, for the look that changes through the year.
-//   5. The phone's status bar, contrast and button color, which depend on the look.
+//   5. The buttons on the toolbar.
+//   6. The phone's status bar, contrast and button color, which depend on the look.
 // The sign-in page names its own look; everywhere else it's the one this person has.
 export function applyAppearance(style = store.get("style")) {
   const root = document.documentElement;
@@ -99,6 +101,7 @@ export function applyAppearance(style = store.get("style")) {
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       m.content = page;
     });
+  applyToolbar();
   applyContrast();
   applyButtonColor();
   updateMascot();

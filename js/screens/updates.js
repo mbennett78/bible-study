@@ -5,6 +5,7 @@ import { gamePlaying } from "./games.js";
 import { showView, typingField } from "./navigation.js";
 import { reader } from "./read-aloud.js";
 import { sermonPlaying } from "./sermon-player.js";
+import { teachingNow } from "./teaching-view.js";
 import { tourAt } from "./tour.js";
 
 // After an hour with nobody using it, the app goes back to Home, and Read in the menu opens
@@ -42,7 +43,7 @@ function goHomeQuietly() {
 
 export function initUpdates() {
   watchAway({
-    inUse: () => reader.playing || sermonPlaying(),
+    inUse: () => reader.playing || sermonPlaying() || teachingNow(),
     onQuiet: switchVersion,
     onHome: goHomeQuietly,
   });

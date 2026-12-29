@@ -64,6 +64,7 @@ try {
       path: "view-path",
       sermons: "view-sermons",
       notes: "view-notes",
+      teaching: "view-teaching",
       settings: "view-settings",
     };
 

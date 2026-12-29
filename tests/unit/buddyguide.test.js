@@ -69,7 +69,7 @@ test("everyday questions get an answer right away, without the AI helper", () =>
       "I can't find my way back",
       "take me back to where I was",
     ],
-    notes: ["where are my notes?", "how do I print?", "print my notes", "how do I teach from my notes"],
+    notes: ["where are my notes?", "how do I print?", "print my notes"],
     journal: ["I lost my notes", "I can't find my journal"],
     read: ["how do I highlight a verse", "how do I pick a book", "how do I use split screen"],
     settings: ["the words are too small", "I forgot my password", "I need help", "how do I use this app"],
@@ -87,6 +87,18 @@ test("everyday questions get an answer right away, without the AI helper", () =>
     }
   for (const q of ["how do I close this", "the app is frozen", "can I read without internet"])
     assert.ok(guideAnswer(q)?.say, q);
+});
+
+test("teaching questions open Lessons, and Bible questions about lessons don't", () => {
+  for (const q of [
+    "how do I make a lesson",
+    "where are my lessons",
+    "how do I teach from my notes",
+    "print my lesson",
+  ])
+    assert.deepEqual(guideAnswer(q)?.go, ["teaching", null], q);
+  for (const q of ["what is the lesson in this story", "what lesson did Jonah learn"])
+    assert.notEqual(guideAnswer(q)?.go?.[0], "teaching", q);
 });
 
 test("a place the look leaves out isn't offered", () => {
