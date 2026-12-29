@@ -29,6 +29,7 @@ export default {
     { v: [8, 32], head: "Two kings",
       text: "Saul's son is king in the north. The two sides fight, and many people die. At last someone asks how long this has to go on.",
       old: [
+        ["mhenry", "\"David's cause, being built upon God's promise, feared not the disadvantages of the ground.\""],
         ["gill", "The fight lasted only a few hours, but \"it seemed long to him.\""],
       ],
     },
@@ -79,7 +80,9 @@ export default {
   6: [
     { v: [1, 11], head: "The ark on a cart",
       text: "The ark was supposed to be carried by hand. When Uzzah grabs it, he dies, and David is upset and afraid. It is a hard story about how holy God is.",
-      old: [],
+      old: [
+        ["mhenry", "\"God is graciously present with the souls of his people even when they want the external tokens of his presence.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It may seem like a small thing to us, but they had been careless with something holy.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [12, 23], head: "Dancing",
@@ -127,7 +130,9 @@ export default {
     },
     { v: [15, 18], head: "A fair king",
       text: "David does what is right and fair for all his people. His helpers are listed here.",
-      old: [],
+      old: [
+        ["mhenry", "He says of the people that \"they were all safe under his protection, and shared in the fruits of his good government.\""],
+      ],
       today: [{ who: "Willard Winter", say: "David wanted good order for his people, and each helper had a job.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
   ],
@@ -162,7 +167,9 @@ export default {
     },
     { v: [6, 27], head: "Trying to hide it",
       text: "David tries to cover it up, and then he has her husband killed in battle. Uriah was a good and loyal man. God isn't pleased with what David has done.",
-      old: [],
+      old: [
+        ["mhenry", "\"Is this the man whose heart smote him because he had cut off Saul's skirt?\""],
+      ],
       today: [{ who: "Willard Winter", say: "One sin led to another, and then to a worse one.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
   ],
@@ -211,6 +218,7 @@ export default {
     { v: [1, 24], head: "A wise woman's story",
       text: "Joab sends a woman with a made-up story to change David's mind. She says that God makes a way to bring people home.",
       old: [
+        ["clarke", "\"When God is earnestly requested to show mercy, he does it in the promptest manner\"."],
         ["moody", "\"Not pray less, but listen more.\""],
       ],
     },
@@ -226,6 +234,7 @@ export default {
     { v: [1, 12], head: "Stealing hearts",
       text: "Absalom stands at the gate and tells people that he would be a better king. Little by little he turns them against his father.",
       old: [
+        ["jfb", "He says of Absalom's chariot and fifty runners: \"This was assuming the state and equipage of a prince.\""],
         ["gill", "Absalom did it \"in a private and clandestine manner.\""],
       ],
     },
@@ -256,12 +265,15 @@ export default {
   17: [
     { v: [1, 14], head: "Two plans",
       text: "One plan would really have worked. Absalom picks the other one, because God is protecting David.",
-      old: [],
+      old: [
+        ["clarke", "Without Hushai, he thinks, \"nothing but the miraculous interposition of God could have saved them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "People make their plans, but God was still in charge.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [15, 29], head: "Beds, bowls and bread",
       text: "A message reaches David just in time. Three kind men bring food, beds and everything his tired people need.",
       old: [
+        ["mhenry", "\"And now he had time to raise an army wherewith to oppose the rebels and give them a warm reception.\""],
         ["gill", "They came \"When he first came thither.\""],
       ],
     },
@@ -270,6 +282,7 @@ export default {
     { v: [1, 18], head: "Be gentle with him",
       text: "David begs his generals not to hurt Absalom. Absalom gets caught in a tree, and Joab kills him anyway.",
       old: [
+        ["mhenry", "\"God's providence wisely ordered it, that David should not be in the field of battle\"."],
         ["gill", "David calls Absalom \"the young man,\" and \"his request is, that they would spare him.\""],
       ],
     },
@@ -304,6 +317,7 @@ export default {
     { v: [1, 13], head: "Trouble again",
       text: "Sheba tells the people to leave David. On the way to stop him, Joab kills another general, his own cousin.",
       old: [
+        ["jfb", "He says of Sheba: \"He belonged to the tribe of Benjamin, where the adherents of Saul's dynasty were still numerous\"."],
         ["mhenry", "\"We must not think it strange, while we are in this world, if the end of one trouble be the beginning of another.\""],
       ],
     },
@@ -327,6 +341,7 @@ export default {
     { v: [15, 22], head: "David is getting old",
       text: "David gets too tired in battle, and his men won't let him fight any more. They finish off the last of the giants.",
       old: [
+        ["gill", "David was now \"not able to bear the fatigues of war, and wield his armour as he had used, being in the decline of life\"."],
         ["mhenry", "David's \"will was good, and he hoped he could do as at other\" times."],
       ],
     },
@@ -351,6 +366,7 @@ export default {
     { v: [1, 7], head: "Last words",
       text: "David says that God's Spirit spoke through him. A good king is like the morning sun. God's promise to his family will last forever.",
       old: [
+        ["mhenry", "\"The last words of great and good men are thought worthy to be in a special manner remarked and remembered.\""],
         ["spurgeon", "\"David knew the trials of all ranks and conditions of men.\""],
       ],
     },

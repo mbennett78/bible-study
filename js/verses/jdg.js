@@ -243,6 +243,7 @@ export default {
     { v: [8, 15], head: "Three more judges",
       text: "Ibzan, Elon and Abdon each lead Israel for a few years. The Bible tells us about their families and where they were buried.",
       old: [
+        ["mhenry", "\"Thus was Bethlehem of old famous for increase\"."],
         ["clarke", "\"God was at work among them, though there were none to record the operations either of his hand or his Spirit.\""],
       ],
     },
@@ -250,7 +251,9 @@ export default {
   13: [
     { v: [1, 7], head: "Good news for a mother",
       text: "An angel visits a woman who can't have children. She will have a son who will start to set Israel free.",
-      old: [],
+      old: [
+        ["jfb", "He calls the angel's words about Samson \"a prophecy encouraging to a patriotic man\"."],
+      ],
       today: [{ who: "Willard Winter", say: "The good news came to his mother first. God had blessed Israel through mothers before.", url: "https://www.abiblecommentary.com/judges13.pdf" }],
     },
     { v: [8, 14], head: "Teach us",
@@ -279,7 +282,9 @@ export default {
     },
     { v: [10, 20], head: "The riddle",
       text: "Samson tells a riddle at his wedding. His bride is scared into finding out the answer, and he leaves in anger.",
-      old: [],
+      old: [
+        ["mhenry", "\"This riddle is applicable to many of the methods of divine providence and grace.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Samson was special to God, but he was careless with his promises.", url: "https://www.abiblecommentary.com/judges14.pdf" }],
     },
   ],
@@ -354,6 +359,7 @@ export default {
     { v: [16, 30], head: "A terrible night",
       text: "This is one of the saddest stories in the Bible. The woman is hurt so badly that she dies. God doesn't approve of any of it, and the people say that nothing like it has ever happened.",
       old: [
+        ["jfb", "\"Both men ought to have protected the women in the house\"."],
         ["gill", "The people had to stop and think. He puts it like this: \"well weigh and think of the matter within yourselves.\""],
       ],
     },
@@ -362,6 +368,7 @@ export default {
     { v: [1, 17], head: "Everyone comes together",
       text: "All Israel meets to ask how this could happen. The tribe of Benjamin won't hand over the men who did it.",
       old: [
+        ["clarke", "\"Wherever God's people are, there is God himself\"."],
         ["mhenry", "\"All methods of accommodation must be used before we go to war.\""],
       ],
     },
@@ -376,6 +383,7 @@ export default {
     { v: [29, 48], head: "A sad victory",
       text: "Israel wins, but almost a whole tribe is gone. Nobody is cheering, because these were their own brothers.",
       old: [
+        ["mhenry", "\"What evils may at any time be near us we cannot tell\"."],
         ["clarke", "\"The crime of the men of Gibeah was great,\" but he finds \"no adequate cause for this relentless extermination\"."],
       ],
     },

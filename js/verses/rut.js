@@ -75,7 +75,9 @@ export default {
   4: [
     { v: [1, 12], head: "At the town gate",
       text: "Another relative could have helped, but he says no. Boaz gladly takes care of the land and of Ruth, with everyone watching.",
-      old: [],
+      old: [
+        ["clarke", "He pictures the moment simply: Boaz \"called him by name, and he stopped and sat down.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Boaz went to the gate right away. When there was good to do, he didn't put it off.", url: "https://www.abiblecommentary.com/biblecommentaryonruthfour.pdf" }],
     },
     { v: [13, 17], head: "Naomi holds a baby",

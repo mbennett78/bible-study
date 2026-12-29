@@ -11,6 +11,7 @@ export default {
     { v: [11, 37], head: "Nathan and Bathsheba speak up",
       text: "Nathan and Bathsheba remind David that he promised the throne to Solomon. David keeps his word.",
       old: [
+        ["mhenry", "He says of Nathan and his news: \"He thought David was not so cold but this would warm him.\""],
         ["gill", "Nathan used \"all proper means to attain the end.\""],
       ],
     },
@@ -49,7 +50,9 @@ export default {
     },
     { v: [16, 28], head: "Whose baby is it?",
       text: "Two women say that the same baby is theirs. Solomon finds the real mother, because she would rather give him up than see him hurt.",
+      agree: "The writers agree that Solomon's test was meant to bring out a mother's love.",
       old: [
+        ["clarke", "\"This was a proof of his sound judgment, penetration, and acquaintance with human nature\"."],
         ["moody", "\"Christ, the true lover of hearts, must have it all or none.\""],
       ],
     },
@@ -82,6 +85,7 @@ export default {
     { v: [13, 18], head: "Many workers",
       text: "Thousands of men cut wood and stone. Solomon made people do this work, and later they were unhappy about it.",
       old: [
+        ["gill", "\"And he sent them to Lebanon, ten thousand a month by courses\""],
         ["mhenry", "\"Great men ought to consider that their servants must rest as well as they.\""],
       ],
     },
@@ -96,14 +100,18 @@ export default {
     },
     { v: [14, 38], head: "Gold everywhere",
       text: "The inside is covered with cedar and gold, with angels, palm trees and flowers. It takes seven years.",
-      old: [],
+      old: [
+        ["clarke", "\"It is impossible to calculate this expense, or the quantity of gold employed in this sacred building.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The big winged figures were a sign that God is present, and that He is holy.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
     },
   ],
   7: [
     { v: [1, 12], head: "Solomon's own house",
       text: "Solomon's palace takes thirteen years. The temple came first.",
+      agree: "Both writers notice that Solomon put God's house ahead of his own.",
       old: [
+        ["mhenry", "Solomon \"began with the temple, built for God first, and then all his other buildings were comfortable.\""],
         ["gill", "It \"showed greater regard to the honour of God.\""],
       ],
     },
@@ -119,6 +127,7 @@ export default {
     { v: [1, 21], head: "God's glory fills the temple",
       text: "The ark is brought in, and a cloud fills the house. The priests can't even stand up to work. Solomon thanks God for keeping His promise.",
       old: [
+        ["mhenry", "\"Let children proceed in God's service where their parents left off.\""],
         ["gill", "\"All praise and glory, honour and blessing, be ascribed to the Lord.\""],
       ],
     },
@@ -132,6 +141,7 @@ export default {
     { v: [54, 66], head: "A happy party",
       text: "Solomon blesses the people, and not one of God's promises has failed. They all go home glad.",
       old: [
+        ["mhenry", "He says that Solomon gave thanks, \"for we must in every thing give thanks.\""],
         ["moody", "\"Unclaimed promises are like uncashed checks.\""],
       ],
     },
@@ -147,6 +157,7 @@ export default {
     { v: [10, 28], head: "Towns, workers and ships",
       text: "Solomon gives Hiram some towns that he doesn't like. He builds cities and sends ships to bring back gold.",
       old: [
+        ["mhenry", "He says of Solomon: \"he was a wise builder, who sat down first, and counted the cost, and would not begin to build till he found himself able to finish.\""],
         ["clarke", "\"Either Hiram did not accept them,\" or he later \"restored them to Solomon.\""],
       ],
     },
@@ -186,7 +197,9 @@ export default {
   12: [
     { v: [1, 24], head: "A foolish answer",
       text: "The people ask the new king, Rehoboam, to be easier on them. The older men say to be kind. He listens to his friends and says that he will be harder. Ten tribes leave.",
+      agree: "Both writers think the older men gave the king wise advice: speak kindly and serve the people.",
       old: [
+        ["clarke", "\"Properly speaking, a good and constitutional king is the servant of his people\"."],
         ["gill", "The older men told him \"to give them good words and kind promises.\""],
       ],
     },
@@ -242,6 +255,7 @@ export default {
     { v: [25, 34], head: "Trouble in the north",
       text: "Jeroboam's son is king for two years, and then Baasha kills him and takes over.",
       old: [
+        ["mhenry", "What Ahijah said came true, \"for no word of God shall fall to the ground.\""],
         ["wesley", "\"That is right indeed which is so in God's eyes.\""],
       ],
     },
@@ -363,6 +377,7 @@ export default {
     { v: [1, 16], head: "Naboth's vineyard",
       text: "Ahab wants a man's garden, and he pouts when the man says no. Jezebel has people lie about Naboth, and he is killed for it.",
       old: [
+        ["mhenry", "Ahab wanted to own the vineyard outright. \"Nothing will please him unless he have an absolute property in it, he and his heirs for ever.\""],
         ["meyer", "\"God never overlooks one of His own.\""],
       ],
     },
@@ -396,6 +411,7 @@ export default {
     { v: [41, 53], head: "Two very different kings",
       text: "Jehoshaphat mostly does what is right. His ships break before they sail. Ahab's son is just like his father.",
       old: [
+        ["mhenry", "\"His confederacy with Ahab in war we have already found dangerous to him, and his confederacy with Ahaziah his son in trade sped no better.\""],
         ["spurgeon", "Jehoshaphat's ships were wrecked. Like him, \"we may be precious in the Lord's sight, although our schemes end in disappointment.\""],
       ],
     },
