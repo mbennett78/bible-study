@@ -22,7 +22,7 @@ import {
   setEditing,
   stampNow,
 } from "./journal.js";
-import { defaultHeading, renderNotesList, teachButton } from "./my-notes.js";
+import { defaultHeading, renderNotesList } from "./my-notes.js";
 import { printEntries } from "./note-paper.js";
 import { chaptersOf, drawPassagePick, isPicked, passageOrder, pickedWords } from "./note-passages.js";
 import { fmtDate, keyRef } from "./my-reading.js";
@@ -422,7 +422,7 @@ function readWritten(where, key) {
       }
       ${part("🙏 Prayer", e.prayer)}${part("❀ Thankful for", e.gratitude)}
       ${e.answered ? `<p class="muted">Answered ✓ ${esc(fmtDate(e.answered))}</p>` : ""}</article>
-    <div class="np-acts">${it.note ? teachButton(key) : ""}${where === "diary" ? "" : `<button type="button" data-wr="change">✏️ Change</button>`}${where === "entries" ? `<button type="button" data-wr="print">🖨 Print</button>` : ""}<button type="button" class="np-del" data-wr="delete">🗑 Delete</button></div>
+    <div class="np-acts">${where === "diary" ? "" : `<button type="button" data-wr="change">✏️ Change</button>`}${where === "entries" ? `<button type="button" data-wr="print">🖨 Print</button><button type="button" data-add-lesson="note:${esc(key)}">＋ Add to a lesson</button>` : ""}<button type="button" class="np-del" data-wr="delete">🗑 Delete</button></div>
     <div class="wr-sure" role="group" aria-label="Are you sure?" hidden><p><b>Delete this?</b></p><div class="np-acts"><button type="button" data-wr="keep">Keep it</button><button type="button" class="np-del" data-sure="1" data-wr="yes">Yes, delete it</button></div></div>`;
   writtenSheet.scrollTop = 0;
   wireWrittenClose();

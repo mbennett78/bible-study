@@ -6,6 +6,7 @@ import { signedInUser } from "./account.js";
 import { NOTE_KINDS, renderDiaryToday, renderJournal, renderJournalList, setEditing } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
 import { applyVerseMarks } from "./verse-tools.js";
+import { renderTeaching } from "./teaching-page.js";
 
 // In Settings, the passcode can be seen, changed or removed only after they've typed it
 // (or their app password). Leaving Settings, or the app, closes that again.
@@ -43,11 +44,16 @@ export const journalLocked = () => !unlocked && whatLocks().includes("journal");
 export const notesLocked = () => !unlocked && whatLocks().includes("notes");
 
 // Is this kind of entry waiting for the passcode? Notes and journal entries lock separately.
-export const kindLocked = (kind) => (NOTE_KINDS.includes(kind) ? notesLocked() : journalLocked());
+export const kindLocked = (kind) =>
+  NOTE_KINDS.includes(kind) || kind === "lesson" ? notesLocked() : journalLocked();
 
 // Every entry that may be shown right now. Anything that lists, counts, searches or prints
 // entries uses this, so locked ones never slip out.
-export const openEntries = () => store.allEntries().filter((e) => !kindLocked(e.kind));
+export const openEntries = () => store.allEntries().filter((e) => e.kind !== "lesson" && !kindLocked(e.kind));
+
+// Lessons for teaching are kept apart, so they never show among someone's own notes and journal entries.
+// The switch that locks notes locks them too.
+export const openLessons = () => (notesLocked() ? [] : store.allEntries().filter((e) => e.kind === "lesson"));
 
 // Draws every place that shows entries again, after locking or unlocking.
 function redrawEntries() {
@@ -56,6 +62,7 @@ function redrawEntries() {
   renderDiaryToday();
   renderJournalList();
   renderNotesList();
+  if (document.body.dataset.view === "teaching") renderTeaching();
   applyVerseMarks(book, chapter);
 }
 

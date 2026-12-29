@@ -50,12 +50,15 @@ dialog.word-sheet.teach-sheet > .ws-head { position: static; flex: none; margin:
 .tc-about { font-size: .8em; color: var(--muted); }
 .tc-page .tc-ask { font-weight: 700; }
 .tc-mine { margin: 0 0 1em; padding-left: .7em; border-left: 4px solid var(--line); }
-.ol-verses { margin: 0 0 .8em; padding: .5em .8em; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
-.ol-verses .ref-link { font-family: var(--sans); font-weight: 700; }
-.ol-verses .ol-words { margin: .3em 0 0; font-family: var(--serif); }
-.ol-words small { color: var(--muted); font-family: var(--sans); font-size: .7em; }
+.ls-verses { margin: 0 0 .8em; padding: .5em .8em; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.ls-verses .ref-link { font-family: var(--sans); font-weight: 700; }
+.ls-verses .ls-words { margin: .3em 0 0; font-family: var(--serif); }
+.ls-words small { color: var(--muted); font-family: var(--sans); font-size: .7em; }
 .tc-bible .reader { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 1em; line-height: 1.6; }
 .tc-bible .tc-wanted { margin-right: .35em; background: var(--accent); color: var(--surface); }
+.tc-video { min-height: 56px; padding: 8px 18px; border: 0; border-radius: 14px; background: var(--accent); color: var(--surface); font: 700 .85em/1.3 var(--sans); text-align: left; }
+.tc-screen { min-height: 0; padding: 0; }
+.tc-screen iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: 0; }
 .tc-credit { font-size: .85rem; color: var(--muted); }
 .tc-stage > .keypad-wrap { max-width: 480px; margin: 12px auto; padding: 14px; border-radius: 14px; background: var(--surface); color: var(--text); }
 
@@ -64,10 +67,8 @@ dialog.word-sheet.teach-sheet > .ws-head { position: static; flex: none; margin:
 .tc-foot label { display: flex; align-items: center; gap: 10px; max-width: 1000px; margin: 0 auto; font: 600 1.05rem var(--sans); }
 .tc-foot select { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--surface); color: var(--text); font: 1.05rem var(--sans); }
 
-/* Present: the button on a note, an outline and a devotional */
+/* Present: the button on a lesson */
 .teach-go { min-height: 48px; padding: 8px 18px; border: 0; border-radius: 99px; background: var(--accent); color: var(--surface); font: 700 1rem var(--sans); }
-.np-acts .teach-go { border-color: var(--accent); background: var(--accent); color: var(--surface); font-weight: 700; }
-.note-card > .teach-go { margin: 6px 0; }
 
 /* A phone held sideways: less room for the buttons, more for the words */
 @media (max-height: 500px) {
@@ -78,31 +79,47 @@ dialog.word-sheet.teach-sheet > .ws-head { position: static; flex: none; margin:
   }
 
 /* ---------- The Teaching page ---------- */
-.ol-card { margin-bottom: 12px; padding: 4px 12px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.ol-card .wr-line { border-bottom: 0; }
-.ol-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.ol-top .wr-back { margin: 0; }
-#outlineTitle { width: 100%; min-height: 52px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: 700 1.35rem var(--serif); }
-.ol-part { margin: 12px 0; padding: 4px 12px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.ol-tools { display: flex; align-items: center; gap: 4px; }
-.ol-tools span { flex: 1; color: var(--muted); font-size: .9rem; font-weight: 600; }
-.ol-tools button { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--accent); font-size: 1.05rem; }
-.ol-tools button:disabled { opacity: .3; }
-.ol-part input { width: 100%; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: 1.1rem var(--sans); }
-.ol-part.is-heading { border-left: 6px solid var(--accent); }
-.ol-part.is-heading input { font: 700 1.2rem var(--serif); }
-.ol-part .ol-verses { margin: 8px 0 0; }
-.ol-part .ol-rich { min-height: 72px; font-family: var(--schoolbook); }
-.ol-starts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
-.ol-starts[hidden] { display: none; }
-.ol-starts span { flex-basis: 100%; color: var(--muted); }
-.ol-starts button { min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--text); font: 1rem var(--sans); }
-.ol-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 6px; }
-.ol-add button { min-height: 52px; padding: 6px 8px; border: 0; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font: 700 1.05rem var(--sans); }
-@media (min-width: 700px) { .ol-add { grid-template-columns: repeat(4, 1fr); } }
-.ol-undo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0; }
-.ol-undo button { min-height: 44px; padding: 4px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--accent); font: 700 1rem var(--sans); }
+.ls-card { margin-bottom: 12px; padding: 4px 12px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.ls-card .wr-line { border-bottom: 0; }
+.ls-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.ls-top .wr-back { margin: 0; }
+#lessonTitle { width: 100%; min-height: 52px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: 700 1.35rem var(--serif); }
+.ls-part { margin: 12px 0; padding: 4px 12px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.ls-tools { display: flex; align-items: center; gap: 4px; }
+.ls-tools span { flex: 1; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.ls-tools button { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--accent); font-size: 1.05rem; }
+.ls-tools button:disabled { opacity: .3; }
+.ls-part input { width: 100%; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: 1.1rem var(--sans); }
+.ls-part.is-heading { border-left: 6px solid var(--accent); }
+.ls-part.is-heading input { font: 700 1.2rem var(--serif); }
+.ls-part .ls-verses { margin: 8px 0 0; }
+.ls-part .ls-rich { min-height: 72px; font-family: var(--schoolbook); }
+.ls-starts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+.ls-starts[hidden] { display: none; }
+.ls-starts span { flex-basis: 100%; color: var(--muted); }
+.ls-starts button { min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--text); font: 1rem var(--sans); }
+.ls-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 6px; }
+.ls-add button { min-height: 52px; padding: 6px 8px; border: 0; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font: 700 1.05rem var(--sans); }
+@media (min-width: 700px) { .ls-add { grid-template-columns: repeat(4, 1fr); } }
+.ls-undo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0; }
+.ls-undo button { min-height: 44px; padding: 4px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--accent); font: 700 1rem var(--sans); }
 
 /* With every button on, the smallest phones slide the toolbar sideways */
 .tabbar button[hidden] { display: none; }
 @media (max-width: 351.98px) { .tabbar { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; } .tabbar button { flex-shrink: 0; min-width: 44px; } }
+@media (max-width: 379.98px) { .tc-size span { display: none; } }
+
+.ls-video { margin: 6px 0 0; font-weight: 600; }
+.dv-lesson { min-height: 44px; margin: 10px 0; }
+
+/* Adding to a lesson: what to add, or which lesson */
+.add-sheet { height: 88vh; height: 88dvh; }
+.as-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.as-tabs button { flex: 1 1 auto; min-height: 44px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--text); font: 1rem var(--sans); }
+.as-tabs [aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--surface); font-weight: 700; }
+.as-on { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.as-on input { flex: 1; min-width: 0; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: 1.05rem var(--sans); }
+.as-on[hidden] { display: none; }
+.add-sheet .wr-row { justify-content: space-between; }
+.as-add { flex: none; padding: 6px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font: 700 .95rem var(--sans); }
+.is-added .as-add { background: none; }

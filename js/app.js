@@ -24,6 +24,7 @@ import {
   signedInUser,
 } from "./screens/account.js";
 import { afterSignIn, clearDeletedPeople, initAccountChanges } from "./screens/account-changes.js";
+import { initAddToLesson } from "./screens/add-to-lesson.js";
 import { applyAppearance } from "./screens/appearance.js";
 import {
   MAX_EXTRA_BIBLES,
@@ -110,6 +111,7 @@ initEverythingWritten();
 initScriptureLinks();
 initMyNotes();
 initTeachingPage();
+initAddToLesson();
 initTeachingView();
 initQuickCheck();
 initDevotional();

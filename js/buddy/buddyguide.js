@@ -78,9 +78,9 @@ export const APP_GUIDE = [
   },
   {
     keys: /teach.*(from|class|lesson|notes?)|(present|show).*(my )?(lesson|outline|class notes)|lead(ing)? (a |my )?(bible )?class/,
-    say: "On the Teaching page, make an outline for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, with every passage a tap away. To keep a Teaching button on your toolbar, go to Settings, Appearance, Toolbar buttons.",
+    say: "On the Lessons page, make a lesson for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, with every passage a tap away. To keep Lessons on your toolbar, go to Settings, Appearance, Toolbar buttons, and turn on Create lessons.",
     go: ["teaching", null],
-    label: "Open Teaching",
+    label: "Open Lessons",
   },
   {
     keys: /table of contents|(find|see|sort|list|delete).*(my |old |past )(notes|entries|journal)|everything i('ve| have)? wr(ote|itten)/,

@@ -1,5 +1,6 @@
 // Which buttons are on the toolbar (the bar along the bottom, or down the side on wide screens). Home, Read
-// and Settings always stay, so there is always a way back. A page whose button is off can still be found
+// and Settings always stay, so there is always a way back. "Create lessons" is an extra that starts off; the
+// others start on. Taking a button off only hides it, and nothing anyone wrote is touched. A page whose button is off can still be found
 // with the Find box in Settings.
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -8,9 +9,9 @@ const BUTTONS = [
   ["journal", "Journal", "Your days, prayers and thanks"],
   ["path", "Bible study", "The four studies, and My reading"],
   ["notes", "Notes", "Everything you write as you study"],
-  ["teaching", "Teaching", "Plan and teach a Bible class, devotional or sermon"],
   ["sermons", "Sermons", "Watch church from home"],
   ["games", "Games", "Bible Spin and quizzes"],
+  ["teaching", "Create lessons", "An extra: plan and present a Bible class, devotional or sermon"],
 ];
 const isOff = (id) => (store.get("toolbarOff") || []).includes(id);
 const buttonFor = (id) =>

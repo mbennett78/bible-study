@@ -192,6 +192,7 @@ export function openVerseSheet(v) {
     <div class="vs-acts">
       <button type="button" class="vs-act" data-act="bookmark" aria-pressed="${Boolean(m.bookmark)}"><span aria-hidden="true">🔖</span>${m.bookmark ? "Bookmarked ✓" : "Bookmark"}</button>
       <button type="button" class="vs-act" data-act="note"><span aria-hidden="true">📝</span>Add to notes</button>
+      <button type="button" class="vs-act" data-add-lesson="verse:${book}.${chapter}.${v}"><span aria-hidden="true">🎓</span>Add to a lesson</button>
       <button type="button" class="vs-act" data-act="copy"><span aria-hidden="true">📋</span>Copy</button>
       ${text ? `<button type="button" class="vs-act" data-act="heart"><span aria-hidden="true">🧠</span>Learn by heart</button>` : ""}
       <button type="button" class="vs-act" data-act="share"><span aria-hidden="true">↗</span>Share</button>

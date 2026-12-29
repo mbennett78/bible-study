@@ -12,7 +12,7 @@ export const PLACES = [
   {
     name: "Teach a Bible class",
     words: "teaching lesson outline sermon devotional present presentation preach lead class",
-    where: "Teaching",
+    where: "Lessons",
     go: "teaching",
   },
   {

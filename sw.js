@@ -20,10 +20,10 @@ const SHELL = [
     "alerts", "auth", "away", "books", "dom", "icons", "paths", "richtext", "speech", "store", "swipe", "text",
   ]),
   ...inFolder("js/screens", [
-    "account", "account-changes", "app-places", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
+    "account", "account-changes", "add-to-lesson", "app-places", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lively", "looks", "maps", "microphone", "my-notes",
-    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "outline", "passage-picker", "place", "places",
+    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
+    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
     "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "study-devotionals", "study-paths", "study-sheet", "sunday-sermons", "teaching-page", "teaching-view", "toolbar", "tour", "updates", "verse-tools", "word-study",

@@ -1,33 +1,29 @@
-// Present: an outline, a note or a devotional, big and clear, for someone leading a Bible class,
-// a devotional or a sermon.
+// Present: a lesson, big and clear, for someone leading a Bible class, a devotional or a sermon.
 //
 // It fills the screen, with one row of buttons on top: the notes, then every passage they name. Tapping a
 // passage opens the whole chapter at that verse in a split screen: below the notes, or beside them when the
 // screen is wide. (On a very small phone it covers them.) Closing it leaves the notes on the very same line. The screen stays on, and if the device
 // drops the app in the middle of a class, opening it again comes straight back to the same line.
-import { chapterOf, devotionalAt } from "../content/devotionals.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { signedInUser } from "./account.js";
-import { answersOn, keepAnswers } from "./devotional.js";
-import { loosePics, paraInk, picHtml, quoteCardHtml } from "./entry-editor.js";
-import { journalLocked, notesLocked, unlockForm } from "./journal-lock.js";
+import { paraInk } from "./entry-editor.js";
+import { notesLocked, unlockForm } from "./journal-lock.js";
 import { loadMapShapes } from "./maps.js";
-import { defaultHeading } from "./my-notes.js";
-import { keyRef } from "./my-reading.js";
 import {
   chapterFor,
   fillVerses,
   fromKey,
   keyOf,
   nameOf,
-  outlineParts,
+  lessonParts,
   typedKey,
   versesHtml,
-} from "./outline.js";
+} from "./lesson-parts.js";
 import { sanitize } from "./reader.js";
 import { linkedParagraphs, scanRefs } from "./scripture-links.js";
-import { editOutline, keepOutline } from "./teaching-page.js";
+import { oneVideoUrl } from "./sermon-player.js";
+import { editLesson, keepLesson } from "./teaching-page.js";
 
 const SAVED = "bible-study:teaching"; // stays on this device
 const CLASS_TIME = 3 * 60 * 60e3; // after this long, the same notes start from the top again
@@ -36,71 +32,38 @@ const SIZES = { least: 18, most: 48, step: 3 };
 const sheet = document.createElement("dialog");
 
 // The class going on now:
-//   from     { entry: "e12" } for an outline or note, or { devotional: "RUT.2" }
-//   tab      "notes", or the passage that's open, such as "JHN.10.1.18"
+//   id       which lesson it is
+//   tab      "notes", or what's open beside them: "JHN.10.1.18", or a video, "video.dQw4w9WgXcQ"
 //   added    passages typed in during the class
 //   places   where each one is scrolled to: { notes: { block: 12, part: 0.4 } }
 let now = null;
-let lesson = null; // { title, html, passages }, made from the note or devotional
+let lesson = null; // what readLesson makes of it
 let touched = 0; // when the screen was last used
 
 /* ---------- What is being taught ---------- */
 
-// The words of a note. A line that is only a passage shows its verses right there.
-const wordsHtml = (e) =>
-  outlineParts(e.text)
-    .map((part) => {
-      if (part.kind === "passage") return versesHtml(part.key);
-      return paraInk(part.kind === "heading" ? `## ${part.text}` : part.text, e.pics, linkedParagraphs);
-    })
-    .join("");
+// The words of a lesson. A line that is only a passage shows its verses right there, and a video or song
+// is a button.
+const partHtml = (e) => (part) => {
+  if (part.kind === "passage") return versesHtml(part.key);
+  if (part.kind === "video")
+    return `<p><button type="button" class="tc-video" data-tab="video.${esc(part.code)}">▶ ${esc(part.name)}</button></p>`;
+  return paraInk(part.kind === "heading" ? `## ${part.text}` : part.text, e.pics, linkedParagraphs);
+};
 
-// A saved note: its verse cards, words and pictures, and every passage named anywhere in it.
-function lessonFromNote(id) {
+// A saved lesson, ready to show, with every passage named anywhere in it.
+function readLesson(id) {
   const e = store.entry(id);
   if (!e) return null;
-  const pictures = loosePics(e);
+  const parts = lessonParts(e.text);
   const inPictures = (e.pics || []).map((p) => p.text || (p.rows || []).flat().join(" ; ")).join(" ; ");
-  const cards = (e.quotes || []).map((q) => {
-    const [book, chapter, verses = ""] = String(q.ref).split(".");
-    const [verse, end] = verses.split("-").map(Number);
-    return { book, chapter: Number(chapter), verse, end };
-  });
-  const filedUnder = e.ref && !e.passage ? [keyRef(e.ref)] : [];
   return {
-    outline: e.kind === "class",
-    title: e.title || defaultHeading(e),
-    html: `${(e.quotes || []).map((q, i) => quoteCardHtml(q, i, false)).join("")}
-      <div class="nf-${esc(e.font || "classic")}">${wordsHtml(e)}</div>
-      ${pictures.length ? `<div class="ee-pics">${pictures.map((p, i) => picHtml(p, i, false)).join("")}</div>` : ""}`,
-    passages: [
-      ...scanRefs(e.passage),
-      ...filedUnder,
-      ...cards,
-      ...scanRefs(`${e.title || ""} ; ${e.text || ""} ; ${inPictures}`),
-    ],
-  };
-}
-
-// A devotional: its questions and reading, with whatever they wrote under each question.
-function lessonFromDevotional(ref) {
-  const d = devotionalAt(ref);
-  if (!d) return null;
-  const chapter = keyRef(chapterOf(ref));
-  const [verse, end] = String(d.verse).split("-").map(Number);
-  const mine = journalLocked() ? [] : answersOn(ref);
-  const question = ({ about, ask }) => {
-    const answer = mine.find((e) => e.title === ask)?.text;
-    return `${about ? `<p class="tc-about">${esc(about)}</p>` : ""}<p class="tc-ask">${esc(ask)}</p>${answer ? `<div class="tc-mine">${linkedParagraphs(answer)}</div>` : ""}`;
-  };
-  const part = (heading, html) => (html ? `<h4 class="note-h">${heading}</h4>${html}` : "");
-  return {
-    title: d.title,
-    html: `${part("Think about it", d.think.map(question).join(""))}
-      ${part("Read", `<blockquote>“${esc(d.quote)}” <cite>${esc(chapter.name)}:${esc(d.verse)}, BSB</cite></blockquote>${linkedParagraphs(d.read)}`)}
-      ${part("To reflect on", question({ ask: d.reflect }))}
-      ${part("More questions", (d.extra || []).map(question).join(""))}`,
-    passages: [{ ...chapter, verse, end }, ...scanRefs(d.read)],
+    title: e.title || "My lesson",
+    html: parts.map(partHtml(e)).join(""),
+    videos: parts.filter((p) => p.kind === "video"),
+    passages: scanRefs(
+      `${parts.map((p) => (p.key ? nameOf(p.key) : p.kind === "video" ? "" : p.text)).join(" ; ")} ; ${inPictures}`,
+    ),
   };
 }
 
@@ -187,25 +150,25 @@ export const teachingNow = () => sheet.open && Date.now() - touched < CLASS_TIME
 /* ---------- What it looks like ---------- */
 
 const topHtml = (title, edit = false) =>
-  `<div class="ws-head tc-top"><h2>${esc(title)}</h2>${edit ? `<button type="button" class="tc-size" data-edit>✏️ Edit</button>` : ""}<button type="button" class="tc-size" data-size="-1" aria-label="Smaller words">A−</button><button type="button" class="tc-size" data-size="1" aria-label="Bigger words">A+</button><button type="button" class="ws-close" aria-label="Close">✕</button></div>`;
+  `<div class="ws-head tc-top"><h2>${esc(title)}</h2>${edit ? `<button type="button" class="tc-size" data-edit aria-label="Edit">✏️<span> Edit</span></button>` : ""}<button type="button" class="tc-size" data-size="-1" aria-label="Smaller words">A−</button><button type="button" class="tc-size" data-size="1" aria-label="Bigger words">A+</button><button type="button" class="ws-close" aria-label="Close">✕</button></div>`;
 
 // Draws everything: the title and text size, the row of buttons, the notes, and room for a passage.
 function draw() {
-  if (now.from.entry && notesLocked()) {
-    sheet.innerHTML = `${topHtml("My notes")}<div class="tc-stage"></div>`;
+  if (notesLocked()) {
+    sheet.innerHTML = `${topHtml("My lesson")}<div class="tc-stage"></div>`;
     stage().append(unlockForm("notes", draw));
     return;
   }
-  lesson = now.from.entry ? lessonFromNote(now.from.entry) : lessonFromDevotional(now.from.devotional);
+  lesson = readLesson(now.id);
   if (!lesson) {
     sheet.close();
     return;
   }
-  sheet.innerHTML = `${topHtml(lesson.title, lesson.outline)}
-    <nav class="tc-tabs" aria-label="My notes and passages"></nav>
+  sheet.innerHTML = `${topHtml(lesson.title, true)}
+    <nav class="tc-tabs" aria-label="My lesson and passages"></nav>
     <form class="tc-find" hidden><input type="text" aria-label="Another passage" placeholder="Like Romans 8:28" autocomplete="off" enterkeyhint="go"><button type="submit">Open</button><p role="status"></p></form>
     <div class="tc-body">
-      <section class="tc-side"><div class="tc-stage" tabindex="0" role="region" aria-label="My notes"><div class="tc-page tc-notes">${lesson.html}</div></div>${outlineHtml()}</section>
+      <section class="tc-side"><div class="tc-stage" tabindex="0" role="region" aria-label="My lesson"><div class="tc-page tc-notes">${lesson.html}</div></div>${outlineHtml()}</section>
       <section class="tc-side tc-open" hidden><div class="tc-bar"><h3></h3><button type="button" class="tc-shut" data-tab="notes">✕ Close passage</button></div><div class="tc-passage" tabindex="0" role="region" aria-label="Passage"></div></section>
     </div>`;
   setSize(store.get("teachSize"));
@@ -233,10 +196,11 @@ function drawTabs() {
   const tab = (key, words) =>
     `<button type="button" data-tab="${key}"${key === now.tab ? ` aria-current="page"` : ""}>${esc(words)}</button>`;
   const row = sheet.querySelector(".tc-tabs");
-  row.innerHTML = `${tab("notes", "📝 My notes")}${passageKeys()
+  row.innerHTML = `${tab("notes", "🎓 My lesson")}${passageKeys()
     .map((key) => tab(key, nameOf(key)))
-    .join("")}<button type="button" data-find aria-expanded="false">＋ Passage</button>`;
+    .join("")}<button type="button" data-look-up aria-expanded="false">＋ Passage</button>`;
   const on = row.querySelector("[aria-current]");
+  if (!on) return; // a video has no button up here
   row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
 }
 
@@ -256,7 +220,10 @@ async function show(tab, { atVerse = false } = {}) {
     stage().focus({ preventScroll: true });
     return;
   }
-  sheet.querySelector(".tc-bar h3").textContent = nameOf(tab.split(".").slice(0, 2).join("."));
+  if (tab.startsWith("video.")) {
+    playVideo(tab.slice(6));
+    return;
+  }
   await fillPassage(tab);
   if (now?.tab !== tab) return; // something else was tapped while it loaded
   passage().scrollTop = 0;
@@ -264,9 +231,30 @@ async function show(tab, { atVerse = false } = {}) {
   markVerses(fromKey(tab), !now.places[tab]);
 }
 
+// The line over whatever is open beside the notes.
+function nameSide(name, close) {
+  sheet.querySelector(".tc-bar h3").textContent = name;
+  sheet.querySelector(".tc-shut").textContent = `✕ ${close}`;
+}
+
+// A video or song, playing beside the notes. Nothing comes from YouTube until it's tapped.
+function playVideo(code) {
+  const video = lesson.videos.find((v) => v.code === code);
+  nameSide(video.name, "Close video");
+  const frame = document.createElement("iframe");
+  frame.title = `${video.name}, on YouTube`;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.src = oneVideoUrl(code, location.origin);
+  passage().innerHTML = `<div class="tc-page tc-screen"></div>`;
+  passage().firstElementChild.append(frame);
+}
+
 // The whole chapter.
 async function fillPassage(tab) {
   const { book, chapter } = fromKey(tab);
+  nameSide(nameOf(`${book}.${chapter}`), "Close passage");
   const page = (html) => {
     if (now?.tab === tab) passage().innerHTML = `<div class="tc-page tc-bible">${html}</div>`;
   };
@@ -309,7 +297,7 @@ function toggleFind(open) {
   const form = sheet.querySelector(".tc-find");
   form.hidden = !open;
   form.querySelector("[role=status]").textContent = "";
-  sheet.querySelector("[data-find]").setAttribute("aria-expanded", String(open));
+  sheet.querySelector("[data-look-up]").setAttribute("aria-expanded", String(open));
   if (open) form.querySelector("input").focus();
 }
 
@@ -349,13 +337,13 @@ function onTap(event) {
   const { tab, size, peek } = button.dataset;
   if (button.matches(".ws-close")) sheet.close();
   else if (button.matches("[data-edit]")) {
-    const { entry } = now.from;
+    const { id } = now;
     sheet.close();
-    editOutline(entry);
+    editLesson(id);
   } else if (tab) {
     if (tab !== now.tab) show(tab);
   } else if (size) setSize(store.get("teachSize") + Number(size) * SIZES.step);
-  else if (button.matches("[data-find]")) toggleFind(sheet.querySelector(".tc-find").hidden);
+  else if (button.matches("[data-look-up]")) toggleFind(sheet.querySelector(".tc-find").hidden);
   else if (peek) openPassage(peek); // elsewhere in the app these open a small window
 }
 
@@ -372,15 +360,14 @@ async function readyPassages() {
   }
 }
 
-// Opens an outline, a note or a devotional for teaching. In the middle of a class, it opens where it was left.
-async function teach(from) {
-  keepOutline(); // whatever was just typed comes along
-  keepAnswers();
+// Presents a lesson. In the middle of a class, it opens where it was left.
+async function present(id) {
+  keepLesson(); // whatever was just typed comes along
   const was = remembered();
   now =
-    was && JSON.stringify(was.from) === JSON.stringify(from)
-      ? { from, tab: was.tab, added: was.added, places: was.places }
-      : { from, tab: "notes", added: [], places: {} };
+    was?.id === id
+      ? { id, tab: was.tab.startsWith("video.") ? "notes" : was.tab, added: was.added, places: was.places }
+      : { id, tab: "notes", added: [], places: {} };
   touched = Date.now();
   await loadMapShapes();
   if (!sheet.open) sheet.showModal();
@@ -394,14 +381,13 @@ async function teach(from) {
 // The app was closed or restarted during a class: go straight back to it.
 export function resumeTeaching() {
   const was = remembered();
-  if (!was?.open || document.querySelector("dialog[open]")) return;
-  if (was.from.entry && store.entry(was.from.entry)) teach(was.from);
+  if (was?.open && store.entry(was.id) && !document.querySelector("dialog[open]")) present(was.id);
 }
 
 // Connects the window and every "Present" button. Runs once, when the app starts.
 export function initTeachingView() {
   sheet.className = "word-sheet teach-sheet";
-  sheet.setAttribute("aria-label", "Teach from my notes");
+  sheet.setAttribute("aria-label", "Present my lesson");
   document.body.append(sheet);
   sheet.addEventListener("click", onTap);
   sheet.addEventListener("change", (e) => {
@@ -422,8 +408,7 @@ export function initTeachingView() {
     if (sheet.open && document.visibilityState === "visible") stayAwake(true);
   });
   document.addEventListener("click", (e) => {
-    const { teach: entry, teachDevotional: devotional } =
-      e.target.closest?.("[data-teach], [data-teach-devotional]")?.dataset || {};
-    if (entry || devotional) teach(entry ? { entry } : { devotional });
+    const button = e.target.closest?.("[data-present]");
+    if (button) present(button.dataset.present);
   });
 }

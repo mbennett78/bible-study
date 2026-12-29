@@ -34,11 +34,6 @@ export function defaultHeading(e) {
   return e.created ? `Note, ${fmtDate(e.created)}` : "A short heading, like Sunday school outline";
 }
 
-// Opens a note big and clear, for presenting (js/screens/teaching-view.js). Notes for a Bible class always
-// show it; other notes show it when they're tapped.
-export const teachButton = (id) =>
-  `<button type="button" class="teach-go" data-teach="${esc(id)}">▶ Present</button>`;
-
 let notesFilter = "all",
   notesBy = "date",
   tappedNote = null;
@@ -145,8 +140,7 @@ export function renderNotesList(justSaved = null) {
               .join("")}</div>`
           : ""
       }
-      ${e.kind === "class" ? teachButton(e.id) : ""}
-      <div class="np-acts" ${open ? "" : "hidden"}>${e.kind === "class" ? "" : teachButton(e.id)}<button type="button" data-change="${e.id}">✏️ Change</button><button type="button" class="np-del" data-del="${e.id}">🗑 Delete</button><button type="button" data-print1="${e.id}">🖨 Print</button></div>
+      <div class="np-acts" ${open ? "" : "hidden"}><button type="button" data-change="${e.id}">✏️ Change</button><button type="button" class="np-del" data-del="${e.id}">🗑 Delete</button><button type="button" data-print1="${e.id}">🖨 Print</button><button type="button" data-add-lesson="note:${e.id}">＋ Add to a lesson</button></div>
     </article>`;
     })
     .join("");
