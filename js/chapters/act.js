@@ -43,6 +43,7 @@ const sources = {
   jos_20_9_1: { text: "Josephus, Jewish Antiquities 20.9.1 (translated by William Whiston), Project Gutenberg", url: "https://www.gutenberg.org/ebooks/2848" },
   cam_act_25: { text: "Cambridge Bible for Schools and Colleges on Acts 25, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/acts/25.htm" },
   war_2_16_4: { text: "Josephus, The Jewish War 2.16.4 (translated by William Whiston), Project Gutenberg", url: "https://www.gutenberg.org/ebooks/2850" },
+  web_ophel: { text: "Ritual bath complex at the foot of the Temple Mount, Hebrew University of Jerusalem, EurekAlert (September 2026)", url: "https://www.eurekalert.org/news-releases/1144401" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
@@ -356,6 +357,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     bg: [
       ["The temple warning", "Stone signs found in Jerusalem warned Gentiles, in Greek, not to go beyond the barrier into the inner courts on pain of death. This explains the crowd's fury.", "strong", ["bruce", "keenerA"]],
       ["The fort beside the temple", "Herod the Great had built a fortress called the Antonia right next to the temple, with stairs leading down into the courts. Roman soldiers watched the crowds from it during the feasts. That's how they reached Paul so fast (21:31-32), and those stairs are where he stood to speak (21:40).", "strong", ["cam_act_21", "war_5_5_8"]],
+      ["A recent find: washing before the temple", "Paul \"purified himself\" before he went into the temple (21:26). In 2026 archaeologists from the Hebrew University told about a large washing place at the foot of the Temple Mount, with three big baths and a pool. Visitors to the temple most likely washed there. It was in use until the Romans destroyed the city in AD 70.", "strong", ["web_ophel"]],
     ],
     refs: [["LUK.9", "Luke 9:51", "Jesus set His face to Jerusalem"], ["LUK.22", "Luke 22:42", "Not My will, but Yours"], ["EPH.2", "Ephesians 2:14", "The dividing wall broken down"]],
   },

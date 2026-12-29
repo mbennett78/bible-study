@@ -41,6 +41,11 @@ const sources = {
   cam_psa_137: { text: "Cambridge Bible for Schools and Colleges on Psalms 137, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/137.htm" },
   web_alyahudu: { text: "Al-Yahudu Tablets, Wikipedia", url: "https://en.wikipedia.org/wiki/Al-Yahudu_Tablets" },
   cam_psa_147: { text: "Cambridge Bible for Schools and Colleges on Psalms 147, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/psalms/147.htm" },
+  web_ps91dss: { text: "Scroll 11Q11, Dead Sea Scrolls English Bible", url: "https://www.dssenglishbible.com/scroll11Q11.htm" },
+  web_ps91twu: { text: "Jennifer Shepherd, Psalm 91 in 11Q11: The Believer's Cry for Deliverance, Trinity Western University (2001)", url: "https://www.twu.ca/sites/default/files/shepherd.pdf" },
+  web_shamash: { text: "Utu/Shamash, Ancient Mesopotamian Gods and Goddesses, Penn Museum", url: "https://oracc.museum.upenn.edu/amgg/listofdeities/utu/" },
+  web_pilgrimsd: { text: "Study of the stepped street in Jerusalem, ScienceDaily (2019)", url: "https://www.sciencedaily.com/releases/2019/10/191021082748.htm" },
+  web_pilgrimbas: { text: "Road Where Jesus Walked Is Re-opened to Public, Biblical Archaeology Society (2019)", url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/temple-at-jerusalem/road-where-jesus-walked-is-re-opened-to-public/" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"] }, {
@@ -241,6 +246,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["19:7", "The Law of the LORD is perfect, reviving the soul", "After creation, David praises God's written word. It is perfect, and it restores the soul and makes the simple wise."],
       ["19:10", "They are sweeter than honey", "God's words are worth more than the finest gold and are sweeter than honey from the comb."],
       ["19:14", "May the words of my mouth... be pleasing in Your sight", "David asks that both his words and his thoughts would please the LORD, his rock and redeemer. Many pastors and teachers pray this before speaking."],
+    ],
+    bg: [
+      ["The sun has a Maker", "In Babylon and Assyria the sun was a god, called Shamash. People said that he came out of his room each morning, crossed the sky, and judged what he saw. Psalm 19 also pictures the sun coming out of a room and running across the sky (19:4-6). But here the sun is something God made, and it is God's law that teaches people what is right.", "strong", ["web_shamash"]],
     ],
     refs: [["ROM.1", "Romans 1:20", "His invisible attributes clearly seen"], ["ROM.10", "Romans 10:18", "Their voice has gone out"], ["PSA.119", "Psalm 119", "Love for God's word"]],
   },
@@ -1070,6 +1078,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["91:11-12", "He will command His angels concerning you", "Satan misused this verse to tempt Jesus."],
       ["91:15", "I will be with him in trouble", "God does not promise there will be no trouble. He promises to be with His people in it and to rescue them."],
     ],
+    bg: [
+      ["Psalm 91 in a cave by the Dead Sea", "One of the Dead Sea Scrolls, from around the time of Jesus, has a few prayers for protection from evil spirits. The last one is Psalm 91. So people were already turning to this psalm when they were afraid, about 2,000 years ago.", "good", ["web_ps91dss", "web_ps91twu"]],
+    ],
     refs: [["MAT.4", "Matthew 4:5-7", "Satan quotes Psalm 91"], ["HEB.1", "Hebrews 1:14", "Ministering spirits"]],
   },
   92: {
@@ -1392,6 +1403,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["121:1-2", "My help comes from the LORD", "Pilgrims climbing to Jerusalem looked up at the hills. Their help does not come from the hills but from the LORD, who made heaven and earth."],
       ["121:4", "The Protector of Israel will neither slumber nor sleep", "God never dozes off on watch. Day and night, He keeps His people."],
       ["121:8", "The LORD will watch over your coming and going", "The LORD guards your leaving and returning, now and forever. Many families pray this over travelers."],
+    ],
+    bg: [
+      ["A road the pilgrims walked", "In Jerusalem, archaeologists have uncovered a wide stone street from the time of Jesus. It climbed about 600 meters from the Pool of Siloam to the temple. Coins under its stones suggest it was finished around AD 31, while Pontius Pilate was governor. Visitors to the feasts walked up it, perhaps with songs like this one in mind.", "strong", ["web_pilgrimsd", "web_pilgrimbas"]],
     ],
     w: [["שָׁמַר", "shamar", "H8104", "to keep, guard, watch over", "A shepherd's or watchman's word. It appears six times in these eight verses.", ["halot", "allen"]]],
     refs: [["PSA.124", "Psalm 124:8", "Our help is in the name of the LORD"], ["JHN.17", "John 17:11-12", "Jesus keeps His disciples"]],
