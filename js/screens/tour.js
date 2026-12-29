@@ -3,6 +3,7 @@ import { $ } from "../core/dom.js";
 import { TALK_ICON } from "../core/icons.js";
 import { isKidsLook } from "./looks.js";
 import { goBackTo, railMode, showView, whereNow } from "./navigation.js";
+import { showStudyBible } from "./read-modes.js";
 import { checkRefSide } from "./resources.js";
 import { revealSetting } from "./settings-layout.js";
 
@@ -32,7 +33,7 @@ const TOUR = [
     at: "#reader",
     icon: "👆",
     title: "Read and tap",
-    text: "Here's the Bible text. Tap any word to see what it means, with the Hebrew or Greek behind it.",
+    text: "Bible only shows just the words. Tap Study Bible, above the text, and you can tap any word to see what it means.",
   },
   {
     view: "read",
@@ -44,7 +45,7 @@ const TOUR = [
     get text() {
       return isKidsLook()
         ? "Pull out this tab for songs, cartoons, maps and the story behind each chapter."
-        : "Pull out this tab for study helps on each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible.";
+        : "In Study Bible, pull out this tab for study helps on each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible.";
     },
   },
   {
@@ -65,6 +66,7 @@ const TOUR = [
 
 export let tourAt = -1;
 let tourFrom = null; // where they were when they started it
+let readTheirWay = () => {}; // puts back Bible only, if that's how they read
 const tourEl = document.createElement("div");
 
 // The thing on the page this step points at, if it's showing.
@@ -150,6 +152,7 @@ function showTourStep(i) {
 export function startTour() {
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
   tourFrom = { ...whereNow(), setting: document.querySelector("#view-settings .set-group[open]") };
+  readTheirWay = showStudyBible();
   tourEl.hidden = false;
   document.documentElement.classList.add("touring");
   showTourStep(0);
@@ -165,6 +168,7 @@ function endTour() {
   }
   tourEl.hidden = true;
   document.documentElement.classList.remove("touring");
+  readTheirWay();
   if (tourFrom.setting) revealSetting(tourFrom.setting.querySelector(".set-part"));
   goBackTo(tourFrom);
 }
