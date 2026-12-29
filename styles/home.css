@@ -480,8 +480,25 @@
 /* The page opens on what they need to start: a shorter picture, no ways-to-read bar (that's for a chapter),
    and one filled button. */
 #pathView > :is(.scene-band, .scene) { max-height: 210px; }
+@media (max-height: 499.98px) { #pathView > :is(.scene-band, .scene) { max-height: 110px; } }
 @media (max-width: 699.98px) {
-  #pathView#pathView#pathView > .scene, #pathView#pathView#pathView > .scene-band > .scene { max-height: 130px; }
+  #pathView#pathView#pathView > .scene { max-height: 130px; }
+  /* a strip of the picture as wide as the screen, around its main subject */
+  #pathView > .scene-band {
+    display: block;
+    height: 130px;
+    width: 100vw;
+    margin: -22px calc(50% - 50vw) 14px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+  #pathView#pathView#pathView > .scene-band > .scene {
+    margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    translate: 0 calc((130px - 100%) * var(--focus, .06));
+  }
 }
 body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 .study-now .mark-read { min-height: 52px; margin: 12px 0; border: 2px solid var(--st); background: none; color: var(--text); }
