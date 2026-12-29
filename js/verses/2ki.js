@@ -4,6 +4,7 @@ export default {
     { v: [1, 8], head: "Isn't there a God in Israel?",
       text: "King Ahaziah falls and gets hurt. He sends to ask another god if he will get well. Elijah asks why he didn't go to God.",
       old: [
+        ["mhenry", "\"He that was clothed with the Spirit despised all rich and gay clothing.\""],
         ["gill", "Elijah wore rough clothes \"such as John the Baptist wore.\""],
       ],
     },
@@ -26,11 +27,18 @@ export default {
     },
     { v: [15, 22], head: "Bad water made good",
       text: "The other prophets look for Elijah for three days. Elisha throws salt into a bad spring, and the water is good again.",
-      old: [],
+      old: [
+        ["jfb", "The others \"imagined that he might have been cast by the whirlwind on some mountain or valley.\""],
+        ["clarke", "Elisha \"knew that he was translated to heaven, and that therefore it would be useless.\""],
+      ],
     },
     { v: [23, 25], head: "A hard little story",
       text: "A gang of young people make fun of Elisha, and two bears hurt them. People have always found this one hard. It is about mocking God's messenger, and there's a lot that we aren't told.",
-      old: [],
+      agree: "The insult was aimed at God's own work.",
+      old: [
+        ["jfb", "It was \"God's interference to uphold his newly invested prophet.\""],
+        ["clarke", "\"The offense was against Him, and He punished it.\""],
+      ],
     },
   ],
   3: [
@@ -44,6 +52,7 @@ export default {
     { v: [21, 27], head: "A terrible end",
       text: "Israel wins, but the king of Moab does something awful to his own son. The army goes home. The Bible doesn't explain any more.",
       old: [
+        ["mhenry", "\"What we wish we readily believe.\""],
         ["wesley", "\"It is good being with those who have God's favour.\""],
       ],
     },
@@ -65,7 +74,9 @@ export default {
     },
     { v: [38, 44], head: "Bad soup and a little bread",
       text: "Elisha fixes a pot of bad soup. Then twenty loaves feed a hundred men, with some left over. It sounds like what Jesus did later.",
-      old: [],
+      old: [
+        ["mhenry", "Elisha \"made hurtful food to become safe and wholesome.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says God promised to give more than was needed that day.", url: "https://enduringword.com/bible-commentary/2-kings-4/" }],
     },
   ],
@@ -100,6 +111,7 @@ export default {
     { v: [1, 7], head: "The ax head floats",
       text: "A man loses a borrowed ax in the river. Elisha makes it float. God cares about small problems.",
       old: [
+        ["mhenry", "\"They were honest men, and men that were in care to give all men their own.\""],
         ["spurgeon", "The iron floated, because \"things impossible with man are possible with God.\""],
       ],
     },
@@ -114,7 +126,10 @@ export default {
     },
     { v: [24, 33], head: "A very bad time",
       text: "An army keeps food out of the city until the people are starving. Terrible things happen, and the king blames Elisha.",
-      old: [],
+      old: [
+        ["mhenry", "\"Though he cannot help her, he is willing to hear her\"."],
+        ["clarke", "\"The king was in deep mourning for the distresses of the people.\""],
+      ],
     },
   ],
   7: [
@@ -127,7 +142,10 @@ export default {
     },
     { v: [12, 20], head: "It happened just as he said",
       text: "The king thinks that it's a trick, but it's true. By the next day there is plenty of food, just as Elisha said.",
-      old: [],
+      old: [
+        ["jfb", "\"But the scouts, whom he despatched, soon found unmistakable signs of the panic that had struck the enemy and led to a most precipitate flight.\""],
+        ["clarke", "The king was afraid of a trap. \"This was a very natural conclusion.\""],
+      ],
     },
   ],
   8: [
@@ -141,6 +159,7 @@ export default {
     { v: [16, 29], head: "David's lamp",
       text: "Two kings of Judah follow Ahab's ways. God still doesn't give up on David's family.",
       old: [
+        ["mhenry", "\"Parents cannot give grace to their children.\""],
         ["gill", "God was patient with Judah for David's sake, \"not for his merits, but for the mercy he assured him of.\""],
       ],
     },
@@ -148,12 +167,15 @@ export default {
   9: [
     { v: [1, 13], head: "A new king in secret",
       text: "A young prophet pours oil on Jehu and runs. Jehu's friends blow a trumpet for him.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those whom God sends on his errands shall not go without full instructions.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says Israel had left God, but God had not left Israel.", url: "https://enduringword.com/bible-commentary/2-kings-9/" }],
     },
     { v: [14, 37], head: "The end of Ahab's family",
       text: "Jehu drives fast and ends the rule of Ahab's family. Jezebel dies too. It is a violent chapter, and it answers what they did to Naboth and the prophets.",
       old: [
+        ["clarke", "\"Jehu was a bold, daring, prompt, and precipitate general.\""],
         ["gill", "Jezebel kept \"the pride and haughtiness of her spirit.\""],
       ],
     },
@@ -162,24 +184,30 @@ export default {
     { v: [1, 28], head: "Too much killing",
       text: "Jehu gets rid of Ahab's family and the worship of Baal, with tricks and a lot of blood. Later, God says through Hosea (1:4) that there will be a price for it.",
       old: [
+        ["mhenry", "\"God is not the author of any man's sin\"."],
         ["gill", "Jehu showing off his zeal \"seems to savour very much of vain glory.\""],
       ],
     },
     { v: [29, 36], head: "Only halfway",
       text: "Jehu throws out one idol and keeps the gold calves. He doesn't follow God with his whole heart.",
-      old: [],
+      old: [
+        ["mhenry", "He says of Jehu: \"He put away evil, but he did not mind that which was good\"."],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says there was clearly much good in Jehu's reign.", url: "https://enduringword.com/bible-commentary/2-kings-10/" }],
     },
   ],
   11: [
     { v: [1, 3], head: "A baby is hidden",
       text: "Queen Athaliah kills the royal family. An aunt grabs one baby, Joash, and hides him in the temple for six years.",
-      old: [],
+      old: [
+        ["mhenry", "\"Now here we have David's promised lamp almost extinguished and yet wonderfully preserved.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The boy's aunt was quick and wise, and she kept him hidden for six years.", url: "https://www.abiblecommentary.com/kingjehoram.pdf" }],
     },
     { v: [4, 21], head: "A seven-year-old king",
       text: "The priest brings Joash out and puts a crown on his head. Everyone claps and shouts.",
       old: [
+        ["jfb", "He sees more here than a new king. It was also \"the restoration of the pure worship of God in all its ancient integrity\"."],
         ["gill", "The people came to \"express their joy on this occasion.\""],
       ],
     },
@@ -188,6 +216,7 @@ export default {
     { v: [1, 16], head: "Fixing the temple",
       text: "Joash wants the temple repaired. A box with a hole in the lid holds the money, and the workers are so honest that nobody checks on them.",
       old: [
+        ["mhenry", "\"We should take the opportunity that God gives us of exciting those we have a particular acquaintance with to that which is good.\""],
         ["gill", "They made sure \"that the workmen should first be paid.\""],
       ],
     },
@@ -226,7 +255,10 @@ export default {
     },
     { v: [23, 29], head: "The north gets bigger",
       text: "Jeroboam the second wins back a lot of land. God does this because He sees how much the people are hurting. The prophet Jonah is in this part.",
-      old: [],
+      old: [
+        ["mhenry", "\"Of this Jonah we read much in that little book of scripture that bears his name.\""],
+        ["clarke", "\"God sent Jonah to encourage them, and to assure them of better days.\""],
+      ],
     },
   ],
   15: [
@@ -241,6 +273,7 @@ export default {
     { v: [8, 38], head: "Everything falls apart",
       text: "In the north, one king after another is killed. Assyria starts to take land and people away. In Judah, Jotham does what is right.",
       old: [
+        ["mhenry", "\"See how punctual God is to his promises.\""],
         ["gill", "Menahem was \"an usurper and a tyrant.\""],
       ],
     },
@@ -300,7 +333,11 @@ export default {
     },
     { v: [20, 37], head: "In one night",
       text: "Isaiah says that the enemy won't shoot even one arrow at the city. That night the army is struck down, and the rest go home.",
-      old: [],
+      agree: "God had heard Hezekiah's prayer.",
+      old: [
+        ["mhenry", "It was \"a very comfortable message, assuring him of deliverance\"."],
+        ["jfb", "Isaiah \"announced to the king that his prayer was heard.\""],
+      ],
     },
   ],
   20: [
@@ -316,6 +353,7 @@ export default {
     { v: [12, 21], head: "Showing off",
       text: "Visitors come from Babylon, and Hezekiah shows them all his treasure. Isaiah says that Babylon will take it one day.",
       old: [
+        ["jfb", "\"The king of Judah, flattered with this honor, showed the ambassadors all his treasures, his armory and warlike stores\"."],
         ["wesley", "\"So hard a matter is it even for a good man to be high and humble.\""],
       ],
     },
@@ -331,7 +369,11 @@ export default {
     },
     { v: [19, 26], head: "Amon",
       text: "Manasseh's son follows his bad example, and he is killed after two years.",
-      old: [],
+      agree: "Amon copied his father's wrongs, but not his change of heart.",
+      old: [
+        ["jfb", "He \"continued the idolatrous policy of his father.\""],
+        ["clarke", "He \"did not copy his father's repentance.\""],
+      ],
     },
   ],
   22: [
@@ -364,7 +406,10 @@ export default {
     },
     { v: [29, 37], head: "Josiah dies",
       text: "Josiah is killed in a battle. The kings after him go back to the old ways.",
-      old: [],
+      old: [
+        ["clarke", "\"The change of the name was to show Nechoh's supremacy\"."],
+        ["mhenry", "Josiah \"had no clear call to engage in this war\"."],
+      ],
     },
   ],
   24: [
@@ -379,11 +424,15 @@ export default {
   25: [
     { v: [1, 21], head: "The city falls",
       text: "Jerusalem is burned, and so is the temple. It is one of the saddest days in the Bible. The prophets had warned them for years.",
-      old: [],
+      old: [
+        ["jfb", "\"On this rampart were erected his military engines for throwing missiles into the city.\""],
+        ["mhenry", "\"His guards were scattered from him, every man shifting for his own safety.\""],
+      ],
     },
     { v: [22, 26], head: "Afraid",
       text: "The governor is killed, and the people who are left run away to Egypt.",
       old: [
+        ["jfb", "He says of Gedaliah: \"He was well qualified to surmount the difficulties of ruling at such a crisis.\""],
         ["gill", "The people were \"High and low, rich and poor.\""],
       ],
     },

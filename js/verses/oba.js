@@ -19,6 +19,7 @@ export default {
     { v: [15, 21], head: "The kingdom is the LORD's",
       text: "\"As you have done, it will be done to you.\" God's people will come home. The book ends with good news: \"the kingdom will belong to the LORD.\"",
       old: [
+        ["gill", "\"If judgment begins at the house and people of God, it may be expected it will reach to others.\""],
         ["wesley", "it points to \"the enlargement of the church of Christ in the times of the gospel.\""],
       ],
     },

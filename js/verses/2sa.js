@@ -3,7 +3,10 @@ export default {
   1: [
     { v: [1, 16], head: "The news",
       text: "A man says that he killed Saul, and he hopes for a reward. David tears his clothes and cries. He never wanted Saul to die.",
-      old: [],
+      old: [
+        ["mhenry", "\"He was very sincere, no question, in his mourning for Saul\"."],
+        ["clarke", "He thinks that the man told a lie about killing Saul, \"merely to ingratiate himself with David.\""],
+      ],
     },
     { v: [17, 27], head: "A song for Saul and Jonathan",
       text: "David sings about how brave they were. He says only good things about Saul, and he misses Jonathan very much.",
@@ -27,6 +30,7 @@ export default {
     { v: [8, 32], head: "Two kings",
       text: "Saul's son is king in the north. The two sides fight, and many people die. At last someone asks how long this has to go on.",
       old: [
+        ["mhenry", "\"David's cause, being built upon God's promise, feared not the disadvantages of the ground.\""],
         ["gill", "The fight lasted only a few hours, but \"it seemed long to him.\""],
       ],
     },
@@ -34,7 +38,11 @@ export default {
   3: [
     { v: [1, 21], head: "Abner changes sides",
       text: "Saul's general quarrels with his king. He offers to bring all Israel to David.",
-      old: [],
+      agree: "Abner had known all along that God promised the kingdom to David.",
+      old: [
+        ["clarke", "\"Why did he not do this before, when he knew that God had given the kingdom to David?\""],
+        ["gill", "\"Abner knew of the promise and oath of God respecting this matter.\""],
+      ],
     },
     { v: [22, 39], head: "Joab gets even",
       text: "Joab kills Abner because Abner had killed his brother. David had nothing to do with it. He walks behind the body and cries, and everyone can see that he means it.",
@@ -73,7 +81,9 @@ export default {
   6: [
     { v: [1, 11], head: "The ark on a cart",
       text: "The ark was supposed to be carried by hand. When Uzzah grabs it, he dies, and David is upset and afraid. It is a hard story about how holy God is.",
-      old: [],
+      old: [
+        ["mhenry", "\"God is graciously present with the souls of his people even when they want the external tokens of his presence.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It may seem like a small thing to us, but they had been careless with something holy.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [12, 23], head: "Dancing",
@@ -121,7 +131,9 @@ export default {
     },
     { v: [15, 18], head: "A fair king",
       text: "David does what is right and fair for all his people. His helpers are listed here.",
-      old: [],
+      old: [
+        ["mhenry", "He says of the people that \"they were all safe under his protection, and shared in the fruits of his good government.\""],
+      ],
       today: [{ who: "Willard Winter", say: "David wanted good order for his people, and each helper had a job.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
   ],
@@ -156,7 +168,9 @@ export default {
     },
     { v: [6, 27], head: "Trying to hide it",
       text: "David tries to cover it up, and then he has her husband killed in battle. Uriah was a good and loyal man. God isn't pleased with what David has done.",
-      old: [],
+      old: [
+        ["mhenry", "\"Is this the man whose heart smote him because he had cut off Saul's skirt?\""],
+      ],
       today: [{ who: "Willard Winter", say: "One sin led to another, and then to a worse one.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
   ],
@@ -179,7 +193,10 @@ export default {
     },
     { v: [26, 31], head: "The war ends",
       text: "Joab wins the long war and lets David finish it.",
-      old: [],
+      old: [
+        ["jfb", "Joab waited for David because taking the city was \"an honor reserved for the king himself.\""],
+        ["mhenry", "He sees it as a sign \"that God did not deal with David according to his sins.\""],
+      ],
     },
   ],
   13: [
@@ -192,13 +209,18 @@ export default {
     },
     { v: [23, 39], head: "Absalom gets even",
       text: "Tamar's brother Absalom waits two years, and then he has Amnon killed. He runs away, and David misses him every day.",
-      old: [],
+      agree: "Absalom hid his anger and waited.",
+      old: [
+        ["mhenry", "\"In time his hatred ripened to this, that he would be no less than the death of him.\""],
+        ["clarke", "\"He had disguised his resentment so well before.\""],
+      ],
     },
   ],
   14: [
     { v: [1, 24], head: "A wise woman's story",
       text: "Joab sends a woman with a made-up story to change David's mind. She says that God makes a way to bring people home.",
       old: [
+        ["clarke", "\"When God is earnestly requested to show mercy, he does it in the promptest manner\"."],
         ["moody", "\"Not pray less, but listen more.\""],
       ],
     },
@@ -214,6 +236,7 @@ export default {
     { v: [1, 12], head: "Stealing hearts",
       text: "Absalom stands at the gate and tells people that he would be a better king. Little by little he turns them against his father.",
       old: [
+        ["jfb", "He says of Absalom's chariot and fifty runners: \"This was assuming the state and equipage of a prince.\""],
         ["gill", "Absalom did it \"in a private and clandestine manner.\""],
       ],
     },
@@ -235,18 +258,24 @@ export default {
     },
     { v: [15, 23], head: "In Jerusalem",
       text: "Absalom takes over the palace and does something shameful to show that he is king. David's friend Hushai is there in secret to help David.",
-      old: [],
+      old: [
+        ["mhenry", "Absalom \"consults not the ark, though he has that with him.\""],
+        ["clarke", "\"Hushai meant in his heart that God and all the people of Israel had chosen David.\""],
+      ],
     },
   ],
   17: [
     { v: [1, 14], head: "Two plans",
       text: "One plan would really have worked. Absalom picks the other one, because God is protecting David.",
-      old: [],
+      old: [
+        ["clarke", "Without Hushai, he thinks, \"nothing but the miraculous interposition of God could have saved them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "People make their plans, but God was still in charge.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [15, 29], head: "Beds, bowls and bread",
       text: "A message reaches David just in time. Three kind men bring food, beds and everything his tired people need.",
       old: [
+        ["mhenry", "\"And now he had time to raise an army wherewith to oppose the rebels and give them a warm reception.\""],
         ["gill", "They came \"When he first came thither.\""],
       ],
     },
@@ -255,6 +284,7 @@ export default {
     { v: [1, 18], head: "Be gentle with him",
       text: "David begs his generals not to hurt Absalom. Absalom gets caught in a tree, and Joab kills him anyway.",
       old: [
+        ["mhenry", "\"God's providence wisely ordered it, that David should not be in the field of battle\"."],
         ["gill", "David calls Absalom \"the young man,\" and \"his request is, that they would spare him.\""],
       ],
     },
@@ -270,7 +300,11 @@ export default {
   19: [
     { v: [1, 15], head: "Back to being king",
       text: "Joab tells David that his sadness makes his soldiers feel that they did something wrong. David gets up and goes to them.",
-      old: [],
+      agree: "Joab was right that the king had to go to his people, and wrong in how he said it.",
+      old: [
+        ["jfb", "He spoke in a way \"that ill became a subject to show towards his king.\""],
+        ["clarke", "\"Joab's firm reproof was necessary to arouse him to a sense of his duty to his people.\""],
+      ],
     },
     { v: [16, 43], head: "People he meets on the way home",
       text: "David forgives Shimei, hears from Mephibosheth, and thanks an old man named Barzillai. The tribes start to argue again.",
@@ -284,7 +318,10 @@ export default {
   20: [
     { v: [1, 13], head: "Trouble again",
       text: "Sheba tells the people to leave David. On the way to stop him, Joab kills another general, his own cousin.",
-      old: [],
+      old: [
+        ["jfb", "He says of Sheba: \"He belonged to the tribe of Benjamin, where the adherents of Saul's dynasty were still numerous\"."],
+        ["mhenry", "\"We must not think it strange, while we are in this world, if the end of one trouble be the beginning of another.\""],
+      ],
     },
     { v: [14, 26], head: "A wise woman saves her town",
       text: "Joab is about to break down a city wall. A wise woman talks to him, the trouble ends, and the city is safe.",
@@ -305,7 +342,10 @@ export default {
     },
     { v: [15, 22], head: "David is getting old",
       text: "David gets too tired in battle, and his men won't let him fight any more. They finish off the last of the giants.",
-      old: [],
+      old: [
+        ["gill", "David was now \"not able to bear the fatigues of war, and wield his armour as he had used, being in the decline of life\"."],
+        ["mhenry", "David's \"will was good, and he hoped he could do as at other\" times."],
+      ],
     },
   ],
   22: [
@@ -319,13 +359,16 @@ export default {
     },
     { v: [21, 51], head: "My lamp",
       text: "God lights up the dark, makes David's feet steady, and is kind to him. David wants every nation to know.",
-      old: [],
+      old: [
+        ["mhenry", "\"Though he was bred up to the crook, he was well instructed in the arts of war.\""],
+      ],
     },
   ],
   23: [
     { v: [1, 7], head: "Last words",
       text: "David says that God's Spirit spoke through him. A good king is like the morning sun. God's promise to his family will last forever.",
       old: [
+        ["mhenry", "\"The last words of great and good men are thought worthy to be in a special manner remarked and remembered.\""],
         ["spurgeon", "\"David knew the trials of all ranks and conditions of men.\""],
       ],
     },

@@ -21,7 +21,10 @@ export default {
   2: [
     { v: [1, 7], head: "Rahab hides the spies",
       text: "Joshua sends two men to Jericho. Rahab hides them on her roof and sends the king's men the other way.",
-      old: [],
+      old: [
+        ["jfb", "\"This was a palpable deception.\""],
+        ["mhenry", "\"Joshua is sure he has God with him, and yet sends men before him.\""],
+      ],
     },
     { v: [8, 14], head: "What Rahab believes",
       text: "Rahab has heard what God did at the Red Sea. She says that He is God in heaven and on earth, and she asks for her family to be safe.",
@@ -33,6 +36,7 @@ export default {
     { v: [15, 24], head: "The red cord",
       text: "The spies promise to keep her family safe. A red cord in the window will show which house is hers.",
       old: [
+        ["clarke", "\"How different was this report from that brought by the spies on a former occasion!\""],
         ["spurgeon", "\"Her faith was simple and firm, but it was very obedient.\""],
       ],
     },
@@ -41,6 +45,7 @@ export default {
     { v: [1, 6], head: "Follow the ark",
       text: "The people have never gone this way before. They are told to keep their eyes on the ark and follow it.",
       old: [
+        ["clarke", "He is honest about one thing: \"What was implied in this command we are not informed\"."],
         ["mhenry", "\"If God be ours, we need not fear any evil.\""],
       ],
     },
@@ -71,6 +76,7 @@ export default {
     { v: [10, 18], head: "Everyone is across",
       text: "The priests stand in the middle of the river until everyone is safe. When they step out, the water comes back.",
       old: [
+        ["clarke", "\"All this was done by the sovereign influence of that God whose presence was represented by the ark of the covenant.\""],
         ["gill", "The people \"had a reverend esteem of him, and affection for him.\""],
       ],
     },
@@ -86,11 +92,16 @@ export default {
   5: [
     { v: [1, 9], head: "A fresh start",
       text: "The people at last keep the sign of God's promise to Abraham. God says that He has rolled away the shame of Egypt.",
-      old: [],
+      old: [
+        ["clarke", "\"Owing to their unsettled state, God appears to have dispensed, for the time being, with this rite\"."],
+        ["mhenry", "Israel was \"a formidable body, and much more so when God was its head\"."],
+      ],
     },
     { v: [10, 12], head: "The manna stops",
       text: "They keep the Passover and eat food grown in the new land. The next day there is no manna, because they don't need it now.",
-      old: [],
+      old: [
+        ["mhenry", "\"When it is perfect day we must not forget how welcome the morning-light was when we had long waited for it.\""],
+      ],
       today: [{ who: "Willard Winter", say: "God fed Israel every day, and we can trust Him for our daily bread too.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuafive.pdf" }],
     },
     { v: [13, 15], head: "The commander",
@@ -122,7 +133,9 @@ export default {
     },
     { v: [22, 27], head: "Rahab is safe",
       text: "Joshua keeps the promise. Rahab and her whole family are brought out, and they live with Israel from then on.",
-      old: [],
+      old: [
+        ["mhenry", "\"The public faith was engaged for her safety by the two spies, who acted therein as public persons\"."],
+      ],
       today: [{ who: "Willard Winter", say: "Joshua made sure that the promise to Rahab was kept. Our word should be good too.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuasix.pdf" }],
     },
   ],
@@ -155,12 +168,17 @@ export default {
   8: [
     { v: [1, 23], head: "Try again",
       text: "God tells Joshua not to be afraid and to go back to Ai. This time God gives him the plan.",
-      old: [],
+      old: [
+        ["mhenry", "\"No man shall lose by his self-denial\"."],
+      ],
       today: [{ who: "Willard Winter", say: "Trust and obey. When the people listened to God, things went differently.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaeight.pdf" }],
     },
     { v: [24, 29], head: "The battle ends",
       text: "The city falls, and it is left in ruins. The Bible tells about the war plainly, and it can be hard to read.",
-      old: [],
+      old: [
+        ["clarke", "He says of Joshua: \"He was not only the general, but the standard-bearer\"."],
+        ["gill", "Joshua's hand stayed up \"just as the hand of Moses was held up\" in the fight with Amalek."],
+      ],
     },
     { v: [30, 35], head: "Everyone hears God's words",
       text: "Joshua builds an altar and reads the whole law out loud. Men, women, children and visitors all get to hear it.",
@@ -192,6 +210,7 @@ export default {
     { v: [1, 11], head: "Help for Gibeon",
       text: "Five kings attack Gibeon, so Joshua marches all night to help. Israel had made them a promise, and it still counts.",
       old: [
+        ["clarke", "Joshua came \"by a forced march during the night, for he went up from Gilgal all night\"."],
         ["jfb", "Joshua seems \"to have asked the counsel of God\" before he set out."],
       ],
     },
@@ -204,11 +223,17 @@ export default {
     },
     { v: [16, 28], head: "Don't be afraid",
       text: "Joshua tells his captains what God told him: be strong and courageous.",
-      old: [],
+      old: [
+        ["jfb", "It all happened \"because the Lord God of Israel fought for Israel.\""],
+        ["mhenry", "Joshua \"defers his triumphs till he has completed his conquests\"."],
+      ],
     },
     { v: [29, 43], head: "The south",
       text: "City after city falls. The writer gives God the credit, because He fought for Israel.",
-      old: [],
+      old: [
+        ["clarke", "Joshua took these cities \"but did not garrison any of them, for fear of weakening his army.\""],
+        ["mhenry", "\"He flew like lightning from place to place.\""],
+      ],
     },
   ],
   11: [
@@ -231,11 +256,15 @@ export default {
   12: [
     { v: [1, 6], head: "Remembering Moses",
       text: "This list starts with the two kings from Moses' time. Joshua's work was built on what Moses had done.",
-      old: [],
+      old: [
+        ["mhenry", "On Og's two cities: \"One perhaps was his summer seat and the other his winter seat.\""],
+      ],
     },
     { v: [7, 24], head: "Thirty-one kings",
       text: "Each name is a place where God kept His word. The list helped Israel remember.",
-      old: [],
+      old: [
+        ["mhenry", "So many kings in one small land \"shows what narrow limits men's ambition was then confined to.\""],
+      ],
       today: [{ who: "Willard Winter", say: "God promised this land to Abraham long before. Abraham didn't live to see it, but God kept His word.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuatwelve.pdf" }],
     },
   ],
@@ -249,7 +278,10 @@ export default {
     },
     { v: [8, 32], head: "Land across the river",
       text: "Moses had already given this land to Reuben, Gad and half of Manasseh. The borders are written down so that everyone knows what belongs to them.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those who are not straitened in God's promises are yet straitened in their own faith, and prayers, and endeavours.\""],
+        ["gill", "\"Only unto the tribe of Levi he gave none inheritance.\""],
+      ],
     },
     { v: [33, 33], head: "God is enough",
       text: "The tribe of Levi gets no land of its own. The LORD Himself is what they are given.",
@@ -278,7 +310,11 @@ export default {
   15: [
     { v: [1, 12], head: "Judah's borders",
       text: "Judah gets land in the south. King David will come from this tribe, and so will Jesus.",
-      old: [],
+      agree: "Judah's lot came out first, a sign of how important the tribe would be.",
+      old: [
+        ["clarke", "\"Because of the importance and pre-eminence of this tribe, this lot is first described.\""],
+        ["jfb", "It came first \"in token of the pre-eminence of that tribe over all the others.\""],
+      ],
     },
     { v: [13, 19], head: "A daughter asks for water",
       text: "Caleb gives his daughter dry land, so she asks for springs too. He gladly gives them to her.",
@@ -289,34 +325,50 @@ export default {
     },
     { v: [20, 62], head: "Towns and more towns",
       text: "These are real places where real families lived. Bethlehem's hills are in this part of the land.",
-      old: [],
+      old: [
+        ["jfb", "\"One gets the best idea of the relative situation of these cities by looking at the map.\""],
+        ["mhenry", "Bethlehem isn't on this list. \"Christ came to give honour to the places he was related to, not to receive honour from them.\""],
+      ],
     },
     { v: [63, 63], head: "One city left",
       text: "Judah couldn't take Jerusalem yet. Many years later, King David would.",
-      old: [],
+      old: [
+        ["mhenry", "\"Had they attempted it with vigour and resolution, we have reason to think God would not have been wanting to them to give them success\"."],
+      ],
       today: [{ who: "Willard Winter", say: "More than a hundred towns are named here, but none would matter as much as Jerusalem.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuafifteen.pdf" }],
     },
   ],
   16: [
     { v: [1, 9], head: "Joseph's family",
       text: "Joseph's two sons became two tribes. This part of the land goes to the family of Ephraim.",
-      old: [],
+      old: [
+        ["mhenry", "\"Their portion lay in the very heart of the land of Canaan.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Joseph suffered for a long time in Egypt. Now his family is given some of the best land.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuasixteen.pdf" }],
     },
     { v: [10, 10], head: "Not finished",
       text: "Ephraim didn't do all that God had said about Gezer. It is a small verse, but it hints at trouble to come.",
-      old: [],
+      agree: "They could have made them leave, but they took their money instead.",
+      old: [
+        ["clarke", "Ephraim had gone far enough \"to oblige them to pay tribute\"."],
+        ["gill", "\"They spared them for the sake of the tribute they received from them.\""],
+      ],
     },
   ],
   17: [
     { v: [1, 6], head: "Five sisters",
       text: "The daughters of Zelophehad remind Joshua of what God promised them, and they are given their land.",
-      old: [],
+      old: [
+        ["mhenry", "He notes that the sisters' claim was \"grounded upon the command God gave to Moses concerning them\"."],
+      ],
       today: [{ who: "Willard Winter", say: "A woman's soul is just as precious to God as a man's.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaseventeen.pdf" }],
     },
     { v: [7, 13], head: "Manasseh's land",
       text: "Half of Manasseh settles on this side of the river. They don't push out the people who already live there.",
-      old: [],
+      old: [
+        ["clarke", "\"In several cases the tribes were intermingled\"."],
+        ["jfb", "He puts the unfinished work down to \"indolence, a love of ease.\""],
+      ],
     },
     { v: [14, 18], head: "We need more room",
       text: "Joseph's family says that they need more land. Joshua tells them to clear the forest and use what they have.",
@@ -329,11 +381,17 @@ export default {
   18: [
     { v: [1, 10], head: "What are you waiting for?",
       text: "The tent of meeting is set up at Shiloh. Seven tribes still have no land, and Joshua asks how long they will wait.",
+      old: [
+        ["jfb", "\"Joshua was too much alive to the duty laid on him by the Lord to let matters continue in that state\"."],
+      ],
       today: [{ who: "Willard Winter", say: "Every family had a home waiting in the land, and Jesus said that He has gone to prepare a place for us.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuaeighteen.pdf" }],
     },
     { v: [11, 28], head: "Benjamin's land",
       text: "Benjamin gets a small piece in the middle, and Jerusalem is on its list.",
-      old: [],
+      old: [
+        ["jfb", "\"The prophecy of Moses respecting the inheritance of Benjamin was remarkably accomplished.\""],
+        ["clarke", "He says of Jebusi, \"It is evident that it was the ancient name of Jerusalem.\""],
+      ],
     },
   ],
   19: [
@@ -347,7 +405,10 @@ export default {
     },
     { v: [10, 48], head: "Five more tribes",
       text: "Zebulun, Issachar, Asher, Naphtali and Dan get their land. Nazareth and the Sea of Galilee, where Jesus grew up and taught, are in this area.",
-      old: [],
+      old: [
+        ["gill", "One hill here, he says, \"is generally supposed to be the mountain on which our Lord was transfigured, though it is not sufficiently evident\"."],
+        ["mhenry", "He looks ahead to Capernaum and Bethsaida, \"in which Christ did so many mighty works.\""],
+      ],
     },
     { v: [49, 51], head: "Joshua goes last",
       text: "Joshua waits until everyone else has a home. Then the people give him the town he asked for.",
@@ -377,7 +438,9 @@ export default {
   21: [
     { v: [1, 42], head: "Towns for the Levites",
       text: "Every tribe gives some towns to the Levites. That puts people who teach God's law in every part of the land.",
-      old: [],
+      old: [
+        ["clarke", "The Levites were \"always within reach of the sacred work which God had appointed them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Each family of Levites had its own work. There is a job for every one of us too.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentyone.pdf" }],
     },
     { v: [43, 45], head: "Not one promise failed",
@@ -407,6 +470,7 @@ export default {
     { v: [21, 34], head: "It was all a mistake",
       text: "The altar isn't for sacrifices. It is there so that their children won't be forgotten. Once everyone listens, there is peace.",
       old: [
+        ["mhenry", "\"Let us learn hence always to speak of God with reverence and seriousness\"."],
         ["gill", "\"They were quite satisfied with the account of things.\""],
       ],
     },
@@ -423,6 +487,7 @@ export default {
     { v: [14, 16], head: "Every promise came true",
       text: "Joshua knows that he will die soon. He asks them to look back and see that God never broke a promise.",
       old: [
+        ["clarke", "Joshua \"was tenderly concerned for the welfare of the people, and with a deeply affected heart he spoke to their hearts.\""],
         ["gill", "\"Death is a journey from this world to another.\""],
       ],
     },
@@ -431,6 +496,7 @@ export default {
     { v: [1, 13], head: "The whole story",
       text: "God tells the story from Abraham until now. Again and again He tells them what He did for them. They live in houses that they didn't build.",
       old: [
+        ["jfb", "\"It is generally assumed that the ark of the covenant had been transferred on this occasion to Shechem\"."],
         ["mhenry", "This is \"a history of the great things God had done for his people.\""],
       ],
     },
@@ -445,6 +511,7 @@ export default {
     { v: [29, 33], head: "Three graves",
       text: "Joshua dies at 110. Joseph's bones, carried all the way from Egypt, are buried at last in the land that God promised.",
       old: [
+        ["mhenry", "\"While Joshua lived, religion was kept up among them under his care and influence\"."],
         ["jfb", "He says that the \"brief but noble\" words about Joshua are these: \"the servant of the Lord.\""],
       ],
     },

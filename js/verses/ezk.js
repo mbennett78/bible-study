@@ -34,7 +34,11 @@ export default {
     },
     { v: [8, 10], head: "A scroll to eat",
       text: "A hand holds out a scroll with sad words on both sides. God tells Ezekiel to open his mouth.",
-      old: [],
+      agree: "The words had to come from God, not from Ezekiel.",
+      old: [
+        ["jfb", "\"So full was God's message\" that it was \"written also on the back.\""],
+        ["gill", "He was \"to speak not his own words, but the Lord's\"."],
+      ],
     },
   ],
   3: [
@@ -54,7 +58,9 @@ export default {
     },
     { v: [16, 21], head: "The watchman",
       text: "A watchman stands on the wall and shouts when danger is coming. Ezekiel's job is to warn people. What they do about it is up to them.",
-      old: [],
+      old: [
+        ["clarke", "\"No word can be successful in the salvation of sinners but that which comes from God.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Each person is responsible for what they choose.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [22, 27], head: "Quiet until God speaks",
@@ -101,7 +107,9 @@ export default {
   6: [
     { v: [1, 7], head: "Up in the hills",
       text: "People had built altars to idols on the hills. God says that those places will be torn down.",
-      old: [],
+      old: [
+        ["mhenry", "\"The sword of the Chaldeans is at God's command, goes where he sends it, comes where he brings it\"."],
+      ],
       today: [{ who: "Bob Utley", say: "History is in God's hands.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [8, 14], head: "Some will remember",
@@ -167,6 +175,7 @@ export default {
     { v: [1, 17], head: "The wheels again",
       text: "Ezekiel sees the wheels and the creatures again, now at the temple. He knows them. They're the cherubim, a kind of angel.",
       old: [
+        ["mhenry", "\"Cherubim have great power, and wisdom, and influence, but they are all subject to God and Christ.\""],
         ["wesley", "\"Events are not determined by the wheel of fortune, which is blind, but by the wheels of providence, which are full of eyes.\""],
       ],
     },
@@ -199,7 +208,10 @@ export default {
     },
     { v: [22, 25], head: "The glory goes to the hill",
       text: "God's glory leaves the city and stands on the hill to the east. Ezekiel goes back and tells everyone what he saw.",
-      old: [],
+      old: [
+        ["mhenry", "\"It was from this mountain that Christ beheld the city and wept over it.\""],
+        ["clarke", "\"He did not abandon this people all at once.\""],
+      ],
     },
   ],
   12: [
@@ -231,6 +243,7 @@ export default {
     { v: [17, 23], head: "Pretend magic",
       text: "Some women sell charms and tell lies for a bit of food. They make good people sad. God will set His people free from them.",
       old: [
+        ["mhenry", "\"They prophesy out of their own heart too\"."],
         ["gill", "they tried to \"destroy their peace and comfort.\""],
       ],
     },
@@ -340,7 +353,9 @@ export default {
     },
     { v: [10, 14], head: "The vine in the desert",
       text: "Their mother was once a strong vine by the water. Now she's been pulled up and planted in dry ground.",
-      old: [],
+      old: [
+        ["mhenry", "\"See how slow God is to anger, how he defers his judgments, and waits to be gracious.\""],
+      ],
       today: [{ who: "Bob Utley", say: "A hot desert wind dries up the vine, and even the wind belongs to God.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
   ],
@@ -361,7 +376,10 @@ export default {
     },
     { v: [45, 49], head: "A fire in the forest",
       text: "God describes a fire burning a whole forest. People complain that Ezekiel only talks in riddles.",
-      old: [],
+      old: [
+        ["clarke", "The people \"turned aside what might have done them good\"."],
+        ["mhenry", "Ezekiel's message is severe, but \"he must deliver it with mildness and tenderness\"."],
+      ],
     },
   ],
   21: [
@@ -375,6 +393,7 @@ export default {
     { v: [18, 32], head: "Which road?",
       text: "The king of Babylon comes to a fork in the road, and he'll take the one to Jerusalem. The crown comes off the king of Judah, \"until the arrival of Him to whom it belongs.\" Many Christians believe that this means Jesus.",
       old: [
+        ["mhenry", "\"Even by these sinful practices God served his own purposes and directed him to go to Jerusalem\"."],
         ["wesley", "The crown would wait for the right king, and \"in due time he shall have the possession of it.\""],
       ],
     },
@@ -389,7 +408,10 @@ export default {
     },
     { v: [17, 22], head: "The furnace",
       text: "Silver is melted to get the bad parts out. God says that the city will be like that furnace.",
-      old: [],
+      old: [
+        ["clarke", "\"They are all like base metal.\""],
+        ["gill", "The good people in the city would \"be tried and purified by it\"."],
+      ],
     },
     { v: [23, 31], head: "Someone to stand in the gap",
       text: "Leaders, priests, prophets and ordinary people have all done wrong. God looked for one person to stand up for the land, and He didn't find anyone.",
@@ -403,6 +425,7 @@ export default {
     { v: [1, 21], head: "Two sisters",
       text: "God tells a story about two sisters. They stand for Samaria and Jerusalem. Both of them left God and trusted powerful nations and their idols. The words are strong, and this chapter is for older readers.",
       old: [
+        ["jfb", "\"God therefore never renounced the right over Israel, but sent prophets, as Elijah and Elisha, to declare His will to them.\""],
         ["wesley", "Judah had even less excuse, because \"the two tribes had the temple of God with them.\""],
       ],
     },
@@ -417,7 +440,9 @@ export default {
   24: [
     { v: [1, 14], head: "A pot on the fire",
       text: "On the very day that Babylon surrounds Jerusalem, God tells Ezekiel to put a pot on the fire. The city is like a pot so rusty that it won't come clean.",
-      old: [],
+      old: [
+        ["jfb", "\"Ezekiel proves his divine mission by announcing the very day\"."],
+      ],
       today: [{ who: "Bob Utley", say: "God kept on loving Israel, with all of her weaknesses. That gives hope to everyone.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [15, 27], head: "Ezekiel's saddest day",
@@ -488,6 +513,7 @@ export default {
     { v: [11, 19], head: "A song for the king of Tyre",
       text: "This sad song says that the king was like someone perfect in the garden of Eden who became proud and fell.",
       old: [
+        ["jfb", "\"The good gifts of God were only turned into ministers to pride and self.\""],
         ["wesley", "a king has power so that he can be \"a protector of the weak.\""],
       ],
     },
@@ -508,6 +534,7 @@ export default {
     { v: [17, 21], head: "Paid for his work",
       text: "Babylon's army worked hard at Tyre and got nothing for it, so God gives them Egypt instead.",
       old: [
+        ["mhenry", "\"So wonderfully does God overrule all to his own glory.\""],
         ["wesley", "\"None shall kindle a fire at his altar for nought.\""],
       ],
     },
@@ -539,6 +566,7 @@ export default {
     { v: [10, 18], head: "The tree falls",
       text: "It became proud of being tall, so it was cut down. God asks Egypt if it thinks that it's any different.",
       old: [
+        ["clarke", "He notes that Nebuchadnezzar, \"in the first year of his reign, rendered himself master of Nineveh, the capital of the Assyrian empire.\""],
         ["gill", "this is what happens \"when God strips men of their honour, riches, power.\""],
       ],
     },
@@ -547,6 +575,7 @@ export default {
     { v: [1, 16], head: "A song for Egypt",
       text: "Egypt's king thinks that he's a lion, but he's more like a monster splashing in muddy water. God will catch him in a net. The song says that the lights in the sky will go dark.",
       old: [
+        ["jfb", "He takes the sea monster to be \"the crocodile of the Nile.\""],
         ["gill", "other nations would hear of it \"with fear and dread, with consternation and amazement.\""],
       ],
     },
@@ -586,6 +615,11 @@ export default {
   34: [
     { v: [1, 10], head: "Bad shepherds",
       text: "The leaders were meant to be like shepherds. They fed themselves and forgot the weak, sick and lost sheep.",
+      agree: "Leaders are there to take care of people.",
+      old: [
+        ["clarke", "\"If one be lost or strayed, he goes immediately and seeks it.\""],
+        ["jfb", "Their work, \"like that of a shepherd for his flock, is to guard and provide for his people.\""],
+      ],
     },
     { v: [11, 24], head: "I will look for My sheep",
       text: "God says that He'll be the shepherd Himself. He'll look for the lost ones, bandage the hurt ones and feed them all. Then He'll give them one shepherd, \"my servant David.\" Jesus said, \"I am the good shepherd.\"",
@@ -605,7 +639,9 @@ export default {
   35: [
     { v: [1, 9], head: "Edom's old anger",
       text: "Edom had been angry with Israel for hundreds of years. It hurt them when they were already in trouble.",
-      old: [],
+      old: [
+        ["mhenry", "\"God espouses his people's cause, and will plead it, takes what is done against them as done against himself\"."],
+      ],
       today: [{ who: "Bob Utley", say: "In the prophets, Edom often stands for everyone who fights against God.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [10, 15], head: "The LORD was there",
@@ -619,7 +655,9 @@ export default {
   36: [
     { v: [1, 15], head: "The hills will be green again",
       text: "The neighbors made fun of the empty land. God tells the hills themselves that they'll have trees and fruit and people again.",
-      old: [],
+      old: [
+        ["jfb", "\"God has good in store for Israel, for His own name's sake, to revive His people\"."],
+      ],
       today: [{ who: "Bob Utley", say: "Other nations were proud and took the land, and that's when God stepped in.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
     { v: [16, 23], head: "For My name",
@@ -715,7 +753,10 @@ export default {
     },
     { v: [38, 49], head: "Rooms for the helpers",
       text: "There are rooms for the priests and the singers, and tables for the offerings.",
-      old: [],
+      old: [
+        ["clarke", "\"This was the court of the priests.\""],
+        ["mhenry", "\"Blessed are those that dwell in God's house, they will be still praising him.\""],
+      ],
     },
   ],
   41: [
@@ -779,6 +820,11 @@ export default {
     },
     { v: [9, 25], head: "Honest scales",
       text: "God tells the rulers to stop hurting people and to use honest scales. Then He gives plans for the holidays.",
+      agree: "God wants rulers to be fair.",
+      old: [
+        ["mhenry", "\"Godliness without honesty is but a form of godliness.\""],
+        ["clarke", "\"This is the voice of God to all the rulers of the earth.\""],
+      ],
     },
   ],
   46: [
@@ -791,7 +837,10 @@ export default {
     },
     { v: [19, 24], head: "The kitchens",
       text: "There are even kitchens, where food is cooked for the people.",
-      old: [],
+      old: [
+        ["gill", "He sees in these kitchens the \"laborious and diligent employ of Gospel ministers in their studies\"."],
+        ["mhenry", "\"He that kept such a plentiful table at his altar needed large kitchens.\""],
+      ],
     },
   ],
   47: [

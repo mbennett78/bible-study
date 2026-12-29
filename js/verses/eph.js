@@ -38,6 +38,7 @@ export default {
     { v: [1, 3], head: "Where we all started",
       text: "We were dead inside, going along with the crowd and our own wants. Paul says \"All of us,\" so he puts himself on the list.",
       old: [
+        ["clarke", "\"Death is often used by all writers, and in all nations, to express a state of extreme misery.\""],
         ["johnson", "\"By their trespasses and sins they were separated from God.\""],
       ],
     },
@@ -89,7 +90,9 @@ export default {
     },
     { v: [20, 21], head: "More than we can ask",
       text: "God can do far more than we could ask, or even think of. So Paul stops and praises Him.",
+      agree: "God can do more than we know how to ask for.",
       old: [
+        ["gill", "He \"can do more than we can think, imagine, or conceive in our minds.\""],
         ["johnson", "\"God was able to do for them beyond all that they could conceive.\""],
       ],
     },
@@ -116,6 +119,7 @@ export default {
     { v: [17, 24], head: "Take off the old, put on the new",
       text: "Paul talks about it like changing clothes. The old way of life comes off, and the new self that God made goes on.",
       old: [
+        ["jfb", "\"Spiritual life in believers is kindled from the life itself of God\"."],
         ["johnson", "\"He who has a new mind within him is a new man.\""],
       ],
     },

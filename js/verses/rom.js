@@ -1009,7 +1009,9 @@ export default {
         ["mcgarvey", "\"The God of peace (not of division)\" will win."],
       ] },
     { v: [21, 24], head: "The man with the pen", text: "In verse 22 the letter's writer says hello for himself. Paul spoke the words, and Tertius wrote them down. Gaius lent his house, and Erastus looked after the city's money. A stone found at Corinth names an Erastus who paid for a pavement there. He may be the same man, but we cannot be sure. Some Bibles leave out verse 24, because the oldest copies do not have it.",
+      agree: "Tertius wrote the letter down for Paul, and he added his own hello.",
       old: [
+        ["jfb", "\"Far from being a mere scribe, his heart went out to them in Christian affection.\""],
         ["johnson", "\"Paul dictated the letter, and Tertius acted as scribe.\""],
       ] },
     { v: [25, 27], head: "To God be the glory", text: "The letter ends where it began, with good news promised long ago and now made known to every nation. After all the hard questions and all the friends, Paul's last word is praise: \"to the only wise God be glory forever through Jesus Christ!\"",

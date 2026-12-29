@@ -32,12 +32,18 @@ export default {
     },
     { v: [7, 17], head: "Love is the light",
       text: "If you hate someone, it's like walking around in the dark. Things in this world don't last, but doing what God wants does.",
-      old: [],
+      agree: "This command isn't new, but Jesus showed people what it means.",
+      old: [
+        ["johnson", "\"It was first taught them by Christ.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "The command to love is old, because they had heard it from the start. It is also new, because Jesus showed what love really looks like.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_04.htm" }],
     },
     { v: [18, 29], head: "Stay with Him",
       text: "Some people had left and were teaching that Jesus isn't the Christ. John tells his friends to stay with what they first heard.",
-      old: [],
+      old: [
+        ["gill", "He says of the name Christ that believers get their name from it: \"from whence he is called Christ, and they Christians.\""],
+        ["johnson", "\"John writes to them as those who know the truth.\""],
+      ],
     },
   ],
   3: [
@@ -52,20 +58,27 @@ export default {
     },
     { v: [4, 12], head: "A changed life",
       text: "People who belong to God don't make a habit of doing wrong. John isn't saying that they never slip, because he has just told us what to do when we sin.",
+      agree: "This is about going on and on in sin as a way of life.",
       old: [
+        ["gill", "\"As a tree is known by its fruits, so is a good man by his good works\"."],
         ["johnson", "\"Whosoever sinneth, that is, sins habitually.\""],
       ],
     },
     { v: [13, 24], head: "Love that does something",
       text: "Jesus gave His life for us. So don't only say that you love people. Help them.",
-      old: [],
+      agree: "Love is more than words. It helps people who need help.",
+      old: [
+        ["johnson", "\"Our love must not show itself in empty professions.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "John defines love by what Jesus did, and then brings it close to home. Love is something we do, not only something we say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_12.htm" }],
     },
   ],
   4: [
     { v: [1, 6], head: "Check what you hear",
       text: "Not everyone who says they speak for God really does. The test is what they say about Jesus.",
+      agree: "Don't believe everything that you hear. Check whether it says the truth about Jesus.",
       old: [
+        ["mhenry", "\"He gives a test whereby the disciples may try these pretending spirits.\""],
         ["johnson", "\"Test the spirit that moves teachers and see whether it be of God.\""],
       ],
     },
@@ -99,6 +112,7 @@ export default {
     { v: [6, 12], head: "God's own word about Jesus",
       text: "The Spirit, the water and the blood all point to Jesus. Whoever has Him has life.",
       old: [
+        ["gill", "He says of Jesus that he \"declared himself to be the Son of God, and proved himself to be so by his works and miracles\"."],
         ["johnson", "\"He hath the witness in his changed heart and life.\""],
       ],
     },

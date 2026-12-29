@@ -54,12 +54,14 @@ export default {
     { v: [14, 21], head: "This is what Joel said",
       text: "Peter, who had been scared of a servant girl, stands up in front of thousands. He tells them that God had promised to pour out His Spirit on all kinds of people, young and old.",
       old: [
+        ["johnson", "\"He turns to their prophets for an explanation.\""],
         ["mhenry", "Peter \"now as courageously confesses him.\""],
       ],
     },
     { v: [22, 36], head: "God raised Him up",
       text: "Peter tells them plainly who Jesus is, that He was killed, and that God raised Him. He explains it from the Psalms that they knew.",
       old: [
+        ["johnson", "\"There were, including himself, at least twelve witnesses there who had seen the risen Lord again and again.\""],
         ["mcgacts", "He counts \"no less than seven startling propositions.\""],
       ],
     },
@@ -156,6 +158,7 @@ export default {
     { v: [12, 16], head: "Out in the streets",
       text: "People bring their sick friends out on beds and mats, and all of them are healed.",
       old: [
+        ["johnson", "\"At first the converts were mainly men.\" Here \"there are also women.\""],
         ["mhenry", "The apostles' power \"returned to its proper channel, which is that of mercy and grace.\""],
       ],
     },
@@ -199,12 +202,16 @@ export default {
   7: [
     { v: [1, 16], head: "God was there all along",
       text: "Stephen answers by telling Israel's story. God met Abraham far away from any temple, and He looked after Joseph in Egypt.",
-      old: [],
+      agree: "God's helper was turned away, and then God used him to save the family. Stephen wants his listeners to think of Jesus.",
+      old: [
+        ["johnson", "\"The rejected Joseph becomes the prince and savior of all Israel.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "Stephen told his listeners their own history, which they were proud of. One thread runs through it: the helpers God sent were often turned away.", url: "https://archive.org/details/BibleStudyTextbookSeriesBookOfActs" }],
     },
     { v: [17, 43], head: "The one they turned down",
       text: "The people had pushed Moses away, and he was the very one God had sent to save them. Stephen wants them to see that it has happened again.",
       old: [
+        ["johnson", "\"This rejected Moses\" was \"chosen by God to be a prince and a savior\"."],
         ["moody", "\"Eighty years of training for forty years of service.\""],
       ],
     },
@@ -230,7 +237,9 @@ export default {
   8: [
     { v: [1, 8], head: "Scattered like seed",
       text: "Believers have to run for their lives. Wherever they go, they talk about Jesus. Philip goes to Samaria, and there is great joy in that city.",
+      agree: "Trouble pushed the believers out of the city, and they took the good news along with them.",
       old: [
+        ["clarke", "What was meant \"to destroy the Church became the very instruments of its diffusion\"."],
         ["johnson", "\"The rage of the persecutors only extended the reign of Christ.\""],
       ],
     },
@@ -406,6 +415,7 @@ export default {
     { v: [4, 12], head: "The governor listens",
       text: "On Cyprus, a magician tries to stop the governor from hearing the good news. He doesn't manage it. From here on, Saul is called Paul.",
       old: [
+        ["johnson", "\"From this date he is the chief figure of the Acts.\""],
         ["mcgacts", "\"Such a mind as his could not fail to hear with profit.\""],
       ],
     },
@@ -436,6 +446,7 @@ export default {
     { v: [1, 7], head: "A divided city",
       text: "In Iconium some people believe and some are angry. Paul and Barnabas stay as long as they can.",
       old: [
+        ["johnson", "\"They probably were here several months.\""],
         ["mhenry", "\"They were strong in the Lord, and in the power of his might.\""],
       ],
     },
@@ -469,6 +480,7 @@ export default {
     { v: [1, 5], head: "What do you have to do to be saved?",
       text: "Some teachers say that people from other nations have to become Jewish first. Paul and Barnabas disagree strongly. The church talks it through together.",
       old: [
+        ["johnson", "\"A special escort of church members attended them on their journey. It was mark of honor.\""],
         ["mcgacts", "They had \"a pleasant journey among rejoicing Churches.\""],
       ],
     },
@@ -546,6 +558,7 @@ export default {
     { v: [1, 9], head: "They turned the world upside down",
       text: "Paul spends three Sabbaths explaining from the Scriptures that the Messiah had to suffer and rise. Some believe, and others start a riot. Background tells about the special word Luke uses for the city officials.",
       old: [
+        ["johnson", "Jason's guarantee meant \"that there would be nothing done contrary to the laws of the empire.\""],
         ["mcgacts", "\"They asked no man in the city for even their daily bread.\""],
       ],
     },
@@ -589,12 +602,14 @@ export default {
     { v: [12, 17], head: "Gallio won't hear it",
       text: "Paul is taken to court, and the governor throws the case out. Background tells how this one man's name helps us to date Paul's travels.",
       old: [
+        ["clarke", "Sosthenes \"had lately succeeded Crispus\" as leader of the synagogue."],
         ["mcgacts", "\"The incident reflects great credit upon Gallio.\""],
       ],
     },
     { v: [18, 23], head: "On the road again",
       text: "Paul visits Ephesus for a short time, goes home, and then sets out to encourage the churches.",
       old: [
+        ["johnson", "\"I will return to you. He kept the promise.\""],
         ["mhenry", "\"This is not the world we are to be together in.\""],
       ],
     },
@@ -612,6 +627,7 @@ export default {
     { v: [1, 7], head: "Have you received the Spirit?",
       text: "Paul meets twelve men who know only about John the Baptist. He tells them about Jesus, and they are baptized in His name.",
       old: [
+        ["johnson", "Christian baptism is into \"a Savior that has come, died, risen, and been exalted to the heavens\"."],
         ["mcgacts", "They \"were so recognized by Paul\" as disciples."],
       ],
     },
@@ -638,6 +654,7 @@ export default {
     { v: [1, 6], head: "Traveling friends",
       text: "Paul goes from church to church, encouraging people. The list of friends with him comes from all over the map.",
       old: [
+        ["johnson", "In Corinth \"he wrote the greatest of all his letters, the Epistle to the Romans.\""],
         ["mhenry", "\"We cannot always stand to our purposes.\""],
       ],
     },
@@ -676,13 +693,16 @@ export default {
     },
     { v: [17, 26], head: "Trying to keep the peace",
       text: "Paul is glad to follow the customs of his own people if that will help them trust him.",
+      agree: "Paul kept the Jewish customs here to reach his own people. He didn't think that anyone had to keep them.",
       old: [
+        ["johnson", "He kept them \"not as a matter of obligation, but as a Jew\"."],
         ["gill", "He did it \"not as what he thought himself bound to do.\""],
       ],
     },
     { v: [27, 40], head: "A riot in the temple",
       text: "Somebody spreads a rumor, and a mob drags Paul out. Roman soldiers rescue him. On the way up the steps, he asks if he can say something. Background shows the sign that the fuss was about.",
       old: [
+        ["johnson", "\"The chief captain was surprised\" that Paul could speak Greek."],
         ["mcgacts", "\"The Roman authorities came to Paul's rescue.\""],
       ],
     },
@@ -708,6 +728,7 @@ export default {
     { v: [22, 30], head: "I was born a citizen",
       text: "They are about to whip him when Paul asks a quiet question about the law. The soldiers back away in a hurry.",
       old: [
+        ["johnson", "\"The name Roman acted like magic in each case.\""],
         ["mcgacts", "The commander \"was disposed to do his duty.\""],
       ],
     },
@@ -716,6 +737,7 @@ export default {
     { v: [1, 10], head: "Before the council",
       text: "Paul is hit and he snaps back. Then he says that he hadn't known he was talking to the high priest. The council starts arguing with itself about whether the dead will rise.",
       old: [
+        ["mhenry", "\"It is against all law, human and divine, natural and positive, to hinder a man from making his defense, and to condemn him unheard.\""],
         ["mcgacts", "\"His habitual self-control regained its ascendancy.\""],
       ],
     },
@@ -738,6 +760,7 @@ export default {
     { v: [23, 35], head: "Four hundred seventy guards",
       text: "The commander sends Paul away by night with nearly five hundred soldiers to protect one prisoner.",
       old: [
+        ["johnson", "\"A large force, but the country was in a disturbed condition.\""],
         ["mcgacts", "He chose \"the course which both justice and prudence dictated.\""],
       ],
     },
@@ -746,6 +769,7 @@ export default {
     { v: [1, 9], head: "The case against Paul",
       text: "A hired speaker flatters the governor and calls Paul a troublemaker. Part of verses 6-8 isn't in the oldest copies.",
       old: [
+        ["johnson", "The first lines \"are compliments to Felix, intended to secure a favorable hearing.\""],
         ["mcgacts", "The case \"contained three specifications.\""],
       ],
     },
@@ -812,7 +836,9 @@ export default {
   27: [
     { v: [1, 12], head: "Paul's advice is ignored",
       text: "They set out for Rome late in the year, when sailing is dangerous. Paul warns them, and nobody listens.",
+      agree: "This was a big Egyptian ship that carried grain to Rome.",
       old: [
+        ["johnson", "\"One of the great grain ships that sailed from Egypt.\""],
         ["mcgacts", "The ship was \"one of the many grain ships which supplied Rome with bread.\""],
       ],
     },
@@ -853,6 +879,7 @@ export default {
     { v: [17, 29], head: "He talked from morning till evening",
       text: "Paul invites the Jewish leaders in Rome to his rooms, and he shows them Jesus in the Scriptures. Some believe and some don't. Verse 29 isn't in the oldest copies.",
       old: [
+        ["clarke", "\"Both the Messiah and the resurrection might be said to be the hope of Israel.\""],
         ["johnson", "\"Some accepted and some rejected.\""],
       ],
     },

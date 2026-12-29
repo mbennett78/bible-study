@@ -3,12 +3,17 @@ export default {
   1: [
     { v: [1, 13], head: "Solomon asks for wisdom",
       text: "God asks Solomon what he wants. He asks for wisdom to lead the people well.",
-      old: [],
+      old: [
+        ["mhenry", "He says of Solomon: \"Like a genuine son of David, he chose spiritual blessings rather than temporal.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "Solomon could have been selfish, like the lost son in Jesus' story, but he wasn't.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
     },
     { v: [14, 17], head: "Horses and gold",
       text: "Solomon gets very rich.",
-      old: [],
+      old: [
+        ["jfb", "\"His passion for horses was greater than that of any Israelitish monarch before or after him.\""],
+        ["mhenry", "\"We should endeavor to excel those that went before us in goodness rather than in grandeur.\""],
+      ],
     },
   ],
   2: [
@@ -32,7 +37,9 @@ export default {
   4: [
     { v: [1, 22], head: "Everything in its place",
       text: "There is a bronze altar, a huge bowl of water, ten lampstands and ten tables. Everything is made with care.",
-      old: [],
+      old: [
+        ["mhenry", "He says of people watching the altar that \"with the smoke of the sacrifices their hearts might ascend to heaven in holy desires towards God and his favour.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "Solomon's God is so great that no house could ever hold Him. The king still wanted this one to be worthy of His name.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
     },
   ],
@@ -58,7 +65,10 @@ export default {
   7: [
     { v: [1, 10], head: "Fire and singing",
       text: "Fire comes down, and the people bow and sing that God's love lasts forever.",
-      old: [],
+      old: [
+        ["mhenry", "\"As a further evidence that God accepted Solomon's prayer, still the glory of the Lord filled the house.\""],
+        ["gill", "The people \"worshipped him by praising him\"."],
+      ],
     },
     { v: [11, 22], head: "If my people pray",
       text: "God promises that if His people are humble, pray and turn back to Him, He will hear and forgive. Christians love this promise. It was made to Israel first.",
@@ -78,7 +88,9 @@ export default {
   8: [
     { v: [1, 18], head: "Solomon keeps working",
       text: "Solomon builds cities and ships, and he keeps the worship going the way that Moses and David said.",
-      old: [],
+      old: [
+        ["mhenry", "\"Solomon knew how to set bounds to his desires.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "In the months after the temple was finished, Solomon was faithful in serving God.", url: "https://www.abiblecommentary.com/thearkandthetemple.pdf" }],
     },
   ],
@@ -86,31 +98,39 @@ export default {
     { v: [1, 12], head: "A queen comes to see",
       text: "The queen of Sheba hears about Solomon and doesn't believe it until she sees it. She thanks God for him.",
       old: [
+        ["mhenry", "He says of the queen, \"learning from him to serve God and do her duty, she thought herself well paid for her pains.\""],
         ["wesley", "Good things are sweeter when \"we can taste the kindness and good will of God.\""],
       ],
     },
     { v: [13, 31], head: "Solomon's riches",
       text: "Solomon has more gold than anybody. He is king for forty years, and then he dies.",
-      old: [],
+      old: [
+        ["mhenry", "\"Never any prince had greater plenty of gold and silver, though there were no gold or silver mines in his own kingdom.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "Solomon was a great man, but he was a man, and he died like everyone else.", url: "https://www.abiblecommentary.com/thequeenofsheba.pdf" }],
     },
   ],
   10: [
     { v: [1, 19], head: "The wrong advice",
       text: "The people ask Rehoboam to make their work lighter. He listens to his young friends and says no, and the kingdom breaks in two.",
-      old: [],
+      old: [
+        ["clarke", "\"Through his folly he lost his kingdom.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The older men told him to be kind and to think of the people. It was good advice, and he didn't take it.", url: "https://www.abiblecommentary.com/thequeenofsheba.pdf" }],
     },
   ],
   11: [
     { v: [1, 17], head: "Don't fight your brothers",
       text: "Rehoboam gets ready for war, but God says no, and he listens. Priests from the north move to Judah so that they can worship God.",
-      old: [],
+      old: [
+        ["mhenry", "\"A few good words might have prevented their defection, but now all the forces of his kingdom cannot bring them back.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says these faithful people from the north were the true strength of Judah.", url: "https://enduringword.com/bible-commentary/2-chronicles-11/" }],
     },
     { v: [18, 23], head: "A big family",
       text: "Rehoboam gives his sons jobs in different cities.",
       old: [
+        ["clarke", "\"By marrying thus in the family of David, he strengthened his right to the Jewish throne.\""],
         ["gill", "He put them \"in whose hands he could better trust them than in any other.\""],
       ],
     },
@@ -210,14 +230,18 @@ export default {
   21: [
     { v: [1, 20], head: "A cruel king",
       text: "Jehoram kills his own brothers. He gets a letter from Elijah, and when he dies nobody is sad. God keeps His promise to David anyway.",
-      old: [],
+      old: [
+        ["mhenry", "\"Power is a sacred thing, with which men may either do much good or much hurt\"."],
+      ],
       today: [{ who: "Robert E. Black", say: "A lot of the trouble came from marrying into Ahab's family.", url: "https://www.abiblecommentary.com/kingjehoram.pdf" }],
     },
   ],
   22: [
     { v: [1, 12], head: "Bad advice",
       text: "Ahaziah's mother teaches him to do wrong. After he dies, she tries to kill the whole family, but an aunt hides baby Joash.",
-      old: [],
+      old: [
+        ["mhenry", "\"His mother and her relations were his counselors to do wickedly, and it was to his destruction.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The boy's aunt was quick and wise, and she kept him hidden for six years.", url: "https://www.abiblecommentary.com/kingjehoram.pdf" }],
     },
   ],
@@ -234,12 +258,15 @@ export default {
     { v: [1, 16], head: "Joash fixes the temple",
       text: "As long as Jehoiada is alive, Joash does well. People are glad to put money in the box.",
       old: [
+        ["mhenry", "\"It is easier to build temples than to be temples to God.\""],
         ["gill", "Jehoiada was \"the preserver of the king.\""],
       ],
     },
     { v: [17, 27], head: "He listens to the wrong people",
       text: "Then Joash turns away. Zechariah, Jehoiada's own son, warns him, and Joash has him killed. Jesus talked about him in Matthew 23.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is the work of ministers to bring people, not to themselves, but to God\"."],
+      ],
       today: [{ who: "Robert E. Black", say: "God used a small army to show the king that he had done wrong.", url: "https://www.abiblecommentary.com/thereignofjoashandtheriseandfallofamaziah.pdf" }],
     },
   ],
@@ -254,6 +281,7 @@ export default {
     { v: [14, 28], head: "Silly idols",
       text: "He brings home the idols of the people he just beat, and he worships them. Then he gets proud and loses.",
       old: [
+        ["mhenry", "\"To worship the gods of those whom he had conquered, who could not protect their own worshippers, was the greatest absurdity that could be.\""],
         ["gill", "Amaziah brought home the gods of the people he had beaten. But \"since they could not save them, what help could he expect from them.\""],
       ],
     },
@@ -289,12 +317,15 @@ export default {
     { v: [1, 15], head: "Kindness from the other side",
       text: "Ahaz worships idols and loses a war. A prophet tells the winners to let the prisoners go. They give them clothes, food and shoes, and they put the weak ones on donkeys.",
       old: [
+        ["mhenry", "\"It is a great honour for any man to yield to the authority of reason and religion against his interest.\""],
         ["wesley", "The prophet told the soldiers to show mercy to their prisoners, for \"you are undone, unless God shew you mercy.\""],
       ],
     },
     { v: [16, 27], head: "Ahaz won't turn back",
       text: "The more trouble he has, the farther he goes from God. He even shuts the temple doors.",
-      old: [],
+      old: [
+        ["clarke", "Ahaz paid the king of Assyria for help, but \"He did him no ultimate service.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "It's hard to understand how a father could hurt his own children the way he did.", url: "https://www.abiblecommentary.com/jothamsreign.pdf" }],
     },
   ],
@@ -309,6 +340,7 @@ export default {
     { v: [20, 36], head: "Singing again",
       text: "They worship with music and offerings, and everyone is glad, because it happened so fast.",
       old: [
+        ["mhenry", "He says of Hezekiah: \"He rose early to go up to the house of the Lord, earlier on that day than on other days, to show that his heart was upon his work there.\""],
         ["gill", "They showed \"their sincere and cordial thankfulness.\""],
       ],
     },
@@ -369,7 +401,11 @@ export default {
     },
     { v: [21, 25], head: "Amon",
       text: "Amon does wrong like his father, but he is never sorry.",
-      old: [],
+      agree: "He copied the worst of his father, and not the best.",
+      old: [
+        ["mhenry", "\"He did as Manasseh had done in the days of his apostasy.\""],
+        ["clarke", "\"He copies his father's vices, but not his repentance.\""],
+      ],
     },
   ],
   34: [
@@ -383,19 +419,24 @@ export default {
     },
     { v: [14, 33], head: "The book is found",
       text: "They find God's law in the temple. Josiah asks Huldah what to do, and he reads it to everyone, big and small.",
-      old: [],
+      old: [
+        ["mhenry", "He says of old, familiar truths, \"they are not the less weighty, and therefore should not be the less considered by us, for their being well known.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "Josiah and Hilkiah helped the whole country come back to God.", url: "https://www.abiblecommentary.com/reformationofjosiah.pdf" }],
     },
   ],
   35: [
     { v: [1, 19], head: "A Passover to remember",
       text: "Josiah gives thousands of animals so that everyone can take part. There hadn't been a Passover like it since Samuel.",
-      old: [],
+      old: [
+        ["mhenry", "He says of Josiah and the priests: \"He did not cut them out new work, nor put them into any new method, but called them back to their institution.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik calls Josiah's gift staggering generosity.", url: "https://enduringword.com/bible-commentary/2-chronicles-35/" }],
     },
     { v: [20, 27], head: "Josiah doesn't listen",
       text: "He goes into a battle that wasn't his, and he dies. Jeremiah writes sad songs for him.",
       old: [
+        ["jfb", "\"The bright interval of tranquillity that followed his re-establishment of the true religion was brief.\""],
         ["gill", "Many people \"were sincere in their mourning.\""],
       ],
     },
@@ -404,6 +445,7 @@ export default {
     { v: [1, 21], head: "God kept sending messengers",
       text: "God felt sorry for His people and sent one prophet after another. They made fun of them. At last Babylon burned the city and took them away.",
       old: [
+        ["jfb", "He says of Jehoahaz: \"At his accession the land was free from idolatry\"."],
         ["gill", "God was \"like the master of a family, solicitous for the good of it.\""],
       ],
     },
