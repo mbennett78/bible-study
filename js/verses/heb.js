@@ -32,7 +32,11 @@ export default {
     },
     { v: [5, 13], head: "One of us",
       text: "Jesus became lower than the angels for a little while. He became human, and He isn't ashamed to call us His brothers and sisters.",
-      old: [],
+      agree: "Jesus became fully human, and suffered as we do, so that He could be our brother.",
+      old: [
+        ["clarke", "\"Jesus Christ took on him the nature of man.\""],
+        ["johnson", "\"He took our nature and suffered.\""],
+      ],
     },
     { v: [14, 18], head: "He knows what it's like",
       text: "Jesus shared our life and even our death, so that we don't have to be afraid of dying. He was tempted too, so He can help.",
@@ -65,7 +69,11 @@ export default {
     },
     { v: [16, 19], head: "Why they missed out",
       text: "The people who left Egypt didn't reach the good land, because they would not believe God.",
-      old: [],
+      agree: "The people missed the good land because they didn't trust God. The writer doesn't want his readers to make the same mistake.",
+      old: [
+        ["clarke", "\"Unbelief produced disobedience, and disobedience produced hardness of heart and blindness of mind.\""],
+        ["johnson", "\"It was unbelief that kept them out of Canaan.\""],
+      ],
     },
   ],
   4: [
@@ -111,7 +119,11 @@ export default {
     },
     { v: [11, 14], head: "Time for solid food",
       text: "Babies need milk, and then they grow. The writer wants his friends to keep growing in what they know about God.",
-      old: [],
+      agree: "Christians are meant to keep growing in what they understand, just as babies grow and start to eat solid food.",
+      old: [
+        ["mhenry", "\"It is good to be babes in Christ, but not always to continue in that childish state.\""],
+        ["johnson", "\"When one has reached manhood we do not expect him to live on the food of babes.\""],
+      ],
     },
   ],
   6: [
@@ -200,7 +212,11 @@ export default {
     },
     { v: [11, 22], head: "His own blood",
       text: "Jesus didn't bring the blood of animals. He gave His own life, and that makes us clean inside.",
-      old: [],
+      agree: "Jesus is our high priest. He gave His own life instead of an animal's, and it makes us clean on the inside.",
+      old: [
+        ["johnson", "\"If the blood of animals had any efficacy to purify, how much more the blood of Christ?\""],
+        ["jfb", "\"His blood, offered by Himself, purifies not only outwardly\", \"but inwardly unto the service of the living God.\""],
+      ],
     },
     { v: [23, 28], head: "Once for all",
       text: "Jesus came once to take away sin. He is with God for us now, and He is coming again.",
@@ -238,7 +254,10 @@ export default {
     },
     { v: [26, 31], head: "Don't throw it away",
       text: "This is another strong warning. Turning away from Jesus on purpose is serious, because there is no other sacrifice to turn to.",
-      old: [],
+      old: [
+        ["johnson", "\"There was mercy for the ignorant, the mistaken, those overtaken\", but these people had turned away on purpose."],
+        ["clarke", "\"A man may be overtaken in a fault\"; \"his case is dreary and dangerous, but it is not hopeless.\""],
+      ],
     },
     { v: [32, 39], head: "Remember how brave you were",
       text: "These friends had been laughed at and robbed, and they had still been kind to people in prison. The writer tells them to keep going.",
@@ -283,7 +302,11 @@ export default {
     },
     { v: [32, 40], head: "Some won and some suffered",
       text: "Some people of faith had great victories. Others were hurt or killed, and God was just as pleased with them. Background tells about one family who may be in mind here.",
-      old: [],
+      agree: "Faith helped some people to win and others to suffer without giving up. God was pleased with all of them.",
+      old: [
+        ["mhenry", "\"Never was the grace of faith more severely tried, never more nobly exerted.\""],
+        ["johnson", "\"All died without having seen the fulfillment of the promise of a Deliverer.\""],
+      ],
     },
   ],
   12: [
@@ -306,11 +329,18 @@ export default {
     },
     { v: [12, 17], head: "Help the tired ones",
       text: "Try to live in peace with everyone, and don't let bitterness grow. Esau traded away something precious for one meal.",
-      old: [],
+      old: [
+        ["mhenry", "\"There are many that are in the way to heaven who yet walk but weakly and lamely in it.\""],
+        ["johnson", "\"Being careful that no one lags behind and falls by the way.\""],
+      ],
     },
     { v: [18, 29], head: "Two mountains",
       text: "Mount Sinai was frightening, with fire and thunder. We have come to a joyful city instead, and to a kingdom that can't be shaken.",
-      old: [],
+      agree: "Mount Sinai shows how frightening it was when the law was given. Mount Zion shows the welcome that people have in Jesus.",
+      old: [
+        ["johnson", "\"We Christians have received a kingdom which cannot be shaken and which is eternal.\""],
+        ["clarke", "\"The Gospel dispensation is one grand, copious, and interesting display of the infinite love of God.\""],
+      ],
     },
   ],
   13: [
@@ -333,7 +363,10 @@ export default {
     },
     { v: [17, 25], head: "A blessing to finish",
       text: "The writer asks for prayer and gives a beautiful blessing about Jesus, the great Shepherd of the sheep.",
-      old: [],
+      old: [
+        ["johnson", "\"God works in us by his Spirit.\""],
+        ["clarke", "\"Even the success of apostles depended, in a certain way, on the prayers of the Church.\""],
+      ],
     },
   ],
 };
