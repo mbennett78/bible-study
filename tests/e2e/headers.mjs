@@ -45,6 +45,7 @@ try {
     const cut = [],
       gaps = [],
       low = [],
+      short = [],
       wide = [],
       hard = [],
       plain = [];
@@ -150,8 +151,18 @@ try {
       if (!joined.faded) hard.push(style);
       // Crosses and Fish Basket keep drawn olive branches, which are in their pictures.
       if (!joined.behind || !(joined.side || ["classic", "classic2"].includes(style))) plain.push(style);
+      // Notes has nothing in it yet, but its page still reaches down to the bottom menu.
+      await page.evaluate(() => document.querySelector(".tabbar [data-view=notes]").click());
+      await page.waitForTimeout(200);
+      const gap = await page.evaluate(() => {
+        const bar = document.querySelector(".tabbar").getBoundingClientRect();
+        const floor = bar.width > innerWidth / 2 ? bar.top : innerHeight;
+        return floor - document.querySelector("#view-notes").getBoundingClientRect().bottom;
+      });
+      if (gap > 70) short.push(`${style} ${Math.round(gap)}`);
       await ctx.close();
     }
+    check(`${label}: a page with little on it still fills the screen`, short.length === 0, short.join(", "));
     check(`${label}: no header picture is stretched`, cut.length === 0, cut.join(", "));
     check(
       `${label}: every header fills the width, and no drawing is cut off`,

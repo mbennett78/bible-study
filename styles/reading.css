@@ -554,22 +554,22 @@ mark.hl {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3f8f8a;
+  background: var(--here);
   pointer-events: none;
 }
 #reader .has-mine { text-decoration: underline 2px #d4a23a; text-underline-offset: 3px; }
 .verse-note.is-now {
-  background: color-mix(in srgb, #3f8f8a 12%, var(--surface));
+  background: color-mix(in srgb, var(--here) 12%, var(--surface));
   border-radius: 12px;
-  box-shadow: inset 4px 0 0 #3f8f8a;
+  box-shadow: inset 4px 0 0 var(--here);
   /* The box reaches past the words, so its edge never covers a letter and nothing moves */
   margin-inline: -12px;
   padding-inline: 12px;
   transition: background .3s;
 }
 .vs-note {
-  background: color-mix(in srgb, #3f8f8a 10%, var(--surface));
-  border-left: 4px solid #3f8f8a;
+  background: color-mix(in srgb, var(--here) 10%, var(--surface));
+  border-left: 4px solid var(--here);
   border-radius: 12px;
   padding: 10px 14px;
   margin: 8px 0 12px;

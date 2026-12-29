@@ -46,7 +46,7 @@ function star(id) {
 
 // A typed web address, tidied up, or "" when it isn't a safe https one. A YouTube channel's id by
 // itself (YouTube's own "Copy channel ID") becomes that channel's address.
-export function churchLink(typed) {
+function churchLink(typed) {
   const text = String(typed || "").trim();
   if (/^UC[\w-]{22}$/.test(text)) return `https://www.youtube.com/channel/${text}`;
   try {
