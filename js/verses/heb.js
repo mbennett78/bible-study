@@ -335,6 +335,7 @@ export default {
         ["spurgeon", "\"No calm more deep than that which succeeds a storm.\""],
         ["moody", "\"The more a stone is wounded by the hand of the engraver, the greater beauty is produced.\""],
       ],
+      today: [{ who: "Ray Comfort", say: "He sees hard times as the training of a Father who means it for our good, which is why joy is possible even in them.", url: "https://livingwaters.com/comfort-in-trouble/" }],
     },
     { v: [12, 17], head: "Help the tired ones",
       text: "Try to live in peace with everyone, and don't let bitterness grow. Esau traded away something precious for one meal.",

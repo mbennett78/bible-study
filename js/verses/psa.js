@@ -114,7 +114,7 @@ export default {
         ["spurgeon", "\"The God of the believer is never far from him.\""],
         ["gill", "It will \"encourage the saints' trust and confidence in him.\""],
       ],
-      today: [{ who: "Bob Utley", say: "When everything shakes, what a person has left is God Himself: He is real, and He is there.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "God is both righteous and merciful, he says. So look for what is right more than what is easy, and come to Him for mercy.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/29/2023/" }, { who: "Bob Utley", say: "When everything shakes, what a person has left is God Himself: He is real, and He is there.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   12: [

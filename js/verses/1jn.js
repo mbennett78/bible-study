@@ -29,6 +29,7 @@ export default {
         ["spurgeon", "John says that we have someone on our side. Yes, \"though we sin, we have Him still.\""],
         ["moody", "\"A saint is not free from sin — that is his burden; but he is not free to sin — that is his blessing.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Christians who sin still have someone to speak for them, he says. Christ stands before the Father on their behalf.", url: "https://www.truthforlife.org/resources/sermon/three-spurious-claims/" }],
     },
     { v: [7, 17], head: "Love is the light",
       text: "If you hate someone, it's like walking around in the dark. Things in this world don't last, but doing what God wants does.",

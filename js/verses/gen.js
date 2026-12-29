@@ -66,7 +66,7 @@ export default {
       old: [
         ["gill", "God asked, but \"not as ignorant of the place where he was.\""],
       ],
-      today: [{ who: "C. C. Crawford", say: "God already knew the answers. His questions gave Adam a chance to tell the truth.", url: "https://www.abiblecommentary.com/thebeginningofmoralevilonearth.pdf" }],
+      today: [{ who: "Alistair Begg", say: "People hide, and God comes looking. Begg hears mercy in the question God asks in the garden.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/6/2026/" }, { who: "C. C. Crawford", say: "God already knew the answers. His questions gave Adam a chance to tell the truth.", url: "https://www.abiblecommentary.com/thebeginningofmoralevilonearth.pdf" }],
     },
     { v: [14, 19], head: "Hard things, and a promise",
       text: "Life will be hard now. But God promises that a child of the woman will crush the snake one day, and Christians see Jesus in that promise.",
@@ -301,7 +301,7 @@ export default {
       old: [
         ["gill", "\"This is the first time we read of believing.\""],
       ],
-      today: [{ who: "C. C. Crawford", say: "To believe means to trust. Abram kept on trusting God, and not only on that one night.", url: "https://www.abiblecommentary.com/abrahamandthecovenant.pdf" }],
+      today: [{ who: "Max Lucado", say: "Doubt can make God seem far away. Lucado points out that God came near to Abram in that very moment, so lean toward Him and listen.", url: "https://maxlucado.com/listen/the-darkness-of-doubt/" }, { who: "C. C. Crawford", say: "To believe means to trust. Abram kept on trusting God, and not only on that one night.", url: "https://www.abiblecommentary.com/abrahamandthecovenant.pdf" }],
     },
     { v: [7, 21], head: "God makes a covenant",
       text: "In those days two people who made a deal would walk between the pieces of an animal. Here only the fire of God passes through, because it is God who makes this promise.",
@@ -339,6 +339,7 @@ export default {
         ["clarke", "\"I am that God who pours out blessings, who gives them richly, abundantly, continually.\""],
         ["moody", "He noted God's name here: \"El Shaddai.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "He compares this sign with the rainbow. Each one was a sign of a promise that God had made.", url: "https://www.radicallychristian.com/p/circumcision-and-citizenship" }],
     },
     { v: [15, 27], head: "Abraham laughs",
       text: "Sarai becomes Sarah. Abraham laughs, because he is almost a hundred and she is ninety. God says that the baby's name will be Isaac, which means \"he laughs.\"",

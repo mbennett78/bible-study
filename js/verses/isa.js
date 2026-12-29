@@ -1145,6 +1145,7 @@ export default {
         ["spurgeon", "\"Jesus gave His blood for us, what shall we give to Him?\""],
         ["gill", "this shows God's \"faithfulness, as well as grace and mercy.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "The God who remembers everything chooses not to remember His people's sins. Begg sees this pointing ahead to the cross.", url: "https://www.truthforlife.org/resources/sermon/god-who-forgets-the/" }],
     },
   ],
   44: [
