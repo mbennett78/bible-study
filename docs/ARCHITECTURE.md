@@ -70,7 +70,7 @@
 | `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/screens/kids-look.js`, `js/content/kids-videos.js`, `styles/kids-look.css` | The lighter app in the For kids look: its Stories tab, its Reference & Resources, and cartoons by chapter |
 | `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
-| `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and Find a setting |
+| `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and the Find box |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
 | `img/` | Pictures, one folder per kind; [img/README.md](../img/README.md) says what is where |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
