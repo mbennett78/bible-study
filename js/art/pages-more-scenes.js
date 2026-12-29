@@ -11,6 +11,29 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "MAT.13": { starts: { 1: 3 }, pages: [
+    [2, "So many people come to hear Jesus that He sits in a boat, and the crowd stands on the shore.", "calm_sea", [["jesus_sitting_talking", 180, 104, { y: 172, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) }],
+    [5, "The seed on the rocky ground grows fast. But its roots are not deep, and when the sun is hot, it dries up.", "wilderness_desert_road", [["grass", 118, 34, { y: 192, loop: "" }], ["rocky_ground", 206, 90, { y: 196, loop: "" }]]],
+    [8, "“Still other seed fell on good soil and produced a crop,” Jesus says.", "green_pasture", [["wheat_and_barley", 92, 96, { y: 194, loop: "sway" }], ["man_green", 180, 114], ["wheat_and_barley", 270, 96, { y: 194, loop: "sway" }]]],
+    [23, "Jesus explains it. The good soil is like a person who hears God’s Word and understands it. Good things grow in that person’s life!", "hill_country_olive_fig_trees", [["jesus", 116, 122], ["peter_open", 214, 110, LEFT], ["john_apostle", 276, 106, LEFT]]],
+    [25, "Jesus tells another story. A man plants good wheat. At night, while everyone is asleep, his enemy comes and plants weeds in the field!", "hills_night", [["wheat_and_barley", 80, 84, { y: 194, loop: "" }], ["man_blue_angry", 190, 110], ["wheat_and_barley", 290, 84, { y: 194, loop: "" }]]],
+    [30, "“Let both grow together until the harvest,” the owner says. Then the good wheat will be gathered into his barn.", "green_pasture", [["wheat_and_barley", 52, 90, { y: 194, loop: "sway" }], ["old_man_joyful", 138, 112], ["youth_rust", 224, 96, LEFT], ["wheat_and_barley", 304, 90, { y: 194, loop: "sway" }]]],
+    [33, "God’s kingdom is like yeast that a woman mixes into her flour. It works all through the dough until the whole thing puffs up!", "home_room", [["young_woman_joyful_gold", 128, 112], ["bread_on_table", 220, 74, { y: 194, loop: "" }]]],
+    [47, "God’s kingdom is like a net that catches all kinds of fish. The fishermen keep the good ones, and one day God’s angels will sort people out too.", "sea_of_galilee", [["fish", 150, 30, { y: 116, loop: "", shade: false }], ["fish", 200, 26, { y: 108, loop: "", shade: false }], ["andrew", 104, 110], ["james_son_of_zebedee", 258, 110, LEFT]]],
+  ] },
+  "LUK.9": { starts: { 1: 12 }, pages: [
+    [1, "Jesus calls His twelve friends together. He gives them power to make sick people well, and He sends them out to tell about God’s kingdom.", "hill_country_olive_fig_trees", [["jesus", 104, 120], ["peter_open", 200, 110, LEFT], ["james_son_of_zebedee", 258, 106, LEFT], ["philip_apostle", 314, 104, LEFT]]],
+    [6, "They go from village to village. They tell people the good news and heal them everywhere.", "ancient_city_street", [["andrew", 76, 108], ["john_apostle", 136, 106], ["sick_man_standing_joyful", 226, 110, LEFT], ["old_man_joyful", 290, 106, LEFT]]],
+    [11, "The crowds follow Jesus to a quiet place. He welcomes them, teaches them, and heals the ones who are sick.", "sea_of_galilee", [["jesus", 106, 120], ["old_woman_standing", 200, 106, LEFT], ["boy_standing", 252, 82, LEFT], ["man_green", 308, 108, LEFT]]],
+    [13, "“You give them something to eat,” Jesus tells His friends. But they have only a little food for about five thousand men!", "sea_of_galilee", [["jesus", 100, 120], ["loaves_and_fish", 170, 52, { y: 194, loop: "" }], ["philip_apostle", 238, 108, LEFT], ["andrew", 298, 106, LEFT]]],
+    [14, "“Have them sit down in groups of about fifty each,” Jesus says. So everyone sits down.", "green_pasture", [["jesus", 180, 122], ["andrew", 82, 106], ["philip_apostle", 274, 106, LEFT]]],
+    [20, "One day Jesus asks His friends, “Who do you say I am?” Peter answers, “The Christ of God.”", "hills_dusk", [["jesus", 124, 122], ["peter_open", 226, 114, LEFT], ["john_apostle", 292, 106, LEFT]], { light: 124 }],
+    [33, "“Master, it is good for us to be here,” Peter says. “Let us put up three shelters.” He does not know what to say!", "hills_dusk", [["peter_open", 180, 114], ["john_apostle", 96, 106], ["james_son_of_zebedee", 262, 108, LEFT]]],
+    [35, "A cloud covers them, and a voice says, “This is My Son, whom I have chosen. Listen to Him!”", "hills_dusk", [["white_cloud", 180, 120, { y: 84, loop: "", shade: false }], ["peter_open_sad", 122, 106], ["john_apostle_sorrow", 236, 100, LEFT]], { light: 180 }],
+    [36, "When they look again, only Jesus is there with them.", "hills_dusk", [["jesus", 180, 122]], { light: 180 }],
+    [47, "Jesus’ friends argue about who is the greatest. So Jesus has a little child stand beside Him.", "home_room", [["boy_standing", 134, 84], ["jesus", 196, 120], ["peter_open", 274, 108, LEFT], ["andrew", 326, 104, LEFT]]],
+    [48, "“Whoever welcomes this little child in My name welcomes Me,” He says. “For whoever is the least among all of you, he is the greatest.”", "home_room", [["jesus", 156, 122], ["boy_standing", 222, 86, LEFT]], { light: 190 }],
+  ] },
   "2SA.12": { pages: [
     [2, "Nathan’s story begins. There was a rich man who had a great many sheep and cows.", "green_pasture", [["king_red", 92, 114], ["cow", 186, 84, { y: 186 }], ["lamb", 252, 56, { y: 192 }], ["lamb", 314, 60, { y: 196, flip: true }]]],
     [3, "The poor man had only one little lamb. It grew up with his children. It ate his food, drank from his cup and slept in his arms.", "home_room", [["man_green", 102, 112], ["lamb", 176, 58, { y: 194 }], ["girl_joyful", 246, 84, LEFT], ["boy_standing", 304, 82, LEFT]]],
