@@ -1,5 +1,5 @@
-// The Bible study page: the study you're on first with one Continue button, the four studies next,
-// and everything else folded. Also the phone fixes that shipped with it: the version's name is
+// The Bible study page: the four studies, the one you're on with one Continue button, My reading
+// with its numbers, and everything else folded. Also the phone fixes that shipped with it: the version's name is
 // never cut off, and the Read page's three choices don't run together at the largest text size.
 // Run: node tests/e2e/studypage.mjs
 import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harness.mjs";
@@ -84,8 +84,21 @@ try {
     await tab(page, "path");
     const top = (sel) => page.$eval(sel, (e) => e.getBoundingClientRect().top);
     check(
-      "Continue comes before the four studies",
-      (await top("#continuePath")) < (await top(".path-switch")),
+      "in order: the four studies, the one you're on, My reading, then the parts",
+      (await top(".four-studies")) < (await top(".study-now")) &&
+        (await top(".study-now")) < (await top("#toMyBible")) &&
+        (await top("#toMyBible")) < (await top("#partsTitle")),
+    );
+    check(
+      "the four studies sit between two lines",
+      await page.$eval(".four-studies", (e) => {
+        const s = getComputedStyle(e);
+        return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderBottomWidth) > 0;
+      }),
+    );
+    check(
+      "My reading shows its numbers",
+      /\d of 1,189 chapters read · \d+ of 66 books finished/.test(await page.textContent("#toMyBible")),
     );
     check("it names the next chapter", /Continue: Job 1/.test(await page.textContent("#continuePath")));
     check(
@@ -186,7 +199,10 @@ try {
     );
     await page.click("[data-start=themes]");
     await page.waitForTimeout(400);
-    check("starting one puts it first", /Study by Theme/.test(await page.textContent(".study-now h1")));
+    check(
+      "starting one makes it the study you're on",
+      /Study by Theme/.test(await page.textContent(".study-now h1")),
+    );
     await ctx.close();
   }
   {
